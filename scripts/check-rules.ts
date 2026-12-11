@@ -33,6 +33,13 @@ const RULES: Rule[] = [
       /(text|bg|border|ring|fill|stroke)-(red|green|blue|emerald|slate|gray|zinc|neutral|stone|amber|orange|yellow|lime|teal|cyan|sky|indigo|violet|purple|fuchsia|pink|rose)-[0-9]/,
   },
   {
+    // Tên spacing token (--spacing-xs … --spacing-12xl) chiếm class max-w-xs, max-w-6xl… (40px chứ không phải 1152px).
+    name: "max-w-/min-w- cỡ áo (dùng max-w-(--width-…) hoặc --container-…)",
+    roots: ["registry/healing/ui", "src"],
+    ext: /\.tsx?$/,
+    pattern: /\b(max|min)-w-(xxs|xs|sm|md|lg|xl|[0-9]+xl)\b/,
+  },
+  {
     name: "lucide-react (chỉ dùng @healing-icons/react)",
     roots: ["registry", "src", "package.json"],
     ext: /./,
@@ -40,7 +47,15 @@ const RULES: Rule[] = [
   },
   {
     name: "Dấu gạch ngang dài",
-    roots: ["registry", "src", "docs", "scripts", "tests", "README.md", "CLAUDE.md"],
+    roots: [
+      "registry",
+      "src",
+      "docs",
+      "scripts",
+      "tests",
+      "README.md",
+      "CLAUDE.md",
+    ],
     ext: /./,
     pattern: /—/,
   },
@@ -72,7 +87,9 @@ for (const rule of RULES) {
     lines.forEach((line, i) => {
       if (rule.pattern.test(line)) {
         failures++
-        console.error(`${relative(ROOT, file)}:${i + 1}  [${rule.name}]  ${line.trim()}`)
+        console.error(
+          `${relative(ROOT, file)}:${i + 1}  [${rule.name}]  ${line.trim()}`
+        )
       }
     })
   }

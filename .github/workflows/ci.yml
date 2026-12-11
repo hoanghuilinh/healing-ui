@@ -21,8 +21,12 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm check:rules
-      - name: tokens:contrast (bảng docs/contrast.md phải khớp tokens/*.json)
-        run: pnpm tokens:contrast && git diff --exit-code docs/contrast.md
+      - name: tokens:build, tokens:contrast (file sinh ra phải khớp tokens/*.json)
+        run: |
+          pnpm tokens:build
+          pnpm tokens:contrast
+          git add -N registry/healing src/lib/generated docs/contrast.md
+          git diff --exit-code registry/healing src/lib/generated docs/contrast.md
       - run: pnpm lint
       - run: pnpm typecheck
       - run: pnpm build

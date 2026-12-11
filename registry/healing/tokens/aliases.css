@@ -1,0 +1,32 @@
+/* Sinh bởi pnpm tokens:build từ tokens/*.json (Figma [HL] Design System). Không sửa tay. */
+/* Lớp alias shadcn mỏng (docs/tokens-plan.md mục 6). chart-1..8 dùng thẳng tên Healing */
+
+@theme inline {
+  --color-background: var(--color-bg-primary);
+  --color-foreground: var(--color-text-primary);
+  --color-card: var(--color-bg-primary);
+  --color-card-foreground: var(--color-text-primary);
+  --color-popover: var(--color-bg-primary);
+  --color-popover-foreground: var(--color-text-primary);
+  --color-primary: var(--color-bg-brand-solid);
+  --color-primary-foreground: var(--color-text-on-brand-solid);
+  --color-secondary: var(--color-bg-secondary);
+  --color-secondary-foreground: var(--color-text-secondary);
+  --color-muted: var(--color-bg-secondary);
+  --color-muted-foreground: var(--color-text-tertiary);
+  --color-accent: var(--color-bg-primary-hover);
+  --color-accent-foreground: var(--color-text-primary);
+  --color-destructive: var(--color-bg-error-solid);
+  --color-border: var(--color-border-secondary);
+  --color-input: var(--color-border-control);
+  --color-ring: var(--color-focus-ring);
+  --color-sidebar: var(--color-bg-secondary);
+  --color-sidebar-foreground: var(--color-text-secondary);
+  --color-sidebar-primary: var(--color-bg-brand-solid);
+  --color-sidebar-primary-foreground: var(--color-text-on-brand-solid);
+  --color-sidebar-accent: var(--color-bg-primary-hover);
+  --color-sidebar-accent-foreground: var(--color-text-primary);
+  --color-sidebar-border: var(--color-border-secondary);
+  --color-sidebar-ring: var(--color-focus-ring);
+  --radius: var(--radius-lg);
+}

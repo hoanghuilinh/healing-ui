@@ -1,0 +1,124 @@
+/* Sinh bởi pnpm tokens:build từ tokens/*.json (Figma [HL] Design System). Không sửa tay. */
+/* 5. Breakpoint: Mobile mặc định, Tablet từ 768px, Desktop từ 1024px */
+
+:root {
+  --container-padding-mobile: var(--spacing-4);
+  --container-padding-desktop-web: var(--spacing-5);
+  --container-max-width-desktop: var(--spacing-320);
+  --font-size-text-xxs: 0.625rem;
+  --font-size-text-xs: 0.75rem;
+  --font-size-text-sm: 0.875rem;
+  --font-size-text-md: 1rem;
+  --font-size-text-lg: 1.125rem;
+  --font-size-text-xl: 1.25rem;
+  --font-size-display-xs: 1.25rem;
+  --font-size-display-sm: 1.5rem;
+  --font-size-display-md: 1.875rem;
+  --font-size-display-lg: 2.25rem;
+  --font-size-display-xl: 2.5rem;
+  --font-size-display-2xl: 3rem;
+  --font-size-display-3xl: 3.75rem;
+  --font-size-display-4xl: 4.5rem;
+  --font-size-display-5xl: 6rem;
+  --font-size-display-6xl: 8rem;
+  --font-size-display-7xl: 10rem;
+  --font-size-display-8xl: 12.5rem;
+  --line-height-text-xxs: 1rem;
+  --line-height-text-xs: 1rem;
+  --line-height-text-sm: 1.25rem;
+  --line-height-text-md: 1.5rem;
+  --line-height-text-lg: 1.75rem;
+  --line-height-text-xl: 1.875rem;
+  --line-height-display-xs: 1.875rem;
+  --line-height-display-sm: 2rem;
+  --line-height-display-md: 2.375rem;
+  --line-height-display-lg: 2.75rem;
+  --line-height-display-xl: 3rem;
+  --line-height-display-2xl: 3.75rem;
+  --line-height-display-3xl: 4.5rem;
+  --line-height-display-4xl: 5.625rem;
+  --line-height-display-5xl: 7.25rem;
+  --line-height-display-6xl: 9.75rem;
+  --line-height-display-7xl: 12rem;
+  --line-height-display-8xl: 15rem;
+  --container-padding: var(--container-padding-mobile);
+  --container-max-width: 393px;
+  --section-padding-y: var(--spacing-6xl);
+  --section-gap: var(--spacing-4xl);
+  --card-padding: var(--spacing-2xl);
+  --card-padding-lg: var(--spacing-4xl);
+  --column-min-width: var(--width-xs);
+  --card-max-width: var(--width-sm);
+  --bubble-max-width: 304px;
+}
+
+@media (width >= 768px) {
+  :root {
+      --font-size-display-xs: 1.5rem;
+      --font-size-display-sm: 1.75rem;
+      --font-size-display-md: 2rem;
+      --font-size-display-lg: 2.5rem;
+      --font-size-display-xl: 3rem;
+      --font-size-display-2xl: 3.75rem;
+      --font-size-display-3xl: 4.5rem;
+      --font-size-display-4xl: 6rem;
+      --font-size-display-5xl: 8rem;
+      --font-size-display-6xl: 10rem;
+      --font-size-display-7xl: 12.5rem;
+      --font-size-display-8xl: 15.5rem;
+      --line-height-display-xs: 2rem;
+      --line-height-display-sm: 2.25rem;
+      --line-height-display-md: 2.5rem;
+      --line-height-display-lg: 3rem;
+      --line-height-display-xl: 3.75rem;
+      --line-height-display-2xl: 4.5rem;
+      --line-height-display-3xl: 5.625rem;
+      --line-height-display-4xl: 7.25rem;
+      --line-height-display-5xl: 9.75rem;
+      --line-height-display-6xl: 12rem;
+      --line-height-display-7xl: 15rem;
+      --line-height-display-8xl: 18.75rem;
+      --container-padding: var(--container-padding-desktop-web);
+      --container-max-width: 768px;
+      --section-padding-y: var(--spacing-8xl);
+      --section-gap: var(--spacing-6xl);
+      --card-padding: var(--spacing-4xl);
+      --card-padding-lg: var(--spacing-5xl);
+      --column-min-width: var(--width-sm);
+      --card-max-width: 352px;
+      --bubble-max-width: 480px;
+  }
+}
+
+@media (width >= 1024px) {
+  :root {
+      --font-size-display-sm: 1.875rem;
+      --font-size-display-md: 2.25rem;
+      --font-size-display-lg: 3rem;
+      --font-size-display-xl: 3.75rem;
+      --font-size-display-2xl: 4.5rem;
+      --font-size-display-3xl: 6rem;
+      --font-size-display-4xl: 8rem;
+      --font-size-display-5xl: 10rem;
+      --font-size-display-6xl: 12.5rem;
+      --font-size-display-7xl: 15.5rem;
+      --font-size-display-8xl: 18.75rem;
+      --line-height-display-sm: 2.375rem;
+      --line-height-display-md: 2.75rem;
+      --line-height-display-lg: 3.75rem;
+      --line-height-display-xl: 4.5rem;
+      --line-height-display-2xl: 5.625rem;
+      --line-height-display-3xl: 7.25rem;
+      --line-height-display-4xl: 9.75rem;
+      --line-height-display-5xl: 12rem;
+      --line-height-display-6xl: 15rem;
+      --line-height-display-7xl: 18.75rem;
+      --line-height-display-8xl: 22.5rem;
+      --container-max-width: var(--container-max-width-desktop);
+      --section-padding-y: var(--spacing-9xl);
+      --section-gap: var(--spacing-8xl);
+      --card-padding: var(--spacing-5xl);
+      --card-padding-lg: var(--spacing-6xl);
+      --card-max-width: var(--width-8xl);
+  }
+}

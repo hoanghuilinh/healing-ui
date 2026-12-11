@@ -1,0 +1,54 @@
+/* Sinh bởi pnpm tokens:build từ tokens/*.json (Figma [HL] Design System). Không sửa tay. */
+/* 4.6 Tactile: đặt data-tactile-tone trên component */
+
+[data-tactile-tone="brand"] {
+  --tactile-body-top: var(--color-brand-300);
+  --tactile-body-mid: var(--color-brand-400);
+  --tactile-body-bottom: var(--color-brand-500);
+  --tactile-rim-top: var(--color-brand-400);
+  --tactile-rim-bottom: var(--color-brand-600);
+  --tactile-content: var(--color-brand-950);
+  --tactile-highlight: var(--color-brand-100);
+  --tactile-glow: var(--color-brand-alpha-24);
+  --tactile-shade: var(--color-brand-alpha-16);
+  --tactile-clear: var(--color-brand-shadow-0);
+}
+
+[data-tactile-tone="gray"] {
+  --tactile-body-top: var(--color-neutral-100);
+  --tactile-body-mid: var(--color-neutral-200);
+  --tactile-body-bottom: var(--color-neutral-300);
+  --tactile-rim-top: var(--color-neutral-300);
+  --tactile-rim-bottom: var(--color-neutral-400);
+  --tactile-content: var(--color-neutral-900);
+  --tactile-highlight: var(--color-neutral-50);
+  --tactile-glow: var(--color-neutral-alpha-24);
+  --tactile-shade: var(--color-neutral-alpha-16);
+  --tactile-clear: var(--color-neutral-shadow-0);
+}
+
+[data-tactile-tone="green"] {
+  --tactile-body-top: var(--color-green-300);
+  --tactile-body-mid: var(--color-green-400);
+  --tactile-body-bottom: var(--color-green-500);
+  --tactile-rim-top: var(--color-green-400);
+  --tactile-rim-bottom: var(--color-green-600);
+  --tactile-content: var(--color-green-950);
+  --tactile-highlight: var(--color-green-100);
+  --tactile-glow: var(--color-alpha-green-24);
+  --tactile-shade: var(--color-alpha-green-16);
+  --tactile-clear: var(--color-alpha-green-0);
+}
+
+[data-tactile-tone="red"] {
+  --tactile-body-top: var(--color-red-200);
+  --tactile-body-mid: var(--color-red-300);
+  --tactile-body-bottom: var(--color-red-400);
+  --tactile-rim-top: var(--color-red-300);
+  --tactile-rim-bottom: var(--color-red-500);
+  --tactile-content: var(--color-red-950);
+  --tactile-highlight: var(--color-red-50);
+  --tactile-glow: var(--color-alpha-red-24);
+  --tactile-shade: var(--color-alpha-red-16);
+  --tactile-clear: var(--color-alpha-red-0);
+}

@@ -1,0 +1,262 @@
+/* Sinh bởi pnpm tokens:build từ tokens/*.json (Figma [HL] Design System). Không sửa tay. */
+/* 6. Typography: data-font. Font weight là số; biến *-italic cần thêm font-style: italic */
+
+:root, [data-font="inter"] {
+  --font-family-display: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-family-body: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-family-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --font-weight-body-regular: 400;
+  --font-weight-body-regular-italic: 400;
+  --font-weight-body-medium: 500;
+  --font-weight-body-medium-italic: 500;
+  --font-weight-body-semibold: 600;
+  --font-weight-body-semibold-italic: 600;
+  --font-weight-body-bold: 700;
+  --font-weight-body-bold-italic: 700;
+  --font-weight-body-light: 300;
+  --font-weight-body-light-italic: 300;
+  --font-weight-display-regular: 400;
+  --font-weight-display-regular-italic: 400;
+  --font-weight-display-medium: 500;
+  --font-weight-display-medium-italic: 500;
+  --font-weight-display-semibold: 600;
+  --font-weight-display-semibold-italic: 600;
+  --font-weight-display-bold: 700;
+  --font-weight-display-bold-italic: 700;
+  --font-weight-display-light: 300;
+  --font-weight-display-light-italic: 300;
+}
+
+[data-font="m-plus-2"] {
+  --font-family-display: "M PLUS 2", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-family-body: "M PLUS 2", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-family-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --font-weight-body-regular: 400;
+  --font-weight-body-regular-italic: 400;
+  --font-weight-body-medium: 500;
+  --font-weight-body-medium-italic: 500;
+  --font-weight-body-semibold: 600;
+  --font-weight-body-semibold-italic: 600;
+  --font-weight-body-bold: 700;
+  --font-weight-body-bold-italic: 700;
+  --font-weight-body-light: 300;
+  --font-weight-body-light-italic: 300;
+  --font-weight-display-regular: 400;
+  --font-weight-display-regular-italic: 400;
+  --font-weight-display-medium: 500;
+  --font-weight-display-medium-italic: 500;
+  --font-weight-display-semibold: 600;
+  --font-weight-display-semibold-italic: 600;
+  --font-weight-display-bold: 700;
+  --font-weight-display-bold-italic: 700;
+  --font-weight-display-light: 300;
+  --font-weight-display-light-italic: 300;
+}
+
+[data-font="geist-mono"] {
+  --font-family-display: "Geist Mono", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-family-body: "Geist Mono", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-family-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --font-weight-body-regular: 400;
+  --font-weight-body-regular-italic: 400;
+  --font-weight-body-medium: 500;
+  --font-weight-body-medium-italic: 500;
+  --font-weight-body-semibold: 600;
+  --font-weight-body-semibold-italic: 600;
+  --font-weight-body-bold: 700;
+  --font-weight-body-bold-italic: 700;
+  --font-weight-body-light: 300;
+  --font-weight-body-light-italic: 300;
+  --font-weight-display-regular: 400;
+  --font-weight-display-regular-italic: 400;
+  --font-weight-display-medium: 500;
+  --font-weight-display-medium-italic: 500;
+  --font-weight-display-semibold: 600;
+  --font-weight-display-semibold-italic: 600;
+  --font-weight-display-bold: 700;
+  --font-weight-display-bold-italic: 700;
+  --font-weight-display-light: 300;
+  --font-weight-display-light-italic: 300;
+}
+
+[data-font="tasa-orbiter"] {
+  --font-family-display: "TASA Orbiter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-family-body: "TASA Orbiter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-family-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --font-weight-body-regular: 400;
+  --font-weight-body-regular-italic: 400;
+  --font-weight-body-medium: 500;
+  --font-weight-body-medium-italic: 500;
+  --font-weight-body-semibold: 600;
+  --font-weight-body-semibold-italic: 600;
+  --font-weight-body-bold: 700;
+  --font-weight-body-bold-italic: 700;
+  --font-weight-body-light: 400;
+  --font-weight-body-light-italic: 400;
+  --font-weight-display-regular: 400;
+  --font-weight-display-regular-italic: 400;
+  --font-weight-display-medium: 500;
+  --font-weight-display-medium-italic: 500;
+  --font-weight-display-semibold: 600;
+  --font-weight-display-semibold-italic: 600;
+  --font-weight-display-bold: 700;
+  --font-weight-display-bold-italic: 700;
+  --font-weight-display-light: 400;
+  --font-weight-display-light-italic: 400;
+}
+
+[data-font="mona-sans"] {
+  --font-family-display: "Mona Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-family-body: "Mona Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-family-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --font-weight-body-regular: 400;
+  --font-weight-body-regular-italic: 400;
+  --font-weight-body-medium: 500;
+  --font-weight-body-medium-italic: 500;
+  --font-weight-body-semibold: 600;
+  --font-weight-body-semibold-italic: 600;
+  --font-weight-body-bold: 700;
+  --font-weight-body-bold-italic: 700;
+  --font-weight-body-light: 300;
+  --font-weight-body-light-italic: 300;
+  --font-weight-display-regular: 400;
+  --font-weight-display-regular-italic: 400;
+  --font-weight-display-medium: 500;
+  --font-weight-display-medium-italic: 500;
+  --font-weight-display-semibold: 600;
+  --font-weight-display-semibold-italic: 600;
+  --font-weight-display-bold: 700;
+  --font-weight-display-bold-italic: 700;
+  --font-weight-display-light: 300;
+  --font-weight-display-light-italic: 300;
+}
+
+[data-font="archivo"] {
+  --font-family-display: "Archivo", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-family-body: "Archivo", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-family-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --font-weight-body-regular: 400;
+  --font-weight-body-regular-italic: 400;
+  --font-weight-body-medium: 500;
+  --font-weight-body-medium-italic: 500;
+  --font-weight-body-semibold: 600;
+  --font-weight-body-semibold-italic: 600;
+  --font-weight-body-bold: 700;
+  --font-weight-body-bold-italic: 700;
+  --font-weight-body-light: 300;
+  --font-weight-body-light-italic: 300;
+  --font-weight-display-regular: 400;
+  --font-weight-display-regular-italic: 400;
+  --font-weight-display-medium: 500;
+  --font-weight-display-medium-italic: 500;
+  --font-weight-display-semibold: 600;
+  --font-weight-display-semibold-italic: 600;
+  --font-weight-display-bold: 700;
+  --font-weight-display-bold-italic: 700;
+  --font-weight-display-light: 300;
+  --font-weight-display-light-italic: 300;
+}
+
+[data-font="allo"] {
+  --font-family-display: "Allo", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-family-body: "Allo", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-family-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --font-weight-body-regular: 400;
+  --font-weight-body-regular-italic: 400;
+  --font-weight-body-medium: 500;
+  --font-weight-body-medium-italic: 500;
+  --font-weight-body-semibold: 600;
+  --font-weight-body-semibold-italic: 600;
+  --font-weight-body-bold: 700;
+  --font-weight-body-bold-italic: 700;
+  --font-weight-body-light: 300;
+  --font-weight-body-light-italic: 300;
+  --font-weight-display-regular: 400;
+  --font-weight-display-regular-italic: 400;
+  --font-weight-display-medium: 500;
+  --font-weight-display-medium-italic: 500;
+  --font-weight-display-semibold: 600;
+  --font-weight-display-semibold-italic: 600;
+  --font-weight-display-bold: 700;
+  --font-weight-display-bold-italic: 700;
+  --font-weight-display-light: 300;
+  --font-weight-display-light-italic: 300;
+}
+
+[data-font="fraunces"] {
+  --font-family-display: "Fraunces", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-family-body: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-family-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --font-weight-body-regular: 400;
+  --font-weight-body-regular-italic: 400;
+  --font-weight-body-medium: 500;
+  --font-weight-body-medium-italic: 500;
+  --font-weight-body-semibold: 600;
+  --font-weight-body-semibold-italic: 600;
+  --font-weight-body-bold: 700;
+  --font-weight-body-bold-italic: 700;
+  --font-weight-body-light: 300;
+  --font-weight-body-light-italic: 300;
+  --font-weight-display-regular: 400;
+  --font-weight-display-regular-italic: 400;
+  --font-weight-display-medium: 400;
+  --font-weight-display-medium-italic: 400;
+  --font-weight-display-semibold: 600;
+  --font-weight-display-semibold-italic: 600;
+  --font-weight-display-bold: 700;
+  --font-weight-display-bold-italic: 700;
+  --font-weight-display-light: 300;
+  --font-weight-display-light-italic: 300;
+}
+
+[data-font="onest"] {
+  --font-family-display: "Onest", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-family-body: "Onest", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-family-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --font-weight-body-regular: 400;
+  --font-weight-body-regular-italic: 400;
+  --font-weight-body-medium: 500;
+  --font-weight-body-medium-italic: 500;
+  --font-weight-body-semibold: 600;
+  --font-weight-body-semibold-italic: 600;
+  --font-weight-body-bold: 700;
+  --font-weight-body-bold-italic: 700;
+  --font-weight-body-light: 300;
+  --font-weight-body-light-italic: 300;
+  --font-weight-display-regular: 400;
+  --font-weight-display-regular-italic: 400;
+  --font-weight-display-medium: 500;
+  --font-weight-display-medium-italic: 500;
+  --font-weight-display-semibold: 600;
+  --font-weight-display-semibold-italic: 600;
+  --font-weight-display-bold: 700;
+  --font-weight-display-bold-italic: 700;
+  --font-weight-display-light: 300;
+  --font-weight-display-light-italic: 300;
+}
+
+[data-font="bricolage-grotesque"] {
+  --font-family-display: "Bricolage Grotesque", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-family-body: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-family-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --font-weight-body-regular: 400;
+  --font-weight-body-regular-italic: 400;
+  --font-weight-body-medium: 500;
+  --font-weight-body-medium-italic: 500;
+  --font-weight-body-semibold: 600;
+  --font-weight-body-semibold-italic: 600;
+  --font-weight-body-bold: 700;
+  --font-weight-body-bold-italic: 700;
+  --font-weight-body-light: 300;
+  --font-weight-body-light-italic: 300;
+  --font-weight-display-regular: 400;
+  --font-weight-display-regular-italic: 400;
+  --font-weight-display-medium: 500;
+  --font-weight-display-medium-italic: 500;
+  --font-weight-display-semibold: 600;
+  --font-weight-display-semibold-italic: 600;
+  --font-weight-display-bold: 700;
+  --font-weight-display-bold-italic: 700;
+  --font-weight-display-light: 300;
+  --font-weight-display-light-italic: 300;
+}

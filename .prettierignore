@@ -4,4 +4,6 @@ node_modules/
 .turbo/
 coverage/
 pnpm-lock.yaml
-.pnpm-store/
+.pnpm-store/registry/healing/lib/cn-config.ts
+registry/healing/tokens/
+src/lib/generated/

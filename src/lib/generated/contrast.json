@@ -1,0 +1,2405 @@
+[
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-primary",
+    "bg": "bg-primary",
+    "worst": 16.94,
+    "at": "Light, Blue, Olive",
+    "known": null
+  },
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-primary",
+    "bg": "bg-primary-alt",
+    "worst": 16.35,
+    "at": "Dark, Blue, Olive",
+    "known": null
+  },
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-primary",
+    "bg": "bg-primary-hover",
+    "worst": 16.35,
+    "at": "Light, Blue, Olive",
+    "known": null
+  },
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-primary",
+    "bg": "bg-secondary",
+    "worst": 16.35,
+    "at": "Light, Blue, Olive",
+    "known": null
+  },
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-primary",
+    "bg": "bg-secondary-alt",
+    "worst": 16.35,
+    "at": "Light, Blue, Olive",
+    "known": null
+  },
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-primary",
+    "bg": "bg-secondary-hover",
+    "worst": 13.77,
+    "at": "Dark, Blue, Olive",
+    "known": null
+  },
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-primary",
+    "bg": "bg-tertiary",
+    "worst": 13.77,
+    "at": "Dark, Blue, Olive",
+    "known": null
+  },
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-primary",
+    "bg": "bg-active",
+    "worst": 13.77,
+    "at": "Dark, Blue, Olive",
+    "known": null
+  },
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-secondary",
+    "bg": "bg-primary",
+    "worst": 9.42,
+    "at": "Light, Blue, Olive",
+    "known": null
+  },
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-secondary",
+    "bg": "bg-primary-alt",
+    "worst": 9.42,
+    "at": "Light, Blue, Olive",
+    "known": null
+  },
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-secondary",
+    "bg": "bg-primary-hover",
+    "worst": 9.09,
+    "at": "Light, Blue, Olive",
+    "known": null
+  },
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-secondary",
+    "bg": "bg-secondary",
+    "worst": 9.09,
+    "at": "Light, Blue, Olive",
+    "known": null
+  },
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-secondary",
+    "bg": "bg-secondary-alt",
+    "worst": 9.09,
+    "at": "Light, Blue, Olive",
+    "known": null
+  },
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-secondary",
+    "bg": "bg-secondary-hover",
+    "worst": 8.54,
+    "at": "Light, Blue, Olive",
+    "known": null
+  },
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-secondary",
+    "bg": "bg-tertiary",
+    "worst": 8.54,
+    "at": "Light, Blue, Olive",
+    "known": null
+  },
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-secondary",
+    "bg": "bg-active",
+    "worst": 9.09,
+    "at": "Light, Blue, Olive",
+    "known": null
+  },
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-secondary-hover",
+    "bg": "bg-primary",
+    "worst": 14.27,
+    "at": "Light, Blue, Olive",
+    "known": null
+  },
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-secondary-hover",
+    "bg": "bg-primary-alt",
+    "worst": 13.78,
+    "at": "Dark, Blue, Olive",
+    "known": null
+  },
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-secondary-hover",
+    "bg": "bg-primary-hover",
+    "worst": 13.77,
+    "at": "Light, Blue, Olive",
+    "known": null
+  },
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-secondary-hover",
+    "bg": "bg-secondary",
+    "worst": 13.77,
+    "at": "Light, Blue, Olive",
+    "known": null
+  },
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-secondary-hover",
+    "bg": "bg-secondary-alt",
+    "worst": 13.77,
+    "at": "Light, Blue, Olive",
+    "known": null
+  },
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-secondary-hover",
+    "bg": "bg-secondary-hover",
+    "worst": 11.61,
+    "at": "Dark, Blue, Olive",
+    "known": null
+  },
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-secondary-hover",
+    "bg": "bg-tertiary",
+    "worst": 11.61,
+    "at": "Dark, Blue, Olive",
+    "known": null
+  },
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-secondary-hover",
+    "bg": "bg-active",
+    "worst": 11.61,
+    "at": "Dark, Blue, Olive",
+    "known": null
+  },
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-tertiary",
+    "bg": "bg-primary",
+    "worst": 6.9,
+    "at": "Light, Blue, Olive",
+    "known": null
+  },
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-tertiary",
+    "bg": "bg-primary-alt",
+    "worst": 6.76,
+    "at": "Dark, Blue, Stone",
+    "known": null
+  },
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-tertiary",
+    "bg": "bg-primary-hover",
+    "worst": 6.66,
+    "at": "Light, Blue, Olive",
+    "known": null
+  },
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-tertiary",
+    "bg": "bg-secondary",
+    "worst": 6.66,
+    "at": "Light, Blue, Olive",
+    "known": null
+  },
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-tertiary",
+    "bg": "bg-secondary-alt",
+    "worst": 6.66,
+    "at": "Light, Blue, Olive",
+    "known": null
+  },
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-tertiary",
+    "bg": "bg-secondary-hover",
+    "worst": 5.85,
+    "at": "Dark, Blue, Neutral",
+    "known": null
+  },
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-tertiary",
+    "bg": "bg-tertiary",
+    "worst": 5.85,
+    "at": "Dark, Blue, Neutral",
+    "known": null
+  },
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-tertiary",
+    "bg": "bg-active",
+    "worst": 5.85,
+    "at": "Dark, Blue, Neutral",
+    "known": null
+  },
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-tertiary-hover",
+    "bg": "bg-primary",
+    "worst": 9.42,
+    "at": "Light, Blue, Olive",
+    "known": null
+  },
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-tertiary-hover",
+    "bg": "bg-primary-alt",
+    "worst": 9.42,
+    "at": "Light, Blue, Olive",
+    "known": null
+  },
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-tertiary-hover",
+    "bg": "bg-primary-hover",
+    "worst": 9.09,
+    "at": "Light, Blue, Olive",
+    "known": null
+  },
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-tertiary-hover",
+    "bg": "bg-secondary",
+    "worst": 9.09,
+    "at": "Light, Blue, Olive",
+    "known": null
+  },
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-tertiary-hover",
+    "bg": "bg-secondary-alt",
+    "worst": 9.09,
+    "at": "Light, Blue, Olive",
+    "known": null
+  },
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-tertiary-hover",
+    "bg": "bg-secondary-hover",
+    "worst": 8.54,
+    "at": "Light, Blue, Olive",
+    "known": null
+  },
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-tertiary-hover",
+    "bg": "bg-tertiary",
+    "worst": 8.54,
+    "at": "Light, Blue, Olive",
+    "known": null
+  },
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-tertiary-hover",
+    "bg": "bg-active",
+    "worst": 9.09,
+    "at": "Light, Blue, Olive",
+    "known": null
+  },
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-quaternary",
+    "bg": "bg-primary",
+    "worst": 4.74,
+    "at": "Light, Blue, Neutral",
+    "known": null
+  },
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-quaternary",
+    "bg": "bg-primary-alt",
+    "worst": 4.74,
+    "at": "Light, Blue, Neutral",
+    "known": null
+  },
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-quaternary",
+    "bg": "bg-primary-hover",
+    "worst": 4.54,
+    "at": "Light, Blue, Neutral",
+    "known": null
+  },
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-quaternary",
+    "bg": "bg-secondary",
+    "worst": 4.54,
+    "at": "Light, Blue, Neutral",
+    "known": null
+  },
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-quaternary",
+    "bg": "bg-secondary-alt",
+    "worst": 4.54,
+    "at": "Light, Blue, Neutral",
+    "known": null
+  },
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-quaternary",
+    "bg": "bg-active",
+    "worst": 4.54,
+    "at": "Light, Blue, Neutral",
+    "known": null
+  },
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-placeholder",
+    "bg": "bg-primary",
+    "worst": 4.74,
+    "at": "Light, Blue, Neutral",
+    "known": null
+  },
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-placeholder",
+    "bg": "bg-primary-alt",
+    "worst": 4.74,
+    "at": "Light, Blue, Neutral",
+    "known": null
+  },
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-placeholder",
+    "bg": "bg-primary-hover",
+    "worst": 4.54,
+    "at": "Light, Blue, Neutral",
+    "known": null
+  },
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-placeholder",
+    "bg": "bg-secondary",
+    "worst": 4.54,
+    "at": "Light, Blue, Neutral",
+    "known": null
+  },
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-placeholder",
+    "bg": "bg-secondary-alt",
+    "worst": 4.54,
+    "at": "Light, Blue, Neutral",
+    "known": null
+  },
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-placeholder",
+    "bg": "bg-active",
+    "worst": 4.54,
+    "at": "Light, Blue, Neutral",
+    "known": null
+  },
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-brand-primary",
+    "bg": "bg-primary",
+    "worst": 8.66,
+    "at": "Light, Yellow, Neutral",
+    "known": null
+  },
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-brand-primary",
+    "bg": "bg-primary-alt",
+    "worst": 8.66,
+    "at": "Light, Yellow, Neutral",
+    "known": null
+  },
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-brand-primary",
+    "bg": "bg-primary-hover",
+    "worst": 8.3,
+    "at": "Light, Yellow, Stone",
+    "known": null
+  },
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-brand-primary",
+    "bg": "bg-secondary",
+    "worst": 8.3,
+    "at": "Light, Yellow, Stone",
+    "known": null
+  },
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-brand-primary",
+    "bg": "bg-secondary-alt",
+    "worst": 8.3,
+    "at": "Light, Yellow, Stone",
+    "known": null
+  },
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-brand-primary",
+    "bg": "bg-secondary-hover",
+    "worst": 7.7,
+    "at": "Light, Yellow, Taupe",
+    "known": null
+  },
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-brand-primary",
+    "bg": "bg-tertiary",
+    "worst": 7.7,
+    "at": "Light, Yellow, Taupe",
+    "known": null
+  },
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-brand-primary",
+    "bg": "bg-active",
+    "worst": 8.3,
+    "at": "Light, Yellow, Stone",
+    "known": null
+  },
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-brand-secondary",
+    "bg": "bg-primary",
+    "worst": 4.93,
+    "at": "Light, Yellow, Neutral",
+    "known": null
+  },
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-brand-secondary",
+    "bg": "bg-primary-alt",
+    "worst": 4.93,
+    "at": "Light, Yellow, Neutral",
+    "known": null
+  },
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-brand-secondary",
+    "bg": "bg-primary-hover",
+    "worst": 4.72,
+    "at": "Light, Yellow, Stone",
+    "known": null
+  },
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-brand-secondary",
+    "bg": "bg-secondary",
+    "worst": 4.72,
+    "at": "Light, Yellow, Stone",
+    "known": null
+  },
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-brand-secondary",
+    "bg": "bg-secondary-alt",
+    "worst": 4.72,
+    "at": "Light, Yellow, Stone",
+    "known": null
+  },
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-brand-secondary",
+    "bg": "bg-active",
+    "worst": 4.72,
+    "at": "Light, Yellow, Stone",
+    "known": null
+  },
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-brand-secondary-hover",
+    "bg": "bg-primary",
+    "worst": 6.84,
+    "at": "Light, Yellow, Neutral",
+    "known": null
+  },
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-brand-secondary-hover",
+    "bg": "bg-primary-alt",
+    "worst": 6.84,
+    "at": "Light, Yellow, Neutral",
+    "known": null
+  },
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-brand-secondary-hover",
+    "bg": "bg-primary-hover",
+    "worst": 6.54,
+    "at": "Light, Yellow, Stone",
+    "known": null
+  },
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-brand-secondary-hover",
+    "bg": "bg-secondary",
+    "worst": 6.54,
+    "at": "Light, Yellow, Stone",
+    "known": null
+  },
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-brand-secondary-hover",
+    "bg": "bg-secondary-alt",
+    "worst": 6.54,
+    "at": "Light, Yellow, Stone",
+    "known": null
+  },
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-brand-secondary-hover",
+    "bg": "bg-secondary-hover",
+    "worst": 6.07,
+    "at": "Light, Yellow, Taupe",
+    "known": null
+  },
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-brand-secondary-hover",
+    "bg": "bg-tertiary",
+    "worst": 6.07,
+    "at": "Light, Yellow, Taupe",
+    "known": null
+  },
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-brand-secondary-hover",
+    "bg": "bg-active",
+    "worst": 6.54,
+    "at": "Light, Yellow, Stone",
+    "known": null
+  },
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-brand-tertiary",
+    "bg": "bg-primary",
+    "worst": 4.93,
+    "at": "Light, Yellow, Neutral",
+    "known": null
+  },
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-brand-tertiary",
+    "bg": "bg-primary-alt",
+    "worst": 4.93,
+    "at": "Light, Yellow, Neutral",
+    "known": null
+  },
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-brand-tertiary",
+    "bg": "bg-primary-hover",
+    "worst": 4.72,
+    "at": "Light, Yellow, Stone",
+    "known": null
+  },
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-brand-tertiary",
+    "bg": "bg-secondary",
+    "worst": 4.72,
+    "at": "Light, Yellow, Stone",
+    "known": null
+  },
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-brand-tertiary",
+    "bg": "bg-secondary-alt",
+    "worst": 4.72,
+    "at": "Light, Yellow, Stone",
+    "known": null
+  },
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-brand-tertiary",
+    "bg": "bg-active",
+    "worst": 4.72,
+    "at": "Light, Yellow, Stone",
+    "known": null
+  },
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-brand-tertiary-alt",
+    "bg": "bg-primary",
+    "worst": 4.93,
+    "at": "Light, Yellow, Neutral",
+    "known": null
+  },
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-brand-tertiary-alt",
+    "bg": "bg-primary-alt",
+    "worst": 4.93,
+    "at": "Light, Yellow, Neutral",
+    "known": null
+  },
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-brand-tertiary-alt",
+    "bg": "bg-primary-hover",
+    "worst": 4.72,
+    "at": "Light, Yellow, Stone",
+    "known": null
+  },
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-brand-tertiary-alt",
+    "bg": "bg-secondary",
+    "worst": 4.72,
+    "at": "Light, Yellow, Stone",
+    "known": null
+  },
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-brand-tertiary-alt",
+    "bg": "bg-secondary-alt",
+    "worst": 4.72,
+    "at": "Light, Yellow, Stone",
+    "known": null
+  },
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-brand-tertiary-alt",
+    "bg": "bg-active",
+    "worst": 4.72,
+    "at": "Light, Yellow, Stone",
+    "known": null
+  },
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-error-primary",
+    "bg": "bg-primary",
+    "worst": 6.42,
+    "at": "Light, Blue, Neutral",
+    "known": null
+  },
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-error-primary",
+    "bg": "bg-primary-alt",
+    "worst": 5.86,
+    "at": "Dark, Blue, Olive",
+    "known": null
+  },
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-error-primary",
+    "bg": "bg-primary-hover",
+    "worst": 5.86,
+    "at": "Dark, Blue, Olive",
+    "known": null
+  },
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-error-primary",
+    "bg": "bg-secondary",
+    "worst": 5.86,
+    "at": "Dark, Blue, Olive",
+    "known": null
+  },
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-error-primary",
+    "bg": "bg-secondary-alt",
+    "worst": 6.14,
+    "at": "Light, Blue, Stone",
+    "known": null
+  },
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-error-primary",
+    "bg": "bg-secondary-hover",
+    "worst": 4.94,
+    "at": "Dark, Blue, Olive",
+    "known": null
+  },
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-error-primary",
+    "bg": "bg-tertiary",
+    "worst": 4.94,
+    "at": "Dark, Blue, Olive",
+    "known": null
+  },
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-error-primary",
+    "bg": "bg-active",
+    "worst": 4.94,
+    "at": "Dark, Blue, Olive",
+    "known": null
+  },
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-error-primary-hover",
+    "bg": "bg-primary",
+    "worst": 8.35,
+    "at": "Light, Blue, Neutral",
+    "known": null
+  },
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-error-primary-hover",
+    "bg": "bg-primary-alt",
+    "worst": 8.35,
+    "at": "Light, Blue, Neutral",
+    "known": null
+  },
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-error-primary-hover",
+    "bg": "bg-primary-hover",
+    "worst": 8,
+    "at": "Light, Blue, Stone",
+    "known": null
+  },
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-error-primary-hover",
+    "bg": "bg-secondary",
+    "worst": 8,
+    "at": "Light, Blue, Stone",
+    "known": null
+  },
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-error-primary-hover",
+    "bg": "bg-secondary-alt",
+    "worst": 8,
+    "at": "Light, Blue, Stone",
+    "known": null
+  },
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-error-primary-hover",
+    "bg": "bg-secondary-hover",
+    "worst": 7.42,
+    "at": "Light, Blue, Taupe",
+    "known": null
+  },
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-error-primary-hover",
+    "bg": "bg-tertiary",
+    "worst": 7.42,
+    "at": "Light, Blue, Taupe",
+    "known": null
+  },
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-error-primary-hover",
+    "bg": "bg-active",
+    "worst": 7.43,
+    "at": "Dark, Blue, Olive",
+    "known": null
+  },
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-error-required",
+    "bg": "bg-primary",
+    "worst": 6.42,
+    "at": "Light, Blue, Neutral",
+    "known": null
+  },
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-error-required",
+    "bg": "bg-primary-alt",
+    "worst": 5.86,
+    "at": "Dark, Blue, Olive",
+    "known": null
+  },
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-error-required",
+    "bg": "bg-primary-hover",
+    "worst": 5.86,
+    "at": "Dark, Blue, Olive",
+    "known": null
+  },
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-error-required",
+    "bg": "bg-secondary",
+    "worst": 5.86,
+    "at": "Dark, Blue, Olive",
+    "known": null
+  },
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-error-required",
+    "bg": "bg-secondary-alt",
+    "worst": 6.14,
+    "at": "Light, Blue, Stone",
+    "known": null
+  },
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-error-required",
+    "bg": "bg-secondary-hover",
+    "worst": 4.94,
+    "at": "Dark, Blue, Olive",
+    "known": null
+  },
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-error-required",
+    "bg": "bg-tertiary",
+    "worst": 4.94,
+    "at": "Dark, Blue, Olive",
+    "known": null
+  },
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-error-required",
+    "bg": "bg-active",
+    "worst": 4.94,
+    "at": "Dark, Blue, Olive",
+    "known": null
+  },
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-warning-primary",
+    "bg": "bg-primary",
+    "worst": 4.93,
+    "at": "Light, Blue, Neutral",
+    "known": null
+  },
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-warning-primary",
+    "bg": "bg-primary-alt",
+    "worst": 4.93,
+    "at": "Light, Blue, Neutral",
+    "known": null
+  },
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-warning-primary",
+    "bg": "bg-primary-hover",
+    "worst": 4.72,
+    "at": "Light, Blue, Stone",
+    "known": null
+  },
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-warning-primary",
+    "bg": "bg-secondary",
+    "worst": 4.72,
+    "at": "Light, Blue, Stone",
+    "known": null
+  },
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-warning-primary",
+    "bg": "bg-secondary-alt",
+    "worst": 4.72,
+    "at": "Light, Blue, Stone",
+    "known": null
+  },
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-warning-primary",
+    "bg": "bg-active",
+    "worst": 4.72,
+    "at": "Light, Blue, Stone",
+    "known": null
+  },
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-success-primary",
+    "bg": "bg-primary",
+    "worst": 4.94,
+    "at": "Light, Blue, Neutral",
+    "known": null
+  },
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-success-primary",
+    "bg": "bg-primary-alt",
+    "worst": 4.94,
+    "at": "Light, Blue, Neutral",
+    "known": null
+  },
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-success-primary",
+    "bg": "bg-primary-hover",
+    "worst": 4.73,
+    "at": "Light, Blue, Stone",
+    "known": null
+  },
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-success-primary",
+    "bg": "bg-secondary",
+    "worst": 4.73,
+    "at": "Light, Blue, Stone",
+    "known": null
+  },
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-success-primary",
+    "bg": "bg-secondary-alt",
+    "worst": 4.73,
+    "at": "Light, Blue, Stone",
+    "known": null
+  },
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-success-primary",
+    "bg": "bg-active",
+    "worst": 4.73,
+    "at": "Light, Blue, Stone",
+    "known": null
+  },
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-info-primary",
+    "bg": "bg-primary",
+    "worst": 5.24,
+    "at": "Light, Blue, Neutral",
+    "known": null
+  },
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-info-primary",
+    "bg": "bg-primary-alt",
+    "worst": 5.24,
+    "at": "Light, Blue, Neutral",
+    "known": null
+  },
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-info-primary",
+    "bg": "bg-primary-hover",
+    "worst": 5.02,
+    "at": "Light, Blue, Stone",
+    "known": null
+  },
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-info-primary",
+    "bg": "bg-secondary",
+    "worst": 5.02,
+    "at": "Light, Blue, Stone",
+    "known": null
+  },
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-info-primary",
+    "bg": "bg-secondary-alt",
+    "worst": 5.02,
+    "at": "Light, Blue, Stone",
+    "known": null
+  },
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-info-primary",
+    "bg": "bg-secondary-hover",
+    "worst": 4.66,
+    "at": "Light, Blue, Taupe",
+    "known": null
+  },
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-info-primary",
+    "bg": "bg-tertiary",
+    "worst": 4.66,
+    "at": "Light, Blue, Taupe",
+    "known": null
+  },
+  {
+    "rule": "T1",
+    "min": 4.5,
+    "fg": "text-info-primary",
+    "bg": "bg-active",
+    "worst": 5.02,
+    "at": "Light, Blue, Stone",
+    "known": null
+  },
+  {
+    "rule": "T2",
+    "min": 4.5,
+    "fg": "text-error-primary",
+    "bg": "bg-error-primary",
+    "worst": 5.59,
+    "at": "Dark, Blue, Neutral",
+    "known": null
+  },
+  {
+    "rule": "T2",
+    "min": 4.5,
+    "fg": "text-warning-primary",
+    "bg": "bg-warning-primary",
+    "worst": 4.76,
+    "at": "Light, Blue, Neutral",
+    "known": null
+  },
+  {
+    "rule": "T2",
+    "min": 4.5,
+    "fg": "text-success-primary",
+    "bg": "bg-success-primary",
+    "worst": 4.72,
+    "at": "Light, Blue, Neutral",
+    "known": null
+  },
+  {
+    "rule": "T2",
+    "min": 4.5,
+    "fg": "text-info-primary",
+    "bg": "bg-info-primary",
+    "worst": 4.82,
+    "at": "Light, Blue, Neutral",
+    "known": null
+  },
+  {
+    "rule": "T2",
+    "min": 4.5,
+    "fg": "text-brand-secondary",
+    "bg": "bg-brand-primary",
+    "worst": 4.72,
+    "at": "Light, Green, Neutral",
+    "known": null
+  },
+  {
+    "rule": "T3",
+    "min": 4.5,
+    "fg": "text-brand-primary",
+    "bg": "bg-brand-primary",
+    "worst": 8.38,
+    "at": "Light, Yellow, Neutral",
+    "known": null
+  },
+  {
+    "rule": "T3",
+    "min": 4.5,
+    "fg": "text-brand-primary",
+    "bg": "bg-selected",
+    "worst": 8.38,
+    "at": "Light, Yellow, Neutral",
+    "known": null
+  },
+  {
+    "rule": "T3",
+    "min": 4.5,
+    "fg": "text-brand-secondary",
+    "bg": "bg-brand-primary",
+    "worst": 4.72,
+    "at": "Light, Green, Neutral",
+    "known": null
+  },
+  {
+    "rule": "T3",
+    "min": 4.5,
+    "fg": "text-brand-secondary",
+    "bg": "bg-selected",
+    "worst": 4.72,
+    "at": "Light, Green, Neutral",
+    "known": null
+  },
+  {
+    "rule": "T3",
+    "min": 4.5,
+    "fg": "text-brand-tertiary",
+    "bg": "bg-brand-primary",
+    "worst": 4.72,
+    "at": "Light, Green, Neutral",
+    "known": null
+  },
+  {
+    "rule": "T3",
+    "min": 4.5,
+    "fg": "text-brand-tertiary",
+    "bg": "bg-selected",
+    "worst": 4.72,
+    "at": "Light, Green, Neutral",
+    "known": null
+  },
+  {
+    "rule": "T3",
+    "min": 4.5,
+    "fg": "text-primary",
+    "bg": "bg-brand-primary",
+    "worst": 12.84,
+    "at": "Dark, Cyan, Stone",
+    "known": null
+  },
+  {
+    "rule": "T3",
+    "min": 4.5,
+    "fg": "text-primary",
+    "bg": "bg-selected",
+    "worst": 12.84,
+    "at": "Dark, Cyan, Stone",
+    "known": null
+  },
+  {
+    "rule": "T3",
+    "min": 4.5,
+    "fg": "text-secondary",
+    "bg": "bg-brand-primary",
+    "worst": 8.57,
+    "at": "Light, Rose, Olive",
+    "known": null
+  },
+  {
+    "rule": "T3",
+    "min": 4.5,
+    "fg": "text-secondary",
+    "bg": "bg-selected",
+    "worst": 8.57,
+    "at": "Light, Rose, Olive",
+    "known": null
+  },
+  {
+    "rule": "T4",
+    "min": 4.5,
+    "fg": "text-on-brand-solid",
+    "bg": "bg-brand-solid",
+    "worst": 4.52,
+    "at": "Light, Rose, Neutral",
+    "known": null
+  },
+  {
+    "rule": "T4",
+    "min": 4.5,
+    "fg": "text-on-brand-solid",
+    "bg": "bg-brand-solid-hover",
+    "worst": 6.03,
+    "at": "Light, Rose, Neutral",
+    "known": null
+  },
+  {
+    "rule": "T4",
+    "min": 4.5,
+    "fg": "text-on-brand-solid",
+    "bg": "bg-brand-solid-pressed",
+    "worst": 4.68,
+    "at": "Light, Amber, Neutral",
+    "known": null
+  },
+  {
+    "rule": "T5",
+    "min": 4.5,
+    "fg": "text-white",
+    "bg": "bg-primary-solid",
+    "worst": 14.27,
+    "at": "Dark, Blue, Olive",
+    "known": null
+  },
+  {
+    "rule": "T5",
+    "min": 4.5,
+    "fg": "text-white",
+    "bg": "bg-secondary-solid",
+    "worst": 6.9,
+    "at": "Light, Blue, Olive",
+    "known": null
+  },
+  {
+    "rule": "T5",
+    "min": 4.5,
+    "fg": "text-white",
+    "bg": "bg-error-solid",
+    "worst": 4.76,
+    "at": "Light, Blue, Neutral",
+    "known": null
+  },
+  {
+    "rule": "T5",
+    "min": 4.5,
+    "fg": "text-white",
+    "bg": "bg-error-solid-hover",
+    "worst": 6.42,
+    "at": "Light, Blue, Neutral",
+    "known": null
+  },
+  {
+    "rule": "T5",
+    "min": 4.5,
+    "fg": "text-white",
+    "bg": "bg-error-solid-pressed",
+    "worst": 8.35,
+    "at": "Light, Blue, Neutral",
+    "known": null
+  },
+  {
+    "rule": "T5",
+    "min": 4.5,
+    "fg": "text-white",
+    "bg": "bg-warning-solid",
+    "worst": 4.93,
+    "at": "Light, Blue, Neutral",
+    "known": null
+  },
+  {
+    "rule": "T5",
+    "min": 4.5,
+    "fg": "text-white",
+    "bg": "bg-success-solid",
+    "worst": 4.94,
+    "at": "Light, Blue, Neutral",
+    "known": null
+  },
+  {
+    "rule": "T5",
+    "min": 4.5,
+    "fg": "text-white",
+    "bg": "bg-info-solid",
+    "worst": 5.24,
+    "at": "Light, Blue, Neutral",
+    "known": null
+  },
+  {
+    "rule": "T6",
+    "min": 4.5,
+    "fg": "text-primary-on-inverse",
+    "bg": "bg-inverse-solid",
+    "worst": 14.27,
+    "at": "Light, Blue, Olive",
+    "known": null
+  },
+  {
+    "rule": "T6",
+    "min": 4.5,
+    "fg": "text-primary-on-inverse",
+    "bg": "bg-inverse-solid-hover",
+    "worst": 16.94,
+    "at": "Light, Blue, Olive",
+    "known": null
+  },
+  {
+    "rule": "T6",
+    "min": 4.5,
+    "fg": "text-primary-on-inverse",
+    "bg": "bg-inverse-solid-pressed",
+    "worst": 13.78,
+    "at": "Dark, Blue, Olive",
+    "known": null
+  },
+  {
+    "rule": "T7",
+    "min": 4.5,
+    "fg": "text-primary-on-brand",
+    "bg": "bg-brand-section",
+    "worst": 6.84,
+    "at": "Light, Yellow, Neutral",
+    "known": null
+  },
+  {
+    "rule": "T7",
+    "min": 4.5,
+    "fg": "text-primary-on-brand",
+    "bg": "bg-brand-section-subtle",
+    "worst": 4.93,
+    "at": "Light, Yellow, Neutral",
+    "known": null
+  },
+  {
+    "rule": "T7",
+    "min": 4.5,
+    "fg": "text-secondary-on-brand",
+    "bg": "bg-brand-section",
+    "worst": 6.36,
+    "at": "Light, Amber, Neutral",
+    "known": null
+  },
+  {
+    "rule": "T7",
+    "min": 4.5,
+    "fg": "text-secondary-on-brand",
+    "bg": "bg-brand-section-subtle",
+    "worst": 4.5,
+    "at": "Light, Green, Neutral",
+    "known": null
+  },
+  {
+    "rule": "T7",
+    "min": 4.5,
+    "fg": "text-tertiary-on-brand",
+    "bg": "bg-brand-section",
+    "worst": 6.36,
+    "at": "Light, Amber, Neutral",
+    "known": null
+  },
+  {
+    "rule": "T7",
+    "min": 4.5,
+    "fg": "text-tertiary-on-brand",
+    "bg": "bg-brand-section-subtle",
+    "worst": 4.5,
+    "at": "Light, Green, Neutral",
+    "known": null
+  },
+  {
+    "rule": "T7",
+    "min": 4.5,
+    "fg": "text-quaternary-on-brand",
+    "bg": "bg-brand-section",
+    "worst": 5.41,
+    "at": "Light, Orange, Neutral",
+    "known": null
+  },
+  {
+    "rule": "N1",
+    "min": 3,
+    "fg": "fg-primary",
+    "bg": "bg-primary",
+    "worst": 16.94,
+    "at": "Light, Blue, Olive",
+    "known": null
+  },
+  {
+    "rule": "N1",
+    "min": 3,
+    "fg": "fg-primary",
+    "bg": "bg-secondary",
+    "worst": 16.35,
+    "at": "Light, Blue, Olive",
+    "known": null
+  },
+  {
+    "rule": "N1",
+    "min": 3,
+    "fg": "fg-primary",
+    "bg": "bg-secondary-hover",
+    "worst": 14.27,
+    "at": "Dark, Blue, Olive",
+    "known": null
+  },
+  {
+    "rule": "N1",
+    "min": 3,
+    "fg": "fg-primary",
+    "bg": "bg-tertiary",
+    "worst": 14.27,
+    "at": "Dark, Blue, Olive",
+    "known": null
+  },
+  {
+    "rule": "N1",
+    "min": 3,
+    "fg": "fg-secondary",
+    "bg": "bg-primary",
+    "worst": 9.42,
+    "at": "Light, Blue, Olive",
+    "known": null
+  },
+  {
+    "rule": "N1",
+    "min": 3,
+    "fg": "fg-secondary",
+    "bg": "bg-secondary",
+    "worst": 9.09,
+    "at": "Light, Blue, Olive",
+    "known": null
+  },
+  {
+    "rule": "N1",
+    "min": 3,
+    "fg": "fg-secondary",
+    "bg": "bg-secondary-hover",
+    "worst": 8.54,
+    "at": "Light, Blue, Olive",
+    "known": null
+  },
+  {
+    "rule": "N1",
+    "min": 3,
+    "fg": "fg-secondary",
+    "bg": "bg-tertiary",
+    "worst": 8.54,
+    "at": "Light, Blue, Olive",
+    "known": null
+  },
+  {
+    "rule": "N1",
+    "min": 3,
+    "fg": "fg-secondary-hover",
+    "bg": "bg-primary",
+    "worst": 14.27,
+    "at": "Light, Blue, Olive",
+    "known": null
+  },
+  {
+    "rule": "N1",
+    "min": 3,
+    "fg": "fg-secondary-hover",
+    "bg": "bg-secondary",
+    "worst": 13.77,
+    "at": "Light, Blue, Olive",
+    "known": null
+  },
+  {
+    "rule": "N1",
+    "min": 3,
+    "fg": "fg-secondary-hover",
+    "bg": "bg-secondary-hover",
+    "worst": 11.61,
+    "at": "Dark, Blue, Olive",
+    "known": null
+  },
+  {
+    "rule": "N1",
+    "min": 3,
+    "fg": "fg-secondary-hover",
+    "bg": "bg-tertiary",
+    "worst": 11.61,
+    "at": "Dark, Blue, Olive",
+    "known": null
+  },
+  {
+    "rule": "N1",
+    "min": 3,
+    "fg": "fg-tertiary",
+    "bg": "bg-primary",
+    "worst": 6.9,
+    "at": "Light, Blue, Olive",
+    "known": null
+  },
+  {
+    "rule": "N1",
+    "min": 3,
+    "fg": "fg-tertiary",
+    "bg": "bg-secondary",
+    "worst": 6.66,
+    "at": "Light, Blue, Olive",
+    "known": null
+  },
+  {
+    "rule": "N1",
+    "min": 3,
+    "fg": "fg-tertiary",
+    "bg": "bg-secondary-hover",
+    "worst": 5.85,
+    "at": "Dark, Blue, Neutral",
+    "known": null
+  },
+  {
+    "rule": "N1",
+    "min": 3,
+    "fg": "fg-tertiary",
+    "bg": "bg-tertiary",
+    "worst": 5.85,
+    "at": "Dark, Blue, Neutral",
+    "known": null
+  },
+  {
+    "rule": "N1",
+    "min": 3,
+    "fg": "fg-tertiary-hover",
+    "bg": "bg-primary",
+    "worst": 9.42,
+    "at": "Light, Blue, Olive",
+    "known": null
+  },
+  {
+    "rule": "N1",
+    "min": 3,
+    "fg": "fg-tertiary-hover",
+    "bg": "bg-secondary",
+    "worst": 9.09,
+    "at": "Light, Blue, Olive",
+    "known": null
+  },
+  {
+    "rule": "N1",
+    "min": 3,
+    "fg": "fg-tertiary-hover",
+    "bg": "bg-secondary-hover",
+    "worst": 8.54,
+    "at": "Light, Blue, Olive",
+    "known": null
+  },
+  {
+    "rule": "N1",
+    "min": 3,
+    "fg": "fg-tertiary-hover",
+    "bg": "bg-tertiary",
+    "worst": 8.54,
+    "at": "Light, Blue, Olive",
+    "known": null
+  },
+  {
+    "rule": "N1",
+    "min": 3,
+    "fg": "fg-quaternary",
+    "bg": "bg-primary",
+    "worst": 3.98,
+    "at": "Dark, Blue, Taupe",
+    "known": null
+  },
+  {
+    "rule": "N1",
+    "min": 3,
+    "fg": "fg-quaternary",
+    "bg": "bg-secondary",
+    "worst": 3.54,
+    "at": "Dark, Blue, Taupe",
+    "known": null
+  },
+  {
+    "rule": "N1",
+    "min": 3,
+    "fg": "fg-quaternary",
+    "bg": "bg-secondary-hover",
+    "worst": 3.07,
+    "at": "Dark, Blue, Taupe",
+    "known": null
+  },
+  {
+    "rule": "N1",
+    "min": 3,
+    "fg": "fg-quaternary",
+    "bg": "bg-tertiary",
+    "worst": 3.07,
+    "at": "Dark, Blue, Taupe",
+    "known": null
+  },
+  {
+    "rule": "N1",
+    "min": 3,
+    "fg": "fg-quaternary-hover",
+    "bg": "bg-primary",
+    "worst": 6.9,
+    "at": "Light, Blue, Olive",
+    "known": null
+  },
+  {
+    "rule": "N1",
+    "min": 3,
+    "fg": "fg-quaternary-hover",
+    "bg": "bg-secondary",
+    "worst": 6.66,
+    "at": "Light, Blue, Olive",
+    "known": null
+  },
+  {
+    "rule": "N1",
+    "min": 3,
+    "fg": "fg-quaternary-hover",
+    "bg": "bg-secondary-hover",
+    "worst": 5.85,
+    "at": "Dark, Blue, Neutral",
+    "known": null
+  },
+  {
+    "rule": "N1",
+    "min": 3,
+    "fg": "fg-quaternary-hover",
+    "bg": "bg-tertiary",
+    "worst": 5.85,
+    "at": "Dark, Blue, Neutral",
+    "known": null
+  },
+  {
+    "rule": "N1",
+    "min": 3,
+    "fg": "fg-brand-primary",
+    "bg": "bg-primary",
+    "worst": 4.44,
+    "at": "Dark, Violet, Olive",
+    "known": null
+  },
+  {
+    "rule": "N1",
+    "min": 3,
+    "fg": "fg-brand-primary",
+    "bg": "bg-secondary",
+    "worst": 3.84,
+    "at": "Dark, Violet, Olive",
+    "known": null
+  },
+  {
+    "rule": "N1",
+    "min": 3,
+    "fg": "fg-brand-primary",
+    "bg": "bg-secondary-hover",
+    "worst": 3.24,
+    "at": "Dark, Violet, Olive",
+    "known": null
+  },
+  {
+    "rule": "N1",
+    "min": 3,
+    "fg": "fg-brand-primary",
+    "bg": "bg-tertiary",
+    "worst": 3.24,
+    "at": "Dark, Violet, Olive",
+    "known": null
+  },
+  {
+    "rule": "N1",
+    "min": 3,
+    "fg": "fg-brand-secondary",
+    "bg": "bg-primary",
+    "worst": 4.93,
+    "at": "Light, Yellow, Neutral",
+    "known": null
+  },
+  {
+    "rule": "N1",
+    "min": 3,
+    "fg": "fg-brand-secondary",
+    "bg": "bg-secondary",
+    "worst": 4.72,
+    "at": "Light, Yellow, Stone",
+    "known": null
+  },
+  {
+    "rule": "N1",
+    "min": 3,
+    "fg": "fg-brand-secondary",
+    "bg": "bg-secondary-hover",
+    "worst": 4.38,
+    "at": "Light, Yellow, Taupe",
+    "known": null
+  },
+  {
+    "rule": "N1",
+    "min": 3,
+    "fg": "fg-brand-secondary",
+    "bg": "bg-tertiary",
+    "worst": 4.38,
+    "at": "Light, Yellow, Taupe",
+    "known": null
+  },
+  {
+    "rule": "N1",
+    "min": 3,
+    "fg": "fg-brand-secondary-hover",
+    "bg": "bg-primary",
+    "worst": 6.84,
+    "at": "Light, Yellow, Neutral",
+    "known": null
+  },
+  {
+    "rule": "N1",
+    "min": 3,
+    "fg": "fg-brand-secondary-hover",
+    "bg": "bg-secondary",
+    "worst": 6.54,
+    "at": "Light, Yellow, Stone",
+    "known": null
+  },
+  {
+    "rule": "N1",
+    "min": 3,
+    "fg": "fg-brand-secondary-hover",
+    "bg": "bg-secondary-hover",
+    "worst": 6.07,
+    "at": "Light, Yellow, Taupe",
+    "known": null
+  },
+  {
+    "rule": "N1",
+    "min": 3,
+    "fg": "fg-brand-secondary-hover",
+    "bg": "bg-tertiary",
+    "worst": 6.07,
+    "at": "Light, Yellow, Taupe",
+    "known": null
+  },
+  {
+    "rule": "N1",
+    "min": 3,
+    "fg": "fg-error-primary",
+    "bg": "bg-primary",
+    "worst": 4.76,
+    "at": "Light, Blue, Neutral",
+    "known": null
+  },
+  {
+    "rule": "N1",
+    "min": 3,
+    "fg": "fg-error-primary",
+    "bg": "bg-secondary",
+    "worst": 4.56,
+    "at": "Light, Blue, Stone",
+    "known": null
+  },
+  {
+    "rule": "N1",
+    "min": 3,
+    "fg": "fg-error-primary",
+    "bg": "bg-secondary-hover",
+    "worst": 4.23,
+    "at": "Light, Blue, Taupe",
+    "known": null
+  },
+  {
+    "rule": "N1",
+    "min": 3,
+    "fg": "fg-error-primary",
+    "bg": "bg-tertiary",
+    "worst": 4.23,
+    "at": "Light, Blue, Taupe",
+    "known": null
+  },
+  {
+    "rule": "N1",
+    "min": 3,
+    "fg": "fg-error-secondary",
+    "bg": "bg-primary",
+    "worst": 3.8,
+    "at": "Light, Blue, Neutral",
+    "known": null
+  },
+  {
+    "rule": "N1",
+    "min": 3,
+    "fg": "fg-error-secondary",
+    "bg": "bg-secondary",
+    "worst": 3.64,
+    "at": "Light, Blue, Stone",
+    "known": null
+  },
+  {
+    "rule": "N1",
+    "min": 3,
+    "fg": "fg-error-secondary",
+    "bg": "bg-secondary-hover",
+    "worst": 3.38,
+    "at": "Light, Blue, Taupe",
+    "known": null
+  },
+  {
+    "rule": "N1",
+    "min": 3,
+    "fg": "fg-error-secondary",
+    "bg": "bg-tertiary",
+    "worst": 3.38,
+    "at": "Light, Blue, Taupe",
+    "known": null
+  },
+  {
+    "rule": "N1",
+    "min": 3,
+    "fg": "fg-warning-primary",
+    "bg": "bg-primary",
+    "worst": 4.93,
+    "at": "Light, Blue, Neutral",
+    "known": null
+  },
+  {
+    "rule": "N1",
+    "min": 3,
+    "fg": "fg-warning-primary",
+    "bg": "bg-secondary",
+    "worst": 4.72,
+    "at": "Light, Blue, Stone",
+    "known": null
+  },
+  {
+    "rule": "N1",
+    "min": 3,
+    "fg": "fg-warning-primary",
+    "bg": "bg-secondary-hover",
+    "worst": 4.38,
+    "at": "Light, Blue, Taupe",
+    "known": null
+  },
+  {
+    "rule": "N1",
+    "min": 3,
+    "fg": "fg-warning-primary",
+    "bg": "bg-tertiary",
+    "worst": 4.38,
+    "at": "Light, Blue, Taupe",
+    "known": null
+  },
+  {
+    "rule": "N1",
+    "min": 3,
+    "fg": "fg-warning-secondary",
+    "bg": "bg-primary",
+    "worst": 4.93,
+    "at": "Light, Blue, Neutral",
+    "known": null
+  },
+  {
+    "rule": "N1",
+    "min": 3,
+    "fg": "fg-warning-secondary",
+    "bg": "bg-secondary",
+    "worst": 4.72,
+    "at": "Light, Blue, Stone",
+    "known": null
+  },
+  {
+    "rule": "N1",
+    "min": 3,
+    "fg": "fg-warning-secondary",
+    "bg": "bg-secondary-hover",
+    "worst": 4.38,
+    "at": "Light, Blue, Taupe",
+    "known": null
+  },
+  {
+    "rule": "N1",
+    "min": 3,
+    "fg": "fg-warning-secondary",
+    "bg": "bg-tertiary",
+    "worst": 4.38,
+    "at": "Light, Blue, Taupe",
+    "known": null
+  },
+  {
+    "rule": "N1",
+    "min": 3,
+    "fg": "fg-success-primary",
+    "bg": "bg-primary",
+    "worst": 4.94,
+    "at": "Light, Blue, Neutral",
+    "known": null
+  },
+  {
+    "rule": "N1",
+    "min": 3,
+    "fg": "fg-success-primary",
+    "bg": "bg-secondary",
+    "worst": 4.73,
+    "at": "Light, Blue, Stone",
+    "known": null
+  },
+  {
+    "rule": "N1",
+    "min": 3,
+    "fg": "fg-success-primary",
+    "bg": "bg-secondary-hover",
+    "worst": 4.39,
+    "at": "Light, Blue, Taupe",
+    "known": null
+  },
+  {
+    "rule": "N1",
+    "min": 3,
+    "fg": "fg-success-primary",
+    "bg": "bg-tertiary",
+    "worst": 4.39,
+    "at": "Light, Blue, Taupe",
+    "known": null
+  },
+  {
+    "rule": "N1",
+    "min": 3,
+    "fg": "fg-success-secondary",
+    "bg": "bg-primary",
+    "worst": 4.94,
+    "at": "Light, Blue, Neutral",
+    "known": null
+  },
+  {
+    "rule": "N1",
+    "min": 3,
+    "fg": "fg-success-secondary",
+    "bg": "bg-secondary",
+    "worst": 4.73,
+    "at": "Light, Blue, Stone",
+    "known": null
+  },
+  {
+    "rule": "N1",
+    "min": 3,
+    "fg": "fg-success-secondary",
+    "bg": "bg-secondary-hover",
+    "worst": 4.39,
+    "at": "Light, Blue, Taupe",
+    "known": null
+  },
+  {
+    "rule": "N1",
+    "min": 3,
+    "fg": "fg-success-secondary",
+    "bg": "bg-tertiary",
+    "worst": 4.39,
+    "at": "Light, Blue, Taupe",
+    "known": null
+  },
+  {
+    "rule": "N1",
+    "min": 3,
+    "fg": "fg-info-primary",
+    "bg": "bg-primary",
+    "worst": 5.2,
+    "at": "Dark, Blue, Olive",
+    "known": null
+  },
+  {
+    "rule": "N1",
+    "min": 3,
+    "fg": "fg-info-primary",
+    "bg": "bg-secondary",
+    "worst": 4.5,
+    "at": "Dark, Blue, Olive",
+    "known": null
+  },
+  {
+    "rule": "N1",
+    "min": 3,
+    "fg": "fg-info-primary",
+    "bg": "bg-secondary-hover",
+    "worst": 3.79,
+    "at": "Dark, Blue, Olive",
+    "known": null
+  },
+  {
+    "rule": "N1",
+    "min": 3,
+    "fg": "fg-info-primary",
+    "bg": "bg-tertiary",
+    "worst": 3.79,
+    "at": "Dark, Blue, Olive",
+    "known": null
+  },
+  {
+    "rule": "N1",
+    "min": 3,
+    "fg": "fg-info-secondary",
+    "bg": "bg-primary",
+    "worst": 3.76,
+    "at": "Light, Blue, Neutral",
+    "known": null
+  },
+  {
+    "rule": "N1",
+    "min": 3,
+    "fg": "fg-info-secondary",
+    "bg": "bg-secondary",
+    "worst": 3.6,
+    "at": "Light, Blue, Stone",
+    "known": null
+  },
+  {
+    "rule": "N1",
+    "min": 3,
+    "fg": "fg-info-secondary",
+    "bg": "bg-secondary-hover",
+    "worst": 3.34,
+    "at": "Light, Blue, Taupe",
+    "known": null
+  },
+  {
+    "rule": "N1",
+    "min": 3,
+    "fg": "fg-info-secondary",
+    "bg": "bg-tertiary",
+    "worst": 3.34,
+    "at": "Light, Blue, Taupe",
+    "known": null
+  },
+  {
+    "rule": "N2",
+    "min": 3,
+    "fg": "fg-on-brand-solid",
+    "bg": "bg-brand-solid",
+    "worst": 4.52,
+    "at": "Light, Rose, Neutral",
+    "known": null
+  },
+  {
+    "rule": "N2",
+    "min": 3,
+    "fg": "fg-on-brand-solid",
+    "bg": "bg-brand-solid-hover",
+    "worst": 6.03,
+    "at": "Light, Rose, Neutral",
+    "known": null
+  },
+  {
+    "rule": "N2",
+    "min": 3,
+    "fg": "fg-on-brand-control",
+    "bg": "bg-brand-control",
+    "worst": 3.06,
+    "at": "Dark, Lime, Neutral",
+    "known": null
+  },
+  {
+    "rule": "N2",
+    "min": 3,
+    "fg": "fg-on-brand-control",
+    "bg": "bg-brand-control-hover",
+    "worst": 4.52,
+    "at": "Dark, Rose, Neutral",
+    "known": null
+  },
+  {
+    "rule": "N2",
+    "min": 3,
+    "fg": "fg-primary-on-inverse",
+    "bg": "bg-inverse-solid",
+    "worst": 14.27,
+    "at": "Light, Blue, Olive",
+    "known": null
+  },
+  {
+    "rule": "N2",
+    "min": 3,
+    "fg": "fg-white",
+    "bg": "bg-error-solid",
+    "worst": 4.76,
+    "at": "Light, Blue, Neutral",
+    "known": null
+  },
+  {
+    "rule": "N3",
+    "min": 3,
+    "fg": "bg-brand-control",
+    "bg": "bg-primary",
+    "worst": 4.44,
+    "at": "Dark, Violet, Olive",
+    "known": null
+  },
+  {
+    "rule": "N3",
+    "min": 3,
+    "fg": "bg-brand-control",
+    "bg": "bg-secondary",
+    "worst": 3.84,
+    "at": "Dark, Violet, Olive",
+    "known": null
+  },
+  {
+    "rule": "N3",
+    "min": 3,
+    "fg": "bg-brand-control",
+    "bg": "bg-secondary-hover",
+    "worst": 3.24,
+    "at": "Dark, Violet, Olive",
+    "known": null
+  },
+  {
+    "rule": "N3",
+    "min": 3,
+    "fg": "bg-brand-control-hover",
+    "bg": "bg-primary",
+    "worst": 3.32,
+    "at": "Dark, Violet, Olive",
+    "known": null
+  },
+  {
+    "rule": "N3",
+    "min": 3,
+    "fg": "bg-brand-control-hover",
+    "bg": "bg-secondary",
+    "worst": 2.87,
+    "at": "Dark, Violet, Olive",
+    "known": "FB-13"
+  },
+  {
+    "rule": "N3",
+    "min": 3,
+    "fg": "bg-brand-control-hover",
+    "bg": "bg-secondary-hover",
+    "worst": 2.42,
+    "at": "Dark, Violet, Olive",
+    "known": "FB-13"
+  },
+  {
+    "rule": "N4",
+    "min": 3,
+    "fg": "border-brand",
+    "bg": "bg-primary",
+    "worst": 4.52,
+    "at": "Light, Rose, Neutral",
+    "known": null
+  },
+  {
+    "rule": "N4",
+    "min": 3,
+    "fg": "border-brand",
+    "bg": "bg-secondary",
+    "worst": 4.33,
+    "at": "Light, Rose, Stone",
+    "known": null
+  },
+  {
+    "rule": "N4",
+    "min": 3,
+    "fg": "border-error",
+    "bg": "bg-primary",
+    "worst": 3.8,
+    "at": "Light, Blue, Neutral",
+    "known": null
+  },
+  {
+    "rule": "N4",
+    "min": 3,
+    "fg": "border-error",
+    "bg": "bg-secondary",
+    "worst": 3.64,
+    "at": "Light, Blue, Stone",
+    "known": null
+  },
+  {
+    "rule": "N4",
+    "min": 3,
+    "fg": "border-error-hover",
+    "bg": "bg-primary",
+    "worst": 4.76,
+    "at": "Light, Blue, Neutral",
+    "known": null
+  },
+  {
+    "rule": "N4",
+    "min": 3,
+    "fg": "border-error-hover",
+    "bg": "bg-secondary",
+    "worst": 4.56,
+    "at": "Light, Blue, Stone",
+    "known": null
+  },
+  {
+    "rule": "N4",
+    "min": 3,
+    "fg": "border-info",
+    "bg": "bg-primary",
+    "worst": 3.76,
+    "at": "Light, Blue, Neutral",
+    "known": null
+  },
+  {
+    "rule": "N4",
+    "min": 3,
+    "fg": "border-info",
+    "bg": "bg-secondary",
+    "worst": 3.6,
+    "at": "Light, Blue, Stone",
+    "known": null
+  },
+  {
+    "rule": "N5",
+    "min": 3,
+    "fg": "focus-ring",
+    "bg": "bg-primary",
+    "worst": 4.44,
+    "at": "Dark, Violet, Olive",
+    "known": null
+  },
+  {
+    "rule": "N5",
+    "min": 3,
+    "fg": "focus-ring",
+    "bg": "bg-secondary",
+    "worst": 3.84,
+    "at": "Dark, Violet, Olive",
+    "known": null
+  },
+  {
+    "rule": "N5",
+    "min": 3,
+    "fg": "focus-ring",
+    "bg": "bg-secondary-hover",
+    "worst": 3.24,
+    "at": "Dark, Violet, Olive",
+    "known": null
+  },
+  {
+    "rule": "N5",
+    "min": 3,
+    "fg": "focus-ring",
+    "bg": "bg-tertiary",
+    "worst": 3.24,
+    "at": "Dark, Violet, Olive",
+    "known": null
+  },
+  {
+    "rule": "N5",
+    "min": 3,
+    "fg": "focus-ring-error",
+    "bg": "bg-primary",
+    "worst": 3.8,
+    "at": "Light, Blue, Neutral",
+    "known": null
+  },
+  {
+    "rule": "N5",
+    "min": 3,
+    "fg": "focus-ring-error",
+    "bg": "bg-secondary",
+    "worst": 3.64,
+    "at": "Light, Blue, Stone",
+    "known": null
+  },
+  {
+    "rule": "N5",
+    "min": 3,
+    "fg": "focus-ring-error",
+    "bg": "bg-secondary-hover",
+    "worst": 3.38,
+    "at": "Light, Blue, Taupe",
+    "known": null
+  },
+  {
+    "rule": "N5",
+    "min": 3,
+    "fg": "focus-ring-error",
+    "bg": "bg-tertiary",
+    "worst": 3.38,
+    "at": "Light, Blue, Taupe",
+    "known": null
+  },
+  {
+    "rule": "N6",
+    "min": 3,
+    "fg": "focus-ring-inverse",
+    "bg": "bg-primary",
+    "worst": 14.27,
+    "at": "Light, Blue, Olive",
+    "known": null
+  }
+]

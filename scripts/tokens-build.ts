@@ -1,0 +1,490 @@
+// pnpm tokens:build: tokens/*.json -> registry/healing/tokens/*.css và registry/healing/lib/cn-config.ts.
+// Theo docs/tokens-plan.md mục 3, 4, 6. Tên biến CSS lấy từ Code syntax (Web) trong Figma; thiếu thì dừng.
+//
+// Cách đổi chủ đề:
+// - Sáng, tối: màu 3. Color viết bằng light-dark(); thuộc tính color-scheme (.dark, [data-theme]) chọn vế.
+// - Brand, neutral: khối 3. Color khai báo lại trên [data-brand], [data-neutral], [data-theme] để khung con
+//   đổi chủ đề đúng như đặt mode trên frame trong Figma.
+// - Radius, font: [data-radius], [data-font]. Breakpoint: media query, mobile trước.
+import { mkdirSync, writeFileSync } from "node:fs"
+import { dirname, join } from "node:path"
+import {
+  loadTokens,
+  resolveColor,
+  splitAlias,
+  toHex,
+  type Collection,
+  type ModeValue,
+  type Token,
+} from "./lib/tokens.ts"
+
+const OUT = "registry/healing/tokens"
+const CN_OUT = "registry/healing/lib/cn-config.ts"
+const all = loadTokens()
+const col = (slug: string): Collection => {
+  const c = all.get(slug)
+  if (!c) throw new Error(`Thiếu tokens/${slug}.json`)
+  return c
+}
+
+// ---------- Kiểm tra đầu vào (tokens-plan mục 8) ----------
+const errors: string[] = []
+const bySyntax = new Map<string, Token>()
+for (const c of all.values())
+  for (const t of c.tokens.values()) {
+    if (t.type === "boolean") continue // BOOLEAN không sang CSS (FB-5)
+    if (!t.codeSyntax) errors.push(`Thiếu Code syntax: ${c.name} / ${t.path}`)
+    else if (!/^--[a-z0-9-]+$/.test(t.codeSyntax))
+      errors.push(`Code syntax sai dạng: ${t.codeSyntax}`)
+    else if (bySyntax.has(t.codeSyntax))
+      errors.push(`Code syntax trùng: ${t.codeSyntax}`)
+    else bySyntax.set(t.codeSyntax, t)
+  }
+
+function target(alias: string): Token {
+  const [slug, path] = splitAlias(alias)
+  const t = all.get(slug)?.tokens.get(path)
+  if (!t) throw new Error(`Alias trỏ tới biến không tồn tại: ${alias}`)
+  return t
+}
+
+// Mode -> slug thuộc tính HTML. Mode mới chưa có ở đây thì dừng.
+const MODE_SLUG: Record<string, Record<string, string>> = {
+  brand: Object.fromEntries(
+    col("brand").modes.map((m) => [m, m.toLowerCase()])
+  ),
+  neutral: Object.fromEntries(
+    col("neutral").modes.map((m) => [m, m.toLowerCase()])
+  ),
+  radius: { Default: "default", "Ultra rounded": "ultra-rounded" },
+  typography: Object.fromEntries(
+    col("typography").modes.map((m) => [
+      m,
+      m.toLowerCase().replace(/\s+/g, "-"),
+    ])
+  ),
+  tactile: Object.fromEntries(col("tactile").modes.map((m) => [m, m])),
+}
+const EXPECTED_MODES: Record<string, string[]> = {
+  color: ["Light", "Dark"],
+  breakpoint: ["Desktop", "Tablet", "Mobile"],
+  radius: ["Default", "Ultra rounded"],
+}
+for (const [slug, modes] of Object.entries(EXPECTED_MODES))
+  if (col(slug).modes.join() !== modes.join())
+    errors.push(
+      `${slug}: mode mới chưa có cách xuất (${col(slug).modes.join(", ")})`
+    )
+
+if (errors.length) {
+  console.error(errors.join("\n"))
+  process.exit(1)
+}
+
+// ---------- Giá trị ----------
+const FONT_WEIGHT: Record<string, number> = {
+  thin: 100,
+  hairline: 100,
+  extralight: 200,
+  ultralight: 200,
+  light: 300,
+  regular: 400,
+  normal: 400,
+  book: 400,
+  italic: 400,
+  oblique: 400,
+  medium: 500,
+  semibold: 600,
+  demibold: 600,
+  bold: 700,
+  extrabold: 800,
+  ultrabold: 800,
+  black: 900,
+  heavy: 900,
+}
+function fontWeight(style: string, where: string): number {
+  const key =
+    style
+      .toLowerCase()
+      .replace(/italic|oblique/g, "")
+      .replace(/[\s-]/g, "") || "regular"
+  const n = FONT_WEIGHT[key]
+  if (!n)
+    throw new Error(`Không quy đổi được font weight "${style}" (${where})`)
+  return n
+}
+
+const FONT_FALLBACK: Record<string, string> = {
+  "font-family-mono":
+    'ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace',
+}
+const SANS_FALLBACK =
+  'ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif'
+
+const rem = (px: number) => `${+(px / 16).toFixed(4)}rem`
+
+function unitFor(t: Token, n: number): string {
+  const cs = t.codeSyntax!
+  if (/^--(font-size|line-height)-/.test(cs)) return rem(n)
+  if (/^--duration-/.test(cs)) return `${n}ms`
+  if (/^--opacity-/.test(cs)) return `${n / 100}`
+  if (n === 0) return "0"
+  return `${n}px`
+}
+
+function value(t: Token, v: ModeValue): string {
+  if (typeof v === "string" && v.startsWith("{"))
+    return `var(${target(v).codeSyntax})`
+  if (typeof v === "object") {
+    const pct = +(v.alpha * 100).toFixed(2)
+    return `color-mix(in srgb, var(${target(v.$alias).codeSyntax}) ${pct}%, transparent)`
+  }
+  if (typeof v === "number") return unitFor(t, v)
+  if (typeof v === "boolean")
+    throw new Error(`Biến BOOLEAN không sang CSS: ${t.codeSyntax}`)
+  if (t.type === "color") return v.toLowerCase()
+  if (t.type === "fontFamily")
+    return `"${v}", ${FONT_FALLBACK[t.codeSyntax!.slice(2)] ?? SANS_FALLBACK}`
+  if (/^--font-weight-/.test(t.codeSyntax!))
+    return String(fontWeight(v, t.codeSyntax!))
+  return v
+}
+
+const decl = (t: Token, v: string) => `  ${t.codeSyntax}: ${v};`
+const block = (selector: string, lines: string[]) =>
+  lines.length ? `${selector} {\n${lines.join("\n")}\n}\n` : ""
+const header = (what: string) =>
+  `/* Sinh bởi pnpm tokens:build từ tokens/*.json (Figma [HL] Design System). Không sửa tay. */\n/* ${what} */\n\n`
+
+const files: Record<string, string> = {}
+const tokensOf = (slug: string) =>
+  [...col(slug).tokens.values()].filter((t) => t.type !== "boolean")
+const only = (t: Token) => Object.values(t.modes)[0]
+
+// 0. Primitives: hằng số, không sinh class.
+files["primitives.css"] =
+  header("0. Primitives") +
+  block(
+    ":root",
+    tokensOf("primitives").map((t) => decl(t, value(t, only(t))))
+  )
+
+// 1. Brand, 2. Neutral: mỗi mode một khối; mode đầu là mặc định ở :root.
+for (const slug of ["brand", "neutral"]) {
+  const c = col(slug)
+  files[`${slug}.css`] =
+    header(`${c.name}: data-${slug}`) +
+    c.modes
+      .map((m, i) => {
+        const sel = `[data-${slug}="${MODE_SLUG[slug][m]}"]`
+        return block(
+          i === 0 ? `:root, ${sel}` : sel,
+          tokensOf(slug).map((t) => decl(t, value(t, t.modes[m])))
+        )
+      })
+      .join("\n")
+}
+
+// 3. Color: một khối light-dark(), khai báo lại trên mọi phần tử đổi chủ đề.
+const SEMANTIC_SCOPE = ":root, [data-theme], [data-brand], [data-neutral]"
+const lightDark = (t: Token) => {
+  const l = value(t, t.modes.Light)
+  const d = value(t, t.modes.Dark)
+  return l === d ? l : `light-dark(${l}, ${d})`
+}
+files["color.css"] =
+  header(
+    "3. Color: sáng, tối bằng color-scheme; khai báo lại để khung con đổi brand, neutral"
+  ) +
+  `:root, [data-theme="light"] {\n  color-scheme: light;\n}\n\n.dark, [data-theme="dark"] {\n  color-scheme: dark;\n}\n\n` +
+  block(
+    SEMANTIC_SCOPE,
+    tokensOf("color").map((t) => decl(t, lightDark(t)))
+  )
+
+// 4.1 Spacing, 4.3 Width, 4.4 Size, 4.5 Motion: một mode.
+files["dimension.css"] =
+  header("4.1 Spacing, 4.3 Width, 4.4 Size, 4.5 Motion") +
+  block(
+    ":root",
+    ["spacing", "width", "size", "motion"].flatMap((s) =>
+      tokensOf(s).map((t) => decl(t, value(t, only(t))))
+    )
+  )
+
+// 4.2 Radius: data-radius.
+{
+  const c = col("radius")
+  files["radius.css"] =
+    header("4.2 Radius: data-radius") +
+    c.modes
+      .map((m, i) => {
+        const sel = `[data-radius="${MODE_SLUG.radius[m]}"]`
+        const toks = tokensOf("radius").filter(
+          (t) => i === 0 || t.modes[m] !== t.modes[c.modes[0]]
+        )
+        return block(
+          i === 0 ? `:root, ${sel}` : sel,
+          toks.map((t) => decl(t, value(t, t.modes[m])))
+        )
+      })
+      .join("\n")
+}
+
+// 5. Breakpoint: mobile ở :root, tablet và desktop bằng media query (chỉ biến khác mức trước).
+{
+  const tablet = Number(only(bySyntax.get("--breakpoint-tablet")!))
+  const desktop = Number(only(bySyntax.get("--breakpoint-desktop")!))
+  const toks = tokensOf("breakpoint")
+  const changed = (m: string, prev: string) =>
+    toks.filter(
+      (t) => JSON.stringify(t.modes[m]) !== JSON.stringify(t.modes[prev])
+    )
+  files["breakpoint.css"] =
+    header(
+      `5. Breakpoint: Mobile mặc định, Tablet từ ${tablet}px, Desktop từ ${desktop}px`
+    ) +
+    block(
+      ":root",
+      toks.map((t) => decl(t, value(t, t.modes.Mobile)))
+    ) +
+    `\n@media (width >= ${tablet}px) {\n` +
+    block(
+      ":root",
+      changed("Tablet", "Mobile").map(
+        (t) => "  " + decl(t, value(t, t.modes.Tablet))
+      )
+    )
+      .replace(/^/gm, "  ")
+      .trimEnd() +
+    `\n}\n\n@media (width >= ${desktop}px) {\n` +
+    block(
+      ":root",
+      changed("Desktop", "Tablet").map(
+        (t) => "  " + decl(t, value(t, t.modes.Desktop))
+      )
+    )
+      .replace(/^/gm, "  ")
+      .trimEnd() +
+    "\n}\n"
+}
+
+// 6. Typography: data-font. Font weight quy đổi tên style sang số (FB-4).
+{
+  const c = col("typography")
+  files["typography.css"] =
+    header(
+      "6. Typography: data-font. Font weight là số; biến *-italic cần thêm font-style: italic"
+    ) +
+    c.modes
+      .map((m, i) => {
+        const sel = `[data-font="${MODE_SLUG.typography[m]}"]`
+        return block(
+          i === 0 ? `:root, ${sel}` : sel,
+          tokensOf("typography").map((t) => decl(t, value(t, t.modes[m])))
+        )
+      })
+      .join("\n")
+}
+
+// 4.7 Button: token cấp component, không sinh class; khai báo lại như 3. Color vì trỏ vào màu semantic.
+files["components/button.css"] =
+  header("4.7 Button (style kẹo bóng): token cấp component, không sinh class") +
+  block(
+    SEMANTIC_SCOPE,
+    tokensOf("button").map((t) => decl(t, value(t, only(t))))
+  )
+
+// 4.6 Tactile: theo data-tactile-tone trên component.
+{
+  const c = col("tactile")
+  files["components/tactile.css"] =
+    header("4.6 Tactile: đặt data-tactile-tone trên component") +
+    c.modes
+      .map((m) =>
+        block(
+          `[data-tactile-tone="${MODE_SLUG.tactile[m]}"]`,
+          tokensOf("tactile").map((t) => decl(t, value(t, t.modes[m])))
+        )
+      )
+      .join("\n")
+}
+
+// ---------- Lớp Tailwind (tokens-plan mục 4) ----------
+// Màu sinh class: Colors/* (trừ bóng), Utility, Alpha. Nhóm Component colors còn lại là token cấp component (FB-3).
+const isClassColor = (t: Token) =>
+  /^Colors\/(Text|Border|Foreground|Background|Chart)\//.test(t.path) ||
+  /^Colors\/Effects\/Focus rings\//.test(t.path) ||
+  /^Component colors\/(Utility|Alpha)\//.test(t.path)
+const classColors = tokensOf("color").filter(isClassColor)
+const defaults = {
+  color: "Light",
+  brand: col("brand").modes[0],
+  neutral: col("neutral").modes[0],
+}
+const lightHex = (t: Token) =>
+  toHex(resolveColor(all, "color", t.path, defaults))
+
+const spacingNames = tokensOf("spacing")
+  .map((t) => t.codeSyntax!)
+  .filter((s) => s.startsWith("--spacing-"))
+const radiusNames = tokensOf("radius")
+  .map((t) => t.codeSyntax!)
+  .filter((s) => s.startsWith("--radius-"))
+const textNames = tokensOf("breakpoint")
+  .map((t) => t.codeSyntax!)
+  .filter((s) => s.startsWith("--font-size-"))
+  .map((s) => s.replace("--font-size-", ""))
+const easeNames = tokensOf("motion")
+  .map((t) => t.codeSyntax!)
+  .filter((s) => s.startsWith("--easing-"))
+const bp = (s: string) => `${Number(only(bySyntax.get(s)!))}px`
+
+files["theme.css"] =
+  header(
+    "Lớp Tailwind: class sinh từ token. reference: biến đã khai báo ở file khác, ở đây chỉ để Tailwind biết tên"
+  ) +
+  `@theme reference {\n  --color-*: initial;\n  --radius-*: initial;\n` +
+  classColors.map((t) => `  ${t.codeSyntax}: ${lightHex(t)};`).join("\n") +
+  "\n" +
+  spacingNames.map((s) => `  ${s}: var(${s});`).join("\n") +
+  "\n" +
+  radiusNames.map((s) => `  ${s}: var(${s});`).join("\n") +
+  "\n}\n\n" +
+  `@theme inline {\n  --text-*: initial;\n` +
+  textNames
+    .map(
+      (n) =>
+        `  --text-${n}: var(--font-size-${n});\n  --text-${n}--line-height: var(--line-height-${n});`
+    )
+    .join("\n") +
+  `\n  --font-sans: var(--font-family-body);\n  --font-body: var(--font-family-body);\n  --font-display: var(--font-family-display);\n  --font-mono: var(--font-family-mono);\n` +
+  easeNames
+    .map((s) => `  --ease-${s.replace("--easing-", "")}: var(${s});`)
+    .join("\n") +
+  "\n}\n\n" +
+  `@theme {\n  --breakpoint-*: initial;\n  --breakpoint-tablet: ${bp("--breakpoint-tablet")};\n  --breakpoint-desktop: ${bp("--breakpoint-desktop")};\n}\n`
+
+// Lớp alias shadcn mỏng (tokens-plan mục 6): chỉ để khung shadcn, Base UI chạy; component Healing UI không dùng.
+// inline: class trỏ thẳng vào token Healing nên đổi chủ đề ở khung con vẫn đúng.
+const SHADCN: [string, string][] = [
+  ["background", "bg-primary"],
+  ["foreground", "text-primary"],
+  ["card", "bg-primary"],
+  ["card-foreground", "text-primary"],
+  ["popover", "bg-primary"],
+  ["popover-foreground", "text-primary"],
+  ["primary", "bg-brand-solid"],
+  ["primary-foreground", "text-on-brand-solid"],
+  ["secondary", "bg-secondary"],
+  ["secondary-foreground", "text-secondary"],
+  ["muted", "bg-secondary"],
+  ["muted-foreground", "text-tertiary"],
+  ["accent", "bg-primary-hover"],
+  ["accent-foreground", "text-primary"],
+  ["destructive", "bg-error-solid"],
+  ["border", "border-secondary"],
+  ["input", "border-control"],
+  ["ring", "focus-ring"],
+  ["sidebar", "bg-secondary"],
+  ["sidebar-foreground", "text-secondary"],
+  ["sidebar-primary", "bg-brand-solid"],
+  ["sidebar-primary-foreground", "text-on-brand-solid"],
+  ["sidebar-accent", "bg-primary-hover"],
+  ["sidebar-accent-foreground", "text-primary"],
+  ["sidebar-border", "border-secondary"],
+  ["sidebar-ring", "focus-ring"],
+]
+for (const [, h] of SHADCN)
+  if (!bySyntax.has(`--color-${h}`))
+    throw new Error(`Alias shadcn trỏ tới token không có: --color-${h}`)
+files["aliases.css"] =
+  header(
+    "Lớp alias shadcn mỏng (docs/tokens-plan.md mục 6). chart-1..8 dùng thẳng tên Healing"
+  ) +
+  `@theme inline {\n` +
+  SHADCN.map(([s, h]) => `  --color-${s}: var(--color-${h});`).join("\n") +
+  `\n  --radius: var(--radius-lg);\n}\n`
+
+files["tokens.css"] =
+  header("File duy nhất app import (sau tailwindcss)") +
+  [
+    "primitives",
+    "brand",
+    "neutral",
+    "color",
+    "dimension",
+    "radius",
+    "breakpoint",
+    "typography",
+    "components/button",
+    "components/tactile",
+    "theme",
+    "aliases",
+  ]
+    .map((f) => `@import "./${f}.css";`)
+    .join("\n") +
+  "\n"
+
+for (const [name, css] of Object.entries(files)) {
+  const p = join(OUT, name)
+  mkdirSync(dirname(p), { recursive: true })
+  writeFileSync(p, css)
+}
+
+// ---------- Dữ liệu cho trang docs Colors ----------
+// Giá trị hex tính ở brand, neutral mặc định; trang docs tô màu bằng biến CSS nên vẫn đổi theo chủ đề.
+const DOCS_DATA = "src/lib/generated/color-tokens.json"
+const groupOf = (t: Token) => {
+  const p = t.path.split("/")
+  if (p[0] === "Colors") return p[1] === "Effects" ? "Focus ring" : p[1]
+  return p[1] === "Utility" ? `Utility ${p[2]}` : p[1]
+}
+const hexAt = (t: Token, color: string) => toHex(resolveColor(all, "color", t.path, { ...defaults, color }))
+mkdirSync(dirname(DOCS_DATA), { recursive: true })
+writeFileSync(
+  DOCS_DATA,
+  JSON.stringify(
+    classColors.map((t) => ({
+      group: groupOf(t),
+      name: t.codeSyntax!.replace("--color-", ""),
+      cssVar: t.codeSyntax,
+      light: hexAt(t, "Light"),
+      dark: hexAt(t, "Dark"),
+    })),
+    null,
+    2,
+  ) + "\n",
+)
+
+// ---------- cn-config.ts: dạy cn các nhóm class tự đặt (tokens-plan mục 4) ----------
+const list = (xs: string[]) => JSON.stringify(xs)
+writeFileSync(
+  CN_OUT,
+  `// Sinh bởi pnpm tokens:build. Không sửa tay.
+// cn mặc định chỉ biết thang của Tailwind; đây khai báo tên token Healing để cn("p-xs", "p-md") còn "p-md".
+import { createCn } from "cn/config"
+
+export const TOKEN_SPACING = ${list(spacingNames.map((s) => s.replace("--spacing-", "")))} as const
+export const TOKEN_RADIUS = ${list(radiusNames.map((s) => s.replace("--radius-", "")))} as const
+export const TOKEN_TEXT = ${list(textNames)} as const
+
+export const cn = createCn({
+  extend: {
+    theme: {
+      spacing: [...TOKEN_SPACING],
+      radius: [...TOKEN_RADIUS],
+      text: [...TOKEN_TEXT],
+    },
+  },
+})
+`
+)
+
+const count = Object.values(files).reduce(
+  (n, c) => n + (c.match(/^\s+--[a-z0-9-]+:/gm)?.length ?? 0),
+  0
+)
+console.log(
+  `tokens:build: ${Object.keys(files).length} file CSS trong ${OUT}, ${count} khai báo; ${CN_OUT}`
+)

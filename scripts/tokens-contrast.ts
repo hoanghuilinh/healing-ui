@@ -310,6 +310,22 @@ for (const rule of RULES) {
       )
 }
 
+// --json <file>: dữ liệu cho trang docs Colors (tỉ lệ thấp nhất của từng cặp).
+const jsonIdx = process.argv.indexOf("--json")
+if (jsonIdx > 0) {
+  const name = (p: string) => p.split("/").at(-1)!.replace(/^(text|fg|bg|border)-/, "$1-").replace(/_/g, "-")
+  const data = results.map((r) => ({
+    rule: r.rule.id,
+    min: r.rule.min,
+    fg: name(r.fg),
+    bg: name(r.bg),
+    worst: Math.floor(r.worst * 100) / 100,
+    at: `${r.worstAt.color}, ${r.worstAt.brand}, ${r.worstAt.neutral}`,
+    known: knownOf(r.fg, r.bg)?.ref ?? null,
+  }))
+  writeFileSync(process.argv[jsonIdx + 1], JSON.stringify(data, null, 2) + "\n")
+}
+
 const outIdx = process.argv.indexOf("--out")
 if (outIdx > 0) {
   const lines = [

@@ -1,0 +1,15 @@
+/* Sinh bởi pnpm tokens:build từ tokens/*.json (Figma [HL] Design System). Không sửa tay. */
+/* File duy nhất app import (sau tailwindcss) */
+
+@import "./primitives.css";
+@import "./brand.css";
+@import "./neutral.css";
+@import "./color.css";
+@import "./dimension.css";
+@import "./radius.css";
+@import "./breakpoint.css";
+@import "./typography.css";
+@import "./components/button.css";
+@import "./components/tactile.css";
+@import "./theme.css";
+@import "./aliases.css";
