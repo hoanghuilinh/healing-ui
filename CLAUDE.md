@@ -10,7 +10,7 @@ Healing UI là thư viện component code dựng từ design system Figma "[HL] 
 - Figma: https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/-HL--Design-System
 - Quy ước Figma nằm ở trang "📘 AI Guide" (node 16183:2). Đọc trước khi động vào token hay component.
 - Figma là nguồn gốc cho **tên component, property, giá trị, token và hình ảnh** (AI Guide spec 6 mục 34). Code là nguồn gốc cho **hành vi và a11y**.
-- Không tự sửa file Figma. Mọi đề xuất sửa Figma ghi vào `FIGMA_FEEDBACK.md`.
+- Được sửa file Figma (Linh cho phép 11/12/2026) khi hai bên hợp lý, đúng chuẩn ngành, dùng lâu dài và mở rộng tốt. Khi sửa: theo đúng AI Guide spec 6 (không tự xoá; gửi danh sách trước khi xoá hoặc thay instance; chạy bước 6, 7 quy trình chuẩn), ghi 📘 Changelog, cập nhật spec liên quan, và ghi vào `FIGMA_FEEDBACK.md` với trạng thái Đã sửa. Thay đổi rủi ro (đổi tên set, property, giá trị đang có instance; gộp; đổi hình) thì trình trước, sau rồi mới làm.
 
 ## A2. Về Linh và cách trả lời
 
@@ -127,7 +127,16 @@ Thêm: `pnpm lint`, `pnpm typecheck`, `pnpm tokens:contrast`, `pnpm test:a11y` x
 - Trước khi đề xuất gì, kiểm tra xem đã có chưa.
 - Đổi tên hoặc xoá thứ có URL công khai (trang docs, file registry): thêm redirect, và để build tự dừng nếu thiếu.
 
-## A9. Lộ trình
+## A9. Đồng bộ khi Figma đổi
+
+Linh sửa Figma thường xuyên (biến, component, token). Đầu mỗi phiên có đụng token hoặc component:
+
+1. Quét Code syntax (đoạn mã ở AI Guide spec 0): `missing`, `dup` phải rỗng.
+2. Xuất lại Variables thành `tokens/*.json`, xem `git diff`: biến thêm, xoá, đổi tên, đổi giá trị. Đổi tên hoặc xoá biến đang dùng trong code thì báo Linh trước khi sửa code.
+3. So trang 📘 Components với `docs/figma-map.md`: component mới thêm dòng Planned; component đã Aligned, Stable mà đổi property thì đưa về bước 1 của F5.
+4. Báo Linh bảng "Figma đã đổi gì, code cần làm gì" trước khi làm tiếp việc khác.
+
+## A10. Lộ trình
 
 | Giai đoạn | Việc | Xong khi |
 |---|---|---|

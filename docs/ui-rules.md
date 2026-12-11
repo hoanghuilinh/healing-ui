@@ -17,7 +17,8 @@ Sửa file này trước, rồi mới code. Tách từ `docs/archive/healing-ui-
   - `data-neutral="neutral|stone|taupe|mist|olive"` (2. Neutral)
   - `data-radius="default|ultra-rounded"` (4.2 Radius)
   - `data-font="inter|m-plus-2|geist-mono|tasa-orbiter|mona-sans|archivo|allo|fraunces|onest|bricolage-grotesque"` (6. Typography, 10 mode)
-  - Ngôn ngữ (7. Content) bằng `:lang(vi)`, `:lang(ja)`; breakpoint (5. Breakpoint) bằng media query Desktop/Tablet/Mobile.
+  - Ngôn ngữ (7. Content) bằng `:lang(vi)`, `:lang(ja)`; breakpoint (5. Breakpoint) bằng media query mobile trước: Tablet từ `--breakpoint-tablet` (768), Desktop từ `--breakpoint-desktop` (1024), hai biến trong 4.3 Width (thêm 11/12/2026). Biến BOOLEAN `show-on-desktop`, `show-on-compact` không sang CSS: dùng class `desktop:hidden`, `max-desktop:hidden`.
+  - Effect style, text style không có Code syntax: tên code theo quy luật ở AI Guide spec 1 mục 8 (dòng `Code: …` cuối description; `--shadow-xs`, `--shadow-focus-ring`, `--blur-sm`; text style thành class `text-sm font-medium`).
 - **Lớp alias shadcn mỏng** (chỉ để khung shadcn, Base UI chạy được; component Healing UI không dùng): `--background: var(--color-bg-primary)`, `--foreground: var(--color-text-primary)`, `--primary: var(--color-bg-brand-solid)`, `--border: var(--color-border-secondary)`, `--ring: var(--color-focus-ring)`... Bảng alias đầy đủ do Claude đề xuất ở Giai đoạn 1, Linh duyệt.
 - **Token cấp component (chốt 11/12/2026):** `4.6 Tactile` (`--tactile-*`, 4 mode brand, gray, green, red) và `4.7 Button` (`--button-{role}-{part}`, ví dụ `--button-primary-rim-top`, `--button-control-glow`; 78 biến) là token nội bộ của họ nút và control, không phải token công khai:
   - Nằm ở file riêng `registry/healing/tokens/components/button.css`, `tactile.css`; không đưa vào `@theme` nên không sinh class Tailwind.

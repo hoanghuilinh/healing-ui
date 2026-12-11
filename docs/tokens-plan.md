@@ -1,6 +1,6 @@
-# Đề xuất sinh tokens.css (chờ Linh duyệt)
+# Kế hoạch sinh tokens.css (Linh duyệt 11/12/2026)
 
-Viết 11/12/2026 theo B1 (`docs/ui-rules.md`), dựa trên Variables đọc trực tiếp từ Figma cùng ngày. Đây là đề xuất cho Giai đoạn 1; chưa có code. Chỗ đánh dấu **(kiểm ở GĐ1)** là điều cần thử bằng build thật trước khi chốt.
+Viết 11/12/2026 theo B1 (`docs/ui-rules.md`), dựa trên Variables đọc trực tiếp từ Figma cùng ngày. Linh duyệt 11/12/2026; làm ở Giai đoạn 1. Chỗ đánh dấu **(kiểm ở GĐ1)** là điều cần thử bằng build thật trước khi chốt.
 
 ## 1. Hiện trạng Variables (đã đo)
 
@@ -12,12 +12,12 @@ Viết 11/12/2026 theo B1 (`docs/ui-rules.md`), dựa trên Variables đọc tr�
 | `3. Color` | 497 màu | Light, Dark | `@theme` (sinh class) + khối Dark |
 | `4.1 Spacing` | 36 | 1 | `@theme` |
 | `4.2 Radius` | 55 | Default, Ultra rounded | `@theme` + khối `[data-radius="ultra-rounded"]` |
-| `4.3 Width` | 26 | 1 | `@theme` |
+| `4.3 Width` | 28 (gồm 2 mốc breakpoint thêm 11/12/2026) | 1 | `@theme` (`--breakpoint-*` thành namespace breakpoint của Tailwind) |
 | `4.4 Size` | 23 | 1 | `:root` (icon-size, control-height, target, border-width) |
 | `4.5 Motion` | 8 | 1 | `@theme` (`--ease-*` alias) + `:root` (`--duration-*`, thêm `ms`) |
 | `4.6 Tactile` | 10 màu | brand, gray, green, red | `components/tactile.css`, `[data-tactile-tone]` |
 | `4.7 Button` | 78 màu | 1 | `components/button.css` |
-| `5. Breakpoint` | 50 (48 số, 2 boolean) | Desktop, Tablet, Mobile | `:root` + media query (mobile trước) |
+| `5. Breakpoint` | 50 (48 số, 2 boolean không sang CSS) | Desktop, Tablet, Mobile | `:root` + media query (mobile trước) |
 | `6. Typography` | 23 chuỗi | 10 font | khối `[data-font="…"]` |
 | `7. Content`, 2 `.Doc` | 221 | | Không sang code |
 
@@ -59,7 +59,7 @@ registry/healing/tokens/
 | 4.2 Radius | `data-radius` | default, ultra-rounded | default |
 | 6. Typography | `data-font` | inter, m-plus-2, geist-mono, tasa-orbiter, mona-sans, archivo, allo, fraunces, onest, bricolage-grotesque | inter |
 | 4.6 Tactile | `data-tactile-tone` (trên component) | brand, gray, green, red | brand |
-| 5. Breakpoint | media query | Mobile (mặc định), Tablet, Desktop | mobile-first; mốc chờ FIGMA_FEEDBACK #2 |
+| 5. Breakpoint | media query | Mobile (mặc định), Tablet từ 768, Desktop từ 1024 (`--breakpoint-tablet`, `--breakpoint-desktop` ở 4.3 Width) | mobile-first; Tailwind sinh `tablet:`, `desktop:` và bỏ sm, md, lg, xl mặc định |
 | 7. Content | `:lang()` | | không xuất biến |
 
 ### Điểm kỹ thuật quan trọng: đổi chủ đề trên một khung con
@@ -99,9 +99,9 @@ Cách xử lý: khai báo lại khối semantic trên mọi phần tử có thu�
 
 Tên biến CSS gốc giữ nguyên theo Figma; alias chỉ đổi tên class. **(kiểm ở GĐ1 với Tailwind 4.3: namespace theo thuộc tính còn được hỗ trợ không; nếu không thì giữ `text-text-primary`)**
 
-## 5. Effect style và text style (chờ FIGMA_FEEDBACK #1)
+## 5. Effect style và text style (đã chốt 11/12/2026, AI Guide spec 1 mục 8)
 
-Style không có Code syntax, đề xuất quy luật cố định trong script:
+Style không có Code syntax; quy luật cố định trong script, tên ghi ở dòng `Code: …` cuối description để Dev Mode thấy:
 
 | Figma | CSS | Class |
 |---|---|---|

@@ -318,11 +318,11 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
 | 1 | Badge | [1046:3819](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1046-3819) | registry/healing/ui/badge.tsx | Chưa | Chưa | Chưa | Planned | icon=false lẫn giá trị nội dung; icon=avatar thiếu slot (FIGMA_FEEDBACK #7, #8) |
-| 7 | Badge group | [1046:8088](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1046-8088) | registry/healing/ui/badge-group.tsx | Chưa | Chưa | Chưa | Planned |  |
-| 7 | Badge duo | [13866:11440](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=13866-11440) | registry/healing/ui/badge-duo.tsx | Chưa | Chưa | Chưa | Planned |  |
-| 7 | Dot | [17189:48207](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17189-48207) | registry/healing/ui/dot.tsx | Chưa | Chưa | Chưa | Planned |  |
-| 7 | Count badge | [18532:4469](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18532-4469) | registry/healing/ui/count-badge.tsx | Chưa | Chưa | Chưa | Planned |  |
-| 7 | Status badge | [18532:4451](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18532-4451) | registry/healing/ui/status-badge.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 1 | Badge group | [1046:8088](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1046-8088) | registry/healing/ui/badge-group.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 1 | Badge duo | [13866:11440](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=13866-11440) | registry/healing/ui/badge-duo.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 1 | Dot | [17189:48207](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17189-48207) | registry/healing/ui/dot.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 1 | Count badge | [18532:4469](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18532-4469) | registry/healing/ui/count-badge.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 1 | Status badge | [18532:4451](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18532-4451) | registry/healing/ui/status-badge.tsx | Chưa | Chưa | Chưa | Planned |  |
 
 ### Trang Table ([214:0](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=214-0))
 
