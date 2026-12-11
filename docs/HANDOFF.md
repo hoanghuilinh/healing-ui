@@ -25,7 +25,8 @@ Cập nhật 11/12/2026 (phiên 6).
 - **Phiên 6 (nhánh `claude/button-style-cu`, Figma CS-011, CS-012):**
   - Figma: Linh bỏ style kẹo bóng của nút, về style cũ (Untitled) theo mẫu Button 13905:14320. Thử ở Playground, Linh duyệt, rồi áp: Button 576 biến thể và 18 họ dùng chung (2.653 biến thể), 0 đổi kích thước; 9 instance Button ở Landing bỏ override bóng kính. Viền nền đậm gắn paint style `Gradient/skeuomorphic-gradient-border`; thêm biến `border-brand_subtle`; viền elevated sang `border-secondary`; 4 effect style focus ring skeuomorphic thành vòng focus + shadow-xs-skeuomorphic (hết vòng xanh cố định trên brand khác). 78 biến 4.7 Button vào Archive. Spec 1 mục 5, spec 2, 3, Playbook 84, spec 7 S14, description 19 set, Code sync, Changelog đã ghi.
   - Code: xuất lại token; `components/button.css` không còn sinh (cả collection ở Archive); 4 `--shadow-focus-ring*-skeuomorphic` đổi giá trị; thêm `border-brand-subtle`. `docs/tokens-plan.md` mục 11, `docs/ui-rules.md` mục Style nút.
-  - Playground còn 2 section thử (Button, 18 họ) và 2 khoá dữ liệu tạm của engine: chờ Linh duyệt danh sách xoá.
+  - CS-013: bật Clip content cho node mang style nút (Linh góp ý Icon button chưa giống Button); Count badge Icon button 2xs kéo vào trong mép 2 px; paint style viền nền đậm có `Code: --gradient-skeuomorphic-border` (spec 1 mục 8 thêm quy luật paint style, chưa xuất sang code); đã xoá 2 section thử ở Playground và khoá tạm. PR #6 đã merge.
+  - FB-17 (gỡ 4 khung mẫu `Button/*`, Archive 12 biến inner-shadow, 4 style): Linh duyệt nhưng lệnh xoá bị công cụ kiểm tra tự động chặn.
 - Phiên 11/12/2026 (phiên 1): tách bộ khởi động v04 thành tài liệu; rà Figma; `docs/figma-map.md` 396 dòng Planned; `FIGMA_FEEDBACK.md` 12 mục (6 đã sửa).
 
 ## Quyết định đã chốt
@@ -76,7 +77,7 @@ Cập nhật 11/12/2026 (phiên 6).
 
 Giai đoạn 1 (Token), theo thứ tự:
 
-1. Xoá 119 node mồ côi khi Linh xác nhận (FB-15). Dọn Playground (2 section thử style nút) khi Linh duyệt danh sách. FB-17: gỡ 4 khung mẫu `Button/*`, Archive 12 biến inner-shadow.
+1. Xoá 119 node mồ côi khi Linh xác nhận (FB-15). Dọn Playground (2 section thử style nút) khi Linh duyệt danh sách. FB-17: gỡ 4 khung mẫu `Button/*` (bị chặn, cần Linh tự gỡ hoặc cho phép), rồi Archive 12 biến inner-shadow. Xuất paint style `Gradient/*` (`--gradient-*`) khi dựng Button.
 2. Trang docs Typography, Spacing, Radius, Shadow (Colors xong; shadow, focus ring, blur đã có token và class).
 3. Cập nhật trang 📘 Code sync (Trạng thái code, Đồng bộ) sau mỗi PR.
 4. Giai đoạn 1b: Badge đi trọn 6 bước F5.
