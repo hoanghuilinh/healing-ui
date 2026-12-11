@@ -4,11 +4,16 @@
 
 Cập nhật 11/12/2026.
 
-- Repo `hoanghuilinh/healing-ui` đã tạo (trống). Chưa có code, chưa cài gì.
+- Giai đoạn 0 làm xong trên nhánh `claude/giai-doan-0` (PR nháp), chờ CI và Vercel:
+  - Next 16.4.6 (shadcn CLI 4.24.1 dựng, `-t next -b base`, style `base-nova`), React 19.3, Base UI 1.9, Tailwind 4, `cn` (gói `cn` của shadcn, thay clsx + tailwind-merge), `@healing-icons/react` 1.0.4, next-themes; đã bỏ `lucide-react` và nút Button mẫu.
+  - Docs site: `/`, `/docs`, header có nút đổi theme (Hệ thống, Sáng, Tối). Font tạm là font hệ thống, chờ Giai đoạn 1 lấy theo Figma. `globals.css` vẫn là màu mặc định của shadcn, Giai đoạn 1 thay bằng `tokens.css`.
+  - Đã chạy ở máy cloud, đều đạt: `check:rules`, `lint`, `typecheck`, `build`, `test:a11y` (axe, 2 trang x sáng/tối, 0 lỗi).
+  - Môi trường cloud riêng `healing-ui` (cho phép thêm `ui.shadcn.com`, shadcn CLI cần host này).
+  - Test chạy ở máy cloud: đặt `PW_CHROMIUM_PATH=/opt/pw-browsers/chromium`; CI tự cài Chromium.
 - Phiên 11/12/2026: tách bộ khởi động v04 thành `CLAUDE.md`, `docs/ui-rules.md`, `docs/components-plan.md`, `docs/HANDOFF.md`, `docs/figma-map.md`, `FIGMA_FEEDBACK.md`; bản gốc lưu ở `docs/archive/healing-ui-khoi-dong_v04.md`.
 - Đã rà Figma qua MCP: AI Guide spec 0, 1 (mục 1 đến 8), 3 (Việc còn tồn, Lộ trình), 6; 16 collection; họ Badge; set Button; trang 📘 Components (394 component, 120 trang).
 - `docs/figma-map.md`: 396 dòng (394 + `.Label`, `.Hint text`), tất cả Planned.
-- `docs/tokens-plan.md`: đề xuất sinh `tokens.css`, chờ duyệt.
+- `docs/tokens-plan.md`: kế hoạch sinh `tokens.css`, Linh đã duyệt.
 - `FIGMA_FEEDBACK.md`: 12 mục; 6 mục đã sửa thẳng trong Figma ngày 11/12/2026 (Linh duyệt tất cả, cho phép AI sửa Figma): 2 biến mốc breakpoint, dòng `Code:` cho 23 effect style và 20 biến Font weight, bỏ Code syntax 2 biến BOOLEAN, dòng ánh xạ màu ở Badge, Dot, .Badge close X, cập nhật AI Guide spec 0, 1, 3, 6 và Changelog. Còn mở: #3 (kiểm ở GĐ1), #7, #8, #9, #11 (làm cùng Badge), #12.
 
 ## Quyết định đã chốt
@@ -40,7 +45,7 @@ Cập nhật 11/12/2026.
 
 - **Nên làm sớm:**
   - Bật "Automatically delete head branches": https://github.com/hoanghuilinh/healing-ui/settings (mục Pull Requests).
-  - Nối repo với Vercel (Hobby): https://vercel.com/new, chọn repo `healing-ui` (làm sau khi Giai đoạn 0 có code).
+  - Nối repo với Vercel (Hobby): https://vercel.com/new, chọn repo `healing-ui`, để mặc định (Vercel tự nhận Next.js và pnpm). Làm ngay để PR Giai đoạn 0 có preview.
   - Kiểm tra Figma MCP trong Claude Code (`/mcp`): phiên cloud 11/12/2026 đã đọc được file.
 - **Khi có thời gian:** publish thư viện Figma khi tiện (các sửa ngày 11/12/2026 chỉ thêm biến, description; không đổi instance).
 - **Ghi nhớ:** commit luôn bằng email noreply GitHub của Linh (xem Quyết định đã chốt).

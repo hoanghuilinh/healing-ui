@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema.json",
+  "style": "base-nova",
+  "rsc": true,
+  "tsx": true,
+  "tailwind": {
+    "config": "",
+    "css": "src/app/globals.css",
+    "baseColor": "neutral",
+    "cssVariables": true,
+    "prefix": ""
+  },
+  "iconLibrary": "healing-icons",
+  "rtl": false,
+  "aliases": {
+    "components": "@/registry/healing",
+    "utils": "@/registry/healing/lib/utils",
+    "ui": "@/registry/healing/ui",
+    "lib": "@/registry/healing/lib",
+    "hooks": "@/registry/healing/lib"
+  },
+  "menuColor": "default",
+  "menuAccent": "subtle",
+  "registries": {}
+}
