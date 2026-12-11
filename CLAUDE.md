@@ -10,7 +10,7 @@ Healing UI là thư viện component code dựng từ design system Figma "[HL] 
 - Figma: https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/-HL--Design-System
 - Quy ước Figma nằm ở trang "📘 AI Guide" (node 16183:2). Đọc trước khi động vào token hay component.
 - Figma là nguồn gốc cho **tên component, property, giá trị, token và hình ảnh** (AI Guide spec 6 mục 34). Code là nguồn gốc cho **hành vi và a11y**.
-- Được sửa file Figma (Linh cho phép 11/12/2026) khi hai bên hợp lý, đúng chuẩn ngành, dùng lâu dài và mở rộng tốt. Khi sửa: theo đúng AI Guide spec 6 (không tự xoá; gửi danh sách trước khi xoá hoặc thay instance; chạy bước 6, 7 quy trình chuẩn), ghi 📘 Changelog, cập nhật spec liên quan, và ghi vào `FIGMA_FEEDBACK.md` với trạng thái Đã sửa. Thay đổi rủi ro (đổi tên set, property, giá trị đang có instance; gộp; đổi hình) thì trình trước, sau rồi mới làm.
+- Được sửa file Figma (Linh cho phép 11/12/2026) khi hai bên hợp lý, đúng chuẩn ngành, dùng lâu dài và mở rộng tốt. Khi sửa: theo đúng AI Guide spec 6 (không tự xoá; gửi danh sách trước khi xoá hoặc thay instance; chạy bước 6, 7 quy trình chuẩn), lưu phiên bản có tên "Code sync <ngày>: …" trong Version history trước mỗi đợt sửa (MCP `save_file_version`), ghi dòng `CS-###` ở trang 📘 Code sync (19399:25) và một dòng tóm tắt ở 📘 Changelog, cập nhật spec liên quan, và ghi vào `FIGMA_FEEDBACK.md` với trạng thái Đã sửa. Thay đổi rủi ro (đổi tên set, property, giá trị đang có instance; gộp; đổi hình) thì trình trước, sau rồi mới làm.
 
 ## A2. Về Linh và cách trả lời
 
@@ -76,9 +76,10 @@ pnpm lint
 pnpm typecheck         # next typegen && tsc --noEmit
 pnpm build
 pnpm tokens:build      # tokens/*.json -> registry/healing/tokens/tokens.css
+pnpm tokens:import     # file xuất từ Figma (scripts/figma/README.md) -> tokens/*.json
 pnpm tokens:contrast   # kiểm tra tương phản mọi cặp token, sáng và tối
 pnpm test:a11y         # axe trên mọi trang docs, phải 0 lỗi
-pnpm test:shots        # chụp 375px và 1280px, sáng và tối
+pnpm test:shots        # chụp 375px và 1280px, sáng và tối vào screenshots/ (CI tải lên artifact)
 pnpm registry:build    # shadcn build -> public/r/*.json
 pnpm check             # chạy tất cả kiểm tra trước commit (A7)
 ```
@@ -119,7 +120,8 @@ Thêm: `pnpm lint`, `pnpm typecheck`, `pnpm tokens:contrast`, `pnpm test:a11y` x
 - Lời commit và PR tiếng Việt, ngắn, nói thay đổi gì và vì sao.
 
 **Phiên Claude trên cloud**
-- Proxy chặn GraphQL (`gh pr ...`): dùng REST (`gh api repos/...`).
+- Proxy chặn GraphQL (`gh pr ...`): dùng REST (`gh api repos/...`). Chuyển PR nháp sang ready: `gh api -X POST repos/<owner>/<repo>/pulls/<n>/ccr/ready_for_review` (REST thường không đổi được `draft`).
+- Test Playwright ở máy cloud: đặt `PW_CHROMIUM_PATH=/opt/pw-browsers/chromium` (Chromium có sẵn), không chạy `playwright install`.
 - Proxy chặn xoá nhánh remote, đổi Settings repo, mở URL preview Vercel: Linh làm tay, Claude gửi link. Bật "Automatically delete head branches" ngay khi tạo repo.
 - Máy cloud bị thu hồi: thứ cần giữ phải commit.
 
@@ -132,9 +134,10 @@ Thêm: `pnpm lint`, `pnpm typecheck`, `pnpm tokens:contrast`, `pnpm test:a11y` x
 Linh sửa Figma thường xuyên (biến, component, token). Đầu mỗi phiên có đụng token hoặc component:
 
 1. Quét Code syntax (đoạn mã ở AI Guide spec 0): `missing`, `dup` phải rỗng.
-2. Xuất lại Variables thành `tokens/*.json`, xem `git diff`: biến thêm, xoá, đổi tên, đổi giá trị. Đổi tên hoặc xoá biến đang dùng trong code thì báo Linh trước khi sửa code.
+2. Xuất lại Variables thành `tokens/*.json` (`scripts/figma/README.md`), xem `git diff`: biến thêm, xoá, đổi tên, đổi giá trị. Đổi tên hoặc xoá biến đang dùng trong code thì báo Linh trước khi sửa code.
 3. So trang 📘 Components với `docs/figma-map.md`: component mới thêm dòng Planned; component đã Aligned, Stable mà đổi property thì đưa về bước 1 của F5.
-4. Báo Linh bảng "Figma đã đổi gì, code cần làm gì" trước khi làm tiếp việc khác.
+4. Đọc Hộp thư Figma → Code ở trang 📘 Code sync (Linh ghi việc cần làm ngay).
+5. Báo Linh bảng "Figma đã đổi gì, code cần làm gì" trước khi làm tiếp việc khác, và ghi một dòng vào bảng Đồng bộ ở trang 📘 Code sync.
 
 ## A10. Lộ trình
 

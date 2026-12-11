@@ -1,0 +1,363 @@
+{
+  "$extensions": {
+    "com.figma": {
+      "collection": "2. Neutral",
+      "modes": [
+        "Neutral",
+        "Stone",
+        "Taupe",
+        "Mist",
+        "Olive"
+      ],
+      "exportedAt": "2026-12-11T08:48:43.272Z"
+    }
+  },
+  "Scale": {
+    "50": {
+      "$type": "color",
+      "$value": "{primitives.Colors.Neutral.50}",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--color-neutral-50",
+          "scopes": [],
+          "modes": {
+            "Neutral": "{primitives.Colors.Neutral.50}",
+            "Stone": "{primitives.Colors.Stone.50}",
+            "Taupe": "{primitives.Colors.Taupe.50}",
+            "Mist": "{primitives.Colors.Mist.50}",
+            "Olive": "{primitives.Colors.Olive.50}"
+          }
+        }
+      }
+    },
+    "100": {
+      "$type": "color",
+      "$value": "{primitives.Colors.Neutral.100}",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--color-neutral-100",
+          "scopes": [],
+          "modes": {
+            "Neutral": "{primitives.Colors.Neutral.100}",
+            "Stone": "{primitives.Colors.Stone.100}",
+            "Taupe": "{primitives.Colors.Taupe.100}",
+            "Mist": "{primitives.Colors.Mist.100}",
+            "Olive": "{primitives.Colors.Olive.100}"
+          }
+        }
+      }
+    },
+    "200": {
+      "$type": "color",
+      "$value": "{primitives.Colors.Neutral.200}",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--color-neutral-200",
+          "scopes": [],
+          "modes": {
+            "Neutral": "{primitives.Colors.Neutral.200}",
+            "Stone": "{primitives.Colors.Stone.200}",
+            "Taupe": "{primitives.Colors.Taupe.200}",
+            "Mist": "{primitives.Colors.Mist.200}",
+            "Olive": "{primitives.Colors.Olive.200}"
+          }
+        }
+      }
+    },
+    "300": {
+      "$type": "color",
+      "$value": "{primitives.Colors.Neutral.300}",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--color-neutral-300",
+          "scopes": [],
+          "modes": {
+            "Neutral": "{primitives.Colors.Neutral.300}",
+            "Stone": "{primitives.Colors.Stone.300}",
+            "Taupe": "{primitives.Colors.Taupe.300}",
+            "Mist": "{primitives.Colors.Mist.300}",
+            "Olive": "{primitives.Colors.Olive.300}"
+          }
+        }
+      }
+    },
+    "400": {
+      "$type": "color",
+      "$value": "{primitives.Colors.Neutral.400}",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--color-neutral-400",
+          "scopes": [],
+          "modes": {
+            "Neutral": "{primitives.Colors.Neutral.400}",
+            "Stone": "{primitives.Colors.Stone.400}",
+            "Taupe": "{primitives.Colors.Taupe.400}",
+            "Mist": "{primitives.Colors.Mist.400}",
+            "Olive": "{primitives.Colors.Olive.400}"
+          }
+        }
+      }
+    },
+    "500": {
+      "$type": "color",
+      "$value": "{primitives.Colors.Neutral.500}",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--color-neutral-500",
+          "scopes": [],
+          "modes": {
+            "Neutral": "{primitives.Colors.Neutral.500}",
+            "Stone": "{primitives.Colors.Stone.500}",
+            "Taupe": "{primitives.Colors.Taupe.500}",
+            "Mist": "{primitives.Colors.Mist.500}",
+            "Olive": "{primitives.Colors.Olive.500}"
+          }
+        }
+      }
+    },
+    "600": {
+      "$type": "color",
+      "$value": "{primitives.Colors.Neutral.600}",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--color-neutral-600",
+          "scopes": [],
+          "modes": {
+            "Neutral": "{primitives.Colors.Neutral.600}",
+            "Stone": "{primitives.Colors.Stone.600}",
+            "Taupe": "{primitives.Colors.Taupe.600}",
+            "Mist": "{primitives.Colors.Mist.600}",
+            "Olive": "{primitives.Colors.Olive.600}"
+          }
+        }
+      }
+    },
+    "700": {
+      "$type": "color",
+      "$value": "{primitives.Colors.Neutral.700}",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--color-neutral-700",
+          "scopes": [],
+          "modes": {
+            "Neutral": "{primitives.Colors.Neutral.700}",
+            "Stone": "{primitives.Colors.Stone.700}",
+            "Taupe": "{primitives.Colors.Taupe.700}",
+            "Mist": "{primitives.Colors.Mist.700}",
+            "Olive": "{primitives.Colors.Olive.700}"
+          }
+        }
+      }
+    },
+    "800": {
+      "$type": "color",
+      "$value": "{primitives.Colors.Neutral.800}",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--color-neutral-800",
+          "scopes": [],
+          "modes": {
+            "Neutral": "{primitives.Colors.Neutral.800}",
+            "Stone": "{primitives.Colors.Stone.800}",
+            "Taupe": "{primitives.Colors.Taupe.800}",
+            "Mist": "{primitives.Colors.Mist.800}",
+            "Olive": "{primitives.Colors.Olive.800}"
+          }
+        }
+      }
+    },
+    "900": {
+      "$type": "color",
+      "$value": "{primitives.Colors.Neutral.900}",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--color-neutral-900",
+          "scopes": [],
+          "modes": {
+            "Neutral": "{primitives.Colors.Neutral.900}",
+            "Stone": "{primitives.Colors.Stone.900}",
+            "Taupe": "{primitives.Colors.Taupe.900}",
+            "Mist": "{primitives.Colors.Mist.900}",
+            "Olive": "{primitives.Colors.Olive.900}"
+          }
+        }
+      }
+    },
+    "950": {
+      "$type": "color",
+      "$value": "{primitives.Colors.Neutral.950}",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--color-neutral-950",
+          "scopes": [],
+          "modes": {
+            "Neutral": "{primitives.Colors.Neutral.950}",
+            "Stone": "{primitives.Colors.Stone.950}",
+            "Taupe": "{primitives.Colors.Taupe.950}",
+            "Mist": "{primitives.Colors.Mist.950}",
+            "Olive": "{primitives.Colors.Olive.950}"
+          }
+        }
+      }
+    }
+  },
+  "Shadow": {
+    "0": {
+      "$type": "color",
+      "$value": "{primitives.Alpha.Neutral.alpha-0}",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--color-neutral-shadow-0",
+          "scopes": [],
+          "modes": {
+            "Neutral": "{primitives.Alpha.Neutral.alpha-0}",
+            "Stone": "{primitives.Alpha.Stone.alpha-0}",
+            "Taupe": "{primitives.Alpha.Taupe.alpha-0}",
+            "Mist": "{primitives.Alpha.Mist.alpha-0}",
+            "Olive": "{primitives.Alpha.Olive.alpha-0}"
+          }
+        }
+      }
+    },
+    "2": {
+      "$type": "color",
+      "$value": "{primitives.Alpha.Neutral.alpha-2}",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--color-neutral-shadow-2",
+          "scopes": [],
+          "modes": {
+            "Neutral": "{primitives.Alpha.Neutral.alpha-2}",
+            "Stone": "{primitives.Alpha.Stone.alpha-2}",
+            "Taupe": "{primitives.Alpha.Taupe.alpha-2}",
+            "Mist": "{primitives.Alpha.Mist.alpha-2}",
+            "Olive": "{primitives.Alpha.Olive.alpha-2}"
+          }
+        }
+      }
+    },
+    "4": {
+      "$type": "color",
+      "$value": "{primitives.Alpha.Neutral.alpha-4}",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--color-neutral-shadow-4",
+          "scopes": [],
+          "modes": {
+            "Neutral": "{primitives.Alpha.Neutral.alpha-4}",
+            "Stone": "{primitives.Alpha.Stone.alpha-4}",
+            "Taupe": "{primitives.Alpha.Taupe.alpha-4}",
+            "Mist": "{primitives.Alpha.Mist.alpha-4}",
+            "Olive": "{primitives.Alpha.Olive.alpha-4}"
+          }
+        }
+      }
+    },
+    "6": {
+      "$type": "color",
+      "$value": "{primitives.Alpha.Neutral.alpha-6}",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--color-neutral-shadow-6",
+          "scopes": [],
+          "modes": {
+            "Neutral": "{primitives.Alpha.Neutral.alpha-6}",
+            "Stone": "{primitives.Alpha.Stone.alpha-6}",
+            "Taupe": "{primitives.Alpha.Taupe.alpha-6}",
+            "Mist": "{primitives.Alpha.Mist.alpha-6}",
+            "Olive": "{primitives.Alpha.Olive.alpha-6}"
+          }
+        }
+      }
+    },
+    "8": {
+      "$type": "color",
+      "$value": "{primitives.Alpha.Neutral.alpha-8}",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--color-neutral-shadow-8",
+          "scopes": [],
+          "modes": {
+            "Neutral": "{primitives.Alpha.Neutral.alpha-8}",
+            "Stone": "{primitives.Alpha.Stone.alpha-8}",
+            "Taupe": "{primitives.Alpha.Taupe.alpha-8}",
+            "Mist": "{primitives.Alpha.Mist.alpha-8}",
+            "Olive": "{primitives.Alpha.Olive.alpha-8}"
+          }
+        }
+      }
+    }
+  },
+  "Alpha": {
+    "10": {
+      "$type": "color",
+      "$value": "{primitives.Alpha.Neutral.alpha-10}",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--color-neutral-alpha-10",
+          "scopes": [],
+          "modes": {
+            "Neutral": "{primitives.Alpha.Neutral.alpha-10}",
+            "Stone": "{primitives.Alpha.Stone.alpha-10}",
+            "Taupe": "{primitives.Alpha.Taupe.alpha-10}",
+            "Mist": "{primitives.Alpha.Mist.alpha-10}",
+            "Olive": "{primitives.Alpha.Olive.alpha-10}"
+          }
+        }
+      }
+    },
+    "16": {
+      "$type": "color",
+      "$value": "{primitives.Alpha.Neutral.alpha-16}",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--color-neutral-alpha-16",
+          "scopes": [],
+          "modes": {
+            "Neutral": "{primitives.Alpha.Neutral.alpha-16}",
+            "Stone": "{primitives.Alpha.Stone.alpha-16}",
+            "Taupe": "{primitives.Alpha.Taupe.alpha-16}",
+            "Mist": "{primitives.Alpha.Mist.alpha-16}",
+            "Olive": "{primitives.Alpha.Olive.alpha-16}"
+          }
+        }
+      }
+    },
+    "24": {
+      "$type": "color",
+      "$value": "{primitives.Alpha.Neutral.alpha-24}",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--color-neutral-alpha-24",
+          "scopes": [],
+          "modes": {
+            "Neutral": "{primitives.Alpha.Neutral.alpha-24}",
+            "Stone": "{primitives.Alpha.Stone.alpha-24}",
+            "Taupe": "{primitives.Alpha.Taupe.alpha-24}",
+            "Mist": "{primitives.Alpha.Mist.alpha-24}",
+            "Olive": "{primitives.Alpha.Olive.alpha-24}"
+          }
+        }
+      }
+    }
+  },
+  "Text": {
+    "quaternary": {
+      "$type": "color",
+      "$value": "{neutral.Scale.500}",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--color-neutral-text-quaternary",
+          "scopes": [],
+          "modes": {
+            "Neutral": "{neutral.Scale.500}",
+            "Stone": "{neutral.Scale.500}",
+            "Taupe": "{neutral.Scale.500}",
+            "Mist": "{neutral.Scale.600}",
+            "Olive": "{neutral.Scale.600}"
+          }
+        }
+      }
+    }
+  }
+}

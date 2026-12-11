@@ -1,0 +1,91 @@
+{
+  "$extensions": {
+    "com.figma": {
+      "collection": "4.5 Motion",
+      "modes": [
+        "Value"
+      ],
+      "exportedAt": "2026-12-11T08:48:44.025Z"
+    }
+  },
+  "duration-fast": {
+    "$type": "number",
+    "$value": 100,
+    "$extensions": {
+      "com.figma": {
+        "codeSyntax": "--duration-fast",
+        "scopes": []
+      }
+    }
+  },
+  "duration-normal": {
+    "$type": "number",
+    "$value": 200,
+    "$extensions": {
+      "com.figma": {
+        "codeSyntax": "--duration-normal",
+        "scopes": []
+      }
+    }
+  },
+  "duration-slow": {
+    "$type": "number",
+    "$value": 300,
+    "$extensions": {
+      "com.figma": {
+        "codeSyntax": "--duration-slow",
+        "scopes": []
+      }
+    }
+  },
+  "easing-standard": {
+    "$type": "string",
+    "$value": "cubic-bezier(0.2, 0, 0, 1)",
+    "$extensions": {
+      "com.figma": {
+        "codeSyntax": "--easing-standard",
+        "scopes": []
+      }
+    }
+  },
+  "easing-enter": {
+    "$type": "string",
+    "$value": "cubic-bezier(0, 0, 0.2, 1)",
+    "$extensions": {
+      "com.figma": {
+        "codeSyntax": "--easing-enter",
+        "scopes": []
+      }
+    }
+  },
+  "easing-exit": {
+    "$type": "string",
+    "$value": "cubic-bezier(0.4, 0, 1, 1)",
+    "$extensions": {
+      "com.figma": {
+        "codeSyntax": "--easing-exit",
+        "scopes": []
+      }
+    }
+  },
+  "duration-slower": {
+    "$type": "number",
+    "$value": 400,
+    "$extensions": {
+      "com.figma": {
+        "codeSyntax": "--duration-slower",
+        "scopes": []
+      }
+    }
+  },
+  "duration-slowest": {
+    "$type": "number",
+    "$value": 500,
+    "$extensions": {
+      "com.figma": {
+        "codeSyntax": "--duration-slowest",
+        "scopes": []
+      }
+    }
+  }
+}

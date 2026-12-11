@@ -1,0 +1,1070 @@
+{
+  "$extensions": {
+    "com.figma": {
+      "collection": "1. Brand",
+      "modes": [
+        "Blue",
+        "Orange",
+        "Amber",
+        "Yellow",
+        "Lime",
+        "Green",
+        "Emerald",
+        "Cyan",
+        "Violet",
+        "Rose"
+      ],
+      "exportedAt": "2026-12-11T08:48:43.272Z"
+    }
+  },
+  "Scale": {
+    "50": {
+      "$type": "color",
+      "$value": "{primitives.Colors.Blue.50}",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--color-brand-50",
+          "scopes": [],
+          "modes": {
+            "Blue": "{primitives.Colors.Blue.50}",
+            "Orange": "{primitives.Colors.Orange.50}",
+            "Amber": "{primitives.Colors.Amber.50}",
+            "Yellow": "{primitives.Colors.Yellow.50}",
+            "Lime": "{primitives.Colors.Lime.50}",
+            "Green": "{primitives.Colors.Green.50}",
+            "Emerald": "{primitives.Colors.Emerald.50}",
+            "Cyan": "{primitives.Colors.Cyan.50}",
+            "Violet": "{primitives.Colors.Violet.50}",
+            "Rose": "{primitives.Colors.Rose.50}"
+          }
+        }
+      }
+    },
+    "100": {
+      "$type": "color",
+      "$value": "{primitives.Colors.Blue.100}",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--color-brand-100",
+          "scopes": [],
+          "modes": {
+            "Blue": "{primitives.Colors.Blue.100}",
+            "Orange": "{primitives.Colors.Orange.100}",
+            "Amber": "{primitives.Colors.Amber.100}",
+            "Yellow": "{primitives.Colors.Yellow.100}",
+            "Lime": "{primitives.Colors.Lime.100}",
+            "Green": "{primitives.Colors.Green.100}",
+            "Emerald": "{primitives.Colors.Emerald.100}",
+            "Cyan": "{primitives.Colors.Cyan.100}",
+            "Violet": "{primitives.Colors.Violet.100}",
+            "Rose": "{primitives.Colors.Rose.100}"
+          }
+        }
+      }
+    },
+    "200": {
+      "$type": "color",
+      "$value": "{primitives.Colors.Blue.200}",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--color-brand-200",
+          "scopes": [],
+          "modes": {
+            "Blue": "{primitives.Colors.Blue.200}",
+            "Orange": "{primitives.Colors.Orange.200}",
+            "Amber": "{primitives.Colors.Amber.200}",
+            "Yellow": "{primitives.Colors.Yellow.200}",
+            "Lime": "{primitives.Colors.Lime.200}",
+            "Green": "{primitives.Colors.Green.200}",
+            "Emerald": "{primitives.Colors.Emerald.200}",
+            "Cyan": "{primitives.Colors.Cyan.200}",
+            "Violet": "{primitives.Colors.Violet.200}",
+            "Rose": "{primitives.Colors.Rose.200}"
+          }
+        }
+      }
+    },
+    "300": {
+      "$type": "color",
+      "$value": "{primitives.Colors.Blue.300}",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--color-brand-300",
+          "scopes": [],
+          "modes": {
+            "Blue": "{primitives.Colors.Blue.300}",
+            "Orange": "{primitives.Colors.Orange.300}",
+            "Amber": "{primitives.Colors.Amber.300}",
+            "Yellow": "{primitives.Colors.Yellow.300}",
+            "Lime": "{primitives.Colors.Lime.300}",
+            "Green": "{primitives.Colors.Green.300}",
+            "Emerald": "{primitives.Colors.Emerald.300}",
+            "Cyan": "{primitives.Colors.Cyan.300}",
+            "Violet": "{primitives.Colors.Violet.300}",
+            "Rose": "{primitives.Colors.Rose.300}"
+          }
+        }
+      }
+    },
+    "400": {
+      "$type": "color",
+      "$value": "{primitives.Colors.Blue.400}",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--color-brand-400",
+          "scopes": [],
+          "modes": {
+            "Blue": "{primitives.Colors.Blue.400}",
+            "Orange": "{primitives.Colors.Orange.400}",
+            "Amber": "{primitives.Colors.Amber.400}",
+            "Yellow": "{primitives.Colors.Yellow.400}",
+            "Lime": "{primitives.Colors.Lime.400}",
+            "Green": "{primitives.Colors.Green.400}",
+            "Emerald": "{primitives.Colors.Emerald.400}",
+            "Cyan": "{primitives.Colors.Cyan.400}",
+            "Violet": "{primitives.Colors.Violet.400}",
+            "Rose": "{primitives.Colors.Rose.400}"
+          }
+        }
+      }
+    },
+    "500": {
+      "$type": "color",
+      "$value": "{primitives.Colors.Blue.500}",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--color-brand-500",
+          "scopes": [],
+          "modes": {
+            "Blue": "{primitives.Colors.Blue.500}",
+            "Orange": "{primitives.Colors.Orange.500}",
+            "Amber": "{primitives.Colors.Amber.500}",
+            "Yellow": "{primitives.Colors.Yellow.500}",
+            "Lime": "{primitives.Colors.Lime.500}",
+            "Green": "{primitives.Colors.Green.500}",
+            "Emerald": "{primitives.Colors.Emerald.500}",
+            "Cyan": "{primitives.Colors.Cyan.500}",
+            "Violet": "{primitives.Colors.Violet.500}",
+            "Rose": "{primitives.Colors.Rose.500}"
+          }
+        }
+      }
+    },
+    "600": {
+      "$type": "color",
+      "$value": "{primitives.Colors.Blue.600}",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--color-brand-600",
+          "scopes": [],
+          "modes": {
+            "Blue": "{primitives.Colors.Blue.600}",
+            "Orange": "{primitives.Colors.Orange.600}",
+            "Amber": "{primitives.Colors.Amber.600}",
+            "Yellow": "{primitives.Colors.Yellow.600}",
+            "Lime": "{primitives.Colors.Lime.600}",
+            "Green": "{primitives.Colors.Green.600}",
+            "Emerald": "{primitives.Colors.Emerald.600}",
+            "Cyan": "{primitives.Colors.Cyan.600}",
+            "Violet": "{primitives.Colors.Violet.600}",
+            "Rose": "{primitives.Colors.Rose.600}"
+          }
+        }
+      }
+    },
+    "700": {
+      "$type": "color",
+      "$value": "{primitives.Colors.Blue.700}",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--color-brand-700",
+          "scopes": [],
+          "modes": {
+            "Blue": "{primitives.Colors.Blue.700}",
+            "Orange": "{primitives.Colors.Orange.700}",
+            "Amber": "{primitives.Colors.Amber.700}",
+            "Yellow": "{primitives.Colors.Yellow.700}",
+            "Lime": "{primitives.Colors.Lime.700}",
+            "Green": "{primitives.Colors.Green.700}",
+            "Emerald": "{primitives.Colors.Emerald.700}",
+            "Cyan": "{primitives.Colors.Cyan.700}",
+            "Violet": "{primitives.Colors.Violet.700}",
+            "Rose": "{primitives.Colors.Rose.700}"
+          }
+        }
+      }
+    },
+    "800": {
+      "$type": "color",
+      "$value": "{primitives.Colors.Blue.800}",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--color-brand-800",
+          "scopes": [],
+          "modes": {
+            "Blue": "{primitives.Colors.Blue.800}",
+            "Orange": "{primitives.Colors.Orange.800}",
+            "Amber": "{primitives.Colors.Amber.800}",
+            "Yellow": "{primitives.Colors.Yellow.800}",
+            "Lime": "{primitives.Colors.Lime.800}",
+            "Green": "{primitives.Colors.Green.800}",
+            "Emerald": "{primitives.Colors.Emerald.800}",
+            "Cyan": "{primitives.Colors.Cyan.800}",
+            "Violet": "{primitives.Colors.Violet.800}",
+            "Rose": "{primitives.Colors.Rose.800}"
+          }
+        }
+      }
+    },
+    "900": {
+      "$type": "color",
+      "$value": "{primitives.Colors.Blue.900}",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--color-brand-900",
+          "scopes": [],
+          "modes": {
+            "Blue": "{primitives.Colors.Blue.900}",
+            "Orange": "{primitives.Colors.Orange.900}",
+            "Amber": "{primitives.Colors.Amber.900}",
+            "Yellow": "{primitives.Colors.Yellow.900}",
+            "Lime": "{primitives.Colors.Lime.900}",
+            "Green": "{primitives.Colors.Green.900}",
+            "Emerald": "{primitives.Colors.Emerald.900}",
+            "Cyan": "{primitives.Colors.Cyan.900}",
+            "Violet": "{primitives.Colors.Violet.900}",
+            "Rose": "{primitives.Colors.Rose.900}"
+          }
+        }
+      }
+    },
+    "950": {
+      "$type": "color",
+      "$value": "{primitives.Colors.Blue.950}",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--color-brand-950",
+          "scopes": [],
+          "modes": {
+            "Blue": "{primitives.Colors.Blue.950}",
+            "Orange": "{primitives.Colors.Orange.950}",
+            "Amber": "{primitives.Colors.Amber.950}",
+            "Yellow": "{primitives.Colors.Yellow.950}",
+            "Lime": "{primitives.Colors.Lime.950}",
+            "Green": "{primitives.Colors.Green.950}",
+            "Emerald": "{primitives.Colors.Emerald.950}",
+            "Cyan": "{primitives.Colors.Cyan.950}",
+            "Violet": "{primitives.Colors.Violet.950}",
+            "Rose": "{primitives.Colors.Rose.950}"
+          }
+        }
+      }
+    }
+  },
+  "Solid": {
+    "default": {
+      "$type": "color",
+      "$value": "{brand.Scale.600}",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--color-brand-solid",
+          "scopes": [],
+          "modes": {
+            "Blue": "{brand.Scale.600}",
+            "Orange": "{brand.Scale.700}",
+            "Amber": "{brand.Scale.400}",
+            "Yellow": "{brand.Scale.400}",
+            "Lime": "{brand.Scale.400}",
+            "Green": "{brand.Scale.700}",
+            "Emerald": "{brand.Scale.700}",
+            "Cyan": "{brand.Scale.700}",
+            "Violet": "{brand.Scale.600}",
+            "Rose": "{brand.Scale.600}"
+          }
+        }
+      }
+    },
+    "hover": {
+      "$type": "color",
+      "$value": "{brand.Scale.700}",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--color-brand-solid-hover",
+          "scopes": [],
+          "modes": {
+            "Blue": "{brand.Scale.700}",
+            "Orange": "{brand.Scale.800}",
+            "Amber": "{brand.Scale.500}",
+            "Yellow": "{brand.Scale.500}",
+            "Lime": "{brand.Scale.500}",
+            "Green": "{brand.Scale.800}",
+            "Emerald": "{brand.Scale.800}",
+            "Cyan": "{brand.Scale.800}",
+            "Violet": "{brand.Scale.700}",
+            "Rose": "{brand.Scale.700}"
+          }
+        }
+      }
+    },
+    "on": {
+      "$type": "color",
+      "$value": "{primitives.Colors.Base.white}",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--color-brand-on-solid",
+          "scopes": [],
+          "modes": {
+            "Blue": "{primitives.Colors.Base.white}",
+            "Orange": "{primitives.Colors.Base.white}",
+            "Amber": "{brand.Scale.950}",
+            "Yellow": "{brand.Scale.950}",
+            "Lime": "{brand.Scale.950}",
+            "Green": "{primitives.Colors.Base.white}",
+            "Emerald": "{primitives.Colors.Base.white}",
+            "Cyan": "{primitives.Colors.Base.white}",
+            "Violet": "{primitives.Colors.Base.white}",
+            "Rose": "{primitives.Colors.Base.white}"
+          }
+        }
+      }
+    },
+    "pressed": {
+      "$type": "color",
+      "$value": "{brand.Scale.800}",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--color-brand-solid-pressed",
+          "scopes": [],
+          "modes": {
+            "Blue": "{brand.Scale.800}",
+            "Orange": "{brand.Scale.900}",
+            "Amber": "{brand.Scale.600}",
+            "Yellow": "{brand.Scale.600}",
+            "Lime": "{brand.Scale.600}",
+            "Green": "{brand.Scale.900}",
+            "Emerald": "{brand.Scale.900}",
+            "Cyan": "{brand.Scale.900}",
+            "Violet": "{brand.Scale.800}",
+            "Rose": "{brand.Scale.800}"
+          }
+        }
+      }
+    }
+  },
+  "Inner": {
+    "inner-shadow-1": {
+      "$type": "color",
+      "$value": "{brand.Scale.700}",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--color-brand-inner-shadow-1",
+          "scopes": [],
+          "modes": {
+            "Blue": "{brand.Scale.700}",
+            "Orange": "{brand.Scale.800}",
+            "Amber": "{brand.Scale.600}",
+            "Yellow": "{brand.Scale.600}",
+            "Lime": "{brand.Scale.600}",
+            "Green": "{brand.Scale.800}",
+            "Emerald": "{brand.Scale.800}",
+            "Cyan": "{brand.Scale.800}",
+            "Violet": "{brand.Scale.700}",
+            "Rose": "{brand.Scale.700}"
+          }
+        }
+      }
+    },
+    "inner-shadow-2": {
+      "$type": "color",
+      "$value": "{brand.Scale.600}",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--color-brand-inner-shadow-2",
+          "scopes": [],
+          "modes": {
+            "Blue": "{brand.Scale.600}",
+            "Orange": "{brand.Scale.700}",
+            "Amber": "{brand.Scale.500}",
+            "Yellow": "{brand.Scale.500}",
+            "Lime": "{brand.Scale.500}",
+            "Green": "{brand.Scale.700}",
+            "Emerald": "{brand.Scale.700}",
+            "Cyan": "{brand.Scale.700}",
+            "Violet": "{brand.Scale.600}",
+            "Rose": "{brand.Scale.600}"
+          }
+        }
+      }
+    },
+    "inner-shadow-3": {
+      "$type": "color",
+      "$value": "{brand.Scale.500}",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--color-brand-inner-shadow-3",
+          "scopes": [],
+          "modes": {
+            "Blue": "{brand.Scale.500}",
+            "Orange": "{brand.Scale.600}",
+            "Amber": "{brand.Scale.300}",
+            "Yellow": "{brand.Scale.300}",
+            "Lime": "{brand.Scale.300}",
+            "Green": "{brand.Scale.600}",
+            "Emerald": "{brand.Scale.600}",
+            "Cyan": "{brand.Scale.600}",
+            "Violet": "{brand.Scale.500}",
+            "Rose": "{brand.Scale.500}"
+          }
+        }
+      }
+    }
+  },
+  "Control": {
+    "default": {
+      "$type": "color",
+      "$value": "{brand.Scale.600}",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--color-brand-control",
+          "scopes": [],
+          "modes": {
+            "Blue": "{brand.Scale.600}",
+            "Orange": "{brand.Scale.700}",
+            "Amber": "{brand.Scale.700}",
+            "Yellow": "{brand.Scale.700}",
+            "Lime": "{brand.Scale.700}",
+            "Green": "{brand.Scale.700}",
+            "Emerald": "{brand.Scale.700}",
+            "Cyan": "{brand.Scale.700}",
+            "Violet": "{brand.Scale.600}",
+            "Rose": "{brand.Scale.600}"
+          }
+        }
+      }
+    },
+    "hover": {
+      "$type": "color",
+      "$value": "{brand.Scale.700}",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--color-brand-control-hover",
+          "scopes": [],
+          "modes": {
+            "Blue": "{brand.Scale.700}",
+            "Orange": "{brand.Scale.800}",
+            "Amber": "{brand.Scale.800}",
+            "Yellow": "{brand.Scale.800}",
+            "Lime": "{brand.Scale.800}",
+            "Green": "{brand.Scale.800}",
+            "Emerald": "{brand.Scale.800}",
+            "Cyan": "{brand.Scale.800}",
+            "Violet": "{brand.Scale.700}",
+            "Rose": "{brand.Scale.700}"
+          }
+        }
+      }
+    },
+    "on": {
+      "$type": "color",
+      "$value": "{primitives.Colors.Base.white}",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--color-brand-on-control",
+          "scopes": [],
+          "modes": {
+            "Blue": "{primitives.Colors.Base.white}",
+            "Orange": "{primitives.Colors.Base.white}",
+            "Amber": "{primitives.Colors.Base.white}",
+            "Yellow": "{primitives.Colors.Base.white}",
+            "Lime": "{primitives.Colors.Base.white}",
+            "Green": "{primitives.Colors.Base.white}",
+            "Emerald": "{primitives.Colors.Base.white}",
+            "Cyan": "{primitives.Colors.Base.white}",
+            "Violet": "{primitives.Colors.Base.white}",
+            "Rose": "{primitives.Colors.Base.white}"
+          }
+        }
+      }
+    },
+    "default-dark": {
+      "$type": "color",
+      "$value": "{brand.Scale.500}",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--color-brand-control-dark",
+          "scopes": [],
+          "modes": {
+            "Blue": "{brand.Scale.500}",
+            "Orange": "{brand.Scale.600}",
+            "Amber": "{brand.Scale.600}",
+            "Yellow": "{brand.Scale.400}",
+            "Lime": "{brand.Scale.600}",
+            "Green": "{brand.Scale.600}",
+            "Emerald": "{brand.Scale.600}",
+            "Cyan": "{brand.Scale.600}",
+            "Violet": "{brand.Scale.500}",
+            "Rose": "{brand.Scale.500}"
+          }
+        }
+      }
+    },
+    "hover-dark": {
+      "$type": "color",
+      "$value": "{brand.Scale.600}",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--color-brand-control-hover-dark",
+          "scopes": [],
+          "modes": {
+            "Blue": "{brand.Scale.600}",
+            "Orange": "{brand.Scale.700}",
+            "Amber": "{brand.Scale.700}",
+            "Yellow": "{brand.Scale.500}",
+            "Lime": "{brand.Scale.700}",
+            "Green": "{brand.Scale.700}",
+            "Emerald": "{brand.Scale.700}",
+            "Cyan": "{brand.Scale.700}",
+            "Violet": "{brand.Scale.600}",
+            "Rose": "{brand.Scale.600}"
+          }
+        }
+      }
+    },
+    "on-dark": {
+      "$type": "color",
+      "$value": "{primitives.Colors.Base.white}",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--color-brand-on-control-dark",
+          "scopes": [],
+          "modes": {
+            "Blue": "{primitives.Colors.Base.white}",
+            "Orange": "{primitives.Colors.Base.white}",
+            "Amber": "{primitives.Colors.Base.white}",
+            "Yellow": "{brand.Scale.950}",
+            "Lime": "{primitives.Colors.Base.white}",
+            "Green": "{primitives.Colors.Base.white}",
+            "Emerald": "{primitives.Colors.Base.white}",
+            "Cyan": "{primitives.Colors.Base.white}",
+            "Violet": "{primitives.Colors.Base.white}",
+            "Rose": "{primitives.Colors.Base.white}"
+          }
+        }
+      }
+    },
+    "pressed": {
+      "$type": "color",
+      "$value": "{brand.Scale.800}",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--color-brand-control-pressed",
+          "scopes": [],
+          "modes": {
+            "Blue": "{brand.Scale.800}",
+            "Orange": "{brand.Scale.900}",
+            "Amber": "{brand.Scale.900}",
+            "Yellow": "{brand.Scale.900}",
+            "Lime": "{brand.Scale.900}",
+            "Green": "{brand.Scale.900}",
+            "Emerald": "{brand.Scale.900}",
+            "Cyan": "{brand.Scale.900}",
+            "Violet": "{brand.Scale.800}",
+            "Rose": "{brand.Scale.800}"
+          }
+        }
+      }
+    },
+    "pressed-dark": {
+      "$type": "color",
+      "$value": "{brand.Scale.700}",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--color-brand-control-pressed-dark",
+          "scopes": [],
+          "modes": {
+            "Blue": "{brand.Scale.700}",
+            "Orange": "{brand.Scale.800}",
+            "Amber": "{brand.Scale.800}",
+            "Yellow": "{brand.Scale.600}",
+            "Lime": "{brand.Scale.800}",
+            "Green": "{brand.Scale.800}",
+            "Emerald": "{brand.Scale.800}",
+            "Cyan": "{brand.Scale.800}",
+            "Violet": "{brand.Scale.700}",
+            "Rose": "{brand.Scale.700}"
+          }
+        }
+      }
+    }
+  },
+  "Text": {
+    "default": {
+      "$type": "color",
+      "$value": "{brand.Scale.600}",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--color-brand-text",
+          "scopes": [],
+          "modes": {
+            "Blue": "{brand.Scale.600}",
+            "Orange": "{brand.Scale.700}",
+            "Amber": "{brand.Scale.700}",
+            "Yellow": "{brand.Scale.700}",
+            "Lime": "{brand.Scale.700}",
+            "Green": "{brand.Scale.700}",
+            "Emerald": "{brand.Scale.700}",
+            "Cyan": "{brand.Scale.700}",
+            "Violet": "{brand.Scale.600}",
+            "Rose": "{brand.Scale.700}"
+          }
+        }
+      }
+    }
+  },
+  "Shadow": {
+    "0": {
+      "$type": "color",
+      "$value": "{primitives.Alpha.Blue.alpha-0}",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--color-brand-shadow-0",
+          "scopes": [],
+          "modes": {
+            "Blue": "{primitives.Alpha.Blue.alpha-0}",
+            "Orange": "{primitives.Alpha.Orange.alpha-0}",
+            "Amber": "{primitives.Alpha.Amber.alpha-0}",
+            "Yellow": "{primitives.Alpha.Yellow.alpha-0}",
+            "Lime": "{primitives.Alpha.Lime.alpha-0}",
+            "Green": "{primitives.Alpha.Green.alpha-0}",
+            "Emerald": "{primitives.Alpha.Emerald.alpha-0}",
+            "Cyan": "{primitives.Alpha.Cyan.alpha-0}",
+            "Violet": "{primitives.Alpha.Violet.alpha-0}",
+            "Rose": "{primitives.Alpha.Rose.alpha-0}"
+          }
+        }
+      }
+    },
+    "2": {
+      "$type": "color",
+      "$value": "{primitives.Alpha.Blue.alpha-2}",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--color-brand-shadow-2",
+          "scopes": [],
+          "modes": {
+            "Blue": "{primitives.Alpha.Blue.alpha-2}",
+            "Orange": "{primitives.Alpha.Orange.alpha-2}",
+            "Amber": "{primitives.Alpha.Amber.alpha-2}",
+            "Yellow": "{primitives.Alpha.Yellow.alpha-2}",
+            "Lime": "{primitives.Alpha.Lime.alpha-2}",
+            "Green": "{primitives.Alpha.Green.alpha-2}",
+            "Emerald": "{primitives.Alpha.Emerald.alpha-2}",
+            "Cyan": "{primitives.Alpha.Cyan.alpha-2}",
+            "Violet": "{primitives.Alpha.Violet.alpha-2}",
+            "Rose": "{primitives.Alpha.Rose.alpha-2}"
+          }
+        }
+      }
+    },
+    "4": {
+      "$type": "color",
+      "$value": "{primitives.Alpha.Blue.alpha-4}",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--color-brand-shadow-4",
+          "scopes": [],
+          "modes": {
+            "Blue": "{primitives.Alpha.Blue.alpha-4}",
+            "Orange": "{primitives.Alpha.Orange.alpha-4}",
+            "Amber": "{primitives.Alpha.Amber.alpha-4}",
+            "Yellow": "{primitives.Alpha.Yellow.alpha-4}",
+            "Lime": "{primitives.Alpha.Lime.alpha-4}",
+            "Green": "{primitives.Alpha.Green.alpha-4}",
+            "Emerald": "{primitives.Alpha.Emerald.alpha-4}",
+            "Cyan": "{primitives.Alpha.Cyan.alpha-4}",
+            "Violet": "{primitives.Alpha.Violet.alpha-4}",
+            "Rose": "{primitives.Alpha.Rose.alpha-4}"
+          }
+        }
+      }
+    },
+    "6": {
+      "$type": "color",
+      "$value": "{primitives.Alpha.Blue.alpha-6}",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--color-brand-shadow-6",
+          "scopes": [],
+          "modes": {
+            "Blue": "{primitives.Alpha.Blue.alpha-6}",
+            "Orange": "{primitives.Alpha.Orange.alpha-6}",
+            "Amber": "{primitives.Alpha.Amber.alpha-6}",
+            "Yellow": "{primitives.Alpha.Yellow.alpha-6}",
+            "Lime": "{primitives.Alpha.Lime.alpha-6}",
+            "Green": "{primitives.Alpha.Green.alpha-6}",
+            "Emerald": "{primitives.Alpha.Emerald.alpha-6}",
+            "Cyan": "{primitives.Alpha.Cyan.alpha-6}",
+            "Violet": "{primitives.Alpha.Violet.alpha-6}",
+            "Rose": "{primitives.Alpha.Rose.alpha-6}"
+          }
+        }
+      }
+    },
+    "8": {
+      "$type": "color",
+      "$value": "{primitives.Alpha.Blue.alpha-8}",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--color-brand-shadow-8",
+          "scopes": [],
+          "modes": {
+            "Blue": "{primitives.Alpha.Blue.alpha-8}",
+            "Orange": "{primitives.Alpha.Orange.alpha-8}",
+            "Amber": "{primitives.Alpha.Amber.alpha-8}",
+            "Yellow": "{primitives.Alpha.Yellow.alpha-8}",
+            "Lime": "{primitives.Alpha.Lime.alpha-8}",
+            "Green": "{primitives.Alpha.Green.alpha-8}",
+            "Emerald": "{primitives.Alpha.Emerald.alpha-8}",
+            "Cyan": "{primitives.Alpha.Cyan.alpha-8}",
+            "Violet": "{primitives.Alpha.Violet.alpha-8}",
+            "Rose": "{primitives.Alpha.Rose.alpha-8}"
+          }
+        }
+      }
+    }
+  },
+  "Alpha": {
+    "10": {
+      "$type": "color",
+      "$value": "{primitives.Alpha.Blue.alpha-10}",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--color-brand-alpha-10",
+          "scopes": [],
+          "modes": {
+            "Blue": "{primitives.Alpha.Blue.alpha-10}",
+            "Orange": "{primitives.Alpha.Orange.alpha-10}",
+            "Amber": "{primitives.Alpha.Amber.alpha-10}",
+            "Yellow": "{primitives.Alpha.Yellow.alpha-10}",
+            "Lime": "{primitives.Alpha.Lime.alpha-10}",
+            "Green": "{primitives.Alpha.Green.alpha-10}",
+            "Emerald": "{primitives.Alpha.Emerald.alpha-10}",
+            "Cyan": "{primitives.Alpha.Cyan.alpha-10}",
+            "Violet": "{primitives.Alpha.Violet.alpha-10}",
+            "Rose": "{primitives.Alpha.Rose.alpha-10}"
+          }
+        }
+      }
+    },
+    "16": {
+      "$type": "color",
+      "$value": "{primitives.Alpha.Blue.alpha-16}",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--color-brand-alpha-16",
+          "scopes": [],
+          "modes": {
+            "Blue": "{primitives.Alpha.Blue.alpha-16}",
+            "Orange": "{primitives.Alpha.Orange.alpha-16}",
+            "Amber": "{primitives.Alpha.Amber.alpha-16}",
+            "Yellow": "{primitives.Alpha.Yellow.alpha-16}",
+            "Lime": "{primitives.Alpha.Lime.alpha-16}",
+            "Green": "{primitives.Alpha.Green.alpha-16}",
+            "Emerald": "{primitives.Alpha.Emerald.alpha-16}",
+            "Cyan": "{primitives.Alpha.Cyan.alpha-16}",
+            "Violet": "{primitives.Alpha.Violet.alpha-16}",
+            "Rose": "{primitives.Alpha.Rose.alpha-16}"
+          }
+        }
+      }
+    },
+    "24": {
+      "$type": "color",
+      "$value": "{primitives.Alpha.Blue.alpha-24}",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--color-brand-alpha-24",
+          "scopes": [],
+          "modes": {
+            "Blue": "{primitives.Alpha.Blue.alpha-24}",
+            "Orange": "{primitives.Alpha.Orange.alpha-24}",
+            "Amber": "{primitives.Alpha.Amber.alpha-24}",
+            "Yellow": "{primitives.Alpha.Yellow.alpha-24}",
+            "Lime": "{primitives.Alpha.Lime.alpha-24}",
+            "Green": "{primitives.Alpha.Green.alpha-24}",
+            "Emerald": "{primitives.Alpha.Emerald.alpha-24}",
+            "Cyan": "{primitives.Alpha.Cyan.alpha-24}",
+            "Violet": "{primitives.Alpha.Violet.alpha-24}",
+            "Rose": "{primitives.Alpha.Rose.alpha-24}"
+          }
+        }
+      }
+    }
+  },
+  "Chart": {
+    "chart-2": {
+      "$type": "color",
+      "$value": "{primitives.Colors.Teal.600}",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--color-brand-chart-2",
+          "scopes": [],
+          "modes": {
+            "Blue": "{primitives.Colors.Teal.600}",
+            "Orange": "{primitives.Colors.Teal.600}",
+            "Amber": "{primitives.Colors.Teal.600}",
+            "Yellow": "{primitives.Colors.Teal.600}",
+            "Lime": "{primitives.Colors.Teal.600}",
+            "Green": "{primitives.Colors.Teal.600}",
+            "Emerald": "{primitives.Colors.Blue.600}",
+            "Cyan": "{primitives.Colors.Teal.600}",
+            "Violet": "{primitives.Colors.Teal.600}",
+            "Rose": "{primitives.Colors.Teal.600}"
+          }
+        }
+      }
+    },
+    "chart-2-dark": {
+      "$type": "color",
+      "$value": "{primitives.Colors.Teal.400}",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--color-brand-chart-2-dark",
+          "scopes": [],
+          "modes": {
+            "Blue": "{primitives.Colors.Teal.400}",
+            "Orange": "{primitives.Colors.Teal.400}",
+            "Amber": "{primitives.Colors.Teal.400}",
+            "Yellow": "{primitives.Colors.Teal.400}",
+            "Lime": "{primitives.Colors.Teal.400}",
+            "Green": "{primitives.Colors.Teal.400}",
+            "Emerald": "{primitives.Colors.Blue.500}",
+            "Cyan": "{primitives.Colors.Teal.400}",
+            "Violet": "{primitives.Colors.Teal.400}",
+            "Rose": "{primitives.Colors.Teal.400}"
+          }
+        }
+      }
+    },
+    "chart-3": {
+      "$type": "color",
+      "$value": "{primitives.Colors.Orange.600}",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--color-brand-chart-3",
+          "scopes": [],
+          "modes": {
+            "Blue": "{primitives.Colors.Orange.600}",
+            "Orange": "{primitives.Colors.Blue.600}",
+            "Amber": "{primitives.Colors.Blue.600}",
+            "Yellow": "{primitives.Colors.Orange.600}",
+            "Lime": "{primitives.Colors.Orange.600}",
+            "Green": "{primitives.Colors.Orange.600}",
+            "Emerald": "{primitives.Colors.Orange.600}",
+            "Cyan": "{primitives.Colors.Orange.600}",
+            "Violet": "{primitives.Colors.Orange.600}",
+            "Rose": "{primitives.Colors.Orange.600}"
+          }
+        }
+      }
+    },
+    "chart-3-dark": {
+      "$type": "color",
+      "$value": "{primitives.Colors.Orange.400}",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--color-brand-chart-3-dark",
+          "scopes": [],
+          "modes": {
+            "Blue": "{primitives.Colors.Orange.400}",
+            "Orange": "{primitives.Colors.Blue.500}",
+            "Amber": "{primitives.Colors.Blue.500}",
+            "Yellow": "{primitives.Colors.Orange.400}",
+            "Lime": "{primitives.Colors.Orange.400}",
+            "Green": "{primitives.Colors.Orange.400}",
+            "Emerald": "{primitives.Colors.Orange.400}",
+            "Cyan": "{primitives.Colors.Orange.400}",
+            "Violet": "{primitives.Colors.Orange.400}",
+            "Rose": "{primitives.Colors.Orange.400}"
+          }
+        }
+      }
+    },
+    "chart-4": {
+      "$type": "color",
+      "$value": "{primitives.Colors.Violet.500}",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--color-brand-chart-4",
+          "scopes": [],
+          "modes": {
+            "Blue": "{primitives.Colors.Violet.500}",
+            "Orange": "{primitives.Colors.Violet.500}",
+            "Amber": "{primitives.Colors.Violet.500}",
+            "Yellow": "{primitives.Colors.Violet.500}",
+            "Lime": "{primitives.Colors.Violet.500}",
+            "Green": "{primitives.Colors.Violet.500}",
+            "Emerald": "{primitives.Colors.Violet.500}",
+            "Cyan": "{primitives.Colors.Violet.500}",
+            "Violet": "{primitives.Colors.Blue.600}",
+            "Rose": "{primitives.Colors.Violet.500}"
+          }
+        }
+      }
+    },
+    "chart-4-dark": {
+      "$type": "color",
+      "$value": "{primitives.Colors.Violet.400}",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--color-brand-chart-4-dark",
+          "scopes": [],
+          "modes": {
+            "Blue": "{primitives.Colors.Violet.400}",
+            "Orange": "{primitives.Colors.Violet.400}",
+            "Amber": "{primitives.Colors.Violet.400}",
+            "Yellow": "{primitives.Colors.Violet.400}",
+            "Lime": "{primitives.Colors.Violet.400}",
+            "Green": "{primitives.Colors.Violet.400}",
+            "Emerald": "{primitives.Colors.Violet.400}",
+            "Cyan": "{primitives.Colors.Violet.400}",
+            "Violet": "{primitives.Colors.Blue.500}",
+            "Rose": "{primitives.Colors.Violet.400}"
+          }
+        }
+      }
+    },
+    "chart-6": {
+      "$type": "color",
+      "$value": "{primitives.Colors.Lime.600}",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--color-brand-chart-6",
+          "scopes": [],
+          "modes": {
+            "Blue": "{primitives.Colors.Lime.600}",
+            "Orange": "{primitives.Colors.Lime.600}",
+            "Amber": "{primitives.Colors.Lime.600}",
+            "Yellow": "{primitives.Colors.Lime.600}",
+            "Lime": "{primitives.Colors.Blue.600}",
+            "Green": "{primitives.Colors.Lime.600}",
+            "Emerald": "{primitives.Colors.Lime.600}",
+            "Cyan": "{primitives.Colors.Lime.600}",
+            "Violet": "{primitives.Colors.Lime.600}",
+            "Rose": "{primitives.Colors.Lime.600}"
+          }
+        }
+      }
+    },
+    "chart-6-dark": {
+      "$type": "color",
+      "$value": "{primitives.Colors.Lime.400}",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--color-brand-chart-6-dark",
+          "scopes": [],
+          "modes": {
+            "Blue": "{primitives.Colors.Lime.400}",
+            "Orange": "{primitives.Colors.Lime.400}",
+            "Amber": "{primitives.Colors.Lime.400}",
+            "Yellow": "{primitives.Colors.Lime.400}",
+            "Lime": "{primitives.Colors.Blue.500}",
+            "Green": "{primitives.Colors.Lime.400}",
+            "Emerald": "{primitives.Colors.Lime.400}",
+            "Cyan": "{primitives.Colors.Lime.400}",
+            "Violet": "{primitives.Colors.Lime.400}",
+            "Rose": "{primitives.Colors.Lime.400}"
+          }
+        }
+      }
+    },
+    "chart-7": {
+      "$type": "color",
+      "$value": "{primitives.Colors.Sky.600}",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--color-brand-chart-7",
+          "scopes": [],
+          "modes": {
+            "Blue": "{primitives.Colors.Sky.600}",
+            "Orange": "{primitives.Colors.Sky.600}",
+            "Amber": "{primitives.Colors.Sky.600}",
+            "Yellow": "{primitives.Colors.Sky.600}",
+            "Lime": "{primitives.Colors.Sky.600}",
+            "Green": "{primitives.Colors.Sky.600}",
+            "Emerald": "{primitives.Colors.Sky.600}",
+            "Cyan": "{primitives.Colors.Blue.600}",
+            "Violet": "{primitives.Colors.Sky.600}",
+            "Rose": "{primitives.Colors.Sky.600}"
+          }
+        }
+      }
+    },
+    "chart-7-dark": {
+      "$type": "color",
+      "$value": "{primitives.Colors.Sky.400}",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--color-brand-chart-7-dark",
+          "scopes": [],
+          "modes": {
+            "Blue": "{primitives.Colors.Sky.400}",
+            "Orange": "{primitives.Colors.Sky.400}",
+            "Amber": "{primitives.Colors.Sky.400}",
+            "Yellow": "{primitives.Colors.Sky.400}",
+            "Lime": "{primitives.Colors.Sky.400}",
+            "Green": "{primitives.Colors.Sky.400}",
+            "Emerald": "{primitives.Colors.Sky.400}",
+            "Cyan": "{primitives.Colors.Blue.500}",
+            "Violet": "{primitives.Colors.Sky.400}",
+            "Rose": "{primitives.Colors.Sky.400}"
+          }
+        }
+      }
+    },
+    "chart-8": {
+      "$type": "color",
+      "$value": "{primitives.Colors.Amber.600}",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--color-brand-chart-8",
+          "scopes": [],
+          "modes": {
+            "Blue": "{primitives.Colors.Amber.600}",
+            "Orange": "{primitives.Colors.Amber.600}",
+            "Amber": "{primitives.Colors.Rose.600}",
+            "Yellow": "{primitives.Colors.Blue.600}",
+            "Lime": "{primitives.Colors.Amber.600}",
+            "Green": "{primitives.Colors.Amber.600}",
+            "Emerald": "{primitives.Colors.Amber.600}",
+            "Cyan": "{primitives.Colors.Amber.600}",
+            "Violet": "{primitives.Colors.Amber.600}",
+            "Rose": "{primitives.Colors.Amber.600}"
+          }
+        }
+      }
+    },
+    "chart-8-dark": {
+      "$type": "color",
+      "$value": "{primitives.Colors.Amber.400}",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--color-brand-chart-8-dark",
+          "scopes": [],
+          "modes": {
+            "Blue": "{primitives.Colors.Amber.400}",
+            "Orange": "{primitives.Colors.Amber.400}",
+            "Amber": "{primitives.Colors.Rose.400}",
+            "Yellow": "{primitives.Colors.Blue.500}",
+            "Lime": "{primitives.Colors.Amber.400}",
+            "Green": "{primitives.Colors.Amber.400}",
+            "Emerald": "{primitives.Colors.Amber.400}",
+            "Cyan": "{primitives.Colors.Amber.400}",
+            "Violet": "{primitives.Colors.Amber.400}",
+            "Rose": "{primitives.Colors.Amber.400}"
+          }
+        }
+      }
+    }
+  }
+}

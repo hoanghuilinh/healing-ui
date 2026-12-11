@@ -1,9 +1,7 @@
 import AxeBuilder from "@axe-core/playwright"
 import { expect, test } from "@playwright/test"
 
-// Mọi trang docs. Thêm route mới vào đây (sau này sinh từ sitemap).
-const PAGES = ["/", "/docs"]
-const THEMES = ["light", "dark"] as const
+import { PAGES, THEMES } from "./pages"
 
 for (const path of PAGES) {
   for (const theme of THEMES) {

@@ -1,0 +1,908 @@
+{
+  "$extensions": {
+    "com.figma": {
+      "collection": "4.2 Radius",
+      "modes": [
+        "Default",
+        "Ultra rounded"
+      ],
+      "exportedAt": "2026-12-11T08:48:44.025Z"
+    }
+  },
+  "radius-none": {
+    "$type": "number",
+    "$value": 0,
+    "$extensions": {
+      "com.figma": {
+        "codeSyntax": "--radius-none",
+        "scopes": [
+          "CORNER_RADIUS"
+        ],
+        "modes": {
+          "Default": 0,
+          "Ultra rounded": 0
+        }
+      }
+    }
+  },
+  "Button": {
+    "radius-none": {
+      "$type": "number",
+      "$value": 0,
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--button-radius-none",
+          "scopes": [
+            "CORNER_RADIUS"
+          ],
+          "modes": {
+            "Default": 0,
+            "Ultra rounded": 9999
+          }
+        }
+      }
+    },
+    "radius-xxs": {
+      "$type": "number",
+      "$value": 2,
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--button-radius-xxs",
+          "scopes": [
+            "CORNER_RADIUS"
+          ],
+          "modes": {
+            "Default": 2,
+            "Ultra rounded": 9999
+          }
+        }
+      }
+    },
+    "radius-xs": {
+      "$type": "number",
+      "$value": 4,
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--button-radius-xs",
+          "scopes": [
+            "CORNER_RADIUS"
+          ],
+          "modes": {
+            "Default": 4,
+            "Ultra rounded": 9999
+          }
+        }
+      }
+    },
+    "radius-sm": {
+      "$type": "number",
+      "$value": 6,
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--button-radius-sm",
+          "scopes": [
+            "CORNER_RADIUS"
+          ],
+          "modes": {
+            "Default": 6,
+            "Ultra rounded": 9999
+          }
+        }
+      }
+    },
+    "radius-md": {
+      "$type": "number",
+      "$value": 8,
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--button-radius-md",
+          "scopes": [
+            "CORNER_RADIUS"
+          ],
+          "modes": {
+            "Default": 8,
+            "Ultra rounded": 9999
+          }
+        }
+      }
+    },
+    "radius-lg": {
+      "$type": "number",
+      "$value": 10,
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--button-radius-lg",
+          "scopes": [
+            "CORNER_RADIUS"
+          ],
+          "modes": {
+            "Default": 10,
+            "Ultra rounded": 9999
+          }
+        }
+      }
+    },
+    "radius-xl": {
+      "$type": "number",
+      "$value": 12,
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--button-radius-xl",
+          "scopes": [
+            "CORNER_RADIUS"
+          ],
+          "modes": {
+            "Default": 12,
+            "Ultra rounded": 9999
+          }
+        }
+      }
+    },
+    "radius-2xl": {
+      "$type": "number",
+      "$value": 16,
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--button-radius-2xl",
+          "scopes": [
+            "CORNER_RADIUS"
+          ],
+          "modes": {
+            "Default": 16,
+            "Ultra rounded": 9999
+          }
+        }
+      }
+    },
+    "radius-3xl": {
+      "$type": "number",
+      "$value": 20,
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--button-radius-3xl",
+          "scopes": [
+            "CORNER_RADIUS"
+          ],
+          "modes": {
+            "Default": 20,
+            "Ultra rounded": 9999
+          }
+        }
+      }
+    },
+    "radius-4xl": {
+      "$type": "number",
+      "$value": 24,
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--button-radius-4xl",
+          "scopes": [
+            "CORNER_RADIUS"
+          ],
+          "modes": {
+            "Default": 24,
+            "Ultra rounded": 9999
+          }
+        }
+      }
+    },
+    "radius-full": {
+      "$type": "number",
+      "$value": 9999,
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--button-radius-full",
+          "scopes": [
+            "CORNER_RADIUS"
+          ],
+          "modes": {
+            "Default": 9999,
+            "Ultra rounded": 9999
+          }
+        }
+      }
+    }
+  },
+  "radius-xxs": {
+    "$type": "number",
+    "$value": 2,
+    "$extensions": {
+      "com.figma": {
+        "codeSyntax": "--radius-xxs",
+        "scopes": [
+          "CORNER_RADIUS"
+        ],
+        "modes": {
+          "Default": 2,
+          "Ultra rounded": 2
+        }
+      }
+    }
+  },
+  "radius-xs": {
+    "$type": "number",
+    "$value": 4,
+    "$extensions": {
+      "com.figma": {
+        "codeSyntax": "--radius-xs",
+        "scopes": [
+          "CORNER_RADIUS"
+        ],
+        "modes": {
+          "Default": 4,
+          "Ultra rounded": 4
+        }
+      }
+    }
+  },
+  "radius-sm": {
+    "$type": "number",
+    "$value": 6,
+    "$extensions": {
+      "com.figma": {
+        "codeSyntax": "--radius-sm",
+        "scopes": [
+          "CORNER_RADIUS"
+        ],
+        "modes": {
+          "Default": 6,
+          "Ultra rounded": 6
+        }
+      }
+    }
+  },
+  "radius-md": {
+    "$type": "number",
+    "$value": 8,
+    "$extensions": {
+      "com.figma": {
+        "codeSyntax": "--radius-md",
+        "scopes": [
+          "CORNER_RADIUS"
+        ],
+        "modes": {
+          "Default": 8,
+          "Ultra rounded": 8
+        }
+      }
+    }
+  },
+  "radius-lg": {
+    "$type": "number",
+    "$value": 10,
+    "$extensions": {
+      "com.figma": {
+        "codeSyntax": "--radius-lg",
+        "scopes": [
+          "CORNER_RADIUS"
+        ],
+        "modes": {
+          "Default": 10,
+          "Ultra rounded": 10
+        }
+      }
+    }
+  },
+  "radius-xl": {
+    "$type": "number",
+    "$value": 12,
+    "$extensions": {
+      "com.figma": {
+        "codeSyntax": "--radius-xl",
+        "scopes": [
+          "CORNER_RADIUS"
+        ],
+        "modes": {
+          "Default": 12,
+          "Ultra rounded": 12
+        }
+      }
+    }
+  },
+  "radius-2xl": {
+    "$type": "number",
+    "$value": 16,
+    "$extensions": {
+      "com.figma": {
+        "codeSyntax": "--radius-2xl",
+        "scopes": [
+          "CORNER_RADIUS"
+        ],
+        "modes": {
+          "Default": 16,
+          "Ultra rounded": 16
+        }
+      }
+    }
+  },
+  "radius-3xl": {
+    "$type": "number",
+    "$value": 20,
+    "$extensions": {
+      "com.figma": {
+        "codeSyntax": "--radius-3xl",
+        "scopes": [
+          "CORNER_RADIUS"
+        ],
+        "modes": {
+          "Default": 20,
+          "Ultra rounded": 20
+        }
+      }
+    }
+  },
+  "radius-4xl": {
+    "$type": "number",
+    "$value": 24,
+    "$extensions": {
+      "com.figma": {
+        "codeSyntax": "--radius-4xl",
+        "scopes": [
+          "CORNER_RADIUS"
+        ],
+        "modes": {
+          "Default": 24,
+          "Ultra rounded": 24
+        }
+      }
+    }
+  },
+  "Avatar": {
+    "radius-xxs (16)": {
+      "$type": "number",
+      "$value": 4,
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--avatar-radius-xxs",
+          "scopes": [
+            "CORNER_RADIUS"
+          ],
+          "modes": {
+            "Default": 4,
+            "Ultra rounded": 9999
+          }
+        }
+      }
+    },
+    "radius-xxs-outer (16)": {
+      "$type": "number",
+      "$value": 5,
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--avatar-radius-xxs-outer",
+          "scopes": [
+            "CORNER_RADIUS"
+          ],
+          "modes": {
+            "Default": 5,
+            "Ultra rounded": 9999
+          }
+        }
+      }
+    },
+    "radius-xs (20)": {
+      "$type": "number",
+      "$value": 5,
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--avatar-radius-xs",
+          "scopes": [
+            "CORNER_RADIUS"
+          ],
+          "modes": {
+            "Default": 5,
+            "Ultra rounded": 9999
+          }
+        }
+      }
+    },
+    "radius-xs-outer (20)": {
+      "$type": "number",
+      "$value": 6,
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--avatar-radius-xs-outer",
+          "scopes": [
+            "CORNER_RADIUS"
+          ],
+          "modes": {
+            "Default": 6,
+            "Ultra rounded": 9999
+          }
+        }
+      }
+    },
+    "radius-sm (24)": {
+      "$type": "number",
+      "$value": 6,
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--avatar-radius-sm",
+          "scopes": [
+            "CORNER_RADIUS"
+          ],
+          "modes": {
+            "Default": 6,
+            "Ultra rounded": 9999
+          }
+        }
+      }
+    },
+    "radius-sm-outer (24)": {
+      "$type": "number",
+      "$value": 7,
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--avatar-radius-sm-outer",
+          "scopes": [
+            "CORNER_RADIUS"
+          ],
+          "modes": {
+            "Default": 7,
+            "Ultra rounded": 9999
+          }
+        }
+      }
+    },
+    "radius-md (32)": {
+      "$type": "number",
+      "$value": 8,
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--avatar-radius-md",
+          "scopes": [
+            "CORNER_RADIUS"
+          ],
+          "modes": {
+            "Default": 8,
+            "Ultra rounded": 9999
+          }
+        }
+      }
+    },
+    "radius-md-outer (32)": {
+      "$type": "number",
+      "$value": 9,
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--avatar-radius-md-outer",
+          "scopes": [
+            "CORNER_RADIUS"
+          ],
+          "modes": {
+            "Default": 9,
+            "Ultra rounded": 9999
+          }
+        }
+      }
+    },
+    "radius-lg (40)": {
+      "$type": "number",
+      "$value": 10,
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--avatar-radius-lg",
+          "scopes": [
+            "CORNER_RADIUS"
+          ],
+          "modes": {
+            "Default": 10,
+            "Ultra rounded": 9999
+          }
+        }
+      }
+    },
+    "radius-lg-outer (40)": {
+      "$type": "number",
+      "$value": 11,
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--avatar-radius-lg-outer",
+          "scopes": [
+            "CORNER_RADIUS"
+          ],
+          "modes": {
+            "Default": 11,
+            "Ultra rounded": 9999
+          }
+        }
+      }
+    },
+    "radius-xl (48)": {
+      "$type": "number",
+      "$value": 12,
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--avatar-radius-xl",
+          "scopes": [
+            "CORNER_RADIUS"
+          ],
+          "modes": {
+            "Default": 12,
+            "Ultra rounded": 9999
+          }
+        }
+      }
+    },
+    "radius-xl-outer (48)": {
+      "$type": "number",
+      "$value": 13.5,
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--avatar-radius-xl-outer",
+          "scopes": [
+            "CORNER_RADIUS"
+          ],
+          "modes": {
+            "Default": 13.5,
+            "Ultra rounded": 9999
+          }
+        }
+      }
+    },
+    "radius-2xl (56)": {
+      "$type": "number",
+      "$value": 14,
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--avatar-radius-2xl",
+          "scopes": [
+            "CORNER_RADIUS"
+          ],
+          "modes": {
+            "Default": 14,
+            "Ultra rounded": 9999
+          }
+        }
+      }
+    },
+    "radius-2xl-outer (56)": {
+      "$type": "number",
+      "$value": 16,
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--avatar-radius-2xl-outer",
+          "scopes": [
+            "CORNER_RADIUS"
+          ],
+          "modes": {
+            "Default": 16,
+            "Ultra rounded": 9999
+          }
+        }
+      }
+    },
+    "radius-3xl (64)": {
+      "$type": "number",
+      "$value": 16,
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--avatar-radius-3xl",
+          "scopes": [
+            "CORNER_RADIUS"
+          ],
+          "modes": {
+            "Default": 16,
+            "Ultra rounded": 9999
+          }
+        }
+      }
+    },
+    "radius-3xl-outer (64)": {
+      "$type": "number",
+      "$value": 18,
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--avatar-radius-3xl-outer",
+          "scopes": [
+            "CORNER_RADIUS"
+          ],
+          "modes": {
+            "Default": 18,
+            "Ultra rounded": 9999
+          }
+        }
+      }
+    },
+    "radius-4xl (72)": {
+      "$type": "number",
+      "$value": 18,
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--avatar-radius-4xl",
+          "scopes": [
+            "CORNER_RADIUS"
+          ],
+          "modes": {
+            "Default": 18,
+            "Ultra rounded": 9999
+          }
+        }
+      }
+    },
+    "radius-4xl-outer (72)": {
+      "$type": "number",
+      "$value": 21,
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--avatar-radius-4xl-outer",
+          "scopes": [
+            "CORNER_RADIUS"
+          ],
+          "modes": {
+            "Default": 21,
+            "Ultra rounded": 9999
+          }
+        }
+      }
+    },
+    "radius-5xl (96)": {
+      "$type": "number",
+      "$value": 24,
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--avatar-radius-5xl",
+          "scopes": [
+            "CORNER_RADIUS"
+          ],
+          "modes": {
+            "Default": 24,
+            "Ultra rounded": 9999
+          }
+        }
+      }
+    },
+    "radius-5xl-outer (96)": {
+      "$type": "number",
+      "$value": 28,
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--avatar-radius-5xl-outer",
+          "scopes": [
+            "CORNER_RADIUS"
+          ],
+          "modes": {
+            "Default": 28,
+            "Ultra rounded": 9999
+          }
+        }
+      }
+    },
+    "radius-6xl (160)": {
+      "$type": "number",
+      "$value": 40,
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--avatar-radius-6xl",
+          "scopes": [
+            "CORNER_RADIUS"
+          ],
+          "modes": {
+            "Default": 40,
+            "Ultra rounded": 9999
+          }
+        }
+      }
+    },
+    "radius-6xl-outer (160)": {
+      "$type": "number",
+      "$value": 46,
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--avatar-radius-6xl-outer",
+          "scopes": [
+            "CORNER_RADIUS"
+          ],
+          "modes": {
+            "Default": 46,
+            "Ultra rounded": 9999
+          }
+        }
+      }
+    }
+  },
+  "radius-5xl": {
+    "$type": "number",
+    "$value": 32,
+    "$extensions": {
+      "com.figma": {
+        "codeSyntax": "--radius-5xl",
+        "scopes": [
+          "CORNER_RADIUS"
+        ],
+        "modes": {
+          "Default": 32,
+          "Ultra rounded": 32
+        }
+      }
+    }
+  },
+  "radius-6xl": {
+    "$type": "number",
+    "$value": 40,
+    "$extensions": {
+      "com.figma": {
+        "codeSyntax": "--radius-6xl",
+        "scopes": [
+          "CORNER_RADIUS"
+        ],
+        "modes": {
+          "Default": 40,
+          "Ultra rounded": 40
+        }
+      }
+    }
+  },
+  "radius-7xl": {
+    "$type": "number",
+    "$value": 48,
+    "$extensions": {
+      "com.figma": {
+        "codeSyntax": "--radius-7xl",
+        "scopes": [
+          "CORNER_RADIUS"
+        ],
+        "modes": {
+          "Default": 48,
+          "Ultra rounded": 48
+        }
+      }
+    }
+  },
+  "radius-8xl": {
+    "$type": "number",
+    "$value": 64,
+    "$extensions": {
+      "com.figma": {
+        "codeSyntax": "--radius-8xl",
+        "scopes": [
+          "CORNER_RADIUS"
+        ],
+        "modes": {
+          "Default": 64,
+          "Ultra rounded": 64
+        }
+      }
+    }
+  },
+  "FAB": {
+    "radius (96)": {
+      "$type": "number",
+      "$value": 28,
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--fab-radius",
+          "scopes": [
+            "CORNER_RADIUS"
+          ],
+          "modes": {
+            "Default": 28,
+            "Ultra rounded": 9999
+          }
+        }
+      }
+    }
+  },
+  "radius-full": {
+    "$type": "number",
+    "$value": 9999,
+    "$extensions": {
+      "com.figma": {
+        "codeSyntax": "--radius-full",
+        "scopes": [
+          "CORNER_RADIUS"
+        ],
+        "modes": {
+          "Default": 9999,
+          "Ultra rounded": 9999
+        }
+      }
+    }
+  },
+  "Segmented control": {
+    "radius-item": {
+      "$type": "number",
+      "$value": 7,
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--segmented-control-radius-item",
+          "scopes": [
+            "CORNER_RADIUS"
+          ],
+          "modes": {
+            "Default": 7,
+            "Ultra rounded": 9999
+          }
+        }
+      }
+    },
+    "radius": {
+      "$type": "number",
+      "$value": 10,
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--segmented-control-radius",
+          "scopes": [
+            "CORNER_RADIUS"
+          ],
+          "modes": {
+            "Default": 10,
+            "Ultra rounded": 9999
+          }
+        }
+      }
+    }
+  },
+  "Text editor floating toolbar": {
+    "radius": {
+      "$type": "number",
+      "$value": 14,
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--text-editor-floating-toolbar-radius",
+          "scopes": [
+            "CORNER_RADIUS"
+          ],
+          "modes": {
+            "Default": 14,
+            "Ultra rounded": 14
+          }
+        }
+      }
+    }
+  },
+  "Header navigation": {
+    "radius-wrapper": {
+      "$type": "number",
+      "$value": 22,
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--header-navigation-radius-wrapper",
+          "scopes": [
+            "CORNER_RADIUS"
+          ],
+          "modes": {
+            "Default": 22,
+            "Ultra rounded": 9999
+          }
+        }
+      }
+    }
+  },
+  "Landing": {
+    "radius-nav": {
+      "$type": "number",
+      "$value": 24,
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--landing-radius-nav",
+          "scopes": [
+            "CORNER_RADIUS"
+          ],
+          "modes": {
+            "Default": 24,
+            "Ultra rounded": 9999
+          }
+        }
+      }
+    }
+  },
+  "Mobile dialog": {
+    "radius": {
+      "$type": "number",
+      "$value": 26,
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--mobile-dialog-radius",
+          "scopes": [
+            "CORNER_RADIUS"
+          ],
+          "modes": {
+            "Default": 26,
+            "Ultra rounded": 36
+          }
+        }
+      }
+    }
+  }
+}

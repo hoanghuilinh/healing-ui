@@ -1,0 +1,201 @@
+{
+  "$extensions": {
+    "com.figma": {
+      "collection": "4.6 Tactile",
+      "modes": [
+        "brand",
+        "gray",
+        "green",
+        "red"
+      ],
+      "exportedAt": "2026-12-11T08:48:44.025Z"
+    }
+  },
+  "tactile-body-top": {
+    "$type": "color",
+    "$value": "{brand.Scale.300}",
+    "$extensions": {
+      "com.figma": {
+        "codeSyntax": "--tactile-body-top",
+        "scopes": [
+          "FRAME_FILL",
+          "SHAPE_FILL"
+        ],
+        "modes": {
+          "brand": "{brand.Scale.300}",
+          "gray": "{neutral.Scale.100}",
+          "green": "{primitives.Colors.Green.300}",
+          "red": "{primitives.Colors.Red.200}"
+        }
+      }
+    }
+  },
+  "tactile-body-mid": {
+    "$type": "color",
+    "$value": "{brand.Scale.400}",
+    "$extensions": {
+      "com.figma": {
+        "codeSyntax": "--tactile-body-mid",
+        "scopes": [
+          "FRAME_FILL",
+          "SHAPE_FILL"
+        ],
+        "modes": {
+          "brand": "{brand.Scale.400}",
+          "gray": "{neutral.Scale.200}",
+          "green": "{primitives.Colors.Green.400}",
+          "red": "{primitives.Colors.Red.300}"
+        }
+      }
+    }
+  },
+  "tactile-body-bottom": {
+    "$type": "color",
+    "$value": "{brand.Scale.500}",
+    "$extensions": {
+      "com.figma": {
+        "codeSyntax": "--tactile-body-bottom",
+        "scopes": [
+          "FRAME_FILL",
+          "SHAPE_FILL"
+        ],
+        "modes": {
+          "brand": "{brand.Scale.500}",
+          "gray": "{neutral.Scale.300}",
+          "green": "{primitives.Colors.Green.500}",
+          "red": "{primitives.Colors.Red.400}"
+        }
+      }
+    }
+  },
+  "tactile-rim-top": {
+    "$type": "color",
+    "$value": "{brand.Scale.400}",
+    "$extensions": {
+      "com.figma": {
+        "codeSyntax": "--tactile-rim-top",
+        "scopes": [
+          "STROKE_COLOR"
+        ],
+        "modes": {
+          "brand": "{brand.Scale.400}",
+          "gray": "{neutral.Scale.300}",
+          "green": "{primitives.Colors.Green.400}",
+          "red": "{primitives.Colors.Red.300}"
+        }
+      }
+    }
+  },
+  "tactile-rim-bottom": {
+    "$type": "color",
+    "$value": "{brand.Scale.600}",
+    "$extensions": {
+      "com.figma": {
+        "codeSyntax": "--tactile-rim-bottom",
+        "scopes": [
+          "STROKE_COLOR"
+        ],
+        "modes": {
+          "brand": "{brand.Scale.600}",
+          "gray": "{neutral.Scale.400}",
+          "green": "{primitives.Colors.Green.600}",
+          "red": "{primitives.Colors.Red.500}"
+        }
+      }
+    }
+  },
+  "tactile-content": {
+    "$type": "color",
+    "$value": "{brand.Scale.950}",
+    "$extensions": {
+      "com.figma": {
+        "codeSyntax": "--tactile-content",
+        "scopes": [
+          "SHAPE_FILL",
+          "TEXT_FILL"
+        ],
+        "modes": {
+          "brand": "{brand.Scale.950}",
+          "gray": "{neutral.Scale.900}",
+          "green": "{primitives.Colors.Green.950}",
+          "red": "{primitives.Colors.Red.950}"
+        }
+      }
+    }
+  },
+  "tactile-highlight": {
+    "$type": "color",
+    "$value": "{brand.Scale.100}",
+    "$extensions": {
+      "com.figma": {
+        "codeSyntax": "--tactile-highlight",
+        "scopes": [
+          "FRAME_FILL",
+          "SHAPE_FILL",
+          "EFFECT_COLOR"
+        ],
+        "modes": {
+          "brand": "{brand.Scale.100}",
+          "gray": "{neutral.Scale.50}",
+          "green": "{primitives.Colors.Green.100}",
+          "red": "{primitives.Colors.Red.50}"
+        }
+      }
+    }
+  },
+  "tactile-glow": {
+    "$type": "color",
+    "$value": "{brand.Alpha.24}",
+    "$extensions": {
+      "com.figma": {
+        "codeSyntax": "--tactile-glow",
+        "scopes": [
+          "EFFECT_COLOR"
+        ],
+        "modes": {
+          "brand": "{brand.Alpha.24}",
+          "gray": "{neutral.Alpha.24}",
+          "green": "{primitives.Alpha.Green.alpha-24}",
+          "red": "{primitives.Alpha.Red.alpha-24}"
+        }
+      }
+    }
+  },
+  "tactile-shade": {
+    "$type": "color",
+    "$value": "{brand.Alpha.16}",
+    "$extensions": {
+      "com.figma": {
+        "codeSyntax": "--tactile-shade",
+        "scopes": [
+          "EFFECT_COLOR"
+        ],
+        "modes": {
+          "brand": "{brand.Alpha.16}",
+          "gray": "{neutral.Alpha.16}",
+          "green": "{primitives.Alpha.Green.alpha-16}",
+          "red": "{primitives.Alpha.Red.alpha-16}"
+        }
+      }
+    }
+  },
+  "tactile-clear": {
+    "$type": "color",
+    "$value": "{brand.Shadow.0}",
+    "$extensions": {
+      "com.figma": {
+        "codeSyntax": "--tactile-clear",
+        "scopes": [
+          "FRAME_FILL",
+          "SHAPE_FILL"
+        ],
+        "modes": {
+          "brand": "{brand.Shadow.0}",
+          "gray": "{neutral.Shadow.0}",
+          "green": "{primitives.Alpha.Green.alpha-0}",
+          "red": "{primitives.Alpha.Red.alpha-0}"
+        }
+      }
+    }
+  }
+}

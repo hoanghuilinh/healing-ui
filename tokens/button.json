@@ -1,0 +1,1083 @@
+{
+  "$extensions": {
+    "com.figma": {
+      "collection": "4.7 Button",
+      "modes": [
+        "Value"
+      ],
+      "exportedAt": "2026-12-11T08:48:43.272Z"
+    }
+  },
+  "primary": {
+    "rim-top": {
+      "$type": "color",
+      "$value": "{color.Colors.Background.bg-brand-solid_hover}",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--button-primary-rim-top",
+          "scopes": [
+            "STROKE_COLOR"
+          ]
+        }
+      }
+    },
+    "rim-bottom": {
+      "$type": "color",
+      "$value": "{color.Colors.Background.bg-brand-solid_pressed}",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--button-primary-rim-bottom",
+          "scopes": [
+            "STROKE_COLOR"
+          ]
+        }
+      }
+    },
+    "lip": {
+      "$type": "color",
+      "$value": "{color.Colors.Background.bg-brand-solid_pressed}",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--button-primary-lip",
+          "scopes": [
+            "EFFECT_COLOR"
+          ]
+        }
+      }
+    },
+    "highlight": {
+      "$type": "color",
+      "$value": {
+        "$alias": "{primitives.Colors.Base.white}",
+        "alpha": 0.4
+      },
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--button-primary-highlight",
+          "scopes": [
+            "EFFECT_COLOR"
+          ]
+        }
+      }
+    },
+    "gloss": {
+      "$type": "color",
+      "$value": {
+        "$alias": "{primitives.Colors.Base.white}",
+        "alpha": 0.3
+      },
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--button-primary-gloss",
+          "scopes": [
+            "ALL_FILLS"
+          ]
+        }
+      }
+    },
+    "glow": {
+      "$type": "color",
+      "$value": "{brand.Alpha.24}",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--button-primary-glow",
+          "scopes": [
+            "EFFECT_COLOR"
+          ]
+        }
+      }
+    },
+    "shade": {
+      "$type": "color",
+      "$value": "{brand.Alpha.16}",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--button-primary-shade",
+          "scopes": [
+            "EFFECT_COLOR"
+          ]
+        }
+      }
+    }
+  },
+  "primary-neutral": {
+    "rim-top": {
+      "$type": "color",
+      "$value": "{color.Colors.Background.bg-inverse-solid_hover}",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--button-primary-neutral-rim-top",
+          "scopes": [
+            "STROKE_COLOR"
+          ]
+        }
+      }
+    },
+    "rim-bottom": {
+      "$type": "color",
+      "$value": "{color.Colors.Background.bg-inverse-solid_pressed}",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--button-primary-neutral-rim-bottom",
+          "scopes": [
+            "STROKE_COLOR"
+          ]
+        }
+      }
+    },
+    "lip": {
+      "$type": "color",
+      "$value": "{color.Colors.Background.bg-inverse-solid_pressed}",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--button-primary-neutral-lip",
+          "scopes": [
+            "EFFECT_COLOR"
+          ]
+        }
+      }
+    },
+    "highlight": {
+      "$type": "color",
+      "$value": {
+        "$alias": "{primitives.Colors.Base.white}",
+        "alpha": 0.2
+      },
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--button-primary-neutral-highlight",
+          "scopes": [
+            "EFFECT_COLOR"
+          ]
+        }
+      }
+    },
+    "gloss": {
+      "$type": "color",
+      "$value": {
+        "$alias": "{primitives.Colors.Base.white}",
+        "alpha": 0.2
+      },
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--button-primary-neutral-gloss",
+          "scopes": [
+            "ALL_FILLS"
+          ]
+        }
+      }
+    },
+    "glow": {
+      "$type": "color",
+      "$value": {
+        "$alias": "{primitives.Colors.Base.black}",
+        "alpha": 0.1
+      },
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--button-primary-neutral-glow",
+          "scopes": [
+            "EFFECT_COLOR"
+          ]
+        }
+      }
+    },
+    "shade": {
+      "$type": "color",
+      "$value": {
+        "$alias": "{primitives.Colors.Base.black}",
+        "alpha": 0.1
+      },
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--button-primary-neutral-shade",
+          "scopes": [
+            "EFFECT_COLOR"
+          ]
+        }
+      }
+    }
+  },
+  "secondary": {
+    "rim-top": {
+      "$type": "color",
+      "$value": "{color.Colors.Border.border-secondary}",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--button-secondary-rim-top",
+          "scopes": [
+            "STROKE_COLOR"
+          ]
+        }
+      }
+    },
+    "rim-bottom": {
+      "$type": "color",
+      "$value": "{color.Colors.Border.border-primary}",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--button-secondary-rim-bottom",
+          "scopes": [
+            "STROKE_COLOR"
+          ]
+        }
+      }
+    },
+    "lip": {
+      "$type": "color",
+      "$value": "{color.Colors.Background.bg-tertiary}",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--button-secondary-lip",
+          "scopes": [
+            "EFFECT_COLOR"
+          ]
+        }
+      }
+    },
+    "highlight": {
+      "$type": "color",
+      "$value": {
+        "$alias": "{primitives.Colors.Base.white}",
+        "alpha": 0.4
+      },
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--button-secondary-highlight",
+          "scopes": [
+            "EFFECT_COLOR"
+          ]
+        }
+      }
+    },
+    "gloss": {
+      "$type": "color",
+      "$value": {
+        "$alias": "{primitives.Colors.Base.white}",
+        "alpha": 0
+      },
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--button-secondary-gloss",
+          "scopes": [
+            "ALL_FILLS"
+          ]
+        }
+      }
+    },
+    "glow": {
+      "$type": "color",
+      "$value": {
+        "$alias": "{primitives.Colors.Base.black}",
+        "alpha": 0.1
+      },
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--button-secondary-glow",
+          "scopes": [
+            "EFFECT_COLOR"
+          ]
+        }
+      }
+    },
+    "shade": {
+      "$type": "color",
+      "$value": {
+        "$alias": "{primitives.Colors.Base.black}",
+        "alpha": 0.1
+      },
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--button-secondary-shade",
+          "scopes": [
+            "EFFECT_COLOR"
+          ]
+        }
+      }
+    }
+  },
+  "secondary-brand": {
+    "rim-top": {
+      "$type": "color",
+      "$value": "{color.Colors.Background.bg-brand-secondary}",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--button-secondary-brand-rim-top",
+          "scopes": [
+            "STROKE_COLOR"
+          ]
+        }
+      }
+    },
+    "rim-bottom": {
+      "$type": "color",
+      "$value": "{color.Colors.Border.border-brand}",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--button-secondary-brand-rim-bottom",
+          "scopes": [
+            "STROKE_COLOR"
+          ]
+        }
+      }
+    },
+    "lip": {
+      "$type": "color",
+      "$value": "{color.Colors.Background.bg-brand-secondary}",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--button-secondary-brand-lip",
+          "scopes": [
+            "EFFECT_COLOR"
+          ]
+        }
+      }
+    },
+    "highlight": {
+      "$type": "color",
+      "$value": {
+        "$alias": "{primitives.Colors.Base.white}",
+        "alpha": 0.4
+      },
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--button-secondary-brand-highlight",
+          "scopes": [
+            "EFFECT_COLOR"
+          ]
+        }
+      }
+    },
+    "gloss": {
+      "$type": "color",
+      "$value": {
+        "$alias": "{primitives.Colors.Base.white}",
+        "alpha": 0
+      },
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--button-secondary-brand-gloss",
+          "scopes": [
+            "ALL_FILLS"
+          ]
+        }
+      }
+    },
+    "glow": {
+      "$type": "color",
+      "$value": "{brand.Alpha.16}",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--button-secondary-brand-glow",
+          "scopes": [
+            "EFFECT_COLOR"
+          ]
+        }
+      }
+    },
+    "shade": {
+      "$type": "color",
+      "$value": "{brand.Alpha.16}",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--button-secondary-brand-shade",
+          "scopes": [
+            "EFFECT_COLOR"
+          ]
+        }
+      }
+    }
+  },
+  "secondary-subtle": {
+    "rim-top": {
+      "$type": "color",
+      "$value": "{color.Colors.Background.bg-tertiary_hover}",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--button-secondary-subtle-rim-top",
+          "scopes": [
+            "STROKE_COLOR"
+          ]
+        }
+      }
+    },
+    "rim-bottom": {
+      "$type": "color",
+      "$value": "{color.Colors.Border.border-secondary}",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--button-secondary-subtle-rim-bottom",
+          "scopes": [
+            "STROKE_COLOR"
+          ]
+        }
+      }
+    },
+    "lip": {
+      "$type": "color",
+      "$value": "{color.Colors.Border.border-secondary}",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--button-secondary-subtle-lip",
+          "scopes": [
+            "EFFECT_COLOR"
+          ]
+        }
+      }
+    },
+    "highlight": {
+      "$type": "color",
+      "$value": {
+        "$alias": "{primitives.Colors.Base.white}",
+        "alpha": 0.3
+      },
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--button-secondary-subtle-highlight",
+          "scopes": [
+            "EFFECT_COLOR"
+          ]
+        }
+      }
+    },
+    "gloss": {
+      "$type": "color",
+      "$value": {
+        "$alias": "{primitives.Colors.Base.white}",
+        "alpha": 0
+      },
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--button-secondary-subtle-gloss",
+          "scopes": [
+            "ALL_FILLS"
+          ]
+        }
+      }
+    },
+    "glow": {
+      "$type": "color",
+      "$value": "{primitives.Alpha.Neutral.alpha-0}",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--button-secondary-subtle-glow",
+          "scopes": [
+            "EFFECT_COLOR"
+          ]
+        }
+      }
+    },
+    "shade": {
+      "$type": "color",
+      "$value": {
+        "$alias": "{primitives.Colors.Base.black}",
+        "alpha": 0.1
+      },
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--button-secondary-subtle-shade",
+          "scopes": [
+            "EFFECT_COLOR"
+          ]
+        }
+      }
+    }
+  },
+  "elevated": {
+    "rim-top": {
+      "$type": "color",
+      "$value": "{color.Colors.Border.border-secondary}",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--button-elevated-rim-top",
+          "scopes": [
+            "STROKE_COLOR"
+          ]
+        }
+      }
+    },
+    "rim-bottom": {
+      "$type": "color",
+      "$value": "{color.Colors.Border.border-secondary}",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--button-elevated-rim-bottom",
+          "scopes": [
+            "STROKE_COLOR"
+          ]
+        }
+      }
+    },
+    "lip": {
+      "$type": "color",
+      "$value": "{color.Colors.Background.bg-secondary}",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--button-elevated-lip",
+          "scopes": [
+            "EFFECT_COLOR"
+          ]
+        }
+      }
+    },
+    "highlight": {
+      "$type": "color",
+      "$value": {
+        "$alias": "{primitives.Colors.Base.white}",
+        "alpha": 0.4
+      },
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--button-elevated-highlight",
+          "scopes": [
+            "EFFECT_COLOR"
+          ]
+        }
+      }
+    },
+    "gloss": {
+      "$type": "color",
+      "$value": {
+        "$alias": "{primitives.Colors.Base.white}",
+        "alpha": 0
+      },
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--button-elevated-gloss",
+          "scopes": [
+            "ALL_FILLS"
+          ]
+        }
+      }
+    },
+    "glow": {
+      "$type": "color",
+      "$value": {
+        "$alias": "{primitives.Colors.Base.black}",
+        "alpha": 0.2
+      },
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--button-elevated-glow",
+          "scopes": [
+            "EFFECT_COLOR"
+          ]
+        }
+      }
+    },
+    "shade": {
+      "$type": "color",
+      "$value": {
+        "$alias": "{primitives.Colors.Base.black}",
+        "alpha": 0.1
+      },
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--button-elevated-shade",
+          "scopes": [
+            "EFFECT_COLOR"
+          ]
+        }
+      }
+    }
+  },
+  "danger": {
+    "rim-top": {
+      "$type": "color",
+      "$value": "{color.Colors.Background.bg-error-solid_hover}",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--button-danger-rim-top",
+          "scopes": [
+            "STROKE_COLOR"
+          ]
+        }
+      }
+    },
+    "rim-bottom": {
+      "$type": "color",
+      "$value": "{color.Colors.Background.bg-error-solid_pressed}",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--button-danger-rim-bottom",
+          "scopes": [
+            "STROKE_COLOR"
+          ]
+        }
+      }
+    },
+    "lip": {
+      "$type": "color",
+      "$value": "{color.Colors.Background.bg-error-solid_pressed}",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--button-danger-lip",
+          "scopes": [
+            "EFFECT_COLOR"
+          ]
+        }
+      }
+    },
+    "highlight": {
+      "$type": "color",
+      "$value": {
+        "$alias": "{primitives.Colors.Base.white}",
+        "alpha": 0.4
+      },
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--button-danger-highlight",
+          "scopes": [
+            "EFFECT_COLOR"
+          ]
+        }
+      }
+    },
+    "gloss": {
+      "$type": "color",
+      "$value": {
+        "$alias": "{primitives.Colors.Base.white}",
+        "alpha": 0.3
+      },
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--button-danger-gloss",
+          "scopes": [
+            "ALL_FILLS"
+          ]
+        }
+      }
+    },
+    "glow": {
+      "$type": "color",
+      "$value": "{primitives.Alpha.Red.alpha-24}",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--button-danger-glow",
+          "scopes": [
+            "EFFECT_COLOR"
+          ]
+        }
+      }
+    },
+    "shade": {
+      "$type": "color",
+      "$value": "{primitives.Alpha.Red.alpha-16}",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--button-danger-shade",
+          "scopes": [
+            "EFFECT_COLOR"
+          ]
+        }
+      }
+    }
+  },
+  "danger-soft": {
+    "rim-top": {
+      "$type": "color",
+      "$value": "{color.Colors.Border.border-error_subtle}",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--button-danger-soft-rim-top",
+          "scopes": [
+            "STROKE_COLOR"
+          ]
+        }
+      }
+    },
+    "rim-bottom": {
+      "$type": "color",
+      "$value": "{color.Colors.Border.border-error}",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--button-danger-soft-rim-bottom",
+          "scopes": [
+            "STROKE_COLOR"
+          ]
+        }
+      }
+    },
+    "lip": {
+      "$type": "color",
+      "$value": "{color.Colors.Border.border-error_subtle}",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--button-danger-soft-lip",
+          "scopes": [
+            "EFFECT_COLOR"
+          ]
+        }
+      }
+    },
+    "highlight": {
+      "$type": "color",
+      "$value": {
+        "$alias": "{primitives.Colors.Base.white}",
+        "alpha": 0.4
+      },
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--button-danger-soft-highlight",
+          "scopes": [
+            "EFFECT_COLOR"
+          ]
+        }
+      }
+    },
+    "gloss": {
+      "$type": "color",
+      "$value": {
+        "$alias": "{primitives.Colors.Base.white}",
+        "alpha": 0
+      },
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--button-danger-soft-gloss",
+          "scopes": [
+            "ALL_FILLS"
+          ]
+        }
+      }
+    },
+    "glow": {
+      "$type": "color",
+      "$value": "{primitives.Alpha.Red.alpha-16}",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--button-danger-soft-glow",
+          "scopes": [
+            "EFFECT_COLOR"
+          ]
+        }
+      }
+    },
+    "shade": {
+      "$type": "color",
+      "$value": "{primitives.Alpha.Red.alpha-16}",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--button-danger-soft-shade",
+          "scopes": [
+            "EFFECT_COLOR"
+          ]
+        }
+      }
+    }
+  },
+  "overlay": {
+    "rim-top": {
+      "$type": "color",
+      "$value": {
+        "$alias": "{primitives.Colors.Base.white}",
+        "alpha": 0.2
+      },
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--button-overlay-rim-top",
+          "scopes": [
+            "STROKE_COLOR"
+          ]
+        }
+      }
+    },
+    "rim-bottom": {
+      "$type": "color",
+      "$value": {
+        "$alias": "{primitives.Colors.Base.white}",
+        "alpha": 0.1
+      },
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--button-overlay-rim-bottom",
+          "scopes": [
+            "STROKE_COLOR"
+          ]
+        }
+      }
+    },
+    "lip": {
+      "$type": "color",
+      "$value": {
+        "$alias": "{primitives.Colors.Base.black}",
+        "alpha": 0.2
+      },
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--button-overlay-lip",
+          "scopes": [
+            "EFFECT_COLOR"
+          ]
+        }
+      }
+    },
+    "highlight": {
+      "$type": "color",
+      "$value": {
+        "$alias": "{primitives.Colors.Base.white}",
+        "alpha": 0.2
+      },
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--button-overlay-highlight",
+          "scopes": [
+            "EFFECT_COLOR"
+          ]
+        }
+      }
+    },
+    "gloss": {
+      "$type": "color",
+      "$value": {
+        "$alias": "{primitives.Colors.Base.white}",
+        "alpha": 0.2
+      },
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--button-overlay-gloss",
+          "scopes": [
+            "ALL_FILLS"
+          ]
+        }
+      }
+    },
+    "glow": {
+      "$type": "color",
+      "$value": "{primitives.Alpha.Neutral.alpha-0}",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--button-overlay-glow",
+          "scopes": [
+            "EFFECT_COLOR"
+          ]
+        }
+      }
+    },
+    "shade": {
+      "$type": "color",
+      "$value": {
+        "$alias": "{primitives.Colors.Base.black}",
+        "alpha": 0.1
+      },
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--button-overlay-shade",
+          "scopes": [
+            "EFFECT_COLOR"
+          ]
+        }
+      }
+    }
+  },
+  "overlay-light": {
+    "rim-top": {
+      "$type": "color",
+      "$value": {
+        "$alias": "{primitives.Colors.Base.white}",
+        "alpha": 0.8
+      },
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--button-overlay-light-rim-top",
+          "scopes": [
+            "STROKE_COLOR"
+          ]
+        }
+      }
+    },
+    "rim-bottom": {
+      "$type": "color",
+      "$value": {
+        "$alias": "{primitives.Colors.Base.white}",
+        "alpha": 0.4
+      },
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--button-overlay-light-rim-bottom",
+          "scopes": [
+            "STROKE_COLOR"
+          ]
+        }
+      }
+    },
+    "lip": {
+      "$type": "color",
+      "$value": {
+        "$alias": "{primitives.Colors.Base.black}",
+        "alpha": 0.1
+      },
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--button-overlay-light-lip",
+          "scopes": [
+            "EFFECT_COLOR"
+          ]
+        }
+      }
+    },
+    "highlight": {
+      "$type": "color",
+      "$value": {
+        "$alias": "{primitives.Colors.Base.white}",
+        "alpha": 0.6
+      },
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--button-overlay-light-highlight",
+          "scopes": [
+            "EFFECT_COLOR"
+          ]
+        }
+      }
+    },
+    "gloss": {
+      "$type": "color",
+      "$value": {
+        "$alias": "{primitives.Colors.Base.white}",
+        "alpha": 0.3
+      },
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--button-overlay-light-gloss",
+          "scopes": [
+            "ALL_FILLS"
+          ]
+        }
+      }
+    },
+    "glow": {
+      "$type": "color",
+      "$value": "{primitives.Alpha.Neutral.alpha-0}",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--button-overlay-light-glow",
+          "scopes": [
+            "EFFECT_COLOR"
+          ]
+        }
+      }
+    },
+    "shade": {
+      "$type": "color",
+      "$value": {
+        "$alias": "{primitives.Colors.Base.black}",
+        "alpha": 0.1
+      },
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--button-overlay-light-shade",
+          "scopes": [
+            "EFFECT_COLOR"
+          ]
+        }
+      }
+    }
+  },
+  "clear": {
+    "$type": "color",
+    "$value": {
+      "$alias": "{primitives.Colors.Base.white}",
+      "alpha": 0
+    },
+    "$extensions": {
+      "com.figma": {
+        "codeSyntax": "--button-clear",
+        "scopes": [
+          "ALL_FILLS"
+        ]
+      }
+    }
+  },
+  "control": {
+    "rim-top": {
+      "$type": "color",
+      "$value": "{color.Colors.Background.bg-brand-control_hover}",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--button-control-rim-top",
+          "scopes": [
+            "STROKE_COLOR"
+          ]
+        }
+      }
+    },
+    "rim-bottom": {
+      "$type": "color",
+      "$value": "{color.Colors.Background.bg-brand-control_pressed}",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--button-control-rim-bottom",
+          "scopes": [
+            "STROKE_COLOR"
+          ]
+        }
+      }
+    },
+    "lip": {
+      "$type": "color",
+      "$value": "{color.Colors.Background.bg-brand-control_pressed}",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--button-control-lip",
+          "scopes": [
+            "EFFECT_COLOR"
+          ]
+        }
+      }
+    },
+    "highlight": {
+      "$type": "color",
+      "$value": {
+        "$alias": "{primitives.Colors.Base.white}",
+        "alpha": 0.4
+      },
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--button-control-highlight",
+          "scopes": [
+            "EFFECT_COLOR"
+          ]
+        }
+      }
+    },
+    "gloss": {
+      "$type": "color",
+      "$value": {
+        "$alias": "{primitives.Colors.Base.white}",
+        "alpha": 0.3
+      },
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--button-control-gloss",
+          "scopes": [
+            "ALL_FILLS"
+          ]
+        }
+      }
+    },
+    "glow": {
+      "$type": "color",
+      "$value": "{brand.Alpha.24}",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--button-control-glow",
+          "scopes": [
+            "EFFECT_COLOR"
+          ]
+        }
+      }
+    },
+    "shade": {
+      "$type": "color",
+      "$value": "{brand.Alpha.16}",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--button-control-shade",
+          "scopes": [
+            "EFFECT_COLOR"
+          ]
+        }
+      }
+    }
+  }
+}

@@ -25,6 +25,14 @@ Code syntax: 0 thiếu, 0 trùng, mọi giá trị dạng `var(--…)`. Chuỗi 
 
 ## 2. Nguồn dữ liệu: JSON DTCG trong `tokens/`
 
+**Đã làm 11/12/2026:** `tokens/*.json` có 13 file, 1.344 biến; 2.473 alias đều trỏ đúng. Cách xuất: `scripts/figma/README.md`. Dạng thật khác bản dự kiến ở hai chỗ:
+
+- Gốc đường dẫn alias là slug collection (`{color.Colors.Text.text-primary}`, `{neutral.Scale.900}`), vì tên collection có dấu chấm (`3. Color`) trùng ký tự phân cách của DTCG.
+- `4.7 Button` (và vài biến `0. Primitives`) dùng alias kèm opacity của Figma: lưu `{"$alias": "{primitives.Colors.Base.white}", "alpha": 0.4}`. `tokens:build` (chưa viết) sẽ sinh `color-mix(in srgb, var(--color-white) 40%, transparent)`.
+- Không có `id` biến trong JSON (đổi theo từng file, làm `git diff` rối); dùng `codeSyntax` làm khoá.
+
+Kế hoạch ban đầu:
+
 REST API Variables của Figma chỉ mở cho gói Enterprise, nên không gọi API. Cách đề xuất:
 
 1. Claude chạy một script **chỉ đọc** qua Figma MCP (`use_figma`), xuất mỗi collection thành `tokens/<collection>.json` theo DTCG: `$type`, `$value` theo từng mode, alias giữ dạng `{color.neutral.900}`, thêm `$extensions.figma` gồm `codeSyntax`, `scopes`, `id`.
@@ -98,6 +106,8 @@ Cách xử lý: khai báo lại khối semantic trên mọi phần tử có thu�
 ```
 
 Tên biến CSS gốc giữ nguyên theo Figma; alias chỉ đổi tên class. **(kiểm ở GĐ1 với Tailwind 4.3: namespace theo thuộc tính còn được hỗ trợ không; nếu không thì giữ `text-text-primary`)**
+
+**Hàm `cn` (đo 11/12/2026):** shadcn dùng gói `cn` (thay tailwind-merge). Với tên token tự đặt nó chưa biết nhóm: `cn("p-xs", "p-md")` giữ cả hai, `cn("text-sm", "text-display-xs")` giữ cả hai (class thắng tuỳ thứ tự CSS, không theo thứ tự viết). Màu thì gộp đúng (`bg-bg-primary` + `bg-utility-red-100` còn một). `tokens:build` (chưa viết) sẽ sinh thêm `registry/healing/lib/cn-config.ts` khai báo nhóm `spacing`, `font-size`, `radius`, `shadow` từ token (`createCn` của `cn/config`), kèm test.
 
 ## 5. Effect style và text style (đã chốt 11/12/2026, AI Guide spec 1 mục 8)
 
