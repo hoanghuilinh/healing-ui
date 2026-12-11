@@ -416,6 +416,14 @@
     "dark": "#ffffff0a"
   },
   {
+    "group": "Border",
+    "name": "border-brand-subtle",
+    "className": "border-brand-subtle",
+    "cssVar": "--color-border-brand-subtle",
+    "light": "#8ec5ff",
+    "dark": "#2b7fff"
+  },
+  {
     "group": "Foreground",
     "name": "fg-primary",
     "className": "text-fg-primary",

@@ -341,15 +341,15 @@
   --shadow-3xl: 0 32px 64px -12px var(--color-shadow-dark-3xl-01), 0 5px 5px -2.5px var(--color-shadow-dark-3xl-02);
   --shadow-focus-ring: 0 0 0 2px var(--color-bg-primary), 0 0 0 4px var(--color-focus-ring);
   --shadow-focus-ring-shadow-xs: 0 1px 2px 0 var(--color-shadow-dark-xs), 0 0 0 2px var(--color-bg-primary), 0 0 0 4px var(--color-focus-ring);
-  --shadow-focus-ring-shadow-xs-skeuomorphic: inset 0 -1px 0 1px var(--color-button-primary-inner-shadow-1), inset 0 0 0 1px var(--color-button-primary-inner-shadow-2), inset 0 0.5px 0 1.5px var(--color-button-primary-inner-shadow-3), 0 0 0 2px var(--color-bg-primary), 0 0 0 4px var(--color-focus-ring);
+  --shadow-focus-ring-shadow-xs-skeuomorphic: inset 0 0 0 1px var(--color-shadow-dark-skeuomorphic-inner-border), inset 0 -2px 0 0 var(--color-shadow-dark-skeuomorphic-inner), 0 1px 2px 0 var(--color-shadow-dark-xs), 0 0 0 2px var(--color-bg-primary), 0 0 0 4px var(--color-focus-ring);
   --shadow-focus-ring-shadow-sm: 0 1px 3px 0 var(--color-shadow-dark-sm-01), 0 1px 2px 0 var(--color-shadow-dark-sm-02), 0 0 0 2px var(--color-bg-primary), 0 0 0 4px var(--color-focus-ring);
   --shadow-focus-ring-error: 0 0 0 2px var(--color-bg-primary), 0 0 0 4px var(--color-focus-ring-error);
   --shadow-focus-ring-error-shadow-xs: 0 1px 2px 0 var(--color-shadow-dark-xs), 0 0 0 2px var(--color-bg-primary), 0 0 0 4px var(--color-focus-ring-error);
-  --shadow-focus-ring-error-shadow-xs-skeuomorphic: inset 0 -1px 0 1px var(--color-button-danger-inner-shadow-1), inset 0 0 0 1px var(--color-button-danger-inner-shadow-2), inset 0 0.5px 0 1.5px var(--color-button-danger-inner-shadow-3), 0 0 0 2px var(--color-bg-primary), 0 0 0 4px var(--color-focus-ring-error);
+  --shadow-focus-ring-error-shadow-xs-skeuomorphic: inset 0 0 0 1px var(--color-shadow-dark-skeuomorphic-inner-border), inset 0 -2px 0 0 var(--color-shadow-dark-skeuomorphic-inner), 0 1px 2px 0 var(--color-shadow-dark-xs), 0 0 0 2px var(--color-bg-primary), 0 0 0 4px var(--color-focus-ring-error);
   --shadow-focus-ring-inverse: 0 0 0 2px var(--color-bg-primary), 0 0 0 4px var(--color-focus-ring-inverse);
   --shadow-focus-ring-inverse-shadow-xs: 0 1px 2px 0 var(--color-shadow-dark-xs), 0 0 0 2px var(--color-bg-primary), 0 0 0 4px var(--color-focus-ring-inverse);
-  --shadow-focus-ring-inverse-shadow-xs-skeuomorphic: inset 0 -1px 0 1px var(--color-button-inverse-inner-shadow-1), inset 0 0 0 1px var(--color-button-inverse-inner-shadow-2), inset 0 0.5px 0 1.5px var(--color-button-inverse-inner-shadow-3), 0 0 0 2px var(--color-bg-primary), 0 0 0 4px var(--color-focus-ring-inverse);
-  --shadow-focus-ring-neutral-shadow-xs-skeuomorphic: inset 0 -1px 0 0 var(--color-button-secondary-inner-shadow-1), inset 0 0 0 1px var(--color-button-secondary-inner-shadow-2), inset 0 0.5px 0 1.5px var(--color-button-secondary-inner-shadow-3), 0 0 0 2px var(--color-bg-primary), 0 0 0 4px var(--color-focus-ring);
+  --shadow-focus-ring-inverse-shadow-xs-skeuomorphic: inset 0 0 0 1px var(--color-shadow-dark-skeuomorphic-inner-border), inset 0 -2px 0 0 var(--color-shadow-dark-skeuomorphic-inner), 0 1px 2px 0 var(--color-shadow-dark-xs), 0 0 0 2px var(--color-bg-primary), 0 0 0 4px var(--color-focus-ring-inverse);
+  --shadow-focus-ring-neutral-shadow-xs-skeuomorphic: inset 0 0 0 1px var(--color-shadow-dark-skeuomorphic-inner-border), inset 0 -2px 0 0 var(--color-shadow-dark-skeuomorphic-inner), 0 1px 2px 0 var(--color-shadow-dark-xs), 0 0 0 2px var(--color-bg-primary), 0 0 0 4px var(--color-focus-ring);
   --blur-sm: 4px;
   --blur-md: 8px;
   --blur-lg: 12px;
@@ -409,6 +409,7 @@
   --border-color-brand-control-inner: var(--color-border-brand-control-inner);
   --border-color-overlay: var(--color-border-overlay);
   --border-color-overlay-subtle: var(--color-border-overlay-subtle);
+  --border-color-brand-subtle: var(--color-border-brand-subtle);
   --background-color-primary: var(--color-bg-primary);
   --background-color-primary-alt: var(--color-bg-primary-alt);
   --background-color-primary-hover: var(--color-bg-primary-hover);

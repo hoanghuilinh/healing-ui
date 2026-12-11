@@ -291,12 +291,16 @@ files["dimension.css"] =
 }
 
 // 4.7 Button: token cấp component, không sinh class; khai báo lại như 3. Color vì trỏ vào màu semantic.
-files["components/button.css"] =
-  header("4.7 Button (style kẹo bóng): token cấp component, không sinh class") +
-  block(
-    SEMANTIC_SCOPE,
-    tokensOf("button").map((t) => decl(t, value(t, only(t))))
-  )
+// Từ 11/12/2026 (CS-012) cả collection nằm trong nhóm Archive (style nút dùng effect style chung),
+// nên chỉ sinh file khi còn biến ngoài Archive.
+const buttonTokens = tokensOf("button")
+if (buttonTokens.length)
+  files["components/button.css"] =
+    header("4.7 Button: token cấp component, không sinh class") +
+    block(
+      SEMANTIC_SCOPE,
+      buttonTokens.map((t) => decl(t, value(t, only(t))))
+    )
 
 // 4.6 Tactile: theo data-tactile-tone trên component.
 {
@@ -521,7 +525,7 @@ files["tokens.css"] =
     "radius",
     "breakpoint",
     "typography",
-    "components/button",
+    ...(buttonTokens.length ? ["components/button"] : []),
     "components/tactile",
     "effects",
     "theme",

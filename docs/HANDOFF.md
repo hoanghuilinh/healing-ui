@@ -2,7 +2,7 @@
 
 ## Trạng thái
 
-Cập nhật 11/12/2026 (phiên 5).
+Cập nhật 11/12/2026 (phiên 6).
 
 - **Giai đoạn 0 xong:** [hoanghuilinh/healing-ui#1](https://github.com/hoanghuilinh/healing-ui/pull/1) đã merge; Vercel đã nối, production deploy chạy (Linh xác nhận bằng ảnh). CI GitHub Actions xanh.
   - Next 16.4.6 (shadcn CLI 4.24.1, `-t next -b base`, style `base-nova`), React 19.3, Base UI 1.9, Tailwind 4, `cn` (gói `cn` của shadcn), `@healing-icons/react` 1.0.4, next-themes; không có Lucide.
@@ -22,6 +22,10 @@ Cập nhật 11/12/2026 (phiên 5).
   - Figma: FB-13 sửa (`Control/hover-dark`, `pressed-dark` giữ bậc default, trừ Yellow, Rose; đề xuất "nhạt dần" cũ sai vì tick trắng còn dưới 3:1). FB-14 sửa ở gốc: 15 trigger trắng đổi effect style sang focus ring neutral, không thay instance. E4: 14 biến không dùng vào nhóm `Archive/`. E3 sửa lại: 9 biến inner-shadow Button vẫn dùng qua effect style, giữ. Spec 1 mục 7, 📘 Code sync, Changelog đã ghi.
   - FB-15 chưa xoá: quét lại ra 119 node mồ côi (danh sách ở `FIGMA_FEEDBACK.md`); lệnh xoá bị công cụ kiểm tra tự động phía code chặn, chờ Linh xác nhận.
   - Code: tên class ngắn (`text-primary`, `bg-primary`, `border-secondary`, `text-sm`), `--accent` = `bg-tertiary`, effect style (`shadow-*`, `shadow-focus-ring*`, `backdrop-blur-*`), font Inter, Geist Mono qua `next/font`, `tokens:contrast` không còn cặp "đã biết". Chi tiết `docs/tokens-plan.md` mục 10.
+- **Phiên 6 (nhánh `claude/button-style-cu`, Figma CS-011, CS-012):**
+  - Figma: Linh bỏ style kẹo bóng của nút, về style cũ (Untitled) theo mẫu Button 13905:14320. Thử ở Playground, Linh duyệt, rồi áp: Button 576 biến thể và 18 họ dùng chung (2.653 biến thể), 0 đổi kích thước; 9 instance Button ở Landing bỏ override bóng kính. Viền nền đậm gắn paint style `Gradient/skeuomorphic-gradient-border`; thêm biến `border-brand_subtle`; viền elevated sang `border-secondary`; 4 effect style focus ring skeuomorphic thành vòng focus + shadow-xs-skeuomorphic (hết vòng xanh cố định trên brand khác). 78 biến 4.7 Button vào Archive. Spec 1 mục 5, spec 2, 3, Playbook 84, spec 7 S14, description 19 set, Code sync, Changelog đã ghi.
+  - Code: xuất lại token; `components/button.css` không còn sinh (cả collection ở Archive); 4 `--shadow-focus-ring*-skeuomorphic` đổi giá trị; thêm `border-brand-subtle`. `docs/tokens-plan.md` mục 11, `docs/ui-rules.md` mục Style nút.
+  - Playground còn 2 section thử (Button, 18 họ) và 2 khoá dữ liệu tạm của engine: chờ Linh duyệt danh sách xoá.
 - Phiên 11/12/2026 (phiên 1): tách bộ khởi động v04 thành tài liệu; rà Figma; `docs/figma-map.md` 396 dòng Planned; `FIGMA_FEEDBACK.md` 12 mục (6 đã sửa).
 
 ## Quyết định đã chốt
@@ -36,9 +40,9 @@ Cập nhật 11/12/2026 (phiên 5).
 | 11/12/2026 | Tên và API component theo Figma (AI Guide spec 6 mục 34); Untitled UI React tham khảo tên; shadcn, Base UI làm khung hành vi | Figma đã trưởng thành, đổi theo shadcn sẽ phá override ở file dự án |
 | 11/12/2026 | Không cài sẵn hàng loạt component shadcn; dựng từng component theo F5 | API đổi sang API Figma nên không phát hành bản tạm |
 | 11/12/2026 | Tên biến CSS lấy từ Code syntax (Web) trong Figma (`--color-text-primary`...); đã bổ sung chỗ thiếu và sửa 2 biến trùng | Một nguồn tên duy nhất, Dev Mode và code giống hệt |
-| 11/12/2026 | 4.6 Tactile, 4.7 Button là token cấp component, file CSS riêng, không sinh class | Chỉ phục vụ style kẹo bóng của họ nút; giữ API công khai gọn |
+| 11/12/2026 | 4.6 Tactile là token cấp component, file CSS riêng, không sinh class (4.7 Button đã vào Archive, CS-012) | Chỉ phục vụ Tactile button; giữ API công khai gọn |
 | 11/12/2026 | Trạng thái code theo dõi ở repo (figma-map, trang Lộ trình), không thêm cột vào trang 📘 Components; khi component Stable thì thêm dòng "Code: <link docs>" vào description set | Tránh sửa indexEngine và tránh hai nguồn trạng thái lệch nhau |
-| 11/12/2026 | Thử quy trình bằng Badge, Button đứng thứ hai | Badge nhỏ mà vẫn phủ hệ màu utility; Button có 576 biến thể và style kẹo bóng |
+| 11/12/2026 | Thử quy trình bằng Badge, Button đứng thứ hai | Badge nhỏ mà vẫn phủ hệ màu utility; Button có 576 biến thể; style nút về bộ cũ (CS-011) |
 | 11/12/2026 | Docs tiếng Anh mặc định, có tiếng Việt | Dev và khách hàng quốc tế đọc được; Linh đọc tiếng Việt |
 | 11/12/2026 | Viết `tokens:contrast` trước mọi component | Quy tắc màu chữ trên nền solid chốt bằng số đo |
 | 11/12/2026 | Claude được sửa thẳng Figma khi hợp lý, đúng chuẩn ngành; theo quy tắc AI Guide spec 6, ghi Changelog và FIGMA_FEEDBACK | Linh cho phép; giảm vòng chờ, hai bên khớp nhanh hơn |
@@ -57,6 +61,7 @@ Cập nhật 11/12/2026 (phiên 5).
 | 11/12/2026 | Font qua móc `var(--font-<tên>, "<Tên>")` trong token, app tự nạp (`next/font`) | Registry không phụ thuộc Next; app nào cũng dùng được |
 | 11/12/2026 | Effect style xuất riêng (`tokens/styles/effects.json`), sinh `--shadow-*`, `--blur-*` theo dòng `Code:` | Style không có Code syntax; quy luật spec 1 mục 8 |
 | 11/12/2026 | Biến hết dùng chuyển nhóm `Archive/` trong Figma (ẩn publish), code bỏ qua | Không xoá (spec 6), vẫn tra cứu được |
+| 11/12/2026 | Style nút về bộ cũ (Untitled): effect style chung thay token riêng của nút; Tactile button giữ kiểu riêng | Linh chọn; ít token nội bộ, dễ dựng bằng class `shadow-*` |
 | 11/12/2026 | Alias trong `tokens/*.json` dùng slug collection (`{color.…}`); alias kèm opacity lưu `$alias` + `alpha` | Tên collection có dấu chấm; Figma có alias kèm opacity |
 
 ## Việc Linh cần làm
@@ -64,14 +69,14 @@ Cập nhật 11/12/2026 (phiên 5).
 - **Nên làm sớm:**
   - Xác nhận xoá 119 node mồ côi (FB-15, danh sách ở `FIGMA_FEEDBACK.md`; đã có mốc Version history để hoàn tác).
   - Xoá nhánh `claude/giai-doan-0` trên GitHub nếu còn: https://github.com/hoanghuilinh/healing-ui/branches.
-- **Khi có thời gian:** publish thư viện Figma (CS-010 đổi giá trị 2 biến Brand Control Dark, đổi effect style 15 frame trigger, chuyển 14 biến vào Archive).
+- **Nên làm sớm (mới):** publish thư viện Figma: CS-010 (Brand Control Dark, 15 trigger, 14 biến Archive), CS-011, CS-012 (style nút của Button và 18 họ, 4 effect style focus ring, 78 biến 4.7 Button vào Archive). File dùng thư viện (Docs & Examples) chỉ đổi sau khi publish.
 - **Ghi nhớ:** commit luôn bằng email noreply GitHub của Linh (xem Quyết định đã chốt).
 
 ## Việc tiếp theo
 
 Giai đoạn 1 (Token), theo thứ tự:
 
-1. Xoá 119 node mồ côi khi Linh xác nhận (FB-15), kiểm lại chỗ dùng 4 effect style focus ring skeuomorphic.
+1. Xoá 119 node mồ côi khi Linh xác nhận (FB-15). Dọn Playground (2 section thử style nút) khi Linh duyệt danh sách. FB-17: gỡ 4 khung mẫu `Button/*`, Archive 12 biến inner-shadow.
 2. Trang docs Typography, Spacing, Radius, Shadow (Colors xong; shadow, focus ring, blur đã có token và class).
 3. Cập nhật trang 📘 Code sync (Trạng thái code, Đồng bộ) sau mỗi PR.
 4. Giai đoạn 1b: Badge đi trọn 6 bước F5.
