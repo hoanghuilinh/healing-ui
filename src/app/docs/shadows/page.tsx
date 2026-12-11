@@ -2,7 +2,6 @@ import type { Metadata } from "next"
 
 import { ThemeScope } from "@/components/ThemeScope"
 import effectTokens from "@/lib/generated/effect-tokens.json"
-import { CONTAINER } from "@/lib/site"
 import { cn } from "@/registry/healing/lib/utils"
 
 export const metadata: Metadata = { title: "Shadows" }
@@ -12,7 +11,7 @@ type EffectToken = (typeof effectTokens)[number]
 const GROUPS = ["Shadow", "Focus ring", "Backdrop blur"]
 const GROUP_NOTE: Record<string, string> = {
   Shadow:
-    "Effect style Shadows/Base. Màu bóng gắn biến 3. Color nên đổi theo chủ đề.",
+    "Effect style Shadows/Base. Màu bóng gắn biến 3. Color nên đổi theo chủ đề. Ở chế độ tối bóng gần như không thấy (bóng tối trên nền tối, giống Figma): lớp nổi ở chế độ tối phân tách bằng viền border-secondary và nền sáng hơn, không dựa vào bóng.",
   "Focus ring":
     "Effect style Focus rings: khe 2 px lấy bg-primary của khung chứa, vòng 2 px màu focus-ring. Dùng với focus-visible:.",
   "Backdrop blur":
@@ -44,6 +43,91 @@ function ShadowSwatch({ token }: { token: EffectToken }) {
   )
 }
 
+// Mẫu focus trên phần tử thật. Hàng trên: bấm Tab để focus. Hàng dưới: luôn hiện vòng focus để xem tĩnh.
+// Chỉ minh hoạ effect style, chưa phải component Button, Input của thư viện.
+const DEMO_BUTTON =
+  "h-(--control-height-sm) rounded-md px-lg text-sm font-semibold outline-none"
+const DEMO_PRIMARY = cn(
+  DEMO_BUTTON,
+  "bg-brand-solid text-on-brand-solid shadow-xs-skeuomorphic"
+)
+const DEMO_SECONDARY = cn(
+  DEMO_BUTTON,
+  "border border-primary bg-primary text-secondary shadow-xs-skeuomorphic"
+)
+const DEMO_INPUT =
+  "h-(--control-height-sm) w-48 rounded-md border bg-primary px-md text-sm text-primary outline-none placeholder:text-placeholder"
+
+function FocusDemo() {
+  const row = (live: boolean) => (
+    <div className="flex flex-wrap items-center gap-xl">
+      <button
+        type="button"
+        tabIndex={live ? undefined : -1}
+        className={cn(
+          DEMO_PRIMARY,
+          live
+            ? "focus-visible:shadow-focus-ring-shadow-xs-skeuomorphic"
+            : "shadow-focus-ring-shadow-xs-skeuomorphic"
+        )}
+      >
+        Primary
+      </button>
+      <button
+        type="button"
+        tabIndex={live ? undefined : -1}
+        className={cn(
+          DEMO_SECONDARY,
+          live
+            ? "focus-visible:shadow-focus-ring-shadow-xs-skeuomorphic"
+            : "shadow-focus-ring-shadow-xs-skeuomorphic"
+        )}
+      >
+        Secondary
+      </button>
+      <input
+        aria-label={live ? "Ô nhập mẫu" : "Ô nhập mẫu (đang focus)"}
+        placeholder="Ô nhập"
+        tabIndex={live ? undefined : -1}
+        className={cn(
+          DEMO_INPUT,
+          live
+            ? "border-primary focus-visible:border-brand focus-visible:shadow-focus-ring-shadow-xs"
+            : "border-brand shadow-focus-ring-shadow-xs"
+        )}
+      />
+      <input
+        aria-label={live ? "Ô nhập lỗi mẫu" : "Ô nhập lỗi mẫu (đang focus)"}
+        aria-invalid
+        placeholder="Ô nhập lỗi"
+        tabIndex={live ? undefined : -1}
+        className={cn(
+          DEMO_INPUT,
+          "border-error",
+          live
+            ? "focus-visible:shadow-focus-ring-error-shadow-xs"
+            : "shadow-focus-ring-error-shadow-xs"
+        )}
+      />
+    </div>
+  )
+  return (
+    <section className="flex flex-col gap-xl" aria-labelledby="g-demo">
+      <div className="flex flex-col gap-xs">
+        <h2 id="g-demo" className="text-lg font-semibold">
+          Focus trên phần tử thật
+        </h2>
+        <p className="text-sm text-tertiary">
+          Hàng trên: bấm Tab để focus. Hàng dưới: luôn hiện vòng focus. Chỉ minh
+          hoạ effect style, chưa phải component Button, Input.
+        </p>
+      </div>
+      {row(true)}
+      {row(false)}
+    </section>
+  )
+}
+
 function BlurSwatch({ token }: { token: EffectToken }) {
   return (
     <li className="flex flex-col gap-lg">
@@ -66,7 +150,7 @@ function BlurSwatch({ token }: { token: EffectToken }) {
 
 export default function ShadowsPage() {
   return (
-    <div className={cn(CONTAINER, "flex flex-col gap-6xl py-7xl")}>
+    <div className="flex flex-col gap-6xl py-7xl">
       <header className="flex flex-col gap-md">
         <h1 className="text-display-sm font-semibold">Shadows</h1>
         <p className="max-w-(--paragraph-max-width) text-tertiary">
@@ -78,6 +162,7 @@ export default function ShadowsPage() {
 
       <ThemeScope>
         <div className="flex flex-col gap-6xl rounded-xl bg-secondary p-3xl">
+          <FocusDemo />
           {GROUPS.map((g) => {
             const tokens = effectTokens.filter((t) => t.group === g)
             if (!tokens.length) return null
