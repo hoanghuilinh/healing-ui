@@ -11,7 +11,7 @@
     "typecheck": "next typegen && tsc --noEmit",
     "format": "prettier --write \"**/*.{ts,tsx}\"",
     "check:rules": "node --experimental-strip-types scripts/check-rules.ts",
-    "test:a11y": "playwright test tests/a11y.spec.ts tests/tokens.spec.ts --trace off",
+    "test:a11y": "playwright test tests/a11y.spec.ts tests/tokens.spec.ts tests/nav.spec.ts --trace off",
     "check": "pnpm check:rules && pnpm tokens:build && pnpm tokens:contrast && pnpm lint && pnpm typecheck && pnpm build && pnpm test:a11y",
     "test:shots": "playwright test tests/shots.spec.ts --trace off",
     "tokens:import": "node --experimental-strip-types scripts/tokens-import.ts",

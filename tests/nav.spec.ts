@@ -1,0 +1,25 @@
+import { readdirSync, statSync } from "node:fs"
+import { join } from "node:path"
+
+import { expect, test } from "@playwright/test"
+
+import { PAGES } from "./pages"
+
+// Route tĩnh dưới src/app/docs (thư mục có page.tsx), bỏ route động [x] và nhóm (x).
+function docsRoutes(dir = "src/app/docs", base = "/docs"): string[] {
+  const out: string[] = []
+  for (const name of readdirSync(dir)) {
+    const p = join(dir, name)
+    if (!statSync(p).isDirectory() || /^[[(]/.test(name)) continue
+    if (readdirSync(p).includes("page.tsx")) out.push(`${base}/${name}`)
+    out.push(...docsRoutes(p, `${base}/${name}`))
+  }
+  return out
+}
+
+test("mọi trang docs có trong mục lục DOCS_NAV (nên có trong test a11y, ảnh chụp)", () => {
+  const missing = docsRoutes().filter((r) => !PAGES.includes(r))
+  expect(missing, "Thêm các trang này vào DOCS_NAV ở src/lib/site.ts").toEqual(
+    []
+  )
+})
