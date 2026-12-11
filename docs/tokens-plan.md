@@ -91,7 +91,7 @@ Cách xử lý: khai báo lại khối semantic trên mọi phần tử có thu�
 - `--color-*` của `3. Color` khai báo trong `@theme` nên có class: `text-text-primary`, `bg-bg-primary`, `border-border-secondary`, `bg-utility-red-100`.
 - Không đưa `0. Primitives`, `1. Brand`, `2. Neutral` vào `@theme` (spec 6 cấm dùng trực tiếp ngoài 3. Color) và tắt bảng màu mặc định của Tailwind (`--color-*: initial;` đầu `@theme`). Như vậy `text-blue-600` không tồn tại, khớp kiểm tra A7.
 - Nhóm `Component colors/*` riêng một component (FIGMA_FEEDBACK #3): chờ Linh xác nhận rồi mới quyết có vào `@theme` hay không.
-- Kích thước: `--spacing-xs` → `p-xs`, `gap-xs`; `--radius-sm` → `rounded-sm`; `--width-*` dùng qua `w-(--width-md)`. **(kiểm ở GĐ1: `--spacing-*` có tên trùng `max-w-xs` của Tailwind hay không)**
+- Kích thước: `--spacing-xs` → `p-xs`, `gap-xs`; `--radius-sm` → `rounded-sm`; `--width-*` dùng qua `w-(--width-md)`. **(đã kiểm 11/12/2026: có trùng, xem mục 9)**
 - Chữ: alias `--text-sm: var(--font-size-text-sm)` và `--text-sm--line-height: var(--line-height-text-sm)` để có class `text-sm` đổi theo breakpoint; `--font-body: var(--font-family-body)`, `--font-display`, `--font-mono`. Font weight quy đổi tên style sang số (Thin 100 … Black 900, `*-italic` thành `font-style: italic`) (FIGMA_FEEDBACK #4).
 - Motion: `--ease-standard: var(--easing-standard)` → `ease-standard`; `duration-*` dùng qua `duration-(--duration-fast)`.
 
@@ -161,3 +161,19 @@ Figma lưu px. Đề xuất: cỡ chữ và cao dòng đổi sang `rem` (tôn tr
 
 - `tokens:build` dừng khi: biến thiếu Code syntax, Code syntax trùng, alias trỏ tới biến không tồn tại, mode mới chưa có slug.
 - `tokens:contrast` (đã có, 11/12/2026): đo theo bảng luật cặp trong `scripts/tokens-contrast.ts` ở 10 brand × 5 neutral × Light, Dark; mốc 4.5:1 chữ, 3:1 icon và control; không đo viền control (spec 6 mục 18), viền warning, success trang trí, các cặp cấm ở spec 1 mục 7. Màu trong suốt phủ lên nền trước khi đo. Kết quả ghi `docs/contrast.md`; lỗi đã ghi FIGMA_FEEDBACK nằm trong `KNOWN` (cảnh báo, không làm hỏng lệnh; tự báo khi đã đạt để xoá).
+
+## 9. Đã dựng (11/12/2026): `pnpm tokens:build`
+
+`scripts/tokens-build.ts` sinh 13 file trong `registry/healing/tokens/` (2.681 khai báo), `registry/healing/lib/cn-config.ts` và `src/lib/generated/color-tokens.json` (dữ liệu trang docs Colors). `scripts/cn-check.ts` kiểm `cn` sau mỗi lần build. CI dừng nếu file sinh ra lệch `tokens/*.json`.
+
+Khác với bản kế hoạch ở mục 3, 4 (đã thử bằng build thật):
+
+- **Sáng, tối bằng `light-dark()`**, không tách khối `[data-theme="dark"]`. Mỗi màu 3. Color là `light-dark(<Light>, <Dark>)`; `.dark` và `[data-theme]` chỉ đặt `color-scheme`. Lý do: khối Dark riêng sẽ bị khối khai báo lại trên `[data-brand]` con đè (section brand Orange trong trang tối hoá sáng). Cách này lồng bao nhiêu cấp cũng đúng; test `tests/tokens.spec.ts` kiểm lồng 3 cấp brand, neutral, tối khớp giá trị Figma. Trình duyệt hỗ trợ từ 2024 (Chrome 123, Safari 17.5, Firefox 120).
+- File: `color.css` (thay `theme.css` + `modes.css` ở mục 3), `dimension.css` (4.1, 4.3, 4.4, 4.5), `radius.css`, `breakpoint.css`, `typography.css`; `theme.css` chỉ còn lớp Tailwind.
+- **Lớp Tailwind dùng `@theme reference`**: Tailwind biết tên để sinh class nhưng không khai báo lại biến (biến đã ở các file trên). Màu sinh class: Colors (Text, Border, Foreground, Background, Chart, Focus rings), Utility, Alpha. Không sinh class: Primitives, Brand, Neutral, Shadow, nhóm Component colors còn lại (FB-3), 4.6, 4.7.
+- **Tên class vẫn dạng dài** (`text-text-primary`, `bg-bg-primary`) cho tới khi Linh duyệt mục C1 ở trang duyệt ánh xạ.
+- **Spacing token chiếm class `max-w-*`, `min-w-*` cỡ áo:** Tailwind 4.3 tra `--spacing-6xl` trước `--container-6xl`, nên `max-w-6xl` thành 40 px. Dùng `max-w-(--width-…)`, `max-w-(--container-max-width-desktop)`, `max-w-(--paragraph-max-width)`; `pnpm check:rules` chặn `max-w-xs`… Tailwind mặc định bị tắt: bảng màu, radius, cỡ chữ, breakpoint `sm md lg xl` (thay bằng `tablet:`, `desktop:`).
+- **Lớp alias shadcn** viết bằng `@theme inline` trỏ thẳng token Healing (`--color-background: var(--color-bg-primary)`), không có biến trung gian `--background`, nên khung con đổi chủ đề vẫn đúng. `chart-1..8` dùng thẳng tên Healing. `--accent` tạm trỏ `bg-primary-hover` (mục D11 chờ duyệt).
+- Font weight quy đổi sang số; biến `*-italic` cần thêm `font-style: italic` khi dùng. Font family có fallback hệ thống; chưa nạp font thật (`next/font` là bước sau).
+- Effect style (shadow, focus ring, blur) chưa có trong JSON: cần xuất thêm style từ Figma rồi sinh `--shadow-*`.
+- `cn`: `createCn` khai báo thêm `spacing`, `radius`, `text` từ token; `cn("p-xs","p-md")` còn `p-md`, `cn("text-sm","text-display-xs")` còn `text-display-xs`, màu chữ và cỡ chữ không đè nhau.

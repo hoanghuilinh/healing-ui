@@ -24,7 +24,9 @@ export function ThemeToggle() {
     () => false
   )
   const current: ThemeName =
-    mounted && ORDER.includes(theme as ThemeName) ? (theme as ThemeName) : "system"
+    mounted && ORDER.includes(theme as ThemeName)
+      ? (theme as ThemeName)
+      : "system"
   const next = ORDER[(ORDER.indexOf(current) + 1) % ORDER.length]
   const Icon =
     current === "light" ? SunIcon : current === "dark" ? MoonIcon : MonitorIcon

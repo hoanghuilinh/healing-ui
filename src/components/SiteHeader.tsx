@@ -11,7 +11,7 @@ export function SiteHeader() {
         <Link href="/" className="font-semibold">
           {SITE_NAME}
         </Link>
-        <nav aria-label="Chính" className="flex items-center gap-4 text-sm">
+        <nav aria-label="Chính" className="text-sm flex items-center gap-4">
           <Link href="/docs" className="hover:underline">
             Tài liệu
           </Link>

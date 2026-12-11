@@ -1,0 +1,2767 @@
+[
+  {
+    "group": "Text",
+    "name": "text-primary",
+    "cssVar": "--color-text-primary",
+    "light": "#171717",
+    "dark": "#fafafa"
+  },
+  {
+    "group": "Text",
+    "name": "text-primary-on-brand",
+    "cssVar": "--color-text-primary-on-brand",
+    "light": "#ffffff",
+    "dark": "#fafafa"
+  },
+  {
+    "group": "Text",
+    "name": "text-secondary",
+    "cssVar": "--color-text-secondary",
+    "light": "#404040",
+    "dark": "#d4d4d4"
+  },
+  {
+    "group": "Text",
+    "name": "text-secondary-hover",
+    "cssVar": "--color-text-secondary-hover",
+    "light": "#262626",
+    "dark": "#e5e5e5"
+  },
+  {
+    "group": "Text",
+    "name": "text-secondary-on-brand",
+    "cssVar": "--color-text-secondary-on-brand",
+    "light": "#dbeafe",
+    "dark": "#d4d4d4"
+  },
+  {
+    "group": "Text",
+    "name": "text-tertiary",
+    "cssVar": "--color-text-tertiary",
+    "light": "#525252",
+    "dark": "#a1a1a1"
+  },
+  {
+    "group": "Text",
+    "name": "text-tertiary-hover",
+    "cssVar": "--color-text-tertiary-hover",
+    "light": "#404040",
+    "dark": "#d4d4d4"
+  },
+  {
+    "group": "Text",
+    "name": "text-tertiary-on-brand",
+    "cssVar": "--color-text-tertiary-on-brand",
+    "light": "#dbeafe",
+    "dark": "#a1a1a1"
+  },
+  {
+    "group": "Text",
+    "name": "text-quaternary",
+    "cssVar": "--color-text-quaternary",
+    "light": "#737373",
+    "dark": "#a1a1a1"
+  },
+  {
+    "group": "Text",
+    "name": "text-quaternary-on-brand",
+    "cssVar": "--color-text-quaternary-on-brand",
+    "light": "#bedbff",
+    "dark": "#a1a1a1"
+  },
+  {
+    "group": "Text",
+    "name": "text-white",
+    "cssVar": "--color-text-white",
+    "light": "#ffffff",
+    "dark": "#ffffff"
+  },
+  {
+    "group": "Text",
+    "name": "text-placeholder",
+    "cssVar": "--color-text-placeholder",
+    "light": "#737373",
+    "dark": "#a1a1a1"
+  },
+  {
+    "group": "Text",
+    "name": "text-brand-primary",
+    "cssVar": "--color-text-brand-primary",
+    "light": "#1c398e",
+    "dark": "#eff6ff"
+  },
+  {
+    "group": "Text",
+    "name": "text-brand-secondary",
+    "cssVar": "--color-text-brand-secondary",
+    "light": "#1447e6",
+    "dark": "#51a2ff"
+  },
+  {
+    "group": "Text",
+    "name": "text-brand-secondary-hover",
+    "cssVar": "--color-text-brand-secondary-hover",
+    "light": "#193cb8",
+    "dark": "#8ec5ff"
+  },
+  {
+    "group": "Text",
+    "name": "text-brand-tertiary",
+    "cssVar": "--color-text-brand-tertiary",
+    "light": "#155dfc",
+    "dark": "#51a2ff"
+  },
+  {
+    "group": "Text",
+    "name": "text-brand-tertiary-alt",
+    "cssVar": "--color-text-brand-tertiary-alt",
+    "light": "#155dfc",
+    "dark": "#fafafa"
+  },
+  {
+    "group": "Text",
+    "name": "text-error-primary",
+    "cssVar": "--color-text-error-primary",
+    "light": "#c10007",
+    "dark": "#ff6467"
+  },
+  {
+    "group": "Text",
+    "name": "text-error-primary-hover",
+    "cssVar": "--color-text-error-primary-hover",
+    "light": "#9f0712",
+    "dark": "#ffa2a2"
+  },
+  {
+    "group": "Text",
+    "name": "text-warning-primary",
+    "cssVar": "--color-text-warning-primary",
+    "light": "#a65f00",
+    "dark": "#fdc700"
+  },
+  {
+    "group": "Text",
+    "name": "text-success-primary",
+    "cssVar": "--color-text-success-primary",
+    "light": "#008236",
+    "dark": "#05df72"
+  },
+  {
+    "group": "Text",
+    "name": "text-error-required",
+    "cssVar": "--color-text-error-required",
+    "light": "#c10007",
+    "dark": "#ff6467"
+  },
+  {
+    "group": "Text",
+    "name": "text-disabled",
+    "cssVar": "--color-text-disabled",
+    "light": "#737373",
+    "dark": "#737373"
+  },
+  {
+    "group": "Text",
+    "name": "text-info-primary",
+    "cssVar": "--color-text-info-primary",
+    "light": "#155dfc",
+    "dark": "#51a2ff"
+  },
+  {
+    "group": "Text",
+    "name": "text-on-brand-solid",
+    "cssVar": "--color-text-on-brand-solid",
+    "light": "#ffffff",
+    "dark": "#ffffff"
+  },
+  {
+    "group": "Text",
+    "name": "text-black",
+    "cssVar": "--color-text-black",
+    "light": "#000000",
+    "dark": "#000000"
+  },
+  {
+    "group": "Text",
+    "name": "text-primary-on-inverse",
+    "cssVar": "--color-text-primary-on-inverse",
+    "light": "#ffffff",
+    "dark": "#171717"
+  },
+  {
+    "group": "Border",
+    "name": "border-primary",
+    "cssVar": "--color-border-primary",
+    "light": "#d4d4d4",
+    "dark": "#404040"
+  },
+  {
+    "group": "Border",
+    "name": "border-secondary",
+    "cssVar": "--color-border-secondary",
+    "light": "#e5e5e5",
+    "dark": "#262626"
+  },
+  {
+    "group": "Border",
+    "name": "border-secondary-alt",
+    "cssVar": "--color-border-secondary-alt",
+    "light": "#0000001a",
+    "dark": "#262626"
+  },
+  {
+    "group": "Border",
+    "name": "border-tertiary",
+    "cssVar": "--color-border-tertiary",
+    "light": "#f5f5f5",
+    "dark": "#262626"
+  },
+  {
+    "group": "Border",
+    "name": "border-white",
+    "cssVar": "--color-border-white",
+    "light": "#ffffff",
+    "dark": "#ffffff"
+  },
+  {
+    "group": "Border",
+    "name": "border-brand",
+    "cssVar": "--color-border-brand",
+    "light": "#155dfc",
+    "dark": "#51a2ff"
+  },
+  {
+    "group": "Border",
+    "name": "border-brand-alt",
+    "cssVar": "--color-border-brand-alt",
+    "light": "#155dfc",
+    "dark": "#404040"
+  },
+  {
+    "group": "Border",
+    "name": "border-error",
+    "cssVar": "--color-border-error",
+    "light": "#fb2c36",
+    "dark": "#ff6467"
+  },
+  {
+    "group": "Border",
+    "name": "border-error-subtle",
+    "cssVar": "--color-border-error-subtle",
+    "light": "#ffa2a2",
+    "dark": "#fb2c36"
+  },
+  {
+    "group": "Border",
+    "name": "border-warning",
+    "cssVar": "--color-border-warning",
+    "light": "#f0b100",
+    "dark": "#fdc700"
+  },
+  {
+    "group": "Border",
+    "name": "border-warning-subtle",
+    "cssVar": "--color-border-warning-subtle",
+    "light": "#ffd230",
+    "dark": "#f0b100"
+  },
+  {
+    "group": "Border",
+    "name": "border-success",
+    "cssVar": "--color-border-success",
+    "light": "#00c950",
+    "dark": "#05df72"
+  },
+  {
+    "group": "Border",
+    "name": "border-success-subtle",
+    "cssVar": "--color-border-success-subtle",
+    "light": "#7bf1a8",
+    "dark": "#00c950"
+  },
+  {
+    "group": "Border",
+    "name": "border-image",
+    "cssVar": "--color-border-image",
+    "light": "#00000026",
+    "dark": "#00000026"
+  },
+  {
+    "group": "Border",
+    "name": "border-disabled",
+    "cssVar": "--color-border-disabled",
+    "light": "#d4d4d4",
+    "dark": "#404040"
+  },
+  {
+    "group": "Border",
+    "name": "border-disabled-subtle",
+    "cssVar": "--color-border-disabled-subtle",
+    "light": "#e5e5e5",
+    "dark": "#262626"
+  },
+  {
+    "group": "Border",
+    "name": "border-info",
+    "cssVar": "--color-border-info",
+    "light": "#2b7fff",
+    "dark": "#51a2ff"
+  },
+  {
+    "group": "Border",
+    "name": "border-info-subtle",
+    "cssVar": "--color-border-info-subtle",
+    "light": "#8ec5ff",
+    "dark": "#2b7fff"
+  },
+  {
+    "group": "Border",
+    "name": "border-primary-hover",
+    "cssVar": "--color-border-primary-hover",
+    "light": "#a1a1a1",
+    "dark": "#525252"
+  },
+  {
+    "group": "Border",
+    "name": "border-control",
+    "cssVar": "--color-border-control",
+    "light": "#d4d4d4",
+    "dark": "#404040"
+  },
+  {
+    "group": "Border",
+    "name": "border-control-hover",
+    "cssVar": "--color-border-control-hover",
+    "light": "#a1a1a1",
+    "dark": "#525252"
+  },
+  {
+    "group": "Border",
+    "name": "border-error-hover",
+    "cssVar": "--color-border-error-hover",
+    "light": "#e7000b",
+    "dark": "#ffa2a2"
+  },
+  {
+    "group": "Border",
+    "name": "border-brand-control-inner",
+    "cssVar": "--color-border-brand-control-inner",
+    "light": "#2b7fff",
+    "dark": "#2b7fff"
+  },
+  {
+    "group": "Border",
+    "name": "border-overlay",
+    "cssVar": "--color-border-overlay",
+    "light": "#ffffff29",
+    "dark": "#ffffff29"
+  },
+  {
+    "group": "Border",
+    "name": "border-overlay-subtle",
+    "cssVar": "--color-border-overlay-subtle",
+    "light": "#ffffff0a",
+    "dark": "#ffffff0a"
+  },
+  {
+    "group": "Foreground",
+    "name": "fg-primary",
+    "cssVar": "--color-fg-primary",
+    "light": "#171717",
+    "dark": "#ffffff"
+  },
+  {
+    "group": "Foreground",
+    "name": "fg-secondary",
+    "cssVar": "--color-fg-secondary",
+    "light": "#404040",
+    "dark": "#d4d4d4"
+  },
+  {
+    "group": "Foreground",
+    "name": "fg-secondary-hover",
+    "cssVar": "--color-fg-secondary-hover",
+    "light": "#262626",
+    "dark": "#e5e5e5"
+  },
+  {
+    "group": "Foreground",
+    "name": "fg-tertiary",
+    "cssVar": "--color-fg-tertiary",
+    "light": "#525252",
+    "dark": "#a1a1a1"
+  },
+  {
+    "group": "Foreground",
+    "name": "fg-tertiary-hover",
+    "cssVar": "--color-fg-tertiary-hover",
+    "light": "#404040",
+    "dark": "#d4d4d4"
+  },
+  {
+    "group": "Foreground",
+    "name": "fg-quaternary",
+    "cssVar": "--color-fg-quaternary",
+    "light": "#737373",
+    "dark": "#737373"
+  },
+  {
+    "group": "Foreground",
+    "name": "fg-quaternary-hover",
+    "cssVar": "--color-fg-quaternary-hover",
+    "light": "#525252",
+    "dark": "#a1a1a1"
+  },
+  {
+    "group": "Foreground",
+    "name": "fg-white",
+    "cssVar": "--color-fg-white",
+    "light": "#ffffff",
+    "dark": "#ffffff"
+  },
+  {
+    "group": "Foreground",
+    "name": "fg-brand-primary",
+    "cssVar": "--color-fg-brand-primary",
+    "light": "#155dfc",
+    "dark": "#2b7fff"
+  },
+  {
+    "group": "Foreground",
+    "name": "fg-brand-primary-alt",
+    "cssVar": "--color-fg-brand-primary-alt",
+    "light": "#155dfc",
+    "dark": "#d4d4d4"
+  },
+  {
+    "group": "Foreground",
+    "name": "fg-brand-secondary",
+    "cssVar": "--color-fg-brand-secondary",
+    "light": "#1447e6",
+    "dark": "#51a2ff"
+  },
+  {
+    "group": "Foreground",
+    "name": "fg-brand-secondary-alt",
+    "cssVar": "--color-fg-brand-secondary-alt",
+    "light": "#1447e6",
+    "dark": "#737373"
+  },
+  {
+    "group": "Foreground",
+    "name": "fg-brand-secondary-hover",
+    "cssVar": "--color-fg-brand-secondary-hover",
+    "light": "#193cb8",
+    "dark": "#8ec5ff"
+  },
+  {
+    "group": "Foreground",
+    "name": "fg-error-primary",
+    "cssVar": "--color-fg-error-primary",
+    "light": "#e7000b",
+    "dark": "#ff6467"
+  },
+  {
+    "group": "Foreground",
+    "name": "fg-error-secondary",
+    "cssVar": "--color-fg-error-secondary",
+    "light": "#fb2c36",
+    "dark": "#ff6467"
+  },
+  {
+    "group": "Foreground",
+    "name": "fg-warning-primary",
+    "cssVar": "--color-fg-warning-primary",
+    "light": "#a65f00",
+    "dark": "#f0b100"
+  },
+  {
+    "group": "Foreground",
+    "name": "fg-warning-secondary",
+    "cssVar": "--color-fg-warning-secondary",
+    "light": "#a65f00",
+    "dark": "#fdc700"
+  },
+  {
+    "group": "Foreground",
+    "name": "fg-success-primary",
+    "cssVar": "--color-fg-success-primary",
+    "light": "#008236",
+    "dark": "#00c950"
+  },
+  {
+    "group": "Foreground",
+    "name": "fg-success-secondary",
+    "cssVar": "--color-fg-success-secondary",
+    "light": "#008236",
+    "dark": "#05df72"
+  },
+  {
+    "group": "Foreground",
+    "name": "fg-disabled",
+    "cssVar": "--color-fg-disabled",
+    "light": "#a1a1a1",
+    "dark": "#737373"
+  },
+  {
+    "group": "Foreground",
+    "name": "fg-disabled-subtle",
+    "cssVar": "--color-fg-disabled-subtle",
+    "light": "#d4d4d4",
+    "dark": "#525252"
+  },
+  {
+    "group": "Foreground",
+    "name": "fg-info-primary",
+    "cssVar": "--color-fg-info-primary",
+    "light": "#155dfc",
+    "dark": "#2b7fff"
+  },
+  {
+    "group": "Foreground",
+    "name": "fg-info-secondary",
+    "cssVar": "--color-fg-info-secondary",
+    "light": "#2b7fff",
+    "dark": "#51a2ff"
+  },
+  {
+    "group": "Foreground",
+    "name": "fg-primary-on-inverse",
+    "cssVar": "--color-fg-primary-on-inverse",
+    "light": "#ffffff",
+    "dark": "#171717"
+  },
+  {
+    "group": "Foreground",
+    "name": "fg-on-brand-solid",
+    "cssVar": "--color-fg-on-brand-solid",
+    "light": "#ffffff",
+    "dark": "#ffffff"
+  },
+  {
+    "group": "Foreground",
+    "name": "fg-black",
+    "cssVar": "--color-fg-black",
+    "light": "#000000",
+    "dark": "#000000"
+  },
+  {
+    "group": "Foreground",
+    "name": "fg-rating",
+    "cssVar": "--color-fg-rating",
+    "light": "#e17100",
+    "dark": "#fdc700"
+  },
+  {
+    "group": "Foreground",
+    "name": "fg-on-brand-control",
+    "cssVar": "--color-fg-on-brand-control",
+    "light": "#ffffff",
+    "dark": "#ffffff"
+  },
+  {
+    "group": "Foreground",
+    "name": "fg-control-thumb-off",
+    "cssVar": "--color-fg-control-thumb-off",
+    "light": "#ffffff",
+    "dark": "#ffffff"
+  },
+  {
+    "group": "Background",
+    "name": "bg-primary",
+    "cssVar": "--color-bg-primary",
+    "light": "#ffffff",
+    "dark": "#0a0a0a"
+  },
+  {
+    "group": "Background",
+    "name": "bg-primary-alt",
+    "cssVar": "--color-bg-primary-alt",
+    "light": "#ffffff",
+    "dark": "#171717"
+  },
+  {
+    "group": "Background",
+    "name": "bg-primary-hover",
+    "cssVar": "--color-bg-primary-hover",
+    "light": "#fafafa",
+    "dark": "#171717"
+  },
+  {
+    "group": "Background",
+    "name": "bg-primary-solid",
+    "cssVar": "--color-bg-primary-solid",
+    "light": "#0a0a0a",
+    "dark": "#262626"
+  },
+  {
+    "group": "Background",
+    "name": "bg-secondary",
+    "cssVar": "--color-bg-secondary",
+    "light": "#fafafa",
+    "dark": "#171717"
+  },
+  {
+    "group": "Background",
+    "name": "bg-secondary-alt",
+    "cssVar": "--color-bg-secondary-alt",
+    "light": "#fafafa",
+    "dark": "#0a0a0a"
+  },
+  {
+    "group": "Background",
+    "name": "bg-secondary-hover",
+    "cssVar": "--color-bg-secondary-hover",
+    "light": "#f5f5f5",
+    "dark": "#262626"
+  },
+  {
+    "group": "Background",
+    "name": "bg-secondary-solid",
+    "cssVar": "--color-bg-secondary-solid",
+    "light": "#525252",
+    "dark": "#525252"
+  },
+  {
+    "group": "Background",
+    "name": "bg-tertiary",
+    "cssVar": "--color-bg-tertiary",
+    "light": "#f5f5f5",
+    "dark": "#262626"
+  },
+  {
+    "group": "Background",
+    "name": "bg-tertiary-hover",
+    "cssVar": "--color-bg-tertiary-hover",
+    "light": "#e5e5e5",
+    "dark": "#404040"
+  },
+  {
+    "group": "Background",
+    "name": "bg-quaternary",
+    "cssVar": "--color-bg-quaternary",
+    "light": "#e5e5e5",
+    "dark": "#404040"
+  },
+  {
+    "group": "Background",
+    "name": "bg-overlay",
+    "cssVar": "--color-bg-overlay",
+    "light": "#0a0a0a",
+    "dark": "#262626"
+  },
+  {
+    "group": "Background",
+    "name": "bg-brand-primary",
+    "cssVar": "--color-bg-brand-primary",
+    "light": "#eff6ff",
+    "dark": "#162456"
+  },
+  {
+    "group": "Background",
+    "name": "bg-brand-primary-alt",
+    "cssVar": "--color-bg-brand-primary-alt",
+    "light": "#eff6ff",
+    "dark": "#171717"
+  },
+  {
+    "group": "Background",
+    "name": "bg-brand-secondary",
+    "cssVar": "--color-bg-brand-secondary",
+    "light": "#dbeafe",
+    "dark": "#1c398e"
+  },
+  {
+    "group": "Background",
+    "name": "bg-brand-solid",
+    "cssVar": "--color-bg-brand-solid",
+    "light": "#155dfc",
+    "dark": "#155dfc"
+  },
+  {
+    "group": "Background",
+    "name": "bg-brand-solid-hover",
+    "cssVar": "--color-bg-brand-solid-hover",
+    "light": "#1447e6",
+    "dark": "#1447e6"
+  },
+  {
+    "group": "Background",
+    "name": "bg-brand-section",
+    "cssVar": "--color-bg-brand-section",
+    "light": "#193cb8",
+    "dark": "#171717"
+  },
+  {
+    "group": "Background",
+    "name": "bg-brand-section-subtle",
+    "cssVar": "--color-bg-brand-section-subtle",
+    "light": "#1447e6",
+    "dark": "#0a0a0a"
+  },
+  {
+    "group": "Background",
+    "name": "bg-error-primary",
+    "cssVar": "--color-bg-error-primary",
+    "light": "#fef2f2",
+    "dark": "#460809"
+  },
+  {
+    "group": "Background",
+    "name": "bg-error-secondary",
+    "cssVar": "--color-bg-error-secondary",
+    "light": "#ffe2e2",
+    "dark": "#82181a"
+  },
+  {
+    "group": "Background",
+    "name": "bg-error-solid",
+    "cssVar": "--color-bg-error-solid",
+    "light": "#e7000b",
+    "dark": "#e7000b"
+  },
+  {
+    "group": "Background",
+    "name": "bg-error-solid-hover",
+    "cssVar": "--color-bg-error-solid-hover",
+    "light": "#c10007",
+    "dark": "#c10007"
+  },
+  {
+    "group": "Background",
+    "name": "bg-warning-primary",
+    "cssVar": "--color-bg-warning-primary",
+    "light": "#fefce8",
+    "dark": "#432004"
+  },
+  {
+    "group": "Background",
+    "name": "bg-warning-secondary",
+    "cssVar": "--color-bg-warning-secondary",
+    "light": "#fef9c2",
+    "dark": "#733e0a"
+  },
+  {
+    "group": "Background",
+    "name": "bg-warning-solid",
+    "cssVar": "--color-bg-warning-solid",
+    "light": "#a65f00",
+    "dark": "#a65f00"
+  },
+  {
+    "group": "Background",
+    "name": "bg-success-primary",
+    "cssVar": "--color-bg-success-primary",
+    "light": "#f0fdf4",
+    "dark": "#032e15"
+  },
+  {
+    "group": "Background",
+    "name": "bg-success-secondary",
+    "cssVar": "--color-bg-success-secondary",
+    "light": "#dcfce7",
+    "dark": "#0d542b"
+  },
+  {
+    "group": "Background",
+    "name": "bg-success-solid",
+    "cssVar": "--color-bg-success-solid",
+    "light": "#008236",
+    "dark": "#008236"
+  },
+  {
+    "group": "Background",
+    "name": "bg-disabled",
+    "cssVar": "--color-bg-disabled",
+    "light": "#f5f5f5",
+    "dark": "#262626"
+  },
+  {
+    "group": "Background",
+    "name": "bg-disabled-subtle",
+    "cssVar": "--color-bg-disabled-subtle",
+    "light": "#fafafa",
+    "dark": "#171717"
+  },
+  {
+    "group": "Background",
+    "name": "bg-active",
+    "cssVar": "--color-bg-active",
+    "light": "#fafafa",
+    "dark": "#262626"
+  },
+  {
+    "group": "Background",
+    "name": "bg-selected",
+    "cssVar": "--color-bg-selected",
+    "light": "#eff6ff",
+    "dark": "#162456"
+  },
+  {
+    "group": "Background",
+    "name": "bg-info-primary",
+    "cssVar": "--color-bg-info-primary",
+    "light": "#eff6ff",
+    "dark": "#162456"
+  },
+  {
+    "group": "Background",
+    "name": "bg-info-secondary",
+    "cssVar": "--color-bg-info-secondary",
+    "light": "#dbeafe",
+    "dark": "#1c398e"
+  },
+  {
+    "group": "Background",
+    "name": "bg-info-solid",
+    "cssVar": "--color-bg-info-solid",
+    "light": "#155dfc",
+    "dark": "#155dfc"
+  },
+  {
+    "group": "Background",
+    "name": "bg-inverse-solid",
+    "cssVar": "--color-bg-inverse-solid",
+    "light": "#262626",
+    "dark": "#fafafa"
+  },
+  {
+    "group": "Background",
+    "name": "bg-inverse-solid-hover",
+    "cssVar": "--color-bg-inverse-solid-hover",
+    "light": "#171717",
+    "dark": "#ffffff"
+  },
+  {
+    "group": "Background",
+    "name": "bg-brand-control",
+    "cssVar": "--color-bg-brand-control",
+    "light": "#155dfc",
+    "dark": "#2b7fff"
+  },
+  {
+    "group": "Background",
+    "name": "bg-brand-control-hover",
+    "cssVar": "--color-bg-brand-control-hover",
+    "light": "#1447e6",
+    "dark": "#155dfc"
+  },
+  {
+    "group": "Background",
+    "name": "bg-overlay-control",
+    "cssVar": "--color-bg-overlay-control",
+    "light": "#00000099",
+    "dark": "#00000099"
+  },
+  {
+    "group": "Background",
+    "name": "bg-overlay-control-hover",
+    "cssVar": "--color-bg-overlay-control-hover",
+    "light": "#000000b3",
+    "dark": "#000000b3"
+  },
+  {
+    "group": "Background",
+    "name": "bg-overlay-control-light",
+    "cssVar": "--color-bg-overlay-control-light",
+    "light": "#ffffff99",
+    "dark": "#ffffff99"
+  },
+  {
+    "group": "Background",
+    "name": "bg-overlay-control-light-hover",
+    "cssVar": "--color-bg-overlay-control-light-hover",
+    "light": "#ffffffb3",
+    "dark": "#ffffffb3"
+  },
+  {
+    "group": "Background",
+    "name": "bg-brand-solid-pressed",
+    "cssVar": "--color-bg-brand-solid-pressed",
+    "light": "#193cb8",
+    "dark": "#193cb8"
+  },
+  {
+    "group": "Background",
+    "name": "bg-inverse-solid-pressed",
+    "cssVar": "--color-bg-inverse-solid-pressed",
+    "light": "#0a0a0a",
+    "dark": "#e5e5e5"
+  },
+  {
+    "group": "Background",
+    "name": "bg-error-solid-pressed",
+    "cssVar": "--color-bg-error-solid-pressed",
+    "light": "#9f0712",
+    "dark": "#9f0712"
+  },
+  {
+    "group": "Background",
+    "name": "bg-primary-pressed",
+    "cssVar": "--color-bg-primary-pressed",
+    "light": "#f5f5f5",
+    "dark": "#262626"
+  },
+  {
+    "group": "Background",
+    "name": "bg-tertiary-pressed",
+    "cssVar": "--color-bg-tertiary-pressed",
+    "light": "#d4d4d4",
+    "dark": "#525252"
+  },
+  {
+    "group": "Background",
+    "name": "bg-brand-primary-pressed",
+    "cssVar": "--color-bg-brand-primary-pressed",
+    "light": "#bedbff",
+    "dark": "#193cb8"
+  },
+  {
+    "group": "Background",
+    "name": "bg-error-primary-pressed",
+    "cssVar": "--color-bg-error-primary-pressed",
+    "light": "#ffc9c9",
+    "dark": "#82181a"
+  },
+  {
+    "group": "Background",
+    "name": "bg-overlay-control-pressed",
+    "cssVar": "--color-bg-overlay-control-pressed",
+    "light": "#000000cc",
+    "dark": "#000000cc"
+  },
+  {
+    "group": "Background",
+    "name": "bg-overlay-control-light-pressed",
+    "cssVar": "--color-bg-overlay-control-light-pressed",
+    "light": "#ffffffcc",
+    "dark": "#ffffffcc"
+  },
+  {
+    "group": "Background",
+    "name": "bg-primary-fade-end",
+    "cssVar": "--color-bg-primary-fade-end",
+    "light": "#ffffff00",
+    "dark": "#0a0a0a00"
+  },
+  {
+    "group": "Background",
+    "name": "bg-brand-control-pressed",
+    "cssVar": "--color-bg-brand-control-pressed",
+    "light": "#193cb8",
+    "dark": "#1447e6"
+  },
+  {
+    "group": "Focus ring",
+    "name": "focus-ring",
+    "cssVar": "--color-focus-ring",
+    "light": "#155dfc",
+    "dark": "#2b7fff"
+  },
+  {
+    "group": "Focus ring",
+    "name": "focus-ring-error",
+    "cssVar": "--color-focus-ring-error",
+    "light": "#fb2c36",
+    "dark": "#fb2c36"
+  },
+  {
+    "group": "Focus ring",
+    "name": "focus-ring-inverse",
+    "cssVar": "--color-focus-ring-inverse",
+    "light": "#262626",
+    "dark": "#fafafa"
+  },
+  {
+    "group": "Chart",
+    "name": "chart-1",
+    "cssVar": "--color-chart-1",
+    "light": "#155dfc",
+    "dark": "#2b7fff"
+  },
+  {
+    "group": "Chart",
+    "name": "chart-2",
+    "cssVar": "--color-chart-2",
+    "light": "#009689",
+    "dark": "#00d5be"
+  },
+  {
+    "group": "Chart",
+    "name": "chart-3",
+    "cssVar": "--color-chart-3",
+    "light": "#f54900",
+    "dark": "#ff8904"
+  },
+  {
+    "group": "Chart",
+    "name": "chart-4",
+    "cssVar": "--color-chart-4",
+    "light": "#8e51ff",
+    "dark": "#a684ff"
+  },
+  {
+    "group": "Chart",
+    "name": "chart-5",
+    "cssVar": "--color-chart-5",
+    "light": "#f6339a",
+    "dark": "#fb64b6"
+  },
+  {
+    "group": "Chart",
+    "name": "chart-6",
+    "cssVar": "--color-chart-6",
+    "light": "#5ea500",
+    "dark": "#9ae600"
+  },
+  {
+    "group": "Chart",
+    "name": "chart-7",
+    "cssVar": "--color-chart-7",
+    "light": "#0084d1",
+    "dark": "#00bcff"
+  },
+  {
+    "group": "Chart",
+    "name": "chart-8",
+    "cssVar": "--color-chart-8",
+    "light": "#e17100",
+    "dark": "#ffb900"
+  },
+  {
+    "group": "Chart",
+    "name": "chart-neutral",
+    "cssVar": "--color-chart-neutral",
+    "light": "#737373",
+    "dark": "#737373"
+  },
+  {
+    "group": "Chart",
+    "name": "chart-positive",
+    "cssVar": "--color-chart-positive",
+    "light": "#00a63e",
+    "dark": "#05df72"
+  },
+  {
+    "group": "Chart",
+    "name": "chart-negative",
+    "cssVar": "--color-chart-negative",
+    "light": "#e7000b",
+    "dark": "#ff6467"
+  },
+  {
+    "group": "Chart",
+    "name": "chart-seq-1",
+    "cssVar": "--color-chart-seq-1",
+    "light": "#dbeafe",
+    "dark": "#1c398e"
+  },
+  {
+    "group": "Chart",
+    "name": "chart-seq-2",
+    "cssVar": "--color-chart-seq-2",
+    "light": "#bedbff",
+    "dark": "#193cb8"
+  },
+  {
+    "group": "Chart",
+    "name": "chart-seq-3",
+    "cssVar": "--color-chart-seq-3",
+    "light": "#8ec5ff",
+    "dark": "#1447e6"
+  },
+  {
+    "group": "Chart",
+    "name": "chart-seq-4",
+    "cssVar": "--color-chart-seq-4",
+    "light": "#51a2ff",
+    "dark": "#155dfc"
+  },
+  {
+    "group": "Chart",
+    "name": "chart-seq-5",
+    "cssVar": "--color-chart-seq-5",
+    "light": "#2b7fff",
+    "dark": "#2b7fff"
+  },
+  {
+    "group": "Chart",
+    "name": "chart-seq-6",
+    "cssVar": "--color-chart-seq-6",
+    "light": "#155dfc",
+    "dark": "#51a2ff"
+  },
+  {
+    "group": "Chart",
+    "name": "chart-seq-7",
+    "cssVar": "--color-chart-seq-7",
+    "light": "#1447e6",
+    "dark": "#8ec5ff"
+  },
+  {
+    "group": "Chart",
+    "name": "chart-div-neg-3",
+    "cssVar": "--color-chart-div-neg-3",
+    "light": "#c10007",
+    "dark": "#ff6467"
+  },
+  {
+    "group": "Chart",
+    "name": "chart-div-neg-2",
+    "cssVar": "--color-chart-div-neg-2",
+    "light": "#fb2c36",
+    "dark": "#e7000b"
+  },
+  {
+    "group": "Chart",
+    "name": "chart-div-neg-1",
+    "cssVar": "--color-chart-div-neg-1",
+    "light": "#ffa2a2",
+    "dark": "#9f0712"
+  },
+  {
+    "group": "Chart",
+    "name": "chart-div-mid",
+    "cssVar": "--color-chart-div-mid",
+    "light": "#e5e5e5",
+    "dark": "#404040"
+  },
+  {
+    "group": "Chart",
+    "name": "chart-div-pos-1",
+    "cssVar": "--color-chart-div-pos-1",
+    "light": "#8ec5ff",
+    "dark": "#193cb8"
+  },
+  {
+    "group": "Chart",
+    "name": "chart-div-pos-2",
+    "cssVar": "--color-chart-div-pos-2",
+    "light": "#2b7fff",
+    "dark": "#155dfc"
+  },
+  {
+    "group": "Chart",
+    "name": "chart-div-pos-3",
+    "cssVar": "--color-chart-div-pos-3",
+    "light": "#1447e6",
+    "dark": "#51a2ff"
+  },
+  {
+    "group": "Alpha",
+    "name": "alpha-white-10",
+    "cssVar": "--color-alpha-white-10",
+    "light": "#ffffff1a",
+    "dark": "#0000001a"
+  },
+  {
+    "group": "Alpha",
+    "name": "alpha-white-20",
+    "cssVar": "--color-alpha-white-20",
+    "light": "#ffffff33",
+    "dark": "#00000033"
+  },
+  {
+    "group": "Alpha",
+    "name": "alpha-white-30",
+    "cssVar": "--color-alpha-white-30",
+    "light": "#ffffff4d",
+    "dark": "#0000004d"
+  },
+  {
+    "group": "Alpha",
+    "name": "alpha-white-40",
+    "cssVar": "--color-alpha-white-40",
+    "light": "#ffffff66",
+    "dark": "#00000066"
+  },
+  {
+    "group": "Alpha",
+    "name": "alpha-white-50",
+    "cssVar": "--color-alpha-white-50",
+    "light": "#ffffff80",
+    "dark": "#00000080"
+  },
+  {
+    "group": "Alpha",
+    "name": "alpha-white-60",
+    "cssVar": "--color-alpha-white-60",
+    "light": "#ffffff99",
+    "dark": "#00000099"
+  },
+  {
+    "group": "Alpha",
+    "name": "alpha-white-70",
+    "cssVar": "--color-alpha-white-70",
+    "light": "#ffffffb3",
+    "dark": "#000000b3"
+  },
+  {
+    "group": "Alpha",
+    "name": "alpha-white-80",
+    "cssVar": "--color-alpha-white-80",
+    "light": "#ffffffcc",
+    "dark": "#000000cc"
+  },
+  {
+    "group": "Alpha",
+    "name": "alpha-white-90",
+    "cssVar": "--color-alpha-white-90",
+    "light": "#ffffffe6",
+    "dark": "#000000e6"
+  },
+  {
+    "group": "Alpha",
+    "name": "alpha-white-100",
+    "cssVar": "--color-alpha-white-100",
+    "light": "#ffffff",
+    "dark": "#000000"
+  },
+  {
+    "group": "Alpha",
+    "name": "alpha-black-10",
+    "cssVar": "--color-alpha-black-10",
+    "light": "#0000001a",
+    "dark": "#ffffff1a"
+  },
+  {
+    "group": "Alpha",
+    "name": "alpha-black-20",
+    "cssVar": "--color-alpha-black-20",
+    "light": "#00000033",
+    "dark": "#ffffff33"
+  },
+  {
+    "group": "Alpha",
+    "name": "alpha-black-30",
+    "cssVar": "--color-alpha-black-30",
+    "light": "#0000004d",
+    "dark": "#ffffff4d"
+  },
+  {
+    "group": "Alpha",
+    "name": "alpha-black-40",
+    "cssVar": "--color-alpha-black-40",
+    "light": "#00000066",
+    "dark": "#ffffff66"
+  },
+  {
+    "group": "Alpha",
+    "name": "alpha-black-50",
+    "cssVar": "--color-alpha-black-50",
+    "light": "#00000080",
+    "dark": "#ffffff80"
+  },
+  {
+    "group": "Alpha",
+    "name": "alpha-black-60",
+    "cssVar": "--color-alpha-black-60",
+    "light": "#00000099",
+    "dark": "#ffffff99"
+  },
+  {
+    "group": "Alpha",
+    "name": "alpha-black-70",
+    "cssVar": "--color-alpha-black-70",
+    "light": "#000000b3",
+    "dark": "#ffffffb3"
+  },
+  {
+    "group": "Alpha",
+    "name": "alpha-black-80",
+    "cssVar": "--color-alpha-black-80",
+    "light": "#000000cc",
+    "dark": "#ffffffcc"
+  },
+  {
+    "group": "Alpha",
+    "name": "alpha-black-90",
+    "cssVar": "--color-alpha-black-90",
+    "light": "#000000e6",
+    "dark": "#ffffffe6"
+  },
+  {
+    "group": "Alpha",
+    "name": "alpha-black-100",
+    "cssVar": "--color-alpha-black-100",
+    "light": "#000000",
+    "dark": "#ffffff"
+  },
+  {
+    "group": "Alpha",
+    "name": "alpha-black-0",
+    "cssVar": "--color-alpha-black-0",
+    "light": "#00000000",
+    "dark": "#00000000"
+  },
+  {
+    "group": "Utility Neutral",
+    "name": "utility-neutral-50",
+    "cssVar": "--color-utility-neutral-50",
+    "light": "#fafafa",
+    "dark": "#171717"
+  },
+  {
+    "group": "Utility Neutral",
+    "name": "utility-neutral-100",
+    "cssVar": "--color-utility-neutral-100",
+    "light": "#f5f5f5",
+    "dark": "#262626"
+  },
+  {
+    "group": "Utility Neutral",
+    "name": "utility-neutral-200",
+    "cssVar": "--color-utility-neutral-200",
+    "light": "#e5e5e5",
+    "dark": "#404040"
+  },
+  {
+    "group": "Utility Neutral",
+    "name": "utility-neutral-300",
+    "cssVar": "--color-utility-neutral-300",
+    "light": "#d4d4d4",
+    "dark": "#404040"
+  },
+  {
+    "group": "Utility Neutral",
+    "name": "utility-neutral-400",
+    "cssVar": "--color-utility-neutral-400",
+    "light": "#a1a1a1",
+    "dark": "#525252"
+  },
+  {
+    "group": "Utility Neutral",
+    "name": "utility-neutral-500",
+    "cssVar": "--color-utility-neutral-500",
+    "light": "#737373",
+    "dark": "#737373"
+  },
+  {
+    "group": "Utility Neutral",
+    "name": "utility-neutral-600",
+    "cssVar": "--color-utility-neutral-600",
+    "light": "#525252",
+    "dark": "#a1a1a1"
+  },
+  {
+    "group": "Utility Neutral",
+    "name": "utility-neutral-700",
+    "cssVar": "--color-utility-neutral-700",
+    "light": "#404040",
+    "dark": "#d4d4d4"
+  },
+  {
+    "group": "Utility Neutral",
+    "name": "utility-neutral-800",
+    "cssVar": "--color-utility-neutral-800",
+    "light": "#262626",
+    "dark": "#e5e5e5"
+  },
+  {
+    "group": "Utility Neutral",
+    "name": "utility-neutral-900",
+    "cssVar": "--color-utility-neutral-900",
+    "light": "#171717",
+    "dark": "#f5f5f5"
+  },
+  {
+    "group": "Utility Brand",
+    "name": "utility-brand-50",
+    "cssVar": "--color-utility-brand-50",
+    "light": "#eff6ff",
+    "dark": "#162456"
+  },
+  {
+    "group": "Utility Brand",
+    "name": "utility-brand-50-alt",
+    "cssVar": "--color-utility-brand-50-alt",
+    "light": "#eff6ff",
+    "dark": "#171717"
+  },
+  {
+    "group": "Utility Brand",
+    "name": "utility-brand-100",
+    "cssVar": "--color-utility-brand-100",
+    "light": "#dbeafe",
+    "dark": "#1c398e"
+  },
+  {
+    "group": "Utility Brand",
+    "name": "utility-brand-100-alt",
+    "cssVar": "--color-utility-brand-100-alt",
+    "light": "#dbeafe",
+    "dark": "#262626"
+  },
+  {
+    "group": "Utility Brand",
+    "name": "utility-brand-200",
+    "cssVar": "--color-utility-brand-200",
+    "light": "#bedbff",
+    "dark": "#193cb8"
+  },
+  {
+    "group": "Utility Brand",
+    "name": "utility-brand-200-alt",
+    "cssVar": "--color-utility-brand-200-alt",
+    "light": "#bedbff",
+    "dark": "#404040"
+  },
+  {
+    "group": "Utility Brand",
+    "name": "utility-brand-300",
+    "cssVar": "--color-utility-brand-300",
+    "light": "#8ec5ff",
+    "dark": "#1447e6"
+  },
+  {
+    "group": "Utility Brand",
+    "name": "utility-brand-300-alt",
+    "cssVar": "--color-utility-brand-300-alt",
+    "light": "#8ec5ff",
+    "dark": "#404040"
+  },
+  {
+    "group": "Utility Brand",
+    "name": "utility-brand-400",
+    "cssVar": "--color-utility-brand-400",
+    "light": "#51a2ff",
+    "dark": "#155dfc"
+  },
+  {
+    "group": "Utility Brand",
+    "name": "utility-brand-400-alt",
+    "cssVar": "--color-utility-brand-400-alt",
+    "light": "#51a2ff",
+    "dark": "#525252"
+  },
+  {
+    "group": "Utility Brand",
+    "name": "utility-brand-500",
+    "cssVar": "--color-utility-brand-500",
+    "light": "#2b7fff",
+    "dark": "#2b7fff"
+  },
+  {
+    "group": "Utility Brand",
+    "name": "utility-brand-500-alt",
+    "cssVar": "--color-utility-brand-500-alt",
+    "light": "#2b7fff",
+    "dark": "#737373"
+  },
+  {
+    "group": "Utility Brand",
+    "name": "utility-brand-600",
+    "cssVar": "--color-utility-brand-600",
+    "light": "#155dfc",
+    "dark": "#51a2ff"
+  },
+  {
+    "group": "Utility Brand",
+    "name": "utility-brand-600-alt",
+    "cssVar": "--color-utility-brand-600-alt",
+    "light": "#155dfc",
+    "dark": "#a1a1a1"
+  },
+  {
+    "group": "Utility Brand",
+    "name": "utility-brand-700",
+    "cssVar": "--color-utility-brand-700",
+    "light": "#1447e6",
+    "dark": "#8ec5ff"
+  },
+  {
+    "group": "Utility Brand",
+    "name": "utility-brand-700-alt",
+    "cssVar": "--color-utility-brand-700-alt",
+    "light": "#1447e6",
+    "dark": "#d4d4d4"
+  },
+  {
+    "group": "Utility Brand",
+    "name": "utility-brand-800",
+    "cssVar": "--color-utility-brand-800",
+    "light": "#193cb8",
+    "dark": "#bedbff"
+  },
+  {
+    "group": "Utility Brand",
+    "name": "utility-brand-800-alt",
+    "cssVar": "--color-utility-brand-800-alt",
+    "light": "#193cb8",
+    "dark": "#e5e5e5"
+  },
+  {
+    "group": "Utility Brand",
+    "name": "utility-brand-900",
+    "cssVar": "--color-utility-brand-900",
+    "light": "#1c398e",
+    "dark": "#dbeafe"
+  },
+  {
+    "group": "Utility Brand",
+    "name": "utility-brand-900-alt",
+    "cssVar": "--color-utility-brand-900-alt",
+    "light": "#1c398e",
+    "dark": "#f5f5f5"
+  },
+  {
+    "group": "Utility Red",
+    "name": "utility-red-50",
+    "cssVar": "--color-utility-red-50",
+    "light": "#fef2f2",
+    "dark": "#460809"
+  },
+  {
+    "group": "Utility Red",
+    "name": "utility-red-100",
+    "cssVar": "--color-utility-red-100",
+    "light": "#ffe2e2",
+    "dark": "#82181a"
+  },
+  {
+    "group": "Utility Red",
+    "name": "utility-red-200",
+    "cssVar": "--color-utility-red-200",
+    "light": "#ffc9c9",
+    "dark": "#9f0712"
+  },
+  {
+    "group": "Utility Red",
+    "name": "utility-red-300",
+    "cssVar": "--color-utility-red-300",
+    "light": "#ffa2a2",
+    "dark": "#c10007"
+  },
+  {
+    "group": "Utility Red",
+    "name": "utility-red-400",
+    "cssVar": "--color-utility-red-400",
+    "light": "#ff6467",
+    "dark": "#e7000b"
+  },
+  {
+    "group": "Utility Red",
+    "name": "utility-red-500",
+    "cssVar": "--color-utility-red-500",
+    "light": "#fb2c36",
+    "dark": "#fb2c36"
+  },
+  {
+    "group": "Utility Red",
+    "name": "utility-red-600",
+    "cssVar": "--color-utility-red-600",
+    "light": "#e7000b",
+    "dark": "#ff6467"
+  },
+  {
+    "group": "Utility Red",
+    "name": "utility-red-700",
+    "cssVar": "--color-utility-red-700",
+    "light": "#c10007",
+    "dark": "#ffa2a2"
+  },
+  {
+    "group": "Utility Red",
+    "name": "utility-red-800",
+    "cssVar": "--color-utility-red-800",
+    "light": "#9f0712",
+    "dark": "#ffc9c9"
+  },
+  {
+    "group": "Utility Red",
+    "name": "utility-red-900",
+    "cssVar": "--color-utility-red-900",
+    "light": "#82181a",
+    "dark": "#ffe2e2"
+  },
+  {
+    "group": "Utility Orange",
+    "name": "utility-orange-50",
+    "cssVar": "--color-utility-orange-50",
+    "light": "#fff7ed",
+    "dark": "#441306"
+  },
+  {
+    "group": "Utility Orange",
+    "name": "utility-orange-100",
+    "cssVar": "--color-utility-orange-100",
+    "light": "#ffedd4",
+    "dark": "#7e2a0c"
+  },
+  {
+    "group": "Utility Orange",
+    "name": "utility-orange-200",
+    "cssVar": "--color-utility-orange-200",
+    "light": "#ffd6a7",
+    "dark": "#9f2d00"
+  },
+  {
+    "group": "Utility Orange",
+    "name": "utility-orange-300",
+    "cssVar": "--color-utility-orange-300",
+    "light": "#ffb86a",
+    "dark": "#ca3500"
+  },
+  {
+    "group": "Utility Orange",
+    "name": "utility-orange-400",
+    "cssVar": "--color-utility-orange-400",
+    "light": "#ff8904",
+    "dark": "#f54900"
+  },
+  {
+    "group": "Utility Orange",
+    "name": "utility-orange-500",
+    "cssVar": "--color-utility-orange-500",
+    "light": "#ff6900",
+    "dark": "#ff6900"
+  },
+  {
+    "group": "Utility Orange",
+    "name": "utility-orange-600",
+    "cssVar": "--color-utility-orange-600",
+    "light": "#f54900",
+    "dark": "#ff8904"
+  },
+  {
+    "group": "Utility Orange",
+    "name": "utility-orange-700",
+    "cssVar": "--color-utility-orange-700",
+    "light": "#ca3500",
+    "dark": "#ffb86a"
+  },
+  {
+    "group": "Utility Orange",
+    "name": "utility-orange-800",
+    "cssVar": "--color-utility-orange-800",
+    "light": "#9f2d00",
+    "dark": "#ffd6a7"
+  },
+  {
+    "group": "Utility Orange",
+    "name": "utility-orange-900",
+    "cssVar": "--color-utility-orange-900",
+    "light": "#7e2a0c",
+    "dark": "#ffedd4"
+  },
+  {
+    "group": "Utility Amber",
+    "name": "utility-amber-50",
+    "cssVar": "--color-utility-amber-50",
+    "light": "#fffbeb",
+    "dark": "#461901"
+  },
+  {
+    "group": "Utility Amber",
+    "name": "utility-amber-100",
+    "cssVar": "--color-utility-amber-100",
+    "light": "#fef3c6",
+    "dark": "#7b3306"
+  },
+  {
+    "group": "Utility Amber",
+    "name": "utility-amber-200",
+    "cssVar": "--color-utility-amber-200",
+    "light": "#fee685",
+    "dark": "#973c00"
+  },
+  {
+    "group": "Utility Amber",
+    "name": "utility-amber-300",
+    "cssVar": "--color-utility-amber-300",
+    "light": "#ffd230",
+    "dark": "#bb4d00"
+  },
+  {
+    "group": "Utility Amber",
+    "name": "utility-amber-400",
+    "cssVar": "--color-utility-amber-400",
+    "light": "#ffb900",
+    "dark": "#e17100"
+  },
+  {
+    "group": "Utility Amber",
+    "name": "utility-amber-500",
+    "cssVar": "--color-utility-amber-500",
+    "light": "#fe9a00",
+    "dark": "#fe9a00"
+  },
+  {
+    "group": "Utility Amber",
+    "name": "utility-amber-600",
+    "cssVar": "--color-utility-amber-600",
+    "light": "#e17100",
+    "dark": "#ffb900"
+  },
+  {
+    "group": "Utility Amber",
+    "name": "utility-amber-700",
+    "cssVar": "--color-utility-amber-700",
+    "light": "#bb4d00",
+    "dark": "#ffd230"
+  },
+  {
+    "group": "Utility Amber",
+    "name": "utility-amber-800",
+    "cssVar": "--color-utility-amber-800",
+    "light": "#973c00",
+    "dark": "#fee685"
+  },
+  {
+    "group": "Utility Amber",
+    "name": "utility-amber-900",
+    "cssVar": "--color-utility-amber-900",
+    "light": "#7b3306",
+    "dark": "#fef3c6"
+  },
+  {
+    "group": "Utility Yellow",
+    "name": "utility-yellow-50",
+    "cssVar": "--color-utility-yellow-50",
+    "light": "#fefce8",
+    "dark": "#432004"
+  },
+  {
+    "group": "Utility Yellow",
+    "name": "utility-yellow-100",
+    "cssVar": "--color-utility-yellow-100",
+    "light": "#fef9c2",
+    "dark": "#733e0a"
+  },
+  {
+    "group": "Utility Yellow",
+    "name": "utility-yellow-200",
+    "cssVar": "--color-utility-yellow-200",
+    "light": "#fff085",
+    "dark": "#894b00"
+  },
+  {
+    "group": "Utility Yellow",
+    "name": "utility-yellow-300",
+    "cssVar": "--color-utility-yellow-300",
+    "light": "#ffdf20",
+    "dark": "#a65f00"
+  },
+  {
+    "group": "Utility Yellow",
+    "name": "utility-yellow-400",
+    "cssVar": "--color-utility-yellow-400",
+    "light": "#fdc700",
+    "dark": "#d08700"
+  },
+  {
+    "group": "Utility Yellow",
+    "name": "utility-yellow-500",
+    "cssVar": "--color-utility-yellow-500",
+    "light": "#f0b100",
+    "dark": "#f0b100"
+  },
+  {
+    "group": "Utility Yellow",
+    "name": "utility-yellow-600",
+    "cssVar": "--color-utility-yellow-600",
+    "light": "#d08700",
+    "dark": "#fdc700"
+  },
+  {
+    "group": "Utility Yellow",
+    "name": "utility-yellow-700",
+    "cssVar": "--color-utility-yellow-700",
+    "light": "#a65f00",
+    "dark": "#ffdf20"
+  },
+  {
+    "group": "Utility Yellow",
+    "name": "utility-yellow-800",
+    "cssVar": "--color-utility-yellow-800",
+    "light": "#894b00",
+    "dark": "#fff085"
+  },
+  {
+    "group": "Utility Yellow",
+    "name": "utility-yellow-900",
+    "cssVar": "--color-utility-yellow-900",
+    "light": "#733e0a",
+    "dark": "#fef9c2"
+  },
+  {
+    "group": "Utility Lime",
+    "name": "utility-lime-50",
+    "cssVar": "--color-utility-lime-50",
+    "light": "#f7fee7",
+    "dark": "#192e03"
+  },
+  {
+    "group": "Utility Lime",
+    "name": "utility-lime-100",
+    "cssVar": "--color-utility-lime-100",
+    "light": "#ecfcca",
+    "dark": "#35530e"
+  },
+  {
+    "group": "Utility Lime",
+    "name": "utility-lime-200",
+    "cssVar": "--color-utility-lime-200",
+    "light": "#d8f999",
+    "dark": "#3c6300"
+  },
+  {
+    "group": "Utility Lime",
+    "name": "utility-lime-300",
+    "cssVar": "--color-utility-lime-300",
+    "light": "#bbf451",
+    "dark": "#497d00"
+  },
+  {
+    "group": "Utility Lime",
+    "name": "utility-lime-400",
+    "cssVar": "--color-utility-lime-400",
+    "light": "#9ae600",
+    "dark": "#5ea500"
+  },
+  {
+    "group": "Utility Lime",
+    "name": "utility-lime-500",
+    "cssVar": "--color-utility-lime-500",
+    "light": "#7ccf00",
+    "dark": "#7ccf00"
+  },
+  {
+    "group": "Utility Lime",
+    "name": "utility-lime-600",
+    "cssVar": "--color-utility-lime-600",
+    "light": "#5ea500",
+    "dark": "#9ae600"
+  },
+  {
+    "group": "Utility Lime",
+    "name": "utility-lime-700",
+    "cssVar": "--color-utility-lime-700",
+    "light": "#497d00",
+    "dark": "#bbf451"
+  },
+  {
+    "group": "Utility Lime",
+    "name": "utility-lime-800",
+    "cssVar": "--color-utility-lime-800",
+    "light": "#3c6300",
+    "dark": "#d8f999"
+  },
+  {
+    "group": "Utility Lime",
+    "name": "utility-lime-900",
+    "cssVar": "--color-utility-lime-900",
+    "light": "#35530e",
+    "dark": "#ecfcca"
+  },
+  {
+    "group": "Utility Green",
+    "name": "utility-green-50",
+    "cssVar": "--color-utility-green-50",
+    "light": "#f0fdf4",
+    "dark": "#032e15"
+  },
+  {
+    "group": "Utility Green",
+    "name": "utility-green-100",
+    "cssVar": "--color-utility-green-100",
+    "light": "#dcfce7",
+    "dark": "#0d542b"
+  },
+  {
+    "group": "Utility Green",
+    "name": "utility-green-200",
+    "cssVar": "--color-utility-green-200",
+    "light": "#b9f8cf",
+    "dark": "#016630"
+  },
+  {
+    "group": "Utility Green",
+    "name": "utility-green-300",
+    "cssVar": "--color-utility-green-300",
+    "light": "#7bf1a8",
+    "dark": "#008236"
+  },
+  {
+    "group": "Utility Green",
+    "name": "utility-green-400",
+    "cssVar": "--color-utility-green-400",
+    "light": "#05df72",
+    "dark": "#00a63e"
+  },
+  {
+    "group": "Utility Green",
+    "name": "utility-green-500",
+    "cssVar": "--color-utility-green-500",
+    "light": "#00c950",
+    "dark": "#00c950"
+  },
+  {
+    "group": "Utility Green",
+    "name": "utility-green-600",
+    "cssVar": "--color-utility-green-600",
+    "light": "#00a63e",
+    "dark": "#05df72"
+  },
+  {
+    "group": "Utility Green",
+    "name": "utility-green-700",
+    "cssVar": "--color-utility-green-700",
+    "light": "#008236",
+    "dark": "#7bf1a8"
+  },
+  {
+    "group": "Utility Green",
+    "name": "utility-green-800",
+    "cssVar": "--color-utility-green-800",
+    "light": "#016630",
+    "dark": "#b9f8cf"
+  },
+  {
+    "group": "Utility Green",
+    "name": "utility-green-900",
+    "cssVar": "--color-utility-green-900",
+    "light": "#0d542b",
+    "dark": "#dcfce7"
+  },
+  {
+    "group": "Utility Emerald",
+    "name": "utility-emerald-50",
+    "cssVar": "--color-utility-emerald-50",
+    "light": "#ecfdf5",
+    "dark": "#002c22"
+  },
+  {
+    "group": "Utility Emerald",
+    "name": "utility-emerald-100",
+    "cssVar": "--color-utility-emerald-100",
+    "light": "#d0fae5",
+    "dark": "#004f3b"
+  },
+  {
+    "group": "Utility Emerald",
+    "name": "utility-emerald-200",
+    "cssVar": "--color-utility-emerald-200",
+    "light": "#a4f4cf",
+    "dark": "#006045"
+  },
+  {
+    "group": "Utility Emerald",
+    "name": "utility-emerald-300",
+    "cssVar": "--color-utility-emerald-300",
+    "light": "#5ee9b5",
+    "dark": "#007a55"
+  },
+  {
+    "group": "Utility Emerald",
+    "name": "utility-emerald-400",
+    "cssVar": "--color-utility-emerald-400",
+    "light": "#00d492",
+    "dark": "#009966"
+  },
+  {
+    "group": "Utility Emerald",
+    "name": "utility-emerald-500",
+    "cssVar": "--color-utility-emerald-500",
+    "light": "#00bc7d",
+    "dark": "#00bc7d"
+  },
+  {
+    "group": "Utility Emerald",
+    "name": "utility-emerald-600",
+    "cssVar": "--color-utility-emerald-600",
+    "light": "#009966",
+    "dark": "#00d492"
+  },
+  {
+    "group": "Utility Emerald",
+    "name": "utility-emerald-700",
+    "cssVar": "--color-utility-emerald-700",
+    "light": "#007a55",
+    "dark": "#5ee9b5"
+  },
+  {
+    "group": "Utility Emerald",
+    "name": "utility-emerald-800",
+    "cssVar": "--color-utility-emerald-800",
+    "light": "#006045",
+    "dark": "#a4f4cf"
+  },
+  {
+    "group": "Utility Emerald",
+    "name": "utility-emerald-900",
+    "cssVar": "--color-utility-emerald-900",
+    "light": "#004f3b",
+    "dark": "#d0fae5"
+  },
+  {
+    "group": "Utility Teal",
+    "name": "utility-teal-50",
+    "cssVar": "--color-utility-teal-50",
+    "light": "#f0fdfa",
+    "dark": "#022f2e"
+  },
+  {
+    "group": "Utility Teal",
+    "name": "utility-teal-100",
+    "cssVar": "--color-utility-teal-100",
+    "light": "#cbfbf1",
+    "dark": "#0b4f4a"
+  },
+  {
+    "group": "Utility Teal",
+    "name": "utility-teal-200",
+    "cssVar": "--color-utility-teal-200",
+    "light": "#96f7e4",
+    "dark": "#005f5a"
+  },
+  {
+    "group": "Utility Teal",
+    "name": "utility-teal-300",
+    "cssVar": "--color-utility-teal-300",
+    "light": "#46ecd5",
+    "dark": "#00786f"
+  },
+  {
+    "group": "Utility Teal",
+    "name": "utility-teal-400",
+    "cssVar": "--color-utility-teal-400",
+    "light": "#00d5be",
+    "dark": "#009689"
+  },
+  {
+    "group": "Utility Teal",
+    "name": "utility-teal-500",
+    "cssVar": "--color-utility-teal-500",
+    "light": "#00bba7",
+    "dark": "#00bba7"
+  },
+  {
+    "group": "Utility Teal",
+    "name": "utility-teal-600",
+    "cssVar": "--color-utility-teal-600",
+    "light": "#009689",
+    "dark": "#00d5be"
+  },
+  {
+    "group": "Utility Teal",
+    "name": "utility-teal-700",
+    "cssVar": "--color-utility-teal-700",
+    "light": "#00786f",
+    "dark": "#46ecd5"
+  },
+  {
+    "group": "Utility Teal",
+    "name": "utility-teal-800",
+    "cssVar": "--color-utility-teal-800",
+    "light": "#005f5a",
+    "dark": "#96f7e4"
+  },
+  {
+    "group": "Utility Teal",
+    "name": "utility-teal-900",
+    "cssVar": "--color-utility-teal-900",
+    "light": "#0b4f4a",
+    "dark": "#cbfbf1"
+  },
+  {
+    "group": "Utility Cyan",
+    "name": "utility-cyan-50",
+    "cssVar": "--color-utility-cyan-50",
+    "light": "#ecfeff",
+    "dark": "#053345"
+  },
+  {
+    "group": "Utility Cyan",
+    "name": "utility-cyan-100",
+    "cssVar": "--color-utility-cyan-100",
+    "light": "#cefafe",
+    "dark": "#104e64"
+  },
+  {
+    "group": "Utility Cyan",
+    "name": "utility-cyan-200",
+    "cssVar": "--color-utility-cyan-200",
+    "light": "#a2f4fd",
+    "dark": "#005f78"
+  },
+  {
+    "group": "Utility Cyan",
+    "name": "utility-cyan-300",
+    "cssVar": "--color-utility-cyan-300",
+    "light": "#53eafd",
+    "dark": "#007595"
+  },
+  {
+    "group": "Utility Cyan",
+    "name": "utility-cyan-400",
+    "cssVar": "--color-utility-cyan-400",
+    "light": "#00d3f2",
+    "dark": "#0092b8"
+  },
+  {
+    "group": "Utility Cyan",
+    "name": "utility-cyan-500",
+    "cssVar": "--color-utility-cyan-500",
+    "light": "#00b8db",
+    "dark": "#00b8db"
+  },
+  {
+    "group": "Utility Cyan",
+    "name": "utility-cyan-600",
+    "cssVar": "--color-utility-cyan-600",
+    "light": "#0092b8",
+    "dark": "#00d3f2"
+  },
+  {
+    "group": "Utility Cyan",
+    "name": "utility-cyan-700",
+    "cssVar": "--color-utility-cyan-700",
+    "light": "#007595",
+    "dark": "#53eafd"
+  },
+  {
+    "group": "Utility Cyan",
+    "name": "utility-cyan-800",
+    "cssVar": "--color-utility-cyan-800",
+    "light": "#005f78",
+    "dark": "#a2f4fd"
+  },
+  {
+    "group": "Utility Cyan",
+    "name": "utility-cyan-900",
+    "cssVar": "--color-utility-cyan-900",
+    "light": "#104e64",
+    "dark": "#cefafe"
+  },
+  {
+    "group": "Utility Sky",
+    "name": "utility-sky-50",
+    "cssVar": "--color-utility-sky-50",
+    "light": "#f0f9ff",
+    "dark": "#052f4a"
+  },
+  {
+    "group": "Utility Sky",
+    "name": "utility-sky-100",
+    "cssVar": "--color-utility-sky-100",
+    "light": "#dff2fe",
+    "dark": "#024a70"
+  },
+  {
+    "group": "Utility Sky",
+    "name": "utility-sky-200",
+    "cssVar": "--color-utility-sky-200",
+    "light": "#b8e6fe",
+    "dark": "#00598a"
+  },
+  {
+    "group": "Utility Sky",
+    "name": "utility-sky-300",
+    "cssVar": "--color-utility-sky-300",
+    "light": "#74d4ff",
+    "dark": "#0069a8"
+  },
+  {
+    "group": "Utility Sky",
+    "name": "utility-sky-400",
+    "cssVar": "--color-utility-sky-400",
+    "light": "#00bcff",
+    "dark": "#0084d1"
+  },
+  {
+    "group": "Utility Sky",
+    "name": "utility-sky-500",
+    "cssVar": "--color-utility-sky-500",
+    "light": "#00a6f4",
+    "dark": "#00a6f4"
+  },
+  {
+    "group": "Utility Sky",
+    "name": "utility-sky-600",
+    "cssVar": "--color-utility-sky-600",
+    "light": "#0084d1",
+    "dark": "#00bcff"
+  },
+  {
+    "group": "Utility Sky",
+    "name": "utility-sky-700",
+    "cssVar": "--color-utility-sky-700",
+    "light": "#0069a8",
+    "dark": "#74d4ff"
+  },
+  {
+    "group": "Utility Sky",
+    "name": "utility-sky-800",
+    "cssVar": "--color-utility-sky-800",
+    "light": "#00598a",
+    "dark": "#b8e6fe"
+  },
+  {
+    "group": "Utility Sky",
+    "name": "utility-sky-900",
+    "cssVar": "--color-utility-sky-900",
+    "light": "#024a70",
+    "dark": "#dff2fe"
+  },
+  {
+    "group": "Utility Blue",
+    "name": "utility-blue-50",
+    "cssVar": "--color-utility-blue-50",
+    "light": "#eff6ff",
+    "dark": "#162456"
+  },
+  {
+    "group": "Utility Blue",
+    "name": "utility-blue-100",
+    "cssVar": "--color-utility-blue-100",
+    "light": "#dbeafe",
+    "dark": "#1c398e"
+  },
+  {
+    "group": "Utility Blue",
+    "name": "utility-blue-200",
+    "cssVar": "--color-utility-blue-200",
+    "light": "#bedbff",
+    "dark": "#193cb8"
+  },
+  {
+    "group": "Utility Blue",
+    "name": "utility-blue-300",
+    "cssVar": "--color-utility-blue-300",
+    "light": "#8ec5ff",
+    "dark": "#1447e6"
+  },
+  {
+    "group": "Utility Blue",
+    "name": "utility-blue-400",
+    "cssVar": "--color-utility-blue-400",
+    "light": "#51a2ff",
+    "dark": "#155dfc"
+  },
+  {
+    "group": "Utility Blue",
+    "name": "utility-blue-500",
+    "cssVar": "--color-utility-blue-500",
+    "light": "#2b7fff",
+    "dark": "#2b7fff"
+  },
+  {
+    "group": "Utility Blue",
+    "name": "utility-blue-600",
+    "cssVar": "--color-utility-blue-600",
+    "light": "#155dfc",
+    "dark": "#51a2ff"
+  },
+  {
+    "group": "Utility Blue",
+    "name": "utility-blue-700",
+    "cssVar": "--color-utility-blue-700",
+    "light": "#1447e6",
+    "dark": "#8ec5ff"
+  },
+  {
+    "group": "Utility Blue",
+    "name": "utility-blue-800",
+    "cssVar": "--color-utility-blue-800",
+    "light": "#193cb8",
+    "dark": "#bedbff"
+  },
+  {
+    "group": "Utility Blue",
+    "name": "utility-blue-900",
+    "cssVar": "--color-utility-blue-900",
+    "light": "#1c398e",
+    "dark": "#dbeafe"
+  },
+  {
+    "group": "Utility Indigo",
+    "name": "utility-indigo-50",
+    "cssVar": "--color-utility-indigo-50",
+    "light": "#eef2ff",
+    "dark": "#1e1a4d"
+  },
+  {
+    "group": "Utility Indigo",
+    "name": "utility-indigo-100",
+    "cssVar": "--color-utility-indigo-100",
+    "light": "#e0e7ff",
+    "dark": "#312c85"
+  },
+  {
+    "group": "Utility Indigo",
+    "name": "utility-indigo-200",
+    "cssVar": "--color-utility-indigo-200",
+    "light": "#c6d2ff",
+    "dark": "#372aac"
+  },
+  {
+    "group": "Utility Indigo",
+    "name": "utility-indigo-300",
+    "cssVar": "--color-utility-indigo-300",
+    "light": "#a3b3ff",
+    "dark": "#432dd7"
+  },
+  {
+    "group": "Utility Indigo",
+    "name": "utility-indigo-400",
+    "cssVar": "--color-utility-indigo-400",
+    "light": "#7c86ff",
+    "dark": "#4f39f6"
+  },
+  {
+    "group": "Utility Indigo",
+    "name": "utility-indigo-500",
+    "cssVar": "--color-utility-indigo-500",
+    "light": "#615fff",
+    "dark": "#615fff"
+  },
+  {
+    "group": "Utility Indigo",
+    "name": "utility-indigo-600",
+    "cssVar": "--color-utility-indigo-600",
+    "light": "#4f39f6",
+    "dark": "#7c86ff"
+  },
+  {
+    "group": "Utility Indigo",
+    "name": "utility-indigo-700",
+    "cssVar": "--color-utility-indigo-700",
+    "light": "#432dd7",
+    "dark": "#a3b3ff"
+  },
+  {
+    "group": "Utility Indigo",
+    "name": "utility-indigo-800",
+    "cssVar": "--color-utility-indigo-800",
+    "light": "#372aac",
+    "dark": "#c6d2ff"
+  },
+  {
+    "group": "Utility Indigo",
+    "name": "utility-indigo-900",
+    "cssVar": "--color-utility-indigo-900",
+    "light": "#312c85",
+    "dark": "#e0e7ff"
+  },
+  {
+    "group": "Utility Violet",
+    "name": "utility-violet-50",
+    "cssVar": "--color-utility-violet-50",
+    "light": "#f5f3ff",
+    "dark": "#2f0d68"
+  },
+  {
+    "group": "Utility Violet",
+    "name": "utility-violet-100",
+    "cssVar": "--color-utility-violet-100",
+    "light": "#ede9fe",
+    "dark": "#4d179a"
+  },
+  {
+    "group": "Utility Violet",
+    "name": "utility-violet-200",
+    "cssVar": "--color-utility-violet-200",
+    "light": "#ddd6ff",
+    "dark": "#5d0ec0"
+  },
+  {
+    "group": "Utility Violet",
+    "name": "utility-violet-300",
+    "cssVar": "--color-utility-violet-300",
+    "light": "#c4b4ff",
+    "dark": "#7008e7"
+  },
+  {
+    "group": "Utility Violet",
+    "name": "utility-violet-400",
+    "cssVar": "--color-utility-violet-400",
+    "light": "#a684ff",
+    "dark": "#7f22fe"
+  },
+  {
+    "group": "Utility Violet",
+    "name": "utility-violet-500",
+    "cssVar": "--color-utility-violet-500",
+    "light": "#8e51ff",
+    "dark": "#8e51ff"
+  },
+  {
+    "group": "Utility Violet",
+    "name": "utility-violet-600",
+    "cssVar": "--color-utility-violet-600",
+    "light": "#7f22fe",
+    "dark": "#a684ff"
+  },
+  {
+    "group": "Utility Violet",
+    "name": "utility-violet-700",
+    "cssVar": "--color-utility-violet-700",
+    "light": "#7008e7",
+    "dark": "#c4b4ff"
+  },
+  {
+    "group": "Utility Violet",
+    "name": "utility-violet-800",
+    "cssVar": "--color-utility-violet-800",
+    "light": "#5d0ec0",
+    "dark": "#ddd6ff"
+  },
+  {
+    "group": "Utility Violet",
+    "name": "utility-violet-900",
+    "cssVar": "--color-utility-violet-900",
+    "light": "#4d179a",
+    "dark": "#ede9fe"
+  },
+  {
+    "group": "Utility Purple",
+    "name": "utility-purple-50",
+    "cssVar": "--color-utility-purple-50",
+    "light": "#faf5ff",
+    "dark": "#3c0366"
+  },
+  {
+    "group": "Utility Purple",
+    "name": "utility-purple-100",
+    "cssVar": "--color-utility-purple-100",
+    "light": "#f3e8ff",
+    "dark": "#59168b"
+  },
+  {
+    "group": "Utility Purple",
+    "name": "utility-purple-200",
+    "cssVar": "--color-utility-purple-200",
+    "light": "#e9d4ff",
+    "dark": "#6e11b0"
+  },
+  {
+    "group": "Utility Purple",
+    "name": "utility-purple-300",
+    "cssVar": "--color-utility-purple-300",
+    "light": "#dab2ff",
+    "dark": "#8200db"
+  },
+  {
+    "group": "Utility Purple",
+    "name": "utility-purple-400",
+    "cssVar": "--color-utility-purple-400",
+    "light": "#c27aff",
+    "dark": "#9810fa"
+  },
+  {
+    "group": "Utility Purple",
+    "name": "utility-purple-500",
+    "cssVar": "--color-utility-purple-500",
+    "light": "#ad46ff",
+    "dark": "#ad46ff"
+  },
+  {
+    "group": "Utility Purple",
+    "name": "utility-purple-600",
+    "cssVar": "--color-utility-purple-600",
+    "light": "#9810fa",
+    "dark": "#c27aff"
+  },
+  {
+    "group": "Utility Purple",
+    "name": "utility-purple-700",
+    "cssVar": "--color-utility-purple-700",
+    "light": "#8200db",
+    "dark": "#dab2ff"
+  },
+  {
+    "group": "Utility Purple",
+    "name": "utility-purple-800",
+    "cssVar": "--color-utility-purple-800",
+    "light": "#6e11b0",
+    "dark": "#e9d4ff"
+  },
+  {
+    "group": "Utility Purple",
+    "name": "utility-purple-900",
+    "cssVar": "--color-utility-purple-900",
+    "light": "#59168b",
+    "dark": "#f3e8ff"
+  },
+  {
+    "group": "Utility Fuchsia",
+    "name": "utility-fuchsia-50",
+    "cssVar": "--color-utility-fuchsia-50",
+    "light": "#fdf4ff",
+    "dark": "#4b004f"
+  },
+  {
+    "group": "Utility Fuchsia",
+    "name": "utility-fuchsia-100",
+    "cssVar": "--color-utility-fuchsia-100",
+    "light": "#fae8ff",
+    "dark": "#721378"
+  },
+  {
+    "group": "Utility Fuchsia",
+    "name": "utility-fuchsia-200",
+    "cssVar": "--color-utility-fuchsia-200",
+    "light": "#f6cfff",
+    "dark": "#8a0194"
+  },
+  {
+    "group": "Utility Fuchsia",
+    "name": "utility-fuchsia-300",
+    "cssVar": "--color-utility-fuchsia-300",
+    "light": "#f4a8ff",
+    "dark": "#a800b7"
+  },
+  {
+    "group": "Utility Fuchsia",
+    "name": "utility-fuchsia-400",
+    "cssVar": "--color-utility-fuchsia-400",
+    "light": "#ed6aff",
+    "dark": "#c800de"
+  },
+  {
+    "group": "Utility Fuchsia",
+    "name": "utility-fuchsia-500",
+    "cssVar": "--color-utility-fuchsia-500",
+    "light": "#e12afb",
+    "dark": "#e12afb"
+  },
+  {
+    "group": "Utility Fuchsia",
+    "name": "utility-fuchsia-600",
+    "cssVar": "--color-utility-fuchsia-600",
+    "light": "#c800de",
+    "dark": "#ed6aff"
+  },
+  {
+    "group": "Utility Fuchsia",
+    "name": "utility-fuchsia-700",
+    "cssVar": "--color-utility-fuchsia-700",
+    "light": "#a800b7",
+    "dark": "#f4a8ff"
+  },
+  {
+    "group": "Utility Fuchsia",
+    "name": "utility-fuchsia-800",
+    "cssVar": "--color-utility-fuchsia-800",
+    "light": "#8a0194",
+    "dark": "#f6cfff"
+  },
+  {
+    "group": "Utility Fuchsia",
+    "name": "utility-fuchsia-900",
+    "cssVar": "--color-utility-fuchsia-900",
+    "light": "#721378",
+    "dark": "#fae8ff"
+  },
+  {
+    "group": "Utility Pink",
+    "name": "utility-pink-50",
+    "cssVar": "--color-utility-pink-50",
+    "light": "#fdf2f8",
+    "dark": "#510424"
+  },
+  {
+    "group": "Utility Pink",
+    "name": "utility-pink-100",
+    "cssVar": "--color-utility-pink-100",
+    "light": "#fce7f3",
+    "dark": "#861043"
+  },
+  {
+    "group": "Utility Pink",
+    "name": "utility-pink-200",
+    "cssVar": "--color-utility-pink-200",
+    "light": "#fccee8",
+    "dark": "#a3004c"
+  },
+  {
+    "group": "Utility Pink",
+    "name": "utility-pink-300",
+    "cssVar": "--color-utility-pink-300",
+    "light": "#fda5d5",
+    "dark": "#c6005c"
+  },
+  {
+    "group": "Utility Pink",
+    "name": "utility-pink-400",
+    "cssVar": "--color-utility-pink-400",
+    "light": "#fb64b6",
+    "dark": "#e60076"
+  },
+  {
+    "group": "Utility Pink",
+    "name": "utility-pink-500",
+    "cssVar": "--color-utility-pink-500",
+    "light": "#f6339a",
+    "dark": "#f6339a"
+  },
+  {
+    "group": "Utility Pink",
+    "name": "utility-pink-600",
+    "cssVar": "--color-utility-pink-600",
+    "light": "#e60076",
+    "dark": "#fb64b6"
+  },
+  {
+    "group": "Utility Pink",
+    "name": "utility-pink-700",
+    "cssVar": "--color-utility-pink-700",
+    "light": "#c6005c",
+    "dark": "#fda5d5"
+  },
+  {
+    "group": "Utility Pink",
+    "name": "utility-pink-800",
+    "cssVar": "--color-utility-pink-800",
+    "light": "#a3004c",
+    "dark": "#fccee8"
+  },
+  {
+    "group": "Utility Pink",
+    "name": "utility-pink-900",
+    "cssVar": "--color-utility-pink-900",
+    "light": "#861043",
+    "dark": "#fce7f3"
+  },
+  {
+    "group": "Utility Rose",
+    "name": "utility-rose-50",
+    "cssVar": "--color-utility-rose-50",
+    "light": "#fff1f2",
+    "dark": "#4d0218"
+  },
+  {
+    "group": "Utility Rose",
+    "name": "utility-rose-100",
+    "cssVar": "--color-utility-rose-100",
+    "light": "#ffe4e6",
+    "dark": "#8b0836"
+  },
+  {
+    "group": "Utility Rose",
+    "name": "utility-rose-200",
+    "cssVar": "--color-utility-rose-200",
+    "light": "#ffccd3",
+    "dark": "#a50036"
+  },
+  {
+    "group": "Utility Rose",
+    "name": "utility-rose-300",
+    "cssVar": "--color-utility-rose-300",
+    "light": "#ffa1ad",
+    "dark": "#c70036"
+  },
+  {
+    "group": "Utility Rose",
+    "name": "utility-rose-400",
+    "cssVar": "--color-utility-rose-400",
+    "light": "#ff637e",
+    "dark": "#ec003f"
+  },
+  {
+    "group": "Utility Rose",
+    "name": "utility-rose-500",
+    "cssVar": "--color-utility-rose-500",
+    "light": "#ff2056",
+    "dark": "#ff2056"
+  },
+  {
+    "group": "Utility Rose",
+    "name": "utility-rose-600",
+    "cssVar": "--color-utility-rose-600",
+    "light": "#ec003f",
+    "dark": "#ff637e"
+  },
+  {
+    "group": "Utility Rose",
+    "name": "utility-rose-700",
+    "cssVar": "--color-utility-rose-700",
+    "light": "#c70036",
+    "dark": "#ffa1ad"
+  },
+  {
+    "group": "Utility Rose",
+    "name": "utility-rose-800",
+    "cssVar": "--color-utility-rose-800",
+    "light": "#a50036",
+    "dark": "#ffccd3"
+  },
+  {
+    "group": "Utility Rose",
+    "name": "utility-rose-900",
+    "cssVar": "--color-utility-rose-900",
+    "light": "#8b0836",
+    "dark": "#ffe4e6"
+  },
+  {
+    "group": "Utility Slate",
+    "name": "utility-slate-50",
+    "cssVar": "--color-utility-slate-50",
+    "light": "#f8fafc",
+    "dark": "#020618"
+  },
+  {
+    "group": "Utility Slate",
+    "name": "utility-slate-100",
+    "cssVar": "--color-utility-slate-100",
+    "light": "#f1f5f9",
+    "dark": "#0f172b"
+  },
+  {
+    "group": "Utility Slate",
+    "name": "utility-slate-200",
+    "cssVar": "--color-utility-slate-200",
+    "light": "#e2e8f0",
+    "dark": "#1d293d"
+  },
+  {
+    "group": "Utility Slate",
+    "name": "utility-slate-300",
+    "cssVar": "--color-utility-slate-300",
+    "light": "#cad5e2",
+    "dark": "#314158"
+  },
+  {
+    "group": "Utility Slate",
+    "name": "utility-slate-400",
+    "cssVar": "--color-utility-slate-400",
+    "light": "#90a1b9",
+    "dark": "#45556c"
+  },
+  {
+    "group": "Utility Slate",
+    "name": "utility-slate-500",
+    "cssVar": "--color-utility-slate-500",
+    "light": "#62748e",
+    "dark": "#62748e"
+  },
+  {
+    "group": "Utility Slate",
+    "name": "utility-slate-600",
+    "cssVar": "--color-utility-slate-600",
+    "light": "#45556c",
+    "dark": "#90a1b9"
+  },
+  {
+    "group": "Utility Slate",
+    "name": "utility-slate-700",
+    "cssVar": "--color-utility-slate-700",
+    "light": "#314158",
+    "dark": "#cad5e2"
+  },
+  {
+    "group": "Utility Slate",
+    "name": "utility-slate-800",
+    "cssVar": "--color-utility-slate-800",
+    "light": "#1d293d",
+    "dark": "#e2e8f0"
+  },
+  {
+    "group": "Utility Slate",
+    "name": "utility-slate-900",
+    "cssVar": "--color-utility-slate-900",
+    "light": "#0f172b",
+    "dark": "#f1f5f9"
+  }
+]
