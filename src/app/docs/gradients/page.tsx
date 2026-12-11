@@ -2,7 +2,6 @@ import type { Metadata } from "next"
 
 import { ThemeScope } from "@/components/ThemeScope"
 import gradientTokens from "@/lib/generated/gradient-tokens.json"
-import { CONTAINER } from "@/lib/site"
 import { cn } from "@/registry/healing/lib/utils"
 
 export const metadata: Metadata = { title: "Gradients" }
@@ -31,7 +30,7 @@ function Swatch({ token }: { token: GradientToken }) {
         style={{ backgroundImage: `var(${token.cssVar})` }}
       />
       <div className="flex min-w-0 flex-col">
-        <code className="text-xs truncate font-mono text-primary">
+        <code className="truncate font-mono text-xs text-primary">
           {token.cssVar}
         </code>
         <span className="text-xs text-tertiary">{token.figma}</span>
@@ -42,7 +41,7 @@ function Swatch({ token }: { token: GradientToken }) {
 
 export default function GradientsPage() {
   return (
-    <div className={cn(CONTAINER, "flex flex-col gap-6xl py-7xl")}>
+    <div className="flex flex-col gap-6xl py-7xl">
       <header className="flex flex-col gap-md">
         <h1 className="text-display-sm font-semibold">Gradients</h1>
         <p className="max-w-(--paragraph-max-width) text-tertiary">

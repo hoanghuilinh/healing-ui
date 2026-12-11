@@ -369,6 +369,26 @@ files["effects.css"] =
   "\n" +
   block(":root", blurEffects.map((e) => `  ${e.code}: ${effectCss(e)};`))
 
+// Dữ liệu cho trang docs Shadows: tên Figma, biến CSS, class Tailwind.
+{
+  const EFFECT_DOCS = "src/lib/generated/effect-tokens.json"
+  mkdirSync(dirname(EFFECT_DOCS), { recursive: true })
+  writeFileSync(
+    EFFECT_DOCS,
+    JSON.stringify(
+      effects.map((e) => ({
+        figma: e.name,
+        group: e.type === "dimension" ? "Backdrop blur" : e.code.startsWith("--shadow-focus-ring") ? "Focus ring" : "Shadow",
+        cssVar: e.code,
+        className: e.type === "dimension" ? `backdrop-${e.code.slice(2)}` : e.code.slice(2),
+        css: effectCss(e),
+      })),
+      null,
+      2,
+    ) + "\n",
+  )
+}
+
 // ---------- Paint style gradient (AI Guide spec 1 mục 8): tokens/styles/gradients.json ----------
 // Figma Gradient/<tên> có dòng Code --gradient-<tên>. Màu gắn biến thì khai báo trong SEMANTIC_SCOPE.
 type GradientToken = { name: string; code: string; angle: number; stops: { color: string; position: number }[] }

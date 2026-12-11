@@ -3,8 +3,6 @@ import type { Metadata } from "next"
 import { ThemeScope } from "@/components/ThemeScope"
 import colorTokens from "@/lib/generated/color-tokens.json"
 import contrast from "@/lib/generated/contrast.json"
-import { CONTAINER } from "@/lib/site"
-import { cn } from "@/registry/healing/lib/utils"
 
 export const metadata: Metadata = { title: "Colors" }
 
@@ -36,10 +34,10 @@ function Swatch({ token }: { token: ColorToken }) {
         style={{ backgroundColor: `var(${token.cssVar})` }}
       />
       <div className="flex min-w-0 flex-col">
-        <code className="text-xs truncate font-mono text-primary">
+        <code className="truncate font-mono text-xs text-primary">
           {token.className}
         </code>
-        <span className="text-xs font-mono text-tertiary">
+        <span className="font-mono text-xs text-tertiary">
           {token.light} · {token.dark}
         </span>
         {ratio && (
@@ -99,7 +97,7 @@ function NestedDemo() {
 export default function ColorsPage() {
   const utility = colorTokens.filter((t) => t.group.startsWith("Utility "))
   return (
-    <div className={cn(CONTAINER, "flex flex-col gap-6xl py-7xl")}>
+    <div className="flex flex-col gap-6xl py-7xl">
       <header className="flex flex-col gap-md">
         <h1 className="text-display-sm font-semibold">Colors</h1>
         <p className="max-w-(--paragraph-max-width) text-tertiary">
@@ -115,7 +113,7 @@ export default function ColorsPage() {
         <h2 id="nest" className="text-lg font-semibold">
           Đổi chủ đề trên một khung con
         </h2>
-        <p className="text-sm max-w-(--paragraph-max-width) text-tertiary">
+        <p className="max-w-(--paragraph-max-width) text-sm text-tertiary">
           Giống đặt mode trên frame trong Figma: thuộc tính data-brand,
           data-neutral, data-theme áp dụng cho mọi thứ bên trong, lồng nhiều cấp
           vẫn đúng.

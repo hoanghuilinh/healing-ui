@@ -6,3 +6,15 @@ export const SITE_DESCRIPTION =
 // Khung trang theo token 5. Breakpoint của Figma. Không dùng class max-w cỡ áo: tên spacing token (--spacing-6xl) chiếm các class đó.
 export const CONTAINER =
   "mx-auto w-full max-w-(--container-max-width-desktop) px-(--container-padding)"
+
+/** Mục lục docs site: thanh điều hướng bên trái và trang /docs dùng chung. Thêm trang mới vào đây. */
+export const DOCS_NAV = [
+  {
+    title: "Foundations",
+    items: [
+      { href: "/docs/colors", label: "Colors" },
+      { href: "/docs/gradients", label: "Gradients" },
+      { href: "/docs/shadows", label: "Shadows" },
+    ],
+  },
+] as const

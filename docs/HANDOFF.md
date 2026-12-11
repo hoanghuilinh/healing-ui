@@ -29,7 +29,9 @@ Cập nhật 11/12/2026 (phiên 6).
   - CS-014: FB-17 xong (gỡ 4 khung mẫu `Button/*` ở Elevation & focus; 12 biến inner-shadow và 4 effect style `Button/*` thành `Archive/…`). Rà clip toàn file: không còn node mang style nút bị cắt phần tử con.
   - CS-015: `.Date picker cell` focused đưa vòng focus vào lớp con `Circle` bật clip, khung ngoài tắt clip (Connector dải ngày không bị cắt). 21 paint style `Gradient/Brand|Neutral/*` có dòng Code, `gradients.css` có 22 biến `--gradient-*` (Brand, Neutral khai báo trong phạm vi chủ đề).
   - CS-016: 7 gradient Neutral 180deg đổi tên cho khớp thứ tự màu (dòng Code đổi theo); trang docs Gradients (`/docs/gradients`, có trong test a11y).
-  - PR #7 chờ Linh merge (lệnh merge của Claude bị công cụ kiểm tra tự động chặn). Paint style gradient xuất sang code: `export-paints.js` → `gradients.css`.
+  - PR #7 chờ Linh merge (lệnh merge của Claude bị công cụ kiểm tra tự động chặn).
+  - Trang docs Shadows (`/docs/shadows`): 8 shadow, 11 focus ring, 4 backdrop blur; dữ liệu `src/lib/generated/effect-tokens.json` do `tokens:build` sinh. PR xếp chồng trên PR #7. Trang có mẫu focus trên nút, ô nhập thật (bấm Tab) và ghi chú bóng ở chế độ tối.
+  - Docs site có thanh mục lục bên trái (`src/app/docs/layout.tsx`, `DocsNav`); mục lục khai báo một chỗ ở `DOCS_NAV` (`src/lib/site.ts`), trang `/docs` dùng chung. Trang mới: thêm vào `DOCS_NAV` và `tests/pages.ts`. Paint style gradient xuất sang code: `export-paints.js` → `gradients.css`.
 - Phiên 11/12/2026 (phiên 1): tách bộ khởi động v04 thành tài liệu; rà Figma; `docs/figma-map.md` 396 dòng Planned; `FIGMA_FEEDBACK.md` 12 mục (6 đã sửa).
 
 ## Quyết định đã chốt
