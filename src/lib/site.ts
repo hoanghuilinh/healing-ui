@@ -14,6 +14,7 @@ export const DOCS_NAV = [
     items: [
       { href: "/docs/colors", label: "Colors" },
       { href: "/docs/gradients", label: "Gradients" },
+      { href: "/docs/typography", label: "Typography" },
       { href: "/docs/shadows", label: "Shadows" },
     ],
   },

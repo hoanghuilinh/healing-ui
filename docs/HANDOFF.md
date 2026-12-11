@@ -31,7 +31,8 @@ Cập nhật 11/12/2026 (phiên 6).
   - CS-016: 7 gradient Neutral 180deg đổi tên cho khớp thứ tự màu (dòng Code đổi theo); trang docs Gradients (`/docs/gradients`, có trong test a11y).
   - PR #7 chờ Linh merge (lệnh merge của Claude bị công cụ kiểm tra tự động chặn).
   - Trang docs Shadows (`/docs/shadows`): 8 shadow, 11 focus ring, 4 backdrop blur; dữ liệu `src/lib/generated/effect-tokens.json` do `tokens:build` sinh. PR xếp chồng trên PR #7. Trang có mẫu focus trên nút, ô nhập thật (bấm Tab) và ghi chú bóng ở chế độ tối.
-  - Docs site có thanh mục lục bên trái (`src/app/docs/layout.tsx`, `DocsNav`); mục lục khai báo một chỗ ở `DOCS_NAV` (`src/lib/site.ts`), trang `/docs` dùng chung. Trang mới: thêm vào `DOCS_NAV` và `tests/pages.ts`. Paint style gradient xuất sang code: `export-paints.js` → `gradients.css`.
+  - Docs site có thanh mục lục bên trái (`src/app/docs/layout.tsx`, `DocsNav`); mục lục khai báo một chỗ ở `DOCS_NAV` (`src/lib/site.ts`), trang `/docs` dùng chung. Trang mới: chỉ cần thêm vào `DOCS_NAV`; `tests/pages.ts` lấy danh sách từ đó, `tests/nav.spec.ts` báo lỗi nếu có trang dưới `src/app/docs` chưa vào mục lục.
+  - Trang docs Typography (`/docs/typography`): 18 cỡ chữ, độ đậm, chữ mã; số px đọc từ trình duyệt nên thấy cỡ display đổi theo breakpoint. Paint style gradient xuất sang code: `export-paints.js` → `gradients.css`.
 - Phiên 11/12/2026 (phiên 1): tách bộ khởi động v04 thành tài liệu; rà Figma; `docs/figma-map.md` 396 dòng Planned; `FIGMA_FEEDBACK.md` 12 mục (6 đã sửa).
 
 ## Quyết định đã chốt
