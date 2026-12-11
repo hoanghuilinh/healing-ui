@@ -245,15 +245,19 @@ Sinh bởi `pnpm tokens:contrast --out`. Mỗi dòng là tỉ lệ thấp nhất
 | N2 | `fg-on-brand-solid` | `bg-brand-solid` | 3 | 4.53 | Light, Rose, Neutral | #ffffff trên #ec003f | Đạt |
 | N2 | `fg-on-brand-solid` | `bg-brand-solid_hover` | 3 | 6.03 | Light, Rose, Neutral | #ffffff trên #c70036 | Đạt |
 | N2 | `fg-on-brand-control` | `bg-brand-control` | 3 | 3.06 | Dark, Lime, Neutral | #ffffff trên #5ea500 | Đạt |
-| N2 | `fg-on-brand-control` | `bg-brand-control_hover` | 3 | 4.53 | Dark, Rose, Neutral | #ffffff trên #ec003f | Đạt |
+| N2 | `fg-on-brand-control` | `bg-brand-control_hover` | 3 | 3.06 | Dark, Lime, Neutral | #ffffff trên #5ea500 | Đạt |
+| N2 | `fg-on-brand-control` | `bg-brand-control_pressed` | 3 | 3.06 | Dark, Lime, Neutral | #ffffff trên #5ea500 | Đạt |
 | N2 | `fg-primary_on-inverse` | `bg-inverse-solid` | 3 | 14.27 | Light, Blue, Olive | #ffffff trên #2b2b22 | Đạt |
 | N2 | `fg-white` | `bg-error-solid` | 3 | 4.77 | Light, Blue, Neutral | #ffffff trên #e7000b | Đạt |
 | N3 | `bg-brand-control` | `bg-primary` | 3 | 4.45 | Dark, Violet, Olive | #8e51ff trên #0c0c09 | Đạt |
 | N3 | `bg-brand-control` | `bg-secondary` | 3 | 3.85 | Dark, Violet, Olive | #8e51ff trên #1d1d16 | Đạt |
 | N3 | `bg-brand-control` | `bg-secondary_hover` | 3 | 3.24 | Dark, Violet, Olive | #8e51ff trên #2b2b22 | Đạt |
-| N3 | `bg-brand-control_hover` | `bg-primary` | 3 | 3.32 | Dark, Violet, Olive | #7f22fe trên #0c0c09 | Đạt |
-| N3 | `bg-brand-control_hover` | `bg-secondary` | 3 | 2.87 | Dark, Violet, Olive | #7f22fe trên #1d1d16 | Hỏng 4 (FB-13) |
-| N3 | `bg-brand-control_hover` | `bg-secondary_hover` | 3 | 2.42 | Dark, Violet, Olive | #7f22fe trên #2b2b22 | Hỏng 31 (FB-13) |
+| N3 | `bg-brand-control_hover` | `bg-primary` | 3 | 4.33 | Dark, Rose, Olive | #ec003f trên #0c0c09 | Đạt |
+| N3 | `bg-brand-control_hover` | `bg-secondary` | 3 | 3.74 | Dark, Rose, Olive | #ec003f trên #1d1d16 | Đạt |
+| N3 | `bg-brand-control_hover` | `bg-secondary_hover` | 3 | 3.15 | Dark, Rose, Olive | #ec003f trên #2b2b22 | Đạt |
+| N3 | `bg-brand-control_pressed` | `bg-primary` | 3 | 4.33 | Dark, Rose, Olive | #ec003f trên #0c0c09 | Đạt |
+| N3 | `bg-brand-control_pressed` | `bg-secondary` | 3 | 3.74 | Dark, Rose, Olive | #ec003f trên #1d1d16 | Đạt |
+| N3 | `bg-brand-control_pressed` | `bg-secondary_hover` | 3 | 3.15 | Dark, Rose, Olive | #ec003f trên #2b2b22 | Đạt |
 | N4 | `border-brand` | `bg-primary` | 3 | 4.53 | Light, Rose, Neutral | #ec003f trên #ffffff | Đạt |
 | N4 | `border-brand` | `bg-secondary` | 3 | 4.33 | Light, Rose, Stone | #ec003f trên #fafaf9 | Đạt |
 | N4 | `border-error` | `bg-primary` | 3 | 3.81 | Light, Blue, Neutral | #fb2c36 trên #ffffff | Đạt |

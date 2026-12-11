@@ -2173,8 +2173,17 @@
     "min": 3,
     "fg": "fg-on-brand-control",
     "bg": "bg-brand-control-hover",
-    "worst": 4.52,
-    "at": "Dark, Rose, Neutral",
+    "worst": 3.06,
+    "at": "Dark, Lime, Neutral",
+    "known": null
+  },
+  {
+    "rule": "N2",
+    "min": 3,
+    "fg": "fg-on-brand-control",
+    "bg": "bg-brand-control-pressed",
+    "worst": 3.06,
+    "at": "Dark, Lime, Neutral",
     "known": null
   },
   {
@@ -2227,8 +2236,8 @@
     "min": 3,
     "fg": "bg-brand-control-hover",
     "bg": "bg-primary",
-    "worst": 3.32,
-    "at": "Dark, Violet, Olive",
+    "worst": 4.32,
+    "at": "Dark, Rose, Olive",
     "known": null
   },
   {
@@ -2236,18 +2245,45 @@
     "min": 3,
     "fg": "bg-brand-control-hover",
     "bg": "bg-secondary",
-    "worst": 2.87,
-    "at": "Dark, Violet, Olive",
-    "known": "FB-13"
+    "worst": 3.74,
+    "at": "Dark, Rose, Olive",
+    "known": null
   },
   {
     "rule": "N3",
     "min": 3,
     "fg": "bg-brand-control-hover",
     "bg": "bg-secondary-hover",
-    "worst": 2.42,
-    "at": "Dark, Violet, Olive",
-    "known": "FB-13"
+    "worst": 3.15,
+    "at": "Dark, Rose, Olive",
+    "known": null
+  },
+  {
+    "rule": "N3",
+    "min": 3,
+    "fg": "bg-brand-control-pressed",
+    "bg": "bg-primary",
+    "worst": 4.32,
+    "at": "Dark, Rose, Olive",
+    "known": null
+  },
+  {
+    "rule": "N3",
+    "min": 3,
+    "fg": "bg-brand-control-pressed",
+    "bg": "bg-secondary",
+    "worst": 3.74,
+    "at": "Dark, Rose, Olive",
+    "known": null
+  },
+  {
+    "rule": "N3",
+    "min": 3,
+    "fg": "bg-brand-control-pressed",
+    "bg": "bg-secondary-hover",
+    "worst": 3.15,
+    "at": "Dark, Rose, Olive",
+    "known": null
   },
   {
     "rule": "N4",

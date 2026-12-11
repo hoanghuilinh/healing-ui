@@ -5,8 +5,13 @@ const cases: [string[], string][] = [
   [["px-2xl", "px-sm"], "px-sm"],
   [["text-sm", "text-display-xs"], "text-display-xs"],
   [["rounded-sm", "rounded-lg"], "rounded-lg"],
-  [["text-text-primary", "text-sm"], "text-text-primary text-sm"],
-  [["bg-bg-primary", "bg-utility-red-100"], "bg-utility-red-100"],
+  [["text-primary", "text-sm"], "text-primary text-sm"],
+  [["text-primary", "text-brand-secondary"], "text-brand-secondary"],
+  [["text-md", "text-xxs"], "text-xxs"],
+  [["bg-primary", "bg-utility-red-100"], "bg-utility-red-100"],
+  [["border-primary", "border-2"], "border-primary border-2"],
+  [["border-primary", "border-error"], "border-error"],
+  [["text-fg-primary", "text-tertiary"], "text-tertiary"],
   [["gap-4", "gap-xl"], "gap-xl"],
 ]
 let bad = 0

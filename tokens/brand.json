@@ -14,7 +14,7 @@
         "Violet",
         "Rose"
       ],
-      "exportedAt": "2026-12-11T08:48:43.272Z"
+      "exportedAt": "2026-12-11T09:53:15.349Z"
     }
   },
   "Scale": {
@@ -510,21 +510,21 @@
     },
     "hover-dark": {
       "$type": "color",
-      "$value": "{brand.Scale.600}",
+      "$value": "{brand.Scale.500}",
       "$extensions": {
         "com.figma": {
           "codeSyntax": "--color-brand-control-hover-dark",
           "scopes": [],
           "modes": {
-            "Blue": "{brand.Scale.600}",
-            "Orange": "{brand.Scale.700}",
-            "Amber": "{brand.Scale.700}",
+            "Blue": "{brand.Scale.500}",
+            "Orange": "{brand.Scale.600}",
+            "Amber": "{brand.Scale.600}",
             "Yellow": "{brand.Scale.500}",
-            "Lime": "{brand.Scale.700}",
-            "Green": "{brand.Scale.700}",
-            "Emerald": "{brand.Scale.700}",
-            "Cyan": "{brand.Scale.700}",
-            "Violet": "{brand.Scale.600}",
+            "Lime": "{brand.Scale.600}",
+            "Green": "{brand.Scale.600}",
+            "Emerald": "{brand.Scale.600}",
+            "Cyan": "{brand.Scale.600}",
+            "Violet": "{brand.Scale.500}",
             "Rose": "{brand.Scale.600}"
           }
         }
@@ -576,22 +576,22 @@
     },
     "pressed-dark": {
       "$type": "color",
-      "$value": "{brand.Scale.700}",
+      "$value": "{brand.Scale.500}",
       "$extensions": {
         "com.figma": {
           "codeSyntax": "--color-brand-control-pressed-dark",
           "scopes": [],
           "modes": {
-            "Blue": "{brand.Scale.700}",
-            "Orange": "{brand.Scale.800}",
-            "Amber": "{brand.Scale.800}",
+            "Blue": "{brand.Scale.500}",
+            "Orange": "{brand.Scale.600}",
+            "Amber": "{brand.Scale.600}",
             "Yellow": "{brand.Scale.600}",
-            "Lime": "{brand.Scale.800}",
-            "Green": "{brand.Scale.800}",
-            "Emerald": "{brand.Scale.800}",
-            "Cyan": "{brand.Scale.800}",
-            "Violet": "{brand.Scale.700}",
-            "Rose": "{brand.Scale.700}"
+            "Lime": "{brand.Scale.600}",
+            "Green": "{brand.Scale.600}",
+            "Emerald": "{brand.Scale.600}",
+            "Cyan": "{brand.Scale.600}",
+            "Violet": "{brand.Scale.500}",
+            "Rose": "{brand.Scale.600}"
           }
         }
       }

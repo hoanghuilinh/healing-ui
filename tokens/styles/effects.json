@@ -1,0 +1,1398 @@
+{
+  "$extensions": {
+    "com.figma": {
+      "source": "effect styles",
+      "exportedAt": "2026-12-11T09:56:54.149Z"
+    }
+  },
+  "Shadows": {
+    "Base": {
+      "shadow-xs": {
+        "$type": "shadow",
+        "$value": [
+          {
+            "color": "{color.Colors.Effects.Shadows Dark.shadow-xs}",
+            "offsetX": {
+              "value": 0,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 1,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 2,
+              "unit": "px"
+            },
+            "spread": {
+              "value": 0,
+              "unit": "px"
+            },
+            "inset": false
+          }
+        ],
+        "$extensions": {
+          "com.figma": {
+            "code": "--shadow-xs"
+          }
+        }
+      },
+      "shadow-xs-skeuomorphic": {
+        "$type": "shadow",
+        "$value": [
+          {
+            "color": "{color.Colors.Effects.Shadows Dark.shadow-xs}",
+            "offsetX": {
+              "value": 0,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 1,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 2,
+              "unit": "px"
+            },
+            "spread": {
+              "value": 0,
+              "unit": "px"
+            },
+            "inset": false
+          },
+          {
+            "color": "{color.Colors.Effects.Shadows Dark.shadow-skeuomorphic-inner}",
+            "offsetX": {
+              "value": 0,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": -2,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 0,
+              "unit": "px"
+            },
+            "spread": {
+              "value": 0,
+              "unit": "px"
+            },
+            "inset": true
+          },
+          {
+            "color": "{color.Colors.Effects.Shadows Dark.shadow-skeuomorphic-inner-border}",
+            "offsetX": {
+              "value": 0,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 0,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 0,
+              "unit": "px"
+            },
+            "spread": {
+              "value": 1,
+              "unit": "px"
+            },
+            "inset": true
+          }
+        ],
+        "$extensions": {
+          "com.figma": {
+            "code": "--shadow-xs-skeuomorphic"
+          }
+        }
+      },
+      "shadow-sm": {
+        "$type": "shadow",
+        "$value": [
+          {
+            "color": "{color.Colors.Effects.Shadows Dark.shadow-sm_02}",
+            "offsetX": {
+              "value": 0,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 1,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 2,
+              "unit": "px"
+            },
+            "spread": {
+              "value": -1,
+              "unit": "px"
+            },
+            "inset": false
+          },
+          {
+            "color": "{color.Colors.Effects.Shadows Dark.shadow-sm_01}",
+            "offsetX": {
+              "value": 0,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 1,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 3,
+              "unit": "px"
+            },
+            "spread": {
+              "value": 0,
+              "unit": "px"
+            },
+            "inset": false
+          }
+        ],
+        "$extensions": {
+          "com.figma": {
+            "code": "--shadow-sm"
+          }
+        }
+      },
+      "shadow-md": {
+        "$type": "shadow",
+        "$value": [
+          {
+            "color": "{color.Colors.Effects.Shadows Dark.shadow-md_02}",
+            "offsetX": {
+              "value": 0,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 2,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 4,
+              "unit": "px"
+            },
+            "spread": {
+              "value": -2,
+              "unit": "px"
+            },
+            "inset": false
+          },
+          {
+            "color": "{color.Colors.Effects.Shadows Dark.shadow-md_01}",
+            "offsetX": {
+              "value": 0,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 4,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 6,
+              "unit": "px"
+            },
+            "spread": {
+              "value": -1,
+              "unit": "px"
+            },
+            "inset": false
+          }
+        ],
+        "$extensions": {
+          "com.figma": {
+            "code": "--shadow-md"
+          }
+        }
+      },
+      "shadow-lg": {
+        "$type": "shadow",
+        "$value": [
+          {
+            "color": "{color.Colors.Effects.Shadows Dark.shadow-lg_03}",
+            "offsetX": {
+              "value": 0,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 2,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 2,
+              "unit": "px"
+            },
+            "spread": {
+              "value": -1,
+              "unit": "px"
+            },
+            "inset": false
+          },
+          {
+            "color": "{color.Colors.Effects.Shadows Dark.shadow-lg_02}",
+            "offsetX": {
+              "value": 0,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 4,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 6,
+              "unit": "px"
+            },
+            "spread": {
+              "value": -2,
+              "unit": "px"
+            },
+            "inset": false
+          },
+          {
+            "color": "{color.Colors.Effects.Shadows Dark.shadow-lg_01}",
+            "offsetX": {
+              "value": 0,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 12,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 16,
+              "unit": "px"
+            },
+            "spread": {
+              "value": -4,
+              "unit": "px"
+            },
+            "inset": false
+          }
+        ],
+        "$extensions": {
+          "com.figma": {
+            "code": "--shadow-lg"
+          }
+        }
+      },
+      "shadow-xl": {
+        "$type": "shadow",
+        "$value": [
+          {
+            "color": "{color.Colors.Effects.Shadows Dark.shadow-xl_03}",
+            "offsetX": {
+              "value": 0,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 3,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 3,
+              "unit": "px"
+            },
+            "spread": {
+              "value": -1.5,
+              "unit": "px"
+            },
+            "inset": false
+          },
+          {
+            "color": "{color.Colors.Effects.Shadows Dark.shadow-xl_02}",
+            "offsetX": {
+              "value": 0,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 8,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 8,
+              "unit": "px"
+            },
+            "spread": {
+              "value": -4,
+              "unit": "px"
+            },
+            "inset": false
+          },
+          {
+            "color": "{color.Colors.Effects.Shadows Dark.shadow-xl_01}",
+            "offsetX": {
+              "value": 0,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 20,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 24,
+              "unit": "px"
+            },
+            "spread": {
+              "value": -4,
+              "unit": "px"
+            },
+            "inset": false
+          }
+        ],
+        "$extensions": {
+          "com.figma": {
+            "code": "--shadow-xl"
+          }
+        }
+      },
+      "shadow-2xl": {
+        "$type": "shadow",
+        "$value": [
+          {
+            "color": "{color.Colors.Effects.Shadows Dark.shadow-2xl_02}",
+            "offsetX": {
+              "value": 0,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 4,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 4,
+              "unit": "px"
+            },
+            "spread": {
+              "value": -2,
+              "unit": "px"
+            },
+            "inset": false
+          },
+          {
+            "color": "{color.Colors.Effects.Shadows Dark.shadow-2xl_01}",
+            "offsetX": {
+              "value": 0,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 24,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 48,
+              "unit": "px"
+            },
+            "spread": {
+              "value": -12,
+              "unit": "px"
+            },
+            "inset": false
+          }
+        ],
+        "$extensions": {
+          "com.figma": {
+            "code": "--shadow-2xl"
+          }
+        }
+      },
+      "shadow-3xl": {
+        "$type": "shadow",
+        "$value": [
+          {
+            "color": "{color.Colors.Effects.Shadows Dark.shadow-3xl_02}",
+            "offsetX": {
+              "value": 0,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 5,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 5,
+              "unit": "px"
+            },
+            "spread": {
+              "value": -2.5,
+              "unit": "px"
+            },
+            "inset": false
+          },
+          {
+            "color": "{color.Colors.Effects.Shadows Dark.shadow-3xl_01}",
+            "offsetX": {
+              "value": 0,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 32,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 64,
+              "unit": "px"
+            },
+            "spread": {
+              "value": -12,
+              "unit": "px"
+            },
+            "inset": false
+          }
+        ],
+        "$extensions": {
+          "com.figma": {
+            "code": "--shadow-3xl"
+          }
+        }
+      }
+    }
+  },
+  "Focus rings": {
+    "focus-ring": {
+      "$type": "shadow",
+      "$value": [
+        {
+          "color": "{color.Colors.Effects.Focus rings.focus-ring}",
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 0,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 0,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 4,
+            "unit": "px"
+          },
+          "inset": false
+        },
+        {
+          "color": "{color.Colors.Background.bg-primary}",
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 0,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 0,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 2,
+            "unit": "px"
+          },
+          "inset": false
+        }
+      ],
+      "$extensions": {
+        "com.figma": {
+          "code": "--shadow-focus-ring"
+        }
+      }
+    },
+    "focus-ring-shadow-xs": {
+      "$type": "shadow",
+      "$value": [
+        {
+          "color": "{color.Colors.Effects.Focus rings.focus-ring}",
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 0,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 0,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 4,
+            "unit": "px"
+          },
+          "inset": false
+        },
+        {
+          "color": "{color.Colors.Background.bg-primary}",
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 0,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 0,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 2,
+            "unit": "px"
+          },
+          "inset": false
+        },
+        {
+          "color": "{color.Colors.Effects.Shadows Dark.shadow-xs}",
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 1,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 2,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 0,
+            "unit": "px"
+          },
+          "inset": false
+        }
+      ],
+      "$extensions": {
+        "com.figma": {
+          "code": "--shadow-focus-ring-shadow-xs"
+        }
+      }
+    },
+    "focus-ring-shadow-xs-skeuomorphic": {
+      "$type": "shadow",
+      "$value": [
+        {
+          "color": "{color.Colors.Effects.Focus rings.focus-ring}",
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 0,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 0,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 4,
+            "unit": "px"
+          },
+          "inset": false
+        },
+        {
+          "color": "{color.Colors.Background.bg-primary}",
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 0,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 0,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 2,
+            "unit": "px"
+          },
+          "inset": false
+        },
+        {
+          "color": "{color.Component colors.Button.primary.inner-shadow-3}",
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 0.5,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 0,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 1.5,
+            "unit": "px"
+          },
+          "inset": true
+        },
+        {
+          "color": "{color.Component colors.Button.primary.inner-shadow-2}",
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 0,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 0,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 1,
+            "unit": "px"
+          },
+          "inset": true
+        },
+        {
+          "color": "{color.Component colors.Button.primary.inner-shadow-1}",
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": -1,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 0,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 1,
+            "unit": "px"
+          },
+          "inset": true
+        }
+      ],
+      "$extensions": {
+        "com.figma": {
+          "code": "--shadow-focus-ring-shadow-xs-skeuomorphic"
+        }
+      }
+    },
+    "focus-ring-shadow-sm": {
+      "$type": "shadow",
+      "$value": [
+        {
+          "color": "{color.Colors.Effects.Focus rings.focus-ring}",
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 0,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 0,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 4,
+            "unit": "px"
+          },
+          "inset": false
+        },
+        {
+          "color": "{color.Colors.Background.bg-primary}",
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 0,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 0,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 2,
+            "unit": "px"
+          },
+          "inset": false
+        },
+        {
+          "color": "{color.Colors.Effects.Shadows Dark.shadow-sm_02}",
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 1,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 2,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 0,
+            "unit": "px"
+          },
+          "inset": false
+        },
+        {
+          "color": "{color.Colors.Effects.Shadows Dark.shadow-sm_01}",
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 1,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 3,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 0,
+            "unit": "px"
+          },
+          "inset": false
+        }
+      ],
+      "$extensions": {
+        "com.figma": {
+          "code": "--shadow-focus-ring-shadow-sm"
+        }
+      }
+    },
+    "focus-ring-error": {
+      "$type": "shadow",
+      "$value": [
+        {
+          "color": "{color.Colors.Effects.Focus rings.focus-ring-error}",
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 0,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 0,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 4,
+            "unit": "px"
+          },
+          "inset": false
+        },
+        {
+          "color": "{color.Colors.Background.bg-primary}",
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 0,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 0,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 2,
+            "unit": "px"
+          },
+          "inset": false
+        }
+      ],
+      "$extensions": {
+        "com.figma": {
+          "code": "--shadow-focus-ring-error"
+        }
+      }
+    },
+    "focus-ring-error-shadow-xs": {
+      "$type": "shadow",
+      "$value": [
+        {
+          "color": "{color.Colors.Effects.Focus rings.focus-ring-error}",
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 0,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 0,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 4,
+            "unit": "px"
+          },
+          "inset": false
+        },
+        {
+          "color": "{color.Colors.Background.bg-primary}",
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 0,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 0,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 2,
+            "unit": "px"
+          },
+          "inset": false
+        },
+        {
+          "color": "{color.Colors.Effects.Shadows Dark.shadow-xs}",
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 1,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 2,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 0,
+            "unit": "px"
+          },
+          "inset": false
+        }
+      ],
+      "$extensions": {
+        "com.figma": {
+          "code": "--shadow-focus-ring-error-shadow-xs"
+        }
+      }
+    },
+    "focus-ring-error-shadow-xs-skeuomorphic": {
+      "$type": "shadow",
+      "$value": [
+        {
+          "color": "{color.Colors.Effects.Focus rings.focus-ring-error}",
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 0,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 0,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 4,
+            "unit": "px"
+          },
+          "inset": false
+        },
+        {
+          "color": "{color.Colors.Background.bg-primary}",
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 0,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 0,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 2,
+            "unit": "px"
+          },
+          "inset": false
+        },
+        {
+          "color": "{color.Component colors.Button.danger.inner-shadow-3}",
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 0.5,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 0,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 1.5,
+            "unit": "px"
+          },
+          "inset": true
+        },
+        {
+          "color": "{color.Component colors.Button.danger.inner-shadow-2}",
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 0,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 0,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 1,
+            "unit": "px"
+          },
+          "inset": true
+        },
+        {
+          "color": "{color.Component colors.Button.danger.inner-shadow-1}",
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": -1,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 0,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 1,
+            "unit": "px"
+          },
+          "inset": true
+        }
+      ],
+      "$extensions": {
+        "com.figma": {
+          "code": "--shadow-focus-ring-error-shadow-xs-skeuomorphic"
+        }
+      }
+    },
+    "focus-ring-inverse": {
+      "$type": "shadow",
+      "$value": [
+        {
+          "color": "{color.Colors.Effects.Focus rings.focus-ring-inverse}",
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 0,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 0,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 4,
+            "unit": "px"
+          },
+          "inset": false
+        },
+        {
+          "color": "{color.Colors.Background.bg-primary}",
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 0,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 0,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 2,
+            "unit": "px"
+          },
+          "inset": false
+        }
+      ],
+      "$extensions": {
+        "com.figma": {
+          "code": "--shadow-focus-ring-inverse"
+        }
+      }
+    },
+    "focus-ring-inverse-shadow-xs": {
+      "$type": "shadow",
+      "$value": [
+        {
+          "color": "{color.Colors.Effects.Focus rings.focus-ring-inverse}",
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 0,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 0,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 4,
+            "unit": "px"
+          },
+          "inset": false
+        },
+        {
+          "color": "{color.Colors.Background.bg-primary}",
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 0,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 0,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 2,
+            "unit": "px"
+          },
+          "inset": false
+        },
+        {
+          "color": "{color.Colors.Effects.Shadows Dark.shadow-xs}",
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 1,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 2,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 0,
+            "unit": "px"
+          },
+          "inset": false
+        }
+      ],
+      "$extensions": {
+        "com.figma": {
+          "code": "--shadow-focus-ring-inverse-shadow-xs"
+        }
+      }
+    },
+    "focus-ring-inverse-shadow-xs-skeuomorphic": {
+      "$type": "shadow",
+      "$value": [
+        {
+          "color": "{color.Colors.Effects.Focus rings.focus-ring-inverse}",
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 0,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 0,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 4,
+            "unit": "px"
+          },
+          "inset": false
+        },
+        {
+          "color": "{color.Colors.Background.bg-primary}",
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 0,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 0,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 2,
+            "unit": "px"
+          },
+          "inset": false
+        },
+        {
+          "color": "{color.Component colors.Button.inverse.inner-shadow-3}",
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 0.5,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 0,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 1.5,
+            "unit": "px"
+          },
+          "inset": true
+        },
+        {
+          "color": "{color.Component colors.Button.inverse.inner-shadow-2}",
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 0,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 0,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 1,
+            "unit": "px"
+          },
+          "inset": true
+        },
+        {
+          "color": "{color.Component colors.Button.inverse.inner-shadow-1}",
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": -1,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 0,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 1,
+            "unit": "px"
+          },
+          "inset": true
+        }
+      ],
+      "$extensions": {
+        "com.figma": {
+          "code": "--shadow-focus-ring-inverse-shadow-xs-skeuomorphic"
+        }
+      }
+    },
+    "focus-ring-neutral-shadow-xs-skeuomorphic": {
+      "$type": "shadow",
+      "$value": [
+        {
+          "color": "{color.Colors.Effects.Focus rings.focus-ring}",
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 0,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 0,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 4,
+            "unit": "px"
+          },
+          "inset": false
+        },
+        {
+          "color": "{color.Colors.Background.bg-primary}",
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 0,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 0,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 2,
+            "unit": "px"
+          },
+          "inset": false
+        },
+        {
+          "color": "{color.Component colors.Button.secondary.inner-shadow-3}",
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 0.5,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 0,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 1.5,
+            "unit": "px"
+          },
+          "inset": true
+        },
+        {
+          "color": "{color.Component colors.Button.secondary.inner-shadow-2}",
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 0,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 0,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 1,
+            "unit": "px"
+          },
+          "inset": true
+        },
+        {
+          "color": "{color.Component colors.Button.secondary.inner-shadow-1}",
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": -1,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 0,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 0,
+            "unit": "px"
+          },
+          "inset": true
+        }
+      ],
+      "$extensions": {
+        "com.figma": {
+          "code": "--shadow-focus-ring-neutral-shadow-xs-skeuomorphic"
+        }
+      }
+    }
+  },
+  "Backdrop blurs": {
+    "backdrop-blur-sm": {
+      "$type": "dimension",
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      },
+      "$extensions": {
+        "com.figma": {
+          "code": "--blur-sm",
+          "effect": "BACKGROUND_BLUR"
+        }
+      }
+    },
+    "backdrop-blur-md": {
+      "$type": "dimension",
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      },
+      "$extensions": {
+        "com.figma": {
+          "code": "--blur-md",
+          "effect": "BACKGROUND_BLUR"
+        }
+      }
+    },
+    "backdrop-blur-lg": {
+      "$type": "dimension",
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      },
+      "$extensions": {
+        "com.figma": {
+          "code": "--blur-lg",
+          "effect": "BACKGROUND_BLUR"
+        }
+      }
+    },
+    "backdrop-blur-xl": {
+      "$type": "dimension",
+      "$value": {
+        "value": 40,
+        "unit": "px"
+      },
+      "$extensions": {
+        "com.figma": {
+          "code": "--blur-xl",
+          "effect": "BACKGROUND_BLUR"
+        }
+      }
+    }
+  }
+}

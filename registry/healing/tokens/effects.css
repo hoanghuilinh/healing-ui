@@ -1,0 +1,31 @@
+/* Sinh bởi pnpm tokens:build từ tokens/*.json (Figma [HL] Design System). Không sửa tay. */
+/* Effect style: shadow, focus ring (khai báo lại để khung con đổi chủ đề), backdrop blur */
+
+:root, [data-theme], [data-brand], [data-neutral] {
+  --shadow-xs: 0 1px 2px 0 var(--color-shadow-dark-xs);
+  --shadow-xs-skeuomorphic: inset 0 0 0 1px var(--color-shadow-dark-skeuomorphic-inner-border), inset 0 -2px 0 0 var(--color-shadow-dark-skeuomorphic-inner), 0 1px 2px 0 var(--color-shadow-dark-xs);
+  --shadow-sm: 0 1px 3px 0 var(--color-shadow-dark-sm-01), 0 1px 2px -1px var(--color-shadow-dark-sm-02);
+  --shadow-md: 0 4px 6px -1px var(--color-shadow-dark-md-01), 0 2px 4px -2px var(--color-shadow-dark-md-02);
+  --shadow-lg: 0 12px 16px -4px var(--color-shadow-dark-lg-01), 0 4px 6px -2px var(--color-shadow-dark-lg-02), 0 2px 2px -1px var(--color-shadow-dark-lg-03);
+  --shadow-xl: 0 20px 24px -4px var(--color-shadow-dark-xl-01), 0 8px 8px -4px var(--color-shadow-dark-xl-02), 0 3px 3px -1.5px var(--color-shadow-dark-xl-03);
+  --shadow-2xl: 0 24px 48px -12px var(--color-shadow-dark-2xl-01), 0 4px 4px -2px var(--color-shadow-dark-2xl-02);
+  --shadow-3xl: 0 32px 64px -12px var(--color-shadow-dark-3xl-01), 0 5px 5px -2.5px var(--color-shadow-dark-3xl-02);
+  --shadow-focus-ring: 0 0 0 2px var(--color-bg-primary), 0 0 0 4px var(--color-focus-ring);
+  --shadow-focus-ring-shadow-xs: 0 1px 2px 0 var(--color-shadow-dark-xs), 0 0 0 2px var(--color-bg-primary), 0 0 0 4px var(--color-focus-ring);
+  --shadow-focus-ring-shadow-xs-skeuomorphic: inset 0 -1px 0 1px var(--color-button-primary-inner-shadow-1), inset 0 0 0 1px var(--color-button-primary-inner-shadow-2), inset 0 0.5px 0 1.5px var(--color-button-primary-inner-shadow-3), 0 0 0 2px var(--color-bg-primary), 0 0 0 4px var(--color-focus-ring);
+  --shadow-focus-ring-shadow-sm: 0 1px 3px 0 var(--color-shadow-dark-sm-01), 0 1px 2px 0 var(--color-shadow-dark-sm-02), 0 0 0 2px var(--color-bg-primary), 0 0 0 4px var(--color-focus-ring);
+  --shadow-focus-ring-error: 0 0 0 2px var(--color-bg-primary), 0 0 0 4px var(--color-focus-ring-error);
+  --shadow-focus-ring-error-shadow-xs: 0 1px 2px 0 var(--color-shadow-dark-xs), 0 0 0 2px var(--color-bg-primary), 0 0 0 4px var(--color-focus-ring-error);
+  --shadow-focus-ring-error-shadow-xs-skeuomorphic: inset 0 -1px 0 1px var(--color-button-danger-inner-shadow-1), inset 0 0 0 1px var(--color-button-danger-inner-shadow-2), inset 0 0.5px 0 1.5px var(--color-button-danger-inner-shadow-3), 0 0 0 2px var(--color-bg-primary), 0 0 0 4px var(--color-focus-ring-error);
+  --shadow-focus-ring-inverse: 0 0 0 2px var(--color-bg-primary), 0 0 0 4px var(--color-focus-ring-inverse);
+  --shadow-focus-ring-inverse-shadow-xs: 0 1px 2px 0 var(--color-shadow-dark-xs), 0 0 0 2px var(--color-bg-primary), 0 0 0 4px var(--color-focus-ring-inverse);
+  --shadow-focus-ring-inverse-shadow-xs-skeuomorphic: inset 0 -1px 0 1px var(--color-button-inverse-inner-shadow-1), inset 0 0 0 1px var(--color-button-inverse-inner-shadow-2), inset 0 0.5px 0 1.5px var(--color-button-inverse-inner-shadow-3), 0 0 0 2px var(--color-bg-primary), 0 0 0 4px var(--color-focus-ring-inverse);
+  --shadow-focus-ring-neutral-shadow-xs-skeuomorphic: inset 0 -1px 0 0 var(--color-button-secondary-inner-shadow-1), inset 0 0 0 1px var(--color-button-secondary-inner-shadow-2), inset 0 0.5px 0 1.5px var(--color-button-secondary-inner-shadow-3), 0 0 0 2px var(--color-bg-primary), 0 0 0 4px var(--color-focus-ring);
+}
+
+:root {
+  --blur-sm: 4px;
+  --blur-md: 8px;
+  --blur-lg: 12px;
+  --blur-xl: 20px;
+}

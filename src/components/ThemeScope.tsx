@@ -24,7 +24,7 @@ const THEMES = [
 ]
 
 const SELECT =
-  "h-(--control-height-sm) rounded-md border border-border-control bg-bg-primary px-md text-sm text-text-primary hover:border-border-control-hover"
+  "h-(--control-height-sm) rounded-md border border-control bg-primary px-md text-sm text-primary hover:border-control-hover"
 
 function Field({
   label,
@@ -40,7 +40,7 @@ function Field({
   const id = useId()
   return (
     <div className="flex flex-col gap-xs">
-      <label htmlFor={id} className="text-xs font-medium text-text-secondary">
+      <label htmlFor={id} className="text-xs font-medium text-secondary">
         {label}
       </label>
       <select
@@ -99,7 +99,7 @@ export function ThemeScope({
         data-brand={brand}
         data-neutral={neutral}
         data-theme={theme || undefined}
-        className="rounded-xl bg-bg-primary p-3xl text-text-primary"
+        className="rounded-xl bg-primary p-3xl text-primary"
       >
         {children}
       </div>

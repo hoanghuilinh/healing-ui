@@ -48,3 +48,33 @@ test("trang tối (.dark) đổi màu semantic", async ({ page }) => {
   const bg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor)
   expect(toHexCss(bg)).toBe(hex(BG, { color: "Dark", brand: "Blue", neutral: "Neutral" }))
 })
+
+test("shadow focus ring đổi theo chủ đề lồng (khe hở lấy bg-primary của khung)", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "light" })
+  await page.goto("/docs/colors")
+  const ring = (id: string) =>
+    page.getByTestId(id).evaluate((el) => {
+      const probe = document.createElement("span")
+      probe.style.boxShadow = "var(--shadow-focus-ring)"
+      el.appendChild(probe)
+      const v = getComputedStyle(probe).boxShadow
+      probe.remove()
+      return v
+    })
+  const gap = (v: string) => toHexCss(v.match(/rgba?\([^)]*\)/)![0])
+  // Lớp trên cùng (đầu danh sách CSS) là khe 2px màu bg-primary.
+  expect(gap(await ring("nest-1"))).toBe(hex(BG, { color: "Light", brand: "Orange", neutral: "Neutral" }))
+  expect(gap(await ring("nest-3"))).toBe(hex(BG, { color: "Dark", brand: "Orange", neutral: "Stone" }))
+})
+
+test("font body là Inter nạp qua next/font", async ({ page }) => {
+  await page.goto("/docs")
+  const family = await page.evaluate(() => getComputedStyle(document.body).fontFamily)
+  expect(family).toMatch(/Inter/)
+  expect(family.trim().startsWith("ui-sans-serif")).toBe(false)
+  await page.evaluate(() => document.fonts.ready)
+  const loaded = await page.evaluate(() =>
+    [...document.fonts].some((f) => /Inter/.test(f.family) && f.status === "loaded")
+  )
+  expect(loaded).toBe(true)
+})
