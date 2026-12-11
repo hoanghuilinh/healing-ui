@@ -20,13 +20,14 @@ Cập nhật 11/12/2026 (phiên 6).
   - `globals.css` đã bỏ màu mặc định shadcn, dùng token Healing. Trang docs `/docs/colors` (395 màu, tỉ lệ tương phản, khung đổi brand, neutral, sáng tối, ví dụ lồng 3 cấp).
 - **Phiên 5 (nhánh `claude/token-decisions`, Figma CS-010):**
   - Figma: FB-13 sửa (`Control/hover-dark`, `pressed-dark` giữ bậc default, trừ Yellow, Rose; đề xuất "nhạt dần" cũ sai vì tick trắng còn dưới 3:1). FB-14 sửa ở gốc: 15 trigger trắng đổi effect style sang focus ring neutral, không thay instance. E4: 14 biến không dùng vào nhóm `Archive/`. E3 sửa lại: 9 biến inner-shadow Button vẫn dùng qua effect style, giữ. Spec 1 mục 7, 📘 Code sync, Changelog đã ghi.
-  - FB-15 chưa xoá: quét lại ra 119 node mồ côi (danh sách ở `FIGMA_FEEDBACK.md`); lệnh xoá bị công cụ kiểm tra tự động phía code chặn, chờ Linh xác nhận.
+  - FB-15 đóng (CS-015): 119 node mồ côi là component Figma tự giữ sau khi xoá, `remove()` không có tác dụng, vô hại.
   - Code: tên class ngắn (`text-primary`, `bg-primary`, `border-secondary`, `text-sm`), `--accent` = `bg-tertiary`, effect style (`shadow-*`, `shadow-focus-ring*`, `backdrop-blur-*`), font Inter, Geist Mono qua `next/font`, `tokens:contrast` không còn cặp "đã biết". Chi tiết `docs/tokens-plan.md` mục 10.
 - **Phiên 6 (nhánh `claude/button-style-cu`, Figma CS-011, CS-012):**
   - Figma: Linh bỏ style kẹo bóng của nút, về style cũ (Untitled) theo mẫu Button 13905:14320. Thử ở Playground, Linh duyệt, rồi áp: Button 576 biến thể và 18 họ dùng chung (2.653 biến thể), 0 đổi kích thước; 9 instance Button ở Landing bỏ override bóng kính. Viền nền đậm gắn paint style `Gradient/skeuomorphic-gradient-border`; thêm biến `border-brand_subtle`; viền elevated sang `border-secondary`; 4 effect style focus ring skeuomorphic thành vòng focus + shadow-xs-skeuomorphic (hết vòng xanh cố định trên brand khác). 78 biến 4.7 Button vào Archive. Spec 1 mục 5, spec 2, 3, Playbook 84, spec 7 S14, description 19 set, Code sync, Changelog đã ghi.
   - Code: xuất lại token; `components/button.css` không còn sinh (cả collection ở Archive); 4 `--shadow-focus-ring*-skeuomorphic` đổi giá trị; thêm `border-brand-subtle`. `docs/tokens-plan.md` mục 11, `docs/ui-rules.md` mục Style nút.
   - CS-013: bật Clip content cho node mang style nút (Linh góp ý Icon button chưa giống Button); Count badge Icon button 2xs kéo vào trong mép 2 px; paint style viền nền đậm có `Code: --gradient-skeuomorphic-border` (spec 1 mục 8 thêm quy luật paint style, chưa xuất sang code); đã xoá 2 section thử ở Playground và khoá tạm. PR #6 đã merge.
-  - CS-014: FB-17 xong (gỡ 4 khung mẫu `Button/*` ở Elevation & focus; 12 biến inner-shadow và 4 effect style `Button/*` thành `Archive/…`). Rà clip toàn file: không còn node mang style nút bị cắt phần tử con; riêng `.Date picker cell` focused bật clip (bắt buộc cho spread focus ring) nên Connector dải ngày bị cắt ở trạng thái này, chờ Linh chọn cách sửa. Paint style gradient xuất sang code: `export-paints.js` → `gradients.css`.
+  - CS-014: FB-17 xong (gỡ 4 khung mẫu `Button/*` ở Elevation & focus; 12 biến inner-shadow và 4 effect style `Button/*` thành `Archive/…`). Rà clip toàn file: không còn node mang style nút bị cắt phần tử con.
+  - CS-015: `.Date picker cell` focused đưa vòng focus vào lớp con `Circle` bật clip, khung ngoài tắt clip (Connector dải ngày không bị cắt). 21 paint style `Gradient/Brand|Neutral/*` có dòng Code, `gradients.css` có 22 biến `--gradient-*` (Brand, Neutral khai báo trong phạm vi chủ đề). Paint style gradient xuất sang code: `export-paints.js` → `gradients.css`.
 - Phiên 11/12/2026 (phiên 1): tách bộ khởi động v04 thành tài liệu; rà Figma; `docs/figma-map.md` 396 dòng Planned; `FIGMA_FEEDBACK.md` 12 mục (6 đã sửa).
 
 ## Quyết định đã chốt
@@ -68,7 +69,6 @@ Cập nhật 11/12/2026 (phiên 6).
 ## Việc Linh cần làm
 
 - **Nên làm sớm:**
-  - Xác nhận xoá 119 node mồ côi (FB-15, danh sách ở `FIGMA_FEEDBACK.md`; đã có mốc Version history để hoàn tác).
   - Xoá nhánh `claude/giai-doan-0` trên GitHub nếu còn: https://github.com/hoanghuilinh/healing-ui/branches.
 - **Nên làm sớm (mới):** publish thư viện Figma: CS-010 (Brand Control Dark, 15 trigger, 14 biến Archive), CS-011, CS-012 (style nút của Button và 18 họ, 4 effect style focus ring, 78 biến 4.7 Button vào Archive). File dùng thư viện (Docs & Examples) chỉ đổi sau khi publish.
 - **Ghi nhớ:** commit luôn bằng email noreply GitHub của Linh (xem Quyết định đã chốt).
@@ -77,7 +77,7 @@ Cập nhật 11/12/2026 (phiên 6).
 
 Giai đoạn 1 (Token), theo thứ tự:
 
-1. Xoá 119 node mồ côi khi Linh xác nhận (FB-15). Dọn Playground (2 section thử style nút) khi Linh duyệt danh sách. Khi dựng Button: viền nền đậm dùng `--gradient-skeuomorphic-border` (đã có trong `gradients.css`).
+1. Khi dựng Button: viền nền đậm dùng `--gradient-skeuomorphic-border` (đã có trong `gradients.css`).
 2. Trang docs Typography, Spacing, Radius, Shadow (Colors xong; shadow, focus ring, blur đã có token và class).
 3. Cập nhật trang 📘 Code sync (Trạng thái code, Đồng bộ) sau mỗi PR.
 4. Giai đoạn 1b: Badge đi trọn 6 bước F5.

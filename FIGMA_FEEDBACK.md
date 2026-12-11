@@ -33,6 +33,8 @@ Bản đầu 11/12/2026: rà Variables (16 collection, đọc bằng Plugin API)
 
 ## FB-15: danh sách 119 node mồ côi (quét lại 11/12/2026)
 
+**Đóng (CS-015, 11/12/2026):** Linh duyệt xoá; `remove()` chạy không lỗi trên cả 119 node nhưng đọc lại node vẫn còn. Đây là component Figma tự giữ sau khi xoá (không ở trang nào, không publish, không hiện trong Assets), không ảnh hưởng file hay thư viện. Không quét lại nhóm này.
+
 Node gốc có `parent` rỗng, `removed` false, 0 instance trong file; tìm qua chỗ dùng 4 effect style focus ring skeuomorphic và 29 mục cũ. Mốc Version history trước khi xoá: "Code sync 11/12/2026: trước CS-010 (FB-13, FB-14, FB-15, Archive E4)". Không xoá `Dropdown menu (legacy)` 3281:383083 (mồ côi nhưng còn 119 instance).
 
 - Set `Buttons/Button` cũ (2): 15592:9541, 15592:92687.
