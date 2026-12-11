@@ -2,7 +2,7 @@
   "$extensions": {
     "com.figma": {
       "source": "paint styles",
-      "exportedAt": "2026-12-11T15:35:00.000Z"
+      "exportedAt": "2026-12-11T16:20:12.608Z"
     }
   },
   "Gradient": {
@@ -447,6 +447,30 @@
             "type": "linear",
             "angle": 45
           }
+        }
+      }
+    },
+    "overlay-border": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "{color.Colors.Border.border-overlay}",
+          "position": 0
+        },
+        {
+          "color": "{color.Colors.Border.border-overlay-subtle}",
+          "position": 0.5
+        },
+        {
+          "color": "{color.Colors.Border.border-overlay}",
+          "position": 1
+        }
+      ],
+      "$extensions": {
+        "com.figma": {
+          "code": "--gradient-overlay-border",
+          "type": "linear",
+          "angle": 180
         }
       }
     }

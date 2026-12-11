@@ -23,6 +23,7 @@
   --gradient-brand-800-700-26-5deg: linear-gradient(26.6deg, var(--color-brand-800) 0%, var(--color-brand-700) 100%);
   --gradient-brand-900-600-45deg: linear-gradient(45deg, var(--color-brand-900) 0%, var(--color-brand-600) 100%);
   --gradient-brand-900-700-45deg: linear-gradient(45deg, var(--color-brand-900) 0%, var(--color-brand-700) 100%);
+  --gradient-overlay-border: linear-gradient(180deg, var(--color-border-overlay) 0%, var(--color-border-overlay-subtle) 50%, var(--color-border-overlay) 100%);
 }
 
 :root {

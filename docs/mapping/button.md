@@ -1,6 +1,6 @@
 # Button: bảng ánh xạ prop (F5 bước 1, 2)
 
-Đọc set [Button 3287:427074](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=3287-427074) ngày 11/12/2026: 576 biến thể, mặc định `size=2xs, hierarchy=primary, state=default, tone=default`. Chờ Linh duyệt (bước 2) trước khi code (bước 4). Điểm Figma cần sửa: FB-18 đến FB-22 trong `FIGMA_FEEDBACK.md`.
+Đọc set [Button 3287:427074](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=3287-427074) ngày 11/12/2026: 576 biến thể, mặc định `size=2xs, hierarchy=primary, state=default, tone=default`. Linh duyệt 11/12/2026 (mặc định `md`, bỏ prop `show*`). Figma đã sửa FB-18 đến FB-21 (CS-017); FB-22 chờ Linh xác nhận, code làm theo Figma.
 
 ## API
 
@@ -56,8 +56,8 @@ Biến `Button/padding-*`, `Button/radius-*` nằm ở 4.1 Spacing, 4.2 Radius (
 | tertiary + danger | trong suốt (`bg-error-primary` / `bg-error-secondary`) | không | không | `text-error-primary` | `shadow-focus-ring-error` |
 | tertiary-brand | trong suốt (`bg-brand-primary` / `bg-brand-secondary`) | không | không | `text-brand-secondary` | `shadow-focus-ring` |
 | elevated | `bg-primary` (`_hover` / `_pressed`) | `border-secondary` | `shadow-md` (hover `shadow-lg`) | `text-secondary` | `shadow-focus-ring-shadow-sm` |
-| glass | `bg-alpha-white-80` (90 / 70) | `border-image` | `backdrop-blur-lg shadow-lg` (style ghép, không có Code) | `text-secondary` | thêm `focus-ring` |
-| overlay | `bg-overlay-control` (`_hover` / `_pressed`) | gradient 3 điểm `border-overlay` → `-subtle` → `border-overlay` (FB-21) | backdrop blur 32 (FB-20) | `text-white` | `focus-ring-inverse` |
+| glass | `bg-alpha-white-80` (90 / 70) | `border-image` | `backdrop-blur-lg shadow-lg` | `text-secondary` | thêm `focus-ring` |
+| overlay | `bg-overlay-control` (`_hover` / `_pressed`) | `--gradient-overlay-border` (paint style `Gradient/overlay-border`) | `backdrop-blur-lg` | `text-white` | `focus-ring-inverse` |
 | overlay-light | `bg-overlay-control-light` (`_hover` / `_pressed`) | như overlay | như overlay | `text-black` | `focus-ring-inverse` |
 | overlay-ghost | trong suốt (`bg-overlay-control` / `_hover`, hover có blur) | hover như overlay | hover blur | `text-white` | `focus-ring-inverse` |
 
@@ -73,8 +73,9 @@ Biến `Button/padding-*`, `Button/radius-*` nằm ở 4.1 Spacing, 4.2 Radius (
 - active chỉ là phản hồi khi nhấn; nút bật tắt dùng Toggle hoặc `aria-pressed`.
 - Vùng bấm dưới 24 px (2xs là 28 nên đạt).
 
-## Câu hỏi cho Linh
+## Quyết định (Linh duyệt 11/12/2026)
 
-1. Mặc định `size` trong code là `md` (Figma 2xs): đồng ý?
-2. Bỏ cặp `showIconLeading`/`showIconTrailing` trong code (truyền icon là hiện): đồng ý?
-3. FB-18 đến FB-22: Claude sửa trong Figma theo đề xuất?
+1. Mặc định `size` trong code là `md` (Figma 2xs).
+2. Bỏ `showIconLeading`/`showIconTrailing` trong code: truyền icon là hiện.
+3. FB-18 đến FB-21 đã sửa trong Figma (CS-017); FB-20 theo hướng (a), blur 24.
+4. FB-22 (icon disabled nhạt hơn chữ): chưa có câu trả lời, code làm theo Figma.
