@@ -6,7 +6,7 @@
         "Light",
         "Dark"
       ],
-      "exportedAt": "2026-12-11T09:53:33.133Z"
+      "exportedAt": "2026-12-11T14:40:33.628Z"
     }
   },
   "Colors": {
@@ -875,6 +875,22 @@
                 "$alias": "{primitives.Colors.Base.white}",
                 "alpha": 0.04
               }
+            }
+          }
+        }
+      },
+      "border-brand_subtle": {
+        "$type": "color",
+        "$value": "{brand.Scale.300}",
+        "$extensions": {
+          "com.figma": {
+            "codeSyntax": "--color-border-brand-subtle",
+            "scopes": [
+              "STROKE_COLOR"
+            ],
+            "modes": {
+              "Light": "{brand.Scale.300}",
+              "Dark": "{brand.Scale.500}"
             }
           }
         }

@@ -16,7 +16,7 @@ Viết 11/12/2026 theo B1 (`docs/ui-rules.md`), dựa trên Variables đọc tr�
 | `4.4 Size` | 23 | 1 | `:root` (icon-size, control-height, target, border-width) |
 | `4.5 Motion` | 8 | 1 | `@theme` (`--ease-*` alias) + `:root` (`--duration-*`, thêm `ms`) |
 | `4.6 Tactile` | 10 màu | brand, gray, green, red | `components/tactile.css`, `[data-tactile-tone]` |
-| `4.7 Button` | 78 màu | 1 | `components/button.css` |
+| `4.7 Button` | 78 màu, Archive từ 11/12/2026 | 1 | Không sinh (mục 11) |
 | `5. Breakpoint` | 50 (48 số, 2 boolean không sang CSS) | Desktop, Tablet, Mobile | `:root` + media query (mobile trước) |
 | `6. Typography` | 23 chuỗi | 10 font | khối `[data-font="…"]` |
 | `7. Content`, 2 `.Doc` | 221 | | Không sang code |
@@ -53,7 +53,6 @@ registry/healing/tokens/
   modes.css             [data-theme="dark"], .dark {…}  [data-radius="ultra-rounded"] {…}
                         [data-font="…"] {…}  @media (min-width: …) {…}
   aliases.css           lớp alias shadcn mỏng (mục 6)
-  components/button.css 4.7 Button, không vào @theme
   components/tactile.css 4.6 Tactile theo [data-tactile-tone]
 ```
 
@@ -188,3 +187,11 @@ Khác với bản kế hoạch ở mục 3, 4 (đã thử bằng build thật):
 - **Font:** token font family viết `var(--font-<tên>, "<Tên>")` (ví dụ `var(--font-inter, "Inter")`). App nạp font bằng `next/font` với `variable: "--font-inter"`; app khác không đặt biến thì dùng tên gốc. Docs site nạp Inter (latin, vietnamese, có italic) và Geist Mono (latin, latin-ext; chưa có subset vietnamese). Font khác của `[data-font]` chỉ nạp khi trang cần; Allo cần file (`next/font/local`).
 - **Archive:** nhóm `Archive/` đầu tên biến trong Figma (14 biến E4) bị `scripts/lib/tokens.ts` bỏ qua: không sinh CSS, không đo tương phản.
 - **FB-13:** `Control/hover-dark`, `pressed-dark` giữ bậc default (trừ Yellow, Rose); `tokens:contrast` không còn cặp "đã biết", thêm đo `brand-control_pressed`.
+
+## 11. Style nút về bộ cũ (11/12/2026, CS-011, CS-012)
+
+- Figma bỏ style kẹo bóng: 78 biến `4.7 Button` vào nhóm `Archive/` (vẫn có trong `tokens/button.json` để tra cứu). `tokens:build` chỉ sinh `components/button.css` khi còn biến ngoài Archive; hiện không sinh, `tokens.css` không import.
+- 4 `--shadow-focus-ring*-shadow-xs-skeuomorphic` đổi giá trị: vòng focus + `shadow-xs-skeuomorphic` (trước là inner shadow màu Button cố định). Class giữ nguyên.
+- Biến mới `--color-border-brand-subtle` (Light Brand/300, Dark Brand/500), class `border-brand-subtle`: viền nút secondary-brand.
+- Viền nút nền đậm là paint style `Gradient/skeuomorphic-gradient-border` (trắng 12% sang 0%), chưa xuất (paint style chưa có quy luật tên code); khi dựng Button viết bằng CSS gradient cố định, đề xuất thêm dòng `Code:` cho paint style này.
+

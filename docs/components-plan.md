@@ -76,7 +76,7 @@ Bảng lập theo tên trang Figma, đã đối chiếu tên set thật ngày 11
 |---|---|---|
 | 0 | Token (đủ các trục chủ đề), typography, focus ring, shadow, icon | Mọi thứ dựa vào đây |
 | 1 (thử quy trình) | **Badge**, sau đó cả họ: Dot, Count badge, Status badge, Badge duo, Badge group | Phủ hệ màu utility 12 màu và nhiều type nhưng nhỏ; thử trọn 6 bước F5 với Badge trước, họ còn lại dùng chung token và giải phẫu nên làm tiếp rẻ |
-| 2 | Button, Icon button, Button group, Link, Close button | Họ nút, style kẹo bóng (collection 4.7 Button) |
+| 2 | Button, Icon button, Button group, Link, Close button | Họ nút, style nút cũ (Untitled, CS-011; spec 1 mục 5 Style nút) |
 | 3 | `.Label`, `.Hint text`, Form field, Input, Textarea, Checkbox, Radio, Switch, Slider | Chung giải phẫu field |
 | 4 | Tooltip, Popover, Dropdown menu, Modal, Drawer, Toast | Lớp nổi |
 | 5 | Select, Combobox, Command menu, Date picker (dropdown, modal, sheet, Date input), Calendar | Dựa trên Popover và field |
