@@ -6,7 +6,7 @@
 // - Brand, neutral: khối 3. Color khai báo lại trên [data-brand], [data-neutral], [data-theme] để khung con
 //   đổi chủ đề đúng như đặt mode trên frame trong Figma.
 // - Radius, font: [data-radius], [data-font]. Breakpoint: media query, mobile trước.
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs"
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs"
 import { dirname, join } from "node:path"
 import {
   loadTokens,
@@ -369,6 +369,54 @@ files["effects.css"] =
   "\n" +
   block(":root", blurEffects.map((e) => `  ${e.code}: ${effectCss(e)};`))
 
+// ---------- Paint style gradient (AI Guide spec 1 mục 8): tokens/styles/gradients.json ----------
+// Figma Gradient/<tên> có dòng Code --gradient-<tên>. Màu gắn biến thì khai báo trong SEMANTIC_SCOPE.
+type GradientToken = { name: string; code: string; angle: number; stops: { color: string; position: number }[] }
+const GRADIENTS_FILE = "tokens/styles/gradients.json"
+const gradients: GradientToken[] = []
+if (existsSync(GRADIENTS_FILE)) {
+  const walk = (node: Record<string, unknown>, path: string[]) => {
+    for (const [k, v] of Object.entries(node)) {
+      if (k.startsWith("$") || !v || typeof v !== "object") continue
+      const o = v as Record<string, unknown>
+      if ("$value" in o) {
+        const ext = (o.$extensions as { "com.figma": { code: string; angle: number } })["com.figma"]
+        gradients.push({ name: [...path, k].join("/"), code: ext.code, angle: ext.angle, stops: o.$value as GradientToken["stops"] })
+      } else walk(o, [...path, k])
+    }
+  }
+  walk(JSON.parse(readFileSync(GRADIENTS_FILE, "utf8")), [])
+}
+// #rrggbbaa -> rgb(r g b / a), cùng cách viết với dòng Code trong Figma.
+const gradientColor = (c: string) => {
+  if (c.startsWith("{")) return `var(${target(c).codeSyntax})`
+  const m = /^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})?$/i.exec(c)
+  if (!m) throw new Error(`Màu gradient không đúng dạng: ${c}`)
+  const [r, g, b] = [m[1], m[2], m[3]].map((x) => parseInt(x, 16))
+  const a = m[4] === undefined ? 1 : +(parseInt(m[4], 16) / 255).toFixed(2)
+  return a === 1 ? `rgb(${r} ${g} ${b})` : `rgb(${r} ${g} ${b} / ${a})`
+}
+const gradientCss = (g: GradientToken) =>
+  `linear-gradient(${g.angle}deg, ${g.stops
+    .map((s) => `${gradientColor(s.color)} ${+(s.position * 100).toFixed(2)}%`)
+    .join(", ")})`
+for (const g of gradients) {
+  if (!/^--gradient-[a-z0-9-]+$/.test(g.code)) throw new Error(`${g.name}: tên Code sai dạng ${g.code}`)
+  if (effectSeen.has(g.code) || bySyntax.has(g.code)) throw new Error(`${g.name}: tên Code trùng ${g.code}`)
+  effectSeen.add(g.code)
+}
+if (gradients.length) {
+  const bound = (g: GradientToken) => g.stops.some((s) => s.color.startsWith("{"))
+  const decls = (xs: GradientToken[]) => xs.map((g) => `  ${g.code}: ${gradientCss(g)};`)
+  const themed = gradients.filter(bound)
+  const fixed = gradients.filter((g) => !bound(g))
+  files["gradients.css"] =
+    header("Paint style gradient: Figma Gradient/<tên> có dòng Code --gradient-<tên>") +
+    [themed.length ? block(SEMANTIC_SCOPE, decls(themed)) : "", fixed.length ? block(":root", decls(fixed)) : ""]
+      .filter(Boolean)
+      .join("\n")
+}
+
 // ---------- Lớp Tailwind (tokens-plan mục 4) ----------
 // Màu sinh class: Colors/* (trừ bóng), Utility, Alpha. Nhóm Component colors còn lại là token cấp component (FB-3).
 const isClassColor = (t: Token) =>
@@ -528,6 +576,7 @@ files["tokens.css"] =
     ...(buttonTokens.length ? ["components/button"] : []),
     "components/tactile",
     "effects",
+    ...(gradients.length ? ["gradients"] : []),
     "theme",
     "aliases",
   ]

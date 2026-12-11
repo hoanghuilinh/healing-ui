@@ -1,0 +1,6 @@
+/* Sinh bởi pnpm tokens:build từ tokens/*.json (Figma [HL] Design System). Không sửa tay. */
+/* Paint style gradient: Figma Gradient/<tên> có dòng Code --gradient-<tên> */
+
+:root {
+  --gradient-skeuomorphic-border: linear-gradient(180deg, rgb(255 255 255 / 0.12) 0%, rgb(255 255 255 / 0) 100%);
+}

@@ -1,5 +1,6 @@
 // Ghi tokens/*.json (chuẩn DTCG) từ các file kết quả của scripts/figma/export-variables.js.
 // File kết quả của scripts/figma/export-effects.js (có khoá "styles") ghi ra tokens/styles/effects.json.
+// File kết quả của scripts/figma/export-paints.js (có khoá "paints") ghi ra tokens/styles/gradients.json.
 // Cách dùng: node --experimental-strip-types scripts/tokens-import.ts <file1.json> <file2.json> ...
 // Mỗi collection một file; nhóm theo tên biến trong Figma (dấu "/").
 // Giá trị của mode mặc định (mode đầu tiên) nằm ở $value; mọi mode nằm ở $extensions["com.figma"].modes.
@@ -26,6 +27,14 @@ type RawEffect = {
 type RawStyles = {
   exportedAt: string
   styles: { name: string; code: string; effects: RawEffect[] }[]
+}
+type RawPaints = {
+  exportedAt: string
+  paints: {
+    name: string
+    code: string
+    paints: { type: string; angle?: number; opacity?: number; stops?: { position: number; color: string }[] }[]
+  }[]
 }
 
 // Tên file và gốc đường dẫn alias cho từng collection. Collection mới phải thêm vào đây (build dừng nếu thiếu).
@@ -126,11 +135,51 @@ function importStyles(raw: RawStyles, file: string) {
   console.log(`${out}: ${n} effect style (từ ${file})`)
 }
 
+// Paint style gradient (AI Guide spec 1 mục 8): DTCG $type gradient, góc CSS ở $extensions.
+// Dòng Code có thể kèm ghi chú trong ngoặc sau tên biến: chỉ lấy tên.
+function importPaints(raw: RawPaints, file: string) {
+  const root: Record<string, unknown> = {
+    $extensions: { "com.figma": { source: "paint styles", exportedAt: raw.exportedAt } },
+  }
+  let n = 0
+  for (const s of raw.paints) {
+    const code = /^Code:\s*(--gradient-[a-z0-9-]+)\b/.exec(s.code)?.[1]
+    if (!code) throw new Error(`${s.name}: dòng Code phải bắt đầu bằng --gradient-…: ${s.code}`)
+    if (s.paints.length !== 1 || s.paints[0].type !== "GRADIENT_LINEAR")
+      throw new Error(`${s.name}: chỉ xuất được paint style có đúng một lớp linear gradient`)
+    const p = s.paints[0]
+    if ((p.opacity ?? 1) !== 1) throw new Error(`${s.name}: lớp gradient có opacity, chưa có cách xuất`)
+    const path = s.name.split("/")
+    let node = root
+    for (const part of path.slice(0, -1)) {
+      node[part] ??= {}
+      node = node[part] as Record<string, unknown>
+    }
+    node[path[path.length - 1]] = {
+      $type: "gradient",
+      $value: p.stops!.map((g) => ({
+        color: g.color.startsWith("{") ? toAlias(g.color) : g.color,
+        position: g.position,
+      })),
+      $extensions: { "com.figma": { code, type: "linear", angle: p.angle } },
+    }
+    n++
+  }
+  mkdirSync(join(OUT_DIR, "styles"), { recursive: true })
+  const out = join(OUT_DIR, "styles", "gradients.json")
+  writeFileSync(out, JSON.stringify(root, null, 2) + "\n")
+  console.log(`${out}: ${n} paint style (từ ${file})`)
+}
+
 const merged = new Map<string, { modes: string[]; rows: Row[]; total?: number; exportedAt: string }>()
 for (const file of files) {
   const parsed = JSON.parse(readFileSync(file, "utf8"))
   if ("styles" in parsed) {
     importStyles(parsed as RawStyles, file)
+    continue
+  }
+  if ("paints" in parsed) {
+    importPaints(parsed as RawPaints, file)
     continue
   }
   const raw = parsed as RawExport
