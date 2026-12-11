@@ -32,7 +32,9 @@ Cập nhật 11/12/2026 (phiên 6).
   - PR #7 chờ Linh merge (lệnh merge của Claude bị công cụ kiểm tra tự động chặn).
   - Trang docs Shadows (`/docs/shadows`): 8 shadow, 11 focus ring, 4 backdrop blur; dữ liệu `src/lib/generated/effect-tokens.json` do `tokens:build` sinh. PR xếp chồng trên PR #7. Trang có mẫu focus trên nút, ô nhập thật (bấm Tab) và ghi chú bóng ở chế độ tối.
   - Docs site có thanh mục lục bên trái (`src/app/docs/layout.tsx`, `DocsNav`); mục lục khai báo một chỗ ở `DOCS_NAV` (`src/lib/site.ts`), trang `/docs` dùng chung. Trang mới: chỉ cần thêm vào `DOCS_NAV`; `tests/pages.ts` lấy danh sách từ đó, `tests/nav.spec.ts` báo lỗi nếu có trang dưới `src/app/docs` chưa vào mục lục.
-  - Button F5 bước 1, 2: bảng ánh xạ prop ở `docs/mapping/button.md` chờ Linh duyệt; 5 điểm Figma FB-18 đến FB-22. Lưu ý: kế hoạch ghi Badge thử quy trình trước, Button sau; Linh duyệt làm Button luôn (11/12/2026).
+  - Button F5 bước 1, 2: bảng ánh xạ prop ở `docs/mapping/button.md`, Linh duyệt (mặc định md, bỏ prop `show*`). Lưu ý: kế hoạch ghi Badge thử quy trình trước, Button sau; Linh duyệt làm Button luôn (11/12/2026).
+  - CS-017: description 13 component hết mã hoá lặp (FB-18), description Button khớp style mới (FB-19), blur overlay 24 (FB-20), paint style `Gradient/overlay-border` và token `--gradient-overlay-border` (FB-21); FB-22 đóng (không phải lỗi); mở FB-23 (Icon button, Close button overlay còn kẹo bóng).
+  - Button F5 bước 4: `registry/healing/ui/button.tsx` (client) + `button-variants.ts` (style, gọi được từ server), trang `/docs/button`. Chờ Linh duyệt bằng mắt; chưa có `registry.json` (Giai đoạn 4).
   - Trang docs Typography (`/docs/typography`): 18 cỡ chữ, độ đậm, chữ mã; số px đọc từ trình duyệt nên thấy cỡ display đổi theo breakpoint. Paint style gradient xuất sang code: `export-paints.js` → `gradients.css`.
 - Phiên 11/12/2026 (phiên 1): tách bộ khởi động v04 thành tài liệu; rà Figma; `docs/figma-map.md` 396 dòng Planned; `FIGMA_FEEDBACK.md` 12 mục (6 đã sửa).
 
@@ -83,7 +85,7 @@ Cập nhật 11/12/2026 (phiên 6).
 
 Giai đoạn 1 (Token), theo thứ tự:
 
-1. Khi dựng Button: viền nền đậm dùng `--gradient-skeuomorphic-border` (đã có trong `gradients.css`).
+1. Button bước 6: trang duyệt Figma và code đặt cạnh nhau, Linh bấm Ổn / Cần sửa.
 2. Trang docs Typography, Spacing, Radius, Shadow (Colors xong; shadow, focus ring, blur đã có token và class).
 3. Cập nhật trang 📘 Code sync (Trạng thái code, Đồng bộ) sau mỗi PR.
 4. Giai đoạn 1b: Badge đi trọn 6 bước F5.

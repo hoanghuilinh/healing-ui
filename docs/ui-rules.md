@@ -34,6 +34,8 @@ Sửa file này trước, rồi mới code. Tách từ `docs/archive/healing-ui-
 - Import icon từ bất kỳ đâu ngoài `@healing-icons/react`. `shadcn add` tự chèn `lucide-react`: đổi ngay.
 - Chép component ra bản thứ hai để có biến thể mới. Thêm variant vào `cva` trong file gốc.
 - Mọi ngoại lệ phải ghi vào file này kèm lý do.
+- Ngoại lệ (11/12/2026, Button): `data-disabled:opacity-50` cho cả nút disabled (WCAG không đòi tương phản cho phần tử disabled; theo Figma). Icon trên nút nền đậm `opacity-60` (hover, active 70) theo Figma: icon đi kèm chữ nên chỉ trang trí, chữ vẫn đạt 4.5:1.
+- Viền nút vẽ bằng lớp `::before` nằm trong nút (như stroke INSIDE của Figma), không dùng `border` (làm nút rộng thêm).
 
 ## B3. Ánh xạ Figma sang API component (đổi ở v03: theo Figma)
 
