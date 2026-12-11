@@ -1,0 +1,163 @@
+[
+  {
+    "figma": "Shadows/Base/shadow-xs",
+    "group": "Shadow",
+    "cssVar": "--shadow-xs",
+    "className": "shadow-xs",
+    "css": "0 1px 2px 0 var(--color-shadow-dark-xs)"
+  },
+  {
+    "figma": "Shadows/Base/shadow-xs-skeuomorphic",
+    "group": "Shadow",
+    "cssVar": "--shadow-xs-skeuomorphic",
+    "className": "shadow-xs-skeuomorphic",
+    "css": "inset 0 0 0 1px var(--color-shadow-dark-skeuomorphic-inner-border), inset 0 -2px 0 0 var(--color-shadow-dark-skeuomorphic-inner), 0 1px 2px 0 var(--color-shadow-dark-xs)"
+  },
+  {
+    "figma": "Shadows/Base/shadow-sm",
+    "group": "Shadow",
+    "cssVar": "--shadow-sm",
+    "className": "shadow-sm",
+    "css": "0 1px 3px 0 var(--color-shadow-dark-sm-01), 0 1px 2px -1px var(--color-shadow-dark-sm-02)"
+  },
+  {
+    "figma": "Shadows/Base/shadow-md",
+    "group": "Shadow",
+    "cssVar": "--shadow-md",
+    "className": "shadow-md",
+    "css": "0 4px 6px -1px var(--color-shadow-dark-md-01), 0 2px 4px -2px var(--color-shadow-dark-md-02)"
+  },
+  {
+    "figma": "Shadows/Base/shadow-lg",
+    "group": "Shadow",
+    "cssVar": "--shadow-lg",
+    "className": "shadow-lg",
+    "css": "0 12px 16px -4px var(--color-shadow-dark-lg-01), 0 4px 6px -2px var(--color-shadow-dark-lg-02), 0 2px 2px -1px var(--color-shadow-dark-lg-03)"
+  },
+  {
+    "figma": "Shadows/Base/shadow-xl",
+    "group": "Shadow",
+    "cssVar": "--shadow-xl",
+    "className": "shadow-xl",
+    "css": "0 20px 24px -4px var(--color-shadow-dark-xl-01), 0 8px 8px -4px var(--color-shadow-dark-xl-02), 0 3px 3px -1.5px var(--color-shadow-dark-xl-03)"
+  },
+  {
+    "figma": "Shadows/Base/shadow-2xl",
+    "group": "Shadow",
+    "cssVar": "--shadow-2xl",
+    "className": "shadow-2xl",
+    "css": "0 24px 48px -12px var(--color-shadow-dark-2xl-01), 0 4px 4px -2px var(--color-shadow-dark-2xl-02)"
+  },
+  {
+    "figma": "Shadows/Base/shadow-3xl",
+    "group": "Shadow",
+    "cssVar": "--shadow-3xl",
+    "className": "shadow-3xl",
+    "css": "0 32px 64px -12px var(--color-shadow-dark-3xl-01), 0 5px 5px -2.5px var(--color-shadow-dark-3xl-02)"
+  },
+  {
+    "figma": "Focus rings/focus-ring",
+    "group": "Focus ring",
+    "cssVar": "--shadow-focus-ring",
+    "className": "shadow-focus-ring",
+    "css": "0 0 0 2px var(--color-bg-primary), 0 0 0 4px var(--color-focus-ring)"
+  },
+  {
+    "figma": "Focus rings/focus-ring-shadow-xs",
+    "group": "Focus ring",
+    "cssVar": "--shadow-focus-ring-shadow-xs",
+    "className": "shadow-focus-ring-shadow-xs",
+    "css": "0 1px 2px 0 var(--color-shadow-dark-xs), 0 0 0 2px var(--color-bg-primary), 0 0 0 4px var(--color-focus-ring)"
+  },
+  {
+    "figma": "Focus rings/focus-ring-shadow-xs-skeuomorphic",
+    "group": "Focus ring",
+    "cssVar": "--shadow-focus-ring-shadow-xs-skeuomorphic",
+    "className": "shadow-focus-ring-shadow-xs-skeuomorphic",
+    "css": "inset 0 0 0 1px var(--color-shadow-dark-skeuomorphic-inner-border), inset 0 -2px 0 0 var(--color-shadow-dark-skeuomorphic-inner), 0 1px 2px 0 var(--color-shadow-dark-xs), 0 0 0 2px var(--color-bg-primary), 0 0 0 4px var(--color-focus-ring)"
+  },
+  {
+    "figma": "Focus rings/focus-ring-shadow-sm",
+    "group": "Focus ring",
+    "cssVar": "--shadow-focus-ring-shadow-sm",
+    "className": "shadow-focus-ring-shadow-sm",
+    "css": "0 1px 3px 0 var(--color-shadow-dark-sm-01), 0 1px 2px 0 var(--color-shadow-dark-sm-02), 0 0 0 2px var(--color-bg-primary), 0 0 0 4px var(--color-focus-ring)"
+  },
+  {
+    "figma": "Focus rings/focus-ring-error",
+    "group": "Focus ring",
+    "cssVar": "--shadow-focus-ring-error",
+    "className": "shadow-focus-ring-error",
+    "css": "0 0 0 2px var(--color-bg-primary), 0 0 0 4px var(--color-focus-ring-error)"
+  },
+  {
+    "figma": "Focus rings/focus-ring-error-shadow-xs",
+    "group": "Focus ring",
+    "cssVar": "--shadow-focus-ring-error-shadow-xs",
+    "className": "shadow-focus-ring-error-shadow-xs",
+    "css": "0 1px 2px 0 var(--color-shadow-dark-xs), 0 0 0 2px var(--color-bg-primary), 0 0 0 4px var(--color-focus-ring-error)"
+  },
+  {
+    "figma": "Focus rings/focus-ring-error-shadow-xs-skeuomorphic",
+    "group": "Focus ring",
+    "cssVar": "--shadow-focus-ring-error-shadow-xs-skeuomorphic",
+    "className": "shadow-focus-ring-error-shadow-xs-skeuomorphic",
+    "css": "inset 0 0 0 1px var(--color-shadow-dark-skeuomorphic-inner-border), inset 0 -2px 0 0 var(--color-shadow-dark-skeuomorphic-inner), 0 1px 2px 0 var(--color-shadow-dark-xs), 0 0 0 2px var(--color-bg-primary), 0 0 0 4px var(--color-focus-ring-error)"
+  },
+  {
+    "figma": "Focus rings/focus-ring-inverse",
+    "group": "Focus ring",
+    "cssVar": "--shadow-focus-ring-inverse",
+    "className": "shadow-focus-ring-inverse",
+    "css": "0 0 0 2px var(--color-bg-primary), 0 0 0 4px var(--color-focus-ring-inverse)"
+  },
+  {
+    "figma": "Focus rings/focus-ring-inverse-shadow-xs",
+    "group": "Focus ring",
+    "cssVar": "--shadow-focus-ring-inverse-shadow-xs",
+    "className": "shadow-focus-ring-inverse-shadow-xs",
+    "css": "0 1px 2px 0 var(--color-shadow-dark-xs), 0 0 0 2px var(--color-bg-primary), 0 0 0 4px var(--color-focus-ring-inverse)"
+  },
+  {
+    "figma": "Focus rings/focus-ring-inverse-shadow-xs-skeuomorphic",
+    "group": "Focus ring",
+    "cssVar": "--shadow-focus-ring-inverse-shadow-xs-skeuomorphic",
+    "className": "shadow-focus-ring-inverse-shadow-xs-skeuomorphic",
+    "css": "inset 0 0 0 1px var(--color-shadow-dark-skeuomorphic-inner-border), inset 0 -2px 0 0 var(--color-shadow-dark-skeuomorphic-inner), 0 1px 2px 0 var(--color-shadow-dark-xs), 0 0 0 2px var(--color-bg-primary), 0 0 0 4px var(--color-focus-ring-inverse)"
+  },
+  {
+    "figma": "Focus rings/focus-ring-neutral-shadow-xs-skeuomorphic",
+    "group": "Focus ring",
+    "cssVar": "--shadow-focus-ring-neutral-shadow-xs-skeuomorphic",
+    "className": "shadow-focus-ring-neutral-shadow-xs-skeuomorphic",
+    "css": "inset 0 0 0 1px var(--color-shadow-dark-skeuomorphic-inner-border), inset 0 -2px 0 0 var(--color-shadow-dark-skeuomorphic-inner), 0 1px 2px 0 var(--color-shadow-dark-xs), 0 0 0 2px var(--color-bg-primary), 0 0 0 4px var(--color-focus-ring)"
+  },
+  {
+    "figma": "Backdrop blurs/backdrop-blur-sm",
+    "group": "Backdrop blur",
+    "cssVar": "--blur-sm",
+    "className": "backdrop-blur-sm",
+    "css": "4px"
+  },
+  {
+    "figma": "Backdrop blurs/backdrop-blur-md",
+    "group": "Backdrop blur",
+    "cssVar": "--blur-md",
+    "className": "backdrop-blur-md",
+    "css": "8px"
+  },
+  {
+    "figma": "Backdrop blurs/backdrop-blur-lg",
+    "group": "Backdrop blur",
+    "cssVar": "--blur-lg",
+    "className": "backdrop-blur-lg",
+    "css": "12px"
+  },
+  {
+    "figma": "Backdrop blurs/backdrop-blur-xl",
+    "group": "Backdrop blur",
+    "cssVar": "--blur-xl",
+    "className": "backdrop-blur-xl",
+    "css": "20px"
+  }
+]
