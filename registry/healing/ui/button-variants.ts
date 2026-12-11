@@ -6,8 +6,9 @@ import { cva, type VariantProps } from "class-variance-authority"
 const RIM =
   "before:pointer-events-none before:absolute before:inset-0 before:rounded-[inherit] before:content-['']"
 // Viền gradient: nền gradient trên ::before, mask chừa lại phần viền.
+// Dùng longhand: shorthand `mask` đặt lại mask-composite về add, làm gradient phủ cả nút.
 const RIM_GRADIENT =
-  "before:[mask:linear-gradient(black,black)_content-box,linear-gradient(black,black)] before:[mask-composite:exclude]"
+  "before:[mask-image:linear-gradient(black,black),linear-gradient(black,black)] before:[mask-clip:content-box,border-box] before:[mask-composite:exclude]"
 // Icon trên nền đậm mờ 0,6 (hover, active 0,7) ở mọi state, theo Figma.
 const SOLID_ICON =
   "[&_[data-slot=button-icon]]:opacity-60 hover:[&_[data-slot=button-icon]]:opacity-70 active:[&_[data-slot=button-icon]]:opacity-70"
