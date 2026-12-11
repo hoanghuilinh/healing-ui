@@ -1,0 +1,81 @@
+# Button: bảng ánh xạ prop (F5 bước 1, 2)
+
+Đọc set [Button 3287:427074](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=3287-427074) ngày 11/12/2026: 576 biến thể, mặc định `size=2xs, hierarchy=primary, state=default, tone=default`. Linh duyệt 11/12/2026 (mặc định `md`, bỏ prop `show*`). Figma đã sửa FB-18 đến FB-21 (CS-017); FB-22 chờ Linh xác nhận, code làm theo Figma.
+
+## API
+
+```tsx
+<Button size="md" hierarchy="secondary" tone="danger" iconLeading={<IconTrash />}>
+  Delete project
+</Button>
+```
+
+| Figma | Kiểu | Code | Ghi chú |
+|---|---|---|---|
+| `size` 2xs · xs · sm · md · lg · xl | VARIANT | `size?: "2xs" \| "xs" \| "sm" \| "md" \| "lg" \| "xl"` | Mặc định code `md` (Figma mặc định 2xs chỉ vì kéo từ Assets ra là cỡ nhỏ nhất; description ghi "thường dùng md"). Lệch có chủ đích, ghi trong docs |
+| `hierarchy` primary · primary-neutral · secondary · secondary-brand · secondary-subtle · tertiary · tertiary-brand · elevated · glass · overlay · overlay-light · overlay-ghost | VARIANT | `hierarchy?:` union 12 giá trị, đúng thứ tự Figma | Mặc định `primary` như Figma |
+| `tone` default · danger | VARIANT | `tone?: "default" \| "danger"` | danger chỉ có ở primary, secondary, secondary-subtle, tertiary: TypeScript báo lỗi khi ghép sai (union có điều kiện) |
+| `state` default · hover · focused · active | VARIANT | CSS: `hover:`, `focus-visible:`, `active:` | Không thành prop (B3) |
+| `state` disabled | VARIANT | `disabled?: boolean` | Thẻ `<button disabled>`; Base UI `focusableWhenDisabled` khi cần giải thích lý do (description: "ưu tiên để bấm được rồi báo lỗi") |
+| `state` loading | VARIANT | `loading?: boolean` | `aria-busy="true"`, chặn bấm; hiện `spinner` thay icon trái |
+| `label` | TEXT | `children` | Nội dung chính (B3) |
+| `showIconLeading` + `iconLeading` | BOOLEAN + INSTANCE_SWAP | `iconLeading?: ReactNode` | Truyền icon là hiện, không cần prop `show*` riêng (B3 cho phép) |
+| `showIconTrailing` + `iconTrailing` | BOOLEAN + INSTANCE_SWAP | `iconTrailing?: ReactNode` | Như trên |
+| `showLoadingText` | BOOLEAN | `showLoadingText?: boolean` (mặc định `true`) | `false`: chỉ còn spinner, tên đọc là `loadingLabel` |
+| `loadingLabel` | TEXT | `loadingLabel?: string` (mặc định "Loading...") | Dùng làm chữ khi loading và tên truy cập |
+| (không có) | | `render` của Base UI | Nút điều hướng dùng `<a>` nhưng giữ hình (description A11y); Base UI `Button` có `render={<a href="…" />}` |
+
+Không có prop `fullWidth`: dùng `className="w-full"` (description: chỉ từ md trở lên).
+
+## Kích thước (biến đã gắn)
+
+| size | Cao | Padding x / y | Khoảng cách | Bo góc | Chữ | Icon |
+|---|---|---|---|---|---|---|
+| 2xs | 28 | `--button-padding-x-2xs` / `-y-2xs` | `--spacing-xs` | `--button-radius-sm` | Text sm/Semibold | 16 |
+| xs | 32 | `--button-padding-x-xs` / `-y-xs` | `--spacing-xs` | `--button-radius-md` | Text sm/Semibold | 16 |
+| sm | 36 | `--button-padding-x-sm` / `-y-sm` | `--spacing-xs` | `--button-radius-md` | Text sm/Semibold | 20 |
+| md | 40 | `--button-padding-x-md` / `-y-md` | `--spacing-xs` | `--button-radius-lg` | Text sm/Semibold | 20 |
+| lg | 44 | `--button-padding-x-lg` / `-y-lg` | `--spacing-sm` | `--button-radius-xl` | Text md/Semibold | 20 |
+| xl | 48 | `--button-padding-x-xl` / `-y-xl` | `--spacing-sm` | `--button-radius-xl` | Text md/Semibold | 20 |
+
+Biến `Button/padding-*`, `Button/radius-*` nằm ở 4.1 Spacing, 4.2 Radius (không thuộc 4.7 Button đã Archive), đã có trong `dimension.css`, `radius.css`; mode Ultra rounded của 4.2 cho nút bo tròn. Chữ có thêm `labelWrapper` padding 2 px hai bên (biến đã gắn). Chiều cao do padding + cao dòng tạo ra, code đặt thêm `h-(--control-height-*)` cho chắc (cùng cao với Input, Select cùng size).
+
+## Màu và style theo hierarchy (size md)
+
+| hierarchy + tone | Nền (hover / active) | Viền | Bóng | Chữ | Focus |
+|---|---|---|---|---|---|
+| primary | `bg-brand-solid` (`_hover` / `_pressed`) | gradient `--gradient-skeuomorphic-border` 2 px | `shadow-xs-skeuomorphic` | `text-on-brand-solid` | `shadow-focus-ring-shadow-xs-skeuomorphic` |
+| primary + danger | `bg-error-solid` (`_hover` / `_pressed`) | như trên | như trên | `text-white` | `shadow-focus-ring-error-shadow-xs-skeuomorphic` |
+| primary-neutral | `bg-inverse-solid` (`_hover` / `_pressed`) | như trên | như trên | `text-primary-on-inverse` | `shadow-focus-ring-shadow-xs-skeuomorphic` |
+| secondary | `bg-primary` (`bg-primary-hover` / `_pressed`) | `border-primary` 1 px | `shadow-xs-skeuomorphic` | `text-secondary` | như primary |
+| secondary + danger | `bg-primary` (`bg-error-primary` / `bg-error-secondary`) | `border-error-subtle` | như trên | `text-error-primary` | error |
+| secondary-brand | `bg-brand-primary` (`bg-brand-secondary` / `_pressed`) | `border-brand-subtle` | như trên | `text-brand-secondary` | như primary |
+| secondary-subtle | `bg-tertiary` (`_hover` / `_pressed`) | không | không | `text-secondary` | `shadow-focus-ring` |
+| secondary-subtle + danger | `bg-error-primary` (`bg-error-secondary` / `_pressed`) | không | không | `text-error-primary` | `shadow-focus-ring-error` |
+| tertiary | trong suốt (`bg-primary-hover` / `_pressed`) | không | không | `text-tertiary` | `shadow-focus-ring` |
+| tertiary + danger | trong suốt (`bg-error-primary` / `bg-error-secondary`) | không | không | `text-error-primary` | `shadow-focus-ring-error` |
+| tertiary-brand | trong suốt (`bg-brand-primary` / `bg-brand-secondary`) | không | không | `text-brand-secondary` | `shadow-focus-ring` |
+| elevated | `bg-primary` (`_hover` / `_pressed`) | `border-secondary` | `shadow-md` (hover `shadow-lg`) | `text-secondary` | `shadow-focus-ring-shadow-sm` |
+| glass | `bg-alpha-white-80` (90 / 70) | `border-image` | `backdrop-blur-lg shadow-lg` | `text-secondary` | thêm `focus-ring` |
+| overlay | `bg-overlay-control` (`_hover` / `_pressed`) | `--gradient-overlay-border` (paint style `Gradient/overlay-border`) | `backdrop-blur-lg` | `text-white` | `focus-ring-inverse` |
+| overlay-light | `bg-overlay-control-light` (`_hover` / `_pressed`) | như overlay | như overlay | `text-black` | `focus-ring-inverse` |
+| overlay-ghost | trong suốt (`bg-overlay-control` / `_hover`, hover có blur) | hover như overlay | hover blur | `text-white` | `focus-ring-inverse` |
+
+- Viền gradient (nền đậm): CSS không có `border` gradient bo góc, nên dùng lớp giả `::before` có `background: var(--gradient-skeuomorphic-border)` và `mask` để chỉ chừa viền 2 px (control dưới 24 px: 1 px). Chiều cao không đổi vì viền nằm trong (INSIDE).
+- disabled: cả nút `opacity: 0.5`, icon thêm 0.6 (FB-22). WCAG không yêu cầu tương phản cho phần tử disabled, nên B2 (cấm làm nhạt chữ bằng opacity) có ngoại lệ ở đây: ghi vào `ui-rules.md` khi code.
+- loading: lớp `spinner` thay `iconLeading`; dùng component Button loading icon (8993:429278, cùng đợt 2).
+
+## Bàn phím, a11y (APG Button)
+
+- `Enter`, `Space` kích hoạt (thẻ `<button>` có sẵn). `type="button"` mặc định để không tự gửi form; muốn gửi thì `type="submit"`.
+- Tên truy cập là chữ hiển thị; nút chỉ có icon dùng Icon button (không phải Button).
+- loading: `aria-busy="true"`; `showLoadingText=false` thì tên đọc là `loadingLabel`.
+- active chỉ là phản hồi khi nhấn; nút bật tắt dùng Toggle hoặc `aria-pressed`.
+- Vùng bấm dưới 24 px (2xs là 28 nên đạt).
+
+## Quyết định (Linh duyệt 11/12/2026)
+
+1. Mặc định `size` trong code là `md` (Figma 2xs).
+2. Bỏ `showIconLeading`/`showIconTrailing` trong code: truyền icon là hiện.
+3. FB-18 đến FB-21 đã sửa trong Figma (CS-017); FB-20 theo hướng (a), blur 24.
+4. FB-22 (icon disabled nhạt hơn chữ): chưa có câu trả lời, code làm theo Figma.
