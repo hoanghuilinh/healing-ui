@@ -1,6 +1,6 @@
 # Button: bảng ánh xạ prop (F5 bước 1, 2)
 
-Đọc set [Button 3287:427074](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=3287-427074) ngày 11/12/2026: 576 biến thể, mặc định `size=2xs, hierarchy=primary, state=default, tone=default`. Linh duyệt 11/12/2026 (mặc định `md`, bỏ prop `show*`). Figma đã sửa FB-18 đến FB-21 (CS-017); FB-22 chờ Linh xác nhận, code làm theo Figma.
+Đọc set [Button 3287:427074](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=3287-427074) ngày 11/12/2026: 576 biến thể, mặc định `size=2xs, hierarchy=primary, state=default, tone=default`. Linh duyệt 11/12/2026 (mặc định `md`, bỏ prop `show*`). Figma đã sửa FB-18 đến FB-21 (CS-017); FB-22 đóng: không phải lỗi (xem mục Màu). Code: `registry/healing/ui/button.tsx`, style `button-variants.ts`, trang `/docs/button`.
 
 ## API
 
@@ -23,7 +23,7 @@
 | `showIconTrailing` + `iconTrailing` | BOOLEAN + INSTANCE_SWAP | `iconTrailing?: ReactNode` | Như trên |
 | `showLoadingText` | BOOLEAN | `showLoadingText?: boolean` (mặc định `true`) | `false`: chỉ còn spinner, tên đọc là `loadingLabel` |
 | `loadingLabel` | TEXT | `loadingLabel?: string` (mặc định "Loading...") | Dùng làm chữ khi loading và tên truy cập |
-| (không có) | | `render` của Base UI | Nút điều hướng dùng `<a>` nhưng giữ hình (description A11y); Base UI `Button` có `render={<a href="…" />}` |
+| (không có) | | `buttonVariants` | Link có hình nút: `<a className={buttonVariants({…})}>`. Base UI cấm render `<a>` qua `Button` (thẻ `a` có ngữ nghĩa riêng). `buttonVariants` ở file riêng không "use client" để trang server gọi được |
 
 Không có prop `fullWidth`: dùng `className="w-full"` (description: chỉ từ md trở lên).
 
@@ -62,8 +62,9 @@ Biến `Button/padding-*`, `Button/radius-*` nằm ở 4.1 Spacing, 4.2 Radius (
 | overlay-ghost | trong suốt (`bg-overlay-control` / `_hover`, hover có blur) | hover như overlay | hover blur | `text-white` | `focus-ring-inverse` |
 
 - Viền gradient (nền đậm): CSS không có `border` gradient bo góc, nên dùng lớp giả `::before` có `background: var(--gradient-skeuomorphic-border)` và `mask` để chỉ chừa viền 2 px (control dưới 24 px: 1 px). Chiều cao không đổi vì viền nằm trong (INSIDE).
-- disabled: cả nút `opacity: 0.5`, icon thêm 0.6 (FB-22). WCAG không yêu cầu tương phản cho phần tử disabled, nên B2 (cấm làm nhạt chữ bằng opacity) có ngoại lệ ở đây: ghi vào `ui-rules.md` khi code.
-- loading: lớp `spinner` thay `iconLeading`; dùng component Button loading icon (8993:429278, cùng đợt 2).
+- Icon trên nền đậm (primary, primary-neutral, primary + danger) mờ 0,6, hover và active 0,7, ở mọi state (đọc lại 11/12/2026; FB-22 hiểu nhầm là riêng disabled). disabled: cả nút `opacity: 0.5`. Hai ngoại lệ B2 đã ghi vào `ui-rules.md`.
+- Viền: mọi viền vẽ bằng `::before` nằm trong nút (như stroke INSIDE), nên viền 1 px không làm nút rộng thêm 2 px.
+- loading: spinner thay cả hai icon, chữ là `loadingLabel`, nút rõ 100% (không mờ như disabled). Spinner dùng `Loader6Icon` (cung 1/4) của [HL] Icons xoay bằng `motion-safe:animate-spin`; Figma Button loading icon (8993:429278) có thêm vòng nền mờ mà bộ icon chưa có.
 
 ## Bàn phím, a11y (APG Button)
 
@@ -78,4 +79,4 @@ Biến `Button/padding-*`, `Button/radius-*` nằm ở 4.1 Spacing, 4.2 Radius (
 1. Mặc định `size` trong code là `md` (Figma 2xs).
 2. Bỏ `showIconLeading`/`showIconTrailing` trong code: truyền icon là hiện.
 3. FB-18 đến FB-21 đã sửa trong Figma (CS-017); FB-20 theo hướng (a), blur 24.
-4. FB-22 (icon disabled nhạt hơn chữ): chưa có câu trả lời, code làm theo Figma.
+4. FB-22 đóng: icon mờ 0,6 trên nền đậm ở mọi state, không riêng disabled.

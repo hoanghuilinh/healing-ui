@@ -1,0 +1,142 @@
+import { cva, type VariantProps } from "class-variance-authority"
+
+// Style của Button, tách khỏi button.tsx (client) để trang server gọi được buttonVariants, ví dụ cho thẻ a có hình nút.
+// Figma: Button (3287:427074). Bảng ánh xạ: docs/mapping/button.md.
+// Viền vẽ bằng lớp ::before nằm trong nút (như stroke INSIDE của Figma) nên không đổi kích thước nút.
+const RIM =
+  "before:pointer-events-none before:absolute before:inset-0 before:rounded-[inherit] before:content-['']"
+// Viền gradient: nền gradient trên ::before, mask chừa lại phần viền.
+const RIM_GRADIENT =
+  "before:[mask:linear-gradient(black,black)_content-box,linear-gradient(black,black)] before:[mask-composite:exclude]"
+// Icon trên nền đậm mờ 0,6 (hover, active 0,7) ở mọi state, theo Figma.
+const SOLID_ICON =
+  "[&_[data-slot=button-icon]]:opacity-60 hover:[&_[data-slot=button-icon]]:opacity-70 active:[&_[data-slot=button-icon]]:opacity-70"
+
+const buttonVariants = cva(
+  [
+    "relative isolate inline-flex shrink-0 cursor-pointer items-center justify-center font-semibold whitespace-nowrap select-none",
+    "transition-[background-color,color,box-shadow,opacity] duration-100 outline-none motion-reduce:transition-none",
+    "data-disabled:pointer-events-none data-disabled:not-data-loading:opacity-50",
+    "[&_svg]:shrink-0",
+    RIM,
+  ],
+  {
+    variants: {
+      size: {
+        "2xs":
+          "h-(--control-height-2xs) gap-xs rounded-(--button-radius-sm) px-(--button-padding-x-2xs) py-(--button-padding-y-2xs) text-sm [&_svg]:size-4",
+        xs: "h-(--control-height-xs) gap-xs rounded-(--button-radius-md) px-(--button-padding-x-xs) py-(--button-padding-y-xs) text-sm [&_svg]:size-4",
+        sm: "h-(--control-height-sm) gap-xs rounded-(--button-radius-md) px-(--button-padding-x-sm) py-(--button-padding-y-sm) text-sm [&_svg]:size-5",
+        md: "h-(--control-height-md) gap-xs rounded-(--button-radius-lg) px-(--button-padding-x-md) py-(--button-padding-y-md) text-sm [&_svg]:size-5",
+        lg: "h-(--control-height-lg) gap-sm rounded-(--button-radius-xl) px-(--button-padding-x-lg) py-(--button-padding-y-lg) text-md [&_svg]:size-5",
+        xl: "h-(--control-height-xl) gap-sm rounded-(--button-radius-xl) px-(--button-padding-x-xl) py-(--button-padding-y-xl) text-md [&_svg]:size-5",
+      },
+      hierarchy: {
+        primary: [
+          "bg-brand-solid text-on-brand-solid hover:bg-brand-solid-hover active:bg-brand-solid-pressed",
+          "shadow-xs-skeuomorphic focus-visible:shadow-focus-ring-shadow-xs-skeuomorphic",
+          "before:bg-(image:--gradient-skeuomorphic-border) before:p-xxs",
+          RIM_GRADIENT,
+          SOLID_ICON,
+        ],
+        "primary-neutral": [
+          "bg-inverse-solid text-primary-on-inverse hover:bg-inverse-solid-hover active:bg-inverse-solid-pressed",
+          "shadow-xs-skeuomorphic focus-visible:shadow-focus-ring-shadow-xs-skeuomorphic",
+          "before:bg-(image:--gradient-skeuomorphic-border) before:p-xxs",
+          RIM_GRADIENT,
+          SOLID_ICON,
+        ],
+        secondary: [
+          "bg-primary text-secondary before:border before:border-primary",
+          "hover:bg-primary-hover hover:text-secondary-hover active:bg-primary-pressed active:text-secondary-hover",
+          "shadow-xs-skeuomorphic focus-visible:shadow-focus-ring-shadow-xs-skeuomorphic data-disabled:not-data-loading:shadow-xs",
+        ],
+        "secondary-brand": [
+          "bg-brand-primary text-brand-secondary before:border before:border-brand-subtle",
+          "hover:bg-brand-secondary hover:text-brand-secondary-hover active:bg-brand-primary-pressed active:text-brand-primary",
+          "shadow-xs-skeuomorphic focus-visible:shadow-focus-ring-shadow-xs-skeuomorphic data-disabled:not-data-loading:shadow-xs",
+        ],
+        "secondary-subtle": [
+          "bg-tertiary text-secondary hover:bg-tertiary-hover hover:text-secondary-hover",
+          "focus-visible:shadow-focus-ring active:bg-tertiary-pressed active:text-secondary-hover",
+        ],
+        tertiary: [
+          "bg-transparent text-tertiary hover:bg-primary-hover hover:text-tertiary-hover",
+          "focus-visible:bg-primary focus-visible:shadow-focus-ring active:bg-primary-pressed active:text-tertiary-hover",
+        ],
+        "tertiary-brand": [
+          "bg-transparent text-brand-secondary hover:bg-brand-primary hover:text-brand-secondary-hover",
+          "focus-visible:bg-primary focus-visible:shadow-focus-ring active:bg-brand-secondary active:text-brand-secondary-hover",
+        ],
+        elevated: [
+          "bg-primary text-secondary before:border before:border-secondary",
+          "hover:bg-primary-hover hover:text-secondary-hover active:bg-primary-pressed active:text-secondary-hover",
+          "shadow-md hover:shadow-lg focus-visible:shadow-focus-ring-shadow-sm active:shadow-md",
+        ],
+        glass: [
+          "bg-alpha-white-80 text-secondary backdrop-blur-lg before:border before:border-image",
+          "hover:bg-alpha-white-90 hover:text-secondary-hover active:bg-alpha-white-70 active:text-secondary-hover",
+          "shadow-lg focus-visible:shadow-[var(--shadow-focus-ring),var(--shadow-lg)]",
+        ],
+        overlay: [
+          "bg-overlay-control text-white backdrop-blur-lg hover:bg-overlay-control-hover active:bg-overlay-control-pressed",
+          "focus-visible:bg-overlay-control-hover focus-visible:shadow-focus-ring-inverse",
+          "before:bg-(image:--gradient-overlay-border) before:p-px",
+          RIM_GRADIENT,
+        ],
+        "overlay-light": [
+          "bg-overlay-control-light text-black backdrop-blur-lg hover:bg-overlay-control-light-hover active:bg-overlay-control-light-pressed",
+          "focus-visible:bg-overlay-control-light-hover focus-visible:shadow-focus-ring-inverse",
+          "before:bg-(image:--gradient-overlay-border) before:p-px",
+          RIM_GRADIENT,
+        ],
+        "overlay-ghost": [
+          "bg-transparent text-white hover:bg-overlay-control active:bg-overlay-control-hover",
+          "hover:backdrop-blur-lg focus-visible:bg-overlay-control focus-visible:shadow-focus-ring-inverse focus-visible:backdrop-blur-lg active:backdrop-blur-lg",
+          "before:bg-(image:--gradient-overlay-border) before:p-px before:opacity-0 hover:before:opacity-100 focus-visible:before:opacity-100 active:before:opacity-100",
+          RIM_GRADIENT,
+        ],
+      },
+      tone: {
+        default: "",
+        danger: "",
+      },
+    },
+    compoundVariants: [
+      {
+        hierarchy: "primary",
+        tone: "danger",
+        className:
+          "bg-error-solid text-white hover:bg-error-solid-hover focus-visible:shadow-focus-ring-error-shadow-xs-skeuomorphic active:bg-error-solid-pressed",
+      },
+      {
+        hierarchy: "secondary",
+        tone: "danger",
+        className:
+          "text-error-primary before:border-error-subtle hover:bg-error-primary hover:text-error-primary-hover focus-visible:shadow-focus-ring-error-shadow-xs-skeuomorphic active:bg-error-secondary active:text-error-primary-hover",
+      },
+      {
+        hierarchy: "secondary-subtle",
+        tone: "danger",
+        className:
+          "bg-error-primary text-error-primary hover:bg-error-secondary hover:text-error-primary-hover focus-visible:shadow-focus-ring-error active:bg-error-primary-pressed active:text-error-primary-hover",
+      },
+      {
+        hierarchy: "tertiary",
+        tone: "danger",
+        className:
+          "text-error-primary hover:bg-error-primary hover:text-error-primary-hover focus-visible:shadow-focus-ring-error active:bg-error-secondary active:text-error-primary-hover",
+      },
+    ],
+    defaultVariants: {
+      size: "md",
+      hierarchy: "primary",
+      tone: "default",
+    },
+  }
+)
+
+type ButtonVariantProps = VariantProps<typeof buttonVariants>
+
+export { buttonVariants }
+export type { ButtonVariantProps }
