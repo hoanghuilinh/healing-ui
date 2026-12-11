@@ -12,9 +12,10 @@
     "format": "prettier --write \"**/*.{ts,tsx}\"",
     "check:rules": "node --experimental-strip-types scripts/check-rules.ts",
     "test:a11y": "playwright test tests/a11y.spec.ts --trace off",
-    "check": "pnpm check:rules && pnpm lint && pnpm typecheck && pnpm build && pnpm test:a11y",
+    "check": "pnpm check:rules && pnpm tokens:contrast && pnpm lint && pnpm typecheck && pnpm build && pnpm test:a11y",
     "test:shots": "playwright test tests/shots.spec.ts --trace off",
-    "tokens:import": "node --experimental-strip-types scripts/tokens-import.ts"
+    "tokens:import": "node --experimental-strip-types scripts/tokens-import.ts",
+    "tokens:contrast": "node --experimental-strip-types scripts/tokens-contrast.ts --out docs/contrast.md"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
