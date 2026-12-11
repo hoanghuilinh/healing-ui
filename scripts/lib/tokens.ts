@@ -36,6 +36,8 @@ export function loadTokens(dir = "tokens"): Map<string, Collection> {
     const walk = (node: Record<string, unknown>, prefix: string[]) => {
       for (const [key, value] of Object.entries(node)) {
         if (key.startsWith("$") || !value || typeof value !== "object") continue
+        // Nhóm Archive trong Figma: biến không còn dùng, giữ lại để tra cứu; code bỏ qua (CS-010).
+        if (prefix.length === 0 && key === "Archive") continue
         const v = value as Record<string, unknown>
         const path = [...prefix, key]
         if ("$value" in v) {

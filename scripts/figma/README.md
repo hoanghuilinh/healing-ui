@@ -14,3 +14,13 @@ Chạy qua MCP `use_figma` trên file [HL] Design System (`RCHSdihNFoRAU45jXRv6J
 4. `git diff tokens/` để xem Figma đổi gì (CLAUDE.md A9).
 
 `7. Content` và hai collection `.Doc` không xuất.
+
+## Xuất effect style thành `tokens/styles/effects.json`
+
+1. Chạy nguyên `export-effects.js` (không cần thay gì; kết quả khoảng 10 KB). Chỉ lấy `Shadows/Base`, `Focus rings`, `Backdrop blurs` có dòng `Code: --…` trong description (docs/tokens-plan.md mục 5).
+2. Lưu kết quả ra file, rồi `pnpm tokens:import <file>` (nhận ra file effect nhờ khoá `styles`). Có thể truyền chung với các file Variables.
+3. `pnpm tokens:build` sinh `registry/healing/tokens/effects.css` và class `shadow-*`, `backdrop-blur-*`.
+
+## Nhóm Archive
+
+Biến có tên bắt đầu `Archive/` (ví dụ `Archive/Component colors/...`) vẫn xuất vào JSON để tra cứu, nhưng `tokens:build` và `tokens:contrast` bỏ qua.

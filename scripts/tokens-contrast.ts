@@ -181,7 +181,9 @@ const RULES: Rule[] = [
     id: "N3",
     label: "Control brand (checked) trên surface",
     min: 3,
-    fg: ["brand-control", "brand-control_hover"].map(b),
+    fg: ["brand-control", "brand-control_hover", "brand-control_pressed"].map(
+      b
+    ),
     bg: ["primary", "secondary", "secondary_hover"].map(b),
   },
   // border-warning, border-success chỉ là viền trang trí (Alert, thẻ trạng thái) đi kèm icon và chữ, không phải viền nhận diện control: không đo.
@@ -209,10 +211,8 @@ const RULES: Rule[] = [
 ]
 
 // Lỗi đã biết, đã ghi FIGMA_FEEDBACK: in cảnh báo, không làm hỏng lệnh. Sửa xong ở Figma thì xoá dòng ở đây.
-const KNOWN: { fg: string; bg: string; ref: string }[] = [
-  { fg: b("brand-control_hover"), bg: b("secondary"), ref: "FB-13" },
-  { fg: b("brand-control_hover"), bg: b("secondary_hover"), ref: "FB-13" },
-]
+// Rỗng từ CS-010 (FB-13 đã sửa trong Figma). Thêm cặp vào đây kèm mã FB khi chấp nhận lỗi tạm thời.
+const KNOWN: { fg: string; bg: string; ref: string }[] = []
 const knownOf = (fg: string, bg: string) =>
   KNOWN.find((k) => k.fg === fg && k.bg === bg)
 
@@ -230,6 +230,7 @@ const ZIPPED: Record<string, [string, string][]> = {
     [f("on-brand-solid"), b("brand-solid_hover")],
     [f("on-brand-control"), b("brand-control")],
     [f("on-brand-control"), b("brand-control_hover")],
+    [f("on-brand-control"), b("brand-control_pressed")],
     [f("primary_on-inverse"), b("inverse-solid")],
     [f("white"), b("error-solid")],
   ],

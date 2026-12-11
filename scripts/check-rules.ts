@@ -40,6 +40,12 @@ const RULES: Rule[] = [
     pattern: /\b(max|min)-w-(xxs|xs|sm|md|lg|xl|[0-9]+xl)\b/,
   },
   {
+    name: "Class màu dạng dài (viết text-primary, bg-primary, border-primary; tokens-plan mục 4)",
+    roots: ["registry/healing/ui", "src"],
+    ext: /\.tsx?$/,
+    pattern: /\b(text-text|bg-bg|border-border)-[a-z0-9]/,
+  },
+  {
     name: "lucide-react (chỉ dùng @healing-icons/react)",
     roots: ["registry", "src", "package.json"],
     ext: /./,

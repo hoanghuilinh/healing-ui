@@ -1,4 +1,5 @@
 // Ghi tokens/*.json (chuẩn DTCG) từ các file kết quả của scripts/figma/export-variables.js.
+// File kết quả của scripts/figma/export-effects.js (có khoá "styles") ghi ra tokens/styles/effects.json.
 // Cách dùng: node --experimental-strip-types scripts/tokens-import.ts <file1.json> <file2.json> ...
 // Mỗi collection một file; nhóm theo tên biến trong Figma (dấu "/").
 // Giá trị của mode mặc định (mode đầu tiên) nằm ở $value; mọi mode nằm ở $extensions["com.figma"].modes.
@@ -13,6 +14,19 @@ type FigmaValue =
 type Row = [string, string, string, string[], string, Record<string, FigmaValue>]
 type RawCollection = { name: string; modes: string[]; total?: number; variables: Row[] }
 type RawExport = { exportedAt: string; collections: RawCollection[] }
+type RawEffect = {
+  type: string
+  x?: number
+  y?: number
+  blur?: number
+  spread?: number
+  color?: string
+  radius?: number
+}
+type RawStyles = {
+  exportedAt: string
+  styles: { name: string; code: string; effects: RawEffect[] }[]
+}
 
 // Tên file và gốc đường dẫn alias cho từng collection. Collection mới phải thêm vào đây (build dừng nếu thiếu).
 const SLUG: Record<string, string> = {
@@ -68,9 +82,58 @@ if (files.length === 0) {
   process.exit(1)
 }
 
+// Effect style (tokens-plan mục 5): DTCG $type shadow, blur giữ bán kính Figma (tokens:build tự quy đổi).
+function importStyles(raw: RawStyles, file: string) {
+  const root: Record<string, unknown> = {
+    $extensions: { "com.figma": { source: "effect styles", exportedAt: raw.exportedAt } },
+  }
+  let n = 0
+  for (const s of raw.styles) {
+    const code = /^Code:\s*(--[a-z0-9-]+)\s*$/.exec(s.code)?.[1]
+    if (!code) continue // style ghép (backdrop blur + shadow) không có tên Code: bỏ qua
+    const path = s.name.split("/")
+    let node = root
+    for (const part of path.slice(0, -1)) {
+      node[part] ??= {}
+      node = node[part] as Record<string, unknown>
+    }
+    const blur = s.effects.find((e) => e.type === "BACKGROUND_BLUR" || e.type === "LAYER_BLUR")
+    const shadows = s.effects.filter((e) => e.type === "DROP_SHADOW" || e.type === "INNER_SHADOW")
+    if (blur && shadows.length) throw new Error(`${s.name}: vừa blur vừa shadow, chưa có cách xuất`)
+    node[path[path.length - 1]] = blur
+      ? {
+          $type: "dimension",
+          $value: { value: blur.radius, unit: "px" },
+          $extensions: { "com.figma": { code, effect: blur.type } },
+        }
+      : {
+          $type: "shadow",
+          $value: shadows.map((e) => ({
+            color: e.color!.startsWith("{") ? toAlias(e.color!) : e.color,
+            offsetX: { value: e.x, unit: "px" },
+            offsetY: { value: e.y, unit: "px" },
+            blur: { value: e.blur, unit: "px" },
+            spread: { value: e.spread, unit: "px" },
+            inset: e.type === "INNER_SHADOW",
+          })),
+          $extensions: { "com.figma": { code } },
+        }
+    n++
+  }
+  mkdirSync(join(OUT_DIR, "styles"), { recursive: true })
+  const out = join(OUT_DIR, "styles", "effects.json")
+  writeFileSync(out, JSON.stringify(root, null, 2) + "\n")
+  console.log(`${out}: ${n} effect style (từ ${file})`)
+}
+
 const merged = new Map<string, { modes: string[]; rows: Row[]; total?: number; exportedAt: string }>()
 for (const file of files) {
-  const raw = JSON.parse(readFileSync(file, "utf8")) as RawExport
+  const parsed = JSON.parse(readFileSync(file, "utf8"))
+  if ("styles" in parsed) {
+    importStyles(parsed as RawStyles, file)
+    continue
+  }
+  const raw = parsed as RawExport
   for (const c of raw.collections) {
     const entry = merged.get(c.name) ?? { modes: c.modes, rows: [], total: c.total, exportedAt: raw.exportedAt }
     entry.rows.push(...c.variables)

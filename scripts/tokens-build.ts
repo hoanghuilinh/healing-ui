@@ -6,7 +6,7 @@
 // - Brand, neutral: khối 3. Color khai báo lại trên [data-brand], [data-neutral], [data-theme] để khung con
 //   đổi chủ đề đúng như đặt mode trên frame trong Figma.
 // - Radius, font: [data-radius], [data-font]. Breakpoint: media query, mobile trước.
-import { mkdirSync, writeFileSync } from "node:fs"
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs"
 import { dirname, join } from "node:path"
 import {
   loadTokens,
@@ -121,6 +121,8 @@ const FONT_FALLBACK: Record<string, string> = {
 const SANS_FALLBACK =
   'ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif'
 
+const fontSlug = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")
+
 const rem = (px: number) => `${+(px / 16).toFixed(4)}rem`
 
 function unitFor(t: Token, n: number): string {
@@ -143,8 +145,9 @@ function value(t: Token, v: ModeValue): string {
   if (typeof v === "boolean")
     throw new Error(`Biến BOOLEAN không sang CSS: ${t.codeSyntax}`)
   if (t.type === "color") return v.toLowerCase()
+  // Móc --font-<tên>: app nạp font (next/font, @font-face tên băm) đặt biến này; không đặt thì dùng tên gốc.
   if (t.type === "fontFamily")
-    return `"${v}", ${FONT_FALLBACK[t.codeSyntax!.slice(2)] ?? SANS_FALLBACK}`
+    return `var(--font-${fontSlug(v)}, "${v}"), ${FONT_FALLBACK[t.codeSyntax!.slice(2)] ?? SANS_FALLBACK}`
   if (/^--font-weight-/.test(t.codeSyntax!))
     return String(fontWeight(v, t.codeSyntax!))
   return v
@@ -310,6 +313,58 @@ files["components/button.css"] =
       .join("\n")
 }
 
+// ---------- Effect style (tokens-plan mục 5): tokens/styles/effects.json ----------
+// Shadow: Figma xếp effect từ dưới lên, CSS box-shadow từ trên xuống, nên đảo thứ tự.
+// Màu shadow là biến 3. Color: khai báo trong SEMANTIC_SCOPE để khung con đổi chủ đề vẫn đúng.
+// Blur: bán kính Figma gấp đôi độ lệch chuẩn của CSS blur() (Dev Mode cũng chia 2).
+type Dim = { value: number; unit: string }
+type ShadowLayer = { color: string; offsetX: Dim; offsetY: Dim; blur: Dim; spread: Dim; inset: boolean }
+type EffectToken = { name: string; code: string; type: "shadow" | "dimension"; value: ShadowLayer[] | Dim }
+const EFFECTS_FILE = "tokens/styles/effects.json"
+const effects: EffectToken[] = []
+{
+  const walk = (node: Record<string, unknown>, path: string[]) => {
+    for (const [k, v] of Object.entries(node)) {
+      if (k.startsWith("$") || !v || typeof v !== "object") continue
+      const o = v as Record<string, unknown>
+      if ("$value" in o) {
+        const code = (o.$extensions as { "com.figma": { code: string } })["com.figma"].code
+        effects.push({ name: [...path, k].join("/"), code, type: o.$type as EffectToken["type"], value: o.$value as EffectToken["value"] })
+      } else walk(o, [...path, k])
+    }
+  }
+  walk(JSON.parse(readFileSync(EFFECTS_FILE, "utf8")), [])
+}
+const px = (d: Dim) => (d.value === 0 ? "0" : `${+d.value.toFixed(2)}${d.unit}`)
+const shadowCss = (layers: ShadowLayer[]) =>
+  [...layers]
+    .reverse()
+    .map((l) => {
+      const color =
+        typeof l.color === "string" && l.color.startsWith("{")
+          ? `var(${target(l.color).codeSyntax})`
+          : l.color
+      return `${l.inset ? "inset " : ""}${px(l.offsetX)} ${px(l.offsetY)} ${px(l.blur)} ${px(l.spread)} ${color}`
+    })
+    .join(", ")
+const effectCss = (e: EffectToken) =>
+  e.type === "shadow"
+    ? shadowCss(e.value as ShadowLayer[])
+    : px({ value: (e.value as Dim).value / 2, unit: "px" })
+const effectSeen = new Set<string>()
+for (const e of effects) {
+  if (!/^--(shadow|blur)-[a-z0-9-]+$/.test(e.code)) throw new Error(`${e.name}: tên Code sai dạng ${e.code}`)
+  if (effectSeen.has(e.code) || bySyntax.has(e.code)) throw new Error(`${e.name}: tên Code trùng ${e.code}`)
+  effectSeen.add(e.code)
+}
+const shadowEffects = effects.filter((e) => e.type === "shadow")
+const blurEffects = effects.filter((e) => e.type === "dimension")
+files["effects.css"] =
+  header("Effect style: shadow, focus ring (khai báo lại để khung con đổi chủ đề), backdrop blur") +
+  block(SEMANTIC_SCOPE, shadowEffects.map((e) => `  ${e.code}: ${effectCss(e)};`)) +
+  "\n" +
+  block(":root", blurEffects.map((e) => `  ${e.code}: ${effectCss(e)};`))
+
 // ---------- Lớp Tailwind (tokens-plan mục 4) ----------
 // Màu sinh class: Colors/* (trừ bóng), Utility, Alpha. Nhóm Component colors còn lại là token cấp component (FB-3).
 const isClassColor = (t: Token) =>
@@ -317,6 +372,42 @@ const isClassColor = (t: Token) =>
   /^Colors\/Effects\/Focus rings\//.test(t.path) ||
   /^Component colors\/(Utility|Alpha)\//.test(t.path)
 const classColors = tokensOf("color").filter(isClassColor)
+// Tên class ngắn (C1, như Untitled UI): Text, Background, Border vào namespace riêng của Tailwind
+// (--text-color-*, --background-color-*, --border-color-*) nên viết text-primary, bg-primary, border-primary.
+// inline: class trỏ thẳng var(--color-text-primary), đổi chủ đề ở khung con vẫn đúng.
+// fg, Chart, Focus ring, Utility, Alpha giữ --color-* (text-fg-primary, bg-utility-red-100, ring-focus-ring).
+const NAMESPACE: [RegExp, string, string][] = [
+  [/^Colors\/Text\//, "text-color", "--color-text-"],
+  [/^Colors\/Background\//, "background-color", "--color-bg-"],
+  [/^Colors\/Border\//, "border-color", "--color-border-"],
+]
+const namespaced: [string, string, Token][] = []
+const paletteColors: Token[] = []
+for (const t of classColors) {
+  const hit = NAMESPACE.find(([re]) => re.test(t.path))
+  if (!hit) {
+    paletteColors.push(t)
+    continue
+  }
+  const [, ns, prefix] = hit
+  if (!t.codeSyntax!.startsWith(prefix))
+    throw new Error(`${t.path}: Code syntax ${t.codeSyntax} không bắt đầu bằng ${prefix}`)
+  namespaced.push([ns, t.codeSyntax!.slice(prefix.length), t])
+}
+// Class gợi ý cho trang docs: text-primary, bg-primary, border-primary, text-fg-primary, ring-focus-ring, bg-utility-red-100.
+const classNameOf = (t: Token) => {
+  const hit = namespaced.find(([, , x]) => x === t)
+  const UTILITY: Record<string, string> = {
+    "text-color": "text",
+    "background-color": "bg",
+    "border-color": "border",
+  }
+  if (hit) return `${UTILITY[hit[0]]}-${hit[1]}`
+  const name = t.codeSyntax!.replace("--color-", "")
+  if (/^Colors\/Foreground\//.test(t.path)) return `text-${name}`
+  if (/^Colors\/Effects\/Focus rings\//.test(t.path)) return `ring-${name}`
+  return `bg-${name}`
+}
 const defaults = {
   color: "Light",
   brand: col("brand").modes[0],
@@ -331,10 +422,13 @@ const spacingNames = tokensOf("spacing")
 const radiusNames = tokensOf("radius")
   .map((t) => t.codeSyntax!)
   .filter((s) => s.startsWith("--radius-"))
-const textNames = tokensOf("breakpoint")
+// Cỡ chữ: --font-size-text-sm -> class text-sm, --font-size-display-sm -> text-display-sm.
+const sizeNames = tokensOf("breakpoint")
   .map((t) => t.codeSyntax!)
   .filter((s) => s.startsWith("--font-size-"))
   .map((s) => s.replace("--font-size-", ""))
+const textClass = (n: string) => n.replace(/^text-/, "")
+const textNames = sizeNames.map(textClass)
 const easeNames = tokensOf("motion")
   .map((t) => t.codeSyntax!)
   .filter((s) => s.startsWith("--easing-"))
@@ -345,17 +439,27 @@ files["theme.css"] =
     "Lớp Tailwind: class sinh từ token. reference: biến đã khai báo ở file khác, ở đây chỉ để Tailwind biết tên"
   ) +
   `@theme reference {\n  --color-*: initial;\n  --radius-*: initial;\n` +
-  classColors.map((t) => `  ${t.codeSyntax}: ${lightHex(t)};`).join("\n") +
+  paletteColors.map((t) => `  ${t.codeSyntax}: ${lightHex(t)};`).join("\n") +
   "\n" +
   spacingNames.map((s) => `  ${s}: var(${s});`).join("\n") +
   "\n" +
   radiusNames.map((s) => `  ${s}: var(${s});`).join("\n") +
   "\n}\n\n" +
+  `@theme reference {\n  --shadow-*: initial;\n  --inset-shadow-*: initial;\n  --blur-*: initial;\n` +
+  shadowEffects.map((e) => `  ${e.code}: ${effectCss(e)};`).join("\n") +
+  "\n" +
+  blurEffects.map((e) => `  ${e.code}: ${effectCss(e)};`).join("\n") +
+  "\n}\n\n" +
+  `@theme inline reference {\n` +
+  namespaced
+    .map(([ns, name, t]) => `  --${ns}-${name}: var(${t.codeSyntax});`)
+    .join("\n") +
+  "\n}\n\n" +
   `@theme inline {\n  --text-*: initial;\n` +
-  textNames
+  sizeNames
     .map(
       (n) =>
-        `  --text-${n}: var(--font-size-${n});\n  --text-${n}--line-height: var(--line-height-${n});`
+        `  --text-${textClass(n)}: var(--font-size-${n});\n  --text-${textClass(n)}--line-height: var(--line-height-${n});`
     )
     .join("\n") +
   `\n  --font-sans: var(--font-family-body);\n  --font-body: var(--font-family-body);\n  --font-display: var(--font-family-display);\n  --font-mono: var(--font-family-mono);\n` +
@@ -380,7 +484,7 @@ const SHADCN: [string, string][] = [
   ["secondary-foreground", "text-secondary"],
   ["muted", "bg-secondary"],
   ["muted-foreground", "text-tertiary"],
-  ["accent", "bg-primary-hover"],
+  ["accent", "bg-tertiary"],
   ["accent-foreground", "text-primary"],
   ["destructive", "bg-error-solid"],
   ["border", "border-secondary"],
@@ -390,7 +494,7 @@ const SHADCN: [string, string][] = [
   ["sidebar-foreground", "text-secondary"],
   ["sidebar-primary", "bg-brand-solid"],
   ["sidebar-primary-foreground", "text-on-brand-solid"],
-  ["sidebar-accent", "bg-primary-hover"],
+  ["sidebar-accent", "bg-tertiary"],
   ["sidebar-accent-foreground", "text-primary"],
   ["sidebar-border", "border-secondary"],
   ["sidebar-ring", "focus-ring"],
@@ -419,6 +523,7 @@ files["tokens.css"] =
     "typography",
     "components/button",
     "components/tactile",
+    "effects",
     "theme",
     "aliases",
   ]
@@ -448,6 +553,7 @@ writeFileSync(
     classColors.map((t) => ({
       group: groupOf(t),
       name: t.codeSyntax!.replace("--color-", ""),
+      className: classNameOf(t),
       cssVar: t.codeSyntax,
       light: hexAt(t, "Light"),
       dark: hexAt(t, "Dark"),

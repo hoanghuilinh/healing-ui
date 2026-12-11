@@ -26,33 +26,24 @@ const MAIN_GROUPS = [
   "Chart",
   "Alpha",
 ]
-const CLASS_PREFIX: Record<string, string> = {
-  Text: "text-",
-  Foreground: "text-",
-  Border: "border-",
-  "Focus ring": "ring-",
-}
-
 function Swatch({ token }: { token: ColorToken }) {
   const ratio = worstByFg.get(token.name)
-  const prefix = CLASS_PREFIX[token.group] ?? "bg-"
   return (
     <li className="flex items-center gap-lg">
       <span
         aria-hidden
-        className="size-10 shrink-0 rounded-md border border-border-secondary"
+        className="size-10 shrink-0 rounded-md border border-secondary"
         style={{ backgroundColor: `var(${token.cssVar})` }}
       />
       <div className="flex min-w-0 flex-col">
-        <code className="text-xs truncate font-mono text-text-primary">
-          {prefix}
-          {token.name}
+        <code className="text-xs truncate font-mono text-primary">
+          {token.className}
         </code>
-        <span className="text-xs font-mono text-text-tertiary">
+        <span className="text-xs font-mono text-tertiary">
           {token.light} · {token.dark}
         </span>
         {ratio && (
-          <span className="text-xs text-text-tertiary">
+          <span className="text-xs text-tertiary">
             Thấp nhất {ratio.worst.toFixed(2)}:1 trên {ratio.bg} (mốc{" "}
             {ratio.min}
             {ratio.known ? `, ${ratio.known}` : ""})
@@ -68,7 +59,7 @@ function Group({ title, tokens }: { title: string; tokens: ColorToken[] }) {
     <section className="flex flex-col gap-xl" aria-labelledby={`g-${title}`}>
       <h2 id={`g-${title}`} className="text-lg font-semibold">
         {title}{" "}
-        <span className="text-sm font-normal text-text-tertiary">
+        <span className="text-sm font-normal text-tertiary">
           ({tokens.length})
         </span>
       </h2>
@@ -83,19 +74,19 @@ function Group({ title, tokens }: { title: string; tokens: ColorToken[] }) {
 
 function NestedDemo() {
   const card =
-    "flex flex-col gap-lg rounded-lg border border-border-secondary bg-bg-primary p-2xl text-text-primary"
+    "flex flex-col gap-lg rounded-lg border border-secondary bg-primary p-2xl text-primary"
   const chip =
-    "w-fit rounded-md bg-bg-brand-solid px-lg py-xs text-sm font-medium text-text-on-brand-solid"
+    "w-fit rounded-md bg-brand-solid px-lg py-xs text-sm font-medium text-on-brand-solid"
   return (
     <div data-brand="orange" data-testid="nest-1" className={card}>
       <p className="text-sm">data-brand=&quot;orange&quot;</p>
       <span className={chip}>Nút brand</span>
       <div data-neutral="stone" data-testid="nest-2" className={card}>
-        <p className="text-sm text-text-secondary">
+        <p className="text-sm text-secondary">
           + data-neutral=&quot;stone&quot;
         </p>
         <div data-theme="dark" data-testid="nest-3" className={card}>
-          <p className="text-sm text-text-secondary">
+          <p className="text-sm text-secondary">
             + data-theme=&quot;dark&quot;
           </p>
           <span className={chip}>Nút brand</span>
@@ -111,7 +102,7 @@ export default function ColorsPage() {
     <div className={cn(CONTAINER, "flex flex-col gap-6xl py-7xl")}>
       <header className="flex flex-col gap-md">
         <h1 className="text-display-sm font-semibold">Colors</h1>
-        <p className="max-w-(--paragraph-max-width) text-text-tertiary">
+        <p className="max-w-(--paragraph-max-width) text-tertiary">
           {colorTokens.length} màu semantic của collection 3. Color trong Figma.
           Mã hex ghi giá trị Sáng · Tối ở brand Blue, neutral Neutral; ô màu
           dùng biến CSS nên đổi theo chủ đề. Tỉ lệ tương phản lấy từ{" "}
@@ -124,7 +115,7 @@ export default function ColorsPage() {
         <h2 id="nest" className="text-lg font-semibold">
           Đổi chủ đề trên một khung con
         </h2>
-        <p className="text-sm max-w-(--paragraph-max-width) text-text-tertiary">
+        <p className="text-sm max-w-(--paragraph-max-width) text-tertiary">
           Giống đặt mode trên frame trong Figma: thuộc tính data-brand,
           data-neutral, data-theme áp dụng cho mọi thứ bên trong, lồng nhiều cấp
           vẫn đúng.
