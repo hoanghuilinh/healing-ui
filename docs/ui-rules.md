@@ -1,0 +1,87 @@
+# Quy tắc giao diện Healing UI
+
+Sửa file này trước, rồi mới code. Tách từ `docs/archive/healing-ui-khoi-dong_v04.md` (Phần B), 11/12/2026.
+
+## B1. Token (v04: theo Code syntax có sẵn trong Figma)
+
+- Figma có 16 collection: `0. Primitives`, `1. Brand` (10 mode màu brand), `2. Neutral` (5 mode), `3. Color` (497 biến, Light/Dark), `4.1 Spacing`, `4.2 Radius` (Default, Ultra rounded), `4.3 Width`, `4.4 Size`, `4.5 Motion`, `4.6 Tactile`, `4.7 Button`, `5. Breakpoint`, `6. Typography` (10 font), `7. Content` (Latin, Vietnamese, Japanese), và 2 collection `.Doc` (chỉ cho tài liệu, không sang code).
+- **Tên biến CSS lấy đúng trường Code syntax (Web) của từng biến trong Figma**, không tự đặt. Từ 11/12/2026 mọi biến (trừ `.Doc` và `7. Content`) đều có Code syntax, không trùng. Quy luật đang dùng:
+  - Màu (3. Color, 1. Brand, 2. Neutral, 0. Primitives): tiền tố `--color-`, `_` đổi thành `-`: `Colors/Text/text-primary` là `--color-text-primary`; `border-error_subtle` là `--color-border-error-subtle`; `Shadow/Brand/shadow-8` là `--color-shadow-brand-8`. Tiền tố `--color-` đúng namespace của Tailwind v4 nên sinh class tự động.
+  - Kích thước: `--radius-sm`, `--button-radius-md`, `--fab-radius`, `--icon-size-xl`, `--font-family-body`, `--font-weight-body-regular`...
+  - Script `tokens:build` đọc Code syntax từ JSON xuất ra; biến thiếu Code syntax thì dừng build và báo, không tự đặt tên.
+  - Cách gọi class gọn hơn (ví dụ `text-primary` thay `text-text-primary`) do Claude đề xuất ở Giai đoạn 1, Linh duyệt; tên biến CSS giữ nguyên.
+- Quy ước đặt tên giống Untitled UI (text-, bg-, fg-, border-, utility-*-100...). Untitled UI React là nguồn tham khảo chính khi đặt class Tailwind cho token.
+- **Chủ đề nhiều trục bằng thuộc tính HTML** trên `<html>` hoặc một khung bất kỳ:
+  - `data-theme="light|dark"` (collection 3. Color; `.dark` vẫn giữ để tương thích next-themes)
+  - `data-brand="blue|orange|amber|yellow|lime|green|emerald|cyan|violet|rose"` (1. Brand)
+  - `data-neutral="neutral|stone|taupe|mist|olive"` (2. Neutral)
+  - `data-radius="default|ultra-rounded"` (4.2 Radius)
+  - `data-font="inter|m-plus-2|geist-mono|tasa-orbiter|mona-sans|archivo|allo|fraunces|onest|bricolage-grotesque"` (6. Typography, 10 mode)
+  - Ngôn ngữ (7. Content) bằng `:lang(vi)`, `:lang(ja)`; breakpoint (5. Breakpoint) bằng media query Desktop/Tablet/Mobile.
+- **Lớp alias shadcn mỏng** (chỉ để khung shadcn, Base UI chạy được; component Healing UI không dùng): `--background: var(--color-bg-primary)`, `--foreground: var(--color-text-primary)`, `--primary: var(--color-bg-brand-solid)`, `--border: var(--color-border-secondary)`, `--ring: var(--color-focus-ring)`... Bảng alias đầy đủ do Claude đề xuất ở Giai đoạn 1, Linh duyệt.
+- **Token cấp component (chốt 11/12/2026):** `4.6 Tactile` (`--tactile-*`, 4 mode brand, gray, green, red) và `4.7 Button` (`--button-{role}-{part}`, ví dụ `--button-primary-rim-top`, `--button-control-glow`; 78 biến) là token nội bộ của họ nút và control, không phải token công khai:
+  - Nằm ở file riêng `registry/healing/tokens/components/button.css`, `tactile.css`; không đưa vào `@theme` nên không sinh class Tailwind.
+  - Chỉ CSS của họ Button, Icon button, Close button, Button utility, Social button, Toggle, Icon button group, Checkbox, Radio, Switch, Tactile button dùng; component khác và dự án dùng thư viện không đọc trực tiếp.
+  - Mode của 4.6 Tactile thành thuộc tính `data-tactile-tone` trên chính component (không phải trục chủ đề toàn trang).
+  - Style kẹo bóng dựng bằng `box-shadow` nhiều lớp + viền gradient (lớp giả `::before`), không dùng ảnh.
+- `tokens.css` sinh từ JSON, không viết tay. Biến `--color-*` khai báo trong `@theme` để Tailwind sinh class; giá trị đổi theo chủ đề đặt ở các khối `[data-theme]`, `[data-brand]`... (Claude đề xuất cấu trúc file ở Giai đoạn 1).
+- Mỗi variable trong Figma nên có Code syntax (Web) trùng tên biến CSS, để Dev Mode hiện đúng token.
+
+## B2. Cấm trong component
+
+- Hex, `oklch()` viết tay, class màu Tailwind có sẵn (`text-blue-600`), `style={{ color }}`, viết `dark:` cho màu (token tự đổi).
+- Làm nhạt chữ bằng `opacity-*`. Muốn chữ nhạt thì dùng token `text-tertiary` (`--color-text-tertiary`, alias shadcn `--muted-foreground`) đã đạt 4.5:1.
+- Import icon từ bất kỳ đâu ngoài `@healing-icons/react`. `shadcn add` tự chèn `lucide-react`: đổi ngay.
+- Chép component ra bản thứ hai để có biến thể mới. Thêm variant vào `cva` trong file gốc.
+- Mọi ngoại lệ phải ghi vào file này kèm lý do.
+
+## B3. Ánh xạ Figma sang API component (đổi ở v03: theo Figma)
+
+Figma là chuẩn cho tên component, property, giá trị (AI Guide spec 6 mục 34). Quy ước Figma ở spec 1 mục 1: property camelCase, giá trị kebab-case, boolean `false/true`.
+
+| Figma | Code | Ví dụ |
+|---|---|---|
+| Variant property (`hierarchy`, `tone`, `size`, `type`...) | prop cùng tên, union cùng giá trị | `hierarchy: "primary" \| "secondary" \| "tertiary" \| ...`, `tone: "default" \| "danger"` |
+| `state` default / hover / focused / active | CSS (`hover:`, `focus-visible:`, `active:`, `data-*` của Base UI) | Không thành prop |
+| `state` disabled / loading, `invalid` | prop thật | `disabled`, `loading`, `invalid` (kèm `aria-invalid`) |
+| Boolean `show*` | prop boolean cùng tên, hoặc tự hiện khi truyền nội dung | `showHint`, `showIconLeading` |
+| Slot, instance swap (`iconLeading`, `actions`, `leading`) | prop `ReactNode` cùng tên, hoặc `children` | `<Button iconLeading={<IconPlus />}>Label</Button>` |
+| Text property (`label`, `hint`, `description`...) | `children` cho nội dung chính, prop chuỗi cho phần phụ | `<Input label="Email" hint="..." />` |
+| Instance lồng `.Label`, `.Hint text` | component con dùng chung `Label`, `HintText` | Mọi ô nhập dùng chung |
+| Tên set ("Loading indicator") | PascalCase bỏ dấu cách (`LoadingIndicator`), file kebab-case (`loading-indicator.tsx`) | |
+
+- Tên component giữ theo Figma; trang docs ghi "Tên khác" (shadcn, ngành) để dev tìm được. Bảng tên lệch ở F4.
+- Chỗ nào Figma không chuyển được sang code (ví dụ trục variant chỉ là hình minh hoạ, padding để số thay biến) thì ghi `FIGMA_FEEDBACK.md`, không tự đặt tên khác trong code.
+- Thứ tự giá trị trong union theo thứ tự trong Figma (spec 1 mục 4).
+
+## B4. Trợ năng (mục tiêu: axe 0 lỗi, WCAG 2.2 AA)
+
+- Mọi phần tử tương tác có focus ring nhìn thấy được, dùng token `focus-ring` (`--color-focus-ring`, alias shadcn `--ring`); trên nền đậm dùng `focus-ring-inverse`, lỗi dùng `focus-ring-error` (theo effect style `Focus rings/*` của Figma).
+- Vùng chạm tối thiểu 24x24px (khuyến nghị 44x44px trên cảm ứng).
+- Tiêu đề trong docs không nhảy cấp. Khung code, bảng cuộn được thì có `tabIndex={0}`.
+- Tôn trọng `prefers-reduced-motion`.
+- Câu hướng dẫn theo loại màn hình: `pointer-fine:` ("Hover…") và cảm ứng ("Tap…").
+- Bài học từ Healing Icons viết cho Radix; với Base UI phải kiểm lại bằng axe, không chép nguyên cách sửa:
+  - Tabs: mọi tab phải có panel tương ứng để `aria-controls` đúng (Radix cần `forceMount`; Base UI kiểm tra prop tương đương).
+  - Nút bật tắt trong Popover dùng `aria-pressed`, không `role="radio"`.
+
+## B5. Definition of Done cho một component
+
+1. Đủ variant, size, state như Figma; lệch chỗ nào ghi rõ trong trang docs.
+2. Chỉ dùng token; qua kiểm tra A7.
+3. Keyboard đúng chuẩn APG, focus ring hiện.
+4. Trang docs: demo mọi variant, bảng props, ví dụ code copy được, ghi chú a11y, link node Figma.
+5. Chụp 375px và 1280px, sáng và tối; axe 0 lỗi.
+6. Có trong `registry.json`; cập nhật `docs/figma-map.md` và changelog.
+7. Linh duyệt bằng mắt qua trang duyệt.
+
+## B6. Bảng "việc gì dùng component nào"
+
+(Lấy theo AI Guide spec 6 mục "Khi thiết kế màn hình bằng Healing UI" và description từng set. Ví dụ: một màn hình chỉ một Button `hierarchy="primary"`; hành động phá huỷ dùng `tone="danger"`; Tooltip cho Icon button; Toast cho thông báo ngắn; Modal cho xác nhận chặn; Popover cho nội dung phụ không chặn.)
+
+## B7. Docs site
+
+- Ngôn ngữ: tiếng Anh mặc định, có bản tiếng Việt (đã chốt 11/12/2026). Tên component, prop, token luôn tiếng Anh ở cả hai bản.
+- Mỗi trang component có nhãn trạng thái: Planned / Aligned / Stable (xem F3) và mục "Tên khác".
+- Khung trang dùng chung hằng `CONTAINER` trong `src/lib/site.ts`.
+- Kiểm tra ở 375px: nhiều tab tràn ngang thì gộp bằng SegmentedControl; bảng props dùng `table-fixed` + `[overflow-wrap:anywhere]` thay vì cuộn ngang.

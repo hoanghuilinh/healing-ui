@@ -1,0 +1,997 @@
+# Bản đồ Figma sang code
+
+Chép từ trang 📘 Components (node 17006:25, khung Theo nhóm 19274:3370; mục lục dựng bằng indexEngine 05/12/2026) ngày 11/12/2026, thêm 2 base `.Label`, `.Hint text`. 394 component publish trên 120 trang. Đợt theo `docs/components-plan.md` F6.
+
+Cột API spec / Figma / Code: Chưa, Đang làm, Xong. Trạng thái: Planned, Aligned, Stable. Đợt `Không`: không sang code (asset, hình vẽ, chú thích tài liệu, khung hệ điều hành). Link node dạng `?node-id=<id thay : bằng ->`.
+
+Cập nhật bảng khi Figma thêm, xoá, đổi tên component (chạy lại indexEngine ở Figma rồi chép lại).
+
+## 1 · Foundations
+
+### Trang Icons ([1025:31781](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1025-31781))
+
+| Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
+|---|---|---|---|---|---|---|---|---|
+| 7 | Featured icon | [1102:5338](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1102-5338) | registry/healing/ui/featured-icon.tsx | Chưa | Chưa | Chưa | Planned |  |
+| Không | Flag | [16200:83061](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=16200-83061) | Không | Chưa | Chưa | Chưa | Planned |  |
+| Không | Social icon | [1457:244804](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1457-244804) | Không | Chưa | Chưa | Chưa | Planned |  |
+| Không | Payment method icon | [1142:83268](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1142-83268) | Không | Chưa | Chưa | Chưa | Planned |  |
+| Không | Check item text | [1345:1610](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1345-1610) | Không | Chưa | Chưa | Chưa | Planned |  |
+| Không | Check icon | [1254:137887](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1254-137887) | Không | Chưa | Chưa | Chưa | Planned |  |
+| Không | Integration icon | [12464:573740](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=12464-573740) | Không | Chưa | Chưa | Chưa | Planned |  |
+| Không | Cursor | [9342:257073](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=9342-257073) | Không | Chưa | Chưa | Chưa | Planned |  |
+| Không | Brand icon | [17022:12609](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17022-12609) | Không | Chưa | Chưa | Chưa | Planned |  |
+| Không | File type icon | [4916:411695](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=4916-411695) | Không | Chưa | Chưa | Chưa | Planned |  |
+| Không | Folder icon | [7585:9240](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=7585-9240) | Không | Chưa | Chưa | Chưa | Planned |  |
+| Không | Star icon | [1232:9](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1232-9) | Không | Chưa | Chưa | Chưa | Planned |  |
+| Không | Emoji | [1244:296](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1244-296) | Không | Chưa | Chưa | Chưa | Planned |  |
+
+### Trang Logos ([1083:118533](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1083-118533))
+
+| Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
+|---|---|---|---|---|---|---|---|---|
+| Không | Logo | [14373:179553](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=14373-179553) | Không | Chưa | Chưa | Chưa | Planned |  |
+| Không | Logomark | [1083:50505](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1083-50505) | Không | Chưa | Chưa | Chưa | Planned |  |
+| Không | Company logo | [7531:71186](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=7531-71186) | Không | Chưa | Chưa | Chưa | Planned |  |
+| Không | Press logo | [1345:407](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1345-407) | Không | Chưa | Chưa | Chưa | Planned |  |
+| Không | Company logomark | [13894:5482](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=13894-5482) | Không | Chưa | Chưa | Chưa | Planned |  |
+
+Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023:36350](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1023-36350)), Contrast matrix ([16919:33399](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=16919-33399)), Typography ([18:1951](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18-1951)), Spacing & shape ([5245:372829](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=5245-372829)), Elevation & focus ([1030:33573](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1030-33573)), Motion ([17263:25](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17263-25)), Content ([17273:4504](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17273-4504)). Foundations đi vào đợt 0 (token, typography, focus ring, shadow).
+
+## 2.1 · Actions
+
+### Trang Button ([1:1183](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1-1183))
+
+| Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
+|---|---|---|---|---|---|---|---|---|
+| 2 | Button | [3287:427074](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=3287-427074) | registry/healing/ui/button.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 2 | Icon button | [16830:14762](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=16830-14762) | registry/healing/ui/icon-button.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 2 | Button loading icon | [8993:429278](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=8993-429278) | registry/healing/ui/button-loading-icon.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 2 | Close button | [2763:420129](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=2763-420129) | registry/healing/ui/close-button.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Button utility | [8003:526508](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=8003-526508) | registry/healing/ui/button-utility.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Social button group | [18277:4675](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18277-4675) | registry/healing/ui/social-button-group.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Social button | [1256:130788](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1256-130788) | registry/healing/ui/social-button.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Mobile app store badge | [1303:2162](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1303-2162) | registry/healing/ui/mobile-app-store-badge.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Toggle group | [17010:8835](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17010-8835) | registry/healing/ui/toggle-group.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Toggle | [17010:8571](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17010-8571) | registry/healing/ui/toggle.tsx | Chưa | Chưa | Chưa | Planned |  |
+
+### Trang Tactile button ([18404:7129](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18404-7129))
+
+| Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
+|---|---|---|---|---|---|---|---|---|
+| 7 | Tactile button | [18407:1298](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18407-1298) | registry/healing/ui/tactile-button.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Tactile icon button | [18407:2069](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18407-2069) | registry/healing/ui/tactile-icon-button.tsx | Chưa | Chưa | Chưa | Planned |  |
+
+### Trang Button group ([16:399](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=16-399))
+
+| Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
+|---|---|---|---|---|---|---|---|---|
+| 2 | Button group | [18277:38156](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18277-38156) | registry/healing/ui/button-group.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 2 | Button group item | [1046:9312](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1046-9312) | registry/healing/ui/button-group-item.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 2 | Icon button group | [18970:439](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18970-439) | registry/healing/ui/icon-button-group.tsx | Chưa | Chưa | Chưa | Planned |  |
+
+### Trang Bulk action bar ([13818:44878](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=13818-44878))
+
+| Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
+|---|---|---|---|---|---|---|---|---|
+| 7 | Bulk action bar | [13834:2304](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=13834-2304) | registry/healing/ui/bulk-action-bar.tsx | Chưa | Chưa | Chưa | Planned |  |
+
+### Trang Inline CTA ([127:2907](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=127-2907))
+
+| Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
+|---|---|---|---|---|---|---|---|---|
+| 7 | Inline CTA | [1255:131915](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1255-131915) | registry/healing/ui/inline-cta.tsx | Chưa | Chưa | Chưa | Planned |  |
+
+### Trang Link ([15662:25](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=15662-25))
+
+| Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
+|---|---|---|---|---|---|---|---|---|
+| 2 | Link | [15668:268](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=15668-268) | registry/healing/ui/link.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 2 | Skip link | [16777:108](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=16777-108) | registry/healing/ui/skip-link.tsx | Chưa | Chưa | Chưa | Planned |  |
+
+## 2.2 · Forms
+
+### Trang Select ([11132:11643](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=11132-11643))
+
+| Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
+|---|---|---|---|---|---|---|---|---|
+| 5 | Select | [3281:377673](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=3281-377673) | registry/healing/ui/select.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 5 | Multi-select | [12206:577041](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=12206-577041) | registry/healing/ui/multi-select.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 5 | Combobox | [16826:15221](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=16826-15221) | registry/healing/ui/combobox.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 5 | Inline select | [14485:92421](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=14485-92421) | registry/healing/ui/inline-select.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 5 | Select menu | [14500:40322](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=14500-40322) | registry/healing/ui/select-menu.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 5 | Compact select | [14485:92143](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=14485-92143) | registry/healing/ui/compact-select.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 5 | Compact select for input | [14485:92360](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=14485-92360) | registry/healing/ui/compact-select-for-input.tsx | Chưa | Chưa | Chưa | Planned |  |
+
+### Trang Input ([85:1269](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=85-1269))
+
+| Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
+|---|---|---|---|---|---|---|---|---|
+| 3 | .Label | [17224:2793](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17224-2793) | registry/healing/ui/label.tsx | Chưa | Chưa | Chưa | Planned | Base, không publish, không có trong mục lục |
+| 3 | .Hint text | [17185:2753](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17185-2753) | registry/healing/ui/hint-text.tsx | Chưa | Chưa | Chưa | Planned | Base, không publish, không có trong mục lục |
+| 3 | Input | [1090:57817](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1090-57817) | registry/healing/ui/input.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 3 | Textarea | [1238:278](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1238-278) | registry/healing/ui/textarea.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Verification code input | [1106:66757](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1106-66757) | registry/healing/ui/verification-code-input.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Tag input | [16820:2661](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=16820-2661) | registry/healing/ui/tag-input.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Inline field | [18559:307692](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18559-307692) | registry/healing/ui/inline-field.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Property field | [18561:8443](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18561-8443) | registry/healing/ui/property-field.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Color input | [18559:306955](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18559-306955) | registry/healing/ui/color-input.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 3 | Form field | [16465:7362](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=16465-7362) | registry/healing/ui/form-field.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Password strength | [17018:7826](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17018-7826) | registry/healing/ui/password-strength.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Editable heading | [18559:306234](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18559-306234) | registry/healing/ui/editable-heading.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Requirement list | [18559:306159](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18559-306159) | registry/healing/ui/requirement-list.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Number input | [16821:36515](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=16821-36515) | registry/healing/ui/number-input.tsx | Chưa | Chưa | Chưa | Planned |  |
+
+### Trang Checkbox ([1097:63638](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1097-63638))
+
+| Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
+|---|---|---|---|---|---|---|---|---|
+| 3 | Checkbox | [1097:63652](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1097-63652) | registry/healing/ui/checkbox.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 3 | Checkbox group | [17010:1050](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17010-1050) | registry/healing/ui/checkbox-group.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 3 | Checkbox card group | [16799:810](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=16799-810) | registry/healing/ui/checkbox-card-group.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 3 | Checkbox card | [16799:809](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=16799-809) | registry/healing/ui/checkbox-card.tsx | Chưa | Chưa | Chưa | Planned |  |
+
+### Trang Radio ([122:3484](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=122-3484))
+
+| Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
+|---|---|---|---|---|---|---|---|---|
+| 3 | Radio | [16736:120066](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=16736-120066) | registry/healing/ui/radio.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 3 | Radio group | [17010:4043](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17010-4043) | registry/healing/ui/radio-group.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 3 | Radio card group | [1142:87213](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1142-87213) | registry/healing/ui/radio-card-group.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 3 | Radio card | [124:2838](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=124-2838) | registry/healing/ui/radio-card.tsx | Chưa | Chưa | Chưa | Planned |  |
+
+### Trang Switch ([1102:4631](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1102-4631))
+
+| Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
+|---|---|---|---|---|---|---|---|---|
+| 3 | Switch | [1102:4208](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1102-4208) | registry/healing/ui/switch.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 3 | Switch card | [17128:16341](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17128-16341) | registry/healing/ui/switch-card.tsx | Chưa | Chưa | Chưa | Planned |  |
+
+### Trang Slider ([1086:1423](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1086-1423))
+
+| Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
+|---|---|---|---|---|---|---|---|---|
+| 3 | Slider | [1086:534](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1086-534) | registry/healing/ui/slider.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 3 | Slider field | [18752:600](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18752-600) | registry/healing/ui/slider-field.tsx | Chưa | Chưa | Chưa | Planned |  |
+
+### Trang Rating ([16521:34323](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=16521-34323))
+
+| Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
+|---|---|---|---|---|---|---|---|---|
+| 7 | Rating | [16521:35559](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=16521-35559) | registry/healing/ui/rating.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Rating input | [17170:2761](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17170-2761) | registry/healing/ui/rating-input.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Rating field | [18769:2614](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18769-2614) | registry/healing/ui/rating-field.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Rating scale | [17170:1086](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17170-1086) | registry/healing/ui/rating-scale.tsx | Chưa | Chưa | Chưa | Planned |  |
+
+### Trang Segmented control ([15662:27](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=15662-27))
+
+| Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
+|---|---|---|---|---|---|---|---|---|
+| 7 | Segmented control | [18271:273](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18271-273) | registry/healing/ui/segmented-control.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Segmented control item | [15671:161](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=15671-161) | registry/healing/ui/segmented-control-item.tsx | Chưa | Chưa | Chưa | Planned |  |
+
+### Trang Date picker ([1143:85678](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1143-85678))
+
+| Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
+|---|---|---|---|---|---|---|---|---|
+| 5 | Date picker sheet | [19029:15585](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=19029-15585) | registry/healing/ui/date-picker-sheet.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 5 | Date picker dropdown | [1150:16803](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1150-16803) | registry/healing/ui/date-picker-dropdown.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 5 | Time picker | [17010:24086](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17010-24086) | registry/healing/ui/time-picker.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 5 | Date picker modal | [1547:269867](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1547-269867) | registry/healing/ui/date-picker-modal.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 5 | Date input | [16821:13235](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=16821-13235) | registry/healing/ui/date-input.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 5 | Month year selector | [14008:26063](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=14008-26063) | registry/healing/ui/month-year-selector.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 5 | Month year selector button | [19019:22989](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=19019-22989) | registry/healing/ui/month-year-selector-button.tsx | Chưa | Chưa | Chưa | Planned |  |
+
+### Trang Calendar ([7988:349308](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=7988-349308))
+
+| Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
+|---|---|---|---|---|---|---|---|---|
+| 5 | Calendar | [8022:24550](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=8022-24550) | registry/healing/ui/calendar.tsx | Chưa | Chưa | Chưa | Planned |  |
+
+### Trang Schedule ([19059:25](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=19059-25))
+
+| Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
+|---|---|---|---|---|---|---|---|---|
+| 7 | Resource schedule | [19062:2215](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=19062-2215) | registry/healing/ui/resource-schedule.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Time slot picker | [19064:1979](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=19064-1979) | registry/healing/ui/time-slot-picker.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Day planner | [19064:3355](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=19064-3355) | registry/healing/ui/day-planner.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Time slot | [19059:58](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=19059-58) | registry/healing/ui/time-slot.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Gantt chart | [19085:3999](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=19085-3999) | registry/healing/ui/gantt-chart.tsx | Chưa | Chưa | Chưa | Planned |  |
+
+### Trang Color picker ([12206:573373](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=12206-573373))
+
+| Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
+|---|---|---|---|---|---|---|---|---|
+| 7 | Color picker | [12423:52680](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=12423-52680) | registry/healing/ui/color-picker.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Color picker dropdown | [12424:15898](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=12424-15898) | registry/healing/ui/color-picker-dropdown.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Color picker modal | [12427:142023](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=12427-142023) | registry/healing/ui/color-picker-modal.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Color swatch | [12423:52815](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=12423-52815) | registry/healing/ui/color-swatch.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Color swatch group | [18862:8404](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18862-8404) | registry/healing/ui/color-swatch-group.tsx | Chưa | Chưa | Chưa | Planned |  |
+
+### Trang File upload ([1157:90306](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1157-90306))
+
+| Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
+|---|---|---|---|---|---|---|---|---|
+| 7 | File upload | [1175:101149](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1175-101149) | registry/healing/ui/file-upload.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Image upload | [13781:94629](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=13781-94629) | registry/healing/ui/image-upload.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | File upload item | [1175:100366](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1175-100366) | registry/healing/ui/file-upload-item.tsx | Chưa | Chưa | Chưa | Planned |  |
+
+### Trang Text editor ([9291:557994](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=9291-557994))
+
+| Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
+|---|---|---|---|---|---|---|---|---|
+| 7 | Text editor | [9292:559325](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=9292-559325) | registry/healing/ui/text-editor.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Text editor toolbar | [9291:557668](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=9291-557668) | registry/healing/ui/text-editor-toolbar.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Text editor floating toolbar | [9291:557669](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=9291-557669) | registry/healing/ui/text-editor-floating-toolbar.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Text editor icon | [9291:551743](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=9291-551743) | registry/healing/ui/text-editor-icon.tsx | Chưa | Chưa | Chưa | Planned |  |
+
+### Trang Tag ([3306:403749](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=3306-403749))
+
+| Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
+|---|---|---|---|---|---|---|---|---|
+| 7 | Tag | [3307:417515](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=3307-417515) | registry/healing/ui/tag.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Tag group | [18599:28802](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18599-28802) | registry/healing/ui/tag-group.tsx | Chưa | Chưa | Chưa | Planned |  |
+
+### Trang Chip ([15581:89088](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=15581-89088))
+
+| Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
+|---|---|---|---|---|---|---|---|---|
+| 7 | Chip | [13696:6812](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=13696-6812) | registry/healing/ui/chip.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Suggestion chip | [18366:7898](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18366-7898) | registry/healing/ui/suggestion-chip.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Chip group | [18142:3093](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18142-3093) | registry/healing/ui/chip-group.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Dropdown chip | [18124:19586](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18124-19586) | registry/healing/ui/dropdown-chip.tsx | Chưa | Chưa | Chưa | Planned |  |
+
+## 2.3 · Navigation
+
+### Trang App navigation ([82:1862](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=82-1862))
+
+| Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
+|---|---|---|---|---|---|---|---|---|
+| 7 | Sidebar navigation | [18273:24635](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18273-24635) | registry/healing/ui/sidebar-navigation.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Header navigation | [18266:7342](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18266-7342) | registry/healing/ui/header-navigation.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Nav item | [1152:89220](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1152-89220) | registry/healing/ui/nav-item.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Nav sub item | [18951:4074](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18951-4074) | registry/healing/ui/nav-sub-item.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Nav section header | [18951:4054](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18951-4054) | registry/healing/ui/nav-section-header.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Nav item (vertical) | [14402:182579](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=14402-182579) | registry/healing/ui/nav-item-vertical.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Nav button | [1165:736](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1165-736) | registry/healing/ui/nav-button.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Nav item dropdown | [1152:90366](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1152-90366) | registry/healing/ui/nav-item-dropdown.tsx | Chưa | Chưa | Chưa | Planned |  |
+
+### Trang Tab ([43:0](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=43-0))
+
+| Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
+|---|---|---|---|---|---|---|---|---|
+| 6 | Tab list | [1118:69893](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1118-69893) | registry/healing/ui/tab-list.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 6 | Tab list (vertical) | [1397:9880](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1397-9880) | registry/healing/ui/tab-list-vertical.tsx | Chưa | Chưa | Chưa | Planned | Đề xuất gộp vào TabList orientation (FIGMA_FEEDBACK #12) |
+| 6 | Tab item | [43:2412](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=43-2412) | registry/healing/ui/tab-item.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 6 | Tab divider | [18257:18433](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18257-18433) | registry/healing/ui/tab-divider.tsx | Chưa | Chưa | Chưa | Planned |  |
+
+### Trang Breadcrumb ([43:3087](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=43-3087))
+
+| Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
+|---|---|---|---|---|---|---|---|---|
+| 6 | Breadcrumbs | [18272:392](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18272-392) | registry/healing/ui/breadcrumbs.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 6 | Breadcrumb item | [18272:898](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18272-898) | registry/healing/ui/breadcrumb-item.tsx | Chưa | Chưa | Chưa | Planned |  |
+
+### Trang Pagination ([225:7288](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=225-7288))
+
+| Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
+|---|---|---|---|---|---|---|---|---|
+| 6 | Pagination | [1115:68622](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1115-68622) | registry/healing/ui/pagination.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 6 | Pagination compact | [18798:1694](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18798-1694) | registry/healing/ui/pagination-compact.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 6 | Pagination item | [18798:1320](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18798-1320) | registry/healing/ui/pagination-item.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 6 | Pagination dot group | [1111:38](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1111-38) | registry/healing/ui/pagination-dot-group.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 6 | Pagination dot indicator | [1111:1](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1111-1) | registry/healing/ui/pagination-dot-indicator.tsx | Chưa | Chưa | Chưa | Planned |  |
+
+### Trang Progress steps ([53:1288](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=53-1288))
+
+| Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
+|---|---|---|---|---|---|---|---|---|
+| 7 | Progress steps | [16828:2473](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=16828-2473) | registry/healing/ui/progress-steps.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Progress step icon | [1138:23](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1138-23) | registry/healing/ui/progress-step-icon.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Progress step | [1138:1954](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1138-1954) | registry/healing/ui/progress-step.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Progress step connector | [18285:1552](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18285-1552) | registry/healing/ui/progress-step-connector.tsx | Chưa | Chưa | Chưa | Planned |  |
+
+### Trang Tree view ([12206:573377](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=12206-573377))
+
+| Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
+|---|---|---|---|---|---|---|---|---|
+| 7 | Tree view | [12451:566966](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=12451-566966) | registry/healing/ui/tree-view.tsx | Chưa | Chưa | Chưa | Planned |  |
+
+## 2.4 · Data display
+
+### Trang Avatar ([18:1350](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18-1350))
+
+| Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
+|---|---|---|---|---|---|---|---|---|
+| 6 | Avatar | [14237:8818](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=14237-8818) | registry/healing/ui/avatar.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 6 | Avatar status bottom | [14237:11625](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=14237-11625) | registry/healing/ui/avatar-status-bottom.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 6 | Avatar status top | [14237:11641](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=14237-11641) | registry/healing/ui/avatar-status-top.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 6 | Avatar empty icon | [14350:66486](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=14350-66486) | registry/healing/ui/avatar-empty-icon.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 6 | Avatar label group | [82:2793](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=82-2793) | registry/healing/ui/avatar-label-group.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 6 | Avatar profile photo | [1217:108477](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1217-108477) | registry/healing/ui/avatar-profile-photo.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 6 | Avatar status icon | [11008:45024](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=11008-45024) | registry/healing/ui/avatar-status-icon.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 6 | Avatar group | [18277:57803](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18277-57803) | registry/healing/ui/avatar-group.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 6 | Compact avatar group | [14237:11729](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=14237-11729) | registry/healing/ui/compact-avatar-group.tsx | Chưa | Chưa | Chưa | Planned |  |
+
+### Trang Badge ([12:539](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=12-539))
+
+| Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
+|---|---|---|---|---|---|---|---|---|
+| 1 | Badge | [1046:3819](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1046-3819) | registry/healing/ui/badge.tsx | Chưa | Chưa | Chưa | Planned | icon=false lẫn giá trị nội dung; icon=avatar thiếu slot (FIGMA_FEEDBACK #7, #8) |
+| 7 | Badge group | [1046:8088](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1046-8088) | registry/healing/ui/badge-group.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Badge duo | [13866:11440](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=13866-11440) | registry/healing/ui/badge-duo.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Dot | [17189:48207](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17189-48207) | registry/healing/ui/dot.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Count badge | [18532:4469](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18532-4469) | registry/healing/ui/count-badge.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Status badge | [18532:4451](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18532-4451) | registry/healing/ui/status-badge.tsx | Chưa | Chưa | Chưa | Planned |  |
+
+### Trang Table ([214:0](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=214-0))
+
+| Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
+|---|---|---|---|---|---|---|---|---|
+| 6 | Table | [1227:110587](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1227-110587) | registry/healing/ui/table.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 6 | Table cell | [1222:107305](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1222-107305) | registry/healing/ui/table-cell.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 6 | Table header cell | [1221:107933](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1221-107933) | registry/healing/ui/table-header-cell.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 6 | Table cell editor | [13806:22078](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=13806-22078) | registry/healing/ui/table-cell-editor.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 6 | Table cell lead action | [9400:570197](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=9400-570197) | registry/healing/ui/table-cell-lead-action.tsx | Chưa | Chưa | Chưa | Planned |  |
+
+### Trang List ([15662:30](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=15662-30))
+
+| Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
+|---|---|---|---|---|---|---|---|---|
+| 7 | List item | [15672:121](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=15672-121) | registry/healing/ui/list-item.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Content label | [17187:320](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17187-320) | registry/healing/ui/content-label.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Description list | [17013:295](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17013-295) | registry/healing/ui/description-list.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Description list item | [17013:204](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17013-204) | registry/healing/ui/description-list-item.tsx | Chưa | Chưa | Chưa | Planned |  |
+
+### Trang Chart ([1050:146949](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1050-146949))
+
+| Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
+|---|---|---|---|---|---|---|---|---|
+| 7 | Chart card | [17062:3959](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17062-3959) | registry/healing/ui/chart-card.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Area chart | [17050:7392](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17050-7392) | registry/healing/ui/area-chart.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Bar chart | [17050:9018](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17050-9018) | registry/healing/ui/bar-chart.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Combo chart | [17050:9987](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17050-9987) | registry/healing/ui/combo-chart.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Line chart | [17050:7631](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17050-7631) | registry/healing/ui/line-chart.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Donut chart | [1084:114](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1084-114) | registry/healing/ui/donut-chart.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Spark chart | [17053:2788](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17053-2788) | registry/healing/ui/spark-chart.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Scatter chart | [17064:3378](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17064-3378) | registry/healing/ui/scatter-chart.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Heatmap | [17065:3162](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17065-3162) | registry/healing/ui/heatmap.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Funnel chart | [17065:3240](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17065-3240) | registry/healing/ui/funnel-chart.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Waterfall chart | [17070:3062](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17070-3062) | registry/healing/ui/waterfall-chart.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Treemap | [17072:2906](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17072-2906) | registry/healing/ui/treemap.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Histogram | [17070:3379](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17070-3379) | registry/healing/ui/histogram.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Box plot | [17070:3706](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17070-3706) | registry/healing/ui/box-plot.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Meter | [17072:2931](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17072-2931) | registry/healing/ui/meter.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Candlestick chart | [17073:3229](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17073-3229) | registry/healing/ui/candlestick-chart.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Sankey chart | [17074:2873](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17074-2873) | registry/healing/ui/sankey-chart.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Map chart | [17076:2905](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17076-2905) | registry/healing/ui/map-chart.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Activity gauge | [1078:155](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1078-155) | registry/healing/ui/activity-gauge.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Radar chart | [1084:7362](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1084-7362) | registry/healing/ui/radar-chart.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Chart marker | [8100:193259](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=8100-193259) | registry/healing/ui/chart-marker.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Legend item | [17045:2553](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17045-2553) | registry/healing/ui/legend-item.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Chart legend | [17046:2652](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17046-2652) | registry/healing/ui/chart-legend.tsx | Chưa | Chưa | Chưa | Planned |  |
+
+### Trang Bar list ([17055:98](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17055-98))
+
+| Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
+|---|---|---|---|---|---|---|---|---|
+| 7 | Bar list | [17056:315](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17056-315) | registry/healing/ui/bar-list.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Bar list row | [17056:448](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17056-448) | registry/healing/ui/bar-list-row.tsx | Chưa | Chưa | Chưa | Planned |  |
+
+### Trang Tracker ([17055:99](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17055-99))
+
+| Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
+|---|---|---|---|---|---|---|---|---|
+| 7 | Tracker | [17056:893](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17056-893) | registry/healing/ui/tracker.tsx | Chưa | Chưa | Chưa | Planned |  |
+
+### Trang Metric ([185:279](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=185-279))
+
+| Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
+|---|---|---|---|---|---|---|---|---|
+| 7 | Metric card | [19005:4107](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=19005-4107) | registry/healing/ui/metric-card.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Metric | [19005:2682](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=19005-2682) | registry/healing/ui/metric.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Metric item | [1560:266217](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1560-266217) | registry/healing/ui/metric-item.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Metric trend | [1563:260319](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1563-260319) | registry/healing/ui/metric-trend.tsx | Chưa | Chưa | Chưa | Planned |  |
+
+### Trang Activity feed ([253:14231](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=253-14231))
+
+| Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
+|---|---|---|---|---|---|---|---|---|
+| 7 | Activity feed | [1254:128631](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1254-128631) | registry/healing/ui/activity-feed.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Timeline | [17018:2422](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17018-2422) | registry/healing/ui/timeline.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Timeline item | [17018:2257](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17018-2257) | registry/healing/ui/timeline-item.tsx | Chưa | Chưa | Chưa | Planned |  |
+
+### Trang Message ([1251:12271](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1251-12271))
+
+| Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
+|---|---|---|---|---|---|---|---|---|
+| 7 | Message | [1242:996](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1242-996) | registry/healing/ui/message.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Message group | [18390:4214](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18390-4214) | registry/healing/ui/message-group.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Message bubble | [18388:4346](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18388-4346) | registry/healing/ui/message-bubble.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Message call | [18388:4079](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18388-4079) | registry/healing/ui/message-call.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Message media grid | [18388:4099](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18388-4099) | registry/healing/ui/message-media-grid.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Reaction button | [1244:298](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1244-298) | registry/healing/ui/reaction-button.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Reaction picker | [18387:3930](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18387-3930) | registry/healing/ui/reaction-picker.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Conversation item | [18390:4738](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18390-4738) | registry/healing/ui/conversation-item.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Assistant message | [18368:1931](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18368-1931) | registry/healing/ui/assistant-message.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Assistant welcome | [18369:1971](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18369-1971) | registry/healing/ui/assistant-welcome.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Prompt input | [17011:1433](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17011-1433) | registry/healing/ui/prompt-input.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Prompt attachment | [18365:906](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18365-906) | registry/healing/ui/prompt-attachment.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Message action | [9206:602532](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=9206-602532) | registry/healing/ui/message-action.tsx | Chưa | Chưa | Chưa | Planned |  |
+
+### Trang Code snippet ([1221:106300](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1221-106300))
+
+| Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
+|---|---|---|---|---|---|---|---|---|
+| 7 | Code snippet | [1234:243](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1234-243) | registry/healing/ui/code-snippet.tsx | Chưa | Chưa | Chưa | Planned |  |
+
+### Trang Filter ([12206:572286](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=12206-572286))
+
+| Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
+|---|---|---|---|---|---|---|---|---|
+| 7 | Filter bar | [12232:376165](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=12232-376165) | registry/healing/ui/filter-bar.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Filter dropdown menu | [12232:366410](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=12232-366410) | registry/healing/ui/filter-dropdown-menu.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Filter chip | [13788:9426](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=13788-9426) | registry/healing/ui/filter-chip.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Filter drawer | [12232:375462](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=12232-375462) | registry/healing/ui/filter-drawer.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Filter switch | [13788:9527](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=13788-9527) | registry/healing/ui/filter-switch.tsx | Chưa | Chưa | Chưa | Planned |  |
+
+### Trang Kbd ([16465:4172](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=16465-4172))
+
+| Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
+|---|---|---|---|---|---|---|---|---|
+| 6 | Kbd | [16465:4201](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=16465-4201) | registry/healing/ui/kbd.tsx | Chưa | Chưa | Chưa | Planned |  |
+
+## 2.5 · Feedback
+
+### Trang Alert ([176:4256](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=176-4256))
+
+| Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
+|---|---|---|---|---|---|---|---|---|
+| 6 | Alert | [1130:81134](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1130-81134) | registry/healing/ui/alert.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 6 | System banner | [13776:57442](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=13776-57442) | registry/healing/ui/system-banner.tsx | Chưa | Chưa | Chưa | Planned |  |
+
+### Trang Promo banner ([1624:424681](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1624-424681))
+
+| Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
+|---|---|---|---|---|---|---|---|---|
+| 7 | Promo banner | [1130:89371](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1130-89371) | registry/healing/ui/promo-banner.tsx | Chưa | Chưa | Chưa | Planned |  |
+
+### Trang Toast ([13765:1600](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=13765-1600))
+
+| Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
+|---|---|---|---|---|---|---|---|---|
+| 4 | Toast | [13766:2045](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=13766-2045) | registry/healing/ui/toast.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 4 | Notification | [1135:618](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1135-618) | registry/healing/ui/notification.tsx | Chưa | Chưa | Chưa | Planned |  |
+
+### Trang Progress ([1154:89940](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1154-89940))
+
+| Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
+|---|---|---|---|---|---|---|---|---|
+| 6 | Progress bar | [1085:57382](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1085-57382) | registry/healing/ui/progress-bar.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 6 | Progress circle | [1084:2717](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1084-2717) | registry/healing/ui/progress-circle.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Category bar | [17055:85](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17055-85) | registry/healing/ui/category-bar.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Bullet chart | [17066:92](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17066-92) | registry/healing/ui/bullet-chart.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Delta bar | [17066:125](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17066-125) | registry/healing/ui/delta-bar.tsx | Chưa | Chưa | Chưa | Planned |  |
+
+### Trang Loading indicator ([1172:32](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1172-32))
+
+| Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
+|---|---|---|---|---|---|---|---|---|
+| 6 | Loading indicator | [1192:610](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1192-610) | registry/healing/ui/loading-indicator.tsx | Chưa | Chưa | Chưa | Planned |  |
+
+### Trang Skeleton ([15662:32](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=15662-32))
+
+| Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
+|---|---|---|---|---|---|---|---|---|
+| 6 | Skeleton | [15674:50](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=15674-50) | registry/healing/ui/skeleton.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 6 | Skeleton text | [18851:201](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18851-201) | registry/healing/ui/skeleton-text.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 6 | Skeleton pattern | [15674:74](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=15674-74) | registry/healing/ui/skeleton-pattern.tsx | Chưa | Chưa | Chưa | Planned |  |
+
+### Trang Empty state ([1172:31](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1172-31))
+
+| Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
+|---|---|---|---|---|---|---|---|---|
+| 6 | Empty state | [1182:317](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1182-317) | registry/healing/ui/empty-state.tsx | Chưa | Chưa | Chưa | Planned |  |
+| Không | Illustration | [1182:1085](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1182-1085) | Không | Chưa | Chưa | Chưa | Planned |  |
+| Không | Spot illustration | [13685:6920](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=13685-6920) | Không | Chưa | Chưa | Chưa | Planned |  |
+
+## 2.6 · Overlays
+
+### Trang Modal ([172:4293](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=172-4293))
+
+| Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
+|---|---|---|---|---|---|---|---|---|
+| 4 | Modal | [15547:11590](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=15547-11590) | registry/healing/ui/modal.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 4 | Base modal | [18924:12587](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18924-12587) | registry/healing/ui/base-modal.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 4 | Modal header | [13966:13708](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=13966-13708) | registry/healing/ui/modal-header.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 4 | Modal footer | [13966:13772](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=13966-13772) | registry/healing/ui/modal-footer.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 4 | Status modal | [13966:13808](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=13966-13808) | registry/healing/ui/status-modal.tsx | Chưa | Chưa | Chưa | Planned |  |
+
+### Trang Drawer ([13951:2120](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=13951-2120))
+
+| Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
+|---|---|---|---|---|---|---|---|---|
+| 4 | Drawer | [17022:6965](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17022-6965) | registry/healing/ui/drawer.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 4 | Drawer header | [13951:5846](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=13951-5846) | registry/healing/ui/drawer-header.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 4 | Drawer footer | [13951:5884](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=13951-5884) | registry/healing/ui/drawer-footer.tsx | Chưa | Chưa | Chưa | Planned |  |
+
+### Trang Dropdown menu ([18:0](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18-0))
+
+| Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
+|---|---|---|---|---|---|---|---|---|
+| 4 | Dropdown menu | [18279:2654](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18279-2654) | registry/healing/ui/dropdown-menu.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 4 | Menubar | [17018:4362](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17018-4362) | registry/healing/ui/menubar.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 4 | Menubar item | [17018:4339](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17018-4339) | registry/healing/ui/menubar-item.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 4 | Menu slot | [15475:18127](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=15475-18127) | registry/healing/ui/menu-slot.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 4 | Context menu | [11547:540792](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=11547-540792) | registry/healing/ui/context-menu.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 4 | Dropdown menu item | [11546:537565](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=11546-537565) | registry/healing/ui/dropdown-menu-item.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 4 | Dropdown menu header | [3281:382878](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=3281-382878) | registry/healing/ui/dropdown-menu-header.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 4 | Dropdown account list item | [12471:593498](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=12471-593498) | registry/healing/ui/dropdown-account-list-item.tsx | Chưa | Chưa | Chưa | Planned |  |
+
+### Trang Popover ([15662:35](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=15662-35))
+
+| Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
+|---|---|---|---|---|---|---|---|---|
+| 4 | Popover | [15676:183](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=15676-183) | registry/healing/ui/popover.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 4 | Coachmark | [17018:4968](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17018-4968) | registry/healing/ui/coachmark.tsx | Chưa | Chưa | Chưa | Planned |  |
+
+### Trang Tooltip ([1052:485](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1052-485))
+
+| Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
+|---|---|---|---|---|---|---|---|---|
+| 4 | Tooltip | [1052:489](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1052-489) | registry/healing/ui/tooltip.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 4 | Help icon | [1054:13](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1054-13) | registry/healing/ui/help-icon.tsx | Chưa | Chưa | Chưa | Planned |  |
+
+### Trang Command menu ([3307:403757](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=3307-403757))
+
+| Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
+|---|---|---|---|---|---|---|---|---|
+| 5 | Command menu | [3307:407570](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=3307-407570) | registry/healing/ui/command-menu.tsx | Chưa | Chưa | Chưa | Planned |  |
+
+## 2.7 · Layout
+
+### Trang Card ([223:8525](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=223-8525))
+
+| Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
+|---|---|---|---|---|---|---|---|---|
+| 6 | Card | [16463:944](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=16463-944) | registry/healing/ui/card.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 6 | Card header | [1211:169](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1211-169) | registry/healing/ui/card-header.tsx | Chưa | Chưa | Chưa | Planned |  |
+
+### Trang Accordion ([15662:38](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=15662-38))
+
+| Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
+|---|---|---|---|---|---|---|---|---|
+| 6 | Accordion item | [15669:185](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=15669-185) | registry/healing/ui/accordion-item.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 6 | Accordion group | [18842:532](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18842-532) | registry/healing/ui/accordion-group.tsx | Chưa | Chưa | Chưa | Planned |  |
+
+### Trang Page header ([185:2718](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=185-2718))
+
+| Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
+|---|---|---|---|---|---|---|---|---|
+| 7 | Page header | [1239:122640](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1239-122640) | registry/healing/ui/page-header.tsx | Chưa | Chưa | Chưa | Planned |  |
+
+### Trang Section header ([190:4871](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=190-4871))
+
+| Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
+|---|---|---|---|---|---|---|---|---|
+| 7 | Section header | [1214:38](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1214-38) | registry/healing/ui/section-header.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Section label | [5013:376534](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=5013-376534) | registry/healing/ui/section-label.tsx | Chưa | Chưa | Chưa | Planned |  |
+
+### Trang Section footer ([3275:371793](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=3275-371793))
+
+| Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
+|---|---|---|---|---|---|---|---|---|
+| 7 | Section footer | [3275:372571](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=3275-372571) | registry/healing/ui/section-footer.tsx | Chưa | Chưa | Chưa | Planned |  |
+
+### Trang Divider ([780:0](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=780-0))
+
+| Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
+|---|---|---|---|---|---|---|---|---|
+| 6 | Divider | [1252:126874](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1252-126874) | registry/healing/ui/divider.tsx | Chưa | Chưa | Chưa | Planned | Đường kẻ có nội dung; đường kẻ trơn là Separator |
+| 6 | Separator | [19170:207](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=19170-207) | registry/healing/ui/separator.tsx | Chưa | Chưa | Chưa | Planned | Trùng tên, nghĩa với Separator của shadcn |
+| 6 | Resizable handle | [17018:4717](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17018-4717) | registry/healing/ui/resizable-handle.tsx | Chưa | Chưa | Chưa | Planned |  |
+
+### Trang Scrollbar ([13845:91738](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=13845-91738))
+
+| Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
+|---|---|---|---|---|---|---|---|---|
+| 7 | Scrollbar | [13845:91743](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=13845-91743) | registry/healing/ui/scrollbar.tsx | Chưa | Chưa | Chưa | Planned |  |
+
+## 2.8 · Media
+
+### Trang Video player ([9316:559159](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=9316-559159))
+
+| Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
+|---|---|---|---|---|---|---|---|---|
+| 8 | Video player | [9264:576771](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=9264-576771) | registry/healing/ui/video-player.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 8 | Video action | [13400:687](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=13400-687) | registry/healing/ui/video-action.tsx | Chưa | Chưa | Chưa | Planned |  |
+
+### Trang Audio ([17005:25](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17005-25))
+
+| Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
+|---|---|---|---|---|---|---|---|---|
+| 8 | Audio waveform | [15448:12426](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=15448-12426) | registry/healing/ui/audio-waveform.tsx | Chưa | Chưa | Chưa | Planned |  |
+
+### Trang Image ratio ([15237:8459](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=15237-8459))
+
+| Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
+|---|---|---|---|---|---|---|---|---|
+| 8 | Image ratio | [15237:8467](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=15237-8467) | registry/healing/ui/image-ratio.tsx | Chưa | Chưa | Chưa | Planned |  |
+
+### Trang Carousel ([17005:26](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17005-26))
+
+| Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
+|---|---|---|---|---|---|---|---|---|
+| 8 | Carousel | [17010:24574](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17010-24574) | registry/healing/ui/carousel.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 8 | Carousel image | [1253:237](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1253-237) | registry/healing/ui/carousel-image.tsx | Chưa | Chưa | Chưa | Planned |  |
+
+## 3 · Mobile
+
+### Trang Device ([14386:166576](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=14386-166576))
+
+| Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
+|---|---|---|---|---|---|---|---|---|
+| Không | iPhone 17 | [14386:166580](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=14386-166580) | Không | Chưa | Chưa | Chưa | Planned | Mockup thiết bị, không sang code |
+
+### Trang Status bar ([13118:860](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=13118-860))
+
+| Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
+|---|---|---|---|---|---|---|---|---|
+| Không | Status bar | [16500:100009](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=16500-100009) | Không | Chưa | Chưa | Chưa | Planned | Khung hệ điều hành, không sang code |
+
+### Trang Search bar ([17005:27](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17005-27))
+
+| Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
+|---|---|---|---|---|---|---|---|---|
+| 8 | Search bar | [16521:36047](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=16521-36047) | registry/healing/ui/search-bar.tsx | Chưa | Chưa | Chưa | Planned |  |
+
+### Trang Navigation bar ([14226:606](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=14226-606))
+
+| Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
+|---|---|---|---|---|---|---|---|---|
+| 8 | Navigation bar | [14391:111](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=14391-111) | registry/healing/ui/navigation-bar.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 8 | Top app bar | [16516:663](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=16516-663) | registry/healing/ui/top-app-bar.tsx | Chưa | Chưa | Chưa | Planned |  |
+
+### Trang FAB ([17005:28](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17005-28))
+
+| Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
+|---|---|---|---|---|---|---|---|---|
+| 8 | FAB | [16516:718](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=16516-718) | registry/healing/ui/fab.tsx | Chưa | Chưa | Chưa | Planned |  |
+
+### Trang Tab bar ([14706:1284](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=14706-1284))
+
+| Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
+|---|---|---|---|---|---|---|---|---|
+| 8 | Tab bar | [18223:509](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18223-509) | registry/healing/ui/tab-bar.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 8 | Tab bar item | [14707:1329](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=14707-1329) | registry/healing/ui/tab-bar-item.tsx | Chưa | Chưa | Chưa | Planned |  |
+
+### Trang Sheet ([15662:42](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=15662-42))
+
+| Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
+|---|---|---|---|---|---|---|---|---|
+| 8 | Action sheet | [16508:83](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=16508-83) | registry/healing/ui/action-sheet.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 8 | Bottom sheet with overlay | [15550:13536](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=15550-13536) | registry/healing/ui/bottom-sheet-with-overlay.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 8 | Bottom sheet | [18103:549](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18103-549) | registry/healing/ui/bottom-sheet.tsx | Chưa | Chưa | Chưa | Planned |  |
+
+### Trang Snackbar ([17017:25](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17017-25))
+
+| Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
+|---|---|---|---|---|---|---|---|---|
+| 8 | Snackbar | [17018:7843](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17018-7843) | registry/healing/ui/snackbar.tsx | Chưa | Chưa | Chưa | Planned |  |
+
+### Trang Mobile dialog ([17005:29](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17005-29))
+
+| Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
+|---|---|---|---|---|---|---|---|---|
+| 8 | Mobile dialog | [18924:12955](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18924-12955) | registry/healing/ui/mobile-dialog.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 8 | Mobile footer | [14411:16140](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=14411-16140) | registry/healing/ui/mobile-footer.tsx | Chưa | Chưa | Chưa | Planned |  |
+
+### Trang Mobile menu ([17005:30](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17005-30))
+
+| Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
+|---|---|---|---|---|---|---|---|---|
+| 8 | Mobile context menu | [18266:338](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18266-338) | registry/healing/ui/mobile-context-menu.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 8 | Mobile dropdown menu item | [15575:83749](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=15575-83749) | registry/healing/ui/mobile-dropdown-menu-item.tsx | Chưa | Chưa | Chưa | Planned |  |
+
+### Trang Cell ([15662:43](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=15662-43))
+
+| Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
+|---|---|---|---|---|---|---|---|---|
+| 8 | Cell | [15679:93](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=15679-93) | registry/healing/ui/cell.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 8 | Cell group | [16572:198598](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=16572-198598) | registry/healing/ui/cell-group.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 8 | Cell swipe actions | [17019:197](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17019-197) | registry/healing/ui/cell-swipe-actions.tsx | Chưa | Chưa | Chưa | Planned |  |
+
+### Trang Keyboard ([13227:3601](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=13227-3601))
+
+| Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
+|---|---|---|---|---|---|---|---|---|
+| Không | Keyboard | [13227:4011](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=13227-4011) | Không | Chưa | Chưa | Chưa | Planned | Khung hệ điều hành, không sang code |
+
+### Trang Wheel picker ([17005:31](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17005-31))
+
+| Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
+|---|---|---|---|---|---|---|---|---|
+| 8 | Wheel picker | [14619:3196](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=14619-3196) | registry/healing/ui/wheel-picker.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 8 | Wheel picker column | [14619:3135](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=14619-3135) | registry/healing/ui/wheel-picker-column.tsx | Chưa | Chưa | Chưa | Planned |  |
+
+## 4 · Marketing blocks
+
+### Trang Website header ([683:17952](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=683-17952))
+
+| Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
+|---|---|---|---|---|---|---|---|---|
+| 8 | Dropdown header navigation | [1288:26576](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1288-26576) | registry/healing/ui/dropdown-header-navigation.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 8 | Full-width header navigation | [1287:2392](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1287-2392) | registry/healing/ui/full-width-header-navigation.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 8 | Dropdown header navigation button | [9175:550142](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=9175-550142) | registry/healing/ui/dropdown-header-navigation-button.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 8 | Nav menu item dropdown | [1288:10109](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1288-10109) | registry/healing/ui/nav-menu-item-dropdown.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 8 | Nav menu item | [1280:1541](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1280-1541) | registry/healing/ui/nav-menu-item.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 8 | Dropdown header navigation trigger | [1288:189](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1288-189) | registry/healing/ui/dropdown-header-navigation-trigger.tsx | Chưa | Chưa | Chưa | Planned |  |
+
+### Trang Hero section ([739:496](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=739-496))
+
+| Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
+|---|---|---|---|---|---|---|---|---|
+| 8 | Header section | [1322:1923](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1322-1923) | registry/healing/ui/header-section.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 8 | Hero header section | [1316:3622](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1316-3622) | registry/healing/ui/hero-header-section.tsx | Chưa | Chưa | Chưa | Planned |  |
+
+### Trang Feature section ([736:22481](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=736-22481))
+
+| Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
+|---|---|---|---|---|---|---|---|---|
+| 8 | Features section | [1344:104](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1344-104) | registry/healing/ui/features-section.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 8 | Feature text | [1327:180772](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1327-180772) | registry/healing/ui/feature-text.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 8 | Feature tab | [3285:387130](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=3285-387130) | registry/healing/ui/feature-tab.tsx | Chưa | Chưa | Chưa | Planned |  |
+
+### Trang Pricing section ([708:20673](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=708-20673))
+
+| Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
+|---|---|---|---|---|---|---|---|---|
+| 8 | Pricing section | [1394:207156](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1394-207156) | registry/healing/ui/pricing-section.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 8 | Pricing page header | [1393:7528](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1393-7528) | registry/healing/ui/pricing-page-header.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 8 | Pricing table cell | [1354:1721](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1354-1721) | registry/healing/ui/pricing-table-cell.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 8 | Pricing tier card | [1346:182709](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1346-182709) | registry/healing/ui/pricing-tier-card.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 8 | Pricing table cell header | [1346:182342](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1346-182342) | registry/healing/ui/pricing-table-cell-header.tsx | Chưa | Chưa | Chưa | Planned |  |
+
+### Trang Testimonial section ([648:16272](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=648-16272))
+
+| Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
+|---|---|---|---|---|---|---|---|---|
+| 8 | Testimonial section | [1377:11884](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1377-11884) | registry/healing/ui/testimonial-section.tsx | Chưa | Chưa | Chưa | Planned |  |
+
+### Trang Social proof section ([286:15521](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=286-15521))
+
+| Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
+|---|---|---|---|---|---|---|---|---|
+| 8 | Social proof section | [1294:161217](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1294-161217) | registry/healing/ui/social-proof-section.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 8 | Press mentions section | [1345:564](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1345-564) | registry/healing/ui/press-mentions-section.tsx | Chưa | Chưa | Chưa | Planned |  |
+
+### Trang Metrics section ([291:164](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=291-164))
+
+| Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
+|---|---|---|---|---|---|---|---|---|
+| 8 | Metrics section | [1369:702](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1369-702) | registry/healing/ui/metrics-section.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 8 | Metrics section item | [1369:659](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1369-659) | registry/healing/ui/metrics-section-item.tsx | Chưa | Chưa | Chưa | Planned |  |
+
+### Trang Team section ([673:16258](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=673-16258))
+
+| Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
+|---|---|---|---|---|---|---|---|---|
+| 8 | Team section | [1497:249247](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1497-249247) | registry/healing/ui/team-section.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 8 | Team member | [1458:240598](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1458-240598) | registry/healing/ui/team-member.tsx | Chưa | Chưa | Chưa | Planned |  |
+
+### Trang Careers section ([1458:239246](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1458-239246))
+
+| Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
+|---|---|---|---|---|---|---|---|---|
+| 8 | Careers section | [1507:252424](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1507-252424) | registry/healing/ui/careers-section.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 8 | Job post | [1506:244681](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1506-244681) | registry/healing/ui/job-post.tsx | Chưa | Chưa | Chưa | Planned |  |
+
+### Trang Blog section ([665:1107](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=665-1107))
+
+| Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
+|---|---|---|---|---|---|---|---|---|
+| 8 | Blog section | [1398:5920](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1398-5920) | registry/healing/ui/blog-section.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 8 | Blog page header | [1398:3259](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1398-3259) | registry/healing/ui/blog-page-header.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 8 | Blog post card | [1390:58](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1390-58) | registry/healing/ui/blog-post-card.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 8 | Blog subscribe card | [1391:213014](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1391-213014) | registry/healing/ui/blog-subscribe-card.tsx | Chưa | Chưa | Chưa | Planned |  |
+
+### Trang Content section ([647:15097](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=647-15097))
+
+| Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
+|---|---|---|---|---|---|---|---|---|
+| 8 | Content section | [1431:222569](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1431-222569) | registry/healing/ui/content-section.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 8 | Blog post page header | [1429:223090](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1429-223090) | registry/healing/ui/blog-post-page-header.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 8 | Content item | [3947:417447](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=3947-417447) | registry/healing/ui/content-item.tsx | Chưa | Chưa | Chưa | Planned |  |
+
+### Trang FAQ section ([282:168](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=282-168))
+
+| Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
+|---|---|---|---|---|---|---|---|---|
+| 8 | FAQ section | [1360:3728](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1360-3728) | registry/healing/ui/faq-section.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 8 | FAQ item | [1358:191490](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1358-191490) | registry/healing/ui/faq-item.tsx | Chưa | Chưa | Chưa | Planned |  |
+
+### Trang CTA section ([645:15070](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=645-15070))
+
+| Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
+|---|---|---|---|---|---|---|---|---|
+| 8 | CTA section | [1365:198734](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1365-198734) | registry/healing/ui/cta-section.tsx | Chưa | Chưa | Chưa | Planned |  |
+
+### Trang Newsletter CTA section ([641:15058](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=641-15058))
+
+| Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
+|---|---|---|---|---|---|---|---|---|
+| 8 | Newsletter CTA section | [1365:208633](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1365-208633) | registry/healing/ui/newsletter-cta-section.tsx | Chưa | Chưa | Chưa | Planned |  |
+
+### Trang Contact section ([673:20368](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=673-20368))
+
+| Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
+|---|---|---|---|---|---|---|---|---|
+| 8 | Contact section | [1438:267698](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1438-267698) | registry/healing/ui/contact-section.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 8 | Contact page header | [1457:244929](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1457-244929) | registry/healing/ui/contact-page-header.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 8 | Contact text | [1437:3](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1437-3) | registry/healing/ui/contact-text.tsx | Chưa | Chưa | Chưa | Planned |  |
+
+### Trang Footer ([278:13503](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=278-13503))
+
+| Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
+|---|---|---|---|---|---|---|---|---|
+| 8 | Footer | [1517:334473](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1517-334473) | registry/healing/ui/footer.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 8 | Footer links column | [3288:570969](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=3288-570969) | registry/healing/ui/footer-links-column.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 8 | Footer link | [3288:570928](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=3288-570928) | registry/healing/ui/footer-link.tsx | Chưa | Chưa | Chưa | Planned |  |
+
+## 5 · App pages
+
+### Trang Authentication ([134:3146](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=134-3146))
+
+| Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
+|---|---|---|---|---|---|---|---|---|
+| 8 | Sign up page | [1277:1029](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1277-1029) | registry/healing/ui/sign-up-page.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 8 | Log in page | [1267:132397](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1267-132397) | registry/healing/ui/log-in-page.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 8 | Forgot password page | [1269:1186](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1269-1186) | registry/healing/ui/forgot-password-page.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 8 | Email verification page | [1269:2058](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1269-2058) | registry/healing/ui/email-verification-page.tsx | Chưa | Chưa | Chưa | Planned |  |
+
+### Trang Error page ([1176:99947](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1176-99947))
+
+| Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
+|---|---|---|---|---|---|---|---|---|
+| 8 | 404 section | [1607:263544](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1607-263544) | registry/healing/ui/404-section.tsx | Chưa | Chưa | Chưa | Planned |  |
+
+### Trang Email template ([1226:360](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1226-360))
+
+| Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
+|---|---|---|---|---|---|---|---|---|
+| 8 | Email template | [1387:210037](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1387-210037) | registry/healing/ui/email-template.tsx | Chưa | Chưa | Chưa | Planned |  |
+
+### Trang App shell ([19135:9224](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=19135-9224))
+
+| Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
+|---|---|---|---|---|---|---|---|---|
+| 8 | App shell | [19136:1355](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=19136-1355) | registry/healing/ui/app-shell.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 8 | App header | [19135:9225](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=19135-9225) | registry/healing/ui/app-header.tsx | Chưa | Chưa | Chưa | Planned |  |
+
+### Trang Dashboard page ([17133:470](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17133-470))
+
+| Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
+|---|---|---|---|---|---|---|---|---|
+| 8 | Dashboard page | [17152:5002](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17152-5002) | registry/healing/ui/dashboard-page.tsx | Chưa | Chưa | Chưa | Planned |  |
+
+### Trang Settings page ([17133:471](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17133-471))
+
+| Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
+|---|---|---|---|---|---|---|---|---|
+| 8 | Settings page | [17152:5001](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17152-5001) | registry/healing/ui/settings-page.tsx | Chưa | Chưa | Chưa | Planned |  |
+
+## 6 · Assets
+
+### Trang Illustration ([14000:6808](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=14000-6808))
+
+| Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
+|---|---|---|---|---|---|---|---|---|
+| Không | 3D illustration | [14000:6809](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=14000-6809) | Không | Chưa | Chưa | Chưa | Planned |  |
+
+### Trang Background ([4938:371336](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=4938-371336))
+
+| Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
+|---|---|---|---|---|---|---|---|---|
+| Không | Background overlay | [4896:411056](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=4896-411056) | Không | Chưa | Chưa | Chưa | Planned |  |
+| Không | Background pattern | [4932:397713](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=4932-397713) | Không | Chưa | Chưa | Chưa | Planned |  |
+| Không | Background pattern decorative | [4933:393069](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=4933-393069) | Không | Chưa | Chưa | Chưa | Planned |  |
+
+### Trang Background gradient ([13349:13317](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=13349-13317))
+
+| Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
+|---|---|---|---|---|---|---|---|---|
+| Không | Background gradient | [13349:13339](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=13349-13339) | Không | Chưa | Chưa | Chưa | Planned |  |
+
+### Trang Pattern ([14647:402](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=14647-402))
+
+| Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
+|---|---|---|---|---|---|---|---|---|
+| Không | Master pattern | [14648:403](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=14648-403) | Không | Chưa | Chưa | Chưa | Planned |  |
+| Không | Noise pattern | [14648:465](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=14648-465) | Không | Chưa | Chưa | Chưa | Planned |  |
+| Không | Pixels pattern | [14648:548](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=14648-548) | Không | Chưa | Chưa | Chưa | Planned |  |
+| Không | Dots pattern | [14648:535](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=14648-535) | Không | Chưa | Chưa | Chưa | Planned |  |
+| Không | Chess pattern | [14648:522](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=14648-522) | Không | Chưa | Chưa | Chưa | Planned |  |
+| Không | Wave pattern | [14648:452](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=14648-452) | Không | Chưa | Chưa | Chưa | Planned |  |
+| Không | Stairs pattern | [14648:439](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=14648-439) | Không | Chưa | Chưa | Chưa | Planned |  |
+| Không | Metal pattern | [14648:426](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=14648-426) | Không | Chưa | Chưa | Chưa | Planned |  |
+| Không | Twins pattern | [14648:513](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=14648-513) | Không | Chưa | Chưa | Chưa | Planned |  |
+| Không | Lines pattern | [14648:504](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=14648-504) | Không | Chưa | Chưa | Chưa | Planned |  |
+| Không | Retro pattern | [14648:495](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=14648-495) | Không | Chưa | Chưa | Chưa | Planned |  |
+| Không | Crypto pattern | [14648:490](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=14648-490) | Không | Chưa | Chưa | Chưa | Planned |  |
+| Không | Line pattern | [1266:32](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1266-32) | Không | Chưa | Chưa | Chưa | Planned |  |
+
+### Trang Mockup ([1053:41971](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1053-41971))
+
+| Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
+|---|---|---|---|---|---|---|---|---|
+| Không | Browser toolbar | [1594:259096](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1594-259096) | Không | Chưa | Chưa | Chưa | Planned |  |
+| Không | Credit card mockup | [1291:157837](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1291-157837) | Không | Chưa | Chưa | Chưa | Planned |  |
+| Không | iPhone mockup | [1869:445841](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1869-445841) | Không | Chưa | Chưa | Chưa | Planned |  |
+| Không | Modern screen mockup | [8268:120483](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=8268-120483) | Không | Chưa | Chưa | Chưa | Planned |  |
+| Không | Screen mockup 3:2 | [1293:158480](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1293-158480) | Không | Chưa | Chưa | Chưa | Planned |  |
+| Không | Macbook Pro mockup | [1316:213](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1316-213) | Không | Chưa | Chưa | Chưa | Planned |  |
+
+### Trang Hand-drawn ([1291:157819](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1291-157819))
+
+| Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
+|---|---|---|---|---|---|---|---|---|
+| Không | Hand-drawn line | [1298:645](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1298-645) | Không | Chưa | Chưa | Chưa | Planned |  |
+| Không | Hand-drawn arrow | [2628:400997](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=2628-400997) | Không | Chưa | Chưa | Chưa | Planned |  |
+| Không | Hand-drawn accents | [3054:383293](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=3054-383293) | Không | Chưa | Chưa | Chưa | Planned |  |
+| Không | Hand-drawn pen scribble | [3054:383389](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=3054-383389) | Không | Chưa | Chưa | Chưa | Planned |  |
+| Không | Hand-drawn underlines | [3054:383108](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=3054-383108) | Không | Chưa | Chưa | Chưa | Planned |  |
+
+### Trang QR code ([13129:11900](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=13129-11900))
+
+| Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
+|---|---|---|---|---|---|---|---|---|
+| Không | QR code | [13129:11904](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=13129-11904) | Không | Chưa | Chưa | Chưa | Planned |  |
+
+## 7 · Utility
+
+### Trang Design annotations ([1054:557](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1054-557))
+
+| Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
+|---|---|---|---|---|---|---|---|---|
+| Không | Measure + spacing guide | [1143:83960](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1143-83960) | Không | Chưa | Chưa | Chưa | Planned |  |
+| Không | Design note | [1027:9560](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1027-9560) | Không | Chưa | Chưa | Chưa | Planned |  |
+| Không | Design system header | [1518:345603](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1518-345603) | Không | Chưa | Chưa | Chưa | Planned |  |
+| Không | Design system footer | [1023:37095](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1023-37095) | Không | Chưa | Chưa | Chưa | Planned |  |
+| Không | Sitemap item | [15381:14459](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=15381-14459) | Không | Chưa | Chưa | Chưa | Planned |  |
+| Không | Table of contents | [15099:3141](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=15099-3141) | Không | Chưa | Chưa | Chưa | Planned |  |
+| Không | Numeric key combo | [1101:104664](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1101-104664) | Không | Chưa | Chưa | Chưa | Planned |  |
+| Không | Numeric key | [1101:104597](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1101-104597) | Không | Chưa | Chưa | Chưa | Planned |  |
+| Không | Figma Variables note | [5263:372534](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=5263-372534) | Không | Chưa | Chưa | Chưa | Planned |  |
+| Không | Annotation marker | [18723:951](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18723-951) | Không | Chưa | Chưa | Chưa | Planned |  |
+| Không | Annotation area | [18724:1176](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18724-1176) | Không | Chưa | Chưa | Chưa | Planned |  |
+| Không | Annotation card | [18725:1158](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18725-1158) | Không | Chưa | Chưa | Chưa | Planned |  |
+| Không | Annotation legend | [18725:1165](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18725-1165) | Không | Chưa | Chưa | Chưa | Planned |  |
+
+### Trang Annotation ([14092:1083](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=14092-1083))
+
+| Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
+|---|---|---|---|---|---|---|---|---|
+| Không | Features annotation | [14092:1027](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=14092-1027) | Không | Chưa | Chưa | Chưa | Planned |  |
+
+## 7 · Landing page
+
+### Trang Component & Assets ([17941:4479](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17941-4479))
+
+| Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
+|---|---|---|---|---|---|---|---|---|
+| Không | Landing / Header | [17947:2509](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17947-2509) | Không | Chưa | Chưa | Chưa | Planned |  |
+| Không | Landing / How it works | [17947:2549](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17947-2549) | Không | Chưa | Chưa | Chưa | Planned |  |
+| Không | Landing / Features | [17947:2589](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17947-2589) | Không | Chưa | Chưa | Chưa | Planned |  |
+| Không | Landing / Stats | [17954:7212](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17954-7212) | Không | Chưa | Chưa | Chưa | Planned |  |
+| Không | Landing / Testimonials | [17947:2631](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17947-2631) | Không | Chưa | Chưa | Chưa | Planned |  |
+| Không | Landing / Integrations | [17965:58263](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17965-58263) | Không | Chưa | Chưa | Chưa | Planned |  |
+| Không | Landing / Pricing | [17947:2727](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17947-2727) | Không | Chưa | Chưa | Chưa | Planned |  |
+| Không | Landing / FAQ | [17947:2758](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17947-2758) | Không | Chưa | Chưa | Chưa | Planned |  |
+| Không | Landing / CTA | [17947:2804](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17947-2804) | Không | Chưa | Chưa | Chưa | Planned |  |
+| Không | Landing / Blog | [17947:2794](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17947-2794) | Không | Chưa | Chưa | Chưa | Planned |  |
+| Không | Landing / Footer | [17947:2849](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17947-2849) | Không | Chưa | Chưa | Chưa | Planned |  |
+| Không | Landing / Divider | [17947:2855](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17947-2855) | Không | Chưa | Chưa | Chưa | Planned |  |
+| Không | Landing template | [17983:10875](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17983-10875) | Không | Chưa | Chưa | Chưa | Planned |  |
+| Không | Landing asset | [17983:10876](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17983-10876) | Không | Chưa | Chưa | Chưa | Planned |  |
+
+Trang không có component (foundations hoặc trang dựng sẵn): Landing Page ([17926:220521](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17926-220521)). Foundations đi vào đợt 0 (token, typography, focus ring, shadow).
