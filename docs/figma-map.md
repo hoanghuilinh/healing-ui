@@ -44,7 +44,7 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
-| 2 | Button | [3287:427074](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=3287-427074) | registry/healing/ui/button.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 2 | Button | [3287:427074](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=3287-427074) | registry/healing/ui/button.tsx | Chưa | Chưa | Chưa | Planned | F5 bước 2: `docs/mapping/button.md` chờ duyệt |
 | 2 | Icon button | [16830:14762](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=16830-14762) | registry/healing/ui/icon-button.tsx | Chưa | Chưa | Chưa | Planned |  |
 | 2 | Button loading icon | [8993:429278](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=8993-429278) | registry/healing/ui/button-loading-icon.tsx | Chưa | Chưa | Chưa | Planned |  |
 | 2 | Close button | [2763:420129](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=2763-420129) | registry/healing/ui/close-button.tsx | Chưa | Chưa | Chưa | Planned |  |
