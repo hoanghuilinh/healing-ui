@@ -417,6 +417,25 @@ if (gradients.length) {
       .join("\n")
 }
 
+// Dữ liệu cho trang docs Gradients: tên Figma, biến CSS, giá trị.
+{
+  const GRADIENT_DOCS = "src/lib/generated/gradient-tokens.json"
+  mkdirSync(dirname(GRADIENT_DOCS), { recursive: true })
+  writeFileSync(
+    GRADIENT_DOCS,
+    JSON.stringify(
+      gradients.map((g) => ({
+        figma: g.name,
+        group: g.name.split("/").length > 2 ? g.name.split("/")[1] : "Chung",
+        cssVar: g.code,
+        css: gradientCss(g),
+      })),
+      null,
+      2,
+    ) + "\n",
+  )
+}
+
 // ---------- Lớp Tailwind (tokens-plan mục 4) ----------
 // Màu sinh class: Colors/* (trừ bóng), Utility, Alpha. Nhóm Component colors còn lại là token cấp component (FB-3).
 const isClassColor = (t: Token) =>
