@@ -160,4 +160,4 @@ Figma lưu px. Đề xuất: cỡ chữ và cao dòng đổi sang `rem` (tôn tr
 ## 8. Kiểm tra đi kèm
 
 - `tokens:build` dừng khi: biến thiếu Code syntax, Code syntax trùng, alias trỏ tới biến không tồn tại, mode mới chưa có slug.
-- `tokens:contrast`: đo mọi cặp chữ, nền trong 10 brand × 5 neutral × Light, Dark; mốc 4.5:1 chữ, 3:1 icon và control; ngoại lệ theo spec 6 mục 18 (viền control) và danh sách cặp cấm ở spec 1 mục 7.
+- `tokens:contrast` (đã có, 11/12/2026): đo theo bảng luật cặp trong `scripts/tokens-contrast.ts` ở 10 brand × 5 neutral × Light, Dark; mốc 4.5:1 chữ, 3:1 icon và control; không đo viền control (spec 6 mục 18), viền warning, success trang trí, các cặp cấm ở spec 1 mục 7. Màu trong suốt phủ lên nền trước khi đo. Kết quả ghi `docs/contrast.md`; lỗi đã ghi FIGMA_FEEDBACK nằm trong `KNOWN` (cảnh báo, không làm hỏng lệnh; tự báo khi đã đạt để xoá).

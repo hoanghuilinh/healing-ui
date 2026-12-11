@@ -2,7 +2,7 @@
 
 ## Trạng thái
 
-Cập nhật 11/12/2026 (phiên 2).
+Cập nhật 11/12/2026 (phiên 3).
 
 - **Giai đoạn 0 xong:** [hoanghuilinh/healing-ui#1](https://github.com/hoanghuilinh/healing-ui/pull/1) đã merge; Vercel đã nối, production deploy chạy (Linh xác nhận bằng ảnh). CI GitHub Actions xanh.
   - Next 16.4.6 (shadcn CLI 4.24.1, `-t next -b base`, style `base-nova`), React 19.3, Base UI 1.9, Tailwind 4, `cn` (gói `cn` của shadcn), `@healing-icons/react` 1.0.4, next-themes; không có Lucide.
@@ -14,6 +14,8 @@ Cập nhật 11/12/2026 (phiên 2).
   - FB-3 đã đếm: 18 biến Component colors đang dùng, 23 chỉ ở trang tài liệu hoặc Archive.
   - Trang duyệt bảng ánh xạ token: https://claude.ai/artifact/EWguoexHr2cn2vmTZg5sfA (42 mục, chờ Linh duyệt).
   - `pnpm test:shots` (375 và 1280, sáng và tối; CI tải lên artifact `screenshots`).
+  - `pnpm tokens:contrast` (`scripts/tokens-contrast.ts`, đọc token qua `scripts/lib/tokens.ts`): 267 cặp × 100 tổ hợp, 13 luật (T1 đến T7 chữ 4,5:1; N1 đến N6 icon, control, focus 3:1). Đạt hết trừ 2 cặp hover control brand ở Dark (FB-13, ghi "đã biết", không làm hỏng CI). Bảng chi tiết `docs/contrast.md`; CI dừng nếu bảng lệch với `tokens/*.json`.
+  - Figma: CS-008 (link docs site https://healing-ui.vercel.app trên trang 📘 Code sync, FB-13, FB-14). FB-14: 15 nút vẽ tay còn gắn inner-shadow cũ, chờ Linh duyệt ảnh trước, sau.
   - `cn` chưa biết nhóm class token tự đặt (xem `docs/tokens-plan.md` mục 4): làm cùng `tokens:build`.
 - Phiên 11/12/2026 (phiên 1): tách bộ khởi động v04 thành tài liệu; rà Figma; `docs/figma-map.md` 396 dòng Planned; `FIGMA_FEEDBACK.md` 12 mục (6 đã sửa).
 
@@ -43,11 +45,13 @@ Cập nhật 11/12/2026 (phiên 2).
 | 11/12/2026 | Đồng bộ khi Figma đổi theo CLAUDE.md A9 (quét Code syntax, xuất lại JSON, so figma-map, báo bảng thay đổi) | Linh sửa Figma thường xuyên |
 | 11/12/2026 | Trang 📘 Code sync trong Figma; lưu phiên bản có tên "Code sync …" trước mỗi đợt sửa từ phía code | Linh cần theo dõi, quản lý sửa đổi hai chiều; phiên bản có tên cho phép hoàn tác |
 | 11/12/2026 | Môi trường cloud riêng `healing-ui` (thêm `ui.shadcn.com`) thay vì sửa môi trường Default | shadcn CLI cần host này; không mở rộng mạng cho mọi repo |
+| 11/12/2026 | `tokens:contrast` đo theo bảng luật cặp (spec 1 mục 7), không nhân chéo mọi token; bỏ viền control (spec 6 mục 18), viền warning, success trang trí, các cặp cấm; lỗi đã ghi FIGMA_FEEDBACK nằm trong danh sách KNOWN | Đo đúng cặp component thực dùng; quyết định đã khoá không thành lỗi giả |
 | 11/12/2026 | Alias trong `tokens/*.json` dùng slug collection (`{color.…}`); alias kèm opacity lưu `$alias` + `alpha` | Tên collection có dấu chấm; Figma có alias kèm opacity |
 
 ## Việc Linh cần làm
 
 - **Nên làm sớm:**
+  - Quyết FB-13 (hover, pressed control brand ở Dark nhạt dần) và FB-14 (thay 15 nút vẽ tay bằng instance Button), xem `FIGMA_FEEDBACK.md`.
   - Duyệt trang ánh xạ token: https://claude.ai/artifact/EWguoexHr2cn2vmTZg5sfA, bấm Copy kết quả và dán vào chat.
   - Xoá nhánh `claude/giai-doan-0` trên GitHub nếu còn: https://github.com/hoanghuilinh/healing-ui/branches (từ nay nhánh tự xoá khi merge).
   - Kiểm tra Figma MCP trong Claude Code (`/mcp`): phiên cloud 11/12/2026 đã đọc được file.
@@ -59,7 +63,7 @@ Cập nhật 11/12/2026 (phiên 2).
 Giai đoạn 1 (Token), theo thứ tự:
 
 1. Chờ Linh duyệt trang ánh xạ token (link ở Trạng thái), sửa `docs/tokens-plan.md` theo kết quả. Mục E3, E4 (23 biến không dùng) nếu duyệt thì chuyển nhóm Archive trong Figma (rủi ro Trung: chỉ đổi nhóm, không có instance dùng; ghi CS-008).
-2. `scripts/contrast-check.ts` (`pnpm tokens:contrast`) đọc `tokens/*.json`: mọi cặp chữ và nền ở 10 brand × 5 neutral × sáng, tối.
+2. (Xong) `pnpm tokens:contrast`. Khi Linh duyệt FB-13: sửa biến Figma, xuất lại JSON, xoá 2 dòng KNOWN.
 3. `scripts/tokens-build.ts` (`pnpm tokens:build`) sinh `registry/healing/tokens/*.css` theo `docs/tokens-plan.md` mục 3, cùng `cn-config.ts`; thay màu mặc định shadcn trong `src/app/globals.css`.
 4. Trang thử lồng 3 cấp (brand, neutral, dark) để kiểm khai báo lại khối semantic.
 5. Font theo `6. Typography` qua `next/font` (Inter mặc định); Allo cần file font.
