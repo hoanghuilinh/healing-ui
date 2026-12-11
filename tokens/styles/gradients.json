@@ -1,0 +1,454 @@
+{
+  "$extensions": {
+    "com.figma": {
+      "source": "paint styles",
+      "exportedAt": "2026-12-11T15:35:00.000Z"
+    }
+  },
+  "Gradient": {
+    "skeuomorphic-gradient-border": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#ffffff1f",
+          "position": 0
+        },
+        {
+          "color": "#ffffff00",
+          "position": 1
+        }
+      ],
+      "$extensions": {
+        "com.figma": {
+          "code": "--gradient-skeuomorphic-border",
+          "type": "linear",
+          "angle": 180
+        }
+      }
+    },
+    "Neutral": {
+      "600 -> 500 (90deg)": {
+        "$type": "gradient",
+        "$value": [
+          {
+            "color": "{neutral.Scale.600}",
+            "position": 0
+          },
+          {
+            "color": "{neutral.Scale.500}",
+            "position": 1
+          }
+        ],
+        "$extensions": {
+          "com.figma": {
+            "code": "--gradient-neutral-600-500-90deg",
+            "type": "linear",
+            "angle": 90
+          }
+        }
+      },
+      "700 -> 600 (45deg)": {
+        "$type": "gradient",
+        "$value": [
+          {
+            "color": "{neutral.Scale.700}",
+            "position": 0
+          },
+          {
+            "color": "{neutral.Scale.600}",
+            "position": 1
+          }
+        ],
+        "$extensions": {
+          "com.figma": {
+            "code": "--gradient-neutral-700-600-45deg",
+            "type": "linear",
+            "angle": 45
+          }
+        }
+      },
+      "800 -> 600 (45deg)": {
+        "$type": "gradient",
+        "$value": [
+          {
+            "color": "{neutral.Scale.800}",
+            "position": 0
+          },
+          {
+            "color": "{neutral.Scale.600}",
+            "position": 1
+          }
+        ],
+        "$extensions": {
+          "com.figma": {
+            "code": "--gradient-neutral-800-600-45deg",
+            "type": "linear",
+            "angle": 45
+          }
+        }
+      },
+      "800 -> 600 (90deg)": {
+        "$type": "gradient",
+        "$value": [
+          {
+            "color": "{neutral.Scale.800}",
+            "position": 0
+          },
+          {
+            "color": "{neutral.Scale.600}",
+            "position": 1
+          }
+        ],
+        "$extensions": {
+          "com.figma": {
+            "code": "--gradient-neutral-800-600-90deg",
+            "type": "linear",
+            "angle": 90
+          }
+        }
+      },
+      "800 -> 700 (26.5deg)": {
+        "$type": "gradient",
+        "$value": [
+          {
+            "color": "{neutral.Scale.800}",
+            "position": 0
+          },
+          {
+            "color": "{neutral.Scale.700}",
+            "position": 1
+          }
+        ],
+        "$extensions": {
+          "com.figma": {
+            "code": "--gradient-neutral-800-700-26-5deg",
+            "type": "linear",
+            "angle": 26.6
+          }
+        }
+      },
+      "900 -> 600 (45deg)": {
+        "$type": "gradient",
+        "$value": [
+          {
+            "color": "{neutral.Scale.900}",
+            "position": 0
+          },
+          {
+            "color": "{neutral.Scale.600}",
+            "position": 1
+          }
+        ],
+        "$extensions": {
+          "com.figma": {
+            "code": "--gradient-neutral-900-600-45deg",
+            "type": "linear",
+            "angle": 45
+          }
+        }
+      },
+      "900 -> 700 (45deg)": {
+        "$type": "gradient",
+        "$value": [
+          {
+            "color": "{neutral.Scale.900}",
+            "position": 0
+          },
+          {
+            "color": "{neutral.Scale.700}",
+            "position": 1
+          }
+        ],
+        "$extensions": {
+          "com.figma": {
+            "code": "--gradient-neutral-900-700-45deg",
+            "type": "linear",
+            "angle": 45
+          }
+        }
+      },
+      "white -> 50 (180deg)": {
+        "$type": "gradient",
+        "$value": [
+          {
+            "color": "{primitives.Colors.Base.white}",
+            "position": 0
+          },
+          {
+            "color": "{neutral.Scale.50}",
+            "position": 1
+          }
+        ],
+        "$extensions": {
+          "com.figma": {
+            "code": "--gradient-neutral-white-50-180deg",
+            "type": "linear",
+            "angle": 180
+          }
+        }
+      },
+      "white -> 100 (180deg)": {
+        "$type": "gradient",
+        "$value": [
+          {
+            "color": "{primitives.Colors.Base.white}",
+            "position": 0
+          },
+          {
+            "color": "{neutral.Scale.100}",
+            "position": 1
+          }
+        ],
+        "$extensions": {
+          "com.figma": {
+            "code": "--gradient-neutral-white-100-180deg",
+            "type": "linear",
+            "angle": 180
+          }
+        }
+      },
+      "50 -> 100 (180deg)": {
+        "$type": "gradient",
+        "$value": [
+          {
+            "color": "{neutral.Scale.50}",
+            "position": 0
+          },
+          {
+            "color": "{neutral.Scale.100}",
+            "position": 1
+          }
+        ],
+        "$extensions": {
+          "com.figma": {
+            "code": "--gradient-neutral-50-100-180deg",
+            "type": "linear",
+            "angle": 180
+          }
+        }
+      },
+      "50 -> 200 (180deg)": {
+        "$type": "gradient",
+        "$value": [
+          {
+            "color": "{neutral.Scale.50}",
+            "position": 0
+          },
+          {
+            "color": "{neutral.Scale.200}",
+            "position": 1
+          }
+        ],
+        "$extensions": {
+          "com.figma": {
+            "code": "--gradient-neutral-50-200-180deg",
+            "type": "linear",
+            "angle": 180
+          }
+        }
+      },
+      "100 -> 200 (180deg)": {
+        "$type": "gradient",
+        "$value": [
+          {
+            "color": "{neutral.Scale.100}",
+            "position": 0
+          },
+          {
+            "color": "{neutral.Scale.200}",
+            "position": 1
+          }
+        ],
+        "$extensions": {
+          "com.figma": {
+            "code": "--gradient-neutral-100-200-180deg",
+            "type": "linear",
+            "angle": 180
+          }
+        }
+      },
+      "50 -> white (180deg)": {
+        "$type": "gradient",
+        "$value": [
+          {
+            "color": "{neutral.Scale.50}",
+            "position": 0
+          },
+          {
+            "color": "{primitives.Colors.Base.white}",
+            "position": 1
+          }
+        ],
+        "$extensions": {
+          "com.figma": {
+            "code": "--gradient-neutral-50-white-180deg",
+            "type": "linear",
+            "angle": 180
+          }
+        }
+      },
+      "100 -> 50 (180deg)": {
+        "$type": "gradient",
+        "$value": [
+          {
+            "color": "{neutral.Scale.100}",
+            "position": 0
+          },
+          {
+            "color": "{neutral.Scale.50}",
+            "position": 1
+          }
+        ],
+        "$extensions": {
+          "com.figma": {
+            "code": "--gradient-neutral-100-50-180deg",
+            "type": "linear",
+            "angle": 180
+          }
+        }
+      }
+    },
+    "Brand": {
+      "600 -> 500 (90deg)": {
+        "$type": "gradient",
+        "$value": [
+          {
+            "color": "{brand.Scale.600}",
+            "position": 0
+          },
+          {
+            "color": "{brand.Scale.500}",
+            "position": 1
+          }
+        ],
+        "$extensions": {
+          "com.figma": {
+            "code": "--gradient-brand-600-500-90deg",
+            "type": "linear",
+            "angle": 90
+          }
+        }
+      },
+      "700 -> 600 (45deg)": {
+        "$type": "gradient",
+        "$value": [
+          {
+            "color": "{brand.Scale.700}",
+            "position": 0
+          },
+          {
+            "color": "{brand.Scale.600}",
+            "position": 1
+          }
+        ],
+        "$extensions": {
+          "com.figma": {
+            "code": "--gradient-brand-700-600-45deg",
+            "type": "linear",
+            "angle": 45
+          }
+        }
+      },
+      "800 -> 600 (45deg)": {
+        "$type": "gradient",
+        "$value": [
+          {
+            "color": "{brand.Scale.800}",
+            "position": 0
+          },
+          {
+            "color": "{brand.Scale.600}",
+            "position": 1
+          }
+        ],
+        "$extensions": {
+          "com.figma": {
+            "code": "--gradient-brand-800-600-45deg",
+            "type": "linear",
+            "angle": 45
+          }
+        }
+      },
+      "800 -> 600 (90deg)": {
+        "$type": "gradient",
+        "$value": [
+          {
+            "color": "{brand.Scale.800}",
+            "position": 0
+          },
+          {
+            "color": "{brand.Scale.600}",
+            "position": 1
+          }
+        ],
+        "$extensions": {
+          "com.figma": {
+            "code": "--gradient-brand-800-600-90deg",
+            "type": "linear",
+            "angle": 90
+          }
+        }
+      },
+      "800 -> 700 (26.5deg)": {
+        "$type": "gradient",
+        "$value": [
+          {
+            "color": "{brand.Scale.800}",
+            "position": 0
+          },
+          {
+            "color": "{brand.Scale.700}",
+            "position": 1
+          }
+        ],
+        "$extensions": {
+          "com.figma": {
+            "code": "--gradient-brand-800-700-26-5deg",
+            "type": "linear",
+            "angle": 26.6
+          }
+        }
+      },
+      "900 -> 600 (45deg)": {
+        "$type": "gradient",
+        "$value": [
+          {
+            "color": "{brand.Scale.900}",
+            "position": 0
+          },
+          {
+            "color": "{brand.Scale.600}",
+            "position": 1
+          }
+        ],
+        "$extensions": {
+          "com.figma": {
+            "code": "--gradient-brand-900-600-45deg",
+            "type": "linear",
+            "angle": 45
+          }
+        }
+      },
+      "900 -> 700 (45deg)": {
+        "$type": "gradient",
+        "$value": [
+          {
+            "color": "{brand.Scale.900}",
+            "position": 0
+          },
+          {
+            "color": "{brand.Scale.700}",
+            "position": 1
+          }
+        ],
+        "$extensions": {
+          "com.figma": {
+            "code": "--gradient-brand-900-700-45deg",
+            "type": "linear",
+            "angle": 45
+          }
+        }
+      }
+    }
+  }
+}

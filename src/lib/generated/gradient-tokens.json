@@ -1,0 +1,134 @@
+[
+  {
+    "figma": "Gradient/skeuomorphic-gradient-border",
+    "group": "Chung",
+    "cssVar": "--gradient-skeuomorphic-border",
+    "css": "linear-gradient(180deg, rgb(255 255 255 / 0.12) 0%, rgb(255 255 255 / 0) 100%)"
+  },
+  {
+    "figma": "Gradient/Neutral/600 -> 500 (90deg)",
+    "group": "Neutral",
+    "cssVar": "--gradient-neutral-600-500-90deg",
+    "css": "linear-gradient(90deg, var(--color-neutral-600) 0%, var(--color-neutral-500) 100%)"
+  },
+  {
+    "figma": "Gradient/Neutral/700 -> 600 (45deg)",
+    "group": "Neutral",
+    "cssVar": "--gradient-neutral-700-600-45deg",
+    "css": "linear-gradient(45deg, var(--color-neutral-700) 0%, var(--color-neutral-600) 100%)"
+  },
+  {
+    "figma": "Gradient/Neutral/800 -> 600 (45deg)",
+    "group": "Neutral",
+    "cssVar": "--gradient-neutral-800-600-45deg",
+    "css": "linear-gradient(45deg, var(--color-neutral-800) 0%, var(--color-neutral-600) 100%)"
+  },
+  {
+    "figma": "Gradient/Neutral/800 -> 600 (90deg)",
+    "group": "Neutral",
+    "cssVar": "--gradient-neutral-800-600-90deg",
+    "css": "linear-gradient(90deg, var(--color-neutral-800) 0%, var(--color-neutral-600) 100%)"
+  },
+  {
+    "figma": "Gradient/Neutral/800 -> 700 (26.5deg)",
+    "group": "Neutral",
+    "cssVar": "--gradient-neutral-800-700-26-5deg",
+    "css": "linear-gradient(26.6deg, var(--color-neutral-800) 0%, var(--color-neutral-700) 100%)"
+  },
+  {
+    "figma": "Gradient/Neutral/900 -> 600 (45deg)",
+    "group": "Neutral",
+    "cssVar": "--gradient-neutral-900-600-45deg",
+    "css": "linear-gradient(45deg, var(--color-neutral-900) 0%, var(--color-neutral-600) 100%)"
+  },
+  {
+    "figma": "Gradient/Neutral/900 -> 700 (45deg)",
+    "group": "Neutral",
+    "cssVar": "--gradient-neutral-900-700-45deg",
+    "css": "linear-gradient(45deg, var(--color-neutral-900) 0%, var(--color-neutral-700) 100%)"
+  },
+  {
+    "figma": "Gradient/Neutral/white -> 50 (180deg)",
+    "group": "Neutral",
+    "cssVar": "--gradient-neutral-white-50-180deg",
+    "css": "linear-gradient(180deg, var(--color-white) 0%, var(--color-neutral-50) 100%)"
+  },
+  {
+    "figma": "Gradient/Neutral/white -> 100 (180deg)",
+    "group": "Neutral",
+    "cssVar": "--gradient-neutral-white-100-180deg",
+    "css": "linear-gradient(180deg, var(--color-white) 0%, var(--color-neutral-100) 100%)"
+  },
+  {
+    "figma": "Gradient/Neutral/50 -> 100 (180deg)",
+    "group": "Neutral",
+    "cssVar": "--gradient-neutral-50-100-180deg",
+    "css": "linear-gradient(180deg, var(--color-neutral-50) 0%, var(--color-neutral-100) 100%)"
+  },
+  {
+    "figma": "Gradient/Neutral/50 -> 200 (180deg)",
+    "group": "Neutral",
+    "cssVar": "--gradient-neutral-50-200-180deg",
+    "css": "linear-gradient(180deg, var(--color-neutral-50) 0%, var(--color-neutral-200) 100%)"
+  },
+  {
+    "figma": "Gradient/Neutral/100 -> 200 (180deg)",
+    "group": "Neutral",
+    "cssVar": "--gradient-neutral-100-200-180deg",
+    "css": "linear-gradient(180deg, var(--color-neutral-100) 0%, var(--color-neutral-200) 100%)"
+  },
+  {
+    "figma": "Gradient/Neutral/50 -> white (180deg)",
+    "group": "Neutral",
+    "cssVar": "--gradient-neutral-50-white-180deg",
+    "css": "linear-gradient(180deg, var(--color-neutral-50) 0%, var(--color-white) 100%)"
+  },
+  {
+    "figma": "Gradient/Neutral/100 -> 50 (180deg)",
+    "group": "Neutral",
+    "cssVar": "--gradient-neutral-100-50-180deg",
+    "css": "linear-gradient(180deg, var(--color-neutral-100) 0%, var(--color-neutral-50) 100%)"
+  },
+  {
+    "figma": "Gradient/Brand/600 -> 500 (90deg)",
+    "group": "Brand",
+    "cssVar": "--gradient-brand-600-500-90deg",
+    "css": "linear-gradient(90deg, var(--color-brand-600) 0%, var(--color-brand-500) 100%)"
+  },
+  {
+    "figma": "Gradient/Brand/700 -> 600 (45deg)",
+    "group": "Brand",
+    "cssVar": "--gradient-brand-700-600-45deg",
+    "css": "linear-gradient(45deg, var(--color-brand-700) 0%, var(--color-brand-600) 100%)"
+  },
+  {
+    "figma": "Gradient/Brand/800 -> 600 (45deg)",
+    "group": "Brand",
+    "cssVar": "--gradient-brand-800-600-45deg",
+    "css": "linear-gradient(45deg, var(--color-brand-800) 0%, var(--color-brand-600) 100%)"
+  },
+  {
+    "figma": "Gradient/Brand/800 -> 600 (90deg)",
+    "group": "Brand",
+    "cssVar": "--gradient-brand-800-600-90deg",
+    "css": "linear-gradient(90deg, var(--color-brand-800) 0%, var(--color-brand-600) 100%)"
+  },
+  {
+    "figma": "Gradient/Brand/800 -> 700 (26.5deg)",
+    "group": "Brand",
+    "cssVar": "--gradient-brand-800-700-26-5deg",
+    "css": "linear-gradient(26.6deg, var(--color-brand-800) 0%, var(--color-brand-700) 100%)"
+  },
+  {
+    "figma": "Gradient/Brand/900 -> 600 (45deg)",
+    "group": "Brand",
+    "cssVar": "--gradient-brand-900-600-45deg",
+    "css": "linear-gradient(45deg, var(--color-brand-900) 0%, var(--color-brand-600) 100%)"
+  },
+  {
+    "figma": "Gradient/Brand/900 -> 700 (45deg)",
+    "group": "Brand",
+    "cssVar": "--gradient-brand-900-700-45deg",
+    "css": "linear-gradient(45deg, var(--color-brand-900) 0%, var(--color-brand-700) 100%)"
+  }
+]

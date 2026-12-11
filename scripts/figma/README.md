@@ -21,6 +21,12 @@ Chạy qua MCP `use_figma` trên file [HL] Design System (`RCHSdihNFoRAU45jXRv6J
 2. Lưu kết quả ra file, rồi `pnpm tokens:import <file>` (nhận ra file effect nhờ khoá `styles`). Có thể truyền chung với các file Variables.
 3. `pnpm tokens:build` sinh `registry/healing/tokens/effects.css` và class `shadow-*`, `backdrop-blur-*`.
 
+## Xuất paint style gradient thành `tokens/styles/gradients.json`
+
+1. Chạy nguyên `export-paints.js`. Chỉ lấy paint style có dòng `Code: --gradient-…` trong description (AI Guide spec 1 mục 8); dòng Code được kèm ghi chú trong ngoặc sau tên.
+2. Lưu kết quả ra file, rồi `pnpm tokens:import <file>` (nhận ra nhờ khoá `paints`). Script dừng nếu style không phải đúng một lớp linear gradient.
+3. `pnpm tokens:build` sinh `registry/healing/tokens/gradients.css` (`--gradient-*`, góc CSS đổi từ `gradientTransform`). Không sinh class Tailwind: dùng `[background-image:var(--gradient-…)]` hoặc trong CSS của component.
+
 ## Nhóm Archive
 
 Biến có tên bắt đầu `Archive/` (ví dụ `Archive/Component colors/...`) vẫn xuất vào JSON để tra cứu, nhưng `tokens:build` và `tokens:contrast` bỏ qua.

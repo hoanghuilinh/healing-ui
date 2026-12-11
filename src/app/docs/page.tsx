@@ -24,6 +24,14 @@ export default function DocsPage() {
             Colors
           </Link>
         </li>
+        <li>
+          <Link
+            href="/docs/gradients"
+            className="text-brand-secondary underline-offset-4 hover:underline"
+          >
+            Gradients
+          </Link>
+        </li>
       </ul>
     </div>
   )
