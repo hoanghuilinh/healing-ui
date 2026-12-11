@@ -133,7 +133,7 @@ Thêm: `pnpm lint`, `pnpm typecheck`, `pnpm tokens:contrast`, `pnpm test:a11y` x
 
 Linh sửa Figma thường xuyên (biến, component, token). Đầu mỗi phiên có đụng token hoặc component:
 
-1. Quét Code syntax (đoạn mã ở AI Guide spec 0): `missing`, `dup` phải rỗng.
+1. Quét Code syntax (đoạn mã ở AI Guide spec 0): `missing`, `dup` phải rỗng. Chạy thêm `scripts/figma/scan-descriptions.js`: `count` phải bằng 0.
 2. Xuất lại Variables thành `tokens/*.json` (`scripts/figma/README.md`), xem `git diff`: biến thêm, xoá, đổi tên, đổi giá trị. Đổi tên hoặc xoá biến đang dùng trong code thì báo Linh trước khi sửa code.
 3. So trang 📘 Components với `docs/figma-map.md`: component mới thêm dòng Planned; component đã Aligned, Stable mà đổi property thì đưa về bước 1 của F5.
 4. Đọc Hộp thư Figma → Code ở trang 📘 Code sync (Linh ghi việc cần làm ngay).

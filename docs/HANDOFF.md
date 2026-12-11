@@ -29,13 +29,15 @@ Cập nhật 11/12/2026 (phiên 6).
   - CS-014: FB-17 xong (gỡ 4 khung mẫu `Button/*` ở Elevation & focus; 12 biến inner-shadow và 4 effect style `Button/*` thành `Archive/…`). Rà clip toàn file: không còn node mang style nút bị cắt phần tử con.
   - CS-015: `.Date picker cell` focused đưa vòng focus vào lớp con `Circle` bật clip, khung ngoài tắt clip (Connector dải ngày không bị cắt). 21 paint style `Gradient/Brand|Neutral/*` có dòng Code, `gradients.css` có 22 biến `--gradient-*` (Brand, Neutral khai báo trong phạm vi chủ đề).
   - CS-016: 7 gradient Neutral 180deg đổi tên cho khớp thứ tự màu (dòng Code đổi theo); trang docs Gradients (`/docs/gradients`, có trong test a11y).
-  - PR #7 chờ Linh merge (lệnh merge của Claude bị công cụ kiểm tra tự động chặn).
+  - PR #7 đến #11 đã squash merge theo thứ tự (11/12/2026).
   - Trang docs Shadows (`/docs/shadows`): 8 shadow, 11 focus ring, 4 backdrop blur; dữ liệu `src/lib/generated/effect-tokens.json` do `tokens:build` sinh. PR xếp chồng trên PR #7. Trang có mẫu focus trên nút, ô nhập thật (bấm Tab) và ghi chú bóng ở chế độ tối.
   - Docs site có thanh mục lục bên trái (`src/app/docs/layout.tsx`, `DocsNav`); mục lục khai báo một chỗ ở `DOCS_NAV` (`src/lib/site.ts`), trang `/docs` dùng chung. Trang mới: chỉ cần thêm vào `DOCS_NAV`; `tests/pages.ts` lấy danh sách từ đó, `tests/nav.spec.ts` báo lỗi nếu có trang dưới `src/app/docs` chưa vào mục lục.
   - Button F5 bước 1, 2: bảng ánh xạ prop ở `docs/mapping/button.md`, Linh duyệt (mặc định md, bỏ prop `show*`). Lưu ý: kế hoạch ghi Badge thử quy trình trước, Button sau; Linh duyệt làm Button luôn (11/12/2026).
   - CS-017: description 13 component hết mã hoá lặp (FB-18), description Button khớp style mới (FB-19), blur overlay 24 (FB-20), paint style `Gradient/overlay-border` và token `--gradient-overlay-border` (FB-21); FB-22 đóng (không phải lỗi); mở FB-23 (Icon button, Close button overlay còn kẹo bóng).
   - Button F5 bước 4: `registry/healing/ui/button.tsx` (client) + `button-variants.ts` (style, gọi được từ server), trang `/docs/button`. Chờ Linh duyệt bằng mắt; chưa có `registry.json` (Giai đoạn 4).
   - Trang docs Typography (`/docs/typography`): 18 cỡ chữ, độ đậm, chữ mã; số px đọc từ trình duyệt nên thấy cỡ display đổi theo breakpoint. Paint style gradient xuất sang code: `export-paints.js` → `gradients.css`.
+  - CS-018: FB-23 xong (Icon button, Close button overlay, glass về style mới). `scripts/figma/scan-descriptions.js` quét description mã hoá lặp, thêm vào CLAUDE.md A9 bước 1.
+  - Sửa viền gradient của nút (primary, overlay): shorthand `mask` đặt lại `mask-composite`, làm gradient phủ kín nút overlay; đổi sang longhand.
 - Phiên 11/12/2026 (phiên 1): tách bộ khởi động v04 thành tài liệu; rà Figma; `docs/figma-map.md` 396 dòng Planned; `FIGMA_FEEDBACK.md` 12 mục (6 đã sửa).
 
 ## Quyết định đã chốt

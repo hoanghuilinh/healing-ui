@@ -27,6 +27,12 @@ Chạy qua MCP `use_figma` trên file [HL] Design System (`RCHSdihNFoRAU45jXRv6J
 2. Lưu kết quả ra file, rồi `pnpm tokens:import <file>` (nhận ra nhờ khoá `paints`). Script dừng nếu style không phải đúng một lớp linear gradient.
 3. `pnpm tokens:build` sinh `registry/healing/tokens/gradients.css` (`--gradient-*`, góc CSS đổi từ `gradientTransform`). Không sinh class Tailwind: dùng `[background-image:var(--gradient-…)]` hoặc trong CSS của component.
 
+## Quét description bị mã hoá lặp
+
+1. Chạy nguyên `scan-descriptions.js` (chỉ đọc; quét mọi component, variant và style).
+2. Kết quả phải là `{ count: 0 }`. Có mục nào thì giải mã hết các lớp rồi gán lại chuỗi thô (FB-18, AI Guide spec 5 mục 15).
+3. Lý do: getter `description` trả chuỗi đã escape một lần; ghi ngược chuỗi đó vào Figma sẽ thêm một lớp escape, làm dòng `Code:` hỏng khi import.
+
 ## Nhóm Archive
 
 Biến có tên bắt đầu `Archive/` (ví dụ `Archive/Component colors/...`) vẫn xuất vào JSON để tra cứu, nhưng `tokens:build` và `tokens:contrast` bỏ qua.
