@@ -1,0 +1,16 @@
+# Script chạy trong Figma
+
+Chạy qua MCP `use_figma` trên file [HL] Design System (`RCHSdihNFoRAU45jXRv6Jd`). Chỉ đọc, không sửa file.
+
+## Xuất Variables thành `tokens/*.json`
+
+1. Mở `export-variables.js`, thay `__COLLECTIONS__`, `__START__`, `__END__`. Kết quả mỗi lệnh tối đa 64 KB, nên chia lô (đo ngày 11/12/2026):
+   - `"0. Primitives"`, 0, 10000
+   - `"3. Color"`, 0, 250 và `"3. Color"`, 250, 10000
+   - `"1. Brand", "2. Neutral", "4.7 Button"`, 0, 10000
+   - `"4.1 Spacing", "4.2 Radius", "4.3 Width", "4.4 Size", "4.5 Motion", "4.6 Tactile", "5. Breakpoint", "6. Typography"`, 0, 10000
+2. Kết quả được độn tới khoảng 52 KB để Claude Code lưu ra file trong `tool-results/` thay vì in vào hội thoại.
+3. `pnpm tokens:import <các file kết quả>`: ghi `tokens/<collection>.json` (DTCG). Script dừng nếu một collection thiếu biến (so với `total`), trùng tên, hoặc có collection mới chưa khai báo slug.
+4. `git diff tokens/` để xem Figma đổi gì (CLAUDE.md A9).
+
+`7. Content` và hai collection `.Doc` không xuất.

@@ -1,0 +1,269 @@
+{
+  "$extensions": {
+    "com.figma": {
+      "collection": "4.4 Size",
+      "modes": [
+        "Value"
+      ],
+      "exportedAt": "2026-12-11T08:48:44.025Z"
+    }
+  },
+  "border-width-hairline": {
+    "$type": "number",
+    "$value": 0.5,
+    "$extensions": {
+      "com.figma": {
+        "codeSyntax": "--border-width-hairline",
+        "scopes": [
+          "STROKE_FLOAT"
+        ]
+      }
+    }
+  },
+  "border-width-sm": {
+    "$type": "number",
+    "$value": 1,
+    "$extensions": {
+      "com.figma": {
+        "codeSyntax": "--border-width-sm",
+        "scopes": [
+          "STROKE_FLOAT"
+        ]
+      }
+    }
+  },
+  "border-width-md": {
+    "$type": "number",
+    "$value": 1.5,
+    "$extensions": {
+      "com.figma": {
+        "codeSyntax": "--border-width-md",
+        "scopes": [
+          "STROKE_FLOAT"
+        ]
+      }
+    }
+  },
+  "border-width-lg": {
+    "$type": "number",
+    "$value": 2,
+    "$extensions": {
+      "com.figma": {
+        "codeSyntax": "--border-width-lg",
+        "scopes": [
+          "STROKE_FLOAT"
+        ]
+      }
+    }
+  },
+  "border-width-xl": {
+    "$type": "number",
+    "$value": 3,
+    "$extensions": {
+      "com.figma": {
+        "codeSyntax": "--border-width-xl",
+        "scopes": [
+          "STROKE_FLOAT"
+        ]
+      }
+    }
+  },
+  "border-width-2xl": {
+    "$type": "number",
+    "$value": 4,
+    "$extensions": {
+      "com.figma": {
+        "codeSyntax": "--border-width-2xl",
+        "scopes": [
+          "STROKE_FLOAT"
+        ]
+      }
+    }
+  },
+  "icon-size-xs": {
+    "$type": "number",
+    "$value": 12,
+    "$extensions": {
+      "com.figma": {
+        "codeSyntax": "--icon-size-xs",
+        "scopes": [
+          "WIDTH_HEIGHT"
+        ]
+      }
+    }
+  },
+  "icon-size-sm": {
+    "$type": "number",
+    "$value": 16,
+    "$extensions": {
+      "com.figma": {
+        "codeSyntax": "--icon-size-sm",
+        "scopes": [
+          "WIDTH_HEIGHT"
+        ]
+      }
+    }
+  },
+  "icon-size-md": {
+    "$type": "number",
+    "$value": 20,
+    "$extensions": {
+      "com.figma": {
+        "codeSyntax": "--icon-size-md",
+        "scopes": [
+          "WIDTH_HEIGHT"
+        ]
+      }
+    }
+  },
+  "icon-size-lg": {
+    "$type": "number",
+    "$value": 24,
+    "$extensions": {
+      "com.figma": {
+        "codeSyntax": "--icon-size-lg",
+        "scopes": [
+          "WIDTH_HEIGHT"
+        ]
+      }
+    }
+  },
+  "icon-size-xl": {
+    "$type": "number",
+    "$value": 28,
+    "$extensions": {
+      "com.figma": {
+        "codeSyntax": "--icon-size-xl",
+        "scopes": [
+          "WIDTH_HEIGHT"
+        ]
+      }
+    }
+  },
+  "icon-size-2xl": {
+    "$type": "number",
+    "$value": 32,
+    "$extensions": {
+      "com.figma": {
+        "codeSyntax": "--icon-size-2xl",
+        "scopes": [
+          "WIDTH_HEIGHT"
+        ]
+      }
+    }
+  },
+  "control-height-5xs": {
+    "$type": "number",
+    "$value": 16,
+    "$extensions": {
+      "com.figma": {
+        "codeSyntax": "--control-height-5xs",
+        "scopes": []
+      }
+    }
+  },
+  "control-height-4xs": {
+    "$type": "number",
+    "$value": 20,
+    "$extensions": {
+      "com.figma": {
+        "codeSyntax": "--control-height-4xs",
+        "scopes": []
+      }
+    }
+  },
+  "control-height-3xs": {
+    "$type": "number",
+    "$value": 24,
+    "$extensions": {
+      "com.figma": {
+        "codeSyntax": "--control-height-3xs",
+        "scopes": []
+      }
+    }
+  },
+  "control-height-2xs": {
+    "$type": "number",
+    "$value": 28,
+    "$extensions": {
+      "com.figma": {
+        "codeSyntax": "--control-height-2xs",
+        "scopes": []
+      }
+    }
+  },
+  "control-height-xs": {
+    "$type": "number",
+    "$value": 32,
+    "$extensions": {
+      "com.figma": {
+        "codeSyntax": "--control-height-xs",
+        "scopes": []
+      }
+    }
+  },
+  "control-height-sm": {
+    "$type": "number",
+    "$value": 36,
+    "$extensions": {
+      "com.figma": {
+        "codeSyntax": "--control-height-sm",
+        "scopes": []
+      }
+    }
+  },
+  "control-height-md": {
+    "$type": "number",
+    "$value": 40,
+    "$extensions": {
+      "com.figma": {
+        "codeSyntax": "--control-height-md",
+        "scopes": []
+      }
+    }
+  },
+  "control-height-lg": {
+    "$type": "number",
+    "$value": 44,
+    "$extensions": {
+      "com.figma": {
+        "codeSyntax": "--control-height-lg",
+        "scopes": []
+      }
+    }
+  },
+  "control-height-xl": {
+    "$type": "number",
+    "$value": 48,
+    "$extensions": {
+      "com.figma": {
+        "codeSyntax": "--control-height-xl",
+        "scopes": []
+      }
+    }
+  },
+  "target-min": {
+    "$type": "number",
+    "$value": 24,
+    "$extensions": {
+      "com.figma": {
+        "codeSyntax": "--target-min",
+        "scopes": [
+          "WIDTH_HEIGHT"
+        ]
+      }
+    }
+  },
+  "target-touch": {
+    "$type": "number",
+    "$value": 44,
+    "$extensions": {
+      "com.figma": {
+        "codeSyntax": "--target-touch",
+        "scopes": [
+          "WIDTH_HEIGHT"
+        ]
+      }
+    }
+  }
+}

@@ -2,19 +2,20 @@
 
 ## Trạng thái
 
-Cập nhật 11/12/2026.
+Cập nhật 11/12/2026 (phiên 2).
 
-- Giai đoạn 0 làm xong trên nhánh `claude/giai-doan-0` (PR nháp), chờ CI và Vercel:
-  - Next 16.4.6 (shadcn CLI 4.24.1 dựng, `-t next -b base`, style `base-nova`), React 19.3, Base UI 1.9, Tailwind 4, `cn` (gói `cn` của shadcn, thay clsx + tailwind-merge), `@healing-icons/react` 1.0.4, next-themes; đã bỏ `lucide-react` và nút Button mẫu.
-  - Docs site: `/`, `/docs`, header có nút đổi theme (Hệ thống, Sáng, Tối). Font tạm là font hệ thống, chờ Giai đoạn 1 lấy theo Figma. `globals.css` vẫn là màu mặc định của shadcn, Giai đoạn 1 thay bằng `tokens.css`.
-  - Đã chạy ở máy cloud, đều đạt: `check:rules`, `lint`, `typecheck`, `build`, `test:a11y` (axe, 2 trang x sáng/tối, 0 lỗi).
-  - Môi trường cloud riêng `healing-ui` (cho phép thêm `ui.shadcn.com`, shadcn CLI cần host này).
-  - Test chạy ở máy cloud: đặt `PW_CHROMIUM_PATH=/opt/pw-browsers/chromium`; CI tự cài Chromium.
-- Phiên 11/12/2026: tách bộ khởi động v04 thành `CLAUDE.md`, `docs/ui-rules.md`, `docs/components-plan.md`, `docs/HANDOFF.md`, `docs/figma-map.md`, `FIGMA_FEEDBACK.md`; bản gốc lưu ở `docs/archive/healing-ui-khoi-dong_v04.md`.
-- Đã rà Figma qua MCP: AI Guide spec 0, 1 (mục 1 đến 8), 3 (Việc còn tồn, Lộ trình), 6; 16 collection; họ Badge; set Button; trang 📘 Components (394 component, 120 trang).
-- `docs/figma-map.md`: 396 dòng (394 + `.Label`, `.Hint text`), tất cả Planned.
-- `docs/tokens-plan.md`: kế hoạch sinh `tokens.css`, Linh đã duyệt.
-- `FIGMA_FEEDBACK.md`: 12 mục; 6 mục đã sửa thẳng trong Figma ngày 11/12/2026 (Linh duyệt tất cả, cho phép AI sửa Figma): 2 biến mốc breakpoint, dòng `Code:` cho 23 effect style và 20 biến Font weight, bỏ Code syntax 2 biến BOOLEAN, dòng ánh xạ màu ở Badge, Dot, .Badge close X, cập nhật AI Guide spec 0, 1, 3, 6 và Changelog. Còn mở: #3 (kiểm ở GĐ1), #7, #8, #9, #11 (làm cùng Badge), #12.
+- **Giai đoạn 0 xong:** [hoanghuilinh/healing-ui#1](https://github.com/hoanghuilinh/healing-ui/pull/1) đã merge; Vercel đã nối, production deploy chạy (Linh xác nhận bằng ảnh). CI GitHub Actions xanh.
+  - Next 16.4.6 (shadcn CLI 4.24.1, `-t next -b base`, style `base-nova`), React 19.3, Base UI 1.9, Tailwind 4, `cn` (gói `cn` của shadcn), `@healing-icons/react` 1.0.4, next-themes; không có Lucide.
+  - Docs site `/`, `/docs`, nút đổi theme. Font tạm là font hệ thống; `globals.css` vẫn là màu mặc định shadcn (Giai đoạn 1 thay).
+  - Môi trường cloud riêng `healing-ui` (cho phép `ui.shadcn.com`).
+- **Figma:** trang mới 📘 Code sync (19399:25) theo dõi hai chiều code và Figma (Nhật ký CS-001 đến CS-007, Việc đang mở, Hộp thư Figma → Code, Đồng bộ, Trạng thái code). Phiên bản "Code sync 11/12/2026: sau đợt chuẩn bị xuất token" lưu trước khi thêm trang. Spec 0, spec 6 mục 34, Changelog đã cập nhật.
+- **Giai đoạn 1 đang làm** (nhánh `claude/giai-doan-1-token`):
+  - `tokens/*.json`: 13 collection, 1.344 biến, 2.473 alias đều trỏ đúng (`scripts/figma/export-variables.js`, `pnpm tokens:import`).
+  - FB-3 đã đếm: 18 biến Component colors đang dùng, 23 chỉ ở trang tài liệu hoặc Archive.
+  - Trang duyệt bảng ánh xạ token: https://claude.ai/artifact/EWguoexHr2cn2vmTZg5sfA (42 mục, chờ Linh duyệt).
+  - `pnpm test:shots` (375 và 1280, sáng và tối; CI tải lên artifact `screenshots`).
+  - `cn` chưa biết nhóm class token tự đặt (xem `docs/tokens-plan.md` mục 4): làm cùng `tokens:build`.
+- Phiên 11/12/2026 (phiên 1): tách bộ khởi động v04 thành tài liệu; rà Figma; `docs/figma-map.md` 396 dòng Planned; `FIGMA_FEEDBACK.md` 12 mục (6 đã sửa).
 
 ## Quyết định đã chốt
 
@@ -40,38 +41,29 @@ Cập nhật 11/12/2026.
 | 11/12/2026 | Static export để tới Giai đoạn 4 | Chưa cần, tránh vướng route động sớm |
 | 11/12/2026 | Commit bằng email noreply của GitHub `87406594+hoanghuilinh@users.noreply.github.com`, tên Linh | Gắn chắc với tài khoản GitHub chủ repo, Vercel Hobby nhận đúng tác giả; không lộ email cá nhân trong lịch sử |
 | 11/12/2026 | Đồng bộ khi Figma đổi theo CLAUDE.md A9 (quét Code syntax, xuất lại JSON, so figma-map, báo bảng thay đổi) | Linh sửa Figma thường xuyên |
+| 11/12/2026 | Trang 📘 Code sync trong Figma; lưu phiên bản có tên "Code sync …" trước mỗi đợt sửa từ phía code | Linh cần theo dõi, quản lý sửa đổi hai chiều; phiên bản có tên cho phép hoàn tác |
+| 11/12/2026 | Môi trường cloud riêng `healing-ui` (thêm `ui.shadcn.com`) thay vì sửa môi trường Default | shadcn CLI cần host này; không mở rộng mạng cho mọi repo |
+| 11/12/2026 | Alias trong `tokens/*.json` dùng slug collection (`{color.…}`); alias kèm opacity lưu `$alias` + `alpha` | Tên collection có dấu chấm; Figma có alias kèm opacity |
 
 ## Việc Linh cần làm
 
 - **Nên làm sớm:**
-  - Bật "Automatically delete head branches": https://github.com/hoanghuilinh/healing-ui/settings (mục Pull Requests).
-  - Nối repo với Vercel (Hobby): https://vercel.com/new, chọn repo `healing-ui`, để mặc định (Vercel tự nhận Next.js và pnpm). Làm ngay để PR Giai đoạn 0 có preview.
+  - Duyệt trang ánh xạ token: https://claude.ai/artifact/EWguoexHr2cn2vmTZg5sfA, bấm Copy kết quả và dán vào chat.
+  - Xoá nhánh `claude/giai-doan-0` trên GitHub nếu còn: https://github.com/hoanghuilinh/healing-ui/branches (từ nay nhánh tự xoá khi merge).
   - Kiểm tra Figma MCP trong Claude Code (`/mcp`): phiên cloud 11/12/2026 đã đọc được file.
 - **Khi có thời gian:** publish thư viện Figma khi tiện (các sửa ngày 11/12/2026 chỉ thêm biến, description; không đổi instance).
 - **Ghi nhớ:** commit luôn bằng email noreply GitHub của Linh (xem Quyết định đã chốt).
 
 ## Việc tiếp theo
 
-Giai đoạn 0 theo A10, kế hoạch chi tiết bên dưới (Linh duyệt 11/12/2026). Sau đó Giai đoạn 1: xuất Variables thành `tokens/*.json`, trang duyệt bảng ánh xạ token cho Linh, `tokens:contrast`, `tokens:build` theo `docs/tokens-plan.md`.
+Giai đoạn 1 (Token), theo thứ tự:
 
-### Kế hoạch Giai đoạn 0
+1. Chờ Linh duyệt trang ánh xạ token (link ở Trạng thái), sửa `docs/tokens-plan.md` theo kết quả. Mục E3, E4 (23 biến không dùng) nếu duyệt thì chuyển nhóm Archive trong Figma (rủi ro Trung: chỉ đổi nhóm, không có instance dùng; ghi CS-008).
+2. `scripts/contrast-check.ts` (`pnpm tokens:contrast`) đọc `tokens/*.json`: mọi cặp chữ và nền ở 10 brand × 5 neutral × sáng, tối.
+3. `scripts/tokens-build.ts` (`pnpm tokens:build`) sinh `registry/healing/tokens/*.css` theo `docs/tokens-plan.md` mục 3, cùng `cn-config.ts`; thay màu mặc định shadcn trong `src/app/globals.css`.
+4. Trang thử lồng 3 cấp (brand, neutral, dark) để kiểm khai báo lại khối semantic.
+5. Font theo `6. Typography` qua `next/font` (Inter mặc định); Allo cần file font.
+6. Trang docs Colors, Typography, Spacing, Radius, Shadow; cập nhật trang 📘 Code sync (Trạng thái code, Đồng bộ).
 
-Mục tiêu: docs site trống chạy online trên Vercel, CI xanh. Không dựng component, không sinh token (để Giai đoạn 1).
-
-| Bước | Lệnh hoặc việc | File tạo hoặc đổi |
-|---|---|---|
-| 0 | Kiểm phiên bản trước khi chạy: `pnpm dlx shadcn@latest --help`, `pnpm dlx shadcn@latest init --help` (CLI 4.24, Next 16.5, Tailwind 4.3, Base UI 1.9 ở npm ngày 11/12/2026) | |
-| 1 | Dựng Next.js 16 (App Router, TypeScript, Tailwind v4, ESLint, `src/`, Turbopack) bằng shadcn CLI, chọn Base UI. Repo đã có `CLAUDE.md`, `docs/`: dựng ở thư mục tạm rồi chép vào để CLI không từ chối thư mục có sẵn file | `package.json`, `pnpm-lock.yaml`, `tsconfig.json`, `next.config.ts`, `postcss.config.mjs`, `eslint.config.mjs`, `components.json`, `src/app/layout.tsx`, `src/app/page.tsx`, `src/app/globals.css`, `registry/healing/lib/utils.ts` (`cn`) |
-| 2 | `pnpm remove lucide-react`; sửa `components.json` bỏ icon Lucide; `pnpm add @healing-icons/react next-themes` (`tw-animate-css` do shadcn init cài) | `package.json`, `components.json` |
-| 3 | Sửa `components.json` và `tsconfig.json`: alias `@/registry`, `@/components`, `@/lib`; đường dẫn ui về `registry/healing/ui` | `components.json`, `tsconfig.json` |
-| 4 | `package.json`: `engines.node >=22.6`, `packageManager` pnpm; script `dev`, `build`, `lint`, `typecheck` (`next typegen && tsc --noEmit`), `check` | `package.json`, `.nvmrc` (24) |
-| 5 | Script kiểm tra A7 (hex, oklch, class màu Tailwind, lucide-react, dấu gạch ngang dài) | `scripts/check-rules.ts` |
-| 6 | Khung docs site trống: layout có `next-themes` (`attribute="class"`), trang chủ, trang `/docs` rỗng, `CONTAINER` | `src/app/layout.tsx`, `src/app/page.tsx`, `src/app/docs/page.tsx`, `src/lib/site.ts`, `src/components/ThemeProvider.tsx` |
-| 7 | Test a11y tối thiểu: Playwright + `@axe-core/playwright` quét trang chủ, `/docs` (dùng Chromium có sẵn của máy cloud, không `playwright install`) | `tests/a11y.spec.ts`, `playwright.config.ts`, script `test:a11y` |
-| 8 | Chạy `pnpm dev` một lần để Next 16 sinh `AGENTS.md`; đọc `node_modules/next/dist/docs/` phần App Router, static export | `AGENTS.md` |
-| 9 | CI GitHub Actions: Node 24, `pnpm install --frozen-lockfile`, lint, typecheck, build, check-rules, test:a11y | `.github/workflows/ci.yml` |
-| 10 | Thư mục rỗng giữ chỗ theo A4 | `registry/healing/tokens/.gitkeep`, `registry/healing/ui/.gitkeep`, `tokens/.gitkeep`, `tests/` |
-| 11 | README ngắn (tiếng Anh): Healing UI là gì, lệnh chạy | `README.md` |
-| 12 | Chạy `pnpm lint`, `pnpm typecheck`, `pnpm build`, `pnpm test:a11y`, check-rules ở máy cloud; commit, push nhánh `claude/giai-doan-0`, mở PR nháp | |
-| 13 | Linh nối Vercel; Claude kiểm CI và preview qua REST API, CI xanh thì squash merge | |
+Kế hoạch Giai đoạn 0 đã làm xong, chuyển sang `docs/history.md`.
 

@@ -1,0 +1,869 @@
+{
+  "$extensions": {
+    "com.figma": {
+      "collection": "5. Breakpoint",
+      "modes": [
+        "Desktop",
+        "Tablet",
+        "Mobile"
+      ],
+      "exportedAt": "2026-12-11T08:48:44.025Z"
+    }
+  },
+  "container-padding-mobile": {
+    "$type": "number",
+    "$value": "{primitives.Spacing.4 (16px)}",
+    "$extensions": {
+      "com.figma": {
+        "codeSyntax": "--container-padding-mobile",
+        "scopes": [
+          "GAP"
+        ],
+        "modes": {
+          "Desktop": "{primitives.Spacing.4 (16px)}",
+          "Tablet": "{primitives.Spacing.4 (16px)}",
+          "Mobile": "{primitives.Spacing.4 (16px)}"
+        }
+      }
+    }
+  },
+  "container-padding-desktop-web": {
+    "$type": "number",
+    "$value": "{primitives.Spacing.5 (20px)}",
+    "$extensions": {
+      "com.figma": {
+        "codeSyntax": "--container-padding-desktop-web",
+        "scopes": [
+          "GAP"
+        ],
+        "modes": {
+          "Desktop": "{primitives.Spacing.5 (20px)}",
+          "Tablet": "{primitives.Spacing.5 (20px)}",
+          "Mobile": "{primitives.Spacing.5 (20px)}"
+        }
+      }
+    }
+  },
+  "container-max-width-desktop": {
+    "$type": "number",
+    "$value": "{primitives.Spacing.320 (1,280px)}",
+    "$extensions": {
+      "com.figma": {
+        "codeSyntax": "--container-max-width-desktop",
+        "scopes": [
+          "WIDTH_HEIGHT"
+        ],
+        "modes": {
+          "Desktop": "{primitives.Spacing.320 (1,280px)}",
+          "Tablet": "{primitives.Spacing.320 (1,280px)}",
+          "Mobile": "{primitives.Spacing.320 (1,280px)}"
+        }
+      }
+    }
+  },
+  "Font size": {
+    "text-xxs": {
+      "$type": "number",
+      "$value": 10,
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--font-size-text-xxs",
+          "scopes": [
+            "FONT_SIZE"
+          ],
+          "modes": {
+            "Desktop": 10,
+            "Tablet": 10,
+            "Mobile": 10
+          }
+        }
+      }
+    },
+    "text-xs": {
+      "$type": "number",
+      "$value": 12,
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--font-size-text-xs",
+          "scopes": [
+            "FONT_SIZE"
+          ],
+          "modes": {
+            "Desktop": 12,
+            "Tablet": 12,
+            "Mobile": 12
+          }
+        }
+      }
+    },
+    "text-sm": {
+      "$type": "number",
+      "$value": 14,
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--font-size-text-sm",
+          "scopes": [
+            "FONT_SIZE"
+          ],
+          "modes": {
+            "Desktop": 14,
+            "Tablet": 14,
+            "Mobile": 14
+          }
+        }
+      }
+    },
+    "text-md": {
+      "$type": "number",
+      "$value": 16,
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--font-size-text-md",
+          "scopes": [
+            "FONT_SIZE"
+          ],
+          "modes": {
+            "Desktop": 16,
+            "Tablet": 16,
+            "Mobile": 16
+          }
+        }
+      }
+    },
+    "text-lg": {
+      "$type": "number",
+      "$value": 18,
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--font-size-text-lg",
+          "scopes": [
+            "FONT_SIZE"
+          ],
+          "modes": {
+            "Desktop": 18,
+            "Tablet": 18,
+            "Mobile": 18
+          }
+        }
+      }
+    },
+    "text-xl": {
+      "$type": "number",
+      "$value": 20,
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--font-size-text-xl",
+          "scopes": [
+            "FONT_SIZE"
+          ],
+          "modes": {
+            "Desktop": 20,
+            "Tablet": 20,
+            "Mobile": 20
+          }
+        }
+      }
+    },
+    "display-xs": {
+      "$type": "number",
+      "$value": 24,
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--font-size-display-xs",
+          "scopes": [
+            "FONT_SIZE"
+          ],
+          "modes": {
+            "Desktop": 24,
+            "Tablet": 24,
+            "Mobile": 20
+          }
+        }
+      }
+    },
+    "display-sm": {
+      "$type": "number",
+      "$value": 30,
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--font-size-display-sm",
+          "scopes": [
+            "FONT_SIZE"
+          ],
+          "modes": {
+            "Desktop": 30,
+            "Tablet": 28,
+            "Mobile": 24
+          }
+        }
+      }
+    },
+    "display-md": {
+      "$type": "number",
+      "$value": 36,
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--font-size-display-md",
+          "scopes": [
+            "FONT_SIZE"
+          ],
+          "modes": {
+            "Desktop": 36,
+            "Tablet": 32,
+            "Mobile": 30
+          }
+        }
+      }
+    },
+    "display-lg": {
+      "$type": "number",
+      "$value": 48,
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--font-size-display-lg",
+          "scopes": [
+            "FONT_SIZE"
+          ],
+          "modes": {
+            "Desktop": 48,
+            "Tablet": 40,
+            "Mobile": 36
+          }
+        }
+      }
+    },
+    "display-xl": {
+      "$type": "number",
+      "$value": 60,
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--font-size-display-xl",
+          "scopes": [
+            "FONT_SIZE"
+          ],
+          "modes": {
+            "Desktop": 60,
+            "Tablet": 48,
+            "Mobile": 40
+          }
+        }
+      }
+    },
+    "display-2xl": {
+      "$type": "number",
+      "$value": 72,
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--font-size-display-2xl",
+          "scopes": [
+            "FONT_SIZE"
+          ],
+          "modes": {
+            "Desktop": 72,
+            "Tablet": 60,
+            "Mobile": 48
+          }
+        }
+      }
+    },
+    "display-3xl": {
+      "$type": "number",
+      "$value": 96,
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--font-size-display-3xl",
+          "scopes": [
+            "FONT_SIZE"
+          ],
+          "modes": {
+            "Desktop": 96,
+            "Tablet": 72,
+            "Mobile": 60
+          }
+        }
+      }
+    },
+    "display-4xl": {
+      "$type": "number",
+      "$value": 128,
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--font-size-display-4xl",
+          "scopes": [
+            "FONT_SIZE"
+          ],
+          "modes": {
+            "Desktop": 128,
+            "Tablet": 96,
+            "Mobile": 72
+          }
+        }
+      }
+    },
+    "display-5xl": {
+      "$type": "number",
+      "$value": 160,
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--font-size-display-5xl",
+          "scopes": [
+            "FONT_SIZE"
+          ],
+          "modes": {
+            "Desktop": 160,
+            "Tablet": 128,
+            "Mobile": 96
+          }
+        }
+      }
+    },
+    "display-6xl": {
+      "$type": "number",
+      "$value": 200,
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--font-size-display-6xl",
+          "scopes": [
+            "FONT_SIZE"
+          ],
+          "modes": {
+            "Desktop": 200,
+            "Tablet": 160,
+            "Mobile": 128
+          }
+        }
+      }
+    },
+    "display-7xl": {
+      "$type": "number",
+      "$value": 248,
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--font-size-display-7xl",
+          "scopes": [
+            "FONT_SIZE"
+          ],
+          "modes": {
+            "Desktop": 248,
+            "Tablet": 200,
+            "Mobile": 160
+          }
+        }
+      }
+    },
+    "display-8xl": {
+      "$type": "number",
+      "$value": 300,
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--font-size-display-8xl",
+          "scopes": [
+            "FONT_SIZE"
+          ],
+          "modes": {
+            "Desktop": 300,
+            "Tablet": 248,
+            "Mobile": 200
+          }
+        }
+      }
+    }
+  },
+  "Line height": {
+    "text-xxs": {
+      "$type": "number",
+      "$value": 16,
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--line-height-text-xxs",
+          "scopes": [
+            "LINE_HEIGHT"
+          ],
+          "modes": {
+            "Desktop": 16,
+            "Tablet": 16,
+            "Mobile": 16
+          }
+        }
+      }
+    },
+    "text-xs": {
+      "$type": "number",
+      "$value": 16,
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--line-height-text-xs",
+          "scopes": [
+            "LINE_HEIGHT"
+          ],
+          "modes": {
+            "Desktop": 16,
+            "Tablet": 16,
+            "Mobile": 16
+          }
+        }
+      }
+    },
+    "text-sm": {
+      "$type": "number",
+      "$value": 20,
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--line-height-text-sm",
+          "scopes": [
+            "LINE_HEIGHT"
+          ],
+          "modes": {
+            "Desktop": 20,
+            "Tablet": 20,
+            "Mobile": 20
+          }
+        }
+      }
+    },
+    "text-md": {
+      "$type": "number",
+      "$value": 24,
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--line-height-text-md",
+          "scopes": [
+            "LINE_HEIGHT"
+          ],
+          "modes": {
+            "Desktop": 24,
+            "Tablet": 24,
+            "Mobile": 24
+          }
+        }
+      }
+    },
+    "text-lg": {
+      "$type": "number",
+      "$value": 28,
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--line-height-text-lg",
+          "scopes": [
+            "LINE_HEIGHT"
+          ],
+          "modes": {
+            "Desktop": 28,
+            "Tablet": 28,
+            "Mobile": 28
+          }
+        }
+      }
+    },
+    "text-xl": {
+      "$type": "number",
+      "$value": 30,
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--line-height-text-xl",
+          "scopes": [
+            "LINE_HEIGHT"
+          ],
+          "modes": {
+            "Desktop": 30,
+            "Tablet": 30,
+            "Mobile": 30
+          }
+        }
+      }
+    },
+    "display-xs": {
+      "$type": "number",
+      "$value": 32,
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--line-height-display-xs",
+          "scopes": [
+            "LINE_HEIGHT"
+          ],
+          "modes": {
+            "Desktop": 32,
+            "Tablet": 32,
+            "Mobile": 30
+          }
+        }
+      }
+    },
+    "display-sm": {
+      "$type": "number",
+      "$value": 38,
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--line-height-display-sm",
+          "scopes": [
+            "LINE_HEIGHT"
+          ],
+          "modes": {
+            "Desktop": 38,
+            "Tablet": 36,
+            "Mobile": 32
+          }
+        }
+      }
+    },
+    "display-md": {
+      "$type": "number",
+      "$value": 44,
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--line-height-display-md",
+          "scopes": [
+            "LINE_HEIGHT"
+          ],
+          "modes": {
+            "Desktop": 44,
+            "Tablet": 40,
+            "Mobile": 38
+          }
+        }
+      }
+    },
+    "display-lg": {
+      "$type": "number",
+      "$value": 60,
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--line-height-display-lg",
+          "scopes": [
+            "LINE_HEIGHT"
+          ],
+          "modes": {
+            "Desktop": 60,
+            "Tablet": 48,
+            "Mobile": 44
+          }
+        }
+      }
+    },
+    "display-xl": {
+      "$type": "number",
+      "$value": 72,
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--line-height-display-xl",
+          "scopes": [
+            "LINE_HEIGHT"
+          ],
+          "modes": {
+            "Desktop": 72,
+            "Tablet": 60,
+            "Mobile": 48
+          }
+        }
+      }
+    },
+    "display-2xl": {
+      "$type": "number",
+      "$value": 90,
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--line-height-display-2xl",
+          "scopes": [
+            "LINE_HEIGHT"
+          ],
+          "modes": {
+            "Desktop": 90,
+            "Tablet": 72,
+            "Mobile": 60
+          }
+        }
+      }
+    },
+    "display-3xl": {
+      "$type": "number",
+      "$value": 116,
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--line-height-display-3xl",
+          "scopes": [
+            "LINE_HEIGHT"
+          ],
+          "modes": {
+            "Desktop": 116,
+            "Tablet": 90,
+            "Mobile": 72
+          }
+        }
+      }
+    },
+    "display-4xl": {
+      "$type": "number",
+      "$value": 156,
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--line-height-display-4xl",
+          "scopes": [
+            "LINE_HEIGHT"
+          ],
+          "modes": {
+            "Desktop": 156,
+            "Tablet": 116,
+            "Mobile": 90
+          }
+        }
+      }
+    },
+    "display-5xl": {
+      "$type": "number",
+      "$value": 192,
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--line-height-display-5xl",
+          "scopes": [
+            "LINE_HEIGHT"
+          ],
+          "modes": {
+            "Desktop": 192,
+            "Tablet": 156,
+            "Mobile": 116
+          }
+        }
+      }
+    },
+    "display-6xl": {
+      "$type": "number",
+      "$value": 240,
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--line-height-display-6xl",
+          "scopes": [
+            "LINE_HEIGHT"
+          ],
+          "modes": {
+            "Desktop": 240,
+            "Tablet": 192,
+            "Mobile": 156
+          }
+        }
+      }
+    },
+    "display-7xl": {
+      "$type": "number",
+      "$value": 300,
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--line-height-display-7xl",
+          "scopes": [
+            "LINE_HEIGHT"
+          ],
+          "modes": {
+            "Desktop": 300,
+            "Tablet": 240,
+            "Mobile": 192
+          }
+        }
+      }
+    },
+    "display-8xl": {
+      "$type": "number",
+      "$value": 360,
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--line-height-display-8xl",
+          "scopes": [
+            "LINE_HEIGHT"
+          ],
+          "modes": {
+            "Desktop": 360,
+            "Tablet": 300,
+            "Mobile": 240
+          }
+        }
+      }
+    }
+  },
+  "container-padding": {
+    "$type": "number",
+    "$value": "{breakpoint.container-padding-desktop-web}",
+    "$extensions": {
+      "com.figma": {
+        "codeSyntax": "--container-padding",
+        "scopes": [
+          "GAP"
+        ],
+        "modes": {
+          "Desktop": "{breakpoint.container-padding-desktop-web}",
+          "Tablet": "{breakpoint.container-padding-desktop-web}",
+          "Mobile": "{breakpoint.container-padding-mobile}"
+        }
+      }
+    }
+  },
+  "container-max-width": {
+    "$type": "number",
+    "$value": "{breakpoint.container-max-width-desktop}",
+    "$extensions": {
+      "com.figma": {
+        "codeSyntax": "--container-max-width",
+        "scopes": [
+          "WIDTH_HEIGHT"
+        ],
+        "modes": {
+          "Desktop": "{breakpoint.container-max-width-desktop}",
+          "Tablet": 768,
+          "Mobile": 393
+        }
+      }
+    }
+  },
+  "section-padding-y": {
+    "$type": "number",
+    "$value": "{spacing.spacing-9xl}",
+    "$extensions": {
+      "com.figma": {
+        "codeSyntax": "--section-padding-y",
+        "scopes": [
+          "GAP"
+        ],
+        "modes": {
+          "Desktop": "{spacing.spacing-9xl}",
+          "Tablet": "{spacing.spacing-8xl}",
+          "Mobile": "{spacing.spacing-6xl}"
+        }
+      }
+    }
+  },
+  "section-gap": {
+    "$type": "number",
+    "$value": "{spacing.spacing-8xl}",
+    "$extensions": {
+      "com.figma": {
+        "codeSyntax": "--section-gap",
+        "scopes": [
+          "GAP"
+        ],
+        "modes": {
+          "Desktop": "{spacing.spacing-8xl}",
+          "Tablet": "{spacing.spacing-6xl}",
+          "Mobile": "{spacing.spacing-4xl}"
+        }
+      }
+    }
+  },
+  "show-on-desktop": {
+    "$type": "boolean",
+    "$value": true,
+    "$extensions": {
+      "com.figma": {
+        "codeSyntax": "",
+        "scopes": [
+          "ALL_SCOPES"
+        ],
+        "modes": {
+          "Desktop": true,
+          "Tablet": false,
+          "Mobile": false
+        },
+        "code": "Code: không có biến CSS; dùng class ẩn hiện theo mốc breakpoint-desktop (desktop:hidden, max-desktop:hidden)."
+      }
+    }
+  },
+  "show-on-compact": {
+    "$type": "boolean",
+    "$value": false,
+    "$extensions": {
+      "com.figma": {
+        "codeSyntax": "",
+        "scopes": [
+          "ALL_SCOPES"
+        ],
+        "modes": {
+          "Desktop": false,
+          "Tablet": true,
+          "Mobile": true
+        },
+        "code": "Code: không có biến CSS; dùng class ẩn hiện theo mốc breakpoint-desktop (desktop:hidden, max-desktop:hidden)."
+      }
+    }
+  },
+  "card-padding": {
+    "$type": "number",
+    "$value": "{spacing.spacing-5xl}",
+    "$extensions": {
+      "com.figma": {
+        "codeSyntax": "--card-padding",
+        "scopes": [
+          "GAP"
+        ],
+        "modes": {
+          "Desktop": "{spacing.spacing-5xl}",
+          "Tablet": "{spacing.spacing-4xl}",
+          "Mobile": "{spacing.spacing-2xl}"
+        }
+      }
+    }
+  },
+  "card-padding-lg": {
+    "$type": "number",
+    "$value": "{spacing.spacing-6xl}",
+    "$extensions": {
+      "com.figma": {
+        "codeSyntax": "--card-padding-lg",
+        "scopes": [
+          "GAP"
+        ],
+        "modes": {
+          "Desktop": "{spacing.spacing-6xl}",
+          "Tablet": "{spacing.spacing-5xl}",
+          "Mobile": "{spacing.spacing-4xl}"
+        }
+      }
+    }
+  },
+  "column-min-width": {
+    "$type": "number",
+    "$value": "{width.width-sm}",
+    "$extensions": {
+      "com.figma": {
+        "codeSyntax": "--column-min-width",
+        "scopes": [
+          "WIDTH_HEIGHT"
+        ],
+        "modes": {
+          "Desktop": "{width.width-sm}",
+          "Tablet": "{width.width-sm}",
+          "Mobile": "{width.width-xs}"
+        }
+      }
+    }
+  },
+  "card-max-width": {
+    "$type": "number",
+    "$value": "{width.width-8xl}",
+    "$extensions": {
+      "com.figma": {
+        "codeSyntax": "--card-max-width",
+        "scopes": [
+          "WIDTH_HEIGHT"
+        ],
+        "modes": {
+          "Desktop": "{width.width-8xl}",
+          "Tablet": 352,
+          "Mobile": "{width.width-sm}"
+        }
+      }
+    }
+  },
+  "bubble-max-width": {
+    "$type": "number",
+    "$value": 480,
+    "$extensions": {
+      "com.figma": {
+        "codeSyntax": "--bubble-max-width",
+        "scopes": [
+          "WIDTH_HEIGHT"
+        ],
+        "modes": {
+          "Desktop": 480,
+          "Tablet": 480,
+          "Mobile": 304
+        }
+      }
+    }
+  }
+}

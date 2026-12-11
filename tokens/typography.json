@@ -1,0 +1,600 @@
+{
+  "$extensions": {
+    "com.figma": {
+      "collection": "6. Typography",
+      "modes": [
+        "Inter",
+        "M PLUS 2",
+        "Geist Mono",
+        "TASA Orbiter",
+        "Mona Sans",
+        "Archivo",
+        "Allo",
+        "Fraunces",
+        "Onest",
+        "Bricolage Grotesque"
+      ],
+      "exportedAt": "2026-12-11T08:48:44.025Z"
+    }
+  },
+  "Font family": {
+    "font-family-display": {
+      "$type": "fontFamily",
+      "$value": "Inter",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--font-family-display",
+          "scopes": [
+            "FONT_FAMILY"
+          ],
+          "modes": {
+            "Inter": "Inter",
+            "M PLUS 2": "M PLUS 2",
+            "Geist Mono": "Geist Mono",
+            "TASA Orbiter": "TASA Orbiter",
+            "Mona Sans": "Mona Sans",
+            "Archivo": "Archivo",
+            "Allo": "Allo",
+            "Fraunces": "Fraunces",
+            "Onest": "Onest",
+            "Bricolage Grotesque": "Bricolage Grotesque"
+          }
+        }
+      }
+    },
+    "font-family-body": {
+      "$type": "fontFamily",
+      "$value": "Inter",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--font-family-body",
+          "scopes": [
+            "FONT_FAMILY"
+          ],
+          "modes": {
+            "Inter": "Inter",
+            "M PLUS 2": "M PLUS 2",
+            "Geist Mono": "Geist Mono",
+            "TASA Orbiter": "TASA Orbiter",
+            "Mona Sans": "Mona Sans",
+            "Archivo": "Archivo",
+            "Allo": "Allo",
+            "Fraunces": "Inter",
+            "Onest": "Onest",
+            "Bricolage Grotesque": "Inter"
+          }
+        }
+      }
+    },
+    "font-family-mono": {
+      "$type": "fontFamily",
+      "$value": "Geist Mono",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": "--font-family-mono",
+          "scopes": [
+            "FONT_FAMILY"
+          ],
+          "modes": {
+            "Inter": "Geist Mono",
+            "M PLUS 2": "Geist Mono",
+            "Geist Mono": "Geist Mono",
+            "TASA Orbiter": "Geist Mono",
+            "Mona Sans": "Geist Mono",
+            "Archivo": "Geist Mono",
+            "Allo": "Geist Mono",
+            "Fraunces": "Geist Mono",
+            "Onest": "Geist Mono",
+            "Bricolage Grotesque": "Geist Mono"
+          }
+        }
+      }
+    }
+  },
+  "Font weight": {
+    "body": {
+      "regular": {
+        "$type": "string",
+        "$value": "Regular",
+        "$extensions": {
+          "com.figma": {
+            "codeSyntax": "--font-weight-body-regular",
+            "scopes": [
+              "FONT_STYLE"
+            ],
+            "modes": {
+              "Inter": "Regular",
+              "M PLUS 2": "Regular",
+              "Geist Mono": "Regular",
+              "TASA Orbiter": "Regular",
+              "Mona Sans": "Regular",
+              "Archivo": "Regular",
+              "Allo": "Regular",
+              "Fraunces": "Regular",
+              "Onest": "Regular",
+              "Bricolage Grotesque": "Regular"
+            },
+            "code": "Code: font-weight 400"
+          }
+        }
+      },
+      "regular-italic": {
+        "$type": "string",
+        "$value": "Italic",
+        "$extensions": {
+          "com.figma": {
+            "codeSyntax": "--font-weight-body-regular-italic",
+            "scopes": [
+              "FONT_STYLE"
+            ],
+            "modes": {
+              "Inter": "Italic",
+              "M PLUS 2": "Regular",
+              "Geist Mono": "Regular",
+              "TASA Orbiter": "Regular",
+              "Mona Sans": "Italic",
+              "Archivo": "Italic",
+              "Allo": "Oblique",
+              "Fraunces": "Italic",
+              "Onest": "Regular",
+              "Bricolage Grotesque": "Italic"
+            },
+            "code": "Code: font-weight 400, font-style italic"
+          }
+        }
+      },
+      "medium": {
+        "$type": "string",
+        "$value": "Medium",
+        "$extensions": {
+          "com.figma": {
+            "codeSyntax": "--font-weight-body-medium",
+            "scopes": [
+              "FONT_STYLE"
+            ],
+            "modes": {
+              "Inter": "Medium",
+              "M PLUS 2": "Medium",
+              "Geist Mono": "Medium",
+              "TASA Orbiter": "Medium",
+              "Mona Sans": "Medium",
+              "Archivo": "Medium",
+              "Allo": "Medium",
+              "Fraunces": "Medium",
+              "Onest": "Medium",
+              "Bricolage Grotesque": "Medium"
+            },
+            "code": "Code: font-weight 500"
+          }
+        }
+      },
+      "medium-italic": {
+        "$type": "string",
+        "$value": "Medium Italic",
+        "$extensions": {
+          "com.figma": {
+            "codeSyntax": "--font-weight-body-medium-italic",
+            "scopes": [
+              "FONT_STYLE"
+            ],
+            "modes": {
+              "Inter": "Medium Italic",
+              "M PLUS 2": "Medium",
+              "Geist Mono": "Medium",
+              "TASA Orbiter": "Medium",
+              "Mona Sans": "Medium Italic",
+              "Archivo": "Medium Italic",
+              "Allo": "Medium Oblique",
+              "Fraunces": "Medium Italic",
+              "Onest": "Medium",
+              "Bricolage Grotesque": "Medium Italic"
+            },
+            "code": "Code: font-weight 500, font-style italic"
+          }
+        }
+      },
+      "semibold": {
+        "$type": "string",
+        "$value": "Semi Bold",
+        "$extensions": {
+          "com.figma": {
+            "codeSyntax": "--font-weight-body-semibold",
+            "scopes": [
+              "FONT_STYLE"
+            ],
+            "modes": {
+              "Inter": "Semi Bold",
+              "M PLUS 2": "SemiBold",
+              "Geist Mono": "SemiBold",
+              "TASA Orbiter": "SemiBold",
+              "Mona Sans": "SemiBold",
+              "Archivo": "SemiBold",
+              "Allo": "SemiBold",
+              "Fraunces": "Semi Bold",
+              "Onest": "SemiBold",
+              "Bricolage Grotesque": "Semi Bold"
+            },
+            "code": "Code: font-weight 600"
+          }
+        }
+      },
+      "semibold-italic": {
+        "$type": "string",
+        "$value": "Semi Bold Italic",
+        "$extensions": {
+          "com.figma": {
+            "codeSyntax": "--font-weight-body-semibold-italic",
+            "scopes": [
+              "FONT_STYLE"
+            ],
+            "modes": {
+              "Inter": "Semi Bold Italic",
+              "M PLUS 2": "SemiBold",
+              "Geist Mono": "SemiBold",
+              "TASA Orbiter": "SemiBold",
+              "Mona Sans": "SemiBold Italic",
+              "Archivo": "SemiBold Italic",
+              "Allo": "SemiBold Oblique",
+              "Fraunces": "Semi Bold Italic",
+              "Onest": "SemiBold",
+              "Bricolage Grotesque": "Semi Bold Italic"
+            },
+            "code": "Code: font-weight 600, font-style italic"
+          }
+        }
+      },
+      "bold": {
+        "$type": "string",
+        "$value": "Bold",
+        "$extensions": {
+          "com.figma": {
+            "codeSyntax": "--font-weight-body-bold",
+            "scopes": [
+              "FONT_STYLE"
+            ],
+            "modes": {
+              "Inter": "Bold",
+              "M PLUS 2": "Bold",
+              "Geist Mono": "Bold",
+              "TASA Orbiter": "Bold",
+              "Mona Sans": "Bold",
+              "Archivo": "Bold",
+              "Allo": "Bold",
+              "Fraunces": "Bold",
+              "Onest": "Bold",
+              "Bricolage Grotesque": "Bold"
+            },
+            "code": "Code: font-weight 700"
+          }
+        }
+      },
+      "bold-italic": {
+        "$type": "string",
+        "$value": "Bold Italic",
+        "$extensions": {
+          "com.figma": {
+            "codeSyntax": "--font-weight-body-bold-italic",
+            "scopes": [
+              "FONT_STYLE"
+            ],
+            "modes": {
+              "Inter": "Bold Italic",
+              "M PLUS 2": "Bold",
+              "Geist Mono": "Bold",
+              "TASA Orbiter": "Bold",
+              "Mona Sans": "Bold Italic",
+              "Archivo": "Bold Italic",
+              "Allo": "Bold Oblique",
+              "Fraunces": "Bold Italic",
+              "Onest": "Bold",
+              "Bricolage Grotesque": "Bold Italic"
+            },
+            "code": "Code: font-weight 700, font-style italic"
+          }
+        }
+      },
+      "light": {
+        "$type": "string",
+        "$value": "Light",
+        "$extensions": {
+          "com.figma": {
+            "codeSyntax": "--font-weight-body-light",
+            "scopes": [
+              "FONT_STYLE"
+            ],
+            "modes": {
+              "Inter": "Light",
+              "M PLUS 2": "Light",
+              "Geist Mono": "Light",
+              "TASA Orbiter": "Regular",
+              "Mona Sans": "Light",
+              "Archivo": "Light",
+              "Allo": "Light",
+              "Fraunces": "Light",
+              "Onest": "Light",
+              "Bricolage Grotesque": "Light"
+            },
+            "code": "Code: font-weight 300"
+          }
+        }
+      },
+      "light-italic": {
+        "$type": "string",
+        "$value": "Light Italic",
+        "$extensions": {
+          "com.figma": {
+            "codeSyntax": "--font-weight-body-light-italic",
+            "scopes": [
+              "FONT_STYLE"
+            ],
+            "modes": {
+              "Inter": "Light Italic",
+              "M PLUS 2": "Light",
+              "Geist Mono": "Light",
+              "TASA Orbiter": "Regular",
+              "Mona Sans": "Light Italic",
+              "Archivo": "Light Italic",
+              "Allo": "Light Oblique",
+              "Fraunces": "Light Italic",
+              "Onest": "Light",
+              "Bricolage Grotesque": "Light Italic"
+            },
+            "code": "Code: font-weight 300, font-style italic"
+          }
+        }
+      }
+    },
+    "display": {
+      "regular": {
+        "$type": "string",
+        "$value": "Regular",
+        "$extensions": {
+          "com.figma": {
+            "codeSyntax": "--font-weight-display-regular",
+            "scopes": [
+              "FONT_STYLE"
+            ],
+            "modes": {
+              "Inter": "Regular",
+              "M PLUS 2": "Regular",
+              "Geist Mono": "Regular",
+              "TASA Orbiter": "Regular",
+              "Mona Sans": "Regular",
+              "Archivo": "Regular",
+              "Allo": "Regular",
+              "Fraunces": "Regular",
+              "Onest": "Regular",
+              "Bricolage Grotesque": "Regular"
+            },
+            "code": "Code: font-weight 400"
+          }
+        }
+      },
+      "regular-italic": {
+        "$type": "string",
+        "$value": "Italic",
+        "$extensions": {
+          "com.figma": {
+            "codeSyntax": "--font-weight-display-regular-italic",
+            "scopes": [
+              "FONT_STYLE"
+            ],
+            "modes": {
+              "Inter": "Italic",
+              "M PLUS 2": "Regular",
+              "Geist Mono": "Regular",
+              "TASA Orbiter": "Regular",
+              "Mona Sans": "Italic",
+              "Archivo": "Italic",
+              "Allo": "Oblique",
+              "Fraunces": "Italic",
+              "Onest": "Regular",
+              "Bricolage Grotesque": "Regular"
+            },
+            "code": "Code: font-weight 400, font-style italic"
+          }
+        }
+      },
+      "medium": {
+        "$type": "string",
+        "$value": "Medium",
+        "$extensions": {
+          "com.figma": {
+            "codeSyntax": "--font-weight-display-medium",
+            "scopes": [
+              "FONT_STYLE"
+            ],
+            "modes": {
+              "Inter": "Medium",
+              "M PLUS 2": "Medium",
+              "Geist Mono": "Medium",
+              "TASA Orbiter": "Medium",
+              "Mona Sans": "Medium",
+              "Archivo": "Medium",
+              "Allo": "Medium",
+              "Fraunces": "Regular",
+              "Onest": "Medium",
+              "Bricolage Grotesque": "Medium"
+            },
+            "code": "Code: font-weight 500"
+          }
+        }
+      },
+      "medium-italic": {
+        "$type": "string",
+        "$value": "Medium Italic",
+        "$extensions": {
+          "com.figma": {
+            "codeSyntax": "--font-weight-display-medium-italic",
+            "scopes": [
+              "FONT_STYLE"
+            ],
+            "modes": {
+              "Inter": "Medium Italic",
+              "M PLUS 2": "Medium",
+              "Geist Mono": "Medium",
+              "TASA Orbiter": "Medium",
+              "Mona Sans": "Medium Italic",
+              "Archivo": "Medium Italic",
+              "Allo": "Medium Oblique",
+              "Fraunces": "Italic",
+              "Onest": "Medium",
+              "Bricolage Grotesque": "Medium"
+            },
+            "code": "Code: font-weight 500, font-style italic"
+          }
+        }
+      },
+      "semibold": {
+        "$type": "string",
+        "$value": "Semi Bold",
+        "$extensions": {
+          "com.figma": {
+            "codeSyntax": "--font-weight-display-semibold",
+            "scopes": [
+              "FONT_STYLE"
+            ],
+            "modes": {
+              "Inter": "Semi Bold",
+              "M PLUS 2": "SemiBold",
+              "Geist Mono": "SemiBold",
+              "TASA Orbiter": "SemiBold",
+              "Mona Sans": "SemiBold",
+              "Archivo": "SemiBold",
+              "Allo": "SemiBold",
+              "Fraunces": "SemiBold",
+              "Onest": "SemiBold",
+              "Bricolage Grotesque": "SemiBold"
+            },
+            "code": "Code: font-weight 600"
+          }
+        }
+      },
+      "semibold-italic": {
+        "$type": "string",
+        "$value": "Semi Bold Italic",
+        "$extensions": {
+          "com.figma": {
+            "codeSyntax": "--font-weight-display-semibold-italic",
+            "scopes": [
+              "FONT_STYLE"
+            ],
+            "modes": {
+              "Inter": "Semi Bold Italic",
+              "M PLUS 2": "SemiBold",
+              "Geist Mono": "SemiBold",
+              "TASA Orbiter": "SemiBold",
+              "Mona Sans": "SemiBold Italic",
+              "Archivo": "SemiBold Italic",
+              "Allo": "SemiBold Oblique",
+              "Fraunces": "SemiBold Italic",
+              "Onest": "SemiBold",
+              "Bricolage Grotesque": "SemiBold"
+            },
+            "code": "Code: font-weight 600, font-style italic"
+          }
+        }
+      },
+      "bold": {
+        "$type": "string",
+        "$value": "Bold",
+        "$extensions": {
+          "com.figma": {
+            "codeSyntax": "--font-weight-display-bold",
+            "scopes": [
+              "FONT_STYLE"
+            ],
+            "modes": {
+              "Inter": "Bold",
+              "M PLUS 2": "Bold",
+              "Geist Mono": "Bold",
+              "TASA Orbiter": "Bold",
+              "Mona Sans": "Bold",
+              "Archivo": "Bold",
+              "Allo": "Bold",
+              "Fraunces": "Bold",
+              "Onest": "Bold",
+              "Bricolage Grotesque": "Bold"
+            },
+            "code": "Code: font-weight 700"
+          }
+        }
+      },
+      "bold-italic": {
+        "$type": "string",
+        "$value": "Bold Italic",
+        "$extensions": {
+          "com.figma": {
+            "codeSyntax": "--font-weight-display-bold-italic",
+            "scopes": [
+              "FONT_STYLE"
+            ],
+            "modes": {
+              "Inter": "Bold Italic",
+              "M PLUS 2": "Bold",
+              "Geist Mono": "Bold",
+              "TASA Orbiter": "Bold",
+              "Mona Sans": "Bold Italic",
+              "Archivo": "Bold Italic",
+              "Allo": "Bold Oblique",
+              "Fraunces": "Bold Italic",
+              "Onest": "Bold",
+              "Bricolage Grotesque": "Bold"
+            },
+            "code": "Code: font-weight 700, font-style italic"
+          }
+        }
+      },
+      "light": {
+        "$type": "string",
+        "$value": "Light",
+        "$extensions": {
+          "com.figma": {
+            "codeSyntax": "--font-weight-display-light",
+            "scopes": [
+              "FONT_STYLE"
+            ],
+            "modes": {
+              "Inter": "Light",
+              "M PLUS 2": "Light",
+              "Geist Mono": "Light",
+              "TASA Orbiter": "Regular",
+              "Mona Sans": "Light",
+              "Archivo": "Light",
+              "Allo": "Light",
+              "Fraunces": "Light",
+              "Onest": "Light",
+              "Bricolage Grotesque": "Light"
+            },
+            "code": "Code: font-weight 300"
+          }
+        }
+      },
+      "light-italic": {
+        "$type": "string",
+        "$value": "Light Italic",
+        "$extensions": {
+          "com.figma": {
+            "codeSyntax": "--font-weight-display-light-italic",
+            "scopes": [
+              "FONT_STYLE"
+            ],
+            "modes": {
+              "Inter": "Light Italic",
+              "M PLUS 2": "Light",
+              "Geist Mono": "Light",
+              "TASA Orbiter": "Regular",
+              "Mona Sans": "Light Italic",
+              "Archivo": "Light Italic",
+              "Allo": "Light Oblique",
+              "Fraunces": "Light Italic",
+              "Onest": "Light",
+              "Bricolage Grotesque": "Light"
+            },
+            "code": "Code: font-weight 300, font-style italic"
+          }
+        }
+      }
+    }
+  }
+}
