@@ -13,6 +13,7 @@ Kinh nghiệm rút ra khi làm Healing UI (Figma sang code), để phiên sau kh
 - **Hover của phần tử con phải khác nền ở mọi type (FB-24).** Nút xoá Badge hover nền `utility-{c}-100`, trùng nền type soft nên hover vô hình. Khi đọc màu một component nhiều type nền, so màu hover của phần tử con với nền từng type.
 - **Sửa style dùng chung phải quét cả họ.** Đổi style nút ở Button nhưng Icon button, Close button còn kẹo bóng cũ (FB-23) đến khi so code mới thấy. Khi đổi style gốc, quét mọi set dùng chung (spec 1 mục 5 liệt kê 18 họ) và đếm biến `Archive/*` còn gắn: phải 0.
 - **Đọc biến thể lồng nhau trước khi ghi lỗi.** Badge group: 3/4 lỗi ghi lần đầu sai (bỏ sót khung `Dot and message`, đếm đảo màu chấm, tưởng `label` chưa gắn trong khi Badge lồng đã expose). Trước khi ghi FB: duyệt cây con của mọi biến thể liên quan (không chỉ biến thể mặc định), đếm theo từng trục, và kiểm thuộc tính của instance lồng (`exposedInstances`, `componentProperties`).
+- **Đếm instance phải bỏ node mồ côi.** `getInstancesAsync` trả cả instance trong component Figma tự giữ sau khi xoá (gốc không phải DOCUMENT). Lọc: đi `parent` tới cùng, chỉ tính khi gặp `DOCUMENT` (FB-30).
 
 ## Code (Tailwind, Base UI, Next)
 
