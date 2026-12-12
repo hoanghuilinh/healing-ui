@@ -64,7 +64,9 @@ export default function BadgePage() {
       <header className="flex flex-col gap-md">
         <div className="flex flex-wrap items-center gap-md">
           <h1 className="text-display-sm font-semibold">Badge</h1>
-          <Badge color="blue">Aligned</Badge>
+          <span className="rounded-full border border-success-subtle bg-success-primary px-md py-xxs text-sm font-medium text-success-primary">
+            Stable
+          </span>
         </div>
         <p className="max-w-prose text-md text-tertiary">
           Nhãn nhỏ không bấm được: trạng thái, phân loại, số đếm. Badge bấm được

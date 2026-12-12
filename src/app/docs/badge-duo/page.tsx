@@ -1,7 +1,6 @@
 import type { Metadata } from "next"
 
 import { CodeBlock, PropsTable, Section } from "@/components/DocSection"
-import { Badge } from "@/registry/healing/ui/badge"
 import { BADGE_DUO_COLORS, BadgeDuo } from "@/registry/healing/ui/badge-duo"
 
 export const metadata: Metadata = { title: "Badge duo" }
@@ -36,7 +35,9 @@ export default function BadgeDuoPage() {
       <header className="flex flex-col gap-md">
         <div className="flex flex-wrap items-center gap-md">
           <h1 className="text-display-sm font-semibold">Badge duo</h1>
-          <Badge color="blue">Aligned</Badge>
+          <span className="rounded-full border border-success-subtle bg-success-primary px-md py-xxs text-sm font-medium text-success-primary">
+            Stable
+          </span>
         </div>
         <p className="max-w-prose text-md text-tertiary">
           Badge hai phần: nhãn có màu và giá trị, chung một viền. Dùng cho cặp

@@ -194,6 +194,13 @@ const RULES: Rule[] = [
     bg: [],
   },
   {
+    id: "T9",
+    label: "Chữ utility 700 trên nền utility 50 (Badge outline, nhãn Badge duo)",
+    min: 4.5,
+    fg: [],
+    bg: [],
+  },
+  {
     id: "N1",
     label: "Icon mang nghĩa trên surface",
     min: 3,
@@ -247,6 +254,7 @@ const ZIPPED: Record<string, [string, string][]> = {
     // Status badge cancelled: chữ nhạt hơn một bậc.
     [util("Neutral", 600), util("Neutral", 100)],
   ],
+  T9: BADGE_UTILITY.map((c) => [util(c, 700), util(c, 50)] as [string, string]),
   T2: [
     [t("error-primary"), b("error-primary")],
     [t("warning-primary"), b("warning-primary")],

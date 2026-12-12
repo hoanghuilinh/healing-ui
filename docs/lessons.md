@@ -4,6 +4,8 @@ Kinh nghiệm rút ra khi làm Healing UI (Figma sang code), để phiên sau kh
 
 ## Figma (Plugin API qua MCP `use_figma`)
 
+- **`description` đọc ra đã mã hoá HTML** (`"` thành `&quot;`, `<` thành `&lt;`), gán lại thì Figma mã hoá thêm một lần (`&amp;quot;`). Sửa description có sẵn: giải mã (`&quot;`, `&lt;`, `&gt;`, `&amp;`) trước khi gán; đọc lại kiểm không có `&amp;quot;` (CS-027).
+- **TEXT property trong set biến thể dùng chung một giá trị mặc định cho cả set** (thử trên set tạm, FB-33): gắn vào lớp chữ của các biến thể có chữ khác nhau thì mọi biến thể hiện cùng chữ. Chữ khác theo biến thể (tên trạng thái) thì không thêm property; đổi bằng ghi đè lớp chữ.
 - **Đọc font thật trước khi gắn biến font (CS-026).** Chữ giá trị Badge duo dùng Geist Mono cố ý; gắn `font-family-body` theo phỏng đoán đổi chữ thành Inter (đổi hình). Trước khi gắn biến font: đọc `getRangeAllFontNames`, chọn biến có giá trị trùng font đang dùng ở mọi mode (ở đây `font-family-mono`). `fontName` có thể là `mixed`: nạp font bằng `getRangeAllFontNames`, không dùng `t.fontName`. `boundVariables.fontFamily` của TEXT là mảng.
 - **Lệnh `use_figma` lỗi giữa chừng thì cả lệnh bị huỷ**, kể cả dòng đã chạy trước chỗ lỗi (description gán ở đầu lệnh không được lưu). Đọc lại sau mỗi lần lỗi, đừng coi phần đầu đã xong.
 - **Description bị mã hoá lặp (FB-18, CS-017).** Getter `description` trả chuỗi đã escape một lần (`"` thành `&quot;`). Ghi ngược chuỗi đó vào thì thêm một lớp, lặp vài lần thành `&amp;amp;…quot;`, dòng `Code:` hỏng khi import. Cách đúng: giải mã hết các lớp rồi gán chuỗi thô; sau đợt sửa chạy `scripts/figma/scan-descriptions.js`, `count` phải 0. Kiểm tra độ dài trước, sau: chỉ tăng đúng số ký tự thêm vào.

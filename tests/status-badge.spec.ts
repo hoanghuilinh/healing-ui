@@ -62,3 +62,12 @@ test("status-badge: màu theo trạng thái, cancelled chữ 600, icon ẩn", as
     section.locator('[data-status="done"] > span').first()
   ).toHaveAttribute("aria-hidden", "true")
 })
+
+test("status-badge: children thay chữ, giữ status và icon", async ({ page }) => {
+  await page.goto("/docs/status-badge")
+  const b = page.locator('section[aria-labelledby="label"] [data-slot="status-badge"]')
+  await expect(b).toHaveCount(3)
+  await expect(b.nth(1)).toHaveText("Đang làm")
+  await expect(b.nth(1)).toHaveAttribute("data-status", "in-progress")
+  await expect(b.nth(1).locator('[aria-hidden="true"]')).toHaveCount(1)
+})

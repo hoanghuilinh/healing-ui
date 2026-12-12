@@ -1,7 +1,6 @@
 import type { Metadata } from "next"
 
 import { CodeBlock, PropsTable, Section } from "@/components/DocSection"
-import { Badge } from "@/registry/healing/ui/badge"
 import { BadgeGroup } from "@/registry/healing/ui/badge-group"
 import {
   BADGE_GROUP_COLORS,
@@ -48,7 +47,9 @@ export default function BadgeGroupPage() {
       <header className="flex flex-col gap-md">
         <div className="flex flex-wrap items-center gap-md">
           <h1 className="text-display-sm font-semibold">Badge group</h1>
-          <Badge color="blue">Aligned</Badge>
+          <span className="rounded-full border border-success-subtle bg-success-primary px-md py-xxs text-sm font-medium text-success-primary">
+            Stable
+          </span>
         </div>
         <p className="max-w-prose text-md text-tertiary">
           Một câu thông báo ngắn kèm Badge, bấm được: dẫn tới bài viết, trang

@@ -1,0 +1,54 @@
+# Icon button: bảng ánh xạ prop (F5 bước 1, 2)
+
+Đọc set [Icon button 16830:14762](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=16830-14762) ngày 12/12/2026: 576 biến thể (cùng trục với Button), 1.145 instance trong file (bỏ node mồ côi). Dùng nhiều nhất: tertiary sm 240, tertiary md 215, tertiary xs 112, secondary sm 98, tertiary lg 80, secondary md 77. Mặc định `size=2xs, hierarchy=primary, state=default, tone=default`.
+
+**Trạng thái: Planned** (bảng chờ Linh duyệt). Quét instance lồng: `Dot` (md, error, showRing) và `Count badge` (sm, error, solid, showRing) có ở cả 576 biến thể, cùng variant, không fill ghi đè; 0 lệch.
+
+## API đề xuất
+
+```tsx
+<IconButton icon={<TrashIcon />} accessibleLabel="Delete" hierarchy="tertiary" />
+<IconButton icon={<BellIcon />} accessibleLabel="Notifications, 3 unread" count={3} />
+<IconButton icon={<BellIcon />} accessibleLabel="Notifications, new" dot />
+```
+
+| Figma | Kiểu | Code | Ghi chú |
+|---|---|---|---|
+| `size` 2xs · xs · sm · md · lg · xl | VARIANT | `size?:` 6 giá trị | Vuông 28, 32, 36, 40, 44, 48. Mặc định `md` như Button (lệch có chủ đích, đã chốt ở Button) |
+| `hierarchy` 12 giá trị | VARIANT | `hierarchy?:` như Button | Dùng chung `buttonVariants` (màu, viền, bóng, focus) |
+| `tone` default · danger | VARIANT | `tone?:` như Button | danger chỉ ở primary, secondary, secondary-subtle, tertiary (union có điều kiện, như Button) |
+| `state` hover · focused · active | VARIANT | CSS | Như Button |
+| `state` disabled · loading | VARIANT | `disabled`, `loading` | loading: spinner thay icon, `aria-busy`; tên giữ nguyên (description A11y) |
+| `icon` | INSTANCE_SWAP | `icon: ReactNode` (bắt buộc) | Icon từ `@healing-icons/react`; 16 px (2xs, xs), 20 px (sm đến xl) |
+| `accessibleLabel` | TEXT | `accessibleLabel: string` (bắt buộc) → `aria-label` | TypeScript bắt buộc; lớp `a11yLabel` trong Figma chỉ để Dev Mode đọc |
+| `showDot` | BOOLEAN | `dot?: boolean` | Chấm `Dot` md error `ring`. Bỏ chữ `show` như quy ước Button (B3) |
+| `showBadge` (+ số trong Count badge) | BOOLEAN | `count?: number` | Có số là hiện `CountBadge` sm error solid `ring`, `max` 99. Không có prop show riêng |
+| (không có) | | `tooltip`? | **Câu hỏi**: description nói "luôn kèm Tooltip cùng chữ với accessibleLabel". Tooltip là đợt 4; đề xuất: chưa gắn tooltip vào Icon button lúc này, khi có Tooltip thì thêm prop `tooltip?: boolean` (mặc định true, dùng `accessibleLabel`) |
+
+## Giải phẫu
+
+- Khung: padding đều `button-padding-icon-{size}` (6, 8, 8, 10, 12, 14), radius như Button cùng size (`button-radius-sm`, `md`, `md`, `lg`, `xl`, `xl`). Token đã có trong code (`--button-padding-icon-*`).
+- `icon`: 16 hoặc 20 px.
+- `Dot`, `Count badge`: định vị tuyệt đối ở lớp gốc, chồng góc phải trên icon; biến thể bật Clip content.
+
+| size | Nút | Icon | Dot (x, y) | Count badge (x, y) |
+|---|---|---|---|---|
+| 2xs | 28 | 16 | 16, 4 | 12, 3 (kéo vào trong 2 px để không bị cắt) |
+| xs | 32 | 16 | 18, 6 | 16, 5 |
+| sm | 36 | 20 | 22, 6 | 20, 5 |
+| md | 40 | 20 | 24, 8 | 22, 7 |
+| lg | 44 | 20 | 26, 10 | 24, 9 |
+| xl | 48 | 20 | 28, 12 | 26, 11 |
+
+Quy luật: Dot lệch phải icon 2 px, lên trên 2 px (`right = pad - 2`, `top = pad - 2`); Count badge `top = pad - 3`, mép phải bằng mép phải icon cộng 8 (từ xs: `right = pad - 8`), riêng 2xs kéo vào 2 px (`right = 0`). Code đặt bằng `absolute` theo token padding, không đặt số cứng.
+
+## Figma cần xem (đề xuất, chờ duyệt)
+
+- **FB-36 (trung bình):** phần `[Code]` cuối description còn tả style kẹo bóng cũ (token `--button-{role}-rim-top`, `gloss`, `lip`, fill bóng kính), mâu thuẫn với đoạn "Style nút (11/12/2026, thay kẹo bóng): … Không còn bóng kính" ngay trên. Dev đọc `[Code]` sẽ dựng sai. Đề xuất: thay `[Code]` bằng dòng giống Button (một thẻ `<button>`, dùng chung `buttonVariants`, viền gradient nền đậm, `--shadow-xs-skeuomorphic`). Chỉ sửa chữ.
+- **FB-37 (thấp, hỏi):** Count badge một chữ số vừa khít (2xs, xs, sm chạm mép phải nút; md, lg, xl cách 2, 4, 6 px). Số dài ("99+", rộng 28) giãn sang phải nên vượt mép nút ở mọi size (2xs vượt 12 px, xl 6 px) và bị Clip content cắt. Hỏi: chấp nhận (số dài hiếm trên nút), hay cho Count badge giãn sang trái (neo mép phải). Code tạm theo Figma.
+
+## A11y
+
+- `<button aria-label={accessibleLabel}>`; icon `aria-hidden`. Dot, Count badge `aria-hidden`: nghĩa phải nằm trong `accessibleLabel` ("Notifications, 3 unread").
+- Bật tắt (ghim, tắt tiếng): `aria-pressed`, tên giữ nguyên.
+- Vùng bấm 2xs = 28 ≥ 24 (WCAG 2.5.8).

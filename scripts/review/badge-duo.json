@@ -1,0 +1,48 @@
+{
+ "component": "Badge duo",
+ "figmaSet": "13866:11440",
+ "rows": [
+  {
+   "id": "colors",
+   "label": "4 màu, chữ mặc định",
+   "note": "Mặc định Figma (brand, Label, 100%). Nhãn viết hoa, giá trị Geist Mono. Cả hàng code hẹp hơn Figma 2 đến 3 px (4 badge): trình duyệt đo độ rộng chữ khác Figma; chiều cao, padding khớp.",
+   "variants": [
+    {
+     "color": "brand"
+    },
+    {
+     "color": "error"
+    },
+    {
+     "color": "success"
+    },
+    {
+     "color": "gray"
+    }
+   ]
+  },
+  {
+   "id": "text",
+   "label": "Chữ thật (Coverage, 12.5k)",
+   "note": "Rộng giãn theo chữ hai phần. Cả hàng code hẹp hơn Figma 2 đến 3 px (4 badge): trình duyệt đo độ rộng chữ khác Figma; chiều cao, padding khớp.",
+   "props": {
+    "label": "Coverage",
+    "value": "12.5k"
+   },
+   "variants": [
+    {
+     "color": "brand"
+    },
+    {
+     "color": "error"
+    },
+    {
+     "color": "success"
+    },
+    {
+     "color": "gray"
+    }
+   ]
+  }
+ ]
+}

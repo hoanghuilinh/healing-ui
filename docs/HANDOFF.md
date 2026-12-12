@@ -12,7 +12,7 @@ Cập nhật 12/12/2026 (phiên 7).
 - **Giai đoạn 1 đang làm** (nhánh `claude/giai-doan-1-token`):
   - `tokens/*.json`: 13 collection, 1.344 biến, 2.473 alias đều trỏ đúng (`scripts/figma/export-variables.js`, `pnpm tokens:import`).
   - FB-3 đã đếm: 18 biến Component colors đang dùng, 23 chỉ ở trang tài liệu hoặc Archive.
-  - Trang duyệt bảng ánh xạ token: https://claude.ai/artifact/EWguoexHr2cn2vmTZg5sfA (42 mục, chờ Linh duyệt).
+  - Trang duyệt bảng ánh xạ token: https://claude.ai/artifact/EWguoexHr2cn2vmTZg5sfA (42 mục; Linh duyệt theo đề xuất 12/12/2026).
   - `pnpm test:shots` (375 và 1280, sáng và tối; CI tải lên artifact `screenshots`).
   - `pnpm tokens:contrast` (`scripts/tokens-contrast.ts`, đọc token qua `scripts/lib/tokens.ts`): 267 cặp × 100 tổ hợp, 13 luật (T1 đến T7 chữ 4,5:1; N1 đến N6 icon, control, focus 3:1). Đạt hết trừ 2 cặp hover control brand ở Dark (FB-13, ghi "đã biết", không làm hỏng CI). Bảng chi tiết `docs/contrast.md`; CI dừng nếu bảng lệch với `tokens/*.json`.
   - Figma: CS-008 (link docs site https://healing-ui.vercel.app trên trang 📘 Code sync, FB-13, FB-14). FB-14: 15 nút vẽ tay còn gắn inner-shadow cũ, chờ Linh duyệt ảnh trước, sau.
@@ -100,7 +100,7 @@ Giai đoạn 1 (Token), theo thứ tự:
 4. Dot Aligned; description Dot, .Dot đã có dòng Code (CS-022).
 5. Badge group Aligned. FB-26 xong (CS-023, code và Figma chấm gray); quầng chấm leading modern đã có trong code. FB-31 xong (CS-024): mọi biến thể modern có quầng chấm ở cả hai bên. Linh duyệt trang review Badge group (https://claude.ai/artifact/G5eZb3d12tw41HuhpwFzX4) để lên Stable.
 6. Count badge, Status badge F5 bước 1, 2 xong (12/12/2026): bảng `docs/mapping/count-badge.md`, `docs/mapping/status-badge.md`. Bảng đã duyệt. Count badge Aligned (code, docs, test); bước 5 là trang duyệt Figma và code. Status badge Aligned (code, docs, test; chữ cố định), FB-33 (thêm text property `label`, code `children`) chờ Linh. Trang duyệt Count badge: https://claude.ai/artifact/GqLxnN6XVj6M51349psf8M (chờ Linh). Đợt họ 2: chấm đếm trong Icon button dùng Count badge. Vercel Hobby giới hạn 100 deploy/ngày: gom PR nhỏ cùng chủ đề, `vercel.json` bỏ qua commit chỉ đổi docs, test. Trang duyệt Status badge: https://claude.ai/artifact/9u6TMbWqSwNE9gorfzumhN (chờ Linh).
-7. Badge duo Aligned (12/12/2026): bảng `docs/mapping/badge-duo.md`, code, docs, test; FB-34, FB-35 sửa CS-026. Màu gray giữ như Figma (nền 100, viền 300). Họ Badge đủ code: chuẩn bị Stable ở `docs/stable-badge-family.md`, chờ Linh duyệt các trang duyệt.
+7. **Họ Badge Stable 12/12/2026** (Badge, Badge group, Badge duo, Dot, Count badge, Status badge; Linh duyệt theo đề xuất; `docs/stable-badge-family.md`, CS-027 thêm dòng Code). FB-33 đóng (không thêm text property, xem mapping). Còn mở FB-25 (padding Badge sm có icon, cần ảnh trước, sau). Đợt 2 bắt đầu: Icon button F5 bước 1 (`docs/mapping/icon-button.md`, chờ duyệt bảng, FB-36, FB-37, câu hỏi tooltip). Trang duyệt Dot: https://claude.ai/artifact/RBhC6Hr5ssrbzDjUrM3dge, Badge duo: https://claude.ai/artifact/FHgE6dpYfH5LdoTeseoVzy. Badge duo: bảng `docs/mapping/badge-duo.md`, code, docs, test; FB-34, FB-35 sửa CS-026. Màu gray giữ như Figma (nền 100, viền 300). Họ Badge đủ code: chuẩn bị Stable ở `docs/stable-badge-family.md`, chờ Linh duyệt các trang duyệt.
 
 Kế hoạch Giai đoạn 0 đã làm xong, chuyển sang `docs/history.md`.
 

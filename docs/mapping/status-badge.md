@@ -2,7 +2,7 @@
 
 Đọc set [Status badge 18532:4451](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18532-4451) ngày 12/12/2026: 18 biến thể, 10 instance (đều trên trang, chưa component nào dùng). Mặc định `size=sm, status=to-do`. Icon tiến độ là set con [.Status badge icon 18532:4360](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18532-4360) (`size` xs · sm, `progress` 0 · 25 · 50 · 100).
 
-**Trạng thái: Aligned** (code `registry/healing/ui/status-badge.tsx`, 12/12/2026; bảng đã duyệt; FB-32 đã sửa CS-025). Chữ đang cố định theo Figma; `children` chờ Linh chốt FB-33. Quét instance lồng: icon tiến độ đúng `progress` theo `status`, màu Ring, Progress đúng họ màu của trạng thái.
+**Stable 12/12/2026** (Linh duyệt theo đề xuất; trang duyệt Figma và code khớp). Trước đó: Aligned (code `registry/healing/ui/status-badge.tsx`, 12/12/2026; bảng đã duyệt; FB-32 đã sửa CS-025). `children` thay chữ (dịch); FB-33 đóng: Figma không thêm text property. Quét instance lồng: icon tiến độ đúng `progress` theo `status`, màu Ring, Progress đúng họ màu của trạng thái.
 
 ## API đề xuất
 
@@ -16,7 +16,7 @@
 |---|---|---|---|
 | `status` to-do · in-progress · in-review · done · blocked · cancelled | VARIANT | `status?: …` 6 giá trị | Mặc định `to-do` |
 | `size` sm · md · lg | VARIANT | `size?: "sm" \| "md" \| "lg"` | Cao 20, 24, 28. Mặc định `sm` |
-| (không có text property) | | `children?: ReactNode` (chưa làm, chờ FB-33) | Mặc định tên trạng thái tiếng Anh như Figma ("To do", "In progress", "In review", "Done", "Blocked", "Cancelled"); `children` thay chữ khi cần dịch. Xem FB-33 |
+| (không có text property) | | `children?: ReactNode` | Mặc định tên trạng thái tiếng Anh như Figma ("To do", "In progress", "In review", "Done", "Blocked", "Cancelled"); `children` thay chữ khi cần dịch. Xem FB-33 |
 
 ## Màu theo trạng thái
 
@@ -62,4 +62,4 @@ Code dựng lại đúng hình này bằng CSS (`border` cho vòng, `conic-gradi
 ## Góp ý Figma (FIGMA_FEEDBACK)
 
 - **FB-32 (thấp, đã sửa CS-025):** icon `ban`, `circle-xmark` ở trạng thái blocked, cancelled chỉ gắn biến cho chiều cao (`icon-size-*`), chiều rộng không gắn. Dev Mode đọc thiếu token. Đề xuất gắn `width` cùng biến; không đổi hình.
-- **FB-33 (trung bình):** không có text property, tên trạng thái cố định tiếng Anh. Sản phẩm tiếng Việt không đổi được chữ trong Figma. Đề xuất: thêm TEXT property `label` (mặc định giữ tên hiện tại) cho cả 18 biến thể; code tương ứng là `children`. Đổi cấu trúc set nhưng chỉ 10 instance, không đổi hình.
+- **FB-33 (trung bình, đóng 12/12/2026):** Thử trên set tạm: TEXT property trong set biến thể có một giá trị mặc định chung, gắn vào lớp chữ thì cả 18 biến thể hiện cùng chữ ("To do"), đổi `status` không còn đổi chữ. Nên **không thêm**; trong Figma đổi chữ bằng cách sửa thẳng lớp chữ của instance (ghi đè vẫn giữ khi đổi size). Code có `children`. Đề xuất ban đầu: không có text property, tên trạng thái cố định tiếng Anh. Sản phẩm tiếng Việt không đổi được chữ trong Figma. Đề xuất: thêm TEXT property `label` (mặc định giữ tên hiện tại) cho cả 18 biến thể; code tương ứng là `children`. Đổi cấu trúc set nhưng chỉ 10 instance, không đổi hình.

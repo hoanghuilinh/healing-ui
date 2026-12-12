@@ -2,7 +2,7 @@
 
 Đọc set [Badge duo 13866:11440](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=13866-11440) ngày 12/12/2026: 4 biến thể, 81 instance (Table cell editor 80, trang Foundations cũ lưu trữ 1). Mặc định `color=brand`, `label="Label"`, `value="100%"`. Dùng thật: `brand` 80, `gray` 1.
 
-**Trạng thái: Aligned** (code `registry/healing/ui/badge-duo.tsx`, 12/12/2026; bảng duyệt theo Đề xuất thêm; FB-34, FB-35 đã sửa CS-026). Quét instance lồng: không có instance lồng; 81 instance chỉ ghi đè `width`, `height` (1 instance), không có fill ghi đè.
+**Stable 12/12/2026** (Linh duyệt theo đề xuất; trang duyệt Figma và code khớp). Trước đó: Aligned (code `registry/healing/ui/badge-duo.tsx`, 12/12/2026; bảng duyệt theo Đề xuất thêm; FB-34, FB-35 đã sửa CS-026). Quét instance lồng: không có instance lồng; 81 instance chỉ ghi đè `width`, `height` (1 instance), không có fill ghi đè.
 
 ## API đề xuất
 

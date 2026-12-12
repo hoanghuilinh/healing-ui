@@ -2,7 +2,7 @@
 
 Đọc set [Badge 1046:3819](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1046-3819) ngày 12/12/2026: 1.530 biến thể, mặc định `size=sm, type=outline-pill, icon=false, color=gray`. Component con: [.Dot 1046:12310](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1046-12310), [.Badge close X 4824:404158](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=4824-404158).
 
-**Trạng thái: Linh duyệt 6 quyết định ngày 12/12/2026** (cuối file). Figma sửa ở CS-020; code: `registry/healing/ui/badge.tsx`, `badge-variants.ts`, trang `/docs/badge`.
+**Stable 12/12/2026** (Linh duyệt theo đề xuất; trang duyệt Figma và code khớp). Linh duyệt 6 quyết định ngày 12/12/2026 (cuối file). Figma sửa ở CS-020; code: `registry/healing/ui/badge.tsx`, `badge-variants.ts`, trang `/docs/badge`.
 
 ## API đề xuất
 
