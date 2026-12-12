@@ -20,6 +20,9 @@ export const DOCS_NAV = [
   },
   {
     title: "Components",
-    items: [{ href: "/docs/button", label: "Button" }],
+    items: [
+      { href: "/docs/badge", label: "Badge" },
+      { href: "/docs/button", label: "Button" },
+    ],
   },
 ] as const

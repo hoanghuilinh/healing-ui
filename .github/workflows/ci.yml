@@ -30,6 +30,8 @@ jobs:
       - run: pnpm lint
       - run: pnpm typecheck
       - run: pnpm build
+      - name: registry:smoke (cài mọi component @healing vào dự án Next trống rồi build)
+        run: pnpm registry:smoke
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm test:a11y
       - run: pnpm test:visual

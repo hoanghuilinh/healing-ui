@@ -93,10 +93,10 @@ Cập nhật 12/12/2026 (phiên 7).
 
 Giai đoạn 1 (Token), theo thứ tự:
 
-1. Badge F5: bảng ánh xạ `docs/mapping/badge.md` xong, chờ Linh duyệt 6 quyết định (size md, bỏ prop `icon`, FB-8, FB-9, FB-24 hover nút xoá, Dot); duyệt xong thì sửa Figma (bước 3) rồi code (bước 4).
+1. Badge F5 bước 5: Linh duyệt trang so Figma và code (artifact); đạt thì bước 6 lên Stable (dòng Code trong description Badge, CHANGELOG). Bước 1 đến 4 xong 12/12/2026: Figma CS-020 (FB-8, FB-9, FB-24), code `badge.tsx` Aligned. Còn mở FB-25 (padding vài ô lệch quy luật).
 2. Trang docs Typography, Spacing, Radius, Shadow (Colors xong; shadow, focus ring, blur đã có token và class).
 3. Cập nhật trang 📘 Code sync (Trạng thái code, Đồng bộ) sau mỗi PR.
-4. Giai đoạn 1b: Badge đi trọn 6 bước F5.
+4. Họ Dot: gộp hay tách `Dot` công khai (17189:48207) và `.Dot` base (1046:12310) trước khi code (xem figma-map).
 
 Kế hoạch Giai đoạn 0 đã làm xong, chuyển sang `docs/history.md`.
 

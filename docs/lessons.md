@@ -21,6 +21,10 @@ Kinh nghiệm rút ra khi làm Healing UI (Figma sang code), để phiên sau kh
 - **Base UI Button không render `<a>`.** Link trông như nút: dùng `buttonVariants()` trên thẻ `<a>`.
 - **Server cũ giữ cổng làm kết quả sai.** `next start` cũ vẫn chạy sau khi build lại, trả CSS lỗi 500, ảnh chụp ra nút không có style. `lsof` trong container không thấy tiến trình: dùng `pgrep -af next-server` rồi `kill`; trước khi chụp, kiểm tra mọi file CSS trả 200.
 
+- **Trước khi dựng component con, tìm trùng tên trong `figma-map.md` (Badge, 12/12/2026).** Định phát hành `Dot` theo `.Dot` base trong Badge, nhưng Figma còn `Dot` công khai khác API (color, showRing, cỡ chấm khác). Phát hành sớm thì sau phải đổi API đã phát hành. Cách làm: component con chỉ một nơi dùng thì vẽ thẳng trong component cha, họ riêng làm sau.
+- **Đọc bảng padding thật từ biến gắn, không suy theo quy luật.** Badge 48 ô (3 size × 2 dáng × 8 nội dung): đa số theo quy luật nhưng vài ô lệch. Đọc `boundVariables` của từng biến thể bằng một lệnh, viết thành bảng tra trong code; ô lệch ghi FIGMA_FEEDBACK để Linh chốt.
+- **Class Tailwind phải viết đủ chữ.** Màu theo 12 color × 6 type không ghép chuỗi `bg-utility-${c}-50` (Tailwind không quét được); sinh bảng tra bằng script một lần rồi commit file kết quả.
+
 ## Kiểm thử, so ảnh
 
 - **Trang dài cần ngưỡng tuyệt đối (PR #16).** Trang Colors cao gần 9.000 px: ngưỡng 0,5% điểm ảnh bằng hàng chục nghìn điểm, lọt cả một ô màu; ngưỡng màu 0,02 lọt một bậc màu (neutral-50 sang 100 lệch khoảng 2%). Trang token dùng ngưỡng màu 0, tối đa 100 điểm ảnh; thử bằng cách đổi một token một bậc, và cho CI chạy hai lần trên cùng commit để chắc không đỏ ngẫu nhiên.
@@ -28,6 +32,9 @@ Kinh nghiệm rút ra khi làm Healing UI (Figma sang code), để phiên sau kh
 - **Ảnh gốc phải chụp trên máy CI.** Máy cloud (Chromium 158) và CI (Chromium 160, font Ubuntu) vẽ chữ lệch khoảng 6% điểm ảnh. Phần so ảnh chỉ chạy khi có `CI`; ảnh gốc lấy từ artifact CI bằng `pnpm test:visual:from-ci <PR>`, xem tận mắt rồi mới commit.
 - **So với Figma cùng tỉ lệ, cùng nền.** Ma trận 16 dòng × 5 trạng thái, mỗi dòng 72 px, nền giống Figma (nền đậm cho overlay) giúp thấy lệch ngay; lỗi viền overlay được phát hiện nhờ bước này, không phải nhờ test.
 - **Cài thử trong dự án trống (smoke test) trước khi nói "cài được".** `create-next-app` → `components.json` có `registries: { "@healing": "http://localhost:<cổng>/r/{name}.json" }` → `python3 -m http.server` trong `public/` → `npx shadcn add @healing/button` → import token vào `globals.css` → `pnpm build` → chụp. shadcn tự đổi import `@/registry/healing/...` sang alias của dự án.
+
+- **Script có server HTTP trong cùng tiến trình thì không gọi lệnh đồng bộ (registry-smoke).** `execFileSync` chặn vòng sự kiện nên server registry không trả lời, `shadcn add` treo không báo lỗi. Dùng `spawn` bọc Promise.
+- **`shadcn build` không xoá file cũ trong `public/r`.** Bỏ một item khỏi `registry.json` thì file JSON cũ vẫn còn ở máy (CI sạch nên không sao); kiểm tra cục bộ thì xoá `public/r` trước.
 
 ## GitHub, quyền, phiên cloud
 
