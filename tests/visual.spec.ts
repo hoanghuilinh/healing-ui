@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test"
 
-// So ảnh tự động trang /docs/button với ảnh gốc đã duyệt (tests/visual.spec.ts-snapshots).
+// So ảnh tự động trang /docs/button và 4 trang token với ảnh gốc đã duyệt (tests/visual.spec.ts-snapshots).
 // Ảnh gốc chụp trên máy CI (Chromium, font máy khác làm chữ lệch khoảng 6% điểm ảnh), nên
 // phần so ảnh chỉ chạy khi có biến CI. Đổi giao diện có chủ đích: đẩy lên, CI đỏ, chạy
 // `pnpm test:visual:from-ci <số PR>` để lấy ảnh CI làm ảnh gốc, xem ảnh rồi commit.
@@ -9,6 +9,12 @@ import { expect, test, type Page } from "@playwright/test"
 // màu nhẹ, ngưỡng mặc định 0,2 để lọt); tối đa 0,5% điểm ảnh lệch để bỏ qua khử răng cưa.
 const STATEFUL = ["hierarchy", "on-media", "tone"]
 const STATIC = ["size", "state"]
+const TOKEN_PAGES = [
+  "/docs/colors",
+  "/docs/gradients",
+  "/docs/shadows",
+  "/docs/typography",
+]
 const STATES = {
   default: [],
   hover: ["hover"],
@@ -38,10 +44,14 @@ async function forceState(
   }
 }
 
-async function open(page: Page, theme: "light" | "dark") {
+async function open(
+  page: Page,
+  theme: "light" | "dark",
+  path = "/docs/button"
+) {
   await page.setViewportSize({ width: 1280, height: 900 })
   await page.emulateMedia({ colorScheme: theme, reducedMotion: "reduce" })
-  await page.goto("/docs/button")
+  await page.goto(path)
   await page.evaluate(() => document.fonts.ready)
 }
 
@@ -75,6 +85,24 @@ for (const theme of ["light", "dark"] as const) {
         await expect(
           page.locator(`section[aria-labelledby="${id}"]`)
         ).toHaveScreenshot(`button-${id}-${theme}.png`, OPTS)
+      })
+    }
+    // Trang token: đổi biến trong Figma rồi xuất lại là thấy lệch màu, bóng, cỡ chữ ở đây.
+    // Trang dài nên dùng ngưỡng tuyệt đối 100 điểm ảnh (0,5% để lọt cả một ô màu); ngưỡng màu 0
+    // vì một bậc màu (neutral-50 sang 100) chỉ lệch khoảng 2%, ngưỡng 0,02 để lọt.
+    for (const path of TOKEN_PAGES) {
+      test(`visual: ${path} ${theme}`, async ({ page }) => {
+        await open(page, theme, path)
+        await expect(page).toHaveScreenshot(
+          `${path.slice(1).replaceAll("/", "-")}-${theme}.png`,
+          {
+            ...OPTS,
+            maxDiffPixelRatio: undefined,
+            maxDiffPixels: 100,
+            threshold: 0,
+            fullPage: true,
+          }
+        )
       })
     }
   })

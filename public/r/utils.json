@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "utils",
+  "title": "cn",
+  "description": "Hàm cn biết tên token Healing (p-md, rounded-xl, text-sm).",
+  "dependencies": [
+    "cn"
+  ],
+  "files": [
+    {
+      "path": "registry/healing/lib/utils.ts",
+      "content": "// cn đã khai báo nhóm class token Healing (sinh bởi pnpm tokens:build).\nexport { cn } from \"./cn-config\"\n",
+      "type": "registry:lib"
+    },
+    {
+      "path": "registry/healing/lib/cn-config.ts",
+      "content": "// Sinh bởi pnpm tokens:build. Không sửa tay.\n// cn mặc định chỉ biết thang của Tailwind; đây khai báo tên token Healing để cn(\"p-xs\", \"p-md\") còn \"p-md\".\nimport { createCn } from \"cn/config\"\n\nexport const TOKEN_SPACING = [\"none\",\"xxs\",\"xs\",\"sm\",\"md\",\"lg\",\"xl\",\"2xl\",\"3xl\",\"4xl\",\"5xl\",\"6xl\",\"7xl\",\"8xl\",\"9xl\",\"10xl\",\"11xl\",\"12xl\"] as const\nexport const TOKEN_RADIUS = [\"none\",\"xxs\",\"xs\",\"sm\",\"md\",\"lg\",\"xl\",\"2xl\",\"3xl\",\"4xl\",\"5xl\",\"6xl\",\"7xl\",\"8xl\",\"full\"] as const\nexport const TOKEN_TEXT = [\"xxs\",\"xs\",\"sm\",\"md\",\"lg\",\"xl\",\"display-xs\",\"display-sm\",\"display-md\",\"display-lg\",\"display-xl\",\"display-2xl\",\"display-3xl\",\"display-4xl\",\"display-5xl\",\"display-6xl\",\"display-7xl\",\"display-8xl\"] as const\n\nexport const cn = createCn({\n  extend: {\n    theme: {\n      spacing: [...TOKEN_SPACING],\n      radius: [...TOKEN_RADIUS],\n      text: [...TOKEN_TEXT],\n    },\n  },\n})\n",
+      "type": "registry:lib"
+    }
+  ],
+  "type": "registry:lib"
+}
