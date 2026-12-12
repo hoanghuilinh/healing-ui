@@ -1,0 +1,130 @@
+{
+ "component": "Status badge",
+ "figmaSet": "18532:4451",
+ "rows": [
+  {
+   "id": "size-sm",
+   "label": "Size sm, 6 trạng thái",
+   "note": "Cao 20, icon 12 (ring xs), chữ text-xs. Mặc định Figma (sm, to-do). Cả hàng code hẹp hơn Figma 2 đến 3 px (6 badge): trình duyệt đo độ rộng chữ khác Figma; chiều cao, padding, icon khớp.",
+   "variants": [
+    {
+     "size": "sm",
+     "status": "to-do"
+    },
+    {
+     "size": "sm",
+     "status": "in-progress"
+    },
+    {
+     "size": "sm",
+     "status": "in-review"
+    },
+    {
+     "size": "sm",
+     "status": "done"
+    },
+    {
+     "size": "sm",
+     "status": "blocked"
+    },
+    {
+     "size": "sm",
+     "status": "cancelled"
+    }
+   ]
+  },
+  {
+   "id": "size-md",
+   "label": "Size md, 6 trạng thái",
+   "note": "Cao 24, icon 16 (ring sm), chữ text-sm. Cả hàng code hẹp hơn Figma 2 đến 3 px (6 badge): trình duyệt đo độ rộng chữ khác Figma; chiều cao, padding, icon khớp.",
+   "variants": [
+    {
+     "size": "md",
+     "status": "to-do"
+    },
+    {
+     "size": "md",
+     "status": "in-progress"
+    },
+    {
+     "size": "md",
+     "status": "in-review"
+    },
+    {
+     "size": "md",
+     "status": "done"
+    },
+    {
+     "size": "md",
+     "status": "blocked"
+    },
+    {
+     "size": "md",
+     "status": "cancelled"
+    }
+   ]
+  },
+  {
+   "id": "size-lg",
+   "label": "Size lg, 6 trạng thái",
+   "note": "Cao 28, icon 16, cùng cỡ chữ md; padding, gap rộng hơn. Cả hàng code hẹp hơn Figma 2 đến 3 px (6 badge): trình duyệt đo độ rộng chữ khác Figma; chiều cao, padding, icon khớp.",
+   "variants": [
+    {
+     "size": "lg",
+     "status": "to-do"
+    },
+    {
+     "size": "lg",
+     "status": "in-progress"
+    },
+    {
+     "size": "lg",
+     "status": "in-review"
+    },
+    {
+     "size": "lg",
+     "status": "done"
+    },
+    {
+     "size": "lg",
+     "status": "blocked"
+    },
+    {
+     "size": "lg",
+     "status": "cancelled"
+    }
+   ]
+  },
+  {
+   "id": "done-cancelled",
+   "label": "Done và Cancelled, mọi size",
+   "note": "So nhanh hai trạng thái có chữ khác màu: done (green 700), cancelled (chữ neutral 600, nhạt hơn to-do). Cả hàng code hẹp hơn Figma 2 đến 3 px (6 badge): trình duyệt đo độ rộng chữ khác Figma; chiều cao, padding, icon khớp.",
+   "variants": [
+    {
+     "size": "sm",
+     "status": "done"
+    },
+    {
+     "size": "md",
+     "status": "done"
+    },
+    {
+     "size": "lg",
+     "status": "done"
+    },
+    {
+     "size": "sm",
+     "status": "cancelled"
+    },
+    {
+     "size": "md",
+     "status": "cancelled"
+    },
+    {
+     "size": "lg",
+     "status": "cancelled"
+    }
+   ]
+  }
+ ]
+}
