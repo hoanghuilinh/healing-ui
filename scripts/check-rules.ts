@@ -62,7 +62,8 @@ const RULES: Rule[] = [
       "README.md",
       "CLAUDE.md",
     ],
-    ext: /./,
+    // Chỉ file chữ: byte ngẫu nhiên trong ảnh PNG có thể trùng mã ký tự này.
+    ext: /\.(tsx?|jsx?|mjs|css|mdx?|json|ya?ml|html|txt)$|(^|\/)[A-Z]+\.md$/,
     pattern: /—/,
   },
 ]
