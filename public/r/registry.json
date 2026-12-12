@@ -1,0 +1,130 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "healing",
+  "homepage": "https://healing-ui.vercel.app",
+  "items": [
+    {
+      "name": "tokens",
+      "type": "registry:file",
+      "title": "Healing tokens",
+      "description": "Token CSS sinh từ Figma [HL] Design System: màu sáng tối, brand, neutral, spacing, radius, typography, shadow, gradient. Import styles/healing/tokens.css sau tailwindcss.",
+      "files": [
+        {
+          "path": "registry/healing/tokens/aliases.css",
+          "type": "registry:file",
+          "target": "styles/healing/aliases.css"
+        },
+        {
+          "path": "registry/healing/tokens/brand.css",
+          "type": "registry:file",
+          "target": "styles/healing/brand.css"
+        },
+        {
+          "path": "registry/healing/tokens/breakpoint.css",
+          "type": "registry:file",
+          "target": "styles/healing/breakpoint.css"
+        },
+        {
+          "path": "registry/healing/tokens/color.css",
+          "type": "registry:file",
+          "target": "styles/healing/color.css"
+        },
+        {
+          "path": "registry/healing/tokens/dimension.css",
+          "type": "registry:file",
+          "target": "styles/healing/dimension.css"
+        },
+        {
+          "path": "registry/healing/tokens/effects.css",
+          "type": "registry:file",
+          "target": "styles/healing/effects.css"
+        },
+        {
+          "path": "registry/healing/tokens/gradients.css",
+          "type": "registry:file",
+          "target": "styles/healing/gradients.css"
+        },
+        {
+          "path": "registry/healing/tokens/neutral.css",
+          "type": "registry:file",
+          "target": "styles/healing/neutral.css"
+        },
+        {
+          "path": "registry/healing/tokens/primitives.css",
+          "type": "registry:file",
+          "target": "styles/healing/primitives.css"
+        },
+        {
+          "path": "registry/healing/tokens/radius.css",
+          "type": "registry:file",
+          "target": "styles/healing/radius.css"
+        },
+        {
+          "path": "registry/healing/tokens/theme.css",
+          "type": "registry:file",
+          "target": "styles/healing/theme.css"
+        },
+        {
+          "path": "registry/healing/tokens/tokens.css",
+          "type": "registry:file",
+          "target": "styles/healing/tokens.css"
+        },
+        {
+          "path": "registry/healing/tokens/typography.css",
+          "type": "registry:file",
+          "target": "styles/healing/typography.css"
+        },
+        {
+          "path": "registry/healing/tokens/components/tactile.css",
+          "type": "registry:file",
+          "target": "styles/healing/components/tactile.css"
+        }
+      ]
+    },
+    {
+      "name": "utils",
+      "type": "registry:lib",
+      "title": "cn",
+      "description": "Hàm cn biết tên token Healing (p-md, rounded-xl, text-sm).",
+      "dependencies": [
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "registry/healing/lib/utils.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "registry/healing/lib/cn-config.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "Nút bấm cho hành động: 12 hierarchy, tone danger, 6 size, loading.",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority",
+        "@healing-icons/react"
+      ],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/button",
+      "files": [
+        {
+          "path": "registry/healing/ui/button.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/healing/ui/button-variants.ts",
+          "type": "registry:ui"
+        }
+      ]
+    }
+  ]
+}
