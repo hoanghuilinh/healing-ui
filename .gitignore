@@ -42,3 +42,6 @@ next-env.d.ts
 /test-results/
 /playwright-report/
 /screenshots/
+
+# registry (sinh bởi shadcn build trong pnpm build)
+/public/r/

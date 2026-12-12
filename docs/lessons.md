@@ -1,0 +1,42 @@
+# Bài học
+
+Kinh nghiệm rút ra khi làm Healing UI (Figma sang code), để phiên sau không lặp lại sai sót. Đọc sau `docs/HANDOFF.md` khi mở phiên. Mỗi mục: chuyện gì xảy ra, cách làm đúng. Bài học mới ghi thêm vào đúng nhóm, mới nhất ở trên cùng nhóm.
+
+## Figma (Plugin API qua MCP `use_figma`)
+
+- **Description bị mã hoá lặp (FB-18, CS-017).** Getter `description` trả chuỗi đã escape một lần (`"` thành `&quot;`). Ghi ngược chuỗi đó vào thì thêm một lớp, lặp vài lần thành `&amp;amp;…quot;`, dòng `Code:` hỏng khi import. Cách đúng: giải mã hết các lớp rồi gán chuỗi thô; sau đợt sửa chạy `scripts/figma/scan-descriptions.js`, `count` phải 0. Kiểm tra độ dài trước, sau: chỉ tăng đúng số ký tự thêm vào.
+- **Lệnh báo timeout 60 giây nhưng đã chạy xong.** Set lớn (Button 576 biến thể) làm `use_figma` báo timeout dù thay đổi đã áp. Không chạy lại ngay (dễ áp hai lần): đọc lại bằng một lệnh nhỏ, chỉ sửa phần còn thiếu. Chia việc theo set hoặc theo nhóm biến thể cho mỗi lệnh nhẹ.
+- **API không có trong plugin chạy qua MCP:** `loadAllPagesAsync`, `setPluginData`, `createImageAsync`. Duyệt trang bằng `page.loadAsync()` từng trang; tìm node bằng `findAllWithCriteria({ types })` thay vì `findAll` có hàm lọc.
+- **Tên class trong dòng `Code:` phải có thật.** Từng ghi `shadow-lg-focus-ring` (không tồn tại). Trước khi ghi, tra tên trong `src/lib/generated/*-tokens.json`; style ghép nhiều lớp ghi dạng `box-shadow: var(--shadow-focus-ring), var(--shadow-lg)`.
+- **Component mồ côi không xoá được (FB-15).** `remove()` không lỗi nhưng node vẫn còn: Figma tự giữ component đã xoá. Vô hại, không quét lại nhóm này.
+- **Nhịp mỗi đợt sửa Figma:** lưu phiên bản "Code sync trước CS-###" → sửa → đọc lại bằng lệnh riêng và chụp ảnh → ghi dòng CS ở 📘 Code sync, dòng 📘 Changelog, `FIGMA_FEEDBACK.md`. Frame tạm do Claude tạo để chụp thì xoá ngay sau khi chụp.
+- **Sửa style dùng chung phải quét cả họ.** Đổi style nút ở Button nhưng Icon button, Close button còn kẹo bóng cũ (FB-23) đến khi so code mới thấy. Khi đổi style gốc, quét mọi set dùng chung (spec 1 mục 5 liệt kê 18 họ) và đếm biến `Archive/*` còn gắn: phải 0.
+
+## Code (Tailwind, Base UI, Next)
+
+- **Shorthand CSS đặt lại các longhand (PR #12).** `mask: a content-box, b` đặt lại `mask-composite` về `add`, nên `before:[mask-composite:exclude]` đứng trước bị mất, gradient viền phủ kín nút overlay. Cách đúng: viết longhand (`mask-image`, `mask-clip`, `mask-composite`); nghi ngờ thì đọc `getComputedStyle(el, "::before")`. Giá trị nhiều lớp trả dạng `"exclude, exclude"`.
+- **Base UI đặt `data-disabled` khi loading.** Nút loading bị mờ như disabled. Thêm `data-loading` và dùng `data-disabled:not-data-loading:opacity-50`; `focusableWhenDisabled` khi loading, `aria-labelledby` trỏ vào chữ đang đổi.
+- **Hàm gọi từ server không được nằm trong file `"use client"`.** `buttonVariants()` gọi ở trang server báo lỗi prerender. Tách style ra file không có `"use client"` (`button-variants.ts`).
+- **Base UI Button không render `<a>`.** Link trông như nút: dùng `buttonVariants()` trên thẻ `<a>`.
+- **Server cũ giữ cổng làm kết quả sai.** `next start` cũ vẫn chạy sau khi build lại, trả CSS lỗi 500, ảnh chụp ra nút không có style. `lsof` trong container không thấy tiến trình: dùng `pgrep -af next-server` rồi `kill`; trước khi chụp, kiểm tra mọi file CSS trả 200.
+
+## Kiểm thử, so ảnh
+
+- **Chứng minh test bắt được lỗi trước khi tin nó (PR #13).** Dựng lại lỗi thật (mask cũ) rồi chạy: lần đầu 28/29 test vẫn xanh. Ngưỡng màu mặc định của Playwright (0,2) bỏ qua lỗi chỉ lệch màu nhẹ; hạ xuống 0,02 thì 27/29 đỏ. Lỗi chỉ hiện ở hover, focus, active: ép trạng thái cho cả mục bằng DevTools (`CSS.forcePseudoState`).
+- **Ảnh gốc phải chụp trên máy CI.** Máy cloud (Chromium 158) và CI (Chromium 160, font Ubuntu) vẽ chữ lệch khoảng 6% điểm ảnh. Phần so ảnh chỉ chạy khi có `CI`; ảnh gốc lấy từ artifact CI bằng `pnpm test:visual:from-ci <PR>`, xem tận mắt rồi mới commit.
+- **So với Figma cùng tỉ lệ, cùng nền.** Ma trận 16 dòng × 5 trạng thái, mỗi dòng 72 px, nền giống Figma (nền đậm cho overlay) giúp thấy lệch ngay; lỗi viền overlay được phát hiện nhờ bước này, không phải nhờ test.
+- **Cài thử trong dự án trống (smoke test) trước khi nói "cài được".** `create-next-app` → `components.json` có `registries: { "@healing": "http://localhost:<cổng>/r/{name}.json" }` → `python3 -m http.server` trong `public/` → `npx shadcn add @healing/button` → import token vào `globals.css` → `pnpm build` → chụp. shadcn tự đổi import `@/registry/healing/...` sang alias của dự án.
+
+## GitHub, quyền, phiên cloud
+
+- **Proxy chặn GraphQL:** dùng REST (`gh api repos/...`); PR nháp sang ready: `POST .../pulls/<n>/ccr/ready_for_review`. Xoá nhánh remote, đổi Settings repo: Linh làm tay.
+- **`git fetch` có lúc không cập nhật `origin/main`.** Dùng refspec rõ: `git fetch origin +refs/heads/main:refs/remotes/origin/main`, rồi kiểm tra SHA bằng `gh api repos/.../commits/main`.
+- **PR xếp chồng + squash merge.** Sau khi PR gốc merge, PR kế tiếp báo "dirty". Gộp main vào nhánh, giữ phía nhánh (nhánh là tập cha), kiểm tra diff so với head trước khi gộp bằng 0 dòng, chờ CI rồi mới merge tiếp.
+- **Lệnh merge bị bộ kiểm tra tự động chặn** khi Linh chưa nói rõ trong chat. Đã có `.claude/settings.json` (PR #14) cho phép merge, ready, đẩy nhánh `claude/*`. Claude không tự cấp quyền cho mình: soạn PR, Linh merge.
+
+## Cách làm việc với Linh
+
+- "Duyệt tất cả theo đề xuất của bạn" = làm hết mục "Đề xuất thêm" gần nhất. Mục nào cần Linh (publish Figma, phát hành gói icon, Settings GitHub) thì nói rõ là của Linh, kèm link.
+- Báo cáo tách rõ: đã xong và đã kiểm tra, chưa thử thật, bị chặn và vì sao. Không nói "xong" trước khi đọc lại bằng lệnh riêng hoặc chụp ảnh.
+- Thứ cần nhìn bằng mắt: làm trang duyệt (artifact) có Ổn / Cần sửa, Copy kết quả; không bắt Linh đọc diff.
+- Gói `@healing-icons/react` do Linh phát hành: thiếu icon thì đề xuất SVG (khung 18, nét 1,5), không tự vẽ, không dùng bộ khác.

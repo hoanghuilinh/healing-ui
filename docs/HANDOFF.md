@@ -2,7 +2,7 @@
 
 ## Trạng thái
 
-Cập nhật 11/12/2026 (phiên 6).
+Cập nhật 12/12/2026 (phiên 7).
 
 - **Giai đoạn 0 xong:** [hoanghuilinh/healing-ui#1](https://github.com/hoanghuilinh/healing-ui/pull/1) đã merge; Vercel đã nối, production deploy chạy (Linh xác nhận bằng ảnh). CI GitHub Actions xanh.
   - Next 16.4.6 (shadcn CLI 4.24.1, `-t next -b base`, style `base-nova`), React 19.3, Base UI 1.9, Tailwind 4, `cn` (gói `cn` của shadcn), `@healing-icons/react` 1.0.4, next-themes; không có Lucide.
@@ -39,6 +39,11 @@ Cập nhật 11/12/2026 (phiên 6).
   - CS-018: FB-23 xong (Icon button, Close button overlay, glass về style mới). `scripts/figma/scan-descriptions.js` quét description mã hoá lặp, thêm vào CLAUDE.md A9 bước 1.
   - Sửa viền gradient của nút (primary, overlay): shorthand `mask` đặt lại `mask-composite`, làm gradient phủ kín nút overlay; đổi sang longhand.
   - So ảnh tự động (`pnpm test:visual`, có trong `pnpm check` và CI): trang Button, 5 mục, hover, focus, active ép bằng DevTools; kèm test cấu trúc viền gradient. Đã thử: bản lỗi mask của PR #12 làm 27/29 test đỏ. So ảnh chỉ chạy trên CI vì máy cloud vẽ chữ khác máy CI (lệch khoảng 6%); ảnh gốc lấy từ CI. Đổi giao diện có chủ đích: CI đỏ, chạy `pnpm test:visual:from-ci <số PR>`, xem ảnh, commit. CI đỏ ngoài ý muốn thì tải artifact `visual-diff` xem ảnh lệch.
+- **Phiên 7 (12/12/2026):**
+  - Button **Stable** (Linh duyệt trang so Figma và code): `registry.json` có `button`, `tokens`, `utils`; `pnpm build` chạy `shadcn build` sinh `public/r/` (không commit); `check:rules` dừng nếu `registry.json` thiếu file trong `registry/healing`. Smoke test: dự án Next trống cài `@healing/button` bằng một lệnh, build và hiển thị đúng. Trang docs có nhãn Stable và mục Cài đặt. `CHANGELOG.md` mới.
+  - Figma CS-019: dòng `Code: https://healing-ui.vercel.app/docs/button` cuối description Button.
+  - `docs/lessons.md`: bài học Figma, code, kiểm thử, GitHub, cách làm việc; đọc đầu mỗi phiên.
+  - `.claude/settings.json` (PR #14, Linh merge): Claude được merge PR, chuyển ready, đẩy nhánh `claude/*`.
 - Phiên 11/12/2026 (phiên 1): tách bộ khởi động v04 thành tài liệu; rà Figma; `docs/figma-map.md` 396 dòng Planned; `FIGMA_FEEDBACK.md` 12 mục (6 đã sửa).
 
 ## Quyết định đã chốt
@@ -81,14 +86,14 @@ Cập nhật 11/12/2026 (phiên 6).
 
 - **Nên làm sớm:**
   - Xoá nhánh `claude/giai-doan-0` trên GitHub nếu còn: https://github.com/hoanghuilinh/healing-ui/branches.
-- **Nên làm sớm (mới):** publish thư viện Figma: CS-010 (Brand Control Dark, 15 trigger, 14 biến Archive), CS-011, CS-012 (style nút của Button và 18 họ, 4 effect style focus ring, 78 biến 4.7 Button vào Archive). File dùng thư viện (Docs & Examples) chỉ đổi sau khi publish.
+- **Khoảng 01/2027 (sau 1 tháng) (Linh chốt 12/12/2026: publish khi dự án xong phần lớn, vì Figma còn đổi nhiều):** publish thư viện Figma: CS-010 (Brand Control Dark, 15 trigger, 14 biến Archive), CS-011, CS-012 (style nút của Button và 18 họ, 4 effect style focus ring, 78 biến 4.7 Button vào Archive). File dùng thư viện (Docs & Examples) chỉ đổi sau khi publish.
 - **Ghi nhớ:** commit luôn bằng email noreply GitHub của Linh (xem Quyết định đã chốt).
 
 ## Việc tiếp theo
 
 Giai đoạn 1 (Token), theo thứ tự:
 
-1. Button bước 6: trang duyệt Figma và code đặt cạnh nhau, Linh bấm Ổn / Cần sửa.
+1. Badge F5 bước 1, 2 (bảng ánh xạ `docs/mapping/badge.md`, Linh duyệt).
 2. Trang docs Typography, Spacing, Radius, Shadow (Colors xong; shadow, focus ring, blur đã có token và class).
 3. Cập nhật trang 📘 Code sync (Trạng thái code, Đồng bộ) sau mỗi PR.
 4. Giai đoạn 1b: Badge đi trọn 6 bước F5.

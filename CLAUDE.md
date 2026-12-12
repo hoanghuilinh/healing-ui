@@ -57,7 +57,7 @@ src/
 tokens/           JSON token xuất từ Figma (chuẩn DTCG), có commit
 scripts/          script Node .ts, kebab-case (tokens-build.ts, contrast-check.ts)
 tests/            Playwright: a11y (axe) và chụp màn hình
-docs/             HANDOFF.md, history.md, ui-rules.md, figma-map.md, components-plan.md, tokens-plan.md
+docs/             HANDOFF.md, lessons.md, history.md, ui-rules.md, figma-map.md, components-plan.md, tokens-plan.md
 registry.json
 FIGMA_FEEDBACK.md
 ```
@@ -82,7 +82,7 @@ pnpm test:a11y         # axe trên mọi trang docs, phải 0 lỗi
 pnpm test:shots        # chụp 375px và 1280px, sáng và tối vào screenshots/ (CI tải lên artifact)
 pnpm test:visual       # so ảnh trang component với ảnh gốc (chỉ trên CI) + test cấu trúc viền; lệch thì CI đỏ
 pnpm test:visual:from-ci <PR> # đổi giao diện có chủ đích: lấy ảnh CI vừa chụp làm ảnh gốc, xem rồi commit
-pnpm registry:build    # shadcn build -> public/r/*.json
+pnpm registry:build    # shadcn build -> public/r/*.json (pnpm build chạy sẵn); check:rules dừng nếu registry.json thiếu file
 pnpm check             # chạy tất cả kiểm tra trước commit (A7)
 ```
 
@@ -90,8 +90,8 @@ pnpm check             # chạy tất cả kiểm tra trước commit (A7)
 
 ## A6. Mở đầu và kết thúc phiên
 
-- Mở đầu: `git pull`, đọc `CLAUDE.md`, rồi `docs/HANDOFF.md`. Mọi thứ cần biết nằm trong repo, không dựa vào bộ nhớ phiên cũ.
-- Kết thúc: cập nhật `docs/HANDOFF.md` (trạng thái, quyết định mới, việc tiếp theo). Phần dài và cũ chuyển sang `docs/history.md`.
+- Mở đầu: `git pull`, đọc `CLAUDE.md`, rồi `docs/HANDOFF.md`, rồi `docs/lessons.md` (bài học, sai sót đã gặp). Mọi thứ cần biết nằm trong repo, không dựa vào bộ nhớ phiên cũ.
+- Kết thúc: cập nhật `docs/HANDOFF.md` (trạng thái, quyết định mới, việc tiếp theo); bài học mới (sai sót, cách sửa, mẹo) ghi vào `docs/lessons.md`. Phần dài và cũ chuyển sang `docs/history.md`.
 
 ## A7. Kiểm tra trước commit (mọi lệnh phải không ra kết quả)
 
