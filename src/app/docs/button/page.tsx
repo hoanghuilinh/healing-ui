@@ -46,7 +46,17 @@ const PROPS = [
   ["type", '"button" · "submit" · "reset"', '"button"'],
 ] as const
 
-const CODE = `import { Button } from "@/registry/healing/ui/button"
+const INSTALL = `// components.json: khai báo registry @healing (một lần)
+"registries": { "@healing": "https://healing-ui.vercel.app/r/{name}.json" }
+
+// cài Button (kèm token và cn)
+npx shadcn add @healing/button
+
+/* app/globals.css: import token sau tailwindcss */
+@import "tailwindcss";
+@import "../styles/healing/tokens.css";`
+
+const CODE = `import { Button } from "@/components/ui/button"
 import { TrashIcon } from "@healing-icons/react"
 
 <Button hierarchy="secondary" tone="danger" iconLeading={<TrashIcon />}>
@@ -81,7 +91,12 @@ export default function ButtonPage() {
   return (
     <div className="flex flex-col gap-6xl py-7xl">
       <header className="flex flex-col gap-md">
-        <h1 className="text-display-sm font-semibold">Button</h1>
+        <div className="flex flex-wrap items-center gap-md">
+          <h1 className="text-display-sm font-semibold">Button</h1>
+          <span className="rounded-full border border-success-subtle bg-success-primary px-md py-xxs text-sm font-medium text-success-primary">
+            Stable
+          </span>
+        </div>
         <p className="max-w-prose text-md text-tertiary">
           Nút bấm cho hành động. Điều hướng sang trang khác dùng Link; đóng lớp
           phủ dùng Close button; nút chỉ có icon dùng Icon button. Tên khác:
@@ -217,6 +232,19 @@ export default function ButtonPage() {
             <span className="px-xxs">Xem các hierarchy</span>
           </a>
         </div>
+      </Section>
+
+      <Section
+        id="install"
+        title="Cài đặt"
+        note="Cài Button kéo theo token CSS (styles/healing) và hàm cn biết tên token. Font Inter nạp qua next/font với variable --font-inter."
+      >
+        <pre
+          tabIndex={0}
+          className="overflow-x-auto rounded-lg bg-secondary p-xl font-mono text-sm text-secondary"
+        >
+          <code>{INSTALL}</code>
+        </pre>
       </Section>
 
       <Section id="usage" title="Cách dùng">
