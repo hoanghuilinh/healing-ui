@@ -80,8 +80,8 @@ pnpm tokens:import     # file xuất từ Figma (scripts/figma/README.md) -> tok
 pnpm tokens:contrast   # kiểm tra tương phản mọi cặp token, sáng và tối
 pnpm test:a11y         # axe trên mọi trang docs, phải 0 lỗi
 pnpm test:shots        # chụp 375px và 1280px, sáng và tối vào screenshots/ (CI tải lên artifact)
-pnpm test:visual       # so ảnh trang component với ảnh gốc (tests/visual.spec.ts-snapshots), lệch thì CI đỏ
-pnpm test:visual:update # chụp lại ảnh gốc sau khi đổi giao diện có chủ đích; xem ảnh mới trước khi commit
+pnpm test:visual       # so ảnh trang component với ảnh gốc (chỉ trên CI) + test cấu trúc viền; lệch thì CI đỏ
+pnpm test:visual:from-ci <PR> # đổi giao diện có chủ đích: lấy ảnh CI vừa chụp làm ảnh gốc, xem rồi commit
 pnpm registry:build    # shadcn build -> public/r/*.json
 pnpm check             # chạy tất cả kiểm tra trước commit (A7)
 ```

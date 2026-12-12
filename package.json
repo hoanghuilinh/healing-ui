@@ -15,7 +15,7 @@
     "check": "pnpm check:rules && pnpm tokens:build && pnpm tokens:contrast && pnpm lint && pnpm typecheck && pnpm build && pnpm test:a11y && pnpm test:visual",
     "test:shots": "playwright test tests/shots.spec.ts --trace off",
     "test:visual": "playwright test tests/visual.spec.ts --trace off",
-    "test:visual:update": "playwright test tests/visual.spec.ts --trace off --update-snapshots",
+    "test:visual:from-ci": "node --experimental-strip-types scripts/visual-from-ci.ts",
     "tokens:import": "node --experimental-strip-types scripts/tokens-import.ts",
     "tokens:contrast": "node --experimental-strip-types scripts/tokens-contrast.ts --out docs/contrast.md --json src/lib/generated/contrast.json",
     "tokens:build": "node --experimental-strip-types scripts/tokens-build.ts && node --experimental-strip-types scripts/cn-check.ts"

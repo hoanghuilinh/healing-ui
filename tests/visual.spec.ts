@@ -1,7 +1,9 @@
 import { expect, test, type Page } from "@playwright/test"
 
 // So ảnh tự động trang /docs/button với ảnh gốc đã duyệt (tests/visual.spec.ts-snapshots).
-// Ảnh gốc chụp ở Linux; cập nhật bằng `pnpm test:visual:update`, xem ảnh mới trước khi commit.
+// Ảnh gốc chụp trên máy CI (Chromium, font máy khác làm chữ lệch khoảng 6% điểm ảnh), nên
+// phần so ảnh chỉ chạy khi có biến CI. Đổi giao diện có chủ đích: đẩy lên, CI đỏ, chạy
+// `pnpm test:visual:from-ci <số PR>` để lấy ảnh CI làm ảnh gốc, xem ảnh rồi commit.
 // Mỗi mục chụp ở 4 trạng thái; hover, focus, active ép cho mọi nút cùng lúc qua DevTools
 // (CSS.forcePseudoState), nên một ảnh phủ cả mục. Ngưỡng màu 0,02 (lỗi viền ở PR #12 chỉ lệch
 // màu nhẹ, ngưỡng mặc định 0,2 để lọt); tối đa 0,5% điểm ảnh lệch để bỏ qua khử răng cưa.
@@ -14,7 +16,11 @@ const STATES = {
   active: ["hover", "active"],
 } as const
 
-async function forceState(page: Page, section: string, classes: readonly string[]) {
+async function forceState(
+  page: Page,
+  section: string,
+  classes: readonly string[]
+) {
   if (!classes.length) return
   const cdp = await page.context().newCDPSession(page)
   await cdp.send("DOM.enable")
@@ -25,7 +31,10 @@ async function forceState(page: Page, section: string, classes: readonly string[
     selector: `section[aria-labelledby="${section}"] [data-slot="button"]`,
   })
   for (const nodeId of nodeIds) {
-    await cdp.send("CSS.forcePseudoState", { nodeId, forcedPseudoClasses: [...classes] })
+    await cdp.send("CSS.forcePseudoState", {
+      nodeId,
+      forcedPseudoClasses: [...classes],
+    })
   }
 }
 
@@ -44,27 +53,31 @@ const OPTS = {
 } as const
 
 for (const theme of ["light", "dark"] as const) {
-  for (const id of STATEFUL) {
-    for (const [state, classes] of Object.entries(STATES)) {
-      test(`visual: button ${id} ${state} ${theme}`, async ({ page }) => {
+  test.describe(() => {
+    test.skip(
+      !process.env.CI,
+      "So ảnh chỉ chạy trên CI (ảnh gốc chụp ở máy CI)"
+    )
+    for (const id of STATEFUL) {
+      for (const [state, classes] of Object.entries(STATES)) {
+        test(`visual: button ${id} ${state} ${theme}`, async ({ page }) => {
+          await open(page, theme)
+          await forceState(page, id, classes)
+          await expect(
+            page.locator(`section[aria-labelledby="${id}"]`)
+          ).toHaveScreenshot(`button-${id}-${state}-${theme}.png`, OPTS)
+        })
+      }
+    }
+    for (const id of STATIC) {
+      test(`visual: button ${id} ${theme}`, async ({ page }) => {
         await open(page, theme)
-        await forceState(page, id, classes)
-        await expect(page.locator(`section[aria-labelledby="${id}"]`)).toHaveScreenshot(
-          `button-${id}-${state}-${theme}.png`,
-          OPTS,
-        )
+        await expect(
+          page.locator(`section[aria-labelledby="${id}"]`)
+        ).toHaveScreenshot(`button-${id}-${theme}.png`, OPTS)
       })
     }
-  }
-  for (const id of STATIC) {
-    test(`visual: button ${id} ${theme}`, async ({ page }) => {
-      await open(page, theme)
-      await expect(page.locator(`section[aria-labelledby="${id}"]`)).toHaveScreenshot(
-        `button-${id}-${theme}.png`,
-        OPTS,
-      )
-    })
-  }
+  })
 }
 
 // Kiểm tra cấu trúc, không phụ thuộc điểm ảnh: viền gradient trên ::before phải khoét lỗ
@@ -74,10 +87,15 @@ test("visual: viền gradient của nút khoét lỗ đúng", async ({ page }) =
   const bad = await page.evaluate(() =>
     [...document.querySelectorAll<HTMLElement>('[data-slot="button"]')]
       .filter((el) => el.className.includes("mask-composite:exclude"))
-      .map((el) => ({ text: el.textContent, v: getComputedStyle(el, "::before").maskComposite }))
-      .filter((x) => !x.v.split(",").every((v) => v.trim() === "exclude")),
+      .map((el) => ({
+        text: el.textContent,
+        v: getComputedStyle(el, "::before").maskComposite,
+      }))
+      .filter((x) => !x.v.split(",").every((v) => v.trim() === "exclude"))
   )
-  const total = await page.locator('[data-slot="button"][class*="mask-composite:exclude"]').count()
+  const total = await page
+    .locator('[data-slot="button"][class*="mask-composite:exclude"]')
+    .count()
   expect(total).toBeGreaterThan(0)
   expect(bad).toEqual([])
 })
