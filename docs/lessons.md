@@ -45,6 +45,7 @@ Kinh nghiệm rút ra khi làm Healing UI (Figma sang code), để phiên sau kh
 - **Script có server HTTP trong cùng tiến trình thì không gọi lệnh đồng bộ (registry-smoke).** `execFileSync` chặn vòng sự kiện nên server registry không trả lời, `shadcn add` treo không báo lỗi. Dùng `spawn` bọc Promise.
 - **`shadcn build` không xoá file cũ trong `public/r`.** Bỏ một item khỏi `registry.json` thì file JSON cũ vẫn còn ở máy (CI sạch nên không sao); kiểm tra cục bộ thì xoá `public/r` trước.
 - **`spawn` server rồi `kill()` chỉ tắt pnpm, next-server con vẫn chạy và giữ cổng;** lần sau chụp nhầm bản build cũ. Dùng `detached: true` và `process.kill(-pid)`; kiểm cổng trống trước khi chạy.
+- **So ảnh không bắt được chi tiết nhỏ.** Đổi màu chấm 6 px (Badge group FB-26) lệch dưới 0,5% điểm ảnh nên CI vẫn xanh. Chi tiết nhỏ mà quan trọng (màu chấm, icon) kiểm thêm bằng test hành vi (class, màu tính ra).
 
 ## GitHub, quyền, phiên cloud
 

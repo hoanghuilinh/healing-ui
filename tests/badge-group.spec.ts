@@ -54,3 +54,16 @@ test("dot: chấm 6, 8, 10 px; ẩn với trình đọc màn hình", async ({ pa
   ])
   await expect(dots.first()).toHaveAttribute("aria-hidden", "true")
 })
+
+test("badge-group: modern color gray có chấm gray (FB-26)", async ({
+  page,
+}) => {
+  await page.goto("/docs/badge-group")
+  const section = page.locator('section[aria-labelledby="badge-modern"]')
+  const gray = section
+    .getByRole("link", { name: /gray message/ })
+    .locator('[data-slot="dot"], [data-slot="badge-dot"]')
+  await expect(gray).toHaveCount(2)
+  for (const dot of await gray.all())
+    await expect(dot).toHaveClass(/text-utility-neutral-500/)
+})
