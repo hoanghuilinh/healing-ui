@@ -1494,6 +1494,123 @@
     "known": null
   },
   {
+    "rule": "T8",
+    "min": 4.5,
+    "fg": "utility-neutral-700",
+    "bg": "utility-neutral-100",
+    "worst": 8.54,
+    "at": "Light, Blue, Olive",
+    "known": null
+  },
+  {
+    "rule": "T8",
+    "min": 4.5,
+    "fg": "utility-brand-700",
+    "bg": "utility-brand-100",
+    "worst": 4.5,
+    "at": "Light, Green, Neutral",
+    "known": null
+  },
+  {
+    "rule": "T8",
+    "min": 4.5,
+    "fg": "utility-red-700",
+    "bg": "utility-red-100",
+    "worst": 5.22,
+    "at": "Dark, Blue, Neutral",
+    "known": null
+  },
+  {
+    "rule": "T8",
+    "min": 4.5,
+    "fg": "utility-yellow-700",
+    "bg": "utility-yellow-100",
+    "worst": 4.58,
+    "at": "Light, Blue, Neutral",
+    "known": null
+  },
+  {
+    "rule": "T8",
+    "min": 4.5,
+    "fg": "utility-green-700",
+    "bg": "utility-green-100",
+    "worst": 4.5,
+    "at": "Light, Blue, Neutral",
+    "known": null
+  },
+  {
+    "rule": "T8",
+    "min": 4.5,
+    "fg": "utility-slate-700",
+    "bg": "utility-slate-100",
+    "worst": 9.45,
+    "at": "Light, Blue, Neutral",
+    "known": null
+  },
+  {
+    "rule": "T8",
+    "min": 4.5,
+    "fg": "utility-sky-700",
+    "bg": "utility-sky-100",
+    "worst": 5.09,
+    "at": "Light, Blue, Neutral",
+    "known": null
+  },
+  {
+    "rule": "T8",
+    "min": 4.5,
+    "fg": "utility-blue-700",
+    "bg": "utility-blue-100",
+    "worst": 5.59,
+    "at": "Light, Blue, Neutral",
+    "known": null
+  },
+  {
+    "rule": "T8",
+    "min": 4.5,
+    "fg": "utility-indigo-700",
+    "bg": "utility-indigo-100",
+    "worst": 5.71,
+    "at": "Dark, Blue, Neutral",
+    "known": null
+  },
+  {
+    "rule": "T8",
+    "min": 4.5,
+    "fg": "utility-purple-700",
+    "bg": "utility-purple-100",
+    "worst": 5.98,
+    "at": "Light, Blue, Neutral",
+    "known": null
+  },
+  {
+    "rule": "T8",
+    "min": 4.5,
+    "fg": "utility-pink-700",
+    "bg": "utility-pink-100",
+    "worst": 5.02,
+    "at": "Light, Blue, Neutral",
+    "known": null
+  },
+  {
+    "rule": "T8",
+    "min": 4.5,
+    "fg": "utility-orange-700",
+    "bg": "utility-orange-100",
+    "worst": 4.55,
+    "at": "Light, Blue, Neutral",
+    "known": null
+  },
+  {
+    "rule": "T8",
+    "min": 4.5,
+    "fg": "utility-neutral-600",
+    "bg": "utility-neutral-100",
+    "worst": 5.85,
+    "at": "Dark, Blue, Neutral",
+    "known": null
+  },
+  {
     "rule": "N1",
     "min": 3,
     "fg": "fg-primary",
