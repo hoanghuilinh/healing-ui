@@ -127,6 +127,31 @@
       ]
     },
     {
+      "name": "icon-button",
+      "type": "registry:ui",
+      "title": "Icon button",
+      "description": "Nút chỉ có icon: 12 hierarchy, tone danger, 6 size, chấm và số đếm, loading.",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority",
+        "@healing-icons/react"
+      ],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/dot",
+        "@healing/count-badge"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/icon-button",
+      "files": [
+        {
+          "path": "registry/healing/ui/icon-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "dot",
       "type": "registry:ui",
       "title": "Dot",

@@ -2,7 +2,7 @@
 
 Đọc set [Icon button 16830:14762](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=16830-14762) ngày 12/12/2026: 576 biến thể (cùng trục với Button), 1.145 instance trong file (bỏ node mồ côi). Dùng nhiều nhất: tertiary sm 240, tertiary md 215, tertiary xs 112, secondary sm 98, tertiary lg 80, secondary md 77. Mặc định `size=2xs, hierarchy=primary, state=default, tone=default`.
 
-**Trạng thái: Planned** (bảng chờ Linh duyệt). Quét instance lồng: `Dot` (md, error, showRing) và `Count badge` (sm, error, solid, showRing) có ở cả 576 biến thể, cùng variant, không fill ghi đè; 0 lệch.
+**Trạng thái: Aligned 12/12/2026** (bảng Linh duyệt; code `registry/healing/ui/icon-button.tsx`, docs `/docs/icon-button`, test `tests/icon-button.spec.ts`). Quét instance lồng: `Dot` (md, error, showRing) và `Count badge` (sm, error, solid, showRing) có ở cả 576 biến thể, cùng variant, không fill ghi đè; 0 lệch.
 
 ## API đề xuất
 
@@ -23,7 +23,7 @@
 | `accessibleLabel` | TEXT | `accessibleLabel: string` (bắt buộc) → `aria-label` | TypeScript bắt buộc; lớp `a11yLabel` trong Figma chỉ để Dev Mode đọc |
 | `showDot` | BOOLEAN | `dot?: boolean` | Chấm `Dot` md error `ring`. Bỏ chữ `show` như quy ước Button (B3) |
 | `showBadge` (+ số trong Count badge) | BOOLEAN | `count?: number` | Có số là hiện `CountBadge` sm error solid `ring`, `max` 99. Không có prop show riêng |
-| (không có) | | `tooltip`? | **Câu hỏi**: description nói "luôn kèm Tooltip cùng chữ với accessibleLabel". Tooltip là đợt 4; đề xuất: chưa gắn tooltip vào Icon button lúc này, khi có Tooltip thì thêm prop `tooltip?: boolean` (mặc định true, dùng `accessibleLabel`) |
+| (không có) | | `tooltip`? | **Đã chốt** (Linh duyệt 12/12/2026): chưa gắn tooltip; khi có Tooltip (đợt 4) thêm prop `tooltip?: boolean` (mặc định true, dùng `accessibleLabel`) |
 
 ## Giải phẫu
 
@@ -42,13 +42,18 @@
 
 Quy luật: Dot lệch phải icon 2 px, lên trên 2 px (`right = pad - 2`, `top = pad - 2`); Count badge `top = pad - 3`, mép phải bằng mép phải icon cộng 8 (từ xs: `right = pad - 8`), riêng 2xs kéo vào 2 px (`right = 0`). Code đặt bằng `absolute` theo token padding, không đặt số cứng.
 
-## Figma cần xem (đề xuất, chờ duyệt)
+## Figma đã xem
 
-- **FB-36 (trung bình):** phần `[Code]` cuối description còn tả style kẹo bóng cũ (token `--button-{role}-rim-top`, `gloss`, `lip`, fill bóng kính), mâu thuẫn với đoạn "Style nút (11/12/2026, thay kẹo bóng): … Không còn bóng kính" ngay trên. Dev đọc `[Code]` sẽ dựng sai. Đề xuất: thay `[Code]` bằng dòng giống Button (một thẻ `<button>`, dùng chung `buttonVariants`, viền gradient nền đậm, `--shadow-xs-skeuomorphic`). Chỉ sửa chữ.
-- **FB-37 (thấp, hỏi):** Count badge một chữ số vừa khít (2xs, xs, sm chạm mép phải nút; md, lg, xl cách 2, 4, 6 px). Số dài ("99+", rộng 28) giãn sang phải nên vượt mép nút ở mọi size (2xs vượt 12 px, xl 6 px) và bị Clip content cắt. Hỏi: chấp nhận (số dài hiếm trên nút), hay cho Count badge giãn sang trái (neo mép phải). Code tạm theo Figma.
+- **FB-36 (trung bình):** phần `[Code]` cuối description còn tả style kẹo bóng cũ (token `--button-{role}-rim-top`, `gloss`, `lip`, fill bóng kính), mâu thuẫn với đoạn "Style nút (11/12/2026, thay kẹo bóng): … Không còn bóng kính" ngay trên. Dev đọc `[Code]` sẽ dựng sai. **Đã sửa CS-028** (12/12/2026): `[Code]` mới tả IconButton theo code. Chỉ sửa chữ.
+- **FB-37 (thấp, hỏi):** Count badge một chữ số vừa khít (2xs, xs, sm chạm mép phải nút; md, lg, xl cách 2, 4, 6 px). Số dài ("99+", rộng 28) giãn sang phải nên vượt mép nút ở mọi size (2xs vượt 12 px, xl 6 px) và bị Clip content cắt. **Đóng CS-028:** chấp nhận theo Figma (số dài hiếm trên nút); code neo mép trái, nút cắt tràn như Clip content.
 
 ## A11y
 
 - `<button aria-label={accessibleLabel}>`; icon `aria-hidden`. Dot, Count badge `aria-hidden`: nghĩa phải nằm trong `accessibleLabel` ("Notifications, 3 unread").
 - Bật tắt (ghim, tắt tiếng): `aria-pressed`, tên giữ nguyên.
 - Vùng bấm 2xs = 28 ≥ 24 (WCAG 2.5.8).
+
+## Khác Figma (code)
+
+- Bật cả `dot` và `count`: code chỉ hiện số (Figma cho bật cả hai, chồng lên nhau).
+- Vị trí Dot, Count badge viết bằng `calc(var(--button-padding-icon-{size}) ± n)`; test `tests/icon-button.spec.ts` kiểm từng size khớp bảng trên.

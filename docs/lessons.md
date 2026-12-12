@@ -27,6 +27,9 @@ Kinh nghiệm rút ra khi làm Healing UI (Figma sang code), để phiên sau kh
 
 ## Code (Tailwind, Base UI, Next)
 
+- Sửa file bằng Python `str.replace` thay mọi chỗ trùng: chuỗi import trong khối code mẫu (CODE) cũng bị sửa. Dùng `count==1` trước khi thay, hoặc thay với tham số 1.
+- Trang foundations đọc thẳng file token lúc build (`src/lib/css-tokens.ts`, server component, `node:fs`) để khỏi khai báo tay; thanh mẫu dài đặt `absolute` trong ô có `overflow-hidden` để không đẩy rộng bảng.
+
 - **Shorthand CSS đặt lại các longhand (PR #12).** `mask: a content-box, b` đặt lại `mask-composite` về `add`, nên `before:[mask-composite:exclude]` đứng trước bị mất, gradient viền phủ kín nút overlay. Cách đúng: viết longhand (`mask-image`, `mask-clip`, `mask-composite`); nghi ngờ thì đọc `getComputedStyle(el, "::before")`. Giá trị nhiều lớp trả dạng `"exclude, exclude"`.
 - **Base UI đặt `data-disabled` khi loading.** Nút loading bị mờ như disabled. Thêm `data-loading` và dùng `data-disabled:not-data-loading:opacity-50`; `focusableWhenDisabled` khi loading, `aria-labelledby` trỏ vào chữ đang đổi.
 - **Hàm gọi từ server không được nằm trong file `"use client"`.** `buttonVariants()` gọi ở trang server báo lỗi prerender. Tách style ra file không có `"use client"` (`button-variants.ts`).
@@ -44,6 +47,8 @@ Kinh nghiệm rút ra khi làm Healing UI (Figma sang code), để phiên sau kh
 - **Tên đọc qua nhiều span inline-flex có thêm khoảng trắng** ("New : câu"). Test tên đọc dùng regex `\s*`.
 
 ## Kiểm thử, so ảnh
+
+- Chụp ảnh bằng `pnpm start` sau khi build lại: tắt server cũ trước (`pkill -f next-server`), không thì trang mất CSS (server cũ giữ tên file CSS của bản build trước).
 
 - **Trang dài cần ngưỡng tuyệt đối (PR #16).** Trang Colors cao gần 9.000 px: ngưỡng 0,5% điểm ảnh bằng hàng chục nghìn điểm, lọt cả một ô màu; ngưỡng màu 0,02 lọt một bậc màu (neutral-50 sang 100 lệch khoảng 2%). Trang token dùng ngưỡng màu 0, tối đa 100 điểm ảnh; thử bằng cách đổi một token một bậc, và cho CI chạy hai lần trên cùng commit để chắc không đỏ ngẫu nhiên.
 - **Chứng minh test bắt được lỗi trước khi tin nó (PR #13).** Dựng lại lỗi thật (mask cũ) rồi chạy: lần đầu 28/29 test vẫn xanh. Ngưỡng màu mặc định của Playwright (0,2) bỏ qua lỗi chỉ lệch màu nhẹ; hạ xuống 0,02 thì 27/29 đỏ. Lỗi chỉ hiện ở hover, focus, active: ép trạng thái cho cả mục bằng DevTools (`CSS.forcePseudoState`).

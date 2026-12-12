@@ -19,13 +19,20 @@ const PUBLIC_R = join(ROOT, "public", "r")
 
 const SAMPLES: Record<string, { name: string; jsx: string }> = {
   button: { name: "Button", jsx: "<Button>Button</Button>" },
+  "icon-button": {
+    name: "IconButton",
+    jsx: '<IconButton icon={<span />} accessibleLabel="Notifications, 3 unread" count={3} />',
+  },
   badge: { name: "Badge", jsx: '<Badge color="success" dot>Badge</Badge>' },
   "badge-group": {
     name: "BadgeGroup",
     jsx: '<BadgeGroup href="/" label="New" color="brand">Read the roadmap</BadgeGroup>',
   },
   "count-badge": { name: "CountBadge", jsx: "<CountBadge count={3} />" },
-  "badge-duo": { name: "BadgeDuo", jsx: '<BadgeDuo label="Coverage" value="100%" />' },
+  "badge-duo": {
+    name: "BadgeDuo",
+    jsx: '<BadgeDuo label="Coverage" value="100%" />',
+  },
   "status-badge": {
     name: "StatusBadge",
     jsx: '<StatusBadge status="in-progress" />',

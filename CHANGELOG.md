@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 12/12/2026
 
+- **Icon button** Aligned (`@healing/icon-button`): `icon`, `accessibleLabel` (bắt buộc, thành aria-label), `hierarchy`, `tone`, `size` như Button (mặc định `md`), `dot`, `count`, `loading`. Cài kèm Button, Dot, Count badge.
 - **Họ Badge Stable** (Badge, Badge group, Badge duo, Dot, Count badge, Status badge): Linh duyệt trang so Figma và code. Từ đây mọi thay đổi API ghi ở đây.
 - **Status badge** thêm `children` để thay tên trạng thái (dịch); mặc định vẫn tên tiếng Anh như Figma.
 - **Badge duo** Aligned (`@healing/badge-duo`): `label`, `value`, `color` brand · error · success · gray; một cỡ (cao 20).

@@ -16,7 +16,7 @@
     "typecheck": "next typegen && tsc --noEmit",
     "format": "prettier --write \"**/*.{ts,tsx}\"",
     "check:rules": "node --experimental-strip-types scripts/check-rules.ts",
-    "test:a11y": "playwright test tests/a11y.spec.ts tests/tokens.spec.ts tests/nav.spec.ts tests/badge.spec.ts tests/badge-group.spec.ts tests/count-badge.spec.ts tests/status-badge.spec.ts tests/badge-duo.spec.ts --trace off",
+    "test:a11y": "playwright test tests/a11y.spec.ts tests/tokens.spec.ts tests/nav.spec.ts tests/badge.spec.ts tests/badge-group.spec.ts tests/count-badge.spec.ts tests/status-badge.spec.ts tests/badge-duo.spec.ts tests/icon-button.spec.ts --trace off",
     "check": "pnpm check:rules && pnpm tokens:build && pnpm tokens:contrast && pnpm lint && pnpm typecheck && pnpm build && pnpm test:a11y && pnpm test:visual",
     "test:shots": "playwright test tests/shots.spec.ts --trace off",
     "test:visual": "playwright test tests/visual.spec.ts --trace off",
