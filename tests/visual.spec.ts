@@ -63,10 +63,12 @@ async function open(
   await page.evaluate(() => document.fonts.ready)
 }
 
+// Ngưỡng tuyệt đối: theo tỉ lệ (0,5%) một section lớn cho lọt cả chấm 6 px đổi màu (FB-26).
+// 25 điểm ảnh nhỏ hơn một chấm 6 px (khoảng 28 điểm), vẫn chừa chỗ cho khử răng cưa.
 const OPTS = {
   animations: "disabled",
   caret: "hide",
-  maxDiffPixelRatio: 0.005,
+  maxDiffPixels: 25,
   threshold: 0.02,
 } as const
 
@@ -153,7 +155,6 @@ for (const theme of ["light", "dark"] as const) {
           `${path.slice(1).replaceAll("/", "-")}-${theme}.png`,
           {
             ...OPTS,
-            maxDiffPixelRatio: undefined,
             maxDiffPixels: 100,
             threshold: 0,
             fullPage: true,
