@@ -4,7 +4,7 @@
 
 Dùng thật: `sm/error/solid` 624, `md/gray/soft` 72, `sm/gray/soft` 40, còn lại 2. `showRing` bật ở 578 instance (gần hết là chấm đếm trên Icon button).
 
-**Trạng thái: Planned** (bảng đã duyệt 12/12/2026). Quét instance lồng: không có instance lồng, không có fill ghi đè lệch.
+**Trạng thái: Aligned** (code `registry/healing/ui/count-badge.tsx`, 12/12/2026; bảng đã duyệt). Quét instance lồng: không có instance lồng, không có fill ghi đè lệch.
 
 ## API đề xuất
 
@@ -49,7 +49,7 @@ Khung auto layout ngang, giữa; rộng tự giãn theo chữ, `minWidth` bằng
 |---|---|---|---|---|
 | error | `bg-error-solid` | `text-white` | `utility-red-100` | `utility-red-700` |
 | brand | `bg-brand-solid` | `text-on-brand-solid` | `utility-brand-100` | `utility-brand-700` |
-| gray | `bg-inverse-solid` | `text-primary_on-inverse` | `utility-neutral-100` | `utility-neutral-700` |
+| gray | `bg-inverse-solid` | `text-primary_on-inverse` (CSS `--color-text-primary-on-inverse`) | `utility-neutral-100` | `utility-neutral-700` |
 
 Soft giống hệt Badge soft (không viền), dùng lại bảng màu trong `badge-variants.ts`. Ba cặp solid đã có trong `tokens:contrast`.
 
@@ -61,4 +61,4 @@ Soft giống hệt Badge soft (không viền), dùng lại bảng màu trong `ba
 
 ## Không cần sửa Figma
 
-Không có mục `FIGMA_FEEDBACK` cho Count badge. Có thể sang bước 4 (code) ngay khi Linh duyệt bảng.
+Không có mục `FIGMA_FEEDBACK` cho Count badge. Bước 4 xong: code, trang docs `/docs/count-badge`, test hành vi (kích thước, 99+, ring, màu), so ảnh.

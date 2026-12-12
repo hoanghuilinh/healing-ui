@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 12/12/2026
 
+- **Count badge** Aligned (`@healing/count-badge`): `count`, `max` (mặc định 99, hiện `99+`), `size` sm · md · lg (cao 16, 20, 24), `color` error · brand · gray, `type` solid · soft, `ring`.
 - **Dot** Aligned (`@healing/dot`): `size` sm · md · lg (chấm 6, 8, 10), 12 màu, `variant` solid · outline · highlighted, `ring`. Badge cài kèm và dùng Dot cho chấm (hình không đổi).
 - **Badge group** Aligned (`@healing/badge-group`): `label`, câu (children), `badge` leading · trailing, `type` pill-color · badge-modern, 5 màu, `size` md · lg, `showIcon`; `href` ra thẻ a, không có ra button, `render` để dùng Next Link.
 - **Badge** Aligned (`@healing/badge`): 6 type (outline-pill, outline, soft, strong, solid, modern), 12 màu, 3 size (mặc định `md`), `dot`, `iconLeading`, `iconTrailing`, `flag`, `avatar`, `onRemove` (+ `removeLabel`), chỉ icon với `accessibleLabel`. Chờ Linh duyệt bằng mắt để lên Stable; API có thể đổi tới lúc đó.

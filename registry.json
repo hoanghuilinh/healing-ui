@@ -147,6 +147,26 @@
       ]
     },
     {
+      "name": "count-badge",
+      "type": "registry:ui",
+      "title": "Count badge",
+      "description": "Số đếm dạng viên tròn: 3 size, error · brand · gray, solid · soft, viền tách, tự đổi số lớn thành 99+.",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/count-badge",
+      "files": [
+        {
+          "path": "registry/healing/ui/count-badge.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "badge",
       "type": "registry:ui",
       "title": "Badge",
