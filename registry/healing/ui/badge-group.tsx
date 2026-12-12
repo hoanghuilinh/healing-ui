@@ -56,12 +56,10 @@ function BadgeGroup({
 }: BadgeGroupProps) {
   const modern = type === "badge-modern"
   const sizes = SIZE[size]
-  // FB-26 (chờ Linh chọn): modern gray trong Figma đa số là chấm success; code theo đa số.
-  const dotColor = modern && color === "gray" ? "success" : color
 
   const inner = modern ? (
     badge === "leading" ? (
-      <Badge type="modern" size={sizes.badge} color={dotColor} dot>
+      <Badge type="modern" size={sizes.badge} color={color} dot>
         {label}
       </Badge>
     ) : (
@@ -99,7 +97,7 @@ function BadgeGroup({
         <Dot
           variant="highlighted"
           size={sizes.dot}
-          color={dotColor}
+          color={color}
           className="p-px"
         />
       ) : null}

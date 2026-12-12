@@ -90,7 +90,7 @@
   {
    "id": "modern-leading-md",
    "label": "Badge modern, leading, md",
-   "note": "Gray: code tô chấm success theo đa số Figma (FB-26).",
+   "note": "Gray: code chấm gray (Linh chọn, FB-26); Figma còn chấm xanh ở vài biến thể tới khi sửa.",
    "variants": [
     {
      "badge": "leading",

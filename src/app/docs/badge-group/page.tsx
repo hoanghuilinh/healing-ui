@@ -153,7 +153,7 @@ export default function BadgeGroupPage() {
         <PropsTable caption="Props của Badge group" rows={PROPS} />
       </Section>
 
-      <Section id="figma-diff" title="Khác Figma, đang chờ chốt">
+      <Section id="figma-diff" title="Khác Figma">
         <ul className="flex list-disc flex-col gap-xs pl-xl text-sm text-secondary">
           <li>
             Trục <code className="font-mono">state</code> (default, hover,
@@ -164,12 +164,12 @@ export default function BadgeGroupPage() {
             nút; Figma không phân biệt.
           </li>
           <li>
-            badge-modern color gray: Figma đa số tô chấm success, code theo đa
-            số (FB-26, chờ chốt).
+            badge-modern color gray: chấm gray (Linh chọn, FB-26); Figma đang
+            sửa 10 biến thể còn chấm success.
           </li>
           <li>
-            Trailing: mũi tên là icon của Badge bên trong, showIcon tắt icon đó
-            (Figma chưa nối, FB-29).
+            Trailing: mũi tên là icon của Badge bên trong; showIcon tắt icon đó
+            (Figma tắt bằng iconTrailing của Badge lồng, FB-29).
           </li>
         </ul>
       </Section>

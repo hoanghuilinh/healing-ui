@@ -96,8 +96,8 @@ Giai đoạn 1 (Token), theo thứ tự:
 1. Badge F5 bước 5: Linh duyệt trang so Figma và code (artifact); đạt thì bước 6 lên Stable (dòng Code trong description Badge, CHANGELOG). Bước 1 đến 4 xong 12/12/2026: Figma CS-020 (FB-8, FB-9, FB-24), code `badge.tsx` Aligned. Còn mở FB-25 (padding vài ô lệch quy luật).
 2. Trang docs Typography, Spacing, Radius, Shadow (Colors xong; shadow, focus ring, blur đã có token và class).
 3. Cập nhật trang 📘 Code sync (Trạng thái code, Đồng bộ) sau mỗi PR.
-4. Dot Aligned (phương án A, 12/12/2026): còn thêm dòng `Code:` vào description Dot 17189:48207 và `.Dot` 1046:12310 (cùng ra `Dot`, `style` thành `variant`, `showRing` thành `ring`).
-5. Badge group Aligned (12/12/2026). Chờ Linh chọn FB-26 (gray là chấm gray hay success) và FB-28 (giữ lề trái modern md); xong thì sửa Figma (CS-022) và code nếu cần, rồi duyệt bằng trang review `/review/badge-group`.
+4. Dot Aligned; description Dot, .Dot đã có dòng Code (CS-022).
+5. Badge group Aligned. FB-26: Linh chọn chấm gray, code đã theo; Figma sửa 10 biến thể chờ Linh xem ảnh trước, sau (CS-023). Sau đó Linh duyệt trang review Badge group để lên Stable.
 
 Kế hoạch Giai đoạn 0 đã làm xong, chuyển sang `docs/history.md`.
 
