@@ -70,7 +70,7 @@ Tương phản `fg-quaternary` (neutral-500): 4,7:1 trên nền trắng, thấp 
 
 ## Khác Figma (code)
 
-- FB-38: tertiary-brand hover, focused, active trong Figma có viền và bóng; code theo Button (không viền), chờ Linh.
-- FB-39: Figma không hiện vòng focus ở secondary-subtle, tertiary; code có.
+- FB-38 (đã sửa CS-030): Figma bỏ viền, bóng ở tertiary-brand và tertiary danger khi hover, focused, active; code vốn theo Button nên không đổi.
+- FB-39 (đóng): ảnh chụp Figma không vẽ vòng focus ở secondary-subtle, tertiary dù effect style đúng; code có vòng focus.
 - Bật cả `dot` và `count`: code chỉ hiện số (Figma cho bật cả hai, chồng lên nhau).
 - Vị trí Dot, Count badge viết bằng `calc(var(--button-padding-icon-{size}) ± n)`; test `tests/icon-button.spec.ts` kiểm từng size khớp bảng trên.

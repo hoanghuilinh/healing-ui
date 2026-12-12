@@ -139,5 +139,5 @@ const buttonVariants = cva(
 
 type ButtonVariantProps = VariantProps<typeof buttonVariants>
 
-export { buttonVariants }
+export { buttonVariants, RIM, RIM_GRADIENT }
 export type { ButtonVariantProps }

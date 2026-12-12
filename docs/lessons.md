@@ -50,6 +50,10 @@ Kinh nghiệm rút ra khi làm Healing UI (Figma sang code), để phiên sau kh
 - **`mergeProps<"button">` của Base UI không nhận `data-*`.** Bỏ tham số kiểu, để suy luận.
 - **Tên đọc qua nhiều span inline-flex có thêm khoảng trắng** ("New : câu"). Test tên đọc dùng regex `\s*`.
 
+- **`cn` chỉ gộp đúng class token khi cấu hình biết tên token.** `cn("shadow-xs-skeuomorphic", "shadow-none")` giữ cả hai (shadow-xs-skeuomorphic thắng theo thứ tự CSS) cho tới khi tokens:build sinh `TOKEN_SHADOW`. Class arbitrary nhiều lớp (`shadow-[var(--a),var(--b)]`) cn vẫn không nhận ra: muốn đè thì dùng `!` (Tailwind v4) hoặc tránh arbitrary. Thêm ca vào `scripts/cn-check.ts` mỗi khi gặp.
+- **Nhóm nút bo tròn: không Clip viên.** Clip cắt mất vòng focus của mục; thay bằng bo mục đầu, cuối theo viên (`first:rounded-s-full last:rounded-e-full`) và vẽ viền viên trên mục (`before:z-10`).
+- **`aria-orientation` không hợp lệ với role group** (axe báo aria-allowed-attr); ghi hướng ở `data-orientation`.
+
 ## Kiểm thử, so ảnh
 
 - Chụp ảnh bằng `pnpm start` sau khi build lại: tắt server cũ trước (`pkill -f next-server`), không thì trang mất CSS (server cũ giữ tên file CSS của bản build trước).

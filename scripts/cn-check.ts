@@ -13,6 +13,9 @@ const cases: [string[], string][] = [
   [["border-primary", "border-error"], "border-error"],
   [["text-fg-primary", "text-tertiary"], "text-tertiary"],
   [["gap-4", "gap-xl"], "gap-xl"],
+  [["shadow-xs-skeuomorphic", "shadow-none"], "shadow-none"],
+  [["shadow-md", "shadow-lg"], "shadow-lg"],
+  [["focus-visible:shadow-focus-ring-shadow-xs-skeuomorphic", "focus-visible:shadow-focus-ring"], "focus-visible:shadow-focus-ring"],
 ]
 let bad = 0
 for (const [i, e] of cases) {

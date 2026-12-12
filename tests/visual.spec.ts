@@ -21,6 +21,8 @@ const STATUS_STATIC = ["status", "size"]
 const DUO_STATIC = ["color", "examples"]
 const ICON_STATEFUL = ["hierarchy", "on-media", "tone"]
 const ICON_STATIC = ["size", "indicator", "state"]
+const IBG_STATEFUL = ["hierarchy", "on-media"]
+const IBG_STATIC = ["orientation"]
 const TOKEN_PAGES = [
   "/docs/colors",
   "/docs/gradients",
@@ -151,6 +153,22 @@ for (const theme of ["light", "dark"] as const) {
         })
       }
     }
+    for (const id of IBG_STATEFUL) {
+      for (const [state, classes] of Object.entries(STATES)) {
+        test(`visual: icon-button-group ${id} ${state} ${theme}`, async ({
+          page,
+        }) => {
+          await open(page, theme, "/docs/icon-button-group")
+          await forceState(page, id, classes, "icon-button")
+          await expect(
+            page.locator(`section[aria-labelledby="${id}"]`)
+          ).toHaveScreenshot(
+            `icon-button-group-${id}-${state}-${theme}.png`,
+            OPTS
+          )
+        })
+      }
+    }
     for (const [path, ids] of [
       ["/docs/badge-group", GROUP_STATIC],
       ["/docs/dot", DOT_STATIC],
@@ -158,6 +176,7 @@ for (const theme of ["light", "dark"] as const) {
       ["/docs/status-badge", STATUS_STATIC],
       ["/docs/badge-duo", DUO_STATIC],
       ["/docs/icon-button", ICON_STATIC],
+      ["/docs/icon-button-group", IBG_STATIC],
     ] as const) {
       const name = path.split("/").pop()
       for (const id of ids) {
