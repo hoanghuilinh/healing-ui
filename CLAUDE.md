@@ -80,6 +80,8 @@ pnpm tokens:import     # file xuất từ Figma (scripts/figma/README.md) -> tok
 pnpm tokens:contrast   # kiểm tra tương phản mọi cặp token, sáng và tối
 pnpm test:a11y         # axe trên mọi trang docs, phải 0 lỗi
 pnpm test:shots        # chụp 375px và 1280px, sáng và tối vào screenshots/ (CI tải lên artifact)
+pnpm test:visual       # so ảnh trang component với ảnh gốc (tests/visual.spec.ts-snapshots), lệch thì CI đỏ
+pnpm test:visual:update # chụp lại ảnh gốc sau khi đổi giao diện có chủ đích; xem ảnh mới trước khi commit
 pnpm registry:build    # shadcn build -> public/r/*.json
 pnpm check             # chạy tất cả kiểm tra trước commit (A7)
 ```
@@ -101,7 +103,7 @@ grep -rn "lucide-react" registry src package.json
 grep -rn $'\xe2\x80\x94' registry src docs README.md CLAUDE.md
 ```
 
-Thêm: `pnpm lint`, `pnpm typecheck`, `pnpm tokens:contrast`, `pnpm test:a11y` xanh.
+Thêm: `pnpm lint`, `pnpm typecheck`, `pnpm tokens:contrast`, `pnpm test:a11y`, `pnpm test:visual` xanh.
 
 ## A8. Quy trình làm việc Linh và Claude
 
