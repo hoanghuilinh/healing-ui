@@ -18,9 +18,28 @@ const out = join(ROOT, "review-out", name, "c")
 mkdirSync(out, { recursive: true })
 
 const PORT = 3301
+// Cổng đã có server (lần chạy trước bị ngắt) thì dừng: chụp nhầm bản build cũ.
+try {
+  await fetch(`http://localhost:${PORT}/`)
+  console.error(
+    `review-shots: cổng ${PORT} đang có server khác, tắt nó trước (lsof -ti:${PORT} | xargs kill)`
+  )
+  process.exit(1)
+} catch {}
+// detached: server chạy trong nhóm tiến trình riêng, để tắt cả pnpm lẫn next-server con.
 const server = spawn("pnpm", ["start", "--port", String(PORT)], {
   cwd: ROOT,
   stdio: "ignore",
+  detached: true,
+})
+const stop = () => {
+  try {
+    if (server.pid) process.kill(-server.pid, "SIGTERM")
+  } catch {}
+}
+process.on("SIGINT", () => {
+  stop()
+  process.exit(130)
 })
 try {
   const url = `http://localhost:${PORT}/review/${name}`
@@ -70,5 +89,5 @@ try {
   }
   await browser.close()
 } finally {
-  server.kill()
+  stop()
 }

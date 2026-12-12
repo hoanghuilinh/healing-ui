@@ -14,6 +14,7 @@ Kinh nghiệm rút ra khi làm Healing UI (Figma sang code), để phiên sau kh
 - **Sửa style dùng chung phải quét cả họ.** Đổi style nút ở Button nhưng Icon button, Close button còn kẹo bóng cũ (FB-23) đến khi so code mới thấy. Khi đổi style gốc, quét mọi set dùng chung (spec 1 mục 5 liệt kê 18 họ) và đếm biến `Archive/*` còn gắn: phải 0.
 - **Đọc biến thể lồng nhau trước khi ghi lỗi.** Badge group: 3/4 lỗi ghi lần đầu sai (bỏ sót khung `Dot and message`, đếm đảo màu chấm, tưởng `label` chưa gắn trong khi Badge lồng đã expose). Trước khi ghi FB: duyệt cây con của mọi biến thể liên quan (không chỉ biến thể mặc định), đếm theo từng trục, và kiểm thuộc tính của instance lồng (`exposedInstances`, `componentProperties`).
 - **Đếm instance phải bỏ node mồ côi.** `getInstancesAsync` trả cả instance trong component Figma tự giữ sau khi xoá (gốc không phải DOCUMENT). Lọc: đi `parent` tới cùng, chỉ tính khi gặp `DOCUMENT` (FB-30).
+- **Đổi property instance lồng không đổi màu nếu fill đã bị ghi đè.** Badge group: `setProperties({color})` trên Badge lồng không đổi chấm vì fill chấm bị ghi đè ở biến thể cha. Kiểm `overrides` trước, gắn lại biến màu đúng.
 
 ## Code (Tailwind, Base UI, Next)
 
@@ -43,6 +44,8 @@ Kinh nghiệm rút ra khi làm Healing UI (Figma sang code), để phiên sau kh
 
 - **Script có server HTTP trong cùng tiến trình thì không gọi lệnh đồng bộ (registry-smoke).** `execFileSync` chặn vòng sự kiện nên server registry không trả lời, `shadcn add` treo không báo lỗi. Dùng `spawn` bọc Promise.
 - **`shadcn build` không xoá file cũ trong `public/r`.** Bỏ một item khỏi `registry.json` thì file JSON cũ vẫn còn ở máy (CI sạch nên không sao); kiểm tra cục bộ thì xoá `public/r` trước.
+- **`spawn` server rồi `kill()` chỉ tắt pnpm, next-server con vẫn chạy và giữ cổng;** lần sau chụp nhầm bản build cũ. Dùng `detached: true` và `process.kill(-pid)`; kiểm cổng trống trước khi chạy.
+- **So ảnh không bắt được chi tiết nhỏ.** Đổi màu chấm 6 px (Badge group FB-26) lệch dưới 0,5% điểm ảnh nên CI vẫn xanh. Chi tiết nhỏ mà quan trọng (màu chấm, icon) kiểm thêm bằng test hành vi (class, màu tính ra).
 
 ## GitHub, quyền, phiên cloud
 

@@ -2,7 +2,7 @@
 
 Đọc set [Badge group 1046:8088](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1046-8088) ngày 12/12/2026: 120 biến thể, 90 instance trong file (Hero, Pricing, Blog header). Mặc định `badge=leading, size=md, type=pill-color, color=gray, state=default`. Dùng Badge bên trong (Aligned, `registry/healing/ui/badge.tsx`).
 
-**Trạng thái: Aligned** (code `registry/healing/ui/badge-group.tsx`, 12/12/2026). Còn FB-26, FB-28 chờ Linh chọn; code tạm theo Figma hiện tại.
+**Trạng thái: Aligned** (code `registry/healing/ui/badge-group.tsx`, 12/12/2026). FB-26: Linh chọn gray là chấm gray, code đã theo, Figma chờ sửa 10 biến thể. FB-28, FB-29 đóng (CS-022, ghi vào description).
 
 ## API đề xuất
 
@@ -53,13 +53,13 @@
 
 Bản ghi đầu (cùng ngày) có 3/4 mục sai; đọc lại kỹ ở CS-021 trước khi sửa Figma nên **không sửa gì trong Figma**. Bài học: docs/lessons.md.
 
-- **FB-26 (chờ chọn):** modern gray: chấm success ở 4/6 leading và 6/6 trailing; chỉ leading md default, md focused là gray. Chọn (a) gray là chấm gray (sửa 10) hay (b) gray là chấm success (sửa 2). Code tạm theo đa số: success.
+- **FB-26 (đã chọn a):** modern gray: chấm success ở 4/6 leading (fill bị ghi đè) và 6/6 trailing. Linh chọn gray là chấm gray; code đã theo, Figma sửa 10 biến thể sau khi Linh xem ảnh trước, sau.
 - **FB-27 (đóng):** trailing modern có chấm highlighted `utility-{c}-500` trước câu, `color` có tác dụng.
-- **FB-28 (chờ chọn):** trailing modern md lề trái `spacing-lg` (lg `spacing-xl`); có thể cố ý vì bắt đầu bằng chấm. Code theo Figma.
+- **FB-28 (đóng, giữ):** trailing modern md lề trái `spacing-lg` (lg `spacing-xl`), cố ý vì bắt đầu bằng chấm. Code theo Figma.
 - **FB-29 (đóng phần label):** Badge lồng expose ở 120 biến thể, chữ gắn `label` của Badge. Chỉ `showIcon` không tác dụng ở trailing (mũi tên là `iconTrailing` của Badge lồng); code cho `showIcon` tắt icon đó.
 
 ## Quyết định đã duyệt (12/12/2026)
 
 1. Tên prop theo Figma: `badge`, `label`, `children` (message), `showIcon`.
 2. Có `href` là `<a>`, không có là `<button type="button">`; prop `render` của Base UI (`useRender`) để dùng Next `Link`.
-3. FB-26, FB-28: chờ Linh chọn (xem trên). FB-27, FB-29: không sửa cấu trúc Figma.
+3. FB-26: chấm gray. FB-28: giữ. FB-27, FB-29: không sửa cấu trúc Figma.
