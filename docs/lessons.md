@@ -25,6 +25,9 @@ Kinh nghiệm rút ra khi làm Healing UI (Figma sang code), để phiên sau kh
 - **Đọc bảng padding thật từ biến gắn, không suy theo quy luật.** Badge 48 ô (3 size × 2 dáng × 8 nội dung): đa số theo quy luật nhưng vài ô lệch. Đọc `boundVariables` của từng biến thể bằng một lệnh, viết thành bảng tra trong code; ô lệch ghi FIGMA_FEEDBACK để Linh chốt.
 - **Class Tailwind phải viết đủ chữ.** Màu theo 12 color × 6 type không ghép chuỗi `bg-utility-${c}-50` (Tailwind không quét được); sinh bảng tra bằng script một lần rồi commit file kết quả.
 
+- **Một file mô tả hàng cho cả Figma và code (trang duyệt).** `scripts/review/<tên>.json` sinh khung tạm Figma (`pnpm review:figma`) và trang `/review/<tên>`; hai bên cùng thứ tự, cùng khoảng cách, nên đặt ảnh chồng lên nhau là so được. Cách làm ở `scripts/review/README.md`.
+- **`use_figma` báo hết 60 giây không có nghĩa là thất bại.** Dựng khung có vài chục instance từ set 1.500 biến thể thường vượt 60 giây nhưng vẫn chạy xong. Đọc lại bằng một lệnh nhỏ (`--read`) trước khi chạy lại; script tự xoá khung cũ cùng tên nên chạy lại cũng không nhân đôi.
+
 ## Kiểm thử, so ảnh
 
 - **Trang dài cần ngưỡng tuyệt đối (PR #16).** Trang Colors cao gần 9.000 px: ngưỡng 0,5% điểm ảnh bằng hàng chục nghìn điểm, lọt cả một ô màu; ngưỡng màu 0,02 lọt một bậc màu (neutral-50 sang 100 lệch khoảng 2%). Trang token dùng ngưỡng màu 0, tối đa 100 điểm ảnh; thử bằng cách đổi một token một bậc, và cho CI chạy hai lần trên cùng commit để chắc không đỏ ngẫu nhiên.

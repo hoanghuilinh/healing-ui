@@ -1,0 +1,796 @@
+{
+ "component": "Badge",
+ "figmaSet": "1046:3819",
+ "hoverChild": ".Badge close X",
+ "hoverSelector": "[data-slot=\"badge-remove\"]",
+ "rows": [
+  {
+   "id": "type-outline-pill",
+   "label": "Type outline-pill, 12 màu",
+   "note": "size md, chỉ chữ.",
+   "variants": [
+    {
+     "size": "md",
+     "type": "outline-pill",
+     "color": "gray",
+     "icon": "false"
+    },
+    {
+     "size": "md",
+     "type": "outline-pill",
+     "color": "brand",
+     "icon": "false"
+    },
+    {
+     "size": "md",
+     "type": "outline-pill",
+     "color": "error",
+     "icon": "false"
+    },
+    {
+     "size": "md",
+     "type": "outline-pill",
+     "color": "warning",
+     "icon": "false"
+    },
+    {
+     "size": "md",
+     "type": "outline-pill",
+     "color": "success",
+     "icon": "false"
+    },
+    {
+     "size": "md",
+     "type": "outline-pill",
+     "color": "slate",
+     "icon": "false"
+    },
+    {
+     "size": "md",
+     "type": "outline-pill",
+     "color": "sky",
+     "icon": "false"
+    },
+    {
+     "size": "md",
+     "type": "outline-pill",
+     "color": "blue",
+     "icon": "false"
+    },
+    {
+     "size": "md",
+     "type": "outline-pill",
+     "color": "indigo",
+     "icon": "false"
+    },
+    {
+     "size": "md",
+     "type": "outline-pill",
+     "color": "purple",
+     "icon": "false"
+    },
+    {
+     "size": "md",
+     "type": "outline-pill",
+     "color": "pink",
+     "icon": "false"
+    },
+    {
+     "size": "md",
+     "type": "outline-pill",
+     "color": "orange",
+     "icon": "false"
+    }
+   ]
+  },
+  {
+   "id": "type-outline",
+   "label": "Type outline, 12 màu",
+   "note": "",
+   "variants": [
+    {
+     "size": "md",
+     "type": "outline",
+     "color": "gray",
+     "icon": "false"
+    },
+    {
+     "size": "md",
+     "type": "outline",
+     "color": "brand",
+     "icon": "false"
+    },
+    {
+     "size": "md",
+     "type": "outline",
+     "color": "error",
+     "icon": "false"
+    },
+    {
+     "size": "md",
+     "type": "outline",
+     "color": "warning",
+     "icon": "false"
+    },
+    {
+     "size": "md",
+     "type": "outline",
+     "color": "success",
+     "icon": "false"
+    },
+    {
+     "size": "md",
+     "type": "outline",
+     "color": "slate",
+     "icon": "false"
+    },
+    {
+     "size": "md",
+     "type": "outline",
+     "color": "sky",
+     "icon": "false"
+    },
+    {
+     "size": "md",
+     "type": "outline",
+     "color": "blue",
+     "icon": "false"
+    },
+    {
+     "size": "md",
+     "type": "outline",
+     "color": "indigo",
+     "icon": "false"
+    },
+    {
+     "size": "md",
+     "type": "outline",
+     "color": "purple",
+     "icon": "false"
+    },
+    {
+     "size": "md",
+     "type": "outline",
+     "color": "pink",
+     "icon": "false"
+    },
+    {
+     "size": "md",
+     "type": "outline",
+     "color": "orange",
+     "icon": "false"
+    }
+   ]
+  },
+  {
+   "id": "type-soft",
+   "label": "Type soft, 12 màu",
+   "note": "",
+   "variants": [
+    {
+     "size": "md",
+     "type": "soft",
+     "color": "gray",
+     "icon": "false"
+    },
+    {
+     "size": "md",
+     "type": "soft",
+     "color": "brand",
+     "icon": "false"
+    },
+    {
+     "size": "md",
+     "type": "soft",
+     "color": "error",
+     "icon": "false"
+    },
+    {
+     "size": "md",
+     "type": "soft",
+     "color": "warning",
+     "icon": "false"
+    },
+    {
+     "size": "md",
+     "type": "soft",
+     "color": "success",
+     "icon": "false"
+    },
+    {
+     "size": "md",
+     "type": "soft",
+     "color": "slate",
+     "icon": "false"
+    },
+    {
+     "size": "md",
+     "type": "soft",
+     "color": "sky",
+     "icon": "false"
+    },
+    {
+     "size": "md",
+     "type": "soft",
+     "color": "blue",
+     "icon": "false"
+    },
+    {
+     "size": "md",
+     "type": "soft",
+     "color": "indigo",
+     "icon": "false"
+    },
+    {
+     "size": "md",
+     "type": "soft",
+     "color": "purple",
+     "icon": "false"
+    },
+    {
+     "size": "md",
+     "type": "soft",
+     "color": "pink",
+     "icon": "false"
+    },
+    {
+     "size": "md",
+     "type": "soft",
+     "color": "orange",
+     "icon": "false"
+    }
+   ]
+  },
+  {
+   "id": "type-strong",
+   "label": "Type strong, 12 màu",
+   "note": "",
+   "variants": [
+    {
+     "size": "md",
+     "type": "strong",
+     "color": "gray",
+     "icon": "false"
+    },
+    {
+     "size": "md",
+     "type": "strong",
+     "color": "brand",
+     "icon": "false"
+    },
+    {
+     "size": "md",
+     "type": "strong",
+     "color": "error",
+     "icon": "false"
+    },
+    {
+     "size": "md",
+     "type": "strong",
+     "color": "warning",
+     "icon": "false"
+    },
+    {
+     "size": "md",
+     "type": "strong",
+     "color": "success",
+     "icon": "false"
+    },
+    {
+     "size": "md",
+     "type": "strong",
+     "color": "slate",
+     "icon": "false"
+    },
+    {
+     "size": "md",
+     "type": "strong",
+     "color": "sky",
+     "icon": "false"
+    },
+    {
+     "size": "md",
+     "type": "strong",
+     "color": "blue",
+     "icon": "false"
+    },
+    {
+     "size": "md",
+     "type": "strong",
+     "color": "indigo",
+     "icon": "false"
+    },
+    {
+     "size": "md",
+     "type": "strong",
+     "color": "purple",
+     "icon": "false"
+    },
+    {
+     "size": "md",
+     "type": "strong",
+     "color": "pink",
+     "icon": "false"
+    },
+    {
+     "size": "md",
+     "type": "strong",
+     "color": "orange",
+     "icon": "false"
+    }
+   ]
+  },
+  {
+   "id": "type-solid",
+   "label": "Type solid, 12 màu",
+   "note": "",
+   "variants": [
+    {
+     "size": "md",
+     "type": "solid",
+     "color": "gray",
+     "icon": "false"
+    },
+    {
+     "size": "md",
+     "type": "solid",
+     "color": "brand",
+     "icon": "false"
+    },
+    {
+     "size": "md",
+     "type": "solid",
+     "color": "error",
+     "icon": "false"
+    },
+    {
+     "size": "md",
+     "type": "solid",
+     "color": "warning",
+     "icon": "false"
+    },
+    {
+     "size": "md",
+     "type": "solid",
+     "color": "success",
+     "icon": "false"
+    },
+    {
+     "size": "md",
+     "type": "solid",
+     "color": "slate",
+     "icon": "false"
+    },
+    {
+     "size": "md",
+     "type": "solid",
+     "color": "sky",
+     "icon": "false"
+    },
+    {
+     "size": "md",
+     "type": "solid",
+     "color": "blue",
+     "icon": "false"
+    },
+    {
+     "size": "md",
+     "type": "solid",
+     "color": "indigo",
+     "icon": "false"
+    },
+    {
+     "size": "md",
+     "type": "solid",
+     "color": "purple",
+     "icon": "false"
+    },
+    {
+     "size": "md",
+     "type": "solid",
+     "color": "pink",
+     "icon": "false"
+    },
+    {
+     "size": "md",
+     "type": "solid",
+     "color": "orange",
+     "icon": "false"
+    }
+   ]
+  },
+  {
+   "id": "type-modern",
+   "label": "Type modern + dot, 12 màu",
+   "note": "Khung trung tính, color chỉ tô chấm.",
+   "variants": [
+    {
+     "size": "md",
+     "type": "modern",
+     "color": "gray",
+     "icon": "dot"
+    },
+    {
+     "size": "md",
+     "type": "modern",
+     "color": "brand",
+     "icon": "dot"
+    },
+    {
+     "size": "md",
+     "type": "modern",
+     "color": "error",
+     "icon": "dot"
+    },
+    {
+     "size": "md",
+     "type": "modern",
+     "color": "warning",
+     "icon": "dot"
+    },
+    {
+     "size": "md",
+     "type": "modern",
+     "color": "success",
+     "icon": "dot"
+    },
+    {
+     "size": "md",
+     "type": "modern",
+     "color": "slate",
+     "icon": "dot"
+    },
+    {
+     "size": "md",
+     "type": "modern",
+     "color": "sky",
+     "icon": "dot"
+    },
+    {
+     "size": "md",
+     "type": "modern",
+     "color": "blue",
+     "icon": "dot"
+    },
+    {
+     "size": "md",
+     "type": "modern",
+     "color": "indigo",
+     "icon": "dot"
+    },
+    {
+     "size": "md",
+     "type": "modern",
+     "color": "purple",
+     "icon": "dot"
+    },
+    {
+     "size": "md",
+     "type": "modern",
+     "color": "pink",
+     "icon": "dot"
+    },
+    {
+     "size": "md",
+     "type": "modern",
+     "color": "orange",
+     "icon": "dot"
+    }
+   ]
+  },
+  {
+   "id": "slots-outline-pill",
+   "label": "Nội dung phụ, outline-pill brand",
+   "note": "Thứ tự: chỉ chữ, dot, icon trước, icon sau, cờ, avatar, nút xoá, chỉ icon. Cờ và avatar: code dùng icon Globe, User làm mẫu.",
+   "variants": [
+    {
+     "size": "md",
+     "type": "outline-pill",
+     "color": "brand",
+     "icon": "false"
+    },
+    {
+     "size": "md",
+     "type": "outline-pill",
+     "color": "brand",
+     "icon": "dot"
+    },
+    {
+     "size": "md",
+     "type": "outline-pill",
+     "color": "brand",
+     "icon": "icon-leading"
+    },
+    {
+     "size": "md",
+     "type": "outline-pill",
+     "color": "brand",
+     "icon": "icon-trailing"
+    },
+    {
+     "size": "md",
+     "type": "outline-pill",
+     "color": "brand",
+     "icon": "country"
+    },
+    {
+     "size": "md",
+     "type": "outline-pill",
+     "color": "brand",
+     "icon": "avatar"
+    },
+    {
+     "size": "md",
+     "type": "outline-pill",
+     "color": "brand",
+     "icon": "x-close"
+    },
+    {
+     "size": "md",
+     "type": "outline-pill",
+     "color": "brand",
+     "icon": "only"
+    }
+   ]
+  },
+  {
+   "id": "slots-outline",
+   "label": "Nội dung phụ, outline brand",
+   "note": "",
+   "variants": [
+    {
+     "size": "md",
+     "type": "outline",
+     "color": "brand",
+     "icon": "false"
+    },
+    {
+     "size": "md",
+     "type": "outline",
+     "color": "brand",
+     "icon": "dot"
+    },
+    {
+     "size": "md",
+     "type": "outline",
+     "color": "brand",
+     "icon": "icon-leading"
+    },
+    {
+     "size": "md",
+     "type": "outline",
+     "color": "brand",
+     "icon": "icon-trailing"
+    },
+    {
+     "size": "md",
+     "type": "outline",
+     "color": "brand",
+     "icon": "country"
+    },
+    {
+     "size": "md",
+     "type": "outline",
+     "color": "brand",
+     "icon": "avatar"
+    },
+    {
+     "size": "md",
+     "type": "outline",
+     "color": "brand",
+     "icon": "x-close"
+    },
+    {
+     "size": "md",
+     "type": "outline",
+     "color": "brand",
+     "icon": "only"
+    }
+   ]
+  },
+  {
+   "id": "slots-solid",
+   "label": "Nội dung phụ, solid brand",
+   "note": "",
+   "variants": [
+    {
+     "size": "md",
+     "type": "solid",
+     "color": "brand",
+     "icon": "false"
+    },
+    {
+     "size": "md",
+     "type": "solid",
+     "color": "brand",
+     "icon": "dot"
+    },
+    {
+     "size": "md",
+     "type": "solid",
+     "color": "brand",
+     "icon": "icon-leading"
+    },
+    {
+     "size": "md",
+     "type": "solid",
+     "color": "brand",
+     "icon": "icon-trailing"
+    },
+    {
+     "size": "md",
+     "type": "solid",
+     "color": "brand",
+     "icon": "country"
+    },
+    {
+     "size": "md",
+     "type": "solid",
+     "color": "brand",
+     "icon": "avatar"
+    },
+    {
+     "size": "md",
+     "type": "solid",
+     "color": "brand",
+     "icon": "x-close"
+    },
+    {
+     "size": "md",
+     "type": "solid",
+     "color": "brand",
+     "icon": "only"
+    }
+   ]
+  },
+  {
+   "id": "sizes",
+   "label": "Size sm, md, lg",
+   "note": "outline-pill + dot, outline + dot, outline chỉ icon.",
+   "variants": [
+    {
+     "size": "sm",
+     "type": "outline-pill",
+     "color": "success",
+     "icon": "dot"
+    },
+    {
+     "size": "md",
+     "type": "outline-pill",
+     "color": "success",
+     "icon": "dot"
+    },
+    {
+     "size": "lg",
+     "type": "outline-pill",
+     "color": "success",
+     "icon": "dot"
+    },
+    {
+     "size": "sm",
+     "type": "outline",
+     "color": "success",
+     "icon": "dot"
+    },
+    {
+     "size": "md",
+     "type": "outline",
+     "color": "success",
+     "icon": "dot"
+    },
+    {
+     "size": "lg",
+     "type": "outline",
+     "color": "success",
+     "icon": "dot"
+    },
+    {
+     "size": "sm",
+     "type": "outline",
+     "color": "success",
+     "icon": "only"
+    },
+    {
+     "size": "md",
+     "type": "outline",
+     "color": "success",
+     "icon": "only"
+    },
+    {
+     "size": "lg",
+     "type": "outline",
+     "color": "success",
+     "icon": "only"
+    }
+   ]
+  },
+  {
+   "id": "close-default",
+   "label": "Nút xoá, default",
+   "note": "",
+   "variants": [
+    {
+     "size": "md",
+     "type": "outline-pill",
+     "color": "brand",
+     "icon": "x-close"
+    },
+    {
+     "size": "md",
+     "type": "outline",
+     "color": "brand",
+     "icon": "x-close"
+    },
+    {
+     "size": "md",
+     "type": "soft",
+     "color": "brand",
+     "icon": "x-close"
+    },
+    {
+     "size": "md",
+     "type": "strong",
+     "color": "brand",
+     "icon": "x-close"
+    },
+    {
+     "size": "md",
+     "type": "solid",
+     "color": "brand",
+     "icon": "x-close"
+    }
+   ]
+  },
+  {
+   "id": "close-hover",
+   "label": "Nút xoá, hover",
+   "note": "Hover nền utility-200 (FB-24).",
+   "hover": true,
+   "variants": [
+    {
+     "size": "md",
+     "type": "outline-pill",
+     "color": "brand",
+     "icon": "x-close"
+    },
+    {
+     "size": "md",
+     "type": "outline",
+     "color": "brand",
+     "icon": "x-close"
+    },
+    {
+     "size": "md",
+     "type": "soft",
+     "color": "brand",
+     "icon": "x-close"
+    },
+    {
+     "size": "md",
+     "type": "strong",
+     "color": "brand",
+     "icon": "x-close"
+    },
+    {
+     "size": "md",
+     "type": "solid",
+     "color": "brand",
+     "icon": "x-close"
+    },
+    {
+     "size": "md",
+     "type": "modern",
+     "color": "gray",
+     "icon": "x-close"
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "fb-25",
+   "label": "FB-25: padding vài ô lệch quy luật",
+   "note": "Dáng bo góc: size sm có icon trước hoặc sau thì phía chữ 8 px, rộng hơn Badge chỉ chữ (6 px); dot ở cả 3 size không hẹp lại phía chấm. Ổn = giữ như Figma. Cần sửa = sửa Figma theo quy luật rồi code theo."
+  }
+ ]
+}

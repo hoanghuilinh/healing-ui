@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Duyệt {{COMPONENT}}: Figma và code</title>
+<meta name="claude:search" content="Trang duyệt component {{COMPONENT}} của Healing UI: mỗi hàng đặt ảnh Figma trên ảnh code cùng tỉ lệ. Người duyệt bấm Ổn hoặc Cần sửa, ghi chú rồi copy kết quả.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#14161a,#eceef2);--mute:light-dark(#5b616b,#a3a9b3);--line:light-dark(#e3e5e9,#262a31);--card:light-dark(#f5f6f8,#161a20);--blue:#1d4ed8;--ok:#15803d;--fix:#b91c1c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--blue);color:#fff;padding:32px 20px 28px}
+header div,main{max-width:1040px;margin:0 auto}
+h1{font-size:clamp(32px,5vw,46px);line-height:1.05;margin:0 0 10px;font-weight:800}
+header p{margin:0;max-width:68ch;opacity:.92}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:20px}
+.stat{background:rgba(255,255,255,.16);border-radius:10px;padding:8px 14px;font-weight:600}
+main{padding:24px 16px 80px}
+.row{border-bottom:1px solid var(--line);padding:22px 0;display:grid;gap:12px}
+.head{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+h2{margin:0;font-size:20px}
+.strip{display:grid;grid-template-columns:56px minmax(0,1fr);gap:8px;align-items:center}
+.strip span{font-size:13px;color:var(--mute);font-weight:600}
+.pic{overflow-x:auto;border-radius:8px;border:1px solid var(--line);background:#fff;width:fit-content;max-width:100%}
+.pic img{display:block;height:auto}
+.pick{display:flex;gap:8px}
+button{font:inherit;font-weight:600;min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button:focus-visible,textarea:focus-visible,.pic:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+button[aria-pressed=true].ok{background:var(--ok);border-color:var(--ok);color:#fff}
+button[aria-pressed=true].fix{background:var(--fix);border-color:var(--fix);color:#fff}
+textarea{font:inherit;font-size:16px;width:100%;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:10px 12px;resize:vertical}
+.note{font-size:14px;color:var(--mute);margin:0;max-width:80ch}
+.copy{background:#fff;color:var(--blue);border-color:#fff}
+#msg{font-weight:600}
+@media(max-width:600px){.strip{grid-template-columns:1fr}}
+</style></head><body>
+<header><div>
+<h1>Duyệt {{COMPONENT}}: Figma và code</h1>
+<p>Mỗi hàng: ảnh trên là Figma, ảnh dưới là code, cùng tỉ lệ 1:1, nền sáng. Ảnh rộng thì cuộn ngang trong khung. Bấm Ổn hoặc Cần sửa, ghi chú nếu cần, rồi Copy kết quả và dán vào chat.</p>
+<div class="bar"><span class="stat" id="cnt"></span><button class="copy" id="copy" type="button">Copy kết quả</button><span id="msg" role="status"></span></div>
+</div></header>
+<main><div id="list"></div></main>
+<script>
+{
+const items=/*ITEMS*/;
+const KEY='{{KEY}}';
+let st={};try{st=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pic=(src,w,h,alt)=>`<div class="pic" tabindex="0" role="group" aria-label="${esc(alt)}"><img alt="${esc(alt)}" src="${src}" width="${w}" height="${h}"></div>`;
+const list=document.getElementById('list');
+list.innerHTML=items.map(it=>`<section class="row" aria-labelledby="h-${it.id}">
+<div class="head"><h2 id="h-${it.id}">${esc(it.label)}</h2>
+<div class="pick" role="group" aria-label="Kết quả ${esc(it.label)}"><button type="button" class="ok" data-id="${it.id}" data-v="ok">Ổn</button><button type="button" class="fix" data-id="${it.id}" data-v="fix">Cần sửa</button></div></div>
+${it.f?`<div class="strip"><span>Figma</span>${pic(it.f.src,it.f.w,it.f.h,'Figma '+it.label)}</div><div class="strip"><span>Code</span>${pic(it.c.src,it.c.w,it.c.h,'Code '+it.label)}</div>`:''}
+${it.n?`<p class="note">${esc(it.n)}</p>`:''}
+<label class="note" for="n-${it.id}">Ghi chú</label><textarea id="n-${it.id}" data-id="${it.id}" rows="1"></textarea>
+</section>`).join('');
+const render=()=>{for(const b of list.querySelectorAll('.pick button'))b.setAttribute('aria-pressed',String((st[b.dataset.id]||{}).v===b.dataset.v));
+for(const t of list.querySelectorAll('textarea'))if(document.activeElement!==t)t.value=(st[t.dataset.id]||{}).n||'';
+const done=items.filter(i=>(st[i.id]||{}).v).length;document.getElementById('cnt').textContent=`Đã duyệt ${done}/${items.length}`};
+list.addEventListener('click',e=>{const b=e.target.closest('.pick button');if(!b)return;const s=st[b.dataset.id]||(st[b.dataset.id]={});s.v=s.v===b.dataset.v?undefined:b.dataset.v;save();render()});
+list.addEventListener('input',e=>{const t=e.target.closest('textarea');if(!t)return;(st[t.dataset.id]||(st[t.dataset.id]={})).n=t.value;save();render()});
+document.getElementById('copy').addEventListener('click',async()=>{
+const lines=['Duyệt {{COMPONENT}} (Figma và code):',...items.map(i=>{const s=st[i.id]||{};const v=s.v==='ok'?'Ổn':s.v==='fix'?'Cần sửa':'Chưa duyệt';return `- ${i.label}: ${v}${s.n?' ('+s.n.trim()+')':''}`})];
+const text=lines.join('\n');const msg=document.getElementById('msg');
+try{await navigator.clipboard.writeText(text);msg.textContent='Đã copy'}catch(e){const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');msg.textContent='Đã copy'}catch(_){msg.textContent='Không copy được, chọn và copy tay'}ta.remove()}
+setTimeout(()=>msg.textContent='',2500)});
+render();
+}
+</script>
+</body></html>

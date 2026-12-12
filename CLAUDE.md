@@ -84,6 +84,7 @@ pnpm test:visual       # so ảnh trang component với ảnh gốc (chỉ trên
 pnpm test:visual:from-ci <PR> # đổi giao diện có chủ đích: lấy ảnh CI vừa chụp làm ảnh gốc, xem rồi commit
 pnpm registry:build    # shadcn build -> public/r/*.json (pnpm build chạy sẵn); check:rules dừng nếu registry.json thiếu file
 pnpm registry:smoke    # sau build: cài mọi component @healing vào dự án Next trống rồi build (CI chạy)
+pnpm review:figma|shots|build <tên> # trang duyệt Figma và code (scripts/review/README.md)
 pnpm check             # chạy tất cả kiểm tra trước commit (A7)
 ```
 

@@ -45,3 +45,4 @@ next-env.d.ts
 
 # registry (sinh bởi shadcn build trong pnpm build)
 /public/r/
+/review-out/
