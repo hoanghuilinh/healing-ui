@@ -50,6 +50,7 @@ Cập nhật 12/12/2026 (phiên 7).
 
 | Ngày | Quyết định | Lý do |
 |---|---|---|
+| 12/12/2026 | `vercel.json` `ignoreCommand`: bỏ qua build Vercel khi commit cuối chỉ đổi `docs/`, `tests/`, `*.md`, `.github/`, `screenshots/` | Vercel Hobby giới hạn 100 deploy mỗi ngày (chạm ngày 12/12). Chỉ xét commit cuối: preview PR có thể cũ nếu commit cuối chỉ đổi tài liệu; `main` squash merge nên luôn đúng |
 | 11/12/2026 | Base UI thay vì Radix | Ổn định, mặc định của shadcn, có Combobox; dự án mới không có gì phải di chuyển |
 | 11/12/2026 | Một repo theo mẫu shadcn registry, không monorepo | Ít cấu hình, dễ vibe code |
 | 11/12/2026 | Token trùng 100% tên Figma (kiểu Untitled UI), thêm lớp alias shadcn mỏng; chủ đề nhiều trục bằng data-* | Figma có 497 biến màu, 10 brand, 5 neutral, 10 font; tên shadcn không chứa nổi |
@@ -97,7 +98,7 @@ Giai đoạn 1 (Token), theo thứ tự:
 2. Trang docs Typography, Spacing, Radius, Shadow (Colors xong; shadow, focus ring, blur đã có token và class).
 3. Cập nhật trang 📘 Code sync (Trạng thái code, Đồng bộ) sau mỗi PR.
 4. Dot Aligned; description Dot, .Dot đã có dòng Code (CS-022).
-5. Badge group Aligned. FB-26 xong (CS-023, code và Figma chấm gray); quầng chấm leading modern đã có trong code. Còn FB-31 (2 biến thể leading gray md thiếu quầng, chờ Linh duyệt ảnh). Linh duyệt trang review Badge group (https://claude.ai/artifact/G5eZb3d12tw41HuhpwFzX4) để lên Stable.
+5. Badge group Aligned. FB-26 xong (CS-023, code và Figma chấm gray); quầng chấm leading modern đã có trong code. FB-31 xong (CS-024): mọi biến thể modern có quầng chấm ở cả hai bên. Linh duyệt trang review Badge group (https://claude.ai/artifact/G5eZb3d12tw41HuhpwFzX4) để lên Stable.
 
 Kế hoạch Giai đoạn 0 đã làm xong, chuyển sang `docs/history.md`.
 

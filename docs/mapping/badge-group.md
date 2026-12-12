@@ -2,7 +2,7 @@
 
 Đọc set [Badge group 1046:8088](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1046-8088) ngày 12/12/2026: 120 biến thể, 90 instance trong file (Hero, Pricing, Blog header). Mặc định `badge=leading, size=md, type=pill-color, color=gray, state=default`. Dùng Badge bên trong (Aligned, `registry/healing/ui/badge.tsx`).
 
-**Trạng thái: Aligned** (code `registry/healing/ui/badge-group.tsx`, 12/12/2026). FB-26 đã sửa ở cả hai bên (CS-023). Còn FB-31: 2 biến thể leading gray md chưa có quầng. FB-28, FB-29 đóng (CS-022, ghi vào description).
+**Trạng thái: Aligned** (code `registry/healing/ui/badge-group.tsx`, 12/12/2026). FB-26 đã sửa ở cả hai bên (CS-023). FB-31 đã sửa (CS-024): mọi biến thể modern có quầng chấm, code không cần ngoại lệ. FB-28, FB-29 đóng (CS-022, ghi vào description).
 
 ## API đề xuất
 
