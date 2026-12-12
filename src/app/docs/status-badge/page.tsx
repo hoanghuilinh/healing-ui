@@ -1,7 +1,6 @@
 import type { Metadata } from "next"
 
 import { CodeBlock, PropsTable, Section } from "@/components/DocSection"
-import { Badge } from "@/registry/healing/ui/badge"
 import {
   STATUS_BADGE_STATUSES,
   StatusBadge,
@@ -21,6 +20,7 @@ const PROPS = [
     "to-do",
   ],
   ["size", "sm · md · lg: cao 20, 24, 28 px", "sm"],
+  ["children", "Chữ thay tên trạng thái (dịch); bỏ trống: tên tiếng Anh như Figma", ""],
 ] as const
 
 const INSTALL = `npx shadcn add @healing/status-badge`
@@ -28,7 +28,8 @@ const INSTALL = `npx shadcn add @healing/status-badge`
 const CODE = `import { StatusBadge } from "@/components/ui/status-badge"
 
 <StatusBadge status="in-progress" />
-<StatusBadge status="done" size="md" />`
+<StatusBadge status="done" size="md" />
+<StatusBadge status="in-progress">Đang làm</StatusBadge>   // dịch tên trạng thái`
 
 export default function StatusBadgePage() {
   return (
@@ -36,7 +37,9 @@ export default function StatusBadgePage() {
       <header className="flex flex-col gap-md">
         <div className="flex flex-wrap items-center gap-md">
           <h1 className="text-display-sm font-semibold">Status badge</h1>
-          <Badge color="blue">Aligned</Badge>
+          <span className="rounded-full border border-success-subtle bg-success-primary px-md py-xxs text-sm font-medium text-success-primary">
+            Stable
+          </span>
         </div>
         <p className="max-w-prose text-md text-tertiary">
           Trạng thái công việc có tiến độ, dùng trong bảng việc, danh sách
@@ -85,6 +88,18 @@ export default function StatusBadgePage() {
         </div>
       </Section>
 
+      <Section
+        id="label"
+        title="Đổi chữ"
+        note="children thay tên trạng thái (dịch); icon và màu vẫn theo status."
+      >
+        <div className="flex flex-wrap items-center gap-md">
+          <StatusBadge status="to-do">Cần làm</StatusBadge>
+          <StatusBadge status="in-progress">Đang làm</StatusBadge>
+          <StatusBadge status="done">Xong</StatusBadge>
+        </div>
+      </Section>
+
       <Section id="install" title="Cài đặt">
         <CodeBlock code={INSTALL} />
       </Section>
@@ -102,8 +117,10 @@ export default function StatusBadgePage() {
             [HL] Icons.
           </li>
           <li>
-            Chữ trạng thái cố định tiếng Anh như Figma. Đổi chữ (dịch) chờ
-            FB-33.
+            Figma không có text property cho chữ (một property dùng chung giá
+            trị mặc định cho cả 18 biến thể, sẽ làm mất tên từng trạng thái;
+            FB-33): trong Figma đổi chữ bằng cách sửa thẳng lớp chữ của
+            instance. Code dùng <code>children</code>.
           </li>
         </ul>
       </Section>

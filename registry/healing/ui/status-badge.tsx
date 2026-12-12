@@ -106,10 +106,12 @@ function ProgressIcon({
   )
 }
 
-type StatusBadgeProps = Omit<React.ComponentProps<"span">, "children"> &
+type StatusBadgeProps = React.ComponentProps<"span"> &
   VariantProps<typeof statusBadgeVariants> & {
     /** Mặc định `to-do`. */
     status?: Status
+    /** Chữ thay tên trạng thái mặc định (dịch, ví dụ "Đang làm"). Bỏ trống: tên tiếng Anh như Figma. */
+    children?: React.ReactNode
   }
 
 /**
@@ -120,6 +122,7 @@ function StatusBadge({
   className,
   size,
   status = "to-do",
+  children,
   ...props
 }: StatusBadgeProps) {
   const s = STATUS[status]
@@ -147,7 +150,7 @@ function StatusBadge({
           <CircleXmarkIcon />
         )}
       </span>
-      {s.label}
+      {children ?? s.label}
     </span>
   )
 }

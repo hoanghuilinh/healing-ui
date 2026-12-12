@@ -4,6 +4,8 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 12/12/2026
 
+- **Họ Badge Stable** (Badge, Badge group, Badge duo, Dot, Count badge, Status badge): Linh duyệt trang so Figma và code. Từ đây mọi thay đổi API ghi ở đây.
+- **Status badge** thêm `children` để thay tên trạng thái (dịch); mặc định vẫn tên tiếng Anh như Figma.
 - **Badge duo** Aligned (`@healing/badge-duo`): `label`, `value`, `color` brand · error · success · gray; một cỡ (cao 20).
 - **Status badge** Aligned (`@healing/status-badge`): `status` to-do · in-progress · in-review · done · blocked · cancelled, `size` sm · md · lg (cao 20, 24, 28). Chữ cố định tiếng Anh như Figma (đổi chữ chờ FB-33).
 - **Count badge** Aligned (`@healing/count-badge`): `count`, `max` (mặc định 99, hiện `99+`), `size` sm · md · lg (cao 16, 20, 24), `color` error · brand · gray, `type` solid · soft, `ring`.

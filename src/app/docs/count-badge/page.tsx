@@ -2,7 +2,6 @@ import type { Metadata } from "next"
 import { BellIcon } from "@healing-icons/react"
 
 import { CodeBlock, PropsTable, Section } from "@/components/DocSection"
-import { Badge } from "@/registry/healing/ui/badge"
 import { CountBadge } from "@/registry/healing/ui/count-badge"
 
 export const metadata: Metadata = { title: "Count badge" }
@@ -43,7 +42,9 @@ export default function CountBadgePage() {
       <header className="flex flex-col gap-md">
         <div className="flex flex-wrap items-center gap-md">
           <h1 className="text-display-sm font-semibold">Count badge</h1>
-          <Badge color="blue">Aligned</Badge>
+          <span className="rounded-full border border-success-subtle bg-success-primary px-md py-xxs text-sm font-medium text-success-primary">
+            Stable
+          </span>
         </div>
         <p className="max-w-prose text-md text-tertiary">
           Số đếm chưa đọc trên icon, tab, mục điều hướng. Một chữ số là hình

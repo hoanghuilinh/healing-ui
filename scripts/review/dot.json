@@ -1,0 +1,147 @@
+{
+ "component": "Dot",
+ "figmaSet": "17189:48207",
+ "rows": [
+  {
+   "id": "sizes",
+   "label": "Size sm, md, lg (gray, error)",
+   "note": "Chấm 6, 8, 10 px. Mặc định Figma (sm, gray). Ảnh code và Figma cùng kích thước từng điểm ảnh.",
+   "variants": [
+    {
+     "size": "sm",
+     "color": "gray"
+    },
+    {
+     "size": "md",
+     "color": "gray"
+    },
+    {
+     "size": "lg",
+     "color": "gray"
+    },
+    {
+     "size": "sm",
+     "color": "error"
+    },
+    {
+     "size": "md",
+     "color": "error"
+    },
+    {
+     "size": "lg",
+     "color": "error"
+    }
+   ]
+  },
+  {
+   "id": "colors-sm",
+   "label": "12 màu, sm",
+   "note": "Màu utility 500 theo color. Nền hàng trắng nên viền tách (showRing, ring) không thấy ở đây; đã có test hành vi.",
+   "variants": [
+    {
+     "size": "sm",
+     "color": "gray"
+    },
+    {
+     "size": "sm",
+     "color": "brand"
+    },
+    {
+     "size": "sm",
+     "color": "error"
+    },
+    {
+     "size": "sm",
+     "color": "warning"
+    },
+    {
+     "size": "sm",
+     "color": "success"
+    },
+    {
+     "size": "sm",
+     "color": "slate"
+    },
+    {
+     "size": "sm",
+     "color": "sky"
+    },
+    {
+     "size": "sm",
+     "color": "blue"
+    },
+    {
+     "size": "sm",
+     "color": "indigo"
+    },
+    {
+     "size": "sm",
+     "color": "purple"
+    },
+    {
+     "size": "sm",
+     "color": "pink"
+    },
+    {
+     "size": "sm",
+     "color": "orange"
+    }
+   ]
+  },
+  {
+   "id": "colors-lg",
+   "label": "12 màu, lg",
+   "note": "Như trên, cỡ lớn để dễ so màu.",
+   "variants": [
+    {
+     "size": "lg",
+     "color": "gray"
+    },
+    {
+     "size": "lg",
+     "color": "brand"
+    },
+    {
+     "size": "lg",
+     "color": "error"
+    },
+    {
+     "size": "lg",
+     "color": "warning"
+    },
+    {
+     "size": "lg",
+     "color": "success"
+    },
+    {
+     "size": "lg",
+     "color": "slate"
+    },
+    {
+     "size": "lg",
+     "color": "sky"
+    },
+    {
+     "size": "lg",
+     "color": "blue"
+    },
+    {
+     "size": "lg",
+     "color": "indigo"
+    },
+    {
+     "size": "lg",
+     "color": "purple"
+    },
+    {
+     "size": "lg",
+     "color": "pink"
+    },
+    {
+     "size": "lg",
+     "color": "orange"
+    }
+   ]
+  }
+ ]
+}

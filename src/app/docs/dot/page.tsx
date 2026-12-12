@@ -2,7 +2,6 @@ import type { Metadata } from "next"
 import { BellIcon } from "@healing-icons/react"
 
 import { CodeBlock, PropsTable, Section } from "@/components/DocSection"
-import { Badge } from "@/registry/healing/ui/badge"
 import { BADGE_COLORS } from "@/registry/healing/ui/badge-variants"
 import { Dot } from "@/registry/healing/ui/dot"
 
@@ -46,7 +45,9 @@ export default function DotPage() {
       <header className="flex flex-col gap-md">
         <div className="flex flex-wrap items-center gap-md">
           <h1 className="text-display-sm font-semibold">Dot</h1>
-          <Badge color="blue">Aligned</Badge>
+          <span className="rounded-full border border-success-subtle bg-success-primary px-md py-xxs text-sm font-medium text-success-primary">
+            Stable
+          </span>
         </div>
         <p className="max-w-prose text-md text-tertiary">
           Chấm trạng thái cạnh chữ (online, đang chạy), hoặc chấm báo trên icon.
