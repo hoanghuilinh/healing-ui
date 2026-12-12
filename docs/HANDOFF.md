@@ -97,7 +97,7 @@ Giai đoạn 1 (Token), theo thứ tự:
 2. Trang docs Typography, Spacing, Radius, Shadow (Colors xong; shadow, focus ring, blur đã có token và class).
 3. Cập nhật trang 📘 Code sync (Trạng thái code, Đồng bộ) sau mỗi PR.
 4. Dot Aligned; description Dot, .Dot đã có dòng Code (CS-022).
-5. Badge group Aligned. FB-26: Linh chọn chấm gray, code đã theo; Figma sửa 10 biến thể chờ Linh xem ảnh trước, sau (CS-023). Sau đó Linh duyệt trang review Badge group để lên Stable.
+5. Badge group Aligned. FB-26 xong (CS-023, code và Figma chấm gray); quầng chấm leading modern đã có trong code. Còn FB-31 (2 biến thể leading gray md thiếu quầng, chờ Linh duyệt ảnh). Linh duyệt trang review Badge group (https://claude.ai/artifact/G5eZb3d12tw41HuhpwFzX4) để lên Stable.
 
 Kế hoạch Giai đoạn 0 đã làm xong, chuyển sang `docs/history.md`.
 

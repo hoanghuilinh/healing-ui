@@ -61,10 +61,10 @@ Bảng lập theo tên trang Figma, đã đối chiếu tên set thật ngày 11
 
 ## F5. Quy trình mỗi component (Figma trước, theo AI Guide spec 6 mục 34)
 
-1. **Đọc set (Claude):** qua Figma MCP đọc property, giá trị, mặc định, description, biến đã gắn, spec 4 A11y của loại component đó.
+1. **Đọc set (Claude):** qua Figma MCP đọc property, giá trị, mặc định, description, biến đã gắn, spec 4 A11y của loại component đó. Đọc **mọi biến thể** (không chỉ biến thể mặc định), cả cây con và instance lồng (`overrides`, `exposedInstances`); trước khi ghi lỗi, đếm theo từng trục. Đếm instance chỉ tính node có gốc là DOCUMENT (bỏ node mồ côi).
 2. **Bảng ánh xạ prop (Claude):** theo B3; kèm anatomy, phím tắt APG, token dùng. Chỗ không code được hoặc mơ hồ ghi `FIGMA_FEEDBACK.md`. Linh duyệt bảng.
 3. **Sửa Figma (Linh, nếu có feedback):** đổi tên set, property, giá trị vẫn theo quy tắc trình bảng trước, sau của AI Guide.
-4. **Code (Claude):** lấy code shadcn (Base UI) của component tương ứng làm khung, đổi API theo bảng, gắn token. Trang docs, test a11y, ảnh chụp. Chuyển Aligned.
+4. **Code (Claude):** lấy code shadcn (Base UI) của component tương ứng làm khung, đổi API theo bảng, gắn token. Trang docs, test a11y, ảnh chụp. Chi tiết nhỏ mà mang nghĩa (màu chấm, quầng, icon, viền 1 px) phải có **test hành vi** kiểm class hoặc style tính ra, vì so ảnh bỏ qua lệch dưới 0,5% điểm ảnh. Chuyển Aligned.
 5. **Duyệt (Linh):** trang duyệt đặt ảnh node Figma cạnh bản render thật; sáng, tối, vài brand; 375px và 1280px; nút Ổn / Cần sửa.
 6. **Stable:** cập nhật `figma-map.md`, changelog, registry; trình Linh câu "Code: <link trang docs>" để thêm vào cuối description của set trong Figma (theo quy tắc ghi Figma của AI Guide).
 
