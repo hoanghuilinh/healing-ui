@@ -40,10 +40,16 @@ const slim = {
   figmaSet: spec.figmaSet,
   hoverChild: spec.hoverChild,
   rows: spec.rows.map(
-    (r: { id: string; hover?: boolean; variants: unknown[] }) => ({
+    (r: {
+      id: string
+      hover?: boolean
+      variants: unknown[]
+      props?: Record<string, unknown>
+    }) => ({
       id: r.id,
       hover: r.hover,
       variants: r.variants,
+      props: r.props,
     })
   ),
 }
@@ -69,6 +75,8 @@ for (const r of SPEC.rows) {
     const c = set.children.find((c) => match(c, v));
     if (!c) { missing.push(r.id + ":" + JSON.stringify(v)); continue; }
     const i = c.createInstance(); f.appendChild(i);
+    // props: property thường (TEXT, BOOLEAN) cho cả hàng, khớp theo tên trước dấu # (ví dụ count, showRing).
+    if (r.props) { const cp = i.componentProperties, set2 = {}; for (const [k, val] of Object.entries(r.props)) { const key = Object.keys(cp).find((x) => x === k || x.startsWith(k + "#")); if (key) set2[key] = val; else missing.push(r.id + ":prop " + k); } i.setProperties(set2); }
     if (r.hover && SPEC.hoverChild) { const x = i.findOne((n) => n.type === "INSTANCE" && n.name === SPEC.hoverChild); if (x) x.setProperties({ state: "hover" }); }
   }
   rows[r.id] = f.id;

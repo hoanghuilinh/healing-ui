@@ -16,6 +16,8 @@ const BADGE_STATIC = ["types", "content", "size"]
 const GROUP_STATEFUL = ["pill-color", "badge-modern"]
 const GROUP_STATIC = ["size"]
 const DOT_STATIC = ["variant", "color", "ring"]
+const COUNT_STATIC = ["type", "size", "ring"]
+const STATUS_STATIC = ["status", "size"]
 const TOKEN_PAGES = [
   "/docs/colors",
   "/docs/gradients",
@@ -134,6 +136,8 @@ for (const theme of ["light", "dark"] as const) {
     for (const [path, ids] of [
       ["/docs/badge-group", GROUP_STATIC],
       ["/docs/dot", DOT_STATIC],
+      ["/docs/count-badge", COUNT_STATIC],
+      ["/docs/status-badge", STATUS_STATIC],
     ] as const) {
       const name = path.split("/").pop()
       for (const id of ids) {

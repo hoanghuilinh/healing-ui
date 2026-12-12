@@ -17,6 +17,8 @@ Kinh nghiệm rút ra khi làm Healing UI (Figma sang code), để phiên sau kh
 - **Đổi property instance lồng không đổi màu nếu fill đã bị ghi đè.** Badge group: `setProperties({color})` trên Badge lồng không đổi chấm vì fill chấm bị ghi đè ở biến thể cha. Kiểm `overrides` trước, gắn lại biến màu đúng.
 - **Quét màu bị ghi đè trong instance lồng:** với mỗi instance (gốc DOCUMENT, nằm trong component) của set có trục `color`, lấy `overrides` có `fills`/`strokes`, so họ màu biến utility với giá trị `color`. Quét 12/12/2026: Badge 2.216 instance, Dot 614, .Dot 756; chỉ Badge group có lệch (đã sửa CS-023). Quét tiếp các họ sắp làm (Count badge, Status badge, Badge duo, Icon button, Button group, Close button, Link, Input; 3.638 instance): 0 lệch trục `color`, 0 fill utility lệch họ màu.
 - **Hai biến thể cùng hình nhưng khác variant lồng.** FB-31: 2 biến thể Badge group dùng `.Dot` `style=solid` (không quầng) trong khi 58 biến thể dùng `highlighted`. Khi so biến thể, so cả `componentProperties` của instance lồng, không chỉ fill. Sửa bằng `setProperties` rồi gắn lại biến màu (fill ghi đè cũ có thể mất).
+- **Gắn biến kích thước cho node khoá tỉ lệ.** FB-32: `setBoundVariable("width")` trên instance icon đang khoá tỉ lệ làm mất biến của `height`. Gọi `unlockAspectRatio()` trước, gắn cả hai, rồi đọc lại `boundVariables` có đủ hai khoá.
+- **Quét chữ cấm phải bỏ qua file nhị phân.** `check:rules` từng quét cả ảnh PNG trong `tests/` và báo dấu gạch ngang dài vì byte ngẫu nhiên trùng mã UTF-8. Luật quét ký tự chỉ xét đuôi file chữ.
 - **So ảnh theo tỉ lệ để lọt chi tiết nhỏ.** `maxDiffPixelRatio: 0.005` trên một section lớn cho lọt cả chấm 6 px đổi màu. Section component dùng ngưỡng tuyệt đối `maxDiffPixels`.
 
 ## Code (Tailwind, Base UI, Next)

@@ -28,6 +28,23 @@ const f = (n: string) => `Colors/Foreground/fg-${n}`
 const b = (n: string) => `Colors/Background/bg-${n}`
 const border = (n: string) => `Colors/Border/border-${n}`
 const ring = (n: string) => `Colors/Effects/Focus rings/${n}`
+const util = (c: string, n: number) =>
+  `Component colors/Utility/${c}/utility-${c.toLowerCase()}-${n}`
+// 12 màu của Badge (code `brand` = Brand, `error` = Red, `warning` = Yellow, `success` = Green, `gray` = Neutral).
+const BADGE_UTILITY = [
+  "Neutral",
+  "Brand",
+  "Red",
+  "Yellow",
+  "Green",
+  "Slate",
+  "Sky",
+  "Blue",
+  "Indigo",
+  "Purple",
+  "Pink",
+  "Orange",
+]
 
 const SURFACES = [
   "primary",
@@ -170,6 +187,13 @@ const RULES: Rule[] = [
     skip: [[t("quaternary_on-brand"), b("brand-section_subtle")]],
   },
   {
+    id: "T8",
+    label: "Chữ utility trên nền utility 100 (Badge soft, Count badge soft, Status badge)",
+    min: 4.5,
+    fg: [],
+    bg: [],
+  },
+  {
     id: "N1",
     label: "Icon mang nghĩa trên surface",
     min: 3,
@@ -218,6 +242,11 @@ const knownOf = (fg: string, bg: string) =>
 
 // Cặp ghép theo từng dòng (không nhân chéo).
 const ZIPPED: Record<string, [string, string][]> = {
+  T8: [
+    ...BADGE_UTILITY.map((c) => [util(c, 700), util(c, 100)] as [string, string]),
+    // Status badge cancelled: chữ nhạt hơn một bậc.
+    [util("Neutral", 600), util("Neutral", 100)],
+  ],
   T2: [
     [t("error-primary"), b("error-primary")],
     [t("warning-primary"), b("warning-primary")],
