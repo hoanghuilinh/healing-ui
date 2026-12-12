@@ -100,5 +100,7 @@ Giai đoạn 1 (Token), theo thứ tự:
 4. Dot Aligned; description Dot, .Dot đã có dòng Code (CS-022).
 5. Badge group Aligned. FB-26 xong (CS-023, code và Figma chấm gray); quầng chấm leading modern đã có trong code. FB-31 xong (CS-024): mọi biến thể modern có quầng chấm ở cả hai bên. Linh duyệt trang review Badge group (https://claude.ai/artifact/G5eZb3d12tw41HuhpwFzX4) để lên Stable.
 
+6. Count badge, Status badge F5 bước 1, 2 xong (12/12/2026): bảng `docs/mapping/count-badge.md`, `docs/mapping/status-badge.md`. Chờ Linh duyệt bảng; Count badge không cần sửa Figma, Status badge có FB-32, FB-33 chờ duyệt. Duyệt xong thì bước 4 (code).
+
 Kế hoạch Giai đoạn 0 đã làm xong, chuyển sang `docs/history.md`.
 
