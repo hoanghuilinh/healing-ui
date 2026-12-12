@@ -8,7 +8,7 @@ import { expect, test, type Page } from "@playwright/test"
 // (CSS.forcePseudoState), nên một ảnh phủ cả mục. Ngưỡng màu 0,02 (lỗi viền ở PR #12 chỉ lệch
 // màu nhẹ, ngưỡng mặc định 0,2 để lọt); tối đa 0,5% điểm ảnh lệch để bỏ qua khử răng cưa.
 const STATEFUL = ["hierarchy", "on-media", "tone"]
-const STATIC = ["size", "state"]
+const STATIC = ["size", "state", "radius-mode"]
 // Badge: chỉ mục nút xoá có trạng thái (hover, focus); các mục khác tĩnh.
 const BADGE_STATEFUL = ["remove"]
 const BADGE_STATIC = ["types", "content", "size"]

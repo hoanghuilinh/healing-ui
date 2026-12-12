@@ -68,7 +68,7 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 |---|---|---|---|---|---|---|---|---|
 | 2 | Button group | [18277:38156](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18277-38156) | registry/healing/ui/button-group.tsx | Chưa | Chưa | Chưa | Planned |  |
 | 2 | Button group item | [1046:9312](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1046-9312) | registry/healing/ui/button-group-item.tsx | Chưa | Chưa | Chưa | Planned |  |
-| 2 | Icon button group | [18970:439](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18970-439) | registry/healing/ui/icon-button-group.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 2 | Icon button group | [18970:439](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18970-439) | registry/healing/ui/icon-button-group.tsx | Xong ([bảng](mapping/icon-button-group.md)), chờ duyệt | FB-40 chờ duyệt | Chưa | Planned | Mục là IconButton lg bỏ nền; hỏi hover của mục |
 
 ### Trang Bulk action bar ([13818:44878](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=13818-44878))
 

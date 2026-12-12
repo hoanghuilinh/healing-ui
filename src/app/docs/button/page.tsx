@@ -220,6 +220,27 @@ export default function ButtonPage() {
       </Section>
 
       <Section
+        id="radius-mode"
+        title="Mode ultra-rounded"
+        note='Đặt data-radius="ultra-rounded" trên khung chứa: mọi nút bên trong thành hình viên thuốc (token --button-radius-* đổi thành 9999px). Thẻ, hộp thoại không đổi.'
+      >
+        <div
+          data-radius="ultra-rounded"
+          className="flex flex-wrap items-center gap-md"
+        >
+          <Button iconLeading={<PlusIcon />}>New project</Button>
+          <Button hierarchy="secondary">Cancel</Button>
+          <Button
+            hierarchy="secondary"
+            tone="danger"
+            iconLeading={<TrashIcon />}
+          >
+            Delete
+          </Button>
+        </div>
+      </Section>
+
+      <Section
         id="link"
         title="Link có hình nút"
         note="Base UI không cho Button render thành thẻ a. Dùng buttonVariants trên thẻ a."

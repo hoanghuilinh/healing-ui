@@ -39,6 +39,7 @@ const slim = {
   component: spec.component,
   figmaSet: spec.figmaSet,
   hoverChild: spec.hoverChild,
+  swap: spec.swap,
   rows: spec.rows.map(
     (r: {
       id: string
@@ -66,6 +67,8 @@ root.name = "TEMP " + SPEC.component + " review (Claude)";
 root.layoutMode = "VERTICAL"; root.itemSpacing = 16;
 root.x = set.x; root.y = set.y + set.height + 400;
 const rows = {}, missing = [];
+// swap: đổi icon (INSTANCE_SWAP) mọi instance sang component thư viện theo key, để khớp icon bên code.
+const swapTo = SPEC.swap ? await figma.importComponentByKeyAsync(SPEC.swap.key) : null;
 for (const r of SPEC.rows) {
   const f = figma.createFrame(); f.name = r.id; f.layoutMode = "HORIZONTAL"; f.itemSpacing = 8;
   f.counterAxisAlignItems = "CENTER"; f.paddingLeft = f.paddingRight = f.paddingTop = f.paddingBottom = 12;
@@ -77,6 +80,7 @@ for (const r of SPEC.rows) {
     const i = c.createInstance(); f.appendChild(i);
     // props: property thường (TEXT, BOOLEAN) cho cả hàng, khớp theo tên trước dấu # (ví dụ count, showRing).
     if (r.props) { const cp = i.componentProperties, set2 = {}; for (const [k, val] of Object.entries(r.props)) { const key = Object.keys(cp).find((x) => x === k || x.startsWith(k + "#")); if (key) set2[key] = val; else missing.push(r.id + ":prop " + k); } i.setProperties(set2); }
+    if (swapTo) { const k = Object.keys(i.componentProperties).find((x) => x.startsWith(SPEC.swap.prop + "#")); if (k) i.setProperties({ [k]: swapTo.id }); else missing.push(r.id + ":swap"); }
     if (r.hover && SPEC.hoverChild) { const x = i.findOne((n) => n.type === "INSTANCE" && n.name === SPEC.hoverChild); if (x) x.setProperties({ state: "hover" }); }
   }
   rows[r.id] = f.id;

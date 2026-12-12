@@ -53,7 +53,24 @@ Quy luật: Dot lệch phải icon 2 px, lên trên 2 px (`right = pad - 2`, `to
 - Bật tắt (ghim, tắt tiếng): `aria-pressed`, tên giữ nguyên.
 - Vùng bấm 2xs = 28 ≥ 24 (WCAG 2.5.8).
 
+## Màu icon (trang duyệt 12/12/2026)
+
+Figma gắn biến màu riêng cho icon của Icon button (Button để icon theo màu chữ). Code tô theo bảng này; hover, active dùng biến `_hover`; focused, disabled như default. Giống nhau ở mọi size.
+
+| hierarchy | icon | hover, active |
+|---|---|---|
+| primary, primary-neutral, primary + danger | theo màu chữ, mờ 0,6 (như Button) | mờ 0,7 |
+| secondary, secondary-subtle, tertiary, elevated | `fg-quaternary` | `fg-quaternary_hover` |
+| secondary-brand, tertiary-brand | `fg-brand-secondary` | `fg-brand-secondary_hover` |
+| glass | `fg-secondary` | `fg-secondary_hover` |
+| overlay, overlay-ghost, overlay-light | `fg-white`, `fg-black` (theo màu chữ) | như default |
+| secondary, secondary-subtle, tertiary + danger | `fg-error-secondary` | `fg-error-primary` |
+
+Tương phản `fg-quaternary` (neutral-500): 4,7:1 trên nền trắng, thấp nhất 3,2:1 trên nền tối neutral-800; đạt 3:1 (WCAG 1.4.11).
+
 ## Khác Figma (code)
 
+- FB-38: tertiary-brand hover, focused, active trong Figma có viền và bóng; code theo Button (không viền), chờ Linh.
+- FB-39: Figma không hiện vòng focus ở secondary-subtle, tertiary; code có.
 - Bật cả `dot` và `count`: code chỉ hiện số (Figma cho bật cả hai, chồng lên nhau).
 - Vị trí Dot, Count badge viết bằng `calc(var(--button-padding-icon-{size}) ± n)`; test `tests/icon-button.spec.ts` kiểm từng size khớp bảng trên.

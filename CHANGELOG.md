@@ -4,6 +4,9 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 12/12/2026
 
+- **Badge** (thay đổi hình, theo Figma CS-029, FB-25): dáng bo góc (outline, soft, strong, solid, modern) hẹp hơn 2 px ở sm có icon (`iconLeading`, `iconTrailing`) và ở `dot` cả ba size: phía có icon hoặc chấm hẹp một bậc như dáng pill. API không đổi.
+- **Icon button**: icon trên nền nhạt tô theo màu riêng của Figma (`fg-quaternary`, `fg-brand-secondary`, `fg-error-secondary`...), nhạt hơn màu chữ; hover, active đậm lên.
+- **Button**: trang docs có ví dụ mode `data-radius="ultra-rounded"` (nút hình viên thuốc).
 - **Icon button** Aligned (`@healing/icon-button`): `icon`, `accessibleLabel` (bắt buộc, thành aria-label), `hierarchy`, `tone`, `size` như Button (mặc định `md`), `dot`, `count`, `loading`. Cài kèm Button, Dot, Count badge.
 - **Họ Badge Stable** (Badge, Badge group, Badge duo, Dot, Count badge, Status badge): Linh duyệt trang so Figma và code. Từ đây mọi thay đổi API ghi ở đây.
 - **Status badge** thêm `children` để thay tên trạng thái (dịch); mặc định vẫn tên tiếng Anh như Figma.
