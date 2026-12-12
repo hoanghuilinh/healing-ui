@@ -2,7 +2,7 @@
 
 Đọc set [Status badge 18532:4451](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18532-4451) ngày 12/12/2026: 18 biến thể, 10 instance (đều trên trang, chưa component nào dùng). Mặc định `size=sm, status=to-do`. Icon tiến độ là set con [.Status badge icon 18532:4360](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18532-4360) (`size` xs · sm, `progress` 0 · 25 · 50 · 100).
 
-**Trạng thái: Planned** (chờ Linh duyệt bảng và trả lời FB-33). Quét instance lồng: icon tiến độ đúng `progress` theo `status`, màu Ring, Progress đúng họ màu của trạng thái.
+**Trạng thái: Planned** (bảng đã duyệt 12/12/2026; FB-32 đã sửa CS-025, FB-33 chờ Linh). Quét instance lồng: icon tiến độ đúng `progress` theo `status`, màu Ring, Progress đúng họ màu của trạng thái.
 
 ## API đề xuất
 
@@ -61,5 +61,5 @@ Code dựng lại đúng hình này bằng CSS (`border` cho vòng, `conic-gradi
 
 ## Góp ý Figma (FIGMA_FEEDBACK)
 
-- **FB-32 (thấp):** icon `ban`, `circle-xmark` ở trạng thái blocked, cancelled chỉ gắn biến cho chiều cao (`icon-size-*`), chiều rộng không gắn. Dev Mode đọc thiếu token. Đề xuất gắn `width` cùng biến; không đổi hình.
+- **FB-32 (thấp, đã sửa CS-025):** icon `ban`, `circle-xmark` ở trạng thái blocked, cancelled chỉ gắn biến cho chiều cao (`icon-size-*`), chiều rộng không gắn. Dev Mode đọc thiếu token. Đề xuất gắn `width` cùng biến; không đổi hình.
 - **FB-33 (trung bình):** không có text property, tên trạng thái cố định tiếng Anh. Sản phẩm tiếng Việt không đổi được chữ trong Figma. Đề xuất: thêm TEXT property `label` (mặc định giữ tên hiện tại) cho cả 18 biến thể; code tương ứng là `children`. Đổi cấu trúc set nhưng chỉ 10 instance, không đổi hình.

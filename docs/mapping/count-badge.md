@@ -4,7 +4,7 @@
 
 Dùng thật: `sm/error/solid` 624, `md/gray/soft` 72, `sm/gray/soft` 40, còn lại 2. `showRing` bật ở 578 instance (gần hết là chấm đếm trên Icon button).
 
-**Trạng thái: Planned** (chờ Linh duyệt bảng). Quét instance lồng: không có instance lồng, không có fill ghi đè lệch.
+**Trạng thái: Planned** (bảng đã duyệt 12/12/2026). Quét instance lồng: không có instance lồng, không có fill ghi đè lệch.
 
 ## API đề xuất
 
