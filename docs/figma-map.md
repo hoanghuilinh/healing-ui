@@ -318,9 +318,9 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
 | 1 | Badge | [1046:3819](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1046-3819) | registry/healing/ui/badge.tsx | Xong ([bảng](mapping/badge.md)) | Xong (CS-020) | Xong | Aligned | Không có prop `icon` (truyền nội dung nào hiện nội dung đó); mặc định size md (Figma sm); padding theo Figma kể cả ô lệch quy luật (FB-25) |
-| 1 | Badge group | [1046:8088](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1046-8088) | registry/healing/ui/badge-group.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 1 | Badge group | [1046:8088](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1046-8088) | registry/healing/ui/badge-group.tsx | Chờ duyệt ([bảng](mapping/badge-group.md)) | Chưa | Chưa | Planned | FB-26 đến FB-29 |
 | 1 | Badge duo | [13866:11440](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=13866-11440) | registry/healing/ui/badge-duo.tsx | Chưa | Chưa | Chưa | Planned |  |
-| 1 | Dot | [17189:48207](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17189-48207) | registry/healing/ui/dot.tsx | Chưa | Chưa | Chưa | Planned | Hai component khác API: Dot công khai (size 6/8/10, color, showRing) và `.Dot` base 1046:12310 (khung 8/10/12, style solid/outline/highlighted). Badge tự vẽ chấm, chưa phát hành Dot |
+| 1 | Dot | [17189:48207](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17189-48207) | registry/healing/ui/dot.tsx | Chưa | Chưa | Chưa | Planned | Hai component khác API: Dot công khai (size 6/8/10, color, showRing) và `.Dot` base 1046:12310 (khung 8/10/12, style solid/outline/highlighted). Badge tự vẽ chấm, chưa phát hành Dot. Phương án: [mapping/dot.md](mapping/dot.md), chờ duyệt |
 | 1 | Count badge | [18532:4469](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18532-4469) | registry/healing/ui/count-badge.tsx | Chưa | Chưa | Chưa | Planned |  |
 | 1 | Status badge | [18532:4451](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18532-4451) | registry/healing/ui/status-badge.tsx | Chưa | Chưa | Chưa | Planned |  |
 
