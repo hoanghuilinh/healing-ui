@@ -46,7 +46,12 @@ try {
   await cdp.send("CSS.enable")
   const { root } = await cdp.send("DOM.getDocument", { depth: -1 })
   for (const r of spec.rows) {
-    if (!r.hover || !spec.hoverSelector) continue
+    // "focus": true ép :focus-visible (biến thể state=focused trong Figma), "hover": true ép :hover.
+    const pseudo = [
+      ...(r.hover ? ["hover"] : []),
+      ...(r.focus ? ["focus", "focus-visible"] : []),
+    ]
+    if (!pseudo.length || !spec.hoverSelector) continue
     const { nodeIds } = await cdp.send("DOM.querySelectorAll", {
       nodeId: root.nodeId,
       selector: `#${r.id} ${spec.hoverSelector}`,
@@ -54,7 +59,7 @@ try {
     for (const nodeId of nodeIds)
       await cdp.send("CSS.forcePseudoState", {
         nodeId,
-        forcedPseudoClasses: ["hover"],
+        forcedPseudoClasses: pseudo,
       })
   }
   for (const r of spec.rows) {
