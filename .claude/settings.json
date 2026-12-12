@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(gh api -X PUT repos/hoanghuilinh/healing-ui/pulls/*/merge *)",
+      "Bash(gh api -X POST repos/hoanghuilinh/healing-ui/pulls/*/ccr/ready_for_review*)",
+      "Bash(git push -u origin claude/*)"
+    ]
+  }
+}
