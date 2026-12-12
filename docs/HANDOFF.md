@@ -38,6 +38,7 @@ Cập nhật 11/12/2026 (phiên 6).
   - Trang docs Typography (`/docs/typography`): 18 cỡ chữ, độ đậm, chữ mã; số px đọc từ trình duyệt nên thấy cỡ display đổi theo breakpoint. Paint style gradient xuất sang code: `export-paints.js` → `gradients.css`.
   - CS-018: FB-23 xong (Icon button, Close button overlay, glass về style mới). `scripts/figma/scan-descriptions.js` quét description mã hoá lặp, thêm vào CLAUDE.md A9 bước 1.
   - Sửa viền gradient của nút (primary, overlay): shorthand `mask` đặt lại `mask-composite`, làm gradient phủ kín nút overlay; đổi sang longhand.
+  - So ảnh tự động (`pnpm test:visual`, có trong `pnpm check` và CI): trang Button, 5 mục, hover, focus, active ép bằng DevTools; kèm test cấu trúc viền gradient. Đã thử: bản lỗi mask của PR #12 làm 27/29 test đỏ. So ảnh chỉ chạy trên CI vì máy cloud vẽ chữ khác máy CI (lệch khoảng 6%); ảnh gốc lấy từ CI. Đổi giao diện có chủ đích: CI đỏ, chạy `pnpm test:visual:from-ci <số PR>`, xem ảnh, commit. CI đỏ ngoài ý muốn thì tải artifact `visual-diff` xem ảnh lệch.
 - Phiên 11/12/2026 (phiên 1): tách bộ khởi động v04 thành tài liệu; rà Figma; `docs/figma-map.md` 396 dòng Planned; `FIGMA_FEEDBACK.md` 12 mục (6 đã sửa).
 
 ## Quyết định đã chốt
