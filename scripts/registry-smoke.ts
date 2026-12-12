@@ -25,6 +25,10 @@ const SAMPLES: Record<string, { name: string; jsx: string }> = {
     jsx: '<BadgeGroup href="/" label="New" color="brand">Read the roadmap</BadgeGroup>',
   },
   "count-badge": { name: "CountBadge", jsx: "<CountBadge count={3} />" },
+  "status-badge": {
+    name: "StatusBadge",
+    jsx: '<StatusBadge status="in-progress" />',
+  },
   dot: { name: "Dot", jsx: '<Dot color="success" variant="highlighted" />' },
 }
 

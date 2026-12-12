@@ -3,7 +3,7 @@
 Mỗi component có một file mô tả hàng `scripts/review/<tên>.json`, dùng chung cho Figma và code:
 
 - `component`, `figmaSet` (node set trong Figma), `rows`: mỗi hàng `id`, `label`, `note`, `variants` (giá trị trục Figma của từng instance, theo thứ tự).
-- Tuỳ chọn: `hover: true` ở hàng cần ép hover, `focus: true` ép focus-visible bên code (Figma: đặt `state` trong `variants`); `hoverChild` (tên instance con đổi `state=hover` trong Figma), `hoverSelector` (phần tử ép `:hover` bên code); `questions` (câu hỏi không có ảnh).
+- Tuỳ chọn: `hover: true` ở hàng cần ép hover, `focus: true` ép focus-visible bên code (Figma: đặt `state` trong `variants`); `hoverChild` (tên instance con đổi `state=hover` trong Figma), `hoverSelector` (phần tử ép `:hover` bên code); `questions` (câu hỏi không có ảnh); `props` ở hàng (property thường cho mọi instance của hàng, ví dụ `{"count": "99+"}`; trang code tự đọc).
 
 ## Các bước (Claude làm)
 

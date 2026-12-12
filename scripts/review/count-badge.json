@@ -1,0 +1,127 @@
+{
+ "component": "Count badge",
+ "figmaSet": "18532:4469",
+ "rows": [
+  {
+   "id": "solid-sm",
+   "label": "Solid, sm",
+   "note": "error, brand, gray. Mặc định của Figma (sm, error, solid).",
+   "variants": [
+    {
+     "size": "sm",
+     "color": "error",
+     "type": "solid"
+    },
+    {
+     "size": "sm",
+     "color": "brand",
+     "type": "solid"
+    },
+    {
+     "size": "sm",
+     "color": "gray",
+     "type": "solid"
+    }
+   ]
+  },
+  {
+   "id": "soft-sm",
+   "label": "Soft, sm",
+   "note": "Nền utility 100, chữ 700 như Badge soft.",
+   "variants": [
+    {
+     "size": "sm",
+     "color": "error",
+     "type": "soft"
+    },
+    {
+     "size": "sm",
+     "color": "brand",
+     "type": "soft"
+    },
+    {
+     "size": "sm",
+     "color": "gray",
+     "type": "soft"
+    }
+   ]
+  },
+  {
+   "id": "sizes",
+   "label": "Size sm, md, lg (error solid)",
+   "note": "Cao 16, 20, 24; một chữ số là hình tròn.",
+   "variants": [
+    {
+     "size": "sm",
+     "color": "error",
+     "type": "solid"
+    },
+    {
+     "size": "md",
+     "color": "error",
+     "type": "solid"
+    },
+    {
+     "size": "lg",
+     "color": "error",
+     "type": "solid"
+    }
+   ]
+  },
+  {
+   "id": "sizes-wide",
+   "label": "Số dài 99+, sm, md, lg",
+   "note": "Rộng giãn theo chữ, padding ngang spacing-xs (sm), spacing-sm (md, lg). Code hẹp hơn Figma 0,5 đến 1,5 px mỗi badge: trình duyệt đo độ rộng chữ khác Figma (padding, chiều cao khớp).",
+   "props": {
+    "count": "99+"
+   },
+   "variants": [
+    {
+     "size": "sm",
+     "color": "error",
+     "type": "solid"
+    },
+    {
+     "size": "md",
+     "color": "error",
+     "type": "solid"
+    },
+    {
+     "size": "lg",
+     "color": "error",
+     "type": "solid"
+    }
+   ]
+  },
+  {
+   "id": "soft-md",
+   "label": "Soft gray md, lg",
+   "note": "Kiểu dùng nhiều thứ hai trong file (Nav item, Metric). Code hẹp hơn Figma 0,5 đến 1,5 px mỗi badge: trình duyệt đo độ rộng chữ khác Figma (padding, chiều cao khớp).",
+   "props": {
+    "count": "12"
+   },
+   "variants": [
+    {
+     "size": "md",
+     "color": "gray",
+     "type": "soft"
+    },
+    {
+     "size": "lg",
+     "color": "gray",
+     "type": "soft"
+    },
+    {
+     "size": "md",
+     "color": "brand",
+     "type": "soft"
+    },
+    {
+     "size": "lg",
+     "color": "brand",
+     "type": "soft"
+    }
+   ]
+  }
+ ]
+}

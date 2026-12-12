@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 12/12/2026
 
+- **Status badge** Aligned (`@healing/status-badge`): `status` to-do · in-progress · in-review · done · blocked · cancelled, `size` sm · md · lg (cao 20, 24, 28). Chữ cố định tiếng Anh như Figma (đổi chữ chờ FB-33).
 - **Count badge** Aligned (`@healing/count-badge`): `count`, `max` (mặc định 99, hiện `99+`), `size` sm · md · lg (cao 16, 20, 24), `color` error · brand · gray, `type` solid · soft, `ring`.
 - **Dot** Aligned (`@healing/dot`): `size` sm · md · lg (chấm 6, 8, 10), 12 màu, `variant` solid · outline · highlighted, `ring`. Badge cài kèm và dùng Dot cho chấm (hình không đổi).
 - **Badge group** Aligned (`@healing/badge-group`): `label`, câu (children), `badge` leading · trailing, `type` pill-color · badge-modern, 5 màu, `size` md · lg, `showIcon`; `href` ra thẻ a, không có ra button, `render` để dùng Next Link.

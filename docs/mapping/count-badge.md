@@ -4,7 +4,7 @@
 
 Dùng thật: `sm/error/solid` 624, `md/gray/soft` 72, `sm/gray/soft` 40, còn lại 2. `showRing` bật ở 578 instance (gần hết là chấm đếm trên Icon button).
 
-**Trạng thái: Aligned** (code `registry/healing/ui/count-badge.tsx`, 12/12/2026; bảng đã duyệt). Quét instance lồng: không có instance lồng, không có fill ghi đè lệch.
+**Trạng thái: Aligned** (code `registry/healing/ui/count-badge.tsx`, 12/12/2026; bảng đã duyệt). Quét instance lồng: không có instance lồng, không có fill ghi đè lệch. Bỏ `tabular-nums` cho khớp Figma (Figma dùng số thường); trang duyệt cho thấy code hẹp hơn 0.5 đến 1.5 px ở số nhiều chữ số do đo chữ, chiều cao khớp.
 
 ## API đề xuất
 

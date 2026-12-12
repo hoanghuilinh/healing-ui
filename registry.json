@@ -167,6 +167,27 @@
       ]
     },
     {
+      "name": "status-badge",
+      "type": "registry:ui",
+      "title": "Status badge",
+      "description": "Trạng thái công việc có icon tiến độ: to-do, in-progress, in-review, done, blocked, cancelled; 3 size.",
+      "dependencies": [
+        "class-variance-authority",
+        "@healing-icons/react"
+      ],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/status-badge",
+      "files": [
+        {
+          "path": "registry/healing/ui/status-badge.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "badge",
       "type": "registry:ui",
       "title": "Badge",

@@ -2,7 +2,7 @@
 
 Đọc set [Status badge 18532:4451](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18532-4451) ngày 12/12/2026: 18 biến thể, 10 instance (đều trên trang, chưa component nào dùng). Mặc định `size=sm, status=to-do`. Icon tiến độ là set con [.Status badge icon 18532:4360](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18532-4360) (`size` xs · sm, `progress` 0 · 25 · 50 · 100).
 
-**Trạng thái: Planned** (bảng đã duyệt 12/12/2026; FB-32 đã sửa CS-025, FB-33 chờ Linh). Quét instance lồng: icon tiến độ đúng `progress` theo `status`, màu Ring, Progress đúng họ màu của trạng thái.
+**Trạng thái: Aligned** (code `registry/healing/ui/status-badge.tsx`, 12/12/2026; bảng đã duyệt; FB-32 đã sửa CS-025). Chữ đang cố định theo Figma; `children` chờ Linh chốt FB-33. Quét instance lồng: icon tiến độ đúng `progress` theo `status`, màu Ring, Progress đúng họ màu của trạng thái.
 
 ## API đề xuất
 
@@ -16,7 +16,7 @@
 |---|---|---|---|
 | `status` to-do · in-progress · in-review · done · blocked · cancelled | VARIANT | `status?: …` 6 giá trị | Mặc định `to-do` |
 | `size` sm · md · lg | VARIANT | `size?: "sm" \| "md" \| "lg"` | Cao 20, 24, 28. Mặc định `sm` |
-| (không có text property) | | `children?: ReactNode` | Mặc định tên trạng thái tiếng Anh như Figma ("To do", "In progress", "In review", "Done", "Blocked", "Cancelled"); `children` thay chữ khi cần dịch. Xem FB-33 |
+| (không có text property) | | `children?: ReactNode` (chưa làm, chờ FB-33) | Mặc định tên trạng thái tiếng Anh như Figma ("To do", "In progress", "In review", "Done", "Blocked", "Cancelled"); `children` thay chữ khi cần dịch. Xem FB-33 |
 
 ## Màu theo trạng thái
 
