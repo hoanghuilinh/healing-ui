@@ -1,6 +1,6 @@
 # Họ Dot: phương án gộp hay tách (trước F5)
 
-Đọc ngày 12/12/2026. Figma có hai component chấm, vai trò khác nhau:
+Đọc ngày 12/12/2026. **Đã chọn phương án A** (Linh duyệt 12/12/2026): `registry/healing/ui/dot.tsx`, Badge và Badge group dùng chung. Figma có hai component chấm, vai trò khác nhau:
 
 | | `.Dot` (base) [1046:12310](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1046-12310) | `Dot` (công khai) [17189:48207](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17189-48207) |
 |---|---|---|

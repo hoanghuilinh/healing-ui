@@ -1,0 +1,443 @@
+{
+ "component": "Badge group",
+ "figmaSet": "1046:8088",
+ "hoverSelector": "[data-slot=\"badge-group\"]",
+ "rows": [
+  {
+   "id": "pill-leading-md",
+   "label": "Pill color, leading, md",
+   "note": "5 màu.",
+   "variants": [
+    {
+     "badge": "leading",
+     "size": "md",
+     "type": "pill-color",
+     "color": "gray",
+     "state": "default"
+    },
+    {
+     "badge": "leading",
+     "size": "md",
+     "type": "pill-color",
+     "color": "brand",
+     "state": "default"
+    },
+    {
+     "badge": "leading",
+     "size": "md",
+     "type": "pill-color",
+     "color": "error",
+     "state": "default"
+    },
+    {
+     "badge": "leading",
+     "size": "md",
+     "type": "pill-color",
+     "color": "warning",
+     "state": "default"
+    },
+    {
+     "badge": "leading",
+     "size": "md",
+     "type": "pill-color",
+     "color": "success",
+     "state": "default"
+    }
+   ]
+  },
+  {
+   "id": "pill-trailing-md",
+   "label": "Pill color, trailing, md",
+   "note": "Mũi tên là icon của Badge lồng.",
+   "variants": [
+    {
+     "badge": "trailing",
+     "size": "md",
+     "type": "pill-color",
+     "color": "gray",
+     "state": "default"
+    },
+    {
+     "badge": "trailing",
+     "size": "md",
+     "type": "pill-color",
+     "color": "brand",
+     "state": "default"
+    },
+    {
+     "badge": "trailing",
+     "size": "md",
+     "type": "pill-color",
+     "color": "error",
+     "state": "default"
+    },
+    {
+     "badge": "trailing",
+     "size": "md",
+     "type": "pill-color",
+     "color": "warning",
+     "state": "default"
+    },
+    {
+     "badge": "trailing",
+     "size": "md",
+     "type": "pill-color",
+     "color": "success",
+     "state": "default"
+    }
+   ]
+  },
+  {
+   "id": "modern-leading-md",
+   "label": "Badge modern, leading, md",
+   "note": "Gray: code tô chấm success theo đa số Figma (FB-26).",
+   "variants": [
+    {
+     "badge": "leading",
+     "size": "md",
+     "type": "badge-modern",
+     "color": "gray",
+     "state": "default"
+    },
+    {
+     "badge": "leading",
+     "size": "md",
+     "type": "badge-modern",
+     "color": "brand",
+     "state": "default"
+    },
+    {
+     "badge": "leading",
+     "size": "md",
+     "type": "badge-modern",
+     "color": "error",
+     "state": "default"
+    },
+    {
+     "badge": "leading",
+     "size": "md",
+     "type": "badge-modern",
+     "color": "warning",
+     "state": "default"
+    },
+    {
+     "badge": "leading",
+     "size": "md",
+     "type": "badge-modern",
+     "color": "success",
+     "state": "default"
+    }
+   ]
+  },
+  {
+   "id": "modern-trailing-md",
+   "label": "Badge modern, trailing, md",
+   "note": "Chấm highlighted trước câu; lề trái spacing-lg (FB-28).",
+   "variants": [
+    {
+     "badge": "trailing",
+     "size": "md",
+     "type": "badge-modern",
+     "color": "gray",
+     "state": "default"
+    },
+    {
+     "badge": "trailing",
+     "size": "md",
+     "type": "badge-modern",
+     "color": "brand",
+     "state": "default"
+    },
+    {
+     "badge": "trailing",
+     "size": "md",
+     "type": "badge-modern",
+     "color": "error",
+     "state": "default"
+    },
+    {
+     "badge": "trailing",
+     "size": "md",
+     "type": "badge-modern",
+     "color": "warning",
+     "state": "default"
+    },
+    {
+     "badge": "trailing",
+     "size": "md",
+     "type": "badge-modern",
+     "color": "success",
+     "state": "default"
+    }
+   ]
+  },
+  {
+   "id": "pill-leading-lg",
+   "label": "Pill color, leading, lg",
+   "note": "Badge lồng size md.",
+   "variants": [
+    {
+     "badge": "leading",
+     "size": "lg",
+     "type": "pill-color",
+     "color": "gray",
+     "state": "default"
+    },
+    {
+     "badge": "leading",
+     "size": "lg",
+     "type": "pill-color",
+     "color": "brand",
+     "state": "default"
+    },
+    {
+     "badge": "leading",
+     "size": "lg",
+     "type": "pill-color",
+     "color": "error",
+     "state": "default"
+    },
+    {
+     "badge": "leading",
+     "size": "lg",
+     "type": "pill-color",
+     "color": "warning",
+     "state": "default"
+    },
+    {
+     "badge": "leading",
+     "size": "lg",
+     "type": "pill-color",
+     "color": "success",
+     "state": "default"
+    }
+   ]
+  },
+  {
+   "id": "modern-trailing-lg",
+   "label": "Badge modern, trailing, lg",
+   "note": "Chấm highlighted md.",
+   "variants": [
+    {
+     "badge": "trailing",
+     "size": "lg",
+     "type": "badge-modern",
+     "color": "gray",
+     "state": "default"
+    },
+    {
+     "badge": "trailing",
+     "size": "lg",
+     "type": "badge-modern",
+     "color": "brand",
+     "state": "default"
+    },
+    {
+     "badge": "trailing",
+     "size": "lg",
+     "type": "badge-modern",
+     "color": "error",
+     "state": "default"
+    },
+    {
+     "badge": "trailing",
+     "size": "lg",
+     "type": "badge-modern",
+     "color": "warning",
+     "state": "default"
+    },
+    {
+     "badge": "trailing",
+     "size": "lg",
+     "type": "badge-modern",
+     "color": "success",
+     "state": "default"
+    }
+   ]
+  },
+  {
+   "id": "pill-hover",
+   "label": "Pill color, hover",
+   "note": "Nền utility 100.",
+   "variants": [
+    {
+     "badge": "leading",
+     "size": "md",
+     "type": "pill-color",
+     "color": "gray",
+     "state": "hover"
+    },
+    {
+     "badge": "leading",
+     "size": "md",
+     "type": "pill-color",
+     "color": "brand",
+     "state": "hover"
+    },
+    {
+     "badge": "leading",
+     "size": "md",
+     "type": "pill-color",
+     "color": "error",
+     "state": "hover"
+    },
+    {
+     "badge": "leading",
+     "size": "md",
+     "type": "pill-color",
+     "color": "warning",
+     "state": "hover"
+    },
+    {
+     "badge": "leading",
+     "size": "md",
+     "type": "pill-color",
+     "color": "success",
+     "state": "hover"
+    }
+   ],
+   "hover": true
+  },
+  {
+   "id": "modern-hover",
+   "label": "Badge modern, hover",
+   "note": "Nền bg-secondary. Figma: gray md hover chấm đổi màu (FB-26).",
+   "variants": [
+    {
+     "badge": "leading",
+     "size": "md",
+     "type": "badge-modern",
+     "color": "gray",
+     "state": "hover"
+    },
+    {
+     "badge": "leading",
+     "size": "md",
+     "type": "badge-modern",
+     "color": "brand",
+     "state": "hover"
+    },
+    {
+     "badge": "leading",
+     "size": "md",
+     "type": "badge-modern",
+     "color": "error",
+     "state": "hover"
+    },
+    {
+     "badge": "leading",
+     "size": "md",
+     "type": "badge-modern",
+     "color": "warning",
+     "state": "hover"
+    },
+    {
+     "badge": "leading",
+     "size": "md",
+     "type": "badge-modern",
+     "color": "success",
+     "state": "hover"
+    }
+   ],
+   "hover": true
+  },
+  {
+   "id": "pill-focus",
+   "label": "Pill color, focused",
+   "note": "Vòng focus-ring.",
+   "variants": [
+    {
+     "badge": "leading",
+     "size": "md",
+     "type": "pill-color",
+     "color": "gray",
+     "state": "focused"
+    },
+    {
+     "badge": "leading",
+     "size": "md",
+     "type": "pill-color",
+     "color": "brand",
+     "state": "focused"
+    },
+    {
+     "badge": "leading",
+     "size": "md",
+     "type": "pill-color",
+     "color": "error",
+     "state": "focused"
+    },
+    {
+     "badge": "leading",
+     "size": "md",
+     "type": "pill-color",
+     "color": "warning",
+     "state": "focused"
+    },
+    {
+     "badge": "leading",
+     "size": "md",
+     "type": "pill-color",
+     "color": "success",
+     "state": "focused"
+    }
+   ],
+   "focus": true
+  },
+  {
+   "id": "modern-focus",
+   "label": "Badge modern, focused",
+   "note": "Vòng focus-ring + shadow-xs.",
+   "variants": [
+    {
+     "badge": "trailing",
+     "size": "md",
+     "type": "badge-modern",
+     "color": "gray",
+     "state": "focused"
+    },
+    {
+     "badge": "trailing",
+     "size": "md",
+     "type": "badge-modern",
+     "color": "brand",
+     "state": "focused"
+    },
+    {
+     "badge": "trailing",
+     "size": "md",
+     "type": "badge-modern",
+     "color": "error",
+     "state": "focused"
+    },
+    {
+     "badge": "trailing",
+     "size": "md",
+     "type": "badge-modern",
+     "color": "warning",
+     "state": "focused"
+    },
+    {
+     "badge": "trailing",
+     "size": "md",
+     "type": "badge-modern",
+     "color": "success",
+     "state": "focused"
+    }
+   ],
+   "focus": true
+  }
+ ],
+ "questions": [
+  {
+   "id": "fb-26",
+   "label": "FB-26: badge-modern color gray nên có chấm màu gì?",
+   "note": "Figma hiện tại: chấm success ở 4/6 leading và 6/6 trailing; chỉ leading md default, md focused là gray. (a) gray là chấm gray: sửa 10 biến thể. (b) gray là chấm success (trạng thái online): sửa 2 biến thể. Khuyến nghị (a): color nào chấm màu đó, dễ đoán cho dev; muốn chấm xanh thì chọn color success."
+  },
+  {
+   "id": "fb-28",
+   "label": "FB-28: lề trái trailing modern md là spacing-lg (lg là spacing-xl), giữ hay đổi?",
+   "note": "Bắt đầu bằng chấm nên lề nhỏ hơn có thể cố ý (cân quang học). Khuyến nghị: giữ, ghi lý do vào description."
+  }
+ ]
+}
