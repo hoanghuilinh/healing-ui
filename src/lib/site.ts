@@ -22,6 +22,7 @@ export const DOCS_NAV = [
     title: "Components",
     items: [
       { href: "/docs/badge", label: "Badge" },
+      { href: "/docs/badge-duo", label: "Badge duo" },
       { href: "/docs/badge-group", label: "Badge group" },
       { href: "/docs/button", label: "Button" },
       { href: "/docs/count-badge", label: "Count badge" },

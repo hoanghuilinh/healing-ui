@@ -4,6 +4,8 @@ Kinh nghiệm rút ra khi làm Healing UI (Figma sang code), để phiên sau kh
 
 ## Figma (Plugin API qua MCP `use_figma`)
 
+- **Đọc font thật trước khi gắn biến font (CS-026).** Chữ giá trị Badge duo dùng Geist Mono cố ý; gắn `font-family-body` theo phỏng đoán đổi chữ thành Inter (đổi hình). Trước khi gắn biến font: đọc `getRangeAllFontNames`, chọn biến có giá trị trùng font đang dùng ở mọi mode (ở đây `font-family-mono`). `fontName` có thể là `mixed`: nạp font bằng `getRangeAllFontNames`, không dùng `t.fontName`. `boundVariables.fontFamily` của TEXT là mảng.
+- **Lệnh `use_figma` lỗi giữa chừng thì cả lệnh bị huỷ**, kể cả dòng đã chạy trước chỗ lỗi (description gán ở đầu lệnh không được lưu). Đọc lại sau mỗi lần lỗi, đừng coi phần đầu đã xong.
 - **Description bị mã hoá lặp (FB-18, CS-017).** Getter `description` trả chuỗi đã escape một lần (`"` thành `&quot;`). Ghi ngược chuỗi đó vào thì thêm một lớp, lặp vài lần thành `&amp;amp;…quot;`, dòng `Code:` hỏng khi import. Cách đúng: giải mã hết các lớp rồi gán chuỗi thô; sau đợt sửa chạy `scripts/figma/scan-descriptions.js`, `count` phải 0. Kiểm tra độ dài trước, sau: chỉ tăng đúng số ký tự thêm vào.
 - **Lệnh báo timeout 60 giây nhưng đã chạy xong.** Set lớn (Button 576 biến thể) làm `use_figma` báo timeout dù thay đổi đã áp. Không chạy lại ngay (dễ áp hai lần): đọc lại bằng một lệnh nhỏ, chỉ sửa phần còn thiếu. Chia việc theo set hoặc theo nhóm biến thể cho mỗi lệnh nhẹ.
 - **API không có trong plugin chạy qua MCP:** `loadAllPagesAsync`, `setPluginData`, `createImageAsync`. Duyệt trang bằng `page.loadAsync()` từng trang; tìm node bằng `findAllWithCriteria({ types })` thay vì `findAll` có hàm lọc.
@@ -56,6 +58,7 @@ Kinh nghiệm rút ra khi làm Healing UI (Figma sang code), để phiên sau kh
 
 - **Proxy chặn GraphQL:** dùng REST (`gh api repos/...`); PR nháp sang ready: `POST .../pulls/<n>/ccr/ready_for_review`. Xoá nhánh remote, đổi Settings repo: Linh làm tay.
 - **`git fetch` có lúc không cập nhật `origin/main`.** Dùng refspec rõ: `git fetch origin +refs/heads/main:refs/remotes/origin/main`, rồi kiểm tra SHA bằng `gh api repos/.../commits/main`.
+- **Vercel Hobby hết 100 deploy/ngày: gộp PR xếp chồng.** Giới hạn chặn ngay lúc tạo deployment, trước `ignoreCommand`, nên commit chỉ đổi docs vẫn tốn lượt khi đã hết. Khi có chuỗi PR xếp chồng (#24, #25, #26): chờ PR trên cùng có Vercel xanh, đổi base của nó sang `main`, squash merge một lần, đóng các PR dưới kèm ghi chú "đã gộp vào #N". Một lượt deploy thay vì ba.
 - **PR xếp chồng + squash merge.** Sau khi PR gốc merge, PR kế tiếp báo "dirty". Gộp main vào nhánh, giữ phía nhánh (nhánh là tập cha), kiểm tra diff so với head trước khi gộp bằng 0 dòng, chờ CI rồi mới merge tiếp.
 - **Lệnh merge bị bộ kiểm tra tự động chặn** khi Linh chưa nói rõ trong chat. Đã có `.claude/settings.json` (PR #14) cho phép merge, ready, đẩy nhánh `claude/*`. Claude không tự cấp quyền cho mình: soạn PR, Linh merge.
 

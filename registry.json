@@ -188,6 +188,26 @@
       ]
     },
     {
+      "name": "badge-duo",
+      "type": "registry:ui",
+      "title": "Badge duo",
+      "description": "Badge hai phần: nhãn có màu và giá trị nền trắng; brand · error · success · gray.",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/badge-duo",
+      "files": [
+        {
+          "path": "registry/healing/ui/badge-duo.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "badge",
       "type": "registry:ui",
       "title": "Badge",
