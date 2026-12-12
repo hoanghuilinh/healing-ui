@@ -2,7 +2,7 @@
 
 Đọc set [Badge group 1046:8088](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1046-8088) ngày 12/12/2026: 120 biến thể, 90 instance trong file (Hero, Pricing, Blog header). Mặc định `badge=leading, size=md, type=pill-color, color=gray, state=default`. Dùng Badge bên trong (Aligned, `registry/healing/ui/badge.tsx`).
 
-**Trạng thái: chờ Linh duyệt mục Quyết định cần duyệt** (cuối file).
+**Trạng thái: Aligned** (code `registry/healing/ui/badge-group.tsx`, 12/12/2026). Còn FB-26, FB-28 chờ Linh chọn; code tạm theo Figma hiện tại.
 
 ## API đề xuất
 
@@ -31,6 +31,7 @@
 | Cao | 28 | 32 |
 | Padding (leading) | trái `spacing-xs`, phải `spacing-md`, trên dưới `spacing-xs` | như md |
 | Padding (trailing) | trái `spacing-xl` (modern `spacing-lg`, FB-28), phải `spacing-xs` | trái `spacing-xl` |
+| Chấm trước câu (trailing modern) | `.Dot` highlighted sm, gap `spacing-sm` | `.Dot` highlighted md, gap `spacing-md` |
 | Gap Badge và câu | `spacing-md` | `spacing-md` |
 | Gap câu và mũi tên | `spacing-xs` | `spacing-xs` |
 | Chữ câu | Text xs/Medium | Text sm/Medium |
@@ -40,7 +41,7 @@
 | type | Nền | Hover | Viền | Bo góc | Focus | Badge bên trong | Chữ câu | Mũi tên |
 |---|---|---|---|---|---|---|---|---|
 | pill-color | `utility-{c}-50` | `utility-{c}-100` | `utility-{c}-200` | `radius-full` | `focus-ring` | outline-pill cùng color | gray: `text-secondary`; còn lại `utility-{c}-700` | `utility-{c}-500` |
-| badge-modern | `bg-primary` | `bg-secondary` | `border-primary` + `shadow-xs` | `radius-lg` | `focus-ring-shadow-xs` | modern + dot (leading), modern + icon-trailing gray (trailing) | `text-secondary` | `utility-neutral-500` |
+| badge-modern | `bg-primary` | `bg-secondary` | `border-primary` + `shadow-xs` | `radius-lg` | `focus-ring-shadow-xs` | modern + dot (leading), modern + icon-trailing gray (trailing, chấm highlighted theo color đặt trước câu) | `text-secondary` | `utility-neutral-500` |
 
 ## Bàn phím, a11y
 
@@ -50,16 +51,15 @@
 
 ## Lỗi Figma tìm thấy (FIGMA_FEEDBACK)
 
-- **FB-26:** `badge-modern` `color=gray`: chấm của Badge lồng là success ở 4 biến thể (leading lg default, md và lg hover, lg focused), gray ở 2 biến thể còn lại. Hover đổi màu chấm là lỗi.
-- **FB-27:** `badge=trailing` + `badge-modern`: Badge lồng luôn gray ở mọi color (vì Badge modern chỉ có màu với dot, icon-leading), nên trục `color` không đổi gì; 24 biến thể trùng hình.
-- **FB-28:** `badge=trailing` padding trái: pill-color `spacing-xl` cả hai size, modern md `spacing-lg`.
-- **FB-29:** `badge=trailing`: `label` và `showIcon` không gắn vào node nào (chỉ `message` có), nên đổi chữ Badge hay tắt mũi tên ở biến thể trailing không có tác dụng.
+Bản ghi đầu (cùng ngày) có 3/4 mục sai; đọc lại kỹ ở CS-021 trước khi sửa Figma nên **không sửa gì trong Figma**. Bài học: docs/lessons.md.
 
-## Quyết định cần duyệt
+- **FB-26 (chờ chọn):** modern gray: chấm success ở 4/6 leading và 6/6 trailing; chỉ leading md default, md focused là gray. Chọn (a) gray là chấm gray (sửa 10) hay (b) gray là chấm success (sửa 2). Code tạm theo đa số: success.
+- **FB-27 (đóng):** trailing modern có chấm highlighted `utility-{c}-500` trước câu, `color` có tác dụng.
+- **FB-28 (chờ chọn):** trailing modern md lề trái `spacing-lg` (lg `spacing-xl`); có thể cố ý vì bắt đầu bằng chấm. Code theo Figma.
+- **FB-29 (đóng phần label):** Badge lồng expose ở 120 biến thể, chữ gắn `label` của Badge. Chỉ `showIcon` không tác dụng ở trailing (mũi tên là `iconTrailing` của Badge lồng); code cho `showIcon` tắt icon đó.
 
-1. **Tên prop theo Figma:** `badge` (vị trí), `label` (chữ Badge), `children` (message), `showIcon`. Không đổi tên, không lệch.
-2. **Thẻ HTML:** có `href` là `<a>`, không có là `<button>`. Dùng với Next `Link`: thêm prop `render` của Base UI (`render={<Link href="/roadmap" />}`), giống cách Base UI làm, để không phải bọc thêm thẻ.
-3. **FB-26:** sửa Figma cho chấm theo `color` (gray là gray) ở 4 biến thể. Đổi hình 4 biến thể, có trước, sau.
-4. **FB-27:** trailing + modern không có chỗ nào để tô màu (Badge lồng không có chấm). Code bỏ qua `color` trong trường hợp này và ghi trong docs; Figma giữ nguyên, không thêm hay bớt biến thể.
-5. **FB-28:** sửa modern md trailing thành `spacing-xl` cho đồng bộ (2 × 3 trạng thái × 5 màu = 15 biến thể, đổi 4 px).
-6. **FB-29:** gắn `label` vào chữ Badge lồng và `showIcon` vào icon-trailing của Badge lồng ở 60 biến thể trailing. Không đổi hình.
+## Quyết định đã duyệt (12/12/2026)
+
+1. Tên prop theo Figma: `badge`, `label`, `children` (message), `showIcon`.
+2. Có `href` là `<a>`, không có là `<button type="button">`; prop `render` của Base UI (`useRender`) để dùng Next `Link`.
+3. FB-26, FB-28: chờ Linh chọn (xem trên). FB-27, FB-29: không sửa cấu trúc Figma.

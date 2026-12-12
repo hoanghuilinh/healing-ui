@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test"
 
-// So ảnh tự động trang /docs/button, /docs/badge và 4 trang token với ảnh gốc đã duyệt (tests/visual.spec.ts-snapshots).
+// So ảnh tự động trang /docs/button, /docs/badge, /docs/badge-group, /docs/dot và 4 trang token với ảnh gốc đã duyệt (tests/visual.spec.ts-snapshots).
 // Ảnh gốc chụp trên máy CI (Chromium, font máy khác làm chữ lệch khoảng 6% điểm ảnh), nên
 // phần so ảnh chỉ chạy khi có biến CI. Đổi giao diện có chủ đích: đẩy lên, CI đỏ, chạy
 // `pnpm test:visual:from-ci <số PR>` để lấy ảnh CI làm ảnh gốc, xem ảnh rồi commit.
@@ -12,6 +12,10 @@ const STATIC = ["size", "state"]
 // Badge: chỉ mục nút xoá có trạng thái (hover, focus); các mục khác tĩnh.
 const BADGE_STATEFUL = ["remove"]
 const BADGE_STATIC = ["types", "content", "size"]
+// Badge group: hai mục theo type có hover, focus; Dot tĩnh.
+const GROUP_STATEFUL = ["pill-color", "badge-modern"]
+const GROUP_STATIC = ["size"]
+const DOT_STATIC = ["variant", "color", "ring"]
 const TOKEN_PAGES = [
   "/docs/colors",
   "/docs/gradients",
@@ -110,6 +114,34 @@ for (const theme of ["light", "dark"] as const) {
           page.locator(`section[aria-labelledby="${id}"]`)
         ).toHaveScreenshot(`badge-${id}-${theme}.png`, OPTS)
       })
+    }
+    for (const id of GROUP_STATEFUL) {
+      for (const [state, classes] of Object.entries(STATES)) {
+        if (state === "active") continue
+        test(`visual: badge-group ${id} ${state} ${theme}`, async ({
+          page,
+        }) => {
+          await open(page, theme, "/docs/badge-group")
+          await forceState(page, id, classes, "badge-group")
+          await expect(
+            page.locator(`section[aria-labelledby="${id}"]`)
+          ).toHaveScreenshot(`badge-group-${id}-${state}-${theme}.png`, OPTS)
+        })
+      }
+    }
+    for (const [path, ids] of [
+      ["/docs/badge-group", GROUP_STATIC],
+      ["/docs/dot", DOT_STATIC],
+    ] as const) {
+      const name = path.split("/").pop()
+      for (const id of ids) {
+        test(`visual: ${name} ${id} ${theme}`, async ({ page }) => {
+          await open(page, theme, path)
+          await expect(
+            page.locator(`section[aria-labelledby="${id}"]`)
+          ).toHaveScreenshot(`${name}-${id}-${theme}.png`, OPTS)
+        })
+      }
     }
     // Trang token: đổi biến trong Figma rồi xuất lại là thấy lệch màu, bóng, cỡ chữ ở đây.
     // Trang dài nên dùng ngưỡng tuyệt đối 100 điểm ảnh (0,5% để lọt cả một ô màu); ngưỡng màu 0

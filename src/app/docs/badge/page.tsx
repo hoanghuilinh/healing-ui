@@ -8,6 +8,7 @@ import {
 } from "@healing-icons/react"
 
 import { BadgeRemoveDemo } from "@/components/BadgeRemoveDemo"
+import { CodeBlock, PropsTable, Section } from "@/components/DocSection"
 import { Badge } from "@/registry/healing/ui/badge"
 import {
   BADGE_COLORS,
@@ -56,30 +57,6 @@ const avatar = (
     <UserIcon />
   </span>
 )
-
-function Section({
-  id,
-  title,
-  note,
-  children,
-}: {
-  id: string
-  title: string
-  note?: string
-  children: React.ReactNode
-}) {
-  return (
-    <section className="flex flex-col gap-xl" aria-labelledby={id}>
-      <div className="flex flex-col gap-xs">
-        <h2 id={id} className="text-lg font-semibold">
-          {title}
-        </h2>
-        {note ? <p className="text-sm text-tertiary">{note}</p> : null}
-      </div>
-      {children}
-    </section>
-  )
-}
 
 export default function BadgePage() {
   return (
@@ -207,48 +184,12 @@ export default function BadgePage() {
         title="Cài đặt"
         note="Khai báo registry @healing một lần (xem trang Button), cài Badge kéo theo token và cn."
       >
-        <pre
-          tabIndex={0}
-          className="overflow-x-auto rounded-lg bg-secondary p-xl font-mono text-sm text-secondary"
-        >
-          <code>{INSTALL}</code>
-        </pre>
+        <CodeBlock code={INSTALL} />
       </Section>
 
       <Section id="usage" title="Cách dùng">
-        <pre
-          tabIndex={0}
-          className="overflow-x-auto rounded-lg bg-secondary p-xl font-mono text-sm text-secondary"
-        >
-          <code>{CODE}</code>
-        </pre>
-        <div tabIndex={0} className="overflow-x-auto">
-          <table className="w-full text-left text-sm">
-            <caption className="sr-only">Props của Badge</caption>
-            <thead className="text-tertiary">
-              <tr className="border-b border-secondary">
-                <th scope="col" className="py-sm pr-xl font-medium">
-                  Prop
-                </th>
-                <th scope="col" className="py-sm pr-xl font-medium">
-                  Giá trị
-                </th>
-                <th scope="col" className="py-sm font-medium">
-                  Mặc định
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {PROPS.map(([name, values, def]) => (
-                <tr key={name} className="border-b border-secondary align-top">
-                  <td className="py-sm pr-xl font-mono text-primary">{name}</td>
-                  <td className="py-sm pr-xl text-secondary">{values}</td>
-                  <td className="py-sm font-mono text-secondary">{def}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <CodeBlock code={CODE} />
+        <PropsTable caption="Props của Badge" rows={PROPS} />
       </Section>
 
       <Section id="figma-diff" title="Khác Figma">

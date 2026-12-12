@@ -2,6 +2,7 @@ import * as React from "react"
 import { XmarkIcon } from "@healing-icons/react"
 
 import { cn } from "@/registry/healing/lib/utils"
+import { Dot } from "@/registry/healing/ui/dot"
 import {
   BADGE_CLOSE,
   BADGE_CLOSE_SOLID,
@@ -129,8 +130,6 @@ function Badge({
     type === "modern" && slot !== "dot" && slot !== "icon-leading"
       ? "gray"
       : color
-  const dotColor =
-    type === "solid" ? BADGE_ICON_SOLID : BADGE_ICON[accent].light
   const iconColor =
     type === "solid"
       ? BADGE_ICON_SOLID
@@ -172,14 +171,12 @@ function Badge({
       {...props}
     >
       {slot === "dot" ? (
-        // .Dot (1046:12310) size sm style solid: khung 8, chấm 6. Họ Dot công khai (17189:48207) dựng sau.
-        <span
+        // .Dot (1046:12310) size sm style solid: khung 8 (p-px), chấm 6. Dùng chung Dot (docs/mapping/dot.md).
+        <Dot
           data-slot="badge-dot"
-          aria-hidden="true"
-          className={cn(
-            "inline-flex size-2 shrink-0 items-center justify-center before:size-1.5 before:rounded-full before:bg-current before:content-['']",
-            dotColor
-          )}
+          size="sm"
+          color={accent}
+          className={cn("p-px", type === "solid" && BADGE_ICON_SOLID)}
         />
       ) : null}
       {slot === "icon-leading" || slot === "only" ? icon(iconLeading) : null}

@@ -1,0 +1,56 @@
+import { expect, test } from "@playwright/test"
+
+// Hành vi Badge group và Dot (không phụ thuộc điểm ảnh): kích thước Figma, thẻ, tên đọc, bàn phím.
+
+test("badge-group: cao 28 (md), 32 (lg)", async ({ page }) => {
+  await page.goto("/docs/badge-group")
+  const heights = await page
+    .locator('section[aria-labelledby="size"] [data-slot="badge-group"]')
+    .evaluateAll((els) =>
+      els.map((e) => Math.round(e.getBoundingClientRect().height))
+    )
+  expect(heights).toEqual([28, 28, 28, 32, 32, 32])
+})
+
+test("badge-group: có href là liên kết, tên đọc ghép label và câu", async ({
+  page,
+}) => {
+  await page.goto("/docs/badge-group")
+  const link = page
+    .locator('section[aria-labelledby="size"]')
+    .getByRole("link", { name: /^New\s*:\s*Read the roadmap$/ })
+    .first()
+  await expect(link).toHaveAttribute("href", "#size")
+  await link.focus()
+  await expect(link).toBeFocused()
+  await page.keyboard.press("Enter")
+  await expect(page).toHaveURL(/#size$/)
+})
+
+test("badge-group: trailing đọc câu trước, Badge sau", async ({ page }) => {
+  await page.goto("/docs/badge-group")
+  await expect(
+    page
+      .locator('section[aria-labelledby="pill-color"]')
+      .getByRole("link", { name: /^brand message\s*:\s*New$/ })
+  ).toBeVisible()
+})
+
+test("dot: chấm 6, 8, 10 px; ẩn với trình đọc màn hình", async ({ page }) => {
+  await page.goto("/docs/dot")
+  const dots = page.locator(
+    'section[aria-labelledby="variant"] [data-slot="dot"]'
+  )
+  const sizes = await dots.evaluateAll((els) =>
+    els.slice(0, 3).map((e) => {
+      const s = getComputedStyle(e, "::before")
+      return [s.width, s.height]
+    })
+  )
+  expect(sizes).toEqual([
+    ["6px", "6px"],
+    ["8px", "8px"],
+    ["10px", "10px"],
+  ])
+  await expect(dots.first()).toHaveAttribute("aria-hidden", "true")
+})

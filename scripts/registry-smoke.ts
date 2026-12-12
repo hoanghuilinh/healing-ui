@@ -20,6 +20,11 @@ const PUBLIC_R = join(ROOT, "public", "r")
 const SAMPLES: Record<string, { name: string; jsx: string }> = {
   button: { name: "Button", jsx: "<Button>Button</Button>" },
   badge: { name: "Badge", jsx: '<Badge color="success" dot>Badge</Badge>' },
+  "badge-group": {
+    name: "BadgeGroup",
+    jsx: '<BadgeGroup href="/" label="New" color="brand">Read the roadmap</BadgeGroup>',
+  },
+  dot: { name: "Dot", jsx: '<Dot color="success" variant="highlighted" />' },
 }
 
 type Item = { name: string; type: string }

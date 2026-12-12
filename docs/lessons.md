@@ -12,6 +12,7 @@ Kinh nghiệm rút ra khi làm Healing UI (Figma sang code), để phiên sau kh
 - **Nhịp mỗi đợt sửa Figma:** lưu phiên bản "Code sync trước CS-###" → sửa → đọc lại bằng lệnh riêng và chụp ảnh → ghi dòng CS ở 📘 Code sync, dòng 📘 Changelog, `FIGMA_FEEDBACK.md`. Frame tạm do Claude tạo để chụp thì xoá ngay sau khi chụp.
 - **Hover của phần tử con phải khác nền ở mọi type (FB-24).** Nút xoá Badge hover nền `utility-{c}-100`, trùng nền type soft nên hover vô hình. Khi đọc màu một component nhiều type nền, so màu hover của phần tử con với nền từng type.
 - **Sửa style dùng chung phải quét cả họ.** Đổi style nút ở Button nhưng Icon button, Close button còn kẹo bóng cũ (FB-23) đến khi so code mới thấy. Khi đổi style gốc, quét mọi set dùng chung (spec 1 mục 5 liệt kê 18 họ) và đếm biến `Archive/*` còn gắn: phải 0.
+- **Đọc biến thể lồng nhau trước khi ghi lỗi.** Badge group: 3/4 lỗi ghi lần đầu sai (bỏ sót khung `Dot and message`, đếm đảo màu chấm, tưởng `label` chưa gắn trong khi Badge lồng đã expose). Trước khi ghi FB: duyệt cây con của mọi biến thể liên quan (không chỉ biến thể mặc định), đếm theo từng trục, và kiểm thuộc tính của instance lồng (`exposedInstances`, `componentProperties`).
 
 ## Code (Tailwind, Base UI, Next)
 
@@ -27,6 +28,9 @@ Kinh nghiệm rút ra khi làm Healing UI (Figma sang code), để phiên sau kh
 
 - **Một file mô tả hàng cho cả Figma và code (trang duyệt).** `scripts/review/<tên>.json` sinh khung tạm Figma (`pnpm review:figma`) và trang `/review/<tên>`; hai bên cùng thứ tự, cùng khoảng cách, nên đặt ảnh chồng lên nhau là so được. Cách làm ở `scripts/review/README.md`.
 - **`use_figma` báo hết 60 giây không có nghĩa là thất bại.** Dựng khung có vài chục instance từ set 1.500 biến thể thường vượt 60 giây nhưng vẫn chạy xong. Đọc lại bằng một lệnh nhỏ (`--read`) trước khi chạy lại; script tự xoá khung cũ cùng tên nên chạy lại cũng không nhân đôi.
+- **File `"use client"` không xuất hằng cho trang server.** Trang server import mảng từ file client nhận về tham chiếu client, `.map` báo "is not a function" lúc prerender. Hằng, bảng class để ở `*-variants.ts` (không `"use client"`).
+- **`mergeProps<"button">` của Base UI không nhận `data-*`.** Bỏ tham số kiểu, để suy luận.
+- **Tên đọc qua nhiều span inline-flex có thêm khoảng trắng** ("New : câu"). Test tên đọc dùng regex `\s*`.
 
 ## Kiểm thử, so ảnh
 

@@ -1,0 +1,158 @@
+"use client"
+
+import * as React from "react"
+import { useRender } from "@base-ui/react/use-render"
+import { mergeProps } from "@base-ui/react/merge-props"
+import { ArrowRightIcon } from "@healing-icons/react"
+
+import { cn } from "@/registry/healing/lib/utils"
+import { Badge } from "@/registry/healing/ui/badge"
+import { Dot } from "@/registry/healing/ui/dot"
+
+import {
+  BADGE_GROUP_PAD as PAD,
+  BADGE_GROUP_PILL as PILL,
+  BADGE_GROUP_SIZE as SIZE,
+  BADGE_GROUP_TYPE as TYPE,
+  type BadgeGroupColor,
+  type BadgeGroupPosition,
+  type BadgeGroupSize,
+  type BadgeGroupType,
+} from "@/registry/healing/ui/badge-group-variants"
+
+type BadgeGroupProps = Omit<
+  useRender.ComponentProps<"button">,
+  "color" | "children" | "type"
+> & {
+  /** Chữ của Badge lồng bên trong. */
+  label: React.ReactNode
+  /** Câu thông báo (Figma: message). */
+  children: React.ReactNode
+  /** Vị trí Badge so với câu. Mặc định leading. */
+  badge?: BadgeGroupPosition
+  type?: BadgeGroupType
+  color?: BadgeGroupColor
+  size?: BadgeGroupSize
+  /** Mũi tên chỉ hướng. Mặc định true. */
+  showIcon?: boolean
+  /** Có href thì là liên kết <a>; không có là <button type="button">. */
+  href?: string
+  target?: string
+  rel?: string
+}
+
+function BadgeGroup({
+  className,
+  label,
+  children,
+  badge = "leading",
+  type = "pill-color",
+  color = "gray",
+  size = "md",
+  showIcon = true,
+  href,
+  render,
+  ...props
+}: BadgeGroupProps) {
+  const modern = type === "badge-modern"
+  const sizes = SIZE[size]
+  // FB-26 (chờ Linh chọn): modern gray trong Figma đa số là chấm success; code theo đa số.
+  const dotColor = modern && color === "gray" ? "success" : color
+
+  const inner = modern ? (
+    badge === "leading" ? (
+      <Badge type="modern" size={sizes.badge} color={dotColor} dot>
+        {label}
+      </Badge>
+    ) : (
+      <Badge
+        type="modern"
+        size={sizes.badge}
+        iconTrailing={showIcon ? <ArrowRightIcon /> : undefined}
+      >
+        {label}
+      </Badge>
+    )
+  ) : (
+    <Badge
+      type="outline-pill"
+      size={sizes.badge}
+      color={color}
+      iconTrailing={
+        badge === "trailing" && showIcon ? <ArrowRightIcon /> : undefined
+      }
+    >
+      {label}
+    </Badge>
+  )
+
+  const message = (
+    <span
+      data-slot="badge-group-message"
+      className={cn(
+        "flex items-center",
+        modern ? "text-secondary" : PILL[color].message,
+        badge === "leading" ? "gap-xs" : sizes.dotGap
+      )}
+    >
+      {modern && badge === "trailing" ? (
+        <Dot
+          variant="highlighted"
+          size={sizes.dot}
+          color={dotColor}
+          className="p-px"
+        />
+      ) : null}
+      {children}
+      {badge === "leading" && showIcon ? (
+        <ArrowRightIcon
+          aria-hidden="true"
+          className={cn(
+            "size-4 shrink-0",
+            modern ? "text-utility-neutral-500" : PILL[color].arrow
+          )}
+        />
+      ) : null}
+    </span>
+  )
+
+  const content = (
+    <>
+      {badge === "leading" ? inner : message}
+      <span className="sr-only">: </span>
+      {badge === "leading" ? message : inner}
+    </>
+  )
+
+  const element = useRender({
+    defaultTagName: href ? "a" : "button",
+    render,
+    props: mergeProps(
+      {
+        "data-slot": "badge-group",
+        className: cn(
+          "inline-flex w-fit max-w-full items-center gap-md font-medium whitespace-nowrap inset-ring transition-colors duration-100 outline-none motion-reduce:transition-none",
+          sizes.box,
+          PAD[badge][type][size],
+          TYPE[type],
+          !modern && PILL[color].box,
+          className
+        ),
+        children: content,
+        ...(href ? { href } : render ? {} : { type: "button" as const }),
+      },
+      props
+    ),
+  })
+
+  return element
+}
+
+export { BadgeGroup }
+export type {
+  BadgeGroupProps,
+  BadgeGroupColor,
+  BadgeGroupType,
+  BadgeGroupSize,
+  BadgeGroupPosition,
+}
