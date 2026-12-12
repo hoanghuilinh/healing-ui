@@ -317,7 +317,7 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
-| 1 | Badge | [1046:3819](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1046-3819) | registry/healing/ui/badge.tsx | Chưa | Chưa | Chưa | Planned | icon=false lẫn giá trị nội dung; icon=avatar thiếu slot (FIGMA_FEEDBACK #7, #8) |
+| 1 | Badge | [1046:3819](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1046-3819) | registry/healing/ui/badge.tsx | Chờ duyệt ([bảng](mapping/badge.md)) | Chưa | Chưa | Planned | icon=false lẫn giá trị nội dung; icon=avatar thiếu slot (FIGMA_FEEDBACK #7, #8) |
 | 1 | Badge group | [1046:8088](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1046-8088) | registry/healing/ui/badge-group.tsx | Chưa | Chưa | Chưa | Planned |  |
 | 1 | Badge duo | [13866:11440](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=13866-11440) | registry/healing/ui/badge-duo.tsx | Chưa | Chưa | Chưa | Planned |  |
 | 1 | Dot | [17189:48207](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17189-48207) | registry/healing/ui/dot.tsx | Chưa | Chưa | Chưa | Planned |  |

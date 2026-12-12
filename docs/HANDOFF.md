@@ -93,7 +93,7 @@ Cập nhật 12/12/2026 (phiên 7).
 
 Giai đoạn 1 (Token), theo thứ tự:
 
-1. Badge F5 bước 1, 2 (bảng ánh xạ `docs/mapping/badge.md`, Linh duyệt).
+1. Badge F5: bảng ánh xạ `docs/mapping/badge.md` xong, chờ Linh duyệt 6 quyết định (size md, bỏ prop `icon`, FB-8, FB-9, FB-24 hover nút xoá, Dot); duyệt xong thì sửa Figma (bước 3) rồi code (bước 4).
 2. Trang docs Typography, Spacing, Radius, Shadow (Colors xong; shadow, focus ring, blur đã có token và class).
 3. Cập nhật trang 📘 Code sync (Trạng thái code, Đồng bộ) sau mỗi PR.
 4. Giai đoạn 1b: Badge đi trọn 6 bước F5.
