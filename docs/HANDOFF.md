@@ -50,6 +50,7 @@ Cập nhật 12/12/2026 (phiên 7).
 
 | Ngày | Quyết định | Lý do |
 |---|---|---|
+| 12/12/2026 | `vercel.json` `ignoreCommand`: bỏ qua build Vercel khi commit cuối chỉ đổi `docs/`, `tests/`, `*.md`, `.github/`, `screenshots/` | Vercel Hobby giới hạn 100 deploy mỗi ngày (chạm ngày 12/12). Chỉ xét commit cuối: preview PR có thể cũ nếu commit cuối chỉ đổi tài liệu; `main` squash merge nên luôn đúng |
 | 11/12/2026 | Base UI thay vì Radix | Ổn định, mặc định của shadcn, có Combobox; dự án mới không có gì phải di chuyển |
 | 11/12/2026 | Một repo theo mẫu shadcn registry, không monorepo | Ít cấu hình, dễ vibe code |
 | 11/12/2026 | Token trùng 100% tên Figma (kiểu Untitled UI), thêm lớp alias shadcn mỏng; chủ đề nhiều trục bằng data-* | Figma có 497 biến màu, 10 brand, 5 neutral, 10 font; tên shadcn không chứa nổi |
