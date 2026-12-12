@@ -44,8 +44,9 @@ const GROUP: Record<IconButtonGroupHierarchy, string> = {
 }
 
 // Mục: bỏ nền, viền, bóng, blur của Icon button (Figma override); giữ màu chữ, icon, nền hover, active.
+// Mục đang focus nổi lên trên viền viên (z-20) để vòng focus phủ viền, không bị viền đè.
 const BARE =
-  "bg-transparent shadow-none backdrop-blur-none before:hidden hover:shadow-none active:shadow-none hover:backdrop-blur-none rounded-none"
+  "bg-transparent shadow-none backdrop-blur-none before:hidden hover:shadow-none active:shadow-none hover:backdrop-blur-none rounded-none focus-visible:z-20"
 // Vòng focus của mục: không kèm bóng của nút đơn.
 const ITEM_FOCUS: Record<IconButtonGroupHierarchy, string> = {
   secondary: "focus-visible:shadow-focus-ring",
