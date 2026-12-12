@@ -101,6 +101,18 @@ for (const rule of RULES) {
   }
 }
 
+// registry.json phải liệt kê đủ file trong registry/healing (tokens, lib, ui), để dev cài không thiếu file.
+const registry = readFileSync(join(ROOT, "registry.json"), "utf8")
+const shipped: string[] = []
+walk(join(ROOT, "registry/healing"), shipped)
+for (const file of shipped) {
+  const rel = relative(ROOT, file)
+  if (!registry.includes(`"${rel}"`)) {
+    failures++
+    console.error(`${rel}  [registry.json]  chưa có trong registry.json`)
+  }
+}
+
 if (failures > 0) {
   console.error(`\ncheck-rules: ${failures} lỗi`)
   process.exit(1)
