@@ -15,6 +15,7 @@ Kinh nghiệm rút ra khi làm Healing UI (Figma sang code), để phiên sau kh
 - **Đọc biến thể lồng nhau trước khi ghi lỗi.** Badge group: 3/4 lỗi ghi lần đầu sai (bỏ sót khung `Dot and message`, đếm đảo màu chấm, tưởng `label` chưa gắn trong khi Badge lồng đã expose). Trước khi ghi FB: duyệt cây con của mọi biến thể liên quan (không chỉ biến thể mặc định), đếm theo từng trục, và kiểm thuộc tính của instance lồng (`exposedInstances`, `componentProperties`).
 - **Đếm instance phải bỏ node mồ côi.** `getInstancesAsync` trả cả instance trong component Figma tự giữ sau khi xoá (gốc không phải DOCUMENT). Lọc: đi `parent` tới cùng, chỉ tính khi gặp `DOCUMENT` (FB-30).
 - **Đổi property instance lồng không đổi màu nếu fill đã bị ghi đè.** Badge group: `setProperties({color})` trên Badge lồng không đổi chấm vì fill chấm bị ghi đè ở biến thể cha. Kiểm `overrides` trước, gắn lại biến màu đúng.
+- **Quét màu bị ghi đè trong instance lồng:** với mỗi instance (gốc DOCUMENT, nằm trong component) của set có trục `color`, lấy `overrides` có `fills`/`strokes`, so họ màu biến utility với giá trị `color`. Quét 12/12/2026: Badge 2.216 instance, Dot 614, .Dot 756; chỉ Badge group có lệch (đã sửa CS-023).
 
 ## Code (Tailwind, Base UI, Next)
 

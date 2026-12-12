@@ -59,7 +59,14 @@ function BadgeGroup({
 
   const inner = modern ? (
     badge === "leading" ? (
-      <Badge type="modern" size={sizes.badge} color={color} dot>
+      // Chấm có quầng 3 px màu 100 như Figma (.Dot highlighted trong Badge lồng).
+      <Badge
+        type="modern"
+        size={sizes.badge}
+        color={color}
+        dot
+        className="[&_[data-slot=badge-dot]]:before:ring-3"
+      >
         {label}
       </Badge>
     ) : (

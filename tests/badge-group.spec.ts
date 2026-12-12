@@ -67,3 +67,18 @@ test("badge-group: modern color gray có chấm gray (FB-26)", async ({
   for (const dot of await gray.all())
     await expect(dot).toHaveClass(/text-utility-neutral-500/)
 })
+
+test("badge-group: chấm leading modern có quầng 3 px như Figma", async ({
+  page,
+}) => {
+  await page.goto("/docs/badge-group")
+  const dot = page
+    .locator('section[aria-labelledby="badge-modern"]')
+    .getByRole("link", { name: /brand message/ })
+    .first()
+    .locator('[data-slot="badge-dot"]')
+  const shadow = await dot.evaluate(
+    (e) => getComputedStyle(e, "::before").boxShadow
+  )
+  expect(shadow).toMatch(/0px 0px 0px 3px/)
+})

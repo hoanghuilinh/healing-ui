@@ -2,7 +2,7 @@
 
 Đọc set [Badge group 1046:8088](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1046-8088) ngày 12/12/2026: 120 biến thể, 90 instance trong file (Hero, Pricing, Blog header). Mặc định `badge=leading, size=md, type=pill-color, color=gray, state=default`. Dùng Badge bên trong (Aligned, `registry/healing/ui/badge.tsx`).
 
-**Trạng thái: Aligned** (code `registry/healing/ui/badge-group.tsx`, 12/12/2026). FB-26: Linh chọn gray là chấm gray, code đã theo, Figma chờ sửa 10 biến thể. FB-28, FB-29 đóng (CS-022, ghi vào description).
+**Trạng thái: Aligned** (code `registry/healing/ui/badge-group.tsx`, 12/12/2026). FB-26 đã sửa ở cả hai bên (CS-023). Còn FB-31: 2 biến thể leading gray md chưa có quầng. FB-28, FB-29 đóng (CS-022, ghi vào description).
 
 ## API đề xuất
 
@@ -41,7 +41,7 @@
 | type | Nền | Hover | Viền | Bo góc | Focus | Badge bên trong | Chữ câu | Mũi tên |
 |---|---|---|---|---|---|---|---|---|
 | pill-color | `utility-{c}-50` | `utility-{c}-100` | `utility-{c}-200` | `radius-full` | `focus-ring` | outline-pill cùng color | gray: `text-secondary`; còn lại `utility-{c}-700` | `utility-{c}-500` |
-| badge-modern | `bg-primary` | `bg-secondary` | `border-primary` + `shadow-xs` | `radius-lg` | `focus-ring-shadow-xs` | modern + dot (leading), modern + icon-trailing gray (trailing, chấm highlighted theo color đặt trước câu) | `text-secondary` | `utility-neutral-500` |
+| badge-modern | `bg-primary` | `bg-secondary` | `border-primary` + `shadow-xs` | `radius-lg` | `focus-ring-shadow-xs` | modern + dot có quầng 3 px `utility-{c}-100` (leading), modern + icon-trailing gray (trailing, chấm highlighted theo color đặt trước câu) | `text-secondary` | `utility-neutral-500` |
 
 ## Bàn phím, a11y
 
