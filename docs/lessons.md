@@ -10,6 +10,7 @@ Kinh nghiệm rút ra khi làm Healing UI (Figma sang code), để phiên sau kh
 - **Tên class trong dòng `Code:` phải có thật.** Từng ghi `shadow-lg-focus-ring` (không tồn tại). Trước khi ghi, tra tên trong `src/lib/generated/*-tokens.json`; style ghép nhiều lớp ghi dạng `box-shadow: var(--shadow-focus-ring), var(--shadow-lg)`.
 - **Component mồ côi không xoá được (FB-15).** `remove()` không lỗi nhưng node vẫn còn: Figma tự giữ component đã xoá. Vô hại, không quét lại nhóm này.
 - **Nhịp mỗi đợt sửa Figma:** lưu phiên bản "Code sync trước CS-###" → sửa → đọc lại bằng lệnh riêng và chụp ảnh → ghi dòng CS ở 📘 Code sync, dòng 📘 Changelog, `FIGMA_FEEDBACK.md`. Frame tạm do Claude tạo để chụp thì xoá ngay sau khi chụp.
+- **Hover của phần tử con phải khác nền ở mọi type (FB-24).** Nút xoá Badge hover nền `utility-{c}-100`, trùng nền type soft nên hover vô hình. Khi đọc màu một component nhiều type nền, so màu hover của phần tử con với nền từng type.
 - **Sửa style dùng chung phải quét cả họ.** Đổi style nút ở Button nhưng Icon button, Close button còn kẹo bóng cũ (FB-23) đến khi so code mới thấy. Khi đổi style gốc, quét mọi set dùng chung (spec 1 mục 5 liệt kê 18 họ) và đếm biến `Archive/*` còn gắn: phải 0.
 
 ## Code (Tailwind, Base UI, Next)
@@ -22,6 +23,7 @@ Kinh nghiệm rút ra khi làm Healing UI (Figma sang code), để phiên sau kh
 
 ## Kiểm thử, so ảnh
 
+- **Trang dài cần ngưỡng tuyệt đối (PR #16).** Trang Colors cao gần 9.000 px: ngưỡng 0,5% điểm ảnh bằng hàng chục nghìn điểm, lọt cả một ô màu; ngưỡng màu 0,02 lọt một bậc màu (neutral-50 sang 100 lệch khoảng 2%). Trang token dùng ngưỡng màu 0, tối đa 100 điểm ảnh; thử bằng cách đổi một token một bậc, và cho CI chạy hai lần trên cùng commit để chắc không đỏ ngẫu nhiên.
 - **Chứng minh test bắt được lỗi trước khi tin nó (PR #13).** Dựng lại lỗi thật (mask cũ) rồi chạy: lần đầu 28/29 test vẫn xanh. Ngưỡng màu mặc định của Playwright (0,2) bỏ qua lỗi chỉ lệch màu nhẹ; hạ xuống 0,02 thì 27/29 đỏ. Lỗi chỉ hiện ở hover, focus, active: ép trạng thái cho cả mục bằng DevTools (`CSS.forcePseudoState`).
 - **Ảnh gốc phải chụp trên máy CI.** Máy cloud (Chromium 158) và CI (Chromium 160, font Ubuntu) vẽ chữ lệch khoảng 6% điểm ảnh. Phần so ảnh chỉ chạy khi có `CI`; ảnh gốc lấy từ artifact CI bằng `pnpm test:visual:from-ci <PR>`, xem tận mắt rồi mới commit.
 - **So với Figma cùng tỉ lệ, cùng nền.** Ma trận 16 dòng × 5 trạng thái, mỗi dòng 72 px, nền giống Figma (nền đậm cho overlay) giúp thấy lệch ngay; lỗi viền overlay được phát hiện nhờ bước này, không phải nhờ test.
