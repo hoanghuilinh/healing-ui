@@ -86,9 +86,7 @@
       "type": "registry:lib",
       "title": "cn",
       "description": "Hàm cn biết tên token Healing (p-md, rounded-xl, text-sm).",
-      "dependencies": [
-        "cn"
-      ],
+      "dependencies": ["cn"],
       "files": [
         {
           "path": "registry/healing/lib/utils.ts",
@@ -110,10 +108,7 @@
         "class-variance-authority",
         "@healing-icons/react"
       ],
-      "registryDependencies": [
-        "@healing/utils",
-        "@healing/tokens"
-      ],
+      "registryDependencies": ["@healing/utils", "@healing/tokens"],
       "docs": "Docs: https://healing-ui.vercel.app/docs/button",
       "files": [
         {
@@ -122,6 +117,25 @@
         },
         {
           "path": "registry/healing/ui/button-variants.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "Badge",
+      "description": "Nhãn trạng thái, phân loại: 6 type, 12 màu, 3 size, dot, icon, cờ, avatar, nút xoá.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": ["@healing/utils", "@healing/tokens"],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/badge",
+      "files": [
+        {
+          "path": "registry/healing/ui/badge.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/healing/ui/badge-variants.ts",
           "type": "registry:ui"
         }
       ]

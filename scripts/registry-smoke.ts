@@ -1,0 +1,155 @@
+// Cài thử mọi component của registry @healing vào một dự án Next trống, rồi build (CLAUDE.md A10, giai đoạn 4).
+// Chạy sau `pnpm build` (cần public/r/*.json). Dùng: node --experimental-strip-types scripts/registry-smoke.ts
+// Giữ thư mục thử để xem: SMOKE_KEEP=1. Mỗi component ui có một dòng render trong SAMPLES; component mới
+// chưa có mẫu vẫn được import (build bắt lỗi import, type), và script nhắc thêm mẫu.
+import { spawn } from "node:child_process"
+import {
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+  existsSync,
+} from "node:fs"
+import { createServer } from "node:http"
+import { tmpdir } from "node:os"
+import { join, resolve, normalize } from "node:path"
+
+const ROOT = resolve(import.meta.dirname, "..")
+const PUBLIC_R = join(ROOT, "public", "r")
+
+const SAMPLES: Record<string, { name: string; jsx: string }> = {
+  button: { name: "Button", jsx: "<Button>Button</Button>" },
+  badge: { name: "Badge", jsx: '<Badge color="success" dot>Badge</Badge>' },
+}
+
+type Item = { name: string; type: string }
+const items: Item[] = JSON.parse(
+  readFileSync(join(ROOT, "registry.json"), "utf8")
+).items
+const ui = items.filter((i) => i.type === "registry:ui")
+
+if (!existsSync(join(PUBLIC_R, "button.json"))) {
+  console.error("registry-smoke: thiếu public/r: chạy pnpm build trước")
+  process.exit(1)
+}
+
+// Phục vụ public/r qua HTTP như registry thật.
+const server = createServer((req, res) => {
+  const file = normalize(
+    join(PUBLIC_R, decodeURIComponent((req.url ?? "/").replace(/^\/r\//, "")))
+  )
+  if (!file.startsWith(PUBLIC_R) || !existsSync(file)) {
+    res.writeHead(404).end()
+    return
+  }
+  res
+    .writeHead(200, { "content-type": "application/json" })
+    .end(readFileSync(file))
+})
+await new Promise<void>((ok) => server.listen(0, "127.0.0.1", ok))
+const address = server.address()
+const port = typeof address === "object" && address ? address.port : 0
+
+const dir = mkdtempSync(join(tmpdir(), "healing-smoke-"))
+const app = join(dir, "app")
+// Chạy bất đồng bộ: lệnh đồng bộ (execFileSync) chặn vòng sự kiện, server registry ở trên không trả lời được.
+const run = (cmd: string, args: string[], cwd = dir) =>
+  new Promise<void>((ok, fail) => {
+    console.log(`$ ${cmd} ${args.join(" ")}`)
+    spawn(cmd, args, {
+      cwd,
+      stdio: ["ignore", "inherit", "inherit"],
+      env: { ...process.env, CI: "1" },
+    }).on("exit", (code) =>
+      code === 0 ? ok() : fail(new Error(`${cmd} thoát mã ${code}`))
+    )
+  })
+
+let ok = false
+try {
+  await run("npx", [
+    "-y",
+    "create-next-app@latest",
+    "app",
+    "--ts",
+    "--tailwind",
+    "--app",
+    "--no-eslint",
+    "--no-src-dir",
+    "--import-alias",
+    "@/*",
+    "--use-pnpm",
+    "--yes",
+    "--skip-install",
+    "--disable-git",
+  ])
+  writeFileSync(
+    join(app, "components.json"),
+    JSON.stringify(
+      {
+        $schema: "https://ui.shadcn.com/schema.json",
+        style: "base-nova",
+        rsc: true,
+        tsx: true,
+        tailwind: {
+          config: "",
+          css: "app/globals.css",
+          baseColor: "neutral",
+          cssVariables: true,
+          prefix: "",
+        },
+        aliases: {
+          components: "@/components",
+          utils: "@/lib/utils",
+          ui: "@/components/ui",
+          lib: "@/lib",
+          hooks: "@/hooks",
+        },
+        registries: { "@healing": `http://127.0.0.1:${port}/r/{name}.json` },
+      },
+      null,
+      2
+    )
+  )
+  await run("pnpm", ["install"], app)
+  await run(
+    join(ROOT, "node_modules", ".bin", "shadcn"),
+    ["add", ...ui.map((i) => `@healing/${i.name}`), "-y", "-c", app],
+    app
+  )
+
+  writeFileSync(
+    join(app, "app", "globals.css"),
+    '@import "tailwindcss";\n@import "../styles/healing/tokens.css";\n'
+  )
+  const missing = ui.filter((i) => !SAMPLES[i.name]).map((i) => i.name)
+  const lines = ui.map((i) =>
+    SAMPLES[i.name]
+      ? `import { ${SAMPLES[i.name].name} } from "@/components/ui/${i.name}"`
+      : `import * as ${i.name.replace(/-(\w)/g, (_, c: string) => c.toUpperCase())} from "@/components/ui/${i.name}"`
+  )
+  const body = ui
+    .filter((i) => SAMPLES[i.name])
+    .map((i) => `      ${SAMPLES[i.name].jsx}`)
+  const extra = missing.map(
+    (n) => `void ${n.replace(/-(\w)/g, (_, c: string) => c.toUpperCase())}`
+  )
+  writeFileSync(
+    join(app, "app", "page.tsx"),
+    `${lines.join("\n")}\n\n${extra.join("\n")}\n\nexport default function Page() {\n  return (\n    <main>\n${body.join("\n")}\n    </main>\n  )\n}\n`
+  )
+  await run("pnpm", ["build"], app)
+  if (missing.length)
+    console.warn(
+      `registry-smoke: chưa có mẫu render cho ${missing.join(", ")} (thêm vào SAMPLES)`
+    )
+  console.log(
+    `registry-smoke: đạt, cài và build ${ui.map((i) => i.name).join(", ")}`
+  )
+  ok = true
+} finally {
+  server.close()
+  if (process.env.SMOKE_KEEP) console.log(`registry-smoke: giữ ${app}`)
+  else rmSync(dir, { recursive: true, force: true })
+}
+process.exit(ok ? 0 : 1)

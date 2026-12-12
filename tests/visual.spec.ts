@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test"
 
-// So ảnh tự động trang /docs/button và 4 trang token với ảnh gốc đã duyệt (tests/visual.spec.ts-snapshots).
+// So ảnh tự động trang /docs/button, /docs/badge và 4 trang token với ảnh gốc đã duyệt (tests/visual.spec.ts-snapshots).
 // Ảnh gốc chụp trên máy CI (Chromium, font máy khác làm chữ lệch khoảng 6% điểm ảnh), nên
 // phần so ảnh chỉ chạy khi có biến CI. Đổi giao diện có chủ đích: đẩy lên, CI đỏ, chạy
 // `pnpm test:visual:from-ci <số PR>` để lấy ảnh CI làm ảnh gốc, xem ảnh rồi commit.
@@ -9,6 +9,9 @@ import { expect, test, type Page } from "@playwright/test"
 // màu nhẹ, ngưỡng mặc định 0,2 để lọt); tối đa 0,5% điểm ảnh lệch để bỏ qua khử răng cưa.
 const STATEFUL = ["hierarchy", "on-media", "tone"]
 const STATIC = ["size", "state"]
+// Badge: chỉ mục nút xoá có trạng thái (hover, focus); các mục khác tĩnh.
+const BADGE_STATEFUL = ["remove"]
+const BADGE_STATIC = ["types", "content", "size"]
 const TOKEN_PAGES = [
   "/docs/colors",
   "/docs/gradients",
@@ -25,7 +28,8 @@ const STATES = {
 async function forceState(
   page: Page,
   section: string,
-  classes: readonly string[]
+  classes: readonly string[],
+  slot = "button"
 ) {
   if (!classes.length) return
   const cdp = await page.context().newCDPSession(page)
@@ -34,7 +38,7 @@ async function forceState(
   const { root } = await cdp.send("DOM.getDocument", { depth: -1 })
   const { nodeIds } = await cdp.send("DOM.querySelectorAll", {
     nodeId: root.nodeId,
-    selector: `section[aria-labelledby="${section}"] [data-slot="button"]`,
+    selector: `section[aria-labelledby="${section}"] [data-slot="${slot}"]`,
   })
   for (const nodeId of nodeIds) {
     await cdp.send("CSS.forcePseudoState", {
@@ -85,6 +89,26 @@ for (const theme of ["light", "dark"] as const) {
         await expect(
           page.locator(`section[aria-labelledby="${id}"]`)
         ).toHaveScreenshot(`button-${id}-${theme}.png`, OPTS)
+      })
+    }
+    for (const id of BADGE_STATEFUL) {
+      for (const [state, classes] of Object.entries(STATES)) {
+        if (state === "active") continue
+        test(`visual: badge ${id} ${state} ${theme}`, async ({ page }) => {
+          await open(page, theme, "/docs/badge")
+          await forceState(page, id, classes, "badge-remove")
+          await expect(
+            page.locator(`section[aria-labelledby="${id}"]`)
+          ).toHaveScreenshot(`badge-${id}-${state}-${theme}.png`, OPTS)
+        })
+      }
+    }
+    for (const id of BADGE_STATIC) {
+      test(`visual: badge ${id} ${theme}`, async ({ page }) => {
+        await open(page, theme, "/docs/badge")
+        await expect(
+          page.locator(`section[aria-labelledby="${id}"]`)
+        ).toHaveScreenshot(`badge-${id}-${theme}.png`, OPTS)
       })
     }
     // Trang token: đổi biến trong Figma rồi xuất lại là thấy lệch màu, bóng, cỡ chữ ở đây.
