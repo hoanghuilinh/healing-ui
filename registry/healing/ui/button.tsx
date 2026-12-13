@@ -2,9 +2,9 @@
 
 import * as React from "react"
 import { Button as ButtonPrimitive } from "@base-ui/react/button"
-import { Loader6Icon } from "@healing-icons/react"
 
 import { cn } from "@/registry/healing/lib/utils"
+import { SpinnerGraphic } from "@/registry/healing/ui/spinner"
 import {
   buttonVariants,
   type ButtonVariantProps,
@@ -69,10 +69,7 @@ function Button({
     >
       {loading ? (
         <>
-          <Loader6Icon
-            data-slot="button-icon"
-            className="motion-safe:animate-spin"
-          />
+          <SpinnerGraphic size="inline" data-slot="button-icon" />
           <span
             id={labelId}
             className={cn("px-xxs", !showLoadingText && "sr-only")}

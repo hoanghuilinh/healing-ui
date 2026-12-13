@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test"
 
-// So ảnh tự động trang /docs/components/button, /docs/components/badge, /docs/components/badge-group, /docs/components/dot và 4 trang token với ảnh gốc đã duyệt (tests/visual.spec.ts-snapshots).
+// So ảnh tự động trang /docs/components/button, /docs/components/badge, /docs/components/badge-group, /docs/components/dot, các trang component khác và 4 trang token với ảnh gốc đã duyệt (tests/visual.spec.ts-snapshots).
 // Ảnh gốc chụp trên máy CI (Chromium, font máy khác làm chữ lệch khoảng 6% điểm ảnh), nên
 // phần so ảnh chỉ chạy khi có biến CI. Đổi giao diện có chủ đích: đẩy lên, CI đỏ, chạy
 // `pnpm test:visual:from-ci <số PR>` để lấy ảnh CI làm ảnh gốc, xem ảnh rồi commit.
@@ -23,6 +23,9 @@ const ICON_STATEFUL = ["hierarchy", "on-media", "tone"]
 const ICON_STATIC = ["size", "indicator", "state"]
 const IBG_STATEFUL = ["hierarchy", "on-media"]
 const IBG_STATIC = ["orientation"]
+// Spinner: Playwright tắt animation khi chụp nên vòng đứng yên ở góc đầu.
+const SPINNER_STATIC = ["variant", "size", "label", "inline", "button", "busy"]
+const LABEL_STATIC = ["size", "required", "badge", "option", "invalid", "on-brand"]
 const TOKEN_PAGES = [
   "/docs/colors",
   "/docs/gradients",
@@ -183,6 +186,8 @@ for (const theme of ["light", "dark"] as const) {
       ["/docs/components/badge-duo", DUO_STATIC],
       ["/docs/components/icon-button", ICON_STATIC],
       ["/docs/components/icon-button-group", IBG_STATIC],
+      ["/docs/components/spinner", SPINNER_STATIC],
+      ["/docs/components/label", LABEL_STATIC],
     ] as const) {
       const name = path.split("/").pop()
       for (const id of ids) {

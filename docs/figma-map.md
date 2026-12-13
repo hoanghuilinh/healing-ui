@@ -44,9 +44,9 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
-| 2 | Button | [3287:427074](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=3287-427074) | registry/healing/ui/button.tsx | Xong | Xong | Xong | Stable | Spinner thiếu vòng nền (bộ [HL] Icons chưa có); mặc định size md (Figma 2xs); không có prop `show*` |
+| 2 | Button | [3287:427074](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=3287-427074) | registry/healing/ui/button.tsx | Xong | Xong | Xong | Stable | Mặc định size md (Figma 2xs); không có prop `show*` |
 | 2 | Icon button | [16830:14762](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=16830-14762) | registry/healing/ui/icon-button.tsx | Xong ([bảng](mapping/icon-button.md)) | Xong (CS-028: FB-36 sửa, FB-37 đóng) | Xong | Aligned | Dùng chung `buttonVariants`; `showDot` thành `dot`, `showBadge` thành `count`; tooltip thêm khi có Tooltip (đợt 4) |
-| 2 | Button loading icon | [8993:429278](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=8993-429278) | registry/healing/ui/button.tsx (gộp) | Xong | Xong | Xong | Stable | Không thành component riêng: spinner nằm trong Button (`Loader6Icon`) |
+| 2 | Button loading icon | [8993:429278](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=8993-429278) | registry/healing/ui/button.tsx (gộp) | Xong | Xong | Xong | Stable | Không thành component riêng: Button dùng `SpinnerGraphic size="inline"` (rãnh mờ 30% và cung theo màu chữ, khớp Figma) |
 | 2 | Close button | [2763:420129](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=2763-420129) | registry/healing/ui/close-button.tsx | Chưa | Chưa | Chưa | Planned |  |
 | 7 | Button utility | [8003:526508](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=8003-526508) | registry/healing/ui/button-utility.tsx | Chưa | Chưa | Chưa | Planned |  |
 | 7 | Social button group | [18277:4675](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18277-4675) | registry/healing/ui/social-button-group.tsx | Chưa | Chưa | Chưa | Planned |  |
@@ -107,7 +107,7 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
-| 3 | .Label | [17224:2793](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17224-2793) | registry/healing/ui/label.tsx | Chưa | Chưa | Chưa | Planned | Base, không publish, không có trong mục lục |
+| 3 | .Label | [17224:2793](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17224-2793) | registry/healing/ui/label.tsx | Xong ([bảng](mapping/label.md)) | Chưa (CS-044: FB-55 mô tả) | Xong | Aligned | Base, không publish; code có trang riêng. `badge` là prop; không có biến thể Help icon (Help icon nằm ngoài label) |
 | 3 | .Hint text | [17185:2753](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17185-2753) | registry/healing/ui/hint-text.tsx | Chưa | Chưa | Chưa | Planned | Base, không publish, không có trong mục lục |
 | 3 | Input | [1090:57817](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1090-57817) | registry/healing/ui/input.tsx | Chưa | Chưa | Chưa | Planned |  |
 | 3 | Textarea | [1238:278](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1238-278) | registry/healing/ui/textarea.tsx | Chưa | Chưa | Chưa | Planned |  |
@@ -477,7 +477,7 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
-| 6 | Spinner | [1192:610](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1192-610) | registry/healing/ui/spinner.tsx | Chưa | Chưa | Chưa | Planned | Đổi tên từ Loading indicator (CS-031) |
+| 6 | Spinner | [1192:610](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1192-610) | registry/healing/ui/spinner.tsx | Xong ([bảng](mapping/spinner.md)) | Chưa (CS-044: ẩn rãnh line-spinner) | Xong | Aligned | Đổi tên từ Loading indicator (CS-031); thêm size `inline` (1em, theo màu chữ) cho Button; giảm chuyển động thì quay chậm 3 s |
 
 ### Trang Skeleton ([15662:32](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=15662-32))
 

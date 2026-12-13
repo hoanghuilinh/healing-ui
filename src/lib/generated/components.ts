@@ -868,7 +868,7 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     ],
     "category": "Forms",
     "group": "components",
-    "hasPage": false
+    "hasPage": true
   },
   {
     "name": "Link",
@@ -1367,7 +1367,7 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     ],
     "category": "Feedback",
     "group": "components",
-    "hasPage": false
+    "hasPage": true
   },
   {
     "name": "Stack trace",

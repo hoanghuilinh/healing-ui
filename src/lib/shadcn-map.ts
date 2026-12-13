@@ -18,3 +18,21 @@ export const BUTTON_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ["<Spinner /> trong children", "loading", "Có sẵn aria-busy, chặn bấm, giữ focus, loadingLabel"],
   ['className="rounded-full"', 'data-radius="ultra-rounded" trên khung chứa', "Bo tròn mọi nút trong vùng theo mode Figma; nút lẻ vẫn dùng được rounded-full"],
 ]
+
+/** Spinner: shadcn chỉ có một hình (icon), đổi cỡ bằng class; Healing có variant, size theo Figma và nhãn. */
+export const SPINNER_SHADCN_MAP: readonly ShadcnMapRow[] = [
+  ["<Spinner />", "<Spinner />", "Mặc định line-simple, size sm (32 px); trong chữ, badge dùng size=\"inline\""],
+  ['<Spinner className="size-6" />', '<Spinner size="md" />', "Cỡ theo Figma: sm, md, lg, xl; class size-* vẫn dùng được"],
+  ["Sửa file spinner.tsx để đổi icon", 'variant="line-spinner" | "dot-circle"', "Ba kiểu có sẵn"],
+  ["<Spinner /> cạnh chữ tự viết", "<Spinner>Loading...</Spinner>", "Nhãn dưới vòng, cũng là tên đọc"],
+  ['<Button><Spinner data-icon="inline-start" />…</Button>', "<Button loading>", "Có sẵn aria-busy, chặn bấm, giữ focus, loadingLabel"],
+]
+
+/** Label: shadcn chỉ có thẻ label một cỡ; Healing theo .Label của Figma. */
+export const LABEL_SHADCN_MAP: readonly ShadcnMapRow[] = [
+  ['<Label htmlFor="email">Email</Label>', '<Label htmlFor="email">Email</Label>', "Giống nhau"],
+  ["Tự gõ dấu * vào chữ nhãn", "<Label required>", "Dấu * aria-hidden; control vẫn phải mang required"],
+  ["Tự viết chữ (Optional)", 'subtext="(Optional)"', "Chữ phụ nhạt hơn, đọc kèm tên"],
+  ['className="text-base"', 'size="md" | "lg"', "Cỡ theo Figma, khớp Input, Select"],
+  ["<FieldLabel> trong Field đang lỗi", "<Label> trong Field (data-invalid)", "Dấu * tự đổi sang màu lỗi"],
+]
