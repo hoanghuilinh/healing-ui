@@ -69,6 +69,12 @@ Kinh nghiệm rút ra khi làm Healing UI (Figma sang code), để phiên sau kh
 - **`spawn` server rồi `kill()` chỉ tắt pnpm, next-server con vẫn chạy và giữ cổng;** lần sau chụp nhầm bản build cũ. Dùng `detached: true` và `process.kill(-pid)`; kiểm cổng trống trước khi chạy.
 - **So ảnh không bắt được chi tiết nhỏ.** Đổi màu chấm 6 px (Badge group FB-26) lệch dưới 0,5% điểm ảnh nên CI vẫn xanh. Chi tiết nhỏ mà quan trọng (màu chấm, icon) kiểm thêm bằng test hành vi (class, màu tính ra).
 
+- **Đổi tên set hàng loạt trong Figma (CS-031, CS-032):** đổi `name` không làm đứt instance (instance gắn ID). Làm một lệnh: đổi tên, thêm dòng "Tên khác: …" cuối description (luật tên 4), đổi khung section và `Examples · <tên>` cùng tên; rồi quét description toàn file bằng regex có ranh giới chữ (tên dài trước, ví dụ "Progress steps" trước "Progress step"), chỉ sửa phần trước dòng "Tên khác". Quét toàn file thì chia page thành hai nửa, một lệnh quá nặng sẽ lỗi.
+- **`getInstancesAsync()` chỉ đếm instance trên page đã nạp.** Đếm trước, sau phải cùng điều kiện: nạp hết page (`page.loadAsync()`) trước khi đếm, nếu không số sau lệnh quét toàn file sẽ cao hơn số trước dù không tạo instance nào (Tab 787 thành 818).
+
+- **indexEngine lấy nhóm từ page ❖ đứng trước.** Gom page thành khối A-Z thì phải ghi nhóm từng page ở `hl.index/group` (đã vá engine 13/12/2026); page component mới phải ghi key này trước khi chạy collect.
+- **Sắp thứ tự 70 page trong một lệnh `use_figma` có thể báo quá 60 giây nhưng vẫn chạy xong.** Đọc lại danh sách page trước khi chạy lại (lệnh đọc ngay sau cũng có thể quá thời gian khi lệnh trước còn chạy).
+
 ## GitHub, quyền, phiên cloud
 
 - **Proxy chặn GraphQL:** dùng REST (`gh api repos/...`); PR nháp sang ready: `POST .../pulls/<n>/ccr/ready_for_review`. Xoá nhánh remote, đổi Settings repo: Linh làm tay.
