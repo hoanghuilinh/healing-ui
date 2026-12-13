@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 
+import { BadgeFamilyComparison } from "@/components/BadgeFamilyComparison"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
 import {
@@ -52,6 +53,7 @@ export default function StatusBadgePage() {
                 </li>
         </>
       }
+      comparison={<BadgeFamilyComparison current="status-badge" />}
       examples={
         <>
             <Section level={3}
