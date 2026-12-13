@@ -1,8 +1,10 @@
 import type { Metadata } from "next"
 import { ArrowRightIcon, PlusIcon, TrashIcon } from "@healing-icons/react"
 
+import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
+import { BUTTON_SHADCN_MAP } from "@/lib/shadcn-map"
 import { Button } from "@/registry/healing/ui/button"
 import { buttonVariants } from "@/registry/healing/ui/button-variants"
 
@@ -59,6 +61,16 @@ import { TrashIcon } from "@healing-icons/react"
 <Button hierarchy="secondary" tone="danger" iconLeading={<TrashIcon />}>
   Delete project
 </Button>`
+
+// Mục So sánh: theo dòng "Không dùng khi" trong description Figma và trang so sánh Button (Linh duyệt 13/12/2026).
+const COMPARE: readonly ComparisonItem[] = [
+  ["button", "thực hiện một hành động (lưu, gửi, tạo, mở)."],
+  ["icon-button", "nút chỉ có icon, kể cả nút đóng lớp phủ (icon x); bắt buộc có tên đọc."],
+  ["link", "điều hướng sang trang khác; chữ có gạch chân, đúng thẻ a."],
+  ["button-group", "nhóm nút liền nhau cùng ngữ cảnh (thanh công cụ, phân trang)."],
+  ["toggle", "nút bật tắt một trạng thái (in đậm, tắt tiếng); aria-pressed."],
+  ["toggle-group", "chọn một hoặc nhiều trong nhóm lựa chọn (căn trái, giữa, phải)."],
+]
 
 export default function ButtonPage() {
   return (
@@ -175,7 +187,7 @@ export default function ButtonPage() {
             <Section level={3}
               id="state"
               title="Disabled, loading"
-              note="disabled chỉ khi điều kiện chưa đủ và có lý do ở gần nút. loading vẫn giữ focus, tên đọc là loadingLabel."
+              note="disabled chỉ khi điều kiện chưa đủ và có lý do ở gần nút. loading vẫn giữ focus, tên đọc là loadingLabel. Nút Publish dùng focusableWhenDisabled: vẫn Tab tới được và trình đọc màn hình đọc lý do (aria-describedby)."
             >
               <div className="flex flex-wrap items-center gap-md">
                 <Button disabled>Save changes</Button>
@@ -195,12 +207,20 @@ export default function ButtonPage() {
                   Save
                 </Button>
               </div>
+              <div className="flex flex-col items-start gap-xs">
+                <Button disabled focusableWhenDisabled aria-describedby="publish-reason">
+                  Publish
+                </Button>
+                <p id="publish-reason" className="text-sm text-tertiary">
+                  Cần thêm ảnh bìa trước khi đăng.
+                </p>
+              </div>
             </Section>
 
             <Section level={3}
               id="radius-mode"
               title="Mode ultra-rounded"
-              note='Đặt data-radius="ultra-rounded" trên khung chứa: mọi nút bên trong thành hình viên thuốc (token --button-radius-* đổi thành 9999px). Thẻ, hộp thoại không đổi.'
+              note='Đặt data-radius="ultra-rounded" trên khung chứa: mọi nút bên trong thành hình viên thuốc (token --button-radius-* đổi thành 9999px). Thẻ, hộp thoại không đổi. Một nút lẻ cần bo tròn: thêm className="rounded-full".'
             >
               <div
                 data-radius="ultra-rounded"
@@ -235,7 +255,28 @@ export default function ButtonPage() {
 
         </>
       }
+      comparison={<ComparisonList current="button" items={COMPARE} />}
       api={[{ name: "Button", rows: PROPS }]}
+      shadcnDiff={
+        <>
+          <li>
+            Kiểu dáng tách thành hierarchy (mức nhấn mạnh, 12 giá trị theo Figma) và tone (default, danger) thay cho
+            variant: có được nút phụ màu đỏ nhẹ (secondary, secondary-subtle, tertiary + danger), shadcn chỉ có nút đỏ đậm.
+          </li>
+          <li>
+            6 size 2xs đến xl, cùng chiều cao với Input, Select cùng size. Nút chỉ có icon là component riêng Icon
+            button vì bắt buộc có tên đọc (accessibleLabel).
+          </li>
+          <li>
+            Icon qua prop iconLeading, iconTrailing thay cho data-icon trên icon con: khoảng cách và cỡ icon luôn đúng
+            token, cùng tên property Figma.
+          </li>
+          <li>loading có sẵn: aria-busy, chặn bấm, giữ focus, loadingLabel; không phải tự đặt Spinner vào children.</li>
+          <li>Con trỏ bàn tay có sẵn (Tailwind v4 mặc định là mũi tên); không cần cấu hình thêm.</li>
+          <li>Bo tròn theo mode ultra-rounded cho cả vùng; nút lẻ vẫn dùng className=&quot;rounded-full&quot;.</li>
+        </>
+      }
+      shadcnMap={BUTTON_SHADCN_MAP}
     />
   )
 }

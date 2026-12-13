@@ -79,3 +79,16 @@ test("PackageCommand: tab pnpm, npm, yarn, bun", async ({ page }) => {
   await expect(page.getByRole("tabpanel").first()).toContainText("npx shadcn@latest init")
   await page.evaluate(() => localStorage.removeItem("hui:pm"))
 })
+
+// Trang Button (so sánh shadcn đã duyệt 13/12/2026): disabled vẫn focus được và đọc lý do; bảng đổi shadcn.
+test("Button: focusableWhenDisabled, bảng Khác shadcn", async ({ page }) => {
+  await page.goto("/docs/components/button")
+  const publish = page.getByRole("button", { name: "Publish" })
+  await publish.focus()
+  await expect(publish).toBeFocused()
+  await expect(publish).toHaveAttribute("aria-disabled", "true")
+  await expect(publish).toHaveAccessibleDescription("Cần thêm ảnh bìa trước khi đăng.")
+  const map = page.locator('section[aria-labelledby="shadcn-diff"] table')
+  await expect(map.getByRole("row")).toHaveCount(12)
+  await expect(page.locator('section[aria-labelledby="comparison"]').getByRole("link", { name: "Icon button" })).toBeVisible()
+})

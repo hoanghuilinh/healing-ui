@@ -192,6 +192,12 @@ export const DOC_SECTIONS: readonly DocSection[] = [
   {
     "page": "Button",
     "href": "/docs/components/button",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Button",
+    "href": "/docs/components/button",
     "id": "examples",
     "title": "Examples"
   },
@@ -200,6 +206,12 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "href": "/docs/components/button",
     "id": "api-reference",
     "title": "API Reference"
+  },
+  {
+    "page": "Button",
+    "href": "/docs/components/button",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
   },
   {
     "page": "Button",

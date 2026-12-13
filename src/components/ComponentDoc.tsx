@@ -2,6 +2,8 @@ import type { ReactNode } from "react"
 
 import { CodeBlock, PropsTable, Section } from "@/components/DocSection"
 import { PackageCommand } from "@/components/PackageCommand"
+import { ShadcnMap } from "@/components/ShadcnMap"
+import type { ShadcnMapRow } from "@/lib/shadcn-map"
 import { COMPONENTS } from "@/lib/generated/components"
 import { Badge } from "@/registry/healing/ui/badge"
 
@@ -52,6 +54,7 @@ export function ComponentDoc({
   examples,
   api,
   shadcnDiff,
+  shadcnMap,
   figmaDiff,
 }: {
   /** Slug trong bảng mapping: tên và tên khác lấy từ đó. */
@@ -70,6 +73,8 @@ export function ComponentDoc({
   examples: ReactNode
   api: readonly ApiPart[]
   shadcnDiff?: ReactNode
+  /** Bảng đổi cách viết shadcn sang Healing UI (src/lib/shadcn-map.ts), hiện dưới danh sách Khác shadcn. */
+  shadcnMap?: readonly ShadcnMapRow[]
   figmaDiff?: ReactNode
 }) {
   const entry = COMPONENTS.find((c) => c.slug === slug)
@@ -167,6 +172,9 @@ export function ComponentDoc({
         {shadcnDiff && (
           <Section id="shadcn-diff" title={TEMPLATE_SECTIONS["shadcn-diff"]}>
             <DocList>{shadcnDiff}</DocList>
+            {shadcnMap && (
+              <ShadcnMap caption={`Đổi cách viết shadcn sang Healing UI: ${entry.name}`} rows={shadcnMap} />
+            )}
           </Section>
         )}
 
