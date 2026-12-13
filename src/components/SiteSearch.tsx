@@ -3,14 +3,26 @@
 import { Dialog } from "@base-ui/react/dialog"
 import { MagnifierIcon } from "@healing-icons/react"
 import { useRouter } from "next/navigation"
-import { useEffect, useId, useMemo, useRef, useState } from "react"
+import {
+  useEffect,
+  useId,
+  useMemo,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react"
 
 import { searchDocs, type SearchHit } from "@/lib/search"
 import { cn } from "@/registry/healing/lib/utils"
 
-// Search Cmd+K (CLAUDE.md A12). Tìm theo tên và tên khác (alias) trong bảng mapping, kể cả component "Coming soon".
+// Search Cmd+K (CLAUDE.md A12). Tìm theo tên, tên khác (alias) và từ khoá theo việc trong bảng mapping, kể cả component "Coming soon".
 // Mẫu APG "combobox có listbox": focus nằm ở ô nhập, mũi tên đổi mục đang chọn (aria-activedescendant), Enter mở trang.
+const subscribe = () => () => {}
+// Nhãn phím tắt theo hệ điều hành: máy Apple ghi ⌘K, còn lại Ctrl K. Trước khi hydrate ghi ⌘K (giống shadcn).
+const isApple = () => /Mac|iPhone|iPad/.test(navigator.userAgent)
+
 export function SiteSearch() {
+  const apple = useSyncExternalStore(subscribe, isApple, () => true)
   const router = useRouter()
   const [open, setOpen] = useState(false)
   const [query, setQuery] = useState("")
@@ -34,6 +46,8 @@ export function SiteSearch() {
     const onKey = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault()
+        setQuery("")
+        setActive(0)
         setOpen((o) => !o)
       }
     }
@@ -91,7 +105,7 @@ export function SiteSearch() {
         <MagnifierIcon aria-hidden className="size-4" />
         <span className="max-desktop:sr-only">Tìm component…</span>
         <kbd aria-hidden className="rounded-xs border border-secondary px-xs font-sans text-xs max-desktop:hidden">
-          ⌘K
+          {apple ? "⌘K" : "Ctrl K"}
         </kbd>
       </Dialog.Trigger>
       <Dialog.Portal>
@@ -121,7 +135,7 @@ export function SiteSearch() {
               aria-activedescendant={current ? optionId(current) : undefined}
               aria-autocomplete="list"
               aria-label="Tên component hoặc tên khác"
-              placeholder="Tên component hoặc tên khác (Modal, Toast…)"
+              placeholder="Tên component hoặc việc cần làm (Modal, xác nhận xoá…)"
               autoComplete="off"
               spellCheck={false}
               className="min-h-12 w-full bg-transparent text-md outline-none placeholder:text-placeholder"
@@ -170,6 +184,11 @@ export function SiteSearch() {
                     >
                       <span>
                         {h.label}
+                        {h.matchedKeyword && (
+                          <span className="ml-sm text-xs text-tertiary">
+                            Dùng khi: {h.matchedKeyword}
+                          </span>
+                        )}
                         {h.matchedAlias && (
                           <span className="ml-sm text-xs text-tertiary">
                             Tên khác: {h.matchedAlias}

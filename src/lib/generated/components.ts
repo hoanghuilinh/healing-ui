@@ -4,6 +4,8 @@ export type ComponentEntry = {
   name: string
   slug: string
   aliases: readonly string[]
+  /** Từ khoá theo việc (mục 16 của bảng), chỉ cho search. */
+  keywords: readonly string[]
   category: string
   group: "components" | "ai"
   /** Có trang docs (src/app/docs/components/<slug>). Không có thì sidebar ghi "Coming soon". */
@@ -15,6 +17,11 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "name": "Accordion",
     "slug": "accordion",
     "aliases": [],
+    "keywords": [
+      "câu hỏi thường gặp",
+      "faq",
+      "mở rộng nhiều mục"
+    ],
     "category": "Layout",
     "group": "components",
     "hasPage": false
@@ -25,6 +32,11 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "aliases": [
       "Callout",
       "Inline message"
+    ],
+    "keywords": [
+      "thông báo trong trang",
+      "cảnh báo",
+      "lỗi form"
     ],
     "category": "Feedback",
     "group": "components",
@@ -38,6 +50,12 @@ export const COMPONENTS: readonly ComponentEntry[] = [
       "Status modal",
       "Alert Dialog"
     ],
+    "keywords": [
+      "xác nhận xoá",
+      "xác nhận",
+      "hỏi lại",
+      "confirm delete"
+    ],
     "category": "Overlays",
     "group": "components",
     "hasPage": false
@@ -49,6 +67,7 @@ export const COMPONENTS: readonly ComponentEntry[] = [
       "Image ratio",
       "Aspect Ratio"
     ],
+    "keywords": [],
     "category": "Media",
     "group": "components",
     "hasPage": false
@@ -59,6 +78,7 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "aliases": [
       "AI message"
     ],
+    "keywords": [],
     "category": "AI Elements",
     "group": "ai",
     "hasPage": false
@@ -69,6 +89,7 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "aliases": [
       "File chip"
     ],
+    "keywords": [],
     "category": "AI Elements",
     "group": "ai",
     "hasPage": false
@@ -77,6 +98,7 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "name": "Audio player",
     "slug": "audio-player",
     "aliases": [],
+    "keywords": [],
     "category": "Media",
     "group": "components",
     "hasPage": false
@@ -85,6 +107,10 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "name": "Avatar",
     "slug": "avatar",
     "aliases": [],
+    "keywords": [
+      "ảnh đại diện",
+      "profile picture"
+    ],
     "category": "Data display",
     "group": "components",
     "hasPage": false
@@ -97,6 +123,11 @@ export const COMPONENTS: readonly ComponentEntry[] = [
       "Label",
       "Pill"
     ],
+    "keywords": [
+      "nhãn",
+      "trạng thái ngắn",
+      "label nhỏ"
+    ],
     "category": "Data display",
     "group": "components",
     "hasPage": true
@@ -105,6 +136,7 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "name": "Badge duo",
     "slug": "badge-duo",
     "aliases": [],
+    "keywords": [],
     "category": "Data display",
     "group": "components",
     "hasPage": true
@@ -113,6 +145,7 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "name": "Badge group",
     "slug": "badge-group",
     "aliases": [],
+    "keywords": [],
     "category": "Data display",
     "group": "components",
     "hasPage": true
@@ -122,6 +155,10 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "slug": "breadcrumb",
     "aliases": [
       "Breadcrumbs"
+    ],
+    "keywords": [
+      "đường dẫn trang",
+      "đang ở đâu"
     ],
     "category": "Navigation",
     "group": "components",
@@ -133,6 +170,7 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "aliases": [
       "Message bubble"
     ],
+    "keywords": [],
     "category": "Data display",
     "group": "components",
     "hasPage": false
@@ -141,6 +179,13 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "name": "Button",
     "slug": "button",
     "aliases": [],
+    "keywords": [
+      "nút",
+      "gửi",
+      "lưu",
+      "submit",
+      "call to action"
+    ],
     "category": "Actions",
     "group": "components",
     "hasPage": true
@@ -151,6 +196,7 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "aliases": [
       "Button Group"
     ],
+    "keywords": [],
     "category": "Actions",
     "group": "components",
     "hasPage": false
@@ -160,6 +206,10 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "slug": "calendar",
     "aliases": [
       "Date grid"
+    ],
+    "keywords": [
+      "chọn ngày",
+      "lịch tháng"
     ],
     "category": "Forms",
     "group": "components",
@@ -172,6 +222,10 @@ export const COMPONENTS: readonly ComponentEntry[] = [
       "Panel",
       "Tile"
     ],
+    "keywords": [
+      "thẻ",
+      "khối nội dung"
+    ],
     "category": "Layout",
     "group": "components",
     "hasPage": false
@@ -182,6 +236,11 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "aliases": [
       "Slider (ảnh)"
     ],
+    "keywords": [
+      "trình chiếu ảnh",
+      "slider ảnh",
+      "slideshow"
+    ],
     "category": "Media",
     "group": "components",
     "hasPage": false
@@ -190,6 +249,7 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "name": "Chain of thought",
     "slug": "chain-of-thought",
     "aliases": [],
+    "keywords": [],
     "category": "AI Elements",
     "group": "ai",
     "hasPage": false
@@ -198,6 +258,7 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "name": "Chart",
     "slug": "chart",
     "aliases": [],
+    "keywords": [],
     "category": "Data display",
     "group": "components",
     "hasPage": false
@@ -206,6 +267,7 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "name": "Chat",
     "slug": "chat",
     "aliases": [],
+    "keywords": [],
     "category": "AI Elements",
     "group": "ai",
     "hasPage": false
@@ -214,6 +276,11 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "name": "Checkbox",
     "slug": "checkbox",
     "aliases": [],
+    "keywords": [
+      "đánh dấu",
+      "đồng ý điều khoản",
+      "chọn nhiều"
+    ],
     "category": "Forms",
     "group": "components",
     "hasPage": false
@@ -222,6 +289,7 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "name": "Checkbox group",
     "slug": "checkbox-group",
     "aliases": [],
+    "keywords": [],
     "category": "Forms",
     "group": "components",
     "hasPage": false
@@ -230,6 +298,7 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "name": "Checkpoint",
     "slug": "checkpoint",
     "aliases": [],
+    "keywords": [],
     "category": "AI Elements",
     "group": "ai",
     "hasPage": false
@@ -241,6 +310,7 @@ export const COMPONENTS: readonly ComponentEntry[] = [
       "Filter chip",
       "Choice chip"
     ],
+    "keywords": [],
     "category": "Forms",
     "group": "components",
     "hasPage": false
@@ -254,6 +324,7 @@ export const COMPONENTS: readonly ComponentEntry[] = [
       "Switch card",
       "Selectable card"
     ],
+    "keywords": [],
     "category": "Forms",
     "group": "components",
     "hasPage": false
@@ -265,6 +336,11 @@ export const COMPONENTS: readonly ComponentEntry[] = [
       "Code snippet",
       "Code Block"
     ],
+    "keywords": [
+      "đoạn mã",
+      "hiển thị code",
+      "copy code"
+    ],
     "category": "Data display",
     "group": "components",
     "hasPage": false
@@ -275,6 +351,7 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "aliases": [
       "Disclosure"
     ],
+    "keywords": [],
     "category": "Layout",
     "group": "components",
     "hasPage": false
@@ -283,6 +360,7 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "name": "Color picker",
     "slug": "color-picker",
     "aliases": [],
+    "keywords": [],
     "category": "Forms",
     "group": "components",
     "hasPage": false
@@ -292,6 +370,11 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "slug": "combobox",
     "aliases": [
       "Autocomplete"
+    ],
+    "keywords": [
+      "tìm và chọn",
+      "chọn có gõ",
+      "gợi ý khi gõ"
     ],
     "category": "Forms",
     "group": "components",
@@ -305,6 +388,11 @@ export const COMPONENTS: readonly ComponentEntry[] = [
       "Cmd+K",
       "Command"
     ],
+    "keywords": [
+      "bảng lệnh",
+      "command palette",
+      "phím tắt tìm"
+    ],
     "category": "Overlays",
     "group": "components",
     "hasPage": false
@@ -313,6 +401,7 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "name": "Confirmation",
     "slug": "confirmation",
     "aliases": [],
+    "keywords": [],
     "category": "AI Elements",
     "group": "ai",
     "hasPage": false
@@ -321,6 +410,7 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "name": "Context",
     "slug": "context",
     "aliases": [],
+    "keywords": [],
     "category": "AI Elements",
     "group": "ai",
     "hasPage": false
@@ -332,6 +422,10 @@ export const COMPONENTS: readonly ComponentEntry[] = [
       "Right-click menu",
       "Context Menu"
     ],
+    "keywords": [
+      "chuột phải",
+      "right click"
+    ],
     "category": "Overlays",
     "group": "components",
     "hasPage": false
@@ -340,6 +434,10 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "name": "Count badge",
     "slug": "count-badge",
     "aliases": [],
+    "keywords": [
+      "số đếm",
+      "số thông báo chưa đọc"
+    ],
     "category": "Data display",
     "group": "components",
     "hasPage": true
@@ -350,6 +448,7 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "aliases": [
       "Date field"
     ],
+    "keywords": [],
     "category": "Forms",
     "group": "components",
     "hasPage": false
@@ -359,6 +458,12 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "slug": "date-picker",
     "aliases": [
       "Date Picker"
+    ],
+    "keywords": [
+      "chọn ngày",
+      "ngày sinh",
+      "khoảng ngày",
+      "date range"
     ],
     "category": "Forms",
     "group": "components",
@@ -370,6 +475,7 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "aliases": [
       "Key value list"
     ],
+    "keywords": [],
     "category": "Data display",
     "group": "components",
     "hasPage": false
@@ -379,6 +485,11 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "slug": "dialog",
     "aliases": [
       "Modal"
+    ],
+    "keywords": [
+      "hộp thoại",
+      "cửa sổ nổi",
+      "popup"
     ],
     "category": "Overlays",
     "group": "components",
@@ -391,6 +502,7 @@ export const COMPONENTS: readonly ComponentEntry[] = [
       "RTL",
       "Direction"
     ],
+    "keywords": [],
     "category": "Foundations, utility",
     "group": "components",
     "hasPage": false
@@ -399,6 +511,7 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "name": "Dot",
     "slug": "dot",
     "aliases": [],
+    "keywords": [],
     "category": "Data display",
     "group": "components",
     "hasPage": true
@@ -413,6 +526,12 @@ export const COMPONENTS: readonly ComponentEntry[] = [
       "Offcanvas",
       "Sheet, Drawer"
     ],
+    "keywords": [
+      "ngăn kéo",
+      "bảng trượt",
+      "bottom sheet",
+      "side panel"
+    ],
     "category": "Overlays",
     "group": "components",
     "hasPage": false
@@ -423,6 +542,11 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "aliases": [
       "Empty",
       "Zero state"
+    ],
+    "keywords": [
+      "không có dữ liệu",
+      "danh sách trống",
+      "no results"
     ],
     "category": "Feedback",
     "group": "components",
@@ -435,6 +559,7 @@ export const COMPONENTS: readonly ComponentEntry[] = [
       "Scheduler",
       "Big calendar"
     ],
+    "keywords": [],
     "category": "Forms",
     "group": "components",
     "hasPage": false
@@ -445,6 +570,7 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "aliases": [
       "Icon tile"
     ],
+    "keywords": [],
     "category": "Foundations, utility",
     "group": "components",
     "hasPage": false
@@ -456,6 +582,12 @@ export const COMPONENTS: readonly ComponentEntry[] = [
       "Form field",
       "Form item"
     ],
+    "keywords": [
+      "ô form",
+      "nhãn và gợi ý",
+      "lỗi nhập",
+      "form field"
+    ],
     "category": "Forms",
     "group": "components",
     "hasPage": false
@@ -464,6 +596,7 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "name": "File tree",
     "slug": "file-tree",
     "aliases": [],
+    "keywords": [],
     "category": "AI Elements",
     "group": "ai",
     "hasPage": false
@@ -474,6 +607,11 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "aliases": [
       "Dropzone",
       "File input"
+    ],
+    "keywords": [
+      "tải tệp lên",
+      "kéo thả tệp",
+      "dropzone"
     ],
     "category": "Forms",
     "group": "components",
@@ -486,6 +624,10 @@ export const COMPONENTS: readonly ComponentEntry[] = [
       "Preview card",
       "Hover Card"
     ],
+    "keywords": [
+      "xem trước khi rê chuột",
+      "preview"
+    ],
     "category": "Overlays",
     "group": "components",
     "hasPage": false
@@ -496,6 +638,11 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "aliases": [
       "Icon-only button"
     ],
+    "keywords": [
+      "nút icon",
+      "nút đóng",
+      "close"
+    ],
     "category": "Actions",
     "group": "components",
     "hasPage": true
@@ -504,6 +651,7 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "name": "Icon button group",
     "slug": "icon-button-group",
     "aliases": [],
+    "keywords": [],
     "category": "Actions",
     "group": "components",
     "hasPage": true
@@ -512,6 +660,7 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "name": "Inline citation",
     "slug": "inline-citation",
     "aliases": [],
+    "keywords": [],
     "category": "AI Elements",
     "group": "ai",
     "hasPage": false
@@ -522,6 +671,13 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "aliases": [
       "Text field",
       "Text input"
+    ],
+    "keywords": [
+      "ô nhập",
+      "ô chữ",
+      "mật khẩu",
+      "email",
+      "text field"
     ],
     "category": "Forms",
     "group": "components",
@@ -534,6 +690,7 @@ export const COMPONENTS: readonly ComponentEntry[] = [
       "Input addon",
       "Input Group"
     ],
+    "keywords": [],
     "category": "Forms",
     "group": "components",
     "hasPage": false
@@ -546,6 +703,11 @@ export const COMPONENTS: readonly ComponentEntry[] = [
       "PIN input",
       "One-time code"
     ],
+    "keywords": [
+      "mã xác thực",
+      "mã một lần",
+      "verification code"
+    ],
     "category": "Forms",
     "group": "components",
     "hasPage": false
@@ -557,6 +719,10 @@ export const COMPONENTS: readonly ComponentEntry[] = [
       "Keyboard key",
       "Shortcut"
     ],
+    "keywords": [
+      "phím tắt",
+      "keyboard shortcut"
+    ],
     "category": "Data display",
     "group": "components",
     "hasPage": false
@@ -565,6 +731,7 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "name": "Label",
     "slug": "label",
     "aliases": [],
+    "keywords": [],
     "category": "Forms",
     "group": "components",
     "hasPage": false
@@ -574,6 +741,10 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "slug": "link",
     "aliases": [
       "Text link"
+    ],
+    "keywords": [
+      "liên kết",
+      "đường link"
     ],
     "category": "Actions",
     "group": "components",
@@ -587,6 +758,7 @@ export const COMPONENTS: readonly ComponentEntry[] = [
       "List item",
       "Row"
     ],
+    "keywords": [],
     "category": "Data display",
     "group": "components",
     "hasPage": false
@@ -597,6 +769,7 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "aliases": [
       "System message"
     ],
+    "keywords": [],
     "category": "Data display",
     "group": "components",
     "hasPage": false
@@ -609,6 +782,11 @@ export const COMPONENTS: readonly ComponentEntry[] = [
       "Action menu",
       "Dropdown Menu"
     ],
+    "keywords": [
+      "menu thả xuống",
+      "thêm hành động",
+      "more actions"
+    ],
     "category": "Overlays",
     "group": "components",
     "hasPage": false
@@ -617,6 +795,7 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "name": "Menubar",
     "slug": "menubar",
     "aliases": [],
+    "keywords": [],
     "category": "Navigation",
     "group": "components",
     "hasPage": false
@@ -625,6 +804,10 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "name": "Message",
     "slug": "message",
     "aliases": [],
+    "keywords": [
+      "tin nhắn chat",
+      "hội thoại ai"
+    ],
     "category": "Data display",
     "group": "components",
     "hasPage": false
@@ -635,6 +818,7 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "aliases": [
       "Message Scroller"
     ],
+    "keywords": [],
     "category": "Data display",
     "group": "components",
     "hasPage": false
@@ -645,6 +829,7 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "aliases": [
       "Gauge"
     ],
+    "keywords": [],
     "category": "Data display",
     "group": "components",
     "hasPage": false
@@ -657,6 +842,7 @@ export const COMPONENTS: readonly ComponentEntry[] = [
       "Statistic",
       "KPI"
     ],
+    "keywords": [],
     "category": "Data display",
     "group": "components",
     "hasPage": false
@@ -665,6 +851,7 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "name": "Model selector",
     "slug": "model-selector",
     "aliases": [],
+    "keywords": [],
     "category": "AI Elements",
     "group": "ai",
     "hasPage": false
@@ -675,6 +862,7 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "aliases": [
       "Native Select"
     ],
+    "keywords": [],
     "category": "Forms",
     "group": "components",
     "hasPage": false
@@ -687,6 +875,11 @@ export const COMPONENTS: readonly ComponentEntry[] = [
       "Header navigation",
       "Navigation Menu"
     ],
+    "keywords": [
+      "menu điều hướng",
+      "mega menu",
+      "thanh menu web"
+    ],
     "category": "Navigation",
     "group": "components",
     "hasPage": false
@@ -698,6 +891,12 @@ export const COMPONENTS: readonly ComponentEntry[] = [
       "Number field",
       "Stepper"
     ],
+    "keywords": [
+      "ô số",
+      "tăng giảm số",
+      "stepper",
+      "số lượng"
+    ],
     "category": "Forms",
     "group": "components",
     "hasPage": false
@@ -706,6 +905,11 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "name": "Pagination",
     "slug": "pagination",
     "aliases": [],
+    "keywords": [
+      "phân trang",
+      "trang sau",
+      "trang trước"
+    ],
     "category": "Navigation",
     "group": "components",
     "hasPage": false
@@ -714,6 +918,7 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "name": "Plan",
     "slug": "plan",
     "aliases": [],
+    "keywords": [],
     "category": "AI Elements",
     "group": "ai",
     "hasPage": false
@@ -722,6 +927,11 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "name": "Popover",
     "slug": "popover",
     "aliases": [],
+    "keywords": [
+      "khung nổi",
+      "bảng nổi",
+      "nội dung phụ"
+    ],
     "category": "Overlays",
     "group": "components",
     "hasPage": false
@@ -733,6 +943,11 @@ export const COMPONENTS: readonly ComponentEntry[] = [
       "Progress bar",
       "Progress circle"
     ],
+    "keywords": [
+      "tiến độ",
+      "đang tải phần trăm",
+      "upload progress"
+    ],
     "category": "Feedback",
     "group": "components",
     "hasPage": false
@@ -743,6 +958,11 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "aliases": [
       "Chat input"
     ],
+    "keywords": [
+      "ô chat",
+      "ô hỏi ai",
+      "gửi tin nhắn"
+    ],
     "category": "AI Elements",
     "group": "ai",
     "hasPage": false
@@ -751,6 +971,7 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "name": "Questionnaire",
     "slug": "questionnaire",
     "aliases": [],
+    "keywords": [],
     "category": "AI Elements",
     "group": "ai",
     "hasPage": false
@@ -759,6 +980,7 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "name": "Queue",
     "slug": "queue",
     "aliases": [],
+    "keywords": [],
     "category": "AI Elements",
     "group": "ai",
     "hasPage": false
@@ -769,6 +991,10 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "aliases": [
       "Radio",
       "Radio Group"
+    ],
+    "keywords": [
+      "chọn một",
+      "lựa chọn duy nhất"
     ],
     "category": "Forms",
     "group": "components",
@@ -781,6 +1007,11 @@ export const COMPONENTS: readonly ComponentEntry[] = [
       "Rate",
       "Star rating"
     ],
+    "keywords": [
+      "đánh giá sao",
+      "chấm điểm",
+      "stars"
+    ],
     "category": "Forms",
     "group": "components",
     "hasPage": false
@@ -789,6 +1020,7 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "name": "Reasoning",
     "slug": "reasoning",
     "aliases": [],
+    "keywords": [],
     "category": "AI Elements",
     "group": "ai",
     "hasPage": false
@@ -800,6 +1032,7 @@ export const COMPONENTS: readonly ComponentEntry[] = [
       "Split pane",
       "Splitter"
     ],
+    "keywords": [],
     "category": "Layout",
     "group": "components",
     "hasPage": false
@@ -810,6 +1043,11 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "aliases": [
       "Text editor",
       "WYSIWYG"
+    ],
+    "keywords": [
+      "soạn thảo",
+      "định dạng chữ",
+      "wysiwyg"
     ],
     "category": "Forms",
     "group": "components",
@@ -822,6 +1060,7 @@ export const COMPONENTS: readonly ComponentEntry[] = [
       "Scrollbar",
       "Scroll Area"
     ],
+    "keywords": [],
     "category": "Layout",
     "group": "components",
     "hasPage": false
@@ -831,6 +1070,10 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "slug": "segmented-control",
     "aliases": [
       "Segmented button"
+    ],
+    "keywords": [
+      "chuyển chế độ xem",
+      "nhóm nút chọn"
     ],
     "category": "Forms",
     "group": "components",
@@ -843,6 +1086,10 @@ export const COMPONENTS: readonly ComponentEntry[] = [
       "Dropdown",
       "Picker"
     ],
+    "keywords": [
+      "chọn từ danh sách",
+      "dropdown chọn"
+    ],
     "category": "Forms",
     "group": "components",
     "hasPage": false
@@ -853,6 +1100,11 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "aliases": [
       "Divider",
       "Rule"
+    ],
+    "keywords": [
+      "đường kẻ",
+      "chia cách",
+      "divider"
     ],
     "category": "Layout",
     "group": "components",
@@ -865,6 +1117,11 @@ export const COMPONENTS: readonly ComponentEntry[] = [
       "Side navigation",
       "Navigation rail"
     ],
+    "keywords": [
+      "thanh bên",
+      "điều hướng bên trái",
+      "side nav"
+    ],
     "category": "Navigation",
     "group": "components",
     "hasPage": false
@@ -874,6 +1131,10 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "slug": "skeleton",
     "aliases": [
       "Placeholder"
+    ],
+    "keywords": [
+      "khung chờ tải",
+      "placeholder đang tải"
     ],
     "category": "Feedback",
     "group": "components",
@@ -885,6 +1146,7 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "aliases": [
       "Skip to content"
     ],
+    "keywords": [],
     "category": "Actions",
     "group": "components",
     "hasPage": false
@@ -895,6 +1157,11 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "aliases": [
       "Range"
     ],
+    "keywords": [
+      "thanh kéo",
+      "chọn khoảng giá",
+      "range"
+    ],
     "category": "Forms",
     "group": "components",
     "hasPage": false
@@ -903,6 +1170,7 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "name": "Sources",
     "slug": "sources",
     "aliases": [],
+    "keywords": [],
     "category": "AI Elements",
     "group": "ai",
     "hasPage": false
@@ -914,6 +1182,11 @@ export const COMPONENTS: readonly ComponentEntry[] = [
       "Loading indicator",
       "Loader"
     ],
+    "keywords": [
+      "đang tải",
+      "loading",
+      "chờ"
+    ],
     "category": "Feedback",
     "group": "components",
     "hasPage": false
@@ -922,6 +1195,7 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "name": "Stack trace",
     "slug": "stack-trace",
     "aliases": [],
+    "keywords": [],
     "category": "AI Elements",
     "group": "ai",
     "hasPage": false
@@ -930,6 +1204,7 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "name": "Status badge",
     "slug": "status-badge",
     "aliases": [],
+    "keywords": [],
     "category": "Data display",
     "group": "components",
     "hasPage": true
@@ -942,6 +1217,11 @@ export const COMPONENTS: readonly ComponentEntry[] = [
       "Progress steps",
       "Wizard"
     ],
+    "keywords": [
+      "các bước",
+      "quy trình nhiều bước",
+      "wizard"
+    ],
     "category": "Navigation",
     "group": "components",
     "hasPage": false
@@ -950,6 +1230,7 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "name": "Subagent",
     "slug": "subagent",
     "aliases": [],
+    "keywords": [],
     "category": "AI Elements",
     "group": "ai",
     "hasPage": false
@@ -960,6 +1241,10 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "aliases": [
       "Toggle switch"
     ],
+    "keywords": [
+      "bật tắt",
+      "toggle setting"
+    ],
     "category": "Forms",
     "group": "components",
     "hasPage": false
@@ -968,6 +1253,11 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "name": "Table",
     "slug": "table",
     "aliases": [],
+    "keywords": [
+      "bảng dữ liệu",
+      "data table",
+      "danh sách cột"
+    ],
     "category": "Data display",
     "group": "components",
     "hasPage": false
@@ -979,6 +1269,11 @@ export const COMPONENTS: readonly ComponentEntry[] = [
       "Tab list",
       "Tab bar"
     ],
+    "keywords": [
+      "thẻ chuyển",
+      "chuyển nội dung",
+      "tab bar"
+    ],
     "category": "Navigation",
     "group": "components",
     "hasPage": false
@@ -989,6 +1284,7 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "aliases": [
       "Removable chip"
     ],
+    "keywords": [],
     "category": "Forms",
     "group": "components",
     "hasPage": false
@@ -1000,6 +1296,10 @@ export const COMPONENTS: readonly ComponentEntry[] = [
       "Tags input",
       "Chips input"
     ],
+    "keywords": [
+      "nhập nhiều thẻ",
+      "nhập nhiều email"
+    ],
     "category": "Forms",
     "group": "components",
     "hasPage": false
@@ -1008,6 +1308,7 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "name": "Task",
     "slug": "task",
     "aliases": [],
+    "keywords": [],
     "category": "AI Elements",
     "group": "ai",
     "hasPage": false
@@ -1016,6 +1317,7 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "name": "Terminal",
     "slug": "terminal",
     "aliases": [],
+    "keywords": [],
     "category": "AI Elements",
     "group": "ai",
     "hasPage": false
@@ -1024,6 +1326,7 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "name": "Test results",
     "slug": "test-results",
     "aliases": [],
+    "keywords": [],
     "category": "AI Elements",
     "group": "ai",
     "hasPage": false
@@ -1033,6 +1336,11 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "slug": "textarea",
     "aliases": [
       "Multi-line text"
+    ],
+    "keywords": [
+      "ô nhập nhiều dòng",
+      "nhận xét",
+      "ghi chú"
     ],
     "category": "Forms",
     "group": "components",
@@ -1044,6 +1352,9 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "aliases": [
       "Time input"
     ],
+    "keywords": [
+      "chọn giờ"
+    ],
     "category": "Forms",
     "group": "components",
     "hasPage": false
@@ -1053,6 +1364,10 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "slug": "timeline",
     "aliases": [
       "Activity feed"
+    ],
+    "keywords": [
+      "dòng thời gian",
+      "lịch sử hoạt động"
     ],
     "category": "Data display",
     "group": "components",
@@ -1066,6 +1381,11 @@ export const COMPONENTS: readonly ComponentEntry[] = [
       "Snackbar",
       "Notification"
     ],
+    "keywords": [
+      "thông báo nhanh",
+      "đã lưu",
+      "thông báo nổi"
+    ],
     "category": "Feedback",
     "group": "components",
     "hasPage": false
@@ -1075,6 +1395,11 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "slug": "toggle",
     "aliases": [
       "Toggle button"
+    ],
+    "keywords": [
+      "nút bật tắt",
+      "in đậm",
+      "bold"
     ],
     "category": "Actions",
     "group": "components",
@@ -1086,6 +1411,7 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "aliases": [
       "Toggle Group"
     ],
+    "keywords": [],
     "category": "Actions",
     "group": "components",
     "hasPage": false
@@ -1094,6 +1420,7 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "name": "Tool",
     "slug": "tool",
     "aliases": [],
+    "keywords": [],
     "category": "AI Elements",
     "group": "ai",
     "hasPage": false
@@ -1102,6 +1429,7 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "name": "Toolbar",
     "slug": "toolbar",
     "aliases": [],
+    "keywords": [],
     "category": "Layout",
     "group": "components",
     "hasPage": false
@@ -1110,6 +1438,11 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "name": "Tooltip",
     "slug": "tooltip",
     "aliases": [],
+    "keywords": [
+      "gợi ý khi rê chuột",
+      "chú thích nhỏ",
+      "hint"
+    ],
     "category": "Overlays",
     "group": "components",
     "hasPage": false
@@ -1122,6 +1455,11 @@ export const COMPONENTS: readonly ComponentEntry[] = [
       "Spotlight",
       "Onboarding tip"
     ],
+    "keywords": [
+      "hướng dẫn lần đầu",
+      "onboarding",
+      "giới thiệu tính năng"
+    ],
     "category": "Overlays",
     "group": "components",
     "hasPage": false
@@ -1130,6 +1468,7 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "name": "Trace",
     "slug": "trace",
     "aliases": [],
+    "keywords": [],
     "category": "AI Elements",
     "group": "ai",
     "hasPage": false
@@ -1140,6 +1479,10 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "aliases": [
       "Tree"
     ],
+    "keywords": [
+      "cây thư mục",
+      "danh sách lồng nhau"
+    ],
     "category": "Navigation",
     "group": "components",
     "hasPage": false
@@ -1148,6 +1491,7 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "name": "Video player",
     "slug": "video-player",
     "aliases": [],
+    "keywords": [],
     "category": "Media",
     "group": "components",
     "hasPage": false

@@ -255,3 +255,69 @@ Calendar (lưới ngày, publish riêng), Collapsible, Hover card, Input group, 
 | Activity feed và Timeline | Timeline (Activity feed là Blocks) |
 | Button group item (`current`) và Segmented control | Segmented control |
 | Button utility và Icon button (nhỏ) | Icon button (cần xem sâu) |
+
+## 16. Từ khoá theo việc (search, thêm 13/12/2026)
+
+Người mới thường tìm theo việc cần làm, không theo tên component. Search Cmd+K đọc mục này (qua `pnpm mapping:build`); kết quả hiện "Dùng khi: …". Từ khoá viết thường, tiếng Việt có dấu và tiếng Anh; không cần lặp tên hay alias đã có ở bảng trên. Tên ở cột Component phải trùng tên Healing UI, sai thì `mapping:build` dừng.
+
+| Component | Từ khoá |
+|---|---|
+| Accordion | câu hỏi thường gặp, faq, mở rộng nhiều mục |
+| Alert | thông báo trong trang, cảnh báo, lỗi form |
+| Alert dialog | xác nhận xoá, xác nhận, hỏi lại, confirm delete |
+| Avatar | ảnh đại diện, profile picture |
+| Badge | nhãn, trạng thái ngắn, label nhỏ |
+| Breadcrumb | đường dẫn trang, đang ở đâu |
+| Button | nút, gửi, lưu, submit, call to action |
+| Calendar | chọn ngày, lịch tháng |
+| Card | thẻ, khối nội dung |
+| Carousel | trình chiếu ảnh, slider ảnh, slideshow |
+| Checkbox | đánh dấu, đồng ý điều khoản, chọn nhiều |
+| Code block | đoạn mã, hiển thị code, copy code |
+| Combobox | tìm và chọn, chọn có gõ, gợi ý khi gõ |
+| Command menu | bảng lệnh, command palette, phím tắt tìm |
+| Context menu | chuột phải, right click |
+| Count badge | số đếm, số thông báo chưa đọc |
+| Date picker | chọn ngày, ngày sinh, khoảng ngày, date range |
+| Dialog | hộp thoại, cửa sổ nổi, popup |
+| Drawer | ngăn kéo, bảng trượt, bottom sheet, side panel |
+| Empty state | không có dữ liệu, danh sách trống, no results |
+| Field | ô form, nhãn và gợi ý, lỗi nhập, form field |
+| File upload | tải tệp lên, kéo thả tệp, dropzone |
+| Hover card | xem trước khi rê chuột, preview |
+| Icon button | nút icon, nút đóng, close |
+| Input | ô nhập, ô chữ, mật khẩu, email, text field |
+| Input OTP | mã xác thực, mã một lần, verification code |
+| Kbd | phím tắt, keyboard shortcut |
+| Link | liên kết, đường link |
+| Menu | menu thả xuống, thêm hành động, more actions |
+| Navigation menu | menu điều hướng, mega menu, thanh menu web |
+| Number input | ô số, tăng giảm số, stepper, số lượng |
+| Pagination | phân trang, trang sau, trang trước |
+| Popover | khung nổi, bảng nổi, nội dung phụ |
+| Progress | tiến độ, đang tải phần trăm, upload progress |
+| Radio group | chọn một, lựa chọn duy nhất |
+| Rating | đánh giá sao, chấm điểm, stars |
+| Rich text editor | soạn thảo, định dạng chữ, wysiwyg |
+| Segmented control | chuyển chế độ xem, nhóm nút chọn |
+| Select | chọn từ danh sách, dropdown chọn |
+| Separator | đường kẻ, chia cách, divider |
+| Sidebar | thanh bên, điều hướng bên trái, side nav |
+| Skeleton | khung chờ tải, placeholder đang tải |
+| Slider | thanh kéo, chọn khoảng giá, range |
+| Spinner | đang tải, loading, chờ |
+| Steps | các bước, quy trình nhiều bước, wizard |
+| Switch | bật tắt, toggle setting |
+| Table | bảng dữ liệu, data table, danh sách cột |
+| Tabs | thẻ chuyển, chuyển nội dung, tab bar |
+| Tag input | nhập nhiều thẻ, nhập nhiều email |
+| Textarea | ô nhập nhiều dòng, nhận xét, ghi chú |
+| Time picker | chọn giờ |
+| Timeline | dòng thời gian, lịch sử hoạt động |
+| Toast | thông báo nhanh, đã lưu, thông báo nổi |
+| Toggle | nút bật tắt, in đậm, bold |
+| Tooltip | gợi ý khi rê chuột, chú thích nhỏ, hint |
+| Tour | hướng dẫn lần đầu, onboarding, giới thiệu tính năng |
+| Tree view | cây thư mục, danh sách lồng nhau |
+| Prompt input | ô chat, ô hỏi ai, gửi tin nhắn |
+| Message | tin nhắn chat, hội thoại ai |
