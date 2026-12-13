@@ -273,3 +273,26 @@ for (const path of [
     expect(wrong).toEqual([])
   })
 }
+
+// Trang Shadows, mục Backdrop blur: ảnh so tắt blur nên kiểm bằng giá trị tính được. Mỗi ô phải blur đúng
+// bằng giá trị token nó ghi (lớp kính đặt blur(var(--blur-…)) trong style), và đủ 4 token sm, md, lg, xl.
+test("visual: blur trang Shadows đúng token", async ({ page }) => {
+  await page.goto("/docs/shadows")
+  const tiles = await page.evaluate(() => {
+    const root = getComputedStyle(document.documentElement)
+    return [
+      ...document.querySelectorAll<HTMLElement>(
+        'section[aria-labelledby="g-Backdrop blur"] li span[style]'
+      ),
+    ].map((el) => {
+      const token = el.style.backdropFilter.match(/var\((--[a-z0-9-]+)\)/)?.[1] ?? ""
+      return {
+        token,
+        computed: getComputedStyle(el).backdropFilter,
+        want: `blur(${root.getPropertyValue(token).trim()})`,
+      }
+    })
+  })
+  expect(tiles.map((t) => t.token)).toEqual(["--blur-sm", "--blur-md", "--blur-lg", "--blur-xl"])
+  expect(tiles.filter((t) => t.computed !== t.want)).toEqual([])
+})
