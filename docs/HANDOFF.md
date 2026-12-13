@@ -44,6 +44,7 @@ Cập nhật 12/12/2026 (phiên 7).
   - Figma CS-019: dòng `Code: https://healing-ui.vercel.app/docs/button` cuối description Button.
   - `docs/lessons.md`: bài học Figma, code, kiểm thử, GitHub, cách làm việc; đọc đầu mỗi phiên.
   - `.claude/settings.json` (PR #14, Linh merge): Claude được merge PR, chuyển ready, đẩy nhánh `claude/*`.
+- **Trang chủ (13/12/2026, nhánh `claude/trang-chu`):** `src/app/page.tsx` có câu giới thiệu, 3 con số và danh sách component Stable. Tất cả đọc lúc build từ `DOCS_NAV`, `docs/figma-map.md` (cột Trạng thái) và `tokens/brand.json`, không gõ tay. Build dừng nếu `DOCS_NAV` có component mà figma-map không có dòng.
 - Phiên 11/12/2026 (phiên 1): tách bộ khởi động v04 thành tài liệu; rà Figma; `docs/figma-map.md` 396 dòng Planned; `FIGMA_FEEDBACK.md` 12 mục (6 đã sửa).
 
 ## Quyết định đã chốt
