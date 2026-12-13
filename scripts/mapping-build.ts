@@ -33,6 +33,8 @@ type Entry = {
   keywords: string[]
   category: string
   group: "components" | "ai"
+  /** Cột "Figma hiện tại" có node id: component đã có set trong Figma. */
+  hasFigmaSet?: boolean
 }
 
 const slugify = (s: string) =>
@@ -72,7 +74,7 @@ for (const line of md.split("\n")) {
   const cells = line.split("|").slice(1, -1).map((c) => c.trim())
   if (cells.length < 11 || cells[0] === "shadcn" || /^-+$/.test(cells[0]))
     continue
-  const [sc, healing, alias, , , , status] = cells
+  const [sc, healing, alias, figma, , , status] = cells
   if (SKIP_STATUS.test(status)) continue
   const group = index === 10 ? "ai" : "components"
 
@@ -105,6 +107,7 @@ for (const line of md.split("\n")) {
       keywords: [],
       category,
       group,
+      hasFigmaSet: /\d+:\d+/.test(figma),
     })
   }
 }
@@ -136,10 +139,21 @@ if (unknown.length) {
   process.exit(1)
 }
 for (const e of entries) e.keywords = keywordsOf.get(e.name) ?? []
+// Cảnh báo (không dừng): đã có set Figma mà mục 16 chưa có từ khoá, để bảng và dòng "Từ khoá:" trong Figma không lệch dần.
+const noKeywords = entries.filter((e) => e.hasFigmaSet && !e.keywords.length)
+if (noKeywords.length)
+  console.warn(
+    `mapping-build: cảnh báo, ${noKeywords.length} component có set Figma nhưng mục 16 chưa có từ khoá: ${noKeywords.map((e) => e.name).join(", ")}`
+  )
 
 entries.sort((a, b) => a.name.localeCompare(b.name, "en"))
 const withPage = entries.map((e) => ({
-  ...e,
+  name: e.name,
+  slug: e.slug,
+  aliases: e.aliases,
+  keywords: e.keywords,
+  category: e.category,
+  group: e.group,
   hasPage: existsSync(`src/app/docs/components/${e.slug}/page.tsx`),
 }))
 
