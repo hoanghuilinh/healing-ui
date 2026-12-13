@@ -40,8 +40,14 @@ const items = spec.rows.map(
     }
   }
 )
-for (const q of spec.questions ?? [])
-  items.push({ id: q.id, label: q.label, n: q.note, f: null, c: null })
+// Câu hỏi: object {id, label, note} hoặc chuỗi (icon-button.json dùng chuỗi; trước đây hiện "undefined").
+type Question = string | { id: string; label: string; note?: string }
+for (const [i, q] of ((spec.questions ?? []) as Question[]).entries())
+  items.push(
+    typeof q === "string"
+      ? { id: `q${i + 1}`, label: q, n: "", f: null, c: null }
+      : { id: q.id, label: q.label, n: q.note ?? "", f: null, c: null }
+  )
 
 // Hiệu ứng ảnh so tự động không kiểm (tests/visual.spec.ts tắt khi chụp vì vẽ không ổn định, ví dụ
 // backdrop-filter): mỗi hiệu ứng thành một mục "nhìn bằng mắt" trên trang duyệt.
