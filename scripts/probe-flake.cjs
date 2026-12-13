@@ -1,4 +1,4 @@
-const { chromium } = require('playwright')
+const { chromium } = require('@playwright/test')
 const crypto = require('crypto')
 ;(async () => {
   const browser = await chromium.launch()

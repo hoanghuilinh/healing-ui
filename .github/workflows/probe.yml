@@ -19,7 +19,7 @@ jobs:
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm build
       - run: |
-          lscpu | grep -E "Model name|Flags" | sed 's/Flags:.*avx512f.*/Flags: có avx512/; s/Flags:.*/Flags: không avx512/'
+          lscpu | grep "Model name"; echo "avx512f: $(grep -c avx512f /proc/cpuinfo)"
           (pnpm start >/dev/null 2>&1 &)
           until curl -s localhost:3000 >/dev/null; do sleep 1; done
           node scripts/probe-flake.cjs
