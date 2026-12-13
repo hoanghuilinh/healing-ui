@@ -153,13 +153,18 @@ if (noKeywords.length) {
 // So sau khi bỏ dấu, viết thường (giống normalize của src/lib/search.ts).
 const norm = (s: string) =>
   s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/gi, "d").toLowerCase().replace(/[\s_-]+/g, " ").trim()
-const owner = new Map<string, string>()
-for (const e of entries) for (const n of [e.name, ...e.aliases]) owner.set(norm(n), e.name)
+// Một tên khác có thể thuộc nhiều component (Stepper: Number input và Steps), nên giữ tập chủ sở hữu.
+const owners = new Map<string, Set<string>>()
+for (const e of entries)
+  for (const n of [e.name, ...e.aliases]) {
+    const k = norm(n)
+    owners.set(k, (owners.get(k) ?? new Set()).add(e.name))
+  }
 const clash: string[] = []
 for (const e of entries)
   for (const k of e.keywords) {
-    const o = owner.get(norm(k))
-    if (o && o !== e.name) clash.push(`${e.name}: "${k}" là tên của ${o}`)
+    const o = owners.get(norm(k))
+    if (o && !o.has(e.name)) clash.push(`${e.name}: "${k}" là tên của ${[...o].join(", ")}`)
   }
 if (clash.length) {
   console.error(`mapping-build: từ khoá trùng tên component khác (mục 16):\n  ${clash.join("\n  ")}`)
