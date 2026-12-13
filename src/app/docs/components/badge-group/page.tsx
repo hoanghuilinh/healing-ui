@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 
+import { BadgeFamilyComparison } from "@/components/BadgeFamilyComparison"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
 import { BadgeGroup } from "@/registry/healing/ui/badge-group"
@@ -63,6 +64,7 @@ export default function BadgeGroupPage() {
                 <li>Chiều cao 28 px đạt vùng bấm 24 px (WCAG 2.5.8).</li>
         </>
       }
+      comparison={<BadgeFamilyComparison current="badge-group" />}
       examples={
         <>
             {BADGE_GROUP_TYPES.map((t) => (

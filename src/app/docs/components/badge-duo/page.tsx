@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 
+import { BadgeFamilyComparison } from "@/components/BadgeFamilyComparison"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
 import { BADGE_DUO_COLORS, BadgeDuo } from "@/registry/healing/ui/badge-duo"
@@ -51,12 +52,7 @@ export default function BadgeDuoPage() {
           <li>Màu nhãn chỉ bổ trợ, không mang nghĩa riêng (WCAG 1.4.1).</li>
         </>
       }
-      comparison={
-        <li>
-          Badge duo (cặp nhãn và giá trị, như shield trên README) khác Badge
-          (một nhãn trạng thái) và Badge group (nhãn kèm thông điệp, bấm được).
-        </li>
-      }
+      comparison={<BadgeFamilyComparison current="badge-duo" />}
       examples={
         <>
           <Section

@@ -24,6 +24,12 @@ export const DOC_SECTIONS: readonly DocSection[] = [
   {
     "page": "Badge",
     "href": "/docs/components/badge",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Badge",
+    "href": "/docs/components/badge",
     "id": "examples",
     "title": "Examples"
   },
@@ -134,6 +140,12 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "href": "/docs/components/badge-group",
     "id": "accessibility",
     "title": "Accessibility"
+  },
+  {
+    "page": "Badge group",
+    "href": "/docs/components/badge-group",
+    "id": "comparison",
+    "title": "So sánh"
   },
   {
     "page": "Badge group",
@@ -252,6 +264,12 @@ export const DOC_SECTIONS: readonly DocSection[] = [
   {
     "page": "Count badge",
     "href": "/docs/components/count-badge",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Count badge",
+    "href": "/docs/components/count-badge",
     "id": "examples",
     "title": "Examples"
   },
@@ -302,6 +320,12 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "href": "/docs/components/dot",
     "id": "accessibility",
     "title": "Accessibility"
+  },
+  {
+    "page": "Dot",
+    "href": "/docs/components/dot",
+    "id": "comparison",
+    "title": "So sánh"
   },
   {
     "page": "Dot",
@@ -482,6 +506,12 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "href": "/docs/components/status-badge",
     "id": "accessibility",
     "title": "Accessibility"
+  },
+  {
+    "page": "Status badge",
+    "href": "/docs/components/status-badge",
+    "id": "comparison",
+    "title": "So sánh"
   },
   {
     "page": "Status badge",

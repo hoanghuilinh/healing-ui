@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import { BellIcon } from "@healing-icons/react"
 
+import { BadgeFamilyComparison } from "@/components/BadgeFamilyComparison"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
 import { BADGE_COLORS } from "@/registry/healing/ui/badge-variants"
@@ -61,6 +62,7 @@ export default function DotPage() {
                 </li>
         </>
       }
+      comparison={<BadgeFamilyComparison current="dot" />}
       examples={
         <>
             <Section level={3}

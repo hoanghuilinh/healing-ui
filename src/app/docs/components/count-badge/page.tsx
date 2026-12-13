@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import { BellIcon } from "@healing-icons/react"
 
+import { BadgeFamilyComparison } from "@/components/BadgeFamilyComparison"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
 import { CountBadge } from "@/registry/healing/ui/count-badge"
@@ -59,6 +60,7 @@ export default function CountBadgePage() {
                 <li>Màu không mang nghĩa một mình: số luôn hiện.</li>
         </>
       }
+      comparison={<BadgeFamilyComparison current="count-badge" />}
       examples={
         <>
             <Section level={3}

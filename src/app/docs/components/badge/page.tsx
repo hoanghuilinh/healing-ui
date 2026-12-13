@@ -8,6 +8,7 @@ import {
 } from "@healing-icons/react"
 
 import { BadgeRemoveDemo } from "@/components/BadgeRemoveDemo"
+import { BadgeFamilyComparison } from "@/components/BadgeFamilyComparison"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
 import { Badge } from "@/registry/healing/ui/badge"
@@ -91,6 +92,7 @@ export default function BadgePage() {
                 </li>
         </>
       }
+      comparison={<BadgeFamilyComparison current="badge" />}
       examples={
         <>
             <Section level={3}
