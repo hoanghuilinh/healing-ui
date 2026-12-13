@@ -30,7 +30,8 @@ function readFigmaStatus(): Map<string, string> {
     // | Đợt | Component | Node | File code | API spec | Figma | Code | Trạng thái | Lệch |
     const [, , name, , , , , , state] = cells
     if (name && /^(Planned|Aligned|Stable)$/.test(state ?? "")) {
-      status.set(name, state)
+      // Base Figma có dấu chấm đầu (.Label); mục lục dùng tên không dấu chấm.
+      status.set(name.replace(/^\./, ""), state)
     }
   }
   return status

@@ -101,18 +101,55 @@
       ]
     },
     {
+      "name": "label",
+      "type": "registry:ui",
+      "title": "Label",
+      "description": "Nhãn của trường và lựa chọn: 3 size, dấu * bắt buộc, chữ phụ, Badge, nền on-brand.",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/label",
+      "files": [
+        {
+          "path": "registry/healing/ui/label.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "spinner",
+      "type": "registry:ui",
+      "title": "Spinner",
+      "description": "Chỉ báo đang tải: 3 kiểu (line-simple, line-spinner, dot-circle), size inline và sm đến xl, nhãn tuỳ chọn.",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/spinner",
+      "files": [
+        {
+          "path": "registry/healing/ui/spinner.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "button",
       "type": "registry:ui",
       "title": "Button",
       "description": "Nút bấm cho hành động: 12 hierarchy, tone danger, 6 size, loading.",
       "dependencies": [
         "@base-ui/react",
-        "class-variance-authority",
-        "@healing-icons/react"
+        "class-variance-authority"
       ],
       "registryDependencies": [
         "@healing/utils",
-        "@healing/tokens"
+        "@healing/tokens",
+        "@healing/spinner"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/button",
       "files": [
@@ -133,15 +170,15 @@
       "description": "Nút chỉ có icon: 12 hierarchy, tone danger, 6 size, chấm và số đếm, loading.",
       "dependencies": [
         "@base-ui/react",
-        "class-variance-authority",
-        "@healing-icons/react"
+        "class-variance-authority"
       ],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
         "@healing/button",
         "@healing/dot",
-        "@healing/count-badge"
+        "@healing/count-badge",
+        "@healing/spinner"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/icon-button",
       "files": [

@@ -502,6 +502,174 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Orientation"
   },
   {
+    "page": "Label",
+    "href": "/docs/components/label",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Label",
+    "href": "/docs/components/label",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Label",
+    "href": "/docs/components/label",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Label",
+    "href": "/docs/components/label",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Label",
+    "href": "/docs/components/label",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Label",
+    "href": "/docs/components/label",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Label",
+    "href": "/docs/components/label",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Label",
+    "href": "/docs/components/label",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Label",
+    "href": "/docs/components/label",
+    "id": "size",
+    "title": "Size"
+  },
+  {
+    "page": "Label",
+    "href": "/docs/components/label",
+    "id": "required",
+    "title": "Bắt buộc và chữ phụ"
+  },
+  {
+    "page": "Label",
+    "href": "/docs/components/label",
+    "id": "badge",
+    "title": "Có Badge"
+  },
+  {
+    "page": "Label",
+    "href": "/docs/components/label",
+    "id": "option",
+    "title": "Nhãn của lựa chọn"
+  },
+  {
+    "page": "Label",
+    "href": "/docs/components/label",
+    "id": "invalid",
+    "title": "Trong trường đang lỗi"
+  },
+  {
+    "page": "Label",
+    "href": "/docs/components/label",
+    "id": "on-brand",
+    "title": "Trên nền brand"
+  },
+  {
+    "page": "Spinner",
+    "href": "/docs/components/spinner",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Spinner",
+    "href": "/docs/components/spinner",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Spinner",
+    "href": "/docs/components/spinner",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Spinner",
+    "href": "/docs/components/spinner",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Spinner",
+    "href": "/docs/components/spinner",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Spinner",
+    "href": "/docs/components/spinner",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Spinner",
+    "href": "/docs/components/spinner",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Spinner",
+    "href": "/docs/components/spinner",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Spinner",
+    "href": "/docs/components/spinner",
+    "id": "variant",
+    "title": "Variant"
+  },
+  {
+    "page": "Spinner",
+    "href": "/docs/components/spinner",
+    "id": "size",
+    "title": "Size"
+  },
+  {
+    "page": "Spinner",
+    "href": "/docs/components/spinner",
+    "id": "label",
+    "title": "Có nhãn"
+  },
+  {
+    "page": "Spinner",
+    "href": "/docs/components/spinner",
+    "id": "inline",
+    "title": "Inline"
+  },
+  {
+    "page": "Spinner",
+    "href": "/docs/components/spinner",
+    "id": "button",
+    "title": "Trong Button"
+  },
+  {
+    "page": "Spinner",
+    "href": "/docs/components/spinner",
+    "id": "busy",
+    "title": "Vùng nội dung đang tải"
+  },
+  {
     "page": "Status badge",
     "href": "/docs/components/status-badge",
     "id": "installation",
