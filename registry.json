@@ -152,6 +152,28 @@
       ]
     },
     {
+      "name": "icon-button-group",
+      "type": "registry:ui",
+      "title": "Icon button group",
+      "description": "Viên bo tròn gom 1 đến 3 Icon button: 5 hierarchy, ngang hoặc dọc.",
+      "dependencies": [
+        "@healing-icons/react"
+      ],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/icon-button"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/icon-button-group",
+      "files": [
+        {
+          "path": "registry/healing/ui/icon-button-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "dot",
       "type": "registry:ui",
       "title": "Dot",

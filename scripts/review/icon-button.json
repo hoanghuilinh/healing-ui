@@ -1,0 +1,379 @@
+{
+ "component": "Icon button",
+ "figmaSet": "16830:14762",
+ "hoverSelector": "[data-slot=icon-button]",
+ "swap": {
+  "prop": "icon",
+  "key": "460e43355ae706fe0535c1234cf4e2c955372529"
+ },
+ "rows": [
+  {
+   "id": "hierarchy",
+   "label": "8 hierarchy trên nền sáng, md, default",
+   "note": "Icon plus ở cả hai bên (Figma đổi từ placeholder sang plus-outline). Màu icon theo biến fg-* riêng của Icon button (fg-quaternary, fg-brand-secondary); code đã sửa theo, lệch 8 px khử răng cưa.",
+   "variants": [
+    {
+     "size": "md",
+     "hierarchy": "primary",
+     "state": "default",
+     "tone": "default"
+    },
+    {
+     "size": "md",
+     "hierarchy": "primary-neutral",
+     "state": "default",
+     "tone": "default"
+    },
+    {
+     "size": "md",
+     "hierarchy": "secondary",
+     "state": "default",
+     "tone": "default"
+    },
+    {
+     "size": "md",
+     "hierarchy": "secondary-brand",
+     "state": "default",
+     "tone": "default"
+    },
+    {
+     "size": "md",
+     "hierarchy": "secondary-subtle",
+     "state": "default",
+     "tone": "default"
+    },
+    {
+     "size": "md",
+     "hierarchy": "tertiary",
+     "state": "default",
+     "tone": "default"
+    },
+    {
+     "size": "md",
+     "hierarchy": "tertiary-brand",
+     "state": "default",
+     "tone": "default"
+    },
+    {
+     "size": "md",
+     "hierarchy": "elevated",
+     "state": "default",
+     "tone": "default"
+    }
+   ]
+  },
+  {
+   "id": "hover",
+   "label": "Hover",
+   "note": "Khớp, trừ tertiary-brand: Figma có viền border-brand_subtle và bóng xs, Button cùng hierarchy thì không (FB-38). Code theo Button: không viền.",
+   "hover": true,
+   "variants": [
+    {
+     "size": "md",
+     "hierarchy": "primary",
+     "state": "hover",
+     "tone": "default"
+    },
+    {
+     "size": "md",
+     "hierarchy": "primary-neutral",
+     "state": "hover",
+     "tone": "default"
+    },
+    {
+     "size": "md",
+     "hierarchy": "secondary",
+     "state": "hover",
+     "tone": "default"
+    },
+    {
+     "size": "md",
+     "hierarchy": "secondary-brand",
+     "state": "hover",
+     "tone": "default"
+    },
+    {
+     "size": "md",
+     "hierarchy": "secondary-subtle",
+     "state": "hover",
+     "tone": "default"
+    },
+    {
+     "size": "md",
+     "hierarchy": "tertiary",
+     "state": "hover",
+     "tone": "default"
+    },
+    {
+     "size": "md",
+     "hierarchy": "tertiary-brand",
+     "state": "hover",
+     "tone": "default"
+    },
+    {
+     "size": "md",
+     "hierarchy": "elevated",
+     "state": "hover",
+     "tone": "default"
+    }
+   ]
+  },
+  {
+   "id": "focused",
+   "label": "Focused",
+   "note": "Code có vòng focus ở cả 8 nút. Figma: secondary-subtle, tertiary không hiện vòng dù có effect style focus-ring (FB-39, lỗi hiển thị); tertiary-brand có thêm viền (FB-38).",
+   "focus": true,
+   "variants": [
+    {
+     "size": "md",
+     "hierarchy": "primary",
+     "state": "focused",
+     "tone": "default"
+    },
+    {
+     "size": "md",
+     "hierarchy": "primary-neutral",
+     "state": "focused",
+     "tone": "default"
+    },
+    {
+     "size": "md",
+     "hierarchy": "secondary",
+     "state": "focused",
+     "tone": "default"
+    },
+    {
+     "size": "md",
+     "hierarchy": "secondary-brand",
+     "state": "focused",
+     "tone": "default"
+    },
+    {
+     "size": "md",
+     "hierarchy": "secondary-subtle",
+     "state": "focused",
+     "tone": "default"
+    },
+    {
+     "size": "md",
+     "hierarchy": "tertiary",
+     "state": "focused",
+     "tone": "default"
+    },
+    {
+     "size": "md",
+     "hierarchy": "tertiary-brand",
+     "state": "focused",
+     "tone": "default"
+    },
+    {
+     "size": "md",
+     "hierarchy": "elevated",
+     "state": "focused",
+     "tone": "default"
+    }
+   ]
+  },
+  {
+   "id": "danger",
+   "label": "Tone danger",
+   "note": "Icon fg-error-secondary như Figma.",
+   "variants": [
+    {
+     "size": "md",
+     "hierarchy": "primary",
+     "state": "default",
+     "tone": "danger"
+    },
+    {
+     "size": "md",
+     "hierarchy": "secondary",
+     "state": "default",
+     "tone": "danger"
+    },
+    {
+     "size": "md",
+     "hierarchy": "secondary-subtle",
+     "state": "default",
+     "tone": "danger"
+    },
+    {
+     "size": "md",
+     "hierarchy": "tertiary",
+     "state": "default",
+     "tone": "danger"
+    }
+   ]
+  },
+  {
+   "id": "size",
+   "label": "6 size, secondary",
+   "note": "Khớp từng pixel (0 px lệch).",
+   "variants": [
+    {
+     "size": "2xs",
+     "hierarchy": "secondary",
+     "state": "default",
+     "tone": "default"
+    },
+    {
+     "size": "xs",
+     "hierarchy": "secondary",
+     "state": "default",
+     "tone": "default"
+    },
+    {
+     "size": "sm",
+     "hierarchy": "secondary",
+     "state": "default",
+     "tone": "default"
+    },
+    {
+     "size": "md",
+     "hierarchy": "secondary",
+     "state": "default",
+     "tone": "default"
+    },
+    {
+     "size": "lg",
+     "hierarchy": "secondary",
+     "state": "default",
+     "tone": "default"
+    },
+    {
+     "size": "xl",
+     "hierarchy": "secondary",
+     "state": "default",
+     "tone": "default"
+    }
+   ]
+  },
+  {
+   "id": "dot",
+   "label": "Chấm (showDot), 6 size",
+   "note": "Khớp từng pixel (0 px lệch).",
+   "props": {
+    "showDot": true
+   },
+   "variants": [
+    {
+     "size": "2xs",
+     "hierarchy": "secondary",
+     "state": "default",
+     "tone": "default"
+    },
+    {
+     "size": "xs",
+     "hierarchy": "secondary",
+     "state": "default",
+     "tone": "default"
+    },
+    {
+     "size": "sm",
+     "hierarchy": "secondary",
+     "state": "default",
+     "tone": "default"
+    },
+    {
+     "size": "md",
+     "hierarchy": "secondary",
+     "state": "default",
+     "tone": "default"
+    },
+    {
+     "size": "lg",
+     "hierarchy": "secondary",
+     "state": "default",
+     "tone": "default"
+    },
+    {
+     "size": "xl",
+     "hierarchy": "secondary",
+     "state": "default",
+     "tone": "default"
+    }
+   ]
+  },
+  {
+   "id": "count",
+   "label": "Số đếm (showBadge), 6 size",
+   "note": "Khớp; lệch 27 px là khử răng cưa chữ số.",
+   "props": {
+    "showBadge": true
+   },
+   "variants": [
+    {
+     "size": "2xs",
+     "hierarchy": "secondary",
+     "state": "default",
+     "tone": "default"
+    },
+    {
+     "size": "xs",
+     "hierarchy": "secondary",
+     "state": "default",
+     "tone": "default"
+    },
+    {
+     "size": "sm",
+     "hierarchy": "secondary",
+     "state": "default",
+     "tone": "default"
+    },
+    {
+     "size": "md",
+     "hierarchy": "secondary",
+     "state": "default",
+     "tone": "default"
+    },
+    {
+     "size": "lg",
+     "hierarchy": "secondary",
+     "state": "default",
+     "tone": "default"
+    },
+    {
+     "size": "xl",
+     "hierarchy": "secondary",
+     "state": "default",
+     "tone": "default"
+    }
+   ]
+  },
+  {
+   "id": "state",
+   "label": "Disabled, loading",
+   "note": "disabled khớp. loading: spinner code là Loader6Icon như Button (Button đã Stable với spinner này); Figma vẽ thêm vòng nền mờ.",
+   "variants": [
+    {
+     "size": "md",
+     "hierarchy": "primary",
+     "state": "disabled",
+     "tone": "default"
+    },
+    {
+     "size": "md",
+     "hierarchy": "secondary",
+     "state": "disabled",
+     "tone": "default"
+    },
+    {
+     "size": "md",
+     "hierarchy": "primary",
+     "state": "loading",
+     "tone": "default"
+    },
+    {
+     "size": "md",
+     "hierarchy": "secondary",
+     "state": "loading",
+     "tone": "default"
+    }
+   ]
+  }
+ ],
+ "questions": [
+  "FB-38: tertiary-brand hover, focused, active trong Icon button có viền và bóng, Button thì không. Đề xuất sửa Figma Icon button cho giống Button (bỏ viền, bóng). Ổn hay giữ viền (code thêm viền)?",
+  "FB-39: vòng focus secondary-subtle, tertiary không hiện trong Figma. Đề xuất gắn lại effect style focus-ring cho các biến thể đó (không đổi thiết kế, chỉ sửa lỗi hiển thị)."
+ ]
+}

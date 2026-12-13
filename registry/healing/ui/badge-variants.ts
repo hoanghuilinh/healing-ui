@@ -215,8 +215,7 @@ export const BADGE_CLOSE_SOLID: Record<BadgeColor, string> = {
 }
 
 // Padding trái, phải và gap đọc từ biến gắn trong Figma (12/12/2026), theo size, dáng (pill / bo góc) và nội dung phụ.
-// Phía có nội dung phụ hẹp hơn. Vài ô Figma không theo quy luật (bo góc sm icon-leading, icon-trailing; dot bo góc
-// không hẹp lại): code giữ đúng Figma, hỏi ở FIGMA_FEEDBACK FB-25.
+// Phía có nội dung phụ (icon, chấm) hẹp một bậc, phía chữ giữ nguyên (FB-25, Figma CS-029 sửa các ô lệch quy luật).
 type Pad = Record<BadgeSize, Record<BadgeSlot, string>>
 export const BADGE_PAD: Record<"pill" | "rounded", Pad> = {
   pill: {
@@ -254,17 +253,17 @@ export const BADGE_PAD: Record<"pill" | "rounded", Pad> = {
   rounded: {
     sm: {
       none: "px-sm",
-      dot: "px-sm gap-xs",
+      dot: "pl-xs pr-sm gap-xs",
       "x-close": "pl-sm pr-xxs gap-xxs",
-      "icon-trailing": "pl-md pr-sm gap-xxs",
-      "icon-leading": "pl-sm pr-md gap-xxs",
+      "icon-trailing": "pl-sm pr-xs gap-xxs",
+      "icon-leading": "pl-xs pr-sm gap-xxs",
       only: "p-xs",
       country: "pl-xxs pr-sm gap-xs",
       avatar: "pl-xxs pr-sm gap-xs",
     },
     md: {
       none: "px-md",
-      dot: "px-md gap-sm",
+      dot: "pl-sm pr-md gap-sm",
       "x-close": "pl-md pr-xs gap-xxs",
       "icon-trailing": "pl-md pr-sm gap-xs",
       "icon-leading": "pl-sm pr-md gap-xs",
@@ -274,7 +273,7 @@ export const BADGE_PAD: Record<"pill" | "rounded", Pad> = {
     },
     lg: {
       none: "px-lg",
-      dot: "px-lg gap-sm",
+      dot: "pl-md pr-lg gap-sm",
       "x-close": "pl-lg pr-sm gap-xxs",
       "icon-trailing": "pl-lg pr-md gap-xs",
       "icon-leading": "pl-md pr-lg gap-xs",

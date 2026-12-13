@@ -4,6 +4,10 @@ Kinh nghiệm rút ra khi làm Healing UI (Figma sang code), để phiên sau kh
 
 ## Figma (Plugin API qua MCP `use_figma`)
 
+- Lệnh ghi trên set lớn (Badge 1.530 biến thể) hay quá 60 giây rồi bị huỷ, hoặc vẫn chạy ngầm và chặn lệnh sau: chia theo một trục (mỗi lần một type), đợi khoảng 1 phút rồi đọc lại bằng lệnh nhỏ (`findChild` một biến thể).
+- Sửa nhiều đợt thì lấy biến nguồn từ biến thể KHÔNG bị sửa trong đợt (ví dụ icon=false). Lấy từ biến thể đợt trước đã đổi sẽ gắn sai (CS-029: dáng soft bị gắn xs/xs, phát hiện nhờ đọc lại, chạy lại thì đúng).
+- Icon trong component là icon thư viện [HL] Icons (remote): đổi bằng `importComponentByKeyAsync(key)`; key tìm bằng `search_design_system`. Trang duyệt có `swap` trong spec.
+
 - **`description` đọc ra đã mã hoá HTML** (`"` thành `&quot;`, `<` thành `&lt;`), gán lại thì Figma mã hoá thêm một lần (`&amp;quot;`). Sửa description có sẵn: giải mã (`&quot;`, `&lt;`, `&gt;`, `&amp;`) trước khi gán; đọc lại kiểm không có `&amp;quot;` (CS-027).
 - **TEXT property trong set biến thể dùng chung một giá trị mặc định cho cả set** (thử trên set tạm, FB-33): gắn vào lớp chữ của các biến thể có chữ khác nhau thì mọi biến thể hiện cùng chữ. Chữ khác theo biến thể (tên trạng thái) thì không thêm property; đổi bằng ghi đè lớp chữ.
 - **Đọc font thật trước khi gắn biến font (CS-026).** Chữ giá trị Badge duo dùng Geist Mono cố ý; gắn `font-family-body` theo phỏng đoán đổi chữ thành Inter (đổi hình). Trước khi gắn biến font: đọc `getRangeAllFontNames`, chọn biến có giá trị trùng font đang dùng ở mọi mode (ở đây `font-family-mono`). `fontName` có thể là `mixed`: nạp font bằng `getRangeAllFontNames`, không dùng `t.fontName`. `boundVariables.fontFamily` của TEXT là mảng.
@@ -45,6 +49,10 @@ Kinh nghiệm rút ra khi làm Healing UI (Figma sang code), để phiên sau kh
 - **File `"use client"` không xuất hằng cho trang server.** Trang server import mảng từ file client nhận về tham chiếu client, `.map` báo "is not a function" lúc prerender. Hằng, bảng class để ở `*-variants.ts` (không `"use client"`).
 - **`mergeProps<"button">` của Base UI không nhận `data-*`.** Bỏ tham số kiểu, để suy luận.
 - **Tên đọc qua nhiều span inline-flex có thêm khoảng trắng** ("New : câu"). Test tên đọc dùng regex `\s*`.
+
+- **`cn` chỉ gộp đúng class token khi cấu hình biết tên token.** `cn("shadow-xs-skeuomorphic", "shadow-none")` giữ cả hai (shadow-xs-skeuomorphic thắng theo thứ tự CSS) cho tới khi tokens:build sinh `TOKEN_SHADOW`. Class arbitrary nhiều lớp (`shadow-[var(--a),var(--b)]`) cn vẫn không nhận ra: muốn đè thì dùng `!` (Tailwind v4) hoặc tránh arbitrary. Thêm ca vào `scripts/cn-check.ts` mỗi khi gặp.
+- **Nhóm nút bo tròn: không Clip viên.** Clip cắt mất vòng focus của mục; thay bằng bo mục đầu, cuối theo viên (`first:rounded-s-full last:rounded-e-full`) và vẽ viền viên trên mục (`before:z-10`).
+- **`aria-orientation` không hợp lệ với role group** (axe báo aria-allowed-attr); ghi hướng ở `data-orientation`.
 
 ## Kiểm thử, so ảnh
 

@@ -660,12 +660,14 @@ const list = (xs: string[]) => JSON.stringify(xs)
 writeFileSync(
   CN_OUT,
   `// Sinh bởi pnpm tokens:build. Không sửa tay.
-// cn mặc định chỉ biết thang của Tailwind; đây khai báo tên token Healing để cn("p-xs", "p-md") còn "p-md".
+// cn mặc định chỉ biết thang của Tailwind; đây khai báo tên token Healing để cn("p-xs", "p-md") còn "p-md",
+// cn("shadow-xs-skeuomorphic", "shadow-none") còn "shadow-none".
 import { createCn } from "cn/config"
 
 export const TOKEN_SPACING = ${list(spacingNames.map((s) => s.replace("--spacing-", "")))} as const
 export const TOKEN_RADIUS = ${list(radiusNames.map((s) => s.replace("--radius-", "")))} as const
 export const TOKEN_TEXT = ${list(textNames)} as const
+export const TOKEN_SHADOW = ${list(shadowEffects.map((e) => e.code).filter((c) => c.startsWith("--shadow-")).map((c) => c.replace("--shadow-", "")))} as const
 
 export const cn = createCn({
   extend: {
@@ -673,6 +675,7 @@ export const cn = createCn({
       spacing: [...TOKEN_SPACING],
       radius: [...TOKEN_RADIUS],
       text: [...TOKEN_TEXT],
+      shadow: [...TOKEN_SHADOW],
     },
   },
 })

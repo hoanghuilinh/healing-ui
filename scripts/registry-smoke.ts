@@ -23,6 +23,10 @@ const SAMPLES: Record<string, { name: string; jsx: string }> = {
     name: "IconButton",
     jsx: '<IconButton icon={<span />} accessibleLabel="Notifications, 3 unread" count={3} />',
   },
+  "icon-button-group": {
+    name: "IconButtonGroup, IconButtonGroupItem",
+    jsx: '<IconButtonGroup aria-label="Page actions"><IconButtonGroupItem icon={<span />} accessibleLabel="Add" /></IconButtonGroup>',
+  },
   badge: { name: "Badge", jsx: '<Badge color="success" dot>Badge</Badge>' },
   "badge-group": {
     name: "BadgeGroup",

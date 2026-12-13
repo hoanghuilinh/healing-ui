@@ -28,6 +28,30 @@ type IconButtonTone =
       tone?: "default"
     }
 
+// Màu icon riêng của Icon button (Figma gắn biến fg-* cho icon; Button để icon theo màu chữ).
+// Nền đậm (primary, primary-neutral, primary + danger) và overlay giữ như Button: icon theo màu chữ, mờ 0,6.
+// hover và active cùng biến *_hover; focused, disabled như default.
+// Viết đủ từng class (không ghép chuỗi) để Tailwind quét thấy.
+const ICON_COLOR: Partial<Record<IconButtonHierarchy, string>> = {
+  secondary:
+    "[&_[data-slot=button-icon]]:text-fg-quaternary hover:[&_[data-slot=button-icon]]:text-fg-quaternary-hover active:[&_[data-slot=button-icon]]:text-fg-quaternary-hover",
+  "secondary-brand":
+    "[&_[data-slot=button-icon]]:text-fg-brand-secondary hover:[&_[data-slot=button-icon]]:text-fg-brand-secondary-hover active:[&_[data-slot=button-icon]]:text-fg-brand-secondary-hover",
+  "secondary-subtle":
+    "[&_[data-slot=button-icon]]:text-fg-quaternary hover:[&_[data-slot=button-icon]]:text-fg-quaternary-hover active:[&_[data-slot=button-icon]]:text-fg-quaternary-hover",
+  tertiary:
+    "[&_[data-slot=button-icon]]:text-fg-quaternary hover:[&_[data-slot=button-icon]]:text-fg-quaternary-hover active:[&_[data-slot=button-icon]]:text-fg-quaternary-hover",
+  "tertiary-brand":
+    "[&_[data-slot=button-icon]]:text-fg-brand-secondary hover:[&_[data-slot=button-icon]]:text-fg-brand-secondary-hover active:[&_[data-slot=button-icon]]:text-fg-brand-secondary-hover",
+  elevated:
+    "[&_[data-slot=button-icon]]:text-fg-quaternary hover:[&_[data-slot=button-icon]]:text-fg-quaternary-hover active:[&_[data-slot=button-icon]]:text-fg-quaternary-hover",
+  glass:
+    "[&_[data-slot=button-icon]]:text-fg-secondary hover:[&_[data-slot=button-icon]]:text-fg-secondary-hover active:[&_[data-slot=button-icon]]:text-fg-secondary-hover",
+}
+// tone="danger" trên nền nhạt: fg-error-secondary, hover và active fg-error-primary.
+const ICON_DANGER =
+  "[&_[data-slot=button-icon]]:text-fg-error-secondary hover:[&_[data-slot=button-icon]]:text-fg-error-primary active:[&_[data-slot=button-icon]]:text-fg-error-primary"
+
 // Khung vuông: rộng bằng chiều cao, padding đều. Figma bật Clip content: Count badge số dài bị cắt (FB-37, chấp nhận).
 const SQUARE: Record<IconButtonSize, string> = {
   "2xs": "w-(--control-height-2xs) p-(--button-padding-icon-2xs)",
@@ -110,6 +134,9 @@ function IconButton({
       className={cn(
         buttonVariants({ size, hierarchy, tone }),
         "overflow-hidden",
+        tone === "danger"
+          ? hierarchy !== "primary" && ICON_DANGER
+          : ICON_COLOR[hierarchy ?? "primary"],
         SQUARE[size],
         className
       )}

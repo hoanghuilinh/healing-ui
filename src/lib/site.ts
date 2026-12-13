@@ -30,6 +30,7 @@ export const DOCS_NAV = [
       { href: "/docs/count-badge", label: "Count badge" },
       { href: "/docs/dot", label: "Dot" },
       { href: "/docs/icon-button", label: "Icon button" },
+      { href: "/docs/icon-button-group", label: "Icon button group" },
       { href: "/docs/status-badge", label: "Status badge" },
     ],
   },
