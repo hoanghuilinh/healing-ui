@@ -141,7 +141,7 @@ Thêm: `pnpm lint`, `pnpm typecheck`, `pnpm tokens:contrast`, `pnpm test:a11y`, 
 
 **Commit, PR**
 - Mỗi việc một nhánh `claude/<chủ-đề>`, PR nháp.
-- Chờ CI (lint, typecheck, build, a11y, Vercel) xanh hết mới chuyển ready, squash merge, xoá nhánh local. Từ 13/12/2026 tạm tắt deploy preview cho nhánh `claude/*` (`vercel.json` khối `git.deploymentEnabled`, gói Hobby chỉ 100 deploy mỗi ngày, chuỗi PR xếp chồng dùng hết lượt): PR không còn check Vercel, chỉ chờ CI; sau khi merge xem deploy production của main. Bật lại (xoá khối) khi chuỗi PR xong, Linh duyệt.
+- Chờ CI (lint, typecheck, build, a11y, Vercel) xanh hết mới chuyển ready, squash merge, xoá nhánh local. Từ 13/12/2026 tắt deploy preview cho nhánh `claude/*` (`vercel.json` khối `git.deploymentEnabled`, gói Hobby chỉ 100 deploy mỗi ngày, chuỗi PR xếp chồng dùng hết lượt): PR không còn check Vercel, chỉ chờ CI; sau khi merge xem deploy production của main. Giữ tắt tới khi ra mắt website (Linh không dùng preview: duyệt bằng trang duyệt artifact, ảnh CI, hoặc chạy `pnpm dev` trên máy theo README); main vẫn deploy vì link "Code:" trong Figma trỏ tới site.
 - Claude được tự merge và tự kiểm tra khi CI xanh.
 - Tác giả commit: tên và email của Linh (Vercel Hobby chặn deploy nếu tác giả khác chủ project, kể cả commit do GitHub Actions tạo). Cuối commit có dòng `Co-Authored-By` của Claude.
 - Lời commit và PR tiếng Việt, ngắn, nói thay đổi gì và vì sao.

@@ -11,4 +11,17 @@ pnpm dev          # docs site at http://localhost:3000
 pnpm check        # rules, lint, typecheck, build, a11y
 ```
 
+## Xem trên máy (localhost)
+
+Cần Node 22.6 trở lên và pnpm (`npm install -g pnpm`). Lần đầu:
+
+```bash
+git clone https://github.com/hoanghuilinh/healing-ui
+cd healing-ui
+pnpm install
+pnpm dev
+```
+
+Mở http://localhost:3000. Xem một nhánh đang làm (ví dụ `claude/button-docs`): `git fetch` rồi `git checkout <tên nhánh>`, `pnpm install`, `pnpm dev`. Lần sau: `git pull`, `pnpm dev`. Deploy preview Vercel cho nhánh `claude/*` đang tắt (CLAUDE.md A8).
+
 Project rules: `CLAUDE.md`. Status and next steps: `docs/HANDOFF.md`.
