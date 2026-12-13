@@ -1,5 +1,7 @@
 // Khối dùng chung cho trang docs component: mục có tiêu đề, khối code, bảng props.
 
+import { CopyButton } from "@/components/CopyButton"
+
 export function Section({
   id,
   title,
@@ -36,12 +38,15 @@ export function Section({
 
 export function CodeBlock({ code }: { code: string }) {
   return (
-    <pre
-      tabIndex={0}
-      className="overflow-x-auto rounded-lg bg-secondary p-xl font-mono text-sm text-secondary"
-    >
-      <code>{code}</code>
-    </pre>
+    <div className="relative">
+      <pre
+        tabIndex={0}
+        className="overflow-x-auto rounded-lg bg-secondary p-xl pr-5xl font-mono text-sm text-secondary"
+      >
+        <code>{code}</code>
+      </pre>
+      <CopyButton text={code} className="absolute top-md right-md bg-secondary" />
+    </div>
   )
 }
 
