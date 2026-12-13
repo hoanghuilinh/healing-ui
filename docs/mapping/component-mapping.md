@@ -1,6 +1,6 @@
 # Bảng mapping toàn bộ component (giai đoạn 1, bản _v01)
 
-Lập 13/12/2026. **Trạng thái: Linh duyệt toàn bộ theo đề xuất ngày 13/12/2026** (8 quyết định, cách hiểu luật tên 1, Tour). Chưa sửa Figma, chưa sửa code theo bảng này; giai đoạn 2 làm từng đợt theo nhóm.
+Lập 13/12/2026. **Trạng thái: Linh duyệt toàn bộ theo đề xuất ngày 13/12/2026** (8 quyết định, cách hiểu luật tên 1, Tour). Giai đoạn 2 làm từng đợt: **đợt 1 xong (CS-031, 13/12/2026)**, 17 set trong Figma đã mang tên mới (cột "Figma hiện tại" còn ghi tên cũ để tra); phần con, page A-Z, gộp property chưa làm. Code chưa làm theo bảng.
 
 Bảng này quyết **tên** (CLAUDE.md A1). Đổi tên thì sửa bảng trước, Figma và code theo sau.
 

@@ -4,7 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 13/12/2026
 
-- **Tài liệu dự án** (không đổi component): CLAUDE.md v02 (thư viện độc lập, luật tên, tách gộp, nguồn chuẩn, website, kế hoạch 5 giai đoạn; bản cũ `docs/archive/CLAUDE_v01.md`); bảng mapping toàn bộ component `docs/mapping/component-mapping.md` _v01 (Linh duyệt toàn bộ theo đề xuất cùng ngày).
+- **Tài liệu dự án** (không đổi component): CLAUDE.md v02 (thư viện độc lập, luật tên, tách gộp, nguồn chuẩn, website, kế hoạch 5 giai đoạn; bản cũ `docs/archive/CLAUDE_v01.md`); bảng mapping toàn bộ component `docs/mapping/component-mapping.md` _v01 (Linh duyệt toàn bộ theo đề xuất cùng ngày). Figma CS-031: 17 set đổi tên theo bảng (chưa có code, không ảnh hưởng registry).
 
 ## 12/12/2026
 
