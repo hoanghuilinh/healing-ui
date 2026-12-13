@@ -184,7 +184,7 @@ Linh sửa Figma thường xuyên (biến, component, token). Đầu mỗi phiê
 
 1. **Đọc sâu trang shadcn của component đó ngay lúc làm** (bản Base UI, MDX nguồn trong repo `shadcn-ui/ui`, `apps/v4/content/docs/components/base/<tên>.mdx`; clone nông, sparse). Không học trước hết một lượt vì shadcn đổi nhanh. Đọc thêm docs Base UI của component.
 2. **Đối chiếu Figma**: variant, property, token, mọi biến thể và instance lồng (cách đọc ở `docs/lessons.md`).
-3. **Liệt kê chỗ khác** (Figma với shadcn, Figma với bảng mapping), đề xuất, ghi bảng ánh xạ prop `docs/mapping/<tên>.md`; chỗ Figma cần sửa ghi `FIGMA_FEEDBACK.md`. **Chờ Linh duyệt.**
+3. **Liệt kê chỗ khác** (Figma với shadcn, Figma với bảng mapping), đề xuất, ghi bảng ánh xạ prop `docs/mapping/<tên>.md`; chỗ Figma cần sửa ghi `FIGMA_FEEDBACK.md`. Trình bước 1 đến 3 gộp trong **một trang duyệt so sánh** (artifact): mỗi mục ba cột shadcn, Figma, code hiện tại, nhãn Giống / Khác có lý do / Cần làm, dòng đề xuất, nút Ổn / Cần sửa (mẫu: trang so sánh Button 13/12/2026). **Chờ Linh duyệt.**
 4. **Code**: khung từ shadcn (Base UI), đổi API theo bảng, gắn token.
 5. **Docs theo template** (A12), **demo đủ biến thể**.
 6. **Kiểm tra**: a11y (axe, phím), dark mode, test hành vi cho chi tiết nhỏ, ảnh so.
