@@ -194,4 +194,4 @@ Linh sửa Figma thường xuyên (biến, component, token). Đầu mỗi phiê
 Giống shadcn 1:1 về **cấu trúc**, không chép nội dung docs của họ.
 - **Top nav:** Home, Docs, Components, Blocks, Charts, Typeset, Create, Search (Cmd+K).
 - **Sidebar:** Get Started, Components (A-Z), AI Elements (cụm riêng), các cụm khác nếu cần (Foundations).
-- **Template trang component**, theo thứ tự: mô tả tổng quan, Installation, Usage, Composition, Accessibility, so sánh với component dễ nhầm (ví dụ Button group và Toggle group), demo từng biến thể, API Reference cho từng phần con. Thêm mục "Khác shadcn" khi có.
+- **Template trang component** (`src/components/ComponentDoc.tsx`, trang mới dùng component này), theo thứ tự: mô tả tổng quan, Installation, Usage, Composition, Accessibility, so sánh với component dễ nhầm (ví dụ Button group và Toggle group), demo từng biến thể, API Reference cho từng phần con. Thêm mục "Khác shadcn" khi có.

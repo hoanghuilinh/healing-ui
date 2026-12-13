@@ -40,7 +40,8 @@ export function SiteSearch() {
     return [...m]
   }, [hits])
   const current = selectable[active]
-  const optionId = (h: SearchHit) => `${id}-${h.group}-${h.label}`.replace(/\s+/g, "-")
+  const optionId = (h: SearchHit) =>
+    `${id}-${h.group}-${h.href ?? h.label}`.replace(/[^\w-]+/g, "-")
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -166,7 +167,7 @@ export function SiteSearch() {
                   const selected = h === current
                   return (
                     <div
-                      key={h.label}
+                      key={h.href ?? h.label}
                       id={optionId(h)}
                       role="option"
                       aria-selected={selected}
@@ -184,6 +185,11 @@ export function SiteSearch() {
                     >
                       <span>
                         {h.label}
+                        {h.page && (
+                          <span className="ml-sm text-xs text-tertiary">
+                            {h.page}
+                          </span>
+                        )}
                         {h.matchedKeyword && (
                           <span className="ml-sm text-xs text-tertiary">
                             Dùng khi: {h.matchedKeyword}

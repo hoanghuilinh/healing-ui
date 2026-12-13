@@ -32,7 +32,7 @@ test("badge-duo: nhãn viết hoa bằng CSS, chữ gốc giữ nguyên; giá tr
 }) => {
   await page.goto("/docs/components/badge-duo")
   const badge = page
-    .locator('section[aria-labelledby="examples"] [data-slot="badge-duo"]')
+    .locator('section[aria-labelledby="examples-list"] [data-slot="badge-duo"]')
     .first()
   const [label, value] = [badge.locator("span").nth(0), badge.locator("span").nth(1)]
   await expect(label).toHaveText("Coverage")
