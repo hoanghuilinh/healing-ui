@@ -24,6 +24,6 @@
       "type": "registry:ui"
     }
   ],
-  "docs": "Docs: https://healing-ui.vercel.app/docs/button",
+  "docs": "Docs: https://healing-ui.vercel.app/docs/components/button",
   "type": "registry:ui"
 }

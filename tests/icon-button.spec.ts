@@ -15,7 +15,7 @@ const SIZES = [
 test("icon-button: khung vuông, icon 16 hoặc 20 px theo size", async ({
   page,
 }) => {
-  await page.goto("/docs/icon-button")
+  await page.goto("/docs/components/icon-button")
   const btns = page.locator(
     'section[aria-labelledby="size"] [data-slot="icon-button"]'
   )
@@ -33,7 +33,7 @@ test("icon-button: khung vuông, icon 16 hoặc 20 px theo size", async ({
 test("icon-button: chấm và số đếm đúng vị trí Figma, ẩn với trình đọc màn hình", async ({
   page,
 }) => {
-  await page.goto("/docs/icon-button")
+  await page.goto("/docs/components/icon-button")
   const rows = page.locator('section[aria-labelledby="indicator"] > div > div')
   for (const [slot, row, key] of [
     ["dot", 0, 3],
@@ -63,7 +63,7 @@ test("icon-button: chấm và số đếm đúng vị trí Figma, ẩn với tr�
 test("icon-button: aria-label từ accessibleLabel; loading giữ tên, aria-busy, vẫn focus được", async ({
   page,
 }) => {
-  await page.goto("/docs/icon-button")
+  await page.goto("/docs/components/icon-button")
   await expect(
     page.getByRole("button", { name: "Notifications, 3 unread" })
   ).toHaveCount(6)

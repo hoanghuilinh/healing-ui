@@ -1,22 +1,42 @@
 import Link from "next/link"
 
 import { ThemeToggle } from "@/components/ThemeToggle"
-import { CONTAINER, SITE_NAME } from "@/lib/site"
+import { CONTAINER, SITE_NAME, TOP_NAV } from "@/lib/site"
 import { cn } from "@/registry/healing/lib/utils"
 
+// Thanh trên cùng theo cấu trúc A12: tên site, Docs, Components, Blocks, Charts, Typeset, Create; search Cmd+K thêm ở giai đoạn 3b.
 export function SiteHeader() {
   return (
-    <header className="border-b border-border">
-      <div className={cn(CONTAINER, "flex h-14 items-center justify-between")}>
+    <header className="border-b border-secondary">
+      <div
+        className={cn(
+          CONTAINER,
+          "flex min-h-14 flex-wrap items-center gap-x-3xl gap-y-xs py-md"
+        )}
+      >
         <Link href="/" className="font-semibold">
           {SITE_NAME}
         </Link>
-        <nav aria-label="Chính" className="text-sm flex items-center gap-4">
-          <Link href="/docs" className="hover:underline">
-            Tài liệu
-          </Link>
-          <ThemeToggle />
+        <nav
+          aria-label="Chính"
+          className="order-last w-full overflow-x-auto text-sm desktop:order-none desktop:w-auto"
+        >
+          <ul className="flex items-center gap-xl">
+            {TOP_NAV.map((i) => (
+              <li key={i.href}>
+                <Link
+                  href={i.href}
+                  className="whitespace-nowrap text-secondary hover:text-primary"
+                >
+                  {i.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </nav>
+        <div className="ml-auto flex items-center gap-md">
+          <ThemeToggle />
+        </div>
       </div>
     </header>
   )
