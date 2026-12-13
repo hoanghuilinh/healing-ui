@@ -16,6 +16,12 @@ test("searchDocs: alias, bỏ dấu, thứ tự", () => {
   expect(badge[0]).toBe("Badge")
   expect(badge.indexOf("Count badge")).toBeGreaterThan(0)
   expect(searchDocs("zzzz")).toEqual([])
+  // Từ khoá theo việc (mục 16 bảng mapping), gõ không dấu vẫn khớp.
+  expect(searchDocs("xac nhan xoa")[0]).toMatchObject({
+    label: "Alert dialog",
+    matchedKeyword: "xác nhận xoá",
+  })
+  expect(searchDocs("đang tải").map((h) => h.label)).toContain("Spinner")
 })
 
 test("Ctrl+K mở hộp tìm, mũi tên và Enter mở trang", async ({ page }) => {
@@ -45,6 +51,17 @@ test("component Coming soon hiện trong kết quả nhưng không chọn đư�
   await expect(page).toHaveURL(/\/docs$/)
   await page.keyboard.press("Escape")
   await expect(page.getByRole("dialog")).toHaveCount(0)
+})
+
+test("nhãn phím tắt: Ctrl K trên Windows", async ({ browser }) => {
+  const ctx = await browser.newContext({
+    userAgent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/130 Safari/537.36",
+    viewport: { width: 1280, height: 800 },
+  })
+  const page = await ctx.newPage()
+  await page.goto("/docs")
+  await expect(page.locator("header kbd")).toHaveText("Ctrl K")
+  await ctx.close()
 })
 
 for (const theme of THEMES) {

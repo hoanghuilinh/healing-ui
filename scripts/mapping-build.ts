@@ -30,6 +30,7 @@ type Entry = {
   name: string
   slug: string
   aliases: string[]
+  keywords: string[]
   category: string
   group: "components" | "ai"
 }
@@ -47,12 +48,23 @@ const entries: Entry[] = []
 const seenMerged = new Set<string>()
 let category = ""
 let index = 0
+// Mục 16: từ khoá theo việc cho search (tên component -> từ khoá).
+const keywordsOf = new Map<string, string[]>()
 
 for (const line of md.split("\n")) {
   const h = line.match(/^## (\d+)\. (.+)$/)
   if (h) {
     index = Number(h[1])
     category = h[2].replace(/\s*\(.*\)$/, "").trim()
+    continue
+  }
+  if (index === 16 && line.startsWith("| ")) {
+    const [name, words] = line.split("|").slice(1, -1).map((c) => c.trim())
+    if (name && name !== "Component" && !/^-+$/.test(name))
+      keywordsOf.set(
+        name,
+        words.split(",").map((w) => w.trim()).filter(Boolean)
+      )
     continue
   }
   // Mục 1 đến 10: component; 11 Mobile để giai đoạn 5; 12 trở đi là bảng tổng hợp.
@@ -90,6 +102,7 @@ for (const line of md.split("\n")) {
       name,
       slug: slugify(name),
       aliases: [...new Set(aliases)],
+      keywords: [],
       category,
       group,
     })
@@ -113,6 +126,17 @@ if (dup.length) {
   process.exit(1)
 }
 
+const unknown = [...keywordsOf.keys()].filter(
+  (n) => !entries.some((e) => e.name === n)
+)
+if (unknown.length) {
+  console.error(
+    `mapping-build: mục 16 có tên không phải component: ${unknown.join(", ")}`
+  )
+  process.exit(1)
+}
+for (const e of entries) e.keywords = keywordsOf.get(e.name) ?? []
+
 entries.sort((a, b) => a.name.localeCompare(b.name, "en"))
 const withPage = entries.map((e) => ({
   ...e,
@@ -125,6 +149,8 @@ export type ComponentEntry = {
   name: string
   slug: string
   aliases: readonly string[]
+  /** Từ khoá theo việc (mục 16 của bảng), chỉ cho search. */
+  keywords: readonly string[]
   category: string
   group: "components" | "ai"
   /** Có trang docs (src/app/docs/components/<slug>). Không có thì sidebar ghi "Coming soon". */
