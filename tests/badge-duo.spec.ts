@@ -5,7 +5,7 @@ import { expect, test } from "@playwright/test"
 test("badge-duo: cao 20, viền 1 px nằm trong, không đổi chiều cao", async ({
   page,
 }) => {
-  await page.goto("/docs/badge-duo")
+  await page.goto("/docs/components/badge-duo")
   const badges = page.locator('section[aria-labelledby="color"] [data-slot="badge-duo"]')
   await expect(badges).toHaveCount(4)
   const info = await badges.evaluateAll((els) =>
@@ -30,7 +30,7 @@ test("badge-duo: cao 20, viền 1 px nằm trong, không đổi chiều cao", as
 test("badge-duo: nhãn viết hoa bằng CSS, chữ gốc giữ nguyên; giá trị font mono", async ({
   page,
 }) => {
-  await page.goto("/docs/badge-duo")
+  await page.goto("/docs/components/badge-duo")
   const badge = page
     .locator('section[aria-labelledby="examples"] [data-slot="badge-duo"]')
     .first()
@@ -41,7 +41,7 @@ test("badge-duo: nhãn viết hoa bằng CSS, chữ gốc giữ nguyên; giá tr
 })
 
 test("badge-duo: gray dùng nền 100, viền 300; brand nền 50", async ({ page }) => {
-  await page.goto("/docs/badge-duo")
+  await page.goto("/docs/components/badge-duo")
   const s = page.locator('section[aria-labelledby="color"] [data-slot="badge-duo"]')
   await expect(s.first().locator("span").first()).toHaveClass(/bg-utility-brand-50/)
   await expect(s.last()).toHaveClass(/outline-utility-neutral-300/)

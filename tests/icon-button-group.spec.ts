@@ -6,7 +6,7 @@ import { expect, test } from "@playwright/test"
 test("icon-button-group: viên 132 × 44 ngang, 44 × 132 dọc; mục 44 px", async ({
   page,
 }) => {
-  await page.goto("/docs/icon-button-group")
+  await page.goto("/docs/components/icon-button-group")
   const size = (sel: string) =>
     page
       .locator(sel)
@@ -31,7 +31,7 @@ test("icon-button-group: viên 132 × 44 ngang, 44 × 132 dọc; mục 44 px", a
 test("icon-button-group: mục không nền, viền, bóng; viên mang nền và viền", async ({
   page,
 }) => {
-  await page.goto("/docs/icon-button-group")
+  await page.goto("/docs/components/icon-button-group")
   const groups = page.locator('[data-slot="icon-button-group"]')
   const n = await groups.count()
   expect(n).toBeGreaterThanOrEqual(5)
@@ -75,7 +75,7 @@ test("icon-button-group: mục không nền, viền, bóng; viên mang nền và
 test("icon-button-group: mục đầu, cuối bo theo viên, mục giữa vuông; focus vẽ vòng trên mục", async ({
   page,
 }) => {
-  await page.goto("/docs/icon-button-group")
+  await page.goto("/docs/components/icon-button-group")
   const items = page.locator(
     'section[aria-labelledby="hierarchy"] [data-slot="icon-button-group"] >> nth=0'
   ).locator("[data-group-item]")

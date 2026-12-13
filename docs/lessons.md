@@ -75,6 +75,9 @@ Kinh nghiệm rút ra khi làm Healing UI (Figma sang code), để phiên sau kh
 - **indexEngine lấy nhóm từ page ❖ đứng trước.** Gom page thành khối A-Z thì phải ghi nhóm từng page ở `hl.index/group` (đã vá engine 13/12/2026); page component mới phải ghi key này trước khi chạy collect.
 - **Sắp thứ tự 70 page trong một lệnh `use_figma` có thể báo quá 60 giây nhưng vẫn chạy xong.** Đọc lại danh sách page trước khi chạy lại (lệnh đọc ngay sau cũng có thể quá thời gian khi lệnh trước còn chạy).
 
+- **`max-h-none` ra 0 px:** token `--spacing-none` chiếm class `max-h-none`, `max-w-none` (như cỡ áo `max-w-xs`). Dùng `max-h-[none]`; check:rules đã chặn. Sidebar docs từng cao 0 vì lỗi này.
+- **Test Playwright ở máy cloud dùng lại server cũ** (`reuseExistingServer`): sau `pnpm build` phải tắt `next-server` cũ (`pkill -f next-server`), nếu không test chạy trên bản build trước.
+
 ## GitHub, quyền, phiên cloud
 
 - **Proxy chặn GraphQL:** dùng REST (`gh api repos/...`); PR nháp sang ready: `POST .../pulls/<n>/ccr/ready_for_review`. Xoá nhánh remote, đổi Settings repo: Linh làm tay.

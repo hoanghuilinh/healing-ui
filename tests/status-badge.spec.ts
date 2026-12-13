@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test"
 // Hành vi Status badge (không phụ thuộc điểm ảnh): kích thước Figma, icon tiến độ, màu, chữ.
 
 test("status-badge: cao 20, 24, 28; icon 12, 16, 16", async ({ page }) => {
-  await page.goto("/docs/status-badge")
+  await page.goto("/docs/components/status-badge")
   const rows = page.locator('section[aria-labelledby="size"] [data-slot="status-badge"]')
   const sizes = await rows.evaluateAll((els) =>
     els
@@ -25,7 +25,7 @@ test("status-badge: cao 20, 24, 28; icon 12, 16, 16", async ({ page }) => {
 test("status-badge: quạt tiến độ 0, 25, 50, 100% theo trạng thái", async ({
   page,
 }) => {
-  await page.goto("/docs/status-badge")
+  await page.goto("/docs/components/status-badge")
   const section = page.locator('section[aria-labelledby="status"]')
   const sector = (s: string) =>
     section.locator(
@@ -49,7 +49,7 @@ test("status-badge: quạt tiến độ 0, 25, 50, 100% theo trạng thái", asy
 test("status-badge: màu theo trạng thái, cancelled chữ 600, icon ẩn", async ({
   page,
 }) => {
-  await page.goto("/docs/status-badge")
+  await page.goto("/docs/components/status-badge")
   const section = page.locator('section[aria-labelledby="status"]')
   await expect(section.locator('[data-status="in-progress"]')).toHaveClass(
     /bg-utility-blue-100 text-utility-blue-700/
@@ -64,7 +64,7 @@ test("status-badge: màu theo trạng thái, cancelled chữ 600, icon ẩn", as
 })
 
 test("status-badge: children thay chữ, giữ status và icon", async ({ page }) => {
-  await page.goto("/docs/status-badge")
+  await page.goto("/docs/components/status-badge")
   const b = page.locator('section[aria-labelledby="label"] [data-slot="status-badge"]')
   await expect(b).toHaveCount(3)
   await expect(b.nth(1)).toHaveText("Đang làm")
