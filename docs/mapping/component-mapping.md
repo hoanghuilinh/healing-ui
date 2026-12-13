@@ -1,6 +1,6 @@
 # Bảng mapping toàn bộ component (giai đoạn 1, bản _v01)
 
-Lập 13/12/2026. **Trạng thái: Linh duyệt toàn bộ theo đề xuất ngày 13/12/2026** (8 quyết định, cách hiểu luật tên 1, Tour). Giai đoạn 2 làm từng đợt: **đợt 1 xong (CS-031, 13/12/2026)**, 17 set trong Figma đã mang tên mới (cột "Figma hiện tại" còn ghi tên cũ để tra); phần con, page A-Z, gộp property chưa làm. Code chưa làm theo bảng.
+Lập 13/12/2026. **Trạng thái: Linh duyệt toàn bộ theo đề xuất ngày 13/12/2026** (8 quyết định, cách hiểu luật tên 1, Tour). Giai đoạn 2 làm từng đợt: **đợt 1, 1b xong (CS-031, CS-032, 13/12/2026)**, 17 set và 13 phần con trong Figma đã mang tên mới (cột "Figma hiện tại" còn ghi tên cũ để tra); 7 dòng đổi tên còn lại (Label, Field, Radio group, Rich text editor, Sidebar, List, Bubble), page A-Z, gộp property chưa làm. Code chưa làm theo bảng.
 
 Bảng này quyết **tên** (CLAUDE.md A1). Đổi tên thì sửa bảng trước, Figma và code theo sau.
 
