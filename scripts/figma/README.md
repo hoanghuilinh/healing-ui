@@ -31,6 +31,7 @@ Chạy qua MCP `use_figma` trên file [HL] Design System (`RCHSdihNFoRAU45jXRv6J
 
 1. `pnpm -s figma:scan` in dòng `DOC_PATHS` (mọi trang có thật, lấy từ `src/app`) rồi nội dung `scan-all.js`; dán nguyên vào `use_figma` (chỉ đọc, khoảng 30 giây).
 2. Đạt khi `ok: true`: description không mã hoá lặp, mọi biến có Code syntax (trừ 2 biến BOOLEAN), không trùng, không link `healing-ui.vercel.app/docs/...` trỏ trang không có (`oldLinks`). Chạy từ nhánh có trang đã đổi đường dẫn thì link cũ trên site thật cũng bị báo: sửa Figma sau khi nhánh đó merge.
+4. Chép mảng `links` của kết quả (cùng `scannedAt`) vào `docs/figma-doc-links.json`; CI chạy `pnpm figma:links` trên bản chụp này (link hỏng: CI dừng; link cũ còn redirect: cảnh báo).
 3. Chạy đầu phiên có đụng Figma và ngay sau mỗi đợt sửa description (CS-039: lỗi lọt qua 8 đợt vì không quét).
 
 ## Quét description bị mã hoá lặp
