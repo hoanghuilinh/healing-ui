@@ -275,6 +275,7 @@ Người mới thường tìm theo việc cần làm, không theo tên component
 | Breadcrumb | đường dẫn trang, đang ở đâu |
 | Bubble | chat bubble, message bubble, iMessage bubble, tapback |
 | Button | nút, gửi, lưu, submit, call to action |
+| Button group | nhóm nút, nút liền nhau, nút tăng giảm số lượng, phân trang, thao tác copy edit share |
 | Calendar | chọn ngày, lịch tháng |
 | Card | thẻ, khối nội dung |
 | Carousel | trình chiếu ảnh, slider ảnh, slideshow |
@@ -325,6 +326,7 @@ Người mới thường tìm theo việc cần làm, không theo tên component
 | Timeline | dòng thời gian, lịch sử hoạt động |
 | Toast | thông báo nhanh, đã lưu, thông báo nổi |
 | Toggle | nút bật tắt, in đậm, bold |
+| Toggle group | căn lề, căn trái giữa phải, định dạng chữ, in đậm nghiêng gạch chân, thanh định dạng, text alignment |
 | Tooltip | gợi ý khi rê chuột, chú thích nhỏ, hint |
 | Tour | hướng dẫn lần đầu, onboarding, giới thiệu tính năng |
 | Tree view | cây thư mục, danh sách lồng nhau |

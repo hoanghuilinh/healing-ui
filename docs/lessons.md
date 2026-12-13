@@ -74,6 +74,7 @@ Kinh nghiệm rút ra khi làm Healing UI (Figma sang code), để phiên sau kh
 - **`spawn` server rồi `kill()` chỉ tắt pnpm, next-server con vẫn chạy và giữ cổng;** lần sau chụp nhầm bản build cũ. Dùng `detached: true` và `process.kill(-pid)`; kiểm cổng trống trước khi chạy.
 - **So ảnh không bắt được chi tiết nhỏ.** Đổi màu chấm 6 px (Badge group FB-26) lệch dưới 0,5% điểm ảnh nên CI vẫn xanh. Chi tiết nhỏ mà quan trọng (màu chấm, icon) kiểm thêm bằng test hành vi (class, màu tính ra).
 
+- **`figma.spec.editContent` nhận mảng `edits` (13/12/2026).** Đúng: `editContent({ specNodeId, edits: [{ oldText, newText }] })` (hoặc `{ pattern: "/…/g", newText }`); `oldString`, `newString` báo lỗi "Required value missing at .edits". Lấy nguyên dòng cũ bằng `getContent` rồi thay, để `oldText` khớp đúng một chỗ.
 - **Đổi tên set hàng loạt trong Figma (CS-031, CS-032):** đổi `name` không làm đứt instance (instance gắn ID). Làm một lệnh: đổi tên, thêm dòng "Tên khác: …" cuối description (luật tên 4), đổi khung section và `Examples · <tên>` cùng tên; rồi quét description toàn file bằng regex có ranh giới chữ (tên dài trước, ví dụ "Progress steps" trước "Progress step"), chỉ sửa phần trước dòng "Tên khác". Quét toàn file thì chia page thành hai nửa, một lệnh quá nặng sẽ lỗi.
 - **`getInstancesAsync()` chỉ đếm instance trên page đã nạp.** Đếm trước, sau phải cùng điều kiện: nạp hết page (`page.loadAsync()`) trước khi đếm, nếu không số sau lệnh quét toàn file sẽ cao hơn số trước dù không tạo instance nào (Tab 787 thành 818).
 
