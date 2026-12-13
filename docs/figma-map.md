@@ -107,7 +107,7 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
-| 3 | .Label | [17224:2793](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17224-2793) | registry/healing/ui/label.tsx | Xong ([bảng](mapping/label.md)) | Chưa (CS-044: FB-55 mô tả) | Xong | Aligned | Base, không publish; code có trang riêng. `badge` là prop; không có biến thể Help icon (Help icon nằm ngoài label) |
+| 3 | .Label | [17224:2793](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17224-2793) | registry/healing/ui/label.tsx | Xong ([bảng](mapping/label.md)) | Xong (CS-044: FB-55) | Xong | Aligned | Base, không publish; code có trang riêng. `badge` là prop; không có biến thể Help icon (Help icon nằm ngoài label) |
 | 3 | .Hint text | [17185:2753](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17185-2753) | registry/healing/ui/hint-text.tsx | Chưa | Chưa | Chưa | Planned | Base, không publish, không có trong mục lục |
 | 3 | Input | [1090:57817](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1090-57817) | registry/healing/ui/input.tsx | Chưa | Chưa | Chưa | Planned |  |
 | 3 | Textarea | [1238:278](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1238-278) | registry/healing/ui/textarea.tsx | Chưa | Chưa | Chưa | Planned |  |
@@ -477,7 +477,7 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
-| 6 | Spinner | [1192:610](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1192-610) | registry/healing/ui/spinner.tsx | Xong ([bảng](mapping/spinner.md)) | Chưa (CS-044: ẩn rãnh line-spinner) | Xong | Aligned | Đổi tên từ Loading indicator (CS-031); thêm size `inline` (1em, theo màu chữ) cho Button; giảm chuyển động thì quay chậm 3 s |
+| 6 | Spinner | [1192:610](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1192-610) | registry/healing/ui/spinner.tsx | Xong ([bảng](mapping/spinner.md)) | Xong (CS-044: rãnh line-spinner đã ẩn sẵn) | Xong | Aligned | Đổi tên từ Loading indicator (CS-031); thêm size `inline` (1em, theo màu chữ) cho Button; giảm chuyển động thì quay chậm 3 s |
 
 ### Trang Skeleton ([15662:32](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=15662-32))
 

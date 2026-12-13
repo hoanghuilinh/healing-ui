@@ -4,7 +4,7 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 
 ## Đang chạy
 
-- Nhánh `claude/label-spinner`: Label và Spinner (A11 bước 4 đến 7, Linh duyệt hai trang so sánh 13/12/2026), Button và Icon button dùng Spinner inline. Ảnh so mục loading của Button, Icon button đổi có chủ đích (thêm rãnh): lấy ảnh CI, cho Linh xem rồi merge. Sau đó Figma CS-044 (FB-55, FB-56), Separator bước 1 đến 3.
+- Nhánh `claude/label-spinner`: Label và Spinner (A11 bước 4 đến 7, Linh duyệt hai trang so sánh 13/12/2026), Button và Icon button dùng Spinner inline. Ảnh so mục loading của Button, Icon button đổi có chủ đích (thêm rãnh): lấy ảnh CI, cho Linh xem rồi merge. Figma CS-044 xong (FB-55 sửa, FB-56 không cần sửa). Kế tiếp: Separator bước 1 đến 3.
 - Nhánh `claude/shadows-blur-test`: test blur trang Shadows bằng giá trị tính được (4 ô sm, md, lg, xl đúng token).
 - Theo dõi ảnh so sau bản sửa blur: lần 1 #39 sạch (140 ảnh đạt). Đủ 3 lần sạch thì ghi luật "ảnh so đỏ thì tìm nguyên nhân, không chạy lại" vào CLAUDE.md A8, cùng commit thêm A6 đối chiếu `docs/progress.md` với PR đang mở thật.
 
