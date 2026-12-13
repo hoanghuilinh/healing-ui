@@ -22,6 +22,18 @@ test("searchDocs: alias, bỏ dấu, thứ tự", () => {
     matchedKeyword: "xác nhận xoá",
   })
   expect(searchDocs("đang tải").map((h) => h.label)).toContain("Spinner")
+  expect(searchDocs("can le").map((h) => h.label)).toContain("Toggle group")
+  expect(searchDocs("phân trang").map((h) => h.label)).toContain("Button group")
+  expect(searchDocs("ngay sinh").map((h) => h.label)).toContain("Date input")
+  expect(searchDocs("biểu đồ").map((h) => h.label)).toContain("Chart")
+  // Mục trong trang (pnpm mapping:build đọc từ trang component): chỉ hiện khi đã gõ chữ.
+  const a11y = searchDocs("button access")
+  expect(a11y[0]).toMatchObject({
+    label: "Accessibility",
+    page: "Button",
+    href: "/docs/components/button#accessibility",
+  })
+  expect(searchDocs("").some((h) => h.page)).toBe(false)
 })
 
 test("Ctrl+K mở hộp tìm, mũi tên và Enter mở trang", async ({ page }) => {
@@ -76,3 +88,15 @@ for (const theme of THEMES) {
     expect(results.violations).toEqual([])
   })
 }
+
+// Nút chép trên khối code (CodeBlock): chép đúng nội dung, đổi tên đọc, báo aria-live.
+test("CodeBlock: nút Chép code", async ({ page, context }) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"])
+  await page.goto("/docs/components/button")
+  const section = page.locator('section[aria-labelledby="usage"]')
+  const code = (await section.locator("pre").first().textContent()) ?? ""
+  await section.getByRole("button", { name: "Chép code" }).first().click()
+  await expect(section.getByRole("button", { name: "Đã chép" })).toBeVisible()
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(code)
+  await expect(page.getByRole("status").filter({ hasText: "Đã chép vào bộ nhớ tạm" })).toHaveCount(1)
+})

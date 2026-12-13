@@ -67,7 +67,7 @@ Viết tắt nguồn tên: **APG** (W3C ARIA Authoring Practices), **sc** (shadc
 
 | shadcn | Healing đề xuất | Alias | Figma hiện tại | Phần con | Biến thể | Trạng thái | Lý do | Nguồn | Phụ thuộc | Ưu tiên |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Label | Label | | .Label 17224:2753 (base, ẩn) | `Label` | size 3, invalid, surface | đổi tên | Figma đặt dấu chấm (base nội bộ); code phát hành như sc. Figma giữ `.Label` làm base, docs gọi Label | sc, APG | không | P0 |
+| Label | Label | | .Label 17224:2793 (base, ẩn) | `Label` | size 3, invalid, surface | đổi tên | Figma đặt dấu chấm (base nội bộ); code phát hành như sc. Figma giữ `.Label` làm base, docs gọi Label | sc, APG | không | P0 |
 | Field | Field | Form field, Form item | Form field 16465:7362, .Hint text 17185:2753 | `Field`, `FieldLabel`, `FieldDescription`, `FieldError`, `FieldGroup`, `FieldSet`, `FieldLegend`, `FieldContent`, `FieldTitle`, `FieldSeparator` | invalid | đổi tên | Tên sc, ADS (Field); .Hint text là `FieldDescription` (hint) và `FieldError` (invalid) | sc, ADS, BUI Field | Label | P0 |
 | Input | Input | Text field, Text input | Input 1090:57817 (360, type 9) | `Input` | size 4, invalid, state | tách | Figma gộp ô nhập trơn với ô có chữ, dropdown, nút ở hai đầu (type 9). Đề xuất: Input chỉ là ô trơn (như sc); các type có phần đi kèm chuyển sang Input group | sc, M3 Text field | Field | P0 |
 | Input Group | Input group | Input addon | (nằm trong Input type 9) | `InputGroup`, `InputGroupAddon`, `InputGroupButton`, `InputGroupInput`, `InputGroupText`, `InputGroupTextarea` | không | thiếu | Tách từ Input (API khác: addon, button); Figma cần set riêng hoặc ghi rõ type nào là group | sc | Input, Button | P1 |
@@ -129,7 +129,11 @@ Viết tắt nguồn tên: **APG** (W3C ARIA Authoring Practices), **sc** (shadc
 | (Avatar: AvatarGroup) | Avatar group | | Avatar group 18277:57803, Compact avatar group 14237:11729 | `AvatarGroup`, `AvatarGroupCount` | size 3, style 2 | gộp | sc đặt trong Avatar; Compact là variant | sc | Avatar | P2 |
 | (không có) | Avatar label | User, Avatar with text | Avatar label group 82:2793 | | size 3 | Blocks | Avatar + tên + phụ đề: ghép bằng List (Item) | sc Item | Avatar, List | Sau |
 | Badge | Badge | Tag, Label, Pill | Badge 1046:3819 (1.530) | `Badge` | type 6, color 12, size 3 | khớp | Đã Stable | sc | Dot | Đã có |
-| (không có) | Badge group, Badge duo, Dot, Count badge, Status badge | | 1046:8088, 13866:11440, 17189:48207, 18532:4469, 18532:4451 | | | khớp | Đã Stable, riêng Healing | Figma | Badge | Đã có |
+| (không có) | Badge group | Announcement, Pill link | Badge group 1046:8088 | `BadgeGroup` | | khớp | Đã Stable, riêng Healing (tách dòng 13/12/2026 để mỗi component có alias riêng) | Figma | Badge | Đã có |
+| (không có) | Badge duo | Split badge, Shield | Badge duo 13866:11440 | `BadgeDuo` | | khớp | Đã Stable, riêng Healing (tách dòng 13/12/2026 để mỗi component có alias riêng) | Figma | Badge | Đã có |
+| (không có) | Dot | Status dot, Indicator | Dot 17189:48207, .Dot 1046:12310 | `Dot` | | khớp | Đã Stable, riêng Healing (tách dòng 13/12/2026 để mỗi component có alias riêng) | Figma | Badge | Đã có |
+| (không có) | Count badge | Notification badge, Counter | Count badge 18532:4469 | `CountBadge` | | khớp | Đã Stable, riêng Healing (tách dòng 13/12/2026 để mỗi component có alias riêng) | Figma | Badge | Đã có |
+| (không có) | Status badge |  | Status badge 18532:4451 | `StatusBadge` | | khớp | Đã Stable, riêng Healing (tách dòng 13/12/2026 để mỗi component có alias riêng) | Figma | Badge | Đã có |
 | Table | Table | | Table 1227:110587 (example 4), Table cell 1222:107305 (225), Table header cell, Table cell editor, Table cell lead action | `Table`, `TableHeader`, `TableBody`, `TableRow`, `TableHead`, `TableCell`, `TableCaption`, `TableFooter` | size 3, rowStyle 2 | khớp | Bảng tĩnh như sc; Table cell editor (sửa tại ô) để Data table | sc, HTML | Checkbox | P2 |
 | Data Table | Data table | Data grid | Table (example), Table cell editor | (ghép TanStack Table) | | Blocks | sc đặt Data Table là hướng dẫn ghép, không phải component | sc | Table, Checkbox, Menu, Pagination | Sau |
 | Item | List | Item, List item, Row | List item 15672:121 (32), Content label 17187:320, Cell 15679:93 (mobile), Cell group, Cell swipe actions | `List`, `ListItem`, `ListItemMedia`, `ListItemContent`, `ListItemTitle`, `ListItemDescription`, `ListItemActions` | lines 2, size 2 | đổi tên | sc gọi Item; M3, Ant, HIG đều gọi List: luật 2. "Item" quá chung chung khi tìm. Cell (iOS) gộp vào | M3 List, Ant List, HIG List | Avatar, Separator | P1 |
@@ -265,62 +269,90 @@ Người mới thường tìm theo việc cần làm, không theo tên component
 | Accordion | câu hỏi thường gặp, faq, mở rộng nhiều mục |
 | Alert | thông báo trong trang, cảnh báo, lỗi form |
 | Alert dialog | xác nhận xoá, xác nhận, hỏi lại, confirm delete |
+| Aspect ratio | tỉ lệ khung hình, 16:9, khung ảnh, ảnh vuông |
 | Assistant message | AI chat bubble, chat turn, assistant response, prompt bubble, conversation message |
+| Attachment | attachment chip, file chip, prompt attachment, tệp đính kèm, đính kèm file |
+| Audio player | phát âm thanh, tin nhắn thoại, podcast, dạng sóng |
 | Avatar | ảnh đại diện, profile picture |
 | Badge | nhãn, trạng thái ngắn, label nhỏ |
+| Badge duo | nhãn và giá trị, phiên bản, độ phủ, coverage, version |
+| Badge group | thông báo tính năng mới, what's new, cập nhật mới |
 | Breadcrumb | đường dẫn trang, đang ở đâu |
 | Bubble | chat bubble, message bubble, iMessage bubble, tapback |
 | Button | nút, gửi, lưu, submit, call to action |
+| Button group | nhóm nút, nút liền nhau, nút tăng giảm số lượng, phân trang, thao tác copy edit share |
 | Calendar | chọn ngày, lịch tháng |
 | Card | thẻ, khối nội dung |
 | Carousel | trình chiếu ảnh, slider ảnh, slideshow |
+| Chart | biểu đồ, đồ thị, thống kê, dashboard, graph |
 | Checkbox | đánh dấu, đồng ý điều khoản, chọn nhiều |
+| Checkbox group | chọn nhiều, danh sách checkbox, đánh dấu nhiều mục, multi select |
+| Chip | lọc nhanh, bộ lọc, chọn nhanh, filter |
+| Choice card | integration switch, settings card, toggle card, thẻ chọn, chọn gói, chọn phương án có mô tả, plan picker |
 | Code block | đoạn mã, hiển thị code, copy code |
+| Color picker | chọn màu, bảng màu, mã màu hex, eyedropper |
 | Combobox | tìm và chọn, chọn có gõ, gợi ý khi gõ |
 | Command menu | bảng lệnh, command palette, phím tắt tìm |
 | Context menu | chuột phải, right click |
 | Count badge | số đếm, số thông báo chưa đọc |
+| Date input | nhập ngày, ngày sinh, gõ ngày tháng, dd/mm/yyyy |
 | Date picker | chọn ngày, ngày sinh, khoảng ngày, date range |
+| Description list | thông tin chi tiết, nhãn và giá trị, thông số, tóm tắt đơn hàng, metadata |
 | Dialog | hộp thoại, cửa sổ nổi, popup |
 | Dot | status dot, color dot, bullet |
 | Drawer | ngăn kéo, bảng trượt, bottom sheet, side panel |
 | Empty state | không có dữ liệu, danh sách trống, no results |
+| Event calendar | lịch sự kiện, lịch họp, lịch tuần, lịch tháng, đặt lịch, schedule |
+| Featured icon | icon tile (Atlassian), theme icon (Mantine), icon container, icon badge, dock icon, icon nổi bật, khung icon |
 | Field | ô form, nhãn và gợi ý, lỗi nhập, form field, field wrapper, form control |
 | File upload | tải tệp lên, kéo thả tệp, dropzone |
 | Hover card | xem trước khi rê chuột, preview |
 | Icon button | nút icon, nút đóng, close |
+| Icon button group | nhóm nút icon, cụm nút trên thanh điều hướng, thanh công cụ nổi, toolbar icon |
 | Input | ô nhập, ô chữ, mật khẩu, email, text field, search field, ô tìm kiếm (type=search) |
 | Input OTP | mã xác thực, mã một lần, verification code |
 | Kbd | phím tắt, keyboard shortcut, keyboard, shortcut, hotkey |
+| Label | field label, option label, sublabel, optional, nhãn ô nhập, tên trường, trường bắt buộc |
 | Link | liên kết, đường link |
+| List | danh sách, dòng danh sách, hàng có hành động, danh sách cài đặt |
 | Menu | menu thả xuống, thêm hành động, more actions |
+| Menubar | thanh menu, menu file edit view, menu ứng dụng |
 | Message | tin nhắn chat, hội thoại ai, messaging, chat feed, message row |
+| Meter | đồng hồ đo, mức sử dụng, điểm sức khoẻ, vùng ngưỡng |
+| Metric | con số quan trọng, chỉ số tăng giảm, số liệu tổng quan, dashboard |
 | Navigation menu | menu điều hướng, mega menu, thanh menu web |
-| Number input | ô số, tăng giảm số, stepper, số lượng |
+| Number input | ô số, tăng giảm số, number stepper, số lượng |
 | Pagination | phân trang, trang sau, trang trước |
 | Popover | khung nổi, bảng nổi, nội dung phụ |
 | Progress | tiến độ, đang tải phần trăm, upload progress |
 | Prompt input | ô chat, ô hỏi ai, gửi tin nhắn, chat input, composer, prompt field, AI input |
 | Radio group | chọn một, lựa chọn duy nhất |
 | Rating | đánh giá sao, chấm điểm, stars, star rating, đánh giá, sao |
+| Resizable | kéo đổi kích thước, chia đôi màn hình, panel co giãn, split view |
 | Rich text editor | soạn thảo, định dạng chữ, wysiwyg |
+| Scroll area | thanh cuộn, cuộn nội dung, vùng cuộn |
 | Segmented control | chuyển chế độ xem, nhóm nút chọn |
 | Select | chọn từ danh sách, dropdown chọn |
 | Separator | đường kẻ, chia cách, divider |
 | Sidebar | thanh bên, điều hướng bên trái, side nav |
 | Skeleton | khung chờ tải, placeholder đang tải |
+| Skip link | bỏ qua điều hướng, nhảy tới nội dung chính, skip navigation, dùng bàn phím |
 | Slider | thanh kéo, chọn khoảng giá, range |
 | Spinner | đang tải, loading, chờ, loader |
+| Status badge | trạng thái công việc, tiến độ task, đang làm, hoàn thành, to do |
 | Steps | các bước, quy trình nhiều bước, wizard |
 | Switch | bật tắt, toggle setting |
 | Table | bảng dữ liệu, data table, danh sách cột |
 | Tabs | thẻ chuyển, chuyển nội dung, tab bar, Horizontal tabs, Vertical tabs |
+| Tag | thẻ gỡ được, người nhận, kỹ năng, bộ lọc đã áp |
 | Tag input | nhập nhiều thẻ, nhập nhiều email, chips input, token field, multi-value input, invite field |
 | Textarea | ô nhập nhiều dòng, nhận xét, ghi chú |
 | Time picker | chọn giờ |
 | Timeline | dòng thời gian, lịch sử hoạt động |
 | Toast | thông báo nhanh, đã lưu, thông báo nổi |
 | Toggle | nút bật tắt, in đậm, bold |
+| Toggle group | căn lề, căn trái giữa phải, định dạng chữ, in đậm nghiêng gạch chân, thanh định dạng, text alignment |
 | Tooltip | gợi ý khi rê chuột, chú thích nhỏ, hint |
 | Tour | hướng dẫn lần đầu, onboarding, giới thiệu tính năng |
 | Tree view | cây thư mục, danh sách lồng nhau |
+| Video player | phát video, xem video, play video |

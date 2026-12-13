@@ -27,6 +27,13 @@ Chạy qua MCP `use_figma` trên file [HL] Design System (`RCHSdihNFoRAU45jXRv6J
 2. Lưu kết quả ra file, rồi `pnpm tokens:import <file>` (nhận ra nhờ khoá `paints`). Script dừng nếu style không phải đúng một lớp linear gradient.
 3. `pnpm tokens:build` sinh `registry/healing/tokens/gradients.css` (`--gradient-*`, góc CSS đổi từ `gradientTransform`). Không sinh class Tailwind: dùng `[background-image:var(--gradient-…)]` hoặc trong CSS của component.
 
+## Quét gộp (A9 bước 1): `pnpm figma:scan`
+
+1. `pnpm -s figma:scan` in dòng `DOC_PATHS` (mọi trang có thật, lấy từ `src/app`) rồi nội dung `scan-all.js`; dán nguyên vào `use_figma` (chỉ đọc, khoảng 30 giây).
+2. Đạt khi `ok: true`: description không mã hoá lặp, mọi biến có Code syntax (trừ 2 biến BOOLEAN), không trùng, không link `healing-ui.vercel.app/docs/...` trỏ trang không có (`oldLinks`). Chạy từ nhánh có trang đã đổi đường dẫn thì link cũ trên site thật cũng bị báo: sửa Figma sau khi nhánh đó merge.
+4. Chép mảng `links` của kết quả (cùng `scannedAt`) vào `docs/figma-doc-links.json`; CI chạy `pnpm figma:links` trên bản chụp này (link hỏng: CI dừng; link cũ còn redirect: cảnh báo).
+3. Chạy đầu phiên có đụng Figma và ngay sau mỗi đợt sửa description (CS-039: lỗi lọt qua 8 đợt vì không quét).
+
 ## Quét description bị mã hoá lặp
 
 1. Chạy nguyên `scan-descriptions.js` (chỉ đọc; quét mọi component, variant và style).

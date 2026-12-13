@@ -1,0 +1,14 @@
+{
+  "scannedAt": "2026-12-13T12:13:59.999Z",
+  "note": "Bản chụp link healing-ui.vercel.app/docs/... trong description Figma. Cập nhật từ kết quả `links` của pnpm figma:scan (A9 bước 1). CI kiểm bằng pnpm figma:links.",
+  "links": [
+    { "id": "1046:12310", "name": ".Dot", "path": "/docs/components/dot" },
+    { "id": "1046:3819", "name": "Badge", "path": "/docs/components/badge" },
+    { "id": "1046:8088", "name": "Badge group", "path": "/docs/components/badge-group" },
+    { "id": "13866:11440", "name": "Badge duo", "path": "/docs/components/badge-duo" },
+    { "id": "17189:48207", "name": "Dot", "path": "/docs/components/dot" },
+    { "id": "18532:4469", "name": "Count badge", "path": "/docs/components/count-badge" },
+    { "id": "18532:4451", "name": "Status badge", "path": "/docs/components/status-badge" },
+    { "id": "3287:427074", "name": "Button", "path": "/docs/components/button" }
+  ]
+}

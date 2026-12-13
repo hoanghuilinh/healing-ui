@@ -1,0 +1,205 @@
+import type { ReactNode } from "react"
+
+import { CodeBlock, PropsTable, Section } from "@/components/DocSection"
+import { PackageCommand } from "@/components/PackageCommand"
+import { ShadcnMap } from "@/components/ShadcnMap"
+import type { ShadcnMapRow } from "@/lib/shadcn-map"
+import { COMPONENTS } from "@/lib/generated/components"
+import { Badge } from "@/registry/healing/ui/badge"
+
+// Template trang component (CLAUDE.md A12), thứ tự cố định: mô tả tổng quan, Installation, Usage,
+// Composition, Accessibility, so sánh với component dễ nhầm, Examples (demo từng biến thể), API Reference,
+// Khác shadcn, Khác Figma. Mục không truyền thì không hiện. Mục lục "Trên trang này" lấy đúng các mục đang hiện;
+// chỉ hiện từ 80rem (bằng --container-max-width-desktop), vì Figma chỉ có mốc tablet, desktop và ở 1024 px chỗ nội dung quá hẹp.
+
+export type Status = "Planned" | "Aligned" | "Stable"
+
+export type ApiPart = {
+  /** Tên phần con trong code, ví dụ IconButtonGroupItem. */
+  name: string
+  rows: readonly (readonly [string, string, string])[]
+}
+
+/** Id và tiêu đề các mục cố định của template; scripts/mapping-build.ts đọc để search tìm được tiêu đề mục. */
+export const TEMPLATE_SECTIONS = {
+  installation: "Installation",
+  usage: "Usage",
+  composition: "Composition",
+  accessibility: "Accessibility",
+  comparison: "So sánh",
+  examples: "Examples",
+  "api-reference": "API Reference",
+  "shadcn-diff": "Khác shadcn",
+  "figma-diff": "Khác Figma",
+} as const
+
+const STATUS_COLOR = { Planned: "gray", Aligned: "blue", Stable: "success" } as const
+
+const LIST = "flex list-disc flex-col gap-xs pl-xl text-sm text-secondary"
+
+export function DocList({ children }: { children: ReactNode }) {
+  return <ul className={LIST}>{children}</ul>
+}
+
+export function ComponentDoc({
+  slug,
+  status,
+  description,
+  figmaNodeId,
+  installNote,
+  usage,
+  composition,
+  accessibility,
+  comparison,
+  examples,
+  api,
+  shadcnDiff,
+  shadcnMap,
+  figmaDiff,
+}: {
+  /** Slug trong bảng mapping: tên và tên khác lấy từ đó. */
+  slug: string
+  status: Status
+  description: ReactNode
+  /** Node của set trong Figma, dạng 16830-14762. */
+  figmaNodeId: string
+  /** Bước thêm sau lệnh cài (lệnh cài theo pnpm, npm, yarn, bun luôn hiện sẵn). */
+  installNote?: string
+  usage: string
+  /** Cây phần con, dạng code. */
+  composition?: string
+  accessibility: ReactNode
+  comparison?: ReactNode
+  examples: ReactNode
+  api: readonly ApiPart[]
+  shadcnDiff?: ReactNode
+  /** Bảng đổi cách viết shadcn sang Healing UI (src/lib/shadcn-map.ts), hiện dưới danh sách Khác shadcn. */
+  shadcnMap?: readonly ShadcnMapRow[]
+  figmaDiff?: ReactNode
+}) {
+  const entry = COMPONENTS.find((c) => c.slug === slug)
+  if (!entry) throw new Error(`ComponentDoc: slug "${slug}" không có trong bảng mapping`)
+  const shown: (keyof typeof TEMPLATE_SECTIONS)[] = [
+    "installation",
+    "usage",
+    ...(composition ? (["composition"] as const) : []),
+    "accessibility",
+    ...(comparison ? (["comparison"] as const) : []),
+    "examples",
+    "api-reference",
+    ...(shadcnDiff ? (["shadcn-diff"] as const) : []),
+    ...(figmaDiff ? (["figma-diff"] as const) : []),
+  ]
+  const figma = `https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=${figmaNodeId}`
+
+  return (
+    <div className="flex gap-4xl">
+      <article className="flex min-w-0 flex-1 flex-col gap-6xl py-7xl">
+        <header className="flex flex-col gap-md">
+          <div className="flex flex-wrap items-center gap-md">
+            <h1 className="text-display-sm font-semibold">{entry.name}</h1>
+            <Badge color={STATUS_COLOR[status]}>{status}</Badge>
+          </div>
+          <div className="max-w-prose text-md text-tertiary">{description}</div>
+          {entry.aliases.length > 0 && (
+            <p className="text-sm text-tertiary">
+              Tên khác: {entry.aliases.join(", ")}
+            </p>
+          )}
+          <p className="text-sm text-tertiary">
+            Nguồn:{" "}
+            <a
+              className="text-brand-secondary underline underline-offset-2"
+              href={figma}
+            >
+              {entry.name}
+            </a>{" "}
+            trong Figma.
+          </p>
+        </header>
+
+        <Section id="installation" title={TEMPLATE_SECTIONS.installation}>
+          <PackageCommand command={`shadcn@latest add @healing/${slug}`} />
+          {installNote && <CodeBlock code={installNote} />}
+        </Section>
+
+        <Section id="usage" title={TEMPLATE_SECTIONS.usage}>
+          <CodeBlock code={usage} />
+        </Section>
+
+        {composition && (
+          <Section
+            id="composition"
+            title={TEMPLATE_SECTIONS.composition}
+            note="Các phần con và cách lồng nhau."
+          >
+            <CodeBlock code={composition} />
+          </Section>
+        )}
+
+        <Section id="accessibility" title={TEMPLATE_SECTIONS.accessibility}>
+          <DocList>{accessibility}</DocList>
+        </Section>
+
+        {comparison && (
+          <Section
+            id="comparison"
+            title={TEMPLATE_SECTIONS.comparison}
+            note="Component dễ nhầm và khi nào dùng cái nào."
+          >
+            <DocList>{comparison}</DocList>
+          </Section>
+        )}
+
+        <section className="flex flex-col gap-5xl" aria-labelledby="examples">
+          <h2 id="examples" className="scroll-mt-xl text-lg font-semibold">
+            {TEMPLATE_SECTIONS.examples}
+          </h2>
+          {examples}
+        </section>
+
+        <Section id="api-reference" title={TEMPLATE_SECTIONS["api-reference"]}>
+          {api.map((part) => (
+            <div key={part.name} className="flex flex-col gap-md">
+              {api.length > 1 && (
+                <h3 className="font-mono text-md font-semibold">{part.name}</h3>
+              )}
+              <PropsTable caption={`Props của ${part.name}`} rows={part.rows} />
+            </div>
+          ))}
+        </Section>
+
+        {shadcnDiff && (
+          <Section id="shadcn-diff" title={TEMPLATE_SECTIONS["shadcn-diff"]}>
+            <DocList>{shadcnDiff}</DocList>
+            {shadcnMap && (
+              <ShadcnMap caption={`Đổi cách viết shadcn sang Healing UI: ${entry.name}`} rows={shadcnMap} />
+            )}
+          </Section>
+        )}
+
+        {figmaDiff && (
+          <Section id="figma-diff" title={TEMPLATE_SECTIONS["figma-diff"]}>
+            <DocList>{figmaDiff}</DocList>
+          </Section>
+        )}
+      </article>
+
+      <nav
+        aria-label="Trên trang này"
+        className="sticky top-0 hidden h-svh w-44 shrink-0 py-7xl text-sm min-[80rem]:block"
+      >
+        <p className="mb-md text-xs font-semibold text-tertiary">Trên trang này</p>
+        <ul className="flex flex-col gap-sm">
+          {shown.map((id) => (
+            <li key={id}>
+              <a href={`#${id}`} className="text-secondary hover:text-primary">
+                {TEMPLATE_SECTIONS[id]}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </div>
+  )
+}

@@ -1,0 +1,94 @@
+import { readdirSync, readFileSync } from "node:fs"
+import { join } from "node:path"
+
+import { expect, test } from "@playwright/test"
+
+import { TEMPLATE_SECTIONS } from "../src/components/ComponentDoc"
+
+// Mọi trang component dựng bằng template ComponentDoc (CLAUDE.md A12):
+// đủ mục bắt buộc, đúng thứ tự, mục lục bên phải khớp các mục trên trang.
+
+// Playwright chạy từ gốc repo.
+const DIR = join(process.cwd(), "src/app/docs/components")
+const SLUGS = readdirSync(DIR, { withFileTypes: true })
+  .filter((d) => d.isDirectory())
+  .map((d) => d.name)
+const REQUIRED = ["installation", "usage", "accessibility", "examples", "api-reference"]
+const ORDER = Object.keys(TEMPLATE_SECTIONS)
+
+test("mọi trang component dùng ComponentDoc", () => {
+  expect(SLUGS.length).toBeGreaterThan(0)
+  for (const slug of SLUGS) {
+    const src = readFileSync(join(DIR, slug, "page.tsx"), "utf8")
+    expect(src, `${slug}: chưa dùng <ComponentDoc>`).toMatch(/<ComponentDoc\b/)
+    expect(src, `${slug}: slug truyền vào phải khớp thư mục`).toContain(`slug="${slug}"`)
+  }
+})
+
+for (const slug of SLUGS) {
+  test(`template: ${slug}`, async ({ page }) => {
+    await page.goto(`/docs/components/${slug}`)
+    const ids = await page
+      .locator("main h2[id]")
+      .evaluateAll((els) => els.map((e) => e.id))
+    const tpl = ids.filter((id) => ORDER.includes(id))
+    for (const id of REQUIRED) expect(tpl, `${slug}: thiếu mục ${id}`).toContain(id)
+    expect(tpl, `${slug}: sai thứ tự mục`).toEqual(
+      [...tpl].sort((a, b) => ORDER.indexOf(a) - ORDER.indexOf(b))
+    )
+    // Mục đã hiện thì phải có nội dung thật: không rỗng, không chữ giữ chỗ.
+    for (const id of tpl) {
+      const body = await page
+        .locator(`section[aria-labelledby="${id}"]`)
+        .evaluate((el, hid) => {
+          const clone = el.cloneNode(true) as HTMLElement
+          clone.querySelector(`#${hid}`)?.remove()
+          const media = clone.querySelectorAll("svg, img, button, input, [role]").length
+          return { text: (clone.textContent ?? "").trim(), media }
+        }, id)
+      expect(body.text.length + body.media, `${slug}: mục ${id} rỗng`).toBeGreaterThan(0)
+      expect(body.text, `${slug}: mục ${id} còn chữ giữ chỗ`).not.toMatch(/\b(TODO|TBD|FIXME|Lorem ipsum)\b/i)
+    }
+    const toc = await page
+      .getByRole("navigation", { name: "Trên trang này" })
+      .locator("a")
+      .evaluateAll((els) => els.map((e) => e.getAttribute("href")))
+    expect(toc, `${slug}: mục lục lệch`).toEqual(tpl.map((id) => `#${id}`))
+  })
+}
+
+// Lệnh cài theo trình quản lý gói: chọn một lần, mọi khối đổi theo và nhớ sau khi tải lại.
+test("PackageCommand: tab pnpm, npm, yarn, bun", async ({ page }) => {
+  await page.goto("/docs/installation")
+  const lists = page.getByRole("tablist", { name: "Trình quản lý gói" })
+  await expect(lists.first()).toBeVisible()
+  const n = await lists.count()
+  expect(n).toBeGreaterThan(1)
+  await expect(page.getByRole("tabpanel").first()).toContainText("pnpm dlx shadcn@latest init")
+  await lists.first().getByRole("tab", { name: "npm", exact: true }).click()
+  for (let i = 0; i < n; i++) {
+    await expect(lists.nth(i).getByRole("tab", { name: "npm", exact: true })).toHaveAttribute("aria-selected", "true")
+  }
+  await expect(page.getByRole("tabpanel").first()).toContainText("npx shadcn@latest init")
+  await expect(page.getByRole("tabpanel").filter({ hasText: "@healing-icons/react" })).toContainText("npm install @healing-icons/react")
+  // Phím mũi tên chuyển tab (Base UI Tabs).
+  await lists.first().getByRole("tab", { name: "npm", exact: true }).focus()
+  await page.keyboard.press("ArrowRight")
+  await expect(lists.first().getByRole("tab", { name: "yarn" })).toBeFocused()
+  await page.reload()
+  await expect(page.getByRole("tabpanel").first()).toContainText("npx shadcn@latest init")
+  await page.evaluate(() => localStorage.removeItem("hui:pm"))
+})
+
+// Trang Button (so sánh shadcn đã duyệt 13/12/2026): disabled vẫn focus được và đọc lý do; bảng đổi shadcn.
+test("Button: focusableWhenDisabled, bảng Khác shadcn", async ({ page }) => {
+  await page.goto("/docs/components/button")
+  const publish = page.getByRole("button", { name: "Publish" })
+  await publish.focus()
+  await expect(publish).toBeFocused()
+  await expect(publish).toHaveAttribute("aria-disabled", "true")
+  await expect(publish).toHaveAccessibleDescription("Cần thêm ảnh bìa trước khi đăng.")
+  const map = page.locator('section[aria-labelledby="shadcn-diff"] table')
+  await expect(map.getByRole("row")).toHaveCount(12)
+  await expect(page.locator('section[aria-labelledby="comparison"]').getByRole("link", { name: "Icon button" })).toBeVisible()
+})

@@ -1,13 +1,14 @@
 import type { Metadata } from "next"
 import { ArrowRightIcon, PlusIcon, TrashIcon } from "@healing-icons/react"
 
+import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
+import { ComponentDoc } from "@/components/ComponentDoc"
+import { Section } from "@/components/DocSection"
+import { BUTTON_SHADCN_MAP } from "@/lib/shadcn-map"
 import { Button } from "@/registry/healing/ui/button"
 import { buttonVariants } from "@/registry/healing/ui/button-variants"
 
 export const metadata: Metadata = { title: "Button" }
-
-const FIGMA =
-  "https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=3287-427074"
 
 const ON_SURFACE = [
   ["primary", "Hành động chính; mỗi màn hình một nút."],
@@ -46,11 +47,9 @@ const PROPS = [
   ["type", '"button" · "submit" · "reset"', '"button"'],
 ] as const
 
-const INSTALL = `// components.json: khai báo registry @healing (một lần)
+const INSTALL = `// Lệnh trên cài Button kèm token và cn. Lần đầu dùng Healing UI:
+// components.json: khai báo registry @healing
 "registries": { "@healing": "https://healing-ui.vercel.app/r/{name}.json" }
-
-// cài Button (kèm token và cn)
-npx shadcn add @healing/button
 
 /* app/globals.css: import token sau tailwindcss */
 @import "tailwindcss";
@@ -63,264 +62,221 @@ import { TrashIcon } from "@healing-icons/react"
   Delete project
 </Button>`
 
-function Section({
-  id,
-  title,
-  note,
-  children,
-}: {
-  id: string
-  title: string
-  note?: string
-  children: React.ReactNode
-}) {
-  return (
-    <section className="flex flex-col gap-xl" aria-labelledby={id}>
-      <div className="flex flex-col gap-xs">
-        <h2 id={id} className="text-lg font-semibold">
-          {title}
-        </h2>
-        {note ? <p className="text-sm text-tertiary">{note}</p> : null}
-      </div>
-      {children}
-    </section>
-  )
-}
+// Mục So sánh: theo dòng "Không dùng khi" trong description Figma và trang so sánh Button (Linh duyệt 13/12/2026).
+const COMPARE: readonly ComparisonItem[] = [
+  ["button", "thực hiện một hành động (lưu, gửi, tạo, mở)."],
+  ["icon-button", "nút chỉ có icon, kể cả nút đóng lớp phủ (icon x); bắt buộc có tên đọc."],
+  ["link", "điều hướng sang trang khác; chữ có gạch chân, đúng thẻ a."],
+  ["button-group", "nhóm nút liền nhau cùng ngữ cảnh (thanh công cụ, phân trang)."],
+  ["toggle", "nút bật tắt một trạng thái (in đậm, tắt tiếng); aria-pressed."],
+  ["toggle-group", "chọn một hoặc nhiều trong nhóm lựa chọn (căn trái, giữa, phải)."],
+]
 
 export default function ButtonPage() {
   return (
-    <div className="flex flex-col gap-6xl py-7xl">
-      <header className="flex flex-col gap-md">
-        <div className="flex flex-wrap items-center gap-md">
-          <h1 className="text-display-sm font-semibold">Button</h1>
-          <span className="rounded-full border border-success-subtle bg-success-primary px-md py-xxs text-sm font-medium text-success-primary">
-            Stable
-          </span>
-        </div>
-        <p className="max-w-prose text-md text-tertiary">
+    <ComponentDoc
+      slug="button"
+      status="Stable"
+      figmaNodeId="3287-427074"
+      description={
+        <p>
           Nút bấm cho hành động. Điều hướng sang trang khác dùng Link; đóng lớp
-          phủ dùng Close button; nút chỉ có icon dùng Icon button. Tên khác:
-          Button (shadcn, Base UI).
+          phủ dùng Close button; nút chỉ có icon dùng Icon button.
+         Kích thước mặc định trong code là <code className="font-mono">md</code> (Figma để 2xs vì kéo từ Assets ra).
         </p>
-        <p className="text-sm text-tertiary">
-          Nguồn:{" "}
-          <a
-            className="text-brand-secondary underline underline-offset-2"
-            href={FIGMA}
-          >
-            Button trong Figma
-          </a>
-          . Kích thước mặc định trong code là{" "}
-          <code className="font-mono">md</code> (Figma để 2xs vì kéo từ Assets
-          ra).
-        </p>
-      </header>
-
-      <Section
-        id="hierarchy"
-        title="Hierarchy"
-        note="Rê chuột, nhấn và dùng phím Tab để xem hover, active, focus."
-      >
-        <ul className="grid gap-xl tablet:grid-cols-2">
-          {ON_SURFACE.map(([h, note]) => (
-            <li key={h} className="flex flex-col items-start gap-sm">
-              <Button hierarchy={h} iconLeading={<PlusIcon />}>
-                New project
-              </Button>
-              <p className="text-sm text-tertiary">
-                <code className="font-mono text-secondary">{h}</code>: {note}
-              </p>
-            </li>
-          ))}
-        </ul>
-      </Section>
-
-      <Section
-        id="on-media"
-        title="Trên ảnh, video, nội dung cuộn"
-        note="overlay mặc định cho mọi ảnh; overlay-light cho ảnh sáng; overlay-ghost chỉ trên lớp phủ tối có sẵn; glass cho thanh nổi trên nội dung cuộn."
-      >
-        <div className="grid gap-xl tablet:grid-cols-2">
-          <div className="flex flex-wrap items-center gap-md rounded-xl bg-(image:--gradient-neutral-900-600-45deg) p-3xl">
-            <Button hierarchy="overlay" iconLeading={<PlusIcon />}>
-              overlay
-            </Button>
-            <Button hierarchy="overlay-ghost">overlay-ghost</Button>
-          </div>
-          <div className="flex flex-wrap items-center gap-md rounded-xl bg-(image:--gradient-neutral-50-200-180deg) p-3xl">
-            <Button hierarchy="overlay-light" iconLeading={<PlusIcon />}>
-              overlay-light
-            </Button>
-            <Button hierarchy="glass">glass</Button>
-          </div>
-        </div>
-      </Section>
-
-      <Section
-        id="tone"
-        title="Tone danger"
-        note="Hành động phá huỷ. Nhãn nói rõ hậu quả, lặp lại động từ của tiêu đề hộp thoại."
-      >
-        <div className="flex flex-wrap items-center gap-md">
-          {DANGER.map((h) => (
-            <Button
-              key={h}
-              hierarchy={h}
-              tone="danger"
-              iconLeading={<TrashIcon />}
+      }
+      installNote={INSTALL}
+      usage={CODE}
+      accessibility={
+        <>
+          <li>
+                  Thẻ button, mặc định type=&quot;button&quot; để không tự gửi form;
+                  nút gửi form ghi type=&quot;submit&quot;.
+                </li>
+                <li>Enter, Space kích hoạt. Focus ring hiện khi dùng bàn phím.</li>
+                <li>
+                  loading: aria-busy, vẫn giữ focus, tên đọc đổi thành loadingLabel.
+                </li>
+                <li>
+                  Icon chỉ để trang trí (ẩn với trình đọc màn hình); tên nút là chữ
+                  hiển thị.
+                </li>
+                <li>active chỉ là phản hồi khi nhấn; nút bật tắt dùng Toggle.</li>
+        </>
+      }
+      examples={
+        <>
+            <Section level={3}
+              id="hierarchy"
+              title="Hierarchy"
+              note="Rê chuột, nhấn và dùng phím Tab để xem hover, active, focus."
             >
-              Delete
-            </Button>
-          ))}
-        </div>
-      </Section>
+              <ul className="grid gap-xl tablet:grid-cols-2">
+                {ON_SURFACE.map(([h, note]) => (
+                  <li key={h} className="flex flex-col items-start gap-sm">
+                    <Button hierarchy={h} iconLeading={<PlusIcon />}>
+                      New project
+                    </Button>
+                    <p className="text-sm text-tertiary">
+                      <code className="font-mono text-secondary">{h}</code>: {note}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            </Section>
 
-      <Section
-        id="size"
-        title="Size"
-        note="Cùng chiều cao với Input, Select cùng size. Full-width chỉ dùng từ md trở lên."
-      >
-        <div className="flex flex-wrap items-end gap-md">
-          {SIZES.map((s) => (
-            <Button
-              key={s}
-              size={s}
-              hierarchy="secondary"
-              iconTrailing={<ArrowRightIcon />}
+            <Section level={3}
+              id="on-media"
+              title="Trên ảnh, video, nội dung cuộn"
+              note="overlay mặc định cho mọi ảnh; overlay-light cho ảnh sáng; overlay-ghost chỉ trên lớp phủ tối có sẵn; glass cho thanh nổi trên nội dung cuộn."
             >
-              {s}
-            </Button>
-          ))}
-        </div>
-      </Section>
+              <div className="grid gap-xl tablet:grid-cols-2">
+                <div className="flex flex-wrap items-center gap-md rounded-xl bg-(image:--gradient-neutral-900-600-45deg) p-3xl">
+                  <Button hierarchy="overlay" iconLeading={<PlusIcon />}>
+                    overlay
+                  </Button>
+                  <Button hierarchy="overlay-ghost">overlay-ghost</Button>
+                </div>
+                <div className="flex flex-wrap items-center gap-md rounded-xl bg-(image:--gradient-neutral-50-200-180deg) p-3xl">
+                  <Button hierarchy="overlay-light" iconLeading={<PlusIcon />}>
+                    overlay-light
+                  </Button>
+                  <Button hierarchy="glass">glass</Button>
+                </div>
+              </div>
+            </Section>
 
-      <Section
-        id="state"
-        title="Disabled, loading"
-        note="disabled chỉ khi điều kiện chưa đủ và có lý do ở gần nút. loading vẫn giữ focus, tên đọc là loadingLabel."
-      >
-        <div className="flex flex-wrap items-center gap-md">
-          <Button disabled>Save changes</Button>
-          <Button hierarchy="secondary" disabled>
-            Cancel
-          </Button>
-          <Button loading>Save changes</Button>
-          <Button hierarchy="secondary" loading loadingLabel="Saving...">
-            Save changes
-          </Button>
-          <Button
-            hierarchy="secondary"
-            loading
-            showLoadingText={false}
-            loadingLabel="Saving"
-          >
-            Save
-          </Button>
-        </div>
-      </Section>
+            <Section level={3}
+              id="tone"
+              title="Tone danger"
+              note="Hành động phá huỷ. Nhãn nói rõ hậu quả, lặp lại động từ của tiêu đề hộp thoại."
+            >
+              <div className="flex flex-wrap items-center gap-md">
+                {DANGER.map((h) => (
+                  <Button
+                    key={h}
+                    hierarchy={h}
+                    tone="danger"
+                    iconLeading={<TrashIcon />}
+                  >
+                    Delete
+                  </Button>
+                ))}
+              </div>
+            </Section>
 
-      <Section
-        id="radius-mode"
-        title="Mode ultra-rounded"
-        note='Đặt data-radius="ultra-rounded" trên khung chứa: mọi nút bên trong thành hình viên thuốc (token --button-radius-* đổi thành 9999px). Thẻ, hộp thoại không đổi.'
-      >
-        <div
-          data-radius="ultra-rounded"
-          className="flex flex-wrap items-center gap-md"
-        >
-          <Button iconLeading={<PlusIcon />}>New project</Button>
-          <Button hierarchy="secondary">Cancel</Button>
-          <Button
-            hierarchy="secondary"
-            tone="danger"
-            iconLeading={<TrashIcon />}
-          >
-            Delete
-          </Button>
-        </div>
-      </Section>
+            <Section level={3}
+              id="size"
+              title="Size"
+              note="Cùng chiều cao với Input, Select cùng size. Full-width chỉ dùng từ md trở lên."
+            >
+              <div className="flex flex-wrap items-end gap-md">
+                {SIZES.map((s) => (
+                  <Button
+                    key={s}
+                    size={s}
+                    hierarchy="secondary"
+                    iconTrailing={<ArrowRightIcon />}
+                  >
+                    {s}
+                  </Button>
+                ))}
+              </div>
+            </Section>
 
-      <Section
-        id="link"
-        title="Link có hình nút"
-        note="Base UI không cho Button render thành thẻ a. Dùng buttonVariants trên thẻ a."
-      >
-        <div>
-          <a
-            href="#hierarchy"
-            className={buttonVariants({ hierarchy: "secondary" })}
-          >
-            <span className="px-xxs">Xem các hierarchy</span>
-          </a>
-        </div>
-      </Section>
+            <Section level={3}
+              id="state"
+              title="Disabled, loading"
+              note="disabled chỉ khi điều kiện chưa đủ và có lý do ở gần nút. loading vẫn giữ focus, tên đọc là loadingLabel. Nút Publish dùng focusableWhenDisabled: vẫn Tab tới được và trình đọc màn hình đọc lý do (aria-describedby)."
+            >
+              <div className="flex flex-wrap items-center gap-md">
+                <Button disabled>Save changes</Button>
+                <Button hierarchy="secondary" disabled>
+                  Cancel
+                </Button>
+                <Button loading>Save changes</Button>
+                <Button hierarchy="secondary" loading loadingLabel="Saving...">
+                  Save changes
+                </Button>
+                <Button
+                  hierarchy="secondary"
+                  loading
+                  showLoadingText={false}
+                  loadingLabel="Saving"
+                >
+                  Save
+                </Button>
+              </div>
+              <div className="flex flex-col items-start gap-xs">
+                <Button disabled focusableWhenDisabled aria-describedby="publish-reason">
+                  Publish
+                </Button>
+                <p id="publish-reason" className="text-sm text-tertiary">
+                  Cần thêm ảnh bìa trước khi đăng.
+                </p>
+              </div>
+            </Section>
 
-      <Section
-        id="install"
-        title="Cài đặt"
-        note="Cài Button kéo theo token CSS (styles/healing) và hàm cn biết tên token. Font Inter nạp qua next/font với variable --font-inter."
-      >
-        <pre
-          tabIndex={0}
-          className="overflow-x-auto rounded-lg bg-secondary p-xl font-mono text-sm text-secondary"
-        >
-          <code>{INSTALL}</code>
-        </pre>
-      </Section>
+            <Section level={3}
+              id="radius-mode"
+              title="Mode ultra-rounded"
+              note='Đặt data-radius="ultra-rounded" trên khung chứa: mọi nút bên trong thành hình viên thuốc (token --button-radius-* đổi thành 9999px). Thẻ, hộp thoại không đổi. Một nút lẻ cần bo tròn: thêm className="rounded-full".'
+            >
+              <div
+                data-radius="ultra-rounded"
+                className="flex flex-wrap items-center gap-md"
+              >
+                <Button iconLeading={<PlusIcon />}>New project</Button>
+                <Button hierarchy="secondary">Cancel</Button>
+                <Button
+                  hierarchy="secondary"
+                  tone="danger"
+                  iconLeading={<TrashIcon />}
+                >
+                  Delete
+                </Button>
+              </div>
+            </Section>
 
-      <Section id="usage" title="Cách dùng">
-        <pre
-          tabIndex={0}
-          className="overflow-x-auto rounded-lg bg-secondary p-xl font-mono text-sm text-secondary"
-        >
-          <code>{CODE}</code>
-        </pre>
-        <div tabIndex={0} className="overflow-x-auto">
-          <table className="w-full text-left text-sm">
-            <caption className="sr-only">Props của Button</caption>
-            <thead className="text-tertiary">
-              <tr className="border-b border-secondary">
-                <th scope="col" className="py-sm pr-xl font-medium">
-                  Prop
-                </th>
-                <th scope="col" className="py-sm pr-xl font-medium">
-                  Giá trị
-                </th>
-                <th scope="col" className="py-sm font-medium">
-                  Mặc định
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {PROPS.map(([name, values, def]) => (
-                <tr key={name} className="border-b border-secondary align-top">
-                  <td className="py-sm pr-xl font-mono text-primary">{name}</td>
-                  <td className="py-sm pr-xl text-secondary">{values}</td>
-                  <td className="py-sm font-mono text-secondary">{def}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </Section>
+            <Section level={3}
+              id="link"
+              title="Link có hình nút"
+              note="Base UI không cho Button render thành thẻ a. Dùng buttonVariants trên thẻ a."
+            >
+              <div>
+                <a
+                  href="#hierarchy"
+                  className={buttonVariants({ hierarchy: "secondary" })}
+                >
+                  <span className="px-xxs">Xem các hierarchy</span>
+                </a>
+              </div>
+            </Section>
 
-      <Section id="a11y" title="Trợ năng">
-        <ul className="flex list-disc flex-col gap-xs pl-xl text-sm text-secondary">
+        </>
+      }
+      comparison={<ComparisonList current="button" items={COMPARE} />}
+      api={[{ name: "Button", rows: PROPS }]}
+      shadcnDiff={
+        <>
           <li>
-            Thẻ button, mặc định type=&quot;button&quot; để không tự gửi form;
-            nút gửi form ghi type=&quot;submit&quot;.
-          </li>
-          <li>Enter, Space kích hoạt. Focus ring hiện khi dùng bàn phím.</li>
-          <li>
-            loading: aria-busy, vẫn giữ focus, tên đọc đổi thành loadingLabel.
+            Kiểu dáng tách thành hierarchy (mức nhấn mạnh, 12 giá trị theo Figma) và tone (default, danger) thay cho
+            variant: có được nút phụ màu đỏ nhẹ (secondary, secondary-subtle, tertiary + danger), shadcn chỉ có nút đỏ đậm.
           </li>
           <li>
-            Icon chỉ để trang trí (ẩn với trình đọc màn hình); tên nút là chữ
-            hiển thị.
+            6 size 2xs đến xl, cùng chiều cao với Input, Select cùng size. Nút chỉ có icon là component riêng Icon
+            button vì bắt buộc có tên đọc (accessibleLabel).
           </li>
-          <li>active chỉ là phản hồi khi nhấn; nút bật tắt dùng Toggle.</li>
-        </ul>
-      </Section>
-    </div>
+          <li>
+            Icon qua prop iconLeading, iconTrailing thay cho data-icon trên icon con: khoảng cách và cỡ icon luôn đúng
+            token, cùng tên property Figma.
+          </li>
+          <li>loading có sẵn: aria-busy, chặn bấm, giữ focus, loadingLabel; không phải tự đặt Spinner vào children.</li>
+          <li>Con trỏ bàn tay có sẵn (Tailwind v4 mặc định là mũi tên); không cần cấu hình thêm.</li>
+          <li>Bo tròn theo mode ultra-rounded cho cả vùng; nút lẻ vẫn dùng className=&quot;rounded-full&quot;.</li>
+        </>
+      }
+      shadcnMap={BUTTON_SHADCN_MAP}
+    />
   )
 }

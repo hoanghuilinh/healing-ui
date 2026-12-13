@@ -1,22 +1,34 @@
 // Khối dùng chung cho trang docs component: mục có tiêu đề, khối code, bảng props.
 
+import { CopyButton } from "@/components/CopyButton"
+
 export function Section({
   id,
   title,
   note,
+  level = 2,
   children,
 }: {
   id: string
   title: string
   note?: string
+  /** 3: mục con trong Examples của trang component (ComponentDoc). */
+  level?: 2 | 3
   children: React.ReactNode
 }) {
+  const H = level === 2 ? "h2" : "h3"
   return (
-    <section className="flex flex-col gap-xl" aria-labelledby={id}>
+    <section
+      className="flex scroll-mt-xl flex-col gap-xl"
+      aria-labelledby={id}
+    >
       <div className="flex flex-col gap-xs">
-        <h2 id={id} className="text-lg font-semibold">
+        <H
+          id={id}
+          className={level === 2 ? "text-lg font-semibold" : "text-md font-semibold"}
+        >
           {title}
-        </h2>
+        </H>
         {note ? <p className="text-sm text-tertiary">{note}</p> : null}
       </div>
       {children}
@@ -26,12 +38,15 @@ export function Section({
 
 export function CodeBlock({ code }: { code: string }) {
   return (
-    <pre
-      tabIndex={0}
-      className="overflow-x-auto rounded-lg bg-secondary p-xl font-mono text-sm text-secondary"
-    >
-      <code>{code}</code>
-    </pre>
+    <div className="relative">
+      <pre
+        tabIndex={0}
+        className="overflow-x-auto rounded-lg bg-secondary p-xl pr-5xl font-mono text-sm text-secondary"
+      >
+        <code>{code}</code>
+      </pre>
+      <CopyButton text={code} className="absolute top-md right-md bg-secondary" />
+    </div>
   )
 }
 
