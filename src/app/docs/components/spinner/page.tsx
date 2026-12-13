@@ -109,7 +109,7 @@ export default function SpinnerPage() {
             title="Có nhãn"
             note="Truyền children là hiện nhãn dưới vòng: sm, md chữ Text sm; lg, xl chữ Text lg; tối đa 320 px."
           >
-            <div className="flex flex-wrap items-start gap-5xl">
+            <div className="flex flex-wrap items-end gap-5xl">
               {SIZES.map((s) => (
                 <Spinner key={s} size={s}>
                   Loading...

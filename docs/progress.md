@@ -4,11 +4,12 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 
 ## Đang chạy
 
-- Nhánh `claude/label-spinner`: Label và Spinner (A11 bước 4 đến 7, Linh duyệt hai trang so sánh 13/12/2026), Button và Icon button dùng Spinner inline. Ảnh so mục loading của Button, Icon button đổi có chủ đích (thêm rãnh): lấy ảnh CI, cho Linh xem rồi merge. Figma CS-044 xong (FB-55 sửa, FB-56 không cần sửa). Kế tiếp: Separator bước 1 đến 3.
-- Nhánh `claude/shadows-blur-test`: test blur trang Shadows bằng giá trị tính được (4 ô sm, md, lg, xl đúng token).
-- Theo dõi ảnh so sau bản sửa blur: lần 1 #39 sạch (140 ảnh đạt). Đủ 3 lần sạch thì ghi luật "ảnh so đỏ thì tìm nguyên nhân, không chạy lại" vào CLAUDE.md A8, cùng commit thêm A6 đối chiếu `docs/progress.md` với PR đang mở thật.
+- Nhánh `claude/a6-a8-spinner`: luật A6 (đối chiếu file này với PR đang mở), A8 (ảnh so đỏ thì tìm nguyên nhân); mục Có nhãn trang Spinner canh đáy (ảnh so đổi có chủ đích). Sau khi website có trang Label, Spinner: Figma CS-045 (dòng `Code:` cho .Label, Spinner).
+- Separator (A11 bước 1 đến 3): trang so sánh gửi Linh 13/12/2026, chờ duyệt rồi mới code.
 
 ## Chuỗi đã xong
+
+- 13/12/2026: #40 test blur trang Shadows; #41 Label và Spinner, Button, Icon button dùng Spinner (28 ảnh gốc mới từ CI, Linh xem rồi duyệt); Figma CS-044 (FB-55 sửa, FB-56 không cần). Theo dõi ảnh so sau bản sửa blur: đủ 3 lần sạch (#39, #40, #41), luật ghi vào CLAUDE.md A8.
 
 - 13/12/2026: #39 tách check:rules thành module có bài thử, lệnh gộp xung đột, progress.md.
 

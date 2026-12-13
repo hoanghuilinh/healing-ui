@@ -118,6 +118,7 @@ pnpm check             # chạy tất cả kiểm tra trước commit (A7)
 ## A6. Mở đầu và kết thúc phiên
 
 - Mở đầu: `git pull`, đọc `CLAUDE.md`, rồi `docs/HANDOFF.md`, `docs/progress.md` (chuỗi PR đang chạy), rồi `docs/lessons.md` (bài học, sai sót đã gặp). Mọi thứ cần biết nằm trong repo, không dựa vào bộ nhớ phiên cũ.
+- So `docs/progress.md` với PR đang mở thật (`gh api repos/<owner>/<repo>/pulls`): PR đã merge hoặc đóng mà file còn ghi đang chạy thì sửa file trước khi làm việc khác.
 - Kết thúc: cập nhật `docs/HANDOFF.md` (trạng thái, quyết định mới, việc tiếp theo); bài học mới (sai sót, cách sửa, mẹo) ghi vào `docs/lessons.md`. Phần dài và cũ chuyển sang `docs/history.md`.
 
 ## A7. Kiểm tra trước commit (mọi lệnh phải không ra kết quả)
@@ -145,6 +146,7 @@ Thêm: `pnpm lint`, `pnpm typecheck`, `pnpm tokens:contrast`, `pnpm test:a11y`, 
 - Mỗi việc một nhánh `claude/<chủ-đề>`, PR nháp.
 - Chờ CI (lint, typecheck, build, a11y, Vercel) xanh hết mới chuyển ready, squash merge, xoá nhánh local. Từ 13/12/2026 tắt deploy preview cho nhánh `claude/*` (`vercel.json` khối `git.deploymentEnabled`, gói Hobby chỉ 100 deploy mỗi ngày, chuỗi PR xếp chồng dùng hết lượt): PR không còn check Vercel, chỉ chờ CI; sau khi merge xem deploy production của main. Giữ tắt tới khi ra mắt website (Linh không dùng preview: duyệt bằng trang duyệt artifact, ảnh CI, hoặc chạy `pnpm dev` trên máy theo README); main vẫn deploy vì link "Code:" trong Figma trỏ tới site.
 - Claude được tự merge và tự kiểm tra khi CI xanh.
+- Ảnh so (`test:visual`) đỏ: tìm nguyên nhân trước (xem ảnh diff trong log CI), không chạy lại CI cho tới khi xanh. Lệch có chủ đích thì lấy ảnh CI làm ảnh gốc (`pnpm test:visual:from-ci <PR>`) và cho Linh xem; lệch không chủ đích là lỗi cần sửa. (Chốt 13/12/2026 sau 3 lần CI sạch kể từ bản sửa blur.)
 - Tác giả commit: tên và email của Linh (Vercel Hobby chặn deploy nếu tác giả khác chủ project, kể cả commit do GitHub Actions tạo). Cuối commit có dòng `Co-Authored-By` của Claude.
 - Lời commit và PR tiếng Việt, ngắn, nói thay đổi gì và vì sao.
 
