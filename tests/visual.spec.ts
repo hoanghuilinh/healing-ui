@@ -233,3 +233,43 @@ test("visual: viền gradient của nút khoét lỗ đúng", async ({ page }) =
   expect(total).toBeGreaterThan(0)
   expect(bad).toEqual([])
 })
+
+// Ảnh so tắt backdrop-filter (xem open()), nên kiểm riêng bằng giá trị tính được ở mục On media của
+// Button, Icon button, Icon button group. Kiểu nút đọc từ tên (aria-label hoặc chữ trên nút, các trang
+// này đều ghi kiểu trong tên). Nút, nhóm overlay, overlay-light, glass: phải blur; overlay-ghost: chỉ
+// blur khi có trạng thái nên lúc thường không blur; mục trong nhóm: không blur (viên nhóm đã blur).
+for (const path of [
+  "/docs/components/button",
+  "/docs/components/icon-button",
+  "/docs/components/icon-button-group",
+]) {
+  test(`visual: blur nền mục On media còn đúng (${path})`, async ({ page }) => {
+    await page.goto(path)
+    const found = await page.evaluate(() =>
+      [
+        ...document.querySelectorAll<HTMLElement>(
+          'section[aria-labelledby="on-media"] [data-slot]'
+        ),
+      ]
+        .filter((el) =>
+          ["button", "icon-button", "icon-button-group"].includes(
+            el.dataset.slot ?? ""
+          )
+        )
+        .map((el) => ({
+          label: el.getAttribute("aria-label") ?? el.textContent?.trim() ?? "",
+          inGroup: el.parentElement?.closest('[data-slot="icon-button-group"]') !== null,
+          blur: getComputedStyle(el).backdropFilter.includes("blur("),
+        }))
+    )
+    expect(found.length).toBeGreaterThan(0)
+    const wrong = found
+      .map((x) => {
+        const kind = x.label.match(/overlay-light|overlay-ghost|overlay|glass/)?.[0]
+        const want = !x.inGroup && kind !== undefined && kind !== "overlay-ghost"
+        return { ...x, kind: kind ?? "không đọc được kiểu nút từ tên", want }
+      })
+      .filter((x) => x.kind.startsWith("không") || x.blur !== x.want)
+    expect(wrong).toEqual([])
+  })
+}
