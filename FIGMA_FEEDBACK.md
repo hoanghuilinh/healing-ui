@@ -50,6 +50,8 @@ Bản đầu 11/12/2026: rà Variables (16 collection, đọc bằng Plugin API)
 | 42 | 13 phần con của Dialog, Menu, Steps, Tabs, Code block | Phần con còn tên cũ sau CS-031 (Modal header, Dropdown menu item, Progress step, Tab item…); 67 description nhắc tên cũ | Set cha và phần con lệch tên | Đổi tên theo bảng, dòng "Tên khác", sửa description | Trung bình | Đã sửa 13/12/2026 (CS-032) |
 | 43 | Form field, Text editor (4 set), Sidebar navigation, Message bubble | Tên lệch bảng mapping (sót khỏi đợt 1) | Như FB-41 | Đổi tên, dòng "Tên khác", 34 description | Trung bình | Đã sửa 13/12/2026 (CS-033) |
 | 44 | Thứ tự page | 66 page component chia 8 nhóm chức năng, tên page theo tên cũ; chưa có page cho component thiếu | Khó tìm component theo tên; lệch sidebar website A-Z | Gom thành khối ❖ 2 · COMPONENTS (A-Z), đổi tên 12 page, thêm 6 page trống; 14 page tiêu đề nhóm trống dời về trước Playground chờ Linh cho xoá | Thấp | Đã sửa 13/12/2026 (CS-034) |
+| 45 | Page 📘 Components | Mục lục còn 69 dòng tên cũ; indexEngine lấy nhóm theo page ❖ nên sau khi gom A-Z sẽ dồn về một nhóm | Tra component nhầm tên | Ghi nhóm từng page (hl.index/group), vá indexEngine, dựng lại; xoá 14 page tiêu đề trống | Thấp | Đã sửa 13/12/2026 (CS-035) |
+| 46 | 12 set trùng, 79 set thừa (bảng mapping mục 13, 15) | Không có dấu cho biết set nào không sang code hoặc sẽ gộp | Designer dùng nhầm set sắp gộp | Dòng `Code:` trong description; không xoá | Thấp | Đã sửa 13/12/2026 (CS-036) |
 
 ## Ghi chú không cần sửa Figma (để code xử lý)
 
