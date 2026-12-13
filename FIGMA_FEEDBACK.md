@@ -53,6 +53,7 @@ Bản đầu 11/12/2026: rà Variables (16 collection, đọc bằng Plugin API)
 | 45 | Page 📘 Components | Mục lục còn 69 dòng tên cũ; indexEngine lấy nhóm theo page ❖ nên sau khi gom A-Z sẽ dồn về một nhóm | Tra component nhầm tên | Ghi nhóm từng page (hl.index/group), vá indexEngine, dựng lại; xoá 14 page tiêu đề trống | Thấp | Đã sửa 13/12/2026 (CS-035) |
 | 46 | 12 set trùng, 79 set thừa (bảng mapping mục 13, 15) | Không có dấu cho biết set nào không sang code hoặc sẽ gộp | Designer dùng nhầm set sắp gộp | Dòng `Code:` trong description; không xoá | Thấp | Đã sửa 13/12/2026 (CS-036) |
 | 47 | Tabs và Tabs (vertical), Progress và Progress (circle) | Bảng mapping nói gộp thành variant, nhưng hai set khác type, size, property; Progress còn dòng Code trỏ Tremor | Gộp thật trong Figma tạo ma trận thưa, phải gán lại instance | Giữ hai set; dòng `Code:` nói một component có `orientation`, `shape` (Linh duyệt). Divider gộp vào Separator ở giai đoạn 4 | Thấp | Đã sửa 13/12/2026 (CS-037) |
+| 48 | 57 set (bảng mapping mục 16) | Description thiếu từ khoá theo việc ("xác nhận xoá", "đang tải"); chỉ 10 set có dòng Từ khoá | Designer tìm trong Assets theo việc cần làm không ra component; lệch search website | Thêm dòng `Từ khoá: …` (10 set có sẵn thì gộp vào dòng cũ); từ khoá có sẵn trong Figma chép ngược vào bảng | Thấp | Đã sửa 13/12/2026 (CS-038) |
 
 ## Ghi chú không cần sửa Figma (để code xử lý)
 
