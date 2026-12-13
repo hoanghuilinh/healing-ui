@@ -1,10 +1,11 @@
 import Link from "next/link"
 
+import { SiteSearch } from "@/components/SiteSearch"
 import { ThemeToggle } from "@/components/ThemeToggle"
 import { CONTAINER, SITE_NAME, TOP_NAV } from "@/lib/site"
 import { cn } from "@/registry/healing/lib/utils"
 
-// Thanh trên cùng theo cấu trúc A12: tên site, Docs, Components, Blocks, Charts, Typeset, Create; search Cmd+K thêm ở giai đoạn 3b.
+// Thanh trên cùng theo cấu trúc A12: tên site, Docs, Components, Blocks, Charts, Typeset, Create, Search (Cmd+K).
 export function SiteHeader() {
   return (
     <header className="border-b border-secondary">
@@ -35,6 +36,7 @@ export function SiteHeader() {
           </ul>
         </nav>
         <div className="ml-auto flex items-center gap-md">
+          <SiteSearch />
           <ThemeToggle />
         </div>
       </div>
