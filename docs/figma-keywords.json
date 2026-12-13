@@ -1,12 +1,7 @@
 {
-  "scannedAt": "2026-12-13T10:27:12.967Z",
+  "scannedAt": "2026-12-13T12:13:59.999Z",
   "note": "Dòng \"Từ khoá:\" của từng set Figma, lấy từ kết quả pnpm figma:scan (khoá keywords). pnpm mapping:build so với mục 16 của docs/mapping/component-mapping.md. pending: lệch đã biết, chờ đợt CS ghi kèm (cảnh báo, không dừng); xoá khỏi pending sau đợt CS và quét lại. skip: component không có set riêng để gắn từ khoá.",
-  "pending": {
-    "Label": "FB-53, CS-042",
-    "Number input": "FB-53, CS-042",
-    "Date picker": "FB-54, CS-042",
-    "Navigation menu": "FB-54, CS-042"
-  },
+  "pending": {},
   "skip": {
     "Calendar": "không publish riêng, nằm trong Date picker"
   },
@@ -532,7 +527,7 @@
       "keywords": [
         "ô số",
         "tăng giảm số",
-        "stepper",
+        "number stepper",
         "số lượng"
       ]
     },
@@ -554,8 +549,6 @@
         "option label",
         "sublabel",
         "optional",
-        "badge",
-        "on-brand",
         "nhãn ô nhập",
         "tên trường",
         "trường bắt buộc"
@@ -1210,6 +1203,25 @@
         "invite field",
         "nhập nhiều thẻ",
         "nhập nhiều email"
+      ]
+    },
+    {
+      "id": "1150:16803",
+      "name": "Date picker dropdown",
+      "keywords": [
+        "chọn ngày",
+        "ngày sinh",
+        "khoảng ngày",
+        "date range"
+      ]
+    },
+    {
+      "id": "18266:7342",
+      "name": "Header navigation",
+      "keywords": [
+        "menu điều hướng",
+        "mega menu",
+        "thanh menu web"
       ]
     }
   ]
