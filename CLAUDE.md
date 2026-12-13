@@ -75,7 +75,7 @@ src/
 tokens/           JSON token xuất từ Figma (chuẩn DTCG), có commit
 scripts/          script Node .ts, kebab-case (tokens-build.ts, contrast-check.ts)
 tests/            Playwright: a11y (axe) và chụp màn hình
-docs/             HANDOFF.md, lessons.md, history.md, ui-rules.md, figma-map.md, components-plan.md, tokens-plan.md
+docs/             HANDOFF.md, progress.md, lessons.md, history.md, ui-rules.md, figma-map.md, components-plan.md, tokens-plan.md
 docs/mapping/     component-mapping.md (bảng tên toàn bộ component) và bảng ánh xạ prop từng component (<tên>.md)
 docs/archive/     bản cũ của tài liệu lớn (<tên>_v01.md...)
 registry.json
@@ -108,6 +108,8 @@ pnpm mapping:build     # bảng mapping -> src/lib/generated/components.ts (side
 pnpm registry:build    # shadcn build -> public/r/*.json (pnpm build chạy sẵn); check:rules dừng nếu registry.json thiếu file
 pnpm registry:smoke    # sau build: cài mọi component @healing vào dự án Next trống rồi build (CI chạy)
 pnpm review:figma|shots|build <tên> # trang duyệt Figma và code (scripts/review/README.md)
+pnpm check:rules:selftest # bài thử check:rules: cài tạm lỗi cho từng module trong scripts/lib/check/, phải báo đúng; bỏ lời gọi module nào thì chốt chặn phải báo (CI chạy)
+pnpm git:resolve-handoff <file> | git:resolve-union <file> # gộp xung đột tài liệu khi rebase chuỗi PR; tự dừng nếu số đầu mục giảm
 pnpm check             # chạy tất cả kiểm tra trước commit (A7)
 ```
 
@@ -115,7 +117,7 @@ pnpm check             # chạy tất cả kiểm tra trước commit (A7)
 
 ## A6. Mở đầu và kết thúc phiên
 
-- Mở đầu: `git pull`, đọc `CLAUDE.md`, rồi `docs/HANDOFF.md`, rồi `docs/lessons.md` (bài học, sai sót đã gặp). Mọi thứ cần biết nằm trong repo, không dựa vào bộ nhớ phiên cũ.
+- Mở đầu: `git pull`, đọc `CLAUDE.md`, rồi `docs/HANDOFF.md`, `docs/progress.md` (chuỗi PR đang chạy), rồi `docs/lessons.md` (bài học, sai sót đã gặp). Mọi thứ cần biết nằm trong repo, không dựa vào bộ nhớ phiên cũ.
 - Kết thúc: cập nhật `docs/HANDOFF.md` (trạng thái, quyết định mới, việc tiếp theo); bài học mới (sai sót, cách sửa, mẹo) ghi vào `docs/lessons.md`. Phần dài và cũ chuyển sang `docs/history.md`.
 
 ## A7. Kiểm tra trước commit (mọi lệnh phải không ra kết quả)

@@ -1,0 +1,114 @@
+// Bài thử của check:rules: với từng module trong scripts/lib/check, cài tạm một lỗi đúng loại module đó kiểm,
+// chạy check:rules và đòi phải báo đúng dòng; rồi bỏ lời gọi từng module, chốt chặn trong check-rules.ts phải báo.
+// Mọi file thử được xoá hoặc hoàn lại kể cả khi lỗi giữa chừng.
+import { execFileSync } from "node:child_process"
+import { readFileSync, rmSync, writeFileSync } from "node:fs"
+import { join } from "node:path"
+
+const ROOT = process.cwd()
+const SCRIPT = join(ROOT, "scripts/check-rules.ts")
+
+function runCheck(): { code: number; out: string } {
+  try {
+    const out = execFileSync(process.execPath, ["--experimental-strip-types", SCRIPT], {
+      cwd: ROOT,
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "pipe"],
+    })
+    return { code: 0, out }
+  } catch (e) {
+    const err = e as { status: number; stdout: string; stderr: string }
+    return { code: err.status, out: `${err.stdout}${err.stderr}` }
+  }
+}
+
+type Case = { name: string; file: string; content: string; expect: string[] }
+
+const CASES: Case[] = [
+  {
+    name: "grep-rules: mã hex trong tsx",
+    file: "src/components/_selftest.tsx",
+    content: 'export const x = "#ff0000"\n',
+    expect: ["_selftest.tsx:1  [Mã màu hex trong tsx (dùng token)]"],
+  },
+  {
+    name: "grep-rules: class màu Tailwind và gạch ngang dài",
+    file: "src/components/_selftest.tsx",
+    content: `export const y = "text-red-500 ${"\u2014"}"\n`,
+    expect: ["[Class màu Tailwind có sẵn (dùng token)]", "[Dấu gạch ngang dài]"],
+  },
+  {
+    name: "registry-files: file phát hành chưa có trong registry.json",
+    file: "registry/healing/lib/_selftest.ts",
+    content: "export {}\n",
+    expect: ["registry/healing/lib/_selftest.ts  [registry.json]"],
+  },
+  {
+    name: "review-specs: khoá lạ, trùng id, thiếu label",
+    file: "scripts/review/_selftest.json",
+    content: JSON.stringify({
+      component: "x",
+      figmaSet: "1:2",
+      rowz: 1,
+      rows: [
+        { id: "a", label: "A", variants: [{}] },
+        { id: "a", variants: [{}] },
+      ],
+    }),
+    expect: ['khoá lạ "rowz"', 'trùng id "a"', 'rows[1]: thiếu "label"'],
+  },
+]
+
+let failed = 0
+const fail = (msg: string) => {
+  failed++
+  console.error(`  HỎNG: ${msg}`)
+}
+
+const base = runCheck()
+if (base.code !== 0) {
+  console.error(base.out)
+  console.error("check-rules-selftest: repo đang không sạch, sửa lỗi check:rules trước")
+  process.exit(1)
+}
+
+for (const c of CASES) {
+  const path = join(ROOT, c.file)
+  writeFileSync(path, c.content)
+  try {
+    const r = runCheck()
+    console.log(`${c.name}: exit ${r.code}`)
+    if (r.code === 0) fail("check:rules không báo lỗi")
+    for (const e of c.expect) if (!r.out.includes(e)) fail(`thiếu dòng chứa "${e}"`)
+  } finally {
+    rmSync(path, { force: true })
+  }
+}
+
+// Bỏ lời gọi từng module: chốt chặn phải báo module chưa được gọi.
+const original = readFileSync(SCRIPT, "utf8")
+const listLine = original.match(/const CHECKS: Check\[\] = \[(.*)\]/)
+if (!listLine) {
+  fail("không tìm thấy dòng CHECKS trong check-rules.ts")
+} else {
+  for (const name of listLine[1].split(",").map((s) => s.trim())) {
+    const rest = listLine[1]
+      .split(",")
+      .map((s) => s.trim())
+      .filter((s) => s !== name)
+    writeFileSync(SCRIPT, original.replace(listLine[0], `const CHECKS: Check[] = [${rest.join(", ")}]`))
+    try {
+      const r = runCheck()
+      console.log(`bỏ lời gọi ${name}: exit ${r.code}`)
+      if (r.code === 0 || !r.out.includes("module chưa được gọi trong CHECKS")) fail(`bỏ ${name} mà chốt chặn không báo`)
+    } finally {
+      writeFileSync(SCRIPT, original)
+    }
+  }
+}
+
+if (failed > 0) {
+  console.error(`\ncheck-rules-selftest: ${failed} lỗi`)
+  process.exit(1)
+}
+console.log("check-rules-selftest: đạt")

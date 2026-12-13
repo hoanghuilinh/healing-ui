@@ -11,6 +11,11 @@ pnpm dev          # docs site at http://localhost:3000
 pnpm check        # rules, lint, typecheck, build, a11y
 ```
 
+## Tiến độ
+
+- Trang tổng quan (lộ trình, chuỗi việc, việc chờ duyệt): https://claude.ai/artifact/18SMkb6EUTBHC6xuL3BY53
+- Chi tiết: `docs/HANDOFF.md`; chuỗi PR đang chạy: `docs/progress.md`.
+
 ## Xem trên máy (localhost)
 
 Cần Node 22.6 trở lên và pnpm (`npm install -g pnpm`). Lần đầu:

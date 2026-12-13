@@ -21,6 +21,7 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm check:rules
+      - run: pnpm check:rules:selftest
       - run: pnpm figma:links
       - name: tokens:build, tokens:contrast, mapping:build (file sinh ra phải khớp tokens/*.json và bảng mapping)
         run: |
