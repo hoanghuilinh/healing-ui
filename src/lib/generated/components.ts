@@ -67,7 +67,12 @@ export const COMPONENTS: readonly ComponentEntry[] = [
       "Image ratio",
       "Aspect Ratio"
     ],
-    "keywords": [],
+    "keywords": [
+      "tỉ lệ khung hình",
+      "16:9",
+      "khung ảnh",
+      "ảnh vuông"
+    ],
     "category": "Media",
     "group": "components",
     "hasPage": false
@@ -95,7 +100,13 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "aliases": [
       "File chip"
     ],
-    "keywords": [],
+    "keywords": [
+      "attachment chip",
+      "file chip",
+      "prompt attachment",
+      "tệp đính kèm",
+      "đính kèm file"
+    ],
     "category": "AI Elements",
     "group": "ai",
     "hasPage": false
@@ -104,7 +115,12 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "name": "Audio player",
     "slug": "audio-player",
     "aliases": [],
-    "keywords": [],
+    "keywords": [
+      "phát âm thanh",
+      "tin nhắn thoại",
+      "podcast",
+      "dạng sóng"
+    ],
     "category": "Media",
     "group": "components",
     "hasPage": false
@@ -145,7 +161,13 @@ export const COMPONENTS: readonly ComponentEntry[] = [
       "Split badge",
       "Shield"
     ],
-    "keywords": [],
+    "keywords": [
+      "nhãn và giá trị",
+      "phiên bản",
+      "độ phủ",
+      "coverage",
+      "version"
+    ],
     "category": "Data display",
     "group": "components",
     "hasPage": true
@@ -157,7 +179,11 @@ export const COMPONENTS: readonly ComponentEntry[] = [
       "Announcement",
       "Pill link"
     ],
-    "keywords": [],
+    "keywords": [
+      "thông báo tính năng mới",
+      "what's new",
+      "cập nhật mới"
+    ],
     "category": "Data display",
     "group": "components",
     "hasPage": true
@@ -281,7 +307,13 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "name": "Chart",
     "slug": "chart",
     "aliases": [],
-    "keywords": [],
+    "keywords": [
+      "biểu đồ",
+      "đồ thị",
+      "thống kê",
+      "dashboard",
+      "graph"
+    ],
     "category": "Data display",
     "group": "components",
     "hasPage": false
@@ -312,7 +344,12 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "name": "Checkbox group",
     "slug": "checkbox-group",
     "aliases": [],
-    "keywords": [],
+    "keywords": [
+      "chọn nhiều",
+      "danh sách checkbox",
+      "đánh dấu nhiều mục",
+      "multi select"
+    ],
     "category": "Forms",
     "group": "components",
     "hasPage": false
@@ -333,7 +370,12 @@ export const COMPONENTS: readonly ComponentEntry[] = [
       "Filter chip",
       "Choice chip"
     ],
-    "keywords": [],
+    "keywords": [
+      "lọc nhanh",
+      "bộ lọc",
+      "chọn nhanh",
+      "filter"
+    ],
     "category": "Forms",
     "group": "components",
     "hasPage": false
@@ -347,7 +389,15 @@ export const COMPONENTS: readonly ComponentEntry[] = [
       "Switch card",
       "Selectable card"
     ],
-    "keywords": [],
+    "keywords": [
+      "integration switch",
+      "settings card",
+      "toggle card",
+      "thẻ chọn",
+      "chọn gói",
+      "chọn phương án có mô tả",
+      "plan picker"
+    ],
     "category": "Forms",
     "group": "components",
     "hasPage": false
@@ -383,7 +433,12 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "name": "Color picker",
     "slug": "color-picker",
     "aliases": [],
-    "keywords": [],
+    "keywords": [
+      "chọn màu",
+      "bảng màu",
+      "mã màu hex",
+      "eyedropper"
+    ],
     "category": "Forms",
     "group": "components",
     "hasPage": false
@@ -474,7 +529,12 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "aliases": [
       "Date field"
     ],
-    "keywords": [],
+    "keywords": [
+      "nhập ngày",
+      "ngày sinh",
+      "gõ ngày tháng",
+      "dd/mm/yyyy"
+    ],
     "category": "Forms",
     "group": "components",
     "hasPage": false
@@ -501,7 +561,13 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "aliases": [
       "Key value list"
     ],
-    "keywords": [],
+    "keywords": [
+      "thông tin chi tiết",
+      "nhãn và giá trị",
+      "thông số",
+      "tóm tắt đơn hàng",
+      "metadata"
+    ],
     "category": "Data display",
     "group": "components",
     "hasPage": false
@@ -592,7 +658,14 @@ export const COMPONENTS: readonly ComponentEntry[] = [
       "Scheduler",
       "Big calendar"
     ],
-    "keywords": [],
+    "keywords": [
+      "lịch sự kiện",
+      "lịch họp",
+      "lịch tuần",
+      "lịch tháng",
+      "đặt lịch",
+      "schedule"
+    ],
     "category": "Forms",
     "group": "components",
     "hasPage": false
@@ -603,7 +676,15 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "aliases": [
       "Icon tile"
     ],
-    "keywords": [],
+    "keywords": [
+      "icon tile (Atlassian)",
+      "theme icon (Mantine)",
+      "icon container",
+      "icon badge",
+      "dock icon",
+      "icon nổi bật",
+      "khung icon"
+    ],
     "category": "Foundations, utility",
     "group": "components",
     "hasPage": false
@@ -686,7 +767,12 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "name": "Icon button group",
     "slug": "icon-button-group",
     "aliases": [],
-    "keywords": [],
+    "keywords": [
+      "nhóm nút icon",
+      "cụm nút trên thanh điều hướng",
+      "thanh công cụ nổi",
+      "toolbar icon"
+    ],
     "category": "Actions",
     "group": "components",
     "hasPage": true
@@ -771,7 +857,17 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "name": "Label",
     "slug": "label",
     "aliases": [],
-    "keywords": [],
+    "keywords": [
+      "field label",
+      "option label",
+      "sublabel",
+      "optional",
+      "badge",
+      "on-brand",
+      "nhãn ô nhập",
+      "tên trường",
+      "trường bắt buộc"
+    ],
     "category": "Forms",
     "group": "components",
     "hasPage": false
@@ -798,7 +894,12 @@ export const COMPONENTS: readonly ComponentEntry[] = [
       "List item",
       "Row"
     ],
-    "keywords": [],
+    "keywords": [
+      "danh sách",
+      "dòng danh sách",
+      "hàng có hành động",
+      "danh sách cài đặt"
+    ],
     "category": "Data display",
     "group": "components",
     "hasPage": false
@@ -835,7 +936,11 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "name": "Menubar",
     "slug": "menubar",
     "aliases": [],
-    "keywords": [],
+    "keywords": [
+      "thanh menu",
+      "menu file edit view",
+      "menu ứng dụng"
+    ],
     "category": "Navigation",
     "group": "components",
     "hasPage": false
@@ -872,7 +977,12 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "aliases": [
       "Gauge"
     ],
-    "keywords": [],
+    "keywords": [
+      "đồng hồ đo",
+      "mức sử dụng",
+      "điểm sức khoẻ",
+      "vùng ngưỡng"
+    ],
     "category": "Data display",
     "group": "components",
     "hasPage": false
@@ -885,7 +995,12 @@ export const COMPONENTS: readonly ComponentEntry[] = [
       "Statistic",
       "KPI"
     ],
-    "keywords": [],
+    "keywords": [
+      "con số quan trọng",
+      "chỉ số tăng giảm",
+      "số liệu tổng quan",
+      "dashboard"
+    ],
     "category": "Data display",
     "group": "components",
     "hasPage": false
@@ -1082,7 +1197,12 @@ export const COMPONENTS: readonly ComponentEntry[] = [
       "Split pane",
       "Splitter"
     ],
-    "keywords": [],
+    "keywords": [
+      "kéo đổi kích thước",
+      "chia đôi màn hình",
+      "panel co giãn",
+      "split view"
+    ],
     "category": "Layout",
     "group": "components",
     "hasPage": false
@@ -1110,7 +1230,11 @@ export const COMPONENTS: readonly ComponentEntry[] = [
       "Scrollbar",
       "Scroll Area"
     ],
-    "keywords": [],
+    "keywords": [
+      "thanh cuộn",
+      "cuộn nội dung",
+      "vùng cuộn"
+    ],
     "category": "Layout",
     "group": "components",
     "hasPage": false
@@ -1196,7 +1320,12 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "aliases": [
       "Skip to content"
     ],
-    "keywords": [],
+    "keywords": [
+      "bỏ qua điều hướng",
+      "nhảy tới nội dung chính",
+      "skip navigation",
+      "dùng bàn phím"
+    ],
     "category": "Actions",
     "group": "components",
     "hasPage": false
@@ -1255,7 +1384,13 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "name": "Status badge",
     "slug": "status-badge",
     "aliases": [],
-    "keywords": [],
+    "keywords": [
+      "trạng thái công việc",
+      "tiến độ task",
+      "đang làm",
+      "hoàn thành",
+      "to do"
+    ],
     "category": "Data display",
     "group": "components",
     "hasPage": true
@@ -1337,7 +1472,12 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "aliases": [
       "Removable chip"
     ],
-    "keywords": [],
+    "keywords": [
+      "thẻ gỡ được",
+      "người nhận",
+      "kỹ năng",
+      "bộ lọc đã áp"
+    ],
     "category": "Forms",
     "group": "components",
     "hasPage": false
@@ -1555,7 +1695,11 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "name": "Video player",
     "slug": "video-player",
     "aliases": [],
-    "keywords": [],
+    "keywords": [
+      "phát video",
+      "xem video",
+      "play video"
+    ],
     "category": "Media",
     "group": "components",
     "hasPage": false

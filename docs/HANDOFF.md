@@ -88,7 +88,7 @@ Cập nhật 13/12/2026 (phiên 8): đổi hướng sang thư viện độc lậ
 
 - **Nên làm sớm:**
   - Xoá nhánh `claude/giai-doan-0` trên GitHub nếu còn: https://github.com/hoanghuilinh/healing-ui/branches.
-- **Khoảng 01/2027 (sau 1 tháng) (Linh chốt 12/12/2026: publish khi dự án xong phần lớn, vì Figma còn đổi nhiều):** publish thư viện Figma: CS-010 (Brand Control Dark, 15 trigger, 14 biến Archive), CS-011, CS-012 (style nút của Button và 18 họ, 4 effect style focus ring, 78 biến 4.7 Button vào Archive). File dùng thư viện (Docs & Examples) chỉ đổi sau khi publish.
+- **Đã publish thư viện Figma 13/12/2026 (Linh):** gồm CS-010 đến CS-040 (Brand Control Dark, style nút, đổi tên và description giai đoạn 2, từ khoá). Các đợt từ CS-041 chờ lần publish sau. File dùng thư viện (Docs & Examples) cập nhật theo bản publish này.
 - **Ghi nhớ:** commit luôn bằng email noreply GitHub của Linh (xem Quyết định đã chốt).
 
 ## Việc tiếp theo
@@ -96,5 +96,4 @@ Cập nhật 13/12/2026 (phiên 8): đổi hướng sang thư viện độc lậ
 Theo kế hoạch 5 giai đoạn (CLAUDE.md A10, chốt 13/12/2026). Danh sách việc cũ (Giai đoạn 1 Token, họ Badge, Icon button) chuyển sang `docs/history.md` mục 13/12/2026.
 
 1. **Giai đoạn 1, Kiểm kê: xong.** Linh duyệt toàn bộ bảng `docs/mapping/component-mapping.md` (_v01) theo đề xuất ngày 13/12/2026 (13 đổi tên, gộp, tách, trùng, cách hiểu luật tên APG, Tour).
-2. **Giai đoạn 2, Sửa Figma theo bảng (xong 13/12/2026):** đợt 1 xong (CS-031: đổi tên 17 set, dòng "Tên khác"; Linh cần publish thư viện). Đợt 1b xong (CS-032: 13 phần con, 67 description). Linh publish thư viện một lần sau 1b. Đợt 1c xong (CS-033: Field, Rich text editor, Sidebar, Bubble; .Label, Radio, List item giữ tên vì là base hoặc phần con). Page A-Z xong (CS-034, phương án A: khối ❖ 2 · COMPONENTS (A-Z), 12 page đổi tên, 6 page trống). CS-035: xoá 14 page trống, page 📘 Components dựng lại (indexEngine đọc nhóm ở hl.index/group). CS-036: dòng `Code:` cho 12 set trùng, 79 set thừa. CS-037: Tabs, Progress giữ hai set, dòng Code nói prop `orientation`, `shape`; Divider gộp vào Separator ở giai đoạn 4. **Giai đoạn 2 xong**; còn Linh publish thư viện. Chia đợt theo nhóm, mỗi đợt lưu phiên bản Figma; trình từng nhóm thay đổi (đổi tên set, page A-Z, page Index, page trống, đánh dấu trùng) trước khi chạy.
 5. **Chuỗi PR (13/12/2026):** đã merge #30, #32, #36 (3a, kèm 2 commit sửa blur của #35 mang sớm vì lỗi blur làm đỏ #30 và #32); đợt Figma CS-042 xong (link Code: sang /docs/components, FB-53, FB-54; quét ok), #37 (3b search). Đang chạy theo thứ tự, mỗi PR merge xong mới sang PR sau: 3c `claude/site-template`, `claude/button-docs`, #33 `claude/figma-keywords`, #35 `claude/visual-no-blur`. Đầu phiên: đối chiếu mục này với PR đang mở trên GitHub.

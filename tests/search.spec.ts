@@ -24,6 +24,8 @@ test("searchDocs: alias, bỏ dấu, thứ tự", () => {
   expect(searchDocs("đang tải").map((h) => h.label)).toContain("Spinner")
   expect(searchDocs("can le").map((h) => h.label)).toContain("Toggle group")
   expect(searchDocs("phân trang").map((h) => h.label)).toContain("Button group")
+  expect(searchDocs("ngay sinh").map((h) => h.label)).toContain("Date input")
+  expect(searchDocs("biểu đồ").map((h) => h.label)).toContain("Chart")
   // Mục trong trang (pnpm mapping:build đọc từ trang component): chỉ hiện khi đã gõ chữ.
   const a11y = searchDocs("button access")
   expect(a11y[0]).toMatchObject({
