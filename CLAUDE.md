@@ -20,7 +20,7 @@ Healing UI là thư viện component **độc lập** dựng từ design system 
 ## A1b. Luật đặt tên, tách, gộp (chốt 13/12/2026)
 
 **Tên**, theo thứ tự ưu tiên:
-1. Tên chuẩn ARIA (W3C APG) nếu có. Cách hiểu đang chờ Linh duyệt: chỉ dùng tên pattern APG khi ít nhất một hệ tham khảo cũng dùng làm tên component (Menu, Dialog, Tabs); tên chỉ là vai trò (Spinbutton) thì xuống luật 2.
+1. Tên chuẩn ARIA (W3C APG) nếu có. Cách hiểu (đã duyệt 13/12/2026): chỉ dùng tên pattern APG khi ít nhất một hệ tham khảo cũng dùng làm tên component (Menu, Dialog, Tabs); tên chỉ là vai trò (Spinbutton) thì xuống luật 2.
 2. Tên phổ biến nhất giữa shadcn, Material, Ant Design, Apple HIG, Atlassian.
 3. Tên dễ hiểu nhất cho người mới, khi các hệ gọi khác nhau.
 4. Mọi tên gọi khác đưa vào alias: description component trong Figma và từ khoá search của website.
@@ -172,7 +172,7 @@ Linh sửa Figma thường xuyên (biến, component, token). Đầu mỗi phiê
 
 | Giai đoạn | Việc | Xong khi |
 |---|---|---|
-| 1. Kiểm kê | Bảng mapping toàn bộ component, rộng nhưng nông (`docs/mapping/component-mapping.md`): tên shadcn, tên Healing, alias, tên Figma, phần con, biến thể, trạng thái, lý do, nguồn, phụ thuộc, ưu tiên | Linh duyệt bảng |
+| 1. Kiểm kê | Bảng mapping toàn bộ component, rộng nhưng nông (`docs/mapping/component-mapping.md`): tên shadcn, tên Healing, alias, tên Figma, phần con, biến thể, trạng thái, lý do, nguồn, phụ thuộc, ưu tiên | Linh duyệt bảng (xong 13/12/2026) |
 | 2. Sửa Figma theo mapping | Đổi tên; mỗi component một page xếp A-Z; page Index nhóm theo chức năng; page trống cho component thiếu; đánh dấu thừa, trùng (không tự xoá). Linh duyệt từng nhóm thay đổi trước khi chạy | Figma khớp bảng |
 | 3. Khung website | Top nav, sidebar, search (Cmd+K), template trang, theme (A12). Component chưa làm: hiện trong sidebar nhãn "Coming soon", không viết docs tạm | Khung chạy online |
 | 4. Từng component | Theo thứ tự **phụ thuộc**, không theo A-Z (cột Ưu tiên của bảng: P0 Button, Label, Input, Field, Separator, Spinner, Link trước; Button group, Input group, Select, Popover sau). Quy trình A11 | Component Stable, bảng mapping ghi "xong" |

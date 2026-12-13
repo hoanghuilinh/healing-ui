@@ -95,8 +95,8 @@ Cập nhật 13/12/2026 (phiên 8): đổi hướng sang thư viện độc lậ
 
 Theo kế hoạch 5 giai đoạn (CLAUDE.md A10, chốt 13/12/2026). Danh sách việc cũ (Giai đoạn 1 Token, họ Badge, Icon button) chuyển sang `docs/history.md` mục 13/12/2026.
 
-1. **Giai đoạn 1, Kiểm kê:** bảng `docs/mapping/component-mapping.md` (_v01) chờ Linh duyệt: 13 đổi tên, các chỗ gộp, tách, trùng, cách hiểu luật tên APG.
-2. **Giai đoạn 2, Sửa Figma theo bảng:** sau khi duyệt; trình từng nhóm thay đổi (đổi tên set, page A-Z, page Index, page trống, đánh dấu trùng) trước khi chạy.
+1. **Giai đoạn 1, Kiểm kê: xong.** Linh duyệt toàn bộ bảng `docs/mapping/component-mapping.md` (_v01) theo đề xuất ngày 13/12/2026 (13 đổi tên, gộp, tách, trùng, cách hiểu luật tên APG, Tour).
+2. **Giai đoạn 2, Sửa Figma theo bảng (đang làm):** chia đợt theo nhóm, mỗi đợt lưu phiên bản Figma; trình từng nhóm thay đổi (đổi tên set, page A-Z, page Index, page trống, đánh dấu trùng) trước khi chạy.
 3. **Giai đoạn 3, Khung website:** top nav, sidebar (Get Started, Components A-Z, AI Elements), search Cmd+K, template trang, nhãn "Coming soon". Gộp luôn trang Lộ trình (đọc bảng mapping) vào khung này.
 4. **Giai đoạn 4, từng component theo phụ thuộc** (A11): P0 trước (Label, Input, Field, Separator, Spinner, Link). Việc dở: Icon button, Icon button group (Aligned) cần trang duyệt Figma và code để lên Stable; Button group làm lại bước 1 theo A11 (bảng mapping đánh dấu trùng với Segmented control).
 5. **PR mở:** [hoanghuilinh/healing-ui#30](https://github.com/hoanghuilinh/healing-ui/pull/30) (CI xanh, chờ Vercel hết giới hạn deploy để merge).

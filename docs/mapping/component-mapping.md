@@ -1,6 +1,6 @@
 # Bảng mapping toàn bộ component (giai đoạn 1, bản _v01)
 
-Lập 13/12/2026. **Trạng thái: chờ Linh duyệt.** Chưa sửa Figma, chưa sửa code theo bảng này.
+Lập 13/12/2026. **Trạng thái: Linh duyệt toàn bộ theo đề xuất ngày 13/12/2026** (8 quyết định, cách hiểu luật tên 1, Tour). Chưa sửa Figma, chưa sửa code theo bảng này; giai đoạn 2 làm từng đợt theo nhóm.
 
 Bảng này quyết **tên** (CLAUDE.md A1). Đổi tên thì sửa bảng trước, Figma và code theo sau.
 
@@ -18,10 +18,10 @@ Viết tắt nguồn tên: **APG** (W3C ARIA Authoring Practices), **sc** (shadc
 
 - **Trạng thái**: `khớp` (giữ tên, shadcn có hoặc riêng Healing), `đổi tên`, `gộp` (thành variant hoặc phần con của component khác), `tách` (một set Figma thành hai component), `thiếu` (shadcn có, Figma chưa có), `thừa` (Figma có nhưng không phải component thư viện: asset, khung máy, chú thích), `trùng` (hai set Figma cùng vai trò), `Blocks` (pattern ghép nhiều component, đưa vào mục Blocks).
 - **Ưu tiên** (theo phụ thuộc, giai đoạn 4): **P0** nền móng, mọi thứ dùng; **P1** form và lớp nổi cơ bản; **P2** hiển thị, điều hướng; **P3** riêng Healing, ít dùng; **Sau** Blocks, Charts, AI Elements, Mobile (giai đoạn 5).
-- **Cách hiểu luật tên 1 (đề xuất, chờ duyệt)**: dùng tên pattern APG khi tên đó là danh từ mà ít nhất một hệ tham khảo cũng dùng làm tên component (Menu, Dialog, Tabs, Breadcrumb, Tree view, Meter). Tên APG chỉ là tên vai trò, không hệ nào dùng làm tên component (Spinbutton, Listbox), thì xuống luật 2.
+- **Cách hiểu luật tên 1 (đã duyệt 13/12/2026)**: dùng tên pattern APG khi tên đó là danh từ mà ít nhất một hệ tham khảo cũng dùng làm tên component (Menu, Dialog, Tabs, Breadcrumb, Tree view, Meter). Tên APG chỉ là tên vai trò, không hệ nào dùng làm tên component (Spinbutton, Listbox), thì xuống luật 2.
 - Tên viết theo kiểu trang docs (Title case: "Dropdown menu" là "Menu"); tên code PascalCase (`Menu`, `MenuItem`).
 
-## Tóm tắt đề xuất cần Linh quyết
+## Tóm tắt quyết định (Linh đã duyệt 13/12/2026)
 
 | # | Đề xuất | Ảnh hưởng |
 |---|---|---|
@@ -175,7 +175,7 @@ Viết tắt nguồn tên: **APG** (W3C ARIA Authoring Practices), **sc** (shadc
 | Hover Card | Hover card | Preview card | không có | `HoverCard`, `HoverCardTrigger`, `HoverCardContent` | | thiếu | BUI gọi Preview Card; giữ tên sc vì dễ hiểu | sc | Popover | P3 |
 | Tooltip | Tooltip | | Tooltip 1052:489 (54) | `Tooltip`, `TooltipTrigger`, `TooltipContent`, `TooltipProvider` | arrow 9, style 3 | khớp | APG Tooltip | APG, sc | không | P1 |
 | (không có) | Help icon | Info tip, Toggletip | Help icon 1054:13 (42) | | | gộp | Icon button nhỏ + Tooltip (hoặc Popover khi bấm): demo trong trang Tooltip | Carbon Toggletip | Tooltip, Icon button | P2 |
-| (không có) | Tour | Coachmark, Spotlight, Onboarding tip | Coachmark 17018:4968 | `Tour`, `TourStep` | placement 4 | đổi tên | Ant gọi Tour, ADS gọi Spotlight; "Tour" dễ hiểu nhất. Cần xác nhận Linh: đổi hay giữ Coachmark | Ant Tour, ADS Spotlight | Popover, Button | P3 |
+| (không có) | Tour | Coachmark, Spotlight, Onboarding tip | Coachmark 17018:4968 | `Tour`, `TourStep` | placement 4 | đổi tên | Ant gọi Tour, ADS gọi Spotlight; "Tour" dễ hiểu nhất. Đã duyệt đổi thành Tour (13/12/2026) | Ant Tour, ADS Spotlight | Popover, Button | P3 |
 | Command | Command menu | Command palette, Cmd+K | Command menu 3307:407570 (type 6) | `CommandMenu`, `CommandMenuInput`, `CommandMenuList`, `CommandMenuItem`, `CommandMenuGroup`, `CommandMenuEmpty`, `CommandMenuSeparator`, `CommandMenuShortcut`, `CommandMenuDialog` | type 6 | khớp | Khác sc có lý do: "Command" một mình mơ hồ (lệnh, nút); chính mô tả sc cũng gọi "Command menu" | sc (mô tả), Figma | Dialog, Input, Kbd | P2 |
 
 ## 8. Layout
