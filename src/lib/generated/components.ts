@@ -141,7 +141,10 @@ export const COMPONENTS: readonly ComponentEntry[] = [
   {
     "name": "Badge duo",
     "slug": "badge-duo",
-    "aliases": [],
+    "aliases": [
+      "Split badge",
+      "Shield"
+    ],
     "keywords": [],
     "category": "Data display",
     "group": "components",
@@ -150,7 +153,10 @@ export const COMPONENTS: readonly ComponentEntry[] = [
   {
     "name": "Badge group",
     "slug": "badge-group",
-    "aliases": [],
+    "aliases": [
+      "Announcement",
+      "Pill link"
+    ],
     "keywords": [],
     "category": "Data display",
     "group": "components",
@@ -444,7 +450,10 @@ export const COMPONENTS: readonly ComponentEntry[] = [
   {
     "name": "Count badge",
     "slug": "count-badge",
-    "aliases": [],
+    "aliases": [
+      "Notification badge",
+      "Counter"
+    ],
     "keywords": [
       "số đếm",
       "số thông báo chưa đọc"
@@ -521,7 +530,10 @@ export const COMPONENTS: readonly ComponentEntry[] = [
   {
     "name": "Dot",
     "slug": "dot",
-    "aliases": [],
+    "aliases": [
+      "Status dot",
+      "Indicator"
+    ],
     "keywords": [
       "status dot",
       "color dot",

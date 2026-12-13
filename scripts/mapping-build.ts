@@ -3,6 +3,8 @@
 // Chạy: pnpm mapping:build. CI chạy lại và dừng nếu file sinh ra lệch bảng.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs"
 
+const SECTIONS_OUT = "src/lib/generated/doc-sections.ts"
+
 const SRC = "docs/mapping/component-mapping.md"
 const OUT = "src/lib/generated/components.ts"
 
@@ -178,3 +180,41 @@ writeFileSync(OUT, body)
 console.log(
   `mapping-build: ${withPage.length} mục (${withPage.filter((e) => e.hasPage).length} có trang) -> ${OUT}`
 )
+
+// Tiêu đề mục trong trang component, cho search (gõ "accessibility" ra mục Accessibility của từng trang).
+// Mục cố định lấy từ TEMPLATE_SECTIONS trong ComponentDoc.tsx; mục demo lấy từ <Section id="…" title="…">.
+const tpl = readFileSync("src/components/ComponentDoc.tsx", "utf8")
+const tplBlock = tpl.slice(tpl.indexOf("TEMPLATE_SECTIONS = {"), tpl.indexOf("} as const", tpl.indexOf("TEMPLATE_SECTIONS = {")))
+const TEMPLATE = [...tplBlock.matchAll(/^\s+"?([a-z-]+)"?: "([^"]+)",/gm)].map((m) => ({ id: m[1], title: m[2] }))
+const OPTIONAL: Record<string, string> = {
+  composition: "composition",
+  comparison: "comparison",
+  "shadcn-diff": "shadcnDiff",
+  "figma-diff": "figmaDiff",
+}
+type DocSection = { page: string; href: string; id: string; title: string }
+const sections: DocSection[] = []
+for (const e of withPage.filter((x) => x.hasPage)) {
+  const src = readFileSync(`src/app/docs/components/${e.slug}/page.tsx`, "utf8")
+  const href = `/docs/components/${e.slug}`
+  for (const t of TEMPLATE) {
+    const prop = OPTIONAL[t.id]
+    if (prop && !new RegExp(`^\\s+${prop}=`, "m").test(src)) continue
+    sections.push({ page: e.name, href, id: t.id, title: t.title })
+  }
+  for (const m of src.matchAll(/<Section\b([^>]*?)>/gs)) {
+    const id = m[1].match(/\bid="([^"]+)"/)?.[1]
+    const title = m[1].match(/\btitle="([^"]+)"/)?.[1]
+    if (id && title) sections.push({ page: e.name, href, id, title })
+  }
+}
+writeFileSync(
+  SECTIONS_OUT,
+  `// File sinh ra bởi scripts/mapping-build.ts từ các trang src/app/docs/components/*/page.tsx. Không sửa tay.
+
+export type DocSection = { page: string; href: string; id: string; title: string }
+
+export const DOC_SECTIONS: readonly DocSection[] = ${JSON.stringify(sections, null, 2)}
+`
+)
+console.log(`mapping-build: ${sections.length} mục trong trang -> ${SECTIONS_OUT}`)

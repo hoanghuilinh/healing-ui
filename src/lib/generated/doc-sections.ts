@@ -1,0 +1,522 @@
+// File sinh ra bởi scripts/mapping-build.ts từ các trang src/app/docs/components/*/page.tsx. Không sửa tay.
+
+export type DocSection = { page: string; href: string; id: string; title: string }
+
+export const DOC_SECTIONS: readonly DocSection[] = [
+  {
+    "page": "Badge",
+    "href": "/docs/components/badge",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Badge",
+    "href": "/docs/components/badge",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Badge",
+    "href": "/docs/components/badge",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Badge",
+    "href": "/docs/components/badge",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Badge",
+    "href": "/docs/components/badge",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Badge",
+    "href": "/docs/components/badge",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Badge",
+    "href": "/docs/components/badge",
+    "id": "types",
+    "title": "Type và color"
+  },
+  {
+    "page": "Badge",
+    "href": "/docs/components/badge",
+    "id": "content",
+    "title": "Nội dung phụ"
+  },
+  {
+    "page": "Badge",
+    "href": "/docs/components/badge",
+    "id": "size",
+    "title": "Size"
+  },
+  {
+    "page": "Badge",
+    "href": "/docs/components/badge",
+    "id": "remove",
+    "title": "Nút xoá"
+  },
+  {
+    "page": "Badge duo",
+    "href": "/docs/components/badge-duo",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Badge duo",
+    "href": "/docs/components/badge-duo",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Badge duo",
+    "href": "/docs/components/badge-duo",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Badge duo",
+    "href": "/docs/components/badge-duo",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Badge duo",
+    "href": "/docs/components/badge-duo",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Badge duo",
+    "href": "/docs/components/badge-duo",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Badge duo",
+    "href": "/docs/components/badge-duo",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Badge duo",
+    "href": "/docs/components/badge-duo",
+    "id": "color",
+    "title": "Color"
+  },
+  {
+    "page": "Badge duo",
+    "href": "/docs/components/badge-duo",
+    "id": "examples-list",
+    "title": "Ví dụ"
+  },
+  {
+    "page": "Badge group",
+    "href": "/docs/components/badge-group",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Badge group",
+    "href": "/docs/components/badge-group",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Badge group",
+    "href": "/docs/components/badge-group",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Badge group",
+    "href": "/docs/components/badge-group",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Badge group",
+    "href": "/docs/components/badge-group",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Badge group",
+    "href": "/docs/components/badge-group",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Badge group",
+    "href": "/docs/components/badge-group",
+    "id": "size",
+    "title": "Size và mũi tên"
+  },
+  {
+    "page": "Button",
+    "href": "/docs/components/button",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Button",
+    "href": "/docs/components/button",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Button",
+    "href": "/docs/components/button",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Button",
+    "href": "/docs/components/button",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Button",
+    "href": "/docs/components/button",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Button",
+    "href": "/docs/components/button",
+    "id": "hierarchy",
+    "title": "Hierarchy"
+  },
+  {
+    "page": "Button",
+    "href": "/docs/components/button",
+    "id": "on-media",
+    "title": "Trên ảnh, video, nội dung cuộn"
+  },
+  {
+    "page": "Button",
+    "href": "/docs/components/button",
+    "id": "tone",
+    "title": "Tone danger"
+  },
+  {
+    "page": "Button",
+    "href": "/docs/components/button",
+    "id": "size",
+    "title": "Size"
+  },
+  {
+    "page": "Button",
+    "href": "/docs/components/button",
+    "id": "state",
+    "title": "Disabled, loading"
+  },
+  {
+    "page": "Button",
+    "href": "/docs/components/button",
+    "id": "radius-mode",
+    "title": "Mode ultra-rounded"
+  },
+  {
+    "page": "Button",
+    "href": "/docs/components/button",
+    "id": "link",
+    "title": "Link có hình nút"
+  },
+  {
+    "page": "Count badge",
+    "href": "/docs/components/count-badge",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Count badge",
+    "href": "/docs/components/count-badge",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Count badge",
+    "href": "/docs/components/count-badge",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Count badge",
+    "href": "/docs/components/count-badge",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Count badge",
+    "href": "/docs/components/count-badge",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Count badge",
+    "href": "/docs/components/count-badge",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Count badge",
+    "href": "/docs/components/count-badge",
+    "id": "type",
+    "title": "Type và color"
+  },
+  {
+    "page": "Count badge",
+    "href": "/docs/components/count-badge",
+    "id": "size",
+    "title": "Size"
+  },
+  {
+    "page": "Count badge",
+    "href": "/docs/components/count-badge",
+    "id": "ring",
+    "title": "Trên icon"
+  },
+  {
+    "page": "Dot",
+    "href": "/docs/components/dot",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Dot",
+    "href": "/docs/components/dot",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Dot",
+    "href": "/docs/components/dot",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Dot",
+    "href": "/docs/components/dot",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Dot",
+    "href": "/docs/components/dot",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Dot",
+    "href": "/docs/components/dot",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Dot",
+    "href": "/docs/components/dot",
+    "id": "variant",
+    "title": "Variant và size"
+  },
+  {
+    "page": "Dot",
+    "href": "/docs/components/dot",
+    "id": "color",
+    "title": "Color"
+  },
+  {
+    "page": "Dot",
+    "href": "/docs/components/dot",
+    "id": "ring",
+    "title": "Chấm báo trên icon"
+  },
+  {
+    "page": "Icon button",
+    "href": "/docs/components/icon-button",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Icon button",
+    "href": "/docs/components/icon-button",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Icon button",
+    "href": "/docs/components/icon-button",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Icon button",
+    "href": "/docs/components/icon-button",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Icon button",
+    "href": "/docs/components/icon-button",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Icon button",
+    "href": "/docs/components/icon-button",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Icon button",
+    "href": "/docs/components/icon-button",
+    "id": "hierarchy",
+    "title": "Hierarchy"
+  },
+  {
+    "page": "Icon button",
+    "href": "/docs/components/icon-button",
+    "id": "on-media",
+    "title": "Trên ảnh, video, nội dung cuộn"
+  },
+  {
+    "page": "Icon button",
+    "href": "/docs/components/icon-button",
+    "id": "tone",
+    "title": "Tone danger"
+  },
+  {
+    "page": "Icon button",
+    "href": "/docs/components/icon-button",
+    "id": "size",
+    "title": "Size"
+  },
+  {
+    "page": "Icon button",
+    "href": "/docs/components/icon-button",
+    "id": "indicator",
+    "title": "Chấm và số đếm"
+  },
+  {
+    "page": "Icon button",
+    "href": "/docs/components/icon-button",
+    "id": "state",
+    "title": "Disabled, loading"
+  },
+  {
+    "page": "Icon button group",
+    "href": "/docs/components/icon-button-group",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Icon button group",
+    "href": "/docs/components/icon-button-group",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Icon button group",
+    "href": "/docs/components/icon-button-group",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Icon button group",
+    "href": "/docs/components/icon-button-group",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Icon button group",
+    "href": "/docs/components/icon-button-group",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Icon button group",
+    "href": "/docs/components/icon-button-group",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Icon button group",
+    "href": "/docs/components/icon-button-group",
+    "id": "hierarchy",
+    "title": "Hierarchy"
+  },
+  {
+    "page": "Icon button group",
+    "href": "/docs/components/icon-button-group",
+    "id": "on-media",
+    "title": "Trên ảnh, video, bản đồ"
+  },
+  {
+    "page": "Icon button group",
+    "href": "/docs/components/icon-button-group",
+    "id": "orientation",
+    "title": "Orientation"
+  },
+  {
+    "page": "Status badge",
+    "href": "/docs/components/status-badge",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Status badge",
+    "href": "/docs/components/status-badge",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Status badge",
+    "href": "/docs/components/status-badge",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Status badge",
+    "href": "/docs/components/status-badge",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Status badge",
+    "href": "/docs/components/status-badge",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Status badge",
+    "href": "/docs/components/status-badge",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Status badge",
+    "href": "/docs/components/status-badge",
+    "id": "status",
+    "title": "Status"
+  },
+  {
+    "page": "Status badge",
+    "href": "/docs/components/status-badge",
+    "id": "size",
+    "title": "Size"
+  },
+  {
+    "page": "Status badge",
+    "href": "/docs/components/status-badge",
+    "id": "label",
+    "title": "Đổi chữ"
+  }
+]

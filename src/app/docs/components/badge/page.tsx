@@ -8,7 +8,8 @@ import {
 } from "@healing-icons/react"
 
 import { BadgeRemoveDemo } from "@/components/BadgeRemoveDemo"
-import { CodeBlock, PropsTable, Section } from "@/components/DocSection"
+import { ComponentDoc } from "@/components/ComponentDoc"
+import { Section } from "@/components/DocSection"
 import { Badge } from "@/registry/healing/ui/badge"
 import {
   BADGE_COLORS,
@@ -17,9 +18,6 @@ import {
 } from "@/registry/healing/ui/badge-variants"
 
 export const metadata: Metadata = { title: "Badge" }
-
-const FIGMA =
-  "https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1046-3819"
 
 const PROPS = [
   [
@@ -42,8 +40,6 @@ const PROPS = [
   ["accessibleLabel", "string: bắt buộc khi chỉ có icon", "không có"],
 ] as const
 
-const INSTALL = `npx shadcn add @healing/badge`
-
 const CODE = `import { Badge } from "@/components/ui/badge"
 import { ArrowUpIcon } from "@healing-icons/react"
 
@@ -60,174 +56,151 @@ const avatar = (
 
 export default function BadgePage() {
   return (
-    <div className="flex flex-col gap-6xl py-7xl">
-      <header className="flex flex-col gap-md">
-        <div className="flex flex-wrap items-center gap-md">
-          <h1 className="text-display-sm font-semibold">Badge</h1>
-          <span className="rounded-full border border-success-subtle bg-success-primary px-md py-xxs text-sm font-medium text-success-primary">
-            Stable
-          </span>
-        </div>
-        <p className="max-w-prose text-md text-tertiary">
+    <ComponentDoc
+      slug="badge"
+      status="Stable"
+      figmaNodeId="1046-3819"
+      description={
+        <p>
           Nhãn nhỏ không bấm được: trạng thái, phân loại, số đếm. Badge bấm được
-          (lọc, chọn) dùng Tag hoặc Chip. Tên khác: Badge (shadcn), Label, Pill.
+          (lọc, chọn) dùng Tag hoặc Chip.
+         Kích thước mặc định trong code là <code className="font-mono">md</code> (Figma để sm vì kéo từ Assets ra).
         </p>
-        <p className="text-sm text-tertiary">
-          Nguồn:{" "}
-          <a
-            className="text-brand-secondary underline underline-offset-2"
-            href={FIGMA}
-          >
-            Badge trong Figma
-          </a>
-          . Kích thước mặc định trong code là{" "}
-          <code className="font-mono">md</code> (Figma để sm vì kéo từ Assets
-          ra).
-        </p>
-      </header>
-
-      <Section
-        id="types"
-        title="Type và color"
-        note="outline-pill mặc định; soft, strong để nhấn mạnh dần; solid nổi nhất; modern khung trung tính trên nền nhiều màu (color chỉ tô dot và icon)."
-      >
-        <div className="flex flex-col gap-md">
-          {BADGE_TYPES.map((t) => (
-            <div key={t} className="flex flex-wrap items-center gap-sm">
-              <code className="w-28 font-mono text-sm text-tertiary">{t}</code>
-              {BADGE_COLORS.map((c) =>
-                t === "modern" ? (
-                  <Badge key={c} type={t} color={c} dot>
-                    {c}
-                  </Badge>
-                ) : (
-                  <Badge key={c} type={t} color={c}>
-                    {c}
-                  </Badge>
-                )
-              )}
-            </div>
-          ))}
-        </div>
-      </Section>
-
-      <Section
-        id="content"
-        title="Nội dung phụ"
-        note="Mỗi lần một thứ: dot, icon trước hoặc sau, cờ, avatar, nút xoá, hoặc chỉ icon."
-      >
-        <div className="flex flex-col gap-md">
-          {(["outline-pill", "outline", "solid"] as const).map((t) => (
-            <div key={t} className="flex flex-wrap items-center gap-md">
-              <code className="w-28 font-mono text-sm text-tertiary">{t}</code>
-              <Badge type={t} color="brand">
-                Label
-              </Badge>
-              <Badge type={t} color="brand" dot>
-                Label
-              </Badge>
-              <Badge type={t} color="brand" iconLeading={<ArrowUpIcon />}>
-                Label
-              </Badge>
-              <Badge type={t} color="brand" iconTrailing={<ArrowRightIcon />}>
-                Label
-              </Badge>
-              <Badge type={t} color="brand" flag={<GlobeIcon />}>
-                Label
-              </Badge>
-              <Badge type={t} color="brand" avatar={avatar}>
-                Label
-              </Badge>
-              <Badge
-                type={t}
-                color="brand"
-                iconLeading={<StarIcon />}
-                accessibleLabel="Featured"
-              />
-            </div>
-          ))}
-        </div>
-      </Section>
-
-      <Section id="size" title="Size" note="sm 20 px, md 24 px, lg 28 px.">
-        <div className="flex flex-col gap-md">
-          {(["outline-pill", "outline"] as const).map((t) => (
-            <div key={t} className="flex flex-wrap items-center gap-md">
-              {BADGE_SIZES.map((s) => (
-                <Badge key={s} type={t} size={s} color="success" dot>
-                  {s}
-                </Badge>
-              ))}
-              {BADGE_SIZES.map((s) => (
-                <Badge
-                  key={`${s}-icon`}
-                  type={t}
-                  size={s}
-                  color="success"
-                  iconLeading={<ArrowUpIcon />}
-                  accessibleLabel={`Tăng, size ${s}`}
-                />
-              ))}
-            </div>
-          ))}
-        </div>
-      </Section>
-
-      <Section
-        id="remove"
-        title="Nút xoá"
-        note="Rê chuột, dùng phím Tab để xem hover, focus. Xoá xong focus sang Badge kế tiếp."
-      >
-        <BadgeRemoveDemo />
-      </Section>
-
-      <Section
-        id="install"
-        title="Cài đặt"
-        note="Khai báo registry @healing một lần (xem trang Button), cài Badge kéo theo token và cn."
-      >
-        <CodeBlock code={INSTALL} />
-      </Section>
-
-      <Section id="usage" title="Cách dùng">
-        <CodeBlock code={CODE} />
-        <PropsTable caption="Props của Badge" rows={PROPS} />
-      </Section>
-
-      <Section id="figma-diff" title="Khác Figma">
-        <ul className="flex list-disc flex-col gap-xs pl-xl text-sm text-secondary">
+      }
+      usage={CODE}
+      accessibility={
+        <>
           <li>
-            Figma có trục <code className="font-mono">icon</code> (false, dot,
-            x-close, icon-leading, icon-trailing, only, country, avatar); code
-            không có prop này, truyền nội dung nào hiện nội dung đó.
-          </li>
-          <li>Kích thước mặc định md (Figma sm).</li>
-        </ul>
-      </Section>
+                  Thẻ span, không vào thứ tự Tab. Chữ là tên; màu chỉ bổ trợ, không
+                  mang nghĩa một mình (WCAG 1.4.1).
+                </li>
+                <li>Dot và icon trang trí, ẩn với trình đọc màn hình.</li>
+                <li>
+                  Chỉ icon: role=&quot;img&quot; và aria-label lấy từ accessibleLabel
+                  (bắt buộc).
+                </li>
+                <li>
+                  Nút xoá: thẻ button, tên đọc &quot;Remove {"{chữ}"}&quot;, Enter và
+                  Space kích hoạt, có focus ring. Vùng bấm 16 px đạt WCAG 2.5.8 nhờ
+                  ngoại lệ khoảng cách: giữ 24 px quanh nút không có vùng bấm khác.
+                  Xoá xong, đưa focus sang Badge kế tiếp.
+                </li>
+                <li>
+                  Giá trị đổi liên tục (số đếm, trạng thái): đặt
+                  aria-live=&quot;polite&quot; ở vùng chứa.
+                </li>
+        </>
+      }
+      examples={
+        <>
+            <Section level={3}
+              id="types"
+              title="Type và color"
+              note="outline-pill mặc định; soft, strong để nhấn mạnh dần; solid nổi nhất; modern khung trung tính trên nền nhiều màu (color chỉ tô dot và icon)."
+            >
+              <div className="flex flex-col gap-md">
+                {BADGE_TYPES.map((t) => (
+                  <div key={t} className="flex flex-wrap items-center gap-sm">
+                    <code className="w-28 font-mono text-sm text-tertiary">{t}</code>
+                    {BADGE_COLORS.map((c) =>
+                      t === "modern" ? (
+                        <Badge key={c} type={t} color={c} dot>
+                          {c}
+                        </Badge>
+                      ) : (
+                        <Badge key={c} type={t} color={c}>
+                          {c}
+                        </Badge>
+                      )
+                    )}
+                  </div>
+                ))}
+              </div>
+            </Section>
 
-      <Section id="a11y" title="Trợ năng">
-        <ul className="flex list-disc flex-col gap-xs pl-xl text-sm text-secondary">
+            <Section level={3}
+              id="content"
+              title="Nội dung phụ"
+              note="Mỗi lần một thứ: dot, icon trước hoặc sau, cờ, avatar, nút xoá, hoặc chỉ icon."
+            >
+              <div className="flex flex-col gap-md">
+                {(["outline-pill", "outline", "solid"] as const).map((t) => (
+                  <div key={t} className="flex flex-wrap items-center gap-md">
+                    <code className="w-28 font-mono text-sm text-tertiary">{t}</code>
+                    <Badge type={t} color="brand">
+                      Label
+                    </Badge>
+                    <Badge type={t} color="brand" dot>
+                      Label
+                    </Badge>
+                    <Badge type={t} color="brand" iconLeading={<ArrowUpIcon />}>
+                      Label
+                    </Badge>
+                    <Badge type={t} color="brand" iconTrailing={<ArrowRightIcon />}>
+                      Label
+                    </Badge>
+                    <Badge type={t} color="brand" flag={<GlobeIcon />}>
+                      Label
+                    </Badge>
+                    <Badge type={t} color="brand" avatar={avatar}>
+                      Label
+                    </Badge>
+                    <Badge
+                      type={t}
+                      color="brand"
+                      iconLeading={<StarIcon />}
+                      accessibleLabel="Featured"
+                    />
+                  </div>
+                ))}
+              </div>
+            </Section>
+
+            <Section level={3} id="size" title="Size" note="sm 20 px, md 24 px, lg 28 px.">
+              <div className="flex flex-col gap-md">
+                {(["outline-pill", "outline"] as const).map((t) => (
+                  <div key={t} className="flex flex-wrap items-center gap-md">
+                    {BADGE_SIZES.map((s) => (
+                      <Badge key={s} type={t} size={s} color="success" dot>
+                        {s}
+                      </Badge>
+                    ))}
+                    {BADGE_SIZES.map((s) => (
+                      <Badge
+                        key={`${s}-icon`}
+                        type={t}
+                        size={s}
+                        color="success"
+                        iconLeading={<ArrowUpIcon />}
+                        accessibleLabel={`Tăng, size ${s}`}
+                      />
+                    ))}
+                  </div>
+                ))}
+              </div>
+            </Section>
+
+            <Section level={3}
+              id="remove"
+              title="Nút xoá"
+              note="Rê chuột, dùng phím Tab để xem hover, focus. Xoá xong focus sang Badge kế tiếp."
+            >
+              <BadgeRemoveDemo />
+            </Section>
+
+        </>
+      }
+      api={[{ name: "Badge", rows: PROPS }]}
+      figmaDiff={
+        <>
           <li>
-            Thẻ span, không vào thứ tự Tab. Chữ là tên; màu chỉ bổ trợ, không
-            mang nghĩa một mình (WCAG 1.4.1).
-          </li>
-          <li>Dot và icon trang trí, ẩn với trình đọc màn hình.</li>
-          <li>
-            Chỉ icon: role=&quot;img&quot; và aria-label lấy từ accessibleLabel
-            (bắt buộc).
-          </li>
-          <li>
-            Nút xoá: thẻ button, tên đọc &quot;Remove {"{chữ}"}&quot;, Enter và
-            Space kích hoạt, có focus ring. Vùng bấm 16 px đạt WCAG 2.5.8 nhờ
-            ngoại lệ khoảng cách: giữ 24 px quanh nút không có vùng bấm khác.
-            Xoá xong, đưa focus sang Badge kế tiếp.
-          </li>
-          <li>
-            Giá trị đổi liên tục (số đếm, trạng thái): đặt
-            aria-live=&quot;polite&quot; ở vùng chứa.
-          </li>
-        </ul>
-      </Section>
-    </div>
+                  Figma có trục <code className="font-mono">icon</code> (false, dot,
+                  x-close, icon-leading, icon-trailing, only, country, avatar); code
+                  không có prop này, truyền nội dung nào hiện nội dung đó.
+                </li>
+                <li>Kích thước mặc định md (Figma sm).</li>
+        </>
+      }
+    />
   )
 }

@@ -22,6 +22,14 @@ test("searchDocs: alias, bỏ dấu, thứ tự", () => {
     matchedKeyword: "xác nhận xoá",
   })
   expect(searchDocs("đang tải").map((h) => h.label)).toContain("Spinner")
+  // Mục trong trang (pnpm mapping:build đọc từ trang component): chỉ hiện khi đã gõ chữ.
+  const a11y = searchDocs("button access")
+  expect(a11y[0]).toMatchObject({
+    label: "Accessibility",
+    page: "Button",
+    href: "/docs/components/button#accessibility",
+  })
+  expect(searchDocs("").some((h) => h.page)).toBe(false)
 })
 
 test("Ctrl+K mở hộp tìm, mũi tên và Enter mở trang", async ({ page }) => {
