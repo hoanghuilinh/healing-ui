@@ -375,5 +375,12 @@
  "questions": [
   "FB-38: tertiary-brand hover, focused, active trong Icon button có viền và bóng, Button thì không. Đề xuất sửa Figma Icon button cho giống Button (bỏ viền, bóng). Ổn hay giữ viền (code thêm viền)?",
   "FB-39: vòng focus secondary-subtle, tertiary không hiện trong Figma. Đề xuất gắn lại effect style focus-ring cho các biến thể đó (không đổi thiết kế, chỉ sửa lỗi hiển thị)."
+ ],
+ "effects": [
+  {
+   "id": "backdrop-blur",
+   "label": "blur nền của overlay, overlay-light, glass (mục On media)",
+   "note": "Code: backdrop-blur-lg (12 px). So với background blur của các kiểu này trong Figma; nhìn trên nền ảnh, chữ và hình phía sau phải mờ như Figma."
+  }
  ]
 }

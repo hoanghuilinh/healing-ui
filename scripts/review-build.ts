@@ -42,6 +42,39 @@ const items = spec.rows.map(
 )
 for (const q of spec.questions ?? [])
   items.push({ id: q.id, label: q.label, n: q.note, f: null, c: null })
+
+// Hiệu ứng ảnh so tự động không kiểm (tests/visual.spec.ts tắt khi chụp vì vẽ không ổn định, ví dụ
+// backdrop-filter): mỗi hiệu ứng thành một mục "nhìn bằng mắt" trên trang duyệt.
+// Code của component có backdrop-blur mà spec thiếu "effects" thì dừng, để không sót.
+const kebab = spec.component.toLowerCase().replace(/[^a-z0-9]+/g, "-")
+const src = [`${kebab}.tsx`, `${kebab}-variants.ts`, "button-variants.ts"]
+  .map((f) => join(ROOT, "registry", "healing", "ui", f))
+  .filter((p) => existsSync(p))
+const own = join(ROOT, "registry", "healing", "ui", `${kebab}.tsx`)
+// File dùng chung (button-variants.ts) chỉ tính khi component import nó.
+const uses = (p: string) =>
+  p === own ||
+  (existsSync(own) &&
+    readFileSync(own, "utf8").includes(
+      `/${p.split("/").pop()!.replace(/\.tsx?$/, "")}"`
+    ))
+const blur = src.some((p) => uses(p) && /backdrop-blur-(sm|md|lg|xl)/.test(readFileSync(p, "utf8")))
+type Effect = { id: string; label: string; note: string }
+const effects: Effect[] = spec.effects ?? []
+if (blur && !effects.length) {
+  console.error(
+    `review-build: ${spec.component} có backdrop-blur nhưng spec thiếu "effects" (mục nhìn bằng mắt, xem scripts/review/README.md)`
+  )
+  process.exit(1)
+}
+for (const e of effects)
+  items.push({
+    id: `effect-${e.id}`,
+    label: `Hiệu ứng cần nhìn bằng mắt: ${e.label}`,
+    n: `${e.note} Ảnh so tự động không kiểm hiệu ứng này; so bằng mắt ở hàng ảnh tương ứng phía trên.`,
+    f: null,
+    c: null,
+  })
 if (missing.length) {
   console.error(`review-build: thiếu ảnh\n${missing.join("\n")}`)
   process.exit(1)
