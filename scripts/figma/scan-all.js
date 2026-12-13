@@ -9,11 +9,13 @@ const ENTITY = /&(lt|gt|quot|#39|amp);/
 const multi = (s) => ENTITY.test(decode(s || ""))
 const hits = []
 const oldLinks = []
+const links = [] // mọi link docs, lưu vào docs/figma-doc-links.json
 const LINK = /healing-ui\.vercel\.app(\/docs[^\s"'<>)#?]*)/g
 const checkLinks = (id, name, desc) => {
   if (typeof DOC_PATHS === "undefined") return
   for (const m of decode(decode(desc || "")).matchAll(LINK)) {
     const path = m[1].replace(/[.,;:]+$/, "").replace(/\/$/, "")
+    links.push({ id, name, path })
     if (!DOC_PATHS.includes(path)) oldLinks.push({ id, name, path })
   }
 }
@@ -56,5 +58,6 @@ return {
   descriptions: { count: hits.length, hits: hits.slice(0, 50) },
   codeSyntax: { missing, dup },
   oldLinks: { count: oldLinks.length, paths: [...new Set(oldLinks.map((l) => l.path))], hits: oldLinks.slice(0, 80) },
+  links,
   fix: ok ? "" : "Description: giải mã lặp tới khi ổn định rồi gán (docs/lessons.md). Code syntax: báo Linh. oldLinks: trình Linh danh sách rồi sửa ở một đợt CS.",
 }
