@@ -48,7 +48,10 @@ function getHomeData() {
   const status = readFigmaStatus()
   const group = (title: string) =>
     DOCS_NAV.find((g) => g.title === title)?.items ?? []
-  const components = group("Components")
+  // Chỉ component đã có trang: từ giai đoạn 3a mục lục có cả component "Coming soon" (không href).
+  const components = group("Components").flatMap((c) =>
+    c.href ? [{ label: c.label, href: c.href }] : []
+  )
   for (const c of components) {
     // Build dừng nếu mục lục có component mà figma-map không có dòng: hai nguồn lệch nhau.
     if (!status.has(c.label)) {
