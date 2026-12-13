@@ -48,6 +48,8 @@ Bản đầu 11/12/2026: rà Variables (16 collection, đọc bằng Plugin API)
 | 40 | Icon button group `overlay`, `overlay-light` (4 biến thể) | Mục con (Icon button lg) còn viền gradient; secondary, elevated, glass đã bỏ nền, viền, bóng như description | Viên overlay có viền chồng ở từng mục | Bỏ stroke của 3 mục ở 4 biến thể overlay (đổi hình nhẹ, trình trước, sau) | Thấp | Đã sửa 12/12/2026 (CS-030) |
 | 41 | 17 set (danh sách ở `docs/mapping/component-mapping.md`, đổi tên) | Tên lệch tên chuẩn đã duyệt ở bảng mapping (Modal, Dropdown menu, Tab list, Loading indicator…) | Dev và designer gọi một component bằng hai tên; search docs không thấy | Đổi tên set theo bảng, tên cũ vào dòng "Tên khác" của description; khung section, Examples đổi theo | Trung bình | Đã sửa 13/12/2026 (CS-031) |
 | 42 | 13 phần con của Dialog, Menu, Steps, Tabs, Code block | Phần con còn tên cũ sau CS-031 (Modal header, Dropdown menu item, Progress step, Tab item…); 67 description nhắc tên cũ | Set cha và phần con lệch tên | Đổi tên theo bảng, dòng "Tên khác", sửa description | Trung bình | Đã sửa 13/12/2026 (CS-032) |
+| 43 | Form field, Text editor (4 set), Sidebar navigation, Message bubble | Tên lệch bảng mapping (sót khỏi đợt 1) | Như FB-41 | Đổi tên, dòng "Tên khác", 34 description | Trung bình | Đã sửa 13/12/2026 (CS-033) |
+| 44 | Thứ tự page | 66 page component chia 8 nhóm chức năng, tên page theo tên cũ; chưa có page cho component thiếu | Khó tìm component theo tên; lệch sidebar website A-Z | Gom thành khối ❖ 2 · COMPONENTS (A-Z), đổi tên 12 page, thêm 6 page trống; 14 page tiêu đề nhóm trống dời về trước Playground chờ Linh cho xoá | Thấp | Đã sửa 13/12/2026 (CS-034) |
 
 ## Ghi chú không cần sửa Figma (để code xử lý)
 

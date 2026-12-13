@@ -116,7 +116,7 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 | 7 | Inline field | [18559:307692](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18559-307692) | registry/healing/ui/inline-field.tsx | Chưa | Chưa | Chưa | Planned |  |
 | 7 | Property field | [18561:8443](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18561-8443) | registry/healing/ui/property-field.tsx | Chưa | Chưa | Chưa | Planned |  |
 | 7 | Color input | [18559:306955](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18559-306955) | registry/healing/ui/color-input.tsx | Chưa | Chưa | Chưa | Planned |  |
-| 3 | Form field | [16465:7362](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=16465-7362) | registry/healing/ui/form-field.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 3 | Field | [16465:7362](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=16465-7362) | registry/healing/ui/field.tsx | Chưa | Chưa | Chưa | Planned | Đổi tên từ Form field (CS-033) |
 | 7 | Password strength | [17018:7826](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17018-7826) | registry/healing/ui/password-strength.tsx | Chưa | Chưa | Chưa | Planned |  |
 | 7 | Editable heading | [18559:306234](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18559-306234) | registry/healing/ui/editable-heading.tsx | Chưa | Chưa | Chưa | Planned |  |
 | 7 | Requirement list | [18559:306159](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18559-306159) | registry/healing/ui/requirement-list.tsx | Chưa | Chưa | Chưa | Planned |  |
@@ -131,7 +131,7 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 | 3 | Checkbox card group | [16799:810](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=16799-810) | registry/healing/ui/checkbox-card-group.tsx | Chưa | Chưa | Chưa | Planned |  |
 | 3 | Checkbox card | [16799:809](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=16799-809) | registry/healing/ui/checkbox-card.tsx | Chưa | Chưa | Chưa | Planned |  |
 
-### Trang Radio ([122:3484](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=122-3484))
+### Trang Radio group ([122:3484](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=122-3484)) (page đổi tên từ Radio, CS-034)
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
@@ -182,7 +182,7 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 | 5 | Month year selector | [14008:26063](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=14008-26063) | registry/healing/ui/month-year-selector.tsx | Chưa | Chưa | Chưa | Planned |  |
 | 5 | Month year selector button | [19019:22989](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=19019-22989) | registry/healing/ui/month-year-selector-button.tsx | Chưa | Chưa | Chưa | Planned |  |
 
-### Trang Calendar ([7988:349308](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=7988-349308))
+### Trang Event calendar ([7988:349308](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=7988-349308)) (page đổi tên từ Calendar, CS-034)
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
@@ -216,14 +216,14 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 | 7 | Image upload | [13781:94629](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=13781-94629) | registry/healing/ui/image-upload.tsx | Chưa | Chưa | Chưa | Planned |  |
 | 7 | File upload item | [1175:100366](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1175-100366) | registry/healing/ui/file-upload-item.tsx | Chưa | Chưa | Chưa | Planned |  |
 
-### Trang Text editor ([9291:557994](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=9291-557994))
+### Trang Rich text editor ([9291:557994](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=9291-557994)) (page đổi tên từ Text editor, CS-034)
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
-| 7 | Text editor | [9292:559325](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=9292-559325) | registry/healing/ui/text-editor.tsx | Chưa | Chưa | Chưa | Planned |  |
-| 7 | Text editor toolbar | [9291:557668](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=9291-557668) | registry/healing/ui/text-editor-toolbar.tsx | Chưa | Chưa | Chưa | Planned |  |
-| 7 | Text editor floating toolbar | [9291:557669](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=9291-557669) | registry/healing/ui/text-editor-floating-toolbar.tsx | Chưa | Chưa | Chưa | Planned |  |
-| 7 | Text editor icon | [9291:551743](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=9291-551743) | registry/healing/ui/text-editor-icon.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Rich text editor | [9292:559325](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=9292-559325) | registry/healing/ui/rich-text-editor.tsx | Chưa | Chưa | Chưa | Planned | Đổi tên từ Text editor (CS-033) |
+| 7 | Rich text editor toolbar | [9291:557668](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=9291-557668) | registry/healing/ui/rich-text-editor-toolbar.tsx | Chưa | Chưa | Chưa | Planned | Đổi tên từ Text editor toolbar (CS-033) |
+| 7 | Rich text editor floating toolbar | [9291:557669](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=9291-557669) | registry/healing/ui/rich-text-editor-floating-toolbar.tsx | Chưa | Chưa | Chưa | Planned | Đổi tên từ Text editor floating toolbar (CS-033) |
+| 7 | Rich text editor icon | [9291:551743](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=9291-551743) | registry/healing/ui/rich-text-editor-icon.tsx | Chưa | Chưa | Chưa | Planned | Đổi tên từ Text editor icon (CS-033) |
 
 ### Trang Tag ([3306:403749](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=3306-403749))
 
@@ -247,7 +247,7 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
-| 7 | Sidebar navigation | [18273:24635](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18273-24635) | registry/healing/ui/sidebar-navigation.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Sidebar | [18273:24635](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18273-24635) | registry/healing/ui/sidebar.tsx | Chưa | Chưa | Chưa | Planned | Đổi tên từ Sidebar navigation (CS-033) |
 | 7 | Header navigation | [18266:7342](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18266-7342) | registry/healing/ui/header-navigation.tsx | Chưa | Chưa | Chưa | Planned |  |
 | 7 | Nav item | [1152:89220](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1152-89220) | registry/healing/ui/nav-item.tsx | Chưa | Chưa | Chưa | Planned |  |
 | 7 | Nav sub item | [18951:4074](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18951-4074) | registry/healing/ui/nav-sub-item.tsx | Chưa | Chưa | Chưa | Planned |  |
@@ -256,7 +256,7 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 | 7 | Nav button | [1165:736](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1165-736) | registry/healing/ui/nav-button.tsx | Chưa | Chưa | Chưa | Planned |  |
 | 7 | Nav item dropdown | [1152:90366](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1152-90366) | registry/healing/ui/nav-item-dropdown.tsx | Chưa | Chưa | Chưa | Planned |  |
 
-### Trang Tab ([43:0](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=43-0))
+### Trang Tabs ([43:0](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=43-0)) (page đổi tên từ Tab, CS-034)
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
@@ -282,7 +282,7 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 | 6 | Pagination dot group | [1111:38](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1111-38) | registry/healing/ui/pagination-dot-group.tsx | Chưa | Chưa | Chưa | Planned |  |
 | 6 | Pagination dot indicator | [1111:1](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1111-1) | registry/healing/ui/pagination-dot-indicator.tsx | Chưa | Chưa | Chưa | Planned |  |
 
-### Trang Progress steps ([53:1288](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=53-1288))
+### Trang Steps ([53:1288](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=53-1288)) (page đổi tên từ Progress steps, CS-034)
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
@@ -407,7 +407,7 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 |---|---|---|---|---|---|---|---|---|
 | 7 | Message | [1242:996](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1242-996) | registry/healing/ui/message.tsx | Chưa | Chưa | Chưa | Planned |  |
 | 7 | Message group | [18390:4214](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18390-4214) | registry/healing/ui/message-group.tsx | Chưa | Chưa | Chưa | Planned |  |
-| 7 | Message bubble | [18388:4346](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18388-4346) | registry/healing/ui/message-bubble.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Bubble | [18388:4346](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18388-4346) | registry/healing/ui/bubble.tsx | Chưa | Chưa | Chưa | Planned | Đổi tên từ Message bubble (CS-033) |
 | 7 | Message call | [18388:4079](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18388-4079) | registry/healing/ui/message-call.tsx | Chưa | Chưa | Chưa | Planned |  |
 | 7 | Message media grid | [18388:4099](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18388-4099) | registry/healing/ui/message-media-grid.tsx | Chưa | Chưa | Chưa | Planned |  |
 | 7 | Reaction button | [1244:298](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1244-298) | registry/healing/ui/reaction-button.tsx | Chưa | Chưa | Chưa | Planned |  |
@@ -419,7 +419,7 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 | 7 | Prompt attachment | [18365:906](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18365-906) | registry/healing/ui/prompt-attachment.tsx | Chưa | Chưa | Chưa | Planned |  |
 | 7 | Message action | [9206:602532](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=9206-602532) | registry/healing/ui/message-action.tsx | Chưa | Chưa | Chưa | Planned |  |
 
-### Trang Code snippet ([1221:106300](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1221-106300))
+### Trang Code block ([1221:106300](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1221-106300)) (page đổi tên từ Code snippet, CS-034)
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
@@ -473,7 +473,7 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 | 7 | Bullet chart | [17066:92](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17066-92) | registry/healing/ui/bullet-chart.tsx | Chưa | Chưa | Chưa | Planned |  |
 | 7 | Delta bar | [17066:125](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17066-125) | registry/healing/ui/delta-bar.tsx | Chưa | Chưa | Chưa | Planned |  |
 
-### Trang Loading indicator ([1172:32](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1172-32))
+### Trang Spinner ([1172:32](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1172-32)) (page đổi tên từ Loading indicator, CS-034)
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
@@ -497,7 +497,7 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 
 ## 2.6 · Overlays
 
-### Trang Modal ([172:4293](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=172-4293))
+### Trang Dialog ([172:4293](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=172-4293)) (page đổi tên từ Modal, CS-034)
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
@@ -515,7 +515,7 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 | 4 | Drawer header | [13951:5846](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=13951-5846) | registry/healing/ui/drawer-header.tsx | Chưa | Chưa | Chưa | Planned |  |
 | 4 | Drawer footer | [13951:5884](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=13951-5884) | registry/healing/ui/drawer-footer.tsx | Chưa | Chưa | Chưa | Planned |  |
 
-### Trang Dropdown menu ([18:0](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18-0))
+### Trang Menu ([18:0](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18-0)) (page đổi tên từ Dropdown menu, CS-034)
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
@@ -583,7 +583,7 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 |---|---|---|---|---|---|---|---|---|
 | 7 | Section footer | [3275:372571](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=3275-372571) | registry/healing/ui/section-footer.tsx | Chưa | Chưa | Chưa | Planned |  |
 
-### Trang Divider ([780:0](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=780-0))
+### Trang Separator ([780:0](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=780-0)) (page đổi tên từ Divider, CS-034)
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
@@ -591,7 +591,7 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 | 6 | Separator | [19170:207](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=19170-207) | registry/healing/ui/separator.tsx | Chưa | Chưa | Chưa | Planned | Trùng tên, nghĩa với Separator của shadcn |
 | 6 | Resizable handle | [17018:4717](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17018-4717) | registry/healing/ui/resizable-handle.tsx | Chưa | Chưa | Chưa | Planned |  |
 
-### Trang Scrollbar ([13845:91738](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=13845-91738))
+### Trang Scroll area ([13845:91738](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=13845-91738)) (page đổi tên từ Scrollbar, CS-034)
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
@@ -612,7 +612,7 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 |---|---|---|---|---|---|---|---|---|
 | 8 | Audio waveform | [15448:12426](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=15448-12426) | registry/healing/ui/audio-waveform.tsx | Chưa | Chưa | Chưa | Planned |  |
 
-### Trang Image ratio ([15237:8459](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=15237-8459))
+### Trang Aspect ratio ([15237:8459](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=15237-8459)) (page đổi tên từ Image ratio, CS-034)
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
