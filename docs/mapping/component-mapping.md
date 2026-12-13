@@ -1,0 +1,257 @@
+# Bảng mapping toàn bộ component (giai đoạn 1, bản _v01)
+
+Lập 13/12/2026. **Trạng thái: chờ Linh duyệt.** Chưa sửa Figma, chưa sửa code theo bảng này.
+
+Bảng này quyết **tên** (CLAUDE.md A1). Đổi tên thì sửa bảng trước, Figma và code theo sau.
+
+## Nguồn đã đọc
+
+| Nguồn | Đọc gì | Ngày |
+|---|---|---|
+| Figma [HL] Design System `RCHSdihNFoRAU45jXRv6Jd` | 160 trang, 396 component publish (tên, số biến thể, trục variant, slot) qua `use_figma`; spec 0 AI Guide | 13/12/2026 |
+| shadcn/ui, repo `shadcn-ui/ui` nhánh main, `apps/v4/content/docs` | 67 trang `components/base/*.mdx` (tiêu đề, mô tả, phần con lấy từ import trong Usage, mục trong trang), 22 trang `ai-elements/base`, `lib/config.ts` (top nav), `components/docs-sidebar.tsx`, `(root)/meta.json` (Get Started) | 13/12/2026 |
+| Repo healing-ui | `docs/figma-map.md`, `docs/mapping/*.md`, `registry.json`, `src/lib/site.ts` | 13/12/2026 |
+
+Viết tắt nguồn tên: **APG** (W3C ARIA Authoring Practices), **sc** (shadcn), **BUI** (Base UI), **M3** (Material 3), **Ant** (Ant Design), **HIG** (Apple), **ADS** (Atlassian).
+
+## Cách đọc bảng
+
+- **Trạng thái**: `khớp` (giữ tên, shadcn có hoặc riêng Healing), `đổi tên`, `gộp` (thành variant hoặc phần con của component khác), `tách` (một set Figma thành hai component), `thiếu` (shadcn có, Figma chưa có), `thừa` (Figma có nhưng không phải component thư viện: asset, khung máy, chú thích), `trùng` (hai set Figma cùng vai trò), `Blocks` (pattern ghép nhiều component, đưa vào mục Blocks).
+- **Ưu tiên** (theo phụ thuộc, giai đoạn 4): **P0** nền móng, mọi thứ dùng; **P1** form và lớp nổi cơ bản; **P2** hiển thị, điều hướng; **P3** riêng Healing, ít dùng; **Sau** Blocks, Charts, AI Elements, Mobile (giai đoạn 5).
+- **Cách hiểu luật tên 1 (đề xuất, chờ duyệt)**: dùng tên pattern APG khi tên đó là danh từ mà ít nhất một hệ tham khảo cũng dùng làm tên component (Menu, Dialog, Tabs, Breadcrumb, Tree view, Meter). Tên APG chỉ là tên vai trò, không hệ nào dùng làm tên component (Spinbutton, Listbox), thì xuống luật 2.
+- Tên viết theo kiểu trang docs (Title case: "Dropdown menu" là "Menu"); tên code PascalCase (`Menu`, `MenuItem`).
+
+## Tóm tắt đề xuất cần Linh quyết
+
+| # | Đề xuất | Ảnh hưởng |
+|---|---|---|
+| 1 | Đổi tên 13 component cho khớp APG hoặc tên phổ biến: Modal thành **Dialog**, Status modal thành **Alert dialog**, Dropdown menu thành **Menu**, Tab list thành **Tabs**, Breadcrumbs thành **Breadcrumb**, Progress bar thành **Progress**, Loading indicator thành **Spinner**, Accordion item, group thành **Accordion**, Scrollbar thành **Scroll area**, Image ratio thành **Aspect ratio**, Verification code input thành **Input OTP**, Code snippet thành **Code block**, Progress steps thành **Steps** | Figma: đổi tên set (có instance: cần trình trước, sau); code chưa có nên rẻ |
+| 2 | Calendar trong Figma là lịch sự kiện (events, aside): đổi thành **Event calendar**; tên **Calendar** dành cho lưới chọn ngày (như sc), hiện chỉ nằm trong Date picker | Figma: đổi tên một set, publish lưới ngày thành set riêng |
+| 3 | Gộp **Drawer** (cạnh) và **Bottom sheet** (mobile) thành một **Drawer** có `side` (top, right, bottom, left); sc tách Sheet và Drawer chỉ vì khác thư viện, cùng role dialog | Code một component; Figma giữ hai set như hai variant hoặc gộp sau |
+| 4 | Gộp **Divider** (có chữ, nút) và **Separator** thành **Separator**; trùng vai trò role separator | Figma: hai set trùng, chọn một |
+| 5 | Gộp **System banner** vào **Alert** (layout banner); **Notification**, **Snackbar** vào **Toast** | Figma: đánh dấu trùng |
+| 6 | Ba chỗ khác sc có lý do: giữ **Command menu** (sc: Command), **Empty state** (sc: Empty), **List** (sc: Item) | Ghi lý do ở từng dòng |
+| 7 | Mobile (khung iOS, Android) không thành component riêng: phần nào cùng vai trò thì gộp vào component web (Bottom sheet vào Drawer, Cell vào List); phần còn lại (Status bar, Keyboard, iPhone) là `thừa` | Mục Mobile để giai đoạn 5 |
+| 8 | Marketing blocks, App pages, Filter, Metric card, Data table, lịch đặt chỗ: đưa vào **Blocks** | Không thành component registry `ui` |
+
+## 1. Foundations, utility
+
+| shadcn | Healing đề xuất | Alias | Figma hiện tại | Phần con | Biến thể | Trạng thái | Lý do | Nguồn | Phụ thuộc | Ưu tiên |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Typography | Typography | Text styles, Prose | Trang Typography (text style, không phải set) | không | text style Figma | khớp | Trang foundations, đã có `/docs/typography` | sc | tokens | Đã có |
+| Direction | Direction provider | RTL | không có | `DirectionProvider`, `useDirection` | không | thiếu | Hành vi, không cần Figma; cần khi hỗ trợ RTL | sc, BUI | không | Sau |
+| (không có) | Featured icon | Icon tile | Featured icon 1102:5338 (510) | không | size 6, color 12, type 8 | khớp | Riêng Healing; dùng trong Alert, Empty state, Dialog | Figma | Icon | P2 |
+| (không có) | Icon set, logo, flag | Brand icon, Social icon, Payment method icon, File type icon, Folder icon, Integration icon, Flag, Cursor, Emoji, Star icon, Check icon, Check item text | 12 set trên trang Icons, 5 set trên trang Logos | không | nhiều | thừa | Asset (hình), không phải component có hành vi; phát hành sau dưới dạng gói asset nếu cần | Figma | không | Sau |
+
+## 2. Actions
+
+| shadcn | Healing đề xuất | Alias | Figma hiện tại | Phần con | Biến thể | Trạng thái | Lý do | Nguồn | Phụ thuộc | Ưu tiên |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Button | Button | | Button 3287:427074 (576) | `Button` | size 6, hierarchy 12, tone 2, state 6 | khớp | Đã Stable | APG Button, sc | Spinner (icon loading) | Đã có |
+| (không có) | Icon button | Icon-only button | Icon button 16830:14762 (576) | `IconButton` | như Button | khớp | Riêng Healing (sc dùng `Button size="icon"`); tách vì API khác: `accessibleLabel` bắt buộc, `dot`, `count` | M3 Icon button, ADS IconButton | Button, Dot, Count badge | Đã có |
+| (không có) | Close button | | Close button 2763:420129 (144) | `CloseButton` | size 9, style 4 | gộp | Cùng role button, cùng API với Icon button (icon x, nhãn "Close"); đề xuất là Icon button đặt sẵn icon, không phải component riêng | ADS, Figma | Icon button | P1 |
+| (không có) | Button utility | | Button utility 8003:526508 (48) | | size 4, hierarchy 3 | trùng | Nút icon nhỏ trong control (xoá, copy); trùng vai trò Icon button size nhỏ; cần xem sâu | Figma | Icon button | P2 |
+| (không có) | Tactile button, Tactile icon button | | 18407:1298, 18407:2069 | | size 6, color 4 | gộp | Chỉ khác hình (style nút nổi): đề xuất là `hierarchy` mới của Button, Icon button | Luật gộp | Button | P3 |
+| (không có) | Social button | Sign in with | Social button 1256:130788, Social button group 18277:4675 | | social 7, theme 3 | Blocks | Button có logo; pattern đăng nhập | Figma | Button, logo | Sau |
+| (không có) | App store badge | Mobile app store badge | 1303:2162 | | store 5 | thừa | Asset có link, không phải component | Figma | | Sau |
+| Toggle | Toggle | Toggle button | Toggle 17010:8571 (64) | `Toggle` | size 4, pressed, iconOnly | khớp | aria-pressed | APG Button (toggle), sc | không | P1 |
+| Toggle Group | Toggle group | | Toggle group 17010:8835 | `ToggleGroup`, `ToggleGroupItem` | size 4, type 2 | khớp | Nhóm nút bật tắt (nhiều hoặc một) | sc, BUI | Toggle | P1 |
+| Button Group | Button group | | Button group 18277:38156, Button group item 1046:9312 | `ButtonGroup`, `ButtonGroupSeparator`, `ButtonGroupText` | size 2, icon 4 | trùng | Button group item có `current`: thực chất là chọn một (Segmented control hoặc Toggle group), không phải nhóm nút hành động như sc. Đề xuất: Button group chỉ nhóm hành động; phần có `current` chuyển sang Segmented control. Trang docs có mục "Button group vs Toggle group vs Segmented control" | sc (ButtonGroup vs ToggleGroup) | Button, Separator | P1 |
+| (không có) | Icon button group | | Icon button group 18970:439 | `IconButtonGroup`, `IconButtonGroupItem` | hierarchy 5, orientation | gộp | Đã Aligned; về cấu trúc là Button group với mục Icon button. Đề xuất giữ API riêng (viên bo tròn) nhưng docs đặt trong trang Button group | Figma | Icon button | Đã có |
+| (không có) | Link | Text link | Link 15662:25 trang Link, `Link` 15668:268 (36) | `Link` | size 3, hierarchy 3 | khớp | APG Link; sc không có component riêng | APG Link, M3, ADS | không | P0 |
+| (không có) | Skip link | Skip to content | Skip link 16777:108 | `SkipLink` | state 2 | khớp | WCAG 2.4.1; nhỏ | WCAG | Link | P1 |
+| (không có) | Bulk action bar | Action bar, Selection bar | Bulk action bar 13834:2304 | | không | Blocks | Ghép Button, Toolbar | Figma | Button | Sau |
+| (không có) | Inline CTA | | Inline CTA 1255:131915 | | type 7 | Blocks | Pattern marketing | Figma | Button, Card | Sau |
+
+## 3. Forms
+
+| shadcn | Healing đề xuất | Alias | Figma hiện tại | Phần con | Biến thể | Trạng thái | Lý do | Nguồn | Phụ thuộc | Ưu tiên |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Label | Label | | .Label 17224:2753 (base, ẩn) | `Label` | size 3, invalid, surface | đổi tên | Figma đặt dấu chấm (base nội bộ); code phát hành như sc. Figma giữ `.Label` làm base, docs gọi Label | sc, APG | không | P0 |
+| Field | Field | Form field, Form item | Form field 16465:7362, .Hint text 17185:2753 | `Field`, `FieldLabel`, `FieldDescription`, `FieldError`, `FieldGroup`, `FieldSet`, `FieldLegend`, `FieldContent`, `FieldTitle`, `FieldSeparator` | invalid | đổi tên | Tên sc, ADS (Field); .Hint text là `FieldDescription` (hint) và `FieldError` (invalid) | sc, ADS, BUI Field | Label | P0 |
+| Input | Input | Text field, Text input | Input 1090:57817 (360, type 9) | `Input` | size 4, invalid, state | tách | Figma gộp ô nhập trơn với ô có chữ, dropdown, nút ở hai đầu (type 9). Đề xuất: Input chỉ là ô trơn (như sc); các type có phần đi kèm chuyển sang Input group | sc, M3 Text field | Field | P0 |
+| Input Group | Input group | Input addon | (nằm trong Input type 9) | `InputGroup`, `InputGroupAddon`, `InputGroupButton`, `InputGroupInput`, `InputGroupText`, `InputGroupTextarea` | không | thiếu | Tách từ Input (API khác: addon, button); Figma cần set riêng hoặc ghi rõ type nào là group | sc | Input, Button | P1 |
+| Textarea | Textarea | Multi-line text | Textarea 1238:278 (30) | `Textarea` | size 3, resize | khớp | | sc, HTML | Field | P0 |
+| Input OTP | Input OTP | Verification code input, PIN input, One-time code | Verification code input 1106:66757 (12) | `InputOTP`, `InputOTPGroup`, `InputOTPSlot`, `InputOTPSeparator` | size 3, digits 2 | đổi tên | sc và Ant (Input.OTP) cùng gọi OTP; tên Figma dài, dev tìm "OTP" | sc, Ant | Field | P2 |
+| (không có) | Number input | Number field, Stepper | Number input 16821:36515 (80) | `NumberInput` | controls 2, size 4 | khớp | APG chỉ có role spinbutton (không hệ nào dùng làm tên); BUI NumberField, Ant InputNumber; "Number input" dễ hiểu | BUI, Ant, Chakra | Input, Icon button | P2 |
+| (không có) | Password input | Password strength | Password strength 17018:7826 | | strength 5 | gộp | Đề xuất là Input `type="password"` có nút hiện mật khẩu và phần đo độ mạnh (Field) | Figma | Input, Progress | P2 |
+| (không có) | Tag input | Tags input, Chips input | Tag input 16820:2661 (108) | | layout 2, style 2 | khớp | Nhập tự do tạo thẻ; khác Combobox multiple (có danh sách gợi ý). Xem sâu ở giai đoạn 4 | Mantine TagsInput | Tag, Input | P3 |
+| (không có) | Inline field, Property field, Editable heading | Inline edit | 18559:307692, 18561:8443, 18559:306234 | | | Blocks | Pattern sửa tại chỗ (bảng thuộc tính) | Figma | Input | Sau |
+| (không có) | Requirement list | Checklist | 18559:306159 | | | Blocks | Pattern trong form mật khẩu | Figma | List | Sau |
+| (không có) | Color input | | 18559:306955 | | size 4 | gộp | Input có ô màu ở đầu: Input group | Figma | Input group | P3 |
+| Native Select | Native select | | không có | `NativeSelect`, `NativeSelectOption`, `NativeSelectOptGroup` | không | thiếu | Rẻ, dùng lại style Select | sc | Select (style) | P2 |
+| Select | Select | Dropdown, Picker | Select 3281:377673 (336, type 7), Select menu 14500:40322 | `Select`, `SelectTrigger`, `SelectValue`, `SelectContent`, `SelectGroup`, `SelectItem` | size 4, type 7 | khớp | APG combobox (select-only) | sc, BUI, APG | Field, Popover | P1 |
+| (không có) | Select (biến thể) | Inline select, Compact select | Inline select 14485:92421, Compact select 14485:92143 | | | gộp | Chỉ khác hình trigger (không viền, nhỏ): variant của Select | Luật gộp | Select | P2 |
+| (không có) | Input group addon select | Country select | Compact select for input 14485:92360 | | | gộp | Select đặt trong Input group (mã nước) | sc Input group | Input group, Select | P2 |
+| Combobox | Combobox | Autocomplete | Combobox 16826:15221 (88, multiple 2) | `Combobox`, `ComboboxInput`, `ComboboxContent`, `ComboboxList`, `ComboboxItem`, `ComboboxEmpty`, `ComboboxChips`, `ComboboxChip`, `ComboboxChipsInput`, `ComboboxValue` | multiple, size 4 | khớp | APG Combobox | APG, sc, BUI | Input, Popover, Tag | P1 |
+| (không có) | Combobox multiple | Multi-select | Multi-select 12206:577041 (60) | | | trùng | Multi-select có ô tìm và empty: cùng role combobox với Combobox `multiple` | APG Combobox | Combobox | P1 |
+| Checkbox | Checkbox | | Checkbox 1097:63652 (189) | `Checkbox` | checked, indeterminate, size 3 | khớp | APG Checkbox | APG, sc | Field | P0 |
+| (không có) | Checkbox group | | Checkbox group 17010:1050 | `CheckboxGroup` | orientation 2 | khớp | BUI có CheckboxGroup; sc làm bằng FieldSet | BUI | Checkbox, Field | P1 |
+| Radio Group | Radio group | Radio | Radio 16736:120066 (126), Radio group 17010:4043 | `RadioGroup`, `RadioGroupItem` | size 3 | đổi tên | Tên pattern APG là Radio group; Figma "Radio" giữ làm tên phần con (item) | APG, sc | Field | P0 |
+| Switch | Switch | Toggle switch | Switch 1102:4208 (378) | `Switch` | type 3, size 3 | khớp | APG Switch | APG, sc | Field | P0 |
+| (Field: Choice Card) | Choice card | Checkbox card, Radio card, Switch card, Selectable card | Checkbox card 16799:809, Radio card 124:2838, Switch card 17128:16341, 2 set card group | | | gộp | sc dựng bằng Field quanh Checkbox, Radio; ba set Figma chỉ khác control bên trong. Đề xuất một mục "Choice card" trong docs Field, code dùng `Field` + control | sc Field (Choice Card) | Field, Checkbox, Radio group, Switch | P2 |
+| Slider | Slider | Range | Slider 1086:534 (72), Slider field 18752:600 | `Slider` | mode 2, style 2 | khớp | APG Slider; Slider field là Field + Slider (gộp) | APG, sc | Field | P1 |
+| (không có) | Rating | Rate, Star rating | Rating 16521:35559, Rating input 17170:2761, Rating field 18769:2614, Rating scale 17170:1086 | `Rating` | type 2, size 3 | gộp | Rating input là Rating không `readOnly`; Rating field là Field + Rating. Rating scale (NPS 0 đến 10) khác API: Radio group dạng thang | Ant Rate, MUI Rating | Radio group | P3 |
+| (không có) | Segmented control | Segmented button | Segmented control 18271:273, item 15671:161 | `SegmentedControl`, `SegmentedControlItem` | size 4, type 3 | khớp | Chọn một (role radiogroup); khác Toggle group (aria-pressed). Docs có mục so sánh | HIG, M3 Segmented button, Ant Segmented | Radio group (hành vi) | P1 |
+| Date Picker | Date picker | | Date picker dropdown 1150:16803, modal 1547:269867, sheet 19029:15585 | (ghép) `Popover` + `Calendar` | open, type 3 | gộp | Ba set chỉ khác khung chứa (popover, dialog, sheet): một Date picker, khung theo màn hình | sc (pattern), M3 Date picker | Calendar, Popover, Dialog | P2 |
+| Calendar | Calendar | Date grid | không publish riêng (nằm trong Date picker); Month year selector 14008:26063 | `Calendar` | range, multiple | thiếu | Lưới chọn ngày như sc. Tên "Calendar" trong Figma đang dùng cho lịch sự kiện (xem dòng dưới) | sc, APG Date picker dialog grid | Button | P2 |
+| (không có) | Event calendar | Scheduler, Big calendar | Calendar 8022:24550 (events, aside, type 4) | | type 4 | đổi tên | Lịch sự kiện (tháng, tuần, ngày) khác hẳn lưới chọn ngày: đổi tên để không trùng Calendar | FullCalendar, Figma | Calendar | Sau |
+| (không có) | Date input | Date field | Date input 16821:13235 (80) | `DateInput` | mode 2, size 4 | khớp | Ô nhập ngày theo đoạn (spinbutton từng phần) | React Aria DateField | Input | P2 |
+| (không có) | Time picker | Time input | Time picker 17010:24086 | | size 3 | khớp | | M3 Time picker | Select | P3 |
+| (không có) | Resource schedule, Time slot picker, Day planner, Time slot, Gantt chart | Booking, Schedule | trang Schedule, 5 set | | | Blocks | Pattern đặt lịch | Figma | Event calendar | Sau |
+| (không có) | Color picker | | Color picker 12423:52680, dropdown, modal, Color swatch, Color swatch group | `ColorPicker`, `ColorSwatch` | type 12 | khớp | Riêng Healing; dropdown, modal là khung chứa (gộp như Date picker) | Ant ColorPicker, ADS | Popover, Slider | P3 |
+| (không có) | File upload | Dropzone, File input | File upload 1175:101149, Image upload 13781:94629, File upload item 1175:100366 | `FileUpload`, `FileUploadItem` | type 2, status 3 | khớp | Image upload là variant; File upload item gần sc Attachment (xem dòng AI) | Ant Upload, ADS | Button, Progress | P2 |
+| (không có) | Rich text editor | Text editor, WYSIWYG | Text editor 9292:559325, toolbar, floating toolbar, Text editor icon | | type 2 | đổi tên | "Text editor" dễ nhầm với Textarea; "Rich text editor" là tên phổ biến | Ant (không), ADS Editor, Tiptap | Toolbar, Toggle | Sau |
+| (không có) | Tag | Removable chip | Tag 3307:417515 (189), Tag group 18599:28802 | `Tag`, `TagGroup` | size 3, icon 5, action 3 | khớp | Có nút xoá (button bên trong); khác Badge (tĩnh) và Chip (chọn được) | ADS Tag, Ant Tag, React Aria TagGroup | Badge (hình), Icon button | P2 |
+| (không có) | Chip | Filter chip, Choice chip | Chip 13696:6812 (400), Chip group 18142:3093 | `Chip`, `ChipGroup` | type 5, selected, size 4 | khớp | Chip chọn được (aria-pressed hoặc checkbox) | M3 Chip | Toggle | P2 |
+| (không có) | Chip (biến thể) | Suggestion chip, Dropdown chip | Suggestion chip 18366:7898, Dropdown chip 18124:19586 | | | gộp | Suggestion chip là Chip không `selected`; Dropdown chip là Chip làm trigger menu (`aria-haspopup`) | M3 Chip (assist, filter, suggestion) | Chip, Menu | P2 |
+| (không có) | Chip (filter) | Filter chip | Filter chip 13788:9426 (trang Filter) | | | trùng | Trùng Dropdown chip (open, selected) | Figma | Chip | P2 |
+
+## 4. Navigation
+
+| shadcn | Healing đề xuất | Alias | Figma hiện tại | Phần con | Biến thể | Trạng thái | Lý do | Nguồn | Phụ thuộc | Ưu tiên |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Sidebar | Sidebar | Side navigation, Navigation rail | Sidebar navigation 18273:24635 (type 6), Nav item 1152:89220, Nav sub item, Nav section header, Nav item (vertical), Nav button, Nav item dropdown | `Sidebar`, `SidebarProvider`, `SidebarHeader`, `SidebarContent`, `SidebarGroup`, `SidebarMenu`, `SidebarMenuItem`, `SidebarMenuButton`, `SidebarFooter`, `SidebarTrigger` | type 6, style 2 | đổi tên | Tên sc; Nav item các loại thành phần con SidebarMenu* | sc | Button, Collapsible, Tooltip, Drawer | P2 |
+| Navigation Menu | Navigation menu | Mega menu, Header navigation | Header navigation 18266:7342 (type 4) | `NavigationMenu`, `NavigationMenuList`, `NavigationMenuItem`, `NavigationMenuTrigger`, `NavigationMenuContent`, `NavigationMenuLink` | | tách | Header navigation trong Figma là cả thanh đầu trang (logo, nút, menu mobile): phần menu liên kết là Navigation menu; phần còn lại là Blocks (App header, Website header) | sc, BUI, APG Disclosure navigation | Popover, Link | P2 |
+| Menubar | Menubar | | Menubar 17018:4362, Menubar item 17018:4339 | `Menubar`, `MenubarMenu`, `MenubarTrigger`, `MenubarContent`, `MenubarItem`, `MenubarGroup`, `MenubarSeparator`, `MenubarShortcut` | size 2 | khớp | APG Menubar | APG, sc | Menu | P3 |
+| Tabs | Tabs | Tab list, Tab bar | Tab list 1118:69893 (96), Tab list (vertical) 1397:9880, Tab item 43:2412 (378), Tab divider 18257:18433 | `Tabs`, `TabsList`, `TabsTrigger`, `TabsContent` | type 6, size 3, orientation | đổi tên | Tên pattern APG là Tabs; Tab list (vertical) là `orientation` (gộp) | APG Tabs, sc, M3, Ant | không | P1 |
+| Breadcrumb | Breadcrumb | Breadcrumbs | Breadcrumbs 18272:392, Breadcrumb item 18272:898 | `Breadcrumb`, `BreadcrumbList`, `BreadcrumbItem`, `BreadcrumbLink`, `BreadcrumbPage`, `BreadcrumbSeparator`, `BreadcrumbEllipsis` | type 4 | đổi tên | APG và sc số ít | APG Breadcrumb, sc, Ant | Link, Menu | P2 |
+| Pagination | Pagination | | Pagination 1115:68622 (52), Pagination compact 18798:1694, Pagination item 18798:1320 | `Pagination`, `PaginationContent`, `PaginationItem`, `PaginationLink`, `PaginationPrevious`, `PaginationNext`, `PaginationEllipsis` | type 6, shape 2 | khớp | Pagination compact là variant (gộp) | sc, Ant | Button | P2 |
+| (không có) | Carousel indicators | Pagination dots | Pagination dot group 1111:38, Pagination dot indicator 1111:1 | | style 2 | gộp | Chấm chuyển slide là phần con của Carousel (APG Carousel "slide picker"), không phải phân trang | APG Carousel | Carousel | P3 |
+| (không có) | Steps | Stepper, Progress steps, Wizard | Progress steps 16828:2473 (layout 6), Progress step icon, Progress step, Progress step connector | `Steps`, `Step` | layout 6, type 5 | đổi tên | "Stepper" ở HIG là nút tăng giảm số: dễ nhầm. "Steps" (Ant) ngắn, đúng nghĩa | Ant Steps, M2 Stepper | Progress | P2 |
+| (không có) | Tree view | Tree | Tree view 12451:566966 | `TreeView`, `TreeViewItem` | type 2 | khớp | APG Tree view | APG | Collapsible | P3 |
+
+## 5. Data display
+
+| shadcn | Healing đề xuất | Alias | Figma hiện tại | Phần con | Biến thể | Trạng thái | Lý do | Nguồn | Phụ thuộc | Ưu tiên |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Avatar | Avatar | | Avatar 14237:8818 (220), Avatar status bottom, Avatar status top, Avatar status icon, Avatar empty icon, Avatar profile photo | `Avatar`, `AvatarImage`, `AvatarFallback`, `AvatarBadge` | content 3, size 8, shape 2 | gộp | Ba set status thành `AvatarBadge` (như sc); empty icon là `AvatarFallback`; profile photo là size lớn | sc, BUI | Dot | P1 |
+| (Avatar: AvatarGroup) | Avatar group | | Avatar group 18277:57803, Compact avatar group 14237:11729 | `AvatarGroup`, `AvatarGroupCount` | size 3, style 2 | gộp | sc đặt trong Avatar; Compact là variant | sc | Avatar | P2 |
+| (không có) | Avatar label | User, Avatar with text | Avatar label group 82:2793 | | size 3 | Blocks | Avatar + tên + phụ đề: ghép bằng List (Item) | sc Item | Avatar, List | Sau |
+| Badge | Badge | Tag, Label, Pill | Badge 1046:3819 (1.530) | `Badge` | type 6, color 12, size 3 | khớp | Đã Stable | sc | Dot | Đã có |
+| (không có) | Badge group, Badge duo, Dot, Count badge, Status badge | | 1046:8088, 13866:11440, 17189:48207, 18532:4469, 18532:4451 | | | khớp | Đã Stable, riêng Healing | Figma | Badge | Đã có |
+| Table | Table | | Table 1227:110587 (example 4), Table cell 1222:107305 (225), Table header cell, Table cell editor, Table cell lead action | `Table`, `TableHeader`, `TableBody`, `TableRow`, `TableHead`, `TableCell`, `TableCaption`, `TableFooter` | size 3, rowStyle 2 | khớp | Bảng tĩnh như sc; Table cell editor (sửa tại ô) để Data table | sc, HTML | Checkbox | P2 |
+| Data Table | Data table | Data grid | Table (example), Table cell editor | (ghép TanStack Table) | | Blocks | sc đặt Data Table là hướng dẫn ghép, không phải component | sc | Table, Checkbox, Menu, Pagination | Sau |
+| Item | List | Item, List item, Row | List item 15672:121 (32), Content label 17187:320, Cell 15679:93 (mobile), Cell group, Cell swipe actions | `List`, `ListItem`, `ListItemMedia`, `ListItemContent`, `ListItemTitle`, `ListItemDescription`, `ListItemActions` | lines 2, size 2 | đổi tên | sc gọi Item; M3, Ant, HIG đều gọi List: luật 2. "Item" quá chung chung khi tìm. Cell (iOS) gộp vào | M3 List, Ant List, HIG List | Avatar, Separator | P1 |
+| (không có) | Description list | Key value list | Description list 17013:295, item 17013:204 | `DescriptionList`, `DescriptionListItem` | layout 4 | khớp | HTML `dl`; Ant Descriptions | HTML, Ant | không | P2 |
+| Kbd | Kbd | Keyboard key, Shortcut | Kbd 16465:4201 | `Kbd`, `KbdGroup` | size 2 | khớp | | sc, HTML | không | P1 |
+| Code Block | Code block | Code snippet | Code snippet 1234:243 (type 3) | `CodeBlock`, `CodeBlockHeader`, `CodeBlockTitle`, `CodeBlockActions`, `CodeBlockCopyButton`, `CodeBlockContent`, `CodeBlockLine`, `CodeBlockFooter` | type 3 | đổi tên | sc, ADS cùng gọi Code block | sc, ADS | Tabs, Icon button | P2 |
+| Chart | Chart | | Chart card 17062:3959 + 22 set biểu đồ (Area, Bar, Combo, Line, Donut, Spark, Scatter, Heatmap, Funnel, Waterfall, Treemap, Histogram, Box plot, Candlestick, Sankey, Map, Activity gauge, Radar, Chart marker, Legend item, Chart legend) | `ChartContainer`, `ChartTooltip`, `ChartTooltipContent`, `ChartLegend`, `ChartLegendContent` | nhiều | khớp | Component Chart (khung, tooltip, legend) như sc; từng loại biểu đồ là trang trong mục Charts | sc | Card | Sau |
+| (không có) | Meter | Gauge | Meter 17072:2931, Activity gauge 1078:155 | `Meter` | size 3, type 2 | tách | APG Meter (role meter) khác Progress (progressbar): giá trị đo, không phải tiến độ. BUI có Meter | APG Meter, BUI | không | P3 |
+| (không có) | Bar list, Tracker, Category bar, Bullet chart, Delta bar, Spark chart | | 17056:315, 17056:893, 17055:85, 17066:92, 17066:125, 17053:2788 | | | Blocks | Biểu đồ nhỏ: mục Charts | Tremor | Chart | Sau |
+| (không có) | Metric | Stat, Statistic, KPI | Metric 19005:2682, Metric item 1560:266217, Metric trend 1563:260319, Metric card 19005:4107 | `Metric`, `MetricTrend` | size 5 | khớp | Metric card, Metric item là Blocks (Card + Metric) | Tremor, Ant Statistic | Badge | P3 |
+| (không có) | Timeline | Activity feed | Timeline 17018:2422, Timeline item, Activity feed 1254:128631 | `Timeline`, `TimelineItem` | orientation 2, status 4 | khớp | Activity feed là Blocks dựng từ Timeline (trùng vai trò) | Ant Timeline | Avatar | P3 |
+| Message | Message | | Message 1242:996, Message group 18390:4214 | `Message`, `MessageGroup`, `MessageAvatar`, `MessageContent`, `MessageHeader`, `MessageFooter` | type 9, sent | khớp | Chat giữa người với người | sc | Avatar, Bubble | Sau |
+| Bubble | Bubble | Message bubble | Message bubble 18388:4346, Reaction button 1244:298, Reaction picker 18387:3930 | `Bubble`, `BubbleContent`, `BubbleReactions`, `BubbleGroup` | type 3, position 4 | đổi tên | Tên sc; reaction là `BubbleReactions` | sc | Toggle | Sau |
+| Message Scroller | Message scroller | | không có | `MessageScroller` và phần con | | thiếu | Hành vi cuộn chat; không cần Figma | sc | Scroll area | Sau |
+| Marker | Marker | System message | không có (Message type có "system"?) | `Marker`, `MarkerIcon`, `MarkerContent` | | thiếu | Dòng trạng thái giữa hội thoại | sc | Separator | Sau |
+| (không có) | Message call, Message media grid, Message action, Conversation item | | 18388:4079, 18388:4099, 9206:602532, 18390:4738 | | | Blocks | Pattern chat | Figma | Message, List | Sau |
+| (không có) | Filter bar, Filter dropdown menu, Filter drawer, Filter switch | | trang Filter (5 set) | | | Blocks | Ghép Chip, Menu, Drawer, Switch | Figma | Chip, Menu, Drawer | Sau |
+
+## 6. Feedback
+
+| shadcn | Healing đề xuất | Alias | Figma hiện tại | Phần con | Biến thể | Trạng thái | Lý do | Nguồn | Phụ thuộc | Ưu tiên |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Alert | Alert | Callout, Inline message | Alert 1130:81134 (intent 5, layout 2) | `Alert`, `AlertTitle`, `AlertDescription`, `AlertAction` | intent 5, style 2, layout 2 | khớp | APG Alert | APG, sc | Featured icon, Button | P1 |
+| (không có) | Alert (banner) | System banner, Banner | System banner 13776:57442 (100) | | | trùng | Cùng vai trò Alert full-width (Alert đã có layout full-width): gộp | M3 Banner, ADS Banner | Alert | P2 |
+| (không có) | Promo banner | Announcement bar | Promo banner 1130:89371 | | type 4 | Blocks | Marketing | Figma | Button | Sau |
+| Toast | Toast | Sonner, Snackbar, Notification | Toast 13766:2045 (60), Notification 1135:618, Snackbar 17018:7843 (mobile) | `Toaster`, `toast()` | intent 5, style 4, size 3 | gộp | Notification (có ảnh, nút) và Snackbar cùng vai trò toast (role status): variant | sc (Sonner), M3 Snackbar | Button | P1 |
+| Progress | Progress | Progress bar, Progress circle | Progress bar 1085:57382 (60), Progress circle 1084:2717 (55) | `Progress`, `ProgressLabel`, `ProgressValue` | shape (bar, circle), size, tone 5 | đổi tên, gộp | APG progressbar, sc Progress; bar và circle chỉ khác hình: variant | APG, sc, M3 (linear, circular) | không | P1 |
+| Spinner | Spinner | Loading indicator, Loader | Loading indicator 1192:610 (style 3), Button loading icon 8993:429278 | `Spinner` | style 3, size 4 | đổi tên | sc, ADS, Polaris cùng gọi Spinner | sc, ADS | không | P0 |
+| Skeleton | Skeleton | Placeholder | Skeleton 15674:50, Skeleton text 18851:201, Skeleton pattern 15674:74 | `Skeleton` | shape 5 | gộp | Skeleton text là ghép nhiều dòng; Skeleton pattern là Blocks | sc | không | P1 |
+| Empty | Empty state | Empty, Zero state | Empty state 1182:317 (72) | `EmptyState`, `EmptyStateHeader`, `EmptyStateMedia`, `EmptyStateTitle`, `EmptyStateDescription`, `EmptyStateContent` | icon 5, size 3 | khớp | Khác sc có lý do: "Empty" là tính từ, khó hiểu khi tìm; ADS, Polaris, Carbon dùng "Empty state" | ADS, Polaris, Carbon | Featured icon, Button | P2 |
+| (không có) | Illustration | Spot illustration | Illustration 1182:1085, Spot illustration 13685:6920 | | | thừa | Asset hình | Figma | | Sau |
+
+## 7. Overlays
+
+| shadcn | Healing đề xuất | Alias | Figma hiện tại | Phần con | Biến thể | Trạng thái | Lý do | Nguồn | Phụ thuộc | Ưu tiên |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Dialog | Dialog | Modal | Modal 15547:11590, Base modal 18924:12587, Modal header 13966:13708, Modal footer 13966:13772, Mobile dialog 18924:12955, Mobile footer 14411:16140 | `Dialog`, `DialogTrigger`, `DialogContent`, `DialogHeader`, `DialogTitle`, `DialogDescription`, `DialogFooter`, `DialogClose` | size 4 | đổi tên | APG Dialog (Modal), sc, BUI, M3 đều gọi Dialog; Mobile dialog là responsive (gộp) | APG, sc, M3 | Button, Close button | P1 |
+| Alert Dialog | Alert dialog | Confirm dialog, Status modal | Status modal 13966:13808 (type 5) | `AlertDialog` và phần con như Dialog, `AlertDialogAction`, `AlertDialogCancel` | type 5 | đổi tên | APG Alert dialog (role alertdialog): khác Dialog về ARIA nên tách component | APG, sc | Dialog, Featured icon | P1 |
+| Sheet, Drawer | Drawer | Sheet, Side sheet, Bottom sheet, Offcanvas | Drawer 17022:6965 (type 3), Drawer header, Drawer footer, Bottom sheet 18103:549, Bottom sheet with overlay, Action sheet 16508:83 | `Drawer`, `DrawerTrigger`, `DrawerContent`, `DrawerHeader`, `DrawerTitle`, `DrawerDescription`, `DrawerFooter`, `DrawerClose` | side 4, size 3 | gộp | sc có cả Sheet (cạnh) và Drawer (đáy, kéo) chỉ vì hai thư viện; cùng role dialog, khác vị trí: một Drawer có `side`, đáy thêm kéo để đóng. Tên Drawer: Ant, ADS, M3 (navigation drawer) | Ant Drawer, ADS Drawer, BUI Drawer | Dialog | P1 |
+| Dropdown Menu | Menu | Dropdown menu, Action menu | Dropdown menu 18279:2654 (type 6), Dropdown menu item 11546:537565, Dropdown menu header 3281:382878, Menu slot, Mobile dropdown menu item | `Menu`, `MenuTrigger`, `MenuContent`, `MenuItem`, `MenuGroup`, `MenuLabel`, `MenuSeparator`, `MenuShortcut`, `MenuSub` | type 6 | đổi tên | APG Menu Button; BUI, M3, HIG đều gọi Menu (luật 1). Khác sc (DropdownMenu): ghi trong docs. Dropdown account list item là Blocks | APG, BUI, M3, HIG | Popover (vị trí), Kbd | P1 |
+| Context Menu | Context menu | Right-click menu | Context menu 11547:540792, Mobile context menu 18266:338 | `ContextMenu` và phần con như Menu | type 2 | khớp | Mobile là variant (gộp) | sc, BUI | Menu | P2 |
+| Popover | Popover | | Popover 15676:183 (arrow 5) | `Popover`, `PopoverTrigger`, `PopoverContent`, `PopoverHeader`, `PopoverTitle`, `PopoverDescription` | arrow 5 | khớp | | sc, BUI | không | P1 |
+| Hover Card | Hover card | Preview card | không có | `HoverCard`, `HoverCardTrigger`, `HoverCardContent` | | thiếu | BUI gọi Preview Card; giữ tên sc vì dễ hiểu | sc | Popover | P3 |
+| Tooltip | Tooltip | | Tooltip 1052:489 (54) | `Tooltip`, `TooltipTrigger`, `TooltipContent`, `TooltipProvider` | arrow 9, style 3 | khớp | APG Tooltip | APG, sc | không | P1 |
+| (không có) | Help icon | Info tip, Toggletip | Help icon 1054:13 (42) | | | gộp | Icon button nhỏ + Tooltip (hoặc Popover khi bấm): demo trong trang Tooltip | Carbon Toggletip | Tooltip, Icon button | P2 |
+| (không có) | Tour | Coachmark, Spotlight, Onboarding tip | Coachmark 17018:4968 | `Tour`, `TourStep` | placement 4 | đổi tên | Ant gọi Tour, ADS gọi Spotlight; "Tour" dễ hiểu nhất. Cần xác nhận Linh: đổi hay giữ Coachmark | Ant Tour, ADS Spotlight | Popover, Button | P3 |
+| Command | Command menu | Command palette, Cmd+K | Command menu 3307:407570 (type 6) | `CommandMenu`, `CommandMenuInput`, `CommandMenuList`, `CommandMenuItem`, `CommandMenuGroup`, `CommandMenuEmpty`, `CommandMenuSeparator`, `CommandMenuShortcut`, `CommandMenuDialog` | type 6 | khớp | Khác sc có lý do: "Command" một mình mơ hồ (lệnh, nút); chính mô tả sc cũng gọi "Command menu" | sc (mô tả), Figma | Dialog, Input, Kbd | P2 |
+
+## 8. Layout
+
+| shadcn | Healing đề xuất | Alias | Figma hiện tại | Phần con | Biến thể | Trạng thái | Lý do | Nguồn | Phụ thuộc | Ưu tiên |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Card | Card | Panel, Tile | Card 16463:944 (style 5, size 4), Card header 1211:169 | `Card`, `CardHeader`, `CardTitle`, `CardDescription`, `CardAction`, `CardContent`, `CardFooter` | style 5, size 4, selected | khớp | | sc, M3 | không | P1 |
+| Accordion | Accordion | | Accordion item 15669:185 (72), Accordion group 18842:532 | `Accordion`, `AccordionItem`, `AccordionTrigger`, `AccordionContent` | type 3, size 3 | đổi tên | APG Accordion; Figma "group" là Accordion, "item" là AccordionItem | APG, sc | Collapsible | P1 |
+| Collapsible | Collapsible | Disclosure | không có | `Collapsible`, `CollapsibleTrigger`, `CollapsibleContent` | | thiếu | APG Disclosure; nền cho Accordion, Sidebar, Tree view; không cần hình riêng | APG, sc, BUI | không | P1 |
+| Separator | Separator | Divider, Rule | Separator 19170:207 (tone 4), Divider 1252:126874 (type 5) | `Separator` | orientation 2, tone 4, có nhãn | gộp | Hai set trùng vai trò role separator; Divider có chữ, nút là Separator có children | APG, sc | không | P0 |
+| Scroll Area | Scroll area | Scrollbar | Scrollbar 13845:91743 | `ScrollArea`, `ScrollBar` | style 2, size 3 | đổi tên | Figma chỉ có thanh cuộn (phần con); component là vùng cuộn như sc, BUI | sc, BUI | không | P2 |
+| Resizable | Resizable | Split pane, Splitter | Resizable handle 17018:4717 | `ResizablePanelGroup`, `ResizablePanel`, `ResizableHandle` | orientation 2 | khớp | Figma có phần con handle | sc, APG Window splitter | không | P3 |
+| (không có) | Page header, Section header, Section label, Section footer | | 1239:122640, 1214:38, 5013:376534, 3275:372571 | | | Blocks | Ghép tiêu đề, nút, tab | Figma | Button, Tabs | Sau |
+| (không có) | Toolbar | | (Text editor toolbar, Bulk action bar) | `Toolbar` | | thiếu | APG Toolbar (phím mũi tên); cần cho Text editor, Bulk action bar. sc không có, BUI có | APG, BUI | Toggle, Button | P3 |
+
+## 9. Media
+
+| shadcn | Healing đề xuất | Alias | Figma hiện tại | Phần con | Biến thể | Trạng thái | Lý do | Nguồn | Phụ thuộc | Ưu tiên |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Aspect Ratio | Aspect ratio | Image ratio | Image ratio 15237:8467 (ratio 6) | `AspectRatio` | ratio 6 | đổi tên | Tên CSS và sc | sc, CSS | không | P2 |
+| Carousel | Carousel | Slider (ảnh) | Carousel 17010:24574, Carousel image 1253:237 | `Carousel`, `CarouselContent`, `CarouselItem`, `CarouselPrevious`, `CarouselNext` | controls 3 | khớp | APG Carousel; thêm phần chấm (Carousel indicators) | APG, sc | Icon button | P3 |
+| (không có) | Video player, Audio player | | Video player 9264:576771, Video action 13400:687, Audio waveform 15448:12426 | | | khớp | Riêng Healing, ít dùng | Figma | Slider, Icon button | Sau |
+
+## 10. AI Elements (cụm riêng trên sidebar)
+
+| shadcn | Healing đề xuất | Alias | Figma hiện tại | Phần con | Biến thể | Trạng thái | Lý do | Nguồn | Phụ thuộc | Ưu tiên |
+|---|---|---|---|---|---|---|---|---|---|---|
+| AI Elements: Message | Assistant message | AI message | Assistant message 18368:1931 (role 2) | | role 2, status 3 | khớp | sc AI Elements "Message" trùng tên Message (chat người): giữ "Assistant message" cho rõ | sc AI Elements | Message | Sau |
+| AI Elements: Prompt Input | Prompt input | Chat input | Prompt input 17011:1433 (112), Prompt attachment 18365:906 | | layout 2, style 4 | khớp | | sc AI Elements | Textarea, Attachment | Sau |
+| Attachment | Attachment | File chip | Prompt attachment 18365:906, File upload item 1175:100366 | `Attachment` và phần con | type 2 | trùng | Hai set Figma cùng vai trò (tệp đính kèm có trạng thái tải): một Attachment | sc | Progress | Sau |
+| AI Elements: Suggestion | Suggestion | Prompt suggestion | Suggestion chip 18366:7898, Assistant welcome 18369:1971 | | | gộp | Suggestion là Chip gửi prompt; Assistant welcome là Blocks | sc AI Elements | Chip | Sau |
+| AI Elements: 18 trang còn lại (Chain of thought, Chat, Checkpoint, Confirmation, Context, File tree, Inline citation, Model selector, Plan, Queue, Reasoning, Sources, Stack trace, Subagent, Task, Terminal, Test results, Tool), Trace, Questionnaire | (giữ tên sc) | | không có | | | thiếu | Giai đoạn 5; đọc sâu khi làm | sc | Trace, Collapsible | Sau |
+
+## 11. Mobile (giai đoạn 5)
+
+| shadcn | Healing đề xuất | Alias | Figma hiện tại | Phần con | Biến thể | Trạng thái | Lý do | Nguồn | Phụ thuộc | Ưu tiên |
+|---|---|---|---|---|---|---|---|---|---|---|
+| (không có) | Khung thiết bị | iPhone, Status bar, Keyboard | iPhone 17 14386:166580, Status bar 16500:100009, Keyboard 13227:4011 | | | thừa | Khung minh hoạ iOS, Android, không phải component web | HIG | | Không |
+| (không có) | Input (search) | Search bar | Search bar 16521:36047 | | platform 2 | gộp | Input `type="search"` dáng mobile | HIG Search field | Input group | Sau |
+| (không có) | App bar | Navigation bar, Top app bar | Navigation bar 14391:111 (50), Top app bar 16516:663 | | | Blocks | Thanh đầu màn hình mobile | HIG, M3 | Icon button | Sau |
+| (không có) | Icon button (FAB) | Floating action button | FAB 16516:718 (48) | | size 3, extended | gộp | Cùng role button, chỉ khác hình: `hierarchy="fab"` của Icon button, Button | M3 FAB, luật gộp | Icon button | Sau |
+| (không có) | Tab bar | Bottom navigation | Tab bar 18223:509, Tab bar item 14707:1329 | | platform 2 | Blocks | Điều hướng đáy màn hình (link, không phải tablist) | HIG Tab bar, M3 Navigation bar | Link, Badge | Sau |
+| (không có) | Wheel picker | Picker | Wheel picker 14619:3196, column 14619:3135 | | type 5 | khớp | iOS picker; web dùng Select | HIG Picker | | Sau |
+| (không có) | (gộp vào component web) | Bottom sheet, Action sheet, Snackbar, Mobile dialog, Mobile footer, Mobile context menu, Mobile dropdown menu item, Cell, Cell group, Cell swipe actions | 10 set | | | gộp | Đã ghi ở Drawer, Toast, Dialog, Context menu, Menu, List | | | Sau |
+
+## 12. Blocks (pattern ghép)
+
+| Nhóm Figma | Số set | Đề xuất | Lý do |
+|---|---|---|---|
+| 4 · Marketing blocks (Website header, Hero, Feature, Pricing, Testimonial, Social proof, Metrics, Team, Careers, Blog, Content, FAQ, CTA, Newsletter CTA, Contact, Footer) | 42 | Blocks: Marketing | Ghép nhiều component |
+| 5 · App pages (Authentication, Error page, Email template, App shell, Dashboard page, Settings page) | 10 | Blocks: Application | Như sc Blocks (login, dashboard, sidebar) |
+| Các dòng `Blocks` ở bảng trên | khoảng 40 | Blocks theo chức năng | Ghép |
+
+## 13. Thừa (không sang code)
+
+| Nhóm Figma | Số set | Ghi chú |
+|---|---|---|
+| 6 · Assets (Illustration, Background, Background gradient, Pattern, Mockup, Hand-drawn, QR code) | 30 | Asset hình; QR code có thể là component sau nếu cần |
+| 7 · Utility (Design annotations, Annotation) | 14 | Chú thích tài liệu trong Figma |
+| 7 · Landing page (Component & Assets) | 14 | Trang dựng sẵn |
+| Icon, logo, flag (Foundations) | 17 | Asset; Featured icon vẫn là component |
+
+## 14. Thiếu trong Figma so với shadcn (tổng hợp)
+
+Calendar (lưới ngày, publish riêng), Collapsible, Hover card, Input group, Native select, Direction (không cần hình), Message scroller, Marker, Questionnaire, Trace, AI Elements (18). Thêm từ APG: Toolbar.
+
+## 15. Trùng trong Figma (tổng hợp, không tự xoá)
+
+| Cặp trùng | Đề xuất giữ |
+|---|---|
+| Divider và Separator | Separator (có nhãn) |
+| System banner và Alert (full-width) | Alert |
+| Toast, Notification, Snackbar | Toast |
+| Multi-select và Combobox (multiple) | Combobox |
+| Filter chip và Dropdown chip | Chip (trigger menu) |
+| Prompt attachment và File upload item | Attachment |
+| Activity feed và Timeline | Timeline (Activity feed là Blocks) |
+| Button group item (`current`) và Segmented control | Segmented control |
+| Button utility và Icon button (nhỏ) | Icon button (cần xem sâu) |

@@ -1,16 +1,34 @@
 # CLAUDE.md: Healing UI
 
-Quy tắc lâu dài cho mọi phiên Claude Code. Tách từ `docs/archive/healing-ui-khoi-dong_v04.md` (Phần A), 11/12/2026.
-Quy tắc giao diện: `docs/ui-rules.md`. Trạng thái và việc tiếp theo: `docs/HANDOFF.md`. Danh mục, quy trình component: `docs/components-plan.md`.
+Quy tắc lâu dài cho mọi phiên Claude Code. Bản v02 (13/12/2026): thêm định hướng thư viện độc lập, luật tên, tách gộp, nguồn chuẩn, cấu trúc website, kế hoạch 5 giai đoạn. Bản trước: `docs/archive/CLAUDE_v01.md`.
+Quy tắc giao diện: `docs/ui-rules.md`. Trạng thái và việc tiếp theo: `docs/HANDOFF.md`. **Tên và danh mục component: `docs/mapping/component-mapping.md`** (bảng mapping). `docs/components-plan.md` (F1, F4, F5, F6) là luật cũ: chỗ nào khác file này thì theo file này.
 
 ## A1. Dự án là gì
 
-Healing UI là thư viện component code dựng từ design system Figma "[HL] Design System" của Linh, để dev và designer dùng chung một nguồn. Dự án dài hạn: Figma tiếp tục bổ sung, code đi theo; code cũng phản biện ngược lại Figma.
+Healing UI là thư viện component **độc lập** dựng từ design system Figma "[HL] Design System" của Linh, để dev và designer dùng chung một nguồn: style, tên, API riêng. shadcn registry chỉ là cách phân phối. shadcn/ui (bản Base UI) chỉ là tài liệu tham khảo, không ràng buộc. Dự án dài hạn: Figma tiếp tục bổ sung, code đi theo; code cũng phản biện ngược lại Figma.
 
 - Figma: https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/-HL--Design-System
 - Quy ước Figma nằm ở trang "📘 AI Guide" (node 16183:2). Đọc trước khi động vào token hay component.
-- Figma là nguồn gốc cho **tên component, property, giá trị, token và hình ảnh** (AI Guide spec 6 mục 34). Code là nguồn gốc cho **hành vi và a11y**.
+- **Nguồn chuẩn** (chốt 13/12/2026, thay luật cũ "code theo Figma, không theo shadcn"):
+  - **Figma quyết giao diện**: token, màu, spacing, radius, typography, variant hình thức.
+  - **Code quyết hành vi**: bàn phím, ARIA, props logic, cách chia phần con. Code thêm phần con thì đề xuất cập nhật Figma.
+  - **Bảng mapping (`docs/mapping/component-mapping.md`) quyết tên.** Đổi tên thì sửa bảng trước, Figma và code theo sau.
+  - shadcn thay đổi sau này: không tự đổi theo, chỉ ghi thành đề xuất để Linh duyệt.
+- **Nguyên tắc so với shadcn:** chỉ khác shadcn khi có lý do rõ ràng (tên khó hiểu, tách hoặc gộp sai chuẩn, API rườm rà). Không có lý do thì giữ giống shadcn. Mọi chỗ khác phải ghi lý do (bảng mapping và mục "Khác shadcn" trong trang docs).
 - Được sửa file Figma (Linh cho phép 11/12/2026) khi hai bên hợp lý, đúng chuẩn ngành, dùng lâu dài và mở rộng tốt. Khi sửa: theo đúng AI Guide spec 6 (không tự xoá; gửi danh sách trước khi xoá hoặc thay instance; chạy bước 6, 7 quy trình chuẩn), lưu phiên bản có tên "Code sync <ngày>: …" trong Version history trước mỗi đợt sửa (MCP `save_file_version`), ghi dòng `CS-###` ở trang 📘 Code sync (19399:25) và một dòng tóm tắt ở 📘 Changelog, cập nhật spec liên quan, và ghi vào `FIGMA_FEEDBACK.md` với trạng thái Đã sửa. Thay đổi rủi ro (đổi tên set, property, giá trị đang có instance; gộp; đổi hình) thì trình trước, sau rồi mới làm.
+
+## A1b. Luật đặt tên, tách, gộp (chốt 13/12/2026)
+
+**Tên**, theo thứ tự ưu tiên:
+1. Tên chuẩn ARIA (W3C APG) nếu có. Cách hiểu đang chờ Linh duyệt: chỉ dùng tên pattern APG khi ít nhất một hệ tham khảo cũng dùng làm tên component (Menu, Dialog, Tabs); tên chỉ là vai trò (Spinbutton) thì xuống luật 2.
+2. Tên phổ biến nhất giữa shadcn, Material, Ant Design, Apple HIG, Atlassian.
+3. Tên dễ hiểu nhất cho người mới, khi các hệ gọi khác nhau.
+4. Mọi tên gọi khác đưa vào alias: description component trong Figma và từ khoá search của website.
+
+**Tách, gộp:**
+- Tách component riêng khi khác vai trò ARIA hoặc khác API.
+- Gộp thành variant khi chỉ khác hình thức.
+- Pattern dựng từ nhiều component (ví dụ Data table) đưa vào Blocks.
 
 ## A2. Về Linh và cách trả lời
 
@@ -58,6 +76,8 @@ tokens/           JSON token xuất từ Figma (chuẩn DTCG), có commit
 scripts/          script Node .ts, kebab-case (tokens-build.ts, contrast-check.ts)
 tests/            Playwright: a11y (axe) và chụp màn hình
 docs/             HANDOFF.md, lessons.md, history.md, ui-rules.md, figma-map.md, components-plan.md, tokens-plan.md
+docs/mapping/     component-mapping.md (bảng tên toàn bộ component) và bảng ánh xạ prop từng component (<tên>.md)
+docs/archive/     bản cũ của tài liệu lớn (<tên>_v01.md...)
 registry.json
 FIGMA_FEEDBACK.md
 ```
@@ -129,6 +149,9 @@ Thêm: `pnpm lint`, `pnpm typecheck`, `pnpm tokens:contrast`, `pnpm test:a11y`, 
 - Proxy chặn xoá nhánh remote, đổi Settings repo, mở URL preview Vercel: Linh làm tay, Claude gửi link. Bật "Automatically delete head branches" ngay khi tạo repo.
 - Máy cloud bị thu hồi: thứ cần giữ phải commit.
 
+**Sửa tài liệu lớn**
+- Không ghi đè khi sửa bản lớn: tạo bản mới có hậu tố `_v01`, `_v02` (hoặc chép bản cũ vào `docs/archive/<tên>_vNN.md` với file phải giữ tên như CLAUDE.md), và ghi một dòng ở `CHANGELOG.md` (mục Tài liệu dự án).
+
 **Thói quen**
 - Trước khi đề xuất gì, kiểm tra xem đã có chưa.
 - Đổi tên hoặc xoá thứ có URL công khai (trang docs, file registry): thêm redirect, và để build tự dừng nếu thiếu.
@@ -139,17 +162,35 @@ Linh sửa Figma thường xuyên (biến, component, token). Đầu mỗi phiê
 
 1. Quét Code syntax (đoạn mã ở AI Guide spec 0): `missing`, `dup` phải rỗng. Chạy thêm `scripts/figma/scan-descriptions.js`: `count` phải bằng 0.
 2. Xuất lại Variables thành `tokens/*.json` (`scripts/figma/README.md`), xem `git diff`: biến thêm, xoá, đổi tên, đổi giá trị. Đổi tên hoặc xoá biến đang dùng trong code thì báo Linh trước khi sửa code.
-3. So trang 📘 Components với `docs/figma-map.md`: component mới thêm dòng Planned; component đã Aligned, Stable mà đổi property thì đưa về bước 1 của F5.
+3. So trang 📘 Components với `docs/figma-map.md`: component mới thêm dòng Planned; component đã Aligned, Stable mà đổi property thì đưa về bước 2 của A11 (đối chiếu Figma).
 4. Đọc Hộp thư Figma → Code ở trang 📘 Code sync (Linh ghi việc cần làm ngay).
 5. Báo Linh bảng "Figma đã đổi gì, code cần làm gì" trước khi làm tiếp việc khác, và ghi một dòng vào bảng Đồng bộ ở trang 📘 Code sync.
 
-## A10. Lộ trình
+## A10. Lộ trình (5 giai đoạn, chốt 13/12/2026)
+
+Đã xong trước đó: Setup (docs site, CI, Vercel, registry), Token (`tokens.css`, trang foundations), họ Badge Stable, Button Stable, Icon button và Icon button group Aligned.
 
 | Giai đoạn | Việc | Xong khi |
 |---|---|---|
-| 0. Setup | shadcn init (Base UI), xoá Lucide, cài `@healing-icons/react`, tách tài liệu, CI, deploy Vercel | Docs site trống chạy online, CI xanh |
-| 1. Token | Viết `tokens:contrast` trước tiên; ánh xạ Variables (Linh soát bảng ánh xạ trước khi duyệt), `tokens.css`, trang Colors / Typography / Spacing / Radius / Shadow | Sáng/tối khớp Figma, mọi cặp màu đạt tương phản |
-| 1b. Thử quy trình | Badge đi trọn 6 bước F5, kèm trang duyệt Figma và code đặt cạnh nhau | Badge Stable; sửa quy trình nếu vướng |
-| 2 đến 3. Từng component | Theo F5, thứ tự đợt F6 | Component đạt Stable (B5) |
-| 4. Phát hành | `registry.json`, namespace `@healing`, trang hướng dẫn cài, changelog | Dev cài 1 component bằng 1 lệnh trong dự án trống (smoke test) |
-| 5. Nâng cao | Token tự đồng bộ từ JSON Figma, so ảnh chụp tự động, Code Connect (cần Figma Organization) | Đổi Figma, chạy 1 lệnh là code cập nhật |
+| 1. Kiểm kê | Bảng mapping toàn bộ component, rộng nhưng nông (`docs/mapping/component-mapping.md`): tên shadcn, tên Healing, alias, tên Figma, phần con, biến thể, trạng thái, lý do, nguồn, phụ thuộc, ưu tiên | Linh duyệt bảng |
+| 2. Sửa Figma theo mapping | Đổi tên; mỗi component một page xếp A-Z; page Index nhóm theo chức năng; page trống cho component thiếu; đánh dấu thừa, trùng (không tự xoá). Linh duyệt từng nhóm thay đổi trước khi chạy | Figma khớp bảng |
+| 3. Khung website | Top nav, sidebar, search (Cmd+K), template trang, theme (A12). Component chưa làm: hiện trong sidebar nhãn "Coming soon", không viết docs tạm | Khung chạy online |
+| 4. Từng component | Theo thứ tự **phụ thuộc**, không theo A-Z (cột Ưu tiên của bảng: P0 Button, Label, Input, Field, Separator, Spinner, Link trước; Button group, Input group, Select, Popover sau). Quy trình A11 | Component Stable, bảng mapping ghi "xong" |
+| 5. Mở rộng | Blocks, Charts, Typeset, Create, AI Elements, Mobile | |
+
+## A11. Quy trình mỗi component (giai đoạn 4)
+
+1. **Đọc sâu trang shadcn của component đó ngay lúc làm** (bản Base UI, MDX nguồn trong repo `shadcn-ui/ui`, `apps/v4/content/docs/components/base/<tên>.mdx`; clone nông, sparse). Không học trước hết một lượt vì shadcn đổi nhanh. Đọc thêm docs Base UI của component.
+2. **Đối chiếu Figma**: variant, property, token, mọi biến thể và instance lồng (cách đọc ở `docs/lessons.md`).
+3. **Liệt kê chỗ khác** (Figma với shadcn, Figma với bảng mapping), đề xuất, ghi bảng ánh xạ prop `docs/mapping/<tên>.md`; chỗ Figma cần sửa ghi `FIGMA_FEEDBACK.md`. **Chờ Linh duyệt.**
+4. **Code**: khung từ shadcn (Base UI), đổi API theo bảng, gắn token.
+5. **Docs theo template** (A12), **demo đủ biến thể**.
+6. **Kiểm tra**: a11y (axe, phím), dark mode, test hành vi cho chi tiết nhỏ, ảnh so.
+7. **Cập nhật bảng mapping** (trạng thái: xong), `figma-map.md`, CHANGELOG; trang duyệt Figma và code để lên Stable.
+
+## A12. Website (chốt 13/12/2026)
+
+Giống shadcn 1:1 về **cấu trúc**, không chép nội dung docs của họ.
+- **Top nav:** Home, Docs, Components, Blocks, Charts, Typeset, Create, Search (Cmd+K).
+- **Sidebar:** Get Started, Components (A-Z), AI Elements (cụm riêng), các cụm khác nếu cần (Foundations).
+- **Template trang component**, theo thứ tự: mô tả tổng quan, Installation, Usage, Composition, Accessibility, so sánh với component dễ nhầm (ví dụ Button group và Toggle group), demo từng biến thể, API Reference cho từng phần con. Thêm mục "Khác shadcn" khi có.
