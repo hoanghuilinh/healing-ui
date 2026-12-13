@@ -80,3 +80,4 @@ Biến `Button/padding-*`, `Button/radius-*` nằm ở 4.1 Spacing, 4.2 Radius (
 2. Bỏ `showIconLeading`/`showIconTrailing` trong code: truyền icon là hiện.
 3. FB-18 đến FB-21 đã sửa trong Figma (CS-017); FB-20 theo hướng (a), blur 24.
 4. FB-22 đóng: icon mờ 0,6 trên nền đậm ở mọi state, không riêng disabled.
+5. So sánh shadcn bản Base UI (13/12/2026, trang so sánh, Linh duyệt hết 14 mục): giữ hierarchy + tone, 6 size, iconLeading/iconTrailing, loading có sẵn, cursor-pointer, bo tròn theo mode; bảng đổi ở `src/lib/shadcn-map.ts` (`BUTTON_SHADCN_MAP`), hiện ở mục Khác shadcn của trang. RTL để giai đoạn 5.
