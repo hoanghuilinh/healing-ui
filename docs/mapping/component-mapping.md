@@ -312,7 +312,7 @@ Người mới thường tìm theo việc cần làm, không theo tên component
 | Input | ô nhập, ô chữ, mật khẩu, email, text field, search field, ô tìm kiếm (type=search) |
 | Input OTP | mã xác thực, mã một lần, verification code |
 | Kbd | phím tắt, keyboard shortcut, keyboard, shortcut, hotkey |
-| Label | field label, option label, sublabel, optional, badge, on-brand, nhãn ô nhập, tên trường, trường bắt buộc |
+| Label | field label, option label, sublabel, optional, nhãn ô nhập, tên trường, trường bắt buộc |
 | Link | liên kết, đường link |
 | List | danh sách, dòng danh sách, hàng có hành động, danh sách cài đặt |
 | Menu | menu thả xuống, thêm hành động, more actions |
@@ -321,7 +321,7 @@ Người mới thường tìm theo việc cần làm, không theo tên component
 | Meter | đồng hồ đo, mức sử dụng, điểm sức khoẻ, vùng ngưỡng |
 | Metric | con số quan trọng, chỉ số tăng giảm, số liệu tổng quan, dashboard |
 | Navigation menu | menu điều hướng, mega menu, thanh menu web |
-| Number input | ô số, tăng giảm số, stepper, số lượng |
+| Number input | ô số, tăng giảm số, number stepper, số lượng |
 | Pagination | phân trang, trang sau, trang trước |
 | Popover | khung nổi, bảng nổi, nội dung phụ |
 | Progress | tiến độ, đang tải phần trăm, upload progress |

@@ -141,12 +141,30 @@ if (unknown.length) {
   process.exit(1)
 }
 for (const e of entries) e.keywords = keywordsOf.get(e.name) ?? []
-// Cảnh báo (không dừng): đã có set Figma mà mục 16 chưa có từ khoá, để bảng và dòng "Từ khoá:" trong Figma không lệch dần.
+// Đã có set Figma thì mục 16 phải có từ khoá (từ 13/12/2026 mọi component đủ; trước là cảnh báo), để bảng và dòng "Từ khoá:" trong Figma không lệch dần.
 const noKeywords = entries.filter((e) => e.hasFigmaSet && !e.keywords.length)
-if (noKeywords.length)
-  console.warn(
-    `mapping-build: cảnh báo, ${noKeywords.length} component có set Figma nhưng mục 16 chưa có từ khoá: ${noKeywords.map((e) => e.name).join(", ")}`
+if (noKeywords.length) {
+  console.error(
+    `mapping-build: ${noKeywords.length} component có set Figma nhưng mục 16 chưa có từ khoá (thêm vào bảng và dòng "Từ khoá:" trong Figma): ${noKeywords.map((e) => e.name).join(", ")}`
   )
+  process.exit(1)
+}
+// Từ khoá của một component không được trùng tên hoặc tên khác của component khác: search sẽ dẫn sai.
+// So sau khi bỏ dấu, viết thường (giống normalize của src/lib/search.ts).
+const norm = (s: string) =>
+  s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/gi, "d").toLowerCase().replace(/[\s_-]+/g, " ").trim()
+const owner = new Map<string, string>()
+for (const e of entries) for (const n of [e.name, ...e.aliases]) owner.set(norm(n), e.name)
+const clash: string[] = []
+for (const e of entries)
+  for (const k of e.keywords) {
+    const o = owner.get(norm(k))
+    if (o && o !== e.name) clash.push(`${e.name}: "${k}" là tên của ${o}`)
+  }
+if (clash.length) {
+  console.error(`mapping-build: từ khoá trùng tên component khác (mục 16):\n  ${clash.join("\n  ")}`)
+  process.exit(1)
+}
 
 entries.sort((a, b) => a.name.localeCompare(b.name, "en"))
 const withPage = entries.map((e) => ({

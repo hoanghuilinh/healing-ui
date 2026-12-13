@@ -862,8 +862,6 @@ export const COMPONENTS: readonly ComponentEntry[] = [
       "option label",
       "sublabel",
       "optional",
-      "badge",
-      "on-brand",
       "nhãn ô nhập",
       "tên trường",
       "trường bắt buộc"
@@ -1052,7 +1050,7 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "keywords": [
       "ô số",
       "tăng giảm số",
-      "stepper",
+      "number stepper",
       "số lượng"
     ],
     "category": "Forms",
