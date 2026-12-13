@@ -4,7 +4,7 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 
 ## Đang chạy
 
-- Nhánh `claude/a6-a8-spinner`: luật A6 (đối chiếu file này với PR đang mở), A8 (ảnh so đỏ thì tìm nguyên nhân); mục Có nhãn trang Spinner canh đáy (ảnh so đổi có chủ đích). Sau khi website có trang Label, Spinner: Figma CS-045 (dòng `Code:` cho .Label, Spinner).
+- Nhánh `claude/a6-a8-spinner`: luật A6 (đối chiếu file này với PR đang mở), A8 (ảnh so đỏ thì tìm nguyên nhân); mục Có nhãn trang Spinner canh đáy (ảnh so đổi có chủ đích). Figma CS-045 xong: dòng `Code:` của .Label, Spinner trỏ trang docs (figma-doc-links.json 10 link).
 - Separator (A11 bước 1 đến 3): trang so sánh gửi Linh 13/12/2026, chờ duyệt rồi mới code.
 
 ## Chuỗi đã xong
