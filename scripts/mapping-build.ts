@@ -37,6 +37,8 @@ type Entry = {
   group: "components" | "ai"
   /** Cột "Figma hiện tại" có node id: component đã có set trong Figma. */
   hasFigmaSet?: boolean
+  /** Node id ở cột "Figma hiện tại" (dòng nhiều tên, số id bằng số tên: chia theo vị trí). */
+  figmaIds: string[]
 }
 
 const slugify = (s: string) =>
@@ -89,7 +91,8 @@ for (const line of md.split("\n")) {
   } else {
     names = clean(healing).split(",")
   }
-  for (const raw of names) {
+  const ids = [...figma.matchAll(/\d+:\d+/g)].map((m) => m[0])
+  for (const [i, raw] of names.entries()) {
     const name = raw.trim()
     if (!name || name.includes("(")) continue
     if (MERGED[name]) {
@@ -110,6 +113,7 @@ for (const line of md.split("\n")) {
       category,
       group,
       hasFigmaSet: /\d+:\d+/.test(figma),
+      figmaIds: names.length === ids.length ? [ids[i]] : ids,
     })
   }
 }
@@ -168,6 +172,56 @@ for (const e of entries)
   }
 if (clash.length) {
   console.error(`mapping-build: từ khoá trùng tên component khác (mục 16):\n  ${clash.join("\n  ")}`)
+  process.exit(1)
+}
+
+// Mục 16 so với dòng "Từ khoá:" trong Figma (bản chụp docs/figma-keywords.json, cập nhật mỗi lần figma:scan).
+// Set của component: id ở cột Figma, hoặc set cùng tên. Đạt khi một set, hoặc gộp mọi set, có đúng bộ từ khoá
+// (bỏ qua chữ hoa thường và từ trùng tên, tên khác của chính component, vì Figma hay ghi kèm tên).
+// Lệch: dừng; component trong pending (chờ đợt CS) chỉ cảnh báo.
+const KW_SNAP = "docs/figma-keywords.json"
+type KwSnap = {
+  scannedAt: string
+  pending: Record<string, string>
+  skip: Record<string, string>
+  sets: { id: string; name: string; keywords: string[] }[]
+}
+const snap = JSON.parse(readFileSync(KW_SNAP, "utf8")) as KwSnap
+for (const n of [...Object.keys(snap.pending), ...Object.keys(snap.skip)])
+  if (!entries.some((e) => e.name === n)) {
+    console.error(`mapping-build: ${KW_SNAP} có tên không phải component: ${n}`)
+    process.exit(1)
+  }
+const kwDiff: string[] = []
+const kwWarn: string[] = []
+for (const e of entries) {
+  if (!e.keywords.length || !e.hasFigmaSet || snap.skip[e.name]) continue
+  const own = new Set([e.name, ...e.aliases].map(norm))
+  // Khoá đã chuẩn hoá -> chữ gốc (để báo lỗi đúng chữ trong bảng và Figma).
+  const bag = (ws: string[]) => new Map(ws.filter((w) => !own.has(norm(w))).map((w) => [norm(w), w]))
+  const want = bag(e.keywords)
+  const sets = snap.sets.filter((s) => e.figmaIds.includes(s.id) || s.name === e.name)
+  const same = (got: Map<string, string>) => got.size === want.size && [...want.keys()].every((w) => got.has(w))
+  const union = bag(sets.flatMap((s) => s.keywords))
+  if (sets.some((s) => same(bag(s.keywords))) || same(union)) {
+    if (snap.pending[e.name]) kwWarn.push(`${e.name}: đã khớp, xoá khỏi pending trong ${KW_SNAP}`)
+    continue
+  }
+  const close = sets.length ? sets.reduce((a, b) => (bag(b.keywords).size > bag(a.keywords).size ? b : a)) : undefined
+  const got = close ? bag(close.keywords) : new Map<string, string>()
+  const lack = [...want].filter(([k]) => !got.has(k)).map(([, w]) => w)
+  const extra = [...got].filter(([k]) => !want.has(k)).map(([, w]) => w)
+  const msg = close
+    ? `${e.name} (${close.name} ${close.id}): Figma thiếu [${lack.join(", ")}], thừa [${extra.join(", ")}]`
+    : `${e.name}: chưa set Figma nào có dòng "Từ khoá:"`
+  if (snap.pending[e.name]) kwWarn.push(`${msg} (chờ ${snap.pending[e.name]})`)
+  else kwDiff.push(msg)
+}
+for (const w of kwWarn) console.warn(`cảnh báo: ${w}`)
+if (kwDiff.length) {
+  console.error(
+    `mapping-build: mục 16 lệch dòng "Từ khoá:" trong Figma (bản chụp ${snap.scannedAt.slice(0, 10)}); sửa bên sai, hoặc ghi vào pending nếu chờ đợt CS:\n  ${kwDiff.join("\n  ")}`
+  )
   process.exit(1)
 }
 

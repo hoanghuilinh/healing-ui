@@ -1,0 +1,1216 @@
+{
+  "scannedAt": "2026-12-13T10:27:12.967Z",
+  "note": "Dòng \"Từ khoá:\" của từng set Figma, lấy từ kết quả pnpm figma:scan (khoá keywords). pnpm mapping:build so với mục 16 của docs/mapping/component-mapping.md. pending: lệch đã biết, chờ đợt CS ghi kèm (cảnh báo, không dừng); xoá khỏi pending sau đợt CS và quét lại. skip: component không có set riêng để gắn từ khoá.",
+  "pending": {
+    "Label": "FB-53, CS-042",
+    "Number input": "FB-53, CS-042",
+    "Date picker": "FB-54, CS-042",
+    "Navigation menu": "FB-54, CS-042"
+  },
+  "skip": {
+    "Calendar": "không publish riêng, nằm trong Date picker"
+  },
+  "sets": [
+    {
+      "id": "1102:5338",
+      "name": "Featured icon",
+      "keywords": [
+        "icon tile (Atlassian)",
+        "theme icon (Mantine)",
+        "icon container",
+        "icon badge",
+        "dock icon",
+        "icon nổi bật",
+        "khung icon"
+      ]
+    },
+    {
+      "id": "17022:12609",
+      "name": "Brand icon",
+      "keywords": [
+        "app icon",
+        "logo",
+        "brand"
+      ]
+    },
+    {
+      "id": "7460:158976",
+      "name": "Ratings badge",
+      "keywords": [
+        "rating badge",
+        "review",
+        "đánh giá"
+      ]
+    },
+    {
+      "id": "18842:532",
+      "name": "Accordion",
+      "keywords": [
+        "câu hỏi thường gặp",
+        "faq",
+        "mở rộng nhiều mục"
+      ]
+    },
+    {
+      "id": "17018:2422",
+      "name": "Timeline",
+      "keywords": [
+        "dòng thời gian",
+        "lịch sử hoạt động"
+      ]
+    },
+    {
+      "id": "1130:81134",
+      "name": "Alert",
+      "keywords": [
+        "thông báo trong trang",
+        "cảnh báo",
+        "lỗi form"
+      ]
+    },
+    {
+      "id": "18273:24635",
+      "name": "Sidebar",
+      "keywords": [
+        "thanh bên",
+        "điều hướng bên trái",
+        "side nav"
+      ]
+    },
+    {
+      "id": "15237:8467",
+      "name": "Aspect ratio",
+      "keywords": [
+        "tỉ lệ khung hình",
+        "16:9",
+        "khung ảnh",
+        "ảnh vuông"
+      ]
+    },
+    {
+      "id": "15448:12426",
+      "name": "Audio waveform",
+      "keywords": [
+        "phát âm thanh",
+        "tin nhắn thoại",
+        "podcast",
+        "dạng sóng"
+      ]
+    },
+    {
+      "id": "14237:8818",
+      "name": "Avatar",
+      "keywords": [
+        "ảnh đại diện",
+        "profile picture"
+      ]
+    },
+    {
+      "id": "1046:3819",
+      "name": "Badge",
+      "keywords": [
+        "nhãn",
+        "trạng thái ngắn",
+        "label nhỏ"
+      ]
+    },
+    {
+      "id": "1046:8088",
+      "name": "Badge group",
+      "keywords": [
+        "thông báo tính năng mới",
+        "what's new",
+        "cập nhật mới"
+      ]
+    },
+    {
+      "id": "13866:11440",
+      "name": "Badge duo",
+      "keywords": [
+        "nhãn và giá trị",
+        "phiên bản",
+        "độ phủ",
+        "coverage",
+        "version"
+      ]
+    },
+    {
+      "id": "17189:48207",
+      "name": "Dot",
+      "keywords": [
+        "dot",
+        "status dot",
+        "color dot",
+        "bullet"
+      ]
+    },
+    {
+      "id": "18532:4469",
+      "name": "Count badge",
+      "keywords": [
+        "số đếm",
+        "số thông báo chưa đọc"
+      ]
+    },
+    {
+      "id": "18532:4451",
+      "name": "Status badge",
+      "keywords": [
+        "trạng thái công việc",
+        "tiến độ task",
+        "đang làm",
+        "hoàn thành",
+        "to do"
+      ]
+    },
+    {
+      "id": "18272:392",
+      "name": "Breadcrumb",
+      "keywords": [
+        "đường dẫn trang",
+        "đang ở đâu"
+      ]
+    },
+    {
+      "id": "3287:427074",
+      "name": "Button",
+      "keywords": [
+        "nút",
+        "gửi",
+        "lưu",
+        "submit",
+        "call to action"
+      ]
+    },
+    {
+      "id": "16830:14762",
+      "name": "Icon button",
+      "keywords": [
+        "nút icon",
+        "nút đóng",
+        "close"
+      ]
+    },
+    {
+      "id": "17010:8835",
+      "name": "Toggle group",
+      "keywords": [
+        "căn lề",
+        "căn trái giữa phải",
+        "định dạng chữ",
+        "in đậm nghiêng gạch chân",
+        "thanh định dạng",
+        "text alignment"
+      ]
+    },
+    {
+      "id": "17010:8571",
+      "name": "Toggle",
+      "keywords": [
+        "nút bật tắt",
+        "in đậm",
+        "bold"
+      ]
+    },
+    {
+      "id": "18277:38156",
+      "name": "Button group",
+      "keywords": [
+        "nhóm nút",
+        "nút liền nhau",
+        "nút tăng giảm số lượng",
+        "phân trang",
+        "thao tác copy edit share"
+      ]
+    },
+    {
+      "id": "18970:439",
+      "name": "Icon button group",
+      "keywords": [
+        "nhóm nút icon",
+        "cụm nút trên thanh điều hướng",
+        "thanh công cụ nổi",
+        "toolbar icon"
+      ]
+    },
+    {
+      "id": "16463:944",
+      "name": "Card",
+      "keywords": [
+        "thẻ",
+        "khối nội dung"
+      ]
+    },
+    {
+      "id": "17010:24574",
+      "name": "Carousel",
+      "keywords": [
+        "trình chiếu ảnh",
+        "slider ảnh",
+        "slideshow"
+      ]
+    },
+    {
+      "id": "17062:3959",
+      "name": "Chart card",
+      "keywords": [
+        "biểu đồ",
+        "đồ thị",
+        "thống kê",
+        "dashboard",
+        "graph"
+      ]
+    },
+    {
+      "id": "17072:2931",
+      "name": "Meter",
+      "keywords": [
+        "đồng hồ đo",
+        "mức sử dụng",
+        "điểm sức khoẻ",
+        "vùng ngưỡng"
+      ]
+    },
+    {
+      "id": "1097:63652",
+      "name": "Checkbox",
+      "keywords": [
+        "đánh dấu",
+        "đồng ý điều khoản",
+        "chọn nhiều"
+      ]
+    },
+    {
+      "id": "17010:1050",
+      "name": "Checkbox group",
+      "keywords": [
+        "chọn nhiều",
+        "danh sách checkbox",
+        "đánh dấu nhiều mục",
+        "multi select"
+      ]
+    },
+    {
+      "id": "16799:809",
+      "name": "Checkbox card",
+      "keywords": [
+        "integration switch",
+        "settings card",
+        "toggle card",
+        "thẻ chọn",
+        "chọn gói",
+        "chọn phương án có mô tả",
+        "plan picker"
+      ]
+    },
+    {
+      "id": "13696:6812",
+      "name": "Chip",
+      "keywords": [
+        "lọc nhanh",
+        "bộ lọc",
+        "chọn nhanh",
+        "filter"
+      ]
+    },
+    {
+      "id": "18366:7898",
+      "name": "Suggestion chip",
+      "keywords": [
+        "suggestion chip",
+        "assist chip",
+        "action chip",
+        "prompt suggestion (Material 3 tách chip hành động khỏi filter chip)"
+      ]
+    },
+    {
+      "id": "18124:19586",
+      "name": "Dropdown chip",
+      "keywords": [
+        "filter chip",
+        "dropdown chip",
+        "filter bar"
+      ]
+    },
+    {
+      "id": "1234:243",
+      "name": "Code block",
+      "keywords": [
+        "đoạn mã",
+        "hiển thị code",
+        "copy code"
+      ]
+    },
+    {
+      "id": "12423:52680",
+      "name": "Color picker",
+      "keywords": [
+        "chọn màu",
+        "bảng màu",
+        "mã màu hex",
+        "eyedropper"
+      ]
+    },
+    {
+      "id": "3307:407570",
+      "name": "Command menu",
+      "keywords": [
+        "bảng lệnh",
+        "command palette",
+        "phím tắt tìm"
+      ]
+    },
+    {
+      "id": "17010:24086",
+      "name": "Time picker",
+      "keywords": [
+        "chọn giờ"
+      ]
+    },
+    {
+      "id": "16821:13235",
+      "name": "Date input",
+      "keywords": [
+        "nhập ngày",
+        "ngày sinh",
+        "gõ ngày tháng",
+        "dd/mm/yyyy"
+      ]
+    },
+    {
+      "id": "15547:11590",
+      "name": "Dialog",
+      "keywords": [
+        "hộp thoại",
+        "cửa sổ nổi",
+        "popup"
+      ]
+    },
+    {
+      "id": "13966:13808",
+      "name": "Alert dialog",
+      "keywords": [
+        "xác nhận xoá",
+        "xác nhận",
+        "hỏi lại",
+        "confirm delete"
+      ]
+    },
+    {
+      "id": "17022:6965",
+      "name": "Drawer",
+      "keywords": [
+        "ngăn kéo",
+        "bảng trượt",
+        "bottom sheet",
+        "side panel"
+      ]
+    },
+    {
+      "id": "1182:317",
+      "name": "Empty state",
+      "keywords": [
+        "không có dữ liệu",
+        "danh sách trống",
+        "no results"
+      ]
+    },
+    {
+      "id": "8022:24550",
+      "name": "Event calendar",
+      "keywords": [
+        "lịch sự kiện",
+        "lịch họp",
+        "lịch tuần",
+        "lịch tháng",
+        "đặt lịch",
+        "schedule"
+      ]
+    },
+    {
+      "id": "1175:101149",
+      "name": "File upload",
+      "keywords": [
+        "tải tệp lên",
+        "kéo thả tệp",
+        "dropzone"
+      ]
+    },
+    {
+      "id": "1090:57817",
+      "name": "Input",
+      "keywords": [
+        "search field",
+        "ô tìm kiếm (type=search)",
+        "ô nhập",
+        "ô chữ",
+        "mật khẩu",
+        "email",
+        "text field"
+      ]
+    },
+    {
+      "id": "1238:278",
+      "name": "Textarea",
+      "keywords": [
+        "ô nhập nhiều dòng",
+        "nhận xét",
+        "ghi chú"
+      ]
+    },
+    {
+      "id": "1106:66757",
+      "name": "Input OTP",
+      "keywords": [
+        "mã xác thực",
+        "mã một lần",
+        "verification code"
+      ]
+    },
+    {
+      "id": "18559:307692",
+      "name": "Inline field",
+      "keywords": [
+        "inline input",
+        "property input",
+        "inspector field",
+        "compact field"
+      ]
+    },
+    {
+      "id": "18561:8443",
+      "name": "Property field",
+      "keywords": [
+        "property row",
+        "record field",
+        "detail field",
+        "attribute"
+      ]
+    },
+    {
+      "id": "18559:306955",
+      "name": "Color input",
+      "keywords": [
+        "color field",
+        "hex input",
+        "colour picker field"
+      ]
+    },
+    {
+      "id": "16465:7362",
+      "name": "Field",
+      "keywords": [
+        "form field",
+        "field wrapper",
+        "form control",
+        "ô form",
+        "nhãn và gợi ý",
+        "lỗi nhập"
+      ]
+    },
+    {
+      "id": "18559:306234",
+      "name": "Editable heading",
+      "keywords": [
+        "inline edit title",
+        "heading field",
+        "editable title"
+      ]
+    },
+    {
+      "id": "18559:306159",
+      "name": "Requirement list",
+      "keywords": [
+        "input conditions",
+        "password requirements",
+        "validation checklist"
+      ]
+    },
+    {
+      "id": "16821:36515",
+      "name": "Number input",
+      "keywords": [
+        "ô số",
+        "tăng giảm số",
+        "stepper",
+        "số lượng"
+      ]
+    },
+    {
+      "id": "18559:306156",
+      "name": ".Requirement item",
+      "keywords": [
+        "password rule",
+        "condition",
+        "requirement",
+        "checklist"
+      ]
+    },
+    {
+      "id": "17224:2793",
+      "name": ".Label",
+      "keywords": [
+        "field label",
+        "option label",
+        "sublabel",
+        "optional",
+        "badge",
+        "on-brand",
+        "nhãn ô nhập",
+        "tên trường",
+        "trường bắt buộc"
+      ]
+    },
+    {
+      "id": "17185:2753",
+      "name": ".Hint text",
+      "keywords": [
+        "helper text",
+        "error message",
+        "hint"
+      ]
+    },
+    {
+      "id": "16465:4201",
+      "name": "Kbd",
+      "keywords": [
+        "keyboard",
+        "shortcut",
+        "hotkey",
+        "phím tắt",
+        "keyboard shortcut"
+      ]
+    },
+    {
+      "id": "15668:268",
+      "name": "Link",
+      "keywords": [
+        "liên kết",
+        "đường link"
+      ]
+    },
+    {
+      "id": "16777:108",
+      "name": "Skip link",
+      "keywords": [
+        "bỏ qua điều hướng",
+        "nhảy tới nội dung chính",
+        "skip navigation",
+        "dùng bàn phím"
+      ]
+    },
+    {
+      "id": "15672:121",
+      "name": "List item",
+      "keywords": [
+        "danh sách",
+        "dòng danh sách",
+        "hàng có hành động",
+        "danh sách cài đặt"
+      ]
+    },
+    {
+      "id": "17187:320",
+      "name": "Content label",
+      "keywords": [
+        "content label",
+        "content card",
+        "media object",
+        "item header"
+      ]
+    },
+    {
+      "id": "17013:295",
+      "name": "Description list",
+      "keywords": [
+        "thông tin chi tiết",
+        "nhãn và giá trị",
+        "thông số",
+        "tóm tắt đơn hàng",
+        "metadata"
+      ]
+    },
+    {
+      "id": "18279:2654",
+      "name": "Menu",
+      "keywords": [
+        "menu thả xuống",
+        "thêm hành động",
+        "more actions"
+      ]
+    },
+    {
+      "id": "17018:4362",
+      "name": "Menubar",
+      "keywords": [
+        "thanh menu",
+        "menu file edit view",
+        "menu ứng dụng"
+      ]
+    },
+    {
+      "id": "11547:540792",
+      "name": "Context menu",
+      "keywords": [
+        "chuột phải",
+        "right click"
+      ]
+    },
+    {
+      "id": "1242:996",
+      "name": "Message",
+      "keywords": [
+        "messaging",
+        "chat feed",
+        "message row",
+        "tin nhắn chat",
+        "hội thoại ai"
+      ]
+    },
+    {
+      "id": "18390:4214",
+      "name": "Message group",
+      "keywords": [
+        "chat bubble group",
+        "message cluster",
+        "conversation thread"
+      ]
+    },
+    {
+      "id": "18388:4346",
+      "name": "Bubble",
+      "keywords": [
+        "chat bubble",
+        "message bubble",
+        "iMessage bubble",
+        "tapback"
+      ]
+    },
+    {
+      "id": "1244:298",
+      "name": "Reaction button",
+      "keywords": [
+        "reaction",
+        "emoji reaction",
+        "tapback"
+      ]
+    },
+    {
+      "id": "18390:4738",
+      "name": "Conversation item",
+      "keywords": [
+        "conversation list item",
+        "inbox row",
+        "chat list item",
+        "thread item"
+      ]
+    },
+    {
+      "id": "18368:1931",
+      "name": "Assistant message",
+      "keywords": [
+        "AI chat bubble",
+        "chat turn",
+        "assistant response",
+        "prompt bubble",
+        "conversation message"
+      ]
+    },
+    {
+      "id": "18369:1971",
+      "name": "Assistant welcome",
+      "keywords": [
+        "AI empty state",
+        "chat welcome",
+        "prompt starter",
+        "assistant greeting"
+      ]
+    },
+    {
+      "id": "17011:1433",
+      "name": "Prompt input",
+      "keywords": [
+        "chat input",
+        "composer",
+        "prompt field",
+        "AI input",
+        "ô chat",
+        "ô hỏi ai",
+        "gửi tin nhắn"
+      ]
+    },
+    {
+      "id": "18365:906",
+      "name": "Prompt attachment",
+      "keywords": [
+        "attachment chip",
+        "file chip",
+        "prompt attachment",
+        "tệp đính kèm",
+        "đính kèm file"
+      ]
+    },
+    {
+      "id": "19005:2682",
+      "name": "Metric",
+      "keywords": [
+        "con số quan trọng",
+        "chỉ số tăng giảm",
+        "số liệu tổng quan",
+        "dashboard"
+      ]
+    },
+    {
+      "id": "1115:68622",
+      "name": "Pagination",
+      "keywords": [
+        "phân trang",
+        "trang sau",
+        "trang trước"
+      ]
+    },
+    {
+      "id": "15676:183",
+      "name": "Popover",
+      "keywords": [
+        "khung nổi",
+        "bảng nổi",
+        "nội dung phụ"
+      ]
+    },
+    {
+      "id": "17018:4968",
+      "name": "Tour",
+      "keywords": [
+        "hướng dẫn lần đầu",
+        "onboarding",
+        "giới thiệu tính năng"
+      ]
+    },
+    {
+      "id": "1085:57382",
+      "name": "Progress",
+      "keywords": [
+        "tiến độ",
+        "đang tải phần trăm",
+        "upload progress"
+      ]
+    },
+    {
+      "id": "1084:2717",
+      "name": "Progress (circle)",
+      "keywords": [
+        "tiến độ",
+        "đang tải phần trăm",
+        "upload progress"
+      ]
+    },
+    {
+      "id": "17010:4043",
+      "name": "Radio group",
+      "keywords": [
+        "chọn một",
+        "lựa chọn duy nhất"
+      ]
+    },
+    {
+      "id": "124:2838",
+      "name": "Radio card",
+      "keywords": [
+        "integration switch",
+        "settings card",
+        "toggle card",
+        "thẻ chọn",
+        "chọn gói",
+        "chọn phương án có mô tả",
+        "plan picker"
+      ]
+    },
+    {
+      "id": "16521:35559",
+      "name": "Rating",
+      "keywords": [
+        "rating",
+        "star rating",
+        "đánh giá",
+        "sao",
+        "đánh giá sao",
+        "chấm điểm",
+        "stars"
+      ]
+    },
+    {
+      "id": "9292:559325",
+      "name": "Rich text editor",
+      "keywords": [
+        "soạn thảo",
+        "định dạng chữ",
+        "wysiwyg"
+      ]
+    },
+    {
+      "id": "13845:91743",
+      "name": "Scroll area",
+      "keywords": [
+        "thanh cuộn",
+        "cuộn nội dung",
+        "vùng cuộn"
+      ]
+    },
+    {
+      "id": "18271:273",
+      "name": "Segmented control",
+      "keywords": [
+        "chuyển chế độ xem",
+        "nhóm nút chọn"
+      ]
+    },
+    {
+      "id": "3281:377673",
+      "name": "Select",
+      "keywords": [
+        "chọn từ danh sách",
+        "dropdown chọn"
+      ]
+    },
+    {
+      "id": "16826:15221",
+      "name": "Combobox",
+      "keywords": [
+        "tìm và chọn",
+        "chọn có gõ",
+        "gợi ý khi gõ"
+      ]
+    },
+    {
+      "id": "19170:207",
+      "name": "Separator",
+      "keywords": [
+        "đường kẻ",
+        "chia cách",
+        "divider"
+      ]
+    },
+    {
+      "id": "17018:4717",
+      "name": "Resizable handle",
+      "keywords": [
+        "kéo đổi kích thước",
+        "chia đôi màn hình",
+        "panel co giãn",
+        "split view"
+      ]
+    },
+    {
+      "id": "15674:50",
+      "name": "Skeleton",
+      "keywords": [
+        "khung chờ tải",
+        "placeholder đang tải"
+      ]
+    },
+    {
+      "id": "1086:534",
+      "name": "Slider",
+      "keywords": [
+        "thanh kéo",
+        "chọn khoảng giá",
+        "range"
+      ]
+    },
+    {
+      "id": "1192:610",
+      "name": "Spinner",
+      "keywords": [
+        "spinner",
+        "loader",
+        "loading",
+        "đang tải",
+        "chờ"
+      ]
+    },
+    {
+      "id": "16828:2473",
+      "name": "Steps",
+      "keywords": [
+        "các bước",
+        "quy trình nhiều bước",
+        "wizard"
+      ]
+    },
+    {
+      "id": "1102:4208",
+      "name": "Switch",
+      "keywords": [
+        "bật tắt",
+        "toggle setting"
+      ]
+    },
+    {
+      "id": "17128:16341",
+      "name": "Switch card",
+      "keywords": [
+        "integration switch",
+        "settings card",
+        "toggle card",
+        "thẻ chọn",
+        "chọn gói",
+        "chọn phương án có mô tả",
+        "plan picker"
+      ]
+    },
+    {
+      "id": "1227:110587",
+      "name": "Table",
+      "keywords": [
+        "bảng dữ liệu",
+        "data table",
+        "danh sách cột"
+      ]
+    },
+    {
+      "id": "1118:69893",
+      "name": "Tabs",
+      "keywords": [
+        "Horizontal tabs",
+        "Tabs",
+        "thẻ chuyển",
+        "chuyển nội dung",
+        "tab bar"
+      ]
+    },
+    {
+      "id": "1397:9880",
+      "name": "Tabs (vertical)",
+      "keywords": [
+        "Vertical tabs",
+        "thẻ chuyển",
+        "chuyển nội dung",
+        "tab bar"
+      ]
+    },
+    {
+      "id": "18407:1298",
+      "name": "Tactile button",
+      "keywords": [
+        "cute button",
+        "3D button",
+        "candy button",
+        "glossy button",
+        "jelly button",
+        "skeuomorphic button",
+        "pill button"
+      ]
+    },
+    {
+      "id": "18407:2069",
+      "name": "Tactile icon button",
+      "keywords": [
+        "cute icon button",
+        "3D icon button",
+        "candy icon button",
+        "glossy icon button",
+        "round button"
+      ]
+    },
+    {
+      "id": "3307:417515",
+      "name": "Tag",
+      "keywords": [
+        "thẻ gỡ được",
+        "người nhận",
+        "kỹ năng",
+        "bộ lọc đã áp"
+      ]
+    },
+    {
+      "id": "13766:2045",
+      "name": "Toast",
+      "keywords": [
+        "thông báo nhanh",
+        "đã lưu",
+        "thông báo nổi"
+      ]
+    },
+    {
+      "id": "1052:489",
+      "name": "Tooltip",
+      "keywords": [
+        "gợi ý khi rê chuột",
+        "chú thích nhỏ",
+        "hint"
+      ]
+    },
+    {
+      "id": "12451:566966",
+      "name": "Tree view",
+      "keywords": [
+        "cây thư mục",
+        "danh sách lồng nhau"
+      ]
+    },
+    {
+      "id": "9264:576771",
+      "name": "Video player",
+      "keywords": [
+        "phát video",
+        "xem video",
+        "play video"
+      ]
+    },
+    {
+      "id": "16500:100009",
+      "name": "Status bar",
+      "keywords": [
+        "status bar",
+        "thanh trạng thái",
+        "iPhone",
+        "iPad",
+        "Android"
+      ]
+    },
+    {
+      "id": "16521:36047",
+      "name": "Search bar",
+      "keywords": [
+        "search bar",
+        "thanh tìm kiếm",
+        "iOS",
+        "Android"
+      ]
+    },
+    {
+      "id": "16516:663",
+      "name": "Top app bar",
+      "keywords": [
+        "top app bar",
+        "app bar",
+        "toolbar",
+        "header Android"
+      ]
+    },
+    {
+      "id": "16516:718",
+      "name": "FAB",
+      "keywords": [
+        "FAB",
+        "floating action button",
+        "nút nổi",
+        "Android"
+      ]
+    },
+    {
+      "id": "16508:83",
+      "name": "Action sheet",
+      "keywords": [
+        "action sheet",
+        "bottom menu"
+      ]
+    },
+    {
+      "id": "18924:12955",
+      "name": "Mobile dialog",
+      "keywords": [
+        "popup",
+        "alert dialog",
+        "mobile modal"
+      ]
+    },
+    {
+      "id": "16572:198598",
+      "name": "Cell group",
+      "keywords": [
+        "cell group",
+        "grouped list",
+        "inset grouped",
+        "settings"
+      ]
+    },
+    {
+      "id": "13227:4011",
+      "name": "Keyboard",
+      "keywords": [
+        "keyboard",
+        "bàn phím",
+        "iOS",
+        "OTP",
+        "emoji"
+      ]
+    },
+    {
+      "id": "17152:5002",
+      "name": "Dashboard page",
+      "keywords": [
+        "dashboard",
+        "overview",
+        "home",
+        "analytics"
+      ]
+    },
+    {
+      "id": "17152:5001",
+      "name": "Settings page",
+      "keywords": [
+        "settings",
+        "preferences",
+        "account settings",
+        "notification settings"
+      ]
+    },
+    {
+      "id": "18723:951",
+      "name": "Annotation marker",
+      "keywords": [
+        "stamp",
+        "note stamp",
+        "pin",
+        "callout",
+        "hotspot",
+        "annotation"
+      ]
+    },
+    {
+      "id": "18724:1176",
+      "name": "Annotation area",
+      "keywords": [
+        "lasso",
+        "lasso stamp",
+        "region",
+        "highlight area",
+        "annotation area"
+      ]
+    },
+    {
+      "id": "18725:1158",
+      "name": "Annotation card",
+      "keywords": [
+        "note details",
+        "annotation details",
+        "callout card",
+        "review note"
+      ]
+    },
+    {
+      "id": "18725:1165",
+      "name": "Annotation legend",
+      "keywords": [
+        "legend",
+        "key",
+        "developer legend",
+        "chú giải"
+      ]
+    },
+    {
+      "id": "16820:2661",
+      "name": "Tag input",
+      "keywords": [
+        "chips input",
+        "token field",
+        "multi-value input",
+        "invite field",
+        "nhập nhiều thẻ",
+        "nhập nhiều email"
+      ]
+    }
+  ]
+}
