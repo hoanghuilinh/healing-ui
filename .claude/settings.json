@@ -1,9 +1,56 @@
 {
   "permissions": {
     "allow": [
+      "Bash(pnpm *)",
+      "Bash(node *)",
+      "Bash(git status*)",
+      "Bash(git log*)",
+      "Bash(git diff*)",
+      "Bash(git show*)",
+      "Bash(git fetch*)",
+      "Bash(git pull*)",
+      "Bash(git checkout*)",
+      "Bash(git switch*)",
+      "Bash(git branch*)",
+      "Bash(git add*)",
+      "Bash(git commit*)",
+      "Bash(git -c user.name=Linh *)",
+      "Bash(git rebase*)",
+      "Bash(git cherry-pick*)",
+      "Bash(git stash*)",
+      "Bash(git worktree*)",
+      "Bash(git push -u origin claude/*)",
+      "Bash(git push origin claude/*)",
+      "Bash(gh api repos/hoanghuilinh/healing-ui/*)",
+      "Bash(gh api -X POST repos/hoanghuilinh/healing-ui/pulls*)",
+      "Bash(gh api -X PATCH repos/hoanghuilinh/healing-ui/pulls/*)",
       "Bash(gh api -X PUT repos/hoanghuilinh/healing-ui/pulls/*/merge *)",
       "Bash(gh api -X POST repos/hoanghuilinh/healing-ui/pulls/*/ccr/ready_for_review*)",
-      "Bash(git push -u origin claude/*)"
+      "Bash(gh api -X POST repos/hoanghuilinh/healing-ui/issues/*/comments*)",
+      "Bash(gh api -X POST repos/hoanghuilinh/healing-ui/actions/jobs/*/rerun*)",
+      "mcp__claude-artifacts__get_artifact",
+      "mcp__claude-artifacts__read_artifact",
+      "mcp__claude-artifacts__list_artifacts",
+      "mcp__claude-artifacts__list_files",
+      "mcp__claude-artifacts__read_comments",
+      "mcp__claude-artifacts__edit_version",
+      "mcp__claude-artifacts__publish_files",
+      "mcp__claude-artifacts__publish_version",
+      "mcp__Figma__create_session",
+      "mcp__Figma__get_screenshot",
+      "mcp__Figma__get_metadata",
+      "mcp__Figma__get_variable_defs",
+      "mcp__Figma__search_design_system",
+      "mcp__Figma__get_figma_skill"
+    ],
+    "ask": [
+      "Bash(git push --force*)",
+      "Bash(git push -f*)",
+      "Bash(git push --force-with-lease*)",
+      "Bash(git reset --hard*)",
+      "Bash(rm -rf*)",
+      "Bash(gh api -X DELETE*)",
+      "mcp__claude-artifacts__delete_artifact"
     ]
   }
 }
