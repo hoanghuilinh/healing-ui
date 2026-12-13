@@ -187,7 +187,7 @@ Linh sửa Figma thường xuyên (biến, component, token). Đầu mỗi phiê
 4. **Code**: khung từ shadcn (Base UI), đổi API theo bảng, gắn token.
 5. **Docs theo template** (A12), **demo đủ biến thể**.
 6. **Kiểm tra**: a11y (axe, phím), dark mode, test hành vi cho chi tiết nhỏ, ảnh so.
-7. **Cập nhật bảng mapping** (trạng thái: xong), `figma-map.md`, CHANGELOG; trang duyệt Figma và code để lên Stable.
+7. **Cập nhật bảng mapping** (trạng thái: xong; điền từ khoá theo việc ở mục 16 và dòng "Từ khoá:" trong Figma cho component đó, đến khi `mapping:build` hết cảnh báo), `figma-map.md`, CHANGELOG; trang duyệt Figma và code để lên Stable.
 
 ## A12. Website (chốt 13/12/2026)
 
