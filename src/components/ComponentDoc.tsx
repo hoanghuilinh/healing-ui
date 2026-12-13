@@ -1,6 +1,7 @@
 import type { ReactNode } from "react"
 
 import { CodeBlock, PropsTable, Section } from "@/components/DocSection"
+import { PackageCommand } from "@/components/PackageCommand"
 import { COMPONENTS } from "@/lib/generated/components"
 import { Badge } from "@/registry/healing/ui/badge"
 
@@ -43,7 +44,7 @@ export function ComponentDoc({
   status,
   description,
   figmaNodeId,
-  install,
+  installNote,
   usage,
   composition,
   accessibility,
@@ -59,8 +60,8 @@ export function ComponentDoc({
   description: ReactNode
   /** Node của set trong Figma, dạng 16830-14762. */
   figmaNodeId: string
-  /** Mặc định npx shadcn add @healing/<slug>. */
-  install?: string
+  /** Bước thêm sau lệnh cài (lệnh cài theo pnpm, npm, yarn, bun luôn hiện sẵn). */
+  installNote?: string
   usage: string
   /** Cây phần con, dạng code. */
   composition?: string
@@ -113,7 +114,8 @@ export function ComponentDoc({
         </header>
 
         <Section id="installation" title={TEMPLATE_SECTIONS.installation}>
-          <CodeBlock code={install ?? `npx shadcn add @healing/${slug}`} />
+          <PackageCommand command={`shadcn@latest add @healing/${slug}`} />
+          {installNote && <CodeBlock code={installNote} />}
         </Section>
 
         <Section id="usage" title={TEMPLATE_SECTIONS.usage}>
