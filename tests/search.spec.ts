@@ -84,3 +84,16 @@ for (const theme of THEMES) {
     expect(results.violations).toEqual([])
   })
 }
+
+// Nút chép trên khối code (CodeBlock): chép đúng nội dung, đổi tên đọc, báo aria-live.
+test("CodeBlock: nút Chép code", async ({ page, context }) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"])
+  await page.goto("/docs/components/button")
+  const block = page.locator("#installation").locator("xpath=ancestor::section").locator("pre").first()
+  const code = (await block.textContent()) ?? ""
+  const btn = page.locator("#installation").locator("xpath=ancestor::section").getByRole("button", { name: "Chép code" })
+  await btn.click()
+  await expect(page.locator("#installation").locator("xpath=ancestor::section").getByRole("button", { name: "Đã chép" })).toBeVisible()
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(code)
+  await expect(page.getByRole("status").filter({ hasText: "Đã chép vào bộ nhớ tạm" })).toHaveCount(1)
+})
