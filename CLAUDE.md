@@ -104,7 +104,7 @@ pnpm test:visual       # so ảnh trang component với ảnh gốc (chỉ trên
 pnpm test:visual:from-ci <PR> # đổi giao diện có chủ đích: lấy ảnh CI vừa chụp làm ảnh gốc, xem rồi commit
 pnpm figma:scan        # in đoạn quét Figma (description, Code syntax, link docs cũ) để dán vào MCP use_figma; phải ok: true (A9)
 pnpm figma:links       # kiểm link docs trong Figma (bản chụp docs/figma-doc-links.json): link hỏng thì CI dừng, link cũ còn redirect thì cảnh báo
-pnpm mapping:build     # bảng mapping -> src/lib/generated/components.ts (sidebar, trang Components, search); CI dừng nếu lệch, nếu component có set Figma mà chưa có từ khoá (mục 16), hoặc từ khoá trùng tên, tên khác của component khác
+pnpm mapping:build     # bảng mapping -> src/lib/generated/components.ts (sidebar, trang Components, search); CI dừng nếu lệch, nếu component có set Figma mà chưa có từ khoá (mục 16), từ khoá trùng tên, tên khác của component khác, hoặc lệch dòng "Từ khoá:" trong Figma (bản chụp docs/figma-keywords.json; lệch chờ đợt CS ghi ở pending thì chỉ cảnh báo)
 pnpm registry:build    # shadcn build -> public/r/*.json (pnpm build chạy sẵn); check:rules dừng nếu registry.json thiếu file
 pnpm registry:smoke    # sau build: cài mọi component @healing vào dự án Next trống rồi build (CI chạy)
 pnpm review:figma|shots|build <tên> # trang duyệt Figma và code (scripts/review/README.md)
@@ -141,7 +141,7 @@ Thêm: `pnpm lint`, `pnpm typecheck`, `pnpm tokens:contrast`, `pnpm test:a11y`, 
 
 **Commit, PR**
 - Mỗi việc một nhánh `claude/<chủ-đề>`, PR nháp.
-- Chờ CI (lint, typecheck, build, a11y, Vercel) xanh hết mới chuyển ready, squash merge, xoá nhánh local.
+- Chờ CI (lint, typecheck, build, a11y, Vercel) xanh hết mới chuyển ready, squash merge, xoá nhánh local. Từ 13/12/2026 tắt deploy preview cho nhánh `claude/*` (`vercel.json` khối `git.deploymentEnabled`, gói Hobby chỉ 100 deploy mỗi ngày, chuỗi PR xếp chồng dùng hết lượt): PR không còn check Vercel, chỉ chờ CI; sau khi merge xem deploy production của main. Giữ tắt tới khi ra mắt website (Linh không dùng preview: duyệt bằng trang duyệt artifact, ảnh CI, hoặc chạy `pnpm dev` trên máy theo README); main vẫn deploy vì link "Code:" trong Figma trỏ tới site.
 - Claude được tự merge và tự kiểm tra khi CI xanh.
 - Tác giả commit: tên và email của Linh (Vercel Hobby chặn deploy nếu tác giả khác chủ project, kể cả commit do GitHub Actions tạo). Cuối commit có dòng `Co-Authored-By` của Claude.
 - Lời commit và PR tiếng Việt, ngắn, nói thay đổi gì và vì sao.
@@ -163,7 +163,7 @@ Thêm: `pnpm lint`, `pnpm typecheck`, `pnpm tokens:contrast`, `pnpm test:a11y`, 
 
 Linh sửa Figma thường xuyên (biến, component, token). Đầu mỗi phiên có đụng token hoặc component:
 
-1. `pnpm -s figma:scan` rồi dán kết quả vào `use_figma` (quét Code syntax, description mã hoá lặp, link docs cũ): phải `ok: true`. Chạy lại ngay sau mỗi đợt sửa description. Lưu `links` của kết quả vào `docs/figma-doc-links.json` (CI kiểm bằng `pnpm figma:links`).
+1. `pnpm -s figma:scan` rồi dán kết quả vào `use_figma` (quét Code syntax, description mã hoá lặp, link docs cũ): phải `ok: true`. Chạy lại ngay sau mỗi đợt sửa description. Lưu `links` của kết quả vào `docs/figma-doc-links.json` (CI kiểm bằng `pnpm figma:links`) và `keywords` vào mảng `sets` của `docs/figma-keywords.json` (CI kiểm bằng `pnpm mapping:build`; xoá khỏi `pending` mục đã sửa).
 2. Xuất lại Variables thành `tokens/*.json` (`scripts/figma/README.md`), xem `git diff`: biến thêm, xoá, đổi tên, đổi giá trị. Đổi tên hoặc xoá biến đang dùng trong code thì báo Linh trước khi sửa code.
 3. So trang 📘 Components với `docs/figma-map.md`: component mới thêm dòng Planned; component đã Aligned, Stable mà đổi property thì đưa về bước 2 của A11 (đối chiếu Figma).
 4. Đọc Hộp thư Figma → Code ở trang 📘 Code sync (Linh ghi việc cần làm ngay).
