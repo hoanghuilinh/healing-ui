@@ -78,7 +78,13 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "aliases": [
       "AI message"
     ],
-    "keywords": [],
+    "keywords": [
+      "AI chat bubble",
+      "chat turn",
+      "assistant response",
+      "prompt bubble",
+      "conversation message"
+    ],
     "category": "AI Elements",
     "group": "ai",
     "hasPage": false
@@ -170,7 +176,12 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "aliases": [
       "Message bubble"
     ],
-    "keywords": [],
+    "keywords": [
+      "chat bubble",
+      "message bubble",
+      "iMessage bubble",
+      "tapback"
+    ],
     "category": "Data display",
     "group": "components",
     "hasPage": false
@@ -511,7 +522,11 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "name": "Dot",
     "slug": "dot",
     "aliases": [],
-    "keywords": [],
+    "keywords": [
+      "status dot",
+      "color dot",
+      "bullet"
+    ],
     "category": "Data display",
     "group": "components",
     "hasPage": true
@@ -586,7 +601,9 @@ export const COMPONENTS: readonly ComponentEntry[] = [
       "ô form",
       "nhãn và gợi ý",
       "lỗi nhập",
-      "form field"
+      "form field",
+      "field wrapper",
+      "form control"
     ],
     "category": "Forms",
     "group": "components",
@@ -677,7 +694,9 @@ export const COMPONENTS: readonly ComponentEntry[] = [
       "ô chữ",
       "mật khẩu",
       "email",
-      "text field"
+      "text field",
+      "search field",
+      "ô tìm kiếm (type=search)"
     ],
     "category": "Forms",
     "group": "components",
@@ -721,7 +740,10 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     ],
     "keywords": [
       "phím tắt",
-      "keyboard shortcut"
+      "keyboard shortcut",
+      "keyboard",
+      "shortcut",
+      "hotkey"
     ],
     "category": "Data display",
     "group": "components",
@@ -806,7 +828,10 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "aliases": [],
     "keywords": [
       "tin nhắn chat",
-      "hội thoại ai"
+      "hội thoại ai",
+      "messaging",
+      "chat feed",
+      "message row"
     ],
     "category": "Data display",
     "group": "components",
@@ -961,7 +986,11 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "keywords": [
       "ô chat",
       "ô hỏi ai",
-      "gửi tin nhắn"
+      "gửi tin nhắn",
+      "chat input",
+      "composer",
+      "prompt field",
+      "AI input"
     ],
     "category": "AI Elements",
     "group": "ai",
@@ -1010,7 +1039,10 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "keywords": [
       "đánh giá sao",
       "chấm điểm",
-      "stars"
+      "stars",
+      "star rating",
+      "đánh giá",
+      "sao"
     ],
     "category": "Forms",
     "group": "components",
@@ -1185,7 +1217,8 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "keywords": [
       "đang tải",
       "loading",
-      "chờ"
+      "chờ",
+      "loader"
     ],
     "category": "Feedback",
     "group": "components",
@@ -1272,7 +1305,9 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "keywords": [
       "thẻ chuyển",
       "chuyển nội dung",
-      "tab bar"
+      "tab bar",
+      "Horizontal tabs",
+      "Vertical tabs"
     ],
     "category": "Navigation",
     "group": "components",
@@ -1298,7 +1333,11 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     ],
     "keywords": [
       "nhập nhiều thẻ",
-      "nhập nhiều email"
+      "nhập nhiều email",
+      "chips input",
+      "token field",
+      "multi-value input",
+      "invite field"
     ],
     "category": "Forms",
     "group": "components",
