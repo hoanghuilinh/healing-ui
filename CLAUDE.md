@@ -102,7 +102,7 @@ pnpm test:a11y         # axe trên mọi trang docs, phải 0 lỗi; kèm test h
 pnpm test:shots        # chụp 375px và 1280px, sáng và tối vào screenshots/ (CI tải lên artifact)
 pnpm test:visual       # so ảnh trang component với ảnh gốc (chỉ trên CI) + test cấu trúc viền; lệch thì CI đỏ
 pnpm test:visual:from-ci <PR> # đổi giao diện có chủ đích: lấy ảnh CI vừa chụp làm ảnh gốc, xem rồi commit
-pnpm figma:scan        # in đoạn quét Figma (description, Code syntax) để dán vào MCP use_figma; phải ok: true (A9)
+pnpm figma:scan        # in đoạn quét Figma (description, Code syntax, link docs cũ) để dán vào MCP use_figma; phải ok: true (A9)
 pnpm mapping:build     # bảng mapping -> src/lib/generated/components.ts (sidebar, trang Components, search); CI dừng nếu lệch; cảnh báo component có set Figma mà chưa có từ khoá (mục 16)
 pnpm registry:build    # shadcn build -> public/r/*.json (pnpm build chạy sẵn); check:rules dừng nếu registry.json thiếu file
 pnpm registry:smoke    # sau build: cài mọi component @healing vào dự án Next trống rồi build (CI chạy)
