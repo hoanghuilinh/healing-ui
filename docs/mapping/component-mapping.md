@@ -1,6 +1,6 @@
 # Bảng mapping toàn bộ component (giai đoạn 1, bản _v01)
 
-Lập 13/12/2026. **Trạng thái: Linh duyệt toàn bộ theo đề xuất ngày 13/12/2026** (8 quyết định, cách hiểu luật tên 1, Tour). Giai đoạn 2 làm từng đợt: **đợt 1, 1b, 1c và page A-Z xong (CS-031 đến CS-034, 13/12/2026)**: mọi dòng `đổi tên` đã mang tên mới trong Figma (cột "Figma hiện tại" còn ghi tên cũ để tra; .Label, Radio, List item giữ tên vì là base hoặc phần con); page component xếp A-Z; page 📘 Components dựng lại (CS-035); set thừa, trùng có dòng `Code:` trong description (CS-036). Gộp property chưa làm. Code chưa làm theo bảng.
+Lập 13/12/2026. **Trạng thái: Linh duyệt toàn bộ theo đề xuất ngày 13/12/2026** (8 quyết định, cách hiểu luật tên 1, Tour). Giai đoạn 2 làm từng đợt: **đợt 1, 1b, 1c và page A-Z xong (CS-031 đến CS-034, 13/12/2026)**: mọi dòng `đổi tên` đã mang tên mới trong Figma (cột "Figma hiện tại" còn ghi tên cũ để tra; .Label, Radio, List item giữ tên vì là base hoặc phần con); page component xếp A-Z; page 📘 Components dựng lại (CS-035); set thừa, trùng có dòng `Code:` trong description (CS-036). Gộp property (CS-037, Linh duyệt): Tabs và Progress giữ hai set trong Figma, code là một component có `orientation`, `shape`; Divider gộp vào Separator ở giai đoạn 4. **Giai đoạn 2 xong** (chờ Linh publish thư viện). Code chưa làm theo bảng.
 
 Bảng này quyết **tên** (CLAUDE.md A1). Đổi tên thì sửa bảng trước, Figma và code theo sau.
 
