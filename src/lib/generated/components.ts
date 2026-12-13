@@ -213,7 +213,13 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "aliases": [
       "Button Group"
     ],
-    "keywords": [],
+    "keywords": [
+      "nhóm nút",
+      "nút liền nhau",
+      "nút tăng giảm số lượng",
+      "phân trang",
+      "thao tác copy edit share"
+    ],
     "category": "Actions",
     "group": "components",
     "hasPage": false
@@ -1462,7 +1468,14 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "aliases": [
       "Toggle Group"
     ],
-    "keywords": [],
+    "keywords": [
+      "căn lề",
+      "căn trái giữa phải",
+      "định dạng chữ",
+      "in đậm nghiêng gạch chân",
+      "thanh định dạng",
+      "text alignment"
+    ],
     "category": "Actions",
     "group": "components",
     "hasPage": false
