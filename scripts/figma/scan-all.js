@@ -1,17 +1,29 @@
 // Quét gộp cho A9 bước 1 và sau mỗi đợt sửa description (CS-039): chỉ đọc.
 // In ra bằng `pnpm figma:scan`, dán nguyên vào MCP use_figma (file RCHSdihNFoRAU45jXRv6Jd).
-// Đạt khi: descriptions.count = 0, codeSyntax.missing chỉ còn biến trong ALLOWED_MISSING, codeSyntax.dup rỗng.
+// Đạt khi: descriptions.count = 0, codeSyntax.missing chỉ còn biến trong ALLOWED_MISSING, codeSyntax.dup rỗng,
+// oldLinks.count = 0 (link healing-ui.vercel.app/docs/... trỏ trang không còn; DOC_PATHS do scripts/figma-scan.ts chèn).
 const ALLOWED_MISSING = ["show-on-desktop", "show-on-compact"] // BOOLEAN, không sang CSS (docs/ui-rules.md B1)
 const decode = (s) =>
   s.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, "&")
 const ENTITY = /&(lt|gt|quot|#39|amp);/
 const multi = (s) => ENTITY.test(decode(s || ""))
 const hits = []
+const oldLinks = []
+const LINK = /healing-ui\.vercel\.app(\/docs[^\s"'<>)#?]*)/g
+const checkLinks = (id, name, desc) => {
+  if (typeof DOC_PATHS === "undefined") return
+  for (const m of decode(decode(desc || "")).matchAll(LINK)) {
+    const path = m[1].replace(/[.,;:]+$/, "").replace(/\/$/, "")
+    if (!DOC_PATHS.includes(path)) oldLinks.push({ id, name, path })
+  }
+}
 for (const page of figma.root.children) {
   await page.loadAsync()
   for (const n of page.findAllWithCriteria({ types: ["COMPONENT_SET", "COMPONENT"] })) {
     const inSet = n.type === "COMPONENT" && n.parent && n.parent.type === "COMPONENT_SET"
-    if (multi(n.description)) hits.push({ id: n.id, name: inSet ? n.parent.name + " / " + n.name : n.name, page: page.name.trim() })
+    const name = inSet ? n.parent.name + " / " + n.name : n.name
+    if (multi(n.description)) hits.push({ id: n.id, name, page: page.name.trim() })
+    checkLinks(n.id, name, n.description)
   }
 }
 const styles = [
@@ -37,11 +49,12 @@ for (const v of await figma.variables.getLocalVariablesAsync()) {
   if (seen.has(web)) dup.push(`${web}: ${seen.get(web)} | ${v.name}`)
   else seen.set(web, v.name)
 }
-const ok = hits.length === 0 && missing.length === 0 && dup.length === 0
+const ok = hits.length === 0 && missing.length === 0 && dup.length === 0 && oldLinks.length === 0
 return {
   scannedAt: new Date().toISOString(),
   ok,
   descriptions: { count: hits.length, hits: hits.slice(0, 50) },
   codeSyntax: { missing, dup },
-  fix: ok ? "" : "Description: giải mã lặp tới khi ổn định rồi gán (docs/lessons.md). Code syntax: báo Linh.",
+  oldLinks: { count: oldLinks.length, paths: [...new Set(oldLinks.map((l) => l.path))], hits: oldLinks.slice(0, 80) },
+  fix: ok ? "" : "Description: giải mã lặp tới khi ổn định rồi gán (docs/lessons.md). Code syntax: báo Linh. oldLinks: trình Linh danh sách rồi sửa ở một đợt CS.",
 }
