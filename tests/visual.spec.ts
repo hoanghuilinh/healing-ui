@@ -70,6 +70,12 @@ async function open(
   await page.emulateMedia({ colorScheme: theme, reducedMotion: "reduce" })
   await page.goto(path)
   await page.evaluate(() => document.fonts.ready)
+  // Tắt backdrop-filter khi chụp: trên máy CI, lớp blur vẽ ra 2-3 ảnh khác nhau ngay trong
+  // một lần chạy (PR #34, 13/12/2026: 30 lần trên 6 máy; tắt blur thì 30/30 giống hệt).
+  // Màu nền, viền, bóng, vòng focus vẫn được so; độ mờ chỉ kiểm bằng mắt ở trang duyệt.
+  await page.addStyleTag({
+    content: "*,*::before,*::after{backdrop-filter:none!important}",
+  })
 }
 
 // Ngưỡng tuyệt đối: theo tỉ lệ (0,5%) một section lớn cho lọt cả chấm 6 px đổi màu (FB-26).
