@@ -36,6 +36,19 @@ for (const slug of SLUGS) {
     expect(tpl, `${slug}: sai thứ tự mục`).toEqual(
       [...tpl].sort((a, b) => ORDER.indexOf(a) - ORDER.indexOf(b))
     )
+    // Mục đã hiện thì phải có nội dung thật: không rỗng, không chữ giữ chỗ.
+    for (const id of tpl) {
+      const body = await page
+        .locator(`section[aria-labelledby="${id}"]`)
+        .evaluate((el, hid) => {
+          const clone = el.cloneNode(true) as HTMLElement
+          clone.querySelector(`#${hid}`)?.remove()
+          const media = clone.querySelectorAll("svg, img, button, input, [role]").length
+          return { text: (clone.textContent ?? "").trim(), media }
+        }, id)
+      expect(body.text.length + body.media, `${slug}: mục ${id} rỗng`).toBeGreaterThan(0)
+      expect(body.text, `${slug}: mục ${id} còn chữ giữ chỗ`).not.toMatch(/\b(TODO|TBD|FIXME|Lorem ipsum)\b/i)
+    }
     const toc = await page
       .getByRole("navigation", { name: "Trên trang này" })
       .locator("a")
@@ -43,3 +56,26 @@ for (const slug of SLUGS) {
     expect(toc, `${slug}: mục lục lệch`).toEqual(tpl.map((id) => `#${id}`))
   })
 }
+
+// Lệnh cài theo trình quản lý gói: chọn một lần, mọi khối đổi theo và nhớ sau khi tải lại.
+test("PackageCommand: tab pnpm, npm, yarn, bun", async ({ page }) => {
+  await page.goto("/docs/installation")
+  const lists = page.getByRole("tablist", { name: "Trình quản lý gói" })
+  await expect(lists.first()).toBeVisible()
+  const n = await lists.count()
+  expect(n).toBeGreaterThan(1)
+  await expect(page.getByRole("tabpanel").first()).toContainText("pnpm dlx shadcn@latest init")
+  await lists.first().getByRole("tab", { name: "npm", exact: true }).click()
+  for (let i = 0; i < n; i++) {
+    await expect(lists.nth(i).getByRole("tab", { name: "npm", exact: true })).toHaveAttribute("aria-selected", "true")
+  }
+  await expect(page.getByRole("tabpanel").first()).toContainText("npx shadcn@latest init")
+  await expect(page.getByRole("tabpanel").filter({ hasText: "@healing-icons/react" })).toContainText("npm install @healing-icons/react")
+  // Phím mũi tên chuyển tab (Base UI Tabs).
+  await lists.first().getByRole("tab", { name: "npm", exact: true }).focus()
+  await page.keyboard.press("ArrowRight")
+  await expect(lists.first().getByRole("tab", { name: "yarn" })).toBeFocused()
+  await page.reload()
+  await expect(page.getByRole("tabpanel").first()).toContainText("npx shadcn@latest init")
+  await page.evaluate(() => localStorage.removeItem("hui:pm"))
+})

@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 
 import { CodeBlock } from "@/components/DocSection"
+import { PackageCommand } from "@/components/PackageCommand"
 
 export const metadata: Metadata = { title: "Installation" }
 
@@ -9,7 +10,7 @@ const STEPS = [
     id: "init",
     title: "1. Khởi tạo shadcn (Base UI)",
     note: "Dự án Next.js có Tailwind CSS v4. Chọn thư viện Base UI khi được hỏi.",
-    code: "npx shadcn@latest init",
+    command: "shadcn@latest init",
   },
   {
     id: "registry",
@@ -25,9 +26,8 @@ const STEPS = [
     id: "tokens",
     title: "3. Cài token và nạp vào CSS",
     note: "Token màu, chữ, khoảng cách, bo góc, đổ bóng (sáng và tối) nằm trong một file CSS.",
-    code: `npx shadcn add @healing/tokens
-
-/* app/globals.css */
+    command: "shadcn@latest add @healing/tokens",
+    code: `/* app/globals.css */
 @import "tailwindcss";
 @import "../styles/healing/tokens.css";`,
   },
@@ -35,15 +35,15 @@ const STEPS = [
     id: "icons",
     title: "4. Cài bộ icon",
     note: "Component dùng icon từ @healing-icons/react.",
-    code: "pnpm add @healing-icons/react",
+    command: "@healing-icons/react",
+    kind: "add" as const,
   },
   {
     id: "add",
     title: "5. Thêm component",
     note: "Component phụ thuộc (ví dụ Icon button cần Button) được cài kèm.",
-    code: `npx shadcn add @healing/button
-
-import { Button } from "@/components/ui/button"
+    command: "shadcn@latest add @healing/button",
+    code: `import { Button } from "@/components/ui/button"
 
 <Button>Lưu</Button>`,
   },
@@ -68,7 +68,8 @@ export default function InstallationPage() {
             {s.title}
           </h2>
           <p className="text-secondary">{s.note}</p>
-          <CodeBlock code={s.code} />
+          {s.command && <PackageCommand command={s.command} kind={"kind" in s ? s.kind : "dlx"} />}
+          {s.code && <CodeBlock code={s.code} />}
         </section>
       ))}
     </article>

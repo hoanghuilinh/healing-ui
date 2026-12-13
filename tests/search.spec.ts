@@ -89,11 +89,10 @@ for (const theme of THEMES) {
 test("CodeBlock: nút Chép code", async ({ page, context }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"])
   await page.goto("/docs/components/button")
-  const block = page.locator("#installation").locator("xpath=ancestor::section").locator("pre").first()
-  const code = (await block.textContent()) ?? ""
-  const btn = page.locator("#installation").locator("xpath=ancestor::section").getByRole("button", { name: "Chép code" })
-  await btn.click()
-  await expect(page.locator("#installation").locator("xpath=ancestor::section").getByRole("button", { name: "Đã chép" })).toBeVisible()
+  const section = page.locator('section[aria-labelledby="usage"]')
+  const code = (await section.locator("pre").first().textContent()) ?? ""
+  await section.getByRole("button", { name: "Chép code" }).first().click()
+  await expect(section.getByRole("button", { name: "Đã chép" })).toBeVisible()
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(code)
   await expect(page.getByRole("status").filter({ hasText: "Đã chép vào bộ nhớ tạm" })).toHaveCount(1)
 })
