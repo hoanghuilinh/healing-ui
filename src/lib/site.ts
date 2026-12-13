@@ -7,8 +7,43 @@ export const SITE_DESCRIPTION =
 export const CONTAINER =
   "mx-auto w-full max-w-(--container-max-width-desktop) px-(--container-padding)"
 
-/** Mục lục docs site: thanh điều hướng bên trái và trang /docs dùng chung. Thêm trang mới vào đây. */
-export const DOCS_NAV = [
+import { COMPONENTS } from "./generated/components"
+
+export type NavItem = {
+  label: string
+  /** Không có href: component chưa có trang, sidebar ghi "Coming soon". */
+  href?: string
+}
+export type NavGroup = { title: string; items: readonly NavItem[] }
+
+/** Thanh trên cùng (CLAUDE.md A12). Search (Cmd+K) nằm riêng. */
+export const TOP_NAV = [
+  { href: "/docs", label: "Docs" },
+  { href: "/docs/components", label: "Components" },
+  { href: "/blocks", label: "Blocks" },
+  { href: "/charts", label: "Charts" },
+  { href: "/typeset", label: "Typeset" },
+  { href: "/create", label: "Create" },
+] as const
+
+/** Trang chưa làm ở thanh trên cùng (giai đoạn 5): chỉ có trang "Coming soon". */
+export const SOON_PAGES = ["/blocks", "/charts", "/typeset", "/create"] as const
+
+const fromMapping = (group: "components" | "ai"): NavItem[] =>
+  COMPONENTS.filter((c) => c.group === group).map((c) => ({
+    label: c.name,
+    href: c.hasPage ? `/docs/components/${c.slug}` : undefined,
+  }))
+
+/** Mục lục docs site: sidebar, trang /docs và test dùng chung. Component lấy từ bảng mapping (pnpm mapping:build). */
+export const DOCS_NAV: readonly NavGroup[] = [
+  {
+    title: "Get Started",
+    items: [
+      { href: "/docs", label: "Introduction" },
+      { href: "/docs/installation", label: "Installation" },
+    ],
+  },
   {
     title: "Foundations",
     items: [
@@ -20,18 +55,14 @@ export const DOCS_NAV = [
       { href: "/docs/shadows", label: "Shadows" },
     ],
   },
-  {
-    title: "Components",
-    items: [
-      { href: "/docs/badge", label: "Badge" },
-      { href: "/docs/badge-duo", label: "Badge duo" },
-      { href: "/docs/badge-group", label: "Badge group" },
-      { href: "/docs/button", label: "Button" },
-      { href: "/docs/count-badge", label: "Count badge" },
-      { href: "/docs/dot", label: "Dot" },
-      { href: "/docs/icon-button", label: "Icon button" },
-      { href: "/docs/icon-button-group", label: "Icon button group" },
-      { href: "/docs/status-badge", label: "Status badge" },
-    ],
-  },
-] as const
+  { title: "Components", items: fromMapping("components") },
+  { title: "AI Elements", items: fromMapping("ai") },
+]
+
+/** Mọi trang docs có thật (có href), dùng cho test và sitemap. */
+export const DOCS_PAGES: readonly string[] = [
+  ...new Set(
+    DOCS_NAV.flatMap((g) => g.items.flatMap((i) => (i.href ? [i.href] : [])))
+  ),
+  "/docs/components",
+]

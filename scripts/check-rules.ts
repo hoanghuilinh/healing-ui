@@ -40,6 +40,13 @@ const RULES: Rule[] = [
     pattern: /\b(max|min)-w-(xxs|xs|sm|md|lg|xl|[0-9]+xl)\b/,
   },
   {
+    // Token spacing --spacing-none (= 0) chiếm class max-h-none, max-w-none…: sidebar cao 0 (13/12/2026).
+    name: "max-/min- -none (dùng max-h-[none], max-w-[none])",
+    roots: ["registry/healing/ui", "src"],
+    ext: /\.tsx?$/,
+    pattern: /\b(max|min)-(h|w)-none\b/,
+  },
+  {
     name: "Class màu dạng dài (viết text-primary, bg-primary, border-primary; tokens-plan mục 4)",
     roots: ["registry/healing/ui", "src"],
     ext: /\.tsx?$/,

@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test"
 // Hành vi Badge (không phụ thuộc điểm ảnh): kích thước theo Figma, tên đọc, nút xoá và focus.
 
 test("badge: cao 20, 24, 28 px; chỉ icon vuông", async ({ page }) => {
-  await page.goto("/docs/badge")
+  await page.goto("/docs/components/badge")
   const sizes = await page
     .locator('section[aria-labelledby="size"] [data-slot="badge"]')
     .evaluateAll((els) =>
@@ -23,7 +23,7 @@ test("badge: cao 20, 24, 28 px; chỉ icon vuông", async ({ page }) => {
 })
 
 test("badge: chỉ icon có role img và tên đọc", async ({ page }) => {
-  await page.goto("/docs/badge")
+  await page.goto("/docs/components/badge")
   await expect(
     page.getByRole("img", { name: "Featured" }).first()
   ).toBeVisible()
@@ -32,7 +32,7 @@ test("badge: chỉ icon có role img và tên đọc", async ({ page }) => {
 test("badge: nút xoá có tên Remove {chữ}, xoá xong focus sang Badge kế tiếp", async ({
   page,
 }) => {
-  await page.goto("/docs/badge")
+  await page.goto("/docs/components/badge")
   const list = page.getByRole("list", { name: "Thẻ đã chọn" })
   await list.getByRole("button", { name: "Remove Design" }).focus()
   await page.keyboard.press("Enter")

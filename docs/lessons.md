@@ -59,6 +59,7 @@ Kinh nghiệm rút ra khi làm Healing UI (Figma sang code), để phiên sau kh
 - Chụp ảnh bằng `pnpm start` sau khi build lại: tắt server cũ trước (`pkill -f next-server`), không thì trang mất CSS (server cũ giữ tên file CSS của bản build trước).
 
 - **Trang dài cần ngưỡng tuyệt đối (PR #16).** Trang Colors cao gần 9.000 px: ngưỡng 0,5% điểm ảnh bằng hàng chục nghìn điểm, lọt cả một ô màu; ngưỡng màu 0,02 lọt một bậc màu (neutral-50 sang 100 lệch khoảng 2%). Trang token dùng ngưỡng màu 0, tối đa 100 điểm ảnh; thử bằng cách đổi một token một bậc, và cho CI chạy hai lần trên cùng commit để chắc không đỏ ngẫu nhiên.
+- **Ảnh so lúc khớp lúc lệch: đo trên CI, đừng đoán (backdrop-blur, 13/12/2026).** Ảnh focus Icon button group (mục On media) lệch 51 điểm ảnh ở mép cong vòng focus, chạy lại thì xanh. Trên máy cloud chụp 72 lần đều giống hệt, nên không tái hiện được tại chỗ. Giả thuyết đầu (máy CI khác loại chip) sai: PR thử nghiệm #34 chạy 6 máy song song, mỗi máy chụp 5 lần, có blur thì 2-3 ảnh khác nhau ngay trên một máy; tắt `backdrop-filter` thì 30/30 giống hệt. Cách sửa: `open()` trong `tests/visual.spec.ts` tắt `backdrop-filter` khi chụp, giữ nguyên ngưỡng. Mẫu thử nghiệm: workflow tạm có `strategy.matrix`, in `lscpu` và mã md5 ảnh, PR nháp rồi đóng.
 - **Chứng minh test bắt được lỗi trước khi tin nó (PR #13).** Dựng lại lỗi thật (mask cũ) rồi chạy: lần đầu 28/29 test vẫn xanh. Ngưỡng màu mặc định của Playwright (0,2) bỏ qua lỗi chỉ lệch màu nhẹ; hạ xuống 0,02 thì 27/29 đỏ. Lỗi chỉ hiện ở hover, focus, active: ép trạng thái cho cả mục bằng DevTools (`CSS.forcePseudoState`).
 - **Ảnh gốc phải chụp trên máy CI.** Máy cloud (Chromium 158) và CI (Chromium 160, font Ubuntu) vẽ chữ lệch khoảng 6% điểm ảnh. Phần so ảnh chỉ chạy khi có `CI`; ảnh gốc lấy từ artifact CI bằng `pnpm test:visual:from-ci <PR>`, xem tận mắt rồi mới commit.
 - **So với Figma cùng tỉ lệ, cùng nền.** Ma trận 16 dòng × 5 trạng thái, mỗi dòng 72 px, nền giống Figma (nền đậm cho overlay) giúp thấy lệch ngay; lỗi viền overlay được phát hiện nhờ bước này, không phải nhờ test.
@@ -75,12 +76,16 @@ Kinh nghiệm rút ra khi làm Healing UI (Figma sang code), để phiên sau kh
 - **indexEngine lấy nhóm từ page ❖ đứng trước.** Gom page thành khối A-Z thì phải ghi nhóm từng page ở `hl.index/group` (đã vá engine 13/12/2026); page component mới phải ghi key này trước khi chạy collect.
 - **Sắp thứ tự 70 page trong một lệnh `use_figma` có thể báo quá 60 giây nhưng vẫn chạy xong.** Đọc lại danh sách page trước khi chạy lại (lệnh đọc ngay sau cũng có thể quá thời gian khi lệnh trước còn chạy).
 
+- **`max-h-none` ra 0 px:** token `--spacing-none` chiếm class `max-h-none`, `max-w-none` (như cỡ áo `max-w-xs`). Dùng `max-h-[none]`; check:rules đã chặn. Sidebar docs từng cao 0 vì lỗi này.
+- **Test Playwright ở máy cloud dùng lại server cũ** (`reuseExistingServer`): sau `pnpm build` phải tắt `next-server` cũ (`pkill -f next-server`), nếu không test chạy trên bản build trước.
+
 ## GitHub, quyền, phiên cloud
 
 - **Proxy chặn GraphQL:** dùng REST (`gh api repos/...`); PR nháp sang ready: `POST .../pulls/<n>/ccr/ready_for_review`. Xoá nhánh remote, đổi Settings repo: Linh làm tay.
 - **`git fetch` có lúc không cập nhật `origin/main`.** Dùng refspec rõ: `git fetch origin +refs/heads/main:refs/remotes/origin/main`, rồi kiểm tra SHA bằng `gh api repos/.../commits/main`.
 - **Vercel Hobby hết 100 deploy/ngày: gộp PR xếp chồng.** Giới hạn chặn ngay lúc tạo deployment, trước `ignoreCommand`, nên commit chỉ đổi docs vẫn tốn lượt khi đã hết. Khi có chuỗi PR xếp chồng (#24, #25, #26): chờ PR trên cùng có Vercel xanh, đổi base của nó sang `main`, squash merge một lần, đóng các PR dưới kèm ghi chú "đã gộp vào #N". Một lượt deploy thay vì ba.
 - **PR xếp chồng + squash merge.** Sau khi PR gốc merge, PR kế tiếp báo "dirty". Gộp main vào nhánh, giữ phía nhánh (nhánh là tập cha), kiểm tra diff so với head trước khi gộp bằng 0 dòng, chờ CI rồi mới merge tiếp.
+- **Nối lại nhánh xếp chồng ngay sau mỗi lần merge (13/12/2026, #32).** Cách gọn hơn gộp main: `git rebase --onto origin/main <sha đầu cũ của PR vừa merge> <nhánh>` chỉ chuyển commit riêng của nhánh, không xung đột với bản squash. Nhánh cũ đã bị xoá thì dùng sha đầu PR ghi trong PR. Sau khi nối, chạy lại typecheck và build: PR khác merge vào main trong lúc chờ có thể vênh với nhánh (trang chủ #31 dùng `DOCS_NAV` có `href` bắt buộc, 3a đổi thành không bắt buộc cho mục Coming soon). Nối ngay sau mỗi lần merge thì xung đột nhỏ, dồn cuối thì chồng nhiều lớp. Thư mục làm việc tạm (worktree) ngoài repo: chạy `pnpm install --prefer-offline` trong đó, không symlink `node_modules` (Turbopack không build file ngoài thư mục gốc).
 - **Lệnh merge bị bộ kiểm tra tự động chặn** khi Linh chưa nói rõ trong chat. Đã có `.claude/settings.json` (PR #14) cho phép merge, ready, đẩy nhánh `claude/*`. Claude không tự cấp quyền cho mình: soạn PR, Linh merge.
 
 ## Cách làm việc với Linh
@@ -89,3 +94,4 @@ Kinh nghiệm rút ra khi làm Healing UI (Figma sang code), để phiên sau kh
 - Báo cáo tách rõ: đã xong và đã kiểm tra, chưa thử thật, bị chặn và vì sao. Không nói "xong" trước khi đọc lại bằng lệnh riêng hoặc chụp ảnh.
 - Thứ cần nhìn bằng mắt: làm trang duyệt (artifact) có Ổn / Cần sửa, Copy kết quả; không bắt Linh đọc diff.
 - Gói `@healing-icons/react` do Linh phát hành: thiếu icon thì đề xuất SVG (khung 18, nét 1,5), không tự vẽ, không dùng bộ khác.
+- **Không hẹn giờ để chờ khi lý do chờ đã hết (13/12/2026).** Chuỗi PR được hẹn 22:01 vì Vercel hết lượt deploy; sau khi tắt preview cho nhánh `claude/*`, PR chỉ cần CI, nhưng việc hẹn vẫn được sửa thêm nhiều lần mà không xem lại lý do chờ, Linh phải hỏi. Mỗi lần sửa một việc hẹn: hỏi lại "lý do chờ còn không"; hết thì làm ngay và tắt việc hẹn.

@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test"
 
-// So ảnh tự động trang /docs/button, /docs/badge, /docs/badge-group, /docs/dot và 4 trang token với ảnh gốc đã duyệt (tests/visual.spec.ts-snapshots).
+// So ảnh tự động trang /docs/components/button, /docs/components/badge, /docs/components/badge-group, /docs/components/dot và 4 trang token với ảnh gốc đã duyệt (tests/visual.spec.ts-snapshots).
 // Ảnh gốc chụp trên máy CI (Chromium, font máy khác làm chữ lệch khoảng 6% điểm ảnh), nên
 // phần so ảnh chỉ chạy khi có biến CI. Đổi giao diện có chủ đích: đẩy lên, CI đỏ, chạy
 // `pnpm test:visual:from-ci <số PR>` để lấy ảnh CI làm ảnh gốc, xem ảnh rồi commit.
@@ -64,12 +64,18 @@ async function forceState(
 async function open(
   page: Page,
   theme: "light" | "dark",
-  path = "/docs/button"
+  path = "/docs/components/button"
 ) {
   await page.setViewportSize({ width: 1280, height: 900 })
   await page.emulateMedia({ colorScheme: theme, reducedMotion: "reduce" })
   await page.goto(path)
   await page.evaluate(() => document.fonts.ready)
+  // Tắt backdrop-filter khi chụp: trên máy CI, lớp blur vẽ ra 2-3 ảnh khác nhau ngay trong
+  // một lần chạy (PR #34, 13/12/2026: 30 lần trên 6 máy; tắt blur thì 30/30 giống hệt).
+  // Màu nền, viền, bóng, vòng focus vẫn được so; độ mờ chỉ kiểm bằng mắt ở trang duyệt.
+  await page.addStyleTag({
+    content: "*,*::before,*::after{backdrop-filter:none!important}",
+  })
 }
 
 // Ngưỡng tuyệt đối: theo tỉ lệ (0,5%) một section lớn cho lọt cả chấm 6 px đổi màu (FB-26).
@@ -110,7 +116,7 @@ for (const theme of ["light", "dark"] as const) {
       for (const [state, classes] of Object.entries(STATES)) {
         if (state === "active") continue
         test(`visual: badge ${id} ${state} ${theme}`, async ({ page }) => {
-          await open(page, theme, "/docs/badge")
+          await open(page, theme, "/docs/components/badge")
           await forceState(page, id, classes, "badge-remove")
           await expect(
             page.locator(`section[aria-labelledby="${id}"]`)
@@ -120,7 +126,7 @@ for (const theme of ["light", "dark"] as const) {
     }
     for (const id of BADGE_STATIC) {
       test(`visual: badge ${id} ${theme}`, async ({ page }) => {
-        await open(page, theme, "/docs/badge")
+        await open(page, theme, "/docs/components/badge")
         await expect(
           page.locator(`section[aria-labelledby="${id}"]`)
         ).toHaveScreenshot(`badge-${id}-${theme}.png`, OPTS)
@@ -132,7 +138,7 @@ for (const theme of ["light", "dark"] as const) {
         test(`visual: badge-group ${id} ${state} ${theme}`, async ({
           page,
         }) => {
-          await open(page, theme, "/docs/badge-group")
+          await open(page, theme, "/docs/components/badge-group")
           await forceState(page, id, classes, "badge-group")
           await expect(
             page.locator(`section[aria-labelledby="${id}"]`)
@@ -145,7 +151,7 @@ for (const theme of ["light", "dark"] as const) {
         test(`visual: icon-button ${id} ${state} ${theme}`, async ({
           page,
         }) => {
-          await open(page, theme, "/docs/icon-button")
+          await open(page, theme, "/docs/components/icon-button")
           await forceState(page, id, classes, "icon-button")
           await expect(
             page.locator(`section[aria-labelledby="${id}"]`)
@@ -158,7 +164,7 @@ for (const theme of ["light", "dark"] as const) {
         test(`visual: icon-button-group ${id} ${state} ${theme}`, async ({
           page,
         }) => {
-          await open(page, theme, "/docs/icon-button-group")
+          await open(page, theme, "/docs/components/icon-button-group")
           await forceState(page, id, classes, "icon-button")
           await expect(
             page.locator(`section[aria-labelledby="${id}"]`)
@@ -170,13 +176,13 @@ for (const theme of ["light", "dark"] as const) {
       }
     }
     for (const [path, ids] of [
-      ["/docs/badge-group", GROUP_STATIC],
-      ["/docs/dot", DOT_STATIC],
-      ["/docs/count-badge", COUNT_STATIC],
-      ["/docs/status-badge", STATUS_STATIC],
-      ["/docs/badge-duo", DUO_STATIC],
-      ["/docs/icon-button", ICON_STATIC],
-      ["/docs/icon-button-group", IBG_STATIC],
+      ["/docs/components/badge-group", GROUP_STATIC],
+      ["/docs/components/dot", DOT_STATIC],
+      ["/docs/components/count-badge", COUNT_STATIC],
+      ["/docs/components/status-badge", STATUS_STATIC],
+      ["/docs/components/badge-duo", DUO_STATIC],
+      ["/docs/components/icon-button", ICON_STATIC],
+      ["/docs/components/icon-button-group", IBG_STATIC],
     ] as const) {
       const name = path.split("/").pop()
       for (const id of ids) {
@@ -211,7 +217,7 @@ for (const theme of ["light", "dark"] as const) {
 // Kiểm tra cấu trúc, không phụ thuộc điểm ảnh: viền gradient trên ::before phải khoét lỗ
 // (mask-composite exclude ở mọi lớp). Shorthand `mask` từng đặt lại giá trị này về add.
 test("visual: viền gradient của nút khoét lỗ đúng", async ({ page }) => {
-  await page.goto("/docs/button")
+  await page.goto("/docs/components/button")
   const bad = await page.evaluate(() =>
     [...document.querySelectorAll<HTMLElement>('[data-slot="button"]')]
       .filter((el) => el.className.includes("mask-composite:exclude"))
@@ -227,3 +233,43 @@ test("visual: viền gradient của nút khoét lỗ đúng", async ({ page }) =
   expect(total).toBeGreaterThan(0)
   expect(bad).toEqual([])
 })
+
+// Ảnh so tắt backdrop-filter (xem open()), nên kiểm riêng bằng giá trị tính được ở mục On media của
+// Button, Icon button, Icon button group. Kiểu nút đọc từ tên (aria-label hoặc chữ trên nút, các trang
+// này đều ghi kiểu trong tên). Nút, nhóm overlay, overlay-light, glass: phải blur; overlay-ghost: chỉ
+// blur khi có trạng thái nên lúc thường không blur; mục trong nhóm: không blur (viên nhóm đã blur).
+for (const path of [
+  "/docs/components/button",
+  "/docs/components/icon-button",
+  "/docs/components/icon-button-group",
+]) {
+  test(`visual: blur nền mục On media còn đúng (${path})`, async ({ page }) => {
+    await page.goto(path)
+    const found = await page.evaluate(() =>
+      [
+        ...document.querySelectorAll<HTMLElement>(
+          'section[aria-labelledby="on-media"] [data-slot]'
+        ),
+      ]
+        .filter((el) =>
+          ["button", "icon-button", "icon-button-group"].includes(
+            el.dataset.slot ?? ""
+          )
+        )
+        .map((el) => ({
+          label: el.getAttribute("aria-label") ?? el.textContent?.trim() ?? "",
+          inGroup: el.parentElement?.closest('[data-slot="icon-button-group"]') !== null,
+          blur: getComputedStyle(el).backdropFilter.includes("blur("),
+        }))
+    )
+    expect(found.length).toBeGreaterThan(0)
+    const wrong = found
+      .map((x) => {
+        const kind = x.label.match(/overlay-light|overlay-ghost|overlay|glass/)?.[0]
+        const want = !x.inGroup && kind !== undefined && kind !== "overlay-ghost"
+        return { ...x, kind: kind ?? "không đọc được kiểu nút từ tên", want }
+      })
+      .filter((x) => x.kind.startsWith("không") || x.blur !== x.want)
+    expect(wrong).toEqual([])
+  })
+}

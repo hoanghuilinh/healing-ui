@@ -5,7 +5,7 @@ import { expect, test } from "@playwright/test"
 test("count-badge: cao 16, 20, 24; một chữ số là hình tròn", async ({
   page,
 }) => {
-  await page.goto("/docs/count-badge")
+  await page.goto("/docs/components/count-badge")
   const boxes = await page
     .locator('section[aria-labelledby="size"] [data-slot="count-badge"]')
     .evaluateAll((els) =>
@@ -35,7 +35,7 @@ test("count-badge: cao 16, 20, 24; một chữ số là hình tròn", async ({
 test("count-badge: ring là viền 2 px ngoài, không đổi kích thước", async ({
   page,
 }) => {
-  await page.goto("/docs/count-badge")
+  await page.goto("/docs/components/count-badge")
   const badge = page
     .locator('section[aria-labelledby="ring"] [data-slot="count-badge"]')
     .first()
@@ -51,7 +51,7 @@ test("count-badge: ring là viền 2 px ngoài, không đổi kích thước", a
 test("count-badge: solid error nền error-solid, soft gray nền utility 100", async ({
   page,
 }) => {
-  await page.goto("/docs/count-badge")
+  await page.goto("/docs/components/count-badge")
   const section = page.locator('section[aria-labelledby="type"]')
   const all = section.locator('[data-slot="count-badge"]')
   await expect(all.first()).toHaveClass(/bg-\(--color-bg-error-solid\)/)
