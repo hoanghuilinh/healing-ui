@@ -102,7 +102,7 @@ pnpm test:a11y         # axe trên mọi trang docs, phải 0 lỗi
 pnpm test:shots        # chụp 375px và 1280px, sáng và tối vào screenshots/ (CI tải lên artifact)
 pnpm test:visual       # so ảnh trang component với ảnh gốc (chỉ trên CI) + test cấu trúc viền; lệch thì CI đỏ
 pnpm test:visual:from-ci <PR> # đổi giao diện có chủ đích: lấy ảnh CI vừa chụp làm ảnh gốc, xem rồi commit
-pnpm mapping:build     # bảng mapping -> src/lib/generated/components.ts (sidebar, trang Components, search); CI dừng nếu lệch
+pnpm mapping:build     # bảng mapping -> src/lib/generated/components.ts (sidebar, trang Components, search); CI dừng nếu lệch; cảnh báo component có set Figma mà chưa có từ khoá (mục 16)
 pnpm registry:build    # shadcn build -> public/r/*.json (pnpm build chạy sẵn); check:rules dừng nếu registry.json thiếu file
 pnpm registry:smoke    # sau build: cài mọi component @healing vào dự án Next trống rồi build (CI chạy)
 pnpm review:figma|shots|build <tên> # trang duyệt Figma và code (scripts/review/README.md)
@@ -187,7 +187,7 @@ Linh sửa Figma thường xuyên (biến, component, token). Đầu mỗi phiê
 4. **Code**: khung từ shadcn (Base UI), đổi API theo bảng, gắn token.
 5. **Docs theo template** (A12), **demo đủ biến thể**.
 6. **Kiểm tra**: a11y (axe, phím), dark mode, test hành vi cho chi tiết nhỏ, ảnh so.
-7. **Cập nhật bảng mapping** (trạng thái: xong), `figma-map.md`, CHANGELOG; trang duyệt Figma và code để lên Stable.
+7. **Cập nhật bảng mapping** (trạng thái: xong; điền từ khoá theo việc ở mục 16 và dòng "Từ khoá:" trong Figma cho component đó, đến khi `mapping:build` hết cảnh báo), `figma-map.md`, CHANGELOG; trang duyệt Figma và code để lên Stable.
 
 ## A12. Website (chốt 13/12/2026)
 

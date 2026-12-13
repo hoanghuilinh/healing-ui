@@ -29,6 +29,8 @@ Kinh nghiệm rút ra khi làm Healing UI (Figma sang code), để phiên sau kh
 - **Quét chữ cấm phải bỏ qua file nhị phân.** `check:rules` từng quét cả ảnh PNG trong `tests/` và báo dấu gạch ngang dài vì byte ngẫu nhiên trùng mã UTF-8. Luật quét ký tự chỉ xét đuôi file chữ.
 - **So ảnh theo tỉ lệ để lọt chi tiết nhỏ.** `maxDiffPixelRatio: 0.005` trên một section lớn cho lọt cả chấm 6 px đổi màu. Section component dùng ngưỡng tuyệt đối `maxDiffPixels`.
 
+- **Đọc cấu trúc description trước khi thêm dòng.** CS-038: thêm dòng "Dùng khi: …" vào 57 set thì 53 set đã có mục "Dùng khi:" (câu hướng dẫn dùng) và 10 set đã có "Từ khoá:". Trước khi thêm nhãn mới, đếm nhãn đó trong mọi description đích; nhãn đã có thì gộp vào dòng cũ, không tạo dòng thứ hai. Kiểm tra cuối: mỗi set đúng một dòng nhãn.
+- **Mọi lệnh sửa description phải giải mã trước khi gán, kể cả chỉ nối thêm một dòng.** CS-031 đến CS-038 nối dòng vào chuỗi getter (đã mã hoá) rồi gán lại: 88 description bị mã hoá thêm lớp, phát hiện ở lần quét A9 (CS-039). Mẫu bắt buộc: `const dec=s=>{let p;do{p=s;s=s.replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&amp;/g,"&")}while(s!==p);return s}`, rồi `n.description = dec(n.description) + "\n…"`. Sau mỗi đợt chạy `scripts/figma/scan-descriptions.js` (count phải 0) ngay trong đợt đó, không để đến lần quét sau.
 ## Code (Tailwind, Base UI, Next)
 
 - Sửa file bằng Python `str.replace` thay mọi chỗ trùng: chuỗi import trong khối code mẫu (CODE) cũng bị sửa. Dùng `count==1` trước khi thay, hoặc thay với tham số 1.

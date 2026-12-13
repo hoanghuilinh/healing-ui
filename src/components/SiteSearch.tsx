@@ -1,0 +1,209 @@
+"use client"
+
+import { Dialog } from "@base-ui/react/dialog"
+import { MagnifierIcon } from "@healing-icons/react"
+import { useRouter } from "next/navigation"
+import {
+  useEffect,
+  useId,
+  useMemo,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react"
+
+import { searchDocs, type SearchHit } from "@/lib/search"
+import { cn } from "@/registry/healing/lib/utils"
+
+// Search Cmd+K (CLAUDE.md A12). Tìm theo tên, tên khác (alias) và từ khoá theo việc trong bảng mapping, kể cả component "Coming soon".
+// Mẫu APG "combobox có listbox": focus nằm ở ô nhập, mũi tên đổi mục đang chọn (aria-activedescendant), Enter mở trang.
+const subscribe = () => () => {}
+// Nhãn phím tắt theo hệ điều hành: máy Apple ghi ⌘K, còn lại Ctrl K. Trước khi hydrate ghi ⌘K (giống shadcn).
+const isApple = () => /Mac|iPhone|iPad/.test(navigator.userAgent)
+
+export function SiteSearch() {
+  const apple = useSyncExternalStore(subscribe, isApple, () => true)
+  const router = useRouter()
+  const [open, setOpen] = useState(false)
+  const [query, setQuery] = useState("")
+  const [active, setActive] = useState(0)
+  const inputRef = useRef<HTMLInputElement>(null)
+  const listRef = useRef<HTMLDivElement>(null)
+  const id = useId()
+
+  const hits = useMemo(() => searchDocs(query), [query])
+  // Chỉ mục có trang mới chọn được bằng phím; mục "Coming soon" vẫn hiện để người dùng biết đã có trong lộ trình.
+  const selectable = useMemo(() => hits.filter((h) => h.href), [hits])
+  const groups = useMemo(() => {
+    const m = new Map<string, SearchHit[]>()
+    for (const h of hits) m.set(h.group, [...(m.get(h.group) ?? []), h])
+    return [...m]
+  }, [hits])
+  const current = selectable[active]
+  const optionId = (h: SearchHit) => `${id}-${h.group}-${h.label}`.replace(/\s+/g, "-")
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault()
+        setQuery("")
+        setActive(0)
+        setOpen((o) => !o)
+      }
+    }
+    window.addEventListener("keydown", onKey)
+    return () => window.removeEventListener("keydown", onKey)
+  }, [])
+
+  useEffect(() => {
+    if (!current) return
+    document
+      .getElementById(optionId(current))
+      ?.scrollIntoView({ block: "nearest" })
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [current])
+
+  function go(h: SearchHit | undefined) {
+    if (!h?.href) return
+    setOpen(false)
+    router.push(h.href)
+  }
+
+  function onInputKey(e: React.KeyboardEvent<HTMLInputElement>) {
+    const n = selectable.length
+    if (!n) return
+    if (e.key === "ArrowDown") {
+      e.preventDefault()
+      setActive((a) => (a + 1) % n)
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault()
+      setActive((a) => (a - 1 + n) % n)
+    } else if (e.key === "Enter") {
+      e.preventDefault()
+      go(current)
+    }
+  }
+
+  return (
+    <Dialog.Root
+      open={open}
+      onOpenChange={(o) => {
+        setOpen(o)
+        if (o) {
+          setQuery("")
+          setActive(0)
+        }
+      }}
+    >
+      <Dialog.Trigger
+        className={cn(
+          "flex min-h-9 items-center gap-md rounded-md border border-primary px-md text-sm text-tertiary",
+          "hover:bg-primary-hover focus-visible:shadow-focus-ring focus-visible:outline-none"
+        )}
+        aria-keyshortcuts="Meta+K Control+K"
+      >
+        <MagnifierIcon aria-hidden className="size-4" />
+        <span className="max-desktop:sr-only">Tìm component…</span>
+        <kbd aria-hidden className="rounded-xs border border-secondary px-xs font-sans text-xs max-desktop:hidden">
+          {apple ? "⌘K" : "Ctrl K"}
+        </kbd>
+      </Dialog.Trigger>
+      <Dialog.Portal>
+        <Dialog.Backdrop className="fixed inset-0 z-50 bg-overlay/70 transition-opacity data-ending-style:opacity-0 data-starting-style:opacity-0" />
+        <Dialog.Popup
+          initialFocus={inputRef}
+          className={cn(
+            "fixed inset-x-md top-[10vh] z-50 mx-auto flex max-h-[70vh] flex-col overflow-hidden",
+            "rounded-xl border border-secondary bg-primary text-primary shadow-2xl desktop:w-[640px]",
+            "transition-[opacity,scale] data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0"
+          )}
+        >
+          <Dialog.Title className="sr-only">Tìm trong tài liệu</Dialog.Title>
+          <div className="flex items-center gap-md border-b border-secondary px-lg">
+            <MagnifierIcon aria-hidden className="size-5 shrink-0 text-tertiary" />
+            <input
+              ref={inputRef}
+              value={query}
+              onChange={(e) => {
+                setQuery(e.target.value)
+                setActive(0)
+              }}
+              onKeyDown={onInputKey}
+              role="combobox"
+              aria-expanded="true"
+              aria-controls={`${id}-list`}
+              aria-activedescendant={current ? optionId(current) : undefined}
+              aria-autocomplete="list"
+              aria-label="Tên component hoặc tên khác"
+              placeholder="Tên component hoặc việc cần làm (Modal, xác nhận xoá…)"
+              autoComplete="off"
+              spellCheck={false}
+              className="min-h-12 w-full bg-transparent text-md outline-none placeholder:text-placeholder"
+            />
+          </div>
+          <div
+            ref={listRef}
+            id={`${id}-list`}
+            role="listbox"
+            aria-label="Kết quả"
+            className="overflow-y-auto p-sm"
+          >
+            {groups.length === 0 && (
+              <p role="status" className="px-md py-xl text-center text-sm text-tertiary">
+                Không thấy “{query}”.
+              </p>
+            )}
+            {groups.map(([group, items]) => (
+              <div key={group} role="group" aria-labelledby={`${id}-${group}`}>
+                <div
+                  id={`${id}-${group}`}
+                  role="presentation"
+                  className="px-md pt-md pb-xs text-xs font-semibold text-tertiary"
+                >
+                  {group}
+                </div>
+                {items.map((h) => {
+                  const selected = h === current
+                  return (
+                    <div
+                      key={h.label}
+                      id={optionId(h)}
+                      role="option"
+                      aria-selected={selected}
+                      aria-disabled={!h.href || undefined}
+                      onMouseMove={() => {
+                        const i = selectable.indexOf(h)
+                        if (i >= 0 && i !== active) setActive(i)
+                      }}
+                      onClick={() => go(h)}
+                      className={cn(
+                        "flex items-center justify-between gap-md rounded-md px-md py-sm text-sm",
+                        h.href ? "cursor-pointer text-secondary" : "text-quaternary",
+                        selected && "bg-active text-primary"
+                      )}
+                    >
+                      <span>
+                        {h.label}
+                        {h.matchedKeyword && (
+                          <span className="ml-sm text-xs text-tertiary">
+                            Dùng khi: {h.matchedKeyword}
+                          </span>
+                        )}
+                        {h.matchedAlias && (
+                          <span className="ml-sm text-xs text-tertiary">
+                            Tên khác: {h.matchedAlias}
+                          </span>
+                        )}
+                      </span>
+                      {!h.href && <span className="text-xs">Coming soon</span>}
+                    </div>
+                  )
+                })}
+              </div>
+            ))}
+          </div>
+        </Dialog.Popup>
+      </Dialog.Portal>
+    </Dialog.Root>
+  )
+}

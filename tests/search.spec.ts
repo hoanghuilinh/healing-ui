@@ -1,0 +1,78 @@
+import AxeBuilder from "@axe-core/playwright"
+import { expect, test } from "@playwright/test"
+
+import { normalize, searchDocs } from "../src/lib/search"
+import { THEMES } from "./pages"
+
+// Search Cmd+K (giai đoạn 3b): tìm theo tên và alias của bảng mapping.
+
+test("searchDocs: alias, bỏ dấu, thứ tự", () => {
+  const modal = searchDocs("modal")
+  expect(modal[0]).toMatchObject({ label: "Dialog", matchedAlias: "Modal" })
+  expect(searchDocs("snackbar").map((h) => h.label)).toContain("Toast")
+  expect(normalize("Hộp  thoại_đẹp")).toBe("hop thoai dep")
+  // Tên bắt đầu bằng từ khoá đứng trước tên chỉ chứa từ khoá.
+  const badge = searchDocs("badge").map((h) => h.label)
+  expect(badge[0]).toBe("Badge")
+  expect(badge.indexOf("Count badge")).toBeGreaterThan(0)
+  expect(searchDocs("zzzz")).toEqual([])
+  // Từ khoá theo việc (mục 16 bảng mapping), gõ không dấu vẫn khớp.
+  expect(searchDocs("xac nhan xoa")[0]).toMatchObject({
+    label: "Alert dialog",
+    matchedKeyword: "xác nhận xoá",
+  })
+  expect(searchDocs("đang tải").map((h) => h.label)).toContain("Spinner")
+})
+
+test("Ctrl+K mở hộp tìm, mũi tên và Enter mở trang", async ({ page }) => {
+  await page.goto("/docs")
+  await page.keyboard.press("Control+k")
+  const box = page.getByRole("combobox", { name: "Tên component hoặc tên khác" })
+  await expect(box).toBeFocused()
+  await box.fill("badge")
+  await expect(page.getByRole("option", { name: "Badge", exact: true })).toHaveAttribute(
+    "aria-selected",
+    "true"
+  )
+  await page.keyboard.press("ArrowDown")
+  await page.keyboard.press("Enter")
+  await expect(page).toHaveURL(/\/docs\/components\/badge-duo$/)
+  await expect(page.getByRole("dialog")).toHaveCount(0)
+})
+
+test("component Coming soon hiện trong kết quả nhưng không chọn được", async ({ page }) => {
+  await page.goto("/docs")
+  await page.getByRole("button", { name: /Tìm component/ }).click()
+  await page.getByRole("combobox").fill("modal")
+  const dialog = page.getByRole("option", { name: /Dialog/ }).first()
+  await expect(dialog).toHaveAttribute("aria-disabled", "true")
+  await expect(dialog).toContainText("Coming soon")
+  await page.keyboard.press("Enter")
+  await expect(page).toHaveURL(/\/docs$/)
+  await page.keyboard.press("Escape")
+  await expect(page.getByRole("dialog")).toHaveCount(0)
+})
+
+test("nhãn phím tắt: Ctrl K trên Windows", async ({ browser }) => {
+  const ctx = await browser.newContext({
+    userAgent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/130 Safari/537.36",
+    viewport: { width: 1280, height: 800 },
+  })
+  const page = await ctx.newPage()
+  await page.goto("/docs")
+  await expect(page.locator("header kbd")).toHaveText("Ctrl K")
+  await ctx.close()
+})
+
+for (const theme of THEMES) {
+  test(`axe: hộp tìm đang mở (${theme})`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme: theme })
+    await page.goto("/docs")
+    await page.keyboard.press("Control+k")
+    await page.getByRole("combobox").fill("a")
+    const results = await new AxeBuilder({ page })
+      .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
+      .analyze()
+    expect(results.violations).toEqual([])
+  })
+}
