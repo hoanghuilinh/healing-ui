@@ -4,10 +4,11 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 
 ## Đang chạy
 
-- #51 nhánh `claude/cs-049`: ghi kết quả Figma CS-049 (dòng `Code:` của Input nói 8 type là Input group; figma-doc-links.json 16 link), link trang tiến độ mới. Chờ CI rồi merge.
-- Nhánh `claude/checkbox` (xếp sau #51): Checkbox (Linh duyệt trang so sánh 16 mục https://claude.ai/artifact/CCkXWpHwqrPpouTJKEt2Rg), trang Field dùng Checkbox thật. Kế tiếp: ảnh gốc từ CI, merge, Figma CS-050 (dòng `Code:` Checkbox); rồi Kbd (đã duyệt https://claude.ai/artifact/1sFg5QfHgShUMnUR3n5zgi, thêm tự hiện ⌘ trên Mac, Ctrl trên Windows), rồi trang so sánh Textarea.
+- #52 nhánh `claude/checkbox`: Checkbox (Linh duyệt trang so sánh 16 mục https://claude.ai/artifact/CCkXWpHwqrPpouTJKEt2Rg), trang Field dùng Checkbox thật. Kế tiếp: ảnh gốc từ CI, merge; rồi Kbd (nhánh `claude/kbd`, xếp sau).
 
 ## Chuỗi đã xong
+
+- 14/12/2026: #51 ghi Figma CS-049 (figma-doc-links.json 16 link), trang tiến độ mới.
 
 - 14/12/2026: #50 Input group, FieldDescription `aside`; ảnh gốc 20 ảnh từ CI. Figma CS-049 xong.
 
