@@ -70,3 +70,10 @@ export const INPUT_GROUP_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ['<InputGroupButton variant="secondary">', '<InputGroupButton variant="segment">', "Nút dính cạnh phải, cao bằng ô"],
   ["<InputGroupInput aria-invalid />", "<InputGroupInput aria-invalid />", "Thêm icon circle-warning cuối ô"],
 ]
+
+export const CHECKBOX_SHADCN_MAP: readonly ShadcnMapRow[] = [
+  ["<Checkbox />", '<Checkbox size="sm" />', "Có size sm, md, lg (16, 20, 24 px) theo Figma"],
+  ["<Checkbox indeterminate />", "<Checkbox indeterminate />", "Giống nhau (Base UI)"],
+  ["<Checkbox aria-invalid />", "<Checkbox aria-invalid />", "Đã chọn thì nền đỏ error-solid như Figma"],
+  ['<Field orientation="horizontal"><Checkbox /><FieldLabel /></Field>', '<Field orientation="horizontal"><Checkbox /><FieldLabel /></Field>', "Giống nhau; ô tự canh dòng nhãn đầu khi có FieldContent"],
+]

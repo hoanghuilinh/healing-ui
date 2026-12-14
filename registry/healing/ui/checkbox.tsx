@@ -1,0 +1,81 @@
+"use client"
+
+import * as React from "react"
+import { Checkbox as CheckboxPrimitive } from "@base-ui/react/checkbox"
+import { CheckIcon, MinusIcon } from "@healing-icons/react"
+import { cva } from "class-variance-authority"
+
+import { cn } from "@/registry/healing/lib/utils"
+
+// Checkbox theo Figma Checkbox 1097:63652 và .Checkbox base 1097:63886 (docs/mapping/checkbox.md,
+// Linh duyệt trang so sánh 16 mục 14/12/2026). Chỉ là ô vuông: nhãn, mô tả, lỗi dùng Field ngang
+// (Figma text=true, controlPosition). Hành vi, ARIA của Base UI Checkbox (span role checkbox + input ẩn).
+
+const checkboxVariants = cva(
+  [
+    "group/checkbox relative inline-flex shrink-0 cursor-pointer items-center justify-center outline-none",
+    "bg-primary inset-ring inset-ring-(--color-border-control) hover:inset-ring-(--color-border-control-hover)",
+    "transition-[background-color,box-shadow] duration-100 motion-reduce:transition-none",
+    // Vùng bấm rộng hơn ô (WCAG 2.5.8): vô hình, không đổi hình.
+    "after:absolute after:-inset-x-xl after:-inset-y-md after:content-['']",
+    // Đã chọn hoặc chọn một phần: nền brand-control, bóng skeuomorphic, bỏ viền.
+    "data-checked:bg-brand-control data-checked:inset-ring-0 data-checked:shadow-xs-skeuomorphic data-checked:hover:bg-brand-control-hover",
+    "data-indeterminate:bg-brand-control data-indeterminate:inset-ring-0 data-indeterminate:shadow-xs-skeuomorphic data-indeterminate:hover:bg-brand-control-hover",
+    // Focus chỉ khi dùng phím (khác Input: bấm chuột đã thấy kết quả).
+    "focus-visible:shadow-focus-ring data-checked:focus-visible:shadow-focus-ring-shadow-xs-skeuomorphic data-indeterminate:focus-visible:shadow-focus-ring-shadow-xs-skeuomorphic",
+    // Lỗi: aria-invalid trên ô hoặc Field cha đang lỗi (Base UI đặt data-invalid).
+    "aria-invalid:inset-ring-(--color-border-error) aria-invalid:hover:inset-ring-(--color-border-error-hover) aria-invalid:focus-visible:shadow-focus-ring-error",
+    "data-invalid:inset-ring-(--color-border-error) data-invalid:hover:inset-ring-(--color-border-error-hover) data-invalid:focus-visible:shadow-focus-ring-error",
+    "aria-invalid:data-checked:bg-error-solid aria-invalid:data-checked:hover:bg-error-solid-hover aria-invalid:data-checked:focus-visible:shadow-focus-ring-error-shadow-xs-skeuomorphic",
+    "aria-invalid:data-indeterminate:bg-error-solid aria-invalid:data-indeterminate:hover:bg-error-solid-hover aria-invalid:data-indeterminate:focus-visible:shadow-focus-ring-error-shadow-xs-skeuomorphic",
+    "data-invalid:data-checked:bg-error-solid data-invalid:data-checked:hover:bg-error-solid-hover data-invalid:data-checked:focus-visible:shadow-focus-ring-error-shadow-xs-skeuomorphic",
+    "data-invalid:data-indeterminate:bg-error-solid data-invalid:data-indeterminate:hover:bg-error-solid-hover data-invalid:data-indeterminate:focus-visible:shadow-focus-ring-error-shadow-xs-skeuomorphic",
+    // Khoá: cả ô mờ 50%; chưa chọn thì nền bg-tertiary. Nhãn không mờ (Figma).
+    "data-disabled:cursor-not-allowed data-disabled:opacity-50 data-disabled:data-unchecked:bg-tertiary",
+    // Trong Field ngang có FieldContent (canh trên): lùi 2 px để giữa dòng nhãn đầu. Nhãn cùng cỡ
+    // luôn cao hơn ô 4 px (sm 16/20, md 20/24, lg 24/28), như Figma khung Input pad-top 2.
+    "group-has-[>[data-slot=field-content]]/field:mt-xxs",
+  ],
+  {
+    variants: {
+      size: {
+        sm: "size-4 rounded-xs [&_svg]:size-3",
+        md: "size-5 rounded-sm [&_svg]:size-3.5",
+        lg: "size-6 rounded-md [&_svg]:size-4",
+      },
+    },
+    defaultVariants: { size: "sm" },
+  }
+)
+
+type CheckboxProps = Omit<CheckboxPrimitive.Root.Props, "className"> & {
+  className?: string
+  /** sm (mặc định, như Figma) · md · lg: ô 16, 20, 24 px. */
+  size?: "sm" | "md" | "lg"
+}
+
+/**
+ * Ô chọn. checked, defaultChecked, onCheckedChange, indeterminate, disabled, required, name, value như Base UI.
+ * Lỗi: aria-invalid hoặc đặt trong Field đang lỗi. Nhãn: đặt trong Field orientation="horizontal" với FieldLabel.
+ */
+function Checkbox({ className, size = "sm", ...props }: CheckboxProps) {
+  return (
+    <CheckboxPrimitive.Root
+      data-slot="checkbox"
+      data-size={size}
+      className={cn(checkboxVariants({ size }), className)}
+      {...props}
+    >
+      <CheckboxPrimitive.Indicator
+        data-slot="checkbox-indicator"
+        className="flex items-center justify-center text-fg-on-brand-control group-aria-invalid/checkbox:text-fg-white group-data-invalid/checkbox:text-fg-white"
+      >
+        <CheckIcon aria-hidden="true" className="group-data-indeterminate/checkbox:hidden" />
+        <MinusIcon aria-hidden="true" className="hidden group-data-indeterminate/checkbox:block" />
+      </CheckboxPrimitive.Indicator>
+    </CheckboxPrimitive.Root>
+  )
+}
+
+export { Checkbox, checkboxVariants }
+export type { CheckboxProps }

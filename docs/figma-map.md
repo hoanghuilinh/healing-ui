@@ -127,7 +127,7 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
-| 3 | Checkbox | [1097:63652](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1097-63652) | registry/healing/ui/checkbox.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 3 | Checkbox | [1097:63652](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1097-63652) | registry/healing/ui/checkbox.tsx | Xong ([bảng](mapping/checkbox.md)) | Chưa (chờ CS: dòng Code) | Xong | Aligned | Chỉ là ô; text=true là Field ngang, controlPosition trailing là thứ tự con. Không có prop state. Nhóm: FieldSet (CheckboxGroup làm sau, P1) |
 | 3 | Checkbox group | [17010:1050](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17010-1050) | registry/healing/ui/checkbox-group.tsx | Chưa | Chưa | Chưa | Planned |  |
 | 3 | Checkbox card group | [16799:810](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=16799-810) | registry/healing/ui/checkbox-card-group.tsx | Chưa | Chưa | Chưa | Planned |  |
 | 3 | Checkbox card | [16799:809](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=16799-809) | registry/healing/ui/checkbox-card.tsx | Chưa | Chưa | Chưa | Planned |  |

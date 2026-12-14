@@ -14,6 +14,7 @@ import {
   FieldLegend,
   FieldSet,
 } from "@/registry/healing/ui/field"
+import { Checkbox } from "@/registry/healing/ui/checkbox"
 import { Input } from "@/registry/healing/ui/input"
 
 export const metadata: Metadata = { title: "Field" }
@@ -23,8 +24,6 @@ const SIZES = [
   ["md", "md", "sm"],
 ] as const
 
-// Checkbox chưa có: thẻ input của trình duyệt gắn token (đổi sang Checkbox khi xong).
-const CHECK = "peer mt-xxs size-4 shrink-0 accent-(--color-bg-brand-solid)"
 
 const PROPS = [
   ["orientation", "vertical · horizontal · responsive (ngang khi FieldGroup rộng từ 28rem)", "vertical"],
@@ -186,16 +185,16 @@ export default function FieldPage() {
               <FieldLegend>Thông báo</FieldLegend>
               <FieldGroup className="gap-xl">
                 <Field orientation="horizontal">
-                  <input id="nt-email" type="checkbox" className={CHECK} defaultChecked />
+                  <Checkbox defaultChecked />
                   <FieldContent>
-                    <FieldLabel htmlFor="nt-email">Email</FieldLabel>
+                    <FieldLabel>Email</FieldLabel>
                     <FieldDescription>Tóm tắt hoạt động mỗi tuần.</FieldDescription>
                   </FieldContent>
                 </Field>
                 <Field orientation="horizontal" disabled>
-                  <input id="nt-sms" type="checkbox" className={CHECK} disabled />
+                  <Checkbox />
                   <FieldContent>
-                    <FieldLabel htmlFor="nt-sms">SMS</FieldLabel>
+                    <FieldLabel>SMS</FieldLabel>
                     <FieldDescription>Chưa hỗ trợ ở khu vực của bạn.</FieldDescription>
                   </FieldContent>
                 </Field>
