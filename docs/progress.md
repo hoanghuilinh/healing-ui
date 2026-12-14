@@ -4,9 +4,11 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 
 ## Đang chạy
 
-- Nhánh `claude/separator`: Separator (A11 bước 4 đến 7, Linh duyệt trang so sánh 14/12/2026, phương án A gộp Divider). Ảnh so 5 mục mới lấy từ CI. Figma CS-046: dòng `Code:` của Separator, Divider.
+- Nhánh `claude/cs-046`: ghi kết quả Figma CS-046 (dòng `Code:` của Separator, Divider; figma-doc-links.json 12 link).
 
 ## Chuỗi đã xong
+
+- 14/12/2026: #43 Separator, gộp Divider (phương án A, Linh duyệt trang so sánh); ảnh gốc 5 mục từ CI. Figma CS-046 xong.
 
 - 13/12/2026: #42 luật A6, A8 trong CLAUDE.md; Spinner mục Có nhãn canh đáy; Figma CS-045 (link Code .Label, Spinner).
 
