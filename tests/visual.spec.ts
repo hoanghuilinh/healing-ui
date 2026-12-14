@@ -26,6 +26,7 @@ const IBG_STATIC = ["orientation"]
 // Spinner: Playwright tắt animation khi chụp nên vòng đứng yên ở góc đầu.
 const SPINNER_STATIC = ["variant", "size", "label", "inline", "button", "busy"]
 const LABEL_STATIC = ["size", "required", "badge", "option", "invalid", "on-brand"]
+const SEPARATOR_STATIC = ["orientation", "tone", "text", "action", "band"]
 const TOKEN_PAGES = [
   "/docs/colors",
   "/docs/gradients",
@@ -188,6 +189,7 @@ for (const theme of ["light", "dark"] as const) {
       ["/docs/components/icon-button-group", IBG_STATIC],
       ["/docs/components/spinner", SPINNER_STATIC],
       ["/docs/components/label", LABEL_STATIC],
+      ["/docs/components/separator", SEPARATOR_STATIC],
     ] as const) {
       const name = path.split("/").pop()
       for (const id of ids) {

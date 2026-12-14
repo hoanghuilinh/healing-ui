@@ -2,6 +2,10 @@
 
 Thay đổi của component phát hành qua registry `@healing` (cài bằng `npx shadcn add @healing/<tên>`). Component Stable: mọi thay đổi sau đều ghi ở đây (docs/components-plan.md F3).
 
+## 14/12/2026
+
+- **Separator** Aligned (`@healing/separator`): `orientation`, `tone` default · subtle · strong · brand, `decorative` (role none). Có `children` thì thành đường có chữ, tiêu đề hoặc nút ở giữa (gộp Divider của Figma), `variant` line · band, `align` center · start.
+
 ## 13/12/2026
 
 - **Spinner** Aligned (`@healing/spinner`): `variant` line-simple · line-spinner · dot-circle, `size` sm · md · lg · xl (vòng 32, 48, 56, 64) và `inline` (cao 1em, theo màu chữ), nhãn bằng `children`, `aria-label` mặc định "Loading"; giảm chuyển động thì quay chậm. `SpinnerGraphic` cho chỗ chỉ cần hình.

@@ -36,3 +36,11 @@ export const LABEL_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ['className="text-base"', 'size="md" | "lg"', "Cỡ theo Figma, khớp Input, Select"],
   ["<FieldLabel> trong Field đang lỗi", "<Label> trong Field (data-invalid)", "Dấu * tự đổi sang màu lỗi"],
 ]
+
+export const SEPARATOR_SHADCN_MAP: readonly ShadcnMapRow[] = [
+  ["<Separator />", "<Separator />", "Giống nhau: role separator, mặc định ngang"],
+  ['<Separator orientation="vertical" />', '<Separator orientation="vertical" />', "Giống nhau"],
+  ['className="bg-primary"', 'tone="strong" | "subtle" | "brand"', "Màu theo token Figma"],
+  ["(bản Radix) decorative", "decorative", "Base UI bỏ prop này; Healing giữ lại (role none)"],
+  ["<FieldSeparator>Or</FieldSeparator>", "<Separator>Or</Separator>", "Có children thì đường, chữ, đường (gộp Divider)"],
+]
