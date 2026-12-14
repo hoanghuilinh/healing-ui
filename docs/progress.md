@@ -4,7 +4,7 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 
 ## Đang chạy
 
-- Nhánh `claude/field-demos`: trang Input, Label đổi gợi ý và lỗi viết tay sang Field (Linh duyệt 14/12/2026). Song song: Figma dòng `Code:` của Field, .Hint text (CS-048) khi trang Field lên site. Kế tiếp: Input group.
+- Nhánh `claude/field-demos`: trang Input, Label đổi gợi ý và lỗi viết tay sang Field (Linh duyệt 14/12/2026). Figma CS-048 xong (dòng `Code:` của Field, .Hint text; figma-doc-links.json 15 link), ghi trong nhánh này. Kế tiếp: Input group.
 
 ## Chuỗi đã xong
 
