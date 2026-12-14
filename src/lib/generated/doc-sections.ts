@@ -502,6 +502,78 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Orientation"
   },
   {
+    "page": "Input",
+    "href": "/docs/components/input",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Input",
+    "href": "/docs/components/input",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Input",
+    "href": "/docs/components/input",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Input",
+    "href": "/docs/components/input",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Input",
+    "href": "/docs/components/input",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Input",
+    "href": "/docs/components/input",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Input",
+    "href": "/docs/components/input",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Input",
+    "href": "/docs/components/input",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Input",
+    "href": "/docs/components/input",
+    "id": "size",
+    "title": "Size"
+  },
+  {
+    "page": "Input",
+    "href": "/docs/components/input",
+    "id": "states",
+    "title": "Trạng thái"
+  },
+  {
+    "page": "Input",
+    "href": "/docs/components/input",
+    "id": "hint",
+    "title": "Có nhãn và chữ gợi ý"
+  },
+  {
+    "page": "Input",
+    "href": "/docs/components/input",
+    "id": "types",
+    "title": "Kiểu dữ liệu"
+  },
+  {
     "page": "Label",
     "href": "/docs/components/label",
     "id": "installation",

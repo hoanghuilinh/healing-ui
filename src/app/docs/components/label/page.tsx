@@ -5,16 +5,15 @@ import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
 import { LABEL_SHADCN_MAP } from "@/lib/shadcn-map"
 import { Badge } from "@/registry/healing/ui/badge"
+import { Input } from "@/registry/healing/ui/input"
 import { Label } from "@/registry/healing/ui/label"
 
 export const metadata: Metadata = { title: "Label" }
 
 const SIZES = ["sm", "md", "lg"] as const
 
-// Demo dùng thẻ input của trình duyệt gắn token (chỉ để thấy nhãn nối với ô).
-// Khi Input, Checkbox, Field xong thì đổi sang component thật.
-const INPUT =
-  "w-full max-w-80 rounded-md bg-primary px-md py-sm text-md text-primary shadow-xs inset-ring inset-ring-(--color-border-primary) disabled:bg-disabled-subtle disabled:text-disabled"
+// Ô nhập dùng Input thật; checkbox, switch còn là thẻ input của trình duyệt tới khi Checkbox, Switch xong.
+const INPUT = "max-w-80"
 const CHECK = "peer size-4 shrink-0 accent-(--color-bg-brand-solid)"
 
 const PROPS = [
@@ -26,10 +25,11 @@ const PROPS = [
   ["htmlFor", "string: id của control", "không có"],
 ] as const
 
-const CODE = `import { Label } from "@/components/ui/label"
+const CODE = `import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
 
 <Label htmlFor="email" required>Email</Label>
-<input id="email" type="email" required />
+<Input id="email" type="email" required />
 
 <Label htmlFor="company" subtext="(Optional)">Company</Label>`
 
@@ -80,7 +80,7 @@ export default function LabelPage() {
                   <Label size={s} htmlFor={`size-${s}`}>
                     Email ({s})
                   </Label>
-                  <input id={`size-${s}`} type="email" className={INPUT} placeholder="olivia@untitledui.com" />
+                  <Input id={`size-${s}`} size={s} type="email" className={INPUT} placeholder="olivia@untitledui.com" />
                 </div>
               ))}
             </div>
@@ -97,13 +97,13 @@ export default function LabelPage() {
                 <Label htmlFor="req-email" required>
                   Email
                 </Label>
-                <input id="req-email" type="email" required className={INPUT} />
+                <Input id="req-email" type="email" required className={INPUT} />
               </div>
               <div className="flex flex-col gap-sm">
                 <Label htmlFor="opt-company" subtext="(Optional)">
                   Company
                 </Label>
-                <input id="opt-company" className={INPUT} />
+                <Input id="opt-company" className={INPUT} />
               </div>
             </div>
           </Section>
@@ -123,7 +123,7 @@ export default function LabelPage() {
                   >
                     API key
                   </Label>
-                  <input id={`badge-${s}`} className={INPUT} />
+                  <Input id={`badge-${s}`} size={s} className={INPUT} />
                 </div>
               ))}
             </div>
@@ -165,14 +165,14 @@ export default function LabelPage() {
               <Label htmlFor="inv-email" required>
                 Email
               </Label>
-              <input
+              <Input
                 id="inv-email"
                 type="email"
                 required
                 aria-invalid="true"
                 aria-describedby="inv-email-error"
                 defaultValue="olivia@"
-                className={`${INPUT} inset-ring-(--color-border-error)`}
+                className={INPUT}
               />
               <p id="inv-email-error" className="text-sm text-error-primary">
                 Email chưa đúng định dạng.
@@ -191,13 +191,13 @@ export default function LabelPage() {
                 <Label surface="on-brand" htmlFor="brand-email" required>
                   Email
                 </Label>
-                <input id="brand-email" type="email" required className={INPUT} />
+                <Input id="brand-email" type="email" required className={INPUT} />
               </div>
               <div className="flex flex-col gap-sm">
                 <Label surface="on-brand" htmlFor="brand-name" subtext="(Optional)">
                   Name
                 </Label>
-                <input id="brand-name" className={INPUT} />
+                <Input id="brand-name" className={INPUT} />
               </div>
             </div>
           </Section>

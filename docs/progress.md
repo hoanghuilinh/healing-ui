@@ -4,9 +4,11 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 
 ## Đang chạy
 
-- Nhánh `claude/cs-046`: ghi kết quả Figma CS-046 (dòng `Code:` của Separator, Divider; figma-doc-links.json 12 link).
+- Nhánh `claude/input`: Input (A11 bước 4 đến 7, Linh duyệt trang so sánh 14 mục 14/12/2026), trang Label đổi ví dụ sang Input thật. Kế tiếp: Figma CS-047 (dòng `Code:` của Input) sau khi trang lên site, rồi trang so sánh Field (kèm .Hint text thành FieldDescription, FieldError; Input group).
 
 ## Chuỗi đã xong
+
+- 14/12/2026: #44 ghi Figma CS-046 (figma-doc-links.json 12 link).
 
 - 14/12/2026: #43 Separator, gộp Divider (phương án A, Linh duyệt trang so sánh); ảnh gốc 5 mục từ CI. Figma CS-046 xong.
 
