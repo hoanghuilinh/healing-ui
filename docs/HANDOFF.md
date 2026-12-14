@@ -24,7 +24,7 @@ Linh chuyển sang tài khoản Claude khác vì tài khoản cũ hết token. M
 2b. Kbd (P1): Linh duyệt trang so sánh 10 mục 14/12/2026 (https://claude.ai/artifact/1sFg5QfHgShUMnUR3n5zgi) và thêm: tự hiện ⌘ trên Mac, Ctrl ở máy khác. Đã code ở nhánh `claude/kbd` (Aligned, prop `mod`); nút Search docs site và ví dụ tìm kiếm Input group dùng Kbd. Sau merge: Figma CS-050 gộp dòng `Code:` của Checkbox và Kbd. Có Kbd thì ⌘K ở ví dụ tìm kiếm Input group và nút Search của docs site dùng Kbd.
 2c. Publish thư viện Figma: Linh duyệt (14/12/2026) publish một lần sau CS-050 (dòng `Code:` Checkbox, Kbd), gồm CS-044 đến CS-050.
 2e. CheckboxGroup (P1, Linh duyệt 14/12/2026): làm ngay sau Textarea (A11, trang so sánh trước): Base UI CheckboxGroup, ô cha `parent` thay ví dụ "Chọn tất cả" tự giữ trạng thái.
-2f. Trang duyệt Figma và code cho Checkbox (Linh duyệt 14/12/2026) để lên Stable; kiểm icon dấu tích, gạch ngang so với vector Figma.
+2f. Trang duyệt Figma và code cho Checkbox (Linh duyệt làm 14/12/2026): https://claude.ai/artifact/CLMMyAmf4KdXZp3TYgYsGx, 9 hàng, chờ Linh duyệt để lên Stable. Lần chụp đầu thấy nét icon mảnh hơn Figma: đã sửa bằng strokeWidth (#52).
 2d. Textarea (P0, Linh duyệt làm ngay sau Kbd): trang so sánh 13 mục đã làm 14/12/2026 (https://claude.ai/artifact/1qXCvvmVg3ZqiHnKp3GkmH), chờ Linh duyệt rồi code; InputGroupTextarea dùng chung style.
 3. Tiếp theo phụ thuộc trong bảng `docs/mapping/component-mapping.md` (cột ưu tiên P0, P1): Link, Textarea, Select, Tooltip, Kbd...
 

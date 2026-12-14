@@ -1,0 +1,369 @@
+{
+ "component": "Checkbox",
+ "figmaSet": "1097:63652",
+ "hoverSelector": "[data-slot=checkbox]",
+ "rows": [
+  {
+   "id": "box",
+   "label": "3 size × chưa chọn, đã chọn, chọn một phần",
+   "note": "Ô 16, 20, 24 px, bo radius-xs, sm, md; icon CheckIcon, MinusIcon 12, 14, 16 px của @healing-icons, nét đặt dày bằng Figma (1,67 · 2 · 2,4 px) sau lần chụp đầu thấy mảnh hơn.",
+   "variants": [
+    {
+     "checked": "false",
+     "indeterminate": "false",
+     "size": "sm",
+     "invalid": "false",
+     "state": "default",
+     "text": "false",
+     "controlPosition": "leading"
+    },
+    {
+     "checked": "true",
+     "indeterminate": "false",
+     "size": "sm",
+     "invalid": "false",
+     "state": "default",
+     "text": "false",
+     "controlPosition": "leading"
+    },
+    {
+     "checked": "true",
+     "indeterminate": "true",
+     "size": "sm",
+     "invalid": "false",
+     "state": "default",
+     "text": "false",
+     "controlPosition": "leading"
+    },
+    {
+     "checked": "false",
+     "indeterminate": "false",
+     "size": "md",
+     "invalid": "false",
+     "state": "default",
+     "text": "false",
+     "controlPosition": "leading"
+    },
+    {
+     "checked": "true",
+     "indeterminate": "false",
+     "size": "md",
+     "invalid": "false",
+     "state": "default",
+     "text": "false",
+     "controlPosition": "leading"
+    },
+    {
+     "checked": "true",
+     "indeterminate": "true",
+     "size": "md",
+     "invalid": "false",
+     "state": "default",
+     "text": "false",
+     "controlPosition": "leading"
+    },
+    {
+     "checked": "false",
+     "indeterminate": "false",
+     "size": "lg",
+     "invalid": "false",
+     "state": "default",
+     "text": "false",
+     "controlPosition": "leading"
+    },
+    {
+     "checked": "true",
+     "indeterminate": "false",
+     "size": "lg",
+     "invalid": "false",
+     "state": "default",
+     "text": "false",
+     "controlPosition": "leading"
+    },
+    {
+     "checked": "true",
+     "indeterminate": "true",
+     "size": "lg",
+     "invalid": "false",
+     "state": "default",
+     "text": "false",
+     "controlPosition": "leading"
+    }
+   ]
+  },
+  {
+   "id": "hover",
+   "label": "Hover (sm)",
+   "note": "Chưa chọn: viền border-control-hover. Đã chọn: nền bg-brand-control-hover.",
+   "hover": true,
+   "variants": [
+    {
+     "checked": "false",
+     "indeterminate": "false",
+     "size": "sm",
+     "invalid": "false",
+     "state": "hover",
+     "text": "false",
+     "controlPosition": "leading"
+    },
+    {
+     "checked": "true",
+     "indeterminate": "false",
+     "size": "sm",
+     "invalid": "false",
+     "state": "hover",
+     "text": "false",
+     "controlPosition": "leading"
+    },
+    {
+     "checked": "true",
+     "indeterminate": "true",
+     "size": "sm",
+     "invalid": "false",
+     "state": "hover",
+     "text": "false",
+     "controlPosition": "leading"
+    }
+   ]
+  },
+  {
+   "id": "focus",
+   "label": "Focus (sm)",
+   "note": "Vòng focus-ring cách ô 2 px; code chỉ hiện khi dùng phím (focus-visible).",
+   "focus": true,
+   "variants": [
+    {
+     "checked": "false",
+     "indeterminate": "false",
+     "size": "sm",
+     "invalid": "false",
+     "state": "focused",
+     "text": "false",
+     "controlPosition": "leading"
+    },
+    {
+     "checked": "true",
+     "indeterminate": "false",
+     "size": "sm",
+     "invalid": "false",
+     "state": "focused",
+     "text": "false",
+     "controlPosition": "leading"
+    },
+    {
+     "checked": "true",
+     "indeterminate": "true",
+     "size": "sm",
+     "invalid": "false",
+     "state": "focused",
+     "text": "false",
+     "controlPosition": "leading"
+    }
+   ]
+  },
+  {
+   "id": "disabled",
+   "label": "Khoá (sm)",
+   "note": "Cả ô mờ 50%; chưa chọn nền bg-tertiary.",
+   "variants": [
+    {
+     "checked": "false",
+     "indeterminate": "false",
+     "size": "sm",
+     "invalid": "false",
+     "state": "disabled",
+     "text": "false",
+     "controlPosition": "leading"
+    },
+    {
+     "checked": "true",
+     "indeterminate": "false",
+     "size": "sm",
+     "invalid": "false",
+     "state": "disabled",
+     "text": "false",
+     "controlPosition": "leading"
+    },
+    {
+     "checked": "true",
+     "indeterminate": "true",
+     "size": "sm",
+     "invalid": "false",
+     "state": "disabled",
+     "text": "false",
+     "controlPosition": "leading"
+    }
+   ]
+  },
+  {
+   "id": "invalid",
+   "label": "Lỗi (sm)",
+   "note": "Chưa chọn: viền border-error. Đã chọn: nền bg-error-solid, icon fg-white.",
+   "variants": [
+    {
+     "checked": "false",
+     "indeterminate": "false",
+     "size": "sm",
+     "invalid": "true",
+     "state": "default",
+     "text": "false",
+     "controlPosition": "leading"
+    },
+    {
+     "checked": "true",
+     "indeterminate": "false",
+     "size": "sm",
+     "invalid": "true",
+     "state": "default",
+     "text": "false",
+     "controlPosition": "leading"
+    },
+    {
+     "checked": "true",
+     "indeterminate": "true",
+     "size": "sm",
+     "invalid": "true",
+     "state": "default",
+     "text": "false",
+     "controlPosition": "leading"
+    }
+   ]
+  },
+  {
+   "id": "invalid-hover",
+   "label": "Lỗi, hover (sm)",
+   "hover": true,
+   "variants": [
+    {
+     "checked": "false",
+     "indeterminate": "false",
+     "size": "sm",
+     "invalid": "true",
+     "state": "hover",
+     "text": "false",
+     "controlPosition": "leading"
+    },
+    {
+     "checked": "true",
+     "indeterminate": "false",
+     "size": "sm",
+     "invalid": "true",
+     "state": "hover",
+     "text": "false",
+     "controlPosition": "leading"
+    },
+    {
+     "checked": "true",
+     "indeterminate": "true",
+     "size": "sm",
+     "invalid": "true",
+     "state": "hover",
+     "text": "false",
+     "controlPosition": "leading"
+    }
+   ]
+  },
+  {
+   "id": "invalid-focus",
+   "label": "Lỗi, focus (sm)",
+   "focus": true,
+   "variants": [
+    {
+     "checked": "false",
+     "indeterminate": "false",
+     "size": "sm",
+     "invalid": "true",
+     "state": "focused",
+     "text": "false",
+     "controlPosition": "leading"
+    },
+    {
+     "checked": "true",
+     "indeterminate": "false",
+     "size": "sm",
+     "invalid": "true",
+     "state": "focused",
+     "text": "false",
+     "controlPosition": "leading"
+    },
+    {
+     "checked": "true",
+     "indeterminate": "true",
+     "size": "sm",
+     "invalid": "true",
+     "state": "focused",
+     "text": "false",
+     "controlPosition": "leading"
+    }
+   ]
+  },
+  {
+   "id": "text",
+   "label": "Có nhãn và mô tả (text=true), 3 size",
+   "note": "Code: Field ngang + FieldContent. Ô lùi 2 px để giữa dòng nhãn đầu; ô md, lg cách chữ 12 px; mô tả cùng cỡ nhãn. Code FieldContent cách nhãn và mô tả 2 px ở cả 3 size (Figma sm 0 px).",
+   "variants": [
+    {
+     "checked": "false",
+     "indeterminate": "false",
+     "size": "sm",
+     "invalid": "false",
+     "state": "default",
+     "text": "true",
+     "controlPosition": "leading"
+    },
+    {
+     "checked": "false",
+     "indeterminate": "false",
+     "size": "md",
+     "invalid": "false",
+     "state": "default",
+     "text": "true",
+     "controlPosition": "leading"
+    },
+    {
+     "checked": "false",
+     "indeterminate": "false",
+     "size": "lg",
+     "invalid": "false",
+     "state": "default",
+     "text": "true",
+     "controlPosition": "leading"
+    }
+   ]
+  },
+  {
+   "id": "trailing",
+   "label": "Nhãn trước, ô sau (controlPosition trailing), 3 size",
+   "note": "Code: Checkbox đặt sau FieldContent.",
+   "variants": [
+    {
+     "checked": "true",
+     "indeterminate": "false",
+     "size": "sm",
+     "invalid": "false",
+     "state": "default",
+     "text": "true",
+     "controlPosition": "trailing"
+    },
+    {
+     "checked": "true",
+     "indeterminate": "false",
+     "size": "md",
+     "invalid": "false",
+     "state": "default",
+     "text": "true",
+     "controlPosition": "trailing"
+    },
+    {
+     "checked": "true",
+     "indeterminate": "false",
+     "size": "lg",
+     "invalid": "false",
+     "state": "default",
+     "text": "true",
+     "controlPosition": "trailing"
+    }
+   ]
+  }
+ ]
+}
