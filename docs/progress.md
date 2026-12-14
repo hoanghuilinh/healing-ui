@@ -4,10 +4,11 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 
 ## Đang chạy
 
-- Nhánh `claude/a6-a8-spinner`: luật A6 (đối chiếu file này với PR đang mở), A8 (ảnh so đỏ thì tìm nguyên nhân); mục Có nhãn trang Spinner canh đáy (ảnh so đổi có chủ đích). Figma CS-045 xong: dòng `Code:` của .Label, Spinner trỏ trang docs (figma-doc-links.json 10 link).
-- Separator (A11 bước 1 đến 3): trang so sánh gửi Linh 13/12/2026, chờ duyệt rồi mới code.
+- Nhánh `claude/separator`: Separator (A11 bước 4 đến 7, Linh duyệt trang so sánh 14/12/2026, phương án A gộp Divider). Ảnh so 5 mục mới lấy từ CI. Figma CS-046: dòng `Code:` của Separator, Divider.
 
 ## Chuỗi đã xong
+
+- 13/12/2026: #42 luật A6, A8 trong CLAUDE.md; Spinner mục Có nhãn canh đáy; Figma CS-045 (link Code .Label, Spinner).
 
 - 13/12/2026: #40 test blur trang Shadows; #41 Label và Spinner, Button, Icon button dùng Spinner (28 ảnh gốc mới từ CI, Linh xem rồi duyệt); Figma CS-044 (FB-55 sửa, FB-56 không cần). Theo dõi ảnh so sau bản sửa blur: đủ 3 lần sạch (#39, #40, #41), luật ghi vào CLAUDE.md A8.
 

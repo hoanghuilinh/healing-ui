@@ -586,6 +586,84 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Trên nền brand"
   },
   {
+    "page": "Separator",
+    "href": "/docs/components/separator",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Separator",
+    "href": "/docs/components/separator",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Separator",
+    "href": "/docs/components/separator",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Separator",
+    "href": "/docs/components/separator",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Separator",
+    "href": "/docs/components/separator",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Separator",
+    "href": "/docs/components/separator",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Separator",
+    "href": "/docs/components/separator",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Separator",
+    "href": "/docs/components/separator",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Separator",
+    "href": "/docs/components/separator",
+    "id": "orientation",
+    "title": "Orientation"
+  },
+  {
+    "page": "Separator",
+    "href": "/docs/components/separator",
+    "id": "tone",
+    "title": "Tone"
+  },
+  {
+    "page": "Separator",
+    "href": "/docs/components/separator",
+    "id": "text",
+    "title": "Có chữ"
+  },
+  {
+    "page": "Separator",
+    "href": "/docs/components/separator",
+    "id": "action",
+    "title": "Có nút"
+  },
+  {
+    "page": "Separator",
+    "href": "/docs/components/separator",
+    "id": "band",
+    "title": "Band"
+  },
+  {
     "page": "Spinner",
     "href": "/docs/components/spinner",
     "id": "installation",
