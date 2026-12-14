@@ -1,5 +1,5 @@
 {
-  "scannedAt": "2026-12-13T17:11:14.496Z",
+  "scannedAt": "2026-12-14T01:36:55.300Z",
   "note": "Bản chụp link healing-ui.vercel.app/docs/... trong description Figma. Cập nhật từ kết quả `links` của pnpm figma:scan (A9 bước 1). CI kiểm bằng pnpm figma:links.",
   "links": [
     { "id": "1046:12310", "name": ".Dot", "path": "/docs/components/dot" },
@@ -11,6 +11,8 @@
     { "id": "18532:4451", "name": "Status badge", "path": "/docs/components/status-badge" },
     { "id": "3287:427074", "name": "Button", "path": "/docs/components/button" },
     { "id": "17224:2793", "name": ".Label", "path": "/docs/components/label" },
-    { "id": "1192:610", "name": "Spinner", "path": "/docs/components/spinner" }
+    { "id": "1192:610", "name": "Spinner", "path": "/docs/components/spinner" },
+    { "id": "19170:207", "name": "Separator", "path": "/docs/components/separator" },
+    { "id": "1252:126874", "name": "Divider", "path": "/docs/components/separator" }
   ]
 }
