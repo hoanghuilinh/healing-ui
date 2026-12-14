@@ -1,12 +1,14 @@
 # Tiến độ chuỗi PR
 
-Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bước kế tiếp). Mỗi lần merge sửa file này trong commit đã có của nhánh kế tiếp, không tạo commit riêng. Chuỗi xong thì tóm một dòng vào mục "Chuỗi đã xong" và xoá phần đang chạy. Trang tổng quan cho Linh: https://claude.ai/artifact/18SMkb6EUTBHC6xuL3BY53 (của tài khoản Claude cũ; tài khoản mới tạo trang mới và thay link này).
+Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bước kế tiếp). Mỗi lần merge sửa file này trong commit đã có của nhánh kế tiếp, không tạo commit riêng. Chuỗi xong thì tóm một dòng vào mục "Chuỗi đã xong" và xoá phần đang chạy. Trang tổng quan cho Linh: https://claude.ai/artifact/YbbT9qSgqp3fkfZdzVkLxx (tài khoản Claude mới, tạo 14/12/2026; trang cũ của tài khoản trước: https://claude.ai/artifact/18SMkb6EUTBHC6xuL3BY53).
 
 ## Đang chạy
 
-- Nhánh `claude/input-group` (#50): Input group (A11 bước 4 đến 7, theo quyết định đã duyệt ở `docs/mapping/input-group.md`), FieldDescription `aside`; ảnh gốc 20 ảnh từ CI. Kế tiếp: sau khi trang lên site, Figma đợt CS-049 (dòng `Code:` của Input nói 8 type là Input group), rồi trang so sánh Checkbox.
+- Nhánh `claude/cs-049`: ghi kết quả Figma CS-049 (dòng `Code:` của Input nói 8 type là Input group; figma-doc-links.json 16 link), link trang tiến độ mới. Kế tiếp: Checkbox khi Linh duyệt trang so sánh (https://claude.ai/artifact/CCkXWpHwqrPpouTJKEt2Rg), rồi Kbd (https://claude.ai/artifact/1sFg5QfHgShUMnUR3n5zgi).
 
 ## Chuỗi đã xong
+
+- 14/12/2026: #50 Input group, FieldDescription `aside`; ảnh gốc 20 ảnh từ CI. Figma CS-049 xong.
 
 - 14/12/2026: #49 bàn giao sang tài khoản Claude khác (HANDOFF mục đầu, quyết định Input group, bài học).
 
