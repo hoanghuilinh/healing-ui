@@ -20,7 +20,7 @@ Linh chuyển sang tài khoản Claude khác vì tài khoản cũ hết token. M
 
 **Việc tiếp theo, theo thứ tự:**
 1. Input group: đã code ở tài khoản mới (14/12/2026, nhánh `claude/input-group`, xem `docs/progress.md`). Đã thêm `FieldDescription aside` (bộ đếm ký tự, mục 15) và prop `disabled` ở nhóm (Linh duyệt). PR #50 đã merge; Figma CS-049 xong (dòng `Code:` của Input, link trang Input group).
-2. Checkbox (P0): Linh duyệt trang so sánh 16 mục 14/12/2026 (https://claude.ai/artifact/CCkXWpHwqrPpouTJKEt2Rg, chép vào `docs/mapping/checkbox.md`). Đã code ở nhánh `claude/checkbox` (Aligned), trang Field dùng Checkbox thật. Figma CS-050 gộp với Kbd.
+2. Checkbox (P0): Linh duyệt trang so sánh 16 mục 14/12/2026 (https://claude.ai/artifact/CCkXWpHwqrPpouTJKEt2Rg, chép vào `docs/mapping/checkbox.md`). Đã merge #52 (Aligned), trang Field dùng Checkbox thật. Figma CS-050 gộp với Kbd.
 2b. Kbd (P1): Linh duyệt trang so sánh 10 mục 14/12/2026 (https://claude.ai/artifact/1sFg5QfHgShUMnUR3n5zgi) và thêm: tự hiện ⌘ trên Mac, Ctrl ở máy khác. Đã code ở nhánh `claude/kbd` (Aligned, prop `mod`); nút Search docs site và ví dụ tìm kiếm Input group dùng Kbd. Sau merge: Figma CS-050 gộp dòng `Code:` của Checkbox và Kbd. Có Kbd thì ⌘K ở ví dụ tìm kiếm Input group và nút Search của docs site dùng Kbd.
 2c. Publish thư viện Figma: Linh duyệt (14/12/2026) publish một lần sau CS-050 (dòng `Code:` Checkbox, Kbd), gồm CS-044 đến CS-050.
 2e. CheckboxGroup (P1, Linh duyệt 14/12/2026): làm ngay sau Textarea (A11, trang so sánh trước): Base UI CheckboxGroup, ô cha `parent` thay ví dụ "Chọn tất cả" tự giữ trạng thái.
