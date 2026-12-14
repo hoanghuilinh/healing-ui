@@ -29,6 +29,7 @@ const LABEL_STATIC = ["size", "required", "badge", "option", "invalid", "on-bran
 const SEPARATOR_STATIC = ["orientation", "tone", "text", "action", "band"]
 // Input: mục Trạng thái chụp thêm hover, focus (ép cho mọi ô trong mục); các mục khác tĩnh.
 const INPUT_STATIC = ["size", "states", "hint", "types"]
+const FIELD_STATIC = ["basic", "invalid", "size", "tone", "on-brand", "horizontal", "disabled"]
 const INPUT_STATES = { hover: ["hover"], focus: ["focus", "focus-visible"] } as const
 const TOKEN_PAGES = [
   "/docs/colors",
@@ -203,6 +204,7 @@ for (const theme of ["light", "dark"] as const) {
       ["/docs/components/label", LABEL_STATIC],
       ["/docs/components/separator", SEPARATOR_STATIC],
       ["/docs/components/input", INPUT_STATIC],
+      ["/docs/components/field", FIELD_STATIC],
     ] as const) {
       const name = path.split("/").pop()
       for (const id of ids) {

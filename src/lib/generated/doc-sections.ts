@@ -376,6 +376,102 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Chấm báo trên icon"
   },
   {
+    "page": "Field",
+    "href": "/docs/components/field",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Field",
+    "href": "/docs/components/field",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Field",
+    "href": "/docs/components/field",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Field",
+    "href": "/docs/components/field",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Field",
+    "href": "/docs/components/field",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Field",
+    "href": "/docs/components/field",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Field",
+    "href": "/docs/components/field",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Field",
+    "href": "/docs/components/field",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Field",
+    "href": "/docs/components/field",
+    "id": "basic",
+    "title": "Cơ bản"
+  },
+  {
+    "page": "Field",
+    "href": "/docs/components/field",
+    "id": "invalid",
+    "title": "Lỗi"
+  },
+  {
+    "page": "Field",
+    "href": "/docs/components/field",
+    "id": "validation",
+    "title": "Kiểm tra khi rời ô"
+  },
+  {
+    "page": "Field",
+    "href": "/docs/components/field",
+    "id": "size",
+    "title": "Size"
+  },
+  {
+    "page": "Field",
+    "href": "/docs/components/field",
+    "id": "tone",
+    "title": "Tone"
+  },
+  {
+    "page": "Field",
+    "href": "/docs/components/field",
+    "id": "on-brand",
+    "title": "Trên nền brand"
+  },
+  {
+    "page": "Field",
+    "href": "/docs/components/field",
+    "id": "horizontal",
+    "title": "Ngang và nhóm"
+  },
+  {
+    "page": "Field",
+    "href": "/docs/components/field",
+    "id": "disabled",
+    "title": "Khoá"
+  },
+  {
     "page": "Icon button",
     "href": "/docs/components/icon-button",
     "id": "installation",
