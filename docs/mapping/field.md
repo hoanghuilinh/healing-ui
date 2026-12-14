@@ -34,6 +34,7 @@
 
 - Khung dọc, gap 6 (`spacing-sm`) theo Figma.
 - FieldError hiện khi Field có `invalid`, khi ô không qua kiểm tra của trình duyệt hoặc `validate`, hoặc theo `match`.
+- `FieldDescription aside` (thêm 14/12/2026 cho Input group mục 15): phần canh phải cùng hàng gợi ý, ví dụ bộ đếm ký tự (Figma Input `showCharacterCounter`). Nằm trong phần mô tả nên được đọc kèm; bộ đếm tự đặt `aria-live="polite"` khi gần chạm giới hạn.
 - Khi FieldError đang hiện, FieldDescription được gỡ khỏi trang (dòng lỗi thay chỗ, như Figma). Không ẩn bằng CSS: aria-describedby vẫn đọc phần tử bị ẩn. `keepDescription` để giữ.
 
 ## Khác shadcn

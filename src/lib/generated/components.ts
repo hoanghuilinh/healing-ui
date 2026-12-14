@@ -813,10 +813,20 @@ export const COMPONENTS: readonly ComponentEntry[] = [
       "Input addon",
       "Input Group"
     ],
-    "keywords": [],
+    "keywords": [
+      "ô có icon",
+      "tiền tố",
+      "hậu tố",
+      "prefix",
+      "suffix",
+      "nút trong ô",
+      "hiện mật khẩu",
+      "nút xoá trong ô",
+      "đơn vị"
+    ],
     "category": "Forms",
     "group": "components",
-    "hasPage": false
+    "hasPage": true
   },
   {
     "name": "Input OTP",

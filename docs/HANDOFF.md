@@ -14,12 +14,12 @@ Linh chuyển sang tài khoản Claude khác vì tài khoản cũ hết token. M
 
 **Trạng thái lúc chuyển:**
 - Không còn PR mở; main ở bản sau PR #48 (cộng PR bàn giao này).
-- Component trên website: 7 Stable (Button, Badge, Badge group, Badge duo, Dot, Count badge, Status badge), 7 Aligned (Icon button, Icon button group, Label, Spinner, Separator, Input, Field).
+- Component trên website: 7 Stable (Button, Badge, Badge group, Badge duo, Dot, Count badge, Status badge), 7 Aligned (Icon button, Icon button group, Label, Spinner, Separator, Input, Field). Tài khoản mới đã nhận bàn giao 14/12/2026 và thêm Input group (Aligned thứ 8).
 - Figma: đợt Code sync mới nhất CS-048 (Field, .Hint text). Lần quét `figma:scan` cuối: ok, 15 link docs, 124 set có dòng "Từ khoá".
 - Quyết định đã duyệt nhưng chưa code: Input group (`docs/mapping/input-group.md`, mục 10 đến 16 của trang so sánh).
 
 **Việc tiếp theo, theo thứ tự:**
-1. Input group (đã duyệt): code theo `docs/mapping/input-group.md`, rồi Figma dòng `Code:` cho Input (8 type là Input group).
+1. Input group: đã code ở tài khoản mới (14/12/2026, nhánh `claude/input-group`, xem `docs/progress.md`). Đã thêm `FieldDescription aside` (bộ đếm ký tự, mục 15) và prop `disabled` ở nhóm (Linh duyệt). Còn: Figma dòng `Code:` cho Input (8 type là Input group) sau khi trang lên site.
 2. Checkbox (P0): ví dụ "Ngang và nhóm" trên trang Field đang dùng checkbox của trình duyệt; có Checkbox thì đổi sang component thật. Bắt đầu bằng trang so sánh (A11 bước 1 đến 3), chờ Linh duyệt.
 3. Tiếp theo phụ thuộc trong bảng `docs/mapping/component-mapping.md` (cột ưu tiên P0, P1): Link, Textarea, Select, Tooltip, Kbd...
 

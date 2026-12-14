@@ -182,6 +182,30 @@
       ]
     },
     {
+      "name": "input-group",
+      "type": "registry:ui",
+      "title": "Input group",
+      "description": "Ô nhập có icon, tiền tố, hậu tố, nút: InputGroup (size), InputGroupInput, InputGroupTextarea, InputGroupAddon (align, segment), InputGroupText, InputGroupButton (inline, segment); icon lỗi tự hiện.",
+      "dependencies": [
+        "@base-ui/react",
+        "@healing-icons/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/icon-button"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/input-group",
+      "files": [
+        {
+          "path": "registry/healing/ui/input-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "separator",
       "type": "registry:ui",
       "title": "Separator",

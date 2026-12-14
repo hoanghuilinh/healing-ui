@@ -112,6 +112,8 @@ type FieldDescriptionBaseProps = Omit<FieldPrimitive.Description.Props, "classNa
   size?: HintSize
   /** Giữ dòng gợi ý khi Field có FieldError đang hiện (mặc định ẩn, dòng lỗi thay chỗ như Figma). */
   keepDescription?: boolean
+  /** Phần canh phải cùng hàng, ví dụ bộ đếm ký tự "12/280" (Figma showCharacterCounter). Được đọc kèm gợi ý. */
+  aside?: React.ReactNode
 }
 
 /** tone khác default luôn có icon (không chỉ dựa vào màu, WCAG 1.4.1); on-brand chỉ đi với tone default. */
@@ -136,6 +138,7 @@ function FieldDescription({
   icon,
   surface = "default",
   keepDescription,
+  aside,
   children,
   ...props
 }: FieldDescriptionProps) {
@@ -156,6 +159,11 @@ function FieldDescription({
     >
       {showIcon && <HintIcon icon={t.Icon} className={onBrand ? "text-tertiary-on-brand" : t.icon} />}
       <span>{children}</span>
+      {aside != null && (
+        <span data-slot="field-description-aside" className="ml-auto shrink-0 pl-md tabular-nums">
+          {aside}
+        </span>
+      )}
     </FieldPrimitive.Description>
   )
 }
