@@ -880,6 +880,96 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Nhiều dòng"
   },
   {
+    "page": "Kbd",
+    "href": "/docs/components/kbd",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Kbd",
+    "href": "/docs/components/kbd",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Kbd",
+    "href": "/docs/components/kbd",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Kbd",
+    "href": "/docs/components/kbd",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Kbd",
+    "href": "/docs/components/kbd",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Kbd",
+    "href": "/docs/components/kbd",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Kbd",
+    "href": "/docs/components/kbd",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Kbd",
+    "href": "/docs/components/kbd",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Kbd",
+    "href": "/docs/components/kbd",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Kbd",
+    "href": "/docs/components/kbd",
+    "id": "basic",
+    "title": "Phím"
+  },
+  {
+    "page": "Kbd",
+    "href": "/docs/components/kbd",
+    "id": "size",
+    "title": "Size"
+  },
+  {
+    "page": "Kbd",
+    "href": "/docs/components/kbd",
+    "id": "group",
+    "title": "Tổ hợp phím"
+  },
+  {
+    "page": "Kbd",
+    "href": "/docs/components/kbd",
+    "id": "mod",
+    "title": "Theo hệ điều hành"
+  },
+  {
+    "page": "Kbd",
+    "href": "/docs/components/kbd",
+    "id": "button",
+    "title": "Trong nút"
+  },
+  {
+    "page": "Kbd",
+    "href": "/docs/components/kbd",
+    "id": "input-group",
+    "title": "Trong Input group"
+  },
+  {
     "page": "Label",
     "href": "/docs/components/label",
     "id": "installation",

@@ -31,4 +31,4 @@
 - Icon lỗi: luôn có trong DOM, chỉ hiện khi ô có `aria-invalid` hoặc Field cha lỗi; ẩn với ô `type=password` và khi có addon block.
 - InputGroupTextarea là thẻ textarea thường (Healing chưa có Textarea); khi có Textarea thì đổi sang dùng chung style.
 - Bộ đếm ký tự (mục 15): `FieldDescription` prop `aside`, ví dụ "Bộ đếm ký tự" trên trang (aria-live polite khi còn 10 ký tự).
-- Chưa làm: dropdown và số điện thoại (chờ Select), Help icon (chờ Tooltip), phím tắt (chờ Kbd).
+- Chưa làm: dropdown và số điện thoại (chờ Select), Help icon (chờ Tooltip). Phím tắt: đã dùng Kbd (14/12/2026).

@@ -1,0 +1,123 @@
+"use client"
+
+import * as React from "react"
+import { ArrowDownIcon, ArrowLeftIcon, ArrowRightIcon, ArrowUpIcon } from "@healing-icons/react"
+import { cva } from "class-variance-authority"
+
+import { cn } from "@/registry/healing/lib/utils"
+
+// Kbd theo Figma Kbd 16465:4201 (docs/mapping/kbd.md, Linh duyệt trang so sánh 10 mục 14/12/2026).
+// Chỉ để nhìn: không bấm, không chọn. Ký hiệu phím có tên đọc ẩn (thẻ kbd không có vai trò nên không dùng aria-label).
+
+const kbdVariants = cva(
+  [
+    "inline-flex shrink-0 items-center justify-center gap-xxs rounded-xs font-sans font-medium whitespace-nowrap",
+    "text-quaternary inset-ring inset-ring-(--color-border-secondary) pointer-events-none select-none",
+  ],
+  {
+    variants: {
+      size: {
+        sm: "h-(--control-height-4xs) min-w-(--control-height-4xs) px-xs text-xs [&_svg]:size-3",
+        md: "h-(--control-height-3xs) min-w-(--control-height-3xs) px-sm text-sm [&_svg]:size-3.5",
+      },
+    },
+    defaultVariants: { size: "sm" },
+  }
+)
+
+type KbdSize = "sm" | "md"
+const KbdSizeContext = React.createContext<KbdSize | undefined>(undefined)
+
+/** Tên đọc cho ký hiệu phím thường gặp; ký hiệu hiện ra thì ẩn với trình đọc. */
+const KEY_NAMES: Record<string, string> = {
+  "⌘": "Command",
+  "⌥": "Option",
+  "⇧": "Shift",
+  "⌃": "Control",
+  "↵": "Enter",
+  "⏎": "Enter",
+  "⌫": "Backspace",
+  "⌦": "Delete",
+  "⇥": "Tab",
+  "⎋": "Escape",
+  "↑": "Mũi tên lên",
+  "↓": "Mũi tên xuống",
+  "←": "Mũi tên trái",
+  "→": "Mũi tên phải",
+}
+
+/** Mũi tên vẽ bằng icon HL (ký tự ↑↓←→ mỗi font vẽ một kiểu); cỡ 12 px (sm), 14 px (md). */
+const KEY_ICONS: Record<string, typeof ArrowUpIcon> = {
+  "↑": ArrowUpIcon,
+  "↓": ArrowDownIcon,
+  "←": ArrowLeftIcon,
+  "→": ArrowRightIcon,
+}
+
+function withKeyNames(node: React.ReactNode): React.ReactNode {
+  return React.Children.map(node, (child) => {
+    if (typeof child !== "string") return child
+    const parts = child.split(/([⌘⌥⇧⌃↵⏎⌫⌦⇥⎋↑↓←→])/u).filter(Boolean)
+    if (parts.length === 1 && !KEY_NAMES[parts[0]]) return child
+    return parts.map((p, i) =>
+      KEY_NAMES[p] ? (
+        <React.Fragment key={i}>
+          {KEY_ICONS[p] ? (
+            React.createElement(KEY_ICONS[p], { "aria-hidden": true })
+          ) : (
+            <span aria-hidden="true">{p}</span>
+          )}
+          <span className="sr-only">{`${KEY_NAMES[p]} `}</span>
+        </React.Fragment>
+      ) : (
+        p
+      )
+    )
+  })
+}
+
+const noop = () => () => {}
+// Máy Apple ghi ⌘, còn lại Ctrl. Trước khi hydrate ghi ⌘ (giống shadcn, nút Search của docs site).
+const isApple = () => /Mac|iPhone|iPad/.test(navigator.userAgent)
+
+/** true trên máy Apple (macOS, iOS, iPadOS); true khi render ở server. */
+function useIsApple() {
+  return React.useSyncExternalStore(noop, isApple, () => true)
+}
+
+type KbdProps = React.ComponentProps<"kbd"> & {
+  /** sm (mặc định): cao 20, Text xs · md: cao 24, Text sm. Trong KbdGroup lấy size của nhóm. */
+  size?: KbdSize
+  /** Phím bổ trợ theo hệ điều hành đứng trước children: ⌘ trên máy Apple, Ctrl ở máy khác. */
+  mod?: boolean
+}
+
+/** Một phím hoặc ký hiệu phím. Ký hiệu ⌘ ⌥ ⇧ ⌃ ↵ ⌫ và mũi tên tự có tên đọc; mũi tên hiện bằng icon HL. */
+function Kbd({ className, size, mod, children, ...props }: KbdProps) {
+  const groupSize = React.useContext(KbdSizeContext)
+  const s = size ?? groupSize ?? "sm"
+  const apple = useIsApple()
+  return (
+    <kbd data-slot="kbd" data-size={s} className={cn(kbdVariants({ size: s }), className)} {...props}>
+      {mod && (apple ? withKeyNames("⌘") : children != null ? "Ctrl " : "Ctrl")}
+      {withKeyNames(children)}
+    </kbd>
+  )
+}
+
+type KbdGroupProps = React.ComponentProps<"kbd"> & {
+  /** Truyền xuống các Kbd bên trong. */
+  size?: KbdSize
+}
+
+/** Tổ hợp phím: kbd bọc nhiều Kbd, cách 4 px (spacing-xs). */
+function KbdGroup({ className, size, ...props }: KbdGroupProps) {
+  return (
+    <KbdSizeContext.Provider value={size}>
+      <kbd data-slot="kbd-group" className={cn("inline-flex items-center gap-xs", className)} {...props} />
+    </KbdSizeContext.Provider>
+  )
+}
+
+export { Kbd, KbdGroup, kbdVariants, useIsApple }
+export type { KbdProps, KbdGroupProps }

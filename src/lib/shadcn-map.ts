@@ -77,3 +77,9 @@ export const CHECKBOX_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ["<Checkbox aria-invalid />", "<Checkbox aria-invalid />", "Đã chọn thì nền đỏ error-solid như Figma"],
   ['<Field orientation="horizontal"><Checkbox /><FieldLabel /></Field>', '<Field orientation="horizontal"><Checkbox /><FieldLabel /></Field>', "Giống nhau; ô tự canh dòng nhãn đầu khi có FieldContent"],
 ]
+
+export const KBD_SHADCN_MAP: readonly ShadcnMapRow[] = [
+  ["<Kbd>⌘</Kbd>", "<Kbd>⌘</Kbd>", "Ký hiệu tự có tên đọc (Command)"],
+  ["<KbdGroup>…</KbdGroup>", '<KbdGroup size="md">…</KbdGroup>', "Có size sm, md truyền xuống các Kbd"],
+  ['{isMac ? "⌘" : "Ctrl"} tự viết', "<Kbd mod>K</Kbd>", "Tự đổi ⌘ và Ctrl theo hệ điều hành"],
+]

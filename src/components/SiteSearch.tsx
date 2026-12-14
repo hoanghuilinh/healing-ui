@@ -9,20 +9,17 @@ import {
   useMemo,
   useRef,
   useState,
-  useSyncExternalStore,
 } from "react"
 
 import { searchDocs, type SearchHit } from "@/lib/search"
 import { cn } from "@/registry/healing/lib/utils"
+import { Kbd } from "@/registry/healing/ui/kbd"
 
 // Search Cmd+K (CLAUDE.md A12). Tìm theo tên, tên khác (alias) và từ khoá theo việc trong bảng mapping, kể cả component "Coming soon".
 // Mẫu APG "combobox có listbox": focus nằm ở ô nhập, mũi tên đổi mục đang chọn (aria-activedescendant), Enter mở trang.
-const subscribe = () => () => {}
-// Nhãn phím tắt theo hệ điều hành: máy Apple ghi ⌘K, còn lại Ctrl K. Trước khi hydrate ghi ⌘K (giống shadcn).
-const isApple = () => /Mac|iPhone|iPad/.test(navigator.userAgent)
+// Nhãn phím tắt theo hệ điều hành (Kbd mod): máy Apple ghi ⌘K, còn lại Ctrl K.
 
 export function SiteSearch() {
-  const apple = useSyncExternalStore(subscribe, isApple, () => true)
   const router = useRouter()
   const [open, setOpen] = useState(false)
   const [query, setQuery] = useState("")
@@ -105,9 +102,9 @@ export function SiteSearch() {
       >
         <MagnifierIcon aria-hidden className="size-4" />
         <span className="max-desktop:sr-only">Tìm component…</span>
-        <kbd aria-hidden className="rounded-xs border border-secondary px-xs font-sans text-xs max-desktop:hidden">
-          {apple ? "⌘K" : "Ctrl K"}
-        </kbd>
+        <Kbd mod aria-hidden="true" className="max-desktop:hidden">
+          K
+        </Kbd>
       </Dialog.Trigger>
       <Dialog.Portal>
         <Dialog.Backdrop className="fixed inset-0 z-50 bg-overlay/70 transition-opacity data-ending-style:opacity-0 data-starting-style:opacity-0" />
