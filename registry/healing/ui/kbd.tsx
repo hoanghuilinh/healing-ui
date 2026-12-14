@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import { ArrowDownIcon, ArrowLeftIcon, ArrowRightIcon, ArrowUpIcon } from "@healing-icons/react"
 import { cva } from "class-variance-authority"
 
 import { cn } from "@/registry/healing/lib/utils"
@@ -45,6 +46,14 @@ const KEY_NAMES: Record<string, string> = {
   "→": "Mũi tên phải",
 }
 
+/** Mũi tên vẽ bằng icon HL (ký tự ↑↓←→ mỗi font vẽ một kiểu); cỡ 12 px (sm), 14 px (md). */
+const KEY_ICONS: Record<string, typeof ArrowUpIcon> = {
+  "↑": ArrowUpIcon,
+  "↓": ArrowDownIcon,
+  "←": ArrowLeftIcon,
+  "→": ArrowRightIcon,
+}
+
 function withKeyNames(node: React.ReactNode): React.ReactNode {
   return React.Children.map(node, (child) => {
     if (typeof child !== "string") return child
@@ -53,7 +62,11 @@ function withKeyNames(node: React.ReactNode): React.ReactNode {
     return parts.map((p, i) =>
       KEY_NAMES[p] ? (
         <React.Fragment key={i}>
-          <span aria-hidden="true">{p}</span>
+          {KEY_ICONS[p] ? (
+            React.createElement(KEY_ICONS[p], { "aria-hidden": true })
+          ) : (
+            <span aria-hidden="true">{p}</span>
+          )}
           <span className="sr-only">{`${KEY_NAMES[p]} `}</span>
         </React.Fragment>
       ) : (
@@ -79,7 +92,7 @@ type KbdProps = React.ComponentProps<"kbd"> & {
   mod?: boolean
 }
 
-/** Một phím hoặc ký hiệu phím. Ký hiệu ⌘ ⌥ ⇧ ⌃ ↵ ⌫ và mũi tên tự có tên đọc. */
+/** Một phím hoặc ký hiệu phím. Ký hiệu ⌘ ⌥ ⇧ ⌃ ↵ ⌫ và mũi tên tự có tên đọc; mũi tên hiện bằng icon HL. */
 function Kbd({ className, size, mod, children, ...props }: KbdProps) {
   const groupSize = React.useContext(KbdSizeContext)
   const s = size ?? groupSize ?? "sm"

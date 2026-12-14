@@ -233,6 +233,7 @@
       "title": "Kbd",
       "description": "Phím và tổ hợp phím: Kbd (size sm, md; mod tự hiện ⌘ trên máy Apple, Ctrl ở máy khác; ký hiệu phím có tên đọc), KbdGroup.",
       "dependencies": [
+        "@healing-icons/react",
         "class-variance-authority"
       ],
       "registryDependencies": [

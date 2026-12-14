@@ -28,6 +28,10 @@ test("kbd: ký hiệu có tên đọc ẩn, ký hiệu hiện ra aria-hidden, kh
   await expect(shift.locator(".sr-only")).toHaveText(/Shift/)
   expect(await page.locator("[data-slot=kbd][aria-label]").count()).toBe(0)
   await expect(page.locator("main")).toContainText("Mũi tên lên")
+  // Mũi tên là icon HL 12 px (size sm), không phải ký tự.
+  const up = sec.locator("[data-slot=kbd]", { hasText: "Mũi tên lên" })
+  expect(await up.locator("svg").evaluate((e) => e.getBoundingClientRect().width)).toBe(12)
+  expect(await up.textContent()).not.toContain("↑")
 })
 
 test("kbd: mod hiện Ctrl ở máy không phải Apple", async ({ page }) => {

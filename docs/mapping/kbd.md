@@ -15,7 +15,7 @@
 | 5 | Chữ | font chữ thường (sans), Medium. |
 | 6 | Tên đọc | Ký hiệu ⌘ ⌥ ⇧ ⌃ ↵ ⌫ và mũi tên có tên đọc ẩn, ký hiệu hiện ra aria-hidden. Không aria-label trên kbd. Thêm ⏎ ⌦ ⇥ ⎋. |
 | 7 | Trong Tooltip | Làm cùng Tooltip (P1): kiểu trên nền tối, đề xuất biến thể Figma. |
-| 8 | Icon | Cho phép icon @healing-icons/react 12 px (sm) · 14 px (md). |
+| 8 | Icon | Cho phép icon @healing-icons/react 12 px (sm) · 14 px (md). Ký tự ↑ ↓ ← → tự hiện bằng `ArrowUpIcon`, `ArrowDownIcon`, `ArrowLeftIcon`, `ArrowRightIcon` (Linh duyệt 14/12/2026: font khác nhau vẽ mũi tên khác nhau; bộ HL đã có sẵn, không cần thêm icon). |
 | 9 | Không bấm, không chọn | `pointer-events-none select-none`. |
 | 10 | Dùng ngay | Ví dụ tìm kiếm của Input group và nút Search của docs site dùng Kbd; ảnh so lấy lại từ CI. |
 | 11 | ⌘ hoặc Ctrl (Linh thêm) | Prop `mod`: ⌘ trên máy Apple (macOS, iOS, iPadOS), Ctrl ở máy khác; trước khi trang tải xong hiện ⌘ (như shadcn). Hook `useIsApple` xuất kèm. |
