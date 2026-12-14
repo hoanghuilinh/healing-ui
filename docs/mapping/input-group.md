@@ -1,0 +1,23 @@
+# Input group: bảng ánh xạ (A11 bước 1 đến 3), chưa code
+
+Đọc 8 type có phần đi kèm của [Input 1090:57817](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1090-57817) ngày 14/12/2026 (type default là `Input`, đã code). Thuộc tính Figma liên quan: `type` password · payment-input · phone-number · leading-dropdown · leading-text · trailing-button · trailing-dropdown · search; `showIconLeading` + `icon`, `leadingText`, `leadingDropdownValue`, `trailingDropdownValue`, `showClear`, `showCharacterCounter` + `counter`, `showShortcut` + `shortcut`, `showInputHelpIcon`, slot `trailing`.
+
+**Trạng thái: đã duyệt, chưa code.** Linh duyệt trang so sánh "Field và Input group" 14/12/2026 (16 mục; mục 1 đến 9 là Field, đã code ở PR #47; mục 10 đến 16 dưới đây). Trang so sánh là artifact riêng của tài khoản cũ: https://claude.ai/artifact/RmZXdaUEpCMVrGbLbotEkS. Nội dung đã duyệt chép đủ ở đây, không cần mở trang đó.
+
+## Quyết định đã duyệt (mục 10 đến 16)
+
+| # | Mục | Quyết định |
+|---|---|---|
+| 10 | Cấu trúc | Như shadcn: `InputGroup` vẽ viền, bóng, vòng focus (chung token với Input; focus bằng `has-[:focus]`), Input bên trong bỏ viền. Đủ 6 phần: `InputGroup`, `InputGroupInput`, `InputGroupTextarea`, `InputGroupAddon` (align inline-start · inline-end · block-start · block-end), `InputGroupText`, `InputGroupButton`. `size` đặt ở InputGroup (xs đến lg như Input) truyền xuống ô, chữ, nút. Một component cho cả 8 type (type nào cũng là ghép addon). |
+| 11 | Icon, chữ đầu cuối | Icon: `<InputGroupAddon><MagnifierIcon /></InputGroupAddon>`, icon HL 16 hoặc 20 theo size, màu `fg-quaternary`, aria-hidden. leading-text: `InputGroupText` trong addon `variant="segment"` (vạch ngăn và nền như Figma). payment-input là ví dụ trong docs (icon thẻ), không thành prop. |
+| 12 | Nút trong ô | `InputGroupButton` là Button hoặc Icon button của Healing, size tự theo InputGroup. Hai kiểu: nút nằm trong ô (hierarchy tertiary) và nút dính cạnh phải (`variant="segment"`, như Figma trailing-button). |
+| 13 | Password, search | Không làm PasswordInput, SearchInput riêng; docs có hai ví dụ chép được. Nút mắt: Icon button `aria-pressed`, tên "Hiện mật khẩu", icon eye, eye-slash. search: `type="search"`, nút xoá là Icon button "Xoá" chỉ hiện khi có chữ. Phím tắt chờ Kbd (P2): tạm là chữ thường trong InputGroupText. |
+| 14 | Dropdown, số điện thoại | leading-dropdown, trailing-dropdown, phone-number để sau khi có Select: lúc đó thêm ví dụ, không đổi API. figma-map đã ghi "chờ Select". |
+| 15 | Nút xoá, bộ đếm, Help icon | Nút xoá: ví dụ dùng InputGroupButton (mục 13). Bộ đếm ký tự: ở hàng gợi ý của Field, không nằm trong ô; cần thêm chỗ bên phải cho `FieldDescription` (prop `aside`, chưa làm ở PR #47), `aria-live="polite"` khi gần chạm giới hạn. Help icon trong ô chờ Tooltip (P1). |
+| 16 | Lỗi | InputGroup đổi viền, vòng focus khi ô bên trong có `aria-invalid` hoặc Field lỗi, như Input. Icon circle-warning (`fg-error-secondary`, aria-hidden) tự hiện cuối ô khi lỗi như Figma; type password không hiện để chừa nút mắt. Lỗi vẫn đọc từ FieldError. |
+
+## Ghi chú khi code
+
+- Input bên trong group: dùng lại `inputVariants` (registry/healing/ui/input.tsx) nhưng bỏ viền, bóng, vòng focus; group nhận các trạng thái đó (hover, focus, `aria-invalid`, `in-data-invalid`, disabled, read-only).
+- Icon chỉ từ `@healing-icons/react` (đã có: `MagnifierIcon`, `EyeIcon`, `EyeSlashIcon`, `CircleXmarkIcon`, `LockIcon`, `CreditCardIcon`, `CircleWarningIcon`).
+- Theo A11: code, trang `/docs/components/input-group`, `tests/input-group.spec.ts`, mục so ảnh, registry, CHANGELOG, figma-map; sau khi trang lên site: Figma dòng `Code:` cho Input (nói 8 type là Input group, link trang mới), một đợt CS.
