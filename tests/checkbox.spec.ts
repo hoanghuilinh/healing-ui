@@ -115,3 +115,22 @@ test("checkbox: chọn tất cả chuyển chưa chọn, một phần, đã ch�
   await all.click()
   await expect(page.getByRole("checkbox", { name: "Ứng dụng iOS", exact: true })).toHaveAttribute("aria-checked", "false")
 })
+
+test("checkbox: ô cách chữ 8 px ở sm, 12 px ở md, lg; mô tả cùng cỡ chữ với nhãn", async ({ page }) => {
+  await page.goto(PAGE)
+  const fields = sec(page, "description").locator("[data-slot=field]")
+  const got = await fields.evaluateAll((els) =>
+    els.map((f) => {
+      const box = f.querySelector("[data-slot=checkbox]")!.getBoundingClientRect()
+      const txt = f.querySelector("[data-slot=field-content]")!.getBoundingClientRect()
+      const label = getComputedStyle(f.querySelector("[data-slot=field-label]")!).fontSize
+      const desc = getComputedStyle(f.querySelector("[data-slot=field-description]")!).fontSize
+      return [txt.left - box.right, label === desc]
+    })
+  )
+  expect(got).toEqual([
+    [8, true],
+    [12, true],
+    [12, true],
+  ])
+})

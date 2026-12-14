@@ -20,6 +20,8 @@ import {
 export const metadata: Metadata = { title: "Checkbox" }
 
 const SIZES = ["sm", "md", "lg"] as const
+// Mô tả cùng cỡ với nhãn (Figma Checkbox text=true: Text sm, md, lg) = size md, lg, xl của Field.
+const HINT_SIZE = { sm: "md", md: "lg", lg: "xl" } as const
 
 const PROPS = [
   ["size", "sm · md · lg: ô 16, 20, 24 px; icon 12, 14, 16 px", "sm"],
@@ -101,10 +103,10 @@ export default function CheckboxPage() {
             </div>
           </Section>
 
-          <Section level={3} id="description" title="Có mô tả" note="FieldContent gom nhãn và mô tả; ô tự canh giữa dòng nhãn đầu.">
+          <Section level={3} id="description" title="Có mô tả" note="FieldContent gom nhãn và mô tả; ô tự canh giữa dòng nhãn đầu. Mô tả cùng cỡ với nhãn: Field size md, lg, xl cho ô sm, md, lg; ô md, lg cách chữ 12 px.">
             <FieldGroup className="max-w-96 gap-xl">
               {SIZES.map((size) => (
-                <Field key={size} orientation="horizontal">
+                <Field key={size} orientation="horizontal" size={HINT_SIZE[size]}>
                   <Checkbox size={size} defaultChecked={size === "sm"} />
                   <FieldContent>
                     <FieldLabel size={size}>Nhận bản tin ({size})</FieldLabel>
