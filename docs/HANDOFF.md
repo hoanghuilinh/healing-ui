@@ -19,12 +19,14 @@ Linh chuyển sang tài khoản Claude khác vì tài khoản cũ hết token. M
 - Quyết định đã duyệt nhưng chưa code: Input group (`docs/mapping/input-group.md`, mục 10 đến 16 của trang so sánh).
 
 **Việc tiếp theo, theo thứ tự:**
-1. Input group: đã code ở tài khoản mới (14/12/2026, nhánh `claude/input-group`, xem `docs/progress.md`). Đã thêm `FieldDescription aside` (bộ đếm ký tự, mục 15) và prop `disabled` ở nhóm (Linh duyệt). Còn: Figma dòng `Code:` cho Input (8 type là Input group) sau khi trang lên site.
-2. Checkbox (P0): ví dụ "Ngang và nhóm" trên trang Field đang dùng checkbox của trình duyệt; có Checkbox thì đổi sang component thật. Bắt đầu bằng trang so sánh (A11 bước 1 đến 3), chờ Linh duyệt.
+1. Input group: đã code ở tài khoản mới (14/12/2026, nhánh `claude/input-group`, xem `docs/progress.md`). Đã thêm `FieldDescription aside` (bộ đếm ký tự, mục 15) và prop `disabled` ở nhóm (Linh duyệt). PR #50 đã merge; Figma CS-049 xong (dòng `Code:` của Input, link trang Input group).
+2. Checkbox (P0): trang so sánh 16 mục đã làm (https://claude.ai/artifact/CCkXWpHwqrPpouTJKEt2Rg), chờ Linh duyệt. Có Checkbox thì ví dụ "Ngang và nhóm" trên trang Field đổi sang component thật.
+2b. Kbd (P1, Linh duyệt làm ngay sau Checkbox): trang so sánh 10 mục (https://claude.ai/artifact/1sFg5QfHgShUMnUR3n5zgi), chờ duyệt. Có Kbd thì ⌘K ở ví dụ tìm kiếm Input group và nút Search của docs site dùng Kbd.
+2c. Publish thư viện Figma: Linh duyệt gom CS-044 đến CS-049 và đợt Checkbox vào một lần publish.
 3. Tiếp theo phụ thuộc trong bảng `docs/mapping/component-mapping.md` (cột ưu tiên P0, P1): Link, Textarea, Select, Tooltip, Kbd...
 
 **Artifact của tài khoản cũ (tài khoản mới không mở được, trừ khi Linh chia sẻ):**
-- Trang tiến độ "Healing UI tiến độ": https://claude.ai/artifact/18SMkb6EUTBHC6xuL3BY53. Tài khoản mới tạo trang tiến độ mới (cùng cấu trúc: link website, lộ trình 5 giai đoạn, chuỗi PR, component, việc chờ Linh) và ghi link mới vào `docs/progress.md`.
+- Trang tiến độ "Healing UI tiến độ" cũ: https://claude.ai/artifact/18SMkb6EUTBHC6xuL3BY53. Tài khoản mới đã tạo trang mới 14/12/2026: https://claude.ai/artifact/YbbT9qSgqp3fkfZdzVkLxx (link cũng ở `docs/progress.md`).
 - Trang so sánh đã duyệt: Input (Jo3P4LngAM5Smws8F4qnYF), Field và Input group (RmZXdaUEpCMVrGbLbotEkS), Separator (Bn3vxAVAjsPrRQYSiNRTzB). Kết quả đã chép vào `docs/mapping/<component>.md`, không cần mở lại.
 
 **Cách làm việc đã quen (giữ nguyên):**
