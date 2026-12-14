@@ -23,7 +23,7 @@ Linh chuyển sang tài khoản Claude khác vì tài khoản cũ hết token. M
 2. Checkbox (P0): Linh duyệt trang so sánh 16 mục 14/12/2026 (https://claude.ai/artifact/CCkXWpHwqrPpouTJKEt2Rg, chép vào `docs/mapping/checkbox.md`). Đã code ở nhánh `claude/checkbox` (Aligned), trang Field dùng Checkbox thật. Figma CS-050 gộp với Kbd.
 2b. Kbd (P1): Linh duyệt trang so sánh 10 mục 14/12/2026 (https://claude.ai/artifact/1sFg5QfHgShUMnUR3n5zgi) và thêm: tự hiện ⌘ trên Mac, Ctrl ở máy khác. Đã code ở nhánh `claude/kbd` (Aligned, prop `mod`); nút Search docs site và ví dụ tìm kiếm Input group dùng Kbd. Sau merge: Figma CS-050 gộp dòng `Code:` của Checkbox và Kbd. Có Kbd thì ⌘K ở ví dụ tìm kiếm Input group và nút Search của docs site dùng Kbd.
 2c. Publish thư viện Figma: Linh duyệt gom CS-044 đến CS-049 và đợt Checkbox vào một lần publish.
-2d. Textarea (P0, Linh duyệt làm ngay sau Kbd): trang so sánh (Figma Textarea 1238:278) rồi code; InputGroupTextarea dùng chung style.
+2d. Textarea (P0, Linh duyệt làm ngay sau Kbd): trang so sánh 13 mục đã làm 14/12/2026 (https://claude.ai/artifact/1qXCvvmVg3ZqiHnKp3GkmH), chờ Linh duyệt rồi code; InputGroupTextarea dùng chung style.
 3. Tiếp theo phụ thuộc trong bảng `docs/mapping/component-mapping.md` (cột ưu tiên P0, P1): Link, Textarea, Select, Tooltip, Kbd...
 
 **Artifact của tài khoản cũ (tài khoản mới không mở được, trừ khi Linh chia sẻ):**
