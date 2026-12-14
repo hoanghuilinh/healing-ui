@@ -13,7 +13,7 @@
 | 3 | Chưa chọn | Nền `bg-primary`, viền 1 px `border-control` (inset-ring), hover `border-control-hover`. |
 | 4 | Đã chọn | Nền `bg-brand-control` (hover `-hover`), icon `fg-on-brand-control`, bóng `shadow-xs-skeuomorphic`. |
 | 5 | Indeterminate | Prop `indeterminate` của Base UI, icon `MinusIcon`; aria-checked mixed. |
-| 6 | Icon | `CheckIcon`, `MinusIcon` của @healing-icons/react. Nét có thể khác vector Figma: kiểm bằng mắt ở trang duyệt Figma và code trước khi lên Stable. |
+| 6 | Icon | `CheckIcon`, `MinusIcon` của @healing-icons/react. Trang duyệt Figma và code (14/12/2026) cho thấy nét mặc định mảnh hơn Figma: đặt `strokeWidth` 2,5 · 2,57 · 2,7 (đơn vị viewBox 18 của @healing-icons) cho sm · md · lg, bằng nét 1,67 · 2 · 2,4 px của Figma. Không cần icon riêng. |
 | 7 | Focus | `shadow-focus-ring` chỉ khi dùng phím (`focus-visible`); khác Input vì bấm chuột đã thấy kết quả. |
 | 8 | Lỗi | `aria-invalid` hoặc Field cha lỗi. Chưa chọn: viền `border-error` (hover `-hover`), focus `focus-ring-error`. Đã chọn: nền `bg-error-solid`, icon `fg-white`. |
 | 9 | Khoá | Cả ô mờ 50%; chưa chọn nền `bg-tertiary`. Nhãn không mờ. |

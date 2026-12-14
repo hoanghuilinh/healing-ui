@@ -48,6 +48,9 @@ const checkboxVariants = cva(
   }
 )
 
+// Nét icon theo Figma (1,67 · 2 · 2,4 px trên icon 12 · 14 · 16 px), đổi sang đơn vị viewBox 18 của @healing-icons.
+const STROKE = { sm: 2.5, md: 2.57, lg: 2.7 } as const
+
 type CheckboxProps = Omit<CheckboxPrimitive.Root.Props, "className"> & {
   className?: string
   /** sm (mặc định, như Figma) · md · lg: ô 16, 20, 24 px. */
@@ -70,8 +73,8 @@ function Checkbox({ className, size = "sm", ...props }: CheckboxProps) {
         data-slot="checkbox-indicator"
         className="flex items-center justify-center text-fg-on-brand-control group-aria-invalid/checkbox:text-fg-white group-data-invalid/checkbox:text-fg-white"
       >
-        <CheckIcon aria-hidden="true" className="group-data-indeterminate/checkbox:hidden" />
-        <MinusIcon aria-hidden="true" className="hidden group-data-indeterminate/checkbox:block" />
+        <CheckIcon aria-hidden="true" strokeWidth={STROKE[size]} className="group-data-indeterminate/checkbox:hidden" />
+        <MinusIcon aria-hidden="true" strokeWidth={STROKE[size]} className="hidden group-data-indeterminate/checkbox:block" />
       </CheckboxPrimitive.Indicator>
     </CheckboxPrimitive.Root>
   )
