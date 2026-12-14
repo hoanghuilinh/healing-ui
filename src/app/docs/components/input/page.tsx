@@ -4,6 +4,7 @@ import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
 import { INPUT_SHADCN_MAP } from "@/lib/shadcn-map"
+import { Field, FieldDescription, FieldError, FieldLabel } from "@/registry/healing/ui/field"
 import { Input } from "@/registry/healing/ui/input"
 import { Label } from "@/registry/healing/ui/label"
 
@@ -21,11 +22,13 @@ const PROPS = [
   ["onValueChange", "(value: string) => void: Base UI, gọi khi giá trị đổi", "không có"],
 ] as const
 
-const CODE = `import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
+const CODE = `import { Field, FieldLabel } from "@/components/ui/field"
+import { Input } from "@/components/ui/input"
 
-<Label htmlFor="email">Email</Label>
-<Input id="email" type="email" placeholder="olivia@untitledui.com" />`
+<Field>
+  <FieldLabel>Email</FieldLabel>
+  <Input type="email" placeholder="olivia@untitledui.com" />
+</Field>`
 
 const COMPARE: readonly ComparisonItem[] = [
   ["input", "ô nhập một dòng, không icon, không nút."],
@@ -48,8 +51,8 @@ export default function InputPage() {
       figmaNodeId="1090-57817"
       description={
         <p>
-          Ô nhập một dòng: chữ, email, mật khẩu, số điện thoại. Chỉ là thẻ input; nhãn dùng Label, chữ gợi ý
-          và lỗi đặt ngoài (sau này là Field), icon và nút dùng Input group.
+          Ô nhập một dòng: chữ, email, mật khẩu, số điện thoại. Chỉ là thẻ input; nhãn, chữ gợi ý và lỗi dùng
+          Field, icon và nút dùng Input group.
         </p>
       }
       usage={CODE}
@@ -57,8 +60,8 @@ export default function InputPage() {
         <>
           <li>Luôn có nhãn: Label nối bằng htmlFor. Placeholder không thay cho nhãn (mất khi gõ, độ tương phản thấp).</li>
           <li>
-            Lỗi: đặt aria-invalid và aria-describedby trỏ tới chữ lỗi; màu viền chỉ để nhìn. Trong Field đang lỗi
-            (data-invalid) viền tự đổi màu.
+            Lỗi: đặt Input trong Field có invalid và FieldError (tự nối aria-invalid, aria-describedby); ngoài Field thì
+            tự đặt aria-invalid và aria-describedby. Màu viền chỉ để nhìn.
           </li>
           <li>Focus hiện cả khi bấm chuột (vòng 2px border-brand cùng bóng focus-ring), không chỉ khi dùng phím.</li>
           <li>readOnly vẫn focus và chép được, trình đọc màn hình báo chỉ đọc; disabled bỏ qua khi Tab.</li>
@@ -104,18 +107,11 @@ export default function InputPage() {
                 <Label htmlFor="st-readonly">Chỉ đọc</Label>
                 <Input id="st-readonly" readOnly defaultValue="olivia@untitledui.com" />
               </Row>
-              <Row>
-                <Label htmlFor="st-invalid">Lỗi</Label>
-                <Input
-                  id="st-invalid"
-                  aria-invalid
-                  aria-describedby="st-invalid-error"
-                  defaultValue="olivia@"
-                />
-                <p id="st-invalid-error" className="text-sm text-error-primary">
-                  Email chưa đúng định dạng.
-                </p>
-              </Row>
+              <Field invalid className="max-w-80">
+                <FieldLabel>Lỗi</FieldLabel>
+                <Input id="st-invalid" defaultValue="olivia@" />
+                <FieldError>Email chưa đúng định dạng.</FieldError>
+              </Field>
             </div>
           </Section>
 
@@ -123,24 +119,13 @@ export default function InputPage() {
             level={3}
             id="hint"
             title="Có nhãn và chữ gợi ý"
-            note="Chữ gợi ý nối bằng aria-describedby. Field (sắp làm) sẽ tự nối nhãn, gợi ý và lỗi."
+            note="Đặt Input trong Field: nhãn, gợi ý, lỗi tự nối với ô (xem trang Field)."
           >
-            <Row>
-              <Label htmlFor="hint-email" required>
-                Email
-              </Label>
-              <Input
-                id="hint-email"
-                type="email"
-                required
-                autoComplete="email"
-                aria-describedby="hint-email-desc"
-                placeholder="olivia@untitledui.com"
-              />
-              <p id="hint-email-desc" className="text-sm text-tertiary">
-                Dùng để đăng nhập và nhận hoá đơn.
-              </p>
-            </Row>
+            <Field className="max-w-80">
+              <FieldLabel required>Email</FieldLabel>
+              <Input type="email" required autoComplete="email" placeholder="olivia@untitledui.com" />
+              <FieldDescription>Dùng để đăng nhập và nhận hoá đơn.</FieldDescription>
+            </Field>
           </Section>
 
           <Section level={3} id="types" title="Kiểu dữ liệu" note="type quyết định bàn phím trên điện thoại và kiểm tra của trình duyệt.">

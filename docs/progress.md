@@ -4,9 +4,11 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 
 ## Đang chạy
 
-- Nhánh `claude/field`: Field (A11 bước 4 đến 7, Linh duyệt trang so sánh Field và Input group 16 mục 14/12/2026). Kế tiếp: Figma dòng `Code:` của Field, .Hint text sau khi trang lên site; trang Input, Label đổi gợi ý và lỗi viết tay sang FieldDescription, FieldError; rồi Input group.
+- Nhánh `claude/field-demos`: trang Input, Label đổi gợi ý và lỗi viết tay sang Field (Linh duyệt 14/12/2026). Song song: Figma dòng `Code:` của Field, .Hint text (CS-048) khi trang Field lên site. Kế tiếp: Input group.
 
 ## Chuỗi đã xong
+
+- 14/12/2026: #47 Field (.Hint text thành FieldDescription, FieldError); ảnh gốc 14 ảnh từ CI.
 
 - 14/12/2026: #46 ghi Figma CS-047 (figma-doc-links.json 13 link).
 

@@ -5,6 +5,7 @@ import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
 import { LABEL_SHADCN_MAP } from "@/lib/shadcn-map"
 import { Badge } from "@/registry/healing/ui/badge"
+import { Field, FieldError, FieldLabel } from "@/registry/healing/ui/field"
 import { Input } from "@/registry/healing/ui/input"
 import { Label } from "@/registry/healing/ui/label"
 
@@ -159,25 +160,13 @@ export default function LabelPage() {
             level={3}
             id="invalid"
             title="Trong trường đang lỗi"
-            note="Khung chứa có data-invalid (Field sẽ tự đặt): dấu * đổi sang text-error-primary."
+            note="Trong Field đang lỗi (Field đặt data-invalid): dấu * đổi sang text-error-primary. Trong Field dùng FieldLabel, cùng prop với Label."
           >
-            <div data-invalid="" className="flex flex-col gap-sm">
-              <Label htmlFor="inv-email" required>
-                Email
-              </Label>
-              <Input
-                id="inv-email"
-                type="email"
-                required
-                aria-invalid="true"
-                aria-describedby="inv-email-error"
-                defaultValue="olivia@"
-                className={INPUT}
-              />
-              <p id="inv-email-error" className="text-sm text-error-primary">
-                Email chưa đúng định dạng.
-              </p>
-            </div>
+            <Field invalid className={INPUT}>
+              <FieldLabel required>Email</FieldLabel>
+              <Input type="email" required defaultValue="olivia@" />
+              <FieldError>Email chưa đúng định dạng.</FieldError>
+            </Field>
           </Section>
 
           <Section

@@ -48,7 +48,7 @@ test("label: control khoá thì nhãn đổi màu text-disabled", async ({ page 
 test("label: trong khung data-invalid dấu * đổi sang text-error-primary", async ({ page }) => {
   await page.goto("/docs/components/label")
   const invalid = await color(page, 'section[aria-labelledby="invalid"] [data-slot="label-required"]')
-  const err = await color(page, "#inv-email-error")
+  const err = await color(page, 'section[aria-labelledby="invalid"] [data-slot="field-error"]')
   expect(invalid).toBe(err)
   // Ở theme sáng text-error-required và text-error-primary cùng giá trị nên kiểm thêm class.
   await expect(
