@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 14/12/2026
 
+- **Input** Aligned (`@healing/input`): `size` xs · sm · md · lg (cao 32, 36, 40, 44), viền 1px và vòng focus 2px border-brand như Figma (hiện cả khi bấm chuột), lỗi qua `aria-invalid` hoặc Field cha `data-invalid`, `readOnly` nền bg-secondary, `disabled` mờ 50%. Thuộc tính size của thẻ input đổi tên `htmlSize`. Trang Label: ví dụ dùng Input thật.
 - **Separator** Aligned (`@healing/separator`): `orientation`, `tone` default · subtle · strong · brand, `decorative` (role none). Có `children` thì thành đường có chữ, tiêu đề hoặc nút ở giữa (gộp Divider của Figma), `variant` line · band, `align` center · start.
 
 ## 13/12/2026

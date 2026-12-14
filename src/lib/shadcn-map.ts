@@ -44,3 +44,11 @@ export const SEPARATOR_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ["(bản Radix) decorative", "decorative", "Base UI bỏ prop này; Healing giữ lại (role none)"],
   ["<FieldSeparator>Or</FieldSeparator>", "<Separator>Or</Separator>", "Có children thì đường, chữ, đường (gộp Divider)"],
 ]
+
+export const INPUT_SHADCN_MAP: readonly ShadcnMapRow[] = [
+  ['<Input type="email" placeholder="Email" />', '<Input type="email" placeholder="Email" />', "Giống nhau"],
+  ['className="h-8 text-sm"', 'size="xs" | "sm" | "lg"', "Cỡ theo Figma: cao 32, 36, 40, 44"],
+  ["<Input aria-invalid />", "<Input aria-invalid />", "Giống nhau: viền và vòng focus màu lỗi"],
+  ['<Input size={20} />', "<Input htmlSize={20} />", "size là cỡ Figma; số ký tự rộng dùng htmlSize"],
+  ["<InputGroup> có icon, nút", "Input group (sắp làm)", "Input chỉ là thẻ input; icon, tiền tố ở Input group"],
+]

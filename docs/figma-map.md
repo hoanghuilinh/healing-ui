@@ -109,7 +109,7 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 |---|---|---|---|---|---|---|---|---|
 | 3 | .Label | [17224:2793](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17224-2793) | registry/healing/ui/label.tsx | Xong ([bảng](mapping/label.md)) | Xong (CS-044: FB-55; CS-045: link Code) | Xong | Aligned | Base, không publish; code có trang riêng. `badge` là prop; không có biến thể Help icon (Help icon nằm ngoài label) |
 | 3 | .Hint text | [17185:2753](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17185-2753) | registry/healing/ui/hint-text.tsx | Chưa | Chưa | Chưa | Planned | Base, không publish, không có trong mục lục |
-| 3 | Input | [1090:57817](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1090-57817) | registry/healing/ui/input.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 3 | Input | [1090:57817](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1090-57817) | registry/healing/ui/input.tsx | Xong ([bảng](mapping/input.md)) | Chưa (link Code sau khi trang lên site) | Xong | Aligned | Chỉ type default; 8 type còn lại là Input group. Không có prop state, destructive (dùng aria-invalid) |
 | 3 | Textarea | [1238:278](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1238-278) | registry/healing/ui/textarea.tsx | Chưa | Chưa | Chưa | Planned |  |
 | 7 | Input OTP | [1106:66757](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1106-66757) | registry/healing/ui/input-otp.tsx | Chưa | Chưa | Chưa | Planned | Đổi tên từ Verification code input (CS-031) |
 | 7 | Tag input | [16820:2661](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=16820-2661) | registry/healing/ui/tag-input.tsx | Chưa | Chưa | Chưa | Planned |  |

@@ -27,6 +27,9 @@ const IBG_STATIC = ["orientation"]
 const SPINNER_STATIC = ["variant", "size", "label", "inline", "button", "busy"]
 const LABEL_STATIC = ["size", "required", "badge", "option", "invalid", "on-brand"]
 const SEPARATOR_STATIC = ["orientation", "tone", "text", "action", "band"]
+// Input: mục Trạng thái chụp thêm hover, focus (ép cho mọi ô trong mục); các mục khác tĩnh.
+const INPUT_STATIC = ["size", "states", "hint", "types"]
+const INPUT_STATES = { hover: ["hover"], focus: ["focus", "focus-visible"] } as const
 const TOKEN_PAGES = [
   "/docs/colors",
   "/docs/gradients",
@@ -150,6 +153,15 @@ for (const theme of ["light", "dark"] as const) {
         })
       }
     }
+    for (const [state, classes] of Object.entries(INPUT_STATES)) {
+      test(`visual: input states ${state} ${theme}`, async ({ page }) => {
+        await open(page, theme, "/docs/components/input")
+        await forceState(page, "states", classes, "input")
+        await expect(
+          page.locator('section[aria-labelledby="states"]')
+        ).toHaveScreenshot(`input-states-${state}-${theme}.png`, OPTS)
+      })
+    }
     for (const id of ICON_STATEFUL) {
       for (const [state, classes] of Object.entries(STATES)) {
         test(`visual: icon-button ${id} ${state} ${theme}`, async ({
@@ -190,6 +202,7 @@ for (const theme of ["light", "dark"] as const) {
       ["/docs/components/spinner", SPINNER_STATIC],
       ["/docs/components/label", LABEL_STATIC],
       ["/docs/components/separator", SEPARATOR_STATIC],
+      ["/docs/components/input", INPUT_STATIC],
     ] as const) {
       const name = path.split("/").pop()
       for (const id of ids) {
