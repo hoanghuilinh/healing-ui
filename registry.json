@@ -228,6 +228,26 @@
       ]
     },
     {
+      "name": "kbd",
+      "type": "registry:ui",
+      "title": "Kbd",
+      "description": "Phím và tổ hợp phím: Kbd (size sm, md; mod tự hiện ⌘ trên máy Apple, Ctrl ở máy khác; ký hiệu phím có tên đọc), KbdGroup.",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/kbd",
+      "files": [
+        {
+          "path": "registry/healing/ui/kbd.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "separator",
       "type": "registry:ui",
       "title": "Separator",

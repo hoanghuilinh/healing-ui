@@ -440,7 +440,7 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
-| 6 | Kbd | [16465:4201](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=16465-4201) | registry/healing/ui/kbd.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 6 | Kbd | [16465:4201](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=16465-4201) | registry/healing/ui/kbd.tsx | Xong ([bảng](mapping/kbd.md)) | Chưa (chờ CS: dòng Code) | Xong | Aligned | Thêm KbdGroup (tổ hợp phím), prop mod (⌘ hoặc Ctrl theo máy). Kiểu trong Tooltip (nền tối) làm cùng Tooltip |
 
 ## 2.5 · Feedback
 

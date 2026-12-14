@@ -214,7 +214,7 @@ export default function InputGroupPage() {
             <PasswordDemo />
           </Section>
 
-          <Section level={3} id="search" title="Tìm kiếm" note="Ví dụ chép được: nút xoá chỉ hiện khi có chữ; phím tắt tạm là chữ (chờ Kbd).">
+          <Section level={3} id="search" title="Tìm kiếm" note="Ví dụ chép được: nút xoá chỉ hiện khi có chữ; phím tắt là Kbd (⌘K trên máy Apple, Ctrl K ở máy khác).">
             <SearchDemo />
           </Section>
 
@@ -334,7 +334,7 @@ export default function InputGroupPage() {
         <>
           <li>Figma để 8 type trong set Input; code tách thành Input group, mỗi type là một cách ghép addon.</li>
           <li>password, search, payment-input là ví dụ chép được, không có component riêng.</li>
-          <li>leading-dropdown, trailing-dropdown, phone-number chờ Select; Help icon trong ô chờ Tooltip; phím tắt chờ Kbd.</li>
+          <li>leading-dropdown, trailing-dropdown, phone-number chờ Select; Help icon trong ô chờ Tooltip. Phím tắt (showShortcut) là Kbd đặt trong addon.</li>
           <li>Bộ đếm ký tự (showCharacterCounter) ở hàng gợi ý của Field (FieldDescription aside), không nằm trong ô.</li>
         </>
       }

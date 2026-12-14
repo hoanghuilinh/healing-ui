@@ -1,0 +1,30 @@
+# Kbd: bảng ánh xạ (A11 bước 1 đến 3)
+
+Đọc [Kbd 16465:4201](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=16465-4201) ngày 14/12/2026. Thuộc tính Figma: `size` sm · md, chữ phím.
+
+**Trạng thái: đã code (Aligned, 14/12/2026), `registry/healing/ui/kbd.tsx`, trang `/docs/components/kbd`.** Linh duyệt trang so sánh 10 mục ngày 14/12/2026 (https://claude.ai/artifact/1sFg5QfHgShUMnUR3n5zgi), thêm một yêu cầu: tự hiện ⌘ trên Mac, Ctrl trên Windows.
+
+## Quyết định đã duyệt
+
+| # | Mục | Quyết định |
+|---|---|---|
+| 1 | Thành phần | `Kbd` (thẻ kbd) và `KbdGroup` (kbd bọc nhiều Kbd), cách spacing-xs 4 px. |
+| 2 | Size | `size` sm (mặc định) · md: cao control-height-4xs · 3xs (20 · 24), tối thiểu vuông, padding spacing-xs · spacing-sm, Text xs · sm Medium. |
+| 3 | Màu, viền | Không nền, viền 1 px `border-secondary` (inset-ring), chữ `text-quaternary`. |
+| 4 | Bo góc | `radius-xs` cả hai size. |
+| 5 | Chữ | font chữ thường (sans), Medium. |
+| 6 | Tên đọc | Ký hiệu ⌘ ⌥ ⇧ ⌃ ↵ ⌫ và mũi tên có tên đọc ẩn, ký hiệu hiện ra aria-hidden. Không aria-label trên kbd. Thêm ⏎ ⌦ ⇥ ⎋. |
+| 7 | Trong Tooltip | Làm cùng Tooltip (P1): kiểu trên nền tối, đề xuất biến thể Figma. |
+| 8 | Icon | Cho phép icon @healing-icons/react 12 px (sm) · 14 px (md). |
+| 9 | Không bấm, không chọn | `pointer-events-none select-none`. |
+| 10 | Dùng ngay | Ví dụ tìm kiếm của Input group và nút Search của docs site dùng Kbd; ảnh so lấy lại từ CI. |
+| 11 | ⌘ hoặc Ctrl (Linh thêm) | Prop `mod`: ⌘ trên máy Apple (macOS, iOS, iPadOS), Ctrl ở máy khác; trước khi trang tải xong hiện ⌘ (như shadcn). Hook `useIsApple` xuất kèm. |
+
+## Bảng prop
+
+| Figma | Code |
+|---|---|
+| size sm · md | `size` sm · md (Kbd hoặc KbdGroup) |
+| chữ phím | `children` |
+| nhiều Kbd cạnh nhau | `KbdGroup` |
+| (không có) | `mod` |

@@ -9,8 +9,8 @@ import {
   InputGroupAddon,
   InputGroupButton,
   InputGroupInput,
-  InputGroupText,
 } from "@/registry/healing/ui/input-group"
+import { Kbd } from "@/registry/healing/ui/kbd"
 
 // Mẫu mật khẩu (docs/mapping/input-group.md mục 13): nút mắt là Icon button aria-pressed, tên giữ nguyên.
 export function PasswordDemo() {
@@ -42,7 +42,7 @@ export function PasswordDemo() {
   )
 }
 
-// Mẫu tìm kiếm: nút xoá chỉ hiện khi có chữ, xoá xong focus về ô. Phím tắt tạm là chữ (chờ Kbd).
+// Mẫu tìm kiếm: nút xoá chỉ hiện khi có chữ, xoá xong focus về ô. Phím tắt là Kbd mod (⌘K trên máy Apple, Ctrl K ở máy khác).
 export function SearchDemo() {
   const [value, setValue] = useState("")
   const ref = useRef<HTMLInputElement>(null)
@@ -72,7 +72,9 @@ export function SearchDemo() {
               }}
             />
           ) : (
-            <InputGroupText aria-hidden="true">⌘K</InputGroupText>
+            <Kbd mod aria-hidden="true">
+              K
+            </Kbd>
           )}
         </InputGroupAddon>
       </InputGroup>
