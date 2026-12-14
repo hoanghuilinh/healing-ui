@@ -52,3 +52,12 @@ export const INPUT_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ['<Input size={20} />', "<Input htmlSize={20} />", "size là cỡ Figma; số ký tự rộng dùng htmlSize"],
   ["<InputGroup> có icon, nút", "Input group (sắp làm)", "Input chỉ là thẻ input; icon, tiền tố ở Input group"],
 ]
+
+export const FIELD_SHADCN_MAP: readonly ShadcnMapRow[] = [
+  ["<Field data-invalid>", "<Field invalid>", "Base UI Field: tự nối nhãn, gợi ý, lỗi; không cần id"],
+  ['<FieldLabel htmlFor="email">', "<FieldLabel required>", "Là Label của Healing: size, required, subtext, badge"],
+  ["<FieldDescription>", '<FieldDescription tone="warning" icon>', "Thêm tone, icon, surface; ẩn khi có lỗi"],
+  ["<FieldError errors={errors} />", '<FieldError match="valueMissing">…</FieldError>', "Hiện theo lỗi của Base UI; có icon"],
+  ["<FieldTitle>", "<FieldLabel> hoặc tiêu đề thường", "Không làm FieldTitle"],
+  ["<FieldSeparator>Or</FieldSeparator>", "<Separator>Or</Separator>", "Dùng Separator đã có"],
+]

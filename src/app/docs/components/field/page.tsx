@@ -1,0 +1,244 @@
+import type { Metadata } from "next"
+
+import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
+import { ComponentDoc } from "@/components/ComponentDoc"
+import { Section } from "@/components/DocSection"
+import { FIELD_SHADCN_MAP } from "@/lib/shadcn-map"
+import {
+  Field,
+  FieldContent,
+  FieldDescription,
+  FieldError,
+  FieldGroup,
+  FieldLabel,
+  FieldLegend,
+  FieldSet,
+} from "@/registry/healing/ui/field"
+import { Input } from "@/registry/healing/ui/input"
+
+export const metadata: Metadata = { title: "Field" }
+
+const SIZES = [
+  ["sm", "xs", "sm"],
+  ["md", "md", "sm"],
+] as const
+
+// Checkbox chưa có: thẻ input của trình duyệt gắn token (đổi sang Checkbox khi xong).
+const CHECK = "peer mt-xxs size-4 shrink-0 accent-(--color-bg-brand-solid)"
+
+const PROPS = [
+  ["orientation", "vertical · horizontal · responsive (ngang khi FieldGroup rộng từ 28rem)", "vertical"],
+  ["size", "sm · md · lg · xl: cỡ chữ gợi ý, lỗi (Text xs, sm, md, lg)", "md"],
+  ["invalid", "boolean: Field lỗi; viền ô, dấu *, FieldError đổi theo", "false"],
+  ["disabled", "boolean: khoá control và đổi màu nhãn", "false"],
+  ["name, validate, validationMode", "như Base UI Field: kiểm tra giá trị, hiện lỗi khi nào", "không có"],
+] as const
+
+const DESC_PROPS = [
+  ["tone", "default · warning · success; khác default thì luôn có icon", "default"],
+  ["icon", "boolean: icon circle-info trước chữ (tone default)", "false"],
+  ["surface", "default · on-brand (nền bg-brand-section, chỉ với tone default)", "default"],
+  ["size", "sm · md · lg · xl; mặc định theo Field", "theo Field"],
+  ["keepDescription", "boolean: giữ dòng gợi ý khi FieldError đang hiện", "false"],
+] as const
+
+const ERROR_PROPS = [
+  ["match", 'true · tên lỗi trình duyệt ("valueMissing", "typeMismatch"...): hiện khi nào', "khi Field lỗi"],
+  ["icon", "boolean: icon circle-warning trước chữ", "true"],
+  ["size", "sm · md · lg · xl; mặc định theo Field", "theo Field"],
+  ["children", "chữ lỗi; bỏ trống thì hiện thông báo của trình duyệt", "thông báo trình duyệt"],
+] as const
+
+const CODE = `import { Field, FieldDescription, FieldError, FieldLabel } from "@/components/ui/field"
+import { Input } from "@/components/ui/input"
+
+<Field invalid={!!error}>
+  <FieldLabel required>Email</FieldLabel>
+  <Input type="email" required />
+  <FieldDescription>Dùng để đăng nhập.</FieldDescription>
+  <FieldError>{error}</FieldError>
+</Field>`
+
+const COMPARE: readonly ComparisonItem[] = [
+  ["field", "một trường: nhãn, control, gợi ý, lỗi nối sẵn với nhau."],
+  ["label", "chỉ nhãn; trong Field dùng FieldLabel (cùng prop)."],
+  ["input", "ô nhập đặt trong Field; tự nhận nhãn, gợi ý, lỗi."],
+  ["checkbox-group", "nhóm lựa chọn: FieldSet và FieldLegend làm tên nhóm."],
+]
+
+export default function FieldPage() {
+  return (
+    <ComponentDoc
+      slug="field"
+      status="Aligned"
+      figmaNodeId="16465-7362"
+      description={
+        <p>
+          Khung một trường nhập: nhãn, control, dòng gợi ý và dòng lỗi. Field tự nối các phần với control
+          (không cần đặt id, aria-describedby); dòng gợi ý và lỗi là .Hint text của Figma.
+        </p>
+      }
+      usage={CODE}
+      accessibility={
+        <>
+          <li>FieldLabel nối với control bằng for, id tự sinh; FieldDescription, FieldError nối bằng aria-describedby.</li>
+          <li>Field lỗi: control có aria-invalid, dòng lỗi được đọc kèm; icon chỉ để nhìn (aria-hidden).</li>
+          <li>Khi dòng lỗi hiện, dòng gợi ý được gỡ khỏi trang (như Figma), nên trình đọc chỉ đọc lỗi; cần giữ cả hai thì đặt keepDescription.</li>
+          <li>tone warning, success luôn có icon để không chỉ dựa vào màu (WCAG 1.4.1).</li>
+          <li>Nhóm lựa chọn dùng FieldSet và FieldLegend: trình đọc màn hình đọc tên nhóm trước từng lựa chọn.</li>
+        </>
+      }
+      comparison={<ComparisonList current="field" items={COMPARE} />}
+      examples={
+        <>
+          <Section level={3} id="basic" title="Cơ bản" note="Nhãn, ô, gợi ý. Bấm nhãn là focus ô.">
+            <Field className="max-w-80">
+              <FieldLabel required>Email</FieldLabel>
+              <Input type="email" required autoComplete="email" placeholder="olivia@untitledui.com" />
+              <FieldDescription>Dùng để đăng nhập và nhận hoá đơn.</FieldDescription>
+            </Field>
+          </Section>
+
+          <Section
+            level={3}
+            id="invalid"
+            title="Lỗi"
+            note="invalid trên Field: viền ô, dấu * đổi màu, dòng lỗi thay chỗ dòng gợi ý."
+          >
+            <Field invalid className="max-w-80">
+              <FieldLabel required>Email</FieldLabel>
+              <Input type="email" required defaultValue="olivia@" />
+              <FieldDescription>Dùng để đăng nhập và nhận hoá đơn.</FieldDescription>
+              <FieldError>Email chưa đúng định dạng.</FieldError>
+            </Field>
+          </Section>
+
+          <Section
+            level={3}
+            id="validation"
+            title="Kiểm tra khi rời ô"
+            note='validationMode="onBlur": gõ 1 đến 2 ký tự (hoặc gõ rồi xoá hết) rồi bấm ra ngoài là hiện lỗi; match chọn lỗi nào hiện chữ nào.'
+          >
+            <Field validationMode="onBlur" className="max-w-80">
+              <FieldLabel required>Tên hiển thị</FieldLabel>
+              <Input required minLength={3} placeholder="Olivia" />
+              <FieldDescription>Ít nhất 3 ký tự.</FieldDescription>
+              <FieldError match="valueMissing">Nhập tên hiển thị.</FieldError>
+              <FieldError match="tooShort">Tên cần ít nhất 3 ký tự.</FieldError>
+            </Field>
+          </Section>
+
+          <Section
+            level={3}
+            id="size"
+            title="Size"
+            note="size của Field là cỡ chữ gợi ý: sm đi với ô xs, sm; md (mặc định) với ô md, lg."
+          >
+            <div className="flex flex-col gap-3xl">
+              {SIZES.map(([size, input, label]) => (
+                <Field key={size} size={size} className="max-w-80">
+                  <FieldLabel size={label}>Website</FieldLabel>
+                  <Input size={input} placeholder="untitledui.com" />
+                  <FieldDescription icon>Gợi ý size {size}, ô {input}.</FieldDescription>
+                </Field>
+              ))}
+            </div>
+          </Section>
+
+          <Section
+            level={3}
+            id="tone"
+            title="Tone"
+            note="warning: hợp lệ nhưng nên xem lại; success: đã kiểm. Luôn có icon."
+          >
+            <div className="flex flex-col gap-3xl">
+              <Field className="max-w-80">
+                <FieldLabel>Mật khẩu</FieldLabel>
+                <Input type="password" autoComplete="new-password" defaultValue="abc12345" />
+                <FieldDescription tone="warning">Mật khẩu yếu: thêm chữ hoa và ký tự đặc biệt.</FieldDescription>
+              </Field>
+              <Field className="max-w-80">
+                <FieldLabel>Tên miền</FieldLabel>
+                <Input defaultValue="healing-ui" />
+                <FieldDescription tone="success">Tên miền còn trống.</FieldDescription>
+              </Field>
+            </div>
+          </Section>
+
+          <Section level={3} id="on-brand" title="Trên nền brand" note='surface="on-brand" cho gợi ý trên bg-brand-section.'>
+            <div className="rounded-xl bg-brand-section p-3xl">
+              <Field className="max-w-80">
+                <FieldLabel surface="on-brand">Email</FieldLabel>
+                <Input type="email" placeholder="olivia@untitledui.com" />
+                <FieldDescription surface="on-brand">Chúng tôi không gửi thư rác.</FieldDescription>
+              </Field>
+            </div>
+          </Section>
+
+          <Section
+            level={3}
+            id="horizontal"
+            title="Ngang và nhóm"
+            note="FieldSet, FieldLegend đặt tên nhóm; Field horizontal cho lựa chọn có nhãn và mô tả bên cạnh."
+          >
+            <FieldSet className="max-w-96">
+              <FieldLegend>Thông báo</FieldLegend>
+              <FieldGroup className="gap-xl">
+                <Field orientation="horizontal">
+                  <input id="nt-email" type="checkbox" className={CHECK} defaultChecked />
+                  <FieldContent>
+                    <FieldLabel htmlFor="nt-email">Email</FieldLabel>
+                    <FieldDescription>Tóm tắt hoạt động mỗi tuần.</FieldDescription>
+                  </FieldContent>
+                </Field>
+                <Field orientation="horizontal" disabled>
+                  <input id="nt-sms" type="checkbox" className={CHECK} disabled />
+                  <FieldContent>
+                    <FieldLabel htmlFor="nt-sms">SMS</FieldLabel>
+                    <FieldDescription>Chưa hỗ trợ ở khu vực của bạn.</FieldDescription>
+                  </FieldContent>
+                </Field>
+              </FieldGroup>
+            </FieldSet>
+          </Section>
+
+          <Section
+            level={3}
+            id="disabled"
+            title="Khoá"
+            note="disabled trên Field: ô khoá, nhãn đổi màu; gợi ý giữ màu để vẫn đọc rõ (Figma .Hint text không có trạng thái khoá)."
+          >
+            <Field disabled className="max-w-80">
+              <FieldLabel>Mã khách hàng</FieldLabel>
+              <Input defaultValue="HUI-2048" />
+              <FieldDescription>Do hệ thống cấp, không đổi được.</FieldDescription>
+            </Field>
+          </Section>
+        </>
+      }
+      api={[
+        { name: "Field", rows: PROPS },
+        { name: "FieldDescription", rows: DESC_PROPS },
+        { name: "FieldError", rows: ERROR_PROPS },
+      ]}
+      shadcnDiff={
+        <>
+          <li>Bọc Base UI Field: tự nối nhãn, gợi ý, lỗi với control (shadcn để người dùng tự đặt id).</li>
+          <li>Khoảng cách trong Field 6 px (spacing-sm) theo Figma thay cho 12.</li>
+          <li>FieldDescription có tone warning, success, icon và nền on-brand; FieldError có icon, size theo Field.</li>
+          <li>Khi Field có lỗi đang hiện, dòng gợi ý ẩn (như Figma); shadcn hiện cả hai.</li>
+          <li>Không có FieldTitle (dùng Label) và FieldSeparator (dùng Separator có children).</li>
+        </>
+      }
+      shadcnMap={FIELD_SHADCN_MAP}
+      figmaDiff={
+        <>
+          <li>.Hint text không thành component riêng: invalid=false là FieldDescription, invalid=true là FieldError.</li>
+          <li>Không có prop showHint: có FieldDescription là hiện.</li>
+          <li>Figma bọc Field cho control không tự có nhãn; trong code Input không có nhãn lồng nên ô nhập luôn đặt trong Field.</li>
+          <li>Có thêm orientation horizontal, responsive và FieldSet, FieldLegend, FieldGroup, FieldContent (Figma chưa có set).</li>
+        </>
+      }
+    />
+  )
+}

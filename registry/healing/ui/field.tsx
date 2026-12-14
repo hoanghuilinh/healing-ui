@@ -1,0 +1,269 @@
+"use client"
+
+import * as React from "react"
+import { Field as FieldPrimitive } from "@base-ui/react/field"
+import { Fieldset as FieldsetPrimitive } from "@base-ui/react/fieldset"
+import {
+  CircleCheckIcon,
+  CircleInfoIcon,
+  CircleWarningIcon,
+  TriangleWarningIcon,
+} from "@healing-icons/react"
+import { cva } from "class-variance-authority"
+
+import { cn } from "@/registry/healing/lib/utils"
+import { Label, type LabelProps } from "@/registry/healing/ui/label"
+
+// Field theo Figma Field 16465:7362 và base .Hint text 17185:2753 (docs/mapping/field.md,
+// Linh duyệt trang so sánh Field và Input group 14/12/2026). Bọc Base UI Field: tự nối nhãn,
+// mô tả, lỗi với control; .Hint text thành FieldDescription (gợi ý) và FieldError (lỗi).
+
+type HintSize = "sm" | "md" | "lg" | "xl"
+
+type FieldCtx = {
+  invalid?: boolean
+  size: HintSize
+  /** Số FieldError đang hiện: > 0 thì FieldDescription gỡ khỏi trang (không chỉ ẩn, để trình đọc không đọc). */
+  errorCount: number
+  setErrorCount: React.Dispatch<React.SetStateAction<number>>
+}
+
+const FieldContext = React.createContext<FieldCtx>({
+  size: "md",
+  errorCount: 0,
+  setErrorCount: () => {},
+})
+
+const fieldVariants = cva("group/field flex w-full gap-sm data-disabled:cursor-not-allowed", {
+  variants: {
+    orientation: {
+      vertical: "flex-col",
+      // Checkbox, Switch có nhãn bên cạnh: nhãn (hoặc FieldContent) giãn hết phần còn lại.
+      horizontal:
+        "flex-row items-center gap-md [&>[data-slot=field-label]]:flex-auto has-[>[data-slot=field-content]]:items-start",
+      // Dọc trên khung hẹp, ngang khi FieldGroup rộng từ 28rem (container query).
+      responsive:
+        "flex-col @md/field-group:flex-row @md/field-group:items-center @md/field-group:gap-md @md/field-group:[&>*]:flex-1",
+    },
+  },
+  defaultVariants: { orientation: "vertical" },
+})
+
+type FieldProps = Omit<FieldPrimitive.Root.Props, "className"> & {
+  className?: string
+  /** vertical (mặc định) · horizontal · responsive. */
+  orientation?: "vertical" | "horizontal" | "responsive"
+  /** Cỡ chữ gợi ý và lỗi bên trong (Figma .Hint text size): sm đi với ô xs, sm; md với ô md, lg. */
+  size?: HintSize
+}
+
+/** Khung một trường: nhãn, control, gợi ý, lỗi. invalid, disabled, name, validate như Base UI Field. */
+function Field({ className, orientation = "vertical", size = "md", invalid, ...props }: FieldProps) {
+  const [errorCount, setErrorCount] = React.useState(0)
+  const ctx = React.useMemo(() => ({ invalid, size, errorCount, setErrorCount }), [invalid, size, errorCount])
+  return (
+    <FieldContext.Provider value={ctx}>
+      <FieldPrimitive.Root
+        data-slot="field"
+        data-orientation={orientation}
+        invalid={invalid}
+        className={cn(fieldVariants({ orientation }), className)}
+        {...props}
+      />
+    </FieldContext.Provider>
+  )
+}
+
+/** Nhãn của Field: Label của Healing (size, required, subtext, badge, surface), tự nối với control. */
+function FieldLabel(props: LabelProps) {
+  return <FieldPrimitive.Label data-slot="field-label" render={<Label {...props} />} />
+}
+
+const hintVariants = cva("flex items-start", {
+  variants: {
+    size: {
+      sm: "gap-xs text-xs",
+      md: "gap-sm text-sm",
+      lg: "gap-sm text-md",
+      xl: "gap-sm text-lg",
+    },
+  },
+  defaultVariants: { size: "md" },
+})
+
+function HintIcon({ icon: Icon, className }: { icon: typeof CircleInfoIcon; className: string }) {
+  // Icon luôn 16 px, canh giữa dòng chữ đầu (cao 1lh).
+  return (
+    <span aria-hidden="true" className={cn("flex h-lh shrink-0 items-center", className)}>
+      <Icon className="size-4" />
+    </span>
+  )
+}
+
+const TONE = {
+  default: { text: "text-tertiary", icon: "text-fg-quaternary", Icon: CircleInfoIcon },
+  warning: { text: "text-warning-primary", icon: "text-fg-warning-secondary", Icon: TriangleWarningIcon },
+  success: { text: "text-success-primary", icon: "text-fg-success-secondary", Icon: CircleCheckIcon },
+} as const
+
+type FieldDescriptionBaseProps = Omit<FieldPrimitive.Description.Props, "className"> & {
+  className?: string
+  /** Mặc định theo size của Field. */
+  size?: HintSize
+  /** Giữ dòng gợi ý khi Field có FieldError đang hiện (mặc định ẩn, dòng lỗi thay chỗ như Figma). */
+  keepDescription?: boolean
+}
+
+/** tone khác default luôn có icon (không chỉ dựa vào màu, WCAG 1.4.1); on-brand chỉ đi với tone default. */
+type FieldDescriptionProps = FieldDescriptionBaseProps &
+  (
+    | {
+        /** default (text-tertiary) · warning · success. */
+        tone?: "default"
+        /** Icon circle-info trước chữ. Mặc định false. */
+        icon?: boolean
+        /** on-brand: trên nền bg-brand-section. */
+        surface?: "default" | "on-brand"
+      }
+    | { tone: "warning" | "success"; icon?: true; surface?: "default" }
+  )
+
+/** Dòng gợi ý dưới control (Figma .Hint text invalid=false). Được đọc kèm control qua aria-describedby. */
+function FieldDescription({
+  className,
+  size,
+  tone = "default",
+  icon,
+  surface = "default",
+  keepDescription,
+  children,
+  ...props
+}: FieldDescriptionProps) {
+  const ctx = React.useContext(FieldContext)
+  const t = TONE[tone]
+  const onBrand = surface === "on-brand"
+  const showIcon = tone !== "default" || icon
+  if (ctx.errorCount > 0 && !keepDescription) return null
+  return (
+    <FieldPrimitive.Description
+      data-slot="field-description"
+      className={cn(
+        hintVariants({ size: size ?? ctx.size }),
+        onBrand ? "text-tertiary-on-brand" : t.text,
+        className
+      )}
+      {...props}
+    >
+      {showIcon && <HintIcon icon={t.Icon} className={onBrand ? "text-tertiary-on-brand" : t.icon} />}
+      <span>{children}</span>
+    </FieldPrimitive.Description>
+  )
+}
+
+type FieldErrorProps = Omit<FieldPrimitive.Error.Props, "className"> & {
+  className?: string
+  size?: HintSize
+  /** Icon circle-warning trước chữ. Mặc định true (Figma bật sẵn). */
+  icon?: boolean
+}
+
+/**
+ * Dòng lỗi (Figma .Hint text invalid=true). Hiện khi Field có invalid, khi ô không qua kiểm tra
+ * của trình duyệt hoặc validate, hoặc theo match (ví dụ match="valueMissing"). Không có children thì
+ * hiện thông báo lỗi của trình duyệt.
+ */
+function FieldError({ className, size, icon = true, match, children, ...props }: FieldErrorProps) {
+  const ctx = React.useContext(FieldContext)
+  const { setErrorCount } = ctx
+  // Base UI chỉ gắn phần tử khi lỗi hiện: ref báo cho Field để FieldDescription nhường chỗ.
+  const shownRef = React.useCallback(
+    (el: HTMLDivElement | null) => {
+      if (!el) return
+      setErrorCount((n) => n + 1)
+      return () => setErrorCount((n) => n - 1)
+    },
+    [setErrorCount]
+  )
+  return (
+    <FieldPrimitive.Error
+      ref={shownRef}
+      data-slot="field-error"
+      match={match ?? (ctx.invalid ? true : undefined)}
+      className={cn(hintVariants({ size: size ?? ctx.size }), "text-error-primary", className)}
+      {...props}
+    >
+      {(children != null || icon) && (
+        <>
+          {icon && <HintIcon icon={CircleWarningIcon} className="text-fg-error-secondary" />}
+          {children != null ? <span>{children}</span> : <ErrorText />}
+        </>
+      )}
+    </FieldPrimitive.Error>
+  )
+}
+
+/** Thông báo của trình duyệt khi không có children (Base UI mặc định hiện validationMessage). */
+function ErrorText() {
+  return <FieldPrimitive.Validity>{(v) => <span>{v.error}</span>}</FieldPrimitive.Validity>
+}
+
+/** Khối nhãn và gợi ý đặt cạnh Checkbox, Switch trong Field horizontal. */
+function FieldContent({ className, ...props }: React.ComponentProps<"div">) {
+  return <div data-slot="field-content" className={cn("flex flex-1 flex-col gap-xxs", className)} {...props} />
+}
+
+/** Xếp nhiều Field (cách nhau spacing-3xl, 20 px); là khung container cho orientation responsive. */
+function FieldGroup({ className, ...props }: React.ComponentProps<"div">) {
+  return (
+    <div
+      data-slot="field-group"
+      className={cn("@container/field-group flex w-full flex-col gap-3xl", className)}
+      {...props}
+    />
+  )
+}
+
+type FieldSetProps = Omit<FieldsetPrimitive.Root.Props, "className"> & { className?: string }
+
+/** Nhóm nhiều Field hoặc lựa chọn (thẻ fieldset); tên nhóm là FieldLegend. */
+function FieldSet({ className, ...props }: FieldSetProps) {
+  return (
+    <FieldsetPrimitive.Root
+      data-slot="field-set"
+      className={cn("flex min-w-0 flex-col gap-2xl border-0 p-0", className)}
+      {...props}
+    />
+  )
+}
+
+type FieldLegendProps = Omit<FieldsetPrimitive.Legend.Props, "className"> & {
+  className?: string
+  /** legend (mặc định): tiêu đề nhóm Text md Semibold; label: như nhãn Label (Text sm Medium). */
+  variant?: "legend" | "label"
+}
+
+function FieldLegend({ className, variant = "legend", ...props }: FieldLegendProps) {
+  return (
+    <FieldsetPrimitive.Legend
+      data-slot="field-legend"
+      data-variant={variant}
+      className={cn(
+        variant === "legend" ? "text-md font-semibold text-primary" : "text-sm font-medium text-secondary",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
+export {
+  Field,
+  FieldContent,
+  FieldDescription,
+  FieldError,
+  FieldGroup,
+  FieldLabel,
+  FieldLegend,
+  FieldSet,
+}
+export type { FieldDescriptionProps, FieldErrorProps, FieldProps }

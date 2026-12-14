@@ -138,6 +138,29 @@
       ]
     },
     {
+      "name": "field",
+      "type": "registry:ui",
+      "title": "Field",
+      "description": "Khung trường nhập: FieldLabel, FieldDescription (gợi ý, tone, icon), FieldError, FieldSet, FieldLegend, FieldGroup, FieldContent; tự nối với control qua Base UI Field.",
+      "dependencies": [
+        "@base-ui/react",
+        "@healing-icons/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/label"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/field",
+      "files": [
+        {
+          "path": "registry/healing/ui/field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "input",
       "type": "registry:ui",
       "title": "Input",
