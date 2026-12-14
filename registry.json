@@ -182,6 +182,28 @@
       ]
     },
     {
+      "name": "checkbox",
+      "type": "registry:ui",
+      "title": "Checkbox",
+      "description": "Ô chọn: size sm, md, lg (16, 20, 24 px), indeterminate, lỗi qua aria-invalid hoặc Field; nhãn đặt bằng Field ngang.",
+      "dependencies": [
+        "@base-ui/react",
+        "@healing-icons/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/checkbox",
+      "files": [
+        {
+          "path": "registry/healing/ui/checkbox.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "input-group",
       "type": "registry:ui",
       "title": "Input group",

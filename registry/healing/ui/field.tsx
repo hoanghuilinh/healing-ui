@@ -39,8 +39,11 @@ const fieldVariants = cva("group/field flex w-full gap-sm data-disabled:cursor-n
     orientation: {
       vertical: "flex-col",
       // Checkbox, Switch có nhãn bên cạnh: nhãn (hoặc FieldContent) giãn hết phần còn lại.
-      horizontal:
+      horizontal: [
         "flex-row items-center gap-md [&>[data-slot=field-label]]:flex-auto has-[>[data-slot=field-content]]:items-start",
+        // Checkbox md, lg: ô cách chữ 12 px (Figma Checkbox text=true, spacing-xl); sm giữ 8 px.
+        "has-[>[data-slot=checkbox][data-size=md]]:gap-xl has-[>[data-slot=checkbox][data-size=lg]]:gap-xl",
+      ],
       // Dọc trên khung hẹp, ngang khi FieldGroup rộng từ 28rem (container query).
       responsive:
         "flex-col @md/field-group:flex-row @md/field-group:items-center @md/field-group:gap-md @md/field-group:[&>*]:flex-1",

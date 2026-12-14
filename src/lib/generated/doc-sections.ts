@@ -256,6 +256,102 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Link có hình nút"
   },
   {
+    "page": "Checkbox",
+    "href": "/docs/components/checkbox",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Checkbox",
+    "href": "/docs/components/checkbox",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Checkbox",
+    "href": "/docs/components/checkbox",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Checkbox",
+    "href": "/docs/components/checkbox",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Checkbox",
+    "href": "/docs/components/checkbox",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Checkbox",
+    "href": "/docs/components/checkbox",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Checkbox",
+    "href": "/docs/components/checkbox",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Checkbox",
+    "href": "/docs/components/checkbox",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Checkbox",
+    "href": "/docs/components/checkbox",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Checkbox",
+    "href": "/docs/components/checkbox",
+    "id": "states",
+    "title": "Trạng thái"
+  },
+  {
+    "page": "Checkbox",
+    "href": "/docs/components/checkbox",
+    "id": "size",
+    "title": "Size"
+  },
+  {
+    "page": "Checkbox",
+    "href": "/docs/components/checkbox",
+    "id": "description",
+    "title": "Có mô tả"
+  },
+  {
+    "page": "Checkbox",
+    "href": "/docs/components/checkbox",
+    "id": "trailing",
+    "title": "Dòng cài đặt"
+  },
+  {
+    "page": "Checkbox",
+    "href": "/docs/components/checkbox",
+    "id": "disabled-invalid",
+    "title": "Khoá và lỗi"
+  },
+  {
+    "page": "Checkbox",
+    "href": "/docs/components/checkbox",
+    "id": "group",
+    "title": "Nhóm"
+  },
+  {
+    "page": "Checkbox",
+    "href": "/docs/components/checkbox",
+    "id": "select-all",
+    "title": "Chọn tất cả"
+  },
+  {
     "page": "Count badge",
     "href": "/docs/components/count-badge",
     "id": "installation",

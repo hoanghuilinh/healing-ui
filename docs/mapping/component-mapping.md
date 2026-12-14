@@ -85,7 +85,7 @@ Viết tắt nguồn tên: **APG** (W3C ARIA Authoring Practices), **sc** (shadc
 | (không có) | Input group addon select | Country select | Compact select for input 14485:92360 | | | gộp | Select đặt trong Input group (mã nước) | sc Input group | Input group, Select | P2 |
 | Combobox | Combobox | Autocomplete | Combobox 16826:15221 (88, multiple 2) | `Combobox`, `ComboboxInput`, `ComboboxContent`, `ComboboxList`, `ComboboxItem`, `ComboboxEmpty`, `ComboboxChips`, `ComboboxChip`, `ComboboxChipsInput`, `ComboboxValue` | multiple, size 4 | khớp | APG Combobox | APG, sc, BUI | Input, Popover, Tag | P1 |
 | (không có) | Combobox multiple | Multi-select | Multi-select 12206:577041 (60) | | | trùng | Multi-select có ô tìm và empty: cùng role combobox với Combobox `multiple` | APG Combobox | Combobox | P1 |
-| Checkbox | Checkbox | | Checkbox 1097:63652 (189) | `Checkbox` | checked, indeterminate, size 3 | khớp | APG Checkbox | APG, sc | Field | P0 |
+| Checkbox | Checkbox | | Checkbox 1097:63652 (189) | `Checkbox` | checked, indeterminate, size 3 | khớp | APG Checkbox | APG, sc | Field | Đã có (Aligned) |
 | (không có) | Checkbox group | | Checkbox group 17010:1050 | `CheckboxGroup` | orientation 2 | khớp | BUI có CheckboxGroup; sc làm bằng FieldSet | BUI | Checkbox, Field | P1 |
 | Radio Group | Radio group | Radio | Radio 16736:120066 (126), Radio group 17010:4043 | `RadioGroup`, `RadioGroupItem` | size 3 | đổi tên | Tên pattern APG là Radio group; Figma "Radio" giữ làm tên phần con (item) | APG, sc | Field | P0 |
 | Switch | Switch | Toggle switch | Switch 1102:4208 (378) | `Switch` | type 3, size 3 | khớp | APG Switch | APG, sc | Field | P0 |

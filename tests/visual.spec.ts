@@ -31,6 +31,7 @@ const SEPARATOR_STATIC = ["orientation", "tone", "text", "action", "band"]
 const INPUT_STATIC = ["size", "states", "hint", "types"]
 const FIELD_STATIC = ["basic", "invalid", "size", "tone", "on-brand", "horizontal", "disabled"]
 // Input group: các mục đều tĩnh (focus, lỗi kiểm bằng tests/input-group.spec.ts).
+const CHECKBOX_STATIC = ["states", "size", "description", "trailing", "disabled-invalid", "group", "select-all"]
 const INPUT_GROUP_STATIC = ["icon", "text", "button", "password", "search", "size", "states", "field", "counter", "textarea"]
 const INPUT_STATES = { hover: ["hover"], focus: ["focus", "focus-visible"] } as const
 const TOKEN_PAGES = [
@@ -207,6 +208,7 @@ for (const theme of ["light", "dark"] as const) {
       ["/docs/components/separator", SEPARATOR_STATIC],
       ["/docs/components/input", INPUT_STATIC],
       ["/docs/components/field", FIELD_STATIC],
+      ["/docs/components/checkbox", CHECKBOX_STATIC],
       ["/docs/components/input-group", INPUT_GROUP_STATIC],
     ] as const) {
       const name = path.split("/").pop()
