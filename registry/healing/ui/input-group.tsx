@@ -1,0 +1,271 @@
+"use client"
+
+import * as React from "react"
+import { Input as InputPrimitive } from "@base-ui/react/input"
+import { CircleWarningIcon } from "@healing-icons/react"
+import { cva } from "class-variance-authority"
+
+import { cn } from "@/registry/healing/lib/utils"
+import { Button, type ButtonProps, type ButtonSize } from "@/registry/healing/ui/button"
+import { IconButton, type IconButtonProps } from "@/registry/healing/ui/icon-button"
+
+// Input group theo 8 type có phần đi kèm của Figma Input 1090:57817 (docs/mapping/input-group.md,
+// Linh duyệt mục 10 đến 16 trang so sánh Field và Input group 14/12/2026).
+// Như shadcn: InputGroup vẽ viền, bóng, vòng focus; ô bên trong bỏ viền. Viền vẽ ở lớp ::after
+// nằm trên các phần con, để nút dính cạnh (segment) có nền vẫn không che viền ngoài.
+
+type InputGroupSize = "xs" | "sm" | "md" | "lg"
+
+const InputGroupContext = React.createContext<{ size: InputGroupSize; disabled?: boolean }>({ size: "md" })
+
+// Ô bên trong và thẻ textarea mang data-slot=input-group-control; class viết thẳng chuỗi để Tailwind quét thấy.
+const CONTROL = "[data-slot=input-group-control]"
+
+const inputGroupVariants = cva(
+  [
+    "group/input-group relative isolate flex w-full min-w-0 items-center rounded-md bg-primary text-primary shadow-xs",
+    "transition-[box-shadow] duration-100 motion-reduce:transition-none",
+    // Viền 1px trên cùng (như Input: inset-ring, focus lên 2px không đổi kích thước).
+    "after:pointer-events-none after:absolute after:inset-0 after:z-10 after:rounded-[inherit] after:content-['']",
+    "after:inset-ring after:inset-ring-(--color-border-control) hover:after:inset-ring-(--color-border-control-hover)",
+    // Focus khi ô bên trong được focus (cả bấm chuột), không tính nút trong nhóm.
+    "has-[[data-slot=input-group-control]:focus]:after:inset-ring-2 has-[[data-slot=input-group-control]:focus]:after:inset-ring-(--color-border-brand) has-[[data-slot=input-group-control]:focus]:shadow-focus-ring-shadow-xs",
+    // Lỗi: aria-invalid trên ô hoặc Field cha đang lỗi.
+    "has-[[data-slot=input-group-control][aria-invalid=true]]:after:inset-ring-(--color-border-error) has-[[data-slot=input-group-control][aria-invalid=true]]:hover:after:inset-ring-(--color-border-error)",
+    "has-[[data-slot=input-group-control][aria-invalid=true]]:has-[[data-slot=input-group-control]:focus]:after:inset-ring-(--color-border-error) has-[[data-slot=input-group-control][aria-invalid=true]]:has-[[data-slot=input-group-control]:focus]:shadow-focus-ring-error-shadow-xs",
+    "in-data-invalid:after:inset-ring-(--color-border-error) in-data-invalid:hover:after:inset-ring-(--color-border-error)",
+    "in-data-invalid:has-[[data-slot=input-group-control]:focus]:after:inset-ring-(--color-border-error) in-data-invalid:has-[[data-slot=input-group-control]:focus]:shadow-focus-ring-error-shadow-xs",
+    // Khoá, chỉ đọc theo ô bên trong.
+    "has-[[data-slot=input-group-control]:disabled]:cursor-not-allowed has-[[data-slot=input-group-control]:disabled]:opacity-50 data-disabled:cursor-not-allowed data-disabled:opacity-50",
+    "has-[[data-slot=input-group-control][readonly]]:bg-secondary has-[[data-slot=input-group-control][readonly]]:shadow-none has-[[data-slot=input-group-control][readonly]]:has-[[data-slot=input-group-control]:focus]:shadow-focus-ring",
+    // Addon trên, dưới ô: xếp dọc. Có textarea: cao theo nội dung.
+    "has-[>[data-align=block-start]]:flex-col has-[>[data-align=block-end]]:flex-col",
+    "has-[>[data-align=block-start]]:items-stretch has-[>[data-align=block-end]]:items-stretch",
+    // Addon đầu, cuối không phải segment: ô bớt padding phía đó, chừa khoảng 8 px sau icon hoặc chữ.
+    "has-[>[data-align=inline-start]:not([data-variant=segment])]:[&>[data-slot=input-group-control]]:pl-md",
+    "has-[>[data-align=inline-end]:not([data-variant=segment])]:[&>[data-slot=input-group-control]]:pr-md",
+  ],
+  {
+    variants: {
+      size: {
+        xs: "text-sm [&_svg]:size-4",
+        sm: "text-sm [&_svg]:size-5",
+        md: "text-md [&_svg]:size-5",
+        lg: "text-md [&_svg]:size-5",
+      },
+    },
+    defaultVariants: { size: "md" },
+  }
+)
+
+type InputGroupProps = Omit<React.ComponentProps<"div">, "children"> & {
+  /** xs · sm · md (mặc định) · lg: cao 32, 36, 40, 44 như Input; truyền xuống ô, chữ, icon, nút. */
+  size?: InputGroupSize
+  /** Khoá cả nhóm: ô, nút bên trong bị khoá, nhóm có aria-disabled (chữ, icon trong addon cũng thuộc phần bị khoá). */
+  disabled?: boolean
+  children?: React.ReactNode
+}
+
+/**
+ * Khung ô nhập có icon, chữ, nút đi kèm. Đặt InputGroupInput (hoặc InputGroupTextarea) và các InputGroupAddon bên trong.
+ * Lỗi: icon circle-warning tự hiện cuối ô (trừ ô mật khẩu, chừa chỗ nút mắt). Khoá cả nhóm: prop disabled.
+ */
+function InputGroup({ className, size = "md", disabled, children, ...props }: InputGroupProps) {
+  const ctx = React.useMemo(() => ({ size, disabled }), [size, disabled])
+  return (
+    <InputGroupContext.Provider value={ctx}>
+      <div
+        data-slot="input-group"
+        data-size={size}
+        role="group"
+        aria-disabled={disabled || undefined}
+        data-disabled={disabled || undefined}
+        className={cn(inputGroupVariants({ size }), className)}
+        {...props}
+      >
+        {children}
+        <span
+          data-slot="input-group-error-icon"
+          aria-hidden="true"
+          className={cn(
+            "order-1 hidden shrink-0 items-center pr-xl text-fg-error-secondary",
+            "group-has-[[data-slot=input-group-control][aria-invalid=true]]/input-group:flex in-data-invalid:flex",
+            "group-has-[>[data-align=inline-end]]/input-group:pr-md",
+            "group-has-[input[type=password]]/input-group:hidden!",
+            "group-has-[>[data-align=block-start]]/input-group:hidden! group-has-[>[data-align=block-end]]/input-group:hidden!"
+          )}
+        >
+          <CircleWarningIcon />
+        </span>
+      </div>
+    </InputGroupContext.Provider>
+  )
+}
+
+// Padding ô theo size: giống inputVariants (input.tsx), không có viền, bóng, vòng focus (nhóm vẽ).
+const CONTROL_SIZE: Record<InputGroupSize, string> = {
+  xs: "px-md py-sm text-sm",
+  sm: "px-xl py-md text-sm",
+  md: "px-xl py-md text-md",
+  lg: "px-xl py-lg text-md",
+}
+
+const CONTROL_BASE =
+  "min-w-0 flex-1 rounded-[inherit] bg-transparent text-primary outline-none placeholder:text-placeholder disabled:cursor-not-allowed"
+
+type InputGroupInputProps = Omit<InputPrimitive.Props, "className" | "size"> & {
+  className?: string
+  /** Số ký tự rộng (thuộc tính size của thẻ input). Cỡ lấy từ InputGroup. */
+  htmlSize?: number
+}
+
+/** Ô nhập bên trong InputGroup. Nhận mọi prop của Input (type, value, aria-invalid...) trừ size. */
+function InputGroupInput({ className, htmlSize, disabled, ...props }: InputGroupInputProps) {
+  const { size, disabled: groupDisabled } = React.useContext(InputGroupContext)
+  return (
+    <InputPrimitive
+      data-slot="input-group-control"
+      size={htmlSize}
+      disabled={disabled ?? groupDisabled}
+      className={cn(CONTROL_BASE, CONTROL_SIZE[size], className)}
+      {...props}
+    />
+  )
+}
+
+type InputGroupTextareaProps = React.ComponentProps<"textarea">
+
+/** Ô nhiều dòng bên trong InputGroup (ví dụ có thanh nút dưới). Cao theo nội dung, tối thiểu 4 dòng. */
+function InputGroupTextarea({ className, rows = 4, disabled, ...props }: InputGroupTextareaProps) {
+  const { size, disabled: groupDisabled } = React.useContext(InputGroupContext)
+  return (
+    <textarea
+      data-slot="input-group-control"
+      rows={rows}
+      disabled={disabled ?? groupDisabled}
+      className={cn(CONTROL_BASE, CONTROL_SIZE[size], "w-full resize-none", className)}
+      {...props}
+    />
+  )
+}
+
+const inputGroupAddonVariants = cva(
+  "flex shrink-0 cursor-text items-center gap-md text-tertiary select-none [&_svg]:text-fg-quaternary",
+  {
+    variants: {
+      align: {
+        "inline-start": "order-first pl-xl group-data-[size=xs]/input-group:pl-md",
+        "inline-end": "order-last pr-xl group-data-[size=xs]/input-group:pr-md",
+        "block-start": "order-first w-full justify-start px-xl pt-md",
+        "block-end": "order-last w-full justify-start px-xl pb-md",
+      },
+      variant: {
+        default: "",
+        // Phần tách bằng vạch ngăn như Figma leading-text: padding hai bên, chữ không chen vào ô.
+        segment: "self-stretch px-xl group-data-[size=xs]/input-group:px-md",
+      },
+    },
+    compoundVariants: [
+      // Addon có nút nằm trong ô: sát mép hơn để nút cân giữa chiều cao ô.
+      { variant: "default", align: "inline-start", class: "has-[>button]:pl-xs" },
+      { variant: "default", align: "inline-end", class: "has-[>button]:pr-xs" },
+      { variant: "segment", align: "inline-start", class: "border-r border-(--color-border-control)" },
+      { variant: "segment", align: "inline-end", class: "border-l border-(--color-border-control)" },
+    ],
+    defaultVariants: { align: "inline-start", variant: "default" },
+  }
+)
+
+type InputGroupAddonProps = React.ComponentProps<"div"> & {
+  /** inline-start (mặc định) · inline-end · block-start · block-end. */
+  align?: "inline-start" | "inline-end" | "block-start" | "block-end"
+  /** default · segment (vạch ngăn với ô, như Figma leading-text). */
+  variant?: "default" | "segment"
+}
+
+/** Phần đi kèm ô: icon, chữ, nút. Bấm vào chỗ trống của addon thì focus ô. */
+function InputGroupAddon({
+  className,
+  align = "inline-start",
+  variant = "default",
+  onClick,
+  ...props
+}: InputGroupAddonProps) {
+  return (
+    <div
+      role="group"
+      data-slot="input-group-addon"
+      data-align={align}
+      data-variant={variant}
+      className={cn(inputGroupAddonVariants({ align, variant }), className)}
+      onClick={(e) => {
+        onClick?.(e)
+        if ((e.target as HTMLElement).closest("button")) return
+        e.currentTarget.parentElement?.querySelector<HTMLElement>(CONTROL)?.focus()
+      }}
+      {...props}
+    />
+  )
+}
+
+/** Chữ trong addon (tiền tố, hậu tố, đơn vị, phím tắt tạm). Màu text-tertiary. */
+function InputGroupText({ className, ...props }: React.ComponentProps<"span">) {
+  return (
+    <span
+      data-slot="input-group-text"
+      className={cn("flex items-center gap-md whitespace-nowrap text-tertiary", className)}
+      {...props}
+    />
+  )
+}
+
+// Nút nằm trong ô nhỏ hơn ô một bậc (cân giữa, cách mép 2 đến 4 px); nút dính cạnh bằng ô.
+const INLINE_SIZE: Record<InputGroupSize, ButtonSize> = { xs: "2xs", sm: "2xs", md: "xs", lg: "sm" }
+
+// Dính cạnh phải (Figma trailing-button): bỏ bóng, bo theo nhóm, chỉ còn vạch ngăn bên trái.
+const SEGMENT =
+  "order-last h-auto self-stretch rounded-l-none rounded-r-[inherit] shadow-none before:border-y-0 before:border-r-0 before:border-l before:border-(--color-border-control) focus-visible:z-20"
+
+type InputGroupButtonVariant = {
+  /** inline (mặc định): nút nằm trong ô, đặt trong InputGroupAddon. segment: dính cạnh phải, con trực tiếp của InputGroup. */
+  variant?: "inline" | "segment"
+}
+
+type InputGroupButtonProps =
+  | (Omit<ButtonProps, "size"> & InputGroupButtonVariant & { icon?: undefined })
+  | (Omit<IconButtonProps, "size"> & InputGroupButtonVariant)
+
+/**
+ * Nút trong InputGroup: Button (có chữ) hoặc Icon button (truyền icon và accessibleLabel). Cỡ tự theo InputGroup.
+ * Mặc định hierarchy tertiary khi inline, secondary khi segment.
+ */
+function InputGroupButton(props: InputGroupButtonProps) {
+  const { size, disabled: groupDisabled } = React.useContext(InputGroupContext)
+  const { variant = "inline", className, ...rest } = props
+  const btnSize = variant === "segment" ? size : INLINE_SIZE[size]
+  const hierarchy = rest.hierarchy ?? (variant === "segment" ? "secondary" : "tertiary")
+  const cls = cn(variant === "segment" && SEGMENT, className)
+  const shared = { "data-variant": variant, size: btnSize, hierarchy, className: cls, disabled: rest.disabled ?? groupDisabled }
+  if ("icon" in rest && rest.icon !== undefined) {
+    return <IconButton {...({ ...rest, ...shared } as IconButtonProps)} />
+  }
+  return <Button {...({ ...rest, ...shared } as ButtonProps)} />
+}
+
+export {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupButton,
+  InputGroupInput,
+  InputGroupText,
+  InputGroupTextarea,
+  inputGroupVariants,
+}
+export type {
+  InputGroupAddonProps,
+  InputGroupButtonProps,
+  InputGroupInputProps,
+  InputGroupProps,
+  InputGroupSize,
+  InputGroupTextareaProps,
+}

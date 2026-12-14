@@ -670,6 +670,114 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Kiểu dữ liệu"
   },
   {
+    "page": "Input group",
+    "href": "/docs/components/input-group",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Input group",
+    "href": "/docs/components/input-group",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Input group",
+    "href": "/docs/components/input-group",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Input group",
+    "href": "/docs/components/input-group",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Input group",
+    "href": "/docs/components/input-group",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Input group",
+    "href": "/docs/components/input-group",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Input group",
+    "href": "/docs/components/input-group",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Input group",
+    "href": "/docs/components/input-group",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Input group",
+    "href": "/docs/components/input-group",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Input group",
+    "href": "/docs/components/input-group",
+    "id": "icon",
+    "title": "Icon"
+  },
+  {
+    "page": "Input group",
+    "href": "/docs/components/input-group",
+    "id": "text",
+    "title": "Chữ đầu, cuối"
+  },
+  {
+    "page": "Input group",
+    "href": "/docs/components/input-group",
+    "id": "button",
+    "title": "Nút"
+  },
+  {
+    "page": "Input group",
+    "href": "/docs/components/input-group",
+    "id": "password",
+    "title": "Mật khẩu"
+  },
+  {
+    "page": "Input group",
+    "href": "/docs/components/input-group",
+    "id": "search",
+    "title": "Tìm kiếm"
+  },
+  {
+    "page": "Input group",
+    "href": "/docs/components/input-group",
+    "id": "size",
+    "title": "Size"
+  },
+  {
+    "page": "Input group",
+    "href": "/docs/components/input-group",
+    "id": "states",
+    "title": "Trạng thái"
+  },
+  {
+    "page": "Input group",
+    "href": "/docs/components/input-group",
+    "id": "field",
+    "title": "Trong Field"
+  },
+  {
+    "page": "Input group",
+    "href": "/docs/components/input-group",
+    "id": "textarea",
+    "title": "Nhiều dòng"
+  },
+  {
     "page": "Label",
     "href": "/docs/components/label",
     "id": "installation",

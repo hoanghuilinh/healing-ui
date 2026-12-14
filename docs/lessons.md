@@ -60,6 +60,9 @@ Kinh nghiệm rút ra khi làm Healing UI (Figma sang code), để phiên sau kh
 - **`aria-describedby` vẫn đọc phần tử `display:none`.** Ẩn mô tả bằng CSS (`group-has`) thì trình đọc màn hình vẫn đọc; phải bỏ khỏi DOM (FieldDescription trả về null khi có FieldError, đếm bằng ref callback của React 19).
 - **Không đổi màu mô tả sang `text-disabled` khi Field bị tắt.** axe báo tương phản 4,17:1 ở dark mode; giữ màu mô tả, chỉ control mờ đi.
 
+- **Class Tailwind không được ghép bằng biến (14/12/2026, Input group).** `has-[${CONTROL}:focus]:…` trong template string không sinh CSS vì Tailwind chỉ quét chữ nguyên văn trong file. Viết thẳng cả chuỗi selector (`has-[[data-slot=input-group-control]:focus]:…`).
+- **Khung có phần con có nền: vẽ viền ở lớp `::after` trên cùng (14/12/2026, Input group).** Viền `inset-ring` trên chính khung bị nút segment (nền bg-primary) che. Đặt viền ở `after:absolute after:inset-0 after:z-10 after:pointer-events-none`, trạng thái đổi bằng `has-[…]:after:…`.
+
 ## Kiểm thử, so ảnh
 - **Thuộc tính aria của Base UI Field (`aria-labelledby`, `aria-describedby`) gắn sau hydrate.** Test đọc ngay sau `goto` thấy rỗng; chờ `waitForLoadState("networkidle")` trước.
 - **`pkill -f "next start -p 3100"` có thể không khớp** vì tiến trình đổi tên thành `next-server`. Tìm PID (`ps aux | grep next-server`) rồi `kill <PID>` trước khi chạy test sau khi build lại.
@@ -94,6 +97,9 @@ Kinh nghiệm rút ra khi làm Healing UI (Figma sang code), để phiên sau kh
 
 - **`max-h-none` ra 0 px:** token `--spacing-none` chiếm class `max-h-none`, `max-w-none` (như cỡ áo `max-w-xs`). Dùng `max-h-[none]`; check:rules đã chặn. Sidebar docs từng cao 0 vì lỗi này.
 - **Test Playwright ở máy cloud dùng lại server cũ** (`reuseExistingServer`): sau `pnpm build` phải tắt `next-server` cũ (`pkill -f next-server`), nếu không test chạy trên bản build trước.
+
+- **axe chỉ miễn tương phản cho chính control bị khoá, không cho chữ đi kèm (14/12/2026, Input group).** Chữ "https://" trong addon của ô disabled bị báo 2,35:1. Cách sửa: nhóm có `disabled` đặt `aria-disabled` cho cả nhóm (axe miễn cho phần con), đồng thời truyền disabled xuống ô và nút. Không hạ độ mờ riêng cho addon.
+- **Quên `PW_CHROMIUM_PATH` thì Playwright báo thiếu chrome-headless-shell.** Đừng `playwright install`; đặt `PW_CHROMIUM_PATH=/opt/pw-browsers/chromium` cho mọi lệnh Playwright trong phiên.
 
 ## GitHub, quyền, phiên cloud
 

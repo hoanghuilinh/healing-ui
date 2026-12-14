@@ -1,0 +1,81 @@
+"use client"
+
+import { useRef, useState } from "react"
+import { CircleXmarkIcon, EyeIcon, EyeSlashIcon, LockIcon, MagnifierIcon } from "@healing-icons/react"
+
+import { Field, FieldDescription, FieldLabel } from "@/registry/healing/ui/field"
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupButton,
+  InputGroupInput,
+  InputGroupText,
+} from "@/registry/healing/ui/input-group"
+
+// Mẫu mật khẩu (docs/mapping/input-group.md mục 13): nút mắt là Icon button aria-pressed, tên giữ nguyên.
+export function PasswordDemo() {
+  const [shown, setShown] = useState(false)
+  return (
+    <Field className="max-w-80">
+      <FieldLabel>Mật khẩu</FieldLabel>
+      <InputGroup>
+        <InputGroupAddon>
+          <LockIcon />
+        </InputGroupAddon>
+        <InputGroupInput
+          id="pw-demo"
+          type={shown ? "text" : "password"}
+          autoComplete="current-password"
+          defaultValue="healing-ui"
+        />
+        <InputGroupAddon align="inline-end">
+          <InputGroupButton
+            icon={shown ? <EyeSlashIcon /> : <EyeIcon />}
+            accessibleLabel="Hiện mật khẩu"
+            aria-pressed={shown}
+            onClick={() => setShown((v) => !v)}
+          />
+        </InputGroupAddon>
+      </InputGroup>
+      <FieldDescription>Ít nhất 8 ký tự.</FieldDescription>
+    </Field>
+  )
+}
+
+// Mẫu tìm kiếm: nút xoá chỉ hiện khi có chữ, xoá xong focus về ô. Phím tắt tạm là chữ (chờ Kbd).
+export function SearchDemo() {
+  const [value, setValue] = useState("")
+  const ref = useRef<HTMLInputElement>(null)
+  return (
+    <div className="max-w-80">
+      <InputGroup>
+        <InputGroupAddon>
+          <MagnifierIcon />
+        </InputGroupAddon>
+        <InputGroupInput
+          ref={ref}
+          id="search-demo"
+          type="search"
+          aria-label="Tìm kiếm"
+          placeholder="Tìm kiếm"
+          value={value}
+          onValueChange={setValue}
+        />
+        <InputGroupAddon align="inline-end">
+          {value ? (
+            <InputGroupButton
+              icon={<CircleXmarkIcon />}
+              accessibleLabel="Xoá"
+              onClick={() => {
+                setValue("")
+                ref.current?.focus()
+              }}
+            />
+          ) : (
+            <InputGroupText aria-hidden="true">⌘K</InputGroupText>
+          )}
+        </InputGroupAddon>
+      </InputGroup>
+    </div>
+  )
+}

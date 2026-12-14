@@ -50,7 +50,7 @@ export const INPUT_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ['className="h-8 text-sm"', 'size="xs" | "sm" | "lg"', "Cỡ theo Figma: cao 32, 36, 40, 44"],
   ["<Input aria-invalid />", "<Input aria-invalid />", "Giống nhau: viền và vòng focus màu lỗi"],
   ['<Input size={20} />', "<Input htmlSize={20} />", "size là cỡ Figma; số ký tự rộng dùng htmlSize"],
-  ["<InputGroup> có icon, nút", "Input group (sắp làm)", "Input chỉ là thẻ input; icon, tiền tố ở Input group"],
+  ["<InputGroup> có icon, nút", "<InputGroup>", "Input chỉ là thẻ input; icon, tiền tố ở Input group"],
 ]
 
 export const FIELD_SHADCN_MAP: readonly ShadcnMapRow[] = [
@@ -60,4 +60,13 @@ export const FIELD_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ["<FieldError errors={errors} />", '<FieldError match="valueMissing">…</FieldError>', "Hiện theo lỗi của Base UI; có icon"],
   ["<FieldTitle>", "<FieldLabel> hoặc tiêu đề thường", "Không làm FieldTitle"],
   ["<FieldSeparator>Or</FieldSeparator>", "<Separator>Or</Separator>", "Dùng Separator đã có"],
+]
+
+export const INPUT_GROUP_SHADCN_MAP: readonly ShadcnMapRow[] = [
+  ["<InputGroup>", '<InputGroup size="md">', "Có size xs, sm, md, lg; truyền xuống ô và nút"],
+  ['<InputGroupAddon align="inline-end">', '<InputGroupAddon align="inline-end">', "Giống nhau"],
+  ["<InputGroupAddon> có viền tay", '<InputGroupAddon variant="segment">', "Vạch ngăn như Figma leading-text"],
+  ['<InputGroupButton size="icon-xs"><Icon /></InputGroupButton>', '<InputGroupButton icon={<Icon />} accessibleLabel="…" />', "Thành Icon button, có tên đọc bắt buộc"],
+  ['<InputGroupButton variant="secondary">', '<InputGroupButton variant="segment">', "Nút dính cạnh phải, cao bằng ô"],
+  ["<InputGroupInput aria-invalid />", "<InputGroupInput aria-invalid />", "Thêm icon circle-warning cuối ô"],
 ]

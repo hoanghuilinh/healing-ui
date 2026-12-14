@@ -4,9 +4,11 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 
 ## Đang chạy
 
-- Nhánh `claude/handoff`: bàn giao sang tài khoản Claude khác (HANDOFF mục đầu, `docs/mapping/input-group.md`, bài học). Sau đó: Input group.
+- Nhánh `claude/input-group`: Input group (A11 bước 4 đến 7, theo quyết định đã duyệt ở `docs/mapping/input-group.md`). Kế tiếp: sau khi trang lên site, Figma đợt CS-049 (dòng `Code:` của Input nói 8 type là Input group), rồi trang so sánh Checkbox.
 
 ## Chuỗi đã xong
+
+- 14/12/2026: #49 bàn giao sang tài khoản Claude khác (HANDOFF mục đầu, quyết định Input group, bài học).
 
 - 14/12/2026: #48 trang Input, Label dùng Field; Figma CS-048 (Field, .Hint text; figma-doc-links.json 15 link).
 
