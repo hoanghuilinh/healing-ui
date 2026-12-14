@@ -1,5 +1,37 @@
 # HANDOFF
 
+## Chuyển sang tài khoản Claude khác (14/12/2026)
+
+Linh chuyển sang tài khoản Claude khác vì tài khoản cũ hết token. Mọi thứ cần để làm tiếp nằm trong repo này và file Figma; không cần cuộc trò chuyện cũ.
+
+**Tài khoản mới cần có (Linh kiểm tra trước khi giao việc):**
+- GitHub: quyền với `hoanghuilinh/healing-ui` (đẩy nhánh, mở và merge PR) và `hoanghuilinh/hl-icons` (bộ icon).
+- Connector Figma: file [HL] Design System `RCHSdihNFoRAU45jXRv6Jd`.
+- Plugin hoặc skill: `hl-icons` (bắt buộc cho mọi sản phẩm có icon), `hl-design-system`, `hl-component-doc`. Nếu thiếu, cài từ danh mục plugin của tổ chức; thiếu `hl-icons` thì hỏi Linh trước khi vẽ icon.
+- Môi trường cloud: Chromium có sẵn (`PW_CHROMIUM_PATH=/opt/pw-browsers/chromium`); mạng cho phép GitHub, npm, `healing-ui.vercel.app`, `ui.shadcn.com`.
+
+**Câu mở đầu gợi ý cho phiên đầu ở tài khoản mới:** "Đọc CLAUDE.md, docs/HANDOFF.md (mục Chuyển sang tài khoản Claude khác), docs/progress.md, docs/lessons.md của repo hoanghuilinh/healing-ui, rồi làm tiếp Input group theo docs/mapping/input-group.md."
+
+**Trạng thái lúc chuyển:**
+- Không còn PR mở; main ở bản sau PR #48 (cộng PR bàn giao này).
+- Component trên website: 7 Stable (Button, Badge, Badge group, Badge duo, Dot, Count badge, Status badge), 7 Aligned (Icon button, Icon button group, Label, Spinner, Separator, Input, Field).
+- Figma: đợt Code sync mới nhất CS-048 (Field, .Hint text). Lần quét `figma:scan` cuối: ok, 15 link docs, 124 set có dòng "Từ khoá".
+- Quyết định đã duyệt nhưng chưa code: Input group (`docs/mapping/input-group.md`, mục 10 đến 16 của trang so sánh).
+
+**Việc tiếp theo, theo thứ tự:**
+1. Input group (đã duyệt): code theo `docs/mapping/input-group.md`, rồi Figma dòng `Code:` cho Input (8 type là Input group).
+2. Checkbox (P0): ví dụ "Ngang và nhóm" trên trang Field đang dùng checkbox của trình duyệt; có Checkbox thì đổi sang component thật. Bắt đầu bằng trang so sánh (A11 bước 1 đến 3), chờ Linh duyệt.
+3. Tiếp theo phụ thuộc trong bảng `docs/mapping/component-mapping.md` (cột ưu tiên P0, P1): Link, Textarea, Select, Tooltip, Kbd...
+
+**Artifact của tài khoản cũ (tài khoản mới không mở được, trừ khi Linh chia sẻ):**
+- Trang tiến độ "Healing UI tiến độ": https://claude.ai/artifact/18SMkb6EUTBHC6xuL3BY53. Tài khoản mới tạo trang tiến độ mới (cùng cấu trúc: link website, lộ trình 5 giai đoạn, chuỗi PR, component, việc chờ Linh) và ghi link mới vào `docs/progress.md`.
+- Trang so sánh đã duyệt: Input (Jo3P4LngAM5Smws8F4qnYF), Field và Input group (RmZXdaUEpCMVrGbLbotEkS), Separator (Bn3vxAVAjsPrRQYSiNRTzB). Kết quả đã chép vào `docs/mapping/<component>.md`, không cần mở lại.
+
+**Cách làm việc đã quen (giữ nguyên):**
+- Mỗi component: trang so sánh shadcn, Figma, code (artifact có nút Ổn, Cần sửa, Copy kết quả) → Linh duyệt → code, docs, test → PR nháp → CI đỏ chỉ vì ảnh gốc mới thì `pnpm test:visual:from-ci <PR>`, xem ảnh, commit → CI xanh → ready, squash merge → chờ trang lên site (curl 200) → Figma đợt CS (lưu phiên bản "Code sync trước CS-###", sửa description, ghi spec Code sync 19399:63 và Changelog 16305:256, chạy figma:scan) → ghi `docs/figma-doc-links.json`.
+- "Duyệt tất cả theo đề xuất của bạn": làm hết các mục "Đề xuất thêm" gần nhất; trang so sánh chỉ coi là duyệt khi chính nó là một mục trong danh sách đó.
+- Sau mỗi mốc: cập nhật `docs/progress.md` và trang tiến độ.
+
 ## Trạng thái
 
 Cập nhật 13/12/2026 (phiên 8): đổi hướng sang thư viện độc lập, kế hoạch 5 giai đoạn (CLAUDE.md v02).

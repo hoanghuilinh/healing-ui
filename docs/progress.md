@@ -1,12 +1,14 @@
 # Tiến độ chuỗi PR
 
-Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bước kế tiếp). Mỗi lần merge sửa file này trong commit đã có của nhánh kế tiếp, không tạo commit riêng. Chuỗi xong thì tóm một dòng vào mục "Chuỗi đã xong" và xoá phần đang chạy. Trang tổng quan cho Linh: https://claude.ai/artifact/18SMkb6EUTBHC6xuL3BY53 (Claude cập nhật sau mỗi mốc).
+Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bước kế tiếp). Mỗi lần merge sửa file này trong commit đã có của nhánh kế tiếp, không tạo commit riêng. Chuỗi xong thì tóm một dòng vào mục "Chuỗi đã xong" và xoá phần đang chạy. Trang tổng quan cho Linh: https://claude.ai/artifact/18SMkb6EUTBHC6xuL3BY53 (của tài khoản Claude cũ; tài khoản mới tạo trang mới và thay link này).
 
 ## Đang chạy
 
-- Nhánh `claude/field-demos`: trang Input, Label đổi gợi ý và lỗi viết tay sang Field (Linh duyệt 14/12/2026). Figma CS-048 xong (dòng `Code:` của Field, .Hint text; figma-doc-links.json 15 link), ghi trong nhánh này. Kế tiếp: Input group.
+- Nhánh `claude/handoff`: bàn giao sang tài khoản Claude khác (HANDOFF mục đầu, `docs/mapping/input-group.md`, bài học). Sau đó: Input group.
 
 ## Chuỗi đã xong
+
+- 14/12/2026: #48 trang Input, Label dùng Field; Figma CS-048 (Field, .Hint text; figma-doc-links.json 15 link).
 
 - 14/12/2026: #47 Field (.Hint text thành FieldDescription, FieldError); ảnh gốc 14 ảnh từ CI.
 

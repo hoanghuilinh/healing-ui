@@ -56,7 +56,14 @@ Kinh nghiệm rút ra khi làm Healing UI (Figma sang code), để phiên sau kh
 - **Nhóm nút bo tròn: không Clip viên.** Clip cắt mất vòng focus của mục; thay bằng bo mục đầu, cuối theo viên (`first:rounded-s-full last:rounded-e-full`) và vẽ viền viên trên mục (`before:z-10`).
 - **`aria-orientation` không hợp lệ với role group** (axe báo aria-allowed-attr); ghi hướng ở `data-orientation`.
 
+- **Base UI `Field.Error` không hiện chỉ nhờ prop `invalid` của Root (Field, 14/12/2026).** Nó chỉ hiện khi validity gốc sai, có lỗi form, hoặc `match`. FieldError của mình truyền `match={true}` khi context Field có `invalid`.
+- **`aria-describedby` vẫn đọc phần tử `display:none`.** Ẩn mô tả bằng CSS (`group-has`) thì trình đọc màn hình vẫn đọc; phải bỏ khỏi DOM (FieldDescription trả về null khi có FieldError, đếm bằng ref callback của React 19).
+- **Không đổi màu mô tả sang `text-disabled` khi Field bị tắt.** axe báo tương phản 4,17:1 ở dark mode; giữ màu mô tả, chỉ control mờ đi.
+
 ## Kiểm thử, so ảnh
+- **Thuộc tính aria của Base UI Field (`aria-labelledby`, `aria-describedby`) gắn sau hydrate.** Test đọc ngay sau `goto` thấy rỗng; chờ `waitForLoadState("networkidle")` trước.
+- **`pkill -f "next start -p 3100"` có thể không khớp** vì tiến trình đổi tên thành `next-server`. Tìm PID (`ps aux | grep next-server`) rồi `kill <PID>` trước khi chạy test sau khi build lại.
+- **Trạng thái focus có transition 100ms:** đọc style bằng `expect.poll`, không đọc một lần.
 
 - Chụp ảnh bằng `pnpm start` sau khi build lại: tắt server cũ trước (`pkill -f next-server`), không thì trang mất CSS (server cũ giữ tên file CSS của bản build trước).
 
