@@ -4,7 +4,7 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 
 ## Đang chạy
 
-- Nhánh `claude/review-checkbox`: trang duyệt Figma và code cho Checkbox (`scripts/review/checkbox.json`, `/review/checkbox`; artifact https://claude.ai/artifact/CLMMyAmf4KdXZp3TYgYsGx chờ Linh duyệt). Kế tiếp: merge; Figma CS-050 (dòng `Code:` Checkbox, Kbd); Textarea chờ duyệt trang so sánh https://claude.ai/artifact/1qXCvvmVg3ZqiHnKp3GkmH.
+- Nhánh `claude/review-checkbox`: trang duyệt Figma và code cho Checkbox (`scripts/review/checkbox.json`, `/review/checkbox`; artifact https://claude.ai/artifact/CLMMyAmf4KdXZp3TYgYsGx chờ Linh duyệt). Figma CS-050 xong (ghi trong PR này). Kế tiếp: merge; Textarea chờ duyệt trang so sánh https://claude.ai/artifact/1qXCvvmVg3ZqiHnKp3GkmH.
 
 ## Chuỗi đã xong
 
