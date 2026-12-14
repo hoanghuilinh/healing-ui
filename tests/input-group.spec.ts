@@ -94,3 +94,19 @@ test("input-group: nút segment cao bằng khung, nút inline nhỏ hơn một b
   const inline = await page.getByRole("button", { name: "Sao chép link" }).evaluate((e) => e.getBoundingClientRect().height)
   expect(inline).toBe(32)
 })
+
+test("input-group: bộ đếm ở hàng gợi ý, canh phải, đọc kèm mô tả; aria-live khi gần chạm giới hạn", async ({ page }) => {
+  await page.goto(PAGE)
+  const input = page.locator("#counter-demo")
+  await expect(input).toHaveAccessibleDescription("Hiện trên hồ sơ của bạn. 10/40")
+  const aside = page.locator('section[aria-labelledby="counter"] [data-slot=field-description-aside] span')
+  await expect(aside).toHaveAttribute("aria-live", "off")
+  await input.fill("x".repeat(35))
+  await expect(aside).toHaveText("35/40")
+  await expect(aside).toHaveAttribute("aria-live", "polite")
+  const [row, a] = await Promise.all([
+    page.locator('section[aria-labelledby="counter"] [data-slot=field-description]').boundingBox(),
+    page.locator('section[aria-labelledby="counter"] [data-slot=field-description-aside]').boundingBox(),
+  ])
+  expect(Math.round(a!.x + a!.width)).toBe(Math.round(row!.x + row!.width))
+})

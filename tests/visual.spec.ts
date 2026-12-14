@@ -31,7 +31,7 @@ const SEPARATOR_STATIC = ["orientation", "tone", "text", "action", "band"]
 const INPUT_STATIC = ["size", "states", "hint", "types"]
 const FIELD_STATIC = ["basic", "invalid", "size", "tone", "on-brand", "horizontal", "disabled"]
 // Input group: các mục đều tĩnh (focus, lỗi kiểm bằng tests/input-group.spec.ts).
-const INPUT_GROUP_STATIC = ["icon", "text", "button", "password", "search", "size", "states", "field", "textarea"]
+const INPUT_GROUP_STATIC = ["icon", "text", "button", "password", "search", "size", "states", "field", "counter", "textarea"]
 const INPUT_STATES = { hover: ["hover"], focus: ["focus", "focus-visible"] } as const
 const TOKEN_PAGES = [
   "/docs/colors",

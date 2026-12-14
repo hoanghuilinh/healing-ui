@@ -40,6 +40,7 @@ const DESC_PROPS = [
   ["surface", "default · on-brand (nền bg-brand-section, chỉ với tone default)", "default"],
   ["size", "sm · md · lg · xl; mặc định theo Field", "theo Field"],
   ["keepDescription", "boolean: giữ dòng gợi ý khi FieldError đang hiện", "false"],
+  ["aside", "ReactNode: phần canh phải cùng hàng, ví dụ bộ đếm ký tự (xem Input group)", "không có"],
 ] as const
 
 const ERROR_PROPS = [

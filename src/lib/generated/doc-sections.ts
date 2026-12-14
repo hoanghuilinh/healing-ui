@@ -774,6 +774,12 @@ export const DOC_SECTIONS: readonly DocSection[] = [
   {
     "page": "Input group",
     "href": "/docs/components/input-group",
+    "id": "counter",
+    "title": "Bộ đếm ký tự"
+  },
+  {
+    "page": "Input group",
+    "href": "/docs/components/input-group",
     "id": "textarea",
     "title": "Nhiều dòng"
   },

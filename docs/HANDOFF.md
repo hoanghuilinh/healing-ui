@@ -19,7 +19,7 @@ Linh chuyển sang tài khoản Claude khác vì tài khoản cũ hết token. M
 - Quyết định đã duyệt nhưng chưa code: Input group (`docs/mapping/input-group.md`, mục 10 đến 16 của trang so sánh).
 
 **Việc tiếp theo, theo thứ tự:**
-1. Input group: đã code ở tài khoản mới (14/12/2026, nhánh `claude/input-group`, xem `docs/progress.md`). Còn: Figma dòng `Code:` cho Input (8 type là Input group) sau khi trang lên site; `FieldDescription` prop `aside` cho bộ đếm ký tự (mục 15).
+1. Input group: đã code ở tài khoản mới (14/12/2026, nhánh `claude/input-group`, xem `docs/progress.md`). Đã thêm `FieldDescription aside` (bộ đếm ký tự, mục 15) và prop `disabled` ở nhóm (Linh duyệt). Còn: Figma dòng `Code:` cho Input (8 type là Input group) sau khi trang lên site.
 2. Checkbox (P0): ví dụ "Ngang và nhóm" trên trang Field đang dùng checkbox của trình duyệt; có Checkbox thì đổi sang component thật. Bắt đầu bằng trang so sánh (A11 bước 1 đến 3), chờ Linh duyệt.
 3. Tiếp theo phụ thuộc trong bảng `docs/mapping/component-mapping.md` (cột ưu tiên P0, P1): Link, Textarea, Select, Tooltip, Kbd...
 

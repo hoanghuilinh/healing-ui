@@ -79,3 +79,28 @@ export function SearchDemo() {
     </div>
   )
 }
+
+// Bộ đếm ký tự (mục 15): ở hàng gợi ý của Field (FieldDescription aside), không nằm trong ô.
+// Chỉ đọc to (aria-live polite) khi còn 10 ký tự trở xuống, để không đọc mỗi lần gõ.
+export function CounterDemo() {
+  const max = 40
+  const [value, setValue] = useState("Healing UI")
+  const left = max - value.length
+  return (
+    <Field className="max-w-80">
+      <FieldLabel>Tên hiển thị</FieldLabel>
+      <InputGroup>
+        <InputGroupInput id="counter-demo" maxLength={max} value={value} onValueChange={setValue} />
+      </InputGroup>
+      <FieldDescription
+        aside={
+          <span aria-live={left <= 10 ? "polite" : "off"}>
+            {value.length}/{max}
+          </span>
+        }
+      >
+        Hiện trên hồ sơ của bạn.
+      </FieldDescription>
+    </Field>
+  )
+}

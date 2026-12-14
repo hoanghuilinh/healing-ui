@@ -11,7 +11,7 @@ import {
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
-import { PasswordDemo, SearchDemo } from "@/components/InputGroupDemos"
+import { CounterDemo, PasswordDemo, SearchDemo } from "@/components/InputGroupDemos"
 import { INPUT_GROUP_SHADCN_MAP } from "@/lib/shadcn-map"
 import { Field, FieldDescription, FieldError, FieldLabel } from "@/registry/healing/ui/field"
 import {
@@ -292,6 +292,10 @@ export default function InputGroupPage() {
             </Field>
           </Section>
 
+          <Section level={3} id="counter" title="Bộ đếm ký tự" note="Đặt ở hàng gợi ý (FieldDescription aside), không nằm trong ô; đọc to khi còn 10 ký tự.">
+            <CounterDemo />
+          </Section>
+
           <Section level={3} id="textarea" title="Nhiều dòng" note="InputGroupTextarea với addon block-end: thanh chữ, nút dưới ô.">
             <Row>
               <Label htmlFor="ta-msg">Tin nhắn</Label>
@@ -331,7 +335,7 @@ export default function InputGroupPage() {
           <li>Figma để 8 type trong set Input; code tách thành Input group, mỗi type là một cách ghép addon.</li>
           <li>password, search, payment-input là ví dụ chép được, không có component riêng.</li>
           <li>leading-dropdown, trailing-dropdown, phone-number chờ Select; Help icon trong ô chờ Tooltip; phím tắt chờ Kbd.</li>
-          <li>Bộ đếm ký tự (showCharacterCounter) thuộc hàng gợi ý của Field, không nằm trong ô.</li>
+          <li>Bộ đếm ký tự (showCharacterCounter) ở hàng gợi ý của Field (FieldDescription aside), không nằm trong ô.</li>
         </>
       }
     />

@@ -27,7 +27,8 @@
 - Viền vẽ ở lớp `::after` của InputGroup (nằm trên phần con), để nút segment có nền không che viền ngoài.
 - Nút inline nhỏ hơn ô một bậc: ô xs, sm dùng nút 2xs (28); md dùng xs (32); lg dùng sm (36). Nút segment cùng size với ô, bỏ bóng, chỉ còn vạch ngăn trái.
 - Addon không segment: ô bớt padding phía đó còn 8 px (spacing-md); addon chứa nút sát mép 4 px (spacing-xs).
-- Khoá: thêm prop `disabled` ở InputGroup (không có trong 16 mục): đặt `aria-disabled` cho nhóm và khoá ô, nút bên trong. Lý do: axe báo chữ trong addon của nhóm khoá thiếu tương phản; `aria-disabled` cho biết cả nhóm đang khoá (shadcn dùng `data-disabled` trên nhóm cho cùng việc).
+- Khoá: thêm prop `disabled` ở InputGroup (không có trong 16 mục; Linh duyệt 14/12/2026 qua "Duyệt tất cả theo đề xuất"): đặt `aria-disabled` cho nhóm và khoá ô, nút bên trong. Lý do: axe báo chữ trong addon của nhóm khoá thiếu tương phản; `aria-disabled` cho biết cả nhóm đang khoá (shadcn dùng `data-disabled` trên nhóm cho cùng việc).
 - Icon lỗi: luôn có trong DOM, chỉ hiện khi ô có `aria-invalid` hoặc Field cha lỗi; ẩn với ô `type=password` và khi có addon block.
 - InputGroupTextarea là thẻ textarea thường (Healing chưa có Textarea); khi có Textarea thì đổi sang dùng chung style.
-- Chưa làm: `FieldDescription` prop `aside` cho bộ đếm ký tự (mục 15), dropdown và số điện thoại (chờ Select), Help icon (chờ Tooltip), phím tắt (chờ Kbd).
+- Bộ đếm ký tự (mục 15): `FieldDescription` prop `aside`, ví dụ "Bộ đếm ký tự" trên trang (aria-live polite khi còn 10 ký tự).
+- Chưa làm: dropdown và số điện thoại (chờ Select), Help icon (chờ Tooltip), phím tắt (chờ Kbd).
