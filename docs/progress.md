@@ -4,7 +4,7 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 
 ## Đang chạy
 
-- Nhánh `claude/input-group`: Input group (A11 bước 4 đến 7, theo quyết định đã duyệt ở `docs/mapping/input-group.md`). Kế tiếp: sau khi trang lên site, Figma đợt CS-049 (dòng `Code:` của Input nói 8 type là Input group), rồi trang so sánh Checkbox.
+- Nhánh `claude/input-group` (#50): Input group (A11 bước 4 đến 7, theo quyết định đã duyệt ở `docs/mapping/input-group.md`), FieldDescription `aside`; ảnh gốc 20 ảnh từ CI. Kế tiếp: sau khi trang lên site, Figma đợt CS-049 (dòng `Code:` của Input nói 8 type là Input group), rồi trang so sánh Checkbox.
 
 ## Chuỗi đã xong
 
