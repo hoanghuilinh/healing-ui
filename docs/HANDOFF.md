@@ -26,6 +26,7 @@ Linh chuyển sang tài khoản Claude khác vì tài khoản cũ hết token. M
 2e. CheckboxGroup (P1, Linh duyệt 14/12/2026): làm ngay sau Textarea (A11, trang so sánh trước): Base UI CheckboxGroup, ô cha `parent` thay ví dụ "Chọn tất cả" tự giữ trạng thái.
 2f. Trang duyệt Figma và code cho Checkbox (Linh duyệt làm 14/12/2026): https://claude.ai/artifact/CLMMyAmf4KdXZp3TYgYsGx, 9 hàng, chờ Linh duyệt để lên Stable. Lần chụp đầu thấy nét icon mảnh hơn Figma: đã sửa bằng strokeWidth (#52).
 2d. Textarea (P0, Linh duyệt làm ngay sau Kbd): trang so sánh 13 mục đã làm 14/12/2026 (https://claude.ai/artifact/1qXCvvmVg3ZqiHnKp3GkmH), chờ Linh duyệt rồi code; InputGroupTextarea dùng chung style.
+2g. Code Connect của Figma (Linh hỏi 15/12/2026, đồng ý để sau): nối set Figma với component code để Dev Mode và MCP trả đoạn code thật (`<Button variant size>`). Chủ yếu giúp người dùng thư viện và giai đoạn 5 (dựng Blocks, màn hình từ Figma); giai đoạn 4 lợi ít. Làm khi bắt đầu giai đoạn 5 hoặc có dev ngoài dùng thư viện: thử Button trước (file `*.figma.tsx` chép theo `docs/mapping/<tên>.md`, kiểm gói Figma có cho đẩy lên không), giữ dòng `Code:` trong description.
 3. Tiếp theo phụ thuộc trong bảng `docs/mapping/component-mapping.md` (cột ưu tiên P0, P1): Link, Textarea, Select, Tooltip, Kbd...
 
 **Artifact của tài khoản cũ (tài khoản mới không mở được, trừ khi Linh chia sẻ):**
