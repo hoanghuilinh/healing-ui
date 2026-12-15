@@ -4,7 +4,7 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 
 ## Đang chạy
 
-- Không có chuỗi nào. Kế tiếp: Textarea (chờ Linh duyệt trang so sánh https://claude.ai/artifact/1qXCvvmVg3ZqiHnKp3GkmH), rồi CheckboxGroup.
+- Nhánh `claude/review-kbd`: trang duyệt Figma và code cho Kbd (`scripts/review/kbd.json`, `/review/kbd`; artifact https://claude.ai/artifact/EZTXdvHT7hv6SybXPUuejk chờ Linh duyệt), bảng nháp `docs/mapping/checkbox-group.md` (trang so sánh https://claude.ai/artifact/JZHDdW2Chu5hcuAyJGXzs6 chờ duyệt). Kế tiếp sau merge: Textarea (chờ Linh duyệt trang so sánh https://claude.ai/artifact/1qXCvvmVg3ZqiHnKp3GkmH), rồi CheckboxGroup.
 
 ## Chuỗi đã xong
 
