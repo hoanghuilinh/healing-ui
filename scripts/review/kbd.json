@@ -1,0 +1,108 @@
+{
+ "component": "Kbd",
+ "figmaSet": "16465:4201",
+ "rows": [
+  {
+   "id": "default",
+   "label": "⌘K, sm và md",
+   "note": "Mặc định của Figma. Cao 20, 24 px; padding 4, 6 px; Text xs, sm Medium; viền border-secondary, chữ text-quaternary, bo radius-xs. Code đọc ⌘ là Command (chữ ẩn). Code có khe nhỏ giữa ⌘ và K vì ⌘ là phần tử riêng (để đọc tên Command).",
+   "props": {
+    "key": "⌘K"
+   },
+   "variants": [
+    {
+     "size": "sm"
+    },
+    {
+     "size": "md"
+    }
+   ]
+  },
+  {
+   "id": "single",
+   "label": "Một ký tự (K)",
+   "note": "Tối thiểu vuông: 20 × 20, 24 × 24.",
+   "props": {
+    "key": "K"
+   },
+   "variants": [
+    {
+     "size": "sm"
+    },
+    {
+     "size": "md"
+    }
+   ]
+  },
+  {
+   "id": "word",
+   "label": "Chữ (Ctrl)",
+   "note": "Phím chữ dài hơn, padding giữ nguyên. Đo ảnh: mỗi phím code hẹp hơn Figma khoảng 2 px (padding giống nhau 4, 6 px; khác do cách trình duyệt và Figma vẽ chữ).",
+   "props": {
+    "key": "Ctrl"
+   },
+   "variants": [
+    {
+     "size": "sm"
+    },
+    {
+     "size": "md"
+    }
+   ]
+  },
+  {
+   "id": "esc",
+   "label": "Esc",
+   "props": {
+    "key": "Esc"
+   },
+   "variants": [
+    {
+     "size": "sm"
+    },
+    {
+     "size": "md"
+    }
+   ]
+  },
+  {
+   "id": "enter",
+   "label": "Ký hiệu ↵ (Enter)",
+   "note": "Code đọc là Enter (chữ ẩn), ký hiệu hiện ra là chữ của font. Đo ảnh: Figma ↵ rộng hơn ô vuông khoảng 2 px, code giữ vuông 20, 24 px.",
+   "props": {
+    "key": "↵"
+   },
+   "variants": [
+    {
+     "size": "sm"
+    },
+    {
+     "size": "md"
+    }
+   ]
+  },
+  {
+   "id": "arrow",
+   "label": "Mũi tên ↑",
+   "note": "Figma là ký tự ↑ của font; code vẽ bằng ArrowUpIcon của @healing-icons (12, 14 px) như Linh duyệt 14/12/2026, nên hình mũi tên có thể khác.",
+   "props": {
+    "key": "↑"
+   },
+   "variants": [
+    {
+     "size": "sm"
+    },
+    {
+     "size": "md"
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "group",
+   "label": "Tổ hợp phím (KbdGroup)",
+   "note": "Figma chưa có: hướng dẫn đặt nhiều Kbd cạnh nhau cách 4 px. Code có KbdGroup làm sẵn việc này. Có cần thêm ví dụ tổ hợp vào trang Kbd trong Figma không?"
+  }
+ ]
+}
