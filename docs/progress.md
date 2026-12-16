@@ -4,10 +4,11 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 
 ## Đang chạy
 
-- Đang gộp chuỗi PR: #114 đã merge; #115 Code block gộp main, chờ CI.
+- Đang gộp chuỗi PR: #115 đã merge; #116 Steps gộp main, chờ CI.
 
 ## Chuỗi đã xong
 
+- 17/12/2026: #115 Code block Aligned, Figma CS-085.
 - 17/12/2026: #114 Native select Aligned.
 - 17/12/2026: #113 Input OTP Aligned, Figma CS-084.
 - 17/12/2026: #112 Scroll area Aligned, Figma CS-083.

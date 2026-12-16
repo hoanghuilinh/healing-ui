@@ -179,6 +179,12 @@ export const CODE_BLOCK_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ["(không có)", "<CodeBlockTabs items={[...]} />", "Tab npm, pnpm hoặc từng tệp (vertical-with-tabs)"],
 ]
 
+export const STEPS_SHADCN_MAP: readonly ShadcnMapRow[] = [
+  ["(không có)", "<Steps current={1}>", "shadcn không có; API gần Ant Steps (current tự tính trạng thái)"],
+  ["(không có)", '<Step title description status="error">', "Trạng thái incomplete, complete, current, error theo Figma"],
+  ["(không có)", '<Steps layout="vertical" indicator="number" size="md">', "5 layout, 3 kiểu chỉ báo, 2 cỡ theo Figma"],
+]
+
 export const TOGGLE_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ['<Toggle aria-label="In đậm"><BoldIcon /></Toggle>', '<Toggle icon={<TextBoldIcon />} accessibleLabel="In đậm" />', "Chỉ có icon: nút vuông, tự có tooltip (như Icon button)"],
   ['<Toggle size="sm">', '<Toggle size="sm">', "Có size xs, sm, md, lg như Button; shadcn sm, default, lg"],
