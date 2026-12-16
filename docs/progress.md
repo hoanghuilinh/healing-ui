@@ -4,12 +4,11 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 
 ## Đang chạy
 
-- Nhánh `claude/skip-link` (PR #67): Skip link Stable; chờ CI vì GitHub Actions bị chặn (thanh toán).
-- Nhánh `claude/popover` (xếp chồng trên skip-link): Popover Stable.
-- Nhánh `claude/tooltip` (xếp chồng trên popover): Tooltip Stable, Icon button có tooltip.
-- Nhánh `claude/select` (xếp chồng trên tooltip): Select Stable. Kế tiếp: Menu; Input group dropdown; Figma CS dòng `Code:` Skip link, Popover, Tooltip, Select sau khi merge.
+- Nhánh `claude/cs-054`: ghi Figma CS-054 (dòng `Code:` Skip link, Popover, Tooltip, Select; figma-doc-links.json 27 link). Kế tiếp: Menu (P1), Input group dropdown dùng Select.
 
 ## Chuỗi đã xong
+
+- 16/12/2026: #70 Select Stable; #69 Tooltip Stable, Icon button có tooltip; #68 Popover Stable; #67 Skip link Stable (chờ CI vì Actions bị chặn, chạy lại sau khi repo public). Figma CS-054 xong.
 
 - 16/12/2026: #66 Figma CS-053; #65 Link Stable; #64 Figma CS-052; #63 Radio group Stable; #62 Textarea, Checkbox group lên Stable; #61 CLAUDE.md A13 chế độ tự chạy; #60 Figma CS-051; #59 CheckboxGroup Aligned; #58 Textarea Aligned; #57 Checkbox, Kbd lên Stable.
 
