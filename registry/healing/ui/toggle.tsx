@@ -13,6 +13,9 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/registry/healing/ui/t
 
 type ToggleSize = "xs" | "sm" | "md" | "lg"
 
+/** Size do Toggle group truyền xuống; prop size của Toggle vẫn thắng. */
+const ToggleSizeContext = React.createContext<ToggleSize | undefined>(undefined)
+
 const PRESSED = [
   "data-pressed:bg-active data-pressed:text-primary data-pressed:hover:bg-secondary-hover data-pressed:hover:text-primary",
   "data-pressed:focus-visible:bg-active data-pressed:active:bg-secondary-hover",
@@ -30,7 +33,7 @@ const SQUARE: Record<ToggleSize, string> = {
 
 type ToggleBaseProps = Omit<TogglePrimitive.Props, "className" | "children"> & {
   className?: string
-  /** xs · sm · md · lg: cao 32, 36, 40, 44 px như Button (mặc định xs như Figma). */
+  /** xs · sm · md · lg: cao 32, 36, 40, 44 px như Button (mặc định xs như Figma, hoặc theo Toggle group). */
   size?: ToggleSize
 }
 
@@ -66,7 +69,7 @@ type ToggleProps = ToggleWithLabel | ToggleIconOnly
 function Toggle(props: ToggleProps) {
   const {
     className,
-    size = "xs",
+    size: sizeProp,
     icon,
     accessibleLabel,
     tooltip = true,
@@ -75,6 +78,8 @@ function Toggle(props: ToggleProps) {
     children,
     ...rest
   } = props
+  const groupSize = React.useContext(ToggleSizeContext)
+  const size = sizeProp ?? groupSize ?? "xs"
   const iconOnly = icon !== undefined
 
   const button = (
@@ -121,5 +126,5 @@ function Toggle(props: ToggleProps) {
   )
 }
 
-export { Toggle }
+export { Toggle, ToggleSizeContext }
 export type { ToggleProps, ToggleSize }

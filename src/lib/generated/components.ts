@@ -1626,7 +1626,7 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     ],
     "category": "Actions",
     "group": "components",
-    "hasPage": false
+    "hasPage": true
   },
   {
     "name": "Tool",

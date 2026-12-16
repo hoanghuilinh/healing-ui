@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 16/12/2026
 
+- **Toggle group** Aligned (`@healing/toggle-group`): Base UI ToggleGroup, nút sát nhau khe 4 px; `size` của nhóm truyền xuống mọi ToggleGroupItem (là Toggle); `multiple`, `orientation`.
 - **Toggle** Stable (`@healing/toggle`, trang so Figma và code 3 hàng): nút giữ trạng thái nhấn (aria-pressed) trên Base UI Toggle, hình như Button tertiary; `size` xs · sm · md · lg (cao 32 đến 44), bật nền bg-active; chỉ icon thì `icon` + `accessibleLabel`, tự có tooltip; `iconLeading`, `iconTrailing`.
 - **Switch** Stable (`@healing/switch`, trang so Figma và code 6 hàng; glossy tắt có viền rãnh border-primary và chấm bg-quaternary theo Figma): `size` sm · md · lg (rãnh 36 × 20, 44 × 24, 52 × 28), `variant` default · ultra (viền border-control, ký hiệu I/O) · glossy (núm có viền, chấm khi bật), `icon` trong núm; lỗi bật nền error-solid; nhãn, mô tả, lỗi bằng Field ngang (Switch md, lg cách chữ 12).
 - **Context menu** Aligned (`@healing/context-menu`): `ContextMenu` (`size` sm · md), `ContextMenuTrigger`, `ContextMenuContent` (mở tại con trỏ, khung như Menu); phần con là bí danh của Menu (`ContextMenuItem` tone danger, CheckboxItem, RadioGroup, RadioItem, Group, Label, Separator, Shortcut, Sub). **Menu**: thêm export `MENU_CONTENT_CLASS`, `MenuSizeContext` (không đổi API cũ).

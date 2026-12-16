@@ -2230,6 +2230,90 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Khoá"
   },
   {
+    "page": "Toggle group",
+    "href": "/docs/components/toggle-group",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Toggle group",
+    "href": "/docs/components/toggle-group",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Toggle group",
+    "href": "/docs/components/toggle-group",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Toggle group",
+    "href": "/docs/components/toggle-group",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Toggle group",
+    "href": "/docs/components/toggle-group",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Toggle group",
+    "href": "/docs/components/toggle-group",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Toggle group",
+    "href": "/docs/components/toggle-group",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Toggle group",
+    "href": "/docs/components/toggle-group",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Toggle group",
+    "href": "/docs/components/toggle-group",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Toggle group",
+    "href": "/docs/components/toggle-group",
+    "id": "single",
+    "title": "Chọn một"
+  },
+  {
+    "page": "Toggle group",
+    "href": "/docs/components/toggle-group",
+    "id": "multiple",
+    "title": "Chọn nhiều"
+  },
+  {
+    "page": "Toggle group",
+    "href": "/docs/components/toggle-group",
+    "id": "size",
+    "title": "Size"
+  },
+  {
+    "page": "Toggle group",
+    "href": "/docs/components/toggle-group",
+    "id": "text",
+    "title": "Có chữ"
+  },
+  {
+    "page": "Toggle group",
+    "href": "/docs/components/toggle-group",
+    "id": "vertical",
+    "title": "Dọc và khoá"
+  },
+  {
     "page": "Tooltip",
     "href": "/docs/components/tooltip",
     "id": "installation",

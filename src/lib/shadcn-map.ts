@@ -92,6 +92,13 @@ export const TOGGLE_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ["<Toggle><PinIcon /> Ghim</Toggle>", "<Toggle iconLeading={<PinIcon />}>Ghim</Toggle>", "iconLeading, iconTrailing như Button"],
 ]
 
+export const TOGGLE_GROUP_SHADCN_MAP: readonly ShadcnMapRow[] = [
+  ['<ToggleGroup multiple>', '<ToggleGroup multiple>', "Giống nhau (Base UI)"],
+  ['<ToggleGroup variant="outline" spacing={0}>', "(không có)", "Figma chỉ một kiểu, khe 4 px"],
+  ['<ToggleGroupItem value="b" aria-label="In đậm"><BoldIcon /></ToggleGroupItem>', '<ToggleGroupItem value="b" icon={<TextBoldIcon />} accessibleLabel="In đậm" />', "Như Toggle: nút vuông, tooltip"],
+  ['<ToggleGroup size="sm">', '<ToggleGroup size="sm">', "Có size xs, sm, md, lg"],
+]
+
 export const KBD_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ["<Kbd>⌘</Kbd>", "<Kbd>⌘</Kbd>", "Ký hiệu tự có tên đọc (Command)"],
   ["<KbdGroup>…</KbdGroup>", '<KbdGroup size="md">…</KbdGroup>', "Có size sm, md truyền xuống các Kbd"],

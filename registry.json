@@ -392,6 +392,26 @@
       ]
     },
     {
+      "name": "toggle-group",
+      "type": "registry:ui",
+      "title": "Toggle group",
+      "description": "Nhóm Toggle sát nhau (khe 4 px): size xs, sm, md, lg cho cả nhóm; multiple để bật nhiều nút; mũi tên di chuyển giữa các nút.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/toggle"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/toggle-group",
+      "files": [
+        {
+          "path": "registry/healing/ui/toggle-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "checkbox",
       "type": "registry:ui",
       "title": "Checkbox",
