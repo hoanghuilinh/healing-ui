@@ -4,9 +4,11 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 
 ## Đang chạy
 
-- Nhánh `claude/review-kbd`: trang duyệt Figma và code cho Kbd (`scripts/review/kbd.json`, `/review/kbd`; artifact https://claude.ai/artifact/EZTXdvHT7hv6SybXPUuejk chờ Linh duyệt), bảng nháp `docs/mapping/checkbox-group.md` (trang so sánh https://claude.ai/artifact/JZHDdW2Chu5hcuAyJGXzs6 chờ duyệt). Kế tiếp sau merge: Textarea (chờ Linh duyệt trang so sánh https://claude.ai/artifact/1qXCvvmVg3ZqiHnKp3GkmH), rồi CheckboxGroup.
+- Nhánh `claude/stable-checkbox-kbd`: Checkbox, Kbd lên Stable (Linh duyệt 16/12/2026). Kế tiếp: Textarea (Linh duyệt trang so sánh 16/12/2026), rồi CheckboxGroup.
 
 ## Chuỗi đã xong
+
+- 15/12/2026: #56 trang duyệt Figma và code cho Kbd, bảng nháp CheckboxGroup; #55 ghi Code Connect vào việc sau.
 
 - 14/12/2026: #54 trang duyệt Figma và code cho Checkbox; Figma CS-050 (dòng `Code:` Checkbox, Kbd; figma-doc-links.json 18 link).
 
