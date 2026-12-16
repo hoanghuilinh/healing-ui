@@ -45,7 +45,7 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
 | 2 | Button | [3287:427074](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=3287-427074) | registry/healing/ui/button.tsx | Xong | Xong | Xong | Stable | Mặc định size md (Figma 2xs); không có prop `show*` |
-| 2 | Icon button | [16830:14762](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=16830-14762) | registry/healing/ui/icon-button.tsx | Xong ([bảng](mapping/icon-button.md)) | Xong (CS-028: FB-36 sửa, FB-37 đóng) | Xong | Aligned | Dùng chung `buttonVariants`; `showDot` thành `dot`, `showBadge` thành `count`; tooltip thêm khi có Tooltip (đợt 4) |
+| 2 | Icon button | [16830:14762](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=16830-14762) | registry/healing/ui/icon-button.tsx | Xong ([bảng](mapping/icon-button.md)) | Xong (CS-028: FB-36 sửa, FB-37 đóng) | Xong | Aligned | Dùng chung `buttonVariants`; `showDot` thành `dot`, `showBadge` thành `count`; prop `tooltip` (mặc định true, hiện accessibleLabel) từ 16/12/2026 |
 | 2 | Button loading icon | [8993:429278](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=8993-429278) | registry/healing/ui/button.tsx (gộp) | Xong | Xong | Xong | Stable | Không thành component riêng: Button dùng `SpinnerGraphic size="inline"` (rãnh mờ 30% và cung theo màu chữ, khớp Figma) |
 | 2 | Close button | [2763:420129](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=2763-420129) | registry/healing/ui/close-button.tsx | Chưa | Chưa | Chưa | Planned |  |
 | 7 | Button utility | [8003:526508](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=8003-526508) | registry/healing/ui/button-utility.tsx | Chưa | Chưa | Chưa | Planned |  |
@@ -440,7 +440,7 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
-| 6 | Kbd | [16465:4201](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=16465-4201) | registry/healing/ui/kbd.tsx | Xong ([bảng](mapping/kbd.md)) | Xong (CS-050: dòng Code) | Xong | Stable | Thêm KbdGroup (tổ hợp phím), prop mod (⌘ hoặc Ctrl theo máy). Kiểu trong Tooltip (nền tối) làm cùng Tooltip |
+| 6 | Kbd | [16465:4201](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=16465-4201) | registry/healing/ui/kbd.tsx | Xong ([bảng](mapping/kbd.md)) | Xong (CS-050: dòng Code) | Xong | Stable | Thêm KbdGroup (tổ hợp phím), prop mod (⌘ hoặc Ctrl theo máy). Kiểu trong Tooltip: chip của TooltipContent shortcut (viền cùng màu chữ) |
 
 ## 2.5 · Feedback
 
@@ -540,7 +540,7 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
-| 4 | Tooltip | [1052:489](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1052-489) | registry/healing/ui/tooltip.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 4 | Tooltip | [1052:489](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1052-489) | registry/healing/ui/tooltip.tsx | Xong ([bảng](mapping/tooltip.md)) | Chưa (chờ CS: dòng Code) | Xong | Stable | style thành variant; arrow 9 giá trị thành arrow (boolean) + side + align; mũi tên góc chỉ giữa trigger; supportingText, showShortcut thành description, shortcut |
 | 4 | Help icon | [1054:13](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1054-13) | registry/healing/ui/help-icon.tsx | Chưa | Chưa | Chưa | Planned |  |
 
 ### Trang Command menu ([3307:403757](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=3307-403757))

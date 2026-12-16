@@ -23,7 +23,7 @@
 | `accessibleLabel` | TEXT | `accessibleLabel: string` (bắt buộc) → `aria-label` | TypeScript bắt buộc; lớp `a11yLabel` trong Figma chỉ để Dev Mode đọc |
 | `showDot` | BOOLEAN | `dot?: boolean` | Chấm `Dot` md error `ring`. Bỏ chữ `show` như quy ước Button (B3) |
 | `showBadge` (+ số trong Count badge) | BOOLEAN | `count?: number` | Có số là hiện `CountBadge` sm error solid `ring`, `max` 99. Không có prop show riêng |
-| (không có) | | `tooltip`? | **Đã chốt** (Linh duyệt 12/12/2026): chưa gắn tooltip; khi có Tooltip (đợt 4) thêm prop `tooltip?: boolean` (mặc định true, dùng `accessibleLabel`) |
+| (không có) | | `tooltip`? | **Đã chốt** (Linh duyệt 12/12/2026): chưa gắn tooltip; khi có Tooltip (đợt 4) thêm prop `tooltip?: boolean` (mặc định true, dùng `accessibleLabel`). **Đã làm 16/12/2026**: `tooltip?: boolean \| string` |
 
 ## Giải phẫu
 

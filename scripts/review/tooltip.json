@@ -1,0 +1,25 @@
+{
+ "component": "Tooltip",
+ "figmaSet": "1052:489",
+ "effects": [
+  {"id": "overlay-blur", "label": "Blur nền kiểu overlay", "note": "Figma Overlay/backdrop-blur 24; code backdrop-blur-lg. Ảnh trên nền trắng nên không thấy blur: xem trên ảnh ở trang docs, mục Kiểu."}
+ ],
+ "rows": [
+  {"id": "neutral", "label": "neutral, không mũi tên", "note": "Cao 32, padding 12 / 8, radius-md, bg-inverse-solid, chữ Text xs Semibold text-primary_on-inverse, shadow-lg.",
+   "variants": [{"arrow": "none", "supportingText": "false", "style": "neutral"}]},
+  {"id": "neutral-arrow", "label": "neutral, mũi tên dưới (code: side top)", "note": "Tam giác 12 × 6 giữa cạnh dưới.",
+   "variants": [{"arrow": "bottom-center", "supportingText": "false", "style": "neutral"}]},
+  {"id": "neutral-left", "label": "neutral, mũi tên trái (code: side right)", "note": "Tam giác 6 × 12 giữa cạnh trái.",
+   "variants": [{"arrow": "left", "supportingText": "false", "style": "neutral"}]},
+  {"id": "shortcut", "label": "Có phím tắt", "note": "Chip cao 18, viền 1 px cùng màu chữ, padding 4, cách nhãn 8.", "props": {"showShortcut": true},
+   "variants": [{"arrow": "none", "supportingText": "false", "style": "neutral"}]},
+  {"id": "description", "label": "Có mô tả, mũi tên dưới", "note": "Rộng 320, padding 12, nhãn Semibold và mô tả Medium cách 2.",
+   "variants": [{"arrow": "bottom-center", "supportingText": "true", "style": "neutral"}]},
+  {"id": "stroke-arrow", "label": "stroke, mũi tên dưới", "note": "bg-primary, viền trong border-secondary, mũi tên có viền hai cạnh xiên.",
+   "variants": [{"arrow": "bottom-center", "supportingText": "false", "style": "stroke"}]},
+  {"id": "stroke-description", "label": "stroke, có mô tả", "note": "Mô tả text-tertiary.",
+   "variants": [{"arrow": "none", "supportingText": "true", "style": "stroke"}]},
+  {"id": "overlay-arrow", "label": "overlay, mũi tên dưới", "note": "bg-overlay-control (đen 60%), chữ trắng, không bóng.",
+   "variants": [{"arrow": "bottom-center", "supportingText": "false", "style": "overlay"}]}
+ ]
+}
