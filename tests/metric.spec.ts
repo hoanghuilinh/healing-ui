@@ -1,0 +1,21 @@
+import { expect, test } from "@playwright/test"
+
+// Metric: cỡ chữ giá trị theo size, chữ ẩn của xu hướng, vị trí icon.
+const PAGE = "/docs/components/metric"
+
+test("metric: size, xu hướng đọc được, icon start", async ({ page }) => {
+  await page.goto(PAGE)
+  const values = page.locator("[data-slot=metric][data-size] [data-slot=metric-value]")
+  const fontSize = async (size: string) =>
+    page.locator(`[data-slot=metric][data-size=${size}] [data-slot=metric-value]`).first().evaluate((el) => getComputedStyle(el).fontSize)
+  expect(await fontSize("xs")).toBe("18px")
+  expect(await fontSize("md")).toBe("24px")
+  expect(await fontSize("xl")).toBe("36px")
+  await expect(values.first()).toHaveText("105.700")
+  await expect(page.locator("[data-slot=metric-trend][data-trend=negative]").first()).toContainText("Giảm")
+  const start = page.locator("[data-slot=metric]").filter({ hasText: "Đơn hàng" }).first()
+  const icon = await start.locator("[data-slot=featured-icon]").boundingBox()
+  const label = await start.locator("[data-slot=metric-label]").boundingBox()
+  expect(icon && label && icon.x + icon.width <= label.x).toBeTruthy()
+  expect(icon?.width).toBe(48)
+})

@@ -1039,6 +1039,26 @@
       ]
     },
     {
+      "name": "metric",
+      "type": "registry:ui",
+      "title": "Metric",
+      "description": "Một số liệu đứng riêng: Metric (nhãn, giá trị, đơn vị, icon, size xs đến xl, iconPlacement, surface) và MetricTrend (tăng, giảm: arrow, trend, outline, soft).",
+      "dependencies": [
+        "@healing-icons/react"
+      ],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/metric",
+      "files": [
+        {
+          "path": "registry/healing/ui/metric.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "toggle",
       "type": "registry:ui",
       "title": "Toggle",

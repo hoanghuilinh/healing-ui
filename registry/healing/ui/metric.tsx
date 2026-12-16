@@ -1,0 +1,222 @@
+import * as React from "react"
+import {
+  ArrowDownIcon,
+  ArrowDownRightIcon,
+  ArrowRightIcon,
+  ArrowTrendDownIcon,
+  ArrowTrendUpIcon,
+  ArrowUpIcon,
+  ArrowUpRightIcon,
+} from "@healing-icons/react"
+
+import { cn } from "@/registry/healing/lib/utils"
+
+// Metric theo Figma Metric 19005:2682 và Metric trend 1563:260319 (docs/mapping/metric.md, Claude tự duyệt
+// theo CLAUDE.md A13 ngày 17/12/2026). Một số liệu đứng riêng, không khung: nhãn, giá trị, đơn vị, xu hướng,
+// icon. Metric card, Metric item là Blocks (Card + Metric). Không có hành vi: không cần "use client".
+
+type Trend = "positive" | "negative" | "neutral"
+type Surface = "default" | "on-brand"
+
+const TREND_WORD: Record<Trend, string> = { positive: "Tăng", negative: "Giảm", neutral: "Không đổi" }
+
+// Icon theo type và hướng (Figma): arrow mũi tên thẳng, trend mũi tên xu hướng, outline, soft mũi tên chéo, thẳng.
+const TREND_ICON = {
+  arrow: { positive: ArrowUpIcon, negative: ArrowDownIcon, neutral: ArrowRightIcon },
+  trend: { positive: ArrowTrendUpIcon, negative: ArrowTrendDownIcon, neutral: ArrowRightIcon },
+  outline: { positive: ArrowUpRightIcon, negative: ArrowDownRightIcon, neutral: ArrowRightIcon },
+  soft: { positive: ArrowUpIcon, negative: ArrowDownIcon, neutral: ArrowRightIcon },
+} as const
+
+// Màu: chữ và icon theo hướng (arrow, trend, soft); outline chữ xám, icon màu secondary.
+const TREND_TEXT: Record<Trend, string> = {
+  positive: "text-success-primary",
+  negative: "text-error-primary",
+  neutral: "text-tertiary",
+}
+const TREND_FG: Record<Trend, string> = {
+  positive: "text-fg-success-secondary",
+  negative: "text-fg-error-secondary",
+  neutral: "text-fg-quaternary",
+}
+const SOFT_BG: Record<Trend, string> = {
+  positive: "bg-success-primary",
+  negative: "bg-error-primary",
+  neutral: "bg-secondary",
+}
+
+type MetricTrendProps = Omit<React.ComponentProps<"span">, "children"> & {
+  /** Mức đổi, ví dụ "12%". */
+  value: React.ReactNode
+  /** positive (mặc định) · negative · neutral. Hướng mũi tên và chữ đọc mang nghĩa, màu chỉ bổ trợ. */
+  trend?: Trend
+  /** arrow (mặc định) · trend · outline (khung viền, chữ xám) · soft (viên thuốc nền nhạt). */
+  type?: keyof typeof TREND_ICON
+  /** Câu so sánh, ví dụ "so với tháng trước" (Figma showComparison). */
+  comparison?: React.ReactNode
+  /** on-brand: trên nền bg-brand-section. */
+  surface?: Surface
+}
+
+/** Chỉ báo tăng, giảm của một số liệu: mũi tên + mức đổi (+ câu so sánh). Đọc "Tăng 12% so với tháng trước". */
+function MetricTrend({
+  value,
+  trend = "positive",
+  type = "arrow",
+  comparison,
+  surface = "default",
+  className,
+  ...props
+}: MetricTrendProps) {
+  const Icon = TREND_ICON[type][trend]
+  const onBrand = surface === "on-brand"
+  const boxed = type === "outline" || type === "soft"
+  return (
+    <span
+      data-slot="metric-trend"
+      data-trend={trend}
+      className={cn("inline-flex items-center gap-md text-sm font-medium", className)}
+      {...props}
+    >
+      <span
+        className={cn(
+          "inline-flex items-center",
+          boxed ? "gap-xs px-sm py-xxs" : type === "trend" ? "gap-xs" : "gap-xxs",
+          type === "outline" && "rounded-md border border-primary bg-primary shadow-xs",
+          type === "soft" && cn("rounded-full", SOFT_BG[trend]),
+          onBrand ? "text-primary-on-brand" : type === "outline" ? "text-secondary" : TREND_TEXT[trend]
+        )}
+      >
+        <Icon
+          aria-hidden
+          className={cn(
+            boxed ? "size-3.5" : "size-4",
+            "shrink-0",
+            !onBrand && (type === "outline" ? TREND_FG[trend] : undefined)
+          )}
+        />
+        <span className="sr-only">{TREND_WORD[trend]} </span>
+        <span className="tabular-nums">{value}</span>
+      </span>
+      {comparison && <span className={onBrand ? "text-tertiary-on-brand" : "text-tertiary"}>{comparison}</span>}
+    </span>
+  )
+}
+
+type Size = "xs" | "sm" | "md" | "lg" | "xl"
+
+// Giá trị Text lg, Text xl, Display xs, Display sm, Display md (Semibold); nhãn Text sm (xs đến md), Text md (lg, xl).
+const VALUE = {
+  xs: "text-lg",
+  sm: "text-xl",
+  md: "text-display-xs",
+  lg: "text-display-sm",
+  xl: "text-display-md",
+} as const
+const LABEL = { xs: "text-sm", sm: "text-sm", md: "text-sm", lg: "text-md", xl: "text-md" } as const
+// Khoảng cách icon với thân 8, 8, 10, 12, 12; trong thân 4, 4, 6, 6, 8 (Figma).
+const ROOT_GAP = { xs: "gap-md", sm: "gap-md", md: "gap-lg", lg: "gap-xl", xl: "gap-xl" } as const
+const BODY_GAP = { xs: "gap-xs", sm: "gap-xs", md: "gap-sm", lg: "gap-sm", xl: "gap-md" } as const
+// Featured icon md (40) cho xs đến md, lg (48) cho lg, xl: kích thước truyền qua prop icon.
+const ICON_SIZE = { xs: "md", sm: "md", md: "md", lg: "lg", xl: "lg" } as const
+
+type MetricProps = Omit<React.ComponentProps<"div">, "children"> & {
+  /** Nhãn số liệu (cắt một dòng). */
+  label: React.ReactNode
+  /** Giá trị, đã định dạng ("105.700"). */
+  value: React.ReactNode
+  /** Đơn vị nhỏ sau số: h, %, người dùng. */
+  unit?: React.ReactNode
+  /** xs (mặc định) · sm · md · lg · xl. Một hàng số liệu dùng một size. */
+  size?: Size
+  /** Icon đầu, thường là FeaturedIcon (size md cho xs đến md, lg cho lg, xl); hàm nhận size gợi ý. */
+  icon?: React.ReactNode | ((size: "md" | "lg") => React.ReactNode)
+  /** top (mặc định) · start · end · bottom (ô số liệu điện thoại). */
+  iconPlacement?: "top" | "start" | "end" | "bottom"
+  /** Xu hướng, thường là MetricTrend (Figma showTrend). */
+  trend?: React.ReactNode
+  /** Chấm màu chuỗi (Figma showSwatch): nối số liệu với biểu đồ. Giá trị là màu CSS, ví dụ var(--color-chart-1). */
+  swatch?: string
+  /** Icon nhỏ trước nhãn (Figma showLabelIcon). */
+  labelIcon?: React.ReactNode
+  /** Phần cuối hàng nhãn: Count badge, Help icon (Figma showCount, showHint). */
+  labelAside?: React.ReactNode
+  /** Nút phụ ở góc, thường ButtonUtility More options (Figma showAction). */
+  action?: React.ReactNode
+  /** Nội dung thêm dưới xu hướng (Figma slot extra). */
+  extra?: React.ReactNode
+  /** on-brand: trên nền bg-brand-section; nội dung extra phải dùng màu *-on-brand. */
+  surface?: Surface
+}
+
+/** Một số liệu đứng riêng, không khung. Đọc liền nhãn, giá trị, xu hướng; giá trị không phải heading. */
+function Metric({
+  label,
+  value,
+  unit,
+  size = "xs",
+  icon,
+  iconPlacement = "top",
+  trend,
+  swatch,
+  labelIcon,
+  labelAside,
+  action,
+  extra,
+  surface = "default",
+  className,
+  ...props
+}: MetricProps) {
+  const onBrand = surface === "on-brand"
+  const iconNode = typeof icon === "function" ? icon(ICON_SIZE[size]) : icon
+  const row = iconPlacement === "start" || iconPlacement === "end"
+  const iconEl = iconNode ? <div className="shrink-0">{iconNode}</div> : null
+
+  return (
+    <div
+      data-slot="metric"
+      data-size={size}
+      className={cn("flex min-w-0", row ? "flex-row items-start" : "flex-col", ROOT_GAP[size], className)}
+      {...props}
+    >
+      {(iconPlacement === "top" || iconPlacement === "start") && iconEl}
+      <div className={cn("flex min-w-0 flex-1 flex-col", BODY_GAP[size])}>
+        <div className="flex min-w-0 items-center gap-md">
+          <div className="flex min-w-0 flex-1 items-center gap-xs">
+            {swatch && <span aria-hidden className="size-2 shrink-0 rounded-full" style={{ background: swatch }} />}
+            {labelIcon && (
+              <span aria-hidden className={cn("shrink-0 [&_svg]:size-4", onBrand ? "text-tertiary-on-brand" : "text-fg-quaternary")}>
+                {labelIcon}
+              </span>
+            )}
+            <span
+              data-slot="metric-label"
+              className={cn("truncate font-medium", LABEL[size], onBrand ? "text-tertiary-on-brand" : "text-tertiary")}
+            >
+              {label}
+            </span>
+            {labelAside}
+          </div>
+          {action && <div className="-my-sm shrink-0">{action}</div>}
+        </div>
+        <div className="flex items-baseline gap-xs">
+          <span
+            data-slot="metric-value"
+            className={cn("font-semibold tabular-nums", VALUE[size], onBrand ? "text-primary-on-brand" : "text-primary")}
+          >
+            {value}
+          </span>
+          {unit && (
+            <span className={cn("font-medium", LABEL[size], onBrand ? "text-tertiary-on-brand" : "text-tertiary")}>{unit}</span>
+          )}
+        </div>
+        {trend}
+        {extra}
+      </div>
+      {(iconPlacement === "end" || iconPlacement === "bottom") && iconEl}
+    </div>
+  )
+}
+
+export { Metric, MetricTrend }
+export type { MetricProps, MetricTrendProps }

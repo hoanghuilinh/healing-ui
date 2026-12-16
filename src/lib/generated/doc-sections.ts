@@ -3706,6 +3706,96 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Thang và vùng riêng"
   },
   {
+    "page": "Metric",
+    "href": "/docs/components/metric",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Metric",
+    "href": "/docs/components/metric",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Metric",
+    "href": "/docs/components/metric",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Metric",
+    "href": "/docs/components/metric",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Metric",
+    "href": "/docs/components/metric",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Metric",
+    "href": "/docs/components/metric",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Metric",
+    "href": "/docs/components/metric",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Metric",
+    "href": "/docs/components/metric",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Metric",
+    "href": "/docs/components/metric",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Metric",
+    "href": "/docs/components/metric",
+    "id": "default",
+    "title": "Metric"
+  },
+  {
+    "page": "Metric",
+    "href": "/docs/components/metric",
+    "id": "size",
+    "title": "Size"
+  },
+  {
+    "page": "Metric",
+    "href": "/docs/components/metric",
+    "id": "placement",
+    "title": "Vị trí icon"
+  },
+  {
+    "page": "Metric",
+    "href": "/docs/components/metric",
+    "id": "parts",
+    "title": "Phần phụ"
+  },
+  {
+    "page": "Metric",
+    "href": "/docs/components/metric",
+    "id": "trend",
+    "title": "MetricTrend"
+  },
+  {
+    "page": "Metric",
+    "href": "/docs/components/metric",
+    "id": "on-brand",
+    "title": "Trên nền brand"
+  },
+  {
     "page": "Native select",
     "href": "/docs/components/native-select",
     "id": "installation",

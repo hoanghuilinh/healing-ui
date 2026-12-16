@@ -1,0 +1,30 @@
+# Metric: bảng ánh xạ
+
+Claude tự duyệt theo A13 (17/12/2026). Nguồn: Figma Metric 19005:2682, Metric trend 1563:260319; Tremor Metric, Ant Statistic. shadcn không có.
+
+## Metric
+
+| Figma | Code | Ghi chú |
+|---|---|---|
+| label, value, unit (+ showUnit) | `label`, `value`, `unit` | Có unit thì hiện |
+| size xs · sm · md · lg · xl | `size` | Giống: giá trị Text lg, Text xl, Display xs, sm, md; nhãn Text sm, Text md (lg, xl) |
+| iconPlacement top · start · end · bottom | `iconPlacement` | Giống |
+| showIcon + Featured icon | `icon` (ReactNode hoặc hàm nhận size md, lg) | Khác có lý do: icon tuỳ ý, hàm gợi ý size theo Figma |
+| showTrend + Metric trend | `trend` | Thường là `MetricTrend` |
+| showSwatch (chart-1) | `swatch` (màu CSS) | Nối với chuỗi biểu đồ bất kỳ |
+| showLabelIcon | `labelIcon` | |
+| showCount, showHint | `labelAside` | Gộp: phần cuối hàng nhãn |
+| showAction | `action` | |
+| showExtra + slot extra | `extra` | |
+| surface default · on-brand | `surface` | Giống |
+
+## Metric trend
+
+| Figma | Code | Ghi chú |
+|---|---|---|
+| type arrow · trend · outline · soft | `type` | Giống |
+| trend positive · negative · neutral | `trend` | Giống; chữ ẩn "Tăng", "Giảm", "Không đổi" |
+| value, comparison (+ showComparison) | `value`, `comparison` | Có comparison thì hiện |
+| surface | `surface` | Giống |
+
+Metric card, Metric item: Blocks (Card + Metric), không thành component.
