@@ -1,0 +1,45 @@
+import { expect, test } from "@playwright/test"
+
+// Chip (docs/mapping/chip.md): cao theo size Figma, bo tròn, chọn có aria-pressed, dấu check, chữ 600;
+// nhóm chọn một tắt chip cũ, mũi tên đi giữa các chip.
+
+const PAGE = "/docs/components/chip"
+
+test("chip: cỡ, chọn nhiều, dấu check", async ({ page }) => {
+  await page.goto(PAGE)
+  const heights: Record<string, number> = { "3xs": 24, xs: 32, sm: 36, md: 40 }
+  for (const [size, h] of Object.entries(heights)) {
+    const chip = page.getByRole("group", { name: `Danh mục, cỡ ${size}` }).getByRole("button").first()
+    expect((await chip.boundingBox())!.height).toBe(h)
+  }
+
+  const group = page.getByRole("group", { name: "Lọc công việc" })
+  const mine = group.getByRole("button", { name: "Của tôi" })
+  const done = group.getByRole("button", { name: "Đã xong" })
+  await expect(mine).toHaveAttribute("aria-pressed", "true")
+  await expect(done).toHaveAttribute("aria-pressed", "false")
+  expect(await mine.evaluate((el) => getComputedStyle(el).fontWeight)).toBe("600")
+  expect(await mine.evaluate((el) => getComputedStyle(el).borderRadius)).toBe("9999px")
+  await expect(mine.locator("svg").first()).toBeVisible()
+  await expect(done.locator("svg")).toHaveCount(1)
+  await expect(done.locator("svg").first()).toBeHidden()
+
+  await done.click()
+  await expect(done).toHaveAttribute("aria-pressed", "true")
+  await expect(mine).toHaveAttribute("aria-pressed", "true")
+  await expect(group.getByRole("button", { name: "Lưu trữ" })).toBeDisabled()
+})
+
+test("chip: nhóm chọn một, phím", async ({ page }) => {
+  await page.goto(PAGE)
+  const group = page.getByRole("group", { name: "Danh mục", exact: true })
+  const all = group.getByRole("button", { name: "Tất cả" })
+  const ui = group.getByRole("button", { name: "Giao diện" })
+  await ui.click()
+  await expect(ui).toHaveAttribute("aria-pressed", "true")
+  await expect(all).toHaveAttribute("aria-pressed", "false")
+
+  await ui.focus()
+  await page.keyboard.press("ArrowRight")
+  await expect(group.getByRole("button", { name: "Trải nghiệm" })).toBeFocused()
+})

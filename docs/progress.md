@@ -25,7 +25,8 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 - Nhánh `claude/code-block` (xếp trên native-select): Code block Aligned (code, docs, test 2), Figma CS-085 xong. PR #115, merge sau #114.
 - Nhánh `claude/steps` (xếp trên code-block): Steps Aligned (code, docs, test 2), Figma CS-086 xong. PR #116, merge sau #115.
 - Nhánh `claude/table` (xếp trên steps): Table Aligned (code, docs, test 2), Figma CS-087 xong. Kế tiếp: PR, merge sau #116.
-- Nhánh `claude/command-menu` (xếp trên table): Command menu Aligned (code, docs, test 2), Figma CS-088 xong. Kế tiếp: PR, merge sau #117.
+- Nhánh `claude/command-menu` (xếp trên table): Command menu Aligned, PR #118, Figma CS-088 xong. Kế tiếp: merge sau #117.
+- Nhánh `claude/chip` (xếp trên command-menu): Chip Aligned (code, docs, test 2), Figma CS-089 xong. Kế tiếp: PR, merge sau #118.
 
 ## Chuỗi đã xong
 

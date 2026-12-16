@@ -782,6 +782,29 @@
       ]
     },
     {
+      "name": "chip",
+      "type": "registry:ui",
+      "title": "Chip",
+      "description": "Chip lọc hoặc chọn nhanh (Base UI Toggle, aria-pressed): Chip (size 3xs, xs, sm, md; type gray, white, solid, overlay, overlay-light; icon, avatar, count, showCheck) và ChipGroup (multiple, layout wrap, scroll).",
+      "dependencies": [
+        "@base-ui/react",
+        "@healing-icons/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/badge"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/chip",
+      "files": [
+        {
+          "path": "registry/healing/ui/chip.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "toggle",
       "type": "registry:ui",
       "title": "Toggle",

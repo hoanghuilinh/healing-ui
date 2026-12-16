@@ -95,6 +95,10 @@ const SAMPLES: Record<string, { name: string; jsx: string }> = {
     name: "CommandMenu, CommandMenuInput",
     jsx: '<CommandMenu items={[]}><CommandMenuInput aria-label="Tìm lệnh" /></CommandMenu>',
   },
+  chip: {
+    name: "Chip, ChipGroup",
+    jsx: '<ChipGroup multiple aria-label="Lọc"><Chip value="a">A</Chip><Chip value="b" count={2}>B</Chip></ChipGroup>',
+  },
   tag: {
     name: "Tag, TagGroup",
     jsx: '<TagGroup aria-label="Kỹ năng"><Tag>Figma</Tag><Tag count={3}>Thiết kế</Tag></TagGroup>',

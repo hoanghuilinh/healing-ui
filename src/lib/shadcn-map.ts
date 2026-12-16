@@ -201,6 +201,12 @@ export const COMMAND_MENU_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ["CommandEmpty, CommandList, CommandSeparator", "CommandMenuEmpty, CommandMenuList, CommandMenuSeparator", "Cùng vai trò; thêm CommandMenuFooter"],
 ]
 
+export const CHIP_SHADCN_MAP: readonly ShadcnMapRow[] = [
+  ['<ToggleGroup multiple><ToggleGroupItem value="open">', '<ChipGroup multiple><Chip value="open">', "shadcn không có Chip; hình riêng (bo tròn, dấu check, nền brand khi chọn)"],
+  ["(không có)", '<Chip type="solid" size="sm" count={8}>', "type 5, size 4, count, avatar theo Figma"],
+  ["(không có)", '<ChipGroup layout="scroll">', "Một hàng cuộn ngang trên điện thoại"],
+]
+
 export const TOGGLE_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ['<Toggle aria-label="In đậm"><BoldIcon /></Toggle>', '<Toggle icon={<TextBoldIcon />} accessibleLabel="In đậm" />', "Chỉ có icon: nút vuông, tự có tooltip (như Icon button)"],
   ['<Toggle size="sm">', '<Toggle size="sm">', "Có size xs, sm, md, lg như Button; shadcn sm, default, lg"],

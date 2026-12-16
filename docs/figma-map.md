@@ -238,9 +238,9 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
-| 7 | Chip | [13696:6812](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=13696-6812) | registry/healing/ui/chip.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Chip | [13696:6812](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=13696-6812) | registry/healing/ui/chip.tsx | Xong ([bảng](mapping/chip.md)) | Xong (CS-089: dòng Code) | Xong | Aligned | selected là pressed; leading=avatar là prop avatar; showCount là count |
 | 7 | Suggestion chip | [18366:7898](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18366-7898) | registry/healing/ui/suggestion-chip.tsx | Chưa | Chưa | Chưa | Planned |  |
-| 7 | Chip group | [18142:3093](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18142-3093) | registry/healing/ui/chip-group.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Chip group | [18142:3093](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18142-3093) | registry/healing/ui/chip.tsx | Xong ([bảng](mapping/chip.md)) | Xong (CS-089: dòng Code) | Xong | Aligned | ChipGroup (Base UI Toggle group): layout wrap, scroll; multiple |
 | 7 | Dropdown chip | [18124:19586](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18124-19586) | registry/healing/ui/dropdown-chip.tsx | Chưa | Chưa | Chưa | Planned |  |
 
 ## 2.3 · Navigation

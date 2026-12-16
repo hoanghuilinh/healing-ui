@@ -1,0 +1,38 @@
+# Chip: ánh xạ Figma, shadcn và code
+
+Đọc [Chip 13696:6812](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=13696-6812) (400 biến thể: `type` 5, `selected`, `state` 5, `size` 4, `leading` default · avatar; showIconLeading, showCheck, showCount) và [Chip group 18142:3093](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18142-3093) (`layout` wrap · scroll) ngày 17/12/2026. shadcn không có Chip; tham khảo Toggle group và M3 Chip. Claude tự duyệt theo A13.
+
+## Đo từ Figma
+
+- Bo tròn (9999). Cao 24, 32, 36, 40 (3xs, xs, sm, md); đệm ngang 10, 12, 12, 16; khe 6, 4, 4, 6; chữ Text xs, sm, sm, md Medium; icon 16 (md 20).
+- gray: nền bg-secondary, viền 1 border-secondary, chữ text-secondary, icon fg-quaternary; hover bg-secondary_hover; active bg-tertiary.
+- white: như gray, nền bg-primary, hover bg-primary_hover.
+- Chọn (gray, white): nền bg-brand-primary_alt, viền 1,5 border-brand, chữ Semibold text-brand-secondary, icon fg-brand-primary, dấu check đầu chip; hover, active bg-brand-secondary.
+- solid chọn: nền bg-brand-solid (hover _hover), chữ text-on-brand-solid, viền gradient 2 + shadow-xs-skeuomorphic như Button primary.
+- overlay: kính bg-overlay-control, chữ trắng, blur 24; chọn đảo sang bg-overlay-control-light, chữ đen. overlay-light ngược lại. Focus: focus-ring-inverse.
+- disabled: nền bg-disabled_subtle, viền border-disabled_subtle, chữ text-disabled (overlay: mờ 50%).
+- focused: focus-ring-shadow-xs.
+- avatar: Avatar 16, 20, 20, 24; lề trái 4, 6, 8, 8; không icon, không dấu check.
+- showCount: Badge soft gray sm.
+- Chip group: khe 8 hai chiều; scroll: một hàng cuộn ngang, lề 16.
+
+## Ánh xạ
+
+| Figma | shadcn | Code | Ghi chú |
+|---|---|---|---|
+| Chip | (Toggle) | `Chip` | Base UI Toggle, aria-pressed. |
+| selected | `pressed` | `pressed`, `defaultPressed`, hoặc value của ChipGroup | |
+| type | (không) | `type` gray · white · solid · overlay · overlay-light | |
+| size | `size` | `size` 3xs · xs · sm · md | Mặc định xs (Figma để 3xs vì kéo từ Assets). |
+| state | (không) | trạng thái trình duyệt | |
+| leading=avatar | (không) | `avatar` | |
+| showIconLeading, iconLeading | (không) | `icon` | |
+| showCheck | (không) | `showCheck` | Mặc định true. |
+| showCount | (không) | `count` | Badge soft gray sm. |
+| Chip group | `ToggleGroup` | `ChipGroup layout multiple size type` | |
+
+## Khác (có lý do)
+
+- Size mặc định xs thay 3xs: Figma ghi "thường dùng xs hoặc sm"; 3xs cần khe 8 để đạt vùng chạm.
+- ChipGroup chọn một vẫn là aria-pressed (Base UI Toggle group) thay radiogroup như A11y Figma: cùng cách với Toggle group; đề xuất sửa dòng A11y của Chip group (FIGMA_FEEDBACK).
+- Chưa làm: Suggestion chip (Chip không giữ trạng thái) và Dropdown chip (Chip mở Menu); sẽ là biến thể của Chip.
