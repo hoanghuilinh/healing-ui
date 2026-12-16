@@ -153,7 +153,7 @@ export default function TabsPage() {
                   Tổng quan
                 </TabsTrigger>
                 <TabsSeparator />
-                <TabsTrigger value="members" aria-label="Thành viên, 8">
+                <TabsTrigger value="members">
                   <UserIcon />
                   Thành viên
                   <TabsBadge>8</TabsBadge>
@@ -162,7 +162,7 @@ export default function TabsPage() {
                   <ChartBarIcon />
                   Báo cáo
                 </TabsTrigger>
-                <TabsTrigger value="alerts" aria-label="Thông báo, 3">
+                <TabsTrigger value="alerts">
                   <BellIcon />
                   Thông báo
                   <TabsBadge>3</TabsBadge>
