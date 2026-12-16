@@ -131,6 +131,10 @@ const SAMPLES: Record<string, { name: string; jsx: string }> = {
     name: "Toolbar, ToolbarButton, ToolbarSeparator",
     jsx: '<Toolbar aria-label="Định dạng"><ToolbarButton icon={<span />} accessibleLabel="In đậm" defaultPressed={false} /><ToolbarSeparator /><ToolbarButton>Lưu</ToolbarButton></Toolbar>',
   },
+  menubar: {
+    name: "Menubar, MenubarContent, MenubarItem, MenubarMenu, MenubarTrigger",
+    jsx: '<Menubar><MenubarMenu><MenubarTrigger>Tệp</MenubarTrigger><MenubarContent><MenubarItem>Mở</MenubarItem></MenubarContent></MenubarMenu></Menubar>',
+  },
   tag: {
     name: "Tag, TagGroup",
     jsx: '<TagGroup aria-label="Kỹ năng"><Tag>Figma</Tag><Tag count={3}>Thiết kế</Tag></TagGroup>',

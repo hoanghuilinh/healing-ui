@@ -976,6 +976,27 @@
       ]
     },
     {
+      "name": "menubar",
+      "type": "registry:ui",
+      "title": "Menubar",
+      "description": "Thanh menu lệnh kiểu ứng dụng desktop (role menubar): Menubar (size sm, md), MenubarMenu, MenubarTrigger, MenubarContent; mục menu dùng chung Menu (MenubarItem, MenubarCheckboxItem, MenubarRadioItem, MenubarSub, MenubarShortcut).",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/menu"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/menubar",
+      "files": [
+        {
+          "path": "registry/healing/ui/menubar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "toggle",
       "type": "registry:ui",
       "title": "Toggle",
