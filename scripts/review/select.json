@@ -1,0 +1,126 @@
+{
+ "component": "Select",
+ "figmaSet": "3281:377673",
+ "rows": [
+  {
+   "id": "open-md",
+   "label": "Đang mở (md)",
+   "note": "Ô viền border-brand 2 px. Menu cách ô 4, rộng 320, cao tối đa 256, lùi 6, bo radius-xl, viền border-secondary_alt, shadow-lg; dòng 40, đã chọn nền bg-primary_hover và dấu check brand. Thanh cuộn Figma vẽ riêng; code dùng thanh cuộn mảnh của trình duyệt.",
+   "variants": [
+    {
+     "size": "md",
+     "type": "default",
+     "invalid": "false",
+     "state": "open"
+    }
+   ]
+  },
+  {
+   "id": "open-xs",
+   "label": "Đang mở (xs)",
+   "note": "Menu cao tối đa 224, lùi 4, bo radius-lg; dòng sm 36, Text sm.",
+   "variants": [
+    {
+     "size": "xs",
+     "type": "default",
+     "invalid": "false",
+     "state": "open"
+    }
+   ]
+  },
+  {
+   "id": "placeholder",
+   "label": "Chưa chọn, 4 cỡ (xs, sm, md, lg)",
+   "note": "Ô cao 32, 36, 40, 44 như Input; placeholder text-placeholder; mũi tên fg-quaternary 16 (lg 20). Nhãn Label sm cách ô 6.",
+   "variants": [
+    {
+     "size": "xs",
+     "type": "default",
+     "invalid": "false",
+     "state": "placeholder"
+    },
+    {
+     "size": "sm",
+     "type": "default",
+     "invalid": "false",
+     "state": "placeholder"
+    },
+    {
+     "size": "md",
+     "type": "default",
+     "invalid": "false",
+     "state": "placeholder"
+    },
+    {
+     "size": "lg",
+     "type": "default",
+     "invalid": "false",
+     "state": "placeholder"
+    }
+   ]
+  },
+  {
+   "id": "filled",
+   "label": "Đã chọn, có chữ phụ (xs, md)",
+   "note": "Giá trị text-primary, chữ phụ text-tertiary cách 6.",
+   "variants": [
+    {
+     "size": "xs",
+     "type": "default",
+     "invalid": "false",
+     "state": "filled"
+    },
+    {
+     "size": "md",
+     "type": "default",
+     "invalid": "false",
+     "state": "filled"
+    }
+   ]
+  },
+  {
+   "id": "states",
+   "label": "Lỗi, chỉ đọc, khoá (md)",
+   "note": "Lỗi: viền border-error, icon circle-warning fg-error-secondary trước mũi tên. Chỉ đọc: nền bg-secondary, không bóng. Khoá: ô mờ 50%, nhãn giữ màu.",
+   "variants": [
+    {
+     "size": "md",
+     "type": "default",
+     "invalid": "true",
+     "state": "filled"
+    },
+    {
+     "size": "md",
+     "type": "default",
+     "invalid": "false",
+     "state": "read-only"
+    },
+    {
+     "size": "md",
+     "type": "default",
+     "invalid": "false",
+     "state": "disabled"
+    }
+   ]
+  },
+  {
+   "id": "leading",
+   "label": "Icon, chấm trước giá trị (md)",
+   "note": "type icon-leading (icon 20), dot-leading (Dot md 10), cách chữ 8.",
+   "variants": [
+    {
+     "size": "md",
+     "type": "icon-leading",
+     "invalid": "false",
+     "state": "filled"
+    },
+    {
+     "size": "md",
+     "type": "dot-leading",
+     "invalid": "false",
+     "state": "filled"
+    }
+   ]
+  }
+ ]
+}

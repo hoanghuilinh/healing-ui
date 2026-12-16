@@ -66,6 +66,8 @@ Bản đầu 11/12/2026: rà Variables (16 collection, đọc bằng Plugin API)
 | 58 | Checkbox group 17010:1050 | Nhóm không có trạng thái khoá; code có `disabled` cả nhóm | Thiết kế form bị khoá phải khoá từng ô | Thêm property disabled (hoặc state) ở nhóm: mọi ô mờ 50%, nhãn nhóm màu text-disabled | Thấp | Mở (Linh duyệt đề xuất 16/12/2026) |
 | 59 | Radio group 17010:4043 | Như mục 57: `invalid=true` của nhóm không tự đặt lỗi cho từng Radio trong slot | Màn hình thiết kế lệch code (code tự đặt lỗi cho mọi mục) | Khi nhóm invalid=true, các Radio trong slot tự theo; làm chung đợt với 57 | Thấp | Mở (Claude đề xuất theo A13, 16/12/2026) |
 | 60 | Radio group 17010:4043 | Như mục 58: nhóm không có trạng thái khoá; code có `disabled` cả nhóm | Thiết kế form bị khoá phải khoá từng mục | Thêm property disabled ở nhóm; làm chung đợt với 58 | Thấp | Mở (Claude đề xuất theo A13, 16/12/2026) |
+| 61 | .Select menu item 3281:380429 | Chưa có tên nhóm và vạch ngăn giữa các nhóm lựa chọn; code có SelectGroup, SelectLabel, SelectSeparator (theo shadcn) | Danh sách dài (múi giờ, quốc gia) cần chia nhóm; designer phải tự vẽ | Thêm biến thể hoặc component con: tên nhóm Text xs Semibold text-tertiary (padding 8 / 8 / 4), vạch 1 px border-secondary cách 4 | Thấp | Mở (Claude đề xuất theo A13, 16/12/2026) |
+| 62 | Select 3281:377673 và @healing-icons/react | Mũi tên ô dùng icon `chevron-down-small` của thư viện Figma, gói `@healing-icons/react` chưa có icon này; code dùng `chevron-down` 16 px (nét to hơn) | Ô Select trong code khác Figma ở mũi tên; Input group (dropdown), Combobox sau này cũng cần | Linh thêm `chevron-down-small` (và `chevron-up-small`) vào gói icon; code đổi sang khi có | Thấp | Mở, chờ Linh (gói icon) |
 
 ## Ghi chú không cần sửa Figma (để code xử lý)
 

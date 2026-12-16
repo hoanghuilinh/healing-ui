@@ -1432,6 +1432,96 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Trong form"
   },
   {
+    "page": "Select",
+    "href": "/docs/components/select",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Select",
+    "href": "/docs/components/select",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Select",
+    "href": "/docs/components/select",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Select",
+    "href": "/docs/components/select",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Select",
+    "href": "/docs/components/select",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Select",
+    "href": "/docs/components/select",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Select",
+    "href": "/docs/components/select",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Select",
+    "href": "/docs/components/select",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Select",
+    "href": "/docs/components/select",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Select",
+    "href": "/docs/components/select",
+    "id": "basic",
+    "title": "Cơ bản"
+  },
+  {
+    "page": "Select",
+    "href": "/docs/components/select",
+    "id": "sizes",
+    "title": "Cỡ"
+  },
+  {
+    "page": "Select",
+    "href": "/docs/components/select",
+    "id": "description",
+    "title": "Icon và chữ phụ"
+  },
+  {
+    "page": "Select",
+    "href": "/docs/components/select",
+    "id": "dot",
+    "title": "Chấm trạng thái"
+  },
+  {
+    "page": "Select",
+    "href": "/docs/components/select",
+    "id": "groups",
+    "title": "Nhóm, icon trong ô, dòng khoá"
+  },
+  {
+    "page": "Select",
+    "href": "/docs/components/select",
+    "id": "states",
+    "title": "Khoá, chỉ đọc, lỗi"
+  },
+  {
     "page": "Separator",
     "href": "/docs/components/separator",
     "id": "installation",

@@ -6,7 +6,8 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 
 - Nhánh `claude/skip-link` (PR #67): Skip link Stable; chờ CI vì GitHub Actions bị chặn (thanh toán).
 - Nhánh `claude/popover` (xếp chồng trên skip-link): Popover Stable.
-- Nhánh `claude/tooltip` (xếp chồng trên popover): Tooltip Stable, Icon button có tooltip. Kế tiếp: Select; Figma CS dòng `Code:` Skip link, Popover, Tooltip sau khi merge.
+- Nhánh `claude/tooltip` (xếp chồng trên popover): Tooltip Stable, Icon button có tooltip.
+- Nhánh `claude/select` (xếp chồng trên tooltip): Select Stable. Kế tiếp: Menu; Input group dropdown; Figma CS dòng `Code:` Skip link, Popover, Tooltip, Select sau khi merge.
 
 ## Chuỗi đã xong
 
