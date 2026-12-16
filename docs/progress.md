@@ -4,8 +4,7 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 
 ## Đang chạy
 
-- Nhánh `claude/context-menu`: Context menu Aligned (bí danh phần con Menu). Kế tiếp: Figma CS-056 dòng `Code:` Context menu, Input (dropdown).
-- Nhánh `claude/menu-stable`: Menu Stable (trang so Figma và code, menu cách nút 8). Figma CS-055 xong (dòng `Code:` Menu, Menu item). Kế tiếp: Input group dropdown dùng Select.
+- Nhánh `claude/context-menu`: Context menu Aligned (bí danh phần con Menu). Đang chờ #78 (ảnh Open Graph). Kế tiếp: Figma CS-056 dòng `Code:` Context menu, Input (dropdown).
 
 ## Chuỗi đã xong
 
