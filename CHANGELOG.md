@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 17/12/2026
 
+- **Breadcrumb** Aligned (`@healing/breadcrumb`, Claude tự duyệt theo A13): `Breadcrumb` (`type` text, text-with-line, button; `separator` chevron, slash), `BreadcrumbList`, `BreadcrumbItem`, `BreadcrumbLink`, `BreadcrumbPage`, `BreadcrumbSeparator` (`kind`), `BreadcrumbEllipsis` (nút mở Menu), `BreadcrumbBack` (mobile).
 - **Empty state** Aligned (`@healing/empty-state`, Claude tự duyệt theo A13): `EmptyState` (`size` sm, md, lg; `align` center, left), `EmptyStateHeader`, `EmptyStateMedia`, `EmptyStateTitle` (`as`), `EmptyStateDescription`, `EmptyStateContent` (xếp dọc trên mobile).
 - **Combobox** Aligned (`@healing/combobox`, Claude tự duyệt theo A13): Base UI Combobox; `Combobox` (`size` xs, sm, md, lg; `multiple`), `ComboboxInput` (`icon`, `shortcut`, `showClear`, `showTrigger`), `ComboboxChips`, `ComboboxChip` (`avatar`), `ComboboxChipsInput`, `ComboboxContent`, `ComboboxList`, `ComboboxItem` (`description`), `ComboboxEmpty`, nhóm. Multi-select của Figma dùng Combobox multiple. Sửa kèm: registry Tag khai báo `@healing-icons/react`.
 - **Tag** Aligned (`@healing/tag`, Claude tự duyệt theo A13): `Tag` (`size` sm, md, lg; `icon`, `avatar`, `dot`; `onRemove` có phím Delete, Backspace; `count`; `invalid`; `disabled`) và `TagGroup` (`layout` wrap, scroll).

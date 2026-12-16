@@ -13,6 +13,7 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 - Nhánh `claude/tag` (xếp trên drawer): Tag Aligned (code, docs, test 2). PR #103, Figma CS-074 xong. Kế tiếp: merge sau #102.
 - Nhánh `claude/combobox` (xếp trên tag): Combobox Aligned (code, docs, test 2), PR #104, Figma CS-075 xong. Kế tiếp: merge sau #103.
 - Nhánh `claude/empty-state` (xếp trên combobox): Empty state Aligned (code, docs, test 2), PR #105, Figma CS-076 xong. Kế tiếp: merge sau #104.
+- Nhánh `claude/breadcrumb` (xếp trên empty-state): Breadcrumb Aligned (code, docs, test 2). Kế tiếp: PR, Figma CS-077, merge sau #105.
 
 ## Chuỗi đã xong
 

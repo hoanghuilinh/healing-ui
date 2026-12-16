@@ -502,6 +502,90 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Size và mũi tên"
   },
   {
+    "page": "Breadcrumb",
+    "href": "/docs/components/breadcrumb",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Breadcrumb",
+    "href": "/docs/components/breadcrumb",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Breadcrumb",
+    "href": "/docs/components/breadcrumb",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Breadcrumb",
+    "href": "/docs/components/breadcrumb",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Breadcrumb",
+    "href": "/docs/components/breadcrumb",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Breadcrumb",
+    "href": "/docs/components/breadcrumb",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Breadcrumb",
+    "href": "/docs/components/breadcrumb",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Breadcrumb",
+    "href": "/docs/components/breadcrumb",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Breadcrumb",
+    "href": "/docs/components/breadcrumb",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Breadcrumb",
+    "href": "/docs/components/breadcrumb",
+    "id": "basic",
+    "title": "Cơ bản"
+  },
+  {
+    "page": "Breadcrumb",
+    "href": "/docs/components/breadcrumb",
+    "id": "separator",
+    "title": "Gạch chéo"
+  },
+  {
+    "page": "Breadcrumb",
+    "href": "/docs/components/breadcrumb",
+    "id": "type",
+    "title": "Kiểu"
+  },
+  {
+    "page": "Breadcrumb",
+    "href": "/docs/components/breadcrumb",
+    "id": "ellipsis",
+    "title": "Đường dẫn dài"
+  },
+  {
+    "page": "Breadcrumb",
+    "href": "/docs/components/breadcrumb",
+    "id": "mobile",
+    "title": "Mobile"
+  },
+  {
     "page": "Button",
     "href": "/docs/components/button",
     "id": "installation",

@@ -270,8 +270,8 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
-| 6 | Breadcrumb | [18272:392](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18272-392) | registry/healing/ui/breadcrumb.tsx | Chưa | Chưa | Chưa | Planned | Đổi tên từ Breadcrumbs (CS-031) |
-| 6 | Breadcrumb item | [18272:898](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18272-898) | registry/healing/ui/breadcrumb-item.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 6 | Breadcrumb | [18272:392](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18272-392) | registry/healing/ui/breadcrumb.tsx | Xong ([bảng](mapping/breadcrumb.md)) | Chưa | Xong | Aligned | Đổi tên từ Breadcrumbs (CS-031); chưa có account-dropdowns |
+| 6 | Breadcrumb item | [18272:898](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18272-898) | registry/healing/ui/breadcrumb.tsx | Xong ([bảng](mapping/breadcrumb.md)) | Chưa | Xong | Aligned | Tách thành BreadcrumbItem, BreadcrumbSeparator, BreadcrumbEllipsis |
 
 ### Trang Pagination ([225:7288](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=225-7288))
 

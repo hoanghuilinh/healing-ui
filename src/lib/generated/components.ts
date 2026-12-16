@@ -200,7 +200,7 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     ],
     "category": "Navigation",
     "group": "components",
-    "hasPage": false
+    "hasPage": true
   },
   {
     "name": "Bubble",
