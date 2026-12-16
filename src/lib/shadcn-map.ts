@@ -126,3 +126,10 @@ export const TOOLTIP_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ["(tự viết)", "<TooltipContent description=\"…\" shortcut=\"⌘K\">", "Figma supportingText, showShortcut"],
   ["<TooltipTrigger render={<Button size=\"icon\" />}>", "<IconButton accessibleLabel=\"…\" />", "IconButton tự có tooltip"],
 ]
+
+export const SELECT_SHADCN_MAP: readonly ShadcnMapRow[] = [
+  ['<SelectTrigger size="sm">', '<Select size="sm">', "Cỡ ở Select, ô và menu cùng cỡ; 4 cỡ như Input"],
+  ["<SelectContent> (alignItemWithTrigger true)", "<SelectContent> (mở dưới ô, cách 4)", "Figma state open"],
+  ["(tự viết chữ phụ)", '<SelectItem description="…">', "Figma showDescription"],
+  ['<SelectTrigger className="w-[180px]">', "<SelectTrigger> (rộng 100%)", "Như Input; đặt rộng ở khung cha"],
+]

@@ -95,7 +95,7 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
-| 5 | Select | [3281:377673](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=3281-377673) | registry/healing/ui/select.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 5 | Select | [3281:377673](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=3281-377673) | registry/healing/ui/select.tsx | Xong ([bảng](mapping/select.md)) | Chưa (chờ CS: dòng Code; FB-61, FB-62) | Xong | Stable | size ở Select (ô và menu cùng cỡ); type là nội dung tự do (icon, Dot; avatar, cờ, integration chờ component); nhãn, gợi ý là Field; thêm SelectGroup, SelectLabel, SelectSeparator; mũi tên chevron-down (gói icon chưa có chevron-down-small); thanh cuộn của trình duyệt |
 | 5 | Multi-select | [12206:577041](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=12206-577041) | registry/healing/ui/multi-select.tsx | Chưa | Chưa | Chưa | Planned |  |
 | 5 | Combobox | [16826:15221](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=16826-15221) | registry/healing/ui/combobox.tsx | Chưa | Chưa | Chưa | Planned |  |
 | 5 | Inline select | [14485:92421](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=14485-92421) | registry/healing/ui/inline-select.tsx | Chưa | Chưa | Chưa | Planned |  |

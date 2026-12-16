@@ -202,6 +202,28 @@
       ]
     },
     {
+      "name": "select",
+      "type": "registry:ui",
+      "title": "Select",
+      "description": "Chọn một giá trị từ danh sách: Select (size xs, sm, md, lg như Input), SelectTrigger, SelectValue, SelectContent (mở dưới ô), SelectItem (description, dấu check), SelectGroup, SelectLabel, SelectSeparator.",
+      "dependencies": [
+        "@base-ui/react",
+        "@healing-icons/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/select",
+      "files": [
+        {
+          "path": "registry/healing/ui/select.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "radio-group",
       "type": "registry:ui",
       "title": "Radio group",

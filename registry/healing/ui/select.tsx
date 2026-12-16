@@ -1,0 +1,254 @@
+"use client"
+
+import * as React from "react"
+import { Select as SelectPrimitive } from "@base-ui/react/select"
+import { CheckIcon, ChevronDownIcon, CircleWarningIcon } from "@healing-icons/react"
+import { cva } from "class-variance-authority"
+
+import { cn } from "@/registry/healing/lib/utils"
+
+// Select theo Figma Select 3281:377673 và .Select menu item 3281:380429 (docs/mapping/select.md,
+// Claude tự duyệt theo CLAUDE.md A13 ngày 16/12/2026). Khung shadcn (Base UI Select): Root, Trigger, Value,
+// Content (Portal + Positioner + Popup + List), Item, Group, Label, Separator.
+// Khác shadcn: size đặt ở Select (ô và menu cùng cỡ); menu mở dưới ô (không đè lên ô), rộng bằng ô.
+
+type SelectSize = "xs" | "sm" | "md" | "lg"
+const SelectSizeContext = React.createContext<SelectSize>("md")
+
+type SelectProps<Value, Multiple extends boolean | undefined = false> = SelectPrimitive.Root.Props<Value, Multiple> & {
+  /** xs · sm · md (mặc định) · lg: ô cao 32, 36, 40, 44 như Input; dòng menu 36 (xs, sm), 40, 44. */
+  size?: SelectSize
+}
+
+function Select<Value, Multiple extends boolean | undefined = false>({
+  size = "md",
+  ...props
+}: SelectProps<Value, Multiple>) {
+  return (
+    <SelectSizeContext.Provider value={size}>
+      <SelectPrimitive.Root {...props} />
+    </SelectSizeContext.Provider>
+  )
+}
+
+// Ô: cùng viền, nền, bóng, focus với Input (inset-ring 1 px, focus và đang mở 2 px border-brand).
+const selectTriggerVariants = cva(
+  [
+    "flex w-full min-w-0 cursor-pointer items-center gap-md rounded-md bg-primary text-left text-primary shadow-xs outline-none select-none",
+    "inset-ring inset-ring-(--color-border-control) transition-[box-shadow] duration-100",
+    "hover:inset-ring-(--color-border-control-hover)",
+    "focus-visible:inset-ring-2 focus-visible:inset-ring-(--color-border-brand) focus-visible:shadow-focus-ring-shadow-xs",
+    "data-popup-open:inset-ring-2 data-popup-open:inset-ring-(--color-border-brand)",
+    // Lỗi: Field cha đang lỗi (data-invalid trên ô) hoặc aria-invalid.
+    "data-invalid:inset-ring-(--color-border-error) data-invalid:hover:inset-ring-(--color-border-error-hover)",
+    "data-invalid:focus-visible:inset-ring-(--color-border-error) data-invalid:focus-visible:shadow-focus-ring-error-shadow-xs",
+    "data-invalid:data-popup-open:inset-ring-(--color-border-error)",
+    "aria-invalid:inset-ring-(--color-border-error) aria-invalid:hover:inset-ring-(--color-border-error-hover)",
+    "aria-invalid:focus-visible:inset-ring-(--color-border-error) aria-invalid:focus-visible:shadow-focus-ring-error-shadow-xs",
+    "aria-invalid:data-popup-open:inset-ring-(--color-border-error)",
+    "data-disabled:cursor-not-allowed data-disabled:opacity-50",
+    "data-readonly:cursor-default data-readonly:bg-secondary data-readonly:shadow-none data-readonly:hover:inset-ring-(--color-border-control)",
+    "data-readonly:focus-visible:shadow-focus-ring",
+    // Phần đứng trước giá trị (icon 20, chấm, avatar): icon không đặt size thì 20 px.
+    "[&_[data-slot=select-value]_svg:not([class*='size-'])]:size-5",
+  ],
+  {
+    variants: {
+      size: {
+        xs: "h-(--control-height-xs) pr-md pl-md text-sm",
+        sm: "h-(--control-height-sm) pr-lg pl-xl text-sm",
+        md: "h-(--control-height-md) pr-xl pl-xl text-md",
+        lg: "h-(--control-height-lg) pr-xl pl-xl text-md",
+      },
+    },
+    defaultVariants: { size: "md" },
+  }
+)
+
+/** Ô bấm mở menu: giá trị (SelectValue), icon lỗi khi Field lỗi, mũi tên xuống. Rộng 100% khung cha. */
+function SelectTrigger({ className, children, ...props }: SelectPrimitive.Trigger.Props) {
+  const size = React.useContext(SelectSizeContext)
+  return (
+    <SelectPrimitive.Trigger
+      data-slot="select-trigger"
+      data-size={size}
+      className={cn(selectTriggerVariants({ size }), "group/select-trigger", className)}
+      {...props}
+    >
+      {children}
+      <CircleWarningIcon
+        aria-hidden="true"
+        data-slot="select-error-icon"
+        className="hidden size-4 shrink-0 text-fg-error-secondary group-data-invalid/select-trigger:block group-aria-invalid/select-trigger:block"
+      />
+      <SelectPrimitive.Icon
+        data-slot="select-icon"
+        className={cn("flex shrink-0 text-fg-quaternary", size === "lg" ? "[&_svg]:size-5" : "[&_svg]:size-4")}
+      >
+        <ChevronDownIcon aria-hidden="true" />
+      </SelectPrimitive.Icon>
+    </SelectPrimitive.Trigger>
+  )
+}
+
+/**
+ * Giá trị đã chọn; chưa chọn thì hiện placeholder (text-placeholder). Truyền `items` ở Select để hiện nhãn thay cho value;
+ * hoặc children là hàm (value) => nội dung, ví dụ icon trước nhãn.
+ */
+function SelectValue({ className, ...props }: SelectPrimitive.Value.Props) {
+  return (
+    <SelectPrimitive.Value
+      data-slot="select-value"
+      className={cn(
+        "flex min-w-0 flex-1 items-center gap-md truncate data-placeholder:text-placeholder",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
+// Menu: lùi đều 4 (xs, sm) hoặc 6 (md, lg), bo 10 hoặc 12; cao tối đa 224, 256, 320 rồi cuộn.
+const CONTENT: Record<SelectSize, string> = {
+  xs: "rounded-lg p-xs max-h-[min(14rem,var(--available-height))]",
+  sm: "rounded-lg p-xs max-h-[min(14rem,var(--available-height))]",
+  md: "rounded-xl p-sm max-h-[min(16rem,var(--available-height))]",
+  lg: "rounded-xl p-sm max-h-[min(20rem,var(--available-height))]",
+}
+
+type SelectContentProps = SelectPrimitive.Popup.Props &
+  Pick<SelectPrimitive.Positioner.Props, "align" | "alignOffset" | "side" | "sideOffset" | "alignItemWithTrigger">
+
+/** Menu mở dưới ô, cách 4 px, rộng bằng ô; nền bg-primary, viền trong 1 px border-secondary_alt, shadow-lg. */
+function SelectContent({
+  className,
+  children,
+  side = "bottom",
+  sideOffset = 4,
+  align = "start",
+  alignOffset = 0,
+  alignItemWithTrigger = false,
+  ...props
+}: SelectContentProps) {
+  const size = React.useContext(SelectSizeContext)
+  return (
+    <SelectPrimitive.Portal>
+      <SelectPrimitive.Positioner
+        side={side}
+        sideOffset={sideOffset}
+        align={align}
+        alignOffset={alignOffset}
+        alignItemWithTrigger={alignItemWithTrigger}
+        className="isolate z-50"
+      >
+        <SelectPrimitive.Popup
+          data-slot="select-content"
+          data-size={size}
+          className={cn(
+            "relative w-(--anchor-width) min-w-32 origin-(--transform-origin) overflow-x-hidden overflow-y-auto overscroll-contain",
+            "bg-primary text-primary shadow-lg inset-ring inset-ring-(--color-border-secondary-alt) outline-none [scrollbar-width:thin]",
+            "transition-[opacity,scale] duration-100 motion-reduce:transition-none",
+            "data-starting-style:scale-95 data-starting-style:opacity-0 data-ending-style:scale-95 data-ending-style:opacity-0",
+            CONTENT[size],
+            className
+          )}
+          {...props}
+        >
+          <SelectPrimitive.List data-slot="select-list" className="outline-none">
+            {children}
+          </SelectPrimitive.List>
+        </SelectPrimitive.Popup>
+      </SelectPrimitive.Positioner>
+    </SelectPrimitive.Portal>
+  )
+}
+
+// Dòng menu (.Select menu item): ô xs, sm dùng dòng sm (36, Text sm); md dòng md (40, Text md); lg dòng lg (44).
+const ITEM: Record<SelectSize, string> = {
+  xs: "min-h-9 p-md text-sm",
+  sm: "min-h-9 p-md text-sm",
+  md: "min-h-10 p-md text-md",
+  lg: "min-h-11 py-lg pr-lg pl-md text-md",
+}
+
+type SelectItemProps = SelectPrimitive.Item.Props & {
+  /** Chữ phụ sau nhãn, text-tertiary (Figma showDescription, description). Không đọc vào giá trị. */
+  description?: React.ReactNode
+}
+
+/**
+ * Một lựa chọn. Rê chuột hoặc mũi tên tới: nền bg-primary_hover; dùng phím thêm viền trong 2 px focus-ring.
+ * Đã chọn: nền hover và dấu check brand bên phải. Đặt icon, Dot trước chữ trong children (Figma type).
+ */
+function SelectItem({ className, children, description, ...props }: SelectItemProps) {
+  const size = React.useContext(SelectSizeContext)
+  return (
+    <SelectPrimitive.Item
+      data-slot="select-item"
+      className={cn(
+        "relative flex w-full cursor-pointer items-center gap-md rounded-sm text-primary outline-none select-none",
+        "data-highlighted:bg-primary-hover data-selected:bg-primary-hover",
+        "focus-visible:inset-ring-2 focus-visible:inset-ring-(--color-focus-ring)",
+        "data-disabled:cursor-not-allowed data-disabled:opacity-50",
+        "[&_svg:not([class*='size-'])]:size-5 [&_svg]:shrink-0",
+        ITEM[size],
+        className
+      )}
+      {...props}
+    >
+      <span className="flex min-w-0 flex-1 items-center gap-md">
+        <SelectPrimitive.ItemText data-slot="select-item-text" className="flex min-w-0 items-center gap-md truncate">
+          {children}
+        </SelectPrimitive.ItemText>
+        {description != null ? (
+          <span data-slot="select-item-description" className="truncate text-tertiary">
+            {description}
+          </span>
+        ) : null}
+      </span>
+      <SelectPrimitive.ItemIndicator data-slot="select-item-indicator" className="flex shrink-0 text-fg-brand-primary">
+        <CheckIcon aria-hidden="true" className="size-4" />
+      </SelectPrimitive.ItemIndicator>
+    </SelectPrimitive.Item>
+  )
+}
+
+/** Nhóm lựa chọn có tên (SelectLabel). */
+function SelectGroup({ className, ...props }: SelectPrimitive.Group.Props) {
+  return <SelectPrimitive.Group data-slot="select-group" className={cn("flex flex-col", className)} {...props} />
+}
+
+/** Tên nhóm: Text xs Semibold text-tertiary, lùi như dòng menu. */
+function SelectLabel({ className, ...props }: SelectPrimitive.GroupLabel.Props) {
+  return (
+    <SelectPrimitive.GroupLabel
+      data-slot="select-label"
+      className={cn("px-md pt-md pb-xs text-xs font-semibold text-tertiary", className)}
+      {...props}
+    />
+  )
+}
+
+/** Vạch ngăn giữa các nhóm: 1 px border-secondary, cách trên dưới 4 px. */
+function SelectSeparator({ className, ...props }: SelectPrimitive.Separator.Props) {
+  return (
+    <SelectPrimitive.Separator
+      data-slot="select-separator"
+      className={cn("-mx-sm my-xs h-px bg-(--color-border-secondary)", className)}
+      {...props}
+    />
+  )
+}
+
+export {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectLabel,
+  SelectSeparator,
+  SelectTrigger,
+  SelectValue,
+  selectTriggerVariants,
+}
+export type { SelectContentProps, SelectItemProps, SelectProps, SelectSize }

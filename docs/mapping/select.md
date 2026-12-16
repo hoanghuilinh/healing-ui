@@ -1,0 +1,43 @@
+# Select: bảng ánh xạ (A11 bước 1 đến 3)
+
+Đọc [Select 3281:377673](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=3281-377673) (336 biến thể) và [.Select menu item 3281:380429](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=3281-380429) (144) ngày 16/12/2026. Thuộc tính Figma: `size` xs · sm · md · lg; `type` default · badge · icon-leading · country · integration · avatar-leading · dot-leading; `invalid`; `state` placeholder · filled · hover · focused · open · disabled · read-only; `showLabel`, `showHint`, `showDescription` + `description`, `value`, `placeholder`, `icon`, `showScrollBar`. Menu item: `size` sm · md · lg, `selected`, `type`, `state` default · hover · focused · disabled, `label`, `description`, `showDescription`, `icon`.
+
+**Trạng thái: Stable (16/12/2026, Claude tự duyệt theo A13 trang so Figma và code 6 hàng https://claude.ai/artifact/2ENnTyfEHH8vvnBmP9QRKx: khớp kích thước mọi hàng; lệch nhỏ: mũi tên là chevron-down vì bộ icon chưa có chevron-down-small, thanh cuộn của trình duyệt thay thanh cuộn vẽ riêng, chấm dot-leading theo màu Dot success); code từ 16/12/2026, `registry/healing/ui/select.tsx`, trang `/docs/components/select`.** Trang so sánh 11 mục: https://claude.ai/artifact/Qh6zTjaDgFE53AG5XPUCUm.
+
+Nguồn: shadcn bản Base UI (`select.tsx`: Select là Root, SelectTrigger size sm · default, SelectValue, SelectContent alignItemWithTrigger true, SelectItem, SelectGroup, SelectLabel, SelectSeparator, SelectScrollUp/DownButton), docs Base UI Select (Root `items`, `readOnly`; Trigger, Value, Icon, Portal, Positioner, Popup, List, Item, ItemText, ItemIndicator, Group, GroupLabel, Separator).
+
+## Số đo Figma
+
+Ô giống Input: cao 32, 36, 40, 44; padding trên dưới 6, 8, 8, 10; trái 8, 12, 12, 12; phải 8, 10, 12, 12; Text sm (xs, sm), md (md, lg); radius-md; bg-primary, viền 1 px border-control, shadow-xs; hover border-control_hover; focused, open viền 2 px border-brand (focused thêm focus ring, open chỉ shadow-xs); lỗi border-error + icon circle-warning 16 fg-error-secondary trước mũi tên; disabled ô mờ 50%; read-only bg-secondary, không bóng. Mũi tên chevron-down-small 16 (lg 20) fg-quaternary. Giá trị và chữ phụ (text-tertiary) cách 6; phần đầu (icon 20, Dot md, avatar, cờ, integration 24) cách 8. Nhãn Label sm cách ô 6.
+
+Menu: cách ô 4, rộng 320 (bằng ô), cao tối đa 224 (xs, sm), 256 (md), 320 (lg); lùi 4 (xs, sm) hoặc 6 (md, lg), bo radius-lg hoặc radius-xl; bg-primary, viền border-secondary_alt, shadow-lg; thanh cuộn vẽ riêng. Dòng: ô xs, sm dùng dòng sm (36, Text sm); md dòng md (40, Text md); lg dòng lg (44, padding 10 / 10 / 10 / 8); padding 8, bo radius-sm, cách 8; hover bg-primary_hover; focused thêm viền trong 2 px focus-ring; selected nền bg-primary_hover và check 16 fg-brand-primary bên phải; disabled mờ 50%.
+
+## Quyết định (Claude tự duyệt theo A13)
+
+| # | Mục | shadcn | Figma | Đề xuất |
+|---|---|---|---|---|
+| 1 | Tên, phần con | Select, Trigger, Value, Content, Item, Group, Label, Separator, ScrollUp/Down | Select, .Select menu item | Giữ tên shadcn. Bỏ ScrollUp/DownButton (menu cuộn bằng thanh cuộn như Figma). |
+| 2 | Cỡ | size sm · default ở Trigger | size xs · sm · md · lg cho ô và menu | `size` ở `Select` (ô và menu cùng cỡ, qua context), 4 cỡ như Input. Khác shadcn vì menu cũng đổi cỡ theo ô. |
+| 3 | Vị trí menu | đè lên ô (alignItemWithTrigger true) | mở dưới ô, cách 4, rộng bằng ô | `alignItemWithTrigger` mặc định false, `sideOffset` 4, rộng `--anchor-width`. Vẫn bật lại được. |
+| 4 | Ô | w-fit, style shadcn | như Input | Cùng viền, nền, bóng, focus, lỗi, khoá, chỉ đọc với Input; rộng 100% khung cha. Đang mở chỉ viền brand 2 px (không focus ring). |
+| 5 | Nhãn, gợi ý | Field bên ngoài | showLabel, showHint (nested Label, Hint) | Field, FieldLabel, FieldDescription, FieldError bên ngoài như Input; Field invalid làm ô lỗi và hiện icon. |
+| 6 | type | không có | 7 loại phần đầu | Nội dung tự do: icon, Dot đặt trước chữ trong SelectItem; SelectValue nhận hàm để hiện giống vậy trong ô. Avatar, cờ, integration chờ các component đó. type badge ở Figma hiện như default. |
+| 7 | Chữ phụ | không có | showDescription, description | `SelectItem description`; trong ô dùng hàm của SelectValue. |
+| 8 | Dòng | check bên phải, nền accent khi trỏ | selected nền hover + check brand; focused viền trong 2 px | Theo Figma: highlighted và selected nền bg-primary_hover; dùng phím (focus-visible) thêm viền trong 2 px focus-ring; check 16 fg-brand-primary. |
+| 9 | Nhóm | Group, Label, Separator | không có | Giữ của shadcn: SelectLabel Text xs Semibold text-tertiary, SelectSeparator 1 px border-secondary. Đề xuất thêm vào Figma (FIGMA_FEEDBACK). |
+| 10 | Chỉ đọc | | read-only: nền xám, không bóng | Base UI readOnly: menu mở xem được, không đổi được. |
+| 11 | Thanh cuộn | trình duyệt | showScrollBar, thanh vẽ riêng | Thanh cuộn mảnh của trình duyệt (scrollbar-width thin); không vẽ riêng vì khác hệ điều hành. |
+
+## Prop
+
+| Figma | Code |
+|---|---|
+| `size` | `Select size` |
+| `state` placeholder, filled | `SelectValue placeholder`, giá trị chọn |
+| `state` hover, focused, open | tương tác |
+| `state` disabled, read-only | `Select disabled`, `readOnly` |
+| `invalid` | `Field invalid` (hoặc aria-invalid trên SelectTrigger) |
+| `showLabel`, `showHint` | `FieldLabel`, `FieldDescription` |
+| `value`, `description`, `showDescription` | nhãn của dòng, `SelectItem description` |
+| `type`, `icon` | children của SelectItem, hàm children của SelectValue |
+| `showScrollBar` | tự có khi menu dài |
