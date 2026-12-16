@@ -39,7 +39,7 @@ const DESC_PROPS = [
   ["surface", "default · on-brand (nền bg-brand-section, chỉ với tone default)", "default"],
   ["size", "sm · md · lg · xl; mặc định theo Field", "theo Field"],
   ["keepDescription", "boolean: giữ dòng gợi ý khi FieldError đang hiện", "false"],
-  ["aside", "ReactNode: phần canh phải cùng hàng, ví dụ bộ đếm ký tự (xem Input group)", "không có"],
+  ["aside", "ReactNode: phần canh phải cùng hàng, ví dụ bộ đếm ký tự (xem Input group); Field lỗi thì đổi màu lỗi", "không có"],
 ] as const
 
 const ERROR_PROPS = [
@@ -47,6 +47,7 @@ const ERROR_PROPS = [
   ["icon", "boolean: icon circle-warning trước chữ", "true"],
   ["size", "sm · md · lg · xl; mặc định theo Field", "theo Field"],
   ["children", "chữ lỗi; bỏ trống thì hiện thông báo của trình duyệt", "thông báo trình duyệt"],
+  ["aside", "ReactNode: phần canh phải cùng hàng, như FieldDescription; bộ đếm ký tự vẫn hiện (màu lỗi) khi dòng lỗi thay gợi ý", "không có"],
 ] as const
 
 const CODE = `import { Field, FieldDescription, FieldError, FieldLabel } from "@/components/ui/field"

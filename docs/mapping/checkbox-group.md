@@ -2,7 +2,7 @@
 
 Đọc [Checkbox group 17010:1050](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17010-1050) ngày 15/12/2026. Thuộc tính Figma: `orientation` vertical · horizontal, `size` sm · md, `invalid`, `showLabel`, `showHint`, slot `options` (2 đến 12 Checkbox).
 
-**Trạng thái: Linh duyệt trang so sánh 13 mục ngày 16/12/2026 ("Duyệt tất cả theo đề xuất")** (https://claude.ai/artifact/JZHDdW2Chu5hcuAyJGXzs6). Code sau Textarea.
+**Trạng thái: Stable (16/12/2026, Claude tự duyệt theo A13 trang so Figma và code https://claude.ai/artifact/Y5ggevrScmWWa4qX778wFb; xếp ngang sửa cho nhóm rộng bằng hàng ô như Figma).** Code ở #59, `registry/healing/ui/checkbox-group.tsx`, trang `/docs/components/checkbox-group`. Linh duyệt trang so sánh 13 mục ngày 16/12/2026 ("Duyệt tất cả theo đề xuất"): https://claude.ai/artifact/JZHDdW2Chu5hcuAyJGXzs6.
 
 Nguồn: shadcn bản Base UI không có component riêng (docs checkbox.mdx mục Group: FieldSet, FieldLegend, FieldGroup, Field ngang); Base UI có `CheckboxGroup` (`value` mảng, `allValues` và Checkbox `parent` cho ô Chọn tất cả).
 

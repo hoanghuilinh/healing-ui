@@ -2,7 +2,7 @@
 
 Đọc [Textarea 1238:278](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1238-278) ngày 14/12/2026. Thuộc tính Figma: `size` sm · md · lg, `invalid`, `state` (default, hover, focused, filled, disabled, read-only), `showLabel`, `showHint`, `showCharacterCounter`, `showResizeHandle`.
 
-**Trạng thái: đã code (Aligned, 16/12/2026), `registry/healing/ui/textarea.tsx`, trang `/docs/components/textarea`.** Linh duyệt trang so sánh 13 mục ngày 16/12/2026 ("Duyệt tất cả theo đề xuất"): https://claude.ai/artifact/1qXCvvmVg3ZqiHnKp3GkmH.
+**Trạng thái: Stable (16/12/2026, Claude tự duyệt theo A13 trang so Figma và code https://claude.ai/artifact/Nndrp2CYZdyNjtSokV8TGj; lệch còn lại: tay kéo là của trình duyệt, nhãn 14 px ở cả 3 size như Figma); code từ 16/12/2026, `registry/healing/ui/textarea.tsx`, trang `/docs/components/textarea`.** Linh duyệt trang so sánh 13 mục ngày 16/12/2026 ("Duyệt tất cả theo đề xuất"): https://claude.ai/artifact/1qXCvvmVg3ZqiHnKp3GkmH.
 
 ## Quyết định đã duyệt
 

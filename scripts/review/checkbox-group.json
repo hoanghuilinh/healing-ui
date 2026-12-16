@@ -1,0 +1,57 @@
+{
+ "component": "Checkbox group",
+ "figmaSet": "17010:1050",
+ "rows": [
+  {
+   "id": "vertical",
+   "label": "Dọc, sm và md",
+   "note": "Nhãn nhóm (FieldLegend), 3 mục (FieldItem + Checkbox + FieldLabel), gợi ý (FieldDescription). Các phần cách nhau 12 px. Ô 16, 20 px; nhãn mục Text sm, md.",
+   "variants": [
+    {
+     "orientation": "vertical",
+     "size": "sm",
+     "invalid": "false"
+    },
+    {
+     "orientation": "vertical",
+     "size": "md",
+     "invalid": "false"
+    }
+   ]
+  },
+  {
+   "id": "horizontal",
+   "label": "Ngang, sm và md",
+   "note": "Mục cách nhau 16 px theo chiều ngang, nhãn nhóm và gợi ý chiếm cả dòng.",
+   "variants": [
+    {
+     "orientation": "horizontal",
+     "size": "sm",
+     "invalid": "false"
+    },
+    {
+     "orientation": "horizontal",
+     "size": "md",
+     "invalid": "false"
+    }
+   ]
+  },
+  {
+   "id": "invalid",
+   "label": "Lỗi, sm và md",
+   "note": "invalid ở nhóm: mọi ô viền lỗi (ô đã chọn nền đỏ), dòng lỗi là FieldError có icon. Figma phải đặt invalid từng Checkbox (FIGMA_FEEDBACK 57).",
+   "variants": [
+    {
+     "orientation": "vertical",
+     "size": "sm",
+     "invalid": "true"
+    },
+    {
+     "orientation": "vertical",
+     "size": "md",
+     "invalid": "true"
+    }
+   ]
+  }
+ ]
+}

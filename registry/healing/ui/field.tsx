@@ -199,9 +199,7 @@ function FieldDescription({
       {showIcon && <HintIcon icon={t.Icon} className={onBrand ? "text-tertiary-on-brand" : t.icon} />}
       <span>{children}</span>
       {aside != null && (
-        <span data-slot="field-description-aside" className="ml-auto shrink-0 pl-md tabular-nums">
-          {aside}
-        </span>
+        <HintAside className={ctx.invalid ? "text-error-primary" : undefined}>{aside}</HintAside>
       )}
     </FieldPrimitive.Description>
   )
@@ -212,6 +210,17 @@ type FieldErrorProps = Omit<FieldPrimitive.Error.Props, "className"> & {
   size?: HintSize
   /** Icon circle-warning trước chữ. Mặc định true (Figma bật sẵn). */
   icon?: boolean
+  /** Phần canh phải cùng hàng, như FieldDescription aside: bộ đếm ký tự vẫn hiện (màu lỗi) khi dòng lỗi thay gợi ý. */
+  aside?: React.ReactNode
+}
+
+/** Phần canh phải của dòng gợi ý hoặc lỗi (bộ đếm ký tự). */
+function HintAside({ className, children }: { className?: string; children: React.ReactNode }) {
+  return (
+    <span data-slot="field-description-aside" className={cn("ml-auto shrink-0 pl-md tabular-nums", className)}>
+      {children}
+    </span>
+  )
 }
 
 /**
@@ -219,7 +228,7 @@ type FieldErrorProps = Omit<FieldPrimitive.Error.Props, "className"> & {
  * của trình duyệt hoặc validate, hoặc theo match (ví dụ match="valueMissing"). Không có children thì
  * hiện thông báo lỗi của trình duyệt.
  */
-function FieldError({ className, size, icon = true, match, children, ...props }: FieldErrorProps) {
+function FieldError({ className, size, icon = true, match, aside, children, ...props }: FieldErrorProps) {
   const ctx = React.useContext(FieldContext)
   const { setErrorCount } = ctx
   // Base UI chỉ gắn phần tử khi lỗi hiện: ref báo cho Field để FieldDescription nhường chỗ.
@@ -245,6 +254,7 @@ function FieldError({ className, size, icon = true, match, children, ...props }:
           {children != null ? <span>{children}</span> : <ErrorText />}
         </>
       )}
+      {aside != null && <HintAside>{aside}</HintAside>}
     </FieldPrimitive.Error>
   )
 }

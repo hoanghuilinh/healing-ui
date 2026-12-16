@@ -14,6 +14,13 @@ import { Field, FieldContext } from "@/registry/healing/ui/field"
 // là FieldItem (Field.Item) chứa Checkbox và FieldLabel. Nhãn nhóm FieldLegend, gợi ý và lỗi FieldDescription,
 // FieldError đặt cuối. invalid, disabled của nhóm Base UI tự áp cho mọi ô.
 
+// Xếp ngang: nhóm rộng bằng hàng ô như Figma (gợi ý dài thì xuống dòng). Nhãn nhóm, gợi ý, lỗi rộng 0 và
+// min-width 100% để không cộng bề rộng; margin-right âm bằng khoảng cách ngang để không cộng khoảng cách.
+const ROW_FULL =
+  "[&>[data-slot=field-legend]]:w-0 [&>[data-slot=field-legend]]:min-w-full [&>[data-slot=field-legend]]:-mr-2xl [&>[data-slot=field-description]]:w-0 [&>[data-slot=field-description]]:min-w-full [&>[data-slot=field-description]]:-mr-2xl [&>[data-slot=field-error]]:w-0 [&>[data-slot=field-error]]:min-w-full [&>[data-slot=field-error]]:-mr-2xl"
+const ROW_FULL_SM =
+  "sm:[&>[data-slot=field-legend]]:w-0 sm:[&>[data-slot=field-legend]]:min-w-full sm:[&>[data-slot=field-legend]]:-mr-2xl sm:[&>[data-slot=field-description]]:w-0 sm:[&>[data-slot=field-description]]:min-w-full sm:[&>[data-slot=field-description]]:-mr-2xl sm:[&>[data-slot=field-error]]:w-0 sm:[&>[data-slot=field-error]]:min-w-full sm:[&>[data-slot=field-error]]:-mr-2xl"
+
 const checkboxGroupVariants = cva(
   [
     "flex min-w-0 border-0 p-0",
@@ -25,9 +32,9 @@ const checkboxGroupVariants = cva(
       // Figma: dọc cách 12 px (spacing-xl), ngang 16 px (spacing-2xl); nhãn nhóm, khối ô, gợi ý cách 12 px.
       orientation: {
         vertical: "flex-col gap-xl",
-        horizontal: "flex-row flex-wrap items-start gap-x-2xl gap-y-xl",
+        horizontal: ["flex-row flex-wrap items-start gap-x-2xl gap-y-xl", ROW_FULL],
         // Dọc trên màn hình hẹp (Figma: mobile dùng vertical), ngang từ 640 px.
-        responsive: "flex-col gap-xl sm:flex-row sm:flex-wrap sm:items-start sm:gap-x-2xl",
+        responsive: ["flex-col gap-xl sm:flex-row sm:flex-wrap sm:items-start sm:gap-x-2xl", ROW_FULL_SM],
       },
     },
     defaultVariants: { orientation: "vertical" },

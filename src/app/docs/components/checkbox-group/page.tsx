@@ -86,7 +86,7 @@ export default function CheckboxGroupPage() {
   return (
     <ComponentDoc
       slug="checkbox-group"
-      status="Aligned"
+      status="Stable"
       figmaNodeId="17010-1050"
       description={
         <p>
