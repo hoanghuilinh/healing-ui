@@ -9,6 +9,10 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 
 ## Chuỗi đã xong
 
+- 16/12/2026: #77 Input group dropdown (Select trong addon), Help icon.
+
+- 16/12/2026: #76 Menu Stable, Figma CS-055.
+
 - 16/12/2026: #75 A13 không dừng lượt khi còn việc, ô Đang làm. #74 Menu Aligned.
 
 - 16/12/2026: #73 LICENSE MIT.

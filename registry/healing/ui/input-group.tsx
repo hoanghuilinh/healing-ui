@@ -31,6 +31,8 @@ const inputGroupVariants = cva(
     "after:inset-ring after:inset-ring-(--color-border-control) hover:after:inset-ring-(--color-border-control-hover)",
     // Focus khi ô bên trong được focus (cả bấm chuột), không tính nút trong nhóm.
     "has-[[data-slot=input-group-control]:focus]:after:inset-ring-2 has-[[data-slot=input-group-control]:focus]:after:inset-ring-(--color-border-brand) has-[[data-slot=input-group-control]:focus]:shadow-focus-ring-shadow-xs",
+    // Select trong addon (Figma leading-dropdown, trailing-dropdown): focus bằng phím thì nhóm hiện viền focus như ô.
+    "has-[[data-slot=select-trigger]:focus-visible]:after:inset-ring-2 has-[[data-slot=select-trigger]:focus-visible]:after:inset-ring-(--color-border-brand) has-[[data-slot=select-trigger]:focus-visible]:shadow-focus-ring-shadow-xs",
     // Lỗi: aria-invalid trên ô hoặc Field cha đang lỗi.
     "has-[[data-slot=input-group-control][aria-invalid=true]]:after:inset-ring-(--color-border-error) has-[[data-slot=input-group-control][aria-invalid=true]]:hover:after:inset-ring-(--color-border-error-hover)",
     "has-[[data-slot=input-group-control][aria-invalid=true]]:has-[[data-slot=input-group-control]:focus]:after:inset-ring-(--color-border-error) has-[[data-slot=input-group-control][aria-invalid=true]]:has-[[data-slot=input-group-control]:focus]:shadow-focus-ring-error-shadow-xs",
@@ -157,8 +159,17 @@ function InputGroupTextarea({ className, disabled, onValueChange, ...props }: In
   )
 }
 
+// Select đặt trong addon (Figma leading-dropdown "US", trailing-dropdown "USD"): bỏ viền, nền, bóng, padding của ô Select;
+// chữ Regular text-tertiary, cách mũi tên 2; mũi tên 12 (xs, sm) hoặc 16 (md, lg); icon lỗi để nhóm hiện.
+const ADDON_SELECT = [
+  "[&>[data-slot=select-trigger]]:h-auto [&>[data-slot=select-trigger]]:w-auto [&>[data-slot=select-trigger]]:gap-xxs [&>[data-slot=select-trigger]]:rounded-sm [&>[data-slot=select-trigger]]:p-0",
+  "[&>[data-slot=select-trigger]]:bg-transparent! [&>[data-slot=select-trigger]]:text-tertiary [&>[data-slot=select-trigger]]:shadow-none! [&>[data-slot=select-trigger]]:inset-ring-0!",
+  "[&>[data-slot=select-trigger]_[data-slot=select-error-icon]]:hidden!",
+  "[&>[data-slot=select-trigger]_[data-slot=select-icon]_svg]:size-4! group-data-[size=xs]/input-group:[&>[data-slot=select-trigger]_[data-slot=select-icon]_svg]:size-3! group-data-[size=sm]/input-group:[&>[data-slot=select-trigger]_[data-slot=select-icon]_svg]:size-3!",
+]
+
 const inputGroupAddonVariants = cva(
-  "flex shrink-0 cursor-text items-center gap-md text-tertiary select-none [&_svg]:text-fg-quaternary",
+  ["flex shrink-0 cursor-text items-center gap-md text-tertiary select-none [&_svg]:text-fg-quaternary", ...ADDON_SELECT],
   {
     variants: {
       align: {
@@ -175,8 +186,8 @@ const inputGroupAddonVariants = cva(
     },
     compoundVariants: [
       // Addon có nút nằm trong ô: sát mép hơn để nút cân giữa chiều cao ô.
-      { variant: "default", align: "inline-start", class: "has-[>button]:pl-xs" },
-      { variant: "default", align: "inline-end", class: "has-[>button]:pr-xs" },
+      { variant: "default", align: "inline-start", class: "has-[>button:not([data-slot=select-trigger])]:pl-xs" },
+      { variant: "default", align: "inline-end", class: "has-[>button:not([data-slot=select-trigger])]:pr-xs" },
       { variant: "segment", align: "inline-start", class: "border-r border-(--color-border-control)" },
       { variant: "segment", align: "inline-end", class: "border-l border-(--color-border-control)" },
     ],

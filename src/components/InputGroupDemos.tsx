@@ -11,6 +11,8 @@ import {
   InputGroupInput,
 } from "@/registry/healing/ui/input-group"
 import { Kbd } from "@/registry/healing/ui/kbd"
+import { Label } from "@/registry/healing/ui/label"
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/registry/healing/ui/select"
 
 // Mẫu mật khẩu (docs/mapping/input-group.md mục 13): nút mắt là Icon button aria-pressed, tên giữ nguyên.
 export function PasswordDemo() {
@@ -104,5 +106,82 @@ export function CounterDemo() {
         Hiện trên hồ sơ của bạn.
       </FieldDescription>
     </Field>
+  )
+}
+
+// Dropdown trong ô (Figma leading-dropdown, trailing-dropdown, phone-number; docs/mapping/input-group.md mục 14):
+// Select đặt trong InputGroupAddon, nhóm tự bỏ viền ô Select; Select cùng size với nhóm; ô Select cần aria-label.
+// Không bọc Field: Field gắn cùng id và nhãn cho mọi ô bên trong (cả Select); dùng Label htmlFor trỏ ô nhập.
+const COUNTRIES = [
+  { value: "VN", label: "VN", code: "+84" },
+  { value: "US", label: "US", code: "+1" },
+  { value: "JP", label: "JP", code: "+81" },
+  { value: "SG", label: "SG", code: "+65" },
+]
+const CURRENCIES = [
+  { value: "VND", label: "VND" },
+  { value: "USD", label: "USD" },
+  { value: "EUR", label: "EUR" },
+]
+
+export function PhoneDemo({ size = "md" }: { size?: "xs" | "sm" | "md" | "lg" }) {
+  const [country, setCountry] = useState("VN")
+  const code = COUNTRIES.find((c) => c.value === country)?.code
+  return (
+    <div className="flex max-w-80 flex-col gap-sm">
+      <Label htmlFor={`phone-${size}`}>Số điện thoại</Label>
+      <InputGroup size={size}>
+        <InputGroupAddon>
+          <Select
+            size={size}
+            items={COUNTRIES}
+            value={country}
+            onValueChange={(v) => v && setCountry(v)}
+          >
+            <SelectTrigger aria-label="Quốc gia">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent className="w-48">
+              {COUNTRIES.map((c) => (
+                <SelectItem key={c.value} value={c.value} description={c.code}>
+                  {c.label}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </InputGroupAddon>
+        <InputGroupInput
+          id={`phone-${size}`}
+          type="tel"
+          autoComplete="tel-national"
+          placeholder={`${code} 912 345 678`}
+        />
+      </InputGroup>
+    </div>
+  )
+}
+
+export function CurrencyDemo() {
+  return (
+    <div className="flex max-w-80 flex-col gap-sm">
+      <Label htmlFor="amount-demo">Số tiền</Label>
+      <InputGroup>
+        <InputGroupInput id="amount-demo" inputMode="decimal" placeholder="1,000.00" />
+        <InputGroupAddon align="inline-end">
+          <Select items={CURRENCIES} defaultValue="USD">
+            <SelectTrigger aria-label="Đơn vị tiền">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent align="end" className="w-32">
+              {CURRENCIES.map((c) => (
+                <SelectItem key={c.value} value={c.value}>
+                  {c.label}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </InputGroupAddon>
+      </InputGroup>
+    </div>
   )
 }

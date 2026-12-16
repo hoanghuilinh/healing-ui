@@ -12,7 +12,7 @@
 | 11 | Icon, chữ đầu cuối | Icon: `<InputGroupAddon><MagnifierIcon /></InputGroupAddon>`, icon HL 16 hoặc 20 theo size, màu `fg-quaternary`, aria-hidden. leading-text: `InputGroupText` trong addon `variant="segment"` (vạch ngăn và nền như Figma). payment-input là ví dụ trong docs (icon thẻ), không thành prop. |
 | 12 | Nút trong ô | `InputGroupButton` là Button hoặc Icon button của Healing, size tự theo InputGroup. Hai kiểu: nút nằm trong ô (hierarchy tertiary) và nút dính cạnh phải (`variant="segment"`, như Figma trailing-button). |
 | 13 | Password, search | Không làm PasswordInput, SearchInput riêng; docs có hai ví dụ chép được. Nút mắt: Icon button `aria-pressed`, tên "Hiện mật khẩu", icon eye, eye-slash. search: `type="search"`, nút xoá là Icon button "Xoá" chỉ hiện khi có chữ. Phím tắt chờ Kbd (P2): tạm là chữ thường trong InputGroupText. |
-| 14 | Dropdown, số điện thoại | leading-dropdown, trailing-dropdown, phone-number để sau khi có Select: lúc đó thêm ví dụ, không đổi API. figma-map đã ghi "chờ Select". |
+| 14 | Dropdown, số điện thoại | leading-dropdown, trailing-dropdown, phone-number để sau khi có Select: lúc đó thêm ví dụ, không đổi API. **Đã làm 16/12/2026 (Claude tự duyệt theo A13):** Select đặt trong InputGroupAddon; nhóm tự bỏ viền, nền, bóng, padding ô Select, chữ text-tertiary cách mũi tên 2, mũi tên 12 (xs, sm) hoặc 16; phím focus vào Select thì khung viền brand. Không thêm phần con. Ví dụ không bọc Field (Field gắn cùng id cho mọi ô bên trong) mà dùng Label htmlFor. phone-number Figma chỉ có cờ: bộ icon chưa có cờ nên ví dụ dùng dropdown mã vùng. |
 | 15 | Nút xoá, bộ đếm, Help icon | Nút xoá: ví dụ dùng InputGroupButton (mục 13). Bộ đếm ký tự: ở hàng gợi ý của Field, không nằm trong ô; cần thêm chỗ bên phải cho `FieldDescription` (prop `aside`, chưa làm ở PR #47), `aria-live="polite"` khi gần chạm giới hạn. Help icon trong ô chờ Tooltip (P1). |
 | 16 | Lỗi | InputGroup đổi viền, vòng focus khi ô bên trong có `aria-invalid` hoặc Field lỗi, như Input. Icon circle-warning (`fg-error-secondary`, aria-hidden) tự hiện cuối ô khi lỗi như Figma; type password không hiện để chừa nút mắt. Lỗi vẫn đọc từ FieldError. |
 
@@ -31,4 +31,4 @@
 - Icon lỗi: luôn có trong DOM, chỉ hiện khi ô có `aria-invalid` hoặc Field cha lỗi; ẩn với ô `type=password` và khi có addon block.
 - InputGroupTextarea là thẻ textarea thường (Healing chưa có Textarea); khi có Textarea thì đổi sang dùng chung style.
 - Bộ đếm ký tự (mục 15): `FieldDescription` prop `aside`, ví dụ "Bộ đếm ký tự" trên trang (aria-live polite khi còn 10 ký tự).
-- Chưa làm: dropdown và số điện thoại (chờ Select), Help icon (chờ Tooltip). Phím tắt: đã dùng Kbd (14/12/2026).
+- Dropdown, số điện thoại: xong 16/12/2026 (mục 14). Help icon: InputGroupButton có icon circle-question, Icon button tự hiện Tooltip (16/12/2026). Phím tắt: đã dùng Kbd (14/12/2026). Lệch nhỏ còn lại: ô nhập cách phần dropdown 8 (Figma 8, 8, 10, 12 theo cỡ).
