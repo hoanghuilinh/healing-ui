@@ -948,6 +948,18 @@ export const DOC_SECTIONS: readonly DocSection[] = [
   {
     "page": "Input group",
     "href": "/docs/components/input-group",
+    "id": "dropdown",
+    "title": "Dropdown"
+  },
+  {
+    "page": "Input group",
+    "href": "/docs/components/input-group",
+    "id": "help",
+    "title": "Help icon"
+  },
+  {
+    "page": "Input group",
+    "href": "/docs/components/input-group",
     "id": "password",
     "title": "Mật khẩu"
   },
