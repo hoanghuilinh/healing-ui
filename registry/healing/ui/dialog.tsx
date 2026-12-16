@@ -185,7 +185,7 @@ function DialogFooter({ className, divider = true, orientation = "horizontal", .
       data-orientation={orientation}
       className={cn(
         "flex shrink-0 flex-col-reverse gap-xl px-3xl py-2xl *:w-full",
-        orientation === "horizontal" && "tablet:flex-row tablet:*:w-auto tablet:*:flex-1",
+        orientation === "horizontal" && "tablet:flex-row tablet:justify-end tablet:*:w-auto",
         divider && "border-t border-secondary",
         className
       )}

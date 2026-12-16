@@ -12,7 +12,7 @@ Nguồn: shadcn bản Base UI (`dialog.tsx`: Dialog, DialogTrigger, DialogPortal
 - Khung: nền alpha-white-50, background blur 40 (backdrop-blur-xl, CSS 20), padding spacing-xs 4, bo radius-3xl 20; không bóng. Bên trong (Main container) bo radius-2xl 16, cắt nội dung, nền bg-primary.
 - Rộng: sm 384 (width-sm), md 448 (width-md), lg 576 (width-xl), xl 768 (width-3xl). Mobile 361 (Fill trong màn 393).
 - Header: padding 16 / 20 (phải 16, chữ chạy dưới nút X; alignment inline phải 56), icon cách chữ 12, tiêu đề Text md Semibold text-primary, mô tả Text sm Regular text-tertiary cách 2, kẻ dưới border-secondary. Nút X Close button 3xs cách trên, phải 16. Icon: Featured icon md 40 (có mô tả) hoặc sm 32; Avatar lg hoặc md.
-- Footer: kẻ trên border-secondary, padding 16 / 20, nút cách 12, Button md giãn đều (horizontal-fill-container); dọc: nút chính trên cùng.
+- Footer: kẻ trên border-secondary, padding 16 / 20, nút cách 12, Button md ôm chữ, canh phải (horizontal-fill-container là khung chân rộng hết, không phải nút); dọc: nút chính trên cùng.
 
 ## Ánh xạ
 
@@ -25,7 +25,7 @@ Nguồn: shadcn bản Base UI (`dialog.tsx`: Dialog, DialogTrigger, DialogPortal
 | 5 | Nút X | Button ghost icon-sm trong Content | showClose trong header (Close button 3xs) | `showCloseButton` trên DialogContent (như shadcn), vẽ CloseButton 3xs cách góc 16 (như Figma). `DialogClose` không children là nút X. |
 | 6 | Header | flex-col | type, alignment, showDescription, showBack, showDivider | `DialogHeader` `alignment` left · center, `icon` (Featured icon, Avatar), `divider`. Chưa làm: inline, back (chờ Featured icon, nhiều bước). |
 | 7 | Nội dung | div tự đặt | slot content | Thêm `DialogBody` (padding 20 ngang, cuộn riêng). |
-| 8 | Footer | flex-col-reverse, sm:flex-row justify-end | 7 type, direction | `DialogFooter` `orientation` horizontal (nút giãn đều) · vertical (nút chính trên); màn hẹp tự dọc; `divider`. Type checkbox, toggle, stepper... làm sau. |
+| 8 | Footer | flex-col-reverse, sm:flex-row justify-end | 7 type, direction | `DialogFooter` `orientation` horizontal (nút canh phải) · vertical (nút chính trên); màn hẹp tự dọc; `divider`. Type checkbox, toggle, stepper... làm sau. |
 | 9 | Aside | không có | showAside 256 | Làm sau (ít dùng). |
 | 10 | Mobile | | breakpoint mobile, Mobile dialog | Màn hẹp: rộng 100% trừ 32, footer dọc. Mobile dialog riêng (gộp, P1 theo bảng) xem lại khi làm Drawer. |
 | 11 | Hành vi | Base UI Dialog | | Base UI: focus trap, Esc, bấm lớp phủ, trả focus, khoá cuộn; aria-labelledby, aria-describedby. |
