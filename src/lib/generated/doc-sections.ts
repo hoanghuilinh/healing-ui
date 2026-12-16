@@ -508,6 +508,108 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Link có hình nút"
   },
   {
+    "page": "Button group",
+    "href": "/docs/components/button-group",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Button group",
+    "href": "/docs/components/button-group",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Button group",
+    "href": "/docs/components/button-group",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Button group",
+    "href": "/docs/components/button-group",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Button group",
+    "href": "/docs/components/button-group",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Button group",
+    "href": "/docs/components/button-group",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Button group",
+    "href": "/docs/components/button-group",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Button group",
+    "href": "/docs/components/button-group",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Button group",
+    "href": "/docs/components/button-group",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Button group",
+    "href": "/docs/components/button-group",
+    "id": "basic",
+    "title": "Cơ bản"
+  },
+  {
+    "page": "Button group",
+    "href": "/docs/components/button-group",
+    "id": "size",
+    "title": "Size"
+  },
+  {
+    "page": "Button group",
+    "href": "/docs/components/button-group",
+    "id": "leading",
+    "title": "Icon trước chữ"
+  },
+  {
+    "page": "Button group",
+    "href": "/docs/components/button-group",
+    "id": "icon-only",
+    "title": "Chỉ icon"
+  },
+  {
+    "page": "Button group",
+    "href": "/docs/components/button-group",
+    "id": "stepper",
+    "title": "Tăng giảm"
+  },
+  {
+    "page": "Button group",
+    "href": "/docs/components/button-group",
+    "id": "split",
+    "title": "Nút tách có menu"
+  },
+  {
+    "page": "Button group",
+    "href": "/docs/components/button-group",
+    "id": "pressed",
+    "title": "Nút bật tắt"
+  },
+  {
+    "page": "Button group",
+    "href": "/docs/components/button-group",
+    "id": "vertical",
+    "title": "Dọc"
+  },
+  {
     "page": "Checkbox",
     "href": "/docs/components/checkbox",
     "id": "installation",

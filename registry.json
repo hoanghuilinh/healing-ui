@@ -726,6 +726,26 @@
       ]
     },
     {
+      "name": "button-group",
+      "type": "registry:ui",
+      "title": "Button group",
+      "description": "Các nút liền nhau cho hành động cùng chủ đề: ButtonGroup (size sm, md; orientation), ButtonGroupItem (icon, chỉ icon, pressed, render làm trigger Menu), ButtonGroupText (giá trị bước tăng giảm).",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/button-group",
+      "files": [
+        {
+          "path": "registry/healing/ui/button-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "icon-button-group",
       "type": "registry:ui",
       "title": "Icon button group",

@@ -1,0 +1,155 @@
+"use client"
+
+import * as React from "react"
+import { mergeProps } from "@base-ui/react/merge-props"
+import { useRender } from "@base-ui/react/use-render"
+
+import { cn } from "@/registry/healing/lib/utils"
+
+// Figma: Button group (18277:38156), Button group item (1046:9312). Bảng ánh xạ: docs/mapping/button-group.md.
+// Khung nhóm lo viền ngoài, bo góc, bóng; mỗi mục vẽ đường chia bên phải (bên dưới khi dọc), mục cuối bỏ.
+
+type ButtonGroupSize = "sm" | "md"
+type ButtonGroupOrientation = "horizontal" | "vertical"
+
+const GroupContext = React.createContext<{
+  size: ButtonGroupSize
+  orientation: ButtonGroupOrientation
+}>({ size: "sm", orientation: "horizontal" })
+
+type ButtonGroupProps = React.ComponentProps<"div"> & {
+  /** sm · md: cao 36, 40 px (mặc định sm như Figma). Mọi mục theo size của nhóm. */
+  size?: ButtonGroupSize
+  /** vertical: các mục xếp dọc. Mặc định horizontal. */
+  orientation?: ButtonGroupOrientation
+}
+
+/**
+ * Các nút liền nhau cho hành động cùng chủ đề. A11y: role="group"; đặt aria-label hoặc aria-labelledby.
+ * Tab đi qua từng nút. Thanh công cụ cần phím mũi tên thì dùng Toggle group.
+ */
+function ButtonGroup({
+  className,
+  size = "sm",
+  orientation = "horizontal",
+  ...props
+}: ButtonGroupProps) {
+  const value = React.useMemo(() => ({ size, orientation }), [size, orientation])
+  return (
+    <GroupContext.Provider value={value}>
+      <div
+        role="group"
+        data-slot="button-group"
+        data-size={size}
+        data-orientation={orientation}
+        className={cn(
+          "isolate inline-flex w-fit items-stretch overflow-hidden rounded-md border border-primary shadow-xs-skeuomorphic",
+          orientation === "vertical" && "flex-col",
+          className
+        )}
+        {...props}
+      />
+    </GroupContext.Provider>
+  )
+}
+
+// Đường chia: nét 1 px bên phải (dọc: bên dưới) của mọi mục trừ mục cuối. Vẽ bằng after: để nằm trong
+// bề rộng mục như viền trong của Figma (mục chỉ icon rộng đúng 40).
+const DIVIDER: Record<ButtonGroupOrientation, string> = {
+  horizontal:
+    "not-last:after:absolute not-last:after:inset-y-0 not-last:after:right-0 not-last:after:w-px not-last:after:bg-(--color-border-primary)",
+  vertical:
+    "not-last:after:absolute not-last:after:inset-x-0 not-last:after:bottom-0 not-last:after:h-px not-last:after:bg-(--color-border-primary)",
+}
+// Cao, padding theo size; chỉ icon: rộng 40 (sm), 44 (md) như Figma.
+const ITEM_SIZE: Record<ButtonGroupSize, string> = {
+  sm: "min-h-9 px-xl py-md data-[icon-only]:px-lg",
+  md: "min-h-10 px-2xl py-md data-[icon-only]:px-xl",
+}
+
+type ButtonGroupItemProps = useRender.ComponentProps<"button"> & {
+  /**
+   * Nút bật tắt (công cụ): aria-pressed và nền nhấn như Figma current=true.
+   * Chọn đúng một trong nhiều lựa chọn thì dùng Segmented control.
+   */
+  pressed?: boolean
+  /** Chỉ có icon: nút gần vuông; bắt buộc kèm aria-label. */
+  iconOnly?: boolean
+}
+
+/**
+ * Một nút trong nhóm (Figma Button group item). Icon đặt làm con, trước chữ; Dot cũng được.
+ * Dùng render để làm trigger của Menu, Popover: `<MenuTrigger render={<ButtonGroupItem />} />`.
+ */
+function ButtonGroupItem({
+  className,
+  pressed,
+  iconOnly,
+  render,
+  children,
+  ...props
+}: ButtonGroupItemProps) {
+  const { size, orientation } = React.useContext(GroupContext)
+  return useRender({
+    defaultTagName: "button",
+    render,
+    props: mergeProps<"button">(
+      {
+        type: "button",
+        "aria-pressed": pressed,
+        ...({ "data-slot": "button-group-item", "data-icon-only": iconOnly ? "" : undefined } as object),
+        className: cn(
+          "relative inline-flex shrink-0 cursor-pointer items-center justify-center bg-primary text-sm font-semibold text-secondary outline-none transition-colors",
+          "hover:bg-primary-hover hover:text-secondary-hover",
+          "focus-visible:z-10 focus-visible:shadow-focus-ring",
+          "aria-pressed:bg-primary-hover aria-pressed:text-secondary-hover aria-pressed:inset-ring-[1.5px] aria-pressed:inset-ring-(--color-border-control)",
+          "disabled:cursor-not-allowed disabled:hover:bg-primary disabled:*:opacity-50",
+          "[&_svg]:size-5 [&_svg]:shrink-0 [&_svg]:text-fg-quaternary hover:[&_svg]:text-fg-quaternary-hover data-[icon-only]:[&_svg]:text-fg-tertiary",
+          ITEM_SIZE[size],
+          DIVIDER[orientation],
+          className
+        ),
+        children: (
+          <span
+            data-slot="button-group-item-content"
+            className="inline-flex items-center gap-sm has-data-[slot=dot]:gap-md"
+          >
+            {children}
+          </span>
+        ),
+      },
+      props
+    ),
+    state: { slot: "button-group-item" },
+  })
+}
+
+type ButtonGroupTextProps = useRender.ComponentProps<"div">
+
+/**
+ * Chữ hoặc số không bấm được trong nhóm (giá trị của bước tăng giảm). Cùng cao và đường chia với mục.
+ * Giá trị đổi khi bấm thì thêm aria-live="polite".
+ */
+function ButtonGroupText({ className, render, ...props }: ButtonGroupTextProps) {
+  const { size, orientation } = React.useContext(GroupContext)
+  return useRender({
+    defaultTagName: "div",
+    render,
+    props: mergeProps<"div">(
+      {
+        ...({ "data-slot": "button-group-text" } as object),
+        className: cn(
+          "relative inline-flex min-w-10 shrink-0 items-center justify-center bg-primary text-sm font-semibold text-secondary tabular-nums",
+          ITEM_SIZE[size],
+          DIVIDER[orientation],
+          className
+        ),
+      },
+      props
+    ),
+    state: { slot: "button-group-text" },
+  })
+}
+
+export { ButtonGroup, ButtonGroupItem, ButtonGroupText }
+export type { ButtonGroupProps, ButtonGroupItemProps, ButtonGroupTextProps }
