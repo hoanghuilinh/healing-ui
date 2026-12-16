@@ -45,6 +45,8 @@ const POPUP = [
   "transition-[opacity,scale] duration-100 motion-reduce:transition-none",
   "data-starting-style:scale-95 data-starting-style:opacity-0 data-ending-style:scale-95 data-ending-style:opacity-0",
 ].join(" ")
+/** Class khung menu, dùng chung cho Context menu. */
+const MENU_CONTENT_CLASS = POPUP
 
 /** Menu thả xuống: mặc định mở dưới nút, canh trái, cách 8 px (Figma); rộng theo nội dung, từ 216 tới 320 px. */
 function MenuContent({
@@ -255,6 +257,7 @@ function MenuSubContent({ side = "right", align = "start", sideOffset = 2, align
 
 export {
   Menu,
+  MENU_CONTENT_CLASS,
   MenuCheckboxItem,
   MenuContent,
   MenuGroup,
@@ -266,6 +269,7 @@ export {
   MenuShortcut,
   MenuSub,
   MenuSubContent,
+  MenuSizeContext,
   MenuSubTrigger,
   MenuTrigger,
 }

@@ -1,0 +1,19 @@
+# Context menu: bảng ánh xạ (A11 bước 1 đến 3)
+
+Đọc [Context menu 11547:540792](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=11547-540792) ngày 16/12/2026: `type` simple · advanced, `open` false · true (4 biến thể). Menu mở là khung Menu (bo 12, padding dọc 6) với Menu item size md, rộng 216 (simple) và 240 (advanced); con trỏ 20 × 20, menu cách con trỏ 10 sang phải. [Mobile context menu 18266:338] chưa làm (gộp làm variant sau khi có Drawer, bảng mapping).
+
+**Trạng thái: Aligned (16/12/2026, Claude tự duyệt theo A13); code `registry/healing/ui/context-menu.tsx`, trang `/docs/components/context-menu`.**
+
+Nguồn: shadcn bản Base UI (`context-menu.tsx`: ContextMenu, Trigger, Content, Item `inset` `variant`, CheckboxItem, RadioGroup, RadioItem, Label, Separator, Shortcut, Group, Sub, SubTrigger, SubContent), docs Base UI Context Menu (Root, Trigger, Portal, Positioner tại con trỏ, Popup; phần con còn lại là phần con của Menu).
+
+| # | Mục | shadcn | Figma | Code (đề xuất, đã làm) |
+|---|---|---|---|---|
+| 1 | Tên | ContextMenu | Context menu | Giữ ContextMenu (bảng mapping, khớp shadcn, Base UI). |
+| 2 | Phần con | ContextMenuItem… viết lại style | Menu item | Bí danh của phần con Menu (`ContextMenuItem = MenuItem`…): Base UI dùng chung Menu.Item, style một chỗ, sửa Menu là Context menu theo. Tên ContextMenu* giữ như shadcn. |
+| 3 | Size | một cỡ | Menu item md | `size` sm · md ở ContextMenu như Menu; mặc định sm như Menu, ví dụ cơ bản dùng md như Figma. |
+| 4 | Vị trí | tại con trỏ | cách con trỏ 10 (hình con trỏ 20) | Sát điểm bấm (Base UI, lệch vài px); 10 px trong Figma là chỗ cho hình con trỏ. |
+| 5 | type | | simple, advanced | Nội dung mẫu (có icon hay không), không phải prop. |
+| 6 | Bàn phím | như Base UI | Shift+F10, phím Menu (description) | Vùng bấm cần `tabIndex={0}` để nhận focus; Shift+F10, phím Menu gửi contextmenu. Ghi ở Accessibility. |
+| 7 | danger, inset | variant destructive, inset | tone danger | Như Menu: `tone="danger"`, bỏ inset. |
+
+Thêm `MENU_CONTENT_CLASS`, `MenuSizeContext` vào export của `menu.tsx` (thêm, không phá API Menu Stable) để Context menu dùng chung khung và size.

@@ -4,9 +4,13 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 
 ## Đang chạy
 
-- Nhánh `claude/input-group-dropdown`: Input group dropdown (Select trong addon), Help icon. Kế tiếp: Open Graph image có logo, Context menu.
+- Nhánh `claude/context-menu`: Context menu Aligned (bí danh phần con Menu). Kế tiếp: Figma CS-056 dòng `Code:` Context menu, Input (dropdown).
 
 ## Chuỗi đã xong
+
+- 16/12/2026: #78 ảnh Open Graph có logo.
+
+- 16/12/2026: #77 Input group dropdown (Select trong addon), Help icon.
 
 - 16/12/2026: #76 Menu Stable, Figma CS-055.
 

@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 16/12/2026
 
+- **Context menu** Aligned (`@healing/context-menu`): `ContextMenu` (`size` sm · md), `ContextMenuTrigger`, `ContextMenuContent` (mở tại con trỏ, khung như Menu); phần con là bí danh của Menu (`ContextMenuItem` tone danger, CheckboxItem, RadioGroup, RadioItem, Group, Label, Separator, Shortcut, Sub). **Menu**: thêm export `MENU_CONTENT_CLASS`, `MenuSizeContext` (không đổi API cũ).
 - **Docs site**: ảnh Open Graph (ảnh xem trước khi chia sẻ link) có logo Healing UI, `metadataBase` là healing-ui.vercel.app, thẻ Twitter ảnh lớn.
 - **Input group**: Select đặt trong `InputGroupAddon` tự bỏ viền, nền, bóng (Figma leading-dropdown, trailing-dropdown, phone-number); phím focus vào Select thì khung viền brand. Ví dụ mới: Dropdown (mã vùng, đơn vị tiền), Help icon (Tooltip). Không đổi API.
 - **Menu** Stable (`@healing/menu`, trang so Figma và code Claude tự duyệt theo A13; menu cách nút 8 theo Figma): `Menu` (`size` sm · md, dòng cao 32, 36; Base UI Menu.Root), `MenuTrigger` (`render` gắn Button, IconButton), `MenuContent` (mở dưới nút cách 8, rộng 216 tới 320, bo 12, padding dọc 6), `MenuItem` (`tone` default · danger, `description`), `MenuCheckboxItem` (dấu check cuối dòng), `MenuRadioGroup`, `MenuRadioItem` (chấm cuối dòng), `MenuGroup`, `MenuLabel` (Text xs Semibold brand), `MenuSeparator`, `MenuShortcut`, `MenuSub`, `MenuSubTrigger`, `MenuSubContent`. Trang so sánh Claude tự duyệt theo A13.
