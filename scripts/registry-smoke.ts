@@ -51,6 +51,7 @@ const SAMPLES: Record<string, { name: string; jsx: string }> = {
     name: "Tabs, TabsList, TabsTrigger, TabsContent",
     jsx: '<Tabs defaultValue="a"><TabsList><TabsTrigger value="a">A</TabsTrigger></TabsList><TabsContent value="a">A</TabsContent></Tabs>',
   },
+  skeleton: { name: "Skeleton", jsx: '<Skeleton shape="circle" size="md" />' },
   progress: { name: "Progress", jsx: '<Progress value={60} label="Đang tải" labelPosition="top" />' },
   alert: { name: "Alert, AlertTitle", jsx: '<Alert intent="success"><AlertTitle>Đã lưu</AlertTitle></Alert>' },
   "alert-dialog": {

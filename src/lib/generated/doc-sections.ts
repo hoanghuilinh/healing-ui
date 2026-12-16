@@ -2542,6 +2542,78 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Band"
   },
   {
+    "page": "Skeleton",
+    "href": "/docs/components/skeleton",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Skeleton",
+    "href": "/docs/components/skeleton",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Skeleton",
+    "href": "/docs/components/skeleton",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Skeleton",
+    "href": "/docs/components/skeleton",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Skeleton",
+    "href": "/docs/components/skeleton",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Skeleton",
+    "href": "/docs/components/skeleton",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Skeleton",
+    "href": "/docs/components/skeleton",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Skeleton",
+    "href": "/docs/components/skeleton",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Skeleton",
+    "href": "/docs/components/skeleton",
+    "id": "shape",
+    "title": "Shape"
+  },
+  {
+    "page": "Skeleton",
+    "href": "/docs/components/skeleton",
+    "id": "size",
+    "title": "Size"
+  },
+  {
+    "page": "Skeleton",
+    "href": "/docs/components/skeleton",
+    "id": "text",
+    "title": "Skeleton text"
+  },
+  {
+    "page": "Skeleton",
+    "href": "/docs/components/skeleton",
+    "id": "card",
+    "title": "Ghép thành thẻ"
+  },
+  {
     "page": "Skip link",
     "href": "/docs/components/skip-link",
     "id": "installation",
