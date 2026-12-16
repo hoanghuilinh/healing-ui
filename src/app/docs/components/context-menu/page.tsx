@@ -1,0 +1,124 @@
+import type { Metadata } from "next"
+
+import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
+import { ComponentDoc } from "@/components/ComponentDoc"
+import { Section } from "@/components/DocSection"
+import { CONTEXT_MENU_SHADCN_MAP } from "@/lib/shadcn-map"
+
+import { BasicExample, CheckboxRadioExample } from "./examples"
+
+export const metadata: Metadata = { title: "Context menu" }
+
+const ROOT_PROPS = [
+  ["size", "sm · md: dòng cao 32 hoặc 36 (Figma Context menu dùng md)", "sm"],
+  ["open, defaultOpen, onOpenChange", "trạng thái mở (Base UI ContextMenu.Root)", "đóng"],
+  ["disabled", "tắt menu chuột phải, trình duyệt hiện menu của nó", "false"],
+] as const
+const TRIGGER_PROPS = [
+  ["render", "đổi thẻ vùng bấm, ví dụ render={<li />}", "div"],
+  ["tabIndex", "0: vùng nhận focus để mở bằng Shift+F10, phím Menu", "không có"],
+] as const
+const CONTENT_PROPS = [
+  ["side, align, sideOffset, alignOffset", "vị trí so với con trỏ", "bottom, start, 0, 0"],
+  ["collisionPadding", "khoảng cách tối thiểu tới mép màn hình", "8"],
+  ["className", "đổi rộng; mặc định theo nội dung, từ 216 tới 320 px", "không có"],
+] as const
+const PART_PROPS = [
+  ["ContextMenuItem", "như MenuItem: tone (default · danger), description, onClick, disabled", "không có"],
+  ["ContextMenuCheckboxItem, ContextMenuRadioGroup, ContextMenuRadioItem", "như MenuCheckboxItem, MenuRadioGroup, MenuRadioItem", "không có"],
+  ["ContextMenuGroup, ContextMenuLabel, ContextMenuSeparator, ContextMenuShortcut", "như MenuGroup, MenuLabel, MenuSeparator, MenuShortcut", "không có"],
+  ["ContextMenuSub, ContextMenuSubTrigger, ContextMenuSubContent", "menu con, như MenuSub", "không có"],
+] as const
+
+const CODE = `import {
+  ContextMenu, ContextMenuContent, ContextMenuItem, ContextMenuSeparator, ContextMenuTrigger,
+} from "@/components/ui/context-menu"
+
+<ContextMenu size="md">
+  <ContextMenuTrigger tabIndex={0}>Bấm chuột phải vào đây</ContextMenuTrigger>
+  <ContextMenuContent>
+    <ContextMenuItem><PencilIcon />Đổi tên</ContextMenuItem>
+    <ContextMenuItem><CopyIcon />Nhân bản</ContextMenuItem>
+    <ContextMenuSeparator />
+    <ContextMenuItem tone="danger"><TrashIcon />Xoá</ContextMenuItem>
+  </ContextMenuContent>
+</ContextMenu>`
+
+const COMPOSITION = `ContextMenu (size, open, onOpenChange)
+├── ContextMenuTrigger (vùng bấm chuột phải)
+└── ContextMenuContent
+    ├── ContextMenuItem (tone, description)
+    │   └── ContextMenuShortcut
+    ├── ContextMenuCheckboxItem (checked)
+    ├── ContextMenuRadioGroup (value)
+    │   └── ContextMenuRadioItem (value)
+    ├── ContextMenuGroup
+    │   └── ContextMenuLabel
+    ├── ContextMenuSeparator
+    └── ContextMenuSub
+        ├── ContextMenuSubTrigger
+        └── ContextMenuSubContent`
+
+const COMPARE: readonly ComparisonItem[] = [
+  ["context-menu", "menu mở bằng chuột phải (nhấn giữ trên cảm ứng) tại chỗ con trỏ, cho đối tượng đang trỏ."],
+  ["menu", "menu mở từ một nút nhìn thấy được (nút có chữ, nút ba chấm)."],
+  ["popover", "nội dung tự do có ô nhập, nút; không phải danh sách hành động."],
+]
+
+export default function ContextMenuPage() {
+  return (
+    <ComponentDoc
+      slug="context-menu"
+      status="Aligned"
+      figmaNodeId="11547-540792"
+      description={
+        <p>
+          Menu hành động mở bằng chuột phải (nhấn giữ trên màn cảm ứng) tại chỗ con trỏ, cho đối tượng đang trỏ: tệp, dòng
+          bảng, ảnh. Hình và phần con giống Menu (cùng Menu item, khung, size). Mọi hành động trong context menu nên có thêm
+          một lối khác nhìn thấy được (nút ba chấm dùng Menu), vì nhiều người không biết bấm chuột phải.
+        </p>
+      }
+      usage={CODE}
+      composition={COMPOSITION}
+      accessibility={
+        <>
+          <li>Base UI ContextMenu: menu là role=&quot;menu&quot;, dòng là menuitem, menuitemcheckbox, menuitemradio; bàn phím trong menu như Menu (↑ ↓, Home, End, gõ chữ, Enter, → ← menu con, Esc đóng).</li>
+          <li>Mở bằng phím: đặt tabIndex 0 ở ContextMenuTrigger để vùng nhận focus, rồi Shift+F10 hoặc phím Menu (trình duyệt gửi sự kiện contextmenu).</li>
+          <li>Chuột phải và nhấn giữ khó tìm với người mới, người dùng bàn phím: luôn có thêm nút ba chấm (Menu) cho cùng hành động.</li>
+          <li>Đóng bằng Esc hoặc bấm ra ngoài; focus về vùng đã mở menu.</li>
+        </>
+      }
+      comparison={<ComparisonList current="context-menu" items={COMPARE} />}
+      examples={
+        <>
+          <Section level={3} id="basic" title="Cơ bản" note="size md như Figma; icon, phím tắt, menu con, tone danger cuối menu sau vạch ngăn.">
+            <BasicExample />
+          </Section>
+          <Section level={3} id="checkbox-radio" title="Bật tắt, chọn một" note="size sm; ContextMenuCheckboxItem, ContextMenuRadioItem giữ menu mở khi bấm.">
+            <CheckboxRadioExample />
+          </Section>
+        </>
+      }
+      api={[
+        { name: "ContextMenu", rows: ROOT_PROPS },
+        { name: "ContextMenuTrigger", rows: TRIGGER_PROPS },
+        { name: "ContextMenuContent", rows: CONTENT_PROPS },
+        { name: "Phần con (dùng chung với Menu)", rows: PART_PROPS },
+      ]}
+      shadcnDiff={
+        <>
+          <li>Phần con là bí danh của phần con Menu (Base UI ContextMenu dùng chung Menu.Item…): cùng style, cùng prop với Menu.</li>
+          <li>tone=&quot;danger&quot; thay variant=&quot;destructive&quot;; size sm · md ở ContextMenu; bỏ inset (dấu check, chấm ở cuối dòng).</li>
+        </>
+      }
+      shadcnMap={CONTEXT_MENU_SHADCN_MAP}
+      figmaDiff={
+        <>
+          <li>Figma vẽ con trỏ và menu cách con trỏ 10 px để trình bày; code mở menu sát điểm bấm (Base UI lệch vài px để dòng đầu nằm dưới con trỏ).</li>
+          <li>type simple, advanced là nội dung mẫu (có icon hay không), không phải prop.</li>
+          <li>Mobile context menu (18266:338) chưa làm: gộp làm variant sau khi có Drawer (bảng mapping).</li>
+        </>
+      }
+    />
+  )
+}

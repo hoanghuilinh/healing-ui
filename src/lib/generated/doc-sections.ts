@@ -460,6 +460,72 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Trong form"
   },
   {
+    "page": "Context menu",
+    "href": "/docs/components/context-menu",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Context menu",
+    "href": "/docs/components/context-menu",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Context menu",
+    "href": "/docs/components/context-menu",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Context menu",
+    "href": "/docs/components/context-menu",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Context menu",
+    "href": "/docs/components/context-menu",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Context menu",
+    "href": "/docs/components/context-menu",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Context menu",
+    "href": "/docs/components/context-menu",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Context menu",
+    "href": "/docs/components/context-menu",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Context menu",
+    "href": "/docs/components/context-menu",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Context menu",
+    "href": "/docs/components/context-menu",
+    "id": "basic",
+    "title": "Cơ bản"
+  },
+  {
+    "page": "Context menu",
+    "href": "/docs/components/context-menu",
+    "id": "checkbox-radio",
+    "title": "Bật tắt, chọn một"
+  },
+  {
     "page": "Count badge",
     "href": "/docs/components/count-badge",
     "id": "installation",
