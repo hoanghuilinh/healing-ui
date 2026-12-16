@@ -6,6 +6,8 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 
 - #85 `claude/close-button`: Close button Stable (trang so FyuJUPoVy9iNCGWUpprNbu), PopoverClose dùng CloseButton, Figma CS-058. Đã gộp main. Kế tiếp: ảnh so foundations lấy lại từ CI (sidebar thêm Close button), merge.
 
+- Nhánh `claude/fix-breakpoints` (từ main): Field responsive `sm:` thành `tablet:`, luật check:rules mới, test field-responsive. Kế tiếp: PR, ảnh so checkbox-group, radio-group, link lấy từ CI.
+
 ## Chuỗi đã xong
 
 - 16/12/2026: #84 Avatar Stable, Figma CS-057.

@@ -56,7 +56,7 @@ const HINT = { sm: "sm", md: "md" } as const
 
 type RadioGroupProps = Omit<RadioGroupPrimitive.Props, "className" | "render"> & {
   className?: string
-  /** vertical (mặc định) · horizontal · responsive (dọc dưới 640 px, ngang từ 640 px). */
+  /** vertical (mặc định) · horizontal · responsive (dọc dưới 768 px, ngang từ 768 px). */
   orientation?: "vertical" | "horizontal" | "responsive"
   /** sm (mặc định) · md: vòng 16, 20 px; nhãn Text sm, md; gợi ý 12, 14 px. Truyền xuống mọi RadioGroupItem, FieldItem. */
   size?: "sm" | "md"

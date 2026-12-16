@@ -319,8 +319,8 @@ function FieldLegend({ className, variant = "legend", ...props }: FieldLegendPro
 // min-width 100% để không cộng bề rộng; margin-right âm bằng khoảng cách ngang để không cộng khoảng cách.
 const ROW_FULL =
   "[&>[data-slot=field-legend]]:w-0 [&>[data-slot=field-legend]]:min-w-full [&>[data-slot=field-legend]]:-mr-2xl [&>[data-slot=field-description]]:w-0 [&>[data-slot=field-description]]:min-w-full [&>[data-slot=field-description]]:-mr-2xl [&>[data-slot=field-error]]:w-0 [&>[data-slot=field-error]]:min-w-full [&>[data-slot=field-error]]:-mr-2xl"
-const ROW_FULL_SM =
-  "sm:[&>[data-slot=field-legend]]:w-0 sm:[&>[data-slot=field-legend]]:min-w-full sm:[&>[data-slot=field-legend]]:-mr-2xl sm:[&>[data-slot=field-description]]:w-0 sm:[&>[data-slot=field-description]]:min-w-full sm:[&>[data-slot=field-description]]:-mr-2xl sm:[&>[data-slot=field-error]]:w-0 sm:[&>[data-slot=field-error]]:min-w-full sm:[&>[data-slot=field-error]]:-mr-2xl"
+const ROW_FULL_TABLET =
+  "tablet:[&>[data-slot=field-legend]]:w-0 tablet:[&>[data-slot=field-legend]]:min-w-full tablet:[&>[data-slot=field-legend]]:-mr-2xl tablet:[&>[data-slot=field-description]]:w-0 tablet:[&>[data-slot=field-description]]:min-w-full tablet:[&>[data-slot=field-description]]:-mr-2xl tablet:[&>[data-slot=field-error]]:w-0 tablet:[&>[data-slot=field-error]]:min-w-full tablet:[&>[data-slot=field-error]]:-mr-2xl"
 
 /** Bố cục nhóm lựa chọn (CheckboxGroup, RadioGroup): Figma dọc cách 12 px, ngang 16 px. */
 const choiceGroupVariants = cva(
@@ -335,8 +335,8 @@ const choiceGroupVariants = cva(
       orientation: {
         vertical: "flex-col gap-xl",
         horizontal: ["flex-row flex-wrap items-start gap-x-2xl gap-y-xl", ROW_FULL],
-        // Dọc trên màn hình hẹp (Figma: mobile dùng vertical), ngang từ 640 px.
-        responsive: ["flex-col gap-xl sm:flex-row sm:flex-wrap sm:items-start sm:gap-x-2xl", ROW_FULL_SM],
+        // Dọc trên màn hình hẹp (Figma: mobile dùng vertical), ngang từ 768 px.
+        responsive: ["flex-col gap-xl tablet:flex-row tablet:flex-wrap tablet:items-start tablet:gap-x-2xl", ROW_FULL_TABLET],
       },
     },
     defaultVariants: { orientation: "vertical" },
