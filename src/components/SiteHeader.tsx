@@ -1,3 +1,4 @@
+import Image from "next/image"
 import Link from "next/link"
 
 import { SiteSearch } from "@/components/SiteSearch"
@@ -15,7 +16,9 @@ export function SiteHeader() {
           "flex min-h-14 flex-wrap items-center gap-x-3xl gap-y-xs py-md"
         )}
       >
-        <Link href="/" className="font-semibold">
+        <Link href="/" className="flex items-center gap-md font-semibold">
+          {/* Logo Healing UI (public/logo.svg; favicon: src/app/icon.svg, favicon.ico, apple-icon.png). Chữ bên cạnh là tên, ảnh để alt rỗng. */}
+          <Image src="/logo.svg" alt="" width={24} height={24} unoptimized priority />
           {SITE_NAME}
         </Link>
         <nav

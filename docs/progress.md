@@ -4,9 +4,11 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 
 ## Đang chạy
 
-- Nhánh `claude/cs-054`: ghi Figma CS-054 (dòng `Code:` Skip link, Popover, Tooltip, Select; figma-doc-links.json 27 link). Kế tiếp: Menu (P1), Input group dropdown dùng Select.
+- Nhánh `claude/logo`: logo Healing UI (Linh gửi SVG 16/12/2026) ở thanh trên cùng; favicon.ico 16/32/48, icon.svg, apple-icon.png 180. Kế tiếp: Menu (P1), Input group dropdown dùng Select.
 
 ## Chuỗi đã xong
+
+- 16/12/2026: #71 ghi Figma CS-054 (figma-doc-links.json 27 link).
 
 - 16/12/2026: #70 Select Stable; #69 Tooltip Stable, Icon button có tooltip; #68 Popover Stable; #67 Skip link Stable (chờ CI vì Actions bị chặn, chạy lại sau khi repo public). Figma CS-054 xong.
 
