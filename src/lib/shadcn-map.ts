@@ -227,6 +227,13 @@ export const BUTTON_UTILITY_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ['variant="outline"', 'hierarchy="secondary"', "Tên hierarchy theo Figma"],
 ]
 
+export const NAVIGATION_MENU_SHADCN_MAP: readonly ShadcnMapRow[] = [
+  ["<NavigationMenu>", '<NavigationMenu variant="app">', "Thêm variant app, website theo hai bộ nút Figma"],
+  ['<NavigationMenuLink render={<Link href="/" />} className={navigationMenuTriggerStyle()}>', '<NavigationMenuLink href="/" active>', "Ngoài panel tự có kiểu Nav button; active ra aria-current"],
+  ["<ListItem title=… href=…>mô tả</ListItem> (tự dựng)", '<NavigationMenuLink href=… icon={…} description="…">Tiêu đề</NavigationMenuLink>', "Trong panel tự thành thẻ Nav menu item"],
+  ["<NavigationMenuIndicator />", "(không có)", "Figma không có mũi tên chỉ mục"],
+]
+
 export const TOGGLE_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ['<Toggle aria-label="In đậm"><BoldIcon /></Toggle>', '<Toggle icon={<TextBoldIcon />} accessibleLabel="In đậm" />', "Chỉ có icon: nút vuông, tự có tooltip (như Icon button)"],
   ['<Toggle size="sm">', '<Toggle size="sm">', "Có size xs, sm, md, lg như Button; shadcn sm, default, lg"],

@@ -250,12 +250,12 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
 | 7 | Sidebar | [18273:24635](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18273-24635) | registry/healing/ui/sidebar.tsx | Chưa | Chưa | Chưa | Planned | Đổi tên từ Sidebar navigation (CS-033) |
-| 7 | Header navigation | [18266:7342](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18266-7342) | registry/healing/ui/header-navigation.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Navigation menu | [18266:7342](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18266-7342) | registry/healing/ui/navigation-menu.tsx | Xong ([bảng](mapping/navigation-menu.md)) | Xong (CS-098: dòng Code) | Xong | Aligned | Figma: Header navigation. Phần menu liên kết là NavigationMenu; cả thanh (logo, tài khoản, menu mobile) là Blocks |
 | 7 | Nav item | [1152:89220](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1152-89220) | registry/healing/ui/nav-item.tsx | Chưa | Chưa | Chưa | Planned |  |
 | 7 | Nav sub item | [18951:4074](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18951-4074) | registry/healing/ui/nav-sub-item.tsx | Chưa | Chưa | Chưa | Planned |  |
 | 7 | Nav section header | [18951:4054](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18951-4054) | registry/healing/ui/nav-section-header.tsx | Chưa | Chưa | Chưa | Planned |  |
 | 7 | Nav item (vertical) | [14402:182579](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=14402-182579) | registry/healing/ui/nav-item-vertical.tsx | Chưa | Chưa | Chưa | Planned |  |
-| 7 | Nav button | [1165:736](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1165-736) | registry/healing/ui/nav-button.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Nav button | [1165:736](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1165-736) | registry/healing/ui/navigation-menu.tsx | Xong ([bảng](mapping/navigation-menu.md)) | Xong (CS-098: dòng Code) | Xong | Aligned | NavigationMenuLink, NavigationMenuTrigger variant app; iconOnly, showDot, showBadge dùng Icon button |
 | 7 | Nav item dropdown | [1152:90366](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1152-90366) | registry/healing/ui/nav-item-dropdown.tsx | Chưa | Chưa | Chưa | Planned |  |
 
 ### Trang Tabs ([43:0](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=43-0)) (page đổi tên từ Tab, CS-034)
@@ -726,10 +726,10 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 |---|---|---|---|---|---|---|---|---|
 | 8 | Dropdown header navigation | [1288:26576](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1288-26576) | registry/healing/ui/dropdown-header-navigation.tsx | Chưa | Chưa | Chưa | Planned |  |
 | 8 | Full-width header navigation | [1287:2392](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1287-2392) | registry/healing/ui/full-width-header-navigation.tsx | Chưa | Chưa | Chưa | Planned |  |
-| 8 | Dropdown header navigation button | [9175:550142](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=9175-550142) | registry/healing/ui/dropdown-header-navigation-button.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 8 | Dropdown header navigation button | [9175:550142](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=9175-550142) | registry/healing/ui/navigation-menu.tsx | Xong ([bảng](mapping/navigation-menu.md)) | Xong (CS-098: dòng Code) | Xong | Aligned | NavigationMenuTrigger, NavigationMenuLink variant website |
 | 8 | Nav menu item dropdown | [1288:10109](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1288-10109) | registry/healing/ui/nav-menu-item-dropdown.tsx | Chưa | Chưa | Chưa | Planned |  |
-| 8 | Nav menu item | [1280:1541](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1280-1541) | registry/healing/ui/nav-menu-item.tsx | Chưa | Chưa | Chưa | Planned |  |
-| 8 | Dropdown header navigation trigger | [1288:189](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1288-189) | registry/healing/ui/dropdown-header-navigation-trigger.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 8 | Nav menu item | [1280:1541](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1280-1541) | registry/healing/ui/navigation-menu.tsx | Xong ([bảng](mapping/navigation-menu.md)) | Xong (CS-098: dòng Code) | Xong | Aligned | NavigationMenuLink trong NavigationMenuContent (icon, description); breakpoint mobile, showBadge, showActions chưa làm |
+| 8 | Dropdown header navigation trigger | [1288:189](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1288-189) | registry/healing/ui/navigation-menu.tsx | Xong ([bảng](mapping/navigation-menu.md)) | Xong (CS-098: dòng Code) | Xong | Aligned | NavigationMenuTrigger + NavigationMenuContent; code dựng type simple, kiểu khác bằng nội dung tự do |
 
 ### Trang Hero section ([739:496](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=739-496))
 

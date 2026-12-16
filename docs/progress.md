@@ -34,7 +34,8 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 - Nhánh `claude/select-variants` (xếp trên button-utility): Select variant inline, compact; Figma CS-094 xong. Kế tiếp: PR, merge sau #123.
 - Nhánh `claude/system-banner` (xếp trên select-variants): Alert layout banner; Figma CS-095 xong. Kế tiếp: PR, merge sau #124.
 - Nhánh `claude/chip-variants` (xếp trên system-banner): SuggestionChip, DropdownChip; Figma CS-096 xong. PR #126, merge sau #125.
-- Nhánh `claude/help-icon` (xếp trên chip-variants): Help icon trong trang Tooltip; Figma CS-097 xong. Kế tiếp: PR, merge sau #126. Sau đó: Sidebar, Navigation menu.
+- Nhánh `claude/help-icon` (xếp trên chip-variants): Help icon trong trang Tooltip; Figma CS-097 xong. PR #127, merge sau #126.
+- Nhánh `claude/navigation-menu` (xếp trên help-icon): Navigation menu Aligned (code, docs, test); Figma CS-098 xong. Kế tiếp: PR, merge sau #127. Sau đó: Sidebar.
 
 ## Chuỗi đã xong
 

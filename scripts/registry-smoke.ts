@@ -115,6 +115,10 @@ const SAMPLES: Record<string, { name: string; jsx: string }> = {
     name: "ButtonUtility",
     jsx: '<ButtonUtility icon={<span />} accessibleLabel="Sao chép" />',
   },
+  "navigation-menu": {
+    name: "NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMenuLink, NavigationMenuList, NavigationMenuTrigger",
+    jsx: '<NavigationMenu aria-label="Chính"><NavigationMenuList><NavigationMenuItem><NavigationMenuLink href="/" active>Trang chủ</NavigationMenuLink></NavigationMenuItem><NavigationMenuItem><NavigationMenuTrigger>Sản phẩm</NavigationMenuTrigger><NavigationMenuContent><NavigationMenuLink href="/a" description="Mô tả">Phân tích</NavigationMenuLink></NavigationMenuContent></NavigationMenuItem></NavigationMenuList></NavigationMenu>',
+  },
   tag: {
     name: "Tag, TagGroup",
     jsx: '<TagGroup aria-label="Kỹ năng"><Tag>Figma</Tag><Tag count={3}>Thiết kế</Tag></TagGroup>',
