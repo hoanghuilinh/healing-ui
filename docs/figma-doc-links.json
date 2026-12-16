@@ -85,6 +85,7 @@
     { "id": "18277:57803", "name": "Avatar group", "path": "/docs/components/avatar-group" },
     { "id": "14237:11729", "name": "Compact avatar group", "path": "/docs/components/avatar-group" },
     { "id": "17013:295", "name": "Description list", "path": "/docs/components/description-list" },
-    { "id": "17013:204", "name": "Description list item", "path": "/docs/components/description-list" }
+    { "id": "17013:204", "name": "Description list item", "path": "/docs/components/description-list" },
+    { "id": "15237:8467", "name": "Aspect ratio", "path": "/docs/components/aspect-ratio" }
   ]
 }

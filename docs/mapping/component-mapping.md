@@ -199,7 +199,7 @@ Viết tắt nguồn tên: **APG** (W3C ARIA Authoring Practices), **sc** (shadc
 
 | shadcn | Healing đề xuất | Alias | Figma hiện tại | Phần con | Biến thể | Trạng thái | Lý do | Nguồn | Phụ thuộc | Ưu tiên |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Aspect Ratio | Aspect ratio | Image ratio | Image ratio 15237:8467 (ratio 6) | `AspectRatio` | ratio 6 | đổi tên | Tên CSS và sc | sc, CSS | không | P2 |
+| Aspect Ratio | Aspect ratio | Image ratio | Image ratio 15237:8467 (ratio 6) | `AspectRatio` | ratio 6 | đổi tên | Tên CSS và sc | sc, CSS | không | Đã có |
 | Carousel | Carousel | Slider (ảnh) | Carousel 17010:24574, Carousel image 1253:237 | `Carousel`, `CarouselContent`, `CarouselItem`, `CarouselPrevious`, `CarouselNext` | controls 3 | khớp | APG Carousel; thêm phần chấm (Carousel indicators) | APG, sc | Icon button | P3 |
 | (không có) | Video player, Audio player | | Video player 9264:576771, Video action 13400:687, Audio waveform 15448:12426 | | | khớp | Riêng Healing, ít dùng | Figma | Slider, Icon button | Sau |
 
