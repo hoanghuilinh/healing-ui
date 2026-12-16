@@ -16,7 +16,7 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 
 - Nhánh `claude/segmented-control` (xếp trên button-group): Segmented control Aligned (code, docs, test 2, axe), PR #92, Figma CS-064. Kế tiếp: merge sau #91.
 
-- Nhánh `claude/tabs` (xếp trên segmented-control): Tabs Aligned (code, docs, test 2, axe). Kế tiếp: PR, Figma CS-065.
+- Nhánh `claude/tabs` (xếp trên segmented-control): Tabs Aligned (code, docs, test 2, axe), PR #93, Figma CS-065. Kế tiếp: merge sau #92.
 
 ## Chuỗi đã xong
 
