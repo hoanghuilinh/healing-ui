@@ -111,3 +111,10 @@ export const LINK_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ['<Button variant="link">', "<Link onClick={…}>", "Không có href thì là button có hình Link"],
   ["<Button variant=\"link\" render={<a />}>", '<Link render={<NextLink href="/docs" />}>', "render cho Next Link, giữ hình Link"],
 ]
+
+export const POPOVER_SHADCN_MAP: readonly ShadcnMapRow[] = [
+  ["<PopoverHeader><PopoverTitle /><PopoverDescription /></PopoverHeader>", "<PopoverHeader><PopoverTitle /><PopoverClose /></PopoverHeader><PopoverDescription />", "Header là hàng tiêu đề và nút X như Figma"],
+  ['<PopoverTrigger render={<Button variant="outline" />}>', '<PopoverTrigger render={<Button hierarchy="secondary" />}>', "Button của Healing dùng hierarchy"],
+  ["(tự viết nút đóng, chân)", "<PopoverClose />, <PopoverFooter>", "Có sẵn theo Figma"],
+  ["(không có)", "<PopoverContent arrow>", "Mũi tên chỉ về nút mở"],
+]

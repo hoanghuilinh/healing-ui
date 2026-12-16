@@ -159,6 +159,27 @@
       ]
     },
     {
+      "name": "popover",
+      "type": "registry:ui",
+      "title": "Popover",
+      "description": "Lớp nổi gắn với nút mở: PopoverContent (side, align, arrow), PopoverHeader (tiêu đề, nút X), PopoverDescription, PopoverFooter, PopoverClose.",
+      "dependencies": [
+        "@base-ui/react",
+        "@healing-icons/react"
+      ],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/popover",
+      "files": [
+        {
+          "path": "registry/healing/ui/popover.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "radio-group",
       "type": "registry:ui",
       "title": "Radio group",

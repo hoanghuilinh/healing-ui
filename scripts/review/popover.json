@@ -1,0 +1,12 @@
+{
+ "component": "Popover",
+ "figmaSet": "15676:183",
+ "rows": [
+  {"id": "full", "label": "Mặc định (không mũi tên)", "note": "Rộng 320, padding 12, các phần cách 10; bg-primary, viền border-secondary, bo radius-xl, shadow-lg. Tiêu đề Text sm Semibold, nút X 24 px, mô tả Text sm text-tertiary, chân nút sm canh phải.",
+   "variants": [{"arrow": "none"}]},
+  {"id": "arrow", "label": "Mũi tên trên (code: side bottom)", "note": "Vuông 12 px xoay 45°, viền border-secondary hai cạnh ngoài, che viền khung.",
+   "variants": [{"arrow": "top"}]},
+  {"id": "no-footer", "label": "Không có chân", "note": "showFooter=false: code bỏ PopoverFooter.", "props": {"showFooter": false},
+   "variants": [{"arrow": "none"}]}
+ ]
+}
