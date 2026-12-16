@@ -80,6 +80,7 @@ Linh chuyển sang tài khoản Claude khác vì tài khoản cũ hết token. M
 2bd. File upload (P2, 17/12/2026, Claude tự duyệt theo A13): Aligned; bảng `docs/mapping/file-upload.md`; không thêm react-dropzone. Chưa làm: Image upload, showReplace, icon loại tệp. Figma CS-091.
 2be. Choice card (P2, 17/12/2026, Claude tự duyệt theo A13): Aligned; bảng `docs/mapping/choice-card.md`; một `ChoiceCard` cho ba set thẻ. Chưa làm: type icon-card, payment-icon, media
 2bf. Button utility (P2, 17/12/2026, Claude tự duyệt theo A13): Aligned; bảng `docs/mapping/button-utility.md`; tách khỏi Icon button, dựng trên IconButton
+2bg. Select biến thể (P2, 17/12/2026, Claude tự duyệt theo A13): `SelectTrigger variant` inline, compact; bảng `docs/mapping/select.md` mục Biến thể trigger. Chưa làm: type country (chờ bộ cờ)
 2w. Featured icon (P2 nâng lên, 16/12/2026, Claude tự duyệt theo A13): Aligned; bảng `docs/mapping/featured-icon.md`. 7 type, 6 size, 12 màu. Chờ Linh: type emoji (A3 cấm emoji làm icon). Kế tiếp: Dialog header type error, warning... dùng FeaturedIcon trong docs; Alert dialog (P1).
 3. Tiếp theo phụ thuộc trong bảng `docs/mapping/component-mapping.md` (cột ưu tiên P0, P1): Switch lên Stable, Toggle, Avatar...
 

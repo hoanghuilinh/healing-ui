@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { GlobeIcon, UserIcon } from "@healing-icons/react"
+import { ArrowDownIcon, GlobeIcon, UserIcon } from "@healing-icons/react"
 
 import { Dot } from "@/registry/healing/ui/dot"
 import { Field, FieldDescription, FieldError, FieldLabel } from "@/registry/healing/ui/field"
@@ -223,6 +223,115 @@ export function StatesExample() {
         </Select>
         <FieldError>Hãy chọn một loại trái cây.</FieldError>
       </Field>
+    </div>
+  )
+}
+
+const SORTS = { newest: "Mới nhất", popular: "Phổ biến", price: "Giá thấp" }
+
+export function InlineExample() {
+  return (
+    <div className="flex flex-col gap-2xl">
+      <p className="flex flex-wrap items-center gap-xs text-sm text-tertiary">
+        <span id="sort-label">Sắp xếp theo:</span>
+        <Select size="sm" items={SORTS} defaultValue="newest">
+          <SelectTrigger variant="inline" aria-labelledby="sort-label select-inline-sm">
+            <ArrowDownIcon aria-hidden="true" />
+            <SelectValue id="select-inline-sm" />
+          </SelectTrigger>
+          <SelectContent className="w-auto min-w-40">
+            {Object.entries(SORTS).map(([v, l]) => (
+              <SelectItem key={v} value={v}>{l}</SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+      </p>
+      <p className="flex flex-wrap items-center gap-sm text-md text-tertiary">
+        <span id="range-label">Doanh thu</span>
+        <Select size="md" items={RANGES} defaultValue="30d">
+          <SelectTrigger variant="inline" aria-labelledby="range-label select-inline-md">
+            <SelectValue id="select-inline-md" />
+          </SelectTrigger>
+          <SelectContent className="w-auto min-w-44">
+            {Object.entries(RANGES).map(([v, l]) => (
+              <SelectItem key={v} value={v}>{l}</SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+      </p>
+      <p className="flex items-center gap-xs text-sm text-tertiary">
+        <span id="sort-disabled">Sắp xếp theo:</span>
+        <Select size="sm" items={SORTS} defaultValue="newest" disabled>
+          <SelectTrigger variant="inline" aria-labelledby="sort-disabled select-inline-disabled">
+            <SelectValue id="select-inline-disabled" />
+          </SelectTrigger>
+          <SelectContent className="w-auto min-w-40">
+            {Object.entries(SORTS).map(([v, l]) => (
+              <SelectItem key={v} value={v}>{l}</SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+      </p>
+    </div>
+  )
+}
+
+const RANGES = { "7d": "7 ngày qua", "30d": "30 ngày qua", "90d": "90 ngày qua" }
+const CURRENCIES = { vnd: "VND", usd: "USD", eur: "EUR" }
+const LANGS = { vi: "Tiếng Việt", en: "English", ja: "日本語" }
+
+export function CompactExample() {
+  return (
+    <div className="flex flex-col gap-2xl">
+      <div className="flex flex-wrap items-center gap-xl">
+        {(["xs", "sm", "md"] as const).map((size) => (
+          <Select key={size} size={size} items={LANGS} defaultValue="vi">
+            <SelectTrigger variant="compact" aria-label={`Ngôn ngữ (${size})`}>
+              <GlobeIcon aria-hidden="true" />
+              <SelectValue className="sr-only" />
+            </SelectTrigger>
+            <SelectContent className="w-auto min-w-40">
+              {Object.entries(LANGS).map(([v, l]) => (
+                <SelectItem key={v} value={v}>{l}</SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        ))}
+      </div>
+      <div className="flex flex-wrap items-center gap-xl">
+        {(["xs", "sm", "md"] as const).map((size) => (
+          <Select key={size} size={size} items={CURRENCIES} defaultValue="vnd">
+            <SelectTrigger variant="compact" aria-label={`Loại tiền (${size})`}>
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent className="w-auto min-w-28">
+              {Object.entries(CURRENCIES).map(([v, l]) => (
+                <SelectItem key={v} value={v}>{l}</SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        ))}
+        <Select size="md" items={CURRENCIES}>
+          <SelectTrigger variant="compact" aria-label="Loại tiền (sai)" aria-invalid="true">
+            <SelectValue placeholder="Chọn" />
+          </SelectTrigger>
+          <SelectContent className="w-auto min-w-28">
+            {Object.entries(CURRENCIES).map(([v, l]) => (
+              <SelectItem key={v} value={v}>{l}</SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+        <Select size="md" items={CURRENCIES} defaultValue="usd" disabled>
+          <SelectTrigger variant="compact" aria-label="Loại tiền (tắt)">
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent className="w-auto min-w-28">
+            {Object.entries(CURRENCIES).map(([v, l]) => (
+              <SelectItem key={v} value={v}>{l}</SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+      </div>
     </div>
   )
 }

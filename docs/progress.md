@@ -4,10 +4,11 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 
 ## Đang chạy
 
-- Đang gộp chuỗi PR: #118 đến #122 đã merge; #123 Button utility gộp main, chờ CI.
+- Đang gộp chuỗi PR: #118 đến #123 đã merge; #124 Select gộp main, chờ CI.
 
 ## Chuỗi đã xong
 
+- 17/12/2026: #123 Button utility Aligned, Figma CS-093.
 - 17/12/2026: #122 Choice card Aligned, Figma CS-092.
 - 17/12/2026: #121 File upload Aligned, Figma CS-091.
 - 17/12/2026: #120 Password input Aligned, Figma CS-090.

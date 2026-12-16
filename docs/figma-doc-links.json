@@ -106,6 +106,9 @@
     { "id": "17128:16341", "name": "Switch card", "path": "/docs/components/choice-card" },
     { "id": "16799:810", "name": "Checkbox card group", "path": "/docs/components/choice-card" },
     { "id": "1142:87213", "name": "Radio card group", "path": "/docs/components/choice-card" },
-    { "id": "8003:526508", "name": "Button utility", "path": "/docs/components/button-utility" }
+    { "id": "8003:526508", "name": "Button utility", "path": "/docs/components/button-utility" },
+    { "id": "14485:92421", "name": "Inline select", "path": "/docs/components/select" },
+    { "id": "14485:92143", "name": "Compact select", "path": "/docs/components/select" },
+    { "id": "14485:92360", "name": "Compact select for input", "path": "/docs/components/input-group" }
   ]
 }

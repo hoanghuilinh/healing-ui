@@ -58,3 +58,25 @@ test("select: Field lỗi thì aria-invalid và hiện icon; chỉ đọc mở x
   await page.getByRole("option", { name: "Chuối" }).click()
   await expect(ro).toHaveText("Táo")
 })
+
+test("select variant inline, compact: cỡ theo Figma, mở chọn", async ({ page }) => {
+  await page.goto("/docs/components/select")
+  await page.waitForLoadState("networkidle")
+  const inline = page.getByRole("combobox", { name: "Sắp xếp theo: Mới nhất" }).first()
+  expect((await inline.boundingBox())!.height).toBe(20)
+  expect(await inline.evaluate((el) => getComputedStyle(el).boxShadow)).toBe("none")
+  await inline.click()
+  await page.getByRole("option", { name: "Phổ biến" }).click()
+  await expect(page.getByRole("combobox", { name: "Sắp xếp theo: Phổ biến" })).toBeVisible()
+
+  for (const [size, w, h] of [["xs", 54, 32], ["sm", 60, 36], ["md", 64, 40]] as const) {
+    const c = page.getByRole("combobox", { name: `Ngôn ngữ (${size})` })
+    const box = (await c.boundingBox())!
+    expect([box.width, box.height]).toEqual([w, h])
+  }
+  const lang = page.getByRole("combobox", { name: "Ngôn ngữ (md)" })
+  await expect(lang).toContainText("Tiếng Việt")
+  await lang.click()
+  await page.getByRole("option", { name: "English" }).click()
+  await expect(lang).toContainText("English")
+})
