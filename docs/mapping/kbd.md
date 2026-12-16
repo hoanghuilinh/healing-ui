@@ -2,7 +2,7 @@
 
 Đọc [Kbd 16465:4201](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=16465-4201) ngày 14/12/2026. Thuộc tính Figma: `size` sm · md, chữ phím.
 
-**Trạng thái: đã code (Aligned, 14/12/2026), `registry/healing/ui/kbd.tsx`, trang `/docs/components/kbd`.** Linh duyệt trang so sánh 10 mục ngày 14/12/2026 (https://claude.ai/artifact/1sFg5QfHgShUMnUR3n5zgi), thêm một yêu cầu: tự hiện ⌘ trên Mac, Ctrl trên Windows.
+**Trạng thái: Stable (16/12/2026, Linh duyệt trang so Figma và code https://claude.ai/artifact/EZTXdvHT7hv6SybXPUuejk); code từ 14/12/2026, `registry/healing/ui/kbd.tsx`, trang `/docs/components/kbd`.** Linh duyệt trang so sánh 10 mục ngày 14/12/2026 (https://claude.ai/artifact/1sFg5QfHgShUMnUR3n5zgi), thêm một yêu cầu: tự hiện ⌘ trên Mac, Ctrl trên Windows.
 
 ## Quyết định đã duyệt
 
