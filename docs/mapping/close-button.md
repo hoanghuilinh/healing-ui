@@ -2,7 +2,7 @@
 
 Đọc [Close button 2763:420129](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=2763-420129) (144 biến thể: `size` 5xs đến xl, `style` base · dark-background · overlay · overlay-light, `state` default · hover · focused · disabled; `accessibleLabel`) ngày 16/12/2026.
 
-**Trạng thái: Aligned (16/12/2026, Claude tự duyệt theo A13); code `registry/healing/ui/close-button.tsx`, trang `/docs/components/close-button`. PopoverClose dùng CloseButton 3xs.**
+**Trạng thái: Stable (16/12/2026, Claude tự duyệt theo A13 trang so Figma và code 4 hàng https://claude.ai/artifact/FyuJUPoVy9iNCGWUpprNbu: khớp cỡ, padding, icon, màu mọi style và state); code `registry/healing/ui/close-button.tsx`, trang `/docs/components/close-button`. PopoverClose dùng CloseButton 3xs.**
 
 Nguồn: shadcn bản Base UI không có component riêng (Dialog, Sheet đặt `Button variant="ghost" size="icon-sm"` có `XIcon` và chữ ẩn "Close"); Atlassian có CloseButton. Hành vi: Base UI Button.
 

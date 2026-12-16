@@ -35,7 +35,7 @@ export default function CloseButtonPage() {
   return (
     <ComponentDoc
       slug="close-button"
-      status="Aligned"
+      status="Stable"
       figmaNodeId="2763-420129"
       description={
         <p>

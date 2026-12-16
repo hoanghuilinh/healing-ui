@@ -1,0 +1,148 @@
+{
+ "component": "Close button",
+ "figmaSet": "2763:420129",
+ "hoverSelector": "[data-slot=close-button]",
+ "rows": [
+  {
+   "id": "size",
+   "label": "base: 9 size",
+   "note": "Cạnh 16 đến 48; padding 2, 4, 4, 6, 8, 8, 10, 12, 12; bo 4, 4, 6, 6, 8, 8, 10, 12, 12; icon 12, 12, 16, 16, 16, 20, 20, 20, 24; icon fg-quaternary.",
+   "variants": [
+    {
+     "size": "5xs",
+     "style": "base",
+     "state": "default"
+    },
+    {
+     "size": "4xs",
+     "style": "base",
+     "state": "default"
+    },
+    {
+     "size": "3xs",
+     "style": "base",
+     "state": "default"
+    },
+    {
+     "size": "2xs",
+     "style": "base",
+     "state": "default"
+    },
+    {
+     "size": "xs",
+     "style": "base",
+     "state": "default"
+    },
+    {
+     "size": "sm",
+     "style": "base",
+     "state": "default"
+    },
+    {
+     "size": "md",
+     "style": "base",
+     "state": "default"
+    },
+    {
+     "size": "lg",
+     "style": "base",
+     "state": "default"
+    },
+    {
+     "size": "xl",
+     "style": "base",
+     "state": "default"
+    }
+   ]
+  },
+  {
+   "id": "style",
+   "label": "4 style (md), default",
+   "note": "base trong suốt; dark-background trong suốt, icon trắng mờ 70% (trên nền trắng gần như không thấy, như Figma); overlay nền bg-overlay-control; overlay-light nền bg-overlay-control-light.",
+   "variants": [
+    {
+     "size": "md",
+     "style": "base",
+     "state": "default"
+    },
+    {
+     "size": "md",
+     "style": "dark-background",
+     "state": "default"
+    },
+    {
+     "size": "md",
+     "style": "overlay",
+     "state": "default"
+    },
+    {
+     "size": "md",
+     "style": "overlay-light",
+     "state": "default"
+    }
+   ]
+  },
+  {
+   "id": "hover",
+   "label": "4 style (md), hover",
+   "hover": true,
+   "note": "base nền bg-primary_hover, icon fg-quaternary_hover; dark-background nền alpha-white-20 có viền gradient; overlay, overlay-light nền _hover.",
+   "variants": [
+    {
+     "size": "md",
+     "style": "base",
+     "state": "hover"
+    },
+    {
+     "size": "md",
+     "style": "dark-background",
+     "state": "hover"
+    },
+    {
+     "size": "md",
+     "style": "overlay",
+     "state": "hover"
+    },
+    {
+     "size": "md",
+     "style": "overlay-light",
+     "state": "hover"
+    }
+   ]
+  },
+  {
+   "id": "disabled",
+   "label": "4 style (md), khoá",
+   "note": "Mờ 50%.",
+   "variants": [
+    {
+     "size": "md",
+     "style": "base",
+     "state": "disabled"
+    },
+    {
+     "size": "md",
+     "style": "dark-background",
+     "state": "disabled"
+    },
+    {
+     "size": "md",
+     "style": "overlay",
+     "state": "disabled"
+    },
+    {
+     "size": "md",
+     "style": "overlay-light",
+     "state": "disabled"
+    }
+   ]
+  }
+ ],
+ "effects": [
+  {
+   "id": "backdrop-blur",
+   "label": "blur nền của overlay, overlay-light",
+   "note": "Code: backdrop-blur-lg (12 px) như Button overlay. Nhìn ở mục Variant của trang docs (nền ảnh): hình phía sau phải mờ như background blur trong Figma."
+  }
+ ]
+}
