@@ -18,7 +18,7 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 
 - Nhánh `claude/tabs` (xếp trên segmented-control): Tabs Aligned (code, docs, test 2, axe), PR #93, Figma CS-065. Kế tiếp: merge sau #92.
 
-- Nhánh `claude/progress` (xếp trên tabs): Progress Aligned (code, docs, test 2, axe). Kế tiếp: PR, Figma CS-066.
+- Nhánh `claude/progress` (xếp trên tabs): Progress Aligned (code, docs, test 2, axe), PR #94, Figma CS-066 xong. Kế tiếp: chờ chuỗi merge.
 
 ## Chuỗi đã xong
 
