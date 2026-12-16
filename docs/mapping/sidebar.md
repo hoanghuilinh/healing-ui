@@ -1,0 +1,44 @@
+# Sidebar: bảng ánh xạ
+
+Claude tự duyệt theo A13 (17/12/2026). Nguồn: Figma Sidebar (18273:24635), Nav item (1152:89220), Nav sub item (18951:4074), Nav section header (18951:4054); shadcn Sidebar (bản Base UI), rút gọn.
+
+## Prop
+
+| Figma | Code |
+|---|---|
+| Sidebar `style` flush · floating | `Sidebar variant` flush · floating |
+| `type` simple | SidebarContent + SidebarMenu |
+| `type` sections-dividers | `SidebarSeparator` giữa các nhóm |
+| `type` sections-subheadings | `SidebarGroup` + `SidebarGroupLabel` |
+| `type` slim, `showCollapse` | `collapsible="icon"` (mặc định), `SidebarTrigger`; thu gọn còn 68 |
+| `open` (dual-tier, slim: cột phụ) | chưa làm (dual-tier, workspace là Blocks) |
+| `breakpoint` mobile, `open` | dưới 768 px tự thành Drawer trái; `SidebarTrigger` mở |
+| slot items, footerItems | `SidebarContent`, `SidebarFooter` |
+| .Nav featured card, .Nav account card | Blocks (đặt trong SidebarFooter) |
+| Nav item `current` | `SidebarMenuButton isActive` (aria-current trên liên kết) |
+| Nav item `size` sm · md | `size` sm 32 · md 36 (mặc định md) |
+| Nav item `iconOnly` | tự khi thu gọn: 36 × 36, tooltip bên phải |
+| Nav item `showBadge` | `SidebarMenuBadge` |
+| Nav item `showIconTrailing` (chevron) | icon trong children (ví dụ ChevronDownIcon xoay khi Collapsible mở) |
+| Nav item `showAction`, slot action | `SidebarMenuAction` (3xs 24, cạnh mục; Figma 4xs 20, FB-75) |
+| Nav item `showDot`, `surface`, `chat` | chưa làm: Dot đặt trong children |
+| Nav sub item `current`, `size`, `showBadge` | `SidebarMenuSubButton isActive`, `size`, badge trong children |
+| Nav section header `label`, `showAction` | `SidebarGroupLabel` children, `action` |
+
+## Số đo
+
+| Phần | Giá trị |
+|---|---|
+| Thanh | rộng 280 (Sidebar/width), thu gọn 68 (width-slim); flush: bg-primary, viền phải border-secondary; floating: lùi 4, bo radius-xl, viền border-secondary, shadow-xs |
+| Header | đệm 20, khe 20; thu gọn đệm ngang 12 |
+| Content, Footer | đệm ngang 16 (thu gọn 12); Footer đệm dưới 16, khe 12; mục cách 2 |
+| Nav item | cao 36 (sm 32), đệm 8, khe 8, bo radius-md; icon 20 fg-quaternary (hover fg-quaternary-hover); Text sm Medium text-secondary; hover bg-primary-hover, chữ text-secondary-hover; current bg-secondary, Semibold text-primary |
+| Nav sub item | đường dẫn 1 px border-secondary ở x 18 (giữa icon cha); current 2 px fg-brand-primary; nội dung từ x 28, đệm 8, chữ thẳng cột với nhãn cha (x 36) |
+| Nav section header | cao 28, đệm 8 / 8 / 4, Text xs Semibold text-tertiary |
+
+## Khác shadcn
+
+- variant flush, floating (shadcn sidebar, floating, inset); collapsible icon, none.
+- Rút gọn: không có SidebarRail, SidebarInput, SidebarMenuSkeleton, SidebarGroupAction, SidebarGroupContent.
+- Mobile là Drawer của Healing; rộng 280 và 68 theo Figma.
+- Không dùng cookie lưu trạng thái.
