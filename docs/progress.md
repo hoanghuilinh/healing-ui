@@ -4,11 +4,11 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 
 ## Đang chạy
 
-- Nhánh `claude/collapsible`: Collapsible Aligned (code, docs, test 1). Kế tiếp: PR, CI, merge; rồi Accordion.
-- Nhánh `claude/accordion` (xếp trên collapsible): Accordion Aligned (code, docs, test 2), PR #97, Figma CS-068 xong. Kế tiếp: merge sau #96.
+- #97 `claude/accordion`: Accordion Aligned (code, docs, test 2), Figma CS-068. Đã gộp main (có #96). Kế tiếp: CI, merge.
 
 ## Chuỗi đã xong
 
+- 16/12/2026: #96 Collapsible Aligned (Figma không có set).
 - 16/12/2026: #95 Skeleton Aligned, Figma CS-067.
 
 - 16/12/2026: #94 Progress Aligned, Figma CS-066.
