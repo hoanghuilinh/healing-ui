@@ -2,7 +2,7 @@
 
 Đọc [Toggle 17010:8571](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17010-8571) (64 biến thể: `size` xs · sm · md · lg, `iconOnly`, `pressed`, `state` default · hover · focused · disabled; `showIconLeading`, `showIconTrailing`, `iconLeading`, `iconTrailing`, `icon`, `label`, `accessibleLabel`) ngày 16/12/2026.
 
-**Trạng thái: Aligned (16/12/2026, Claude tự duyệt theo A13); code `registry/healing/ui/toggle.tsx`, trang `/docs/components/toggle`.**
+**Trạng thái: Stable (16/12/2026, Claude tự duyệt theo A13 trang so Figma và code 3 hàng https://claude.ai/artifact/23J5KnBCe1PcMB8Xny7bpQ: khớp kích thước, màu mọi hàng; lệch nhỏ: hàng có chữ code hẹp hơn 2 px trên 8 nút do đo chữ); code `registry/healing/ui/toggle.tsx`, trang `/docs/components/toggle`.**
 
 Nguồn: shadcn bản Base UI (`toggle.tsx`: `variant` default · outline, `size` default · sm · lg, data-pressed), docs Base UI Toggle (thẻ button, aria-pressed, `pressed`, `defaultPressed`, `onPressedChange`, `value` cho Toggle group, data-pressed, data-disabled).
 

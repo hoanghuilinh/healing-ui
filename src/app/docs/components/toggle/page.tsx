@@ -51,7 +51,7 @@ export default function TogglePage() {
   return (
     <ComponentDoc
       slug="toggle"
-      status="Aligned"
+      status="Stable"
       figmaNodeId="17010-8571"
       description={
         <p>

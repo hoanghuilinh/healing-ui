@@ -1,0 +1,148 @@
+{
+ "component": "Toggle",
+ "figmaSet": "17010:8571",
+ "hoverSelector": "[data-slot=toggle]",
+ "rows": [
+  {
+   "id": "label",
+   "label": "Có chữ: 4 size × tắt, bật",
+   "note": "Như Button tertiary: cao 32, 36, 40, 44; padding 6×10, 8×12, 10×14, 10×16; bo 8, 8, 10, 12; chữ Text sm Semibold (lg Text md). Tắt text-tertiary nền trong suốt; bật nền bg-active chữ text-primary.",
+   "variants": [
+    {
+     "size": "xs",
+     "iconOnly": "false",
+     "pressed": "false",
+     "state": "default"
+    },
+    {
+     "size": "xs",
+     "iconOnly": "false",
+     "pressed": "true",
+     "state": "default"
+    },
+    {
+     "size": "sm",
+     "iconOnly": "false",
+     "pressed": "false",
+     "state": "default"
+    },
+    {
+     "size": "sm",
+     "iconOnly": "false",
+     "pressed": "true",
+     "state": "default"
+    },
+    {
+     "size": "md",
+     "iconOnly": "false",
+     "pressed": "false",
+     "state": "default"
+    },
+    {
+     "size": "md",
+     "iconOnly": "false",
+     "pressed": "true",
+     "state": "default"
+    },
+    {
+     "size": "lg",
+     "iconOnly": "false",
+     "pressed": "false",
+     "state": "default"
+    },
+    {
+     "size": "lg",
+     "iconOnly": "false",
+     "pressed": "true",
+     "state": "default"
+    }
+   ]
+  },
+  {
+   "id": "icon",
+   "label": "Chỉ icon: 4 size × tắt, bật",
+   "note": "Vuông 32, 36, 40, 44; icon 16 (xs), 20; tắt fg-quaternary, bật fg-secondary trên bg-active.",
+   "variants": [
+    {
+     "size": "xs",
+     "iconOnly": "true",
+     "pressed": "false",
+     "state": "default"
+    },
+    {
+     "size": "xs",
+     "iconOnly": "true",
+     "pressed": "true",
+     "state": "default"
+    },
+    {
+     "size": "sm",
+     "iconOnly": "true",
+     "pressed": "false",
+     "state": "default"
+    },
+    {
+     "size": "sm",
+     "iconOnly": "true",
+     "pressed": "true",
+     "state": "default"
+    },
+    {
+     "size": "md",
+     "iconOnly": "true",
+     "pressed": "false",
+     "state": "default"
+    },
+    {
+     "size": "md",
+     "iconOnly": "true",
+     "pressed": "true",
+     "state": "default"
+    },
+    {
+     "size": "lg",
+     "iconOnly": "true",
+     "pressed": "false",
+     "state": "default"
+    },
+    {
+     "size": "lg",
+     "iconOnly": "true",
+     "pressed": "true",
+     "state": "default"
+    }
+   ]
+  },
+  {
+   "id": "disabled",
+   "label": "Khoá (sm): chữ, icon × tắt, bật",
+   "note": "Mờ 50% cả tắt và bật.",
+   "variants": [
+    {
+     "size": "sm",
+     "iconOnly": "false",
+     "pressed": "false",
+     "state": "disabled"
+    },
+    {
+     "size": "sm",
+     "iconOnly": "false",
+     "pressed": "true",
+     "state": "disabled"
+    },
+    {
+     "size": "sm",
+     "iconOnly": "true",
+     "pressed": "false",
+     "state": "disabled"
+    },
+    {
+     "size": "sm",
+     "iconOnly": "true",
+     "pressed": "true",
+     "state": "disabled"
+    }
+   ]
+  }
+ ]
+}
