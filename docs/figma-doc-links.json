@@ -12,6 +12,7 @@
     { "id": "1097:63652", "name": "Checkbox", "path": "/docs/components/checkbox" },
     { "id": "1102:4208", "name": "Switch", "path": "/docs/components/switch" },
     { "id": "1102:5338", "name": "Featured icon", "path": "/docs/components/featured-icon" },
+    { "id": "1130:81134", "name": "Alert", "path": "/docs/components/alert" },
     { "id": "1192:610", "name": "Spinner", "path": "/docs/components/spinner" },
     { "id": "1217:108477", "name": "Avatar profile photo", "path": "/docs/components/avatar" },
     { "id": "1238:278", "name": "Textarea", "path": "/docs/components/textarea" },
