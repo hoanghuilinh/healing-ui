@@ -49,7 +49,7 @@ Viết tắt nguồn tên: **APG** (W3C ARIA Authoring Practices), **sc** (shadc
 |---|---|---|---|---|---|---|---|---|---|---|
 | Button | Button | | Button 3287:427074 (576) | `Button` | size 6, hierarchy 12, tone 2, state 6 | khớp | Đã Stable | APG Button, sc | Spinner (icon loading) | Đã có |
 | (không có) | Icon button | Icon-only button | Icon button 16830:14762 (576) | `IconButton` | như Button | khớp | Riêng Healing (sc dùng `Button size="icon"`); tách vì API khác: `accessibleLabel` bắt buộc, `dot`, `count` | M3 Icon button, ADS IconButton | Button, Dot, Count badge | Đã có |
-| (không có) | Close button | | Close button 2763:420129 (144) | `CloseButton` | size 9, style 4 | gộp | Cùng role button, cùng API với Icon button (icon x, nhãn "Close"); đề xuất là Icon button đặt sẵn icon, không phải component riêng | ADS, Figma | Icon button | P1 |
+| (không có) | Close button | | Close button 2763:420129 (144) | `CloseButton` | size 9, variant 4 | khớp | Cùng role button như Icon button nhưng thang size 5xs đến xl, icon xl 24 khác: component riêng mỏng dùng chung buttonVariants (Claude tự duyệt theo A13, 16/12/2026) | ADS, Figma | Icon button |Đã có |
 | (không có) | Button utility | | Button utility 8003:526508 (48) | | size 4, hierarchy 3 | trùng | Nút icon nhỏ trong control (xoá, copy); trùng vai trò Icon button size nhỏ; cần xem sâu | Figma | Icon button | P2 |
 | (không có) | Tactile button, Tactile icon button | | 18407:1298, 18407:2069 | | size 6, color 4 | gộp | Chỉ khác hình (style nút nổi): đề xuất là `hierarchy` mới của Button, Icon button | Luật gộp | Button | P3 |
 | (không có) | Social button | Sign in with | Social button 1256:130788, Social button group 18277:4675 | | social 7, theme 3 | Blocks | Button có logo; pattern đăng nhập | Figma | Button, logo | Sau |
@@ -289,6 +289,7 @@ Người mới thường tìm theo việc cần làm, không theo tên component
 | Checkbox group | chọn nhiều, danh sách checkbox, đánh dấu nhiều mục, multi select |
 | Chip | lọc nhanh, bộ lọc, chọn nhanh, filter |
 | Choice card | integration switch, settings card, toggle card, thẻ chọn, chọn gói, chọn phương án có mô tả, plan picker |
+| Close button | nút đóng, nút X, đóng hộp thoại, dismiss |
 | Code block | đoạn mã, hiển thị code, copy code |
 | Color picker | chọn màu, bảng màu, mã màu hex, eyedropper |
 | Combobox | tìm và chọn, chọn có gõ, gợi ý khi gõ |

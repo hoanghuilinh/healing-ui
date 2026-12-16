@@ -1223,6 +1223,16 @@
         "mega menu",
         "thanh menu web"
       ]
+    },
+    {
+      "id": "2763:420129",
+      "name": "Close button",
+      "keywords": [
+        "nút đóng",
+        "nút X",
+        "đóng hộp thoại",
+        "dismiss"
+      ]
     }
   ]
 }

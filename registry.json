@@ -159,6 +159,29 @@
       ]
     },
     {
+      "name": "close-button",
+      "type": "registry:ui",
+      "title": "Close button",
+      "description": "Nút X đóng Dialog, Drawer, Toast, Alert, Popover: size 5xs đến xl (16 đến 48 px), variant base, dark-background, overlay, overlay-light; accessibleLabel mặc định Close.",
+      "dependencies": [
+        "@base-ui/react",
+        "@healing-icons/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/close-button",
+      "files": [
+        {
+          "path": "registry/healing/ui/close-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "popover",
       "type": "registry:ui",
       "title": "Popover",
@@ -169,7 +192,8 @@
       ],
       "registryDependencies": [
         "@healing/utils",
-        "@healing/tokens"
+        "@healing/tokens",
+        "@healing/close-button"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/popover",
       "files": [

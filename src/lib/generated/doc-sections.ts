@@ -556,6 +556,78 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Trong form"
   },
   {
+    "page": "Close button",
+    "href": "/docs/components/close-button",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Close button",
+    "href": "/docs/components/close-button",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Close button",
+    "href": "/docs/components/close-button",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Close button",
+    "href": "/docs/components/close-button",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Close button",
+    "href": "/docs/components/close-button",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Close button",
+    "href": "/docs/components/close-button",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Close button",
+    "href": "/docs/components/close-button",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Close button",
+    "href": "/docs/components/close-button",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Close button",
+    "href": "/docs/components/close-button",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Close button",
+    "href": "/docs/components/close-button",
+    "id": "size",
+    "title": "Size"
+  },
+  {
+    "page": "Close button",
+    "href": "/docs/components/close-button",
+    "id": "variant",
+    "title": "Variant"
+  },
+  {
+    "page": "Close button",
+    "href": "/docs/components/close-button",
+    "id": "disabled",
+    "title": "Khoá"
+  },
+  {
     "page": "Context menu",
     "href": "/docs/components/context-menu",
     "id": "installation",

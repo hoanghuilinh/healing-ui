@@ -403,6 +403,20 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "hasPage": false
   },
   {
+    "name": "Close button",
+    "slug": "close-button",
+    "aliases": [],
+    "keywords": [
+      "nút đóng",
+      "nút X",
+      "đóng hộp thoại",
+      "dismiss"
+    ],
+    "category": "Actions",
+    "group": "components",
+    "hasPage": true
+  },
+  {
     "name": "Code block",
     "slug": "code-block",
     "aliases": [

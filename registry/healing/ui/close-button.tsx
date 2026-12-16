@@ -1,0 +1,71 @@
+"use client"
+
+import * as React from "react"
+import { Button as ButtonPrimitive } from "@base-ui/react/button"
+import { XmarkIcon } from "@healing-icons/react"
+
+import { cn } from "@/registry/healing/lib/utils"
+import { buttonVariants } from "@/registry/healing/ui/button-variants"
+
+// Close button theo Figma 2763:420129 (docs/mapping/close-button.md, Claude tự duyệt theo A13, 16/12/2026).
+// Nút X đóng Dialog, Drawer, Toast, Alert, Popover. Màu, viền, focus dùng chung buttonVariants (base là tertiary,
+// overlay và overlay-light như Button); khung riêng vì thang size dài hơn Icon button (5xs 16 đến xl 48) và icon xl là 24.
+
+type CloseButtonSize = "5xs" | "4xs" | "3xs" | "2xs" | "xs" | "sm" | "md" | "lg" | "xl"
+type CloseButtonVariant = "base" | "dark-background" | "overlay" | "overlay-light"
+
+// Cạnh, padding, bo góc, icon theo Figma: 16 20 24 28 32 36 40 44 48; icon 12 (5xs, 4xs), 16 (3xs đến xs), 20 (sm đến lg), 24 (xl).
+const SIZE: Record<CloseButtonSize, string> = {
+  "5xs": "size-4 p-xxs rounded-xs [&_svg]:size-3",
+  "4xs": "size-5 p-xs rounded-xs [&_svg]:size-3",
+  "3xs": "size-6 p-xs rounded-sm [&_svg]:size-4",
+  "2xs": "size-7 p-sm rounded-sm [&_svg]:size-4",
+  xs: "size-8 p-md rounded-md [&_svg]:size-4",
+  sm: "size-9 p-md rounded-md [&_svg]:size-5",
+  md: "size-10 p-lg rounded-lg [&_svg]:size-5",
+  lg: "size-11 p-xl rounded-xl [&_svg]:size-5",
+  xl: "size-12 p-xl rounded-xl [&_svg]:size-6",
+}
+
+const VARIANT: Record<CloseButtonVariant, string> = {
+  // Icon fg-quaternary, hover fg-quaternary_hover; nền như Button tertiary.
+  base: cn(
+    buttonVariants({ hierarchy: "tertiary" }),
+    "text-fg-quaternary hover:text-fg-quaternary-hover active:text-fg-quaternary-hover"
+  ),
+  // Trên nền đậm: trong suốt, icon trắng mờ 70%; hover nền alpha-white-20, viền gradient overlay, icon rõ hẳn.
+  "dark-background": cn(
+    buttonVariants({ hierarchy: "overlay-ghost" }),
+    "hover:bg-alpha-white-20 hover:backdrop-blur-none focus-visible:bg-alpha-white-20 focus-visible:backdrop-blur-none active:bg-alpha-white-20 active:backdrop-blur-none",
+    "text-fg-white [&_svg]:opacity-70 hover:[&_svg]:opacity-100 focus-visible:[&_svg]:opacity-100"
+  ),
+  overlay: buttonVariants({ hierarchy: "overlay" }),
+  "overlay-light": buttonVariants({ hierarchy: "overlay-light" }),
+}
+
+type CloseButtonProps = Omit<ButtonPrimitive.Props, "children"> & {
+  /** 5xs 16 px đến xl 48 px. Mặc định md (40 px) như Figma gợi ý. */
+  size?: CloseButtonSize
+  /** base (nền sáng) · dark-background (nền đậm) · overlay (trên ảnh) · overlay-light (trên ảnh sáng). */
+  variant?: CloseButtonVariant
+  /** Tên đọc của nút, thành aria-label. Mặc định "Close". */
+  accessibleLabel?: string
+}
+
+function CloseButton({ className, size = "md", variant = "base", accessibleLabel = "Close", ...props }: CloseButtonProps) {
+  return (
+    <ButtonPrimitive
+      data-slot="close-button"
+      data-size={size}
+      data-variant={variant}
+      aria-label={accessibleLabel}
+      className={cn(VARIANT[variant], SIZE[size], className)}
+      {...props}
+    >
+      <XmarkIcon aria-hidden="true" />
+    </ButtonPrimitive>
+  )
+}
+
+export { CloseButton }
+export type { CloseButtonProps, CloseButtonSize, CloseButtonVariant }
