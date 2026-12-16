@@ -171,6 +171,10 @@ const SAMPLES: Record<string, { name: string; jsx: string }> = {
     name: "Carousel, CarouselContent, CarouselIndicators, CarouselItem, CarouselNext, CarouselPrevious",
     jsx: '<Carousel aria-label="Ảnh"><CarouselContent><CarouselItem>1</CarouselItem><CarouselItem>2</CarouselItem></CarouselContent><CarouselPrevious /><CarouselNext /><CarouselIndicators /></Carousel>',
   },
+  "time-picker": {
+    name: "TimePicker",
+    jsx: '<TimePicker aria-label="Giờ" defaultValue="09:30" />',
+  },
   tag: {
     name: "Tag, TagGroup",
     jsx: '<TagGroup aria-label="Kỹ năng"><Tag>Figma</Tag><Tag count={3}>Thiết kế</Tag></TagGroup>',

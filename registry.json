@@ -1177,6 +1177,28 @@
       ]
     },
     {
+      "name": "time-picker",
+      "type": "registry:ui",
+      "title": "Time picker",
+      "description": "Ô chọn giờ cùng hình Select, menu cột Hours, Minutes, Period (Base UI Popover, mỗi cột là listbox): value \"HH:mm\", format 12h · 24h, minuteStep, size xs · sm · md, invalid, readOnly.",
+      "dependencies": [
+        "@base-ui/react",
+        "@healing-icons/react"
+      ],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/select"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/time-picker",
+      "files": [
+        {
+          "path": "registry/healing/ui/time-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "toggle",
       "type": "registry:ui",
       "title": "Toggle",
