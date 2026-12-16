@@ -45,8 +45,9 @@ const INPUT_PROPS = [
 ] as const
 
 const TEXTAREA_PROPS = [
-  ["rows", "number: số dòng tối thiểu", "4"],
-  ["…", "mọi thuộc tính của thẻ textarea", "không có"],
+  ["aria-invalid", "boolean: viền, vòng focus màu lỗi cho cả khung", "false"],
+  ["onValueChange", "(value: string) => void: Base UI, gọi khi giá trị đổi", "không có"],
+  ["…", "mọi thuộc tính của thẻ textarea. Cùng chữ, padding, chiều cao tối thiểu như Textarea (theo size nhóm), cao dần theo chữ", "không có"],
 ] as const
 
 const ADDON_PROPS = [
