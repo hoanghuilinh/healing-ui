@@ -1,11 +1,16 @@
 import type { Metadata } from "next"
-import { CopyIcon, GearIcon, PenIcon, TrashIcon } from "@healing-icons/react"
+import { CircleQuestionIcon, CopyIcon, GearIcon, PenIcon, TrashIcon } from "@healing-icons/react"
 
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
 import { TOOLTIP_SHADCN_MAP } from "@/lib/shadcn-map"
 import { Button } from "@/registry/healing/ui/button"
+import { ButtonUtility } from "@/registry/healing/ui/button-utility"
+import { Input } from "@/registry/healing/ui/input"
+import { Label } from "@/registry/healing/ui/label"
+import { Link } from "@/registry/healing/ui/link"
+import { Popover, PopoverContent, PopoverDescription, PopoverHeader, PopoverTitle, PopoverTrigger } from "@/registry/healing/ui/popover"
 import { IconButton } from "@/registry/healing/ui/icon-button"
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/registry/healing/ui/tooltip"
 
@@ -53,8 +58,12 @@ const COMPOSITION = `TooltipProvider (delay)          ← tuỳ chọn, bọc nh
 const COMPARE: readonly ComparisonItem[] = [
   ["tooltip", "chú thích ngắn khi rê chuột hoặc focus; không có nút, link bên trong."],
   ["popover", "bấm để mở; chứa thao tác (ô nhập, nút) hoặc nội dung dài."],
+  ["button-utility", "Help icon (dấu hỏi cạnh nhãn) là ButtonUtility 4xs + Tooltip (giải thích ngắn) hoặc + Popover (Toggletip: dài, có link); không phải component riêng."],
   ["field", "thông tin bắt buộc phải đọc đặt thành hint dưới ô nhập, không giấu trong tooltip."],
 ]
+
+// Help icon (Figma 1054:13): ButtonUtility 4xs (20, icon 16) cạnh nhãn; vùng bấm mở rộng ra 24 bằng lớp after.
+const HELP_HIT = "after:absolute after:-inset-xxs after:content-['']"
 
 const SIDES = ["top", "right", "bottom", "left"] as const
 
@@ -99,6 +108,60 @@ export default function TooltipPage() {
                 <IconButton hierarchy="tertiary" tone="danger" icon={<TrashIcon />} accessibleLabel="Xoá" />
               </div>
             </TooltipProvider>
+          </Section>
+
+          <Section level={3} id="help-icon" title="Help icon" note="Icon dấu hỏi 16 cạnh nhãn (Figma Help icon): ButtonUtility 4xs tertiary + Tooltip. Rê chuột hoặc focus thì hiện; tên nút là &quot;Trợ giúp: &quot; + nhãn. Vùng bấm 20 được mở rộng ra 24.">
+            <div className="flex w-full max-w-96 flex-col gap-sm">
+              <div className="flex items-center gap-xs">
+                <Label htmlFor="help-tax">Mã số thuế</Label>
+                <Tooltip>
+                  <TooltipTrigger
+                    render={
+                      <ButtonUtility
+                        size="4xs"
+                        hierarchy="tertiary"
+                        icon={<CircleQuestionIcon />}
+                        accessibleLabel="Trợ giúp: Mã số thuế"
+                        aria-description="10 hoặc 13 chữ số, in trên giấy phép kinh doanh."
+                        tooltip={false}
+                        className={HELP_HIT}
+                      />
+                    }
+                  />
+                  <TooltipContent description="10 hoặc 13 chữ số, in trên giấy phép kinh doanh.">Mã số thuế</TooltipContent>
+                </Tooltip>
+              </div>
+              <Input id="help-tax" placeholder="0312345678" />
+            </div>
+          </Section>
+
+          <Section level={3} id="toggletip" title="Toggletip" note="Nội dung dài hoặc có link: bấm Help icon để mở Popover (Carbon gọi là Toggletip). Hoạt động trên cảm ứng; Esc hoặc bấm ra ngoài thì đóng.">
+            <div className="flex items-center gap-xs">
+              <span className="text-sm font-medium text-secondary">Hạn mức chuyển khoản</span>
+              <Popover>
+                <PopoverTrigger
+                  render={
+                    <ButtonUtility
+                      size="4xs"
+                      hierarchy="tertiary"
+                      icon={<CircleQuestionIcon />}
+                      accessibleLabel="Trợ giúp: Hạn mức chuyển khoản"
+                      tooltip={false}
+                      className={HELP_HIT}
+                    />
+                  }
+                />
+                <PopoverContent side="top" arrow className="max-w-80">
+                  <PopoverHeader>
+                    <PopoverTitle>Hạn mức chuyển khoản</PopoverTitle>
+                    <PopoverDescription>
+                      Tối đa 500 triệu đồng mỗi ngày. Muốn tăng hạn mức, xác thực khuôn mặt trong mục Bảo mật.{" "}
+                      <Link href="#toggletip">Xem biểu phí</Link>
+                    </PopoverDescription>
+                  </PopoverHeader>
+                </PopoverContent>
+              </Popover>
+            </div>
           </Section>
 
           <Section level={3} id="arrow" title="Mũi tên và cạnh" note="arrow: tam giác 12 × 6 chỉ vào trigger; side top · right · bottom · left. Thiếu chỗ thì tự lật.">
@@ -183,6 +246,7 @@ export default function TooltipPage() {
         <>
           <li>arrow 9 giá trị thành arrow (boolean) + side + align: Figma arrow bottom-center là side top; bottom-left là side top, align start.</li>
           <li>Mũi tên góc chỉ vào giữa trigger (Base UI tự tính), không cố định cách mép 20 px; với icon button 36 px hai cách gần như trùng.</li>
+          <li>Help icon (1054:13) không thành component riêng: ghép ButtonUtility 4xs + Tooltip (mục Help icon), hoặc + Popover khi nội dung dài, có link (mục Toggletip). state focused là focus-visible của nút.</li>
           <li>showShortcut là có hay không đặt shortcut; supportingText là có hay không đặt description.</li>
         </>
       }

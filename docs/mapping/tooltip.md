@@ -36,3 +36,18 @@ Một dòng: padding spacing-xl 12 / spacing-md 8, cao 32, rộng theo chữ, ch
 | `label` | children của `TooltipContent` |
 | `supportingText`, `description` | `TooltipContent description` |
 | `showShortcut`, `shortcut` | `TooltipContent shortcut` |
+
+## Help icon (Figma 1054:13)
+
+Claude tự duyệt theo A13 (17/12/2026). Help icon không thành component riêng (bảng mapping ghi "gộp"): ghép từ component có sẵn.
+
+| Figma Help icon | Code |
+|---|---|
+| icon circle-question 16 | `ButtonUtility size="4xs" hierarchy="tertiary" icon={<CircleQuestionIcon />}` |
+| `open` | Tooltip tự mở khi rê chuột, focus |
+| `description` | `TooltipContent description` |
+| `tooltip` (top-no-arrow, top-arrow, top-right, top-left, bottom, right, left) | `TooltipContent arrow` + `side` + `align` |
+| `state` focused | focus-visible của nút |
+| Nội dung dài, có link | `Popover` (Toggletip), mục Toggletip trang Tooltip |
+
+A11y: `accessibleLabel` = "Trợ giúp: " + nhãn; lời giải thích đặt thêm ở `aria-description` (Tooltip của Base UI không nối aria-describedby). Vùng bấm 20 mở rộng ra 24 bằng lớp `after` (WCAG 2.5.8).

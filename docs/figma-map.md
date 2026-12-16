@@ -543,7 +543,7 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
 | 4 | Tooltip | [1052:489](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1052-489) | registry/healing/ui/tooltip.tsx | Xong ([bảng](mapping/tooltip.md)) | Xong (CS-054: dòng Code) | Xong | Stable | style thành variant; arrow 9 giá trị thành arrow (boolean) + side + align; mũi tên góc chỉ giữa trigger; supportingText, showShortcut thành description, shortcut |
-| 4 | Help icon | [1054:13](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1054-13) | registry/healing/ui/help-icon.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 4 | Help icon | [1054:13](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1054-13) | registry/healing/ui/button-utility.tsx + tooltip.tsx | Xong ([bảng](mapping/tooltip.md)) | Xong (CS-097: dòng Code) | Xong | Aligned | Không có file riêng: ButtonUtility 4xs + Tooltip (mục Help icon trang Tooltip) hoặc + Popover (mục Toggletip) |
 
 ### Trang Command menu ([3307:403757](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=3307-403757))
 
