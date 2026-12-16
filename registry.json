@@ -1020,7 +1020,7 @@
       "name": "rating",
       "type": "registry:ui",
       "title": "Rating",
-      "description": "Điểm đánh giá bằng sao: Rating (hiển thị, giá trị lẻ, type stars, compact, tone) và RatingInput (chấm sao, Base UI RadioGroup).",
+      "description": "Điểm đánh giá: Rating (hiển thị sao, giá trị lẻ, type stars, compact, tone), RatingInput (chấm sao) và RatingScale (thang NPS, Likert, mặt cảm xúc), hai cái sau là Base UI RadioGroup.",
       "dependencies": [
         "@base-ui/react",
         "@healing-icons/react",
@@ -1028,7 +1028,8 @@
       ],
       "registryDependencies": [
         "@healing/utils",
-        "@healing/tokens"
+        "@healing/tokens",
+        "@healing/button"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/rating",
       "files": [

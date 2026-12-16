@@ -5,7 +5,7 @@ import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
 import { RatingFieldDemo } from "@/components/RatingDemos"
 import { RATING_SHADCN_MAP } from "@/lib/shadcn-map"
-import { Rating, RatingInput } from "@/registry/healing/ui/rating"
+import { Rating, RatingInput, RatingScale } from "@/registry/healing/ui/rating"
 
 export const metadata: Metadata = { title: "Rating" }
 
@@ -32,6 +32,15 @@ const INPUT_PROPS = [
   ["aria-label", "tên nhóm khi không dùng Field + FieldLabel", ""],
 ] as const
 
+const SCALE_PROPS = [
+  ["options", "[{ value, label, caption }] · { from, to } (thang số) · \"faces\" (5 mặt cảm xúc)", "{ from: 0, to: 10 }"],
+  ["size", "xs · sm · md: ô 28, 40, 48 px", "xs"],
+  ["labelStart, labelEnd", "chữ hai đầu thang, nối vào nhóm bằng aria-describedby", ""],
+  ["showCaptions", "chữ dưới từng ô (nên bật với mặt cảm xúc)", "false"],
+  ["value, defaultValue, onValueChange", "như Base UI RadioGroup (chuỗi)", ""],
+  ["invalid, disabled", "viền lỗi; khoá mờ 50%", "false"],
+] as const
+
 const CODE = `import { Rating, RatingInput } from "@/components/ui/rating"
 
 <Rating value={4.3} count={2184} size="md" />
@@ -46,6 +55,10 @@ const COMPOSITION = `Rating (role="img", aria-label đọc cả câu)
 RatingInput (Base UI RadioGroup, role="radiogroup")
 └── max × sao (Radio, tên "1 sao"…)
 
+RatingScale (role="radiogroup")
+├── các ô (Radio): số hoặc mặt cảm xúc (+ caption)
+└── labelStart · labelEnd (aria-describedby)
+
 Rating field = Field
 ├── FieldLabel
 ├── RatingInput + chữ diễn giải (aria-live)
@@ -54,7 +67,7 @@ Rating field = Field
 const COMPARE: readonly ComparisonItem[] = [
   ["rating", "hiển thị điểm trung bình bằng sao (Rating) hoặc cho người dùng chấm 1 đến 5 sao (RatingInput)."],
   ["radio-group", "chọn một trong vài lựa chọn có chữ; RatingInput là radio group dạng sao."],
-  ["slider", "chọn giá trị liên tục trên thang dài; dùng khi cần nhiều hơn 10 mức."],
+  ["slider", "chọn giá trị liên tục trên thang dài; dùng khi cần nhiều hơn 11 mức. Thang NPS, Likert, mặt cảm xúc: RatingScale."],
 ]
 
 export default function RatingPage() {
@@ -108,6 +121,14 @@ export default function RatingPage() {
             </div>
           </Section>
 
+          <Section level={3} id="scale" title="RatingScale" note="Figma Rating scale: ô viền border-primary bo 6 (xs), chữ Text Semibold text-secondary; chọn như Button primary (bg-brand-solid, viền gradient, bóng skeuomorphic); ô cách 4 px; chữ hai đầu text-tertiary.">
+            <div className="flex flex-col gap-3xl">
+              <RatingScale aria-label="Bạn có giới thiệu Healing UI cho đồng nghiệp?" labelStart="Không bao giờ" labelEnd="Chắc chắn có" defaultValue="8" />
+              <RatingScale aria-label="Mức độ đồng ý (sm)" size="sm" options={{ from: 1, to: 7 }} labelStart="Hoàn toàn không đồng ý" labelEnd="Hoàn toàn đồng ý" />
+              <RatingScale aria-label="Trải nghiệm hôm nay thế nào?" size="md" options="faces" showCaptions defaultValue="4" />
+            </div>
+          </Section>
+
           <Section level={3} id="field" title="Rating field" note="Figma Rating field: Field + RatingInput (size sm dùng sao 20, md dùng sao 24) + chữ diễn giải mức đã chọn (aria-live) + gợi ý; lỗi khi trường bắt buộc chưa chấm.">
             <div className="flex flex-wrap gap-4xl">
               <RatingFieldDemo />
@@ -119,6 +140,7 @@ export default function RatingPage() {
       api={[
         { name: "Rating", rows: RATING_PROPS },
         { name: "RatingInput", rows: INPUT_PROPS },
+        { name: "RatingScale", rows: SCALE_PROPS },
       ]}
       shadcnMap={RATING_SHADCN_MAP}
       shadcnDiff={
@@ -130,7 +152,8 @@ export default function RatingPage() {
         <>
           <li>Giá trị lẻ là prop value (Figma đặt bằng padding lớp Stars); số lượt là count kiểu số.</li>
           <li>RatingInput mặc định md (Figma mặc định sm): sm có vùng bấm 20 px, dưới 24 px của WCAG 2.5.8; Figma cũng ghi form và mobile dùng md trở lên.</li>
-          <li>Rating field không thành component riêng: dựng bằng Field + RatingInput như các trường khác. Rating scale (NPS, cảm xúc) là component khác, làm sau.</li>
+          <li>Rating field không thành component riêng: dựng bằng Field + RatingInput như các trường khác.</li>
+          <li>RatingScale: slot options thành prop options (mảng, thang số from, to hoặc &quot;faces&quot;); mặt cảm xúc dùng icon Face* của @healing-icons, tên đọc theo caption.</li>
           <li>Thêm hiệu ứng rê chuột xem trước mức (Figma không vẽ trạng thái hover).</li>
         </>
       }
