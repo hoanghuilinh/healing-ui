@@ -45,7 +45,7 @@ export default function KbdPage() {
   return (
     <ComponentDoc
       slug="kbd"
-      status="Aligned"
+      status="Stable"
       figmaNodeId="16465-4201"
       description={
         <p>

@@ -204,6 +204,29 @@
       ]
     },
     {
+      "name": "checkbox-group",
+      "type": "registry:ui",
+      "title": "Checkbox group",
+      "description": "Nhóm ô chọn nhiều giữ giá trị mảng: orientation (dọc, ngang, responsive), size sm, md, invalid, disabled cả nhóm, ô Chọn tất cả (allValues, Checkbox parent).",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/checkbox",
+        "@healing/field"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/checkbox-group",
+      "files": [
+        {
+          "path": "registry/healing/ui/checkbox-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "input-group",
       "type": "registry:ui",
       "title": "Input group",

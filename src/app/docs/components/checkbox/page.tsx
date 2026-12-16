@@ -1,20 +1,21 @@
 import type { Metadata } from "next"
 
-import { SelectAllDemo } from "@/components/CheckboxDemos"
+import { SelectAllGroupDemo } from "@/components/CheckboxGroupDemos"
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
 import { CHECKBOX_SHADCN_MAP } from "@/lib/shadcn-map"
 import { Checkbox } from "@/registry/healing/ui/checkbox"
+import { CheckboxGroup } from "@/registry/healing/ui/checkbox-group"
 import {
   Field,
   FieldContent,
   FieldDescription,
   FieldError,
   FieldGroup,
+  FieldItem,
   FieldLabel,
   FieldLegend,
-  FieldSet,
 } from "@/registry/healing/ui/field"
 
 export const metadata: Metadata = { title: "Checkbox" }
@@ -61,7 +62,7 @@ export default function CheckboxPage() {
   return (
     <ComponentDoc
       slug="checkbox"
-      status="Aligned"
+      status="Stable"
       figmaNodeId="1097-63652"
       description={
         <p>
@@ -77,7 +78,7 @@ export default function CheckboxPage() {
           <li>Nhãn: FieldLabel trong Field tự nối với ô; bấm vào nhãn cũng bật, tắt. Ô không có nhãn hiện thì cần aria-label.</li>
           <li>indeterminate báo aria-checked mixed; bấm vào sẽ chuyển sang đã chọn.</li>
           <li>Vòng focus chỉ hiện khi dùng phím. Vùng bấm rộng hơn ô (lớp vô hình), hình không đổi.</li>
-          <li>Nhóm lựa chọn: FieldSet và FieldLegend làm tên nhóm.</li>
+          <li>Nhóm lựa chọn: Checkbox group (role group, tên từ FieldLegend).</li>
           <li>Lỗi: Field invalid và FieldError; màu đỏ đi kèm dòng chữ, không chỉ dựa vào màu.</li>
         </>
       }
@@ -160,28 +161,26 @@ export default function CheckboxPage() {
             </FieldGroup>
           </Section>
 
-          <Section level={3} id="group" title="Nhóm" note="FieldSet, FieldLegend đặt tên nhóm như shadcn. CheckboxGroup (giá trị mảng) làm sau.">
-            <FieldSet className="max-w-80">
+          <Section level={3} id="group" title="Nhóm" note="Nhiều ô cùng một câu hỏi: dùng Checkbox group (giá trị mảng, nhãn nhóm, gợi ý và lỗi dùng chung).">
+            <CheckboxGroup defaultValue={["calendar", "tasks"]} className="max-w-80">
               <FieldLegend variant="label">Hiện trên màn hình chính</FieldLegend>
-              <FieldGroup className="gap-lg">
-                <Field orientation="horizontal">
-                  <Checkbox defaultChecked />
-                  <FieldLabel>Lịch</FieldLabel>
-                </Field>
-                <Field orientation="horizontal">
-                  <Checkbox defaultChecked />
-                  <FieldLabel>Việc cần làm</FieldLabel>
-                </Field>
-                <Field orientation="horizontal">
-                  <Checkbox />
-                  <FieldLabel>Ghi chú</FieldLabel>
-                </Field>
-              </FieldGroup>
-            </FieldSet>
+              <FieldItem>
+                <Checkbox value="calendar" />
+                <FieldLabel>Lịch</FieldLabel>
+              </FieldItem>
+              <FieldItem>
+                <Checkbox value="tasks" />
+                <FieldLabel>Việc cần làm</FieldLabel>
+              </FieldItem>
+              <FieldItem>
+                <Checkbox value="notes" />
+                <FieldLabel>Ghi chú</FieldLabel>
+              </FieldItem>
+            </CheckboxGroup>
           </Section>
 
-          <Section level={3} id="select-all" title="Chọn tất cả" note="Ô cha indeterminate khi chọn một phần; bấm ô cha chọn hoặc bỏ hết.">
-            <SelectAllDemo />
+          <Section level={3} id="select-all" title="Chọn tất cả" note="Checkbox group: allValues ở nhóm, parent ở ô cha; ô cha chọn một phần khi chỉ một số ô được chọn.">
+            <SelectAllGroupDemo />
           </Section>
         </>
       }

@@ -4,6 +4,9 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 16/12/2026
 
+- **Checkbox group** Aligned (`@healing/checkbox-group`): `CheckboxGroup` (Base UI CheckboxGroup: `value`, `defaultValue`, `onValueChange`, `allValues` cho ô Chọn tất cả; `orientation` vertical · horizontal · responsive, cách 12 px dọc, 16 px ngang; `size` sm · md truyền xuống mọi ô; `name`, `invalid`, `disabled` cho cả nhóm). Nhãn nhóm `FieldLegend`, mô tả `FieldDescription`, lỗi `FieldError` đặt bên trong; trình đọc màn hình đọc là group có tên.
+- **Field** (thêm, không phá API): `FieldItem` cho từng ô trong nhóm (nhãn và mô tả tự theo `size` của nhóm); `FieldLabel` lấy cỡ chữ từ ngữ cảnh khi không truyền `size`.
+- **Checkbox** (Stable, thêm không phá API): không truyền `size` thì lấy theo CheckboxGroup cha (mặc định vẫn sm). Trang Checkbox: ví dụ Nhóm và Chọn tất cả dùng CheckboxGroup.
 - **Textarea** Aligned (`@healing/textarea`): `size` sm · md · lg (cao tối thiểu 112, 128, 144, padding 12 px, chữ Text sm, md, md), cao dần theo chữ (field-sizing-content), kéo dọc (tắt bằng `className="resize-none"`; khoá và chỉ đọc không kéo). Viền, focus (cả khi bấm chuột), lỗi, chỉ đọc, khoá như Input; dựng trên Base UI Input nên trong Field tự nối nhãn, gợi ý, lỗi. Bộ đếm ký tự dùng `FieldDescription aside`.
 - **Input group**: `InputGroupTextarea` dùng chung chữ, padding, chiều cao tối thiểu với Textarea (theo size nhóm), cao dần theo chữ; bỏ `rows=4` mặc định. **Input**, **Input group**: hover khi đang lỗi viền `border-error-hover` (trước giữ `border-error`).
 - **Checkbox**, **Kbd** Stable: Linh duyệt trang so Figma và code (Checkbox 9 hàng, Kbd 6 hàng). API không đổi; từ đây mọi thay đổi ghi ở đây.
