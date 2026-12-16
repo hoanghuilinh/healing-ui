@@ -12,7 +12,7 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 
 - Nhánh `claude/alert` (xếp trên alert-dialog): Alert Aligned (code, docs, test 2, axe), PR #90, Figma CS-062. Kế tiếp: merge sau #89.
 
-- Nhánh `claude/button-group` (xếp trên alert): Button group Aligned (code, docs, test 2, axe). Kế tiếp: PR, Figma CS-063.
+- Nhánh `claude/button-group` (xếp trên alert): Button group Aligned (code, docs, test 2, axe), PR #91, Figma CS-063. Kế tiếp: merge sau #90.
 
 ## Chuỗi đã xong
 
