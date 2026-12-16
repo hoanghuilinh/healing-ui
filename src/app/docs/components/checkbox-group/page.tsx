@@ -22,7 +22,7 @@ const PROPS = [
   ["defaultValue", "string[]: các ô chọn sẵn (không điều khiển)", "không có"],
   ["onValueChange", "(value: string[]) => void: gọi khi chọn, bỏ chọn", "không có"],
   ["allValues", "string[]: value của mọi ô, dùng cho ô Chọn tất cả (Checkbox parent)", "không có"],
-  ["orientation", "vertical · horizontal · responsive: dọc cách 12 px, ngang cách 16 px; responsive dọc dưới 640 px", "vertical"],
+  ["orientation", "vertical · horizontal · responsive: dọc cách 12 px, ngang cách 16 px; responsive dọc dưới 768 px", "vertical"],
   ["size", "sm · md: ô 16, 20 px; nhãn Text sm, md; gợi ý 12, 14 px", "sm"],
   ["invalid", "boolean: mọi ô viền lỗi, FieldError hiện", "false"],
   ["disabled", "boolean: khoá mọi ô", "false"],
@@ -124,7 +124,7 @@ export default function CheckboxGroupPage() {
             </CheckboxGroup>
           </Section>
 
-          <Section level={3} id="responsive" title="Responsive" note="Dọc dưới 640 px, ngang từ 640 px (Figma: mobile dùng dọc).">
+          <Section level={3} id="responsive" title="Responsive" note="Dọc dưới 768 px, ngang từ 768 px (Figma: mobile dùng dọc).">
             <CheckboxGroup orientation="responsive" defaultValue={["calendar", "notes"]}>
               <FieldLegend variant="label">Hiện trên màn hình chính</FieldLegend>
               <Options />
