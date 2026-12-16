@@ -121,6 +121,27 @@
       ]
     },
     {
+      "name": "link",
+      "type": "registry:ui",
+      "title": "Link",
+      "description": "Liên kết văn bản luôn gạch chân: size xs, sm, md; hierarchy color, gray, white; icon trước, sau; không có href thì là nút có hình Link; mở tab mới tự đọc thêm.",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/link",
+      "files": [
+        {
+          "path": "registry/healing/ui/link.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "radio-group",
       "type": "registry:ui",
       "title": "Radio group",

@@ -1,0 +1,17 @@
+{
+ "component": "Link",
+ "figmaSet": "15668:268",
+ "hoverSelector": "[data-slot=link]",
+ "rows": [
+  {"id": "size", "label": "3 size, hierarchy color", "note": "Text xs, sm, md Semibold, gạch chân, text-brand-secondary; icon sau (chevron-right) 16, 20, 20 px.", "props": {"showIconTrailing": true},
+   "variants": [{"size": "xs", "hierarchy": "color", "state": "default"}, {"size": "sm", "hierarchy": "color", "state": "default"}, {"size": "md", "hierarchy": "color", "state": "default"}]},
+  {"id": "hierarchy", "label": "color, gray (size sm)", "note": "gray text-tertiary.",
+   "variants": [{"size": "sm", "hierarchy": "color", "state": "default"}, {"size": "sm", "hierarchy": "gray", "state": "default"}]},
+  {"id": "hover", "label": "Hover", "note": "color text-brand-secondary-hover, gray text-tertiary-hover.", "hover": true,
+   "variants": [{"size": "sm", "hierarchy": "color", "state": "hover"}, {"size": "sm", "hierarchy": "gray", "state": "hover"}]},
+  {"id": "focus", "label": "Focus", "note": "focus-ring-shadow-xs, bo radius-xs; code chỉ khi dùng phím.", "focus": true,
+   "variants": [{"size": "sm", "hierarchy": "color", "state": "focused"}, {"size": "sm", "hierarchy": "gray", "state": "focused"}]},
+  {"id": "disabled", "label": "Khoá", "note": "text-disabled.",
+   "variants": [{"size": "sm", "hierarchy": "color", "state": "disabled"}, {"size": "sm", "hierarchy": "gray", "state": "disabled"}]}
+ ]
+}
