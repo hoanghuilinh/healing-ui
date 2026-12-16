@@ -238,6 +238,78 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Icon trung tính"
   },
   {
+    "page": "Aspect ratio",
+    "href": "/docs/components/aspect-ratio",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Aspect ratio",
+    "href": "/docs/components/aspect-ratio",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Aspect ratio",
+    "href": "/docs/components/aspect-ratio",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Aspect ratio",
+    "href": "/docs/components/aspect-ratio",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Aspect ratio",
+    "href": "/docs/components/aspect-ratio",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Aspect ratio",
+    "href": "/docs/components/aspect-ratio",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Aspect ratio",
+    "href": "/docs/components/aspect-ratio",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Aspect ratio",
+    "href": "/docs/components/aspect-ratio",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Aspect ratio",
+    "href": "/docs/components/aspect-ratio",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Aspect ratio",
+    "href": "/docs/components/aspect-ratio",
+    "id": "ratio",
+    "title": "Ratio"
+  },
+  {
+    "page": "Aspect ratio",
+    "href": "/docs/components/aspect-ratio",
+    "id": "video",
+    "title": "Video 16:9"
+  },
+  {
+    "page": "Aspect ratio",
+    "href": "/docs/components/aspect-ratio",
+    "id": "rounded",
+    "title": "Không bo góc"
+  },
+  {
     "page": "Avatar",
     "href": "/docs/components/avatar",
     "id": "installation",

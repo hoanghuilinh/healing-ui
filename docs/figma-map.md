@@ -619,7 +619,7 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
-| 8 | Aspect ratio | [15237:8467](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=15237-8467) | registry/healing/ui/aspect-ratio.tsx | Chưa | Chưa | Chưa | Planned | Đổi tên từ Image ratio (CS-031) |
+| 8 | Aspect ratio | [15237:8467](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=15237-8467) | registry/healing/ui/aspect-ratio.tsx | Xong ([bảng](mapping/aspect-ratio.md)) | Xong (CS-081: dòng Code) | Xong | Aligned | Đổi tên từ Image ratio (CS-031); ratio là số |
 
 ### Trang Carousel ([17005:26](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17005-26))
 

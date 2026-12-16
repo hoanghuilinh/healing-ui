@@ -4,11 +4,12 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 
 ## Đang chạy
 
-- #109 `claude/description-list`: Description list Aligned, Figma CS-080. Đã gộp main (có #108). Kế tiếp: CI, merge.
-- Chuỗi sau: #110 aspect-ratio, #111 number-input, #112 scroll-area, #113 input-otp, #114 native-select, #115 code-block, #116 steps, #117 table, #118 command-menu (mỗi PR xếp trên PR trước).
+- #110 `claude/aspect-ratio`: Aspect ratio Aligned, Figma CS-081. Đã gộp main (có #109). Kế tiếp: CI, merge.
+- Chuỗi sau: #111 number-input, #112 scroll-area, #113 input-otp, #114 native-select, #115 code-block, #116 steps, #117 table, #118 command-menu, #119 chip (mỗi PR xếp trên PR trước).
 
 ## Chuỗi đã xong
 
+- 17/12/2026: #109 Description list Aligned, Figma CS-080.
 - 17/12/2026: #108 Avatar group Aligned, Figma CS-079.
 - 17/12/2026: #107 Pagination Aligned, Figma CS-078.
 - 17/12/2026: #106 Breadcrumb Aligned, Figma CS-077.

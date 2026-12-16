@@ -598,6 +598,23 @@
       ]
     },
     {
+      "name": "aspect-ratio",
+      "type": "registry:ui",
+      "title": "Aspect ratio",
+      "description": "Khung giữ tỉ lệ rộng, cao (CSS aspect-ratio) cho ảnh, video, iframe; bo 12 px như Figma hoặc không bo.",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/aspect-ratio",
+      "files": [
+        {
+          "path": "registry/healing/ui/aspect-ratio.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "toggle",
       "type": "registry:ui",
       "title": "Toggle",

@@ -59,6 +59,10 @@ const SAMPLES: Record<string, { name: string; jsx: string }> = {
     name: "DescriptionList, DescriptionListItem",
     jsx: '<DescriptionList layout="justified"><DescriptionListItem label="Tổng" emphasis>1.000 đ</DescriptionListItem></DescriptionList>',
   },
+  "aspect-ratio": {
+    name: "AspectRatio",
+    jsx: '<AspectRatio ratio={16 / 9}><span>16:9</span></AspectRatio>',
+  },
   tag: {
     name: "Tag, TagGroup",
     jsx: '<TagGroup aria-label="Kỹ năng"><Tag>Figma</Tag><Tag count={3}>Thiết kế</Tag></TagGroup>',

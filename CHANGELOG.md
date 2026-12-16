@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 17/12/2026
 
+- **Aspect ratio** Aligned (`@healing/aspect-ratio`, Claude tự duyệt theo A13): `AspectRatio` (`ratio` số, `rounded` xl, none); ảnh, video, iframe con tự phủ kín.
 - **Description list** Aligned (`@healing/description-list`, Claude tự duyệt theo A13): `DescriptionList` (`layout` horizontal, vertical, justified, grid; `size` sm, md; `divider`), `DescriptionListItem` (`label`, `emphasis`, `action`).
 - **Avatar group** Aligned (`@healing/avatar-group`, Claude tự duyệt theo A13): `AvatarGroup` (`size` sm, md, lg; `variant` default, compact; `stroke`), `AvatarGroupCount` (`label`), `AvatarGroupAdd` (`accessibleLabel`, tooltip). **Avatar** (Stable) thêm: lấy cỡ từ AvatarGroup bao ngoài khi không đặt `size` (không phá API).
 - **Pagination** Aligned (`@healing/pagination`, Claude tự duyệt theo A13): `Pagination` (`size` 2xs, xs, sm; `itemStyle` subtle, brand, neutral; `shape` square, circle), `PaginationContent`, `PaginationItem`, `PaginationLink` (`isActive`), `PaginationEllipsis`, `PaginationPrevious`, `PaginationNext` (`variant` link, button, icon), `PaginationFirst`, `PaginationLast`, `PaginationDetails`.

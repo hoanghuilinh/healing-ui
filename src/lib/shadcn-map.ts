@@ -138,6 +138,12 @@ export const DESCRIPTION_LIST_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ["(không có)", "<DescriptionListItem action={<IconButton />}>", "Nút chép, mở liên kết cạnh giá trị"],
 ]
 
+export const ASPECT_RATIO_SHADCN_MAP: readonly ShadcnMapRow[] = [
+  ["<AspectRatio ratio={16 / 9}>", "<AspectRatio ratio={16 / 9}>", "Giống"],
+  ['<img className="rounded-lg object-cover" />', "<img />", "Ảnh tự phủ kín; khung bo 12 px và cắt phần tràn như Figma"],
+  ["(không có)", '<AspectRatio rounded="none">', "Khung sát mép thẻ"],
+]
+
 export const TOGGLE_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ['<Toggle aria-label="In đậm"><BoldIcon /></Toggle>', '<Toggle icon={<TextBoldIcon />} accessibleLabel="In đậm" />', "Chỉ có icon: nút vuông, tự có tooltip (như Icon button)"],
   ['<Toggle size="sm">', '<Toggle size="sm">', "Có size xs, sm, md, lg như Button; shadcn sm, default, lg"],
