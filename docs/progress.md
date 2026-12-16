@@ -20,7 +20,8 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 - Nhánh `claude/aspect-ratio` (xếp trên description-list): Aspect ratio Aligned (code, docs, test 1), PR #110, Figma CS-081 xong. Kế tiếp: merge sau #109.
 - Nhánh `claude/number-input` (xếp trên aspect-ratio): Number input Aligned (code, docs, test 2), PR #111, Figma CS-082 xong. Kế tiếp: merge sau #110.
 - Nhánh `claude/scroll-area` (xếp trên number-input): Scroll area Aligned (code, docs, test 2), Figma CS-083 xong. PR #112, merge sau #111.
-- Nhánh `claude/input-otp` (xếp trên scroll-area): Input OTP Aligned (code, docs, test 2), Figma CS-084 xong. Kế tiếp: PR, merge sau #112.
+- Nhánh `claude/input-otp` (xếp trên scroll-area): Input OTP Aligned (code, docs, test 2), Figma CS-084 xong. PR #113, merge sau #112.
+- Nhánh `claude/native-select` (xếp trên input-otp): Native select Aligned (code, docs, test 2), Figma không có set. Kế tiếp: PR, merge sau #113.
 
 ## Chuỗi đã xong
 

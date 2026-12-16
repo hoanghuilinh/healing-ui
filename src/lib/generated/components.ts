@@ -1056,10 +1056,14 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "aliases": [
       "Native Select"
     ],
-    "keywords": [],
+    "keywords": [
+      "select gốc",
+      "menu hệ thống",
+      "ô chọn đơn giản"
+    ],
     "category": "Forms",
     "group": "components",
-    "hasPage": false
+    "hasPage": true
   },
   {
     "name": "Navigation menu",
