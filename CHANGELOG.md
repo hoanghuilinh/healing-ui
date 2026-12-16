@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 16/12/2026
 
+- **Featured icon** Aligned (`@healing/featured-icon`, Claude tự duyệt theo A13): `FeaturedIcon` khung tròn chứa icon, `size` xs đến 2xl (24 đến 80 px), `type` soft · solid · modern · modern-neue · gradient · halo · outline, `color` 12 màu (họ Utility), `accessibleLabel` khi icon mang nghĩa (mặc định ẩn với trình đọc). type emoji chưa làm (chờ Linh).
 - Figma CS-059: dòng `Code:` cho Dialog, Base dialog, Dialog header, Dialog footer (trỏ trang Dialog; ghi phần chưa làm). `docs/figma-doc-links.json` 45 link.
 - **Dialog** Aligned (`@healing/dialog`, Claude tự duyệt theo A13): `Dialog`, `DialogTrigger`, `DialogContent` (`size` sm · md · lg · xl rộng 384, 448, 576, 768; khung kính viền 4 bo 20 quanh hộp bo 16; `showCloseButton` nút X CloseButton 3xs góc trên phải, `closeLabel`), `DialogHeader` (`alignment` left · center, `divider`, `icon`), `DialogTitle`, `DialogDescription`, `DialogBody` (cuộn khi dài), `DialogFooter` (`orientation` horizontal · vertical, `divider`; nút dàn đều, màn hẹp xếp dọc), `DialogClose`, `DialogOverlay` (nền mờ). Base UI: khoá focus, Esc đóng, trả focus về nút mở.
 - Figma CS-058: dòng `Code:` và `Từ khoá:` cho Close button. `docs/figma-doc-links.json` 41 link.

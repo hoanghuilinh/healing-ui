@@ -8,6 +8,8 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 
 - Nhánh `claude/dialog` (xếp trên close-button): Dialog Aligned (code, docs, test 3, axe). PR #86, CS-059 xong. Kế tiếp: merge sau #85.
 
+- Nhánh `claude/featured-icon` (xếp trên dialog): Featured icon Aligned (code, docs, test, axe). Kế tiếp: PR, CS-060 (dòng Code).
+
 ## Chuỗi đã xong
 
 - 16/12/2026: #84 Avatar Stable, Figma CS-057.

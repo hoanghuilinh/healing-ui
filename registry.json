@@ -182,6 +182,24 @@
       ]
     },
     {
+      "name": "featured-icon",
+      "type": "registry:ui",
+      "title": "Featured icon",
+      "description": "Icon nổi bật trong khung tròn cho Dialog, Alert, Empty state: size xs đến 2xl (24 đến 80 px), type soft, solid, modern, modern-neue, gradient, halo, outline, 12 màu.",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/featured-icon",
+      "files": [
+        {
+          "path": "registry/healing/ui/featured-icon.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "dialog",
       "type": "registry:ui",
       "title": "Dialog",
