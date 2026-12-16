@@ -4320,6 +4320,18 @@ export const DOC_SECTIONS: readonly DocSection[] = [
   {
     "page": "Select",
     "href": "/docs/components/select",
+    "id": "inline",
+    "title": "Inline select"
+  },
+  {
+    "page": "Select",
+    "href": "/docs/components/select",
+    "id": "compact",
+    "title": "Compact select"
+  },
+  {
+    "page": "Select",
+    "href": "/docs/components/select",
     "id": "states",
     "title": "Khoá, chỉ đọc, lỗi"
   },

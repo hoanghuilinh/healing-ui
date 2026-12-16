@@ -99,10 +99,10 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 | 5 | Native select | không có | registry/healing/ui/native-select.tsx | Xong ([bảng](mapping/native-select.md)) | Không cần (Figma không có set, dùng khung Select) | Xong | Aligned | Thẻ select của trình duyệt, khung như Select |
 | 5 | Multi-select | [12206:577041](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=12206-577041) | registry/healing/ui/combobox.tsx | Xong ([bảng](mapping/combobox.md)) | Chưa | Xong | Aligned | Trùng Combobox multiple; gộp set chờ Linh; CS-075 |
 | 5 | Combobox | [16826:15221](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=16826-15221) | registry/healing/ui/combobox.tsx | Xong ([bảng](mapping/combobox.md)) | Chưa | Xong | Aligned | Phần con theo shadcn; chip xuống dòng; CS-075 |
-| 5 | Inline select | [14485:92421](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=14485-92421) | registry/healing/ui/inline-select.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 5 | Inline select | [14485:92421](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=14485-92421) | registry/healing/ui/select.tsx (`SelectTrigger variant="inline"`) | Xong ([bảng](mapping/select.md)) | Xong (CS-094: dòng Code) | Xong | Aligned | size sm, md; type country chờ bộ cờ |
 | 5 | Select menu | [14500:40322](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=14500-40322) | registry/healing/ui/select-menu.tsx | Chưa | Chưa | Chưa | Planned |  |
-| 5 | Compact select | [14485:92143](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=14485-92143) | registry/healing/ui/compact-select.tsx | Chưa | Chưa | Chưa | Planned |  |
-| 5 | Compact select for input | [14485:92360](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=14485-92360) | registry/healing/ui/compact-select-for-input.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 5 | Compact select | [14485:92143](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=14485-92143) | registry/healing/ui/select.tsx (`SelectTrigger variant="compact"`) | Xong ([bảng](mapping/select.md)) | Xong (CS-094: dòng Code) | Xong | Aligned | size xs, sm, md; type icon, basic; country chờ bộ cờ |
+| 5 | Compact select for input | [14485:92360](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=14485-92360) | registry/healing/ui/input-group.tsx (Select trong `InputGroupAddon`) | Xong ([bảng](mapping/input-group.md)) | Xong (CS-094: dòng Code) | Xong | Aligned | Mục Dropdown trang Input group (#77) |
 
 ### Trang Input ([85:1269](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=85-1269))
 

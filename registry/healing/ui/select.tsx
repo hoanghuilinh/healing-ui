@@ -66,24 +66,82 @@ const selectTriggerVariants = cva(
 )
 
 /** Ô bấm mở menu: giá trị (SelectValue), icon lỗi khi Field lỗi, mũi tên xuống. Rộng 100% khung cha. */
-function SelectTrigger({ className, children, ...props }: SelectPrimitive.Trigger.Props) {
+// Figma Inline select (14485:92421): trong câu văn, tiêu đề; không khung, chữ text-primary, chevron 16.
+// sm cao 20 Text sm, icon 16; md cao 24 Text md, icon 20. focused: vòng focus-ring; mở: chevron fg-brand-primary.
+const INLINE_BASE = [
+  "inline-flex w-auto min-w-0 cursor-pointer items-center gap-xxs rounded-xs text-left text-primary outline-none select-none",
+  "focus-visible:bg-primary focus-visible:shadow-focus-ring",
+  "hover:[&_[data-slot=select-icon]]:text-fg-quaternary-hover data-popup-open:[&_[data-slot=select-icon]]:text-fg-brand-primary",
+  "data-disabled:cursor-not-allowed data-disabled:opacity-50 data-disabled:[&_[data-slot=select-value]]:text-placeholder",
+  "[&_[data-slot=select-value]]:flex-none [&_[data-slot=select-value]_svg]:text-fg-quaternary [&>svg]:shrink-0 [&>svg]:text-fg-quaternary",
+]
+const INLINE_SIZE: Record<SelectSize, string> = {
+  xs: "h-5 text-sm [&>svg]:mr-xxs [&>svg:not([class*='size-'])]:size-4 [&_[data-slot=select-value]]:gap-xs [&_[data-slot=select-value]_svg:not([class*='size-'])]:size-4",
+  sm: "h-5 text-sm [&>svg]:mr-xxs [&>svg:not([class*='size-'])]:size-4 [&_[data-slot=select-value]]:gap-xs [&_[data-slot=select-value]_svg:not([class*='size-'])]:size-4",
+  md: "h-6 text-md [&>svg]:mr-xs [&>svg:not([class*='size-'])]:size-5 [&_[data-slot=select-value]]:gap-sm [&_[data-slot=select-value]_svg:not([class*='size-'])]:size-5",
+  lg: "h-6 text-md [&>svg]:mr-xs [&>svg:not([class*='size-'])]:size-5 [&_[data-slot=select-value]]:gap-sm [&_[data-slot=select-value]_svg:not([class*='size-'])]:size-5",
+}
+
+// Figma Compact select (14485:92143): ô thu gọn chỉ icon, cờ hoặc chữ ngắn; chữ Text sm, icon và chevron 20.
+// xs 32 (đệm 6, khe 2, bo 8) · sm 36 (đệm 8, khe 4, bo 8) · md 40 (đệm 10, khe 4, bo 10); chỉ có chữ thì lề trái 10, 12, 12.
+// Chỉ icon: đặt icon trước <SelectValue className="sr-only" /> để trình đọc vẫn đọc giá trị.
+// hover: nền bg-primary_hover, viền border-control_hover; focused: focus-ring; lỗi chỉ đổi viền (ô hẹp, chữ lỗi ở ô cha).
+const COMPACT_BASE = [
+  "flex w-auto shrink-0 cursor-pointer items-center bg-primary text-left text-sm text-primary shadow-xs outline-none select-none",
+  "inset-ring inset-ring-(--color-border-control) transition-[box-shadow,background-color] duration-100 motion-reduce:transition-none",
+  "hover:bg-primary-hover hover:inset-ring-(--color-border-control-hover)",
+  "focus-visible:shadow-focus-ring data-popup-open:shadow-focus-ring",
+  "data-invalid:inset-ring-(--color-border-error) aria-invalid:inset-ring-(--color-border-error)",
+  "data-disabled:cursor-not-allowed data-disabled:opacity-50 data-disabled:hover:bg-primary",
+  "hover:[&_[data-slot=select-icon]]:text-fg-quaternary-hover [&_[data-slot=select-icon]_svg]:size-5",
+  "[&_[data-slot=select-value]]:flex-none [&_[data-slot=select-value]_svg:not([class*='size-'])]:size-5",
+  "[&>svg]:shrink-0 [&>svg]:text-fg-quaternary [&>svg:not([class*='size-'])]:size-5 data-[filled]:[&>svg]:text-fg-primary",
+]
+const COMPACT_SIZE: Record<SelectSize, string> = {
+  xs: "h-(--control-height-xs) gap-xxs rounded-md p-sm [&:not(:has(>svg,>img,[data-slot=select-value]_svg))]:pl-lg",
+  sm: "h-(--control-height-sm) gap-xs rounded-md p-md [&:not(:has(>svg,>img,[data-slot=select-value]_svg))]:pl-xl",
+  md: "h-(--control-height-md) gap-xs rounded-lg p-lg [&:not(:has(>svg,>img,[data-slot=select-value]_svg))]:pl-xl",
+  lg: "h-(--control-height-md) gap-xs rounded-lg p-lg [&:not(:has(>svg,>img,[data-slot=select-value]_svg))]:pl-xl",
+}
+
+type SelectTriggerProps = SelectPrimitive.Trigger.Props & {
+  /**
+   * default: ô chọn trong form · inline: trong câu văn, tiêu đề (Figma Inline select; size sm, md) ·
+   * compact: ô thu gọn chỉ icon, cờ hoặc chữ ngắn, cần aria-label (Figma Compact select; size xs, sm, md).
+   */
+  variant?: "default" | "inline" | "compact"
+}
+
+function SelectTrigger({ className, children, variant = "default", ...props }: SelectTriggerProps) {
   const size = React.useContext(SelectSizeContext)
+  const variantClass =
+    variant === "inline"
+      ? cn(INLINE_BASE, INLINE_SIZE[size])
+      : variant === "compact"
+        ? cn(COMPACT_BASE, COMPACT_SIZE[size])
+        : selectTriggerVariants({ size })
   return (
     <SelectPrimitive.Trigger
       data-slot="select-trigger"
       data-size={size}
-      className={cn(selectTriggerVariants({ size }), "group/select-trigger", className)}
+      data-variant={variant}
+      className={cn(variantClass, "group/select-trigger", className)}
       {...props}
     >
       {children}
-      <CircleWarningIcon
-        aria-hidden="true"
-        data-slot="select-error-icon"
-        className="hidden size-4 shrink-0 text-fg-error-secondary group-data-invalid/select-trigger:block group-aria-invalid/select-trigger:block"
-      />
+      {variant === "default" && (
+        <CircleWarningIcon
+          aria-hidden="true"
+          data-slot="select-error-icon"
+          className="hidden size-4 shrink-0 text-fg-error-secondary group-data-invalid/select-trigger:block group-aria-invalid/select-trigger:block"
+        />
+      )}
       <SelectPrimitive.Icon
         data-slot="select-icon"
-        className={cn("flex shrink-0 text-fg-quaternary", size === "lg" ? "[&_svg]:size-5" : "[&_svg]:size-4")}
+        className={cn(
+          "flex shrink-0 text-fg-quaternary",
+          variant === "compact" ? "" : size === "lg" && variant === "default" ? "[&_svg]:size-5" : "[&_svg]:size-4"
+        )}
       >
         <ChevronDownIcon aria-hidden="true" />
       </SelectPrimitive.Icon>
@@ -251,4 +309,4 @@ export {
   SelectValue,
   selectTriggerVariants,
 }
-export type { SelectContentProps, SelectItemProps, SelectProps, SelectSize }
+export type { SelectContentProps, SelectItemProps, SelectProps, SelectSize, SelectTriggerProps }
