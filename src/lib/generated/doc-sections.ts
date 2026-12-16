@@ -2194,6 +2194,102 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Trong form"
   },
   {
+    "page": "Segmented control",
+    "href": "/docs/components/segmented-control",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Segmented control",
+    "href": "/docs/components/segmented-control",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Segmented control",
+    "href": "/docs/components/segmented-control",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Segmented control",
+    "href": "/docs/components/segmented-control",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Segmented control",
+    "href": "/docs/components/segmented-control",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Segmented control",
+    "href": "/docs/components/segmented-control",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Segmented control",
+    "href": "/docs/components/segmented-control",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Segmented control",
+    "href": "/docs/components/segmented-control",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Segmented control",
+    "href": "/docs/components/segmented-control",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Segmented control",
+    "href": "/docs/components/segmented-control",
+    "id": "basic",
+    "title": "Cơ bản"
+  },
+  {
+    "page": "Segmented control",
+    "href": "/docs/components/segmented-control",
+    "id": "size",
+    "title": "Size"
+  },
+  {
+    "page": "Segmented control",
+    "href": "/docs/components/segmented-control",
+    "id": "icon",
+    "title": "Icon và chỉ icon"
+  },
+  {
+    "page": "Segmented control",
+    "href": "/docs/components/segmented-control",
+    "id": "badge",
+    "title": "Count badge"
+  },
+  {
+    "page": "Segmented control",
+    "href": "/docs/components/segmented-control",
+    "id": "fill",
+    "title": "Chia đều bề ngang"
+  },
+  {
+    "page": "Segmented control",
+    "href": "/docs/components/segmented-control",
+    "id": "overlay",
+    "title": "Trên ảnh, video"
+  },
+  {
+    "page": "Segmented control",
+    "href": "/docs/components/segmented-control",
+    "id": "disabled",
+    "title": "Disabled"
+  },
+  {
     "page": "Select",
     "href": "/docs/components/select",
     "id": "installation",

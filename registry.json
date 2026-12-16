@@ -374,6 +374,26 @@
       ]
     },
     {
+      "name": "segmented-control",
+      "type": "registry:ui",
+      "title": "Segmented control",
+      "description": "Chọn đúng một trong 2 đến 5 lựa chọn trên một rãnh (role radiogroup, mũi tên đổi lựa chọn): size xs, sm, md, lg; type default, overlay, overlay-light; mục có icon, chỉ icon, Count badge.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/segmented-control",
+      "files": [
+        {
+          "path": "registry/healing/ui/segmented-control.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "radio-group",
       "type": "registry:ui",
       "title": "Radio group",

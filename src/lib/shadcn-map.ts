@@ -131,6 +131,11 @@ export const TOGGLE_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ["<Toggle><PinIcon /> Ghim</Toggle>", "<Toggle iconLeading={<PinIcon />}>Ghim</Toggle>", "iconLeading, iconTrailing như Button"],
 ]
 
+export const SEGMENTED_CONTROL_SHADCN_MAP: readonly ShadcnMapRow[] = [
+  ['<Tabs><TabsList><TabsTrigger value="day" /></TabsList></Tabs>', '<SegmentedControl><SegmentedControlItem value="day" /></SegmentedControl>', "shadcn không có; Tabs là chuyển khung nội dung, đây là chọn một (role radio)"],
+  ['<ToggleGroup value={["grid"]}>', '<SegmentedControl value="grid">', "Toggle group là aria-pressed, nhiều giá trị; Segmented control đúng một giá trị"],
+]
+
 export const TOGGLE_GROUP_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ['<ToggleGroup multiple>', '<ToggleGroup multiple>', "Giống nhau (Base UI)"],
   ['<ToggleGroup variant="outline" spacing={0}>', "(không có)", "Figma chỉ một kiểu, khe 4 px"],

@@ -1,0 +1,33 @@
+# Segmented control: ánh xạ Figma, shadcn và code
+
+Đọc [Segmented control 18271:273](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18271-273) (12 biến thể: `size` xs · sm · md · lg, `type` default · overlay · overlay-light; `showLabel`, slot `items`) và [Segmented control item 15671:161](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=15671-161) (192 biến thể: `size`, `selected`, `state`, `iconOnly`, `type`; `label`, `showIcon`, `icon`, `showBadge`, `accessibleLabel`). shadcn không có component này (đọc Tabs, Toggle group bản Base UI ngày 16/12/2026). Claude tự duyệt theo A13.
+
+## Đo từ Figma
+
+- Rãnh: padding 2, cách 2, viền 1, bo Segmented control/radius (10; Ultra rounded tròn). default: bg-secondary, border-secondary. overlay: bg-overlay-control, border-overlay, Overlay/backdrop-blur. overlay-light: bg-overlay-control-light.
+- Mục: cao 26, 30, 34, 38 (thanh 32 đến 44), padding ngang 6 (xs), 8 (sm), 10 (md, lg), cách 4, rộng tối thiểu 80, bo radius-item (7). Chữ Text sm (lg: Text md) Medium text-quaternary; icon 16 (xs, sm), 20 (md, lg) fg-quaternary.
+- hover: bg-primary_hover, text-secondary_hover. selected: bg-primary, viền 1 border-secondary, shadow-sm, chữ Semibold text-secondary; selected hover bg-primary_hover. focused: focus-ring (selected: focus-ring-shadow-sm). disabled: text-disabled.
+- overlay: chữ text-white; hover bg-overlay-control_hover; selected bg-overlay-control-light_pressed, chữ text-black, shadow-xs. overlay-light: chữ text-black; hover bg-overlay-control-light; selected như overlay.
+- iconOnly: mục vuông bằng chiều cao, chữ ẩn, cần accessibleLabel và Tooltip.
+- A11y Figma: role=radiogroup có tên, mục role=radio aria-checked; mũi tên đổi, Tab vào mục chọn.
+
+## Ánh xạ
+
+| Figma | shadcn | Code | Ghi chú |
+|---|---|---|---|
+| Segmented control | (không có) | `SegmentedControl` (Base UI RadioGroup) | value, defaultValue, onValueChange như Radio group. |
+| size | | `size` xs · sm · md · lg | Mặc định xs như Figma. |
+| type | | `type` default · overlay · overlay-light | |
+| showLabel | | `Label` id + `aria-labelledby` | Hoặc Field. |
+| Segmented control item | | `SegmentedControlItem` (Base UI Radio) | |
+| selected | | value của nhóm | |
+| state | | (CSS) | hover, focus-visible, data-disabled. |
+| iconOnly | | `iconOnly` + aria-label | |
+| showIcon, icon | | icon làm con | |
+| showBadge | | `CountBadge` làm con | Số đặt vào aria-label của mục. |
+
+## Khác (có lý do)
+
+- Không theo shadcn vì shadcn không có; tách khỏi Toggle group (aria-pressed, nhiều giá trị) và Tabs (chuyển khung nội dung) theo luật A1b (khác vai trò ARIA).
+- Mục mặc định flex-1 với min 80: rãnh ôm nội dung thì mục ôm chữ; rãnh w-full thì chia đều (Figma đặt Fill cho cả hai).
+- overlay hover, selected dùng token đầy đủ (Figma thêm opacity 0.7, 0.8 trên fill); lệch rất nhỏ.
