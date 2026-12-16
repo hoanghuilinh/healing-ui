@@ -1,0 +1,49 @@
+import { expect, test } from "@playwright/test"
+
+// Table (docs/mapping/table.md): cao ô theo size Figma, tiêu đề th scope col, sắp xếp có aria-sort, chọn hàng có
+// aria-selected và nền bg-selected, chọn tất cả lưng chừng, khung cuộn có tên.
+
+const PAGE = "/docs/components/table"
+
+test("table: cỡ, tiêu đề, khung cuộn", async ({ page }) => {
+  await page.goto(PAGE)
+  const heights: Record<string, [number, number]> = { xs: [32, 48], sm: [40, 64], md: [44, 72] }
+  for (const [size, [head, cell]] of Object.entries(heights)) {
+    const table = page.getByRole("table", { name: `Hoá đơn, cỡ ${size}` })
+    expect((await table.getByRole("columnheader").first().boundingBox())!.height).toBe(head)
+    expect((await table.getByRole("cell").first().boundingBox())!.height).toBe(cell)
+  }
+  await expect(page.getByRole("table", { name: "Hoá đơn", exact: true }).getByRole("columnheader").first()).toHaveAttribute(
+    "scope",
+    "col"
+  )
+  await expect(page.getByRole("region", { name: "Hoá đơn", exact: true })).toHaveAttribute("tabindex", "0")
+  const radius = await page
+    .getByRole("region", { name: "Hoá đơn", exact: true })
+    .evaluate((el) => getComputedStyle(el.parentElement!).borderRadius)
+  expect(radius).toBe("12px")
+})
+
+test("table: chọn hàng và sắp xếp", async ({ page }) => {
+  await page.goto(PAGE)
+  const table = page.getByRole("table", { name: "Thành viên nhóm" })
+  const all = table.getByRole("checkbox", { name: "Chọn tất cả" })
+  await expect(all).toHaveAttribute("aria-checked", "mixed")
+  const chi = table.getByRole("row").filter({ hasText: "Lê Chi" })
+  await expect(chi).toHaveAttribute("aria-selected", "true")
+  const bg = await chi.evaluate((el) => getComputedStyle(el).backgroundColor)
+  expect(bg).not.toBe("rgba(0, 0, 0, 0)")
+
+  await all.click()
+  await expect(all).toHaveAttribute("aria-checked", "true")
+  await expect(table.locator("tbody tr[aria-selected=true]")).toHaveCount(4)
+
+  const head = table.getByRole("columnheader", { name: "Số việc" })
+  await expect(head).toHaveAttribute("aria-sort", "none")
+  await head.getByRole("button").click()
+  await expect(head).toHaveAttribute("aria-sort", "descending")
+  await expect(table.locator("tbody tr").first()).toContainText("Lê Chi")
+  await head.getByRole("button").click()
+  await expect(head).toHaveAttribute("aria-sort", "ascending")
+  await expect(table.locator("tbody tr").first()).toContainText("Trần Bình")
+})

@@ -741,6 +741,26 @@
       ]
     },
     {
+      "name": "table",
+      "type": "registry:ui",
+      "title": "Table",
+      "description": "Bảng tĩnh dùng thẻ table: Table (size xs, sm, md; rowStyle divider, striped; framed; khung cuộn ngang có tên), TableHeader, TableBody, TableFooter, TableRow (selected), TableHead (sort, onSort, icon), TableCell, TableCaption.",
+      "dependencies": [
+        "@healing-icons/react"
+      ],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/table",
+      "files": [
+        {
+          "path": "registry/healing/ui/table.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "toggle",
       "type": "registry:ui",
       "title": "Toggle",

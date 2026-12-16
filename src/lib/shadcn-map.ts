@@ -185,6 +185,13 @@ export const STEPS_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ["(không có)", '<Steps layout="vertical" indicator="number" size="md">', "5 layout, 3 kiểu chỉ báo, 2 cỡ theo Figma"],
 ]
 
+export const TABLE_SHADCN_MAP: readonly ShadcnMapRow[] = [
+  ["<Table>", '<Table size="md" rowStyle="divider">', "Thêm size, rowStyle, framed theo Figma"],
+  ["<TableHead>", '<TableHead sort="ascending" onSort={...}>', "Cột sắp xếp: aria-sort, nút có mũi tên"],
+  ['<TableRow data-state="selected">', "<TableRow selected>", "Nền bg-selected, aria-selected"],
+  ["TableHeader, TableBody, TableFooter, TableCell, TableCaption", "Giống", "Cùng tên, cùng thẻ HTML"],
+]
+
 export const TOGGLE_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ['<Toggle aria-label="In đậm"><BoldIcon /></Toggle>', '<Toggle icon={<TextBoldIcon />} accessibleLabel="In đậm" />', "Chỉ có icon: nút vuông, tự có tooltip (như Icon button)"],
   ['<Toggle size="sm">', '<Toggle size="sm">', "Có size xs, sm, md, lg như Button; shadcn sm, default, lg"],
