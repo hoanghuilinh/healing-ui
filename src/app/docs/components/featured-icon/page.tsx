@@ -55,7 +55,7 @@ export default function FeaturedIconPage() {
   return (
     <ComponentDoc
       slug="featured-icon"
-      status="Aligned"
+      status="Stable"
       figmaNodeId="1102-5338"
       description={
         <p>

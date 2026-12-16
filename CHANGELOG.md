@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 16/12/2026
 
+- **Featured icon** Stable (trang so Figma và code 9 hàng, Claude tự duyệt theo A13): modern-neue bỏ vòng viền tô nhầm màu chữ. Từ đây mọi thay đổi ghi ở đây.
 - Figma CS-061: dòng `Code:` cho Alert dialog. `docs/figma-doc-links.json` 47 link.
 - **Alert dialog** Aligned (`@healing/alert-dialog`, Claude tự duyệt theo A13): `AlertDialog` (Base UI AlertDialog, role alertdialog, bấm ngoài không đóng), `AlertDialogTrigger`, `AlertDialogContent` (`alignment` horizontal · vertical, `size` như Dialog, không có nút X), `AlertDialogHeader` (`type` information · error · warning · success · icon-neutral dùng Featured icon, `icon`), `AlertDialogTitle`, `AlertDialogDescription`, `AlertDialogFooter`, `AlertDialogCancel`, `AlertDialogAction`.
 - **Dialog** (sửa trước khi phát hành): DialogFooter ngang để nút ôm chữ, canh phải như Figma Dialog footer basic (trước giãn đều).

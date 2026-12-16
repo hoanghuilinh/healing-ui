@@ -187,9 +187,9 @@ const COLOR: Record<
 // Figma effect style Featured icon/halo-*: bảy lớp bóng 4% màu của icon.
 const HALO_SHADOW =
   "shadow-[inset_0_-1px_1px_-0.5px_var(--fi-halo),0_48px_48px_-24px_var(--fi-halo),0_24px_24px_-12px_var(--fi-halo),0_12px_12px_-6px_var(--fi-halo),0_6px_6px_-3px_var(--fi-halo),0_3px_3px_-1.5px_var(--fi-halo),0_1px_1px_0.5px_var(--fi-halo),0_0_0_1px_var(--fi-halo)] [--fi-halo:color-mix(in_srgb,var(--fi-shadow)_4%,transparent)]"
-// modern-neue: bóng cố định của Figma (đen 10%, 3%), viền border-secondary-alt.
+// modern-neue: bóng cố định của Figma (đen 10%, 3%). Viền border-secondary-alt mờ 10% của Figma (gần 1%) bỏ qua.
 const NEUE_SHADOW =
-  "shadow-[0_1px_2px_color-mix(in_srgb,var(--color-black)_10%,transparent),0_3px_3px_color-mix(in_srgb,var(--color-black)_10%,transparent),1px_8px_5px_color-mix(in_srgb,var(--color-black)_3%,transparent),inset_0_-2px_2px_color-mix(in_srgb,var(--color-black)_10%,transparent)] outline outline-border-secondary-alt"
+  "shadow-[0_1px_2px_color-mix(in_srgb,var(--color-black)_10%,transparent),0_3px_3px_color-mix(in_srgb,var(--color-black)_10%,transparent),1px_8px_5px_color-mix(in_srgb,var(--color-black)_3%,transparent),inset_0_-2px_2px_color-mix(in_srgb,var(--color-black)_10%,transparent)]"
 
 type FeaturedIconProps = Omit<React.ComponentProps<"span">, "color" | "children"> & {
   /** Mặc định md (40). Figma mặc định xs; thường dùng md. */

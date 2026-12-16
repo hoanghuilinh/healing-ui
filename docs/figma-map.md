@@ -12,7 +12,7 @@ Cập nhật bảng khi Figma thêm, xoá, đổi tên component (chạy lại i
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
-| 7 | Featured icon | [1102:5338](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1102-5338) | registry/healing/ui/featured-icon.tsx | Xong ([bảng](mapping/featured-icon.md)) | Chưa | Xong | Aligned | type emoji chưa làm (A3 cấm emoji làm icon, chờ Linh) |
+| 7 | Featured icon | [1102:5338](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1102-5338) | registry/healing/ui/featured-icon.tsx | Xong ([bảng](mapping/featured-icon.md)) | Xong (CS-060: dòng Code) | Xong | Stable | type emoji chưa làm (A3 cấm emoji làm icon, chờ Linh); trang so 5W4EJgefw7gicSr6uvLreZ |
 | Không | Flag | [16200:83061](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=16200-83061) | Không | Chưa | Chưa | Chưa | Planned |  |
 | Không | Social icon | [1457:244804](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1457-244804) | Không | Chưa | Chưa | Chưa | Planned |  |
 | Không | Payment method icon | [1142:83268](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1142-83268) | Không | Chưa | Chưa | Chưa | Planned |  |

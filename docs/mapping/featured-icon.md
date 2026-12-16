@@ -8,7 +8,7 @@
 - soft: nền utility-*-100, icon utility-*-600.
 - solid: nền utility-*-600, icon utility-*-50, viền gradient trắng 12% → 0 dày 2 (như Button primary), shadow-xs-skeuomorphic.
 - modern: nền bg-primary, viền border-primary 1, shadow-xs-skeuomorphic, icon utility-*-600.
-- modern-neue: khung bg-primary_alt viền border-primary; đĩa trong nhỏ hơn 6 (xs) hoặc 8, viền ngoài border-secondary_alt, bốn lớp bóng đen cố định (10%, 10%, 3%, trong 10%).
+- modern-neue: khung bg-primary_alt viền border-primary; đĩa trong nhỏ hơn 6 (xs) hoặc 8, viền ngoài border-secondary_alt mờ 10% (code bỏ, gần như không thấy), bốn lớp bóng đen cố định (10%, 10%, 3%, trong 10%).
 - gradient: vòng nền utility-*-50 viền utility-*-200, mask toả tròn (đậm tới 72%, mép 35%); đĩa trong utility-*-600 18 · 24 · 28 · 32 · 36 · 52, icon 12 · 16 · 16 · 20 · 20 · 28.
 - halo: nền gradient dọc utility-*-600 → 50 mờ 10%; đĩa bg-primary như gradient (2xl 56), effect style Featured icon/halo-* (bảy lớp, màu Shadow/4 4%).
 - outline: vòng ngoài bằng khung, vòng trong 18 · 24 · 30 · 36 · 42 · 60, nét 2 utility-*-600, mờ 10% và 30%.
@@ -30,3 +30,7 @@
 
 - halo: biến Shadow/4 (collection 1. Brand) chưa xuất sang token; code dùng màu icon 4% cho bảy lớp bóng.
 - modern-neue: bóng đen cố định viết bằng color-mix trên --color-black (Figma không gắn biến).
+
+## Lên Stable (16/12/2026)
+
+Trang so Figma và code 9 hàng (7 type, 6 size của 5 type, 12 màu của 3 type): https://claude.ai/artifact/5W4EJgefw7gicSr6uvLreZ. Khớp; lệch nhỏ: bóng modern-neue cỡ lớn bên Figma đậm hơn một chút. Bỏ viền border-secondary_alt mờ 10% của đĩa modern-neue (code tô nhầm màu chữ). Claude tự duyệt theo A13.
