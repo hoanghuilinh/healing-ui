@@ -2146,6 +2146,78 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Với Next Link"
   },
   {
+    "page": "List",
+    "href": "/docs/components/list",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "List",
+    "href": "/docs/components/list",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "List",
+    "href": "/docs/components/list",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "List",
+    "href": "/docs/components/list",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "List",
+    "href": "/docs/components/list",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "List",
+    "href": "/docs/components/list",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "List",
+    "href": "/docs/components/list",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "List",
+    "href": "/docs/components/list",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "List",
+    "href": "/docs/components/list",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "List",
+    "href": "/docs/components/list",
+    "id": "basic",
+    "title": "Danh sách cài đặt"
+  },
+  {
+    "page": "List",
+    "href": "/docs/components/list",
+    "id": "size",
+    "title": "Size và hai dòng"
+  },
+  {
+    "page": "List",
+    "href": "/docs/components/list",
+    "id": "actions",
+    "title": "Hành động"
+  },
+  {
     "page": "Menu",
     "href": "/docs/components/menu",
     "id": "installation",

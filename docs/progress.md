@@ -7,6 +7,7 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 - #97 `claude/accordion`: Accordion Aligned (code, docs, test 2), Figma CS-068. Đã gộp main (có #96). Kế tiếp: CI, merge.
 - Nhánh `claude/card` (xếp trên accordion): Card Aligned (code, docs, test 2), PR #98, Figma CS-069 xong. Kế tiếp: merge sau #97.
 - Nhánh `claude/slider` (xếp trên card): Slider Aligned (code, docs, test 2), PR #99, Figma CS-070 xong. Kế tiếp: merge sau #98.
+- Nhánh `claude/list` (xếp trên slider): List Aligned (code, docs, test 2). Kế tiếp: PR, Figma CS-071, merge sau #99.
 
 ## Chuỗi đã xong
 

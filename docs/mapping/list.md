@@ -1,0 +1,31 @@
+# List: ánh xạ Figma, shadcn và code
+
+Đọc [List item 15672:121](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=15672-121) (`size` sm · md, `lines` one · two, `selected`, `state` default · hover · focused · active · disabled; `showLeading` + slot leading, `showValue` + value, `showActions` + slot actions, `showTrailing` + trailing; title, description) và shadcn Item bản Base UI ngày 17/12/2026. Claude tự duyệt theo A13.
+
+## Đo từ Figma
+
+- sm: cao 40 (hai dòng 50), padding 6 10, khoảng cách 10, bo 8; tiêu đề Text sm Medium, mô tả Text xs, icon đầu 16.
+- md: cao 48 (hai dòng 62), padding 8 10; tiêu đề Text md Medium, mô tả Text sm, icon đầu 20.
+- Tiêu đề text-primary, mô tả text-tertiary cách 2; giá trị Text sm (md) Regular text-tertiary; chevron cuối 20; icon fg-quaternary.
+- hover bg-primary_hover, active bg-primary_pressed, focused focus-ring. selected: bg-selected, tiêu đề Semibold text-brand-secondary, icon fg-tertiary. disabled: chữ text-disabled, icon fg-disabled.
+- Hành động: 2 Icon button tertiary (2xs ở sm, xs ở md), khoảng cách 4.
+
+## Ánh xạ
+
+| Figma | shadcn | Code | Ghi chú |
+|---|---|---|---|
+| (khung chứa) | `ItemGroup` | `List` `size` | ul role list. |
+| List item | `Item` | `ListItem` `render`, `selected`, `disabled` | li bao ngoài; dòng là div, a hoặc button. |
+| size | `size` default · sm · xs | `size` sm · md (ở List) | Một danh sách một cỡ. |
+| lines | (không) | có hay không `ListItemDescription` | |
+| showLeading + leading | `ItemMedia` | `ListItemMedia` | |
+| title, description | `ItemTitle`, `ItemDescription` | `ListItemTitle`, `ListItemDescription` | Bọc trong `ListItemContent`. |
+| showValue + value | (không) | `ListItemValue` | Phần con mới. |
+| showActions, showTrailing | `ItemActions` | `ListItemActions` | Chung một phần con. |
+| state hover, focused, active | (CSS) | CSS, chỉ dòng có render | |
+
+## Khác (có lý do)
+
+- Tên List thay Item (luật tên 2: M3, Ant, HIG gọi List; "Item" quá chung khi tìm).
+- Không có variant outline, muted của shadcn Item: Figma đặt List item trong Card.
+- Chưa làm: Content label (17187:320), Cell (iOS).
