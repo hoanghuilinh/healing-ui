@@ -91,6 +91,9 @@
     { "id": "13845:91743", "name": "Scroll area", "path": "/docs/components/scroll-area" },
     { "id": "1106:66757", "name": "Input OTP", "path": "/docs/components/input-otp" },
     { "id": "1234:243", "name": "Code block", "path": "/docs/components/code-block" },
-    { "id": "16828:2473", "name": "Steps", "path": "/docs/components/steps" }
+    { "id": "16828:2473", "name": "Steps", "path": "/docs/components/steps" },
+    { "id": "1227:110587", "name": "Table", "path": "/docs/components/table" },
+    { "id": "1222:107305", "name": "Table cell", "path": "/docs/components/table" },
+    { "id": "1221:107933", "name": "Table header cell", "path": "/docs/components/table" }
   ]
 }

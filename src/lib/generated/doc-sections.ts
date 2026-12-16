@@ -4468,6 +4468,84 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Khoá và lỗi"
   },
   {
+    "page": "Table",
+    "href": "/docs/components/table",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Table",
+    "href": "/docs/components/table",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Table",
+    "href": "/docs/components/table",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Table",
+    "href": "/docs/components/table",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Table",
+    "href": "/docs/components/table",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Table",
+    "href": "/docs/components/table",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Table",
+    "href": "/docs/components/table",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Table",
+    "href": "/docs/components/table",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Table",
+    "href": "/docs/components/table",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Table",
+    "href": "/docs/components/table",
+    "id": "basic",
+    "title": "Cơ bản"
+  },
+  {
+    "page": "Table",
+    "href": "/docs/components/table",
+    "id": "selectable",
+    "title": "Chọn hàng và sắp xếp"
+  },
+  {
+    "page": "Table",
+    "href": "/docs/components/table",
+    "id": "striped",
+    "title": "Striped"
+  },
+  {
+    "page": "Table",
+    "href": "/docs/components/table",
+    "id": "size",
+    "title": "Size"
+  },
+  {
     "page": "Tabs",
     "href": "/docs/components/tabs",
     "id": "installation",

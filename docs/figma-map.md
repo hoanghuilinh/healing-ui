@@ -330,9 +330,9 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
-| 6 | Table | [1227:110587](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1227-110587) | registry/healing/ui/table.tsx | Chưa | Chưa | Chưa | Planned |  |
-| 6 | Table cell | [1222:107305](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1222-107305) | registry/healing/ui/table-cell.tsx | Chưa | Chưa | Chưa | Planned |  |
-| 6 | Table header cell | [1221:107933](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1221-107933) | registry/healing/ui/table-header-cell.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 6 | Table | [1227:110587](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1227-110587) | registry/healing/ui/table.tsx | Xong ([bảng](mapping/table.md)) | Xong (CS-087: dòng Code) | Xong | Aligned | Table, TableHeader, TableBody, TableFooter, TableRow (selected), TableCaption; size, rowStyle, framed |
+| 6 | Table cell | [1222:107305](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1222-107305) | registry/healing/ui/table.tsx (TableCell) | Xong ([bảng](mapping/table.md)) | Xong (CS-087: dòng Code) | Xong | Aligned | 25 type là nội dung đặt trong TableCell |
+| 6 | Table header cell | [1221:107933](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1221-107933) | registry/healing/ui/table.tsx (TableHead) | Xong ([bảng](mapping/table.md)) | Xong (CS-087: dòng Code) | Xong | Aligned | TableHead sort, onSort, icon; cột số text-right |
 | 6 | Table cell editor | [13806:22078](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=13806-22078) | registry/healing/ui/table-cell-editor.tsx | Chưa | Chưa | Chưa | Planned |  |
 | 6 | Table cell lead action | [9400:570197](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=9400-570197) | registry/healing/ui/table-cell-lead-action.tsx | Chưa | Chưa | Chưa | Planned |  |
 

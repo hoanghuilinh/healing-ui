@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 17/12/2026
 
+- **Table** Aligned (`@healing/table`, Claude tự duyệt theo A13): `Table` (`size` xs, sm, md; `rowStyle` divider, striped; `framed`; khung cuộn có tên), `TableHeader`, `TableBody`, `TableFooter`, `TableRow` (`selected`), `TableHead` (`sort`, `onSort`, `icon`), `TableCell`, `TableCaption`.
 - **Steps** Aligned (`@healing/steps`, Claude tự duyệt theo A13): `Steps` (ol; `layout` horizontal, vertical, line, inline, minimal; `indicator` dot, number, icon; `size` sm, md; `current`), `Step` (`title`, `description`, `status`, `icon`, nội dung con).
 - **Code block** Aligned (`@healing/code-block`, Claude tự duyệt theo A13): `CodeBlock` (`variant` horizontal có số dòng, vertical; `collapsible` che mờ và nút Xem thêm; `copyButton`, `actions`; tô cú pháp nhẹ cho họ JavaScript, không thêm thư viện), `CodeBlockTabs` (tab npm, pnpm hoặc từng tệp), `CodeBlockCopyButton`.
 - **Native select** Aligned (`@healing/native-select`, Claude tự duyệt theo A13): thẻ select của trình duyệt, khung như Select; `NativeSelect` (`size` xs, sm, md, lg; lỗi qua aria-invalid hoặc Field), `NativeSelectOption`, `NativeSelectOptGroup`.

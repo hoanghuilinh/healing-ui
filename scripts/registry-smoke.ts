@@ -87,6 +87,10 @@ const SAMPLES: Record<string, { name: string; jsx: string }> = {
     name: "Step, Steps",
     jsx: '<Steps current={1}><Step title="Một" /><Step title="Hai" /></Steps>',
   },
+  table: {
+    name: "Table, TableBody, TableCell, TableHead, TableHeader, TableRow",
+    jsx: '<Table aria-label="Mẫu"><TableHeader><TableRow><TableHead>Tên</TableHead></TableRow></TableHeader><TableBody><TableRow><TableCell>An</TableCell></TableRow></TableBody></Table>',
+  },
   tag: {
     name: "Tag, TagGroup",
     jsx: '<TagGroup aria-label="Kỹ năng"><Tag>Figma</Tag><Tag count={3}>Thiết kế</Tag></TagGroup>',

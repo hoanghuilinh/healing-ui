@@ -1,0 +1,27 @@
+# Table: ánh xạ Figma, shadcn và code
+
+Đọc [Table 1227:110587](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1227-110587) (`example` 4, `breakpoint`, `rowStyle` divider · striped), [Table cell 1222:107305](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1222-107305) (`type` 25, `size` xs · sm · md, `state`, `selected`), [Table header cell 1221:107933](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1221-107933) (`size`, `checkbox`, `text`, `align`, icon) và shadcn Table bản Base UI ngày 17/12/2026. Claude tự duyệt theo A13.
+
+## Đo từ Figma
+
+- Khung: bo 12, nền bg-primary, viền border-secondary, đổ bóng xs. Ô cuối mỗi cột không kẻ dưới.
+- Tiêu đề: cao 32, 40, 44 (xs, sm, md), đệm ngang 16, khe 12, kẻ dưới border-secondary; chữ Text xs Semibold text-quaternary (hover text-tertiary); mũi tên 16 (arrow-up, arrow-down, chevron-expand-y).
+- Ô: cao 48, 64, 72, đệm ngang 16, kẻ dưới border-secondary; chữ Text sm, text-primary (dòng chính Medium, dòng phụ text-tertiary). number canh phải Regular. hover nền bg-secondary, selected nền bg-selected. striped: hàng lẻ bg-secondary.
+
+## Ánh xạ
+
+| Figma | shadcn | Code | Ghi chú |
+|---|---|---|---|
+| Table | `Table` | `Table size rowStyle framed` | |
+| (Column) | `TableRow` | `TableRow selected` | Figma dựng theo cột, code theo hàng như HTML. |
+| Table header cell | `TableHead` | `TableHead sort onSort icon` | align=right là className text-right. |
+| .Table header label arrow | (không) | `sort` ascending, descending, none | aria-sort trên th. |
+| Table cell (type) | `TableCell` | `TableCell` + nội dung | 25 type là Badge, Avatar, Progress, nút... đặt trong ô. |
+| Table cell lead action | (Checkbox trong ô) | `Checkbox` trong `TableCell` | |
+| showHeader, showFilterBar, showPagination | (không) | Data table (Blocks) | |
+| Table cell editor | (không) | Data table (Blocks) | role=grid khi sửa tại ô. |
+
+## Khác (có lý do)
+
+- Khung cuộn là role region có tabIndex và tên (theo aria-label của bảng): bảng rộng cuộn được bằng phím.
+- Viền khung vẽ ở lớp ::after: nền hàng chọn, sọc, chân bảng không che viền (bài học Input group).
