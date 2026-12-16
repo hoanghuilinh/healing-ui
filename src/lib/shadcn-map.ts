@@ -143,6 +143,13 @@ export const PROGRESS_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ["(không có)", '<Progress shape="circle" size="xs" />', "Vòng và nửa vòng (Figma Progress circle)"],
 ]
 
+export const TAG_SHADCN_MAP: readonly ShadcnMapRow[] = [
+  ['<Badge variant="outline">Figma</Badge>', '<Tag size="md">Figma</Tag>', "Tag riêng: hình chữ nhật bo nhẹ, giá trị gỡ được"],
+  ["(không có)", '<Tag onRemove={remove}>Figma</Tag>', "Nút X là button có tên \"Remove Figma\""],
+  ["(không có)", "<Tag count={12} />, <Tag invalid />", "Số đếm và giá trị sai theo Figma"],
+  ["(không có)", '<TagGroup aria-label="…">', "Danh sách tag (role list)"],
+]
+
 export const DRAWER_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ['<Sheet><SheetContent side="right">', '<Drawer side="right"><DrawerContent>', "Gộp Sheet và Drawer; side đặt ở Drawer (hướng vuốt)"],
   ["<Drawer> (vaul, đáy)", '<Drawer side="bottom">', "Base UI Drawer thay vaul"],
