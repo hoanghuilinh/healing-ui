@@ -51,6 +51,10 @@ const SAMPLES: Record<string, { name: string; jsx: string }> = {
     name: "Tabs, TabsList, TabsTrigger, TabsContent",
     jsx: '<Tabs defaultValue="a"><TabsList><TabsTrigger value="a">A</TabsTrigger></TabsList><TabsContent value="a">A</TabsContent></Tabs>',
   },
+  slider: {
+    name: "Slider",
+    jsx: '<Slider defaultValue={[20, 80]} thumbLabels={["Từ", "Đến"]} />',
+  },
   card: {
     name: "Card, CardHeader, CardTitle, CardContent",
     jsx: '<Card variant="elevated"><CardHeader><CardTitle>Tiêu đề</CardTitle></CardHeader><CardContent>Thân</CardContent></Card>',

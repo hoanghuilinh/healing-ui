@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 16/12/2026
 
+- **Slider** Aligned (`@healing/slider`, Claude tự duyệt theo A13): Base UI Slider; một núm (value số) hoặc khoảng (mảng hai số, `thumbLabels`), `size` sm, md; `tone` brand, neutral, overlay; `thumbStyle` ring, dot; `valueLabel` bottom, top-floating; `ticks`; `getValueText`. Slider field chưa làm.
 - **Card** Aligned (`@healing/card`, Claude tự duyệt theo A13): `Card` (`variant` outline, elevated, filled, plain, tinted, brand; `size` xs đến lg; `selected`, `interactive`), `CardHeader` (`divider`), `CardHeading`, `CardTitle` (`level`), `CardDescription`, `CardAction`, `CardContent`, `CardFooter`.
 - **Accordion** Aligned (`@healing/accordion`, Claude tự duyệt theo A13): `Accordion` (`type` divider, card, filled; `size` sm, md, lg; `multiple`), `AccordionItem`, `AccordionTrigger` (`icon`, `headingLevel`), `AccordionContent` (tự lùi theo icon đầu). Gộp hai set Figma Accordion và Accordion item.
 - **Collapsible** Aligned (`@healing/collapsible`, Claude tự duyệt theo A13): `Collapsible`, `CollapsibleTrigger`, `CollapsibleContent` (Base UI; trượt chiều cao, tắt khi giảm chuyển động). Figma không có set riêng.

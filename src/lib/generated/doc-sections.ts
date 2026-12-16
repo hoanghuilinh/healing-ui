@@ -2890,6 +2890,108 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Thử"
   },
   {
+    "page": "Slider",
+    "href": "/docs/components/slider",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Slider",
+    "href": "/docs/components/slider",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Slider",
+    "href": "/docs/components/slider",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Slider",
+    "href": "/docs/components/slider",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Slider",
+    "href": "/docs/components/slider",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Slider",
+    "href": "/docs/components/slider",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Slider",
+    "href": "/docs/components/slider",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Slider",
+    "href": "/docs/components/slider",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Slider",
+    "href": "/docs/components/slider",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Slider",
+    "href": "/docs/components/slider",
+    "id": "field",
+    "title": "Trong Field"
+  },
+  {
+    "page": "Slider",
+    "href": "/docs/components/slider",
+    "id": "range",
+    "title": "Khoảng (hai núm)"
+  },
+  {
+    "page": "Slider",
+    "href": "/docs/components/slider",
+    "id": "size",
+    "title": "Size"
+  },
+  {
+    "page": "Slider",
+    "href": "/docs/components/slider",
+    "id": "thumb-style",
+    "title": "Hình núm"
+  },
+  {
+    "page": "Slider",
+    "href": "/docs/components/slider",
+    "id": "value-label",
+    "title": "Nhãn giá trị"
+  },
+  {
+    "page": "Slider",
+    "href": "/docs/components/slider",
+    "id": "ticks",
+    "title": "Vạch chia"
+  },
+  {
+    "page": "Slider",
+    "href": "/docs/components/slider",
+    "id": "overlay",
+    "title": "Overlay"
+  },
+  {
+    "page": "Slider",
+    "href": "/docs/components/slider",
+    "id": "disabled",
+    "title": "Disabled"
+  },
+  {
     "page": "Spinner",
     "href": "/docs/components/spinner",
     "id": "installation",
