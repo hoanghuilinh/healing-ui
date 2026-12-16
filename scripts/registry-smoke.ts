@@ -53,7 +53,7 @@ const SAMPLES: Record<string, { name: string; jsx: string }> = {
   },
   tag: {
     name: "Tag, TagGroup",
-    jsx: '<TagGroup aria-label="Kỹ năng"><Tag onRemove={() => {}}>Figma</Tag><Tag count={3}>Thiết kế</Tag></TagGroup>',
+    jsx: '<TagGroup aria-label="Kỹ năng"><Tag>Figma</Tag><Tag count={3}>Thiết kế</Tag></TagGroup>',
   },
   drawer: {
     name: "Drawer, DrawerTrigger, DrawerContent, DrawerHeader, DrawerTitle, DrawerBody",
