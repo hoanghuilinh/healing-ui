@@ -1,0 +1,138 @@
+import type { Metadata } from "next"
+
+import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
+import { ComponentDoc } from "@/components/ComponentDoc"
+import { Section } from "@/components/DocSection"
+import { CODE_BLOCK_SHADCN_MAP } from "@/lib/shadcn-map"
+import { CodeBlock, CodeBlockTabs } from "@/registry/healing/ui/code-block"
+
+export const metadata: Metadata = { title: "Code block" }
+
+const SAMPLE = `// Tokens màu
+import { colors } from "@/lib/tokens"
+
+export const brand = {
+  primary: colors.blue[600],
+  label: "Healing UI",
+  radius: 12,
+}`
+
+const LONG = Array.from(
+  { length: 24 },
+  (_, i) => `export const step${i + 1} = { id: ${i + 1}, label: "Bước ${i + 1}" }`
+).join("\n")
+
+const INSTALL = [
+  { value: "pnpm", label: "pnpm", code: "pnpm dlx shadcn@latest add @healing/code-block" },
+  { value: "npm", label: "npm", code: "npx shadcn@latest add @healing/code-block" },
+  { value: "yarn", label: "yarn", code: "yarn dlx shadcn@latest add @healing/code-block" },
+  { value: "bun", label: "bun", code: "bunx --bun shadcn@latest add @healing/code-block" },
+] as const
+
+const PROPS = [
+  ["code", "mã hiển thị (chuỗi, bắt buộc)", ""],
+  ["language", "js, jsx, ts, tsx, json được tô màu; khác chữ trơn", ""],
+  ["variant", "horizontal (số dòng bên trái) · vertical (khung nền nhạt bọc thẻ mã)", "horizontal"],
+  ["showLineNumbers", "cột số dòng, aria-hidden", "true ở horizontal"],
+  ["collapsible, collapsedHeight", "che mờ phần dưới và nút Xem thêm; cao khi thu gọn (px)", "false, 320"],
+  ["copyButton", "nút chép ở góc", "true"],
+  ["actions", "nút thêm cạnh nút chép (Icon button 2xs tertiary)", ""],
+  ["expandLabel, collapseLabel", "chữ nút mở rộng, thu gọn", "\"Xem thêm\", \"Thu gọn\""],
+] as const
+
+const PROPS_TABS = [
+  ["items", "[{ value, label, code, language }]: mỗi tab một đoạn mã", ""],
+  ["defaultValue", "tab mở đầu", "tab đầu"],
+  ["aria-label", "tên dải tab", "\"Ngôn ngữ\""],
+  ["collapsible, collapsedHeight", "như CodeBlock", ""],
+] as const
+
+const CODE = `import { CodeBlock } from "@/components/ui/code-block"
+
+<CodeBlock code={code} language="tsx" />`
+
+const COMPOSITION = `CodeBlock (div; variant, collapsible)
+├── số dòng (aria-hidden)
+├── pre (tabIndex 0) > code
+├── actions + CodeBlockCopyButton
+└── nút Xem thêm (aria-expanded)
+
+CodeBlockTabs (Base UI Tabs; items)
+├── tablist + CodeBlockCopyButton (mã của tab đang chọn)
+└── tabpanel > CodeBlock`
+
+const COMPARE: readonly ComparisonItem[] = [
+  ["code-block", "đoạn mã nhiều dòng có nút chép: hướng dẫn cài, ví dụ API."],
+  ["kbd", "phím tắt trong câu (⌘ K)."],
+  ["input-group", "một dòng chép được (khoá API, link mời) có nút chép trong ô."],
+]
+
+export default function CodeBlockPage() {
+  return (
+    <ComponentDoc
+      slug="code-block"
+      status="Aligned"
+      figmaNodeId="1234-243"
+      description={
+        <p>
+          Khối mã nguồn có nút chép. Hai kiểu: horizontal có cột số dòng, vertical có khung nền nhạt; thêm tab (npm, pnpm,
+          từng tệp) bằng CodeBlockTabs. Mã dài thu gọn được, che mờ phần dưới và nút Xem thêm.
+        </p>
+      }
+      usage={CODE}
+      composition={COMPOSITION}
+      accessibility={
+        <>
+          <li>Mã nằm trong pre và code; pre có tabIndex 0 để cuộn ngang bằng phím khi mã dài.</li>
+          <li>Số dòng aria-hidden: trình đọc màn hình chỉ đọc mã.</li>
+          <li>Nút chép tên &quot;Chép mã&quot;, bấm xong đổi tên &quot;Đã chép&quot; và báo qua role status.</li>
+          <li>Tab là tablist của Base UI: mũi tên trái phải đổi tab; nút chép ở đầu khung chép mã của tab đang chọn.</li>
+          <li>Nút Xem thêm có aria-expanded và aria-controls trỏ tới khối mã.</li>
+        </>
+      }
+      comparison={<ComparisonList current="code-block" items={COMPARE} />}
+      examples={
+        <>
+          <Section level={3} id="horizontal" title="Horizontal" note="Mặc định: cột số dòng nền bg-secondary bên trái, bo 12, viền border-secondary.">
+            <CodeBlock code={SAMPLE} language="ts" />
+          </Section>
+
+          <Section level={3} id="vertical" title="Vertical" note="Khung bo 20 nền bg-secondary-alt, thẻ mã bên trong bo 12 nền bg-primary-alt; không có số dòng.">
+            <CodeBlock code={SAMPLE} language="ts" variant="vertical" />
+          </Section>
+
+          <Section level={3} id="tabs" title="Có tab" note="CodeBlockTabs (vertical-with-tabs): tab chữ Text sm Semibold, tab đang chọn text-primary.">
+            <CodeBlockTabs items={INSTALL} aria-label="Lệnh cài Code block" />
+          </Section>
+
+          <Section level={3} id="collapsible" title="Thu gọn" note="collapsible: cao 320 px, che mờ 160 px cuối, nút Xem thêm (Button sm secondary).">
+            <CodeBlock code={LONG} language="ts" variant="vertical" collapsible />
+          </Section>
+
+          <Section level={3} id="plain" title="Chữ trơn" note="Ngôn ngữ ngoài họ JavaScript (bash, css) không tô màu; tắt số dòng bằng showLineNumbers={false}.">
+            <CodeBlock code={"pnpm install\npnpm dev"} language="bash" showLineNumbers={false} />
+          </Section>
+        </>
+      }
+      api={[
+        { name: "CodeBlock", rows: PROPS },
+        { name: "CodeBlockTabs", rows: PROPS_TABS },
+      ]}
+      shadcnDiff={
+        <>
+          <li>shadcn có Code Block trong AI Elements, tô màu bằng shiki. Healing tô nhẹ cho họ JavaScript, không thêm thư viện (thêm shiki cần Linh duyệt).</li>
+          <li>Nút chép tự có (copyButton); shadcn thêm CodeBlockCopyButton làm children.</li>
+          <li>Thêm variant vertical, collapsible và CodeBlockTabs theo Figma.</li>
+        </>
+      }
+      shadcnMap={CODE_BLOCK_SHADCN_MAP}
+      figmaDiff={
+        <>
+          <li>Tên Code snippet thành Code block theo bảng mapping (shadcn, Atlassian cùng gọi Code block).</li>
+          <li>Nút phóng to (arrows-expand) không làm sẵn: thêm qua actions khi cần; Xem thêm đã mở hết mã.</li>
+          <li>Chữ nút Show more thành &quot;Xem thêm&quot; (đổi bằng expandLabel).</li>
+        </>
+      }
+    />
+  )
+}

@@ -1,0 +1,29 @@
+# Code block: ánh xạ Figma, shadcn và code
+
+Đọc [Code block 1234:243](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1234-243) (`type` horizontal · vertical-with-tabs · vertical; showMaskContent, showActions, showHeaderCopyButton; tên cũ Code snippet), shadcn AI Elements Code Block ngày 17/12/2026. Claude tự duyệt theo A13.
+
+## Đo từ Figma
+
+- horizontal: bo 12, nền bg-primary, viền border-secondary; cột số dòng nền bg-secondary, viền phải border-secondary, đệm 20 và 16, số canh phải text-quaternary; vùng mã đệm 20.
+- vertical: khung bo 20 nền bg-secondary-alt, viền border-secondary, đệm 8; thẻ mã bo 12 nền bg-primary-alt, viền border-secondary-alt, đệm 20.
+- vertical-with-tabs: đầu khung đệm 8 8 0 12, khe 12; tab bo 6, đệm 4 8, Text sm Semibold, text-quaternary, đang chọn hoặc hover text-primary; nút chép ở đầu khung.
+- Chữ mã Code/Text sm (Geist Mono 14/20). Tô màu: chú thích utility-green-700, từ khoá utility-pink-600, tên utility-blue-600, còn lại text-primary.
+- Nút: Button utility 2xs tertiary (28 px), icon copy và arrows-expand-diagonal. Che mờ: dải 160 px cuối; nút Show more là Button sm secondary, đệm 0 32 32 32.
+
+## Ánh xạ
+
+| Figma | shadcn | Code | Ghi chú |
+|---|---|---|---|
+| Code block (type horizontal, vertical) | `CodeBlock` | `CodeBlock variant` | |
+| (số dòng horizontal) | `showLineNumbers` | `showLineNumbers` (mặc định theo variant) | |
+| showActions | `CodeBlockCopyButton` (children) | `copyButton` (mặc định true), `actions` | Figma mặc định bật. |
+| showMaskContent | (không) | `collapsible`, `collapsedHeight` | Nút Xem thêm có aria-expanded. |
+| type=vertical-with-tabs, showHeaderCopyButton | (không) | `CodeBlockTabs items` | Base UI Tabs, activateOnFocus. |
+| .Code block tabs | (không) | tab trong `CodeBlockTabs` | |
+| Button utility (copy) | `CodeBlockCopyButton` | `CodeBlockCopyButton` (Icon button 2xs) | |
+
+## Khác (có lý do)
+
+- Tô màu không dùng shiki: thêm thư viện cần Linh duyệt (A13). Tô nhẹ bằng một biểu thức cho họ JavaScript; ngôn ngữ khác chữ trơn.
+- Nút phóng to (arrows-expand) không làm sẵn: hành vi chưa rõ trong Figma; Xem thêm đã mở hết mã, ai cần thì thêm qua `actions`.
+- Chữ "Show more" thành "Xem thêm" (đổi bằng `expandLabel`).

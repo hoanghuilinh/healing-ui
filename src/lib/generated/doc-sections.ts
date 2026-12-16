@@ -1276,6 +1276,90 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Khoá"
   },
   {
+    "page": "Code block",
+    "href": "/docs/components/code-block",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Code block",
+    "href": "/docs/components/code-block",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Code block",
+    "href": "/docs/components/code-block",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Code block",
+    "href": "/docs/components/code-block",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Code block",
+    "href": "/docs/components/code-block",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Code block",
+    "href": "/docs/components/code-block",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Code block",
+    "href": "/docs/components/code-block",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Code block",
+    "href": "/docs/components/code-block",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Code block",
+    "href": "/docs/components/code-block",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Code block",
+    "href": "/docs/components/code-block",
+    "id": "horizontal",
+    "title": "Horizontal"
+  },
+  {
+    "page": "Code block",
+    "href": "/docs/components/code-block",
+    "id": "vertical",
+    "title": "Vertical"
+  },
+  {
+    "page": "Code block",
+    "href": "/docs/components/code-block",
+    "id": "tabs",
+    "title": "Có tab"
+  },
+  {
+    "page": "Code block",
+    "href": "/docs/components/code-block",
+    "id": "collapsible",
+    "title": "Thu gọn"
+  },
+  {
+    "page": "Code block",
+    "href": "/docs/components/code-block",
+    "id": "plain",
+    "title": "Chữ trơn"
+  },
+  {
     "page": "Collapsible",
     "href": "/docs/components/collapsible",
     "id": "installation",

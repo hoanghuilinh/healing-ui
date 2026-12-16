@@ -1,0 +1,48 @@
+import { expect, test } from "@playwright/test"
+
+// Code block (docs/mapping/code-block.md): số dòng aria-hidden, bo góc theo Figma, tô cú pháp, nút chép báo
+// trạng thái, tab đổi mã, thu gọn có aria-expanded.
+
+const PAGE = "/docs/components/code-block"
+
+test("code block: horizontal, vertical, tô màu, chép", async ({ page, context }) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"])
+  await page.goto(PAGE)
+  const block = page.locator("[data-slot=code-block][data-variant=horizontal]").first()
+  await expect(block.locator("[data-slot=code-block-line-numbers]")).toHaveAttribute("aria-hidden", "true")
+  await expect(block.locator("[data-slot=code-block-line-numbers] > div")).toHaveCount(8)
+  expect(await block.evaluate((el) => getComputedStyle(el).borderRadius)).toBe("12px")
+  const vertical = page.locator("[data-slot=code-block][data-variant=vertical]").first()
+  expect(await vertical.evaluate((el) => getComputedStyle(el).borderRadius)).toBe("20px")
+
+  // Từ khoá và chú thích khác màu chữ thường.
+  const keyword = block.locator("pre span", { hasText: /^import$/ }).first()
+  const comment = block.locator("pre span", { hasText: "// Tokens màu" })
+  await expect(keyword).toBeVisible()
+  expect(await keyword.evaluate((el) => getComputedStyle(el).color)).not.toBe(
+    await comment.evaluate((el) => getComputedStyle(el).color)
+  )
+
+  await block.getByRole("button", { name: "Chép mã" }).click()
+  await expect(block.getByRole("button", { name: "Đã chép" })).toBeVisible()
+  await expect(block.getByRole("status")).toHaveText("Đã chép vào bộ nhớ tạm")
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toContain('label: "Healing UI"')
+})
+
+test("code block: tab và thu gọn", async ({ page }) => {
+  await page.goto(PAGE)
+  const tabs = page.getByRole("tablist", { name: "Lệnh cài Code block" })
+  await expect(tabs.getByRole("tab")).toHaveCount(4)
+  await tabs.getByRole("tab", { name: "pnpm", exact: true }).focus()
+  await page.keyboard.press("ArrowRight")
+  await expect(tabs.getByRole("tab", { name: "npm", exact: true })).toHaveAttribute("aria-selected", "true")
+  await expect(page.locator("[data-slot=code-block-tabs]").getByRole("tabpanel")).toContainText("npx shadcn@latest add @healing/code-block")
+
+  const more = page.getByRole("button", { name: "Xem thêm" })
+  await expect(more).toHaveAttribute("aria-expanded", "false")
+  const content = page.locator("[data-slot=code-block]:has(button[aria-expanded]) [data-slot=code-block-content]")
+  expect((await content.boundingBox())!.height).toBe(320)
+  await more.click()
+  await expect(page.getByRole("button", { name: "Thu gọn" })).toHaveAttribute("aria-expanded", "true")
+  expect((await content.boundingBox())!.height).toBeGreaterThan(400)
+})

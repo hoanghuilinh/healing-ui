@@ -698,6 +698,29 @@
       ]
     },
     {
+      "name": "code-block",
+      "type": "registry:ui",
+      "title": "Code block",
+      "description": "Khối mã nguồn có nút chép: CodeBlock (variant horizontal có số dòng, vertical; collapsible che mờ và nút Xem thêm; tô cú pháp nhẹ cho họ JavaScript), CodeBlockTabs (tab npm, pnpm hoặc từng tệp), CodeBlockCopyButton.",
+      "dependencies": [
+        "@base-ui/react",
+        "@healing-icons/react"
+      ],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/icon-button"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/code-block",
+      "files": [
+        {
+          "path": "registry/healing/ui/code-block.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "toggle",
       "type": "registry:ui",
       "title": "Toggle",
