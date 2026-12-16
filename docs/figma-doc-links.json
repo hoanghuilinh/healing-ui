@@ -105,6 +105,7 @@
     { "id": "124:2838", "name": "Radio card", "path": "/docs/components/choice-card" },
     { "id": "17128:16341", "name": "Switch card", "path": "/docs/components/choice-card" },
     { "id": "16799:810", "name": "Checkbox card group", "path": "/docs/components/choice-card" },
-    { "id": "1142:87213", "name": "Radio card group", "path": "/docs/components/choice-card" }
+    { "id": "1142:87213", "name": "Radio card group", "path": "/docs/components/choice-card" },
+    { "id": "8003:526508", "name": "Button utility", "path": "/docs/components/button-utility" }
   ]
 }

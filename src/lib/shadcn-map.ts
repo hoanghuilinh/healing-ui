@@ -222,6 +222,11 @@ export const CHOICE_CARD_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ["(Checkbox, Switch như trên)", "<ChoiceCard control={<Checkbox />} /> · <ChoiceCard control={<Switch />} />", "Một component cho ba set Figma"],
 ]
 
+export const BUTTON_UTILITY_SHADCN_MAP: readonly ShadcnMapRow[] = [
+  ['<Button variant="ghost" size="icon-xs"><CopyIcon /><span className="sr-only">Copy</span></Button>', '<ButtonUtility hierarchy="tertiary" icon={<CopyIcon />} accessibleLabel="Sao chép" />', "Cỡ 20 đến 32 theo Figma; tên đọc bắt buộc, tự có tooltip"],
+  ['variant="outline"', 'hierarchy="secondary"', "Tên hierarchy theo Figma"],
+]
+
 export const TOGGLE_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ['<Toggle aria-label="In đậm"><BoldIcon /></Toggle>', '<Toggle icon={<TextBoldIcon />} accessibleLabel="In đậm" />', "Chỉ có icon: nút vuông, tự có tooltip (như Icon button)"],
   ['<Toggle size="sm">', '<Toggle size="sm">', "Có size xs, sm, md, lg như Button; shadcn sm, default, lg"],

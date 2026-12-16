@@ -867,6 +867,27 @@
       ]
     },
     {
+      "name": "button-utility",
+      "type": "registry:ui",
+      "title": "Button utility",
+      "description": "Nút icon nhỏ cho thanh công cụ, hàng bảng, trình soạn thảo: ButtonUtility (size 4xs, 3xs, 2xs, xs: 20 đến 32 px; hierarchy secondary, tertiary, elevated; accessibleLabel bắt buộc, tự có tooltip).",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/icon-button"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/button-utility",
+      "files": [
+        {
+          "path": "registry/healing/ui/button-utility.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "toggle",
       "type": "registry:ui",
       "title": "Toggle",

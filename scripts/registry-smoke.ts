@@ -111,6 +111,10 @@ const SAMPLES: Record<string, { name: string; jsx: string }> = {
     name: "ChoiceCard",
     jsx: '<ChoiceCard control={<span />} title="Gói" description="Mô tả" />',
   },
+  "button-utility": {
+    name: "ButtonUtility",
+    jsx: '<ButtonUtility icon={<span />} accessibleLabel="Sao chép" />',
+  },
   tag: {
     name: "Tag, TagGroup",
     jsx: '<TagGroup aria-label="Kỹ năng"><Tag>Figma</Tag><Tag count={3}>Thiết kế</Tag></TagGroup>',

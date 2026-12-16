@@ -30,6 +30,7 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 - Nhánh `claude/password-input` (xếp trên chip): Password input Aligned, PR #120, Figma CS-090 xong. Kế tiếp: merge sau #119.
 - Nhánh `claude/file-upload` (xếp trên password-input): File upload Aligned (code, docs, test 2), Figma CS-091 xong. Kế tiếp: PR, merge sau #120.
 - Nhánh `claude/choice-card` (xếp trên file-upload): Choice card Aligned (code, docs, test 2), Figma CS-092 xong. Kế tiếp: PR, merge sau #121.
+- Nhánh `claude/button-utility` (xếp trên choice-card): Button utility Aligned (code, docs, test 2), Figma CS-093 xong. Kế tiếp: PR, merge sau #122.
 
 ## Chuỗi đã xong
 

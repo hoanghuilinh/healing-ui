@@ -265,6 +265,23 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "hasPage": true
   },
   {
+    "name": "Button utility",
+    "slug": "button-utility",
+    "aliases": [
+      "Toolbar button"
+    ],
+    "keywords": [
+      "nút công cụ",
+      "thanh công cụ",
+      "nút sao chép",
+      "toolbar button",
+      "nút icon nhỏ"
+    ],
+    "category": "Actions",
+    "group": "components",
+    "hasPage": true
+  },
+  {
     "name": "Calendar",
     "slug": "calendar",
     "aliases": [

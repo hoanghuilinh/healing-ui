@@ -1253,6 +1253,17 @@
         "người xem",
         "stacked avatars"
       ]
+    },
+    {
+      "id": "8003:526508",
+      "name": "Button utility",
+      "keywords": [
+        "nút công cụ",
+        "thanh công cụ",
+        "nút sao chép",
+        "toolbar button",
+        "nút icon nhỏ"
+      ]
     }
   ]
 }
