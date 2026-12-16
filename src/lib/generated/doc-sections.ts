@@ -1252,6 +1252,84 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Với Next Link"
   },
   {
+    "page": "Popover",
+    "href": "/docs/components/popover",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Popover",
+    "href": "/docs/components/popover",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Popover",
+    "href": "/docs/components/popover",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Popover",
+    "href": "/docs/components/popover",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Popover",
+    "href": "/docs/components/popover",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Popover",
+    "href": "/docs/components/popover",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Popover",
+    "href": "/docs/components/popover",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Popover",
+    "href": "/docs/components/popover",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Popover",
+    "href": "/docs/components/popover",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Popover",
+    "href": "/docs/components/popover",
+    "id": "basic",
+    "title": "Cơ bản"
+  },
+  {
+    "page": "Popover",
+    "href": "/docs/components/popover",
+    "id": "form",
+    "title": "Có ô nhập"
+  },
+  {
+    "page": "Popover",
+    "href": "/docs/components/popover",
+    "id": "arrow",
+    "title": "Mũi tên và cạnh"
+  },
+  {
+    "page": "Popover",
+    "href": "/docs/components/popover",
+    "id": "info",
+    "title": "Chỉ có thông tin"
+  },
+  {
     "page": "Radio group",
     "href": "/docs/components/radio-group",
     "id": "installation",
