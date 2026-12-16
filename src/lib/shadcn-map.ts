@@ -143,6 +143,13 @@ export const PROGRESS_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ["(không có)", '<Progress shape="circle" size="xs" />', "Vòng và nửa vòng (Figma Progress circle)"],
 ]
 
+export const SLIDER_SHADCN_MAP: readonly ShadcnMapRow[] = [
+  ["<Slider defaultValue={[50]} />", "<Slider defaultValue={50} />", "Một núm nhận số; khoảng vẫn là mảng (Base UI nhận cả hai)"],
+  ["<Slider defaultValue={[25, 75]} />", '<Slider defaultValue={[25, 75]} thumbLabels={["Từ", "Đến"]} />', "Thêm tên từng núm cho trình đọc màn hình"],
+  ["(không có)", '<Slider size="md" tone="neutral" thumbStyle="dot" />', "size, tone, hình núm theo Figma"],
+  ["(không có)", '<Slider valueLabel="top-floating" ticks />', "Nhãn giá trị theo núm và vạch chia theo Figma"],
+]
+
 export const TABS_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ['<TabsList variant="line">', '<TabsList type="line">', "8 type theo Figma: pill-brand, pill-gray, line, line-filled-brand, line-filled-gray, line-outline, track, track-compact"],
   ["(không có)", '<TabsList size="md" fullWidth>', "size sm, md, lg; chia đều bề ngang"],

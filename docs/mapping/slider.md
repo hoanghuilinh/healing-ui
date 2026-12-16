@@ -1,0 +1,30 @@
+# Slider: ánh xạ Figma, shadcn và code
+
+Đọc [Slider 1086:534](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1086-534) (`label` false · bottom · top-floating, `mode` single · range, `style` ring · dot, `size` sm · md, `tone` brand · neutral · overlay, `isDisabled`, `showTicks`), núm [.Control handle 3287:442783](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=3287-442783) (`state` default · hover · focused · active · disabled, `type` none · text · tooltip) và shadcn Slider bản Base UI ngày 16/12/2026. Claude tự duyệt theo A13.
+
+## Đo từ Figma
+
+- sm: rãnh 4, núm 16, cao 16 (nhãn dưới: 48). md: rãnh 8, núm 24, cao 24 (nhãn dưới: 56). Rộng Fill.
+- Rãnh bg-tertiary (overlay: alpha-white-30). Đoạn tô fg-brand-primary, neutral bg-inverse-solid, overlay fg-white.
+- Núm ring: nền slider-handle-bg, viền 2 slider-handle-border (neutral: bg-primary, viền fg-primary; overlay: trắng), shadow-md. Núm dot: viền 1 border-secondary (hover border-primary, shadow-lg), chấm giữa 6 (sm) hoặc 10 (md) bg-brand-control (neutral, overlay: bg-inverse-solid).
+- focused: focus-ring-shadow-sm. active: shadow-lg. disabled: núm mờ 50%, đoạn tô mờ.
+- Nhãn bottom: Text md Medium text-primary, cách núm 8. top-floating: bong bóng bg-primary_alt viền border-secondary_alt bo 8, padding 6 8, Text xs Semibold text-secondary, shadow-lg, cách núm 10.
+- Vạch: 5 chấm 2 (sm) hoặc 4 (md) fg-quaternary (overlay fg-white), dàn đều, đệm 2 hai đầu, nằm dưới đoạn tô.
+
+## Ánh xạ
+
+| Figma | shadcn | Code | Ghi chú |
+|---|---|---|---|
+| mode single · range | value `[50]` · `[25, 75]` | value `50` · `[25, 75]` | Suy ra từ value. |
+| style | (không) | `thumbStyle` | style là prop của React. |
+| size | (không) | `size` sm · md | |
+| tone | (không) | `tone` brand · neutral · overlay | |
+| label | (không) | `valueLabel` none · bottom · top-floating | Tránh nhầm với nhãn trường (Field). |
+| showTicks | (không) | `ticks` | Thêm cách đặt số vạch. |
+| isDisabled | `disabled` | `disabled` | |
+| Handle start, Handle end | Thumb | thumb tự sinh theo value | `thumbLabels` đặt tên từng núm. |
+
+## Khác (có lý do)
+
+- Núm sm 16 có lớp before đệm vùng chạm tới 24 (WCAG 2.5.8, theo ghi chú A11y trong Figma).
+- Slider field (18752:600) chưa làm: ô số kiêm thanh trượt cho panel thuộc tính, ưu tiên sau.

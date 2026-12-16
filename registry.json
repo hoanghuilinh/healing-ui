@@ -809,6 +809,23 @@
       ]
     },
     {
+      "name": "slider",
+      "type": "registry:ui",
+      "title": "Slider",
+      "description": "Thanh trượt một giá trị hoặc khoảng (hai núm): size sm, md; tone brand, neutral, overlay; thumbStyle ring, dot; valueLabel bottom, top-floating; ticks.",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/slider",
+      "files": [
+        {
+          "path": "registry/healing/ui/slider.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "button",
       "type": "registry:ui",
       "title": "Button",

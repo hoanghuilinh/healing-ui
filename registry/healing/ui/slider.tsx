@@ -1,0 +1,197 @@
+"use client"
+
+import * as React from "react"
+import { Slider as SliderPrimitive } from "@base-ui/react/slider"
+
+import { cn } from "@/registry/healing/lib/utils"
+
+// Figma: Slider (1086:534), núm .Control handle (3287:442783). Bảng ánh xạ: docs/mapping/slider.md.
+// Hành vi là Base UI Slider: mỗi núm là một <input type="range"> (role slider), ←→ một bước,
+// PageUp/PageDown và Shift + mũi tên 10 bước, Home/End; bấm vào rãnh để nhảy tới vị trí.
+// mode single/range của Figma suy ra từ value: số là một núm, mảng hai số là hai núm.
+
+type SliderSize = "sm" | "md"
+type SliderTone = "brand" | "neutral" | "overlay"
+type SliderThumbStyle = "ring" | "dot"
+type SliderValueLabel = "none" | "bottom" | "top-floating"
+
+const SIZE: Record<SliderSize, { control: string; track: string; thumb: string; dot: string; tick: string; bottom: string }> = {
+  // sm: rãnh 4, núm 16 (vùng chạm đệm tới 24 bằng lớp before), chấm 6, vạch 2.
+  sm: { control: "h-4", track: "h-1", thumb: "size-4", dot: "size-1.5", tick: "size-0.5", bottom: "top-6" },
+  // md: rãnh 8, núm 24, chấm 10, vạch 4.
+  md: { control: "h-6", track: "h-2", thumb: "size-6", dot: "size-2.5", tick: "size-1", bottom: "top-8" },
+}
+
+const TONE: Record<SliderTone, { track: string; indicator: string; tick: string; ring: string; dotThumb: string; dot: string }> = {
+  brand: {
+    track: "bg-tertiary",
+    indicator: "bg-(--color-fg-brand-primary)",
+    tick: "bg-(--color-fg-quaternary)",
+    ring: "border-2 border-(--color-slider-handle-border) bg-(--color-slider-handle-bg)",
+    dotThumb: "border border-secondary bg-(--color-slider-handle-bg) hover:border-primary",
+    dot: "bg-(--color-bg-brand-control)",
+  },
+  neutral: {
+    track: "bg-tertiary",
+    indicator: "bg-(--color-bg-inverse-solid)",
+    tick: "bg-(--color-fg-quaternary)",
+    ring: "border-2 border-(--color-fg-primary) bg-primary",
+    dotThumb: "border border-secondary bg-primary hover:border-primary",
+    dot: "bg-(--color-bg-inverse-solid)",
+  },
+  // overlay: trắng trên ảnh, video; chỉ đặt trên nền tối.
+  overlay: {
+    track: "bg-(--color-alpha-white-30)",
+    indicator: "bg-(--color-fg-white)",
+    tick: "bg-(--color-fg-white)",
+    ring: "border-2 border-(--color-fg-white) bg-(--color-fg-white)",
+    dotThumb: "border border-(--color-fg-white) bg-(--color-fg-white)",
+    dot: "bg-(--color-bg-inverse-solid)",
+  },
+}
+
+type SliderProps = Omit<SliderPrimitive.Root.Props<number | readonly number[]>, "className" | "children"> & {
+  className?: string
+  /** sm (rãnh 4, núm 16, mặc định) · md (rãnh 8, núm 24). */
+  size?: SliderSize
+  /** brand (mặc định) · neutral · overlay (trắng, đặt trên ảnh hoặc video nền tối). */
+  tone?: SliderTone
+  /** Hình núm: ring (viền 2, mặc định) · dot (chấm giữa). */
+  thumbStyle?: SliderThumbStyle
+  /** Nhãn giá trị theo núm: none (mặc định) · bottom (chữ dưới núm) · top-floating (bong bóng trên núm). */
+  valueLabel?: SliderValueLabel
+  /** Vạch chia: true là 5 vạch 0, 25, 50, 75, 100% cho thang có bước; số là số vạch. Vạch nằm dưới đoạn tô. */
+  ticks?: boolean | number
+  /** Tên từng núm khi có hai núm, ví dụ ["Giá thấp nhất", "Giá cao nhất"]. Một núm: dùng aria-label hoặc Field. */
+  thumbLabels?: readonly string[]
+  /** Chữ đọc cho từng giá trị, ví dụ (v) => `${v} triệu đồng`. Mặc định là số đã định dạng theo format. */
+  getValueText?: (formattedValue: string, value: number, index: number) => string
+}
+
+/**
+ * Thanh trượt chọn một giá trị hoặc một khoảng trong dải liên tục. Cần nhãn trường thì bọc trong Field
+ * (FieldLabel nối tên cho núm). Cần số chính xác: Number input.
+ */
+function Slider({
+  size = "sm",
+  tone = "brand",
+  thumbStyle = "ring",
+  valueLabel = "none",
+  ticks = false,
+  thumbLabels,
+  getValueText,
+  value,
+  defaultValue,
+  format,
+  locale,
+  className,
+  "aria-label": ariaLabel,
+  "aria-labelledby": ariaLabelledBy,
+  ...props
+}: SliderProps) {
+  const s = SIZE[size]
+  const t = TONE[tone]
+  const initial = value ?? defaultValue ?? 0
+  const thumbCount = Array.isArray(initial) ? initial.length : 1
+  const tickCount = ticks === true ? 5 : typeof ticks === "number" ? ticks : 0
+  const formatter = React.useMemo(() => new Intl.NumberFormat(locale, format), [locale, format])
+
+  return (
+    <SliderPrimitive.Root
+      data-slot="slider"
+      value={value}
+      defaultValue={defaultValue}
+      format={format}
+      locale={locale}
+      className={cn(
+        "group/slider w-full",
+        valueLabel === "bottom" && "pb-8",
+        valueLabel === "top-floating" && "pt-10",
+        className,
+      )}
+      {...props}
+    >
+      <SliderPrimitive.Control
+        data-slot="slider-control"
+        className={cn(
+          "relative flex w-full touch-none items-center select-none data-disabled:cursor-not-allowed",
+          s.control,
+        )}
+      >
+        <SliderPrimitive.Track
+          data-slot="slider-track"
+          className={cn("relative w-full rounded-full", s.track, t.track)}
+        >
+          {tickCount > 1 ? (
+            <span aria-hidden className="absolute inset-0 flex items-center justify-between px-0.5">
+              {Array.from({ length: tickCount }, (_, i) => (
+                <span key={i} data-slot="slider-tick" className={cn("rounded-full", s.tick, t.tick)} />
+              ))}
+            </span>
+          ) : null}
+          <SliderPrimitive.Indicator
+            data-slot="slider-indicator"
+            className={cn("rounded-full group-data-disabled/slider:opacity-50", t.indicator)}
+          />
+          {Array.from({ length: thumbCount }, (_, i) => (
+            <SliderPrimitive.Thumb
+              key={i}
+              index={i}
+              data-slot="slider-thumb"
+              aria-label={thumbCount > 1 ? thumbLabels?.[i] : ariaLabel}
+              aria-labelledby={thumbCount > 1 && thumbLabels?.[i] ? undefined : ariaLabelledBy}
+              getAriaValueText={getValueText}
+              className={cn(
+                "relative flex shrink-0 items-center justify-center rounded-full shadow-md outline-none",
+                "cursor-grab data-dragging:cursor-grabbing data-dragging:shadow-lg",
+                "has-focus-visible:shadow-focus-ring-shadow-sm",
+                "data-disabled:cursor-not-allowed data-disabled:opacity-50",
+                // Vùng chạm tối thiểu 24 cho núm sm (WCAG 2.5.8).
+                "before:absolute before:-inset-1 before:rounded-full",
+                s.thumb,
+                thumbStyle === "ring" ? t.ring : t.dotThumb,
+                thumbStyle === "dot" && "hover:shadow-lg",
+              )}
+              render={(thumbProps, state) => {
+                const v = state.values[i] ?? 0
+                const text = formatter.format(v)
+                return (
+                  <div {...thumbProps}>
+                    {thumbProps.children}
+                    {thumbStyle === "dot" ? (
+                      <span aria-hidden className={cn("rounded-full", s.dot, t.dot)} />
+                    ) : null}
+                    {valueLabel === "bottom" ? (
+                      <span
+                        aria-hidden
+                        data-slot="slider-value"
+                        className={cn(
+                          "pointer-events-none absolute left-1/2 -translate-x-1/2 text-md font-medium whitespace-nowrap text-primary",
+                          s.bottom,
+                        )}
+                      >
+                        {text}
+                      </span>
+                    ) : null}
+                    {valueLabel === "top-floating" ? (
+                      <span
+                        aria-hidden
+                        data-slot="slider-value"
+                        className="pointer-events-none absolute bottom-[calc(100%+10px)] left-1/2 -translate-x-1/2 rounded-md border border-(--color-border-secondary-alt) bg-(--color-bg-primary-alt) px-md py-sm text-xs font-semibold whitespace-nowrap text-secondary shadow-lg"
+                      >
+                        {text}
+                      </span>
+                    ) : null}
+                  </div>
+                )
+              }}
+            />
+          ))}
+        </SliderPrimitive.Track>
+      </SliderPrimitive.Control>
+    </SliderPrimitive.Root>
+  )
+}
+
+export { Slider }
+export type { SliderProps, SliderSize, SliderTone, SliderThumbStyle, SliderValueLabel }
