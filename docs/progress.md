@@ -4,10 +4,15 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 
 ## Đang chạy
 
-- Nhánh `claude/switch` (#80): Switch Stable (trang so https://claude.ai/artifact/LAh3jDD7jApyheLHjovug2). Kế tiếp: merge #79, #80; Figma CS-056 dòng `Code:` (Context menu, Switch, Input dropdown); rồi Toggle, Avatar.
-- Nhánh `claude/input-group-dropdown`: Input group dropdown (Select trong addon), Help icon. Kế tiếp: Open Graph image có logo, Context menu.
+- Nhánh `claude/switch` (#80): Switch Stable (trang so https://claude.ai/artifact/LAh3jDD7jApyheLHjovug2). Kế tiếp: merge #80; Figma CS-056 dòng `Code:` (Context menu, Switch, Input dropdown); rồi Toggle, Avatar.
 
 ## Chuỗi đã xong
+
+- 16/12/2026: #79 Context menu Aligned (bí danh phần con Menu).
+
+- 16/12/2026: #78 ảnh Open Graph có logo.
+
+- 16/12/2026: #77 Input group dropdown (Select trong addon), Help icon.
 
 - 16/12/2026: #76 Menu Stable, Figma CS-055.
 

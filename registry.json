@@ -202,6 +202,26 @@
       ]
     },
     {
+      "name": "context-menu",
+      "type": "registry:ui",
+      "title": "Context menu",
+      "description": "Menu chuột phải tại chỗ con trỏ: ContextMenu (size sm, md), ContextMenuTrigger, ContextMenuContent; phần con là bí danh của Menu (Item tone danger, CheckboxItem, RadioGroup, RadioItem, Group, Label, Separator, Shortcut, Sub).",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/menu"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/context-menu",
+      "files": [
+        {
+          "path": "registry/healing/ui/context-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "menu",
       "type": "registry:ui",
       "title": "Menu",

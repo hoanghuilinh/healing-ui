@@ -141,6 +141,13 @@ export const SELECT_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ['<SelectTrigger className="w-[180px]">', "<SelectTrigger> (rộng 100%)", "Như Input; đặt rộng ở khung cha"],
 ]
 
+export const CONTEXT_MENU_SHADCN_MAP: readonly ShadcnMapRow[] = [
+  ["<ContextMenu>", "<ContextMenu size>", "Như shadcn; thêm size sm · md như Menu"],
+  ['<ContextMenuItem variant="destructive">', '<ContextMenuItem tone="danger">', "Cùng cách gọi với Menu, Button"],
+  ["<ContextMenuItem inset>", "(bỏ)", "Dấu check, chấm ở cuối dòng"],
+  ["ContextMenuItem, CheckboxItem, RadioItem, Sub…", "bí danh của MenuItem, MenuCheckboxItem…", "Base UI dùng chung phần con; style một chỗ"],
+]
+
 export const MENU_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ["<DropdownMenu>", "<Menu>", "Tên APG, Base UI, Material, Apple; mọi phần con bỏ chữ Dropdown"],
   ["<DropdownMenuTrigger render={…}>", "<MenuTrigger render={…}>", "Giữ cách gắn nút bằng render"],
