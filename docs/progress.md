@@ -4,10 +4,11 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 
 ## Đang chạy
 
-- Đang gộp chuỗi PR: #110 đã merge; #111 Number input gộp main, chờ CI.
+- Đang gộp chuỗi PR: #111 đã merge; #112 Scroll area gộp main, chờ CI.
 
 ## Chuỗi đã xong
 
+- 17/12/2026: #111 Number input Aligned, Figma CS-082.
 - 17/12/2026: #110 Aspect ratio Aligned, Figma CS-081.
 - 17/12/2026: #109 Description list Aligned, Figma CS-080.
 - 17/12/2026: #108 Avatar group Aligned, Figma CS-079.

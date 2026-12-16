@@ -67,6 +67,10 @@ const SAMPLES: Record<string, { name: string; jsx: string }> = {
     name: "NumberInput",
     jsx: '<NumberInput defaultValue={2} min={1} max={10} inputProps={{ "aria-label": "Số khách" }} />',
   },
+  "scroll-area": {
+    name: "ScrollArea",
+    jsx: '<ScrollArea className="h-40" aria-label="Danh sách"><p>Nội dung</p></ScrollArea>',
+  },
   tag: {
     name: "Tag, TagGroup",
     jsx: '<TagGroup aria-label="Kỹ năng"><Tag>Figma</Tag><Tag count={3}>Thiết kế</Tag></TagGroup>',

@@ -151,6 +151,12 @@ export const NUMBER_INPUT_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ['<Input size="sm" />', '<NumberInput size="sm" />', "Cùng bốn cỡ với Input"],
 ]
 
+export const SCROLL_AREA_SHADCN_MAP: readonly ShadcnMapRow[] = [
+  ['<ScrollArea className="h-72 w-48">', '<ScrollArea className="h-72 w-48" aria-label="Các phiên bản">', "Giống; aria-label đặt tên vùng cuộn"],
+  ['<ScrollBar orientation="horizontal" />', '<ScrollArea orientation="horizontal">', "Chọn hướng có thanh bằng prop, không phải thêm ScrollBar"],
+  ["(không có)", '<ScrollArea size="md" variant="lighter">', "Rãnh 12, 16, 20 px và nền rãnh theo Figma"],
+]
+
 export const TOGGLE_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ['<Toggle aria-label="In đậm"><BoldIcon /></Toggle>', '<Toggle icon={<TextBoldIcon />} accessibleLabel="In đậm" />', "Chỉ có icon: nút vuông, tự có tooltip (như Icon button)"],
   ['<Toggle size="sm">', '<Toggle size="sm">', "Có size xs, sm, md, lg như Button; shadcn sm, default, lg"],
