@@ -751,6 +751,26 @@
       ]
     },
     {
+      "name": "collapsible",
+      "type": "registry:ui",
+      "title": "Collapsible",
+      "description": "Mở, đóng một vùng nội dung (APG Disclosure, Base UI Collapsible): Collapsible, CollapsibleTrigger, CollapsibleContent trượt chiều cao, tắt khi giảm chuyển động.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/collapsible",
+      "files": [
+        {
+          "path": "registry/healing/ui/collapsible.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "button",
       "type": "registry:ui",
       "title": "Button",

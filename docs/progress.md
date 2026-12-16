@@ -4,9 +4,11 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 
 ## Đang chạy
 
-- Nhánh `claude/skeleton`: Skeleton Aligned (code, docs, test 2), PR #95, Figma CS-067 xong. Kế tiếp: CI, merge.
+- Nhánh `claude/collapsible`: Collapsible Aligned (code, docs, test 1). Kế tiếp: PR, CI, merge; rồi Accordion.
 
 ## Chuỗi đã xong
+
+- 16/12/2026: #95 Skeleton Aligned, Figma CS-067.
 
 - 16/12/2026: #94 Progress Aligned, Figma CS-066.
 - 16/12/2026: #93 Tabs Aligned, Figma CS-065 (bỏ aria-label lệch chữ hiển thị ở tab có badge).

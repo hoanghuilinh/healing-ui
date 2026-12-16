@@ -886,6 +886,72 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Khoá"
   },
   {
+    "page": "Collapsible",
+    "href": "/docs/components/collapsible",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Collapsible",
+    "href": "/docs/components/collapsible",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Collapsible",
+    "href": "/docs/components/collapsible",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Collapsible",
+    "href": "/docs/components/collapsible",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Collapsible",
+    "href": "/docs/components/collapsible",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Collapsible",
+    "href": "/docs/components/collapsible",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Collapsible",
+    "href": "/docs/components/collapsible",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Collapsible",
+    "href": "/docs/components/collapsible",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Collapsible",
+    "href": "/docs/components/collapsible",
+    "id": "basic",
+    "title": "Cơ bản"
+  },
+  {
+    "page": "Collapsible",
+    "href": "/docs/components/collapsible",
+    "id": "default-open",
+    "title": "Mở sẵn"
+  },
+  {
+    "page": "Collapsible",
+    "href": "/docs/components/collapsible",
+    "id": "disabled",
+    "title": "Disabled"
+  },
+  {
     "page": "Context menu",
     "href": "/docs/components/context-menu",
     "id": "installation",

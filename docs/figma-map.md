@@ -564,6 +564,7 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 |---|---|---|---|---|---|---|---|---|
 | 6 | Accordion item | [15669:185](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=15669-185) | registry/healing/ui/accordion-item.tsx | Chưa | Chưa | Chưa | Planned |  |
 | 6 | Accordion | [18842:532](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18842-532) | registry/healing/ui/accordion.tsx | Chưa | Chưa | Chưa | Planned | Đổi tên từ Accordion group (CS-031) |
+| 6 | Collapsible | không có | registry/healing/ui/collapsible.tsx | Xong ([bảng](mapping/collapsible.md)) | Không cần (Figma không có set) | Xong | Aligned | Không có hình riêng (bảng mapping): nền cho Accordion, Sidebar, Tree view |
 
 ### Trang Page header ([185:2718](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=185-2718))
 
