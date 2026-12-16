@@ -17,7 +17,6 @@ const MERGED: Record<string, string> = {
   "Button utility": "Icon button (chờ xem sâu)",
   "Tactile button": "Button",
   "Tactile icon button": "Icon button",
-  "Password input": "Input",
   "Color input": "Input group",
   "Input group addon select": "Input group",
   "Help icon": "Tooltip",

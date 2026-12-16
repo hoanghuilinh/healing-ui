@@ -4,10 +4,11 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 
 ## Đang chạy
 
-- Đang gộp chuỗi PR: #118 đã merge; #119 Chip gộp main, chờ CI.
+- Đang gộp chuỗi PR: #118, #119 đã merge; #120 Password input gộp main, chờ CI.
 
 ## Chuỗi đã xong
 
+- 17/12/2026: #119 Chip Aligned, Figma CS-089.
 - 17/12/2026: #118 Command menu Aligned, Figma CS-088.
 - 17/12/2026: #117 Table Aligned, Figma CS-087.
 - 17/12/2026: #116 Steps Aligned, Figma CS-086.

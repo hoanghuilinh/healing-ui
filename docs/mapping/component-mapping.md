@@ -74,7 +74,7 @@ Viết tắt nguồn tên: **APG** (W3C ARIA Authoring Practices), **sc** (shadc
 | Textarea | Textarea | Multi-line text | Textarea 1238:278 (30) | `Textarea` | size 3, resize | khớp | | sc, HTML | Field | Đã có |
 | Input OTP | Input OTP | Verification code input, PIN input, One-time code | Verification code input 1106:66757 (12) | `InputOTP`, `InputOTPGroup`, `InputOTPSlot`, `InputOTPSeparator` | size 3, digits 2 | đổi tên | sc và Ant (Input.OTP) cùng gọi OTP; tên Figma dài, dev tìm "OTP" | sc, Ant | Field | Đã có |
 | (không có) | Number input | Number field, Stepper | Number input 16821:36515 (80) | `NumberInput` | controls 2, size 4 | khớp | APG chỉ có role spinbutton (không hệ nào dùng làm tên); BUI NumberField, Ant InputNumber; "Number input" dễ hiểu | BUI, Ant, Chakra | Input, Icon button | Đã có |
-| (không có) | Password input | Password strength | Password strength 17018:7826 | | strength 5 | gộp | Đề xuất là Input `type="password"` có nút hiện mật khẩu và phần đo độ mạnh (Field) | Figma | Input, Progress | P2 |
+| (không có) | Password input | Password strength | Password strength 17018:7826 | `PasswordInput`, `PasswordStrength` | strength 5 | khớp | Tách trang riêng (17/12/2026, Claude tự duyệt theo A13; trước ghi gộp vào Input): ô có nút mắt và thước đo là API riêng, dùng nhiều, cần đúng a11y; dựng trên Input group | Figma, Mantine PasswordInput | Input group | Đã có |
 | (không có) | Tag input | Tags input, Chips input | Tag input 16820:2661 (108) | | layout 2, style 2 | khớp | Nhập tự do tạo thẻ; khác Combobox multiple (có danh sách gợi ý). Xem sâu ở giai đoạn 4 | Mantine TagsInput | Tag, Input | P3 |
 | (không có) | Inline field, Property field, Editable heading | Inline edit | 18559:307692, 18561:8443, 18559:306234 | | | Blocks | Pattern sửa tại chỗ (bảng thuộc tính) | Figma | Input | Sau |
 | (không có) | Requirement list | Checklist | 18559:306159 | | | Blocks | Pattern trong form mật khẩu | Figma | List | Sau |
@@ -289,6 +289,7 @@ Người mới thường tìm theo việc cần làm, không theo tên component
 | Checkbox | đánh dấu, đồng ý điều khoản, chọn nhiều |
 | Checkbox group | chọn nhiều, danh sách checkbox, đánh dấu nhiều mục, multi select |
 | Chip | lọc nhanh, bộ lọc, chọn nhanh, filter |
+| Password input | ô mật khẩu, hiện mật khẩu, độ mạnh mật khẩu, password strength |
 | Choice card | integration switch, settings card, toggle card, thẻ chọn, chọn gói, chọn phương án có mô tả, plan picker |
 | Close button | nút đóng, nút X, đóng hộp thoại, dismiss |
 | Code block | đoạn mã, hiển thị code, copy code |

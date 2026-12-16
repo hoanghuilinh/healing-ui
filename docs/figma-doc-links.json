@@ -97,6 +97,7 @@
     { "id": "1221:107933", "name": "Table header cell", "path": "/docs/components/table" },
     { "id": "3307:407570", "name": "Command menu", "path": "/docs/components/command-menu" },
     { "id": "13696:6812", "name": "Chip", "path": "/docs/components/chip" },
-    { "id": "18142:3093", "name": "Chip group", "path": "/docs/components/chip" }
+    { "id": "18142:3093", "name": "Chip group", "path": "/docs/components/chip" },
+    { "id": "17018:7826", "name": "Password strength", "path": "/docs/components/password-input" }
   ]
 }

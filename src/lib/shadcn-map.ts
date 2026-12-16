@@ -207,6 +207,11 @@ export const CHIP_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ["(không có)", '<ChipGroup layout="scroll">', "Một hàng cuộn ngang trên điện thoại"],
 ]
 
+export const PASSWORD_INPUT_SHADCN_MAP: readonly ShadcnMapRow[] = [
+  ['<InputGroup><InputGroupInput type="password" /><InputGroupAddon><InputGroupButton>…</InputGroupButton></InputGroupAddon></InputGroup>', "<PasswordInput />", "shadcn tự ghép; Healing gói thành component, nút mắt aria-pressed"],
+  ["(không có)", "<PasswordStrength strength={3} rules={rules} />", "Thước đo độ mạnh theo Figma Password strength"],
+]
+
 export const TOGGLE_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ['<Toggle aria-label="In đậm"><BoldIcon /></Toggle>', '<Toggle icon={<TextBoldIcon />} accessibleLabel="In đậm" />', "Chỉ có icon: nút vuông, tự có tooltip (như Icon button)"],
   ['<Toggle size="sm">', '<Toggle size="sm">', "Có size xs, sm, md, lg như Button; shadcn sm, default, lg"],

@@ -99,6 +99,10 @@ const SAMPLES: Record<string, { name: string; jsx: string }> = {
     name: "Chip, ChipGroup",
     jsx: '<ChipGroup multiple aria-label="Lọc"><Chip value="a">A</Chip><Chip value="b" count={2}>B</Chip></ChipGroup>',
   },
+  "password-input": {
+    name: "PasswordInput, PasswordStrength",
+    jsx: '<><PasswordInput aria-label="Mật khẩu" /><PasswordStrength strength={2} rules={[{ label: "8 ký tự", met: true }]} /></>',
+  },
   tag: {
     name: "Tag, TagGroup",
     jsx: '<TagGroup aria-label="Kỹ năng"><Tag>Figma</Tag><Tag count={3}>Thiết kế</Tag></TagGroup>',

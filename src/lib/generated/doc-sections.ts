@@ -3472,6 +3472,84 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Bản gọn"
   },
   {
+    "page": "Password input",
+    "href": "/docs/components/password-input",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Password input",
+    "href": "/docs/components/password-input",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Password input",
+    "href": "/docs/components/password-input",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Password input",
+    "href": "/docs/components/password-input",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Password input",
+    "href": "/docs/components/password-input",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Password input",
+    "href": "/docs/components/password-input",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Password input",
+    "href": "/docs/components/password-input",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Password input",
+    "href": "/docs/components/password-input",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Password input",
+    "href": "/docs/components/password-input",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Password input",
+    "href": "/docs/components/password-input",
+    "id": "new",
+    "title": "Tạo mật khẩu mới"
+  },
+  {
+    "page": "Password input",
+    "href": "/docs/components/password-input",
+    "id": "sign-in",
+    "title": "Đăng nhập"
+  },
+  {
+    "page": "Password input",
+    "href": "/docs/components/password-input",
+    "id": "strength",
+    "title": "Các mức"
+  },
+  {
+    "page": "Password input",
+    "href": "/docs/components/password-input",
+    "id": "size",
+    "title": "Size"
+  },
+  {
     "page": "Popover",
     "href": "/docs/components/popover",
     "id": "installation",
