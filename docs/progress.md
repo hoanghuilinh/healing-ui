@@ -4,11 +4,11 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 
 ## Đang chạy
 
-- Nhánh `claude/cs-051`: ghi Figma CS-051 (dòng `Code:` Textarea, Checkbox group; figma-doc-links.json 20 link).
+- Nhánh `claude/tu-chay`: CLAUDE.md A13 chế độ tự chạy. Kế tiếp (tự chạy): trang duyệt Figma và code cho Textarea, Checkbox group (lên Stable); Radio group; Link; đợt CS sửa Figma theo FIGMA_FEEDBACK 57, 58.
 
 ## Chuỗi đã xong
 
-- 16/12/2026: #59 CheckboxGroup Aligned; #58 Textarea Aligned; #57 Checkbox, Kbd lên Stable.
+- 16/12/2026: #60 Figma CS-051; #59 CheckboxGroup Aligned; #58 Textarea Aligned; #57 Checkbox, Kbd lên Stable.
 
 - 15/12/2026: #56 trang duyệt Figma và code cho Kbd, bảng nháp CheckboxGroup; #55 ghi Code Connect vào việc sau.
 

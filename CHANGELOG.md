@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 16/12/2026
 
+- **Tài liệu dự án** (không đổi component): CLAUDE.md v03 thêm A13 chế độ tự chạy (Claude tự duyệt đề xuất và đi tiếp lộ trình; việc rủi ro chờ Linh); bản cũ `docs/archive/CLAUDE_v02.md`.
 - **Checkbox group** Aligned (`@healing/checkbox-group`): `CheckboxGroup` (Base UI CheckboxGroup: `value`, `defaultValue`, `onValueChange`, `allValues` cho ô Chọn tất cả; `orientation` vertical · horizontal · responsive, cách 12 px dọc, 16 px ngang; `size` sm · md truyền xuống mọi ô; `name`, `invalid`, `disabled` cho cả nhóm). Nhãn nhóm `FieldLegend`, mô tả `FieldDescription`, lỗi `FieldError` đặt bên trong; trình đọc màn hình đọc là group có tên.
 - **Field** (thêm, không phá API): `FieldItem` cho từng ô trong nhóm (nhãn và mô tả tự theo `size` của nhóm); `FieldLabel` lấy cỡ chữ từ ngữ cảnh khi không truyền `size`.
 - **Checkbox** (Stable, thêm không phá API): không truyền `size` thì lấy theo CheckboxGroup cha (mặc định vẫn sm). Trang Checkbox: ví dụ Nhóm và Chọn tất cả dùng CheckboxGroup.
