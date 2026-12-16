@@ -1790,5 +1790,95 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "href": "/docs/components/textarea",
     "id": "send",
     "title": "Có nút gửi"
+  },
+  {
+    "page": "Tooltip",
+    "href": "/docs/components/tooltip",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Tooltip",
+    "href": "/docs/components/tooltip",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Tooltip",
+    "href": "/docs/components/tooltip",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Tooltip",
+    "href": "/docs/components/tooltip",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Tooltip",
+    "href": "/docs/components/tooltip",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Tooltip",
+    "href": "/docs/components/tooltip",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Tooltip",
+    "href": "/docs/components/tooltip",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Tooltip",
+    "href": "/docs/components/tooltip",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Tooltip",
+    "href": "/docs/components/tooltip",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Tooltip",
+    "href": "/docs/components/tooltip",
+    "id": "basic",
+    "title": "Cơ bản"
+  },
+  {
+    "page": "Tooltip",
+    "href": "/docs/components/tooltip",
+    "id": "icon-button",
+    "title": "Icon button"
+  },
+  {
+    "page": "Tooltip",
+    "href": "/docs/components/tooltip",
+    "id": "arrow",
+    "title": "Mũi tên và cạnh"
+  },
+  {
+    "page": "Tooltip",
+    "href": "/docs/components/tooltip",
+    "id": "description",
+    "title": "Có mô tả"
+  },
+  {
+    "page": "Tooltip",
+    "href": "/docs/components/tooltip",
+    "id": "shortcut",
+    "title": "Phím tắt"
+  },
+  {
+    "page": "Tooltip",
+    "href": "/docs/components/tooltip",
+    "id": "variants",
+    "title": "Kiểu"
   }
 ]

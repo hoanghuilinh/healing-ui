@@ -180,6 +180,28 @@
       ]
     },
     {
+      "name": "tooltip",
+      "type": "registry:ui",
+      "title": "Tooltip",
+      "description": "Chú thích ngắn khi rê chuột hoặc focus: TooltipContent (variant neutral, stroke, overlay; arrow; description; shortcut), TooltipProvider, TooltipTrigger.",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/kbd"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/tooltip",
+      "files": [
+        {
+          "path": "registry/healing/ui/tooltip.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "radio-group",
       "type": "registry:ui",
       "title": "Radio group",
@@ -424,7 +446,7 @@
       "name": "icon-button",
       "type": "registry:ui",
       "title": "Icon button",
-      "description": "Nút chỉ có icon: 12 hierarchy, tone danger, 6 size, chấm và số đếm, loading.",
+      "description": "Nút chỉ có icon: 12 hierarchy, tone danger, 6 size, chấm và số đếm, loading, tooltip từ accessibleLabel.",
       "dependencies": [
         "@base-ui/react",
         "class-variance-authority"
@@ -435,7 +457,8 @@
         "@healing/button",
         "@healing/dot",
         "@healing/count-badge",
-        "@healing/spinner"
+        "@healing/spinner",
+        "@healing/tooltip"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/icon-button",
       "files": [

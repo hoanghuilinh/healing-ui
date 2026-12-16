@@ -11,6 +11,7 @@ import {
 } from "@/registry/healing/ui/button-variants"
 import { CountBadge } from "@/registry/healing/ui/count-badge"
 import { Dot } from "@/registry/healing/ui/dot"
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/registry/healing/ui/tooltip"
 
 // Figma: Icon button (16830:14762). Bảng ánh xạ: docs/mapping/icon-button.md.
 // Dùng chung buttonVariants với Button (màu, viền, bóng, focus); chỉ đổi khung thành hình vuông,
@@ -102,6 +103,8 @@ type IconButtonProps = Omit<
     count?: number
     /** Đang xử lý: spinner thay icon, chặn bấm, vẫn giữ focus; tên giữ nguyên. */
     loading?: boolean
+    /** Tooltip hiện accessibleLabel khi rê chuột, focus (mặc định true). Chuỗi: hiện chữ đó. false: tắt, khi đã bọc Tooltip riêng. */
+    tooltip?: boolean | string
   }
 
 /**
@@ -120,9 +123,10 @@ function IconButton({
   disabled,
   focusableWhenDisabled,
   type = "button",
+  tooltip = true,
   ...props
 }: IconButtonProps) {
-  return (
+  const button = (
     <ButtonPrimitive
       data-slot="icon-button"
       type={type}
@@ -174,6 +178,13 @@ function IconButton({
         />
       ) : null}
     </ButtonPrimitive>
+  )
+  if (tooltip === false) return button
+  return (
+    <Tooltip>
+      <TooltipTrigger render={button} />
+      <TooltipContent>{tooltip === true ? accessibleLabel : tooltip}</TooltipContent>
+    </Tooltip>
   )
 }
 

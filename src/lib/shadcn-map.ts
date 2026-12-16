@@ -118,3 +118,11 @@ export const POPOVER_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ["(tự viết nút đóng, chân)", "<PopoverClose />, <PopoverFooter>", "Có sẵn theo Figma"],
   ["(không có)", "<PopoverContent arrow>", "Mũi tên chỉ về nút mở"],
 ]
+
+export const TOOLTIP_SHADCN_MAP: readonly ShadcnMapRow[] = [
+  ["<TooltipProvider delay={0}>", "<TooltipProvider> (delay 500)", "Figma: hiện sau khoảng 500 ms khi rê chuột"],
+  ["<TooltipContent> (luôn có mũi tên)", "<TooltipContent arrow>", "Figma mặc định arrow none"],
+  ["(không có)", "<TooltipContent variant=\"stroke\" | \"overlay\">", "Figma style stroke, overlay"],
+  ["(tự viết)", "<TooltipContent description=\"…\" shortcut=\"⌘K\">", "Figma supportingText, showShortcut"],
+  ["<TooltipTrigger render={<Button size=\"icon\" />}>", "<IconButton accessibleLabel=\"…\" />", "IconButton tự có tooltip"],
+]
