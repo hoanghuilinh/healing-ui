@@ -34,7 +34,7 @@
 | md | 40 | spacing-xl | spacing-md | Text md |
 | lg | 44 | spacing-xl | spacing-lg (10) | Text md |
 
-- Nền `bg-primary`, viền 1px `border-control` (inset-ring), `radius-md`, bóng `shadow-xs`. Hover viền `border-control-hover`.
+- Nền `bg-primary`, viền 1px `border-control` (inset-ring), `radius-md`, bóng `shadow-xs`. Hover viền `border-control-hover`; đang lỗi thì hover `border-error-hover` (16/12/2026, cùng Textarea).
 - Focus: viền 2px `border-brand` và bóng `focus-ring-shadow-xs`. Placeholder `text-placeholder`, chữ `text-primary`.
 - Không style ô chọn file (`file:`).
 

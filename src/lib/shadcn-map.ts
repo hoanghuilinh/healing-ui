@@ -83,3 +83,11 @@ export const KBD_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ["<KbdGroup>…</KbdGroup>", '<KbdGroup size="md">…</KbdGroup>', "Có size sm, md truyền xuống các Kbd"],
   ['{isMac ? "⌘" : "Ctrl"} tự viết', "<Kbd mod>K</Kbd>", "Tự đổi ⌘ và Ctrl theo hệ điều hành"],
 ]
+
+export const TEXTAREA_SHADCN_MAP: readonly ShadcnMapRow[] = [
+  ['<Textarea placeholder="..." />', '<Textarea placeholder="..." />', "Giống nhau"],
+  ['className="min-h-32"', 'size="md" | "lg"', "Cỡ theo Figma: cao tối thiểu 112, 128, 144; chữ Text sm, md"],
+  ["<Textarea aria-invalid />", "<Textarea aria-invalid />", "Giống nhau: viền và vòng focus màu lỗi"],
+  ["<FieldLabel htmlFor> + <Textarea id>", "<Field><FieldLabel /><Textarea /></Field>", "Base UI Field tự nối nhãn, gợi ý, lỗi"],
+  ['className="resize-none"', 'className="resize-none"', "Giống nhau: mặc định kéo dọc được"],
+]

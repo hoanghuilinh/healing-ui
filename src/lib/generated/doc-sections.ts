@@ -1274,5 +1274,89 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "href": "/docs/components/status-badge",
     "id": "label",
     "title": "Đổi chữ"
+  },
+  {
+    "page": "Textarea",
+    "href": "/docs/components/textarea",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Textarea",
+    "href": "/docs/components/textarea",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Textarea",
+    "href": "/docs/components/textarea",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Textarea",
+    "href": "/docs/components/textarea",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Textarea",
+    "href": "/docs/components/textarea",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Textarea",
+    "href": "/docs/components/textarea",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Textarea",
+    "href": "/docs/components/textarea",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Textarea",
+    "href": "/docs/components/textarea",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Textarea",
+    "href": "/docs/components/textarea",
+    "id": "size",
+    "title": "Size"
+  },
+  {
+    "page": "Textarea",
+    "href": "/docs/components/textarea",
+    "id": "field",
+    "title": "Trong Field"
+  },
+  {
+    "page": "Textarea",
+    "href": "/docs/components/textarea",
+    "id": "states",
+    "title": "Trạng thái"
+  },
+  {
+    "page": "Textarea",
+    "href": "/docs/components/textarea",
+    "id": "counter",
+    "title": "Bộ đếm ký tự"
+  },
+  {
+    "page": "Textarea",
+    "href": "/docs/components/textarea",
+    "id": "no-resize",
+    "title": "Không kéo đổi cỡ"
+  },
+  {
+    "page": "Textarea",
+    "href": "/docs/components/textarea",
+    "id": "send",
+    "title": "Có nút gửi"
   }
 ]

@@ -19,9 +19,9 @@ const inputVariants = cva(
     // Focus khi bấm chuột cũng hiện (Figma state=focused), không chỉ focus-visible.
     "focus:inset-ring-2 focus:inset-ring-(--color-border-brand) focus:shadow-focus-ring-shadow-xs",
     // Lỗi: aria-invalid trên ô hoặc Field cha có data-invalid. Không có icon (icon thuộc Input group).
-    "aria-invalid:inset-ring-(--color-border-error) aria-invalid:hover:inset-ring-(--color-border-error)",
+    "aria-invalid:inset-ring-(--color-border-error) aria-invalid:hover:inset-ring-(--color-border-error-hover)",
     "aria-invalid:focus:inset-ring-(--color-border-error) aria-invalid:focus:shadow-focus-ring-error-shadow-xs",
-    "in-data-invalid:inset-ring-(--color-border-error) in-data-invalid:hover:inset-ring-(--color-border-error)",
+    "in-data-invalid:inset-ring-(--color-border-error) in-data-invalid:hover:inset-ring-(--color-border-error-hover)",
     "in-data-invalid:focus:inset-ring-(--color-border-error) in-data-invalid:focus:shadow-focus-ring-error-shadow-xs",
     "disabled:cursor-not-allowed disabled:opacity-50",
     // Chỉ đọc: thuộc tính readonly (variant read-only: khớp cả ô disabled nên không dùng).

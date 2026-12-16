@@ -4,9 +4,11 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 
 ## Đang chạy
 
-- Nhánh `claude/stable-checkbox-kbd`: Checkbox, Kbd lên Stable (Linh duyệt 16/12/2026). Kế tiếp: Textarea (Linh duyệt trang so sánh 16/12/2026), rồi CheckboxGroup.
+- Nhánh `claude/textarea` (#58): Textarea Aligned, InputGroupTextarea dùng chung style, hover lỗi Input. Ảnh so lấy từ CI. Kế tiếp: Figma CS-051 (dòng `Code:` Textarea), rồi CheckboxGroup (Linh duyệt trang so sánh 16/12/2026).
 
 ## Chuỗi đã xong
+
+- 16/12/2026: #57 Checkbox, Kbd lên Stable.
 
 - 15/12/2026: #56 trang duyệt Figma và code cho Kbd, bảng nháp CheckboxGroup; #55 ghi Code Connect vào việc sau.
 
