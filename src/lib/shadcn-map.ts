@@ -143,6 +143,13 @@ export const PROGRESS_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ["(không có)", '<Progress shape="circle" size="xs" />', "Vòng và nửa vòng (Figma Progress circle)"],
 ]
 
+export const TOAST_SHADCN_MAP: readonly ShadcnMapRow[] = [
+  ['import { Toaster } from "@/components/ui/sonner"', 'import { Toaster, toast } from "@/components/ui/toast"', "Tên chức năng Toast; toast() gói lại để vẽ theo Figma"],
+  ['toast.success("…")', 'toast.success("…", { variant: "stroke" })', "Giống; thêm variant, size theo Figma"],
+  ['toast("…", { action: { label, onClick } })', 'toast("…", { action: { label, onClick } })', "Giống; có hành động thì không tự ẩn"],
+  ['toast("…", { description })', 'toast("…", { size: "lg", description, secondaryAction })', "Mô tả và hành động phụ ở size lg"],
+]
+
 export const LIST_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ["<ItemGroup>", '<List size="md">', "Đổi tên theo M3, Ant, HIG; ul role list; size theo Figma"],
   ['<Item render={<a href="…" />}>', '<ListItem render={<a href="…" />} selected>', "li bao ngoài; selected, disabled theo Figma"],

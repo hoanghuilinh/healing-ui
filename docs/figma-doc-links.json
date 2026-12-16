@@ -31,6 +31,7 @@
     { "id": "11008:45024", "name": "Avatar status icon", "path": "/docs/components/avatar" },
     { "id": "11546:537565", "name": "Menu item", "path": "/docs/components/menu" },
     { "id": "11547:540792", "name": "Context menu", "path": "/docs/components/context-menu" },
+    { "id": "13766:2045", "name": "Toast", "path": "/docs/components/toast" },
     { "id": "13866:11440", "name": "Badge duo", "path": "/docs/components/badge-duo" },
     { "id": "13966:13708", "name": "Dialog header", "path": "/docs/components/dialog" },
     { "id": "13966:13772", "name": "Dialog footer", "path": "/docs/components/dialog" },

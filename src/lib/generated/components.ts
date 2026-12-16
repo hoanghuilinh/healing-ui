@@ -1607,7 +1607,7 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     ],
     "category": "Feedback",
     "group": "components",
-    "hasPage": false
+    "hasPage": true
   },
   {
     "name": "Toggle",
