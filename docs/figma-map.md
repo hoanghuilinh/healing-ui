@@ -117,7 +117,7 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 | 7 | Tag input | [16820:2661](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=16820-2661) | registry/healing/ui/tag-input.tsx | Xong ([bảng](mapping/tag-input.md)) | Xong (CS-108: dòng Code) | Xong | Aligned | single-line inner, outer; multi-line chưa làm. Figma CS-108 |
 | 7 | Inline field | [18559:307692](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18559-307692) | registry/healing/ui/inline-field.tsx | Chưa | Chưa | Chưa | Planned |  |
 | 7 | Property field | [18561:8443](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18561-8443) | registry/healing/ui/property-field.tsx | Chưa | Chưa | Chưa | Planned |  |
-| 7 | Color input | [18559:306955](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18559-306955) | registry/healing/ui/color-input.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Color input | [18559:306955](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18559-306955) | registry/healing/ui/color-input.tsx | Xong ([bảng](mapping/color-input.md)) | Xong (CS-113: dòng Code) | Xong | Aligned | Input group có ô màu mở Color picker; Figma CS-113 |
 | 3 | Field | [16465:7362](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=16465-7362) | registry/healing/ui/field.tsx | Xong ([bảng](mapping/field.md)) | Xong (CS-048: dòng Code) | Xong | Aligned | Đổi tên từ Form field (CS-033). Code thêm orientation, FieldSet, FieldLegend, FieldGroup, FieldContent |
 | 7 | Password input | [17018:7826](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17018-7826) | registry/healing/ui/password-input.tsx | Xong ([bảng](mapping/password-input.md)) | Xong (CS-090: dòng Code) | Xong | Aligned | PasswordStrength (strength 0 đến 4, rules); ô là PasswordInput |
 | 7 | Editable heading | [18559:306234](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18559-306234) | registry/healing/ui/editable-heading.tsx | Chưa | Chưa | Chưa | Planned |  |
@@ -204,10 +204,10 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
-| 7 | Color picker | [12423:52680](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=12423-52680) | registry/healing/ui/color-picker.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Color picker | [12423:52680](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=12423-52680) | registry/healing/ui/color-picker.tsx | Xong ([bảng](mapping/color-picker.md)) | Xong (CS-113: dòng Code) | Xong | Aligned | Mới có type solid-color (không tab); Figma CS-113 |
 | 7 | Color picker dropdown | [12424:15898](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=12424-15898) | registry/healing/ui/color-picker-dropdown.tsx | Chưa | Chưa | Chưa | Planned |  |
 | 7 | Color picker modal | [12427:142023](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=12427-142023) | registry/healing/ui/color-picker-modal.tsx | Chưa | Chưa | Chưa | Planned |  |
-| 7 | Color swatch | [12423:52815](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=12423-52815) | registry/healing/ui/color-swatch.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Color swatch | [12423:52815](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=12423-52815) | registry/healing/ui/color-picker.tsx | Xong ([bảng](mapping/color-picker.md)) | Xong (CS-113: dòng Code) | Xong | Aligned | `ColorSwatch` trong color-picker.tsx; Figma CS-113 |
 | 7 | Color swatch group | [18862:8404](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18862-8404) | registry/healing/ui/color-swatch-group.tsx | Chưa | Chưa | Chưa | Planned |  |
 
 ### Trang File upload ([1157:90306](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1157-90306))

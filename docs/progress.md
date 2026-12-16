@@ -50,7 +50,8 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 - Nhánh `claude/resizable` (xếp trên tag-input): Resizable Aligned (P3); Figma CS-109 xong. Kế tiếp: PR, merge sau #139.
 - Nhánh `claude/tour` (xếp trên resizable): Tour Aligned (P3); Figma CS-110. Kế tiếp: PR, merge sau #140.
 - Nhánh `claude/carousel` (xếp trên tour): Carousel Aligned (P3); Figma CS-111. Kế tiếp: PR, merge sau #141.
-- Nhánh `claude/time-picker` (xếp trên carousel): Time picker Aligned (P3); Figma CS-112. Kế tiếp: PR, merge sau #142. Sau đó P3: Color input, Color picker, Tactile button.
+- Nhánh `claude/time-picker` (xếp trên carousel): Time picker Aligned (P3); Figma CS-112. Kế tiếp: PR, merge sau #142.
+- Nhánh `claude/color-picker` (xếp trên time-picker): Color picker, Color input Aligned (P3); Figma CS-113. Kế tiếp: PR, merge sau #143. Sau đó P3: Tactile button (gộp vào Button theo bảng).
 
 ## Chuỗi đã xong
 

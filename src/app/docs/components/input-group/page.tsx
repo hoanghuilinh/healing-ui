@@ -9,11 +9,14 @@ import {
   PaperPlaneIcon,
 } from "@healing-icons/react"
 
+import { ColorInputFieldDemo } from "@/components/ColorDemos"
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
 import { CounterDemo, CurrencyDemo, PasswordDemo, PhoneDemo, SearchDemo } from "@/components/InputGroupDemos"
+import { SAMPLE } from "@/lib/color-samples"
 import { INPUT_GROUP_SHADCN_MAP } from "@/lib/shadcn-map"
+import { ColorInput } from "@/registry/healing/ui/color-input"
 import { Field, FieldDescription, FieldError, FieldLabel } from "@/registry/healing/ui/field"
 import {
   InputGroup,
@@ -63,6 +66,15 @@ const BUTTON_PROPS = [
   ["hierarchy", "như Button", "tertiary (inline), secondary (segment)"],
   ["icon + accessibleLabel", "có icon thì thành Icon button; accessibleLabel là tên đọc (bắt buộc)", "không có"],
   ["children, iconLeading, loading…", "như Button khi không có icon", "không có"],
+] as const
+
+const COLOR_INPUT_PROPS = [
+  ["value, defaultValue, onValueChange", "mã \"#RRGGBB\"; chỉ gọi khi mã hợp lệ", SAMPLE.brand],
+  ["size", "xs · sm · md · lg như InputGroup", "md"],
+  ["alpha, swatches", "độ trong và màu đã lưu trong Color picker", "false"],
+  ["invalid, onValidityChange", "lỗi từ ngoài; báo khi mã gõ sai hoặc đúng lại (rời ô, Enter)", ""],
+  ["disabled, readOnly", "tắt; chỉ đọc (không mở picker)", "false"],
+  ["pickerLabel, pickerLabels", "tên nút ô màu (\"Open color picker\"), tên các phần trong picker", ""],
 ] as const
 
 const CODE = `import { MagnifierIcon } from "@healing-icons/react"
@@ -321,6 +333,18 @@ export default function InputGroupPage() {
             <CounterDemo />
           </Section>
 
+          <Section level={3} id="color-input" title="Color input" note="ColorInput (@healing/color-input, Figma Color input): ô màu đầu ô mở Color picker, sau là mã hex. Gõ mã sai rồi rời ô để thấy lỗi; cỡ xs đến lg như nhóm; readOnly không mở picker.">
+            <div className="flex flex-col gap-3xl">
+              <ColorInputFieldDemo />
+              <div className="flex max-w-80 flex-col gap-xl">
+                {(["xs", "sm", "md", "lg"] as const).map((size) => (
+                  <ColorInput key={size} size={size} aria-label={`Màu cỡ ${size}`} />
+                ))}
+                <ColorInput aria-label="Màu tắt" disabled defaultValue={SAMPLE.green} />
+                <ColorInput aria-label="Màu chỉ đọc" readOnly defaultValue={SAMPLE.green} />
+              </div>
+            </div>
+          </Section>
           <Section level={3} id="textarea" title="Nhiều dòng" note="InputGroupTextarea với addon block-end: thanh chữ, nút dưới ô.">
             <Row>
               <Label htmlFor="ta-msg">Tin nhắn</Label>
@@ -344,6 +368,7 @@ export default function InputGroupPage() {
         { name: "InputGroupAddon", rows: ADDON_PROPS },
         { name: "InputGroupText", rows: TEXT_PROPS },
         { name: "InputGroupButton", rows: BUTTON_PROPS },
+        { name: "ColorInput", rows: COLOR_INPUT_PROPS },
       ]}
       shadcnDiff={
         <>
