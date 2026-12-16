@@ -4,7 +4,7 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 
 ## Đang chạy
 
-- Nhánh `claude/menu-stable`: Menu Stable (trang so Figma và code, menu cách nút 8). Kế tiếp: Figma CS-055 dòng `Code:` Menu, Menu item; rồi Input group dropdown dùng Select.
+- Nhánh `claude/menu-stable`: Menu Stable (trang so Figma và code, menu cách nút 8). Figma CS-055 xong (dòng `Code:` Menu, Menu item). Kế tiếp: Input group dropdown dùng Select.
 
 ## Chuỗi đã xong
 
