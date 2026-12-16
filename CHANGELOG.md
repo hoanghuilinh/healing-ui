@@ -4,6 +4,10 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 16/12/2026
 
+- **Featured icon** Stable (trang so Figma và code 9 hàng, Claude tự duyệt theo A13): modern-neue bỏ vòng viền tô nhầm màu chữ. Từ đây mọi thay đổi ghi ở đây.
+- Figma CS-061: dòng `Code:` cho Alert dialog. `docs/figma-doc-links.json` 47 link.
+- **Alert dialog** Aligned (`@healing/alert-dialog`, Claude tự duyệt theo A13): `AlertDialog` (Base UI AlertDialog, role alertdialog, bấm ngoài không đóng), `AlertDialogTrigger`, `AlertDialogContent` (`alignment` horizontal · vertical, `size` như Dialog, không có nút X), `AlertDialogHeader` (`type` information · error · warning · success · icon-neutral dùng Featured icon, `icon`), `AlertDialogTitle`, `AlertDialogDescription`, `AlertDialogFooter`, `AlertDialogCancel`, `AlertDialogAction`.
+- **Dialog** (sửa trước khi phát hành): DialogFooter ngang để nút ôm chữ, canh phải như Figma Dialog footer basic (trước giãn đều).
 - Figma CS-060: dòng `Code:` cho Featured icon. `docs/figma-doc-links.json` 46 link. Trang Dialog: ví dụ header có Featured icon.
 - **Featured icon** Aligned (`@healing/featured-icon`, Claude tự duyệt theo A13): `FeaturedIcon` khung tròn chứa icon, `size` xs đến 2xl (24 đến 80 px), `type` soft · solid · modern · modern-neue · gradient · halo · outline, `color` 12 màu (họ Utility), `accessibleLabel` khi icon mang nghĩa (mặc định ẩn với trình đọc). type emoji chưa làm (chờ Linh).
 - Figma CS-059: dòng `Code:` cho Dialog, Base dialog, Dialog header, Dialog footer (trỏ trang Dialog; ghi phần chưa làm). `docs/figma-doc-links.json` 45 link.

@@ -200,6 +200,30 @@
       ]
     },
     {
+      "name": "alert-dialog",
+      "type": "registry:ui",
+      "title": "Alert dialog",
+      "description": "Hộp thoại hỏi quyết định (role alertdialog, bấm ngoài không đóng): AlertDialogHeader type information, error, warning, success, icon-neutral (Featured icon); alignment horizontal, vertical; AlertDialogCancel, AlertDialogAction.",
+      "dependencies": [
+        "@base-ui/react",
+        "@healing-icons/react"
+      ],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/dialog",
+        "@healing/featured-icon"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/alert-dialog",
+      "files": [
+        {
+          "path": "registry/healing/ui/alert-dialog.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "dialog",
       "type": "registry:ui",
       "title": "Dialog",

@@ -1,0 +1,445 @@
+{
+ "component": "Featured icon",
+ "figmaSet": "1102:5338",
+ "swap": {
+  "prop": "icon",
+  "key": "460e43355ae706fe0535c1234cf4e2c955372529"
+ },
+ "rows": [
+  {
+   "id": "type",
+   "label": "7 type, md, brand",
+   "note": "soft nền 100; solid nền 600 viền gradient trắng; modern nền trắng viền border-primary; modern-neue đĩa nổi; gradient đĩa 600 trong vòng 50; halo đĩa trắng có quầng; outline hai vòng.",
+   "variants": [
+    {
+     "size": "md",
+     "color": "brand",
+     "type": "soft"
+    },
+    {
+     "size": "md",
+     "color": "brand",
+     "type": "solid"
+    },
+    {
+     "size": "md",
+     "color": "brand",
+     "type": "modern"
+    },
+    {
+     "size": "md",
+     "color": "brand",
+     "type": "modern-neue"
+    },
+    {
+     "size": "md",
+     "color": "brand",
+     "type": "gradient"
+    },
+    {
+     "size": "md",
+     "color": "brand",
+     "type": "halo"
+    },
+    {
+     "size": "md",
+     "color": "brand",
+     "type": "outline"
+    }
+   ]
+  },
+  {
+   "id": "size-soft",
+   "label": "6 size, soft, brand",
+   "note": "Khung 24, 32, 40, 48, 56, 80. Icon bằng nửa khung.",
+   "variants": [
+    {
+     "size": "xs",
+     "color": "brand",
+     "type": "soft"
+    },
+    {
+     "size": "sm",
+     "color": "brand",
+     "type": "soft"
+    },
+    {
+     "size": "md",
+     "color": "brand",
+     "type": "soft"
+    },
+    {
+     "size": "lg",
+     "color": "brand",
+     "type": "soft"
+    },
+    {
+     "size": "xl",
+     "color": "brand",
+     "type": "soft"
+    },
+    {
+     "size": "2xl",
+     "color": "brand",
+     "type": "soft"
+    }
+   ]
+  },
+  {
+   "id": "size-modern-neue",
+   "label": "6 size, modern-neue, brand",
+   "note": "Khung 24, 32, 40, 48, 56, 80. Icon bằng nửa khung.",
+   "variants": [
+    {
+     "size": "xs",
+     "color": "brand",
+     "type": "modern-neue"
+    },
+    {
+     "size": "sm",
+     "color": "brand",
+     "type": "modern-neue"
+    },
+    {
+     "size": "md",
+     "color": "brand",
+     "type": "modern-neue"
+    },
+    {
+     "size": "lg",
+     "color": "brand",
+     "type": "modern-neue"
+    },
+    {
+     "size": "xl",
+     "color": "brand",
+     "type": "modern-neue"
+    },
+    {
+     "size": "2xl",
+     "color": "brand",
+     "type": "modern-neue"
+    }
+   ]
+  },
+  {
+   "id": "size-gradient",
+   "label": "6 size, gradient, brand",
+   "note": "Khung 24, 32, 40, 48, 56, 80. Đĩa trong 18, 24, 28, 32, 36, 52 (halo 56); icon 12, 16, 16, 20, 20, 28.",
+   "variants": [
+    {
+     "size": "xs",
+     "color": "brand",
+     "type": "gradient"
+    },
+    {
+     "size": "sm",
+     "color": "brand",
+     "type": "gradient"
+    },
+    {
+     "size": "md",
+     "color": "brand",
+     "type": "gradient"
+    },
+    {
+     "size": "lg",
+     "color": "brand",
+     "type": "gradient"
+    },
+    {
+     "size": "xl",
+     "color": "brand",
+     "type": "gradient"
+    },
+    {
+     "size": "2xl",
+     "color": "brand",
+     "type": "gradient"
+    }
+   ]
+  },
+  {
+   "id": "size-halo",
+   "label": "6 size, halo, brand",
+   "note": "Khung 24, 32, 40, 48, 56, 80. Đĩa trong 18, 24, 28, 32, 36, 52 (halo 56); icon 12, 16, 16, 20, 20, 28.",
+   "variants": [
+    {
+     "size": "xs",
+     "color": "brand",
+     "type": "halo"
+    },
+    {
+     "size": "sm",
+     "color": "brand",
+     "type": "halo"
+    },
+    {
+     "size": "md",
+     "color": "brand",
+     "type": "halo"
+    },
+    {
+     "size": "lg",
+     "color": "brand",
+     "type": "halo"
+    },
+    {
+     "size": "xl",
+     "color": "brand",
+     "type": "halo"
+    },
+    {
+     "size": "2xl",
+     "color": "brand",
+     "type": "halo"
+    }
+   ]
+  },
+  {
+   "id": "size-outline",
+   "label": "6 size, outline, brand",
+   "note": "Khung 24, 32, 40, 48, 56, 80. Icon bằng nửa khung. Vòng trong 18, 24, 30, 36, 42, 60.",
+   "variants": [
+    {
+     "size": "xs",
+     "color": "brand",
+     "type": "outline"
+    },
+    {
+     "size": "sm",
+     "color": "brand",
+     "type": "outline"
+    },
+    {
+     "size": "md",
+     "color": "brand",
+     "type": "outline"
+    },
+    {
+     "size": "lg",
+     "color": "brand",
+     "type": "outline"
+    },
+    {
+     "size": "xl",
+     "color": "brand",
+     "type": "outline"
+    },
+    {
+     "size": "2xl",
+     "color": "brand",
+     "type": "outline"
+    }
+   ]
+  },
+  {
+   "id": "color-soft",
+   "label": "12 color, soft, md",
+   "note": "Họ Utility: gray Neutral, error Red, warning Yellow, success Green.",
+   "variants": [
+    {
+     "size": "md",
+     "color": "brand",
+     "type": "soft"
+    },
+    {
+     "size": "md",
+     "color": "gray",
+     "type": "soft"
+    },
+    {
+     "size": "md",
+     "color": "error",
+     "type": "soft"
+    },
+    {
+     "size": "md",
+     "color": "warning",
+     "type": "soft"
+    },
+    {
+     "size": "md",
+     "color": "success",
+     "type": "soft"
+    },
+    {
+     "size": "md",
+     "color": "slate",
+     "type": "soft"
+    },
+    {
+     "size": "md",
+     "color": "sky",
+     "type": "soft"
+    },
+    {
+     "size": "md",
+     "color": "blue",
+     "type": "soft"
+    },
+    {
+     "size": "md",
+     "color": "indigo",
+     "type": "soft"
+    },
+    {
+     "size": "md",
+     "color": "purple",
+     "type": "soft"
+    },
+    {
+     "size": "md",
+     "color": "pink",
+     "type": "soft"
+    },
+    {
+     "size": "md",
+     "color": "orange",
+     "type": "soft"
+    }
+   ]
+  },
+  {
+   "id": "color-solid",
+   "label": "12 color, solid, md",
+   "note": "Họ Utility: gray Neutral, error Red, warning Yellow, success Green.",
+   "variants": [
+    {
+     "size": "md",
+     "color": "brand",
+     "type": "solid"
+    },
+    {
+     "size": "md",
+     "color": "gray",
+     "type": "solid"
+    },
+    {
+     "size": "md",
+     "color": "error",
+     "type": "solid"
+    },
+    {
+     "size": "md",
+     "color": "warning",
+     "type": "solid"
+    },
+    {
+     "size": "md",
+     "color": "success",
+     "type": "solid"
+    },
+    {
+     "size": "md",
+     "color": "slate",
+     "type": "solid"
+    },
+    {
+     "size": "md",
+     "color": "sky",
+     "type": "solid"
+    },
+    {
+     "size": "md",
+     "color": "blue",
+     "type": "solid"
+    },
+    {
+     "size": "md",
+     "color": "indigo",
+     "type": "solid"
+    },
+    {
+     "size": "md",
+     "color": "purple",
+     "type": "solid"
+    },
+    {
+     "size": "md",
+     "color": "pink",
+     "type": "solid"
+    },
+    {
+     "size": "md",
+     "color": "orange",
+     "type": "solid"
+    }
+   ]
+  },
+  {
+   "id": "color-halo",
+   "label": "12 color, halo, md",
+   "note": "Họ Utility: gray Neutral, error Red, warning Yellow, success Green.",
+   "variants": [
+    {
+     "size": "md",
+     "color": "brand",
+     "type": "halo"
+    },
+    {
+     "size": "md",
+     "color": "gray",
+     "type": "halo"
+    },
+    {
+     "size": "md",
+     "color": "error",
+     "type": "halo"
+    },
+    {
+     "size": "md",
+     "color": "warning",
+     "type": "halo"
+    },
+    {
+     "size": "md",
+     "color": "success",
+     "type": "halo"
+    },
+    {
+     "size": "md",
+     "color": "slate",
+     "type": "halo"
+    },
+    {
+     "size": "md",
+     "color": "sky",
+     "type": "halo"
+    },
+    {
+     "size": "md",
+     "color": "blue",
+     "type": "halo"
+    },
+    {
+     "size": "md",
+     "color": "indigo",
+     "type": "halo"
+    },
+    {
+     "size": "md",
+     "color": "purple",
+     "type": "halo"
+    },
+    {
+     "size": "md",
+     "color": "pink",
+     "type": "halo"
+    },
+    {
+     "size": "md",
+     "color": "orange",
+     "type": "halo"
+    }
+   ]
+  }
+ ],
+ "effects": [
+  {
+   "id": "halo-shadow",
+   "label": "bóng nhiều lớp của halo",
+   "note": "Code: bảy lớp bóng màu icon 4% (Figma Shadow/4 chưa có token). Nhìn ở hàng size-halo: quầng mờ quanh đĩa trắng."
+  }
+ ]
+}
