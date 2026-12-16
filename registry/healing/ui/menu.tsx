@@ -1,0 +1,272 @@
+"use client"
+
+import * as React from "react"
+import { Menu as MenuPrimitive } from "@base-ui/react/menu"
+import { CheckIcon, ChevronRightIcon } from "@healing-icons/react"
+
+import { cn } from "@/registry/healing/lib/utils"
+
+// Menu theo Figma Menu 18279:2654, Menu item 11546:537565, Menu header 3281:382878 (docs/mapping/menu.md,
+// Claude tự duyệt theo CLAUDE.md A13 ngày 16/12/2026). Khung shadcn Dropdown Menu (Base UI Menu): Root, Trigger,
+// Content (Portal + Positioner + Popup), Item, CheckboxItem, RadioGroup, RadioItem, Group, Label, Separator,
+// Shortcut, Sub, SubTrigger, SubContent.
+// Khác shadcn: tên Menu (APG, bảng mapping); size sm · md đặt ở Menu; tone danger thay variant destructive;
+// dấu check, chấm của CheckboxItem, RadioItem ở cuối dòng (Figma phần cuối), không lùi đầu dòng (bỏ inset).
+
+type MenuSize = "sm" | "md"
+const MenuSizeContext = React.createContext<MenuSize>("sm")
+
+type MenuProps = MenuPrimitive.Root.Props & {
+  /** sm (mặc định) · md: dòng cao 32 hoặc 36 px, chữ cùng Text sm Semibold, chỉ khác padding dọc. */
+  size?: MenuSize
+}
+
+function Menu({ size = "sm", ...props }: MenuProps) {
+  return (
+    <MenuSizeContext.Provider value={size}>
+      <MenuPrimitive.Root {...props} />
+    </MenuSizeContext.Provider>
+  )
+}
+
+/** Nút mở. Dùng `render` để gắn Button, Icon button (Base UI tự thêm aria-haspopup, aria-expanded). */
+function MenuTrigger(props: MenuPrimitive.Trigger.Props) {
+  return <MenuPrimitive.Trigger data-slot="menu-trigger" {...props} />
+}
+
+type MenuContentProps = MenuPrimitive.Popup.Props &
+  Pick<MenuPrimitive.Positioner.Props, "side" | "align" | "sideOffset" | "alignOffset" | "collisionPadding">
+
+// Khung menu: bo radius-xl 12, viền border-secondary_alt, shadow-lg, padding dọc 6 (dòng tự lùi ngang 6).
+const POPUP = [
+  "relative w-max min-w-54 max-w-80 max-h-(--available-height) origin-(--transform-origin)",
+  "overflow-x-hidden overflow-y-auto overscroll-contain rounded-xl bg-primary py-sm text-secondary shadow-lg",
+  "inset-ring inset-ring-(--color-border-secondary-alt) outline-none [scrollbar-width:thin]",
+  "transition-[opacity,scale] duration-100 motion-reduce:transition-none",
+  "data-starting-style:scale-95 data-starting-style:opacity-0 data-ending-style:scale-95 data-ending-style:opacity-0",
+].join(" ")
+
+/** Menu thả xuống: mặc định mở dưới nút, canh trái, cách 4 px; rộng theo nội dung, từ 216 tới 320 px. */
+function MenuContent({
+  side = "bottom",
+  align = "start",
+  sideOffset = 4,
+  alignOffset = 0,
+  collisionPadding = 8,
+  className,
+  ...props
+}: MenuContentProps) {
+  return (
+    <MenuPrimitive.Portal>
+      <MenuPrimitive.Positioner
+        side={side}
+        align={align}
+        sideOffset={sideOffset}
+        alignOffset={alignOffset}
+        collisionPadding={collisionPadding}
+        className="isolate z-50 outline-none"
+      >
+        <MenuPrimitive.Popup data-slot="menu-content" className={cn(POPUP, className)} {...props} />
+      </MenuPrimitive.Positioner>
+    </MenuPrimitive.Portal>
+  )
+}
+
+// Dòng menu (Menu item): lùi ngang 6 trong khung, bo radius-sm, padding 10 / 6 (sm) hoặc 10 / 8 (md), icon cách chữ 8.
+const ITEM_SIZE: Record<MenuSize, string> = {
+  sm: "min-h-8 py-sm",
+  md: "min-h-9 py-md",
+}
+
+const itemBase = [
+  "group/menu-item relative mx-sm flex cursor-pointer flex-wrap items-center gap-x-md rounded-sm pr-sm pl-lg",
+  "text-sm font-semibold text-secondary outline-none select-none",
+  // hover, mũi tên tới: nền bg-primary_hover, chữ text-secondary_hover; đang nhấn: bg-primary_pressed.
+  "data-highlighted:bg-primary-hover data-highlighted:text-secondary-hover active:bg-primary-pressed",
+  // Dùng phím: thêm viền trong 2 px focus-ring (state focused).
+  "focus-visible:inset-ring-2 focus-visible:inset-ring-(--color-focus-ring)",
+  "data-disabled:cursor-not-allowed data-disabled:opacity-50",
+  // Phần đầu: icon 16 fg-quaternary.
+  "[&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&>svg:not([class*='text-'])]:text-fg-quaternary",
+]
+
+type MenuItemProps = MenuPrimitive.Item.Props & {
+  /** default · danger: chữ text-error-primary, icon fg-error-primary; đặt cuối menu, sau MenuSeparator. */
+  tone?: "default" | "danger"
+  /** Dòng phụ dưới nhãn: Text xs Regular, text-tertiary (Figma showDescription). */
+  description?: React.ReactNode
+}
+
+function ItemDescription({ children }: { children: React.ReactNode }) {
+  return (
+    <span
+      data-slot="menu-item-description"
+      className="order-last basis-full text-xs font-normal text-tertiary group-has-[>svg]/menu-item:pl-6"
+    >
+      {children}
+    </span>
+  )
+}
+
+/** Một hành động. Icon đặt trước chữ trong children; MenuShortcut ở cuối. */
+function MenuItem({ tone = "default", description, className, children, ...props }: MenuItemProps) {
+  const size = React.useContext(MenuSizeContext)
+  return (
+    <MenuPrimitive.Item
+      data-slot="menu-item"
+      data-tone={tone}
+      className={cn(
+        itemBase,
+        ITEM_SIZE[size],
+        tone === "danger" &&
+          "text-error-primary data-highlighted:text-error-primary-hover [&>svg:not([class*='text-'])]:text-fg-error-primary",
+        className
+      )}
+      {...props}
+    >
+      {children}
+      {description != null ? <ItemDescription>{description}</ItemDescription> : null}
+    </MenuPrimitive.Item>
+  )
+}
+
+type MenuCheckboxItemProps = MenuPrimitive.CheckboxItem.Props & { description?: React.ReactNode }
+
+/** Dòng bật, tắt (role menuitemcheckbox): đang bật hiện dấu check brand ở cuối dòng. */
+function MenuCheckboxItem({ description, className, children, ...props }: MenuCheckboxItemProps) {
+  const size = React.useContext(MenuSizeContext)
+  return (
+    <MenuPrimitive.CheckboxItem
+      data-slot="menu-checkbox-item"
+      className={cn(itemBase, ITEM_SIZE[size], className)}
+      {...props}
+    >
+      {children}
+      <MenuPrimitive.CheckboxItemIndicator
+        data-slot="menu-checkbox-item-indicator"
+        className="ml-auto flex text-fg-brand-primary"
+      >
+        <CheckIcon aria-hidden="true" className="size-4" />
+      </MenuPrimitive.CheckboxItemIndicator>
+      {description != null ? <ItemDescription>{description}</ItemDescription> : null}
+    </MenuPrimitive.CheckboxItem>
+  )
+}
+
+/** Nhóm lựa chọn một trong nhiều (value, onValueChange). */
+function MenuRadioGroup(props: MenuPrimitive.RadioGroup.Props) {
+  return <MenuPrimitive.RadioGroup data-slot="menu-radio-group" {...props} />
+}
+
+type MenuRadioItemProps = MenuPrimitive.RadioItem.Props & { description?: React.ReactNode }
+
+/** Một lựa chọn trong MenuRadioGroup (role menuitemradio): đang chọn hiện chấm brand ở cuối dòng. */
+function MenuRadioItem({ description, className, children, ...props }: MenuRadioItemProps) {
+  const size = React.useContext(MenuSizeContext)
+  return (
+    <MenuPrimitive.RadioItem
+      data-slot="menu-radio-item"
+      className={cn(itemBase, ITEM_SIZE[size], className)}
+      {...props}
+    >
+      {children}
+      <MenuPrimitive.RadioItemIndicator
+        data-slot="menu-radio-item-indicator"
+        className="ml-auto flex size-4 items-center justify-center"
+      >
+        <span aria-hidden="true" className="size-2 rounded-full bg-fg-brand-primary" />
+      </MenuPrimitive.RadioItemIndicator>
+      {description != null ? <ItemDescription>{description}</ItemDescription> : null}
+    </MenuPrimitive.RadioItem>
+  )
+}
+
+/** Nhóm dòng có tên (MenuLabel bên trong). */
+function MenuGroup({ className, ...props }: MenuPrimitive.Group.Props) {
+  return <MenuPrimitive.Group data-slot="menu-group" className={cn("flex flex-col", className)} {...props} />
+}
+
+/** Tên nhóm (Menu header subheading): Text xs Semibold text-brand-secondary, thẳng chữ dòng (lùi 16). */
+function MenuLabel({ className, ...props }: MenuPrimitive.GroupLabel.Props) {
+  return (
+    <MenuPrimitive.GroupLabel
+      data-slot="menu-label"
+      className={cn("px-2xl pt-sm pb-xxs text-xs font-semibold text-brand-secondary", className)}
+      {...props}
+    />
+  )
+}
+
+/** Vạch ngăn (Menu item divider=true): 1 px border-secondary hết bề ngang, cao 9 (cách 4 trên dưới). */
+function MenuSeparator({ className, ...props }: MenuPrimitive.Separator.Props) {
+  return (
+    <MenuPrimitive.Separator
+      data-slot="menu-separator"
+      className={cn("my-xs h-px bg-(--color-border-secondary)", className)}
+      {...props}
+    />
+  )
+}
+
+/** Phím tắt ở cuối dòng: Text xs Medium text-quaternary. Chỉ để nhìn; khai báo phím thật ở nơi xử lý phím. */
+function MenuShortcut({ className, ...props }: React.ComponentProps<"span">) {
+  return (
+    <span
+      data-slot="menu-shortcut"
+      className={cn("ml-auto pr-xs pl-md text-xs font-medium tracking-wide text-quaternary", className)}
+      {...props}
+    />
+  )
+}
+
+/** Menu con: bọc MenuSubTrigger và MenuSubContent. */
+function MenuSub(props: MenuPrimitive.SubmenuRoot.Props) {
+  return <MenuPrimitive.SubmenuRoot data-slot="menu-sub" {...props} />
+}
+
+/** Dòng mở menu con: chevron phải; menu con đang mở giữ nền hover (state open). */
+function MenuSubTrigger({ className, children, ...props }: MenuPrimitive.SubmenuTrigger.Props) {
+  const size = React.useContext(MenuSizeContext)
+  return (
+    <MenuPrimitive.SubmenuTrigger
+      data-slot="menu-sub-trigger"
+      className={cn(itemBase, ITEM_SIZE[size], "data-popup-open:bg-primary-hover", className)}
+      {...props}
+    >
+      {children}
+      <ChevronRightIcon aria-hidden="true" className="ml-auto size-4 text-fg-quaternary" />
+    </MenuPrimitive.SubmenuTrigger>
+  )
+}
+
+/** Menu con: mở bên phải, dòng đầu thẳng hàng dòng mở. */
+function MenuSubContent({ side = "right", align = "start", sideOffset = 2, alignOffset = -6, ...props }: MenuContentProps) {
+  return (
+    <MenuContent
+      data-slot="menu-sub-content"
+      side={side}
+      align={align}
+      sideOffset={sideOffset}
+      alignOffset={alignOffset}
+      {...props}
+    />
+  )
+}
+
+export {
+  Menu,
+  MenuCheckboxItem,
+  MenuContent,
+  MenuGroup,
+  MenuItem,
+  MenuLabel,
+  MenuRadioGroup,
+  MenuRadioItem,
+  MenuSeparator,
+  MenuShortcut,
+  MenuSub,
+  MenuSubContent,
+  MenuSubTrigger,
+  MenuTrigger,
+}
+export type { MenuContentProps, MenuItemProps, MenuProps, MenuSize }

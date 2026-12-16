@@ -4,9 +4,11 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 
 ## Đang chạy
 
-- Nhánh `claude/license`: LICENSE MIT, package.json license, README. Kế tiếp: Menu (P1), Input group dropdown dùng Select.
+- Nhánh `claude/menu`: Menu Aligned (code, docs, test 4). Kế tiếp: trang so Figma và code lên Stable; Input group dropdown dùng Select.
 
 ## Chuỗi đã xong
+
+- 16/12/2026: #73 LICENSE MIT.
 
 - 16/12/2026: #72 logo, favicon Healing UI (ảnh gốc 12 trang foundations từ CI).
 

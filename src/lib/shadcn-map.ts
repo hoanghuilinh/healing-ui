@@ -133,3 +133,12 @@ export const SELECT_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ["(tự viết chữ phụ)", '<SelectItem description="…">', "Figma showDescription"],
   ['<SelectTrigger className="w-[180px]">', "<SelectTrigger> (rộng 100%)", "Như Input; đặt rộng ở khung cha"],
 ]
+
+export const MENU_SHADCN_MAP: readonly ShadcnMapRow[] = [
+  ["<DropdownMenu>", "<Menu>", "Tên APG, Base UI, Material, Apple; mọi phần con bỏ chữ Dropdown"],
+  ["<DropdownMenuTrigger render={…}>", "<MenuTrigger render={…}>", "Giữ cách gắn nút bằng render"],
+  ['<DropdownMenuItem variant="destructive">', '<MenuItem tone="danger">', "Cùng cách gọi với Button, Badge"],
+  ["<DropdownMenuItem inset>", "(bỏ)", "Dấu check, chấm ở cuối dòng nên không cần lùi đầu dòng"],
+  ["(tự viết chữ phụ)", '<MenuItem description="…">', "Figma showDescription"],
+  ["<DropdownMenuSub>, SubTrigger, SubContent", "<MenuSub>, MenuSubTrigger, MenuSubContent", "Như shadcn, bỏ chữ Dropdown"],
+]

@@ -1,0 +1,27 @@
+# Menu: bảng ánh xạ (A11 bước 1 đến 3)
+
+Đọc [Menu 18279:2654](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18279-2654) (24 biến thể), [Menu item 11546:537565](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=11546-537565) (26) và [Menu header 3281:382878](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=3281-382878) (4) ngày 16/12/2026. Thuộc tính Figma: Menu `type` (12 kiểu nút mở: button-simple, button-advanced, icon-simple, icon-advanced, button-link, integrations, account-button, account-avatar, account-card-md, account-card-sm, account-card-xs, account-breadcrumb), `open`, `title`, `showChevronDropdown`, slot `items`. Menu item: `state` default · hover · focused · active · open · disabled, `divider`, `tone` default · danger, `size` sm · md, `label`, `shortcut`, `description`, `showLeading` + slot `leading`, `showTrailing` + slot `trailing` (Switch, Radio, Checkbox sm, Badge), `showShortcut`, `showChevron`, `showDescription`. Menu header: `type` avatar-group · header · subheading · search, `title`, `description`.
+
+**Trạng thái: Aligned (16/12/2026, Claude tự duyệt theo A13); code `registry/healing/ui/menu.tsx`, trang `/docs/components/menu`.** Lên Stable sau trang so Figma và code. Trang so sánh 11 mục: https://claude.ai/artifact/PLqu8HVUtWvAScbY828HQk.
+
+Nguồn: shadcn bản Base UI (`dropdown-menu.tsx`: DropdownMenu, Portal, Trigger, Content, Group, Label `inset`, Item `inset` `variant` default · destructive, CheckboxItem, RadioGroup, RadioItem (dấu đầu dòng), Separator, Shortcut, Sub, SubTrigger, SubContent), docs Base UI Menu (Root, Trigger, Portal, Positioner, Popup, Item, LinkItem, CheckboxItem, RadioGroup, RadioItem, Group, GroupLabel, Separator, SubmenuRoot, SubmenuTrigger; `closeOnClick`, `openOnHover`, `modal`), APG Menu Button.
+
+## Số đo Figma
+
+Khung menu: bo radius-xl 12, bg-primary, viền 1 px border-secondary_alt, shadow-lg; padding dọc 6 (spacing-sm), ngang 0; rộng mẫu 216 (menu mở) và 240 (dòng). Dòng: lùi ngang 6 (spacing-sm), phần trong bo radius-sm, padding trái 10 (spacing-lg), phải 6, dọc 6 (sm, cao 32) hoặc 8 (md, cao 36); phần đầu với chữ cách 8, các phần sau cách 4. Chữ Text sm Semibold text-secondary (hover text-secondary_hover); icon đầu 16 fg-quaternary. Hover, open: nền bg-primary_hover; focused: nền hover + viền trong 2 px focus-ring; active: nền bg-primary_pressed; disabled: mờ 50%. Danger: chữ text-error-primary (hover text-error-primary_hover), icon fg-error-primary. Phím tắt Text xs Medium text-quaternary, lùi phải 4. Chevron menu con 16 fg-quaternary. Mô tả Text xs Regular text-tertiary. Vạch ngăn: cao 9, 1 px border-secondary hết bề ngang. Tiêu đề nhóm (Menu header subheading): padding 6 / 16 / 2 / 16, Text xs Semibold text-brand-secondary.
+
+## Quyết định (Claude tự duyệt theo A13)
+
+| # | Mục | shadcn | Figma | Đề xuất |
+|---|---|---|---|---|
+| 1 | Tên | DropdownMenu, phần con DropdownMenu… | Menu, Menu item, Menu header | `Menu` và phần con bỏ chữ Dropdown (bảng mapping, luật tên 1: APG, Base UI, Material, Apple gọi Menu). |
+| 2 | Phần con | Trigger, Content, Item, CheckboxItem, RadioGroup, RadioItem, Group, Label, Separator, Shortcut, Sub, SubTrigger, SubContent | Menu item (state, divider, tone), Menu header | Giữ đủ phần con của shadcn (bỏ Portal: MenuContent tự gắn). Menu item divider=true là MenuSeparator; Menu header subheading là MenuLabel. |
+| 3 | Cỡ | một cỡ | size sm · md (32, 36) | `size` ở `Menu` qua context, mặc định sm như Figma. |
+| 4 | Nguy hiểm | variant destructive | tone danger | `tone="danger"` (cùng tên với Button, Badge). Chữ text-error-primary, icon fg-error-primary. |
+| 5 | Nút mở | Trigger render | type 12 kiểu | MenuTrigger `render` gắn Button, IconButton, Link; các kiểu account-card, integrations là Blocks (bảng mapping). |
+| 6 | Dòng | nền accent khi trỏ | hover, focused (viền 2 px), active, open | highlighted: nền bg-primary_hover, chữ text-secondary_hover; dùng phím thêm viền trong 2 px focus-ring; đang nhấn bg-primary_pressed; SubTrigger mở giữ nền hover. |
+| 7 | Bật tắt, chọn một | dấu đầu dòng, `inset` cho dòng thường | phần cuối Switch, Checkbox, Radio | MenuCheckboxItem: dấu check 16 fg-brand-primary cuối dòng; MenuRadioItem: chấm brand cuối dòng. Bỏ `inset`. Switch ở phần cuối chờ component Switch (FIGMA_FEEDBACK 63). |
+| 8 | Chữ phụ | không có | showDescription | `description` ở MenuItem, MenuCheckboxItem, MenuRadioItem: dòng dưới nhãn, thẳng chữ (lùi 24 khi có icon). |
+| 9 | Phím tắt | MenuShortcut (span) | shortcut Text xs Medium text-quaternary | Giữ `MenuShortcut` là span chữ (không dùng Kbd) như Figma; chỉ để nhìn. |
+| 10 | Rộng, vị trí | rộng bằng nút, mở dưới, cách 4 | rộng 216 đến 240, mở dưới | Mở dưới, canh trái, cách 4; rộng theo nội dung 216 đến 320 (không theo nút: menu mở từ nút ba chấm vẫn đủ rộng). |
+| 11 | Menu header | không có | avatar-group, header, search | subheading là MenuLabel (màu brand như Figma). header (avatar, tên, email) và avatar-group chờ Avatar; search là Combobox. |
