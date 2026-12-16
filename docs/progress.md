@@ -4,22 +4,23 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 
 ## Đang chạy
 
-- #97 `claude/accordion`: Accordion Aligned (code, docs, test 2), Figma CS-068. Đã gộp main (có #96). Kế tiếp: CI, merge.
-- Nhánh `claude/card` (xếp trên accordion): Card Aligned (code, docs, test 2), PR #98, Figma CS-069 xong. Kế tiếp: merge sau #97.
-- Nhánh `claude/slider` (xếp trên card): Slider Aligned (code, docs, test 2), PR #99, Figma CS-070 xong. Kế tiếp: merge sau #98.
-- Nhánh `claude/list` (xếp trên slider): List Aligned (code, docs, test 2), PR #100, Figma CS-071 xong. Kế tiếp: merge sau #99.
-- Nhánh `claude/toast` (xếp trên list): Toast Aligned (code, docs, test 2), thêm sonner, PR #101, Figma CS-072 xong. Kế tiếp: merge sau #100.
-- Nhánh `claude/drawer` (xếp trên toast): Drawer Aligned (code, docs, test 2), sửa lớp phủ Dialog, PR #102, Figma CS-073 xong. Kế tiếp: merge sau #101.
-- Nhánh `claude/tag` (xếp trên drawer): Tag Aligned (code, docs, test 2). PR #103, Figma CS-074 xong. Kế tiếp: merge sau #102.
-- Nhánh `claude/combobox` (xếp trên tag): Combobox Aligned (code, docs, test 2), PR #104, Figma CS-075 xong. Kế tiếp: merge sau #103.
-- Nhánh `claude/empty-state` (xếp trên combobox): Empty state Aligned (code, docs, test 2), PR #105, Figma CS-076 xong. Kế tiếp: merge sau #104.
-- Nhánh `claude/breadcrumb` (xếp trên empty-state): Breadcrumb Aligned (code, docs, test 2), PR #106, Figma CS-077 xong. Kế tiếp: merge sau #105.
-- Nhánh `claude/pagination` (xếp trên breadcrumb): Pagination Aligned (code, docs, test 2), PR #107, Figma CS-078 xong. Kế tiếp: merge sau #106.
-- Nhánh `claude/avatar-group` (xếp trên pagination): Avatar group Aligned (code, docs, test 2), PR #108, Figma CS-079 xong. Kế tiếp: merge sau #107.
-- Nhánh `claude/description-list` (xếp trên avatar-group): Description list Aligned (code, docs, test 2), Figma CS-080 xong. Kế tiếp: PR, merge sau #108.
+- #109 `claude/description-list`: Description list Aligned, Figma CS-080. Đã gộp main (có #108). Kế tiếp: CI, merge.
+- Chuỗi sau: #110 aspect-ratio, #111 number-input, #112 scroll-area, #113 input-otp, #114 native-select, #115 code-block, #116 steps, #117 table, #118 command-menu (mỗi PR xếp trên PR trước).
 
 ## Chuỗi đã xong
 
+- 17/12/2026: #108 Avatar group Aligned, Figma CS-079.
+- 17/12/2026: #107 Pagination Aligned, Figma CS-078.
+- 17/12/2026: #106 Breadcrumb Aligned, Figma CS-077.
+- 17/12/2026: #105 Empty state Aligned, Figma CS-076.
+- 17/12/2026: #104 Combobox Aligned (Base UI Combobox, chip), Figma CS-075.
+- 17/12/2026: #103 Tag Aligned, Figma CS-074; mẫu registry:smoke không truyền hàm.
+- 17/12/2026: #102 Drawer Aligned, sửa lớp phủ Dialog, Figma CS-073.
+- 17/12/2026: #101 Toast Aligned (sonner), Figma CS-072.
+- 17/12/2026: #100 List Aligned, Figma CS-071.
+- 17/12/2026: #99 Slider Aligned, Figma CS-070.
+- 16/12/2026: #98 Card Aligned, Figma CS-069.
+- 16/12/2026: #97 Accordion Aligned, Figma CS-068.
 - 16/12/2026: #96 Collapsible Aligned (Figma không có set).
 - 16/12/2026: #95 Skeleton Aligned, Figma CS-067.
 
