@@ -142,6 +142,23 @@
       ]
     },
     {
+      "name": "skip-link",
+      "type": "registry:ui",
+      "title": "Skip link",
+      "description": "Liên kết bỏ qua điều hướng (WCAG 2.4.1): ẩn tới khi nhận focus, hiện góc trên trái, bấm thì chuyển focus vào nội dung chính.",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/skip-link",
+      "files": [
+        {
+          "path": "registry/healing/ui/skip-link.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "radio-group",
       "type": "registry:ui",
       "title": "Radio group",

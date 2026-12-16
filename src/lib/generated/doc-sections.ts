@@ -1432,6 +1432,60 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Band"
   },
   {
+    "page": "Skip link",
+    "href": "/docs/components/skip-link",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Skip link",
+    "href": "/docs/components/skip-link",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Skip link",
+    "href": "/docs/components/skip-link",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Skip link",
+    "href": "/docs/components/skip-link",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Skip link",
+    "href": "/docs/components/skip-link",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Skip link",
+    "href": "/docs/components/skip-link",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Skip link",
+    "href": "/docs/components/skip-link",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Skip link",
+    "href": "/docs/components/skip-link",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Skip link",
+    "href": "/docs/components/skip-link",
+    "id": "demo",
+    "title": "Thử"
+  },
+  {
     "page": "Spinner",
     "href": "/docs/components/spinner",
     "id": "installation",

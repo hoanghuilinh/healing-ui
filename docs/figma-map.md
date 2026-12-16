@@ -87,7 +87,7 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
 | 2 | Link | [15668:268](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=15668-268) | registry/healing/ui/link.tsx | Xong ([bảng](mapping/link.md)) | Xong (CS-053: dòng Code) | Xong | Stable | isButton là không có href; không có prop state; size mặc định sm; mở tab mới tự đọc thêm |
-| 2 | Skip link | [16777:108](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=16777-108) | registry/healing/ui/skip-link.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 2 | Skip link | [16777:108](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=16777-108) | registry/healing/ui/skip-link.tsx | Xong ([bảng](mapping/skip-link.md)) | Chưa (chờ CS: dòng Code) | Xong | Stable | Không có prop state; bấm tự chuyển focus vào đích; docs site dùng ở mọi trang |
 
 ## 2.2 · Forms
 

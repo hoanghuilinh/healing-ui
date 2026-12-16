@@ -4,6 +4,7 @@ import { Geist_Mono, Inter } from "next/font/google"
 import "./globals.css"
 import { SiteHeader } from "@/components/SiteHeader"
 import { ThemeProvider } from "@/components/ThemeProvider"
+import { SkipLink } from "@/registry/healing/ui/skip-link"
 import { SITE_DESCRIPTION, SITE_NAME } from "@/lib/site"
 
 // Font theo text style Figma (bộ mặc định data-font="inter"): Inter cho display, body; Geist Mono cho code.
@@ -35,8 +36,9 @@ export default function RootLayout({
     <html lang="vi" suppressHydrationWarning className={`${inter.variable} ${geistMono.variable} antialiased`}>
       <body>
         <ThemeProvider>
+          <SkipLink>Bỏ qua tới nội dung chính</SkipLink>
           <SiteHeader />
-          <main id="main">{children}</main>
+          <main id="main" className="outline-none">{children}</main>
         </ThemeProvider>
       </body>
     </html>

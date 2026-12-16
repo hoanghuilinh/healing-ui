@@ -1,0 +1,9 @@
+{
+ "component": "Skip link",
+ "figmaSet": "16777:108",
+ "hoverSelector": "[data-slot=skip-link]",
+ "rows": [
+  {"id": "focused", "label": "Khi nhận focus", "note": "bg-primary, viền border-control 1 px, bo radius-md, padding 12 × 8, Text sm Semibold text-primary, vòng focus-ring. Code: trang thật hiện ở góc trên trái (fixed); ở đây đặt tại chỗ để chụp.", "focus": true,
+   "variants": [{"state": "focused"}]}
+ ]
+}
