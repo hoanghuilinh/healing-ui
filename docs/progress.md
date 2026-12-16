@@ -4,20 +4,17 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 
 ## Đang chạy
 
-- #86 `claude/dialog`: Dialog Aligned (code, docs, test 3, axe), Figma CS-059. Đã gộp main. Kế tiếp: CI, merge.
-
-- Nhánh `claude/featured-icon` (xếp trên dialog): Featured icon Aligned (code, docs, test, axe), PR #87, Figma CS-060. Kế tiếp: merge sau #86.
-
-- Nhánh `claude/alert-dialog` (xếp trên featured-icon): Alert dialog Aligned (code, docs, test 2, axe), PR #89, Figma CS-061. Kế tiếp: merge sau #87.
-
-- Nhánh `claude/alert` (xếp trên alert-dialog): Alert Aligned (code, docs, test 2, axe), PR #90, Figma CS-062. Kế tiếp: merge sau #89.
-
-- Nhánh `claude/button-group` (xếp trên alert): Button group Aligned (code, docs, test 2, axe), PR #91, Figma CS-063. Kế tiếp: merge sau #90.
-
-- Nhánh `claude/segmented-control` (xếp trên button-group): Segmented control Aligned (code, docs, test 2, axe), PR #92, Figma CS-064. Kế tiếp: merge sau #91.
+- #92 `claude/segmented-control`: Segmented control Aligned (code, docs, test 2, axe), Figma CS-064. Đã gộp main (có #91). Kế tiếp: CI (ảnh gốc foundations), merge.
+- Nhánh `claude/tabs` (xếp trên segmented-control): Tabs Aligned, PR #93, Figma CS-065. Kế tiếp: merge sau #92.
+- Nhánh `claude/progress` (xếp trên tabs): Progress Aligned, PR #94, Figma CS-066. Kế tiếp: merge sau #93.
 
 ## Chuỗi đã xong
 
+- 16/12/2026: #91 Button group Aligned, Figma CS-063.
+- 16/12/2026: #90 Alert Aligned, Figma CS-062.
+- 16/12/2026: #89 Alert dialog Aligned, Featured icon Stable, Figma CS-061.
+- 16/12/2026: #87 Featured icon Aligned, Figma CS-060.
+- 16/12/2026: #86 Dialog Aligned, Figma CS-059.
 - 16/12/2026: #88 Field responsive dùng tablet: (sm: không tồn tại); check:rules chặn breakpoint lạ.
 
 - 16/12/2026: #85 Close button Stable, Figma CS-058.
