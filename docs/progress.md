@@ -11,6 +11,7 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 - Nhánh `claude/toast` (xếp trên list): Toast Aligned (code, docs, test 2), thêm sonner, PR #101, Figma CS-072 xong. Kế tiếp: merge sau #100.
 - Nhánh `claude/drawer` (xếp trên toast): Drawer Aligned (code, docs, test 2), sửa lớp phủ Dialog, PR #102, Figma CS-073 xong. Kế tiếp: merge sau #101.
 - Nhánh `claude/tag` (xếp trên drawer): Tag Aligned (code, docs, test 2). PR #103, Figma CS-074 xong. Kế tiếp: merge sau #102.
+- Nhánh `claude/combobox` (xếp trên tag): Combobox Aligned (code, docs, test 2). Kế tiếp: PR, Figma CS-075, merge sau #103.
 
 ## Chuỗi đã xong
 

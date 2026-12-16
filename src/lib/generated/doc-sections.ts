@@ -1108,6 +1108,102 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Disabled"
   },
   {
+    "page": "Combobox",
+    "href": "/docs/components/combobox",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Combobox",
+    "href": "/docs/components/combobox",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Combobox",
+    "href": "/docs/components/combobox",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Combobox",
+    "href": "/docs/components/combobox",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Combobox",
+    "href": "/docs/components/combobox",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Combobox",
+    "href": "/docs/components/combobox",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Combobox",
+    "href": "/docs/components/combobox",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Combobox",
+    "href": "/docs/components/combobox",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Combobox",
+    "href": "/docs/components/combobox",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Combobox",
+    "href": "/docs/components/combobox",
+    "id": "basic",
+    "title": "Cơ bản"
+  },
+  {
+    "page": "Combobox",
+    "href": "/docs/components/combobox",
+    "id": "sizes",
+    "title": "Cỡ"
+  },
+  {
+    "page": "Combobox",
+    "href": "/docs/components/combobox",
+    "id": "shortcut",
+    "title": "Phím tắt, chữ phụ, nút xoá"
+  },
+  {
+    "page": "Combobox",
+    "href": "/docs/components/combobox",
+    "id": "multiple",
+    "title": "Chọn nhiều"
+  },
+  {
+    "page": "Combobox",
+    "href": "/docs/components/combobox",
+    "id": "groups",
+    "title": "Nhóm, nút mũi tên"
+  },
+  {
+    "page": "Combobox",
+    "href": "/docs/components/combobox",
+    "id": "create",
+    "title": "Tạo giá trị mới"
+  },
+  {
+    "page": "Combobox",
+    "href": "/docs/components/combobox",
+    "id": "states",
+    "title": "Lỗi, khoá"
+  },
+  {
     "page": "Context menu",
     "href": "/docs/components/context-menu",
     "id": "installation",

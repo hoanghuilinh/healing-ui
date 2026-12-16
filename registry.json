@@ -887,6 +887,9 @@
       "type": "registry:ui",
       "title": "Tag",
       "description": "Thẻ giá trị gỡ được: Tag (size sm, md, lg; icon, avatar, dot; onRemove, count; invalid, disabled) và TagGroup (wrap, scroll; role list).",
+      "dependencies": [
+        "@healing-icons/react"
+      ],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens"
@@ -895,6 +898,29 @@
       "files": [
         {
           "path": "registry/healing/ui/tag.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "combobox",
+      "type": "registry:ui",
+      "title": "Combobox",
+      "description": "Ô gõ để lọc rồi chọn (APG Combobox): Combobox (size xs, sm, md, lg; multiple), ComboboxInput (kính lúp, phím tắt, nút xoá), ComboboxChips, ComboboxChip, ComboboxChipsInput, ComboboxContent, ComboboxList, ComboboxItem (description), ComboboxEmpty, nhóm.",
+      "dependencies": [
+        "@base-ui/react",
+        "@healing-icons/react"
+      ],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/input-group",
+        "@healing/kbd"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/combobox",
+      "files": [
+        {
+          "path": "registry/healing/ui/combobox.tsx",
           "type": "registry:ui"
         }
       ]

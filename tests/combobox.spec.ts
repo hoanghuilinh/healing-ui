@@ -1,0 +1,55 @@
+import { expect, test } from "@playwright/test"
+
+// Combobox (docs/mapping/combobox.md): cỡ ô theo Figma, gõ để lọc, chọn bằng phím, menu cách 6 px rộng bằng ô,
+// chọn nhiều có chip xoá bằng nút X và Backspace.
+
+const PAGE = "/docs/components/combobox"
+const section = (page: import("@playwright/test").Page, id: string) => page.locator(`section[aria-labelledby="${id}"]`)
+
+test("combobox: cỡ ô, lọc, chọn bằng phím, menu dưới ô", async ({ page }) => {
+  await page.goto(PAGE)
+  const heights = await section(page, "sizes")
+    .locator("[data-slot=combobox-input-group]")
+    .evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().height)))
+  expect(heights).toEqual([32, 36, 40, 44])
+
+  const input = section(page, "basic").getByRole("combobox", { name: "Thành phố" })
+  await input.fill("Đà")
+  const listbox = page.getByRole("listbox")
+  await expect(listbox.getByRole("option")).toHaveText(["Đà Nẵng", "Đà Lạt"])
+  // Chờ hết hiệu ứng mở (scale 95 lên 100) rồi đo; danh sách có thể lật lên trên khi thiếu chỗ.
+  const content = page.locator("[data-slot=combobox-content]")
+  await expect(content).not.toHaveAttribute("data-starting-style")
+  await page.waitForTimeout(200)
+  const group = await section(page, "basic").locator("[data-slot=combobox-input-group]").boundingBox()
+  const popup = await content.boundingBox()
+  const above = (await content.getAttribute("data-side")) === "top"
+  const gap = above ? group!.y - (popup!.y + popup!.height) : popup!.y - (group!.y + group!.height)
+  expect(Math.round(gap)).toBe(6)
+  expect(Math.round(popup!.width)).toBe(Math.round(group!.width))
+  await input.press("ArrowDown")
+  await input.press("Enter")
+  await expect(input).toHaveValue("Đà Nẵng")
+
+  await input.fill("zzz")
+  await expect(page.getByText("Không có thành phố khớp.").last()).toBeVisible()
+  await input.press("Escape")
+})
+
+test("combobox: chọn nhiều, chip có tên nút X, Backspace", async ({ page }) => {
+  await page.goto(PAGE)
+  const sec = section(page, "multiple")
+  const chips = sec.locator("[data-slot=combobox-chip]")
+  await expect(chips).toHaveCount(2)
+  await expect(chips.first()).toHaveCSS("height", "24px")
+  await sec.getByRole("button", { name: "Remove Trần Minh" }).click()
+  await expect(chips).toHaveCount(1)
+
+  const input = sec.getByRole("combobox", { name: "Người nhận" })
+  await input.fill("Lê")
+  await page.getByRole("option", { name: "Lê An" }).click()
+  await expect(chips).toHaveText(["NLNguyễn Lan", "LALê An"])
+  await input.press("Escape")
+  await input.press("Backspace")
+  await expect(chips).toHaveCount(1)
+})
