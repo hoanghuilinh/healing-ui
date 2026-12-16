@@ -352,7 +352,7 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     ],
     "category": "Forms",
     "group": "components",
-    "hasPage": false
+    "hasPage": true
   },
   {
     "name": "Checkpoint",

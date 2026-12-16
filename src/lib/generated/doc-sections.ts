@@ -352,6 +352,114 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Chọn tất cả"
   },
   {
+    "page": "Checkbox group",
+    "href": "/docs/components/checkbox-group",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Checkbox group",
+    "href": "/docs/components/checkbox-group",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Checkbox group",
+    "href": "/docs/components/checkbox-group",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Checkbox group",
+    "href": "/docs/components/checkbox-group",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Checkbox group",
+    "href": "/docs/components/checkbox-group",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Checkbox group",
+    "href": "/docs/components/checkbox-group",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Checkbox group",
+    "href": "/docs/components/checkbox-group",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Checkbox group",
+    "href": "/docs/components/checkbox-group",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Checkbox group",
+    "href": "/docs/components/checkbox-group",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Checkbox group",
+    "href": "/docs/components/checkbox-group",
+    "id": "vertical",
+    "title": "Dọc"
+  },
+  {
+    "page": "Checkbox group",
+    "href": "/docs/components/checkbox-group",
+    "id": "horizontal",
+    "title": "Ngang"
+  },
+  {
+    "page": "Checkbox group",
+    "href": "/docs/components/checkbox-group",
+    "id": "responsive",
+    "title": "Responsive"
+  },
+  {
+    "page": "Checkbox group",
+    "href": "/docs/components/checkbox-group",
+    "id": "size",
+    "title": "Size"
+  },
+  {
+    "page": "Checkbox group",
+    "href": "/docs/components/checkbox-group",
+    "id": "description",
+    "title": "Có mô tả từng mục"
+  },
+  {
+    "page": "Checkbox group",
+    "href": "/docs/components/checkbox-group",
+    "id": "invalid",
+    "title": "Lỗi"
+  },
+  {
+    "page": "Checkbox group",
+    "href": "/docs/components/checkbox-group",
+    "id": "disabled",
+    "title": "Khoá"
+  },
+  {
+    "page": "Checkbox group",
+    "href": "/docs/components/checkbox-group",
+    "id": "select-all",
+    "title": "Chọn tất cả"
+  },
+  {
+    "page": "Checkbox group",
+    "href": "/docs/components/checkbox-group",
+    "id": "form",
+    "title": "Trong form"
+  },
+  {
     "page": "Count badge",
     "href": "/docs/components/count-badge",
     "id": "installation",

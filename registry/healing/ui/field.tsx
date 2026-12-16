@@ -23,6 +23,10 @@ type HintSize = "sm" | "md" | "lg" | "xl"
 type FieldCtx = {
   invalid?: boolean
   size: HintSize
+  /** Cỡ mặc định của FieldLabel bên trong (FieldItem trong CheckboxGroup đặt). */
+  labelSize?: LabelProps["size"]
+  /** Cỡ chữ của FieldItem bên trong (CheckboxGroup đặt). */
+  itemSize?: "sm" | "md"
   /** Số FieldError đang hiện: > 0 thì FieldDescription gỡ khỏi trang (không chỉ ẩn, để trình đọc không đọc). */
   errorCount: number
   setErrorCount: React.Dispatch<React.SetStateAction<number>>
@@ -78,8 +82,40 @@ function Field({ className, orientation = "vertical", size = "md", invalid, ...p
 }
 
 /** Nhãn của Field: Label của Healing (size, required, subtext, badge, surface), tự nối với control. */
-function FieldLabel(props: LabelProps) {
-  return <FieldPrimitive.Label data-slot="field-label" render={<Label {...props} />} />
+function FieldLabel({ size, ...props }: LabelProps) {
+  const ctx = React.useContext(FieldContext)
+  return <FieldPrimitive.Label data-slot="field-label" render={<Label size={size ?? ctx.labelSize} {...props} />} />
+}
+
+// Chữ trong một mục của nhóm: nhãn theo cỡ nhóm, mô tả cùng cỡ nhãn (Figma Checkbox text=true).
+const ITEM_TEXT = {
+  sm: { label: "sm", hint: "md" },
+  md: { label: "md", hint: "lg" },
+} as const
+
+type FieldItemProps = Omit<FieldPrimitive.Item.Props, "className"> & {
+  className?: string
+  /** Cỡ chữ nhãn và mô tả của mục; mặc định theo CheckboxGroup (sm). */
+  size?: keyof typeof ITEM_TEXT
+}
+
+/**
+ * Một lựa chọn trong nhóm (CheckboxGroup): ô và nhãn xếp ngang như Field horizontal. Dùng Base UI Field.Item
+ * nên invalid, disabled, name của nhóm (Field ngoài) áp cho cả mục; FieldLabel nối với ô trong mục.
+ */
+function FieldItem({ className, size, ...props }: FieldItemProps) {
+  const ctx = React.useContext(FieldContext)
+  const text = ITEM_TEXT[size ?? ctx.itemSize ?? "sm"]
+  const itemCtx = React.useMemo(() => ({ ...ctx, size: text.hint, labelSize: text.label }), [ctx, text])
+  return (
+    <FieldContext.Provider value={itemCtx}>
+      <FieldPrimitive.Item
+        data-slot="field-item"
+        className={cn(fieldVariants({ orientation: "horizontal" }), "w-auto", className)}
+        {...props}
+      />
+    </FieldContext.Provider>
+  )
 }
 
 const hintVariants = cva("flex items-start", {
@@ -269,6 +305,8 @@ function FieldLegend({ className, variant = "legend", ...props }: FieldLegendPro
 
 export {
   Field,
+  FieldContext,
+  FieldItem,
   FieldContent,
   FieldDescription,
   FieldError,

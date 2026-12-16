@@ -51,9 +51,12 @@ const checkboxVariants = cva(
 // Nét icon theo Figma (1,67 · 2 · 2,4 px trên icon 12 · 14 · 16 px), đổi sang đơn vị viewBox 18 của @healing-icons.
 const STROKE = { sm: 2.5, md: 2.57, lg: 2.7 } as const
 
+/** Cỡ mặc định cho các Checkbox bên trong (CheckboxGroup đặt). Prop size của từng ô vẫn ưu tiên hơn. */
+const CheckboxSizeContext = React.createContext<"sm" | "md" | "lg" | undefined>(undefined)
+
 type CheckboxProps = Omit<CheckboxPrimitive.Root.Props, "className"> & {
   className?: string
-  /** sm (mặc định, như Figma) · md · lg: ô 16, 20, 24 px. */
+  /** sm (mặc định, như Figma) · md · lg: ô 16, 20, 24 px. Trong CheckboxGroup mặc định theo size của nhóm. */
   size?: "sm" | "md" | "lg"
 }
 
@@ -61,7 +64,9 @@ type CheckboxProps = Omit<CheckboxPrimitive.Root.Props, "className"> & {
  * Ô chọn. checked, defaultChecked, onCheckedChange, indeterminate, disabled, required, name, value như Base UI.
  * Lỗi: aria-invalid hoặc đặt trong Field đang lỗi. Nhãn: đặt trong Field orientation="horizontal" với FieldLabel.
  */
-function Checkbox({ className, size = "sm", ...props }: CheckboxProps) {
+function Checkbox({ className, size: sizeProp, ...props }: CheckboxProps) {
+  const groupSize = React.useContext(CheckboxSizeContext)
+  const size = sizeProp ?? groupSize ?? "sm"
   return (
     <CheckboxPrimitive.Root
       data-slot="checkbox"
@@ -80,5 +85,5 @@ function Checkbox({ className, size = "sm", ...props }: CheckboxProps) {
   )
 }
 
-export { Checkbox, checkboxVariants }
+export { Checkbox, CheckboxSizeContext, checkboxVariants }
 export type { CheckboxProps }
