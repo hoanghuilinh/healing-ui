@@ -520,12 +520,12 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
-| 4 | Menu | [18279:2654](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18279-2654) | registry/healing/ui/menu.tsx | Xong ([bảng](mapping/menu.md)) | Chưa (chờ CS: dòng Code; FB-63) | Xong | Aligned | Đổi tên từ Dropdown menu (CS-031); type là nút mở qua MenuTrigger render; size sm, md ở Menu; tone danger; check, chấm cuối dòng |
+| 4 | Menu | [18279:2654](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18279-2654) | registry/healing/ui/menu.tsx | Xong ([bảng](mapping/menu.md)) | Chưa (chờ CS: dòng Code; FB-63) | Xong | Stable | Đổi tên từ Dropdown menu (CS-031); type là nút mở qua MenuTrigger render; size sm, md ở Menu; tone danger; check, chấm cuối dòng |
 | 4 | Menubar | [17018:4362](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17018-4362) | registry/healing/ui/menubar.tsx | Chưa | Chưa | Chưa | Planned |  |
 | 4 | Menubar item | [17018:4339](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17018-4339) | registry/healing/ui/menubar-item.tsx | Chưa | Chưa | Chưa | Planned |  |
 | 4 | Menu slot | [15475:18127](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=15475-18127) | registry/healing/ui/menu-slot.tsx | Chưa | Chưa | Chưa | Planned |  |
 | 4 | Context menu | [11547:540792](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=11547-540792) | registry/healing/ui/context-menu.tsx | Chưa | Chưa | Chưa | Planned |  |
-| 4 | Menu item | [11546:537565](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=11546-537565) | registry/healing/ui/menu.tsx | Xong ([bảng](mapping/menu.md)) | Chưa (chờ CS: dòng Code) | Xong | Aligned | Đổi tên từ Dropdown menu item (CS-032); là MenuItem, MenuCheckboxItem, MenuRadioItem, MenuSubTrigger; divider=true là MenuSeparator |
+| 4 | Menu item | [11546:537565](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=11546-537565) | registry/healing/ui/menu.tsx | Xong ([bảng](mapping/menu.md)) | Chưa (chờ CS: dòng Code) | Xong | Stable | Đổi tên từ Dropdown menu item (CS-032); là MenuItem, MenuCheckboxItem, MenuRadioItem, MenuSubTrigger; divider=true là MenuSeparator |
 | 4 | Menu header | [3281:382878](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=3281-382878) | registry/healing/ui/menu-header.tsx | Chưa | Chưa | Chưa | Planned | Đổi tên từ Dropdown menu header (CS-032) |
 | 4 | Dropdown account list item | [12471:593498](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=12471-593498) | registry/healing/ui/dropdown-account-list-item.tsx | Chưa | Chưa | Chưa | Planned |  |
 

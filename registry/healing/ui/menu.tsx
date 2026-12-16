@@ -46,11 +46,11 @@ const POPUP = [
   "data-starting-style:scale-95 data-starting-style:opacity-0 data-ending-style:scale-95 data-ending-style:opacity-0",
 ].join(" ")
 
-/** Menu thả xuống: mặc định mở dưới nút, canh trái, cách 4 px; rộng theo nội dung, từ 216 tới 320 px. */
+/** Menu thả xuống: mặc định mở dưới nút, canh trái, cách 8 px (Figma); rộng theo nội dung, từ 216 tới 320 px. */
 function MenuContent({
   side = "bottom",
   align = "start",
-  sideOffset = 4,
+  sideOffset = 8,
   alignOffset = 0,
   collisionPadding = 8,
   className,

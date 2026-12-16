@@ -1,0 +1,10 @@
+{
+ "component": "Menu",
+ "figmaSet": "18279:2654",
+ "rows": [
+  {"id": "simple", "label": "Menu mở, dòng chữ và phím tắt (type button-simple)", "note": "Menu cách nút 4, bo radius-xl 12, viền border-secondary_alt, shadow-lg, padding dọc 6. Dòng md cao 36, lùi 6, padding trái 10; Text sm Semibold text-secondary; phím tắt Text xs Medium text-quaternary; vạch ngăn cao 9. Nút mở Figma tự dựng, code là Button secondary sm có chevron.",
+   "variants": [{"type": "button-simple", "open": "true"}]},
+  {"id": "advanced", "label": "Menu mở, có icon, chấm, dòng menu con đang mở (type button-advanced)", "note": "Icon đầu 16 fg-quaternary cách chữ 8; dòng Billing state open: nền bg-primary_hover và chevron phải. Figma type check, spacer, dot ở phần đầu: code đặt icon check, khoảng trống 16, Dot.",
+   "variants": [{"type": "button-advanced", "open": "true"}]}
+ ]
+}

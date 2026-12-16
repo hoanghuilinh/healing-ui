@@ -21,7 +21,7 @@ test("menu: nút mở có aria-haspopup, ↓ mở vào dòng đầu, Esc đóng 
   await expect(trigger).toBeFocused()
 })
 
-test("menu: mở dưới nút cách 4, rộng 216 tới 320; dòng sm cao 32, md cao 36; danger màu lỗi", async ({ page }) => {
+test("menu: mở dưới nút cách 8, rộng 216 tới 320; dòng sm cao 32, md cao 36; danger màu lỗi", async ({ page }) => {
   await page.goto(PAGE)
   await page.getByRole("button", { name: "Tuỳ chọn" }).click()
   const popup = page.locator("[data-slot=menu-content]")
@@ -40,7 +40,7 @@ test("menu: mở dưới nút cách 4, rộng 216 tới 320; dòng sm cao 32, md
       normalColor: getComputedStyle(items[0]).color,
     }
   })
-  expect(m.gap).toBe(4)
+  expect(m.gap).toBe(8)
   expect(m.width).toBeGreaterThanOrEqual(216)
   expect(m.width).toBeLessThanOrEqual(320)
   expect(new Set(m.heights)).toEqual(new Set([32]))
