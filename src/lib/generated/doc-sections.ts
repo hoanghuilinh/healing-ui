@@ -2092,6 +2092,90 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Chỉ có thông tin"
   },
   {
+    "page": "Progress",
+    "href": "/docs/components/progress",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Progress",
+    "href": "/docs/components/progress",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Progress",
+    "href": "/docs/components/progress",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Progress",
+    "href": "/docs/components/progress",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Progress",
+    "href": "/docs/components/progress",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Progress",
+    "href": "/docs/components/progress",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Progress",
+    "href": "/docs/components/progress",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Progress",
+    "href": "/docs/components/progress",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Progress",
+    "href": "/docs/components/progress",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Progress",
+    "href": "/docs/components/progress",
+    "id": "tone",
+    "title": "Tone"
+  },
+  {
+    "page": "Progress",
+    "href": "/docs/components/progress",
+    "id": "size",
+    "title": "Size"
+  },
+  {
+    "page": "Progress",
+    "href": "/docs/components/progress",
+    "id": "label",
+    "title": "Vị trí nhãn"
+  },
+  {
+    "page": "Progress",
+    "href": "/docs/components/progress",
+    "id": "circle",
+    "title": "Vòng"
+  },
+  {
+    "page": "Progress",
+    "href": "/docs/components/progress",
+    "id": "half-circle",
+    "title": "Nửa vòng"
+  },
+  {
     "page": "Radio group",
     "href": "/docs/components/radio-group",
     "id": "installation",
