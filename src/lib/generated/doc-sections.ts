@@ -1492,6 +1492,96 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Trên icon"
   },
   {
+    "page": "Description list",
+    "href": "/docs/components/description-list",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Description list",
+    "href": "/docs/components/description-list",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Description list",
+    "href": "/docs/components/description-list",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Description list",
+    "href": "/docs/components/description-list",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Description list",
+    "href": "/docs/components/description-list",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Description list",
+    "href": "/docs/components/description-list",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Description list",
+    "href": "/docs/components/description-list",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Description list",
+    "href": "/docs/components/description-list",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Description list",
+    "href": "/docs/components/description-list",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Description list",
+    "href": "/docs/components/description-list",
+    "id": "horizontal",
+    "title": "Horizontal"
+  },
+  {
+    "page": "Description list",
+    "href": "/docs/components/description-list",
+    "id": "justified",
+    "title": "Justified"
+  },
+  {
+    "page": "Description list",
+    "href": "/docs/components/description-list",
+    "id": "vertical",
+    "title": "Vertical"
+  },
+  {
+    "page": "Description list",
+    "href": "/docs/components/description-list",
+    "id": "grid",
+    "title": "Grid"
+  },
+  {
+    "page": "Description list",
+    "href": "/docs/components/description-list",
+    "id": "size",
+    "title": "Size"
+  },
+  {
+    "page": "Description list",
+    "href": "/docs/components/description-list",
+    "id": "action",
+    "title": "Nút hành động và giá trị trống"
+  },
+  {
     "page": "Dialog",
     "href": "/docs/components/dialog",
     "id": "installation",

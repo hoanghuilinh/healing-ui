@@ -55,6 +55,10 @@ const SAMPLES: Record<string, { name: string; jsx: string }> = {
     name: "AvatarGroup, AvatarGroupCount, AvatarGroupAdd",
     jsx: '<AvatarGroup size="sm"><AvatarGroupCount label="và 3 người khác">+3</AvatarGroupCount><AvatarGroupAdd /></AvatarGroup>',
   },
+  "description-list": {
+    name: "DescriptionList, DescriptionListItem",
+    jsx: '<DescriptionList layout="justified"><DescriptionListItem label="Tổng" emphasis>1.000 đ</DescriptionListItem></DescriptionList>',
+  },
   tag: {
     name: "Tag, TagGroup",
     jsx: '<TagGroup aria-label="Kỹ năng"><Tag>Figma</Tag><Tag count={3}>Thiết kế</Tag></TagGroup>',
