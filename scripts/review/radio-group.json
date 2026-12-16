@@ -1,0 +1,57 @@
+{
+ "component": "Radio group",
+ "figmaSet": "17010:4043",
+ "rows": [
+  {
+   "id": "vertical",
+   "label": "Dọc, sm và md",
+   "note": "Nhãn nhóm, 3 mục, gợi ý; cách nhau 12 px.",
+   "variants": [
+    {
+     "orientation": "vertical",
+     "size": "sm",
+     "invalid": "false"
+    },
+    {
+     "orientation": "vertical",
+     "size": "md",
+     "invalid": "false"
+    }
+   ]
+  },
+  {
+   "id": "horizontal",
+   "label": "Ngang, sm và md",
+   "note": "Mục cách nhau 16 px; nhóm rộng bằng hàng mục.",
+   "variants": [
+    {
+     "orientation": "horizontal",
+     "size": "sm",
+     "invalid": "false"
+    },
+    {
+     "orientation": "horizontal",
+     "size": "md",
+     "invalid": "false"
+    }
+   ]
+  },
+  {
+   "id": "invalid",
+   "label": "Lỗi, sm và md",
+   "note": "invalid ở nhóm: mọi vòng viền lỗi, dòng lỗi FieldError có icon. Figma đặt từng Radio (FIGMA_FEEDBACK 59).",
+   "variants": [
+    {
+     "orientation": "vertical",
+     "size": "sm",
+     "invalid": "true"
+    },
+    {
+     "orientation": "vertical",
+     "size": "md",
+     "invalid": "true"
+    }
+   ]
+  }
+ ]
+}

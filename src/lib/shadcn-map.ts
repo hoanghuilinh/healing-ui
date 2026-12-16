@@ -98,3 +98,10 @@ export const TEXTAREA_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ["<FieldLabel htmlFor> + <Textarea id>", "<Field><FieldLabel /><Textarea /></Field>", "Base UI Field tự nối nhãn, gợi ý, lỗi"],
   ['className="resize-none"', 'className="resize-none"', "Giống nhau: mặc định kéo dọc được"],
 ]
+
+export const RADIO_GROUP_SHADCN_MAP: readonly ShadcnMapRow[] = [
+  ["<RadioGroup>", "<RadioGroup>", "Giống nhau; thêm orientation, size, invalid như Figma"],
+  ['<RadioGroupItem value="a" id="a" /> + <Label htmlFor="a">', '<FieldItem><RadioGroupItem value="a" /><FieldLabel /></FieldItem>', "Tự nối nhãn, không cần id"],
+  ["<FieldSet> + <FieldLegend> bọc ngoài", "<FieldLegend> trong RadioGroup", "Tên nhóm từ legend, lỗi và gợi ý dùng chung"],
+  ['aria-invalid trên từng RadioGroupItem', "<RadioGroup invalid>", "Lỗi của nhóm áp cho mọi mục"],
+]

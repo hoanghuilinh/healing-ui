@@ -1162,6 +1162,108 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Trên nền brand"
   },
   {
+    "page": "Radio group",
+    "href": "/docs/components/radio-group",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Radio group",
+    "href": "/docs/components/radio-group",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Radio group",
+    "href": "/docs/components/radio-group",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Radio group",
+    "href": "/docs/components/radio-group",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Radio group",
+    "href": "/docs/components/radio-group",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Radio group",
+    "href": "/docs/components/radio-group",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Radio group",
+    "href": "/docs/components/radio-group",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Radio group",
+    "href": "/docs/components/radio-group",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Radio group",
+    "href": "/docs/components/radio-group",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Radio group",
+    "href": "/docs/components/radio-group",
+    "id": "vertical",
+    "title": "Dọc"
+  },
+  {
+    "page": "Radio group",
+    "href": "/docs/components/radio-group",
+    "id": "horizontal",
+    "title": "Ngang"
+  },
+  {
+    "page": "Radio group",
+    "href": "/docs/components/radio-group",
+    "id": "responsive",
+    "title": "Responsive"
+  },
+  {
+    "page": "Radio group",
+    "href": "/docs/components/radio-group",
+    "id": "size",
+    "title": "Size"
+  },
+  {
+    "page": "Radio group",
+    "href": "/docs/components/radio-group",
+    "id": "description",
+    "title": "Có mô tả từng mục"
+  },
+  {
+    "page": "Radio group",
+    "href": "/docs/components/radio-group",
+    "id": "invalid",
+    "title": "Lỗi"
+  },
+  {
+    "page": "Radio group",
+    "href": "/docs/components/radio-group",
+    "id": "disabled",
+    "title": "Khoá"
+  },
+  {
+    "page": "Radio group",
+    "href": "/docs/components/radio-group",
+    "id": "form",
+    "title": "Trong form"
+  },
+  {
     "page": "Separator",
     "href": "/docs/components/separator",
     "id": "installation",

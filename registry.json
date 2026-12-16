@@ -121,6 +121,28 @@
       ]
     },
     {
+      "name": "radio-group",
+      "type": "registry:ui",
+      "title": "Radio group",
+      "description": "Nhóm chọn đúng một: RadioGroup (orientation dọc, ngang, responsive; size sm, md; invalid, disabled cả nhóm) và RadioGroupItem (vòng 16, 20, 24 px).",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/field"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/radio-group",
+      "files": [
+        {
+          "path": "registry/healing/ui/radio-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "spinner",
       "type": "registry:ui",
       "title": "Spinner",
