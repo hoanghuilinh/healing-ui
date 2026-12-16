@@ -173,11 +173,11 @@ function DialogBody({ className, ...props }: React.ComponentProps<"div">) {
 type DialogFooterProps = React.ComponentProps<"div"> & {
   /** Đường kẻ trên footer (Figma showDivider). Mặc định true. */
   divider?: boolean
-  /** horizontal: nút chia đều chiều ngang (mặc định, Figma horizontal-fill-container) · vertical: xếp dọc, nút chính trên cùng. */
+  /** horizontal: nút ôm chữ, canh phải (mặc định, Figma basic) · vertical: xếp dọc rộng hết, nút chính trên cùng (Figma stretch). */
   orientation?: "horizontal" | "vertical"
 }
 
-/** Chân: 1 đến 3 Button md, nút chính đặt cuối; nút giãn đều (Figma fill container). Dưới 768 px (tablet) tự xếp dọc. */
+/** Chân: 1 đến 3 Button md, nút chính đặt cuối; padding 16 × 20, nút cách 12. Dưới 768 px (tablet) tự xếp dọc rộng hết. */
 function DialogFooter({ className, divider = true, orientation = "horizontal", ...props }: DialogFooterProps) {
   return (
     <div

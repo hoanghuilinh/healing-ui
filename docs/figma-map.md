@@ -506,7 +506,7 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 | 4 | Base dialog | [18924:12587](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18924-12587) | registry/healing/ui/dialog.tsx | Xong ([bảng](mapping/dialog.md)) | Chưa | Xong | Aligned | Đổi tên từ Base modal (CS-032) |
 | 4 | Dialog header | [13966:13708](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=13966-13708) | registry/healing/ui/dialog.tsx | Xong ([bảng](mapping/dialog.md)) | Chưa | Xong | Aligned | Đổi tên từ Modal header (CS-032) |
 | 4 | Dialog footer | [13966:13772](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=13966-13772) | registry/healing/ui/dialog.tsx | Xong ([bảng](mapping/dialog.md)) | Chưa | Xong | Aligned | Đổi tên từ Modal footer (CS-032) |
-| 4 | Alert dialog | [13966:13808](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=13966-13808) | registry/healing/ui/alert-dialog.tsx | Chưa | Chưa | Chưa | Planned | Đổi tên từ Status modal (CS-031) |
+| 4 | Alert dialog | [13966:13808](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=13966-13808) | registry/healing/ui/alert-dialog.tsx | Xong ([bảng](mapping/alert-dialog.md)) | Chưa | Xong | Aligned | Đổi tên từ Status modal (CS-031); type ở AlertDialogHeader, alignment ở AlertDialogContent |
 
 ### Trang Drawer ([13951:2120](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=13951-2120))
 

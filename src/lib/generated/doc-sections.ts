@@ -4,6 +4,84 @@ export type DocSection = { page: string; href: string; id: string; title: string
 
 export const DOC_SECTIONS: readonly DocSection[] = [
   {
+    "page": "Alert dialog",
+    "href": "/docs/components/alert-dialog",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Alert dialog",
+    "href": "/docs/components/alert-dialog",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Alert dialog",
+    "href": "/docs/components/alert-dialog",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Alert dialog",
+    "href": "/docs/components/alert-dialog",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Alert dialog",
+    "href": "/docs/components/alert-dialog",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Alert dialog",
+    "href": "/docs/components/alert-dialog",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Alert dialog",
+    "href": "/docs/components/alert-dialog",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Alert dialog",
+    "href": "/docs/components/alert-dialog",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Alert dialog",
+    "href": "/docs/components/alert-dialog",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Alert dialog",
+    "href": "/docs/components/alert-dialog",
+    "id": "basic",
+    "title": "Xác nhận xoá"
+  },
+  {
+    "page": "Alert dialog",
+    "href": "/docs/components/alert-dialog",
+    "id": "type",
+    "title": "Type"
+  },
+  {
+    "page": "Alert dialog",
+    "href": "/docs/components/alert-dialog",
+    "id": "vertical",
+    "title": "Vertical"
+  },
+  {
+    "page": "Alert dialog",
+    "href": "/docs/components/alert-dialog",
+    "id": "neutral",
+    "title": "Icon trung tính"
+  },
+  {
     "page": "Avatar",
     "href": "/docs/components/avatar",
     "id": "installation",
@@ -824,6 +902,12 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "href": "/docs/components/dialog",
     "id": "center",
     "title": "Căn giữa, có Avatar"
+  },
+  {
+    "page": "Dialog",
+    "href": "/docs/components/dialog",
+    "id": "icon",
+    "title": "Có Featured icon"
   },
   {
     "page": "Dialog",

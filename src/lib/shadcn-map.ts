@@ -93,6 +93,13 @@ export const DIALOG_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ["(không có)", '<DialogHeader alignment="center" icon={<Avatar />}>', "Header căn giữa, icon như Figma"],
 ]
 
+export const ALERT_DIALOG_SHADCN_MAP: readonly ShadcnMapRow[] = [
+  ["<AlertDialogMedia><TrashIcon /></AlertDialogMedia>", '<AlertDialogHeader type="error">', "Icon trạng thái Featured icon có sẵn màu, icon theo type (Figma)"],
+  ['<AlertDialogContent size="sm">', '<AlertDialogContent alignment="vertical">', "Figma chia theo cách xếp: horizontal (icon trái) và vertical (căn giữa, nút dọc)"],
+  ['<AlertDialogAction variant="destructive">', '<AlertDialogAction tone="danger">', "Theo API Button của Healing"],
+  ["<AlertDialogCancel>", "<AlertDialogCancel>", "Giống; Button secondary"],
+]
+
 export const AVATAR_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ['<Avatar size="lg">', '<Avatar size="xl">', "11 cỡ 2xs đến 6xl theo Figma; shadcn sm, default, lg"],
   ["(không có)", '<Avatar shape="rounded" color="brand">', "Figma có hình vuông bo góc và 8 màu fallback"],
