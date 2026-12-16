@@ -3490,6 +3490,84 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Có nút gửi"
   },
   {
+    "page": "Toast",
+    "href": "/docs/components/toast",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Toast",
+    "href": "/docs/components/toast",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Toast",
+    "href": "/docs/components/toast",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Toast",
+    "href": "/docs/components/toast",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Toast",
+    "href": "/docs/components/toast",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Toast",
+    "href": "/docs/components/toast",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Toast",
+    "href": "/docs/components/toast",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Toast",
+    "href": "/docs/components/toast",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Toast",
+    "href": "/docs/components/toast",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Toast",
+    "href": "/docs/components/toast",
+    "id": "try",
+    "title": "Thử"
+  },
+  {
+    "page": "Toast",
+    "href": "/docs/components/toast",
+    "id": "intent",
+    "title": "Intent"
+  },
+  {
+    "page": "Toast",
+    "href": "/docs/components/toast",
+    "id": "variant",
+    "title": "Variant"
+  },
+  {
+    "page": "Toast",
+    "href": "/docs/components/toast",
+    "id": "size",
+    "title": "Size"
+  },
+  {
     "page": "Toggle",
     "href": "/docs/components/toggle",
     "id": "installation",
