@@ -5,9 +5,11 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 ## Đang chạy
 
 
-- Nhánh `claude/cs-056`: ghi Figma CS-056 (dòng Code 5 set, FB-65, Input dropdown); figma-doc-links 34 link. Kế tiếp: merge khi CI xanh; Avatar (P1).
+- Nhánh `claude/avatar`: Avatar Stable (code, docs, test 3, axe, trang so 1dn3zhjHBVQCu8bopovmRt). Figma CS-057 xong (40 link). Kế tiếp: CI, merge.
 
 ## Chuỗi đã xong
+
+- 16/12/2026: #83 Figma CS-056 (dòng Code 5 set, FB-65).
 
 - 16/12/2026: #82 test hành vi Toggle group.
 

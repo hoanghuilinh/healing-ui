@@ -42,6 +42,7 @@ const SAMPLES: Record<string, { name: string; jsx: string }> = {
     jsx: '<StatusBadge status="in-progress" />',
   },
   dot: { name: "Dot", jsx: '<Dot color="success" variant="highlighted" />' },
+  avatar: { name: "Avatar, AvatarFallback, AvatarBadge", jsx: '<Avatar size="lg" shape="rounded" color="brand"><AvatarFallback>HL</AvatarFallback><AvatarBadge status="online" /></Avatar>' },
   switch: { name: "Switch", jsx: '<Switch aria-label="Email" variant="ultra" defaultChecked />' },
 }
 

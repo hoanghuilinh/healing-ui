@@ -85,6 +85,14 @@ export const SWITCH_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ['<Field orientation="horizontal"><Switch /><FieldLabel /></Field>', '<Field orientation="horizontal"><Switch /><FieldLabel /></Field>', "Giống nhau"],
 ]
 
+export const AVATAR_SHADCN_MAP: readonly ShadcnMapRow[] = [
+  ['<Avatar size="lg">', '<Avatar size="xl">', "11 cỡ 2xs đến 6xl theo Figma; shadcn sm, default, lg"],
+  ["(không có)", '<Avatar shape="rounded" color="brand">', "Figma có hình vuông bo góc và 8 màu fallback"],
+  ['<AvatarBadge className="(màu tự chọn)" />', '<AvatarBadge status="online" />', "Trạng thái có sẵn màu, hình và tên đọc"],
+  ["<AvatarBadge><CheckIcon /></AvatarBadge>", '<AvatarBadge position="top" label="Đã xác minh"><BadgeCheckIcon /></AvatarBadge>', "Badge icon góc trên như Figma status top"],
+  ["<AvatarFallback>CN</AvatarFallback>", "<AvatarFallback>CN</AvatarFallback>", "Giống; bỏ trống chữ thì hiện hình người"],
+]
+
 export const TOGGLE_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ['<Toggle aria-label="In đậm"><BoldIcon /></Toggle>', '<Toggle icon={<TextBoldIcon />} accessibleLabel="In đậm" />', "Chỉ có icon: nút vuông, tự có tooltip (như Icon button)"],
   ['<Toggle size="sm">', '<Toggle size="sm">', "Có size xs, sm, md, lg như Button; shadcn sm, default, lg"],

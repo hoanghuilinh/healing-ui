@@ -369,6 +369,27 @@
       ]
     },
     {
+      "name": "avatar",
+      "type": "registry:ui",
+      "title": "Avatar",
+      "description": "Hình đại diện: ảnh, chữ viết tắt hoặc hình người; size 2xs đến 6xl, shape circle, rounded, 8 màu fallback; AvatarBadge cho trạng thái (online, offline, busy, away, notification) hoặc icon góc trên.",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/avatar",
+      "files": [
+        {
+          "path": "registry/healing/ui/avatar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "toggle",
       "type": "registry:ui",
       "title": "Toggle",

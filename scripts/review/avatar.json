@@ -1,0 +1,343 @@
+{
+ "component": "Avatar",
+ "figmaSet": "14237:8818",
+ "rows": [
+  {
+   "id": "initials-circle",
+   "label": "Chữ viết tắt tròn: 11 size (brand)",
+   "note": "16 đến 160 px; chữ Text xs (2xs đến sm), sm, md, lg, lg, Display xs, xs, sm, lg; nền utility-brand-200, chữ utility-brand-800; viền border-image 0.5 (5xl, 6xl 0.75).",
+   "props": {
+    "initials": "HL"
+   },
+   "variants": [
+    {
+     "content": "initials",
+     "size": "2xs",
+     "shape": "circle",
+     "color": "brand"
+    },
+    {
+     "content": "initials",
+     "size": "xs",
+     "shape": "circle",
+     "color": "brand"
+    },
+    {
+     "content": "initials",
+     "size": "sm",
+     "shape": "circle",
+     "color": "brand"
+    },
+    {
+     "content": "initials",
+     "size": "md",
+     "shape": "circle",
+     "color": "brand"
+    },
+    {
+     "content": "initials",
+     "size": "lg",
+     "shape": "circle",
+     "color": "brand"
+    },
+    {
+     "content": "initials",
+     "size": "xl",
+     "shape": "circle",
+     "color": "brand"
+    },
+    {
+     "content": "initials",
+     "size": "2xl",
+     "shape": "circle",
+     "color": "brand"
+    },
+    {
+     "content": "initials",
+     "size": "3xl",
+     "shape": "circle",
+     "color": "brand"
+    },
+    {
+     "content": "initials",
+     "size": "4xl",
+     "shape": "circle",
+     "color": "brand"
+    },
+    {
+     "content": "initials",
+     "size": "5xl",
+     "shape": "circle",
+     "color": "brand"
+    },
+    {
+     "content": "initials",
+     "size": "6xl",
+     "shape": "circle",
+     "color": "brand"
+    }
+   ]
+  },
+  {
+   "id": "initials-rounded",
+   "label": "Chữ viết tắt vuông bo góc: 11 size (brand)",
+   "note": "Lớp ngoài bg-primary viền border-secondary_alt; lớp nền lùi 1 đến 6, bo 4 đến 40, bóng xs (5xl xl, 6xl 2xl). Figma 2xs cắt chữ thành \"...\" (khung chữ 14 px hẹp hơn chữ HL), code hiện đủ HL.",
+   "props": {
+    "initials": "HL"
+   },
+   "variants": [
+    {
+     "content": "initials",
+     "size": "2xs",
+     "shape": "rounded",
+     "color": "brand"
+    },
+    {
+     "content": "initials",
+     "size": "xs",
+     "shape": "rounded",
+     "color": "brand"
+    },
+    {
+     "content": "initials",
+     "size": "sm",
+     "shape": "rounded",
+     "color": "brand"
+    },
+    {
+     "content": "initials",
+     "size": "md",
+     "shape": "rounded",
+     "color": "brand"
+    },
+    {
+     "content": "initials",
+     "size": "lg",
+     "shape": "rounded",
+     "color": "brand"
+    },
+    {
+     "content": "initials",
+     "size": "xl",
+     "shape": "rounded",
+     "color": "brand"
+    },
+    {
+     "content": "initials",
+     "size": "2xl",
+     "shape": "rounded",
+     "color": "brand"
+    },
+    {
+     "content": "initials",
+     "size": "3xl",
+     "shape": "rounded",
+     "color": "brand"
+    },
+    {
+     "content": "initials",
+     "size": "4xl",
+     "shape": "rounded",
+     "color": "brand"
+    },
+    {
+     "content": "initials",
+     "size": "5xl",
+     "shape": "rounded",
+     "color": "brand"
+    },
+    {
+     "content": "initials",
+     "size": "6xl",
+     "shape": "rounded",
+     "color": "brand"
+    }
+   ]
+  },
+  {
+   "id": "placeholder",
+   "label": "Hình người: md, xl, 3xl, 5xl × tròn, vuông",
+   "note": "Nền utility-neutral-200, hình người fg-tertiary.",
+   "variants": [
+    {
+     "content": "placeholder",
+     "size": "md",
+     "shape": "circle",
+     "color": "gray"
+    },
+    {
+     "content": "placeholder",
+     "size": "xl",
+     "shape": "circle",
+     "color": "gray"
+    },
+    {
+     "content": "placeholder",
+     "size": "3xl",
+     "shape": "circle",
+     "color": "gray"
+    },
+    {
+     "content": "placeholder",
+     "size": "5xl",
+     "shape": "circle",
+     "color": "gray"
+    },
+    {
+     "content": "placeholder",
+     "size": "md",
+     "shape": "rounded",
+     "color": "gray"
+    },
+    {
+     "content": "placeholder",
+     "size": "xl",
+     "shape": "rounded",
+     "color": "gray"
+    },
+    {
+     "content": "placeholder",
+     "size": "3xl",
+     "shape": "rounded",
+     "color": "gray"
+    },
+    {
+     "content": "placeholder",
+     "size": "5xl",
+     "shape": "rounded",
+     "color": "gray"
+    }
+   ]
+  },
+  {
+   "id": "color",
+   "label": "8 màu (lg)",
+   "note": "Nền utility 200, chữ utility 800; gray neutral 200 và 700.",
+   "props": {
+    "initials": "HL"
+   },
+   "variants": [
+    {
+     "content": "initials",
+     "size": "lg",
+     "shape": "circle",
+     "color": "gray"
+    },
+    {
+     "content": "initials",
+     "size": "lg",
+     "shape": "circle",
+     "color": "brand"
+    },
+    {
+     "content": "initials",
+     "size": "lg",
+     "shape": "circle",
+     "color": "sky"
+    },
+    {
+     "content": "initials",
+     "size": "lg",
+     "shape": "circle",
+     "color": "blue"
+    },
+    {
+     "content": "initials",
+     "size": "lg",
+     "shape": "circle",
+     "color": "indigo"
+    },
+    {
+     "content": "initials",
+     "size": "lg",
+     "shape": "circle",
+     "color": "purple"
+    },
+    {
+     "content": "initials",
+     "size": "lg",
+     "shape": "circle",
+     "color": "pink"
+    },
+    {
+     "content": "initials",
+     "size": "lg",
+     "shape": "circle",
+     "color": "orange"
+    }
+   ]
+  },
+  {
+   "id": "status",
+   "label": "Badge online và verified: sm, md, xl, 3xl, 6xl × tròn, vuông",
+   "note": "Khớp vị trí, cỡ vòng và chấm. Lệch nhỏ có lý do (Claude tự duyệt theo A13): verified của Figma là hình con dấu xanh, code là vòng xanh chứa icon badge-check (AvatarBadge icon dùng chung một khung tròn); chấm Figma có lớp Reflection (gradient), code chấm phẳng.",
+   "props": {
+    "initials": "HL",
+    "showBottomStatus": true,
+    "showTopStatus": true
+   },
+   "variants": [
+    {
+     "content": "initials",
+     "size": "sm",
+     "shape": "circle",
+     "color": "gray"
+    },
+    {
+     "content": "initials",
+     "size": "md",
+     "shape": "circle",
+     "color": "gray"
+    },
+    {
+     "content": "initials",
+     "size": "xl",
+     "shape": "circle",
+     "color": "gray"
+    },
+    {
+     "content": "initials",
+     "size": "3xl",
+     "shape": "circle",
+     "color": "gray"
+    },
+    {
+     "content": "initials",
+     "size": "6xl",
+     "shape": "circle",
+     "color": "gray"
+    },
+    {
+     "content": "initials",
+     "size": "sm",
+     "shape": "rounded",
+     "color": "gray"
+    },
+    {
+     "content": "initials",
+     "size": "md",
+     "shape": "rounded",
+     "color": "gray"
+    },
+    {
+     "content": "initials",
+     "size": "xl",
+     "shape": "rounded",
+     "color": "gray"
+    },
+    {
+     "content": "initials",
+     "size": "3xl",
+     "shape": "rounded",
+     "color": "gray"
+    },
+    {
+     "content": "initials",
+     "size": "6xl",
+     "shape": "rounded",
+     "color": "gray"
+    }
+   ]
+  }
+ ]
+}
