@@ -2464,6 +2464,90 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Nhiều dòng"
   },
   {
+    "page": "Input OTP",
+    "href": "/docs/components/input-otp",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Input OTP",
+    "href": "/docs/components/input-otp",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Input OTP",
+    "href": "/docs/components/input-otp",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Input OTP",
+    "href": "/docs/components/input-otp",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Input OTP",
+    "href": "/docs/components/input-otp",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Input OTP",
+    "href": "/docs/components/input-otp",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Input OTP",
+    "href": "/docs/components/input-otp",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Input OTP",
+    "href": "/docs/components/input-otp",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Input OTP",
+    "href": "/docs/components/input-otp",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Input OTP",
+    "href": "/docs/components/input-otp",
+    "id": "basic",
+    "title": "6 ô"
+  },
+  {
+    "page": "Input OTP",
+    "href": "/docs/components/input-otp",
+    "id": "four",
+    "title": "4 ô"
+  },
+  {
+    "page": "Input OTP",
+    "href": "/docs/components/input-otp",
+    "id": "size",
+    "title": "Size"
+  },
+  {
+    "page": "Input OTP",
+    "href": "/docs/components/input-otp",
+    "id": "invalid",
+    "title": "Invalid và disabled"
+  },
+  {
+    "page": "Input OTP",
+    "href": "/docs/components/input-otp",
+    "id": "custom",
+    "title": "Tự ghép"
+  },
+  {
     "page": "Kbd",
     "href": "/docs/components/kbd",
     "id": "installation",

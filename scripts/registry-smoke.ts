@@ -71,6 +71,10 @@ const SAMPLES: Record<string, { name: string; jsx: string }> = {
     name: "ScrollArea",
     jsx: '<ScrollArea className="h-40" aria-label="Danh sách"><p>Nội dung</p></ScrollArea>',
   },
+  "input-otp": {
+    name: "InputOTP",
+    jsx: '<InputOTP length={6} size="sm" aria-label="Mã xác thực" />',
+  },
   tag: {
     name: "Tag, TagGroup",
     jsx: '<TagGroup aria-label="Kỹ năng"><Tag>Figma</Tag><Tag count={3}>Thiết kế</Tag></TagGroup>',

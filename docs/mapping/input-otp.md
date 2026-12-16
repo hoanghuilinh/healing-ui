@@ -1,0 +1,28 @@
+# Input OTP: ánh xạ Figma, shadcn và code
+
+Đọc [Input OTP 1106:66757](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1106-66757) (`size` sm · md · lg, `digits` 4 · 6, `invalid`; tên khác Verification code input), shadcn Input OTP bản Base UI và Base UI OTPField ngày 17/12/2026. Claude tự duyệt theo A13.
+
+## Đo từ Figma
+
+- Ô vuông 46, 80, 96 px (sm, md, lg); bo lg (10) ở sm, xl (12) ở md, lg; chữ display-sm, display-lg, display-xl.
+- Khe giữa ô 8, 12, 12; digits=6 có gạch ngăn giữa hai nhóm 3 ở mọi size, màu text-quaternary.
+- Ô trống hiện "0" mờ khi focus (brand nhạt), viền 2 px border-brand; ô đã nhập viền 2 px; invalid: viền và chữ màu lỗi.
+- [A11y] của set: nhóm role=group tên theo nhãn; mỗi ô inputmode numeric, autocomplete one-time-code; dán cả mã vào ô đầu tự chia.
+
+## Ánh xạ
+
+| Figma | shadcn | Code | Ghi chú |
+|---|---|---|---|
+| Input OTP | `InputOTP` (input-otp lib) | `InputOTP length size invalid` | Code dùng Base UI OTPField, không thêm thư viện. |
+| digits 4 · 6 | `maxLength` | `length` | Tên của Base UI; không giới hạn 4, 6. |
+| (gạch ngăn) | `InputOTPSeparator` | `InputOTPSeparator` | Tự chèn khi length 6 và không truyền children. |
+| (nhóm) | `InputOTPGroup` | `InputOTPGroup` | |
+| .Mega input field base | `InputOTPSlot` | `InputOTPSlot index` | |
+| invalid | `aria-invalid` | `invalid` | Truyền xuống ô qua context. |
+| showLabel, showHint | (Field) | `Field`, `FieldLabel`, `FieldDescription`, `FieldError` | Nhãn và gợi ý là component riêng. |
+
+## Khác (có lý do)
+
+- Không truyền children thì tự dựng ô (và gạch khi 6 ô): dùng thường gặp chỉ cần một dòng.
+- Ô thứ 2 trở đi có aria-label "Character n of total" (đổi bằng `slotLabel`); ô đầu lấy tên nhãn của nhóm.
+- md, lg rộng hơn màn hình điện thoại khi có 6 ô: docs khuyên dùng sm trên mobile.

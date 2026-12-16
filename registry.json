@@ -656,6 +656,26 @@
       ]
     },
     {
+      "name": "input-otp",
+      "type": "registry:ui",
+      "title": "Input OTP",
+      "description": "Ô nhập mã xác thực mỗi ô một ký tự (Base UI OTPField): length 4, 6 (gạch giữa hai nhóm), size sm, md, lg, invalid; gõ tự sang ô kế, dán cả mã, autocomplete one-time-code.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/input-otp",
+      "files": [
+        {
+          "path": "registry/healing/ui/input-otp.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "toggle",
       "type": "registry:ui",
       "title": "Toggle",
