@@ -2392,6 +2392,90 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Khoá"
   },
   {
+    "page": "File upload",
+    "href": "/docs/components/file-upload",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "File upload",
+    "href": "/docs/components/file-upload",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "File upload",
+    "href": "/docs/components/file-upload",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "File upload",
+    "href": "/docs/components/file-upload",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "File upload",
+    "href": "/docs/components/file-upload",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "File upload",
+    "href": "/docs/components/file-upload",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "File upload",
+    "href": "/docs/components/file-upload",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "File upload",
+    "href": "/docs/components/file-upload",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "File upload",
+    "href": "/docs/components/file-upload",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "File upload",
+    "href": "/docs/components/file-upload",
+    "id": "queue",
+    "title": "Nhiều tệp, có tiến độ"
+  },
+  {
+    "page": "File upload",
+    "href": "/docs/components/file-upload",
+    "id": "fill",
+    "title": "Nền tô theo tiến độ"
+  },
+  {
+    "page": "File upload",
+    "href": "/docs/components/file-upload",
+    "id": "size",
+    "title": "Size"
+  },
+  {
+    "page": "File upload",
+    "href": "/docs/components/file-upload",
+    "id": "states",
+    "title": "Lỗi và khoá"
+  },
+  {
+    "page": "File upload",
+    "href": "/docs/components/file-upload",
+    "id": "status",
+    "title": "Trạng thái dòng tệp"
+  },
+  {
     "page": "Icon button",
     "href": "/docs/components/icon-button",
     "id": "installation",

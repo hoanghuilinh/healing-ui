@@ -826,6 +826,29 @@
       ]
     },
     {
+      "name": "file-upload",
+      "type": "registry:ui",
+      "title": "File upload",
+      "description": "Tải tệp lên: FileUploadDropzone (nút mở hộp chọn tệp, kéo thả; size sm, md; hint, invalid), FileUploadList, FileUploadItem (status uploading, complete, error; progress; type bar, fill; huỷ, xoá, thử lại), hàm formatFileSize.",
+      "dependencies": [
+        "@healing-icons/react"
+      ],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/icon-button",
+        "@healing/progress"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/file-upload",
+      "files": [
+        {
+          "path": "registry/healing/ui/file-upload.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "toggle",
       "type": "registry:ui",
       "title": "Toggle",

@@ -1,0 +1,289 @@
+"use client"
+
+import * as React from "react"
+import {
+  ArrowRotateClockwiseIcon,
+  CircleCheckIcon,
+  CircleXmarkIcon,
+  CloudUploadIcon,
+  FileIcon,
+  TrashIcon,
+  XmarkIcon,
+} from "@healing-icons/react"
+
+import { cn } from "@/registry/healing/lib/utils"
+import { Button } from "@/registry/healing/ui/button"
+import { IconButton } from "@/registry/healing/ui/icon-button"
+import { Progress } from "@/registry/healing/ui/progress"
+
+// Figma: File upload (1175:101149), .File upload base (1175:100312), File upload item (1175:100366).
+// Bảng ánh xạ: docs/mapping/file-upload.md. Vùng thả là nút mở hộp chọn tệp; kéo thả là cách phụ.
+
+type FileUploadSize = "sm" | "md"
+
+type FileUploadDropzoneProps = Omit<React.ComponentProps<"button">, "onDrop" | "children"> & {
+  /** sm: một hàng cao 64 (khung hẹp) · md: cao 124, canh giữa (mặc định). */
+  size?: FileUploadSize
+  /** Kiểu tệp nhận (thuộc tính accept của input file), ví dụ "image/*,.pdf". */
+  accept?: string
+  /** Chọn nhiều tệp. */
+  multiple?: boolean
+  /** Nhận tệp đã chọn hoặc thả vào. */
+  onFilesChange?: (files: File[]) => void
+  /** Chữ hành động (màu brand). Mặc định "Bấm để tải lên". */
+  action?: React.ReactNode
+  /** Chữ sau hành động. Mặc định "hoặc kéo thả". */
+  dragText?: React.ReactNode
+  /** Gợi ý định dạng, dung lượng (Text xs). */
+  hint?: React.ReactNode
+  /** Lỗi: viền border-error. Nối chữ lỗi vào nút bằng aria-describedby (button không nhận aria-invalid). */
+  invalid?: boolean
+  /** Icon trong featured icon. Mặc định cloud-upload. */
+  icon?: React.ReactNode
+}
+
+/**
+ * Vùng chọn tệp: nút mở hộp chọn tệp của hệ điều hành, thả tệp vào cũng được. Tên nút gồm chữ hành động và gợi ý;
+ * đặt nhãn ngoài bằng aria-labelledby (Field) khi cần.
+ */
+function FileUploadDropzone({
+  className,
+  size = "md",
+  accept,
+  multiple,
+  onFilesChange,
+  action = "Bấm để tải lên",
+  dragText = "hoặc kéo thả",
+  hint,
+  invalid,
+  icon,
+  disabled,
+  onClick,
+  ...props
+}: FileUploadDropzoneProps) {
+  const inputRef = React.useRef<HTMLInputElement>(null)
+  const [dragover, setDragover] = React.useState(false)
+  const take = (list: FileList | null) => {
+    if (!list || list.length === 0) return
+    const files = Array.from(list)
+    onFilesChange?.(multiple ? files : files.slice(0, 1))
+  }
+  return (
+    <>
+      <button
+        type="button"
+        data-slot="file-upload-dropzone"
+        data-size={size}
+        data-dragover={dragover || undefined}
+        data-invalid={invalid || undefined}
+        disabled={disabled}
+        className={cn(
+          "group/dropzone flex w-full cursor-pointer rounded-xl bg-primary text-start",
+          // Viền nét đứt vẽ bằng outline lệch vào trong 1 px: như stroke INSIDE của Figma, không đổi kích thước (124, 64).
+          "outline outline-dashed -outline-offset-1 outline-(--color-border-secondary)",
+          "transition-[background-color,outline-color,box-shadow] duration-100 motion-reduce:transition-none",
+          "hover:bg-primary-hover hover:outline-(--color-border-primary) focus-visible:shadow-focus-ring",
+          "data-dragover:bg-brand-primary data-dragover:outline-[1.5px] data-dragover:-outline-offset-[1.5px] data-dragover:outline-(--color-border-brand)",
+          "data-invalid:outline-(--color-border-error)",
+          "disabled:cursor-not-allowed disabled:bg-secondary disabled:outline-(--color-border-secondary)",
+          size === "md" ? "flex-col items-center gap-xl px-4xl py-2xl text-center" : "items-center gap-xl px-2xl py-xl",
+          className
+        )}
+        onClick={(e) => {
+          onClick?.(e)
+          if (!e.defaultPrevented) inputRef.current?.click()
+        }}
+        onDragEnter={(e) => {
+          e.preventDefault()
+          if (!disabled) setDragover(true)
+        }}
+        onDragOver={(e) => {
+          e.preventDefault()
+          if (!disabled) e.dataTransfer.dropEffect = "copy"
+        }}
+        onDragLeave={(e) => {
+          if (!e.currentTarget.contains(e.relatedTarget as Node)) setDragover(false)
+        }}
+        onDrop={(e) => {
+          e.preventDefault()
+          setDragover(false)
+          if (!disabled) take(e.dataTransfer.files)
+        }}
+        {...props}
+      >
+        <span
+          aria-hidden="true"
+          className={cn(
+            "flex shrink-0 items-center justify-center rounded-full bg-primary text-fg-secondary shadow-xs-skeuomorphic inset-ring inset-ring-(--color-border-primary)",
+            "group-disabled/dropzone:text-fg-disabled",
+            size === "md" ? "size-10 [&_svg]:size-5" : "size-8 [&_svg]:size-4"
+          )}
+        >
+          {icon ?? <CloudUploadIcon />}
+        </span>
+        <span className={cn("flex min-w-0 flex-col gap-xs", size === "md" && "items-center")}>
+          <span className="text-sm text-tertiary group-disabled/dropzone:text-disabled">
+            <span className="font-semibold text-brand-secondary group-hover/dropzone:text-brand-secondary-hover group-disabled/dropzone:text-disabled">
+              {action}
+            </span>{" "}
+            {dragText}
+          </span>
+          {hint && <span className="text-xs text-tertiary group-disabled/dropzone:text-disabled">{hint}</span>}
+        </span>
+      </button>
+      <input
+        ref={inputRef}
+        type="file"
+        hidden
+        tabIndex={-1}
+        accept={accept}
+        multiple={multiple}
+        disabled={disabled}
+        onChange={(e) => {
+          take(e.currentTarget.files)
+          e.currentTarget.value = ""
+        }}
+      />
+    </>
+  )
+}
+
+/** Hàng đợi tệp dưới vùng thả: danh sách, khe 12. Đặt aria-label (ví dụ "Tệp đã chọn"). */
+function FileUploadList({ className, ...props }: React.ComponentProps<"ul">) {
+  return <ul data-slot="file-upload-list" className={cn("flex flex-col gap-xl", className)} {...props} />
+}
+
+type FileUploadStatus = "uploading" | "complete" | "error"
+
+type FileUploadItemProps = Omit<React.ComponentProps<"li">, "children"> & {
+  /** Tên tệp (cắt một dòng). */
+  name: string
+  /** Dung lượng, ví dụ "200 KB" hoặc "20 KB / 200 KB". */
+  size?: React.ReactNode
+  /** uploading · complete · error. Mặc định uploading. */
+  status?: FileUploadStatus
+  /** 0 đến 100 khi uploading. */
+  progress?: number
+  /** bar: thanh tiến độ dưới tên (mặc định) · fill: nền dòng tô theo tiến độ, chữ phần trăm. */
+  type?: "bar" | "fill"
+  /** Icon đầu dòng (icon loại tệp hoặc ảnh thu nhỏ alt rỗng). Mặc định icon file 20. */
+  icon?: React.ReactNode
+  /** Chữ trạng thái. Mặc định "Đang tải...", "Đã xong", "Lỗi tải lên". */
+  statusText?: React.ReactNode
+  /** Bấm X khi đang tải (huỷ) hoặc thùng rác khi xong, lỗi (xoá). Không truyền thì không có nút. */
+  onRemove?: () => void
+  /** Có hàm thì dòng lỗi có nút Thử lại. */
+  onRetry?: () => void
+}
+
+const STATUS_TEXT: Record<FileUploadStatus, string> = {
+  uploading: "Đang tải...",
+  complete: "Đã xong",
+  error: "Lỗi tải lên",
+}
+
+/**
+ * Một tệp trong hàng đợi: tên, dung lượng, trạng thái, tiến độ, nút huỷ hoặc xoá. Lỗi: viền border-error 2, chữ lỗi
+ * đọc ngay (role alert). Nút có tên kèm tên tệp.
+ */
+function FileUploadItem({
+  className,
+  name,
+  size,
+  status = "uploading",
+  progress = 0,
+  type = "bar",
+  icon,
+  statusText,
+  onRemove,
+  onRetry,
+  ...props
+}: FileUploadItemProps) {
+  const value = Math.min(100, Math.max(0, progress))
+  const text = statusText ?? STATUS_TEXT[status]
+  const StatusIcon = status === "uploading" ? CloudUploadIcon : status === "complete" ? CircleCheckIcon : CircleXmarkIcon
+  return (
+    <li
+      data-slot="file-upload-item"
+      data-status={status}
+      className={cn(
+        "relative isolate flex items-start gap-xl overflow-hidden rounded-xl bg-primary p-2xl",
+        // Viền ở lớp ::after trên cùng: nền tô tiến độ (type fill) không che viền.
+        "after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:inset-ring after:inset-ring-(--color-border-secondary) after:content-['']",
+        "data-[status=error]:after:inset-ring-2 data-[status=error]:after:inset-ring-(--color-border-error)",
+        className
+      )}
+      {...props}
+    >
+      {type === "fill" && status === "uploading" && (
+        <span
+          aria-hidden="true"
+          className="absolute inset-y-0 start-0 -z-10 bg-secondary transition-[width] duration-200 motion-reduce:transition-none"
+          style={{ width: `${value}%` }}
+        />
+      )}
+      <span
+        className={cn(
+          "flex shrink-0 text-fg-quaternary",
+          icon ? "[&_img]:size-10 [&_img]:rounded-md [&_img]:object-cover" : "[&_svg]:size-5",
+          type === "fill" && !icon && "pt-xxs"
+        )}
+      >
+        {icon ?? <FileIcon aria-hidden="true" />}
+      </span>
+      <span className="flex min-w-0 flex-1 flex-col gap-xs">
+        <span className="flex flex-col gap-xxs">
+          <span className="truncate text-sm font-medium text-secondary">{name}</span>
+          <span className="flex flex-wrap items-center gap-md text-sm text-tertiary">
+            {size && <span>{size}</span>}
+            {size && <span aria-hidden="true" className="h-3 w-px bg-(--color-border-primary)" />}
+            <span
+              role={status === "error" ? "alert" : undefined}
+              className={cn(
+                "flex items-center gap-xs [&_svg]:size-4",
+                status === "error" ? "font-medium text-error-primary" : status === "complete" ? "font-medium text-success-primary" : "text-tertiary"
+              )}
+            >
+              <StatusIcon aria-hidden="true" />
+              {type === "fill" && status === "uploading" ? `${Math.round(value)}%` : text}
+            </span>
+          </span>
+        </span>
+        {type === "bar" && status === "uploading" && (
+          <Progress value={value} size="sm" labelPosition="right" aria-label={`Tiến độ tải ${name}`} />
+        )}
+        {status === "error" && onRetry && (
+          <span className="flex">
+            <Button size="2xs" hierarchy="tertiary" tone="danger" iconLeading={<ArrowRotateClockwiseIcon />} onClick={onRetry}>
+              Thử lại
+            </Button>
+          </span>
+        )}
+      </span>
+      {onRemove && (
+        <IconButton
+          size="2xs"
+          hierarchy="tertiary"
+          icon={status === "uploading" ? <XmarkIcon /> : <TrashIcon />}
+          accessibleLabel={status === "uploading" ? `Huỷ tải ${name}` : `Xoá ${name}`}
+          onClick={onRemove}
+        />
+      )}
+    </li>
+  )
+}
+
+/** Đổi số byte thành chữ gọn: 200 KB, 1,2 MB. */
+function formatFileSize(bytes: number, locale = "vi-VN") {
+  const units = ["B", "KB", "MB", "GB"]
+  let i = 0
+  let n = bytes
+  while (n >= 1024 && i < units.length - 1) {
+    n /= 1024
+    i++
+  }
+  return `${new Intl.NumberFormat(locale, { maximumFractionDigits: i === 0 ? 0 : 1 }).format(n)} ${units[i]}`
+}
+
+export { FileUploadDropzone, FileUploadItem, FileUploadList, formatFileSize }
+export type { FileUploadDropzoneProps, FileUploadItemProps, FileUploadSize, FileUploadStatus }

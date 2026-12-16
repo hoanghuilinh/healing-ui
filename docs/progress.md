@@ -27,7 +27,8 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 - Nhánh `claude/table` (xếp trên steps): Table Aligned (code, docs, test 2), Figma CS-087 xong. Kế tiếp: PR, merge sau #116.
 - Nhánh `claude/command-menu` (xếp trên table): Command menu Aligned, PR #118, Figma CS-088 xong. Kế tiếp: merge sau #117.
 - Nhánh `claude/chip` (xếp trên command-menu): Chip Aligned, PR #119, Figma CS-089 xong. Kế tiếp: merge sau #118.
-- Nhánh `claude/password-input` (xếp trên chip): Password input Aligned (code, docs, test 2), Figma CS-090 xong. Kế tiếp: PR, merge sau #119.
+- Nhánh `claude/password-input` (xếp trên chip): Password input Aligned, PR #120, Figma CS-090 xong. Kế tiếp: merge sau #119.
+- Nhánh `claude/file-upload` (xếp trên password-input): File upload Aligned (code, docs, test 2), Figma CS-091 xong. Kế tiếp: PR, merge sau #120.
 
 ## Chuỗi đã xong
 

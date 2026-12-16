@@ -98,6 +98,8 @@
     { "id": "3307:407570", "name": "Command menu", "path": "/docs/components/command-menu" },
     { "id": "13696:6812", "name": "Chip", "path": "/docs/components/chip" },
     { "id": "18142:3093", "name": "Chip group", "path": "/docs/components/chip" },
-    { "id": "17018:7826", "name": "Password strength", "path": "/docs/components/password-input" }
+    { "id": "17018:7826", "name": "Password strength", "path": "/docs/components/password-input" },
+    { "id": "1175:101149", "name": "File upload", "path": "/docs/components/file-upload" },
+    { "id": "1175:100366", "name": "File upload item", "path": "/docs/components/file-upload" }
   ]
 }
