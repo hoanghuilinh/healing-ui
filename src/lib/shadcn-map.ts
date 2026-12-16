@@ -143,6 +143,13 @@ export const PROGRESS_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ["(không có)", '<Progress shape="circle" size="xs" />', "Vòng và nửa vòng (Figma Progress circle)"],
 ]
 
+export const PAGINATION_SHADCN_MAP: readonly ShadcnMapRow[] = [
+  ["<Pagination>", '<Pagination size="xs" itemStyle="subtle" shape="square">', "Cỡ, màu, hình ô theo Pagination item của Figma"],
+  ["<PaginationLink isActive>", "<PaginationLink isActive>", "Như shadcn; render={<button />} khi đổi trang bằng onClick"],
+  ["<PaginationPrevious href>", '<PaginationPrevious variant="link | button | icon" disabled>', "Ba kiểu nút theo các type của Figma"],
+  ["(không có)", "<PaginationFirst />, <PaginationLast />, <PaginationDetails>", "Figma showFirstLast, details, range"],
+]
+
 export const BREADCRUMB_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ["<Breadcrumb>", '<Breadcrumb type="text" separator="chevron">', "Kiểu và dấu phân cách theo Figma"],
   ["<BreadcrumbSeparator><SlashIcon /></BreadcrumbSeparator>", '<BreadcrumbSeparator kind="slash" />', "Dấu có sẵn; children vẫn đặt được"],

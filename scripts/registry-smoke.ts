@@ -55,6 +55,10 @@ const SAMPLES: Record<string, { name: string; jsx: string }> = {
     name: "Tag, TagGroup",
     jsx: '<TagGroup aria-label="Kỹ năng"><Tag onRemove={() => {}}>Figma</Tag><Tag count={3}>Thiết kế</Tag></TagGroup>',
   },
+  pagination: {
+    name: "Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationNext, PaginationPrevious",
+    jsx: '<Pagination><PaginationPrevious href="?page=1" /><PaginationContent><PaginationItem><PaginationLink href="?page=1" isActive>1</PaginationLink></PaginationItem></PaginationContent><PaginationNext href="?page=2" /></Pagination>',
+  },
   breadcrumb: {
     name: "Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbPage, BreadcrumbSeparator",
     jsx: '<Breadcrumb><BreadcrumbList><BreadcrumbItem><BreadcrumbLink href="/">Cài đặt</BreadcrumbLink></BreadcrumbItem><BreadcrumbSeparator /><BreadcrumbItem><BreadcrumbPage>Nhóm</BreadcrumbPage></BreadcrumbItem></BreadcrumbList></Breadcrumb>',
