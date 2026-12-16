@@ -64,6 +64,8 @@ Bản đầu 11/12/2026: rà Variables (16 collection, đọc bằng Plugin API)
 | 56 | Spinner 1192:610, 4 biến thể Line spinner | Có lớp rãnh `bg-primary` trùng màu nền, nhìn không thấy; code không vẽ rãnh cho line-spinner | Dev Mode hiện một Ellipse thừa; dev dễ vẽ thêm rãnh | Ẩn lớp rãnh (không xoá) | Thấp | Không cần sửa: kiểm CS-044 thấy lớp Background đã ẩn sẵn ở cả 4 biến thể (trang so sánh đọc nhầm lớp ẩn) |
 | 57 | Checkbox group 17010:1050 | `invalid=true` của nhóm chỉ đổi dòng gợi ý; designer phải tự đặt invalid=true cho từng Checkbox trong slot | Dễ quên một ô, màn hình thiết kế lệch với code (code tự đặt lỗi cho mọi ô) | Khi nhóm invalid=true, các Checkbox trong slot tự theo (hoặc ghi rõ trong description là code tự làm) | Thấp | Mở (Linh duyệt đề xuất 16/12/2026) |
 | 58 | Checkbox group 17010:1050 | Nhóm không có trạng thái khoá; code có `disabled` cả nhóm | Thiết kế form bị khoá phải khoá từng ô | Thêm property disabled (hoặc state) ở nhóm: mọi ô mờ 50%, nhãn nhóm màu text-disabled | Thấp | Mở (Linh duyệt đề xuất 16/12/2026) |
+| 59 | Radio group 17010:4043 | Như mục 57: `invalid=true` của nhóm không tự đặt lỗi cho từng Radio trong slot | Màn hình thiết kế lệch code (code tự đặt lỗi cho mọi mục) | Khi nhóm invalid=true, các Radio trong slot tự theo; làm chung đợt với 57 | Thấp | Mở (Claude đề xuất theo A13, 16/12/2026) |
+| 60 | Radio group 17010:4043 | Như mục 58: nhóm không có trạng thái khoá; code có `disabled` cả nhóm | Thiết kế form bị khoá phải khoá từng mục | Thêm property disabled ở nhóm; làm chung đợt với 58 | Thấp | Mở (Claude đề xuất theo A13, 16/12/2026) |
 
 ## Ghi chú không cần sửa Figma (để code xử lý)
 

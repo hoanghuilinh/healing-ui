@@ -45,8 +45,9 @@ const fieldVariants = cva("group/field flex w-full gap-sm data-disabled:cursor-n
       // Checkbox, Switch có nhãn bên cạnh: nhãn (hoặc FieldContent) giãn hết phần còn lại.
       horizontal: [
         "flex-row items-center gap-md [&>[data-slot=field-label]]:flex-auto has-[>[data-slot=field-content]]:items-start",
-        // Checkbox md, lg: ô cách chữ 12 px (Figma Checkbox text=true, spacing-xl); sm giữ 8 px.
+        // Checkbox, Radio md, lg: ô cách chữ 12 px (Figma text=true, spacing-xl); sm giữ 8 px.
         "has-[>[data-slot=checkbox][data-size=md]]:gap-xl has-[>[data-slot=checkbox][data-size=lg]]:gap-xl",
+        "has-[>[data-slot=radio-group-item][data-size=md]]:gap-xl has-[>[data-slot=radio-group-item][data-size=lg]]:gap-xl",
       ],
       // Dọc trên khung hẹp, ngang khi FieldGroup rộng từ 28rem (container query).
       responsive:
@@ -313,7 +314,44 @@ function FieldLegend({ className, variant = "legend", ...props }: FieldLegendPro
   )
 }
 
+// Xếp ngang: nhóm rộng bằng hàng ô như Figma (gợi ý dài thì xuống dòng). Nhãn nhóm, gợi ý, lỗi rộng 0 và
+// min-width 100% để không cộng bề rộng; margin-right âm bằng khoảng cách ngang để không cộng khoảng cách.
+const ROW_FULL =
+  "[&>[data-slot=field-legend]]:w-0 [&>[data-slot=field-legend]]:min-w-full [&>[data-slot=field-legend]]:-mr-2xl [&>[data-slot=field-description]]:w-0 [&>[data-slot=field-description]]:min-w-full [&>[data-slot=field-description]]:-mr-2xl [&>[data-slot=field-error]]:w-0 [&>[data-slot=field-error]]:min-w-full [&>[data-slot=field-error]]:-mr-2xl"
+const ROW_FULL_SM =
+  "sm:[&>[data-slot=field-legend]]:w-0 sm:[&>[data-slot=field-legend]]:min-w-full sm:[&>[data-slot=field-legend]]:-mr-2xl sm:[&>[data-slot=field-description]]:w-0 sm:[&>[data-slot=field-description]]:min-w-full sm:[&>[data-slot=field-description]]:-mr-2xl sm:[&>[data-slot=field-error]]:w-0 sm:[&>[data-slot=field-error]]:min-w-full sm:[&>[data-slot=field-error]]:-mr-2xl"
+
+/** Bố cục nhóm lựa chọn (CheckboxGroup, RadioGroup): Figma dọc cách 12 px, ngang 16 px. */
+const choiceGroupVariants = cva(
+  [
+    "flex min-w-0 border-0 p-0",
+    // Nhãn nhóm, gợi ý, lỗi luôn chiếm cả hàng (khi xếp ngang các mục nằm chung hàng).
+    "[&>[data-slot=field-legend]]:basis-full [&>[data-slot=field-description]]:basis-full [&>[data-slot=field-error]]:basis-full",
+  ],
+  {
+    variants: {
+      // Figma: dọc cách 12 px (spacing-xl), ngang 16 px (spacing-2xl); nhãn nhóm, khối ô, gợi ý cách 12 px.
+      orientation: {
+        vertical: "flex-col gap-xl",
+        horizontal: ["flex-row flex-wrap items-start gap-x-2xl gap-y-xl", ROW_FULL],
+        // Dọc trên màn hình hẹp (Figma: mobile dùng vertical), ngang từ 640 px.
+        responsive: ["flex-col gap-xl sm:flex-row sm:flex-wrap sm:items-start sm:gap-x-2xl", ROW_FULL_SM],
+      },
+    },
+    defaultVariants: { orientation: "vertical" },
+  }
+)
+
+/** Cỡ chữ mặc định của các FieldItem bên trong (nhóm lựa chọn đặt). */
+function FieldItemSize({ size, children }: { size: "sm" | "md"; children: React.ReactNode }) {
+  const ctx = React.useContext(FieldContext)
+  const value = React.useMemo(() => ({ ...ctx, itemSize: size }), [ctx, size])
+  return <FieldContext.Provider value={value}>{children}</FieldContext.Provider>
+}
+
 export {
+  choiceGroupVariants,
+  FieldItemSize,
   Field,
   FieldContext,
   FieldItem,

@@ -1,0 +1,224 @@
+{
+ "component": "Radio",
+ "figmaSet": "16736:120066",
+ "hoverSelector": "[data-slot=radio-group-item]",
+ "rows": [
+  {
+   "id": "box",
+   "label": "3 size × chưa chọn, đã chọn",
+   "note": "Vòng 16, 20, 24 px; chấm 6, 8, 10 px fg-on-brand-control; đã chọn nền bg-brand-control, bóng shadow-xs-skeuomorphic.",
+   "variants": [
+    {
+     "checked": "false",
+     "size": "sm",
+     "invalid": "false",
+     "state": "default",
+     "text": "false",
+     "controlPosition": "leading"
+    },
+    {
+     "checked": "true",
+     "size": "sm",
+     "invalid": "false",
+     "state": "default",
+     "text": "false",
+     "controlPosition": "leading"
+    },
+    {
+     "checked": "false",
+     "size": "md",
+     "invalid": "false",
+     "state": "default",
+     "text": "false",
+     "controlPosition": "leading"
+    },
+    {
+     "checked": "true",
+     "size": "md",
+     "invalid": "false",
+     "state": "default",
+     "text": "false",
+     "controlPosition": "leading"
+    },
+    {
+     "checked": "false",
+     "size": "lg",
+     "invalid": "false",
+     "state": "default",
+     "text": "false",
+     "controlPosition": "leading"
+    },
+    {
+     "checked": "true",
+     "size": "lg",
+     "invalid": "false",
+     "state": "default",
+     "text": "false",
+     "controlPosition": "leading"
+    }
+   ]
+  },
+  {
+   "id": "hover",
+   "label": "Hover (sm)",
+   "note": "Chưa chọn: viền border-control-hover. Đã chọn: nền bg-brand-control-hover.",
+   "hover": true,
+   "variants": [
+    {
+     "checked": "false",
+     "size": "sm",
+     "invalid": "false",
+     "state": "hover",
+     "text": "false",
+     "controlPosition": "leading"
+    },
+    {
+     "checked": "true",
+     "size": "sm",
+     "invalid": "false",
+     "state": "hover",
+     "text": "false",
+     "controlPosition": "leading"
+    }
+   ]
+  },
+  {
+   "id": "focus",
+   "label": "Focus (sm)",
+   "note": "Vòng focus-ring; code chỉ hiện khi dùng phím.",
+   "focus": true,
+   "variants": [
+    {
+     "checked": "false",
+     "size": "sm",
+     "invalid": "false",
+     "state": "focused",
+     "text": "false",
+     "controlPosition": "leading"
+    },
+    {
+     "checked": "true",
+     "size": "sm",
+     "invalid": "false",
+     "state": "focused",
+     "text": "false",
+     "controlPosition": "leading"
+    }
+   ]
+  },
+  {
+   "id": "disabled",
+   "label": "Khoá (sm)",
+   "note": "Mờ 50%; chưa chọn nền bg-tertiary.",
+   "variants": [
+    {
+     "checked": "false",
+     "size": "sm",
+     "invalid": "false",
+     "state": "disabled",
+     "text": "false",
+     "controlPosition": "leading"
+    },
+    {
+     "checked": "true",
+     "size": "sm",
+     "invalid": "false",
+     "state": "disabled",
+     "text": "false",
+     "controlPosition": "leading"
+    }
+   ]
+  },
+  {
+   "id": "invalid",
+   "label": "Lỗi (sm)",
+   "note": "Chưa chọn: viền border-error. Đã chọn: nền bg-error-solid, chấm fg-white.",
+   "variants": [
+    {
+     "checked": "false",
+     "size": "sm",
+     "invalid": "true",
+     "state": "default",
+     "text": "false",
+     "controlPosition": "leading"
+    },
+    {
+     "checked": "true",
+     "size": "sm",
+     "invalid": "true",
+     "state": "default",
+     "text": "false",
+     "controlPosition": "leading"
+    }
+   ]
+  },
+  {
+   "id": "text",
+   "label": "Có nhãn và mô tả (text=true), 3 size",
+   "note": "Code: FieldItem + FieldContent (FieldLabel, FieldDescription). Vòng lùi 2 px để giữa dòng nhãn đầu.",
+   "variants": [
+    {
+     "checked": "false",
+     "size": "sm",
+     "invalid": "false",
+     "state": "default",
+     "text": "true",
+     "controlPosition": "leading"
+    },
+    {
+     "checked": "false",
+     "size": "md",
+     "invalid": "false",
+     "state": "default",
+     "text": "true",
+     "controlPosition": "leading"
+    },
+    {
+     "checked": "false",
+     "size": "lg",
+     "invalid": "false",
+     "state": "default",
+     "text": "true",
+     "controlPosition": "leading"
+    }
+   ],
+   "props": {
+    "showHint": false
+   }
+  },
+  {
+   "id": "trailing",
+   "label": "Nhãn trước, vòng sau (controlPosition trailing), 3 size",
+   "note": "Code: RadioGroupItem đặt sau FieldContent.",
+   "variants": [
+    {
+     "checked": "true",
+     "size": "sm",
+     "invalid": "false",
+     "state": "default",
+     "text": "true",
+     "controlPosition": "trailing"
+    },
+    {
+     "checked": "true",
+     "size": "md",
+     "invalid": "false",
+     "state": "default",
+     "text": "true",
+     "controlPosition": "trailing"
+    },
+    {
+     "checked": "true",
+     "size": "lg",
+     "invalid": "false",
+     "state": "default",
+     "text": "true",
+     "controlPosition": "trailing"
+    }
+   ],
+   "props": {
+    "showHint": false
+   }
+  }
+ ]
+}

@@ -4,6 +4,8 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 16/12/2026
 
+- **Radio group** Stable (`@healing/radio-group`): `RadioGroup` (Base UI RadioGroup: `value`, `defaultValue`, `onValueChange`, `name`, `required`, `readOnly`; `orientation` vertical · horizontal · responsive, cách 12 px dọc, 16 px ngang; `size` sm · md truyền xuống mọi vòng; `invalid`, `disabled` cho cả nhóm), `RadioGroupItem` (`size` sm · md · lg, vòng 16, 20, 24 px, chấm 6, 8, 10 px; đã chọn nền brand-control có bóng skeuomorphic; lỗi viền đỏ, đã chọn nền đỏ; khoá mờ 50%). Nhãn nhóm `FieldLegend`, mỗi lựa chọn `FieldItem` + `FieldLabel`, gợi ý, lỗi đặt bên trong; mũi tên đổi lựa chọn. Trang so Figma và code (Radio 7 hàng, Radio group 3 hàng) Claude tự duyệt theo A13.
+- **Field** (thêm, không phá API): `choiceGroupVariants`, `FieldItemSize` dùng chung cho CheckboxGroup và RadioGroup (CheckboxGroup vẫn xuất `checkboxGroupVariants`); Field ngang có Radio md, lg thì vòng cách chữ 12 px như Checkbox.
 - **Textarea**, **Checkbox group** Stable: trang so Figma và code (Textarea 7 hàng, Checkbox group 3 hàng), Claude tự duyệt theo CLAUDE.md A13. Từ đây mọi thay đổi ghi ở đây.
 - **Checkbox group** (sửa hình): xếp ngang thì nhóm rộng bằng hàng ô như Figma (trước rộng thêm 32 px vì nhãn nhóm, gợi ý cộng khoảng cách); gợi ý dài thì xuống dòng.
 - **Field** (thêm, không phá API): `FieldError` có `aside` như FieldDescription (bộ đếm ký tự vẫn hiện trên dòng lỗi); phần `aside` đổi màu lỗi khi Field lỗi, như Figma. Trang Textarea: ví dụ bộ đếm báo lỗi khi xoá hết chữ; ví dụ Size dùng nhãn 14 px ở cả 3 size như Figma.
