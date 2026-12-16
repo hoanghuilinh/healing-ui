@@ -4,14 +4,16 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 
 ## Đang chạy
 
-- #105 `claude/empty-state`: Empty state Aligned (code, docs, test 2), Figma CS-076. Đã gộp main (có #104). Kế tiếp: CI, merge.
-- Nhánh `claude/breadcrumb` (xếp trên empty-state): Breadcrumb Aligned (code, docs, test 2), PR #106, Figma CS-077 xong. Kế tiếp: merge sau #105.
+- #106 `claude/breadcrumb`: Breadcrumb Aligned (code, docs, test 2), Figma CS-077. Đã gộp main (có #105). Kế tiếp: CI, merge.
 - Nhánh `claude/pagination` (xếp trên breadcrumb): Pagination Aligned (code, docs, test 2), PR #107, Figma CS-078 xong. Kế tiếp: merge sau #106.
 - Nhánh `claude/avatar-group` (xếp trên pagination): Avatar group Aligned (code, docs, test 2), PR #108, Figma CS-079 xong. Kế tiếp: merge sau #107.
 - Nhánh `claude/description-list` (xếp trên avatar-group): Description list Aligned (code, docs, test 2), PR #109, Figma CS-080 xong. Kế tiếp: merge sau #108.
+- Nhánh `claude/aspect-ratio` (xếp trên description-list): Aspect ratio Aligned (code, docs, test 1), PR #110, Figma CS-081 xong. Kế tiếp: merge sau #109.
+- Nhánh `claude/number-input` (xếp trên aspect-ratio): Number input Aligned (code, docs, test 2), PR #111, Figma CS-082 xong. Kế tiếp: merge sau #110.
 
 ## Chuỗi đã xong
 
+- 17/12/2026: #105 Empty state Aligned, Figma CS-076.
 - 17/12/2026: #104 Combobox Aligned (Base UI Combobox, chip), Figma CS-075.
 - 17/12/2026: #103 Tag Aligned, Figma CS-074; mẫu registry:smoke không truyền hàm.
 - 17/12/2026: #102 Drawer Aligned, sửa lớp phủ Dialog, Figma CS-073.

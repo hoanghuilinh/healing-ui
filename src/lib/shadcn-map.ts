@@ -143,6 +143,13 @@ export const PROGRESS_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ["(không có)", '<Progress shape="circle" size="xs" />', "Vòng và nửa vòng (Figma Progress circle)"],
 ]
 
+export const BREADCRUMB_SHADCN_MAP: readonly ShadcnMapRow[] = [
+  ["<Breadcrumb>", '<Breadcrumb type="text" separator="chevron">', "Kiểu và dấu phân cách theo Figma"],
+  ["<BreadcrumbSeparator><SlashIcon /></BreadcrumbSeparator>", '<BreadcrumbSeparator kind="slash" />', "Dấu có sẵn; children vẫn đặt được"],
+  ["<DropdownMenuTrigger><BreadcrumbEllipsis /></DropdownMenuTrigger>", "<MenuTrigger render={<BreadcrumbEllipsis />} />", "Ba chấm là nút có tên"],
+  ["(không có)", '<BreadcrumbBack href="…">Trang cha</BreadcrumbBack>', "Figma breakpoint=mobile"],
+]
+
 export const EMPTY_STATE_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ["<Empty>", '<EmptyState size="sm" align="center">', "Tên Empty state (bảng mapping); cỡ và canh theo Figma"],
   ["<EmptyHeader>, EmptyTitle, EmptyDescription", "<EmptyStateHeader>, EmptyStateTitle, EmptyStateDescription", "Như shadcn, thêm chữ State"],

@@ -55,6 +55,10 @@ const SAMPLES: Record<string, { name: string; jsx: string }> = {
     name: "Tag, TagGroup",
     jsx: '<TagGroup aria-label="Kỹ năng"><Tag>Figma</Tag><Tag count={3}>Thiết kế</Tag></TagGroup>',
   },
+  breadcrumb: {
+    name: "Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbPage, BreadcrumbSeparator",
+    jsx: '<Breadcrumb><BreadcrumbList><BreadcrumbItem><BreadcrumbLink href="/">Cài đặt</BreadcrumbLink></BreadcrumbItem><BreadcrumbSeparator /><BreadcrumbItem><BreadcrumbPage>Nhóm</BreadcrumbPage></BreadcrumbItem></BreadcrumbList></Breadcrumb>',
+  },
   "empty-state": {
     name: "EmptyState, EmptyStateHeader, EmptyStateTitle, EmptyStateDescription",
     jsx: "<EmptyState><EmptyStateHeader><EmptyStateTitle>Chưa có dự án</EmptyStateTitle><EmptyStateDescription>Tạo dự án đầu tiên.</EmptyStateDescription></EmptyStateHeader></EmptyState>",
