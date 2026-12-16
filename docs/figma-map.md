@@ -87,7 +87,7 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
 | 2 | Link | [15668:268](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=15668-268) | registry/healing/ui/link.tsx | Xong ([bảng](mapping/link.md)) | Xong (CS-053: dòng Code) | Xong | Stable | isButton là không có href; không có prop state; size mặc định sm; mở tab mới tự đọc thêm |
-| 2 | Skip link | [16777:108](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=16777-108) | registry/healing/ui/skip-link.tsx | Xong ([bảng](mapping/skip-link.md)) | Chưa (chờ CS: dòng Code) | Xong | Stable | Không có prop state; bấm tự chuyển focus vào đích; docs site dùng ở mọi trang |
+| 2 | Skip link | [16777:108](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=16777-108) | registry/healing/ui/skip-link.tsx | Xong ([bảng](mapping/skip-link.md)) | Xong (CS-054: dòng Code) | Xong | Stable | Không có prop state; bấm tự chuyển focus vào đích; docs site dùng ở mọi trang |
 
 ## 2.2 · Forms
 
@@ -95,7 +95,7 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
-| 5 | Select | [3281:377673](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=3281-377673) | registry/healing/ui/select.tsx | Xong ([bảng](mapping/select.md)) | Chưa (chờ CS: dòng Code; FB-61, FB-62) | Xong | Stable | size ở Select (ô và menu cùng cỡ); type là nội dung tự do (icon, Dot; avatar, cờ, integration chờ component); nhãn, gợi ý là Field; thêm SelectGroup, SelectLabel, SelectSeparator; mũi tên chevron-down (gói icon chưa có chevron-down-small); thanh cuộn của trình duyệt |
+| 5 | Select | [3281:377673](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=3281-377673) | registry/healing/ui/select.tsx | Xong ([bảng](mapping/select.md)) | Xong (CS-054: dòng Code; chờ FB-61, FB-62) | Xong | Stable | size ở Select (ô và menu cùng cỡ); type là nội dung tự do (icon, Dot; avatar, cờ, integration chờ component); nhãn, gợi ý là Field; thêm SelectGroup, SelectLabel, SelectSeparator; mũi tên chevron-down (gói icon chưa có chevron-down-small); thanh cuộn của trình duyệt |
 | 5 | Multi-select | [12206:577041](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=12206-577041) | registry/healing/ui/multi-select.tsx | Chưa | Chưa | Chưa | Planned |  |
 | 5 | Combobox | [16826:15221](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=16826-15221) | registry/healing/ui/combobox.tsx | Chưa | Chưa | Chưa | Planned |  |
 | 5 | Inline select | [14485:92421](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=14485-92421) | registry/healing/ui/inline-select.tsx | Chưa | Chưa | Chưa | Planned |  |
@@ -533,14 +533,14 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
-| 4 | Popover | [15676:183](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=15676-183) | registry/healing/ui/popover.tsx | Xong ([bảng](mapping/popover.md)) | Chưa (chờ CS: dòng Code) | Xong | Stable | Header là hàng tiêu đề và nút X; thêm PopoverClose, PopoverFooter; arrow là boolean, cạnh theo side; tự lật cạnh |
+| 4 | Popover | [15676:183](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=15676-183) | registry/healing/ui/popover.tsx | Xong ([bảng](mapping/popover.md)) | Xong (CS-054: dòng Code) | Xong | Stable | Header là hàng tiêu đề và nút X; thêm PopoverClose, PopoverFooter; arrow là boolean, cạnh theo side; tự lật cạnh |
 | 4 | Tour | [17018:4968](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17018-4968) | registry/healing/ui/tour.tsx | Chưa | Chưa | Chưa | Planned | Đổi tên từ Coachmark (CS-031) |
 
 ### Trang Tooltip ([1052:485](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1052-485))
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
-| 4 | Tooltip | [1052:489](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1052-489) | registry/healing/ui/tooltip.tsx | Xong ([bảng](mapping/tooltip.md)) | Chưa (chờ CS: dòng Code) | Xong | Stable | style thành variant; arrow 9 giá trị thành arrow (boolean) + side + align; mũi tên góc chỉ giữa trigger; supportingText, showShortcut thành description, shortcut |
+| 4 | Tooltip | [1052:489](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1052-489) | registry/healing/ui/tooltip.tsx | Xong ([bảng](mapping/tooltip.md)) | Xong (CS-054: dòng Code) | Xong | Stable | style thành variant; arrow 9 giá trị thành arrow (boolean) + side + align; mũi tên góc chỉ giữa trigger; supportingText, showShortcut thành description, shortcut |
 | 4 | Help icon | [1054:13](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1054-13) | registry/healing/ui/help-icon.tsx | Chưa | Chưa | Chưa | Planned |  |
 
 ### Trang Command menu ([3307:403757](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=3307-403757))
