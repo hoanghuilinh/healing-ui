@@ -279,6 +279,12 @@ export const TAG_INPUT_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ["(không có)", "Thêm", "TagInput: nhập nhiều giá trị tự do thành Tag, theo Mantine TagsInput"],
 ]
 
+export const RESIZABLE_SHADCN_MAP: readonly ShadcnMapRow[] = [
+  ["<ResizablePanelGroup direction>", "Giống", "Tự dựng (không dùng react-resizable-panels); onLayout giữ tên"],
+  ["<ResizablePanel defaultSize minSize maxSize collapsible>", "Giống", "Phần trăm; chưa có đơn vị px"],
+  ["<ResizableHandle withHandle />", "Khác có lý do", "withHandle mặc định true theo Figma showGrip (đường mảnh chưa đạt 3:1)"],
+]
+
 export const TOGGLE_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ['<Toggle aria-label="In đậm"><BoldIcon /></Toggle>', '<Toggle icon={<TextBoldIcon />} accessibleLabel="In đậm" />', "Chỉ có icon: nút vuông, tự có tooltip (như Icon button)"],
   ['<Toggle size="sm">', '<Toggle size="sm">', "Có size xs, sm, md, lg như Button; shadcn sm, default, lg"],

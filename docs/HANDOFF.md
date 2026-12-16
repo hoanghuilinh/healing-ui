@@ -88,6 +88,7 @@ Linh chuyển sang tài khoản Claude khác vì tài khoản cũ hết token. M
 2bl. Sidebar Aligned (P2, 17/12/2026, Claude tự duyệt theo A13): flush, floating, thu gọn icon, mobile Drawer, nhóm, mục con; bảng `docs/mapping/sidebar.md`; Figma CS-099, FB-75. Chưa làm: dual-tier, workspace, featured card, account card (Blocks), Nav item surface gray, chat, Nav item (vertical).
 2bm. Meter Aligned (P3, 17/12/2026, Claude tự duyệt theo A13): bán nguyệt, zones là prop; bảng `docs/mapping/meter.md`; Figma CS-100. Chưa làm: dạng thanh ngang, Activity gauge (Charts).
 2bn. Toolbar Aligned (P3, 17/12/2026, Claude tự duyệt theo A13): plain, floating, dọc; Bulk action bar là ví dụ Blocks; bảng `docs/mapping/toolbar.md`; Figma CS-101.
+2bw. Resizable Aligned (P3, 17/12/2026, Claude tự duyệt theo A13): tự dựng, không thêm thư viện; thứ tự vùng lấy theo DOM (con từ Server Component là phần tử lười); bảng `docs/mapping/resizable.md`; Figma CS-109.
 2bv. Tag input Aligned (P3, 17/12/2026, Claude tự duyệt theo A13): single-line inner, outer; ô là textbox (Figma ghi combobox, chưa có gợi ý); multi-line để sau; bảng `docs/mapping/tag-input.md`; Figma CS-108.
 2bu. Rating scale Aligned (P3, 17/12/2026, Claude tự duyệt theo A13): `RatingScale` trong rating.tsx; ô chọn như Button primary; mặt cảm xúc là icon Face* (không emoji); Figma CS-107.
 2bt. Tree view Aligned (P3, 17/12/2026, Claude tự duyệt theo A13): tự dựng theo APG; kéo thả (showDragHandle) để sau vì cần thư viện; bảng `docs/mapping/tree-view.md`; Figma CS-106.

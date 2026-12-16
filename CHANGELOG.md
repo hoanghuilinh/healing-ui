@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 17/12/2026
 
+- **Resizable** Aligned (`@healing/resizable`, Claude tự duyệt theo A13): tự dựng theo W3C APG Window splitter (không thêm react-resizable-panels): `ResizablePanelGroup` (`direction`, `onLayout`), `ResizablePanel` (`defaultSize`, `minSize`, `maxSize`, `collapsible`), `ResizableHandle` (`withHandle` mặc định true, `step`; kéo, ← →, Home, End, Enter). Figma CS-109.
 - **Tag input** Aligned (`@healing/tag-input`, Claude tự duyệt theo A13): `TagInput` (`value`, `size` xs đến lg, `variant` inner, outer, `validate`, `allowDuplicates`, `max`, `invalid`, `trailing`); Enter, dấu phẩy, dán danh sách, Backspace, mũi tên qua nút xoá, aria-live. Layout multi-line để sau. Figma CS-108.
 - **RatingScale** (thêm vào `@healing/rating`, Claude tự duyệt theo A13): thang chọn một mức (Base UI RadioGroup): `options` (mảng, `{ from, to }`, `"faces"` 5 mặt cảm xúc từ @healing-icons), `size` xs, sm, md, `labelStart`, `labelEnd`, `showCaptions`. Figma CS-107.
 - **Tree view** Aligned (`@healing/tree-view`, Claude tự duyệt theo A13): tự dựng theo W3C APG (Base UI chưa có Tree): `TreeView` (`size`, `selectionMode` single, multiple, none; `expanded`, `selected`, `guides`), `TreeViewItem` lồng nhau (`value`, `label`, `icon`, `trailing`, `disabled`). Đủ phím, roving tabindex. Figma CS-106.
