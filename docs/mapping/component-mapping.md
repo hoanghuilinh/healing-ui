@@ -104,8 +104,8 @@ Viết tắt nguồn tên: **APG** (W3C ARIA Authoring Practices), **sc** (shadc
 | (không có) | Rich text editor | Text editor, WYSIWYG | Text editor 9292:559325, toolbar, floating toolbar, Text editor icon | | type 2 | đổi tên | "Text editor" dễ nhầm với Textarea; "Rich text editor" là tên phổ biến | Ant (không), ADS Editor, Tiptap | Toolbar, Toggle | Sau |
 | (không có) | Tag | Removable chip | Tag 3307:417515 (189), Tag group 18599:28802 | `Tag`, `TagGroup` | size 3, icon 5, action 3 | khớp | Có nút xoá (button bên trong); khác Badge (tĩnh) và Chip (chọn được) | ADS Tag, Ant Tag, React Aria TagGroup | Badge (hình), Icon button | Đã có |
 | (không có) | Chip | Filter chip, Choice chip | Chip 13696:6812 (400), Chip group 18142:3093 | `Chip`, `ChipGroup` | type 5, selected, size 4 | khớp | Chip chọn được (aria-pressed hoặc checkbox) | M3 Chip | Toggle | Đã có |
-| (không có) | Chip (biến thể) | Suggestion chip, Dropdown chip | Suggestion chip 18366:7898, Dropdown chip 18124:19586 | | | gộp | Suggestion chip là Chip không `selected`; Dropdown chip là Chip làm trigger menu (`aria-haspopup`) | M3 Chip (assist, filter, suggestion) | Chip, Menu | P2 |
-| (không có) | Chip (filter) | Filter chip | Filter chip 13788:9426 (trang Filter) | | | trùng | Trùng Dropdown chip (open, selected) | Figma | Chip | P2 |
+| (không có) | Chip (biến thể) | Suggestion chip, Dropdown chip | Suggestion chip 18366:7898, Dropdown chip 18124:19586 | `SuggestionChip`, `DropdownChip` | type gray, white; selected, count, clear | tách | Cùng file chip.tsx nhưng component riêng vì khác vai trò ARIA: Suggestion là button thường, Dropdown là button mở menu (Chip là toggle) (17/12/2026, Claude tự duyệt theo A13) | M3 Chip (assist, filter, suggestion) | Chip, Menu | Đã có |
+| (không có) | Chip (filter) | Filter chip | Filter chip 13788:9426 (trang Filter) | `DropdownChip` | | trùng | Trùng Dropdown chip (open, selected): dùng DropdownChip | Figma | Chip | Đã có |
 
 ## 4. Navigation
 

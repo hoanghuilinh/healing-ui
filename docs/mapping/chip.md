@@ -36,3 +36,17 @@
 - Size mặc định xs thay 3xs: Figma ghi "thường dùng xs hoặc sm"; 3xs cần khe 8 để đạt vùng chạm.
 - ChipGroup chọn một vẫn là aria-pressed (Base UI Toggle group) thay radiogroup như A11y Figma: cùng cách với Toggle group; đề xuất sửa dòng A11y của Chip group (FIGMA_FEEDBACK).
 - Chưa làm: Suggestion chip (Chip không giữ trạng thái) và Dropdown chip (Chip mở Menu); sẽ là biến thể của Chip.
+
+## Suggestion chip, Dropdown chip (17/12/2026, Claude tự duyệt theo A13)
+
+Đọc [Suggestion chip 18366:7898](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18366-7898), [Dropdown chip 18124:19586](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18124-19586), [Filter chip 13788:9426](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=13788-9426).
+
+| Figma | Code | Ghi chú |
+|---|---|---|
+| Suggestion chip type gray · white, size, iconLeading | `SuggestionChip` type, size, icon | Base UI Button, không aria-pressed; hình như Chip chưa chọn |
+| Dropdown chip selected | `DropdownChip` value, count, selected | Viền brand 1,5, nền bg-brand-primary_alt; tiêu chí text-secondary Medium, giá trị Semibold text-brand-secondary |
+| state open | data-popup-open từ Menu | Nền bg-tertiary, mũi tên quay lên |
+| clearButton, showClear | `onClear`, `clearLabel` | Nút riêng cạnh nút mở (không lồng, không chồng); 24 px thay 16, 20 của Figma để đạt vùng bấm 24 (WCAG 2.5.8), icon 12 giữ như Figma |
+| showCount | `count` | Badge strong brand sm |
+| leading avatar | (chưa) | Thêm khi cần |
+| Filter chip | `DropdownChip` | Trùng Dropdown chip (bảng mapping) |

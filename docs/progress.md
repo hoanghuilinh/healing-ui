@@ -33,6 +33,7 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 - Nhánh `claude/button-utility` (xếp trên choice-card): Button utility Aligned (code, docs, test 2), Figma CS-093 xong. Kế tiếp: PR, merge sau #122.
 - Nhánh `claude/select-variants` (xếp trên button-utility): Select variant inline, compact; Figma CS-094 xong. Kế tiếp: PR, merge sau #123.
 - Nhánh `claude/system-banner` (xếp trên select-variants): Alert layout banner; Figma CS-095 xong. Kế tiếp: PR, merge sau #124.
+- Nhánh `claude/chip-variants` (xếp trên system-banner): SuggestionChip, DropdownChip; Figma CS-096 xong. Kế tiếp: PR, merge sau #125.
 
 ## Chuỗi đã xong
 

@@ -1396,6 +1396,18 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Cuộn ngang"
   },
   {
+    "page": "Chip",
+    "href": "/docs/components/chip",
+    "id": "suggestion",
+    "title": "Suggestion chip"
+  },
+  {
+    "page": "Chip",
+    "href": "/docs/components/chip",
+    "id": "dropdown",
+    "title": "Dropdown chip"
+  },
+  {
     "page": "Choice card",
     "href": "/docs/components/choice-card",
     "id": "installation",

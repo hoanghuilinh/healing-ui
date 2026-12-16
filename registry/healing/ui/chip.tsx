@@ -1,13 +1,15 @@
 "use client"
 
 import * as React from "react"
+import { Button as ButtonPrimitive } from "@base-ui/react/button"
 import { Toggle as TogglePrimitive } from "@base-ui/react/toggle"
 import { ToggleGroup as ToggleGroupPrimitive } from "@base-ui/react/toggle-group"
-import { CheckIcon } from "@healing-icons/react"
+import { CheckIcon, ChevronDownIcon } from "@healing-icons/react"
 import { cva } from "class-variance-authority"
 
 import { cn } from "@/registry/healing/lib/utils"
 import { Badge } from "@/registry/healing/ui/badge"
+import { CloseButton } from "@/registry/healing/ui/close-button"
 
 // Figma: Chip (13696:6812), Chip group (18142:3093). Bảng ánh xạ: docs/mapping/chip.md.
 // Chip là nút bật tắt (Base UI Toggle, aria-pressed) để lọc hoặc chọn nhanh. Chọn: dấu check, chữ 600, viền hoặc nền brand.
@@ -180,5 +182,157 @@ function ChipGroup({ className, layout = "wrap", size, type, ...props }: ChipGro
   )
 }
 
-export { Chip, ChipGroup, chipVariants }
-export type { ChipGroupProps, ChipProps, ChipSize, ChipType }
+// Figma Suggestion chip (18366:7898): nút bấm một lần (gửi lời nhắc, hành động nhanh), không giữ trạng thái chọn.
+type SuggestionChipProps = Omit<ButtonPrimitive.Props, "className" | "type"> & {
+  className?: string
+  /** 3xs · xs · sm · md: cao 24, 32, 36, 40 (mặc định xs, hoặc theo nhóm). */
+  size?: ChipSize
+  /** gray (mặc định) · white (trên nền xám). */
+  type?: "gray" | "white"
+  /** Icon 16 (md: 20) trước chữ. */
+  icon?: React.ReactNode
+}
+
+/** Chip gợi ý: button thường (không aria-pressed), tên là chữ trên chip. Nhiều chip đặt trong role="group" có aria-label. */
+function SuggestionChip({ className, size, type, icon, children, ...props }: SuggestionChipProps) {
+  const group = React.useContext(ChipGroupContext)
+  const s = size ?? group.size ?? "xs"
+  const t = type ?? (group.type === "white" ? "white" : "gray")
+  return (
+    <ButtonPrimitive
+      data-slot="suggestion-chip"
+      data-size={s}
+      data-type={t}
+      className={cn(chipVariants({ size: s, type: t }), className)}
+      {...props}
+    >
+      {icon && (
+        <span data-slot="chip-icon" aria-hidden="true" className="flex shrink-0">
+          {icon}
+        </span>
+      )}
+      <span className="min-w-0 truncate">{children}</span>
+    </ButtonPrimitive>
+  )
+}
+
+// Figma Dropdown chip (18124:19586): chip lọc mở menu giá trị, nền trắng như Chip white.
+// Đã có giá trị: viền brand 1,5, nền bg-brand-primary_alt, "tiêu chí" text-secondary + "giá trị" Semibold text-brand-secondary;
+// nút xoá thay mũi tên. Mở: nền bg-tertiary, mũi tên quay lên.
+// Khung (span) vẽ hình chip; nút mở và nút xoá là hai nút cạnh nhau (không lồng, không chồng). Nút xoá luôn 24 px
+// (Figma 16, 20: vùng bấm dưới 24 px, WCAG 2.5.8), icon 12 như Figma; lề phải bù để icon nằm đúng chỗ.
+const DROPDOWN_PAD: Record<ChipSize, { start: string; end: string; clear: string; gap: string }> = {
+  "3xs": { start: "ps-lg", end: "pe-lg", clear: "me-md", gap: "gap-sm" },
+  xs: { start: "ps-xl", end: "pe-xl", clear: "me-lg", gap: "gap-xs" },
+  sm: { start: "ps-xl", end: "pe-xl", clear: "me-lg", gap: "gap-xs" },
+  md: { start: "ps-2xl", end: "pe-2xl", clear: "me-2xl", gap: "gap-sm" },
+}
+
+type DropdownChipProps = Omit<ButtonPrimitive.Props, "className" | "type" | "value"> & {
+  className?: string
+  /** Lớp của khung (span) vẽ hình chip, chứa nút mở và nút xoá. */
+  wrapperClassName?: string
+  size?: ChipSize
+  /** Tên tiêu chí, ví dụ "Trạng thái:". */
+  label: React.ReactNode
+  /** Giá trị đã chọn (có là chip ở trạng thái chọn). Chọn nhiều thì bỏ value, dùng count. */
+  value?: React.ReactNode
+  /** Đã có giá trị dù không hiện value. */
+  selected?: boolean
+  /** Số giá trị đã chọn (Badge strong brand sm). */
+  count?: number
+  icon?: React.ReactNode
+  /** Có hàm và đang chọn: hiện nút xoá thay mũi tên. Bỏ khi tiêu chí luôn phải có giá trị (Sắp xếp: Mới nhất). */
+  onClear?: () => void
+  /** Tên đọc của nút xoá. Mặc định "Xoá bộ lọc". */
+  clearLabel?: string
+}
+
+/**
+ * Chip lọc mở menu: dùng làm trigger, ví dụ <MenuTrigger render={<DropdownChip label="Trạng thái:" />} />.
+ * Mọi prop khác (aria-expanded, onClick, ref) vào nút mở; nút xoá là nút riêng cạnh nút mở.
+ */
+function DropdownChip({
+  className,
+  wrapperClassName,
+  size,
+  label,
+  value,
+  selected,
+  count,
+  icon,
+  onClear,
+  clearLabel = "Xoá bộ lọc",
+  disabled,
+  ...props
+}: DropdownChipProps) {
+  const group = React.useContext(ChipGroupContext)
+  const s = size ?? group.size ?? "xs"
+  const on = selected ?? (value != null || (count != null && count > 0))
+  const clear = on && onClear
+  const pad = DROPDOWN_PAD[s]
+  return (
+    <span
+      data-slot="dropdown-chip"
+      data-size={s}
+      data-pressed={on ? "" : undefined}
+      data-disabled={disabled ? "" : undefined}
+      className={cn(
+        chipVariants({ size: s, type: "white" }),
+        "cursor-default gap-0 px-0 font-medium has-data-popup-open:bg-tertiary data-pressed:has-data-popup-open:bg-brand-secondary",
+        "has-[[data-slot=dropdown-chip-trigger]:focus-visible]:shadow-focus-ring-shadow-xs",
+        wrapperClassName
+      )}
+    >
+      <ButtonPrimitive
+        data-slot="dropdown-chip-trigger"
+        disabled={disabled}
+        className={cn(
+          "flex h-full min-w-0 cursor-pointer items-center rounded-full outline-none disabled:cursor-not-allowed",
+          pad.start,
+          clear ? "pe-xs" : pad.end,
+          pad.gap,
+          className
+        )}
+        {...props}
+      >
+        {icon && (
+          <span data-slot="chip-icon" aria-hidden="true" className="flex shrink-0">
+            {icon}
+          </span>
+        )}
+        <span className="min-w-0 truncate font-medium text-secondary group-data-disabled/chip:text-disabled">{label}</span>
+        {value != null && (
+          <span className="min-w-0 truncate font-semibold text-brand-secondary group-data-disabled/chip:text-disabled">
+            {value}
+          </span>
+        )}
+        {count != null && count > 0 && (
+          <Badge data-slot="chip-count" size="sm" type="strong" color="brand">
+            {count}
+          </Badge>
+        )}
+        {!clear && (
+          <ChevronDownIcon
+            data-slot="chip-icon"
+            aria-hidden="true"
+            className="transition-transform duration-100 group-has-data-popup-open/chip:rotate-180 motion-reduce:transition-none"
+          />
+        )}
+      </ButtonPrimitive>
+      {clear && (
+        <CloseButton
+          data-slot="dropdown-chip-clear"
+          size="3xs"
+          accessibleLabel={clearLabel}
+          onClick={onClear}
+          disabled={disabled}
+          className={cn("shrink-0 rounded-full [&_svg]:size-3", pad.clear)}
+        />
+      )}
+    </span>
+  )
+}
+
+export { Chip, ChipGroup, chipVariants, DropdownChip, SuggestionChip }
+export type { ChipGroupProps, ChipProps, ChipSize, ChipType, DropdownChipProps, SuggestionChipProps }
