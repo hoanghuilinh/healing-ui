@@ -230,7 +230,7 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
-| 7 | Tag | [3307:417515](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=3307-417515) | registry/healing/ui/tag.tsx | Xong ([bảng](mapping/tag.md)) | Chưa | Xong | Aligned | icon tách thành icon, avatar, dot |
+| 7 | Tag | [3307:417515](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=3307-417515) | registry/healing/ui/tag.tsx | Xong ([bảng](mapping/tag.md)) | Chưa | Xong | Aligned | icon tách thành icon, avatar, dot; CS-074 |
 | 7 | Tag group | [18599:28802](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18599-28802) | registry/healing/ui/tag.tsx | Xong ([bảng](mapping/tag.md)) | Chưa | Xong | Aligned | Phần con TagGroup |
 
 ### Trang Chip ([15581:89088](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=15581-89088))
