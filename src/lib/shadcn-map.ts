@@ -105,3 +105,9 @@ export const RADIO_GROUP_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ["<FieldSet> + <FieldLegend> bọc ngoài", "<FieldLegend> trong RadioGroup", "Tên nhóm từ legend, lỗi và gợi ý dùng chung"],
   ['aria-invalid trên từng RadioGroupItem', "<RadioGroup invalid>", "Lỗi của nhóm áp cho mọi mục"],
 ]
+
+export const LINK_SHADCN_MAP: readonly ShadcnMapRow[] = [
+  ['<a className="underline underline-offset-4">', '<Link href="/pricing">', "Component riêng theo Figma: size, hierarchy, icon"],
+  ['<Button variant="link">', "<Link onClick={…}>", "Không có href thì là button có hình Link"],
+  ["<Button variant=\"link\" render={<a />}>", '<Link render={<NextLink href="/docs" />}>', "render cho Next Link, giữ hình Link"],
+]

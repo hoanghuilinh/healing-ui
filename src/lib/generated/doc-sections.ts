@@ -1162,6 +1162,96 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Trên nền brand"
   },
   {
+    "page": "Link",
+    "href": "/docs/components/link",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Link",
+    "href": "/docs/components/link",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Link",
+    "href": "/docs/components/link",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Link",
+    "href": "/docs/components/link",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Link",
+    "href": "/docs/components/link",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Link",
+    "href": "/docs/components/link",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Link",
+    "href": "/docs/components/link",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Link",
+    "href": "/docs/components/link",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Link",
+    "href": "/docs/components/link",
+    "id": "hierarchy",
+    "title": "Hierarchy"
+  },
+  {
+    "page": "Link",
+    "href": "/docs/components/link",
+    "id": "size",
+    "title": "Size"
+  },
+  {
+    "page": "Link",
+    "href": "/docs/components/link",
+    "id": "icon",
+    "title": "Có icon"
+  },
+  {
+    "page": "Link",
+    "href": "/docs/components/link",
+    "id": "inline",
+    "title": "Trong câu"
+  },
+  {
+    "page": "Link",
+    "href": "/docs/components/link",
+    "id": "button",
+    "title": "Hành động trong khung chật"
+  },
+  {
+    "page": "Link",
+    "href": "/docs/components/link",
+    "id": "disabled",
+    "title": "Khoá"
+  },
+  {
+    "page": "Link",
+    "href": "/docs/components/link",
+    "id": "next-link",
+    "title": "Với Next Link"
+  },
+  {
     "page": "Radio group",
     "href": "/docs/components/radio-group",
     "id": "installation",
