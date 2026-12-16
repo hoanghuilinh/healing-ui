@@ -192,6 +192,15 @@ export const TABLE_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ["TableHeader, TableBody, TableFooter, TableCell, TableCaption", "Giống", "Cùng tên, cùng thẻ HTML"],
 ]
 
+export const COMMAND_MENU_SHADCN_MAP: readonly ShadcnMapRow[] = [
+  ["<Command>", "<CommandMenu items={groups}>", "Đổi tên (Command mơ hồ); Base UI Autocomplete thay cmdk, dữ liệu qua items"],
+  ["<CommandInput />", '<CommandMenuInput aria-label="Tìm lệnh" />', "Thêm shortcut (Kbd cuối ô)"],
+  ['<CommandGroup heading="…"><CommandItem /></CommandGroup>', '<CommandMenuGroup heading="…"><CommandMenuCollection>{(item) => <CommandMenuItem />}</CommandMenuCollection></CommandMenuGroup>', "Danh sách là hàm render theo items"],
+  ["<CommandItem><Icon /> Hồ sơ <CommandShortcut>⌘P</CommandShortcut></CommandItem>", "<CommandMenuItem icon={…} shortcut={<Kbd mod>P</Kbd>}>Hồ sơ</CommandMenuItem>", "icon, description, stacked, shortcut là prop"],
+  ["<CommandDialog>", "<CommandMenuDialog trigger={…}>", "Cùng vai trò; thêm trigger, label"],
+  ["CommandEmpty, CommandList, CommandSeparator", "CommandMenuEmpty, CommandMenuList, CommandMenuSeparator", "Cùng vai trò; thêm CommandMenuFooter"],
+]
+
 export const TOGGLE_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ['<Toggle aria-label="In đậm"><BoldIcon /></Toggle>', '<Toggle icon={<TextBoldIcon />} accessibleLabel="In đậm" />', "Chỉ có icon: nút vuông, tự có tooltip (như Icon button)"],
   ['<Toggle size="sm">', '<Toggle size="sm">', "Có size xs, sm, md, lg như Button; shadcn sm, default, lg"],

@@ -761,6 +761,27 @@
       ]
     },
     {
+      "name": "command-menu",
+      "type": "registry:ui",
+      "title": "Command menu",
+      "description": "Bảng lệnh (command palette, Cmd+K) trên Base UI Autocomplete: CommandMenu (items, lọc khi gõ), CommandMenuInput (shortcut), CommandMenuList, CommandMenuGroup (heading), CommandMenuCollection, CommandMenuItem (icon, description, stacked, shortcut), CommandMenuEmpty, CommandMenuSeparator, CommandMenuFooter, CommandMenuDialog (trigger, label).",
+      "dependencies": [
+        "@base-ui/react",
+        "@healing-icons/react"
+      ],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/command-menu",
+      "files": [
+        {
+          "path": "registry/healing/ui/command-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "toggle",
       "type": "registry:ui",
       "title": "Toggle",

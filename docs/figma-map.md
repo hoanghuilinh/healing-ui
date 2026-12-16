@@ -549,7 +549,7 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
-| 5 | Command menu | [3307:407570](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=3307-407570) | registry/healing/ui/command-menu.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 5 | Command menu | [3307:407570](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=3307-407570) | registry/healing/ui/command-menu.tsx | Xong ([bảng](mapping/command-menu.md)) | Xong (CS-088: dòng Code) | Xong | Aligned | type 6 giá trị là ví dụ nội dung, code một component theo items; shortcut, description, stacked là prop |
 
 ## 2.7 · Layout
 

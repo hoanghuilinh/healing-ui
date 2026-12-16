@@ -1,0 +1,228 @@
+"use client"
+
+import * as React from "react"
+import { Autocomplete as AutocompletePrimitive } from "@base-ui/react/autocomplete"
+import { Dialog as DialogPrimitive } from "@base-ui/react/dialog"
+import { MagnifierIcon } from "@healing-icons/react"
+
+import { cn } from "@/registry/healing/lib/utils"
+
+// Bảng lệnh (Cmd+K) dựng trên Base UI Autocomplete ở chế độ inline (danh sách luôn hiện, không popup riêng):
+// ô nhập là combobox điều khiển listbox, mục đang trỏ qua aria-activedescendant. Không dùng thư viện cmdk.
+
+// Root có hai overload (mục phẳng hoặc theo nhóm); gói thành một chữ ký để truyền items kiểu hợp.
+const AutocompleteRoot = AutocompletePrimitive.Root as <Item>(props: AutocompletePrimitive.Root.Props<Item>) => React.ReactElement
+
+type CommandMenuProps<Item> = Omit<AutocompletePrimitive.Root.Props<Item>, "open" | "inline" | "children"> & {
+  className?: string
+  children?: React.ReactNode
+}
+
+/**
+ * Khung bảng lệnh: ô tìm ở trên, danh sách lọc theo chữ gõ ở dưới. Truyền `items` (phẳng hoặc theo nhóm
+ * `{ label, items }`); mục là object có `label` (chữ để lọc). Mục đầu luôn được trỏ sẵn, Enter chạy lệnh.
+ */
+function CommandMenu<Item>({ className, children, autoHighlight = "always", keepHighlight = true, ...props }: CommandMenuProps<Item>) {
+  return (
+    <AutocompleteRoot open inline autoHighlight={autoHighlight} keepHighlight={keepHighlight} {...props}>
+      <div
+        data-slot="command-menu"
+        className={cn("flex w-full min-w-0 flex-col overflow-hidden rounded-xl bg-primary text-primary", className)}
+      >
+        {children}
+      </div>
+    </AutocompleteRoot>
+  )
+}
+
+type CommandMenuInputProps = AutocompletePrimitive.Input.Props & {
+  /** Phím tắt mở bảng (Kbd) hiện cuối ô, ví dụ <Kbd>⌘K</Kbd>. */
+  shortcut?: React.ReactNode
+}
+
+/** Ô tìm: icon kính lúp 20, Text md, đệm 16, kẻ dưới border-secondary. Cần tên: aria-label hoặc nhãn. */
+function CommandMenuInput({ className, shortcut, ...props }: CommandMenuInputProps) {
+  return (
+    <AutocompletePrimitive.InputGroup
+      data-slot="command-menu-input-group"
+      className="flex items-center gap-md border-b border-secondary p-2xl"
+    >
+      <MagnifierIcon aria-hidden="true" className="size-5 shrink-0 text-fg-quaternary" />
+      <AutocompletePrimitive.Input
+        data-slot="command-menu-input"
+        className={cn(
+          "h-6 min-w-0 flex-1 bg-transparent text-md text-primary outline-none placeholder:text-placeholder",
+          className
+        )}
+        {...props}
+      />
+      {shortcut && <span className="flex shrink-0">{shortcut}</span>}
+    </AutocompletePrimitive.InputGroup>
+  )
+}
+
+/** Vùng danh sách cuộn được (cao tối đa 384 hoặc 60% màn hình). Children là hàm (nhóm hoặc mục) => phần tử. */
+function CommandMenuList({ className, ...props }: AutocompletePrimitive.List.Props) {
+  return (
+    <AutocompletePrimitive.List
+      data-slot="command-menu-list"
+      // Danh sách cuộn được nhưng mục không nhận focus (focus ở ô tìm): tabIndex -1 để cuộn bằng chuột vẫn hợp lệ với axe.
+      tabIndex={-1}
+      aria-label="Kết quả"
+      className={cn("max-h-[min(60dvh,24rem)] overflow-y-auto overscroll-contain scroll-py-md empty:hidden", className)}
+      {...props}
+    />
+  )
+}
+
+type CommandMenuGroupProps = AutocompletePrimitive.Group.Props & {
+  /** Tiêu đề nhóm (role group, tên theo tiêu đề). */
+  heading?: React.ReactNode
+}
+
+/** Nhóm lệnh: đệm dọc 8, kẻ trên border-secondary giữa các nhóm. */
+function CommandMenuGroup({ className, heading, children, ...props }: CommandMenuGroupProps) {
+  return (
+    <AutocompletePrimitive.Group
+      data-slot="command-menu-group"
+      className={cn("border-t border-secondary py-md first:border-t-0", className)}
+      {...props}
+    >
+      {heading && (
+        <AutocompletePrimitive.GroupLabel
+          data-slot="command-menu-group-heading"
+          className="px-2xl pt-xs pb-xxs text-xs font-semibold text-tertiary"
+        >
+          {heading}
+        </AutocompletePrimitive.GroupLabel>
+      )}
+      {children}
+    </AutocompletePrimitive.Group>
+  )
+}
+
+/** Lặp mục trong một nhóm: children là hàm (mục) => CommandMenuItem. */
+const CommandMenuCollection = AutocompletePrimitive.Collection
+
+type CommandMenuItemProps = AutocompletePrimitive.Item.Props & {
+  /** Icon 20 trước chữ (hoặc Avatar xs). */
+  icon?: React.ReactNode
+  /** Chữ phụ: cạnh nhãn (mặc định) hoặc dưới nhãn khi `stacked`. */
+  description?: React.ReactNode
+  /** Chữ phụ xuống dòng dưới nhãn (Figma text=stacked). */
+  stacked?: boolean
+  /** Phím tắt cuối dòng (Kbd, KbdGroup). */
+  shortcut?: React.ReactNode
+}
+
+/** Một lệnh: bo 8, đệm 8 và 10, Text sm Medium; mục đang trỏ nền bg-primary-hover. Bấm hoặc Enter chạy onClick. */
+function CommandMenuItem({ className, icon, description, stacked, shortcut, children, ...props }: CommandMenuItemProps) {
+  return (
+    <AutocompletePrimitive.Item
+      data-slot="command-menu-item"
+      className={cn(
+        "mx-md my-xxs flex cursor-pointer items-center gap-md rounded-md py-md ps-lg pe-md text-sm outline-none select-none scroll-my-md",
+        "data-highlighted:bg-primary-hover data-disabled:cursor-not-allowed data-disabled:opacity-50",
+        "[&_svg:not([class*='size-'])]:size-5",
+        className
+      )}
+      {...props}
+    >
+      {icon && <span className="flex shrink-0 text-fg-quaternary">{icon}</span>}
+      <span className={cn("flex min-w-0 flex-1", stacked ? "flex-col" : "items-baseline gap-sm")}>
+        <span className="truncate font-medium text-primary">{children}</span>
+        {description && <span className="truncate text-tertiary">{description}</span>}
+      </span>
+      {shortcut && <span className="-my-xxs flex shrink-0 items-center gap-xs text-fg-quaternary [&_svg]:size-4">{shortcut}</span>}
+    </AutocompletePrimitive.Item>
+  )
+}
+
+/** Không có kết quả: báo qua vùng trạng thái của Base UI. */
+function CommandMenuEmpty({ className, ...props }: AutocompletePrimitive.Empty.Props) {
+  return (
+    <AutocompletePrimitive.Empty
+      data-slot="command-menu-empty"
+      className={cn("px-2xl text-center text-sm text-tertiary not-empty:py-4xl", className)}
+      {...props}
+    />
+  )
+}
+
+function CommandMenuSeparator({ className, ...props }: AutocompletePrimitive.Separator.Props) {
+  return (
+    <AutocompletePrimitive.Separator
+      data-slot="command-menu-separator"
+      className={cn("my-xs h-px bg-(--color-border-secondary)", className)}
+      {...props}
+    />
+  )
+}
+
+/** Chân bảng: gợi ý phím (↑ ↓ di chuyển, Enter chọn, Esc đóng), Text xs text-tertiary. */
+function CommandMenuFooter({ className, ...props }: React.ComponentProps<"div">) {
+  return (
+    <div
+      data-slot="command-menu-footer"
+      className={cn(
+        "flex flex-wrap items-center gap-x-xl gap-y-xs border-t border-secondary px-2xl py-md text-xs text-tertiary",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
+type CommandMenuDialogProps = Omit<DialogPrimitive.Root.Props, "children"> & {
+  children?: React.ReactNode
+  /** Tên hộp thoại cho trình đọc màn hình (Figma: Commands). */
+  label?: string
+  /** Nút mở (render của Dialog.Trigger), ví dụ <Button>. */
+  trigger?: React.ReactElement
+  className?: string
+}
+
+/**
+ * Bảng lệnh trong hộp thoại: lớp phủ như Dialog, bảng rộng 640 cách đỉnh 15% màn hình. Esc đóng và trả focus về
+ * chỗ mở. Phím tắt mở bảng (⌘K, Ctrl K) do trang tự bắt: xem ví dụ trong docs.
+ */
+function CommandMenuDialog({ label = "Bảng lệnh", trigger, className, children, ...props }: CommandMenuDialogProps) {
+  return (
+    <DialogPrimitive.Root {...props}>
+      {trigger && <DialogPrimitive.Trigger render={trigger} />}
+      <DialogPrimitive.Portal>
+        <DialogPrimitive.Backdrop
+          data-slot="command-menu-overlay"
+          className="fixed inset-0 z-50 bg-overlay/70 backdrop-blur-md transition-opacity duration-150 motion-reduce:transition-none data-starting-style:opacity-0 data-ending-style:opacity-0"
+        />
+        <DialogPrimitive.Viewport className="fixed inset-0 z-50 flex items-start justify-center px-xl pt-[15dvh]">
+          <DialogPrimitive.Popup
+            data-slot="command-menu-dialog"
+            aria-label={label}
+            className={cn(
+              "w-full max-w-160 rounded-xl shadow-xl outline-none",
+              "transition-[opacity,scale] duration-150 motion-reduce:transition-none data-starting-style:scale-95 data-starting-style:opacity-0 data-ending-style:scale-95 data-ending-style:opacity-0",
+              className
+            )}
+          >
+            {children}
+          </DialogPrimitive.Popup>
+        </DialogPrimitive.Viewport>
+      </DialogPrimitive.Portal>
+    </DialogPrimitive.Root>
+  )
+}
+
+export {
+  CommandMenu,
+  CommandMenuCollection,
+  CommandMenuDialog,
+  CommandMenuEmpty,
+  CommandMenuFooter,
+  CommandMenuGroup,
+  CommandMenuInput,
+  CommandMenuItem,
+  CommandMenuList,
+  CommandMenuSeparator,
+}
+export type { CommandMenuDialogProps, CommandMenuGroupProps, CommandMenuInputProps, CommandMenuItemProps, CommandMenuProps }
