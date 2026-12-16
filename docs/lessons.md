@@ -101,6 +101,9 @@ Kinh nghiệm rút ra khi làm Healing UI (Figma sang code), để phiên sau kh
 - **axe chỉ miễn tương phản cho chính control bị khoá, không cho chữ đi kèm (14/12/2026, Input group).** Chữ "https://" trong addon của ô disabled bị báo 2,35:1. Cách sửa: nhóm có `disabled` đặt `aria-disabled` cho cả nhóm (axe miễn cho phần con), đồng thời truyền disabled xuống ô và nút. Không hạ độ mờ riêng cho addon.
 - **Quên `PW_CHROMIUM_PATH` thì Playwright báo thiếu chrome-headless-shell.** Đừng `playwright install`; đặt `PW_CHROMIUM_PATH=/opt/pw-browsers/chromium` cho mọi lệnh Playwright trong phiên.
 
+- **Thêm mục trang docs mà quên sinh lại doc-sections (16/12/2026).** PR #77 thêm mục Dropdown, Help icon vào trang Input group, CI dừng ở `mapping:build` vì `src/lib/generated/doc-sections.ts` (dữ liệu search) lệch. Nguyên nhân: chạy lint, typecheck, test lẻ thay vì `pnpm check`. Cách tránh: thêm hay đổi `Section` ở trang docs thì chạy `pnpm mapping:build`, hoặc chạy `pnpm check` trước khi đẩy.
+- **Field gắn cùng id cho mọi ô bên trong (16/12/2026).** Bọc Field quanh InputGroup có Select trong addon: Base UI Field đặt cùng id và aria-labelledby cho cả ô Select và ô nhập (id trùng, nhãn đọc sai ô). Nhóm có hai điều khiển thì dùng Label htmlFor trỏ ô nhập, ô Select có aria-label riêng.
+
 ## GitHub, quyền, phiên cloud
 
 - **Proxy chặn GraphQL:** dùng REST (`gh api repos/...`); PR nháp sang ready: `POST .../pulls/<n>/ccr/ready_for_review`. Xoá nhánh remote, đổi Settings repo: Linh làm tay.
