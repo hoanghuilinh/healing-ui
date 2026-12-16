@@ -8,6 +8,7 @@ import { cva } from "class-variance-authority"
 import { cn } from "@/registry/healing/lib/utils"
 import { Button, type ButtonProps, type ButtonSize } from "@/registry/healing/ui/button"
 import { IconButton, type IconButtonProps } from "@/registry/healing/ui/icon-button"
+import { textareaVariants, type TextareaProps } from "@/registry/healing/ui/textarea"
 
 // Input group theo 8 type có phần đi kèm của Figma Input 1090:57817 (docs/mapping/input-group.md,
 // Linh duyệt mục 10 đến 16 trang so sánh Field và Input group 14/12/2026).
@@ -31,9 +32,9 @@ const inputGroupVariants = cva(
     // Focus khi ô bên trong được focus (cả bấm chuột), không tính nút trong nhóm.
     "has-[[data-slot=input-group-control]:focus]:after:inset-ring-2 has-[[data-slot=input-group-control]:focus]:after:inset-ring-(--color-border-brand) has-[[data-slot=input-group-control]:focus]:shadow-focus-ring-shadow-xs",
     // Lỗi: aria-invalid trên ô hoặc Field cha đang lỗi.
-    "has-[[data-slot=input-group-control][aria-invalid=true]]:after:inset-ring-(--color-border-error) has-[[data-slot=input-group-control][aria-invalid=true]]:hover:after:inset-ring-(--color-border-error)",
+    "has-[[data-slot=input-group-control][aria-invalid=true]]:after:inset-ring-(--color-border-error) has-[[data-slot=input-group-control][aria-invalid=true]]:hover:after:inset-ring-(--color-border-error-hover)",
     "has-[[data-slot=input-group-control][aria-invalid=true]]:has-[[data-slot=input-group-control]:focus]:after:inset-ring-(--color-border-error) has-[[data-slot=input-group-control][aria-invalid=true]]:has-[[data-slot=input-group-control]:focus]:shadow-focus-ring-error-shadow-xs",
-    "in-data-invalid:after:inset-ring-(--color-border-error) in-data-invalid:hover:after:inset-ring-(--color-border-error)",
+    "in-data-invalid:after:inset-ring-(--color-border-error) in-data-invalid:hover:after:inset-ring-(--color-border-error-hover)",
     "in-data-invalid:has-[[data-slot=input-group-control]:focus]:after:inset-ring-(--color-border-error) in-data-invalid:has-[[data-slot=input-group-control]:focus]:shadow-focus-ring-error-shadow-xs",
     // Khoá, chỉ đọc theo ô bên trong.
     "has-[[data-slot=input-group-control]:disabled]:cursor-not-allowed has-[[data-slot=input-group-control]:disabled]:opacity-50 data-disabled:cursor-not-allowed data-disabled:opacity-50",
@@ -110,6 +111,9 @@ const CONTROL_SIZE: Record<InputGroupSize, string> = {
   lg: "px-xl py-lg text-md",
 }
 
+// Textarea theo cỡ nhóm: xs, sm chữ Text sm; md, lg chữ Text md.
+const TEXTAREA_SIZE = { xs: "sm", sm: "sm", md: "md", lg: "md" } as const
+
 const CONTROL_BASE =
   "min-w-0 flex-1 rounded-[inherit] bg-transparent text-primary outline-none placeholder:text-placeholder disabled:cursor-not-allowed"
 
@@ -133,18 +137,22 @@ function InputGroupInput({ className, htmlSize, disabled, ...props }: InputGroup
   )
 }
 
-type InputGroupTextareaProps = React.ComponentProps<"textarea">
+type InputGroupTextareaProps = Omit<TextareaProps, "size">
 
-/** Ô nhiều dòng bên trong InputGroup (ví dụ có thanh nút dưới). Cao theo nội dung, tối thiểu 4 dòng. */
-function InputGroupTextarea({ className, rows = 4, disabled, ...props }: InputGroupTextareaProps) {
+/**
+ * Ô nhiều dòng bên trong InputGroup (ví dụ có thanh nút dưới). Cùng chữ, padding, chiều cao như Textarea
+ * (cao dần theo chữ); không viền, bóng, vòng focus vì khung InputGroup vẽ. Không kéo đổi cỡ.
+ */
+function InputGroupTextarea({ className, disabled, onValueChange, ...props }: InputGroupTextareaProps) {
   const { size, disabled: groupDisabled } = React.useContext(InputGroupContext)
   return (
-    <textarea
+    <InputPrimitive
       data-slot="input-group-control"
-      rows={rows}
+      render={<textarea />}
       disabled={disabled ?? groupDisabled}
-      className={cn(CONTROL_BASE, CONTROL_SIZE[size], "w-full resize-none", className)}
-      {...props}
+      onValueChange={onValueChange ? (v) => onValueChange(v) : undefined}
+      className={cn(CONTROL_BASE, textareaVariants({ size: TEXTAREA_SIZE[size], bare: true }), "resize-none", className)}
+      {...(props as Omit<InputPrimitive.Props, "className">)}
     />
   )
 }

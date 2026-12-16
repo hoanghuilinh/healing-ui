@@ -85,8 +85,16 @@ export const KBD_SHADCN_MAP: readonly ShadcnMapRow[] = [
 ]
 
 export const CHECKBOX_GROUP_SHADCN_MAP: readonly ShadcnMapRow[] = [
-  ["<FieldSet> + <FieldGroup>", "<CheckboxGroup>", "Base UI CheckboxGroup: giá trị mảng, thẻ fieldset"],
+  ["<FieldSet> + <FieldGroup>", "<CheckboxGroup>", "Base UI CheckboxGroup: giá trị mảng, role group"],
   ['<Field orientation="horizontal">', "<FieldItem>", "Base UI Field.Item: lỗi, khoá của nhóm áp cho ô"],
   ['<Checkbox id="a" /> + <FieldLabel htmlFor="a">', '<Checkbox value="a" /> + <FieldLabel>', "Tự nối nhãn, không cần id"],
   ["(tự tính indeterminate)", "allValues + <Checkbox parent />", "Ô Chọn tất cả có sẵn"],
+]
+
+export const TEXTAREA_SHADCN_MAP: readonly ShadcnMapRow[] = [
+  ['<Textarea placeholder="..." />', '<Textarea placeholder="..." />', "Giống nhau"],
+  ['className="min-h-32"', 'size="md" | "lg"', "Cỡ theo Figma: cao tối thiểu 112, 128, 144; chữ Text sm, md"],
+  ["<Textarea aria-invalid />", "<Textarea aria-invalid />", "Giống nhau: viền và vòng focus màu lỗi"],
+  ["<FieldLabel htmlFor> + <Textarea id>", "<Field><FieldLabel /><Textarea /></Field>", "Base UI Field tự nối nhãn, gợi ý, lỗi"],
+  ['className="resize-none"', 'className="resize-none"', "Giống nhau: mặc định kéo dọc được"],
 ]

@@ -240,12 +240,34 @@
         "@healing/utils",
         "@healing/tokens",
         "@healing/button",
-        "@healing/icon-button"
+        "@healing/icon-button",
+        "@healing/textarea"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/input-group",
       "files": [
         {
           "path": "registry/healing/ui/input-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "textarea",
+      "type": "registry:ui",
+      "title": "Textarea",
+      "description": "Ô nhập nhiều dòng: 3 size, cao dần theo chữ, kéo dọc; viền, focus, lỗi, chỉ đọc, khoá như Input; tự nối với Field.",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/textarea",
+      "files": [
+        {
+          "path": "registry/healing/ui/textarea.tsx",
           "type": "registry:ui"
         }
       ]
