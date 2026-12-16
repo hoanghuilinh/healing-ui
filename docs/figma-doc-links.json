@@ -68,6 +68,8 @@
     { "id": "17224:2793", "name": ".Label", "path": "/docs/components/label" },
     { "id": "18257:18433", "name": "Tab divider", "path": "/docs/components/tabs" },
     { "id": "18271:273", "name": "Segmented control", "path": "/docs/components/segmented-control" },
+    { "id": "18272:392", "name": "Breadcrumb", "path": "/docs/components/breadcrumb" },
+    { "id": "18272:898", "name": "Breadcrumb item", "path": "/docs/components/breadcrumb" },
     { "id": "18277:38156", "name": "Button group", "path": "/docs/components/button-group" },
     { "id": "18279:2654", "name": "Menu", "path": "/docs/components/menu" },
     { "id": "18532:4451", "name": "Status badge", "path": "/docs/components/status-badge" },
