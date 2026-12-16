@@ -647,7 +647,7 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     ],
     "category": "Overlays",
     "group": "components",
-    "hasPage": false
+    "hasPage": true
   },
   {
     "name": "Empty state",

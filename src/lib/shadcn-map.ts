@@ -143,6 +143,15 @@ export const PROGRESS_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ["(không có)", '<Progress shape="circle" size="xs" />', "Vòng và nửa vòng (Figma Progress circle)"],
 ]
 
+export const DRAWER_SHADCN_MAP: readonly ShadcnMapRow[] = [
+  ['<Sheet><SheetContent side="right">', '<Drawer side="right"><DrawerContent>', "Gộp Sheet và Drawer; side đặt ở Drawer (hướng vuốt)"],
+  ["<Drawer> (vaul, đáy)", '<Drawer side="bottom">', "Base UI Drawer thay vaul"],
+  ["<SheetHeader>, <SheetTitle>, <SheetDescription>", "<DrawerHeader>, <DrawerTitle>, <DrawerDescription>", "Giống; header có đường kẻ theo Figma"],
+  ["(không có)", "<DrawerBody>", "Vùng cuộn giữa header, footer"],
+  ["<SheetFooter>", '<DrawerFooter layout="stretch">', "Figma stretch (nút chia đều) hoặc basic (end)"],
+  ["(không có)", '<DrawerContent size="lg" type="floating">', "size, type theo Figma"],
+]
+
 export const TOAST_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ['import { Toaster } from "@/components/ui/sonner"', 'import { Toaster, toast } from "@/components/ui/toast"', "Tên chức năng Toast; toast() gói lại để vẽ theo Figma"],
   ['toast.success("…")', 'toast.success("…", { variant: "stroke" })', "Giống; thêm variant, size theo Figma"],

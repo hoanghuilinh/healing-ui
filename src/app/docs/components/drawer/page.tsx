@@ -1,0 +1,178 @@
+import type { Metadata } from "next"
+
+import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
+import { ComponentDoc } from "@/components/ComponentDoc"
+import { Section } from "@/components/DocSection"
+import { DRAWER_SHADCN_MAP } from "@/lib/shadcn-map"
+import { Button } from "@/registry/healing/ui/button"
+import {
+  Drawer,
+  DrawerBody,
+  DrawerClose,
+  DrawerContent,
+  DrawerDescription,
+  DrawerFooter,
+  DrawerHeader,
+  DrawerTitle,
+  DrawerTrigger,
+  type DrawerSide,
+  type DrawerSize,
+} from "@/registry/healing/ui/drawer"
+import { Field, FieldDescription, FieldLabel } from "@/registry/healing/ui/field"
+import { Input } from "@/registry/healing/ui/input"
+
+export const metadata: Metadata = { title: "Drawer" }
+
+const PROPS_ROOT = [
+  ["side", "right · left · bottom · top; vuốt về phía cạnh này để đóng", "right"],
+  ["open, defaultOpen, onOpenChange", "như Base UI Drawer", "false"],
+  ["modal", "true · false · 'trap-focus'", "true"],
+] as const
+const PROPS_CONTENT = [
+  ["size", "sm 384 · md 448 · lg 576 (cạnh trái, phải)", "md"],
+  ["type", "default (dính cạnh) · floating (cách mép 8, bo 16)", "default"],
+  ["showCloseButton, closeLabel", "nút X góc trên phải và tên đọc", "true, Close"],
+] as const
+const PROPS_PARTS = [
+  ["DrawerHeader", "divider (mặc định true); chứa DrawerTitle (h2), DrawerDescription", ""],
+  ["DrawerBody", "lề 24 (16 dưới 768 px), khối cách 24, cuộn khi dài", ""],
+  ["DrawerFooter", "layout stretch (nút chia đều, mặc định) · end (canh phải)", "stretch"],
+  ["DrawerClose", "không children: nút X; render={<Button />}: nút Huỷ", ""],
+] as const
+
+const CODE = `import { Drawer, DrawerBody, DrawerClose, DrawerContent, DrawerDescription, DrawerFooter, DrawerHeader, DrawerTitle, DrawerTrigger } from "@/components/ui/drawer"
+
+<Drawer>
+  <DrawerTrigger render={<Button hierarchy="secondary" />}>Sửa hồ sơ</DrawerTrigger>
+  <DrawerContent>
+    <DrawerHeader>
+      <DrawerTitle>Sửa hồ sơ</DrawerTitle>
+      <DrawerDescription>Thay đổi hiện cho cả nhóm.</DrawerDescription>
+    </DrawerHeader>
+    <DrawerBody>…</DrawerBody>
+    <DrawerFooter>
+      <DrawerClose render={<Button hierarchy="secondary" />}>Huỷ</DrawerClose>
+      <Button>Lưu</Button>
+    </DrawerFooter>
+  </DrawerContent>
+</Drawer>`
+
+const COMPOSITION = `Drawer (side)
+├── DrawerTrigger
+└── DrawerContent (size, type; lớp phủ, nút X)
+    ├── DrawerHeader
+    │   ├── DrawerTitle (h2)
+    │   └── DrawerDescription
+    ├── DrawerBody (cuộn)
+    └── DrawerFooter
+        └── DrawerClose · Button`
+
+const COMPARE: readonly ComparisonItem[] = [
+  ["drawer", "tác vụ phụ cần nhiều chỗ mà vẫn giữ ngữ cảnh trang: bộ lọc, chi tiết bản ghi, form sửa, cài đặt nhanh."],
+  ["dialog", "việc ngắn, tập trung giữa màn hình."],
+  ["alert-dialog", "xác nhận hoặc hành động phá huỷ."],
+  ["sidebar", "điều hướng chính của app."],
+]
+
+function ProfileDrawer({ label, side, size, floating }: { label: string; side?: DrawerSide; size?: DrawerSize; floating?: boolean }) {
+  return (
+    <Drawer side={side}>
+      <DrawerTrigger render={<Button hierarchy="secondary" />}>{label}</DrawerTrigger>
+      <DrawerContent size={size} type={floating ? "floating" : "default"}>
+        <DrawerHeader>
+          <DrawerTitle>Sửa hồ sơ</DrawerTitle>
+          <DrawerDescription>Thay đổi hiện cho cả nhóm.</DrawerDescription>
+        </DrawerHeader>
+        <DrawerBody>
+          <Field>
+            <FieldLabel>Tên hiển thị</FieldLabel>
+            <Input defaultValue="Hoàng Linh" />
+          </Field>
+          <Field>
+            <FieldLabel>Email</FieldLabel>
+            <Input type="email" defaultValue="linh@healing.vn" />
+            <FieldDescription>Dùng để đăng nhập và nhận thông báo.</FieldDescription>
+          </Field>
+        </DrawerBody>
+        <DrawerFooter>
+          <DrawerClose render={<Button hierarchy="secondary" />}>Huỷ</DrawerClose>
+          <DrawerClose render={<Button />}>Lưu</DrawerClose>
+        </DrawerFooter>
+      </DrawerContent>
+    </Drawer>
+  )
+}
+
+export default function DrawerPage() {
+  return (
+    <ComponentDoc
+      slug="drawer"
+      status="Aligned"
+      figmaNodeId="17022-6965"
+      description={
+        <p>
+          Bảng trượt từ cạnh màn hình cho tác vụ phụ cần nhiều chỗ mà vẫn giữ ngữ cảnh trang: bộ lọc nhiều điều kiện, chi tiết bản ghi từ một
+          dòng bảng, form sửa, cài đặt nhanh. Vuốt về phía cạnh để đóng trên màn cảm ứng.
+        </p>
+      }
+      usage={CODE}
+      composition={COMPOSITION}
+      accessibility={
+        <>
+          <li>role=&quot;dialog&quot; aria-modal, nối aria-labelledby tới DrawerTitle (h2) và aria-describedby tới DrawerDescription.</li>
+          <li>Mở: focus vào phần tử bấm được đầu tiên; Tab vòng trong ngăn; Esc hoặc bấm lớp phủ để đóng; đóng xong focus về nút mở.</li>
+          <li>Nút X là Close button tên &quot;Close&quot; (đổi bằng closeLabel), vùng chạm 24.</li>
+          <li>Vuốt để đóng chỉ là cách thêm: luôn có nút X hoặc nút Huỷ (WCAG 2.5.1).</li>
+          <li>Chân: nút phụ trước, nút chính sau theo thứ tự Tab; một nút primary.</li>
+        </>
+      }
+      comparison={<ComparisonList current="drawer" items={COMPARE} />}
+      examples={
+        <>
+          <Section level={3} id="basic" title="Cơ bản" note="Mặc định cạnh phải, rộng 448, dính cạnh, bóng shadow-xl.">
+            <ProfileDrawer label="Sửa hồ sơ" />
+          </Section>
+
+          <Section level={3} id="size" title="Size" note="sm 384 (bộ lọc, cài đặt nhanh) · md 448 (chi tiết, form sửa) · lg 576 (nội dung rộng, trợ lý AI).">
+            <div className="flex flex-wrap gap-md">
+              <ProfileDrawer label="Mở sm" size="sm" />
+              <ProfileDrawer label="Mở md" size="md" />
+              <ProfileDrawer label="Mở lg" size="lg" />
+            </div>
+          </Section>
+
+          <Section level={3} id="floating" title="Floating" note="Cách mép 8, bo 16: hợp app nền xám, dashboard.">
+            <ProfileDrawer label="Mở floating" floating />
+          </Section>
+
+          <Section level={3} id="side" title="Cạnh" note="side left, bottom, top (Figma chỉ vẽ cạnh phải; bottom gần với Bottom sheet).">
+            <div className="flex flex-wrap gap-md">
+              <ProfileDrawer label="Từ trái" side="left" />
+              <ProfileDrawer label="Từ dưới" side="bottom" />
+              <ProfileDrawer label="Từ trên" side="top" />
+            </div>
+          </Section>
+        </>
+      }
+      api={[
+        { name: "Drawer", rows: PROPS_ROOT },
+        { name: "DrawerContent", rows: PROPS_CONTENT },
+        { name: "Phần con", rows: PROPS_PARTS },
+      ]}
+      shadcnDiff={
+        <>
+          <li>shadcn có hai component: Sheet (Dialog đặt ở cạnh) và Drawer (vaul, ngăn đáy vuốt được). Healing gộp thành Drawer trên Base UI Drawer: mọi cạnh, vuốt để đóng.</li>
+          <li>Thêm size, type floating theo Figma; DrawerBody cuộn riêng giữa header, footer.</li>
+        </>
+      }
+      shadcnMap={DRAWER_SHADCN_MAP}
+      figmaDiff={
+        <>
+          <li>breakpoint mobile: tự co, chừa 24 bên trái để thấy nền (không là prop).</li>
+          <li>Drawer header: showBack, showNumber, showButton, type left-icon chưa làm (ghép bằng children); Drawer footer: chỉ stretch và basic (layout end); checkbox, toggle, stepper, link-button, information ghép bằng children.</li>
+          <li>type inline (đẩy trang, không lớp phủ) chưa làm: là bố cục trang hơn là lớp nổi.</li>
+        </>
+      }
+    />
+  )
+}

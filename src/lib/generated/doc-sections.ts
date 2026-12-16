@@ -1384,6 +1384,84 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Chấm báo trên icon"
   },
   {
+    "page": "Drawer",
+    "href": "/docs/components/drawer",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Drawer",
+    "href": "/docs/components/drawer",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Drawer",
+    "href": "/docs/components/drawer",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Drawer",
+    "href": "/docs/components/drawer",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Drawer",
+    "href": "/docs/components/drawer",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Drawer",
+    "href": "/docs/components/drawer",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Drawer",
+    "href": "/docs/components/drawer",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Drawer",
+    "href": "/docs/components/drawer",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Drawer",
+    "href": "/docs/components/drawer",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Drawer",
+    "href": "/docs/components/drawer",
+    "id": "basic",
+    "title": "Cơ bản"
+  },
+  {
+    "page": "Drawer",
+    "href": "/docs/components/drawer",
+    "id": "size",
+    "title": "Size"
+  },
+  {
+    "page": "Drawer",
+    "href": "/docs/components/drawer",
+    "id": "floating",
+    "title": "Floating"
+  },
+  {
+    "page": "Drawer",
+    "href": "/docs/components/drawer",
+    "id": "side",
+    "title": "Cạnh"
+  },
+  {
     "page": "Featured icon",
     "href": "/docs/components/featured-icon",
     "id": "installation",

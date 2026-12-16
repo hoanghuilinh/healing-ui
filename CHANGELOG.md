@@ -4,6 +4,8 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 17/12/2026
 
+- **Drawer** Aligned (`@healing/drawer`, Claude tự duyệt theo A13): Base UI Drawer (vuốt để đóng); `Drawer` (`side` right, left, bottom, top), `DrawerTrigger`, `DrawerContent` (`size` sm, md, lg; `type` default, floating; `showCloseButton`), `DrawerHeader`, `DrawerTitle`, `DrawerDescription`, `DrawerBody`, `DrawerFooter` (`layout` stretch, end), `DrawerClose`. Gộp Sheet và Drawer của shadcn.
+- **Dialog**, **Alert dialog** (sửa): lớp phủ mờ 70% như Figma (trước đen đặc).
 - **Toast** Aligned (`@healing/toast`, Claude tự duyệt theo A13): `Toaster` (sonner: hàng đợi, vị trí, Alt+T), `toast()` vẽ theo Figma (`intent` 5, `variant` filled, dark, light, stroke, `size` sm, md, lg, `action`, `secondaryAction`, `closable`), `toast.info`, `toast.success`, `toast.warning`, `toast.error`, `toast.dismiss`, `ToastView`. Thêm thư viện sonner (A3).
 - **List** Aligned (`@healing/list`, Claude tự duyệt theo A13): `List` (`size` sm, md; ul role list), `ListItem` (`render` a hoặc button, `selected`, `disabled`), `ListItemMedia`, `ListItemContent`, `ListItemTitle`, `ListItemDescription`, `ListItemValue`, `ListItemActions`. Tên List thay Item của shadcn.
 
