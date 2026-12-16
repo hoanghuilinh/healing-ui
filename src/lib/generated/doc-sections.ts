@@ -5866,6 +5866,90 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Có nút gửi"
   },
   {
+    "page": "Timeline",
+    "href": "/docs/components/timeline",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Timeline",
+    "href": "/docs/components/timeline",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Timeline",
+    "href": "/docs/components/timeline",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Timeline",
+    "href": "/docs/components/timeline",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Timeline",
+    "href": "/docs/components/timeline",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Timeline",
+    "href": "/docs/components/timeline",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Timeline",
+    "href": "/docs/components/timeline",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Timeline",
+    "href": "/docs/components/timeline",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Timeline",
+    "href": "/docs/components/timeline",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Timeline",
+    "href": "/docs/components/timeline",
+    "id": "status",
+    "title": "Trạng thái"
+  },
+  {
+    "page": "Timeline",
+    "href": "/docs/components/timeline",
+    "id": "size",
+    "title": "Size md"
+  },
+  {
+    "page": "Timeline",
+    "href": "/docs/components/timeline",
+    "id": "marker",
+    "title": "Điểm đánh dấu"
+  },
+  {
+    "page": "Timeline",
+    "href": "/docs/components/timeline",
+    "id": "schedule",
+    "title": "Lịch trình"
+  },
+  {
+    "page": "Timeline",
+    "href": "/docs/components/timeline",
+    "id": "horizontal",
+    "title": "Ngang"
+  },
+  {
     "page": "Toast",
     "href": "/docs/components/toast",
     "id": "installation",

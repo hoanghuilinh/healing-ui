@@ -42,7 +42,8 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 - Nhánh `claude/menubar` (xếp trên toolbar): Menubar Aligned (P3); Figma CS-102 xong. Kế tiếp: PR, merge sau #131.
 - Nhánh `claude/hover-card` (xếp trên menubar): Hover card Aligned (P3), Figma không có set. Kế tiếp: PR, merge sau #132. 
 - Nhánh `claude/rating` (xếp trên hover-card): Rating Aligned (P3); Figma CS-103 xong. Kế tiếp: PR, merge sau #133. 
-- Nhánh `claude/metric` (xếp trên rating): Metric Aligned (P3); Figma CS-104 xong. Kế tiếp: PR, merge sau #134. Sau đó P3: Timeline, Tree view, Rating scale.
+- Nhánh `claude/metric` (xếp trên rating): Metric Aligned (P3); Figma CS-104 xong. Kế tiếp: PR, merge sau #134. 
+- Nhánh `claude/timeline` (xếp trên metric): Timeline Aligned (P3); Figma CS-105 xong. Kế tiếp: PR, merge sau #135. Sau đó P3: Tree view, Rating scale, Tag input.
 
 ## Chuỗi đã xong
 

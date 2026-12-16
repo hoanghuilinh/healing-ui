@@ -147,6 +147,10 @@ const SAMPLES: Record<string, { name: string; jsx: string }> = {
     name: "Metric, MetricTrend",
     jsx: '<Metric label="Doanh thu" value="105.700" trend={<MetricTrend value="24%" />} />',
   },
+  timeline: {
+    name: "Timeline, TimelineItem",
+    jsx: '<Timeline><TimelineItem status="complete" title="Đặt hàng" /><TimelineItem status="current" title="Giao" /></Timeline>',
+  },
   tag: {
     name: "Tag, TagGroup",
     jsx: '<TagGroup aria-label="Kỹ năng"><Tag>Figma</Tag><Tag count={3}>Thiết kế</Tag></TagGroup>',
