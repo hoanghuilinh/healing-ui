@@ -734,6 +734,23 @@
       ]
     },
     {
+      "name": "skeleton",
+      "type": "registry:ui",
+      "title": "Skeleton",
+      "description": "Khối giữ chỗ khi đang tải: Skeleton (shape line, circle, square, pill, rectangle; size sm, md, lg) và SkeletonText (lines, size xs đến xl theo line-height). aria-hidden, dừng nhấp nháy khi giảm chuyển động.",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/skeleton",
+      "files": [
+        {
+          "path": "registry/healing/ui/skeleton.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "button",
       "type": "registry:ui",
       "title": "Button",

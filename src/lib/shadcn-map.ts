@@ -229,3 +229,9 @@ export const MENU_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ["(tự viết chữ phụ)", '<MenuItem description="…">', "Figma showDescription"],
   ["<DropdownMenuSub>, SubTrigger, SubContent", "<MenuSub>, MenuSubTrigger, MenuSubContent", "Như shadcn, bỏ chữ Dropdown"],
 ]
+
+export const SKELETON_SHADCN_MAP: readonly ShadcnMapRow[] = [
+  ['<Skeleton className="h-4 w-[250px]" />', '<Skeleton shape="line" size="lg" className="w-62.5" />', "Cỡ có sẵn theo Figma; rộng vẫn ghi đè bằng className"],
+  ['<Skeleton className="size-12 rounded-full" />', '<Skeleton shape="circle" size="lg" />', "shape thay class bo góc"],
+  ["Nhiều <Skeleton> ghép dòng chữ", '<SkeletonText lines={3} size="sm" />', "Dòng cao đúng line-height, dòng cuối ngắn 60%"],
+]
