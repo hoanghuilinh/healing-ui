@@ -1,5 +1,5 @@
 {
-  "scannedAt": "2026-12-16T18:30:00.000Z",
+  "scannedAt": "2026-12-16T18:00:00.000Z",
   "note": "Bản chụp link healing-ui.vercel.app/docs/... trong description Figma. Cập nhật từ kết quả `links` của pnpm figma:scan (A9 bước 1). CI kiểm bằng pnpm figma:links.",
   "links": [
     { "id": "43:2412", "name": "Tab", "path": "/docs/components/tabs" },
@@ -43,6 +43,7 @@
     { "id": "15668:268", "name": "Link", "path": "/docs/components/link" },
     { "id": "15669:185", "name": "Accordion item", "path": "/docs/components/accordion" },
     { "id": "15671:161", "name": "Segmented control item", "path": "/docs/components/segmented-control" },
+    { "id": "15672:121", "name": "List item", "path": "/docs/components/list" },
     { "id": "15674:50", "name": "Skeleton", "path": "/docs/components/skeleton" },
     { "id": "15676:183", "name": "Popover", "path": "/docs/components/popover" },
     { "id": "16463:944", "name": "Card", "path": "/docs/components/card" },

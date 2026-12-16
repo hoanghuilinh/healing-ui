@@ -339,7 +339,8 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
-| 7 | List item | [15672:121](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=15672-121) | registry/healing/ui/list-item.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | List | [15672:121](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=15672-121) | registry/healing/ui/list.tsx | Xong ([bảng](mapping/list.md)) | Xong (CS-071) | Xong | Aligned | Figma không có set List: khung là ul, dòng là set List item |
+| 7 | List item | [15672:121](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=15672-121) | registry/healing/ui/list.tsx | Xong ([bảng](mapping/list.md)) | Xong (CS-071) | Xong | Aligned | Phần con ListItem; showValue là ListItemValue |
 | 7 | Content label | [17187:320](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17187-320) | registry/healing/ui/content-label.tsx | Chưa | Chưa | Chưa | Planned |  |
 | 7 | Description list | [17013:295](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17013-295) | registry/healing/ui/description-list.tsx | Chưa | Chưa | Chưa | Planned |  |
 | 7 | Description list item | [17013:204](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17013-204) | registry/healing/ui/description-list-item.tsx | Chưa | Chưa | Chưa | Planned |  |

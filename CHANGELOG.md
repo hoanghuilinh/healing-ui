@@ -2,6 +2,10 @@
 
 Thay đổi của component phát hành qua registry `@healing` (cài bằng `npx shadcn add @healing/<tên>`). Component Stable: mọi thay đổi sau đều ghi ở đây (docs/components-plan.md F3).
 
+## 17/12/2026
+
+- **List** Aligned (`@healing/list`, Claude tự duyệt theo A13): `List` (`size` sm, md; ul role list), `ListItem` (`render` a hoặc button, `selected`, `disabled`), `ListItemMedia`, `ListItemContent`, `ListItemTitle`, `ListItemDescription`, `ListItemValue`, `ListItemActions`. Tên List thay Item của shadcn.
+
 ## 16/12/2026
 
 - **Slider** Aligned (`@healing/slider`, Claude tự duyệt theo A13): Base UI Slider; một núm (value số) hoặc khoảng (mảng hai số, `thumbLabels`), `size` sm, md; `tone` brand, neutral, overlay; `thumbStyle` ring, dot; `valueLabel` bottom, top-floating; `ticks`; `getValueText`. Slider field chưa làm.

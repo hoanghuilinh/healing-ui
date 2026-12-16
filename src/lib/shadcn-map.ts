@@ -143,6 +143,14 @@ export const PROGRESS_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ["(không có)", '<Progress shape="circle" size="xs" />', "Vòng và nửa vòng (Figma Progress circle)"],
 ]
 
+export const LIST_SHADCN_MAP: readonly ShadcnMapRow[] = [
+  ["<ItemGroup>", '<List size="md">', "Đổi tên theo M3, Ant, HIG; ul role list; size theo Figma"],
+  ['<Item render={<a href="…" />}>', '<ListItem render={<a href="…" />} selected>', "li bao ngoài; selected, disabled theo Figma"],
+  ["<ItemMedia>, <ItemContent>, <ItemTitle>, <ItemDescription>, <ItemActions>", "<ListItemMedia>, <ListItemContent>, <ListItemTitle>, <ListItemDescription>, <ListItemActions>", "Giống, đổi tiền tố"],
+  ["(không có)", "<ListItemValue>", "Giá trị cạnh chevron theo Figma"],
+  ['<Item variant="outline">', "<Card><List /></Card>", "Khung là Card như Figma"],
+]
+
 export const SLIDER_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ["<Slider defaultValue={[50]} />", "<Slider defaultValue={50} />", "Một núm nhận số; khoảng vẫn là mảng (Base UI nhận cả hai)"],
   ["<Slider defaultValue={[25, 75]} />", '<Slider defaultValue={[25, 75]} thumbLabels={["Từ", "Đến"]} />', "Thêm tên từng núm cho trình đọc màn hình"],

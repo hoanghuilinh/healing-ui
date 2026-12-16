@@ -826,6 +826,23 @@
       ]
     },
     {
+      "name": "list",
+      "type": "registry:ui",
+      "title": "List",
+      "description": "Danh sách đối tượng: List (size sm, md), ListItem (render a hoặc button, selected, disabled), ListItemMedia, ListItemContent, ListItemTitle, ListItemDescription, ListItemValue, ListItemActions.",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/list",
+      "files": [
+        {
+          "path": "registry/healing/ui/list.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "button",
       "type": "registry:ui",
       "title": "Button",
