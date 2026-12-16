@@ -52,8 +52,8 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 | 7 | Social button group | [18277:4675](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18277-4675) | registry/healing/ui/social-button-group.tsx | Chưa | Chưa | Chưa | Planned |  |
 | 7 | Social button | [1256:130788](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1256-130788) | registry/healing/ui/social-button.tsx | Chưa | Chưa | Chưa | Planned |  |
 | 7 | Mobile app store badge | [1303:2162](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1303-2162) | registry/healing/ui/mobile-app-store-badge.tsx | Chưa | Chưa | Chưa | Planned |  |
-| 7 | Toggle group | [17010:8835](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17010-8835) | registry/healing/ui/toggle-group.tsx | Xong ([bảng](mapping/toggle-group.md)) | Chưa (chờ CS: dòng Code; FB-65) | Xong | Aligned | type là prop multiple; size truyền xuống Toggle |
-| 7 | Toggle | [17010:8571](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17010-8571) | registry/healing/ui/toggle.tsx | Xong ([bảng](mapping/toggle.md)) | Chưa (chờ CS: dòng Code) | Xong | Stable | Dùng buttonVariants tertiary; iconOnly là prop icon |
+| 7 | Toggle group | [17010:8835](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17010-8835) | registry/healing/ui/toggle-group.tsx | Xong ([bảng](mapping/toggle-group.md)) | Xong (CS-056: dòng Code, A11y FB-65) | Xong | Aligned | type là prop multiple; size truyền xuống Toggle |
+| 7 | Toggle | [17010:8571](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17010-8571) | registry/healing/ui/toggle.tsx | Xong ([bảng](mapping/toggle.md)) | Xong (CS-056: dòng Code) | Xong | Stable | Dùng buttonVariants tertiary; iconOnly là prop icon |
 
 ### Trang Tactile button ([18404:7129](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18404-7129))
 
@@ -145,7 +145,7 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
-| 3 | Switch | [1102:4208](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1102-4208) | registry/healing/ui/switch.tsx | Xong ([bảng](mapping/switch.md)) | Chưa (chờ CS: dòng Code; FB-64) | Xong | Stable | type là prop variant; text, controlPosition là Field ngang; icon trong núm |
+| 3 | Switch | [1102:4208](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1102-4208) | registry/healing/ui/switch.tsx | Xong ([bảng](mapping/switch.md)) | Xong (CS-056: dòng Code; chờ FB-64) | Xong | Stable | type là prop variant; text, controlPosition là Field ngang; icon trong núm |
 | 3 | Switch card | [17128:16341](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17128-16341) | registry/healing/ui/switch-card.tsx | Chưa | Chưa | Chưa | Planned |  |
 
 ### Trang Slider ([1086:1423](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1086-1423))
@@ -524,7 +524,7 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 | 4 | Menubar | [17018:4362](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17018-4362) | registry/healing/ui/menubar.tsx | Chưa | Chưa | Chưa | Planned |  |
 | 4 | Menubar item | [17018:4339](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17018-4339) | registry/healing/ui/menubar-item.tsx | Chưa | Chưa | Chưa | Planned |  |
 | 4 | Menu slot | [15475:18127](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=15475-18127) | registry/healing/ui/menu-slot.tsx | Chưa | Chưa | Chưa | Planned |  |
-| 4 | Context menu | [11547:540792](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=11547-540792) | registry/healing/ui/context-menu.tsx | Xong ([bảng](mapping/context-menu.md)) | Chưa (chờ CS: dòng Code) | Xong | Aligned | Phần con là bí danh của Menu; size sm, md; mở tại con trỏ; Mobile context menu chưa làm |
+| 4 | Context menu | [11547:540792](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=11547-540792) | registry/healing/ui/context-menu.tsx | Xong ([bảng](mapping/context-menu.md)) | Xong (CS-056: dòng Code) | Xong | Aligned | Phần con là bí danh của Menu; size sm, md; mở tại con trỏ; Mobile context menu chưa làm |
 | 4 | Menu item | [11546:537565](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=11546-537565) | registry/healing/ui/menu.tsx | Xong ([bảng](mapping/menu.md)) | Xong (CS-055: dòng Code) | Xong | Stable | Đổi tên từ Dropdown menu item (CS-032); là MenuItem, MenuCheckboxItem, MenuRadioItem, MenuSubTrigger; divider=true là MenuSeparator |
 | 4 | Menu header | [3281:382878](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=3281-382878) | registry/healing/ui/menu-header.tsx | Chưa | Chưa | Chưa | Planned | Đổi tên từ Dropdown menu header (CS-032) |
 | 4 | Dropdown account list item | [12471:593498](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=12471-593498) | registry/healing/ui/dropdown-account-list-item.tsx | Chưa | Chưa | Chưa | Planned |  |

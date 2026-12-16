@@ -5,9 +5,11 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 ## Đang chạy
 
 
-- Nhánh `claude/toggle-group-test`: test hành vi Toggle group (3/3). Kế tiếp: merge khi CI xanh; Figma CS-056 (dòng Code: Context menu, Switch, Toggle, Toggle group, Input dropdown; mô tả FB-65); Avatar.
+- Nhánh `claude/cs-056`: ghi Figma CS-056 (dòng Code 5 set, FB-65, Input dropdown); figma-doc-links 34 link. Kế tiếp: merge khi CI xanh; Avatar (P1).
 
 ## Chuỗi đã xong
+
+- 16/12/2026: #82 test hành vi Toggle group.
 
 - 16/12/2026: #81 Toggle Stable, Toggle group Aligned.
 
