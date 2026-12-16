@@ -1,0 +1,14 @@
+# Carousel: bảng ánh xạ
+
+Claude tự duyệt theo A13 (17/12/2026). Nguồn: Figma Carousel 17010:24574, Carousel image 1253:237 (set cũ), .Carousel arrow 1253:164, Pagination dot group 1111:38, Pagination dot indicator 1111:1; shadcn Carousel (Embla); W3C APG Carousel.
+
+| shadcn | Figma | Code | Ghi chú |
+|---|---|---|---|
+| `Carousel` `opts`, `orientation`, `setApi`, `plugins` | size md · lg | `Carousel` `size`, `loop`, `labels`, `onSelect`, `setApi` | Không thêm Embla (A3): cuộn bằng CSS scroll-snap. Chưa có vertical, autoplay |
+| `CarouselContent` | Viewport 640×400, radius-xl, bg-tertiary | Giống | Ẩn thanh cuộn; vuốt và bàn di có sẵn |
+| `CarouselItem` | slot content | Giống, `basis-*` cho nhiều slide | Tên "2 of 5" tự đặt (APG) |
+| `CarouselPrevious`, `CarouselNext` | .Carousel arrow md 36 · lg 44, alpha-white-90, mờ nền, fg-secondary, cách mép 16 | Giống Figma | Nằm trong vùng hiển thị (shadcn đặt ra ngoài); ở đầu, cuối dùng aria-disabled, mờ 50% |
+| (không có) | controls arrows · dots · both | ghép phần con | Không cần prop |
+| (không có) | Pagination dot group: style dot · line, framed, size; gap 12 | `CarouselIndicators` `variant`, `framed` | Chấm đang xem fg-brand-primary-alt, dài gấp đôi; còn lại bg-quaternary |
+| (không có) | Carousel image | `CarouselIndicators framed` | Không làm component riêng |
+| [A11y] | region carousel, slide "1 of 5", nút có tên, không tự chạy, vuốt có nút | Giống; chấm là nút có aria-current (APG slide picker), ← → trong vùng, aria-live khi bấm | |

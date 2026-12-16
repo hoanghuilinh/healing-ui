@@ -1,0 +1,72 @@
+import { expect, test } from "@playwright/test"
+
+// Hành vi Carousel: tên APG, nút Trước Sau, chấm, phím ← →, loop, nhiều slide; số đo theo Figma.
+const PAGE = "/docs/components/carousel"
+
+test("carousel: tên APG, nút và chấm chuyển slide", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" })
+  await page.goto(PAGE)
+  const region = page.getByRole("region", { name: "Chủ đề nổi bật" })
+  await expect(region).toHaveAttribute("aria-roledescription", "carousel")
+  await expect(region.getByRole("group", { name: "1 of 5" })).toHaveAttribute("aria-roledescription", "slide")
+  const prev = region.getByRole("button", { name: "Previous slide" })
+  const next = region.getByRole("button", { name: "Next slide" })
+  await expect(prev).toHaveAttribute("aria-disabled", "true")
+  expect((await next.boundingBox())?.width).toBe(36)
+  const dots = region.getByRole("button", { name: /^Go to slide/ })
+  await expect(dots).toHaveCount(5)
+  await expect(dots.first()).toHaveAttribute("aria-current", "true")
+
+  await next.click()
+  await expect(dots.nth(1)).toHaveAttribute("aria-current", "true")
+  await expect(prev).not.toHaveAttribute("aria-disabled", "true")
+  await expect(region.locator("[aria-live]")).toHaveText("2 of 5")
+
+  await dots.nth(4).click()
+  await expect(dots.nth(4)).toHaveAttribute("aria-current", "true")
+  await expect(next).toHaveAttribute("aria-disabled", "true")
+  await expect(next).not.toHaveAttribute("disabled")
+  const mark = (n: number) => dots.nth(n).locator("[data-slot=carousel-indicator-mark]")
+  expect((await mark(4).boundingBox())?.width).toBe(12)
+  expect((await mark(0).boundingBox())?.width).toBe(6)
+  expect((await dots.nth(0).boundingBox())?.height).toBe(24)
+})
+
+test("carousel: phím ← → khi focus trong vùng", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" })
+  await page.goto(PAGE)
+  const region = page.getByRole("region", { name: "Chủ đề nổi bật" })
+  const dots = region.getByRole("button", { name: /^Go to slide/ })
+  await region.getByRole("button", { name: "Next slide" }).focus()
+  await page.keyboard.press("ArrowRight")
+  await expect(dots.nth(1)).toHaveAttribute("aria-current", "true")
+  await page.keyboard.press("ArrowRight")
+  await expect(dots.nth(2)).toHaveAttribute("aria-current", "true")
+  await page.keyboard.press("ArrowLeft")
+  await expect(dots.nth(1)).toHaveAttribute("aria-current", "true")
+})
+
+test("carousel: lg loop, chấm framed nổi trên ảnh", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" })
+  await page.goto(PAGE)
+  const region = page.getByRole("region", { name: "Ảnh khu nghỉ dưỡng" })
+  const prev = region.getByRole("button", { name: "Previous slide" })
+  expect((await prev.boundingBox())?.width).toBe(44)
+  await expect(prev).not.toHaveAttribute("aria-disabled", "true")
+  await prev.click()
+  const dots = region.getByRole("button", { name: /^Go to slide/ })
+  await expect(dots.nth(3)).toHaveAttribute("aria-current", "true")
+  const viewport = await region.locator("[data-slot=carousel-content]").boundingBox()
+  const framed = await region.locator("[data-slot=carousel-indicators]").boundingBox()
+  expect(framed!.y + framed!.height).toBeLessThanOrEqual(viewport!.y + viewport!.height)
+  expect((await dots.nth(0).locator("[data-slot=carousel-indicator-mark]").boundingBox())?.height).toBe(8)
+})
+
+test("carousel: nhiều slide cùng lúc, số chấm là số điểm dừng", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 })
+  await page.goto(PAGE)
+  const region = page.getByRole("region", { name: "Bài tập gợi ý" })
+  await expect(region.getByRole("button", { name: /^Go to slide/ })).toHaveCount(3)
+  const mark = region.locator("[data-slot=carousel-indicator-mark]").first()
+  expect((await mark.boundingBox())?.width).toBe(40)
+})

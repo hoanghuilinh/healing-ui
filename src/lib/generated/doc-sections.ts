@@ -1096,6 +1096,78 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Bấm được và đang chọn"
   },
   {
+    "page": "Carousel",
+    "href": "/docs/components/carousel",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Carousel",
+    "href": "/docs/components/carousel",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Carousel",
+    "href": "/docs/components/carousel",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Carousel",
+    "href": "/docs/components/carousel",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Carousel",
+    "href": "/docs/components/carousel",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Carousel",
+    "href": "/docs/components/carousel",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Carousel",
+    "href": "/docs/components/carousel",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Carousel",
+    "href": "/docs/components/carousel",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Carousel",
+    "href": "/docs/components/carousel",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Carousel",
+    "href": "/docs/components/carousel",
+    "id": "both",
+    "title": "Nút và chấm"
+  },
+  {
+    "page": "Carousel",
+    "href": "/docs/components/carousel",
+    "id": "framed",
+    "title": "Chấm trên ảnh, cỡ lg"
+  },
+  {
+    "page": "Carousel",
+    "href": "/docs/components/carousel",
+    "id": "multiple",
+    "title": "Nhiều slide cùng lúc"
+  },
+  {
     "page": "Checkbox",
     "href": "/docs/components/checkbox",
     "id": "installation",

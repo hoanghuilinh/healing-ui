@@ -1,0 +1,179 @@
+import type { Metadata } from "next"
+
+import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
+import { ComponentDoc } from "@/components/ComponentDoc"
+import { Section } from "@/components/DocSection"
+import { CAROUSEL_SHADCN_MAP } from "@/lib/shadcn-map"
+import {
+  Carousel,
+  CarouselContent,
+  CarouselIndicators,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from "@/registry/healing/ui/carousel"
+
+export const metadata: Metadata = { title: "Carousel" }
+
+const ROOT_PROPS = [
+  ["aria-label", "tên vùng (bắt buộc), ví dụ \"Ảnh sản phẩm\"", ""],
+  ["size", "md · lg: nút 36, 44 px; chấm 6, 8 px", "md"],
+  ["loop", "hết slide thì quay về đầu", "false"],
+  ["labels", "tên nút Trước, Sau, tên slide (\"1 of 5\"), tên chấm", "tiếng Anh"],
+  ["onSelect, setApi", "nghe vị trí đang xem; nhận API scrollTo, scrollPrevious, scrollNext", ""],
+] as const
+
+const CONTENT_PROPS = [["className", "đặt khoảng cách giữa slide (gap) cho nhóm slide bên trong", ""]] as const
+
+const ITEM_PROPS = [
+  ["className", "basis-full (mặc định) · basis-1/2 · basis-1/3: số slide thấy cùng lúc", "basis-full"],
+  ["aria-label", "tên riêng; bỏ trống thì tự đặt \"2 of 5\"", ""],
+] as const
+
+const ARROW_PROPS = [["children", "đổi icon; tên đọc lấy từ labels", "chevron"]] as const
+
+const INDICATOR_PROPS = [
+  ["variant", "dot · line (Figma style)", "dot"],
+  ["framed", "khung nổi trên ảnh, ở đáy vùng hiển thị (Figma framed, Carousel image)", "false"],
+] as const
+
+const CODE = `import {
+  Carousel, CarouselContent, CarouselIndicators, CarouselItem, CarouselNext, CarouselPrevious,
+} from "@/components/ui/carousel"
+
+<Carousel aria-label="Ảnh sản phẩm">
+  <CarouselContent>
+    <CarouselItem>…</CarouselItem>
+    <CarouselItem>…</CarouselItem>
+  </CarouselContent>
+  <CarouselPrevious />
+  <CarouselNext />
+  <CarouselIndicators />
+</Carousel>`
+
+const COMPOSITION = `Carousel (aria-label, size, loop)       ← region "carousel"
+├── CarouselContent                      ← vùng hiển thị, cuộn có điểm dừng
+│   └── CarouselItem                     ← group "slide", "1 of 5"
+├── CarouselPrevious · CarouselNext      ← nút tròn nổi hai bên
+└── CarouselIndicators (variant, framed) ← chấm chuyển slide`
+
+const COMPARE: readonly ComparisonItem[] = [
+  ["carousel", "trưng bày 3 đến 8 nội dung cùng loại theo chiều ngang khi chỗ hạn chế."],
+  ["tabs", "chuyển giữa các phần nội dung có tên, người dùng cần thấy nhãn từng phần."],
+  ["steps", "quy trình nhiều bước có thứ tự và trạng thái hoàn thành."],
+]
+
+const SLIDES = [
+  ["Trị liệu bằng âm thanh", "bg-brand-primary text-brand-secondary"],
+  ["Thiền buổi sáng", "bg-success-primary text-success-primary"],
+  ["Yoga phục hồi", "bg-warning-primary text-warning-primary"],
+  ["Ngủ sâu", "bg-error-primary text-error-primary"],
+  ["Hít thở 4-7-8", "bg-secondary text-secondary"],
+] as const
+
+function Slide({ title, tone, tall = true }: { title: string; tone: string; tall?: boolean }) {
+  return (
+    <div className={`flex ${tall ? "aspect-[16/10]" : "aspect-square"} items-center justify-center p-4xl ${tone}`}>
+      <p className="text-center text-lg font-semibold">{title}</p>
+    </div>
+  )
+}
+
+export default function CarouselPage() {
+  return (
+    <ComponentDoc
+      slug="carousel"
+      status="Aligned"
+      figmaNodeId="17010:24574"
+      description={
+        <p>
+          Khung trình chiếu nhiều slide lướt ngang, có nút Trước, Sau và chấm chuyển slide. Vuốt, cuộn bằng bàn di hoặc phím ← →
+          khi focus trong carousel. Không tự chạy. Tên khác: Slider ảnh, Slideshow.
+        </p>
+      }
+      usage={CODE}
+      composition={COMPOSITION}
+      accessibility={
+        <>
+          <li>Vùng là region aria-roledescription=&quot;carousel&quot; có tên (aria-label); mỗi slide là group aria-roledescription=&quot;slide&quot; tên &quot;2 of 5&quot;.</li>
+          <li>Nút Trước, Sau có tên (&quot;Previous slide&quot;, &quot;Next slide&quot;); ở đầu, cuối thì mờ đi bằng aria-disabled nên focus không bị mất.</li>
+          <li>Chấm là nút &quot;Go to slide 2&quot;, chấm đang xem có aria-current; vùng bấm 24 × 24. Vùng hiển thị nhận focus, ← → để chuyển. Bấm nút hoặc chấm thì vùng aria-live đọc &quot;2 of 5&quot;.</li>
+          <li>Không tự chạy (WCAG 2.2.2). Vuốt có nút thay thế (2.5.7). Giảm chuyển động thì chuyển ngay, không trượt.</li>
+        </>
+      }
+      comparison={<ComparisonList current="carousel" items={COMPARE} />}
+      examples={
+        <>
+          <Section level={3} id="both" title="Nút và chấm" note="Figma controls=both: vùng hiển thị bo radius-xl, nền bg-tertiary; nút tròn 36 cách mép 16; chấm cách 16 bên dưới.">
+            <Carousel aria-label="Chủ đề nổi bật" className="max-w-160">
+              <CarouselContent>
+                {SLIDES.map(([title, tone]) => (
+                  <CarouselItem key={title}>
+                    <Slide title={title} tone={tone} />
+                  </CarouselItem>
+                ))}
+              </CarouselContent>
+              <CarouselPrevious />
+              <CarouselNext />
+              <CarouselIndicators />
+            </Carousel>
+          </Section>
+
+          <Section level={3} id="framed" title="Chấm trên ảnh, cỡ lg" note="Figma Carousel image: chấm trong khung nổi ở đáy ảnh; size lg (nút 44, chấm 8); loop.">
+            <Carousel aria-label="Ảnh khu nghỉ dưỡng" size="lg" loop className="max-w-160">
+              <CarouselContent>
+                {SLIDES.slice(0, 4).map(([title, tone]) => (
+                  <CarouselItem key={title}>
+                    <Slide title={title} tone={tone} />
+                  </CarouselItem>
+                ))}
+              </CarouselContent>
+              <CarouselPrevious />
+              <CarouselNext />
+              <CarouselIndicators framed />
+            </Carousel>
+          </Section>
+
+          <Section level={3} id="multiple" title="Nhiều slide cùng lúc" note="CarouselItem basis-1/2, từ 768 px basis-1/3; khoảng cách giữa slide đặt bằng gap ở CarouselContent. Chấm kiểu line.">
+            <Carousel aria-label="Bài tập gợi ý" className="max-w-160">
+              <CarouselContent className="gap-xl">
+                {SLIDES.map(([title, tone]) => (
+                  <CarouselItem key={title} className="basis-[calc((100%-var(--spacing-xl))/2)] tablet:basis-[calc((100%-2*var(--spacing-xl))/3)]">
+                    <Slide title={title} tone={tone} tall={false} />
+                  </CarouselItem>
+                ))}
+              </CarouselContent>
+              <CarouselPrevious />
+              <CarouselNext />
+              <CarouselIndicators variant="line" />
+            </Carousel>
+          </Section>
+        </>
+      }
+      api={[
+        { name: "Carousel", rows: ROOT_PROPS },
+        { name: "CarouselContent", rows: CONTENT_PROPS },
+        { name: "CarouselItem", rows: ITEM_PROPS },
+        { name: "CarouselPrevious, CarouselNext", rows: ARROW_PROPS },
+        { name: "CarouselIndicators", rows: INDICATOR_PROPS },
+      ]}
+      shadcnMap={CAROUSEL_SHADCN_MAP}
+      shadcnDiff={
+        <>
+          <li>shadcn dùng Embla; Healing cuộn bằng CSS scroll-snap, không thêm thư viện. Chưa có <code>orientation=&quot;vertical&quot;</code> và plugin (autoplay).</li>
+          <li><code>opts</code> thay bằng prop <code>loop</code>; <code>setApi</code> trả API gọn (selected, count, scrollTo, scrollPrevious, scrollNext).</li>
+          <li>Nút Trước, Sau nằm trong vùng hiển thị (Figma), không ra ngoài như shadcn; thêm CarouselIndicators và size.</li>
+        </>
+      }
+      figmaDiff={
+        <>
+          <li>Carousel image (set cũ) là Carousel có <code>CarouselIndicators framed</code>; không làm component riêng.</li>
+          <li>Pagination dot group, Pagination dot indicator là CarouselIndicators (gộp, theo bảng mapping).</li>
+          <li>Figma chưa có trạng thái nút ở đầu, cuối: code làm mờ 50%.</li>
+          <li>Mỗi chấm là nút 24 × 24 (WCAG 2.5.8, như ghi chú A11y của Figma), nên chấm md cách nhau 18 px thay vì 12. Đề xuất Figma đổi gap hoặc thêm vùng bấm.</li>
+          <li>Vùng hiển thị nhận focus (Tab) để cuộn bằng phím trên Safari; Figma chưa có trạng thái focus của vùng này.</li>
+        </>
+      }
+    />
+  )
+}

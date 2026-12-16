@@ -48,7 +48,8 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 - Nhánh `claude/rating-scale` (xếp trên tree-view): RatingScale Aligned (P3); Figma CS-107 xong. Kế tiếp: PR, merge sau #137. 
 - Nhánh `claude/tag-input` (xếp trên rating-scale): Tag input Aligned (P3); Figma CS-108 xong. Kế tiếp: PR, merge sau #138. 
 - Nhánh `claude/resizable` (xếp trên tag-input): Resizable Aligned (P3); Figma CS-109 xong. Kế tiếp: PR, merge sau #139.
-- Nhánh `claude/tour` (xếp trên resizable): Tour Aligned (P3); Figma CS-110. Kế tiếp: PR, merge sau #140. Sau đó P3: Carousel, Time picker.
+- Nhánh `claude/tour` (xếp trên resizable): Tour Aligned (P3); Figma CS-110. Kế tiếp: PR, merge sau #140.
+- Nhánh `claude/carousel` (xếp trên tour): Carousel Aligned (P3); Figma CS-111. Kế tiếp: PR, merge sau #141. Sau đó P3: Time picker, Color picker.
 
 ## Chuỗi đã xong
 
