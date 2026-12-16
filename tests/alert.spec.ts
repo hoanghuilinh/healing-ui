@@ -48,3 +48,15 @@ test("alert: nút X đóng; dưới 768 px icon và nút X cùng hàng", async (
   await section(page, "actions").getByRole("button", { name: "Hiện lại" }).click()
   await expect(section(page, "actions").locator("[data-slot=alert]")).toBeVisible()
 })
+
+test("alert banner: cao 44, sm 32, nút X ẩn dải", async ({ page }) => {
+  await page.goto("/docs/components/alert")
+  await page.waitForLoadState("networkidle")
+  const banners = page.locator("[data-layout=banner]")
+  expect((await banners.first().boundingBox())!.height).toBe(44)
+  expect((await page.locator("[data-layout=banner][data-size=sm]").boundingBox())!.height).toBe(32)
+  const stroke = page.locator("[data-layout=banner][data-variant=stroke]")
+  expect((await stroke.boundingBox())!.height).toBe(44)
+  await page.getByRole("button", { name: "Đóng thông báo (filled)" }).click()
+  await expect(page.locator("[data-layout=banner][data-variant=filled]")).toHaveCount(0)
+})
