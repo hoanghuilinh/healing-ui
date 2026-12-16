@@ -37,7 +37,8 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 - Nhánh `claude/help-icon` (xếp trên chip-variants): Help icon trong trang Tooltip; Figma CS-097 xong. PR #127, merge sau #126.
 - Nhánh `claude/navigation-menu` (xếp trên help-icon): Navigation menu Aligned (code, docs, test); Figma CS-098 xong. PR #128, merge sau #127.
 - Nhánh `claude/sidebar` (xếp trên navigation-menu): Sidebar Aligned (code, docs, test 2); Figma CS-099 xong. PR #129, merge sau #128. P2 còn lại cần thư viện (Calendar, Date picker, Date input): Chờ Linh.
-- Nhánh `claude/meter` (xếp trên sidebar): Meter Aligned (P3); Figma CS-100 xong. Kế tiếp: PR, merge sau #129. Sau đó P3: Toolbar, Menubar, Hover card, Rating, Metric, Timeline, Tree view.
+- Nhánh `claude/meter` (xếp trên sidebar): Meter Aligned (P3); Figma CS-100 xong. PR #130, merge sau #129.
+- Nhánh `claude/toolbar` (xếp trên meter): Toolbar Aligned (P3); Figma CS-101 xong. Kế tiếp: PR, merge sau #130. Sau đó P3: Menubar, Hover card, Rating, Metric, Timeline, Tree view.
 
 ## Chuỗi đã xong
 

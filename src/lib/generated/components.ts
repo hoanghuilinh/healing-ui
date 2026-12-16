@@ -1709,7 +1709,7 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "keywords": [],
     "category": "Layout",
     "group": "components",
-    "hasPage": false
+    "hasPage": true
   },
   {
     "name": "Tooltip",

@@ -5812,6 +5812,84 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Dọc và khoá"
   },
   {
+    "page": "Toolbar",
+    "href": "/docs/components/toolbar",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Toolbar",
+    "href": "/docs/components/toolbar",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Toolbar",
+    "href": "/docs/components/toolbar",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Toolbar",
+    "href": "/docs/components/toolbar",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Toolbar",
+    "href": "/docs/components/toolbar",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Toolbar",
+    "href": "/docs/components/toolbar",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Toolbar",
+    "href": "/docs/components/toolbar",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Toolbar",
+    "href": "/docs/components/toolbar",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Toolbar",
+    "href": "/docs/components/toolbar",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Toolbar",
+    "href": "/docs/components/toolbar",
+    "id": "plain",
+    "title": "Thanh định dạng"
+  },
+  {
+    "page": "Toolbar",
+    "href": "/docs/components/toolbar",
+    "id": "floating",
+    "title": "Floating"
+  },
+  {
+    "page": "Toolbar",
+    "href": "/docs/components/toolbar",
+    "id": "bulk",
+    "title": "Thao tác hàng loạt"
+  },
+  {
+    "page": "Toolbar",
+    "href": "/docs/components/toolbar",
+    "id": "vertical",
+    "title": "Dọc"
+  },
+  {
     "page": "Tooltip",
     "href": "/docs/components/tooltip",
     "id": "installation",

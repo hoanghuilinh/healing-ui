@@ -954,6 +954,28 @@
       ]
     },
     {
+      "name": "toolbar",
+      "type": "registry:ui",
+      "title": "Toolbar",
+      "description": "Thanh công cụ role toolbar (một điểm Tab, phím mũi tên): Toolbar (variant plain, floating; orientation), ToolbarButton (icon, accessibleLabel, tooltip; pressed là nút bật tắt), ToolbarGroup, ToolbarSeparator, ToolbarLink.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/tooltip"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/toolbar",
+      "files": [
+        {
+          "path": "registry/healing/ui/toolbar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "toggle",
       "type": "registry:ui",
       "title": "Toggle",
