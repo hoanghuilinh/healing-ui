@@ -1113,6 +1113,22 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "hasPage": true
   },
   {
+    "name": "Password input",
+    "slug": "password-input",
+    "aliases": [
+      "Password strength"
+    ],
+    "keywords": [
+      "ô mật khẩu",
+      "hiện mật khẩu",
+      "độ mạnh mật khẩu",
+      "password strength"
+    ],
+    "category": "Forms",
+    "group": "components",
+    "hasPage": true
+  },
+  {
     "name": "Plan",
     "slug": "plan",
     "aliases": [],

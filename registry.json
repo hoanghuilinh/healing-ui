@@ -805,6 +805,27 @@
       ]
     },
     {
+      "name": "password-input",
+      "type": "registry:ui",
+      "title": "Password input",
+      "description": "Ô mật khẩu có nút mắt (PasswordInput, aria-pressed) và thước đo độ mạnh (PasswordStrength: 4 vạch, mức độ, điều kiện, aria-live); hàm getPasswordRules, getPasswordStrength.",
+      "dependencies": [
+        "@healing-icons/react"
+      ],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/input-group"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/password-input",
+      "files": [
+        {
+          "path": "registry/healing/ui/password-input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "toggle",
       "type": "registry:ui",
       "title": "Toggle",
