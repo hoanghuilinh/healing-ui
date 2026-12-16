@@ -922,6 +922,96 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Dọc"
   },
   {
+    "page": "Button utility",
+    "href": "/docs/components/button-utility",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Button utility",
+    "href": "/docs/components/button-utility",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Button utility",
+    "href": "/docs/components/button-utility",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Button utility",
+    "href": "/docs/components/button-utility",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Button utility",
+    "href": "/docs/components/button-utility",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Button utility",
+    "href": "/docs/components/button-utility",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Button utility",
+    "href": "/docs/components/button-utility",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Button utility",
+    "href": "/docs/components/button-utility",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Button utility",
+    "href": "/docs/components/button-utility",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Button utility",
+    "href": "/docs/components/button-utility",
+    "id": "size",
+    "title": "Size"
+  },
+  {
+    "page": "Button utility",
+    "href": "/docs/components/button-utility",
+    "id": "hierarchy",
+    "title": "Hierarchy"
+  },
+  {
+    "page": "Button utility",
+    "href": "/docs/components/button-utility",
+    "id": "toolbar",
+    "title": "Thanh công cụ"
+  },
+  {
+    "page": "Button utility",
+    "href": "/docs/components/button-utility",
+    "id": "row",
+    "title": "Trong hàng bảng"
+  },
+  {
+    "page": "Button utility",
+    "href": "/docs/components/button-utility",
+    "id": "elevated",
+    "title": "Trên canvas"
+  },
+  {
+    "page": "Button utility",
+    "href": "/docs/components/button-utility",
+    "id": "disabled",
+    "title": "Khoá"
+  },
+  {
     "page": "Card",
     "href": "/docs/components/card",
     "id": "installation",

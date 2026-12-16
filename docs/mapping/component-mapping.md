@@ -50,7 +50,7 @@ Viết tắt nguồn tên: **APG** (W3C ARIA Authoring Practices), **sc** (shadc
 | Button | Button | | Button 3287:427074 (576) | `Button` | size 6, hierarchy 12, tone 2, state 6 | khớp | Đã Stable | APG Button, sc | Spinner (icon loading) | Đã có |
 | (không có) | Icon button | Icon-only button | Icon button 16830:14762 (576) | `IconButton` | như Button | khớp | Riêng Healing (sc dùng `Button size="icon"`); tách vì API khác: `accessibleLabel` bắt buộc, `dot`, `count` | M3 Icon button, ADS IconButton | Button, Dot, Count badge | Đã có |
 | (không có) | Close button | | Close button 2763:420129 (144) | `CloseButton` | size 9, variant 4 | khớp | Cùng role button như Icon button nhưng thang size 5xs đến xl, icon xl 24 khác: component riêng mỏng dùng chung buttonVariants (Claude tự duyệt theo A13, 16/12/2026) | ADS, Figma | Icon button |Đã có |
-| (không có) | Button utility | | Button utility 8003:526508 (48) | | size 4, hierarchy 3 | trùng | Nút icon nhỏ trong control (xoá, copy); trùng vai trò Icon button size nhỏ; cần xem sâu | Figma | Icon button | P2 |
+| (không có) | Button utility | Toolbar button | Button utility 8003:526508 (48) | `ButtonUtility` | size 4, hierarchy 3 | tách | Nút icon nhỏ trong thanh công cụ, hàng bảng, ô nhập; tách khỏi Icon button vì thang cỡ 20 đến 32 dưới control, ba hierarchy, luôn có tooltip; dựng trên IconButton (17/12/2026, Claude tự duyệt theo A13) | Figma | Icon button | Đã có |
 | (không có) | Tactile button, Tactile icon button | | 18407:1298, 18407:2069 | | size 6, color 4 | gộp | Chỉ khác hình (style nút nổi): đề xuất là `hierarchy` mới của Button, Icon button | Luật gộp | Button | P3 |
 | (không có) | Social button | Sign in with | Social button 1256:130788, Social button group 18277:4675 | | social 7, theme 3 | Blocks | Button có logo; pattern đăng nhập | Figma | Button, logo | Sau |
 | (không có) | App store badge | Mobile app store badge | 1303:2162 | | store 5 | thừa | Asset có link, không phải component | Figma | | Sau |
@@ -258,7 +258,7 @@ Calendar (lưới ngày, publish riêng), Collapsible, Hover card, Input group, 
 | Prompt attachment và File upload item | Attachment |
 | Activity feed và Timeline | Timeline (Activity feed là Blocks) |
 | Button group item (`current`) và Segmented control | Segmented control |
-| Button utility và Icon button (nhỏ) | Icon button (cần xem sâu) |
+| Button utility và Icon button (nhỏ) | Button utility (tách 17/12/2026: thang cỡ 20 đến 32 dưới control, ba hierarchy) |
 
 ## 16. Từ khoá theo việc (search, thêm 13/12/2026)
 
@@ -282,6 +282,7 @@ Người mới thường tìm theo việc cần làm, không theo tên component
 | Bubble | chat bubble, message bubble, iMessage bubble, tapback |
 | Button | nút, gửi, lưu, submit, call to action |
 | Button group | nhóm nút, nút liền nhau, nút tăng giảm số lượng, phân trang, thao tác copy edit share |
+| Button utility | nút công cụ, thanh công cụ, nút sao chép, toolbar button, nút icon nhỏ |
 | Calendar | chọn ngày, lịch tháng |
 | Card | thẻ, khối nội dung |
 | Carousel | trình chiếu ảnh, slider ảnh, slideshow |
