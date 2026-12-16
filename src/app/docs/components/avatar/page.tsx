@@ -76,6 +76,7 @@ export default function AvatarPage() {
       accessibility={
         <>
           <li>AvatarImage là thẻ img: luôn có alt. Tên người đã ghi ngay cạnh avatar thì đặt alt=&quot;&quot; để trình đọc không đọc hai lần.</li>
+          <li>Chỉ có chữ viết tắt (không ảnh): đặt role=&quot;img&quot; và aria-label tên đầy đủ trên Avatar để trình đọc đọc &quot;Hoàng Linh&quot; thay vì &quot;H L&quot;. Màu fallback chỉ để trang trí.</li>
           <li>Base UI chỉ hiện ảnh khi đã tải xong; lỗi hoặc chậm thì hiện AvatarFallback, không có ảnh vỡ.</li>
           <li>AvatarBadge có status là role=&quot;img&quot; với tên trạng thái (&quot;Đang online&quot;); badge icon cần label, không có label thì ẩn khỏi trình đọc.</li>
           <li>Trạng thái không chỉ dựa vào màu: busy có vạch ngang, away hình trăng khuyết, offline là vòng rỗng.</li>

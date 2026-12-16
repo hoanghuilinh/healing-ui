@@ -5,7 +5,7 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 ## Đang chạy
 
 
-- Nhánh `claude/avatar`: Avatar Stable (code, docs, test 3, axe, trang so 1dn3zhjHBVQCu8bopovmRt). Kế tiếp: CI, merge; Figma CS-057 dòng `Code:` 6 set Avatar.
+- Nhánh `claude/avatar`: Avatar Stable (code, docs, test 3, axe, trang so 1dn3zhjHBVQCu8bopovmRt). Figma CS-057 xong (40 link). Kế tiếp: CI, merge.
 
 ## Chuỗi đã xong
 

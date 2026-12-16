@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 16/12/2026
 
+- Figma CS-057: dòng `Code:` cho Avatar, Avatar status bottom, top, icon, empty icon, profile photo (trỏ trang Avatar và mục tương ứng). `docs/figma-doc-links.json` 40 link.
 - **Avatar** Stable (`@healing/avatar`, trang so Figma và code 5 hàng, Claude tự duyệt theo A13): `Avatar` (Base UI; `size` 2xs đến 6xl, 16 đến 160 px; `shape` circle · rounded có viền ngoài và bóng; `color` 8 màu cho chữ viết tắt), `AvatarImage`, `AvatarFallback` (không có chữ thì hiện hình người giữ chỗ), `AvatarBadge` (`status` online · offline · busy · away · notification có tên đọc sẵn; hoặc icon với `color`, `label`; `position` bottom · top). Gộp các set Figma Avatar status bottom, top, icon, empty icon, profile photo.
 - Figma CS-056: dòng `Code:` cho Context menu, Switch, .Switch base, Toggle, Toggle group; mô tả A11y Toggle group theo code (FB-65); mô tả Input ghi dropdown là Select trong Input group. `docs/figma-doc-links.json` 34 link.
 - **Toggle group** Aligned (`@healing/toggle-group`): Base UI ToggleGroup, nút sát nhau khe 4 px; `size` của nhóm truyền xuống mọi ToggleGroupItem (là Toggle); `multiple`, `orientation`.
