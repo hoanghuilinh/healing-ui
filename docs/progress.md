@@ -12,6 +12,8 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 
 - Nhánh `claude/alert` (xếp trên alert-dialog): Alert Aligned (code, docs, test 2, axe), PR #90, Figma CS-062. Kế tiếp: merge sau #89.
 
+- Nhánh `claude/button-group` (xếp trên alert): Button group Aligned (code, docs, test 2, axe). Kế tiếp: PR, Figma CS-063.
+
 ## Chuỗi đã xong
 
 - 16/12/2026: #88 Field responsive dùng tablet: (sm: không tồn tại); check:rules chặn breakpoint lạ.

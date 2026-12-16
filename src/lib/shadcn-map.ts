@@ -93,6 +93,14 @@ export const DIALOG_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ["(không có)", '<DialogHeader alignment="center" icon={<Avatar />}>', "Header căn giữa, icon như Figma"],
 ]
 
+export const BUTTON_GROUP_SHADCN_MAP: readonly ShadcnMapRow[] = [
+  ['<ButtonGroup><Button variant="outline" /></ButtonGroup>', "<ButtonGroup><ButtonGroupItem /></ButtonGroup>", "Mục riêng theo Figma Button group item; khung nhóm lo viền, bo góc, bóng"],
+  ['<Button size="sm">', '<ButtonGroup size="sm">', "Size đặt ở nhóm, mọi mục theo"],
+  ["<ButtonGroupSeparator />", "(không cần)", "Các mục đã có đường chia như Figma"],
+  ["<ButtonGroupText>", "<ButtonGroupText>", "Giống; cao và đường chia như mục (giá trị bước tăng giảm)"],
+  ["(không có)", "<ButtonGroupItem pressed>", "Nút bật tắt công cụ: aria-pressed (Figma current)"],
+]
+
 export const ALERT_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ['<Alert variant="destructive">', '<Alert intent="error">', "5 intent theo Figma: neutral, information, error, warning, success"],
   ["<Alert><InfoIcon />…</Alert>", "<Alert>…</Alert>", "Icon có sẵn theo intent (Featured icon outline hoặc icon fill); icon={false} để ẩn"],
