@@ -3322,6 +3322,78 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Trong form"
   },
   {
+    "page": "Scroll area",
+    "href": "/docs/components/scroll-area",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Scroll area",
+    "href": "/docs/components/scroll-area",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Scroll area",
+    "href": "/docs/components/scroll-area",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Scroll area",
+    "href": "/docs/components/scroll-area",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Scroll area",
+    "href": "/docs/components/scroll-area",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Scroll area",
+    "href": "/docs/components/scroll-area",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Scroll area",
+    "href": "/docs/components/scroll-area",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Scroll area",
+    "href": "/docs/components/scroll-area",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Scroll area",
+    "href": "/docs/components/scroll-area",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Scroll area",
+    "href": "/docs/components/scroll-area",
+    "id": "vertical",
+    "title": "Cuộn dọc"
+  },
+  {
+    "page": "Scroll area",
+    "href": "/docs/components/scroll-area",
+    "id": "horizontal",
+    "title": "Cuộn ngang"
+  },
+  {
+    "page": "Scroll area",
+    "href": "/docs/components/scroll-area",
+    "id": "size",
+    "title": "Size và variant"
+  },
+  {
     "page": "Segmented control",
     "href": "/docs/components/segmented-control",
     "id": "installation",

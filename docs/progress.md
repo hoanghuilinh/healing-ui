@@ -18,7 +18,8 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 - Nhánh `claude/avatar-group` (xếp trên pagination): Avatar group Aligned (code, docs, test 2), PR #108, Figma CS-079 xong. Kế tiếp: merge sau #107.
 - Nhánh `claude/description-list` (xếp trên avatar-group): Description list Aligned (code, docs, test 2), PR #109, Figma CS-080 xong. Kế tiếp: merge sau #108.
 - Nhánh `claude/aspect-ratio` (xếp trên description-list): Aspect ratio Aligned (code, docs, test 1), PR #110, Figma CS-081 xong. Kế tiếp: merge sau #109.
-- Nhánh `claude/number-input` (xếp trên aspect-ratio): Number input Aligned (code, docs, test 2), Figma CS-082 xong. Kế tiếp: PR, merge sau #110.
+- Nhánh `claude/number-input` (xếp trên aspect-ratio): Number input Aligned (code, docs, test 2), PR #111, Figma CS-082 xong. Kế tiếp: merge sau #110.
+- Nhánh `claude/scroll-area` (xếp trên number-input): Scroll area Aligned (code, docs, test 2), Figma CS-083 xong. Kế tiếp: PR, merge sau #111.
 
 ## Chuỗi đã xong
 

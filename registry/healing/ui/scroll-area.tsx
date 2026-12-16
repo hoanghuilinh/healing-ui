@@ -1,0 +1,113 @@
+"use client"
+
+import * as React from "react"
+import { ScrollArea as ScrollAreaPrimitive } from "@base-ui/react/scroll-area"
+
+import { cn } from "@/registry/healing/lib/utils"
+
+// Scroll area theo Figma 13845:91743 (docs/mapping/scroll-area.md, Claude tự duyệt theo A13, 17/12/2026).
+// Base UI ScrollArea như shadcn: vùng cuộn tự vẽ thanh cuộn, viewport tự có tabindex 0 khi tràn (cuộn bằng phím).
+// Rãnh rộng 12, 16, 20 (size sm, md, lg), viền border-secondary phía nội dung; variant default nền bg-primary,
+// lighter nền bg-secondary. Thanh kéo 4 px: Figma vẽ border-secondary (dưới 3:1 với rãnh); code dùng
+// utility-neutral-500 theo dòng [A11y] của chính set đó (FIGMA_FEEDBACK 70).
+
+type ScrollAreaSize = "sm" | "md" | "lg"
+type ScrollAreaVariant = "default" | "lighter"
+
+const ScrollAreaContext = React.createContext<{ size: ScrollAreaSize; variant: ScrollAreaVariant }>({
+  size: "sm",
+  variant: "default",
+})
+
+type ScrollAreaProps = ScrollAreaPrimitive.Root.Props & {
+  /** Bề dày rãnh: sm 12, md 16, lg 20 px. Mặc định sm. */
+  size?: ScrollAreaSize
+  /** default: rãnh bg-primary. lighter: rãnh bg-secondary. */
+  variant?: ScrollAreaVariant
+  /** Hướng cuộn có thanh: vertical (mặc định), horizontal, both. */
+  orientation?: "vertical" | "horizontal" | "both"
+  /** Tên vùng cuộn cho trình đọc màn hình (viewport nhận focus khi tràn). */
+  "aria-label"?: string
+}
+
+const GUTTER: Record<ScrollAreaSize, { v: string; h: string }> = {
+  sm: { v: "group-data-has-overflow-y/scroll-area:pe-3", h: "group-data-has-overflow-x/scroll-area:pb-3" },
+  md: { v: "group-data-has-overflow-y/scroll-area:pe-4", h: "group-data-has-overflow-x/scroll-area:pb-4" },
+  lg: { v: "group-data-has-overflow-y/scroll-area:pe-5", h: "group-data-has-overflow-x/scroll-area:pb-5" },
+}
+
+function ScrollArea({
+  className,
+  children,
+  size = "sm",
+  variant = "default",
+  orientation = "vertical",
+  "aria-label": ariaLabel,
+  ...props
+}: ScrollAreaProps) {
+  const value = React.useMemo(() => ({ size, variant }), [size, variant])
+  return (
+    <ScrollAreaContext.Provider value={value}>
+      <ScrollAreaPrimitive.Root
+        data-slot="scroll-area"
+        className={cn("group/scroll-area relative flex min-h-0 overflow-hidden", className)}
+        {...props}
+      >
+        <ScrollAreaPrimitive.Viewport
+          data-slot="scroll-area-viewport"
+          aria-label={ariaLabel}
+          role={ariaLabel ? "region" : undefined}
+          className={cn(
+            "size-full overscroll-contain rounded-[inherit] outline-none focus-visible:shadow-focus-ring",
+            // Rãnh đè lên mép vùng cuộn (Base UI đặt absolute): chừa chỗ để nội dung không nằm dưới rãnh.
+            orientation !== "horizontal" && GUTTER[size].v,
+            orientation !== "vertical" && GUTTER[size].h
+          )}
+        >
+          {children}
+        </ScrollAreaPrimitive.Viewport>
+        {orientation !== "horizontal" ? <ScrollBar orientation="vertical" /> : null}
+        {orientation !== "vertical" ? <ScrollBar orientation="horizontal" /> : null}
+        <ScrollAreaPrimitive.Corner data-slot="scroll-area-corner" />
+      </ScrollAreaPrimitive.Root>
+    </ScrollAreaContext.Provider>
+  )
+}
+
+const TRACK: Record<ScrollAreaSize, { v: string; h: string }> = {
+  sm: { v: "w-3", h: "h-3" },
+  md: { v: "w-4", h: "h-4" },
+  lg: { v: "w-5", h: "h-5" },
+}
+
+function ScrollBar({ className, orientation = "vertical", ...props }: ScrollAreaPrimitive.Scrollbar.Props) {
+  const { size, variant } = React.useContext(ScrollAreaContext)
+  const vertical = orientation === "vertical"
+  return (
+    <ScrollAreaPrimitive.Scrollbar
+      data-slot="scroll-area-scrollbar"
+      data-size={size}
+      orientation={orientation}
+      className={cn(
+        "flex touch-none select-none border-secondary",
+        variant === "default" ? "bg-primary" : "bg-secondary",
+        vertical ? ["h-full justify-center border-s", TRACK[size].v] : ["w-full flex-col justify-center border-t", TRACK[size].h],
+        className
+      )}
+      {...props}
+    >
+      <ScrollAreaPrimitive.Thumb
+        data-slot="scroll-area-thumb"
+        className={cn(
+          "relative shrink-0 rounded-full bg-utility-neutral-500 transition-colors hover:bg-utility-neutral-600",
+          // Vùng bấm thanh kéo phủ cả bề dày rãnh.
+          "before:absolute before:top-1/2 before:left-1/2 before:size-full before:min-h-6 before:min-w-6 before:-translate-1/2 before:content-['']",
+          vertical ? "w-1" : "h-1"
+        )}
+      />
+    </ScrollAreaPrimitive.Scrollbar>
+  )
+}
+
+export { ScrollArea, ScrollBar }
+export type { ScrollAreaProps, ScrollAreaSize, ScrollAreaVariant }

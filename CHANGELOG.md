@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 17/12/2026
 
+- **Scroll area** Aligned (`@healing/scroll-area`, Claude tự duyệt theo A13): Base UI ScrollArea; `ScrollArea` (`size` sm, md, lg; `variant` default, lighter; `orientation` vertical, horizontal, both), `ScrollBar`.
 - **Number input** Aligned (`@healing/number-input`, Claude tự duyệt theo A13): Base UI NumberField; `NumberInput` (`size` xs, sm, md, lg; `controls` horizontal, vertical; `invalid`; `min`, `max`, `step`, `format`; `decrementLabel`, `incrementLabel`).
 - **Aspect ratio** Aligned (`@healing/aspect-ratio`, Claude tự duyệt theo A13): `AspectRatio` (`ratio` số, `rounded` xl, none); ảnh, video, iframe con tự phủ kín.
 - **Description list** Aligned (`@healing/description-list`, Claude tự duyệt theo A13): `DescriptionList` (`layout` horizontal, vertical, justified, grid; `size` sm, md; `divider`), `DescriptionListItem` (`label`, `emphasis`, `action`).

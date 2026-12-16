@@ -636,6 +636,26 @@
       ]
     },
     {
+      "name": "scroll-area",
+      "type": "registry:ui",
+      "title": "Scroll area",
+      "description": "Vùng cuộn có thanh cuộn tự vẽ (Base UI ScrollArea): size sm, md, lg (rãnh 12, 16, 20), variant default, lighter, orientation vertical, horizontal, both; thanh kéo đạt 3:1.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/scroll-area",
+      "files": [
+        {
+          "path": "registry/healing/ui/scroll-area.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "toggle",
       "type": "registry:ui",
       "title": "Toggle",
