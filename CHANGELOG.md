@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 16/12/2026
 
+- **Collapsible** Aligned (`@healing/collapsible`, Claude tự duyệt theo A13): `Collapsible`, `CollapsibleTrigger`, `CollapsibleContent` (Base UI; trượt chiều cao, tắt khi giảm chuyển động). Figma không có set riêng.
 - **Skeleton** Aligned (`@healing/skeleton`, Claude tự duyệt theo A13): `Skeleton` (`shape` line, circle, square, pill, rectangle; `size` sm, md, lg theo Figma), `SkeletonText` (`lines`, `size` xs đến xl, dòng cao đúng line-height). aria-hidden; dừng nhấp nháy khi giảm chuyển động.
 - **Progress** Aligned (`@healing/progress`, Claude tự duyệt theo A13): Base UI Progress; `shape` bar, circle, half-circle (gộp Progress và Progress (circle) của Figma), `size`, `tone` 5, `label`, `labelPosition` right, top, bottom, top-floating, bottom-floating.
 - **Tabs** Aligned (`@healing/tabs`, Claude tự duyệt theo A13): Base UI Tabs; `TabsList` có `type` 8 kiểu (pill-brand, pill-gray, line, line-filled-brand, line-filled-gray, line-outline, track, track-compact), `size` sm, md, lg, `fullWidth`; `orientation` vertical ở Tabs (gộp set Tabs (vertical)); `TabsBadge`, `TabsSeparator`, `iconOnly`. Chưa có mobile Select và nút cuộn.

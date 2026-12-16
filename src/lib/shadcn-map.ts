@@ -235,3 +235,9 @@ export const SKELETON_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ['<Skeleton className="size-12 rounded-full" />', '<Skeleton shape="circle" size="lg" />', "shape thay class bo góc"],
   ["Nhiều <Skeleton> ghép dòng chữ", '<SkeletonText lines={3} size="sm" />', "Dòng cao đúng line-height, dòng cuối ngắn 60%"],
 ]
+
+export const COLLAPSIBLE_SHADCN_MAP: readonly ShadcnMapRow[] = [
+  ["<Collapsible>", "<Collapsible>", "Giống nhau (Base UI Collapsible)"],
+  ["<CollapsibleTrigger render={<Button />}>", "<CollapsibleTrigger render={<Button />}>", "Giống nhau"],
+  ["<CollapsibleContent>", "<CollapsibleContent>", "Có sẵn trượt chiều cao, tắt khi giảm chuyển động"],
+]

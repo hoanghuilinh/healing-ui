@@ -61,8 +61,8 @@ export function ComponentDoc({
   slug: string
   status: Status
   description: ReactNode
-  /** Node của set trong Figma, dạng 16830-14762. */
-  figmaNodeId: string
+  /** Node của set trong Figma, dạng 16830-14762. Bỏ trống khi Figma không có set (bảng mapping ghi "không có"). */
+  figmaNodeId?: string
   /** Bước thêm sau lệnh cài (lệnh cài theo pnpm, npm, yarn, bun luôn hiện sẵn). */
   installNote?: string
   usage: string
@@ -90,7 +90,7 @@ export function ComponentDoc({
     ...(shadcnDiff ? (["shadcn-diff"] as const) : []),
     ...(figmaDiff ? (["figma-diff"] as const) : []),
   ]
-  const figma = `https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=${figmaNodeId}`
+  const figma = figmaNodeId && `https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=${figmaNodeId}`
 
   return (
     <div className="flex gap-4xl">
@@ -107,14 +107,20 @@ export function ComponentDoc({
             </p>
           )}
           <p className="text-sm text-tertiary">
-            Nguồn:{" "}
-            <a
-              className="text-brand-secondary underline underline-offset-2"
-              href={figma}
-            >
-              {entry.name}
-            </a>{" "}
-            trong Figma.
+            {figma ? (
+              <>
+                Nguồn:{" "}
+                <a
+                  className="text-brand-secondary underline underline-offset-2"
+                  href={figma}
+                >
+                  {entry.name}
+                </a>{" "}
+                trong Figma.
+              </>
+            ) : (
+              "Figma không có hình riêng: dựng theo hành vi (APG, Base UI) và token."
+            )}
           </p>
         </header>
 
