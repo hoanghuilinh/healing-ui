@@ -581,6 +581,23 @@
       ]
     },
     {
+      "name": "description-list",
+      "type": "registry:ui",
+      "title": "Description list",
+      "description": "Cặp nhãn và giá trị chỉ để đọc (dl, dt, dd): layout horizontal, vertical, justified, grid; size sm, md; dòng tổng emphasis; nút hành động cạnh giá trị.",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/description-list",
+      "files": [
+        {
+          "path": "registry/healing/ui/description-list.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "toggle",
       "type": "registry:ui",
       "title": "Toggle",

@@ -132,6 +132,12 @@ export const AVATAR_GROUP_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ["<div>", '<div role="group" aria-label="Thành viên">', "Có role group để đặt tên nhóm cho trình đọc màn hình"],
 ]
 
+export const DESCRIPTION_LIST_SHADCN_MAP: readonly ShadcnMapRow[] = [
+  ["(không có)", '<DescriptionList layout="justified">', "shadcn không có; HTML dl theo Figma"],
+  ["(không có)", '<DescriptionListItem label="Tổng cộng" emphasis>', "Dòng tổng in đậm, kẻ border-primary"],
+  ["(không có)", "<DescriptionListItem action={<IconButton />}>", "Nút chép, mở liên kết cạnh giá trị"],
+]
+
 export const TOGGLE_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ['<Toggle aria-label="In đậm"><BoldIcon /></Toggle>', '<Toggle icon={<TextBoldIcon />} accessibleLabel="In đậm" />', "Chỉ có icon: nút vuông, tự có tooltip (như Icon button)"],
   ['<Toggle size="sm">', '<Toggle size="sm">', "Có size xs, sm, md, lg như Button; shadcn sm, default, lg"],
