@@ -18,6 +18,8 @@ Linh chuyển sang tài khoản Claude khác vì tài khoản cũ hết token. M
 - Figma: đợt Code sync mới nhất CS-050 (dòng `Code:` Checkbox, Kbd). Lần quét `figma:scan` cuối (14/12/2026): ok, 18 link docs, 124 set có dòng "Từ khoá".
 - Quyết định đã duyệt nhưng chưa code: Input group (`docs/mapping/input-group.md`, mục 10 đến 16 của trang so sánh).
 
+**Chờ Linh, gấp (16/12/2026 11:04):** GitHub Actions không chạy job nào ("recent account payments have failed or your spending limit needs to be increased"). Repo private nên dùng phút Actions của tài khoản. Linh kiểm https://github.com/settings/billing (sửa thanh toán hoặc đặt spending limit cho Actions). Tới khi xong: PR #67 Skip link chờ CI, không merge; Claude làm tiếp trên nhánh xếp chồng và chạy đủ kiểm tra ở máy.
+
 **Việc tiếp theo, theo thứ tự:**
 1. Input group: đã code ở tài khoản mới (14/12/2026, nhánh `claude/input-group`, xem `docs/progress.md`). Đã thêm `FieldDescription aside` (bộ đếm ký tự, mục 15) và prop `disabled` ở nhóm (Linh duyệt). PR #50 đã merge; Figma CS-049 xong (dòng `Code:` của Input, link trang Input group).
 2. Checkbox (P0): Linh duyệt trang so sánh 16 mục 14/12/2026 (https://claude.ai/artifact/CCkXWpHwqrPpouTJKEt2Rg, chép vào `docs/mapping/checkbox.md`). Đã merge #52 (Aligned), trang Field dùng Checkbox thật. Figma CS-050 xong (dòng `Code:` Checkbox, Kbd).
