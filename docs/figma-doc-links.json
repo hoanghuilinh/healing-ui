@@ -1,5 +1,5 @@
 {
-  "scannedAt": "2026-12-16T07:54:45.087Z",
+  "scannedAt": "2026-12-16T11:37:01.393Z",
   "note": "Bản chụp link healing-ui.vercel.app/docs/... trong description Figma. Cập nhật từ kết quả `links` của pnpm figma:scan (A9 bước 1). CI kiểm bằng pnpm figma:links.",
   "links": [
     { "id": "1046:12310", "name": ".Dot", "path": "/docs/components/dot" },
@@ -10,6 +10,8 @@
     { "id": "18532:4469", "name": "Count badge", "path": "/docs/components/count-badge" },
     { "id": "18532:4451", "name": "Status badge", "path": "/docs/components/status-badge" },
     { "id": "3287:427074", "name": "Button", "path": "/docs/components/button" },
+    { "id": "17010:8835", "name": "Toggle group", "path": "/docs/components/toggle-group" },
+    { "id": "17010:8571", "name": "Toggle", "path": "/docs/components/toggle" },
     { "id": "1097:63652", "name": "Checkbox", "path": "/docs/components/checkbox" },
     { "id": "17010:1050", "name": "Checkbox group", "path": "/docs/components/checkbox-group" },
     { "id": "1090:57817", "name": "Input", "path": "/docs/components/input" },
@@ -22,6 +24,7 @@
     { "id": "15668:268", "name": "Link", "path": "/docs/components/link" },
     { "id": "16777:108", "name": "Skip link", "path": "/docs/components/skip-link" },
     { "id": "18279:2654", "name": "Menu", "path": "/docs/components/menu" },
+    { "id": "11547:540792", "name": "Context menu", "path": "/docs/components/context-menu" },
     { "id": "11546:537565", "name": "Menu item", "path": "/docs/components/menu" },
     { "id": "15676:183", "name": "Popover", "path": "/docs/components/popover" },
     { "id": "16736:120066", "name": "Radio", "path": "/docs/components/radio-group" },
@@ -30,6 +33,8 @@
     { "id": "1252:126874", "name": "Divider", "path": "/docs/components/separator" },
     { "id": "19170:207", "name": "Separator", "path": "/docs/components/separator" },
     { "id": "1192:610", "name": "Spinner", "path": "/docs/components/spinner" },
+    { "id": "1102:4208", "name": "Switch", "path": "/docs/components/switch" },
+    { "id": "122:3294", "name": ".Switch base", "path": "/docs/components/switch" },
     { "id": "1052:489", "name": "Tooltip", "path": "/docs/components/tooltip" }
   ]
 }

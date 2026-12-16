@@ -40,6 +40,7 @@ Linh chuyển sang tài khoản Claude khác vì tài khoản cũ hết token. M
 2p. Input group dropdown (16/12/2026, Claude tự duyệt theo A13): Select đặt trong InputGroupAddon tự bỏ viền (Figma leading-dropdown, trailing-dropdown, phone-number); ví dụ Dropdown, Help icon (Tooltip). Không đổi API; mục 14 của `docs/mapping/input-group.md`.
 2q. Context menu (P2, #79), Switch (P0, 16/12/2026, Claude tự duyệt theo A13): Aligned; bảng `docs/mapping/context-menu.md`, `docs/mapping/switch.md`. Figma cần sửa: FIGMA_FEEDBACK 64 (núm lg không bóng, màu icon núm). Switch lên Stable cùng ngày (trang so https://claude.ai/artifact/LAh3jDD7jApyheLHjovug2, sửa glossy theo Figma). Kế tiếp: một đợt CS dòng `Code:` cho Context menu, Switch, Input (dropdown).
 2r. Toggle (P1, 16/12/2026, Claude tự duyệt theo A13): Stable cùng ngày (trang so https://claude.ai/artifact/23J5KnBCe1PcMB8Xny7bpQ); bảng `docs/mapping/toggle.md`. Base UI Toggle, hình dùng chung `buttonVariants` tertiary; chỉ icon là prop `icon` + `accessibleLabel` như Icon button. Kế tiếp: Toggle group (17010:8835) dùng lại Toggle.
+2s. Figma CS-056 (16/12/2026): dòng `Code:` Context menu, Switch, .Switch base, Toggle, Toggle group; Toggle group A11y theo code (FB-65 Đã sửa); Input dropdown là Select trong InputGroupAddon. Quét A9 ok, 34 link. Kế tiếp: Avatar (P1), trang so Toggle group để lên Stable.
 3. Tiếp theo phụ thuộc trong bảng `docs/mapping/component-mapping.md` (cột ưu tiên P0, P1): Switch lên Stable, Toggle, Avatar...
 
 **Artifact của tài khoản cũ (tài khoản mới không mở được, trừ khi Linh chia sẻ):**
