@@ -58,6 +58,7 @@ Linh chuyển sang tài khoản Claude khác vì tài khoản cũ hết token. M
 2ah. Slider (P1, 16/12/2026, Claude tự duyệt theo A13): Aligned; bảng `docs/mapping/slider.md`. Slider field chưa làm. Figma CS-070: dòng `Code:` cho Slider.
 2ai. List (P1, 17/12/2026, Claude tự duyệt theo A13): Aligned; bảng `docs/mapping/list.md`. Content label, Cell chưa làm. Figma CS-071: dòng `Code:` cho List item.
 2aj. Toast (P1, 17/12/2026, Claude tự duyệt theo A13): Aligned; bảng `docs/mapping/toast.md`; thêm sonner (đã chốt ở A3). FB-67 (Link style light). Notification, Snackbar chưa làm. Figma CS-072: dòng `Code:` cho Toast.
+2ak. Drawer (P1, 17/12/2026, Claude tự duyệt theo A13): Aligned; bảng `docs/mapping/drawer.md`; Base UI Drawer. Sửa kèm lớp phủ Dialog mờ 70%. Chưa làm: header showBack, showNumber; type inline; Bottom sheet. Figma CS-073: dòng `Code:` cho Drawer, header, footer.
 2w. Featured icon (P2 nâng lên, 16/12/2026, Claude tự duyệt theo A13): Aligned; bảng `docs/mapping/featured-icon.md`. 7 type, 6 size, 12 màu. Chờ Linh: type emoji (A3 cấm emoji làm icon). Kế tiếp: Dialog header type error, warning... dùng FeaturedIcon trong docs; Alert dialog (P1).
 3. Tiếp theo phụ thuộc trong bảng `docs/mapping/component-mapping.md` (cột ưu tiên P0, P1): Switch lên Stable, Toggle, Avatar...
 
