@@ -63,6 +63,10 @@ const SAMPLES: Record<string, { name: string; jsx: string }> = {
     name: "AspectRatio",
     jsx: '<AspectRatio ratio={16 / 9}><span>16:9</span></AspectRatio>',
   },
+  "number-input": {
+    name: "NumberInput",
+    jsx: '<NumberInput defaultValue={2} min={1} max={10} inputProps={{ "aria-label": "Số khách" }} />',
+  },
   tag: {
     name: "Tag, TagGroup",
     jsx: '<TagGroup aria-label="Kỹ năng"><Tag>Figma</Tag><Tag count={3}>Thiết kế</Tag></TagGroup>',

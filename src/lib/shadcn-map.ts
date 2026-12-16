@@ -144,6 +144,13 @@ export const ASPECT_RATIO_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ["(không có)", '<AspectRatio rounded="none">', "Khung sát mép thẻ"],
 ]
 
+export const NUMBER_INPUT_SHADCN_MAP: readonly ShadcnMapRow[] = [
+  ['<Input type="number" />', "<NumberInput />", "Base UI NumberField: nút tăng giảm, Page Up, Down, Home, End"],
+  ["(không có)", '<NumberInput controls="vertical">', "Mũi tên lên xuống bên phải (Figma controls vertical)"],
+  ["(không có)", '<NumberInput format={{ style: "currency", currency: "VND" }} />', "Định dạng theo locale"],
+  ['<Input size="sm" />', '<NumberInput size="sm" />', "Cùng bốn cỡ với Input"],
+]
+
 export const TOGGLE_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ['<Toggle aria-label="In đậm"><BoldIcon /></Toggle>', '<Toggle icon={<TextBoldIcon />} accessibleLabel="In đậm" />', "Chỉ có icon: nút vuông, tự có tooltip (như Icon button)"],
   ['<Toggle size="sm">', '<Toggle size="sm">', "Có size xs, sm, md, lg như Button; shadcn sm, default, lg"],

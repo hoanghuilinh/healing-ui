@@ -615,6 +615,27 @@
       ]
     },
     {
+      "name": "number-input",
+      "type": "registry:ui",
+      "title": "Number input",
+      "description": "Ô nhập số có nút tăng giảm (Base UI NumberField): controls horizontal, vertical; size xs đến lg như Input; min, max, step, định dạng tiền tệ, phần trăm.",
+      "dependencies": [
+        "@base-ui/react",
+        "@healing-icons/react"
+      ],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/number-input",
+      "files": [
+        {
+          "path": "registry/healing/ui/number-input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "toggle",
       "type": "registry:ui",
       "title": "Toggle",

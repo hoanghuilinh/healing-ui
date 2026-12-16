@@ -2890,6 +2890,90 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Cỡ"
   },
   {
+    "page": "Number input",
+    "href": "/docs/components/number-input",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Number input",
+    "href": "/docs/components/number-input",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Number input",
+    "href": "/docs/components/number-input",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Number input",
+    "href": "/docs/components/number-input",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Number input",
+    "href": "/docs/components/number-input",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Number input",
+    "href": "/docs/components/number-input",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Number input",
+    "href": "/docs/components/number-input",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Number input",
+    "href": "/docs/components/number-input",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Number input",
+    "href": "/docs/components/number-input",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Number input",
+    "href": "/docs/components/number-input",
+    "id": "horizontal",
+    "title": "Controls horizontal"
+  },
+  {
+    "page": "Number input",
+    "href": "/docs/components/number-input",
+    "id": "vertical",
+    "title": "Controls vertical"
+  },
+  {
+    "page": "Number input",
+    "href": "/docs/components/number-input",
+    "id": "size",
+    "title": "Size"
+  },
+  {
+    "page": "Number input",
+    "href": "/docs/components/number-input",
+    "id": "format",
+    "title": "Định dạng"
+  },
+  {
+    "page": "Number input",
+    "href": "/docs/components/number-input",
+    "id": "state",
+    "title": "Invalid, disabled, read-only"
+  },
+  {
     "page": "Pagination",
     "href": "/docs/components/pagination",
     "id": "installation",
