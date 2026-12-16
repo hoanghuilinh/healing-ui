@@ -39,7 +39,8 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 - Nhánh `claude/sidebar` (xếp trên navigation-menu): Sidebar Aligned (code, docs, test 2); Figma CS-099 xong. PR #129, merge sau #128. P2 còn lại cần thư viện (Calendar, Date picker, Date input): Chờ Linh.
 - Nhánh `claude/meter` (xếp trên sidebar): Meter Aligned (P3); Figma CS-100 xong. PR #130, merge sau #129.
 - Nhánh `claude/toolbar` (xếp trên meter): Toolbar Aligned (P3); Figma CS-101 xong. PR #131, merge sau #130.
-- Nhánh `claude/menubar` (xếp trên toolbar): Menubar Aligned (P3); Figma CS-102 xong. Kế tiếp: PR, merge sau #131. Sau đó P3: Hover card, Rating, Metric, Timeline, Tree view.
+- Nhánh `claude/menubar` (xếp trên toolbar): Menubar Aligned (P3); Figma CS-102 xong. Kế tiếp: PR, merge sau #131.
+- Nhánh `claude/hover-card` (xếp trên menubar): Hover card Aligned (P3), Figma không có set. Kế tiếp: PR, merge sau #132. Sau đó P3: Rating, Metric, Timeline, Tree view.
 
 ## Chuỗi đã xong
 

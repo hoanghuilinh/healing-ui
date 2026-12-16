@@ -255,6 +255,10 @@ export const MENUBAR_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ["<MenubarItem inset>", "<MenubarItem>", "Mục là MenuItem của Healing (tone, description); không có inset"],
 ]
 
+export const HOVER_CARD_SHADCN_MAP: readonly ShadcnMapRow[] = [
+  ['<HoverCard><HoverCardTrigger href="…" /><HoverCardContent /></HoverCard>', "Giống", "Base UI Preview Card; khung theo Popover Healing, sideOffset 8"],
+]
+
 export const TOGGLE_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ['<Toggle aria-label="In đậm"><BoldIcon /></Toggle>', '<Toggle icon={<TextBoldIcon />} accessibleLabel="In đậm" />', "Chỉ có icon: nút vuông, tự có tooltip (như Icon button)"],
   ['<Toggle size="sm">', '<Toggle size="sm">', "Có size xs, sm, md, lg như Button; shadcn sm, default, lg"],

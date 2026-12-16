@@ -135,6 +135,10 @@ const SAMPLES: Record<string, { name: string; jsx: string }> = {
     name: "Menubar, MenubarContent, MenubarItem, MenubarMenu, MenubarTrigger",
     jsx: '<Menubar><MenubarMenu><MenubarTrigger>Tệp</MenubarTrigger><MenubarContent><MenubarItem>Mở</MenubarItem></MenubarContent></MenubarMenu></Menubar>',
   },
+  "hover-card": {
+    name: "HoverCard, HoverCardContent, HoverCardTrigger",
+    jsx: '<HoverCard><HoverCardTrigger href="/u">@linh</HoverCardTrigger><HoverCardContent>Hồ sơ</HoverCardContent></HoverCard>',
+  },
   tag: {
     name: "Tag, TagGroup",
     jsx: '<TagGroup aria-label="Kỹ năng"><Tag>Figma</Tag><Tag count={3}>Thiết kế</Tag></TagGroup>',
