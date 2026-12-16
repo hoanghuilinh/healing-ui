@@ -555,8 +555,8 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
-| 6 | Card | [16463:944](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=16463-944) | registry/healing/ui/card.tsx | Chưa | Chưa | Chưa | Planned |  |
-| 6 | Card header | [1211:169](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1211-169) | registry/healing/ui/card-header.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 6 | Card | [16463:944](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=16463-944) | registry/healing/ui/card.tsx | Xong ([bảng](mapping/card.md)) | Xong (CS-069) | Xong | Aligned | style là variant trong code |
+| 6 | Card header | [1211:169](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1211-169) | registry/healing/ui/card.tsx | Xong ([bảng](mapping/card.md)) | Xong (CS-069) | Xong | Aligned | Phần con CardHeader; breakpoint mobile, avatar chưa làm |
 
 ### Trang Accordion ([15662:38](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=15662-38))
 

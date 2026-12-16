@@ -688,6 +688,84 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Dọc"
   },
   {
+    "page": "Card",
+    "href": "/docs/components/card",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Card",
+    "href": "/docs/components/card",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Card",
+    "href": "/docs/components/card",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Card",
+    "href": "/docs/components/card",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Card",
+    "href": "/docs/components/card",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Card",
+    "href": "/docs/components/card",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Card",
+    "href": "/docs/components/card",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Card",
+    "href": "/docs/components/card",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Card",
+    "href": "/docs/components/card",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Card",
+    "href": "/docs/components/card",
+    "id": "variant",
+    "title": "Variant"
+  },
+  {
+    "page": "Card",
+    "href": "/docs/components/card",
+    "id": "size",
+    "title": "Size"
+  },
+  {
+    "page": "Card",
+    "href": "/docs/components/card",
+    "id": "header-footer",
+    "title": "Header có hành động và footer"
+  },
+  {
+    "page": "Card",
+    "href": "/docs/components/card",
+    "id": "interactive",
+    "title": "Bấm được và đang chọn"
+  },
+  {
     "page": "Checkbox",
     "href": "/docs/components/checkbox",
     "id": "installation",

@@ -51,6 +51,10 @@ const SAMPLES: Record<string, { name: string; jsx: string }> = {
     name: "Tabs, TabsList, TabsTrigger, TabsContent",
     jsx: '<Tabs defaultValue="a"><TabsList><TabsTrigger value="a">A</TabsTrigger></TabsList><TabsContent value="a">A</TabsContent></Tabs>',
   },
+  card: {
+    name: "Card, CardHeader, CardTitle, CardContent",
+    jsx: '<Card variant="elevated"><CardHeader><CardTitle>Tiêu đề</CardTitle></CardHeader><CardContent>Thân</CardContent></Card>',
+  },
   accordion: {
     name: "Accordion, AccordionItem, AccordionTrigger, AccordionContent",
     jsx: '<Accordion type="card"><AccordionItem value="a"><AccordionTrigger>Hỏi</AccordionTrigger><AccordionContent>Đáp</AccordionContent></AccordionItem></Accordion>',
