@@ -4,9 +4,11 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 
 ## Đang chạy
 
-- Nhánh `claude/logo`: logo Healing UI (Linh gửi SVG 16/12/2026) ở thanh trên cùng; favicon.ico 16/32/48, icon.svg, apple-icon.png 180. Kế tiếp: Menu (P1), Input group dropdown dùng Select.
+- Nhánh `claude/license`: LICENSE MIT, package.json license, README. Kế tiếp: Menu (P1), Input group dropdown dùng Select.
 
 ## Chuỗi đã xong
+
+- 16/12/2026: #72 logo, favicon Healing UI (ảnh gốc 12 trang foundations từ CI).
 
 - 16/12/2026: #71 ghi Figma CS-054 (figma-doc-links.json 27 link).
 

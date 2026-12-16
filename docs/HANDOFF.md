@@ -18,7 +18,7 @@ Linh chuyển sang tài khoản Claude khác vì tài khoản cũ hết token. M
 - Figma: đợt Code sync mới nhất CS-050 (dòng `Code:` Checkbox, Kbd). Lần quét `figma:scan` cuối (14/12/2026): ok, 18 link docs, 124 set có dòng "Từ khoá".
 - Quyết định đã duyệt nhưng chưa code: Input group (`docs/mapping/input-group.md`, mục 10 đến 16 của trang so sánh).
 
-**GitHub Actions (đã xử lý 16/12/2026):** Actions bị chặn vì hết phút miễn phí của repo private ("recent account payments have failed..."). Linh chuyển mọi repo sang public (dự án cộng đồng) nên Actions miễn phí, không giới hạn phút. Claude đã quét lịch sử git healing-ui trước (không có secret, commit dùng email noreply). CI chạy lại xanh, chuỗi #67 đến #70 đã merge.
+**GitHub Actions (đã xử lý 16/12/2026):** Actions bị chặn vì hết phút miễn phí của repo private ("recent account payments have failed..."). Linh chuyển mọi repo sang public (dự án cộng đồng) nên Actions miễn phí, không giới hạn phút. Claude đã quét lịch sử git healing-ui trước (không có secret, commit dùng email noreply). CI chạy lại xanh, chuỗi #67 đến #70 đã merge. Repo public nên thêm LICENSE MIT (Claude tự làm theo A13, cùng license với Healing-Icons; Linh đổi được).
 
 **Việc tiếp theo, theo thứ tự:**
 1. Input group: đã code ở tài khoản mới (14/12/2026, nhánh `claude/input-group`, xem `docs/progress.md`). Đã thêm `FieldDescription aside` (bộ đếm ký tự, mục 15) và prop `disabled` ở nhóm (Linh duyệt). PR #50 đã merge; Figma CS-049 xong (dòng `Code:` của Input, link trang Input group).
