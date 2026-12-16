@@ -79,7 +79,7 @@ export default function TimelinePage() {
         <>
           <Section level={3} id="status" title="Trạng thái" note="Figma status: complete (chấm brand, nối fg-brand-primary), current (vòng 14 viền 2 fg-brand-primary có chấm, giờ text-brand-secondary, badge), incomplete (vòng rỗng fg-quaternary). Nối mặc định border-secondary.">
             <Timeline className="max-w-100">
-              <TimelineItem status="complete" title="Đã đặt hàng" time="09:12" dateTime="2026-12-17T09:12" description="Đơn #10482, 3 sản phẩm" />
+              <TimelineItem status="complete" title="Đã đặt hàng" time="09:12" dateTime="2026-12-17T09:12" description="Đơn số 10482, 3 sản phẩm" />
               <TimelineItem status="complete" title="Đã thanh toán" time="09:14" dateTime="2026-12-17T09:14" description="Thẻ Visa đuôi 4421" />
               <TimelineItem status="current" title="Đang giao" time="14:30" dateTime="2026-12-17T14:30" description="Shipper đang trên đường tới bạn" badge={<Badge size="sm" color="brand">Hiện tại</Badge>} />
               <TimelineItem status="incomplete" title="Đã nhận hàng" description="Dự kiến trước 18:00" />
