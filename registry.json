@@ -203,7 +203,7 @@
       "name": "dialog",
       "type": "registry:ui",
       "title": "Dialog",
-      "description": "Hộp thoại giữa màn hình trên lớp phủ mờ: DialogContent size sm, md, lg, xl (384 đến 768), khung kính 4 px; DialogHeader alignment, icon; DialogBody cuộn; DialogFooter nút chia đều; nút X là CloseButton.",
+      "description": "Hộp thoại giữa màn hình trên lớp phủ mờ: DialogContent size sm, md, lg, xl (384 đến 768), khung kính 4 px; DialogHeader alignment, icon; DialogBody cuộn; DialogFooter nút canh phải; nút X là CloseButton.",
       "dependencies": [
         "@base-ui/react"
       ],

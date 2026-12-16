@@ -56,3 +56,23 @@ test("dialog: rộng theo size, khung kính và nút X theo Figma", async ({ pag
     await expect(content).toBeHidden()
   }
 })
+
+test("dialog: footer ngang nút ôm chữ canh phải từ 768, màn hẹp xếp dọc rộng hết (Figma Dialog footer basic, stretch)", async ({ page }) => {
+  const measure = async () => {
+    const dialog = page.getByRole("dialog", { name: "Đổi tên dự án" })
+    const footer = dialog.locator("[data-slot=dialog-footer]")
+    const f = await footer.boundingBox()
+    const b = await footer.getByRole("button", { name: "Lưu" }).boundingBox()
+    return { right: Math.round(f!.x + f!.width - (b!.x + b!.width)), wide: b!.width > f!.width / 2 }
+  }
+  await page.setViewportSize({ width: 1280, height: 800 })
+  await page.goto(PAGE)
+  await page.locator('section[aria-labelledby="basic"]').getByRole("button", { name: "Đổi tên" }).click()
+  await page.waitForTimeout(400)
+  expect(await measure()).toEqual({ right: 20, wide: false })
+  await page.keyboard.press("Escape")
+  await page.setViewportSize({ width: 375, height: 800 })
+  await page.locator('section[aria-labelledby="basic"]').getByRole("button", { name: "Đổi tên" }).click()
+  await page.waitForTimeout(400)
+  expect(await measure()).toEqual({ right: 20, wide: true })
+})

@@ -52,7 +52,7 @@ const HEADER_PROPS = [
 ] as const
 
 const FOOTER_PROPS = [
-  ["orientation", "horizontal (nút chia đều ngang) · vertical (xếp dọc, nút chính trên cùng); màn hẹp luôn dọc", "horizontal"],
+  ["orientation", "horizontal (nút ôm chữ, canh phải) · vertical (xếp dọc, nút chính trên cùng); màn hẹp luôn dọc", "horizontal"],
   ["divider", "đường kẻ trên footer", "true"],
 ] as const
 
@@ -149,7 +149,7 @@ export default function DialogPage() {
       comparison={<ComparisonList current="dialog" items={COMPARE} />}
       examples={
         <>
-          <Section level={3} id="basic" title="Cơ bản" note="Header (tiêu đề, mô tả, nút X), DialogBody, footer hai nút chia đều. Nút chính đặt cuối.">
+          <Section level={3} id="basic" title="Cơ bản" note="Header (tiêu đề, mô tả, nút X), DialogBody, footer hai nút canh phải. Nút chính đặt cuối.">
             <RenameDialog label="Đổi tên" />
           </Section>
 
@@ -257,7 +257,7 @@ export default function DialogPage() {
         <>
           <li>Thêm size sm, md, lg, xl theo Figma; shadcn một độ rộng 384, đổi bằng className.</li>
           <li>Thêm DialogBody: padding 20 như header, cuộn riêng (shadcn tự đặt div cuộn).</li>
-          <li>DialogHeader có alignment, icon, divider; DialogFooter có orientation, divider, nút chia đều; shadcn footer canh phải.</li>
+          <li>DialogHeader có alignment, icon, divider; DialogFooter có orientation, divider; màn hẹp nút xếp dọc rộng hết khung như shadcn.</li>
           <li>Nút X là CloseButton 3xs; DialogClose không có children là nút X.</li>
           <li>Bỏ showCloseButton của DialogFooter (nút Close chữ): đặt DialogClose render Button.</li>
         </>
