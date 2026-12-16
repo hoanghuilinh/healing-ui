@@ -217,6 +217,11 @@ export const FILE_UPLOAD_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ["<Attachment> (AI Elements)", '<FileUploadItem status="uploading" progress={40} />', "Dòng tệp có tiến độ, lỗi, nút huỷ, xoá, thử lại"],
 ]
 
+export const CHOICE_CARD_SHADCN_MAP: readonly ShadcnMapRow[] = [
+  ['<FieldLabel><Field orientation="horizontal"><FieldContent>…</FieldContent><RadioGroupItem /></Field></FieldLabel>', '<ChoiceCard control={<RadioGroupItem value="…" />} title="…" description="…" />', "Gói thành một component; icon, badge, subtext, viền brand khi chọn theo Figma"],
+  ["(Checkbox, Switch như trên)", "<ChoiceCard control={<Checkbox />} /> · <ChoiceCard control={<Switch />} />", "Một component cho ba set Figma"],
+]
+
 export const TOGGLE_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ['<Toggle aria-label="In đậm"><BoldIcon /></Toggle>', '<Toggle icon={<TextBoldIcon />} accessibleLabel="In đậm" />', "Chỉ có icon: nút vuông, tự có tooltip (như Icon button)"],
   ['<Toggle size="sm">', '<Toggle size="sm">', "Có size xs, sm, md, lg như Button; shadcn sm, default, lg"],

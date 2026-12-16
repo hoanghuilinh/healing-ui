@@ -1,0 +1,44 @@
+import { expect, test } from "@playwright/test"
+
+// Choice card (docs/mapping/choice-card.md): bấm bất kỳ đâu trên thẻ là chọn; chọn thì viền brand 2; md cao hơn sm.
+
+const PAGE = "/docs/components/choice-card"
+const card = (page: import("@playwright/test").Page, title: string) =>
+  page.locator("#radio, #checkbox, #switch").locator("xpath=following::*[@data-slot='choice-card']").filter({ hasText: title }).first()
+
+test("choice card: bấm thẻ chọn radio, viền brand", async ({ page }) => {
+  await page.goto(PAGE)
+  const solo = card(page, "Cá nhân")
+  const radio = solo.getByRole("radio")
+  await expect(radio).not.toBeChecked()
+  await solo.scrollIntoViewIfNeeded()
+  const box = (await solo.boundingBox())!
+  await page.mouse.click(box.x + box.width / 2, box.y + box.height - 6)
+  await expect(radio).toBeChecked()
+  await expect(card(page, "Nhóm").getByRole("radio")).not.toBeChecked()
+  await expect.poll(() => solo.evaluate((el) => getComputedStyle(el).boxShadow)).toMatch(/0px 0px 0px 2px inset/)
+})
+
+test("choice card: checkbox, switch, mô tả nối aria, size", async ({ page }) => {
+  await page.goto(PAGE)
+  const push = card(page, "Thông báo đẩy")
+  const cb = push.getByRole("checkbox")
+  await expect(cb).not.toBeChecked()
+  // Bấm lên dòng mô tả (lớp ::after của nhãn phủ cả thẻ nên điểm bấm thuộc nhãn).
+  const desc = push.getByText("Ngay khi có người nhắc tới bạn.")
+  await desc.scrollIntoViewIfNeeded()
+  const d = (await desc.boundingBox())!
+  await page.mouse.click(d.x + d.width / 2, d.y + d.height / 2)
+  await expect(cb).toBeChecked()
+  expect(await cb.getAttribute("aria-describedby")).toBeTruthy()
+
+  const weekly = card(page, "Bản tin hằng tuần")
+  const sw = weekly.getByRole("switch")
+  await expect(sw).not.toBeChecked()
+  await weekly.click({ position: { x: 20, y: 20 } })
+  await expect(sw).toBeChecked()
+
+  const sm = page.locator("[data-slot=choice-card][data-size=sm]").first()
+  const md = page.locator("[data-slot=choice-card][data-size=md]").first()
+  expect((await sm.boundingBox())!.height).toBeLessThan((await md.boundingBox())!.height)
+})
