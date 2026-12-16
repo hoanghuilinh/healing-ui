@@ -4,14 +4,15 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 
 ## Đang chạy
 
-- #102 `claude/drawer`: Drawer Aligned, Figma CS-073. Đã gộp main (có #101). Kế tiếp: CI, merge.
-- Nhánh `claude/tag` (xếp trên drawer): PR #103, Figma CS-074. Kế tiếp: merge sau #102.
+- #103 `claude/tag`: Tag Aligned, Figma CS-074. Đã gộp main (có #102). Kế tiếp: CI, merge.
 - Nhánh `claude/combobox` (xếp trên tag): PR #104, Figma CS-075. Kế tiếp: merge sau #103.
 - Nhánh `claude/empty-state` (xếp trên combobox): PR #105, Figma CS-076. Kế tiếp: merge sau #104.
-- Nhánh `claude/breadcrumb` (xếp trên empty-state): PR #106. Kế tiếp: Figma CS-077, merge sau #105.
+- Nhánh `claude/breadcrumb` (xếp trên empty-state): PR #106, Figma CS-077. Kế tiếp: merge sau #105.
+- Nhánh `claude/pagination` (xếp trên breadcrumb): PR #107. Kế tiếp: Figma CS-078, merge sau #106.
 
 ## Chuỗi đã xong
 
+- 17/12/2026: #102 Drawer Aligned, lớp phủ Dialog mờ 70%, Figma CS-073.
 - 17/12/2026: #101 Toast Aligned (sonner), Figma CS-072.
 - 17/12/2026: #100 List Aligned, Figma CS-071.
 - 17/12/2026: #99 Slider Aligned, Figma CS-070.

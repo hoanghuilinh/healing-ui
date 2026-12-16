@@ -883,6 +883,23 @@
       ]
     },
     {
+      "name": "tag",
+      "type": "registry:ui",
+      "title": "Tag",
+      "description": "Thẻ giá trị gỡ được: Tag (size sm, md, lg; icon, avatar, dot; onRemove, count; invalid, disabled) và TagGroup (wrap, scroll; role list).",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/tag",
+      "files": [
+        {
+          "path": "registry/healing/ui/tag.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "button",
       "type": "registry:ui",
       "title": "Button",

@@ -1,0 +1,28 @@
+# Tag: ánh xạ Figma, shadcn và code
+
+Đọc [Tag 3307:417515](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=3307-417515) (`size` sm · md · lg, `icon` none · dot · avatar · icon, `action` none · x-close · count, trạng thái) và [Tag group 18599:28802](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18599-28802). shadcn không có Tag (gần nhất là Badge và chip của Combobox multiple). Claude tự duyệt theo A13.
+
+## Đo từ Figma
+
+- Cao sm 20, md 24, lg 28; bo radius-sm, md, lg; chữ xs (sm) và sm (md, lg) Medium text-secondary; viền border-primary, nền bg-primary.
+- Lề trái sm 6, md 8, lg 10; lề phải bằng lề trái, còn 2 (sm) hoặc 4 (md, lg) khi có nút X hoặc số.
+- Có avatar: lề trái 2, 4, 6 (bằng lề trên). Icon 12 (sm), 16 (md, lg). Chấm màu 6.
+- Nút X 12, 14, 14 bên trong ô bấm; số đếm là ô bg-secondary bo xs.
+
+## Ánh xạ
+
+| Figma | shadcn | Code | Ghi chú |
+|---|---|---|---|
+| Tag | (không có) | `Tag` | Tên theo bảng mapping (Ant Design, Atlassian gọi Tag). |
+| size | (không) | `size` sm · md · lg | |
+| icon dot · avatar · icon | (không) | `dot`, `avatar`, `icon` | Slot, truyền phần tử. |
+| action x-close | (không) | `onRemove`, `removeLabel` | Có hàm thì hiện nút X; phím Delete, Backspace cũng xoá. |
+| action count | (không) | `count` | |
+| state disabled | (không) | `disabled` (aria-disabled) | Khoá cả nút X. |
+| (không) | (không) | `invalid` | Thêm cho Tag input (email sai, trùng); đề xuất bổ sung Figma. |
+| Tag group | (không) | `TagGroup layout` wrap · scroll | ul role=list; scroll có tabIndex để cuộn bằng phím. |
+
+## Khác (có lý do)
+
+- Xoá xong thì nơi dùng tự chuyển focus (demo chuyển sang thẻ kế tiếp hoặc nút "Xoá hết"); Tag không tự quản danh sách.
+- Thẻ chọn được (checkbox trong Figma) chưa làm: vai trò ARIA khác, sẽ là Toggle group hoặc Filter chip riêng.

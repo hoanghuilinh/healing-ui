@@ -51,6 +51,10 @@ const SAMPLES: Record<string, { name: string; jsx: string }> = {
     name: "Tabs, TabsList, TabsTrigger, TabsContent",
     jsx: '<Tabs defaultValue="a"><TabsList><TabsTrigger value="a">A</TabsTrigger></TabsList><TabsContent value="a">A</TabsContent></Tabs>',
   },
+  tag: {
+    name: "Tag, TagGroup",
+    jsx: '<TagGroup aria-label="Kỹ năng"><Tag>Figma</Tag><Tag count={3}>Thiết kế</Tag></TagGroup>',
+  },
   drawer: {
     name: "Drawer, DrawerTrigger, DrawerContent, DrawerHeader, DrawerTitle, DrawerBody",
     jsx: '<Drawer><DrawerTrigger>Mở</DrawerTrigger><DrawerContent><DrawerHeader><DrawerTitle>Tiêu đề</DrawerTitle></DrawerHeader><DrawerBody>Nội dung</DrawerBody></DrawerContent></Drawer>',

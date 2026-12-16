@@ -3484,6 +3484,90 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Disabled"
   },
   {
+    "page": "Tag",
+    "href": "/docs/components/tag",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Tag",
+    "href": "/docs/components/tag",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Tag",
+    "href": "/docs/components/tag",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Tag",
+    "href": "/docs/components/tag",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Tag",
+    "href": "/docs/components/tag",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Tag",
+    "href": "/docs/components/tag",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Tag",
+    "href": "/docs/components/tag",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Tag",
+    "href": "/docs/components/tag",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Tag",
+    "href": "/docs/components/tag",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Tag",
+    "href": "/docs/components/tag",
+    "id": "removable",
+    "title": "Gỡ được"
+  },
+  {
+    "page": "Tag",
+    "href": "/docs/components/tag",
+    "id": "size",
+    "title": "Size"
+  },
+  {
+    "page": "Tag",
+    "href": "/docs/components/tag",
+    "id": "leading",
+    "title": "Phần đầu"
+  },
+  {
+    "page": "Tag",
+    "href": "/docs/components/tag",
+    "id": "state",
+    "title": "Invalid và disabled"
+  },
+  {
+    "page": "Tag",
+    "href": "/docs/components/tag",
+    "id": "scroll",
+    "title": "Một hàng cuộn"
+  },
+  {
     "page": "Textarea",
     "href": "/docs/components/textarea",
     "id": "installation",
