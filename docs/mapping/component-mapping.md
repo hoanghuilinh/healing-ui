@@ -125,7 +125,7 @@ Viết tắt nguồn tên: **APG** (W3C ARIA Authoring Practices), **sc** (shadc
 
 | shadcn | Healing đề xuất | Alias | Figma hiện tại | Phần con | Biến thể | Trạng thái | Lý do | Nguồn | Phụ thuộc | Ưu tiên |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Avatar | Avatar | | Avatar 14237:8818 (220), Avatar status bottom, Avatar status top, Avatar status icon, Avatar empty icon, Avatar profile photo | `Avatar`, `AvatarImage`, `AvatarFallback`, `AvatarBadge` | content 3, size 8, shape 2 | gộp | Ba set status thành `AvatarBadge` (như sc); empty icon là `AvatarFallback`; profile photo là size lớn | sc, BUI | Dot | P1 |
+| Avatar | Avatar | | Avatar 14237:8818 (220), Avatar status bottom, Avatar status top, Avatar status icon, Avatar empty icon, Avatar profile photo | `Avatar`, `AvatarImage`, `AvatarFallback`, `AvatarBadge` | content 3, size 11, shape 2, color 8 | gộp | Ba set status thành `AvatarBadge` (như sc); empty icon là `AvatarFallback`; profile photo là size lớn | sc, BUI | Dot |Đã có |
 | (Avatar: AvatarGroup) | Avatar group | | Avatar group 18277:57803, Compact avatar group 14237:11729 | `AvatarGroup`, `AvatarGroupCount` | size 3, style 2 | gộp | sc đặt trong Avatar; Compact là variant | sc | Avatar | P2 |
 | (không có) | Avatar label | User, Avatar with text | Avatar label group 82:2793 | | size 3 | Blocks | Avatar + tên + phụ đề: ghép bằng List (Item) | sc Item | Avatar, List | Sau |
 | Badge | Badge | Tag, Label, Pill | Badge 1046:3819 (1.530) | `Badge` | type 6, color 12, size 3 | khớp | Đã Stable | sc | Dot | Đã có |

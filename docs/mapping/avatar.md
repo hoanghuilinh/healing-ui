@@ -1,0 +1,45 @@
+# Avatar: bảng ánh xạ (A11 bước 1 đến 3)
+
+Đọc [Avatar 14237:8818](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=14237-8818) (220 biến thể: `content` image · initials · placeholder, `size` 2xs đến 6xl, `shape` circle · rounded, `color` 8 màu cho initials; `showTopStatus`, `showBottomStatus`, `initials`), Avatar status bottom 14237:11625, Avatar status top 14237:11641, Avatar status icon 11008:45024, Avatar empty icon 14350:66486, Avatar profile photo 1217:108477 ngày 16/12/2026.
+
+**Trạng thái: Aligned (16/12/2026, Claude tự duyệt theo A13); code `registry/healing/ui/avatar.tsx`, trang `/docs/components/avatar`. Lên Stable: trang duyệt Figma và code.**
+
+Nguồn: shadcn bản Base UI (`avatar.tsx`: `Avatar` size sm · default · lg, `AvatarImage`, `AvatarFallback`, `AvatarBadge` là span tự tô, `AvatarGroup`, `AvatarGroupCount`), docs Base UI Avatar (Root span, Image chỉ hiện khi tải xong, Fallback có `delay`, `onLoadingStatusChange`).
+
+## Số đo Figma
+
+| size | px | bo góc rounded (lớp nền) | lùi lớp nền | viền ngoài | chữ initials | khung status |
+|---|---|---|---|---|---|---|
+| 2xs | 16 | 4 | 1 | 0.5 | Text xs Medium | 8 |
+| xs | 20 | 5 | 1 | 0.5 | Text xs | 10 |
+| sm | 24 | 6 | 1 | 0.5 | Text xs | 12 |
+| md | 32 | 8 | 1 | 0.5 | Text sm | 16 |
+| lg | 40 | 10 | 1 | 0.75 | Text md | 18 |
+| xl | 48 | 12 | 1.5 | 0.75 | Text lg | 20 |
+| 2xl | 56 | 14 | 2 | 1 | Text lg | 24 |
+| 3xl | 64 | 16 | 2 | 1 | Display xs | 28 |
+| 4xl | 72 | 18 | 3 | 1 | Display xs | 32 |
+| 5xl | 96 | 24 | 4 | 1 | Display sm | 38.4 |
+| 6xl | 160 | 40 | 6 | 1 | Display lg | 64 |
+
+- circle: lớp nền tròn, viền border-image 0.5 (5xl, 6xl: 0.75).
+- rounded: lớp ngoài bg-primary viền border-secondary_alt; lớp nền lùi vào, bo góc như bảng, viền border-image, bóng shadow-xs (5xl shadow-xl, 6xl shadow-2xl).
+- initials: nền utility-*-200, chữ utility-*-800; gray dùng utility-neutral-200 và 700. Placeholder: nền utility-neutral-200, hình người fg-tertiary (hai Ellipse).
+- Status bottom (khung 32): vòng bg-primary 20, chấm 12: online fg-success-secondary, busy fg-error-secondary (vạch trắng 6×2), away fg-warning-secondary (khuyết tròn 8), offline nền bg-primary viền 2 utility-neutral-500; company là logomark trên nền trắng. Có lớp Reflection (gradient).
+- Status top (khung 32): vòng bg-primary 28, nền 24, icon trắng 16: verified utility-blue-500, pin utility-violet-500, favorite bg-success-solid, add utility-neutral-500, remove utility-red-500; notification là vòng 16 chấm đỏ 12.
+- Vị trí: bottom nằm trên đường chéo 45 độ (circle tâm ở 85.36%), rounded lùi về góc; top tâm ở 82.8% ngang, 17.2% dọc.
+
+## Ánh xạ
+
+| # | Mục | shadcn | Figma | Code (Claude tự duyệt theo A13) |
+|---|---|---|---|---|
+| 1 | Tên | Avatar, AvatarImage, AvatarFallback, AvatarBadge | Avatar + 5 set phụ | Giữ tên shadcn. Ba set status gộp vào `AvatarBadge`, empty icon vào `AvatarFallback`, profile photo là size lớn (bảng mapping). |
+| 2 | Size | sm · default · lg | 2xs đến 6xl | `size` 11 cỡ như Figma, mặc định md (32, gần default của shadcn). |
+| 3 | Shape | tròn | circle · rounded | `shape` circle · rounded. |
+| 4 | content | do phần con | image · initials · placeholder | Không là prop: có `AvatarImage` thì là ảnh, `AvatarFallback` có chữ là initials, không chữ là placeholder. |
+| 5 | Màu | không có | color 8 (chỉ initials) | `color` trên Avatar, Fallback đọc qua context. Placeholder luôn gray như Figma. |
+| 6 | Badge | span tự tô, bottom-right | status bottom 5, status top 6 | `AvatarBadge` `status` online · offline · busy · away · notification; không status thì icon (children) với `color` blue · violet · green · gray · red; `position` bottom · top. |
+| 7 | A11y badge | không có | | Status là role="img" có tên tiếng Việt sẵn; icon cần `label`, không có thì aria-hidden. Busy, away, offline khác hình, không chỉ khác màu. |
+| 8 | Profile photo | không có | sm 72 · md 96 · lg 160 | size 4xl, 5xl, 6xl. |
+| 9 | Group | AvatarGroup, AvatarGroupCount | Avatar group (P2) | Làm sau theo bảng mapping. |
+| 10 | Chưa làm | | Reflection, company, company-placeholder, image-placeholder, Avatar status icon count | Reflection là trang trí gradient, bỏ để chấm gọn khi nhỏ; company dùng `AvatarBadge` với ảnh tự đặt; placeholder khác dùng `AvatarFallback` với icon. Ghi lại khi lên Stable. |

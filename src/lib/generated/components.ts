@@ -135,7 +135,7 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     ],
     "category": "Data display",
     "group": "components",
-    "hasPage": false
+    "hasPage": true
   },
   {
     "name": "Badge",

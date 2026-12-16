@@ -4,6 +4,102 @@ export type DocSection = { page: string; href: string; id: string; title: string
 
 export const DOC_SECTIONS: readonly DocSection[] = [
   {
+    "page": "Avatar",
+    "href": "/docs/components/avatar",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Avatar",
+    "href": "/docs/components/avatar",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Avatar",
+    "href": "/docs/components/avatar",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Avatar",
+    "href": "/docs/components/avatar",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Avatar",
+    "href": "/docs/components/avatar",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Avatar",
+    "href": "/docs/components/avatar",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Avatar",
+    "href": "/docs/components/avatar",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Avatar",
+    "href": "/docs/components/avatar",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Avatar",
+    "href": "/docs/components/avatar",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Avatar",
+    "href": "/docs/components/avatar",
+    "id": "content",
+    "title": "Ảnh, chữ viết tắt, hình người"
+  },
+  {
+    "page": "Avatar",
+    "href": "/docs/components/avatar",
+    "id": "size",
+    "title": "Size"
+  },
+  {
+    "page": "Avatar",
+    "href": "/docs/components/avatar",
+    "id": "shape",
+    "title": "Shape"
+  },
+  {
+    "page": "Avatar",
+    "href": "/docs/components/avatar",
+    "id": "color",
+    "title": "Màu chữ viết tắt"
+  },
+  {
+    "page": "Avatar",
+    "href": "/docs/components/avatar",
+    "id": "status",
+    "title": "Trạng thái"
+  },
+  {
+    "page": "Avatar",
+    "href": "/docs/components/avatar",
+    "id": "badge-icon",
+    "title": "Badge icon"
+  },
+  {
+    "page": "Avatar",
+    "href": "/docs/components/avatar",
+    "id": "profile",
+    "title": "Ảnh hồ sơ"
+  },
+  {
     "page": "Badge",
     "href": "/docs/components/badge",
     "id": "installation",
