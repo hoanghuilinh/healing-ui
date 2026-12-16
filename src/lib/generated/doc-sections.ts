@@ -5788,6 +5788,90 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Một hàng cuộn"
   },
   {
+    "page": "Tag input",
+    "href": "/docs/components/tag-input",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Tag input",
+    "href": "/docs/components/tag-input",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Tag input",
+    "href": "/docs/components/tag-input",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Tag input",
+    "href": "/docs/components/tag-input",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Tag input",
+    "href": "/docs/components/tag-input",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Tag input",
+    "href": "/docs/components/tag-input",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Tag input",
+    "href": "/docs/components/tag-input",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Tag input",
+    "href": "/docs/components/tag-input",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Tag input",
+    "href": "/docs/components/tag-input",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Tag input",
+    "href": "/docs/components/tag-input",
+    "id": "inner",
+    "title": "Inner"
+  },
+  {
+    "page": "Tag input",
+    "href": "/docs/components/tag-input",
+    "id": "size",
+    "title": "Size"
+  },
+  {
+    "page": "Tag input",
+    "href": "/docs/components/tag-input",
+    "id": "outer",
+    "title": "Outer"
+  },
+  {
+    "page": "Tag input",
+    "href": "/docs/components/tag-input",
+    "id": "invalid",
+    "title": "Kiểm giá trị"
+  },
+  {
+    "page": "Tag input",
+    "href": "/docs/components/tag-input",
+    "id": "disabled",
+    "title": "Disabled"
+  },
+  {
     "page": "Textarea",
     "href": "/docs/components/textarea",
     "id": "installation",

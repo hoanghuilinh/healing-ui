@@ -45,7 +45,8 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 - Nhánh `claude/metric` (xếp trên rating): Metric Aligned (P3); Figma CS-104 xong. Kế tiếp: PR, merge sau #134. 
 - Nhánh `claude/timeline` (xếp trên metric): Timeline Aligned (P3); Figma CS-105 xong. Kế tiếp: PR, merge sau #135. 
 - Nhánh `claude/tree-view` (xếp trên timeline): Tree view Aligned (P3); Figma CS-106 xong. Kế tiếp: PR, merge sau #136. 
-- Nhánh `claude/rating-scale` (xếp trên tree-view): RatingScale Aligned (P3); Figma CS-107 xong. Kế tiếp: PR, merge sau #137. Sau đó P3: Tag input, Resizable, Tour.
+- Nhánh `claude/rating-scale` (xếp trên tree-view): RatingScale Aligned (P3); Figma CS-107 xong. Kế tiếp: PR, merge sau #137. 
+- Nhánh `claude/tag-input` (xếp trên rating-scale): Tag input Aligned (P3); Figma CS-108 xong. Kế tiếp: PR, merge sau #138. Sau đó P3: Resizable, Tour, Carousel.
 
 ## Chuỗi đã xong
 

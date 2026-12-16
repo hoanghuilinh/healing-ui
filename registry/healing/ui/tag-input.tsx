@@ -1,0 +1,238 @@
+"use client"
+
+import * as React from "react"
+import { Input as InputPrimitive } from "@base-ui/react/input"
+
+import { cn } from "@/registry/healing/lib/utils"
+import { Tag, type TagSize } from "@/registry/healing/ui/tag"
+
+// Tag input theo Figma Tag input 16820:2661, layout single-line (docs/mapping/tag-input.md, Claude tự duyệt
+// theo CLAUDE.md A13 ngày 17/12/2026). Ô nhập nhiều giá trị tự do thành thẻ: Enter hoặc dấu phẩy để thêm,
+// dán danh sách, Backspace ở ô trống xoá thẻ cuối, mũi tên trái phải đi qua nút xoá của các thẻ; thêm, xoá
+// báo bằng aria-live. Chọn từ danh sách cố định thì dùng Combobox multiple.
+
+type Size = "xs" | "sm" | "md" | "lg"
+
+// Ô cao tối thiểu 32, 36, 40, 44 (như Input); thẻ trong ô 20, 24, 28, 28 px.
+const BOX: Record<Size, { box: string; tag: TagSize; text: string; control: string }> = {
+  xs: { box: "min-h-8 gap-xs px-md py-sm", tag: "sm", text: "text-sm", control: "h-5" },
+  sm: { box: "min-h-9 gap-xs px-lg py-sm", tag: "md", text: "text-sm", control: "h-6" },
+  md: { box: "min-h-10 gap-sm px-lg py-sm", tag: "lg", text: "text-md", control: "h-7" },
+  lg: { box: "min-h-11 gap-sm px-lg py-md", tag: "lg", text: "text-md", control: "h-7" },
+}
+
+const SPLIT = /[,;\n]/
+
+type TagInputProps = Omit<InputPrimitive.Props, "className" | "size" | "value" | "defaultValue" | "onValueChange"> & {
+  className?: string
+  /** Các thẻ (có điều khiển). */
+  value?: string[]
+  defaultValue?: string[]
+  onValueChange?: (value: string[]) => void
+  /** xs · sm · md (mặc định) · lg: ô cao tối thiểu 32, 36, 40, 44; tự cao thêm khi thẻ xuống dòng. */
+  size?: Size
+  /** inner (mặc định): thẻ trong ô, chữ gõ ngay sau thẻ cuối · outer: thẻ dưới ô. */
+  variant?: "inner" | "outer"
+  /** Kiểm từng thẻ: trả về false thì thẻ hiện lỗi (vẫn được thêm để người dùng sửa). */
+  validate?: (tag: string) => boolean
+  /** Cho thêm thẻ trùng. Mặc định false (gõ trùng thì bỏ qua). */
+  allowDuplicates?: boolean
+  /** Số thẻ tối đa. */
+  max?: number
+  /** Lỗi cả ô (viền đỏ, aria-invalid); thẻ sai thì tự lỗi theo validate. */
+  invalid?: boolean
+  /** Phần cuối ô (Figma trailing): Inline select quyền, Button utility. */
+  trailing?: React.ReactNode
+  /** Câu báo cho trình đọc. Mặc định "Đã thêm X", "Đã xoá X". */
+  announce?: { added: (tag: string) => string; removed: (tag: string) => string }
+}
+
+/** Ô nhập nhiều giá trị dạng thẻ (email mời, nhãn). Nhãn, gợi ý, lỗi: đặt trong Field. */
+function TagInput({
+  value,
+  defaultValue = [],
+  onValueChange,
+  size = "md",
+  variant = "inner",
+  validate,
+  allowDuplicates = false,
+  max,
+  invalid,
+  disabled,
+  trailing,
+  placeholder,
+  announce = { added: (t) => `Đã thêm ${t}`, removed: (t) => `Đã xoá ${t}` },
+  className,
+  onKeyDown,
+  onPaste,
+  onBlur,
+  ...props
+}: TagInputProps) {
+  const [inner, setInner] = React.useState(defaultValue)
+  const tags = value ?? inner
+  const [text, setText] = React.useState("")
+  const [message, setMessage] = React.useState("")
+  const inputRef = React.useRef<HTMLInputElement>(null)
+  const listRef = React.useRef<HTMLUListElement>(null)
+  const b = BOX[size]
+
+  function commit(next: string[]) {
+    if (value === undefined) setInner(next)
+    onValueChange?.(next)
+  }
+
+  function add(raw: string) {
+    const parts = raw.split(SPLIT).map((s) => s.trim()).filter(Boolean)
+    if (!parts.length) return
+    const next = [...tags]
+    const added: string[] = []
+    for (const p of parts) {
+      if (max !== undefined && next.length >= max) break
+      if (!allowDuplicates && next.includes(p)) continue
+      next.push(p)
+      added.push(p)
+    }
+    if (added.length) {
+      commit(next)
+      setMessage(added.map(announce.added).join(". "))
+    }
+    setText("")
+  }
+
+  function remove(index: number) {
+    const t = tags[index]
+    commit(tags.filter((_, i) => i !== index))
+    setMessage(announce.removed(t))
+  }
+
+  const removeButtons = () => Array.from(listRef.current?.querySelectorAll<HTMLButtonElement>("button") ?? [])
+
+  function handleKeyDown(e: Parameters<NonNullable<InputPrimitive.Props["onKeyDown"]>>[0]) {
+    onKeyDown?.(e)
+    if (e.defaultPrevented || e.nativeEvent.isComposing) return
+    const el = e.currentTarget
+    if (e.key === "Enter" || e.key === ",") {
+      if (text.trim()) {
+        e.preventDefault()
+        add(text)
+      } else if (e.key === ",") e.preventDefault()
+    } else if (e.key === "Backspace" && text === "" && tags.length) {
+      e.preventDefault()
+      remove(tags.length - 1)
+    } else if (e.key === "ArrowLeft" && el.selectionStart === 0 && el.selectionEnd === 0 && variant === "inner") {
+      const buttons = removeButtons()
+      if (buttons.length) {
+        e.preventDefault()
+        buttons[buttons.length - 1].focus()
+      }
+    }
+  }
+
+  // Mũi tên trái phải giữa các nút xoá; phải ở thẻ cuối thì về ô nhập.
+  function handleListKeyDown(e: React.KeyboardEvent<HTMLUListElement>) {
+    if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return
+    const buttons = removeButtons()
+    const i = buttons.indexOf(e.target as HTMLButtonElement)
+    if (i < 0) return
+    e.preventDefault()
+    const next = e.key === "ArrowLeft" ? buttons[Math.max(i - 1, 0)] : buttons[i + 1]
+    if (next) next.focus()
+    else inputRef.current?.focus()
+  }
+
+  const list = tags.length > 0 && (
+    <ul
+      ref={listRef}
+      data-slot="tag-input-list"
+      aria-label="Các giá trị đã nhập"
+      className={cn("contents", variant === "outer" && "flex flex-wrap gap-sm")}
+      onKeyDown={handleListKeyDown}
+    >
+      {tags.map((t, i) => (
+        <li key={`${t}-${i}`} className="inline-flex max-w-full">
+          <Tag
+            size={variant === "outer" ? "md" : b.tag}
+            invalid={validate ? !validate(t) : false}
+            disabled={disabled}
+            removeLabel={validate && !validate(t) ? `Xoá ${t}, giá trị không hợp lệ` : `Xoá ${t}`}
+            onRemove={() => {
+              remove(i)
+              inputRef.current?.focus()
+            }}
+          >
+            {t}
+          </Tag>
+        </li>
+      ))}
+    </ul>
+  )
+
+  const box = (
+    <div
+      data-slot="tag-input"
+      data-disabled={disabled || undefined}
+      onMouseDown={(e) => {
+        // Bấm vào khoảng trống của ô thì focus ô nhập (không cướp focus của nút xoá, trailing).
+        if (e.target === e.currentTarget) {
+          e.preventDefault()
+          inputRef.current?.focus()
+        }
+      }}
+      className={cn(
+        "flex w-full cursor-text flex-wrap items-center rounded-md bg-primary shadow-xs",
+        "inset-ring inset-ring-(--color-border-control) transition-[box-shadow] duration-100 motion-reduce:transition-none",
+        "hover:inset-ring-(--color-border-control-hover)",
+        "has-[input:focus]:inset-ring-2 has-[input:focus]:inset-ring-(--color-border-brand) has-[input:focus]:shadow-focus-ring-shadow-xs",
+        "has-[input[aria-invalid=true]]:inset-ring-(--color-border-error) has-[input[data-invalid]]:inset-ring-(--color-border-error)",
+        "has-[input[aria-invalid=true]:focus]:shadow-focus-ring-error-shadow-xs has-[input[data-invalid]:focus]:shadow-focus-ring-error-shadow-xs",
+        "data-disabled:cursor-not-allowed data-disabled:opacity-50",
+        b.box,
+        className
+      )}
+    >
+      {variant === "inner" && list}
+      <InputPrimitive
+        ref={inputRef}
+        data-slot="tag-input-control"
+        value={text}
+        onValueChange={(v) => setText(v)}
+        onKeyDown={handleKeyDown}
+        onPaste={(e) => {
+          onPaste?.(e)
+          const pasted = e.clipboardData.getData("text")
+          if (!e.defaultPrevented && SPLIT.test(pasted)) {
+            e.preventDefault()
+            add(text + pasted)
+          }
+        }}
+        onBlur={(e) => {
+          onBlur?.(e)
+          if (text.trim()) add(text)
+        }}
+        disabled={disabled}
+        aria-invalid={invalid || undefined}
+        placeholder={variant === "inner" && tags.length > 0 ? undefined : placeholder}
+        className={cn(
+          "min-w-20 flex-1 bg-transparent text-primary outline-none placeholder:text-placeholder disabled:cursor-not-allowed",
+          b.text,
+          b.control
+        )}
+        {...props}
+      />
+      {trailing && <div className="ml-auto flex shrink-0 items-center gap-xs">{trailing}</div>}
+    </div>
+  )
+
+  return (
+    <>
+      {box}
+      {variant === "outer" && list}
+      <span aria-live="polite" className="sr-only">
+        {message}
+      </span>
+    </>
+  )
+}
+
+export { TagInput }
+export type { TagInputProps }
