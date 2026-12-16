@@ -5,7 +5,7 @@ import "./globals.css"
 import { SiteHeader } from "@/components/SiteHeader"
 import { ThemeProvider } from "@/components/ThemeProvider"
 import { SkipLink } from "@/registry/healing/ui/skip-link"
-import { SITE_DESCRIPTION, SITE_NAME } from "@/lib/site"
+import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site"
 
 // Font theo text style Figma (bộ mặc định data-font="inter"): Inter cho display, body; Geist Mono cho code.
 // Token typography đọc biến --font-inter, --font-geist-mono (tokens-build: móc --font-<tên>).
@@ -25,6 +25,10 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: { default: SITE_NAME, template: `%s · ${SITE_NAME}` },
   description: SITE_DESCRIPTION,
+  metadataBase: new URL(SITE_URL),
+  // Ảnh chia sẻ link: src/app/opengraph-image.png (1200 × 630, logo Healing UI), chữ thay thế ở opengraph-image.alt.txt.
+  openGraph: { siteName: SITE_NAME, locale: "vi_VN", type: "website" },
+  twitter: { card: "summary_large_image" },
 }
 
 export default function RootLayout({

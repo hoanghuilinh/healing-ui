@@ -1,4 +1,6 @@
 export const SITE_NAME = "Healing UI"
+/** Địa chỉ production (metadataBase: link ảnh Open Graph tuyệt đối). */
+export const SITE_URL = "https://healing-ui.vercel.app"
 export const SITE_DESCRIPTION =
   "Thư viện component dựng từ [HL] Design System, dùng chung cho dev và designer."
 
