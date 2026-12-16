@@ -241,3 +241,10 @@ export const COLLAPSIBLE_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ["<CollapsibleTrigger render={<Button />}>", "<CollapsibleTrigger render={<Button />}>", "Giống nhau"],
   ["<CollapsibleContent>", "<CollapsibleContent>", "Có sẵn trượt chiều cao, tắt khi giảm chuyển động"],
 ]
+
+export const ACCORDION_SHADCN_MAP: readonly ShadcnMapRow[] = [
+  ['<Accordion defaultValue={["item-1"]}>', '<Accordion type="card" size="md" defaultValue={["item-1"]}>', "type, size theo Figma; mục lấy theo nhóm"],
+  ["<Accordion multiple>", "<Accordion multiple>", "Giống nhau (Base UI)"],
+  ["<AccordionTrigger>", "<AccordionTrigger icon={<GearIcon />} headingLevel={2}>", "Thêm icon đầu và cấp heading"],
+  ["<AccordionContent>", "<AccordionContent>", "Tự lùi theo icon đầu và chevron"],
+]

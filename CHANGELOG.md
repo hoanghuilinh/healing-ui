@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 16/12/2026
 
+- **Accordion** Aligned (`@healing/accordion`, Claude tự duyệt theo A13): `Accordion` (`type` divider, card, filled; `size` sm, md, lg; `multiple`), `AccordionItem`, `AccordionTrigger` (`icon`, `headingLevel`), `AccordionContent` (tự lùi theo icon đầu). Gộp hai set Figma Accordion và Accordion item.
 - **Collapsible** Aligned (`@healing/collapsible`, Claude tự duyệt theo A13): `Collapsible`, `CollapsibleTrigger`, `CollapsibleContent` (Base UI; trượt chiều cao, tắt khi giảm chuyển động). Figma không có set riêng.
 - **Skeleton** Aligned (`@healing/skeleton`, Claude tự duyệt theo A13): `Skeleton` (`shape` line, circle, square, pill, rectangle; `size` sm, md, lg theo Figma), `SkeletonText` (`lines`, `size` xs đến xl, dòng cao đúng line-height). aria-hidden; dừng nhấp nháy khi giảm chuyển động.
 - **Progress** Aligned (`@healing/progress`, Claude tự duyệt theo A13): Base UI Progress; `shape` bar, circle, half-circle (gộp Progress và Progress (circle) của Figma), `size`, `tone` 5, `label`, `labelPosition` right, top, bottom, top-floating, bottom-floating.

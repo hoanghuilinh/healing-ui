@@ -24,7 +24,7 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     ],
     "category": "Layout",
     "group": "components",
-    "hasPage": false
+    "hasPage": true
   },
   {
     "name": "Alert",
