@@ -136,8 +136,8 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
-| 3 | Radio | [16736:120066](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=16736-120066) | registry/healing/ui/radio-group.tsx (`RadioGroupItem`) | Xong ([bảng](mapping/radio-group.md)) | Chưa (chờ CS: dòng Code) | Xong | Stable | Chỉ là vòng tròn; text=true là FieldItem với FieldLabel, FieldContent |
-| 3 | Radio group | [17010:4043](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17010-4043) | registry/healing/ui/radio-group.tsx | Xong ([bảng](mapping/radio-group.md)) | Chưa (chờ CS: dòng Code) | Xong | Stable | Cùng khuôn Checkbox group; invalid, disabled ở nhóm áp cho mọi mục; thêm responsive |
+| 3 | Radio | [16736:120066](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=16736-120066) | registry/healing/ui/radio-group.tsx (`RadioGroupItem`) | Xong ([bảng](mapping/radio-group.md)) | Xong (CS-052: dòng Code) | Xong | Stable | Chỉ là vòng tròn; text=true là FieldItem với FieldLabel, FieldContent |
+| 3 | Radio group | [17010:4043](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17010-4043) | registry/healing/ui/radio-group.tsx | Xong ([bảng](mapping/radio-group.md)) | Xong (CS-052: dòng Code) | Xong | Stable | Cùng khuôn Checkbox group; invalid, disabled ở nhóm áp cho mọi mục; thêm responsive |
 | 3 | Radio card group | [1142:87213](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1142-87213) | registry/healing/ui/radio-card-group.tsx | Chưa | Chưa | Chưa | Planned |  |
 | 3 | Radio card | [124:2838](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=124-2838) | registry/healing/ui/radio-card.tsx | Chưa | Chưa | Chưa | Planned |  |
 

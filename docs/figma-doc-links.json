@@ -1,5 +1,5 @@
 {
-  "scannedAt": "2026-12-16T02:14:54.316Z",
+  "scannedAt": "2026-12-16T03:19:02.991Z",
   "note": "Bản chụp link healing-ui.vercel.app/docs/... trong description Figma. Cập nhật từ kết quả `links` của pnpm figma:scan (A9 bước 1). CI kiểm bằng pnpm figma:links.",
   "links": [
     { "id": "1046:12310", "name": ".Dot", "path": "/docs/components/dot" },
@@ -10,17 +10,19 @@
     { "id": "18532:4469", "name": "Count badge", "path": "/docs/components/count-badge" },
     { "id": "18532:4451", "name": "Status badge", "path": "/docs/components/status-badge" },
     { "id": "3287:427074", "name": "Button", "path": "/docs/components/button" },
+    { "id": "1097:63652", "name": "Checkbox", "path": "/docs/components/checkbox" },
+    { "id": "17010:1050", "name": "Checkbox group", "path": "/docs/components/checkbox-group" },
     { "id": "1090:57817", "name": "Input", "path": "/docs/components/input" },
     { "id": "1090:57817", "name": "Input", "path": "/docs/components/input-group" },
     { "id": "1238:278", "name": "Textarea", "path": "/docs/components/textarea" },
     { "id": "16465:7362", "name": "Field", "path": "/docs/components/field" },
-    { "id": "17185:2753", "name": ".Hint text", "path": "/docs/components/field" },
     { "id": "17224:2793", "name": ".Label", "path": "/docs/components/label" },
-    { "id": "1192:610", "name": "Spinner", "path": "/docs/components/spinner" },
-    { "id": "19170:207", "name": "Separator", "path": "/docs/components/separator" },
+    { "id": "17185:2753", "name": ".Hint text", "path": "/docs/components/field" },
+    { "id": "16465:4201", "name": "Kbd", "path": "/docs/components/kbd" },
+    { "id": "16736:120066", "name": "Radio", "path": "/docs/components/radio-group" },
+    { "id": "17010:4043", "name": "Radio group", "path": "/docs/components/radio-group" },
     { "id": "1252:126874", "name": "Divider", "path": "/docs/components/separator" },
-    { "id": "1097:63652", "name": "Checkbox", "path": "/docs/components/checkbox" },
-    { "id": "17010:1050", "name": "Checkbox group", "path": "/docs/components/checkbox-group" },
-    { "id": "16465:4201", "name": "Kbd", "path": "/docs/components/kbd" }
+    { "id": "19170:207", "name": "Separator", "path": "/docs/components/separator" },
+    { "id": "1192:610", "name": "Spinner", "path": "/docs/components/spinner" }
   ]
 }
