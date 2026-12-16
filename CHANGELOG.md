@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 16/12/2026
 
+- **Tabs** Aligned (`@healing/tabs`, Claude tự duyệt theo A13): Base UI Tabs; `TabsList` có `type` 8 kiểu (pill-brand, pill-gray, line, line-filled-brand, line-filled-gray, line-outline, track, track-compact), `size` sm, md, lg, `fullWidth`; `orientation` vertical ở Tabs (gộp set Tabs (vertical)); `TabsBadge`, `TabsSeparator`, `iconOnly`. Chưa có mobile Select và nút cuộn.
 - **Segmented control** Aligned (`@healing/segmented-control`, Claude tự duyệt theo A13): `SegmentedControl` (Base UI RadioGroup: role radiogroup, mũi tên đổi lựa chọn; `size` xs đến lg, `type` default, overlay, overlay-light), `SegmentedControlItem` (icon, `iconOnly`, Count badge). Chia đều bằng className w-full.
 - **Button group** Aligned (`@healing/button-group`, Claude tự duyệt theo A13): `ButtonGroup` (`size` sm, md; `orientation`), `ButtonGroupItem` (icon trước chữ, `iconOnly`, `pressed` là aria-pressed, `render` làm trigger Menu cho nút tách), `ButtonGroupText` (giá trị bước tăng giảm). Không có ButtonGroupSeparator vì mục đã có đường chia như Figma.
 - **Alert** Aligned (`@healing/alert`, Claude tự duyệt theo A13): `Alert` (`intent` neutral · information · error · warning · success, `variant` stroke · lighter, `layout` floating · full-width, `icon`, `onClose`, `closeLabel`, `role` mặc định alert cho error, warning), `AlertText`, `AlertTitle`, `AlertDescription`, `AlertActions`. Dưới 768 px tự đổi bố cục như Figma mobile.

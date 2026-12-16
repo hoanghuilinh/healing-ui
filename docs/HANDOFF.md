@@ -49,6 +49,7 @@ Linh chuyển sang tài khoản Claude khác vì tài khoản cũ hết token. M
 2y. Alert (P1, 16/12/2026, Claude tự duyệt theo A13): Aligned; bảng `docs/mapping/alert.md`. Icon theo intent (Featured icon outline hoặc icon fill), AlertText cho full-width cùng dòng. Figma CS-062 xong (dòng `Code:`). Kế tiếp: trang so Figma và code để lên Stable.
 2z. Button group (P1, 16/12/2026, Claude tự duyệt theo A13): Aligned; bảng `docs/mapping/button-group.md`. Đường chia vẽ bằng after: (nằm trong bề rộng mục như viền trong Figma). Figma CS-063 xong (dòng `Code:` 2 set). Kế tiếp: trang so Figma và code để lên Stable.
 2aa. Segmented control (P1, 16/12/2026, Claude tự duyệt theo A13): Aligned; bảng `docs/mapping/segmented-control.md`. Base UI RadioGroup và Radio. Figma CS-064 xong (dòng `Code:` 2 set). Kế tiếp: trang so Figma và code để lên Stable.
+2ab. Tabs (P1, 16/12/2026, Claude tự duyệt theo A13): Aligned; bảng `docs/mapping/tabs.md`. Chưa làm: breakpoint mobile (Figma đổi thành Select) và showScrollButtons, cần quyết hành vi trước khi lên Stable. Kế tiếp: Figma CS-065.
 3. Tiếp theo phụ thuộc trong bảng `docs/mapping/component-mapping.md` (cột ưu tiên P0, P1): Switch lên Stable, Toggle, Avatar...
 
 **Artifact của tài khoản cũ (tài khoản mới không mở được, trừ khi Linh chia sẻ):**

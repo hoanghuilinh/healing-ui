@@ -498,6 +498,26 @@
       ]
     },
     {
+      "name": "tabs",
+      "type": "registry:ui",
+      "title": "Tabs",
+      "description": "Hàng tab chuyển nội dung cùng cấp (Base UI Tabs): type pill-brand, pill-gray, line, line-filled-brand, line-filled-gray, line-outline, track, track-compact; size sm, md, lg; fullWidth; orientation; TabsBadge, TabsSeparator.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/tabs",
+      "files": [
+        {
+          "path": "registry/healing/ui/tabs.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "avatar",
       "type": "registry:ui",
       "title": "Avatar",

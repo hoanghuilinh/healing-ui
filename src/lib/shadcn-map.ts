@@ -136,6 +136,14 @@ export const SEGMENTED_CONTROL_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ['<ToggleGroup value={["grid"]}>', '<SegmentedControl value="grid">', "Toggle group là aria-pressed, nhiều giá trị; Segmented control đúng một giá trị"],
 ]
 
+export const TABS_SHADCN_MAP: readonly ShadcnMapRow[] = [
+  ['<TabsList variant="line">', '<TabsList type="line">', "8 type theo Figma: pill-brand, pill-gray, line, line-filled-brand, line-filled-gray, line-outline, track, track-compact"],
+  ["(không có)", '<TabsList size="md" fullWidth>', "size sm, md, lg; chia đều bề ngang"],
+  ["<TabsTrigger>", "<TabsTrigger>", "Giống (Base UI Tab); thêm iconOnly"],
+  ["(không có)", "<TabsBadge>, <TabsSeparator>", "Số đếm và vạch ngăn nhóm theo Figma"],
+  ['<Tabs orientation="vertical">', '<Tabs orientation="vertical">', "Giống; Figma tách set Tabs (vertical)"],
+]
+
 export const TOGGLE_GROUP_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ['<ToggleGroup multiple>', '<ToggleGroup multiple>', "Giống nhau (Base UI)"],
   ['<ToggleGroup variant="outline" spacing={0}>', "(không có)", "Figma chỉ một kiểu, khe 4 px"],
