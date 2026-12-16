@@ -8,7 +8,7 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 
 - Nhánh `claude/featured-icon` (xếp trên dialog): Featured icon Aligned (code, docs, test, axe), PR #87, Figma CS-060. Kế tiếp: merge sau #86.
 
-- Nhánh `claude/alert-dialog` (xếp trên featured-icon): Alert dialog Aligned (code, docs, test 2, axe). Kế tiếp: PR, CS-061.
+- Nhánh `claude/alert-dialog` (xếp trên featured-icon): Alert dialog Aligned (code, docs, test 2, axe), PR #89, Figma CS-061. Kế tiếp: merge sau #87.
 
 ## Chuỗi đã xong
 
