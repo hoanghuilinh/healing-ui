@@ -79,7 +79,7 @@ Viết tắt nguồn tên: **APG** (W3C ARIA Authoring Practices), **sc** (shadc
 | (không có) | Inline field, Property field, Editable heading | Inline edit | 18559:307692, 18561:8443, 18559:306234 | | | Blocks | Pattern sửa tại chỗ (bảng thuộc tính) | Figma | Input | Sau |
 | (không có) | Requirement list | Checklist | 18559:306159 | | | Blocks | Pattern trong form mật khẩu | Figma | List | Sau |
 | (không có) | Color input | | 18559:306955 | | size 4 | gộp | Input có ô màu ở đầu: Input group | Figma | Input group | P3 |
-| Native Select | Native select | | không có | `NativeSelect`, `NativeSelectOption`, `NativeSelectOptGroup` | không | thiếu | Rẻ, dùng lại style Select | sc | Select (style) | P2 |
+| Native Select | Native select | | không có | `NativeSelect`, `NativeSelectOption`, `NativeSelectOptGroup` | không | thiếu | Rẻ, dùng lại style Select | sc | Select (style) | Đã có |
 | Select | Select | Dropdown, Picker | Select 3281:377673 (336, type 7), Select menu 14500:40322 | `Select`, `SelectTrigger`, `SelectValue`, `SelectContent`, `SelectGroup`, `SelectItem` | size 4, type 7 | khớp | APG combobox (select-only) | sc, BUI, APG | Field, Popover |Đã có |
 | (không có) | Select (biến thể) | Inline select, Compact select | Inline select 14485:92421, Compact select 14485:92143 | | | gộp | Chỉ khác hình trigger (không viền, nhỏ): variant của Select | Luật gộp | Select | P2 |
 | (không có) | Input group addon select | Country select | Compact select for input 14485:92360 | | | gộp | Select đặt trong Input group (mã nước) | sc Input group | Input group, Select | P2 |
@@ -317,6 +317,7 @@ Người mới thường tìm theo việc cần làm, không theo tên component
 | Kbd | phím tắt, keyboard shortcut, keyboard, shortcut, hotkey |
 | Label | field label, option label, sublabel, optional, nhãn ô nhập, tên trường, trường bắt buộc |
 | Link | liên kết, đường link |
+| Native select | select gốc, menu hệ thống, ô chọn đơn giản |
 | List | danh sách, dòng danh sách, hàng có hành động, danh sách cài đặt |
 | Menu | menu thả xuống, thêm hành động, more actions |
 | Menubar | thanh menu, menu file edit view, menu ứng dụng |

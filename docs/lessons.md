@@ -62,6 +62,7 @@ Kinh nghiệm rút ra khi làm Healing UI (Figma sang code), để phiên sau kh
 
 - **Class Tailwind không được ghép bằng biến (14/12/2026, Input group).** `has-[${CONTROL}:focus]:…` trong template string không sinh CSS vì Tailwind chỉ quét chữ nguyên văn trong file. Viết thẳng cả chuỗi selector (`has-[[data-slot=input-group-control]:focus]:…`).
 - **Khung có phần con có nền: vẽ viền ở lớp `::after` trên cùng (14/12/2026, Input group).** Viền `inset-ring` trên chính khung bị nút segment (nền bg-primary) che. Đặt viền ở `after:absolute after:inset-0 after:z-10 after:pointer-events-none`, trạng thái đổi bằng `has-[…]:after:…`.
+- **`has-disabled:` bắt cả phần tử con bị tắt (17/12/2026, Native select).** Khung bọc `<select>` có `has-disabled:opacity-50` thì option gợi ý `disabled` bên trong cũng khớp, cả ô mờ 50% và axe báo tương phản 1,96:1. Ghi rõ phần tử: `has-[select:disabled]:`.
 
 ## Kiểm thử, so ảnh
 - **Thuộc tính aria của Base UI Field (`aria-labelledby`, `aria-describedby`) gắn sau hydrate.** Test đọc ngay sau `goto` thấy rỗng; chờ `waitForLoadState("networkidle")` trước.

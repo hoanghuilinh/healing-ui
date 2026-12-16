@@ -164,6 +164,13 @@ export const INPUT_OTP_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ["(không có)", '<InputOTP size="sm" invalid>', "Ba cỡ ô và trạng thái lỗi theo Figma"],
 ]
 
+export const NATIVE_SELECT_SHADCN_MAP: readonly ShadcnMapRow[] = [
+  ["<NativeSelect>", "<NativeSelect>", "Giống; thẻ select thật bọc Field.Control để FieldLabel tự gắn nhãn"],
+  ['<NativeSelect size="sm">', '<NativeSelect size="sm">', "Có size xs, sm, md, lg như Select; shadcn sm, default"],
+  ["<NativeSelectOption>, <NativeSelectOptGroup>", "<NativeSelectOption>, <NativeSelectOptGroup>", "Giống"],
+  ["aria-invalid", "aria-invalid hoặc Field invalid", "Viền lỗi như Select"],
+]
+
 export const TOGGLE_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ['<Toggle aria-label="In đậm"><BoldIcon /></Toggle>', '<Toggle icon={<TextBoldIcon />} accessibleLabel="In đậm" />', "Chỉ có icon: nút vuông, tự có tooltip (như Icon button)"],
   ['<Toggle size="sm">', '<Toggle size="sm">', "Có size xs, sm, md, lg như Button; shadcn sm, default, lg"],

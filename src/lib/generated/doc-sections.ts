@@ -2974,6 +2974,84 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Cỡ"
   },
   {
+    "page": "Native select",
+    "href": "/docs/components/native-select",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Native select",
+    "href": "/docs/components/native-select",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Native select",
+    "href": "/docs/components/native-select",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Native select",
+    "href": "/docs/components/native-select",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Native select",
+    "href": "/docs/components/native-select",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Native select",
+    "href": "/docs/components/native-select",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Native select",
+    "href": "/docs/components/native-select",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Native select",
+    "href": "/docs/components/native-select",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Native select",
+    "href": "/docs/components/native-select",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Native select",
+    "href": "/docs/components/native-select",
+    "id": "basic",
+    "title": "Cơ bản"
+  },
+  {
+    "page": "Native select",
+    "href": "/docs/components/native-select",
+    "id": "group",
+    "title": "Nhóm"
+  },
+  {
+    "page": "Native select",
+    "href": "/docs/components/native-select",
+    "id": "size",
+    "title": "Size"
+  },
+  {
+    "page": "Native select",
+    "href": "/docs/components/native-select",
+    "id": "invalid",
+    "title": "Invalid và disabled"
+  },
+  {
     "page": "Number input",
     "href": "/docs/components/number-input",
     "id": "installation",

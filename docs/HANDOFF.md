@@ -70,6 +70,7 @@ Linh chuyển sang tài khoản Claude khác vì tài khoản cũ hết token. M
 2at. Number input (P2, 17/12/2026, Claude tự duyệt theo A13): Aligned; bảng `docs/mapping/number-input.md`; Base UI NumberField (ô textbox có aria-roledescription, không phải spinbutton như A11y Figma). Figma CS-082.
 2au. Scroll area (P2, 17/12/2026, Claude tự duyệt theo A13): Aligned; bảng `docs/mapping/scroll-area.md`; Base UI ScrollArea, thanh kéo neutral-500 (FB-70). Figma CS-083.
 2av. Input OTP (P2, 17/12/2026, Claude tự duyệt theo A13): Aligned; bảng `docs/mapping/input-otp.md`; Base UI OTPField, tự dựng ô khi không có children. Figma CS-084.
+2aw. Native select (P2, 17/12/2026, Claude tự duyệt theo A13): Aligned; bảng `docs/mapping/native-select.md`; Figma không có set, khung như Select; không cần CS.
 2w. Featured icon (P2 nâng lên, 16/12/2026, Claude tự duyệt theo A13): Aligned; bảng `docs/mapping/featured-icon.md`. 7 type, 6 size, 12 màu. Chờ Linh: type emoji (A3 cấm emoji làm icon). Kế tiếp: Dialog header type error, warning... dùng FeaturedIcon trong docs; Alert dialog (P1).
 3. Tiếp theo phụ thuộc trong bảng `docs/mapping/component-mapping.md` (cột ưu tiên P0, P1): Switch lên Stable, Toggle, Avatar...
 

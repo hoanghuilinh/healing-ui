@@ -676,6 +676,28 @@
       ]
     },
     {
+      "name": "native-select",
+      "type": "registry:ui",
+      "title": "Native select",
+      "description": "Ô chọn dùng thẻ select của trình duyệt, khung như Select: NativeSelect (size xs, sm, md, lg; lỗi qua aria-invalid hoặc Field), NativeSelectOption, NativeSelectOptGroup; menu hệ thống trên điện thoại.",
+      "dependencies": [
+        "@base-ui/react",
+        "@healing-icons/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/native-select",
+      "files": [
+        {
+          "path": "registry/healing/ui/native-select.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "toggle",
       "type": "registry:ui",
       "title": "Toggle",
