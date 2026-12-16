@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 17/12/2026
 
+- **Input OTP** Aligned (`@healing/input-otp`, Claude tự duyệt theo A13): Base UI OTPField; `InputOTP` (`length`, `size` sm, md, lg; `invalid`; `slotLabel`; không có children thì tự dựng ô, 6 ô có gạch), `InputOTPGroup`, `InputOTPSlot`, `InputOTPSeparator`.
 - **Scroll area** Aligned (`@healing/scroll-area`, Claude tự duyệt theo A13): Base UI ScrollArea; `ScrollArea` (`size` sm, md, lg; `variant` default, lighter; `orientation` vertical, horizontal, both), `ScrollBar`.
 - **Number input** Aligned (`@healing/number-input`, Claude tự duyệt theo A13): Base UI NumberField; `NumberInput` (`size` xs, sm, md, lg; `controls` horizontal, vertical; `invalid`; `min`, `max`, `step`, `format`; `decrementLabel`, `incrementLabel`).
 - **Aspect ratio** Aligned (`@healing/aspect-ratio`, Claude tự duyệt theo A13): `AspectRatio` (`ratio` số, `rounded` xl, none); ảnh, video, iframe con tự phủ kín.

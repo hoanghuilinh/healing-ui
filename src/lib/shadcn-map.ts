@@ -157,6 +157,13 @@ export const SCROLL_AREA_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ["(không có)", '<ScrollArea size="md" variant="lighter">', "Rãnh 12, 16, 20 px và nền rãnh theo Figma"],
 ]
 
+export const INPUT_OTP_SHADCN_MAP: readonly ShadcnMapRow[] = [
+  ["<InputOTP maxLength={6}>", "<InputOTP length={6}>", "Base UI OTPField; không truyền children thì tự vẽ đủ ô"],
+  ["<InputOTPSlot index={0} />", "<InputOTPSlot index={0} />", "Giống; mỗi ô là một input thật"],
+  ["<InputOTPSeparator />", "<InputOTPSeparator />", "Gạch \"-\" như Figma; length 6 tự có"],
+  ["(không có)", '<InputOTP size="sm" invalid>', "Ba cỡ ô và trạng thái lỗi theo Figma"],
+]
+
 export const TOGGLE_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ['<Toggle aria-label="In đậm"><BoldIcon /></Toggle>', '<Toggle icon={<TextBoldIcon />} accessibleLabel="In đậm" />', "Chỉ có icon: nút vuông, tự có tooltip (như Icon button)"],
   ['<Toggle size="sm">', '<Toggle size="sm">', "Có size xs, sm, md, lg như Button; shadcn sm, default, lg"],

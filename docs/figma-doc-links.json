@@ -88,6 +88,7 @@
     { "id": "17013:204", "name": "Description list item", "path": "/docs/components/description-list" },
     { "id": "15237:8467", "name": "Aspect ratio", "path": "/docs/components/aspect-ratio" },
     { "id": "16821:36515", "name": "Number input", "path": "/docs/components/number-input" },
-    { "id": "13845:91743", "name": "Scroll area", "path": "/docs/components/scroll-area" }
+    { "id": "13845:91743", "name": "Scroll area", "path": "/docs/components/scroll-area" },
+    { "id": "1106:66757", "name": "Input OTP", "path": "/docs/components/input-otp" }
   ]
 }
