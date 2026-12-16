@@ -537,7 +537,7 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
 | 4 | Popover | [15676:183](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=15676-183) | registry/healing/ui/popover.tsx | Xong ([bảng](mapping/popover.md)) | Xong (CS-054: dòng Code) | Xong | Stable | Header là hàng tiêu đề và nút X; thêm PopoverClose, PopoverFooter; arrow là boolean, cạnh theo side; tự lật cạnh |
-| 4 | Tour | [17018:4968](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17018-4968) | registry/healing/ui/tour.tsx | Chưa | Chưa | Chưa | Planned | Đổi tên từ Coachmark (CS-031) |
+| 4 | Tour | [17018:4968](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17018-4968) | registry/healing/ui/tour.tsx | Xong ([bảng](mapping/tour.md)) | Xong (CS-110: dòng Code) | Xong | Aligned | Đổi tên từ Coachmark (CS-031); code 17/12/2026, chưa có lớp phủ spotlight |
 
 ### Trang Tooltip ([1052:485](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1052-485))
 

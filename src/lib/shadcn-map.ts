@@ -285,6 +285,10 @@ export const RESIZABLE_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ["<ResizableHandle withHandle />", "Khác có lý do", "withHandle mặc định true theo Figma showGrip (đường mảnh chưa đạt 3:1)"],
 ]
 
+export const TOUR_SHADCN_MAP: readonly ShadcnMapRow[] = [
+  ["(không có)", "Thêm", "Tour: chuỗi khung gợi ý neo vào phần tử, API steps như Ant Design Tour, dựng trên Base UI Popover"],
+]
+
 export const TOGGLE_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ['<Toggle aria-label="In đậm"><BoldIcon /></Toggle>', '<Toggle icon={<TextBoldIcon />} accessibleLabel="In đậm" />', "Chỉ có icon: nút vuông, tự có tooltip (như Icon button)"],
   ['<Toggle size="sm">', '<Toggle size="sm">', "Có size xs, sm, md, lg như Button; shadcn sm, default, lg"],

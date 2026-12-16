@@ -1135,6 +1135,28 @@
       ]
     },
     {
+      "name": "tour",
+      "type": "registry:ui",
+      "title": "Tour",
+      "description": "Chuỗi khung gợi ý neo vào phần tử trên trang (Base UI Popover): steps { target, title, description, image, side }, Next, Back, Skip, Done, focus về phần tử đích khi kết thúc.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/close-button"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/tour",
+      "files": [
+        {
+          "path": "registry/healing/ui/tour.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "toggle",
       "type": "registry:ui",
       "title": "Toggle",
