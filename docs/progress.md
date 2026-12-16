@@ -4,7 +4,7 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 
 ## Đang chạy
 
-- Nhánh `claude/skeleton`: Skeleton Aligned (code, docs, test 2). Kế tiếp: PR, CI, Figma CS-067, merge.
+- Nhánh `claude/skeleton`: Skeleton Aligned (code, docs, test 2), PR #95, Figma CS-067 xong. Kế tiếp: CI, merge.
 
 ## Chuỗi đã xong
 
