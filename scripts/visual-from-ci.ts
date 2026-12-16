@@ -23,7 +23,7 @@ if (arg.length < 7) {
   runId = gh(
     `repos/${REPO}/actions/runs?head_sha=${sha}`,
     "--jq",
-    ".workflow_runs[0].id"
+    '[.workflow_runs[] | select(.conclusion == "failure")][0].id'
   )
 }
 const artifact = gh(
