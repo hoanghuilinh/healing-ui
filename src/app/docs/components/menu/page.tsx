@@ -28,7 +28,7 @@ const TRIGGER_PROPS = [
 ] as const
 const CONTENT_PROPS = [
   ["side, align", "cạnh và canh so với nút", "bottom, start"],
-  ["sideOffset, alignOffset", "khoảng cách tới nút (px)", "4, 0"],
+  ["sideOffset, alignOffset", "khoảng cách tới nút (px)", "8, 0"],
   ["className", "đổi rộng; mặc định theo nội dung, từ 216 tới 320 px", "không có"],
 ] as const
 const ITEM_PROPS = [
@@ -94,7 +94,7 @@ export default function MenuPage() {
   return (
     <ComponentDoc
       slug="menu"
-      status="Aligned"
+      status="Stable"
       figmaNodeId="18279-2654"
       description={
         <p>
