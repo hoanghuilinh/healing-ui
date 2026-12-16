@@ -59,7 +59,7 @@ Viết tắt nguồn tên: **APG** (W3C ARIA Authoring Practices), **sc** (shadc
 | Button Group | Button group | | Button group 18277:38156, Button group item 1046:9312 | `ButtonGroup`, `ButtonGroupSeparator`, `ButtonGroupText` | size 2, icon 4 | trùng | Button group item có `current`: thực chất là chọn một (Segmented control hoặc Toggle group), không phải nhóm nút hành động như sc. Đề xuất: Button group chỉ nhóm hành động; phần có `current` chuyển sang Segmented control. Trang docs có mục "Button group vs Toggle group vs Segmented control" | sc (ButtonGroup vs ToggleGroup) | Button, Separator | P1 |
 | (không có) | Icon button group | | Icon button group 18970:439 | `IconButtonGroup`, `IconButtonGroupItem` | hierarchy 5, orientation | gộp | Đã Aligned; về cấu trúc là Button group với mục Icon button. Đề xuất giữ API riêng (viên bo tròn) nhưng docs đặt trong trang Button group | Figma | Icon button | Đã có |
 | (không có) | Link | Text link | Link 15662:25 trang Link, `Link` 15668:268 (36) | `Link` | size 3, hierarchy 3 | khớp | APG Link; sc không có component riêng | APG Link, M3, ADS | không |Đã có |
-| (không có) | Skip link | Skip to content | Skip link 16777:108 | `SkipLink` | state 2 | khớp | WCAG 2.4.1; nhỏ | WCAG | Link | P1 |
+| (không có) | Skip link | Skip to content | Skip link 16777:108 | `SkipLink` | state 2 | khớp | WCAG 2.4.1; nhỏ | WCAG | Link |Đã có |
 | (không có) | Bulk action bar | Action bar, Selection bar | Bulk action bar 13834:2304 | | không | Blocks | Ghép Button, Toolbar | Figma | Button | Sau |
 | (không có) | Inline CTA | | Inline CTA 1255:131915 | | type 7 | Blocks | Pattern marketing | Figma | Button, Card | Sau |
 
