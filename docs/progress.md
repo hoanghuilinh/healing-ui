@@ -7,10 +7,11 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 - Nhánh `claude/alert-dialog`: Alert dialog Aligned (code, docs, test 2, axe), Featured icon Stable, PR #89, Figma CS-061. Đã gộp main (có #87). Kế tiếp: CI, merge.
 
 ## Chuỗi đã xong
-- Nhánh `claude/featured-icon` (xếp trên dialog): Featured icon Aligned (code, docs, test, axe), PR #87, Figma CS-060. Đã gộp main (có #86). Kế tiếp: CI, merge.
-- Nhánh `claude/alert-dialog` (xếp trên featured-icon): Alert dialog Aligned, Featured icon Stable, PR #89, Figma CS-061. Đã gộp main (có #87). Kế tiếp: CI, merge.
-- Nhánh `claude/alert` (xếp trên alert-dialog): Alert Aligned, PR #90. Kế tiếp: Figma CS-062, merge sau #89.
+
+- 16/12/2026: #87 Featured icon Aligned, Figma CS-060.
+
 - 16/12/2026: #86 Dialog Aligned, Figma CS-059.
+
 - 16/12/2026: #88 Field responsive dùng tablet: (sm: không tồn tại); check:rules chặn breakpoint lạ.
 
 - 16/12/2026: #85 Close button Stable, Figma CS-058.
