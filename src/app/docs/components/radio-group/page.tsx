@@ -20,7 +20,7 @@ const PROPS = [
   ["value", "string: mục đang chọn (có điều khiển)", "không có"],
   ["defaultValue", "string: mục chọn sẵn (không điều khiển)", "không có"],
   ["onValueChange", "(value) => void: gọi khi đổi lựa chọn", "không có"],
-  ["orientation", "vertical · horizontal · responsive: dọc cách 12 px, ngang cách 16 px; responsive dọc dưới 640 px", "vertical"],
+  ["orientation", "vertical · horizontal · responsive: dọc cách 12 px, ngang cách 16 px; responsive dọc dưới 768 px", "vertical"],
   ["size", "sm · md: vòng 16, 20 px; nhãn Text sm, md; gợi ý 12, 14 px", "sm"],
   ["invalid", "boolean: mọi vòng viền lỗi (mục đã chọn nền đỏ), FieldError hiện", "false"],
   ["disabled", "boolean: khoá cả nhóm", "false"],
@@ -120,7 +120,7 @@ export default function RadioGroupPage() {
             </RadioGroup>
           </Section>
 
-          <Section level={3} id="responsive" title="Responsive" note="Dọc dưới 640 px, ngang từ 640 px (Figma: mobile dùng dọc).">
+          <Section level={3} id="responsive" title="Responsive" note="Dọc dưới 768 px, ngang từ 768 px (Figma: mobile dùng dọc).">
             <RadioGroup orientation="responsive" defaultValue="never">
               <FieldLegend variant="label">Nhận bản tin</FieldLegend>
               <Options />

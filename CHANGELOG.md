@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 16/12/2026
 
+- **Field**, **Checkbox group**, **Radio group** (sửa lỗi): `orientation="responsive"` dùng breakpoint `sm:` không có trong theme nên luôn xếp dọc; nay dọc dưới 768 px, ngang từ 768 px (`tablet:`). check:rules chặn `sm:`, `md:`, `lg:`, `xl:` từ nay.
 - Figma CS-058: dòng `Code:` và `Từ khoá:` cho Close button. `docs/figma-doc-links.json` 41 link.
 - **Close button** Stable (`@healing/close-button`, trang so Figma và code 4 hàng, Claude tự duyệt theo A13): `CloseButton` nút X, `size` 5xs đến xl (16 đến 48 px), `variant` base · dark-background · overlay · overlay-light, `accessibleLabel` mặc định "Close". **Popover**: `PopoverClose` dùng CloseButton 3xs (không đổi API, hình như cũ).
 - Figma CS-057: dòng `Code:` cho Avatar, Avatar status bottom, top, icon, empty icon, profile photo (trỏ trang Avatar và mục tương ứng). `docs/figma-doc-links.json` 40 link.

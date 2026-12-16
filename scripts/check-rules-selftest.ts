@@ -38,6 +38,12 @@ const CASES: Case[] = [
     expect: ["[Class màu Tailwind có sẵn (dùng token)]", "[Dấu gạch ngang dài]"],
   },
   {
+    name: "grep-rules: breakpoint sm: không tồn tại (key sm: của object không tính)",
+    file: "src/components/_selftest.tsx",
+    content: 'export const z = { sm: "p-md sm:flex-row" }\n',
+    expect: ["_selftest.tsx:1  [Breakpoint sm:, md:, lg:, xl: không tồn tại (dùng tablet:, desktop:)]"],
+  },
+  {
     name: "registry-files: file phát hành chưa có trong registry.json",
     file: "registry/healing/lib/_selftest.ts",
     content: "export {}\n",
