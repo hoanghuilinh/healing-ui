@@ -6374,5 +6374,77 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "href": "/docs/components/tooltip",
     "id": "variants",
     "title": "Kiểu"
+  },
+  {
+    "page": "Tree view",
+    "href": "/docs/components/tree-view",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Tree view",
+    "href": "/docs/components/tree-view",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Tree view",
+    "href": "/docs/components/tree-view",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Tree view",
+    "href": "/docs/components/tree-view",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Tree view",
+    "href": "/docs/components/tree-view",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Tree view",
+    "href": "/docs/components/tree-view",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Tree view",
+    "href": "/docs/components/tree-view",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Tree view",
+    "href": "/docs/components/tree-view",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Tree view",
+    "href": "/docs/components/tree-view",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Tree view",
+    "href": "/docs/components/tree-view",
+    "id": "simple",
+    "title": "Simple"
+  },
+  {
+    "page": "Tree view",
+    "href": "/docs/components/tree-view",
+    "id": "size",
+    "title": "Size md"
+  },
+  {
+    "page": "Tree view",
+    "href": "/docs/components/tree-view",
+    "id": "multiple",
+    "title": "Chọn nhiều"
   }
 ]
