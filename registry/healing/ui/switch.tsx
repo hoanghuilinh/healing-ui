@@ -40,8 +40,8 @@ const switchVariants = cva(
         default: "inset-ring inset-ring-(--color-border-primary) hover:inset-ring-(--color-border-primary-hover)",
         // AA nghiêm hơn: viền border-control và ký hiệu I/O trong rãnh.
         ultra: "inset-ring inset-ring-(--color-border-control) hover:inset-ring-(--color-border-control-hover)",
-        // Không viền rãnh; núm có viền và chấm khi bật.
-        glossy: "",
+        // Rãnh viền như default; núm có viền và chấm (tắt bg-quaternary, bật brand-control).
+        glossy: "inset-ring inset-ring-(--color-border-primary) hover:inset-ring-(--color-border-primary-hover)",
       },
       size: {
         sm: "h-5",
@@ -98,7 +98,7 @@ const THUMB_VARIANT: Record<SwitchVariant, string> = {
   ].join(" "),
 }
 
-// Chấm trong núm glossy khi bật: 6, 8, 10 px, nền brand-control viền border-brand (lỗi: error-solid, border-error).
+// Chấm trong núm glossy: 6, 8, 10 px. Tắt: nền bg-quaternary, không viền. Bật: nền brand-control viền border-brand (lỗi: error-solid, border-error).
 const GLOSSY_DOT: Record<SwitchSize, string> = { sm: "size-1.5", md: "size-2", lg: "size-2.5" }
 // Ký hiệu ultra: vùng trống cạnh núm (rộng rãnh - núm - 4); O tắt (6 hoặc 7 px), I bật (cao 6 hoặc 7 px).
 const ULTRA_SLOT: Record<SwitchSize, string> = { sm: "w-3", md: "w-3.5", lg: "w-4.25" }
@@ -165,9 +165,9 @@ function Switch({ className, size = "sm", variant = "default", icon, ...props }:
           <span
             aria-hidden="true"
             className={cn(
-              "hidden rounded-full bg-brand-control inset-ring inset-ring-(--color-border-brand) group-data-checked/switch:block",
-              "group-aria-invalid/switch:bg-error-solid group-aria-invalid/switch:inset-ring-(--color-border-error)",
-              "group-data-invalid/switch:bg-error-solid group-data-invalid/switch:inset-ring-(--color-border-error)",
+              "block rounded-full bg-quaternary group-data-checked/switch:bg-brand-control group-data-checked/switch:inset-ring group-data-checked/switch:inset-ring-(--color-border-brand)",
+              "group-aria-invalid/switch:group-data-checked/switch:bg-error-solid group-aria-invalid/switch:group-data-checked/switch:inset-ring-(--color-border-error)",
+              "group-data-invalid/switch:group-data-checked/switch:bg-error-solid group-data-invalid/switch:group-data-checked/switch:inset-ring-(--color-border-error)",
               GLOSSY_DOT[size]
             )}
           />

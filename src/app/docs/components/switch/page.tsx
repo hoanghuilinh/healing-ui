@@ -24,7 +24,7 @@ const HINT_SIZE = { sm: "md", md: "lg", lg: "xl" } as const
 
 const PROPS = [
   ["size", "sm · md · lg: rãnh 36 × 20, 44 × 24, 52 × 28 px (ultra rộng thêm 4)", "sm"],
-  ["variant", "default · ultra (viền border-control, ký hiệu I/O) · glossy (núm có viền, chấm khi bật)", "default"],
+  ["variant", "default · ultra (viền border-control, ký hiệu I/O) · glossy (núm có viền và chấm, chấm brand khi bật)", "default"],
   ["icon", "icon trong núm, nói tên thiết lập (chỉ variant default)", "không có"],
   ["checked, defaultChecked", "boolean: đang bật (có kiểm soát hoặc không)", "false"],
   ["onCheckedChange", "(checked: boolean) => void", "không có"],
@@ -59,7 +59,7 @@ export default function SwitchPage() {
   return (
     <ComponentDoc
       slug="switch"
-      status="Aligned"
+      status="Stable"
       figmaNodeId="1102-4208"
       description={
         <p>

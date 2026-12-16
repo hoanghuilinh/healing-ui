@@ -4,7 +4,7 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 
 ## Đang chạy
 
-- Nhánh `claude/switch`: Switch Aligned. Kế tiếp: trang so Figma và code để lên Stable; Figma CS dòng `Code:` (Context menu, Switch, Input dropdown).
+- Nhánh `claude/switch` (#80): Switch Stable (trang so https://claude.ai/artifact/LAh3jDD7jApyheLHjovug2). Kế tiếp: merge #79, #80; Figma CS-056 dòng `Code:` (Context menu, Switch, Input dropdown); rồi Toggle, Avatar.
 - Nhánh `claude/input-group-dropdown`: Input group dropdown (Select trong addon), Help icon. Kế tiếp: Open Graph image có logo, Context menu.
 
 ## Chuỗi đã xong

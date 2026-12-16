@@ -1,0 +1,322 @@
+{
+ "component": "Switch",
+ "figmaSet": "1102:4208",
+ "hoverSelector": "[data-slot=switch]",
+ "rows": [
+  {
+   "id": "default",
+   "label": "default: 3 size × tắt, bật",
+   "note": "Rãnh 36 × 20, 44 × 24, 52 × 28, padding 2; tắt bg-tertiary viền border-primary, núm fg-control-thumb-off shadow-sm; bật bg-brand-control shadow-xs-skeuomorphic. Núm lg Figma không bóng, code có shadow-sm (FB-64).",
+   "variants": [
+    {
+     "type": "default",
+     "checked": "false",
+     "size": "sm",
+     "invalid": "false",
+     "state": "default",
+     "text": "false",
+     "controlPosition": "leading"
+    },
+    {
+     "type": "default",
+     "checked": "true",
+     "size": "sm",
+     "invalid": "false",
+     "state": "default",
+     "text": "false",
+     "controlPosition": "leading"
+    },
+    {
+     "type": "default",
+     "checked": "false",
+     "size": "md",
+     "invalid": "false",
+     "state": "default",
+     "text": "false",
+     "controlPosition": "leading"
+    },
+    {
+     "type": "default",
+     "checked": "true",
+     "size": "md",
+     "invalid": "false",
+     "state": "default",
+     "text": "false",
+     "controlPosition": "leading"
+    },
+    {
+     "type": "default",
+     "checked": "false",
+     "size": "lg",
+     "invalid": "false",
+     "state": "default",
+     "text": "false",
+     "controlPosition": "leading"
+    },
+    {
+     "type": "default",
+     "checked": "true",
+     "size": "lg",
+     "invalid": "false",
+     "state": "default",
+     "text": "false",
+     "controlPosition": "leading"
+    }
+   ]
+  },
+  {
+   "id": "ultra",
+   "label": "ultra: 3 size × tắt, bật",
+   "note": "Rộng thêm 4, núm viên thuốc 24, 30, 35; viền border-control; ký hiệu O (tắt), I (bật) trong vùng trống.",
+   "variants": [
+    {
+     "type": "ultra",
+     "checked": "false",
+     "size": "sm",
+     "invalid": "false",
+     "state": "default",
+     "text": "false",
+     "controlPosition": "leading"
+    },
+    {
+     "type": "ultra",
+     "checked": "true",
+     "size": "sm",
+     "invalid": "false",
+     "state": "default",
+     "text": "false",
+     "controlPosition": "leading"
+    },
+    {
+     "type": "ultra",
+     "checked": "false",
+     "size": "md",
+     "invalid": "false",
+     "state": "default",
+     "text": "false",
+     "controlPosition": "leading"
+    },
+    {
+     "type": "ultra",
+     "checked": "true",
+     "size": "md",
+     "invalid": "false",
+     "state": "default",
+     "text": "false",
+     "controlPosition": "leading"
+    },
+    {
+     "type": "ultra",
+     "checked": "false",
+     "size": "lg",
+     "invalid": "false",
+     "state": "default",
+     "text": "false",
+     "controlPosition": "leading"
+    },
+    {
+     "type": "ultra",
+     "checked": "true",
+     "size": "lg",
+     "invalid": "false",
+     "state": "default",
+     "text": "false",
+     "controlPosition": "leading"
+    }
+   ]
+  },
+  {
+   "id": "glossy",
+   "label": "glossy: 3 size × tắt, bật",
+   "note": "Không viền rãnh; núm shadow-xs viền toggle-border, bật viền toggle-slim-border_pressed và chấm 6, 8, 10 px.",
+   "variants": [
+    {
+     "type": "glossy",
+     "checked": "false",
+     "size": "sm",
+     "invalid": "false",
+     "state": "default",
+     "text": "false",
+     "controlPosition": "leading"
+    },
+    {
+     "type": "glossy",
+     "checked": "true",
+     "size": "sm",
+     "invalid": "false",
+     "state": "default",
+     "text": "false",
+     "controlPosition": "leading"
+    },
+    {
+     "type": "glossy",
+     "checked": "false",
+     "size": "md",
+     "invalid": "false",
+     "state": "default",
+     "text": "false",
+     "controlPosition": "leading"
+    },
+    {
+     "type": "glossy",
+     "checked": "true",
+     "size": "md",
+     "invalid": "false",
+     "state": "default",
+     "text": "false",
+     "controlPosition": "leading"
+    },
+    {
+     "type": "glossy",
+     "checked": "false",
+     "size": "lg",
+     "invalid": "false",
+     "state": "default",
+     "text": "false",
+     "controlPosition": "leading"
+    },
+    {
+     "type": "glossy",
+     "checked": "true",
+     "size": "lg",
+     "invalid": "false",
+     "state": "default",
+     "text": "false",
+     "controlPosition": "leading"
+    }
+   ]
+  },
+  {
+   "id": "invalid",
+   "label": "Lỗi (md): default, ultra, glossy × tắt, bật",
+   "note": "Tắt viền border-error (glossy không viền); bật rãnh error-solid, núm fg-white, glossy chấm error.",
+   "variants": [
+    {
+     "type": "default",
+     "checked": "false",
+     "size": "md",
+     "invalid": "true",
+     "state": "default",
+     "text": "false",
+     "controlPosition": "leading"
+    },
+    {
+     "type": "default",
+     "checked": "true",
+     "size": "md",
+     "invalid": "true",
+     "state": "default",
+     "text": "false",
+     "controlPosition": "leading"
+    },
+    {
+     "type": "ultra",
+     "checked": "false",
+     "size": "md",
+     "invalid": "true",
+     "state": "default",
+     "text": "false",
+     "controlPosition": "leading"
+    },
+    {
+     "type": "ultra",
+     "checked": "true",
+     "size": "md",
+     "invalid": "true",
+     "state": "default",
+     "text": "false",
+     "controlPosition": "leading"
+    },
+    {
+     "type": "glossy",
+     "checked": "false",
+     "size": "md",
+     "invalid": "true",
+     "state": "default",
+     "text": "false",
+     "controlPosition": "leading"
+    },
+    {
+     "type": "glossy",
+     "checked": "true",
+     "size": "md",
+     "invalid": "true",
+     "state": "default",
+     "text": "false",
+     "controlPosition": "leading"
+    }
+   ]
+  },
+  {
+   "id": "disabled",
+   "label": "Khoá (md): tắt, bật",
+   "note": "Cả công tắc mờ 50%.",
+   "variants": [
+    {
+     "type": "default",
+     "checked": "false",
+     "size": "md",
+     "invalid": "false",
+     "state": "disabled",
+     "text": "false",
+     "controlPosition": "leading"
+    },
+    {
+     "type": "default",
+     "checked": "true",
+     "size": "md",
+     "invalid": "false",
+     "state": "disabled",
+     "text": "false",
+     "controlPosition": "leading"
+    }
+   ]
+  },
+  {
+   "id": "text",
+   "label": "Có chữ: leading sm, md, lg; trailing md",
+   "note": "Field ngang: sm cách 8, md, lg cách 12; nhãn Label, mô tả cùng cỡ text-tertiary. Trailing: nhãn trước, công tắc sát phải.",
+   "variants": [
+    {
+     "type": "default",
+     "checked": "false",
+     "size": "sm",
+     "invalid": "false",
+     "state": "default",
+     "text": "true",
+     "controlPosition": "leading"
+    },
+    {
+     "type": "default",
+     "checked": "false",
+     "size": "md",
+     "invalid": "false",
+     "state": "default",
+     "text": "true",
+     "controlPosition": "leading"
+    },
+    {
+     "type": "default",
+     "checked": "false",
+     "size": "lg",
+     "invalid": "false",
+     "state": "default",
+     "text": "true",
+     "controlPosition": "leading"
+    },
+    {
+     "type": "default",
+     "checked": "false",
+     "size": "md",
+     "invalid": "false",
+     "state": "default",
+     "text": "true",
+     "controlPosition": "trailing"
+    }
+   ],
+   "props": {
+    "showHint": false
+   }
+  }
+ ]
+}
