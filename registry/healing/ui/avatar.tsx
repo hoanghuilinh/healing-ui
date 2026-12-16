@@ -18,6 +18,8 @@ type AvatarColor = "gray" | "brand" | "sky" | "blue" | "indigo" | "purple" | "pi
 
 type AvatarContextValue = { size: AvatarSize; shape: AvatarShape; color: AvatarColor }
 const AvatarContext = React.createContext<AvatarContextValue>({ size: "md", shape: "circle", color: "gray" })
+// AvatarGroup (avatar-group.tsx) đặt cỡ chung cho mọi Avatar bên trong; prop size của Avatar vẫn thắng.
+const AvatarGroupContext = React.createContext<{ size: AvatarSize } | null>(null)
 
 const avatarVariants = cva(
   "group/avatar relative inline-flex shrink-0 select-none align-middle after:pointer-events-none after:absolute after:inset-(--avatar-inset) after:rounded-(--avatar-radius) after:inset-ring-(--color-border-image) after:content-['']",
@@ -74,7 +76,7 @@ const FALLBACK_COLOR: Record<AvatarColor, string> = {
 }
 
 type AvatarProps = AvatarPrimitive.Root.Props & {
-  /** 2xs 16 px đến 6xl 160 px. Mặc định md (32 px). */
+  /** 2xs 16 px đến 6xl 160 px. Mặc định md (32 px), hoặc cỡ của AvatarGroup bao ngoài. */
   size?: AvatarSize
   /** circle (tròn) hoặc rounded (vuông bo góc, có viền ngoài). */
   shape?: AvatarShape
@@ -82,7 +84,9 @@ type AvatarProps = AvatarPrimitive.Root.Props & {
   color?: AvatarColor
 }
 
-function Avatar({ className, size = "md", shape = "circle", color = "gray", ...props }: AvatarProps) {
+function Avatar({ className, size: sizeProp, shape = "circle", color = "gray", ...props }: AvatarProps) {
+  const group = React.useContext(AvatarGroupContext)
+  const size = sizeProp ?? group?.size ?? "md"
   const value = React.useMemo(() => ({ size, shape, color }), [size, shape, color])
   return (
     <AvatarContext.Provider value={value}>
@@ -231,5 +235,5 @@ function AvatarBadge({ className, status, position = "bottom", color = "blue", l
   )
 }
 
-export { Avatar, AvatarImage, AvatarFallback, AvatarBadge, avatarVariants }
+export { AvatarGroupContext, Avatar, AvatarImage, AvatarFallback, AvatarBadge, avatarVariants }
 export type { AvatarProps, AvatarBadgeProps, AvatarSize, AvatarShape, AvatarColor, AvatarStatus, AvatarBadgeColor }

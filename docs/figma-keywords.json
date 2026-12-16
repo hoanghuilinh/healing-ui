@@ -1233,6 +1233,16 @@
         "đóng hộp thoại",
         "dismiss"
       ]
+    },
+    {
+      "id": "18277:57803",
+      "name": "Avatar group",
+      "keywords": [
+        "thành viên",
+        "người tham gia",
+        "người xem",
+        "stacked avatars"
+      ]
     }
   ]
 }

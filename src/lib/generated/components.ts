@@ -138,6 +138,20 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "hasPage": true
   },
   {
+    "name": "Avatar group",
+    "slug": "avatar-group",
+    "aliases": [],
+    "keywords": [
+      "thành viên",
+      "người tham gia",
+      "người xem",
+      "stacked avatars"
+    ],
+    "category": "Data display",
+    "group": "components",
+    "hasPage": true
+  },
+  {
     "name": "Badge",
     "slug": "badge",
     "aliases": [

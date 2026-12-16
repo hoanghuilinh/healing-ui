@@ -51,6 +51,10 @@ const SAMPLES: Record<string, { name: string; jsx: string }> = {
     name: "Tabs, TabsList, TabsTrigger, TabsContent",
     jsx: '<Tabs defaultValue="a"><TabsList><TabsTrigger value="a">A</TabsTrigger></TabsList><TabsContent value="a">A</TabsContent></Tabs>',
   },
+  "avatar-group": {
+    name: "AvatarGroup, AvatarGroupCount, AvatarGroupAdd",
+    jsx: '<AvatarGroup size="sm"><AvatarGroupCount label="và 3 người khác">+3</AvatarGroupCount><AvatarGroupAdd /></AvatarGroup>',
+  },
   tag: {
     name: "Tag, TagGroup",
     jsx: '<TagGroup aria-label="Kỹ năng"><Tag>Figma</Tag><Tag count={3}>Thiết kế</Tag></TagGroup>',

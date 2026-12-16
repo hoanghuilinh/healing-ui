@@ -334,6 +334,84 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Ảnh hồ sơ"
   },
   {
+    "page": "Avatar group",
+    "href": "/docs/components/avatar-group",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Avatar group",
+    "href": "/docs/components/avatar-group",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Avatar group",
+    "href": "/docs/components/avatar-group",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Avatar group",
+    "href": "/docs/components/avatar-group",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Avatar group",
+    "href": "/docs/components/avatar-group",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Avatar group",
+    "href": "/docs/components/avatar-group",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Avatar group",
+    "href": "/docs/components/avatar-group",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Avatar group",
+    "href": "/docs/components/avatar-group",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Avatar group",
+    "href": "/docs/components/avatar-group",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Avatar group",
+    "href": "/docs/components/avatar-group",
+    "id": "default",
+    "title": "Mặc định"
+  },
+  {
+    "page": "Avatar group",
+    "href": "/docs/components/avatar-group",
+    "id": "size",
+    "title": "Size"
+  },
+  {
+    "page": "Avatar group",
+    "href": "/docs/components/avatar-group",
+    "id": "compact",
+    "title": "Compact"
+  },
+  {
+    "page": "Avatar group",
+    "href": "/docs/components/avatar-group",
+    "id": "add-disabled",
+    "title": "Nút thêm bị khoá"
+  },
+  {
     "page": "Badge",
     "href": "/docs/components/badge",
     "id": "installation",

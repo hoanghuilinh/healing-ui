@@ -4,18 +4,19 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 
 ## Đang chạy
 
-- #107 `claude/pagination`: Pagination Aligned (code, docs, test 2), Figma CS-078. Đã gộp main (có #106). Kế tiếp: CI, merge.
-- Nhánh `claude/avatar-group` (xếp trên pagination): Avatar group Aligned, PR #108, Figma CS-079. Kế tiếp: merge sau #107.
+- #108 `claude/avatar-group`: Avatar group Aligned (code, docs, test 2), Figma CS-079. Đã gộp main (có #107). Kế tiếp: CI, merge.
 - Nhánh `claude/description-list`: Description list Aligned, PR #109, Figma CS-080. Kế tiếp: merge sau #108.
 - Nhánh `claude/aspect-ratio`: Aspect ratio Aligned, PR #110, Figma CS-081. Kế tiếp: merge sau #109.
 - Nhánh `claude/number-input`: Number input Aligned, PR #111, Figma CS-082. Kế tiếp: merge sau #110.
 - Nhánh `claude/scroll-area`: Scroll area Aligned, PR #112, Figma CS-083. Kế tiếp: merge sau #111.
 - Nhánh `claude/input-otp`: Input OTP Aligned, PR #113, Figma CS-084. Kế tiếp: merge sau #112.
-- Nhánh `claude/native-select`: Native select Aligned, PR #114, Figma không có set. Kế tiếp: merge sau #113.
-- Nhánh `claude/code-block`: Code block Aligned, Figma CS-085. Kế tiếp: PR, merge sau #114.
+- Nhánh `claude/native-select`: Native select Aligned, PR #114. Kế tiếp: merge sau #113.
+- Nhánh `claude/code-block`: Code block Aligned, PR #115, Figma CS-085. Kế tiếp: merge sau #114.
+- Nhánh `claude/steps`: Steps Aligned, Figma CS-086. Kế tiếp: PR, merge sau #115.
 
 ## Chuỗi đã xong
 
+- 17/12/2026: #107 Pagination Aligned, Figma CS-078.
 - 17/12/2026: #106 Breadcrumb Aligned, Figma CS-077.
 - 17/12/2026: #105 Empty state Aligned, Figma CS-076.
 - 17/12/2026: #104 Combobox Aligned (Base UI Combobox, chip), Figma CS-075.

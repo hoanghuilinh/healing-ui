@@ -20,7 +20,6 @@ const MERGED: Record<string, string> = {
   "Password input": "Input",
   "Color input": "Input group",
   "Input group addon select": "Input group",
-  "Avatar group": "Avatar",
   "Help icon": "Tooltip",
   Suggestion: "Chip",
   "Carousel indicators": "Carousel",

@@ -124,6 +124,14 @@ export const AVATAR_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ["<AvatarFallback>CN</AvatarFallback>", "<AvatarFallback>CN</AvatarFallback>", "Giống; bỏ trống chữ thì hiện hình người"],
 ]
 
+export const AVATAR_GROUP_SHADCN_MAP: readonly ShadcnMapRow[] = [
+  ['<AvatarGroup className="grayscale">', '<AvatarGroup size="md">', "Component riêng (file avatar-group); size đặt cỡ mọi Avatar bên trong và độ chồng"],
+  ["<AvatarGroupCount>+3</AvatarGroupCount>", '<AvatarGroupCount label="và 3 người khác">+3</AvatarGroupCount>', "Thêm label cho trình đọc màn hình"],
+  ["(không có)", '<AvatarGroup variant="compact" stroke>', "Figma Compact avatar group: khung pill, số đếm là chữ"],
+  ["(tự dựng Button)", "<AvatarGroupAdd />", "Nút thêm người viền nét đứt, có tooltip (Figma .Avatar add button)"],
+  ["<div>", '<div role="group" aria-label="Thành viên">', "Có role group để đặt tên nhóm cho trình đọc màn hình"],
+]
+
 export const TOGGLE_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ['<Toggle aria-label="In đậm"><BoldIcon /></Toggle>', '<Toggle icon={<TextBoldIcon />} accessibleLabel="In đậm" />', "Chỉ có icon: nút vuông, tự có tooltip (như Icon button)"],
   ['<Toggle size="sm">', '<Toggle size="sm">', "Có size xs, sm, md, lg như Button; shadcn sm, default, lg"],

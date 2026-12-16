@@ -81,6 +81,8 @@
     { "id": "19170:207", "name": "Separator", "path": "/docs/components/separator" },
     { "id": "1115:68622", "name": "Pagination", "path": "/docs/components/pagination" },
     { "id": "18798:1694", "name": "Pagination compact", "path": "/docs/components/pagination" },
-    { "id": "18798:1320", "name": "Pagination item", "path": "/docs/components/pagination" }
+    { "id": "18798:1320", "name": "Pagination item", "path": "/docs/components/pagination" },
+    { "id": "18277:57803", "name": "Avatar group", "path": "/docs/components/avatar-group" },
+    { "id": "14237:11729", "name": "Compact avatar group", "path": "/docs/components/avatar-group" }
   ]
 }

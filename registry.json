@@ -559,6 +559,28 @@
       ]
     },
     {
+      "name": "avatar-group",
+      "type": "registry:ui",
+      "title": "Avatar group",
+      "description": "Nhóm avatar chồng lên nhau: variant default (ô +N, nút thêm người) và compact (khung pill, số đếm); size sm, md, lg; danh sách ul cho trình đọc màn hình.",
+      "dependencies": [
+        "@healing-icons/react"
+      ],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/avatar",
+        "@healing/tooltip"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/avatar-group",
+      "files": [
+        {
+          "path": "registry/healing/ui/avatar-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "toggle",
       "type": "registry:ui",
       "title": "Toggle",
