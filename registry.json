@@ -200,6 +200,28 @@
       ]
     },
     {
+      "name": "alert",
+      "type": "registry:ui",
+      "title": "Alert",
+      "description": "Thông báo trong trang: intent neutral, information, error, warning, success; variant stroke, lighter; layout floating, full-width; icon theo intent, AlertActions, nút X; role alert hoặc status.",
+      "dependencies": [
+        "@healing-icons/react"
+      ],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/close-button",
+        "@healing/featured-icon"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/alert",
+      "files": [
+        {
+          "path": "registry/healing/ui/alert.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "alert-dialog",
       "type": "registry:ui",
       "title": "Alert dialog",

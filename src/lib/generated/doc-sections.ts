@@ -4,6 +4,84 @@ export type DocSection = { page: string; href: string; id: string; title: string
 
 export const DOC_SECTIONS: readonly DocSection[] = [
   {
+    "page": "Alert",
+    "href": "/docs/components/alert",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Alert",
+    "href": "/docs/components/alert",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Alert",
+    "href": "/docs/components/alert",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Alert",
+    "href": "/docs/components/alert",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Alert",
+    "href": "/docs/components/alert",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Alert",
+    "href": "/docs/components/alert",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Alert",
+    "href": "/docs/components/alert",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Alert",
+    "href": "/docs/components/alert",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Alert",
+    "href": "/docs/components/alert",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Alert",
+    "href": "/docs/components/alert",
+    "id": "intent",
+    "title": "Intent"
+  },
+  {
+    "page": "Alert",
+    "href": "/docs/components/alert",
+    "id": "lighter",
+    "title": "Lighter"
+  },
+  {
+    "page": "Alert",
+    "href": "/docs/components/alert",
+    "id": "actions",
+    "title": "Hành động, nút X"
+  },
+  {
+    "page": "Alert",
+    "href": "/docs/components/alert",
+    "id": "full-width",
+    "title": "Full width"
+  },
+  {
     "page": "Alert dialog",
     "href": "/docs/components/alert-dialog",
     "id": "installation",

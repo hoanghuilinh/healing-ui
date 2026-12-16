@@ -42,6 +42,7 @@ const SAMPLES: Record<string, { name: string; jsx: string }> = {
     jsx: '<StatusBadge status="in-progress" />',
   },
   dot: { name: "Dot", jsx: '<Dot color="success" variant="highlighted" />' },
+  alert: { name: "Alert, AlertTitle", jsx: '<Alert intent="success"><AlertTitle>Đã lưu</AlertTitle></Alert>' },
   "alert-dialog": {
     name: "AlertDialog, AlertDialogContent, AlertDialogHeader, AlertDialogTitle",
     jsx: '<AlertDialog defaultOpen><AlertDialogContent><AlertDialogHeader type="error"><AlertDialogTitle>Xoá?</AlertDialogTitle></AlertDialogHeader></AlertDialogContent></AlertDialog>',
