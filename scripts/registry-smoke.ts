@@ -47,6 +47,10 @@ const SAMPLES: Record<string, { name: string; jsx: string }> = {
     name: "SegmentedControl, SegmentedControlItem",
     jsx: '<SegmentedControl defaultValue="a" aria-label="Kỳ"><SegmentedControlItem value="a">Ngày</SegmentedControlItem></SegmentedControl>',
   },
+  tabs: {
+    name: "Tabs, TabsList, TabsTrigger, TabsContent",
+    jsx: '<Tabs defaultValue="a"><TabsList><TabsTrigger value="a">A</TabsTrigger></TabsList><TabsContent value="a">A</TabsContent></Tabs>',
+  },
   alert: { name: "Alert, AlertTitle", jsx: '<Alert intent="success"><AlertTitle>Đã lưu</AlertTitle></Alert>' },
   "alert-dialog": {
     name: "AlertDialog, AlertDialogContent, AlertDialogHeader, AlertDialogTitle",

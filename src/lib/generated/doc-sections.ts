@@ -2752,6 +2752,108 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Khoá và lỗi"
   },
   {
+    "page": "Tabs",
+    "href": "/docs/components/tabs",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Tabs",
+    "href": "/docs/components/tabs",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Tabs",
+    "href": "/docs/components/tabs",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Tabs",
+    "href": "/docs/components/tabs",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Tabs",
+    "href": "/docs/components/tabs",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Tabs",
+    "href": "/docs/components/tabs",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Tabs",
+    "href": "/docs/components/tabs",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Tabs",
+    "href": "/docs/components/tabs",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Tabs",
+    "href": "/docs/components/tabs",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Tabs",
+    "href": "/docs/components/tabs",
+    "id": "basic",
+    "title": "Cơ bản"
+  },
+  {
+    "page": "Tabs",
+    "href": "/docs/components/tabs",
+    "id": "type",
+    "title": "Type"
+  },
+  {
+    "page": "Tabs",
+    "href": "/docs/components/tabs",
+    "id": "size",
+    "title": "Size"
+  },
+  {
+    "page": "Tabs",
+    "href": "/docs/components/tabs",
+    "id": "icon-badge",
+    "title": "Icon, số đếm, vạch ngăn"
+  },
+  {
+    "page": "Tabs",
+    "href": "/docs/components/tabs",
+    "id": "icon-only",
+    "title": "Chỉ icon"
+  },
+  {
+    "page": "Tabs",
+    "href": "/docs/components/tabs",
+    "id": "full-width",
+    "title": "Chia đều"
+  },
+  {
+    "page": "Tabs",
+    "href": "/docs/components/tabs",
+    "id": "vertical",
+    "title": "Dọc"
+  },
+  {
+    "page": "Tabs",
+    "href": "/docs/components/tabs",
+    "id": "disabled",
+    "title": "Disabled"
+  },
+  {
     "page": "Textarea",
     "href": "/docs/components/textarea",
     "id": "installation",

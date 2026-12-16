@@ -1,0 +1,37 @@
+# Tabs: ánh xạ Figma, shadcn và code
+
+Đọc [Tabs 1118:69893](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1118-69893) (96 biến thể: `type` 8, `size` sm · md · lg, `fullWidth`, `breakpoint`; slot `items`, `showScrollButtons`), [Tabs (vertical) 1397:9880](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1397-9880) (36: `type` 6, `size`, `breakpoint`), [Tab 43:2412](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=43-2412) (378: `selected`, `size`, `type` 10, `iconOnly`, `state`; `showBadge`, `showIcon`, `icon`, `label`), [Tab divider 18257:18433](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18257-18433) và shadcn Tabs bản Base UI ngày 16/12/2026. Claude tự duyệt theo A13.
+
+## Đo từ Figma
+
+- Hàng tab ngang Fill hết khung. pill-*, track-compact: cách 4 (track-compact 2); line và họ line-filled: cách 12, đường kẻ dưới 1 px border-secondary. track: rãnh padding 4, cách 4, bo 10, nền bg-secondary_alt, viền border-secondary; track-compact: rãnh không padding, bo 8.
+- Tab khung (pill, track): cao 32, 36, 40; padding 6 / 8 (sm), 8 / 10 (md, lg) và 2 quanh chữ; bo 6 (track-compact 8). Chữ Text sm (lg: Text md) Medium text-quaternary; chọn Semibold. Icon 16 (lg: 20) fg-quaternary.
+- pill-brand: chọn và hover nền bg-brand-primary_alt, chữ text-brand-secondary. pill-gray: chọn bg-tertiary, text-secondary; hover bg-primary_hover. track: chọn bg-primary_alt, viền border-secondary, shadow-sm. track-compact: chọn bg-primary_alt, viền border-primary, shadow-xs.
+- line: gạch dưới 2 px fg-brand-primary khi chọn, border-primary khi hover; padding trên 4, dưới 8 (sm) hoặc 12.
+- line-filled-brand, line-filled-gray, line-outline: khung trong như pill (32, 36, 40) + 8 tới gạch (cao 40, 44, 48). brand: chọn nền bg-brand-primary_alt, gạch fg-brand-primary; hover nền bg-primary_hover. gray: chọn nền bg-secondary viền border-secondary, gạch fg-primary; hover viền. outline: chọn nền bg-primary viền border-secondary, gạch fg-primary; hover nền bg-primary_hover.
+- Dọc: line-vertical gạch trái 2 px, cao 20, 24, 32, các tab cách 8, không có đường kẻ chạy suốt. Badge: viên tròn utility-neutral 50/700 viền 200 (chọn: brand); pill-gray, track: ô bg-primary bo 6.
+- Tab divider: vạch cao 16, 20, 24, aria-hidden.
+- A11y Figma: tablist; tab aria-selected, aria-controls; mũi tên, Home, End; roving tabindex; tabpanel.
+
+## Ánh xạ
+
+| Figma | shadcn | Code | Ghi chú |
+|---|---|---|---|
+| Tabs, Tabs (vertical) | `Tabs`, `TabsList` | `Tabs` (orientation), `TabsList` | Hai set là một component (FIGMA_FEEDBACK #12). |
+| type | `TabsList variant` default · line | `TabsList type` 8 kiểu | Dọc: line-vertical là line, line-filled-vertical là line-filled-brand. |
+| size | (không) | `TabsList size` | Mặc định sm như Figma. |
+| fullWidth | (không) | `TabsList fullWidth` | |
+| Tab | `TabsTrigger` | `TabsTrigger` | |
+| selected | value | value của `Tabs` | |
+| iconOnly | (không) | `iconOnly` + aria-label | |
+| showIcon, icon | icon con | icon con | |
+| showBadge | (không) | `TabsBadge` | |
+| Tab divider | (không) | `TabsSeparator` | |
+| (panel) | `TabsContent` | `TabsContent` | |
+| breakpoint mobile | (không) | chưa làm | Figma đổi thành Select dưới 768. |
+| showScrollButtons | (không) | chưa làm | |
+
+## Khác (có lý do)
+
+- type, size đặt ở TabsList (Figma đặt ở set Tabs là hàng tab), không ở Tabs, vì Tabs còn bao panel.
+- Chưa làm mobile Select và nút cuộn: cần quyết hành vi (một Select tự sinh từ các tab, hay để dev tự đặt). Ghi vào việc tiếp theo trước khi lên Stable.
