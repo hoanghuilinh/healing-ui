@@ -177,7 +177,7 @@ function Slider({
                       <span
                         aria-hidden
                         data-slot="slider-value"
-                        className="pointer-events-none absolute bottom-[calc(100%+10px)] left-1/2 -translate-x-1/2 rounded-md border border-(--color-border-secondary-alt) bg-(--color-bg-primary-alt) px-md py-1.5 text-xs font-semibold whitespace-nowrap text-secondary shadow-lg"
+                        className="pointer-events-none absolute bottom-[calc(100%+10px)] left-1/2 -translate-x-1/2 rounded-md border border-(--color-border-secondary-alt) bg-(--color-bg-primary-alt) px-md py-sm text-xs font-semibold whitespace-nowrap text-secondary shadow-lg"
                       >
                         {text}
                       </span>
