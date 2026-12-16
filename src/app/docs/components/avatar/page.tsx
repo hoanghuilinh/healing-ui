@@ -62,7 +62,7 @@ export default function AvatarPage() {
   return (
     <ComponentDoc
       slug="avatar"
-      status="Aligned"
+      status="Stable"
       figmaNodeId="14237-8818"
       description={
         <p>

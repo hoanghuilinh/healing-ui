@@ -2,7 +2,7 @@
 
 Đọc [Avatar 14237:8818](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=14237-8818) (220 biến thể: `content` image · initials · placeholder, `size` 2xs đến 6xl, `shape` circle · rounded, `color` 8 màu cho initials; `showTopStatus`, `showBottomStatus`, `initials`), Avatar status bottom 14237:11625, Avatar status top 14237:11641, Avatar status icon 11008:45024, Avatar empty icon 14350:66486, Avatar profile photo 1217:108477 ngày 16/12/2026.
 
-**Trạng thái: Aligned (16/12/2026, Claude tự duyệt theo A13); code `registry/healing/ui/avatar.tsx`, trang `/docs/components/avatar`. Lên Stable: trang duyệt Figma và code.**
+**Trạng thái: Stable (16/12/2026, Claude tự duyệt theo A13 trang so Figma và code 5 hàng https://claude.ai/artifact/1dn3zhjHBVQCu8bopovmRt: khớp cỡ, màu, viền, bóng, vị trí badge; lệch nhỏ: verified là vòng tròn chứa icon thay vì hình con dấu, chấm không có Reflection); code `registry/healing/ui/avatar.tsx`, trang `/docs/components/avatar`.**
 
 Nguồn: shadcn bản Base UI (`avatar.tsx`: `Avatar` size sm · default · lg, `AvatarImage`, `AvatarFallback`, `AvatarBadge` là span tự tô, `AvatarGroup`, `AvatarGroupCount`), docs Base UI Avatar (Root span, Image chỉ hiện khi tải xong, Fallback có `delay`, `onLoadingStatusChange`).
 

@@ -304,7 +304,7 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
-| 6 | Avatar | [14237:8818](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=14237-8818) | registry/healing/ui/avatar.tsx | Xong ([bảng](mapping/avatar.md)) | Chưa | Xong | Aligned | Avatar, AvatarImage, AvatarFallback, AvatarBadge |
+| 6 | Avatar | [14237:8818](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=14237-8818) | registry/healing/ui/avatar.tsx | Xong ([bảng](mapping/avatar.md)) | Chưa | Xong | Stable | Avatar, AvatarImage, AvatarFallback, AvatarBadge; trang so 1dn3zhjHBVQCu8bopovmRt |
 | 6 | Avatar status bottom | [14237:11625](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=14237-11625) | registry/healing/ui/avatar.tsx | Xong ([bảng](mapping/avatar.md)) | Chưa | Xong | Aligned | Gộp vào AvatarBadge status |
 | 6 | Avatar status top | [14237:11641](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=14237-11641) | registry/healing/ui/avatar.tsx | Xong ([bảng](mapping/avatar.md)) | Chưa | Xong | Aligned | Gộp vào AvatarBadge position top + icon |
 | 6 | Avatar empty icon | [14350:66486](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=14350-66486) | registry/healing/ui/avatar.tsx | Xong ([bảng](mapping/avatar.md)) | Chưa | Xong | Aligned | AvatarFallback không có chữ |
