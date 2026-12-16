@@ -30,3 +30,7 @@ pnpm dev
 Mở http://localhost:3000. Xem một nhánh đang làm (ví dụ `claude/button-docs`): `git fetch` rồi `git checkout <tên nhánh>`, `pnpm install`, `pnpm dev`. Lần sau: `git pull`, `pnpm dev`. Deploy preview Vercel cho nhánh `claude/*` đang tắt (CLAUDE.md A8).
 
 Project rules: `CLAUDE.md`. Status and next steps: `docs/HANDOFF.md`.
+
+## License
+
+MIT (`LICENSE`). Dùng, sửa, phát hành lại tự do, chỉ cần giữ dòng bản quyền.
