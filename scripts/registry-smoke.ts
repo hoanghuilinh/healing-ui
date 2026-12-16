@@ -51,9 +51,13 @@ const SAMPLES: Record<string, { name: string; jsx: string }> = {
     name: "Tabs, TabsList, TabsTrigger, TabsContent",
     jsx: '<Tabs defaultValue="a"><TabsList><TabsTrigger value="a">A</TabsTrigger></TabsList><TabsContent value="a">A</TabsContent></Tabs>',
   },
+  "avatar-group": {
+    name: "AvatarGroup, AvatarGroupCount, AvatarGroupAdd",
+    jsx: '<AvatarGroup size="sm"><AvatarGroupCount label="và 3 người khác">+3</AvatarGroupCount><AvatarGroupAdd /></AvatarGroup>',
+  },
   tag: {
     name: "Tag, TagGroup",
-    jsx: '<TagGroup aria-label="Kỹ năng"><Tag onRemove={() => {}}>Figma</Tag><Tag count={3}>Thiết kế</Tag></TagGroup>',
+    jsx: '<TagGroup aria-label="Kỹ năng"><Tag>Figma</Tag><Tag count={3}>Thiết kế</Tag></TagGroup>',
   },
   pagination: {
     name: "Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationNext, PaginationPrevious",
@@ -69,7 +73,7 @@ const SAMPLES: Record<string, { name: string; jsx: string }> = {
   },
   combobox: {
     name: "Combobox, ComboboxInput, ComboboxContent, ComboboxList, ComboboxItem",
-    jsx: '<Combobox items={["Huế", "Đà Nẵng"]}><ComboboxInput placeholder="Tìm" aria-label="Thành phố" /><ComboboxContent><ComboboxList>{(c: string) => <ComboboxItem key={c} value={c}>{c}</ComboboxItem>}</ComboboxList></ComboboxContent></Combobox>',
+    jsx: '<Combobox items={["Huế", "Đà Nẵng"]}><ComboboxInput placeholder="Tìm" aria-label="Thành phố" /><ComboboxContent><ComboboxList><ComboboxItem value="Huế">Huế</ComboboxItem></ComboboxList></ComboboxContent></Combobox>',
   },
   drawer: {
     name: "Drawer, DrawerTrigger, DrawerContent, DrawerHeader, DrawerTitle, DrawerBody",

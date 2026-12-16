@@ -64,6 +64,7 @@ Linh chuyển sang tài khoản Claude khác vì tài khoản cũ hết token. M
 2an. Empty state (P2, 17/12/2026, Claude tự duyệt theo A13): Aligned; bảng `docs/mapping/empty-state.md`. Chưa làm: media pattern, ảnh minh hoạ.
 2ao. Breadcrumb (P2, 17/12/2026, Claude tự duyệt theo A13): Aligned; bảng `docs/mapping/breadcrumb.md`. Chưa làm: type account-dropdowns; icon slash-divider (đang dùng ký tự "/").
 2ap. Pagination (P2, 17/12/2026, Claude tự duyệt theo A13): Aligned; bảng `docs/mapping/pagination.md`; Pagination compact, Pagination item gộp vào. Chưa làm: card-advanced, card-button-group, viền gradient style brand.
+2aq. Avatar group (P2, 17/12/2026, Claude tự duyệt theo A13): Aligned; bảng `docs/mapping/avatar-group.md`; gộp Avatar group và Compact avatar group (variant). FB-69 (tên size, gộp set: chờ Linh). Figma CS-079.
 2w. Featured icon (P2 nâng lên, 16/12/2026, Claude tự duyệt theo A13): Aligned; bảng `docs/mapping/featured-icon.md`. 7 type, 6 size, 12 màu. Chờ Linh: type emoji (A3 cấm emoji làm icon). Kế tiếp: Dialog header type error, warning... dùng FeaturedIcon trong docs; Alert dialog (P1).
 3. Tiếp theo phụ thuộc trong bảng `docs/mapping/component-mapping.md` (cột ưu tiên P0, P1): Switch lên Stable, Toggle, Avatar...
 

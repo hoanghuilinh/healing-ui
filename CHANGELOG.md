@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 17/12/2026
 
+- **Avatar group** Aligned (`@healing/avatar-group`, Claude tự duyệt theo A13): `AvatarGroup` (`size` sm, md, lg; `variant` default, compact; `stroke`), `AvatarGroupCount` (`label`), `AvatarGroupAdd` (`accessibleLabel`, tooltip). **Avatar** (Stable) thêm: lấy cỡ từ AvatarGroup bao ngoài khi không đặt `size` (không phá API).
 - **Pagination** Aligned (`@healing/pagination`, Claude tự duyệt theo A13): `Pagination` (`size` 2xs, xs, sm; `itemStyle` subtle, brand, neutral; `shape` square, circle), `PaginationContent`, `PaginationItem`, `PaginationLink` (`isActive`), `PaginationEllipsis`, `PaginationPrevious`, `PaginationNext` (`variant` link, button, icon), `PaginationFirst`, `PaginationLast`, `PaginationDetails`.
 - **Breadcrumb** Aligned (`@healing/breadcrumb`, Claude tự duyệt theo A13): `Breadcrumb` (`type` text, text-with-line, button; `separator` chevron, slash), `BreadcrumbList`, `BreadcrumbItem`, `BreadcrumbLink`, `BreadcrumbPage`, `BreadcrumbSeparator` (`kind`), `BreadcrumbEllipsis` (nút mở Menu), `BreadcrumbBack` (mobile).
 - **Empty state** Aligned (`@healing/empty-state`, Claude tự duyệt theo A13): `EmptyState` (`size` sm, md, lg; `align` center, left), `EmptyStateHeader`, `EmptyStateMedia`, `EmptyStateTitle` (`as`), `EmptyStateDescription`, `EmptyStateContent` (xếp dọc trên mobile).
