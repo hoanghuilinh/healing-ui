@@ -721,6 +721,26 @@
       ]
     },
     {
+      "name": "steps",
+      "type": "registry:ui",
+      "title": "Steps",
+      "description": "Các bước của một quy trình: Steps (ol; layout horizontal, vertical, line, inline, minimal; indicator dot, number, icon; size sm, md; current), Step (title, description, status incomplete, complete, current, error; nội dung con). aria-current step và chữ ẩn theo trạng thái.",
+      "dependencies": [
+        "@healing-icons/react"
+      ],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/steps",
+      "files": [
+        {
+          "path": "registry/healing/ui/steps.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "toggle",
       "type": "registry:ui",
       "title": "Toggle",

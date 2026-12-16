@@ -1,0 +1,33 @@
+# Steps: ánh xạ Figma, shadcn và code
+
+Đọc [Steps 16828:2473](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=16828-2473) (`layout` 6, `size` sm · md, `type` 5, `breakpoint`; set con Step 1138:1954, Step icon 1138:23, Step connector 18285:1552; tên cũ Progress steps) và Ant Steps ngày 17/12/2026. shadcn không có. Claude tự duyệt theo A13.
+
+## Đo từ Figma
+
+- Step icon: sm 24, md 32, tròn. incomplete nền bg-primary viền border-primary 1,5 (md 2), chấm fg-quaternary 8 (md 10); kiểu số viền border-secondary 1. complete nền bg-brand-solid, dấu tích 12 (md 16) fg-on-brand-solid. current như complete kèm quầng focus-ring, chấm trắng. error nền bg-error-solid, icon cảnh báo fg-white.
+- Featured icon: 40 (md 48), icon 20 (md 24); incomplete và complete nền bg-primary viền border-primary, icon fg-quaternary hoặc fg-secondary; current utility-brand-100 và 600; error utility-red-100 và 600.
+- Đường nối 2 px: fg-brand-primary khi đã qua, border-secondary khi chưa tới. icons-centered: hàng icon cao bằng icon, chữ cách 12. icons-with-text: icon trái, khe 12, chữ đệm 2 trên và 24 dưới, đường nối dọc cách icon 4.
+- text-with-line: thanh trên 4 px (bg-quaternary, fg-brand-primary_alt, border-error), chữ đệm trên 12.
+- align-left: icon, tiêu đề, đường nối một hàng khe 8.
+- Chữ: tiêu đề Text sm (md: Text md) Semibold, mô tả Regular. text-secondary và text-tertiary; current text-brand-secondary và text-brand-tertiary; error tiêu đề text-error-primary.
+
+## Ánh xạ
+
+| Figma | Ant | Code | Ghi chú |
+|---|---|---|---|
+| Steps | `Steps` | `Steps` (ol) | |
+| layout icons-centered | direction horizontal, labelPlacement vertical | `layout="horizontal"` | Dưới 768 px tự xếp dọc (breakpoint mobile). |
+| layout icons-with-text | direction vertical | `layout="vertical"` | Nội dung form qua children của Step. |
+| layout text-with-line | type navigation (gần) | `layout="line"` | |
+| layout align-left | type inline (gần) | `layout="inline"` | |
+| layout minimal-icons-connected | progressDot (gần) | `layout="minimal"` | Tiêu đề sr-only. |
+| type check, number, featured-icon | progressDot, (số), icon | `indicator` dot, number, icon | |
+| size | size small, default | `size` sm, md | |
+| Step status | status wait, finish, process, error | `status` incomplete, complete, current, error | Tên theo Figma. |
+| (trong slot) | current | `current` | Tự tính trạng thái. |
+
+## Khác (có lý do)
+
+- Bước hiện tại kiểu number-left: Figma để tiêu đề text-secondary; code dùng text-brand-secondary như mọi kiểu và như mô tả set (FB-71).
+- minimal-icons (không nối) và dòng "Step 3 of 4" chưa làm.
+- Đường nối dọc của kiểu số trong Figma là nét đứt; code dùng nét liền cho mọi kiểu (ít biến thể, dễ đọc).

@@ -4276,6 +4276,102 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Đổi chữ"
   },
   {
+    "page": "Steps",
+    "href": "/docs/components/steps",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Steps",
+    "href": "/docs/components/steps",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Steps",
+    "href": "/docs/components/steps",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Steps",
+    "href": "/docs/components/steps",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Steps",
+    "href": "/docs/components/steps",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Steps",
+    "href": "/docs/components/steps",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Steps",
+    "href": "/docs/components/steps",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Steps",
+    "href": "/docs/components/steps",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Steps",
+    "href": "/docs/components/steps",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Steps",
+    "href": "/docs/components/steps",
+    "id": "horizontal",
+    "title": "Horizontal"
+  },
+  {
+    "page": "Steps",
+    "href": "/docs/components/steps",
+    "id": "number",
+    "title": "Số"
+  },
+  {
+    "page": "Steps",
+    "href": "/docs/components/steps",
+    "id": "featured-icon",
+    "title": "Featured icon"
+  },
+  {
+    "page": "Steps",
+    "href": "/docs/components/steps",
+    "id": "vertical",
+    "title": "Vertical"
+  },
+  {
+    "page": "Steps",
+    "href": "/docs/components/steps",
+    "id": "line",
+    "title": "Line"
+  },
+  {
+    "page": "Steps",
+    "href": "/docs/components/steps",
+    "id": "inline",
+    "title": "Inline và minimal"
+  },
+  {
+    "page": "Steps",
+    "href": "/docs/components/steps",
+    "id": "error",
+    "title": "Lỗi"
+  },
+  {
     "page": "Switch",
     "href": "/docs/components/switch",
     "id": "installation",
