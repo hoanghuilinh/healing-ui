@@ -2,7 +2,7 @@
 
 Đọc [Checkbox 1097:63652](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1097-63652) và `.Checkbox base` 1097:63886 ngày 14/12/2026. Thuộc tính Figma: `size` sm · md · lg, `checked`, `indeterminate`, `state` default · hover · focused · disabled, `invalid`, `text` false · true, `controlPosition` leading · trailing.
 
-**Trạng thái: đã code (Aligned, 14/12/2026), `registry/healing/ui/checkbox.tsx`, trang `/docs/components/checkbox`.** Linh duyệt trang so sánh 16 mục ngày 14/12/2026 ("Duyệt tất cả theo đề xuất"): https://claude.ai/artifact/CCkXWpHwqrPpouTJKEt2Rg. Nội dung đã duyệt chép đủ ở đây.
+**Trạng thái: Stable (16/12/2026, Linh duyệt trang so Figma và code https://claude.ai/artifact/CLMMyAmf4KdXZp3TYgYsGx); code từ 14/12/2026, `registry/healing/ui/checkbox.tsx`, trang `/docs/components/checkbox`.** Linh duyệt trang so sánh 16 mục ngày 14/12/2026 ("Duyệt tất cả theo đề xuất"): https://claude.ai/artifact/CCkXWpHwqrPpouTJKEt2Rg. Nội dung đã duyệt chép đủ ở đây.
 
 ## Quyết định đã duyệt
 

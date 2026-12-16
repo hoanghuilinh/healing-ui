@@ -2,6 +2,10 @@
 
 Thay đổi của component phát hành qua registry `@healing` (cài bằng `npx shadcn add @healing/<tên>`). Component Stable: mọi thay đổi sau đều ghi ở đây (docs/components-plan.md F3).
 
+## 16/12/2026
+
+- **Checkbox**, **Kbd** Stable: Linh duyệt trang so Figma và code (Checkbox 9 hàng, Kbd 6 hàng). API không đổi; từ đây mọi thay đổi ghi ở đây.
+
 ## 14/12/2026
 
 - **Kbd** Aligned (`@healing/kbd`): `Kbd` (`size` sm · md, cao 20, 24 px; `mod` tự hiện ⌘ trên máy Apple, Ctrl ở máy khác; ký hiệu ⌘ ⌥ ⇧ ⌃ ↵ ⌫ và mũi tên có tên đọc ẩn; mũi tên ↑ ↓ ← → hiện bằng icon HL), `KbdGroup` (tổ hợp phím, cách 4 px). Không nền, viền border-secondary, chữ text-quaternary như Figma. Docs site: nút Search và ví dụ tìm kiếm của Input group dùng Kbd.
