@@ -4,11 +4,11 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 
 ## Đang chạy
 
-- #93 `claude/tabs`: Tabs Aligned (code, docs, test 2, axe), Figma CS-065. Đã gộp main (có #92). Kế tiếp: CI, merge.
-- Nhánh `claude/progress` (xếp trên tabs): Progress Aligned, PR #94, Figma CS-066. Kế tiếp: merge sau #93.
+- #94 `claude/progress`: Progress Aligned (code, docs, test 2, axe), Figma CS-066. Đã gộp main (có #93). Kế tiếp: CI, merge.
 
 ## Chuỗi đã xong
 
+- 16/12/2026: #93 Tabs Aligned, Figma CS-065 (bỏ aria-label lệch chữ hiển thị ở tab có badge).
 - 16/12/2026: #92 Segmented control Aligned, Figma CS-064.
 - 16/12/2026: #91 Button group Aligned, Figma CS-063.
 - 16/12/2026: #90 Alert Aligned, Figma CS-062.

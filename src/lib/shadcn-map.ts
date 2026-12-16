@@ -136,6 +136,13 @@ export const SEGMENTED_CONTROL_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ['<ToggleGroup value={["grid"]}>', '<SegmentedControl value="grid">', "Toggle group là aria-pressed, nhiều giá trị; Segmented control đúng một giá trị"],
 ]
 
+export const PROGRESS_SHADCN_MAP: readonly ShadcnMapRow[] = [
+  ["<Progress value={60} />", "<Progress value={60} />", "Giống (Base UI Progress)"],
+  ["<Progress><ProgressLabel /><ProgressValue /></Progress>", '<Progress label="…" labelPosition="top" />', "Bố cục nhãn, phần trăm theo Figma: right, top, bottom, top-floating, bottom-floating"],
+  ["(không có)", '<Progress tone="warning" size="md" />', "5 tone, 2 size theo Figma"],
+  ["(không có)", '<Progress shape="circle" size="xs" />', "Vòng và nửa vòng (Figma Progress circle)"],
+]
+
 export const TABS_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ['<TabsList variant="line">', '<TabsList type="line">', "8 type theo Figma: pill-brand, pill-gray, line, line-filled-brand, line-filled-gray, line-outline, track, track-compact"],
   ["(không có)", '<TabsList size="md" fullWidth>', "size sm, md, lg; chia đều bề ngang"],
