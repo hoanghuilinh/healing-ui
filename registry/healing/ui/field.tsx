@@ -21,6 +21,8 @@ import { Label, type LabelProps } from "@/registry/healing/ui/label"
 type HintSize = "sm" | "md" | "lg" | "xl"
 
 type FieldCtx = {
+  /** true khi nằm trong Field (Field.Root của Base UI); ChoiceCard đứng riêng tự bọc Field khi chưa có. */
+  inRoot?: boolean
   invalid?: boolean
   size: HintSize
   /** Cỡ mặc định của FieldLabel bên trong (FieldItem trong CheckboxGroup đặt). */
@@ -69,7 +71,7 @@ type FieldProps = Omit<FieldPrimitive.Root.Props, "className"> & {
 /** Khung một trường: nhãn, control, gợi ý, lỗi. invalid, disabled, name, validate như Base UI Field. */
 function Field({ className, orientation = "vertical", size = "md", invalid, ...props }: FieldProps) {
   const [errorCount, setErrorCount] = React.useState(0)
-  const ctx = React.useMemo(() => ({ invalid, size, errorCount, setErrorCount }), [invalid, size, errorCount])
+  const ctx = React.useMemo(() => ({ inRoot: true, invalid, size, errorCount, setErrorCount }), [invalid, size, errorCount])
   return (
     <FieldContext.Provider value={ctx}>
       <FieldPrimitive.Root

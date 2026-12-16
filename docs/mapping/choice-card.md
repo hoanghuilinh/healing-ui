@@ -1,0 +1,27 @@
+# Choice card: ánh xạ Figma, shadcn và code
+
+Đọc [Checkbox card 16799:809](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=16799-809), [Radio card 124:2838](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=124-2838), [Switch card 17128:16341](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17128-16341) và hai set nhóm (Checkbox card group 16799:810, Radio card group 1142:87213) ngày 17/12/2026. shadcn: mục Choice Card trong docs Field (FieldLabel bọc Field). Claude tự duyệt theo A13.
+
+## Đo từ Figma
+
+- Thẻ: đệm 16, bo 12, nền bg-primary, viền 1 border-secondary. Chọn: viền 2 border-brand. focused: focus-ring. disabled: nền bg-disabled_subtle, viền border-disabled_subtle.
+- md: khe 12, control 20, tiêu đề Text md Medium text-secondary, mô tả Text md text-tertiary cách 2.
+- sm: khe 8, control 16, tiêu đề Text sm Medium, mô tả Text sm, cách 0.
+- type icon-simple: Featured icon md modern gray đầu thẻ, control cuối thẻ. Switch card: switch cuối thẻ.
+- Nhóm: xếp dọc, khe 12.
+
+## Ánh xạ
+
+| Figma | shadcn | Code | Ghi chú |
+|---|---|---|---|
+| Checkbox card · Radio card · Switch card | FieldLabel bọc Field | `ChoiceCard control={…}` | Một component; control quyết vai trò ARIA. |
+| size sm · md | (không) | `size` | Control nhận size theo thẻ nếu chưa đặt. |
+| checked, state | data-checked | trạng thái của control | Viền brand qua `has-data-checked`. |
+| type (icon-simple, avatar...) | (không) | `icon` | Thẻ icon lớn, media chưa làm. |
+| supporting text | FieldDescription | `description` | Nối aria-describedby. |
+| Checkbox card group · Radio card group | CheckboxGroup, RadioGroup | dùng nhóm có sẵn | Không thêm component nhóm. |
+
+## Khác (có lý do)
+
+- Gói thành component thay vì ghép tay như shadcn: ba set Figma dùng chung một khung, ghép tay dễ lệch viền, khe.
+- Nhãn phủ cả thẻ bằng lớp ::after (không bọc cả thẻ trong label) để control vẫn có tên đọc ngắn là tiêu đề.

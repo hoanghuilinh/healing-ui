@@ -100,6 +100,11 @@
     { "id": "18142:3093", "name": "Chip group", "path": "/docs/components/chip" },
     { "id": "17018:7826", "name": "Password strength", "path": "/docs/components/password-input" },
     { "id": "1175:101149", "name": "File upload", "path": "/docs/components/file-upload" },
-    { "id": "1175:100366", "name": "File upload item", "path": "/docs/components/file-upload" }
+    { "id": "1175:100366", "name": "File upload item", "path": "/docs/components/file-upload" },
+    { "id": "16799:809", "name": "Checkbox card", "path": "/docs/components/choice-card" },
+    { "id": "124:2838", "name": "Radio card", "path": "/docs/components/choice-card" },
+    { "id": "17128:16341", "name": "Switch card", "path": "/docs/components/choice-card" },
+    { "id": "16799:810", "name": "Checkbox card group", "path": "/docs/components/choice-card" },
+    { "id": "1142:87213", "name": "Radio card group", "path": "/docs/components/choice-card" }
   ]
 }

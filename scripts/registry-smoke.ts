@@ -107,6 +107,10 @@ const SAMPLES: Record<string, { name: string; jsx: string }> = {
     name: "FileUploadDropzone, FileUploadItem, FileUploadList",
     jsx: '<><FileUploadDropzone hint="PDF" /><FileUploadList aria-label="Tệp"><FileUploadItem name="a.pdf" status="uploading" progress={40} /></FileUploadList></>',
   },
+  "choice-card": {
+    name: "ChoiceCard",
+    jsx: '<ChoiceCard control={<span />} title="Gói" description="Mô tả" />',
+  },
   tag: {
     name: "Tag, TagGroup",
     jsx: '<TagGroup aria-label="Kỹ năng"><Tag>Figma</Tag><Tag count={3}>Thiết kế</Tag></TagGroup>',

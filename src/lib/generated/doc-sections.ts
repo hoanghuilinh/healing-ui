@@ -1300,6 +1300,84 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Cuộn ngang"
   },
   {
+    "page": "Choice card",
+    "href": "/docs/components/choice-card",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Choice card",
+    "href": "/docs/components/choice-card",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Choice card",
+    "href": "/docs/components/choice-card",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Choice card",
+    "href": "/docs/components/choice-card",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Choice card",
+    "href": "/docs/components/choice-card",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Choice card",
+    "href": "/docs/components/choice-card",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Choice card",
+    "href": "/docs/components/choice-card",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Choice card",
+    "href": "/docs/components/choice-card",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Choice card",
+    "href": "/docs/components/choice-card",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Choice card",
+    "href": "/docs/components/choice-card",
+    "id": "radio",
+    "title": "Chọn một"
+  },
+  {
+    "page": "Choice card",
+    "href": "/docs/components/choice-card",
+    "id": "checkbox",
+    "title": "Chọn nhiều"
+  },
+  {
+    "page": "Choice card",
+    "href": "/docs/components/choice-card",
+    "id": "switch",
+    "title": "Bật tắt ngay"
+  },
+  {
+    "page": "Choice card",
+    "href": "/docs/components/choice-card",
+    "id": "size",
+    "title": "Size"
+  },
+  {
     "page": "Close button",
     "href": "/docs/components/close-button",
     "id": "installation",

@@ -1,0 +1,162 @@
+import type { Metadata } from "next"
+import { BellIcon, EnvelopeIcon, RocketIcon, ShieldCheckIcon, UsersIcon } from "@healing-icons/react"
+
+import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
+import { ComponentDoc } from "@/components/ComponentDoc"
+import { Section } from "@/components/DocSection"
+import { CHOICE_CARD_SHADCN_MAP } from "@/lib/shadcn-map"
+import { Badge } from "@/registry/healing/ui/badge"
+import { Checkbox } from "@/registry/healing/ui/checkbox"
+import { CheckboxGroup } from "@/registry/healing/ui/checkbox-group"
+import { ChoiceCard } from "@/registry/healing/ui/choice-card"
+import { FeaturedIcon } from "@/registry/healing/ui/featured-icon"
+import { FieldLegend } from "@/registry/healing/ui/field"
+import { RadioGroup, RadioGroupItem } from "@/registry/healing/ui/radio-group"
+import { Switch } from "@/registry/healing/ui/switch"
+
+export const metadata: Metadata = { title: "Choice card" }
+
+const PROPS = [
+  ["control", "<Checkbox />, <RadioGroupItem value=\"…\" /> hoặc <Switch />", ""],
+  ["title", "tiêu đề, là tên đọc của control", ""],
+  ["subtext", "chữ phụ sau tiêu đề (giá, kỳ hạn)", ""],
+  ["badge", "Badge sau tiêu đề", ""],
+  ["description", "mô tả dưới tiêu đề (aria-describedby)", ""],
+  ["icon", "Featured icon, Avatar, icon thẻ thanh toán ở đầu thẻ", ""],
+  ["size", "sm (Text sm, control 16) · md (Text md, control 20)", "md"],
+  ["controlPosition", "start · end; mặc định end khi có icon", "start"],
+] as const
+
+const CODE = `import { ChoiceCard } from "@/components/ui/choice-card"
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
+
+<RadioGroup size="md" defaultValue="pro" aria-label="Gói dịch vụ">
+  <ChoiceCard control={<RadioGroupItem value="basic" />} title="Cơ bản" description="Cho cá nhân." />
+  <ChoiceCard control={<RadioGroupItem value="pro" />} title="Chuyên nghiệp" description="Cho nhóm nhỏ." />
+</RadioGroup>`
+
+const COMPOSITION = `RadioGroup | CheckboxGroup | (div)
+└── ChoiceCard (FieldItem: control, icon, title, subtext, badge, description)
+    └── control: RadioGroupItem | Checkbox | Switch`
+
+const COMPARE: readonly ComparisonItem[] = [
+  ["choice-card", "lựa chọn cần tiêu đề, mô tả, icon hoặc giá để so sánh."],
+  ["radio-group", "chọn một, lựa chọn ngắn chỉ có nhãn."],
+  ["checkbox-group", "chọn nhiều, lựa chọn ngắn."],
+  ["switch", "bật tắt một thiết lập trên một dòng gọn, không cần khung thẻ."],
+  ["card", "khối nội dung, không phải ô chọn."],
+]
+
+function Plans({ size = "md", label }: { size?: "sm" | "md"; label: string }) {
+  return (
+    <RadioGroup size={size} defaultValue="team" aria-label={label} className="max-w-160">
+      <ChoiceCard
+        size={size}
+        control={<RadioGroupItem value="solo" />}
+        icon={<FeaturedIcon size={size} type="modern" color="gray"><RocketIcon /></FeaturedIcon>}
+        title="Cá nhân"
+        subtext="0đ"
+        description="Một người dùng, 3 dự án, lưu trữ 2 GB."
+      />
+      <ChoiceCard
+        size={size}
+        control={<RadioGroupItem value="team" />}
+        icon={<FeaturedIcon size={size} type="modern" color="gray"><UsersIcon /></FeaturedIcon>}
+        title="Nhóm"
+        subtext="190.000đ / tháng"
+        badge={<Badge size="sm" color="brand">Phổ biến</Badge>}
+        description="Đến 10 thành viên, dự án không giới hạn, quyền theo vai trò."
+      />
+      <ChoiceCard
+        size={size}
+        control={<RadioGroupItem value="org" />}
+        icon={<FeaturedIcon size={size} type="modern" color="gray"><ShieldCheckIcon /></FeaturedIcon>}
+        title="Tổ chức"
+        subtext="Liên hệ"
+        description="Đăng nhập một lần (SSO), nhật ký kiểm tra, hỗ trợ riêng."
+      />
+    </RadioGroup>
+  )
+}
+
+export default function ChoiceCardPage() {
+  return (
+    <ComponentDoc
+      slug="choice-card"
+      status="Aligned"
+      figmaNodeId="124-2838"
+      description={
+        <p>
+          Thẻ chọn: một lựa chọn có tiêu đề, mô tả, icon hoặc giá, cả thẻ là vùng bấm. Bọc Radio (chọn một), Checkbox (chọn
+          nhiều) hoặc Switch (bật tắt ngay). Thẻ đang chọn có viền brand 2 px.
+        </p>
+      }
+      usage={CODE}
+      composition={COMPOSITION}
+      accessibility={
+        <>
+          <li>Control thật bên trong (radio, checkbox, switch); tiêu đề là tên đọc, mô tả nối bằng aria-describedby.</li>
+          <li>Nhãn phủ cả thẻ nên bấm chỗ nào cũng chọn; vòng focus bao cả thẻ khi focus bằng phím.</li>
+          <li>Chọn một (RadioGroup): Tab vào mục đang chọn, mũi tên chọn. Chọn nhiều, Switch: mỗi thẻ một điểm Tab, Space bật tắt.</li>
+          <li>Nhóm cần tên: FieldLegend hoặc aria-label. Lỗi báo ở mức nhóm (FieldError), không chỉ bằng màu.</li>
+          <li>Không đặt nút, liên kết trong thẻ (nằm trong vùng nhãn).</li>
+        </>
+      }
+      comparison={<ComparisonList current="choice-card" items={COMPARE} />}
+      examples={
+        <>
+          <Section level={3} id="radio" title="Chọn một" note="RadioGroup + ChoiceCard có Featured icon: control bên phải, thẻ chọn viền brand 2.">
+            <Plans label="Gói dịch vụ" />
+          </Section>
+
+          <Section level={3} id="checkbox" title="Chọn nhiều" note="CheckboxGroup + ChoiceCard không icon: ô chọn bên trái.">
+            <CheckboxGroup size="md" defaultValue={["email"]} className="max-w-160">
+              <FieldLegend variant="label">Nhận thông báo qua</FieldLegend>
+              <ChoiceCard control={<Checkbox value="email" />} title="Email" description="Tóm tắt mỗi ngày lúc 8 giờ sáng." />
+              <ChoiceCard control={<Checkbox value="push" />} title="Thông báo đẩy" description="Ngay khi có người nhắc tới bạn." />
+              <ChoiceCard control={<Checkbox value="sms" />} title="Tin nhắn SMS" subtext="(tính phí)" description="Chỉ cảnh báo bảo mật." disabled />
+            </CheckboxGroup>
+          </Section>
+
+          <Section level={3} id="switch" title="Bật tắt ngay" note="Switch: thiết lập có hiệu lực ngay (trang Settings); công tắc luôn bên phải.">
+            <div className="flex max-w-160 flex-col gap-xl">
+              <ChoiceCard
+                control={<Switch defaultChecked />}
+                controlPosition="end"
+                icon={<FeaturedIcon size="md" type="modern" color="gray"><BellIcon /></FeaturedIcon>}
+                title="Thông báo trên máy tính"
+                description="Hiện thông báo khi ứng dụng đang mở."
+              />
+              <ChoiceCard
+                control={<Switch />}
+                controlPosition="end"
+                icon={<FeaturedIcon size="md" type="modern" color="gray"><EnvelopeIcon /></FeaturedIcon>}
+                title="Bản tin hằng tuần"
+                description="Tính năng mới và mẹo dùng, mỗi thứ Hai."
+              />
+            </div>
+          </Section>
+
+          <Section level={3} id="size" title="Size" note="sm: chữ Text sm, control 16, khe 8; md: chữ Text md, control 20, khe 12 (thường dùng).">
+            <Plans size="sm" label="Gói dịch vụ, cỡ sm" />
+          </Section>
+        </>
+      }
+      api={[{ name: "ChoiceCard", rows: PROPS }]}
+      shadcnDiff={
+        <>
+          <li>shadcn dựng Choice Card bằng FieldLabel bọc Field quanh Checkbox, Radio. Healing gói thành ChoiceCard (icon, mô tả, viền brand khi chọn) vì Figma có ba set thẻ.</li>
+        </>
+      }
+      shadcnMap={CHOICE_CARD_SHADCN_MAP}
+      figmaDiff={
+        <>
+          <li>Checkbox card, Radio card, Switch card là một ChoiceCard, khác prop control.</li>
+          <li>type icon-simple, avatar, payment-icon là prop icon; icon-card (giá lớn) và media (ảnh trên) chưa làm.</li>
+          <li>Checkbox card group, Radio card group là CheckboxGroup, RadioGroup có sẵn.</li>
+          <li>breakpoint desktop, mobile: thẻ rộng theo khung chứa.</li>
+        </>
+      }
+    />
+  )
+}
