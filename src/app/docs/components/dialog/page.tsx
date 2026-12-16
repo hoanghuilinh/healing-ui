@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { CircleCheckIcon } from "@healing-icons/react"
 
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
@@ -17,6 +18,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/registry/healing/ui/dialog"
+import { FeaturedIcon } from "@/registry/healing/ui/featured-icon"
 import { Field, FieldLabel } from "@/registry/healing/ui/field"
 import { Input } from "@/registry/healing/ui/input"
 
@@ -177,6 +179,28 @@ export default function DialogPage() {
                 <DialogFooter orientation="vertical">
                   <DialogClose render={<Button hierarchy="secondary" />}>Để sau</DialogClose>
                   <DialogClose render={<Button />}>Gửi lời mời</DialogClose>
+                </DialogFooter>
+              </DialogContent>
+            </Dialog>
+          </Section>
+
+          <Section level={3} id="icon" title="Có Featured icon" note="Figma type error, warning, success, information: FeaturedIcon soft theo màu trạng thái (md 40 khi có mô tả, sm 32 khi chỉ có tiêu đề); icon-neutral: type modern, color gray.">
+            <Dialog>
+              <DialogTrigger render={<Button hierarchy="secondary" size="sm" />}>Lưu mẫu</DialogTrigger>
+              <DialogContent size="sm">
+                <DialogHeader
+                  icon={
+                    <FeaturedIcon color="success">
+                      <CircleCheckIcon />
+                    </FeaturedIcon>
+                  }
+                >
+                  <DialogTitle>Đã lưu mẫu</DialogTitle>
+                  <DialogDescription>Mẫu &quot;Báo giá 2027&quot; có trong thư viện của nhóm.</DialogDescription>
+                </DialogHeader>
+                <DialogFooter>
+                  <DialogClose render={<Button hierarchy="secondary" />}>Đóng</DialogClose>
+                  <DialogClose render={<Button />}>Mở mẫu</DialogClose>
                 </DialogFooter>
               </DialogContent>
             </Dialog>

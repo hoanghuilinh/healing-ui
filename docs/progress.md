@@ -6,7 +6,7 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 
 - #86 `claude/dialog`: Dialog Aligned (code, docs, test 3, axe), Figma CS-059. Đã gộp main. Kế tiếp: CI, merge.
 
-- Nhánh `claude/featured-icon` (xếp trên dialog): Featured icon Aligned (code, docs, test, axe). Kế tiếp: PR, CS-060 (dòng Code).
+- Nhánh `claude/featured-icon` (xếp trên dialog): Featured icon Aligned (code, docs, test, axe), PR #87, Figma CS-060. Kế tiếp: merge sau #86.
 
 ## Chuỗi đã xong
 
