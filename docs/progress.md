@@ -4,11 +4,11 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 
 ## Đang chạy
 
-- Nhánh `claude/link`: Link code, docs, test, trang so sánh và trang so Figma với code, Stable (Claude tự duyệt theo A13). Kế tiếp: Figma CS-053 (dòng `Code:` Link); đợt CS sửa Figma theo FIGMA_FEEDBACK 57 đến 60; Skip link.
+- Nhánh `claude/cs-053`: ghi Figma CS-053 (dòng `Code:` Link), 23 link docs. Kế tiếp: Skip link (P1, dùng Link); đợt CS sửa Figma theo FIGMA_FEEDBACK 57 đến 60 (thêm disabled cho nhóm, cần dựng lại biến thể nên làm riêng một lượt).
 
 ## Chuỗi đã xong
 
-- 16/12/2026: #64 Figma CS-052; #63 Radio group Stable; #62 Textarea, Checkbox group lên Stable; #61 CLAUDE.md A13 chế độ tự chạy; #60 Figma CS-051; #59 CheckboxGroup Aligned; #58 Textarea Aligned; #57 Checkbox, Kbd lên Stable.
+- 16/12/2026: #65 Link Stable; #64 Figma CS-052; #63 Radio group Stable; #62 Textarea, Checkbox group lên Stable; #61 CLAUDE.md A13 chế độ tự chạy; #60 Figma CS-051; #59 CheckboxGroup Aligned; #58 Textarea Aligned; #57 Checkbox, Kbd lên Stable.
 
 - 15/12/2026: #56 trang duyệt Figma và code cho Kbd, bảng nháp CheckboxGroup; #55 ghi Code Connect vào việc sau.
 
