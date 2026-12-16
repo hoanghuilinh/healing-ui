@@ -37,6 +37,6 @@ test("component chưa có trang: sidebar ghi Coming soon, không phải link", a
   await page.goto("/docs/components")
   const nav = page.getByRole("navigation", { name: "Tài liệu" })
   await expect(nav.getByRole("link", { name: "Badge", exact: true })).toBeVisible()
-  await expect(nav.getByRole("link", { name: "Dialog", exact: true })).toHaveCount(0)
-  await expect(nav.getByText("Dialog", { exact: true })).toBeVisible()
+  await expect(nav.getByRole("link", { name: "Calendar", exact: true })).toHaveCount(0)
+  await expect(nav.getByText("Calendar", { exact: true })).toBeVisible()
 })

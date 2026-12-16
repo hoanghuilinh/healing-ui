@@ -1,0 +1,252 @@
+import type { Metadata } from "next"
+
+import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
+import { ComponentDoc } from "@/components/ComponentDoc"
+import { Section } from "@/components/DocSection"
+import { DIALOG_SHADCN_MAP } from "@/lib/shadcn-map"
+import { Avatar, AvatarFallback } from "@/registry/healing/ui/avatar"
+import { Button } from "@/registry/healing/ui/button"
+import {
+  Dialog,
+  DialogBody,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/registry/healing/ui/dialog"
+import { Field, FieldLabel } from "@/registry/healing/ui/field"
+import { Input } from "@/registry/healing/ui/input"
+
+export const metadata: Metadata = { title: "Dialog" }
+
+const SIZES = [
+  ["sm", "384"],
+  ["md", "448"],
+  ["lg", "576"],
+  ["xl", "768"],
+] as const
+
+const CONTENT_PROPS = [
+  ["size", "sm · md · lg · xl: rộng 384, 448, 576, 768 px (màn hẹp cách mép 16)", "md"],
+  ["showCloseButton", "nút X góc trên phải (Close button 3xs)", "true"],
+  ["closeLabel", "tên đọc của nút X", "\"Close\""],
+  ["initialFocus, finalFocus", "phần tử nhận focus khi mở, khi đóng (Base UI)", "ô đầu tiên; nút mở"],
+] as const
+
+const ROOT_PROPS = [
+  ["open, defaultOpen", "boolean: đang mở (có kiểm soát hoặc không)", "false"],
+  ["onOpenChange", "(open: boolean) => void", "không có"],
+  ["modal", "true: khoá cuộn và chặn bấm ra ngoài; \"trap-focus\": chỉ giữ focus", "true"],
+  ["disablePointerDismissal", "true: bấm lớp phủ không đóng (form đang nhập dở)", "false"],
+] as const
+
+const HEADER_PROPS = [
+  ["alignment", "left · center", "left"],
+  ["icon", "icon nổi bật hoặc Avatar phía trên tiêu đề, cách chữ 12", "không có"],
+  ["divider", "đường kẻ dưới header", "true"],
+] as const
+
+const FOOTER_PROPS = [
+  ["orientation", "horizontal (nút ôm chữ, canh phải) · vertical (xếp dọc, nút chính trên cùng); màn hẹp luôn dọc", "horizontal"],
+  ["divider", "đường kẻ trên footer", "true"],
+] as const
+
+const CLOSE_PROPS = [
+  ["render", "nút đóng tự chọn, ví dụ <Button hierarchy=\"secondary\" />", "CloseButton 3xs"],
+  ["accessibleLabel", "tên đọc khi là nút X", "\"Close\""],
+] as const
+
+const CODE = `import {
+  Dialog, DialogBody, DialogClose, DialogContent, DialogDescription,
+  DialogFooter, DialogHeader, DialogTitle, DialogTrigger,
+} from "@/components/ui/dialog"
+
+<Dialog>
+  <DialogTrigger render={<Button hierarchy="secondary" />}>Đổi tên</DialogTrigger>
+  <DialogContent>
+    <DialogHeader>
+      <DialogTitle>Đổi tên dự án</DialogTitle>
+      <DialogDescription>Tên mới hiện cho mọi thành viên.</DialogDescription>
+    </DialogHeader>
+    <DialogBody>…</DialogBody>
+    <DialogFooter>
+      <DialogClose render={<Button hierarchy="secondary" />}>Huỷ</DialogClose>
+      <Button>Lưu</Button>
+    </DialogFooter>
+  </DialogContent>
+</Dialog>`
+
+const COMPOSITION = `Dialog
+├── DialogTrigger
+└── DialogContent (size, showCloseButton)
+    ├── DialogHeader (alignment, icon)
+    │   ├── DialogTitle
+    │   └── DialogDescription
+    ├── DialogBody
+    └── DialogFooter (orientation)
+        └── DialogClose`
+
+const COMPARE: readonly ComparisonItem[] = [
+  ["dialog", "hộp thoại chặn màn hình cho một việc ngắn: form 3 đến 8 trường, chia sẻ, chọn gói."],
+  ["alert-dialog", "hỏi xác nhận trước hành động khó hoàn tác (xoá); không đóng khi bấm ra ngoài."],
+  ["popover", "khung nhỏ cạnh nút, không chặn màn hình."],
+  ["drawer", "trượt từ cạnh màn hình, cho nội dung dài hoặc xem chi tiết cạnh danh sách."],
+]
+
+function RenameDialog({ size = "md", label }: { size?: "sm" | "md" | "lg" | "xl"; label: string }) {
+  return (
+    <Dialog>
+      <DialogTrigger render={<Button hierarchy="secondary" size="sm" />}>{label}</DialogTrigger>
+      <DialogContent size={size}>
+        <DialogHeader>
+          <DialogTitle>Đổi tên dự án</DialogTitle>
+          <DialogDescription>Tên mới hiện cho mọi thành viên của dự án.</DialogDescription>
+        </DialogHeader>
+        <DialogBody>
+          <Field>
+            <FieldLabel>Tên dự án</FieldLabel>
+            <Input defaultValue="Healing UI" />
+          </Field>
+        </DialogBody>
+        <DialogFooter>
+          <DialogClose render={<Button hierarchy="secondary" />}>Huỷ</DialogClose>
+          <DialogClose render={<Button />}>Lưu</DialogClose>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  )
+}
+
+export default function DialogPage() {
+  return (
+    <ComponentDoc
+      slug="dialog"
+      status="Aligned"
+      figmaNodeId="15547-11590"
+      description={
+        <p>
+          Hộp thoại nổi giữa màn hình trên lớp phủ mờ: người dùng xử lý xong một việc ngắn (đổi tên, chia sẻ, form vài trường) rồi
+          quay lại. Khung kính viền 4 px, bốn độ rộng 384 đến 768 px; header có tiêu đề, mô tả, nút X; footer có 1 đến 3 nút chia
+          đều. Esc, nút X hoặc bấm ra ngoài để đóng.
+        </p>
+      }
+      usage={CODE}
+      composition={COMPOSITION}
+      accessibility={
+        <>
+          <li>Base UI Dialog: role=&quot;dialog&quot;, aria-modal, aria-labelledby trỏ DialogTitle, aria-describedby trỏ DialogDescription. Luôn có DialogTitle.</li>
+          <li>Mở: focus vào phần tử bấm được đầu tiên (đổi bằng initialFocus); Tab, Shift Tab chỉ đi trong hộp thoại. Đóng: focus trả về nút mở.</li>
+          <li>Esc, nút X, bấm lớp phủ đều đóng; form đang nhập dở thì đặt disablePointerDismissal để bấm ra ngoài không mất dữ liệu.</li>
+          <li>Cuộn trang phía sau bị khoá khi mở; nội dung dài cuộn trong DialogBody, header và footer đứng yên.</li>
+          <li>Nút phá huỷ ghi rõ hành động (Xoá dự án), không ghi &quot;Xác nhận&quot;; hỏi xác nhận xoá dùng Alert dialog.</li>
+        </>
+      }
+      comparison={<ComparisonList current="dialog" items={COMPARE} />}
+      examples={
+        <>
+          <Section level={3} id="basic" title="Cơ bản" note="Header (tiêu đề, mô tả, nút X), DialogBody, footer hai nút canh phải. Nút chính đặt cuối.">
+            <RenameDialog label="Đổi tên" />
+          </Section>
+
+          <Section level={3} id="size" title="Size" note="sm 384 · md 448 (mặc định) · lg 576 · xl 768 px. Form nhiều cột dùng lg, xl.">
+            <div className="flex flex-wrap items-center gap-md">
+              {SIZES.map(([size, px]) => (
+                <RenameDialog key={size} size={size} label={`${size} (${px})`} />
+              ))}
+            </div>
+          </Section>
+
+          <Section level={3} id="center" title="Căn giữa, có Avatar" note="DialogHeader alignment=&quot;center&quot; và icon (Figma type avatar). Footer xếp dọc, nút chính trên cùng.">
+            <Dialog>
+              <DialogTrigger render={<Button hierarchy="secondary" size="sm" />}>Mời thành viên</DialogTrigger>
+              <DialogContent size="sm">
+                <DialogHeader
+                  alignment="center"
+                  icon={
+                    <Avatar size="lg" color="brand">
+                      <AvatarFallback>HL</AvatarFallback>
+                    </Avatar>
+                  }
+                >
+                  <DialogTitle>Mời Hoàng Linh vào nhóm?</DialogTitle>
+                  <DialogDescription>Linh sẽ xem và sửa được mọi dự án của nhóm.</DialogDescription>
+                </DialogHeader>
+                <DialogFooter orientation="vertical">
+                  <DialogClose render={<Button hierarchy="secondary" />}>Để sau</DialogClose>
+                  <DialogClose render={<Button />}>Gửi lời mời</DialogClose>
+                </DialogFooter>
+              </DialogContent>
+            </Dialog>
+          </Section>
+
+          <Section level={3} id="scroll" title="Nội dung dài" note="DialogBody cuộn, header và footer đứng yên. Hộp thoại cao tối đa bằng màn hình trừ 32 px.">
+            <Dialog>
+              <DialogTrigger render={<Button hierarchy="secondary" size="sm" />}>Điều khoản</DialogTrigger>
+              <DialogContent size="lg">
+                <DialogHeader>
+                  <DialogTitle>Điều khoản sử dụng</DialogTitle>
+                  <DialogDescription>Cập nhật 16/12/2026.</DialogDescription>
+                </DialogHeader>
+                <DialogBody className="flex flex-col gap-lg text-secondary">
+                  {Array.from({ length: 12 }, (_, i) => (
+                    <p key={i}>
+                      Mục {i + 1}. Healing UI là thư viện component mã nguồn mở theo giấy phép MIT. Bạn được dùng, sửa và phân phối lại
+                      trong dự án cá nhân lẫn thương mại, miễn giữ thông báo bản quyền trong mã nguồn.
+                    </p>
+                  ))}
+                </DialogBody>
+                <DialogFooter>
+                  <DialogClose render={<Button />}>Đã hiểu</DialogClose>
+                </DialogFooter>
+              </DialogContent>
+            </Dialog>
+          </Section>
+
+          <Section level={3} id="no-close" title="Không có nút X" note="showCloseButton={false}: đóng bằng nút ở chân hoặc Esc. Dùng khi footer đã có nút Huỷ rõ ràng.">
+            <Dialog>
+              <DialogTrigger render={<Button hierarchy="secondary" size="sm" />}>Xuất báo cáo</DialogTrigger>
+              <DialogContent size="sm" showCloseButton={false}>
+                <DialogHeader divider={false}>
+                  <DialogTitle>Xuất báo cáo tháng 12</DialogTitle>
+                  <DialogDescription>Tệp CSV gửi tới email của bạn trong vài phút.</DialogDescription>
+                </DialogHeader>
+                <DialogFooter divider={false}>
+                  <DialogClose render={<Button hierarchy="secondary" />}>Huỷ</DialogClose>
+                  <DialogClose render={<Button />}>Xuất</DialogClose>
+                </DialogFooter>
+              </DialogContent>
+            </Dialog>
+          </Section>
+        </>
+      }
+      api={[
+        { name: "Dialog", rows: ROOT_PROPS },
+        { name: "DialogContent", rows: CONTENT_PROPS },
+        { name: "DialogHeader", rows: HEADER_PROPS },
+        { name: "DialogFooter", rows: FOOTER_PROPS },
+        { name: "DialogClose", rows: CLOSE_PROPS },
+      ]}
+      shadcnDiff={
+        <>
+          <li>Thêm size sm, md, lg, xl theo Figma; shadcn một độ rộng 384, đổi bằng className.</li>
+          <li>Thêm DialogBody: padding 20 như header, cuộn riêng (shadcn tự đặt div cuộn).</li>
+          <li>DialogHeader có alignment, icon, divider; DialogFooter có orientation, divider; màn hẹp nút xếp dọc rộng hết khung như shadcn.</li>
+          <li>Nút X là CloseButton 3xs; DialogClose không có children là nút X.</li>
+          <li>Bỏ showCloseButton của DialogFooter (nút Close chữ): đặt DialogClose render Button.</li>
+        </>
+      }
+      shadcnMap={DIALOG_SHADCN_MAP}
+      figmaDiff={
+        <>
+          <li>Dialog (khung màn hình có lớp phủ) và Base dialog gộp vào DialogContent; breakpoint mobile là màn hẹp tự co (cách mép 16), footer tự xếp dọc.</li>
+          <li>Slot content là DialogBody; showHeader, showFooter là có hay không phần con.</li>
+          <li>Chưa làm: cột aside, header alignment inline, nút back, footer type checkbox, information, toggle, stepper, link-button; icon type error, warning... chờ component Featured icon.</li>
+          <li>Header chừa phải 56 px cho nút X ở mọi alignment (Figma left để chữ chạy dưới nút X).</li>
+        </>
+      }
+    />
+  )
+}

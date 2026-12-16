@@ -754,6 +754,90 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Trên icon"
   },
   {
+    "page": "Dialog",
+    "href": "/docs/components/dialog",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Dialog",
+    "href": "/docs/components/dialog",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Dialog",
+    "href": "/docs/components/dialog",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Dialog",
+    "href": "/docs/components/dialog",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Dialog",
+    "href": "/docs/components/dialog",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Dialog",
+    "href": "/docs/components/dialog",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Dialog",
+    "href": "/docs/components/dialog",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Dialog",
+    "href": "/docs/components/dialog",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Dialog",
+    "href": "/docs/components/dialog",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Dialog",
+    "href": "/docs/components/dialog",
+    "id": "basic",
+    "title": "Cơ bản"
+  },
+  {
+    "page": "Dialog",
+    "href": "/docs/components/dialog",
+    "id": "size",
+    "title": "Size"
+  },
+  {
+    "page": "Dialog",
+    "href": "/docs/components/dialog",
+    "id": "center",
+    "title": "Căn giữa, có Avatar"
+  },
+  {
+    "page": "Dialog",
+    "href": "/docs/components/dialog",
+    "id": "scroll",
+    "title": "Nội dung dài"
+  },
+  {
+    "page": "Dialog",
+    "href": "/docs/components/dialog",
+    "id": "no-close",
+    "title": "Không có nút X"
+  },
+  {
     "page": "Dot",
     "href": "/docs/components/dot",
     "id": "installation",
