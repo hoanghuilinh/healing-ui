@@ -4,13 +4,16 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 
 ## Đang chạy
 
-- #97 `claude/accordion`: Accordion Aligned (code, docs, test 2), Figma CS-068. Đã gộp main (có #96). Kế tiếp: CI, merge.
-- Nhánh `claude/card` (xếp trên accordion): Card Aligned (code, docs, test 2), PR #98, Figma CS-069 xong. Kế tiếp: merge sau #97.
-- Nhánh `claude/slider` (xếp trên card): Slider Aligned (code, docs, test 2), PR #99, Figma CS-070 xong. Kế tiếp: merge sau #98.
-- Nhánh `claude/list` (xếp trên slider): List Aligned (code, docs, test 2), PR #100, Figma CS-071 xong. Kế tiếp: merge sau #99.
+- #100 `claude/list`: List Aligned (code, docs, test 2), Figma CS-071. Đã gộp main (có #99). Kế tiếp: CI, merge.
+- Nhánh `claude/toast` (xếp trên list): PR #101, Figma CS-072. Kế tiếp: merge sau #100.
+- Nhánh `claude/drawer` (xếp trên toast): PR #102, Figma CS-073. Kế tiếp: merge sau #101.
+- Nhánh `claude/tag` (xếp trên drawer): PR #103, Figma CS-074. Kế tiếp: merge sau #102.
 
 ## Chuỗi đã xong
 
+- 17/12/2026: #99 Slider Aligned, Figma CS-070.
+- 16/12/2026: #98 Card Aligned, Figma CS-069.
+- 16/12/2026: #97 Accordion Aligned, Figma CS-068.
 - 16/12/2026: #96 Collapsible Aligned (Figma không có set).
 - 16/12/2026: #95 Skeleton Aligned, Figma CS-067.
 
