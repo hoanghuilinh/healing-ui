@@ -143,6 +143,14 @@ export const PROGRESS_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ["(không có)", '<Progress shape="circle" size="xs" />', "Vòng và nửa vòng (Figma Progress circle)"],
 ]
 
+export const COMBOBOX_SHADCN_MAP: readonly ShadcnMapRow[] = [
+  ["<Combobox items={…}>", '<Combobox items={…} size="md">', "Cỡ ở Combobox, ô, chip và menu cùng cỡ; 4 cỡ như Input"],
+  ["<ComboboxInput showTrigger>", '<ComboboxInput shortcut={<Kbd mod>K</Kbd>}>', "Figma: kính lúp đầu ô, phím tắt cuối ô; mũi tên mặc định tắt"],
+  ["useComboboxAnchor() + <ComboboxContent anchor={…}>", "<ComboboxContent>", "Khung chip là InputGroup của Base UI nên tự làm neo"],
+  ["(tự viết chữ phụ)", '<ComboboxItem description="…">', "Figma showDescription"],
+  ["<ComboboxChip>", "<ComboboxChip avatar={…} removeLabel=\"…\">", "Chip giống Tag (Figma Tag icon=avatar)"],
+]
+
 export const TAG_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ['<Badge variant="outline">Figma</Badge>', '<Tag size="md">Figma</Tag>', "Tag riêng: hình chữ nhật bo nhẹ, giá trị gỡ được"],
   ["(không có)", '<Tag onRemove={remove}>Figma</Tag>', "Nút X là button có tên \"Remove Figma\""],
