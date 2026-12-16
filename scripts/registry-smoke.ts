@@ -91,6 +91,10 @@ const SAMPLES: Record<string, { name: string; jsx: string }> = {
     name: "Table, TableBody, TableCell, TableHead, TableHeader, TableRow",
     jsx: '<Table aria-label="Mẫu"><TableHeader><TableRow><TableHead>Tên</TableHead></TableRow></TableHeader><TableBody><TableRow><TableCell>An</TableCell></TableRow></TableBody></Table>',
   },
+  "command-menu": {
+    name: "CommandMenu, CommandMenuInput",
+    jsx: '<CommandMenu items={[]}><CommandMenuInput aria-label="Tìm lệnh" /></CommandMenu>',
+  },
   tag: {
     name: "Tag, TagGroup",
     jsx: '<TagGroup aria-label="Kỹ năng"><Tag>Figma</Tag><Tag count={3}>Thiết kế</Tag></TagGroup>',

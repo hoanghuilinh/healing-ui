@@ -1522,6 +1522,78 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Lỗi, khoá"
   },
   {
+    "page": "Command menu",
+    "href": "/docs/components/command-menu",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Command menu",
+    "href": "/docs/components/command-menu",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Command menu",
+    "href": "/docs/components/command-menu",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Command menu",
+    "href": "/docs/components/command-menu",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Command menu",
+    "href": "/docs/components/command-menu",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Command menu",
+    "href": "/docs/components/command-menu",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Command menu",
+    "href": "/docs/components/command-menu",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Command menu",
+    "href": "/docs/components/command-menu",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Command menu",
+    "href": "/docs/components/command-menu",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Command menu",
+    "href": "/docs/components/command-menu",
+    "id": "dialog",
+    "title": "Trong hộp thoại"
+  },
+  {
+    "page": "Command menu",
+    "href": "/docs/components/command-menu",
+    "id": "inline",
+    "title": "Đặt trên trang"
+  },
+  {
+    "page": "Command menu",
+    "href": "/docs/components/command-menu",
+    "id": "stacked",
+    "title": "Chữ phụ dưới nhãn"
+  },
+  {
     "page": "Context menu",
     "href": "/docs/components/context-menu",
     "id": "installation",

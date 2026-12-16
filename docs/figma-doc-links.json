@@ -94,6 +94,7 @@
     { "id": "16828:2473", "name": "Steps", "path": "/docs/components/steps" },
     { "id": "1227:110587", "name": "Table", "path": "/docs/components/table" },
     { "id": "1222:107305", "name": "Table cell", "path": "/docs/components/table" },
-    { "id": "1221:107933", "name": "Table header cell", "path": "/docs/components/table" }
+    { "id": "1221:107933", "name": "Table header cell", "path": "/docs/components/table" },
+    { "id": "3307:407570", "name": "Command menu", "path": "/docs/components/command-menu" }
   ]
 }
