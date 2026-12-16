@@ -79,6 +79,10 @@ const SAMPLES: Record<string, { name: string; jsx: string }> = {
     name: "NativeSelect, NativeSelectOption",
     jsx: '<NativeSelect aria-label="Thành phố"><NativeSelectOption value="hn">Hà Nội</NativeSelectOption></NativeSelect>',
   },
+  "code-block": {
+    name: "CodeBlock",
+    jsx: '<CodeBlock code="const a = 1" language="ts" />',
+  },
   tag: {
     name: "Tag, TagGroup",
     jsx: '<TagGroup aria-label="Kỹ năng"><Tag>Figma</Tag><Tag count={3}>Thiết kế</Tag></TagGroup>',

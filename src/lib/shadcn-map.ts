@@ -171,6 +171,14 @@ export const NATIVE_SELECT_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ["aria-invalid", "aria-invalid hoặc Field invalid", "Viền lỗi như Select"],
 ]
 
+export const CODE_BLOCK_SHADCN_MAP: readonly ShadcnMapRow[] = [
+  ['<CodeBlock code={code} language="tsx" showLineNumbers>', '<CodeBlock code={code} language="tsx">', "Giống AI Elements; số dòng mặc định bật ở horizontal"],
+  ["<CodeBlockCopyButton />", "<CodeBlockCopyButton /> (tự có, tắt bằng copyButton={false})", "Figma showActions mặc định bật"],
+  ["(shiki)", "tô cú pháp nhẹ cho js, ts, tsx, json", "Không thêm thư viện; ngôn ngữ khác chữ trơn"],
+  ["(không có)", '<CodeBlock variant="vertical" collapsible>', "Khung dọc và Xem thêm theo Figma"],
+  ["(không có)", "<CodeBlockTabs items={[...]} />", "Tab npm, pnpm hoặc từng tệp (vertical-with-tabs)"],
+]
+
 export const TOGGLE_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ['<Toggle aria-label="In đậm"><BoldIcon /></Toggle>', '<Toggle icon={<TextBoldIcon />} accessibleLabel="In đậm" />', "Chỉ có icon: nút vuông, tự có tooltip (như Icon button)"],
   ['<Toggle size="sm">', '<Toggle size="sm">', "Có size xs, sm, md, lg như Button; shadcn sm, default, lg"],

@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 17/12/2026
 
+- **Code block** Aligned (`@healing/code-block`, Claude tự duyệt theo A13): `CodeBlock` (`variant` horizontal có số dòng, vertical; `collapsible` che mờ và nút Xem thêm; `copyButton`, `actions`; tô cú pháp nhẹ cho họ JavaScript, không thêm thư viện), `CodeBlockTabs` (tab npm, pnpm hoặc từng tệp), `CodeBlockCopyButton`.
 - **Native select** Aligned (`@healing/native-select`, Claude tự duyệt theo A13): thẻ select của trình duyệt, khung như Select; `NativeSelect` (`size` xs, sm, md, lg; lỗi qua aria-invalid hoặc Field), `NativeSelectOption`, `NativeSelectOptGroup`.
 - **Input OTP** Aligned (`@healing/input-otp`, Claude tự duyệt theo A13): Base UI OTPField; `InputOTP` (`length`, `size` sm, md, lg; `invalid`; `slotLabel`; không có children thì tự dựng ô, 6 ô có gạch), `InputOTPGroup`, `InputOTPSlot`, `InputOTPSeparator`.
 - **Scroll area** Aligned (`@healing/scroll-area`, Claude tự duyệt theo A13): Base UI ScrollArea; `ScrollArea` (`size` sm, md, lg; `variant` default, lighter; `orientation` vertical, horizontal, both), `ScrollBar`.
