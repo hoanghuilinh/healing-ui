@@ -1204,6 +1204,102 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Trong form"
   },
   {
+    "page": "Chip",
+    "href": "/docs/components/chip",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Chip",
+    "href": "/docs/components/chip",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Chip",
+    "href": "/docs/components/chip",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Chip",
+    "href": "/docs/components/chip",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Chip",
+    "href": "/docs/components/chip",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Chip",
+    "href": "/docs/components/chip",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Chip",
+    "href": "/docs/components/chip",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Chip",
+    "href": "/docs/components/chip",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Chip",
+    "href": "/docs/components/chip",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Chip",
+    "href": "/docs/components/chip",
+    "id": "group",
+    "title": "Nhóm chọn nhiều"
+  },
+  {
+    "page": "Chip",
+    "href": "/docs/components/chip",
+    "id": "single",
+    "title": "Chọn một"
+  },
+  {
+    "page": "Chip",
+    "href": "/docs/components/chip",
+    "id": "type",
+    "title": "Type"
+  },
+  {
+    "page": "Chip",
+    "href": "/docs/components/chip",
+    "id": "overlay",
+    "title": "Trên ảnh, video"
+  },
+  {
+    "page": "Chip",
+    "href": "/docs/components/chip",
+    "id": "size",
+    "title": "Size"
+  },
+  {
+    "page": "Chip",
+    "href": "/docs/components/chip",
+    "id": "avatar",
+    "title": "Avatar"
+  },
+  {
+    "page": "Chip",
+    "href": "/docs/components/chip",
+    "id": "scroll",
+    "title": "Cuộn ngang"
+  },
+  {
     "page": "Close button",
     "href": "/docs/components/close-button",
     "id": "installation",

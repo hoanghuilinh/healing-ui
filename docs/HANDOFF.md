@@ -75,6 +75,7 @@ Linh chuyển sang tài khoản Claude khác vì tài khoản cũ hết token. M
 2ay. Steps (P2, 17/12/2026, Claude tự duyệt theo A13): Aligned; bảng `docs/mapping/steps.md`; 5 layout, horizontal tự xếp dọc dưới 768 px; FB-71 (màu tiêu đề number-left). Figma CS-086.
 2az. Table (P2, 17/12/2026, Claude tự duyệt theo A13): Aligned; bảng `docs/mapping/table.md`; bảng tĩnh, chọn hàng, sắp xếp; Table cell editor và thanh lọc, phân trang để Data table (Blocks). Figma CS-087 (3 set).
 2ba. Command menu (P2, 17/12/2026, Claude tự duyệt theo A13): Aligned; bảng `docs/mapping/command-menu.md`; Base UI Autocomplete inline, không thêm cmdk; hộp thoại, phím tắt do trang bắt. Figma CS-088.
+2bb. Chip (P2, 17/12/2026, Claude tự duyệt theo A13): Aligned; bảng `docs/mapping/chip.md`; Chip, ChipGroup trên Base UI Toggle; FB-72 (A11y Chip group). Chưa làm: Suggestion chip, Dropdown chip. Figma CS-089.
 2w. Featured icon (P2 nâng lên, 16/12/2026, Claude tự duyệt theo A13): Aligned; bảng `docs/mapping/featured-icon.md`. 7 type, 6 size, 12 màu. Chờ Linh: type emoji (A3 cấm emoji làm icon). Kế tiếp: Dialog header type error, warning... dùng FeaturedIcon trong docs; Alert dialog (P1).
 3. Tiếp theo phụ thuộc trong bảng `docs/mapping/component-mapping.md` (cột ưu tiên P0, P1): Switch lên Stable, Toggle, Avatar...
 
