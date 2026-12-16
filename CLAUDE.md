@@ -1,6 +1,6 @@
 # CLAUDE.md: Healing UI
 
-Quy tắc lâu dài cho mọi phiên Claude Code. Bản v02 (13/12/2026): thêm định hướng thư viện độc lập, luật tên, tách gộp, nguồn chuẩn, cấu trúc website, kế hoạch 5 giai đoạn. Bản trước: `docs/archive/CLAUDE_v01.md`.
+Quy tắc lâu dài cho mọi phiên Claude Code. Bản v03 (16/12/2026): thêm chế độ tự chạy (A13). Bản v02 (13/12/2026): định hướng thư viện độc lập, luật tên, tách gộp, nguồn chuẩn, cấu trúc website, kế hoạch 5 giai đoạn. Bản trước: `docs/archive/CLAUDE_v02.md`, `docs/archive/CLAUDE_v01.md`.
 Quy tắc giao diện: `docs/ui-rules.md`. Trạng thái và việc tiếp theo: `docs/HANDOFF.md`. **Tên và danh mục component: `docs/mapping/component-mapping.md`** (bảng mapping). `docs/components-plan.md` (F1, F4, F5, F6) là luật cũ: chỗ nào khác file này thì theo file này.
 
 ## A1. Dự án là gì
@@ -201,3 +201,28 @@ Giống shadcn 1:1 về **cấu trúc**, không chép nội dung docs của họ
 - **Top nav:** Home, Docs, Components, Blocks, Charts, Typeset, Create, Search (Cmd+K).
 - **Sidebar:** Get Started, Components (A-Z), AI Elements (cụm riêng), các cụm khác nếu cần (Foundations).
 - **Template trang component** (`src/components/ComponentDoc.tsx`, trang mới dùng component này), theo thứ tự: mô tả tổng quan, Installation, Usage, Composition, Accessibility, so sánh với component dễ nhầm (ví dụ Button group và Toggle group), demo từng biến thể, API Reference cho từng phần con. Thêm mục "Khác shadcn" khi có.
+
+## A13. Chế độ tự chạy (Linh bật 16/12/2026)
+
+Linh: "Hầu như tôi luôn nói Duyệt tất cả theo đề xuất của bạn... bạn tự chạy và tự phát triển để hoàn thành dự án." Từ nay Claude tự đi tiếp lộ trình A10, không chờ Linh giữa các bước. Mọi luật khác của file này vẫn giữ.
+
+**Claude tự quyết (coi như Linh đã nói "Duyệt tất cả theo đề xuất của bạn"):**
+- Chọn việc kế tiếp: theo cột Ưu tiên và phụ thuộc của bảng mapping (A10), rồi "Đề xuất thêm" gần nhất.
+- Trang so sánh (A11 bước 3) vẫn làm và publish để Linh xem lại sau, nhưng không chờ: code theo đề xuất ngay. Ghi "Claude tự duyệt theo A13" trong `docs/mapping/<tên>.md`.
+- Lên Stable: vẫn làm trang duyệt Figma và code; Claude tự so ảnh, lệch nhỏ có lý do thì ghi trên trang và cho lên Stable; lệch lớn thì sửa trước.
+- Sửa Figma loại thấp (description, dòng `Code:`, spec, ghi CS) và loại vừa (thêm property, sửa token gắn sai, sửa theo FIGMA_FEEDBACK đã đề xuất) theo đúng quy trình A1 (lưu phiên bản trước, ghi CS, Changelog).
+- Thêm phần con, prop mới, đổi API của component chưa Stable.
+
+**Vẫn dừng, ghi vào danh sách "Chờ Linh" (trang tiến độ và `docs/HANDOFF.md`) rồi làm việc khác:**
+- Xoá trong Figma, thay hay xoá instance, đổi tên set hoặc property đang có instance, gộp set (A1 "thay đổi rủi ro").
+- Đổi API phá vỡ của component đã Stable (thêm không phá thì được, ghi CHANGELOG).
+- Thêm thư viện mới, dịch vụ trả phí, đổi stack A3, đổi luật trong file này (trừ ghi chú nhỏ).
+- Việc chỉ Linh làm được: publish thư viện Figma, Settings GitHub, Vercel, cấp quyền.
+- Không bao giờ: đẩy đè (force push), viết lại lịch sử git, tắt hay bỏ qua test để CI xanh.
+
+**Nhịp làm việc:**
+- Mỗi lượt: một việc trọn vẹn (một component, một đợt CS, một trang duyệt), PR, CI xanh, tự merge, cập nhật HANDOFF, progress, trang tiến độ. Hết lượt mà việc dở thì commit, đẩy nhánh, ghi bước kế tiếp vào `docs/progress.md`.
+- Tác vụ lịch (scheduled task) "Healing UI tự chạy" gọi lại phiên định kỳ, kể cả sau khi hết hạn mức: đọc `docs/progress.md` rồi làm tiếp. Không có việc an toàn để làm thì báo một dòng và chờ.
+- Báo cáo cho Linh ngắn: xong gì, đã kiểm tra gì, "Chờ Linh" có gì mới. Vẫn kết thúc bằng "Đề xuất thêm" (đó là việc Claude sẽ tự làm tiếp, Linh có thể chặn bằng một câu).
+- Linh nói "dừng" hoặc "tạm dừng tự chạy" thì tắt tác vụ lịch và chờ.
+
