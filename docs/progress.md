@@ -4,9 +4,11 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 
 ## Đang chạy
 
-- Nhánh `claude/menu-stable`: Menu Stable (trang so Figma và code, menu cách nút 8). Figma CS-055 xong (dòng `Code:` Menu, Menu item). Kế tiếp: Input group dropdown dùng Select.
+- Nhánh `claude/input-group-dropdown`: Input group dropdown (Select trong addon), Help icon. Kế tiếp: Open Graph image có logo, Context menu.
 
 ## Chuỗi đã xong
+
+- 16/12/2026: #76 Menu Stable, Figma CS-055.
 
 - 16/12/2026: #75 A13 không dừng lượt khi còn việc, ô Đang làm. #74 Menu Aligned.
 

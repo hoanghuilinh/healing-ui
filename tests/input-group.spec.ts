@@ -110,3 +110,24 @@ test("input-group: bộ đếm ở hàng gợi ý, canh phải, đọc kèm mô 
   ])
   expect(Math.round(a!.x + a!.width)).toBe(Math.round(row!.x + row!.width))
 })
+
+test("input-group: dropdown (Select trong addon) không viền, rộng như Figma; phím focus thì khung viền brand; chọn đổi giá trị", async ({ page }) => {
+  await page.goto(PAGE)
+  const trigger = page.getByRole("combobox", { name: "Quốc gia" })
+  await expect(trigger).toHaveText(/VN/)
+  // Figma leading-dropdown md: phần "US" rộng 53 (padding trái 12), ô nhập còn 267.
+  const [g, t] = await Promise.all([group(page, "phone-md").boundingBox(), trigger.boundingBox()])
+  expect(Math.round(t!.x - g!.x)).toBe(12)
+  expect(await trigger.evaluate((e) => getComputedStyle(e).boxShadow)).not.toMatch(/[1-9]px inset/)
+  // Không trùng id với ô nhập (lỗi khi bọc Field).
+  expect(await page.locator("#phone-md").count()).toBe(1)
+  const brand = await cssColor(page, "--color-border-brand")
+  await page.locator("#phone-md").focus()
+  await page.keyboard.press("Shift+Tab")
+  await expect(trigger).toBeFocused()
+  await expect.poll(() => afterShadow(page, "phone-md")).toContain(`${brand} 0px 0px 0px 2px inset`)
+  await page.keyboard.press("Enter")
+  await page.getByRole("option", { name: /US/ }).click()
+  await expect(trigger).toHaveText(/US/)
+  await expect(page.locator("#phone-md")).toHaveAttribute("placeholder", "+1 912 345 678")
+})
