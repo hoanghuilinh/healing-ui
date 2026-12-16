@@ -1,0 +1,31 @@
+# Dialog: bảng ánh xạ (A11 bước 1 đến 3)
+
+Đọc [Dialog 15547:11590](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=15547-11590) (`breakpoint` desktop · mobile), Base dialog 18924:12587 (`size` sm · md · lg · xl; `showHeader`, `showFooter`, `showAside`; slot `content`, `aside`), Dialog header 13966:13708 (40 biến thể: `type` default · icon-neutral · error · warning · success · information · avatar, `alignment` left · center · inline, `showDescription`; `showBack`, `showClose`, `showDivider`), Dialog footer 13966:13772 (`type` basic · checkbox · information · toggle · stepper · link-button · stretch, `direction`; slot `actions`, `showDivider`) ngày 16/12/2026.
+
+**Trạng thái: Aligned (16/12/2026, Claude tự duyệt theo A13); code `registry/healing/ui/dialog.tsx`, trang `/docs/components/dialog`.**
+
+Nguồn: shadcn bản Base UI (`dialog.tsx`: Dialog, DialogTrigger, DialogPortal, DialogClose, DialogOverlay, DialogContent `showCloseButton`, DialogHeader, DialogFooter `showCloseButton`, DialogTitle, DialogDescription), docs Base UI Dialog (Root `open`, `onOpenChange`, `modal`, `disablePointerDismissal`; Popup `initialFocus`, `finalFocus`; Backdrop; Close; data-starting-style, data-ending-style).
+
+## Số đo Figma
+
+- Lớp phủ: Background overlay, nền bg-overlay, background blur 16 (Backdrop blurs/backdrop-blur-md, CSS 8).
+- Khung: nền alpha-white-50, background blur 40 (backdrop-blur-xl, CSS 20), padding spacing-xs 4, bo radius-3xl 20; không bóng. Bên trong (Main container) bo radius-2xl 16, cắt nội dung, nền bg-primary.
+- Rộng: sm 384 (width-sm), md 448 (width-md), lg 576 (width-xl), xl 768 (width-3xl). Mobile 361 (Fill trong màn 393).
+- Header: padding 16 / 20 (phải 16, chữ chạy dưới nút X; alignment inline phải 56), icon cách chữ 12, tiêu đề Text md Semibold text-primary, mô tả Text sm Regular text-tertiary cách 2, kẻ dưới border-secondary. Nút X Close button 3xs cách trên, phải 16. Icon: Featured icon md 40 (có mô tả) hoặc sm 32; Avatar lg hoặc md.
+- Footer: kẻ trên border-secondary, padding 16 / 20, nút cách 12, Button md giãn đều (horizontal-fill-container); dọc: nút chính trên cùng.
+
+## Ánh xạ
+
+| # | Mục | shadcn | Figma | Code (Claude tự duyệt theo A13) |
+|---|---|---|---|---|
+| 1 | Tên | Dialog | Dialog, Base dialog (trước là Modal) | Giữ tên shadcn, APG. Dialog và Base dialog gộp: `DialogContent` vẽ khung, lớp phủ. |
+| 2 | Size | max-w-sm (className) | sm · md · lg · xl | `size` trên DialogContent, mặc định md (Figma: thường dùng md). |
+| 3 | Khung | nền popover, ring | khung kính 4 px, bo 20 / 16 | Theo Figma: outer bg-alpha-white-50 backdrop-blur-xl p-xs rounded-3xl, inner rounded-2xl bg-primary. |
+| 4 | Lớp phủ | bg-black/… | bg-overlay blur | DialogOverlay bg-overlay backdrop-blur-md. |
+| 5 | Nút X | Button ghost icon-sm trong Content | showClose trong header (Close button 3xs) | `showCloseButton` trên DialogContent (như shadcn), vẽ CloseButton 3xs cách góc 16 (như Figma). `DialogClose` không children là nút X. |
+| 6 | Header | flex-col | type, alignment, showDescription, showBack, showDivider | `DialogHeader` `alignment` left · center, `icon` (Featured icon, Avatar), `divider`. Chưa làm: inline, back (chờ Featured icon, nhiều bước). |
+| 7 | Nội dung | div tự đặt | slot content | Thêm `DialogBody` (padding 20 ngang, cuộn riêng). |
+| 8 | Footer | flex-col-reverse, sm:flex-row justify-end | 7 type, direction | `DialogFooter` `orientation` horizontal (nút giãn đều) · vertical (nút chính trên); màn hẹp tự dọc; `divider`. Type checkbox, toggle, stepper... làm sau. |
+| 9 | Aside | không có | showAside 256 | Làm sau (ít dùng). |
+| 10 | Mobile | | breakpoint mobile, Mobile dialog | Màn hẹp: rộng 100% trừ 32, footer dọc. Mobile dialog riêng (gộp, P1 theo bảng) xem lại khi làm Drawer. |
+| 11 | Hành vi | Base UI Dialog | | Base UI: focus trap, Esc, bấm lớp phủ, trả focus, khoá cuộn; aria-labelledby, aria-describedby. |

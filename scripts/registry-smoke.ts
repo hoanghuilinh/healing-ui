@@ -43,6 +43,7 @@ const SAMPLES: Record<string, { name: string; jsx: string }> = {
   },
   dot: { name: "Dot", jsx: '<Dot color="success" variant="highlighted" />' },
   "close-button": { name: "CloseButton", jsx: '<CloseButton size="sm" variant="overlay" />' },
+  dialog: { name: "Dialog, DialogContent, DialogTitle", jsx: '<Dialog defaultOpen><DialogContent size="sm"><DialogTitle>Tiêu đề</DialogTitle></DialogContent></Dialog>' },
   avatar: { name: "Avatar, AvatarFallback, AvatarBadge", jsx: '<Avatar size="lg" shape="rounded" color="brand"><AvatarFallback>HL</AvatarFallback><AvatarBadge status="online" /></Avatar>' },
   switch: { name: "Switch", jsx: '<Switch aria-label="Email" variant="ultra" defaultChecked />' },
 }

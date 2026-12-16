@@ -85,6 +85,14 @@ export const SWITCH_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ['<Field orientation="horizontal"><Switch /><FieldLabel /></Field>', '<Field orientation="horizontal"><Switch /><FieldLabel /></Field>', "Giống nhau"],
 ]
 
+export const DIALOG_SHADCN_MAP: readonly ShadcnMapRow[] = [
+  ['<DialogContent className="(độ rộng tự đặt)">', '<DialogContent size="lg">', "4 độ rộng theo Figma: 384, 448, 576, 768"],
+  ['<div className="overflow-y-auto">…</div>', "<DialogBody>…</DialogBody>", "Padding 20, cuộn riêng; header, footer đứng yên"],
+  ["<DialogFooter showCloseButton>", '<DialogClose render={<Button hierarchy="secondary" />}>Huỷ</DialogClose>', "Nút đóng ở chân tự đặt chữ"],
+  ['<DialogClose render={<Button variant="ghost" size="icon-sm" />}><XIcon /></DialogClose>', "<DialogClose />", "Không có children: nút X CloseButton 3xs"],
+  ["(không có)", '<DialogHeader alignment="center" icon={<Avatar />}>', "Header căn giữa, icon như Figma"],
+]
+
 export const AVATAR_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ['<Avatar size="lg">', '<Avatar size="xl">', "11 cỡ 2xs đến 6xl theo Figma; shadcn sm, default, lg"],
   ["(không có)", '<Avatar shape="rounded" color="brand">', "Figma có hình vuông bo góc và 8 màu fallback"],

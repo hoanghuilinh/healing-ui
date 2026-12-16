@@ -182,6 +182,27 @@
       ]
     },
     {
+      "name": "dialog",
+      "type": "registry:ui",
+      "title": "Dialog",
+      "description": "Hộp thoại giữa màn hình trên lớp phủ mờ: DialogContent size sm, md, lg, xl (384 đến 768), khung kính 4 px; DialogHeader alignment, icon; DialogBody cuộn; DialogFooter nút chia đều; nút X là CloseButton.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/close-button"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/dialog",
+      "files": [
+        {
+          "path": "registry/healing/ui/dialog.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "popover",
       "type": "registry:ui",
       "title": "Popover",
