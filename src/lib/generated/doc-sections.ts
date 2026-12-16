@@ -4366,6 +4366,84 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Trong form"
   },
   {
+    "page": "Rating",
+    "href": "/docs/components/rating",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Rating",
+    "href": "/docs/components/rating",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Rating",
+    "href": "/docs/components/rating",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Rating",
+    "href": "/docs/components/rating",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Rating",
+    "href": "/docs/components/rating",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Rating",
+    "href": "/docs/components/rating",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Rating",
+    "href": "/docs/components/rating",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Rating",
+    "href": "/docs/components/rating",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Rating",
+    "href": "/docs/components/rating",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Rating",
+    "href": "/docs/components/rating",
+    "id": "display",
+    "title": "Rating"
+  },
+  {
+    "page": "Rating",
+    "href": "/docs/components/rating",
+    "id": "compact",
+    "title": "Compact và tone"
+  },
+  {
+    "page": "Rating",
+    "href": "/docs/components/rating",
+    "id": "input",
+    "title": "RatingInput"
+  },
+  {
+    "page": "Rating",
+    "href": "/docs/components/rating",
+    "id": "field",
+    "title": "Rating field"
+  },
+  {
     "page": "Scroll area",
     "href": "/docs/components/scroll-area",
     "id": "installation",

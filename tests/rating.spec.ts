@@ -1,0 +1,38 @@
+import { expect, test } from "@playwright/test"
+
+// Hành vi Rating: tên đọc câu đầy đủ, tô theo phần trăm; RatingInput: radiogroup, mũi tên đổi giá trị, field lỗi.
+const PAGE = "/docs/components/rating"
+
+test("rating: tên đọc và phần tô lẻ", async ({ page }) => {
+  await page.goto(PAGE)
+  const r = page.getByRole("img", { name: "Được đánh giá 4,3 trên 5, 2.184 lượt" })
+  await expect(r).toBeVisible()
+  const width = await r.locator("[data-slot=rating-fill]").evaluate((el) => el.style.width)
+  expect(width).toBe("86%")
+  // Sao md 20 px.
+  expect((await r.locator("svg").first().boundingBox())?.width).toBe(20)
+})
+
+test("rating input: radio, mũi tên, vùng bấm 24", async ({ page }) => {
+  await page.goto(PAGE)
+  const group = page.getByRole("radiogroup", { name: "Chấm sản phẩm (md)" })
+  await expect(group.getByRole("radio", { name: "3 sao" })).toBeChecked()
+  expect((await group.getByRole("radio", { name: "1 sao" }).boundingBox())?.width).toBe(24)
+  await group.getByRole("radio", { name: "3 sao" }).focus()
+  await page.keyboard.press("ArrowRight")
+  await expect(group.getByRole("radio", { name: "4 sao" })).toBeChecked()
+  await group.getByRole("radio", { name: "2 sao" }).click()
+  await expect(group.getByRole("radio", { name: "2 sao" })).toBeChecked()
+  await expect(page.getByRole("radiogroup", { name: "Chấm sản phẩm (lỗi)" })).toHaveAttribute("aria-invalid", "true")
+})
+
+test("rating field: nhãn, chữ diễn giải, lỗi mất khi chấm", async ({ page }) => {
+  await page.goto(PAGE)
+  const groups = page.getByRole("radiogroup", { name: "Chất lượng sản phẩm" })
+  await expect(groups).toHaveCount(2)
+  const invalid = groups.nth(1)
+  await expect(page.getByText("Chấm ít nhất 1 sao để gửi đánh giá.")).toBeVisible()
+  await invalid.getByRole("radio", { name: "5 sao" }).click()
+  await expect(page.getByText("Chấm ít nhất 1 sao để gửi đánh giá.")).toHaveCount(0)
+  await expect(page.getByText("Tuyệt vời")).toBeVisible()
+})
