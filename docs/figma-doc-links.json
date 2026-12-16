@@ -1,5 +1,5 @@
 {
-  "scannedAt": "2026-12-16T17:10:00.000Z",
+  "scannedAt": "2026-12-16T17:40:00.000Z",
   "note": "Bản chụp link healing-ui.vercel.app/docs/... trong description Figma. Cập nhật từ kết quả `links` của pnpm figma:scan (A9 bước 1). CI kiểm bằng pnpm figma:links.",
   "links": [
     { "id": "43:2412", "name": "Tab", "path": "/docs/components/tabs" },
@@ -19,6 +19,7 @@
     { "id": "1118:69893", "name": "Tabs", "path": "/docs/components/tabs" },
     { "id": "1130:81134", "name": "Alert", "path": "/docs/components/alert" },
     { "id": "1192:610", "name": "Spinner", "path": "/docs/components/spinner" },
+    { "id": "1211:169", "name": "Card header", "path": "/docs/components/card" },
     { "id": "1217:108477", "name": "Avatar profile photo", "path": "/docs/components/avatar" },
     { "id": "1238:278", "name": "Textarea", "path": "/docs/components/textarea" },
     { "id": "1252:126874", "name": "Divider", "path": "/docs/components/separator" },
@@ -43,6 +44,7 @@
     { "id": "15671:161", "name": "Segmented control item", "path": "/docs/components/segmented-control" },
     { "id": "15674:50", "name": "Skeleton", "path": "/docs/components/skeleton" },
     { "id": "15676:183", "name": "Popover", "path": "/docs/components/popover" },
+    { "id": "16463:944", "name": "Card", "path": "/docs/components/card" },
     { "id": "16465:4201", "name": "Kbd", "path": "/docs/components/kbd" },
     { "id": "16465:7362", "name": "Field", "path": "/docs/components/field" },
     { "id": "16736:120066", "name": "Radio", "path": "/docs/components/radio-group" },
