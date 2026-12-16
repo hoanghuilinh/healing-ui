@@ -903,6 +903,30 @@
       ]
     },
     {
+      "name": "pagination",
+      "type": "registry:ui",
+      "title": "Pagination",
+      "description": "Phân trang: Pagination (size 2xs, xs, sm; itemStyle subtle, brand, neutral; shape square, circle), PaginationContent, PaginationItem, PaginationLink (isActive), PaginationEllipsis, PaginationPrevious, PaginationNext (variant link, button, icon), PaginationFirst, PaginationLast, PaginationDetails.",
+      "dependencies": [
+        "@base-ui/react",
+        "@healing-icons/react"
+      ],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/icon-button",
+        "@healing/link"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/pagination",
+      "files": [
+        {
+          "path": "registry/healing/ui/pagination.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "breadcrumb",
       "type": "registry:ui",
       "title": "Breadcrumb",

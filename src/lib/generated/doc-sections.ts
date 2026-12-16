@@ -2650,6 +2650,90 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Cỡ"
   },
   {
+    "page": "Pagination",
+    "href": "/docs/components/pagination",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Pagination",
+    "href": "/docs/components/pagination",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Pagination",
+    "href": "/docs/components/pagination",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Pagination",
+    "href": "/docs/components/pagination",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Pagination",
+    "href": "/docs/components/pagination",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Pagination",
+    "href": "/docs/components/pagination",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Pagination",
+    "href": "/docs/components/pagination",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Pagination",
+    "href": "/docs/components/pagination",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Pagination",
+    "href": "/docs/components/pagination",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Pagination",
+    "href": "/docs/components/pagination",
+    "id": "page",
+    "title": "Cuối trang"
+  },
+  {
+    "page": "Pagination",
+    "href": "/docs/components/pagination",
+    "id": "style",
+    "title": "Màu và hình ô hiện tại"
+  },
+  {
+    "page": "Pagination",
+    "href": "/docs/components/pagination",
+    "id": "card",
+    "title": "Chân thẻ, bảng"
+  },
+  {
+    "page": "Pagination",
+    "href": "/docs/components/pagination",
+    "id": "minimal",
+    "title": "Tối giản"
+  },
+  {
+    "page": "Pagination",
+    "href": "/docs/components/pagination",
+    "id": "compact",
+    "title": "Bản gọn"
+  },
+  {
     "page": "Popover",
     "href": "/docs/components/popover",
     "id": "installation",

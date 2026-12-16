@@ -78,6 +78,9 @@
     { "id": "18842:532", "name": "Accordion", "path": "/docs/components/accordion" },
     { "id": "18851:201", "name": "Skeleton text", "path": "/docs/components/skeleton" },
     { "id": "18924:12587", "name": "Base dialog", "path": "/docs/components/dialog" },
-    { "id": "19170:207", "name": "Separator", "path": "/docs/components/separator" }
+    { "id": "19170:207", "name": "Separator", "path": "/docs/components/separator" },
+    { "id": "1115:68622", "name": "Pagination", "path": "/docs/components/pagination" },
+    { "id": "18798:1694", "name": "Pagination compact", "path": "/docs/components/pagination" },
+    { "id": "18798:1320", "name": "Pagination item", "path": "/docs/components/pagination" }
   ]
 }
