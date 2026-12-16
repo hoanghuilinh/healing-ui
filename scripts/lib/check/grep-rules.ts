@@ -51,6 +51,13 @@ export const RULES: Rule[] = [
     pattern: /\b(text-text|bg-bg|border-border)-[a-z0-9]/,
   },
   {
+    // theme.css xoá --breakpoint-* mặc định, chỉ còn tablet (768) và desktop (1024): sm:, md:, lg: không sinh CSS (16/12/2026).
+    name: "Breakpoint sm:, md:, lg:, xl: không tồn tại (dùng tablet:, desktop:)",
+    roots: ["registry/healing/ui", "src"],
+    ext: /\.tsx?$/,
+    pattern: /(?<![\w@-])(max-)?(sm|md|lg|xl|2xl):[a-z[*!_(-]/,
+  },
+  {
     name: "lucide-react (chỉ dùng @healing-icons/react)",
     roots: ["registry", "src", "package.json"],
     ext: /./,

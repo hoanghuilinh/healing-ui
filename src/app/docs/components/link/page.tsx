@@ -121,7 +121,7 @@ export default function LinkPage() {
           </Section>
 
           <Section level={3} id="button" title="Hành động trong khung chật" note="Không có href: là button có hình Link (Figma isButton), cho Edit, Dismiss, Set as default.">
-            <div className="flex items-center justify-between gap-xl rounded-lg border border-secondary p-xl text-sm text-secondary sm:max-w-96">
+            <div className="flex items-center justify-between gap-xl rounded-lg border border-secondary p-xl text-sm text-secondary tablet:max-w-96">
               <span>Địa chỉ giao hàng mặc định</span>
               <Link iconLeading={<PencilIcon />} hierarchy="gray">
                 Sửa
