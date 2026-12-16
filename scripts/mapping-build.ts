@@ -14,7 +14,6 @@ const SKIP_STATUS = /\b(thừa|Blocks)\b/
 // Tên đã gộp vào component khác (lý do ghi ở cột Lý do của bảng). Script dừng nếu tên không còn trong bảng.
 const MERGED: Record<string, string> = {
   Typography: "trang Foundations Typography",
-  "Close button": "Icon button",
   "Button utility": "Icon button (chờ xem sâu)",
   "Tactile button": "Button",
   "Tactile icon button": "Icon button",

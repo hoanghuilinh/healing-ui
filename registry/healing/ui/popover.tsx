@@ -2,9 +2,9 @@
 
 import * as React from "react"
 import { Popover as PopoverPrimitive } from "@base-ui/react/popover"
-import { XmarkIcon } from "@healing-icons/react"
 
 import { cn } from "@/registry/healing/lib/utils"
+import { CloseButton } from "@/registry/healing/ui/close-button"
 
 // Popover theo Figma Popover 15676:183 (docs/mapping/popover.md, Claude tự duyệt theo CLAUDE.md A13 ngày 16/12/2026).
 // Khung shadcn (Base UI Popover): Root, Trigger, Content (Portal + Positioner + Popup), Title, Description.
@@ -107,7 +107,7 @@ type PopoverCloseProps = PopoverPrimitive.Close.Props & {
 }
 
 /**
- * Đóng khung. Không có children và không có render: nút X 24 px (Figma Close button 3xs, style base).
+ * Đóng khung. Không có children và không có render: CloseButton 3xs (24 px, style base) như Figma.
  * Có render (ví dụ Button Cancel ở chân): đóng bằng nút đó.
  */
 function PopoverClose({ className, children, render, accessibleLabel = "Close", ...props }: PopoverCloseProps) {
@@ -117,18 +117,9 @@ function PopoverClose({ className, children, render, accessibleLabel = "Close", 
   return (
     <PopoverPrimitive.Close
       data-slot="popover-close"
-      aria-label={accessibleLabel}
-      className={cn(
-        "inline-flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-(--button-radius-sm) p-xs text-fg-quaternary outline-none",
-        "transition-[background-color,color,box-shadow] duration-100 motion-reduce:transition-none",
-        "hover:bg-primary-hover hover:text-fg-quaternary-hover focus-visible:bg-primary focus-visible:shadow-focus-ring",
-        "disabled:opacity-50 [&_svg]:size-4",
-        className
-      )}
+      render={<CloseButton size="3xs" accessibleLabel={accessibleLabel} className={cn("shrink-0", className)} />}
       {...props}
-    >
-      <XmarkIcon aria-hidden="true" />
-    </PopoverPrimitive.Close>
+    />
   )
 }
 

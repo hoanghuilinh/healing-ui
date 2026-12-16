@@ -7,6 +7,8 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 
 - Nhánh `claude/avatar`: Avatar Stable (code, docs, test 3, axe, trang so 1dn3zhjHBVQCu8bopovmRt). Figma CS-057 xong (40 link). Kế tiếp: CI, merge.
 
+- Nhánh `claude/close-button` (xếp trên avatar): Close button Aligned, PopoverClose dùng CloseButton, Figma CS-058. Kế tiếp: mở PR sau khi #84 merge; ảnh so foundations lấy lại từ CI (sidebar thêm Close button).
+
 ## Chuỗi đã xong
 
 - 16/12/2026: #83 Figma CS-056 (dòng Code 5 set, FB-65).
