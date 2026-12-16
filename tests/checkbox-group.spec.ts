@@ -100,3 +100,14 @@ test("checkbox-group: trong form báo lỗi khi chưa chọn, lưu giá trị m�
   await s.getByRole("button", { name: "Lưu" }).click()
   await expect(s.getByText("Đã lưu: code, design")).toBeVisible()
 })
+
+test("checkbox-group: xếp ngang rộng bằng hàng ô (gợi ý không kéo rộng nhóm), như Figma", async ({ page }) => {
+  await page.goto("/review/checkbox-group")
+  for (const g of await page.locator("#horizontal [data-slot=checkbox-group]").all()) {
+    const w = await g.evaluate((e) => {
+      const items = [...e.querySelectorAll(":scope > [data-slot=field-item]")].map((x) => x.getBoundingClientRect())
+      return { group: e.getBoundingClientRect().width, row: items[items.length - 1].right - items[0].left }
+    })
+    expect(Math.abs(w.group - w.row)).toBeLessThan(1)
+  }
+})

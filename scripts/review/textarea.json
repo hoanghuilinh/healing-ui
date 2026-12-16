@@ -1,0 +1,141 @@
+{
+ "component": "Textarea",
+ "figmaSet": "1238:278",
+ "hoverSelector": "[data-slot=textarea]",
+ "rows": [
+  {
+   "id": "size",
+   "label": "3 size, trống (placeholder)",
+   "note": "Cao tối thiểu 112, 128, 144 px; padding 12 px; chữ Text sm, md, md. Nhãn Label, bộ đếm 0/500 bên phải dòng dưới ô (FieldDescription aside). Tay kéo: code là tay kéo mặc định của trình duyệt.",
+   "props": {
+    "showHint": false
+   },
+   "variants": [
+    {
+     "size": "sm",
+     "invalid": "false",
+     "state": "placeholder"
+    },
+    {
+     "size": "md",
+     "invalid": "false",
+     "state": "placeholder"
+    },
+    {
+     "size": "lg",
+     "invalid": "false",
+     "state": "placeholder"
+    }
+   ]
+  },
+  {
+   "id": "filled",
+   "label": "Có chữ, khoá, chỉ đọc (sm)",
+   "note": "Khoá: ô mờ 50%, ẩn tay kéo. Chỉ đọc: nền bg-secondary, không bóng, ẩn tay kéo.",
+   "props": {
+    "showHint": false
+   },
+   "variants": [
+    {
+     "size": "sm",
+     "invalid": "false",
+     "state": "filled"
+    },
+    {
+     "size": "sm",
+     "invalid": "false",
+     "state": "disabled"
+    },
+    {
+     "size": "sm",
+     "invalid": "false",
+     "state": "read-only"
+    }
+   ]
+  },
+  {
+   "id": "hover",
+   "label": "Hover (sm)",
+   "note": "Viền border-control-hover.",
+   "hover": true,
+   "props": {
+    "showHint": false
+   },
+   "variants": [
+    {
+     "size": "sm",
+     "invalid": "false",
+     "state": "hover"
+    }
+   ]
+  },
+  {
+   "id": "focus",
+   "label": "Focus (sm)",
+   "note": "Viền 2 px border-brand và vòng focus-ring-shadow-xs; code hiện cả khi bấm chuột như Input.",
+   "focus": true,
+   "props": {
+    "showHint": false
+   },
+   "variants": [
+    {
+     "size": "sm",
+     "invalid": "false",
+     "state": "focused"
+    }
+   ]
+  },
+  {
+   "id": "invalid",
+   "label": "Lỗi: trống, có chữ (sm)",
+   "note": "Viền border-error. Dòng lỗi ở code là FieldError (chữ lỗi, icon) trong Field invalid; hàng này tắt hint ở cả hai bên để so ô.",
+   "props": {
+    "showHint": false
+   },
+   "variants": [
+    {
+     "size": "sm",
+     "invalid": "true",
+     "state": "placeholder"
+    },
+    {
+     "size": "sm",
+     "invalid": "true",
+     "state": "filled"
+    }
+   ]
+  },
+  {
+   "id": "invalid-hover",
+   "label": "Lỗi, hover (sm)",
+   "note": "Viền border-error-hover (sửa ở #58).",
+   "hover": true,
+   "props": {
+    "showHint": false
+   },
+   "variants": [
+    {
+     "size": "sm",
+     "invalid": "true",
+     "state": "hover"
+    }
+   ]
+  },
+  {
+   "id": "invalid-focus",
+   "label": "Lỗi, focus (sm)",
+   "note": "Viền 2 px border-error và vòng focus màu lỗi.",
+   "focus": true,
+   "props": {
+    "showHint": false
+   },
+   "variants": [
+    {
+     "size": "sm",
+     "invalid": "true",
+     "state": "focused"
+    }
+   ]
+  }
+ ]
+}

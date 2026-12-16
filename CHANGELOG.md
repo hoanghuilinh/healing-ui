@@ -4,6 +4,9 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 16/12/2026
 
+- **Textarea**, **Checkbox group** Stable: trang so Figma và code (Textarea 7 hàng, Checkbox group 3 hàng), Claude tự duyệt theo CLAUDE.md A13. Từ đây mọi thay đổi ghi ở đây.
+- **Checkbox group** (sửa hình): xếp ngang thì nhóm rộng bằng hàng ô như Figma (trước rộng thêm 32 px vì nhãn nhóm, gợi ý cộng khoảng cách); gợi ý dài thì xuống dòng.
+- **Field** (thêm, không phá API): `FieldError` có `aside` như FieldDescription (bộ đếm ký tự vẫn hiện trên dòng lỗi); phần `aside` đổi màu lỗi khi Field lỗi, như Figma. Trang Textarea: ví dụ bộ đếm báo lỗi khi xoá hết chữ; ví dụ Size dùng nhãn 14 px ở cả 3 size như Figma.
 - **Tài liệu dự án** (không đổi component): CLAUDE.md v03 thêm A13 chế độ tự chạy (Claude tự duyệt đề xuất và đi tiếp lộ trình; việc rủi ro chờ Linh); bản cũ `docs/archive/CLAUDE_v02.md`.
 - **Checkbox group** Aligned (`@healing/checkbox-group`): `CheckboxGroup` (Base UI CheckboxGroup: `value`, `defaultValue`, `onValueChange`, `allValues` cho ô Chọn tất cả; `orientation` vertical · horizontal · responsive, cách 12 px dọc, 16 px ngang; `size` sm · md truyền xuống mọi ô; `name`, `invalid`, `disabled` cho cả nhóm). Nhãn nhóm `FieldLegend`, mô tả `FieldDescription`, lỗi `FieldError` đặt bên trong; trình đọc màn hình đọc là group có tên.
 - **Field** (thêm, không phá API): `FieldItem` cho từng ô trong nhóm (nhãn và mô tả tự theo `size` của nhóm); `FieldLabel` lấy cỡ chữ từ ngữ cảnh khi không truyền `size`.

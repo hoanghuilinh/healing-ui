@@ -48,7 +48,7 @@ export default function TextareaPage() {
   return (
     <ComponentDoc
       slug="textarea"
-      status="Aligned"
+      status="Stable"
       figmaNodeId="1238-278"
       description={
         <p>
@@ -76,7 +76,7 @@ export default function TextareaPage() {
             <div className="flex flex-col gap-xl">
               {SIZES.map((s) => (
                 <Field key={s} className="max-w-96">
-                  <FieldLabel size={s}>
+                  <FieldLabel>
                     Ghi chú ({s}, cao tối thiểu {HEIGHT[s]})
                   </FieldLabel>
                   <Textarea size={s} placeholder="Viết ghi chú..." />

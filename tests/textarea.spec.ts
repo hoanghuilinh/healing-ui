@@ -90,6 +90,13 @@ test("textarea: resize-none tắt kéo; bộ đếm đổi theo chữ", async ({
   const ta = page.locator(`${sec("counter")} textarea`)
   await ta.fill("Xin chào")
   await expect(page.locator(sec("counter"))).toContainText("8/200")
+  // Xoá hết chữ: dòng lỗi thay gợi ý, bộ đếm vẫn hiện trên dòng lỗi và đổi màu lỗi (FieldError aside).
+  await ta.fill("")
+  await expect(page.locator(`${sec("counter")} [data-slot=field-error]`)).toContainText("Viết vài chữ trước khi gửi.")
+  await expect(page.locator(`${sec("counter")} [data-slot=field-description]`)).toHaveCount(0)
+  const aside = `${sec("counter")} [data-slot=field-error] [data-slot=field-description-aside]`
+  await expect(page.locator(aside)).toHaveText("0/200")
+  expect(await style(page, aside, "color")).toBe(await tokenColor(page, "--color-text-error-primary"))
 })
 
 test("input: hover khi lỗi viền border-error-hover (cùng Textarea)", async ({ page }) => {

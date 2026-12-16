@@ -3,29 +3,28 @@
 import { useState } from "react"
 import { PaperPlaneIcon } from "@healing-icons/react"
 
-import { Field, FieldDescription, FieldLabel } from "@/registry/healing/ui/field"
+import { Field, FieldDescription, FieldError, FieldLabel } from "@/registry/healing/ui/field"
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupText, InputGroupTextarea } from "@/registry/healing/ui/input-group"
 import { Textarea } from "@/registry/healing/ui/textarea"
 
 // Bộ đếm ký tự (docs/mapping/textarea.md mục 11): FieldDescription aside, như Input group.
-// Chỉ đọc to (aria-live polite) khi còn 20 ký tự trở xuống.
+// Chỉ đọc to (aria-live polite) khi còn 20 ký tự trở xuống. Xoá hết chữ thì báo lỗi: bộ đếm nằm trên dòng lỗi
+// (FieldError aside), đổi màu lỗi như Figma.
 export function TextareaCounterDemo() {
   const max = 200
   const [value, setValue] = useState("Giao diện dễ dùng, mong có thêm chế độ tối.")
   const left = max - value.length
+  const counter = (
+    <span aria-live={left <= 20 ? "polite" : "off"}>
+      {value.length}/{max}
+    </span>
+  )
   return (
-    <Field className="max-w-96">
+    <Field className="max-w-96" invalid={value.trim() === ""}>
       <FieldLabel>Nhận xét</FieldLabel>
       <Textarea maxLength={max} value={value} onValueChange={setValue} />
-      <FieldDescription
-        aside={
-          <span aria-live={left <= 20 ? "polite" : "off"}>
-            {value.length}/{max}
-          </span>
-        }
-      >
-        Nhận xét hiện công khai trên trang sản phẩm.
-      </FieldDescription>
+      <FieldDescription aside={counter}>Nhận xét hiện công khai trên trang sản phẩm.</FieldDescription>
+      <FieldError aside={counter}>Viết vài chữ trước khi gửi.</FieldError>
     </Field>
   )
 }
