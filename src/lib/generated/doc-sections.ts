@@ -828,6 +828,12 @@ export const DOC_SECTIONS: readonly DocSection[] = [
   {
     "page": "Dialog",
     "href": "/docs/components/dialog",
+    "id": "icon",
+    "title": "Có Featured icon"
+  },
+  {
+    "page": "Dialog",
+    "href": "/docs/components/dialog",
     "id": "scroll",
     "title": "Nội dung dài"
   },
@@ -896,6 +902,84 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "href": "/docs/components/dot",
     "id": "ring",
     "title": "Chấm báo trên icon"
+  },
+  {
+    "page": "Featured icon",
+    "href": "/docs/components/featured-icon",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Featured icon",
+    "href": "/docs/components/featured-icon",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Featured icon",
+    "href": "/docs/components/featured-icon",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Featured icon",
+    "href": "/docs/components/featured-icon",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Featured icon",
+    "href": "/docs/components/featured-icon",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Featured icon",
+    "href": "/docs/components/featured-icon",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Featured icon",
+    "href": "/docs/components/featured-icon",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Featured icon",
+    "href": "/docs/components/featured-icon",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Featured icon",
+    "href": "/docs/components/featured-icon",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Featured icon",
+    "href": "/docs/components/featured-icon",
+    "id": "type",
+    "title": "Type"
+  },
+  {
+    "page": "Featured icon",
+    "href": "/docs/components/featured-icon",
+    "id": "size",
+    "title": "Size"
+  },
+  {
+    "page": "Featured icon",
+    "href": "/docs/components/featured-icon",
+    "id": "color",
+    "title": "Color"
+  },
+  {
+    "page": "Featured icon",
+    "href": "/docs/components/featured-icon",
+    "id": "status",
+    "title": "Trạng thái"
   },
   {
     "page": "Field",

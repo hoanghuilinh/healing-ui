@@ -701,7 +701,7 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     ],
     "category": "Foundations, utility",
     "group": "components",
-    "hasPage": false
+    "hasPage": true
   },
   {
     "name": "Field",
