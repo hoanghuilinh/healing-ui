@@ -1252,6 +1252,96 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Với Next Link"
   },
   {
+    "page": "Menu",
+    "href": "/docs/components/menu",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Menu",
+    "href": "/docs/components/menu",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Menu",
+    "href": "/docs/components/menu",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Menu",
+    "href": "/docs/components/menu",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Menu",
+    "href": "/docs/components/menu",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Menu",
+    "href": "/docs/components/menu",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Menu",
+    "href": "/docs/components/menu",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Menu",
+    "href": "/docs/components/menu",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Menu",
+    "href": "/docs/components/menu",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Menu",
+    "href": "/docs/components/menu",
+    "id": "basic",
+    "title": "Cơ bản"
+  },
+  {
+    "page": "Menu",
+    "href": "/docs/components/menu",
+    "id": "icon-trigger",
+    "title": "Nút ba chấm"
+  },
+  {
+    "page": "Menu",
+    "href": "/docs/components/menu",
+    "id": "groups",
+    "title": "Nhóm, chữ phụ, dòng khoá"
+  },
+  {
+    "page": "Menu",
+    "href": "/docs/components/menu",
+    "id": "checkbox-radio",
+    "title": "Bật tắt, chọn một"
+  },
+  {
+    "page": "Menu",
+    "href": "/docs/components/menu",
+    "id": "submenu",
+    "title": "Menu con"
+  },
+  {
+    "page": "Menu",
+    "href": "/docs/components/menu",
+    "id": "sizes",
+    "title": "Cỡ"
+  },
+  {
     "page": "Popover",
     "href": "/docs/components/popover",
     "id": "installation",

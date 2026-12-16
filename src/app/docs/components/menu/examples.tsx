@@ -1,0 +1,224 @@
+"use client"
+
+import * as React from "react"
+import {
+  ChevronDownIcon,
+  CopyIcon,
+  DotsVerticalIcon,
+  DownloadIcon,
+  ExitDoorIcon,
+  PencilIcon,
+  ShareRightIcon,
+  TrashIcon,
+  UserIcon,
+  UserSettingsIcon,
+  UsersIcon,
+} from "@healing-icons/react"
+
+import { Button } from "@/registry/healing/ui/button"
+import { IconButton } from "@/registry/healing/ui/icon-button"
+import {
+  Menu,
+  MenuCheckboxItem,
+  MenuContent,
+  MenuGroup,
+  MenuItem,
+  MenuLabel,
+  MenuRadioGroup,
+  MenuRadioItem,
+  MenuSeparator,
+  MenuShortcut,
+  MenuSub,
+  MenuSubContent,
+  MenuSubTrigger,
+  MenuTrigger,
+  type MenuSize,
+} from "@/registry/healing/ui/menu"
+
+export function BasicExample() {
+  return (
+    <div className="flex">
+    <Menu>
+      <MenuTrigger render={<Button hierarchy="secondary" iconTrailing={<ChevronDownIcon />} />}>Tuỳ chọn</MenuTrigger>
+      <MenuContent>
+        <MenuItem>
+          <PencilIcon />
+          Đổi tên
+        </MenuItem>
+        <MenuItem>
+          <CopyIcon />
+          Nhân bản
+          <MenuShortcut>⌘D</MenuShortcut>
+        </MenuItem>
+        <MenuItem>
+          <DownloadIcon />
+          Tải xuống
+        </MenuItem>
+        <MenuSeparator />
+        <MenuItem tone="danger">
+          <TrashIcon />
+          Xoá
+          <MenuShortcut>⌫</MenuShortcut>
+        </MenuItem>
+      </MenuContent>
+    </Menu>
+    </div>
+  )
+}
+
+export function IconTriggerExample() {
+  return (
+    <div className="flex">
+    <Menu>
+      <MenuTrigger render={<IconButton hierarchy="tertiary" size="sm" icon={<DotsVerticalIcon />} accessibleLabel="Thêm hành động" />} />
+      <MenuContent align="end">
+        <MenuItem>
+          <PencilIcon />
+          Sửa
+        </MenuItem>
+        <MenuItem>
+          <ShareRightIcon />
+          Chia sẻ
+        </MenuItem>
+        <MenuSeparator />
+        <MenuItem tone="danger">
+          <TrashIcon />
+          Xoá
+        </MenuItem>
+      </MenuContent>
+    </Menu>
+    </div>
+  )
+}
+
+export function GroupsExample() {
+  return (
+    <div className="flex">
+    <Menu>
+      <MenuTrigger render={<Button hierarchy="secondary" iconTrailing={<ChevronDownIcon />} />}>Tài khoản</MenuTrigger>
+      <MenuContent>
+        <MenuGroup>
+          <MenuLabel>Tài khoản của tôi</MenuLabel>
+          <MenuItem>
+            <UserIcon />
+            Hồ sơ
+            <MenuShortcut>⇧⌘P</MenuShortcut>
+          </MenuItem>
+          <MenuItem>
+            <UserSettingsIcon />
+            Cài đặt
+            <MenuShortcut>⌘,</MenuShortcut>
+          </MenuItem>
+        </MenuGroup>
+        <MenuSeparator />
+        <MenuGroup>
+          <MenuLabel>Nhóm</MenuLabel>
+          <MenuItem description="5 thành viên, 2 dự án">
+            <UsersIcon />
+            Healing Studio
+          </MenuItem>
+          <MenuItem disabled>
+            <UsersIcon />
+            Tạo nhóm mới
+          </MenuItem>
+        </MenuGroup>
+        <MenuSeparator />
+        <MenuItem>
+          <ExitDoorIcon />
+          Đăng xuất
+        </MenuItem>
+      </MenuContent>
+    </Menu>
+    </div>
+  )
+}
+
+export function CheckboxRadioExample() {
+  const [toolbar, setToolbar] = React.useState(true)
+  const [status, setStatus] = React.useState(false)
+  const [sort, setSort] = React.useState("date")
+  return (
+    <div className="flex">
+    <Menu>
+      <MenuTrigger render={<Button hierarchy="secondary" iconTrailing={<ChevronDownIcon />} />}>Hiển thị</MenuTrigger>
+      <MenuContent>
+        <MenuGroup>
+          <MenuLabel>Thanh công cụ</MenuLabel>
+          <MenuCheckboxItem checked={toolbar} onCheckedChange={setToolbar}>
+            Thanh công cụ
+          </MenuCheckboxItem>
+          <MenuCheckboxItem checked={status} onCheckedChange={setStatus}>
+            Thanh trạng thái
+          </MenuCheckboxItem>
+        </MenuGroup>
+        <MenuSeparator />
+        <MenuGroup>
+          <MenuLabel>Sắp xếp theo</MenuLabel>
+          <MenuRadioGroup value={sort} onValueChange={setSort}>
+            <MenuRadioItem value="date">Ngày sửa</MenuRadioItem>
+            <MenuRadioItem value="name">Tên</MenuRadioItem>
+            <MenuRadioItem value="size">Dung lượng</MenuRadioItem>
+          </MenuRadioGroup>
+        </MenuGroup>
+      </MenuContent>
+    </Menu>
+    </div>
+  )
+}
+
+export function SubmenuExample() {
+  return (
+    <div className="flex">
+    <Menu>
+      <MenuTrigger render={<Button hierarchy="secondary" iconTrailing={<ChevronDownIcon />} />}>Tệp</MenuTrigger>
+      <MenuContent>
+        <MenuItem>
+          Mở
+          <MenuShortcut>⌘O</MenuShortcut>
+        </MenuItem>
+        <MenuSub>
+          <MenuSubTrigger>
+            <ShareRightIcon />
+            Chia sẻ
+          </MenuSubTrigger>
+          <MenuSubContent>
+            <MenuItem>Sao chép link</MenuItem>
+            <MenuItem>Gửi email</MenuItem>
+            <MenuItem>Nhúng vào trang</MenuItem>
+          </MenuSubContent>
+        </MenuSub>
+        <MenuItem>
+          Lưu
+          <MenuShortcut>⌘S</MenuShortcut>
+        </MenuItem>
+      </MenuContent>
+    </Menu>
+    </div>
+  )
+}
+
+export function SizesExample() {
+  return (
+    <div className="flex flex-wrap gap-xl">
+      {(["sm", "md"] as MenuSize[]).map((size) => (
+        <Menu key={size} size={size}>
+          <MenuTrigger render={<Button hierarchy="secondary" iconTrailing={<ChevronDownIcon />} />}>{`size ${size}`}</MenuTrigger>
+          <MenuContent>
+            <MenuItem>
+              <PencilIcon />
+              Đổi tên
+            </MenuItem>
+            <MenuItem>
+              <CopyIcon />
+              Nhân bản
+            </MenuItem>
+            <MenuItem>
+              <DownloadIcon />
+              Tải xuống
+            </MenuItem>
+          </MenuContent>
+        </Menu>
+      ))}
+    </div>
+  )
+}
