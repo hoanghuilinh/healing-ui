@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 17/12/2026
 
+- **File upload** Aligned (`@healing/file-upload`, Claude tự duyệt theo A13): `FileUploadDropzone` (nút mở hộp chọn tệp, kéo thả; `size` sm, md; `hint`, `invalid`, `accept`, `multiple`, `onFilesChange`), `FileUploadList`, `FileUploadItem` (`status` uploading, complete, error; `progress`; `type` bar, fill; `onRemove`, `onRetry`), hàm `formatFileSize`. Figma CS-091.
 - **Password input** Aligned (`@healing/password-input`, Claude tự duyệt theo A13; trước ghi gộp vào Input): `PasswordInput` (Input group có nút mắt aria-pressed; `size`, `icon`, `visible`, `toggleLabel`), `PasswordStrength` (`strength` 0 đến 4, `rules`, `label`, `levelText`; aria-live chậm), hàm `getPasswordRules`, `getPasswordStrength`. Figma CS-090.
 - **Chip** Aligned (`@healing/chip`, Claude tự duyệt theo A13): `Chip` (Base UI Toggle, aria-pressed; `size` 3xs, xs, sm, md; `type` gray, white, solid, overlay, overlay-light; `icon`, `avatar`, `count`, `showCheck`) và `ChipGroup` (`multiple`, `layout` wrap, scroll, `size`, `type`). Figma CS-089.
 - **Command menu** Aligned (`@healing/command-menu`, Claude tự duyệt theo A13): bảng lệnh trên Base UI Autocomplete (không cmdk): `CommandMenu` (`items`, lọc khi gõ), `CommandMenuInput` (`shortcut`), `CommandMenuList`, `CommandMenuGroup` (`heading`), `CommandMenuCollection`, `CommandMenuItem` (`icon`, `description`, `stacked`, `shortcut`), `CommandMenuEmpty`, `CommandMenuSeparator`, `CommandMenuFooter`, `CommandMenuDialog` (`trigger`, `label`). Figma CS-088.

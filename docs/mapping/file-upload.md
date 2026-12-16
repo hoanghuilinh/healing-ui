@@ -1,0 +1,35 @@
+# File upload: ánh xạ Figma, shadcn và code
+
+Đọc [File upload 1175:101149](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1175-101149) (`size` sm · md, `type` progress-bar · progress-fill, `breakpoint`, `invalid`; showLabel, showHint, showDropzone, showFileQueue), [.File upload base 1175:100312](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1175-100312) (`state` default · hover · focused · dragover · disabled) và [File upload item 1175:100366](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1175-100366) (`type`, `iconType`, `status`, showReplace) ngày 17/12/2026. shadcn không có; tham khảo Attachment (AI Elements), Ant Upload. Claude tự duyệt theo A13.
+
+## Đo từ Figma
+
+- Vùng thả md: cao 124, đệm 16 24, bo 12, nền bg-primary, viền nét đứt 1 (4, 4) border-secondary; nội dung canh giữa, khe 12; featured icon modern gray md 40 (cloud-upload 20); dòng chữ "Click to upload" (Link sm color) + "or drag and drop" Text sm text-tertiary, khe 4; gợi ý Text xs text-tertiary.
+- Vùng thả sm: cao 64, đệm 12 16, một hàng, featured icon sm 32 (icon 16).
+- hover: nền bg-primary_hover, viền border-primary. focused: focus-ring. dragover: nền bg-brand-primary, viền 1,5 border-brand. disabled: nền bg-secondary. invalid: viền border-error.
+- Dòng tệp: đệm 16, khe 12, bo 12, nền bg-primary, viền 1 border-secondary (lỗi: 2 border-error). Tên Text sm Medium text-secondary; dòng phụ Text sm text-tertiary, vạch ngăn cao 12 border-primary, khe 8; trạng thái icon 16 + chữ Text sm Medium (lỗi text-error-primary).
+- progress-bar: Progress md nhãn phải dưới chữ. progress-fill: nền bg-secondary tô theo phần trăm, chữ phần trăm.
+- Nút cuối: Button utility 2xs (xmark khi đang tải, trash khi xong, lỗi); lỗi có Button 2xs tertiary danger "Try again".
+
+## Ánh xạ
+
+| Figma | shadcn | Code | Ghi chú |
+|---|---|---|---|
+| File upload | (không) | `Field` + `FileUploadDropzone` + `FileUploadList` | showLabel, showHint là FieldLabel, FieldDescription. |
+| .File upload base | (không) | `FileUploadDropzone` | Button mở input file ẩn. |
+| size | (không) | `size` sm · md | |
+| state | (không) | trạng thái trình duyệt, `data-dragover` | |
+| invalid | (không) | `invalid` | Viền đỏ; chữ lỗi nối bằng aria-describedby. |
+| File upload item | Attachment | `FileUploadItem` | |
+| status in-progress · complete · error | (không) | `status` uploading · complete · error | |
+| type progress-bar · progress-fill | (không) | `type` bar · fill | |
+| iconType | (không) | `icon` | Chưa có bộ icon loại tệp; mặc định icon file 20. |
+| showReplace | (không) | (chưa) | Chế độ một tệp; thêm khi cần. |
+
+## Khác (có lý do)
+
+- Viền nét đứt vẽ bằng outline lệch vào 1 px: không đổi kích thước khi viền dày 1,5 lúc kéo vào (Figma stroke INSIDE).
+- Viền dòng tệp ở lớp ::after: nền tô tiến độ không che viền.
+- Không dùng aria-invalid trên vùng thả (button không nhận); lỗi đọc qua chữ lỗi nối aria-describedby.
+- Thanh Progress dùng size sm (rãnh 4) cho gọn trong dòng; Figma md (rãnh 8). Đề xuất xem lại khi lên Stable.
+- Chưa làm: Image upload (ảnh đại diện, logo), showReplace, bộ icon loại tệp.

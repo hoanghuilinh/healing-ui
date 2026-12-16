@@ -103,6 +103,10 @@ const SAMPLES: Record<string, { name: string; jsx: string }> = {
     name: "PasswordInput, PasswordStrength",
     jsx: '<><PasswordInput aria-label="Mật khẩu" /><PasswordStrength strength={2} rules={[{ label: "8 ký tự", met: true }]} /></>',
   },
+  "file-upload": {
+    name: "FileUploadDropzone, FileUploadItem, FileUploadList",
+    jsx: '<><FileUploadDropzone hint="PDF" /><FileUploadList aria-label="Tệp"><FileUploadItem name="a.pdf" status="uploading" progress={40} /></FileUploadList></>',
+  },
   tag: {
     name: "Tag, TagGroup",
     jsx: '<TagGroup aria-label="Kỹ năng"><Tag>Figma</Tag><Tag count={3}>Thiết kế</Tag></TagGroup>',

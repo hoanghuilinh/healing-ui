@@ -1,0 +1,43 @@
+import { expect, test } from "@playwright/test"
+
+// File upload (docs/mapping/file-upload.md): vùng thả là button mở hộp chọn tệp, cao theo size; chọn tệp thêm dòng;
+// dòng lỗi có role alert, nút có tên kèm tên tệp.
+
+const PAGE = "/docs/components/file-upload"
+
+test("file upload: vùng thả, chọn tệp", async ({ page }) => {
+  await page.goto(PAGE)
+  const drop = page.getByRole("button", { name: /Tệp đính kèm Bấm để tải lên/ })
+  await expect(drop).toBeVisible()
+  expect((await drop.boundingBox())!.height).toBe(124)
+  expect(await drop.evaluate((el) => getComputedStyle(el).outlineStyle)).toBe("dashed")
+  const small = page.locator("#size").locator("xpath=following::button[@data-size='sm'][1]")
+  expect((await small.boundingBox())!.height).toBe(64)
+
+  const chooser = page.waitForEvent("filechooser")
+  await drop.click()
+  const fc = await chooser
+  await fc.setFiles([{ name: "ghi-chu.txt", mimeType: "text/plain", buffer: Buffer.from("xin chào") }])
+  const list = page.getByRole("list", { name: "Tệp đã chọn" }).first()
+  const row = list.getByRole("listitem").filter({ hasText: "ghi-chu.txt" })
+  await expect(row).toBeVisible()
+  await expect(row.getByRole("button", { name: "Huỷ tải ghi-chu.txt" }).or(row.getByRole("button", { name: "Xoá ghi-chu.txt" }))).toBeVisible()
+
+  await expect(page.locator("[data-invalid][data-slot=file-upload-dropzone]")).toHaveCount(1)
+  await expect(page.locator("[data-slot=file-upload-dropzone]:disabled")).toHaveCount(1)
+})
+
+test("file upload: dòng tệp, lỗi, thử lại, xoá", async ({ page }) => {
+  await page.goto(PAGE)
+  const list = page.getByRole("list", { name: "Tệp đã chọn" }).first()
+  const err = list.getByRole("listitem").filter({ hasText: "hop-dong.docx" })
+  await expect(err.getByRole("alert")).toContainText("Lỗi tải lên")
+  await err.getByRole("button", { name: "Thử lại" }).click()
+  await expect(err.getByRole("progressbar", { name: "Tiến độ tải hop-dong.docx" })).toBeVisible()
+  await err.getByRole("button", { name: "Huỷ tải hop-dong.docx" }).click()
+  await expect(list.getByRole("listitem").filter({ hasText: "hop-dong.docx" })).toHaveCount(0)
+
+  const statusList = page.getByRole("list", { name: "Ví dụ trạng thái" })
+  const errRow = statusList.getByRole("listitem").nth(2)
+  expect(await errRow.evaluate((el) => getComputedStyle(el, "::after").boxShadow)).toContain("inset")
+})

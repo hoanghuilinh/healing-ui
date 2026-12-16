@@ -212,6 +212,11 @@ export const PASSWORD_INPUT_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ["(không có)", "<PasswordStrength strength={3} rules={rules} />", "Thước đo độ mạnh theo Figma Password strength"],
 ]
 
+export const FILE_UPLOAD_SHADCN_MAP: readonly ShadcnMapRow[] = [
+  ["(không có)", '<FileUploadDropzone multiple onFilesChange={…} />', "Vùng thả là button mở hộp chọn tệp; không thêm react-dropzone"],
+  ["<Attachment> (AI Elements)", '<FileUploadItem status="uploading" progress={40} />', "Dòng tệp có tiến độ, lỗi, nút huỷ, xoá, thử lại"],
+]
+
 export const TOGGLE_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ['<Toggle aria-label="In đậm"><BoldIcon /></Toggle>', '<Toggle icon={<TextBoldIcon />} accessibleLabel="In đậm" />', "Chỉ có icon: nút vuông, tự có tooltip (như Icon button)"],
   ['<Toggle size="sm">', '<Toggle size="sm">', "Có size xs, sm, md, lg như Button; shadcn sm, default, lg"],
