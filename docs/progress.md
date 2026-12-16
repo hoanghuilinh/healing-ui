@@ -5,7 +5,7 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 ## Đang chạy
 
 
-- Nhánh `claude/avatar` : Avatar Aligned (code, docs, test 3, axe). Kế tiếp: CI, merge; trang duyệt Figma và code để lên Stable.
+- Nhánh `claude/avatar`: Avatar Aligned (code, docs, test 3, axe). Kế tiếp: CI, merge; trang duyệt Figma và code để lên Stable.
 
 ## Chuỗi đã xong
 
