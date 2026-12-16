@@ -513,9 +513,9 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
-| 4 | Drawer | [17022:6965](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17022-6965) | registry/healing/ui/drawer.tsx | Xong ([bảng](mapping/drawer.md)) | Chưa | Xong | Aligned | Base UI Drawer; type inline chưa làm |
-| 4 | Drawer header | [13951:5846](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=13951-5846) | registry/healing/ui/drawer.tsx | Xong ([bảng](mapping/drawer.md)) | Chưa | Xong | Aligned | Phần con DrawerHeader; showBack, showNumber, showButton chưa làm |
-| 4 | Drawer footer | [13951:5884](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=13951-5884) | registry/healing/ui/drawer.tsx | Xong ([bảng](mapping/drawer.md)) | Chưa | Xong | Aligned | Phần con DrawerFooter; layout stretch, end |
+| 4 | Drawer | [17022:6965](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17022-6965) | registry/healing/ui/drawer.tsx | Xong ([bảng](mapping/drawer.md)) | Xong (CS-073) | Xong | Aligned | Base UI Drawer; type inline chưa làm |
+| 4 | Drawer header | [13951:5846](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=13951-5846) | registry/healing/ui/drawer.tsx | Xong ([bảng](mapping/drawer.md)) | Xong (CS-073) | Xong | Aligned | Phần con DrawerHeader; showBack, showNumber, showButton chưa làm |
+| 4 | Drawer footer | [13951:5884](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=13951-5884) | registry/healing/ui/drawer.tsx | Xong ([bảng](mapping/drawer.md)) | Xong (CS-073) | Xong | Aligned | Phần con DrawerFooter; layout stretch, end |
 
 ### Trang Menu ([18:0](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18-0)) (page đổi tên từ Dropdown menu, CS-034)
 
