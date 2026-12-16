@@ -1,0 +1,26 @@
+# Empty state: ánh xạ Figma, shadcn và code
+
+Đọc [Empty state 1182:317](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1182-317) (`icon` 10 kiểu, `size` sm · md · lg, `align` center · left, `tone` default · error; showMedia, showActions; .Empty state actions layout horizontal · vertical, showPrimary, showSecondary, showLink), shadcn Empty bản Base UI ngày 17/12/2026. Claude tự duyệt theo A13.
+
+## Đo từ Figma
+
+- Rộng 512 (Fill theo khung chứa); chữ rộng 352.
+- sm: media cách chữ 16, tiêu đề cách mô tả 4, phần đầu cách nút 24; tiêu đề Text md Semibold, mô tả Text sm text-tertiary; Featured icon lg gray modern; nút sm.
+- md: 20, 8, 32; tiêu đề Text lg; mô tả Text sm; Featured icon lg; nút md.
+- lg: 20, 8, 32; tiêu đề Text xl; mô tả Text md; Featured icon xl; nút lg.
+- tone error: Featured icon error soft. Nút: Secondary trước, Primary sau, khe 12; mobile xếp dọc.
+
+## Ánh xạ
+
+| Figma | shadcn | Code | Ghi chú |
+|---|---|---|---|
+| Empty state | `Empty` | `EmptyState size align` | Tên theo bảng mapping. |
+| icon=featured-icon, tone | `EmptyMedia variant="icon"` | `EmptyStateMedia` + `FeaturedIcon` | Màu, kiểu ở Featured icon. |
+| title, description | `EmptyTitle`, `EmptyDescription` | `EmptyStateTitle` (h3, `as`), `EmptyStateDescription` | |
+| (khung chữ) | `EmptyHeader` | `EmptyStateHeader` | |
+| .Empty state actions | `EmptyContent` | `EmptyStateContent` + Button, Link | Dọc trên mobile, nút chính trên. |
+
+## Khác (có lý do)
+
+- Không có prop `icon` hay `tone`: nội dung media do nơi dùng đặt (Featured icon, ảnh, nhóm avatar), tránh API phình theo 10 kiểu Figma.
+- Chưa làm: pattern (lưới, vòng đồng tâm), illustration, spot-illustration, folder-icon, file-type-icon (cần bộ ảnh minh hoạ trong code).

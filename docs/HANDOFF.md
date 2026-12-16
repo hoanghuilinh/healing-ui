@@ -61,6 +61,7 @@ Linh chuyển sang tài khoản Claude khác vì tài khoản cũ hết token. M
 2ak. Drawer (P1, 17/12/2026, Claude tự duyệt theo A13): Aligned; bảng `docs/mapping/drawer.md`; Base UI Drawer. Sửa kèm lớp phủ Dialog mờ 70%. Chưa làm: header showBack, showNumber; type inline; Bottom sheet. Figma CS-073: dòng `Code:` cho Drawer, header, footer.
 2al. Tag (P1, 17/12/2026, Claude tự duyệt theo A13): Aligned; bảng `docs/mapping/tag.md`; Tag và TagGroup. Chưa làm: tag chọn được (checkbox). Figma CS-074: dòng `Code:` cho Tag, Tag group.
 2am. Combobox (P1, 17/12/2026, Claude tự duyệt theo A13): Aligned; bảng `docs/mapping/combobox.md`; Base UI Combobox, chip giống Tag. Multi-select dùng Combobox multiple (gộp set Figma chờ Linh, FB-68). Chưa làm: Autocomplete.
+2an. Empty state (P2, 17/12/2026, Claude tự duyệt theo A13): Aligned; bảng `docs/mapping/empty-state.md`. Chưa làm: media pattern, ảnh minh hoạ.
 2w. Featured icon (P2 nâng lên, 16/12/2026, Claude tự duyệt theo A13): Aligned; bảng `docs/mapping/featured-icon.md`. 7 type, 6 size, 12 màu. Chờ Linh: type emoji (A3 cấm emoji làm icon). Kế tiếp: Dialog header type error, warning... dùng FeaturedIcon trong docs; Alert dialog (P1).
 3. Tiếp theo phụ thuộc trong bảng `docs/mapping/component-mapping.md` (cột ưu tiên P0, P1): Switch lên Stable, Toggle, Avatar...
 

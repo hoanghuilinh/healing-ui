@@ -1558,6 +1558,90 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Cạnh"
   },
   {
+    "page": "Empty state",
+    "href": "/docs/components/empty-state",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Empty state",
+    "href": "/docs/components/empty-state",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Empty state",
+    "href": "/docs/components/empty-state",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Empty state",
+    "href": "/docs/components/empty-state",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Empty state",
+    "href": "/docs/components/empty-state",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Empty state",
+    "href": "/docs/components/empty-state",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Empty state",
+    "href": "/docs/components/empty-state",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Empty state",
+    "href": "/docs/components/empty-state",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Empty state",
+    "href": "/docs/components/empty-state",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Empty state",
+    "href": "/docs/components/empty-state",
+    "id": "basic",
+    "title": "Lần đầu dùng"
+  },
+  {
+    "page": "Empty state",
+    "href": "/docs/components/empty-state",
+    "id": "size",
+    "title": "Cỡ"
+  },
+  {
+    "page": "Empty state",
+    "href": "/docs/components/empty-state",
+    "id": "no-results",
+    "title": "Không có kết quả"
+  },
+  {
+    "page": "Empty state",
+    "href": "/docs/components/empty-state",
+    "id": "error",
+    "title": "Lỗi tải, không có quyền"
+  },
+  {
+    "page": "Empty state",
+    "href": "/docs/components/empty-state",
+    "id": "left",
+    "title": "Canh trái trong thẻ"
+  },
+  {
     "page": "Featured icon",
     "href": "/docs/components/featured-icon",
     "id": "installation",

@@ -19,6 +19,7 @@
     { "id": "1102:5338", "name": "Featured icon", "path": "/docs/components/featured-icon" },
     { "id": "1118:69893", "name": "Tabs", "path": "/docs/components/tabs" },
     { "id": "1130:81134", "name": "Alert", "path": "/docs/components/alert" },
+    { "id": "1182:317", "name": "Empty state", "path": "/docs/components/empty-state" },
     { "id": "1192:610", "name": "Spinner", "path": "/docs/components/spinner" },
     { "id": "1211:169", "name": "Card header", "path": "/docs/components/card" },
     { "id": "1217:108477", "name": "Avatar profile photo", "path": "/docs/components/avatar" },
