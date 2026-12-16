@@ -1,6 +1,6 @@
 # CLAUDE.md: Healing UI
 
-Quy tắc lâu dài cho mọi phiên Claude Code. Bản v03 (16/12/2026): thêm chế độ tự chạy (A13). Bản v02 (13/12/2026): định hướng thư viện độc lập, luật tên, tách gộp, nguồn chuẩn, cấu trúc website, kế hoạch 5 giai đoạn. Bản trước: `docs/archive/CLAUDE_v02.md`, `docs/archive/CLAUDE_v01.md`.
+Quy tắc lâu dài cho mọi phiên Claude Code. Bản v03 (16/12/2026): thêm chế độ tự chạy (A13); ghi chú 16/12/2026: không dừng lượt khi còn việc, ô Đang làm. Bản v02 (13/12/2026): định hướng thư viện độc lập, luật tên, tách gộp, nguồn chuẩn, cấu trúc website, kế hoạch 5 giai đoạn. Bản trước: `docs/archive/CLAUDE_v02.md`, `docs/archive/CLAUDE_v01.md`.
 Quy tắc giao diện: `docs/ui-rules.md`. Trạng thái và việc tiếp theo: `docs/HANDOFF.md`. **Tên và danh mục component: `docs/mapping/component-mapping.md`** (bảng mapping). `docs/components-plan.md` (F1, F4, F5, F6) là luật cũ: chỗ nào khác file này thì theo file này.
 
 ## A1. Dự án là gì
@@ -221,7 +221,9 @@ Linh: "Hầu như tôi luôn nói Duyệt tất cả theo đề xuất của b�
 - Không bao giờ: đẩy đè (force push), viết lại lịch sử git, tắt hay bỏ qua test để CI xanh.
 
 **Nhịp làm việc:**
-- Mỗi lượt: một việc trọn vẹn (một component, một đợt CS, một trang duyệt), PR, CI xanh, tự merge, cập nhật HANDOFF, progress, trang tiến độ. Hết lượt mà việc dở thì commit, đẩy nhánh, ghi bước kế tiếp vào `docs/progress.md`.
+- Mỗi việc: trọn vẹn (một component, một đợt CS, một trang duyệt), PR, CI xanh, tự merge, cập nhật HANDOFF, progress, trang tiến độ. Hết lượt mà việc dở thì commit, đẩy nhánh, ghi bước kế tiếp vào `docs/progress.md`.
+- **Không kết thúc lượt khi còn việc an toàn** (Linh nhắc 16/12/2026): xong một việc thì báo một dòng rồi làm ngay việc kế tiếp (mục 1 của "Đề xuất thêm" gần nhất, hoặc cột Ưu tiên). Chỉ viết báo cáo cuối và dừng khi: hết hạn mức, gặp việc phải chờ Linh mà không còn việc khác, hoặc không còn việc an toàn. Trả lời câu hỏi của Linh giữa chừng không phải lý do dừng.
+- **Ô "Đang làm" trên trang tiến độ**: mỗi lần bắt đầu hoặc đổi việc, ghi tên việc, giờ bắt đầu (giờ Việt Nam), bước hiện tại; khi dừng lượt ghi "Đang chờ" và lý do.
 - Tác vụ lịch (scheduled task) "Healing UI tự chạy" gọi lại phiên định kỳ, kể cả sau khi hết hạn mức: đọc `docs/progress.md` rồi làm tiếp. Không có việc an toàn để làm thì báo một dòng và chờ.
 - Báo cáo cho Linh ngắn: xong gì, đã kiểm tra gì, "Chờ Linh" có gì mới. Vẫn kết thúc bằng "Đề xuất thêm" (đó là việc Claude sẽ tự làm tiếp, Linh có thể chặn bằng một câu).
 - Linh nói "dừng" hoặc "tạm dừng tự chạy" thì tắt tác vụ lịch và chờ.
