@@ -5,6 +5,7 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 ## Đang chạy
 
 - Nhánh `claude/switch` (#80): Switch Stable (trang so https://claude.ai/artifact/LAh3jDD7jApyheLHjovug2). Kế tiếp: merge #80; Figma CS-056 dòng `Code:` (Context menu, Switch, Input dropdown); rồi Toggle, Avatar.
+- Nhánh `claude/toggle` (xếp trên `claude/switch`): Toggle Aligned. Kế tiếp: trang so Figma và code để lên Stable; Toggle group.
 
 ## Chuỗi đã xong
 

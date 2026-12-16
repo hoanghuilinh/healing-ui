@@ -53,7 +53,7 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 | 7 | Social button | [1256:130788](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1256-130788) | registry/healing/ui/social-button.tsx | Chưa | Chưa | Chưa | Planned |  |
 | 7 | Mobile app store badge | [1303:2162](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1303-2162) | registry/healing/ui/mobile-app-store-badge.tsx | Chưa | Chưa | Chưa | Planned |  |
 | 7 | Toggle group | [17010:8835](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17010-8835) | registry/healing/ui/toggle-group.tsx | Chưa | Chưa | Chưa | Planned |  |
-| 7 | Toggle | [17010:8571](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17010-8571) | registry/healing/ui/toggle.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Toggle | [17010:8571](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17010-8571) | registry/healing/ui/toggle.tsx | Xong ([bảng](mapping/toggle.md)) | Chưa (chờ CS: dòng Code) | Xong | Aligned | Dùng buttonVariants tertiary; iconOnly là prop icon |
 
 ### Trang Tactile button ([18404:7129](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18404-7129))
 

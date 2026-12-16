@@ -369,6 +369,29 @@
       ]
     },
     {
+      "name": "toggle",
+      "type": "registry:ui",
+      "title": "Toggle",
+      "description": "Nút giữ trạng thái nhấn (aria-pressed): size xs, sm, md, lg như Button; bật nền bg-active; chỉ có icon thì nút vuông, accessibleLabel và tooltip; iconLeading, iconTrailing.",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/tooltip"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/toggle",
+      "files": [
+        {
+          "path": "registry/healing/ui/toggle.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "checkbox",
       "type": "registry:ui",
       "title": "Checkbox",
