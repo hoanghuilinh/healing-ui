@@ -121,7 +121,7 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 | 7 | Password strength | [17018:7826](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17018-7826) | registry/healing/ui/password-strength.tsx | Chưa | Chưa | Chưa | Planned |  |
 | 7 | Editable heading | [18559:306234](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18559-306234) | registry/healing/ui/editable-heading.tsx | Chưa | Chưa | Chưa | Planned |  |
 | 7 | Requirement list | [18559:306159](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18559-306159) | registry/healing/ui/requirement-list.tsx | Chưa | Chưa | Chưa | Planned |  |
-| 7 | Number input | [16821:36515](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=16821-36515) | registry/healing/ui/number-input.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Number input | [16821:36515](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=16821-36515) | registry/healing/ui/number-input.tsx | Xong ([bảng](mapping/number-input.md)) | Xong (CS-082: dòng Code) | Xong | Aligned | Base UI NumberField; nhãn, gợi ý ở Field; mũi tên chevron thường (FB-62) |
 
 ### Trang Checkbox ([1097:63638](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1097-63638))
 
