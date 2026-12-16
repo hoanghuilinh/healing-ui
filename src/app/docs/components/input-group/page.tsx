@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import {
+  CircleQuestionIcon,
   CopyIcon,
   CreditCardIcon,
   EnvelopeIcon,
@@ -11,7 +12,7 @@ import {
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
-import { CounterDemo, PasswordDemo, SearchDemo } from "@/components/InputGroupDemos"
+import { CounterDemo, CurrencyDemo, PasswordDemo, PhoneDemo, SearchDemo } from "@/components/InputGroupDemos"
 import { INPUT_GROUP_SHADCN_MAP } from "@/lib/shadcn-map"
 import { Field, FieldDescription, FieldError, FieldLabel } from "@/registry/healing/ui/field"
 import {
@@ -211,6 +212,29 @@ export default function InputGroupPage() {
             </div>
           </Section>
 
+          <Section level={3} id="dropdown" title="Dropdown" note="Select đặt trong InputGroupAddon (Figma leading-dropdown, trailing-dropdown, phone-number): nhóm bỏ viền ô Select, chữ text-tertiary, mũi tên 12 (xs, sm) hoặc 16. Select cùng size với nhóm; ô Select cần aria-label vì không có nhãn riêng; menu đặt rộng bằng className.">
+            <div className="flex flex-col gap-xl">
+              <PhoneDemo />
+              <CurrencyDemo />
+            </div>
+          </Section>
+
+          <Section level={3} id="help" title="Help icon" note="Figma showInputHelpIcon: InputGroupButton có icon circle-question cuối ô; Icon button tự hiện Tooltip (chuỗi tooltip là lời giải thích, accessibleLabel là tên nút).">
+            <Row>
+              <Label htmlFor="help-code">Mã giới thiệu</Label>
+              <InputGroup>
+                <InputGroupInput id="help-code" placeholder="HEAL24" />
+                <InputGroupAddon align="inline-end">
+                  <InputGroupButton
+                    icon={<CircleQuestionIcon />}
+                    accessibleLabel="Mã giới thiệu là gì?"
+                    tooltip="Mã 6 ký tự bạn bè gửi cho bạn, nhập để cả hai cùng nhận ưu đãi."
+                  />
+                </InputGroupAddon>
+              </InputGroup>
+            </Row>
+          </Section>
+
           <Section level={3} id="password" title="Mật khẩu" note="Ví dụ chép được: nút mắt bật tắt hiện mật khẩu (aria-pressed).">
             <PasswordDemo />
           </Section>
@@ -335,7 +359,7 @@ export default function InputGroupPage() {
         <>
           <li>Figma để 8 type trong set Input; code tách thành Input group, mỗi type là một cách ghép addon.</li>
           <li>password, search, payment-input là ví dụ chép được, không có component riêng.</li>
-          <li>leading-dropdown, trailing-dropdown, phone-number chờ Select; Help icon trong ô chờ Tooltip. Phím tắt (showShortcut) là Kbd đặt trong addon.</li>
+          <li>leading-dropdown, trailing-dropdown, phone-number là Select đặt trong addon; phone-number của Figma chỉ có cờ, code ví dụ dùng dropdown mã vùng (bộ icon chưa có cờ). Ô nhập cách phần dropdown 8 (Figma 8 đến 12 theo cỡ). Help icon là InputGroupButton có Tooltip. Phím tắt (showShortcut) là Kbd đặt trong addon.</li>
           <li>Bộ đếm ký tự (showCharacterCounter) ở hàng gợi ý của Field (FieldDescription aside), không nằm trong ô.</li>
         </>
       }
