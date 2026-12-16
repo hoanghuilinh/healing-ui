@@ -186,7 +186,7 @@ Viết tắt nguồn tên: **APG** (W3C ARIA Authoring Practices), **sc** (shadc
 
 | shadcn | Healing đề xuất | Alias | Figma hiện tại | Phần con | Biến thể | Trạng thái | Lý do | Nguồn | Phụ thuộc | Ưu tiên |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Card | Card | Panel, Tile | Card 16463:944 (style 5, size 4), Card header 1211:169 | `Card`, `CardHeader`, `CardTitle`, `CardDescription`, `CardAction`, `CardContent`, `CardFooter` | style 5, size 4, selected | khớp | | sc, M3 | không | P1 |
+| Card | Card | Panel, Tile | Card 16463:944 (style 5, size 4), Card header 1211:169 | `Card`, `CardHeader`, `CardHeading`, `CardTitle`, `CardDescription`, `CardAction`, `CardContent`, `CardFooter` | style 5, size 4, selected | khớp | | sc, M3 | không | Đã có |
 | Accordion | Accordion | | Accordion item 15669:185 (72), Accordion group 18842:532 | `Accordion`, `AccordionItem`, `AccordionTrigger`, `AccordionContent` | type 3, size 3 | đổi tên | APG Accordion; Figma "group" là Accordion, "item" là AccordionItem | APG, sc | Collapsible | Đã có |
 | Collapsible | Collapsible | Disclosure | không có | `Collapsible`, `CollapsibleTrigger`, `CollapsibleContent` | | thiếu | APG Disclosure; nền cho Accordion, Sidebar, Tree view; không cần hình riêng | APG, sc, BUI | không | Đã có |
 | Separator | Separator | Divider, Rule | Separator 19170:207 (tone 4), Divider 1252:126874 (type 5) | `Separator` | orientation 2, tone 4, có nhãn | gộp | Hai set trùng vai trò role separator; Divider có chữ, nút là Separator có children | APG, sc | không | Đã có (Aligned) |

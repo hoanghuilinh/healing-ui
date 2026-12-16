@@ -248,3 +248,10 @@ export const ACCORDION_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ["<AccordionTrigger>", "<AccordionTrigger icon={<GearIcon />} headingLevel={2}>", "Thêm icon đầu và cấp heading"],
   ["<AccordionContent>", "<AccordionContent>", "Tự lùi theo icon đầu và chevron"],
 ]
+
+export const CARD_SHADCN_MAP: readonly ShadcnMapRow[] = [
+  ["<Card>", '<Card variant="outline" size="md">', "variant 6, size 4 theo Figma"],
+  ['<Card size="sm">', '<Card size="sm">', "Có thêm xs, md, lg"],
+  ["<CardHeader><CardTitle /><CardDescription /><CardAction /></CardHeader>", "<CardHeader><CardHeading><CardTitle /><CardDescription /></CardHeading><CardAction /></CardHeader>", "CardHeading bọc chữ để hành động luôn ở góc phải"],
+  ["<CardContent>, <CardFooter>", "<CardContent>, <CardFooter>", "Footer căn phải, có đường kẻ trên"],
+]

@@ -54,6 +54,7 @@ Linh chuyển sang tài khoản Claude khác vì tài khoản cũ hết token. M
 2ad. Skeleton (P1, 16/12/2026, Claude tự duyệt theo A13): Aligned; bảng `docs/mapping/skeleton.md`. Figma CS-067 xong (dòng `Code:` 2 set).
 2ae. Collapsible (P1, 16/12/2026, Claude tự duyệt theo A13): Aligned; bảng `docs/mapping/collapsible.md`. Figma không có set, không cần CS. Kế tiếp: Accordion (dùng lại trượt chiều cao).
 2af. Accordion (P1, 16/12/2026, Claude tự duyệt theo A13): Aligned; bảng `docs/mapping/accordion.md`. Figma CS-068 xong (dòng `Code:` 2 set).
+2ag. Card (P1, 16/12/2026, Claude tự duyệt theo A13): Aligned; bảng `docs/mapping/card.md`. Chưa làm: Card header breakpoint mobile, avatar, showCornerAction. Kế tiếp: Figma CS-069.
 2w. Featured icon (P2 nâng lên, 16/12/2026, Claude tự duyệt theo A13): Aligned; bảng `docs/mapping/featured-icon.md`. 7 type, 6 size, 12 màu. Chờ Linh: type emoji (A3 cấm emoji làm icon). Kế tiếp: Dialog header type error, warning... dùng FeaturedIcon trong docs; Alert dialog (P1).
 3. Tiếp theo phụ thuộc trong bảng `docs/mapping/component-mapping.md` (cột ưu tiên P0, P1): Switch lên Stable, Toggle, Avatar...
 

@@ -1,0 +1,28 @@
+# Card: ánh xạ Figma, shadcn và code
+
+Đọc [Card 16463:944](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=16463-944) (`style` outline · elevated · filled · plain · tinted · brand, `size` xs · sm · md · lg, `selected`, `state` default · hover · focused; `showHeader`, `showFooter`, `showCornerAction`, slot content), [Card header 1211:169](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1211-169) (`breakpoint`, `avatar`; title, description, badge, actions, divider) và shadcn Card bản Base UI ngày 16/12/2026. Claude tự duyệt theo A13.
+
+## Đo từ Figma
+
+- Thân: padding 12, 16, 20, 24 và khoảng cách bằng padding; bo radius-lg, xl, 2xl, 3xl (10, 12, 16, 20).
+- Header và footer: padding ngang bằng thân, dọc ít hơn 4 (8, 12, 16, 20). Header: tiêu đề Text md Semibold text-primary, mô tả Text sm Regular text-tertiary cách 2, khoảng cách với hành động 16, đường kẻ dưới border-secondary. Footer: căn phải, khoảng cách 8 (xs) hoặc 12, đường kẻ trên.
+- outline: viền border-secondary nền bg-primary, hover viền border-primary_hover. elevated: thêm shadow-sm, hover shadow-md, focus focus-ring-shadow-sm. filled: bg-secondary, hover _hover. plain: bg-primary, hover shadow-sm. tinted: bg-brand-primary, hover bg-brand-secondary. brand: bg-brand-solid, chữ on-brand-solid, không selected.
+- selected: viền border-brand 2 px; filled, plain chuyển nền bg-primary.
+
+## Ánh xạ
+
+| Figma | shadcn | Code | Ghi chú |
+|---|---|---|---|
+| style | (không) | `variant` | style là prop của React. |
+| size | `size` default · sm | `size` xs · sm · md · lg | Code mặc định md. |
+| selected | (không) | `selected` | |
+| state hover, focused | (không) | `interactive` | Chỉ thẻ bấm được. |
+| Card header | `CardHeader` | `CardHeader` `divider`, `CardHeading`, `CardTitle`, `CardDescription`, `CardAction` | |
+| slot content | `CardContent` | `CardContent` | |
+| Footer | `CardFooter` | `CardFooter` | |
+
+## Khác (có lý do)
+
+- CardHeading bọc tiêu đề và mô tả: hành động luôn ở góc phải, tiêu đề dài tự xuống dòng (shadcn dùng grid với CardAction).
+- Card bấm được: liên kết trong CardTitle phủ cả thẻ bằng after:absolute; CardAction, CardFooter nổi trên (z-10) nên vẫn bấm riêng được.
+- Chưa làm: Card header breakpoint mobile, avatar=true, showCornerAction (ghép bằng className và CardAction).

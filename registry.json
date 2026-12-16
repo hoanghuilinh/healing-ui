@@ -792,6 +792,23 @@
       ]
     },
     {
+      "name": "card",
+      "type": "registry:ui",
+      "title": "Card",
+      "description": "Khung thẻ: variant outline, elevated, filled, plain, tinted, brand; size xs đến lg; selected, interactive; CardHeader (divider), CardHeading, CardTitle, CardDescription, CardAction, CardContent, CardFooter.",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/card",
+      "files": [
+        {
+          "path": "registry/healing/ui/card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "button",
       "type": "registry:ui",
       "title": "Button",
