@@ -143,6 +143,13 @@ export const PROGRESS_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ["(không có)", '<Progress shape="circle" size="xs" />', "Vòng và nửa vòng (Figma Progress circle)"],
 ]
 
+export const EMPTY_STATE_SHADCN_MAP: readonly ShadcnMapRow[] = [
+  ["<Empty>", '<EmptyState size="sm" align="center">', "Tên Empty state (bảng mapping); cỡ và canh theo Figma"],
+  ["<EmptyHeader>, EmptyTitle, EmptyDescription", "<EmptyStateHeader>, EmptyStateTitle, EmptyStateDescription", "Như shadcn, thêm chữ State"],
+  ['<EmptyMedia variant="icon">', "<EmptyStateMedia><FeaturedIcon /></EmptyStateMedia>", "Hình đầu là Featured icon của Healing"],
+  ["<EmptyContent>", "<EmptyStateContent>", "Hàng nút; xếp dọc trên mobile, nút chính trên"],
+]
+
 export const COMBOBOX_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ["<Combobox items={…}>", '<Combobox items={…} size="md">', "Cỡ ở Combobox, ô, chip và menu cùng cỡ; 4 cỡ như Input"],
   ["<ComboboxInput showTrigger>", '<ComboboxInput shortcut={<Kbd mod>K</Kbd>}>', "Figma: kính lúp đầu ô, phím tắt cuối ô; mũi tên mặc định tắt"],

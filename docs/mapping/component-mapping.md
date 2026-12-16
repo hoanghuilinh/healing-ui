@@ -163,7 +163,7 @@ Viết tắt nguồn tên: **APG** (W3C ARIA Authoring Practices), **sc** (shadc
 | Progress | Progress | Progress bar, Progress circle | Progress bar 1085:57382 (60), Progress circle 1084:2717 (55) | `Progress` (label, labelPosition) | shape (bar, circle), size, tone 5 | đổi tên, gộp | APG progressbar, sc Progress; bar và circle chỉ khác hình: variant | APG, sc, M3 (linear, circular) | không | Đã có |
 | Spinner | Spinner | Loading indicator, Loader | Loading indicator 1192:610 (style 3), Button loading icon 8993:429278 | `Spinner` | style 3, size 4 | đổi tên | sc, ADS, Polaris cùng gọi Spinner | sc, ADS | không | Đã có (Aligned) |
 | Skeleton | Skeleton | Placeholder | Skeleton 15674:50, Skeleton text 18851:201, Skeleton pattern 15674:74 | `Skeleton`, `SkeletonText` | shape 5 | gộp | Skeleton text là ghép nhiều dòng; Skeleton pattern là Blocks | sc | không | Đã có |
-| Empty | Empty state | Empty, Zero state | Empty state 1182:317 (72) | `EmptyState`, `EmptyStateHeader`, `EmptyStateMedia`, `EmptyStateTitle`, `EmptyStateDescription`, `EmptyStateContent` | icon 5, size 3 | khớp | Khác sc có lý do: "Empty" là tính từ, khó hiểu khi tìm; ADS, Polaris, Carbon dùng "Empty state" | ADS, Polaris, Carbon | Featured icon, Button | P2 |
+| Empty | Empty state | Empty, Zero state | Empty state 1182:317 (72) | `EmptyState`, `EmptyStateHeader`, `EmptyStateMedia`, `EmptyStateTitle`, `EmptyStateDescription`, `EmptyStateContent` | icon 5, size 3 | khớp | Khác sc có lý do: "Empty" là tính từ, khó hiểu khi tìm; ADS, Polaris, Carbon dùng "Empty state" | ADS, Polaris, Carbon | Featured icon, Button | Đã có |
 | (không có) | Illustration | Spot illustration | Illustration 1182:1085, Spot illustration 13685:6920 | | | thừa | Asset hình | Figma | | Sau |
 
 ## 7. Overlays

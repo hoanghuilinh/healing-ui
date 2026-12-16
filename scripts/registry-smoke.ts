@@ -55,6 +55,10 @@ const SAMPLES: Record<string, { name: string; jsx: string }> = {
     name: "Tag, TagGroup",
     jsx: '<TagGroup aria-label="Kỹ năng"><Tag onRemove={() => {}}>Figma</Tag><Tag count={3}>Thiết kế</Tag></TagGroup>',
   },
+  "empty-state": {
+    name: "EmptyState, EmptyStateHeader, EmptyStateTitle, EmptyStateDescription",
+    jsx: "<EmptyState><EmptyStateHeader><EmptyStateTitle>Chưa có dự án</EmptyStateTitle><EmptyStateDescription>Tạo dự án đầu tiên.</EmptyStateDescription></EmptyStateHeader></EmptyState>",
+  },
   combobox: {
     name: "Combobox, ComboboxInput, ComboboxContent, ComboboxList, ComboboxItem",
     jsx: '<Combobox items={["Huế", "Đà Nẵng"]}><ComboboxInput placeholder="Tìm" aria-label="Thành phố" /><ComboboxContent><ComboboxList>{(c: string) => <ComboboxItem key={c} value={c}>{c}</ComboboxItem>}</ComboboxList></ComboboxContent></Combobox>',

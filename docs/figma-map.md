@@ -493,7 +493,7 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
-| 6 | Empty state | [1182:317](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1182-317) | registry/healing/ui/empty-state.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 6 | Empty state | [1182:317](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1182-317) | registry/healing/ui/empty-state.tsx | Xong ([bảng](mapping/empty-state.md)) | Chưa | Xong | Aligned | icon là nội dung EmptyStateMedia; chưa có pattern, ảnh minh hoạ |
 | Không | Illustration | [1182:1085](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1182-1085) | Không | Chưa | Chưa | Chưa | Planned |  |
 | Không | Spot illustration | [13685:6920](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=13685-6920) | Không | Chưa | Chưa | Chưa | Planned |  |
 
