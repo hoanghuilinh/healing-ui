@@ -562,8 +562,8 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
-| 6 | Accordion item | [15669:185](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=15669-185) | registry/healing/ui/accordion.tsx | Xong ([bảng](mapping/accordion.md)) | Chưa | Xong | Aligned | Phần con AccordionItem, AccordionTrigger, AccordionContent |
-| 6 | Accordion | [18842:532](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18842-532) | registry/healing/ui/accordion.tsx | Xong ([bảng](mapping/accordion.md)) | Chưa | Xong | Aligned | Đổi tên từ Accordion group (CS-031) |
+| 6 | Accordion item | [15669:185](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=15669-185) | registry/healing/ui/accordion.tsx | Xong ([bảng](mapping/accordion.md)) | Xong (CS-068) | Xong | Aligned | Phần con AccordionItem, AccordionTrigger, AccordionContent |
+| 6 | Accordion | [18842:532](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18842-532) | registry/healing/ui/accordion.tsx | Xong ([bảng](mapping/accordion.md)) | Xong (CS-068) | Xong | Aligned | Đổi tên từ Accordion group (CS-031) |
 | 6 | Collapsible | không có | registry/healing/ui/collapsible.tsx | Xong ([bảng](mapping/collapsible.md)) | Không cần (Figma không có set) | Xong | Aligned | Không có hình riêng (bảng mapping): nền cho Accordion, Sidebar, Tree view |
 
 ### Trang Page header ([185:2718](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=185-2718))
