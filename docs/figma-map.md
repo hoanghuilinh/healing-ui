@@ -277,9 +277,9 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
-| 6 | Pagination | [1115:68622](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1115-68622) | registry/healing/ui/pagination.tsx | Xong ([bảng](mapping/pagination.md)) | Chưa | Xong | Aligned | type là cách ghép phần con; chưa có card-advanced, card-button-group |
-| 6 | Pagination compact | [18798:1694](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18798-1694) | registry/healing/ui/pagination.tsx | Xong ([bảng](mapping/pagination.md)) | Chưa | Xong | Aligned | Ghép Pagination size 2xs, First, Last, Details |
-| 6 | Pagination item | [18798:1320](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18798-1320) | registry/healing/ui/pagination.tsx | Xong ([bảng](mapping/pagination.md)) | Chưa | Xong | Aligned | PaginationLink (size, itemStyle, shape ở Pagination) |
+| 6 | Pagination | [1115:68622](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1115-68622) | registry/healing/ui/pagination.tsx | Xong ([bảng](mapping/pagination.md)) | Chưa | Xong | Aligned | type là cách ghép phần con; chưa có card-advanced, card-button-group; CS-078 |
+| 6 | Pagination compact | [18798:1694](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18798-1694) | registry/healing/ui/pagination.tsx | Xong ([bảng](mapping/pagination.md)) | Chưa | Xong | Aligned | Ghép Pagination size 2xs, First, Last, Details; CS-078 |
+| 6 | Pagination item | [18798:1320](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18798-1320) | registry/healing/ui/pagination.tsx | Xong ([bảng](mapping/pagination.md)) | Chưa | Xong | Aligned | PaginationLink (size, itemStyle, shape ở Pagination); CS-078 |
 | 6 | Pagination dot group | [1111:38](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1111-38) | registry/healing/ui/pagination-dot-group.tsx | Chưa | Chưa | Chưa | Planned |  |
 | 6 | Pagination dot indicator | [1111:1](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1111-1) | registry/healing/ui/pagination-dot-indicator.tsx | Chưa | Chưa | Chưa | Planned |  |
 
