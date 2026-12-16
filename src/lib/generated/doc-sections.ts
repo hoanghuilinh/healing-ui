@@ -2146,6 +2146,174 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Có nút gửi"
   },
   {
+    "page": "Toggle",
+    "href": "/docs/components/toggle",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Toggle",
+    "href": "/docs/components/toggle",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Toggle",
+    "href": "/docs/components/toggle",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Toggle",
+    "href": "/docs/components/toggle",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Toggle",
+    "href": "/docs/components/toggle",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Toggle",
+    "href": "/docs/components/toggle",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Toggle",
+    "href": "/docs/components/toggle",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Toggle",
+    "href": "/docs/components/toggle",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Toggle",
+    "href": "/docs/components/toggle",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Toggle",
+    "href": "/docs/components/toggle",
+    "id": "states",
+    "title": "Tắt, bật"
+  },
+  {
+    "page": "Toggle",
+    "href": "/docs/components/toggle",
+    "id": "size",
+    "title": "Size"
+  },
+  {
+    "page": "Toggle",
+    "href": "/docs/components/toggle",
+    "id": "toolbar",
+    "title": "Thanh định dạng"
+  },
+  {
+    "page": "Toggle",
+    "href": "/docs/components/toggle",
+    "id": "icons",
+    "title": "Icon trước, sau chữ"
+  },
+  {
+    "page": "Toggle",
+    "href": "/docs/components/toggle",
+    "id": "disabled",
+    "title": "Khoá"
+  },
+  {
+    "page": "Toggle group",
+    "href": "/docs/components/toggle-group",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Toggle group",
+    "href": "/docs/components/toggle-group",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Toggle group",
+    "href": "/docs/components/toggle-group",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Toggle group",
+    "href": "/docs/components/toggle-group",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Toggle group",
+    "href": "/docs/components/toggle-group",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Toggle group",
+    "href": "/docs/components/toggle-group",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Toggle group",
+    "href": "/docs/components/toggle-group",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Toggle group",
+    "href": "/docs/components/toggle-group",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Toggle group",
+    "href": "/docs/components/toggle-group",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Toggle group",
+    "href": "/docs/components/toggle-group",
+    "id": "single",
+    "title": "Chọn một"
+  },
+  {
+    "page": "Toggle group",
+    "href": "/docs/components/toggle-group",
+    "id": "multiple",
+    "title": "Chọn nhiều"
+  },
+  {
+    "page": "Toggle group",
+    "href": "/docs/components/toggle-group",
+    "id": "size",
+    "title": "Size"
+  },
+  {
+    "page": "Toggle group",
+    "href": "/docs/components/toggle-group",
+    "id": "text",
+    "title": "Có chữ"
+  },
+  {
+    "page": "Toggle group",
+    "href": "/docs/components/toggle-group",
+    "id": "vertical",
+    "title": "Dọc và khoá"
+  },
+  {
     "page": "Tooltip",
     "href": "/docs/components/tooltip",
     "id": "installation",

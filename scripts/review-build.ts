@@ -64,7 +64,18 @@ const uses = (p: string) =>
     readFileSync(own, "utf8").includes(
       `/${p.split("/").pop()!.replace(/\.tsx?$/, "")}"`
     ))
-const blur = src.some((p) => uses(p) && /backdrop-blur-(sm|md|lg|xl)/.test(readFileSync(p, "utf8")))
+// Blur trong button-variants.ts chỉ ở hierarchy glass, overlay*: component cố định hierarchy khác (Toggle: tertiary) thì không tính.
+const BLUR_HIERARCHY = /^(glass|overlay(-light|-ghost)?)$/
+const fixedHierarchies = existsSync(own)
+  ? [...readFileSync(own, "utf8").matchAll(/hierarchy: "([a-z-]+)"/g)].map((m) => m[1])
+  : []
+const skipShared = (p: string) =>
+  p.endsWith("button-variants.ts") &&
+  fixedHierarchies.length > 0 &&
+  !fixedHierarchies.some((h) => BLUR_HIERARCHY.test(h))
+const blur = src.some(
+  (p) => uses(p) && !skipShared(p) && /backdrop-blur-(sm|md|lg|xl)/.test(readFileSync(p, "utf8"))
+)
 type Effect = { id: string; label: string; note: string }
 const effects: Effect[] = spec.effects ?? []
 if (blur && !effects.length) {

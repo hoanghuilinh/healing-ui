@@ -128,7 +128,7 @@
   {
    "id": "glossy",
    "label": "glossy: 3 size × tắt, bật",
-   "note": "Không viền rãnh; núm shadow-xs viền toggle-border, bật viền toggle-slim-border_pressed và chấm 6, 8, 10 px.",
+   "note": "Rãnh viền border-primary như default; núm shadow-xs viền toggle-border, chấm bg-quaternary khi tắt; bật viền toggle-slim-border_pressed, chấm brand 6, 8, 10 px.",
    "variants": [
     {
      "type": "glossy",
@@ -189,7 +189,7 @@
   {
    "id": "invalid",
    "label": "Lỗi (md): default, ultra, glossy × tắt, bật",
-   "note": "Tắt viền border-error (glossy không viền); bật rãnh error-solid, núm fg-white, glossy chấm error.",
+   "note": "Tắt viền border-error (cả glossy); bật rãnh error-solid, núm fg-white, glossy chấm error.",
    "variants": [
     {
      "type": "default",

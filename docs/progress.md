@@ -4,9 +4,12 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 
 ## Đang chạy
 
-- Nhánh `claude/switch` (#80): Switch Stable (trang so https://claude.ai/artifact/LAh3jDD7jApyheLHjovug2). Kế tiếp: merge #80; Figma CS-056 dòng `Code:` (Context menu, Switch, Input dropdown); rồi Toggle, Avatar.
+
+- Nhánh `claude/toggle` (#81): Toggle Stable (trang so https://claude.ai/artifact/23J5KnBCe1PcMB8Xny7bpQ); Toggle group Aligned (code, docs, mapping xong; lint, typecheck, check:rules đạt). Kế tiếp: viết tests/toggle-group.spec.ts (mũi tên, single tắt nút kia, multiple, size theo nhóm), chạy build + axe; CS-056 (dòng Code: Context menu, Switch, Toggle, Toggle group, Input dropdown; sửa mô tả FB-65).
 
 ## Chuỗi đã xong
+
+- 16/12/2026: #80 Switch Stable; registry:smoke không còn lỗi tên là từ khoá JS.
 
 - 16/12/2026: #79 Context menu Aligned (bí danh phần con Menu).
 
