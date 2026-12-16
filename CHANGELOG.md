@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 16/12/2026
 
+- **Switch** Stable (`@healing/switch`, trang so Figma và code 6 hàng; glossy tắt có viền rãnh border-primary và chấm bg-quaternary theo Figma): `size` sm · md · lg (rãnh 36 × 20, 44 × 24, 52 × 28), `variant` default · ultra (viền border-control, ký hiệu I/O) · glossy (núm có viền, chấm khi bật), `icon` trong núm; lỗi bật nền error-solid; nhãn, mô tả, lỗi bằng Field ngang (Switch md, lg cách chữ 12).
 - **Context menu** Aligned (`@healing/context-menu`): `ContextMenu` (`size` sm · md), `ContextMenuTrigger`, `ContextMenuContent` (mở tại con trỏ, khung như Menu); phần con là bí danh của Menu (`ContextMenuItem` tone danger, CheckboxItem, RadioGroup, RadioItem, Group, Label, Separator, Shortcut, Sub). **Menu**: thêm export `MENU_CONTENT_CLASS`, `MenuSizeContext` (không đổi API cũ).
 - **Docs site**: ảnh Open Graph (ảnh xem trước khi chia sẻ link) có logo Healing UI, `metadataBase` là healing-ui.vercel.app, thẻ Twitter ảnh lớn.
 - **Input group**: Select đặt trong `InputGroupAddon` tự bỏ viền, nền, bóng (Figma leading-dropdown, trailing-dropdown, phone-number); phím focus vào Select thì khung viền brand. Ví dụ mới: Dropdown (mã vùng, đơn vị tiền), Help icon (Tooltip). Không đổi API.

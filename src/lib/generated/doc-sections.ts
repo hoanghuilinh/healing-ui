@@ -1966,6 +1966,102 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Đổi chữ"
   },
   {
+    "page": "Switch",
+    "href": "/docs/components/switch",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Switch",
+    "href": "/docs/components/switch",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Switch",
+    "href": "/docs/components/switch",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Switch",
+    "href": "/docs/components/switch",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Switch",
+    "href": "/docs/components/switch",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Switch",
+    "href": "/docs/components/switch",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Switch",
+    "href": "/docs/components/switch",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Switch",
+    "href": "/docs/components/switch",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Switch",
+    "href": "/docs/components/switch",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Switch",
+    "href": "/docs/components/switch",
+    "id": "states",
+    "title": "Tắt, bật"
+  },
+  {
+    "page": "Switch",
+    "href": "/docs/components/switch",
+    "id": "size",
+    "title": "Size"
+  },
+  {
+    "page": "Switch",
+    "href": "/docs/components/switch",
+    "id": "variant",
+    "title": "Kiểu"
+  },
+  {
+    "page": "Switch",
+    "href": "/docs/components/switch",
+    "id": "icon",
+    "title": "Icon trong núm"
+  },
+  {
+    "page": "Switch",
+    "href": "/docs/components/switch",
+    "id": "description",
+    "title": "Có mô tả"
+  },
+  {
+    "page": "Switch",
+    "href": "/docs/components/switch",
+    "id": "trailing",
+    "title": "Dòng cài đặt"
+  },
+  {
+    "page": "Switch",
+    "href": "/docs/components/switch",
+    "id": "disabled-invalid",
+    "title": "Khoá và lỗi"
+  },
+  {
     "page": "Textarea",
     "href": "/docs/components/textarea",
     "id": "installation",

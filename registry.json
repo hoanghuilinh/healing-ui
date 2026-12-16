@@ -348,6 +348,27 @@
       ]
     },
     {
+      "name": "switch",
+      "type": "registry:ui",
+      "title": "Switch",
+      "description": "Công tắc bật tắt có hiệu lực ngay: size sm, md, lg (rãnh 36, 44, 52 px), variant default, ultra (ký hiệu I/O), glossy, icon trong núm; lỗi qua aria-invalid hoặc Field; nhãn đặt bằng Field ngang.",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/switch",
+      "files": [
+        {
+          "path": "registry/healing/ui/switch.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "checkbox",
       "type": "registry:ui",
       "title": "Checkbox",

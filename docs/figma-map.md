@@ -145,7 +145,7 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
-| 3 | Switch | [1102:4208](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1102-4208) | registry/healing/ui/switch.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 3 | Switch | [1102:4208](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1102-4208) | registry/healing/ui/switch.tsx | Xong ([bảng](mapping/switch.md)) | Chưa (chờ CS: dòng Code; FB-64) | Xong | Stable | type là prop variant; text, controlPosition là Field ngang; icon trong núm |
 | 3 | Switch card | [17128:16341](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17128-16341) | registry/healing/ui/switch-card.tsx | Chưa | Chưa | Chưa | Planned |  |
 
 ### Trang Slider ([1086:1423](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1086-1423))

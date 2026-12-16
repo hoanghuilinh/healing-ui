@@ -78,6 +78,13 @@ export const CHECKBOX_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ['<Field orientation="horizontal"><Checkbox /><FieldLabel /></Field>', '<Field orientation="horizontal"><Checkbox /><FieldLabel /></Field>', "Giống nhau; ô tự canh dòng nhãn đầu khi có FieldContent"],
 ]
 
+export const SWITCH_SHADCN_MAP: readonly ShadcnMapRow[] = [
+  ['<Switch size="sm" />', '<Switch size="sm" />', "Có size sm, md, lg (rãnh 36, 44, 52 px) theo Figma; shadcn sm, default"],
+  ["(không có)", '<Switch variant="ultra" />', "Figma type: ultra (viền đậm, ký hiệu I/O), glossy"],
+  ["(không có)", "<Switch icon={<BellIcon />} />", "Figma showIcon: icon trong núm"],
+  ['<Field orientation="horizontal"><Switch /><FieldLabel /></Field>', '<Field orientation="horizontal"><Switch /><FieldLabel /></Field>', "Giống nhau"],
+]
+
 export const KBD_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ["<Kbd>⌘</Kbd>", "<Kbd>⌘</Kbd>", "Ký hiệu tự có tên đọc (Command)"],
   ["<KbdGroup>…</KbdGroup>", '<KbdGroup size="md">…</KbdGroup>', "Có size sm, md truyền xuống các Kbd"],

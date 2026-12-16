@@ -42,7 +42,12 @@ const SAMPLES: Record<string, { name: string; jsx: string }> = {
     jsx: '<StatusBadge status="in-progress" />',
   },
   dot: { name: "Dot", jsx: '<Dot color="success" variant="highlighted" />' },
+  switch: { name: "Switch", jsx: '<Switch aria-label="Email" variant="ultra" defaultChecked />' },
 }
+
+// Tên biến cho import namespace: camelCase + "Module" để không trùng từ khoá JS (switch, default...).
+const moduleIdent = (name: string) =>
+  `${name.replace(/-(\w)/g, (_, c: string) => c.toUpperCase())}Module`
 
 type Item = { name: string; type: string }
 const items: Item[] = JSON.parse(
@@ -148,14 +153,12 @@ try {
   const lines = ui.map((i) =>
     SAMPLES[i.name]
       ? `import { ${SAMPLES[i.name].name} } from "@/components/ui/${i.name}"`
-      : `import * as ${i.name.replace(/-(\w)/g, (_, c: string) => c.toUpperCase())} from "@/components/ui/${i.name}"`
+      : `import * as ${moduleIdent(i.name)} from "@/components/ui/${i.name}"`
   )
   const body = ui
     .filter((i) => SAMPLES[i.name])
     .map((i) => `      ${SAMPLES[i.name].jsx}`)
-  const extra = missing.map(
-    (n) => `void ${n.replace(/-(\w)/g, (_, c: string) => c.toUpperCase())}`
-  )
+  const extra = missing.map((n) => `void ${moduleIdent(n)}`)
   writeFileSync(
     join(app, "app", "page.tsx"),
     `${lines.join("\n")}\n\n${extra.join("\n")}\n\nexport default function Page() {\n  return (\n    <main>\n${body.join("\n")}\n    </main>\n  )\n}\n`
