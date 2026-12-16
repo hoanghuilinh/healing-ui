@@ -4,6 +4,84 @@ export type DocSection = { page: string; href: string; id: string; title: string
 
 export const DOC_SECTIONS: readonly DocSection[] = [
   {
+    "page": "Accordion",
+    "href": "/docs/components/accordion",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Accordion",
+    "href": "/docs/components/accordion",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Accordion",
+    "href": "/docs/components/accordion",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Accordion",
+    "href": "/docs/components/accordion",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Accordion",
+    "href": "/docs/components/accordion",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Accordion",
+    "href": "/docs/components/accordion",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Accordion",
+    "href": "/docs/components/accordion",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Accordion",
+    "href": "/docs/components/accordion",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Accordion",
+    "href": "/docs/components/accordion",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Accordion",
+    "href": "/docs/components/accordion",
+    "id": "type",
+    "title": "Type"
+  },
+  {
+    "page": "Accordion",
+    "href": "/docs/components/accordion",
+    "id": "size",
+    "title": "Size"
+  },
+  {
+    "page": "Accordion",
+    "href": "/docs/components/accordion",
+    "id": "icon",
+    "title": "Icon đầu và hành động"
+  },
+  {
+    "page": "Accordion",
+    "href": "/docs/components/accordion",
+    "id": "disabled",
+    "title": "Disabled"
+  },
+  {
     "page": "Alert",
     "href": "/docs/components/alert",
     "id": "installation",

@@ -771,6 +771,27 @@
       ]
     },
     {
+      "name": "accordion",
+      "type": "registry:ui",
+      "title": "Accordion",
+      "description": "Nhóm mục mở, đóng (Base UI Accordion, APG Accordion): type divider, card, filled; size sm, md, lg; AccordionTrigger có icon đầu và headingLevel; nội dung trượt chiều cao.",
+      "dependencies": [
+        "@base-ui/react",
+        "@healing-icons/react"
+      ],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/accordion",
+      "files": [
+        {
+          "path": "registry/healing/ui/accordion.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "button",
       "type": "registry:ui",
       "title": "Button",
