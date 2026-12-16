@@ -828,6 +828,12 @@ export const DOC_SECTIONS: readonly DocSection[] = [
   {
     "page": "Dialog",
     "href": "/docs/components/dialog",
+    "id": "icon",
+    "title": "Có Featured icon"
+  },
+  {
+    "page": "Dialog",
+    "href": "/docs/components/dialog",
     "id": "scroll",
     "title": "Nội dung dài"
   },
