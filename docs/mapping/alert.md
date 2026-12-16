@@ -1,0 +1,32 @@
+# Alert: ánh xạ Figma, shadcn và code
+
+Đọc [Alert 1130:81134](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1130-81134) (40 biến thể: `intent` neutral · information · error · warning · success, `style` stroke · lighter, `layout` floating · full-width, `breakpoint` desktop · mobile; `showIcon`, `showTitle`, `showDescription`, `showActions`, `showClose`, `showContent`, slot `content`, `icon`) và shadcn Alert bản Base UI ngày 16/12/2026. Claude tự duyệt theo A13.
+
+## Đo từ Figma
+
+- floating desktop: hàng ngang padding 16, cách 12, bo 12. Icon, khối chữ (tiêu đề và mô tả cách 4, rồi hàng Link cách 12), nút X Close button sm (36) bên phải.
+- floating mobile: cột cách 12; hàng đầu icon và nút X, rồi chữ, rồi Link.
+- stroke: nền bg-primary_alt, viền border-primary, shadow-xs; Featured icon md outline: neutral gray, information brand, error, warning, success theo tên; icon circle-info, circle-warning, circle-check (nét).
+- lighter: nền bg-secondary (neutral), bg-info-primary, bg-error-primary, bg-warning-primary, bg-success-primary; không viền, không bóng; icon fill 20 màu fg-*-primary (warning là triangle-warning).
+- Chữ: tiêu đề Text sm Semibold text-secondary, mô tả Text sm Regular text-tertiary. Link sm gray (Dismiss), Link sm color (View details).
+- full-width desktop: dải rộng hết, nền bg-primary (stroke) hoặc nền nhạt (lighter), viền dưới; nội dung rộng tối đa 1280, padding 12 / 20; icon cách chữ 8; tiêu đề và mô tả cùng dòng cách 6 (xuống dòng khi hẹp); Link và nút X bên phải cách 8. Mobile: viền trên, icon 20.
+- A11y Figma: error, warning role=alert; còn lại role=status; không tự focus; nút X "Close alert".
+
+## Ánh xạ
+
+| Figma | shadcn | Code | Ghi chú |
+|---|---|---|---|
+| intent | variant default · destructive | `intent` | 5 loại. |
+| style | (không) | `variant` stroke · lighter | style trùng prop style của React (như Close button). |
+| layout | (không) | `layout` floating · full-width | |
+| breakpoint | (không) | (CSS) | Dưới 768 px tự đổi bố cục. |
+| showIcon, icon | icon con tự đặt | `icon` (node hoặc false) | Mặc định icon theo intent. |
+| title, description | `AlertTitle`, `AlertDescription` | `AlertTitle`, `AlertDescription` trong `AlertText` | AlertText cần cho full-width (cùng dòng). |
+| showActions | `AlertAction` | `AlertActions` | Hàng Link. |
+| showClose | (không) | `onClose`, `closeLabel` | |
+| showContent, content | children | children sau AlertText | |
+
+## Khác (có lý do)
+
+- information stroke: Featured icon brand như instance Figma; mô tả set ghi "màu info cố định". Hiện brand và info đều xanh nên nhìn như nhau.
+- full-width mobile: icon 20 trước tiêu đề (như Figma), chữ và Link xếp dọc.

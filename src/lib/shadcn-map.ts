@@ -93,6 +93,14 @@ export const DIALOG_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ["(không có)", '<DialogHeader alignment="center" icon={<Avatar />}>', "Header căn giữa, icon như Figma"],
 ]
 
+export const ALERT_SHADCN_MAP: readonly ShadcnMapRow[] = [
+  ['<Alert variant="destructive">', '<Alert intent="error">', "5 intent theo Figma: neutral, information, error, warning, success"],
+  ["<Alert><InfoIcon />…</Alert>", "<Alert>…</Alert>", "Icon có sẵn theo intent (Featured icon outline hoặc icon fill); icon={false} để ẩn"],
+  ["(không có)", '<Alert variant="lighter" layout="full-width">', "Nền nhạt theo intent; dải sát mép đầu một vùng"],
+  ["<AlertAction><Button /></AlertAction>", "<AlertActions><Link /></AlertActions>", "Hàng Link như Figma (Dismiss, View details)"],
+  ["(tự đặt nút X)", "<Alert onClose={…}>", "Nút X Close button sm, tên Close alert"],
+]
+
 export const ALERT_DIALOG_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ["<AlertDialogMedia><TrashIcon /></AlertDialogMedia>", '<AlertDialogHeader type="error">', "Icon trạng thái Featured icon có sẵn màu, icon theo type (Figma)"],
   ['<AlertDialogContent size="sm">', '<AlertDialogContent alignment="vertical">', "Figma chia theo cách xếp: horizontal (icon trái) và vertical (căn giữa, nút dọc)"],

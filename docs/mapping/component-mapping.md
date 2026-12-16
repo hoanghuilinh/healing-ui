@@ -156,7 +156,7 @@ Viết tắt nguồn tên: **APG** (W3C ARIA Authoring Practices), **sc** (shadc
 
 | shadcn | Healing đề xuất | Alias | Figma hiện tại | Phần con | Biến thể | Trạng thái | Lý do | Nguồn | Phụ thuộc | Ưu tiên |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Alert | Alert | Callout, Inline message | Alert 1130:81134 (intent 5, layout 2) | `Alert`, `AlertTitle`, `AlertDescription`, `AlertAction` | intent 5, style 2, layout 2 | khớp | APG Alert | APG, sc | Featured icon, Button | P1 |
+| Alert | Alert | Callout, Inline message | Alert 1130:81134 (intent 5, layout 2) | `Alert`, `AlertTitle`, `AlertDescription`, `AlertAction` | intent 5, style 2, layout 2 | khớp | APG Alert | APG, sc | Featured icon, Button | Đã có |
 | (không có) | Alert (banner) | System banner, Banner | System banner 13776:57442 (100) | | | trùng | Cùng vai trò Alert full-width (Alert đã có layout full-width): gộp | M3 Banner, ADS Banner | Alert | P2 |
 | (không có) | Promo banner | Announcement bar | Promo banner 1130:89371 | | type 4 | Blocks | Marketing | Figma | Button | Sau |
 | Toast | Toast | Sonner, Snackbar, Notification | Toast 13766:2045 (60), Notification 1135:618, Snackbar 17018:7843 (mobile) | `Toaster`, `toast()` | intent 5, style 4, size 3 | gộp | Notification (có ảnh, nút) và Snackbar cùng vai trò toast (role status): variant | sc (Sonner), M3 Snackbar | Button | P1 |

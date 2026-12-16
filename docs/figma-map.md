@@ -448,7 +448,7 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
-| 6 | Alert | [1130:81134](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1130-81134) | registry/healing/ui/alert.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 6 | Alert | [1130:81134](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1130-81134) | registry/healing/ui/alert.tsx | Xong ([bảng](mapping/alert.md)) | Chưa | Xong | Aligned | style là prop variant; breakpoint tự đổi dưới 768 |
 | 6 | System banner | [13776:57442](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=13776-57442) | registry/healing/ui/system-banner.tsx | Chưa | Chưa | Chưa | Planned |  |
 
 ### Trang Promo banner ([1624:424681](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1624-424681))
