@@ -123,6 +123,7 @@
     { "id": "18273:24635", "name": "Sidebar", "path": "/docs/components/sidebar" },
     { "id": "1152:89220", "name": "Nav item", "path": "/docs/components/sidebar" },
     { "id": "18951:4074", "name": "Nav sub item", "path": "/docs/components/sidebar" },
-    { "id": "18951:4054", "name": "Nav section header", "path": "/docs/components/sidebar" }
+    { "id": "18951:4054", "name": "Nav section header", "path": "/docs/components/sidebar" },
+    { "id": "17072:2931", "name": "Meter", "path": "/docs/components/meter" }
   ]
 }

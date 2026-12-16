@@ -123,6 +123,10 @@ const SAMPLES: Record<string, { name: string; jsx: string }> = {
     name: "Sidebar, SidebarContent, SidebarInset, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarProvider, SidebarTrigger",
     jsx: '<SidebarProvider><Sidebar><SidebarContent><SidebarMenu><SidebarMenuItem><SidebarMenuButton isActive><span>Tổng quan</span></SidebarMenuButton></SidebarMenuItem></SidebarMenu></SidebarContent></Sidebar><SidebarInset><SidebarTrigger /></SidebarInset></SidebarProvider>',
   },
+  meter: {
+    name: "Meter",
+    jsx: '<Meter label="Sức khoẻ" value={82} target={60} />',
+  },
   tag: {
     name: "Tag, TagGroup",
     jsx: '<TagGroup aria-label="Kỹ năng"><Tag>Figma</Tag><Tag count={3}>Thiết kế</Tag></TagGroup>',
