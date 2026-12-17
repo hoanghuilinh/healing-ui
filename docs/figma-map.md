@@ -692,7 +692,7 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
 | 8 | Mobile dialog | [18924:12955](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18924-12955) | registry/healing/ui/alert-dialog.tsx | Có ([bảng](mapping/alert-dialog.md)) | Có | Có | Stable | Alert dialog alignment mobile-stacked, mobile-inline; CS-156 |
-| 8 | Mobile footer | [14411:16140](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=14411-16140) | registry/healing/ui/mobile-footer.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 8 | Mobile footer | [14411:16140](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=14411-16140) | registry/healing/ui/dialog.tsx (DialogFooter variant="mobile") | Xong ([bảng](mapping/dialog.md)) | Xong (CS-161: dòng Code) | Xong | Stable | Gộp vào Dialog; test đo cao 77, 105, 133; ví dụ #mobile-footer |
 
 ### Trang Mobile menu ([17005:30](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17005-30))
 

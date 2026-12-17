@@ -33,3 +33,18 @@ Nguồn: shadcn bản Base UI (`dialog.tsx`: Dialog, DialogTrigger, DialogPortal
 ## Lên Stable (17/12/2026)
 
 Trang so Figma và code (Dialog header left, center, inline, back; Dialog footer 6 type): https://claude.ai/artifact/CNcpuDM3m1fQaznQdQ8FAt. Thêm alignment inline, onBack, DialogFooterLeading. Lệch còn lại: khử răng cưa chữ; code chừa phải 56 cho nút X ở mọi alignment. Chưa làm: aside (ít dùng). Claude tự duyệt theo A13.
+
+## Mobile footer (18/12/2026)
+
+Claude tự duyệt theo A13. Figma Mobile footer 14411:16140 gộp vào `DialogFooter variant="mobile"` (bảng mapping đã ghi ở dòng Dialog).
+
+| Figma | Code | Ghi chú |
+|---|---|---|
+| type basic, danger | `variant="mobile"` + Button lg (danger: `tone="danger"`) | padding 16, khe 12, canh phải, luôn một hàng |
+| type checkbox, toggle, information, stepper, link-button | `DialogFooterLeading` đầu tiên | Phần trái luôn bên trái (không xuống dòng như Modal) |
+| type summary | `DialogFooterLeading` cột: nhãn Text sm text-tertiary, giá Text lg Semibold | Đọc kèm nhãn (Tổng cộng, 1.250.000 ₫) |
+| type stretch, information-vertical, legal | `orientation="stretch"` | Nút chia đều; phần trái nằm trên, rộng hết |
+| type vertical | `orientation="vertical"` | Nút chính trên cùng |
+| material solid, glass | `material` | glass: alpha-white-80, backdrop-blur-lg, shadow-lg |
+| showDivider | `divider` | |
+| (đáy) | `pb-[max(16px, safe-area)]` | Chừa home indicator |
