@@ -1,0 +1,189 @@
+{
+ "component": "Alert",
+ "figmaSet": "1130:81134",
+ "rows": [
+  {
+   "id": "stroke-neutral",
+   "label": "neutral, stroke, floating, desktop",
+   "note": "Khớp khung, màu Featured icon, chữ và Link. Đã sửa: Figma vẽ viền phía trong nên khung cao 108; code trước cao 110 (viền cộng thêm ngoài đệm 16), nay floating stroke bớt 1 px đệm để mép tới nội dung vẫn 16.",
+   "variants": [
+    {
+     "intent": "neutral",
+     "style": "stroke",
+     "layout": "floating",
+     "breakpoint": "desktop"
+    }
+   ]
+  },
+  {
+   "id": "stroke-information",
+   "label": "information, stroke, floating, desktop",
+   "note": "Khớp khung, màu Featured icon, chữ và Link. Đã sửa: Figma vẽ viền phía trong nên khung cao 108; code trước cao 110 (viền cộng thêm ngoài đệm 16), nay floating stroke bớt 1 px đệm để mép tới nội dung vẫn 16.",
+   "variants": [
+    {
+     "intent": "information",
+     "style": "stroke",
+     "layout": "floating",
+     "breakpoint": "desktop"
+    }
+   ]
+  },
+  {
+   "id": "stroke-error",
+   "label": "error, stroke, floating, desktop",
+   "note": "Khớp khung, màu Featured icon, chữ và Link. Đã sửa: Figma vẽ viền phía trong nên khung cao 108; code trước cao 110 (viền cộng thêm ngoài đệm 16), nay floating stroke bớt 1 px đệm để mép tới nội dung vẫn 16.",
+   "variants": [
+    {
+     "intent": "error",
+     "style": "stroke",
+     "layout": "floating",
+     "breakpoint": "desktop"
+    }
+   ]
+  },
+  {
+   "id": "stroke-warning",
+   "label": "warning, stroke, floating, desktop",
+   "note": "Khớp khung, màu Featured icon, chữ và Link. Đã sửa: Figma vẽ viền phía trong nên khung cao 108; code trước cao 110 (viền cộng thêm ngoài đệm 16), nay floating stroke bớt 1 px đệm để mép tới nội dung vẫn 16.",
+   "variants": [
+    {
+     "intent": "warning",
+     "style": "stroke",
+     "layout": "floating",
+     "breakpoint": "desktop"
+    }
+   ]
+  },
+  {
+   "id": "stroke-success",
+   "label": "success, stroke, floating, desktop",
+   "note": "Khớp khung, màu Featured icon, chữ và Link. Đã sửa: Figma vẽ viền phía trong nên khung cao 108; code trước cao 110 (viền cộng thêm ngoài đệm 16), nay floating stroke bớt 1 px đệm để mép tới nội dung vẫn 16.",
+   "variants": [
+    {
+     "intent": "success",
+     "style": "stroke",
+     "layout": "floating",
+     "breakpoint": "desktop"
+    }
+   ]
+  },
+  {
+   "id": "lighter-neutral",
+   "label": "neutral, lighter, floating, desktop",
+   "note": "Khớp từng px khung (cao 108, đệm 16, không viền); icon fill 20 theo intent, nền nhạt theo intent. Lệch còn lại chỉ ở khử răng cưa chữ.",
+   "variants": [
+    {
+     "intent": "neutral",
+     "style": "lighter",
+     "layout": "floating",
+     "breakpoint": "desktop"
+    }
+   ]
+  },
+  {
+   "id": "lighter-information",
+   "label": "information, lighter, floating, desktop",
+   "note": "Khớp từng px khung (cao 108, đệm 16, không viền); icon fill 20 theo intent, nền nhạt theo intent. Lệch còn lại chỉ ở khử răng cưa chữ.",
+   "variants": [
+    {
+     "intent": "information",
+     "style": "lighter",
+     "layout": "floating",
+     "breakpoint": "desktop"
+    }
+   ]
+  },
+  {
+   "id": "lighter-error",
+   "label": "error, lighter, floating, desktop",
+   "note": "Khớp từng px khung (cao 108, đệm 16, không viền); icon fill 20 theo intent, nền nhạt theo intent. Lệch còn lại chỉ ở khử răng cưa chữ.",
+   "variants": [
+    {
+     "intent": "error",
+     "style": "lighter",
+     "layout": "floating",
+     "breakpoint": "desktop"
+    }
+   ]
+  },
+  {
+   "id": "lighter-warning",
+   "label": "warning, lighter, floating, desktop",
+   "note": "Khớp từng px khung (cao 108, đệm 16, không viền); icon fill 20 theo intent, nền nhạt theo intent. Lệch còn lại chỉ ở khử răng cưa chữ.",
+   "variants": [
+    {
+     "intent": "warning",
+     "style": "lighter",
+     "layout": "floating",
+     "breakpoint": "desktop"
+    }
+   ]
+  },
+  {
+   "id": "lighter-success",
+   "label": "success, lighter, floating, desktop",
+   "note": "Khớp từng px khung (cao 108, đệm 16, không viền); icon fill 20 theo intent, nền nhạt theo intent. Lệch còn lại chỉ ở khử răng cưa chữ.",
+   "variants": [
+    {
+     "intent": "success",
+     "style": "lighter",
+     "layout": "floating",
+     "breakpoint": "desktop"
+    }
+   ]
+  },
+  {
+   "id": "full-stroke-neutral",
+   "label": "neutral, stroke, full-width, desktop",
+   "note": "Đã sửa hai chỗ: đường kẻ đáy 1 px nằm trong khung (trước cộng thêm thành 65), và Featured icon cách chữ 16 như Figma (trước 8). Mô tả lệch 1 đến 2 px theo chiều ngang do bề rộng chữ Title (Figma khung chữ cố định 31).",
+   "variants": [
+    {
+     "intent": "neutral",
+     "style": "stroke",
+     "layout": "full-width",
+     "breakpoint": "desktop"
+    }
+   ]
+  },
+  {
+   "id": "full-stroke-error",
+   "label": "error, stroke, full-width, desktop",
+   "note": "Đã sửa hai chỗ: đường kẻ đáy 1 px nằm trong khung (trước cộng thêm thành 65), và Featured icon cách chữ 16 như Figma (trước 8). Mô tả lệch 1 đến 2 px theo chiều ngang do bề rộng chữ Title (Figma khung chữ cố định 31).",
+   "variants": [
+    {
+     "intent": "error",
+     "style": "stroke",
+     "layout": "full-width",
+     "breakpoint": "desktop"
+    }
+   ]
+  },
+  {
+   "id": "full-lighter-neutral",
+   "label": "neutral, lighter, full-width, desktop",
+   "note": "Đã sửa: Figma lighter full-width không có viền, code trước kẻ đường đáy cho cả hai kiểu; nay chỉ stroke có. Cao 60, khớp.",
+   "variants": [
+    {
+     "intent": "neutral",
+     "style": "lighter",
+     "layout": "full-width",
+     "breakpoint": "desktop"
+    }
+   ]
+  },
+  {
+   "id": "full-lighter-success",
+   "label": "success, lighter, full-width, desktop",
+   "note": "Đã sửa: Figma lighter full-width không có viền, code trước kẻ đường đáy cho cả hai kiểu; nay chỉ stroke có. Cao 60, khớp.",
+   "variants": [
+    {
+     "intent": "success",
+     "style": "lighter",
+     "layout": "full-width",
+     "breakpoint": "desktop"
+    }
+   ]
+  }
+ ],
+ "questions": []
+}

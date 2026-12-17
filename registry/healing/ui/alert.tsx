@@ -16,6 +16,7 @@ import { FeaturedIcon, type FeaturedIconColor } from "@/registry/healing/ui/feat
 // Alert theo Figma Alert 1130:81134 (docs/mapping/alert.md, Claude tự duyệt theo A13, 16/12/2026).
 // floating: khung bo 12, padding 16, icon cách chữ 12; dưới 768 px icon và nút X một hàng, chữ xuống dưới.
 // full-width: dải sát mép, không bo, nội dung giữa rộng tối đa 1280, padding 12 / 20; tiêu đề và mô tả cùng dòng.
+// Figma: full-width stroke icon cách chữ 16 (lighter 8).
 // stroke: nền bg-primary_alt, viền border-primary, shadow-xs, Featured icon outline md; lighter: nền nhạt theo intent, icon fill 20.
 
 type AlertIntent = "neutral" | "information" | "error" | "warning" | "success"
@@ -213,7 +214,7 @@ function Alert({
   const iconNode =
     icon === false ? null : stroke ? (
       <>
-        <FeaturedIcon type="outline" color={t.color} className={cn(full && "max-tablet:hidden")}>
+        <FeaturedIcon type="outline" color={t.color} className={cn(full && "max-tablet:hidden tablet:mr-md")}>
           {glyph ?? t.outline}
         </FeaturedIcon>
         {full ? (
@@ -242,7 +243,15 @@ function Alert({
         className={cn(
           "text-sm",
           stroke ? (full ? "bg-primary" : "border border-primary bg-primary-alt shadow-xs") : t.bg,
-          full ? "w-full border-t border-primary tablet:border-t-0 tablet:border-b" : "rounded-xl p-2xl",
+          // Figma vẽ viền phía trong (cao 108, 64, 60): full-width kẻ đường 1 px bằng ::after, floating stroke bớt 1 px đệm bù viền.
+          full
+            ? cn(
+                "relative w-full",
+                // lighter full-width: Figma không có viền.
+                stroke &&
+                  "after:pointer-events-none after:absolute after:inset-x-0 after:top-0 after:h-px after:bg-(--color-border-primary) tablet:after:top-auto tablet:after:bottom-0"
+              )
+            : cn("rounded-xl", stroke ? "p-[calc(var(--spacing-2xl)-1px)]" : "p-2xl"),
           !full && "grid grid-cols-[minmax(0,1fr)_auto] gap-xl tablet:grid-cols-[auto_minmax(0,1fr)_auto]",
           className
         )}

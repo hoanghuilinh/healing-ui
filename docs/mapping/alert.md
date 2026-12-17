@@ -43,3 +43,7 @@
 | Primary action | `AlertActions` + `Link` | Link hierarchy white trên filled, dark; gray trên light, lighter, stroke |
 | breakpoint mobile | dưới 768 px tự xếp dọc | md cao 114 với chữ mẫu; sm chỉ tiêu đề một dòng |
 | showClose | `onClose` | Close button dark-background trên filled, dark |
+
+## Lên Stable (17/12/2026)
+
+Trang so Figma và code (14 hàng desktop: floating stroke, lighter 5 intent; full-width stroke, lighter): https://claude.ai/artifact/MLKVDZRy6j3azHCUqN8snX. Sửa code: Figma vẽ viền phía trong nên floating stroke cao 108 (code trước 110) và full-width cao 64, 60 (code trước 65, 61): floating stroke bớt 1 px đệm, full-width kẻ đường 1 px bằng ::after; lighter full-width bỏ đường kẻ (Figma không có); full-width stroke Featured icon cách chữ 16 (trước 8). Lệch còn lại: mô tả full-width lệch 1 đến 2 px ngang do bề rộng chữ Title. Breakpoint mobile và layout banner không có trên trang so (bố cục theo media query; banner đã đo ở tests/alert.spec.ts). Claude tự duyệt theo A13.
