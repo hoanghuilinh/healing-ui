@@ -48,3 +48,18 @@ Claude tự duyệt theo A13 (17/12/2026). Nguồn: Figma Sidebar (18273:24635),
 Claude tự duyệt theo A13. Trang so Figma và code: Nav item và khung Sidebar https://claude.ai/artifact/De73qz9rXSJMBRAUkxZgFg; Nav sub item https://claude.ai/artifact/Pu6W7GY6PKGzHkU3KK941H
 - Sửa: mục đang chọn icon fg-secondary như Figma (trước fg-quaternary); chân thanh đệm dưới 20, bỏ đệm trên (thu gọn dưới 16).
 - Khớp: Nav item sm, md, hover, focus, badge, chỉ icon; Nav sub item; đầu thanh, nội dung.
+
+## Nav item (vertical) (17/12/2026)
+
+`SidebarRailButton` theo [Nav item (vertical) 14402:182579](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=14402-182579) (current, state, surface, style; showText). Claude tự duyệt theo A13; Figma CS-145.
+
+| Figma | Code | Ghi chú |
+|---|---|---|
+| style full-active | `variant="full"` | ô đệm 8 bo 8, icon 20; hover bg-primary_hover; current bg-tertiary |
+| style icon-active | `variant="icon"` | khung icon 40 bo 8, icon 24; current khung bg-primary bóng xs skeuomorphic |
+| surface white, gray-lighter | (nền của rail) | không là prop: full đặt trên nền trắng, icon trên nền xám |
+| current | `isActive` | chữ Semibold text-primary; liên kết thì aria-current |
+| showText | `hideLabel` | false trong Figma là hideLabel; nhãn vẫn là tên đọc |
+| label, icon | children, `icon` | nhãn Text xs, cắt một dòng |
+
+Style icon-active trong Figma trước đây không đổi gì khi hover; CS-145 tô khung icon bg-primary_hover như code (FB-87). Icon mục hiện tại giữ fg-quaternary như Figma.

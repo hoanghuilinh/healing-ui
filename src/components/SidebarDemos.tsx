@@ -33,6 +33,7 @@ import {
   SidebarMenuSubButton,
   SidebarMenuSubItem,
   SidebarProvider,
+  SidebarRailButton,
   SidebarSeparator,
   SidebarTrigger,
   useSidebar,
@@ -222,5 +223,38 @@ export function SidebarSlimDemo() {
       </Sidebar>
       <Main title="Tổng quan" />
     </SidebarProvider>
+  )
+}
+
+const RAIL = [
+  { id: "home", label: "Trang chủ", icon: <HouseIcon /> },
+  { id: "inbox", label: "Hộp thư", icon: <InboxIcon /> },
+  { id: "calendar", label: "Lịch", icon: <CalendarIcon /> },
+  { id: "reports", label: "Báo cáo", icon: <ChartBarIcon /> },
+] as const
+
+/** Rail dọc (Figma Nav item (vertical)): full trên nền trắng, icon trên rail nền xám. */
+export function SidebarRailDemo() {
+  const [active, setActive] = React.useState("home")
+  return (
+    <div className="flex gap-4xl">
+      {(["full", "icon"] as const).map((variant) => (
+        <nav
+          key={variant}
+          aria-label={variant === "full" ? "Rail nền trắng" : "Rail nền xám"}
+          className={variant === "full" ? "w-25 rounded-xl border border-secondary bg-primary p-md" : "w-22 rounded-xl bg-secondary p-md"}
+        >
+          <SidebarMenu className="gap-md">
+            {RAIL.map((r) => (
+              <SidebarMenuItem key={r.id}>
+                <SidebarRailButton variant={variant} icon={r.icon} isActive={active === r.id} onClick={() => setActive(r.id)}>
+                  {r.label}
+                </SidebarRailButton>
+              </SidebarMenuItem>
+            ))}
+          </SidebarMenu>
+        </nav>
+      ))}
+    </div>
   )
 }
