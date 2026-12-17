@@ -145,5 +145,12 @@
     }
    ]
   }
+ ],
+ "effects": [
+  {
+   "id": "glass-blur",
+   "label": "glass: blur nền",
+   "note": "style glass làm mờ nội dung phía sau (backdrop-blur-lg) cùng shadow-lg; ảnh so đặt trên nền trắng nên không thấy blur, xem trang docs mục Style (nền màu)."
+  }
  ]
 }
