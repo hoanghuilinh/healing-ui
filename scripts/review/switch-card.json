@@ -1,0 +1,107 @@
+{
+ "component": "Switch card",
+ "figmaSet": "17128:16341",
+ "hoverSelector": "[data-slot=choice-card] [role=switch]",
+ "rows": [
+  {
+   "id": "sm",
+   "label": "sm tắt, bật",
+   "note": "Khớp: đệm 16, nhãn Title Subtext và mô tả Text sm, Switch sm 36×20 bên phải cách chữ 12; bật thì viền border-brand 2. Lệch còn lại là khử răng cưa chữ.",
+   "variants": [
+    {
+     "checked": "false",
+     "size": "sm",
+     "type": "switch",
+     "state": "default",
+     "breakpoint": "desktop"
+    },
+    {
+     "checked": "true",
+     "size": "sm",
+     "type": "switch",
+     "state": "default",
+     "breakpoint": "desktop"
+    }
+   ]
+  },
+  {
+   "id": "md",
+   "label": "md tắt, bật",
+   "note": "Khớp: chữ Text md, Switch md 44×24.",
+   "variants": [
+    {
+     "checked": "false",
+     "size": "md",
+     "type": "switch",
+     "state": "default",
+     "breakpoint": "desktop"
+    },
+    {
+     "checked": "true",
+     "size": "md",
+     "type": "switch",
+     "state": "default",
+     "breakpoint": "desktop"
+    }
+   ]
+  },
+  {
+   "id": "hover",
+   "label": "hover sm tắt, bật",
+   "note": "Khớp: Switch đổi màu hover.",
+   "hover": true,
+   "variants": [
+    {
+     "checked": "false",
+     "size": "sm",
+     "type": "switch",
+     "state": "hover",
+     "breakpoint": "desktop"
+    },
+    {
+     "checked": "true",
+     "size": "sm",
+     "type": "switch",
+     "state": "hover",
+     "breakpoint": "desktop"
+    }
+   ]
+  },
+  {
+   "id": "focused",
+   "label": "focus sm tắt",
+   "note": "Khớp: vòng focus quanh thẻ (2 trắng, 4 brand) và vòng focus của Switch. Trang ép focus lên Switch (thẻ không nhận focus).",
+   "focus": true,
+   "variants": [
+    {
+     "checked": "false",
+     "size": "sm",
+     "type": "switch",
+     "state": "focused",
+     "breakpoint": "desktop"
+    }
+   ]
+  },
+  {
+   "id": "disabled",
+   "label": "disabled sm tắt, bật",
+   "note": "Khớp: nền bg-disabled_subtle, Switch mờ; bật thì Switch brand nhạt.",
+   "variants": [
+    {
+     "checked": "false",
+     "size": "sm",
+     "type": "switch",
+     "state": "disabled",
+     "breakpoint": "desktop"
+    },
+    {
+     "checked": "true",
+     "size": "sm",
+     "type": "switch",
+     "state": "disabled",
+     "breakpoint": "desktop"
+    }
+   ]
+  }
+ ]
+}
