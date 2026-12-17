@@ -23,6 +23,13 @@ test("Message: số đo Figma, góc vuông phía người gửi, trạng thái, 
   expect(await sent.locator("[data-slot=message-body]").evaluate((el) => getComputedStyle(el).borderTopRightRadius)).toBe("0px")
   await expect(sent.getByRole("img", { name: "Đã xem" })).toBeVisible()
   await expect(sent.locator("blockquote")).toContainText("Màn hình thanh toán")
+  // Khung trích nền ngược với khung tin: tin gửi (bg-primary) thì trích bg-secondary.
+  const bgs = await sent.evaluate((el) => [
+    getComputedStyle(el.querySelector("[data-slot=message-body]")!).backgroundColor,
+    getComputedStyle(el.querySelector("blockquote")!).backgroundColor,
+  ])
+  expect(bgs[0]).not.toBe(bgs[1])
+  await expect(sent.locator("[data-slot=message-actions]")).toHaveAttribute("data-theme", "dark")
 
   // Cụm thao tác ẩn, hiện khi focus vào trong tin (bàn phím), cao 32.
   const anchor = sent.locator("[data-slot=message-actions-anchor]")

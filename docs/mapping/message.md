@@ -2,7 +2,7 @@
 
 Đọc [Message 1242:996](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1242-996) (type 9 × sent 2 × actionsPanel 2), .Message action panel, .Message action button, .Message status icon. shadcn không có (AI Elements Message là hội thoại với trợ lý, ở Healing là Assistant message).
 
-**Trạng thái: Aligned** (Claude tự duyệt theo A13, 17/12/2026). Figma CS-134. Đợt này: type message, message-reply, writing và actionsPanel; các type tệp, media, liên kết làm đợt sau.
+**Trạng thái: Aligned** (Claude tự duyệt theo A13, 17/12/2026). Figma CS-134. Đợt này: type message, message-reply, writing và actionsPanel; các type tệp, media, liên kết làm đợt sau. Trang so 3 type: https://claude.ai/artifact/KVYt2Nfc6nf15pkHtisJpv (đã sửa cảm xúc canh phải, trích dẫn nền ngược, cụm thao tác ghim tối, ba chấm so le). Lên Stable khi đủ 9 type.
 
 ## Đo từ Figma
 
