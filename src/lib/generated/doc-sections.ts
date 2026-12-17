@@ -6538,6 +6538,72 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Kiểu"
   },
   {
+    "page": "Tour",
+    "href": "/docs/components/tour",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Tour",
+    "href": "/docs/components/tour",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Tour",
+    "href": "/docs/components/tour",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Tour",
+    "href": "/docs/components/tour",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Tour",
+    "href": "/docs/components/tour",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Tour",
+    "href": "/docs/components/tour",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Tour",
+    "href": "/docs/components/tour",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Tour",
+    "href": "/docs/components/tour",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Tour",
+    "href": "/docs/components/tour",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Tour",
+    "href": "/docs/components/tour",
+    "id": "basic",
+    "title": "Ba bước"
+  },
+  {
+    "page": "Tour",
+    "href": "/docs/components/tour",
+    "id": "side",
+    "title": "Cạnh"
+  },
+  {
     "page": "Tree view",
     "href": "/docs/components/tree-view",
     "id": "installation",

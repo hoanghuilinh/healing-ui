@@ -4,10 +4,11 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 
 ## Đang chạy
 
-- Đang gộp chuỗi PR: #118 đến #139 đã merge; #140 Resizable gộp main, chờ CI.
+- Đang gộp chuỗi PR: #118 đến #140 đã merge; #141 Tour gộp main, chờ CI.
 
 ## Chuỗi đã xong
 
+- 17/12/2026: #140 Resizable Aligned, Figma CS-109.
 - 17/12/2026: #139 Tag input Aligned, Figma CS-108.
 - 17/12/2026: #138 Rating scale Aligned, Figma CS-107.
 - 17/12/2026: #137 Tree view Aligned, Figma CS-106.

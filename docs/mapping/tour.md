@@ -1,0 +1,16 @@
+# Tour: bảng ánh xạ
+
+Claude tự duyệt theo A13 (17/12/2026). Nguồn: Figma Tour 17018:4968 (đổi tên từ Coachmark, CS-031); shadcn chưa có; tham khảo Ant Design Tour, Atlassian Spotlight; Base UI Popover.
+
+| Tham khảo | Figma | Code | Ghi chú |
+|---|---|---|---|
+| Ant `steps` | (mỗi frame là một bước) | `steps: { target, title, description, image, side }[]` | Dữ liệu, không lồng component: đổi bước không mất vị trí neo |
+| Ant `placement` | placement top · bottom · left · right | `side` của từng bước | Thiếu chỗ thì Base UI tự lật |
+| Ant `open`, `current`, `onChange`, `onFinish`, `onClose` | (không có) | `open`, `onOpenChange`, `step`, `onStepChange`, `onFinish` | Tên theo quy ước Base UI |
+| (không có) | step "1 of 4" | `showStep`, `labels.step(current, total)` | 12 px, 500, text-tertiary |
+| (không có) | showHeader, showClose | `showClose`; tiêu đề bắt buộc (tên dialog) | CloseButton 3xs |
+| (không có) | showImage | `image` của bước | Khung 140 cao, bo 8, bg-tertiary |
+| (không có) | showFooter: Skip, Back, Next | Skip (tertiary), Back (secondary), Next/Done (primary), size sm | Back ẩn ở bước đầu, Skip ẩn ở bước cuối |
+| Ant `arrow` | Arrow 12×12 | `arrow` mặc định true | Cùng hình mũi tên Popover |
+| Ant `mask` | (không có) | chưa làm | Chờ Figma có thiết kế lớp phủ |
+| [A11y] | dialog không modal, focus vào khung, Esc, Skip trả focus về đích, không tự chuyển | Giống; thêm aria-live đọc "2 of 3", bấm ra ngoài không đóng | |

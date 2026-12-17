@@ -1,0 +1,62 @@
+import { expect, test } from "@playwright/test"
+
+// Hành vi Tour: mở thì focus vào Next, đi tới lui, neo cạnh đích, Esc trả focus về đích, Done gọi onFinish.
+const PAGE = "/docs/components/tour"
+
+test("tour: focus vào Next, đi tới lui, khung 320 neo dưới đích", async ({ page }) => {
+  await page.goto(PAGE)
+  await page.getByRole("button", { name: "Bắt đầu tour" }).click()
+  const tour = page.getByRole("dialog", { name: "Tìm nhanh" })
+  await expect(tour).toBeVisible()
+  await expect(tour).toHaveAccessibleDescription(/Gõ tên đơn/)
+  await expect(tour.getByRole("button", { name: "Next" })).toBeFocused()
+  await expect(tour).toContainText("1 of 3")
+  await expect(tour.getByRole("button", { name: "Back" })).toHaveCount(0)
+  await expect.poll(async () => (await tour.boundingBox())?.width).toBe(320)
+  const target = await page.locator("#tour-search").boundingBox()
+  const box = await tour.boundingBox()
+  expect(box!.y).toBeGreaterThan(target!.y + target!.height)
+
+  await page.keyboard.press("Enter")
+  const step2 = page.getByRole("dialog", { name: "Bộ lọc" })
+  await expect(step2).toContainText("2 of 3")
+  await expect(step2.getByRole("button", { name: "Next" })).toBeFocused()
+  await step2.getByRole("button", { name: "Back" }).click()
+  await expect(page.getByRole("dialog", { name: "Tìm nhanh" })).toBeVisible()
+  await expect(page.getByRole("button", { name: "Next" })).toBeFocused()
+})
+
+test("tour: Esc kết thúc, focus về phần tử đích; bấm ra ngoài không đóng", async ({ page }) => {
+  await page.goto(PAGE)
+  await page.getByRole("button", { name: "Bắt đầu tour" }).click()
+  const tour = page.locator("[data-slot=tour]")
+  await page.getByRole("button", { name: "Next" }).click()
+  await page.mouse.click(5, 5)
+  await expect(tour).toBeVisible()
+  await page.keyboard.press("Escape")
+  await expect(tour).toBeHidden()
+  await expect(page.locator("#tour-filter")).toBeFocused()
+})
+
+test("tour: Done ở bước cuối gọi onFinish, Skip ẩn ở bước cuối", async ({ page }) => {
+  await page.goto(PAGE)
+  await page.getByRole("button", { name: "Bắt đầu tour" }).click()
+  await page.getByRole("button", { name: "Next" }).click()
+  await page.getByRole("button", { name: "Next" }).click()
+  const tour = page.getByRole("dialog", { name: "Xuất dữ liệu" })
+  await expect(tour.getByRole("button", { name: "Skip" })).toHaveCount(0)
+  await tour.getByRole("button", { name: "Done" }).click()
+  await expect(tour).toBeHidden()
+  await expect(page.getByText("Đã xem hết tour.")).toBeVisible()
+})
+
+test("tour: side left đặt khung bên trái đích", async ({ page }) => {
+  await page.goto(PAGE)
+  await page.getByRole("button", { name: "side left" }).click()
+  const tour = page.locator("[data-slot=tour]")
+  await expect(tour).toBeVisible()
+  await expect(tour.locator("[data-slot=tour-arrow]")).toHaveAttribute("data-side", "left")
+  const target = await page.locator("#tour-side-target").boundingBox()
+  const box = await tour.boundingBox()
+  expect(box!.x + box!.width).toBeLessThanOrEqual(target!.x)
+})

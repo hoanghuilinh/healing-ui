@@ -163,6 +163,10 @@ const SAMPLES: Record<string, { name: string; jsx: string }> = {
     name: "ResizableHandle, ResizablePanel, ResizablePanelGroup",
     jsx: '<ResizablePanelGroup><ResizablePanel>A</ResizablePanel><ResizableHandle aria-label="Đổi rộng" /><ResizablePanel>B</ResizablePanel></ResizablePanelGroup>',
   },
+  tour: {
+    name: "Tour",
+    jsx: '<Tour steps={[{ target: "#a", title: "Bước 1" }]} />',
+  },
   tag: {
     name: "Tag, TagGroup",
     jsx: '<TagGroup aria-label="Kỹ năng"><Tag>Figma</Tag><Tag count={3}>Thiết kế</Tag></TagGroup>',
