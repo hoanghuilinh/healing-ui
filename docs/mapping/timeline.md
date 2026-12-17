@@ -15,3 +15,9 @@ Claude tự duyệt theo A13 (17/12/2026). Nguồn: Figma Timeline 17018:2422, T
 | .Timeline marker type, color, size | `TimelineMarker` `type`, `color` (size theo Timeline) | Thêm phần con công khai để thay điểm đánh dấu (`marker`) |
 
 Activity feed: Blocks dựng từ Timeline.
+
+## Lên Stable (17/12/2026)
+
+Claude tự duyệt theo A13. Trang so Figma và code (dọc, ngang sm md, trạng thái): https://claude.ai/artifact/W6p4Xg78HUjbgZT2AorXnL
+- Khớp: mốc dọc sm cao 64, md cao 74; mốc ngang rộng 220; màu theo trạng thái.
+- Giữ có chủ đích: mốc cuối không có đệm dưới 20 (Figma có), để danh sách không thừa khoảng trắng ở đáy.

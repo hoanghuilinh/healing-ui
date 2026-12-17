@@ -4,10 +4,11 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 
 ## Đang chạy
 
-- Đang gộp chuỗi PR: #118 đến #192 đã merge; #193 Metric lên Stable gộp main, chờ CI.
+- Đang gộp chuỗi PR: #118 đến #193 đã merge; #194 Timeline gộp main, chờ CI.
 
 ## Chuỗi đã xong
 
+- 17/12/2026: #193 Metric lên Stable Aligned.
 - 17/12/2026: #192 Meter lên Stable Aligned.
 - 17/12/2026: #191 Code block lên Stable Aligned.
 - 17/12/2026: #190 Table lên Stable Aligned.

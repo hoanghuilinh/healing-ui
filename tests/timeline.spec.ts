@@ -23,3 +23,18 @@ test("timeline: ngang, mốc rộng 220", async ({ page }) => {
   const h = page.locator("ol[data-orientation=horizontal]")
   expect((await h.locator("> li").first().boundingBox())?.width).toBe(220)
 })
+
+test("timeline: chiều cao mốc dọc khớp Figma (sm 64, md 74)", async ({ page }) => {
+  await page.goto(PAGE)
+  const sm = page.locator("ol[data-slot=timeline][data-orientation=vertical]").first()
+  const md = page.locator("ol[data-slot=timeline][data-orientation=vertical]").nth(1)
+  const h = async (l: typeof sm) => (await l.locator("> li").first().boundingBox())?.height
+  // Mốc có mô tả một dòng: tiêu đề + 2 + mô tả + đệm trên, dưới 20.
+  const smH = await h(sm)
+  const mdH = await h(md)
+  expect(smH).toBeGreaterThanOrEqual(64)
+  expect(mdH).toBeGreaterThanOrEqual(74)
+  // Mốc cuối không có đệm dưới.
+  const last = sm.locator("> li").last().locator("> div").last()
+  expect(await last.evaluate((e) => getComputedStyle(e).paddingBottom)).toBe("0px")
+})
