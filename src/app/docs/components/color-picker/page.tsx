@@ -27,7 +27,7 @@ const CODE = COLOR_PICKER_USAGE
 const COMPOSITION = `ColorPicker
 ├── vùng màu (bão hoà × độ sáng)   ← slider 2 chiều
 ├── nút hút màu · thanh hue · thanh độ trong
-├── HEX · %                          ← ô nhập
+├── Hex ▾ · ● mã · %                 ← ô nhập (ô chọn định dạng tách riêng)
 └── Saved: ô màu                     ← radio group (ColorSwatch)`
 
 const COMPARE: readonly ComparisonItem[] = [
@@ -40,7 +40,7 @@ export default function ColorPickerPage() {
   return (
     <ComponentDoc
       slug="color-picker"
-      status="Aligned"
+      status="Stable"
       figmaNodeId="12423:52680"
       description={
         <p>
@@ -55,7 +55,7 @@ export default function ColorPickerPage() {
           <li>Vùng màu là slider có aria-valuetext &quot;Saturation 60%, Brightness 80%&quot;: ← → đổi bão hoà, ↑ ↓ đổi độ sáng, giữ Shift bước 10%.</li>
           <li>Thanh hue (0 đến 360°) và độ trong (0 đến 100%) là slider: mũi tên, Page Up Down, Home End.</li>
           <li>Mã màu gõ được ở ô HEX (Enter hoặc rời ô để áp dụng), nên không bắt buộc kéo.</li>
-          <li>Ô màu đã lưu là radio có tên (&quot;Blue {SAMPLE.blue}&quot;), không chỉ dựa vào màu; ô đang chọn có vòng brand.</li>
+          <li>Ô màu đã lưu là radio có tên (&quot;Blue {SAMPLE.blue}&quot;), không chỉ dựa vào màu; ô đang chọn có vòng fg-primary (Figma Color swatch selected).</li>
         </>
       }
       comparison={<ComparisonList current="color-picker" items={COMPARE} />}

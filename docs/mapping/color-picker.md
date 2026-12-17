@@ -4,14 +4,20 @@ Claude tự duyệt theo A13 (17/12/2026). Nguồn: Figma Color picker 12423:526
 
 | Tham khảo | Figma | Code | Ghi chú |
 |---|---|---|---|
-| Ant `value`, `onChange` | (mã HEX) | `value`, `defaultValue`, `onValueChange` "#RRGGBB(AA)" | Chữ hoa có # như Figma |
+| Ant `value`, `onChange` | (mã HEX) | `value`, `defaultValue`, `onValueChange` "#RRGGBB(AA)" | Giá trị phát ra có #; ô nhập hiện mã không # như Figma (gõ có # vẫn nhận) |
 | Ant `disabledAlpha` | Transparency slider | `alpha` mặc định true | Ô % đi kèm |
 | (không có) | Colorspace 280×280 bo 8, tay nắm 20 | vùng màu vuông, slider 2 chiều | aria-valuetext theo Figma A11y |
 | (không có) | Color slider (hue) cao 12 | thanh hue, slider 0 đến 360° | |
 | (không có) | Icon button hút màu | nút EyeDropper, chỉ khi trình duyệt có | |
 | (không có) | .Color inputs: Select định dạng + HEX + % | `formats` (hex, rgb, hsl), `defaultFormat`: select gốc + HEX hoặc 3 ô số + % | Thêm 17/12/2026 (A13); giá trị phát ra vẫn là hex |
-| Ant `presets` | Saved styles: tiêu đề Saved, Link Add, Color swatch 20 | `swatches`, `swatchesAction` | Radio group, ô chọn có vòng brand |
+| Ant `presets` | Saved styles: tiêu đề Saved, Link Add, Color swatch 20 | `swatches`, `swatchesAction` | Radio group, ô chọn có vòng fg-primary 2 (Figma Selected ring) |
 | (không có) | showTabs (Solid, Gradient, Image) | chưa làm | |
 | (không có) | type minimal-picker | `variant="minimal"` | Thêm 17/12/2026 (A13): rộng 312, đệm 16, không vùng màu, ô HEX có chấm màu |
 | (không có) | type palette-picker, gradient-stops, image-upload, *-swatches, sliders | chưa làm | palette-picker: ô 20 px sát nhau dưới mức 24 × 24 (WCAG 2.5.8), cần Figma đổi trước; gradient, image cần thiết kế API riêng |
 | (không có) | Color swatch | `ColorSwatch` | Ô cờ khi trong suốt, viền trong alpha-black-10 |
+
+## Lên Stable (17/12/2026)
+
+Claude tự duyệt theo A13. Trang so Figma và code: https://claude.ai/artifact/71eDw59hcWRTYHnj9LJsvY
+- Sửa: ô chọn định dạng tách riêng rộng 72, cách nhóm ô mã 12, nhãn "Hex"; ô mã hiện không # và có chấm màu 16 (cả bản đầy đủ); ô % rộng 56, "100%" liền; vòng ô màu đã chọn fg-primary (trước brand); minimal bo 12 (trước 16).
+- Giữ có chủ đích: nút X góc trên của Figma solid-color do khung chứa lo (Popover của Color input); tab Solid, Gradient, Image chưa làm. Figma ghi mã 7F56D9 nhưng tay nắm và ô chọn là 155DFC (dữ liệu mẫu lệch, không ảnh hưởng code).

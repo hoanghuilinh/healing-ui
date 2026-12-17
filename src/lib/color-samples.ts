@@ -10,6 +10,12 @@ export const SAVED_COLORS = [
   { color: "#EA580C", name: "Orange" },
 ]
 
+// Trang duyệt /review/color-picker: màu theo khung Figma solid-color (ô thứ hai Figma trùng ô chọn nên đổi sang màu gần).
+export const REVIEW_PICKER = {
+  value: "#155DFC",
+  swatches: ["#00A63E", "#2B7FFF", "#4F39F6", "#9810FA", "#C800DE", "#E60076", "#E7000B", "#F54900", "#155DFC"],
+}
+
 export const SAMPLE = {
   brand: "#2970FF",
   green: "#16A34A",
