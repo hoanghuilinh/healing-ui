@@ -2,6 +2,10 @@
 
 Thay đổi của component phát hành qua registry `@healing` (cài bằng `npx shadcn add @healing/<tên>`). Component Stable: mọi thay đổi sau đều ghi ở đây (docs/components-plan.md F3).
 
+## 18/12/2026
+
+- **Wheel picker** (mới): `WheelPicker`, `WheelPickerColumn`, `WheelPickerLabel` (Figma Wheel picker, Wheel picker column): bộ chọn kiểu bánh xe iOS; mỗi cột là spinbutton.
+
 ## 17/12/2026
 
 - **Assistant message** (mới): `AssistantConversation`, `AssistantMessage`, `AssistantMessageActions`, `AssistantMessageAction`, `AssistantMessageBranch` (Figma Assistant message, .Message branch): lượt hội thoại với AI; đang gửi, đang nghĩ, lỗi; chuyển phiên bản trả lời.

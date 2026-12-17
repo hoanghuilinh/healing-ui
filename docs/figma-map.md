@@ -718,8 +718,8 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
-| 8 | Wheel picker | [14619:3196](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=14619-3196) | registry/healing/ui/wheel-picker.tsx | Chưa | Chưa | Chưa | Planned |  |
-| 8 | Wheel picker column | [14619:3135](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=14619-3135) | registry/healing/ui/wheel-picker-column.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 8 | Wheel picker | [14619:3196](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=14619-3196) | registry/healing/ui/wheel-picker.tsx | Xong ([bảng](mapping/wheel-picker.md)) | Xong (CS-152: dòng Code, Từ khoá) | Xong | Stable | `WheelPicker`; type là cách ghép cột |
+| 8 | Wheel picker column | [14619:3135](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=14619-3135) | registry/healing/ui/wheel-picker.tsx | Xong ([bảng](mapping/wheel-picker.md)) | Xong (CS-152: dòng Code) | Xong | Stable | `WheelPickerColumn` (spinbutton), `WheelPickerLabel` |
 
 ## 4 · Marketing blocks
 
