@@ -76,7 +76,7 @@ export default function ListPage() {
   return (
     <ComponentDoc
       slug="list"
-      status="Aligned"
+      status="Stable"
       figmaNodeId="15672-121"
       description={
         <p>
