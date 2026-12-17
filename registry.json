@@ -3311,6 +3311,32 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "social-proof-01",
+      "type": "registry:block",
+      "title": "Social proof 01",
+      "description": "Dải logo khách hàng theo Figma Social proof section (full-width): câu dẫn, 6 logo công ty mẫu; theme default, brand.",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#social-proof-01",
+      "files": [
+        {
+          "path": "registry/healing/blocks/social-proof-01/page.tsx",
+          "type": "registry:page",
+          "target": "app/social-proof-01/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/social-proof-01/components/social-proof-section.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/social-proof-01/components/company-logos.ts",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }
