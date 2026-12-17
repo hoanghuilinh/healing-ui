@@ -1544,6 +1544,26 @@
       ]
     },
     {
+      "name": "property-field",
+      "type": "registry:ui",
+      "title": "Property field",
+      "description": "Dòng thuộc tính bản ghi: PropertyField (label, icon, action; cột nhãn 128), PropertyFieldValue (nút mở picker, type text, select, placeholder Empty) và PropertyFieldInput (gõ chữ tại chỗ).",
+      "dependencies": [
+        "@healing-icons/react"
+      ],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/property-field",
+      "files": [
+        {
+          "path": "registry/healing/ui/property-field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "inline-field",
       "type": "registry:ui",
       "title": "Inline field",
