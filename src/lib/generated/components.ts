@@ -115,7 +115,8 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "name": "Attachment",
     "slug": "attachment",
     "aliases": [
-      "File chip"
+      "File chip",
+      "Prompt attachment"
     ],
     "keywords": [
       "attachment chip",
@@ -126,7 +127,7 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     ],
     "category": "AI Elements",
     "group": "ai",
-    "hasPage": false
+    "hasPage": true
   },
   {
     "name": "Audio player",
