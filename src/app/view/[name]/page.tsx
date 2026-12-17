@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 
 import { BLOCKS } from "@/lib/blocks"
+import Settings01 from "@/registry/healing/blocks/settings-01/page"
 import NotFound01 from "@/registry/healing/blocks/not-found-01/page"
 import NotFound02 from "@/registry/healing/blocks/not-found-02/page"
 import AppShell01 from "@/registry/healing/blocks/app-shell-01/page"
@@ -25,6 +26,7 @@ const BLOCK_PAGES: Record<string, React.ComponentType> = {
   "not-found-01": NotFound01,
   "not-found-02": NotFound02,
   "app-shell-01": AppShell01,
+  "settings-01": Settings01,
 }
 
 export const dynamicParams = false
