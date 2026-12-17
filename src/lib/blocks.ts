@@ -230,6 +230,14 @@ export const BLOCKS: readonly Block[] = [
     figma: "1438:267698",
     files: ["registry/healing/blocks/contact-02/page.tsx", "registry/healing/blocks/contact-02/components/contact-form-section.tsx"],
   },
+  {
+    name: "footer-01",
+    title: "Footer 01",
+    description: "Chân trang website: 6 cột liên kết, logo và dòng bản quyền; mobile 3 cột; theme default và brand.",
+    category: "marketing",
+    figma: "1517:334473",
+    files: ["registry/healing/blocks/footer-01/page.tsx", "registry/healing/blocks/footer-01/components/site-footer.tsx"],
+  },
 ]
 
 /** Trang xem riêng của mọi block (test a11y, ảnh chụp). */
