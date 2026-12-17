@@ -1,0 +1,72 @@
+{
+ "component": "Color swatch group",
+ "figmaSet": "18862:8404",
+ "rows": [
+  {
+   "id": "sm-false",
+   "label": "size sm, invalid false",
+   "note": "rộng 320, blue đang chọn.",
+   "variants": [
+    {
+     "size": "sm",
+     "invalid": "false"
+    }
+   ]
+  },
+  {
+   "id": "sm-true",
+   "label": "size sm, invalid true",
+   "note": "rộng 320, blue đang chọn.",
+   "variants": [
+    {
+     "size": "sm",
+     "invalid": "true"
+    }
+   ]
+  },
+  {
+   "id": "md-false",
+   "label": "size md, invalid false",
+   "note": "rộng 320, blue đang chọn.",
+   "variants": [
+    {
+     "size": "md",
+     "invalid": "false"
+    }
+   ]
+  },
+  {
+   "id": "md-true",
+   "label": "size md, invalid true",
+   "note": "rộng 320, blue đang chọn.",
+   "variants": [
+    {
+     "size": "md",
+     "invalid": "true"
+    }
+   ]
+  },
+  {
+   "id": "lg-false",
+   "label": "size lg, invalid false",
+   "note": "rộng 320, blue đang chọn.",
+   "variants": [
+    {
+     "size": "lg",
+     "invalid": "false"
+    }
+   ]
+  },
+  {
+   "id": "lg-true",
+   "label": "size lg, invalid true",
+   "note": "rộng 320, blue đang chọn.",
+   "variants": [
+    {
+     "size": "lg",
+     "invalid": "true"
+    }
+   ]
+  }
+ ]
+}

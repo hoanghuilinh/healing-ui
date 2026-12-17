@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 17/12/2026
 
+- **Color swatch group** (mới): `ColorSwatchGroup`, `ColorSwatchGroupItem` (Figma Color swatch group): hàng ô màu chọn một, size sm, md, lg, nhãn, gợi ý, lỗi.
 - **Time slot** (mới): `TimeSlotGroup`, `TimeSlot` (Figma Time slot, .Time slot group): ô giờ đặt hẹn là radio, theo buổi hoặc cột ngày.
 - **Property field** (mới): `PropertyField`, `PropertyFieldValue`, `PropertyFieldInput` (Figma Property field, .Property value): dòng thuộc tính bản ghi, ô giá trị sửa tại chỗ.
 - **Inline field** (mới): `InlineField` và `InlineFieldInput`, `InlineFieldNumber`, `InlineFieldSelectTrigger`, `InlineFieldColor` (Figma Inline field): ô panel thuộc tính, nhãn trong ô, size xs, sm, md.

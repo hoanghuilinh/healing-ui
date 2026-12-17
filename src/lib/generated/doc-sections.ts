@@ -1972,6 +1972,78 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Minimal"
   },
   {
+    "page": "Color swatch group",
+    "href": "/docs/components/color-swatch-group",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Color swatch group",
+    "href": "/docs/components/color-swatch-group",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Color swatch group",
+    "href": "/docs/components/color-swatch-group",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Color swatch group",
+    "href": "/docs/components/color-swatch-group",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Color swatch group",
+    "href": "/docs/components/color-swatch-group",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Color swatch group",
+    "href": "/docs/components/color-swatch-group",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Color swatch group",
+    "href": "/docs/components/color-swatch-group",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Color swatch group",
+    "href": "/docs/components/color-swatch-group",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Color swatch group",
+    "href": "/docs/components/color-swatch-group",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Color swatch group",
+    "href": "/docs/components/color-swatch-group",
+    "id": "label-color",
+    "title": "Màu nhãn"
+  },
+  {
+    "page": "Color swatch group",
+    "href": "/docs/components/color-swatch-group",
+    "id": "sizes",
+    "title": "Size"
+  },
+  {
+    "page": "Color swatch group",
+    "href": "/docs/components/color-swatch-group",
+    "id": "invalid",
+    "title": "Lỗi"
+  },
+  {
     "page": "Combobox",
     "href": "/docs/components/combobox",
     "id": "installation",

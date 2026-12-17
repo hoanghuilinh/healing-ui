@@ -215,6 +215,10 @@ const SAMPLES: Record<string, { name: string; jsx: string }> = {
     name: "List, ListItem, ListItemContent, ListItemTitle",
     jsx: '<List><ListItem render={<a href="#" />}><ListItemContent><ListItemTitle>Mục</ListItemTitle></ListItemContent></ListItem></List>',
   },
+  "color-swatch-group": {
+    name: "ColorSwatchGroup, ColorSwatchGroupItem",
+    jsx: '<ColorSwatchGroup label="Màu" defaultValue="b"><ColorSwatchGroupItem value="b" name="Blue" color="var(--color-utility-blue-600)" /></ColorSwatchGroup>',
+  },
   "time-slot": {
     name: "TimeSlot, TimeSlotGroup",
     jsx: '<TimeSlotGroup label="Morning" defaultValue="9"><TimeSlot value="9">9:00 AM</TimeSlot><TimeSlot value="10" disabled>10:00 AM</TimeSlot></TimeSlotGroup>',

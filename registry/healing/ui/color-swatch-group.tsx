@@ -1,0 +1,103 @@
+"use client"
+
+import * as React from "react"
+import { Radio as RadioPrimitive } from "@base-ui/react/radio"
+import { RadioGroup as RadioGroupPrimitive } from "@base-ui/react/radio-group"
+import { CircleWarningIcon } from "@healing-icons/react"
+
+import { cn } from "@/registry/healing/lib/utils"
+import { ColorSwatch } from "@/registry/healing/ui/color-picker"
+import { labelVariants } from "@/registry/healing/ui/label"
+
+// Figma Color swatch group (18862:8404), bảng ánh xạ docs/mapping/color-swatch-group.md.
+// Hàng ô màu chọn một: radiogroup có tên từ nhãn, mỗi ô là radio có tên màu; tự xuống dòng, khe 8.
+
+type ColorSwatchGroupSize = "sm" | "md" | "lg"
+
+// Ô Color swatch md 20 · lg 24 · xl 28.
+const SWATCH: Record<ColorSwatchGroupSize, string> = { sm: "size-5", md: "size-6", lg: "size-7" }
+const SizeContext = React.createContext<ColorSwatchGroupSize>("sm")
+
+type ColorSwatchGroupProps = Omit<RadioGroupPrimitive.Props, "className" | "render"> & {
+  className?: string
+  /** sm (ô 20, mặc định) · md (24) · lg (28). */
+  size?: ColorSwatchGroupSize
+  /** Nhãn trên hàng ô (Figma showLabel); là tên của radiogroup. Không có nhãn thì đặt aria-label. */
+  label?: React.ReactNode
+  /** Dòng gợi ý dưới hàng ô (Figma showHint); khi invalid là dòng lỗi có icon. */
+  hint?: React.ReactNode
+  invalid?: boolean
+}
+
+function ColorSwatchGroup({ size = "sm", label, hint, invalid = false, className, children, ...props }: ColorSwatchGroupProps) {
+  const labelId = React.useId()
+  const hintId = React.useId()
+  return (
+    <SizeContext.Provider value={size}>
+      <div data-slot="color-swatch-group" data-size={size} data-invalid={invalid || undefined} className={cn("flex min-w-0 flex-col gap-xl", className)}>
+        {label != null && (
+          <span id={labelId} className={cn(labelVariants({ size: "sm" }), "w-fit")}>
+            {label}
+          </span>
+        )}
+        <RadioGroupPrimitive
+          aria-labelledby={label != null ? labelId : undefined}
+          aria-describedby={hint != null ? hintId : undefined}
+          aria-invalid={invalid || undefined}
+          className="flex flex-wrap gap-md"
+          {...props}
+        >
+          {children}
+        </RadioGroupPrimitive>
+        {hint != null && (
+          <p id={hintId} className={cn("flex items-start gap-xs text-xs", invalid ? "text-error-primary" : "text-tertiary")}>
+            {invalid && (
+              <span aria-hidden="true" className="flex h-lh shrink-0 items-center text-fg-error-secondary">
+                <CircleWarningIcon className="size-4" />
+              </span>
+            )}
+            <span>{hint}</span>
+          </p>
+        )}
+      </div>
+    </SizeContext.Provider>
+  )
+}
+
+type ColorSwatchGroupItemProps = Omit<RadioPrimitive.Root.Props, "className" | "color"> & {
+  className?: string
+  /** Màu của ô (biến CSS như var(--color-utility-blue-600) hoặc mã màu). */
+  color: string
+  /** Tên màu đọc cho trình đọc (Blue). Bắt buộc: màu không là tín hiệu duy nhất. */
+  name: string
+}
+
+/**
+ * Một ô màu (Figma Color swatch type default). hover: quầng alpha-black-10 dày 4 · chọn: vòng fg-primary 2 cách ô 2 ·
+ * focus: vòng focus-ring (ngoài vòng chọn khi đã chọn).
+ */
+function ColorSwatchGroupItem({ color, name, className, ...props }: ColorSwatchGroupItemProps) {
+  const size = React.useContext(SizeContext)
+  return (
+    <RadioPrimitive.Root
+      data-slot="color-swatch-group-item"
+      aria-label={name}
+      className={cn(
+        "group/swatch flex shrink-0 items-center justify-center rounded-full outline-none",
+        "data-checked:shadow-[0_0_0_2px_var(--color-bg-primary),0_0_0_4px_var(--color-fg-primary)]",
+        "not-data-checked:not-data-disabled:hover:shadow-[0_0_0_4px_var(--color-alpha-black-10)]",
+        "not-data-checked:focus-visible:shadow-focus-ring",
+        "data-checked:focus-visible:shadow-[0_0_0_2px_var(--color-bg-primary),0_0_0_4px_var(--color-fg-primary),0_0_0_6px_var(--color-focus-ring)]",
+        "data-disabled:cursor-not-allowed data-disabled:opacity-50",
+        SWATCH[size],
+        className,
+      )}
+      {...props}
+    >
+      <ColorSwatch color={color} className="size-full group-hover/swatch:after:inset-ring-(--color-alpha-black-20)" />
+    </RadioPrimitive.Root>
+  )
+}
+
+export { ColorSwatchGroup, ColorSwatchGroupItem }
+export type { ColorSwatchGroupItemProps, ColorSwatchGroupProps, ColorSwatchGroupSize }
