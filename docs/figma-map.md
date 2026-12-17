@@ -178,7 +178,7 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 |---|---|---|---|---|---|---|---|---|
 | 5 | Date picker sheet | [19029:15585](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=19029-15585) | registry/healing/ui/date-picker-sheet.tsx | Chưa | Chưa | Chưa | Planned |  |
 | 5 | Date picker dropdown | [1150:16803](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1150-16803) | registry/healing/ui/date-picker-dropdown.tsx | Chưa | Chưa | Chưa | Planned |  |
-| 5 | Time picker | [17010:24086](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17010-24086) | registry/healing/ui/time-picker.tsx | Xong ([bảng](mapping/time-picker.md)) | Xong (CS-112: dòng Code) | Xong | Aligned | Ô hình Select; chưa gõ trực tiếp; Figma CS-112 |
+| 5 | Time picker | [17010:24086](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17010-24086) | registry/healing/ui/time-picker.tsx | Xong ([bảng](mapping/time-picker.md)) | Xong (CS-112: dòng Code) | Xong | Stable | Ô hình Select; chưa gõ trực tiếp; Figma CS-112; trang so https://claude.ai/artifact/GZsxMKEKfpRnfMUxdg9M7F |
 | 5 | Date picker modal | [1547:269867](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1547-269867) | registry/healing/ui/date-picker-modal.tsx | Chưa | Chưa | Chưa | Planned |  |
 | 5 | Date input | [16821:13235](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=16821-13235) | registry/healing/ui/date-input.tsx | Chưa | Chưa | Chưa | Planned |  |
 | 5 | Month year selector | [14008:26063](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=14008-26063) | registry/healing/ui/month-year-selector.tsx | Chưa | Chưa | Chưa | Planned |  |

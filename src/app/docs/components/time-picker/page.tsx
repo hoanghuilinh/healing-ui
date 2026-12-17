@@ -43,7 +43,7 @@ export default function TimePickerPage() {
   return (
     <ComponentDoc
       slug="time-picker"
-      status="Aligned"
+      status="Stable"
       figmaNodeId="17010:24086"
       description={
         <p>

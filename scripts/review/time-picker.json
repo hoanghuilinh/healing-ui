@@ -1,0 +1,212 @@
+{
+ "component": "Time picker",
+ "figmaSet": "17010:24086",
+ "hoverSelector": "[data-slot=time-picker]",
+ "rows": [
+  {
+   "id": "xs",
+   "label": "xs: filled, placeholder, disabled, read-only",
+   "note": "Khớp. Mũi tên: Figma chevron-down-small, code ChevronDown (bộ icon chưa có bản small, FB-62 chờ Linh, như Select). Figma disabled hiện chữ placeholder, code hiện giá trị: do dữ liệu mẫu, không phải lệch kiểu.",
+   "props": {
+    "showLabel": false,
+    "showHint": false,
+    "showDescription": false,
+    "placeholder": "Select time",
+    "value": "09:30 AM"
+   },
+   "variants": [
+    {
+     "size": "xs",
+     "invalid": "false",
+     "state": "filled"
+    },
+    {
+     "size": "xs",
+     "invalid": "false",
+     "state": "placeholder"
+    },
+    {
+     "size": "xs",
+     "invalid": "false",
+     "state": "disabled"
+    },
+    {
+     "size": "xs",
+     "invalid": "false",
+     "state": "read-only"
+    }
+   ]
+  },
+  {
+   "id": "sm",
+   "label": "sm: filled, placeholder, disabled, read-only",
+   "note": "Khớp. Mũi tên: Figma chevron-down-small, code ChevronDown (bộ icon chưa có bản small, FB-62 chờ Linh, như Select).",
+   "props": {
+    "showLabel": false,
+    "showHint": false,
+    "showDescription": false,
+    "placeholder": "Select time",
+    "value": "09:30 AM"
+   },
+   "variants": [
+    {
+     "size": "sm",
+     "invalid": "false",
+     "state": "filled"
+    },
+    {
+     "size": "sm",
+     "invalid": "false",
+     "state": "placeholder"
+    },
+    {
+     "size": "sm",
+     "invalid": "false",
+     "state": "disabled"
+    },
+    {
+     "size": "sm",
+     "invalid": "false",
+     "state": "read-only"
+    }
+   ]
+  },
+  {
+   "id": "md",
+   "label": "md: filled, placeholder, disabled, read-only",
+   "note": "Khớp. Mũi tên: Figma chevron-down-small, code ChevronDown (bộ icon chưa có bản small, FB-62 chờ Linh, như Select). Icon đồng hồ 20 ở md.",
+   "props": {
+    "showLabel": false,
+    "showHint": false,
+    "showDescription": false,
+    "placeholder": "Select time",
+    "value": "09:30 AM"
+   },
+   "variants": [
+    {
+     "size": "md",
+     "invalid": "false",
+     "state": "filled"
+    },
+    {
+     "size": "md",
+     "invalid": "false",
+     "state": "placeholder"
+    },
+    {
+     "size": "md",
+     "invalid": "false",
+     "state": "disabled"
+    },
+    {
+     "size": "md",
+     "invalid": "false",
+     "state": "read-only"
+    }
+   ]
+  },
+  {
+   "id": "hover",
+   "label": "md: hover",
+   "note": "Khớp.",
+   "hover": true,
+   "props": {
+    "showLabel": false,
+    "showHint": false,
+    "showDescription": false,
+    "placeholder": "Select time",
+    "value": "09:30 AM"
+   },
+   "variants": [
+    {
+     "size": "md",
+     "invalid": "false",
+     "state": "hover"
+    }
+   ]
+  },
+  {
+   "id": "focus",
+   "label": "md: focused",
+   "note": "Khớp: viền brand và vòng focus.",
+   "focus": true,
+   "props": {
+    "showLabel": false,
+    "showHint": false,
+    "showDescription": false,
+    "placeholder": "Select time",
+    "value": "09:30 AM"
+   },
+   "variants": [
+    {
+     "size": "md",
+     "invalid": "false",
+     "state": "focused"
+    }
+   ]
+  },
+  {
+   "id": "invalid",
+   "label": "md lỗi: filled, placeholder",
+   "note": "Khớp: viền lỗi, icon cảnh báo.",
+   "props": {
+    "showLabel": false,
+    "showHint": false,
+    "showDescription": false,
+    "placeholder": "Select time",
+    "value": "09:30 AM"
+   },
+   "variants": [
+    {
+     "size": "md",
+     "invalid": "true",
+     "state": "filled"
+    },
+    {
+     "size": "md",
+     "invalid": "true",
+     "state": "placeholder"
+    }
+   ]
+  },
+  {
+   "id": "invalid-focus",
+   "label": "md lỗi: focused",
+   "note": "Khớp: vòng focus lỗi.",
+   "focus": true,
+   "props": {
+    "showLabel": false,
+    "showHint": false,
+    "showDescription": false,
+    "placeholder": "Select time",
+    "value": "09:30 AM"
+   },
+   "variants": [
+    {
+     "size": "md",
+     "invalid": "true",
+     "state": "focused"
+    }
+   ]
+  },
+  {
+   "id": "open",
+   "label": "md: open (ô, không chụp menu)",
+   "note": "Khớp phần ô (viền brand). Menu thật bên code mở chồng lên mép dưới khung chụp.",
+   "props": {
+    "showLabel": false,
+    "showHint": false,
+    "showDescription": false,
+    "placeholder": "Select time",
+    "value": "09:30 AM"
+   },
+   "variants": [
+    {
+     "size": "md",
+     "invalid": "false",
+     "state": "open"
+    }
+   ]
+  }
+ ]
+}
