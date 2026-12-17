@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 17/12/2026
 
+- **Drawer** Stable (trang so Figma và code 4 hàng, Claude tự duyệt theo A13): DrawerHeader thêm `icon`, `onBack`, `backLabel`, `actions`; thêm `DrawerHeaderIcon`, `DrawerTitle badge`, `DrawerFooterLeading`, `DrawerPanel` (Figma type inline). Header, footer cao đúng Figma (kẻ vẽ phía trong). Từ đây mọi thay đổi ghi ở đây.
 - **Toast** Stable (trang so Figma và code 12 hàng, Claude tự duyệt theo A13): kiểu stroke cao bằng kiểu khác (viền vẽ phía trong); kiểu dark mô tả mờ 72%; kiểu light nút X đậm như Figma. Từ đây mọi thay đổi ghi ở đây.
 - **List** Stable (trang so Figma và code 5 hàng, Claude tự duyệt theo A13): không đổi code. Từ đây mọi thay đổi ghi ở đây.
 - **Breadcrumb** Stable (trang so Figma và code 4 hàng, Claude tự duyệt theo A13): thêm `BreadcrumbDropdown` (cấp đổi tại chỗ bằng Menu, Figma account-dropdowns); text-with-line cao 36 (kẻ vẽ phía trong); BreadcrumbBack cao 20 và theo type button. Từ đây mọi thay đổi ghi ở đây.

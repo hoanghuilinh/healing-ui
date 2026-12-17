@@ -17,17 +17,30 @@
 |---|---|---|---|
 | Drawer | `Sheet` + `SheetContent side` / `Drawer` (vaul) | `Drawer side` + `DrawerContent` | Gộp; Base UI Drawer (vuốt để đóng). |
 | type default · floating | (không) | `type` default · floating | |
-| type inline | (không) | (chưa làm) | Bố cục trang, không phải lớp nổi. |
+| type inline | (không) | `DrawerPanel` | aside trong trang (khác vai trò ARIA với dialog); dùng chung header, body, footer. |
 | size | (không) | `size` sm · md · lg | |
 | breakpoint mobile | (không) | tự co `max-w-[calc(100vw-24px)]`, lề 16 dưới 768 px | |
 | Drawer header | `SheetHeader` | `DrawerHeader` `divider`, `DrawerTitle` (h2), `DrawerDescription` | |
+| Drawer header type left-icon | (không) | `DrawerHeader icon` (svg 24 hoặc `DrawerHeaderIcon` 48) | |
+| showBack | (không) | `DrawerHeader onBack`, `backLabel` | |
+| showNumber | (không) | `DrawerTitle badge` | |
+| showButton | (không) | `DrawerHeader actions` | |
 | showClose | `showCloseButton` | `showCloseButton`, `closeLabel` | Nút X đặt ở DrawerContent. |
 | slot content | (không) | `DrawerBody` | Cuộn riêng. |
-| Drawer footer stretch · basic | `SheetFooter` | `DrawerFooter layout` stretch · end | Các type khác ghép bằng children. |
+| Drawer footer stretch · basic | `SheetFooter` | `DrawerFooter layout` stretch · end | |
+| Drawer footer checkbox · toggle · stepper · link-button · information | (không) | `DrawerFooterLeading` trong `DrawerFooter layout="end"` | |
 
 ## Khác (có lý do)
 
-- Header, footer cao hơn Figma 1 px vì đường kẻ là border (Figma vẽ đường kẻ cao 0), như Dialog.
 - Mở bằng chuột thì Base UI đặt focus vào khung, Tab tới ô đầu tiên (không ép focus vào ô).
 - Sửa kèm: lớp phủ Dialog, Alert dialog thiếu mờ 70% (nay bg-overlay/70 như Figma).
-- Chưa làm: Drawer header showBack, showNumber, showButton, left-icon; type inline; Bottom sheet, Action sheet (mobile).
+- Chưa làm: Bottom sheet, Action sheet (mobile).
+
+## Lên Stable (17/12/2026)
+
+Claude tự duyệt theo A13. Trang so Figma và code 4 hàng (header, header có showBack showNumber showButton, 7 kiểu footer, inline): https://claude.ai/artifact/YbYtoueJox37qBQMthGGyF
+
+- Thêm: `DrawerHeader` icon, onBack, backLabel, actions; `DrawerHeaderIcon`; `DrawerTitle badge`; `DrawerFooterLeading`; `DrawerPanel` (type inline).
+- Sửa: kẻ dưới header, kẻ trên footer vẽ phía trong: cao 68, 92, 80 như Figma (trước 69, 93, 81). Header chỉ có tiêu đề canh giữa, khe 12; có mô tả canh trên, khe 16 (như Figma).
+- Sửa registry: drawer thiếu phụ thuộc @healing-icons/react, @healing/button-utility.
+- Còn lại: Pagination dot group chưa có component (demo vẽ chấm bằng span); Bottom sheet, Action sheet (mobile) là set riêng.

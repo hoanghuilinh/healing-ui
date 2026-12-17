@@ -2,8 +2,10 @@
 
 import * as React from "react"
 import { Drawer as DrawerPrimitive } from "@base-ui/react/drawer"
+import { ChevronLeftIcon } from "@healing-icons/react"
 
 import { cn } from "@/registry/healing/lib/utils"
+import { ButtonUtility } from "@/registry/healing/ui/button-utility"
 import { CloseButton } from "@/registry/healing/ui/close-button"
 
 // Figma: Drawer 17022:6965, Drawer header 13951:5846, Drawer footer 13951:5884 (docs/mapping/drawer.md, Claude tự duyệt theo A13).
@@ -17,6 +19,8 @@ type DrawerType = "default" | "floating"
 const SWIPE: Record<DrawerSide, "right" | "left" | "down" | "up"> = { right: "right", left: "left", bottom: "down", top: "up" }
 
 const SideContext = React.createContext<DrawerSide>("right")
+// DrawerPanel (Figma type=inline): khung tĩnh trong trang, không phải hộp thoại. Phần con đổi sang thẻ thường (h2, p, div).
+const PanelContext = React.createContext<{ titleId: string; descriptionId: string } | null>(null)
 
 type DrawerProps = Omit<DrawerPrimitive.Root.Props, "swipeDirection"> & {
   /** Cạnh trượt ra: right (mặc định, như Figma) · left · bottom · top. Vuốt về phía cạnh này để đóng. */
@@ -166,26 +170,116 @@ function DrawerContent({
 type DrawerHeaderProps = React.ComponentProps<"div"> & {
   /** Đường kẻ dưới (Figma showDivider). Mặc định true. */
   divider?: boolean
+  /**
+   * Icon bên trái chữ (Figma type=left-icon): icon 24 (chỉ tiêu đề, cách chữ 12) hoặc khung tròn 48 như Figma
+   * (có mô tả: DrawerHeaderIcon). Truyền node.
+   */
+  icon?: React.ReactNode
+  /** Có hàm là hiện nút quay lại (Figma showBack): Button utility 3xs, chevron-left; dùng cho ngăn nhiều bước. */
+  onBack?: () => void
+  /** Tên đọc nút quay lại. Mặc định "Back". */
+  backLabel?: string
+  /** Hành động bên phải, trước nút X (Figma showButton: Link sm gray). */
+  actions?: React.ReactNode
 }
 
-/** Phần đầu: DrawerTitle, DrawerDescription cách 4; padding 20, chừa phải cho nút X. Cao 68 (chỉ tiêu đề) hoặc 92. */
-function DrawerHeader({ className, divider = true, ...props }: DrawerHeaderProps) {
+/**
+ * Phần đầu: [quay lại] [icon] DrawerTitle, DrawerDescription cách 4 [hành động]; padding 20, chừa phải 60 cho nút X.
+ * Cao 68 (chỉ tiêu đề) hoặc 92. Các phần cách 12 (chỉ tiêu đề) hoặc 16 (có mô tả).
+ */
+function DrawerHeader({
+  className,
+  divider = true,
+  icon,
+  onBack,
+  backLabel = "Back",
+  actions,
+  children,
+  ...props
+}: DrawerHeaderProps) {
   return (
     <div
       data-slot="drawer-header"
-      className={cn("flex shrink-0 flex-col gap-xs py-3xl pr-14 pl-3xl", divider && "border-b border-secondary", className)}
+      className={cn(
+        // Figma: chỉ có tiêu đề thì canh giữa, khe 12 (chừa phải 56 cho nút X); có mô tả thì canh trên, khe 16 (chừa 60).
+        // Kẻ dưới vẽ phía trong (cao đúng 68, 92 như Figma).
+        "flex shrink-0 items-center gap-xl py-3xl pr-14 pl-3xl",
+        "has-[[data-slot=drawer-description]]:items-start has-[[data-slot=drawer-description]]:gap-2xl has-[[data-slot=drawer-description]]:pr-15",
+        divider && "shadow-[inset_0_-1px_0_var(--color-border-secondary)]",
+        className
+      )}
+      {...props}
+    >
+      {onBack != null ? (
+        <span className="flex h-7 shrink-0 items-center">
+          <ButtonUtility
+            data-slot="drawer-back"
+            size="3xs"
+            hierarchy="tertiary"
+            icon={<ChevronLeftIcon />}
+            accessibleLabel={backLabel}
+            onClick={onBack}
+          />
+        </span>
+      ) : null}
+      {icon != null ? (
+        // Icon trần (svg) cao bằng dòng tiêu đề 28.
+        <span data-slot="drawer-header-icon" className="flex shrink-0 text-fg-quaternary has-[>svg]:h-7 has-[>svg]:items-center [&>svg]:size-6">
+          {icon}
+        </span>
+      ) : null}
+      <div className="flex min-w-0 flex-1 flex-col gap-xs">{children}</div>
+      {actions != null ? (
+        <div data-slot="drawer-header-actions" className="flex shrink-0 items-center gap-xl">
+          {actions}
+        </div>
+      ) : null}
+    </div>
+  )
+}
+
+/** Khung tròn 48 có viền border-secondary, bóng xs, icon 24 (Figma Key Icons của Drawer header left-icon có mô tả). */
+function DrawerHeaderIcon({ className, ...props }: React.ComponentProps<"span">) {
+  return (
+    <span
+      data-slot="drawer-header-icon-frame"
+      className={cn(
+        "flex size-12 shrink-0 items-center justify-center rounded-full border border-secondary bg-primary text-fg-quaternary shadow-xs [&>svg]:size-6",
+        className
+      )}
       {...props}
     />
   )
 }
 
+type DrawerTitleProps = DrawerPrimitive.Title.Props & {
+  /** Huy hiệu cuối dòng tiêu đề, cách 8 (Figma showNumber: Badge sm outline-pill gray). */
+  badge?: React.ReactNode
+}
+
 /** Tiêu đề là h2 (Figma: Text lg Medium), Drawer nối aria-labelledby. */
-function DrawerTitle({ className, ...props }: DrawerPrimitive.Title.Props) {
-  return <DrawerPrimitive.Title data-slot="drawer-title" className={cn("text-lg font-medium text-primary", className)} {...props} />
+function DrawerTitle({ className, badge, ...props }: DrawerTitleProps) {
+  const panel = React.useContext(PanelContext)
+  const cls = cn("text-lg font-medium text-primary", badge != null && "min-w-0 flex-1", className)
+  const title = panel ? (
+    <h2 data-slot="drawer-title" id={panel.titleId} className={cls} {...(props as React.ComponentProps<"h2">)} />
+  ) : (
+    <DrawerPrimitive.Title data-slot="drawer-title" className={cls} {...props} />
+  )
+  if (badge == null) return title
+  return (
+    <div className="flex min-w-0 items-center gap-md">
+      {title}
+      {badge}
+    </div>
+  )
 }
 
 function DrawerDescription({ className, ...props }: DrawerPrimitive.Description.Props) {
-  return <DrawerPrimitive.Description data-slot="drawer-description" className={cn("text-sm text-tertiary", className)} {...props} />
+  const panel = React.useContext(PanelContext)
+  const cls = cn("text-sm text-tertiary", className)
+  if (panel) return <p data-slot="drawer-description" id={panel.descriptionId} className={cls} {...(props as React.ComponentProps<"p">)} />
+  return <DrawerPrimitive.Description data-slot="drawer-description" className={cls} {...props} />
 }
 
 /**
@@ -193,13 +287,10 @@ function DrawerDescription({ className, ...props }: DrawerPrimitive.Description.
  * Chọn được chữ bằng chuột mà không kéo đóng ngăn (Base UI Drawer.Content).
  */
 function DrawerBody({ className, ...props }: DrawerPrimitive.Content.Props) {
-  return (
-    <DrawerPrimitive.Content
-      data-slot="drawer-body"
-      className={cn("flex min-h-0 flex-1 flex-col gap-4xl overflow-y-auto overscroll-contain p-2xl tablet:p-4xl", className)}
-      {...props}
-    />
-  )
+  const panel = React.useContext(PanelContext)
+  const cls = cn("flex min-h-0 flex-1 flex-col gap-4xl overflow-y-auto overscroll-contain p-2xl tablet:p-4xl", className)
+  if (panel) return <div data-slot="drawer-body" className={cls} {...(props as React.ComponentProps<"div">)} />
+  return <DrawerPrimitive.Content data-slot="drawer-body" className={cls} {...props} />
 }
 
 type DrawerFooterProps = React.ComponentProps<"div"> & {
@@ -214,7 +305,8 @@ function DrawerFooter({ className, layout = "stretch", ...props }: DrawerFooterP
       data-slot="drawer-footer"
       data-layout={layout}
       className={cn(
-        "flex shrink-0 gap-2xl border-t border-secondary p-3xl",
+        // Kẻ trên vẽ phía trong: cao 80 như Figma.
+        "flex shrink-0 gap-2xl p-3xl shadow-[inset_0_1px_0_var(--color-border-secondary)]",
         layout === "stretch" ? "*:flex-1" : "justify-end",
         className,
       )}
@@ -223,5 +315,93 @@ function DrawerFooter({ className, layout = "stretch", ...props }: DrawerFooterP
   )
 }
 
-export { Drawer, DrawerTrigger, DrawerContent, DrawerHeader, DrawerTitle, DrawerDescription, DrawerBody, DrawerFooter, DrawerClose }
-export type { DrawerProps, DrawerContentProps, DrawerHeaderProps, DrawerFooterProps, DrawerCloseProps, DrawerSide, DrawerSize, DrawerType }
+/**
+ * Phần trái của chân (Figma Drawer footer checkbox, toggle, stepper, link-button, information): Checkbox, Switch, chấm bước,
+ * Link hoặc icon và chữ gợi ý. Đặt trong DrawerFooter layout="end"; khe 6, icon 20 fg-quaternary, chữ sm text-primary.
+ */
+function DrawerFooterLeading({ className, ...props }: React.ComponentProps<"div">) {
+  return (
+    <div
+      data-slot="drawer-footer-leading"
+      className={cn(
+        "mr-auto flex min-w-0 items-center gap-sm self-center text-sm text-primary [&>svg]:size-5 [&>svg]:shrink-0 [&>svg]:text-fg-quaternary",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
+type DrawerPanelProps = Omit<React.ComponentProps<"aside">, "title"> & {
+  /** Rộng: sm 384 · md 448 (mặc định) · lg 576. */
+  size?: DrawerSize
+  /** Cạnh dính vào nội dung trang: right (mặc định, viền trái) · left (viền phải). */
+  side?: "right" | "left"
+  /** Có hàm là hiện nút X (Figma showClose), ví dụ ẩn khung. */
+  onClose?: () => void
+  /** Tên đọc nút X. Mặc định "Close". */
+  closeLabel?: string
+}
+
+/**
+ * Figma Drawer type=inline: khung bên cạnh nội dung trang (bảng chi tiết, bộ lọc), không phủ nền, không khoá focus.
+ * Là aside có tên theo DrawerTitle (không phải hộp thoại); dùng chung DrawerHeader, DrawerBody, DrawerFooter.
+ */
+function DrawerPanel({ className, size = "md", side = "right", onClose, closeLabel = "Close", children, ...props }: DrawerPanelProps) {
+  const titleId = React.useId()
+  const descriptionId = React.useId()
+  const ctx = React.useMemo(() => ({ titleId, descriptionId }), [titleId, descriptionId])
+  return (
+    <PanelContext.Provider value={ctx}>
+      <aside
+        data-slot="drawer-panel"
+        data-size={size}
+        aria-labelledby={titleId}
+        className={cn(
+          "relative flex h-full max-w-full flex-col border-(--color-border-secondary-alt) bg-primary text-sm text-primary",
+          side === "right" ? "border-l" : "border-r",
+          WIDTH[size],
+          className
+        )}
+        {...props}
+      >
+        {children}
+        {onClose ? (
+          <CloseButton
+            size="3xs"
+            accessibleLabel={closeLabel}
+            onClick={onClose}
+            className="absolute top-[calc(var(--spacing-3xl)+2px)] right-3xl"
+          />
+        ) : null}
+      </aside>
+    </PanelContext.Provider>
+  )
+}
+
+export {
+  Drawer,
+  DrawerTrigger,
+  DrawerContent,
+  DrawerHeader,
+  DrawerHeaderIcon,
+  DrawerTitle,
+  DrawerDescription,
+  DrawerBody,
+  DrawerFooter,
+  DrawerFooterLeading,
+  DrawerClose,
+  DrawerPanel,
+}
+export type {
+  DrawerProps,
+  DrawerContentProps,
+  DrawerHeaderProps,
+  DrawerTitleProps,
+  DrawerFooterProps,
+  DrawerCloseProps,
+  DrawerPanelProps,
+  DrawerSide,
+  DrawerSize,
+  DrawerType,
+}
