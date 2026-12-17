@@ -52,7 +52,7 @@ Viết tắt nguồn tên: **APG** (W3C ARIA Authoring Practices), **sc** (shadc
 | (không có) | Close button | | Close button 2763:420129 (144) | `CloseButton` | size 9, variant 4 | khớp | Cùng role button như Icon button nhưng thang size 5xs đến xl, icon xl 24 khác: component riêng mỏng dùng chung buttonVariants (Claude tự duyệt theo A13, 16/12/2026) | ADS, Figma | Icon button |Đã có |
 | (không có) | Button utility | Toolbar button | Button utility 8003:526508 (48) | `ButtonUtility` | size 4, hierarchy 3 | tách | Nút icon nhỏ trong thanh công cụ, hàng bảng, ô nhập; tách khỏi Icon button vì thang cỡ 20 đến 32 dưới control, ba hierarchy, luôn có tooltip; dựng trên IconButton (17/12/2026, Claude tự duyệt theo A13) | Figma | Icon button | Đã có |
 | (không có) | Tactile button, Tactile icon button | | 18407:1298, 18407:2069 | | size 6, color 4 | gộp | Chỉ khác hình (style nút nổi): là `hierarchy="tactile"` của Button, Icon button (tone default, neutral, success, danger = Figma color brand, gray, green, red); Code 17/12/2026 (Claude tự duyệt theo A13) | Luật gộp | Button | Đã có |
-| (không có) | Social button | Sign in with | Social button 1256:130788, Social button group 18277:4675 | | social 7, theme 3 | Blocks | Button có logo; pattern đăng nhập | Figma | Button, logo | Sau |
+| (không có) | Social button | Sign in with, Login button, OAuth button | Social button 1256:130788, Social button group 18277:4675, Social icon 1457:244804 | `SocialButton`, `SocialButtonGroup`, `SocialLogo` | social 7, theme 3, size 2 | Đã có | Lúc kiểm kê để Blocks; nút có logo và màu hãng dùng lại ở mọi form đăng nhập nên thành component (A1b) ([bảng](social-button.md)) | Figma | Button (RIM) | Sau |
 | (không có) | App store badge | Mobile app store badge | 1303:2162 | | store 5 | thừa | Asset có link, không phải component | Figma | | Sau |
 | Toggle | Toggle | Toggle button | Toggle 17010:8571 (64) | `Toggle` | size 4, pressed, iconOnly | khớp | aria-pressed | APG Button (toggle), sc | không |Đã có |
 | Toggle Group | Toggle group | | Toggle group 17010:8835 | `ToggleGroup`, `ToggleGroupItem` | size 4, type 2 | khớp | Nhóm nút bật tắt (nhiều hoặc một) | sc, BUI | Toggle |Đã có |
@@ -358,6 +358,7 @@ Người mới thường tìm theo việc cần làm, không theo tên component
 | Color swatch group | color selector, swatch picker, preset colors |
 | Content label | content card, media object, item header |
 | Image upload | avatar upload, profile photo, logo upload, change photo |
+| Social button | sign in with google, login button, oauth, social login |
 | Requirement list | input conditions, password requirements, validation checklist |
 | Slider field | kéo để chỉnh số, độ mờ, bảng thuộc tính, scrubber |
 | Spinner | đang tải, loading, chờ, loader |

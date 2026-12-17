@@ -1544,6 +1544,31 @@
       ]
     },
     {
+      "name": "social-button",
+      "type": "registry:ui",
+      "title": "Social button",
+      "description": "Nút đăng nhập bằng mạng xã hội: SocialButton (social, theme brand, color, gray; size md, lg; iconOnly), SocialButtonGroup (layout buttons, icons), SocialLogo.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/social-button",
+      "files": [
+        {
+          "path": "registry/healing/ui/social-button.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/healing/ui/social-logos.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "image-upload",
       "type": "registry:ui",
       "title": "Image upload",

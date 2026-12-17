@@ -1558,6 +1558,24 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "hasPage": true
   },
   {
+    "name": "Social button",
+    "slug": "social-button",
+    "aliases": [
+      "Sign in with",
+      "Login button",
+      "OAuth button"
+    ],
+    "keywords": [
+      "sign in with google",
+      "login button",
+      "oauth",
+      "social login"
+    ],
+    "category": "Actions",
+    "group": "components",
+    "hasPage": true
+  },
+  {
     "name": "Sources",
     "slug": "sources",
     "aliases": [],
