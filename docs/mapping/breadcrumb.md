@@ -20,9 +20,17 @@
 | kind ellipsis | `BreadcrumbEllipsis` (span) | `BreadcrumbEllipsis` (button, label) | Gắn vào MenuTrigger. |
 | breakpoint mobile | (không) | `BreadcrumbBack` | Ghép bằng class tablet:. |
 | showIconLeading | (tự đặt) | icon trong BreadcrumbLink | |
-| type account-dropdowns | (không) | (chưa làm) | Ghép Menu trong BreadcrumbItem. |
+| type account-dropdowns (Menu type=account-breadcrumb) | (ví dụ DropdownMenu) | `BreadcrumbDropdown` trong `MenuTrigger` | Không là giá trị type: ghép được với mọi type. |
 
 ## Khác (có lý do)
 
 - Dấu phân cách gạch chéo là ký tự "/" (gói icon chưa có slash-divider).
 - Nhiều Breadcrumb trên một trang (trang docs) cần aria-label khác nhau.
+
+## Lên Stable (17/12/2026)
+
+Claude tự duyệt theo A13. Trang so Figma và code 4 hàng (mỗi type, desktop và mobile): https://claude.ai/artifact/NU56S4vG7oFAa4FSM88iBy
+
+- Thêm: `BreadcrumbDropdown` (Figma type=account-dropdowns, Menu type=account-breadcrumb): nút Avatar sm rounded, tên Semibold, chevron-expand-y 12, khe 6, cao 24; gắn vào MenuTrigger. Avatar để aria-hidden để tên nút đúng bằng chữ (axe label-content-name-mismatch).
+- Sửa: text-with-line kẻ vẽ phía trong (box-shadow inset), cao 36 như Figma (trước 38); BreadcrumbBack là flex nên cao 20 (trước 24 do dòng chữ của nav); BreadcrumbBack theo type button có padding, bo 6, nền khi rê chuột.
+- Lệch giữ lại (FB-76): Figma desktop text-with-line có padding trái 8 còn mobile không; mobile button tách icon và chữ thành hai nút.

@@ -5,7 +5,7 @@ import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
 import { BREADCRUMB_SHADCN_MAP } from "@/lib/shadcn-map"
 
-import { BasicExample, EllipsisExample, ResponsiveExample } from "./examples"
+import { BasicExample, DropdownExample, EllipsisExample, ResponsiveExample } from "./examples"
 
 export const metadata: Metadata = { title: "Breadcrumb" }
 
@@ -21,6 +21,7 @@ const PART_PROPS = [
   ["BreadcrumbPage", "trang hiện tại, aria-current=\"page\", không phải liên kết", "span"],
   ["BreadcrumbSeparator", "dấu phân cách aria-hidden; kind chevron · slash; children để đặt dấu riêng", "theo Breadcrumb"],
   ["BreadcrumbEllipsis", "nút ba chấm cho các cấp ẩn; gắn vào MenuTrigger; label", "\"Show hidden pages\""],
+  ["BreadcrumbDropdown", "nút chọn (workspace, dự án) mở Menu; children Avatar sm rounded và tên, tự thêm chevron-expand-y 12; gắn vào MenuTrigger; render", "button"],
   ["BreadcrumbBack", "bản mobile: liên kết ← trang cha; href, render", "a"],
 ] as const
 
@@ -43,7 +44,7 @@ const CODE = `import {
 const COMPOSITION = `Breadcrumb (type, separator)
 ├── BreadcrumbList
 │   ├── BreadcrumbItem
-│   │   └── BreadcrumbLink | BreadcrumbEllipsis (trong MenuTrigger)
+│   │   └── BreadcrumbLink | BreadcrumbEllipsis, BreadcrumbDropdown (trong MenuTrigger)
 │   ├── BreadcrumbSeparator
 │   └── BreadcrumbItem
 │       └── BreadcrumbPage
@@ -59,7 +60,7 @@ export default function BreadcrumbPage() {
   return (
     <ComponentDoc
       slug="breadcrumb"
-      status="Aligned"
+      status="Stable"
       figmaNodeId="18272-392"
       description={
         <p>
@@ -96,6 +97,9 @@ export default function BreadcrumbPage() {
           <Section level={3} id="ellipsis" title="Đường dẫn dài" note="Hơn 5 cấp: giữ mục đầu và 2 mục cuối, các cấp giữa vào BreadcrumbEllipsis mở Menu.">
             <EllipsisExample />
           </Section>
+          <Section level={3} id="dropdown" title="Chọn tại chỗ" note="Figma type=account-dropdowns: cấp workspace, dự án là BreadcrumbDropdown (Avatar sm rounded, tên Semibold, chevron-expand-y 12, khe 6) mở Menu để đổi.">
+            <DropdownExample />
+          </Section>
           <Section level={3} id="mobile" title="Mobile" note="Dưới 768 px: BreadcrumbBack (← trang cha) thay cho danh sách. Thu hẹp cửa sổ để xem.">
             <ResponsiveExample />
           </Section>
@@ -109,6 +113,7 @@ export default function BreadcrumbPage() {
         <>
           <li>Thêm type (text, text-with-line, button) và separator (chevron, slash) theo Figma.</li>
           <li>BreadcrumbEllipsis là nút có tên, gắn vào MenuTrigger; shadcn là span trang trí đặt trong DropdownMenuTrigger.</li>
+          <li>Thêm BreadcrumbDropdown (cấp đổi được bằng Menu); shadcn chỉ có ví dụ DropdownMenu trong BreadcrumbItem.</li>
           <li>Thêm BreadcrumbBack cho mobile (Figma breakpoint=mobile).</li>
         </>
       }
@@ -117,7 +122,7 @@ export default function BreadcrumbPage() {
         <>
           <li>Breadcrumb item (separator, kind) tách thành BreadcrumbItem, BreadcrumbSeparator, BreadcrumbEllipsis như shadcn: dấu phân cách là li riêng, aria-hidden.</li>
           <li>breakpoint mobile là BreadcrumbBack, ghép bằng class tablet: (không phải prop).</li>
-          <li>Chưa làm: type account-dropdowns (cấp workspace, dự án đổi tại chỗ bằng Menu); ghép được bằng Menu trong BreadcrumbItem.</li>
+          <li>type account-dropdowns không là giá trị type: mỗi cấp chọn là BreadcrumbDropdown trong MenuTrigger (Menu type=account-breadcrumb của Figma), ghép được với mọi type.</li>
         </>
       }
     />

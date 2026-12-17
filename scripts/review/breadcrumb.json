@@ -1,0 +1,67 @@
+{
+ "component": "Breadcrumb",
+ "figmaSet": "18272:392",
+ "rows": [
+  {
+   "id": "text",
+   "label": "type text, desktop và mobile",
+   "note": "Khớp: chữ Text sm Medium text-quaternary, trang hiện tại Semibold text-primary, khe 8, chevron 16. Đã sửa: bản mobile (← Healing UI) cao 24 do dòng chữ của nav, nay 20 như Figma. Lệch còn lại: chữ rộng hơn 1 px.",
+   "variants": [
+    {
+     "type": "text",
+     "breakpoint": "desktop"
+    },
+    {
+     "type": "text",
+     "breakpoint": "mobile"
+    }
+   ]
+  },
+  {
+   "id": "line",
+   "label": "type text-with-line, desktop và mobile",
+   "note": "Đã sửa: kẻ trên dưới vẽ phía trong như stroke inside của Figma, cao 36 (trước 38). Lệch giữ lại: Figma desktop có padding trái 8 cho danh sách nhưng mobile không (hai biến thể lệch nhau); code không padding để chữ thẳng hàng nội dung trang, ghi FIGMA_FEEDBACK.",
+   "variants": [
+    {
+     "type": "text-with-line",
+     "breakpoint": "desktop"
+    },
+    {
+     "type": "text-with-line",
+     "breakpoint": "mobile"
+    }
+   ]
+  },
+  {
+   "id": "button",
+   "label": "type button, desktop và mobile",
+   "note": "Khớp: mục cao 28, bo 6, padding 4/8, trang hiện tại nền bg-quaternary, khe 4. Đã sửa: bản mobile kiểu button có padding và nền khi rê chuột (trước giống bản text). Lệch: Figma mobile tách icon và chữ thành hai nút nên chevron lệch 6 px.",
+   "variants": [
+    {
+     "type": "button",
+     "breakpoint": "desktop"
+    },
+    {
+     "type": "button",
+     "breakpoint": "mobile"
+    }
+   ]
+  },
+  {
+   "id": "dropdowns",
+   "label": "type account-dropdowns, desktop và mobile",
+   "note": "Mới: BreadcrumbDropdown (Figma Menu type=account-breadcrumb): Avatar sm rounded 24, tên Semibold, chevron-expand-y 12, khe 6, cao 24; gắn vào MenuTrigger để đổi workspace, dự án. Lệch: trang duyệt dùng chữ viết tắt thay ảnh avatar; cộng dồn 2 đến 3 px do bề rộng chữ.",
+   "variants": [
+    {
+     "type": "account-dropdowns",
+     "breakpoint": "desktop"
+    },
+    {
+     "type": "account-dropdowns",
+     "breakpoint": "mobile"
+    }
+   ]
+  }
+ ],
+ "questions": []
+}

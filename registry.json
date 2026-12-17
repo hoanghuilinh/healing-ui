@@ -1633,7 +1633,7 @@
       "name": "breadcrumb",
       "type": "registry:ui",
       "title": "Breadcrumb",
-      "description": "Đường dẫn phân cấp: Breadcrumb (type text, text-with-line, button; separator chevron, slash), BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbPage, BreadcrumbSeparator, BreadcrumbEllipsis (nút mở Menu), BreadcrumbBack (mobile).",
+      "description": "Đường dẫn phân cấp: Breadcrumb (type text, text-with-line, button; separator chevron, slash), BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbPage, BreadcrumbSeparator, BreadcrumbEllipsis (nút mở Menu), BreadcrumbDropdown (cấp chọn tại chỗ, mở Menu), BreadcrumbBack (mobile).",
       "dependencies": [
         "@base-ui/react",
         "@healing-icons/react"
