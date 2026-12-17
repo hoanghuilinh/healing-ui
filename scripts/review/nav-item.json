@@ -1,0 +1,200 @@
+{
+ "component": "Nav item",
+ "figmaSet": "1152:89220",
+ "hoverSelector": "[data-slot=sidebar-menu-button]",
+ "swap": {
+  "prop": "icon",
+  "key": "460e43355ae706fe0535c1234cf4e2c955372529"
+ },
+ "rows": [
+  {
+   "id": "sm",
+   "label": "sm: default, current, disabled",
+   "note": "Khớp.",
+   "props": {
+    "showDot": false,
+    "showBadge": false,
+    "showIconTrailing": false,
+    "showIconLeading": true,
+    "label": "Label"
+   },
+   "variants": [
+    {
+     "current": "false",
+     "state": "default",
+     "surface": "white",
+     "iconOnly": "false",
+     "chat": "false",
+     "size": "sm"
+    },
+    {
+     "current": "true",
+     "state": "default",
+     "surface": "white",
+     "iconOnly": "false",
+     "chat": "false",
+     "size": "sm"
+    },
+    {
+     "current": "false",
+     "state": "disabled",
+     "surface": "white",
+     "iconOnly": "false",
+     "chat": "false",
+     "size": "sm"
+    }
+   ]
+  },
+  {
+   "id": "md",
+   "label": "md: default, current, disabled",
+   "note": "Khớp.",
+   "props": {
+    "showDot": false,
+    "showBadge": false,
+    "showIconTrailing": false,
+    "showIconLeading": true,
+    "label": "Label"
+   },
+   "variants": [
+    {
+     "current": "false",
+     "state": "default",
+     "surface": "white",
+     "iconOnly": "false",
+     "chat": "false",
+     "size": "md"
+    },
+    {
+     "current": "true",
+     "state": "default",
+     "surface": "white",
+     "iconOnly": "false",
+     "chat": "false",
+     "size": "md"
+    },
+    {
+     "current": "false",
+     "state": "disabled",
+     "surface": "white",
+     "iconOnly": "false",
+     "chat": "false",
+     "size": "md"
+    }
+   ]
+  },
+  {
+   "id": "hover",
+   "label": "md: hover",
+   "note": "Khớp: nền bg-primary-hover.",
+   "hover": true,
+   "props": {
+    "showDot": false,
+    "showBadge": false,
+    "showIconTrailing": false,
+    "showIconLeading": true,
+    "label": "Label"
+   },
+   "variants": [
+    {
+     "current": "false",
+     "state": "hover",
+     "surface": "white",
+     "iconOnly": "false",
+     "chat": "false",
+     "size": "md"
+    }
+   ]
+  },
+  {
+   "id": "focus",
+   "label": "md: focused",
+   "note": "Khớp: vòng focus.",
+   "focus": true,
+   "props": {
+    "showDot": false,
+    "showBadge": false,
+    "showIconTrailing": false,
+    "showIconLeading": true,
+    "label": "Label"
+   },
+   "variants": [
+    {
+     "current": "false",
+     "state": "focused",
+     "surface": "white",
+     "iconOnly": "false",
+     "chat": "false",
+     "size": "md"
+    }
+   ]
+  },
+  {
+   "id": "badge",
+   "label": "md: badge, mũi tên",
+   "note": "Khớp; lệch dưới 200 px do khử răng chữ số trong badge.",
+   "props": {
+    "showDot": false,
+    "showBadge": true,
+    "showIconTrailing": true,
+    "showIconLeading": true,
+    "label": "Label"
+   },
+   "variants": [
+    {
+     "current": "false",
+     "state": "default",
+     "surface": "white",
+     "iconOnly": "false",
+     "chat": "false",
+     "size": "md"
+    },
+    {
+     "current": "true",
+     "state": "default",
+     "surface": "white",
+     "iconOnly": "false",
+     "chat": "false",
+     "size": "md"
+    }
+   ]
+  },
+  {
+   "id": "icon-only",
+   "label": "chỉ icon: default, current",
+   "note": "Đã sửa: mục đang chọn icon fg-secondary như Figma (trước xám fg-quaternary). Áp cho mọi cỡ.",
+   "props": {
+    "showDot": false,
+    "showBadge": false,
+    "showIconTrailing": false,
+    "showIconLeading": true,
+    "label": "Label"
+   },
+   "variants": [
+    {
+     "current": "false",
+     "state": "default",
+     "surface": "white",
+     "iconOnly": "true",
+     "chat": "false",
+     "size": "md"
+    },
+    {
+     "current": "true",
+     "state": "default",
+     "surface": "white",
+     "iconOnly": "true",
+     "chat": "false",
+     "size": "md"
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "sidebar-frame",
+   "label": "Khung Sidebar (Figma 18273:24635, không có ảnh so)",
+   "note": "Đối chiếu số đo Figma: đầu thanh đệm 20 khe 20; nội dung đệm ngang 16 (thu gọn 12); chân đệm ngang 16, dưới 20 (thu gọn 12, dưới 16). Đã sửa chân: bỏ đệm trên 12, đệm dưới 16 thành 20. Test sidebar kiểm số đo này."
+  }
+ ]
+}

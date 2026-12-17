@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 17/12/2026
 
+- **Sidebar** Stable (trang so Nav item, Nav sub item, số đo khung; Claude tự duyệt theo A13): mục đang chọn icon fg-secondary, chân thanh đệm dưới 20 như Figma. Từ đây mọi thay đổi ghi ở đây.
 - **File upload** Stable (trang so vùng thả và dòng tệp, Claude tự duyệt theo A13): icon cách chữ 8px, thanh tiến độ md, dòng lỗi icon đỏ và nút thử lại icon Refresh, prop mới `retryLabel`. **Progress**: ô nhãn % bên phải cao 20 như Figma. Từ đây mọi thay đổi ghi ở đây.
 - **Choice card** Stable (trang so Radio card và Checkbox card, Claude tự duyệt theo A13): rê chuột lên thẻ thì control cũng hover như Figma. Từ đây mọi thay đổi ghi ở đây.
 - **Command menu** Stable (trang so Figma và code, Claude tự duyệt theo A13): ô tìm và kẻ nhóm vẽ phía trong, mục cách 4, danh sách cao tối đa 424, phần trống đệm như Figma; FB-78. Từ đây mọi thay đổi ghi ở đây.

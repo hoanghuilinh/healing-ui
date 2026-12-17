@@ -14,6 +14,14 @@ test("sidebar: rộng 280, mục 36, active, thu gọn 68 có tooltip, nhóm con
   await expect(home).toHaveAttribute("aria-current", "page")
   expect((await home.boundingBox())?.height).toBe(36)
   expect(await home.evaluate((el) => getComputedStyle(el).fontWeight)).toBe("600")
+  // Figma Nav item current: icon fg-secondary (đậm hơn icon mục thường fg-quaternary).
+  const iconColor = (name: string) =>
+    nav.getByRole("link", { name }).locator("svg").first().evaluate((el) => getComputedStyle(el).color)
+  expect(await iconColor("Tổng quan")).not.toBe(await iconColor("Hộp thư"))
+  // Figma Footer: đệm dưới 20, không đệm trên.
+  const footer = nav.locator("[data-slot=sidebar-footer]")
+  await expect(footer).toHaveCSS("padding-bottom", "20px")
+  await expect(footer).toHaveCSS("padding-top", "0px")
 
   const sub = nav.getByRole("link", { name: "Website" })
   await sub.click()

@@ -4,10 +4,11 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 
 ## Đang chạy
 
-- Đang gộp chuỗi PR: #118 đến #199 đã merge; #200 File upload gộp main, chờ CI.
+- Đang gộp chuỗi PR: #118 đến #200 đã merge; #201 Sidebar gộp main, chờ CI.
 
 ## Chuỗi đã xong
 
+- 17/12/2026: #200 File upload Aligned.
 - 17/12/2026: #199 Choice card Aligned.
 - 17/12/2026: #198 Command menu Aligned.
 - 17/12/2026: #197 Menubar Aligned.

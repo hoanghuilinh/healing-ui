@@ -42,3 +42,9 @@ Claude tự duyệt theo A13 (17/12/2026). Nguồn: Figma Sidebar (18273:24635),
 - Rút gọn: không có SidebarRail, SidebarInput, SidebarMenuSkeleton, SidebarGroupAction, SidebarGroupContent.
 - Mobile là Drawer của Healing; rộng 280 và 68 theo Figma.
 - Không dùng cookie lưu trạng thái.
+
+## Lên Stable (17/12/2026)
+
+Claude tự duyệt theo A13. Trang so Figma và code: Nav item và khung Sidebar https://claude.ai/artifact/De73qz9rXSJMBRAUkxZgFg; Nav sub item https://claude.ai/artifact/Pu6W7GY6PKGzHkU3KK941H
+- Sửa: mục đang chọn icon fg-secondary như Figma (trước fg-quaternary); chân thanh đệm dưới 20, bỏ đệm trên (thu gọn dưới 16).
+- Khớp: Nav item sm, md, hover, focus, badge, chỉ icon; Nav sub item; đầu thanh, nội dung.

@@ -69,10 +69,13 @@ const BLUR_HIERARCHY = /^(glass|overlay(-light|-ghost)?)$/
 const fixedHierarchies = existsSync(own)
   ? [...readFileSync(own, "utf8").matchAll(/hierarchy: "([a-z-]+)"/g)].map((m) => m[1])
   : []
+// Chỉ lấy hằng viền (RIM, RIM_GRADIENT) mà không dùng buttonVariants (Rating scale) thì cũng không tính.
+const importsButtonVariants = existsSync(own) && /\bbuttonVariants\b/.test(readFileSync(own, "utf8"))
 const skipShared = (p: string) =>
   p.endsWith("button-variants.ts") &&
-  fixedHierarchies.length > 0 &&
-  !fixedHierarchies.some((h) => BLUR_HIERARCHY.test(h))
+  (!importsButtonVariants ||
+    (fixedHierarchies.length > 0 &&
+      !fixedHierarchies.some((h) => BLUR_HIERARCHY.test(h))))
 const blur = src.some(
   (p) => uses(p) && !skipShared(p) && /backdrop-blur-(sm|md|lg|xl)/.test(readFileSync(p, "utf8"))
 )
