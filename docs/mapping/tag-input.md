@@ -16,3 +16,9 @@ Claude tự duyệt theo A13 (17/12/2026). Nguồn: Figma Tag input 16820:2661; 
 | showInputHelpIcon | chưa có prop riêng | Đặt Help icon ở trailing |
 | [A11y] combobox | textbox | Khác có lý do: chưa có danh sách gợi ý; cần gợi ý dùng Combobox multiple |
 | Enter, dấu phẩy; Backspace; mũi tên; aria-live | Giống | |
+
+## Lên Stable (17/12/2026)
+
+Claude tự duyệt theo A13. Trang so Figma và code: https://claude.ai/artifact/WecMwkrzX8cCsCmJ1cuq42
+- Sửa: thẻ 20 ở xs, sm và 24 ở md, lg (trước 20, 24, 28, 28), cả kiểu outer; chữ gõ cao như thẻ; thẻ và chữ cách 6; đệm ngang 8 (xs), 12 (sm, md, lg), có thẻ thì đệm trái 6, 8, 8, 10; outer thẻ cách 6 (xs, sm), 8 (md, lg); icon cảnh báo cuối ô khi lỗi.
+- Giữ có chủ đích: đã có thẻ thì ẩn chữ gợi ý (Figma vẫn hiện).
