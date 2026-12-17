@@ -97,3 +97,22 @@ test("select inline Stable: chevron 16 (sm) · 20 (md), mở thì chevron quay l
   expect(await icon.evaluate((el) => getComputedStyle(el).rotate)).toBe("180deg")
   expect(await icon.evaluate((el) => getComputedStyle(el).color)).toBe(color)
 })
+
+test("select compact Stable: đã chọn thì icon fg-primary, mở thì chevron quay lên", async ({ page }) => {
+  await page.goto("/docs/components/select")
+  await page.waitForLoadState("networkidle")
+  const lang = page.getByRole("combobox", { name: "Ngôn ngữ (md)" })
+  const icon = lang.locator("> svg")
+  const primary = await page.evaluate(() => {
+    const d = document.createElement("div")
+    d.className = "text-fg-primary"
+    document.body.append(d)
+    const c = getComputedStyle(d).color
+    d.remove()
+    return c
+  })
+  expect(await icon.evaluate((el) => getComputedStyle(el).color)).toBe(primary)
+  await lang.click()
+  await expect(page.getByRole("listbox")).toBeVisible()
+  expect(await lang.locator("[data-slot=select-icon]").evaluate((el) => getComputedStyle(el).rotate)).toBe("180deg")
+})

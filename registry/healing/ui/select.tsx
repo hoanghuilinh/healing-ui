@@ -85,7 +85,8 @@ const INLINE_SIZE: Record<SelectSize, string> = {
 // Figma Compact select (14485:92143): ô thu gọn chỉ icon, cờ hoặc chữ ngắn; chữ Text sm, icon và chevron 20.
 // xs 32 (đệm 6, khe 2, bo 8) · sm 36 (đệm 8, khe 4, bo 8) · md 40 (đệm 10, khe 4, bo 10); chỉ có chữ thì lề trái 10, 12, 12.
 // Chỉ icon: đặt icon trước <SelectValue className="sr-only" /> để trình đọc vẫn đọc giá trị.
-// hover: nền bg-primary_hover, viền border-control_hover; focused: focus-ring; lỗi chỉ đổi viền (ô hẹp, chữ lỗi ở ô cha).
+// hover: nền bg-primary_hover, viền border-control_hover; focused: focus-ring; mở: chevron quay lên; lỗi chỉ đổi viền (ô hẹp, chữ lỗi ở ô cha).
+// Đã chọn thì icon fg-primary (Base UI bỏ data-placeholder khi có giá trị).
 const COMPACT_BASE = [
   "flex w-auto shrink-0 cursor-pointer items-center bg-primary text-left text-sm text-primary shadow-xs outline-none select-none",
   "inset-ring inset-ring-(--color-border-control) transition-[box-shadow,background-color] duration-100 motion-reduce:transition-none",
@@ -95,7 +96,8 @@ const COMPACT_BASE = [
   "data-disabled:cursor-not-allowed data-disabled:opacity-50 data-disabled:hover:bg-primary",
   "hover:[&_[data-slot=select-icon]]:text-fg-quaternary-hover [&_[data-slot=select-icon]_svg]:size-5",
   "[&_[data-slot=select-value]]:flex-none [&_[data-slot=select-value]_svg:not([class*='size-'])]:size-5",
-  "[&>svg]:shrink-0 [&>svg]:text-fg-quaternary [&>svg:not([class*='size-'])]:size-5 data-[filled]:[&>svg]:text-fg-primary",
+  "[&>svg]:shrink-0 [&>svg]:text-fg-quaternary [&>svg:not([class*='size-'])]:size-5 not-data-placeholder:[&>svg]:text-fg-primary",
+  "data-popup-open:[&_[data-slot=select-icon]]:rotate-180",
 ]
 const COMPACT_SIZE: Record<SelectSize, string> = {
   xs: "h-(--control-height-xs) gap-xxs rounded-md p-sm [&:not(:has(>svg,>img,[data-slot=select-value]_svg))]:pl-lg",

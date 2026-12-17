@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 17/12/2026
 
+- **Compact select** (SelectTrigger variant compact) Stable (trang so 6 trạng thái, Claude tự duyệt theo A13): đã chọn thì icon fg-primary, mở thì chevron quay lên. Từ đây mọi thay đổi ghi ở đây.
 - **Inline select** (SelectTrigger variant inline) Stable (trang so 5 trạng thái, Claude tự duyệt theo A13): chevron md 20, mở thì chevron quay lên giữ màu, vòng focus góc vuông. Từ đây mọi thay đổi ghi ở đây.
 - **Tab divider** (TabsSeparator) Stable (trang so 3 cỡ, Claude tự duyệt theo A13): vạch border-secondary, lề 4 hai bên. Từ đây mọi thay đổi ghi ở đây.
 - **Tab** (TabsTrigger) Stable (trang so 8 hàng × 8 kiểu, Claude tự duyệt theo A13): chỉ icon vuông 36, disabled mờ 50%, số đếm xám ở line-filled-gray, line-outline. Từ đây mọi thay đổi ghi ở đây.
