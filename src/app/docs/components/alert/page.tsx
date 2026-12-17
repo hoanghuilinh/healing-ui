@@ -68,7 +68,7 @@ export default function AlertPage() {
   return (
     <ComponentDoc
       slug="alert"
-      status="Aligned"
+      status="Stable"
       figmaNodeId="1130-81134"
       description={
         <p>

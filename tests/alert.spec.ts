@@ -23,13 +23,14 @@ test("alert: role theo intent, đo floating stroke và lighter", async ({ page }
     const icon = e.querySelector("[data-slot=featured-icon]") as HTMLElement
     const text = e.querySelector("[data-slot=alert-content]") as HTMLElement
     return {
-      pad: s.paddingTop,
+      // Figma vẽ viền phía trong: mép tới nội dung (viền + đệm) là 16.
+      pad: parseFloat(s.paddingTop) + parseFloat(s.borderTopWidth),
       radius: s.borderTopLeftRadius,
       icon: icon.offsetWidth,
       gap: Math.round(text.getBoundingClientRect().left - icon.getBoundingClientRect().right),
     }
   })
-  expect(m).toEqual({ pad: "16px", radius: "12px", icon: 40, gap: 12 })
+  expect(m).toEqual({ pad: 16, radius: "12px", icon: 40, gap: 12 })
   const lighterIcon = await section(page, "lighter").locator("[data-slot=alert] svg").first().boundingBox()
   expect(Math.round(lighterIcon!.width)).toBe(20)
 })
