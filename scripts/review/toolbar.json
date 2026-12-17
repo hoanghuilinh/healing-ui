@@ -1,0 +1,23 @@
+{
+ "component": "Rich text editor floating toolbar",
+ "figmaSet": "9291:557669",
+ "rows": [
+  {
+   "id": "floating",
+   "label": "floating, simple",
+   "note": "Đã sửa: viền thanh nổi vẽ phía trong (trước viền ngoài làm thanh lớn hơn 2px). Figma CS-120: biến thể simple bị ghim chế độ Dark, đã gỡ (FB-80).",
+   "variants": [
+    {
+     "type": "simple"
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "plain",
+   "label": "Toolbar plain (Rich text editor toolbar)",
+   "note": "Khung không nền, nút cách 2, vạch chia 12 × 32 (vạch 1 × 20): đối chiếu số đo, khớp. Color picker trong thanh là nội dung tự do (chưa có component riêng)."
+  }
+ ]
+}

@@ -14,3 +14,10 @@ Claude tự duyệt theo A13 (17/12/2026). Nguồn: Figma Rich text editor toolb
 | Bulk action bar | Blocks: `Toolbar variant="floating"` + chữ đếm (aria-live) + ToolbarButton |
 
 A11y: role toolbar cần aria-label; Tab vào một lần, phím mũi tên đi giữa nút (Base UI roving tabindex); nút chỉ icon có aria-label và tooltip.
+
+## Lên Stable (17/12/2026)
+
+Claude tự duyệt theo A13. Trang so Figma và code: thanh nổi https://claude.ai/artifact/LR9tMKw73ALbKu8U8S75j9; nút (Rich text editor icon) https://claude.ai/artifact/WMrEq7KfDD69FwQLddaD68
+- Sửa: thanh nổi viền vẽ phía trong (inset-ring), trước viền ngoài làm thanh lớn hơn 2px.
+- Figma CS-120: Rich text editor floating toolbar simple bị ghim chế độ Dark, đã gỡ (FB-80).
+- Khớp: nút 32, icon 20, pressed, hover, focus; plain khe 2, vạch chia 12 × 32.

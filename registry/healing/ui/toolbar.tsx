@@ -30,7 +30,7 @@ function Toolbar({ variant = "plain", orientation = "horizontal", className, ...
       className={cn(
         "flex w-fit items-center gap-xxs",
         orientation === "vertical" && "flex-col",
-        variant === "floating" && "rounded-xl border border-secondary bg-primary p-sm shadow-lg",
+        variant === "floating" && "rounded-xl bg-primary p-sm shadow-lg inset-ring inset-ring-(--color-border-secondary)",
         className
       )}
       {...props}
