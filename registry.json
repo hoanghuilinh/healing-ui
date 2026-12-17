@@ -3532,6 +3532,30 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "pricing-07",
+      "type": "registry:block",
+      "title": "Pricing 07",
+      "description": "Section bảng giá theo Figma Pricing section (simple-cards-03): ba thẻ gói hai nút, danh sách tính năng dấu tích viền.",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/badge",
+        "@healing/button"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#pricing-07",
+      "files": [
+        {
+          "path": "registry/healing/blocks/pricing-07/page.tsx",
+          "type": "registry:page",
+          "target": "app/pricing-07/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/pricing-07/components/pricing-dual-action.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }
