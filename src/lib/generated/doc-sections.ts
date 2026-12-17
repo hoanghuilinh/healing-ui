@@ -5658,6 +5658,18 @@ export const DOC_SECTIONS: readonly DocSection[] = [
   {
     "page": "Tooltip",
     "href": "/docs/components/tooltip",
+    "id": "help-icon",
+    "title": "Help icon"
+  },
+  {
+    "page": "Tooltip",
+    "href": "/docs/components/tooltip",
+    "id": "toggletip",
+    "title": "Toggletip"
+  },
+  {
+    "page": "Tooltip",
+    "href": "/docs/components/tooltip",
     "id": "arrow",
     "title": "Mũi tên và cạnh"
   },

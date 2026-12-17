@@ -113,6 +113,7 @@
     { "id": "13776:57442", "name": "System banner", "path": "/docs/components/alert" },
     { "id": "18366:7898", "name": "Suggestion chip", "path": "/docs/components/chip" },
     { "id": "18124:19586", "name": "Dropdown chip", "path": "/docs/components/chip" },
-    { "id": "13788:9426", "name": "Filter chip", "path": "/docs/components/chip" }
+    { "id": "13788:9426", "name": "Filter chip", "path": "/docs/components/chip" },
+    { "id": "1054:13", "name": "Help icon", "path": "/docs/components/tooltip" }
   ]
 }

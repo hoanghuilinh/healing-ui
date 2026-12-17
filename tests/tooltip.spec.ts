@@ -46,3 +46,32 @@ test("tooltip: có mô tả thì rộng 320; phím tắt có chip", async ({ pag
   await expect(page.locator("[data-slot=tooltip-shortcut]")).toBeVisible()
   expect(await page.locator("[data-slot=tooltip-shortcut]").evaluate((el) => (el as HTMLElement).offsetHeight)).toBe(18)
 })
+
+test("tooltip: Help icon 20 (vùng bấm 24), focus hiện tooltip có mô tả; Toggletip bấm mở popover", async ({ page }) => {
+  await page.goto(PAGE)
+  const help = page.getByRole("button", { name: "Trợ giúp: Mã số thuế" })
+  const box = await help.boundingBox()
+  expect(box?.width).toBe(20)
+  expect(box?.height).toBe(20)
+  const hit = await help.evaluate((el) => {
+    const a = getComputedStyle(el, "::after")
+    return [a.position, a.top]
+  })
+  expect(hit).toEqual(["absolute", "-2px"])
+  expect(await help.evaluate((el) => el.querySelector("svg")?.getBoundingClientRect().width)).toBe(16)
+  await help.focus()
+  await page.keyboard.press("Shift+Tab")
+  await page.keyboard.press("Tab")
+  const tip = page.getByRole("tooltip", { name: /Mã số thuế/ })
+  await expect(tip).toBeVisible()
+  await expect(tip).toContainText("10 hoặc 13 chữ số")
+
+  const toggle = page.getByRole("button", { name: "Trợ giúp: Hạn mức chuyển khoản" })
+  await toggle.click()
+  const dialog = page.getByRole("dialog", { name: "Hạn mức chuyển khoản" })
+  await expect(dialog).toBeVisible()
+  await expect(dialog.getByRole("link", { name: "Xem biểu phí" })).toBeVisible()
+  await page.keyboard.press("Escape")
+  await expect(dialog).toBeHidden()
+  await expect(toggle).toBeFocused()
+})
