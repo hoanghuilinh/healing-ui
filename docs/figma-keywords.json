@@ -1313,6 +1313,16 @@
         "inspector field",
         "compact field"
       ]
+    },
+    {
+      "id": "18561:8443",
+      "name": "Property field",
+      "keywords": [
+        "property row",
+        "record field",
+        "detail field",
+        "attribute"
+      ]
     }
   ]
 }

@@ -4906,6 +4906,72 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Nửa vòng"
   },
   {
+    "page": "Property field",
+    "href": "/docs/components/property-field",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Property field",
+    "href": "/docs/components/property-field",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Property field",
+    "href": "/docs/components/property-field",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Property field",
+    "href": "/docs/components/property-field",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Property field",
+    "href": "/docs/components/property-field",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Property field",
+    "href": "/docs/components/property-field",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Property field",
+    "href": "/docs/components/property-field",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Property field",
+    "href": "/docs/components/property-field",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Property field",
+    "href": "/docs/components/property-field",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Property field",
+    "href": "/docs/components/property-field",
+    "id": "task",
+    "title": "Thuộc tính task"
+  },
+  {
+    "page": "Property field",
+    "href": "/docs/components/property-field",
+    "id": "empty",
+    "title": "Trống"
+  },
+  {
     "page": "Radio group",
     "href": "/docs/components/radio-group",
     "id": "installation",

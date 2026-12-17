@@ -215,6 +215,10 @@ const SAMPLES: Record<string, { name: string; jsx: string }> = {
     name: "List, ListItem, ListItemContent, ListItemTitle",
     jsx: '<List><ListItem render={<a href="#" />}><ListItemContent><ListItemTitle>Mục</ListItemTitle></ListItemContent></ListItem></List>',
   },
+  "property-field": {
+    name: "PropertyField, PropertyFieldValue, PropertyFieldInput",
+    jsx: '<div><PropertyField label="Status"><PropertyFieldValue type="select">Done</PropertyFieldValue></PropertyField><PropertyField label="Due"><PropertyFieldInput defaultValue="20/12" /></PropertyField></div>',
+  },
   "inline-field": {
     name: "InlineField, InlineFieldInput, InlineFieldNumber, InlineFieldColor",
     jsx: '<div><InlineField label="Tên"><InlineFieldInput defaultValue="A" /></InlineField><InlineField label="W"><InlineFieldNumber defaultValue={1} /></InlineField><InlineField label="Fill"><InlineFieldColor /></InlineField></div>',
