@@ -1,0 +1,517 @@
+{
+ "component": "Tab",
+ "figmaSet": "43:2412",
+ "hoverSelector": "[data-slot=tabs-trigger]",
+ "swap": {
+  "prop": "icon",
+  "key": "460e43355ae706fe0535c1234cf4e2c955372529"
+ },
+ "rows": [
+  {
+   "id": "default",
+   "label": "Chưa chọn, md (8 kiểu)",
+   "note": "Từ trái: pill-brand, pill-gray, line, line-filled-brand, line-filled-gray, line-outline, track, track-compact. Icon 16, chữ, số đếm 2. Tab đứng riêng (danh sách code bỏ nền, viền đáy).",
+   "variants": [
+    {
+     "selected": "false",
+     "size": "md",
+     "type": "pill-brand",
+     "iconOnly": "false",
+     "state": "default"
+    },
+    {
+     "selected": "false",
+     "size": "md",
+     "type": "pill-gray",
+     "iconOnly": "false",
+     "state": "default"
+    },
+    {
+     "selected": "false",
+     "size": "md",
+     "type": "line",
+     "iconOnly": "false",
+     "state": "default"
+    },
+    {
+     "selected": "false",
+     "size": "md",
+     "type": "line-filled-brand",
+     "iconOnly": "false",
+     "state": "default"
+    },
+    {
+     "selected": "false",
+     "size": "md",
+     "type": "line-filled-gray",
+     "iconOnly": "false",
+     "state": "default"
+    },
+    {
+     "selected": "false",
+     "size": "md",
+     "type": "line-outline",
+     "iconOnly": "false",
+     "state": "default"
+    },
+    {
+     "selected": "false",
+     "size": "md",
+     "type": "track",
+     "iconOnly": "false",
+     "state": "default"
+    },
+    {
+     "selected": "false",
+     "size": "md",
+     "type": "track-compact",
+     "iconOnly": "false",
+     "state": "default"
+    }
+   ]
+  },
+  {
+   "id": "selected",
+   "label": "Đang chọn, md",
+   "note": "",
+   "variants": [
+    {
+     "selected": "true",
+     "size": "md",
+     "type": "pill-brand",
+     "iconOnly": "false",
+     "state": "default"
+    },
+    {
+     "selected": "true",
+     "size": "md",
+     "type": "pill-gray",
+     "iconOnly": "false",
+     "state": "default"
+    },
+    {
+     "selected": "true",
+     "size": "md",
+     "type": "line",
+     "iconOnly": "false",
+     "state": "default"
+    },
+    {
+     "selected": "true",
+     "size": "md",
+     "type": "line-filled-brand",
+     "iconOnly": "false",
+     "state": "default"
+    },
+    {
+     "selected": "true",
+     "size": "md",
+     "type": "line-filled-gray",
+     "iconOnly": "false",
+     "state": "default"
+    },
+    {
+     "selected": "true",
+     "size": "md",
+     "type": "line-outline",
+     "iconOnly": "false",
+     "state": "default"
+    },
+    {
+     "selected": "true",
+     "size": "md",
+     "type": "track",
+     "iconOnly": "false",
+     "state": "default"
+    },
+    {
+     "selected": "true",
+     "size": "md",
+     "type": "track-compact",
+     "iconOnly": "false",
+     "state": "default"
+    }
+   ]
+  },
+  {
+   "id": "hover",
+   "label": "Hover, md",
+   "note": "",
+   "hover": true,
+   "variants": [
+    {
+     "selected": "false",
+     "size": "md",
+     "type": "pill-brand",
+     "iconOnly": "false",
+     "state": "hover"
+    },
+    {
+     "selected": "false",
+     "size": "md",
+     "type": "pill-gray",
+     "iconOnly": "false",
+     "state": "hover"
+    },
+    {
+     "selected": "false",
+     "size": "md",
+     "type": "line",
+     "iconOnly": "false",
+     "state": "hover"
+    },
+    {
+     "selected": "false",
+     "size": "md",
+     "type": "line-filled-brand",
+     "iconOnly": "false",
+     "state": "hover"
+    },
+    {
+     "selected": "false",
+     "size": "md",
+     "type": "line-filled-gray",
+     "iconOnly": "false",
+     "state": "hover"
+    },
+    {
+     "selected": "false",
+     "size": "md",
+     "type": "line-outline",
+     "iconOnly": "false",
+     "state": "hover"
+    },
+    {
+     "selected": "false",
+     "size": "md",
+     "type": "track",
+     "iconOnly": "false",
+     "state": "hover"
+    },
+    {
+     "selected": "false",
+     "size": "md",
+     "type": "track-compact",
+     "iconOnly": "false",
+     "state": "hover"
+    }
+   ]
+  },
+  {
+   "id": "focused",
+   "label": "Focus, md",
+   "note": "",
+   "focus": true,
+   "variants": [
+    {
+     "selected": "false",
+     "size": "md",
+     "type": "pill-brand",
+     "iconOnly": "false",
+     "state": "focused"
+    },
+    {
+     "selected": "false",
+     "size": "md",
+     "type": "pill-gray",
+     "iconOnly": "false",
+     "state": "focused"
+    },
+    {
+     "selected": "false",
+     "size": "md",
+     "type": "line",
+     "iconOnly": "false",
+     "state": "focused"
+    },
+    {
+     "selected": "false",
+     "size": "md",
+     "type": "line-filled-brand",
+     "iconOnly": "false",
+     "state": "focused"
+    },
+    {
+     "selected": "false",
+     "size": "md",
+     "type": "line-filled-gray",
+     "iconOnly": "false",
+     "state": "focused"
+    },
+    {
+     "selected": "false",
+     "size": "md",
+     "type": "line-outline",
+     "iconOnly": "false",
+     "state": "focused"
+    },
+    {
+     "selected": "false",
+     "size": "md",
+     "type": "track",
+     "iconOnly": "false",
+     "state": "focused"
+    },
+    {
+     "selected": "false",
+     "size": "md",
+     "type": "track-compact",
+     "iconOnly": "false",
+     "state": "focused"
+    }
+   ]
+  },
+  {
+   "id": "disabled",
+   "label": "Disabled, md",
+   "note": "",
+   "variants": [
+    {
+     "selected": "false",
+     "size": "md",
+     "type": "pill-brand",
+     "iconOnly": "false",
+     "state": "disabled"
+    },
+    {
+     "selected": "false",
+     "size": "md",
+     "type": "pill-gray",
+     "iconOnly": "false",
+     "state": "disabled"
+    },
+    {
+     "selected": "false",
+     "size": "md",
+     "type": "line",
+     "iconOnly": "false",
+     "state": "disabled"
+    },
+    {
+     "selected": "false",
+     "size": "md",
+     "type": "line-filled-brand",
+     "iconOnly": "false",
+     "state": "disabled"
+    },
+    {
+     "selected": "false",
+     "size": "md",
+     "type": "line-filled-gray",
+     "iconOnly": "false",
+     "state": "disabled"
+    },
+    {
+     "selected": "false",
+     "size": "md",
+     "type": "line-outline",
+     "iconOnly": "false",
+     "state": "disabled"
+    },
+    {
+     "selected": "false",
+     "size": "md",
+     "type": "track",
+     "iconOnly": "false",
+     "state": "disabled"
+    },
+    {
+     "selected": "false",
+     "size": "md",
+     "type": "track-compact",
+     "iconOnly": "false",
+     "state": "disabled"
+    }
+   ]
+  },
+  {
+   "id": "icon-only",
+   "label": "Chỉ icon, md",
+   "note": "Code: trigger chỉ có icon và aria-label.",
+   "variants": [
+    {
+     "selected": "false",
+     "size": "md",
+     "type": "pill-brand",
+     "iconOnly": "true",
+     "state": "default"
+    },
+    {
+     "selected": "false",
+     "size": "md",
+     "type": "pill-gray",
+     "iconOnly": "true",
+     "state": "default"
+    },
+    {
+     "selected": "false",
+     "size": "md",
+     "type": "line",
+     "iconOnly": "true",
+     "state": "default"
+    },
+    {
+     "selected": "false",
+     "size": "md",
+     "type": "line-filled-brand",
+     "iconOnly": "true",
+     "state": "default"
+    },
+    {
+     "selected": "false",
+     "size": "md",
+     "type": "line-filled-gray",
+     "iconOnly": "true",
+     "state": "default"
+    },
+    {
+     "selected": "false",
+     "size": "md",
+     "type": "line-outline",
+     "iconOnly": "true",
+     "state": "default"
+    },
+    {
+     "selected": "false",
+     "size": "md",
+     "type": "track",
+     "iconOnly": "true",
+     "state": "default"
+    },
+    {
+     "selected": "false",
+     "size": "md",
+     "type": "track-compact",
+     "iconOnly": "true",
+     "state": "default"
+    }
+   ]
+  },
+  {
+   "id": "sm",
+   "label": "Đang chọn, sm",
+   "note": "",
+   "variants": [
+    {
+     "selected": "true",
+     "size": "sm",
+     "type": "pill-brand",
+     "iconOnly": "false",
+     "state": "default"
+    },
+    {
+     "selected": "true",
+     "size": "sm",
+     "type": "pill-gray",
+     "iconOnly": "false",
+     "state": "default"
+    },
+    {
+     "selected": "true",
+     "size": "sm",
+     "type": "line",
+     "iconOnly": "false",
+     "state": "default"
+    },
+    {
+     "selected": "true",
+     "size": "sm",
+     "type": "line-filled-brand",
+     "iconOnly": "false",
+     "state": "default"
+    },
+    {
+     "selected": "true",
+     "size": "sm",
+     "type": "line-filled-gray",
+     "iconOnly": "false",
+     "state": "default"
+    },
+    {
+     "selected": "true",
+     "size": "sm",
+     "type": "line-outline",
+     "iconOnly": "false",
+     "state": "default"
+    },
+    {
+     "selected": "true",
+     "size": "sm",
+     "type": "track",
+     "iconOnly": "false",
+     "state": "default"
+    },
+    {
+     "selected": "true",
+     "size": "sm",
+     "type": "track-compact",
+     "iconOnly": "false",
+     "state": "default"
+    }
+   ]
+  },
+  {
+   "id": "lg",
+   "label": "Đang chọn, lg",
+   "note": "",
+   "variants": [
+    {
+     "selected": "true",
+     "size": "lg",
+     "type": "pill-brand",
+     "iconOnly": "false",
+     "state": "default"
+    },
+    {
+     "selected": "true",
+     "size": "lg",
+     "type": "pill-gray",
+     "iconOnly": "false",
+     "state": "default"
+    },
+    {
+     "selected": "true",
+     "size": "lg",
+     "type": "line",
+     "iconOnly": "false",
+     "state": "default"
+    },
+    {
+     "selected": "true",
+     "size": "lg",
+     "type": "line-filled-brand",
+     "iconOnly": "false",
+     "state": "default"
+    },
+    {
+     "selected": "true",
+     "size": "lg",
+     "type": "line-filled-gray",
+     "iconOnly": "false",
+     "state": "default"
+    },
+    {
+     "selected": "true",
+     "size": "lg",
+     "type": "line-outline",
+     "iconOnly": "false",
+     "state": "default"
+    },
+    {
+     "selected": "true",
+     "size": "lg",
+     "type": "track",
+     "iconOnly": "false",
+     "state": "default"
+    },
+    {
+     "selected": "true",
+     "size": "lg",
+     "type": "track-compact",
+     "iconOnly": "false",
+     "state": "default"
+    }
+   ]
+  }
+ ]
+}

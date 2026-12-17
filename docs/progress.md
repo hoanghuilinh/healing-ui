@@ -4,10 +4,11 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 
 ## Đang chạy
 
-- Đang gộp chuỗi PR: #118 đến #210 đã merge; #211 Color input lên Stable gộp main, chờ CI.
+- Đang gộp chuỗi PR: #118 đến #211 đã merge; #212 Tab lên Stable gộp main, chờ CI.
 
 ## Chuỗi đã xong
 
+- 17/12/2026: #211 Color input lên Stable Aligned.
 - 17/12/2026: #210 Resizable lên Stable Aligned.
 - 17/12/2026: #209 Carousel lên Stable Aligned.
 - 17/12/2026: #208 Color picker lên Stable Aligned.
