@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 17/12/2026
 
+- **Label** Stable (trang so Figma và code 5 hàng, Claude tự duyệt theo A13): không đổi code. Từ đây mọi thay đổi ghi ở đây.
 - **Separator** Stable (trang so Figma và code 2 hàng, khớp từng pixel, Claude tự duyệt theo A13): không đổi code. Từ đây mọi thay đổi ghi ở đây.
 - **Icon button** Stable (trang so Figma và code 8 hàng, Claude tự duyệt theo A13): không đổi code; Figma CS-115. Từ đây mọi thay đổi ghi ở đây.
 - **Spinner** Stable (trang so Figma và code 3 hàng, Claude tự duyệt theo A13): `dot-circle` vẽ lại theo Figma, vòng chấm tròn cách đều (cỡ chấm 4, 6, 8, 8 theo size) thay vòng liền. Từ đây mọi thay đổi ghi ở đây.

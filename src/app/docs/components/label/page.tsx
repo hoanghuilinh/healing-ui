@@ -44,7 +44,7 @@ export default function LabelPage() {
   return (
     <ComponentDoc
       slug="label"
-      status="Aligned"
+      status="Stable"
       figmaNodeId="17224-2793"
       description={
         <p>

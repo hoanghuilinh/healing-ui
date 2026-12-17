@@ -37,3 +37,7 @@
 ## Khác shadcn
 
 shadcn Label bọc Radix Label, không có size, required, subtext. Healing dùng thẻ `label` gốc (Base UI không có Label riêng; Field.Label dùng khi có Field) và thêm các prop trên.
+
+## Lên Stable (17/12/2026)
+
+Trang so Figma và code 5 hàng (3 size; dấu *; chữ phụ; lỗi; khoá): https://claude.ai/artifact/83c1CeZquFk6SMNhprNGaH. Khớp. surface on-brand không so ảnh (khung so nền trắng); Help icon, Link đặt cạnh Label nên không so. Claude tự duyệt theo A13.
