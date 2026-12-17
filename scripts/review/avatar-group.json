@@ -1,0 +1,84 @@
+{
+ "component": "Avatar group",
+ "figmaSet": "18277:57803",
+ "rows": [
+  {
+   "id": "default",
+   "label": "Avatar group size xs, sm, md (code sm, md, lg): 5 avatar, +5, nút thêm",
+   "note": "Khớp từng px chiều rộng (616): avatar 24, 32, 40 chồng 4, 8, 12, viền trắng 1.5; ô +5 là Avatar chữ gray; nút thêm viền đứt, cách 8. Ảnh mẫu khác ảnh Figma (code dùng ảnh minh hoạ), chỉ so khung, cỡ, khoảng chồng.",
+   "variants": [
+    {
+     "size": "sm",
+     "add": true
+    },
+    {
+     "size": "md",
+     "add": true
+    },
+    {
+     "size": "lg",
+     "add": true
+    }
+   ]
+  },
+  {
+   "id": "default-no-add",
+   "label": "Avatar group showAddMoreButton=false",
+   "note": "Khớp chiều rộng (496). Ảnh mẫu khác ảnh Figma (code dùng ảnh minh hoạ), chỉ so khung, cỡ, khoảng chồng.",
+   "variants": [
+    {
+     "size": "sm",
+     "add": false
+    },
+    {
+     "size": "md",
+     "add": false
+    },
+    {
+     "size": "lg",
+     "add": false
+    }
+   ]
+  },
+  {
+   "id": "compact",
+   "label": "Compact avatar group style=default, size sm, md, lg",
+   "note": "Khớp: khung pill nền trắng bóng xs, đệm 2, chồng 2, số đếm text-tertiary cách 6, 8, 10. Code hẹp hơn 1 px (khử răng cưa chữ +4). Ảnh mẫu khác ảnh Figma (code dùng ảnh minh hoạ), chỉ so khung, cỡ, khoảng chồng.",
+   "variants": [
+    {
+     "size": "sm",
+     "stroke": false
+    },
+    {
+     "size": "md",
+     "stroke": false
+    },
+    {
+     "size": "lg",
+     "stroke": false
+    }
+   ]
+  },
+  {
+   "id": "compact-stroke",
+   "label": "Compact avatar group style=stroke, size sm, md, lg",
+   "note": "Khớp: thêm viền border-secondary. Code hẹp hơn 1 px. Ảnh mẫu khác ảnh Figma (code dùng ảnh minh hoạ), chỉ so khung, cỡ, khoảng chồng.",
+   "variants": [
+    {
+     "size": "sm",
+     "stroke": true
+    },
+    {
+     "size": "md",
+     "stroke": true
+    },
+    {
+     "size": "lg",
+     "stroke": true
+    }
+   ]
+  }
+ ],
+ "effects": [],
+ "questions": []
+}
