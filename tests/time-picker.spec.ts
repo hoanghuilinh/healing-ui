@@ -62,3 +62,12 @@ test("time-picker: chỉ đọc không mở, cỡ 32 36 40", async ({ page }) =>
     expect((await page.getByRole("button", { name: `Cỡ ${size} size ${size}` }).boundingBox())?.height).toBe(h)
   }
 })
+
+test("time-picker: icon đồng hồ 16 ở xs, sm và 20 ở md, bo 8 (Figma)", async ({ page }) => {
+  await page.goto(PAGE)
+  for (const [size, w] of [["xs", "16px"], ["sm", "16px"], ["md", "20px"]] as const) {
+    const t = page.getByRole("button", { name: `Cỡ ${size} size ${size}` })
+    await expect(t.locator("[data-slot=time-picker-icon] svg")).toHaveCSS("width", w)
+    await expect(t).toHaveCSS("border-top-left-radius", "8px")
+  }
+})

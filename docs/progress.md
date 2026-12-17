@@ -4,10 +4,11 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 
 ## Đang chạy
 
-- Đang gộp chuỗi PR: #118 đến #203 đã merge; #204 Toolbar gộp main, chờ CI.
+- Đang gộp chuỗi PR: #118 đến #204 đã merge; #205 Time picker gộp main, chờ CI.
 
 ## Chuỗi đã xong
 
+- 17/12/2026: #204 Toolbar Aligned.
 - 17/12/2026: #203 Tree view Aligned.
 - 17/12/2026: #202 Navigation menu Aligned.
 - 17/12/2026: #201 Sidebar Aligned.

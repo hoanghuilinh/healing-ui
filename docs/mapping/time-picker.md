@@ -14,3 +14,9 @@ Claude tự duyệt theo A13 (17/12/2026). Nguồn: Figma Time picker 17010:2408
 | (không có) | showLabel, showHint, showDescription | dùng Field (FieldLabel, FieldDescription) với aria-labelledby, aria-describedby | Tên đọc tự ghép giá trị |
 | (không có) | menu: cột rộng 64, ô 36 bo 4, chọn bg-brand-solid đậm 600, đường ngăn border-secondary | Giống | |
 | [A11y] | combobox mở dialog, mỗi cột listbox; ↑↓, Tab, Enter, Esc; không tự đóng | Giống; chưa gõ trực tiếp hh:mm | Ghi ở mục Khác Figma |
+
+## Lên Stable (17/12/2026)
+
+Claude tự duyệt theo A13. Trang so Figma và code: https://claude.ai/artifact/GZsxMKEKfpRnfMUxdg9M7F
+- Khớp: ba cỡ 32, 36, 40; placeholder, khoá, chỉ đọc, hover, focus, lỗi, mở; icon đồng hồ 16 (xs, sm), 20 (md). Không đổi code.
+- Giữ: mũi tên ChevronDown (Figma chevron-down-small; bộ icon chưa có bản small, FB-62 chờ Linh, như Select).
