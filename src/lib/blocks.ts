@@ -129,6 +129,20 @@ export const BLOCKS: readonly Block[] = [
       "registry/healing/blocks/app-shell-01/components/app-header.tsx",
     ],
   },
+  {
+    name: "dashboard-01",
+    title: "Dashboard 01",
+    description: "Bảng điều khiển trong khung app-shell-01: Page header có avatar, bốn thẻ số liệu (Metric), bảng hoá đơn chọn được hàng, có phân trang. Chưa có hàng biểu đồ.",
+    category: "application",
+    figma: "17152:5002",
+    files: [
+      "registry/healing/blocks/dashboard-01/page.tsx",
+      "registry/healing/blocks/dashboard-01/components/metric-cards.tsx",
+      "registry/healing/blocks/dashboard-01/components/recent-invoices.tsx",
+      "registry/healing/blocks/app-shell-01/components/app-sidebar.tsx",
+      "registry/healing/blocks/app-shell-01/components/app-header.tsx",
+    ],
+  },
 ]
 
 /** Trang xem riêng của mọi block (test a11y, ảnh chụp). */

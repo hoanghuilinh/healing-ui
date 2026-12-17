@@ -881,7 +881,7 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
-| 8 | Dashboard page | [17152:5002](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17152-5002) | registry/healing/ui/dashboard-page.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 8 | Dashboard page | [17152:5002](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17152-5002) | registry/healing/blocks/dashboard-01 (block) | Có | Có | Một phần | Planned | type overview là block dashboard-01, chưa có hàng biểu đồ (Revenue, Sales by channel: chờ Linh duyệt thư viện biểu đồ); analytics cần biểu đồ; empty làm dần |  |
 
 ### Trang Settings page ([17133:471](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17133-471))
 
