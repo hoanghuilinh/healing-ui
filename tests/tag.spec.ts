@@ -42,3 +42,11 @@ test("tag: xoá, focus, nhóm", async ({ page }) => {
   await expect(section(page, "state").getByRole("button")).toHaveCount(0)
   await expect(section(page, "state").locator("[data-invalid] svg").first()).toBeVisible()
 })
+
+test("tag: icon cảnh báo invalid 12 ở sm, md, 16 ở lg", async ({ page }) => {
+  await page.goto("/review/tag")
+  const sizes = await page
+    .locator("#states [data-invalid] svg")
+    .evaluateAll((els) => els.filter((e) => !e.closest("button")).map((e) => Math.round(e.getBoundingClientRect().width)))
+  expect(sizes).toEqual([12, 12, 16])
+})
