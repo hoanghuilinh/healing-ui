@@ -89,7 +89,7 @@ export default function CarouselPage() {
   return (
     <ComponentDoc
       slug="carousel"
-      status="Aligned"
+      status="Stable"
       figmaNodeId="17010:24574"
       description={
         <p>

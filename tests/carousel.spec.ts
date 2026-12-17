@@ -70,3 +70,16 @@ test("carousel: nhiều slide cùng lúc, số chấm là số điểm dừng", 
   const mark = region.locator("[data-slot=carousel-indicator-mark]").first()
   expect((await mark.boundingBox())?.width).toBe(40)
 })
+
+test("carousel Stable: chấm cách ảnh 16, hàng chấm cao bằng chấm, nút chấm vẫn 24 × 24 (Figma controls=dots)", async ({ page }) => {
+  await page.goto(PAGE)
+  const carousel = page.locator("[data-slot=carousel-indicators]:not(.z-10)").first().locator("xpath=..")
+  const view = (await carousel.locator("[data-slot=carousel-content]").boundingBox())!
+  const mark = (await carousel.locator("[data-slot=carousel-indicator-mark]").first().boundingBox())!
+  expect(Math.round(mark.y - (view.y + view.height))).toBe(16)
+  const box = (await carousel.boundingBox())!
+  expect(Math.round(box.y + box.height - (mark.y + mark.height))).toBe(0)
+  const btn = (await carousel.locator("[data-slot=carousel-indicator]").first().boundingBox())!
+  expect(btn.height).toBe(24)
+  expect(btn.width).toBeGreaterThanOrEqual(24)
+})

@@ -464,6 +464,8 @@ function CarouselIndicators({ variant = "dot", framed = false, className, ...pro
           ? "z-10 col-start-1 row-start-1 mb-2xl self-end rounded-full bg-alpha-white-90 backdrop-blur-md"
           : "row-start-2",
         framed && (size === "lg" ? "px-sm py-xs" : "px-xs"),
+        // Nút chấm cao 24 (WCAG 2.5.8) nhưng chấm chỉ 6 (lg 8): lề âm để chấm cách ảnh đúng 16 như Figma, hàng chấm cao bằng chấm.
+        !framed && (size === "lg" ? "-my-2" : "-my-[9px]"),
         className
       )}
       {...props}

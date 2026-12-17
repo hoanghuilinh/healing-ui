@@ -1,0 +1,15 @@
+{
+ "component": "Carousel",
+ "figmaSet": "17010:24574",
+ "rows": [
+  {"id": "md-arrows", "label": "size md, controls arrows", "note": "Vùng hiển thị 640 × 400 bo 12 nền bg-tertiary; nút tròn 36, icon 20, cách mép 16, nền alpha-white-90 mờ nền. Code bật loop để nút Trước không mờ như Figma.", "variants": [{"size": "md", "controls": "arrows"}]},
+  {"id": "md-dots", "label": "size md, controls dots", "note": "Chấm 6, chấm đang xem 12, cách ảnh 16. Code: mỗi chấm là nút 24 × 24 (WCAG 2.5.8) nên chấm cách nhau 18 thay vì 12 (có chủ đích).", "variants": [{"size": "md", "controls": "dots"}]},
+  {"id": "md-both", "label": "size md, controls both", "note": "Nút và chấm.", "variants": [{"size": "md", "controls": "both"}]},
+  {"id": "lg-arrows", "label": "size lg, controls arrows", "note": "Nút 44, icon 24.", "variants": [{"size": "lg", "controls": "arrows"}]},
+  {"id": "lg-dots", "label": "size lg, controls dots", "note": "Chấm 8, chấm đang xem 16; code chấm cách 16 thay vì 12.", "variants": [{"size": "lg", "controls": "dots"}]},
+  {"id": "lg-both", "label": "size lg, controls both", "note": "Nút 44 và chấm 8.", "variants": [{"size": "lg", "controls": "both"}]}
+ ],
+ "effects": [
+  {"id": "blur", "label": "Nút mũi tên mờ nền", "note": "Nền alpha-white-90 với backdrop-blur-md (Figma Background blur). Ảnh so tắt blur; xem trên trang docs với ảnh thật."}
+ ]
+}
