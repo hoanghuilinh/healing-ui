@@ -3000,6 +3000,33 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "metrics-01",
+      "type": "registry:block",
+      "title": "Metrics 01",
+      "description": "Section số liệu theo Figma Metrics section (simple-accent-line): tiêu đề, 4 số liệu có vạch nhấn và link; theme default, brand.",
+      "dependencies": [
+        "@healing-icons/react"
+      ],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/featured-icon",
+        "@healing/link"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#metrics-01",
+      "files": [
+        {
+          "path": "registry/healing/blocks/metrics-01/page.tsx",
+          "type": "registry:page",
+          "target": "app/metrics-01/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/metrics-01/components/metrics-section.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }

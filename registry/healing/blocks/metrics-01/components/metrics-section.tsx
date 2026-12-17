@@ -1,0 +1,81 @@
+import * as React from "react"
+import { ArrowRightIcon, BoltIcon } from "@healing-icons/react"
+
+import { cn } from "@/registry/healing/lib/utils"
+import { FeaturedIcon } from "@/registry/healing/ui/featured-icon"
+import { Link } from "@/registry/healing/ui/link"
+
+// Block metrics-01 (Figma Metrics section 1369:702, type simple-accent-line): đệm trên dưới 96 (mobile 64), hai khối cách 64
+// (mobile 48), khung 1280 lề 20 (mobile 16). Đầu: Featured icon xl (default gray modern, brand solid) cách tiêu đề 24 (mobile 16),
+// tiêu đề Display md Semibold, mô tả Text xl (mobile lg) cách 20 (mobile 16), tối đa 768.
+// Số liệu (.Metrics section item small-accent-line): desktop 4 cột cách 32, vạch trái 2 và đệm trái 24, số 48 Semibold (Display lg desktop; mobile Figma vẫn 48 nên dùng Display 2xl, bản mobile của token đó là 48),
+// nhãn Text lg Semibold cách 4, link md có mũi tên cách 16. Mobile xếp dọc cách 40, vạch trên 2 và đệm trên 16, link nằm bên phải.
+// Vạch vẽ bằng bóng inset (nét bên trong như Figma) để không cộng vào kích thước. Tablet 2 cột.
+// theme brand: nền bg-brand-section, vạch border-brand, chữ on-brand.
+
+type Metric = { value: string; label: string; action: string; href: string }
+
+const METRICS: Metric[] = [
+  { value: "400+", label: "Projects completed", action: "View projects", href: "#projects" },
+  { value: "600%", label: "Return on investment", action: "Learn more", href: "#roi" },
+  { value: "10k", label: "Global downloads", action: "Download now", href: "#download" },
+  { value: "200+", label: "5-star reviews", action: "View reviews", href: "#reviews" },
+]
+
+type MetricsSectionProps = React.ComponentProps<"section"> & {
+  theme?: "default" | "brand"
+  title?: React.ReactNode
+  description?: React.ReactNode
+  metrics?: Metric[]
+}
+
+export function MetricsSection({
+  theme = "default",
+  title = "Build something great",
+  description = "Everything you need to build modern UI and great products.",
+  metrics = METRICS,
+  className,
+  ...props
+}: MetricsSectionProps) {
+  const brand = theme === "brand"
+  return (
+    <section data-theme={theme} className={cn("py-8xl tablet:py-10xl", brand ? "bg-brand-section" : "bg-primary", className)} {...props}>
+      <div className="mx-auto flex w-full max-w-[1280px] flex-col gap-7xl px-2xl tablet:gap-8xl tablet:px-3xl">
+        <div className="flex max-w-[768px] flex-col gap-2xl tablet:gap-3xl">
+          <div className="flex flex-col gap-2xl tablet:gap-4xl">
+            <FeaturedIcon size="xl" color={brand ? "brand" : "gray"} type={brand ? "solid" : "modern"}>
+              <BoltIcon />
+            </FeaturedIcon>
+            <h2 className={cn("text-display-md font-semibold", brand ? "text-primary-on-brand" : "text-primary")}>{title}</h2>
+          </div>
+          <p className={cn("text-lg tablet:text-xl", brand ? "text-tertiary-on-brand" : "text-tertiary")}>{description}</p>
+        </div>
+        <ul className="grid gap-6xl tablet:grid-cols-2 tablet:gap-5xl desktop:grid-cols-4">
+          {metrics.map((metric) => (
+            <li
+              key={metric.label}
+              className={cn(
+                "flex items-end justify-between gap-2xl pt-2xl tablet:flex-col tablet:items-start tablet:justify-start tablet:pt-0 tablet:pl-4xl",
+                brand
+                  ? "shadow-[inset_0_2px_0_var(--color-border-brand)] tablet:shadow-[inset_2px_0_0_var(--color-border-brand)]"
+                  : "shadow-[inset_0_2px_0_var(--color-fg-brand-primary-alt)] tablet:shadow-[inset_2px_0_0_var(--color-fg-brand-primary-alt)]"
+              )}
+            >
+              {/* Nhãn đứng trước số trong mã để trình đọc màn hình đọc "Projects completed, 400+"; số vẫn hiện bên trên. */}
+              <div className="flex flex-col-reverse gap-xs">
+                <p className={cn("text-lg font-semibold", brand ? "text-tertiary-on-brand" : "text-primary")}>{metric.label}</p>
+                <p className={cn("text-display-2xl font-semibold tablet:text-display-lg", brand ? "text-primary-on-brand" : "text-brand-tertiary-alt")}>
+                  {metric.value}
+                </p>
+              </div>
+              <Link size="md" hierarchy={brand ? "white" : "color"} href={metric.href} iconTrailing={<ArrowRightIcon />} className="shrink-0">
+                {metric.action}
+                <span className="sr-only">: {metric.label.toLowerCase()}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )
+}

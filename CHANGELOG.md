@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 18/12/2026
 
+- **Blocks**: `metrics-01` (số liệu nổi bật có vạch nhấn), theme default và brand.
 - **Blocks**: `newsletter-01` (đăng ký bản tin chữ giữa) và `newsletter-02` (dạng thẻ), theme default và brand.
 - **Blocks**: `faq-01` (section hỏi đáp mở đóng, thẻ liên hệ), theme default và brand.
 - **Blocks**: nhóm Marketing mới với `cta-01` (CTA chữ giữa) và `cta-02` (CTA dạng thẻ), mỗi block có theme default và brand.
