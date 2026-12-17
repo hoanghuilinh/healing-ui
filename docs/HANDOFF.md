@@ -88,6 +88,7 @@ Linh chuyển sang tài khoản Claude khác vì tài khoản cũ hết token. M
 2bl. Sidebar Aligned (P2, 17/12/2026, Claude tự duyệt theo A13): flush, floating, thu gọn icon, mobile Drawer, nhóm, mục con; bảng `docs/mapping/sidebar.md`; Figma CS-099, FB-75. Chưa làm: dual-tier, workspace, featured card, account card (Blocks), Nav item surface gray, chat, Nav item (vertical).
 2bm. Meter Aligned (P3, 17/12/2026, Claude tự duyệt theo A13): bán nguyệt, zones là prop; bảng `docs/mapping/meter.md`; Figma CS-100. Chưa làm: dạng thanh ngang, Activity gauge (Charts).
 2bn. Toolbar Aligned (P3, 17/12/2026, Claude tự duyệt theo A13): plain, floating, dọc; Bulk action bar là ví dụ Blocks; bảng `docs/mapping/toolbar.md`; Figma CS-101.
+351. Block sign-up-01 (18/12/2026, Claude tự duyệt theo A13): dùng chung AuthForm với log-in-01 (defaultMode signup), thêm RequirementList; CS-169.
 350. Block email-verification-01 (18/12/2026, Claude tự duyệt theo A13): 3 bước một luồng, InputOTP md 4 ô; bước 3 bỏ dòng gửi lại (Figma còn giữ); CS-168.
 349. Block forgot-password-01 (18/12/2026, Claude tự duyệt theo A13): luồng 4 bước một block, ?step=3 cho bước mở từ email; sidebar-version chưa làm; CS-167.
 348. Blocks bắt đầu (18/12/2026, Claude tự duyệt theo A13): trang /blocks, /view/<tên>, block log-in-01 (Log in page type simple, kèm tab Sign up); kế hoạch docs/blocks-plan.md; registry:block có trong registry:smoke.
