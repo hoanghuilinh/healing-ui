@@ -131,7 +131,7 @@ function NumberInput({
             <span
               data-slot="number-input-stepper"
               className={cn(
-                "flex shrink-0 flex-col border-s border-(--color-border-control) in-data-invalid:border-(--color-border-error) group-data-invalid/number-input:border-(--color-border-error)",
+                "flex shrink-0 flex-col border-s border-(--color-border-control) group-hover/number-input:border-(--color-border-control-hover)",
                 STACK[size]
               )}
             >
@@ -142,7 +142,7 @@ function NumberInput({
               >
                 <ChevronUpIcon aria-hidden="true" />
               </NumberFieldPrimitive.Increment>
-              <span aria-hidden="true" className="h-px bg-(--color-border-control)" />
+              <span aria-hidden="true" className="h-px bg-(--color-border-control) group-hover/number-input:bg-(--color-border-control-hover)" />
               <NumberFieldPrimitive.Decrement
                 data-slot="number-input-decrement"
                 {...(decrementLabel ? { "aria-label": decrementLabel } : {})}

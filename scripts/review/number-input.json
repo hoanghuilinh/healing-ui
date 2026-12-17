@@ -1,0 +1,575 @@
+{
+ "component": "Number input",
+ "figmaSet": "16821:36515",
+ "hoverSelector": ":is(input, [data-slot=number-input-group])",
+ "rows": [
+  {
+   "id": "h-placeholder",
+   "label": "ngang (− +), placeholder",
+   "note": "Khớp (240 × 32, 36, 40, 44): nút − + vuông bằng chiều cao, icon 16 (xs, sm), 20 (md, lg) fg-quaternary; chữ placeholder căn giữa. Lệch còn lại: khử răng cưa chữ.",
+   "props": {
+    "showLabel": false,
+    "value": "10"
+   },
+   "variants": [
+    {
+     "controls": "horizontal",
+     "size": "xs",
+     "invalid": "false",
+     "state": "placeholder"
+    },
+    {
+     "controls": "horizontal",
+     "size": "sm",
+     "invalid": "false",
+     "state": "placeholder"
+    },
+    {
+     "controls": "horizontal",
+     "size": "md",
+     "invalid": "false",
+     "state": "placeholder"
+    },
+    {
+     "controls": "horizontal",
+     "size": "lg",
+     "invalid": "false",
+     "state": "placeholder"
+    }
+   ]
+  },
+  {
+   "id": "h-filled",
+   "label": "ngang (− +), có giá trị",
+   "note": "Khớp: số text-primary căn giữa.",
+   "props": {
+    "showLabel": false,
+    "value": "10"
+   },
+   "variants": [
+    {
+     "controls": "horizontal",
+     "size": "xs",
+     "invalid": "false",
+     "state": "filled"
+    },
+    {
+     "controls": "horizontal",
+     "size": "sm",
+     "invalid": "false",
+     "state": "filled"
+    },
+    {
+     "controls": "horizontal",
+     "size": "md",
+     "invalid": "false",
+     "state": "filled"
+    },
+    {
+     "controls": "horizontal",
+     "size": "lg",
+     "invalid": "false",
+     "state": "filled"
+    }
+   ]
+  },
+  {
+   "id": "h-hover",
+   "label": "ngang (− +), hover",
+   "note": "Khớp: viền border-control_hover. Figma vẽ hover với placeholder, trang code cũng để trống cho cùng.",
+   "props": {
+    "showLabel": false,
+    "value": "10"
+   },
+   "hover": true,
+   "variants": [
+    {
+     "controls": "horizontal",
+     "size": "xs",
+     "invalid": "false",
+     "state": "hover"
+    },
+    {
+     "controls": "horizontal",
+     "size": "sm",
+     "invalid": "false",
+     "state": "hover"
+    },
+    {
+     "controls": "horizontal",
+     "size": "md",
+     "invalid": "false",
+     "state": "hover"
+    },
+    {
+     "controls": "horizontal",
+     "size": "lg",
+     "invalid": "false",
+     "state": "hover"
+    }
+   ]
+  },
+  {
+   "id": "h-focused",
+   "label": "ngang (− +), focus",
+   "note": "Khớp: viền 2 border-brand, vòng focus-ring cách 2. Lệch: Chrome vẽ 1 px trong khe trắng hơi xanh (đường nối hai lớp shadow); cùng token với Input đã Stable.",
+   "props": {
+    "showLabel": false,
+    "value": "10"
+   },
+   "focus": true,
+   "variants": [
+    {
+     "controls": "horizontal",
+     "size": "xs",
+     "invalid": "false",
+     "state": "focused"
+    },
+    {
+     "controls": "horizontal",
+     "size": "sm",
+     "invalid": "false",
+     "state": "focused"
+    },
+    {
+     "controls": "horizontal",
+     "size": "md",
+     "invalid": "false",
+     "state": "focused"
+    },
+    {
+     "controls": "horizontal",
+     "size": "lg",
+     "invalid": "false",
+     "state": "focused"
+    }
+   ]
+  },
+  {
+   "id": "h-disabled",
+   "label": "ngang (− +), khoá",
+   "note": "Khớp: cả khung mờ 50%.",
+   "props": {
+    "showLabel": false,
+    "value": "10"
+   },
+   "variants": [
+    {
+     "controls": "horizontal",
+     "size": "xs",
+     "invalid": "false",
+     "state": "disabled"
+    },
+    {
+     "controls": "horizontal",
+     "size": "sm",
+     "invalid": "false",
+     "state": "disabled"
+    },
+    {
+     "controls": "horizontal",
+     "size": "md",
+     "invalid": "false",
+     "state": "disabled"
+    },
+    {
+     "controls": "horizontal",
+     "size": "lg",
+     "invalid": "false",
+     "state": "disabled"
+    }
+   ]
+  },
+  {
+   "id": "h-read-only",
+   "label": "ngang (− +), chỉ đọc",
+   "note": "Khớp: nền bg-secondary, không shadow.",
+   "props": {
+    "showLabel": false,
+    "value": "10"
+   },
+   "variants": [
+    {
+     "controls": "horizontal",
+     "size": "xs",
+     "invalid": "false",
+     "state": "read-only"
+    },
+    {
+     "controls": "horizontal",
+     "size": "sm",
+     "invalid": "false",
+     "state": "read-only"
+    },
+    {
+     "controls": "horizontal",
+     "size": "md",
+     "invalid": "false",
+     "state": "read-only"
+    },
+    {
+     "controls": "horizontal",
+     "size": "lg",
+     "invalid": "false",
+     "state": "read-only"
+    }
+   ]
+  },
+  {
+   "id": "h-filled-invalid",
+   "label": "ngang (− +), lỗi, có giá trị",
+   "note": "Khớp: viền border-error.",
+   "props": {
+    "showLabel": false,
+    "value": "10"
+   },
+   "variants": [
+    {
+     "controls": "horizontal",
+     "size": "xs",
+     "invalid": "true",
+     "state": "filled"
+    },
+    {
+     "controls": "horizontal",
+     "size": "sm",
+     "invalid": "true",
+     "state": "filled"
+    },
+    {
+     "controls": "horizontal",
+     "size": "md",
+     "invalid": "true",
+     "state": "filled"
+    },
+    {
+     "controls": "horizontal",
+     "size": "lg",
+     "invalid": "true",
+     "state": "filled"
+    }
+   ]
+  },
+  {
+   "id": "h-focused-invalid",
+   "label": "ngang (− +), lỗi, focus",
+   "note": "Khớp: viền 2 border-error, vòng focus-ring-error. Lệch khe trắng như hàng focus.",
+   "props": {
+    "showLabel": false,
+    "value": "10"
+   },
+   "focus": true,
+   "variants": [
+    {
+     "controls": "horizontal",
+     "size": "xs",
+     "invalid": "true",
+     "state": "focused"
+    },
+    {
+     "controls": "horizontal",
+     "size": "sm",
+     "invalid": "true",
+     "state": "focused"
+    },
+    {
+     "controls": "horizontal",
+     "size": "md",
+     "invalid": "true",
+     "state": "focused"
+    },
+    {
+     "controls": "horizontal",
+     "size": "lg",
+     "invalid": "true",
+     "state": "focused"
+    }
+   ]
+  },
+  {
+   "id": "v-placeholder",
+   "label": "dọc (mũi tên), placeholder",
+   "note": "Khớp: cột mũi tên rộng 28 (lg 30), icon 12 (lg 14), viền trái border-control. Lệch: đường ngăn hai mũi tên Figma nhạt hơn vì vector 0 px nét giữa rơi vào nửa pixel; code vẽ 1 px đủ màu border-control (đúng token).",
+   "props": {
+    "showLabel": false,
+    "value": "10"
+   },
+   "variants": [
+    {
+     "controls": "vertical",
+     "size": "xs",
+     "invalid": "false",
+     "state": "placeholder"
+    },
+    {
+     "controls": "vertical",
+     "size": "sm",
+     "invalid": "false",
+     "state": "placeholder"
+    },
+    {
+     "controls": "vertical",
+     "size": "md",
+     "invalid": "false",
+     "state": "placeholder"
+    },
+    {
+     "controls": "vertical",
+     "size": "lg",
+     "invalid": "false",
+     "state": "placeholder"
+    }
+   ]
+  },
+  {
+   "id": "v-filled",
+   "label": "dọc (mũi tên), có giá trị",
+   "note": "Khớp: số căn trái, padding 12 (xs 8).",
+   "props": {
+    "showLabel": false,
+    "value": "10"
+   },
+   "variants": [
+    {
+     "controls": "vertical",
+     "size": "xs",
+     "invalid": "false",
+     "state": "filled"
+    },
+    {
+     "controls": "vertical",
+     "size": "sm",
+     "invalid": "false",
+     "state": "filled"
+    },
+    {
+     "controls": "vertical",
+     "size": "md",
+     "invalid": "false",
+     "state": "filled"
+    },
+    {
+     "controls": "vertical",
+     "size": "lg",
+     "invalid": "false",
+     "state": "filled"
+    }
+   ]
+  },
+  {
+   "id": "v-hover",
+   "label": "dọc (mũi tên), hover",
+   "note": "Đã sửa: viền cột mũi tên và đường ngăn đổi sang border-control_hover cùng khung (trước chỉ khung đổi).",
+   "props": {
+    "showLabel": false,
+    "value": "10"
+   },
+   "hover": true,
+   "variants": [
+    {
+     "controls": "vertical",
+     "size": "xs",
+     "invalid": "false",
+     "state": "hover"
+    },
+    {
+     "controls": "vertical",
+     "size": "sm",
+     "invalid": "false",
+     "state": "hover"
+    },
+    {
+     "controls": "vertical",
+     "size": "md",
+     "invalid": "false",
+     "state": "hover"
+    },
+    {
+     "controls": "vertical",
+     "size": "lg",
+     "invalid": "false",
+     "state": "hover"
+    }
+   ]
+  },
+  {
+   "id": "v-focused",
+   "label": "dọc (mũi tên), focus",
+   "note": "Khớp: cột mũi tên giữ border-control khi focus như Figma.",
+   "props": {
+    "showLabel": false,
+    "value": "10"
+   },
+   "focus": true,
+   "variants": [
+    {
+     "controls": "vertical",
+     "size": "xs",
+     "invalid": "false",
+     "state": "focused"
+    },
+    {
+     "controls": "vertical",
+     "size": "sm",
+     "invalid": "false",
+     "state": "focused"
+    },
+    {
+     "controls": "vertical",
+     "size": "md",
+     "invalid": "false",
+     "state": "focused"
+    },
+    {
+     "controls": "vertical",
+     "size": "lg",
+     "invalid": "false",
+     "state": "focused"
+    }
+   ]
+  },
+  {
+   "id": "v-disabled",
+   "label": "dọc (mũi tên), khoá",
+   "note": "Khớp: khung mờ 50%. Lệch nhỏ: placeholder code nhạt hơn một chút (text-placeholder nhân 50%).",
+   "props": {
+    "showLabel": false,
+    "value": "10"
+   },
+   "variants": [
+    {
+     "controls": "vertical",
+     "size": "xs",
+     "invalid": "false",
+     "state": "disabled"
+    },
+    {
+     "controls": "vertical",
+     "size": "sm",
+     "invalid": "false",
+     "state": "disabled"
+    },
+    {
+     "controls": "vertical",
+     "size": "md",
+     "invalid": "false",
+     "state": "disabled"
+    },
+    {
+     "controls": "vertical",
+     "size": "lg",
+     "invalid": "false",
+     "state": "disabled"
+    }
+   ]
+  },
+  {
+   "id": "v-read-only",
+   "label": "dọc (mũi tên), chỉ đọc",
+   "note": "Khớp: nền bg-secondary.",
+   "props": {
+    "showLabel": false,
+    "value": "10"
+   },
+   "variants": [
+    {
+     "controls": "vertical",
+     "size": "xs",
+     "invalid": "false",
+     "state": "read-only"
+    },
+    {
+     "controls": "vertical",
+     "size": "sm",
+     "invalid": "false",
+     "state": "read-only"
+    },
+    {
+     "controls": "vertical",
+     "size": "md",
+     "invalid": "false",
+     "state": "read-only"
+    },
+    {
+     "controls": "vertical",
+     "size": "lg",
+     "invalid": "false",
+     "state": "read-only"
+    }
+   ]
+  },
+  {
+   "id": "v-filled-invalid",
+   "label": "dọc (mũi tên), lỗi, có giá trị",
+   "note": "Đã sửa: Figma giữ viền cột mũi tên border-control khi lỗi (chỉ khung đỏ); code trước tô đỏ cả cột, nay theo Figma.",
+   "props": {
+    "showLabel": false,
+    "value": "10"
+   },
+   "variants": [
+    {
+     "controls": "vertical",
+     "size": "xs",
+     "invalid": "true",
+     "state": "filled"
+    },
+    {
+     "controls": "vertical",
+     "size": "sm",
+     "invalid": "true",
+     "state": "filled"
+    },
+    {
+     "controls": "vertical",
+     "size": "md",
+     "invalid": "true",
+     "state": "filled"
+    },
+    {
+     "controls": "vertical",
+     "size": "lg",
+     "invalid": "true",
+     "state": "filled"
+    }
+   ]
+  },
+  {
+   "id": "v-focused-invalid",
+   "label": "dọc (mũi tên), lỗi, focus",
+   "note": "Khớp sau khi sửa: khung đỏ 2, cột mũi tên border-control.",
+   "props": {
+    "showLabel": false,
+    "value": "10"
+   },
+   "focus": true,
+   "variants": [
+    {
+     "controls": "vertical",
+     "size": "xs",
+     "invalid": "true",
+     "state": "focused"
+    },
+    {
+     "controls": "vertical",
+     "size": "sm",
+     "invalid": "true",
+     "state": "focused"
+    },
+    {
+     "controls": "vertical",
+     "size": "md",
+     "invalid": "true",
+     "state": "focused"
+    },
+    {
+     "controls": "vertical",
+     "size": "lg",
+     "invalid": "true",
+     "state": "focused"
+    }
+   ]
+  }
+ ],
+ "effects": [],
+ "questions": []
+}
