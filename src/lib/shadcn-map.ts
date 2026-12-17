@@ -250,6 +250,11 @@ export const TOOLBAR_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ['<div role="toolbar"><Toggle /><Button variant="ghost" /></div> (tự dựng)', '<Toolbar aria-label="…"><ToolbarButton icon={…} accessibleLabel="…" defaultPressed={false} /></Toolbar>', "shadcn không có; Base UI Toolbar lo một điểm Tab và phím mũi tên"],
 ]
 
+export const MENUBAR_SHADCN_MAP: readonly ShadcnMapRow[] = [
+  ["<Menubar>", '<Menubar size="sm">', "Thêm size sm, md theo Figma"],
+  ["<MenubarItem inset>", "<MenubarItem>", "Mục là MenuItem của Healing (tone, description); không có inset"],
+]
+
 export const TOGGLE_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ['<Toggle aria-label="In đậm"><BoldIcon /></Toggle>', '<Toggle icon={<TextBoldIcon />} accessibleLabel="In đậm" />', "Chỉ có icon: nút vuông, tự có tooltip (như Icon button)"],
   ['<Toggle size="sm">', '<Toggle size="sm">', "Có size xs, sm, md, lg như Button; shadcn sm, default, lg"],

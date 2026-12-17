@@ -1,0 +1,26 @@
+import { expect, test } from "@playwright/test"
+
+// Hành vi Menubar: role menubar, mục 32 / 40, ↓ mở menu, → sang menu bên cạnh, Esc đóng trả focus.
+const PAGE = "/docs/components/menubar"
+
+test("menubar: cỡ, mở bằng phím, chuyển menu, Esc", async ({ page }) => {
+  await page.goto(PAGE)
+  const bar = page.getByRole("menubar").first()
+  expect((await bar.boundingBox())?.height).toBe(40)
+  const file = bar.getByRole("menuitem", { name: "Tệp" })
+  expect((await file.boundingBox())?.height).toBe(32)
+  expect((await page.getByRole("menubar").nth(1).getByRole("menuitem", { name: "Tệp" }).boundingBox())?.height).toBe(40)
+  await file.focus()
+  await page.keyboard.press("ArrowRight")
+  const edit = bar.getByRole("menuitem", { name: "Sửa" })
+  await expect(edit).toBeFocused()
+  await page.keyboard.press("ArrowDown")
+  await expect(edit).toHaveAttribute("aria-expanded", "true")
+  await expect(page.getByRole("menuitem", { name: /Hoàn tác/ })).toBeVisible()
+  await page.keyboard.press("Escape")
+  await expect(edit).toHaveAttribute("aria-expanded", "false")
+  await expect(edit).toBeFocused()
+  await file.click()
+  await expect(page.getByRole("menuitem", { name: /Tệp mới/ })).toBeVisible()
+  await page.keyboard.press("Escape")
+})

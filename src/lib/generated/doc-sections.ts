@@ -3496,6 +3496,72 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Cỡ"
   },
   {
+    "page": "Menubar",
+    "href": "/docs/components/menubar",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Menubar",
+    "href": "/docs/components/menubar",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Menubar",
+    "href": "/docs/components/menubar",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Menubar",
+    "href": "/docs/components/menubar",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Menubar",
+    "href": "/docs/components/menubar",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Menubar",
+    "href": "/docs/components/menubar",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Menubar",
+    "href": "/docs/components/menubar",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Menubar",
+    "href": "/docs/components/menubar",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Menubar",
+    "href": "/docs/components/menubar",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Menubar",
+    "href": "/docs/components/menubar",
+    "id": "default",
+    "title": "Mặc định"
+  },
+  {
+    "page": "Menubar",
+    "href": "/docs/components/menubar",
+    "id": "md",
+    "title": "Size md"
+  },
+  {
     "page": "Meter",
     "href": "/docs/components/meter",
     "id": "installation",
