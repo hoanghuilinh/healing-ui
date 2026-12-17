@@ -20,11 +20,13 @@ const PROPS = [
   ["control", "<Checkbox />, <RadioGroupItem value=\"…\" /> hoặc <Switch />", ""],
   ["title", "tiêu đề, là tên đọc của control", ""],
   ["subtext", "chữ phụ sau tiêu đề (giá, kỳ hạn)", ""],
-  ["badge", "Badge sau tiêu đề", ""],
+  ["badge", "Badge sau tiêu đề (stacked: góc phải thân thẻ)", ""],
   ["description", "mô tả dưới tiêu đề (aria-describedby)", ""],
   ["icon", "Featured icon, Avatar, icon thẻ thanh toán ở đầu thẻ", ""],
   ["size", "sm (Text sm, control 16) · md (Text md, control 20)", "md"],
   ["controlPosition", "start · end; mặc định end khi có icon", "start"],
+  ["layout", "inline (một hàng) · stacked (Figma icon-card: đầu thẻ icon, tiêu đề Text lg, control, kẻ dưới; thân là mô tả và children)", "inline"],
+  ["children", "nội dung dưới mô tả: giá, Badge, hàng link (Default, Edit); bấm được, không chọn thẻ", ""],
 ] as const
 
 const CODE = `import { ChoiceCard } from "@/components/ui/choice-card"
@@ -137,6 +139,43 @@ export default function ChoiceCardPage() {
             </div>
           </Section>
 
+          <Section level={3} id="stacked" title="Thẻ gói giá (stacked)" note="layout stacked (Figma Radio card type icon-card): đầu thẻ Featured icon, tiêu đề Text lg, radio, kẻ dưới; thân đệm 16 có giá Display md, mô tả; badge góc phải thân thẻ.">
+            <RadioGroup aria-label="Gói thanh toán" defaultValue="basic" className="grid gap-2xl tablet:grid-cols-2">
+              {[
+                { value: "basic", title: "Basic plan", price: "$10", hint: "Up to 10 users, 20 GB storage and basic reporting.", current: true, Icon: UsersIcon },
+                { value: "business", title: "Business plan", price: "$20", hint: "Up to 50 users, 100 GB storage and advanced reporting.", current: false, Icon: RocketIcon },
+              ].map((p) => (
+                <ChoiceCard
+                  key={p.value}
+                  layout="stacked"
+                  control={<RadioGroupItem value={p.value} />}
+                  icon={
+                    <FeaturedIcon size="md" type="modern" color="gray">
+                      <p.Icon />
+                    </FeaturedIcon>
+                  }
+                  title={p.title}
+                  badge={
+                    p.current ? (
+                      <Badge type="modern" size="md" color="success" dot>
+                        Current plan
+                      </Badge>
+                    ) : undefined
+                  }
+                  description={
+                    <span className="flex flex-col gap-md">
+                      <span className="flex items-end gap-xs">
+                        <span className="text-display-md font-semibold text-primary">{p.price}</span>
+                        <span className="pb-xs">per month</span>
+                      </span>
+                      <span>{p.hint}</span>
+                    </span>
+                  }
+                />
+              ))}
+            </RadioGroup>
+          </Section>
+
           <Section level={3} id="size" title="Size" note="sm: chữ Text sm, control 16, khe 8; md: chữ Text md, control 20, khe 12 (thường dùng).">
             <Plans size="sm" label="Gói dịch vụ, cỡ sm" />
           </Section>
@@ -152,7 +191,7 @@ export default function ChoiceCardPage() {
       figmaDiff={
         <>
           <li>Checkbox card, Radio card, Switch card là một ChoiceCard, khác prop control.</li>
-          <li>type icon-simple, avatar, payment-icon là prop icon; icon-card (giá lớn) và media (ảnh trên) chưa làm.</li>
+          <li>type icon-simple, avatar, payment-icon là prop icon (hàng link Default, Edit của payment-icon là children); icon-card là layout=&quot;stacked&quot;; media (ảnh trên) chưa làm.</li>
           <li>Checkbox card group, Radio card group là CheckboxGroup, RadioGroup có sẵn.</li>
           <li>breakpoint desktop, mobile: thẻ rộng theo khung chứa.</li>
         </>
