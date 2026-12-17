@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 18/12/2026
 
+- **Tokens**: chữ Display có letter-spacing theo text style Figma (36 px trở lên -2%, 128 px -2.5%, 160 px -3%, 248 px -4%), tính theo cỡ chữ thật ở từng breakpoint (`--letter-spacing-display-*`, lớp `text-display-*` tự áp). Trước đây thiếu nên tiêu đề dài rộng hơn Figma, có chỗ xuống dòng sai.
 - **Blocks**: `pricing-02` (đầu trang bảng giá: nút chuyển Monthly/Annual, hai thẻ gói tính năng hai cột). **Tabs**: `type="track" size="lg"` rãnh đệm 6, bo 12 theo Figma (trước dùng chung đệm 4, bo 10).
 - **Blocks**: `content-01` (section nội dung: tiêu đề trái, bài viết phải).
 - **Blocks**: `careers-01` (6 vị trí tuyển dụng, theme default và brand).

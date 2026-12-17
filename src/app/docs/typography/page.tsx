@@ -87,7 +87,7 @@ export default function TypographyPage() {
       <Group
         id="g-display"
         title="Display"
-        note="Tiêu đề lớn, trang marketing. Mẫu ở đậm semibold."
+        note="Tiêu đề lớn, trang marketing. Mẫu ở đậm semibold. Từ 36 px trở lên chữ khít lại (letter-spacing -2%, cỡ rất lớn tới -4%) như text style Figma; cỡ chữ và độ khít đổi theo breakpoint."
         rows={DISPLAY}
       />
       <Group
