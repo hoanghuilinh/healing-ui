@@ -61,7 +61,7 @@ export default function BubblePage() {
   return (
     <ComponentDoc
       slug="bubble"
-      status="Aligned"
+      status="Stable"
       figmaNodeId="18388-4346"
       description={
         <p>

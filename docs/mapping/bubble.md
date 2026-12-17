@@ -2,7 +2,7 @@
 
 Đọc [Bubble 18388:4346](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18388-4346) (type 3 × sent 2 × position 4) và [Reaction button 1244:298](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1244-298). shadcn không có (AI Elements có Message). Không dựa trên Base UI: chỉ là khung trình bày, nút cảm xúc là button thường có aria-pressed.
 
-**Trạng thái: Aligned** (Claude tự duyệt theo A13, 17/12/2026). Figma CS-131.
+**Trạng thái: Stable** (Claude tự duyệt theo A13, 17/12/2026). Figma CS-131. Trang so Figma và code: https://claude.ai/artifact/W6GDLi5ycAswBoWb3jHk3Y (sửa giờ canh phải; ba chấm, chữ, góc khớp).
 
 ## Đo từ Figma
 
