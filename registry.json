@@ -1544,6 +1544,28 @@
       ]
     },
     {
+      "name": "tab-bar",
+      "type": "registry:ui",
+      "title": "Tab bar",
+      "description": "Thanh tab đáy màn hình di động theo Figma: TabBar (platform ios, android; layout docked, floating; material solid, glass), TabBarItem (icon, nhãn, số đếm, chấm).",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/count-badge",
+        "@healing/dot"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/tab-bar",
+      "files": [
+        {
+          "path": "registry/healing/ui/tab-bar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "video-player",
       "type": "registry:ui",
       "title": "Video player",

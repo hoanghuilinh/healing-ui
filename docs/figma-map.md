@@ -669,8 +669,8 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
-| 8 | Tab bar | [18223:509](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18223-509) | registry/healing/ui/tab-bar.tsx | Chưa | Chưa | Chưa | Planned |  |
-| 8 | Tab bar item | [14707:1329](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=14707-1329) | registry/healing/ui/tab-bar-item.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 8 | Tab bar | [18223:509](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18223-509) | registry/healing/ui/tab-bar.tsx | Xong ([bảng](mapping/tab-bar.md)) | Xong (CS-159: dòng Code, Từ khoá) | Xong | Stable | test đo mục 50, 80, chỉ báo 64 × 32; nav + aria-current |
+| 8 | Tab bar item | [14707:1329](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=14707-1329) | registry/healing/ui/tab-bar.tsx (TabBarItem) | Xong ([bảng](mapping/tab-bar.md)) | Xong (CS-159: dòng Code) | Xong | Stable | Phần con của Tab bar |
 
 ### Trang Sheet ([15662:42](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=15662-42))
 
