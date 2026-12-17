@@ -20,3 +20,10 @@ Claude tự duyệt theo A13 (17/12/2026). Nguồn: Figma Tour 17018:4968 (đổ
 | Tham khảo | Figma | Healing | Ghi chú |
 |---|---|---|---|
 | Ant Design Tour `mask`, Atlassian Spotlight | không có | `spotlight`, `spotlightPadding` (4) | Lớp phủ bg-overlay 70% (như Dialog), khung sáng bo radius-lg; aria-hidden, không chặn chuột |
+
+## Lên Stable (17/12/2026)
+
+Claude tự duyệt theo A13. Trang so Figma và code: https://claude.ai/artifact/CJk5royn144FivfzPQ75C8
+- Code không đổi: khung, ảnh, bước, tiêu đề, chân nút, mũi tên 4 hướng khớp Figma.
+- Sửa Figma (CS-121, FB-81): mũi tên Tour thêm viền như Popover; mũi tên hướng xuống của Tour và Popover dời 4 px cho tâm nằm trên mép khung.
+- Giữ có chủ đích: ảnh là nội dung của bước (Figma dùng hình giữ chỗ).

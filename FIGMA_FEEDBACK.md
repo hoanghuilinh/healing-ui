@@ -86,6 +86,7 @@ Bản đầu 11/12/2026: rà Variables (16 collection, đọc bằng Plugin API)
 | 78 | Command menu 3307:407570 (.Command dropdown menu item) | Dòng có phím tắt (Kbd 24) cao 40, dòng không có cao 36, nên danh sách so le; .Command shortcut đệm 4 khác Kbd (đệm 6, ⌘ và chữ cách 2) | Danh sách lệnh nhìn không đều; hai kiểu phím tắt khác nhau | Cho Content cao cố định 36 (Kbd không đẩy cao dòng), dùng instance Kbd md thay .Command shortcut | Thấp | Đề xuất |
 | 79 | .Tree view item 12450:557173 (selected=true) | Mục đã chọn chỉ đổi nền bg-secondary, chữ vẫn text-tertiary như mục thường | Nền bg-secondary trên nền trắng chênh rất ít; người nhìn kém khó thấy mục nào đang chọn (Nav item current dùng text-primary) | Chữ mục đã chọn text-primary như Nav item current (code đã làm vậy) | Thấp | Đề xuất |
 | 80 | Rich text editor floating toolbar 9291:557669 (type=simple) | Lớp Content ghim chế độ Dark của 3. Color: thanh nền đen ngay trong chế độ sáng, khác type=advanced | Designer dùng instance sẽ ra thanh tối lạc tông | Gỡ ghim chế độ (theo chế độ trang) | Thấp | Đã sửa 17/12/2026 (CS-120) |
+| 81 | Tour 17018:4968, Popover 15676:183 | Mũi tên Tour không có viền border-secondary (Popover có); mũi tên hướng xuống (Tour placement=top, Popover arrow=bottom) cao hơn 4 px, tâm không nằm trên mép khung như 3 hướng còn lại | Hai component cùng một mũi tên trong code nhưng Figma vẽ khác nhau; dev đo theo Figma sẽ lệch | Thêm viền và Arrow cover như Popover; dời mũi tên hướng xuống 4 px | Thấp | Đã sửa 17/12/2026 (CS-121) |
 
 ## Ghi chú không cần sửa Figma (để code xử lý)
 

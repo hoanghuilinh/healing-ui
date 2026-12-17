@@ -1,0 +1,13 @@
+{
+ "component": "Tour",
+ "figmaSet": "17018:4968",
+ "rows": [
+  {"id": "top", "label": "placement top (khung trên đích)", "note": "Rộng 320, padding 12, các phần cách 10; ảnh cao 140 bo 8, bước 12 px 500, tiêu đề Text sm Semibold, nút X 24, chân Skip, Back, Next cỡ sm. Mũi tên 12 px ở cạnh dưới. Code: bước 2 trên 4 (để có Back) đặt nhãn \"1 of 4\".",
+   "variants": [{"placement": "top"}]},
+  {"id": "bottom", "label": "placement bottom", "note": "Mũi tên ở cạnh trên.", "variants": [{"placement": "bottom"}]},
+  {"id": "left", "label": "placement left", "note": "Mũi tên ở cạnh phải.", "variants": [{"placement": "left"}]},
+  {"id": "right", "label": "placement right", "note": "Mũi tên ở cạnh trái.", "variants": [{"placement": "right"}]},
+  {"id": "no-image", "label": "Không ảnh, không nút đóng", "note": "showImage=false, showClose=false: code bỏ image của bước và đặt showClose={false}.", "props": {"showImage": false, "showClose": false},
+   "variants": [{"placement": "bottom"}]}
+ ]
+}
