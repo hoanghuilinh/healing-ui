@@ -1,0 +1,181 @@
+{
+ "component": "Slider field",
+ "figmaSet": "18752:600",
+ "hoverSelector": "[data-slot|=slider-field]",
+ "rows": [
+  {
+   "id": "xs-neutral",
+   "label": "size xs, tone neutral: default, disabled",
+   "note": "Khớp (lệch còn lại là khử răng cưa chữ). Trước khi so: thanh tô không hiện và nhãn lệch 9 px vì Base UI gắn style lên Track, Indicator; đã sửa.",
+   "variants": [
+    {
+     "size": "xs",
+     "tone": "neutral",
+     "state": "default"
+    },
+    {
+     "size": "xs",
+     "tone": "neutral",
+     "state": "disabled"
+    }
+   ]
+  },
+  {
+   "id": "xs-brand",
+   "label": "size xs, tone brand: default, disabled",
+   "note": "Khớp (lệch còn lại là khử răng cưa chữ).",
+   "variants": [
+    {
+     "size": "xs",
+     "tone": "brand",
+     "state": "default"
+    },
+    {
+     "size": "xs",
+     "tone": "brand",
+     "state": "disabled"
+    }
+   ]
+  },
+  {
+   "id": "sm-neutral",
+   "label": "size sm, tone neutral: default, disabled",
+   "note": "Khớp (lệch còn lại là khử răng cưa chữ).",
+   "variants": [
+    {
+     "size": "sm",
+     "tone": "neutral",
+     "state": "default"
+    },
+    {
+     "size": "sm",
+     "tone": "neutral",
+     "state": "disabled"
+    }
+   ]
+  },
+  {
+   "id": "sm-brand",
+   "label": "size sm, tone brand: default, disabled",
+   "note": "Khớp (lệch còn lại là khử răng cưa chữ).",
+   "variants": [
+    {
+     "size": "sm",
+     "tone": "brand",
+     "state": "default"
+    },
+    {
+     "size": "sm",
+     "tone": "brand",
+     "state": "disabled"
+    }
+   ]
+  },
+  {
+   "id": "md-neutral",
+   "label": "size md, tone neutral: default, disabled",
+   "note": "Khớp (lệch còn lại là khử răng cưa chữ).",
+   "variants": [
+    {
+     "size": "md",
+     "tone": "neutral",
+     "state": "default"
+    },
+    {
+     "size": "md",
+     "tone": "neutral",
+     "state": "disabled"
+    }
+   ]
+  },
+  {
+   "id": "md-brand",
+   "label": "size md, tone brand: default, disabled",
+   "note": "Khớp (lệch còn lại là khử răng cưa chữ).",
+   "variants": [
+    {
+     "size": "md",
+     "tone": "brand",
+     "state": "default"
+    },
+    {
+     "size": "md",
+     "tone": "brand",
+     "state": "disabled"
+    }
+   ]
+  },
+  {
+   "id": "lg-neutral",
+   "label": "size lg, tone neutral: default, disabled",
+   "note": "Khớp (lệch còn lại là khử răng cưa chữ).",
+   "variants": [
+    {
+     "size": "lg",
+     "tone": "neutral",
+     "state": "default"
+    },
+    {
+     "size": "lg",
+     "tone": "neutral",
+     "state": "disabled"
+    }
+   ]
+  },
+  {
+   "id": "lg-brand",
+   "label": "size lg, tone brand: default, disabled",
+   "note": "Khớp (lệch còn lại là khử răng cưa chữ).",
+   "variants": [
+    {
+     "size": "lg",
+     "tone": "brand",
+     "state": "default"
+    },
+    {
+     "size": "lg",
+     "tone": "brand",
+     "state": "disabled"
+    }
+   ]
+  },
+  {
+   "id": "hover-neutral",
+   "label": "size xs, tone neutral: hover",
+   "note": "Khớp (lệch còn lại là khử răng cưa chữ).",
+   "hover": true,
+   "variants": [
+    {
+     "size": "xs",
+     "tone": "neutral",
+     "state": "hover"
+    }
+   ]
+  },
+  {
+   "id": "hover-brand",
+   "label": "size xs, tone brand: hover",
+   "note": "Khớp (lệch còn lại là khử răng cưa chữ).",
+   "hover": true,
+   "variants": [
+    {
+     "size": "xs",
+     "tone": "brand",
+     "state": "hover"
+    }
+   ]
+  }
+ ],
+ "effects": [
+  {
+   "id": "dragging",
+   "label": "Đang kéo (dragging)",
+   "note": "Trạng thái thật khi giữ chuột kéo: phần tô đậm hơn (pressed), viền control-hover. Ảnh so không chụp được lúc kéo; test hành vi kiểm phím và giá trị."
+  },
+  {
+   "id": "typing",
+   "label": "Đang gõ (typing)",
+   "note": "Bấm vào số hoặc Enter: ô thành input, viền brand 2 px và vòng focus, ẩn phần tô. Test kiểm Enter, làm tròn, kẹp, Esc."
+  }
+ ]
+}

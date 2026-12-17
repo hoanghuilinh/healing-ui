@@ -154,7 +154,7 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
 | 3 | Slider | [1086:534](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1086-534) | registry/healing/ui/slider.tsx | Xong ([bảng](mapping/slider.md)) | Xong (CS-070) | Xong | Stable | style là thumbStyle, label là valueLabel trong code; trang so https://claude.ai/artifact/AK7x7rYb3k3ZYfnZEE2jvt |
-| 3 | Slider field | [18752:600](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18752-600) | registry/healing/ui/slider-field.tsx | Xong ([bảng](mapping/slider-field.md)) | Xong (CS-122: dòng Code) | Xong | Aligned | `SliderField` (size, tone; hover, dragging, typing là trạng thái thật). Figma CS-122 |
+| 3 | Slider field | [18752:600](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18752-600) | registry/healing/ui/slider-field.tsx | Xong ([bảng](mapping/slider-field.md)) | Xong (CS-122: dòng Code) | Xong | Stable | `SliderField` (size, tone; hover, dragging, typing là trạng thái thật). Figma CS-122; trang so https://claude.ai/artifact/GggVKt2MM8VfL53M7o6nSV |
 
 ### Trang Rating ([16521:34323](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=16521-34323))
 
