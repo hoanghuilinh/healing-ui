@@ -52,3 +52,19 @@ test("rating scale: radio, mũi tên, chữ hai đầu, tên mặt cảm xúc", 
   await faces.getByRole("radio", { name: "Tuyệt vời" }).click()
   await expect(faces.getByRole("radio", { name: "Tuyệt vời" })).toBeChecked()
 })
+
+test("rating: sao rỗng viền fg-quaternary, mặt cảm xúc cách 8 (Figma)", async ({ page }) => {
+  await page.goto(PAGE)
+  const r = page.getByRole("img", { name: "Được đánh giá 4,3 trên 5, 2.184 lượt" })
+  const emptyPath = r.locator("svg path").first()
+  expect(await emptyPath.evaluate((el) => getComputedStyle(el).strokeWidth)).toBe("1px")
+  expect(await emptyPath.evaluate((el) => getComputedStyle(el).stroke)).not.toBe("none")
+  // Lớp rỗng cắt bỏ phần đã tô.
+  expect(await r.locator("svg").first().evaluate((el) => (el.parentElement as HTMLElement).style.clipPath)).toBe(
+    "inset(0px 0px 0px 86%)"
+  )
+  const faces = page.getByRole("radiogroup", { name: "Trải nghiệm hôm nay thế nào?" })
+  const a = await faces.getByRole("radio", { name: "Rất tệ" }).boundingBox()
+  const b = await faces.getByRole("radio", { name: "Tệ", exact: true }).boundingBox()
+  expect(Math.round(b!.x - (a!.x + a!.width))).toBe(8)
+})

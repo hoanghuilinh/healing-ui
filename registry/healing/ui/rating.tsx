@@ -7,10 +7,9 @@ import { StarIcon } from "@healing-icons/react/fill"
 import {
   FaceAngryIcon,
   FaceDisappointedIcon,
-  FaceLaughingIcon,
+  FaceGrinIcon,
   FaceNeutralIcon,
   FaceSmileIcon,
-  StarIcon as StarOutlineIcon,
 } from "@healing-icons/react"
 import { cva } from "class-variance-authority"
 
@@ -31,7 +30,10 @@ const STARS_GAP = { sm: "gap-xxs", md: "gap-xxs", lg: "gap-xs" } as const
 const ROW_GAP = { sm: "gap-sm", md: "gap-sm", lg: "gap-md" } as const
 const TEXT = { sm: "text-sm", md: "text-sm", lg: "text-md" } as const
 
-// Sao tô: fg-rating (tone default) hoặc fg-primary (neutral); sao rỗng bg-quaternary.
+// Sao tô: fg-rating (tone default) hoặc fg-primary (neutral); sao rỗng nền bg-quaternary, viền 1 px
+// fg-quaternary (Figma star empty; lỗi: viền border-error). Viền là stroke của chính sao, không phình theo cỡ.
+const STROKE = "[&_path]:[stroke-width:1] [&_path]:[vector-effect:non-scaling-stroke] [&_path]:[stroke-linejoin:round]"
+const EMPTY = cn("text-(--color-bg-quaternary)", STROKE)
 const TONE = { default: "text-fg-rating", neutral: "text-fg-primary" } as const
 
 function formatValue(value: number, locale = "vi-VN") {
@@ -91,9 +93,13 @@ function Rating({
       {type === "compact" ? (
         star(TONE[tone])
       ) : (
-        // Hai lớp sao chồng nhau: lớp rỗng bg-quaternary, lớp tô cắt theo phần trăm (đọc được giá trị lẻ).
+        // Hai lớp sao chồng nhau: lớp rỗng (nền bg-quaternary, viền fg-quaternary), lớp tô cắt theo phần trăm (đọc được giá trị lẻ).
         <span className="relative inline-flex">
-          <span className={cn("inline-flex", STARS_GAP[size], "text-(--color-bg-quaternary)")}>
+          {/* Lớp rỗng cắt bỏ phần đã tô: viền rỗng không lộ ra mép sao tô. */}
+          <span
+            className={cn("inline-flex", STARS_GAP[size], EMPTY, "stroke-(--color-fg-quaternary)")}
+            style={{ clipPath: `inset(0 0 0 ${(v / max) * 100}%)` }}
+          >
             {Array.from({ length: max }, (_, i) => star("", i))}
           </span>
           <span
@@ -198,16 +204,11 @@ function RatingInput({
               className={cn(
                 STAR[size],
                 "transition-colors duration-100 motion-reduce:transition-none",
-                filled ? "text-fg-rating" : "text-(--color-bg-quaternary)"
+                filled
+                  ? "text-fg-rating"
+                  : cn(EMPTY, invalid ? "stroke-(--color-border-error)" : "stroke-(--color-fg-quaternary)")
               )}
             />
-            {/* Luôn vẽ rồi ẩn bằng class: gỡ phần tử ngay khi rê chuột làm mất sự kiện click. */}
-            {invalid && (
-              <StarOutlineIcon
-                aria-hidden
-                className={cn("pointer-events-none absolute", STAR[size], "text-(--color-border-error)", filled && "invisible")}
-              />
-            )}
           </RadioPrimitive.Root>
         )
       })}
@@ -216,7 +217,7 @@ function RatingInput({
 }
 
 
-// RatingScale: ô vuông 28, 40, 48 px, bo 6, 8, 10; số Text xs, sm, md Semibold; mặt cảm xúc 16, 20, 24; ô cách 4 px.
+// RatingScale: ô vuông 28, 40, 48 px, bo 6, 8, 10; số Text xs, sm, md Semibold; mặt cảm xúc 16, 20, 24; ô số cách 4 px, ô mặt cảm xúc cách 8 px (Figma).
 const SCALE = {
   xs: { tile: "size-7 rounded-md text-xs", icon: "[&_svg]:size-4", labels: "text-xs", gap: "gap-sm" },
   sm: { tile: "size-10 rounded-lg text-sm", icon: "[&_svg]:size-5", labels: "text-sm", gap: "gap-md" },
@@ -238,7 +239,7 @@ const FACE_OPTIONS: ScaleOption[] = [
   { value: "2", label: <FaceDisappointedIcon />, caption: "Tệ" },
   { value: "3", label: <FaceNeutralIcon />, caption: "Bình thường" },
   { value: "4", label: <FaceSmileIcon />, caption: "Tốt" },
-  { value: "5", label: <FaceLaughingIcon />, caption: "Tuyệt vời" },
+  { value: "5", label: <FaceGrinIcon />, caption: "Tuyệt vời" },
 ]
 
 /** Thang số liên tiếp, ví dụ numberOptions(0, 10) cho NPS. */
@@ -284,7 +285,7 @@ function RatingScale({
       <RadioGroupPrimitive
         aria-describedby={hasLabels ? `${id}-labels` : undefined}
         aria-invalid={invalid || undefined}
-        className="flex flex-wrap gap-xs"
+        className={cn("flex flex-wrap", optionsProp === "faces" ? "gap-md" : "gap-xs")}
         {...props}
       >
         {options.map((o) => (

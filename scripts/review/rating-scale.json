@@ -1,0 +1,72 @@
+{
+ "component": "Rating scale",
+ "figmaSet": "17170:1086",
+ "rows": [
+  {
+   "id": "number-xs",
+   "label": "number xs, thang 0 đến 10",
+   "note": "Khớp: ô 28, khe 4, chữ hai đầu.",
+   "variants": [
+    {
+     "type": "number",
+     "size": "xs"
+    }
+   ]
+  },
+  {
+   "id": "number-sm",
+   "label": "number sm, thang 0 đến 10",
+   "note": "Khớp: ô 40.",
+   "variants": [
+    {
+     "type": "number",
+     "size": "sm"
+    }
+   ]
+  },
+  {
+   "id": "number-md",
+   "label": "number md, thang 0 đến 10",
+   "note": "Khớp: ô 48.",
+   "variants": [
+    {
+     "type": "number",
+     "size": "md"
+    }
+   ]
+  },
+  {
+   "id": "emoji-xs",
+   "label": "emoji xs, 5 mặt",
+   "note": "Đã sửa: ô mặt cảm xúc cách 8 như Figma (trước 4); mặt thứ 5 đổi sang face-grin như Figma (trước face-laughing).",
+   "variants": [
+    {
+     "type": "emoji",
+     "size": "xs"
+    }
+   ]
+  },
+  {
+   "id": "emoji-sm",
+   "label": "emoji sm, 5 mặt",
+   "note": "Như emoji-xs.",
+   "variants": [
+    {
+     "type": "emoji",
+     "size": "sm"
+    }
+   ]
+  },
+  {
+   "id": "emoji-md",
+   "label": "emoji md, 5 mặt",
+   "note": "Như emoji-xs.",
+   "variants": [
+    {
+     "type": "emoji",
+     "size": "md"
+    }
+   ]
+  }
+ ]
+}

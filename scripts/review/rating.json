@@ -1,0 +1,87 @@
+{
+ "component": "Rating",
+ "figmaSet": "16521:35559",
+ "rows": [
+  {
+   "id": "stars",
+   "label": "type stars, tone default: sm, md, lg (4,5)",
+   "note": "Đã sửa: sao rỗng có viền 1 px fg-quaternary như Figma (trước chỉ nền bg-quaternary); lớp rỗng cắt bỏ phần đã tô để viền không lộ quanh sao tô. Giữ có chủ đích: số viết 4,5 (mặc định locale vi-VN, đổi bằng prop locale), Figma viết 4.5.",
+   "variants": [
+    {
+     "size": "sm",
+     "type": "stars",
+     "tone": "default"
+    },
+    {
+     "size": "md",
+     "type": "stars",
+     "tone": "default"
+    },
+    {
+     "size": "lg",
+     "type": "stars",
+     "tone": "default"
+    }
+   ]
+  },
+  {
+   "id": "stars-neutral",
+   "label": "type stars, tone neutral: sm, md, lg",
+   "note": "Như hàng stars, sao tô fg-primary.",
+   "variants": [
+    {
+     "size": "sm",
+     "type": "stars",
+     "tone": "neutral"
+    },
+    {
+     "size": "md",
+     "type": "stars",
+     "tone": "neutral"
+    },
+    {
+     "size": "lg",
+     "type": "stars",
+     "tone": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "compact",
+   "label": "type compact: default và neutral, sm, md, lg",
+   "note": "Khớp: một sao, khe 4, chữ sm, md 14/20, lg 16/24. Số 4,5 theo locale như trên.",
+   "variants": [
+    {
+     "size": "sm",
+     "type": "compact",
+     "tone": "default"
+    },
+    {
+     "size": "md",
+     "type": "compact",
+     "tone": "default"
+    },
+    {
+     "size": "lg",
+     "type": "compact",
+     "tone": "default"
+    },
+    {
+     "size": "sm",
+     "type": "compact",
+     "tone": "neutral"
+    },
+    {
+     "size": "md",
+     "type": "compact",
+     "tone": "neutral"
+    },
+    {
+     "size": "lg",
+     "type": "compact",
+     "tone": "neutral"
+    }
+   ]
+  }
+ ]
+}

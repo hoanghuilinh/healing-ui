@@ -74,7 +74,7 @@ export default function RatingPage() {
   return (
     <ComponentDoc
       slug="rating"
-      status="Aligned"
+      status="Stable"
       figmaNodeId="16521-35559"
       description={
         <p>
@@ -95,7 +95,7 @@ export default function RatingPage() {
       comparison={<ComparisonList current="rating" items={COMPARE} />}
       examples={
         <>
-          <Section level={3} id="display" title="Rating" note="Figma Rating type stars: sao rỗng bg-quaternary, sao tô fg-rating; điểm Text Semibold text-primary, số lượt text-tertiary. Giá trị lẻ tô theo phần trăm (Figma đặt bằng padding lớp Stars).">
+          <Section level={3} id="display" title="Rating" note="Figma Rating type stars: sao rỗng nền bg-quaternary viền 1 px fg-quaternary, sao tô fg-rating; điểm Text Semibold text-primary, số lượt text-tertiary. Giá trị lẻ tô theo phần trăm (Figma đặt bằng padding lớp Stars).">
             <div className="flex flex-col gap-lg">
               <Rating value={4.5} />
               <Rating value={4.3} count={2184} size="md" />
@@ -121,7 +121,7 @@ export default function RatingPage() {
             </div>
           </Section>
 
-          <Section level={3} id="scale" title="RatingScale" note="Figma Rating scale: ô viền border-primary bo 6 (xs), chữ Text Semibold text-secondary; chọn như Button primary (bg-brand-solid, viền gradient, bóng skeuomorphic); ô cách 4 px; chữ hai đầu text-tertiary.">
+          <Section level={3} id="scale" title="RatingScale" note="Figma Rating scale: ô viền border-primary bo 6 (xs), chữ Text Semibold text-secondary; chọn như Button primary (bg-brand-solid, viền gradient, bóng skeuomorphic); ô số cách 4 px, ô mặt cảm xúc cách 8 px; chữ hai đầu text-tertiary.">
             <div className="flex flex-col gap-3xl">
               <RatingScale aria-label="Bạn có giới thiệu Healing UI cho đồng nghiệp?" labelStart="Không bao giờ" labelEnd="Chắc chắn có" defaultValue="8" />
               <RatingScale aria-label="Mức độ đồng ý (sm)" size="sm" options={{ from: 1, to: 7 }} labelStart="Hoàn toàn không đồng ý" labelEnd="Hoàn toàn đồng ý" />
