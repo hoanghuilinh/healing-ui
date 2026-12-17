@@ -43,3 +43,13 @@ Nguồn: shadcn bản Base UI (`avatar.tsx`: `Avatar` size sm · default · lg, 
 | 8 | Profile photo | không có | sm 72 · md 96 · lg 160 | size 4xl, 5xl, 6xl. |
 | 9 | Group | AvatarGroup, AvatarGroupCount | Avatar group (P2) | Làm sau theo bảng mapping. |
 | 10 | Chưa làm | | Reflection, company, company-placeholder, image-placeholder, Avatar status icon count | Reflection là trang trí gradient, bỏ để chấm gọn khi nhỏ; company dùng `AvatarBadge` với ảnh tự đặt; placeholder khác dùng `AvatarFallback` với icon. Ghi lại khi lên Stable. |
+
+## Lên Stable (17/12/2026)
+
+Avatar status bottom (AvatarBadge status) Stable, Claude tự duyệt theo A13. Trang so 4 chấm trong khung 32: https://claude.ai/artifact/UfRvjvJ9Ptuz9AX17M5q9r
+- Không sửa code. Type company (logo công ty) chưa có: truyền children vào AvatarBadge nếu cần.
+
+## Lên Stable (17/12/2026)
+
+Avatar status top (AvatarBadge position top) Stable, Claude tự duyệt theo A13. Trang so 6 badge trong khung 32: https://claude.ai/artifact/XrQRbivYkAE4su65F8f4d2
+- Không sửa code. Giữ: verified của Figma là con dấu răng cưa, code là vòng tròn chứa icon badge-check.

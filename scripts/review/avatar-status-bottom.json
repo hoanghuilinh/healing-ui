@@ -1,0 +1,25 @@
+{
+ "component": "Avatar status bottom",
+ "figmaSet": "14237:11625",
+ "rows": [
+  {
+   "id": "dots",
+   "label": "online, offline, busy, away (khung 32)",
+   "note": "Khớp (lệch 5 điểm ảnh khử răng cưa): vòng bg-primary 20, chấm 12; offline vòng utility-neutral-500 dày 2; busy vạch trắng; away khuyết trăng. Không có type company: code chưa có logo công ty (truyền children vào AvatarBadge nếu cần).",
+   "variants": [
+    {
+     "type": "online"
+    },
+    {
+     "type": "offline"
+    },
+    {
+     "type": "busy"
+    },
+    {
+     "type": "away"
+    }
+   ]
+  }
+ ]
+}

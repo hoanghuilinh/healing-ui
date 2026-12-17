@@ -1,0 +1,31 @@
+{
+ "component": "Avatar status top",
+ "figmaSet": "14237:11641",
+ "rows": [
+  {
+   "id": "icons",
+   "label": "verified, pin, favorite, add, remove, notification (khung 32)",
+   "note": "Khớp pin, favorite, add, remove, notification: vòng 28, nền 24, icon 16; notification vòng 16 chấm 12. Lệch đã ghi ở trang so Avatar: verified của Figma là con dấu răng cưa, code là vòng xanh chứa icon badge-check (AvatarBadge icon dùng chung một khung tròn).",
+   "variants": [
+    {
+     "type": "verified"
+    },
+    {
+     "type": "pin"
+    },
+    {
+     "type": "favorite"
+    },
+    {
+     "type": "add"
+    },
+    {
+     "type": "remove"
+    },
+    {
+     "type": "notification"
+    }
+   ]
+  }
+ ]
+}

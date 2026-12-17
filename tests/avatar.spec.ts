@@ -61,3 +61,20 @@ test("avatar: badge status có tên đọc, badge icon có label, vị trí theo
   expect(dot[0]).toBeCloseTo(12.5, 0)
   expect(dot[1]).toBeCloseTo(0.8536, 2)
 })
+
+test("avatar status Stable: khung status 32 thì chấm 20 lõi 12, badge icon 28 nền 24 icon 16, notification 16 lõi 12", async ({ page }) => {
+  await page.goto("/review/avatar-status-top")
+  const sizes = await page.evaluate(() =>
+    [...document.querySelectorAll("[data-slot=avatar-badge]")].map((b) => {
+      const inner = b.firstElementChild as HTMLElement
+      const svg = b.querySelector("svg")
+      return [b.getBoundingClientRect().width, inner.getBoundingClientRect().width, svg ? svg.getBoundingClientRect().width : 0]
+    })
+  )
+  expect(sizes).toEqual([...Array(5).fill([28, 24, 16]), [16, 12, 0]])
+  await page.goto("/review/avatar-status-bottom")
+  const dots = await page.evaluate(() =>
+    [...document.querySelectorAll("[data-slot=avatar-badge]")].map((b) => [b.getBoundingClientRect().width, b.firstElementChild!.getBoundingClientRect().width])
+  )
+  expect(dots).toEqual(Array(4).fill([20, 12]))
+})
