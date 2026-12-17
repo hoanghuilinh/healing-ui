@@ -507,3 +507,7 @@ export const CARD_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ["<CardHeader><CardTitle /><CardDescription /><CardAction /></CardHeader>", "<CardHeader><CardHeading><CardTitle /><CardDescription /></CardHeading><CardAction /></CardHeader>", "CardHeading bọc chữ để hành động luôn ở góc phải"],
   ["<CardContent>, <CardFooter>", "<CardContent>, <CardFooter>", "Footer căn phải, có đường kẻ trên"],
 ]
+
+export const BUBBLE_SHADCN_MAP: readonly ShadcnMapRow[] = [
+  ['<div className="rounded-2xl bg-muted px-3 py-2">…</div> (tự dựng)', "<BubbleGroup><Bubble>…</Bubble></BubbleGroup>", "shadcn không có; bong bóng, vị trí trong chuỗi, cảm xúc theo Figma Bubble"],
+]

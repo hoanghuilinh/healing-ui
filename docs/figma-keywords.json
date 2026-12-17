@@ -1274,6 +1274,16 @@
         "bảng thuộc tính",
         "scrubber"
       ]
+    },
+    {
+      "id": "18388:4346",
+      "name": "Bubble",
+      "keywords": [
+        "chat bubble",
+        "message bubble",
+        "iMessage bubble",
+        "tapback"
+      ]
     }
   ]
 }

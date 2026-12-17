@@ -1,0 +1,160 @@
+import type { Metadata } from "next"
+import { HeartIcon, ThumbsUpIcon } from "@healing-icons/react"
+
+import { ToggleReaction } from "@/components/BubbleDemos"
+import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
+import { ComponentDoc } from "@/components/ComponentDoc"
+import { Section } from "@/components/DocSection"
+import { BUBBLE_SHADCN_MAP } from "@/lib/shadcn-map"
+import { Bubble, BubbleGroup, BubbleReaction, BubbleReactions } from "@/registry/healing/ui/bubble"
+
+export const metadata: Metadata = { title: "Bubble" }
+
+const PROPS = [
+  ["type", "text (chữ Text md, đệm 8 và 12) · media (không nền, không đệm, cắt góc nội dung) · typing (ba chấm đang soạn)", "text"],
+  ["sent", "tin mình gửi: nền bg-brand-solid, chữ text-on-brand-solid, canh phải; trong BubbleGroup lấy theo nhóm", "false"],
+  ["position", "single · first · middle · last: góc phía người gửi thu về radius-xs; trong BubbleGroup tự tính", "single"],
+  ["time", "giờ dưới chữ, Text xs (text-tertiary; tin gửi text-primary_on-brand)", ""],
+  ["reactions", "BubbleReactions đè lên mép dưới 8 px", ""],
+] as const
+const GROUP_PROPS = [["sent", "cả nhóm là tin mình gửi; các Bubble cách nhau 2, tự đặt position", "false"]] as const
+const REACTION_PROPS = [
+  ["children", "cảm xúc: icon 16 hoặc ký tự", ""],
+  ["accessibleLabel", "tên đọc (bắt buộc), ví dụ \"Thích\"; số đếm đọc kèm", ""],
+  ["count", "số người đã thả (Text sm Medium)", ""],
+  ["selected", "mình đã thả: nền bg-brand-primary, viền border-brand; aria-pressed", "false"],
+  ["onClick", "thả hoặc bỏ cảm xúc", ""],
+] as const
+
+const CODE = `import { Bubble, BubbleGroup, BubbleReaction, BubbleReactions } from "@/components/ui/bubble"
+
+<BubbleGroup>
+  <Bubble>Chào Linh</Bubble>
+  <Bubble time="09:41">Màn hình thanh toán xong chưa?</Bubble>
+</BubbleGroup>
+<BubbleGroup sent>
+  <Bubble
+    reactions={
+      <BubbleReactions>
+        <BubbleReaction accessibleLabel="Thích" count={2} selected><ThumbsUpIcon /></BubbleReaction>
+      </BubbleReactions>
+    }
+  >
+    Xong rồi, gửi link ngay
+  </Bubble>
+</BubbleGroup>`
+
+const COMPOSITION = `BubbleGroup (một người, nhiều tin liên tiếp)
+└── Bubble (type text · media · typing)
+    ├── nội dung (chữ, ảnh, tệp đính kèm)
+    ├── giờ (time)
+    └── BubbleReactions
+        └── BubbleReaction (nút, aria-pressed)`
+
+const COMPARE: readonly ComparisonItem[] = [
+  ["bubble", "một tin trong cuộc trò chuyện giữa người với người: bong bóng, không tên phía trên."],
+  ["toast", "thông báo hệ thống tạm thời ở góc màn hình, không phải tin nhắn."],
+  ["card", "khối nội dung độc lập có viền; không thuộc dòng hội thoại."],
+]
+
+export default function BubblePage() {
+  return (
+    <ComponentDoc
+      slug="bubble"
+      status="Aligned"
+      figmaNodeId="18388-4346"
+      description={
+        <p>
+          Bong bóng tin nhắn kiểu Messenger: tin người khác ở trái nền xám, tin mình ở phải nền brand. Nhiều tin liên tiếp của
+          một người ghép bằng BubbleGroup, góc phía người gửi tự thu nhỏ. Có giờ trong bong bóng, ảnh, trạng thái đang soạn và
+          hàng cảm xúc.
+        </p>
+      }
+      usage={CODE}
+      composition={COMPOSITION}
+      accessibility={
+        <>
+          <li>Danh sách tin đặt trong vùng có role=&quot;log&quot; (aria-live polite) để trình đọc báo tin mới; mỗi tin nên có tên người gửi ẩn (sr-only) nếu giao diện không hiện tên.</li>
+          <li>Đang soạn (typing) là role=&quot;status&quot; tên &quot;Đang soạn tin&quot;; ba chấm là trang trí, ngừng nháy khi bật giảm chuyển động.</li>
+          <li>BubbleReaction là nút có aria-pressed; tên gồm cảm xúc và số người (ví dụ &quot;Thích, 2&quot;).</li>
+          <li>Màu không là tín hiệu duy nhất: tin mình và tin người khác còn khác bên canh.</li>
+        </>
+      }
+      comparison={<ComparisonList current="bubble" items={COMPARE} />}
+      examples={
+        <>
+          <Section level={3} id="conversation" title="Hội thoại" note="BubbleGroup tự đặt position: tin đầu thu góc dưới, giữa thu cả hai, cuối thu góc trên phía người gửi. Cách nhau 2.">
+            <div data-slot="bubble-demo" role="log" aria-label="Tin nhắn với Minh Tú" className="flex w-full max-w-120 flex-col gap-xl">
+              <BubbleGroup>
+                <Bubble>Chào Linh</Bubble>
+                <Bubble>Màn hình thanh toán xong chưa?</Bubble>
+                <Bubble time="09:41">Khách cần trước thứ sáu.</Bubble>
+              </BubbleGroup>
+              <BubbleGroup sent>
+                <Bubble>Xong rồi nhé</Bubble>
+                <Bubble
+                  time="09:42"
+                  reactions={
+                    <BubbleReactions>
+                      <ToggleReaction accessibleLabel="Thích" count={2} defaultSelected>
+                        <ThumbsUpIcon />
+                      </ToggleReaction>
+                      <ToggleReaction accessibleLabel="Yêu thích" count={1}>
+                        <HeartIcon />
+                      </ToggleReaction>
+                    </BubbleReactions>
+                  }
+                >
+                  Gửi link bản thiết kế ngay
+                </Bubble>
+              </BubbleGroup>
+              <Bubble type="typing" />
+            </div>
+          </Section>
+
+          <Section level={3} id="media" title="Media" note="type media: không nền, không đệm, nội dung cắt theo góc bong bóng (ảnh, lưới ảnh).">
+            <div className="flex w-full max-w-120 flex-col gap-xl">
+              <Bubble type="media" sent>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/examples/landscape.svg" alt="Ảnh phong cảnh" width={240} height={160} className="block h-40 w-60 object-cover" />
+              </Bubble>
+            </div>
+          </Section>
+
+          <Section level={3} id="reaction" title="Reaction" note="Viên cao 24, đệm 8 và 4, viền 1 px. selected: nền bg-brand-primary, viền border-brand, số text-brand-secondary.">
+            <BubbleReactions>
+              <BubbleReaction accessibleLabel="Thích">
+                <ThumbsUpIcon />
+              </BubbleReaction>
+              <BubbleReaction accessibleLabel="Thích" count={2}>
+                <ThumbsUpIcon />
+              </BubbleReaction>
+              <BubbleReaction accessibleLabel="Yêu thích" count={5} selected>
+                <HeartIcon />
+              </BubbleReaction>
+            </BubbleReactions>
+          </Section>
+        </>
+      }
+      api={[
+        { name: "Bubble", rows: PROPS },
+        { name: "BubbleGroup", rows: GROUP_PROPS },
+        { name: "BubbleReactions, BubbleReaction", rows: REACTION_PROPS },
+      ]}
+      shadcnMap={BUBBLE_SHADCN_MAP}
+      shadcnDiff={
+        <>
+          <li>shadcn không có Bubble. Tên theo Figma (đổi từ Message bubble) và các thư viện chat phổ biến.</li>
+        </>
+      }
+      figmaDiff={
+        <>
+          <li>Slot content (tệp đính kèm phía trên chữ) là children của Bubble; slot reactions là prop reactions.</li>
+          <li>Reaction button là BubbleReaction (phần con); Reaction picker (bảng chọn cảm xúc) chưa làm.</li>
+          <li>Ví dụ dùng icon thay emoji (CLAUDE.md A3); nội dung người dùng gửi có thể là emoji.</li>
+          <li>position tự tính trong BubbleGroup; vẫn đặt tay được.</li>
+        </>
+      }
+    />
+  )
+}
