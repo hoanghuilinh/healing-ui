@@ -1,0 +1,161 @@
+"use client"
+
+import * as React from "react"
+import { Popover as PopoverPrimitive } from "@base-ui/react/popover"
+
+import { BLACK, DEFAULT_COLOR, normalizeHex } from "@/registry/healing/lib/color"
+import { cn } from "@/registry/healing/lib/utils"
+import { ColorPicker, ColorSwatch, type ColorPickerProps } from "@/registry/healing/ui/color-picker"
+import { InputGroup, InputGroupAddon, InputGroupInput } from "@/registry/healing/ui/input-group"
+
+// Color input theo Figma Color input 18559:306955 (docs/mapping/color-input.md, Claude tự duyệt theo CLAUDE.md A13
+// ngày 17/12/2026). Ô Input group: đầu ô là nút ô màu mở Color picker (popover), sau là ô gõ mã hex.
+// Gõ mã sai: aria-invalid khi rời ô, giữ màu cũ. Figma: size xs · sm · md · lg cùng thang Input; read-only không mở picker.
+
+type ColorInputSize = "xs" | "sm" | "md" | "lg"
+
+type ColorInputProps = {
+  value?: string
+  defaultValue?: string
+  /** Gọi khi có màu hợp lệ mới: "#RRGGBB" (hoặc "#RRGGBBAA" khi alpha). */
+  onValueChange?: (value: string) => void
+  size?: ColorInputSize
+  /** Cho chỉnh độ trong trong picker. Mặc định false (Figma value là mã 6 số). */
+  alpha?: boolean
+  /** Hàng màu đã lưu trong picker. */
+  swatches?: ColorPickerProps["swatches"]
+  invalid?: boolean
+  /** Gọi khi mã đang gõ thành hợp lệ hoặc sai (lúc rời ô, Enter), để Field hiện lỗi. */
+  onValidityChange?: (valid: boolean) => void
+  disabled?: boolean
+  readOnly?: boolean
+  /** Tên nút ô màu. Mặc định "Open color picker". */
+  pickerLabel?: string
+  pickerLabels?: ColorPickerProps["labels"]
+  id?: string
+  name?: string
+  placeholder?: string
+  className?: string
+  "aria-label"?: string
+  "aria-labelledby"?: string
+  "aria-describedby"?: string
+}
+
+const SWATCH: Record<ColorInputSize, string> = { xs: "size-4", sm: "size-5", md: "size-5", lg: "size-5" }
+
+/** Ô nhập màu: ô màu tròn 20 (xs 16) mở Color picker, mã hex chữ hoa có #. */
+function ColorInput({
+  value: valueProp,
+  defaultValue = DEFAULT_COLOR,
+  onValueChange,
+  size = "md",
+  alpha = false,
+  swatches,
+  invalid = false,
+  onValidityChange,
+  disabled = false,
+  readOnly = false,
+  pickerLabel = "Open color picker",
+  pickerLabels,
+  id,
+  name,
+  placeholder = BLACK,
+  className,
+  ...aria
+}: ColorInputProps) {
+  const [inner, setInner] = React.useState(() => normalizeHex(defaultValue) ?? BLACK)
+  const value = valueProp !== undefined ? (normalizeHex(valueProp) ?? valueProp) : inner
+  const [draft, setDraft] = React.useState<string | null>(null)
+  const [draftInvalid, setDraftInvalidState] = React.useState(false)
+  const setDraftInvalid = (bad: boolean) => {
+    if (bad !== draftInvalid) onValidityChange?.(!bad)
+    setDraftInvalidState(bad)
+  }
+  const [open, setOpen] = React.useState(false)
+
+  const commit = (next: string) => {
+    if (valueProp === undefined) setInner(next)
+    onValueChange?.(next)
+  }
+
+  const onBlur = () => {
+    if (draft === null) return
+    const next = normalizeHex(draft.startsWith("#") ? draft : `#${draft}`)
+    if (next) {
+      setDraftInvalid(false)
+      setDraft(null)
+      if (next !== value) commit(next)
+    } else {
+      setDraftInvalid(true)
+    }
+  }
+
+  const isInvalid = invalid || draftInvalid
+
+  return (
+    <InputGroup size={size} disabled={disabled} data-slot="color-input" className={className}>
+      <InputGroupAddon align="inline-start">
+        <PopoverPrimitive.Root open={open} onOpenChange={(next) => setOpen(next && !readOnly && !disabled)}>
+          <PopoverPrimitive.Trigger
+            data-slot="color-input-trigger"
+            disabled={disabled}
+            aria-label={pickerLabel}
+            aria-haspopup="dialog"
+            className="-ml-xxs flex size-6 shrink-0 items-center justify-center rounded-full outline-none focus-visible:shadow-focus-ring disabled:cursor-not-allowed"
+          >
+            <ColorSwatch color={normalizeHex(value) ?? "transparent"} className={SWATCH[size]} />
+          </PopoverPrimitive.Trigger>
+          <PopoverPrimitive.Portal>
+            <PopoverPrimitive.Positioner side="bottom" align="start" sideOffset={8} alignOffset={-12} collisionPadding={8} className="isolate z-50">
+              <PopoverPrimitive.Popup
+                data-slot="color-input-content"
+                // Sự kiện trong portal vẫn nổi lên cây React: chặn để InputGroupAddon không đẩy focus về ô nhập.
+                onClick={(e) => e.stopPropagation()}
+                aria-label={pickerLabels?.area ?? "Color picker"}
+                className={cn(
+                  "origin-(--transform-origin) outline-none transition-[opacity,scale] duration-100 motion-reduce:transition-none",
+                  "data-starting-style:scale-95 data-starting-style:opacity-0 data-ending-style:scale-95 data-ending-style:opacity-0"
+                )}
+              >
+                <ColorPicker
+                  value={normalizeHex(value) ?? undefined}
+                  onValueChange={(next) => {
+                    setDraft(null)
+                    setDraftInvalid(false)
+                    commit(next)
+                  }}
+                  alpha={alpha}
+                  swatches={swatches}
+                  labels={pickerLabels}
+                />
+              </PopoverPrimitive.Popup>
+            </PopoverPrimitive.Positioner>
+          </PopoverPrimitive.Portal>
+        </PopoverPrimitive.Root>
+      </InputGroupAddon>
+      <InputGroupInput
+        id={id}
+        name={name}
+        value={draft ?? value}
+        placeholder={placeholder}
+        readOnly={readOnly}
+        spellCheck={false}
+        autoComplete="off"
+        aria-invalid={isInvalid || undefined}
+        onChange={(e) => {
+          setDraft(e.target.value)
+          setDraftInvalid(false)
+        }}
+        onBlur={onBlur}
+        onKeyDown={(e) => {
+          if (e.key === "Enter") onBlur()
+        }}
+        className="uppercase tabular-nums"
+        {...aria}
+      />
+    </InputGroup>
+  )
+}
+
+export { ColorInput }
+export type { ColorInputProps, ColorInputSize }

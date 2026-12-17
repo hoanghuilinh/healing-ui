@@ -1,0 +1,409 @@
+"use client"
+
+import * as React from "react"
+import { Radio } from "@base-ui/react/radio"
+import { RadioGroup } from "@base-ui/react/radio-group"
+import { EyeDropperIcon } from "@healing-icons/react"
+
+import {
+  AREA_GRADIENT,
+  BLACK,
+  clamp,
+  DEFAULT_COLOR,
+  hexToHsva,
+  type Hsva,
+  hsvaToHex,
+  HUE_GRADIENT,
+  normalizeHex,
+} from "@/registry/healing/lib/color"
+import { cn } from "@/registry/healing/lib/utils"
+
+// Color picker theo Figma Color picker 12423:52680 (type solid-color), Color swatch, .Color swatch handle
+// (docs/mapping/color-picker.md, Claude tự duyệt theo CLAUDE.md A13 ngày 17/12/2026).
+// shadcn chưa có. Tự dựng, không thêm thư viện màu (A3): vùng màu (bão hoà × độ sáng), thanh hue, thanh độ trong,
+// ô mã HEX, nút hút màu (khi trình duyệt có EyeDropper), hàng màu đã lưu.
+// Giá trị: chuỗi "#RRGGBB" (có độ trong thì "#RRGGBBAA"), chữ hoa.
+// A11y (Figma): vùng màu là slider 2 chiều có aria-valuetext "Saturation 60%, Brightness 80%" (← → bão hoà, ↑ ↓ độ sáng);
+// thanh hue, độ trong là slider; ô màu đã lưu là radio có tên (mã hex nếu không đặt tên).
+
+const pct = (n: number) => `${Math.round(n * 100)}%`
+
+const noopSubscribe = () => () => {}
+
+/** Ô màu (Figma Color swatch): tròn, viền trong alpha-black-10 để màu sáng vẫn thấy mép; nền ô cờ khi trong suốt. */
+function ColorSwatch({ color, className, ...props }: React.ComponentProps<"span"> & { color: string }) {
+  return (
+    <span
+      data-slot="color-swatch"
+      aria-hidden
+      className={cn(
+        "relative inline-block size-5 shrink-0 overflow-hidden rounded-full bg-[repeating-conic-gradient(var(--color-bg-quaternary)_0_25%,var(--color-white)_0_50%)] bg-size-[8px_8px]",
+        "after:absolute after:inset-0 after:rounded-full after:inset-ring after:inset-ring-(--color-alpha-black-10) after:content-['']",
+        className
+      )}
+      {...props}
+    >
+      <span className="absolute inset-0" style={{ backgroundColor: color }} />
+    </span>
+  )
+}
+
+/** Tay nắm (Figma .Color swatch handle): tròn 20, viền trắng 2, bóng, giữa là màu đang chọn. */
+function Handle({ color, style }: { color: string; style: React.CSSProperties }) {
+  return (
+    <span
+      aria-hidden
+      data-slot="color-picker-handle"
+      className="pointer-events-none absolute size-5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white p-xxs shadow-md"
+      style={style}
+    >
+      <span className="block size-full rounded-full" style={{ backgroundColor: color }} />
+    </span>
+  )
+}
+
+const FOCUS = "outline-none focus-visible:shadow-focus-ring"
+
+type DragHandler = (x: number, y: number) => void
+
+/** Kéo bằng chuột, bút, chạm: gọi lại với toạ độ 0..1 trong phần tử. */
+function useDrag(onMove: DragHandler) {
+  const move = React.useRef(onMove)
+  React.useEffect(() => {
+    move.current = onMove
+  })
+  return {
+    onPointerDown(event: React.PointerEvent<HTMLElement>) {
+      if (event.button !== 0) return
+      const el = event.currentTarget
+      el.setPointerCapture(event.pointerId)
+      el.focus()
+      const at = (e: { clientX: number; clientY: number }) => {
+        const r = el.getBoundingClientRect()
+        move.current(clamp((e.clientX - r.left) / r.width), clamp((e.clientY - r.top) / r.height))
+      }
+      at(event)
+      const onPointerMove = (e: PointerEvent) => at(e)
+      const stop = () => {
+        el.removeEventListener("pointermove", onPointerMove)
+        el.removeEventListener("pointerup", stop)
+        el.removeEventListener("pointercancel", stop)
+      }
+      el.addEventListener("pointermove", onPointerMove)
+      el.addEventListener("pointerup", stop)
+      el.addEventListener("pointercancel", stop)
+    },
+  }
+}
+
+type ColorPickerLabels = {
+  area: string
+  areaText: (saturation: string, brightness: string) => string
+  hue: string
+  alpha: string
+  hex: string
+  alphaInput: string
+  eyedropper: string
+  saved: string
+}
+
+const DEFAULT_LABELS: ColorPickerLabels = {
+  area: "Color",
+  areaText: (s, b) => `Saturation ${s}, Brightness ${b}`,
+  hue: "Hue",
+  alpha: "Opacity",
+  hex: "Hex color",
+  alphaInput: "Opacity percent",
+  eyedropper: "Pick color from screen",
+  saved: "Saved",
+}
+
+type SavedSwatch = string | { color: string; name: string }
+
+type ColorPickerProps = Omit<React.ComponentProps<"div">, "defaultValue" | "onChange"> & {
+  value?: string
+  defaultValue?: string
+  /** Gọi khi màu đổi: "#RRGGBB" hoặc "#RRGGBBAA". */
+  onValueChange?: (value: string) => void
+  /** Thanh độ trong và ô %. Mặc định true (Figma Transparency slider). */
+  alpha?: boolean
+  /** Hàng màu đã lưu (Figma Saved): mã hex hoặc { color, name }. */
+  swatches?: SavedSwatch[]
+  /** Nút cạnh tiêu đề Saved, ví dụ Link "Add". */
+  swatchesAction?: React.ReactNode
+  labels?: Partial<ColorPickerLabels>
+  /** Bỏ khung (dùng trong popover có khung riêng). Mặc định false. */
+  bare?: boolean
+}
+
+/**
+ * Bảng chọn màu (Figma Color picker type=solid-color, chưa có tab Gradient, Image): rộng 320, đệm 20, các phần cách 16;
+ * vùng màu vuông bo 8; thanh hue và độ trong cao 12; ô HEX và %.
+ */
+function ColorPicker({
+  value: valueProp,
+  defaultValue = DEFAULT_COLOR,
+  onValueChange,
+  alpha = true,
+  swatches,
+  swatchesAction,
+  labels: labelsProp,
+  bare = false,
+  className,
+  ...props
+}: ColorPickerProps) {
+  const labels = { ...DEFAULT_LABELS, ...labelsProp }
+  const [hsva, setHsva] = React.useState(() => hexToHsva(valueProp ?? defaultValue))
+
+  // Giá trị từ ngoài đổi (không phải do chính picker phát ra): cập nhật HSV, giữ hue khi màu xám.
+  const external = valueProp !== undefined ? normalizeHex(valueProp) : null
+  const [prevExternal, setPrevExternal] = React.useState(external)
+  if (external !== prevExternal) {
+    setPrevExternal(external)
+    if (external && external !== hsvaToHex(hsva, alpha)) {
+      const next = hexToHsva(external)
+      setHsva((cur) => ({ ...next, h: next.s === 0 || next.v === 0 ? cur.h : next.h }))
+    }
+  }
+
+  const hex = hsvaToHex(hsva, alpha)
+  const opaque = hsvaToHex({ ...hsva, a: 1 }, false)
+  const update = (patch: Partial<Hsva>) => {
+    const next = { ...hsva, ...patch }
+    const out = hsvaToHex(next, alpha)
+    setHsva(next)
+    if (out !== hex) onValueChange?.(out)
+  }
+
+  const [hexDraft, setHexDraft] = React.useState<string | null>(null)
+  const [alphaDraft, setAlphaDraft] = React.useState<string | null>(null)
+  const hasEyeDropper = React.useSyncExternalStore(
+    noopSubscribe,
+    () => "EyeDropper" in window,
+    () => false
+  )
+  const savedId = React.useId()
+
+  const area = useDrag((x, y) => update({ s: x, v: 1 - y }))
+  const hue = useDrag((x) => update({ h: x * 360 }))
+  const alphaDrag = useDrag((x) => update({ a: Math.round(x * 100) / 100 }))
+
+  const stepKeys = (event: React.KeyboardEvent, current: number, max: number, set: (n: number) => void, step = 1) => {
+    const big = event.shiftKey ? 10 : 1
+    const map: Record<string, number> = {
+      ArrowRight: current + step * big,
+      ArrowUp: current + step * big,
+      ArrowLeft: current - step * big,
+      ArrowDown: current - step * big,
+      PageUp: current + step * 10,
+      PageDown: current - step * 10,
+      Home: 0,
+      End: max,
+    }
+    if (!(event.key in map)) return
+    event.preventDefault()
+    set(clamp(map[event.key], 0, max))
+  }
+
+  const pickFromScreen = async () => {
+    try {
+      const Ctor = (window as unknown as { EyeDropper: new () => { open: () => Promise<{ sRGBHex: string }> } }).EyeDropper
+      const result = await new Ctor().open()
+      const next = normalizeHex(result.sRGBHex)
+      if (next) update({ ...hexToHsva(next), a: hsva.a })
+    } catch {
+      // Người dùng huỷ: giữ màu cũ.
+    }
+  }
+
+  const savedValue = swatches?.map((s) => normalizeHex(typeof s === "string" ? s : s.color)).find((c) => c === hex) ?? null
+
+  return (
+    <div
+      data-slot="color-picker"
+      className={cn(
+        "flex w-80 max-w-full flex-col gap-2xl text-sm",
+        !bare && "rounded-2xl bg-primary p-3xl shadow-lg inset-ring inset-ring-(--color-border-secondary-alt)",
+        className
+      )}
+      {...props}
+    >
+      <div
+        role="slider"
+        tabIndex={0}
+        aria-label={labels.area}
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-valuenow={Math.round(hsva.s * 100)}
+        aria-valuetext={labels.areaText(pct(hsva.s), pct(hsva.v))}
+        data-slot="color-picker-area"
+        onPointerDown={area.onPointerDown}
+        onKeyDown={(e) => {
+          const big = e.shiftKey ? 0.1 : 0.01
+          const keys: Record<string, Partial<Hsva>> = {
+            ArrowRight: { s: clamp(hsva.s + big) },
+            ArrowLeft: { s: clamp(hsva.s - big) },
+            ArrowUp: { v: clamp(hsva.v + big) },
+            ArrowDown: { v: clamp(hsva.v - big) },
+          }
+          if (!(e.key in keys)) return
+          e.preventDefault()
+          update(keys[e.key])
+        }}
+        className={cn("relative aspect-square w-full cursor-crosshair touch-none rounded-lg", FOCUS)}
+        style={{
+          backgroundColor: `hsl(${hsva.h} 100% 50%)`,
+          backgroundImage: AREA_GRADIENT,
+        }}
+      >
+        <span aria-hidden className="pointer-events-none absolute inset-0 rounded-lg inset-ring inset-ring-(--color-alpha-black-10)" />
+        <Handle color={opaque} style={{ left: `${hsva.s * 100}%`, top: `${(1 - hsva.v) * 100}%` }} />
+      </div>
+
+      <div className="flex items-center gap-xl">
+        {hasEyeDropper ? (
+          <button
+            type="button"
+            aria-label={labels.eyedropper}
+            onClick={pickFromScreen}
+            data-slot="color-picker-eyedropper"
+            className={cn(
+              "inline-flex size-9 shrink-0 items-center justify-center rounded-md bg-primary text-fg-quaternary shadow-xs inset-ring inset-ring-(--color-border-primary) hover:bg-primary-hover hover:text-fg-quaternary-hover [&_svg]:size-5",
+              FOCUS
+            )}
+          >
+            <EyeDropperIcon aria-hidden />
+          </button>
+        ) : null}
+        <div className="flex min-w-0 flex-1 flex-col gap-xl">
+          <div
+            role="slider"
+            tabIndex={0}
+            aria-label={labels.hue}
+            aria-valuemin={0}
+            aria-valuemax={360}
+            aria-valuenow={Math.round(hsva.h)}
+            aria-valuetext={`${Math.round(hsva.h)}°`}
+            data-slot="color-picker-hue"
+            onPointerDown={hue.onPointerDown}
+            onKeyDown={(e) => stepKeys(e, Math.round(hsva.h), 360, (n) => update({ h: n }))}
+            className={cn("relative h-3 cursor-pointer touch-none rounded-full", FOCUS)}
+            style={{ backgroundImage: HUE_GRADIENT }}
+          >
+            <span aria-hidden className="pointer-events-none absolute inset-0 rounded-full inset-ring inset-ring-(--color-alpha-black-10)" />
+            <Handle color={`hsl(${hsva.h} 100% 50%)`} style={{ left: `${(hsva.h / 360) * 100}%`, top: "50%" }} />
+          </div>
+          {alpha ? (
+            <div
+              role="slider"
+              tabIndex={0}
+              aria-label={labels.alpha}
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-valuenow={Math.round(hsva.a * 100)}
+              aria-valuetext={pct(hsva.a)}
+              data-slot="color-picker-alpha"
+              onPointerDown={alphaDrag.onPointerDown}
+              onKeyDown={(e) => stepKeys(e, Math.round(hsva.a * 100), 100, (n) => update({ a: n / 100 }))}
+              className={cn(
+                "relative h-3 cursor-pointer touch-none rounded-full bg-[repeating-conic-gradient(var(--color-bg-quaternary)_0_25%,var(--color-white)_0_50%)] bg-size-[8px_8px]",
+                FOCUS
+              )}
+            >
+              <span
+                aria-hidden
+                className="pointer-events-none absolute inset-0 rounded-full inset-ring inset-ring-(--color-alpha-black-10)"
+                style={{ backgroundImage: `linear-gradient(to right, transparent, ${opaque})` }}
+              />
+              <Handle color={hex} style={{ left: `${hsva.a * 100}%`, top: "50%" }} />
+            </div>
+          ) : null}
+        </div>
+      </div>
+
+      <div data-slot="color-picker-inputs" className="flex h-9 rounded-md bg-primary shadow-xs inset-ring inset-ring-(--color-border-control) has-focus-visible:inset-ring-2 has-focus-visible:inset-ring-(--color-border-brand)">
+        <span aria-hidden className="flex items-center pl-lg text-sm font-medium text-tertiary">
+          HEX
+        </span>
+        <input
+          aria-label={labels.hex}
+          spellCheck={false}
+          autoComplete="off"
+          value={hexDraft ?? hsvaToHex(hsva, false)}
+          onChange={(e) => setHexDraft(e.target.value)}
+          onBlur={() => {
+            const next = hexDraft !== null ? normalizeHex(hexDraft) : null
+            if (next) update({ ...hexToHsva(next), a: next.length === 9 ? hexToHsva(next).a : hsva.a })
+            setHexDraft(null)
+          }}
+          onKeyDown={(e) => {
+            if (e.key === "Enter") e.currentTarget.blur()
+          }}
+          className="min-w-0 flex-1 bg-transparent px-lg text-sm text-primary uppercase tabular-nums outline-none"
+        />
+        {alpha ? (
+          <span className="flex w-16 shrink-0 items-center border-l border-(--color-border-control) pr-lg">
+            <input
+              aria-label={labels.alphaInput}
+              inputMode="numeric"
+              value={alphaDraft ?? String(Math.round(hsva.a * 100))}
+              onChange={(e) => setAlphaDraft(e.target.value.replace(/[^0-9]/g, "").slice(0, 3))}
+              onBlur={() => {
+                if (alphaDraft !== null && alphaDraft !== "") update({ a: clamp(Number(alphaDraft) / 100) })
+                setAlphaDraft(null)
+              }}
+              onKeyDown={(e) => {
+                if (e.key === "Enter") e.currentTarget.blur()
+              }}
+              className="w-full min-w-0 bg-transparent pl-lg text-right text-sm text-primary tabular-nums outline-none"
+            />
+            <span aria-hidden className="pl-xxs text-sm text-tertiary">
+              %
+            </span>
+          </span>
+        ) : null}
+      </div>
+
+      {swatches?.length ? (
+        <div data-slot="color-picker-saved" className="flex flex-col gap-xl">
+          <div className="flex items-center gap-xl">
+            <p id={savedId} className="flex-1 text-sm font-semibold text-secondary">
+              {labels.saved}
+            </p>
+            {swatchesAction}
+          </div>
+          <RadioGroup
+            aria-labelledby={savedId}
+            value={savedValue}
+            onValueChange={(v) => {
+              const next = normalizeHex(String(v))
+              if (next) update(hexToHsva(next))
+            }}
+            className="-m-xxs flex flex-wrap gap-xxs"
+          >
+            {swatches.map((s) => {
+              const color = normalizeHex(typeof s === "string" ? s : s.color) ?? BLACK
+              const name = typeof s === "string" ? color : `${s.name} ${color}`
+              return (
+                <Radio.Root
+                  key={color}
+                  value={color}
+                  aria-label={name}
+                  className={cn(
+                    "flex size-6 items-center justify-center rounded-full data-checked:[&>[data-slot=color-swatch]]:shadow-[0_0_0_2px_var(--color-bg-primary),0_0_0_4px_var(--color-fg-brand-primary)]",
+                    FOCUS
+                  )}
+                >
+                  <ColorSwatch color={color} />
+                </Radio.Root>
+              )
+            })}
+          </RadioGroup>
+        </div>
+      ) : null}
+    </div>
+  )
+}
+
+export { ColorPicker, ColorSwatch }
+export type { ColorPickerLabels, ColorPickerProps, SavedSwatch }

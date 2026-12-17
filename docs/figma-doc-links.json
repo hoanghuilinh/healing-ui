@@ -150,6 +150,9 @@
     { "id": "1111:38", "name": "Pagination dot group", "path": "/docs/components/carousel" },
     { "id": "1111:1", "name": "Pagination dot indicator", "path": "/docs/components/carousel" },
     { "id": "17010:24086", "name": "Time picker", "path": "/docs/components/time-picker" },
-    { "id": "17010:22117", "name": ".Time picker menu", "path": "/docs/components/time-picker" }
+    { "id": "17010:22117", "name": ".Time picker menu", "path": "/docs/components/time-picker" },
+    { "id": "12423:52680", "name": "Color picker", "path": "/docs/components/color-picker" },
+    { "id": "12423:52815", "name": "Color swatch", "path": "/docs/components/color-picker" },
+    { "id": "18559:306955", "name": "Color input", "path": "/docs/components/input-group" }
   ]
 }

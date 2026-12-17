@@ -1199,6 +1199,53 @@
       ]
     },
     {
+      "name": "color-picker",
+      "type": "registry:ui",
+      "title": "Color picker",
+      "description": "Bảng chọn màu tự dựng (không thêm thư viện): vùng màu là slider 2 chiều, thanh hue, độ trong, ô HEX và %, nút hút màu (EyeDropper), màu đã lưu là radio group; ColorSwatch.",
+      "dependencies": [
+        "@base-ui/react",
+        "@healing-icons/react"
+      ],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/color-picker",
+      "files": [
+        {
+          "path": "registry/healing/ui/color-picker.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/healing/lib/color.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "color-input",
+      "type": "registry:ui",
+      "title": "Color input",
+      "description": "Ô nhập màu: Input group có ô màu mở Color picker (Base UI Popover) và ô mã hex; size xs đến lg, invalid, onValidityChange, readOnly.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/color-picker",
+        "@healing/input-group"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/input-group#color-input",
+      "files": [
+        {
+          "path": "registry/healing/ui/color-input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "toggle",
       "type": "registry:ui",
       "title": "Toggle",

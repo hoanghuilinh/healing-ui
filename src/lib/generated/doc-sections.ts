@@ -1780,6 +1780,72 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Disabled"
   },
   {
+    "page": "Color picker",
+    "href": "/docs/components/color-picker",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Color picker",
+    "href": "/docs/components/color-picker",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Color picker",
+    "href": "/docs/components/color-picker",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Color picker",
+    "href": "/docs/components/color-picker",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Color picker",
+    "href": "/docs/components/color-picker",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Color picker",
+    "href": "/docs/components/color-picker",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Color picker",
+    "href": "/docs/components/color-picker",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Color picker",
+    "href": "/docs/components/color-picker",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Color picker",
+    "href": "/docs/components/color-picker",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Color picker",
+    "href": "/docs/components/color-picker",
+    "id": "solid",
+    "title": "Đầy đủ"
+  },
+  {
+    "page": "Color picker",
+    "href": "/docs/components/color-picker",
+    "id": "no-alpha",
+    "title": "Không độ trong"
+  },
+  {
     "page": "Combobox",
     "href": "/docs/components/combobox",
     "id": "installation",
@@ -3116,6 +3182,12 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "href": "/docs/components/input-group",
     "id": "counter",
     "title": "Bộ đếm ký tự"
+  },
+  {
+    "page": "Input group",
+    "href": "/docs/components/input-group",
+    "id": "color-input",
+    "title": "Color input"
   },
   {
     "page": "Input group",

@@ -175,6 +175,14 @@ const SAMPLES: Record<string, { name: string; jsx: string }> = {
     name: "TimePicker",
     jsx: '<TimePicker aria-label="Giờ" defaultValue="09:30" />',
   },
+  "color-picker": {
+    name: "ColorPicker, ColorSwatch",
+    jsx: '<><ColorPicker defaultValue="#2970FF" swatches={["#16A34A"]} /><ColorSwatch color="#2970FF" /></>',
+  },
+  "color-input": {
+    name: "ColorInput",
+    jsx: '<ColorInput aria-label="Màu" defaultValue="#2970FF" />',
+  },
   tag: {
     name: "Tag, TagGroup",
     jsx: '<TagGroup aria-label="Kỹ năng"><Tag>Figma</Tag><Tag count={3}>Thiết kế</Tag></TagGroup>',
