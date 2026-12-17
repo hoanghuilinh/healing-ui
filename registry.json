@@ -1605,7 +1605,7 @@
       "name": "settings-01",
       "type": "registry:block",
       "title": "Settings 01",
-      "description": "Trang cài đặt theo Figma Settings page (profile, notifications, security): Tabs dọc, ảnh, họ tên, vùng, giới thiệu, Switch, Checkbox, Radio, đổi mật khẩu, phiên đăng nhập; dùng khung app-shell-01.",
+      "description": "Trang cài đặt theo Figma Settings page (profile, notifications, integrations, security): Tabs dọc, ảnh, họ tên, vùng, giới thiệu, Switch, Checkbox, Radio, Switch card app kết nối, đổi mật khẩu, phiên đăng nhập; dùng khung app-shell-01.",
       "dependencies": [
         "@healing-icons/react"
       ],
@@ -1619,6 +1619,7 @@
         "@healing/button-utility",
         "@healing/checkbox",
         "@healing/checkbox-group",
+        "@healing/choice-card",
         "@healing/close-button",
         "@healing/collapsible",
         "@healing/empty-state",
@@ -1647,6 +1648,10 @@
           "path": "registry/healing/blocks/settings-01/page.tsx",
           "type": "registry:page",
           "target": "app/settings/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/settings-01/components/integration-settings.tsx",
+          "type": "registry:component"
         },
         {
           "path": "registry/healing/blocks/settings-01/components/notification-settings.tsx",

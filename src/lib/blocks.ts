@@ -119,11 +119,12 @@ export const BLOCKS: readonly Block[] = [
   {
     name: "settings-01",
     title: "Settings 01",
-    description: "Trang cài đặt trong khung app-shell-01: Tabs dọc, mục Profile (ảnh, họ tên, vùng, giới thiệu) và Notifications với Switch, nhóm Checkbox, nhóm Radio có mô tả, mục Security (đổi mật khẩu có thước độ mạnh, xác thực hai bước, phiên đăng nhập), nút Cancel, Save changes.",
+    description: "Trang cài đặt trong khung app-shell-01: Tabs dọc, mục Profile (ảnh, họ tên, vùng, giới thiệu) và Notifications với Switch, nhóm Checkbox, nhóm Radio có mô tả, mục Integrations (tìm app, Switch card bật tắt), mục Security (đổi mật khẩu có thước độ mạnh, xác thực hai bước, phiên đăng nhập), nút Cancel, Save changes.",
     category: "application",
     figma: "17152:5001",
     files: [
       "registry/healing/blocks/settings-01/page.tsx",
+      "registry/healing/blocks/settings-01/components/integration-settings.tsx",
       "registry/healing/blocks/settings-01/components/notification-settings.tsx",
       "registry/healing/blocks/settings-01/components/profile-settings.tsx",
       "registry/healing/blocks/settings-01/components/security-settings.tsx",

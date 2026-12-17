@@ -887,7 +887,7 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
-| 8 | Settings page | [17152:5001](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17152-5001) | registry/healing/blocks/settings-01 (block) | Có | Có | Có | Aligned | type profile, notifications và security là ba tab của block settings-01 (khung app-shell-01, Tabs dọc, dưới 768 TabsSelect, hàng SettingsRow chung); integrations, billing làm dần |  |
+| 8 | Settings page | [17152:5001](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17152-5001) | registry/healing/blocks/settings-01 (block) | Có | Có | Có | Aligned | type profile, notifications, integrations và security là bốn tab của block settings-01 (khung app-shell-01, Tabs dọc, dưới 768 TabsSelect, hàng SettingsRow chung); billing làm dần |  |
 
 ## 6 · Assets
 
