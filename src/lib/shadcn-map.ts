@@ -543,3 +543,7 @@ export const COLOR_SWATCH_GROUP_SHADCN_MAP: readonly ShadcnMapRow[] = [
 export const CONTENT_LABEL_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ['<Item><ItemMedia /><ItemContent><ItemTitle /><ItemDescription /></ItemContent><ItemActions /></Item>', '<ContentLabel leading={…} title="…" description="…" trailing={…} />', "khối tĩnh, props theo các show* của Figma Content label"],
 ]
+
+export const IMAGE_UPLOAD_SHADCN_MAP: readonly ShadcnMapRow[] = [
+  ["<Avatar /> với <Input type=\"file\" /> và <Button> tự ghép", '<ImageUpload title="…" src={src} onFileSelect={…} onRemove={…} />', "shadcn không có; theo Figma Image upload"],
+]

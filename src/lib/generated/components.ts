@@ -874,6 +874,24 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "hasPage": true
   },
   {
+    "name": "Image upload",
+    "slug": "image-upload",
+    "aliases": [
+      "Avatar upload",
+      "Logo upload",
+      "Profile photo"
+    ],
+    "keywords": [
+      "avatar upload",
+      "profile photo",
+      "logo upload",
+      "change photo"
+    ],
+    "category": "Forms",
+    "group": "components",
+    "hasPage": true
+  },
+  {
     "name": "Inline citation",
     "slug": "inline-citation",
     "aliases": [],

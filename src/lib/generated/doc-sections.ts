@@ -3370,6 +3370,78 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Orientation"
   },
   {
+    "page": "Image upload",
+    "href": "/docs/components/image-upload",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Image upload",
+    "href": "/docs/components/image-upload",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Image upload",
+    "href": "/docs/components/image-upload",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Image upload",
+    "href": "/docs/components/image-upload",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Image upload",
+    "href": "/docs/components/image-upload",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Image upload",
+    "href": "/docs/components/image-upload",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Image upload",
+    "href": "/docs/components/image-upload",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Image upload",
+    "href": "/docs/components/image-upload",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Image upload",
+    "href": "/docs/components/image-upload",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Image upload",
+    "href": "/docs/components/image-upload",
+    "id": "profile-photo",
+    "title": "Ảnh đại diện"
+  },
+  {
+    "page": "Image upload",
+    "href": "/docs/components/image-upload",
+    "id": "company-logo",
+    "title": "Logo công ty"
+  },
+  {
+    "page": "Image upload",
+    "href": "/docs/components/image-upload",
+    "id": "status",
+    "title": "Trạng thái"
+  },
+  {
     "page": "Inline field",
     "href": "/docs/components/inline-field",
     "id": "installation",
