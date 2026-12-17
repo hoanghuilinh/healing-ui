@@ -160,10 +160,10 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
-| 7 | Rating | [16521:35559](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=16521-35559) | registry/healing/ui/rating.tsx | Xong ([bảng](mapping/rating.md)) | Xong (CS-103: dòng Code) | Xong | Aligned | `Rating` (type, tone, size, count); giá trị lẻ là prop value. Figma CS-103 |
-| 7 | Rating input | [17170:2761](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17170-2761) | registry/healing/ui/rating.tsx | Xong ([bảng](mapping/rating.md)) | Xong (CS-103: dòng Code) | Xong | Aligned | `RatingInput` (Base UI RadioGroup), mặc định md (vùng bấm 24). Figma CS-103 |
-| 7 | Rating field | [18769:2614](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18769-2614) | registry/healing/ui/rating.tsx | Xong ([bảng](mapping/rating.md)) | Xong (CS-103: dòng Code) | Xong | Aligned | Field + RatingInput (ví dụ docs), không component riêng. Figma CS-103 |
-| 7 | Rating scale | [17170:1086](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17170-1086) | registry/healing/ui/rating.tsx | Xong ([bảng](mapping/rating.md)) | Xong (CS-107: dòng Code) | Xong | Aligned | `RatingScale` (options, size, labelStart, labelEnd, showCaptions). Figma CS-107 |
+| 7 | Rating | [16521:35559](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=16521-35559) | registry/healing/ui/rating.tsx | Xong ([bảng](mapping/rating.md)) | Xong (CS-103: dòng Code) | Xong | Stable | `Rating` (type, tone, size, count); giá trị lẻ là prop value. Figma CS-103; trang so https://claude.ai/artifact/AGQv5L2cdMcvxv7PUaE4Ti |
+| 7 | Rating input | [17170:2761](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17170-2761) | registry/healing/ui/rating.tsx | Xong ([bảng](mapping/rating.md)) | Xong (CS-103: dòng Code) | Xong | Stable | `RatingInput` (Base UI RadioGroup), mặc định md (vùng bấm 24). Figma CS-103 |
+| 7 | Rating field | [18769:2614](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18769-2614) | registry/healing/ui/rating.tsx | Xong ([bảng](mapping/rating.md)) | Xong (CS-103: dòng Code) | Xong | Stable | Field + RatingInput (ví dụ docs), không component riêng. Figma CS-103 |
+| 7 | Rating scale | [17170:1086](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17170-1086) | registry/healing/ui/rating.tsx | Xong ([bảng](mapping/rating.md)) | Xong (CS-107: dòng Code) | Xong | Stable | `RatingScale` (options, size, labelStart, labelEnd, showCaptions). Figma CS-107 |
 
 ### Trang Segmented control ([15662:27](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=15662-27))
 

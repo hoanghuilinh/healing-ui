@@ -1,0 +1,76 @@
+{
+ "component": "Rating input",
+ "figmaSet": "17170:2761",
+ "hoverSelector": "[role=radio][aria-checked=true]",
+ "rows": [
+  {
+   "id": "sizes",
+   "label": "sm, md, lg, giá trị 3",
+   "note": "Đã sửa: sao rỗng có viền 1 px fg-quaternary như Figma. Lệch dưới 1 px: viền code nằm giữa mép sao (Figma vẽ phía trong).",
+   "variants": [
+    {
+     "size": "sm",
+     "value": "3",
+     "state": "default"
+    },
+    {
+     "size": "md",
+     "value": "3",
+     "state": "default"
+    },
+    {
+     "size": "lg",
+     "value": "3",
+     "state": "default"
+    }
+   ]
+  },
+  {
+   "id": "empty",
+   "label": "chưa chấm (0) và đủ 5, md",
+   "note": "Khớp: 0 sao và đủ 5 sao.",
+   "variants": [
+    {
+     "size": "md",
+     "value": "0",
+     "state": "default"
+    },
+    {
+     "size": "md",
+     "value": "5",
+     "state": "default"
+    }
+   ]
+  },
+  {
+   "id": "states",
+   "label": "md giá trị 3: disabled, invalid",
+   "note": "Khớp: disabled mờ 50%; invalid viền sao rỗng border-error (giờ dùng chung viền của sao, bỏ lớp sao outline chồng lên).",
+   "variants": [
+    {
+     "size": "md",
+     "value": "3",
+     "state": "disabled"
+    },
+    {
+     "size": "md",
+     "value": "3",
+     "state": "invalid"
+    }
+   ]
+  },
+  {
+   "id": "focused",
+   "label": "md giá trị 3: focused",
+   "note": "Khớp: vòng focus quanh cả nhóm khi một sao có focus bàn phím.",
+   "focus": true,
+   "variants": [
+    {
+     "size": "md",
+     "value": "3",
+     "state": "focused"
+    }
+   ]
+  }
+ ]
+}

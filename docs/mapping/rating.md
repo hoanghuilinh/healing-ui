@@ -8,7 +8,7 @@ Claude tự duyệt theo A13 (17/12/2026). Nguồn: Figma Rating 16521:35559, Ra
 |---|---|---|
 | size sm · md · lg (sao 16, 20, 24; cách 2, 2, 4) | `size` | Giống |
 | type stars · compact | `type` | Giống |
-| tone default (fg-rating) · neutral (fg-primary) | `tone` | Giống; sao rỗng bg-quaternary |
+| tone default (fg-rating) · neutral (fg-primary) | `tone` | Giống; sao rỗng nền bg-quaternary, viền 1 px fg-quaternary |
 | value (text) + padding lớp Stars | `value` (số) | Khác có lý do: code tô theo phần trăm, Figma đặt padding tay |
 | showValue | `showValue` | Giống |
 | showCount + count (text) | `count` (số) | Có count thì hiện |
@@ -38,3 +38,10 @@ Không thành component: Field + FieldLabel + RatingInput + chữ diễn giải 
 | showLabels, labelStart, labelEnd | `labelStart`, `labelEnd` (aria-describedby) | Có thì hiện |
 | .Rating scale item selected, state | Radio data-checked, hover, focus-visible, disabled | Chọn như Button primary |
 | showCaption, caption | `showCaptions`, `caption` (cũng là tên đọc của mặt cảm xúc) | |
+
+## Lên Stable (17/12/2026)
+
+Claude tự duyệt theo A13. Trang so Figma và code: Rating https://claude.ai/artifact/AGQv5L2cdMcvxv7PUaE4Ti; Rating input https://claude.ai/artifact/Cs3TB83LQRKKXy3KkzsPXc; Rating scale https://claude.ai/artifact/GaNep3JSyg3z3rwDJsZQGi
+- Sửa: sao rỗng có viền 1 px fg-quaternary như Figma (Rating và RatingInput; invalid đổi màu viền sang border-error, bỏ lớp sao outline chồng); lớp rỗng của Rating cắt bỏ phần đã tô.
+- Sửa (RatingScale): ô mặt cảm xúc cách 8 px; mặt thứ 5 dùng face-grin như Figma.
+- Giữ có chủ đích: số 4,5 theo locale vi-VN (Figma 4.5); viền code nằm giữa mép sao (Figma phía trong), lệch dưới 1 px.
