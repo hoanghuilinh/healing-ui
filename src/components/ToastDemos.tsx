@@ -1,7 +1,15 @@
 "use client"
 
+import { Avatar, AvatarFallback, AvatarImage } from "@/registry/healing/ui/avatar"
 import { Button } from "@/registry/healing/ui/button"
-import { toast, Toaster, ToastView, type ToastViewProps } from "@/registry/healing/ui/toast"
+import {
+  NotificationView,
+  toast,
+  Toaster,
+  ToastView,
+  type NotificationViewProps,
+  type ToastViewProps,
+} from "@/registry/healing/ui/toast"
 
 /** Nút gọi toast thật trên trang docs Toast; Toaster chỉ đặt ở trang này. */
 function ToastTriggers() {
@@ -34,6 +42,19 @@ function ToastTriggers() {
       >
         Toast lớn
       </Button>
+      <Button
+        hierarchy="secondary"
+        onClick={() =>
+          toast.notification("Đã xuất báo cáo tháng 12", {
+            intent: "success",
+            description: "Tệp PDF đã sẵn trong thư mục Báo cáo.",
+            secondaryAction: { label: "Bỏ qua" },
+            action: { label: "Mở tệp" },
+          })
+        }
+      >
+        Notification
+      </Button>
     </div>
   )
 }
@@ -43,4 +64,19 @@ function StaticToast(props: Omit<ToastViewProps, "onClose">) {
   return <ToastView {...props} onClose={() => {}} />
 }
 
-export { StaticToast, ToastTriggers }
+/** Notification vẽ tĩnh cho phần ví dụ. */
+function StaticNotification(props: Omit<NotificationViewProps, "onClose">) {
+  return <NotificationView {...props} onClose={() => {}} />
+}
+
+/** Avatar mẫu cho notification type avatar (trang server không tạo được element client). */
+function DemoAvatar() {
+  return (
+    <Avatar size="lg">
+      <AvatarImage src="/examples/avatar-2.svg" alt="" />
+      <AvatarFallback>MT</AvatarFallback>
+    </Avatar>
+  )
+}
+
+export { DemoAvatar, StaticNotification, StaticToast, ToastTriggers }

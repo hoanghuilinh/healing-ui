@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 17/12/2026
 
+- **Toast**: thêm `toast.notification()` và `NotificationView` (Figma Notification: icon nổi bật, avatar, tiến độ, hai hành động). Toast cũ không đổi.
 - **Skeleton**: trang docs thêm mục Mẫu ghép sẵn (Figma Skeleton pattern: card, profile, list-item, table-row, accordion-item). Không đổi component.
 - **Menu**: thêm `MenuAccountItem` (dòng chọn tài khoản, Figma Dropdown account list item). Không phá API cũ.
 - **Menu**, **Context menu**: khung menu cao tối đa 320 rồi cuộn (Figma Menu slot); trước chỉ giới hạn theo chiều cao màn hình. Menu slot Stable (là MenuContent).

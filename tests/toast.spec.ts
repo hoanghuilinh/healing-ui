@@ -52,3 +52,21 @@ test("toast: hiện, đọc, đóng", async ({ page }) => {
   await err.getByRole("button", { name: "Close notification" }).click()
   await expect(err).toHaveCount(0)
 })
+
+test("notification: rộng 400, nút X cách góc 8, icon outline cách chữ 8, avatar cách 16; lỗi là role alert", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 })
+  await page.goto("/docs/components/toast")
+  const cards = page.locator("[data-slot=notification-examples] [data-slot=notification]")
+  const geo = await cards.evaluateAll((els) =>
+    els.map((e) => {
+      const box = e.getBoundingClientRect()
+      const close = e.querySelector("[aria-label='Close notification']")!.getBoundingClientRect()
+      const media = (e.firstElementChild as HTMLElement).getBoundingClientRect()
+      const text = e.querySelector("[data-slot=notification-title]")!.getBoundingClientRect()
+      return { w: box.width, close: [box.right - close.right, close.top - box.top], gap: Math.round(text.left - media.right) }
+    })
+  )
+  expect(geo[0]).toEqual({ w: 400, close: [8, 8], gap: 8 })
+  expect(geo[2].gap).toBe(16)
+  await expect(cards.nth(1)).toHaveAttribute("role", "alert")
+})
