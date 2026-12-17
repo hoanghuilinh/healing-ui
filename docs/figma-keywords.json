@@ -1264,6 +1264,16 @@
         "toolbar button",
         "nút icon nhỏ"
       ]
+    },
+    {
+      "id": "18752:600",
+      "name": "Slider field",
+      "keywords": [
+        "kéo để chỉnh số",
+        "độ mờ",
+        "bảng thuộc tính",
+        "scrubber"
+      ]
     }
   ]
 }

@@ -90,7 +90,8 @@ Viết tắt nguồn tên: **APG** (W3C ARIA Authoring Practices), **sc** (shadc
 | Radio Group | Radio group | Radio | Radio 16736:120066 (126), Radio group 17010:4043 | `RadioGroup`, `RadioGroupItem` | size 3 | đổi tên | Tên pattern APG là Radio group; Figma "Radio" giữ làm tên phần con (item) | APG, sc | Field |Đã có |
 | Switch | Switch | Toggle switch | Switch 1102:4208 (378) | `Switch` | type 3, size 3 | khớp | APG Switch | APG, sc | Field |Đã có |
 | (Field: Choice Card) | Choice card | Checkbox card, Radio card, Switch card, Selectable card | Checkbox card 16799:809, Radio card 124:2838, Switch card 17128:16341, 2 set card group | `ChoiceCard` | type 5 (icon, avatar...) | gộp | sc dựng bằng Field quanh Checkbox, Radio; ba set Figma chỉ khác control bên trong: một `ChoiceCard` nhận control (17/12/2026, Claude tự duyệt theo A13: gói thành component có trang riêng thay vì chỉ mục trong docs Field) | sc Field (Choice Card) | Field, Checkbox, Radio group, Switch | Đã có |
-| Slider | Slider | Range | Slider 1086:534 (72), Slider field 18752:600 | `Slider` | mode 2, style 2 | khớp | APG Slider; Slider field là Field + Slider (gộp) | APG, sc | Field | Đã có |
+| Slider | Slider | Range | Slider 1086:534 (72) | `Slider` | mode 2, style 2 | khớp | APG Slider | APG, sc | Field | Đã có |
+| (không có) | Slider field | Scrubber, Number slider, Drag input | Slider field 18752:600 | `SliderField` | size 4, tone 2 | tách | Không phải Field + Slider như ghi lúc kiểm kê: một ô vừa kéo (role slider) vừa gõ số (textbox), API khác Slider nên tách (A1b). Claude tự duyệt theo A13, 17/12/2026 | Figma, BUI | Slider | Đã có |
 | (không có) | Rating | Rate, Star rating | Rating 16521:35559, Rating input 17170:2761, Rating field 18769:2614, Rating scale 17170:1086 | `Rating` | type 2, size 3 | gộp | Rating input là Rating không `readOnly`; Rating field là Field + Rating. Rating scale (NPS 0 đến 10) khác API: Radio group dạng thang. Code 17/12/2026 (Claude tự duyệt theo A13): `Rating` (hiển thị, role img) và `RatingInput` (role radiogroup) tách vì khác vai trò ARIA; Rating field là Field + RatingInput; Rating scale làm sau | Ant Rate, MUI Rating | Radio group | Đã có |
 | (không có) | Segmented control | Segmented button | Segmented control 18271:273, item 15671:161 | `SegmentedControl`, `SegmentedControlItem` | size 4, type 3 | khớp | Chọn một (role radiogroup); khác Toggle group (aria-pressed). Docs có mục so sánh | HIG, M3 Segmented button, Ant Segmented | Radio group (hành vi) | Đã có |
 | Date Picker | Date picker | | Date picker dropdown 1150:16803, modal 1547:269867, sheet 19029:15585 | (ghép) `Popover` + `Calendar` | open, type 3 | gộp | Ba set chỉ khác khung chứa (popover, dialog, sheet): một Date picker, khung theo màn hình | sc (pattern), M3 Date picker | Calendar, Popover, Dialog | P2 |
@@ -344,6 +345,7 @@ Người mới thường tìm theo việc cần làm, không theo tên component
 | Skeleton | khung chờ tải, placeholder đang tải |
 | Skip link | bỏ qua điều hướng, nhảy tới nội dung chính, skip navigation, dùng bàn phím |
 | Slider | thanh kéo, chọn khoảng giá, range |
+| Slider field | kéo để chỉnh số, độ mờ, bảng thuộc tính, scrubber |
 | Spinner | đang tải, loading, chờ, loader |
 | Status badge | trạng thái công việc, tiến độ task, đang làm, hoàn thành, to do |
 | Steps | các bước, quy trình nhiều bước, wizard |

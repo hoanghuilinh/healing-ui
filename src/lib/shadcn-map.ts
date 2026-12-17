@@ -242,6 +242,10 @@ export const SIDEBAR_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ["<SidebarRail />, <SidebarInput />, <SidebarMenuSkeleton />", "(không có)", "Figma không có"],
 ]
 
+export const SLIDER_FIELD_SHADCN_MAP: readonly ShadcnMapRow[] = [
+  ['<Label /> + <Slider /> + <Input type="number" /> (tự ghép)', '<SliderField label="Độ mờ" defaultValue={60} />', "shadcn không có; một ô vừa kéo vừa gõ số theo Figma Slider field"],
+]
+
 export const METER_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ["<Progress value={82} /> (dùng tạm cho giá trị đo)", '<Meter label="Sức khoẻ" value={82} />', "shadcn không có Meter; role meter khác progressbar"],
 ]

@@ -5494,6 +5494,78 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Disabled"
   },
   {
+    "page": "Slider field",
+    "href": "/docs/components/slider-field",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Slider field",
+    "href": "/docs/components/slider-field",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Slider field",
+    "href": "/docs/components/slider-field",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Slider field",
+    "href": "/docs/components/slider-field",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Slider field",
+    "href": "/docs/components/slider-field",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Slider field",
+    "href": "/docs/components/slider-field",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Slider field",
+    "href": "/docs/components/slider-field",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Slider field",
+    "href": "/docs/components/slider-field",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Slider field",
+    "href": "/docs/components/slider-field",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Slider field",
+    "href": "/docs/components/slider-field",
+    "id": "tone",
+    "title": "Tone"
+  },
+  {
+    "page": "Slider field",
+    "href": "/docs/components/slider-field",
+    "id": "size",
+    "title": "Size"
+  },
+  {
+    "page": "Slider field",
+    "href": "/docs/components/slider-field",
+    "id": "disabled",
+    "title": "Disabled"
+  },
+  {
     "page": "Spinner",
     "href": "/docs/components/spinner",
     "id": "installation",

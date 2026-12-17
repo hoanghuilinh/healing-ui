@@ -12,6 +12,7 @@
     { "id": "1084:2717", "name": "Progress (circle)", "path": "/docs/components/progress" },
     { "id": "1085:57382", "name": "Progress", "path": "/docs/components/progress" },
     { "id": "1086:534", "name": "Slider", "path": "/docs/components/slider" },
+    { "id": "18752:600", "name": "Slider field", "path": "/docs/components/slider-field" },
     { "id": "1090:57817", "name": "Input", "path": "/docs/components/input-group" },
     { "id": "1090:57817", "name": "Input", "path": "/docs/components/input" },
     { "id": "1097:63652", "name": "Checkbox", "path": "/docs/components/checkbox" },

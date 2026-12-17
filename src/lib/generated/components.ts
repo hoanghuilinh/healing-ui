@@ -1419,6 +1419,24 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "hasPage": true
   },
   {
+    "name": "Slider field",
+    "slug": "slider-field",
+    "aliases": [
+      "Scrubber",
+      "Number slider",
+      "Drag input"
+    ],
+    "keywords": [
+      "kéo để chỉnh số",
+      "độ mờ",
+      "bảng thuộc tính",
+      "scrubber"
+    ],
+    "category": "Forms",
+    "group": "components",
+    "hasPage": true
+  },
+  {
     "name": "Sources",
     "slug": "sources",
     "aliases": [],
