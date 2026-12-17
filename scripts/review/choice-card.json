@@ -1,0 +1,100 @@
+{
+ "component": "Radio card",
+ "figmaSet": "124:2838",
+ "hoverSelector": "[data-slot=choice-card] [role=radio]",
+ "rows": [
+  {
+   "id": "radio-sm",
+   "label": "radio sm: chưa chọn, đã chọn",
+   "note": "Khớp: đệm 16, radio 16 cách chữ 8, viền border-secondary; chữ lệch khử răng cưa.",
+   "variants": [
+    {
+     "selected": "false",
+     "size": "sm",
+     "state": "default",
+     "type": "radio-button",
+     "breakpoint": "desktop"
+    },
+    {
+     "selected": "true",
+     "size": "sm",
+     "state": "default",
+     "type": "radio-button",
+     "breakpoint": "desktop"
+    }
+   ]
+  },
+  {
+   "id": "radio-md",
+   "label": "radio md: chưa chọn, đã chọn",
+   "note": "Khớp: radio 20 cách chữ 12, chữ 16/24; đã chọn viền border-brand 2.",
+   "variants": [
+    {
+     "selected": "false",
+     "size": "md",
+     "state": "default",
+     "type": "radio-button",
+     "breakpoint": "desktop"
+    },
+    {
+     "selected": "true",
+     "size": "md",
+     "state": "default",
+     "type": "radio-button",
+     "breakpoint": "desktop"
+    }
+   ]
+  },
+  {
+   "id": "hover",
+   "label": "radio sm hover (chưa chọn)",
+   "note": "Đã sửa: rê chuột lên thẻ thì radio cũng đậm viền (hover) như Figma; trước chỉ đậm khi trỏ đúng nút radio.",
+   "hover": true,
+   "variants": [
+    {
+     "selected": "false",
+     "size": "sm",
+     "state": "hover",
+     "type": "radio-button",
+     "breakpoint": "desktop"
+    }
+   ]
+  },
+  {
+   "id": "focused",
+   "label": "radio sm focused (chưa chọn)",
+   "note": "Khớp: vòng focus quanh thẻ (2 trắng, 4 brand) và vòng focus của radio.",
+   "focus": true,
+   "variants": [
+    {
+     "selected": "false",
+     "size": "sm",
+     "state": "focused",
+     "type": "radio-button",
+     "breakpoint": "desktop"
+    }
+   ]
+  },
+  {
+   "id": "disabled",
+   "label": "radio sm disabled: chưa chọn, đã chọn",
+   "note": "Khớp: nền bg-disabled_subtle, viền border-disabled_subtle.",
+   "variants": [
+    {
+     "selected": "false",
+     "size": "sm",
+     "state": "disabled",
+     "type": "radio-button",
+     "breakpoint": "desktop"
+    },
+    {
+     "selected": "true",
+     "size": "sm",
+     "state": "disabled",
+     "type": "radio-button",
+     "breakpoint": "desktop"
+    }
+   ]
+  }
+ ]
+}

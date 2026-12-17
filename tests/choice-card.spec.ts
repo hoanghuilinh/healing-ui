@@ -42,3 +42,15 @@ test("choice card: checkbox, switch, mô tả nối aria, size", async ({ page }
   const md = page.locator("[data-slot=choice-card][data-size=md]").first()
   expect((await sm.boundingBox())!.height).toBeLessThan((await md.boundingBox())!.height)
 })
+
+test("choice card: rê chuột lên thẻ thì radio cũng hover (Figma state=hover)", async ({ page }) => {
+  await page.goto(PAGE)
+  const solo = card(page, "Cá nhân")
+  const radio = solo.getByRole("radio")
+  await solo.scrollIntoViewIfNeeded()
+  const ring = () => radio.evaluate((el) => getComputedStyle(el).boxShadow)
+  const before = await ring()
+  const box = (await solo.boundingBox())!
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height - 6)
+  await expect.poll(ring).not.toBe(before)
+})

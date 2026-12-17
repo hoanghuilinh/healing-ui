@@ -88,6 +88,7 @@ Linh chuyển sang tài khoản Claude khác vì tài khoản cũ hết token. M
 2bl. Sidebar Aligned (P2, 17/12/2026, Claude tự duyệt theo A13): flush, floating, thu gọn icon, mobile Drawer, nhóm, mục con; bảng `docs/mapping/sidebar.md`; Figma CS-099, FB-75. Chưa làm: dual-tier, workspace, featured card, account card (Blocks), Nav item surface gray, chat, Nav item (vertical).
 2bm. Meter Aligned (P3, 17/12/2026, Claude tự duyệt theo A13): bán nguyệt, zones là prop; bảng `docs/mapping/meter.md`; Figma CS-100. Chưa làm: dạng thanh ngang, Activity gauge (Charts).
 2bn. Toolbar Aligned (P3, 17/12/2026, Claude tự duyệt theo A13): plain, floating, dọc; Bulk action bar là ví dụ Blocks; bảng `docs/mapping/toolbar.md`; Figma CS-101.
+2e3. Choice card Stable (17/12/2026, Claude tự duyệt theo A13): trang so https://claude.ai/artifact/TSDbzsX6HKSp2hUq2dKZAt và https://claude.ai/artifact/V1EzLPmAuU2g9j64xs7Kws; hover cả thẻ. Kế tiếp: File upload, Sidebar.
 2e2. Command menu Stable (17/12/2026, Claude tự duyệt theo A13): trang so https://claude.ai/artifact/KN6a3UyjAyeDjxUegouKDs; số đo theo Figma, FB-78 (dòng có phím tắt cao hơn). Kế tiếp: Choice card, File upload.
 2e1. Menubar Stable (17/12/2026, Claude tự duyệt theo A13): trang so https://claude.ai/artifact/2QCLXwxN9trNGThFmTMEFw và https://claude.ai/artifact/EBWrMwc9NnmFkcs6mGPvir; khớp. Kế tiếp: Command menu, Choice card.
 2e0. Button utility và Help icon Stable (17/12/2026, Claude tự duyệt theo A13): trang so https://claude.ai/artifact/BZ1jjucKPWbbm3Pk5SaAsZ; khớp từng pixel. Kế tiếp: Menubar, Command menu.

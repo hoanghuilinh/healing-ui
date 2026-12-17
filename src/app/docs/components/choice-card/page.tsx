@@ -83,7 +83,7 @@ export default function ChoiceCardPage() {
   return (
     <ComponentDoc
       slug="choice-card"
-      status="Aligned"
+      status="Stable"
       figmaNodeId="124-2838"
       description={
         <p>

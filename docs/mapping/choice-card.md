@@ -25,3 +25,9 @@
 
 - Gói thành component thay vì ghép tay như shadcn: ba set Figma dùng chung một khung, ghép tay dễ lệch viền, khe.
 - Nhãn phủ cả thẻ bằng lớp ::after (không bọc cả thẻ trong label) để control vẫn có tên đọc ngắn là tiêu đề.
+
+## Lên Stable (17/12/2026)
+
+Claude tự duyệt theo A13. Trang so Figma và code: Radio card https://claude.ai/artifact/TSDbzsX6HKSp2hUq2dKZAt; Checkbox card https://claude.ai/artifact/V1EzLPmAuU2g9j64xs7Kws
+- Sửa: rê chuột lên thẻ thì control (radio, checkbox) cũng hiện hover như Figma state=hover.
+- Khớp: đệm, cỡ control, viền chọn, focus, disabled. Kiểu icon-card, media chưa làm (ghi ở figma-map).
