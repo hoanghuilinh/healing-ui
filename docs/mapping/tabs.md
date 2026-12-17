@@ -45,3 +45,8 @@ Trang so Figma và code: ngang 15 hàng https://claude.ai/artifact/7nzPJdqsTNxd4
 Tab (TabsTrigger) Stable, Claude tự duyệt theo A13. Trang so 8 kiểu × (chưa chọn, chọn, hover, focus, disabled, chỉ icon, sm, lg): https://claude.ai/artifact/Cx8acWpP3RTJ8hVFVQqnwi
 - Sửa: tab chỉ icon vuông 36 (trước 40 vì đệm theo cỡ đè px-0), line chỉ icon đệm 10 (trước 4); disabled mờ 50% cả tab như Figma (trước đổi màu chữ text-disabled, gần như không khác); số đếm ở line-filled-gray, line-outline giữ xám khi chọn (trước đổi brand).
 - Giữ có chủ đích: mỗi tab rộng hơn 1 px do chữ trình duyệt rộng hơn Figma.
+
+## Lên Stable (17/12/2026)
+
+Tab divider (TabsSeparator) Stable, Claude tự duyệt theo A13. Trang so 3 cỡ, lệch 0 điểm ảnh: https://claude.ai/artifact/X82wTBWL8bs7TAHrkMf451
+- Sửa: vạch border-secondary (trước border-primary), khung rộng 9 (lề 4 hai bên) như Figma.

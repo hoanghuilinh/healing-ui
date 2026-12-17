@@ -1,0 +1,9 @@
+{
+ "component": "Tab divider",
+ "figmaSet": "18257:18433",
+ "rows": [
+  {"id": "sm", "label": "size sm", "note": "Vạch 1 × 16 border-secondary, khung rộng 9.", "variants": [{"size": "sm"}]},
+  {"id": "md", "label": "size md", "note": "Cao 20.", "variants": [{"size": "md"}]},
+  {"id": "lg", "label": "size lg", "note": "Cao 24.", "variants": [{"size": "lg"}]}
+ ]
+}
