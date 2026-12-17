@@ -799,7 +799,7 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
-| 8 | Blog section | [1398:5920](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1398-5920) | registry/healing/ui/blog-section.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 8 | Blog section | [1398:5920](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1398-5920) | registry/healing/blocks/blog-01 (block) | Có | Có | Có | Aligned | simple-left-aligned-01 là blog-01; ảnh là ô nền bg-tertiary, avatar chữ viết tắt; sửa chính tả mẫu ("Lastest", "Tool and strategies"); 7 type còn lại làm dần |  |
 | 8 | Blog page header | [1398:3259](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1398-3259) | registry/healing/ui/blog-page-header.tsx | Chưa | Chưa | Chưa | Planned |  |
 | 8 | Blog post card | [1390:58](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1390-58) | registry/healing/ui/blog-post-card.tsx | Chưa | Chưa | Chưa | Planned |  |
 | 8 | Blog subscribe card | [1391:213014](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1391-213014) | registry/healing/ui/blog-subscribe-card.tsx | Chưa | Chưa | Chưa | Planned |  |

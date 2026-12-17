@@ -3261,6 +3261,30 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "blog-01",
+      "type": "registry:block",
+      "title": "Blog 01",
+      "description": "Section blog theo Figma Blog section (simple-left-aligned-01): đầu trang, nút xem tất cả, 3 thẻ bài viết có ảnh, chủ đề, tóm tắt, tác giả.",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/avatar",
+        "@healing/button"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#blog-01",
+      "files": [
+        {
+          "path": "registry/healing/blocks/blog-01/page.tsx",
+          "type": "registry:page",
+          "target": "app/blog-01/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/blog-01/components/blog-section.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }
