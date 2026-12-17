@@ -566,3 +566,15 @@ test("block careers-01: số đo Figma, 2 cột desktop, mobile 1 cột, brand k
   expect(Math.round((await page.getByRole("region", { name: "We’re looking for talented people" }).boundingBox())!.height)).toBe(1572)
   expect(Math.round((await page.getByRole("region", { name: "Open positions, brand" }).boundingBox())!.height)).toBe(1380)
 })
+
+test("block content-01: số đo Figma, hai cột desktop, mobile xếp dọc", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto("/view/content-01")
+  const section = page.getByRole("region", { name: "Beautiful analytics to grow smarter" })
+  expect(Math.round((await section.boundingBox())!.height)).toBe(682)
+  const sub = section.getByRole("heading", { name: "How we can help" })
+  expect(Math.round((await sub.boundingBox())!.height)).toBe(98)
+  await page.setViewportSize({ width: 393, height: 852 })
+  await page.goto("/view/content-01")
+  expect(Math.round((await page.getByRole("region", { name: "Beautiful analytics to grow smarter" }).boundingBox())!.height)).toBe(932)
+})
