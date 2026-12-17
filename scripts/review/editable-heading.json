@@ -1,0 +1,85 @@
+{
+ "component": "Editable heading",
+ "figmaSet": "18559:306234",
+ "hoverSelector": "[data-slot=\"editable-heading\"]",
+ "rows": [
+  {
+   "id": "placeholder",
+   "label": "state placeholder, size h1, h2, h3",
+   "note": "rộng 400.",
+   "variants": [
+    {
+     "size": "h1",
+     "state": "placeholder"
+    },
+    {
+     "size": "h2",
+     "state": "placeholder"
+    },
+    {
+     "size": "h3",
+     "state": "placeholder"
+    }
+   ]
+  },
+  {
+   "id": "filled",
+   "label": "state filled, size h1, h2, h3",
+   "note": "rộng 400.",
+   "variants": [
+    {
+     "size": "h1",
+     "state": "filled"
+    },
+    {
+     "size": "h2",
+     "state": "filled"
+    },
+    {
+     "size": "h3",
+     "state": "filled"
+    }
+   ]
+  },
+  {
+   "id": "hover",
+   "label": "state hover, size h1, h2, h3",
+   "note": "rộng 400.",
+   "variants": [
+    {
+     "size": "h1",
+     "state": "hover"
+    },
+    {
+     "size": "h2",
+     "state": "hover"
+    },
+    {
+     "size": "h3",
+     "state": "hover"
+    }
+   ],
+   "hover": true
+  },
+  {
+   "id": "focused",
+   "label": "state focused, size h1, h2, h3",
+   "note": "rộng 400. Ảnh Figma (get_screenshot) không vẽ bóng có spread nên thiếu vòng focus ngoài; variant có focus-ring-shadow-xs, code vẽ đúng.",
+   "variants": [
+    {
+     "size": "h1",
+     "state": "focused"
+    },
+    {
+     "size": "h2",
+     "state": "focused"
+    },
+    {
+     "size": "h3",
+     "state": "focused"
+    }
+   ],
+   "focus": true
+  }
+ ]
+}
