@@ -115,7 +115,7 @@ export function DrawerPanelDemo() {
         <DrawerPanel size="sm" onClose={() => setOpen(false)} closeLabel="Đóng chi tiết">
           <DrawerHeader>
             <DrawerTitle>Chi tiết</DrawerTitle>
-            <DrawerDescription>Đơn hàng #1024</DrawerDescription>
+            <DrawerDescription>Đơn hàng số 1024</DrawerDescription>
           </DrawerHeader>
           <DrawerBody>
             <Field>
