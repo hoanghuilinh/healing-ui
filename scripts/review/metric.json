@@ -1,0 +1,95 @@
+{
+ "component": "Metric",
+ "figmaSet": "19005:2682",
+ "rows": [
+  {
+   "id": "sizes",
+   "label": "5 cỡ, không icon (Figma tắt showIcon)",
+   "note": "Khớp 5 cỡ: giá trị Text lg đến Display md, khoảng cách thân 4, 4, 6, 6, 8. Đã sửa ở Metric trend (xem trang riêng): chữ số thường, đệm phải 8. Lệch còn lại: khử răng cưa chữ.",
+   "props": {
+    "showIcon": false
+   },
+   "variants": [
+    {
+     "size": "xs",
+     "iconPlacement": "top",
+     "surface": "default"
+    },
+    {
+     "size": "sm",
+     "iconPlacement": "top",
+     "surface": "default"
+    },
+    {
+     "size": "md",
+     "iconPlacement": "top",
+     "surface": "default"
+    },
+    {
+     "size": "lg",
+     "iconPlacement": "top",
+     "surface": "default"
+    },
+    {
+     "size": "xl",
+     "iconPlacement": "top",
+     "surface": "default"
+    }
+   ]
+  },
+  {
+   "id": "placement",
+   "label": "Vị trí icon md: top, start, end, bottom",
+   "note": "Khớp bố cục top, start, end, bottom với Featured icon md 40 modern gray (icon chart-line). Lệch còn lại: khử răng cưa chữ.",
+   "variants": [
+    {
+     "size": "md",
+     "iconPlacement": "top",
+     "surface": "default"
+    },
+    {
+     "size": "md",
+     "iconPlacement": "start",
+     "surface": "default"
+    },
+    {
+     "size": "md",
+     "iconPlacement": "end",
+     "surface": "default"
+    },
+    {
+     "size": "md",
+     "iconPlacement": "bottom",
+     "surface": "default"
+    }
+   ]
+  },
+  {
+   "id": "placement-lg",
+   "label": "Vị trí icon lg (Featured icon lg): top, start, end, bottom",
+   "note": "Khớp với Featured icon lg 48, khoảng cách icon 12. Lệch còn lại: khử răng cưa chữ.",
+   "variants": [
+    {
+     "size": "lg",
+     "iconPlacement": "top",
+     "surface": "default"
+    },
+    {
+     "size": "lg",
+     "iconPlacement": "start",
+     "surface": "default"
+    },
+    {
+     "size": "lg",
+     "iconPlacement": "end",
+     "surface": "default"
+    },
+    {
+     "size": "lg",
+     "iconPlacement": "bottom",
+     "surface": "default"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,94 @@
+{
+ "component": "Metric trend",
+ "figmaSet": "1563:260319",
+ "rows": [
+  {
+   "id": "arrow",
+   "label": "type arrow: positive, negative, neutral",
+   "note": "Đã sửa: chữ số thường như Figma (trước tabular làm 100% rộng hơn 4 px). Lệch còn lại: chữ rộng hơn Figma dưới 1 px.",
+   "variants": [
+    {
+     "type": "arrow",
+     "trend": "positive",
+     "surface": "default"
+    },
+    {
+     "type": "arrow",
+     "trend": "negative",
+     "surface": "default"
+    },
+    {
+     "type": "arrow",
+     "trend": "neutral",
+     "surface": "default"
+    }
+   ]
+  },
+  {
+   "id": "trend",
+   "label": "type trend: positive, negative, neutral",
+   "note": "Như hàng arrow; mũi tên xu hướng 16, khe 4.",
+   "variants": [
+    {
+     "type": "trend",
+     "trend": "positive",
+     "surface": "default"
+    },
+    {
+     "type": "trend",
+     "trend": "negative",
+     "surface": "default"
+    },
+    {
+     "type": "trend",
+     "trend": "neutral",
+     "surface": "default"
+    }
+   ]
+  },
+  {
+   "id": "outline",
+   "label": "type outline: positive, negative, neutral",
+   "note": "Đã sửa: viền vẽ phía trong (cao 24 như Figma, trước 26), đệm trái 6 phải 8 (trước 6 cả hai).",
+   "variants": [
+    {
+     "type": "outline",
+     "trend": "positive",
+     "surface": "default"
+    },
+    {
+     "type": "outline",
+     "trend": "negative",
+     "surface": "default"
+    },
+    {
+     "type": "outline",
+     "trend": "neutral",
+     "surface": "default"
+    }
+   ]
+  },
+  {
+   "id": "soft",
+   "label": "type soft: positive, negative, neutral",
+   "note": "Đã sửa: đệm trái 6 phải 8 như Figma; nền viên thuốc theo hướng.",
+   "variants": [
+    {
+     "type": "soft",
+     "trend": "positive",
+     "surface": "default"
+    },
+    {
+     "type": "soft",
+     "trend": "negative",
+     "surface": "default"
+    },
+    {
+     "type": "soft",
+     "trend": "neutral",
+     "surface": "default"
+    }
+   ]
+  }
+ ]
+}
