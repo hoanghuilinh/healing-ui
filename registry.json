@@ -3211,6 +3211,31 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "testimonial-01",
+      "type": "registry:block",
+      "title": "Testimonial 01",
+      "description": "Section cảm nhận khách hàng theo Figma Testimonial section (simple-centered-01): trích dẫn, avatar, sao, chấm chuyển; theme default, brand.",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/avatar",
+        "@healing/carousel",
+        "@healing/rating"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#testimonial-01",
+      "files": [
+        {
+          "path": "registry/healing/blocks/testimonial-01/page.tsx",
+          "type": "registry:page",
+          "target": "app/testimonial-01/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/testimonial-01/components/testimonial-section.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }

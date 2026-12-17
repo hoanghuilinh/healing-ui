@@ -118,6 +118,7 @@
     { "id": "1517:334473", "name": "Footer", "path": "/blocks" },
     { "id": "1344:104", "name": "Features section", "path": "/blocks" },
     { "id": "1394:207156", "name": "Pricing section", "path": "/blocks" },
+    { "id": "1377:11884", "name": "Testimonial section", "path": "/blocks" },
     { "id": "1607:263544", "name": "404 section", "path": "/blocks" },
     { "id": "19136:1355", "name": "App shell", "path": "/blocks" },
     { "id": "19135:9225", "name": "App header", "path": "/blocks" },

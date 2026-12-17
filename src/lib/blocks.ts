@@ -254,6 +254,14 @@ export const BLOCKS: readonly Block[] = [
     figma: "1394:207156",
     files: ["registry/healing/blocks/pricing-01/page.tsx", "registry/healing/blocks/pricing-01/components/pricing-section.tsx"],
   },
+  {
+    name: "testimonial-01",
+    title: "Testimonial 01",
+    description: "Section cảm nhận khách hàng: trích dẫn lớn chữ giữa, avatar, tên, chức danh, 5 sao, chấm chuyển trích dẫn; theme default và brand.",
+    category: "marketing",
+    figma: "1377:11884",
+    files: ["registry/healing/blocks/testimonial-01/page.tsx", "registry/healing/blocks/testimonial-01/components/testimonial-section.tsx"],
+  },
 ]
 
 /** Trang xem riêng của mọi block (test a11y, ảnh chụp). */
