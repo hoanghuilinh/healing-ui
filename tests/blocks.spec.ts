@@ -233,3 +233,18 @@ test("block settings-01: tab Profile có ảnh, họ tên hai cột, Select ngô
   await expect(page.getByRole("textbox", { name: "Bio" })).toHaveValue(/Product designer/)
   await expect(page.getByRole("button", { name: "Upload" })).toBeVisible()
 })
+
+test("block settings-01: tab Security đo độ mạnh mật khẩu, báo mật khẩu nhập lại lệch, đăng xuất phiên khác", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 960 })
+  await page.goto("/view/settings-01")
+  await page.getByRole("tab", { name: "Security" }).click()
+  await page.getByLabel("New password", { exact: true }).fill("Healing1!")
+  await expect(page.locator("[data-slot=password-strength]")).toHaveAttribute("data-strength", "4")
+  await page.getByLabel("Confirm new password").fill("Healing1")
+  await expect(page.getByText("Passwords don’t match.")).toBeVisible()
+  await expect(page.getByRole("switch", { name: "Authenticator app" })).toBeChecked()
+  const sessions = page.getByRole("list", { name: "Where you are signed in" }).getByRole("listitem")
+  await expect(sessions).toHaveCount(3)
+  await page.getByRole("button", { name: "Sign out of all other sessions" }).click()
+  await expect(sessions).toHaveCount(1)
+})
