@@ -343,3 +343,20 @@ test("block newsletter-01, newsletter-02: số đo Figma, gửi form báo trạn
   await page.goto("/view/newsletter-02")
   expect(Math.round((await page.getByRole("region", { name: "Join 2,000+ subscribers", exact: true }).boundingBox())!.height)).toBe(526)
 })
+
+test("block metrics-01: số đo Figma, 4 cột desktop, mobile xếp dọc vạch trên", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto("/view/metrics-01")
+  const sec = page.getByRole("region", { name: "Build something great", exact: true })
+  expect(Math.round((await sec.boundingBox())!.height)).toBe(562)
+  const values = sec.getByRole("listitem")
+  await expect(values).toHaveCount(4)
+  const [a, b] = [(await values.nth(0).boundingBox())!, (await values.nth(1).boundingBox())!]
+  expect(a.y).toBe(b.y)
+  expect(Math.round(a.height)).toBe(132)
+  expect(await sec.getByText("400+").evaluate((el) => getComputedStyle(el).fontSize)).toBe("48px")
+  await page.setViewportSize({ width: 393, height: 852 })
+  await page.goto("/view/metrics-01")
+  const m = page.getByRole("region", { name: "Build something great", exact: true })
+  expect(Math.round((await m.boundingBox())!.height)).toBe(910)
+})
