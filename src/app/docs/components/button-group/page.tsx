@@ -54,7 +54,7 @@ export default function ButtonGroupPage() {
   return (
     <ComponentDoc
       slug="button-group"
-      status="Aligned"
+      status="Stable"
       figmaNodeId="18277-38156"
       description={
         <p>

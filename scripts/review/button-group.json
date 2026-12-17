@@ -1,0 +1,67 @@
+{
+ "component": "Button group",
+ "figmaSet": "18277:38156",
+ "rows": [
+  {
+   "id": "icon-false",
+   "label": "icon=false, sm md",
+   "note": "Khớp sau khi sửa: viền nhóm nay vẽ phía trong như Figma (trước cộng thêm 2 px cao, rộng). Mục đầu current là pressed: nền bg-primary_hover và viền trong 1,5 px border-control.",
+   "variants": [
+    {
+     "size": "sm",
+     "icon": "false"
+    },
+    {
+     "size": "md",
+     "icon": "false"
+    }
+   ]
+  },
+  {
+   "id": "icon-stepper",
+   "label": "icon=stepper, sm md",
+   "note": "Khớp sau khi sửa: ô số md rộng tối thiểu 44 như mục chỉ icon (trước 41). Nút trừ tắt mờ 50%.",
+   "variants": [
+    {
+     "size": "sm",
+     "icon": "stepper"
+    },
+    {
+     "size": "md",
+     "icon": "stepper"
+    }
+   ]
+  },
+  {
+   "id": "icon-leading",
+   "label": "icon=leading, sm md",
+   "note": "Khớp sau khi sửa: md có icon đứng đầu thì đệm trái 12 (trước 16). Icon placeholder của Figma đổi sang plus ở khung tạm để so cùng icon.",
+   "variants": [
+    {
+     "size": "sm",
+     "icon": "leading"
+    },
+    {
+     "size": "md",
+     "icon": "leading"
+    }
+   ]
+  },
+  {
+   "id": "icon-only",
+   "label": "icon=only, sm md",
+   "note": "Khớp: mục chỉ icon 40 (sm), 44 (md).",
+   "variants": [
+    {
+     "size": "sm",
+     "icon": "only"
+    },
+    {
+     "size": "md",
+     "icon": "only"
+    }
+   ]
+  }
+ ],
+ "questions": []
+}
