@@ -148,3 +148,17 @@ test("color-picker Stable: ô định dạng 72 tách riêng cách 12, mã khôn
   const minimal = page.locator("[data-slot=color-picker][data-variant=minimal]")
   await expect(minimal).toHaveCSS("border-top-left-radius", "12px")
 })
+
+test("color-input Stable: ô màu 20 cách mép 12 (xs 8), chữ cách mép 40 (xs 36) như Figma", async ({ page }) => {
+  await page.goto("/review/color-input")
+  for (const [id, sw, text] of [["xs", 8, 36], ["md", 12, 40]] as const) {
+    const group = page.locator(`#${id} [data-slot=color-input]`)
+    const g = (await group.boundingBox())!
+    const s = (await group.locator("[data-slot=color-swatch]").boundingBox())!
+    expect([s.x - g.x, s.width]).toEqual([sw, 20])
+    const input = group.locator("input")
+    const i = (await input.boundingBox())!
+    const pad = await input.evaluate((el) => parseFloat(getComputedStyle(el).paddingLeft))
+    expect(i.x - g.x + pad).toBe(text)
+  }
+})

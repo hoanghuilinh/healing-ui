@@ -1,0 +1,16 @@
+{
+ "component": "Color input",
+ "figmaSet": "18559:306955",
+ "hoverSelector": ":is([data-slot=color-input], [data-slot=color-input] input)",
+ "rows": [
+  {"id": "xs", "label": "size xs", "note": "Cao 32, đệm 6 × 8, ô màu 20, chữ 14. Nhãn Label sm cách 6.", "variants": [{"size": "xs", "invalid": "false", "state": "default"}]},
+  {"id": "sm", "label": "size sm", "note": "Cao 36, đệm 8 × 12.", "variants": [{"size": "sm", "invalid": "false", "state": "default"}]},
+  {"id": "md", "label": "size md", "note": "Cao 40, chữ 16.", "variants": [{"size": "md", "invalid": "false", "state": "default"}]},
+  {"id": "lg", "label": "size lg", "note": "Cao 44, đệm 10 × 12.", "variants": [{"size": "lg", "invalid": "false", "state": "default"}]},
+  {"id": "hover", "label": "md hover", "note": "", "hover": true, "variants": [{"size": "md", "invalid": "false", "state": "hover"}]},
+  {"id": "focused", "label": "md focused", "note": "Viền brand 2 và vòng focus.", "focus": true, "variants": [{"size": "md", "invalid": "false", "state": "focused"}]},
+  {"id": "disabled", "label": "md disabled", "note": "", "variants": [{"size": "md", "invalid": "false", "state": "disabled"}]},
+  {"id": "read-only", "label": "md read-only", "note": "Không bóng.", "variants": [{"size": "md", "invalid": "false", "state": "read-only"}]},
+  {"id": "invalid", "label": "md invalid", "note": "Viền lỗi.", "variants": [{"size": "md", "invalid": "true", "state": "default"}]}
+ ]
+}
