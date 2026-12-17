@@ -65,3 +65,7 @@ Inline select (SelectTrigger variant="inline") Stable, Claude tự duyệt theo 
 Compact select (SelectTrigger variant="compact") Stable, Claude tự duyệt theo A13. Trang so 6 trạng thái × 2 kiểu × 3 cỡ: https://claude.ai/artifact/NAcBYCYooeFo4ZsidWk7bN
 - Sửa: đã chọn thì icon fg-primary (luật cũ data-filled không bắt); mở thì chevron quay lên.
 - Giữ: chevron to hơn Figma vì gói icon chưa có chevron-down-small (FB-62); Figma focused vẽ chevron quay lên, code chỉ quay khi mở.
+
+## Select menu (17/12/2026)
+
+Select menu 14500:40322 là khung menu đang mở (slot content, thanh cuộn) dùng trong Inline select, Compact select; code là `SelectContent`. Figma bo radius-md lệch menu của Select state=open: CS-123 gắn radius-lg, FB-86. Stable cùng Select, Claude tự duyệt theo A13.

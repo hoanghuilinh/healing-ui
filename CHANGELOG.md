@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 17/12/2026
 
+- **Select menu** (SelectContent) Stable: khung menu của Inline select, Compact select; Figma CS-123 bo radius-lg như menu Select. Không đổi code.
 - **Slider field** (SliderField) Stable (trang so 10 hàng, Claude tự duyệt theo A13): sửa thanh tô không hiện và nhãn lệch 9 px. Từ đây mọi thay đổi ghi ở đây.
 - **Slider field** (SliderField) Aligned (Claude tự duyệt theo A13): ô kéo chỉnh số, bấm vào số hoặc Enter để gõ; 4 cỡ, 2 tone; Figma CS-122.
 - **Divider** (Separator có children) Stable (trang so 8 hàng, Claude tự duyệt theo A13): band align="start" cao 28, vuông góc, chữ xs viết hoa sẵn trong component. Từ đây mọi thay đổi ghi ở đây.
