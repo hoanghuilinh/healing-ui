@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 17/12/2026
 
+- **Aspect ratio** Stable (trang so Figma và code 6 tỉ lệ, Claude tự duyệt theo A13): thêm viền ảnh border-image phía ngoài như Figma. Từ đây mọi thay đổi ghi ở đây.
 - **Scroll area** Stable (trang so Figma và code 2 hàng, Claude tự duyệt theo A13): rãnh đệm 8 hai đầu, viền vẽ phía trong để thanh kéo đúng giữa rãnh. Từ đây mọi thay đổi ghi ở đây.
 - **Description list** Stable (trang so Figma và code 8 hàng, Claude tự duyệt theo A13): nút hành động ở cuối hàng, khung cao bằng dòng chữ; docs dùng ButtonUtility 4xs, 3xs như Figma. Từ đây mọi thay đổi ghi ở đây.
 - **Input OTP** Stable (trang so Figma và code 4 hàng, Claude tự duyệt theo A13): khớp từng px, không đổi code. Từ đây mọi thay đổi ghi ở đây.

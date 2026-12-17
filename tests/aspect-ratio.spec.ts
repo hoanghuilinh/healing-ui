@@ -21,3 +21,14 @@ test("aspect ratio: tỉ lệ, bo góc, ảnh phủ kín", async ({ page }) => {
   await expect(boxes.first().locator("img")).toHaveCSS("object-fit", "cover")
   await expect(boxes.nth(7)).toHaveCSS("border-radius", "0px")
 })
+
+test("aspect ratio: viền ảnh border-image phía ngoài như Figma, none thì bỏ", async ({ page }) => {
+  await page.goto("/review/aspect-ratio")
+  const box = page.locator("#ratios [data-slot=aspect-ratio]").first()
+  const shadow = await box.evaluate((el) => getComputedStyle(el).boxShadow)
+  // Viền 1 px phía ngoài (không inset), không chiếm chỗ: khung vẫn rộng 239, cao 100.
+  expect(shadow).toContain("0px 0px 0px 1px")
+  expect(shadow).not.toContain("inset")
+  const b = (await box.boundingBox())!
+  expect([b.width, Math.round(b.height)]).toEqual([239, 100])
+})

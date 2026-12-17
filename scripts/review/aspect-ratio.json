@@ -1,0 +1,33 @@
+{
+ "component": "Aspect ratio",
+ "figmaSet": "15237:8467",
+ "rows": [
+  {
+   "id": "ratios",
+   "label": "6 tỉ lệ, cao 100 (ảnh thay bằng nền trắng để so khung)",
+   "note": "Đã sửa rồi khớp từng px: thêm viền ảnh 1 px border-image (đen 15%) vẽ phía ngoài như Figma (stroke outside), bo 12. Khung tạm Figma thay ảnh mẫu bằng nền trắng để chỉ so khung. rounded=\"none\" bỏ cả bo và viền (khung sát mép thẻ).",
+   "variants": [
+    {
+     "ratio": "anamorphic-2.39x1"
+    },
+    {
+     "ratio": "univisium-2x1"
+    },
+    {
+     "ratio": "widescreen-16x9"
+    },
+    {
+     "ratio": "landscape-3x2"
+    },
+    {
+     "ratio": "portrait-2x3"
+    },
+    {
+     "ratio": "square-1x1"
+    }
+   ]
+  }
+ ],
+ "effects": [],
+ "questions": []
+}
