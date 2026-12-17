@@ -163,6 +163,8 @@ function TabsList({
       className={cn(
         "relative flex w-full shrink-0 items-stretch data-[orientation=vertical]:w-fit data-[orientation=vertical]:flex-col data-[orientation=vertical]:self-start",
         LIST[type][orientation],
+        // Figma track lg: rãnh đệm 6, bo 12 (sm, md đệm 4, bo 10).
+        type === "track" && size === "lg" && "rounded-xl p-sm",
         fullWidth && "*:data-[slot=tabs-trigger]:flex-1",
         scroll &&
           "min-w-0 flex-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",

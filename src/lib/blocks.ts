@@ -322,6 +322,14 @@ export const BLOCKS: readonly Block[] = [
     figma: "1431:222569",
     files: ["registry/healing/blocks/content-01/page.tsx", "registry/healing/blocks/content-01/components/content-section.tsx"],
   },
+  {
+    name: "pricing-02",
+    title: "Pricing 02",
+    description: "Đầu trang bảng giá: tiêu đề canh giữa, nút chuyển Monthly/Annual đổi giá, hai thẻ gói có danh sách tính năng hai cột.",
+    category: "marketing",
+    figma: "1393:4435",
+    files: ["registry/healing/blocks/pricing-02/page.tsx", "registry/healing/blocks/pricing-02/components/pricing-plans.tsx"],
+  },
 ]
 
 /** Trang xem riêng của mọi block (test a11y, ảnh chụp). */
