@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 18/12/2026
 
+- **Blocks**: `settings-01` thêm tab Profile (ảnh, họ tên, email, ngôn ngữ, múi giờ, giới thiệu); hàng cài đặt tách thành `SettingsRow`.
 - **Blocks**: thêm `dashboard-01` (Figma Dashboard page, overview, chưa có biểu đồ): thẻ số liệu, bảng hoá đơn chọn hàng, phân trang.
 - **Blocks**: thêm `settings-01` (Figma Settings page, notifications): Tabs dọc, Switch, Checkbox, Radio có mô tả, trong khung app-shell-01.
 - **Blocks**: nhóm Application, thêm `app-shell-01` (Figma App shell, flush): thanh bên, App header, Page header, nội dung.
