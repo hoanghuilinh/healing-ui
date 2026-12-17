@@ -298,7 +298,7 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
-| 7 | Tree view | [12451:566966](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=12451-566966) | registry/healing/ui/tree-view.tsx | Xong ([bảng](mapping/tree-view.md)) | Xong (CS-106: dòng Code) | Xong | Aligned | Tự dựng theo APG; .Tree view item là TreeViewItem. Figma CS-106 |
+| 7 | Tree view | [12451:566966](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=12451-566966) | registry/healing/ui/tree-view.tsx | Xong ([bảng](mapping/tree-view.md)) | Xong (CS-106: dòng Code) | Xong | Stable | Tự dựng theo APG; .Tree view item là TreeViewItem. Figma CS-106; trang so https://claude.ai/artifact/JBJio1ZXm15dLishv96qkF |
 
 ## 2.4 · Data display
 

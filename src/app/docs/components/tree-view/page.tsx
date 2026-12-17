@@ -79,7 +79,7 @@ export default function TreeViewPage() {
   return (
     <ComponentDoc
       slug="tree-view"
-      status="Aligned"
+      status="Stable"
       figmaNodeId="12451-566966"
       description={
         <p>
