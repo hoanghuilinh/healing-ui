@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 17/12/2026
 
+- **Combobox** Stable (trang so Figma và code 5 hàng, Claude tự duyệt theo A13): khoảng icon và chữ trong ô 12 còn 8, icon cỡ sm 16 như Figma; ComboboxChips thêm prop `shortcut`. Từ đây mọi thay đổi ghi ở đây.
 - **Context menu** Stable (trang so Figma và code 2 hàng, Claude tự duyệt theo A13): không đổi code. Từ đây mọi thay đổi ghi ở đây.
 - **Alert dialog** Stable (trang so Figma và code 8 hàng, Claude tự duyệt theo A13): icon mặc định theo type đổi sang icon đặc như Figma; type error dùng circle-warning (trước là tam giác). Từ đây mọi thay đổi ghi ở đây.
 - **Dialog** Stable (trang so Figma và code 6 hàng, Claude tự duyệt theo A13): DialogHeader thêm `alignment="inline"` (icon bên trái chữ) và `onBack`, `backLabel` (nút quay lại cho hộp thoại nhiều bước); thêm `DialogFooterLeading` (Checkbox, Switch, chữ gợi ý, Link bên trái nút). Sửa khai báo phụ thuộc registry: dialog, tabs (button-utility, select, icon), navigation-menu, slider, list, toast, drawer. Từ đây mọi thay đổi ghi ở đây.

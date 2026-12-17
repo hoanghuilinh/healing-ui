@@ -78,11 +78,16 @@ function ComboboxInput({
       render={<InputGroup size={size} disabled={disabled} />}
       className={className}
     >
-      {leading != null ? <InputGroupAddon align="inline-start">{leading}</InputGroupAddon> : null}
+      {leading != null ? (
+        <InputGroupAddon align="inline-start" className={size === "sm" ? "[&_svg]:size-4!" : undefined}>
+          {leading}
+        </InputGroupAddon>
+      ) : null}
       <ComboboxPrimitive.Input
         data-slot="combobox-input"
         disabled={disabled}
-        render={<InputGroupInput />}
+        // data-slot riêng làm luật pl-md của InputGroup không bắt: tự đặt khoảng icon và chữ 8 như Figma.
+        render={<InputGroupInput className={leading != null ? "pl-md" : undefined} />}
         {...props}
       />
       {shortcut != null || showClear || showTrigger ? (
@@ -127,11 +132,13 @@ type ComboboxChipsProps = Omit<ComboboxPrimitive.Chips.Props, "className"> & {
   className?: string
   /** Icon đầu khung. Mặc định kính lúp; null để bỏ. */
   icon?: React.ReactNode
+  /** Phím tắt cuối khung (Figma showShortcut), như ComboboxInput: chỉ hiển thị, ẩn khi đang gõ. */
+  shortcut?: React.ReactNode
   disabled?: boolean
 }
 
 /** Khung chọn nhiều (Figma multiple=true): các ComboboxChip rồi ComboboxChipsInput, cùng viền và focus như ô. */
-function ComboboxChips({ className, icon, disabled, children, ...props }: ComboboxChipsProps) {
+function ComboboxChips({ className, icon, shortcut, disabled, children, ...props }: ComboboxChipsProps) {
   const size = React.useContext(ComboboxSizeContext)
   const leading = icon === undefined ? <MagnifierIcon aria-hidden /> : icon
   return (
@@ -152,6 +159,13 @@ function ComboboxChips({ className, icon, disabled, children, ...props }: Combob
       >
         {children}
       </ComboboxPrimitive.Chips>
+      {shortcut != null ? (
+        <InputGroupAddon align="inline-end" className={cn("self-stretch", CHIPS_ICON[size])}>
+          <span aria-hidden className="flex group-has-[[data-slot=combobox-chips]_input:focus]/input-group:hidden">
+            {React.isValidElement(shortcut) ? shortcut : <Kbd>{shortcut}</Kbd>}
+          </span>
+        </InputGroupAddon>
+      ) : null}
     </ComboboxPrimitive.InputGroup>
   )
 }

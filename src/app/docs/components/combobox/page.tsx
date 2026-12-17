@@ -36,7 +36,7 @@ const INPUT_PROPS = [
   ["disabled, aria-invalid", "khoá; lỗi (Field invalid cũng làm ô lỗi)", "false"],
 ] as const
 const CHIPS_PROPS = [
-  ["ComboboxChips", "khung chọn nhiều, cùng viền và focus như ô; icon (mặc định kính lúp), disabled", "không có"],
+  ["ComboboxChips", "khung chọn nhiều, cùng viền và focus như ô; icon (mặc định kính lúp), shortcut (phím tắt cuối khung, ẩn khi đang gõ), disabled", "không có"],
   ["ComboboxChip", "một giá trị: children (nhãn), avatar, showRemove (true), removeLabel (\"Remove \" + nhãn)", "không có"],
   ["ComboboxChipsInput", "ô gõ còn lại của dòng; placeholder, aria-label", "không có"],
   ["ComboboxValue", "children là hàm (giá trị) => nội dung, thường là các ComboboxChip", "không có"],
@@ -104,7 +104,7 @@ export default function ComboboxPage() {
   return (
     <ComponentDoc
       slug="combobox"
-      status="Aligned"
+      status="Stable"
       figmaNodeId="16826-15221"
       description={
         <p>

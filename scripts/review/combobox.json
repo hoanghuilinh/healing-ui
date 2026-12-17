@@ -1,0 +1,114 @@
+{
+ "component": "Combobox",
+ "figmaSet": "16826:15221",
+ "rows": [
+  {
+   "id": "placeholder",
+   "label": "placeholder, xs sm md lg",
+   "variants": [
+    {
+     "multiple": "false",
+     "invalid": "false",
+     "size": "xs",
+     "state": "placeholder"
+    },
+    {
+     "multiple": "false",
+     "invalid": "false",
+     "size": "sm",
+     "state": "placeholder"
+    },
+    {
+     "multiple": "false",
+     "invalid": "false",
+     "size": "md",
+     "state": "placeholder"
+    },
+    {
+     "multiple": "false",
+     "invalid": "false",
+     "size": "lg",
+     "state": "placeholder"
+    }
+   ],
+   "note": "Đã sửa: khoảng icon kính lúp và chữ 12 còn 8 như Figma (data-slot riêng của ô làm luật pl-md của InputGroup không bắt); icon cỡ sm 20 còn 16 như Figma. Lệch còn lại: Figma sm placeholder chữ ở x 377 nhưng sm filled ở 381 (hai biến thể Figma lệch nhau 4 px), code theo filled; phím tắt ⌘K của Kbd rộng hơn Figma 2 px (khoảng giữa ⌘ và K)."
+  },
+  {
+   "id": "filled",
+   "label": "filled, xs md lg",
+   "variants": [
+    {
+     "multiple": "false",
+     "invalid": "false",
+     "size": "xs",
+     "state": "filled"
+    },
+    {
+     "multiple": "false",
+     "invalid": "false",
+     "size": "md",
+     "state": "filled"
+    },
+    {
+     "multiple": "false",
+     "invalid": "false",
+     "size": "lg",
+     "state": "filled"
+    }
+   ],
+   "note": "Khớp vị trí icon và chữ từng cỡ (lệch 1 px khử răng cưa). Mô tả (Description) chỉ hiện trong danh sách, không hiện trong ô khi đã chọn, giống Figma."
+  },
+  {
+   "id": "states",
+   "label": "md invalid, disabled",
+   "variants": [
+    {
+     "multiple": "false",
+     "invalid": "true",
+     "size": "md",
+     "state": "filled"
+    },
+    {
+     "multiple": "false",
+     "invalid": "false",
+     "size": "md",
+     "state": "disabled"
+    }
+   ],
+   "note": "Khớp: invalid viền error kèm icon cảnh báo, disabled nền bg-disabled_subtle chữ disabled."
+  },
+  {
+   "id": "multiple",
+   "label": "multiple filled, xs md",
+   "variants": [
+    {
+     "multiple": "true",
+     "invalid": "false",
+     "size": "xs",
+     "state": "filled"
+    },
+    {
+     "multiple": "true",
+     "invalid": "false",
+     "size": "md",
+     "state": "filled"
+    }
+   ],
+   "note": "Khớp: chip xs cao 20, padding 2, gap 4, nút X 16; chip md padding 4. Lệch: Figma dùng ảnh avatar, trang duyệt dùng chữ viết tắt (fallback) nên nhìn khác; chip rộng hơn 1 px do đo chữ. Code thêm prop shortcut cho ComboboxChips (Figma có Shortcut wrapper)."
+  },
+  {
+   "id": "open",
+   "label": "open md",
+   "variants": [
+    {
+     "multiple": "false",
+     "invalid": "false",
+     "size": "md",
+     "state": "open"
+    }
+   ],
+   "note": "Khớp: khung danh sách bo 12, dòng 40, chữ Label và Description, check brand ở mục đã chọn. Khác trạng thái: Figma vẽ ô đang focus (viền brand, ẩn ⌘K) và mục 2 đang hover, trang duyệt mở danh sách không focus ô; thanh cuộn Figma là thumb vẽ, code dùng thanh cuộn của hệ điều hành."
+  }
+ ],
+ "questions": []
+}
