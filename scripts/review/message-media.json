@@ -1,0 +1,74 @@
+{
+ "component": "Message (tệp, media, liên kết)",
+ "figmaSet": "1242:996",
+ "rows": [
+  {
+   "id": "file",
+   "label": "type file: nhận, gửi",
+   "note": "Khớp khung (nền bg-primary, đệm 12), chữ. Icon tệp do nơi dùng truyền vào (Figma File type icon chưa có trong code).",
+   "variants": [
+    {
+     "type": "file",
+     "sent": "false",
+     "actionsPanel": "false"
+    },
+    {
+     "type": "file",
+     "sent": "true",
+     "actionsPanel": "false"
+    }
+   ]
+  },
+  {
+   "id": "audio",
+   "label": "type audio: nhận, gửi",
+   "note": "Khớp nút phát 32, thời lượng; sóng âm vạch 1 px như Figma, hình sóng là mẫu trang trí.",
+   "variants": [
+    {
+     "type": "audio",
+     "sent": "false",
+     "actionsPanel": "false"
+    },
+    {
+     "type": "audio",
+     "sent": "true",
+     "actionsPanel": "false"
+    }
+   ]
+  },
+  {
+   "id": "image",
+   "label": "type image (nhận), type video (gửi)",
+   "note": "Ảnh 4:3 bo 6 và dòng tên tệp khớp. Video: code là khung 16:9 bo 8 bọc thẻ video có controls của trình duyệt (Figma Video player chưa có trong code).",
+   "variants": [
+    {
+     "type": "image",
+     "sent": "false",
+     "actionsPanel": "false"
+    },
+    {
+     "type": "video",
+     "sent": "true",
+     "actionsPanel": "false"
+    }
+   ]
+  },
+  {
+   "id": "links",
+   "label": "type link-minimal (nhận), link-preview (gửi)",
+   "note": "Khớp thẻ tóm tắt (icon link, tiêu đề, mô tả), ảnh xem trước 1.91:1, đường dẫn text-brand-secondary.",
+   "variants": [
+    {
+     "type": "link-minimal",
+     "sent": "false",
+     "actionsPanel": "false"
+    },
+    {
+     "type": "link-preview",
+     "sent": "true",
+     "actionsPanel": "false"
+    }
+   ]
+  }
+ ]
+}
