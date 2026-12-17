@@ -1,0 +1,111 @@
+import type { Metadata } from "next"
+
+import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
+import { ComponentDoc } from "@/components/ComponentDoc"
+import { Section } from "@/components/DocSection"
+import { ConversationDemo, StatesDemo } from "@/components/AssistantMessageDemos"
+import { ASSISTANT_MESSAGE_SHADCN_MAP } from "@/lib/shadcn-map"
+
+export const metadata: Metadata = { title: "Assistant message" }
+
+const MESSAGE_PROPS = [
+  ["from", "user (bong bóng canh phải, rộng tối đa 560) · assistant (chữ trần rộng hết cột)", ""],
+  ["status", "default · pending (đang gửi, đang nghĩ) · error", "default"],
+  ["children", "chữ và nội dung tuỳ ý (Code block, danh sách, ảnh)", ""],
+  ["actions", "hàng hành động (AssistantMessageActions)", ""],
+  ["branch", "AssistantMessageBranch, đứng trước hàng hành động", ""],
+  ["sendingText, thinkingText, errorText", "chữ trạng thái", '"Sending…", "Thinking…", "Something went wrong."'],
+  ["onRetry, retryLabel", "nút Retry khi error", '"Retry"'],
+  ["label", "tên ẩn của lượt", '"You said", "Assistant said"'],
+] as const
+const BRANCH_PROPS = [
+  ["current, count", "phiên bản đang xem (từ 1) và tổng số", ""],
+  ["onPrevious, onNext", "nút trước, sau; tự khoá ở đầu, cuối", ""],
+  ["previousLabel, nextLabel, formatLabel", "tên đọc", '"Previous response", "Next response", "Response 1 of 3"'],
+] as const
+const OTHER_PROPS = [
+  ["AssistantConversation", "khung hội thoại role log, aria-live polite (chỉ phần thêm vào)", ""],
+  ["AssistantMessageActions", "role toolbar, tên \"Message actions\"", ""],
+  ["AssistantMessageAction", "Button utility xs tertiary (icon, accessibleLabel)", ""],
+] as const
+
+const CODE = `import { AssistantConversation, AssistantMessage, AssistantMessageActions, AssistantMessageAction } from "@/components/ui/assistant-message"
+
+<AssistantConversation>
+  <AssistantMessage from="user">Healing UI là gì?</AssistantMessage>
+  <AssistantMessage
+    from="assistant"
+    actions={
+      <AssistantMessageActions>
+        <AssistantMessageAction icon={<CopyIcon />} accessibleLabel="Copy" />
+      </AssistantMessageActions>
+    }
+  >
+    <p>Healing UI là thư viện component…</p>
+  </AssistantMessage>
+</AssistantConversation>`
+
+const COMPOSITION = `AssistantConversation (role log)
+└── AssistantMessage (article: from, status)
+    ├── nội dung (bong bóng user · chữ trần assistant) · Thinking…
+    ├── dòng trạng thái (Sending… · lỗi + Retry)
+    └── toolbar
+        ├── AssistantMessageBranch (group: ‹ 1/3 ›)
+        └── AssistantMessageActions (toolbar: AssistantMessageAction, Toggle)`
+
+const COMPARE: readonly ComparisonItem[] = [
+  ["assistant-message", "khung chat với trợ lý AI: câu trả lời tạo lại, đánh giá được."],
+  ["message", "nhắn tin giữa người với người: avatar, tên, giờ, cảm xúc."],
+  ["prompt-input", "ô nhập lời nhắc phía dưới hội thoại."],
+]
+
+export default function AssistantMessagePage() {
+  return (
+    <ComponentDoc
+      slug="assistant-message"
+      status="Stable"
+      figmaNodeId="18368-1931"
+      description={<p>Một lượt trong hội thoại với trợ lý AI: lời nhắc của người dùng (bong bóng) hoặc câu trả lời của trợ lý (chữ trần), kèm hàng hành động và chuyển phiên bản trả lời.</p>}
+      usage={CODE}
+      composition={COMPOSITION}
+      accessibility={
+        <>
+          <li>Khung hội thoại role log (aria-live polite, aria-relevant additions); mỗi lượt là article có tên ẩn &quot;You said&quot;, &quot;Assistant said&quot;.</li>
+          <li>Đang nghĩ: aria-busy trên lượt đó; chỉ thêm chữ khi trả lời xong để trình đọc màn hình không đọc từng chữ.</li>
+          <li>Thích, không thích là Toggle (aria-pressed); các nút chỉ icon có tên và tooltip; hàng hành động luôn hiện, đi bằng Tab.</li>
+          <li>Lỗi có icon và chữ (role alert), nút Retry có tên rõ.</li>
+          <li>Đổi phiên bản: nhóm &quot;Response versions&quot;, đọc &quot;Response 2 of 3&quot; khi đổi; nút đầu, cuối bị khoá.</li>
+        </>
+      }
+      comparison={<ComparisonList current="assistant-message" items={COMPARE} />}
+      examples={
+        <>
+          <Section level={3} id="conversation" title="Hội thoại" note="Bấm Regenerate để có phiên bản 2/2, rồi chuyển qua lại.">
+            <ConversationDemo />
+          </Section>
+          <Section level={3} id="states" title="Trạng thái" note="user: Sending…, lỗi chữ xs; assistant: Thinking… icon sparkle, lỗi chữ sm.">
+            <StatesDemo />
+          </Section>
+        </>
+      }
+      api={[
+        { name: "AssistantMessage", rows: MESSAGE_PROPS },
+        { name: "AssistantMessageBranch", rows: BRANCH_PROPS },
+        { name: "Phần con khác", rows: OTHER_PROPS },
+      ]}
+      shadcnMap={ASSISTANT_MESSAGE_SHADCN_MAP}
+      shadcnDiff={
+        <>
+          <li>AI Elements gọi là Message; Healing đã có Message (chat người với người) nên giữ tên Assistant message. Prop from giống AI Elements.</li>
+          <li>Branch của AI Elements ôm mọi phiên bản; Healing chỉ là thanh chuyển (current, count), nơi dùng tự chọn nội dung.</li>
+        </>
+      }
+      figmaDiff={
+        <>
+          <li>role là from (tránh trùng thuộc tính role của HTML). showActions, showBranch, showContent: truyền actions, branch, children.</li>
+          <li>Thêm AssistantConversation (role log) theo ghi chú A11y của Figma.</li>
+        </>
+      }
+    />
+  )
+}

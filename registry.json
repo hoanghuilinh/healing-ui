@@ -1544,6 +1544,28 @@
       ]
     },
     {
+      "name": "assistant-message",
+      "type": "registry:ui",
+      "title": "Assistant message",
+      "description": "Lượt hội thoại với trợ lý AI: AssistantConversation, AssistantMessage (from user, assistant; status default, pending, error), AssistantMessageActions, AssistantMessageAction, AssistantMessageBranch.",
+      "dependencies": [
+        "@healing-icons/react"
+      ],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/button-utility"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/assistant-message",
+      "files": [
+        {
+          "path": "registry/healing/ui/assistant-message.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "prompt-input",
       "type": "registry:ui",
       "title": "Prompt input",

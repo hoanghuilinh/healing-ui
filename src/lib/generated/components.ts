@@ -92,7 +92,7 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     ],
     "category": "AI Elements",
     "group": "ai",
-    "hasPage": false
+    "hasPage": true
   },
   {
     "name": "Attachment",
