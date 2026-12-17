@@ -4,10 +4,11 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 
 ## Đang chạy
 
-- Đang gộp chuỗi PR: #118 đến #168 đã merge; #169 Alert dialog lên Stable gộp main, chờ CI.
+- Đang gộp chuỗi PR: #118 đến #169 đã merge; #170 Context menu lên Stable gộp main, chờ CI.
 
 ## Chuỗi đã xong
 
+- 17/12/2026: #169 Alert dialog lên Stable Aligned.
 - 17/12/2026: #168 Dialog lên Stable Aligned.
 - 17/12/2026: #167 Empty state lên Stable Aligned.
 - 17/12/2026: #166 Card lên Stable Aligned.

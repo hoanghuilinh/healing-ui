@@ -69,7 +69,7 @@ export default function ContextMenuPage() {
   return (
     <ComponentDoc
       slug="context-menu"
-      status="Aligned"
+      status="Stable"
       figmaNodeId="11547-540792"
       description={
         <p>
