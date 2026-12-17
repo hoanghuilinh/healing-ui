@@ -286,6 +286,18 @@ export const BLOCKS: readonly Block[] = [
     figma: "1316:3622",
     files: ["registry/healing/blocks/hero-01/page.tsx", "registry/healing/blocks/hero-01/components/hero-section.tsx"],
   },
+  {
+    name: "social-proof-01",
+    title: "Social proof 01",
+    description: "Dải logo khách hàng: câu dẫn giữa và 6 logo công ty mẫu (mobile xuống dòng); theme default và brand.",
+    category: "marketing",
+    figma: "1294:161217",
+    files: [
+      "registry/healing/blocks/social-proof-01/page.tsx",
+      "registry/healing/blocks/social-proof-01/components/social-proof-section.tsx",
+      "registry/healing/blocks/social-proof-01/components/company-logos.ts",
+    ],
+  },
 ]
 
 /** Trang xem riêng của mọi block (test a11y, ảnh chụp). */
