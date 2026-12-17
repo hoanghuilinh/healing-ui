@@ -410,7 +410,7 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
 | 7 | Message | [1242:996](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1242-996) | registry/healing/ui/message.tsx | Chưa | Chưa | Chưa | Planned |  |
-| 7 | Message group | [18390:4214](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18390-4214) | registry/healing/ui/message-group.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Message group | [18390:4214](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18390-4214) | registry/healing/ui/bubble.tsx | Xong ([bảng](mapping/bubble.md)) | Xong (CS-133) | Xong | Stable | Là `BubbleGroup` (name, avatar, status); không tách file vì cùng vai trò; trang so https://claude.ai/artifact/12aQsJGbbe7YWR7q58hjpK |
 | 7 | Bubble | [18388:4346](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18388-4346) | registry/healing/ui/bubble.tsx | Xong ([bảng](mapping/bubble.md)) | Xong (CS-131: dòng Code, Từ khoá) | Xong | Stable | `Bubble` (type, sent, position), `BubbleGroup`, `BubbleReactions`. Đổi tên từ Message bubble (CS-033); Figma CS-131; trang so https://claude.ai/artifact/W6GDLi5ycAswBoWb3jHk3Y |
 | 7 | Message call | [18388:4079](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18388-4079) | registry/healing/ui/message-call.tsx | Chưa | Chưa | Chưa | Planned |  |
 | 7 | Message media grid | [18388:4099](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18388-4099) | registry/healing/ui/message-media-grid.tsx | Chưa | Chưa | Chưa | Planned |  |

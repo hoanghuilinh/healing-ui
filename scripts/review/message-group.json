@@ -1,0 +1,26 @@
+{
+ "component": "Message group",
+ "figmaSet": "18390:4214",
+ "rows": [
+  {
+   "id": "received",
+   "label": "sent false: showName, showAvatar, showStatus, showReadReceipts",
+   "note": "Khớp vị trí tên, avatar đáy chuỗi, khe 2 giữa tin, dòng Seen và avatar người xem; chỉ khác ảnh avatar mẫu.",
+   "variants": [
+    {
+     "sent": "false"
+    }
+   ]
+  },
+  {
+   "id": "sent",
+   "label": "sent true: showStatus, showReadReceipts",
+   "note": "Khớp vị trí tên, avatar đáy chuỗi, khe 2 giữa tin, dòng Seen và avatar người xem; chỉ khác ảnh avatar mẫu.",
+   "variants": [
+    {
+     "sent": "true"
+    }
+   ]
+  }
+ ]
+}

@@ -46,3 +46,21 @@ test("BubbleReactionPicker: toolbar, phím mũi tên, kích thước Figma", asy
   await expect(items.nth(1)).toHaveAttribute("aria-pressed", "false")
   await expect(bar.getByRole("button", { name: "Thêm cảm xúc" })).toBeVisible()
 })
+
+test("BubbleGroup: tên, avatar đáy chuỗi, trạng thái (Figma Message group)", async ({ page }) => {
+  await page.goto("/docs/components/bubble")
+  const received = page.getByRole("group", { name: "Minh Tú", exact: true })
+  const geo = await received.evaluate((el) => {
+    const r = (s: string) => el.querySelector(s)!.getBoundingClientRect()
+    const g = el.getBoundingClientRect()
+    const av = r("[data-slot=bubble-group-avatar]")
+    const msgs = el.querySelectorAll("[data-slot=bubble]")
+    const last = msgs[msgs.length - 1].getBoundingClientRect()
+    const name = el.querySelector("[data-slot=bubble-group-name]")!
+    return { av: av.width, gap: Math.round(r("[data-slot=bubble-group-messages]").left - av.right), avBottom: Math.round(last.bottom - av.bottom), nameInset: parseFloat(getComputedStyle(name).paddingLeft), nameTop: Math.round(r("[data-slot=bubble-group-name]").top - g.top) }
+  })
+  expect(geo).toEqual({ av: 20, gap: 8, avBottom: 0, nameInset: 32, nameTop: 0 })
+  const sent = page.getByRole("group", { name: "Tin của bạn" })
+  await expect(sent.locator("[data-slot=bubble-group-status]")).toContainText("Đã xem")
+  await expect(sent.locator("[data-slot=bubble-group-avatar]")).toHaveCount(0)
+})

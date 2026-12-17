@@ -226,7 +226,10 @@ export const COMPONENTS: readonly ComponentEntry[] = [
       "chat bubble",
       "message bubble",
       "iMessage bubble",
-      "tapback"
+      "tapback",
+      "chat bubble group",
+      "message cluster",
+      "conversation thread"
     ],
     "category": "Data display",
     "group": "components",

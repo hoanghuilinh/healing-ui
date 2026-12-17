@@ -6,6 +6,8 @@ import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
 import { BUBBLE_SHADCN_MAP } from "@/lib/shadcn-map"
+import { Avatar, AvatarFallback, AvatarImage } from "@/registry/healing/ui/avatar"
+import { AvatarGroup } from "@/registry/healing/ui/avatar-group"
 import { Bubble, BubbleGroup, BubbleReaction, BubbleReactions } from "@/registry/healing/ui/bubble"
 
 export const metadata: Metadata = { title: "Bubble" }
@@ -17,7 +19,13 @@ const PROPS = [
   ["time", "giờ dưới chữ, Text xs (text-tertiary; tin gửi text-primary_on-brand)", ""],
   ["reactions", "BubbleReactions đè lên mép dưới 8 px", ""],
 ] as const
-const GROUP_PROPS = [["sent", "cả nhóm là tin mình gửi; các Bubble cách nhau 2, tự đặt position", "false"]] as const
+const GROUP_PROPS = [
+  ["sent", "cả nhóm là tin mình gửi; các Bubble cách nhau 2, tự đặt position", "false"],
+  ["name", "tên người gửi phía trên (chat nhóm), Text xs Medium; cũng là tên nhóm (role group)", ""],
+  ["aria-label", "tên nhóm khi không hiện name", ""],
+  ["avatar", "Avatar xs ở đáy chuỗi, chỉ tin nhận; cách bong bóng 8", ""],
+  ["status", "dòng dưới tin cuối: chữ \"Đã xem\" kèm AvatarGroup compact sm người đã xem", ""],
+] as const
 const REACTION_PROPS = [
   ["children", "cảm xúc: icon 16 hoặc ký tự", ""],
   ["accessibleLabel", "tên đọc (bắt buộc), ví dụ \"Thích\"; số đếm đọc kèm", ""],
@@ -51,7 +59,7 @@ const CODE = `import { Bubble, BubbleGroup, BubbleReaction, BubbleReactions } fr
   </Bubble>
 </BubbleGroup>`
 
-const COMPOSITION = `BubbleGroup (một người, nhiều tin liên tiếp)
+const COMPOSITION = `BubbleGroup (một người, nhiều tin liên tiếp; name, avatar, status)
 └── Bubble (type text · media · typing)
     ├── nội dung (chữ, ảnh, tệp đính kèm)
     ├── giờ (time)
@@ -86,6 +94,7 @@ export default function BubblePage() {
       accessibility={
         <>
           <li>Danh sách tin đặt trong vùng có role=&quot;log&quot; (aria-live polite) để trình đọc báo tin mới; mỗi tin nên có tên người gửi ẩn (sr-only) nếu giao diện không hiện tên.</li>
+          <li>BubbleGroup có name hoặc aria-label thì là role=&quot;group&quot; có tên; dòng trạng thái đọc bằng chữ (&quot;Đã xem&quot;), avatar người xem chỉ bổ sung.</li>
           <li>Đang soạn (typing) là role=&quot;status&quot; tên &quot;Đang soạn tin&quot;; ba chấm là trang trí, ngừng nháy khi bật giảm chuyển động.</li>
           <li>BubbleReaction là nút có aria-pressed; tên gồm cảm xúc và số người (ví dụ &quot;Thích, 2&quot;).</li>
           <li>BubbleReactionPicker là role=&quot;toolbar&quot;: Tab vào một lần, ← → đi giữa các cảm xúc, Enter hoặc Space để thả; mỗi ô có tên và aria-pressed.</li>
@@ -95,14 +104,36 @@ export default function BubblePage() {
       comparison={<ComparisonList current="bubble" items={COMPARE} />}
       examples={
         <>
-          <Section level={3} id="conversation" title="Hội thoại" note="BubbleGroup tự đặt position: tin đầu thu góc dưới, giữa thu cả hai, cuối thu góc trên phía người gửi. Cách nhau 2.">
+          <Section level={3} id="conversation" title="Hội thoại" note="BubbleGroup (Figma Message group) tự đặt position: tin đầu thu góc dưới, giữa thu cả hai, cuối thu góc trên phía người gửi; cách nhau 2. name, avatar (đáy chuỗi), status (đã xem) tuỳ chọn.">
             <div data-slot="bubble-demo" role="log" aria-label="Tin nhắn với Minh Tú" className="flex w-full max-w-120 flex-col gap-xl">
-              <BubbleGroup>
+              <BubbleGroup
+                name="Minh Tú"
+                avatar={
+                  <Avatar size="xs">
+                    <AvatarImage src="/examples/avatar-2.svg" alt="" />
+                    <AvatarFallback>MT</AvatarFallback>
+                  </Avatar>
+                }
+              >
                 <Bubble>Chào Linh</Bubble>
                 <Bubble>Màn hình thanh toán xong chưa?</Bubble>
                 <Bubble time="09:41">Khách cần trước thứ sáu.</Bubble>
               </BubbleGroup>
-              <BubbleGroup sent>
+              <BubbleGroup
+                sent
+                aria-label="Tin của bạn"
+                status={
+                  <>
+                    <span>Đã xem</span>
+                    <AvatarGroup variant="compact" size="sm" aria-label="Minh Tú đã xem">
+                      <Avatar>
+                        <AvatarImage src="/examples/avatar-2.svg" alt="Minh Tú" />
+                        <AvatarFallback>MT</AvatarFallback>
+                      </Avatar>
+                    </AvatarGroup>
+                  </>
+                }
+              >
                 <Bubble>Xong rồi nhé</Bubble>
                 <Bubble
                   time="09:42"
@@ -171,6 +202,7 @@ export default function BubblePage() {
           <li>Reaction picker: nút + hiện khi có onAddReaction (Figma showAddButton); vị trí nổi (Popover, Menu) do nơi dùng quyết.</li>
           <li>Ví dụ dùng icon thay emoji (CLAUDE.md A3); nội dung người dùng gửi có thể là emoji.</li>
           <li>position tự tính trong BubbleGroup; vẫn đặt tay được.</li>
+          <li>Message group là BubbleGroup (cùng vai trò, thêm name, avatar, status); không tách component riêng.</li>
         </>
       }
     />
