@@ -47,3 +47,9 @@
 ## Lên Stable (17/12/2026)
 
 Trang so Figma và code (14 hàng desktop: floating stroke, lighter 5 intent; full-width stroke, lighter): https://claude.ai/artifact/MLKVDZRy6j3azHCUqN8snX. Sửa code: Figma vẽ viền phía trong nên floating stroke cao 108 (code trước 110) và full-width cao 64, 60 (code trước 65, 61): floating stroke bớt 1 px đệm, full-width kẻ đường 1 px bằng ::after; lighter full-width bỏ đường kẻ (Figma không có); full-width stroke Featured icon cách chữ 16 (trước 8). Lệch còn lại: mô tả full-width lệch 1 đến 2 px ngang do bề rộng chữ Title. Breakpoint mobile và layout banner không có trên trang so (bố cục theo media query; banner đã đo ở tests/alert.spec.ts). Claude tự duyệt theo A13.
+
+## Lên Stable (17/12/2026)
+
+System banner (Alert layout="banner") Stable, Claude tự duyệt theo A13. Trang so 16 hàng desktop (md, sm × 5 style; filled 4 intent; light 2 intent): https://claude.ai/artifact/4PfTWstN3gj6CpzkK6cRph
+- Sửa: banner neutral dùng icon sparkle-2 (fill) như Figma (trước circle-info).
+- Mobile theo media query nên không so cạnh nhau; có test chiều cao và ẩn mô tả ở sm.
