@@ -6,6 +6,8 @@ import Settings01 from "@/registry/healing/blocks/settings-01/page"
 import Cta01 from "@/registry/healing/blocks/cta-01/page"
 import Cta02 from "@/registry/healing/blocks/cta-02/page"
 import Faq01 from "@/registry/healing/blocks/faq-01/page"
+import Newsletter01 from "@/registry/healing/blocks/newsletter-01/page"
+import Newsletter02 from "@/registry/healing/blocks/newsletter-02/page"
 import NotFound01 from "@/registry/healing/blocks/not-found-01/page"
 import NotFound02 from "@/registry/healing/blocks/not-found-02/page"
 import AppShell01 from "@/registry/healing/blocks/app-shell-01/page"
@@ -30,6 +32,8 @@ const BLOCK_PAGES: Record<string, React.ComponentType> = {
   "cta-01": Cta01,
   "cta-02": Cta02,
   "faq-01": Faq01,
+  "newsletter-01": Newsletter01,
+  "newsletter-02": Newsletter02,
   "not-found-01": NotFound01,
   "not-found-02": NotFound02,
   "app-shell-01": AppShell01,
