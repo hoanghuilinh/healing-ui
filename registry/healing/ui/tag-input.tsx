@@ -10,6 +10,8 @@ import { Tag, type TagSize } from "@/registry/healing/ui/tag"
 // theo CLAUDE.md A13 ngày 17/12/2026). Ô nhập nhiều giá trị tự do thành thẻ: Enter hoặc dấu phẩy để thêm,
 // dán danh sách, Backspace ở ô trống xoá thẻ cuối, mũi tên trái phải đi qua nút xoá của các thẻ; thêm, xoá
 // báo bằng aria-live. Chọn từ danh sách cố định thì dùng Combobox multiple.
+// layout multi-line (thêm 17/12/2026): ô cao tối thiểu 112, 128 (size sm, md), đệm 12, thẻ chảy từ trên xuống,
+// trailing ở góc trên phải, kéo giãn theo chiều dọc (góc kéo của trình duyệt); bộ đếm đặt bằng FieldDescription aside.
 
 type Size = "xs" | "sm" | "md" | "lg"
 
@@ -19,6 +21,14 @@ const BOX: Record<Size, { box: string; tag: TagSize; text: string; control: stri
   sm: { box: "min-h-9 gap-xs px-lg py-sm", tag: "md", text: "text-sm", control: "h-6" },
   md: { box: "min-h-10 gap-sm px-lg py-sm", tag: "lg", text: "text-md", control: "h-7" },
   lg: { box: "min-h-11 gap-sm px-lg py-md", tag: "lg", text: "text-md", control: "h-7" },
+}
+
+// Figma layout=multi-line chỉ có size sm, md: xs dùng như sm, lg như md.
+const MULTI: Record<Size, string> = {
+  xs: "min-h-28 p-lg",
+  sm: "min-h-28 p-lg",
+  md: "min-h-32 p-xl",
+  lg: "min-h-32 p-xl",
 }
 
 const SPLIT = /[,;\n]/
@@ -31,6 +41,8 @@ type TagInputProps = Omit<InputPrimitive.Props, "className" | "size" | "value" |
   onValueChange?: (value: string[]) => void
   /** xs · sm · md (mặc định) · lg: ô cao tối thiểu 32, 36, 40, 44; tự cao thêm khi thẻ xuống dòng. */
   size?: Size
+  /** single-line (mặc định) · multi-line: ô cao 112, 128 (size sm, md), kéo giãn dọc được (Figma layout). */
+  layout?: "single-line" | "multi-line"
   /** inner (mặc định): thẻ trong ô, chữ gõ ngay sau thẻ cuối · outer: thẻ dưới ô. */
   variant?: "inner" | "outer"
   /** Kiểm từng thẻ: trả về false thì thẻ hiện lỗi (vẫn được thêm để người dùng sửa). */
@@ -53,6 +65,7 @@ function TagInput({
   defaultValue = [],
   onValueChange,
   size = "md",
+  layout = "single-line",
   variant = "inner",
   validate,
   allowDuplicates = false,
@@ -75,6 +88,7 @@ function TagInput({
   const inputRef = React.useRef<HTMLInputElement>(null)
   const listRef = React.useRef<HTMLUListElement>(null)
   const b = BOX[size]
+  const multi = layout === "multi-line"
 
   function commit(next: string[]) {
     if (value === undefined) setInner(next)
@@ -167,9 +181,45 @@ function TagInput({
     </ul>
   )
 
+  const control = (
+    <InputPrimitive
+      ref={inputRef}
+      data-slot="tag-input-control"
+      value={text}
+      onValueChange={(v) => setText(v)}
+      onKeyDown={handleKeyDown}
+      onPaste={(e) => {
+        onPaste?.(e)
+        const pasted = e.clipboardData.getData("text")
+        if (!e.defaultPrevented && SPLIT.test(pasted)) {
+          e.preventDefault()
+          add(text + pasted)
+        }
+      }}
+      onBlur={(e) => {
+        onBlur?.(e)
+        if (text.trim()) add(text)
+      }}
+      disabled={disabled}
+      aria-invalid={invalid || undefined}
+      placeholder={variant === "inner" && tags.length > 0 ? undefined : placeholder}
+      className={cn(
+        "min-w-20 flex-1 bg-transparent text-primary outline-none placeholder:text-placeholder disabled:cursor-not-allowed",
+        b.text,
+        b.control
+      )}
+      {...props}
+    />
+  )
+
+  const trailingNode = trailing && (
+    <div className={cn("ml-auto flex shrink-0 items-center gap-xs", multi && "self-start")}>{trailing}</div>
+  )
+
   const box = (
     <div
       data-slot="tag-input"
+      data-layout={layout}
       data-disabled={disabled || undefined}
       onMouseDown={(e) => {
         // Bấm vào khoảng trống của ô thì focus ô nhập (không cướp focus của nút xoá, trailing).
@@ -179,47 +229,38 @@ function TagInput({
         }
       }}
       className={cn(
-        "flex w-full cursor-text flex-wrap items-center rounded-md bg-primary shadow-xs",
+        "flex w-full cursor-text rounded-md bg-primary shadow-xs",
+        multi ? "resize-y items-start gap-md overflow-auto" : "flex-wrap items-center",
         "inset-ring inset-ring-(--color-border-control) transition-[box-shadow] duration-100 motion-reduce:transition-none",
         "hover:inset-ring-(--color-border-control-hover)",
         "has-[input:focus]:inset-ring-2 has-[input:focus]:inset-ring-(--color-border-brand) has-[input:focus]:shadow-focus-ring-shadow-xs",
         "has-[input[aria-invalid=true]]:inset-ring-(--color-border-error) has-[input[data-invalid]]:inset-ring-(--color-border-error)",
         "has-[input[aria-invalid=true]:focus]:shadow-focus-ring-error-shadow-xs has-[input[data-invalid]:focus]:shadow-focus-ring-error-shadow-xs",
         "data-disabled:cursor-not-allowed data-disabled:opacity-50",
-        b.box,
+        multi ? MULTI[size] : b.box,
         className
       )}
     >
-      {variant === "inner" && list}
-      <InputPrimitive
-        ref={inputRef}
-        data-slot="tag-input-control"
-        value={text}
-        onValueChange={(v) => setText(v)}
-        onKeyDown={handleKeyDown}
-        onPaste={(e) => {
-          onPaste?.(e)
-          const pasted = e.clipboardData.getData("text")
-          if (!e.defaultPrevented && SPLIT.test(pasted)) {
-            e.preventDefault()
-            add(text + pasted)
-          }
-        }}
-        onBlur={(e) => {
-          onBlur?.(e)
-          if (text.trim()) add(text)
-        }}
-        disabled={disabled}
-        aria-invalid={invalid || undefined}
-        placeholder={variant === "inner" && tags.length > 0 ? undefined : placeholder}
-        className={cn(
-          "min-w-20 flex-1 bg-transparent text-primary outline-none placeholder:text-placeholder disabled:cursor-not-allowed",
-          b.text,
-          b.control
-        )}
-        {...props}
-      />
-      {trailing && <div className="ml-auto flex shrink-0 items-center gap-xs">{trailing}</div>}
+      {multi ? (
+        <div
+          className="flex min-w-0 flex-1 flex-wrap content-start items-center gap-sm"
+          onMouseDown={(e) => {
+            if (e.target === e.currentTarget) {
+              e.preventDefault()
+              inputRef.current?.focus()
+            }
+          }}
+        >
+          {variant === "inner" && list}
+          {control}
+        </div>
+      ) : (
+        <>
+          {variant === "inner" && list}
+          {control}
+        </>
+      )}
+      {trailingNode}
     </div>
   )
 

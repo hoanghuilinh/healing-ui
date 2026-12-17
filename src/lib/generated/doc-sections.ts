@@ -6102,6 +6102,12 @@ export const DOC_SECTIONS: readonly DocSection[] = [
   {
     "page": "Tag input",
     "href": "/docs/components/tag-input",
+    "id": "multi-line",
+    "title": "Multi-line"
+  },
+  {
+    "page": "Tag input",
+    "href": "/docs/components/tag-input",
     "id": "invalid",
     "title": "Kiểm giá trị"
   },

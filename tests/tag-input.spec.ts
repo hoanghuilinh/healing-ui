@@ -53,3 +53,23 @@ test("tag input: dán danh sách, thẻ sai, cao ô", async ({ page, context }) 
   expect((await box("xs").boundingBox())?.height).toBe(32)
   expect((await box("lg").boundingBox())?.height).toBe(44)
 })
+
+test("tag input multi-line: ô cao 128, kéo giãn dọc, bộ đếm theo số thẻ", async ({ page }) => {
+  await page.goto("/docs/components/tag-input")
+  const sec = page.locator('section[aria-labelledby="multi-line"]')
+  const box = sec.locator("[data-slot=tag-input]")
+  await expect(box).toHaveAttribute("data-layout", "multi-line")
+  const style = await box.evaluate((e) => ({ h: e.getBoundingClientRect().height, resize: getComputedStyle(e).resize, pt: getComputedStyle(e).paddingTop }))
+  expect(style.h).toBeGreaterThanOrEqual(128)
+  expect(style.resize).toBe("vertical")
+  expect(style.pt).toBe("12px")
+  await expect(sec.getByText("3/10")).toBeVisible()
+  const input = sec.getByRole("textbox", { name: "Người nhận" })
+  await input.fill("dung@healing.vn")
+  await input.press("Enter")
+  await expect(sec.getByText("4/10")).toBeVisible()
+  // Bấm khoảng trống trong ô thì focus ô nhập.
+  const b = (await box.boundingBox())!
+  await box.click({ position: { x: b.width / 2, y: b.height - 20 } })
+  await expect(input).toBeFocused()
+})
