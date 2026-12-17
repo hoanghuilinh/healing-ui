@@ -24,3 +24,12 @@ test("meter: role, aria-valuetext có vùng, khung 202 / 266 / 332", async ({ pa
   await expect(custom).toHaveAttribute("aria-valuetext", "720, Tốt")
   await expect(custom).toHaveAttribute("aria-valuemax", "850")
 })
+
+test("meter: vạch giá trị đủ cỡ, viền trắng phía ngoài (Figma)", async ({ page }) => {
+  await page.goto("/review/meter")
+  const marker = page.locator("#zones [data-size=md] svg rect").last()
+  await expect(marker).toHaveAttribute("width", "4")
+  await expect(marker).toHaveAttribute("height", "24")
+  const paint = await marker.evaluate((el) => getComputedStyle(el).paintOrder)
+  expect(paint).toContain("stroke")
+})

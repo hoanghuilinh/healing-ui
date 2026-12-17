@@ -1,0 +1,88 @@
+{
+ "component": "Meter",
+ "figmaSet": "17072:2931",
+ "rows": [
+  {
+   "id": "zones",
+   "label": "zones: xs, md, xl",
+   "note": "Đã sửa: vạch chỉ giá trị đủ 4 × (nét + 8) với viền trắng 2 vẽ phía ngoài (trước viền ăn vào thân vạch nên vạch mảnh hơn). Giữ: tên vùng đặt giữa mỗi vùng (Figma đặt cố định ba vị trí đều; FB-77). Lệch còn lại: khử răng cưa cung và chữ.",
+   "variants": [
+    {
+     "size": "xs",
+     "type": "zones"
+    },
+    {
+     "size": "md",
+     "type": "zones"
+    },
+    {
+     "size": "xl",
+     "type": "zones"
+    }
+   ]
+  },
+  {
+   "id": "zones-target",
+   "label": "zones có vạch mục tiêu (showTarget): xs, md, xl",
+   "note": "Vạch mục tiêu 2 × (nét + 10) ở 60 khớp Figma. Giữ tên vùng như hàng trên.",
+   "props": {
+    "showTarget": true
+   },
+   "variants": [
+    {
+     "size": "xs",
+     "type": "zones"
+    },
+    {
+     "size": "md",
+     "type": "zones"
+    },
+    {
+     "size": "xl",
+     "type": "zones"
+    }
+   ]
+  },
+  {
+   "id": "single",
+   "label": "single: xs, md, xl",
+   "note": "Đã sửa vạch như hàng zones; cung giá trị chart-1 trên rãnh bg-tertiary, nhãn 0% và 100% khớp.",
+   "variants": [
+    {
+     "size": "xs",
+     "type": "single"
+    },
+    {
+     "size": "md",
+     "type": "single"
+    },
+    {
+     "size": "xl",
+     "type": "single"
+    }
+   ]
+  },
+  {
+   "id": "single-target",
+   "label": "single có vạch mục tiêu (showTarget): xs, md, xl",
+   "note": "Code đặt vạch mục tiêu 85 trên cung; Figma vẽ vạch lệch ra ngoài cung (lỗi Figma, FB-77).",
+   "props": {
+    "showTarget": true
+   },
+   "variants": [
+    {
+     "size": "xs",
+     "type": "single"
+    },
+    {
+     "size": "md",
+     "type": "single"
+    },
+    {
+     "size": "xl",
+     "type": "single"
+    }
+   ]
+  }
+ ]
+}
