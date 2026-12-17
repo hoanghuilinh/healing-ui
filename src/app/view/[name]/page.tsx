@@ -4,6 +4,7 @@ import { notFound } from "next/navigation"
 import { BLOCKS } from "@/lib/blocks"
 import NotFound01 from "@/registry/healing/blocks/not-found-01/page"
 import NotFound02 from "@/registry/healing/blocks/not-found-02/page"
+import AppShell01 from "@/registry/healing/blocks/app-shell-01/page"
 import EmailVerification01 from "@/registry/healing/blocks/email-verification-01/page"
 import ForgotPassword01 from "@/registry/healing/blocks/forgot-password-01/page"
 import LogIn01 from "@/registry/healing/blocks/log-in-01/page"
@@ -23,6 +24,7 @@ const BLOCK_PAGES: Record<string, React.ComponentType> = {
   "email-verification-01": EmailVerification01,
   "not-found-01": NotFound01,
   "not-found-02": NotFound02,
+  "app-shell-01": AppShell01,
 }
 
 export const dynamicParams = false
