@@ -76,7 +76,7 @@ export default function AvatarGroupPage() {
   return (
     <ComponentDoc
       slug="avatar-group"
-      status="Aligned"
+      status="Stable"
       figmaNodeId="18277-57803"
       description={
         <p>

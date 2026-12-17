@@ -23,3 +23,9 @@
 - Tách file `avatar-group.tsx` (shadcn đặt trong avatar): cài riêng, cần Tooltip cho nút thêm. Avatar thêm `AvatarGroupContext` để lấy cỡ của nhóm (thêm, không phá API Stable).
 - A11y của Figma gợi ý ul; code dùng `role="group"` có aria-label như shadcn. Phần con có thể đến từ server component nên không tách được theo kiểu phần tử để bọc li an toàn.
 - Viền nét đứt: CSS `dashed` thay cho dash 1, 3 của Figma (gần giống, không chỉnh được độ dài nét).
+
+## Lên Stable (17/12/2026)
+
+Claude tự duyệt theo A13. Trang so Figma và code (4 hàng): https://claude.ai/artifact/MBK7fXeUSz9pAGeS5sZVU9
+- Khớp: variant default rộng đúng từng px (616, 496); compact hẹp hơn 1 px (khử răng cưa chữ số đếm). Không đổi code.
+- Ảnh mẫu khác Figma (code dùng ảnh minh hoạ), chỉ so khung, cỡ, khoảng chồng.
