@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 18/12/2026
 
+- **Blocks**: thêm `forgot-password-01` (Figma Forgot password page, step 1 đến 4): nhập email, kiểm tra hộp thư, đặt mật khẩu mới có điều kiện (RequirementList), thành công; focus về tiêu đề mỗi bước.
 - **Blocks** (mới, giai đoạn 5): trang `/blocks` (xem trước theo bề ngang, xem mã, lệnh cài) và block đầu tiên `log-in-01` (Figma Log in page, type simple): `npx shadcn add @healing/log-in-01`.
 - **Color picker popover** (mới): `ColorPickerPopover` (Figma Color picker dropdown): nút mở swatch-sm, swatch-md, button, link, select rồi bảng Color picker thả xuống; tên đọc gồm nhãn và màu.
 - **List**: `ListItem` thêm `leadingActions`, `trailingActions` và phần con `ListSwipeAction` (Figma Cell swipe actions): vuốt dòng lộ nút 72 (gray, brand, danger); Tab vào nút thì dòng tự mở, Esc đóng.

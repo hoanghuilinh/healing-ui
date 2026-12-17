@@ -1544,6 +1544,38 @@
       ]
     },
     {
+      "name": "forgot-password-01",
+      "type": "registry:block",
+      "title": "Forgot password 01",
+      "description": "Luồng quên mật khẩu theo Figma Forgot password page: nhập email, kiểm tra hộp thư, đặt mật khẩu mới có điều kiện, thành công.",
+      "dependencies": [
+        "@healing-icons/react"
+      ],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/featured-icon",
+        "@healing/field",
+        "@healing/input",
+        "@healing/link",
+        "@healing/password-input",
+        "@healing/requirement-list"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#forgot-password-01",
+      "files": [
+        {
+          "path": "registry/healing/blocks/forgot-password-01/page.tsx",
+          "type": "registry:page",
+          "target": "app/forgot-password/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/forgot-password-01/components/forgot-password-flow.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "log-in-01",
       "type": "registry:block",
       "title": "Log in 01",
