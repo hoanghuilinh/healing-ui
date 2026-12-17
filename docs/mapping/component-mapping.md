@@ -103,7 +103,8 @@ Viết tắt nguồn tên: **APG** (W3C ARIA Authoring Practices), **sc** (shadc
 | (không có) | Time picker | Time input | Time picker 17010:24086 | `TimePicker` | size 3 | khớp | Code 17/12/2026 (Claude tự duyệt theo A13): ô dùng hình Select, menu Base UI Popover, giá trị "HH:mm" | M3 Time picker | Select | Đã có |
 | (không có) | Resource schedule, Time slot picker, Day planner, Gantt chart | Booking, Schedule | trang Schedule, 4 set | | | Blocks | Pattern đặt lịch | Figma | Event calendar | Sau |
 | (không có) | Time slot | Time slot button, Appointment slot | Time slot 19059:58, .Time slot group 19061:1446 | `TimeSlot`, `TimeSlotGroup` | size 2, selected, state 4; group type 2 | Đã có | Lúc kiểm kê để Blocks Schedule; ô giờ là radio dùng lại nhiều nơi nên thành component (A1b); Time slot picker là ví dụ ghép ([bảng](time-slot.md)) | Figma | không | Sau |
-| (không có) | Color picker | | Color picker 12423:52680, dropdown, modal, Color swatch, Color swatch group | `ColorPicker`, `ColorSwatch` | type 12 | khớp | Riêng Healing; dropdown, modal là khung chứa (gộp như Date picker). Code 17/12/2026 (Claude tự duyệt theo A13): type solid-color, tự dựng không thêm thư viện | Ant ColorPicker, ADS | Popover, Slider | Đã có |
+| (không có) | Color picker | | Color picker 12423:52680, dropdown, modal, Color swatch | `ColorPicker`, `ColorSwatch` | type 12 | khớp | Riêng Healing; dropdown, modal là khung chứa (gộp như Date picker). Code 17/12/2026 (Claude tự duyệt theo A13): type solid-color, tự dựng không thêm thư viện | Ant ColorPicker, ADS | Popover, Slider | Đã có |
+| (không có) | Color swatch group | Color selector, Swatch picker | Color swatch group 18862:8404 | `ColorSwatchGroup`, `ColorSwatchGroupItem` | size 3, invalid | Đã có | Hàng ô màu chọn một trên form, khác Color picker (popover); radiogroup có nhãn, gợi ý ([bảng](color-swatch-group.md)) | Figma (Zen DS Color-Selector) | Color picker (ColorSwatch), Label | Sau |
 | (không có) | File upload | Dropzone, File input | File upload 1175:101149, Image upload 13781:94629, File upload item 1175:100366 | `FileUploadDropzone`, `FileUploadList`, `FileUploadItem` | type 2, status 3 | khớp | Image upload là variant; File upload item gần sc Attachment (xem dòng AI) | Ant Upload, ADS | Button, Progress | Đã có |
 | (không có) | Rich text editor | Text editor, WYSIWYG | Text editor 9292:559325, toolbar, floating toolbar, Text editor icon | | type 2 | đổi tên | "Text editor" dễ nhầm với Textarea; "Rich text editor" là tên phổ biến | Ant (không), ADS Editor, Tiptap | Toolbar, Toggle | Sau |
 | (không có) | Tag | Removable chip | Tag 3307:417515 (189), Tag group 18599:28802 | `Tag`, `TagGroup` | size 3, icon 5, action 3 | khớp | Có nút xoá (button bên trong); khác Badge (tĩnh) và Chip (chọn được) | ADS Tag, Ant Tag, React Aria TagGroup | Badge (hình), Icon button | Đã có |
@@ -352,6 +353,7 @@ Người mới thường tìm theo việc cần làm, không theo tên component
 | Inline field | inline input, property input, inspector field, compact field |
 | Property field | property row, record field, detail field, attribute |
 | Time slot | appointment slot, booking time, available times |
+| Color swatch group | color selector, swatch picker, preset colors |
 | Requirement list | input conditions, password requirements, validation checklist |
 | Slider field | kéo để chỉnh số, độ mờ, bảng thuộc tính, scrubber |
 | Spinner | đang tải, loading, chờ, loader |

@@ -492,6 +492,22 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "hasPage": true
   },
   {
+    "name": "Color swatch group",
+    "slug": "color-swatch-group",
+    "aliases": [
+      "Color selector",
+      "Swatch picker"
+    ],
+    "keywords": [
+      "color selector",
+      "swatch picker",
+      "preset colors"
+    ],
+    "category": "Forms",
+    "group": "components",
+    "hasPage": true
+  },
+  {
     "name": "Combobox",
     "slug": "combobox",
     "aliases": [

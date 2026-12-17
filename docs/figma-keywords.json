@@ -1332,6 +1332,15 @@
         "booking time",
         "available times"
       ]
+    },
+    {
+      "id": "18862:8404",
+      "name": "Color swatch group",
+      "keywords": [
+        "color selector",
+        "swatch picker",
+        "preset colors"
+      ]
     }
   ]
 }

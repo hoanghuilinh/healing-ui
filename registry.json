@@ -1544,6 +1544,29 @@
       ]
     },
     {
+      "name": "color-swatch-group",
+      "type": "registry:ui",
+      "title": "Color swatch group",
+      "description": "Hàng ô màu chọn một: ColorSwatchGroup (radiogroup; size sm, md, lg; label, hint, invalid) và ColorSwatchGroupItem (radio; color, name).",
+      "dependencies": [
+        "@base-ui/react",
+        "@healing-icons/react"
+      ],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/color-picker",
+        "@healing/label"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/color-swatch-group",
+      "files": [
+        {
+          "path": "registry/healing/ui/color-swatch-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "time-slot",
       "type": "registry:ui",
       "title": "Time slot",
