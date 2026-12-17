@@ -21,3 +21,11 @@ Thêm `MENU_CONTENT_CLASS`, `MenuSizeContext` vào export của `menu.tsx` (thê
 ## Lên Stable (17/12/2026)
 
 Trang so Figma và code (simple, advanced mở sẵn): https://claude.ai/artifact/P8bQi5dUcqFN5CwxzEB82w. Khớp, không đổi code. Lệch còn lại: khử răng cưa viền. Mobile context menu 18266:338 là set riêng (giai đoạn 8 Mobile), không chặn Stable. Claude tự duyệt theo A13.
+
+
+## Mobile context menu (18/12/2026)
+
+Claude tự duyệt theo A13. Figma Mobile context menu 18266:338 (kiểu iOS, nhấn giữ) là `ContextMenu size="mobile"`: rộng 250, dòng 44, icon 20 đặt cuối dòng (className ml-auto, iconPosition trailing), không viền khung. Base UI ContextMenu đã mở bằng nhấn giữ trên màn cảm ứng.
+
+- Chưa làm: thẻ xem trước (showPreview, slot preview) và material glass.
+- Kiểm: test rộng 250, lề 16, dòng 44, icon 20 cách mép phải 16; ảnh chụp so bằng mắt với Figma: khớp.

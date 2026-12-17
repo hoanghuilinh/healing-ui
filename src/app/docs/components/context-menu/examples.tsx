@@ -97,3 +97,33 @@ export function CheckboxRadioExample() {
     </ContextMenu>
   )
 }
+
+/** Kiểu iOS (Figma Mobile context menu): size mobile, rộng 250, dòng 44, icon 20 ở cuối dòng; nhấn giữ trên màn cảm ứng. */
+export function MobileExample() {
+  return (
+    <ContextMenu size="mobile">
+      <ContextMenuTrigger className={AREA} tabIndex={0}>
+        Nhấn giữ (hoặc chuột phải) vào ảnh
+      </ContextMenuTrigger>
+      <ContextMenuContent>
+        <ContextMenuItem>
+          Copy
+          <CopyIcon className="ml-auto" />
+        </ContextMenuItem>
+        <ContextMenuItem>
+          Share
+          <ShareRightIcon className="ml-auto" />
+        </ContextMenuItem>
+        <ContextMenuItem>
+          Edit
+          <PencilIcon className="ml-auto" />
+        </ContextMenuItem>
+        <ContextMenuSeparator />
+        <ContextMenuItem tone="danger">
+          Delete
+          <TrashIcon className="ml-auto" />
+        </ContextMenuItem>
+      </ContextMenuContent>
+    </ContextMenu>
+  )
+}

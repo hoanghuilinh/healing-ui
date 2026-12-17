@@ -34,6 +34,8 @@
     { "id": "17011:1433", "name": "Prompt input", "path": "/docs/components/prompt-input" },
     { "id": "18368:1931", "name": "Assistant message", "path": "/docs/components/assistant-message" },
     { "id": "18367:1781", "name": ".Message branch", "path": "/docs/components/assistant-message" },
+    { "id": "18266:338", "name": "Mobile context menu", "path": "/docs/components/context-menu" },
+    { "id": "15575:83749", "name": "Mobile dropdown menu item", "path": "/docs/components/menu" },
     { "id": "18924:12955", "name": "Mobile dialog", "path": "/docs/components/alert-dialog" },
     { "id": "9264:576771", "name": "Video player", "path": "/docs/components/video-player" },
     { "id": "13400:687", "name": "Video action", "path": "/docs/components/video-player" },

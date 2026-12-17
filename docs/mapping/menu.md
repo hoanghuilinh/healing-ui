@@ -37,3 +37,19 @@ Menu slot 15475:18127 là bề mặt menu nổi: trong code là khung `MenuConte
 ## MenuAccountItem (17/12/2026)
 
 Thêm `MenuAccountItem` (Figma Dropdown account list item 12471:593498): menuitemradio trong MenuRadioGroup; avatar 40, tên Text sm Semibold, email text-tertiary, vòng radio 16 góc trên phải; đệm ngoài 6 ngang 2 dọc, trong 8, bo sm, cách nhau 6; cao 60. Đã chọn: vòng brand-control và chấm trắng như Radio (Figma chỉ có chưa chọn). Stable, Claude tự duyệt theo A13: https://claude.ai/artifact/RCwXhWKnLQ19QEApsUeBmV. Figma CS-126.
+
+
+## Size mobile (18/12/2026)
+
+Claude tự duyệt theo A13. Figma Mobile dropdown menu item 15575:83749 (trùng role có chủ ý với Menu item, bản 44 px) là `size="mobile"` của Menu và Context menu.
+
+| Figma | Code | Ghi chú |
+|---|---|---|
+| cao 44, đệm dọc 12, không lề ngang | MenuItem size mobile | khung lề ngang 16, không lề dọc, rộng tối thiểu 250, không viền |
+| icon 20 fg-quaternary, cách chữ 8 | icon size-5 | |
+| state active nền bg-tertiary | data-highlighted, active: bg-tertiary | nền trải hết bề ngang khung (Figma chỉ trong mục) để vùng sáng không sát chữ |
+| layout stacked: mô tả Text xs Medium text-quaternary dưới nhãn | `description` | layout inline: dùng MenuShortcut |
+| state selected: check 20 fg-brand-primary | MenuCheckboxItem, MenuRadioItem | dấu 20 ở size mobile |
+| divider | MenuSeparator | |
+
+- Sửa test kèm: đo MenuAccountItem sau khi hiệu ứng mở xong (trước đo giữa hiệu ứng nên lệch 0,6 px).

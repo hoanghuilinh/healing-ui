@@ -203,7 +203,7 @@ export function SubmenuExample() {
 export function SizesExample() {
   return (
     <div className="flex flex-wrap gap-xl">
-      {(["sm", "md"] as MenuSize[]).map((size) => (
+      {(["sm", "md", "mobile"] as MenuSize[]).map((size) => (
         <Menu key={size} size={size}>
           <MenuTrigger render={<Button hierarchy="secondary" iconTrailing={<ChevronDownIcon />} />}>{`size ${size}`}</MenuTrigger>
           <MenuContent>
