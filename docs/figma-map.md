@@ -265,7 +265,7 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 |---|---|---|---|---|---|---|---|---|
 | 6 | Tabs | [1118:69893](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1118-69893) | registry/healing/ui/tabs.tsx | Xong ([bảng](mapping/tabs.md)) | Xong (CS-119: dòng Code) | Xong | Stable | Đổi tên từ Tab list (CS-031); type, size ở TabsList; mobile là TabsSelect, nút cuộn là scrollButtons; trang so 7nzPJdqsTNxd4dSB8X36zv |
 | 6 | Tabs (vertical) | [1397:9880](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1397-9880) | registry/healing/ui/tabs.tsx | Xong ([bảng](mapping/tabs.md)) | Xong (dòng Code có sẵn) | Xong | Stable | orientation="vertical" ở Tabs (FIGMA_FEEDBACK #12); Đổi tên từ Tab list (vertical) (CS-031); CS-119 sửa bề ngang line-filled; trang so WMNMBFUxxh1fhyF49sAbM9 |
-| 6 | Tab | [43:2412](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=43-2412) | registry/healing/ui/tabs.tsx | Xong ([bảng](mapping/tabs.md)) | Chưa | Xong | Aligned | TabsTrigger; Đổi tên từ Tab item (CS-032) |
+| 6 | Tab | [43:2412](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=43-2412) | registry/healing/ui/tabs.tsx | Xong ([bảng](mapping/tabs.md)) | Chưa | Xong | Stable | TabsTrigger; Đổi tên từ Tab item (CS-032); trang so https://claude.ai/artifact/Cx8acWpP3RTJ8hVFVQqnwi |
 | 6 | Tab divider | [18257:18433](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18257-18433) | registry/healing/ui/tabs.tsx | Xong ([bảng](mapping/tabs.md)) | Chưa | Xong | Aligned | TabsSeparator |
 
 ### Trang Breadcrumb ([43:3087](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=43-3087))

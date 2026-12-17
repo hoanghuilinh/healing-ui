@@ -263,8 +263,8 @@ const LINE_V_BOX: Record<TabsSize, string> = {
 
 const TRIGGER_BASE =
   "group/tab relative inline-flex shrink-0 cursor-pointer items-center gap-sm whitespace-nowrap font-medium text-quaternary outline-none transition-colors select-none " +
-  "data-active:font-semibold data-disabled:cursor-not-allowed data-disabled:text-disabled " +
-  "[&_svg]:shrink-0 [&_svg]:text-fg-quaternary hover:[&_svg]:text-fg-quaternary-hover data-disabled:[&_svg]:text-fg-disabled"
+  "data-active:font-semibold data-disabled:cursor-not-allowed data-disabled:opacity-50 " +
+  "[&_svg]:shrink-0 [&_svg]:text-fg-quaternary hover:[&_svg]:text-fg-quaternary-hover"
 
 // Kiểu khung (pill, track): tab là khung bo.
 const PILL: Partial<Record<TabsType, string>> = {
@@ -277,7 +277,8 @@ const PILL: Partial<Record<TabsType, string>> = {
   "track-compact":
     "rounded-md hover:text-secondary data-active:bg-primary-alt data-active:text-secondary data-active:shadow-xs data-active:inset-ring data-active:inset-ring-(--color-border-primary) focus-visible:shadow-focus-ring",
 }
-const DISABLED_HOVER = "data-disabled:hover:bg-transparent data-disabled:hover:text-disabled"
+// Figma disabled: cả tab mờ 50%, màu giữ như chưa chọn; rê chuột không đổi.
+const DISABLED_HOVER = "data-disabled:hover:bg-transparent data-disabled:hover:text-quaternary data-disabled:hover:[&_svg]:text-fg-quaternary"
 
 // Họ line: gạch nằm đè lên đường kẻ của danh sách.
 const UNDERLINE: Record<TabsOrientation, string> = {
@@ -356,8 +357,10 @@ function TabsTrigger({ className, iconOnly, children, ...props }: TabsTriggerPro
       className={cn(
         TRIGGER_BASE,
         !vertical && !filled && "justify-center",
-        iconOnly && !filled && !line && "aspect-square justify-center px-0",
         cls,
+        // Chỉ icon (đặt sau cls để thắng đệm theo cỡ): tab vuông; Figma line chỉ icon rộng 36, đệm 10 hai bên.
+        iconOnly && !filled && !line && "aspect-square justify-center px-0",
+        iconOnly && line && !vertical && "px-lg",
         className
       )}
       {...props}
@@ -382,8 +385,11 @@ function TabsTrigger({ className, iconOnly, children, ...props }: TabsTriggerPro
 }
 
 // Badge số trong tab: kiểu viên tròn utility (đổi sang brand khi chọn) hoặc ô trắng (pill-gray, track).
+// Figma: viên tròn đổi brand khi chọn chỉ ở kiểu brand (pill-brand, line, line-filled-brand); line-filled-gray, line-outline giữ xám.
+const BADGE_ACTIVE_BRAND =
+  "group-data-active/tab:bg-utility-brand-50 group-data-active/tab:text-utility-brand-700 group-data-active/tab:inset-ring-utility-brand-200"
 const BADGE: Record<"pill" | "box", string> = {
-  pill: "rounded-full px-md text-utility-neutral-700 bg-utility-neutral-50 inset-ring inset-ring-utility-neutral-200 group-data-active/tab:bg-utility-brand-50 group-data-active/tab:text-utility-brand-700 group-data-active/tab:inset-ring-utility-brand-200",
+  pill: "rounded-full px-md text-utility-neutral-700 bg-utility-neutral-50 inset-ring inset-ring-utility-neutral-200",
   box: "rounded-sm px-sm bg-primary text-secondary inset-ring inset-ring-(--color-border-primary)",
 }
 
@@ -391,12 +397,14 @@ const BADGE: Record<"pill" | "box", string> = {
 function TabsBadge({ className, ...props }: React.ComponentProps<"span">) {
   const { type } = React.useContext(ListCtx)
   const box = type === "pill-gray" || type === "track" || type === "track-compact"
+  const gray = type === "line-filled-gray" || type === "line-outline"
   return (
     <span
       data-slot="tabs-badge"
       className={cn(
         "inline-flex h-5 items-center text-xs font-medium tabular-nums",
         BADGE[box ? "box" : "pill"],
+        !box && !gray && BADGE_ACTIVE_BRAND,
         className
       )}
       {...props}

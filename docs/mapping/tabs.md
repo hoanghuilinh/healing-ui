@@ -39,3 +39,9 @@
 ## Lên Stable (17/12/2026)
 
 Trang so Figma và code: ngang 15 hàng https://claude.ai/artifact/7nzPJdqsTNxd4dSB8X36zv, dọc 3 hàng https://claude.ai/artifact/WMNMBFUxxh1fhyF49sAbM9. Sửa code: track, track-compact viền phía trong (inset-ring, trước cao hơn 2 px); line-filled sm đệm ngoài 4; line-filled dọc đệm phải và khung trong theo Figma (sm cao 28); đường kẻ dưới họ line vẽ bằng bóng trong để hàng cuộn được. Thêm `TabsSelect` (mobile) và `scrollButtons`. Sửa Figma CS-119: Tabs (vertical) line-filled-brand rộng cố định 74, 82 cắt chữ, nay 101, 109, 118; dòng Code ghi TabsSelect, scrollButtons. Lệch còn lại 1 đến 3 px do bề rộng chữ. Claude tự duyệt theo A13.
+
+## Lên Stable (17/12/2026)
+
+Tab (TabsTrigger) Stable, Claude tự duyệt theo A13. Trang so 8 kiểu × (chưa chọn, chọn, hover, focus, disabled, chỉ icon, sm, lg): https://claude.ai/artifact/Cx8acWpP3RTJ8hVFVQqnwi
+- Sửa: tab chỉ icon vuông 36 (trước 40 vì đệm theo cỡ đè px-0), line chỉ icon đệm 10 (trước 4); disabled mờ 50% cả tab như Figma (trước đổi màu chữ text-disabled, gần như không khác); số đếm ở line-filled-gray, line-outline giữ xám khi chọn (trước đổi brand).
+- Giữ có chủ đích: mỗi tab rộng hơn 1 px do chữ trình duyệt rộng hơn Figma.

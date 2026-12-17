@@ -83,3 +83,20 @@ test("tabs: dưới 768 px hàng tab đổi thành Select, đổi ô là đổi 
   await expect(box).toBeHidden()
   await expect(s.getByRole("tab", { name: "Cài đặt" })).toHaveAttribute("aria-selected", "true")
 })
+
+test("tab Stable: disabled mờ 50%, chỉ icon vuông 36 (line đệm 10), số đếm xám ở line-filled-gray, line-outline khi chọn", async ({ page }) => {
+  await page.goto("/review/tab")
+  const disabled = page.locator("#disabled [data-slot=tabs-trigger]").first()
+  await expect(disabled).toHaveCSS("opacity", "0.5")
+  const icons = page.locator("#icon-only [data-slot=tabs-trigger]")
+  for (const i of [0, 2, 6]) {
+    const b = (await icons.nth(i).boundingBox())!
+    expect([b.width, b.height]).toEqual([36, 36])
+  }
+  const badges = page.locator("#selected [data-slot=tabs-badge]")
+  const color = (i: number) => badges.nth(i).evaluate((el) => getComputedStyle(el).color)
+  const unselected = await page.locator("#default [data-slot=tabs-badge]").nth(4).evaluate((el) => getComputedStyle(el).color)
+  expect(await color(4)).toBe(unselected)
+  expect(await color(5)).toBe(unselected)
+  expect(await color(3)).not.toBe(unselected)
+})
