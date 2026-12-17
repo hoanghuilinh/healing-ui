@@ -1,0 +1,29 @@
+{
+ "component": "Separator",
+ "figmaSet": "19170:207",
+ "rows": [
+  {
+   "id": "horizontal",
+   "label": "Ngang, 4 tone (default, subtle, strong, brand)",
+   "note": "Cao 1 px, rộng 320 (Figma); code w-full, ở đây đặt trong khung 320. Màu: border-secondary, border-tertiary, border-primary, border-brand.",
+   "variants": [
+    { "orientation": "horizontal", "tone": "default" },
+    { "orientation": "horizontal", "tone": "subtle" },
+    { "orientation": "horizontal", "tone": "strong" },
+    { "orientation": "horizontal", "tone": "brand" }
+   ]
+  },
+  {
+   "id": "vertical",
+   "label": "Dọc, 4 tone",
+   "note": "Rộng 1 px, cao 20 (Figma); code self-stretch theo hàng, ở đây hàng cao 20.",
+   "variants": [
+    { "orientation": "vertical", "tone": "default" },
+    { "orientation": "vertical", "tone": "subtle" },
+    { "orientation": "vertical", "tone": "strong" },
+    { "orientation": "vertical", "tone": "brand" }
+   ]
+  }
+ ],
+ "questions": []
+}

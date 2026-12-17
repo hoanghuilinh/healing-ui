@@ -31,3 +31,7 @@
 
 - Không children: Base UI Separator, `role="separator"`, `aria-orientation`.
 - Có children: khung `div` thường (separator không được chứa nút có focus); hai đường `aria-hidden`; nội dung đọc, Tab bình thường.
+
+## Lên Stable (17/12/2026)
+
+Trang so Figma và code 2 hàng (ngang, dọc; 4 tone): https://claude.ai/artifact/UG3qAAGXw19dWeV1QJQCjr. Khớp từng pixel (màu và độ dày). Divider có chữ (children) không có set riêng trong Figma nên không so ảnh. Claude tự duyệt theo A13.
