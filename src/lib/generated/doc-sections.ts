@@ -3496,6 +3496,84 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Cỡ"
   },
   {
+    "page": "Meter",
+    "href": "/docs/components/meter",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Meter",
+    "href": "/docs/components/meter",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Meter",
+    "href": "/docs/components/meter",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Meter",
+    "href": "/docs/components/meter",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Meter",
+    "href": "/docs/components/meter",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Meter",
+    "href": "/docs/components/meter",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Meter",
+    "href": "/docs/components/meter",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Meter",
+    "href": "/docs/components/meter",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Meter",
+    "href": "/docs/components/meter",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Meter",
+    "href": "/docs/components/meter",
+    "id": "zones",
+    "title": "Vùng ngưỡng"
+  },
+  {
+    "page": "Meter",
+    "href": "/docs/components/meter",
+    "id": "size",
+    "title": "Size"
+  },
+  {
+    "page": "Meter",
+    "href": "/docs/components/meter",
+    "id": "single",
+    "title": "Single và mục tiêu"
+  },
+  {
+    "page": "Meter",
+    "href": "/docs/components/meter",
+    "id": "custom",
+    "title": "Thang và vùng riêng"
+  },
+  {
     "page": "Native select",
     "href": "/docs/components/native-select",
     "id": "installation",

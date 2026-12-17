@@ -934,6 +934,26 @@
       ]
     },
     {
+      "name": "meter",
+      "type": "registry:ui",
+      "title": "Meter",
+      "description": "Đồng hồ bán nguyệt đo một giá trị so với vùng ngưỡng hoặc mục tiêu (role meter): Meter (type zones, single; size xs, md, xl; zones, target, showMarker, showZoneLabels).",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/meter",
+      "files": [
+        {
+          "path": "registry/healing/ui/meter.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "toggle",
       "type": "registry:ui",
       "title": "Toggle",

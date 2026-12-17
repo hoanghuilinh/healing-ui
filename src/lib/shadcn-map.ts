@@ -242,6 +242,10 @@ export const SIDEBAR_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ["<SidebarRail />, <SidebarInput />, <SidebarMenuSkeleton />", "(không có)", "Figma không có"],
 ]
 
+export const METER_SHADCN_MAP: readonly ShadcnMapRow[] = [
+  ["<Progress value={82} /> (dùng tạm cho giá trị đo)", '<Meter label="Sức khoẻ" value={82} />', "shadcn không có Meter; role meter khác progressbar"],
+]
+
 export const TOGGLE_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ['<Toggle aria-label="In đậm"><BoldIcon /></Toggle>', '<Toggle icon={<TextBoldIcon />} accessibleLabel="In đậm" />', "Chỉ có icon: nút vuông, tự có tooltip (như Icon button)"],
   ['<Toggle size="sm">', '<Toggle size="sm">', "Có size xs, sm, md, lg như Button; shadcn sm, default, lg"],

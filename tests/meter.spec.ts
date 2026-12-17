@@ -1,0 +1,26 @@
+import { expect, test } from "@playwright/test"
+
+// Hành vi Meter: role meter, aria-valuetext có tên vùng, khung theo size, nét theo size. Số đo: docs/mapping/meter.md.
+const PAGE = "/docs/components/meter"
+
+test("meter: role, aria-valuetext có vùng, khung 202 / 266 / 332", async ({ page }) => {
+  await page.goto(PAGE)
+  const zones = page.locator("section[aria-labelledby=zones]").getByRole("meter")
+  await expect(zones).toHaveCount(3)
+  await expect(zones.nth(0)).toHaveAttribute("aria-valuetext", /Kém$/)
+  await expect(zones.nth(1)).toHaveAttribute("aria-valuetext", /Trung bình$/)
+  await expect(zones.nth(2)).toHaveAttribute("aria-valuetext", "82%, Tốt")
+  await expect(zones.nth(2)).toHaveAccessibleName("Sức khoẻ")
+  const sizes = page.locator("section[aria-labelledby=size]").getByRole("meter")
+  const w = await sizes.evaluateAll((els) => els.map((e) => [e.getBoundingClientRect().width, e.getBoundingClientRect().height]))
+  expect(w).toEqual([
+    [202, 108],
+    [266, 150],
+    [332, 192],
+  ])
+  const sw = await sizes.evaluateAll((els) => els.map((e) => e.querySelector("path")?.getAttribute("stroke-width")))
+  expect(sw).toEqual(["12", "16", "20"])
+  const custom = page.locator("section[aria-labelledby=custom]").getByRole("meter").first()
+  await expect(custom).toHaveAttribute("aria-valuetext", "720, Tốt")
+  await expect(custom).toHaveAttribute("aria-valuemax", "850")
+})
