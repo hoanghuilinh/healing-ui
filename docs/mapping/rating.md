@@ -31,4 +31,10 @@ Không thành component: Field + FieldLabel + RatingInput + chữ diễn giải 
 
 ## Rating scale
 
-Chưa làm (NPS 0 đến 10, cảm xúc): API khác (Radio group dạng thang), làm riêng sau.
+| Figma | Code | Ghi chú |
+|---|---|---|
+| Rating scale type number · emoji + slot options | `RatingScale` `options` (mảng, `{ from, to }`, `"faces"`) | Khác có lý do: type chỉ đổi nội dung mặc định của slot nên thành dữ liệu |
+| size xs · sm · md (ô 28, 40, 48) | `size` | Giống |
+| showLabels, labelStart, labelEnd | `labelStart`, `labelEnd` (aria-describedby) | Có thì hiện |
+| .Rating scale item selected, state | Radio data-checked, hover, focus-visible, disabled | Chọn như Button primary |
+| showCaption, caption | `showCaptions`, `caption` (cũng là tên đọc của mặt cảm xúc) | |

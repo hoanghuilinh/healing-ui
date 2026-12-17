@@ -4530,6 +4530,12 @@ export const DOC_SECTIONS: readonly DocSection[] = [
   {
     "page": "Rating",
     "href": "/docs/components/rating",
+    "id": "scale",
+    "title": "RatingScale"
+  },
+  {
+    "page": "Rating",
+    "href": "/docs/components/rating",
     "id": "field",
     "title": "Rating field"
   },

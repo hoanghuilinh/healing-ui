@@ -4,15 +4,24 @@ import * as React from "react"
 import { Radio as RadioPrimitive } from "@base-ui/react/radio"
 import { RadioGroup as RadioGroupPrimitive } from "@base-ui/react/radio-group"
 import { StarIcon } from "@healing-icons/react/fill"
-import { StarIcon as StarOutlineIcon } from "@healing-icons/react"
+import {
+  FaceAngryIcon,
+  FaceDisappointedIcon,
+  FaceLaughingIcon,
+  FaceNeutralIcon,
+  FaceSmileIcon,
+  StarIcon as StarOutlineIcon,
+} from "@healing-icons/react"
 import { cva } from "class-variance-authority"
 
 import { cn } from "@/registry/healing/lib/utils"
+import { RIM, RIM_GRADIENT } from "@/registry/healing/ui/button-variants"
 
 // Rating theo Figma Rating 16521:35559 và Rating input 17170:2761 (docs/mapping/rating.md, Claude tự duyệt
 // theo CLAUDE.md A13 ngày 17/12/2026). Rating chỉ hiển thị (role img, giá trị lẻ); RatingInput cho người
 // dùng chấm (Base UI RadioGroup: role radiogroup, mỗi sao là radio, mũi tên đổi giá trị). Rating field
-// là Field + RatingInput (ví dụ trong docs). Rating scale (NPS, cảm xúc) là component khác, làm sau.
+// là Field + RatingInput (ví dụ trong docs). RatingScale (Figma Rating scale 17170:1086, .Rating scale item
+// 17169:1026): thang chọn một mức (NPS 0 đến 10, Likert, mặt cảm xúc), cũng là Base UI RadioGroup.
 
 type Size = "sm" | "md" | "lg"
 
@@ -206,5 +215,120 @@ function RatingInput({
   )
 }
 
-export { Rating, RatingInput, ratingInputVariants }
-export type { RatingInputProps, RatingProps }
+
+// RatingScale: ô vuông 28, 40, 48 px, bo 6, 8, 10; số Text xs, sm, md Semibold; mặt cảm xúc 16, 20, 24; ô cách 4 px.
+const SCALE = {
+  xs: { tile: "size-7 rounded-md text-xs", icon: "[&_svg]:size-4", labels: "text-xs", gap: "gap-sm" },
+  sm: { tile: "size-10 rounded-lg text-sm", icon: "[&_svg]:size-5", labels: "text-sm", gap: "gap-md" },
+  md: { tile: "size-12 rounded-xl text-md", icon: "[&_svg]:size-6", labels: "text-sm", gap: "gap-md" },
+} as const
+
+type ScaleOption = {
+  /** Giá trị gửi đi. */
+  value: string
+  /** Chữ trong ô (số) hoặc icon mặt cảm xúc. */
+  label: React.ReactNode
+  /** Tên đọc khi label là icon, và chữ dưới ô khi showCaptions. */
+  caption?: string
+}
+
+/** 5 mặt cảm xúc từ @healing-icons (Figma type emoji), giá trị 1 đến 5. */
+const FACE_OPTIONS: ScaleOption[] = [
+  { value: "1", label: <FaceAngryIcon />, caption: "Rất tệ" },
+  { value: "2", label: <FaceDisappointedIcon />, caption: "Tệ" },
+  { value: "3", label: <FaceNeutralIcon />, caption: "Bình thường" },
+  { value: "4", label: <FaceSmileIcon />, caption: "Tốt" },
+  { value: "5", label: <FaceLaughingIcon />, caption: "Tuyệt vời" },
+]
+
+/** Thang số liên tiếp, ví dụ numberOptions(0, 10) cho NPS. */
+function numberOptions(from: number, to: number): ScaleOption[] {
+  return Array.from({ length: to - from + 1 }, (_, i) => ({ value: String(from + i), label: String(from + i) }))
+}
+
+type RatingScaleProps = Omit<RadioGroupPrimitive.Props, "className" | "render"> & {
+  className?: string
+  /** Các ô: mảng tuỳ ý, thang số { from, to } hoặc "faces" (5 mặt cảm xúc). Mặc định NPS { from: 0, to: 10 }. */
+  options?: ScaleOption[] | { from: number; to: number } | "faces"
+  /** xs (mặc định, ô 28: thang 0 đến 10 vừa điện thoại) · sm 40 · md 48 (từ tablet). */
+  size?: "xs" | "sm" | "md"
+  /** Chữ hai đầu thang (Figma labelStart, labelEnd); nối vào nhóm bằng aria-describedby. */
+  labelStart?: React.ReactNode
+  labelEnd?: React.ReactNode
+  /** Chữ dưới từng ô (Figma showCaption), nên bật với mặt cảm xúc. */
+  showCaptions?: boolean
+  invalid?: boolean
+}
+
+/** Thang chọn một mức (Base UI RadioGroup): NPS, Likert, mặt cảm xúc. Cần tên: aria-label hoặc Field + FieldLabel. */
+function RatingScale({
+  options: optionsProp = { from: 0, to: 10 },
+  size = "xs",
+  labelStart,
+  labelEnd,
+  showCaptions,
+  invalid,
+  className,
+  ...props
+}: RatingScaleProps) {
+  const s = SCALE[size]
+  const id = React.useId()
+  const options = Array.isArray(optionsProp)
+    ? optionsProp
+    : optionsProp === "faces"
+      ? FACE_OPTIONS
+      : numberOptions(optionsProp.from, optionsProp.to)
+  const hasLabels = labelStart !== undefined || labelEnd !== undefined
+  return (
+    <div data-slot="rating-scale" className={cn("inline-flex max-w-full flex-col", s.gap, className)}>
+      <RadioGroupPrimitive
+        aria-describedby={hasLabels ? `${id}-labels` : undefined}
+        aria-invalid={invalid || undefined}
+        className="flex flex-wrap gap-xs"
+        {...props}
+      >
+        {options.map((o) => (
+          <span key={o.value} className="inline-flex flex-col items-center gap-xs">
+            <RadioPrimitive.Root
+              value={o.value}
+              aria-label={o.caption}
+              className={cn(
+                RIM,
+                "relative isolate inline-flex shrink-0 cursor-pointer items-center justify-center font-semibold outline-none",
+                "transition-[background-color,box-shadow] duration-100 motion-reduce:transition-none",
+                s.tile,
+                s.icon,
+                "bg-primary text-secondary inset-ring inset-ring-(--color-border-primary) hover:bg-primary-hover",
+                "focus-visible:shadow-focus-ring",
+                // Chọn: như Button primary (nền brand-solid, viền gradient 2 px, bóng skeuomorphic).
+                "data-checked:bg-brand-solid data-checked:text-on-brand-solid data-checked:inset-ring-0 data-checked:hover:bg-brand-solid-hover",
+                "data-checked:shadow-xs-skeuomorphic data-checked:focus-visible:shadow-focus-ring-shadow-xs-skeuomorphic",
+                "data-checked:before:bg-(image:--gradient-skeuomorphic-border) data-checked:before:p-xxs",
+                RIM_GRADIENT,
+                "aria-invalid:inset-ring-(--color-border-error)",
+                "data-disabled:cursor-not-allowed data-disabled:opacity-50"
+              )}
+              aria-invalid={invalid || undefined}
+            >
+              {o.label}
+            </RadioPrimitive.Root>
+            {showCaptions && o.caption && (
+              <span aria-hidden className="text-xs font-medium text-secondary">
+                {o.caption}
+              </span>
+            )}
+          </span>
+        ))}
+      </RadioGroupPrimitive>
+      {hasLabels && (
+        <div id={`${id}-labels`} className={cn("flex justify-between gap-xl text-tertiary", s.labels)}>
+          <span>{labelStart}</span>
+          <span className="text-right">{labelEnd}</span>
+        </div>
+      )}
+    </div>
+  )
+}
+
+export { FACE_OPTIONS, numberOptions, Rating, RatingInput, ratingInputVariants, RatingScale }
+export type { RatingInputProps, RatingProps, RatingScaleProps, ScaleOption }

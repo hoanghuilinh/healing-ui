@@ -140,8 +140,8 @@ const SAMPLES: Record<string, { name: string; jsx: string }> = {
     jsx: '<HoverCard><HoverCardTrigger href="/u">@linh</HoverCardTrigger><HoverCardContent>Hồ sơ</HoverCardContent></HoverCard>',
   },
   rating: {
-    name: "Rating, RatingInput",
-    jsx: '<><Rating value={4.3} count={12} /><RatingInput aria-label="Chấm" defaultValue={3} /></>',
+    name: "Rating, RatingInput, RatingScale",
+    jsx: '<><Rating value={4.3} count={12} /><RatingInput aria-label="Chấm" defaultValue={3} /><RatingScale aria-label="NPS" /></>',
   },
   metric: {
     name: "Metric, MetricTrend",
