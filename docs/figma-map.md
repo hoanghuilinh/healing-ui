@@ -393,9 +393,9 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
 | 7 | Metric card | [19005:4107](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=19005-4107) | registry/healing/ui/metric-card.tsx | Chưa | Chưa | Chưa | Planned |  |
-| 7 | Metric | [19005:2682](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=19005-2682) | registry/healing/ui/metric.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Metric | [19005:2682](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=19005-2682) | registry/healing/ui/metric.tsx | Xong ([bảng](mapping/metric.md)) | Xong (CS-104: dòng Code) | Xong | Aligned | `Metric` (size, iconPlacement, surface; phần phụ là prop). Figma CS-104 |
 | 7 | Metric item | [1560:266217](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1560-266217) | registry/healing/ui/metric-item.tsx | Chưa | Chưa | Chưa | Planned |  |
-| 7 | Metric trend | [1563:260319](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1563-260319) | registry/healing/ui/metric-trend.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Metric trend | [1563:260319](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1563-260319) | registry/healing/ui/metric.tsx | Xong ([bảng](mapping/metric.md)) | Xong (CS-104: dòng Code) | Xong | Aligned | `MetricTrend` (type, trend, comparison, surface). Figma CS-104 |
 
 ### Trang Activity feed ([253:14231](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=253-14231))
 

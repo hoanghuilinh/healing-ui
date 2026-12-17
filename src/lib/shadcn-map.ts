@@ -263,6 +263,10 @@ export const RATING_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ["(không có)", "Thêm", "Rating hiển thị (role img, giá trị lẻ) và RatingInput nhập (role radiogroup), theo Ant Rate, MUI Rating"],
 ]
 
+export const METRIC_SHADCN_MAP: readonly ShadcnMapRow[] = [
+  ["(không có)", "Thêm", "Metric (nhãn, giá trị, đơn vị, icon) và MetricTrend (tăng, giảm), theo Tremor Metric, Ant Statistic"],
+]
+
 export const TOGGLE_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ['<Toggle aria-label="In đậm"><BoldIcon /></Toggle>', '<Toggle icon={<TextBoldIcon />} accessibleLabel="In đậm" />', "Chỉ có icon: nút vuông, tự có tooltip (như Icon button)"],
   ['<Toggle size="sm">', '<Toggle size="sm">', "Có size xs, sm, md, lg như Button; shadcn sm, default, lg"],

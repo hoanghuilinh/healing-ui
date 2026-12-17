@@ -143,6 +143,10 @@ const SAMPLES: Record<string, { name: string; jsx: string }> = {
     name: "Rating, RatingInput",
     jsx: '<><Rating value={4.3} count={12} /><RatingInput aria-label="Chấm" defaultValue={3} /></>',
   },
+  metric: {
+    name: "Metric, MetricTrend",
+    jsx: '<Metric label="Doanh thu" value="105.700" trend={<MetricTrend value="24%" />} />',
+  },
   tag: {
     name: "Tag, TagGroup",
     jsx: '<TagGroup aria-label="Kỹ năng"><Tag>Figma</Tag><Tag count={3}>Thiết kế</Tag></TagGroup>',

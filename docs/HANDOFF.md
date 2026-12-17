@@ -88,6 +88,7 @@ Linh chuyển sang tài khoản Claude khác vì tài khoản cũ hết token. M
 2bl. Sidebar Aligned (P2, 17/12/2026, Claude tự duyệt theo A13): flush, floating, thu gọn icon, mobile Drawer, nhóm, mục con; bảng `docs/mapping/sidebar.md`; Figma CS-099, FB-75. Chưa làm: dual-tier, workspace, featured card, account card (Blocks), Nav item surface gray, chat, Nav item (vertical).
 2bm. Meter Aligned (P3, 17/12/2026, Claude tự duyệt theo A13): bán nguyệt, zones là prop; bảng `docs/mapping/meter.md`; Figma CS-100. Chưa làm: dạng thanh ngang, Activity gauge (Charts).
 2bn. Toolbar Aligned (P3, 17/12/2026, Claude tự duyệt theo A13): plain, floating, dọc; Bulk action bar là ví dụ Blocks; bảng `docs/mapping/toolbar.md`; Figma CS-101.
+2br. Metric Aligned (P3, 17/12/2026, Claude tự duyệt theo A13): bật tắt Figma thành prop có nội dung; Metric card, Metric item là Blocks; bảng `docs/mapping/metric.md`; Figma CS-104.
 2bq. Rating Aligned (P3, 17/12/2026, Claude tự duyệt theo A13): Rating (img) và RatingInput (radiogroup) tách vì khác vai trò ARIA; Rating field là Field + RatingInput; bảng `docs/mapping/rating.md`; Figma CS-103. Chưa làm: Rating scale (NPS, cảm xúc).
 2bp. Hover card Aligned (P3, 17/12/2026, Claude tự duyệt theo A13): khung Popover, trigger là liên kết thật; bảng `docs/mapping/hover-card.md`; Figma không có set (đề xuất thêm set thẻ hồ sơ).
 2bo. Menubar Aligned (P3, 17/12/2026, Claude tự duyệt theo A13): size sm, md; menu dùng chung Menu; bảng `docs/mapping/menubar.md`; Figma CS-102.
