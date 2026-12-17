@@ -1,25 +1,5 @@
-# Accordion: ánh xạ Figma, shadcn và code
 
-Đọc [Accordion 18842:532](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18842-532) (9 biến thể: `type` divider · card · filled, `size` sm · md · lg; slot items), [Accordion item 15669:185](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=15669-185) (72: `type`, `size`, `open`, `state` default · hover · focused · disabled; `title`, `showIconLeading`, `iconLeading`, slot content) và shadcn Accordion bản Base UI ngày 16/12/2026. Claude tự duyệt theo A13.
 
-## Đo từ Figma
+## Lên Stable (17/12/2026)
 
-- Mục: padding dọc 8, 12, 16 (sm, md, lg); ngang 0 (divider), 16, 16, 20 (card, filled). Bo 12, 12, 16 (card, filled). Khoảng cách icon, tiêu đề, chevron 8, 8, 12; tiêu đề tới nội dung 8, 8, 12.
-- divider: viền dưới border-secondary. card: nền bg-primary, viền border-secondary. filled: nền bg-secondary. Nhóm card, filled cách nhau 8.
-- Tiêu đề Text sm, md, lg Semibold text-primary; icon 16, 20, 24 fg-quaternary căn giữa dòng đầu. Nội dung Text sm, md, lg Regular text-tertiary, lùi theo icon đầu và chevron.
-- hover: chevron fg-quaternary_hover, card, filled đổi nền _hover. focused: divider vòng quanh hàng tiêu đề, card, filled quanh cả thẻ.
-
-## Ánh xạ
-
-| Figma | shadcn | Code | Ghi chú |
-|---|---|---|---|
-| Accordion (type, size, items) | `Accordion` | `Accordion` `type`, `size` | Mục lấy type, size từ nhóm (Figma: phải trùng). |
-| Accordion item | `AccordionItem` | `AccordionItem` | `disabled`. |
-| title, iconLeading | `AccordionTrigger` | `AccordionTrigger` `icon`, `headingLevel` | |
-| content (slot) | `AccordionContent` | `AccordionContent` | |
-| open, state | (trạng thái) | (trạng thái) | Không thành prop. |
-
-## Khác (có lý do)
-
-- Chevron dùng ChevronDownIcon xoay 180 độ khi mở; Figma dùng chevron-down-small và chevron-up-small (bộ icon chưa có small, FB-62).
-- Khoảng cách tiêu đề tới nội dung nằm trong panel để khi đóng không còn khoảng trống lúc trượt.
+Trang so Figma và code (3 type × 3 size): https://claude.ai/artifact/TNT5GfbJiWcDZvPbWiGRgX. Khớp, không đổi code. Lệch còn lại: chevron Figma là chevron-up-small, gói icon chưa có bản small (FB-62). Claude tự duyệt theo A13.

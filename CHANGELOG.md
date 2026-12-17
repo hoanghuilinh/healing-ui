@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 17/12/2026
 
+- **Accordion** Stable (trang so Figma và code 3 hàng, Claude tự duyệt theo A13): không đổi code. Từ đây mọi thay đổi ghi ở đây.
 - **Button group** Stable (trang so Figma và code 4 hàng, Claude tự duyệt theo A13): viền nhóm vẽ phía trong (cao 36, 40 như Figma, trước 38, 42); md icon đứng đầu đệm trái 12; ô số md rộng 44. Từ đây mọi thay đổi ghi ở đây.
 - **Segmented control** Stable (trang so Figma và code 3 hàng, Claude tự duyệt theo A13): không đổi code. Từ đây mọi thay đổi ghi ở đây.
 - **Tabs** Stable (trang so Figma và code: ngang 15 hàng, dọc 3 hàng, Claude tự duyệt theo A13): thêm `TabsSelect` (dưới 768 px hàng tab đổi thành Select) và `scrollButtons` ở TabsList (cuộn ngang, nút cuộn khi tràn); track viền phía trong (trước cao hơn 2 px); line-filled sm và line-filled dọc đệm theo Figma. Figma CS-119 sửa bề ngang Tabs dọc line-filled. Từ đây mọi thay đổi ghi ở đây.

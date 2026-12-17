@@ -1,0 +1,64 @@
+{
+ "component": "Accordion",
+ "figmaSet": "18842:532",
+ "rows": [
+  {
+   "id": "divider",
+   "label": "divider, sm md lg",
+   "note": "Khớp khung, cỡ, chữ, khoảng cách. Lệch còn lại: chevron Figma là chevron-up-small (nét nhỏ hơn), gói @healing-icons/react chưa có bản small nên code dùng chevron thường cùng cỡ (FB-62, chờ thêm icon).",
+   "variants": [
+    {
+     "type": "divider",
+     "size": "sm"
+    },
+    {
+     "type": "divider",
+     "size": "md"
+    },
+    {
+     "type": "divider",
+     "size": "lg"
+    }
+   ]
+  },
+  {
+   "id": "card",
+   "label": "card, sm md lg",
+   "note": "Khớp khung, cỡ, chữ, khoảng cách. Lệch còn lại: chevron Figma là chevron-up-small (nét nhỏ hơn), gói @healing-icons/react chưa có bản small nên code dùng chevron thường cùng cỡ (FB-62, chờ thêm icon).",
+   "variants": [
+    {
+     "type": "card",
+     "size": "sm"
+    },
+    {
+     "type": "card",
+     "size": "md"
+    },
+    {
+     "type": "card",
+     "size": "lg"
+    }
+   ]
+  },
+  {
+   "id": "filled",
+   "label": "filled, sm md lg",
+   "note": "Khớp khung, cỡ, chữ, khoảng cách. Lệch còn lại: chevron Figma là chevron-up-small (nét nhỏ hơn), gói @healing-icons/react chưa có bản small nên code dùng chevron thường cùng cỡ (FB-62, chờ thêm icon).",
+   "variants": [
+    {
+     "type": "filled",
+     "size": "sm"
+    },
+    {
+     "type": "filled",
+     "size": "md"
+    },
+    {
+     "type": "filled",
+     "size": "lg"
+    }
+   ]
+  }
+ ],
+ "questions": []
+}
