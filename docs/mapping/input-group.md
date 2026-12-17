@@ -32,3 +32,7 @@
 - InputGroupTextarea là thẻ textarea thường (Healing chưa có Textarea); khi có Textarea thì đổi sang dùng chung style.
 - Bộ đếm ký tự (mục 15): `FieldDescription` prop `aside`, ví dụ "Bộ đếm ký tự" trên trang (aria-live polite khi còn 10 ký tự).
 - Dropdown, số điện thoại: xong 16/12/2026 (mục 14). Help icon: InputGroupButton có icon circle-question, Icon button tự hiện Tooltip (16/12/2026). Phím tắt: đã dùng Kbd (14/12/2026). Lệch nhỏ còn lại: ô nhập cách phần dropdown 8 (Figma 8, 8, 10, 12 theo cỡ).
+
+## Lên Stable (17/12/2026)
+
+Trang so Figma và code 2 hàng (8 type, md, placeholder và có giá trị): https://claude.ai/artifact/XUt4abbdSAQjxZp9xFPiKC. Khớp 6/8; payment-input (Figma logo Mastercard, code icon credit-card vì chưa có bộ logo thanh toán) và phone-number (Figma cờ, code dropdown mã vùng, mục 14) là lệch đã chốt. Claude tự duyệt theo A13.

@@ -1,0 +1,123 @@
+{
+ "component": "Input group",
+ "figmaSet": "1090:57817",
+ "rows": [
+  {
+   "id": "placeholder",
+   "label": "8 type, md, placeholder",
+   "note": "Khớp 6/8 type. payment-input: Figma logo Mastercard (component Payment method icon), code dùng icon credit-card vì chưa có bộ logo thanh toán. phone-number: Figma chỉ có cờ, code là dropdown mã vùng (bộ icon chưa có cờ; đã chốt ở bảng mapping mục 14). Ô nhập cách dropdown 8, Figma 12 ở md (lệch nhỏ đã ghi).",
+   "props": {
+    "showLabel": false
+   },
+   "variants": [
+    {
+     "size": "md",
+     "type": "password",
+     "invalid": "false",
+     "state": "placeholder"
+    },
+    {
+     "size": "md",
+     "type": "payment-input",
+     "invalid": "false",
+     "state": "placeholder"
+    },
+    {
+     "size": "md",
+     "type": "phone-number",
+     "invalid": "false",
+     "state": "placeholder"
+    },
+    {
+     "size": "md",
+     "type": "leading-dropdown",
+     "invalid": "false",
+     "state": "placeholder"
+    },
+    {
+     "size": "md",
+     "type": "leading-text",
+     "invalid": "false",
+     "state": "placeholder"
+    },
+    {
+     "size": "md",
+     "type": "trailing-button",
+     "invalid": "false",
+     "state": "placeholder"
+    },
+    {
+     "size": "md",
+     "type": "trailing-dropdown",
+     "invalid": "false",
+     "state": "placeholder"
+    },
+    {
+     "size": "md",
+     "type": "search",
+     "invalid": "false",
+     "state": "placeholder"
+    }
+   ]
+  },
+  {
+   "id": "filled",
+   "label": "8 type, md, có giá trị",
+   "note": "Khớp 6/8 type. payment-input: Figma logo Mastercard (component Payment method icon), code dùng icon credit-card vì chưa có bộ logo thanh toán. phone-number: Figma chỉ có cờ, code là dropdown mã vùng (bộ icon chưa có cờ; đã chốt ở bảng mapping mục 14). Ô nhập cách dropdown 8, Figma 12 ở md (lệch nhỏ đã ghi).",
+   "props": {
+    "showLabel": false
+   },
+   "variants": [
+    {
+     "size": "md",
+     "type": "password",
+     "invalid": "false",
+     "state": "filled"
+    },
+    {
+     "size": "md",
+     "type": "payment-input",
+     "invalid": "false",
+     "state": "filled"
+    },
+    {
+     "size": "md",
+     "type": "phone-number",
+     "invalid": "false",
+     "state": "filled"
+    },
+    {
+     "size": "md",
+     "type": "leading-dropdown",
+     "invalid": "false",
+     "state": "filled"
+    },
+    {
+     "size": "md",
+     "type": "leading-text",
+     "invalid": "false",
+     "state": "filled"
+    },
+    {
+     "size": "md",
+     "type": "trailing-button",
+     "invalid": "false",
+     "state": "filled"
+    },
+    {
+     "size": "md",
+     "type": "trailing-dropdown",
+     "invalid": "false",
+     "state": "filled"
+    },
+    {
+     "size": "md",
+     "type": "search",
+     "invalid": "false",
+     "state": "filled"
+    }
+   ]
+  }
+ ],
+ "questions": []
+}
