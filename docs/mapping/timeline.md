@@ -20,4 +20,5 @@ Activity feed: Blocks dựng từ Timeline.
 
 Claude tự duyệt theo A13. Trang so Figma và code (dọc, ngang sm md, trạng thái): https://claude.ai/artifact/W6p4Xg78HUjbgZT2AorXnL
 - Khớp: mốc dọc sm cao 64, md cao 74; mốc ngang rộng 220; màu theo trạng thái.
+- Timeline item (TimelineItem, TimelineMarker) cùng Stable: các mốc trên trang so chính là set Timeline item.
 - Giữ có chủ đích: mốc cuối không có đệm dưới 20 (Figma có), để danh sách không thừa khoảng trắng ở đáy.

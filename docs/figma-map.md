@@ -395,7 +395,7 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 | 7 | Metric card | [19005:4107](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=19005-4107) | registry/healing/ui/metric-card.tsx | Chưa | Chưa | Chưa | Planned |  |
 | 7 | Metric | [19005:2682](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=19005-2682) | registry/healing/ui/metric.tsx | Xong ([bảng](mapping/metric.md)) | Xong (CS-104: dòng Code) | Xong | Stable | `Metric` (size, iconPlacement, surface; phần phụ là prop). Figma CS-104; trang so https://claude.ai/artifact/AeDPKKvsV6D3rti6pngrAe |
 | 7 | Metric item | [1560:266217](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1560-266217) | registry/healing/ui/metric-item.tsx | Chưa | Chưa | Chưa | Planned |  |
-| 7 | Metric trend | [1563:260319](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1563-260319) | registry/healing/ui/metric.tsx | Xong ([bảng](mapping/metric.md)) | Xong (CS-104: dòng Code) | Xong | Aligned | `MetricTrend` (type, trend, comparison, surface). Figma CS-104 |
+| 7 | Metric trend | [1563:260319](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1563-260319) | registry/healing/ui/metric.tsx | Xong ([bảng](mapping/metric.md)) | Xong (CS-104: dòng Code) | Xong | Stable | `MetricTrend` (type, trend, comparison, surface). Figma CS-104; trang so https://claude.ai/artifact/QiE7uRV9SC7D6uQ3cBFKNf |
 
 ### Trang Activity feed ([253:14231](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=253-14231))
 
@@ -403,7 +403,7 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 |---|---|---|---|---|---|---|---|---|
 | 7 | Activity feed | [1254:128631](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1254-128631) | registry/healing/ui/activity-feed.tsx | Chưa | Chưa | Chưa | Planned |  |
 | 7 | Timeline | [17018:2422](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17018-2422) | registry/healing/ui/timeline.tsx | Xong ([bảng](mapping/timeline.md)) | Xong (CS-105: dòng Code) | Xong | Stable | `Timeline` (orientation, size). Figma CS-105; trang so https://claude.ai/artifact/W6p4Xg78HUjbgZT2AorXnL |
-| 7 | Timeline item | [17018:2257](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17018-2257) | registry/healing/ui/timeline.tsx | Xong ([bảng](mapping/timeline.md)) | Xong (CS-105: dòng Code) | Xong | Aligned | `TimelineItem` (status, marker, badge, start, duration); `TimelineMarker` cho .Timeline marker. Figma CS-105 |
+| 7 | Timeline item | [17018:2257](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17018-2257) | registry/healing/ui/timeline.tsx | Xong ([bảng](mapping/timeline.md)) | Xong (CS-105: dòng Code) | Xong | Stable | `TimelineItem` (status, marker, badge, start, duration); `TimelineMarker` cho .Timeline marker. Figma CS-105; trang so https://claude.ai/artifact/W6p4Xg78HUjbgZT2AorXnL |
 
 ### Trang Message ([1251:12271](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1251-12271))
 
