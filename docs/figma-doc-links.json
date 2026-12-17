@@ -114,6 +114,7 @@
     { "id": "1365:208633", "name": "Newsletter CTA section", "path": "/blocks" },
     { "id": "1369:702", "name": "Metrics section", "path": "/blocks" },
     { "id": "1322:1923", "name": "Header section", "path": "/blocks" },
+    { "id": "1438:267698", "name": "Contact section", "path": "/blocks" },
     { "id": "1607:263544", "name": "404 section", "path": "/blocks" },
     { "id": "19136:1355", "name": "App shell", "path": "/blocks" },
     { "id": "19135:9225", "name": "App header", "path": "/blocks" },
