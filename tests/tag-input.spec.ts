@@ -1,0 +1,55 @@
+import { expect, test } from "@playwright/test"
+
+// Tag input: Enter, dấu phẩy, dán, Backspace, mũi tên qua nút xoá, báo aria-live, validate.
+const PAGE = "/docs/components/tag-input"
+
+test("tag input: thêm, xoá bằng phím", async ({ page }) => {
+  await page.goto(PAGE)
+  const input = page.getByRole("textbox", { name: "Nhãn", exact: true })
+  const field = page.locator("[data-slot=field]").first()
+  const tags = field.locator("[data-slot=tag]")
+  await expect(tags).toHaveCount(3)
+  await input.fill("figma")
+  await input.press("Enter")
+  await expect(tags).toHaveCount(4)
+  await expect(field.locator("[aria-live=polite]")).toHaveText("Đã thêm figma")
+  await input.fill("a")
+  await input.press(",")
+  await expect(tags).toHaveCount(5)
+  // Trùng thì bỏ qua.
+  await input.fill("UX")
+  await input.press("Enter")
+  await expect(tags).toHaveCount(5)
+  await input.press("Backspace")
+  await expect(tags).toHaveCount(4)
+  await expect(field.locator("[aria-live=polite]")).toHaveText("Đã xoá a")
+  // ← ở đầu ô đi vào nút xoá thẻ cuối; → ở thẻ cuối về ô.
+  await input.press("ArrowLeft")
+  await expect(field.getByRole("button", { name: "Xoá figma", exact: true })).toBeFocused()
+  await page.keyboard.press("ArrowLeft")
+  await expect(field.getByRole("button", { name: "Xoá nghiên cứu", exact: true })).toBeFocused()
+  await page.keyboard.press("ArrowRight")
+  await page.keyboard.press("ArrowRight")
+  await expect(input).toBeFocused()
+  // Bấm X: xoá và về ô.
+  await field.getByRole("button", { name: "Xoá UX", exact: true }).click()
+  await expect(tags).toHaveCount(3)
+  await expect(input).toBeFocused()
+})
+
+test("tag input: dán danh sách, thẻ sai, cao ô", async ({ page, context }) => {
+  await page.goto(PAGE)
+  const email = page.getByRole("textbox", { name: "Mời thành viên" })
+  await expect(page.getByRole("button", { name: "Xoá an@healing, giá trị không hợp lệ" })).toBeVisible()
+  await expect(email).toHaveAttribute("aria-invalid", "true")
+  await page.getByRole("button", { name: "Xoá an@healing, giá trị không hợp lệ" }).click()
+  await expect(email).not.toHaveAttribute("aria-invalid", "true")
+  await context.grantPermissions(["clipboard-read", "clipboard-write"])
+  await email.focus()
+  await page.evaluate(() => navigator.clipboard.writeText("a@b.vn, c@d.vn"))
+  await page.keyboard.press("ControlOrMeta+V")
+  await expect(page.locator("[data-slot=field]").filter({ has: email }).locator("[data-slot=tag]")).toHaveCount(4)
+  const box = (s: string) => page.getByRole("textbox", { name: `Nhãn (${s})` }).locator("xpath=ancestor::*[@data-slot='tag-input']")
+  expect((await box("xs").boundingBox())?.height).toBe(32)
+  expect((await box("lg").boundingBox())?.height).toBe(44)
+})

@@ -275,6 +275,10 @@ export const TREE_VIEW_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ["(không có)", "Thêm", "TreeView (role tree), TreeViewItem (treeitem lồng nhau), tự dựng theo W3C APG Tree view"],
 ]
 
+export const TAG_INPUT_SHADCN_MAP: readonly ShadcnMapRow[] = [
+  ["(không có)", "Thêm", "TagInput: nhập nhiều giá trị tự do thành Tag, theo Mantine TagsInput"],
+]
+
 export const TOGGLE_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ['<Toggle aria-label="In đậm"><BoldIcon /></Toggle>', '<Toggle icon={<TextBoldIcon />} accessibleLabel="In đậm" />', "Chỉ có icon: nút vuông, tự có tooltip (như Icon button)"],
   ['<Toggle size="sm">', '<Toggle size="sm">', "Có size xs, sm, md, lg như Button; shadcn sm, default, lg"],

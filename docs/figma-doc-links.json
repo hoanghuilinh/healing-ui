@@ -141,6 +141,7 @@
     { "id": "12451:566966", "name": "Tree view", "path": "/docs/components/tree-view" },
     { "id": "12450:557173", "name": ".Tree view item", "path": "/docs/components/tree-view" },
     { "id": "17170:1086", "name": "Rating scale", "path": "/docs/components/rating" },
-    { "id": "17169:1026", "name": ".Rating scale item", "path": "/docs/components/rating" }
+    { "id": "17169:1026", "name": ".Rating scale item", "path": "/docs/components/rating" },
+    { "id": "16820:2661", "name": "Tag input", "path": "/docs/components/tag-input" }
   ]
 }

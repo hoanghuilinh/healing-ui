@@ -155,6 +155,10 @@ const SAMPLES: Record<string, { name: string; jsx: string }> = {
     name: "TreeView, TreeViewItem",
     jsx: '<TreeView aria-label="Tệp"><TreeViewItem value="a" label="src"><TreeViewItem value="b" label="app.tsx" /></TreeViewItem></TreeView>',
   },
+  "tag-input": {
+    name: "TagInput",
+    jsx: '<TagInput aria-label="Nhãn" defaultValue={["a", "b"]} />',
+  },
   tag: {
     name: "Tag, TagGroup",
     jsx: '<TagGroup aria-label="Kỹ năng"><Tag>Figma</Tag><Tag count={3}>Thiết kế</Tag></TagGroup>',

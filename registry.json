@@ -1097,6 +1097,27 @@
       ]
     },
     {
+      "name": "tag-input",
+      "type": "registry:ui",
+      "title": "Tag input",
+      "description": "Ô nhập nhiều giá trị dạng thẻ: Enter hoặc dấu phẩy để thêm, dán danh sách, Backspace xoá thẻ cuối, validate, aria-live. size xs đến lg, variant inner, outer.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/tag"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/tag-input",
+      "files": [
+        {
+          "path": "registry/healing/ui/tag-input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "toggle",
       "type": "registry:ui",
       "title": "Toggle",
