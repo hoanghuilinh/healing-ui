@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 17/12/2026
 
+- **Separator** Stable (trang so Figma và code 2 hàng, khớp từng pixel, Claude tự duyệt theo A13): không đổi code. Từ đây mọi thay đổi ghi ở đây.
 - **Icon button** Stable (trang so Figma và code 8 hàng, Claude tự duyệt theo A13): không đổi code; Figma CS-115. Từ đây mọi thay đổi ghi ở đây.
 - **Spinner** Stable (trang so Figma và code 3 hàng, Claude tự duyệt theo A13): `dot-circle` vẽ lại theo Figma, vòng chấm tròn cách đều (cỡ chấm 4, 6, 8, 8 theo size) thay vòng liền. Từ đây mọi thay đổi ghi ở đây.
 - **Color picker** (Aligned, thêm không phá API, Claude tự duyệt theo A13): ô chọn định dạng HEX · RGB · HSL theo Figma .Color inputs (`formats`, `defaultFormat`); RGB, HSL là 3 ô số (↑ ↓ tăng giảm, Shift 10); giá trị phát ra vẫn là mã hex. `labels.format`, `labels.channels`. Hàm `hsvaToRgb`, `rgbToHsva`, `hsvaToHsl`, `hslToHsva` trong lib/color.ts. `variant="minimal"` theo Figma minimal-picker (rộng 312, không vùng màu, ô HEX có chấm màu).

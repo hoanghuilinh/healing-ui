@@ -43,7 +43,7 @@ export default function SeparatorPage() {
   return (
     <ComponentDoc
       slug="separator"
-      status="Aligned"
+      status="Stable"
       figmaNodeId="19170-207"
       description={
         <p>
