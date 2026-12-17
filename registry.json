@@ -1157,6 +1157,26 @@
       ]
     },
     {
+      "name": "carousel",
+      "type": "registry:ui",
+      "title": "Carousel",
+      "description": "Trình chiếu slide lướt ngang bằng CSS scroll-snap (không Embla): Carousel (size, loop, setApi), CarouselContent, CarouselItem, CarouselPrevious, CarouselNext, CarouselIndicators (dot, line, framed); theo W3C APG Carousel.",
+      "dependencies": [
+        "@healing-icons/react"
+      ],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/carousel",
+      "files": [
+        {
+          "path": "registry/healing/ui/carousel.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "toggle",
       "type": "registry:ui",
       "title": "Toggle",

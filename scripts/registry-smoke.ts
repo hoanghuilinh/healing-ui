@@ -167,6 +167,10 @@ const SAMPLES: Record<string, { name: string; jsx: string }> = {
     name: "Tour",
     jsx: '<Tour steps={[{ target: "#a", title: "Bước 1" }]} />',
   },
+  carousel: {
+    name: "Carousel, CarouselContent, CarouselIndicators, CarouselItem, CarouselNext, CarouselPrevious",
+    jsx: '<Carousel aria-label="Ảnh"><CarouselContent><CarouselItem>1</CarouselItem><CarouselItem>2</CarouselItem></CarouselContent><CarouselPrevious /><CarouselNext /><CarouselIndicators /></Carousel>',
+  },
   tag: {
     name: "Tag, TagGroup",
     jsx: '<TagGroup aria-label="Kỹ năng"><Tag>Figma</Tag><Tag count={3}>Thiết kế</Tag></TagGroup>',

@@ -144,6 +144,10 @@
     { "id": "17169:1026", "name": ".Rating scale item", "path": "/docs/components/rating" },
     { "id": "16820:2661", "name": "Tag input", "path": "/docs/components/tag-input" },
     { "id": "17018:4717", "name": "Resizable handle", "path": "/docs/components/resizable" },
-    { "id": "17018:4968", "name": "Tour", "path": "/docs/components/tour" }
+    { "id": "17018:4968", "name": "Tour", "path": "/docs/components/tour" },
+    { "id": "17010:24574", "name": "Carousel", "path": "/docs/components/carousel" },
+    { "id": "1253:237", "name": "Carousel image", "path": "/docs/components/carousel" },
+    { "id": "1111:38", "name": "Pagination dot group", "path": "/docs/components/carousel" },
+    { "id": "1111:1", "name": "Pagination dot indicator", "path": "/docs/components/carousel" }
   ]
 }

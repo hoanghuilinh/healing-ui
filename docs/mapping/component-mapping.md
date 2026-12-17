@@ -117,7 +117,7 @@ Viết tắt nguồn tên: **APG** (W3C ARIA Authoring Practices), **sc** (shadc
 | Tabs | Tabs | Tab list, Tab bar | Tab list 1118:69893 (96), Tab list (vertical) 1397:9880, Tab item 43:2412 (378), Tab divider 18257:18433 | `Tabs`, `TabsList`, `TabsTrigger`, `TabsBadge`, `TabsSeparator`, `TabsContent` | type 6, size 3, orientation | đổi tên | Tên pattern APG là Tabs; Tab list (vertical) là `orientation` (gộp) | APG Tabs, sc, M3, Ant | không | Đã có |
 | Breadcrumb | Breadcrumb | Breadcrumbs | Breadcrumbs 18272:392, Breadcrumb item 18272:898 | `Breadcrumb`, `BreadcrumbList`, `BreadcrumbItem`, `BreadcrumbLink`, `BreadcrumbPage`, `BreadcrumbSeparator`, `BreadcrumbEllipsis` | type 4 | đổi tên | APG và sc số ít | APG Breadcrumb, sc, Ant | Link, Menu | Đã có |
 | Pagination | Pagination | | Pagination 1115:68622 (52), Pagination compact 18798:1694, Pagination item 18798:1320 | `Pagination`, `PaginationContent`, `PaginationItem`, `PaginationLink`, `PaginationPrevious`, `PaginationNext`, `PaginationEllipsis` | type 6, shape 2 | khớp | Pagination compact là variant (gộp) | sc, Ant | Button | Đã có |
-| (không có) | Carousel indicators | Pagination dots | Pagination dot group 1111:38, Pagination dot indicator 1111:1 | | style 2 | gộp | Chấm chuyển slide là phần con của Carousel (APG Carousel "slide picker"), không phải phân trang | APG Carousel | Carousel | P3 |
+| (không có) | Carousel indicators | Pagination dots | Pagination dot group 1111:38, Pagination dot indicator 1111:1 | | style 2 | gộp | Chấm chuyển slide là phần con của Carousel (APG Carousel "slide picker"), không phải phân trang | APG Carousel | Carousel | Đã có |
 | (không có) | Steps | Stepper, Progress steps, Wizard | Progress steps 16828:2473 (layout 6), Progress step icon, Progress step, Progress step connector | `Steps`, `Step` | layout 6, type 5 | đổi tên | "Stepper" ở HIG là nút tăng giảm số: dễ nhầm. "Steps" (Ant) ngắn, đúng nghĩa | Ant Steps, M2 Stepper | Progress | Đã có |
 | (không có) | Tree view | Tree | Tree view 12451:566966 | `TreeView`, `TreeViewItem` | type 2 | khớp | APG Tree view. Code 17/12/2026 (Claude tự duyệt theo A13): tự dựng (Base UI chưa có Tree); kéo thả để sau | APG | Collapsible | Đã có |
 
@@ -200,7 +200,7 @@ Viết tắt nguồn tên: **APG** (W3C ARIA Authoring Practices), **sc** (shadc
 | shadcn | Healing đề xuất | Alias | Figma hiện tại | Phần con | Biến thể | Trạng thái | Lý do | Nguồn | Phụ thuộc | Ưu tiên |
 |---|---|---|---|---|---|---|---|---|---|---|
 | Aspect Ratio | Aspect ratio | Image ratio | Image ratio 15237:8467 (ratio 6) | `AspectRatio` | ratio 6 | đổi tên | Tên CSS và sc | sc, CSS | không | Đã có |
-| Carousel | Carousel | Slider (ảnh) | Carousel 17010:24574, Carousel image 1253:237 | `Carousel`, `CarouselContent`, `CarouselItem`, `CarouselPrevious`, `CarouselNext` | controls 3 | khớp | APG Carousel; thêm phần chấm (Carousel indicators) | APG, sc | Icon button | P3 |
+| Carousel | Carousel | Slider (ảnh) | Carousel 17010:24574, Carousel image 1253:237 | `Carousel`, `CarouselContent`, `CarouselItem`, `CarouselPrevious`, `CarouselNext` | controls 3 | khớp | APG Carousel; thêm phần chấm (Carousel indicators). Code 17/12/2026 (Claude tự duyệt theo A13): CSS scroll-snap, không thêm Embla | APG, sc | Icon button | Đã có |
 | (không có) | Video player, Audio player | | Video player 9264:576771, Video action 13400:687, Audio waveform 15448:12426 | | | khớp | Riêng Healing, ít dùng | Figma | Slider, Icon button | Sau |
 
 ## 10. AI Elements (cụm riêng trên sidebar)

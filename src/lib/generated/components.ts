@@ -323,7 +323,7 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     ],
     "category": "Media",
     "group": "components",
-    "hasPage": false
+    "hasPage": true
   },
   {
     "name": "Chain of thought",

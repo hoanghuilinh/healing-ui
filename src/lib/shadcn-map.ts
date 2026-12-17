@@ -289,6 +289,13 @@ export const TOUR_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ["(không có)", "Thêm", "Tour: chuỗi khung gợi ý neo vào phần tử, API steps như Ant Design Tour, dựng trên Base UI Popover"],
 ]
 
+export const CAROUSEL_SHADCN_MAP: readonly ShadcnMapRow[] = [
+  ["<Carousel opts orientation setApi plugins>", "Khác có lý do", "Không dùng Embla (CSS scroll-snap); opts thay bằng loop; chưa có vertical, plugins; thêm size, labels"],
+  ["<CarouselContent> <CarouselItem>", "Giống", "Slide tự có tên \"2 of 5\" theo APG"],
+  ["<CarouselPrevious> <CarouselNext>", "Khác có lý do", "Nằm trong vùng hiển thị (Figma); ở đầu, cuối dùng aria-disabled để giữ focus"],
+  ["(không có)", "Thêm", "CarouselIndicators: chấm hoặc vạch, framed (Figma Pagination dot group)"],
+]
+
 export const TOGGLE_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ['<Toggle aria-label="In đậm"><BoldIcon /></Toggle>', '<Toggle icon={<TextBoldIcon />} accessibleLabel="In đậm" />', "Chỉ có icon: nút vuông, tự có tooltip (như Icon button)"],
   ['<Toggle size="sm">', '<Toggle size="sm">', "Có size xs, sm, md, lg như Button; shadcn sm, default, lg"],

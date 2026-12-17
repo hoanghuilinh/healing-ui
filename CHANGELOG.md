@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 17/12/2026
 
+- **Carousel** Aligned (`@healing/carousel`, Claude tự duyệt theo A13): CSS scroll-snap, không thêm Embla; `Carousel` (`size`, `loop`, `labels`, `onSelect`, `setApi`), `CarouselContent`, `CarouselItem`, `CarouselPrevious`, `CarouselNext` (aria-disabled ở đầu, cuối), `CarouselIndicators` (`variant` dot, line; `framed`; nút 24 × 24). Theo W3C APG Carousel, không tự chạy. Figma CS-111.
 - **Tour** Aligned (`@healing/tour`, Claude tự duyệt theo A13): chuỗi khung gợi ý neo vào phần tử (Base UI Popover, Positioner `anchor`): `steps` { target, title, description, image, side }, `open`, `step`, `onFinish`, `labels`, `showStep`, `showClose`, `showSkip`, `arrow`; focus vào Next, Esc hoặc Skip trả focus về đích, bấm ra ngoài không đóng, aria-live đọc bước. Figma CS-110.
 - **Resizable** Aligned (`@healing/resizable`, Claude tự duyệt theo A13): tự dựng theo W3C APG Window splitter (không thêm react-resizable-panels): `ResizablePanelGroup` (`direction`, `onLayout`), `ResizablePanel` (`defaultSize`, `minSize`, `maxSize`, `collapsible`), `ResizableHandle` (`withHandle` mặc định true, `step`; kéo, ← →, Home, End, Enter). Figma CS-109.
 - **Tag input** Aligned (`@healing/tag-input`, Claude tự duyệt theo A13): `TagInput` (`value`, `size` xs đến lg, `variant` inner, outer, `validate`, `allowDuplicates`, `max`, `invalid`, `trailing`); Enter, dấu phẩy, dán danh sách, Backspace, mũi tên qua nút xoá, aria-live. Layout multi-line để sau. Figma CS-108.
