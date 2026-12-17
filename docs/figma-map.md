@@ -169,8 +169,8 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
-| 7 | Segmented control | [18271:273](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18271-273) | registry/healing/ui/segmented-control.tsx | Xong ([bảng](mapping/segmented-control.md)) | Chưa | Xong | Aligned | Base UI RadioGroup; showLabel là Label + aria-labelledby |
-| 7 | Segmented control item | [15671:161](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=15671-161) | registry/healing/ui/segmented-control.tsx | Xong ([bảng](mapping/segmented-control.md)) | Chưa | Xong | Aligned | SegmentedControlItem; selected là value của nhóm |
+| 7 | Segmented control | [18271:273](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18271-273) | registry/healing/ui/segmented-control.tsx | Xong ([bảng](mapping/segmented-control.md)) | Xong (dòng Code có sẵn) | Xong | Stable | Base UI RadioGroup; showLabel là Label + aria-labelledby; trang so 6qUbQoTxXFeXPpwBSSJnxz |
+| 7 | Segmented control item | [15671:161](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=15671-161) | registry/healing/ui/segmented-control.tsx | Xong ([bảng](mapping/segmented-control.md)) | Xong (dòng Code có sẵn) | Xong | Stable | SegmentedControlItem; selected là value của nhóm |
 
 ### Trang Date picker ([1143:85678](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1143-85678))
 

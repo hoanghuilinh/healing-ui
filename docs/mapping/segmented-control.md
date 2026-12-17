@@ -31,3 +31,7 @@
 - Không theo shadcn vì shadcn không có; tách khỏi Toggle group (aria-pressed, nhiều giá trị) và Tabs (chuyển khung nội dung) theo luật A1b (khác vai trò ARIA).
 - Mục mặc định flex-1 với min 80: rãnh ôm nội dung thì mục ôm chữ; rãnh w-full thì chia đều (Figma đặt Fill cho cả hai).
 - overlay hover, selected dùng token đầy đủ (Figma thêm opacity 0.7, 0.8 trên fill); lệch rất nhỏ.
+
+## Lên Stable (17/12/2026)
+
+Trang so Figma và code (3 type × 4 size): https://claude.ai/artifact/6qUbQoTxXFeXPpwBSSJnxz. Khớp, không đổi code; overlay-light trên nền trắng gần như không thấy (lớp trong mờ), xem thêm trên nền ảnh ở trang docs. Claude tự duyệt theo A13.

@@ -1,0 +1,83 @@
+{
+ "component": "Segmented control",
+ "figmaSet": "18271:273",
+ "rows": [
+  {
+   "id": "default",
+   "label": "default, xs sm md lg",
+   "note": "Khớp khung, cỡ 32 đến 44, mục chọn nền trắng có viền và bóng; lệch còn lại chỉ ở khử răng cưa chữ.",
+   "variants": [
+    {
+     "size": "xs",
+     "type": "default"
+    },
+    {
+     "size": "sm",
+     "type": "default"
+    },
+    {
+     "size": "md",
+     "type": "default"
+    },
+    {
+     "size": "lg",
+     "type": "default"
+    }
+   ]
+  },
+  {
+   "id": "overlay",
+   "label": "overlay, xs sm md lg",
+   "note": "Khớp màu rãnh tối, mục chọn sáng, chữ trắng. Nền trắng của khung so không thể hiện blur (xem mục hiệu ứng).",
+   "variants": [
+    {
+     "size": "xs",
+     "type": "overlay"
+    },
+    {
+     "size": "sm",
+     "type": "overlay"
+    },
+    {
+     "size": "md",
+     "type": "overlay"
+    },
+    {
+     "size": "lg",
+     "type": "overlay"
+    }
+   ]
+  },
+  {
+   "id": "overlay-light",
+   "label": "overlay-light, xs sm md lg",
+   "note": "Khớp: rãnh và mục chọn trong mờ nên trên nền trắng gần như không thấy; lệch nhỏ ở độ sáng mục chọn do lớp trong mờ chồng nhau. Xem trên nền ảnh ở trang docs.",
+   "variants": [
+    {
+     "size": "xs",
+     "type": "overlay-light"
+    },
+    {
+     "size": "sm",
+     "type": "overlay-light"
+    },
+    {
+     "size": "md",
+     "type": "overlay-light"
+    },
+    {
+     "size": "lg",
+     "type": "overlay-light"
+    }
+   ]
+  }
+ ],
+ "effects": [
+  {
+   "id": "backdrop-blur",
+   "label": "blur nền của overlay, overlay-light",
+   "note": "Code: backdrop-blur-lg (12 px) trên rãnh. Khung so nền trắng nên không thấy blur; xem trên nền ảnh ở trang docs."
+  }
+ ],
+ "questions": []
+}

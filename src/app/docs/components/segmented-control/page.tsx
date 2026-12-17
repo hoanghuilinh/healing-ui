@@ -63,7 +63,7 @@ export default function SegmentedControlPage() {
   return (
     <ComponentDoc
       slug="segmented-control"
-      status="Aligned"
+      status="Stable"
       figmaNodeId="18271-273"
       description={
         <p>
