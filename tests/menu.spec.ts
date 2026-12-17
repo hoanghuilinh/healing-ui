@@ -116,3 +116,20 @@ test("menu: khung cao tối đa 320 rồi cuộn (Figma Menu slot)", async ({ pa
   await expect(menu).toBeVisible()
   expect(await menu.evaluate((m) => [getComputedStyle(m).maxHeight, getComputedStyle(m).overflowY])).toEqual(["320px", "auto"])
 })
+
+test("menu: MenuAccountItem là menuitemradio, cao 60 (đệm 2 + 56), chọn đổi aria-checked và vòng radio", async ({ page }) => {
+  await page.goto(PAGE)
+  await page.getByRole("button", { name: "Đổi tài khoản" }).click()
+  const linh = page.getByRole("menuitemradio", { name: /Hoàng Linh/ })
+  const studio = page.getByRole("menuitemradio", { name: /Healing Studio/ })
+  await expect(linh).toHaveAttribute("aria-checked", "true")
+  const h = await studio.evaluate((e) => {
+    const r = e.getBoundingClientRect()
+    const cs = getComputedStyle(e)
+    return r.height + parseFloat(cs.marginTop) + parseFloat(cs.marginBottom)
+  })
+  expect(h).toBe(60)
+  await studio.click()
+  await expect(studio).toHaveAttribute("aria-checked", "true")
+  await expect(linh).toHaveAttribute("aria-checked", "false")
+})

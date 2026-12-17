@@ -184,6 +184,45 @@ function MenuRadioItem({ description, className, children, ...props }: MenuRadio
   )
 }
 
+type MenuAccountItemProps = Omit<MenuPrimitive.RadioItem.Props, "children"> & {
+  /** Avatar 40 (size lg) bên trái. */
+  avatar: React.ReactNode
+  /** Tên tài khoản: Text sm Semibold text-primary. */
+  name: React.ReactNode
+  /** Dòng phụ (email): Text sm text-tertiary. */
+  email?: React.ReactNode
+}
+
+/**
+ * Dòng chọn tài khoản (Figma Dropdown account list item): đặt trong MenuRadioGroup, value là id tài khoản.
+ * menuitemradio có aria-checked; tên đọc là tên + email. Đệm 8, bo sm, avatar, chữ, vòng radio cách nhau 6;
+ * vòng radio 16 ở góc trên phải, chọn thì nền brand-control và chấm trắng như Radio.
+ */
+function MenuAccountItem({ avatar, name, email, className, ...props }: MenuAccountItemProps) {
+  return (
+    <MenuPrimitive.RadioItem
+      data-slot="menu-account-item"
+      className={cn(itemBase, "my-xxs flex-nowrap items-start gap-x-sm p-md font-normal", className)}
+      {...props}
+    >
+      {avatar}
+      <span className="flex min-w-0 flex-1 flex-col self-center">
+        <span className="truncate font-semibold text-primary">{name}</span>
+        {email != null ? <span className="truncate text-tertiary">{email}</span> : null}
+      </span>
+      <span
+        aria-hidden="true"
+        className={cn(
+          "mt-xxs flex size-4 shrink-0 items-center justify-center rounded-full bg-primary inset-ring inset-ring-(--color-border-control)",
+          "group-data-checked/menu-item:bg-brand-control group-data-checked/menu-item:shadow-xs-skeuomorphic group-data-checked/menu-item:inset-ring-0"
+        )}
+      >
+        <span className="hidden size-1.5 rounded-full bg-fg-on-brand-control group-data-checked/menu-item:block" />
+      </span>
+    </MenuPrimitive.RadioItem>
+  )
+}
+
 /** Nhóm dòng có tên (MenuLabel bên trong). */
 function MenuGroup({ className, ...props }: MenuPrimitive.Group.Props) {
   return <MenuPrimitive.Group data-slot="menu-group" className={cn("flex flex-col", className)} {...props} />
@@ -292,6 +331,7 @@ function MenuSubContent({ side = "right", align = "start", sideOffset = 2, align
 
 export {
   Menu,
+  MenuAccountItem,
   MENU_CONTENT_CLASS,
   MenuCheckboxItem,
   MenuContent,
@@ -309,4 +349,4 @@ export {
   MenuSubTrigger,
   MenuTrigger,
 }
-export type { MenuContentProps, MenuItemProps, MenuProps, MenuSize }
+export type { MenuAccountItemProps, MenuContentProps, MenuItemProps, MenuProps, MenuSize }
