@@ -3,6 +3,8 @@ import { notFound } from "next/navigation"
 
 import { BLOCKS } from "@/lib/blocks"
 import Settings01 from "@/registry/healing/blocks/settings-01/page"
+import Cta01 from "@/registry/healing/blocks/cta-01/page"
+import Cta02 from "@/registry/healing/blocks/cta-02/page"
 import NotFound01 from "@/registry/healing/blocks/not-found-01/page"
 import NotFound02 from "@/registry/healing/blocks/not-found-02/page"
 import AppShell01 from "@/registry/healing/blocks/app-shell-01/page"
@@ -24,6 +26,8 @@ const BLOCK_PAGES: Record<string, React.ComponentType> = {
   "sign-up-01": SignUp01,
   "forgot-password-01": ForgotPassword01,
   "email-verification-01": EmailVerification01,
+  "cta-01": Cta01,
+  "cta-02": Cta02,
   "not-found-01": NotFound01,
   "not-found-02": NotFound02,
   "app-shell-01": AppShell01,
