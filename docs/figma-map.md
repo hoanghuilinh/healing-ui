@@ -427,7 +427,7 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
-| 7 | Code block | [1234:243](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1234-243) | registry/healing/ui/code-block.tsx | Xong ([bảng](mapping/code-block.md)) | Xong (CS-085: dòng Code) | Xong | Aligned | Đổi tên từ Code snippet; CodeBlock (horizontal, vertical), CodeBlockTabs; tô cú pháp nhẹ không thư viện |
+| 7 | Code block | [1234:243](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1234-243) | registry/healing/ui/code-block.tsx | Xong ([bảng](mapping/code-block.md)) | Xong (CS-085: dòng Code) | Xong | Stable | Đổi tên từ Code snippet; CodeBlock (horizontal, vertical), CodeBlockTabs; tô cú pháp nhẹ không thư viện; trang so https://claude.ai/artifact/RJ1hH5Dqth71FgmqrW16Qk |
 
 ### Trang Filter ([12206:572286](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=12206-572286))
 
