@@ -1,0 +1,29 @@
+{
+ "component": "Color picker",
+ "figmaSet": "12423:52680",
+ "rows": [
+  {
+   "id": "solid",
+   "label": "type=solid-color (showTabs=false)",
+   "note": "Rộng 320, đệm 20, bo 16, các khối cách 16; vùng màu 280 vuông bo 8; nút hút màu 36 cạnh hai thanh cao 12 cách 12; ô định dạng + HEX + %; hàng Saved: tiêu đề 14/600, Link Add, ô màu 20 cách 8, ô chọn có vòng brand. Figma có nút X góc trên (khung tạm ẩn): code để nút đóng cho khung chứa (Popover của Color input). Figma ghi HEX 7F56D9 nhưng tay nắm và ô chọn là 155DFC: code dùng 155DFC.",
+   "props": {
+    "showTabs": false
+   },
+   "variants": [
+    {
+     "type": "solid-color"
+    }
+   ]
+  },
+  {
+   "id": "minimal",
+   "label": "type=minimal-picker",
+   "note": "Rộng 312, đệm 16, bo 12; không vùng màu, không ô định dạng; ô HEX có chấm màu và ô %.",
+   "variants": [
+    {
+     "type": "minimal-picker"
+    }
+   ]
+  }
+ ]
+}

@@ -104,7 +104,7 @@ test("color-picker: đổi định dạng RGB, HSL; gõ kênh đổi màu", asyn
   await light.fill("100")
   await light.press("Enter")
   await format.selectOption("hex")
-  await expect(hexOf()).toHaveValue("#FFFFFF")
+  await expect(hexOf()).toHaveValue("FFFFFF")
 })
 
 test("color-picker minimal: không vùng màu, rộng 312, hue và ô HEX vẫn chạy", async ({ page }) => {
@@ -120,5 +120,31 @@ test("color-picker minimal: không vùng màu, rộng 312, hue và ô HEX vẫn 
   const hex = picker.getByRole("textbox", { name: "Hex color" })
   await hex.fill("#000000")
   await hex.press("Enter")
-  await expect(hex).toHaveValue("#000000")
+  await expect(hex).toHaveValue("000000")
+})
+
+test("color-picker Stable: ô định dạng 72 tách riêng cách 12, mã không có #, vòng chọn fg-primary, minimal bo 12", async ({ page }) => {
+  await page.goto("/docs/components/color-picker")
+  const picker = page.locator("[data-slot=color-picker][data-variant=default]").first()
+  const format = picker.getByRole("combobox")
+  await expect(format).toHaveText(/Hex/)
+  const fbox = (await format.boundingBox())!
+  const hex = picker.getByRole("textbox", { name: "Hex color" })
+  await expect(hex).toHaveValue(/^[0-9A-F]{6}$/)
+  expect(fbox.width).toBe(72)
+  const group = (await hex.locator("xpath=..").boundingBox())!
+  expect(Math.round(group.x - (fbox.x + fbox.width))).toBe(12)
+  await picker.getByRole("radio").first().click()
+  const ring = await picker.getByRole("radio").first().evaluate((el) => {
+    const sw = el.querySelector("[data-slot=color-swatch]")!
+    const probe = document.createElement("span")
+    probe.className = "text-fg-primary"
+    document.body.append(probe)
+    const fg = getComputedStyle(probe).color
+    probe.remove()
+    return { shadow: getComputedStyle(sw).boxShadow, fg }
+  })
+  expect(ring.shadow).toContain(ring.fg)
+  const minimal = page.locator("[data-slot=color-picker][data-variant=minimal]")
+  await expect(minimal).toHaveCSS("border-top-left-radius", "12px")
 })

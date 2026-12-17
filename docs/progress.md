@@ -4,10 +4,11 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 
 ## Đang chạy
 
-- Đang gộp chuỗi PR: #118 đến #206 đã merge; #207 Tour lên Stable gộp main, chờ CI.
+- Đang gộp chuỗi PR: #118 đến #207 đã merge; #208 Color picker lên Stable gộp main, chờ CI.
 
 ## Chuỗi đã xong
 
+- 17/12/2026: #207 Tour lên Stable Aligned.
 - 17/12/2026: #206 Tag input Aligned.
 - 17/12/2026: #205 Time picker Aligned.
 - 17/12/2026: #204 Toolbar Aligned.

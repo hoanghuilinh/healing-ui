@@ -70,6 +70,8 @@ function Handle({ color, style }: { color: string; style: React.CSSProperties })
 }
 
 const FOCUS = "outline-none focus-visible:shadow-focus-ring"
+// Khung ô nhập (Figma border-control): focus bên trong thì viền brand 2.
+const CONTROL = "inset-ring inset-ring-(--color-border-control) has-focus-visible:inset-ring-2 has-focus-visible:inset-ring-(--color-border-brand)"
 
 type DragHandler = (x: number, y: number) => void
 
@@ -157,7 +159,7 @@ type ColorPickerProps = Omit<React.ComponentProps<"div">, "defaultValue" | "onCh
   variant?: "default" | "minimal"
 }
 
-const FORMAT_LABEL: Record<ColorFormat, string> = { hex: "HEX", rgb: "RGB", hsl: "HSL" }
+const FORMAT_LABEL: Record<ColorFormat, string> = { hex: "Hex", rgb: "RGB", hsl: "HSL" }
 const CHANNEL_MAX: Record<"rgb" | "hsl", [number, number, number]> = { rgb: [255, 255, 255], hsl: [360, 100, 100] }
 
 /** Ô số của một kênh: gõ tự do, Enter hoặc rời ô thì kiểm và áp; ↑ ↓ tăng giảm 1 (Shift 10). */
@@ -298,7 +300,8 @@ function ColorPicker({
       className={cn(
         "flex max-w-full flex-col gap-2xl text-sm",
         minimal ? "w-78" : "w-80",
-        !bare && "rounded-2xl bg-primary shadow-lg inset-ring inset-ring-(--color-border-secondary-alt)",
+        !bare && "bg-primary shadow-lg inset-ring inset-ring-(--color-border-secondary-alt)",
+        !bare && (minimal ? "rounded-xl" : "rounded-2xl"),
         !bare && (minimal ? "p-2xl" : "p-3xl"),
         className
       )}
@@ -399,18 +402,15 @@ function ColorPicker({
         </div>
       </div>
 
-      <div data-slot="color-picker-inputs" className="flex h-9 rounded-md bg-primary shadow-xs inset-ring inset-ring-(--color-border-control) has-focus-visible:inset-ring-2 has-focus-visible:inset-ring-(--color-border-brand)">
-        {minimal ? (
-          <span className="flex items-center pl-lg">
-            <ColorSwatch color={hex} className="size-4" />
-          </span>
-        ) : formatOptions.length > 1 ? (
-          <span className="relative flex shrink-0 items-center border-r border-(--color-border-control)">
+      {/* Figma .Color inputs: ô chọn định dạng rộng 72 tách riêng, cách nhóm ô mã 12. */}
+      <div data-slot="color-picker-inputs" className="flex gap-xl">
+        {!minimal && formatOptions.length > 1 ? (
+          <span className={cn("relative flex h-9 w-18 shrink-0 items-center rounded-md bg-primary shadow-xs", CONTROL)}>
             <select
               aria-label={labels.format}
               value={format}
               onChange={(e) => setFormat(e.target.value as ColorFormat)}
-              className="h-full cursor-pointer appearance-none rounded-l-md bg-transparent pr-4xl pl-lg text-sm font-medium text-secondary outline-none"
+              className="size-full cursor-pointer appearance-none rounded-md bg-transparent pr-4xl pl-xl text-sm font-medium text-secondary outline-none"
             >
               {formatOptions.map((f) => (
                 <option key={f} value={f}>
@@ -418,70 +418,78 @@ function ColorPicker({
                 </option>
               ))}
             </select>
-            <ChevronDownIcon aria-hidden className="pointer-events-none absolute right-xs size-4 text-fg-quaternary" />
+            <ChevronDownIcon aria-hidden className="pointer-events-none absolute right-lg size-4 text-fg-quaternary" />
           </span>
-        ) : (
-          <span aria-hidden className="flex items-center pl-lg text-sm font-medium text-tertiary">
-            {FORMAT_LABEL[format]}
-          </span>
-        )}
-        {format === "hex" ? (
-          <input
-            aria-label={labels.hex}
-            spellCheck={false}
-            autoComplete="off"
-            value={hexDraft ?? hsvaToHex(hsva, false)}
-            onChange={(e) => setHexDraft(e.target.value)}
-            onBlur={() => {
-              const next = hexDraft !== null ? normalizeHex(hexDraft) : null
-              if (next) update({ ...hexToHsva(next), a: next.length === 9 ? hexToHsva(next).a : hsva.a })
-              setHexDraft(null)
-            }}
-            onKeyDown={(e) => {
-              if (e.key === "Enter") e.currentTarget.blur()
-            }}
-            className="min-w-0 flex-1 bg-transparent px-lg text-sm text-primary uppercase tabular-nums outline-none"
-          />
-        ) : (
-          <span data-slot="color-picker-channels" className="flex min-w-0 flex-1 items-center">
-            {(format === "rgb" ? hsvaToRgb(hsva) : hsvaToHsl(hsva)).map((n, i, all) => (
-              <ChannelInput
-                key={`${format}-${i}`}
-                label={labels.channels[format][i]}
-                value={n}
-                max={CHANNEL_MAX[format][i]}
-                onCommit={(next) => {
-                  const values = [...all] as [number, number, number]
-                  values[i] = next
-                  const c = format === "rgb" ? rgbToHsva(values, hsva.a) : hslToHsva(values, hsva.a)
-                  // Màu xám (S = 0) hoặc đen: giữ hue đang có để thanh hue không nhảy.
-                  update({ ...c, h: c.s === 0 || c.v === 0 ? hsva.h : c.h })
-                }}
-              />
-            ))}
-          </span>
-        )}
-        {alpha ? (
-          <span className="flex w-16 shrink-0 items-center border-l border-(--color-border-control) pr-lg">
+        ) : null}
+        <div className={cn("flex h-9 min-w-0 flex-1 rounded-md bg-primary shadow-xs", CONTROL)}>
+          {/* Figma: ô Hex có chấm màu 16 phía trước (cả bản đầy đủ và minimal). */}
+          {minimal || (formatOptions.length > 1 && format === "hex") ? (
+            <span className="flex items-center pl-lg">
+              <ColorSwatch color={hex} className="size-4" />
+            </span>
+          ) : formatOptions.length > 1 ? null : (
+            <span aria-hidden className="flex items-center pl-lg text-sm font-medium text-tertiary">
+              {FORMAT_LABEL[format]}
+            </span>
+          )}
+          {format === "hex" ? (
             <input
-              aria-label={labels.alphaInput}
-              inputMode="numeric"
-              value={alphaDraft ?? String(Math.round(hsva.a * 100))}
-              onChange={(e) => setAlphaDraft(e.target.value.replace(/[^0-9]/g, "").slice(0, 3))}
+              aria-label={labels.hex}
+              spellCheck={false}
+              autoComplete="off"
+              value={hexDraft ?? hsvaToHex(hsva, false).slice(1)}
+              onChange={(e) => setHexDraft(e.target.value)}
               onBlur={() => {
-                if (alphaDraft !== null && alphaDraft !== "") update({ a: clamp(Number(alphaDraft) / 100) })
-                setAlphaDraft(null)
+                const next = hexDraft !== null ? normalizeHex(hexDraft) : null
+                if (next) update({ ...hexToHsva(next), a: next.length === 9 ? hexToHsva(next).a : hsva.a })
+                setHexDraft(null)
               }}
               onKeyDown={(e) => {
                 if (e.key === "Enter") e.currentTarget.blur()
               }}
-              className="w-full min-w-0 bg-transparent pl-lg text-right text-sm text-primary tabular-nums outline-none"
+              className="min-w-0 flex-1 bg-transparent px-lg text-sm text-primary uppercase tabular-nums outline-none"
             />
-            <span aria-hidden className="pl-xxs text-sm text-tertiary">
-              %
+          ) : (
+            <span data-slot="color-picker-channels" className="flex min-w-0 flex-1 items-center">
+              {(format === "rgb" ? hsvaToRgb(hsva) : hsvaToHsl(hsva)).map((n, i, all) => (
+                <ChannelInput
+                  key={`${format}-${i}`}
+                  label={labels.channels[format][i]}
+                  value={n}
+                  max={CHANNEL_MAX[format][i]}
+                  onCommit={(next) => {
+                    const values = [...all] as [number, number, number]
+                    values[i] = next
+                    const c = format === "rgb" ? rgbToHsva(values, hsva.a) : hslToHsva(values, hsva.a)
+                    // Màu xám (S = 0) hoặc đen: giữ hue đang có để thanh hue không nhảy.
+                    update({ ...c, h: c.s === 0 || c.v === 0 ? hsva.h : c.h })
+                  }}
+                />
+              ))}
             </span>
-          </span>
-        ) : null}
+          )}
+          {alpha ? (
+            <span className="flex w-14 shrink-0 items-center border-l border-(--color-border-control) pr-lg">
+              <input
+                aria-label={labels.alphaInput}
+                inputMode="numeric"
+                value={alphaDraft ?? String(Math.round(hsva.a * 100))}
+                onChange={(e) => setAlphaDraft(e.target.value.replace(/[^0-9]/g, "").slice(0, 3))}
+                onBlur={() => {
+                  if (alphaDraft !== null && alphaDraft !== "") update({ a: clamp(Number(alphaDraft) / 100) })
+                  setAlphaDraft(null)
+                }}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter") e.currentTarget.blur()
+                }}
+                className="w-full min-w-0 bg-transparent pl-lg text-right text-sm text-primary tabular-nums outline-none"
+              />
+              <span aria-hidden className="text-sm text-tertiary">
+                %
+              </span>
+            </span>
+          ) : null}
+        </div>
       </div>
 
       {swatches?.length ? (
@@ -510,7 +518,7 @@ function ColorPicker({
                   value={color}
                   aria-label={name}
                   className={cn(
-                    "flex size-6 items-center justify-center rounded-full data-checked:[&>[data-slot=color-swatch]]:shadow-[0_0_0_2px_var(--color-bg-primary),0_0_0_4px_var(--color-fg-brand-primary)]",
+                    "flex size-6 items-center justify-center rounded-full data-checked:[&>[data-slot=color-swatch]]:shadow-[0_0_0_2px_var(--color-bg-primary),0_0_0_4px_var(--color-fg-primary)]",
                     FOCUS
                   )}
                 >
