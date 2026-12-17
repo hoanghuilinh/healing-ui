@@ -234,6 +234,14 @@ export const NAVIGATION_MENU_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ["<NavigationMenuIndicator />", "(không có)", "Figma không có mũi tên chỉ mục"],
 ]
 
+export const SIDEBAR_SHADCN_MAP: readonly ShadcnMapRow[] = [
+  ['<Sidebar variant="sidebar">', '<Sidebar variant="flush">', "Tên theo Figma style; floating giữ; không có inset"],
+  ['<Sidebar collapsible="offcanvas">', '<Sidebar collapsible="icon">', "Figma chỉ có slim (rail icon); mặc định icon"],
+  ["<SidebarGroup><SidebarGroupLabel /><SidebarGroupAction /><SidebarGroupContent /></SidebarGroup>", "<SidebarGroup><SidebarGroupLabel action={…} /><SidebarMenu /></SidebarGroup>", "Nút của nhóm là action của tên nhóm (Nav section header)"],
+  ['<SidebarMenuButton asChild isActive><a href="/">…</a></SidebarMenuButton>', '<SidebarMenuButton render={<a href="/" />} isActive>…</SidebarMenuButton>', "Base UI dùng render; liên kết active ra aria-current"],
+  ["<SidebarRail />, <SidebarInput />, <SidebarMenuSkeleton />", "(không có)", "Figma không có"],
+]
+
 export const TOGGLE_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ['<Toggle aria-label="In đậm"><BoldIcon /></Toggle>', '<Toggle icon={<TextBoldIcon />} accessibleLabel="In đậm" />', "Chỉ có icon: nút vuông, tự có tooltip (như Icon button)"],
   ['<Toggle size="sm">', '<Toggle size="sm">', "Có size xs, sm, md, lg như Button; shadcn sm, default, lg"],

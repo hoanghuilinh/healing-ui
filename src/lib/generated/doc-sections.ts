@@ -4504,6 +4504,78 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Band"
   },
   {
+    "page": "Sidebar",
+    "href": "/docs/components/sidebar",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Sidebar",
+    "href": "/docs/components/sidebar",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Sidebar",
+    "href": "/docs/components/sidebar",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Sidebar",
+    "href": "/docs/components/sidebar",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Sidebar",
+    "href": "/docs/components/sidebar",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Sidebar",
+    "href": "/docs/components/sidebar",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Sidebar",
+    "href": "/docs/components/sidebar",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Sidebar",
+    "href": "/docs/components/sidebar",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Sidebar",
+    "href": "/docs/components/sidebar",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Sidebar",
+    "href": "/docs/components/sidebar",
+    "id": "default",
+    "title": "Mặc định"
+  },
+  {
+    "page": "Sidebar",
+    "href": "/docs/components/sidebar",
+    "id": "sections",
+    "title": "Nhóm có tên, floating"
+  },
+  {
+    "page": "Sidebar",
+    "href": "/docs/components/sidebar",
+    "id": "slim",
+    "title": "Thu gọn"
+  },
+  {
     "page": "Skeleton",
     "href": "/docs/components/skeleton",
     "id": "installation",

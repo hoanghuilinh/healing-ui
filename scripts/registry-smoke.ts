@@ -119,6 +119,10 @@ const SAMPLES: Record<string, { name: string; jsx: string }> = {
     name: "NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMenuLink, NavigationMenuList, NavigationMenuTrigger",
     jsx: '<NavigationMenu aria-label="Chính"><NavigationMenuList><NavigationMenuItem><NavigationMenuLink href="/" active>Trang chủ</NavigationMenuLink></NavigationMenuItem><NavigationMenuItem><NavigationMenuTrigger>Sản phẩm</NavigationMenuTrigger><NavigationMenuContent><NavigationMenuLink href="/a" description="Mô tả">Phân tích</NavigationMenuLink></NavigationMenuContent></NavigationMenuItem></NavigationMenuList></NavigationMenu>',
   },
+  sidebar: {
+    name: "Sidebar, SidebarContent, SidebarInset, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarProvider, SidebarTrigger",
+    jsx: '<SidebarProvider><Sidebar><SidebarContent><SidebarMenu><SidebarMenuItem><SidebarMenuButton isActive><span>Tổng quan</span></SidebarMenuButton></SidebarMenuItem></SidebarMenu></SidebarContent></Sidebar><SidebarInset><SidebarTrigger /></SidebarInset></SidebarProvider>',
+  },
   tag: {
     name: "Tag, TagGroup",
     jsx: '<TagGroup aria-label="Kỹ năng"><Tag>Figma</Tag><Tag count={3}>Thiết kế</Tag></TagGroup>',

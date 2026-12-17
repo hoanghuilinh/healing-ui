@@ -1,0 +1,163 @@
+import type { Metadata } from "next"
+
+import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
+import { ComponentDoc } from "@/components/ComponentDoc"
+import { Section } from "@/components/DocSection"
+import { SidebarDemo, SidebarSectionsDemo, SidebarSlimDemo } from "@/components/SidebarDemos"
+import { SIDEBAR_SHADCN_MAP } from "@/lib/shadcn-map"
+
+export const metadata: Metadata = { title: "Sidebar" }
+
+const PROVIDER_PROPS = [
+  ["defaultOpen", "mở rộng lúc đầu (không điều khiển)", "true"],
+  ["open, onOpenChange", "mở rộng hay thu gọn (điều khiển)", ""],
+  ["keyboardShortcut", "phím Ctrl hoặc ⌘ + B; tắt khi trang có nhiều SidebarProvider", "true"],
+] as const
+
+const SIDEBAR_PROPS = [
+  ["variant", "flush (dính cạnh, viền phải) · floating (thẻ lùi 4, bo 12, viền, bóng xs)", "flush"],
+  ["collapsible", "icon (thu gọn còn rail 68, Figma slim) · none", "icon"],
+  ["aria-label", "tên vùng điều hướng (thẻ nav)", "Chính"],
+] as const
+
+const GROUP_LABEL_PROPS = [["action", "nút cuối dòng (Figma showAction), ví dụ SidebarMenuAction", ""]] as const
+
+const BUTTON_PROPS = [
+  ["isActive", "trang hiện tại: nền bg-secondary, Semibold; liên kết ra aria-current=\"page\"", "false"],
+  ["size", "sm 32 · md 36", "md"],
+  ["tooltip", "chữ tooltip khi thu gọn; mặc định lấy chữ của mục", ""],
+  ["render", "đổi thẻ, ví dụ render={<a href=… />} hoặc Link của Next", "button"],
+] as const
+
+const SUB_BUTTON_PROPS = [
+  ["isActive", "trang hiện tại: đường brand 2 px, nền bg-secondary, Semibold, aria-current", "false"],
+  ["size", "sm 32 · md 36", "md"],
+  ["href, render", "liên kết (mặc định thẻ a)", ""],
+] as const
+
+const TRIGGER_PROPS = [
+  ["accessibleLabel", "mặc định Thu gọn thanh bên · Mở rộng thanh bên · Mở menu (mobile)", ""],
+  ["icon", "mặc định layout-sidebar", ""],
+] as const
+
+const CODE = `import {
+  Sidebar, SidebarContent, SidebarHeader, SidebarInset, SidebarMenu,
+  SidebarMenuButton, SidebarMenuItem, SidebarProvider, SidebarTrigger,
+} from "@/components/ui/sidebar"
+
+<SidebarProvider>
+  <Sidebar aria-label="Chính">
+    <SidebarHeader><Logo /></SidebarHeader>
+    <SidebarContent>
+      <SidebarMenu>
+        <SidebarMenuItem>
+          <SidebarMenuButton render={<a href="/" />} isActive>
+            <HouseIcon />
+            <span>Tổng quan</span>
+          </SidebarMenuButton>
+        </SidebarMenuItem>
+      </SidebarMenu>
+    </SidebarContent>
+  </Sidebar>
+  <SidebarInset>
+    <header><SidebarTrigger /></header>
+    {children}
+  </SidebarInset>
+</SidebarProvider>`
+
+const COMPOSITION = `SidebarProvider (defaultOpen, open)
+├── Sidebar (variant, collapsible)            ← thẻ nav; mobile là Drawer trái
+│   ├── SidebarHeader                         ← logo, ô tìm
+│   ├── SidebarContent                        ← cuộn
+│   │   ├── SidebarGroup
+│   │   │   ├── SidebarGroupLabel (action)    ← Nav section header
+│   │   │   └── SidebarMenu
+│   │   │       └── SidebarMenuItem
+│   │   │           ├── SidebarMenuButton (isActive)   ← Nav item
+│   │   │           │   ├── icon, <span>nhãn</span>, SidebarMenuBadge
+│   │   │           ├── SidebarMenuAction              ← slot action
+│   │   │           └── SidebarMenuSub                 ← trong CollapsibleContent
+│   │   │               └── SidebarMenuSubItem
+│   │   │                   └── SidebarMenuSubButton   ← Nav sub item
+│   │   └── SidebarSeparator
+│   └── SidebarFooter
+└── SidebarInset
+    └── SidebarTrigger                         ← Collapse button`
+
+const COMPARE: readonly ComparisonItem[] = [
+  ["sidebar", "điều hướng chính của ứng dụng từ 5 đích trở lên, nhiều cấp."],
+  ["navigation-menu", "điều hướng ngang đầu trang, ít đích, trang marketing."],
+  ["drawer", "bảng phụ cạnh nội dung (chi tiết bản ghi, bộ lọc), không phải điều hướng."],
+  ["tabs", "đổi khung nội dung trong cùng trang."],
+]
+
+export default function SidebarPage() {
+  return (
+    <ComponentDoc
+      slug="sidebar"
+      status="Aligned"
+      figmaNodeId="18273-24635"
+      description={
+        <p>
+          Thanh điều hướng dọc chính của ứng dụng: logo, các nhóm mục, mục con, chân thanh. Desktop rộng 280, thu gọn còn
+          rail 68 chỉ có icon; dưới 768 px là ngăn kéo trái mở bằng SidebarTrigger.
+        </p>
+      }
+      usage={CODE}
+      composition={COMPOSITION}
+      accessibility={
+        <>
+          <li>Thẻ nav có aria-label; mục hiện tại (isActive trên liên kết) ra aria-current=&quot;page&quot;.</li>
+          <li>SidebarTrigger là nút có aria-expanded và aria-controls trỏ tới nav; tên đổi theo trạng thái; focus giữ trên nút.</li>
+          <li>Thu gọn: mục chỉ còn icon nhưng vẫn có tên (chữ trong span ẩn bằng CSS) và tooltip bên phải khi rê chuột, focus.</li>
+          <li>Nhóm con dùng Collapsible: nút cha có aria-expanded; Enter, Space mở, đóng.</li>
+          <li>Mobile: ngăn kéo là dialog, bẫy focus, Esc đóng, trả focus về nút menu.</li>
+          <li>SidebarMenuAction là nút riêng cạnh mục, cỡ 24 (Figma 20): vùng bấm không chồng lên mục.</li>
+          <li>Ctrl hoặc ⌘ + B thu gọn, mở rộng (aria-keyshortcuts trên nút).</li>
+        </>
+      }
+      comparison={<ComparisonList current="sidebar" items={COMPARE} />}
+      examples={
+        <>
+          <Section level={3} id="default" title="Mặc định" note="Figma type simple, style flush: rộng 280, viền phải border-secondary. Mục cao 36, đệm 8, icon 20 fg-quaternary, chữ Medium text-secondary; trang hiện tại nền bg-secondary, Semibold text-primary. Nhóm con (Nav sub item): đường dẫn 1 px, mục hiện tại đường brand 2 px. Bấm nút trên đầu nội dung để thu gọn.">
+            <SidebarDemo />
+          </Section>
+
+          <Section level={3} id="sections" title="Nhóm có tên, floating" note="Figma sections-subheadings (Nav section header: Text xs Semibold text-tertiary, nút thêm 24), sections-dividers (SidebarSeparator) và style floating (lùi 4, bo 12, bóng xs) trên nền bg-secondary. collapsible=&quot;none&quot;.">
+            <SidebarSectionsDemo />
+          </Section>
+
+          <Section level={3} id="slim" title="Thu gọn" note="Figma type slim: rail 68, mục 36 × 36 chỉ icon, tooltip bên phải; badge, mũi tên, tên nhóm ẩn. defaultOpen={false}.">
+            <SidebarSlimDemo />
+          </Section>
+        </>
+      }
+      api={[
+        { name: "SidebarProvider", rows: PROVIDER_PROPS },
+        { name: "Sidebar", rows: SIDEBAR_PROPS },
+        { name: "SidebarGroupLabel", rows: GROUP_LABEL_PROPS },
+        { name: "SidebarMenuButton", rows: BUTTON_PROPS },
+        { name: "SidebarMenuSubButton", rows: SUB_BUTTON_PROPS },
+        { name: "SidebarTrigger", rows: TRIGGER_PROPS },
+      ]}
+      shadcnMap={SIDEBAR_SHADCN_MAP}
+      shadcnDiff={
+        <>
+          <li>variant flush, floating theo Figma (shadcn sidebar, floating, inset); collapsible icon, none (không có offcanvas: Figma không có).</li>
+          <li>Rút gọn: không có SidebarRail, SidebarInput, SidebarMenuSkeleton, SidebarGroupAction, SidebarGroupContent (nút của nhóm là action của SidebarGroupLabel).</li>
+          <li>Mobile dùng Drawer của Healing (shadcn dùng Sheet). Rộng 280 và 68 theo biến Sidebar/width của Figma (shadcn 256 và 48).</li>
+          <li>Không lưu trạng thái vào cookie: dùng open, onOpenChange nếu cần nhớ.</li>
+        </>
+      }
+      figmaDiff={
+        <>
+          <li>Nút phụ (slot action) 24 thay vì 20 và nằm cạnh mục thay vì trong mục: vùng bấm 24, không chồng (FB-75).</li>
+          <li>Nav item surface gray, gray-lighter và chat chưa làm; dot, showIconTrailing: đặt icon, Dot trong children.</li>
+          <li>type dual-tier, workspace (rail và cột phụ) và .Nav featured card, .Nav account card là Blocks, dựng từ Sidebar.</li>
+          <li>Nav item (vertical), Nav item dropdown (menu mobile của Header navigation) không thuộc component này.</li>
+          <li>Thu gọn: Figma slim chỉ có icon, logomark; code ẩn chữ bằng CSS nên logo cần tự đổi theo useSidebar().state.</li>
+        </>
+      }
+    />
+  )
+}

@@ -119,6 +119,10 @@
     { "id": "1165:736", "name": "Nav button", "path": "/docs/components/navigation-menu" },
     { "id": "9175:550142", "name": "Dropdown header navigation button", "path": "/docs/components/navigation-menu" },
     { "id": "1288:189", "name": "Dropdown header navigation trigger", "path": "/docs/components/navigation-menu" },
-    { "id": "1280:1541", "name": "Nav menu item", "path": "/docs/components/navigation-menu" }
+    { "id": "1280:1541", "name": "Nav menu item", "path": "/docs/components/navigation-menu" },
+    { "id": "18273:24635", "name": "Sidebar", "path": "/docs/components/sidebar" },
+    { "id": "1152:89220", "name": "Nav item", "path": "/docs/components/sidebar" },
+    { "id": "18951:4074", "name": "Nav sub item", "path": "/docs/components/sidebar" },
+    { "id": "18951:4054", "name": "Nav section header", "path": "/docs/components/sidebar" }
   ]
 }

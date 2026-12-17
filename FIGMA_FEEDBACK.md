@@ -80,6 +80,7 @@ Bản đầu 11/12/2026: rà Variables (16 collection, đọc bằng Plugin API)
 | 72 | Chip group 18142:3093 ([A11y]) | Ghi chọn một là role radiogroup, chọn nhiều là group + aria-pressed; code dùng Base UI Toggle group: cả hai là group + aria-pressed (như Toggle group) | Dev đọc A11y sẽ dựng hai kiểu khác nhau cho một component | Đề xuất sửa dòng A11y: chọn một và chọn nhiều đều là group có nhãn, chip là button aria-pressed; mũi tên trái phải di chuyển | Thấp | Đề xuất |
 | 73 | System banner 13776:57442 (style=light, chế độ tối) | Primary action Link gray (text-tertiary #a1a1a1) trên nền bg-warning-secondary tối (#733e0a) chỉ 3,35:1, dưới 4.5:1 | Chữ link khó đọc ở dark mode | Đổi Link trên style light sang màu text-secondary (code đã làm), hoặc làm sáng bg-*-secondary ở mode tối | Vừa | Đề xuất |
 | 74 | Dropdown chip 18124:19586 (clearButton) | Nút xoá Close button 5xs (16), 4xs (20) nằm sát chip: vùng bấm dưới 24 px, axe báo target-size | Khó bấm trên cảm ứng, không đạt WCAG 2.5.8 | Code dùng nút 24 px (icon 12 giữ nguyên), lề phải bù; đề xuất Figma đổi clearButton sang 3xs (24) ở mọi size | Thấp | Đề xuất |
+| 75 | Nav item 1152:89220 (slot action), Nav section header 18951:4054 (action) | Button utility 4xs (20) nằm trong vùng bấm của mục: hai vùng bấm chồng nhau, axe báo target-size | Bấm nhầm mục khi muốn bấm nút phụ; không đạt WCAG 2.5.8 | Code đặt nút phụ cạnh mục (không đè), cỡ 3xs (24); đề xuất Figma đổi slot action sang 3xs và tách vùng hover của mục khỏi nút | Thấp | Đề xuất |
 
 ## Ghi chú không cần sửa Figma (để code xử lý)
 

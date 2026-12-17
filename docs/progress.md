@@ -4,10 +4,11 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 
 ## Đang chạy
 
-- Đang gộp chuỗi PR: #118 đến #127 đã merge; #128 Navigation menu gộp main, chờ CI.
+- Đang gộp chuỗi PR: #118 đến #128 đã merge; #129 Sidebar gộp main, chờ CI.
 
 ## Chuỗi đã xong
 
+- 17/12/2026: #128 Navigation menu Aligned, Figma CS-098.
 - 17/12/2026: #127 Help icon Aligned, Figma CS-097.
 - 17/12/2026: #126 Chip variants Aligned, Figma CS-096.
 - 17/12/2026: #125 Alert banner Aligned, Figma CS-095.

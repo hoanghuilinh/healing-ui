@@ -910,6 +910,30 @@
       ]
     },
     {
+      "name": "sidebar",
+      "type": "registry:ui",
+      "title": "Sidebar",
+      "description": "Thanh điều hướng dọc của ứng dụng: SidebarProvider (Ctrl/⌘+B), Sidebar (variant flush, floating; collapsible icon: rail 68; mobile là Drawer), SidebarHeader, SidebarContent, SidebarFooter, SidebarGroup, SidebarGroupLabel, SidebarMenu, SidebarMenuButton (isActive, tooltip khi thu gọn), SidebarMenuBadge, SidebarMenuAction, SidebarMenuSub, SidebarTrigger, SidebarInset.",
+      "dependencies": [
+        "@base-ui/react",
+        "@healing-icons/react"
+      ],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button-utility",
+        "@healing/drawer",
+        "@healing/tooltip"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/sidebar",
+      "files": [
+        {
+          "path": "registry/healing/ui/sidebar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "toggle",
       "type": "registry:ui",
       "title": "Toggle",
