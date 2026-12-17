@@ -42,3 +42,22 @@ test("resizable: dọc", async ({ page }) => {
   await page.keyboard.press("ArrowUp")
   await expect(handle).toHaveAttribute("aria-valuenow", "55")
 })
+
+test("resizable Stable: đường 1 px ở px 12 của vùng 24, tay nắm 9 × 27 ở px 8; focus có vòng focus (Figma Resizable handle)", async ({ page }) => {
+  await page.goto("/docs/components/resizable")
+  const handle = page.locator("[data-slot=resizable-handle][aria-orientation=vertical]").first()
+  const hb = (await handle.boundingBox())!
+  const line = (await handle.locator("span").first().boundingBox())!
+  expect(line.x - hb.x).toBe(12)
+  expect(line.width).toBe(1)
+  const grip = handle.locator("span").nth(1)
+  const gb = (await grip.boundingBox())!
+  expect([gb.x - hb.x, gb.width, gb.height]).toEqual([8, 9, 27])
+  await handle.focus()
+  await page.keyboard.press("ArrowRight")
+  await expect(grip).not.toHaveCSS("box-shadow", "none")
+  // Phím vừa dời tay nắm: đo lại vùng 24.
+  const hb2 = (await handle.boundingBox())!
+  const l2 = (await handle.locator("span").first().boundingBox())!
+  expect([l2.x - hb2.x, l2.width]).toEqual([11, 2])
+})

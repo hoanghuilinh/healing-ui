@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 17/12/2026
 
+- **Resizable** Stable (trang so 8 hàng, Claude tự duyệt theo A13): đường chia nét (không lệch nửa px), tay nắm cùng tâm, focus có vòng focus. Từ đây mọi thay đổi ghi ở đây.
 - **Carousel** Stable (trang so 6 hàng, Claude tự duyệt theo A13): chấm cách ảnh đúng 16, hàng chấm cao bằng chấm như Figma. Từ đây mọi thay đổi ghi ở đây.
 - **Color picker** Stable (trang so 2 hàng, Claude tự duyệt theo A13): ô chọn định dạng tách riêng 72, ô mã không # có chấm màu, ô % 56, vòng chọn fg-primary, minimal bo 12. Từ đây mọi thay đổi ghi ở đây.
 - **Tour** Stable (trang so 5 hàng, Claude tự duyệt theo A13): code không đổi; Figma sửa viền và vị trí mũi tên (CS-121). Từ đây mọi thay đổi ghi ở đây.
