@@ -481,7 +481,7 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
-| 6 | Spinner | [1192:610](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1192-610) | registry/healing/ui/spinner.tsx | Xong ([bảng](mapping/spinner.md)) | Xong (CS-044: rãnh line-spinner đã ẩn sẵn; CS-045: link Code) | Xong | Aligned | Đổi tên từ Loading indicator (CS-031); thêm size `inline` (1em, theo màu chữ) cho Button; giảm chuyển động thì quay chậm 3 s |
+| 6 | Spinner | [1192:610](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1192-610) | registry/healing/ui/spinner.tsx | Xong ([bảng](mapping/spinner.md)) | Xong (CS-044: rãnh line-spinner đã ẩn sẵn; CS-045: link Code) | Xong | Stable | Đổi tên từ Loading indicator (CS-031); thêm size `inline` (1em, theo màu chữ) cho Button; giảm chuyển động thì quay chậm 3 s; trang so U2Gs4QkT5ng5hvMaZQAS5J |
 
 ### Trang Skeleton ([15662:32](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=15662-32))
 

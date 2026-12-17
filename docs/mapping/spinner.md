@@ -31,10 +31,14 @@
 | inline | 1em (Figma 20 và 24 trong nút) | 2 | | |
 
 - Bán kính = (khung - nét) / 2, nét căn giữa như Figma. Figma xl tràn khung 1 px; code vừa khít.
-- line-simple: rãnh `bg-tertiary` + cung 25% `fg-brand-primary`. line-spinner: cung 60%, **không rãnh** (lớp rãnh trong Figma đã ẩn, kiểm ở CS-044). dot-circle: vòng đủ, mặt nạ conic từ trong suốt tới đặc ở 92%.
+- line-simple: rãnh `bg-tertiary` + cung 25% `fg-brand-primary`. line-spinner: cung 60%, **không rãnh** (lớp rãnh trong Figma đã ẩn, kiểm ở CS-044). dot-circle: vòng chấm tròn (nét đứt `pathLength` + đầu tròn, chấm cách đều), bán kính và cỡ chấm theo Figma (sm 14/4, md 21/6, lg 25/8, xl 29/8, `DOTS` trong spinner.tsx), mặt nạ conic từ trong suốt tới đặc ở 92%.
 - Nhãn: tối đa 320 px, `text-secondary`, căn giữa.
 - Quay 1 s một vòng; `prefers-reduced-motion` quay chậm 3 s (vẫn cho thấy đang tải, không dừng hẳn).
 
 ## Khác shadcn
 
 shadcn Spinner là icon `Loader2Icon` của Lucide với `animate-spin`. Healing vẽ lại hình Figma (rãnh, cung), có cỡ cố định và nhãn; tên đọc mặc định giống shadcn ("Loading").
+
+## Lên Stable (17/12/2026)
+
+Trang so Figma và code 3 hàng (3 type, mỗi hàng 4 size): https://claude.ai/artifact/U2Gs4QkT5ng5hvMaZQAS5J. line-simple, line-spinner khớp. dot-circle vẽ lại: Figma là vòng chấm tròn (nét đứt), code cũ là vòng liền; nay khớp, lệch nhỏ: chấm cỡ lg trong Figma tròn hơn một chút. Claude tự duyệt theo A13.

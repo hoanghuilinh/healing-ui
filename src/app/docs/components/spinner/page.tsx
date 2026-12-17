@@ -38,7 +38,7 @@ export default function SpinnerPage() {
   return (
     <ComponentDoc
       slug="spinner"
-      status="Aligned"
+      status="Stable"
       figmaNodeId="1192-610"
       description={
         <p>

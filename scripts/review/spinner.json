@@ -1,0 +1,76 @@
+{
+ "component": "Spinner",
+ "figmaSet": "1192:610",
+ "rows": [
+  {
+   "id": "line-simple",
+   "label": "style line-simple: 4 size, có nhãn",
+   "note": "Vòng rãnh bg-tertiary và cung fg-brand-primary. Khung 32, 48, 56, 64; nét 4, 6, 6, 8. Nhãn Text sm (lg, xl Text lg), cách vòng 16 (xl 20).",
+   "variants": [
+    {
+     "style": "line-simple",
+     "size": "sm"
+    },
+    {
+     "style": "line-simple",
+     "size": "md"
+    },
+    {
+     "style": "line-simple",
+     "size": "lg"
+    },
+    {
+     "style": "line-simple",
+     "size": "xl"
+    }
+   ]
+  },
+  {
+   "id": "line-spinner",
+   "label": "style line-spinner: 4 size, có nhãn",
+   "note": "Chỉ cung (Figma ẩn rãnh, CS-044), cùng khung và nét như line-simple.",
+   "variants": [
+    {
+     "style": "line-spinner",
+     "size": "sm"
+    },
+    {
+     "style": "line-spinner",
+     "size": "md"
+    },
+    {
+     "style": "line-spinner",
+     "size": "lg"
+    },
+    {
+     "style": "line-spinner",
+     "size": "xl"
+    }
+   ]
+  },
+  {
+   "id": "dot-circle",
+   "label": "style dot-circle: 4 size, có nhãn",
+   "note": "Vòng chấm: các chấm mờ dần theo vòng; cùng khung.",
+   "variants": [
+    {
+     "style": "dot-circle",
+     "size": "sm"
+    },
+    {
+     "style": "dot-circle",
+     "size": "md"
+    },
+    {
+     "style": "dot-circle",
+     "size": "lg"
+    },
+    {
+     "style": "dot-circle",
+     "size": "xl"
+    }
+   ]
+  }
+ ],
+ "questions": []
+}
