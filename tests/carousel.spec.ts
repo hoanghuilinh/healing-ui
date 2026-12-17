@@ -83,3 +83,19 @@ test("carousel Stable: chấm cách ảnh 16, hàng chấm cao bằng chấm, n�
   expect(btn.height).toBe(24)
   expect(btn.width).toBeGreaterThanOrEqual(24)
 })
+
+test("carousel image Stable: mũi tên md 36 · lg 44 cách mép 16, khung chấm cách đáy 16 (Figma Carousel image 1253:237)", async ({ page }) => {
+  await page.goto("/review/carousel-image")
+  for (const [id, arrow] of [
+    ["md", 36],
+    ["lg", 44],
+  ] as const) {
+    const root = page.locator(`#${id} [data-slot=carousel]`)
+    const box = (await root.boundingBox())!
+    const prev = (await root.getByRole("button").first().boundingBox())!
+    expect(prev.width).toBe(arrow)
+    expect(prev.x - box.x).toBe(16)
+    const dots = (await root.locator("[data-slot=carousel-indicators]").boundingBox())!
+    expect(Math.round(box.y + box.height - dots.y - dots.height)).toBe(16)
+  }
+})

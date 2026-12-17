@@ -25,3 +25,8 @@ Claude tự duyệt theo A13 (17/12/2026). Nguồn: Figma Carousel 17010:24574, 
 Claude tự duyệt theo A13. Trang so Figma và code (6 biến thể size × controls): https://claude.ai/artifact/K8W4c4rvYe5zWMQaFe7RLM
 - Sửa: hàng chấm có lề âm để chấm cách ảnh đúng 16 và hàng cao bằng chấm (trước nút 24 làm chấm cách 25, Carousel cao hơn Figma 18).
 - Giữ có chủ đích: mỗi chấm là nút 24 × 24 (WCAG 2.5.8) nên chấm cách 18 (lg 16) thay vì 12; nút mũi tên mờ nền (ảnh so tắt blur, xem mục Hiệu ứng).
+
+## Lên Stable (17/12/2026)
+
+Carousel image (Carousel với CarouselIndicators framed) Stable, Claude tự duyệt theo A13. Trang so 2 hàng: https://claude.ai/artifact/CJLYXAkoydQZ7drV3yquDF
+- Không sửa code. Giữ theo set Carousel mới: mũi tên lg cách mép 16 (set cũ 20, FB-85 chờ Linh); chấm là nút 24 × 24.
