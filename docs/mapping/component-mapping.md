@@ -53,6 +53,7 @@ Viết tắt nguồn tên: **APG** (W3C ARIA Authoring Practices), **sc** (shadc
 | (không có) | Button utility | Toolbar button | Button utility 8003:526508 (48) | `ButtonUtility` | size 4, hierarchy 3 | tách | Nút icon nhỏ trong thanh công cụ, hàng bảng, ô nhập; tách khỏi Icon button vì thang cỡ 20 đến 32 dưới control, ba hierarchy, luôn có tooltip; dựng trên IconButton (17/12/2026, Claude tự duyệt theo A13) | Figma | Icon button | Đã có |
 | (không có) | Tactile button, Tactile icon button | | 18407:1298, 18407:2069 | | size 6, color 4 | gộp | Chỉ khác hình (style nút nổi): là `hierarchy="tactile"` của Button, Icon button (tone default, neutral, success, danger = Figma color brand, gray, green, red); Code 17/12/2026 (Claude tự duyệt theo A13) | Luật gộp | Button | Đã có |
 | (không có) | Social button | Sign in with, Login button, OAuth button | Social button 1256:130788, Social button group 18277:4675, Social icon 1457:244804 | `SocialButton`, `SocialButtonGroup`, `SocialLogo` | social 7, theme 3, size 2 | Đã có | Lúc kiểm kê để Blocks; nút có logo và màu hãng dùng lại ở mọi form đăng nhập nên thành component (A1b) ([bảng](social-button.md)) | Figma | Button (RIM) | Sau |
+| (không có) | FAB | Floating action button, Nút nổi | FAB 16516:718 (48) | `Fab` | size 3, kind 2, extended | Đã có | Cùng role button nhưng cỡ, bo góc, bóng, chữ extended đều khác Button; gộp làm API Button rối nên tách (A1b, khác API); lúc kiểm kê định gộp `hierarchy="fab"` ([bảng](fab.md)) | M3 FAB, Figma | Button (RIM) | Sau |
 | (không có) | App store badge | Mobile app store badge | 1303:2162 | | store 5 | thừa | Asset có link, không phải component | Figma | | Sau |
 | Toggle | Toggle | Toggle button | Toggle 17010:8571 (64) | `Toggle` | size 4, pressed, iconOnly | khớp | aria-pressed | APG Button (toggle), sc | không |Đã có |
 | Toggle Group | Toggle group | | Toggle group 17010:8835 | `ToggleGroup`, `ToggleGroupItem` | size 4, type 2 | khớp | Nhóm nút bật tắt (nhiều hoặc một) | sc, BUI | Toggle |Đã có |
@@ -227,7 +228,6 @@ Viết tắt nguồn tên: **APG** (W3C ARIA Authoring Practices), **sc** (shadc
 | (không có) | Khung thiết bị | iPhone, Status bar, Keyboard | iPhone 17 14386:166580, Status bar 16500:100009, Keyboard 13227:4011 | | | thừa | Khung minh hoạ iOS, Android, không phải component web | HIG | | Không |
 | (không có) | Input (search) | Search bar | Search bar 16521:36047 | | platform 2 | gộp | Input `type="search"` dáng mobile | HIG Search field | Input group | Sau |
 | (không có) | App bar | Navigation bar, Top app bar | Navigation bar 14391:111 (50), Top app bar 16516:663 | | | Blocks | Thanh đầu màn hình mobile | HIG, M3 | Icon button | Sau |
-| (không có) | Icon button (FAB) | Floating action button | FAB 16516:718 (48) | | size 3, extended | gộp | Cùng role button, chỉ khác hình: `hierarchy="fab"` của Icon button, Button | M3 FAB, luật gộp | Icon button | Sau |
 | (không có) | Tab bar | Bottom navigation | Tab bar 18223:509, Tab bar item 14707:1329 | | platform 2 | Blocks | Điều hướng đáy màn hình (link, không phải tablist) | HIG Tab bar, M3 Navigation bar | Link, Badge | Sau |
 | (không có) | Wheel picker | Picker | Wheel picker 14619:3196, column 14619:3135 | | type 5 | khớp | iOS picker; web dùng Select | HIG Picker | | Sau |
 | (không có) | (gộp vào component web) | Bottom sheet, Action sheet, Snackbar, Mobile dialog, Mobile footer, Mobile context menu, Mobile dropdown menu item, Cell, Cell group, Cell swipe actions | 10 set | | | gộp | Đã ghi ở Drawer, Toast, Dialog, Context menu, Menu, List | | | Sau |
@@ -359,6 +359,7 @@ Người mới thường tìm theo việc cần làm, không theo tên component
 | Content label | content card, media object, item header |
 | Image upload | avatar upload, profile photo, logo upload, change photo |
 | Social button | sign in with google, login button, oauth, social login |
+| FAB | floating action button, nút nổi, Android |
 | Requirement list | input conditions, password requirements, validation checklist |
 | Slider field | kéo để chỉnh số, độ mờ, bảng thuộc tính, scrubber |
 | Spinner | đang tải, loading, chờ, loader |

@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 17/12/2026
 
+- **FAB** (mới): `Fab` (Figma FAB): nút nổi cho hành động chính; size sm, md, lg; kind brand, secondary; có chữ là extended.
 - **Social button** (mới): `SocialButton`, `SocialButtonGroup`, `SocialLogo` (Figma Social button, Social button group, Social icon): nút đăng nhập bằng Google, Facebook, GitHub, Apple, Figma, Dribbble, X; theme brand, color, gray.
 - **Sidebar**: thêm `SidebarRailButton` (Figma Nav item (vertical)): mục rail dọc icon trên, nhãn dưới; variant full, icon.
 - **Image upload** (mới): `ImageUpload` (Figma Image upload): ảnh đại diện hoặc logo có xem trước, nút Upload, Remove, trạng thái đang tải và lỗi.

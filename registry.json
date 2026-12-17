@@ -1544,6 +1544,28 @@
       ]
     },
     {
+      "name": "fab",
+      "type": "registry:ui",
+      "title": "FAB",
+      "description": "Floating action button: Fab (icon, chữ extended tuỳ chọn; size sm, md, lg; kind brand, secondary).",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/fab",
+      "files": [
+        {
+          "path": "registry/healing/ui/fab.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "social-button",
       "type": "registry:ui",
       "title": "Social button",

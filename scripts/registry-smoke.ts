@@ -215,6 +215,10 @@ const SAMPLES: Record<string, { name: string; jsx: string }> = {
     name: "List, ListItem, ListItemContent, ListItemTitle",
     jsx: '<List><ListItem render={<a href="#" />}><ListItemContent><ListItemTitle>Mục</ListItemTitle></ListItemContent></ListItem></List>',
   },
+  fab: {
+    name: "Fab",
+    jsx: '<Fab aria-label="Thêm" icon={<span />} />',
+  },
   "social-button": {
     name: "SocialButton, SocialButtonGroup",
     jsx: '<SocialButtonGroup><SocialButton social="google" theme="color" /><SocialButton social="github" /></SocialButtonGroup>',

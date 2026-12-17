@@ -663,7 +663,7 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
-| 8 | FAB | [16516:718](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=16516-718) | registry/healing/ui/fab.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 8 | FAB | [16516:718](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=16516-718) | registry/healing/ui/fab.tsx | Xong ([bảng](mapping/fab.md)) | Xong (CS-148: dòng Code) | Xong | Stable | `Fab` (size, kind; extended khi có children) |
 
 ### Trang Tab bar ([14706:1284](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=14706-1284))
 
