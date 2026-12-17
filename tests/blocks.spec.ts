@@ -651,3 +651,17 @@ test("block pricing-05: số đo Figma, thẻ 392 x 510, chú thích Most popula
   await page.goto("/view/pricing-05")
   expect(Math.round((await page.getByRole("region", { name: "Simple, transparent pricing", exact: true }).boundingBox())!.height)).toBe(1874)
 })
+
+test("block pricing-06: số đo Figma, lợi ích 512 bên trái, thẻ gói 664 x 572", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto("/view/pricing-06")
+  const sec = page.getByRole("region", { name: "Unlock more features", exact: true })
+  expect(Math.round((await sec.boundingBox())!.height)).toBe(956)
+  const card = sec.locator("div.shadow-lg")
+  const box = (await card.boundingBox())!
+  expect([Math.round(box.x), Math.round(box.width), Math.round(box.height)]).toEqual([676, 664, 572])
+  await expect(sec.getByRole("heading", { level: 3 })).toHaveCount(4)
+  await page.setViewportSize({ width: 393, height: 852 })
+  await page.goto("/view/pricing-06")
+  expect(Math.round((await page.getByRole("region", { name: "Unlock more features", exact: true }).boundingBox())!.height)).toBe(1618)
+})

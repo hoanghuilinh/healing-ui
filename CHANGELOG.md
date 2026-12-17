@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 18/12/2026
 
+- **Blocks**: `pricing-06` (lợi ích có Featured icon bên trái, một thẻ gói tính năng hai cột bên phải).
 - **Blocks**: `pricing-05` (ba thẻ giá đặt trên, chú thích "Most popular!" mũi tên vẽ tay).
 - **Blocks**: `pricing-04` (chữ trái, hai thẻ gói phải).
 - **Blocks**: `pricing-03` (bảng so sánh ba gói theo nhóm tính năng, tooltip giải thích từng dòng, nút chuyển Monthly/Annual; dưới desktop xếp từng gói).
