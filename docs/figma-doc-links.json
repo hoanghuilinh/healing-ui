@@ -134,6 +134,9 @@
     { "id": "17170:2761", "name": "Rating input", "path": "/docs/components/rating" },
     { "id": "18769:2614", "name": "Rating field", "path": "/docs/components/rating" },
     { "id": "19005:2682", "name": "Metric", "path": "/docs/components/metric" },
-    { "id": "1563:260319", "name": "Metric trend", "path": "/docs/components/metric" }
+    { "id": "1563:260319", "name": "Metric trend", "path": "/docs/components/metric" },
+    { "id": "17018:2422", "name": "Timeline", "path": "/docs/components/timeline" },
+    { "id": "17018:2257", "name": "Timeline item", "path": "/docs/components/timeline" },
+    { "id": "19076:1849", "name": ".Timeline marker", "path": "/docs/components/timeline" }
   ]
 }

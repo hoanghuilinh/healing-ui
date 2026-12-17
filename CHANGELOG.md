@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 17/12/2026
 
+- **Timeline** Aligned (`@healing/timeline`, Claude tự duyệt theo A13): `Timeline` (ol; `orientation`, `size`), `TimelineItem` (li; `status` default, complete, current, incomplete; `title`, `time`, `dateTime`, `description`, `badge`, `start`, `duration`, `marker`), `TimelineMarker` (`type` dot, current, incomplete, icon, avatar; `color`). Figma CS-105.
 - **Metric** Aligned (`@healing/metric`, Claude tự duyệt theo A13): `Metric` (`label`, `value`, `unit`, `size` xs đến xl, `icon`, `iconPlacement`, `trend`, `swatch`, `labelIcon`, `labelAside`, `action`, `extra`, `surface`) và `MetricTrend` (`type` arrow, trend, outline, soft; `trend`; `comparison`). Figma CS-104.
 - **Rating** Aligned (`@healing/rating`, Claude tự duyệt theo A13): `Rating` hiển thị (role img, giá trị lẻ, `type` stars, compact, `tone`, `size`, `count`) và `RatingInput` chấm sao (Base UI RadioGroup, `size` mặc định md, `invalid`, hover xem trước). Rating field là Field + RatingInput. Figma CS-103.
 - **Hover card** Aligned (`@healing/hover-card`, Claude tự duyệt theo A13): Base UI Preview Card: `HoverCard`, `HoverCardTrigger` (`href`, `delay`, `render` với Link), `HoverCardContent` (`side`, `align`, `sideOffset`); khung như Popover. Figma không có set.
