@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 18/12/2026
 
+- **Blocks**: `testimonial-01` (trích dẫn khách hàng, chấm chuyển), theme default và brand.
 - **Blocks**: `pricing-01` (bảng giá ba thẻ gói).
 - **Blocks**: `features-01` (6 tính năng có icon), theme default và brand.
 - **Blocks**: `footer-01` (chân trang 6 cột liên kết, logo, bản quyền), theme default và brand.

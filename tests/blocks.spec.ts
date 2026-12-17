@@ -448,3 +448,16 @@ test("block pricing-01: số đo Figma, thẻ gói 392 x 594, mobile xếp dọc
   await page.goto("/view/pricing-01")
   expect(Math.round((await page.getByRole("region", { name: "Simple, transparent pricing", exact: true }).boundingBox())!.height)).toBe(2054)
 })
+
+test("block testimonial-01: số đo Figma, chấm chuyển trích dẫn", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto("/view/testimonial-01")
+  const sec = page.getByRole("region", { name: "Customer testimonials", exact: true })
+  expect(Math.round((await sec.boundingBox())!.height)).toBe(516)
+  expect(await sec.locator("blockquote").first().evaluate((el) => getComputedStyle(el).fontSize)).toBe("36px")
+  await sec.getByRole("button", { name: "Go to slide 2" }).click()
+  await expect(sec.getByRole("button", { name: "Go to slide 2" })).toHaveAttribute("aria-current", "true")
+  await page.setViewportSize({ width: 393, height: 852 })
+  await page.goto("/view/testimonial-01")
+  expect(Math.round((await page.getByRole("region", { name: "Customer testimonials", exact: true }).boundingBox())!.height)).toBe(554)
+})
