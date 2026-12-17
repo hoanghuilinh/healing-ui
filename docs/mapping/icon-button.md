@@ -75,3 +75,7 @@ Tương phản `fg-quaternary` (neutral-500): 4,7:1 trên nền trắng, thấp 
 - FB-39 (đóng): ảnh chụp Figma không vẽ vòng focus ở secondary-subtle, tertiary dù effect style đúng; code có vòng focus.
 - Bật cả `dot` và `count`: code chỉ hiện số (Figma cho bật cả hai, chồng lên nhau).
 - Vị trí Dot, Count badge viết bằng `calc(var(--button-padding-icon-{size}) ± n)`; test `tests/icon-button.spec.ts` kiểm từng size khớp bảng trên.
+
+## Lên Stable (17/12/2026)
+
+Trang so Figma và code 8 hàng và mục blur nền: https://claude.ai/artifact/41E4ZREtJSj1sn4y6BztCL. Khớp; lệch nhỏ: nền secondary-subtle danger bên code nhạt hơn một chút; ảnh chụp Figma không vẽ vòng focus ở secondary-subtle, tertiary (FB-39 đóng). Claude tự duyệt theo A13.

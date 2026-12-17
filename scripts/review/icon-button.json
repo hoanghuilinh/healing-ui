@@ -65,7 +65,7 @@
   {
    "id": "hover",
    "label": "Hover",
-   "note": "Khớp, trừ tertiary-brand: Figma có viền border-brand_subtle và bóng xs, Button cùng hierarchy thì không (FB-38). Code theo Button: không viền.",
+   "note": "Khớp (FB-38 đã sửa ở CS-030: tertiary-brand không còn viền, bóng).",
    "hover": true,
    "variants": [
     {
@@ -121,7 +121,7 @@
   {
    "id": "focused",
    "label": "Focused",
-   "note": "Code có vòng focus ở cả 8 nút. Figma: secondary-subtle, tertiary không hiện vòng dù có effect style focus-ring (FB-39, lỗi hiển thị); tertiary-brand có thêm viền (FB-38).",
+   "note": "Code có vòng focus ở cả 8 nút. Ảnh chụp Figma không vẽ vòng ở secondary-subtle, tertiary dù effect style đúng (FB-39 đóng, lỗi hiển thị của ảnh chụp).",
    "focus": true,
    "variants": [
     {
@@ -177,7 +177,7 @@
   {
    "id": "danger",
    "label": "Tone danger",
-   "note": "Icon fg-error-secondary như Figma.",
+   "note": "Icon fg-error-secondary như Figma. Secondary-subtle danger: nền code nhạt hơn Figma một chút (lệch nhỏ).",
    "variants": [
     {
      "size": "md",
@@ -372,10 +372,7 @@
    ]
   }
  ],
- "questions": [
-  "FB-38: tertiary-brand hover, focused, active trong Icon button có viền và bóng, Button thì không. Đề xuất sửa Figma Icon button cho giống Button (bỏ viền, bóng). Ổn hay giữ viền (code thêm viền)?",
-  "FB-39: vòng focus secondary-subtle, tertiary không hiện trong Figma. Đề xuất gắn lại effect style focus-ring cho các biến thể đó (không đổi thiết kế, chỉ sửa lỗi hiển thị)."
- ],
+ "questions": [],
  "effects": [
   {
    "id": "backdrop-blur",
