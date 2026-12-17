@@ -1,0 +1,175 @@
+"use client"
+
+import * as React from "react"
+import { ArrowLeftIcon, MagnifierIcon, MicrophoneIcon } from "@healing-icons/react"
+import { CircleXmarkIcon } from "@healing-icons/react/fill"
+
+import { cn } from "@/registry/healing/lib/utils"
+
+// Figma Search bar (16521:36047). Bảng ánh xạ: docs/mapping/search-bar.md.
+// Ô tìm kiếm đầu màn hình mobile: iOS (cao 36, bo 10, nút chữ Cancel khi đang gõ) và Android (cao 56, bo tròn, mũi tên quay lại khi đang gõ).
+
+type SearchBarPlatform = "ios" | "android"
+
+const FIELD: Record<SearchBarPlatform, string> = {
+  ios: "h-9 gap-sm rounded-lg px-md [&_[data-slot=search-bar-icon]]:size-[18px]",
+  android: "h-14 gap-2xl rounded-full px-2xl [&_[data-slot=search-bar-icon]]:size-6",
+}
+// Nút icon không đệm: vùng bấm nới ra 8 px mỗi phía bằng ::after.
+const ICON_BUTTON =
+  "relative inline-flex shrink-0 cursor-pointer items-center justify-center rounded-full outline-none after:absolute after:-inset-md after:content-[''] focus-visible:shadow-focus-ring"
+
+type SearchBarProps = Omit<React.ComponentProps<"input">, "size" | "value" | "defaultValue" | "onChange" | "type"> & {
+  /** ios (mặc định) · android. */
+  platform?: SearchBarPlatform
+  value?: string
+  defaultValue?: string
+  onValueChange?: (value: string) => void
+  /** Bấm Cancel (iOS) hoặc mũi tên quay lại (Android). Mặc định: xoá chữ và bỏ focus. */
+  onCancel?: () => void
+  /** Có thì hiện nút mic khi không gõ. */
+  onVoiceInput?: () => void
+  /** Chữ nút Cancel (iOS). */
+  cancelLabel?: string
+  /** Tên đọc các nút icon. */
+  backLabel?: string
+  clearLabel?: string
+  voiceLabel?: string
+  /** Đang gõ (Figma state=focused): hiện Cancel hoặc mũi tên, nút xoá. Tự quản theo focus nếu bỏ trống. */
+  active?: boolean
+  onActiveChange?: (active: boolean) => void
+  /** Tên vùng role search. */
+  searchLabel?: string
+  className?: string
+  inputClassName?: string
+}
+
+function SearchBar({
+  platform = "ios",
+  value: valueProp,
+  defaultValue = "",
+  onValueChange,
+  onCancel,
+  onVoiceInput,
+  placeholder = "Search",
+  cancelLabel = "Cancel",
+  backLabel = "Back",
+  clearLabel = "Clear search",
+  voiceLabel = "Voice input",
+  searchLabel,
+  className,
+  inputClassName,
+  active: activeProp,
+  onActiveChange,
+  onFocus,
+  onBlur,
+  onKeyDown,
+  ...props
+}: SearchBarProps) {
+  const [inner, setInner] = React.useState(defaultValue)
+  const value = valueProp ?? inner
+  const [innerActive, setInnerActive] = React.useState(false)
+  const active = activeProp ?? innerActive
+  const setActive = (a: boolean) => {
+    if (activeProp === undefined) setInnerActive(a)
+    if (a !== active) onActiveChange?.(a)
+  }
+  const rootRef = React.useRef<HTMLDivElement>(null)
+  const inputRef = React.useRef<HTMLInputElement>(null)
+
+  const setValue = (v: string) => {
+    if (valueProp === undefined) setInner(v)
+    onValueChange?.(v)
+  }
+  const cancel = () => {
+    setValue("")
+    setActive(false)
+    inputRef.current?.blur()
+    onCancel?.()
+  }
+
+  return (
+    <div
+      ref={rootRef}
+      role="search"
+      aria-label={searchLabel}
+      data-slot="search-bar"
+      data-platform={platform}
+      data-active={active ? "" : undefined}
+      className={cn("flex w-full items-center gap-md bg-primary px-2xl py-md", className)}
+      onBlur={(e) => {
+        if (!rootRef.current?.contains(e.relatedTarget as Node | null)) setActive(false)
+      }}
+    >
+      <div data-slot="search-bar-field" className={cn("flex min-w-0 flex-1 items-center bg-tertiary text-fg-quaternary", FIELD[platform])}>
+        {platform === "android" && active ? (
+          <button type="button" aria-label={backLabel} className={cn(ICON_BUTTON, "text-fg-secondary")} onClick={cancel}>
+            <ArrowLeftIcon data-slot="search-bar-icon" aria-hidden />
+          </button>
+        ) : (
+          <MagnifierIcon data-slot="search-bar-icon" aria-hidden className="shrink-0" />
+        )}
+        <input
+          ref={inputRef}
+          type="search"
+          data-slot="search-bar-input"
+          aria-label={props["aria-label"] ?? (props["aria-labelledby"] ? undefined : placeholder)}
+          placeholder={placeholder}
+          value={value}
+          onChange={(e) => setValue(e.target.value)}
+          onFocus={(e) => {
+            setActive(true)
+            onFocus?.(e)
+          }}
+          onBlur={onBlur}
+          onKeyDown={(e) => {
+            if (e.key === "Escape" && value) {
+              e.preventDefault()
+              setValue("")
+            }
+            onKeyDown?.(e)
+          }}
+          className={cn(
+            "h-6 min-w-0 flex-1 bg-transparent text-md text-primary outline-none placeholder:text-tertiary",
+            "[&::-webkit-search-cancel-button]:appearance-none [&::-webkit-search-decoration]:appearance-none",
+            inputClassName
+          )}
+          {...props}
+        />
+        {active ? (
+          value ? (
+            <button
+              type="button"
+              aria-label={clearLabel}
+              className={cn(ICON_BUTTON, platform === "ios" ? "[&_svg]:size-4!" : "[&_svg]:size-5!")}
+              onMouseDown={(e) => e.preventDefault()}
+              onClick={() => {
+                setValue("")
+                inputRef.current?.focus()
+              }}
+            >
+              <CircleXmarkIcon data-slot="search-bar-icon" aria-hidden />
+            </button>
+          ) : null
+        ) : onVoiceInput ? (
+          <button type="button" aria-label={voiceLabel} className={ICON_BUTTON} onClick={onVoiceInput}>
+            <MicrophoneIcon data-slot="search-bar-icon" aria-hidden />
+          </button>
+        ) : null}
+      </div>
+      {platform === "ios" && active ? (
+        <button
+          type="button"
+          data-slot="search-bar-cancel"
+          className="shrink-0 cursor-pointer rounded-xs text-md font-medium text-brand-secondary outline-none hover:text-brand-secondary-hover focus-visible:shadow-focus-ring"
+          onClick={cancel}
+        >
+          {cancelLabel}
+        </button>
+      ) : null}
+    </div>
+  )
+}
+
+export { SearchBar }
+export type { SearchBarPlatform, SearchBarProps }

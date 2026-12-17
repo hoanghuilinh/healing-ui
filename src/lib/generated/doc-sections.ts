@@ -5656,6 +5656,78 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Size và variant"
   },
   {
+    "page": "Search bar",
+    "href": "/docs/components/search-bar",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Search bar",
+    "href": "/docs/components/search-bar",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Search bar",
+    "href": "/docs/components/search-bar",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Search bar",
+    "href": "/docs/components/search-bar",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Search bar",
+    "href": "/docs/components/search-bar",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Search bar",
+    "href": "/docs/components/search-bar",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Search bar",
+    "href": "/docs/components/search-bar",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Search bar",
+    "href": "/docs/components/search-bar",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Search bar",
+    "href": "/docs/components/search-bar",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Search bar",
+    "href": "/docs/components/search-bar",
+    "id": "ios",
+    "title": "iOS"
+  },
+  {
+    "page": "Search bar",
+    "href": "/docs/components/search-bar",
+    "id": "android",
+    "title": "Android"
+  },
+  {
+    "page": "Search bar",
+    "href": "/docs/components/search-bar",
+    "id": "states",
+    "title": "Trạng thái"
+  },
+  {
     "page": "Segmented control",
     "href": "/docs/components/segmented-control",
     "id": "installation",

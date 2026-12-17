@@ -215,6 +215,10 @@ const SAMPLES: Record<string, { name: string; jsx: string }> = {
     name: "List, ListItem, ListItemContent, ListItemTitle",
     jsx: '<List><ListItem render={<a href="#" />}><ListItemContent><ListItemTitle>Mục</ListItemTitle></ListItemContent></ListItem></List>',
   },
+  "search-bar": {
+    name: "SearchBar",
+    jsx: '<SearchBar defaultValue="Value" />',
+  },
   fab: {
     name: "Fab",
     jsx: '<Fab aria-label="Thêm" icon={<span />} />',
