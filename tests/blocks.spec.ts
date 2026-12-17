@@ -726,3 +726,24 @@ test("block blog-02: số đo Figma, tab lọc, tìm kiếm, sắp xếp, mobile
   await expect(root.getByRole("article").filter({ visible: true })).toHaveCount(5)
   await expect(root.getByText("Page 1 of 10")).toBeVisible()
 })
+
+test("block blog-03: số đo Figma, bài nổi bật chữ phủ desktop, mobile thành thẻ thường", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto("/view/blog-03")
+  const root = page.locator("[data-slot=blog-featured]")
+  expect(Math.round((await root.boundingBox())!.height)).toBe(2924)
+  const featured = root.getByRole("article").filter({ visible: true }).first()
+  const fb = (await featured.boundingBox())!
+  expect([Math.round(fb.width), Math.round(fb.height)]).toEqual([1240, 734])
+  await expect(featured.getByRole("link", { name: "Research" })).toBeVisible()
+  await expect(root.getByRole("article").filter({ visible: true })).toHaveCount(10)
+  expect(Math.round((await root.getByRole("tablist", { name: "Categories" }).boundingBox())!.width)).toBe(1040)
+  await root.getByRole("tab", { name: "Product" }).click()
+  await expect(root.getByRole("tabpanel").getByRole("article")).toHaveCount(3)
+  await page.setViewportSize({ width: 393, height: 852 })
+  await page.goto("/view/blog-03")
+  // Figma mobile 3456: Tabs line lg mobile cao 36 trong Figma, code 40 (lệch 4).
+  expect(Math.round((await root.boundingBox())!.height)).toBe(3460)
+  await expect(root.getByRole("article").filter({ visible: true })).toHaveCount(6)
+  expect(Math.round((await root.getByRole("article").filter({ visible: true }).first().boundingBox())!.height)).toBe(452)
+})
