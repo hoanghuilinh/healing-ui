@@ -4,10 +4,11 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 
 ## Đang chạy
 
-- Đang gộp chuỗi PR: #118 đến #180 đã merge; #181 Chip lên Stable gộp main, chờ CI.
+- Đang gộp chuỗi PR: #118 đến #181 đã merge; #182 Native select lên Stable gộp main, chờ CI.
 
 ## Chuỗi đã xong
 
+- 17/12/2026: #181 Chip lên Stable Aligned.
 - 17/12/2026: #180 Slider lên Stable Aligned.
 - 17/12/2026: #179 Avatar group lên Stable.
 - 17/12/2026: #178 Collapsible lên Stable Aligned.

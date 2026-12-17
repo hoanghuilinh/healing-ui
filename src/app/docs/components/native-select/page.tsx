@@ -67,7 +67,7 @@ export default function NativeSelectPage() {
   return (
     <ComponentDoc
       slug="native-select"
-      status="Aligned"
+      status="Stable"
       description={
         <p>
           Ô chọn dùng thẻ select của trình duyệt, khung giống Select (cùng cỡ, viền, focus, lỗi). Menu mở là menu hệ thống:
