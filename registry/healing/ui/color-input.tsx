@@ -41,9 +41,10 @@ type ColorInputProps = {
   "aria-describedby"?: string
 }
 
-const SWATCH: Record<ColorInputSize, string> = { xs: "size-4", sm: "size-5", md: "size-5", lg: "size-5" }
+// Figma: ô màu 20 ở mọi cỡ (xs cao 32, đệm 6 vẫn vừa).
+const SWATCH: Record<ColorInputSize, string> = { xs: "size-5", sm: "size-5", md: "size-5", lg: "size-5" }
 
-/** Ô nhập màu: ô màu tròn 20 (xs 16) mở Color picker, mã hex chữ hoa có #. */
+/** Ô nhập màu: ô màu tròn 20 mở Color picker, mã hex chữ hoa có #. */
 function ColorInput({
   value: valueProp,
   defaultValue = DEFAULT_COLOR,
@@ -101,12 +102,14 @@ function ColorInput({
             disabled={disabled}
             aria-label={pickerLabel}
             aria-haspopup="dialog"
-            className="-ml-xxs flex size-6 shrink-0 items-center justify-center rounded-full outline-none focus-visible:shadow-focus-ring disabled:cursor-not-allowed"
+            // Figma: ô màu cách mép 12 (xs 8), chữ cách ô màu 8. Addon có nút nên đệm 4; nút 24 bọc ô 20 (thừa 2 mỗi bên)
+            // nên nút lề trái 6 (xs 2) và ô nhập đệm trái 6 thay vì 8; không dùng lề âm để ô nhập không đè vùng bấm 24.
+            className="ml-sm flex size-6 shrink-0 items-center justify-center rounded-full outline-none group-data-[size=xs]/input-group:ml-xxs focus-visible:shadow-focus-ring disabled:cursor-not-allowed"
           >
             <ColorSwatch color={normalizeHex(value) ?? "transparent"} className={SWATCH[size]} />
           </PopoverPrimitive.Trigger>
           <PopoverPrimitive.Portal>
-            <PopoverPrimitive.Positioner side="bottom" align="start" sideOffset={8} alignOffset={-12} collisionPadding={8} className="isolate z-50">
+            <PopoverPrimitive.Positioner side="bottom" align="start" sideOffset={8} alignOffset={size === "xs" ? -6 : -10} collisionPadding={8} className="isolate z-50">
               <PopoverPrimitive.Popup
                 data-slot="color-input-content"
                 // Sự kiện trong portal vẫn nổi lên cây React: chặn để InputGroupAddon không đẩy focus về ô nhập.
@@ -150,7 +153,7 @@ function ColorInput({
         onKeyDown={(e) => {
           if (e.key === "Enter") onBlur()
         }}
-        className="uppercase tabular-nums"
+        className="pl-sm! uppercase tabular-nums"
         {...aria}
       />
     </InputGroup>
