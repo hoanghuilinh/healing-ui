@@ -1544,6 +1544,34 @@
       ]
     },
     {
+      "name": "not-found-02",
+      "type": "registry:block",
+      "title": "404 02",
+      "description": "Trang 404 theo Figma 404 section (simple-02): Badge, Go back, Go home, ba link gợi ý.",
+      "dependencies": [
+        "@healing-icons/react"
+      ],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/badge",
+        "@healing/button",
+        "@healing/link"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#not-found-02",
+      "files": [
+        {
+          "path": "registry/healing/blocks/not-found-02/page.tsx",
+          "type": "registry:page",
+          "target": "app/not-found.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/not-found-02/components/not-found-links.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "not-found-01",
       "type": "registry:block",
       "title": "404 01",

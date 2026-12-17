@@ -95,6 +95,14 @@ export const BLOCKS: readonly Block[] = [
     figma: "1607:263544",
     files: ["registry/healing/blocks/not-found-01/page.tsx", "registry/healing/blocks/not-found-01/components/not-found-section.tsx"],
   },
+  {
+    name: "not-found-02",
+    title: "404 02",
+    description: "Trang 404 có nhãn Badge, nút Go back và Go home, ba link gợi ý (tài liệu, blog, hỗ trợ) kèm mô tả.",
+    category: "error-pages",
+    figma: "1607:263544",
+    files: ["registry/healing/blocks/not-found-02/page.tsx", "registry/healing/blocks/not-found-02/components/not-found-links.tsx"],
+  },
 ]
 
 /** Trang xem riêng của mọi block (test a11y, ảnh chụp). */
