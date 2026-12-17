@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 17/12/2026
 
+- **Menubar** Stable (trang so Menubar và Menubar item, Claude tự duyệt theo A13): khớp, không đổi code. Từ đây mọi thay đổi ghi ở đây.
 - **Button utility** và Help icon Stable (trang so Figma và code, Claude tự duyệt theo A13): khớp từng pixel, không đổi code. Từ đây mọi thay đổi ghi ở đây.
 - **Rating** Stable (trang so Rating, Rating input, Rating scale; Claude tự duyệt theo A13): sao rỗng viền fg-quaternary như Figma; RatingScale mặt cảm xúc cách 8 px, mặt thứ 5 face-grin. Từ đây mọi thay đổi ghi ở đây.
 - **Timeline** Stable (trang so Figma và code, Claude tự duyệt theo A13): khớp Figma, không đổi code; mốc cuối giữ không đệm dưới. Từ đây mọi thay đổi ghi ở đây.

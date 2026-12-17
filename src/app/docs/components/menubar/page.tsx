@@ -138,7 +138,7 @@ export default function MenubarPage() {
   return (
     <ComponentDoc
       slug="menubar"
-      status="Aligned"
+      status="Stable"
       figmaNodeId="17018-4362"
       description={
         <p>
