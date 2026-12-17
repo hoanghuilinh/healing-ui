@@ -862,7 +862,7 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
-| 8 | 404 section | [1607:263544](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1607-263544) | registry/healing/blocks/not-found-01 (block) | Có | Có | Có | Aligned | type simple-01 là block not-found-01 (cài vào app/not-found.tsx); 13 type còn lại làm dần |  |
+| 8 | 404 section | [1607:263544](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1607-263544) | registry/healing/blocks/not-found-01, 02 (block) | Có | Có | Có | Aligned | simple-01 là not-found-01, simple-02 là not-found-02 (cài vào app/not-found.tsx); 12 type còn lại làm dần |  |
 
 ### Trang Email template ([1226:360](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1226-360))
 
