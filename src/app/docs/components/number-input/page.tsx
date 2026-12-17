@@ -47,7 +47,7 @@ export default function NumberInputPage() {
   return (
     <ComponentDoc
       slug="number-input"
-      status="Aligned"
+      status="Stable"
       figmaNodeId="16821-36515"
       description={
         <p>

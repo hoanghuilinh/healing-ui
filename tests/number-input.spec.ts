@@ -64,3 +64,17 @@ test("number input: cỡ, vertical, lỗi, chỉ đọc", async ({ page }) => {
   await expect(roGroup).toHaveCSS("box-shadow", /rgb/)
   await expect(page.getByRole("textbox", { name: "Đã khoá" })).toBeDisabled()
 })
+
+test("number input: viền cột mũi tên theo Figma (lỗi vẫn border-control, hover đổi cùng khung)", async ({ page }) => {
+  await page.goto("/review/number-input")
+  const color = (sel: string) =>
+    page.locator(sel).first().evaluate((el) => getComputedStyle(el).borderInlineStartColor)
+  const base = await color("#v-filled [data-slot=number-input-stepper]")
+  expect(await color("#v-filled-invalid [data-slot=number-input-stepper]")).toBe(base)
+  const group = page.locator("#v-placeholder [data-slot=number-input-group]").first()
+  await group.hover()
+  const hovered = await color("#v-placeholder [data-slot=number-input-stepper]")
+  expect(hovered).not.toBe(base)
+  // Khung có transition box-shadow 100 ms: chờ xong rồi so.
+  await expect.poll(() => group.evaluate((el) => getComputedStyle(el).boxShadow)).toContain(hovered)
+})
