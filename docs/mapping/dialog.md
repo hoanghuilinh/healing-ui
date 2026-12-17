@@ -23,9 +23,13 @@ Nguồn: shadcn bản Base UI (`dialog.tsx`: Dialog, DialogTrigger, DialogPortal
 | 3 | Khung | nền popover, ring | khung kính 4 px, bo 20 / 16 | Theo Figma: outer bg-alpha-white-50 backdrop-blur-xl p-xs rounded-3xl, inner rounded-2xl bg-primary. |
 | 4 | Lớp phủ | bg-black/… | bg-overlay blur | DialogOverlay bg-overlay backdrop-blur-md. |
 | 5 | Nút X | Button ghost icon-sm trong Content | showClose trong header (Close button 3xs) | `showCloseButton` trên DialogContent (như shadcn), vẽ CloseButton 3xs cách góc 16 (như Figma). `DialogClose` không children là nút X. |
-| 6 | Header | flex-col | type, alignment, showDescription, showBack, showDivider | `DialogHeader` `alignment` left · center, `icon` (Featured icon, Avatar), `divider`. Chưa làm: inline, back (chờ Featured icon, nhiều bước). |
+| 6 | Header | flex-col | type, alignment, showDescription, showBack, showDivider | `DialogHeader` `alignment` left · center · inline, `icon` (Featured icon, Avatar), `onBack` (Button utility 3xs chevron-left), `divider`. |
 | 7 | Nội dung | div tự đặt | slot content | Thêm `DialogBody` (padding 20 ngang, cuộn riêng). |
-| 8 | Footer | flex-col-reverse, sm:flex-row justify-end | 7 type, direction | `DialogFooter` `orientation` horizontal (nút canh phải) · vertical (nút chính trên); màn hẹp tự dọc; `divider`. Type checkbox, toggle, stepper... làm sau. |
+| 8 | Footer | flex-col-reverse, sm:flex-row justify-end | 7 type, direction | `DialogFooter` `orientation` horizontal (nút canh phải) · vertical (nút chính trên); màn hẹp tự dọc; `divider`. Type checkbox, information, toggle, stepper, link-button: `DialogFooterLeading` chứa Checkbox, chữ kèm icon, Switch, chấm bước, Link (từ tablet đẩy nút sang phải). |
 | 9 | Aside | không có | showAside 256 | Làm sau (ít dùng). |
 | 10 | Mobile | | breakpoint mobile, Mobile dialog | Màn hẹp: rộng 100% trừ 32, footer dọc. Mobile dialog riêng (gộp, P1 theo bảng) xem lại khi làm Drawer. |
 | 11 | Hành vi | Base UI Dialog | | Base UI: focus trap, Esc, bấm lớp phủ, trả focus, khoá cuộn; aria-labelledby, aria-describedby. |
+
+## Lên Stable (17/12/2026)
+
+Trang so Figma và code (Dialog header left, center, inline, back; Dialog footer 6 type): https://claude.ai/artifact/CNcpuDM3m1fQaznQdQ8FAt. Thêm alignment inline, onBack, DialogFooterLeading. Lệch còn lại: khử răng cưa chữ; code chừa phải 56 cho nút X ở mọi alignment. Chưa làm: aside (ít dùng). Claude tự duyệt theo A13.

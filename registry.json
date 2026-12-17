@@ -249,14 +249,16 @@
       "name": "dialog",
       "type": "registry:ui",
       "title": "Dialog",
-      "description": "Hộp thoại giữa màn hình trên lớp phủ mờ: DialogContent size sm, md, lg, xl (384 đến 768), khung kính 4 px; DialogHeader alignment, icon; DialogBody cuộn; DialogFooter nút canh phải; nút X là CloseButton.",
+      "description": "Hộp thoại giữa màn hình trên lớp phủ mờ: DialogContent size sm, md, lg, xl (384 đến 768), khung kính 4 px; DialogHeader alignment (left, center, inline), icon, onBack; DialogBody cuộn; DialogFooter nút canh phải, DialogFooterLeading bên trái; nút X là CloseButton.",
       "dependencies": [
-        "@base-ui/react"
+        "@base-ui/react",
+        "@healing-icons/react"
       ],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
-        "@healing/close-button"
+        "@healing/close-button",
+        "@healing/button-utility"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/dialog",
       "files": [
@@ -523,11 +525,14 @@
       "title": "Tabs",
       "description": "Hàng tab chuyển nội dung cùng cấp (Base UI Tabs): type pill-brand, pill-gray, line, line-filled-brand, line-filled-gray, line-outline, track, track-compact; size sm, md, lg; fullWidth; orientation; TabsBadge, TabsSeparator.",
       "dependencies": [
-        "@base-ui/react"
+        "@base-ui/react",
+        "@healing-icons/react"
       ],
       "registryDependencies": [
         "@healing/utils",
-        "@healing/tokens"
+        "@healing/tokens",
+        "@healing/button-utility",
+        "@healing/select"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/tabs",
       "files": [
@@ -895,7 +900,8 @@
       "description": "Liên kết điều hướng ngang đầu trang, có panel liên kết (mega menu): NavigationMenu (variant app, website), NavigationMenuList, NavigationMenuItem, NavigationMenuTrigger, NavigationMenuContent, NavigationMenuLink (active, icon, description).",
       "dependencies": [
         "@base-ui/react",
-        "@healing-icons/react"
+        "@healing-icons/react",
+        "class-variance-authority"
       ],
       "registryDependencies": [
         "@healing/utils",
@@ -1510,6 +1516,9 @@
           "path": "registry/healing/ui/slider.tsx",
           "type": "registry:ui"
         }
+      ],
+      "dependencies": [
+        "@base-ui/react"
       ]
     },
     {
@@ -1527,6 +1536,9 @@
           "path": "registry/healing/ui/list.tsx",
           "type": "registry:ui"
         }
+      ],
+      "dependencies": [
+        "@base-ui/react"
       ]
     },
     {
@@ -1535,7 +1547,8 @@
       "title": "Toast",
       "description": "Thông báo tạm thời: Toaster (sonner) và toast() vẽ theo Figma; intent 5, variant filled, dark, light, stroke; size sm, md, lg; hành động, nút X.",
       "dependencies": [
-        "sonner"
+        "sonner",
+        "@healing-icons/react"
       ],
       "registryDependencies": [
         "@healing/utils",
@@ -1567,6 +1580,9 @@
           "path": "registry/healing/ui/drawer.tsx",
           "type": "registry:ui"
         }
+      ],
+      "dependencies": [
+        "@base-ui/react"
       ]
     },
     {

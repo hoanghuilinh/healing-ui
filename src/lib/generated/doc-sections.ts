@@ -2346,6 +2346,18 @@ export const DOC_SECTIONS: readonly DocSection[] = [
   {
     "page": "Dialog",
     "href": "/docs/components/dialog",
+    "id": "steps",
+    "title": "Nhiều bước, header inline"
+  },
+  {
+    "page": "Dialog",
+    "href": "/docs/components/dialog",
+    "id": "footer-leading",
+    "title": "Footer có phần trái"
+  },
+  {
+    "page": "Dialog",
+    "href": "/docs/components/dialog",
     "id": "scroll",
     "title": "Nội dung dài"
   },

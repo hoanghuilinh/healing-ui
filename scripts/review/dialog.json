@@ -1,0 +1,146 @@
+{
+ "component": "Dialog",
+ "figmaSet": "13966:13708",
+ "rows": [
+  {
+   "id": "header-left",
+   "label": "header left: default, error, success",
+   "variants": [
+    {
+     "kind": "header",
+     "alignment": "left",
+     "type": "default",
+     "back": false
+    },
+    {
+     "kind": "header",
+     "alignment": "left",
+     "type": "error",
+     "back": false
+    },
+    {
+     "kind": "header",
+     "alignment": "left",
+     "type": "success",
+     "back": false
+    }
+   ],
+   "note": "Khớp padding 16/20, Featured icon md soft cách chữ 12, tiêu đề cách mô tả 2, nút X 24 cách góc 16, kẻ dưới. Lệch còn lại: khử răng cưa chữ. Code chừa phải 56 cho nút X (Figma 16, chữ chạy dưới nút X) để tiêu đề dài không đè nút."
+  },
+  {
+   "id": "header-center",
+   "label": "header center: default, warning, information",
+   "variants": [
+    {
+     "kind": "header",
+     "alignment": "center",
+     "type": "default",
+     "back": false
+    },
+    {
+     "kind": "header",
+     "alignment": "center",
+     "type": "warning",
+     "back": false
+    },
+    {
+     "kind": "header",
+     "alignment": "center",
+     "type": "information",
+     "back": false
+    }
+   ],
+   "note": "Khớp. Lệch còn lại: khử răng cưa chữ."
+  },
+  {
+   "id": "header-inline",
+   "label": "header inline: error, success, information",
+   "variants": [
+    {
+     "kind": "header",
+     "alignment": "inline",
+     "type": "error",
+     "back": false
+    },
+    {
+     "kind": "header",
+     "alignment": "inline",
+     "type": "success",
+     "back": false
+    },
+    {
+     "kind": "header",
+     "alignment": "inline",
+     "type": "information",
+     "back": false
+    }
+   ],
+   "note": "Mới: alignment inline, icon bên trái chữ cách 12, chừa phải 56 như Figma. Lệch còn lại: khử răng cưa chữ."
+  },
+  {
+   "id": "header-back",
+   "label": "header có nút back: left, center",
+   "variants": [
+    {
+     "kind": "header",
+     "alignment": "left",
+     "type": "default",
+     "back": true
+    },
+    {
+     "kind": "header",
+     "alignment": "center",
+     "type": "default",
+     "back": true
+    }
+   ],
+   "note": "Mới: onBack hiện Button utility 3xs tertiary chevron-left (left: trên tiêu đề cách 12; center: góc trái cách 16). Lệch còn lại: khử răng cưa chữ."
+  },
+  {
+   "id": "footer-a",
+   "label": "footer basic, checkbox, information",
+   "variants": [
+    {
+     "kind": "footer",
+     "type": "basic"
+    },
+    {
+     "kind": "footer",
+     "type": "checkbox"
+    },
+    {
+     "kind": "footer",
+     "type": "information"
+    }
+   ],
+   "note": "Mới: DialogFooterLeading cho type checkbox, information (chữ text-primary, icon fg-quaternary cách 6). Khớp padding 16/20, nút cách 12. Lệch còn lại: nút Cancel hẹp hơn 1 px (làm tròn chữ)."
+  },
+  {
+   "id": "footer-b",
+   "label": "footer toggle, link-button, stretch",
+   "variants": [
+    {
+     "kind": "footer",
+     "type": "toggle"
+    },
+    {
+     "kind": "footer",
+     "type": "link-button"
+    },
+    {
+     "kind": "footer",
+     "type": "stretch"
+    }
+   ],
+   "note": "toggle (Switch sm), link-button (Link sm gray) qua DialogFooterLeading; stretch là orientation vertical, nút chính trên. Lệch còn lại: nút hẹp hơn 1 px (làm tròn chữ). type stepper (chấm bước) chưa có component Pagination dot, đặt nội dung tự chọn vào DialogFooterLeading."
+  }
+ ],
+ "effects": [
+  {
+   "id": "backdrop-blur",
+   "label": "lớp phủ và khung kính",
+   "note": "Code: lớp phủ bg-overlay/70 backdrop-blur-md (Figma blur 16), khung bg-alpha-white-50 backdrop-blur-xl (Figma blur 40), padding 4, bo 20 và 16 (test dialog đo). Trang so chỉ dựng header, footer trên nền trắng; mở hộp thoại ở trang docs để xem blur."
+  }
+ ],
+ "questions": []
+}
