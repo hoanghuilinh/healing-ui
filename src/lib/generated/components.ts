@@ -1237,6 +1237,24 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "hasPage": true
   },
   {
+    "name": "Page header",
+    "slug": "page-header",
+    "aliases": [
+      "Section header",
+      "Page heading",
+      "Page title"
+    ],
+    "keywords": [
+      "page title",
+      "page heading",
+      "tiêu đề trang",
+      "đầu khối"
+    ],
+    "category": "Layout",
+    "group": "components",
+    "hasPage": true
+  },
+  {
     "name": "Pagination",
     "slug": "pagination",
     "aliases": [],

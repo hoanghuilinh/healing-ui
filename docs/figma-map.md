@@ -574,13 +574,13 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
-| 7 | Page header | [1239:122640](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1239-122640) | registry/healing/ui/page-header.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Page header | [1239:122640](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1239-122640) | registry/healing/ui/page-header.tsx | Xong ([bảng](mapping/page-header.md)) | Xong (CS-162: dòng Code, Từ khoá) | Xong | Stable | style simple, avatar; banner để Blocks |
 
 ### Trang Section header ([190:4871](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=190-4871))
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
-| 7 | Section header | [1214:38](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1214-38) | registry/healing/ui/section-header.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Section header | [1214:38](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1214-38) | registry/healing/ui/page-header.tsx (SectionHeader) | Xong ([bảng](mapping/page-header.md)) | Xong (CS-162: dòng Code) | Xong | Stable | size sm, md; type là phần actions |
 | 7 | Section label | [5013:376534](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=5013-376534) | registry/healing/ui/section-label.tsx | Chưa | Chưa | Chưa | Planned |  |
 
 ### Trang Section footer ([3275:371793](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=3275-371793))
