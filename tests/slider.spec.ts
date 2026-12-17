@@ -57,4 +57,7 @@ test("slider: tên, phím, bấm rãnh", async ({ page }) => {
   expect(Math.abs(now - 80)).toBeLessThanOrEqual(2)
 
   await expect(section(page, "disabled").getByRole("slider")).toBeDisabled()
+  // Figma isDisabled: đoạn tô mờ 50%, núm không mờ.
+  await expect(section(page, "disabled").locator("[data-slot=slider-indicator]")).toHaveCSS("opacity", "0.5")
+  await expect(section(page, "disabled").locator("[data-slot=slider-thumb]")).toHaveCSS("opacity", "1")
 })

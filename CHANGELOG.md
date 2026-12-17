@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 17/12/2026
 
+- **Slider** Stable (trang so Figma và code 5 hàng, Claude tự duyệt theo A13): khoá thì núm không mờ, chỉ đoạn tô mờ như Figma. Từ đây mọi thay đổi ghi ở đây.
 - **Avatar group** Stable (trang so Figma và code 4 hàng, Claude tự duyệt theo A13): không đổi code. Từ đây mọi thay đổi ghi ở đây.
 - **Collapsible** Stable (Figma không có set, kiểm bằng test hành vi; Claude tự duyệt theo A13): không đổi code, thêm test aria-controls và trượt chiều cao. Từ đây mọi thay đổi ghi ở đây.
 - **Pagination** Stable (trang so Figma và code 16 hàng, Claude tự duyệt theo A13): thêm kiểu nhóm nút liền (`PaginationContent variant="group"`), prop `icon`, `showIcon`, `size` cho nút, `PaginationDetails kind`; First, Last chevron đôi; hover ô hiện tại brand, neutral; Link có gạch chân. Từ đây mọi thay đổi ghi ở đây.

@@ -88,6 +88,7 @@ Linh chuyển sang tài khoản Claude khác vì tài khoản cũ hết token. M
 2bl. Sidebar Aligned (P2, 17/12/2026, Claude tự duyệt theo A13): flush, floating, thu gọn icon, mobile Drawer, nhóm, mục con; bảng `docs/mapping/sidebar.md`; Figma CS-099, FB-75. Chưa làm: dual-tier, workspace, featured card, account card (Blocks), Nav item surface gray, chat, Nav item (vertical).
 2bm. Meter Aligned (P3, 17/12/2026, Claude tự duyệt theo A13): bán nguyệt, zones là prop; bảng `docs/mapping/meter.md`; Figma CS-100. Chưa làm: dạng thanh ngang, Activity gauge (Charts).
 2bn. Toolbar Aligned (P3, 17/12/2026, Claude tự duyệt theo A13): plain, floating, dọc; Bulk action bar là ví dụ Blocks; bảng `docs/mapping/toolbar.md`; Figma CS-101.
+2dk. Slider Stable (17/12/2026, Claude tự duyệt theo A13): trang so https://claude.ai/artifact/AK7x7rYb3k3ZYfnZEE2jvt; disabled núm không mờ. Kế tiếp: Chip, Native select.
 2dj. Avatar group Stable (17/12/2026, Claude tự duyệt theo A13): trang so https://claude.ai/artifact/MBK7fXeUSz9pAGeS5sZVU9; không đổi code. Kế tiếp: Slider, Chip, Native select.
 2di. Collapsible Stable (17/12/2026, Claude tự duyệt theo A13): Figma không có set, kiểm bằng test hành vi; không đổi code. Kế tiếp: Tag input, Avatar group.
 2dh. Pagination Stable (17/12/2026, Claude tự duyệt theo A13): trang so https://claude.ai/artifact/TQDazR2wc2PuAc8PMhm5h8; thêm card-button-group (variant group), card-advanced (ghép demo), icon, showIcon, size, Details kind. Kế tiếp: Collapsible.

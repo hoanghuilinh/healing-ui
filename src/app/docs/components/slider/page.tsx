@@ -50,7 +50,7 @@ export default function SliderPage() {
   return (
     <ComponentDoc
       slug="slider"
-      status="Aligned"
+      status="Stable"
       figmaNodeId="1086-534"
       description={
         <p>
@@ -131,7 +131,7 @@ export default function SliderPage() {
             </div>
           </Section>
 
-          <Section level={3} id="disabled" title="Disabled" note="Đoạn tô và núm mờ 50%.">
+          <Section level={3} id="disabled" title="Disabled" note="Đoạn tô mờ 50%, núm giữ màu (Figma isDisabled).">
             <div className="w-full max-w-(--width-sm)">
               <Slider disabled defaultValue={40} aria-label="Âm lượng (đã khoá)" />
             </div>

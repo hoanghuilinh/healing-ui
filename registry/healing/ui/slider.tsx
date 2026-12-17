@@ -145,7 +145,8 @@ function Slider({
                 "relative flex shrink-0 items-center justify-center rounded-full shadow-md outline-none",
                 "cursor-grab data-dragging:cursor-grabbing data-dragging:shadow-lg",
                 "has-focus-visible:shadow-focus-ring-shadow-sm",
-                "data-disabled:cursor-not-allowed data-disabled:opacity-50",
+                // Figma isDisabled: chỉ đoạn tô mờ 50%, núm giữ nguyên màu.
+                "data-disabled:cursor-not-allowed",
                 // Vùng chạm tối thiểu 24 cho núm sm (WCAG 2.5.8).
                 "before:absolute before:-inset-1 before:rounded-full",
                 s.thumb,
