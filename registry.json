@@ -1544,6 +1544,30 @@
       ]
     },
     {
+      "name": "inline-field",
+      "type": "registry:ui",
+      "title": "Inline field",
+      "description": "Ô một dòng cho panel thuộc tính: InlineField (label trong ô, size xs, sm, md, disabled) và giá trị InlineFieldInput, InlineFieldNumber, InlineFieldSelectTrigger (trong Select), InlineFieldColor (mở Color picker).",
+      "dependencies": [
+        "@base-ui/react",
+        "@healing-icons/react"
+      ],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button-utility",
+        "@healing/color-picker",
+        "@healing/select"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/inline-field",
+      "files": [
+        {
+          "path": "registry/healing/ui/inline-field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "editable-heading",
       "type": "registry:ui",
       "title": "Editable heading",

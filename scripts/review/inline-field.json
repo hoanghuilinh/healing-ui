@@ -1,0 +1,125 @@
+{
+ "component": "Inline field",
+ "figmaSet": "18559:307692",
+ "hoverSelector": "[data-slot=\"inline-field\"]",
+ "rows": [
+  {
+   "id": "types",
+   "label": "type text, select, color, number (xs)",
+   "note": "rộng 320.",
+   "variants": [
+    {
+     "size": "xs",
+     "type": "text",
+     "state": "default"
+    },
+    {
+     "size": "xs",
+     "type": "select",
+     "state": "default"
+    },
+    {
+     "size": "xs",
+     "type": "color",
+     "state": "default"
+    },
+    {
+     "size": "xs",
+     "type": "number",
+     "state": "default"
+    }
+   ]
+  },
+  {
+   "id": "hover",
+   "label": "state hover (xs text)",
+   "note": "",
+   "hover": true,
+   "variants": [
+    {
+     "size": "xs",
+     "type": "text",
+     "state": "hover"
+    }
+   ]
+  },
+  {
+   "id": "focused",
+   "label": "state focused (xs text)",
+   "note": "Bên code ô thật có focus (autoFocus). Ảnh Figma không vẽ bóng spread nên thiếu vòng focus ngoài.",
+   "variants": [
+    {
+     "size": "xs",
+     "type": "text",
+     "state": "focused"
+    }
+   ]
+  },
+  {
+   "id": "disabled",
+   "label": "state disabled, 4 type (xs)",
+   "note": "",
+   "variants": [
+    {
+     "size": "xs",
+     "type": "text",
+     "state": "disabled"
+    },
+    {
+     "size": "xs",
+     "type": "select",
+     "state": "disabled"
+    },
+    {
+     "size": "xs",
+     "type": "color",
+     "state": "disabled"
+    },
+    {
+     "size": "xs",
+     "type": "number",
+     "state": "disabled"
+    }
+   ]
+  },
+  {
+   "id": "sizes",
+   "label": "size xs, sm, md (text)",
+   "note": "",
+   "variants": [
+    {
+     "size": "xs",
+     "type": "text",
+     "state": "default"
+    },
+    {
+     "size": "sm",
+     "type": "text",
+     "state": "default"
+    },
+    {
+     "size": "md",
+     "type": "text",
+     "state": "default"
+    }
+   ]
+  },
+  {
+   "id": "sizes-number",
+   "label": "size sm, md (number)",
+   "note": "",
+   "variants": [
+    {
+     "size": "sm",
+     "type": "number",
+     "state": "default"
+    },
+    {
+     "size": "md",
+     "type": "number",
+     "state": "default"
+    }
+   ]
+  }
+ ]
+}

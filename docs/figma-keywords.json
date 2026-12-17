@@ -1303,6 +1303,16 @@
         "heading field",
         "editable title"
       ]
+    },
+    {
+      "id": "18559:307692",
+      "name": "Inline field",
+      "keywords": [
+        "inline input",
+        "property input",
+        "inspector field",
+        "compact field"
+      ]
     }
   ]
 }

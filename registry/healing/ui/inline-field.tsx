@@ -1,0 +1,233 @@
+"use client"
+
+import * as React from "react"
+import { NumberField as NumberFieldPrimitive } from "@base-ui/react/number-field"
+import { Popover as PopoverPrimitive } from "@base-ui/react/popover"
+import { Select as SelectPrimitive } from "@base-ui/react/select"
+import { ChevronDownIcon, MinusIcon, PlusIcon } from "@healing-icons/react"
+
+import { DEFAULT_COLOR, normalizeHex } from "@/registry/healing/lib/color"
+import { cn } from "@/registry/healing/lib/utils"
+import { ButtonUtility } from "@/registry/healing/ui/button-utility"
+import { ColorPicker, ColorSwatch, type ColorPickerProps } from "@/registry/healing/ui/color-picker"
+
+// Figma Inline field (18559:307692), bảng ánh xạ docs/mapping/inline-field.md.
+// Ô một dòng cho panel thuộc tính: nhãn trong ô bên trái (label thật), giá trị bên phải căn phải.
+// Khung vẽ viền bằng inset-ring như Input; focus-within thì viền brand 2 và vòng focus (Figma state=focused).
+
+type InlineFieldSize = "xs" | "sm" | "md"
+
+type InlineFieldContextValue = { size: InlineFieldSize; labelId: string; controlId: string; disabled: boolean }
+const InlineFieldContext = React.createContext<InlineFieldContextValue | null>(null)
+
+function useInlineField() {
+  const ctx = React.useContext(InlineFieldContext)
+  if (!ctx) throw new Error("Phần con của InlineField phải nằm trong InlineField.")
+  return ctx
+}
+
+// Cao 32, 36, 40; đệm như Input xs, sm, md; giá trị cách nhau 6 (md 8).
+const FRAME: Record<InlineFieldSize, string> = {
+  xs: "h-8 px-md text-sm",
+  sm: "h-9 px-xl text-sm",
+  md: "h-10 px-xl text-md",
+}
+const GAP: Record<InlineFieldSize, string> = { xs: "gap-sm", sm: "gap-sm", md: "gap-md" }
+
+type InlineFieldProps = Omit<React.ComponentProps<"div">, "children"> & {
+  /** Nhãn trong ô (W, H, Opacity, Font). Là thẻ label thật nối với ô giá trị. */
+  label: React.ReactNode
+  /** xs 32 (mặc định) · sm 36 · md 40. */
+  size?: InlineFieldSize
+  disabled?: boolean
+  /** Một phần giá trị: InlineFieldInput, InlineFieldNumber, InlineFieldColor, hoặc Select có InlineFieldSelectTrigger. */
+  children: React.ReactNode
+}
+
+function InlineField({ label, size = "xs", disabled = false, className, onPointerDown, children, ...props }: InlineFieldProps) {
+  const labelId = React.useId()
+  const controlId = React.useId()
+  return (
+    <InlineFieldContext.Provider value={{ size, labelId, controlId, disabled }}>
+      <div
+        data-slot="inline-field"
+        data-size={size}
+        data-disabled={disabled || undefined}
+        // Bấm vào khoảng trống của khung thì đưa focus vào ô giá trị.
+        onPointerDown={(e) => {
+          onPointerDown?.(e)
+          if (e.defaultPrevented || disabled || e.target !== e.currentTarget) return
+          e.preventDefault()
+          document.getElementById(controlId)?.focus()
+        }}
+        className={cn(
+          "group/inline-field flex w-full min-w-0 items-center gap-md rounded-md bg-primary shadow-xs",
+          "inset-ring inset-ring-(--color-border-control) transition-[box-shadow] duration-100 motion-reduce:transition-none",
+          "not-data-disabled:hover:inset-ring-(--color-border-control-hover)",
+          "focus-within:inset-ring-2 focus-within:inset-ring-(--color-border-brand) focus-within:shadow-focus-ring-shadow-xs",
+          "not-data-disabled:hover:focus-within:inset-ring-(--color-border-brand)",
+          "data-disabled:cursor-not-allowed data-disabled:opacity-50",
+          FRAME[size],
+          className,
+        )}
+        {...props}
+      >
+        <label
+          id={labelId}
+          htmlFor={controlId}
+          data-slot="inline-field-label"
+          className="shrink-0 text-tertiary group-data-disabled/inline-field:text-disabled"
+        >
+          {label}
+        </label>
+        <div data-slot="inline-field-value" className={cn("flex min-w-0 flex-1 items-center justify-end", GAP[size])}>
+          {children}
+        </div>
+      </div>
+    </InlineFieldContext.Provider>
+  )
+}
+
+const VALUE_TEXT = "min-w-0 bg-transparent text-right text-primary outline-none placeholder:text-placeholder disabled:cursor-not-allowed disabled:text-disabled"
+
+/** type=text: ô gõ chữ căn phải. */
+function InlineFieldInput({ className, ...props }: Omit<React.ComponentProps<"input">, "id" | "size">) {
+  const { controlId, disabled } = useInlineField()
+  return (
+    <input
+      id={controlId}
+      data-slot="inline-field-input"
+      disabled={disabled}
+      autoComplete="off"
+      className={cn(VALUE_TEXT, "flex-1", className)}
+      {...props}
+    />
+  )
+}
+
+type InlineFieldNumberProps = Omit<NumberFieldPrimitive.Root.Props, "id" | "className" | "render"> & {
+  className?: string
+  placeholder?: string
+  /** Tên nút giảm, tăng. Mặc định Decrease, Increase như Figma. */
+  decrementLabel?: string
+  incrementLabel?: string
+}
+
+/** type=number: số căn phải và hai nút Button utility 4xs tertiary (luôn hiện, tự khoá ở min, max). */
+function InlineFieldNumber({
+  className,
+  placeholder,
+  decrementLabel = "Decrease",
+  incrementLabel = "Increase",
+  disabled: disabledProp,
+  ...props
+}: InlineFieldNumberProps) {
+  const { controlId, disabled, size } = useInlineField()
+  return (
+    <NumberFieldPrimitive.Root
+      id={controlId}
+      data-slot="inline-field-number"
+      disabled={disabled || disabledProp}
+      className={cn("flex min-w-0 flex-1 items-center justify-end", GAP[size], className)}
+      {...props}
+    >
+      <NumberFieldPrimitive.Input placeholder={placeholder} className={cn(VALUE_TEXT, "w-full flex-1 tabular-nums")} />
+      <NumberFieldPrimitive.Decrement
+        data-slot="inline-field-decrement"
+        render={<ButtonUtility size="4xs" hierarchy="tertiary" icon={<MinusIcon />} accessibleLabel={decrementLabel} tooltip={false} />}
+      />
+      <NumberFieldPrimitive.Increment
+        data-slot="inline-field-increment"
+        render={<ButtonUtility size="4xs" hierarchy="tertiary" icon={<PlusIcon />} accessibleLabel={incrementLabel} tooltip={false} />}
+      />
+    </NumberFieldPrimitive.Root>
+  )
+}
+
+/** type=select: nút mở danh sách, giá trị căn phải và chevron 16. Đặt trong Select (cùng SelectContent, SelectItem). */
+function InlineFieldSelectTrigger({ className, placeholder, ...props }: Omit<SelectPrimitive.Trigger.Props, "id"> & { placeholder?: React.ReactNode }) {
+  const { controlId, labelId, disabled } = useInlineField()
+  const valueId = React.useId()
+  return (
+    <SelectPrimitive.Trigger
+      id={controlId}
+      data-slot="inline-field-select"
+      disabled={disabled}
+      aria-labelledby={`${labelId} ${valueId}`}
+      className={cn(
+        "flex min-w-0 flex-1 items-center justify-end gap-sm text-primary outline-none disabled:cursor-not-allowed disabled:text-disabled",
+        className as string | undefined,
+      )}
+      {...props}
+    >
+      <SelectPrimitive.Value id={valueId} placeholder={placeholder} className="truncate text-right data-placeholder:text-placeholder" />
+      <ChevronDownIcon aria-hidden="true" className="size-4 shrink-0 text-fg-quaternary" />
+    </SelectPrimitive.Trigger>
+  )
+}
+
+type InlineFieldColorProps = {
+  value?: string
+  defaultValue?: string
+  /** Gọi với "#RRGGBB" (hoặc "#RRGGBBAA" khi alpha) khi chọn màu trong picker. */
+  onValueChange?: (value: string) => void
+  alpha?: boolean
+  swatches?: ColorPickerProps["swatches"]
+  pickerLabels?: ColorPickerProps["labels"]
+  className?: string
+}
+
+/** type=color: ô màu 16 và mã hex; bấm mở Color picker. */
+function InlineFieldColor({ value: valueProp, defaultValue = DEFAULT_COLOR, onValueChange, alpha = false, swatches, pickerLabels, className }: InlineFieldColorProps) {
+  const { controlId, labelId, disabled } = useInlineField()
+  const hexId = React.useId()
+  const [inner, setInner] = React.useState(() => normalizeHex(defaultValue) ?? defaultValue)
+  const value = valueProp !== undefined ? (normalizeHex(valueProp) ?? valueProp) : inner
+  return (
+    <PopoverPrimitive.Root>
+      <PopoverPrimitive.Trigger
+        id={controlId}
+        data-slot="inline-field-color"
+        disabled={disabled}
+        aria-labelledby={`${labelId} ${hexId}`}
+        aria-haspopup="dialog"
+        className={cn(
+          "flex min-w-0 items-center gap-sm text-primary outline-none disabled:cursor-not-allowed disabled:text-disabled",
+          "disabled:[&_[data-slot=color-swatch]]:opacity-50",
+          className,
+        )}
+      >
+        <ColorSwatch color={normalizeHex(value) ?? "transparent"} className="size-4" />
+        <span id={hexId} className="uppercase tabular-nums">
+          {value}
+        </span>
+      </PopoverPrimitive.Trigger>
+      <PopoverPrimitive.Portal>
+        <PopoverPrimitive.Positioner side="bottom" align="end" sideOffset={8} collisionPadding={8} className="isolate z-50">
+          <PopoverPrimitive.Popup
+            data-slot="inline-field-color-content"
+            aria-label={pickerLabels?.area ?? "Color picker"}
+            className={cn(
+              "origin-(--transform-origin) outline-none transition-[opacity,scale] duration-100 motion-reduce:transition-none",
+              "data-starting-style:scale-95 data-starting-style:opacity-0 data-ending-style:scale-95 data-ending-style:opacity-0",
+            )}
+          >
+            <ColorPicker
+              value={normalizeHex(value) ?? undefined}
+              onValueChange={(next) => {
+                if (valueProp === undefined) setInner(next)
+                onValueChange?.(next)
+              }}
+              alpha={alpha}
+              swatches={swatches}
+              labels={pickerLabels}
+            />
+          </PopoverPrimitive.Popup>
+        </PopoverPrimitive.Positioner>
+      </PopoverPrimitive.Portal>
+    </PopoverPrimitive.Root>
+  )
+}
+
+export { InlineField, InlineFieldColor, InlineFieldInput, InlineFieldNumber, InlineFieldSelectTrigger }
+export type { InlineFieldColorProps, InlineFieldNumberProps, InlineFieldProps, InlineFieldSize }

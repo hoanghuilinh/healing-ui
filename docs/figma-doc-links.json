@@ -20,6 +20,7 @@
     { "id": "1242:996", "name": "Message", "path": "/docs/components/message" },
     { "id": "18559:306159", "name": "Requirement list", "path": "/docs/components/requirement-list" },
     { "id": "18559:306234", "name": "Editable heading", "path": "/docs/components/editable-heading" },
+    { "id": "18559:307692", "name": "Inline field", "path": "/docs/components/inline-field" },
     { "id": "82:2793", "name": "Avatar label group", "path": "/docs/components/avatar" },
     { "id": "9400:570197", "name": "Table cell lead action", "path": "/docs/components/table" },
     { "id": "1135:618", "name": "Notification", "path": "/docs/components/toast" },
