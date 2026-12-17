@@ -2662,6 +2662,72 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Trạng thái dòng tệp"
   },
   {
+    "page": "Hover card",
+    "href": "/docs/components/hover-card",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Hover card",
+    "href": "/docs/components/hover-card",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Hover card",
+    "href": "/docs/components/hover-card",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Hover card",
+    "href": "/docs/components/hover-card",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Hover card",
+    "href": "/docs/components/hover-card",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Hover card",
+    "href": "/docs/components/hover-card",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Hover card",
+    "href": "/docs/components/hover-card",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Hover card",
+    "href": "/docs/components/hover-card",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Hover card",
+    "href": "/docs/components/hover-card",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Hover card",
+    "href": "/docs/components/hover-card",
+    "id": "profile",
+    "title": "Hồ sơ"
+  },
+  {
+    "page": "Hover card",
+    "href": "/docs/components/hover-card",
+    "id": "side",
+    "title": "Cạnh"
+  },
+  {
     "page": "Icon button",
     "href": "/docs/components/icon-button",
     "id": "installation",

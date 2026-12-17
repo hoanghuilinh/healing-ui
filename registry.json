@@ -997,6 +997,26 @@
       ]
     },
     {
+      "name": "hover-card",
+      "type": "registry:ui",
+      "title": "Hover card",
+      "description": "Thẻ xem trước khi rê chuột hoặc focus vào liên kết (Base UI Preview Card): HoverCard, HoverCardTrigger (href, delay), HoverCardContent (side, align).",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/hover-card",
+      "files": [
+        {
+          "path": "registry/healing/ui/hover-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "toggle",
       "type": "registry:ui",
       "title": "Toggle",
