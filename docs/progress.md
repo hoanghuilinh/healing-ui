@@ -4,10 +4,11 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 
 ## Đang chạy
 
-- Đang gộp chuỗi PR: #118 đến #152 đã merge; #153 Label Stable gộp main, chờ CI.
+- Đang gộp chuỗi PR: #118 đến #153 đã merge; #154 Input Stable gộp main, chờ CI.
 
 ## Chuỗi đã xong
 
+- 17/12/2026: #153 Label Stable Aligned.
 - 17/12/2026: #152 Separator Stable Aligned.
 - 17/12/2026: #151 Icon button Stable; Figma CS-115 Aligned.
 - 17/12/2026: #150 Spinner Stable; dot-circle vẽ lại theo Figma.
