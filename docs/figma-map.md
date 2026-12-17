@@ -684,7 +684,7 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
-| 8 | Snackbar | [17018:7843](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17018-7843) | registry/healing/ui/snackbar.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 8 | Snackbar | [17018:7843](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17018-7843) | registry/healing/ui/toast.tsx (`toast.snackbar`, `SnackbarView`) | Có | Có | Có | Stable | Gộp vào Toast (bảng mapping mục Trùng); CS-153 |
 
 ### Trang Mobile dialog ([17005:29](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17005-29))
 

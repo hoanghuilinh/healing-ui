@@ -70,3 +70,23 @@ test("notification: rộng 400, nút X cách góc 8, icon outline cách chữ 8,
   expect(geo[2].gap).toBe(16)
   await expect(cards.nth(1)).toHaveAttribute("role", "alert")
 })
+
+test("snackbar: cao 48 (hai dòng 68), bo 4, nút cao 48, X có tên; hiện thật qua toast.snackbar", async ({ page }) => {
+  await page.goto(PAGE)
+  const bars = section(page, "snackbar").locator("[data-slot=snackbar]")
+  const geo = await bars.evaluateAll((els) =>
+    els.map((e) => [Math.round(e.getBoundingClientRect().height), getComputedStyle(e).borderTopLeftRadius]),
+  )
+  expect(geo[0]).toEqual([48, "4px"])
+  expect(geo[1][0]).toBe(68)
+  expect(geo[2]).toEqual([48, "4px"])
+  const action = bars.first().getByRole("button", { name: "Action" })
+  expect(Math.round(await action.evaluate((e) => e.getBoundingClientRect().height))).toBe(48)
+  await expect(bars.nth(1).getByRole("button", { name: "Close" })).toBeVisible()
+
+  await page.getByRole("button", { name: "Snackbar" }).click()
+  const region = page.getByRole("region", { name: /Notifications/ })
+  await expect(region.getByText("Đã xoá 1 thư")).toBeVisible()
+  await region.getByRole("button", { name: "Undo" }).click()
+  await expect(region.getByText("Đã xoá 1 thư")).toHaveCount(0)
+})

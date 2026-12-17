@@ -30,7 +30,8 @@
 - Có hành động thì mặc định không tự ẩn (WCAG 2.2.1, theo ghi chú A11y của Figma); sonner mặc định 4 giây, Healing 5 giây.
 - Vùng Toaster là aria-live polite; chỉ error thêm role alert (tránh đọc hai lần với status).
 - light: Link gray đổi sang text-secondary vì text-tertiary trên nền success-secondary ở chế độ tối chỉ đạt 3,5:1 (axe). Đề xuất Figma: FB ghi ở FIGMA_FEEDBACK.
-- Notification (1135:618): `toast.notification()` và `NotificationView` (17/12/2026). Chưa làm: Notification type image, Snackbar (mobile).
+- Notification (1135:618): `toast.notification()` và `NotificationView` (17/12/2026). Chưa làm: Notification type image.
+- Snackbar (17018:7843, 18/12/2026, Claude tự duyệt theo A13): `toast.snackbar(message, { action, closable, duration })` và `SnackbarView`. Hình theo Figma: rộng 361, cao 48 (hai dòng 68), nền bg-inverse-solid, bo 4, đệm trái 16 phải 4, nút cao 48. Hành vi: có hành động giữ 10 giây (WCAG 2.2.1), không thì 5 giây; bấm hành động là đóng. Figma `lines` không thành prop: chữ dài tự xuống dòng (tối đa hai dòng). Trang duyệt `review-out/snackbar`: ba hàng lệch dưới 170 px (khử răng cưa).
 
 ## Lên Stable (17/12/2026)
 
