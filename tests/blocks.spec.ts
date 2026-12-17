@@ -857,3 +857,21 @@ test("block blog-08: số đo Figma, đầu trang brand, Load more hiện thêm 
   await root.getByRole("button", { name: "Load more" }).click()
   await expect(root.getByRole("article").filter({ visible: true })).toHaveCount(12)
 })
+
+test("block blog-09: số đo Figma, thẻ lớn hai cột, Tabs pill-gray, mobile Select", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto("/view/blog-09")
+  const root = page.locator("[data-slot=blog-library-cards]")
+  expect(Math.round((await root.boundingBox())!.height)).toBe(3093)
+  const first = (await root.getByRole("article").first().boundingBox())!
+  expect([Math.round(first.width), Math.round(first.height)]).toEqual([604, 543])
+  await root.getByRole("tab", { name: "Design" }).click()
+  await expect(root.getByRole("tabpanel").getByRole("article")).toHaveCount(3)
+  await page.setViewportSize({ width: 393, height: 852 })
+  await page.goto("/view/blog-09")
+  expect(Math.round((await root.boundingBox())!.height)).toBe(3314)
+  await expect(root.getByRole("article").filter({ visible: true })).toHaveCount(6)
+  await root.getByRole("combobox", { name: "Categories" }).click()
+  await page.getByRole("option", { name: "Product" }).click()
+  await expect(root.getByRole("tabpanel").getByRole("article").filter({ visible: true })).toHaveCount(3)
+})
