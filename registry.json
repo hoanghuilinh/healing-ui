@@ -1544,6 +1544,28 @@
       ]
     },
     {
+      "name": "video-player",
+      "type": "registry:ui",
+      "title": "Video player",
+      "description": "Trình phát video theo Figma: VideoPlayer (size sm, md, lg; nút phát giữa, thanh điều khiển, phụ đề, toàn màn hình), VideoActionButton.",
+      "dependencies": [
+        "@healing-icons/react"
+      ],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/slider",
+        "@healing/tooltip"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/video-player",
+      "files": [
+        {
+          "path": "registry/healing/ui/video-player.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "wheel-picker",
       "type": "registry:ui",
       "title": "Wheel picker",
