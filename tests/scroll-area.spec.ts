@@ -13,7 +13,9 @@ test("scroll area: rãnh, thanh kéo, phím", async ({ page }) => {
   const bar = root.locator("[data-slot=scroll-area-scrollbar][data-orientation=vertical]")
   await expect(bar).toBeVisible()
   expect((await bar.boundingBox())!.width).toBe(12)
-  await expect(bar).toHaveCSS("border-left-width", "1px")
+  // Viền trái 1 px vẽ phía trong bằng inset shadow (Figma stroke inside).
+  expect(await bar.evaluate((el) => getComputedStyle(el).boxShadow)).toMatch(/inset$/)
+  expect(await bar.evaluate((el) => getComputedStyle(el).boxShadow)).toContain("1px 0px 0px 0px")
   const thumb = bar.locator("[data-slot=scroll-area-thumb]")
   expect((await thumb.boundingBox())!.width).toBe(4)
   await expect(region).toHaveCSS("padding-right", "12px")
@@ -42,4 +44,17 @@ test("scroll area: cuộn ngang", async ({ page }) => {
   await region.focus()
   await page.keyboard.press("ArrowRight")
   await expect.poll(() => region.evaluate((el) => el.scrollLeft)).toBeGreaterThan(20)
+})
+
+test("scroll area: rãnh đệm 8, thanh kéo giữa rãnh như Figma", async ({ page }) => {
+  await page.goto("/review/scroll-area")
+  for (const [i, track] of [[0, 12], [1, 16], [2, 20]] as const) {
+    const bar = page.locator("#default [data-slot=scroll-area-scrollbar]").nth(i)
+    const b = (await bar.boundingBox())!
+    const t = (await bar.locator("[data-slot=scroll-area-thumb]").boundingBox())!
+    expect(b.width).toBe(track)
+    expect(t.y - b.y).toBe(8)
+    expect(t.x - b.x).toBe((track - 4) / 2)
+    expect(t.height).toBe(80)
+  }
 })

@@ -602,7 +602,7 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
-| 7 | Scroll area | [13845:91743](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=13845-91743) | registry/healing/ui/scroll-area.tsx | Xong ([bảng](mapping/scroll-area.md)) | Xong (CS-083: dòng Code) | Xong | Aligned | Đổi tên từ Scrollbar (CS-031); set là rãnh, code là vùng cuộn; thanh kéo neutral-500 (FB-70) |
+| 7 | Scroll area | [13845:91743](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=13845-91743) | registry/healing/ui/scroll-area.tsx | Xong ([bảng](mapping/scroll-area.md)) | Xong (CS-083: dòng Code) | Xong | Stable | Đổi tên từ Scrollbar (CS-031); set là rãnh, code là vùng cuộn; thanh kéo neutral-500 (FB-70); trang so https://claude.ai/artifact/GReYsoVeP3pNt1GgNNMc8k |
 
 ## 2.8 · Media
 

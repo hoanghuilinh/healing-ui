@@ -7,7 +7,7 @@ import { cn } from "@/registry/healing/lib/utils"
 
 // Scroll area theo Figma 13845:91743 (docs/mapping/scroll-area.md, Claude tự duyệt theo A13, 17/12/2026).
 // Base UI ScrollArea như shadcn: vùng cuộn tự vẽ thanh cuộn, viewport tự có tabindex 0 khi tràn (cuộn bằng phím).
-// Rãnh rộng 12, 16, 20 (size sm, md, lg), viền border-secondary phía nội dung; variant default nền bg-primary,
+// Rãnh rộng 12, 16, 20 (size sm, md, lg), đệm 8 hai đầu, viền border-secondary phía nội dung; variant default nền bg-primary,
 // lighter nền bg-secondary. Thanh kéo 4 px: Figma vẽ border-secondary (dưới 3:1 với rãnh); code dùng
 // utility-neutral-500 theo dòng [A11y] của chính set đó (FIGMA_FEEDBACK 70).
 
@@ -89,9 +89,16 @@ function ScrollBar({ className, orientation = "vertical", ...props }: ScrollArea
       data-size={size}
       orientation={orientation}
       className={cn(
-        "flex touch-none select-none border-secondary",
+        // Viền border-secondary vẽ phía trong (Figma stroke inside) để thanh kéo 4 px nằm đúng giữa rãnh; đệm 8 hai đầu rãnh.
+        "flex touch-none select-none",
         variant === "default" ? "bg-primary" : "bg-secondary",
-        vertical ? ["h-full justify-center border-s", TRACK[size].v] : ["w-full flex-col justify-center border-t", TRACK[size].h],
+        vertical
+          ? [
+              "h-full justify-center py-md shadow-[inset_1px_0_0_var(--color-border-secondary)]",
+              "rtl:shadow-[inset_-1px_0_0_var(--color-border-secondary)]",
+              TRACK[size].v,
+            ]
+          : ["w-full flex-col justify-center px-md shadow-[inset_0_1px_0_var(--color-border-secondary)]", TRACK[size].h],
         className
       )}
       {...props}

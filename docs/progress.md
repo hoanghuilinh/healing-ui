@@ -4,10 +4,11 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 
 ## Đang chạy
 
-- Đang gộp chuỗi PR: #118 đến #185 đã merge; #186 Description list lên Stable gộp main, chờ CI.
+- Đang gộp chuỗi PR: #118 đến #186 đã merge; #187 Scroll area lên Stable gộp main, chờ CI.
 
 ## Chuỗi đã xong
 
+- 17/12/2026: #186 Description list lên Stable Aligned.
 - 17/12/2026: #185 Input OTP lên Stable Aligned.
 - 17/12/2026: #184 Number input lên Stable Aligned.
 - 17/12/2026: #183 Password input lên Stable Aligned.
