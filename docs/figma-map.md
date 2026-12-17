@@ -792,7 +792,7 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
-| 8 | Careers section | [1507:252424](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1507-252424) | registry/healing/ui/careers-section.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 8 | Careers section | [1507:252424](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1507-252424) | registry/healing/blocks/careers-01 (block) | Có | Có | Có | Aligned | simple-03 là careers-01 (theme default, brand; brand không có Badge như Figma); icon brand dùng text-tertiary-on-brand vì code chưa có token icon-fg-brand_on-brand; 7 type còn lại làm dần |  |
 | 8 | Job post | [1506:244681](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1506-244681) | registry/healing/ui/job-post.tsx | Chưa | Chưa | Chưa | Planned |  |
 
 ### Trang Blog section ([665:1107](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=665-1107))

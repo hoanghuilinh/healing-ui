@@ -551,3 +551,18 @@ test("block navbar-01: cao 72 desktop với menu thả xuống, mobile 64 với 
   await expect(menu).toHaveAttribute("aria-expanded", "false")
   await expect(menu).toBeFocused()
 })
+
+test("block careers-01: số đo Figma, 2 cột desktop, mobile 1 cột, brand không có Badge", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto("/view/careers-01")
+  const section = page.getByRole("region", { name: "We’re looking for talented people" })
+  expect(Math.round((await section.boundingBox())!.height)).toBe(842)
+  const jobs = section.getByRole("heading", { level: 3 })
+  await expect(jobs).toHaveCount(6)
+  expect((await jobs.nth(0).boundingBox())!.y).toBe((await jobs.nth(1).boundingBox())!.y)
+  expect(Math.round((await page.getByRole("region", { name: "Open positions, brand" }).boundingBox())!.height)).toBe(842)
+  await page.setViewportSize({ width: 393, height: 852 })
+  await page.goto("/view/careers-01")
+  expect(Math.round((await page.getByRole("region", { name: "We’re looking for talented people" }).boundingBox())!.height)).toBe(1572)
+  expect(Math.round((await page.getByRole("region", { name: "Open positions, brand" }).boundingBox())!.height)).toBe(1380)
+})

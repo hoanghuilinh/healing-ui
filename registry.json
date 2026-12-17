@@ -3363,6 +3363,29 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "careers-01",
+      "type": "registry:block",
+      "title": "Careers 01",
+      "description": "Section tuyển dụng theo Figma Careers section (simple-03): 6 vị trí có phòng ban, mô tả, địa điểm, hình thức; theme default, brand.",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/badge"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#careers-01",
+      "files": [
+        {
+          "path": "registry/healing/blocks/careers-01/page.tsx",
+          "type": "registry:page",
+          "target": "app/careers-01/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/careers-01/components/careers-section.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }

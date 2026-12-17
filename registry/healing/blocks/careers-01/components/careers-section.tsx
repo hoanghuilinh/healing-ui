@@ -1,0 +1,109 @@
+import * as React from "react"
+import { ClockIcon, LocationIcon } from "@healing-icons/react"
+
+import { cn } from "@/registry/healing/lib/utils"
+import { Badge } from "@/registry/healing/ui/badge"
+import type { BadgeColor } from "@/registry/healing/ui/badge-variants"
+
+// Block careers-01 (Figma Careers section 1507:252424, type simple-03): đệm trên dưới 96 (mobile 64), khung 1280 lề 20 (mobile 16),
+// hai khối cách 64 (mobile 48). Đầu trang chữ trái tối đa 768 (Display md Semibold 36, mobile 30; mô tả Text xl, mobile lg).
+// Vị trí (Figma Job post simple): viền trên 1 border-secondary (bóng inset, như nét viền bên trong của Figma), đệm trên 24;
+// tên Text md Semibold và Badge outline-pill md có chấm cách 8 (mobile xếp dọc); mô tả Text md cách 8; địa điểm và hình thức
+// Text sm Semibold, icon 20 fg-quaternary cách 6, hai mục cách 16, cách phần chữ 20. Lưới 2 cột cách 64 ngang, 48 dọc; mobile
+// 1 cột cách 32. Tên là link phủ cả mục (một điểm dừng Tab, vòng focus phủ mục).
+// theme brand (Figma): nền bg-brand-section, viền border-brand-alt, chữ on-brand, không có Badge.
+
+type Job = { title: string; department: string; color: BadgeColor; description: string; location: string; type: string; href: string }
+
+const JOBS: Job[] = [
+  { title: "Product Designer", department: "Design", color: "blue", description: "We’re looking for a mid-level product designer to join our team.", location: "Remote", type: "Full-time", href: "#product-designer" },
+  { title: "Engineering Manager", department: "Software Development", color: "pink", description: "We’re looking for an experienced engineering manager to join our team.", location: "Remote", type: "Full-time", href: "#engineering-manager" },
+  { title: "Customer Success Manager", department: "Careers", color: "success", description: "We’re looking for a customer success manager to join our team.", location: "Remote", type: "Full-time", href: "#customer-success-manager" },
+  { title: "Account Executive", department: "Sales", color: "indigo", description: "We’re looking for an account executive to join our team.", location: "Remote", type: "Full-time", href: "#account-executive" },
+  { title: "SEO Marketing Manager", department: "Marketing", color: "orange", description: "We’re looking for an experienced SEO marketing manager to join our team.", location: "Remote", type: "Full-time", href: "#seo-marketing-manager" },
+  { title: "UX Researcher", department: "Design", color: "blue", description: "We’re looking for a senior user researcher to join our team.", location: "Remote", type: "Full-time", href: "#ux-researcher" },
+]
+
+type CareersSectionProps = React.ComponentProps<"section"> & {
+  theme?: "default" | "brand"
+  subheading?: React.ReactNode
+  title?: React.ReactNode
+  description?: React.ReactNode
+  jobs?: Job[]
+}
+
+export function CareersSection({
+  theme = "default",
+  subheading = "Open positions",
+  title = "We’re looking for talented people",
+  description = "We’re a 100% remote team spread all across the world. Join us!",
+  jobs = JOBS,
+  className,
+  ...props
+}: CareersSectionProps) {
+  const brand = theme === "brand"
+  const id = React.useId()
+  const headingId = `${id}-title`
+  const muted = brand ? "text-tertiary-on-brand" : "text-tertiary"
+  return (
+    <section
+      aria-labelledby={props["aria-label"] ? undefined : headingId}
+      data-theme={theme}
+      data-slot="careers-section"
+      className={cn("py-8xl tablet:py-10xl", brand ? "bg-brand-section" : "bg-primary", className)}
+      {...props}
+    >
+      <div className="mx-auto flex max-w-[1280px] flex-col gap-7xl px-2xl tablet:gap-8xl tablet:px-3xl">
+        <div className="flex max-w-[768px] flex-col gap-2xl tablet:gap-3xl">
+          <div className="flex flex-col gap-xl">
+            <p className={cn("text-sm font-semibold tablet:text-md", brand ? "text-secondary-on-brand" : "text-brand-secondary")}>{subheading}</p>
+            <h2 id={headingId} className={cn("text-display-md font-semibold", brand ? "text-primary-on-brand" : "text-primary")}>
+              {title}
+            </h2>
+          </div>
+          <p className={cn("text-lg tablet:text-xl", muted)}>{description}</p>
+        </div>
+        <ul className="grid grid-cols-1 gap-y-5xl tablet:grid-cols-2 tablet:gap-x-8xl tablet:gap-y-7xl">
+          {jobs.map((job) => (
+            <li
+              key={job.href}
+              className={cn(
+                "group/job relative flex flex-col gap-3xl pt-4xl",
+                brand ? "shadow-[inset_0_1px_0_var(--color-border-brand-alt)]" : "shadow-[inset_0_1px_0_var(--color-border-secondary)]"
+              )}
+            >
+              <div className="flex flex-col gap-md">
+                <div className="flex flex-col items-start gap-md tablet:flex-row tablet:items-center">
+                  <h3 className={cn("text-md font-semibold", brand ? "text-primary-on-brand" : "text-primary")}>
+                    <a
+                      href={job.href}
+                      className="rounded-xs outline-none after:absolute after:inset-0 after:content-[''] focus-visible:after:shadow-focus-ring"
+                    >
+                      {job.title}
+                    </a>
+                  </h3>
+                  {!brand && (
+                    <Badge type="outline-pill" size="md" color={job.color} dot>
+                      {job.department}
+                    </Badge>
+                  )}
+                </div>
+                <p className={cn("text-md", muted)}>{job.description}</p>
+              </div>
+              <ul className={cn("flex flex-wrap items-center gap-2xl text-sm font-semibold", muted)}>
+                <li className="flex items-center gap-sm">
+                  <LocationIcon aria-hidden className={cn("size-5", !brand && "text-fg-quaternary")} />
+                  {job.location}
+                </li>
+                <li className="flex items-center gap-sm">
+                  <ClockIcon aria-hidden className={cn("size-5", !brand && "text-fg-quaternary")} />
+                  {job.type}
+                </li>
+              </ul>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )
+}
