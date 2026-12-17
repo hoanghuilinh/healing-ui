@@ -2,8 +2,11 @@
 
 import * as React from "react"
 import { Tabs as TabsPrimitive } from "@base-ui/react/tabs"
+import { ChevronLeftIcon, ChevronRightIcon } from "@healing-icons/react"
 
 import { cn } from "@/registry/healing/lib/utils"
+import { ButtonUtility } from "@/registry/healing/ui/button-utility"
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/registry/healing/ui/select"
 
 // Figma: Tabs (1118:69893), Tabs (vertical) (1397:9880), Tab (43:2412), Tab divider (18257:18433).
 // Bảng ánh xạ: docs/mapping/tabs.md. Hành vi là Base UI Tabs: tablist, tab aria-selected, aria-controls,
@@ -28,19 +31,45 @@ const ListCtx = React.createContext<{ type: TabsType; size: TabsSize; orientatio
 })
 
 const OrientationCtx = React.createContext<TabsOrientation>("horizontal")
+// Giá trị tab đang chọn, cho TabsSelect (mobile) đọc và đổi cùng TabsList.
+const ValueCtx = React.createContext<{ value: unknown; select: (v: unknown) => void } | null>(null)
 
 type TabsProps = Omit<TabsPrimitive.Root.Props, "className"> & { className?: string }
 
 /** Vùng gồm danh sách tab và các panel. value, defaultValue, onValueChange; orientation vertical cho tab dọc. */
-function Tabs({ className, orientation = "horizontal", ...props }: TabsProps) {
+function Tabs({ className, orientation = "horizontal", onValueChange, ...props }: TabsProps) {
+  // Ghi lại tab đang chọn (kể cả lựa chọn tự động lúc đầu) cho TabsSelect hiển thị.
+  const [inner, setInner] = React.useState<unknown>(props.value ?? props.defaultValue ?? null)
+  const value = props.value !== undefined ? props.value : inner
+  const rootRef = React.useRef<HTMLDivElement>(null)
+  // TabsSelect đổi tab bằng cách bấm đúng TabsTrigger: Base UI vẫn giữ trạng thái (có điều khiển hay không).
+  const select = React.useCallback((v: unknown) => {
+    const tab = Array.from(rootRef.current?.querySelectorAll<HTMLElement>("[data-slot=tabs-trigger]") ?? []).find(
+      (el) => el.dataset.value === String(v)
+    )
+    tab?.click()
+  }, [])
+  const ctx = React.useMemo(() => ({ value, select }), [value, select])
   return (
     <OrientationCtx.Provider value={orientation}>
-      <TabsPrimitive.Root
-        data-slot="tabs"
-        orientation={orientation}
-        className={cn("flex flex-col gap-2xl data-[orientation=vertical]:flex-row", className)}
-        {...props}
-      />
+      <ValueCtx.Provider value={ctx}>
+        <TabsPrimitive.Root
+          ref={rootRef}
+          data-slot="tabs"
+          orientation={orientation}
+          onValueChange={(v, details) => {
+            setInner(v)
+            onValueChange?.(v, details)
+          }}
+          className={cn(
+            "flex flex-col gap-2xl data-[orientation=vertical]:flex-row",
+            // Có TabsSelect: dưới 768 px ẩn hàng tab, hiện Select (Figma breakpoint mobile).
+            "max-tablet:[&:has(>[data-slot=tabs-select])>[data-slot=tabs-list]]:hidden max-tablet:[&:has(>[data-slot=tabs-select])>[data-slot=tabs-scroll]]:hidden",
+            className
+          )}
+          {...props}
+        />
+      </ValueCtx.Provider>
     </OrientationCtx.Provider>
   )
 }
@@ -50,20 +79,24 @@ const isFilled = (t: TabsType) => t === "line-filled-brand" || t === "line-fille
 
 // Danh sách ngang rộng hết khung như Figma (đường kẻ, rãnh kéo dài); tab ôm chữ. line và họ line-filled có
 // đường kẻ 1 px dưới; dọc thì chỉ tab chọn có gạch trái. track có rãnh.
+// Đường kẻ 1 px dưới hàng tab: vẽ bằng bóng trong (không chiếm chỗ) để gạch 2 px của tab chọn phủ lên,
+// và không bị cắt khi hàng tab cuộn ngang.
+const LINE_RULE = "shadow-[inset_0_-1px_0_var(--color-border-secondary)]"
 const LIST: Record<TabsType, Record<TabsOrientation, string>> = {
   "pill-brand": { horizontal: "gap-xs", vertical: "gap-xs" },
   "pill-gray": { horizontal: "gap-xs", vertical: "gap-xs" },
-  line: { horizontal: "gap-xl border-b border-secondary", vertical: "gap-md" },
-  "line-filled-brand": { horizontal: "gap-xl border-b border-secondary", vertical: "gap-md" },
-  "line-filled-gray": { horizontal: "gap-xl border-b border-secondary", vertical: "gap-md" },
-  "line-outline": { horizontal: "gap-xl border-b border-secondary", vertical: "gap-md" },
+  line: { horizontal: cn("gap-xl", LINE_RULE), vertical: "gap-md" },
+  "line-filled-brand": { horizontal: cn("gap-xl", LINE_RULE), vertical: "gap-md" },
+  "line-filled-gray": { horizontal: cn("gap-xl", LINE_RULE), vertical: "gap-md" },
+  "line-outline": { horizontal: cn("gap-xl", LINE_RULE), vertical: "gap-md" },
+  // Rãnh: viền vẽ phía trong như Figma (inset-ring, không cộng thêm chiều cao); track-compact tab chọn đè lên viền.
   track: {
-    horizontal: "gap-xs rounded-lg border border-secondary bg-secondary-alt p-xs",
-    vertical: "gap-xs rounded-lg border border-secondary bg-secondary-alt p-xs",
+    horizontal: "gap-xs rounded-lg inset-ring inset-ring-(--color-border-secondary) bg-secondary-alt p-xs",
+    vertical: "gap-xs rounded-lg inset-ring inset-ring-(--color-border-secondary) bg-secondary-alt p-xs",
   },
   "track-compact": {
-    horizontal: "gap-xxs rounded-md border border-secondary bg-secondary-alt",
-    vertical: "gap-xxs rounded-md border border-secondary bg-secondary-alt",
+    horizontal: "gap-xxs rounded-md inset-ring inset-ring-(--color-border-secondary) bg-secondary-alt",
+    vertical: "gap-xxs rounded-md inset-ring inset-ring-(--color-border-secondary) bg-secondary-alt",
   },
 }
 
@@ -78,29 +111,134 @@ type TabsListProps = Omit<TabsPrimitive.List.Props, "className"> & {
   size?: TabsSize
   /** Chia đều bề ngang cho các tab. */
   fullWidth?: boolean
+  /**
+   * Hàng ngang dài hơn khung thì cuộn ngang; true hiện nút cuộn trái, phải (Figma showScrollButtons) khi tràn.
+   * Nút không nhận Tab: bàn phím dùng mũi tên trong hàng tab, tab chọn tự cuộn vào khung.
+   */
+  scrollButtons?: boolean
+  /** Tên đọc của nút cuộn. Mặc định "Scroll left", "Scroll right". */
+  scrollLabels?: [string, string]
 }
 
 /** Hàng tab (role tablist). Đặt type, size ở đây; mọi TabsTrigger, TabsBadge, TabsSeparator bên trong theo. */
-function TabsList({ className, type = "pill-brand", size = "sm", fullWidth, children, ...props }: TabsListProps) {
+function TabsList({
+  className,
+  type = "pill-brand",
+  size = "sm",
+  fullWidth,
+  scrollButtons,
+  scrollLabels = ["Scroll left", "Scroll right"],
+  children,
+  ...props
+}: TabsListProps) {
   const orientation = React.useContext(OrientationCtx)
   const value = React.useMemo(() => ({ type, size, orientation }), [type, size, orientation])
+  const scroll = scrollButtons && orientation === "horizontal"
+  const ref = React.useRef<HTMLDivElement>(null)
+  const [edge, setEdge] = React.useState({ overflow: false, start: true, end: true })
+  React.useEffect(() => {
+    const el = ref.current
+    if (!scroll || !el) return
+    const update = () => {
+      const max = el.scrollWidth - el.clientWidth
+      setEdge({ overflow: max > 1, start: el.scrollLeft <= 1, end: el.scrollLeft >= max - 1 })
+    }
+    update()
+    const ro = new ResizeObserver(update)
+    ro.observe(el)
+    el.addEventListener("scroll", update, { passive: true })
+    return () => {
+      ro.disconnect()
+      el.removeEventListener("scroll", update)
+    }
+  }, [scroll])
+  const by = (dir: -1 | 1) => ref.current?.scrollBy({ left: dir * ref.current.clientWidth * 0.8, behavior: "smooth" })
+  const lineFamily = isLine(type) || isFilled(type)
+  const list = (
+    <TabsPrimitive.List
+      ref={ref}
+      data-slot="tabs-list"
+      data-type={type}
+      data-size={size}
+      className={cn(
+        "relative flex w-full shrink-0 items-stretch data-[orientation=vertical]:w-fit data-[orientation=vertical]:flex-col data-[orientation=vertical]:self-start",
+        LIST[type][orientation],
+        fullWidth && "*:data-[slot=tabs-trigger]:flex-1",
+        scroll &&
+          "min-w-0 flex-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
+        // Hàng cuộn: đường kẻ nằm ở khung ngoài để chạy dưới cả nút cuộn như Figma.
+        scroll && lineFamily && "shadow-none",
+        className
+      )}
+      {...props}
+    >
+      {children}
+    </TabsPrimitive.List>
+  )
+  if (!scroll) return <ListCtx.Provider value={value}>{list}</ListCtx.Provider>
+  // Figma: nút Button utility xs tertiary, cách hàng tab 4, nâng lên 8 so với đáy (họ line).
+  const btn = (dir: -1 | 1) =>
+    edge.overflow ? (
+      <span className={cn("flex shrink-0 items-center", lineFamily && "self-stretch pb-md")}>
+        <ButtonUtility
+          size="xs"
+          hierarchy="tertiary"
+          tabIndex={-1}
+          icon={dir < 0 ? <ChevronLeftIcon /> : <ChevronRightIcon />}
+          accessibleLabel={dir < 0 ? scrollLabels[0] : scrollLabels[1]}
+          disabled={dir < 0 ? edge.start : edge.end}
+          onClick={() => by(dir)}
+        />
+      </span>
+    ) : null
   return (
     <ListCtx.Provider value={value}>
-      <TabsPrimitive.List
-        data-slot="tabs-list"
-        data-type={type}
-        data-size={size}
-        className={cn(
-          "relative flex w-full shrink-0 items-stretch data-[orientation=vertical]:w-fit data-[orientation=vertical]:flex-col data-[orientation=vertical]:self-start",
-          LIST[type][orientation],
-          fullWidth && "*:data-[slot=tabs-trigger]:flex-1",
-          className
-        )}
-        {...props}
-      >
-        {children}
-      </TabsPrimitive.List>
+      <div data-slot="tabs-scroll" className={cn("flex w-full min-w-0 items-stretch gap-xs", lineFamily && LINE_RULE)}>
+        {btn(-1)}
+        {list}
+        {btn(1)}
+      </div>
     </ListCtx.Provider>
+  )
+}
+
+type TabsSelectProps = {
+  /** Các tab, cùng value và chữ với TabsTrigger. */
+  items: { value: string; label: React.ReactNode }[]
+  /** sm · md · lg như TabsList: ô cao 36, 40, 44. */
+  size?: TabsSize
+  /** Tên đọc của ô chọn (nên trùng tên vùng tab). */
+  "aria-label"?: string
+  className?: string
+}
+
+/**
+ * Figma breakpoint mobile: dưới 768 px hàng tab đổi thành Select. Đặt ngay trong Tabs, cạnh TabsList;
+ * từ 768 px ô ẩn, hàng tab hiện. Đổi ô là đổi tab (cùng giá trị với Tabs).
+ */
+function TabsSelect({ items, size = "md", className, "aria-label": ariaLabel = "Tabs" }: TabsSelectProps) {
+  const ctx = React.useContext(ValueCtx)
+  const sel = items.map((i) => ({ value: i.value, label: i.label }))
+  return (
+    <div data-slot="tabs-select" className={cn("tablet:hidden", className)}>
+      <Select
+        items={sel}
+        size={size}
+        value={(ctx?.value as string | undefined) ?? null}
+        onValueChange={(v) => ctx?.select(v)}
+      >
+        <SelectTrigger aria-label={ariaLabel}>
+          <SelectValue />
+        </SelectTrigger>
+        <SelectContent>
+          {items.map((i) => (
+            <SelectItem key={String(i.value)} value={i.value}>
+              {i.label}
+            </SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
+    </div>
   )
 }
 
@@ -143,7 +281,7 @@ const DISABLED_HOVER = "data-disabled:hover:bg-transparent data-disabled:hover:t
 
 // Họ line: gạch nằm đè lên đường kẻ của danh sách.
 const UNDERLINE: Record<TabsOrientation, string> = {
-  horizontal: "-mb-px border-b-2 border-transparent hover:border-primary",
+  horizontal: "border-b-2 border-transparent hover:border-primary",
   vertical: "border-l-2 border-transparent hover:border-primary",
 }
 const UNDERLINE_ACTIVE: Record<"brand" | "gray", string> = {
@@ -171,9 +309,16 @@ const FILLED: Partial<Record<TabsType, string>> = {
   ),
 }
 // Cao ngoài 40, 44, 48: khung trong 32, 36, 40 + 8 tới mép dưới (gồm gạch 2 px, Figma vẽ viền trong).
-const FILLED_OUTER: Record<TabsOrientation, string> = {
-  horizontal: "px-xxs pb-sm",
-  vertical: "py-xxs pl-lg",
+// Figma: ngang sm đệm 4 hai bên (md, lg 2); dọc đệm 10 hoặc 12 hai bên (gồm gạch trái 2), trên dưới 0, 2, 4.
+const FILLED_OUTER: Record<TabsOrientation, Record<TabsSize, string>> = {
+  horizontal: { sm: "px-xs pb-sm", md: "px-xxs pb-sm", lg: "px-xxs pb-sm" },
+  vertical: { sm: "pl-md pr-lg", md: "py-xxs pl-lg pr-xl", lg: "py-xs pl-lg pr-xl" },
+}
+// Khung trong của tab dọc: không có lớp đệm chữ 2 px như tab ngang (sm cao 28, đệm 8; md, lg đệm 10).
+const FILLED_V_BOX: Record<TabsSize, string> = {
+  sm: "h-7 px-md text-sm [&_svg]:size-4",
+  md: "h-9 px-lg text-sm [&_svg]:size-4",
+  lg: "h-10 px-lg text-md [&_svg]:size-5",
 }
 
 type TabsTriggerProps = Omit<TabsPrimitive.Tab.Props, "className"> & {
@@ -198,7 +343,7 @@ function TabsTrigger({ className, iconOnly, children, ...props }: TabsTriggerPro
       UNDERLINE_ACTIVE.brand
     )
   } else if (filled) {
-    cls = cn(UNDERLINE[orientation], FILLED_OUTER[orientation], FILLED[type], "focus-visible:*:data-[slot=tabs-trigger-content]:shadow-focus-ring")
+    cls = cn(UNDERLINE[orientation], FILLED_OUTER[orientation][size], FILLED[type], "focus-visible:*:data-[slot=tabs-trigger-content]:shadow-focus-ring")
   } else {
     cls = cn(BOX[size], PILL[type], DISABLED_HOVER, vertical && "justify-start")
   }
@@ -206,6 +351,7 @@ function TabsTrigger({ className, iconOnly, children, ...props }: TabsTriggerPro
   return (
     <TabsPrimitive.Tab
       data-slot="tabs-trigger"
+      data-value={props.value === undefined ? undefined : String(props.value)}
       data-icon-only={iconOnly ? "" : undefined}
       className={cn(
         TRIGGER_BASE,
@@ -222,7 +368,7 @@ function TabsTrigger({ className, iconOnly, children, ...props }: TabsTriggerPro
           className={cn(
             "inline-flex w-full items-center gap-sm rounded-sm transition-colors",
             !vertical && "justify-center",
-            BOX[size],
+            vertical ? FILLED_V_BOX[size] : BOX[size],
             iconOnly && "aspect-square justify-center px-0"
           )}
         >
@@ -288,5 +434,5 @@ function TabsContent({ className, ...props }: Omit<TabsPrimitive.Panel.Props, "c
   )
 }
 
-export { Tabs, TabsList, TabsTrigger, TabsBadge, TabsSeparator, TabsContent }
-export type { TabsProps, TabsListProps, TabsTriggerProps, TabsType, TabsSize }
+export { Tabs, TabsList, TabsSelect, TabsTrigger, TabsBadge, TabsSeparator, TabsContent }
+export type { TabsProps, TabsListProps, TabsSelectProps, TabsTriggerProps, TabsType, TabsSize }
