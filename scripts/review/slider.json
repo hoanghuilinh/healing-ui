@@ -1,0 +1,299 @@
+{
+ "component": "Slider",
+ "figmaSet": "1086:534",
+ "rows": [
+  {
+   "id": "brand",
+   "label": "tone=brand: size md, sm × style ring, dot × mode single, range",
+   "note": "Khớp: rãnh 8 (md), 4 (sm) bg-tertiary, đoạn tô fg-brand-primary; núm ring viền 2, núm dot viền 1 chấm 10 (md), 6 (sm); núm tâm đặt đúng giá trị (tràn nửa núm ra ngoài rãnh như Figma). Lệch còn lại: khử răng cưa viền tròn.",
+   "variants": [
+    {
+     "tone": "brand",
+     "size": "md",
+     "style": "ring",
+     "mode": "single",
+     "label": "none"
+    },
+    {
+     "tone": "brand",
+     "size": "md",
+     "style": "ring",
+     "mode": "range",
+     "label": "none"
+    },
+    {
+     "tone": "brand",
+     "size": "md",
+     "style": "dot",
+     "mode": "single",
+     "label": "none"
+    },
+    {
+     "tone": "brand",
+     "size": "md",
+     "style": "dot",
+     "mode": "range",
+     "label": "none"
+    },
+    {
+     "tone": "brand",
+     "size": "sm",
+     "style": "ring",
+     "mode": "single",
+     "label": "none"
+    },
+    {
+     "tone": "brand",
+     "size": "sm",
+     "style": "ring",
+     "mode": "range",
+     "label": "none"
+    },
+    {
+     "tone": "brand",
+     "size": "sm",
+     "style": "dot",
+     "mode": "single",
+     "label": "none"
+    },
+    {
+     "tone": "brand",
+     "size": "sm",
+     "style": "dot",
+     "mode": "range",
+     "label": "none"
+    }
+   ]
+  },
+  {
+   "id": "neutral",
+   "label": "tone=neutral: size md, sm × style ring, dot × mode single, range",
+   "note": "Khớp: đoạn tô và chấm nền inverse-solid, núm ring viền fg-primary. Lệch còn lại: khử răng cưa viền tròn.",
+   "variants": [
+    {
+     "tone": "neutral",
+     "size": "md",
+     "style": "ring",
+     "mode": "single",
+     "label": "none"
+    },
+    {
+     "tone": "neutral",
+     "size": "md",
+     "style": "ring",
+     "mode": "range",
+     "label": "none"
+    },
+    {
+     "tone": "neutral",
+     "size": "md",
+     "style": "dot",
+     "mode": "single",
+     "label": "none"
+    },
+    {
+     "tone": "neutral",
+     "size": "md",
+     "style": "dot",
+     "mode": "range",
+     "label": "none"
+    },
+    {
+     "tone": "neutral",
+     "size": "sm",
+     "style": "ring",
+     "mode": "single",
+     "label": "none"
+    },
+    {
+     "tone": "neutral",
+     "size": "sm",
+     "style": "ring",
+     "mode": "range",
+     "label": "none"
+    },
+    {
+     "tone": "neutral",
+     "size": "sm",
+     "style": "dot",
+     "mode": "single",
+     "label": "none"
+    },
+    {
+     "tone": "neutral",
+     "size": "sm",
+     "style": "dot",
+     "mode": "range",
+     "label": "none"
+    }
+   ]
+  },
+  {
+   "id": "overlay",
+   "label": "tone=overlay: size md, sm × style ring, dot × mode single, range",
+   "note": "Khớp: rãnh trắng 30%, đoạn tô và núm trắng; khung nền tối như Figma. Lệch còn lại: khử răng cưa viền tròn.",
+   "variants": [
+    {
+     "tone": "overlay",
+     "size": "md",
+     "style": "ring",
+     "mode": "single",
+     "label": "none"
+    },
+    {
+     "tone": "overlay",
+     "size": "md",
+     "style": "ring",
+     "mode": "range",
+     "label": "none"
+    },
+    {
+     "tone": "overlay",
+     "size": "md",
+     "style": "dot",
+     "mode": "single",
+     "label": "none"
+    },
+    {
+     "tone": "overlay",
+     "size": "md",
+     "style": "dot",
+     "mode": "range",
+     "label": "none"
+    },
+    {
+     "tone": "overlay",
+     "size": "sm",
+     "style": "ring",
+     "mode": "single",
+     "label": "none"
+    },
+    {
+     "tone": "overlay",
+     "size": "sm",
+     "style": "ring",
+     "mode": "range",
+     "label": "none"
+    },
+    {
+     "tone": "overlay",
+     "size": "sm",
+     "style": "dot",
+     "mode": "single",
+     "label": "none"
+    },
+    {
+     "tone": "overlay",
+     "size": "sm",
+     "style": "dot",
+     "mode": "range",
+     "label": "none"
+    }
+   ]
+  },
+  {
+   "id": "labels",
+   "label": "label bottom, top-floating × size md, sm × mode single, range (brand ring)",
+   "note": "Khớp: chữ dưới núm text-md Medium, bong bóng trên núm xs Semibold có viền và bóng lg, cách núm 10. Giữ có lý do: code chừa chỗ phía trên cho bong bóng (pt 40) để không đè nội dung trên; Figma để bong bóng tràn ra ngoài khung, nên hàng code cao hơn 8 px.",
+   "variants": [
+    {
+     "tone": "brand",
+     "size": "md",
+     "style": "ring",
+     "mode": "single",
+     "label": "bottom"
+    },
+    {
+     "tone": "brand",
+     "size": "md",
+     "style": "ring",
+     "mode": "range",
+     "label": "bottom"
+    },
+    {
+     "tone": "brand",
+     "size": "sm",
+     "style": "ring",
+     "mode": "single",
+     "label": "bottom"
+    },
+    {
+     "tone": "brand",
+     "size": "sm",
+     "style": "ring",
+     "mode": "range",
+     "label": "bottom"
+    },
+    {
+     "tone": "brand",
+     "size": "md",
+     "style": "ring",
+     "mode": "single",
+     "label": "top-floating"
+    },
+    {
+     "tone": "brand",
+     "size": "md",
+     "style": "ring",
+     "mode": "range",
+     "label": "top-floating"
+    },
+    {
+     "tone": "brand",
+     "size": "sm",
+     "style": "ring",
+     "mode": "single",
+     "label": "top-floating"
+    },
+    {
+     "tone": "brand",
+     "size": "sm",
+     "style": "ring",
+     "mode": "range",
+     "label": "top-floating"
+    }
+   ]
+  },
+  {
+   "id": "extras",
+   "label": "showTicks md, sm; isDisabled md single, sm range",
+   "note": "Đã sửa: khoá thì chỉ đoạn tô mờ 50%, núm giữ màu như Figma (trước núm cũng mờ); có test. Khớp: vạch chia 4 (md), 2 (sm) màu fg-quaternary, nằm dưới đoạn tô. Lệch còn lại: khử răng cưa viền tròn.",
+   "variants": [
+    {
+     "tone": "brand",
+     "size": "md",
+     "style": "ring",
+     "mode": "single",
+     "label": "none",
+     "ticks": true
+    },
+    {
+     "tone": "brand",
+     "size": "sm",
+     "style": "ring",
+     "mode": "single",
+     "label": "none",
+     "ticks": true
+    },
+    {
+     "tone": "brand",
+     "size": "md",
+     "style": "ring",
+     "mode": "single",
+     "label": "none",
+     "disabled": true
+    },
+    {
+     "tone": "brand",
+     "size": "sm",
+     "style": "ring",
+     "mode": "range",
+     "label": "none",
+     "disabled": true
+    }
+   ]
+  }
+ ],
+ "effects": [],
+ "questions": []
+}

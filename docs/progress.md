@@ -4,10 +4,11 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 
 ## Đang chạy
 
-- Đang gộp chuỗi PR: #118 đến #178 đã merge; #179 Avatar group lên Stable gộp main, chờ CI.
+- Đang gộp chuỗi PR: #118 đến #179 đã merge; #180 Slider lên Stable gộp main, chờ CI.
 
 ## Chuỗi đã xong
 
+- 17/12/2026: #179 Avatar group lên Stable.
 - 17/12/2026: #178 Collapsible lên Stable Aligned.
 - 17/12/2026: #177 Pagination lên Stable Aligned.
 - 17/12/2026: #176 Tag lên Stable Aligned.

@@ -28,3 +28,10 @@
 
 - Núm sm 16 có lớp before đệm vùng chạm tới 24 (WCAG 2.5.8, theo ghi chú A11y trong Figma).
 - Slider field (18752:600) chưa làm: ô số kiêm thanh trượt cho panel thuộc tính, ưu tiên sau.
+
+## Lên Stable (17/12/2026)
+
+Claude tự duyệt theo A13. Trang so Figma và code (5 hàng, 36 mẫu): https://claude.ai/artifact/AK7x7rYb3k3ZYfnZEE2jvt
+- Sửa: khoá (disabled) thì chỉ đoạn tô mờ 50%, núm giữ màu như Figma isDisabled; có test.
+- Giữ có lý do: valueLabel top-floating chừa chỗ phía trên (pt 40) để bong bóng không đè nội dung; Figma để bong bóng tràn ngoài khung.
+- Slider field (18752:600) vẫn Planned.
