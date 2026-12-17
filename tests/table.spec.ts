@@ -47,3 +47,24 @@ test("table: chọn hàng và sắp xếp", async ({ page }) => {
   await expect(head).toHaveAttribute("aria-sort", "ascending")
   await expect(table.locator("tbody tr").first()).toContainText("Trần Bình")
 })
+
+test("table: số đo theo Figma (checkbox 20 cách chữ 12, kẻ dưới phía trong, nền tiêu đề divider)", async ({ page }) => {
+  await page.goto("/review/table")
+  const row = page.locator("#text tr").last()
+  const box = await row.locator("[role=checkbox]").boundingBox()
+  expect(box!.width).toBe(20)
+  const text = await row.getByText("Text", { exact: true }).boundingBox()
+  expect(Math.round(text!.x - (box!.x + box!.width))).toBe(12)
+  expect((await row.boundingBox())!.height).toBe(72)
+  const shadow = await row.locator("td").last().evaluate((el) => getComputedStyle(el).boxShadow)
+  expect(shadow).toContain("inset")
+
+  await page.goto("/review/table-head")
+  const th = page.locator("#h-check th").last()
+  expect((await th.boundingBox())!.height).toBe(44)
+
+  await page.goto(PAGE)
+  const head = page.getByRole("table", { name: "Hoá đơn", exact: true }).getByRole("columnheader").first()
+  const bg = await head.evaluate((el) => getComputedStyle(el).backgroundColor)
+  expect(bg).not.toBe("rgba(0, 0, 0, 0)")
+})

@@ -1,9 +1,14 @@
 "use client"
 
 import * as React from "react"
-import { ArrowDownIcon, ArrowUpIcon, ChevronExpandYIcon } from "@healing-icons/react"
+import {
+  ArrowDownIcon,
+  ArrowUpIcon,
+  ChevronExpandYIcon,
+} from "@healing-icons/react"
 
 import { cn } from "@/registry/healing/lib/utils"
+import { CheckboxSizeContext } from "@/registry/healing/ui/checkbox"
 
 type TableSize = "xs" | "sm" | "md"
 type TableRowStyle = "divider" | "striped"
@@ -11,14 +16,23 @@ type TableSort = "ascending" | "descending" | "none"
 
 const TableContext = React.createContext<{ size: TableSize }>({ size: "md" })
 
+// Kẻ dưới vẽ phía trong (bóng inset 1 px) như stroke inside của Figma: không cộng thêm chiều cao.
 // Cao ô theo Figma: header xs 32, sm 40, md 44; ô dữ liệu xs 48, sm 64, md 72. Lề ngang 16 mọi cỡ.
-const HEAD_HEIGHT: Record<TableSize, string> = { xs: "h-8", sm: "h-10", md: "h-11" }
-const CELL_HEIGHT: Record<TableSize, string> = { xs: "h-12 py-xs", sm: "h-16 py-2xl", md: "h-18 py-2xl" }
+const HEAD_HEIGHT: Record<TableSize, string> = {
+  xs: "h-8 py-xs",
+  sm: "h-10 py-md",
+  md: "h-11 py-xl",
+}
+const CELL_HEIGHT: Record<TableSize, string> = {
+  xs: "h-12 py-xs",
+  sm: "h-16 py-2xl",
+  md: "h-18 py-2xl",
+}
 
 type TableProps = React.ComponentProps<"table"> & {
   /** xs (bảng gọn), sm, md (mặc định): cao ô 48, 64, 72; tiêu đề 32, 40, 44. */
   size?: TableSize
-  /** divider (mặc định): kẻ dưới mỗi hàng. striped: hàng lẻ nền bg-secondary (chỉ trang trí). */
+  /** divider (mặc định): kẻ dưới mỗi hàng, tiêu đề nền bg-secondary. striped: hàng lẻ nền bg-secondary (chỉ trang trí). */
   rowStyle?: TableRowStyle
   /** Khung thẻ bo 12, viền, đổ bóng như Figma (mặc định true). false: chỉ vùng cuộn ngang. */
   framed?: boolean
@@ -41,38 +55,45 @@ function Table({
   const label = props["aria-label"]
   return (
     <TableContext.Provider value={{ size }}>
-      <div
-        data-slot="table-container"
-        className={cn(
-          "relative w-full",
-          // Viền vẽ ở lớp ::after trên cùng: nền hàng (chọn, sọc, chân bảng) không che viền khung.
-          framed &&
-            "overflow-hidden rounded-xl bg-primary shadow-xs after:pointer-events-none after:absolute after:inset-0 after:rounded-xl after:inset-ring after:inset-ring-(--color-border-secondary)",
-          containerClassName
-        )}
-      >
+      {/* Checkbox trong bảng (chọn hàng, chọn tất cả) cỡ md 20 như Figma; prop size của từng ô vẫn ưu tiên. */}
+      <CheckboxSizeContext.Provider value="md">
         <div
-          data-slot="table-scroll"
-          className="w-full overflow-x-auto rounded-[inherit] outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--color-focus-ring)"
-          tabIndex={0}
-          role="region"
-          aria-label={label ?? "Bảng"}
+          data-slot="table-container"
+          className={cn(
+            "relative w-full",
+            // Viền vẽ ở lớp ::after trên cùng: nền hàng (chọn, sọc, chân bảng) không che viền khung.
+            framed &&
+              "overflow-hidden rounded-xl bg-primary shadow-xs after:pointer-events-none after:absolute after:inset-0 after:rounded-xl after:inset-ring after:inset-ring-(--color-border-secondary)",
+            containerClassName
+          )}
         >
-          <table
-            data-slot="table"
-            data-size={size}
-            data-row-style={rowStyle}
-            className={cn(
-              "w-full caption-bottom border-separate border-spacing-0 text-sm",
-              rowStyle === "striped" && "[&_tbody_tr:nth-child(odd)]:bg-secondary",
-              // Hàng cuối không kẻ dưới để không chồng viền khung.
-              framed && "[&_tbody_tr:last-child_td]:border-b-0 [&_tfoot_tr:last-child_td]:border-b-0",
-              className
-            )}
-            {...props}
-          />
+          <div
+            data-slot="table-scroll"
+            className="w-full overflow-x-auto rounded-[inherit] outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--color-focus-ring)"
+            tabIndex={0}
+            role="region"
+            aria-label={label ?? "Bảng"}
+          >
+            <table
+              data-slot="table"
+              data-size={size}
+              data-row-style={rowStyle}
+              className={cn(
+                "w-full caption-bottom border-separate border-spacing-0 text-sm",
+                rowStyle === "striped" &&
+                  "[&_tbody_tr:nth-child(odd)]:bg-secondary",
+                // Figma: kiểu divider tô hàng tiêu đề bg-secondary; striped để tiêu đề nền trắng (hàng lẻ đã tô).
+                rowStyle === "divider" && "[&_thead_th]:bg-secondary",
+                // Hàng cuối không kẻ dưới để không chồng viền khung.
+                framed &&
+                  "[&_tbody_tr:last-child_td]:shadow-none [&_tfoot_tr:last-child_td]:shadow-none",
+                className
+              )}
+              {...props}
+            />
+          </div>
         </div>
-      </div>
+      </CheckboxSizeContext.Provider>
     </TableContext.Provider>
   )
 }
@@ -86,7 +107,13 @@ function TableBody({ className, ...props }: React.ComponentProps<"tbody">) {
 }
 
 function TableFooter({ className, ...props }: React.ComponentProps<"tfoot">) {
-  return <tfoot data-slot="table-footer" className={cn("bg-secondary font-medium", className)} {...props} />
+  return (
+    <tfoot
+      data-slot="table-footer"
+      className={cn("bg-secondary font-medium", className)}
+      {...props}
+    />
+  )
 }
 
 type TableRowProps = React.ComponentProps<"tr"> & {
@@ -102,7 +129,7 @@ function TableRow({ className, selected, ...props }: TableRowProps) {
       data-selected={selected || undefined}
       aria-selected={selected}
       className={cn(
-        "transition-colors [tbody_&]:hover:bg-secondary data-selected:bg-selected [tbody_&]:data-selected:hover:bg-selected",
+        "transition-colors data-selected:bg-selected [tbody_&]:hover:bg-secondary [tbody_&]:data-selected:hover:bg-selected",
         className
       )}
       {...props}
@@ -120,12 +147,29 @@ type TableHeadProps = React.ComponentProps<"th"> & {
 }
 
 /** Ô tiêu đề cột (th scope=col): Text xs Semibold text-quaternary. Cột số: className="text-right". */
-function TableHead({ className, sort, onSort, icon, children, scope = "col", ...props }: TableHeadProps) {
+function TableHead({
+  className,
+  sort,
+  onSort,
+  icon,
+  children,
+  scope = "col",
+  ...props
+}: TableHeadProps) {
   const { size } = React.useContext(TableContext)
-  const SortIcon = sort === "ascending" ? ArrowUpIcon : sort === "descending" ? ArrowDownIcon : ChevronExpandYIcon
+  const SortIcon =
+    sort === "ascending"
+      ? ArrowUpIcon
+      : sort === "descending"
+        ? ArrowDownIcon
+        : ChevronExpandYIcon
   const content = (
     <>
-      {icon && <span className="flex shrink-0 text-fg-quaternary [&_svg]:size-4">{icon}</span>}
+      {icon && (
+        <span className="flex shrink-0 text-fg-quaternary [&_svg]:size-4">
+          {icon}
+        </span>
+      )}
       {children}
     </>
   )
@@ -136,8 +180,9 @@ function TableHead({ className, sort, onSort, icon, children, scope = "col", ...
       aria-sort={sort}
       className={cn(
         HEAD_HEIGHT[size],
-        "border-b border-secondary px-2xl py-xs text-left align-middle text-xs font-semibold whitespace-nowrap text-quaternary",
-        "[&:has([role=checkbox])]:w-0 [&:has([role=checkbox])]:pe-0",
+        "px-2xl text-left align-middle text-xs font-semibold whitespace-nowrap text-quaternary shadow-[inset_0_-1px_0_var(--color-border-secondary)]",
+        // Ô checkbox co hẹp, ô kế sau cách checkbox 12 như Figma (lead action cách chữ 12).
+        "[&:has([role=checkbox])]:w-0 [&:has([role=checkbox])]:pe-0 [&:has([role=checkbox])]:leading-[0] [th:has([role=checkbox])+&]:ps-xl",
         className
       )}
       {...props}
@@ -168,8 +213,8 @@ function TableCell({ className, ...props }: React.ComponentProps<"td">) {
       data-slot="table-cell"
       className={cn(
         CELL_HEIGHT[size],
-        "border-b border-secondary px-2xl align-middle whitespace-nowrap text-primary",
-        "[&:has([role=checkbox])]:w-0 [&:has([role=checkbox])]:pe-0",
+        "px-2xl align-middle whitespace-nowrap text-primary shadow-[inset_0_-1px_0_var(--color-border-secondary)]",
+        "[&:has([role=checkbox])]:w-0 [&:has([role=checkbox])]:pe-0 [&:has([role=checkbox])]:leading-[0] [td:has([role=checkbox])+&]:ps-xl",
         className
       )}
       {...props}
@@ -178,9 +223,34 @@ function TableCell({ className, ...props }: React.ComponentProps<"td">) {
 }
 
 /** Chú thích bảng, nằm dưới bảng (caption-bottom): Text sm text-tertiary. */
-function TableCaption({ className, ...props }: React.ComponentProps<"caption">) {
-  return <caption data-slot="table-caption" className={cn("py-xl text-sm text-tertiary", className)} {...props} />
+function TableCaption({
+  className,
+  ...props
+}: React.ComponentProps<"caption">) {
+  return (
+    <caption
+      data-slot="table-caption"
+      className={cn("py-xl text-sm text-tertiary", className)}
+      {...props}
+    />
+  )
 }
 
-export { Table, TableBody, TableCaption, TableCell, TableFooter, TableHead, TableHeader, TableRow }
-export type { TableHeadProps, TableProps, TableRowProps, TableRowStyle, TableSize, TableSort }
+export {
+  Table,
+  TableBody,
+  TableCaption,
+  TableCell,
+  TableFooter,
+  TableHead,
+  TableHeader,
+  TableRow,
+}
+export type {
+  TableHeadProps,
+  TableProps,
+  TableRowProps,
+  TableRowStyle,
+  TableSize,
+  TableSort,
+}

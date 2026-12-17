@@ -1,0 +1,108 @@
+{
+ "component": "Table",
+ "figmaSet": "1222:107305",
+ "hoverSelector": "tr",
+ "rows": [
+  {
+   "id": "text",
+   "label": "Ô text kèm checkbox, xs sm md",
+   "note": "Đã sửa: checkbox trong bảng cỡ md 20 (trước 16), chữ cách checkbox 12 (trước 16), kẻ dưới vẽ phía trong nên ô cao đúng 48, 64, 72 (trước dư 1 px). Lệch còn lại: khử răng cưa chữ.",
+   "variants": [
+    {
+     "selected": "false",
+     "type": "text",
+     "size": "xs",
+     "state": "default"
+    },
+    {
+     "selected": "false",
+     "type": "text",
+     "size": "sm",
+     "state": "default"
+    },
+    {
+     "selected": "false",
+     "type": "text",
+     "size": "md",
+     "state": "default"
+    }
+   ]
+  },
+  {
+   "id": "hover",
+   "label": "Ô text khi rê chuột, xs sm md",
+   "note": "Rê chuột cả hàng nền bg-secondary như Figma. Lệch còn lại: khử răng cưa chữ.",
+   "hover": true,
+   "variants": [
+    {
+     "selected": "false",
+     "type": "text",
+     "size": "xs",
+     "state": "hover"
+    },
+    {
+     "selected": "false",
+     "type": "text",
+     "size": "sm",
+     "state": "hover"
+    },
+    {
+     "selected": "false",
+     "type": "text",
+     "size": "md",
+     "state": "hover"
+    }
+   ]
+  },
+  {
+   "id": "selected",
+   "label": "Ô text hàng đang chọn, xs sm md",
+   "note": "Hàng chọn nền bg-selected, checkbox đã tick. Lệch còn lại: khử răng cưa chữ.",
+   "variants": [
+    {
+     "selected": "true",
+     "type": "text",
+     "size": "xs",
+     "state": "default"
+    },
+    {
+     "selected": "true",
+     "type": "text",
+     "size": "sm",
+     "state": "default"
+    },
+    {
+     "selected": "true",
+     "type": "text",
+     "size": "md",
+     "state": "default"
+    }
+   ]
+  },
+  {
+   "id": "number",
+   "label": "Ô số canh phải, xs sm md",
+   "note": "Khớp: canh phải, đệm 16, Text sm. Lệch còn lại: khử răng cưa chữ.",
+   "variants": [
+    {
+     "selected": "false",
+     "type": "number",
+     "size": "xs",
+     "state": "default"
+    },
+    {
+     "selected": "false",
+     "type": "number",
+     "size": "sm",
+     "state": "default"
+    },
+    {
+     "selected": "false",
+     "type": "number",
+     "size": "md",
+     "state": "default"
+    }
+   ]
+  }
+ ]
+}
