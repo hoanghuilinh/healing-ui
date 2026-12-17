@@ -19,3 +19,9 @@ Claude tự duyệt theo A13 (17/12/2026). Nguồn: Figma Carousel 17010:24574, 
 |---|---|---|---|
 | `orientation` horizontal · vertical | không có | `orientation` như shadcn | Dọc: chiều cao đặt ở CarouselContent, nút trên, dưới, phím ↑ ↓ |
 | `plugins={[Autoplay()]}` (Embla) | không có | `autoPlay` + `CarouselPlayPause` | APG Auto-rotating carousel: nút dừng đứng đầu Tab, dừng khi hover, focus; aria-live off khi chạy; giảm chuyển động thì không chạy |
+
+## Lên Stable (17/12/2026)
+
+Claude tự duyệt theo A13. Trang so Figma và code (6 biến thể size × controls): https://claude.ai/artifact/K8W4c4rvYe5zWMQaFe7RLM
+- Sửa: hàng chấm có lề âm để chấm cách ảnh đúng 16 và hàng cao bằng chấm (trước nút 24 làm chấm cách 25, Carousel cao hơn Figma 18).
+- Giữ có chủ đích: mỗi chấm là nút 24 × 24 (WCAG 2.5.8) nên chấm cách 18 (lg 16) thay vì 12; nút mũi tên mờ nền (ảnh so tắt blur, xem mục Hiệu ứng).
