@@ -3337,6 +3337,32 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "navbar-01",
+      "type": "registry:block",
+      "title": "Navbar 01",
+      "description": "Thanh điều hướng website theo Figma Dropdown header navigation (simple): logo, menu thả xuống, nút đăng nhập, khung menu mobile.",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/collapsible",
+        "@healing/link",
+        "@healing/navigation-menu"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#navbar-01",
+      "files": [
+        {
+          "path": "registry/healing/blocks/navbar-01/page.tsx",
+          "type": "registry:page",
+          "target": "app/navbar-01/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/navbar-01/components/site-header.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }
