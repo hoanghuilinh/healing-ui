@@ -9,24 +9,11 @@ import { Field, FieldContent, FieldDescription, FieldItem, FieldLabel } from "@/
 import { SectionHeader } from "@/registry/healing/ui/page-header"
 import { RadioGroup, RadioGroupItem } from "@/registry/healing/ui/radio-group"
 import { Switch } from "@/registry/healing/ui/switch"
+import { SettingsRow as Row } from "@/registry/healing/blocks/settings-01/components/settings-row"
 
 // Nội dung tab Notifications của block settings-01 (Figma Settings page 17152:5001, type notifications):
 // Section header md có Cancel, Save changes; mỗi hàng: cột nhãn 280 (Text sm Semibold secondary, mô tả tertiary) và cột điều
 // khiển (các mục cách 16), hàng cách 32 theo chiều ngang; giữa các hàng có kẻ, các khối cách 24. Mobile: nhãn trên điều khiển.
-
-function Row({ id, title, description, children }: { id: string; title: string; description: string; children: React.ReactNode }) {
-  return (
-    <div role="group" aria-labelledby={`${id}-title`} className="flex flex-col gap-2xl desktop:flex-row desktop:gap-5xl">
-      <div className="flex flex-col gap-xxs desktop:w-70 desktop:shrink-0">
-        <h3 id={`${id}-title`} className="text-sm font-semibold text-secondary">
-          {title}
-        </h3>
-        <p className="text-sm text-tertiary">{description}</p>
-      </div>
-      <div className="flex min-w-0 flex-1 flex-col gap-2xl desktop:max-w-160">{children}</div>
-    </div>
-  )
-}
 
 const ACTIVITY = [
   { id: "mentions", label: "Mentions and replies", hint: "When someone mentions you or replies to your comment.", on: true },

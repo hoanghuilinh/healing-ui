@@ -1605,7 +1605,7 @@
       "name": "settings-01",
       "type": "registry:block",
       "title": "Settings 01",
-      "description": "Trang cài đặt theo Figma Settings page (notifications): Tabs dọc, Switch, Checkbox, Radio có mô tả; dùng khung app-shell-01.",
+      "description": "Trang cài đặt theo Figma Settings page (profile, notifications): Tabs dọc, ảnh, họ tên, vùng, giới thiệu, Switch, Checkbox, Radio; dùng khung app-shell-01.",
       "dependencies": [
         "@healing-icons/react"
       ],
@@ -1625,15 +1625,19 @@
         "@healing/featured-icon",
         "@healing/field",
         "@healing/icon-button",
+        "@healing/image-upload",
+        "@healing/input",
         "@healing/input-group",
         "@healing/kbd",
         "@healing/link",
         "@healing/page-header",
         "@healing/progress",
         "@healing/radio-group",
+        "@healing/select",
         "@healing/sidebar",
         "@healing/switch",
-        "@healing/tabs"
+        "@healing/tabs",
+        "@healing/textarea"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/blocks#settings-01",
       "files": [
@@ -1644,6 +1648,14 @@
         },
         {
           "path": "registry/healing/blocks/settings-01/components/notification-settings.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/settings-01/components/profile-settings.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/settings-01/components/settings-row.tsx",
           "type": "registry:component"
         },
         {
