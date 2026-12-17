@@ -5,6 +5,7 @@ import { Drawer as DrawerPrimitive } from "@base-ui/react/drawer"
 import { ChevronLeftIcon } from "@healing-icons/react"
 
 import { cn } from "@/registry/healing/lib/utils"
+import { Button } from "@/registry/healing/ui/button"
 import { ButtonUtility } from "@/registry/healing/ui/button-utility"
 import { CloseButton } from "@/registry/healing/ui/close-button"
 
@@ -14,11 +15,13 @@ import { CloseButton } from "@/registry/healing/ui/close-button"
 
 type DrawerSide = "right" | "left" | "bottom" | "top"
 type DrawerSize = "sm" | "md" | "lg"
-type DrawerType = "default" | "floating"
+type DrawerType = "default" | "floating" | "sheet" | "action-sheet"
 
 const SWIPE: Record<DrawerSide, "right" | "left" | "down" | "up"> = { right: "right", left: "left", bottom: "down", top: "up" }
 
 const SideContext = React.createContext<DrawerSide>("right")
+// Kiểu ngăn để phần con đổi số đo (Figma Bottom sheet: header lề 16, tiêu đề Text md).
+const TypeContext = React.createContext<DrawerType>("default")
 // DrawerPanel (Figma type=inline): khung tĩnh trong trang, không phải hộp thoại. Phần con đổi sang thẻ thường (h2, p, div).
 const PanelContext = React.createContext<{ titleId: string; descriptionId: string } | null>(null)
 
@@ -107,8 +110,16 @@ const EDGE: Record<DrawerSide, string> = {
 type DrawerContentProps = DrawerPrimitive.Popup.Props & {
   /** Rộng khi ở cạnh trái, phải: sm 384 · md 448 (mặc định) · lg 576. */
   size?: DrawerSize
-  /** default (dính cạnh, mặc định) · floating (cách mép 8, bo 16; hợp app nền xám, dashboard). */
+  /**
+   * default (dính cạnh, mặc định) · floating (cách mép 8, bo 16; hợp app nền xám, dashboard) ·
+   * sheet (Figma Bottom sheet: dùng với side bottom, bo trên 20, tay nắm, lề 16) ·
+   * action-sheet (Figma Action sheet: thẻ DrawerActionGroup và nút DrawerCancel tách rời, cách mép 8).
+   */
   type?: DrawerType
+  /** Chỉ cho type sheet: fit (cao theo nội dung, mặc định) · large (cao gần hết màn hình, như detent large của iOS). */
+  detent?: "fit" | "large"
+  /** Tay nắm trên đầu sheet (Figma showGrabber, trang trí). Mặc định true với type sheet. */
+  grabber?: boolean
   /** Nút X góc trên phải (Figma showClose). Mặc định true. */
   showCloseButton?: boolean
   /** Tên đọc của nút X. Mặc định "Close". */
@@ -122,11 +133,21 @@ function DrawerContent({
   type = "default",
   showCloseButton = true,
   closeLabel = "Close",
+  detent = "fit",
+  grabber = true,
+  initialFocus,
   ...props
 }: DrawerContentProps) {
   const side = React.useContext(SideContext)
   const p = PLACE[side]
   const horizontal = side === "left" || side === "right"
+  const sheet = type === "sheet"
+  const actionSheet = type === "action-sheet"
+  // Action sheet: mở thì focus mục đầu (Figma A11y), như menu.
+  const focusFirstAction = React.useCallback(
+    () => document.querySelector<HTMLElement>("[data-slot=drawer-content][data-type=action-sheet] [role=menuitem]"),
+    []
+  )
   return (
     <DrawerPrimitive.Portal data-slot="drawer-portal">
       <DrawerPrimitive.Backdrop
@@ -138,28 +159,51 @@ function DrawerContent({
       />
       <DrawerPrimitive.Viewport
         data-slot="drawer-viewport"
-        className={cn("fixed inset-0 z-50 flex", p.viewport, type === "floating" && "p-md")}
+        className={cn("fixed inset-0 z-50 flex", p.viewport, type === "floating" && "p-md", actionSheet && "justify-center")}
       >
         <DrawerPrimitive.Popup
           data-slot="drawer-content"
           data-side={side}
           data-type={type}
           data-size={size}
+          initialFocus={initialFocus ?? (actionSheet ? focusFirstAction : undefined)}
           className={cn(
-            "relative flex flex-col overflow-hidden border-(--color-border-secondary-alt) bg-primary text-sm text-primary shadow-xl outline-none",
+            "relative flex flex-col text-sm text-primary outline-none",
+            !actionSheet && "overflow-hidden border-(--color-border-secondary-alt) bg-primary shadow-xl",
             "transition-transform duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none data-swiping:duration-0 data-swiping:select-none",
             p.popup,
             p.swipe,
             p.hidden,
-            horizontal && WIDTH[size],
-            type === "floating" ? "rounded-2xl border" : EDGE[side],
+            horizontal && !sheet && !actionSheet && WIDTH[size],
+            type === "floating" && "rounded-2xl border",
+            type === "default" && EDGE[side],
+            // Sheet: bo trên 20, không viền; chừa vùng an toàn đáy (thanh home của iOS).
+            sheet && "rounded-t-3xl pb-[env(safe-area-inset-bottom)]",
+            sheet && detent === "large" && "h-[calc(100dvh-69px)]",
+            // Action sheet: thẻ và nút Huỷ cách nhau 8, cách mép 8; rộng tối đa 480 trên màn lớn.
+            actionSheet && "max-w-[480px] gap-md px-md pb-[max(var(--spacing-md),env(safe-area-inset-bottom))]",
             className,
           )}
           {...props}
         >
-          {children}
-          {showCloseButton ? (
-            <DrawerClose accessibleLabel={closeLabel} className="absolute top-[calc(var(--spacing-3xl)+2px)] right-3xl" />
+          <TypeContext.Provider value={type}>
+            {sheet && grabber ? (
+              <div data-slot="drawer-grabber" aria-hidden className="flex shrink-0 justify-center pt-md">
+                <span className="h-[5px] w-9 rounded-full bg-fg-quaternary" />
+              </div>
+            ) : null}
+            {children}
+          </TypeContext.Provider>
+          {showCloseButton && !actionSheet ? (
+            <DrawerClose
+              accessibleLabel={closeLabel}
+              className={cn(
+                "absolute",
+                sheet
+                  ? cn("right-2xl", grabber ? "top-[calc(var(--spacing-md)+5px+var(--spacing-2xl))]" : "top-2xl")
+                  : "top-[calc(var(--spacing-3xl)+2px)] right-3xl"
+              )}
+            />
           ) : null}
         </DrawerPrimitive.Popup>
       </DrawerPrimitive.Viewport>
@@ -197,6 +241,7 @@ function DrawerHeader({
   children,
   ...props
 }: DrawerHeaderProps) {
+  const sheet = React.useContext(TypeContext) === "sheet"
   return (
     <div
       data-slot="drawer-header"
@@ -205,7 +250,9 @@ function DrawerHeader({
         // Kẻ dưới vẽ phía trong (cao đúng 68, 92 như Figma).
         "flex shrink-0 items-center gap-xl py-3xl pr-14 pl-3xl",
         "has-[[data-slot=drawer-description]]:items-start has-[[data-slot=drawer-description]]:gap-2xl has-[[data-slot=drawer-description]]:pr-15",
-        divider && "shadow-[inset_0_-1px_0_var(--color-border-secondary)]",
+        // Sheet (Figma .Bottom sheet header): lề 16, chừa phải 52 cho nút X 24, không kẻ dưới mặc định.
+        sheet && "items-start p-2xl pr-13 has-[[data-slot=drawer-description]]:pr-13",
+        divider && !sheet && "shadow-[inset_0_-1px_0_var(--color-border-secondary)]",
         className
       )}
       {...props}
@@ -260,7 +307,8 @@ type DrawerTitleProps = DrawerPrimitive.Title.Props & {
 /** Tiêu đề là h2 (Figma: Text lg Medium), Drawer nối aria-labelledby. */
 function DrawerTitle({ className, badge, ...props }: DrawerTitleProps) {
   const panel = React.useContext(PanelContext)
-  const cls = cn("text-lg font-medium text-primary", badge != null && "min-w-0 flex-1", className)
+  const sheet = React.useContext(TypeContext) === "sheet"
+  const cls = cn(sheet ? "text-md font-semibold" : "text-lg font-medium", "text-primary", badge != null && "min-w-0 flex-1", className)
   const title = panel ? (
     <h2 data-slot="drawer-title" id={panel.titleId} className={cls} {...(props as React.ComponentProps<"h2">)} />
   ) : (
@@ -288,7 +336,13 @@ function DrawerDescription({ className, ...props }: DrawerPrimitive.Description.
  */
 function DrawerBody({ className, ...props }: DrawerPrimitive.Content.Props) {
   const panel = React.useContext(PanelContext)
-  const cls = cn("flex min-h-0 flex-1 flex-col gap-4xl overflow-y-auto overscroll-contain p-2xl tablet:p-4xl", className)
+  const sheet = React.useContext(TypeContext) === "sheet"
+  const cls = cn(
+    "flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain",
+    // Sheet (Figma slot content): lề ngang 16, dọc 8, khe 12.
+    sheet ? "gap-xl px-2xl py-md" : "gap-4xl p-2xl tablet:p-4xl",
+    className
+  )
   if (panel) return <div data-slot="drawer-body" className={cls} {...(props as React.ComponentProps<"div">)} />
   return <DrawerPrimitive.Content data-slot="drawer-body" className={cls} {...props} />
 }
@@ -300,6 +354,7 @@ type DrawerFooterProps = React.ComponentProps<"div"> & {
 
 /** Chân: 1 đến 3 Button md, nút chính đặt cuối; padding 20, nút cách 16, đường kẻ trên. */
 function DrawerFooter({ className, layout = "stretch", ...props }: DrawerFooterProps) {
+  const sheet = React.useContext(TypeContext) === "sheet"
   return (
     <div
       data-slot="drawer-footer"
@@ -308,6 +363,8 @@ function DrawerFooter({ className, layout = "stretch", ...props }: DrawerFooterP
         // Kẻ trên vẽ phía trong: cao 80 như Figma.
         "flex shrink-0 gap-2xl p-3xl shadow-[inset_0_1px_0_var(--color-border-secondary)]",
         layout === "stretch" ? "*:flex-1" : "justify-end",
+        // Sheet (Figma Mobile footer): kẻ 1 rồi lề 16, nút cách 12; cao 77 với nút lg.
+        sheet && "gap-xl p-2xl pt-[calc(var(--spacing-2xl)+1px)]",
         className,
       )}
       {...props}
@@ -329,6 +386,96 @@ function DrawerFooterLeading({ className, ...props }: React.ComponentProps<"div"
       )}
       {...props}
     />
+  )
+}
+
+type DrawerActionGroupProps = Omit<React.ComponentProps<"div">, "title"> & {
+  /** Tiêu đề nhỏ canh giữa (Figma showTitle, Text sm Medium text-tertiary): cũng là tên của hộp thoại. */
+  title?: React.ReactNode
+  /** Mô tả dưới tiêu đề (Figma showDescription, Text xs). */
+  description?: React.ReactNode
+  /** Tên đọc của menu khi không có title. */
+  "aria-label"?: string
+}
+
+/**
+ * Thẻ hành động của Action sheet (Figma Actions card): nền bg-secondary bo 16, tiêu đề và kẻ dưới, rồi menu các
+ * DrawerActionItem lề ngang 16. Phím mũi tên lên xuống, Home, End chuyển mục như menu (APG).
+ */
+function DrawerActionGroup({ className, title, description, children, "aria-label": ariaLabel, ...props }: DrawerActionGroupProps) {
+  const menuId = React.useId()
+  const onKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    const items = Array.from(event.currentTarget.querySelectorAll<HTMLElement>("[role=menuitem]:not([disabled])"))
+    const i = items.indexOf(document.activeElement as HTMLElement)
+    const go = { ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: items.length - 1 }[event.key]
+    if (go == null || items.length === 0) return
+    event.preventDefault()
+    items[(go + items.length) % items.length]?.focus()
+  }
+  return (
+    <div data-slot="drawer-action-group" className={cn("flex flex-col rounded-2xl bg-secondary", className)} {...props}>
+      {title != null || description != null ? (
+        <div className="flex flex-col items-center gap-xxs px-2xl py-xl text-center shadow-[inset_0_-1px_0_var(--color-border-secondary)]">
+          {title != null ? (
+            <DrawerPrimitive.Title data-slot="drawer-action-title" className="text-sm font-medium text-tertiary">
+              {title}
+            </DrawerPrimitive.Title>
+          ) : null}
+          {description != null ? (
+            <DrawerPrimitive.Description data-slot="drawer-action-description" className="text-xs text-tertiary">
+              {description}
+            </DrawerPrimitive.Description>
+          ) : null}
+        </div>
+      ) : null}
+      <div
+        id={menuId}
+        role="menu"
+        aria-label={ariaLabel}
+        aria-orientation="vertical"
+        onKeyDown={onKeyDown}
+        className="flex flex-col px-2xl"
+      >
+        {children}
+      </div>
+    </div>
+  )
+}
+
+type DrawerActionItemProps = DrawerPrimitive.Close.Props & {
+  /** danger: chữ đỏ (Figma tone=danger), đặt cuối danh sách. */
+  tone?: "default" | "danger"
+}
+
+/** Một hành động (Figma Mobile dropdown menu item, layout inline): cao 44, Text sm Semibold; bấm là chạy rồi đóng sheet. */
+function DrawerActionItem({ className, tone = "default", ...props }: DrawerActionItemProps) {
+  return (
+    <DrawerPrimitive.Close
+      data-slot="drawer-action-item"
+      data-tone={tone}
+      role="menuitem"
+      className={cn(
+        "-mx-xs flex min-h-11 cursor-pointer items-center gap-md rounded-md px-xs py-xl text-left text-sm font-semibold outline-none",
+        "hover:bg-secondary-hover active:bg-tertiary focus-visible:inset-ring-2 focus-visible:inset-ring-(--color-focus-ring)",
+        "disabled:cursor-not-allowed disabled:opacity-50 [&>svg]:size-5 [&>svg]:shrink-0",
+        tone === "danger" ? "text-error-primary [&>svg]:text-fg-error-primary" : "text-secondary [&>svg]:text-fg-quaternary",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
+/** Nút Huỷ tách rời dưới thẻ (Figma Cancel button: Button xl secondary, rộng hết). Mặc định chữ "Cancel". */
+function DrawerCancel({ className, children = "Cancel", ...props }: DrawerPrimitive.Close.Props) {
+  return (
+    <DrawerPrimitive.Close
+      data-slot="drawer-cancel"
+      render={<Button size="xl" hierarchy="secondary" className={cn("w-full", className)} />}
+      {...props}
+    >
+      {children}
+    </DrawerPrimitive.Close>
   )
 }
 
@@ -392,6 +539,9 @@ export {
   DrawerFooterLeading,
   DrawerClose,
   DrawerPanel,
+  DrawerActionGroup,
+  DrawerActionItem,
+  DrawerCancel,
 }
 export type {
   DrawerProps,
@@ -401,6 +551,8 @@ export type {
   DrawerFooterProps,
   DrawerCloseProps,
   DrawerPanelProps,
+  DrawerActionGroupProps,
+  DrawerActionItemProps,
   DrawerSide,
   DrawerSize,
   DrawerType,
