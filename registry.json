@@ -2922,6 +2922,34 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "faq-01",
+      "type": "registry:block",
+      "title": "FAQ 01",
+      "description": "Section hỏi đáp theo Figma FAQ section (accordion-01): tiêu đề giữa, danh sách mở đóng, thẻ liên hệ; theme default, brand.",
+      "dependencies": [
+        "@base-ui/react",
+        "@healing-icons/react"
+      ],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/avatar",
+        "@healing/button"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#faq-01",
+      "files": [
+        {
+          "path": "registry/healing/blocks/faq-01/page.tsx",
+          "type": "registry:page",
+          "target": "app/faq-01/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/faq-01/components/faq-section.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }
