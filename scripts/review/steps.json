@@ -1,0 +1,236 @@
+{
+ "component": "Steps",
+ "figmaSet": "16828:2473",
+ "rows": [
+  {
+   "id": "ic-icon",
+   "label": "icons-centered / icon (horizontal, indicator dot), sm và md",
+   "note": "Đã sửa: khung bước rộng tối đa 1008 canh giữa như Figma (trước giãn hết 1296), chữ rộng đủ 252 (bỏ đệm 8), md cách icon 16 và tiêu đề cách mô tả 2. Lệch còn lại: khử răng cưa chữ; đường nối Figma cao hơn 1 px (vector nét giữa).",
+   "variants": [
+    {
+     "layout": "icons-centered",
+     "size": "sm",
+     "type": "icon",
+     "breakpoint": "desktop"
+    },
+    {
+     "layout": "icons-centered",
+     "size": "md",
+     "type": "icon",
+     "breakpoint": "desktop"
+    }
+   ]
+  },
+  {
+   "id": "ic-number",
+   "label": "icons-centered / number (horizontal, indicator number), sm và md",
+   "note": "Như hàng trên, ô số. Lệch còn lại: khử răng cưa chữ; đường nối Figma cao hơn 1 px (vector nét giữa).",
+   "variants": [
+    {
+     "layout": "icons-centered",
+     "size": "sm",
+     "type": "number",
+     "breakpoint": "desktop"
+    },
+    {
+     "layout": "icons-centered",
+     "size": "md",
+     "type": "number",
+     "breakpoint": "desktop"
+    }
+   ]
+  },
+  {
+   "id": "ic-fi",
+   "label": "icons-centered / featured-icon (horizontal, indicator icon), sm và md",
+   "note": "Như hàng trên, featured icon 40 (md 48). Icon mẫu user, flag, user, sparkle như Figma. Lệch còn lại: khử răng cưa chữ; đường nối Figma cao hơn 1 px (vector nét giữa).",
+   "variants": [
+    {
+     "layout": "icons-centered",
+     "size": "sm",
+     "type": "featured-icon",
+     "breakpoint": "desktop"
+    },
+    {
+     "layout": "icons-centered",
+     "size": "md",
+     "type": "featured-icon",
+     "breakpoint": "desktop"
+    }
+   ]
+  },
+  {
+   "id": "iwt-icon",
+   "label": "icons-with-text / icon (vertical, dot), sm và md",
+   "note": "Đã sửa: md khoảng icon và chữ 16, chữ cách đỉnh 4, đáy 32 (trước dùng số của sm); đường nối dừng cách icon kế 4 (md 6); bước cuối không còn rãnh thừa. Lệch còn lại: khử răng cưa chữ; đường nối Figma cao hơn 1 px (vector nét giữa).",
+   "variants": [
+    {
+     "layout": "icons-with-text",
+     "size": "sm",
+     "type": "icon",
+     "breakpoint": "desktop"
+    },
+    {
+     "layout": "icons-with-text",
+     "size": "md",
+     "type": "icon",
+     "breakpoint": "desktop"
+    }
+   ]
+  },
+  {
+   "id": "iwt-number",
+   "label": "icons-with-text / number (vertical, number), sm và md",
+   "note": "Như hàng trên, ô số. Lệch còn lại: khử răng cưa chữ; đường nối Figma cao hơn 1 px (vector nét giữa).",
+   "variants": [
+    {
+     "layout": "icons-with-text",
+     "size": "sm",
+     "type": "number",
+     "breakpoint": "desktop"
+    },
+    {
+     "layout": "icons-with-text",
+     "size": "md",
+     "type": "number",
+     "breakpoint": "desktop"
+    }
+   ]
+  },
+  {
+   "id": "iwt-fi",
+   "label": "icons-with-text / featured-icon (vertical, icon), sm và md",
+   "note": "Đã sửa: featured icon chữ sát đỉnh, đáy 32 cả hai cỡ; bước cuối cao bằng icon (trước dư 8). Lệch còn lại: khử răng cưa chữ; đường nối Figma cao hơn 1 px (vector nét giữa).",
+   "variants": [
+    {
+     "layout": "icons-with-text",
+     "size": "sm",
+     "type": "featured-icon",
+     "breakpoint": "desktop"
+    },
+    {
+     "layout": "icons-with-text",
+     "size": "md",
+     "type": "featured-icon",
+     "breakpoint": "desktop"
+    }
+   ]
+  },
+  {
+   "id": "mic-check",
+   "label": "minimal-icons-connected / check (minimal, dot), sm và md",
+   "note": "Đã sửa: đường nối rộng cố định 50 (md 52), sát icon, cả cụm canh giữa (trước giãn hết chiều ngang). Lệch có chủ đích: Figma để cụm canh trái trong khung 320 nên lệch 37 px so với canh giữa thật; code canh giữa thật.",
+   "variants": [
+    {
+     "layout": "minimal-icons-connected",
+     "size": "sm",
+     "type": "check",
+     "breakpoint": "desktop"
+    },
+    {
+     "layout": "minimal-icons-connected",
+     "size": "md",
+     "type": "check",
+     "breakpoint": "desktop"
+    }
+   ]
+  },
+  {
+   "id": "mic-number",
+   "label": "minimal-icons-connected / number (minimal, number), sm và md",
+   "note": "Như hàng trên, ô số.",
+   "variants": [
+    {
+     "layout": "minimal-icons-connected",
+     "size": "sm",
+     "type": "number",
+     "breakpoint": "desktop"
+    },
+    {
+     "layout": "minimal-icons-connected",
+     "size": "md",
+     "type": "number",
+     "breakpoint": "desktop"
+    }
+   ]
+  },
+  {
+   "id": "mi-check",
+   "label": "minimal-icons / check (minimal connected={false}, dot), sm và md",
+   "note": "Mới: connected={false} (Figma minimal-icons): dòng \"Step 3 of 4\" Text sm Medium text-secondary, icon cách 12 (md 16), không nối, canh giữa. Khớp từng px (chỉ khử răng cưa).",
+   "variants": [
+    {
+     "layout": "minimal-icons",
+     "size": "sm",
+     "type": "check",
+     "breakpoint": "desktop"
+    },
+    {
+     "layout": "minimal-icons",
+     "size": "md",
+     "type": "check",
+     "breakpoint": "desktop"
+    }
+   ]
+  },
+  {
+   "id": "mi-number",
+   "label": "minimal-icons / number (minimal connected={false}, number), sm và md",
+   "note": "Như hàng trên, ô số. Khớp.",
+   "variants": [
+    {
+     "layout": "minimal-icons",
+     "size": "sm",
+     "type": "number",
+     "breakpoint": "desktop"
+    },
+    {
+     "layout": "minimal-icons",
+     "size": "md",
+     "type": "number",
+     "breakpoint": "desktop"
+    }
+   ]
+  },
+  {
+   "id": "twl",
+   "label": "text-with-line / none (line), sm và md",
+   "note": "Đã sửa: sm chữ cách thanh 8 (trước 12), md 12. Lệch còn lại: khử răng cưa chữ; đường nối Figma cao hơn 1 px (vector nét giữa).",
+   "variants": [
+    {
+     "layout": "text-with-line",
+     "size": "sm",
+     "type": "none",
+     "breakpoint": "desktop"
+    },
+    {
+     "layout": "text-with-line",
+     "size": "md",
+     "type": "none",
+     "breakpoint": "desktop"
+    }
+   ]
+  },
+  {
+   "id": "al",
+   "label": "align-left / none (inline), sm và md",
+   "note": "Đã sửa: đường nối rộng cố định 144 như Figma (trước giãn đều), cả hàng ôm nội dung. Lệch còn lại: khử răng cưa chữ; đường nối Figma cao hơn 1 px (vector nét giữa).",
+   "variants": [
+    {
+     "layout": "align-left",
+     "size": "sm",
+     "type": "none",
+     "breakpoint": "desktop"
+    },
+    {
+     "layout": "align-left",
+     "size": "md",
+     "type": "none",
+     "breakpoint": "desktop"
+    }
+   ]
+  }
+ ],
+ "effects": [],
+ "questions": []
+}
