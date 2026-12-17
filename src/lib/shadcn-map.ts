@@ -290,9 +290,10 @@ export const TOUR_SHADCN_MAP: readonly ShadcnMapRow[] = [
 ]
 
 export const CAROUSEL_SHADCN_MAP: readonly ShadcnMapRow[] = [
-  ["<Carousel opts orientation setApi plugins>", "Khác có lý do", "Không dùng Embla (CSS scroll-snap); opts thay bằng loop; chưa có vertical, plugins; thêm size, labels"],
+  ["<Carousel opts orientation setApi plugins>", "Khác có lý do", "Không dùng Embla (CSS scroll-snap); opts thay bằng loop; orientation giống; plugins thay bằng autoPlay; thêm size, labels"],
   ["<CarouselContent> <CarouselItem>", "Giống", "Slide tự có tên \"2 of 5\" theo APG"],
   ["<CarouselPrevious> <CarouselNext>", "Khác có lý do", "Nằm trong vùng hiển thị (Figma); ở đầu, cuối dùng aria-disabled để giữ focus"],
+  ["plugins={[Autoplay()]}", "Khác có lý do", "Prop autoPlay kèm CarouselPlayPause (APG), không thêm plugin Embla"],
   ["(không có)", "Thêm", "CarouselIndicators: chấm hoặc vạch, framed (Figma Pagination dot group)"],
 ]
 
