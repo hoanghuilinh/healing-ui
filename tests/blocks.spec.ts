@@ -622,3 +622,16 @@ test("block pricing-03: số đo Figma, bảng so sánh 3 gói, tooltip help, mo
   expect(Math.round((await m.boundingBox())!.height)).toBe(5390)
   await expect(m.getByRole("heading", { level: 3 })).toHaveCount(3)
 })
+
+test("block pricing-04: số đo Figma, chữ trái hai thẻ phải 352 x 594, mobile xếp dọc", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto("/view/pricing-04")
+  const sec = page.getByRole("region", { name: "Pricing plans that scale", exact: true })
+  expect(Math.round((await sec.boundingBox())!.height)).toBe(786)
+  const card = sec.getByRole("listitem").filter({ has: page.getByRole("heading", { name: "Business plan" }) })
+  const box = (await card.boundingBox())!
+  expect([Math.round(box.x), Math.round(box.width), Math.round(box.height)]).toEqual([988, 352, 594])
+  await page.setViewportSize({ width: 393, height: 852 })
+  await page.goto("/view/pricing-04")
+  expect(Math.round((await page.getByRole("region", { name: "Pricing plans that scale", exact: true }).boundingBox())!.height)).toBe(1426)
+})
