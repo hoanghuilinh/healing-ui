@@ -1544,6 +1544,64 @@
       ]
     },
     {
+      "name": "dashboard-01",
+      "type": "registry:block",
+      "title": "Dashboard 01",
+      "description": "Bảng điều khiển theo Figma Dashboard page (overview, chưa có biểu đồ): thẻ số liệu, bảng hoá đơn; dùng khung app-shell-01.",
+      "dependencies": [
+        "@healing-icons/react"
+      ],
+      "registryDependencies": [
+        "@healing/tokens",
+        "@healing/utils",
+        "@healing/avatar",
+        "@healing/badge",
+        "@healing/breadcrumb",
+        "@healing/button",
+        "@healing/button-utility",
+        "@healing/card",
+        "@healing/checkbox",
+        "@healing/close-button",
+        "@healing/collapsible",
+        "@healing/empty-state",
+        "@healing/featured-icon",
+        "@healing/icon-button",
+        "@healing/input-group",
+        "@healing/kbd",
+        "@healing/link",
+        "@healing/metric",
+        "@healing/page-header",
+        "@healing/pagination",
+        "@healing/progress",
+        "@healing/sidebar",
+        "@healing/table"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#dashboard-01",
+      "files": [
+        {
+          "path": "registry/healing/blocks/dashboard-01/page.tsx",
+          "type": "registry:page",
+          "target": "app/dashboard/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/dashboard-01/components/metric-cards.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/dashboard-01/components/recent-invoices.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/app-shell-01/components/app-sidebar.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/app-shell-01/components/app-header.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "settings-01",
       "type": "registry:block",
       "title": "Settings 01",
