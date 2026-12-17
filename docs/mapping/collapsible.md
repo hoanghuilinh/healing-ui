@@ -14,3 +14,7 @@ Figma không có set (bảng mapping: "không cần hình riêng"; nền cho Acc
 
 - CollapsibleContent có sẵn trượt chiều cao 200 ms (biến `--collapsible-panel-height` của Base UI), tắt khi giảm chuyển động; shadcn để trống style. Accordion dùng lại cách này.
 - Trang docs không có link Figma: `ComponentDoc` cho bỏ `figmaNodeId` khi Figma không có set.
+
+## Lên Stable (17/12/2026)
+
+Claude tự duyệt theo A13. Figma không có set riêng nên không có trang so hình; lên Stable dựa trên test hành vi: aria-expanded, aria-controls trỏ tới nội dung, Enter mở đóng, disabled, trượt chiều cao 200 ms (giảm chuyển động thì không trượt). Hình của Accordion, Sidebar, Tree view được so ở trang của từng component.

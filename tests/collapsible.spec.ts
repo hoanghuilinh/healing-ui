@@ -24,3 +24,16 @@ test("collapsible: mở đóng, aria, disabled", async ({ page }) => {
   await locked.click({ force: true })
   await expect(locked).toHaveAttribute("aria-expanded", "false")
 })
+
+test("collapsible: aria-controls, trượt chiều cao", async ({ page }) => {
+  await page.goto(PAGE)
+  const trigger = page.getByRole("button", { name: "Điều khoản thanh toán" })
+  await trigger.click()
+  const id = await trigger.getAttribute("aria-controls")
+  expect(id).toBeTruthy()
+  const panel = page.locator(`[id="${id}"]`)
+  await expect(panel).toHaveAttribute("data-slot", "collapsible-content")
+  // Xong trượt: cao bằng nội dung, có transition 200 ms.
+  await expect(panel).toHaveCSS("transition-duration", "0.2s")
+  await expect.poll(() => panel.evaluate((e) => Math.abs(e.getBoundingClientRect().height - e.scrollHeight))).toBeLessThan(1)
+})
