@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 17/12/2026
 
+- **Avatar**: trang docs thêm mục Avatar kèm tên (Figma Avatar label group, Blocks). Không đổi component.
 - **Table**: Radio trong bảng mặc định cỡ md 20 như Checkbox (Figma Table cell lead action); prop size của RadioGroupItem vẫn ưu tiên. registry thêm phụ thuộc radio-group.
 - **Toast**: thêm `toast.notification()` và `NotificationView` (Figma Notification: icon nổi bật, avatar, tiến độ, hai hành động). Toast cũ không đổi.
 - **Skeleton**: trang docs thêm mục Mẫu ghép sẵn (Figma Skeleton pattern: card, profile, list-item, table-row, accordion-item). Không đổi component.

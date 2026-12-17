@@ -408,6 +408,12 @@ export const DOC_SECTIONS: readonly DocSection[] = [
   {
     "page": "Avatar",
     "href": "/docs/components/avatar",
+    "id": "label-group",
+    "title": "Avatar kèm tên"
+  },
+  {
+    "page": "Avatar",
+    "href": "/docs/components/avatar",
     "id": "profile",
     "title": "Ảnh hồ sơ"
   },

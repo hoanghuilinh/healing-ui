@@ -13,6 +13,7 @@
     { "id": "1085:57382", "name": "Progress", "path": "/docs/components/progress" },
     { "id": "1086:534", "name": "Slider", "path": "/docs/components/slider" },
     { "id": "18752:600", "name": "Slider field", "path": "/docs/components/slider-field" },
+    { "id": "82:2793", "name": "Avatar label group", "path": "/docs/components/avatar" },
     { "id": "9400:570197", "name": "Table cell lead action", "path": "/docs/components/table" },
     { "id": "1135:618", "name": "Notification", "path": "/docs/components/toast" },
     { "id": "15674:74", "name": "Skeleton pattern", "path": "/docs/components/skeleton" },
