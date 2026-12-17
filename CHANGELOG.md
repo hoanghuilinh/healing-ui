@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 17/12/2026
 
+- **Navigation menu** Aligned (`@healing/navigation-menu`, Claude tự duyệt theo A13): `NavigationMenu` (`variant` app theo Nav button, website theo Dropdown header navigation button), `NavigationMenuList`, `NavigationMenuItem`, `NavigationMenuTrigger`, `NavigationMenuContent` (panel), `NavigationMenuLink` (`active` ra aria-current; `icon`, `description` thành thẻ Nav menu item trong panel). Figma CS-098.
 - **Help icon** (Figma 1054:13, gộp theo bảng mapping): không thêm component; trang Tooltip có mục Help icon (`ButtonUtility` 4xs tertiary + `Tooltip`, vùng bấm mở rộng 24) và Toggletip (+ `Popover` khi nội dung dài, có link). Figma CS-097.
 - **Chip** thêm `SuggestionChip` (Figma Suggestion chip: button thường, type gray, white) và `DropdownChip` (Figma Dropdown chip, Filter chip: trigger Menu, `value`, `count`, `onClear`; nút xoá 24 px cạnh chip). Figma CS-096, FB-74.
 - **Alert** thêm `layout="banner"` (Figma System banner, gộp theo bảng mapping; không phá API): dải trạng thái cả ứng dụng dưới header, `variant` thêm light, filled, dark; `size` sm 32, md 44; tiêu đề ∙ mô tả một dòng, dưới 768 px xếp dọc. Figma CS-095, FB-73.

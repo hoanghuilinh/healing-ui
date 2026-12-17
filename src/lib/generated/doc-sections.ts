@@ -3574,6 +3574,78 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Invalid và disabled"
   },
   {
+    "page": "Navigation menu",
+    "href": "/docs/components/navigation-menu",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Navigation menu",
+    "href": "/docs/components/navigation-menu",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Navigation menu",
+    "href": "/docs/components/navigation-menu",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Navigation menu",
+    "href": "/docs/components/navigation-menu",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Navigation menu",
+    "href": "/docs/components/navigation-menu",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Navigation menu",
+    "href": "/docs/components/navigation-menu",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Navigation menu",
+    "href": "/docs/components/navigation-menu",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Navigation menu",
+    "href": "/docs/components/navigation-menu",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Navigation menu",
+    "href": "/docs/components/navigation-menu",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Navigation menu",
+    "href": "/docs/components/navigation-menu",
+    "id": "app",
+    "title": "App"
+  },
+  {
+    "page": "Navigation menu",
+    "href": "/docs/components/navigation-menu",
+    "id": "website",
+    "title": "Website"
+  },
+  {
+    "page": "Navigation menu",
+    "href": "/docs/components/navigation-menu",
+    "id": "icon",
+    "title": "Có icon"
+  },
+  {
     "page": "Number input",
     "href": "/docs/components/number-input",
     "id": "installation",

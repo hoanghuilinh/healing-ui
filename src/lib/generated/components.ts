@@ -1097,7 +1097,7 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     ],
     "category": "Navigation",
     "group": "components",
-    "hasPage": false
+    "hasPage": true
   },
   {
     "name": "Number input",

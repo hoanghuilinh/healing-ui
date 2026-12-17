@@ -1,0 +1,39 @@
+# Navigation menu: bảng ánh xạ
+
+Claude tự duyệt theo A13 (17/12/2026). Nguồn: Figma Header navigation (18266:7342), Nav button (1165:736), Dropdown header navigation button (9175:550142), Dropdown header navigation trigger (1288:189), Nav menu item (1280:1541); shadcn Navigation Menu (bản Base UI); Base UI NavigationMenu.
+
+## Tách
+
+Header navigation của Figma là cả thanh đầu trang (logo, mục, tìm kiếm, tài khoản, menu mobile). Theo bảng mapping: phần menu liên kết là Navigation menu; phần còn lại là Blocks (App header, Website header).
+
+## Prop
+
+| Figma | Code |
+|---|---|
+| Nav button (ứng dụng) | `NavigationMenu variant="app"` (mặc định): mục `NavigationMenuLink`, `NavigationMenuTrigger` |
+| Dropdown header navigation button (website) | `NavigationMenu variant="website"` |
+| Nav button `current` | `NavigationMenuLink active` (aria-current="page") |
+| Nav button `showChevron`, Dropdown header navigation button `open` | `NavigationMenuTrigger` (aria-expanded, mũi tên xoay) |
+| Nav button `showIconLeading`, `icon` | `NavigationMenuLink icon` |
+| Nav button `iconOnly`, `showDot`, `showBadge` | không có: dùng Icon button (dot, count) cạnh danh sách |
+| state hover, focused, disabled | tương tác, `disabled` của Trigger |
+| Dropdown header navigation trigger panel (Menu: bo radius-2xl, bg-primary, viền border-secondary-alt, shadow-lg, đệm 8, khe 2) | `NavigationMenuContent` trong Popup |
+| type simple | một cột `NavigationMenuLink` |
+| type simple-2-col, featured-posts, featured-card, ...-with-footer | nội dung tự do trong `NavigationMenuContent` |
+| Nav menu item `title`, `description`, `icon`, `showIcon`, `showDescription` | `NavigationMenuLink` children, `description`, `icon` (trong Content) |
+| Nav menu item `showBadge`, `showActions`, `iconType=featured` | chưa làm: đặt Badge vào children; Featured icon vào `icon` |
+| Nav menu item `breakpoint=mobile`, Header navigation `mobileOpen` | Blocks (Drawer chứa danh sách) |
+
+## Số đo
+
+| Phần | app | website |
+|---|---|---|
+| Mục ngang | cao 32, đệm 10 / 8 (px-md py-sm), khe 4, bo radius-sm, Text sm Medium text-secondary; hover bg-primary-hover, chữ text-secondary-hover; active bg-secondary, Semibold | cao 28, đệm 6 / 4 (px-sm py-xs), khe 2, bo radius-md, Text sm Semibold text-secondary; hover chữ text-secondary-hover |
+| Icon | 20, fg-quaternary (active fg-quaternary-hover) | mũi tên 16, fg-quaternary |
+| Thẻ trong panel | rộng 320, đệm 12, khe 12, bo radius-md; hover bg-primary-hover; icon 20 fg-quaternary; tiêu đề Text sm Semibold text-primary; mô tả Text sm Regular text-tertiary, cách 4 | như app |
+
+## Khác shadcn
+
+- Thêm `variant` app, website.
+- `NavigationMenuLink` có `icon`, `description`; trong panel tự thành thẻ Nav menu item.
+- Không có `NavigationMenuIndicator`.

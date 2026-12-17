@@ -114,6 +114,11 @@
     { "id": "18366:7898", "name": "Suggestion chip", "path": "/docs/components/chip" },
     { "id": "18124:19586", "name": "Dropdown chip", "path": "/docs/components/chip" },
     { "id": "13788:9426", "name": "Filter chip", "path": "/docs/components/chip" },
-    { "id": "1054:13", "name": "Help icon", "path": "/docs/components/tooltip" }
+    { "id": "1054:13", "name": "Help icon", "path": "/docs/components/tooltip" },
+    { "id": "18266:7342", "name": "Header navigation", "path": "/docs/components/navigation-menu" },
+    { "id": "1165:736", "name": "Nav button", "path": "/docs/components/navigation-menu" },
+    { "id": "9175:550142", "name": "Dropdown header navigation button", "path": "/docs/components/navigation-menu" },
+    { "id": "1288:189", "name": "Dropdown header navigation trigger", "path": "/docs/components/navigation-menu" },
+    { "id": "1280:1541", "name": "Nav menu item", "path": "/docs/components/navigation-menu" }
   ]
 }
