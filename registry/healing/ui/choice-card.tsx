@@ -80,8 +80,7 @@ function ChoiceCard({
       // Nhãn phủ cả thẻ (lớp ::after) để bấm chỗ nào cũng chọn; control nằm trên (z-10) vẫn bấm trực tiếp được.
       className={cn(
         "cursor-pointer text-secondary after:absolute after:inset-0 after:rounded-[inherit] after:content-[''] in-data-disabled:cursor-not-allowed",
-        // stacked: thân thẻ là khối relative (đặt Badge) nên lớp phủ cần z-1 để vẫn nằm trên thân.
-        layout === "stacked" && "text-lg font-semibold text-primary after:z-1"
+        layout === "stacked" && "text-lg font-semibold text-primary"
       )}
     >
       {title}
@@ -121,12 +120,14 @@ function ChoiceCard({
           </div>
           {ctrl}
         </div>
-        <FieldContent data-slot="choice-card-body" className="relative gap-md p-2xl">
-          {/* Badge góc phải thân thẻ (Figma icon-card showBadge, đặt tuyệt đối cách mép 16). */}
-          {badge && <span className="absolute end-2xl top-2xl z-10 flex">{badge}</span>}
-          {description && <FieldDescription>{description}</FieldDescription>}
-          {children && <div className="relative z-10 flex flex-col items-start gap-md">{children}</div>}
-        </FieldContent>
+        {/* Thân thẻ đệm 16; Badge góc phải (Figma icon-card showBadge cách mép 16), đặt trong hàng để thẻ hẹp không đè chữ. */}
+        <div data-slot="choice-card-body" className="flex items-start gap-xs p-2xl">
+          <FieldContent className="min-w-0 flex-1 gap-md">
+            {description && <FieldDescription>{description}</FieldDescription>}
+            {children && <div className="relative z-10 flex flex-col items-start gap-md">{children}</div>}
+          </FieldContent>
+          {badge && <span className="relative z-10 flex shrink-0">{badge}</span>}
+        </div>
       </FieldItem>
     )
     return inRoot ? stacked : <Field className="w-auto">{stacked}</Field>

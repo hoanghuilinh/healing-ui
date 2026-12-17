@@ -40,4 +40,4 @@ Switch card (ChoiceCard control Switch) Stable, Claude tự duyệt theo A13. Tr
 
 ## Thêm layout stacked và children (18/12/2026)
 
-Claude tự duyệt theo A13 (thêm không phá API Stable). Đo Figma Radio card type icon-card: đầu thẻ đệm 12, phải 20, cao 64 (Featured icon md 40, tiêu đề 18/28), kẻ dưới stroke 1 phía trong (2 brand khi chọn); thân đệm 16, giá Display md Semibold, kỳ hạn Text md, mô tả, Badge đặt tuyệt đối cách mép 16. type payment-icon: hàng link (Default, Edit) dưới mô tả cách 12, là `children` nằm trên lớp nhãn phủ nên bấm link không chọn thẻ.
+Claude tự duyệt theo A13 (thêm không phá API Stable). Đo Figma Radio card type icon-card: đầu thẻ đệm 12, phải 20, cao 64 (Featured icon md 40, tiêu đề 18/28), kẻ dưới stroke 1 phía trong (2 brand khi chọn); thân đệm 16, giá Display md Semibold, kỳ hạn Text md, mô tả, Badge góc phải cách mép 16 (Figma đặt tuyệt đối; code đặt trong hàng với mô tả để thẻ hẹp không đè chữ). type payment-icon: hàng link (Default, Edit) dưới mô tả cách 12, là `children` nằm trên lớp nhãn phủ nên bấm link không chọn thẻ.
