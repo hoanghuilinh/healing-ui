@@ -121,7 +121,7 @@ export function AppSidebar({ current = "Healing UI" }: { current?: string }) {
             </SidebarMenuButton>
           </SidebarMenuItem>
           <SidebarMenuItem>
-            <SidebarMenuButton render={<a href="#settings" />}>
+            <SidebarMenuButton render={<a href="#settings" />} isActive={current === "Settings"}>
               <GearIcon />
               <span>Settings</span>
               <Badge type="modern" size="sm" color="success" dot className="ml-auto">

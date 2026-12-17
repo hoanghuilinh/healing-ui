@@ -23,7 +23,8 @@ import { SidebarTrigger } from "@/registry/healing/ui/sidebar"
 
 const TRAIL = ["Home", "Projects", "Healing UI"]
 
-export function AppHeader({ page = "Settings" }: { page?: string }) {
+/** trail: các cấp cha trong breadcrumb; page: trang hiện tại. */
+export function AppHeader({ trail = TRAIL, page = "Settings" }: { trail?: string[]; page?: string }) {
   return (
     <header className="flex h-16 shrink-0 items-center gap-xl">
       <div className="flex min-w-0 flex-1 items-center gap-md">
@@ -32,7 +33,7 @@ export function AppHeader({ page = "Settings" }: { page?: string }) {
         </span>
         <Breadcrumb className="hidden min-w-0 tablet:flex">
           <BreadcrumbList>
-            {TRAIL.map((t) => (
+            {trail.map((t) => (
               <React.Fragment key={t}>
                 <BreadcrumbItem>
                   <BreadcrumbLink href={`#${t.toLowerCase().replace(/\s+/g, "-")}`}>{t}</BreadcrumbLink>

@@ -116,6 +116,19 @@ export const BLOCKS: readonly Block[] = [
       "registry/healing/blocks/app-shell-01/components/app-header.tsx",
     ],
   },
+  {
+    name: "settings-01",
+    title: "Settings 01",
+    description: "Trang cài đặt trong khung app-shell-01: Tabs dọc, mục Notifications với Switch, nhóm Checkbox, nhóm Radio có mô tả, nút Cancel, Save changes.",
+    category: "application",
+    figma: "17152:5001",
+    files: [
+      "registry/healing/blocks/settings-01/page.tsx",
+      "registry/healing/blocks/settings-01/components/notification-settings.tsx",
+      "registry/healing/blocks/app-shell-01/components/app-sidebar.tsx",
+      "registry/healing/blocks/app-shell-01/components/app-header.tsx",
+    ],
+  },
 ]
 
 /** Trang xem riêng của mọi block (test a11y, ảnh chụp). */
