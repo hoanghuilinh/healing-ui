@@ -214,6 +214,22 @@ export const BLOCKS: readonly Block[] = [
     figma: "1322:1923",
     files: ["registry/healing/blocks/header-02/page.tsx", "registry/healing/blocks/header-02/components/header-section.tsx"],
   },
+  {
+    name: "contact-01",
+    title: "Contact 01",
+    description: "Section liên hệ: tiêu đề giữa, ba kênh (Email, Office, Phone) có Featured icon và link; theme default và brand.",
+    category: "marketing",
+    figma: "1438:267698",
+    files: ["registry/healing/blocks/contact-01/page.tsx", "registry/healing/blocks/contact-01/components/contact-section.tsx"],
+  },
+  {
+    name: "contact-02",
+    title: "Contact 02",
+    description: "Section form liên hệ: họ tên, email, số điện thoại có mã vùng, lời nhắn có bộ đếm, đồng ý chính sách, nút Send message.",
+    category: "marketing",
+    figma: "1438:267698",
+    files: ["registry/healing/blocks/contact-02/page.tsx", "registry/healing/blocks/contact-02/components/contact-form-section.tsx"],
+  },
 ]
 
 /** Trang xem riêng của mọi block (test a11y, ảnh chụp). */
