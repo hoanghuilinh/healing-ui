@@ -215,7 +215,7 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
 | 7 | File upload | [1175:101149](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1175-101149) | registry/healing/ui/file-upload.tsx | Xong ([bảng](mapping/file-upload.md)) | Xong (CS-091: dòng Code) | Xong | Stable | Field + FileUploadDropzone + FileUploadList; showLabel, showHint là FieldLabel, FieldDescription; trang so https://claude.ai/artifact/HkcvS9ZAPgkP1RFznmnTgP |
-| 7 | Image upload | [13781:94629](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=13781-94629) | registry/healing/ui/image-upload.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Image upload | [13781:94629](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=13781-94629) | registry/healing/ui/image-upload.tsx | Xong ([bảng](mapping/image-upload.md)) | Xong (CS-144: dòng Code, Từ khoá) | Xong | Stable | `ImageUpload` (alignment, title, description, src, shape, uploading, error, onFileSelect, onRemove) |
 | 7 | File upload item | [1175:100366](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1175-100366) | registry/healing/ui/file-upload.tsx | Xong ([bảng](mapping/file-upload.md)) | Xong (CS-091: dòng Code) | Xong | Stable | FileUploadItem; in-progress là uploading; iconType là prop icon; sau này gộp với Prompt attachment thành Attachment |
 
 ### Trang Rich text editor ([9291:557994](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=9291-557994)) (page đổi tên từ Text editor, CS-034)

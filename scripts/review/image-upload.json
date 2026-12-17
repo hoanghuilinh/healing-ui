@@ -1,0 +1,94 @@
+{
+ "component": "Image upload",
+ "figmaSet": "13781:94629",
+ "rows": [
+  {
+   "id": "v-empty",
+   "label": "alignment vertical, status empty",
+   "note": "rộng 584.",
+   "variants": [
+    {
+     "alignment": "vertical",
+     "status": "empty"
+    }
+   ]
+  },
+  {
+   "id": "v-uploading",
+   "label": "alignment vertical, status uploading",
+   "note": "rộng 584.",
+   "variants": [
+    {
+     "alignment": "vertical",
+     "status": "uploading"
+    }
+   ]
+  },
+  {
+   "id": "v-uploaded",
+   "label": "alignment vertical, status uploaded",
+   "note": "rộng 584; ảnh mẫu khác nhau (Figma ảnh chụp, code ảnh minh hoạ).",
+   "variants": [
+    {
+     "alignment": "vertical",
+     "status": "uploaded"
+    }
+   ]
+  },
+  {
+   "id": "v-error",
+   "label": "alignment vertical, status error",
+   "note": "rộng 584.",
+   "variants": [
+    {
+     "alignment": "vertical",
+     "status": "error"
+    }
+   ]
+  },
+  {
+   "id": "h-empty",
+   "label": "alignment horizontal, status empty",
+   "note": "rộng 584.",
+   "variants": [
+    {
+     "alignment": "horizontal",
+     "status": "empty"
+    }
+   ]
+  },
+  {
+   "id": "h-uploading",
+   "label": "alignment horizontal, status uploading",
+   "note": "rộng 584.",
+   "variants": [
+    {
+     "alignment": "horizontal",
+     "status": "uploading"
+    }
+   ]
+  },
+  {
+   "id": "h-uploaded",
+   "label": "alignment horizontal, status uploaded",
+   "note": "rộng 584; ảnh mẫu khác nhau (Figma ảnh chụp, code ảnh minh hoạ).",
+   "variants": [
+    {
+     "alignment": "horizontal",
+     "status": "uploaded"
+    }
+   ]
+  },
+  {
+   "id": "h-error",
+   "label": "alignment horizontal, status error",
+   "note": "rộng 584.",
+   "variants": [
+    {
+     "alignment": "horizontal",
+     "status": "error"
+    }
+   ]
+  }
+ ]
+}
