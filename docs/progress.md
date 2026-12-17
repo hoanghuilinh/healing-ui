@@ -4,10 +4,11 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 
 ## Đang chạy
 
-- Đang gộp chuỗi PR: #118 đến #141 đã merge; #142 Carousel gộp main, chờ CI.
+- Đang gộp chuỗi PR: #118 đến #142 đã merge; #143 Time picker gộp main, chờ CI.
 
 ## Chuỗi đã xong
 
+- 17/12/2026: #142 Carousel Aligned, Figma CS-111.
 - 17/12/2026: #141 Tour Aligned, Figma CS-110.
 - 17/12/2026: #140 Resizable Aligned, Figma CS-109.
 - 17/12/2026: #139 Tag input Aligned, Figma CS-108.

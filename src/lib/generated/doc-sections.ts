@@ -6100,6 +6100,84 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Có nút gửi"
   },
   {
+    "page": "Time picker",
+    "href": "/docs/components/time-picker",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Time picker",
+    "href": "/docs/components/time-picker",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Time picker",
+    "href": "/docs/components/time-picker",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Time picker",
+    "href": "/docs/components/time-picker",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Time picker",
+    "href": "/docs/components/time-picker",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Time picker",
+    "href": "/docs/components/time-picker",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Time picker",
+    "href": "/docs/components/time-picker",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Time picker",
+    "href": "/docs/components/time-picker",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Time picker",
+    "href": "/docs/components/time-picker",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Time picker",
+    "href": "/docs/components/time-picker",
+    "id": "field",
+    "title": "Trong Field"
+  },
+  {
+    "page": "Time picker",
+    "href": "/docs/components/time-picker",
+    "id": "format",
+    "title": "12h và 24h"
+  },
+  {
+    "page": "Time picker",
+    "href": "/docs/components/time-picker",
+    "id": "size",
+    "title": "Cỡ"
+  },
+  {
+    "page": "Time picker",
+    "href": "/docs/components/time-picker",
+    "id": "states",
+    "title": "Trạng thái"
+  },
+  {
     "page": "Timeline",
     "href": "/docs/components/timeline",
     "id": "installation",

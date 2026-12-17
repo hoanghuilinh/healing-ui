@@ -296,6 +296,10 @@ export const CAROUSEL_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ["(không có)", "Thêm", "CarouselIndicators: chấm hoặc vạch, framed (Figma Pagination dot group)"],
 ]
 
+export const TIME_PICKER_SHADCN_MAP: readonly ShadcnMapRow[] = [
+  ["(không có)", "Thêm", "TimePicker: ô như Select, menu cột giờ, phút, AM/PM (Base UI Popover); giá trị \"HH:mm\""],
+]
+
 export const TOGGLE_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ['<Toggle aria-label="In đậm"><BoldIcon /></Toggle>', '<Toggle icon={<TextBoldIcon />} accessibleLabel="In đậm" />', "Chỉ có icon: nút vuông, tự có tooltip (như Icon button)"],
   ['<Toggle size="sm">', '<Toggle size="sm">', "Có size xs, sm, md, lg như Button; shadcn sm, default, lg"],

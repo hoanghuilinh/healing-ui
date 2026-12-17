@@ -88,6 +88,7 @@ Linh chuyển sang tài khoản Claude khác vì tài khoản cũ hết token. M
 2bl. Sidebar Aligned (P2, 17/12/2026, Claude tự duyệt theo A13): flush, floating, thu gọn icon, mobile Drawer, nhóm, mục con; bảng `docs/mapping/sidebar.md`; Figma CS-099, FB-75. Chưa làm: dual-tier, workspace, featured card, account card (Blocks), Nav item surface gray, chat, Nav item (vertical).
 2bm. Meter Aligned (P3, 17/12/2026, Claude tự duyệt theo A13): bán nguyệt, zones là prop; bảng `docs/mapping/meter.md`; Figma CS-100. Chưa làm: dạng thanh ngang, Activity gauge (Charts).
 2bn. Toolbar Aligned (P3, 17/12/2026, Claude tự duyệt theo A13): plain, floating, dọc; Bulk action bar là ví dụ Blocks; bảng `docs/mapping/toolbar.md`; Figma CS-101.
+2bz. Time picker Aligned (P3, 17/12/2026, Claude tự duyệt theo A13): ô hình Select, menu cột listbox; chưa gõ trực tiếp hh:mm; bảng `docs/mapping/time-picker.md`; Figma CS-112.
 2by. Carousel Aligned (P3, 17/12/2026, Claude tự duyệt theo A13): tự dựng bằng scroll-snap; Carousel image, Pagination dot group, Pagination dot indicator gộp vào; chưa có vertical, autoplay; bảng `docs/mapping/carousel.md`; Figma CS-111.
 2bx. Tour Aligned (P3, 17/12/2026, Claude tự duyệt theo A13): một component dữ liệu `steps` neo bằng selector; chưa có lớp phủ spotlight (Figma chưa có); bảng `docs/mapping/tour.md`; Figma CS-110.
 2bw. Resizable Aligned (P3, 17/12/2026, Claude tự duyệt theo A13): tự dựng, không thêm thư viện; thứ tự vùng lấy theo DOM (con từ Server Component là phần tử lười); bảng `docs/mapping/resizable.md`; Figma CS-109.
