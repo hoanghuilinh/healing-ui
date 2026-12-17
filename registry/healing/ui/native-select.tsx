@@ -71,7 +71,8 @@ function NativeSelect({ className, size = "md", htmlSize, children, ...props }: 
         data-slot="native-select-icon"
         className={cn(
           "pointer-events-none absolute top-1/2 -translate-y-1/2 text-fg-quaternary",
-          size === "xs" ? "end-md size-4" : size === "lg" ? "end-xl size-5" : "end-xl size-4"
+          // Cách mép phải như SelectTrigger: xs 8, sm 10, md, lg 12.
+          size === "xs" ? "end-md size-4" : size === "sm" ? "end-lg size-4" : size === "lg" ? "end-xl size-5" : "end-xl size-4"
         )}
       />
     </div>

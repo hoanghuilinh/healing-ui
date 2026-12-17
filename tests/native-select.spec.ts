@@ -30,3 +30,28 @@ test("native select: lỗi và disabled", async ({ page }) => {
   expect(ring).not.toBe("none")
   await expect(page.getByRole("combobox", { name: "Đã khoá" })).toBeDisabled()
 })
+
+test("native select: khung giống Select từng size", async ({ page }) => {
+  await page.goto("/review/native-select")
+  for (const size of ["xs", "sm", "md", "lg"]) {
+    const row = page.locator(`#row-${size}`)
+    const read = (sel: string) =>
+      row.locator(sel).evaluate((e) => {
+        const cs = getComputedStyle(e)
+        const r = e.getBoundingClientRect()
+        return { h: Math.round(r.height), radius: cs.borderTopLeftRadius, font: cs.fontSize, shadow: cs.boxShadow.length > 0 }
+      })
+    const a = await read("[data-slot=select-trigger]")
+    const b = await read("[data-slot=native-select]")
+    expect(b, size).toEqual(a)
+    // Mũi tên cùng cỡ và cách mép phải như Select.
+    const icon = async (sel: string) =>
+      row.locator(sel).evaluate((e) => {
+        const box = e.closest("[data-slot=native-select-wrapper],[data-slot=select-trigger]")!.getBoundingClientRect()
+        // Select: icon nằm trong [data-slot=select-icon].
+        const r = e.getBoundingClientRect()
+        return [Math.round(r.width), Math.round(box.right - r.right)]
+      })
+    expect(await icon("[data-slot=native-select-icon]"), size).toEqual(await icon("[data-slot=select-icon] svg"))
+  }
+})

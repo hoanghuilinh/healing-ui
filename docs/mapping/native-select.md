@@ -15,3 +15,8 @@
 
 - Chưa chọn (option value rỗng) chữ text-quaternary: thẻ select là chữ thật nên axe đòi 4.5:1 (không như ::placeholder của Input).
 - Menu mở là của hệ thống: không vẽ trong Figma, không tuỳ biến mục.
+
+## Lên Stable (17/12/2026)
+
+Claude tự duyệt theo A13. Figma không có set riêng (khung như Select, đã Stable), nên không có trang so hình: test đặt Native select cạnh Select từng size (trang /review/native-select) và so cao, bo góc, cỡ chữ, bóng, cỡ và vị trí mũi tên.
+- Sửa: mũi tên cỡ sm cách mép phải 10 như Select (trước 12).

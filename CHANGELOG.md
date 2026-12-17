@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 17/12/2026
 
+- **Native select** Stable (Figma không có set; so với Select bằng test từng size, Claude tự duyệt theo A13): mũi tên cỡ sm cách mép phải 10 như Select. Từ đây mọi thay đổi ghi ở đây.
 - **Chip** (cùng Suggestion chip, Chip group, Dropdown chip) Stable (trang so Figma và code 11 hàng, Claude tự duyệt theo A13): chip đã chọn mà khoá bỏ màu brand; icon nút xoá Dropdown chip 12. Từ đây mọi thay đổi ghi ở đây.
 - **Slider** Stable (trang so Figma và code 5 hàng, Claude tự duyệt theo A13): khoá thì núm không mờ, chỉ đoạn tô mờ như Figma. Từ đây mọi thay đổi ghi ở đây.
 - **Avatar group** Stable (trang so Figma và code 4 hàng, Claude tự duyệt theo A13): không đổi code. Từ đây mọi thay đổi ghi ở đây.
