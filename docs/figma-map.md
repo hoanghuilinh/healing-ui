@@ -419,7 +419,7 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 | 7 | Conversation item | [18390:4738](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18390-4738) | registry/healing/ui/conversation-item.tsx | Chưa | Chưa | Chưa | Planned |  |
 | 7 | Assistant message | [18368:1931](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18368-1931) | registry/healing/ui/assistant-message.tsx | Chưa | Chưa | Chưa | Planned |  |
 | 7 | Assistant welcome | [18369:1971](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18369-1971) | registry/healing/ui/assistant-welcome.tsx | Chưa | Chưa | Chưa | Planned |  |
-| 7 | Prompt input | [17011:1433](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17011-1433) | registry/healing/ui/prompt-input.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Prompt input | [17011:1433](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17011-1433) | registry/healing/ui/prompt-input.tsx | Xong ([bảng](mapping/prompt-input.md)) | Xong (CS-150: dòng Code) | Xong | Stable | `PromptInput` và phần con; Prompt attachment chưa (chờ gộp Attachment) |
 | 7 | Prompt attachment | [18365:906](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18365-906) | registry/healing/ui/prompt-attachment.tsx | Chưa | Chưa | Chưa | Planned |  |
 | 7 | Message action | [9206:602532](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=9206-602532) | registry/healing/ui/message-action.tsx | Chưa | Chưa | Chưa | Planned |  |
 

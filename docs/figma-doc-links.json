@@ -31,6 +31,7 @@
     { "id": "1256:130788", "name": "Social button", "path": "/docs/components/social-button" },
     { "id": "16516:718", "name": "FAB", "path": "/docs/components/fab" },
     { "id": "16521:36047", "name": "Search bar", "path": "/docs/components/search-bar" },
+    { "id": "17011:1433", "name": "Prompt input", "path": "/docs/components/prompt-input" },
     { "id": "18277:4675", "name": "Social button group", "path": "/docs/components/social-button" },
     { "id": "1457:244804", "name": "Social icon", "path": "/docs/components/social-button" },
     { "id": "1138:1954", "name": "Step", "path": "/docs/components/steps" },

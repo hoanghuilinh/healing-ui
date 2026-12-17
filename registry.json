@@ -1544,6 +1544,27 @@
       ]
     },
     {
+      "name": "prompt-input",
+      "type": "registry:ui",
+      "title": "Prompt input",
+      "description": "Ô nhập lời nhắc AI: PromptInput (layout stacked, inline; variant outline, gray, elevated, glass; size md, lg), PromptInputTextarea, PromptInputFooter, PromptInputTools, PromptInputButton, PromptInputAttachButton, PromptInputDictation, PromptInputSubmit.",
+      "dependencies": [
+        "@healing-icons/react"
+      ],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/icon-button"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/prompt-input",
+      "files": [
+        {
+          "path": "registry/healing/ui/prompt-input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "search-bar",
       "type": "registry:ui",
       "title": "Search bar",

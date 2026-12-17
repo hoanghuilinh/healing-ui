@@ -1,0 +1,156 @@
+{
+ "component": "Prompt input",
+ "figmaSet": "17011:1433",
+ "rows": [
+  {
+   "id": "outline-placeholder",
+   "label": "stacked outline md, placeholder",
+   "note": "Nút gửi khoá.",
+   "variants": [
+    {
+     "layout": "stacked",
+     "style": "outline",
+     "size": "md",
+     "state": "placeholder"
+    }
+   ]
+  },
+  {
+   "id": "outline-filled",
+   "label": "stacked outline md, filled",
+   "note": "Rộng 560.",
+   "variants": [
+    {
+     "layout": "stacked",
+     "style": "outline",
+     "size": "md",
+     "state": "filled"
+    }
+   ]
+  },
+  {
+   "id": "gray-filled",
+   "label": "stacked gray md, filled",
+   "note": "Rộng 560.",
+   "variants": [
+    {
+     "layout": "stacked",
+     "style": "gray",
+     "size": "md",
+     "state": "filled"
+    }
+   ]
+  },
+  {
+   "id": "elevated-filled",
+   "label": "stacked elevated md, filled",
+   "note": "Rộng 560.",
+   "variants": [
+    {
+     "layout": "stacked",
+     "style": "elevated",
+     "size": "md",
+     "state": "filled"
+    }
+   ]
+  },
+  {
+   "id": "glass-filled",
+   "label": "stacked glass md, filled",
+   "note": "Rộng 560.",
+   "variants": [
+    {
+     "layout": "stacked",
+     "style": "glass",
+     "size": "md",
+     "state": "filled"
+    }
+   ]
+  },
+  {
+   "id": "stacked-lg",
+   "label": "stacked outline lg, filled",
+   "note": "Đệm 16, Text lg.",
+   "variants": [
+    {
+     "layout": "stacked",
+     "style": "outline",
+     "size": "lg",
+     "state": "filled"
+    }
+   ]
+  },
+  {
+   "id": "inline-md",
+   "label": "inline outline md, placeholder",
+   "note": "Cao 56.",
+   "variants": [
+    {
+     "layout": "inline",
+     "style": "outline",
+     "size": "md",
+     "state": "placeholder"
+    }
+   ]
+  },
+  {
+   "id": "inline-lg",
+   "label": "inline outline lg, filled",
+   "note": "Cao 64.",
+   "variants": [
+    {
+     "layout": "inline",
+     "style": "outline",
+     "size": "lg",
+     "state": "filled"
+    }
+   ]
+  },
+  {
+   "id": "disabled",
+   "label": "disabled",
+   "note": "Mờ 50%.",
+   "variants": [
+    {
+     "layout": "stacked",
+     "style": "outline",
+     "size": "md",
+     "state": "disabled"
+    }
+   ]
+  },
+  {
+   "id": "loading",
+   "label": "loading (streaming)",
+   "note": "Nút Dừng.",
+   "variants": [
+    {
+     "layout": "stacked",
+     "style": "outline",
+     "size": "md",
+     "state": "loading"
+    }
+   ]
+  },
+  {
+   "id": "listening",
+   "label": "listening",
+   "note": "Listening…, nút dừng nghe.",
+   "variants": [
+    {
+     "layout": "stacked",
+     "style": "outline",
+     "size": "md",
+     "state": "listening"
+    }
+   ]
+  }
+ ],
+ "effects": [
+  {
+   "id": "glass-blur",
+   "label": "glass: blur nền",
+   "note": "style glass làm mờ nội dung phía sau (backdrop-blur-lg) cùng shadow-lg; ảnh so đặt trên nền trắng nên không thấy blur, xem trang docs mục Style (nền màu)."
+  }
+ ]
+}

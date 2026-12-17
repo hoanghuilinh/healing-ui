@@ -215,6 +215,10 @@ const SAMPLES: Record<string, { name: string; jsx: string }> = {
     name: "List, ListItem, ListItemContent, ListItemTitle",
     jsx: '<List><ListItem render={<a href="#" />}><ListItemContent><ListItemTitle>Mục</ListItemTitle></ListItemContent></ListItem></List>',
   },
+  "prompt-input": {
+    name: "PromptInput, PromptInputFooter, PromptInputSubmit, PromptInputTextarea, PromptInputTools, PromptInputAttachButton",
+    jsx: '<PromptInput><PromptInputTextarea /><PromptInputFooter><PromptInputTools><PromptInputAttachButton /></PromptInputTools><PromptInputSubmit /></PromptInputFooter></PromptInput>',
+  },
   "search-bar": {
     name: "SearchBar",
     jsx: '<SearchBar defaultValue="Value" />',

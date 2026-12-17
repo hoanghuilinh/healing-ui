@@ -1,0 +1,27 @@
+import { expect, test } from "@playwright/test"
+
+test("Prompt input: số đo Figma, Enter gửi, Dừng, nghe", async ({ page }) => {
+  await page.goto("/docs/components/prompt-input")
+  const chat = page.locator("section[aria-labelledby=chat]")
+  const field = chat.locator("[data-slot=prompt-input-field]")
+  expect((await field.boundingBox())!.height).toBe(116)
+  const box = chat.getByRole("textbox", { name: "Message" })
+  const send = chat.getByRole("button", { name: "Send message" })
+  await expect(send).toBeDisabled()
+  await box.fill("Xin chào")
+  await box.press("Shift+Enter")
+  await box.pressSequentially("dòng hai")
+  await box.press("Enter")
+  await expect(chat.getByRole("list", { name: "Tin đã gửi" }).getByRole("listitem")).toHaveText(["Xin chào\ndòng hai"])
+  await expect(box).toHaveValue("")
+  await chat.getByRole("button", { name: "Stop generating" }).click()
+  await expect(chat.getByRole("button", { name: "Send message" })).toBeVisible()
+  await chat.getByRole("button", { name: "Voice input" }).click()
+  await expect(box).toHaveAttribute("placeholder", "Listening…")
+  await expect(chat.getByRole("button", { name: "Stop voice input" })).toBeVisible()
+
+  const layout = page.locator("section[aria-labelledby=layout] [data-slot=prompt-input-field]")
+  expect((await layout.nth(0).boundingBox())!.height).toBe(56)
+  expect((await layout.nth(1).boundingBox())!.height).toBe(64)
+  expect((await layout.nth(2).boundingBox())!.height).toBe(136)
+})
