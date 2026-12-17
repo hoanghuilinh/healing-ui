@@ -1566,7 +1566,7 @@
       "name": "toast",
       "type": "registry:ui",
       "title": "Toast",
-      "description": "Thông báo tạm thời: Toaster (sonner) và toast() vẽ theo Figma; intent 5, variant filled, dark, light, stroke; size sm, md, lg; hành động, nút X.",
+      "description": "Thông báo tạm thời: Toaster (sonner) và toast() vẽ theo Figma; intent 5, variant filled, dark, light, stroke; size sm, md, lg; hành động, nút X; toast.notification() và NotificationView (Figma Notification: icon nổi bật, avatar, tiến độ).",
       "dependencies": [
         "sonner",
         "@healing-icons/react"
@@ -1575,7 +1575,9 @@
         "@healing/utils",
         "@healing/tokens",
         "@healing/close-button",
-        "@healing/link"
+        "@healing/featured-icon",
+        "@healing/link",
+        "@healing/progress"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/toast",
       "files": [

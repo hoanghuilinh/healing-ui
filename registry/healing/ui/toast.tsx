@@ -8,11 +8,14 @@ import {
   Sparkle2Icon as Sparkle2FillIcon,
   TriangleWarningIcon as TriangleWarningFillIcon,
 } from "@healing-icons/react/fill"
+import { CircleCheckIcon, CircleInfoIcon, CircleWarningIcon, CloudUploadIcon, CubeIcon } from "@healing-icons/react"
 import { Toaster as Sonner, toast as sonnerToast, type ExternalToast, type ToasterProps as SonnerProps } from "sonner"
 
 import { cn } from "@/registry/healing/lib/utils"
 import { CloseButton } from "@/registry/healing/ui/close-button"
+import { FeaturedIcon } from "@/registry/healing/ui/featured-icon"
 import { Link } from "@/registry/healing/ui/link"
+import { Progress } from "@/registry/healing/ui/progress"
 
 // Figma: Toast (13766:2045), 5 intent × 4 style × 3 size. Bảng ánh xạ: docs/mapping/toast.md.
 // Hàng đợi, vị trí, vuốt, dừng khi rê chuột hoặc focus, phím Alt+T: sonner (A3). Giao diện: ToastView dựng theo Figma.
@@ -257,6 +260,173 @@ toast.warning = ((title, options) => toast(title, { ...options, intent: "warning
 toast.error = ((title, options) => toast(title, { ...options, intent: "error" })) as IntentShortcut
 toast.dismiss = sonnerToast.dismiss
 
+// Notification (Figma 1135:618): thẻ thông báo nổi lớn hơn toast, có icon nổi bật, avatar hoặc tiến độ, hai hành động.
+type NotificationIntent = "brand" | "gray" | "success" | "warning" | "error"
+
+const NOTIFICATION_ICON: Record<NotificationIntent, React.ReactNode> = {
+  brand: <CircleInfoIcon />,
+  gray: <CubeIcon />,
+  success: <CircleCheckIcon />,
+  warning: <CircleWarningIcon />,
+  error: <CircleWarningIcon />,
+}
+
+type NotificationViewProps = Omit<React.ComponentProps<"div">, "title"> & {
+  /** Tiêu đề, tối đa hai dòng: Text sm Semibold. */
+  title: React.ReactNode
+  /** Mô tả: Text sm text-secondary. */
+  description?: React.ReactNode
+  /** Icon nổi bật 40: brand, success, warning, error kiểu outline; gray kiểu modern. Không có (và không avatar) là type no-icon. */
+  intent?: NotificationIntent
+  /** Đổi glyph trong icon nổi bật (mặc định theo intent; progress dùng cloud-upload). */
+  icon?: React.ReactNode
+  /** Avatar 40 thay icon (type avatar); kèm time cạnh tiêu đề. */
+  avatar?: React.ReactNode
+  /** Thời gian cạnh tiêu đề (type avatar): Text sm text-quaternary. */
+  time?: React.ReactNode
+  /** 0 đến 100: thanh tiến độ md có nhãn dưới (type progress-indicator). */
+  progress?: number
+  /** Nhãn đọc của thanh tiến độ. Mặc định "Tiến độ". */
+  progressLabel?: string
+  /** Chữ dưới thanh, canh phải (Figma "60% uploaded..."). Mặc định số phần trăm. */
+  progressText?: React.ReactNode
+  /** Hành động chính: Link màu brand. */
+  action?: ToastAction
+  /** Hành động phụ: Link gray, đứng trước hành động chính. */
+  secondaryAction?: ToastAction
+  /** Có hàm là hiện nút X ở góc trên phải. */
+  onClose?: () => void
+  closeLabel?: string
+}
+
+/**
+ * Hình một notification theo Figma: rộng 400, nền bg-primary_alt, viền trong border-secondary_alt, bo xl, shadow-lg, đệm 16.
+ * Icon outline cách chữ 8 (chữ lùi 2), icon modern, avatar, tiến độ cách 16. Chữ chừa 32 bên phải cho nút X.
+ * Gọi bằng toast.notification(); dùng trực tiếp khi cần vẽ tĩnh hoặc đặt trong trung tâm thông báo.
+ */
+function NotificationView({
+  title,
+  description,
+  intent,
+  icon,
+  avatar,
+  time,
+  progress,
+  progressLabel = "Tiến độ",
+  progressText,
+  action,
+  secondaryAction,
+  onClose,
+  closeLabel = "Close notification",
+  className,
+  ...props
+}: NotificationViewProps) {
+  const hasProgress = progress != null
+  const iconIntent: NotificationIntent | undefined = intent ?? (hasProgress && !avatar ? "gray" : undefined)
+  const outline = iconIntent != null && iconIntent !== "gray" && !avatar
+  const media = avatar ?? (iconIntent ? (
+    <FeaturedIcon size="md" type={outline ? "outline" : "modern"} color={iconIntent}>
+      {icon ?? (hasProgress ? <CloudUploadIcon /> : NOTIFICATION_ICON[iconIntent])}
+    </FeaturedIcon>
+  ) : null)
+  return (
+    <div
+      data-slot="notification"
+      data-intent={iconIntent}
+      role={iconIntent === "error" ? "alert" : undefined}
+      className={cn(
+        "pointer-events-auto relative flex w-full max-w-100 rounded-xl bg-primary-alt p-2xl shadow-lg inset-ring inset-ring-(--color-border-secondary-alt)",
+        outline ? "gap-md" : "gap-2xl",
+        className
+      )}
+      {...props}
+    >
+      {media ? <span className="flex shrink-0">{media}</span> : null}
+      <div className={cn("flex min-w-0 flex-1 flex-col", hasProgress ? "gap-2xl" : "gap-xl", outline && "pt-xxs")}>
+        <div className="flex flex-col gap-xs pr-5xl text-sm">
+          <p data-slot="notification-title" className="flex flex-wrap items-baseline gap-x-md">
+            <span className="line-clamp-2 font-semibold text-primary">{title}</span>
+            {time != null ? <span className="text-quaternary">{time}</span> : null}
+          </p>
+          {description != null ? (
+            <p data-slot="notification-description" className="text-secondary">
+              {description}
+            </p>
+          ) : null}
+        </div>
+        {hasProgress ? (
+          <div data-slot="notification-progress" className="flex flex-col gap-md">
+            <Progress value={progress} size="md" aria-label={progressLabel} />
+            <span aria-hidden className="self-end text-sm font-medium text-secondary tabular-nums">
+              {progressText ?? `${Math.round(progress)}%`}
+            </span>
+          </div>
+        ) : null}
+        {action || secondaryAction ? (
+          <div className="flex items-center gap-xl">
+            {secondaryAction ? (
+              <Link size="sm" hierarchy="gray" href={secondaryAction.href} onClick={secondaryAction.onClick}>
+                {secondaryAction.label}
+              </Link>
+            ) : null}
+            {action ? (
+              <Link size="sm" hierarchy="color" href={action.href} onClick={action.onClick}>
+                {action.label}
+              </Link>
+            ) : null}
+          </div>
+        ) : null}
+      </div>
+      {onClose ? (
+        <CloseButton size="sm" accessibleLabel={closeLabel} onClick={onClose} className="absolute top-md right-md" />
+      ) : null}
+    </div>
+  )
+}
+
+type NotificationOptions = Omit<NotificationViewProps, "title" | "onClose" | keyof React.HTMLAttributes<HTMLDivElement>> &
+  Pick<ExternalToast, "id" | "duration" | "onDismiss" | "onAutoClose"> & {
+    description?: React.ReactNode
+    /** Hiện nút X (mặc định true). */
+    closable?: boolean
+  }
+
+/**
+ * Hiện một notification qua cùng Toaster. Có hành động hoặc tiến độ thì không tự ẩn (WCAG 2.2.1), trừ khi đặt duration.
+ * Gọi lại với cùng id để cập nhật (ví dụ tiến độ tải lên).
+ */
+function notification(title: React.ReactNode, options: NotificationOptions = {}) {
+  const { id, duration, onDismiss, onAutoClose, closable = true, ...view } = options
+  return sonnerToast.custom(
+    (toastId) => {
+      const wrap = (a?: ToastAction): ToastAction | undefined =>
+        a && {
+          ...a,
+          onClick: (event) => {
+            a.onClick?.(event)
+            sonnerToast.dismiss(toastId)
+          },
+        }
+      return (
+        <NotificationView
+          title={title}
+          {...view}
+          action={wrap(view.action)}
+          secondaryAction={wrap(view.secondaryAction)}
+          onClose={closable ? () => sonnerToast.dismiss(toastId) : undefined}
+        />
+      )
+    },
+    {
+      id,
+      duration: duration ?? (view.action || view.secondaryAction || view.progress != null ? Infinity : 5000),
+      onDismiss,
+      onAutoClose,
+    },
+  )
+}
+toast.notification = notification
+
 type ToasterProps = Omit<SonnerProps, "toastOptions" | "richColors" | "closeButton" | "icons" | "theme" | "invert">
 
 /** Đặt một lần ở layout gốc. Mặc định góc dưới phải, rộng 390, cách nhau 8, tối đa 3 toast hiện cùng lúc. */
@@ -274,5 +444,5 @@ function Toaster({ position = "bottom-right", gap = 8, visibleToasts = 3, style,
   )
 }
 
-export { Toaster, toast, ToastView }
-export type { ToasterProps, ToastOptions, ToastViewProps, ToastIntent, ToastVariant, ToastSize, ToastAction }
+export { NotificationView, Toaster, toast, ToastView }
+export type { NotificationIntent, NotificationOptions, NotificationViewProps, ToasterProps, ToastOptions, ToastViewProps, ToastIntent, ToastVariant, ToastSize, ToastAction }
