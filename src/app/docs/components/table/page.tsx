@@ -3,7 +3,7 @@ import type { Metadata } from "next"
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
-import { TableSelectableDemo } from "@/components/TableDemos"
+import { TableLeadActionDemo, TableSelectableDemo } from "@/components/TableDemos"
 import { TABLE_SHADCN_MAP } from "@/lib/shadcn-map"
 import {
   Table,
@@ -164,6 +164,10 @@ export default function TablePage() {
             <TableSelectableDemo />
           </Section>
 
+          <Section level={3} id="lead-action" title="Radio, Switch trong ô" note="Table cell lead action: radio md 20 chọn một hàng (RadioGroup bọc cả bảng), Switch sm 36 × 20 bật tắt tại chỗ. Một cột chỉ dùng một loại; mỗi control có tên theo hàng.">
+            <TableLeadActionDemo />
+          </Section>
+
           <Section level={3} id="striped" title="Striped" note="rowStyle striped: hàng lẻ nền bg-secondary, tiêu đề nền trắng như Figma.">
             <Invoices striped label="Hoá đơn, sọc" />
           </Section>
@@ -187,7 +191,7 @@ export default function TablePage() {
           <li>Thêm size, rowStyle, framed (Figma); shadcn chỉ có khung cuộn.</li>
           <li>TableHead có sort, onSort (aria-sort, nút có mũi tên) và icon; TableRow có selected thay cho data-state=&quot;selected&quot;.</li>
           <li>Khung cuộn có tabIndex, role region và tên để cuộn bằng phím.</li>
-          <li>Checkbox trong bảng mặc định cỡ md 20; kẻ dưới ô vẽ phía trong (không cộng chiều cao) như Figma.</li>
+          <li>Checkbox, Radio trong bảng mặc định cỡ md 20 (Table cell lead action), Switch sm; kẻ dưới ô vẽ phía trong (không cộng chiều cao) như Figma.</li>
         </>
       }
       shadcnMap={TABLE_SHADCN_MAP}

@@ -5988,6 +5988,12 @@ export const DOC_SECTIONS: readonly DocSection[] = [
   {
     "page": "Table",
     "href": "/docs/components/table",
+    "id": "lead-action",
+    "title": "Radio, Switch trong ô"
+  },
+  {
+    "page": "Table",
+    "href": "/docs/components/table",
     "id": "striped",
     "title": "Striped"
   },

@@ -9,6 +9,7 @@ import {
 
 import { cn } from "@/registry/healing/lib/utils"
 import { CheckboxSizeContext } from "@/registry/healing/ui/checkbox"
+import { RadioSizeContext } from "@/registry/healing/ui/radio-group"
 
 type TableSize = "xs" | "sm" | "md"
 type TableRowStyle = "divider" | "striped"
@@ -55,8 +56,9 @@ function Table({
   const label = props["aria-label"]
   return (
     <TableContext.Provider value={{ size }}>
-      {/* Checkbox trong bảng (chọn hàng, chọn tất cả) cỡ md 20 như Figma; prop size của từng ô vẫn ưu tiên. */}
+      {/* Checkbox, Radio trong bảng (Table cell lead action) cỡ md 20 như Figma; prop size của từng ô vẫn ưu tiên. Switch giữ sm. */}
       <CheckboxSizeContext.Provider value="md">
+      <RadioSizeContext.Provider value="md">
         <div
           data-slot="table-container"
           className={cn(
@@ -93,6 +95,7 @@ function Table({
             />
           </div>
         </div>
+      </RadioSizeContext.Provider>
       </CheckboxSizeContext.Provider>
     </TableContext.Provider>
   )
