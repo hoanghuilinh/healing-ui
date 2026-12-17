@@ -115,7 +115,7 @@ export default function InputGroupPage() {
   return (
     <ComponentDoc
       slug="input-group"
-      status="Aligned"
+      status="Stable"
       figmaNodeId="1090-57817"
       description={
         <p>
