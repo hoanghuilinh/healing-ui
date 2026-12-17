@@ -137,6 +137,8 @@
     { "id": "1563:260319", "name": "Metric trend", "path": "/docs/components/metric" },
     { "id": "17018:2422", "name": "Timeline", "path": "/docs/components/timeline" },
     { "id": "17018:2257", "name": "Timeline item", "path": "/docs/components/timeline" },
-    { "id": "19076:1849", "name": ".Timeline marker", "path": "/docs/components/timeline" }
+    { "id": "19076:1849", "name": ".Timeline marker", "path": "/docs/components/timeline" },
+    { "id": "12451:566966", "name": "Tree view", "path": "/docs/components/tree-view" },
+    { "id": "12450:557173", "name": ".Tree view item", "path": "/docs/components/tree-view" }
   ]
 }

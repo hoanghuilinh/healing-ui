@@ -4,10 +4,11 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 
 ## Đang chạy
 
-- Đang gộp chuỗi PR: #118 đến #135 đã merge; #136 Timeline gộp main, chờ CI.
+- Đang gộp chuỗi PR: #118 đến #136 đã merge; #137 Tree view gộp main, chờ CI.
 
 ## Chuỗi đã xong
 
+- 17/12/2026: #136 Timeline Aligned, Figma CS-105.
 - 17/12/2026: #135 Metric Aligned, Figma CS-104.
 - 17/12/2026: #134 Rating Aligned, Figma CS-103.
 - 17/12/2026: #133 Hover card Aligned.

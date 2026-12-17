@@ -1076,6 +1076,26 @@
       ]
     },
     {
+      "name": "tree-view",
+      "type": "registry:ui",
+      "title": "Tree view",
+      "description": "Cây phân cấp theo W3C APG: TreeView (role tree; size, selectionMode single, multiple, none; expanded, selected) và TreeViewItem lồng nhau (treeitem; icon, trailing, disabled). Đủ phím, roving tabindex.",
+      "dependencies": [
+        "@healing-icons/react"
+      ],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/tree-view",
+      "files": [
+        {
+          "path": "registry/healing/ui/tree-view.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "toggle",
       "type": "registry:ui",
       "title": "Toggle",

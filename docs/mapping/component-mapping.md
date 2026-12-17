@@ -119,7 +119,7 @@ Viết tắt nguồn tên: **APG** (W3C ARIA Authoring Practices), **sc** (shadc
 | Pagination | Pagination | | Pagination 1115:68622 (52), Pagination compact 18798:1694, Pagination item 18798:1320 | `Pagination`, `PaginationContent`, `PaginationItem`, `PaginationLink`, `PaginationPrevious`, `PaginationNext`, `PaginationEllipsis` | type 6, shape 2 | khớp | Pagination compact là variant (gộp) | sc, Ant | Button | Đã có |
 | (không có) | Carousel indicators | Pagination dots | Pagination dot group 1111:38, Pagination dot indicator 1111:1 | | style 2 | gộp | Chấm chuyển slide là phần con của Carousel (APG Carousel "slide picker"), không phải phân trang | APG Carousel | Carousel | P3 |
 | (không có) | Steps | Stepper, Progress steps, Wizard | Progress steps 16828:2473 (layout 6), Progress step icon, Progress step, Progress step connector | `Steps`, `Step` | layout 6, type 5 | đổi tên | "Stepper" ở HIG là nút tăng giảm số: dễ nhầm. "Steps" (Ant) ngắn, đúng nghĩa | Ant Steps, M2 Stepper | Progress | Đã có |
-| (không có) | Tree view | Tree | Tree view 12451:566966 | `TreeView`, `TreeViewItem` | type 2 | khớp | APG Tree view | APG | Collapsible | P3 |
+| (không có) | Tree view | Tree | Tree view 12451:566966 | `TreeView`, `TreeViewItem` | type 2 | khớp | APG Tree view. Code 17/12/2026 (Claude tự duyệt theo A13): tự dựng (Base UI chưa có Tree); kéo thả để sau | APG | Collapsible | Đã có |
 
 ## 5. Data display
 
