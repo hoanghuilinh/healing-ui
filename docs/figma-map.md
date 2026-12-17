@@ -464,7 +464,7 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
-| 4 | Toast | [13766:2045](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=13766-2045) | registry/healing/ui/toast.tsx | Xong ([bảng](mapping/toast.md)) | Xong (CS-072) | Xong | Aligned | style là variant trong code; sonner lo hàng đợi |
+| 4 | Toast | [13766:2045](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=13766-2045) | registry/healing/ui/toast.tsx | Xong ([bảng](mapping/toast.md)) | Xong (CS-072) | Xong | Stable | style là variant trong code; sonner lo hàng đợi; trang so https://claude.ai/artifact/JdP8YQNJ3swqWjREFCxj32 |
 | 4 | Notification | [1135:618](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1135-618) | registry/healing/ui/notification.tsx | Chưa | Chưa | Chưa | Planned |  |
 
 ### Trang Progress ([1154:89940](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1154-89940))

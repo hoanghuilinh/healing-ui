@@ -1,0 +1,391 @@
+{
+ "component": "Toast",
+ "figmaSet": "13766:2045",
+ "rows": [
+  {
+   "id": "filled-sm",
+   "label": "style=filled, size=sm: neutral, information, error, warning, success",
+   "note": "Khớp: nền đặc theo intent, chữ trắng, icon fill trắng, Link white, nút X dark-background. sm: cao 32, padding 4/8, bo 8, icon 16, chữ xs. Lệch còn lại: khử răng cưa chữ, bóng shadow-xl.",
+   "variants": [
+    {
+     "intent": "neutral",
+     "style": "filled",
+     "size": "sm"
+    },
+    {
+     "intent": "information",
+     "style": "filled",
+     "size": "sm"
+    },
+    {
+     "intent": "error",
+     "style": "filled",
+     "size": "sm"
+    },
+    {
+     "intent": "warning",
+     "style": "filled",
+     "size": "sm"
+    },
+    {
+     "intent": "success",
+     "style": "filled",
+     "size": "sm"
+    }
+   ]
+  },
+  {
+   "id": "filled-md",
+   "label": "style=filled, size=md: neutral, information, error, warning, success",
+   "note": "Khớp: nền đặc theo intent, chữ trắng, icon fill trắng, Link white, nút X dark-background. md: cao 36, padding 6/8, icon 20, chữ sm. Lệch còn lại: khử răng cưa chữ, bóng shadow-xl.",
+   "variants": [
+    {
+     "intent": "neutral",
+     "style": "filled",
+     "size": "md"
+    },
+    {
+     "intent": "information",
+     "style": "filled",
+     "size": "md"
+    },
+    {
+     "intent": "error",
+     "style": "filled",
+     "size": "md"
+    },
+    {
+     "intent": "warning",
+     "style": "filled",
+     "size": "md"
+    },
+    {
+     "intent": "success",
+     "style": "filled",
+     "size": "md"
+    }
+   ]
+  },
+  {
+   "id": "filled-lg",
+   "label": "style=filled, size=lg: neutral, information, error, warning, success",
+   "note": "Khớp: nền đặc theo intent, chữ trắng, icon fill trắng, Link white, nút X dark-background. lg: padding 12/12/16, bo 12, khe 12, tiêu đề Medium, hai hành động có chấm giữa. Lệch còn lại: khử răng cưa chữ, bóng shadow-xl.",
+   "variants": [
+    {
+     "intent": "neutral",
+     "style": "filled",
+     "size": "lg"
+    },
+    {
+     "intent": "information",
+     "style": "filled",
+     "size": "lg"
+    },
+    {
+     "intent": "error",
+     "style": "filled",
+     "size": "lg"
+    },
+    {
+     "intent": "warning",
+     "style": "filled",
+     "size": "lg"
+    },
+    {
+     "intent": "success",
+     "style": "filled",
+     "size": "lg"
+    }
+   ]
+  },
+  {
+   "id": "dark-sm",
+   "label": "style=dark, size=sm: neutral, information, error, warning, success",
+   "note": "Đã sửa: mô tả text-white độ mờ 72% như Figma (trước trắng đặc). Khớp: nền bg-primary-solid, icon intent *-secondary (neutral fg-quaternary). sm: cao 32, padding 4/8, bo 8, icon 16, chữ xs. Lệch còn lại: khử răng cưa chữ, bóng shadow-xl.",
+   "variants": [
+    {
+     "intent": "neutral",
+     "style": "dark",
+     "size": "sm"
+    },
+    {
+     "intent": "information",
+     "style": "dark",
+     "size": "sm"
+    },
+    {
+     "intent": "error",
+     "style": "dark",
+     "size": "sm"
+    },
+    {
+     "intent": "warning",
+     "style": "dark",
+     "size": "sm"
+    },
+    {
+     "intent": "success",
+     "style": "dark",
+     "size": "sm"
+    }
+   ]
+  },
+  {
+   "id": "dark-md",
+   "label": "style=dark, size=md: neutral, information, error, warning, success",
+   "note": "Đã sửa: mô tả text-white độ mờ 72% như Figma (trước trắng đặc). Khớp: nền bg-primary-solid, icon intent *-secondary (neutral fg-quaternary). md: cao 36, padding 6/8, icon 20, chữ sm. Lệch còn lại: khử răng cưa chữ, bóng shadow-xl.",
+   "variants": [
+    {
+     "intent": "neutral",
+     "style": "dark",
+     "size": "md"
+    },
+    {
+     "intent": "information",
+     "style": "dark",
+     "size": "md"
+    },
+    {
+     "intent": "error",
+     "style": "dark",
+     "size": "md"
+    },
+    {
+     "intent": "warning",
+     "style": "dark",
+     "size": "md"
+    },
+    {
+     "intent": "success",
+     "style": "dark",
+     "size": "md"
+    }
+   ]
+  },
+  {
+   "id": "dark-lg",
+   "label": "style=dark, size=lg: neutral, information, error, warning, success",
+   "note": "Đã sửa: mô tả text-white độ mờ 72% như Figma (trước trắng đặc). Khớp: nền bg-primary-solid, icon intent *-secondary (neutral fg-quaternary). lg: padding 12/12/16, bo 12, khe 12, tiêu đề Medium, hai hành động có chấm giữa. Lệch còn lại: khử răng cưa chữ, bóng shadow-xl.",
+   "variants": [
+    {
+     "intent": "neutral",
+     "style": "dark",
+     "size": "lg"
+    },
+    {
+     "intent": "information",
+     "style": "dark",
+     "size": "lg"
+    },
+    {
+     "intent": "error",
+     "style": "dark",
+     "size": "lg"
+    },
+    {
+     "intent": "warning",
+     "style": "dark",
+     "size": "lg"
+    },
+    {
+     "intent": "success",
+     "style": "dark",
+     "size": "lg"
+    }
+   ]
+  },
+  {
+   "id": "light-sm",
+   "label": "style=light, size=sm: neutral, information, error, warning, success",
+   "note": "Đã sửa: nút X icon fg-primary như Figma (trước fg-quaternary). Giữ khác có lý do: Link đổi sang text-secondary để đạt 4,5:1 ở chế độ tối (FB-73). sm: cao 32, padding 4/8, bo 8, icon 16, chữ xs. Lệch còn lại: khử răng cưa chữ, bóng shadow-xl.",
+   "variants": [
+    {
+     "intent": "neutral",
+     "style": "light",
+     "size": "sm"
+    },
+    {
+     "intent": "information",
+     "style": "light",
+     "size": "sm"
+    },
+    {
+     "intent": "error",
+     "style": "light",
+     "size": "sm"
+    },
+    {
+     "intent": "warning",
+     "style": "light",
+     "size": "sm"
+    },
+    {
+     "intent": "success",
+     "style": "light",
+     "size": "sm"
+    }
+   ]
+  },
+  {
+   "id": "light-md",
+   "label": "style=light, size=md: neutral, information, error, warning, success",
+   "note": "Đã sửa: nút X icon fg-primary như Figma (trước fg-quaternary). Giữ khác có lý do: Link đổi sang text-secondary để đạt 4,5:1 ở chế độ tối (FB-73). md: cao 36, padding 6/8, icon 20, chữ sm. Lệch còn lại: khử răng cưa chữ, bóng shadow-xl.",
+   "variants": [
+    {
+     "intent": "neutral",
+     "style": "light",
+     "size": "md"
+    },
+    {
+     "intent": "information",
+     "style": "light",
+     "size": "md"
+    },
+    {
+     "intent": "error",
+     "style": "light",
+     "size": "md"
+    },
+    {
+     "intent": "warning",
+     "style": "light",
+     "size": "md"
+    },
+    {
+     "intent": "success",
+     "style": "light",
+     "size": "md"
+    }
+   ]
+  },
+  {
+   "id": "light-lg",
+   "label": "style=light, size=lg: neutral, information, error, warning, success",
+   "note": "Đã sửa: nút X icon fg-primary như Figma (trước fg-quaternary). Giữ khác có lý do: Link đổi sang text-secondary để đạt 4,5:1 ở chế độ tối (FB-73). lg: padding 12/12/16, bo 12, khe 12, tiêu đề Medium, hai hành động có chấm giữa. Lệch còn lại: khử răng cưa chữ, bóng shadow-xl.",
+   "variants": [
+    {
+     "intent": "neutral",
+     "style": "light",
+     "size": "lg"
+    },
+    {
+     "intent": "information",
+     "style": "light",
+     "size": "lg"
+    },
+    {
+     "intent": "error",
+     "style": "light",
+     "size": "lg"
+    },
+    {
+     "intent": "warning",
+     "style": "light",
+     "size": "lg"
+    },
+    {
+     "intent": "success",
+     "style": "light",
+     "size": "lg"
+    }
+   ]
+  },
+  {
+   "id": "stroke-sm",
+   "label": "style=stroke, size=sm: neutral, information, error, warning, success",
+   "note": "Đã sửa: viền vẽ phía trong (inset-ring) như stroke inside, cao 32, 36 như Figma (trước 34, 38). Khớp: mô tả text-tertiary, icon intent *-primary. sm: cao 32, padding 4/8, bo 8, icon 16, chữ xs. Lệch còn lại: khử răng cưa chữ, bóng shadow-xl.",
+   "variants": [
+    {
+     "intent": "neutral",
+     "style": "stroke",
+     "size": "sm"
+    },
+    {
+     "intent": "information",
+     "style": "stroke",
+     "size": "sm"
+    },
+    {
+     "intent": "error",
+     "style": "stroke",
+     "size": "sm"
+    },
+    {
+     "intent": "warning",
+     "style": "stroke",
+     "size": "sm"
+    },
+    {
+     "intent": "success",
+     "style": "stroke",
+     "size": "sm"
+    }
+   ]
+  },
+  {
+   "id": "stroke-md",
+   "label": "style=stroke, size=md: neutral, information, error, warning, success",
+   "note": "Đã sửa: viền vẽ phía trong (inset-ring) như stroke inside, cao 32, 36 như Figma (trước 34, 38). Khớp: mô tả text-tertiary, icon intent *-primary. md: cao 36, padding 6/8, icon 20, chữ sm. Lệch còn lại: khử răng cưa chữ, bóng shadow-xl.",
+   "variants": [
+    {
+     "intent": "neutral",
+     "style": "stroke",
+     "size": "md"
+    },
+    {
+     "intent": "information",
+     "style": "stroke",
+     "size": "md"
+    },
+    {
+     "intent": "error",
+     "style": "stroke",
+     "size": "md"
+    },
+    {
+     "intent": "warning",
+     "style": "stroke",
+     "size": "md"
+    },
+    {
+     "intent": "success",
+     "style": "stroke",
+     "size": "md"
+    }
+   ]
+  },
+  {
+   "id": "stroke-lg",
+   "label": "style=stroke, size=lg: neutral, information, error, warning, success",
+   "note": "Đã sửa: viền vẽ phía trong (inset-ring) như stroke inside, cao 32, 36 như Figma (trước 34, 38). Khớp: mô tả text-tertiary, icon intent *-primary. lg: padding 12/12/16, bo 12, khe 12, tiêu đề Medium, hai hành động có chấm giữa. Lệch còn lại: khử răng cưa chữ, bóng shadow-xl.",
+   "variants": [
+    {
+     "intent": "neutral",
+     "style": "stroke",
+     "size": "lg"
+    },
+    {
+     "intent": "information",
+     "style": "stroke",
+     "size": "lg"
+    },
+    {
+     "intent": "error",
+     "style": "stroke",
+     "size": "lg"
+    },
+    {
+     "intent": "warning",
+     "style": "stroke",
+     "size": "lg"
+    },
+    {
+     "intent": "success",
+     "style": "stroke",
+     "size": "lg"
+    }
+   ]
+  }
+ ],
+ "questions": []
+}

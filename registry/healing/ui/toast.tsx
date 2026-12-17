@@ -69,14 +69,16 @@ function look(intent: ToastIntent, variant: ToastVariant) {
       return {
         box: "bg-(--color-bg-primary-solid)",
         text: "text-white",
-        desc: "text-white",
+        // Figma: mô tả text-white độ mờ 72% (dịu hơn tiêu đề trên nền tối).
+        desc: "text-white opacity-72",
         icon: intent === "neutral" ? "text-fg-quaternary" : ICON_SECONDARY[intent],
         onDark: true,
       }
     case "light":
       return { box: SOFT_BG[intent], text: "text-primary", desc: "text-primary", icon: ICON_SECONDARY[intent], onDark: false }
     case "stroke":
-      return { box: "border border-secondary bg-primary", text: "text-primary", desc: "text-tertiary", icon: ICON_PRIMARY[intent], onDark: false }
+      // Viền vẽ phía trong (inset-ring) như stroke inside của Figma: cao bằng các kiểu khác (32, 36).
+      return { box: "bg-primary inset-ring inset-ring-(--color-border-secondary)", text: "text-primary", desc: "text-tertiary", icon: ICON_PRIMARY[intent], onDark: false }
   }
 }
 
@@ -147,7 +149,8 @@ function ToastView({
       variant={l.onDark ? "dark-background" : "base"}
       accessibleLabel={closeLabel}
       onClick={onClose}
-      className="shrink-0"
+      // Nền nhạt (light): Figma đổi icon X sang fg-primary cho rõ trên nền màu.
+      className={cn("shrink-0", variant === "light" && "text-fg-primary hover:text-fg-primary active:text-fg-primary")}
     />
   ) : null
 

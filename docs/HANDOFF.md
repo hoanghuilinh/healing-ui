@@ -88,6 +88,7 @@ Linh chuyển sang tài khoản Claude khác vì tài khoản cũ hết token. M
 2bl. Sidebar Aligned (P2, 17/12/2026, Claude tự duyệt theo A13): flush, floating, thu gọn icon, mobile Drawer, nhóm, mục con; bảng `docs/mapping/sidebar.md`; Figma CS-099, FB-75. Chưa làm: dual-tier, workspace, featured card, account card (Blocks), Nav item surface gray, chat, Nav item (vertical).
 2bm. Meter Aligned (P3, 17/12/2026, Claude tự duyệt theo A13): bán nguyệt, zones là prop; bảng `docs/mapping/meter.md`; Figma CS-100. Chưa làm: dạng thanh ngang, Activity gauge (Charts).
 2bn. Toolbar Aligned (P3, 17/12/2026, Claude tự duyệt theo A13): plain, floating, dọc; Bulk action bar là ví dụ Blocks; bảng `docs/mapping/toolbar.md`; Figma CS-101.
+2de. Toast Stable (17/12/2026, Claude tự duyệt theo A13): trang so https://claude.ai/artifact/JdP8YQNJ3swqWjREFCxj32; stroke inset-ring, dark mô tả 72%, light X fg-primary. Kế tiếp: Drawer, Tag.
 2dd. List Stable (17/12/2026, Claude tự duyệt theo A13): trang so https://claude.ai/artifact/DZf8jGkDcgvtz7z4L5k5pt; không đổi code. Kế tiếp: Toast, Drawer.
 2dc. Breadcrumb Stable (17/12/2026, Claude tự duyệt theo A13): trang so https://claude.ai/artifact/NU56S4vG7oFAa4FSM88iBy; thêm BreadcrumbDropdown; text-with-line 36, BreadcrumbBack 20; FB-76. Kế tiếp: List, Toast.
 2db. Combobox Stable (17/12/2026, Claude tự duyệt theo A13): trang so https://claude.ai/artifact/FNVc4VNqrMwd9wnZTKMJPC; khoảng icon và chữ 8, icon sm 16; ComboboxChips shortcut. Kế tiếp: Breadcrumb, List.

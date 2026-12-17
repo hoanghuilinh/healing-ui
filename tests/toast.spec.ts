@@ -17,6 +17,23 @@ test("toast: đo theo Figma", async ({ page }) => {
     .locator("[data-slot=toast] > span[aria-hidden] svg")
     .evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().width)))
   expect(icons).toEqual([16, 20, 20])
+
+  // Figma stroke inside: kiểu stroke cao bằng kiểu khác (viền không cộng thêm).
+  const stroke = section(page, "variant").locator('[data-slot=toast][data-variant="stroke"]').first()
+  const size = await stroke.getAttribute("data-size")
+  expect(Math.round(await stroke.evaluate((e) => e.getBoundingClientRect().height))).toBe(size === "sm" ? 32 : 36)
+  await expect(stroke).toHaveCSS("border-top-width", "0px")
+  // Nền nhạt: nút X fg-primary như Figma (không phải fg-quaternary).
+  const light = section(page, "variant").locator('[data-slot=toast][data-variant="light"] button').last()
+  const fgPrimary = await page.evaluate(() => {
+    const d = document.createElement("span")
+    d.style.color = "var(--color-fg-primary)"
+    document.body.append(d)
+    const c = getComputedStyle(d).color
+    d.remove()
+    return c
+  })
+  await expect(light).toHaveCSS("color", fgPrimary)
 })
 
 test("toast: hiện, đọc, đóng", async ({ page }) => {
