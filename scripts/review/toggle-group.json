@@ -1,0 +1,53 @@
+{
+ "component": "Toggle group",
+ "figmaSet": "17010:8835",
+ "rows": [
+  {
+   "id": "single",
+   "label": "single: căn trái, giữa, phải; nút 1 bật; 4 size",
+   "note": "Khớp sau Figma CS-117: icon nút bật trước đó còn fg-quaternary (mất màu khi đổi icon) và icon gạch chân có lớp màu đen chưa gắn biến; nay theo Toggle (bật fg-secondary, tắt fg-quaternary). Code không đổi.",
+   "variants": [
+    {
+     "size": "xs",
+     "type": "single"
+    },
+    {
+     "size": "sm",
+     "type": "single"
+    },
+    {
+     "size": "md",
+     "type": "single"
+    },
+    {
+     "size": "lg",
+     "type": "single"
+    }
+   ]
+  },
+  {
+   "id": "multiple",
+   "label": "multiple: B, I, U; nút 1, 2 bật; 4 size",
+   "note": "Khớp sau Figma CS-117: icon nút bật trước đó còn fg-quaternary (mất màu khi đổi icon) và icon gạch chân có lớp màu đen chưa gắn biến; nay theo Toggle (bật fg-secondary, tắt fg-quaternary). Code không đổi.",
+   "variants": [
+    {
+     "size": "xs",
+     "type": "multiple"
+    },
+    {
+     "size": "sm",
+     "type": "multiple"
+    },
+    {
+     "size": "md",
+     "type": "multiple"
+    },
+    {
+     "size": "lg",
+     "type": "multiple"
+    }
+   ]
+  }
+ ],
+ "questions": []
+}

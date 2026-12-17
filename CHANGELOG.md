@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 17/12/2026
 
+- **Toggle group** Stable (trang so Figma và code 2 hàng, Claude tự duyệt theo A13): không đổi code; Figma CS-117 sửa màu icon nút bật. Từ đây mọi thay đổi ghi ở đây.
 - **Input group** Stable (trang so Figma và code 8 type, Claude tự duyệt theo A13): không đổi code. Từ đây mọi thay đổi ghi ở đây.
 - **Icon button group** Stable (trang so Figma và code 2 hàng, Claude tự duyệt theo A13): không đổi code; Figma CS-116 đưa viên glass, overlay về style mới như Icon button. Từ đây mọi thay đổi ghi ở đây.
 - **Field** Stable (trang so Figma và code 2 hàng, Claude tự duyệt theo A13): không đổi code. Từ đây mọi thay đổi ghi ở đây.
