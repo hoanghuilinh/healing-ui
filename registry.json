@@ -3184,6 +3184,33 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "pricing-01",
+      "type": "registry:block",
+      "title": "Pricing 01",
+      "description": "Section bảng giá theo Figma Pricing section (simple-cards-01): ba thẻ gói giá có icon, tính năng, nút.",
+      "dependencies": [
+        "@healing-icons/react"
+      ],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/featured-icon"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#pricing-01",
+      "files": [
+        {
+          "path": "registry/healing/blocks/pricing-01/page.tsx",
+          "type": "registry:page",
+          "target": "app/pricing-01/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/pricing-01/components/pricing-section.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }
