@@ -250,6 +250,78 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Icon trung tính"
   },
   {
+    "page": "App bar",
+    "href": "/docs/components/app-bar",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "App bar",
+    "href": "/docs/components/app-bar",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "App bar",
+    "href": "/docs/components/app-bar",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "App bar",
+    "href": "/docs/components/app-bar",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "App bar",
+    "href": "/docs/components/app-bar",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "App bar",
+    "href": "/docs/components/app-bar",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "App bar",
+    "href": "/docs/components/app-bar",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "App bar",
+    "href": "/docs/components/app-bar",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "App bar",
+    "href": "/docs/components/app-bar",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "App bar",
+    "href": "/docs/components/app-bar",
+    "id": "ios",
+    "title": "iOS"
+  },
+  {
+    "page": "App bar",
+    "href": "/docs/components/app-bar",
+    "id": "material",
+    "title": "Material"
+  },
+  {
+    "page": "App bar",
+    "href": "/docs/components/app-bar",
+    "id": "android",
+    "title": "Android"
+  },
+  {
     "page": "Aspect ratio",
     "href": "/docs/components/aspect-ratio",
     "id": "installation",

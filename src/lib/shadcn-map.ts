@@ -579,6 +579,10 @@ export const WHEEL_PICKER_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ["(không có)", "<WheelPicker><WheelPickerColumn options value align /></WheelPicker>", "bộ chọn bánh xe iOS theo Figma"],
 ]
 
+export const APP_BAR_SHADCN_MAP: readonly ShadcnMapRow[] = [
+  ["(không có)", '<AppBar platform variant material title subtitle leading trailing accessory divider />', "thanh đầu màn hình di động theo Figma Navigation bar, Top app bar"],
+]
+
 export const TAB_BAR_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ["(không có)", '<TabBar aria-label platform layout material><TabBarItem href icon label selected badge /></TabBar>', "thanh tab đáy di động theo Figma"],
 ]
