@@ -22,16 +22,16 @@ const STEPS: TourStep[] = [
 ]
 
 /** Thanh công cụ giả làm đích cho tour. */
-function Targets() {
+function Targets({ prefix = "tour" }: { prefix?: string }) {
   return (
     <div className="flex flex-wrap gap-md">
-      <Button id="tour-search" hierarchy="secondary" size="sm" iconLeading={<MagnifierIcon />}>
+      <Button id={`${prefix}-search`} hierarchy="secondary" size="sm" iconLeading={<MagnifierIcon />}>
         Tìm
       </Button>
-      <Button id="tour-filter" hierarchy="secondary" size="sm" iconLeading={<FilterIcon />}>
+      <Button id={`${prefix}-filter`} hierarchy="secondary" size="sm" iconLeading={<FilterIcon />}>
         Lọc
       </Button>
-      <Button id="tour-export" hierarchy="secondary" size="sm" iconLeading={<DownloadIcon />}>
+      <Button id={`${prefix}-export`} hierarchy="secondary" size="sm" iconLeading={<DownloadIcon />}>
         Xuất
       </Button>
     </div>
@@ -90,6 +90,29 @@ export function TourSideDemo() {
         showSkip={false}
         steps={[{ target: "#tour-side-target", side: side ?? "bottom", title: `Đặt ở cạnh ${side ?? "bottom"}`, description: "Thiếu chỗ thì khung tự lật sang cạnh đối diện." }]}
       />
+    </div>
+  )
+}
+
+const SPOT_STEPS: TourStep[] = STEPS.map((s) => ({ ...s, image: undefined, target: s.target.replace("#tour-", "#spot-") }))
+
+/** Tour có spotlight: phủ tối trang, chừa sáng phần tử đích. */
+export function TourSpotlightDemo() {
+  const [open, setOpen] = React.useState(false)
+  const [step, setStep] = React.useState(0)
+  return (
+    <div className="flex flex-col items-start gap-2xl">
+      <Targets prefix="spot" />
+      <Button
+        size="sm"
+        onClick={() => {
+          setStep(0)
+          setOpen(true)
+        }}
+      >
+        Xem với spotlight
+      </Button>
+      <Tour steps={SPOT_STEPS} spotlight open={open} onOpenChange={setOpen} step={step} onStepChange={setStep} />
     </div>
   )
 }

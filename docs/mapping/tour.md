@@ -14,3 +14,9 @@ Claude tự duyệt theo A13 (17/12/2026). Nguồn: Figma Tour 17018:4968 (đổ
 | Ant `arrow` | Arrow 12×12 | `arrow` mặc định true | Cùng hình mũi tên Popover |
 | Ant `mask` | (không có) | chưa làm | Chờ Figma có thiết kế lớp phủ |
 | [A11y] | dialog không modal, focus vào khung, Esc, Skip trả focus về đích, không tự chuyển | Giống; thêm aria-live đọc "2 of 3", bấm ra ngoài không đóng | |
+
+## Bổ sung 17/12/2026 (Claude tự duyệt theo A13)
+
+| Tham khảo | Figma | Healing | Ghi chú |
+|---|---|---|---|
+| Ant Design Tour `mask`, Atlassian Spotlight | không có | `spotlight`, `spotlightPadding` (4) | Lớp phủ bg-overlay 70% (như Dialog), khung sáng bo radius-lg; aria-hidden, không chặn chuột |

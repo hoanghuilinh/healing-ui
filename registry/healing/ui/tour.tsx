@@ -12,6 +12,8 @@ import { CloseButton } from "@/registry/healing/ui/close-button"
 // Dựng trên Base UI Popover: khung không modal, neo vào phần tử đích của từng bước (Positioner anchor).
 // Hành vi: mở thì focus vào nút Next; Esc hoặc Skip kết thúc và trả focus về phần tử đích; không tự chuyển bước;
 // bấm ra ngoài không đóng (người dùng có thể đang thao tác thử trên phần tử đích).
+// spotlight (thêm 17/12/2026, như Ant Design Tour mask, Atlassian Spotlight): lớp phủ tối bg-overlay/70 khoét sáng
+// quanh phần tử đích, chỉ để nhìn (aria-hidden, không chặn chuột) nên vẫn bấm thử được trên trang.
 
 type TourSide = "top" | "bottom" | "left" | "right"
 
@@ -65,6 +67,10 @@ type TourProps = {
   showSkip?: boolean
   /** Mũi tên chỉ về đích. Mặc định true. */
   arrow?: boolean
+  /** Phủ tối trang, chừa sáng phần tử đích (bo radius-lg). Mặc định false. */
+  spotlight?: boolean
+  /** Khoảng sáng quanh phần tử đích, px. Mặc định 4. */
+  spotlightPadding?: number
   className?: string
 }
 
@@ -94,6 +100,32 @@ function getTarget(selector: string | undefined) {
   return document.querySelector<HTMLElement>(selector)
 }
 
+type Rect = { top: number; left: number; width: number; height: number }
+
+/** Theo dõi khung của phần tử đích mỗi khung hình (cuộn, đổi cỡ, phần tử di chuyển) khi bật. */
+function useTargetRect(selector: string | undefined, enabled: boolean) {
+  const [rect, setRect] = React.useState<Rect | null>(null)
+  React.useEffect(() => {
+    if (!enabled) return
+    let frame = 0
+    let last = ""
+    const tick = () => {
+      const el = getTarget(selector)
+      const r = el?.getBoundingClientRect()
+      const next = r ? { top: r.top, left: r.left, width: r.width, height: r.height } : null
+      const key = next ? `${next.top}|${next.left}|${next.width}|${next.height}` : ""
+      if (key !== last) {
+        last = key
+        setRect(next)
+      }
+      frame = requestAnimationFrame(tick)
+    }
+    frame = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(frame)
+  }, [selector, enabled])
+  return enabled ? rect : null
+}
+
 /**
  * Tour: chuỗi khung gợi ý neo vào từng phần tử trên trang (Figma Tour). Khung 320 px, padding 12,
  * các phần cách 10 px; chân có Skip (tertiary), Back (secondary), Next/Done (primary), đều size sm.
@@ -112,6 +144,8 @@ function Tour({
   showClose = true,
   showSkip = true,
   arrow = true,
+  spotlight = false,
+  spotlightPadding = 4,
   className,
 }: TourProps) {
   const labels = { ...DEFAULT_LABELS, ...labelsProp }
@@ -123,6 +157,9 @@ function Tour({
   const isLast = index === total - 1
   const nextRef = React.useRef<HTMLButtonElement>(null)
   const targetRef = React.useRef<HTMLElement | null>(null)
+  const rect = useTargetRect(current?.target, open && spotlight)
+  // Base UI giữ hàm anchor cũ giữa các lần render: truyền phần tử theo bước để khung đổi neo khi sang bước mới.
+  const anchorEl = React.useMemo(() => (open ? getTarget(current?.target) : null), [open, current?.target])
 
   // Đưa phần tử đích vào tầm nhìn mỗi khi đổi bước.
   React.useEffect(() => {
@@ -159,8 +196,21 @@ function Tour({
       }}
     >
       <PopoverPrimitive.Portal>
+        {rect ? (
+          <div
+            aria-hidden
+            data-slot="tour-spotlight"
+            className="pointer-events-none fixed z-50 rounded-lg shadow-[0_0_0_9999px_color-mix(in_srgb,var(--color-bg-overlay)_70%,transparent)] transition-[top,left,width,height] duration-200 motion-reduce:transition-none"
+            style={{
+              top: rect.top - spotlightPadding,
+              left: rect.left - spotlightPadding,
+              width: rect.width + spotlightPadding * 2,
+              height: rect.height + spotlightPadding * 2,
+            }}
+          />
+        ) : null}
         <PopoverPrimitive.Positioner
-          anchor={() => getTarget(current.target)}
+          anchor={anchorEl}
           side={current.side ?? "bottom"}
           align="center"
           sideOffset={arrow ? 12 : 8}

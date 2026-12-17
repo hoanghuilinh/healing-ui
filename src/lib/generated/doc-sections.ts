@@ -6846,6 +6846,12 @@ export const DOC_SECTIONS: readonly DocSection[] = [
   {
     "page": "Tour",
     "href": "/docs/components/tour",
+    "id": "spotlight",
+    "title": "Spotlight"
+  },
+  {
+    "page": "Tour",
+    "href": "/docs/components/tour",
     "id": "side",
     "title": "Cạnh"
   },
