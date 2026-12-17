@@ -88,25 +88,64 @@ function Bubble({ type = "text", sent: sentProp, position = "single", time, reac
   )
 }
 
-type BubbleGroupProps = React.ComponentProps<"div"> & {
+type BubbleGroupProps = Omit<React.ComponentProps<"div">, "title"> & {
   /** Cả nhóm là tin mình gửi (canh phải, nền brand). */
   sent?: boolean
+  /** Tên người gửi phía trên (Figma showName, chat nhóm): Text xs Medium, text-tertiary. Cũng là tên của nhóm (role group). */
+  name?: React.ReactNode
+  /** Tên đọc của nhóm khi không hiện name, ví dụ "Tin của Minh Tú". */
+  "aria-label"?: string
+  /** Avatar xs đặt ở đáy chuỗi, chỉ cho tin nhận (Figma showAvatar). */
+  avatar?: React.ReactNode
+  /** Dòng trạng thái dưới tin cuối (Figma showStatus): chữ "Đã xem" kèm AvatarGroup người đã xem; Text xs, text-tertiary. */
+  status?: React.ReactNode
 }
 
-/** Chuỗi tin liên tiếp của một người: cách nhau 2, tự đặt position first, middle, last cho các Bubble con. */
-function BubbleGroup({ sent = false, className, children, ...props }: BubbleGroupProps) {
+/** Chuỗi tin liên tiếp của một người (Figma Message group): tên, avatar, các Bubble cách nhau 2 (tự đặt position), trạng thái. */
+function BubbleGroup({ sent = false, name, avatar, status, className, children, ...props }: BubbleGroupProps) {
   const items = React.Children.toArray(children).filter(React.isValidElement) as React.ReactElement<BubbleProps>[]
   const n = items.length
+  const nameId = React.useId()
+  const showAvatar = !sent && avatar != null
+  // Tên, trạng thái thụt vào 32 khi có avatar (Figma), không thì 12 cho thẳng chữ trong bong bóng.
+  const inset = sent ? "pr-xl" : showAvatar ? "pl-5xl" : "pl-xl"
+  const labelled = name != null || props["aria-label"] != null
   return (
     <BubbleGroupContext.Provider value={{ sent }}>
-      <div data-slot="bubble-group" data-sent={sent || undefined} className={cn("flex flex-col gap-xxs", className)} {...props}>
-        {items.map((child, i) =>
-          child.props.position
-            ? child
-            : React.cloneElement(child, {
-                position: n === 1 ? "single" : i === 0 ? "first" : i === n - 1 ? "last" : "middle",
-              })
-        )}
+      <div
+        data-slot="bubble-group"
+        data-sent={sent || undefined}
+        role={labelled ? "group" : undefined}
+        aria-labelledby={name != null ? nameId : undefined}
+        className={cn("flex flex-col gap-xs", sent ? "items-end" : "items-start", className)}
+        {...props}
+      >
+        {name != null ? (
+          <div id={nameId} data-slot="bubble-group-name" className={cn("text-xs font-medium text-tertiary", inset)}>
+            {name}
+          </div>
+        ) : null}
+        <div className={cn("flex max-w-full items-end gap-md", sent && "self-end")}>
+          {showAvatar ? (
+            <span data-slot="bubble-group-avatar" className="flex shrink-0">
+              {avatar}
+            </span>
+          ) : null}
+          <div data-slot="bubble-group-messages" className={cn("flex min-w-0 flex-col gap-xxs", sent ? "items-end" : "items-start")}>
+            {items.map((child, i) =>
+              child.props.position
+                ? child
+                : React.cloneElement(child, {
+                    position: n === 1 ? "single" : i === 0 ? "first" : i === n - 1 ? "last" : "middle",
+                  })
+            )}
+          </div>
+        </div>
+        {status != null ? (
+          <div data-slot="bubble-group-status" className={cn("flex items-center gap-xs text-xs text-tertiary", sent ? "" : inset)}>
+            {status}
+          </div>
+        ) : null}
       </div>
     </BubbleGroupContext.Provider>
   )

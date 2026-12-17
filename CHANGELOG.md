@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 17/12/2026
 
+- **Bubble**: `BubbleGroup` thêm `name`, `avatar`, `status` (Figma Message group: tên chat nhóm, avatar đáy chuỗi, dòng đã xem). Không đổi cách dùng cũ; DOM bọc thêm một lớp cho hàng avatar.
 - **Bubble**: thêm `BubbleReactionPicker`, `BubbleReactionPickerItem` (Figma Reaction picker): thanh chọn cảm xúc role toolbar, nút + tuỳ chọn. registry bubble thêm phụ thuộc icon-button, @base-ui/react.
 - **Bubble** lên Stable: giờ trong bong bóng canh phải như Figma. Trang duyệt chụp ảnh code với chuyển động tắt (reducedMotion).
 - **Bubble** (mới): bong bóng tin nhắn `Bubble` (type text, media, typing; sent; position), `BubbleGroup` tự tính vị trí, `BubbleReactions`, `BubbleReaction` (Figma Bubble, Reaction button). registry slider-field sửa mô tả "bấm vào số để gõ".

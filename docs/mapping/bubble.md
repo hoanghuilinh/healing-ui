@@ -21,7 +21,7 @@
 | `type` text · media · typing | `type?:` như Figma, mặc định text | typing có role status, tên "Đang soạn tin" |
 | `sent` | `sent?: boolean` | Trong `BubbleGroup` lấy theo nhóm |
 | `position` single · first · middle · last | `position?:` như Figma | `BubbleGroup` tự tính theo thứ tự con |
-| (khung chuỗi tin) | `BubbleGroup` | Thêm trong code, đề xuất Figma có frame mẫu |
+| Message group 18390:4214 | `BubbleGroup` | `sent`; showName là `name`, showAvatar là `avatar`, showStatus và showReadReceipts là `status` (chữ kèm AvatarGroup compact). Khe 4 giữa tên, chuỗi, trạng thái; avatar cách 8; tên và trạng thái thụt 32 khi có avatar |
 | Reaction button | `BubbleReaction` | `selected` (aria-pressed), `count`, `accessibleLabel` |
 | (hàng cảm xúc) | `BubbleReactions` | Đè mép dưới 8 px qua prop `reactions` |
 | Reaction picker | `BubbleReactionPicker` | role toolbar; `onAddReaction` bật nút + (showAddButton) |
