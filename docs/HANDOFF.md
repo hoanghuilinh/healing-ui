@@ -88,6 +88,7 @@ Linh chuyển sang tài khoản Claude khác vì tài khoản cũ hết token. M
 2bl. Sidebar Aligned (P2, 17/12/2026, Claude tự duyệt theo A13): flush, floating, thu gọn icon, mobile Drawer, nhóm, mục con; bảng `docs/mapping/sidebar.md`; Figma CS-099, FB-75. Chưa làm: dual-tier, workspace, featured card, account card (Blocks), Nav item surface gray, chat, Nav item (vertical).
 2bm. Meter Aligned (P3, 17/12/2026, Claude tự duyệt theo A13): bán nguyệt, zones là prop; bảng `docs/mapping/meter.md`; Figma CS-100. Chưa làm: dạng thanh ngang, Activity gauge (Charts).
 2bn. Toolbar Aligned (P3, 17/12/2026, Claude tự duyệt theo A13): plain, floating, dọc; Bulk action bar là ví dụ Blocks; bảng `docs/mapping/toolbar.md`; Figma CS-101.
+2ea. Tag input Stable (17/12/2026, Claude tự duyệt theo A13): trang so https://claude.ai/artifact/WecMwkrzX8cCsCmJ1cuq42; thẻ 20 và 24 theo cỡ, đệm, khe 6, icon lỗi. Kế tiếp: Tour, Color picker.
 2e9. Time picker Stable (17/12/2026, Claude tự duyệt theo A13): trang so https://claude.ai/artifact/GZsxMKEKfpRnfMUxdg9M7F; khớp, không đổi code. Kế tiếp: Tag input, Tour.
 2e8. Toolbar Stable (17/12/2026, Claude tự duyệt theo A13): trang so https://claude.ai/artifact/LR9tMKw73ALbKu8U8S75j9 và https://claude.ai/artifact/WMrEq7KfDD69FwQLddaD68; viền thanh nổi phía trong; Figma CS-120 (FB-80). Kế tiếp: Time picker, Tag input.
 2e7. Tree view Stable (17/12/2026, Claude tự duyệt theo A13): trang so https://claude.ai/artifact/JBJio1ZXm15dLishv96qkF; bo 6, md khe 8; FB-79 chữ mục chọn. Kế tiếp: Toolbar, Time picker.

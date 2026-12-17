@@ -73,3 +73,21 @@ test("tag input multi-line: ô cao 128, kéo giãn dọc, bộ đếm theo số 
   await box.click({ position: { x: b.width / 2, y: b.height - 20 } })
   await expect(input).toBeFocused()
 })
+
+test("tag input: cỡ thẻ, chữ gõ, đệm và icon lỗi theo Figma", async ({ page }) => {
+  await page.goto(PAGE)
+  // Figma single-line: thẻ 20 (xs, sm), 24 (md, lg); đệm phải 8 (xs), 12 (sm, md, lg); thẻ cách chữ 6.
+  for (const [s, tagH, pr] of [["xs", 20, "8px"], ["sm", 20, "12px"], ["md", 24, "12px"], ["lg", 24, "12px"]] as const) {
+    const input = page.getByRole("textbox", { name: `Nhãn (${s})` })
+    const box = input.locator("xpath=ancestor::*[@data-slot='tag-input']")
+    expect((await box.locator("[data-slot=tag]").first().boundingBox())?.height).toBe(tagH)
+    expect((await input.boundingBox())?.height).toBe(tagH)
+    await expect(box).toHaveCSS("padding-right", pr)
+    await expect(box).toHaveCSS("column-gap", "6px")
+  }
+  // Ô lỗi có icon cảnh báo cuối ô.
+  const email = page.getByRole("textbox", { name: "Mời thành viên" })
+  const box = email.locator("xpath=ancestor::*[@data-slot='tag-input']")
+  await expect(box.locator("[data-slot=tag-input-error]")).toBeVisible()
+  await expect(page.getByRole("textbox", { name: "Nhãn (sm)" }).locator("xpath=ancestor::*[@data-slot='tag-input']").locator("[data-slot=tag-input-error]")).toBeHidden()
+})

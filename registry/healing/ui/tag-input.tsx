@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { Input as InputPrimitive } from "@base-ui/react/input"
+import { CircleWarningIcon } from "@healing-icons/react"
 
 import { cn } from "@/registry/healing/lib/utils"
 import { Tag, type TagSize } from "@/registry/healing/ui/tag"
@@ -15,12 +16,15 @@ import { Tag, type TagSize } from "@/registry/healing/ui/tag"
 
 type Size = "xs" | "sm" | "md" | "lg"
 
-// Ô cao tối thiểu 32, 36, 40, 44 (như Input); thẻ trong ô 20, 24, 28, 28 px.
-const BOX: Record<Size, { box: string; tag: TagSize; text: string; control: string }> = {
-  xs: { box: "min-h-8 gap-xs px-md py-sm", tag: "sm", text: "text-sm", control: "h-5" },
-  sm: { box: "min-h-9 gap-xs px-lg py-sm", tag: "md", text: "text-sm", control: "h-6" },
-  md: { box: "min-h-10 gap-sm px-lg py-sm", tag: "lg", text: "text-md", control: "h-7" },
-  lg: { box: "min-h-11 gap-sm px-lg py-md", tag: "lg", text: "text-md", control: "h-7" },
+// Ô cao tối thiểu 32, 36, 40, 44 (như Input). Figma single-line: thẻ 20 (xs, sm), 24 (md, lg); chữ gõ cao như thẻ;
+// thẻ và chữ cách 6. Đệm ô trống: xs 6 · 8, sm 6 · 12, md 8 · 12, lg 10 · 12; có thẻ thì đệm trái nhỏ lại
+// (xs 6, sm và md 8, lg 10) và xs đệm dọc 4.
+const HAS_TAGS = "has-[[data-slot=tag-input-list]]"
+const BOX: Record<Size, { box: string; tag: TagSize; outerGap: string; text: string; control: string }> = {
+  xs: { box: `min-h-8 gap-sm px-md py-sm ${HAS_TAGS}:py-xs ${HAS_TAGS}:pl-sm`, tag: "sm", outerGap: "gap-sm", text: "text-sm", control: "h-5" },
+  sm: { box: `min-h-9 gap-sm px-xl py-sm ${HAS_TAGS}:pl-md`, tag: "sm", outerGap: "gap-sm", text: "text-sm", control: "h-5" },
+  md: { box: `min-h-10 gap-sm px-xl py-md ${HAS_TAGS}:pl-md`, tag: "md", outerGap: "gap-md", text: "text-md", control: "h-6" },
+  lg: { box: `min-h-11 gap-sm px-xl py-lg ${HAS_TAGS}:pl-lg`, tag: "md", outerGap: "gap-md", text: "text-md", control: "h-6" },
 }
 
 // Figma layout=multi-line chỉ có size sm, md: xs dùng như sm, lg như md.
@@ -159,13 +163,13 @@ function TagInput({
       ref={listRef}
       data-slot="tag-input-list"
       aria-label="Các giá trị đã nhập"
-      className={cn("contents", variant === "outer" && "flex flex-wrap gap-sm")}
+      className={cn("contents", variant === "outer" && cn("flex flex-wrap", multi ? "gap-sm" : b.outerGap))}
       onKeyDown={handleListKeyDown}
     >
       {tags.map((t, i) => (
         <li key={`${t}-${i}`} className="inline-flex max-w-full">
           <Tag
-            size={variant === "outer" ? "md" : b.tag}
+            size={b.tag}
             invalid={validate ? !validate(t) : false}
             disabled={disabled}
             removeLabel={validate && !validate(t) ? `Xoá ${t}, giá trị không hợp lệ` : `Xoá ${t}`}
@@ -237,6 +241,8 @@ function TagInput({
         "has-[input[aria-invalid=true]]:inset-ring-(--color-border-error) has-[input[data-invalid]]:inset-ring-(--color-border-error)",
         "has-[input[aria-invalid=true]:focus]:shadow-focus-ring-error-shadow-xs has-[input[data-invalid]:focus]:shadow-focus-ring-error-shadow-xs",
         "data-disabled:cursor-not-allowed data-disabled:opacity-50",
+        // Icon cảnh báo cuối ô khi lỗi (Figma invalid=true), kể cả lỗi do Field đặt data-invalid.
+        "has-[input[aria-invalid=true]]:[&>[data-slot=tag-input-error]]:block has-[input[data-invalid]]:[&>[data-slot=tag-input-error]]:block",
         multi ? MULTI[size] : b.box,
         className
       )}
@@ -260,6 +266,11 @@ function TagInput({
           {control}
         </>
       )}
+      <CircleWarningIcon
+        data-slot="tag-input-error"
+        aria-hidden
+        className={cn("hidden size-4 shrink-0 text-fg-error-secondary", multi && "mt-xxs self-start")}
+      />
       {trailingNode}
     </div>
   )

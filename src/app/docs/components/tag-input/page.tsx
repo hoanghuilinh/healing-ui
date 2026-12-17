@@ -49,7 +49,7 @@ export default function TagInputPage() {
   return (
     <ComponentDoc
       slug="tag-input"
-      status="Aligned"
+      status="Stable"
       figmaNodeId="16820-2661"
       description={
         <p>

@@ -1,0 +1,277 @@
+{
+ "component": "Tag input",
+ "figmaSet": "16820:2661",
+ "hoverSelector": ":is([data-slot=tag-input], [data-slot=tag-input-control])",
+ "rows": [
+  {
+   "id": "inner-xs",
+   "label": "inner xs: placeholder, filled",
+   "note": "Đã sửa: thẻ và chữ cách 6 (trước 4); có thẻ thì đệm trái 6. Giữ có chủ đích: khi đã có thẻ, code ẩn chữ gợi ý (Figma vẫn hiện \"Placeholder\" sau thẻ) để chữ gợi ý không bị đọc như giá trị.",
+   "props": {
+    "showLabel": false,
+    "showHint": false,
+    "showDescription": false,
+    "showCharacterCounter": false,
+    "showResizeHandle": false,
+    "showInputHelpIcon": false,
+    "showTrailing": false,
+    "placeholder": "Placeholder"
+   },
+   "variants": [
+    {
+     "layout": "single-line",
+     "style": "inner",
+     "size": "xs",
+     "invalid": "false",
+     "state": "placeholder"
+    },
+    {
+     "layout": "single-line",
+     "style": "inner",
+     "size": "xs",
+     "invalid": "false",
+     "state": "filled"
+    }
+   ]
+  },
+  {
+   "id": "inner-sm",
+   "label": "inner sm: placeholder, filled",
+   "note": "Đã sửa: thẻ 20 (trước 24), chữ gõ cao 20, đệm ngang 12 (có thẻ: trái 8). Giữ có chủ đích: khi đã có thẻ, code ẩn chữ gợi ý (Figma vẫn hiện \"Placeholder\" sau thẻ) để chữ gợi ý không bị đọc như giá trị.",
+   "props": {
+    "showLabel": false,
+    "showHint": false,
+    "showDescription": false,
+    "showCharacterCounter": false,
+    "showResizeHandle": false,
+    "showInputHelpIcon": false,
+    "showTrailing": false,
+    "placeholder": "Placeholder"
+   },
+   "variants": [
+    {
+     "layout": "single-line",
+     "style": "inner",
+     "size": "sm",
+     "invalid": "false",
+     "state": "placeholder"
+    },
+    {
+     "layout": "single-line",
+     "style": "inner",
+     "size": "sm",
+     "invalid": "false",
+     "state": "filled"
+    }
+   ]
+  },
+  {
+   "id": "inner-md",
+   "label": "inner md: placeholder, filled",
+   "note": "Đã sửa: thẻ 24 (trước 28), chữ gõ cao 24, đệm 8 · 12. Giữ có chủ đích: khi đã có thẻ, code ẩn chữ gợi ý (Figma vẫn hiện \"Placeholder\" sau thẻ) để chữ gợi ý không bị đọc như giá trị.",
+   "props": {
+    "showLabel": false,
+    "showHint": false,
+    "showDescription": false,
+    "showCharacterCounter": false,
+    "showResizeHandle": false,
+    "showInputHelpIcon": false,
+    "showTrailing": false,
+    "placeholder": "Placeholder"
+   },
+   "variants": [
+    {
+     "layout": "single-line",
+     "style": "inner",
+     "size": "md",
+     "invalid": "false",
+     "state": "placeholder"
+    },
+    {
+     "layout": "single-line",
+     "style": "inner",
+     "size": "md",
+     "invalid": "false",
+     "state": "filled"
+    }
+   ]
+  },
+  {
+   "id": "inner-lg",
+   "label": "inner lg: placeholder, filled",
+   "note": "Đã sửa: thẻ 24 (trước 28), đệm 10 · 12. Giữ có chủ đích: khi đã có thẻ, code ẩn chữ gợi ý (Figma vẫn hiện \"Placeholder\" sau thẻ) để chữ gợi ý không bị đọc như giá trị.",
+   "props": {
+    "showLabel": false,
+    "showHint": false,
+    "showDescription": false,
+    "showCharacterCounter": false,
+    "showResizeHandle": false,
+    "showInputHelpIcon": false,
+    "showTrailing": false,
+    "placeholder": "Placeholder"
+   },
+   "variants": [
+    {
+     "layout": "single-line",
+     "style": "inner",
+     "size": "lg",
+     "invalid": "false",
+     "state": "placeholder"
+    },
+    {
+     "layout": "single-line",
+     "style": "inner",
+     "size": "lg",
+     "invalid": "false",
+     "state": "filled"
+    }
+   ]
+  },
+  {
+   "id": "outer-sm",
+   "label": "outer sm: filled",
+   "note": "Đã sửa: thẻ dưới ô cỡ 20 (trước luôn 24), cách nhau 6.",
+   "props": {
+    "showLabel": false,
+    "showHint": false,
+    "showDescription": false,
+    "showCharacterCounter": false,
+    "showResizeHandle": false,
+    "showInputHelpIcon": false,
+    "showTrailing": false,
+    "placeholder": "Placeholder"
+   },
+   "variants": [
+    {
+     "layout": "single-line",
+     "style": "outer",
+     "size": "sm",
+     "invalid": "false",
+     "state": "filled"
+    }
+   ]
+  },
+  {
+   "id": "outer-md",
+   "label": "outer md: filled",
+   "note": "Khớp: thẻ 24, cách nhau 8. Khoảng ô và hàng thẻ do khung chứa (Field) quyết.",
+   "props": {
+    "showLabel": false,
+    "showHint": false,
+    "showDescription": false,
+    "showCharacterCounter": false,
+    "showResizeHandle": false,
+    "showInputHelpIcon": false,
+    "showTrailing": false,
+    "placeholder": "Placeholder"
+   },
+   "variants": [
+    {
+     "layout": "single-line",
+     "style": "outer",
+     "size": "md",
+     "invalid": "false",
+     "state": "filled"
+    }
+   ]
+  },
+  {
+   "id": "hover",
+   "label": "inner sm: hover",
+   "note": "Khớp.",
+   "hover": true,
+   "props": {
+    "showLabel": false,
+    "showHint": false,
+    "showDescription": false,
+    "showCharacterCounter": false,
+    "showResizeHandle": false,
+    "showInputHelpIcon": false,
+    "showTrailing": false,
+    "placeholder": "Placeholder"
+   },
+   "variants": [
+    {
+     "layout": "single-line",
+     "style": "inner",
+     "size": "sm",
+     "invalid": "false",
+     "state": "hover"
+    }
+   ]
+  },
+  {
+   "id": "focus",
+   "label": "inner sm: focused",
+   "note": "Khớp: viền brand 2, vòng focus.",
+   "focus": true,
+   "props": {
+    "showLabel": false,
+    "showHint": false,
+    "showDescription": false,
+    "showCharacterCounter": false,
+    "showResizeHandle": false,
+    "showInputHelpIcon": false,
+    "showTrailing": false,
+    "placeholder": "Placeholder"
+   },
+   "variants": [
+    {
+     "layout": "single-line",
+     "style": "inner",
+     "size": "sm",
+     "invalid": "false",
+     "state": "focused"
+    }
+   ]
+  },
+  {
+   "id": "invalid",
+   "label": "inner sm lỗi: filled",
+   "note": "Đã sửa: icon cảnh báo cuối ô khi lỗi (Figma invalid=true). Thẻ lỗi thứ hai trong Figma là ví dụ validate.",
+   "props": {
+    "showLabel": false,
+    "showHint": false,
+    "showDescription": false,
+    "showCharacterCounter": false,
+    "showResizeHandle": false,
+    "showInputHelpIcon": false,
+    "showTrailing": false,
+    "placeholder": "Placeholder"
+   },
+   "variants": [
+    {
+     "layout": "single-line",
+     "style": "inner",
+     "size": "sm",
+     "invalid": "true",
+     "state": "filled"
+    }
+   ]
+  },
+  {
+   "id": "disabled",
+   "label": "inner sm: disabled",
+   "note": "Khớp.",
+   "props": {
+    "showLabel": false,
+    "showHint": false,
+    "showDescription": false,
+    "showCharacterCounter": false,
+    "showResizeHandle": false,
+    "showInputHelpIcon": false,
+    "showTrailing": false,
+    "placeholder": "Placeholder"
+   },
+   "variants": [
+    {
+     "layout": "single-line",
+     "style": "inner",
+     "size": "sm",
+     "invalid": "false",
+     "state": "disabled"
+    }
+   ]
+  }
+ ]
+}

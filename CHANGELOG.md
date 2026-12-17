@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 17/12/2026
 
+- **Tag input** Stable (trang so 10 hàng, Claude tự duyệt theo A13): cỡ thẻ, chữ gõ, đệm, khe theo Figma (thẻ nhỏ đi một bậc ở sm, md, lg); icon cảnh báo cuối ô khi lỗi. Từ đây mọi thay đổi ghi ở đây.
 - **Time picker** Stable (trang so 8 hàng, Claude tự duyệt theo A13): khớp Figma, không đổi code. Từ đây mọi thay đổi ghi ở đây.
 - **Toolbar** Stable (trang so thanh nổi và nút, Claude tự duyệt theo A13): thanh nổi viền vẽ phía trong như Figma; Figma CS-120 gỡ chế độ Dark ghim nhầm ở floating toolbar simple (FB-80). Từ đây mọi thay đổi ghi ở đây.
 - **Tree view** Stable (trang so .Tree view item, Claude tự duyệt theo A13): hàng bo 6, cỡ md icon cách chữ 8; FB-79 đề xuất Figma cho chữ mục đã chọn đậm. Từ đây mọi thay đổi ghi ở đây.
