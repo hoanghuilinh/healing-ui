@@ -215,6 +215,10 @@ const SAMPLES: Record<string, { name: string; jsx: string }> = {
     name: "List, ListItem, ListItemContent, ListItemTitle",
     jsx: '<List><ListItem render={<a href="#" />}><ListItemContent><ListItemTitle>Mục</ListItemTitle></ListItemContent></ListItem></List>',
   },
+  "assistant-message": {
+    name: "AssistantConversation, AssistantMessage",
+    jsx: '<AssistantConversation><AssistantMessage from="user">Hỏi</AssistantMessage><AssistantMessage from="assistant">Đáp</AssistantMessage></AssistantConversation>',
+  },
   "prompt-input": {
     name: "PromptInput, PromptInputFooter, PromptInputSubmit, PromptInputTextarea, PromptInputTools, PromptInputAttachButton",
     jsx: '<PromptInput><PromptInputTextarea /><PromptInputFooter><PromptInputTools><PromptInputAttachButton /></PromptInputTools><PromptInputSubmit /></PromptInputFooter></PromptInput>',

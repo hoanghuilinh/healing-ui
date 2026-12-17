@@ -1,0 +1,72 @@
+{
+ "component": "Assistant message",
+ "figmaSet": "18368:1931",
+ "rows": [
+  {
+   "id": "user-default",
+   "label": "user, default",
+   "note": "Rộng 720.",
+   "variants": [
+    {
+     "role": "user",
+     "status": "default"
+    }
+   ]
+  },
+  {
+   "id": "user-pending",
+   "label": "user, pending",
+   "note": "Rộng 720.",
+   "variants": [
+    {
+     "role": "user",
+     "status": "pending"
+    }
+   ]
+  },
+  {
+   "id": "user-error",
+   "label": "user, error",
+   "note": "Rộng 720.",
+   "variants": [
+    {
+     "role": "user",
+     "status": "error"
+    }
+   ]
+  },
+  {
+   "id": "assistant-default",
+   "label": "assistant, default",
+   "note": "Rộng 720.",
+   "variants": [
+    {
+     "role": "assistant",
+     "status": "default"
+    }
+   ]
+  },
+  {
+   "id": "assistant-pending",
+   "label": "assistant, pending",
+   "note": "Rộng 720.",
+   "variants": [
+    {
+     "role": "assistant",
+     "status": "pending"
+    }
+   ]
+  },
+  {
+   "id": "assistant-error",
+   "label": "assistant, error",
+   "note": "Rộng 720.",
+   "variants": [
+    {
+     "role": "assistant",
+     "status": "error"
+    }
+   ]
+  }
+ ]
+}

@@ -567,3 +567,10 @@ export const PROMPT_INPUT_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ["<PromptInputSubmit status>", '<PromptInputSubmit status="ready | streaming" onStop>', "Send, Stop theo Figma"],
   ["<PromptInputButton>", "<PromptInputButton icon accessibleLabel>", "Icon button tertiary; thêm AttachButton, Dictation"],
 ]
+
+export const ASSISTANT_MESSAGE_SHADCN_MAP: readonly ShadcnMapRow[] = [
+  ['<Message from="user"><MessageContent>', '<AssistantMessage from="user">', "tên khác vì Healing đã có Message (chat người)"],
+  ["<MessageActions><MessageAction>", "<AssistantMessageActions><AssistantMessageAction>", "toolbar, Button utility xs"],
+  ["<MessageBranch><MessageBranchSelector>", "<AssistantMessageBranch current count>", "chỉ thanh chuyển ‹ 1/3 ›"],
+  ["<Conversation>", "<AssistantConversation>", "role log"],
+]

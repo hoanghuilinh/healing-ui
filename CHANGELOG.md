@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 17/12/2026
 
+- **Assistant message** (mới): `AssistantConversation`, `AssistantMessage`, `AssistantMessageActions`, `AssistantMessageAction`, `AssistantMessageBranch` (Figma Assistant message, .Message branch): lượt hội thoại với AI; đang gửi, đang nghĩ, lỗi; chuyển phiên bản trả lời.
 - **Prompt input** (mới): `PromptInput` và phần con (Figma Prompt input): ô nhập lời nhắc AI; layout stacked, inline; 4 style; Enter gửi, nút Dừng, nút giọng nói.
 - **Search bar** (mới): `SearchBar` (Figma Search bar): thanh tìm kiếm mobile iOS, Android; Cancel, mũi tên quay lại, mic, nút xoá.
 - **FAB** (mới): `Fab` (Figma FAB): nút nổi cho hành động chính; size sm, md, lg; kind brand, secondary; có chữ là extended.

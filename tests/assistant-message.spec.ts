@@ -1,0 +1,25 @@
+import { expect, test } from "@playwright/test"
+
+test("Assistant message: bong bóng, hành động, chuyển phiên bản", async ({ page }) => {
+  await page.goto("/docs/components/assistant-message")
+  const conv = page.locator("section[aria-labelledby=conversation]").getByRole("log")
+  const user = conv.getByRole("article", { name: "You said" })
+  const bubble = user.locator("[data-slot=assistant-message-body]")
+  expect(await bubble.evaluate((el) => getComputedStyle(el).borderRadius)).toBe("24px")
+  expect((await bubble.boundingBox())!.height).toBe(48)
+  const answer = conv.getByRole("article", { name: "Assistant said" })
+  const good = answer.getByRole("button", { name: "Good response" })
+  await good.click()
+  await expect(good).toHaveAttribute("aria-pressed", "true")
+  await answer.getByRole("button", { name: "Regenerate" }).click()
+  await expect(conv.getByRole("article", { name: "Assistant said" })).toHaveAttribute("aria-busy", "true")
+  const branch = conv.getByRole("group", { name: "Response versions" })
+  await expect(branch).toContainText("2/2")
+  await expect(branch.getByRole("button", { name: "Next response" })).toBeDisabled()
+  await branch.getByRole("button", { name: "Previous response" }).click()
+  await expect(branch).toContainText("1/2")
+
+  const states = page.locator("section[aria-labelledby=states]")
+  await expect(states.getByRole("alert")).toHaveCount(2)
+  await expect(states.getByRole("button", { name: "Retry" })).toHaveCount(2)
+})
