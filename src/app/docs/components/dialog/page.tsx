@@ -4,6 +4,7 @@ import { CircleCheckIcon } from "@healing-icons/react"
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
+import { DialogFooterLeadingDemo, DialogStepsDemo } from "@/components/DialogDemos"
 import { DIALOG_SHADCN_MAP } from "@/lib/shadcn-map"
 import { Avatar, AvatarFallback } from "@/registry/healing/ui/avatar"
 import { Button } from "@/registry/healing/ui/button"
@@ -46,8 +47,10 @@ const ROOT_PROPS = [
 ] as const
 
 const HEADER_PROPS = [
-  ["alignment", "left · center", "left"],
-  ["icon", "icon nổi bật hoặc Avatar phía trên tiêu đề, cách chữ 12", "không có"],
+  ["alignment", "left · center · inline (icon bên trái chữ)", "left"],
+  ["icon", "icon nổi bật hoặc Avatar phía trên tiêu đề (inline: bên trái), cách chữ 12", "không có"],
+  ["onBack", "() => void: hiện nút quay lại (Button utility 3xs chevron-left) cho hộp thoại nhiều bước", "không có"],
+  ["backLabel", "tên đọc của nút quay lại", "\"Back\""],
   ["divider", "đường kẻ dưới header", "true"],
 ] as const
 
@@ -126,7 +129,7 @@ export default function DialogPage() {
   return (
     <ComponentDoc
       slug="dialog"
-      status="Aligned"
+      status="Stable"
       figmaNodeId="15547-11590"
       description={
         <p>
@@ -206,6 +209,14 @@ export default function DialogPage() {
             </Dialog>
           </Section>
 
+          <Section level={3} id="steps" title="Nhiều bước, header inline" note="alignment=&quot;inline&quot;: icon bên trái chữ. onBack hiện nút quay lại (Figma showBack). Số bước đặt trong DialogFooterLeading.">
+            <DialogStepsDemo />
+          </Section>
+
+          <Section level={3} id="footer-leading" title="Footer có phần trái" note="DialogFooterLeading (Figma footer type checkbox, information, toggle, stepper, link-button): từ tablet đẩy nút sang phải, màn hẹp nằm trên các nút.">
+            <DialogFooterLeadingDemo />
+          </Section>
+
           <Section level={3} id="scroll" title="Nội dung dài" note="DialogBody cuộn, header và footer đứng yên. Hộp thoại cao tối đa bằng màn hình trừ 32 px.">
             <Dialog>
               <DialogTrigger render={<Button hierarchy="secondary" size="sm" />}>Điều khoản</DialogTrigger>
@@ -251,6 +262,7 @@ export default function DialogPage() {
         { name: "DialogContent", rows: CONTENT_PROPS },
         { name: "DialogHeader", rows: HEADER_PROPS },
         { name: "DialogFooter", rows: FOOTER_PROPS },
+        { name: "DialogFooterLeading", rows: [["children, className", "Checkbox, Switch, chữ gợi ý kèm icon, số bước, Link bên trái nút", "không có"]] },
         { name: "DialogClose", rows: CLOSE_PROPS },
       ]}
       shadcnDiff={
@@ -267,7 +279,8 @@ export default function DialogPage() {
         <>
           <li>Dialog (khung màn hình có lớp phủ) và Base dialog gộp vào DialogContent; breakpoint mobile là màn hẹp tự co (cách mép 16), footer tự xếp dọc.</li>
           <li>Slot content là DialogBody; showHeader, showFooter là có hay không phần con.</li>
-          <li>Chưa làm: cột aside, header alignment inline, nút back, footer type checkbox, information, toggle, stepper, link-button; icon type error, warning... chờ component Featured icon.</li>
+          <li>Footer type checkbox, information, toggle, stepper, link-button là DialogFooterLeading chứa component tương ứng; type stretch là orientation=&quot;vertical&quot;.</li>
+          <li>Chưa làm: cột aside (showAside, ít dùng).</li>
           <li>Header chừa phải 56 px cho nút X ở mọi alignment (Figma left để chữ chạy dưới nút X).</li>
         </>
       }

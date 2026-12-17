@@ -3,7 +3,10 @@
 import * as React from "react"
 import { Dialog as DialogPrimitive } from "@base-ui/react/dialog"
 
+import { ChevronLeftIcon } from "@healing-icons/react"
+
 import { cn } from "@/registry/healing/lib/utils"
+import { ButtonUtility } from "@/registry/healing/ui/button-utility"
 import { CloseButton } from "@/registry/healing/ui/close-button"
 
 // Dialog theo Figma Dialog 15547:11590, Base dialog 18924:12587, Dialog header 13966:13708, Dialog footer 13966:13772
@@ -111,30 +114,62 @@ function DialogContent({
 }
 
 type DialogHeaderProps = React.ComponentProps<"div"> & {
-  /** left: chữ căn trái (mặc định) · center: căn giữa. */
-  alignment?: "left" | "center"
+  /** left: chữ căn trái (mặc định) · center: căn giữa · inline: icon bên trái chữ (Figma alignment). */
+  alignment?: "left" | "center" | "inline"
   /** Đường kẻ dưới header (Figma showDivider). Mặc định true. */
   divider?: boolean
-  /** Icon nổi bật hoặc Avatar phía trên tiêu đề (Figma type), cách chữ 12. */
+  /** Icon nổi bật hoặc Avatar (Figma type): trên tiêu đề, hoặc bên trái khi inline; cách chữ 12. */
   icon?: React.ReactNode
+  /** Có thì hiện nút quay lại (Figma showBack, Button utility 3xs chevron-left), dùng cho hộp thoại nhiều bước. */
+  onBack?: () => void
+  /** Tên đọc của nút quay lại. Mặc định "Back". */
+  backLabel?: string
 }
 
-/** Phần đầu: icon (tuỳ chọn), DialogTitle, DialogDescription cách nhau 2. Chừa phải 56 px cho nút X như Figma alignment inline. */
-function DialogHeader({ className, alignment = "left", divider = true, icon, children, ...props }: DialogHeaderProps) {
+/**
+ * Phần đầu: icon (tuỳ chọn), DialogTitle, DialogDescription cách nhau 2. Chừa phải 56 px cho nút X (Figma left, center
+ * để chữ chạy dưới nút X; code chừa chỗ để tiêu đề dài không đè nút).
+ */
+function DialogHeader({
+  className,
+  alignment = "left",
+  divider = true,
+  icon,
+  onBack,
+  backLabel = "Back",
+  children,
+  ...props
+}: DialogHeaderProps) {
+  const back =
+    onBack != null ? (
+      <ButtonUtility
+        data-slot="dialog-back"
+        size="3xs"
+        hierarchy="tertiary"
+        icon={<ChevronLeftIcon />}
+        accessibleLabel={backLabel}
+        onClick={onBack}
+        className={cn(alignment === "center" ? "absolute top-2xl left-2xl" : alignment === "left" && "mb-lg")}
+      />
+    ) : null
+  const iconNode = icon != null ? <div data-slot="dialog-icon" className={cn("flex shrink-0", alignment !== "inline" && "mb-lg")}>{icon}</div> : null
   return (
     <div
       data-slot="dialog-header"
       data-alignment={alignment}
       className={cn(
-        "flex shrink-0 flex-col gap-xxs py-2xl",
-        alignment === "center" ? "items-center px-14 text-center" : "pr-14 pl-3xl",
+        "flex shrink-0 py-2xl",
+        alignment === "inline" ? "flex-row items-start gap-xl pr-14 pl-3xl" : "flex-col gap-xxs",
+        alignment === "center" && "items-center px-14 text-center",
+        alignment === "left" && "items-start pr-14 pl-3xl",
         divider && "border-b border-secondary",
         className
       )}
       {...props}
     >
-      {icon != null ? <div data-slot="dialog-icon" className="mb-lg flex">{icon}</div> : null}
-      {children}
+      {back}
+      {iconNode}
+      {alignment === "inline" ? <div className="flex min-w-0 flex-1 flex-col gap-xxs">{children}</div> : children}
     </div>
   )
 }
@@ -177,7 +212,10 @@ type DialogFooterProps = React.ComponentProps<"div"> & {
   orientation?: "horizontal" | "vertical"
 }
 
-/** Chân: 1 đến 3 Button md, nút chính đặt cuối; padding 16 × 20, nút cách 12. Dưới 768 px (tablet) tự xếp dọc rộng hết. */
+/**
+ * Chân: 1 đến 3 Button md, nút chính đặt cuối; padding 16 × 20, nút cách 12. Dưới 768 px (tablet) tự xếp dọc rộng hết.
+ * Phần trái (Figma type checkbox, information, toggle, stepper, link-button): đặt DialogFooterLeading đầu tiên.
+ */
 function DialogFooter({ className, divider = true, orientation = "horizontal", ...props }: DialogFooterProps) {
   return (
     <div
@@ -187,6 +225,20 @@ function DialogFooter({ className, divider = true, orientation = "horizontal", .
         "flex shrink-0 flex-col-reverse gap-xl px-3xl py-2xl *:w-full",
         orientation === "horizontal" && "tablet:flex-row tablet:justify-end tablet:*:w-auto",
         divider && "border-t border-secondary",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
+/** Phần trái của footer: Checkbox, Switch, chữ gợi ý kèm icon, chấm bước, Link. Từ tablet đẩy nút sang phải; màn hẹp nằm trên các nút. */
+function DialogFooterLeading({ className, ...props }: React.ComponentProps<"div">) {
+  return (
+    <div
+      data-slot="dialog-footer-leading"
+      className={cn(
+        "flex items-center gap-sm text-sm text-primary max-tablet:order-last tablet:mr-auto [&>svg]:size-5 [&>svg]:shrink-0 [&>svg]:text-fg-quaternary",
         className
       )}
       {...props}
@@ -205,6 +257,7 @@ export {
   DialogDescription,
   DialogBody,
   DialogFooter,
+  DialogFooterLeading,
   DialogClose,
 }
 export type { DialogContentProps, DialogHeaderProps, DialogFooterProps, DialogCloseProps, DialogSize }

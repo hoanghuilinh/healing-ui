@@ -76,3 +76,49 @@ test("dialog: footer ngang nút ôm chữ canh phải từ 768, màn hẹp xếp
   await page.waitForTimeout(400)
   expect(await measure()).toEqual({ right: 20, wide: true })
 })
+
+test("dialog: nhiều bước có nút quay lại, header inline icon cách chữ 12 (Figma alignment inline, showBack)", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" })
+  await page.setViewportSize({ width: 1280, height: 900 })
+  await page.goto(PAGE)
+  await page.locator('section[aria-labelledby="steps"]').getByRole("button", { name: "Mời thành viên" }).click()
+  const dialog = page.getByRole("dialog", { name: "Chọn nhóm" })
+  await expect(dialog).toBeVisible()
+  await expect(dialog.getByRole("button", { name: "Bước trước" })).toHaveCount(0)
+  const gap = await dialog.evaluate((d) => {
+    const icon = d.querySelector("[data-slot=dialog-icon]")!.getBoundingClientRect()
+    const title = d.querySelector("[data-slot=dialog-title]")!.getBoundingClientRect()
+    return [title.left - icon.right, title.top - icon.top]
+  })
+  expect(gap).toEqual([12, 0])
+  await dialog.getByRole("button", { name: "Tiếp" }).click()
+  const step2 = page.getByRole("dialog", { name: "Quyền sửa" })
+  await expect(step2.getByText("Bước 2 trên 3")).toBeVisible()
+  const back = step2.getByRole("button", { name: "Bước trước" })
+  await expect(back).toHaveCSS("width", "24px")
+  await back.click()
+  await expect(page.getByRole("dialog", { name: "Chọn nhóm" })).toBeVisible()
+})
+
+test("dialog: phần trái footer ở bên trái từ 768, màn hẹp nằm trên các nút (Figma footer type checkbox, information)", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" })
+  const measure = async () => {
+    await page.goto(PAGE)
+    await page.locator('section[aria-labelledby="footer-leading"]').getByRole("button", { name: "Rời trang" }).click()
+    const dialog = page.getByRole("dialog", { name: "Rời trang khi chưa lưu?" })
+    await expect(dialog).toBeVisible()
+    return dialog.evaluate((d) => {
+      const f = d.querySelector("[data-slot=dialog-footer]")!.getBoundingClientRect()
+      const l = d.querySelector("[data-slot=dialog-footer-leading]")!.getBoundingClientRect()
+      const b = [...d.querySelectorAll("[data-slot=dialog-footer] > button")].map((e) => e.getBoundingClientRect())
+      return { left: l.left - f.left, leadTop: l.top, btnTop: Math.min(...b.map((r) => r.top)), right: f.right - Math.max(...b.map((r) => r.right)) }
+    })
+  }
+  await page.setViewportSize({ width: 1280, height: 900 })
+  let m = await measure()
+  expect(m.left).toBe(20)
+  expect(m.right).toBe(20)
+  await page.setViewportSize({ width: 375, height: 800 })
+  m = await measure()
+  expect(m.leadTop).toBeLessThan(m.btnTop)
+})
