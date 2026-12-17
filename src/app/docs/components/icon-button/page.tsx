@@ -26,14 +26,15 @@ const HIERARCHIES = [
 ] as const
 const DANGER = ["primary", "secondary", "secondary-subtle", "tertiary"] as const
 const SIZES = ["2xs", "xs", "sm", "md", "lg", "xl"] as const
+const TACTILE_TONES = ["default", "neutral", "success", "danger"] as const
 
 const PROPS = [
   ["icon", "ReactNode: icon từ @healing-icons/react (bắt buộc)", ""],
   ["accessibleLabel", "string: tên đọc, thành aria-label (bắt buộc)", ""],
-  ["hierarchy", "12 giá trị như Button", "primary"],
+  ["hierarchy", "13 giá trị như Button (gồm tactile)", "primary"],
   [
     "tone",
-    "default · danger (chỉ primary, secondary, secondary-subtle, tertiary)",
+    "default · danger (chỉ primary, secondary, secondary-subtle, tertiary, tactile) · neutral · success (chỉ tactile)",
     "default",
   ],
   ["size", "2xs · xs · sm · md · lg · xl", "md (Figma 2xs)"],
@@ -155,6 +156,35 @@ export default function IconButtonPage() {
                     tone="danger"
                     icon={<TrashIcon />}
                     accessibleLabel={`Delete (${h})`}
+                  />
+                ))}
+              </div>
+            </Section>
+
+            <Section level={3}
+              id="tactile"
+              title="Tactile"
+              note="Nút tròn nổi khối (Figma Tactile icon button), đi cùng Button tactile. tone chọn màu: default (brand), neutral, success, danger."
+            >
+              <div className="flex flex-wrap items-center gap-md">
+                {TACTILE_TONES.map((t) => (
+                  <IconButton
+                    key={t}
+                    hierarchy="tactile"
+                    tone={t}
+                    icon={<PlusIcon />}
+                    accessibleLabel={`Add (${t})`}
+                  />
+                ))}
+              </div>
+              <div className="mt-xl flex flex-wrap items-end gap-md">
+                {SIZES.map((s) => (
+                  <IconButton
+                    key={s}
+                    hierarchy="tactile"
+                    size={s}
+                    icon={<PlusIcon />}
+                    accessibleLabel={`Add (${s})`}
                   />
                 ))}
               </div>

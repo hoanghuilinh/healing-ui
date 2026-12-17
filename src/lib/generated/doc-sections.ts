@@ -804,6 +804,12 @@ export const DOC_SECTIONS: readonly DocSection[] = [
   {
     "page": "Button",
     "href": "/docs/components/button",
+    "id": "tactile",
+    "title": "Tactile"
+  },
+  {
+    "page": "Button",
+    "href": "/docs/components/button",
     "id": "size",
     "title": "Size"
   },
@@ -2918,6 +2924,12 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "href": "/docs/components/icon-button",
     "id": "tone",
     "title": "Tone danger"
+  },
+  {
+    "page": "Icon button",
+    "href": "/docs/components/icon-button",
+    "id": "tactile",
+    "title": "Tactile"
   },
   {
     "page": "Icon button",

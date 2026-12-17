@@ -59,8 +59,8 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
-| 7 | Tactile button | [18407:1298](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18407-1298) | registry/healing/ui/tactile-button.tsx | Chưa | Chưa | Chưa | Planned |  |
-| 7 | Tactile icon button | [18407:2069](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18407-2069) | registry/healing/ui/tactile-icon-button.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Tactile button | [18407:1298](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18407-1298) | registry/healing/ui/button.tsx (`hierarchy="tactile"`) | Xong ([bảng](mapping/button.md)) | Xong (CS-114: dòng Code) | Xong | Aligned | Gộp vào Button theo bảng mapping; tone neutral, success thêm cho tactile |
+| 7 | Tactile icon button | [18407:2069](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18407-2069) | registry/healing/ui/icon-button.tsx (`hierarchy="tactile"`) | Xong ([bảng](mapping/icon-button.md)) | Xong (CS-114: dòng Code) | Xong | Aligned | Gộp vào Icon button |
 
 ### Trang Button group ([16:399](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=16-399))
 

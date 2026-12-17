@@ -153,6 +153,8 @@
     { "id": "17010:22117", "name": ".Time picker menu", "path": "/docs/components/time-picker" },
     { "id": "12423:52680", "name": "Color picker", "path": "/docs/components/color-picker" },
     { "id": "12423:52815", "name": "Color swatch", "path": "/docs/components/color-picker" },
-    { "id": "18559:306955", "name": "Color input", "path": "/docs/components/input-group" }
+    { "id": "18559:306955", "name": "Color input", "path": "/docs/components/input-group" },
+    { "id": "18407:1298", "name": "Tactile button", "path": "/docs/components/button" },
+    { "id": "18407:2069", "name": "Tactile icon button", "path": "/docs/components/icon-button" }
   ]
 }

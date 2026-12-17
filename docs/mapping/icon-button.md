@@ -16,6 +16,7 @@
 |---|---|---|---|
 | `size` 2xs · xs · sm · md · lg · xl | VARIANT | `size?:` 6 giá trị | Vuông 28, 32, 36, 40, 44, 48. Mặc định `md` như Button (lệch có chủ đích, đã chốt ở Button) |
 | `hierarchy` 12 giá trị | VARIANT | `hierarchy?:` như Button | Dùng chung `buttonVariants` (màu, viền, bóng, focus) |
+| Set riêng Tactile icon button (18407:2069): `size`, `color` 4 màu | VARIANT | `hierarchy="tactile"`, `tone` như Button tactile | Gộp theo bảng mapping. Thêm 17/12/2026, Claude tự duyệt theo A13 |
 | `tone` default · danger | VARIANT | `tone?:` như Button | danger chỉ ở primary, secondary, secondary-subtle, tertiary (union có điều kiện, như Button) |
 | `state` hover · focused · active | VARIANT | CSS | Như Button |
 | `state` disabled · loading | VARIANT | `disabled`, `loading` | loading: spinner thay icon, `aria-busy`; tên giữ nguyên (description A11y) |

@@ -7,7 +7,9 @@ import { cn } from "@/registry/healing/lib/utils"
 import { SpinnerGraphic } from "@/registry/healing/ui/spinner"
 import {
   buttonVariants,
+  TACTILE_TONE,
   type ButtonVariantProps,
+  type TactileTone,
 } from "@/registry/healing/ui/button-variants"
 import { CountBadge } from "@/registry/healing/ui/count-badge"
 import { Dot } from "@/registry/healing/ui/dot"
@@ -25,9 +27,11 @@ type DangerHierarchy = "primary" | "secondary" | "secondary-subtle" | "tertiary"
 type IconButtonTone =
   | { hierarchy?: DangerHierarchy; tone?: "default" | "danger" }
   | {
-      hierarchy: Exclude<IconButtonHierarchy, DangerHierarchy>
+      hierarchy: Exclude<IconButtonHierarchy, DangerHierarchy | "tactile">
       tone?: "default"
     }
+  /** Figma Tactile icon button: tròn; tone default (brand), neutral (gray), success (green), danger (red). */
+  | { hierarchy: "tactile"; tone?: TactileTone }
 
 // Màu icon riêng của Icon button (Figma gắn biến fg-* cho icon; Button để icon theo màu chữ).
 // Nền đậm (primary, primary-neutral, primary + danger) và overlay giữ như Button: icon theo màu chữ, mờ 0,6.
@@ -135,11 +139,12 @@ function IconButton({
       focusableWhenDisabled={loading || focusableWhenDisabled}
       data-loading={loading || undefined}
       aria-busy={loading || undefined}
+      data-tactile-tone={hierarchy === "tactile" ? TACTILE_TONE[tone ?? "default"] : undefined}
       className={cn(
         buttonVariants({ size, hierarchy, tone }),
         "overflow-hidden",
         tone === "danger"
-          ? hierarchy !== "primary" && ICON_DANGER
+          ? hierarchy !== "primary" && hierarchy !== "tactile" && ICON_DANGER
           : ICON_COLOR[hierarchy ?? "primary"],
         SQUARE[size],
         className

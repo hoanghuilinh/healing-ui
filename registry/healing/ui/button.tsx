@@ -7,7 +7,9 @@ import { cn } from "@/registry/healing/lib/utils"
 import { SpinnerGraphic } from "@/registry/healing/ui/spinner"
 import {
   buttonVariants,
+  TACTILE_TONE,
   type ButtonVariantProps,
+  type TactileTone,
 } from "@/registry/healing/ui/button-variants"
 
 type ButtonSize = NonNullable<ButtonVariantProps["size"]>
@@ -18,7 +20,9 @@ type DangerHierarchy = "primary" | "secondary" | "secondary-subtle" | "tertiary"
 /** Ghép hierarchy và tone như Figma: tone="danger" chỉ đi với bốn hierarchy, ghép sai TypeScript báo lỗi. */
 type ButtonTone =
   | { hierarchy?: DangerHierarchy; tone?: "default" | "danger" }
-  | { hierarchy: Exclude<ButtonHierarchy, DangerHierarchy>; tone?: "default" }
+  | { hierarchy: Exclude<ButtonHierarchy, DangerHierarchy | "tactile">; tone?: "default" }
+  /** Figma Tactile button: tone default (brand), neutral (gray), success (green), danger (red). */
+  | { hierarchy: "tactile"; tone?: TactileTone }
 
 type ButtonProps = Omit<ButtonPrimitive.Props, "className"> &
   ButtonTone & {
@@ -64,6 +68,7 @@ function Button({
       data-loading={loading || undefined}
       aria-busy={loading || undefined}
       aria-labelledby={loading ? labelId : ariaLabelledBy}
+      data-tactile-tone={hierarchy === "tactile" ? TACTILE_TONE[tone ?? "default"] : undefined}
       className={cn(buttonVariants({ size, hierarchy, tone }), className)}
       {...props}
     >
