@@ -20,7 +20,7 @@ const RATIOS = [
 
 const PROPS = [
   ["ratio", "tỉ lệ rộng / cao (số): 2.39, 2, 16 / 9, 3 / 2, 2 / 3, 1 như Figma, hoặc bất kỳ", "1"],
-  ["rounded", "xl (bo 12 px như Figma) · none", "xl"],
+  ["rounded", "xl (bo 12 px, viền ảnh border-image phía ngoài như Figma) · none (không bo, không viền)", "xl"],
   ["children", "img, video, iframe: tự phủ kín khung (object-cover)", ""],
 ] as const
 
@@ -43,7 +43,7 @@ export default function AspectRatioPage() {
   return (
     <ComponentDoc
       slug="aspect-ratio"
-      status="Aligned"
+      status="Stable"
       figmaNodeId="15237-8467"
       description={
         <p>
