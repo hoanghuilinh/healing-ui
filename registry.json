@@ -3133,6 +3133,31 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "footer-01",
+      "type": "registry:block",
+      "title": "Footer 01",
+      "description": "Chân trang theo Figma Footer (large-01): 6 cột liên kết, logo, bản quyền; theme default, brand.",
+      "dependencies": [
+        "@healing-icons/react"
+      ],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#footer-01",
+      "files": [
+        {
+          "path": "registry/healing/blocks/footer-01/page.tsx",
+          "type": "registry:page",
+          "target": "app/footer-01/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/footer-01/components/site-footer.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }
