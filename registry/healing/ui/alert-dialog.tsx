@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import { AlertDialog as AlertDialogPrimitive } from "@base-ui/react/alert-dialog"
-import { CircleCheckIcon, CircleInfoIcon, TriangleWarningIcon } from "@healing-icons/react"
+import { CircleCheckIcon, CircleInfoIcon, CircleWarningIcon, TriangleWarningIcon } from "@healing-icons/react/fill"
 
 import { cn } from "@/registry/healing/lib/utils"
 import { Button } from "@/registry/healing/ui/button"
@@ -48,10 +48,10 @@ function AlertDialogContent({ alignment = "horizontal", size = "md", className, 
   )
 }
 
-// Figma type: màu và icon mặc định của Featured icon; icon-neutral là modern gray (truyền icon).
+// Figma type: màu và icon đặc (fill) mặc định của Featured icon; icon-neutral là modern gray (truyền icon).
 const TYPE: Record<Exclude<AlertDialogType, "icon-neutral">, { color: FeaturedIconColor; icon: React.ReactNode }> = {
   information: { color: "brand", icon: <CircleInfoIcon /> },
-  error: { color: "error", icon: <TriangleWarningIcon /> },
+  error: { color: "error", icon: <CircleWarningIcon /> },
   warning: { color: "warning", icon: <TriangleWarningIcon /> },
   success: { color: "success", icon: <CircleCheckIcon /> },
 }

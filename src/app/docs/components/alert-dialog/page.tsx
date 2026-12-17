@@ -83,7 +83,7 @@ export default function AlertDialogPage() {
   return (
     <ComponentDoc
       slug="alert-dialog"
-      status="Aligned"
+      status="Stable"
       figmaNodeId="13966-13808"
       description={
         <p>

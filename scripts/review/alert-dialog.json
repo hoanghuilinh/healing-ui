@@ -1,0 +1,102 @@
+{
+ "component": "Alert dialog",
+ "figmaSet": "13966:13808",
+ "rows": [
+  {
+   "id": "horizontal-error",
+   "label": "error, horizontal",
+   "note": "Đã sửa: icon mặc định đổi sang icon đặc như Figma (circle-warning-fill, trước là tam giác nét). Nút chính tone danger. Nút ôm chữ canh phải. Lệch còn lại: khử răng cưa chữ; góc bo ngoài (Figma vẽ phần trắng bo 20, code bo 16 bên trong khung kính bo 20).",
+   "variants": [
+    {
+     "type": "error",
+     "alignment": "horizontal"
+    }
+   ]
+  },
+  {
+   "id": "horizontal-warning",
+   "label": "warning, horizontal",
+   "note": "Đã sửa: icon mặc định đổi sang icon đặc như Figma (triangle-warning-fill). Nút ôm chữ canh phải. Lệch còn lại: khử răng cưa chữ; góc bo ngoài (Figma vẽ phần trắng bo 20, code bo 16 bên trong khung kính bo 20).",
+   "variants": [
+    {
+     "type": "warning",
+     "alignment": "horizontal"
+    }
+   ]
+  },
+  {
+   "id": "horizontal-success",
+   "label": "success, horizontal",
+   "note": "Đã sửa: icon mặc định đổi sang icon đặc như Figma (circle-check-fill). Nút ôm chữ canh phải. Lệch còn lại: khử răng cưa chữ; góc bo ngoài (Figma vẽ phần trắng bo 20, code bo 16 bên trong khung kính bo 20).",
+   "variants": [
+    {
+     "type": "success",
+     "alignment": "horizontal"
+    }
+   ]
+  },
+  {
+   "id": "horizontal-information",
+   "label": "information, horizontal",
+   "note": "Đã sửa: icon mặc định đổi sang icon đặc như Figma (circle-info-fill). Nút ôm chữ canh phải. Lệch còn lại: khử răng cưa chữ; góc bo ngoài (Figma vẽ phần trắng bo 20, code bo 16 bên trong khung kính bo 20).",
+   "variants": [
+    {
+     "type": "information",
+     "alignment": "horizontal"
+    }
+   ]
+  },
+  {
+   "id": "vertical-error",
+   "label": "error, vertical",
+   "note": "Đã sửa: icon mặc định đổi sang icon đặc như Figma (circle-warning-fill, trước là tam giác nét). Nút chính tone danger. Căn giữa, nút rộng hết, nút chính trên. Lệch còn lại: khử răng cưa chữ; góc bo ngoài (Figma vẽ phần trắng bo 20, code bo 16 bên trong khung kính bo 20).",
+   "variants": [
+    {
+     "type": "error",
+     "alignment": "vertical"
+    }
+   ]
+  },
+  {
+   "id": "vertical-warning",
+   "label": "warning, vertical",
+   "note": "Đã sửa: icon mặc định đổi sang icon đặc như Figma (triangle-warning-fill). Căn giữa, nút rộng hết, nút chính trên. Lệch còn lại: khử răng cưa chữ; góc bo ngoài (Figma vẽ phần trắng bo 20, code bo 16 bên trong khung kính bo 20).",
+   "variants": [
+    {
+     "type": "warning",
+     "alignment": "vertical"
+    }
+   ]
+  },
+  {
+   "id": "vertical-success",
+   "label": "success, vertical",
+   "note": "Đã sửa: icon mặc định đổi sang icon đặc như Figma (circle-check-fill). Căn giữa, nút rộng hết, nút chính trên. Lệch còn lại: khử răng cưa chữ; góc bo ngoài (Figma vẽ phần trắng bo 20, code bo 16 bên trong khung kính bo 20).",
+   "variants": [
+    {
+     "type": "success",
+     "alignment": "vertical"
+    }
+   ]
+  },
+  {
+   "id": "vertical-information",
+   "label": "information, vertical",
+   "note": "Đã sửa: icon mặc định đổi sang icon đặc như Figma (circle-info-fill). Căn giữa, nút rộng hết, nút chính trên. Lệch còn lại: khử răng cưa chữ; góc bo ngoài (Figma vẽ phần trắng bo 20, code bo 16 bên trong khung kính bo 20).",
+   "variants": [
+    {
+     "type": "information",
+     "alignment": "vertical"
+    }
+   ]
+  }
+ ],
+ "effects": [
+  {
+   "id": "backdrop-blur",
+   "label": "lớp phủ và khung kính",
+   "note": "Dùng chung DialogContent (đã Stable): lớp phủ blur, khung kính 4 px. Trang so chụp phần trắng bên trong (440) như component Figma; mở hộp thoại ở trang docs để xem blur."
+  }
+ ],
+ "questions": []
+}

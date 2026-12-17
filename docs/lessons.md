@@ -143,3 +143,5 @@ Kinh nghiệm rút ra khi làm Healing UI (Figma sang code), để phiên sau kh
 - Commit Accordion Stable ghi đè cả `docs/mapping/accordion.md` chỉ còn mục mới (mất phần đo, ánh xạ). Khi thêm mục cuối file dùng `>>` hoặc đọc rồi nối; trước commit xem `git diff --stat` cột xoá của file tài liệu: số dòng xoá lớn bất thường là dấu hiệu ghi đè.
 - Stroke Figma vẽ phía trong và thường không chiếm chỗ khi đổi trạng thái (selected 2 px): code vẽ bằng `::after` đè lên thay vì `border-2`, để thẻ không đổi cỡ.
 - Component import component khác (ButtonUtility, Select, icon) thì thêm vào `registryDependencies`, `dependencies` của mục registry.json: `registry:smoke` cài tất cả cùng lúc nên không bắt được thiếu (17/12/2026 tìm thấy 7 mục thiếu).
+- `max-w-none` trong dự án này ra `max-width: 0` (thang spacing có token none): cần bỏ giới hạn thì dùng `max-w-[none]`.
+- Trang duyệt cho component nằm trong popup (Alert dialog): mở sẵn bằng `open`, `initialFocus={false}`, đặt Popup `static` và ẩn lớp phủ để chụp từng hộp thoại theo id.

@@ -28,3 +28,7 @@
 
 - Nội dung và chân dùng chung `DialogContent`, `DialogFooter`: một chỗ sửa khung kính, cỡ.
 - Dưới 768 px chân luôn xếp dọc rộng hết như Dialog (Figma không có biến thể mobile riêng cho Alert dialog).
+
+## Lên Stable (17/12/2026)
+
+Trang so Figma và code (4 type × horizontal, vertical): https://claude.ai/artifact/H9nctRDbJa2Pn3WAV25c42. Đã sửa: icon mặc định là icon đặc như Figma (circle-warning-fill cho error, trước là tam giác nét; triangle-warning-fill, circle-check-fill, circle-info-fill). Lệch còn lại: khử răng cưa chữ. icon-neutral truyền icon riêng (Figma placeholder). Claude tự duyệt theo A13.
