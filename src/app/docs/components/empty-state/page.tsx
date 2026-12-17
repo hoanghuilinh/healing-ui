@@ -116,7 +116,7 @@ export default function EmptyStatePage() {
   return (
     <ComponentDoc
       slug="empty-state"
-      status="Aligned"
+      status="Stable"
       figmaNodeId="1182-317"
       description={
         <p>
