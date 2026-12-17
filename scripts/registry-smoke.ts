@@ -346,6 +346,8 @@ const items: Item[] = JSON.parse(
   readFileSync(join(ROOT, "registry.json"), "utf8")
 ).items
 const ui = items.filter((i) => i.type === "registry:ui")
+// Block (registry:block): cài thêm; file trang đặt theo target (app/<route>/page.tsx) nên next build của dự án thử build luôn.
+const blocks = items.filter((i) => i.type === "registry:block")
 
 if (!existsSync(join(PUBLIC_R, "button.json"))) {
   console.error("registry-smoke: thiếu public/r: chạy pnpm build trước")
@@ -433,7 +435,7 @@ try {
   await run("pnpm", ["install"], app)
   await run(
     join(ROOT, "node_modules", ".bin", "shadcn"),
-    ["add", ...ui.map((i) => `@healing/${i.name}`), "-y", "-c", app],
+    ["add", ...[...ui, ...blocks].map((i) => `@healing/${i.name}`), "-y", "-c", app],
     app
   )
 
@@ -461,7 +463,7 @@ try {
       `registry-smoke: chưa có mẫu render cho ${missing.join(", ")} (thêm vào SAMPLES)`
     )
   console.log(
-    `registry-smoke: đạt, cài và build ${ui.map((i) => i.name).join(", ")}`
+    `registry-smoke: đạt, cài và build ${[...ui, ...blocks].map((i) => i.name).join(", ")}`
   )
   ok = true
 } finally {
