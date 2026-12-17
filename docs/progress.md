@@ -4,10 +4,11 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 
 ## Đang chạy
 
-- Đang gộp chuỗi PR: #118 đến #194 đã merge; #195 Rating gộp main, chờ CI.
+- Đang gộp chuỗi PR: #118 đến #195 đã merge; #196 Button utility, Help icon gộp main, chờ CI.
 
 ## Chuỗi đã xong
 
+- 17/12/2026: #195 Rating Aligned.
 - 17/12/2026: #194 Timeline Aligned.
 - 17/12/2026: #193 Metric lên Stable Aligned.
 - 17/12/2026: #192 Meter lên Stable Aligned.
