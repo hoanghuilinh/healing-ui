@@ -1,0 +1,95 @@
+{
+ "component": "Empty state",
+ "figmaSet": "1182:317",
+ "rows": [
+  {
+   "id": "center-default",
+   "label": "featured-icon, center, default, sm md lg",
+   "note": "Khớp khung 512, chữ rộng 352, khoảng cách media, tiêu đề, mô tả, nút theo size; Featured icon lg (xl ở lg), gray modern. Lệch còn lại: khử răng cưa chữ; bóng viền Featured icon modern đậm hơn rất nhẹ (Featured icon đã Stable).",
+   "variants": [
+    {
+     "size": "sm",
+     "align": "center",
+     "tone": "default"
+    },
+    {
+     "size": "md",
+     "align": "center",
+     "tone": "default"
+    },
+    {
+     "size": "lg",
+     "align": "center",
+     "tone": "default"
+    }
+   ]
+  },
+  {
+   "id": "center-error",
+   "label": "featured-icon, center, error, sm md lg",
+   "note": "Khớp khung 512, chữ rộng 352, khoảng cách media, tiêu đề, mô tả, nút theo size; Featured icon lg (xl ở lg), error soft. Lệch còn lại: khử răng cưa chữ; bóng viền Featured icon modern đậm hơn rất nhẹ (Featured icon đã Stable).",
+   "variants": [
+    {
+     "size": "sm",
+     "align": "center",
+     "tone": "error"
+    },
+    {
+     "size": "md",
+     "align": "center",
+     "tone": "error"
+    },
+    {
+     "size": "lg",
+     "align": "center",
+     "tone": "error"
+    }
+   ]
+  },
+  {
+   "id": "left-default",
+   "label": "featured-icon, left, default, sm md lg",
+   "note": "Khớp khung 512, chữ rộng 352, khoảng cách media, tiêu đề, mô tả, nút theo size; Featured icon lg (xl ở lg), gray modern. Lệch còn lại: khử răng cưa chữ; bóng viền Featured icon modern đậm hơn rất nhẹ (Featured icon đã Stable).",
+   "variants": [
+    {
+     "size": "sm",
+     "align": "left",
+     "tone": "default"
+    },
+    {
+     "size": "md",
+     "align": "left",
+     "tone": "default"
+    },
+    {
+     "size": "lg",
+     "align": "left",
+     "tone": "default"
+    }
+   ]
+  },
+  {
+   "id": "left-error",
+   "label": "featured-icon, left, error, sm md lg",
+   "note": "Khớp khung 512, chữ rộng 352, khoảng cách media, tiêu đề, mô tả, nút theo size; Featured icon lg (xl ở lg), error soft. Lệch còn lại: khử răng cưa chữ; bóng viền Featured icon modern đậm hơn rất nhẹ (Featured icon đã Stable).",
+   "variants": [
+    {
+     "size": "sm",
+     "align": "left",
+     "tone": "error"
+    },
+    {
+     "size": "md",
+     "align": "left",
+     "tone": "error"
+    },
+    {
+     "size": "lg",
+     "align": "left",
+     "tone": "error"
+    }
+   ]
+  }
+ ],
+ "questions": []
+}

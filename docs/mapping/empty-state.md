@@ -24,3 +24,7 @@
 
 - Không có prop `icon` hay `tone`: nội dung media do nơi dùng đặt (Featured icon, ảnh, nhóm avatar), tránh API phình theo 10 kiểu Figma.
 - Chưa làm: pattern (lưới, vòng đồng tâm), illustration, spot-illustration, folder-icon, file-type-icon (cần bộ ảnh minh hoạ trong code).
+
+## Lên Stable (17/12/2026)
+
+Trang so Figma và code (icon=featured-icon: center, left × default, error × sm, md, lg): https://claude.ai/artifact/GGUP6tjDz1eFammKwZG8gV. Khớp, không đổi code. Lệch còn lại: khử răng cưa chữ. icon pattern, illustration, spot-illustration, folder-icon, file-type-icon dùng Asset hình (bảng mapping nhóm Assets, làm sau) đặt trong EmptyStateMedia, không chặn Stable. Claude tự duyệt theo A13.
