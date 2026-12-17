@@ -159,6 +159,10 @@ const SAMPLES: Record<string, { name: string; jsx: string }> = {
     name: "TagInput",
     jsx: '<TagInput aria-label="Nhãn" defaultValue={["a", "b"]} />',
   },
+  resizable: {
+    name: "ResizableHandle, ResizablePanel, ResizablePanelGroup",
+    jsx: '<ResizablePanelGroup><ResizablePanel>A</ResizablePanel><ResizableHandle aria-label="Đổi rộng" /><ResizablePanel>B</ResizablePanel></ResizablePanelGroup>',
+  },
   tag: {
     name: "Tag, TagGroup",
     jsx: '<TagGroup aria-label="Kỹ năng"><Tag>Figma</Tag><Tag count={3}>Thiết kế</Tag></TagGroup>',

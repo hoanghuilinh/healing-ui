@@ -1118,6 +1118,23 @@
       ]
     },
     {
+      "name": "resizable",
+      "type": "registry:ui",
+      "title": "Resizable",
+      "description": "Các vùng đổi kích thước được theo W3C APG Window splitter (không thêm thư viện): ResizablePanelGroup (direction), ResizablePanel (defaultSize, minSize, maxSize, collapsible), ResizableHandle (role separator, kéo, phím).",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/resizable",
+      "files": [
+        {
+          "path": "registry/healing/ui/resizable.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "toggle",
       "type": "registry:ui",
       "title": "Toggle",

@@ -4540,6 +4540,78 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Rating field"
   },
   {
+    "page": "Resizable",
+    "href": "/docs/components/resizable",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Resizable",
+    "href": "/docs/components/resizable",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Resizable",
+    "href": "/docs/components/resizable",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Resizable",
+    "href": "/docs/components/resizable",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Resizable",
+    "href": "/docs/components/resizable",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Resizable",
+    "href": "/docs/components/resizable",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Resizable",
+    "href": "/docs/components/resizable",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Resizable",
+    "href": "/docs/components/resizable",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Resizable",
+    "href": "/docs/components/resizable",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Resizable",
+    "href": "/docs/components/resizable",
+    "id": "horizontal",
+    "title": "Ngang"
+  },
+  {
+    "page": "Resizable",
+    "href": "/docs/components/resizable",
+    "id": "vertical",
+    "title": "Dọc"
+  },
+  {
+    "page": "Resizable",
+    "href": "/docs/components/resizable",
+    "id": "three",
+    "title": "Ba vùng, không núm"
+  },
+  {
     "page": "Scroll area",
     "href": "/docs/components/scroll-area",
     "id": "installation",
