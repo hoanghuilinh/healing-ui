@@ -4,10 +4,11 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 
 ## Đang chạy
 
-- Đang gộp chuỗi PR: #118 đến #174 đã merge; #175 Drawer lên Stable gộp main, chờ CI.
+- Đang gộp chuỗi PR: #118 đến #175 đã merge; #176 Tag lên Stable gộp main, chờ CI.
 
 ## Chuỗi đã xong
 
+- 17/12/2026: #175 Drawer lên Stable Aligned.
 - 17/12/2026: #174 Toast lên Stable Aligned.
 - 17/12/2026: #173 List lên Stable Aligned.
 - 17/12/2026: #172 Breadcrumb lên Stable Aligned.

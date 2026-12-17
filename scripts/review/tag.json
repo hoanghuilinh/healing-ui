@@ -1,0 +1,381 @@
+{
+ "component": "Tag",
+ "figmaSet": "3307:417515",
+ "rows": [
+  {
+   "id": "sm",
+   "label": "size=sm: icon false, dot, country, avatar, icon × action text-only, x-close, count",
+   "note": "Khớp: cao 20, bo 6, padding trái 6, phải 6 (có X hoặc số: 2), khe 4, chữ xs Medium, nút X và ô số 16. Cờ (country) và ảnh avatar là ảnh mẫu khác Figma (code nhận Avatar 2xs hoặc cờ do dự án đưa vào), chỉ so khung. Chấm dot code nhỏ hơn Figma 1px (Dot sm 6). Lệch còn lại: chữ Label rộng hơn 0 đến 1px do khử răng cưa chữ giữa Figma và trình duyệt.",
+   "variants": [
+    {
+     "size": "sm",
+     "icon": "false",
+     "action": "text-only",
+     "state": "default"
+    },
+    {
+     "size": "sm",
+     "icon": "false",
+     "action": "x-close",
+     "state": "default"
+    },
+    {
+     "size": "sm",
+     "icon": "false",
+     "action": "count",
+     "state": "default"
+    },
+    {
+     "size": "sm",
+     "icon": "dot",
+     "action": "text-only",
+     "state": "default"
+    },
+    {
+     "size": "sm",
+     "icon": "dot",
+     "action": "x-close",
+     "state": "default"
+    },
+    {
+     "size": "sm",
+     "icon": "dot",
+     "action": "count",
+     "state": "default"
+    },
+    {
+     "size": "sm",
+     "icon": "country",
+     "action": "text-only",
+     "state": "default"
+    },
+    {
+     "size": "sm",
+     "icon": "country",
+     "action": "x-close",
+     "state": "default"
+    },
+    {
+     "size": "sm",
+     "icon": "country",
+     "action": "count",
+     "state": "default"
+    },
+    {
+     "size": "sm",
+     "icon": "avatar",
+     "action": "text-only",
+     "state": "default"
+    },
+    {
+     "size": "sm",
+     "icon": "avatar",
+     "action": "x-close",
+     "state": "default"
+    },
+    {
+     "size": "sm",
+     "icon": "avatar",
+     "action": "count",
+     "state": "default"
+    },
+    {
+     "size": "sm",
+     "icon": "icon",
+     "action": "text-only",
+     "state": "default"
+    },
+    {
+     "size": "sm",
+     "icon": "icon",
+     "action": "x-close",
+     "state": "default"
+    },
+    {
+     "size": "sm",
+     "icon": "icon",
+     "action": "count",
+     "state": "default"
+    }
+   ]
+  },
+  {
+   "id": "md",
+   "label": "size=md: icon false, dot, country, avatar, icon × action text-only, x-close, count",
+   "note": "Khớp: cao 24, bo 8, padding 8 (có X hoặc số: 4), chữ sm Medium, icon 16 màu fg-quaternary, nút X và ô số 16. Cờ và avatar là ảnh mẫu. Lệch còn lại: chữ Label rộng hơn 0 đến 1px do khử răng cưa chữ giữa Figma và trình duyệt.",
+   "variants": [
+    {
+     "size": "md",
+     "icon": "false",
+     "action": "text-only",
+     "state": "default"
+    },
+    {
+     "size": "md",
+     "icon": "false",
+     "action": "x-close",
+     "state": "default"
+    },
+    {
+     "size": "md",
+     "icon": "false",
+     "action": "count",
+     "state": "default"
+    },
+    {
+     "size": "md",
+     "icon": "dot",
+     "action": "text-only",
+     "state": "default"
+    },
+    {
+     "size": "md",
+     "icon": "dot",
+     "action": "x-close",
+     "state": "default"
+    },
+    {
+     "size": "md",
+     "icon": "dot",
+     "action": "count",
+     "state": "default"
+    },
+    {
+     "size": "md",
+     "icon": "country",
+     "action": "text-only",
+     "state": "default"
+    },
+    {
+     "size": "md",
+     "icon": "country",
+     "action": "x-close",
+     "state": "default"
+    },
+    {
+     "size": "md",
+     "icon": "country",
+     "action": "count",
+     "state": "default"
+    },
+    {
+     "size": "md",
+     "icon": "avatar",
+     "action": "text-only",
+     "state": "default"
+    },
+    {
+     "size": "md",
+     "icon": "avatar",
+     "action": "x-close",
+     "state": "default"
+    },
+    {
+     "size": "md",
+     "icon": "avatar",
+     "action": "count",
+     "state": "default"
+    },
+    {
+     "size": "md",
+     "icon": "icon",
+     "action": "text-only",
+     "state": "default"
+    },
+    {
+     "size": "md",
+     "icon": "icon",
+     "action": "x-close",
+     "state": "default"
+    },
+    {
+     "size": "md",
+     "icon": "icon",
+     "action": "count",
+     "state": "default"
+    }
+   ]
+  },
+  {
+   "id": "lg",
+   "label": "size=lg: icon false, dot, country, avatar, icon × action text-only, x-close, count",
+   "note": "Khớp: cao 28, bo 10, padding 10 (có X hoặc số: 4), avatar lề trái 6, nút X và ô số 20. Cờ và avatar là ảnh mẫu. Lệch còn lại: chữ Label rộng hơn 0 đến 1px do khử răng cưa chữ giữa Figma và trình duyệt.",
+   "variants": [
+    {
+     "size": "lg",
+     "icon": "false",
+     "action": "text-only",
+     "state": "default"
+    },
+    {
+     "size": "lg",
+     "icon": "false",
+     "action": "x-close",
+     "state": "default"
+    },
+    {
+     "size": "lg",
+     "icon": "false",
+     "action": "count",
+     "state": "default"
+    },
+    {
+     "size": "lg",
+     "icon": "dot",
+     "action": "text-only",
+     "state": "default"
+    },
+    {
+     "size": "lg",
+     "icon": "dot",
+     "action": "x-close",
+     "state": "default"
+    },
+    {
+     "size": "lg",
+     "icon": "dot",
+     "action": "count",
+     "state": "default"
+    },
+    {
+     "size": "lg",
+     "icon": "country",
+     "action": "text-only",
+     "state": "default"
+    },
+    {
+     "size": "lg",
+     "icon": "country",
+     "action": "x-close",
+     "state": "default"
+    },
+    {
+     "size": "lg",
+     "icon": "country",
+     "action": "count",
+     "state": "default"
+    },
+    {
+     "size": "lg",
+     "icon": "avatar",
+     "action": "text-only",
+     "state": "default"
+    },
+    {
+     "size": "lg",
+     "icon": "avatar",
+     "action": "x-close",
+     "state": "default"
+    },
+    {
+     "size": "lg",
+     "icon": "avatar",
+     "action": "count",
+     "state": "default"
+    },
+    {
+     "size": "lg",
+     "icon": "icon",
+     "action": "text-only",
+     "state": "default"
+    },
+    {
+     "size": "lg",
+     "icon": "icon",
+     "action": "x-close",
+     "state": "default"
+    },
+    {
+     "size": "lg",
+     "icon": "icon",
+     "action": "count",
+     "state": "default"
+    }
+   ]
+  },
+  {
+   "id": "states",
+   "label": "Mỗi size: hover, focused, disabled, invalid (action x-close)",
+   "note": "Đã sửa: icon cảnh báo invalid ở lg từ 12 thành 16 theo Figma (có test). Khớp: focus vòng focus-ring, disabled nền disabled_subtle chữ disabled, invalid viền, nền, chữ lỗi. Hover: Figma đổi nền cả thẻ, code chỉ đổi nền khi trỏ vào nút X (phần bấm được duy nhất); trang duyệt ép nền hover để so màu. Lệch còn lại: chữ Label rộng hơn 0 đến 1px do khử răng cưa chữ giữa Figma và trình duyệt.",
+   "variants": [
+    {
+     "size": "sm",
+     "icon": "false",
+     "action": "x-close",
+     "state": "hover"
+    },
+    {
+     "size": "sm",
+     "icon": "false",
+     "action": "x-close",
+     "state": "focused"
+    },
+    {
+     "size": "sm",
+     "icon": "false",
+     "action": "x-close",
+     "state": "disabled"
+    },
+    {
+     "size": "sm",
+     "icon": "false",
+     "action": "x-close",
+     "state": "default",
+     "invalid": true
+    },
+    {
+     "size": "md",
+     "icon": "false",
+     "action": "x-close",
+     "state": "hover"
+    },
+    {
+     "size": "md",
+     "icon": "false",
+     "action": "x-close",
+     "state": "focused"
+    },
+    {
+     "size": "md",
+     "icon": "false",
+     "action": "x-close",
+     "state": "disabled"
+    },
+    {
+     "size": "md",
+     "icon": "false",
+     "action": "x-close",
+     "state": "default",
+     "invalid": true
+    },
+    {
+     "size": "lg",
+     "icon": "false",
+     "action": "x-close",
+     "state": "hover"
+    },
+    {
+     "size": "lg",
+     "icon": "false",
+     "action": "x-close",
+     "state": "focused"
+    },
+    {
+     "size": "lg",
+     "icon": "false",
+     "action": "x-close",
+     "state": "disabled"
+    },
+    {
+     "size": "lg",
+     "icon": "false",
+     "action": "x-close",
+     "state": "default",
+     "invalid": true
+    }
+   ]
+  }
+ ],
+ "effects": [],
+ "questions": []
+}

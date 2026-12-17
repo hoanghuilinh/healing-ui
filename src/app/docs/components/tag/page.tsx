@@ -51,7 +51,7 @@ export default function TagPage() {
   return (
     <ComponentDoc
       slug="tag"
-      status="Aligned"
+      status="Stable"
       figmaNodeId="3307-417515"
       description={
         <p>

@@ -145,3 +145,6 @@ Kinh nghiệm rút ra khi làm Healing UI (Figma sang code), để phiên sau kh
 - Component import component khác (ButtonUtility, Select, icon) thì thêm vào `registryDependencies`, `dependencies` của mục registry.json: `registry:smoke` cài tất cả cùng lúc nên không bắt được thiếu (17/12/2026 tìm thấy 7 mục thiếu).
 - `max-w-none` trong dự án này ra `max-width: 0` (thang spacing có token none): cần bỏ giới hạn thì dùng `max-w-[none]`.
 - Trang duyệt cho component nằm trong popup (Alert dialog): mở sẵn bằng `open`, `initialFocus={false}`, đặt Popup `static` và ẩn lớp phủ để chụp từng hộp thoại theo id.
+- Đừng nối `pnpm -s check:rules | tail` trong chuỗi `&&`: ống nuốt mã thoát, lỗi lọt qua (17/12/2026 lọt chữ "#1024"). Chạy riêng hoặc dùng `set -o pipefail`.
+- Heredoc chứa backtick (markdown) phải có dấu nháy: `<<'EOF'`, truyền biến qua env hoặc argv; heredoc không nháy chạy backtick như lệnh và xoá mất chữ.
+- CI đỏ vì "Failed to install browsers" (apt 403 tới packages.microsoft.com) là lỗi hạ tầng: chạy lại job (`gh api -X POST repos/<o>/<r>/actions/jobs/<id>/rerun`), không sửa code.

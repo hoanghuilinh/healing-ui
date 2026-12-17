@@ -10,14 +10,15 @@ import { cn } from "@/registry/healing/lib/utils"
 
 type TagSize = "sm" | "md" | "lg"
 
+// Icon cảnh báo invalid: 12 ở sm, md, 16 ở lg (Figma circle-warning-outline).
 // Cao 20, 24, 28; bo 6, 8, 10; padding trái 6, 8, 10, phải 6, 8, 10 (có nút X hoặc số: 2, 4, 4); chữ xs, sm, sm Medium.
 const SIZE: Record<
   TagSize,
-  { box: string; text: string; padR: string; padRAction: string; padLAvatar: string; icon: string; action: string; maxW: string }
+  { box: string; text: string; padR: string; padRAction: string; padLAvatar: string; icon: string; warn: string; action: string; maxW: string }
 > = {
-  sm: { box: "h-5 rounded-sm py-xxs pl-sm", text: "text-xs", padR: "pr-sm", padRAction: "pr-xxs", padLAvatar: "pl-xxs", icon: "[&>svg]:size-3", action: "size-4 rounded-xs [&>svg]:size-3", maxW: "max-w-40" },
-  md: { box: "h-6 rounded-md py-xxs pl-md", text: "text-sm", padR: "pr-md", padRAction: "pr-xs", padLAvatar: "pl-xs", icon: "[&>svg]:size-4", action: "size-4 rounded-xs [&>svg]:size-3", maxW: "max-w-50" },
-  lg: { box: "h-7 rounded-lg py-xs pl-lg", text: "text-sm", padR: "pr-lg", padRAction: "pr-xs", padLAvatar: "pl-sm", icon: "[&>svg]:size-4", action: "size-5 rounded-sm [&>svg]:size-4", maxW: "max-w-50" },
+  sm: { box: "h-5 rounded-sm py-xxs pl-sm", text: "text-xs", padR: "pr-sm", padRAction: "pr-xxs", padLAvatar: "pl-xxs", icon: "[&>svg]:size-3", warn: "[&>svg]:size-3", action: "size-4 rounded-xs [&>svg]:size-3", maxW: "max-w-40" },
+  md: { box: "h-6 rounded-md py-xxs pl-md", text: "text-sm", padR: "pr-md", padRAction: "pr-xs", padLAvatar: "pl-xs", icon: "[&>svg]:size-4", warn: "[&>svg]:size-3", action: "size-4 rounded-xs [&>svg]:size-3", maxW: "max-w-50" },
+  lg: { box: "h-7 rounded-lg py-xs pl-lg", text: "text-sm", padR: "pr-lg", padRAction: "pr-xs", padLAvatar: "pl-sm", icon: "[&>svg]:size-4", warn: "[&>svg]:size-4", action: "size-5 rounded-sm [&>svg]:size-4", maxW: "max-w-50" },
 }
 
 type TagProps = Omit<React.ComponentProps<"span">, "children"> & {
@@ -89,7 +90,7 @@ function Tag({
       {...props}
     >
       {invalid && !disabled ? (
-        <span aria-hidden className="flex shrink-0 text-(--color-fg-error-secondary) [&>svg]:size-3">
+        <span aria-hidden className={cn("flex shrink-0 text-(--color-fg-error-secondary)", s.warn)}>
           <CircleWarningIcon />
         </span>
       ) : null}
