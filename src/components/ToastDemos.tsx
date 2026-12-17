@@ -4,6 +4,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/registry/healing/ui/avata
 import { Button } from "@/registry/healing/ui/button"
 import {
   NotificationView,
+  SnackbarView,
   toast,
   Toaster,
   ToastView,
@@ -55,6 +56,9 @@ function ToastTriggers() {
       >
         Notification
       </Button>
+      <Button hierarchy="secondary" onClick={() => toast.snackbar("Đã xoá 1 thư", { action: { label: "Undo", onClick: () => toast.snackbar("Đã khôi phục") } })}>
+        Snackbar
+      </Button>
     </div>
   )
 }
@@ -69,6 +73,11 @@ function StaticNotification(props: Omit<NotificationViewProps, "onClose">) {
   return <NotificationView {...props} onClose={() => {}} />
 }
 
+/** Snackbar vẽ tĩnh cho phần ví dụ. */
+function StaticSnackbar({ closable, actionLabel, message }: { closable?: boolean; actionLabel?: string; message: string }) {
+  return <SnackbarView message={message} action={actionLabel ? { label: actionLabel } : undefined} onClose={closable ? () => {} : undefined} />
+}
+
 /** Avatar mẫu cho notification type avatar (trang server không tạo được element client). */
 function DemoAvatar() {
   return (
@@ -79,4 +88,4 @@ function DemoAvatar() {
   )
 }
 
-export { DemoAvatar, StaticNotification, StaticToast, ToastTriggers }
+export { DemoAvatar, StaticNotification, StaticSnackbar, StaticToast, ToastTriggers }
