@@ -29,3 +29,9 @@
 - Tên List thay Item (luật tên 2: M3, Ant, HIG gọi List; "Item" quá chung khi tìm).
 - Không có variant outline, muted của shadcn Item: Figma đặt List item trong Card.
 - Chưa làm: Content label (17187:320), Cell (iOS).
+
+## Lên Stable (17/12/2026)
+
+Claude tự duyệt theo A13. Trang so Figma và code 5 hàng (one, two × sm, md, mỗi hàng 6 trạng thái; showValue, showActions): https://claude.ai/artifact/DZf8jGkDcgvtz7z4L5k5pt
+
+- Không đổi code: khớp cao, padding, khe, icon, màu từng trạng thái. Lệch còn lại: ô cờ placeholder vẽ lại bằng CSS ở trang duyệt, khử răng cưa chữ.

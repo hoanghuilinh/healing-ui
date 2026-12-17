@@ -1,0 +1,206 @@
+{
+ "component": "List",
+ "figmaSet": "15672:121",
+ "rows": [
+  {
+   "id": "one-sm",
+   "label": "lines=one, size=sm: default, hover, focused, active, selected, disabled",
+   "note": "Khớp từng dòng: cao 40, padding 6/10, khe 10, icon đầu 16, chevron 20, hover bg-primary_hover, active bg-primary_pressed, focused vòng focus, selected nền bg-selected chữ brand Semibold, disabled chữ và icon disabled. Lệch còn lại: ô cờ placeholder vẽ lại bằng CSS (Figma là icon placeholder), khử răng cưa chữ.",
+   "variants": [
+    {
+     "lines": "one",
+     "size": "sm",
+     "selected": "false",
+     "state": "default"
+    },
+    {
+     "lines": "one",
+     "size": "sm",
+     "selected": "false",
+     "state": "hover"
+    },
+    {
+     "lines": "one",
+     "size": "sm",
+     "selected": "false",
+     "state": "focused"
+    },
+    {
+     "lines": "one",
+     "size": "sm",
+     "selected": "false",
+     "state": "active"
+    },
+    {
+     "lines": "one",
+     "size": "sm",
+     "selected": "true",
+     "state": "default"
+    },
+    {
+     "lines": "one",
+     "size": "sm",
+     "selected": "false",
+     "state": "disabled"
+    }
+   ]
+  },
+  {
+   "id": "one-md",
+   "label": "lines=one, size=md: default, hover, focused, active, selected, disabled",
+   "note": "Khớp từng dòng: cao 48, padding 8/10, khe 10, icon đầu 20, chevron 20, hover bg-primary_hover, active bg-primary_pressed, focused vòng focus, selected nền bg-selected chữ brand Semibold, disabled chữ và icon disabled. Lệch còn lại: ô cờ placeholder vẽ lại bằng CSS (Figma là icon placeholder), khử răng cưa chữ.",
+   "variants": [
+    {
+     "lines": "one",
+     "size": "md",
+     "selected": "false",
+     "state": "default"
+    },
+    {
+     "lines": "one",
+     "size": "md",
+     "selected": "false",
+     "state": "hover"
+    },
+    {
+     "lines": "one",
+     "size": "md",
+     "selected": "false",
+     "state": "focused"
+    },
+    {
+     "lines": "one",
+     "size": "md",
+     "selected": "false",
+     "state": "active"
+    },
+    {
+     "lines": "one",
+     "size": "md",
+     "selected": "true",
+     "state": "default"
+    },
+    {
+     "lines": "one",
+     "size": "md",
+     "selected": "false",
+     "state": "disabled"
+    }
+   ]
+  },
+  {
+   "id": "two-sm",
+   "label": "lines=two, size=sm: default, hover, focused, active, selected, disabled",
+   "note": "Khớp từng dòng: cao 50, padding 6/10, khe 10, icon đầu 16, chevron 20, hover bg-primary_hover, active bg-primary_pressed, focused vòng focus, selected nền bg-selected chữ brand Semibold, disabled chữ và icon disabled. Lệch còn lại: ô cờ placeholder vẽ lại bằng CSS (Figma là icon placeholder), khử răng cưa chữ. Mô tả xs text-tertiary cách tiêu đề 2.",
+   "variants": [
+    {
+     "lines": "two",
+     "size": "sm",
+     "selected": "false",
+     "state": "default"
+    },
+    {
+     "lines": "two",
+     "size": "sm",
+     "selected": "false",
+     "state": "hover"
+    },
+    {
+     "lines": "two",
+     "size": "sm",
+     "selected": "false",
+     "state": "focused"
+    },
+    {
+     "lines": "two",
+     "size": "sm",
+     "selected": "false",
+     "state": "active"
+    },
+    {
+     "lines": "two",
+     "size": "sm",
+     "selected": "true",
+     "state": "default"
+    },
+    {
+     "lines": "two",
+     "size": "sm",
+     "selected": "false",
+     "state": "disabled"
+    }
+   ]
+  },
+  {
+   "id": "two-md",
+   "label": "lines=two, size=md: default, hover, focused, active, selected, disabled",
+   "note": "Khớp từng dòng: cao 62, padding 8/10, khe 10, icon đầu 20, chevron 20, hover bg-primary_hover, active bg-primary_pressed, focused vòng focus, selected nền bg-selected chữ brand Semibold, disabled chữ và icon disabled. Lệch còn lại: ô cờ placeholder vẽ lại bằng CSS (Figma là icon placeholder), khử răng cưa chữ. Mô tả sm text-tertiary cách tiêu đề 2.",
+   "variants": [
+    {
+     "lines": "two",
+     "size": "md",
+     "selected": "false",
+     "state": "default"
+    },
+    {
+     "lines": "two",
+     "size": "md",
+     "selected": "false",
+     "state": "hover"
+    },
+    {
+     "lines": "two",
+     "size": "md",
+     "selected": "false",
+     "state": "focused"
+    },
+    {
+     "lines": "two",
+     "size": "md",
+     "selected": "false",
+     "state": "active"
+    },
+    {
+     "lines": "two",
+     "size": "md",
+     "selected": "true",
+     "state": "default"
+    },
+    {
+     "lines": "two",
+     "size": "md",
+     "selected": "false",
+     "state": "disabled"
+    }
+   ]
+  },
+  {
+   "id": "extras",
+   "label": "showValue, showActions (sm, md)",
+   "note": "Khớp: Value text-tertiary đứng trước chevron; hành động là Icon button tertiary 2xs (sm) và xs (md), khe 4, không có chevron.",
+   "variants": [
+    {
+     "lines": "one",
+     "size": "sm",
+     "extra": "value"
+    },
+    {
+     "lines": "one",
+     "size": "sm",
+     "extra": "actions"
+    },
+    {
+     "lines": "one",
+     "size": "md",
+     "extra": "value"
+    },
+    {
+     "lines": "one",
+     "size": "md",
+     "extra": "actions"
+    }
+   ]
+  }
+ ],
+ "questions": []
+}

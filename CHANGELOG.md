@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 17/12/2026
 
+- **List** Stable (trang so Figma và code 5 hàng, Claude tự duyệt theo A13): không đổi code. Từ đây mọi thay đổi ghi ở đây.
 - **Breadcrumb** Stable (trang so Figma và code 4 hàng, Claude tự duyệt theo A13): thêm `BreadcrumbDropdown` (cấp đổi tại chỗ bằng Menu, Figma account-dropdowns); text-with-line cao 36 (kẻ vẽ phía trong); BreadcrumbBack cao 20 và theo type button. Từ đây mọi thay đổi ghi ở đây.
 - **Combobox** Stable (trang so Figma và code 5 hàng, Claude tự duyệt theo A13): khoảng icon và chữ trong ô 12 còn 8, icon cỡ sm 16 như Figma; ComboboxChips thêm prop `shortcut`. Từ đây mọi thay đổi ghi ở đây.
 - **Context menu** Stable (trang so Figma và code 2 hàng, Claude tự duyệt theo A13): không đổi code. Từ đây mọi thay đổi ghi ở đây.
