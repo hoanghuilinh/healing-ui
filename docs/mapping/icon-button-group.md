@@ -47,3 +47,7 @@
 - `<div role="group" aria-label>`; hướng ghi ở `data-orientation` (không dùng `aria-orientation`: không hợp lệ với role group).
 - Mỗi mục là `<button aria-label={accessibleLabel}>`; Tab đi qua từng mục theo thứ tự hiển thị (không gộp thành roving tabindex vì đây không phải toolbar có phím mũi tên; nếu cần thanh công cụ thật thì dùng Toolbar sau).
 - glass, overlay: khi người dùng bật Giảm trong suốt (`prefers-reduced-transparency`), docs khuyên dùng secondary.
+
+## Lên Stable (17/12/2026)
+
+Trang so Figma và code 2 hàng (ngang, dọc; 5 hierarchy): https://claude.ai/artifact/Ppon3UdmafGGDDqERAzK9V. Lần chụp đầu: viên glass, overlay, overlay-light trong Figma còn lớp sáng gradient (trắng 30%, 20% xuống 0 ở 45%) và viền trắng gradient cũ, kiểu đã bỏ ở Icon button từ CS-018 (FB-23). Figma CS-116 đổi 6 biến thể sang fill, viền như Icon button cùng hierarchy (glass: alpha-white-80, viền border-image; overlay: bg-overlay-control, viền Gradient/overlay-border), thêm dòng Code. Sau đó khớp; code không đổi. Blur nền xem ở mục On media. Claude tự duyệt theo A13.
