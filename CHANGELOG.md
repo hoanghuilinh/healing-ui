@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 18/12/2026
 
+- **Color picker popover** (mới): `ColorPickerPopover` (Figma Color picker dropdown): nút mở swatch-sm, swatch-md, button, link, select rồi bảng Color picker thả xuống; tên đọc gồm nhãn và màu.
 - **List**: `ListItem` thêm `leadingActions`, `trailingActions` và phần con `ListSwipeAction` (Figma Cell swipe actions): vuốt dòng lộ nút 72 (gray, brand, danger); Tab vào nút thì dòng tự mở, Esc đóng.
 - **Attachment** (mới): `Attachments`, `Attachment` (Figma Prompt attachment): tệp đính kèm trong Prompt input hoặc tin đã gửi; type file, image; nút gỡ có tên.
 - **Page header** (mới): `PageHeader`, `SectionHeader` (Figma Page header, Section header): tiêu đề trang (h1) và đầu khối (h2) với mô tả, nút, breadcrumb, avatar, menu, tabs.
