@@ -559,3 +559,11 @@ export const FAB_SHADCN_MAP: readonly ShadcnMapRow[] = [
 export const SEARCH_BAR_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ['<InputGroup><InputGroupAddon><SearchIcon /></InputGroupAddon><InputGroupInput type="search" /></InputGroup>', '<SearchBar platform="ios" />', "dáng iOS, Android theo Figma; Cancel, mũi tên, mic, nút xoá có sẵn"],
 ]
+
+export const PROMPT_INPUT_SHADCN_MAP: readonly ShadcnMapRow[] = [
+  ["<PromptInput onSubmit>", "<PromptInput onSubmit layout variant size>", "layout, 4 style, 2 cỡ theo Figma"],
+  ["<PromptInputTextarea />", "<PromptInputTextarea />", "Enter gửi, Shift+Enter xuống dòng"],
+  ["<PromptInputToolbar><PromptInputTools>", "<PromptInputFooter><PromptInputTools>", "Footer theo Figma"],
+  ["<PromptInputSubmit status>", '<PromptInputSubmit status="ready | streaming" onStop>', "Send, Stop theo Figma"],
+  ["<PromptInputButton>", "<PromptInputButton icon accessibleLabel>", "Icon button tertiary; thêm AttachButton, Dictation"],
+]
