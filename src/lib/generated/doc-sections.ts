@@ -4948,6 +4948,72 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Rating field"
   },
   {
+    "page": "Requirement list",
+    "href": "/docs/components/requirement-list",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Requirement list",
+    "href": "/docs/components/requirement-list",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Requirement list",
+    "href": "/docs/components/requirement-list",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Requirement list",
+    "href": "/docs/components/requirement-list",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Requirement list",
+    "href": "/docs/components/requirement-list",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Requirement list",
+    "href": "/docs/components/requirement-list",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Requirement list",
+    "href": "/docs/components/requirement-list",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Requirement list",
+    "href": "/docs/components/requirement-list",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Requirement list",
+    "href": "/docs/components/requirement-list",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Requirement list",
+    "href": "/docs/components/requirement-list",
+    "id": "password",
+    "title": "Mật khẩu mới"
+  },
+  {
+    "page": "Requirement list",
+    "href": "/docs/components/requirement-list",
+    "id": "sizes",
+    "title": "Size và trạng thái"
+  },
+  {
     "page": "Resizable",
     "href": "/docs/components/resizable",
     "id": "installation",
