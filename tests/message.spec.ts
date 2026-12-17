@@ -1,0 +1,35 @@
+import { expect, test } from "@playwright/test"
+
+test("Message: số đo Figma, góc vuông phía người gửi, trạng thái, thao tác khi focus", async ({ page }) => {
+  await page.goto("/docs/components/message")
+  const log = page.getByRole("log", { name: "Kênh thiết kế" })
+  const received = log.getByRole("article").first()
+  const geo = await received.evaluate((el) => {
+    const q = (s: string) => el.querySelector(s) as HTMLElement
+    const av = q("[data-slot=message-avatar]").getBoundingClientRect()
+    const body = q("[data-slot=message-body]")
+    const cs = getComputedStyle(body)
+    return {
+      av: av.width,
+      gap: Math.round(q("[data-slot=message-content]").getBoundingClientRect().left - av.right),
+      header: q("[data-slot=message-header]").getBoundingClientRect().height,
+      pad: [cs.paddingTop, cs.paddingLeft],
+      radius: [cs.borderTopLeftRadius, cs.borderTopRightRadius],
+    }
+  })
+  expect(geo).toEqual({ av: 32, gap: 12, header: 20, pad: ["8px", "12px"], radius: ["0px", "8px"] })
+
+  const sent = log.getByRole("article", { name: "Bạn" })
+  expect(await sent.locator("[data-slot=message-body]").evaluate((el) => getComputedStyle(el).borderTopRightRadius)).toBe("0px")
+  await expect(sent.getByRole("img", { name: "Đã xem" })).toBeVisible()
+  await expect(sent.locator("blockquote")).toContainText("Màn hình thanh toán")
+
+  // Cụm thao tác ẩn, hiện khi focus vào trong tin (bàn phím), cao 32.
+  const anchor = sent.locator("[data-slot=message-actions-anchor]")
+  await expect(anchor).toHaveCSS("opacity", "0")
+  await sent.getByRole("button", { name: "Trả lời" }).focus()
+  await expect(anchor).toHaveCSS("opacity", "1")
+  expect(await anchor.locator("[data-slot=message-actions]").evaluate((el) => el.getBoundingClientRect().height)).toBe(32)
+
+  await expect(log.getByRole("status", { name: "Đang soạn tin" })).toBeVisible()
+})

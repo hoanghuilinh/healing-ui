@@ -3946,6 +3946,72 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Size md"
   },
   {
+    "page": "Message",
+    "href": "/docs/components/message",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Message",
+    "href": "/docs/components/message",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Message",
+    "href": "/docs/components/message",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Message",
+    "href": "/docs/components/message",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Message",
+    "href": "/docs/components/message",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Message",
+    "href": "/docs/components/message",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Message",
+    "href": "/docs/components/message",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Message",
+    "href": "/docs/components/message",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Message",
+    "href": "/docs/components/message",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Message",
+    "href": "/docs/components/message",
+    "id": "thread",
+    "title": "Luồng tin"
+  },
+  {
+    "page": "Message",
+    "href": "/docs/components/message",
+    "id": "status",
+    "title": "Trạng thái gửi"
+  },
+  {
     "page": "Meter",
     "href": "/docs/components/meter",
     "id": "installation",

@@ -511,3 +511,7 @@ export const CARD_SHADCN_MAP: readonly ShadcnMapRow[] = [
 export const BUBBLE_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ['<div className="rounded-2xl bg-muted px-3 py-2">…</div> (tự dựng)', "<BubbleGroup><Bubble>…</Bubble></BubbleGroup>", "shadcn không có; bong bóng, vị trí trong chuỗi, cảm xúc theo Figma Bubble"],
 ]
+
+export const MESSAGE_SHADCN_MAP: readonly ShadcnMapRow[] = [
+  ['<div className="flex gap-3"><Avatar />…</div> (tự dựng)', '<Message name time avatar>…</Message>', "shadcn không có; tin dạng dòng theo Figma Message"],
+]
