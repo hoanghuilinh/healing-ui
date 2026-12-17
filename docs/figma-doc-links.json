@@ -106,6 +106,7 @@
     { "id": "15672:121", "name": "List item", "path": "/docs/components/list" },
     { "id": "15679:93", "name": "Cell", "path": "/docs/components/list" },
     { "id": "1267:132397", "name": "Log in page", "path": "/blocks" },
+    { "id": "1277:1029", "name": "Sign up page", "path": "/blocks" },
     { "id": "1269:1186", "name": "Forgot password page", "path": "/blocks" },
     { "id": "1269:2058", "name": "Email verification page", "path": "/blocks" },
     { "id": "17019:197", "name": "Cell swipe actions", "path": "/docs/components/list" },

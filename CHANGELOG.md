@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 18/12/2026
 
+- **Blocks**: thêm `sign-up-01` (Figma Sign up page, simple); form của `log-in-01` đổi tên thành `AuthForm` (`components/auth-form.tsx`, prop `defaultMode`) và tab Sign up có điều kiện mật khẩu.
 - **Blocks**: thêm `email-verification-01` (Figma Email verification page): kiểm tra hộp thư, nhập mã 4 số bằng InputOTP (lỗi khi thiếu số), đã xác minh.
 - **Blocks**: thêm `forgot-password-01` (Figma Forgot password page, step 1 đến 4): nhập email, kiểm tra hộp thư, đặt mật khẩu mới có điều kiện (RequirementList), thành công; focus về tiêu đề mỗi bước.
 - **Blocks** (mới, giai đoạn 5): trang `/blocks` (xem trước theo bề ngang, xem mã, lệnh cài) và block đầu tiên `log-in-01` (Figma Log in page, type simple): `npx shadcn add @healing/log-in-01`.

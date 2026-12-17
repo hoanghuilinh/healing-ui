@@ -10,12 +10,14 @@ import { Field, FieldLabel } from "@/registry/healing/ui/field"
 import { Input } from "@/registry/healing/ui/input"
 import { Link } from "@/registry/healing/ui/link"
 import { PasswordInput } from "@/registry/healing/ui/password-input"
+import { RequirementItem, RequirementList } from "@/registry/healing/ui/requirement-list"
 import { SocialButton, SocialButtonGroup } from "@/registry/healing/ui/social-button"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/registry/healing/ui/tabs"
 
-// Block Log in 01 theo Figma Log in page 1267:132397, type simple: cột 360 giữa trang; đầu trang (logo 32, tiêu đề,
-// mô tả, Tabs track-compact Sign up · Log in) cách nhau 24; form ô lg cách nhau 20; hàng Remember · Forgot password;
-// nút lg và nhóm nút mạng xã hội cách nhau 16; dòng chuyển tab cuối. Tab Sign up dùng chung khung (Figma Sign up page simple).
+// Form đăng nhập và đăng ký dùng chung cho block log-in-01 (Figma Log in page 1267:132397, type simple) và sign-up-01
+// (Figma Sign up page 1277:1029, type simple): cột 360 giữa trang; đầu trang (logo 32, tiêu đề, mô tả, Tabs track-compact
+// Sign up · Log in) cách nhau 24; form ô lg cách nhau 20; hàng Remember · Forgot password (đăng nhập) hoặc điều kiện mật khẩu
+// (đăng ký); nút lg và nhóm nút mạng xã hội cách nhau 16; dòng chuyển tab cuối.
 
 const COPY = {
   login: {
@@ -38,8 +40,13 @@ const COPY = {
 
 type Mode = keyof typeof COPY
 
-export function LogInForm({ className, ...props }: React.ComponentProps<"div">) {
-  const [mode, setMode] = React.useState<Mode>("login")
+const SPECIAL = /[^A-Za-z0-9]/
+
+export function AuthForm({ defaultMode = "login", className, ...props }: React.ComponentProps<"div"> & { defaultMode?: Mode }) {
+  const [mode, setMode] = React.useState<Mode>(defaultMode)
+  const [newPassword, setNewPassword] = React.useState("")
+  const longEnough = newPassword.length >= 8
+  const special = SPECIAL.test(newPassword)
   const copy = COPY[mode]
   const id = React.useId()
   const onSubmit = (event: React.FormEvent<HTMLFormElement>) => {
@@ -122,9 +129,20 @@ export function LogInForm({ className, ...props }: React.ComponentProps<"div">) 
                   placeholder="Create a password"
                   autoComplete="new-password"
                   toggleLabel="Show password"
+                  aria-describedby={`${id}-rules`}
+                  value={newPassword}
+                  onChange={(e) => setNewPassword(e.target.value)}
                   required
                 />
               </Field>
+              <RequirementList id={`${id}-rules`} size="md" className="gap-xl">
+                <RequirementItem status={longEnough ? "met" : "pending"} statusLabel={longEnough ? "met" : "not met"}>
+                  Must be at least 8 characters
+                </RequirementItem>
+                <RequirementItem status={special ? "met" : "pending"} statusLabel={special ? "met" : "not met"}>
+                  Must contain one special character
+                </RequirementItem>
+              </RequirementList>
             </div>
             <div className="flex flex-col gap-2xl">
               <Button type="submit" size="lg" className="w-full">
