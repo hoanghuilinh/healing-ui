@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 17/12/2026
 
+- **Choice card** Stable (trang so Radio card và Checkbox card, Claude tự duyệt theo A13): rê chuột lên thẻ thì control cũng hover như Figma. Từ đây mọi thay đổi ghi ở đây.
 - **Command menu** Stable (trang so Figma và code, Claude tự duyệt theo A13): ô tìm và kẻ nhóm vẽ phía trong, mục cách 4, danh sách cao tối đa 424, phần trống đệm như Figma; FB-78. Từ đây mọi thay đổi ghi ở đây.
 - **Menubar** Stable (trang so Menubar và Menubar item, Claude tự duyệt theo A13): khớp, không đổi code. Từ đây mọi thay đổi ghi ở đây.
 - **Button utility** và Help icon Stable (trang so Figma và code, Claude tự duyệt theo A13): khớp từng pixel, không đổi code. Từ đây mọi thay đổi ghi ở đây.

@@ -49,7 +49,16 @@ function ChoiceCard({
   const { inRoot } = React.useContext(FieldContext)
   const position = controlPosition ?? (icon ? "end" : "start")
   const ctrl = (
-    <span data-slot="choice-card-control" className={cn("relative z-10 flex shrink-0", size === "md" ? "min-h-6" : "min-h-5", "items-center")}>
+    <span
+      data-slot="choice-card-control"
+      className={cn(
+        "relative z-10 flex shrink-0 items-center",
+        size === "md" ? "min-h-6" : "min-h-5",
+        // Rê chuột lên thẻ thì control cũng hiện hover (Figma Radio card, Checkbox card state=hover).
+        "group-hover/choice-card:[&>:not([data-checked]):not([data-disabled]):not([aria-invalid])]:inset-ring-(--color-border-control-hover)",
+        "group-hover/choice-card:[&>[data-checked]:not([data-disabled]):not([aria-invalid])]:bg-brand-control-hover"
+      )}
+    >
       {React.isValidElement<{ size?: string }>(control) && control.props.size === undefined
         ? React.cloneElement(control, { size: size === "md" ? "md" : "sm" })
         : control}
@@ -61,7 +70,7 @@ function ChoiceCard({
       data-size={size}
       size={size}
       className={cn(
-        "relative isolate items-start rounded-xl bg-primary p-2xl transition-[box-shadow,background-color] duration-100 motion-reduce:transition-none",
+        "group/choice-card relative isolate items-start rounded-xl bg-primary p-2xl transition-[box-shadow,background-color] duration-100 motion-reduce:transition-none",
         "inset-ring inset-ring-(--color-border-secondary)",
         "has-data-checked:inset-ring-2 has-data-checked:inset-ring-(--color-border-brand)",
         "has-focus-visible:shadow-focus-ring",

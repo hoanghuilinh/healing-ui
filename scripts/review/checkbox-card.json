@@ -1,0 +1,48 @@
+{
+ "component": "Checkbox card",
+ "figmaSet": "16799:809",
+ "rows": [
+  {
+   "id": "checkbox-sm",
+   "label": "checkbox sm: chưa chọn, đã chọn",
+   "note": "Khớp như Radio card sm.",
+   "variants": [
+    {
+     "checked": "false",
+     "size": "sm",
+     "state": "default",
+     "type": "checkbox",
+     "breakpoint": "desktop"
+    },
+    {
+     "checked": "true",
+     "size": "sm",
+     "state": "default",
+     "type": "checkbox",
+     "breakpoint": "desktop"
+    }
+   ]
+  },
+  {
+   "id": "checkbox-md",
+   "label": "checkbox md: chưa chọn, đã chọn",
+   "note": "Khớp như Radio card md; checkbox đã chọn nền brand.",
+   "variants": [
+    {
+     "checked": "false",
+     "size": "md",
+     "state": "default",
+     "type": "checkbox",
+     "breakpoint": "desktop"
+    },
+    {
+     "checked": "true",
+     "size": "md",
+     "state": "default",
+     "type": "checkbox",
+     "breakpoint": "desktop"
+    }
+   ]
+  }
+ ]
+}

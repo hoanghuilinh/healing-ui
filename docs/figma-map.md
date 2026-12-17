@@ -130,8 +130,8 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 |---|---|---|---|---|---|---|---|---|
 | 3 | Checkbox | [1097:63652](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1097-63652) | registry/healing/ui/checkbox.tsx | Xong ([bảng](mapping/checkbox.md)) | Xong (CS-050: dòng Code) | Xong | Stable | Chỉ là ô; text=true là Field ngang, controlPosition trailing là thứ tự con. Không có prop state. Nhóm: FieldSet (CheckboxGroup làm sau, P1) |
 | 3 | Checkbox group | [17010:1050](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17010-1050) | registry/healing/ui/checkbox-group.tsx | Xong ([bảng](mapping/checkbox-group.md)) | Xong (CS-051: dòng Code) | Xong | Stable | Mỗi lựa chọn là FieldItem (Field.Item); invalid, disabled ở nhóm áp cho mọi ô; orientation responsive, ô Chọn tất cả (allValues, parent) |
-| 3 | Checkbox card group | [16799:810](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=16799-810) | registry/healing/ui/checkbox-group.tsx | Xong ([bảng](mapping/choice-card.md)) | Xong (CS-092: dòng Code) | Xong | Aligned | CheckboxGroup có sẵn chứa ChoiceCard |
-| 3 | Checkbox card | [16799:809](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=16799-809) | registry/healing/ui/choice-card.tsx | Xong ([bảng](mapping/choice-card.md)) | Xong (CS-092: dòng Code) | Xong | Aligned | ChoiceCard control={<Checkbox />}; type là prop icon; icon-card chưa làm |
+| 3 | Checkbox card group | [16799:810](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=16799-810) | registry/healing/ui/checkbox-group.tsx | Xong ([bảng](mapping/choice-card.md)) | Xong (CS-092: dòng Code) | Xong | Stable | CheckboxGroup có sẵn chứa ChoiceCard |
+| 3 | Checkbox card | [16799:809](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=16799-809) | registry/healing/ui/choice-card.tsx | Xong ([bảng](mapping/choice-card.md)) | Xong (CS-092: dòng Code) | Xong | Stable | ChoiceCard control={<Checkbox />}; type là prop icon; icon-card chưa làm |
 
 ### Trang Radio group ([122:3484](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=122-3484)) (page đổi tên từ Radio, CS-034)
 
@@ -139,8 +139,8 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 |---|---|---|---|---|---|---|---|---|
 | 3 | Radio | [16736:120066](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=16736-120066) | registry/healing/ui/radio-group.tsx (`RadioGroupItem`) | Xong ([bảng](mapping/radio-group.md)) | Xong (CS-052: dòng Code) | Xong | Stable | Chỉ là vòng tròn; text=true là FieldItem với FieldLabel, FieldContent |
 | 3 | Radio group | [17010:4043](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17010-4043) | registry/healing/ui/radio-group.tsx | Xong ([bảng](mapping/radio-group.md)) | Xong (CS-052: dòng Code) | Xong | Stable | Cùng khuôn Checkbox group; invalid, disabled ở nhóm áp cho mọi mục; thêm responsive |
-| 3 | Radio card group | [1142:87213](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1142-87213) | registry/healing/ui/radio-group.tsx | Xong ([bảng](mapping/choice-card.md)) | Xong (CS-092: dòng Code) | Xong | Aligned | RadioGroup có sẵn chứa ChoiceCard |
-| 3 | Choice card | [124:2838](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=124-2838) | registry/healing/ui/choice-card.tsx | Xong ([bảng](mapping/choice-card.md)) | Xong (CS-092: dòng Code) | Xong | Aligned | Figma: Radio card. ChoiceCard control={<RadioGroupItem />}; icon-card, media chưa làm |
+| 3 | Radio card group | [1142:87213](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1142-87213) | registry/healing/ui/radio-group.tsx | Xong ([bảng](mapping/choice-card.md)) | Xong (CS-092: dòng Code) | Xong | Stable | RadioGroup có sẵn chứa ChoiceCard |
+| 3 | Choice card | [124:2838](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=124-2838) | registry/healing/ui/choice-card.tsx | Xong ([bảng](mapping/choice-card.md)) | Xong (CS-092: dòng Code) | Xong | Stable | Figma: Radio card. ChoiceCard control={<RadioGroupItem />}; icon-card, media chưa làm; trang so https://claude.ai/artifact/TSDbzsX6HKSp2hUq2dKZAt |
 
 ### Trang Switch ([1102:4631](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1102-4631))
 
