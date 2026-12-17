@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 17/12/2026
 
+- **Collapsible** Stable (Figma không có set, kiểm bằng test hành vi; Claude tự duyệt theo A13): không đổi code, thêm test aria-controls và trượt chiều cao. Từ đây mọi thay đổi ghi ở đây.
 - **Pagination** Stable (trang so Figma và code 16 hàng, Claude tự duyệt theo A13): thêm kiểu nhóm nút liền (`PaginationContent variant="group"`), prop `icon`, `showIcon`, `size` cho nút, `PaginationDetails kind`; First, Last chevron đôi; hover ô hiện tại brand, neutral; Link có gạch chân. Từ đây mọi thay đổi ghi ở đây.
 - **Tag** Stable (trang so Figma và code 4 hàng, Claude tự duyệt theo A13): icon cảnh báo invalid ở lg 16 như Figma. Từ đây mọi thay đổi ghi ở đây.
 - **Drawer** Stable (trang so Figma và code 4 hàng, Claude tự duyệt theo A13): DrawerHeader thêm `icon`, `onBack`, `backLabel`, `actions`; thêm `DrawerHeaderIcon`, `DrawerTitle badge`, `DrawerFooterLeading`, `DrawerPanel` (Figma type inline). Header, footer cao đúng Figma (kẻ vẽ phía trong). Từ đây mọi thay đổi ghi ở đây.

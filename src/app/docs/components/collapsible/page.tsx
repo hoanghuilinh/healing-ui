@@ -50,7 +50,7 @@ export default function CollapsiblePage() {
   return (
     <ComponentDoc
       slug="collapsible"
-      status="Aligned"
+      status="Stable"
       description={
         <p>
           Một nút mở, đóng một vùng nội dung ngay dưới nó (Disclosure theo APG). Là nền cho Accordion, Sidebar, Tree
