@@ -215,6 +215,10 @@ const SAMPLES: Record<string, { name: string; jsx: string }> = {
     name: "List, ListItem, ListItemContent, ListItemTitle",
     jsx: '<List><ListItem render={<a href="#" />}><ListItemContent><ListItemTitle>Mục</ListItemTitle></ListItemContent></ListItem></List>',
   },
+  "editable-heading": {
+    name: "EditableHeading",
+    jsx: '<EditableHeading level={1} aria-label="Tên task" defaultValue="Task" />',
+  },
   "requirement-list": {
     name: "RequirementList, RequirementItem",
     jsx: '<RequirementList size="md"><RequirementItem status="met">Ít nhất 8 ký tự</RequirementItem><RequirementItem>Có chữ số</RequirementItem></RequirementList>',

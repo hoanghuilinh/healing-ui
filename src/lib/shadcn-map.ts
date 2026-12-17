@@ -519,3 +519,7 @@ export const MESSAGE_SHADCN_MAP: readonly ShadcnMapRow[] = [
 export const REQUIREMENT_LIST_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ['<ul className="text-sm">…</ul> (tự dựng)', '<RequirementList><RequirementItem status="met">…</RequirementItem></RequirementList>', "shadcn không có; trạng thái từng dòng theo Figma Requirement list"],
 ]
+
+export const EDITABLE_HEADING_SHADCN_MAP: readonly ShadcnMapRow[] = [
+  ['<Input className="text-2xl font-semibold border-0" /> (tự dựng)', '<EditableHeading aria-label="Tên task" value={title} onValueChange={setTitle} />', "shadcn không có; Enter lưu, Esc huỷ, không lưu rỗng theo [A11y] của Figma"],
+]

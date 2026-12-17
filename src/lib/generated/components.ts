@@ -684,6 +684,22 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "hasPage": true
   },
   {
+    "name": "Editable heading",
+    "slug": "editable-heading",
+    "aliases": [
+      "Inline edit title",
+      "Editable title"
+    ],
+    "keywords": [
+      "inline edit title",
+      "heading field",
+      "editable title"
+    ],
+    "category": "Forms",
+    "group": "components",
+    "hasPage": true
+  },
+  {
     "name": "Empty state",
     "slug": "empty-state",
     "aliases": [
