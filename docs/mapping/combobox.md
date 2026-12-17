@@ -30,3 +30,11 @@
 - Không cần `useComboboxAnchor`: khung ô và khung chip là `Combobox.InputGroup` của Base UI nên danh sách tự neo và rộng bằng khung.
 - Chip xuống dòng khi nhiều (Figma một dòng), để không giấu giá trị đã chọn.
 - Chưa làm: Autocomplete (gõ tự do có gợi ý, Base UI Autocomplete), danh sách ảo hoá cho hàng nghìn mục.
+
+## Lên Stable (17/12/2026)
+
+Claude tự duyệt theo A13. Trang so Figma và code 5 hàng: https://claude.ai/artifact/FNVc4VNqrMwd9wnZTKMJPC
+
+- Sửa: khoảng icon kính lúp và chữ 8 như Figma (trước 12: `data-slot="combobox-input"` làm luật `pl-md` của InputGroup không bắt); icon cỡ sm 16 như Figma (trước 20).
+- Thêm: `ComboboxChips shortcut` (Figma multiple có Shortcut wrapper), ẩn khi đang gõ.
+- Lệch giữ lại: Figma sm placeholder và sm filled lệch nhau 4 px vị trí chữ (code theo filled); Kbd ⌘K rộng hơn 2 px; thanh cuộn của hệ điều hành thay thumb vẽ.

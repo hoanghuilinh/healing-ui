@@ -12,6 +12,16 @@ test("combobox: cỡ ô, lọc, chọn bằng phím, menu dưới ô", async ({ 
     .locator("[data-slot=combobox-input-group]")
     .evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().height)))
   expect(heights).toEqual([32, 36, 40, 44])
+  // Figma: icon đầu ô cách chữ 8 (pl-md), icon 16 ở xs, sm và 20 ở md, lg.
+  const lead = await section(page, "sizes")
+    .locator("[data-slot=combobox-input-group]")
+    .evaluateAll((els) =>
+      els.map((e) => [
+        getComputedStyle(e.querySelector("[data-slot=combobox-input]")!).paddingLeft,
+        Math.round(e.querySelector("svg")!.getBoundingClientRect().width),
+      ])
+    )
+  expect(lead).toEqual([["8px", 16], ["8px", 16], ["8px", 20], ["8px", 20]])
 
   const input = section(page, "basic").getByRole("combobox", { name: "Thành phố" })
   await input.fill("Đà")
