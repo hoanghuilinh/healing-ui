@@ -704,9 +704,9 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
-| 8 | Cell | [15679:93](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=15679-93) | registry/healing/ui/cell.tsx | Chưa | Chưa | Chưa | Planned |  |
-| 8 | Cell group | [16572:198598](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=16572-198598) | registry/healing/ui/cell-group.tsx | Chưa | Chưa | Chưa | Planned |  |
-| 8 | Cell swipe actions | [17019:197](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17019-197) | registry/healing/ui/cell-swipe-actions.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 8 | Cell | [15679:93](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=15679-93) | registry/healing/ui/list.tsx (List size="cell") | Xong ([bảng](mapping/list.md)) | Xong (CS-158: dòng Code) | Xong | Stable | Gộp vào List; test đo dòng 44, 62, ô icon 30, kẻ lùi 52; ví dụ #cell |
+| 8 | Cell group | [16572:198598](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=16572-198598) | registry/healing/ui/list.tsx (ListGroup) | Xong ([bảng](mapping/list.md)) | Xong (CS-158: dòng Code) | Xong | Stable | title, footer nối tên và mô tả cho List; ví dụ #cell |
+| 8 | Cell swipe actions | [17019:197](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17019-197) | registry/healing/ui/list.tsx | Chưa | Chưa | Chưa | Planned | Sẽ gộp vào List (vuốt dòng lộ nút 72); cần cử chỉ kéo, chưa làm |
 
 ### Trang Keyboard ([13227:3601](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=13227-3601))
 

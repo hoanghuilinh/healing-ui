@@ -35,3 +35,17 @@
 Claude tự duyệt theo A13. Trang so Figma và code 5 hàng (one, two × sm, md, mỗi hàng 6 trạng thái; showValue, showActions): https://claude.ai/artifact/DZf8jGkDcgvtz7z4L5k5pt
 
 - Không đổi code: khớp cao, padding, khe, icon, màu từng trạng thái. Lệch còn lại: ô cờ placeholder vẽ lại bằng CSS ở trang duyệt, khử răng cưa chữ.
+
+## Cell và Cell group (18/12/2026)
+
+Claude tự duyệt theo A13. Figma Cell 15679:93, Cell group 16572:198598 gộp vào List (luật A1b: cùng vai trò list, chỉ khác hình thức).
+
+| Figma | Code | Ghi chú |
+|---|---|---|
+| Cell | `<List size="cell">` + `ListItem` | Dòng 44 (một dòng), 62 (hai dòng); lề 12, khe 10; padding dọc ở ListItemContent nên ô icon 30 căn giữa dòng |
+| leading (ô icon) | `ListItemMedia` | 30, bo 8, nền bg-brand-solid (đổi màu bằng className), icon 18 trắng; disabled nền bg-disabled |
+| title, description, value, chevron | `ListItemTitle` (Regular), `ListItemDescription`, `ListItemValue`, `ListItemActions` | |
+| divider | `::after` của dòng | border-secondary, bắt đầu sau ô icon (52) hoặc từ lề 12; dòng cuối không kẻ |
+| state active | `active:bg-primary_pressed` | Không hover (giao diện chạm) |
+| Cell group: showTitle, showFooter | `ListGroup title footer` | Text sm Medium và Text xs text-tertiary, lùi 12, khe 6; nối aria-labelledby, aria-describedby cho List |
+| Cell swipe actions | chưa có | Cần cử chỉ kéo và nút 72; để sau |
