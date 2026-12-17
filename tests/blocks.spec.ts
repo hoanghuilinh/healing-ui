@@ -108,3 +108,20 @@ test("block sign-up-01: mở sẵn tab Sign up, điều kiện mật khẩu đ�
   await expect(rules.nth(1)).toHaveAttribute("data-status", "met")
   expect(Math.round((await page.getByRole("button", { name: "Get started" }).boundingBox())!.width)).toBe(360)
 })
+
+test("block log-in-02, log-in-03: card 440 bo 16 trên desktop, mobile bỏ bo và bóng", async ({ page }) => {
+  for (const name of ["log-in-02", "log-in-03"]) {
+    await page.setViewportSize({ width: 1440, height: 960 })
+    await page.goto(`/view/${name}`)
+    const form = page.locator("form")
+    const card = form.locator("..")
+    const box = (await card.boundingBox())!
+    expect(Math.round(box.width)).toBe(440)
+    expect(await card.evaluate((el) => getComputedStyle(el).borderTopLeftRadius)).toBe("16px")
+    expect(Math.round((await page.getByRole("button", { name: "Sign in", exact: true }).boundingBox())!.width)).toBe(name === "log-in-02" ? 376 : 360)
+    await page.setViewportSize({ width: 393, height: 812 })
+    expect(await card.evaluate((el) => getComputedStyle(el).borderTopLeftRadius)).toBe("0px")
+    expect(await card.evaluate((el) => getComputedStyle(el).boxShadow)).toBe("none")
+    expect(Math.round((await page.getByRole("button", { name: "Sign in", exact: true }).boundingBox())!.width)).toBe(361)
+  }
+})
