@@ -1,0 +1,159 @@
+{
+ "component": "Label",
+ "figmaSet": "17224:2793",
+ "rows": [
+  {
+   "id": "size",
+   "label": "3 size: sm, md, lg",
+   "note": "Text sm, md, lg Medium, màu text-secondary.",
+   "variants": [
+    {
+     "size": "sm",
+     "wrap": "false",
+     "invalid": "false",
+     "state": "default",
+     "surface": "default"
+    },
+    {
+     "size": "md",
+     "wrap": "false",
+     "invalid": "false",
+     "state": "default",
+     "surface": "default"
+    },
+    {
+     "size": "lg",
+     "wrap": "false",
+     "invalid": "false",
+     "state": "default",
+     "surface": "default"
+    }
+   ]
+  },
+  {
+   "id": "required",
+   "label": "Có dấu * (showRequired)",
+   "note": "Dấu * text-error-required, cách nhãn 2 px; aria-hidden bên code.",
+   "props": {
+    "showRequired": true
+   },
+   "variants": [
+    {
+     "size": "sm",
+     "wrap": "false",
+     "invalid": "false",
+     "state": "default",
+     "surface": "default"
+    },
+    {
+     "size": "md",
+     "wrap": "false",
+     "invalid": "false",
+     "state": "default",
+     "surface": "default"
+    },
+    {
+     "size": "lg",
+     "wrap": "false",
+     "invalid": "false",
+     "state": "default",
+     "surface": "default"
+    }
+   ]
+  },
+  {
+   "id": "subtext",
+   "label": "Chữ phụ (Optional)",
+   "note": "Chữ phụ Regular, text-tertiary.",
+   "props": {
+    "showSubtext": true
+   },
+   "variants": [
+    {
+     "size": "sm",
+     "wrap": "false",
+     "invalid": "false",
+     "state": "default",
+     "surface": "default"
+    },
+    {
+     "size": "md",
+     "wrap": "false",
+     "invalid": "false",
+     "state": "default",
+     "surface": "default"
+    },
+    {
+     "size": "lg",
+     "wrap": "false",
+     "invalid": "false",
+     "state": "default",
+     "surface": "default"
+    }
+   ]
+  },
+  {
+   "id": "invalid",
+   "label": "Lỗi (invalid) có dấu *",
+   "note": "Code: Label trong Field data-invalid, dấu * đổi sang text-error-primary.",
+   "props": {
+    "showRequired": true
+   },
+   "variants": [
+    {
+     "size": "sm",
+     "wrap": "false",
+     "invalid": "true",
+     "state": "default",
+     "surface": "default"
+    },
+    {
+     "size": "md",
+     "wrap": "false",
+     "invalid": "true",
+     "state": "default",
+     "surface": "default"
+    },
+    {
+     "size": "lg",
+     "wrap": "false",
+     "invalid": "true",
+     "state": "default",
+     "surface": "default"
+    }
+   ]
+  },
+  {
+   "id": "disabled",
+   "label": "Khoá (disabled) có chữ phụ",
+   "note": "Code: Label trong Field data-disabled, chữ text-disabled.",
+   "props": {
+    "showSubtext": true
+   },
+   "variants": [
+    {
+     "size": "sm",
+     "wrap": "false",
+     "invalid": "false",
+     "state": "disabled",
+     "surface": "default"
+    },
+    {
+     "size": "md",
+     "wrap": "false",
+     "invalid": "false",
+     "state": "disabled",
+     "surface": "default"
+    },
+    {
+     "size": "lg",
+     "wrap": "false",
+     "invalid": "false",
+     "state": "disabled",
+     "surface": "default"
+    }
+   ]
+  }
+ ],
+ "questions": []
+}
