@@ -31,3 +31,7 @@
 - Không có ButtonGroupSeparator: Figma vẽ đường chia trong từng mục, thêm Separator sẽ thành hai đường.
 - Chọn một trong nhiều (Day, Week, Month) dùng Segmented control (bảng mapping mục Trùng), không dùng pressed.
 - ButtonGroupItem nhận `render` để làm trigger cho Menu, Popover (nút tách).
+
+## Lên Stable (17/12/2026)
+
+Trang so Figma và code (4 kiểu icon × sm, md): https://claude.ai/artifact/T9UriwawbFj5XfkSGxq54H. Sửa code: viền nhóm vẽ phía trong như Figma (::after, trước cộng thêm 2 px cao, rộng); md có icon đứng đầu đệm trái 12; ô số (ButtonGroupText) md rộng tối thiểu 44. Claude tự duyệt theo A13.

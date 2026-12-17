@@ -43,7 +43,9 @@ function ButtonGroup({
         data-size={size}
         data-orientation={orientation}
         className={cn(
-          "isolate inline-flex w-fit items-stretch overflow-hidden rounded-md border border-primary shadow-xs-skeuomorphic",
+          // Viền vẽ phía trong như Figma (stroke inside): ::after phủ trên các mục, không cộng thêm cao, rộng.
+          "relative isolate inline-flex w-fit items-stretch overflow-hidden rounded-md shadow-xs-skeuomorphic",
+          "after:pointer-events-none after:absolute after:inset-0 after:z-20 after:rounded-[inherit] after:border after:border-primary",
           orientation === "vertical" && "flex-col",
           className
         )}
@@ -64,7 +66,8 @@ const DIVIDER: Record<ButtonGroupOrientation, string> = {
 // Cao, padding theo size; chỉ icon: rộng 40 (sm), 44 (md) như Figma.
 const ITEM_SIZE: Record<ButtonGroupSize, string> = {
   sm: "min-h-9 px-xl py-md data-[icon-only]:px-lg",
-  md: "min-h-10 px-2xl py-md data-[icon-only]:px-xl",
+  // md: icon đứng đầu thì đệm trái 12 (Figma iconPosition=leading), chữ không icon 16.
+  md: "min-h-10 px-2xl py-md data-[icon-only]:px-xl [&:has(>[data-slot=button-group-item-content]>svg:first-child)]:pl-xl",
 }
 
 type ButtonGroupItemProps = useRender.ComponentProps<"button"> & {
@@ -139,7 +142,9 @@ function ButtonGroupText({ className, render, ...props }: ButtonGroupTextProps) 
       {
         ...({ "data-slot": "button-group-text" } as object),
         className: cn(
-          "relative inline-flex min-w-10 shrink-0 items-center justify-center bg-primary text-sm font-semibold text-secondary tabular-nums",
+          // Ô số của bước tăng giảm: rộng tối thiểu bằng mục chỉ icon (40, 44) như Figma.
+          "relative inline-flex shrink-0 items-center justify-center bg-primary text-sm font-semibold text-secondary tabular-nums",
+          size === "md" ? "min-w-11" : "min-w-10",
           ITEM_SIZE[size],
           DIVIDER[orientation],
           className
