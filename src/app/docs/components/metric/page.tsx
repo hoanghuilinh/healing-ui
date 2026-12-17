@@ -66,7 +66,7 @@ export default function MetricPage() {
   return (
     <ComponentDoc
       slug="metric"
-      status="Aligned"
+      status="Stable"
       figmaNodeId="19005-2682"
       description={
         <p>

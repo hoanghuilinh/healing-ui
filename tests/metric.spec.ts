@@ -19,3 +19,11 @@ test("metric: size, xu hướng đọc được, icon start", async ({ page }) =
   expect(icon && label && icon.x + icon.width <= label.x).toBeTruthy()
   expect(icon?.width).toBe(48)
 })
+
+test("metric trend: số đo theo Figma (outline cao 24, viền trong, đệm 6 và 8)", async ({ page }) => {
+  await page.goto("/review/metric-trend")
+  const pill = page.locator("#outline [data-slot=metric-trend] > span").first()
+  expect((await pill.boundingBox())!.height).toBe(24)
+  const pad = await pill.evaluate((el) => [getComputedStyle(el).paddingLeft, getComputedStyle(el).paddingRight, getComputedStyle(el).borderTopWidth])
+  expect(pad).toEqual(["6px", "8px", "0px"])
+})

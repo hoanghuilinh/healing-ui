@@ -18,14 +18,34 @@ import { cn } from "@/registry/healing/lib/utils"
 type Trend = "positive" | "negative" | "neutral"
 type Surface = "default" | "on-brand"
 
-const TREND_WORD: Record<Trend, string> = { positive: "Tăng", negative: "Giảm", neutral: "Không đổi" }
+const TREND_WORD: Record<Trend, string> = {
+  positive: "Tăng",
+  negative: "Giảm",
+  neutral: "Không đổi",
+}
 
 // Icon theo type và hướng (Figma): arrow mũi tên thẳng, trend mũi tên xu hướng, outline, soft mũi tên chéo, thẳng.
 const TREND_ICON = {
-  arrow: { positive: ArrowUpIcon, negative: ArrowDownIcon, neutral: ArrowRightIcon },
-  trend: { positive: ArrowTrendUpIcon, negative: ArrowTrendDownIcon, neutral: ArrowRightIcon },
-  outline: { positive: ArrowUpRightIcon, negative: ArrowDownRightIcon, neutral: ArrowRightIcon },
-  soft: { positive: ArrowUpIcon, negative: ArrowDownIcon, neutral: ArrowRightIcon },
+  arrow: {
+    positive: ArrowUpIcon,
+    negative: ArrowDownIcon,
+    neutral: ArrowRightIcon,
+  },
+  trend: {
+    positive: ArrowTrendUpIcon,
+    negative: ArrowTrendDownIcon,
+    neutral: ArrowRightIcon,
+  },
+  outline: {
+    positive: ArrowUpRightIcon,
+    negative: ArrowDownRightIcon,
+    neutral: ArrowRightIcon,
+  },
+  soft: {
+    positive: ArrowUpIcon,
+    negative: ArrowDownIcon,
+    neutral: ArrowRightIcon,
+  },
 } as const
 
 // Màu: chữ và icon theo hướng (arrow, trend, soft); outline chữ xám, icon màu secondary.
@@ -75,16 +95,29 @@ function MetricTrend({
     <span
       data-slot="metric-trend"
       data-trend={trend}
-      className={cn("inline-flex items-center gap-md text-sm font-medium", className)}
+      className={cn(
+        "inline-flex items-center gap-md text-sm font-medium",
+        className
+      )}
       {...props}
     >
       <span
         className={cn(
           "inline-flex items-center",
-          boxed ? "gap-xs px-sm py-xxs" : type === "trend" ? "gap-xs" : "gap-xxs",
-          type === "outline" && "rounded-md border border-primary bg-primary shadow-xs",
+          boxed
+            ? "gap-xs py-xxs ps-sm pe-md"
+            : type === "trend"
+              ? "gap-xs"
+              : "gap-xxs",
+          // Viền vẽ phía trong (stroke inside) như Figma: không cộng thêm cao, rộng.
+          type === "outline" &&
+            "rounded-md bg-primary shadow-xs inset-ring inset-ring-(--color-border-primary)",
           type === "soft" && cn("rounded-full", SOFT_BG[trend]),
-          onBrand ? "text-primary-on-brand" : type === "outline" ? "text-secondary" : TREND_TEXT[trend]
+          onBrand
+            ? "text-primary-on-brand"
+            : type === "outline"
+              ? "text-secondary"
+              : TREND_TEXT[trend]
         )}
       >
         <Icon
@@ -96,9 +129,14 @@ function MetricTrend({
           )}
         />
         <span className="sr-only">{TREND_WORD[trend]} </span>
-        <span className="tabular-nums">{value}</span>
+        {/* Chữ số thường như Figma (100% rộng 37); tabular làm ô rộng hơn. */}
+        <span>{value}</span>
       </span>
-      {comparison && <span className={onBrand ? "text-tertiary-on-brand" : "text-tertiary"}>{comparison}</span>}
+      {comparison && (
+        <span className={onBrand ? "text-tertiary-on-brand" : "text-tertiary"}>
+          {comparison}
+        </span>
+      )}
     </span>
   )
 }
@@ -113,10 +151,28 @@ const VALUE = {
   lg: "text-display-sm",
   xl: "text-display-md",
 } as const
-const LABEL = { xs: "text-sm", sm: "text-sm", md: "text-sm", lg: "text-md", xl: "text-md" } as const
+const LABEL = {
+  xs: "text-sm",
+  sm: "text-sm",
+  md: "text-sm",
+  lg: "text-md",
+  xl: "text-md",
+} as const
 // Khoảng cách icon với thân 8, 8, 10, 12, 12; trong thân 4, 4, 6, 6, 8 (Figma).
-const ROOT_GAP = { xs: "gap-md", sm: "gap-md", md: "gap-lg", lg: "gap-xl", xl: "gap-xl" } as const
-const BODY_GAP = { xs: "gap-xs", sm: "gap-xs", md: "gap-sm", lg: "gap-sm", xl: "gap-md" } as const
+const ROOT_GAP = {
+  xs: "gap-md",
+  sm: "gap-md",
+  md: "gap-lg",
+  lg: "gap-xl",
+  xl: "gap-xl",
+} as const
+const BODY_GAP = {
+  xs: "gap-xs",
+  sm: "gap-xs",
+  md: "gap-sm",
+  lg: "gap-sm",
+  xl: "gap-md",
+} as const
 // Featured icon md (40) cho xs đến md, lg (48) cho lg, xl: kích thước truyền qua prop icon.
 const ICON_SIZE = { xs: "md", sm: "md", md: "md", lg: "lg", xl: "lg" } as const
 
@@ -176,22 +232,43 @@ function Metric({
     <div
       data-slot="metric"
       data-size={size}
-      className={cn("flex min-w-0", row ? "flex-row items-start" : "flex-col", ROOT_GAP[size], className)}
+      className={cn(
+        "flex min-w-0",
+        row ? "flex-row items-start" : "flex-col",
+        ROOT_GAP[size],
+        className
+      )}
       {...props}
     >
       {(iconPlacement === "top" || iconPlacement === "start") && iconEl}
       <div className={cn("flex min-w-0 flex-1 flex-col", BODY_GAP[size])}>
         <div className="flex min-w-0 items-center gap-md">
           <div className="flex min-w-0 flex-1 items-center gap-xs">
-            {swatch && <span aria-hidden className="size-2 shrink-0 rounded-full" style={{ background: swatch }} />}
+            {swatch && (
+              <span
+                aria-hidden
+                className="size-2 shrink-0 rounded-full"
+                style={{ background: swatch }}
+              />
+            )}
             {labelIcon && (
-              <span aria-hidden className={cn("shrink-0 [&_svg]:size-4", onBrand ? "text-tertiary-on-brand" : "text-fg-quaternary")}>
+              <span
+                aria-hidden
+                className={cn(
+                  "shrink-0 [&_svg]:size-4",
+                  onBrand ? "text-tertiary-on-brand" : "text-fg-quaternary"
+                )}
+              >
                 {labelIcon}
               </span>
             )}
             <span
               data-slot="metric-label"
-              className={cn("truncate font-medium", LABEL[size], onBrand ? "text-tertiary-on-brand" : "text-tertiary")}
+              className={cn(
+                "truncate font-medium",
+                LABEL[size],
+                onBrand ? "text-tertiary-on-brand" : "text-tertiary"
+              )}
             >
               {label}
             </span>
@@ -202,12 +279,24 @@ function Metric({
         <div className="flex items-baseline gap-xs">
           <span
             data-slot="metric-value"
-            className={cn("font-semibold tabular-nums", VALUE[size], onBrand ? "text-primary-on-brand" : "text-primary")}
+            className={cn(
+              "font-semibold tabular-nums",
+              VALUE[size],
+              onBrand ? "text-primary-on-brand" : "text-primary"
+            )}
           >
             {value}
           </span>
           {unit && (
-            <span className={cn("font-medium", LABEL[size], onBrand ? "text-tertiary-on-brand" : "text-tertiary")}>{unit}</span>
+            <span
+              className={cn(
+                "font-medium",
+                LABEL[size],
+                onBrand ? "text-tertiary-on-brand" : "text-tertiary"
+              )}
+            >
+              {unit}
+            </span>
           )}
         </div>
         {trend}
