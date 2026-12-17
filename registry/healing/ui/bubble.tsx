@@ -1,0 +1,155 @@
+"use client"
+
+import * as React from "react"
+
+import { cn } from "@/registry/healing/lib/utils"
+
+// Figma: Bubble 18388:4346 (type 3 × sent 2 × position 4), Reaction button 1244:298. Bảng ánh xạ: docs/mapping/bubble.md.
+// Bong bóng tin nhắn kiểu Messenger: không có tên, giờ phía trên; ghép nhiều bong bóng liên tiếp bằng BubbleGroup.
+
+type BubbleType = "text" | "media" | "typing"
+type BubblePosition = "single" | "first" | "middle" | "last"
+
+/** Góc phía người gửi thu về radius-xs theo vị trí trong chuỗi (Figma position). */
+const CORNER: Record<"sent" | "received", Record<BubblePosition, string>> = {
+  received: { single: "", first: "rounded-bl-xs", middle: "rounded-l-xs", last: "rounded-tl-xs" },
+  sent: { single: "", first: "rounded-br-xs", middle: "rounded-r-xs", last: "rounded-tr-xs" },
+}
+
+const BubbleGroupContext = React.createContext<{ sent: boolean } | null>(null)
+
+type BubbleProps = Omit<React.ComponentProps<"div">, "children"> & {
+  /** text (mặc định): chữ Text md, đệm 8 và 12. media: không nền, không đệm, cắt góc nội dung. typing: ba chấm đang soạn. */
+  type?: BubbleType
+  /** Tin mình gửi: nền bg-brand-solid, chữ text-on-brand-solid, canh phải. Trong BubbleGroup lấy theo nhóm. */
+  sent?: boolean
+  /** single · first · middle · last: vị trí trong chuỗi tin liên tiếp. Trong BubbleGroup tự tính. */
+  position?: BubblePosition
+  /** Giờ trong bong bóng, dưới chữ: Text xs. */
+  time?: React.ReactNode
+  /** Phần cảm xúc (BubbleReactions) đè lên mép dưới 8 px. */
+  reactions?: React.ReactNode
+  children?: React.ReactNode
+}
+
+/** Một bong bóng tin nhắn. Bo radius-3xl (20); rộng tối đa 304 trên mobile, 480 từ md. */
+function Bubble({ type = "text", sent: sentProp, position = "single", time, reactions, className, children, ...props }: BubbleProps) {
+  const group = React.useContext(BubbleGroupContext)
+  const sent = sentProp ?? group?.sent ?? false
+  const side = sent ? "sent" : "received"
+  return (
+    <div
+      data-slot="bubble"
+      data-type={type}
+      data-sent={sent || undefined}
+      data-position={position}
+      className={cn("flex max-w-76 flex-col tablet:max-w-120", sent ? "items-end self-end" : "items-start self-start", className)}
+      {...props}
+    >
+      {type === "typing" ? (
+        <div
+          data-slot="bubble-body"
+          role="status"
+          aria-label="Đang soạn tin"
+          className="flex items-center gap-xs rounded-3xl bg-secondary px-xl py-2xl"
+        >
+          {[0, 1, 2].map((i) => (
+            <span
+              key={i}
+              aria-hidden
+              className="size-2 rounded-full bg-fg-quaternary motion-safe:animate-pulse"
+              style={{ animationDelay: `${i * 150}ms` }}
+            />
+          ))}
+        </div>
+      ) : (
+        <div
+          data-slot="bubble-body"
+          className={cn(
+            "flex min-w-0 flex-col gap-xs overflow-hidden rounded-3xl",
+            type === "text" && "px-xl py-md text-md wrap-break-word",
+            type === "text" && (sent ? "bg-brand-solid text-on-brand-solid" : "bg-secondary text-primary"),
+            CORNER[side][position]
+          )}
+        >
+          {children}
+          {time != null ? (
+            <span data-slot="bubble-time" className={cn("text-xs", sent ? "text-primary-on-brand" : "text-tertiary")}>
+              {time}
+            </span>
+          ) : null}
+        </div>
+      )}
+      {reactions ? <div className="relative -mt-md px-md">{reactions}</div> : null}
+    </div>
+  )
+}
+
+type BubbleGroupProps = React.ComponentProps<"div"> & {
+  /** Cả nhóm là tin mình gửi (canh phải, nền brand). */
+  sent?: boolean
+}
+
+/** Chuỗi tin liên tiếp của một người: cách nhau 2, tự đặt position first, middle, last cho các Bubble con. */
+function BubbleGroup({ sent = false, className, children, ...props }: BubbleGroupProps) {
+  const items = React.Children.toArray(children).filter(React.isValidElement) as React.ReactElement<BubbleProps>[]
+  const n = items.length
+  return (
+    <BubbleGroupContext.Provider value={{ sent }}>
+      <div data-slot="bubble-group" data-sent={sent || undefined} className={cn("flex flex-col gap-xxs", className)} {...props}>
+        {items.map((child, i) =>
+          child.props.position
+            ? child
+            : React.cloneElement(child, {
+                position: n === 1 ? "single" : i === 0 ? "first" : i === n - 1 ? "last" : "middle",
+              })
+        )}
+      </div>
+    </BubbleGroupContext.Provider>
+  )
+}
+
+/** Hàng cảm xúc dưới bong bóng: các BubbleReaction cách nhau 2. */
+function BubbleReactions({ className, ...props }: React.ComponentProps<"div">) {
+  return <div data-slot="bubble-reactions" className={cn("flex flex-wrap gap-xxs", className)} {...props} />
+}
+
+type BubbleReactionProps = Omit<React.ComponentProps<"button">, "children"> & {
+  /** Mình đã thả cảm xúc này: nền bg-brand-primary, viền border-brand (aria-pressed). */
+  selected?: boolean
+  /** Số người thả. */
+  count?: number
+  /** Cảm xúc: icon 16 hoặc ký tự. */
+  children: React.ReactNode
+  /** Tên đọc, ví dụ "Thích". Số đếm được đọc kèm. */
+  accessibleLabel: string
+}
+
+/** Nút cảm xúc (Figma Reaction button): viên tròn đệm 8 và 4, viền 1 px, cao 24; bấm để thả hoặc bỏ. */
+function BubbleReaction({ selected = false, count, accessibleLabel, className, children, ...props }: BubbleReactionProps) {
+  return (
+    <button
+      type="button"
+      data-slot="bubble-reaction"
+      aria-pressed={selected}
+      aria-label={count != null ? `${accessibleLabel}, ${count}` : accessibleLabel}
+      className={cn(
+        "inline-flex h-6 items-center gap-xs rounded-full px-md text-sm font-medium tabular-nums outline-none [&_svg]:size-4",
+        "inset-ring transition-colors duration-100 motion-reduce:transition-none focus-visible:shadow-focus-ring",
+        selected
+          ? "bg-brand-primary text-brand-secondary inset-ring-(--color-border-brand) hover:text-brand-secondary-hover"
+          : "bg-secondary text-secondary inset-ring-(--color-border-secondary) hover:bg-secondary-hover",
+        className
+      )}
+      {...props}
+    >
+      <span aria-hidden className="flex">
+        {children}
+      </span>
+      {count != null ? <span aria-hidden>{count}</span> : null}
+    </button>
+  )
+}
+
+export { Bubble, BubbleGroup, BubbleReaction, BubbleReactions }
+export type { BubbleGroupProps, BubblePosition, BubbleProps, BubbleReactionProps, BubbleType }

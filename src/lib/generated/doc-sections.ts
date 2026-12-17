@@ -754,6 +754,78 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Mobile"
   },
   {
+    "page": "Bubble",
+    "href": "/docs/components/bubble",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Bubble",
+    "href": "/docs/components/bubble",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Bubble",
+    "href": "/docs/components/bubble",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Bubble",
+    "href": "/docs/components/bubble",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Bubble",
+    "href": "/docs/components/bubble",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Bubble",
+    "href": "/docs/components/bubble",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Bubble",
+    "href": "/docs/components/bubble",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Bubble",
+    "href": "/docs/components/bubble",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Bubble",
+    "href": "/docs/components/bubble",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Bubble",
+    "href": "/docs/components/bubble",
+    "id": "conversation",
+    "title": "Hội thoại"
+  },
+  {
+    "page": "Bubble",
+    "href": "/docs/components/bubble",
+    "id": "media",
+    "title": "Media"
+  },
+  {
+    "page": "Bubble",
+    "href": "/docs/components/bubble",
+    "id": "reaction",
+    "title": "Reaction"
+  },
+  {
     "page": "Button",
     "href": "/docs/components/button",
     "id": "installation",

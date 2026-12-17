@@ -1,0 +1,32 @@
+# Bubble: bảng ánh xạ Figma, code
+
+Đọc [Bubble 18388:4346](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18388-4346) (type 3 × sent 2 × position 4) và [Reaction button 1244:298](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1244-298). shadcn không có (AI Elements có Message). Không dựa trên Base UI: chỉ là khung trình bày, nút cảm xúc là button thường có aria-pressed.
+
+**Trạng thái: Aligned** (Claude tự duyệt theo A13, 17/12/2026). Figma CS-131.
+
+## Đo từ Figma
+
+- Bo radius-3xl (20). Góc phía người gửi thu về radius-xs theo vị trí: first góc dưới, middle cả hai góc, last góc trên.
+- text: đệm 12 ngang, 8 dọc; chữ Text md. Nhận: bg-secondary, text-primary. Gửi: bg-brand-solid, text-on-brand-solid.
+- Giờ: Text xs, text-tertiary (nhận) hoặc text-primary_on-brand (gửi).
+- typing: ba chấm 8 px fg-quaternary, đệm 12 ngang, 16 dọc.
+- Rộng tối đa 304 (mobile), 480 (desktop). Các bong bóng liên tiếp cách nhau 2.
+- Reaction button: cao 24, đệm 8 ngang, bo full, viền 1 px, chữ Text sm Medium. Chưa chọn: bg-secondary, border-secondary, text-secondary. Đã chọn: bg-brand-primary, border-brand, text-brand-secondary.
+
+## Ánh xạ
+
+| Figma | Code | Ghi chú |
+|---|---|---|
+| Bubble | `Bubble` | |
+| `type` text · media · typing | `type?:` như Figma, mặc định text | typing có role status, tên "Đang soạn tin" |
+| `sent` | `sent?: boolean` | Trong `BubbleGroup` lấy theo nhóm |
+| `position` single · first · middle · last | `position?:` như Figma | `BubbleGroup` tự tính theo thứ tự con |
+| (khung chuỗi tin) | `BubbleGroup` | Thêm trong code, đề xuất Figma có frame mẫu |
+| Reaction button | `BubbleReaction` | `selected` (aria-pressed), `count`, `accessibleLabel` |
+| (hàng cảm xúc) | `BubbleReactions` | Đè mép dưới 8 px qua prop `reactions` |
+
+## Khác shadcn và bảng mapping
+
+- Bảng mapping cũ ghi `BubbleContent`; bỏ vì nội dung là children, thêm phần con không giúp gì.
+- Reaction button không tách file riêng: chỉ dùng trong Bubble, đặt tên `BubbleReaction` cho dễ tìm.
+- Reaction picker (18387:3930) chưa làm: cần Popover với lưới cảm xúc, để việc sau.

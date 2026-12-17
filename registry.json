@@ -1527,7 +1527,7 @@
       "name": "slider-field",
       "type": "registry:ui",
       "title": "Slider field",
-      "description": "Ô nhập số dạng thanh trượt: thanh tô theo giá trị, nhãn trái, số phải; kéo cả ô hoặc nhấp đúp để gõ số (size xs, sm, md, lg; tone neutral, brand).",
+      "description": "Ô nhập số dạng thanh trượt: thanh tô theo giá trị, nhãn trái, số phải; kéo cả ô hoặc bấm vào số để gõ (size xs, sm, md, lg; tone neutral, brand).",
       "dependencies": [
         "@base-ui/react"
       ],
@@ -1539,6 +1539,23 @@
       "files": [
         {
           "path": "registry/healing/ui/slider-field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "bubble",
+      "type": "registry:ui",
+      "title": "Bubble",
+      "description": "Bong bóng tin nhắn: Bubble (type text, media, typing; sent; position single, first, middle, last), BubbleGroup tự tính vị trí, BubbleReactions và BubbleReaction (nút cảm xúc bật tắt).",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/bubble",
+      "files": [
+        {
+          "path": "registry/healing/ui/bubble.tsx",
           "type": "registry:ui"
         }
       ]
