@@ -63,7 +63,7 @@ export default function IconButtonPage() {
   return (
     <ComponentDoc
       slug="icon-button"
-      status="Aligned"
+      status="Stable"
       figmaNodeId="16830-14762"
       description={
         <p>

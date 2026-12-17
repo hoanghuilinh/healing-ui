@@ -155,6 +155,7 @@
     { "id": "12423:52815", "name": "Color swatch", "path": "/docs/components/color-picker" },
     { "id": "18559:306955", "name": "Color input", "path": "/docs/components/input-group" },
     { "id": "18407:1298", "name": "Tactile button", "path": "/docs/components/button" },
-    { "id": "18407:2069", "name": "Tactile icon button", "path": "/docs/components/icon-button" }
+    { "id": "18407:2069", "name": "Tactile icon button", "path": "/docs/components/icon-button" },
+    { "id": "16830:14762", "name": "Icon button", "path": "/docs/components/icon-button" }
   ]
 }
