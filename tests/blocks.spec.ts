@@ -1,0 +1,45 @@
+import { expect, test } from "@playwright/test"
+
+// Blocks: trang /blocks (khung xem: đổi bề ngang, tab Mã) và block log-in-01 ở trang riêng /view/log-in-01.
+
+test("blocks: khung xem đổi bề ngang iframe, tab Mã hiện mã từng file", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 })
+  await page.goto("/blocks")
+  const viewer = page.locator("[data-block=log-in-01]")
+  const frame = viewer.locator("iframe")
+  await expect(frame).toHaveAttribute("src", "/view/log-in-01")
+  await viewer.getByRole("button", { name: "Mobile" }).click()
+  await expect.poll(async () => Math.round((await frame.boundingBox())!.width)).toBe(393)
+  await viewer.getByRole("button", { name: "Tablet" }).click()
+  await expect.poll(async () => Math.round((await frame.boundingBox())!.width)).toBe(768)
+
+  await viewer.getByRole("tab", { name: "Mã" }).click()
+  await expect(viewer.getByRole("tabpanel").locator("pre").first()).toContainText("export default function Page()")
+  await viewer.getByRole("button", { name: "components/log-in-form.tsx" }).click()
+  await expect(viewer.getByRole("tabpanel").locator("pre").first()).toContainText("export function LogInForm")
+  await expect(viewer.getByText("shadcn@latest add @healing/log-in-01")).toBeVisible()
+})
+
+test("block log-in-01: số đo Figma, đổi tab Sign up, Log in", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 960 })
+  await page.goto("/view/log-in-01")
+  // Trang riêng: không có thanh trên của site.
+  await expect(page.getByRole("navigation", { name: "Chính" })).toHaveCount(0)
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Log in to your account")
+  const submit = page.getByRole("button", { name: "Sign in", exact: true })
+  const box = (await submit.boundingBox())!
+  expect([Math.round(box.width), Math.round(box.height)]).toEqual([360, 44])
+  expect(Math.round(box.x)).toBe(540)
+  // Logo cách mép trên 96 (Figma đệm trên desktop).
+  const logo = (await page.locator("h1").locator("xpath=../..").locator("div").first().boundingBox())!
+  expect(Math.round(logo.y)).toBe(96)
+  await expect(page.locator("input[name=email]:visible")).toHaveAttribute("autocomplete", "email")
+  await expect(page.locator("input[name=password]:visible")).toHaveAttribute("autocomplete", "current-password")
+
+  await page.getByRole("button", { name: "Sign up", exact: true }).click()
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Create an account")
+  await expect(page.getByRole("tab", { name: "Sign up" })).toHaveAttribute("aria-selected", "true")
+  await expect(page.locator("input[name=password]:visible")).toHaveAttribute("autocomplete", "new-password")
+  await page.getByRole("tab", { name: "Log in" }).click()
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Log in to your account")
+})

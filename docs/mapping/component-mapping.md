@@ -239,7 +239,7 @@ Viết tắt nguồn tên: **APG** (W3C ARIA Authoring Practices), **sc** (shadc
 | Nhóm Figma | Số set | Đề xuất | Lý do |
 |---|---|---|---|
 | 4 · Marketing blocks (Website header, Hero, Feature, Pricing, Testimonial, Social proof, Metrics, Team, Careers, Blog, Content, FAQ, CTA, Newsletter CTA, Contact, Footer) | 42 | Blocks: Marketing | Ghép nhiều component |
-| 5 · App pages (Authentication, Error page, Email template, App shell, Dashboard page, Settings page) | 10 | Blocks: Application | Như sc Blocks (login, dashboard, sidebar) |
+| 5 · App pages (Authentication, Error page, Email template, App shell, Dashboard page, Settings page) | 10 | Blocks: Application | Như sc Blocks (login, dashboard, sidebar). Bắt đầu 18/12/2026 (Claude tự duyệt theo A13): log-in-01 (Log in page type simple); cách làm ở `docs/blocks-plan.md` |
 | Các dòng `Blocks` ở bảng trên | khoảng 40 | Blocks theo chức năng | Ghép |
 
 ## 13. Thừa (không sang code)

@@ -1544,6 +1544,39 @@
       ]
     },
     {
+      "name": "log-in-01",
+      "type": "registry:block",
+      "title": "Log in 01",
+      "description": "Trang đăng nhập theo Figma Log in page (simple): logo, tab Sign up và Log in, email, mật khẩu, ghi nhớ, quên mật khẩu, Google, GitHub.",
+      "dependencies": [
+        "@healing-icons/react"
+      ],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/checkbox",
+        "@healing/field",
+        "@healing/input",
+        "@healing/link",
+        "@healing/password-input",
+        "@healing/social-button",
+        "@healing/tabs"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#log-in-01",
+      "files": [
+        {
+          "path": "registry/healing/blocks/log-in-01/page.tsx",
+          "type": "registry:page",
+          "target": "app/login/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/log-in-01/components/log-in-form.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "color-picker-popover",
       "type": "registry:ui",
       "title": "Color picker popover",

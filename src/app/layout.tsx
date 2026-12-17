@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import { Geist_Mono, Inter } from "next/font/google"
 
 import "./globals.css"
+import { SiteChrome } from "@/components/SiteChrome"
 import { SiteHeader } from "@/components/SiteHeader"
 import { ThemeProvider } from "@/components/ThemeProvider"
 import { SkipLink } from "@/registry/healing/ui/skip-link"
@@ -40,8 +41,10 @@ export default function RootLayout({
     <html lang="vi" suppressHydrationWarning className={`${inter.variable} ${geistMono.variable} antialiased`}>
       <body>
         <ThemeProvider>
-          <SkipLink>Bỏ qua tới nội dung chính</SkipLink>
-          <SiteHeader />
+          <SiteChrome>
+            <SkipLink>Bỏ qua tới nội dung chính</SkipLink>
+            <SiteHeader />
+          </SiteChrome>
           <main id="main" className="outline-none">{children}</main>
         </ThemeProvider>
       </body>

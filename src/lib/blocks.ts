@@ -1,0 +1,32 @@
+// Danh mục Blocks (giai đoạn 5, CLAUDE.md A10): khối ghép từ nhiều component, phát hành qua registry (type registry:block).
+// Mỗi block: registry/healing/blocks/<name>/page.tsx (+ components/). Trang xem riêng /view/<name> (iframe của /blocks).
+// Thêm block: thêm vào BLOCKS, BLOCK_PAGES trong src/app/view/[name]/page.tsx và registry.json.
+
+export type BlockCategory = { slug: string; title: string }
+
+export const BLOCK_CATEGORIES = [{ slug: "authentication", title: "Authentication" }] as const satisfies readonly BlockCategory[]
+
+export type Block = {
+  name: string
+  title: string
+  description: string
+  category: (typeof BLOCK_CATEGORIES)[number]["slug"]
+  /** Node Figma nguồn. */
+  figma: string
+  /** File của block (đường dẫn trong repo), file đầu là trang. */
+  files: readonly string[]
+}
+
+export const BLOCKS: readonly Block[] = [
+  {
+    name: "log-in-01",
+    title: "Log in 01",
+    description: "Trang đăng nhập đơn giản: logo, tab Sign up · Log in, email, mật khẩu, ghi nhớ, quên mật khẩu, đăng nhập Google, GitHub.",
+    category: "authentication",
+    figma: "1267:132039",
+    files: ["registry/healing/blocks/log-in-01/page.tsx", "registry/healing/blocks/log-in-01/components/log-in-form.tsx"],
+  },
+]
+
+/** Trang xem riêng của mọi block (test a11y, ảnh chụp). */
+export const BLOCK_VIEW_PAGES = BLOCKS.map((b) => `/view/${b.name}`)

@@ -29,7 +29,7 @@ export const TOP_NAV = [
 ] as const
 
 /** Trang chưa làm ở thanh trên cùng (giai đoạn 5): chỉ có trang "Coming soon". */
-export const SOON_PAGES = ["/blocks", "/charts", "/typeset", "/create"] as const
+export const SOON_PAGES = ["/charts", "/typeset", "/create"] as const
 
 const fromMapping = (group: "components" | "ai"): NavItem[] =>
   COMPONENTS.filter((c) => c.group === group).map((c) => ({
