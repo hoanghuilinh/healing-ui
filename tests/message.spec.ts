@@ -40,3 +40,28 @@ test("Message: số đo Figma, góc vuông phía người gửi, trạng thái, 
 
   await expect(log.getByRole("status", { name: "Đang soạn tin" })).toBeVisible()
 })
+
+test("Message: kiểu khung theo type (file, audio, image, link)", async ({ page }) => {
+  await page.goto("/docs/components/message")
+  const body = (type: string) => page.locator(`[data-slot=message][data-type=${type}] [data-slot=message-body]`).first()
+  const style = (type: string) =>
+    body(type).evaluate((el) => {
+      const cs = getComputedStyle(el)
+      return { pad: cs.paddingTop, bg: cs.backgroundColor }
+    })
+  const file = await style("file")
+  const msg = await page.locator("[data-slot=message]:not([data-sent]) [data-slot=message-body]").first().evaluate((el) => getComputedStyle(el).backgroundColor)
+  // file: đệm 12, nền bg-primary dù là tin nhận (khác nền bg-secondary của tin chữ).
+  expect(file.pad).toBe("12px")
+  expect(file.bg).not.toBe(msg)
+  expect((await style("image")).pad).toBe("0px")
+  expect((await style("link-minimal")).pad).toBe("12px")
+  expect(await page.locator("[data-slot=message-file] > span").first().evaluate((el) => el.getBoundingClientRect().width)).toBe(40)
+
+  const play = page.getByRole("button", { name: "Phát tin thoại" })
+  expect(await play.evaluate((el) => el.getBoundingClientRect().width)).toBe(32)
+  await play.click()
+  await expect(play).toHaveAttribute("aria-pressed", "true")
+  const ratio = await page.locator("[data-slot=message-image] > div").evaluate((el) => el.getBoundingClientRect().width / el.getBoundingClientRect().height)
+  expect(ratio).toBeCloseTo(4 / 3, 2)
+})

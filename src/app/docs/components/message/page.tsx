@@ -1,13 +1,25 @@
 import type { Metadata } from "next"
-import { ArrowTurnLeftIcon, CopyIcon, DotsIcon, FacePlusIcon, HeartIcon, ThumbsUpIcon } from "@healing-icons/react"
+import { ArrowTurnLeftIcon, CopyIcon, DotsIcon, FacePlusIcon, FileContentIcon, HeartIcon, ThumbsUpIcon } from "@healing-icons/react"
 
+import { AudioDemo } from "@/components/MessageDemos"
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
 import { MESSAGE_SHADCN_MAP } from "@/lib/shadcn-map"
 import { Avatar, AvatarFallback, AvatarImage } from "@/registry/healing/ui/avatar"
 import { BubbleReaction, BubbleReactions } from "@/registry/healing/ui/bubble"
-import { Message, MessageAction, MessageActions, MessageReply } from "@/registry/healing/ui/message"
+import {
+  Message,
+  MessageAction,
+  MessageActions,
+  MessageFile,
+  MessageImage,
+  MessageLink,
+  MessageLinkCard,
+  MessageLinkPreview,
+  MessageReply,
+  MessageVideo,
+} from "@/registry/healing/ui/message"
 
 export const metadata: Metadata = { title: "Message" }
 
@@ -17,7 +29,8 @@ const PROPS = [
   ["sent", "tin mình gửi: không avatar, khung nền bg-primary, góc trên phải vuông", "false"],
   ["status", "unread · read · failed: icon cạnh giờ, chỉ tin gửi, có tên đọc (Đã gửi, Đã xem, Gửi lỗi)", ""],
   ["avatar", "Avatar md 32 bên trái, chỉ tin nhận", ""],
-  ["typing", "đang soạn: khung ba chấm, ẩn giờ và nội dung", "false"],
+  ["type", "message · file · audio · video · image · link-minimal · link-preview: kiểu khung theo Figma (file, audio nền bg-primary đệm 12; video, image không khung; link đệm 12)", "message"],
+  ["typing", "đang soạn (Figma type writing): khung ba chấm, ẩn giờ và nội dung", "false"],
   ["reactions", "hàng cảm xúc dưới khung (BubbleReactions)", ""],
   ["actions", "MessageActions hiện khi rê chuột hoặc focus vào tin, đè mép dưới phải khung", ""],
 ] as const
@@ -25,6 +38,13 @@ const PART_PROPS = [
   ["MessageReply", "blockquote trích tin được trả lời: viền trái 3 px border-brand, Text sm text-tertiary", ""],
   ["MessageActions", "cụm thao tác role toolbar (cần aria-label): nền bg-primary-alt, bo 8, shadow-xl", ""],
   ["MessageAction: icon, accessibleLabel", "nút 20, icon 16 fg-quaternary; tên đọc bắt buộc", ""],
+  ["MessageFile: icon, fileName, fileSize", "tệp đính kèm: icon 40 cách 12, tên Text sm Medium, dung lượng", ""],
+  ["MessageAudio: duration, playing, onPlayingChange, playLabel", "tin thoại: nút phát 32 (aria-pressed), sóng âm trang trí, thời lượng", ""],
+  ["MessageImage: children, fileName, fileSize", "ảnh 4:3 bo 6 (figure), tên và dung lượng dưới ảnh", ""],
+  ["MessageVideo", "khung 16:9 bo 8 cho thẻ video có controls và phụ đề", ""],
+  ["MessageLinkCard: title, description", "thẻ tóm tắt liên kết: icon link, tiêu đề, mô tả", ""],
+  ["MessageLinkPreview", "ảnh xem trước 1.91:1 (Open graph)", ""],
+  ["MessageLink", "đường dẫn Text md text-brand-secondary", ""],
 ] as const
 
 const CODE = `import { Message, MessageAction, MessageActions, MessageReply } from "@/components/ui/message"
@@ -50,7 +70,8 @@ const COMPOSITION = `Message (article, tên là name)
 ├── header: name · time · status (tin gửi)
 ├── khung (children)
 │   ├── MessageReply (trích tin được trả lời)
-│   └── chữ, tệp, ảnh
+│   ├── chữ
+│   └── MessageFile · MessageAudio · MessageImage · MessageVideo · MessageLinkCard · MessageLinkPreview · MessageLink
 ├── MessageActions (hiện khi rê chuột, focus)
 │   └── MessageAction
 └── reactions (BubbleReactions)`
@@ -85,7 +106,7 @@ export default function MessagePage() {
   return (
     <ComponentDoc
       slug="message"
-      status="Aligned"
+      status="Stable"
       figmaNodeId="1242-996"
       description={
         <p>
@@ -141,6 +162,46 @@ export default function MessagePage() {
               <Message sent name="Bạn" time="10:03" status="failed">Gửi lỗi, bấm để gửi lại</Message>
             </div>
           </Section>
+
+          <Section level={3} id="attachments" title="Tệp, thoại, ảnh, video" note="file, audio: khung nền bg-primary đệm 12 ở cả tin nhận. image, video: không khung, ảnh 4:3 bo 6, video 16:9 bo 8.">
+            <div className="flex w-full max-w-120 flex-col gap-3xl">
+              <Message type="file" name="Minh Tú" time="10:10" avatar={<Face src="/examples/avatar-2.svg" initials="MT" />}>
+                <MessageFile icon={<FileContentIcon className="text-fg-error-primary" />} fileName="Bao-gia-thang-12.pdf" fileSize="1,2 MB" />
+              </Message>
+              <Message type="audio" sent name="Bạn" time="10:11" status="unread">
+                <AudioDemo />
+              </Message>
+              <Message type="image" name="Minh Tú" time="10:12" avatar={<Face src="/examples/avatar-2.svg" initials="MT" />}>
+                <MessageImage fileName="phong-canh.png" fileSize="240 KB">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src="/examples/landscape.svg" alt="Ảnh phong cảnh núi và mặt trời" />
+                </MessageImage>
+              </Message>
+              <Message type="video" sent name="Bạn" time="10:13" status="read">
+                <MessageVideo>
+                  <video controls preload="none" poster="/examples/landscape.svg" aria-label="Video phong cảnh">
+                    <track kind="captions" src="/examples/captions.vtt" srcLang="vi" label="Tiếng Việt" default />
+                  </video>
+                </MessageVideo>
+              </Message>
+            </div>
+          </Section>
+
+          <Section level={3} id="links" title="Liên kết" note="link-minimal: thẻ tóm tắt (icon link, tiêu đề, mô tả) và đường dẫn. link-preview: ảnh xem trước 1.91:1 và đường dẫn. Khung đệm 12.">
+            <div className="flex w-full max-w-120 flex-col gap-3xl">
+              <Message type="link-minimal" name="Minh Tú" time="10:20" avatar={<Face src="/examples/avatar-2.svg" initials="MT" />}>
+                <MessageLinkCard title="Healing UI" description="Thư viện component dựng từ design system Figma" />
+                <MessageLink href="https://healing-ui.vercel.app">https://healing-ui.vercel.app</MessageLink>
+              </Message>
+              <Message type="link-preview" sent name="Bạn" time="10:21" status="read">
+                <MessageLinkPreview>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src="/examples/landscape.svg" alt="" />
+                </MessageLinkPreview>
+                <MessageLink href="https://healing-ui.vercel.app/docs/components">https://healing-ui.vercel.app/docs/components</MessageLink>
+              </Message>
+            </div>
+          </Section>
         </>
       }
       api={[
@@ -156,7 +217,9 @@ export default function MessagePage() {
       figmaDiff={
         <>
           <li>Bảng mapping cũ ghi các phần con MessageAvatar, MessageContent, MessageHeader, MessageFooter; gộp thành prop (avatar, name, time, status, reactions, actions) vì phần nào cũng chỉ có một chỗ đặt.</li>
-          <li>type message, message-reply, writing có ở đây (writing là typing). file, audio, video, image, link-minimal, link-preview: làm ở đợt sau, tạm đặt nội dung riêng vào children.</li>
+          <li>Đủ 9 type: message-reply là MessageReply trong children, writing là typing; các type còn lại là prop type kèm phần con tương ứng (MessageFile, MessageAudio, MessageImage, MessageVideo, MessageLinkCard, MessageLinkPreview, MessageLink).</li>
+          <li>MessageVideo chỉ là khung; trình phát dùng thẻ video có controls và phụ đề (Figma Video player chưa có trong code).</li>
+          <li>Sóng âm của MessageAudio là trang trí cố định, không vẽ từ tệp âm thanh.</li>
           <li>actionsPanel là trạng thái thật (rê chuột, focus), không phải prop; Figma ẩn hàng cảm xúc khi hiện cụm thao tác, code đè cụm lên.</li>
           <li>Icon thao tác theo tên trong mô tả Figma (thêm cảm xúc, trả lời, sao chép, thêm); hình mẫu trong Figma là icon khác.</li>
         </>

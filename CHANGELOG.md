@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 17/12/2026
 
+- **Message** lên Stable: thêm prop `type` (file, audio, video, image, link-minimal, link-preview như Figma) và `MessageFile`, `MessageAudio`, `MessageImage`, `MessageVideo`, `MessageLinkCard`, `MessageLinkPreview`, `MessageLink`.
 - **Message**: sửa theo trang so Figma: hàng cảm xúc canh phải, khe 4; khung trích tin gửi nền bg-secondary; MessageActions luôn ở chế độ tối (Figma ghim Dark); ba chấm đang soạn so le.
 - **Message** (mới): tin dạng dòng `Message` (name, time, status, avatar, typing, reactions, actions), `MessageReply`, `MessageActions`, `MessageAction` (Figma Message type message, message-reply, writing).
 - **Bubble**: `BubbleGroup` thêm `name`, `avatar`, `status` (Figma Message group: tên chat nhóm, avatar đáy chuỗi, dòng đã xem). Không đổi cách dùng cũ; DOM bọc thêm một lớp cho hàng avatar.

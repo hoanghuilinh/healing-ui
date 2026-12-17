@@ -4012,6 +4012,18 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Trạng thái gửi"
   },
   {
+    "page": "Message",
+    "href": "/docs/components/message",
+    "id": "attachments",
+    "title": "Tệp, thoại, ảnh, video"
+  },
+  {
+    "page": "Message",
+    "href": "/docs/components/message",
+    "id": "links",
+    "title": "Liên kết"
+  },
+  {
     "page": "Meter",
     "href": "/docs/components/meter",
     "id": "installation",

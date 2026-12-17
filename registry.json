@@ -1547,7 +1547,7 @@
       "name": "message",
       "type": "registry:ui",
       "title": "Message",
-      "description": "Tin nhắn dạng dòng: Message (name, time, status, avatar, typing, reactions, actions), MessageReply (trích tin được trả lời), MessageActions và MessageAction (cụm thao tác khi rê chuột).",
+      "description": "Tin nhắn dạng dòng: Message (name, time, status, avatar, type 9 như Figma, typing, reactions, actions), MessageReply, MessageFile, MessageAudio, MessageImage, MessageVideo, MessageLinkCard, MessageLinkPreview, MessageLink, MessageActions và MessageAction.",
       "dependencies": [
         "@healing-icons/react"
       ],

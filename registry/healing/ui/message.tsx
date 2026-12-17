@@ -5,7 +5,9 @@ import {
   CheckDoubleIcon,
   CheckIcon,
   CircleWarningIcon,
+  LinkIcon,
 } from "@healing-icons/react"
+import { MediaPauseIcon, MediaPlayIcon } from "@healing-icons/react/fill"
 
 import { cn } from "@/registry/healing/lib/utils"
 
@@ -13,6 +15,15 @@ import { cn } from "@/registry/healing/lib/utils"
 // Bảng ánh xạ: docs/mapping/message.md. Tin dạng dòng (tên, giờ, khung viền) cho kênh nhóm, hỗ trợ; chat kiểu Messenger dùng Bubble.
 
 type MessageStatus = "unread" | "read" | "failed"
+/** Kiểu khung theo Figma type (message-reply là message có MessageReply; writing là typing). */
+type MessageType =
+  | "message"
+  | "file"
+  | "audio"
+  | "video"
+  | "image"
+  | "link-minimal"
+  | "link-preview"
 
 const STATUS: Record<
   MessageStatus,
@@ -44,6 +55,11 @@ type MessageProps = Omit<React.ComponentProps<"article">, "children"> & {
   status?: MessageStatus
   /** Avatar md 32 bên trái, chỉ tin nhận. */
   avatar?: React.ReactNode
+  /**
+   * Kiểu khung (Figma type): message (mặc định, đệm 8 và 12); file, audio (nền bg-primary, đệm 12);
+   * video, image (không khung, nội dung tràn); link-minimal, link-preview (đệm 12).
+   */
+  type?: MessageType
   /** Đang soạn (Figma type writing): khung ba chấm, không có giờ và nội dung. */
   typing?: boolean
   /** Hàng cảm xúc dưới khung (Figma showReactions), ví dụ BubbleReactions. */
@@ -62,6 +78,7 @@ function Message({
   dateTime,
   status,
   avatar,
+  type = "message",
   typing = false,
   reactions,
   actions,
@@ -75,6 +92,7 @@ function Message({
     <article
       data-slot="message"
       data-sent={sent || undefined}
+      data-type={type}
       aria-labelledby={nameId}
       className={cn("group/message flex w-full items-start gap-xl", className)}
       {...props}
@@ -141,10 +159,16 @@ function Message({
             <div
               data-slot="message-body"
               className={cn(
-                "flex w-full flex-col gap-sm rounded-md px-xl py-md text-md wrap-break-word text-primary inset-ring inset-ring-(--color-border-secondary)",
-                sent
-                  ? "rounded-tr-none bg-primary"
-                  : "rounded-tl-none bg-secondary"
+                "flex w-full flex-col gap-sm text-md wrap-break-word text-primary",
+                type !== "video" &&
+                  type !== "image" && [
+                    "rounded-md inset-ring inset-ring-(--color-border-secondary)",
+                    sent ? "rounded-tr-none" : "rounded-tl-none",
+                    type === "message" ? "px-xl py-md" : "p-xl",
+                    type === "file" || type === "audio" || sent
+                      ? "bg-primary"
+                      : "bg-secondary",
+                  ]
               )}
             >
               {children}
@@ -243,5 +267,253 @@ function MessageAction({
   )
 }
 
-export { Message, MessageAction, MessageActions, MessageReply }
-export type { MessageActionProps, MessageProps, MessageStatus }
+type MessageFileProps = Omit<React.ComponentProps<"div">, "children"> & {
+  /** Icon loại tệp 40 (Figma File type icon), ví dụ ảnh thu nhỏ hoặc icon. */
+  icon: React.ReactNode
+  /** Tên tệp: Text sm Medium, text-secondary, cắt bớt khi dài. */
+  fileName: React.ReactNode
+  /** Dung lượng: Text sm, text-tertiary. */
+  fileSize?: React.ReactNode
+}
+
+/** Tệp đính kèm (Figma type file): icon 40 cách 12, tên và dung lượng. Đặt trong Message type="file". */
+function MessageFile({
+  icon,
+  fileName,
+  fileSize,
+  className,
+  ...props
+}: MessageFileProps) {
+  return (
+    <div
+      data-slot="message-file"
+      className={cn("flex min-w-0 items-center gap-xl", className)}
+      {...props}
+    >
+      <span
+        aria-hidden
+        className="flex size-10 shrink-0 items-center justify-center [&_img]:size-10 [&_img]:rounded-md [&_svg]:size-10"
+      >
+        {icon}
+      </span>
+      <span className="flex min-w-0 flex-1 flex-col text-sm">
+        <span className="truncate font-medium text-secondary">{fileName}</span>
+        {fileSize != null ? (
+          <span className="text-tertiary">{fileSize}</span>
+        ) : null}
+      </span>
+    </div>
+  )
+}
+
+/** Độ cao vạch sóng âm mẫu (0..1), lặp theo chiều rộng; chỉ để trang trí. */
+const WAVE = [
+  0.35, 0.6, 0.9, 0.5, 0.75, 1, 0.55, 0.3, 0.65, 0.85, 0.45, 0.7, 0.95, 0.4,
+  0.6, 0.8, 0.5, 0.3, 0.55, 0.75,
+]
+
+type MessageAudioProps = Omit<React.ComponentProps<"div">, "children"> & {
+  /** Thời lượng hoặc thời gian còn lại: Text xs, text-tertiary. */
+  duration: React.ReactNode
+  /** Đang phát: nút đổi sang tạm dừng (aria-pressed). */
+  playing?: boolean
+  /** Bấm nút phát, tạm dừng. */
+  onPlayingChange?: (playing: boolean) => void
+  /** Tên nút, mặc định "Phát tin thoại". */
+  playLabel?: string
+}
+
+/** Tin thoại (Figma type audio): nút phát tròn 32 fg-brand-primary_alt, sóng âm trang trí (vạch 1 px như Figma), thời lượng. Đặt trong Message type="audio". */
+function MessageAudio({
+  duration,
+  playing = false,
+  onPlayingChange,
+  playLabel = "Phát tin thoại",
+  className,
+  ...props
+}: MessageAudioProps) {
+  return (
+    <div
+      data-slot="message-audio"
+      className={cn("flex items-center gap-md", className)}
+      {...props}
+    >
+      <button
+        type="button"
+        aria-label={playLabel}
+        aria-pressed={playing}
+        onClick={() => onPlayingChange?.(!playing)}
+        className="inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-fg-brand-primary-alt text-fg-white outline-none focus-visible:shadow-focus-ring [&_svg]:size-4"
+      >
+        {playing ? (
+          <MediaPauseIcon aria-hidden />
+        ) : (
+          <MediaPlayIcon aria-hidden />
+        )}
+      </button>
+      <span
+        aria-hidden
+        className="flex h-8 min-w-0 flex-1 items-center gap-xxs overflow-hidden text-fg-brand-primary-alt"
+      >
+        {Array.from({ length: 128 }, (_, i) => (
+          <span
+            key={i}
+            className="w-px shrink-0 rounded-full bg-current"
+            style={{ height: `${WAVE[i % WAVE.length] * 100}%` }}
+          />
+        ))}
+      </span>
+      <span className="shrink-0 text-xs text-tertiary tabular-nums">
+        {duration}
+      </span>
+    </div>
+  )
+}
+
+type MessageImageProps = Omit<React.ComponentProps<"figure">, "children"> & {
+  /** Ảnh (img): khung 4:3, bo 6, viền border-image. */
+  children: React.ReactNode
+  /** Tên tệp dưới ảnh: Text sm Medium, text-secondary. */
+  fileName?: React.ReactNode
+  /** Dung lượng: Text sm, text-tertiary. */
+  fileSize?: React.ReactNode
+}
+
+/** Ảnh gửi kèm (Figma type image): khung 4:3 bo 6, tên và dung lượng phía dưới. Đặt trong Message type="image". */
+function MessageImage({
+  fileName,
+  fileSize,
+  className,
+  children,
+  ...props
+}: MessageImageProps) {
+  return (
+    <figure
+      data-slot="message-image"
+      className={cn("flex w-full flex-col gap-sm", className)}
+      {...props}
+    >
+      <div className="relative aspect-4/3 w-full overflow-hidden rounded-sm after:absolute after:inset-0 after:rounded-sm after:inset-ring after:inset-ring-(--color-border-image) [&_img]:size-full [&_img]:object-cover">
+        {children}
+      </div>
+      {fileName != null ? (
+        <figcaption className="flex min-w-0 items-center gap-xs text-sm">
+          <span className="min-w-0 flex-1 truncate font-medium text-secondary">
+            {fileName}
+          </span>
+          {fileSize != null ? (
+            <span className="shrink-0 text-tertiary">{fileSize}</span>
+          ) : null}
+        </figcaption>
+      ) : null}
+    </figure>
+  )
+}
+
+/** Video gửi kèm (Figma type video): khung bo 8, viền alpha-black-10; con là thẻ video có controls. Đặt trong Message type="video". */
+function MessageVideo({ className, ...props }: React.ComponentProps<"div">) {
+  return (
+    <div
+      data-slot="message-video"
+      className={cn(
+        "relative aspect-video w-full overflow-hidden rounded-md bg-secondary after:pointer-events-none after:absolute after:inset-0 after:rounded-md after:inset-ring after:inset-ring-(--color-alpha-black-10) [&_video]:size-full [&_video]:object-cover",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
+type MessageLinkCardProps = Omit<React.ComponentProps<"div">, "title"> & {
+  /** Tiêu đề trang: Text sm Medium, text-secondary. */
+  title: React.ReactNode
+  /** Mô tả ngắn: Text sm, text-tertiary. */
+  description?: React.ReactNode
+}
+
+/** Thẻ tóm tắt liên kết (Figma type link-minimal): icon link 16, tiêu đề, mô tả; nền bg-primary, viền, bo 8. */
+function MessageLinkCard({
+  title,
+  description,
+  className,
+  ...props
+}: MessageLinkCardProps) {
+  return (
+    <div
+      data-slot="message-link-card"
+      className={cn(
+        "flex w-full gap-sm rounded-md bg-primary py-md pr-xl pl-md text-sm inset-ring inset-ring-(--color-border-secondary)",
+        className
+      )}
+      {...props}
+    >
+      <span
+        aria-hidden
+        className="flex pt-xxs text-fg-quaternary [&_svg]:size-4"
+      >
+        <LinkIcon />
+      </span>
+      <span className="flex min-w-0 flex-1 flex-col">
+        <span className="truncate font-medium text-secondary">{title}</span>
+        {description != null ? (
+          <span className="truncate text-tertiary">{description}</span>
+        ) : null}
+      </span>
+    </div>
+  )
+}
+
+/** Ảnh xem trước của liên kết (Figma type link-preview, Open graph image): tỉ lệ 1.91:1, bo 6, viền border-image. */
+function MessageLinkPreview({
+  className,
+  ...props
+}: React.ComponentProps<"div">) {
+  return (
+    <div
+      data-slot="message-link-preview"
+      className={cn(
+        "relative aspect-[1.91/1] w-full overflow-hidden rounded-sm after:absolute after:inset-0 after:rounded-sm after:inset-ring after:inset-ring-(--color-border-image) [&_img]:size-full [&_img]:object-cover",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
+/** Đường dẫn trong tin: Text md, text-brand-secondary, gạch chân khi rê chuột, xuống dòng khi dài. */
+function MessageLink({ className, ...props }: React.ComponentProps<"a">) {
+  return (
+    <a
+      data-slot="message-link"
+      className={cn(
+        "text-md break-all text-brand-secondary underline-offset-2 outline-none hover:underline focus-visible:rounded-xs focus-visible:shadow-focus-ring",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
+export {
+  Message,
+  MessageAction,
+  MessageActions,
+  MessageAudio,
+  MessageFile,
+  MessageImage,
+  MessageLink,
+  MessageLinkCard,
+  MessageLinkPreview,
+  MessageReply,
+  MessageVideo,
+}
+export type {
+  MessageActionProps,
+  MessageAudioProps,
+  MessageFileProps,
+  MessageImageProps,
+  MessageLinkCardProps,
+  MessageProps,
+  MessageStatus,
+  MessageType,
+}
