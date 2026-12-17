@@ -656,8 +656,9 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
-| 8 | Navigation bar | [14391:111](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=14391-111) | registry/healing/ui/navigation-bar.tsx | Chưa | Chưa | Chưa | Planned |  |
-| 8 | Top app bar | [16516:663](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=16516-663) | registry/healing/ui/top-app-bar.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 8 | App bar | không có (gộp Navigation bar, Top app bar) | registry/healing/ui/app-bar.tsx | Xong ([bảng](mapping/app-bar.md)) | Không cần (hai set Figma ghi ở hai dòng dưới) | Xong | Stable | Tên code của Navigation bar (iOS) và Top app bar (Android) |
+| 8 | Navigation bar | [14391:111](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=14391-111) | registry/healing/ui/app-bar.tsx (platform="ios") | Xong ([bảng](mapping/app-bar.md)) | Xong (CS-160: dòng Code) | Xong | Stable | Gộp vào AppBar; hasModal chưa làm |
+| 8 | Top app bar | [16516:663](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=16516-663) | registry/healing/ui/app-bar.tsx (platform="android") | Xong ([bảng](mapping/app-bar.md)) | Xong (CS-160: dòng Code, Từ khoá) | Xong | Stable | Gộp vào AppBar; scrolled là material secondary |
 
 ### Trang FAB ([17005:28](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17005-28))
 

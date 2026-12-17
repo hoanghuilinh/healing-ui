@@ -129,6 +129,7 @@ Viết tắt nguồn tên: **APG** (W3C ARIA Authoring Practices), **sc** (shadc
 | (không có) | Carousel indicators | Pagination dots | Pagination dot group 1111:38, Pagination dot indicator 1111:1 | | style 2 | gộp | Chấm chuyển slide là phần con của Carousel (APG Carousel "slide picker"), không phải phân trang | APG Carousel | Carousel | Đã có |
 | (không có) | Steps | Stepper, Progress steps, Wizard | Progress steps 16828:2473 (layout 6), Progress step icon, Progress step, Progress step connector | `Steps`, `Step` | layout 6, type 5 | đổi tên | "Stepper" ở HIG là nút tăng giảm số: dễ nhầm. "Steps" (Ant) ngắn, đúng nghĩa | Ant Steps, M2 Stepper | Progress | Đã có |
 | (không có) | Tree view | Tree | Tree view 12451:566966 | `TreeView`, `TreeViewItem` | type 2 | khớp | APG Tree view. Code 17/12/2026 (Claude tự duyệt theo A13): tự dựng (Base UI chưa có Tree); kéo thả để sau | APG | Collapsible | Đã có |
+| (không có) | App bar | Navigation bar, Top app bar, Header mobile | Navigation bar 14391:111 (50), Top app bar 16516:663 (8) | `AppBar` | platform 2, variant 7, material 6 | gộp | Thanh đầu màn hình di động iOS và Android: cùng vai trò, khác hình thức (A1b). Code 18/12/2026 (Claude tự duyệt theo A13) | HIG Navigation bar, M3 Top app bar | Icon button | Đã có |
 | (không có) | Tab bar | Bottom navigation, Navigation bar (M3) | Tab bar 18223:509, Tab bar item 14707:1329 | `TabBar`, `TabBarItem` | platform 2, layout 2, material 2, itemStyle 3, tone 2 | khớp | Điều hướng đáy màn hình di động (nav + liên kết, không phải tablist). Code 18/12/2026 (Claude tự duyệt theo A13); Tab bar item là phần con | HIG Tab bar, M3 Navigation bar | Count badge, Dot, FAB | Đã có |
 
 ## 5. Data display
@@ -230,7 +231,6 @@ Viết tắt nguồn tên: **APG** (W3C ARIA Authoring Practices), **sc** (shadc
 | shadcn | Healing đề xuất | Alias | Figma hiện tại | Phần con | Biến thể | Trạng thái | Lý do | Nguồn | Phụ thuộc | Ưu tiên |
 |---|---|---|---|---|---|---|---|---|---|---|
 | (không có) | Khung thiết bị | iPhone, Status bar, Keyboard | iPhone 17 14386:166580, Status bar 16500:100009, Keyboard 13227:4011 | | | thừa | Khung minh hoạ iOS, Android, không phải component web | HIG | | Không |
-| (không có) | App bar | Navigation bar, Top app bar | Navigation bar 14391:111 (50), Top app bar 16516:663 | | | Blocks | Thanh đầu màn hình mobile | HIG, M3 | Icon button | Sau |
 | (không có) | (gộp vào component web) | Bottom sheet, Action sheet, Snackbar, Mobile dialog, Mobile footer, Mobile context menu, Mobile dropdown menu item, Cell, Cell group, Cell swipe actions | 10 set | | | gộp | Đã ghi ở Drawer, Toast, Dialog, Context menu, Menu, List | | | Sau |
 
 ## 12. Blocks (pattern ghép)
@@ -381,6 +381,7 @@ Người mới thường tìm theo việc cần làm, không theo tên component
 | Toggle group | căn lề, căn trái giữa phải, định dạng chữ, in đậm nghiêng gạch chân, thanh định dạng, text alignment |
 | Tooltip | gợi ý khi rê chuột, chú thích nhỏ, hint |
 | Tour | hướng dẫn lần đầu, onboarding, giới thiệu tính năng |
+| App bar | top app bar, header Android, thanh đầu màn hình iOS |
 | Tab bar | bottom navigation, thanh tab đáy, iOS, Android |
 | Tree view | cây thư mục, danh sách lồng nhau |
 | Video player | phát video, xem video, play video |

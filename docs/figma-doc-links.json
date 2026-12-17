@@ -37,6 +37,8 @@
     { "id": "18266:338", "name": "Mobile context menu", "path": "/docs/components/context-menu" },
     { "id": "15575:83749", "name": "Mobile dropdown menu item", "path": "/docs/components/menu" },
     { "id": "18924:12955", "name": "Mobile dialog", "path": "/docs/components/alert-dialog" },
+    { "id": "14391:111", "name": "Navigation bar", "path": "/docs/components/app-bar" },
+    { "id": "16516:663", "name": "Top app bar", "path": "/docs/components/app-bar" },
     { "id": "18223:509", "name": "Tab bar", "path": "/docs/components/tab-bar" },
     { "id": "14707:1329", "name": "Tab bar item", "path": "/docs/components/tab-bar" },
     { "id": "9264:576771", "name": "Video player", "path": "/docs/components/video-player" },

@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 18/12/2026
 
+- **App bar** (mới): `AppBar` (Figma Navigation bar, Top app bar): thanh đầu màn hình di động iOS, Android; tiêu đề thường, hai dòng, lớn; nền solid, secondary, glass, fade, overlay.
 - **Tab bar** (mới): `TabBar`, `TabBarItem` (Figma Tab bar, Tab bar item): thanh tab đáy di động iOS, Android, sát đáy hoặc nổi, nền đặc hoặc kính; số đếm, chấm báo đọc kèm ngữ cảnh.
 - **List**: thêm `size="cell"` và `ListGroup` (Figma Cell, Cell group kiểu iOS Settings): khung bo 12, dòng 44 hoặc 62, ô icon màu 30, kẻ dưới lùi theo ô icon, tiêu đề và chú thích nhóm nối bằng aria-labelledby, aria-describedby.
 - **Menu**, **Context menu**: thêm `size="mobile"` (Figma Mobile dropdown menu item, Mobile context menu): dòng 44, icon 20, khung lề ngang 16, rộng tối thiểu 250.
