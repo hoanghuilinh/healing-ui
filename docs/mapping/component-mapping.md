@@ -204,7 +204,8 @@ Viết tắt nguồn tên: **APG** (W3C ARIA Authoring Practices), **sc** (shadc
 | Separator | Separator | Divider, Rule | Separator 19170:207 (tone 4), Divider 1252:126874 (type 5) | `Separator` | orientation 2, tone 4, có nhãn | gộp | Hai set trùng vai trò role separator; Divider có chữ, nút là Separator có children | APG, sc | không | Đã có (Aligned) |
 | Scroll Area | Scroll area | Scrollbar | Scrollbar 13845:91743 | `ScrollArea`, `ScrollBar` | style 2, size 3 | đổi tên | Figma chỉ có thanh cuộn (phần con); component là vùng cuộn như sc, BUI | sc, BUI | không | Đã có |
 | Resizable | Resizable | Split pane, Splitter | Resizable handle 17018:4717 | `ResizablePanelGroup`, `ResizablePanel`, `ResizableHandle` | orientation 2 | khớp | Figma có phần con handle. Code 17/12/2026 (Claude tự duyệt theo A13): tự dựng theo APG, không thêm react-resizable-panels | sc, APG Window splitter | không | Đã có |
-| (không có) | Page header, Section header, Section label, Section footer | | 1239:122640, 1214:38, 5013:376534, 3275:372571 | | | Blocks | Ghép tiêu đề, nút, tab | Figma | Button, Tabs | Sau |
+| (không có) | Page header | Section header, Page heading, Page title | Page header 1239:122640 (12), Section header 1214:38 (12) | `PageHeader`, `SectionHeader` | size 2 (Section header) | gộp | Đầu trang (h1) và đầu khối (h2) cùng khung, khác cỡ chữ: một file hai export. Code 18/12/2026 (Claude tự duyệt theo A13); banner để Blocks | Figma, Atlassian Page header | Button, Breadcrumb, Tabs | Đã có |
+| (không có) | Section label, Section footer | | 5013:376534, 3275:372571 | | | Blocks | Ghép tiêu đề, nút | Figma | Button | Sau |
 | (không có) | Toolbar | | (Text editor toolbar, Bulk action bar) | `Toolbar`, `ToolbarButton`, `ToolbarGroup`, `ToolbarSeparator`, `ToolbarLink` | variant plain, floating | thiếu | APG Toolbar (phím mũi tên); cần cho Text editor, Bulk action bar. sc không có, BUI có. Code 17/12/2026 (Claude tự duyệt theo A13): nút theo Rich text editor icon, floating theo floating toolbar | APG, BUI | Toggle, Button | Đã có |
 
 ## 9. Media
@@ -382,6 +383,7 @@ Người mới thường tìm theo việc cần làm, không theo tên component
 | Tooltip | gợi ý khi rê chuột, chú thích nhỏ, hint |
 | Tour | hướng dẫn lần đầu, onboarding, giới thiệu tính năng |
 | App bar | top app bar, header Android, thanh đầu màn hình iOS |
+| Page header | page title, page heading, tiêu đề trang, đầu khối |
 | Tab bar | bottom navigation, thanh tab đáy, iOS, Android |
 | Tree view | cây thư mục, danh sách lồng nhau |
 | Video player | phát video, xem video, play video |
