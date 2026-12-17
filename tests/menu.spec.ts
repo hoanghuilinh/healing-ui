@@ -90,3 +90,20 @@ test("menu: → mở menu con bên phải, ← đóng và về dòng mở", asyn
   await expect(link).toBeHidden()
   await expect(sub).toBeFocused()
 })
+
+test("menu: MenuHeader sát mép trên, cao 64, cách dòng đầu 6; ↓ vào thẳng dòng đầu (header không là menuitem)", async ({ page }) => {
+  await page.goto(PAGE)
+  const trigger = page.getByRole("button", { name: "Có avatar" })
+  await trigger.focus()
+  await page.keyboard.press("ArrowDown")
+  const menu = page.getByRole("menu")
+  await expect(page.getByRole("menuitem", { name: "Hồ sơ" })).toBeFocused()
+  const geo = await menu.evaluate((m) => {
+    const box = m.getBoundingClientRect()
+    const h = m.querySelector("[data-slot=menu-header]")!.getBoundingClientRect()
+    const first = m.querySelector("[role=menuitem]")!.getBoundingClientRect()
+    return { top: h.top - box.top, height: h.height, gap: first.top - h.bottom }
+  })
+  expect(geo).toEqual({ top: 0, height: 64, gap: 6 })
+  await expect(menu.locator("[data-slot=menu-header]")).toContainText("Hoàng Linh")
+})
