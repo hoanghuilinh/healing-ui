@@ -18,6 +18,7 @@ const PROPS = [
   ["bare", "bỏ khung (đặt trong popover có khung riêng)", "false"],
   ["formats", "định dạng trong ô chọn: hex · rgb · hsl; một định dạng thì không có ô chọn. Giá trị phát ra vẫn là mã hex", "[\"hex\", \"rgb\", \"hsl\"]"],
   ["defaultFormat", "định dạng hiện lúc đầu", "phần tử đầu của formats"],
+  ["variant", "default (có vùng màu, Figma solid-color) · minimal (thanh hue, độ trong, ô HEX; rộng 312, Figma minimal-picker)", "default"],
   ["labels", "tên vùng màu, hue, độ trong, ô HEX, nút hút màu, tiêu đề Saved", "tiếng Anh"],
 ] as const
 
@@ -66,6 +67,9 @@ export default function ColorPickerPage() {
           <Section level={3} id="no-alpha" title="Không độ trong" note="alpha false: bỏ thanh và ô %, giá trị luôn 6 số.">
             <ColorPicker alpha={false} defaultValue={SAMPLE.green} />
           </Section>
+          <Section level={3} id="minimal" title="Minimal" note="variant minimal (Figma type=minimal-picker): rộng 312, đệm 16; không có vùng màu và ô chọn định dạng; ô HEX có chấm màu đang chọn. Cho popover nhỏ, thanh công cụ.">
+            <ColorPicker variant="minimal" defaultValue={SAMPLE.green} aria-label="Màu chữ" />
+          </Section>
         </>
       }
       api={[{ name: "ColorPicker", rows: PROPS }]}
@@ -77,7 +81,7 @@ export default function ColorPickerPage() {
       }
       figmaDiff={
         <>
-          <li>Mới làm type solid-color (không tab). Chưa làm palette-picker, gradient-stops, image-upload, các kiểu chỉ hàng ô màu hay một thanh.</li>
+          <li>Đã làm type solid-color (không tab) và minimal-picker. Chưa làm palette-picker (ô 20 px sát nhau dưới mức 24 × 24 của WCAG 2.5.8, đề xuất Figma đổi), gradient-stops, image-upload, các kiểu chỉ hàng ô màu hay một thanh.</li>
           <li>Ô định dạng của .Color inputs là thẻ select gốc (không phải Select của Healing): chạy gọn trong popover của Color input, trên điện thoại mở bảng chọn của hệ điều hành.</li>
           <li>Nút hút màu chỉ hiện khi trình duyệt có EyeDropper (Chrome, Edge); Figma luôn hiện.</li>
         </>
