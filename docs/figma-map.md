@@ -747,7 +747,7 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
-| 8 | Features section | [1344:104](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1344-104) | registry/healing/ui/features-section.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 8 | Features section | [1344:104](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1344-104) | registry/healing/blocks/features-01 (block) | Có | Có | Có | Aligned | simple-icons-02 là features-01 (theme default, brand); 41 type còn lại (mockup, tab, ảnh) làm dần |  |
 | 8 | Feature text | [1327:180772](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1327-180772) | registry/healing/ui/feature-text.tsx | Chưa | Chưa | Chưa | Planned |  |
 | 8 | Feature tab | [3285:387130](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=3285-387130) | registry/healing/ui/feature-tab.tsx | Chưa | Chưa | Chưa | Planned |  |
 

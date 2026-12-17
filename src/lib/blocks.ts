@@ -238,6 +238,14 @@ export const BLOCKS: readonly Block[] = [
     figma: "1517:334473",
     files: ["registry/healing/blocks/footer-01/page.tsx", "registry/healing/blocks/footer-01/components/site-footer.tsx"],
   },
+  {
+    name: "features-01",
+    title: "Features 01",
+    description: "Section tính năng: tiêu đề giữa, 6 tính năng có Featured icon xếp 3 cột (mobile 1 cột); theme default và brand.",
+    category: "marketing",
+    figma: "1344:104",
+    files: ["registry/healing/blocks/features-01/page.tsx", "registry/healing/blocks/features-01/components/features-section.tsx"],
+  },
 ]
 
 /** Trang xem riêng của mọi block (test a11y, ảnh chụp). */
