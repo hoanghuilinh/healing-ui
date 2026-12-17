@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 17/12/2026
 
+- **Segmented control** Stable (trang so Figma và code 3 hàng, Claude tự duyệt theo A13): không đổi code. Từ đây mọi thay đổi ghi ở đây.
 - **Tabs** Stable (trang so Figma và code: ngang 15 hàng, dọc 3 hàng, Claude tự duyệt theo A13): thêm `TabsSelect` (dưới 768 px hàng tab đổi thành Select) và `scrollButtons` ở TabsList (cuộn ngang, nút cuộn khi tràn); track viền phía trong (trước cao hơn 2 px); line-filled sm và line-filled dọc đệm theo Figma. Figma CS-119 sửa bề ngang Tabs dọc line-filled. Từ đây mọi thay đổi ghi ở đây.
 - **Skeleton** Stable (trang so Figma và code: Skeleton 5 hàng, Skeleton text 4 hàng, khớp từng px, Claude tự duyệt theo A13): không đổi code. Từ đây mọi thay đổi ghi ở đây.
 - **Alert** Stable (trang so Figma và code 14 hàng, Claude tự duyệt theo A13): viền vẽ phía trong như Figma (floating stroke cao 108, full-width 64 và 60, trước cao hơn 1 đến 2 px); lighter full-width bỏ đường kẻ; full-width stroke icon cách chữ 16. Từ đây mọi thay đổi ghi ở đây.
