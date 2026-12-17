@@ -1,0 +1,129 @@
+{
+ "component": "Description list item",
+ "figmaSet": "17013:204",
+ "rows": [
+  {
+   "id": "item-horizontal",
+   "label": "Mục horizontal: sm, sm emphasis, md, md emphasis",
+   "note": "Khớp: thường nhãn Medium text-tertiary, giá trị Regular text-primary; emphasis cả hai Semibold text-primary.",
+   "props": {
+    "showDivider": false
+   },
+   "variants": [
+    {
+     "layout": "horizontal",
+     "size": "sm",
+     "emphasis": "false"
+    },
+    {
+     "layout": "horizontal",
+     "size": "sm",
+     "emphasis": "true"
+    },
+    {
+     "layout": "horizontal",
+     "size": "md",
+     "emphasis": "false"
+    },
+    {
+     "layout": "horizontal",
+     "size": "md",
+     "emphasis": "true"
+    }
+   ]
+  },
+  {
+   "id": "item-vertical",
+   "label": "Mục vertical: sm, sm emphasis, md, md emphasis",
+   "note": "Khớp.",
+   "props": {
+    "showDivider": false
+   },
+   "variants": [
+    {
+     "layout": "vertical",
+     "size": "sm",
+     "emphasis": "false"
+    },
+    {
+     "layout": "vertical",
+     "size": "sm",
+     "emphasis": "true"
+    },
+    {
+     "layout": "vertical",
+     "size": "md",
+     "emphasis": "false"
+    },
+    {
+     "layout": "vertical",
+     "size": "md",
+     "emphasis": "true"
+    }
+   ]
+  },
+  {
+   "id": "item-justified",
+   "label": "Mục justified: sm, sm emphasis, md, md emphasis",
+   "note": "Khớp.",
+   "props": {
+    "showDivider": false
+   },
+   "variants": [
+    {
+     "layout": "justified",
+     "size": "sm",
+     "emphasis": "false"
+    },
+    {
+     "layout": "justified",
+     "size": "sm",
+     "emphasis": "true"
+    },
+    {
+     "layout": "justified",
+     "size": "md",
+     "emphasis": "false"
+    },
+    {
+     "layout": "justified",
+     "size": "md",
+     "emphasis": "true"
+    }
+   ]
+  },
+  {
+   "id": "item-action",
+   "label": "Mục có nút hành động (showAction), horizontal và justified, sm và md",
+   "note": "Đã sửa: nút nằm cuối hàng (giá trị giãn hết phần còn lại), khung nút cao bằng một dòng chữ; nút là Button utility tertiary 4xs (sm), 3xs (md) như Figma (trước là IconButton xs đặt sát giá trị, lề âm).",
+   "props": {
+    "showDivider": false,
+    "showAction": true
+   },
+   "variants": [
+    {
+     "layout": "horizontal",
+     "size": "sm",
+     "emphasis": "false"
+    },
+    {
+     "layout": "horizontal",
+     "size": "md",
+     "emphasis": "false"
+    },
+    {
+     "layout": "justified",
+     "size": "sm",
+     "emphasis": "false"
+    },
+    {
+     "layout": "justified",
+     "size": "md",
+     "emphasis": "false"
+    }
+   ]
+  }
+ ],
+ "effects": [],
+ "questions": []
+}

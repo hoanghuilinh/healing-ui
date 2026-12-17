@@ -25,3 +25,9 @@
 - Button utility chưa có trong code (bảng mapping ghi trùng vai trò Icon button nhỏ); action dùng IconButton xs, lề âm để hàng giữ 40, 48.
 - vertical: nút nằm trong dd cạnh giá trị, vì dl chỉ cho dt, dd trong mỗi mục.
 - grid: một cột dưới 768 px, hai cột từ 768 px (Figma mục rộng cố định 228).
+
+## Lên Stable (17/12/2026)
+
+Claude tự duyệt theo A13. Trang so danh sách (4 hàng): https://claude.ai/artifact/SXyHrAnjidn6dMainewPJF; trang so mục (4 hàng): https://claude.ai/artifact/LeHSxbSUhNWrednc1WGB4R
+- Khớp: 4 layout, 2 cỡ, emphasis; chỉ lệch khử răng cưa chữ.
+- Sửa: nút hành động nằm cuối hàng (giá trị giãn), khung nút cao bằng một dòng chữ; docs dùng ButtonUtility tertiary 4xs (sm), 3xs (md) như Figma thay IconButton xs.

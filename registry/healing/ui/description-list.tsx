@@ -59,7 +59,7 @@ type DescriptionListItemProps = Omit<React.ComponentProps<"div">, "children"> & 
   children?: React.ReactNode
   /** Dòng tổng, kết luận: nhãn và giá trị Semibold text-primary, đường kẻ border-primary. Tối đa một, đặt cuối. */
   emphasis?: boolean
-  /** Nút cạnh giá trị (Copy, Open link): IconButton size xs hierarchy tertiary, có accessibleLabel nêu đối tượng. */
+  /** Nút cuối hàng (Copy, Open link): ButtonUtility hierarchy tertiary, size 4xs (list sm) hoặc 3xs (md) như Figma, có accessibleLabel nêu đối tượng. */
   action?: React.ReactNode
 }
 
@@ -101,10 +101,13 @@ function DescriptionListItem({ className, label, children, emphasis = false, act
           layout === "justified" && "justify-end text-right"
         )}
       >
-        <span className="min-w-0 break-words">{children ?? "Chưa đặt"}</span>
+        <span className="min-w-0 flex-1 break-words">{children ?? "Chưa đặt"}</span>
         {action ? (
-          // Nút cao hơn dòng chữ: lề âm để hàng giữ cao 40, 48 như Figma (vùng bấm vẫn đủ 24 px).
-          <span data-slot="description-list-action" className="-my-sm flex shrink-0 items-center">
+          // Khung nút cao bằng một dòng chữ (20, 24) và nằm cuối hàng như Figma: giá trị giãn hết phần còn lại.
+          <span
+            data-slot="description-list-action"
+            className={cn("flex shrink-0 items-center justify-center", size === "sm" ? "h-5" : "h-6")}
+          >
             {action}
           </span>
         ) : null}

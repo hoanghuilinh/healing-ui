@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 17/12/2026
 
+- **Description list** Stable (trang so Figma và code 8 hàng, Claude tự duyệt theo A13): nút hành động ở cuối hàng, khung cao bằng dòng chữ; docs dùng ButtonUtility 4xs, 3xs như Figma. Từ đây mọi thay đổi ghi ở đây.
 - **Input OTP** Stable (trang so Figma và code 4 hàng, Claude tự duyệt theo A13): khớp từng px, không đổi code. Từ đây mọi thay đổi ghi ở đây.
 - **Number input** Stable (trang so Figma và code 16 hàng, Claude tự duyệt theo A13): cột mũi tên giữ viền border-control khi lỗi, đổi màu hover cùng khung. Từ đây mọi thay đổi ghi ở đây.
 - **Password input** Stable (trang so Figma và code, Claude tự duyệt theo A13): khớp từng px, không đổi code. Từ đây mọi thay đổi ghi ở đây.
