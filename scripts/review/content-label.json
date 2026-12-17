@@ -1,0 +1,54 @@
+{
+ "component": "Content label",
+ "figmaSet": "17187:320",
+ "swap": {
+  "prop": "icon",
+  "key": "460e43355ae706fe0535c1234cf4e2c955372529"
+ },
+ "rows": [
+  {
+   "id": "sm-none",
+   "label": "size sm, container none",
+   "note": "rộng 320; leading Featured icon gray soft md, icon Plus.",
+   "variants": [
+    {
+     "size": "sm",
+     "container": "none"
+    }
+   ]
+  },
+  {
+   "id": "sm-card",
+   "label": "size sm, container card",
+   "note": "rộng 360, nút gỡ 3xs; leading Featured icon gray soft md, icon Plus.",
+   "variants": [
+    {
+     "size": "sm",
+     "container": "card"
+    }
+   ]
+  },
+  {
+   "id": "md-none",
+   "label": "size md, container none",
+   "note": "rộng 320; leading Featured icon gray soft lg, icon Plus.",
+   "variants": [
+    {
+     "size": "md",
+     "container": "none"
+    }
+   ]
+  },
+  {
+   "id": "md-card",
+   "label": "size md, container card",
+   "note": "rộng 360, nút gỡ 3xs; leading Featured icon gray soft lg, icon Plus.",
+   "variants": [
+    {
+     "size": "md",
+     "container": "card"
+    }
+   ]
+  }
+ ]
+}

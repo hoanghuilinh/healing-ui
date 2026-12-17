@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 17/12/2026
 
+- **Content label** (mới): `ContentLabel` (Figma Content label): khối nội dung tĩnh có leading, tiêu đề, mô tả, trailing; container card có nút gỡ.
 - **Color swatch group** (mới): `ColorSwatchGroup`, `ColorSwatchGroupItem` (Figma Color swatch group): hàng ô màu chọn một, size sm, md, lg, nhãn, gợi ý, lỗi.
 - **Time slot** (mới): `TimeSlotGroup`, `TimeSlot` (Figma Time slot, .Time slot group): ô giờ đặt hẹn là radio, theo buổi hoặc cột ngày.
 - **Property field** (mới): `PropertyField`, `PropertyFieldValue`, `PropertyFieldInput` (Figma Property field, .Property value): dòng thuộc tính bản ghi, ô giá trị sửa tại chỗ.

@@ -549,6 +549,22 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "hasPage": false
   },
   {
+    "name": "Content label",
+    "slug": "content-label",
+    "aliases": [
+      "Content card",
+      "Media object"
+    ],
+    "keywords": [
+      "content card",
+      "media object",
+      "item header"
+    ],
+    "category": "Data display",
+    "group": "components",
+    "hasPage": true
+  },
+  {
     "name": "Context",
     "slug": "context",
     "aliases": [],

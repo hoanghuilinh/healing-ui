@@ -1544,6 +1544,24 @@
       ]
     },
     {
+      "name": "content-label",
+      "type": "registry:ui",
+      "title": "Content label",
+      "description": "Khối nội dung tĩnh: ContentLabel (size sm, md; container none, card; leading, title, subtext, badge, description, trailing, onRemove).",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/close-button"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/content-label",
+      "files": [
+        {
+          "path": "registry/healing/ui/content-label.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "color-swatch-group",
       "type": "registry:ui",
       "title": "Color swatch group",
