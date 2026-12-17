@@ -208,22 +208,57 @@ function DialogBody({ className, ...props }: React.ComponentProps<"div">) {
 type DialogFooterProps = React.ComponentProps<"div"> & {
   /** Đường kẻ trên footer (Figma showDivider). Mặc định true. */
   divider?: boolean
-  /** horizontal: nút ôm chữ, canh phải (mặc định, Figma basic) · vertical: xếp dọc rộng hết, nút chính trên cùng (Figma stretch). */
-  orientation?: "horizontal" | "vertical"
+  /**
+   * horizontal: nút ôm chữ, canh phải (mặc định, Figma basic) · vertical: xếp dọc rộng hết, nút chính trên cùng (Figma stretch
+   * của Modal footer, vertical của Mobile footer) · stretch (chỉ variant mobile): các nút chia đều một hàng, phần trái nằm trên
+   * (Figma Mobile footer stretch, information-vertical, legal).
+   */
+  orientation?: "horizontal" | "vertical" | "stretch"
+  /**
+   * dialog (mặc định): chân Modal, padding 16 × 20, dưới 768 px xếp dọc · mobile: chân màn hình ứng dụng di động (Figma Mobile
+   * footer): padding 16, nút Button lg, luôn một hàng, đáy chừa vùng an toàn; dùng được ngoài Dialog (đặt cuối màn, sticky).
+   */
+  variant?: "dialog" | "mobile"
+  /** Nền của variant mobile: solid bg-primary (mặc định) · glass kính mờ alpha-white-80, backdrop-blur-lg, shadow-lg. */
+  material?: "solid" | "glass"
 }
 
 /**
  * Chân: 1 đến 3 Button md, nút chính đặt cuối; padding 16 × 20, nút cách 12. Dưới 768 px (tablet) tự xếp dọc rộng hết.
- * Phần trái (Figma type checkbox, information, toggle, stepper, link-button): đặt DialogFooterLeading đầu tiên.
+ * Phần trái (Figma type checkbox, information, toggle, stepper, link-button, summary, legal): đặt DialogFooterLeading đầu tiên.
+ * variant="mobile" là Figma Mobile footer (danger: nút chính tone danger).
  */
-function DialogFooter({ className, divider = true, orientation = "horizontal", ...props }: DialogFooterProps) {
+function DialogFooter({
+  className,
+  divider = true,
+  orientation = "horizontal",
+  variant = "dialog",
+  material = "solid",
+  ...props
+}: DialogFooterProps) {
+  const mobile = variant === "mobile"
   return (
     <div
       data-slot="dialog-footer"
       data-orientation={orientation}
+      data-variant={variant}
       className={cn(
-        "flex shrink-0 flex-col-reverse gap-xl px-3xl py-2xl *:w-full",
-        orientation === "horizontal" && "tablet:flex-row tablet:justify-end tablet:*:w-auto",
+        "flex shrink-0 gap-xl",
+        mobile
+          ? [
+              "w-full p-2xl pb-[max(var(--spacing-2xl),env(safe-area-inset-bottom))]",
+              material === "glass" ? "bg-alpha-white-80 shadow-lg backdrop-blur-lg" : "bg-primary",
+              // Phần trái (DialogFooterLeading) luôn bên trái hàng nút, hoặc nằm trên rộng hết (stretch).
+              "*:data-[slot=dialog-footer-leading]:order-none",
+              orientation === "horizontal" && "flex-row items-center justify-end *:data-[slot=dialog-footer-leading]:mr-auto",
+              orientation === "vertical" && "flex-col-reverse *:w-full *:data-[slot=dialog-footer-leading]:order-last",
+              orientation === "stretch" &&
+                "flex-row flex-wrap *:flex-1 *:data-[slot=dialog-footer-leading]:mr-0 *:data-[slot=dialog-footer-leading]:basis-full",
+            ]
+          : [
+              "flex-col-reverse px-3xl py-2xl *:w-full",
+              orientation === "horizontal" && "tablet:flex-row tablet:justify-end tablet:*:w-auto",
+            ],
         divider && "border-t border-secondary",
         className
       )}

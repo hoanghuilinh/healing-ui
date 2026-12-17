@@ -122,3 +122,24 @@ test("dialog: phần trái footer ở bên trái từ 768, màn hẹp nằm trê
   m = await measure()
   expect(m.leadTop).toBeLessThan(m.btnTop)
 })
+
+test("dialog: footer mobile (Figma Mobile footer) đo theo Figma", async ({ page }) => {
+  await page.goto("/docs/components/dialog")
+  const footers = page.locator('section[aria-labelledby="mobile-footer"] [data-slot=dialog-footer]')
+  const box = async (i: number) => (await footers.nth(i).boundingBox())!
+  // basic: 1 + 16 + 44 + 16 = 77; legal 105 (chữ 16 + khe 12); vertical 133.
+  expect(Math.round((await box(0)).height)).toBe(77)
+  expect(Math.round((await box(4)).height)).toBe(105)
+  expect(Math.round((await box(5)).height)).toBe(133)
+  // basic: nút canh phải, một hàng.
+  const btns = footers.nth(0).getByRole("button")
+  const [a, b] = [(await btns.nth(0).boundingBox())!, (await btns.nth(1).boundingBox())!]
+  expect(Math.round(a.y)).toBe(Math.round(b.y))
+  expect(Math.round((await box(0)).x + (await box(0)).width - (b.x + b.width))).toBe(16)
+  // summary: phần trái bên trái, cùng hàng với nút.
+  const lead = (await footers.nth(3).locator("[data-slot=dialog-footer-leading]").boundingBox())!
+  expect(Math.round(lead.x - (await box(3)).x)).toBe(16)
+  // stretch: hai nút chia đều.
+  const s = footers.nth(4).getByRole("button")
+  expect(Math.round((await s.nth(0).boundingBox())!.width)).toBe(Math.round((await s.nth(1).boundingBox())!.width))
+})
