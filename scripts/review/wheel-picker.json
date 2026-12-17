@@ -1,0 +1,56 @@
+{
+ "component": "Wheel picker",
+ "figmaSet": "14619:3196",
+ "rows": [
+  {
+   "id": "time-12h",
+   "label": "time-12h",
+   "note": "10:30 AM.",
+   "variants": [
+    {
+     "type": "time-12h"
+    }
+   ]
+  },
+  {
+   "id": "date-time",
+   "label": "date-time",
+   "note": "Today 10:30. Cột code rộng theo chữ dài nhất (để không nhảy khi đổi giá trị) nên nhóm lệch vài px so với Figma.",
+   "variants": [
+    {
+     "type": "date-time"
+    }
+   ]
+  },
+  {
+   "id": "date",
+   "label": "date",
+   "note": "October 8 2026. Cột code rộng theo chữ dài nhất (để không nhảy khi đổi giá trị) nên nhóm lệch vài px so với Figma.",
+   "variants": [
+    {
+     "type": "date"
+    }
+   ]
+  },
+  {
+   "id": "duration",
+   "label": "duration",
+   "note": "Cột nhãn tĩnh.",
+   "variants": [
+    {
+     "type": "duration"
+    }
+   ]
+  },
+  {
+   "id": "month-year",
+   "label": "month-year",
+   "note": "October 2026. Cột code rộng theo chữ dài nhất (để không nhảy khi đổi giá trị) nên nhóm lệch vài px so với Figma.",
+   "variants": [
+    {
+     "type": "month-year"
+    }
+   ]
+  }
+ ]
+}

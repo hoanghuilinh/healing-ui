@@ -1,0 +1,25 @@
+import { expect, test } from "@playwright/test"
+
+test("Wheel picker: spinbutton, phím, bấm hàng lân cận", async ({ page }) => {
+  await page.goto("/docs/components/wheel-picker")
+  const time = page.getByRole("group", { name: "Time" })
+  expect((await time.boundingBox())!.height).toBe(176)
+  const hour = time.getByRole("spinbutton", { name: "Hour" })
+  await expect(hour).toHaveAttribute("aria-valuetext", "10")
+  await hour.focus()
+  await page.keyboard.press("ArrowDown")
+  await expect(hour).toHaveAttribute("aria-valuetext", "11")
+  await page.keyboard.press("PageUp")
+  await expect(hour).toHaveAttribute("aria-valuetext", "6")
+  await page.keyboard.press("End")
+  await expect(hour).toHaveAttribute("aria-valuetext", "12")
+  const minute = time.getByRole("spinbutton", { name: "Minute" })
+  const box = (await minute.boundingBox())!
+  await page.mouse.click(box.x + box.width / 2, box.y + 16)
+  await expect(minute).toHaveAttribute("aria-valuetext", "28")
+  await expect(page.getByText("Đã chọn 12:28 AM")).toBeVisible()
+  const period = time.getByRole("spinbutton", { name: "Period" })
+  await period.focus()
+  await page.keyboard.press("ArrowDown")
+  await expect(period).toHaveAttribute("aria-valuetext", "PM")
+})
