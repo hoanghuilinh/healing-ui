@@ -194,12 +194,14 @@ function Circle({
   // 3xs chỉ có circle (Figma Q82).
   const isHalf = half && size !== "3xs"
   const c = CIRCLE[size]
-  const r = (c.ring - c.stroke) / 2
+  // Figma: nét căn giữa trên vòng ring (ring + stroke = box), không nằm trong ring.
+  const r = c.ring / 2
   const full = 2 * Math.PI * r
   const arc = isHalf ? full / 2 : full
   const filled = ((value ?? 0) / 100) * arc
   const cx = c.box / 2
-  const h = isHalf ? c.box / 2 + c.stroke / 2 + (c.box - c.ring) / 2 : c.box
+  // Nửa vòng: nửa khung trên và nửa nét ở đầu tròn hai bên (Figma lg cao 154 = 140 + 14).
+  const h = isHalf ? c.box / 2 + c.stroke / 2 : c.box
   const ring = (
     <svg
       aria-hidden

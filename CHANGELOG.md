@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 17/12/2026
 
+- **Progress** Stable (trang so Figma và code thanh 4 hàng, vòng 3 hàng, Claude tự duyệt theo A13): sửa vòng circle, half-circle to bằng khung như Figma (trước đó nhỏ hơn một độ dày nét, ví dụ xs 144 thay vì 160); nửa vòng thấp hơn (lg 154). Figma CS-118 sửa cung nửa vòng. Từ đây mọi thay đổi ghi ở đây.
 - **Toggle group** Stable (trang so Figma và code 2 hàng, Claude tự duyệt theo A13): không đổi code; Figma CS-117 sửa màu icon nút bật. Từ đây mọi thay đổi ghi ở đây.
 - **Input group** Stable (trang so Figma và code 8 type, Claude tự duyệt theo A13): không đổi code. Từ đây mọi thay đổi ghi ở đây.
 - **Icon button group** Stable (trang so Figma và code 2 hàng, Claude tự duyệt theo A13): không đổi code; Figma CS-116 đưa viên glass, overlay về style mới như Icon button. Từ đây mọi thay đổi ghi ở đây.

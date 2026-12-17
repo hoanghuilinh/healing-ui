@@ -46,7 +46,7 @@ export default function ProgressPage() {
   return (
     <ComponentDoc
       slug="progress"
-      status="Aligned"
+      status="Stable"
       figmaNodeId="1085-57382"
       description={
         <p>

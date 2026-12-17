@@ -471,8 +471,8 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
-| 6 | Progress | [1085:57382](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1085-57382) | registry/healing/ui/progress.tsx | Xong ([bảng](mapping/progress.md)) | Chưa | Xong | Aligned | Đổi tên từ Progress bar (CS-031) ; shape bar, label của Figma là labelPosition |
-| 6 | Progress (circle) | [1084:2717](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1084-2717) | registry/healing/ui/progress.tsx | Xong ([bảng](mapping/progress.md)) | Chưa | Xong | Aligned | Đổi tên từ Progress circle (CS-031) ; shape circle, half-circle |
+| 6 | Progress | [1085:57382](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1085-57382) | registry/healing/ui/progress.tsx | Xong ([bảng](mapping/progress.md)) | Xong (CS-066: dòng Code) | Xong | Stable | Đổi tên từ Progress bar (CS-031) ; shape bar, label của Figma là labelPosition; trang so MpL14YbPYsrjAsGE8Te5aq |
+| 6 | Progress (circle) | [1084:2717](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1084-2717) | registry/healing/ui/progress.tsx | Xong ([bảng](mapping/progress.md)) | Xong (CS-066: dòng Code; CS-118 cung nửa vòng) | Xong | Stable | Đổi tên từ Progress circle (CS-031) ; shape circle, half-circle; trang so DJDP5vkQoQYcTS9UmDbGnZ |
 | 7 | Category bar | [17055:85](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17055-85) | registry/healing/ui/category-bar.tsx | Chưa | Chưa | Chưa | Planned |  |
 | 7 | Bullet chart | [17066:92](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17066-92) | registry/healing/ui/bullet-chart.tsx | Chưa | Chưa | Chưa | Planned |  |
 | 7 | Delta bar | [17066:125](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17066-125) | registry/healing/ui/delta-bar.tsx | Chưa | Chưa | Chưa | Planned |  |
