@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 17/12/2026
 
+- **Input OTP** Stable (trang so Figma và code 4 hàng, Claude tự duyệt theo A13): khớp từng px, không đổi code. Từ đây mọi thay đổi ghi ở đây.
 - **Number input** Stable (trang so Figma và code 16 hàng, Claude tự duyệt theo A13): cột mũi tên giữ viền border-control khi lỗi, đổi màu hover cùng khung. Từ đây mọi thay đổi ghi ở đây.
 - **Password input** Stable (trang so Figma và code, Claude tự duyệt theo A13): khớp từng px, không đổi code. Từ đây mọi thay đổi ghi ở đây.
 - **Native select** Stable (Figma không có set; so với Select bằng test từng size, Claude tự duyệt theo A13): mũi tên cỡ sm cách mép phải 10 như Select. Từ đây mọi thay đổi ghi ở đây.

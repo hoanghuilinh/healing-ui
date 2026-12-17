@@ -50,7 +50,7 @@ export default function InputOTPPage() {
   return (
     <ComponentDoc
       slug="input-otp"
-      status="Aligned"
+      status="Stable"
       figmaNodeId="1106-66757"
       description={
         <p>
