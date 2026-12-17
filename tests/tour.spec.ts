@@ -83,3 +83,29 @@ test("tour spotlight: lớp phủ khoét sáng theo phần tử đích, không c
   await page.keyboard.press("Escape")
   await expect(spot).toHaveCount(0)
 })
+
+test("tour Stable: mũi tên 12 xoay 45°, viền border-secondary, tâm nằm trên mép khung (Figma CS-121)", async ({ page }) => {
+  await page.goto(PAGE)
+  await page.getByRole("button", { name: "Bắt đầu tour" }).click()
+  const tour = page.locator("[data-slot=tour]")
+  const arrow = tour.locator("[data-slot=tour-arrow]")
+  await expect(arrow).toHaveAttribute("data-side", "bottom")
+  const css = await arrow.evaluate((el) => {
+    const s = getComputedStyle(el)
+    return { w: s.width, top: s.borderTopWidth, left: s.borderLeftWidth, color: s.borderTopColor, rotate: s.rotate }
+  })
+  expect(css).toMatchObject({ w: "12px", top: "1px", left: "1px", rotate: "45deg" })
+  const ref = await page.evaluate(() => {
+    const el = document.createElement("div")
+    el.className = "border border-secondary"
+    document.body.append(el)
+    const c = getComputedStyle(el).borderTopColor
+    el.remove()
+    return c
+  })
+  expect(css.color).toBe(ref)
+  const a = (await arrow.boundingBox())!
+  const box = (await tour.boundingBox())!
+  // Hình vuông 12 xoay 45° có hộp bao 16.97: tâm trên mép trên khung, nhô ra 8.5.
+  expect(Math.abs(a.y + a.height / 2 - box.y)).toBeLessThanOrEqual(1)
+})

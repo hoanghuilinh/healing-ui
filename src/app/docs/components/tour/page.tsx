@@ -49,7 +49,7 @@ export default function TourPage() {
   return (
     <ComponentDoc
       slug="tour"
-      status="Aligned"
+      status="Stable"
       figmaNodeId="17018:4968"
       description={
         <p>
