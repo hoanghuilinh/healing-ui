@@ -124,7 +124,7 @@ export default function SeparatorPage() {
           <Section level={3} id="band" title="Band" note="variant=&quot;band&quot;: dải nền bg-secondary bo radius-md; align=&quot;start&quot; cho dải nhãn sát mép khung (solid-text-divider).">
             <div className="flex max-w-(--width-xl) flex-col gap-3xl">
               <Separator variant="band">Today</Separator>
-              <Separator variant="band" align="start" className="rounded-none text-xs uppercase">
+              <Separator variant="band" align="start">
                 Recent
               </Separator>
             </div>

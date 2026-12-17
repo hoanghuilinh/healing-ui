@@ -1,0 +1,98 @@
+{
+ "component": "Divider",
+ "figmaSet": "1252:126874",
+ "hoverSelector": "[data-slot=separator] button",
+ "rows": [
+  {
+   "id": "heading-single-line",
+   "label": "type heading, style single-line",
+   "note": "Khớp.",
+   "variants": [
+    {
+     "type": "heading",
+     "style": "single-line"
+    }
+   ]
+  },
+  {
+   "id": "text-single-line",
+   "label": "type text, style single-line",
+   "note": "Khớp.",
+   "variants": [
+    {
+     "type": "text",
+     "style": "single-line"
+    }
+   ]
+  },
+  {
+   "id": "button-single-line",
+   "label": "type button, style single-line",
+   "note": "Lệch dưới 1 px: chữ của Button (đã Stable) rộng hơn chút trong Figma.",
+   "variants": [
+    {
+     "type": "button",
+     "style": "single-line"
+    }
+   ]
+  },
+  {
+   "id": "button-icon-single-line",
+   "label": "type button-icon, style single-line",
+   "note": "Khớp.",
+   "variants": [
+    {
+     "type": "button-icon",
+     "style": "single-line"
+    }
+   ]
+  },
+  {
+   "id": "heading-background-fill",
+   "label": "type heading, style background-fill",
+   "note": "Khớp.",
+   "variants": [
+    {
+     "type": "heading",
+     "style": "background-fill"
+    }
+   ]
+  },
+  {
+   "id": "text-background-fill",
+   "label": "type text, style background-fill",
+   "note": "Khớp.",
+   "variants": [
+    {
+     "type": "text",
+     "style": "background-fill"
+    }
+   ]
+  },
+  {
+   "id": "button-background-fill",
+   "label": "type button, style background-fill",
+   "note": "Như hàng single-line: chữ Button lệch dưới 1 px.",
+   "variants": [
+    {
+     "type": "button",
+     "style": "background-fill"
+    }
+   ]
+  },
+  {
+   "id": "solid-text-divider-background-fill",
+   "label": "type solid-text-divider, style background-fill",
+   "note": "Khớp sau khi sửa: band align=start cao 28 (đệm 6), vuông góc, chữ xs viết hoa sẵn trong component (trước cao 32, phải tự thêm className).",
+   "variants": [
+    {
+     "type": "solid-text-divider",
+     "style": "background-fill"
+    }
+   ]
+  }
+ ],
+ "questions": [
+  "dual-line không có trong code (ghép hai Separator quanh nội dung); button-group-icon, segmented là Button group, Segmented control đặt giữa đường, không so riêng."
+ ]
+}

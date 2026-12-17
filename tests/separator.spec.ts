@@ -48,3 +48,16 @@ test("separator: band nền bg-secondary, không có đường", async ({ page }
   const bg = await band.evaluate((e) => getComputedStyle(e).backgroundColor)
   expect(bg).not.toBe("rgba(0, 0, 0, 0)")
 })
+
+test("divider Stable: band giữa cao 36 bo 8; band đầu hàng (solid-text-divider) cao 28, vuông góc, chữ hoa 12 (Figma Divider 1252:126874)", async ({ page }) => {
+  await page.goto("/review/divider")
+  const band = page.locator("#text-background-fill [data-slot=separator]")
+  expect((await band.boundingBox())!.height).toBe(36)
+  await expect(band).toHaveCSS("border-top-left-radius", "8px")
+  const solid = page.locator("#solid-text-divider-background-fill [data-slot=separator]")
+  expect((await solid.boundingBox())!.height).toBe(28)
+  await expect(solid).toHaveCSS("border-top-left-radius", "0px")
+  await expect(solid).toHaveCSS("text-transform", "uppercase")
+  await expect(solid).toHaveCSS("font-size", "12px")
+  await expect(solid).toHaveCSS("padding-left", "20px")
+})
