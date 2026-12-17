@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 18/12/2026
 
+- **Blocks**: `pricing-02` (đầu trang bảng giá: nút chuyển Monthly/Annual, hai thẻ gói tính năng hai cột). **Tabs**: `type="track" size="lg"` rãnh đệm 6, bo 12 theo Figma (trước dùng chung đệm 4, bo 10).
 - **Blocks**: `content-01` (section nội dung: tiêu đề trái, bài viết phải).
 - **Blocks**: `careers-01` (6 vị trí tuyển dụng, theme default và brand).
 - **Blocks**: `navbar-01` (thanh điều hướng website, menu thả xuống, khung menu mobile).

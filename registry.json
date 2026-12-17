@@ -3409,6 +3409,31 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "pricing-02",
+      "type": "registry:block",
+      "title": "Pricing 02",
+      "description": "Đầu trang bảng giá theo Figma Pricing page header (simple-dual-check-items): Tabs track chuyển Monthly/Annual, hai thẻ gói tính năng hai cột.",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/badge",
+        "@healing/button",
+        "@healing/tabs"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#pricing-02",
+      "files": [
+        {
+          "path": "registry/healing/blocks/pricing-02/page.tsx",
+          "type": "registry:page",
+          "target": "app/pricing-02/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/pricing-02/components/pricing-plans.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }
