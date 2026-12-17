@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import {
-  ArrowRotateClockwiseIcon,
+  RefreshIcon,
   CircleCheckIcon,
   CircleXmarkIcon,
   CloudUploadIcon,
@@ -174,6 +174,8 @@ type FileUploadItemProps = Omit<React.ComponentProps<"li">, "children"> & {
   onRemove?: () => void
   /** Có hàm thì dòng lỗi có nút Thử lại. */
   onRetry?: () => void
+  /** Chữ nút thử lại. Mặc định "Thử lại". */
+  retryLabel?: React.ReactNode
 }
 
 const STATUS_TEXT: Record<FileUploadStatus, string> = {
@@ -197,6 +199,7 @@ function FileUploadItem({
   statusText,
   onRemove,
   onRetry,
+  retryLabel = "Thử lại",
   ...props
 }: FileUploadItemProps) {
   const value = Math.min(100, Math.max(0, progress))
@@ -207,7 +210,7 @@ function FileUploadItem({
       data-slot="file-upload-item"
       data-status={status}
       className={cn(
-        "relative isolate flex items-start gap-xl overflow-hidden rounded-xl bg-primary p-2xl",
+        "relative isolate flex items-start gap-md overflow-hidden rounded-xl bg-primary p-2xl",
         // Viền ở lớp ::after trên cùng: nền tô tiến độ (type fill) không che viền.
         "after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:inset-ring after:inset-ring-(--color-border-secondary) after:content-['']",
         "data-[status=error]:after:inset-ring-2 data-[status=error]:after:inset-ring-(--color-border-error)",
@@ -224,14 +227,15 @@ function FileUploadItem({
       )}
       <span
         className={cn(
-          "flex shrink-0 text-fg-quaternary",
+          "flex shrink-0",
+          status === "error" && !icon ? "text-fg-error-secondary" : "text-fg-quaternary",
           icon ? "[&_img]:size-10 [&_img]:rounded-md [&_img]:object-cover" : "[&_svg]:size-5",
           type === "fill" && !icon && "pt-xxs"
         )}
       >
         {icon ?? <FileIcon aria-hidden="true" />}
       </span>
-      <span className="flex min-w-0 flex-1 flex-col gap-xs">
+      <span className={cn("flex min-w-0 flex-1 flex-col", status === "error" ? "gap-sm" : "gap-xs")}>
         <span className="flex flex-col gap-xxs">
           <span className="truncate text-sm font-medium text-secondary">{name}</span>
           <span className="flex flex-wrap items-center gap-md text-sm text-tertiary">
@@ -250,12 +254,12 @@ function FileUploadItem({
           </span>
         </span>
         {type === "bar" && status === "uploading" && (
-          <Progress value={value} size="sm" labelPosition="right" aria-label={`Tiến độ tải ${name}`} />
+          <Progress value={value} size="md" labelPosition="right" aria-label={`Tiến độ tải ${name}`} />
         )}
         {status === "error" && onRetry && (
           <span className="flex">
-            <Button size="2xs" hierarchy="tertiary" tone="danger" iconLeading={<ArrowRotateClockwiseIcon />} onClick={onRetry}>
-              Thử lại
+            <Button size="2xs" hierarchy="tertiary" tone="danger" iconLeading={<RefreshIcon />} onClick={onRetry}>
+              {retryLabel}
             </Button>
           </span>
         )}
@@ -264,6 +268,7 @@ function FileUploadItem({
         <IconButton
           size="2xs"
           hierarchy="tertiary"
+          className="ms-xs"
           icon={status === "uploading" ? <XmarkIcon /> : <TrashIcon />}
           accessibleLabel={status === "uploading" ? `Huỷ tải ${name}` : `Xoá ${name}`}
           onClick={onRemove}

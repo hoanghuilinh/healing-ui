@@ -33,3 +33,10 @@
 - Không dùng aria-invalid trên vùng thả (button không nhận); lỗi đọc qua chữ lỗi nối aria-describedby.
 - Thanh Progress dùng size sm (rãnh 4) cho gọn trong dòng; Figma md (rãnh 8). Đề xuất xem lại khi lên Stable.
 - Chưa làm: Image upload (ảnh đại diện, logo), showReplace, bộ icon loại tệp.
+
+## Lên Stable (17/12/2026)
+
+Claude tự duyệt theo A13. Trang so Figma và code: vùng thả https://claude.ai/artifact/HkcvS9ZAPgkP1RFznmnTgP; dòng tệp https://claude.ai/artifact/22SzrmGSRptXLp5nWkpCNC
+- Sửa: icon cách chữ 8px (Figma Content gap 8), nút xoá cách 12px; thanh tiến độ size md; dòng lỗi icon tệp đỏ fg-error-secondary, khe 6px, nút thử lại icon Refresh; thêm prop retryLabel.
+- Sửa ở Progress: ô nhãn % bên phải cao đúng 20 (trước đó cao 24 theo line-height của cha).
+- Khớp: vùng thả sm, md, lỗi; dòng complete, fill.

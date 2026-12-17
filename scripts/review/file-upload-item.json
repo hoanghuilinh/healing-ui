@@ -1,0 +1,54 @@
+{
+ "component": "File upload item",
+ "figmaSet": "1175:100366",
+ "rows": [
+  {
+   "id": "bar-in-progress",
+   "label": "bar, in-progress",
+   "note": "Đã sửa: icon cách chữ 8px, thanh tiến độ md (cao 8), nhãn % cao 20 (sửa luôn ở Progress: ô nhãn không còn cao 24 theo line-height của cha).",
+   "variants": [
+    {
+     "type": "progress-bar",
+     "iconType": "simple",
+     "status": "in-progress"
+    }
+   ]
+  },
+  {
+   "id": "bar-complete",
+   "label": "bar, complete",
+   "note": "Khớp.",
+   "variants": [
+    {
+     "type": "progress-bar",
+     "iconType": "simple",
+     "status": "complete"
+    }
+   ]
+  },
+  {
+   "id": "bar-error",
+   "label": "bar, error",
+   "note": "Đã sửa: icon tệp đỏ (fg-error-secondary), icon nút thử lại là Refresh, khe 6px như Figma.",
+   "variants": [
+    {
+     "type": "progress-bar",
+     "iconType": "simple",
+     "status": "error"
+    }
+   ]
+  },
+  {
+   "id": "fill-in-progress",
+   "label": "fill, in-progress",
+   "note": "Khớp.",
+   "variants": [
+    {
+     "type": "progress-fill",
+     "iconType": "simple",
+     "status": "in-progress"
+    }
+   ]
+  }
+ ]
+}

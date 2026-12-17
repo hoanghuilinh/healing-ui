@@ -1,0 +1,45 @@
+{
+ "component": "File upload",
+ "figmaSet": "1175:101149",
+ "rows": [
+  {
+   "id": "sm",
+   "label": "size sm, desktop",
+   "note": "Khớp.",
+   "variants": [
+    {
+     "size": "sm",
+     "type": "progress-bar",
+     "breakpoint": "desktop",
+     "invalid": "false"
+    }
+   ]
+  },
+  {
+   "id": "md",
+   "label": "size md, desktop",
+   "note": "Khớp.",
+   "variants": [
+    {
+     "size": "md",
+     "type": "progress-bar",
+     "breakpoint": "desktop",
+     "invalid": "false"
+    }
+   ]
+  },
+  {
+   "id": "md-invalid",
+   "label": "size md, invalid",
+   "note": "Khớp: viền lỗi 2px.",
+   "variants": [
+    {
+     "size": "md",
+     "type": "progress-bar",
+     "breakpoint": "desktop",
+     "invalid": "true"
+    }
+   ]
+  }
+ ]
+}

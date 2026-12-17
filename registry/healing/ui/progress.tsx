@@ -138,7 +138,7 @@ function Bar({
     return (
       <div className="flex items-center gap-xl">
         {track}
-        <span className="w-10 shrink-0 text-right">{percent}</span>
+        <span className="flex w-10 shrink-0 justify-end">{percent}</span>
         {labelEl && <span className="sr-only">{labelEl}</span>}
       </div>
     )
