@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 18/12/2026
 
+- **Blocks**: `blog-10`, `blog-11` (trang blog có bài nổi bật lớn, theme default và brand).
 - **Blocks**: `blog-09` (thư viện bài viết thẻ lớn hai cột).
 - **Blocks**: `blog-08` (trang blog đầu trang brand, nút Load more thay phân trang).
 - **Blocks**: `blog-07` (trang blog đầu trang màu brand, thẻ có hàng tag).

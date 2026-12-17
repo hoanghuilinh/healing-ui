@@ -875,3 +875,22 @@ test("block blog-09: số đo Figma, thẻ lớn hai cột, Tabs pill-gray, mobi
   await page.getByRole("option", { name: "Product" }).click()
   await expect(root.getByRole("tabpanel").getByRole("article").filter({ visible: true })).toHaveCount(3)
 })
+
+test("block blog-10, blog-11: số đo Figma, bài nổi bật lớn, theme brand đè nền", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto("/view/blog-10")
+  const root = page.locator("[data-slot=blog-featured-grid]")
+  expect(Math.round((await root.boundingBox())!.height)).toBe(2666)
+  const featured = (await root.getByRole("article").first().boundingBox())!
+  expect([Math.round(featured.width), Math.round(featured.height)]).toEqual([1240, 979])
+  await expect(root.getByRole("article")).toHaveCount(7)
+  await page.goto("/view/blog-11")
+  expect(Math.round((await root.boundingBox())!.height)).toBe(2664)
+  const header = (await root.locator("header").boundingBox())!
+  const first = (await root.getByRole("article").first().boundingBox())!
+  expect(Math.round(header.y + header.height - first.y)).toBe(96)
+  await page.setViewportSize({ width: 393, height: 852 })
+  await page.goto("/view/blog-10")
+  expect(Math.round((await root.boundingBox())!.height)).toBe(3366)
+  await expect(root.getByRole("article").filter({ visible: true })).toHaveCount(6)
+})
