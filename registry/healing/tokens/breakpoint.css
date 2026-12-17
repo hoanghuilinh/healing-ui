@@ -50,6 +50,18 @@
   --column-min-width: var(--width-xs);
   --card-max-width: var(--width-sm);
   --bubble-max-width: 304px;
+  --letter-spacing-display-xs: 0em;
+  --letter-spacing-display-sm: 0em;
+  --letter-spacing-display-md: 0em;
+  --letter-spacing-display-lg: -0.02em;
+  --letter-spacing-display-xl: -0.02em;
+  --letter-spacing-display-2xl: -0.02em;
+  --letter-spacing-display-3xl: -0.02em;
+  --letter-spacing-display-4xl: -0.02em;
+  --letter-spacing-display-5xl: -0.02em;
+  --letter-spacing-display-6xl: -0.025em;
+  --letter-spacing-display-7xl: -0.03em;
+  --letter-spacing-display-8xl: -0.03em;
 }
 
 @media (width >= 768px) {
@@ -87,6 +99,18 @@
       --column-min-width: var(--width-sm);
       --card-max-width: 352px;
       --bubble-max-width: 480px;
+      --letter-spacing-display-xs: 0em;
+      --letter-spacing-display-sm: 0em;
+      --letter-spacing-display-md: 0em;
+      --letter-spacing-display-lg: -0.02em;
+      --letter-spacing-display-xl: -0.02em;
+      --letter-spacing-display-2xl: -0.02em;
+      --letter-spacing-display-3xl: -0.02em;
+      --letter-spacing-display-4xl: -0.02em;
+      --letter-spacing-display-5xl: -0.025em;
+      --letter-spacing-display-6xl: -0.03em;
+      --letter-spacing-display-7xl: -0.03em;
+      --letter-spacing-display-8xl: -0.04em;
   }
 }
 
@@ -120,5 +144,16 @@
       --card-padding: var(--spacing-5xl);
       --card-padding-lg: var(--spacing-6xl);
       --card-max-width: var(--width-8xl);
+      --letter-spacing-display-sm: 0em;
+      --letter-spacing-display-md: -0.02em;
+      --letter-spacing-display-lg: -0.02em;
+      --letter-spacing-display-xl: -0.02em;
+      --letter-spacing-display-2xl: -0.02em;
+      --letter-spacing-display-3xl: -0.02em;
+      --letter-spacing-display-4xl: -0.025em;
+      --letter-spacing-display-5xl: -0.03em;
+      --letter-spacing-display-6xl: -0.03em;
+      --letter-spacing-display-7xl: -0.04em;
+      --letter-spacing-display-8xl: -0.04em;
   }
 }

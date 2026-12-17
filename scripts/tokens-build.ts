@@ -236,6 +236,14 @@ files["dimension.css"] =
 
 // 5. Breakpoint: mobile ở :root, tablet và desktop bằng media query (chỉ biến khác mức trước).
 {
+  // Letter-spacing chữ Display theo cỡ chữ của từng mức, như text style Figma (Display md 36 trở lên -2%, 4xl 128 -2.5%,
+  // 5xl 160 -3%, 7xl 248 -4%; sm 30, xs 24 bằng 0). Figma chưa có biến letter-spacing: bảng quét getLocalTextStylesAsync
+  // 18/12/2026. Mobile dùng style nhỏ hơn (Display sm 30 cho tiêu đề md) nên tracking cũng theo cỡ chữ thật, không theo tên.
+  const trackingFor = (px: number) => (px >= 248 ? -4 : px >= 160 ? -3 : px >= 128 ? -2.5 : px >= 36 ? -2 : 0)
+  const trackingDecls = (list: Token[], m: string) =>
+    list
+      .filter((t) => t.codeSyntax?.startsWith("--font-size-display-"))
+      .map((t) => `${t.codeSyntax!.replace("--font-size-", "--letter-spacing-")}: ${trackingFor(Number(t.modes[m])) / 100}em;`)
   const tablet = Number(only(bySyntax.get("--breakpoint-tablet")!))
   const desktop = Number(only(bySyntax.get("--breakpoint-desktop")!))
   const toks = tokensOf("breakpoint")
@@ -249,23 +257,25 @@ files["dimension.css"] =
     ) +
     block(
       ":root",
-      toks.map((t) => decl(t, value(t, t.modes.Mobile)))
+      [...toks.map((t) => decl(t, value(t, t.modes.Mobile))), ...trackingDecls(toks, "Mobile").map((l) => "  " + l)]
     ) +
     `\n@media (width >= ${tablet}px) {\n` +
     block(
       ":root",
-      changed("Tablet", "Mobile").map(
-        (t) => "  " + decl(t, value(t, t.modes.Tablet))
-      )
+      [
+        ...changed("Tablet", "Mobile").map((t) => "  " + decl(t, value(t, t.modes.Tablet))),
+        ...trackingDecls(changed("Tablet", "Mobile"), "Tablet").map((l) => "    " + l),
+      ]
     )
       .replace(/^/gm, "  ")
       .trimEnd() +
     `\n}\n\n@media (width >= ${desktop}px) {\n` +
     block(
       ":root",
-      changed("Desktop", "Tablet").map(
-        (t) => "  " + decl(t, value(t, t.modes.Desktop))
-      )
+      [
+        ...changed("Desktop", "Tablet").map((t) => "  " + decl(t, value(t, t.modes.Desktop))),
+        ...trackingDecls(changed("Desktop", "Tablet"), "Desktop").map((l) => "    " + l),
+      ]
     )
       .replace(/^/gm, "  ")
       .trimEnd() +
@@ -550,7 +560,8 @@ files["theme.css"] =
   sizeNames
     .map(
       (n) =>
-        `  --text-${textClass(n)}: var(--font-size-${n});\n  --text-${textClass(n)}--line-height: var(--line-height-${n});`
+        `  --text-${textClass(n)}: var(--font-size-${n});\n  --text-${textClass(n)}--line-height: var(--line-height-${n});` +
+        (n.startsWith("display-") ? `\n  --text-${textClass(n)}--letter-spacing: var(--letter-spacing-${n});` : "")
     )
     .join("\n") +
   `\n  --font-sans: var(--font-family-body);\n  --font-body: var(--font-family-body);\n  --font-display: var(--font-family-display);\n  --font-mono: var(--font-family-mono);\n` +
