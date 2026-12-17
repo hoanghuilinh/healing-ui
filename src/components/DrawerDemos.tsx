@@ -1,0 +1,137 @@
+"use client"
+
+import * as React from "react"
+import { BellIcon } from "@healing-icons/react"
+import { CircleInfoIcon } from "@healing-icons/react/fill"
+
+import { Badge } from "@/registry/healing/ui/badge"
+import { Button } from "@/registry/healing/ui/button"
+import { Checkbox } from "@/registry/healing/ui/checkbox"
+import {
+  Drawer,
+  DrawerBody,
+  DrawerClose,
+  DrawerContent,
+  DrawerDescription,
+  DrawerFooter,
+  DrawerFooterLeading,
+  DrawerHeader,
+  DrawerHeaderIcon,
+  DrawerPanel,
+  DrawerTitle,
+  DrawerTrigger,
+} from "@/registry/healing/ui/drawer"
+import { Field, FieldLabel } from "@/registry/healing/ui/field"
+import { Input } from "@/registry/healing/ui/input"
+import { Label } from "@/registry/healing/ui/label"
+import { Link } from "@/registry/healing/ui/link"
+
+const STEPS = [
+  ["Thông tin dự án", "Tên và mô tả ngắn."],
+  ["Thành viên", "Ai được tham gia?"],
+  ["Xác nhận", "Kiểm tra lại trước khi tạo."],
+] as const
+
+/** Ngăn nhiều bước: nút quay lại (onBack), chấm bước ở phần trái chân (Figma Drawer footer stepper). */
+export function DrawerStepsDemo() {
+  const [step, setStep] = React.useState(0)
+  const last = step === STEPS.length - 1
+  return (
+    <Drawer onOpenChange={(open) => open && setStep(0)}>
+      <DrawerTrigger render={<Button hierarchy="secondary" />}>Tạo dự án</DrawerTrigger>
+      <DrawerContent>
+        <DrawerHeader onBack={step > 0 ? () => setStep(step - 1) : undefined} backLabel="Bước trước">
+          <DrawerTitle>{STEPS[step][0]}</DrawerTitle>
+          <DrawerDescription>{STEPS[step][1]}</DrawerDescription>
+        </DrawerHeader>
+        <DrawerBody className="text-secondary">Nội dung bước {step + 1}.</DrawerBody>
+        <DrawerFooter layout="end">
+          <DrawerFooterLeading>
+            <span role="img" aria-label={`Bước ${step + 1} trên ${STEPS.length}`} className="flex items-center gap-xl">
+              {STEPS.map((_, i) => (
+                <span key={i} className={i === step ? "h-1.5 w-3 rounded-full bg-brand-solid" : "size-1.5 rounded-full bg-quaternary"} />
+              ))}
+            </span>
+          </DrawerFooterLeading>
+          {last ? (
+            <DrawerClose render={<Button />}>Tạo dự án</DrawerClose>
+          ) : (
+            <Button onClick={() => setStep(step + 1)}>Tiếp</Button>
+          )}
+        </DrawerFooter>
+      </DrawerContent>
+    </Drawer>
+  )
+}
+
+/** Header có icon, số đếm, hành động (Figma left-icon, showNumber, showButton); chân có Checkbox bên trái. */
+export function DrawerHeaderExtrasDemo() {
+  return (
+    <Drawer>
+      <DrawerTrigger render={<Button hierarchy="secondary" />}>Thông báo</DrawerTrigger>
+      <DrawerContent>
+        <DrawerHeader
+          icon={
+            <DrawerHeaderIcon>
+              <BellIcon />
+            </DrawerHeaderIcon>
+          }
+          actions={
+            <Link hierarchy="gray" href="#">
+              Đánh dấu đã đọc
+            </Link>
+          }
+        >
+          <DrawerTitle badge={<Badge size="sm">12</Badge>}>Thông báo</DrawerTitle>
+          <DrawerDescription>12 thông báo chưa đọc.</DrawerDescription>
+        </DrawerHeader>
+        <DrawerBody className="text-secondary">Danh sách thông báo.</DrawerBody>
+        <DrawerFooter layout="end">
+          <DrawerFooterLeading>
+            <Checkbox id="drawer-mute" />
+            <Label htmlFor="drawer-mute">Tắt tiếng 1 giờ</Label>
+          </DrawerFooterLeading>
+          <DrawerClose render={<Button />}>Xong</DrawerClose>
+        </DrawerFooter>
+      </DrawerContent>
+    </Drawer>
+  )
+}
+
+/** Figma type=inline: DrawerPanel bên cạnh nội dung, không lớp phủ; nút X ẩn khung. */
+export function DrawerPanelDemo() {
+  const [open, setOpen] = React.useState(true)
+  return (
+    <div className="flex h-[420px] w-full overflow-hidden rounded-xl border border-secondary">
+      <div className="flex min-w-0 flex-1 flex-col items-start gap-md p-2xl text-secondary">
+        Nội dung trang.
+        {open ? null : (
+          <Button hierarchy="secondary" size="sm" onClick={() => setOpen(true)}>
+            Mở chi tiết
+          </Button>
+        )}
+      </div>
+      {open ? (
+        <DrawerPanel size="sm" onClose={() => setOpen(false)} closeLabel="Đóng chi tiết">
+          <DrawerHeader>
+            <DrawerTitle>Chi tiết</DrawerTitle>
+            <DrawerDescription>Đơn hàng số 1024</DrawerDescription>
+          </DrawerHeader>
+          <DrawerBody>
+            <Field>
+              <FieldLabel>Ghi chú</FieldLabel>
+              <Input defaultValue="Giao buổi sáng" />
+            </Field>
+          </DrawerBody>
+          <DrawerFooter layout="end">
+            <DrawerFooterLeading>
+              <CircleInfoIcon />
+              Tự lưu
+            </DrawerFooterLeading>
+            <Button>Lưu</Button>
+          </DrawerFooter>
+        </DrawerPanel>
+      ) : null}
+    </div>
+  )
+}

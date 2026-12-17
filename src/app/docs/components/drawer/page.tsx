@@ -3,6 +3,7 @@ import type { Metadata } from "next"
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
+import { DrawerHeaderExtrasDemo, DrawerPanelDemo, DrawerStepsDemo } from "@/components/DrawerDemos"
 import { DRAWER_SHADCN_MAP } from "@/lib/shadcn-map"
 import { Button } from "@/registry/healing/ui/button"
 import {
@@ -34,9 +35,13 @@ const PROPS_CONTENT = [
   ["showCloseButton, closeLabel", "nút X góc trên phải và tên đọc", "true, Close"],
 ] as const
 const PROPS_PARTS = [
-  ["DrawerHeader", "divider (mặc định true); chứa DrawerTitle (h2), DrawerDescription", ""],
+  ["DrawerHeader", "divider (mặc định true); icon (svg 24 hoặc DrawerHeaderIcon); onBack, backLabel (nút quay lại); actions (Link bên phải); chứa DrawerTitle (h2), DrawerDescription", "divider true, backLabel Back"],
+  ["DrawerHeaderIcon", "khung tròn 48 viền border-secondary, icon 24 (Figma left-icon có mô tả)", ""],
+  ["DrawerTitle", "badge: huy hiệu cuối dòng tiêu đề (Figma showNumber)", ""],
   ["DrawerBody", "lề 24 (16 dưới 768 px), khối cách 24, cuộn khi dài", ""],
   ["DrawerFooter", "layout stretch (nút chia đều, mặc định) · end (canh phải)", "stretch"],
+  ["DrawerFooterLeading", "phần trái chân: Checkbox, Switch, chấm bước, Link, icon và chữ gợi ý (dùng với layout end)", ""],
+  ["DrawerPanel", "Figma type=inline: aside trong trang, không lớp phủ; size, side right · left, onClose, closeLabel", "md, right"],
   ["DrawerClose", "không children: nút X; render={<Button />}: nút Huỷ", ""],
 ] as const
 
@@ -60,12 +65,15 @@ const CODE = `import { Drawer, DrawerBody, DrawerClose, DrawerContent, DrawerDes
 const COMPOSITION = `Drawer (side)
 ├── DrawerTrigger
 └── DrawerContent (size, type; lớp phủ, nút X)
-    ├── DrawerHeader
-    │   ├── DrawerTitle (h2)
+    ├── DrawerHeader (icon, onBack, actions)
+    │   ├── DrawerTitle (h2, badge)
     │   └── DrawerDescription
     ├── DrawerBody (cuộn)
-    └── DrawerFooter
-        └── DrawerClose · Button`
+    └── DrawerFooter (layout)
+        ├── DrawerFooterLeading
+        └── DrawerClose · Button
+
+DrawerPanel (inline, trong trang): DrawerHeader, DrawerBody, DrawerFooter như trên`
 
 const COMPARE: readonly ComparisonItem[] = [
   ["drawer", "tác vụ phụ cần nhiều chỗ mà vẫn giữ ngữ cảnh trang: bộ lọc, chi tiết bản ghi, form sửa, cài đặt nhanh."],
@@ -107,7 +115,7 @@ export default function DrawerPage() {
   return (
     <ComponentDoc
       slug="drawer"
-      status="Aligned"
+      status="Stable"
       figmaNodeId="17022-6965"
       description={
         <p>
@@ -145,6 +153,15 @@ export default function DrawerPage() {
             <ProfileDrawer label="Mở floating" floating />
           </Section>
 
+          <Section level={3} id="steps" title="Nhiều bước" note="Figma showBack: onBack hiện nút quay lại. Chân layout end, chấm bước trong DrawerFooterLeading (Figma footer stepper).">
+            <DrawerStepsDemo />
+          </Section>
+          <Section level={3} id="header-extras" title="Icon, số đếm, hành động" note="Figma left-icon, showNumber, showButton: icon (DrawerHeaderIcon khi có mô tả), DrawerTitle badge, actions. Chân có Checkbox bên trái (Figma footer checkbox).">
+            <DrawerHeaderExtrasDemo />
+          </Section>
+          <Section level={3} id="inline" title="Inline" note="Figma type=inline: DrawerPanel nằm cạnh nội dung trang, không lớp phủ, không khoá focus; là aside có tên theo tiêu đề.">
+            <DrawerPanelDemo />
+          </Section>
           <Section level={3} id="side" title="Cạnh" note="side left, bottom, top (Figma chỉ vẽ cạnh phải; bottom gần với Bottom sheet).">
             <div className="flex flex-wrap gap-md">
               <ProfileDrawer label="Từ trái" side="left" />
@@ -169,8 +186,9 @@ export default function DrawerPage() {
       figmaDiff={
         <>
           <li>breakpoint mobile: tự co, chừa 24 bên trái để thấy nền (không là prop).</li>
-          <li>Drawer header: showBack, showNumber, showButton, type left-icon chưa làm (ghép bằng children); Drawer footer: chỉ stretch và basic (layout end); checkbox, toggle, stepper, link-button, information ghép bằng children.</li>
-          <li>type inline (đẩy trang, không lớp phủ) chưa làm: là bố cục trang hơn là lớp nổi.</li>
+          <li>Drawer header showBack, showNumber, showButton, type left-icon là prop onBack, DrawerTitle badge, actions, icon (không phải variant).</li>
+          <li>Drawer footer checkbox, toggle, stepper, link-button, information là DrawerFooterLeading với nội dung tuỳ ý (layout end).</li>
+          <li>type inline là DrawerPanel riêng: khác vai trò ARIA (aside trong trang, không phải dialog).</li>
         </>
       }
     />

@@ -1,0 +1,103 @@
+{
+ "component": "Drawer",
+ "figmaSet": "17022:6965",
+ "rows": [
+  {
+   "id": "header",
+   "label": "Drawer header: basic, basic có mô tả, left-icon, left-icon có mô tả",
+   "variants": [
+    {
+     "type": "basic",
+     "desc": "false"
+    },
+    {
+     "type": "basic",
+     "desc": "true"
+    },
+    {
+     "type": "left-icon",
+     "desc": "false"
+    },
+    {
+     "type": "left-icon",
+     "desc": "true"
+    }
+   ],
+   "note": "Khớp: cao 68, 92 (kẻ dưới nay vẽ phía trong, trước 69, 93), padding 20, tiêu đề lg Medium, mô tả sm text-tertiary cách 4. Mới: icon (svg 24 cách chữ 12) và DrawerHeaderIcon (khung tròn 48 viền border-secondary, bóng xs) cho type left-icon. Lệch: ô cờ placeholder vẽ lại bằng svg."
+  },
+  {
+   "id": "header-extras",
+   "label": "Drawer header: showBack, showNumber, showButton bật",
+   "variants": [
+    {
+     "type": "basic",
+     "desc": "false",
+     "extras": "true"
+    },
+    {
+     "type": "basic",
+     "desc": "true",
+     "extras": "true"
+    },
+    {
+     "type": "left-icon",
+     "desc": "false",
+     "extras": "true"
+    },
+    {
+     "type": "left-icon",
+     "desc": "true",
+     "extras": "true"
+    }
+   ],
+   "note": "Mới: onBack (Button utility 3xs chevron-left), DrawerTitle badge (Badge sm outline-pill cuối dòng tiêu đề, cách 8), actions (Link sm gray trước nút X). Như Figma: chỉ có tiêu đề thì canh giữa, khe 12; có mô tả thì canh trên, khe 16."
+  },
+  {
+   "id": "footer",
+   "label": "Drawer footer: stretch, basic, checkbox, toggle, stepper, link-button, information",
+   "variants": [
+    {
+     "type": "stretch"
+    },
+    {
+     "type": "basic"
+    },
+    {
+     "type": "checkbox"
+    },
+    {
+     "type": "toggle"
+    },
+    {
+     "type": "stepper"
+    },
+    {
+     "type": "link-button"
+    },
+    {
+     "type": "information"
+    }
+   ],
+   "note": "Khớp: cao 80 (kẻ trên nay vẽ phía trong, trước 81), padding 20, nút cách 16; stretch chia đều, basic canh phải. Mới: DrawerFooterLeading cho checkbox, toggle, stepper, link-button, information (khe 6, icon 20). Chấm bước vẽ bằng span (Pagination dot group chưa có component)."
+  },
+  {
+   "id": "shell",
+   "label": "Drawer type=inline, size md (DrawerPanel)",
+   "variants": [
+    {
+     "type": "inline",
+     "size": "md"
+    }
+   ],
+   "note": "Mới: DrawerPanel (Figma type=inline): aside trong trang, viền trái border-secondary_alt, không bóng, không lớp phủ; dùng chung header, body, footer. Khớp vị trí tiêu đề, nút X, chân. type default, floating là hộp thoại nổi (đã kiểm ở test, trang docs)."
+  }
+ ],
+ "questions": [],
+ "effects": [
+  {
+   "id": "overlay-blur",
+   "label": "Lớp phủ blur 8, bg-overlay mờ 70%",
+   "note": "Mở Drawer ở trang docs: nền sau mờ 8 px, phủ bg-overlay 70% như Figma (test drawer: đo theo Figma kiểm giá trị CSS)."
+  }
+ ]
+}

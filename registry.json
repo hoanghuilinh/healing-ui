@@ -1568,11 +1568,12 @@
       "name": "drawer",
       "type": "registry:ui",
       "title": "Drawer",
-      "description": "Bảng trượt từ cạnh (Base UI Drawer, vuốt để đóng): side right, left, bottom, top; size sm, md, lg; type default, floating; DrawerHeader, DrawerTitle, DrawerDescription, DrawerBody, DrawerFooter, DrawerClose.",
+      "description": "Bảng trượt từ cạnh (Base UI Drawer, vuốt để đóng): side right, left, bottom, top; size sm, md, lg; type default, floating; DrawerHeader (icon, nút quay lại, hành động), DrawerHeaderIcon, DrawerTitle (badge), DrawerDescription, DrawerBody, DrawerFooter, DrawerFooterLeading, DrawerClose; DrawerPanel (inline, khung trong trang).",
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
-        "@healing/close-button"
+        "@healing/close-button",
+        "@healing/button-utility"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/drawer",
       "files": [
@@ -1582,7 +1583,8 @@
         }
       ],
       "dependencies": [
-        "@base-ui/react"
+        "@base-ui/react",
+        "@healing-icons/react"
       ]
     },
     {

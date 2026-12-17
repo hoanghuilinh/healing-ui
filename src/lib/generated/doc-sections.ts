@@ -2508,6 +2508,24 @@ export const DOC_SECTIONS: readonly DocSection[] = [
   {
     "page": "Drawer",
     "href": "/docs/components/drawer",
+    "id": "steps",
+    "title": "Nhiều bước"
+  },
+  {
+    "page": "Drawer",
+    "href": "/docs/components/drawer",
+    "id": "header-extras",
+    "title": "Icon, số đếm, hành động"
+  },
+  {
+    "page": "Drawer",
+    "href": "/docs/components/drawer",
+    "id": "inline",
+    "title": "Inline"
+  },
+  {
+    "page": "Drawer",
+    "href": "/docs/components/drawer",
     "id": "side",
     "title": "Cạnh"
   },
