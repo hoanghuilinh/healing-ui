@@ -1864,6 +1864,12 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Không độ trong"
   },
   {
+    "page": "Color picker",
+    "href": "/docs/components/color-picker",
+    "id": "minimal",
+    "title": "Minimal"
+  },
+  {
     "page": "Combobox",
     "href": "/docs/components/combobox",
     "id": "installation",

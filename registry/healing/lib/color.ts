@@ -52,3 +52,30 @@ export function hsvaToHex({ h, s, v, a }: Hsva, withAlpha = true): string {
   const alpha = withAlpha && a < 1 ? to(a) : ""
   return `#${to(f(5))}${to(f(3))}${to(f(1))}${alpha}`.toUpperCase()
 }
+
+export type ColorFormat = "hex" | "rgb" | "hsl"
+
+/** Kênh R, G, B (0 đến 255) của màu. */
+export function hsvaToRgb(c: Hsva): [number, number, number] {
+  const hex = hsvaToHex({ ...c, a: 1 }, false)
+  return [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)) as [number, number, number]
+}
+
+export function rgbToHsva([r, g, b]: [number, number, number], a = 1): Hsva {
+  const to = (x: number) => Math.round(clamp(x, 0, 255)).toString(16).padStart(2, "0")
+  return { ...hexToHsva(`#${to(r)}${to(g)}${to(b)}`), a }
+}
+
+/** H (độ), S, L (phần trăm) làm tròn. */
+export function hsvaToHsl({ h, s, v }: Hsva): [number, number, number] {
+  const l = v * (1 - s / 2)
+  const sl = l === 0 || l === 1 ? 0 : (v - l) / Math.min(l, 1 - l)
+  return [Math.round(h) % 360, Math.round(sl * 100), Math.round(l * 100)]
+}
+
+export function hslToHsva([h, s, l]: [number, number, number], a = 1): Hsva {
+  const sl = clamp(s / 100)
+  const ll = clamp(l / 100)
+  const v = ll + sl * Math.min(ll, 1 - ll)
+  return { h: clamp(h, 0, 360) % 360, s: v === 0 ? 0 : 2 * (1 - ll / v), v, a }
+}
