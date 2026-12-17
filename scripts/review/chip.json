@@ -1,0 +1,671 @@
+{
+ "component": "Chip",
+ "figmaSet": "13696:6812",
+ "rows": [
+  {
+   "id": "chip-gray",
+   "label": "Chip type=gray: size 3xs, xs, sm, md × selected false, true",
+   "note": "Khớp: cao 24, 32, 36, 40; chưa chọn viền 1 border-secondary, chọn viền 1,5 brand nền brand-primary_alt chữ Semibold có dấu check. Icon placeholder (ô cờ) vẽ bằng CSS. Lệch còn lại: code hẹp hơn khoảng 0,5 px mỗi chip (khử răng cưa chữ).",
+   "variants": [
+    {
+     "kind": "chip",
+     "type": "gray",
+     "size": "3xs",
+     "selected": false,
+     "state": "default"
+    },
+    {
+     "kind": "chip",
+     "type": "gray",
+     "size": "3xs",
+     "selected": true,
+     "state": "default"
+    },
+    {
+     "kind": "chip",
+     "type": "gray",
+     "size": "xs",
+     "selected": false,
+     "state": "default"
+    },
+    {
+     "kind": "chip",
+     "type": "gray",
+     "size": "xs",
+     "selected": true,
+     "state": "default"
+    },
+    {
+     "kind": "chip",
+     "type": "gray",
+     "size": "sm",
+     "selected": false,
+     "state": "default"
+    },
+    {
+     "kind": "chip",
+     "type": "gray",
+     "size": "sm",
+     "selected": true,
+     "state": "default"
+    },
+    {
+     "kind": "chip",
+     "type": "gray",
+     "size": "md",
+     "selected": false,
+     "state": "default"
+    },
+    {
+     "kind": "chip",
+     "type": "gray",
+     "size": "md",
+     "selected": true,
+     "state": "default"
+    }
+   ]
+  },
+  {
+   "id": "chip-white",
+   "label": "Chip type=white: size 3xs, xs, sm, md × selected false, true",
+   "note": "Khớp: nền trắng, cùng viền như gray. Lệch còn lại: code hẹp hơn khoảng 0,5 px mỗi chip (khử răng cưa chữ).",
+   "variants": [
+    {
+     "kind": "chip",
+     "type": "white",
+     "size": "3xs",
+     "selected": false,
+     "state": "default"
+    },
+    {
+     "kind": "chip",
+     "type": "white",
+     "size": "3xs",
+     "selected": true,
+     "state": "default"
+    },
+    {
+     "kind": "chip",
+     "type": "white",
+     "size": "xs",
+     "selected": false,
+     "state": "default"
+    },
+    {
+     "kind": "chip",
+     "type": "white",
+     "size": "xs",
+     "selected": true,
+     "state": "default"
+    },
+    {
+     "kind": "chip",
+     "type": "white",
+     "size": "sm",
+     "selected": false,
+     "state": "default"
+    },
+    {
+     "kind": "chip",
+     "type": "white",
+     "size": "sm",
+     "selected": true,
+     "state": "default"
+    },
+    {
+     "kind": "chip",
+     "type": "white",
+     "size": "md",
+     "selected": false,
+     "state": "default"
+    },
+    {
+     "kind": "chip",
+     "type": "white",
+     "size": "md",
+     "selected": true,
+     "state": "default"
+    }
+   ]
+  },
+  {
+   "id": "chip-solid",
+   "label": "Chip type=solid: size 3xs, xs, sm, md × selected false, true",
+   "note": "Khớp: chọn nền brand đặc, viền gradient skeuomorphic, chữ trắng. Lệch còn lại: code hẹp hơn khoảng 0,5 px mỗi chip (khử răng cưa chữ).",
+   "variants": [
+    {
+     "kind": "chip",
+     "type": "solid",
+     "size": "3xs",
+     "selected": false,
+     "state": "default"
+    },
+    {
+     "kind": "chip",
+     "type": "solid",
+     "size": "3xs",
+     "selected": true,
+     "state": "default"
+    },
+    {
+     "kind": "chip",
+     "type": "solid",
+     "size": "xs",
+     "selected": false,
+     "state": "default"
+    },
+    {
+     "kind": "chip",
+     "type": "solid",
+     "size": "xs",
+     "selected": true,
+     "state": "default"
+    },
+    {
+     "kind": "chip",
+     "type": "solid",
+     "size": "sm",
+     "selected": false,
+     "state": "default"
+    },
+    {
+     "kind": "chip",
+     "type": "solid",
+     "size": "sm",
+     "selected": true,
+     "state": "default"
+    },
+    {
+     "kind": "chip",
+     "type": "solid",
+     "size": "md",
+     "selected": false,
+     "state": "default"
+    },
+    {
+     "kind": "chip",
+     "type": "solid",
+     "size": "md",
+     "selected": true,
+     "state": "default"
+    }
+   ]
+  },
+  {
+   "id": "chip-overlay",
+   "label": "Chip type=overlay: size 3xs, xs, sm, md × selected false, true",
+   "note": "Khớp: nền overlay-control trên nền tối, chọn đảo sang nền sáng. Blur nền tắt khi chụp (xem mục Hiệu ứng). Lệch còn lại: code hẹp hơn khoảng 0,5 px mỗi chip (khử răng cưa chữ).",
+   "variants": [
+    {
+     "kind": "chip",
+     "type": "overlay",
+     "size": "3xs",
+     "selected": false,
+     "state": "default"
+    },
+    {
+     "kind": "chip",
+     "type": "overlay",
+     "size": "3xs",
+     "selected": true,
+     "state": "default"
+    },
+    {
+     "kind": "chip",
+     "type": "overlay",
+     "size": "xs",
+     "selected": false,
+     "state": "default"
+    },
+    {
+     "kind": "chip",
+     "type": "overlay",
+     "size": "xs",
+     "selected": true,
+     "state": "default"
+    },
+    {
+     "kind": "chip",
+     "type": "overlay",
+     "size": "sm",
+     "selected": false,
+     "state": "default"
+    },
+    {
+     "kind": "chip",
+     "type": "overlay",
+     "size": "sm",
+     "selected": true,
+     "state": "default"
+    },
+    {
+     "kind": "chip",
+     "type": "overlay",
+     "size": "md",
+     "selected": false,
+     "state": "default"
+    },
+    {
+     "kind": "chip",
+     "type": "overlay",
+     "size": "md",
+     "selected": true,
+     "state": "default"
+    }
+   ]
+  },
+  {
+   "id": "chip-overlay-light",
+   "label": "Chip type=overlay-light: size 3xs, xs, sm, md × selected false, true",
+   "note": "Khớp: nền sáng, chọn đảo sang tối. Lệch còn lại: code hẹp hơn khoảng 0,5 px mỗi chip (khử răng cưa chữ).",
+   "variants": [
+    {
+     "kind": "chip",
+     "type": "overlay-light",
+     "size": "3xs",
+     "selected": false,
+     "state": "default"
+    },
+    {
+     "kind": "chip",
+     "type": "overlay-light",
+     "size": "3xs",
+     "selected": true,
+     "state": "default"
+    },
+    {
+     "kind": "chip",
+     "type": "overlay-light",
+     "size": "xs",
+     "selected": false,
+     "state": "default"
+    },
+    {
+     "kind": "chip",
+     "type": "overlay-light",
+     "size": "xs",
+     "selected": true,
+     "state": "default"
+    },
+    {
+     "kind": "chip",
+     "type": "overlay-light",
+     "size": "sm",
+     "selected": false,
+     "state": "default"
+    },
+    {
+     "kind": "chip",
+     "type": "overlay-light",
+     "size": "sm",
+     "selected": true,
+     "state": "default"
+    },
+    {
+     "kind": "chip",
+     "type": "overlay-light",
+     "size": "md",
+     "selected": false,
+     "state": "default"
+    },
+    {
+     "kind": "chip",
+     "type": "overlay-light",
+     "size": "md",
+     "selected": true,
+     "state": "default"
+    }
+   ]
+  },
+  {
+   "id": "chip-states",
+   "label": "Chip gray sm: selected false, true × hover, focused, active, disabled",
+   "note": "Đã sửa: chip đã chọn mà khoá bỏ màu brand (nền, viền disabled_subtle, chữ disabled) như Figma; trước vẫn viền và nền brand. Có test. Khớp: hover, focus, active. Trang duyệt ép hover, focus, active bằng class. Lệch còn lại: code hẹp hơn khoảng 0,5 px mỗi chip (khử răng cưa chữ).",
+   "variants": [
+    {
+     "kind": "chip",
+     "type": "gray",
+     "size": "sm",
+     "selected": false,
+     "state": "hover"
+    },
+    {
+     "kind": "chip",
+     "type": "gray",
+     "size": "sm",
+     "selected": false,
+     "state": "focused"
+    },
+    {
+     "kind": "chip",
+     "type": "gray",
+     "size": "sm",
+     "selected": false,
+     "state": "active"
+    },
+    {
+     "kind": "chip",
+     "type": "gray",
+     "size": "sm",
+     "selected": false,
+     "state": "disabled"
+    },
+    {
+     "kind": "chip",
+     "type": "gray",
+     "size": "sm",
+     "selected": true,
+     "state": "hover"
+    },
+    {
+     "kind": "chip",
+     "type": "gray",
+     "size": "sm",
+     "selected": true,
+     "state": "focused"
+    },
+    {
+     "kind": "chip",
+     "type": "gray",
+     "size": "sm",
+     "selected": true,
+     "state": "active"
+    },
+    {
+     "kind": "chip",
+     "type": "gray",
+     "size": "sm",
+     "selected": true,
+     "state": "disabled"
+    }
+   ]
+  },
+  {
+   "id": "chip-solid-states",
+   "label": "Chip solid sm: selected false, true × hover, focused, disabled",
+   "note": "Đã sửa: solid đã chọn mà khoá về nền disabled_subtle, viền 1,5. Có test. Lệch còn lại: code hẹp hơn khoảng 0,5 px mỗi chip (khử răng cưa chữ).",
+   "variants": [
+    {
+     "kind": "chip",
+     "type": "solid",
+     "size": "sm",
+     "selected": false,
+     "state": "hover"
+    },
+    {
+     "kind": "chip",
+     "type": "solid",
+     "size": "sm",
+     "selected": false,
+     "state": "focused"
+    },
+    {
+     "kind": "chip",
+     "type": "solid",
+     "size": "sm",
+     "selected": false,
+     "state": "disabled"
+    },
+    {
+     "kind": "chip",
+     "type": "solid",
+     "size": "sm",
+     "selected": true,
+     "state": "hover"
+    },
+    {
+     "kind": "chip",
+     "type": "solid",
+     "size": "sm",
+     "selected": true,
+     "state": "focused"
+    },
+    {
+     "kind": "chip",
+     "type": "solid",
+     "size": "sm",
+     "selected": true,
+     "state": "disabled"
+    }
+   ]
+  },
+  {
+   "id": "chip-avatar",
+   "label": "Chip gray leading=avatar: size × selected",
+   "note": "Khớp: avatar 16, 20, 20, 24, lề trái 4, 6, 8, 8. Ảnh mẫu khác Figma. Lệch còn lại: code hẹp hơn khoảng 0,5 px mỗi chip (khử răng cưa chữ).",
+   "variants": [
+    {
+     "kind": "chip",
+     "type": "gray",
+     "size": "3xs",
+     "selected": false,
+     "state": "default",
+     "avatar": true
+    },
+    {
+     "kind": "chip",
+     "type": "gray",
+     "size": "3xs",
+     "selected": true,
+     "state": "default",
+     "avatar": true
+    },
+    {
+     "kind": "chip",
+     "type": "gray",
+     "size": "xs",
+     "selected": false,
+     "state": "default",
+     "avatar": true
+    },
+    {
+     "kind": "chip",
+     "type": "gray",
+     "size": "xs",
+     "selected": true,
+     "state": "default",
+     "avatar": true
+    },
+    {
+     "kind": "chip",
+     "type": "gray",
+     "size": "sm",
+     "selected": false,
+     "state": "default",
+     "avatar": true
+    },
+    {
+     "kind": "chip",
+     "type": "gray",
+     "size": "sm",
+     "selected": true,
+     "state": "default",
+     "avatar": true
+    },
+    {
+     "kind": "chip",
+     "type": "gray",
+     "size": "md",
+     "selected": false,
+     "state": "default",
+     "avatar": true
+    },
+    {
+     "kind": "chip",
+     "type": "gray",
+     "size": "md",
+     "selected": true,
+     "state": "default",
+     "avatar": true
+    }
+   ]
+  },
+  {
+   "id": "suggestion",
+   "label": "Suggestion chip gray, white × size",
+   "note": "Khớp: Button thường, gray và white, không có trạng thái chọn. Lệch còn lại: code hẹp hơn khoảng 0,5 px mỗi chip (khử răng cưa chữ).",
+   "variants": [
+    {
+     "kind": "suggestion",
+     "type": "gray",
+     "size": "3xs",
+     "state": "default"
+    },
+    {
+     "kind": "suggestion",
+     "type": "gray",
+     "size": "xs",
+     "state": "default"
+    },
+    {
+     "kind": "suggestion",
+     "type": "gray",
+     "size": "sm",
+     "state": "default"
+    },
+    {
+     "kind": "suggestion",
+     "type": "gray",
+     "size": "md",
+     "state": "default"
+    },
+    {
+     "kind": "suggestion",
+     "type": "white",
+     "size": "3xs",
+     "state": "default"
+    },
+    {
+     "kind": "suggestion",
+     "type": "white",
+     "size": "xs",
+     "state": "default"
+    },
+    {
+     "kind": "suggestion",
+     "type": "white",
+     "size": "sm",
+     "state": "default"
+    },
+    {
+     "kind": "suggestion",
+     "type": "white",
+     "size": "md",
+     "state": "default"
+    }
+   ]
+  },
+  {
+   "id": "dropdown",
+   "label": "Dropdown chip size × selected",
+   "note": "Đã sửa: icon nút xoá 12 ở mọi size (trước to theo icon chip 16, 20). Có test. Giữ có lý do: vùng bấm nút xoá 24 (Figma 16, 20) theo WCAG 2.5.8. Mũi tên: Figma dùng icon chevron nhỏ, chờ bộ icon chevron-small (FB-62). Lệch còn lại: code hẹp hơn khoảng 0,5 px mỗi chip (khử răng cưa chữ).",
+   "variants": [
+    {
+     "kind": "dropdown",
+     "size": "3xs",
+     "selected": false,
+     "state": "default"
+    },
+    {
+     "kind": "dropdown",
+     "size": "3xs",
+     "selected": true,
+     "state": "default"
+    },
+    {
+     "kind": "dropdown",
+     "size": "xs",
+     "selected": false,
+     "state": "default"
+    },
+    {
+     "kind": "dropdown",
+     "size": "xs",
+     "selected": true,
+     "state": "default"
+    },
+    {
+     "kind": "dropdown",
+     "size": "sm",
+     "selected": false,
+     "state": "default"
+    },
+    {
+     "kind": "dropdown",
+     "size": "sm",
+     "selected": true,
+     "state": "default"
+    },
+    {
+     "kind": "dropdown",
+     "size": "md",
+     "selected": false,
+     "state": "default"
+    },
+    {
+     "kind": "dropdown",
+     "size": "md",
+     "selected": true,
+     "state": "default"
+    }
+   ]
+  },
+  {
+   "id": "dropdown-states",
+   "label": "Dropdown chip sm: hover, focused, open, disabled; selected hover, open, disabled",
+   "note": "Khớp: hover bg-primary_hover, focus vòng focus-ring, mở nền bg-tertiary mũi tên quay lên, đã chọn mở nền brand-secondary, khoá chữ disabled. Figma để icon đầu màu brand khi khoá; code để fg-disabled cho đồng bộ với Chip. Lệch còn lại: code hẹp hơn khoảng 0,5 px mỗi chip (khử răng cưa chữ).",
+   "variants": [
+    {
+     "kind": "dropdown",
+     "size": "sm",
+     "selected": false,
+     "state": "hover"
+    },
+    {
+     "kind": "dropdown",
+     "size": "sm",
+     "selected": false,
+     "state": "focused"
+    },
+    {
+     "kind": "dropdown",
+     "size": "sm",
+     "selected": false,
+     "state": "open"
+    },
+    {
+     "kind": "dropdown",
+     "size": "sm",
+     "selected": false,
+     "state": "disabled"
+    },
+    {
+     "kind": "dropdown",
+     "size": "sm",
+     "selected": true,
+     "state": "hover"
+    },
+    {
+     "kind": "dropdown",
+     "size": "sm",
+     "selected": true,
+     "state": "open"
+    },
+    {
+     "kind": "dropdown",
+     "size": "sm",
+     "selected": true,
+     "state": "disabled"
+    }
+   ]
+  }
+ ],
+ "effects": [
+  {
+   "id": "overlay-blur",
+   "label": "Chip overlay, overlay-light: nền mờ sau chip (backdrop-blur)",
+   "note": "Ảnh so tắt blur; xem trên ảnh thật trong docs."
+  }
+ ],
+ "questions": []
+}

@@ -62,3 +62,21 @@ test("suggestion chip, dropdown chip: button thường, mở menu, chọn, xoá"
   await expect(bar.getByRole("button", { name: "Trạng thái:", exact: true })).toBeVisible()
   await expect(bar.getByRole("button", { name: "Xoá lọc trạng thái" })).toHaveCount(0)
 })
+
+test("chip: đã chọn mà khoá bỏ màu brand; icon nút xoá 12", async ({ page }) => {
+  await page.goto("/review/chip")
+  // Hàng chip-states: chip cuối là gray, đã chọn, khoá. Figma: nền, viền disabled_subtle, chữ disabled.
+  const chips = page.locator("#chip-states [data-slot=chip]")
+  const off = chips.nth(3)
+  const on = chips.nth(7)
+  await expect(on).toHaveAttribute("aria-pressed", "true")
+  const [a, b] = await Promise.all([off, on].map((c) => c.evaluate((e) => [getComputedStyle(e).backgroundColor, getComputedStyle(e).color].join())))
+  expect(b).toBe(a)
+  const solidOn = page.locator("#chip-solid-states [data-slot=chip]").nth(5)
+  await expect(solidOn).toHaveCSS("background-color", await off.evaluate((e) => getComputedStyle(e).backgroundColor))
+  // Nút xoá của Dropdown chip: vùng 24, icon 12 ở mọi size.
+  const icons = await page
+    .locator("#dropdown [data-slot=dropdown-chip-clear] svg")
+    .evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().width)))
+  expect(icons).toEqual([12, 12, 12, 12])
+})

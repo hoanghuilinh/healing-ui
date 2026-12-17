@@ -90,7 +90,7 @@ export default function ChipPage() {
   return (
     <ComponentDoc
       slug="chip"
-      status="Aligned"
+      status="Stable"
       figmaNodeId="13696-6812"
       description={
         <p>

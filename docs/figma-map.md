@@ -239,10 +239,10 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
-| 7 | Chip | [13696:6812](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=13696-6812) | registry/healing/ui/chip.tsx | Xong ([bảng](mapping/chip.md)) | Xong (CS-089: dòng Code) | Xong | Aligned | selected là pressed; leading=avatar là prop avatar; showCount là count |
-| 7 | Suggestion chip | [18366:7898](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18366-7898) | registry/healing/ui/chip.tsx (`SuggestionChip`) | Xong ([bảng](mapping/chip.md)) | Xong (CS-096: dòng Code) | Xong | Aligned | Button thường, type gray, white |
-| 7 | Chip group | [18142:3093](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18142-3093) | registry/healing/ui/chip.tsx | Xong ([bảng](mapping/chip.md)) | Xong (CS-089: dòng Code) | Xong | Aligned | ChipGroup (Base UI Toggle group): layout wrap, scroll; multiple |
-| 7 | Dropdown chip | [18124:19586](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18124-19586) | registry/healing/ui/chip.tsx (`DropdownChip`) | Xong ([bảng](mapping/chip.md)) | Xong (CS-096: dòng Code) | Xong | Aligned | Trigger Menu; nút xoá 24 px cạnh chip (Figma 16, 20) |
+| 7 | Chip | [13696:6812](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=13696-6812) | registry/healing/ui/chip.tsx | Xong ([bảng](mapping/chip.md)) | Xong (CS-089: dòng Code) | Xong | Stable | selected là pressed; leading=avatar là prop avatar; showCount là count; trang so https://claude.ai/artifact/11cehnJ5jRARc155qsLKJ2 |
+| 7 | Suggestion chip | [18366:7898](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18366-7898) | registry/healing/ui/chip.tsx (`SuggestionChip`) | Xong ([bảng](mapping/chip.md)) | Xong (CS-096: dòng Code) | Xong | Stable | Button thường, type gray, white |
+| 7 | Chip group | [18142:3093](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18142-3093) | registry/healing/ui/chip.tsx | Xong ([bảng](mapping/chip.md)) | Xong (CS-089: dòng Code) | Xong | Stable | ChipGroup (Base UI Toggle group): layout wrap, scroll; multiple |
+| 7 | Dropdown chip | [18124:19586](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18124-19586) | registry/healing/ui/chip.tsx (`DropdownChip`) | Xong ([bảng](mapping/chip.md)) | Xong (CS-096: dòng Code) | Xong | Stable | Trigger Menu; nút xoá 24 px cạnh chip (Figma 16, 20) |
 
 ## 2.3 · Navigation
 
@@ -435,7 +435,7 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 |---|---|---|---|---|---|---|---|---|
 | 7 | Filter bar | [12232:376165](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=12232-376165) | registry/healing/ui/filter-bar.tsx | Chưa | Chưa | Chưa | Planned |  |
 | 7 | Filter dropdown menu | [12232:366410](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=12232-366410) | registry/healing/ui/filter-dropdown-menu.tsx | Chưa | Chưa | Chưa | Planned |  |
-| 7 | Filter chip | [13788:9426](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=13788-9426) | registry/healing/ui/chip.tsx (`DropdownChip`) | Xong ([bảng](mapping/chip.md)) | Xong (CS-096: dòng Code) | Xong | Aligned | Trùng Dropdown chip |
+| 7 | Filter chip | [13788:9426](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=13788-9426) | registry/healing/ui/chip.tsx (`DropdownChip`) | Xong ([bảng](mapping/chip.md)) | Xong (CS-096: dòng Code) | Xong | Stable | Trùng Dropdown chip |
 | 7 | Filter drawer | [12232:375462](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=12232-375462) | registry/healing/ui/filter-drawer.tsx | Chưa | Chưa | Chưa | Planned |  |
 | 7 | Filter switch | [13788:9527](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=13788-9527) | registry/healing/ui/filter-switch.tsx | Chưa | Chưa | Chưa | Planned |  |
 
