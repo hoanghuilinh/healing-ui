@@ -1544,6 +1544,26 @@
       ]
     },
     {
+      "name": "message",
+      "type": "registry:ui",
+      "title": "Message",
+      "description": "Tin nhắn dạng dòng: Message (name, time, status, avatar, typing, reactions, actions), MessageReply (trích tin được trả lời), MessageActions và MessageAction (cụm thao tác khi rê chuột).",
+      "dependencies": [
+        "@healing-icons/react"
+      ],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/message",
+      "files": [
+        {
+          "path": "registry/healing/ui/message.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "bubble",
       "type": "registry:ui",
       "title": "Bubble",
