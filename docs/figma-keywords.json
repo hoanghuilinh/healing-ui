@@ -1323,6 +1323,15 @@
         "detail field",
         "attribute"
       ]
+    },
+    {
+      "id": "19059:58",
+      "name": "Time slot",
+      "keywords": [
+        "appointment slot",
+        "booking time",
+        "available times"
+      ]
     }
   ]
 }

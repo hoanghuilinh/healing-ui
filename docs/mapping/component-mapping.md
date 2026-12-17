@@ -101,7 +101,8 @@ Viết tắt nguồn tên: **APG** (W3C ARIA Authoring Practices), **sc** (shadc
 | (không có) | Event calendar | Scheduler, Big calendar | Calendar 8022:24550 (events, aside, type 4) | | type 4 | đổi tên | Lịch sự kiện (tháng, tuần, ngày) khác hẳn lưới chọn ngày: đổi tên để không trùng Calendar | FullCalendar, Figma | Calendar | Sau |
 | (không có) | Date input | Date field | Date input 16821:13235 (80) | `DateInput` | mode 2, size 4 | khớp | Ô nhập ngày theo đoạn (spinbutton từng phần) | React Aria DateField | Input | P2 |
 | (không có) | Time picker | Time input | Time picker 17010:24086 | `TimePicker` | size 3 | khớp | Code 17/12/2026 (Claude tự duyệt theo A13): ô dùng hình Select, menu Base UI Popover, giá trị "HH:mm" | M3 Time picker | Select | Đã có |
-| (không có) | Resource schedule, Time slot picker, Day planner, Time slot, Gantt chart | Booking, Schedule | trang Schedule, 5 set | | | Blocks | Pattern đặt lịch | Figma | Event calendar | Sau |
+| (không có) | Resource schedule, Time slot picker, Day planner, Gantt chart | Booking, Schedule | trang Schedule, 4 set | | | Blocks | Pattern đặt lịch | Figma | Event calendar | Sau |
+| (không có) | Time slot | Time slot button, Appointment slot | Time slot 19059:58, .Time slot group 19061:1446 | `TimeSlot`, `TimeSlotGroup` | size 2, selected, state 4; group type 2 | Đã có | Lúc kiểm kê để Blocks Schedule; ô giờ là radio dùng lại nhiều nơi nên thành component (A1b); Time slot picker là ví dụ ghép ([bảng](time-slot.md)) | Figma | không | Sau |
 | (không có) | Color picker | | Color picker 12423:52680, dropdown, modal, Color swatch, Color swatch group | `ColorPicker`, `ColorSwatch` | type 12 | khớp | Riêng Healing; dropdown, modal là khung chứa (gộp như Date picker). Code 17/12/2026 (Claude tự duyệt theo A13): type solid-color, tự dựng không thêm thư viện | Ant ColorPicker, ADS | Popover, Slider | Đã có |
 | (không có) | File upload | Dropzone, File input | File upload 1175:101149, Image upload 13781:94629, File upload item 1175:100366 | `FileUploadDropzone`, `FileUploadList`, `FileUploadItem` | type 2, status 3 | khớp | Image upload là variant; File upload item gần sc Attachment (xem dòng AI) | Ant Upload, ADS | Button, Progress | Đã có |
 | (không có) | Rich text editor | Text editor, WYSIWYG | Text editor 9292:559325, toolbar, floating toolbar, Text editor icon | | type 2 | đổi tên | "Text editor" dễ nhầm với Textarea; "Rich text editor" là tên phổ biến | Ant (không), ADS Editor, Tiptap | Toolbar, Toggle | Sau |
@@ -350,6 +351,7 @@ Người mới thường tìm theo việc cần làm, không theo tên component
 | Editable heading | inline edit title, heading field, editable title |
 | Inline field | inline input, property input, inspector field, compact field |
 | Property field | property row, record field, detail field, attribute |
+| Time slot | appointment slot, booking time, available times |
 | Requirement list | input conditions, password requirements, validation checklist |
 | Slider field | kéo để chỉnh số, độ mờ, bảng thuộc tính, scrubber |
 | Spinner | đang tải, loading, chờ, loader |
