@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 18/12/2026
 
+- **Blocks**: `navbar-01` (thanh điều hướng website, menu thả xuống, khung menu mobile).
 - **Blocks**: `social-proof-01` (dải logo khách hàng, theme default và brand).
 - **Blocks**: `hero-01` (hero chữ trái, ô email, ảnh tràn mép phải).
 - **Blocks**: `blog-01` (3 thẻ bài viết, nút xem tất cả).

@@ -729,7 +729,7 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
-| 8 | Dropdown header navigation | [1288:26576](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1288-26576) | registry/healing/ui/dropdown-header-navigation.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 8 | Dropdown header navigation | [1288:26576](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1288-26576) | registry/healing/blocks/navbar-01 (block) | Có | Có | Có | Aligned | type simple là navbar-01: NavigationMenu website, khung menu mobile (disclosure, Collapsible cho menu con, Esc đóng); logo tạm như footer-01; 9 type còn lại làm dần |  |
 | 8 | Full-width header navigation | [1287:2392](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1287-2392) | registry/healing/ui/full-width-header-navigation.tsx | Chưa | Chưa | Chưa | Planned |  |
 | 8 | Dropdown header navigation button | [9175:550142](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=9175-550142) | registry/healing/ui/navigation-menu.tsx | Xong ([bảng](mapping/navigation-menu.md)) | Xong (CS-098: dòng Code) | Xong | Stable | NavigationMenuTrigger, NavigationMenuLink variant website |
 | 8 | Nav menu item dropdown | [1288:10109](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1288-10109) | registry/healing/ui/nav-menu-item-dropdown.tsx | Chưa | Chưa | Chưa | Planned |  |
