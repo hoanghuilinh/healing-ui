@@ -57,3 +57,14 @@ test("command menu: hộp thoại", async ({ page }) => {
   await page.keyboard.press("ControlOrMeta+Shift+K")
   await expect(dialog).toBeVisible()
 })
+
+test("command menu: số đo theo Figma (ô tìm 56, mục cách 4, kẻ nhóm không thêm cao)", async ({ page }) => {
+  await page.goto(PAGE)
+  const input = page.getByRole("combobox", { name: "Tìm lệnh", exact: true })
+  const group = input.locator("xpath=..")
+  expect((await group.boundingBox())!.height).toBe(56)
+  const list = page.locator(`#${await input.getAttribute("aria-controls")}`)
+  const a = (await list.getByRole("option").nth(0).boundingBox())!
+  const b = (await list.getByRole("option").nth(1).boundingBox())!
+  expect(b.y - (a.y + a.height)).toBe(4)
+})

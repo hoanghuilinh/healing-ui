@@ -94,7 +94,7 @@ export default function CommandMenuPage() {
   return (
     <ComponentDoc
       slug="command-menu"
-      status="Aligned"
+      status="Stable"
       figmaNodeId="3307-407570"
       description={
         <p>
