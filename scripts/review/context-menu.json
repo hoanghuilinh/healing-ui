@@ -1,0 +1,27 @@
+{
+ "component": "Context menu",
+ "figmaSet": "11547:540792",
+ "rows": [
+  {
+   "id": "simple",
+   "label": "type simple, open",
+   "note": "Khớp từng dòng: khung Menu bo 12, padding dọc 6, dòng md 36, phím tắt, kẻ ngăn, mũi tên menu con. Lệch còn lại: khử răng cưa viền (dưới 200 px).",
+   "variants": [
+    {
+     "type": "simple"
+    }
+   ]
+  },
+  {
+   "id": "advanced",
+   "label": "type advanced, open",
+   "note": "Khớp: icon đầu 16 fg-quaternary cách chữ 8, check brand, chấm success, dòng Label (menu con) state open nền bg-primary_hover. Lệch còn lại: khử răng cưa viền. Mobile context menu (18266:338) là set riêng giai đoạn 8, chưa làm, không chặn Stable.",
+   "variants": [
+    {
+     "type": "advanced"
+    }
+   ]
+  }
+ ],
+ "questions": []
+}
