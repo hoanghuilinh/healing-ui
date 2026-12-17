@@ -747,3 +747,28 @@ test("block blog-03: số đo Figma, bài nổi bật chữ phủ desktop, mobil
   await expect(root.getByRole("article").filter({ visible: true })).toHaveCount(6)
   expect(Math.round((await root.getByRole("article").filter({ visible: true }).first().boundingBox())!.height)).toBe(452)
 })
+
+test("block blog-04: số đo Figma, thanh bên Tabs dọc lọc chủ đề, tìm kiếm, mobile 6 bài", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto("/view/blog-04")
+  const root = page.locator("[data-slot=blog-sidebar]")
+  expect(Math.round((await root.boundingBox())!.height)).toBe(2632)
+  const tabs = root.getByRole("tablist", { name: "Blog categories" })
+  const tb = (await tabs.boundingBox())!
+  expect([Math.round(tb.x), Math.round(tb.width)]).toEqual([100, 280])
+  const art = (await root.getByRole("article").first().boundingBox())!
+  expect([Math.round(art.x), Math.round(art.width), Math.round(art.height)]).toEqual([444, 432, 428])
+  await expect(root.getByRole("link", { name: /^Read post.*UX review presentations/ })).toBeVisible()
+  await root.getByRole("tab", { name: "Leadership" }).click()
+  await expect(root.getByRole("tabpanel").getByRole("article")).toHaveCount(1)
+  await root.getByRole("tab", { name: "Management" }).click()
+  await expect(root.getByText("No posts in this category yet.")).toBeVisible()
+  await root.getByRole("tab", { name: "View all" }).click()
+  await page.getByRole("searchbox", { name: "Search posts" }).fill("wireframing")
+  await expect(root.getByRole("tabpanel").getByRole("article")).toHaveCount(1)
+  await page.setViewportSize({ width: 393, height: 852 })
+  await page.goto("/view/blog-04")
+  expect(Math.round((await root.boundingBox())!.height)).toBe(3546)
+  await expect(root.getByRole("article").filter({ visible: true })).toHaveCount(6)
+  expect(Math.round((await tabs.boundingBox())!.width)).toBe(361)
+})
