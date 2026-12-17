@@ -71,7 +71,7 @@ export default function FieldPage() {
   return (
     <ComponentDoc
       slug="field"
-      status="Aligned"
+      status="Stable"
       figmaNodeId="16465-7362"
       description={
         <p>

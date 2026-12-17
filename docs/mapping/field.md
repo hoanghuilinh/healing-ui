@@ -40,3 +40,7 @@
 ## Khác shadcn
 
 shadcn Field là `div` tự viết, người dùng tự đặt id. Healing bọc Base UI Field, thêm tone, icon, size, on-brand cho gợi ý; không có FieldTitle (dùng Label) và FieldSeparator (dùng Separator có children).
+
+## Lên Stable (17/12/2026)
+
+Trang so Figma và code 2 hàng (không gợi ý, có gợi ý; mỗi hàng invalid false, true): https://claude.ai/artifact/HR9HdskNSuXWDPw1KWF5Nu. Khớp. Lệch đã biết: slot `control` trong Figma cao cố định 40 trong khi ô mẫu là Input xs (32), nên gợi ý bên Figma thấp hơn 8 px (code theo chiều cao thật của ô); icon lỗi trong ô chỉ có ở Input group. Claude tự duyệt theo A13.

@@ -1,0 +1,36 @@
+{
+ "component": "Field",
+ "figmaSet": "16465:7362",
+ "rows": [
+  {
+   "id": "plain",
+   "label": "Nhãn và ô (không gợi ý), invalid false, true",
+   "note": "Nhãn, ô, khoảng 6 khớp. Lỗi: Figma có icon circle-warning trong ô; Input trơn không có (icon lỗi ở Input group, đã chốt).",
+   "variants": [
+    {
+     "invalid": "false"
+    },
+    {
+     "invalid": "true"
+    }
+   ]
+  },
+  {
+   "id": "hint",
+   "label": "Có gợi ý (showHint): FieldDescription, khi lỗi là FieldError",
+   "note": "Gợi ý, dòng lỗi (icon circle-warning, text-error-primary) khớp. Gợi ý bên Figma thấp hơn 8 px vì slot control cao cố định 40 trong khi ô mẫu là Input xs (32); code theo chiều cao thật của ô.",
+   "props": {
+    "showHint": true
+   },
+   "variants": [
+    {
+     "invalid": "false"
+    },
+    {
+     "invalid": "true"
+    }
+   ]
+  }
+ ],
+ "questions": []
+}

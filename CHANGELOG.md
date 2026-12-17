@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 17/12/2026
 
+- **Field** Stable (trang so Figma và code 2 hàng, Claude tự duyệt theo A13): không đổi code. Từ đây mọi thay đổi ghi ở đây.
 - **Input** Stable (trang so Figma và code 7 hàng, Claude tự duyệt theo A13): không đổi code. Từ đây mọi thay đổi ghi ở đây.
 - **Label** Stable (trang so Figma và code 5 hàng, Claude tự duyệt theo A13): không đổi code. Từ đây mọi thay đổi ghi ở đây.
 - **Separator** Stable (trang so Figma và code 2 hàng, khớp từng pixel, Claude tự duyệt theo A13): không đổi code. Từ đây mọi thay đổi ghi ở đây.
