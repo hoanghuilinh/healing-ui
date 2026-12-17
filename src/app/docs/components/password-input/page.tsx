@@ -62,7 +62,7 @@ export default function PasswordInputPage() {
   return (
     <ComponentDoc
       slug="password-input"
-      status="Aligned"
+      status="Stable"
       figmaNodeId="17018-7826"
       description={
         <p>

@@ -30,3 +30,8 @@ Bảng mapping trước ghi "gộp vào Input". Tách thành trang Password inpu
 - Khe giữa icon và chữ điều kiện là 6 (spacing-sm) như Figma.
 - Mức độ do `getPasswordStrength` tính theo số điều kiện đạt (chuỗi có chữ ít nhất mức 1); dự án cần đo thật thì thay bằng thư viện riêng và truyền `strength`.
 - Khi hiện chữ, ô thành type text: icon lỗi vẫn ẩn để chừa chỗ nút mắt.
+
+## Lên Stable (17/12/2026)
+
+Claude tự duyệt theo A13. Trang so Figma và code (5 mức độ mạnh): https://claude.ai/artifact/67uWpcFEDoyeXAeQenUiNC
+- Khớp từng px; không đổi code. Ô PasswordInput dựng trên Input group (đã Stable).
