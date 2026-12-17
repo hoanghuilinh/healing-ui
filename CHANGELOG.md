@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 17/12/2026
 
+- **Toolbar** Stable (trang so thanh nổi và nút, Claude tự duyệt theo A13): thanh nổi viền vẽ phía trong như Figma; Figma CS-120 gỡ chế độ Dark ghim nhầm ở floating toolbar simple (FB-80). Từ đây mọi thay đổi ghi ở đây.
 - **Tree view** Stable (trang so .Tree view item, Claude tự duyệt theo A13): hàng bo 6, cỡ md icon cách chữ 8; FB-79 đề xuất Figma cho chữ mục đã chọn đậm. Từ đây mọi thay đổi ghi ở đây.
 - **Navigation menu** Stable (trang so Nav button, nút header website, Nav menu item; Claude tự duyệt theo A13): chữ mục ngang đệm 2 mỗi bên, mũi tên kiểu app 16, icon thẻ panel đậm khi hover. Từ đây mọi thay đổi ghi ở đây.
 - **Sidebar** Stable (trang so Nav item, Nav sub item, số đo khung; Claude tự duyệt theo A13): mục đang chọn icon fg-secondary, chân thanh đệm dưới 20 như Figma. Từ đây mọi thay đổi ghi ở đây.

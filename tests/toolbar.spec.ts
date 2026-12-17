@@ -25,3 +25,12 @@ test("toolbar: roving tabindex, phím mũi tên, aria-pressed, cỡ 32", async (
   const floating = page.getByRole("toolbar", { name: "Định dạng vùng chọn" })
   expect(await floating.evaluate((el) => getComputedStyle(el).borderTopLeftRadius)).toBe("12px")
 })
+
+test("toolbar: thanh nổi viền phía trong, đệm 6 (Figma)", async ({ page }) => {
+  await page.goto(PAGE)
+  const bar = page.getByRole("toolbar", { name: "Định dạng vùng chọn" })
+  // Figma floating toolbar: stroke inside, Content đệm 6: không có border CSS, viền là inset box-shadow.
+  await expect(bar).toHaveCSS("border-top-width", "0px")
+  await expect(bar).toHaveCSS("padding-top", "6px")
+  expect(await bar.evaluate((el) => getComputedStyle(el).boxShadow)).toContain("inset")
+})

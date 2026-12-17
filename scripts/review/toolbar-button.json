@@ -1,0 +1,50 @@
+{
+ "component": "Rich text editor icon",
+ "figmaSet": "9291:551743",
+ "hoverSelector": "[data-slot=toolbar-button]",
+ "rows": [
+  {
+   "id": "states",
+   "label": "default, selected (pressed)",
+   "note": "Khớp: nút 32, icon 20; bật (pressed) nền bg-active, icon fg-secondary.",
+   "variants": [
+    {
+     "type": "bold",
+     "selected": "false",
+     "state": "default"
+    },
+    {
+     "type": "bold",
+     "selected": "true",
+     "state": "default"
+    }
+   ]
+  },
+  {
+   "id": "hover",
+   "label": "hover",
+   "note": "Khớp.",
+   "hover": true,
+   "variants": [
+    {
+     "type": "bold",
+     "selected": "false",
+     "state": "hover"
+    }
+   ]
+  },
+  {
+   "id": "focus",
+   "label": "focused",
+   "note": "Khớp từng pixel.",
+   "focus": true,
+   "variants": [
+    {
+     "type": "bold",
+     "selected": "false",
+     "state": "focused"
+    }
+   ]
+  }
+ ]
+}

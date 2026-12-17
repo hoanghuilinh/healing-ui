@@ -68,7 +68,7 @@ export default function ToolbarPage() {
   return (
     <ComponentDoc
       slug="toolbar"
-      status="Aligned"
+      status="Stable"
       figmaNodeId="9291-557668"
       description={
         <p>
