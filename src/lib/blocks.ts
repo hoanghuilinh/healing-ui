@@ -370,6 +370,14 @@ export const BLOCKS: readonly Block[] = [
     figma: "1394:210985",
     files: ["registry/healing/blocks/pricing-07/page.tsx", "registry/healing/blocks/pricing-07/components/pricing-dual-action.tsx"],
   },
+  {
+    name: "pricing-08",
+    title: "Pricing 08",
+    description: "Section bảng giá: chữ bên trái, hai thẻ gói nền xám có Featured icon nổi trên mép, dấu tích viền.",
+    category: "marketing",
+    figma: "1652:380515",
+    files: ["registry/healing/blocks/pricing-08/page.tsx", "registry/healing/blocks/pricing-08/components/pricing-offset.tsx"],
+  },
 ]
 
 /** Trang xem riêng của mọi block (test a11y, ảnh chụp). */
