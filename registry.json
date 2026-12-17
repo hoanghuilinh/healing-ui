@@ -755,7 +755,8 @@
       ],
       "registryDependencies": [
         "@healing/utils",
-        "@healing/tokens"
+        "@healing/tokens",
+        "@healing/checkbox"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/table",
       "files": [

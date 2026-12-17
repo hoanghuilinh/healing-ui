@@ -1,0 +1,81 @@
+{
+ "component": "Table header cell",
+ "figmaSet": "1221:107933",
+ "rows": [
+  {
+   "id": "h-left",
+   "label": "Tiêu đề canh trái, xs sm md",
+   "note": "Khớp: cao 32, 40, 44, đệm ngang 16, Text xs Semibold text-quaternary, kẻ dưới vẽ phía trong. Bề rộng chữ Label trên web hẹp hơn Figma dưới 1 px.",
+   "variants": [
+    {
+     "size": "xs",
+     "checkbox": "false",
+     "text": "true",
+     "align": "left"
+    },
+    {
+     "size": "sm",
+     "checkbox": "false",
+     "text": "true",
+     "align": "left"
+    },
+    {
+     "size": "md",
+     "checkbox": "false",
+     "text": "true",
+     "align": "left"
+    }
+   ]
+  },
+  {
+   "id": "h-check",
+   "label": "Tiêu đề kèm checkbox chọn tất cả, xs sm md",
+   "note": "Đã sửa: checkbox chọn tất cả cỡ 20, cách chữ 12, ô có checkbox cao đúng 44 (trước 48 do dòng chữ đỡ checkbox). Figma gộp checkbox và chữ trong một ô; code tách hai th, tổng rộng như nhau.",
+   "variants": [
+    {
+     "size": "xs",
+     "checkbox": "true",
+     "text": "true",
+     "align": "left"
+    },
+    {
+     "size": "sm",
+     "checkbox": "true",
+     "text": "true",
+     "align": "left"
+    },
+    {
+     "size": "md",
+     "checkbox": "true",
+     "text": "true",
+     "align": "left"
+    }
+   ]
+  },
+  {
+   "id": "h-right",
+   "label": "Tiêu đề canh phải (cột số), xs sm md",
+   "note": "Khớp: cột số canh phải bằng className text-right. Ghi chú: biến thể gốc Figma nền bg-primary; trong mọi ví dụ Table kiểu divider, hàng tiêu đề nền bg-secondary, code làm theo (kiểu striped giữ nền trắng).",
+   "variants": [
+    {
+     "size": "xs",
+     "checkbox": "false",
+     "text": "true",
+     "align": "right"
+    },
+    {
+     "size": "sm",
+     "checkbox": "false",
+     "text": "true",
+     "align": "right"
+    },
+    {
+     "size": "md",
+     "checkbox": "false",
+     "text": "true",
+     "align": "right"
+    }
+   ]
+  }
+ ]
+}

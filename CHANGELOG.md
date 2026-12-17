@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 17/12/2026
 
+- **Table** Stable (trang so ô dữ liệu và ô tiêu đề, Claude tự duyệt theo A13): checkbox trong bảng cỡ 20 cách chữ 12; kẻ dưới vẽ phía trong (ô không dư 1 px); kiểu divider tô hàng tiêu đề bg-secondary. Từ đây mọi thay đổi ghi ở đây.
 - **Steps** Stable (trang so Figma và code 12 hàng, Claude tự duyệt theo A13): số đo khoảng cách theo Figma; thêm prop `connected` (minimal không nối, hiện chữ tiến độ) và `progressLabel` (thêm mới, không phá vỡ). Từ đây mọi thay đổi ghi ở đây.
 - **Aspect ratio** Stable (trang so Figma và code 6 tỉ lệ, Claude tự duyệt theo A13): thêm viền ảnh border-image phía ngoài như Figma. Từ đây mọi thay đổi ghi ở đây.
 - **Scroll area** Stable (trang so Figma và code 2 hàng, Claude tự duyệt theo A13): rãnh đệm 8 hai đầu, viền vẽ phía trong để thanh kéo đúng giữa rãnh. Từ đây mọi thay đổi ghi ở đây.

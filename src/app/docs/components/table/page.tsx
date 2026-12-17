@@ -30,7 +30,7 @@ const SIZES: readonly TableSize[] = ["xs", "sm", "md"]
 
 const PROPS = [
   ["size", "xs (bảng gọn) · sm · md: cao ô 48, 64, 72; tiêu đề 32, 40, 44", "md"],
-  ["rowStyle", "divider (kẻ dưới hàng) · striped (hàng lẻ nền bg-secondary)", "divider"],
+  ["rowStyle", "divider (kẻ dưới hàng, tiêu đề nền bg-secondary) · striped (hàng lẻ nền bg-secondary)", "divider"],
   ["framed", "khung thẻ bo 12, viền, đổ bóng; false chỉ còn vùng cuộn ngang", "true"],
   ["aria-label", "tên bảng (thay caption khi không hiện chú thích); cũng là tên vùng cuộn", ""],
   ["containerClassName", "class của khung bọc", ""],
@@ -110,7 +110,7 @@ export default function TablePage() {
   return (
     <ComponentDoc
       slug="table"
-      status="Aligned"
+      status="Stable"
       figmaNodeId="1227-110587"
       description={
         <p>
@@ -164,7 +164,7 @@ export default function TablePage() {
             <TableSelectableDemo />
           </Section>
 
-          <Section level={3} id="striped" title="Striped" note="rowStyle striped: hàng lẻ nền bg-secondary.">
+          <Section level={3} id="striped" title="Striped" note="rowStyle striped: hàng lẻ nền bg-secondary, tiêu đề nền trắng như Figma.">
             <Invoices striped label="Hoá đơn, sọc" />
           </Section>
 
@@ -187,6 +187,7 @@ export default function TablePage() {
           <li>Thêm size, rowStyle, framed (Figma); shadcn chỉ có khung cuộn.</li>
           <li>TableHead có sort, onSort (aria-sort, nút có mũi tên) và icon; TableRow có selected thay cho data-state=&quot;selected&quot;.</li>
           <li>Khung cuộn có tabIndex, role region và tên để cuộn bằng phím.</li>
+          <li>Checkbox trong bảng mặc định cỡ md 20; kẻ dưới ô vẽ phía trong (không cộng chiều cao) như Figma.</li>
         </>
       }
       shadcnMap={TABLE_SHADCN_MAP}
