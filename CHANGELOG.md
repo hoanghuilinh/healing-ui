@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 18/12/2026
 
+- **Blocks**: `hero-01` (hero chữ trái, ô email, ảnh tràn mép phải).
 - **Blocks**: `blog-01` (3 thẻ bài viết, nút xem tất cả).
 - **Blocks**: `team-01` (đội ngũ: 6 thành viên, avatar, mạng xã hội).
 - **Blocks**: `testimonial-01` (trích dẫn khách hàng, chấm chuyển), theme default và brand.

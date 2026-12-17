@@ -741,7 +741,7 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
 | 8 | Header section | [1322:1923](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1322-1923) | registry/healing/blocks/header-01, 02 (block) | Có | Có | Có | Aligned | center + buttons là header-01, left + search-bar là header-02 (theme default, brand); tiêu đề là h1; actions tabs, email-capture và alignment space-between làm dần |  |
-| 8 | Hero header section | [1316:3622](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1316-3622) | registry/healing/ui/hero-header-section.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 8 | Hero header section | [1316:3622](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1316-3622) | registry/healing/blocks/hero-01 (block) | Có | Có | Có | Aligned | split-image-01 (phần Section) là hero-01; thanh Dropdown header navigation tách block riêng, làm sau; ảnh là ô nền; 43 type còn lại làm dần |  |
 
 ### Trang Feature section ([736:22481](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=736-22481))
 

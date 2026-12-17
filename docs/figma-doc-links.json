@@ -121,6 +121,7 @@
     { "id": "1377:11884", "name": "Testimonial section", "path": "/blocks" },
     { "id": "1497:249247", "name": "Team section", "path": "/blocks" },
     { "id": "1398:5920", "name": "Blog section", "path": "/blocks" },
+    { "id": "1316:3622", "name": "Hero header section", "path": "/blocks" },
     { "id": "1607:263544", "name": "404 section", "path": "/blocks" },
     { "id": "19136:1355", "name": "App shell", "path": "/blocks" },
     { "id": "19135:9225", "name": "App header", "path": "/blocks" },
