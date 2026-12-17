@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 18/12/2026
 
+- **Blocks**: `features-01` (6 tính năng có icon), theme default và brand.
 - **Blocks**: `footer-01` (chân trang 6 cột liên kết, logo, bản quyền), theme default và brand.
 - **Blocks**: `contact-01` (ba kênh liên hệ) và `contact-02` (form liên hệ).
 - **Blocks**: `header-01` (đầu trang con chữ giữa có nút) và `header-02` (canh trái có ô tìm), theme default và brand.
