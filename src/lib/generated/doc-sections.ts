@@ -1884,6 +1884,12 @@ export const DOC_SECTIONS: readonly DocSection[] = [
   {
     "page": "Choice card",
     "href": "/docs/components/choice-card",
+    "id": "stacked",
+    "title": "Thẻ gói giá (stacked)"
+  },
+  {
+    "page": "Choice card",
+    "href": "/docs/components/choice-card",
     "id": "size",
     "title": "Size"
   },
