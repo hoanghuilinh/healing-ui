@@ -41,3 +41,19 @@ test("file upload: dòng tệp, lỗi, thử lại, xoá", async ({ page }) => {
   const errRow = statusList.getByRole("listitem").nth(2)
   expect(await errRow.evaluate((el) => getComputedStyle(el, "::after").boxShadow)).toContain("inset")
 })
+
+test("file upload: số đo dòng tệp theo Figma", async ({ page }) => {
+  await page.goto(PAGE)
+  const statusList = page.getByRole("list", { name: "Ví dụ trạng thái" })
+  const row = statusList.locator("[data-slot=file-upload-item][data-status=uploading]").first()
+  // Icon cách chữ 8px (Figma Content gap 8); thanh tiến độ md cao 8; nhãn % cao 20.
+  expect(await row.evaluate((el) => getComputedStyle(el).columnGap)).toBe("8px")
+  await expect(row.locator("[data-slot=progress-track]")).toHaveCSS("height", "8px")
+  const pct = row.locator("[data-slot=progress-value]").locator("xpath=..")
+  expect((await pct.boundingBox())!.height).toBe(20)
+  // Lỗi: icon tệp đỏ.
+  const err = statusList.locator("[data-slot=file-upload-item][data-status=error]").first()
+  const iconColor = await err.locator("svg").first().evaluate((el) => getComputedStyle(el).color)
+  const okColor = await row.locator("svg").first().evaluate((el) => getComputedStyle(el).color)
+  expect(iconColor).not.toBe(okColor)
+})

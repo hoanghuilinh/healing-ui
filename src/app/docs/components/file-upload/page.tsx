@@ -30,6 +30,7 @@ const PROPS_ITEM = [
   ["statusText", "chữ trạng thái, ví dụ nguyên nhân lỗi", "Đang tải..., Đã xong, Lỗi tải lên"],
   ["onRemove", "nút X (huỷ khi đang tải) hoặc thùng rác (xoá); tên kèm tên tệp", ""],
   ["onRetry", "dòng lỗi có nút Thử lại", ""],
+  ["retryLabel", "chữ nút thử lại", "Thử lại"],
 ] as const
 
 const PROPS_HELPERS = [["formatFileSize(bytes)", "đổi byte thành chữ gọn: 200 KB, 1,2 MB", ""]] as const
@@ -63,7 +64,7 @@ export default function FileUploadPage() {
   return (
     <ComponentDoc
       slug="file-upload"
-      status="Aligned"
+      status="Stable"
       figmaNodeId="1175-101149"
       description={
         <p>
