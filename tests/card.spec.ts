@@ -23,7 +23,7 @@ test("card: đo theo Figma", async ({ page }) => {
     ["20px", "20px", "24px", "24px"],
   ])
   const selected = section(page, "interactive").locator("[data-selected]")
-  await expect(selected).toHaveCSS("border-top-width", "2px")
+  expect(await selected.evaluate((e) => [getComputedStyle(e).borderTopWidth, getComputedStyle(e, "::after").borderTopWidth])).toEqual(["0px", "2px"])
   await expect(section(page, "header-footer").getByRole("heading", { level: 3, name: "Thành viên" })).toBeVisible()
 })
 
@@ -37,4 +37,32 @@ test("card: bấm được cả thẻ, hành động riêng vẫn bấm được
   const more = section(page, "header-footer").getByRole("button", { name: "Thêm hành động cho Thành viên" })
   await more.click()
   await expect(page.getByRole("menuitem", { name: "Đổi tên" })).toBeVisible()
+})
+
+test("card: header avatar, nút xuống dòng dưới tablet, menu góc", async ({ page }) => {
+  const sec = section(page, "header-mobile")
+  const box = async () => {
+    const r = await sec.evaluate((s) => {
+      const q = (sel: string) => s.querySelector(sel)!.getBoundingClientRect()
+      const acts = s.querySelectorAll("[data-slot=card-action]")
+      return { heading: q("[data-slot=card-heading]"), avatar: q("[data-slot=avatar]"), buttons: acts[0].getBoundingClientRect(), menu: acts[1].getBoundingClientRect() }
+    })
+    return r
+  }
+  await page.setViewportSize({ width: 1280, height: 900 })
+  await page.goto(PAGE)
+  let b = await box()
+  expect(b.heading.left - b.avatar.right).toBe(8)
+  expect(b.buttons.top).toBe(b.menu.top)
+  expect(b.menu.left - b.buttons.right).toBe(16)
+  await page.setViewportSize({ width: 375, height: 900 })
+  b = await box()
+  expect(b.buttons.top - b.heading.bottom).toBeGreaterThanOrEqual(16)
+  expect(b.menu.top).toBeLessThan(b.heading.bottom)
+  const corner = await section(page, "corner-action").evaluate((s) => {
+    const c = s.querySelector("[data-slot=card]")!.getBoundingClientRect()
+    const a = s.querySelector("[data-slot=card-corner-action]")!.getBoundingClientRect()
+    return [a.top - c.top, c.right - a.right]
+  })
+  expect(corner).toEqual([16, 16])
 })

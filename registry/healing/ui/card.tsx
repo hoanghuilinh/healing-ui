@@ -19,13 +19,13 @@ const SIZE: Record<CardSize, string> = {
 
 /** Nền, viền, bóng; hover chỉ khi interactive (cả thẻ bấm được). */
 const VARIANT: Record<CardVariant, { base: string; hover: string }> = {
-  outline: { base: "border border-secondary bg-primary", hover: "hover:border-(--color-border-primary-hover)" },
-  elevated: { base: "border border-secondary bg-primary shadow-sm", hover: "hover:shadow-md" },
+  outline: { base: "border border-secondary bg-primary [--card-bw:1px]", hover: "hover:border-(--color-border-primary-hover)" },
+  elevated: { base: "border border-secondary bg-primary shadow-sm [--card-bw:1px]", hover: "hover:shadow-md" },
   filled: { base: "bg-secondary", hover: "hover:bg-(--color-bg-secondary-hover)" },
   plain: { base: "bg-primary", hover: "hover:shadow-sm" },
   tinted: { base: "bg-brand-primary", hover: "hover:bg-(--color-bg-brand-secondary)" },
   brand: {
-    base: "bg-brand-solid text-(--color-text-on-brand-solid) [--card-fg:var(--color-text-on-brand-solid)] [&_svg]:text-(--color-fg-on-brand-solid)",
+    base: "bg-brand-solid text-(--color-text-on-brand-solid) [--card-fg:var(--color-text-on-brand-solid)] [&_svg]:text-(--color-fg-on-brand-solid) [&_[data-slot=card-footer]]:border-(--color-bg-brand-solid-hover) [&_[data-slot=card-header]]:border-(--color-bg-brand-solid-hover)",
     hover: "",
   },
 }
@@ -55,7 +55,9 @@ function Card({ variant = "outline", size = "md", selected = false, interactive 
         SIZE[size],
         v.base,
         interactive && [v.hover, variant === "elevated" ? "has-focus-visible:shadow-focus-ring-shadow-sm" : "has-focus-visible:shadow-focus-ring"],
-        isSelected && "border-2 border-(--color-border-brand)",
+        // Figma: viền chọn 2 px vẽ đè (stroke không chiếm chỗ), thẻ không đổi cỡ khi chọn.
+        isSelected &&
+          "border-0 [--card-bw:0px] after:pointer-events-none after:absolute after:inset-0 after:z-20 after:rounded-[inherit] after:border-2 after:border-(--color-border-brand)",
         isSelected && (variant === "filled" || variant === "plain") && "bg-primary",
         className
       )}
@@ -75,7 +77,8 @@ function CardHeader({ divider = true, className, ...props }: CardHeaderProps) {
     <div
       data-slot="card-header"
       className={cn(
-        "flex items-start gap-2xl px-(--card-pad) py-[calc(var(--card-pad)-4px)]",
+        // Figma breakpoint mobile: CardAction wrap xuống dòng riêng, menu vẫn cạnh tiêu đề.
+        "flex items-start gap-2xl px-(--card-pad) py-[calc(var(--card-pad)-4px)] max-tablet:flex-wrap",
         divider && "border-b border-secondary",
         className
       )}
@@ -121,9 +124,40 @@ function CardHeading({ className, ...props }: React.ComponentProps<"div">) {
   return <div data-slot="card-heading" className={cn("flex min-w-0 flex-1 flex-col", className)} {...props} />
 }
 
+type CardActionProps = React.ComponentProps<"div"> & {
+  /** Dưới tablet (768 px) xuống một dòng riêng dưới tiêu đề (Figma Card header breakpoint mobile). Dùng cho nhóm nút; menu giữ wrap false. */
+  wrap?: boolean
+}
+
 /** Nút, menu ở góc phải header (Figma Menu icon-simple, Button). */
-function CardAction({ className, ...props }: React.ComponentProps<"div">) {
-  return <div data-slot="card-action" className={cn("relative z-10 flex shrink-0 items-center gap-md", className)} {...props} />
+function CardAction({ wrap = false, className, ...props }: CardActionProps) {
+  return (
+    <div
+      data-slot="card-action"
+      className={cn(
+        "relative z-10 flex shrink-0 items-center gap-xl",
+        wrap && "max-tablet:order-last max-tablet:basis-full",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
+/** Avatar cạnh tiêu đề (Figma Card header avatar=true): bọc Avatar và CardHeading, cách 8. */
+function CardHeaderMedia({ className, ...props }: React.ComponentProps<"div">) {
+  return <div data-slot="card-header-media" className={cn("flex min-w-0 flex-1 items-start gap-md", className)} {...props} />
+}
+
+/** Menu góc phải khi không có header (Figma showCornerAction): cách mép ngoài (tính cả viền) bằng padding dọc của header. */
+function CardCornerAction({ className, ...props }: React.ComponentProps<"div">) {
+  return (
+    <div
+      data-slot="card-corner-action"
+      className={cn("absolute top-[calc(var(--card-pad)-4px-var(--card-bw,0px))] right-[calc(var(--card-pad)-4px-var(--card-bw,0px))] z-10 flex", className)}
+      {...props}
+    />
+  )
 }
 
 /** Thân thẻ: padding và khoảng cách theo size. */
@@ -151,5 +185,5 @@ function CardFooter({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
-export { Card, CardHeader, CardHeading, CardTitle, CardDescription, CardAction, CardContent, CardFooter }
-export type { CardProps, CardHeaderProps, CardTitleProps, CardVariant, CardSize }
+export { Card, CardHeader, CardHeaderMedia, CardHeading, CardTitle, CardDescription, CardAction, CardCornerAction, CardContent, CardFooter }
+export type { CardProps, CardHeaderProps, CardActionProps, CardTitleProps, CardVariant, CardSize }

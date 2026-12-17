@@ -1,0 +1,117 @@
+{
+ "component": "Card",
+ "figmaSet": "16463:944",
+ "rows": [
+  {
+   "id": "styles",
+   "label": "style, md",
+   "note": "Khớp khung 400, padding header 16/20, chữ, menu 24, đường kẻ. Đã sửa: thẻ brand kẻ header, footer màu bg-brand-solid_hover như Figma (trước là border-secondary). Lệch còn lại: khử răng cưa chữ dưới 1 px.",
+   "variants": [
+    {
+     "style": "outline",
+     "size": "md"
+    },
+    {
+     "style": "elevated",
+     "size": "md"
+    },
+    {
+     "style": "filled",
+     "size": "md"
+    },
+    {
+     "style": "plain",
+     "size": "md"
+    },
+    {
+     "style": "tinted",
+     "size": "md"
+    },
+    {
+     "style": "brand",
+     "size": "md"
+    }
+   ]
+  },
+  {
+   "id": "sizes",
+   "label": "size xs sm md lg, outline",
+   "note": "Khớp padding 12, 16, 20, 24 và bo 10, 12, 16, 20. Lệch còn lại: khử răng cưa chữ dưới 1 px.",
+   "variants": [
+    {
+     "style": "outline",
+     "size": "xs"
+    },
+    {
+     "style": "outline",
+     "size": "sm"
+    },
+    {
+     "style": "outline",
+     "size": "md"
+    },
+    {
+     "style": "outline",
+     "size": "lg"
+    }
+   ]
+  },
+  {
+   "id": "selected",
+   "label": "selected, md",
+   "note": "Đã sửa: viền chọn 2 px vẽ đè (after) như stroke Figma, thẻ không đổi cỡ khi chọn (trước border-2 làm thẻ cao thêm 2 đến 4 px). Lệch còn lại: khử răng cưa góc bo và chữ.",
+   "variants": [
+    {
+     "style": "outline",
+     "size": "md",
+     "selected": true
+    },
+    {
+     "style": "elevated",
+     "size": "md",
+     "selected": true
+    },
+    {
+     "style": "filled",
+     "size": "md",
+     "selected": true
+    },
+    {
+     "style": "plain",
+     "size": "md",
+     "selected": true
+    },
+    {
+     "style": "tinted",
+     "size": "md",
+     "selected": true
+    }
+   ]
+  },
+  {
+   "id": "parts",
+   "label": "footer; không header, menu góc (md, xs)",
+   "note": "Footer khớp (căn phải, cách 12, kẻ trên). Mới: CardCornerAction (Figma showCornerAction) cách mép ngoài 16 ở md, 8 ở xs, tính cả viền thẻ. Lệch còn lại: nút Cancel Figma hẹp hơn 1 px (làm tròn chữ).",
+   "variants": [
+    {
+     "style": "outline",
+     "size": "md",
+     "footer": true
+    },
+    {
+     "style": "outline",
+     "size": "md",
+     "header": false,
+     "corner": true
+    },
+    {
+     "style": "outline",
+     "size": "xs",
+     "header": false,
+     "corner": true
+    }
+   ]
+  }
+ ],
+ "questions": []
+}
