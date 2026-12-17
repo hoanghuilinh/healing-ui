@@ -162,3 +162,20 @@ test("color-input Stable: ô màu 20 cách mép 12 (xs 8), chữ cách mép 40 (
     expect(i.x - g.x + pad).toBe(text)
   }
 })
+
+test("color swatch Stable: hover quầng 4 alpha-black-10, chọn vòng fg-primary, focus vòng sát ô khi chưa chọn", async ({ page }) => {
+  await page.goto("/review/color-swatch")
+  const sw = (row: string, i: number) => page.locator(`#${row} [data-slot=color-swatch]`).nth(i)
+  const shadow = (row: string, i: number) => sw(row, i).evaluate((el) => getComputedStyle(el).boxShadow)
+  expect(await shadow("default", 0)).toBe("none")
+  expect(await shadow("default", 1)).toContain("0px 0px 0px 4px")
+  await page.locator("#default [data-slot=color-swatch-item]").first().hover()
+  expect(await shadow("default", 0)).toContain("0px 0px 0px 4px")
+  await page.mouse.move(0, 0)
+  await page.locator("#default [data-slot=color-swatch-item]").first().focus()
+  await page.keyboard.press("Shift+Tab")
+  await page.keyboard.press("Tab")
+  const item = page.locator("#default [data-slot=color-swatch-item]").first()
+  await expect(item).toBeFocused()
+  expect(await shadow("default", 0)).toContain("0px 0px 0px 4px")
+})

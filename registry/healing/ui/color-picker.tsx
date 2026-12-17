@@ -33,6 +33,35 @@ import { cn } from "@/registry/healing/lib/utils"
 // A11y (Figma): vùng màu là slider 2 chiều có aria-valuetext "Saturation 60%, Brightness 80%" (← → bão hoà, ↑ ↓ độ sáng);
 // thanh hue, độ trong là slider; ô màu đã lưu là radio có tên (mã hex nếu không đặt tên).
 
+/**
+ * Ô màu chọn được (Figma Color swatch type default): Radio của Base UI quanh ColorSwatch 20, đặt trong RadioGroup.
+ * hover: quầng alpha-black-10 dày 4, viền ô alpha-black-20 · chọn: vòng fg-primary 2 cách ô 2 ·
+ * focus: vòng focus-ring sát ô khi chưa chọn (ngoài 28), ngoài vòng chọn khi đã chọn (ngoài 32).
+ */
+function ColorSwatchItem({
+  color,
+  className,
+  ...props
+}: Omit<React.ComponentProps<typeof Radio.Root>, "className"> & { color: string; className?: string }) {
+  return (
+    <Radio.Root
+      data-slot="color-swatch-item"
+      className={cn(
+        "group/swatch flex size-6 items-center justify-center rounded-full outline-none",
+        "data-checked:[&>[data-slot=color-swatch]]:shadow-[0_0_0_2px_var(--color-bg-primary),0_0_0_4px_var(--color-fg-primary)]",
+        "not-data-checked:hover:[&>[data-slot=color-swatch]]:shadow-[0_0_0_4px_var(--color-alpha-black-10)]",
+        "hover:[&>[data-slot=color-swatch]]:after:inset-ring-(--color-alpha-black-20)",
+        "not-data-checked:focus-visible:[&>[data-slot=color-swatch]]:shadow-focus-ring",
+        "data-checked:focus-visible:shadow-[0_0_0_2px_var(--color-bg-primary),0_0_0_4px_var(--color-focus-ring)]",
+        className
+      )}
+      {...props}
+    >
+      <ColorSwatch color={color} />
+    </Radio.Root>
+  )
+}
+
 const pct = (n: number) => `${Math.round(n * 100)}%`
 
 const noopSubscribe = () => () => {}
@@ -513,17 +542,7 @@ function ColorPicker({
               const color = normalizeHex(typeof s === "string" ? s : s.color) ?? BLACK
               const name = typeof s === "string" ? color : `${s.name} ${color}`
               return (
-                <Radio.Root
-                  key={color}
-                  value={color}
-                  aria-label={name}
-                  className={cn(
-                    "flex size-6 items-center justify-center rounded-full data-checked:[&>[data-slot=color-swatch]]:shadow-[0_0_0_2px_var(--color-bg-primary),0_0_0_4px_var(--color-fg-primary)]",
-                    FOCUS
-                  )}
-                >
-                  <ColorSwatch color={color} />
-                </Radio.Root>
+                <ColorSwatchItem key={color} value={color} color={color} aria-label={name} />
               )
             })}
           </RadioGroup>
@@ -533,5 +552,5 @@ function ColorPicker({
   )
 }
 
-export { ColorPicker, ColorSwatch }
+export { ColorPicker, ColorSwatch, ColorSwatchItem }
 export type { ColorPickerLabels, ColorPickerProps, SavedSwatch }

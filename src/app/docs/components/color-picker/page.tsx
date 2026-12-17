@@ -28,7 +28,7 @@ const COMPOSITION = `ColorPicker
 ├── vùng màu (bão hoà × độ sáng)   ← slider 2 chiều
 ├── nút hút màu · thanh hue · thanh độ trong
 ├── Hex ▾ · ● mã · %                 ← ô nhập (ô chọn định dạng tách riêng)
-└── Saved: ô màu                     ← radio group (ColorSwatch)`
+└── Saved: ô màu                     ← radio group (ColorSwatchItem)`
 
 const COMPARE: readonly ComparisonItem[] = [
   ["color-picker", "chọn màu tự do (vùng màu, hue, độ trong, mã) trong popover hoặc panel."],

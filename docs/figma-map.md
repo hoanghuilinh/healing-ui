@@ -207,7 +207,7 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 | 7 | Color picker | [12423:52680](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=12423-52680) | registry/healing/ui/color-picker.tsx | Xong ([bảng](mapping/color-picker.md)) | Xong (CS-113: dòng Code) | Xong | Stable | Mới có type solid-color (không tab); Figma CS-113; trang so https://claude.ai/artifact/71eDw59hcWRTYHnj9LJsvY |
 | 7 | Color picker dropdown | [12424:15898](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=12424-15898) | registry/healing/ui/color-picker-dropdown.tsx | Chưa | Chưa | Chưa | Planned |  |
 | 7 | Color picker modal | [12427:142023](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=12427-142023) | registry/healing/ui/color-picker-modal.tsx | Chưa | Chưa | Chưa | Planned |  |
-| 7 | Color swatch | [12423:52815](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=12423-52815) | registry/healing/ui/color-picker.tsx | Xong ([bảng](mapping/color-picker.md)) | Xong (CS-113: dòng Code) | Xong | Aligned | `ColorSwatch` trong color-picker.tsx; Figma CS-113 |
+| 7 | Color swatch | [12423:52815](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=12423-52815) | registry/healing/ui/color-picker.tsx | Xong ([bảng](mapping/color-picker.md)) | Xong (CS-113: dòng Code) | Xong | Stable | `ColorSwatch` trong color-picker.tsx; Figma CS-113; trang so https://claude.ai/artifact/7ubBgnqPEJ8TKeCij3V7uF |
 | 7 | Color swatch group | [18862:8404](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18862-8404) | registry/healing/ui/color-swatch-group.tsx | Chưa | Chưa | Chưa | Planned |  |
 
 ### Trang File upload ([1157:90306](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1157-90306))
