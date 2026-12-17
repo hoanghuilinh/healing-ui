@@ -1,0 +1,77 @@
+{
+ "component": "Menubar item",
+ "figmaSet": "17018:4339",
+ "hoverSelector": "[data-slot=menubar-trigger]",
+ "rows": [
+  {
+   "id": "states-sm",
+   "label": "sm: default, open, disabled",
+   "note": "Khớp: open nền bg-active chữ text-primary; disabled mờ 50%. Bề rộng lệch dưới 1 px do đo chữ.",
+   "variants": [
+    {
+     "size": "sm",
+     "state": "default"
+    },
+    {
+     "size": "sm",
+     "state": "open"
+    },
+    {
+     "size": "sm",
+     "state": "disabled"
+    }
+   ]
+  },
+  {
+   "id": "states-md",
+   "label": "md: default, open, disabled",
+   "note": "Như states-sm.",
+   "variants": [
+    {
+     "size": "md",
+     "state": "default"
+    },
+    {
+     "size": "md",
+     "state": "open"
+    },
+    {
+     "size": "md",
+     "state": "disabled"
+    }
+   ]
+  },
+  {
+   "id": "hover",
+   "label": "hover: sm, md",
+   "note": "Khớp: nền bg-primary_hover.",
+   "hover": true,
+   "variants": [
+    {
+     "size": "sm",
+     "state": "hover"
+    },
+    {
+     "size": "md",
+     "state": "hover"
+    }
+   ]
+  },
+  {
+   "id": "focused",
+   "label": "focused: sm, md",
+   "note": "Khớp: vòng focus 4 px.",
+   "focus": true,
+   "variants": [
+    {
+     "size": "sm",
+     "state": "focused"
+    },
+    {
+     "size": "md",
+     "state": "focused"
+    }
+   ]
+  }
+ ]
+}

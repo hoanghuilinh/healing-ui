@@ -1,0 +1,26 @@
+{
+ "component": "Menubar",
+ "figmaSet": "17018:4362",
+ "rows": [
+  {
+   "id": "sm",
+   "label": "size sm: 5 mục Label",
+   "note": "Khớp: thanh 40, đệm 4, khe 2, bo 8, viền border-secondary. Mỗi mục hẹp hơn Figma dưới 1 px do chữ Inter trình duyệt đo lẻ (Figma làm tròn).",
+   "variants": [
+    {
+     "size": "sm"
+    }
+   ]
+  },
+  {
+   "id": "md",
+   "label": "size md: 5 mục Label",
+   "note": "Khớp: thanh 48, mục 40, chữ 16.",
+   "variants": [
+    {
+     "size": "md"
+    }
+   ]
+  }
+ ]
+}
