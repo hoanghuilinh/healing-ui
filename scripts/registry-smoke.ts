@@ -215,6 +215,10 @@ const SAMPLES: Record<string, { name: string; jsx: string }> = {
     name: "List, ListItem, ListItemContent, ListItemTitle",
     jsx: '<List><ListItem render={<a href="#" />}><ListItemContent><ListItemTitle>Mục</ListItemTitle></ListItemContent></ListItem></List>',
   },
+  "time-slot": {
+    name: "TimeSlot, TimeSlotGroup",
+    jsx: '<TimeSlotGroup label="Morning" defaultValue="9"><TimeSlot value="9">9:00 AM</TimeSlot><TimeSlot value="10" disabled>10:00 AM</TimeSlot></TimeSlotGroup>',
+  },
   "property-field": {
     name: "PropertyField, PropertyFieldValue, PropertyFieldInput",
     jsx: '<div><PropertyField label="Status"><PropertyFieldValue type="select">Done</PropertyFieldValue></PropertyField><PropertyField label="Due"><PropertyFieldInput defaultValue="20/12" /></PropertyField></div>',

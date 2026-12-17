@@ -1,0 +1,147 @@
+{
+ "component": "Time slot",
+ "figmaSet": "19059:58",
+ "hoverSelector": "[data-slot=\"time-slot\"]",
+ "rows": [
+  {
+   "id": "off-default",
+   "label": "selected=false, state default: size 2xs, xs",
+   "note": "",
+   "variants": [
+    {
+     "size": "2xs",
+     "selected": "false",
+     "state": "default"
+    },
+    {
+     "size": "xs",
+     "selected": "false",
+     "state": "default"
+    }
+   ]
+  },
+  {
+   "id": "off-hover",
+   "label": "selected=false, state hover: size 2xs, xs",
+   "note": "",
+   "variants": [
+    {
+     "size": "2xs",
+     "selected": "false",
+     "state": "hover"
+    },
+    {
+     "size": "xs",
+     "selected": "false",
+     "state": "hover"
+    }
+   ],
+   "hover": true
+  },
+  {
+   "id": "off-focused",
+   "label": "selected=false, state focused: size 2xs, xs",
+   "note": "Ảnh Figma không vẽ bóng spread nên thiếu vòng focus.",
+   "variants": [
+    {
+     "size": "2xs",
+     "selected": "false",
+     "state": "focused"
+    },
+    {
+     "size": "xs",
+     "selected": "false",
+     "state": "focused"
+    }
+   ],
+   "focus": true
+  },
+  {
+   "id": "off-disabled",
+   "label": "selected=false, state disabled: size 2xs, xs",
+   "note": "",
+   "variants": [
+    {
+     "size": "2xs",
+     "selected": "false",
+     "state": "disabled"
+    },
+    {
+     "size": "xs",
+     "selected": "false",
+     "state": "disabled"
+    }
+   ]
+  },
+  {
+   "id": "sel-default",
+   "label": "selected=true, state default: size 2xs, xs",
+   "note": "",
+   "variants": [
+    {
+     "size": "2xs",
+     "selected": "true",
+     "state": "default"
+    },
+    {
+     "size": "xs",
+     "selected": "true",
+     "state": "default"
+    }
+   ]
+  },
+  {
+   "id": "sel-hover",
+   "label": "selected=true, state hover: size 2xs, xs",
+   "note": "",
+   "variants": [
+    {
+     "size": "2xs",
+     "selected": "true",
+     "state": "hover"
+    },
+    {
+     "size": "xs",
+     "selected": "true",
+     "state": "hover"
+    }
+   ],
+   "hover": true
+  },
+  {
+   "id": "sel-focused",
+   "label": "selected=true, state focused: size 2xs, xs",
+   "note": "Ảnh Figma không vẽ bóng spread nên thiếu vòng focus.",
+   "variants": [
+    {
+     "size": "2xs",
+     "selected": "true",
+     "state": "focused"
+    },
+    {
+     "size": "xs",
+     "selected": "true",
+     "state": "focused"
+    }
+   ],
+   "focus": true
+  },
+  {
+   "id": "sel-disabled",
+   "label": "selected=true, state disabled: size 2xs, xs",
+   "note": "",
+   "variants": [
+    {
+     "size": "2xs",
+     "selected": "true",
+     "state": "disabled"
+    },
+    {
+     "size": "xs",
+     "selected": "true",
+     "state": "disabled"
+    }
+   ]
+  }
+ ]
+}

@@ -1719,6 +1719,22 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "hasPage": true
   },
   {
+    "name": "Time slot",
+    "slug": "time-slot",
+    "aliases": [
+      "Time slot button",
+      "Appointment slot"
+    ],
+    "keywords": [
+      "appointment slot",
+      "booking time",
+      "available times"
+    ],
+    "category": "Forms",
+    "group": "components",
+    "hasPage": true
+  },
+  {
     "name": "Timeline",
     "slug": "timeline",
     "aliases": [
