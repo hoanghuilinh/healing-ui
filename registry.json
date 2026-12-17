@@ -756,7 +756,8 @@
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
-        "@healing/checkbox"
+        "@healing/checkbox",
+        "@healing/radio-group"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/table",
       "files": [

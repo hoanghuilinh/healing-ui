@@ -68,3 +68,16 @@ test("table: số đo theo Figma (checkbox 20 cách chữ 12, kẻ dưới phía
   const bg = await head.evaluate((el) => getComputedStyle(el).backgroundColor)
   expect(bg).not.toBe("rgba(0, 0, 0, 0)")
 })
+
+test("table: lead action radio md 20 (chọn một hàng), Switch sm 36 × 20", async ({ page }) => {
+  await page.goto("/docs/components/table")
+  const table = page.getByRole("table", { name: "Gói dịch vụ" })
+  const radios = page.getByRole("radio", { name: /Chọn gói/ })
+  const box = await radios.first().boundingBox()
+  expect([box!.width, box!.height]).toEqual([20, 20])
+  const sw = await table.getByRole("switch").first().boundingBox()
+  expect([sw!.width, sw!.height]).toEqual([36, 20])
+  await page.getByRole("radio", { name: "Chọn gói Doanh nghiệp" }).click()
+  await expect(page.getByRole("radio", { name: "Chọn gói Doanh nghiệp" })).toBeChecked()
+  await expect(page.getByRole("radio", { name: "Chọn gói Nhóm" })).not.toBeChecked()
+})
