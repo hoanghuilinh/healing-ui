@@ -193,7 +193,7 @@ Viết tắt nguồn tên: **APG** (W3C ARIA Authoring Practices), **sc** (shadc
 | Scroll Area | Scroll area | Scrollbar | Scrollbar 13845:91743 | `ScrollArea`, `ScrollBar` | style 2, size 3 | đổi tên | Figma chỉ có thanh cuộn (phần con); component là vùng cuộn như sc, BUI | sc, BUI | không | Đã có |
 | Resizable | Resizable | Split pane, Splitter | Resizable handle 17018:4717 | `ResizablePanelGroup`, `ResizablePanel`, `ResizableHandle` | orientation 2 | khớp | Figma có phần con handle | sc, APG Window splitter | không | P3 |
 | (không có) | Page header, Section header, Section label, Section footer | | 1239:122640, 1214:38, 5013:376534, 3275:372571 | | | Blocks | Ghép tiêu đề, nút, tab | Figma | Button, Tabs | Sau |
-| (không có) | Toolbar | | (Text editor toolbar, Bulk action bar) | `Toolbar` | | thiếu | APG Toolbar (phím mũi tên); cần cho Text editor, Bulk action bar. sc không có, BUI có | APG, BUI | Toggle, Button | P3 |
+| (không có) | Toolbar | | (Text editor toolbar, Bulk action bar) | `Toolbar`, `ToolbarButton`, `ToolbarGroup`, `ToolbarSeparator`, `ToolbarLink` | variant plain, floating | thiếu | APG Toolbar (phím mũi tên); cần cho Text editor, Bulk action bar. sc không có, BUI có. Code 17/12/2026 (Claude tự duyệt theo A13): nút theo Rich text editor icon, floating theo floating toolbar | APG, BUI | Toggle, Button | Đã có |
 
 ## 9. Media
 

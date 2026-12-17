@@ -4,10 +4,11 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 
 ## Đang chạy
 
-- Đang gộp chuỗi PR: #118 đến #129 đã merge; #130 Meter gộp main, chờ CI.
+- Đang gộp chuỗi PR: #118 đến #130 đã merge; #131 Toolbar gộp main, chờ CI.
 
 ## Chuỗi đã xong
 
+- 17/12/2026: #130 Meter Aligned, Figma CS-100.
 - 17/12/2026: #129 Sidebar Aligned, Figma CS-099.
 - 17/12/2026: #128 Navigation menu Aligned, Figma CS-098.
 - 17/12/2026: #127 Help icon Aligned, Figma CS-097.

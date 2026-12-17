@@ -127,6 +127,10 @@ const SAMPLES: Record<string, { name: string; jsx: string }> = {
     name: "Meter",
     jsx: '<Meter label="Sức khoẻ" value={82} target={60} />',
   },
+  toolbar: {
+    name: "Toolbar, ToolbarButton, ToolbarSeparator",
+    jsx: '<Toolbar aria-label="Định dạng"><ToolbarButton icon={<span />} accessibleLabel="In đậm" defaultPressed={false} /><ToolbarSeparator /><ToolbarButton>Lưu</ToolbarButton></Toolbar>',
+  },
   tag: {
     name: "Tag, TagGroup",
     jsx: '<TagGroup aria-label="Kỹ năng"><Tag>Figma</Tag><Tag count={3}>Thiết kế</Tag></TagGroup>',
