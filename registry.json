@@ -1611,7 +1611,7 @@
       "name": "pagination",
       "type": "registry:ui",
       "title": "Pagination",
-      "description": "Phân trang: Pagination (size 2xs, xs, sm; itemStyle subtle, brand, neutral; shape square, circle), PaginationContent, PaginationItem, PaginationLink (isActive), PaginationEllipsis, PaginationPrevious, PaginationNext (variant link, button, icon), PaginationFirst, PaginationLast, PaginationDetails.",
+      "description": "Phân trang: Pagination (size 2xs, xs, sm; itemStyle subtle, brand, neutral; shape square, circle), PaginationContent (variant default, group), PaginationItem, PaginationLink (isActive), PaginationEllipsis, PaginationPrevious, PaginationNext (variant link, button, icon, group; icon, showIcon, size), PaginationFirst, PaginationLast, PaginationDetails (kind page, range).",
       "dependencies": [
         "@base-ui/react",
         "@healing-icons/react"

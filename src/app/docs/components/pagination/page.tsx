@@ -5,7 +5,7 @@ import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
 import { PAGINATION_SHADCN_MAP } from "@/lib/shadcn-map"
 
-import { CardExample, CompactExample, MinimalExample, PageExample } from "./examples"
+import { AdvancedExample, CardExample, CompactExample, GroupExample, MinimalExample, PageExample } from "./examples"
 
 export const metadata: Metadata = { title: "Pagination" }
 
@@ -20,13 +20,15 @@ const LINK_PROPS = [
   ["href, render", "liên kết, hoặc render={<button />} khi đổi trang bằng onClick", "a"],
 ] as const
 const STEP_PROPS = [
-  ["variant", "link (Link gray, thanh cuối trang) · button (Button secondary sm, chân thẻ) · icon (Icon button, mobile và bản gọn)", "link"],
+  ["variant", "link (Link gray, thanh cuối trang) · button (Button secondary sm, chân thẻ) · icon (Icon button, mobile và bản gọn) · group (ô trong PaginationContent variant=\"group\")", "link"],
+  ["size", "cỡ nút icon khác cỡ ô số (Figma card-advanced: nút sm, ô xs)", "theo Pagination"],
   ["href, onClick", "liên kết hoặc hành động", "không có"],
   ["disabled", "khoá ở trang đầu (Previous, First) hoặc trang cuối (Next, Last)", "false"],
   ["children, label", "chữ hiện (Previous, Next); tên đọc của nút icon (Previous page…)", "theo nút"],
 ] as const
 const PART_PROPS = [
-  ["PaginationContent, PaginationItem", "ul các ô số, khe 2; li một ô", "không có"],
+  ["PaginationContent variant", "default: ul các ô số, khe 2 · group: ô liền trong khung viền bo 8, cao 36 (Figma card-button-group)", "default"],
+  ["PaginationItem", "li một ô", "không có"],
   ["PaginationEllipsis", "dấu … aria-hidden, đọc là More pages", "không có"],
   ["PaginationFirst, PaginationLast", "Icon button về trang đầu, tới trang cuối (Figma showFirstLast)", "không có"],
   ["PaginationDetails", "chữ vị trí Page 1 of 10 hoặc phạm vi 1–50 of 100; aria-live polite", "không có"],
@@ -66,7 +68,7 @@ export default function PaginationPage() {
   return (
     <ComponentDoc
       slug="pagination"
-      status="Aligned"
+      status="Stable"
       figmaNodeId="1115-68622"
       description={
         <p>
@@ -97,11 +99,20 @@ export default function PaginationPage() {
               <PageExample itemStyle="neutral" shape="circle" aria-label="Pagination (neutral, tròn)" />
             </div>
           </Section>
-          <Section level={3} id="card" title="Chân thẻ, bảng" note="Figma card-default: Button secondary sm, ô số sm (size sm).">
+          <Section level={3} id="card" title="Chân thẻ, bảng" note="Figma card-default: Button secondary sm, ô số xs (32).">
             <CardExample />
           </Section>
           <Section level={3} id="minimal" title="Tối giản" note="Figma card-minimal: chữ vị trí và hai nút.">
             <MinimalExample />
+          </Section>
+          <Section level={3} id="advanced" title="Nâng cao" note="Figma card-advanced: ô nhập số trang (Input sm), chọn số dòng (Select sm), First, Previous, Next, Last là Icon button sm (size=&quot;sm&quot; ở từng nút), ô số xs.">
+            <AdvancedExample />
+          </Section>
+          <Section level={3} id="group" title="Nhóm nút liền" note="Figma card-button-group: PaginationContent variant=&quot;group&quot;, Previous và Next variant=&quot;group&quot; nằm trong khung; cao 36, kẻ dọc giữa các ô.">
+            <div className="flex flex-col gap-4xl">
+              <GroupExample />
+              <GroupExample align="start" />
+            </div>
           </Section>
           <Section level={3} id="compact" title="Bản gọn" note="Pagination compact: numbers có First, Last (showFirstLast); range hiện phạm vi 1–50 of 100. size 2xs.">
             <CompactExample />
@@ -126,7 +137,8 @@ export default function PaginationPage() {
         <>
           <li>Mười type của Pagination (page-*, card-*) và hai type của Pagination compact là cách ghép phần con (demo), không thành prop.</li>
           <li>breakpoint mobile ghép bằng class tablet: (nút icon và PaginationDetails).</li>
-          <li>Chưa làm: card-advanced (Select số dòng, ô nhập trang), card-button-group (ô viền liền); style brand chưa có viền gradient skeuomorphic.</li>
+          <li>card-advanced ghép Input, Select, Separator có sẵn (demo); card-button-group là PaginationContent variant=&quot;group&quot; (Figma .Pagination button group base).</li>
+          <li>Style brand chưa có viền gradient skeuomorphic.</li>
         </>
       }
     />
