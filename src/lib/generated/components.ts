@@ -1699,6 +1699,23 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "hasPage": true
   },
   {
+    "name": "Tab bar",
+    "slug": "tab-bar",
+    "aliases": [
+      "Bottom navigation",
+      "Navigation bar (M3)"
+    ],
+    "keywords": [
+      "bottom navigation",
+      "thanh tab đáy",
+      "iOS",
+      "Android"
+    ],
+    "category": "Navigation",
+    "group": "components",
+    "hasPage": true
+  },
+  {
     "name": "Table",
     "slug": "table",
     "aliases": [],

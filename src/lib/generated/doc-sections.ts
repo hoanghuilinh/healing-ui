@@ -6970,6 +6970,78 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Khoá và lỗi"
   },
   {
+    "page": "Tab bar",
+    "href": "/docs/components/tab-bar",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Tab bar",
+    "href": "/docs/components/tab-bar",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Tab bar",
+    "href": "/docs/components/tab-bar",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Tab bar",
+    "href": "/docs/components/tab-bar",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Tab bar",
+    "href": "/docs/components/tab-bar",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Tab bar",
+    "href": "/docs/components/tab-bar",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Tab bar",
+    "href": "/docs/components/tab-bar",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Tab bar",
+    "href": "/docs/components/tab-bar",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Tab bar",
+    "href": "/docs/components/tab-bar",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Tab bar",
+    "href": "/docs/components/tab-bar",
+    "id": "ios",
+    "title": "iOS docked"
+  },
+  {
+    "page": "Tab bar",
+    "href": "/docs/components/tab-bar",
+    "id": "android",
+    "title": "Android"
+  },
+  {
+    "page": "Tab bar",
+    "href": "/docs/components/tab-bar",
+    "id": "floating",
+    "title": "Floating và action"
+  },
+  {
     "page": "Table",
     "href": "/docs/components/table",
     "id": "installation",
