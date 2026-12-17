@@ -28,3 +28,19 @@ test("navigation-menu: cỡ mục, active, mở panel bằng phím, Esc đóng",
   await expect(trigger).toHaveAttribute("aria-expanded", "false")
   await expect(trigger).toBeFocused()
 })
+
+test("navigation-menu: chữ đệm 2, mũi tên 16, icon thẻ đậm khi hover (Figma)", async ({ page }) => {
+  await page.goto(PAGE)
+  const app = page.getByRole("navigation", { name: "Ứng dụng" })
+  const trigger = app.getByRole("button", { name: "Sản phẩm" })
+  // Figma Nav button: Text padding 0 2; mũi tên chevron 16 (icon trước chữ 20).
+  await expect(trigger.locator("[data-slot=navigation-menu-label]")).toHaveCSS("padding-left", "2px")
+  await expect(trigger.locator("[data-slot=navigation-menu-chevron]")).toHaveCSS("width", "16px")
+  await trigger.click()
+  const card = page.getByRole("link", { name: /Phân tích/ })
+  await expect(card).toBeVisible()
+  const icon = card.locator("svg").first()
+  const before = await icon.evaluate((el) => getComputedStyle(el).color)
+  await card.hover()
+  await expect.poll(() => icon.evaluate((el) => getComputedStyle(el).color)).not.toBe(before)
+})

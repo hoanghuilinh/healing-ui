@@ -107,7 +107,7 @@ export default function NavigationMenuPage() {
   return (
     <ComponentDoc
       slug="navigation-menu"
-      status="Aligned"
+      status="Stable"
       figmaNodeId="18266-7342"
       description={
         <p>

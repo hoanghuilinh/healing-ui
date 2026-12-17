@@ -34,7 +34,7 @@ const navigationMenuTriggerStyle = cva(
           "h-8 gap-xs rounded-sm px-md py-sm font-medium text-secondary",
           "hover:bg-primary-hover hover:text-secondary-hover data-popup-open:bg-primary-hover",
           "data-active:bg-secondary data-active:font-semibold data-active:text-secondary-hover data-active:hover:bg-secondary-hover",
-          "[&_svg]:size-5 [&_svg]:text-fg-quaternary data-active:[&_svg]:text-fg-quaternary-hover",
+          "[&_svg]:size-5 [&_svg]:text-fg-quaternary data-active:[&_svg]:text-fg-quaternary-hover [&_[data-slot=navigation-menu-chevron]]:size-4",
         ],
         website: [
           "h-7 gap-xxs rounded-md px-sm py-xs font-semibold text-secondary",
@@ -116,6 +116,19 @@ function NavigationMenuItem({ className, ...props }: NavigationMenuPrimitive.Ite
   )
 }
 
+/** Chữ của mục ngang có đệm 2 mỗi bên (Figma Text padding); icon, phần tử khác giữ nguyên. */
+function wrapText(children: React.ReactNode) {
+  return React.Children.map(children, (child) =>
+    typeof child === "string" || typeof child === "number" ? (
+      <span data-slot="navigation-menu-label" className="px-xxs">
+        {child}
+      </span>
+    ) : (
+      child
+    )
+  )
+}
+
 /** Nút mở panel (Figma showChevron, open): aria-expanded theo panel, mũi tên xoay khi mở. */
 function NavigationMenuTrigger({ className, children, ...props }: NavigationMenuPrimitive.Trigger.Props) {
   const variant = React.useContext(VariantCtx)
@@ -125,8 +138,9 @@ function NavigationMenuTrigger({ className, children, ...props }: NavigationMenu
       className={cn(navigationMenuTriggerStyle({ variant }), className)}
       {...props}
     >
-      {children}
+      {wrapText(children)}
       <ChevronDownIcon
+        data-slot="navigation-menu-chevron"
         aria-hidden
         className="transition-transform duration-200 group-data-popup-open/nav-trigger:rotate-180 motion-reduce:transition-none"
       />
@@ -175,7 +189,7 @@ function NavigationMenuLink({ className, icon, description, children, ...props }
         {...props}
       >
         {icon}
-        {children}
+        {wrapText(children)}
       </NavigationMenuPrimitive.Link>
     )
   }
@@ -185,7 +199,7 @@ function NavigationMenuLink({ className, icon, description, children, ...props }
       className={cn(
         "flex w-80 max-w-full items-start gap-xl rounded-md p-xl text-sm text-primary outline-none transition-colors",
         "hover:bg-primary-hover focus-visible:shadow-focus-ring data-active:bg-primary-hover",
-        "[&>svg]:size-5 [&>svg]:shrink-0 [&>svg]:text-fg-quaternary",
+        "[&>svg]:size-5 [&>svg]:shrink-0 [&>svg]:text-fg-quaternary hover:[&>svg]:text-fg-quaternary-hover focus-visible:[&>svg]:text-fg-quaternary-hover data-active:[&>svg]:text-fg-quaternary-hover",
         className
       )}
       {...props}

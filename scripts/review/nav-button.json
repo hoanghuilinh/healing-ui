@@ -1,0 +1,114 @@
+{
+ "component": "Nav button",
+ "figmaSet": "1165:736",
+ "hoverSelector": "[data-slot=navigation-menu-link]",
+ "swap": {
+  "prop": "icon",
+  "key": "460e43355ae706fe0535c1234cf4e2c955372529"
+ },
+ "rows": [
+  {
+   "id": "states",
+   "label": "default, current",
+   "note": "Đã sửa: chữ đệm 2 mỗi bên như Figma Text padding (trước hẹp hơn 4px). Mục thường rộng kém 1px do chữ Medium hẹp hơn Semibold.",
+   "props": {
+    "showIconLeading": true,
+    "showChevron": false,
+    "showBadge": false,
+    "showDot": false,
+    "label": "Label"
+   },
+   "variants": [
+    {
+     "current": "false",
+     "state": "default",
+     "iconOnly": "false"
+    },
+    {
+     "current": "true",
+     "state": "default",
+     "iconOnly": "false"
+    }
+   ]
+  },
+  {
+   "id": "hover",
+   "label": "hover",
+   "note": "Khớp.",
+   "hover": true,
+   "props": {
+    "showIconLeading": true,
+    "showChevron": false,
+    "showBadge": false,
+    "showDot": false,
+    "label": "Label"
+   },
+   "variants": [
+    {
+     "current": "false",
+     "state": "hover",
+     "iconOnly": "false"
+    }
+   ]
+  },
+  {
+   "id": "current-hover",
+   "label": "current, hover",
+   "note": "Khớp từng pixel.",
+   "hover": true,
+   "props": {
+    "showIconLeading": true,
+    "showChevron": false,
+    "showBadge": false,
+    "showDot": false,
+    "label": "Label"
+   },
+   "variants": [
+    {
+     "current": "true",
+     "state": "hover",
+     "iconOnly": "false"
+    }
+   ]
+  },
+  {
+   "id": "focus",
+   "label": "focused",
+   "note": "Khớp.",
+   "focus": true,
+   "props": {
+    "showIconLeading": true,
+    "showChevron": false,
+    "showBadge": false,
+    "showDot": false,
+    "label": "Label"
+   },
+   "variants": [
+    {
+     "current": "false",
+     "state": "focused",
+     "iconOnly": "false"
+    }
+   ]
+  },
+  {
+   "id": "chevron",
+   "label": "có mũi tên (Trigger)",
+   "note": "Đã sửa: mũi tên 16 như Figma (trước 20). Figma dùng chevron-down-small, code ChevronDown (FB-62 chờ Linh).",
+   "props": {
+    "showIconLeading": true,
+    "showChevron": true,
+    "showBadge": false,
+    "showDot": false,
+    "label": "Label"
+   },
+   "variants": [
+    {
+     "current": "false",
+     "state": "default",
+     "iconOnly": "false"
+    }
+   ]
+  }
+ ]
+}

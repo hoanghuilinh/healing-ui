@@ -1,0 +1,69 @@
+{
+ "component": "Dropdown header navigation button",
+ "figmaSet": "9175:550142",
+ "hoverSelector": "[data-slot=navigation-menu-trigger]",
+ "rows": [
+  {
+   "id": "default",
+   "label": "default",
+   "note": "Đã sửa: chữ đệm 2 mỗi bên như Figma.",
+   "props": {
+    "showIcon": true,
+    "label": "Resources"
+   },
+   "variants": [
+    {
+     "open": "false",
+     "state": "default"
+    }
+   ]
+  },
+  {
+   "id": "hover",
+   "label": "hover",
+   "note": "Khớp.",
+   "hover": true,
+   "props": {
+    "showIcon": true,
+    "label": "Resources"
+   },
+   "variants": [
+    {
+     "open": "false",
+     "state": "hover"
+    }
+   ]
+  },
+  {
+   "id": "focus",
+   "label": "focused",
+   "note": "Khớp.",
+   "focus": true,
+   "props": {
+    "showIcon": true,
+    "label": "Resources"
+   },
+   "variants": [
+    {
+     "open": "false",
+     "state": "focused"
+    }
+   ]
+  },
+  {
+   "id": "open",
+   "label": "open",
+   "note": "Khớp (dựng bằng class của data-popup-open).",
+   "props": {
+    "showIcon": true,
+    "label": "Resources"
+   },
+   "variants": [
+    {
+     "open": "true",
+     "state": "default"
+    }
+   ]
+  }
+ ]
+}
