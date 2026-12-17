@@ -202,6 +202,29 @@ export default function AvatarPage() {
             </div>
           </Section>
 
+          <Section level={3} id="label-group" title="Avatar kèm tên" note="Figma Avatar label group (Blocks): Avatar cách chữ 8; sm avatar 32, tên Text sm Semibold, dòng phụ xs; md avatar 40, sm và sm; lg avatar 48, md và md. Tên text-primary, dòng phụ text-tertiary. Trong danh sách dùng List.">
+            <div data-slot="avatar-label-examples" className="flex flex-wrap items-center gap-3xl">
+              {(
+                [
+                  ["sm", "md", "text-sm", "text-xs"],
+                  ["md", "lg", "text-sm", "text-sm"],
+                  ["lg", "xl", "text-md", "text-md"],
+                ] as const
+              ).map(([group, size, name, sub]) => (
+                <div key={group} data-size={group} className="flex items-center gap-md">
+                  <Avatar size={size}>
+                    <AvatarImage src="/examples/avatar-1.svg" alt="" />
+                    <AvatarFallback>HL</AvatarFallback>
+                  </Avatar>
+                  <div className="flex min-w-0 flex-col">
+                    <span className={`${name} truncate font-semibold text-primary`}>Hoàng Linh</span>
+                    <span className={`${sub} truncate text-tertiary`}>linh@healing.studio</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </Section>
+
           <Section level={3} id="profile" title="Ảnh hồ sơ" note="Figma Avatar profile photo sm, md, lg là size 4xl (72), 5xl (96), 6xl (160).">
             <div className="flex flex-wrap items-end gap-xl">
               <Avatar size="4xl">
