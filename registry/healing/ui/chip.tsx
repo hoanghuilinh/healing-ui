@@ -32,6 +32,9 @@ const OUTLINED = [
   "[&_[data-slot=chip-icon]]:text-fg-quaternary data-pressed:[&_[data-slot=chip-icon]]:text-fg-brand-primary",
   "data-disabled:bg-disabled-subtle data-disabled:inset-ring-(--color-border-disabled-subtle) data-disabled:text-disabled",
   "data-disabled:[&_[data-slot=chip-icon]]:text-fg-disabled",
+  // Đã chọn mà khoá: Figma bỏ màu brand (nền, viền 1,5 và chữ disabled), giữ dấu check.
+  "data-pressed:data-disabled:bg-disabled-subtle data-pressed:data-disabled:inset-ring-(--color-border-disabled-subtle) data-pressed:data-disabled:text-disabled",
+  "data-pressed:data-disabled:[&_[data-slot=chip-icon]]:text-fg-disabled",
 ]
 
 const chipVariants = cva(
@@ -67,6 +70,8 @@ const chipVariants = cva(
           "data-pressed:focus-visible:shadow-focus-ring-shadow-xs-skeuomorphic data-pressed:[&_[data-slot=chip-icon]]:text-fg-on-brand-solid",
           ...RIM_GRADIENT,
           "data-disabled:bg-disabled-subtle data-disabled:inset-ring data-disabled:inset-ring-(--color-border-disabled-subtle) data-disabled:text-disabled data-disabled:shadow-none data-disabled:before:hidden",
+          "data-pressed:data-disabled:bg-disabled-subtle data-pressed:data-disabled:inset-ring-[1.5px] data-pressed:data-disabled:inset-ring-(--color-border-disabled-subtle) data-pressed:data-disabled:text-disabled data-pressed:data-disabled:shadow-none",
+          "data-pressed:data-disabled:[&_[data-slot=chip-icon]]:text-fg-disabled",
           "data-disabled:[&_[data-slot=chip-icon]]:text-fg-disabled",
         ],
         overlay: [
@@ -327,7 +332,7 @@ function DropdownChip({
           accessibleLabel={clearLabel}
           onClick={onClear}
           disabled={disabled}
-          className={cn("shrink-0 rounded-full [&_svg]:size-3", pad.clear)}
+          className={cn("shrink-0 rounded-full [&_svg]:size-3!", pad.clear)}
         />
       )}
     </span>

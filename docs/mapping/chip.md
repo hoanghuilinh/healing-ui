@@ -50,3 +50,10 @@
 | showCount | `count` | Badge strong brand sm |
 | leading avatar | (chưa) | Thêm khi cần |
 | Filter chip | `DropdownChip` | Trùng Dropdown chip (bảng mapping) |
+
+## Lên Stable (17/12/2026)
+
+Claude tự duyệt theo A13. Trang so Figma và code (11 hàng: Chip 5 type, trạng thái, avatar; Suggestion chip; Dropdown chip): https://claude.ai/artifact/11cehnJ5jRARc155qsLKJ2
+- Sửa: Chip (gray, white, solid) đã chọn mà khoá bỏ màu brand như Figma (nền, viền disabled_subtle, chữ disabled); icon nút xoá của Dropdown chip 12 ở mọi size. Có test.
+- Giữ có lý do: nút xoá 24 px (WCAG 2.5.8); icon đầu khi khoá màu fg-disabled (Figma để brand ở Dropdown chip).
+- Chờ: mũi tên chevron nhỏ (FB-62).
