@@ -33,6 +33,14 @@ const ARC: Record<Exclude<SpinnerVariant, "dot-circle">, number> = {
   "line-spinner": 60,
 }
 
+/** dot-circle (Figma, đọc 17/12/2026): vòng chấm là nét đứt 0,1, đầu tròn, khoảng 8 px ở md; [bán kính, nét] theo size. */
+const DOTS: Record<Exclude<SpinnerSize, "inline">, readonly [number, number]> = {
+  sm: [14, 4],
+  md: [21, 6],
+  lg: [25, 8],
+  xl: [29, 8],
+}
+
 // 1 vòng mỗi giây; bật giảm chuyển động thì 3 giây một vòng (vòng đứng yên trông như treo).
 const SPIN =
   "motion-safe:animate-spin motion-reduce:animate-[spin_3s_linear_infinite]"
@@ -75,20 +83,34 @@ function SpinnerGraphic({
         BOX[size],
         SPIN,
         variant === "dot-circle" &&
-          // Figma: vòng đầy che bằng mask chuyển góc (đậm dần về đầu vòng, trong suốt từ 92%).
-          "[mask-image:conic-gradient(from_100deg,transparent,#000_92%)]",
+          // Figma: vòng chấm che bằng mask góc: đặc ở đầu (khoảng 9 giờ), mờ dần theo chiều kim đồng hồ, trong suốt từ 92%.
+          // Nét lg, xl tràn khung 1 px như Figma: cho svg hiện phần tràn.
+          "overflow-visible [mask-image:conic-gradient(from_265deg,black,transparent_92%)]",
         className
       )}
       {...props}
     >
       {variant === "dot-circle" ? (
-        <circle
-          cx={c}
-          cy={c}
-          r={r}
-          strokeWidth={stroke}
-          className={arcColor}
-        />
+        (() => {
+          const [dotR, dotW] = inline ? [r, stroke] : DOTS[size as Exclude<SpinnerSize, "inline">]
+          // Khoảng chấm co giãn theo cỡ như Figma (8 px ở md 48); làm tròn thành số chấm nguyên để chia đều
+          // vòng, không có chấm vắt qua mép mặt nạ.
+          const dots = Math.round((2 * Math.PI * dotR) / (inline ? 4 : (8 * box) / 48))
+          return (
+            <circle
+              cx={c}
+              cy={c}
+              r={dotR}
+              strokeWidth={dotW}
+              strokeLinecap="round"
+              pathLength={dots}
+              strokeDasharray="0.001 0.999"
+              // Chấm đầu nằm ngay sau mép đặc của mặt nạ (265°), không bị cắt nửa.
+              transform={`rotate(188 ${c} ${c})`}
+              className={arcColor}
+            />
+          )
+        })()
       ) : (
         <>
           {/* line-spinner không có rãnh (Figma còn lớp rãnh bg-primary, đã ẩn ở CS-044). */}
