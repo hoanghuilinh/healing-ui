@@ -1544,6 +1544,36 @@
       ]
     },
     {
+      "name": "email-verification-01",
+      "type": "registry:block",
+      "title": "Email verification 01",
+      "description": "Luồng xác minh email theo Figma Email verification page: kiểm tra hộp thư, nhập mã 4 số, đã xác minh.",
+      "dependencies": [
+        "@healing-icons/react"
+      ],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/featured-icon",
+        "@healing/field",
+        "@healing/input-otp",
+        "@healing/link"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#email-verification-01",
+      "files": [
+        {
+          "path": "registry/healing/blocks/email-verification-01/page.tsx",
+          "type": "registry:page",
+          "target": "app/verify-email/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/email-verification-01/components/email-verification-flow.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "forgot-password-01",
       "type": "registry:block",
       "title": "Forgot password 01",
