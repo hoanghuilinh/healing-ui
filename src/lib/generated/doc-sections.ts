@@ -826,6 +826,12 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Reaction"
   },
   {
+    "page": "Bubble",
+    "href": "/docs/components/bubble",
+    "id": "reaction-picker",
+    "title": "Reaction picker"
+  },
+  {
     "page": "Button",
     "href": "/docs/components/button",
     "id": "installation",

@@ -30,3 +30,19 @@ test("Bubble: góc theo vị trí, cảm xúc bật tắt, đang soạn", async 
 
   await expect(page.getByRole("status", { name: "Đang soạn tin" }).first()).toBeVisible()
 })
+
+test("BubbleReactionPicker: toolbar, phím mũi tên, kích thước Figma", async ({ page }) => {
+  await page.goto("/docs/components/bubble")
+  const bar = page.getByRole("toolbar", { name: "Chọn cảm xúc" })
+  const box = await bar.boundingBox()
+  expect(box).toMatchObject({ width: 300, height: 48 })
+  const items = bar.locator("[data-slot=bubble-reaction-picker-item]")
+  expect(await items.first().evaluate((el) => el.getBoundingClientRect().height)).toBe(40)
+  await expect(items.nth(1)).toHaveAttribute("aria-pressed", "true")
+  await items.first().focus()
+  await page.keyboard.press("ArrowRight")
+  await expect(items.nth(1)).toBeFocused()
+  await page.keyboard.press("Enter")
+  await expect(items.nth(1)).toHaveAttribute("aria-pressed", "false")
+  await expect(bar.getByRole("button", { name: "Thêm cảm xúc" })).toBeVisible()
+})
