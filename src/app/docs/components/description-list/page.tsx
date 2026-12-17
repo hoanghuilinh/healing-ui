@@ -20,7 +20,7 @@ const PROPS_ITEM = [
   ["label", "nhãn (dt)", ""],
   ["children", "giá trị (dd); trống thì hiện \"Chưa đặt\"", "\"Chưa đặt\""],
   ["emphasis", "dòng tổng: Semibold text-primary, kẻ border-primary; tối đa một, đặt cuối", "false"],
-  ["action", "nút cạnh giá trị (IconButton xs tertiary: chép, mở liên kết)", ""],
+  ["action", "nút cuối hàng (ButtonUtility tertiary 4xs cho list sm, 3xs cho md: chép, mở liên kết)", ""],
 ] as const
 
 const CODE = `import { DescriptionList, DescriptionListItem } from "@/components/ui/description-list"
@@ -53,7 +53,7 @@ export default function DescriptionListPage() {
   return (
     <ComponentDoc
       slug="description-list"
-      status="Aligned"
+      status="Stable"
       figmaNodeId="17013-295"
       description={
         <p>
@@ -123,7 +123,7 @@ export default function DescriptionListPage() {
             </DescriptionList>
           </Section>
 
-          <Section level={3} id="action" title="Nút hành động và giá trị trống" note="action: IconButton xs tertiary cạnh giá trị (hàng vẫn cao 40). Giá trị trống hiện &quot;Chưa đặt&quot;.">
+          <Section level={3} id="action" title="Nút hành động và giá trị trống" note="action: ButtonUtility tertiary 4xs ở cuối hàng, khung cao bằng một dòng chữ (hàng vẫn cao 40). Giá trị trống hiện &quot;Chưa đặt&quot;.">
             <ActionExample />
           </Section>
         </>
@@ -142,7 +142,7 @@ export default function DescriptionListPage() {
         <>
           <li>showDivider từng mục thành divider của danh sách (kẻ giữa các mục, mục đầu không kẻ); grid không kẻ.</li>
           <li>Set Description list item là DescriptionListItem; layout, size lấy từ danh sách.</li>
-          <li>showAction là prop action nhận nút bất kỳ; Figma dùng Button utility 4xs, 3xs, code dùng IconButton xs tertiary (Button utility chưa có trong code).</li>
+          <li>showAction là prop action nhận nút bất kỳ; dùng ButtonUtility tertiary 4xs (list sm), 3xs (md) như Figma.</li>
           <li>vertical: nút nằm cạnh giá trị (trong dd) thay vì giữa cả nhãn và giá trị, vì dl chỉ cho dt, dd trong mỗi mục.</li>
           <li>grid: hai cột từ 768 px, mobile một cột (Figma mục rộng 228 cố định).</li>
         </>

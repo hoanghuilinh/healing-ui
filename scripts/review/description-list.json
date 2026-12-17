@@ -1,0 +1,68 @@
+{
+ "component": "Description list",
+ "figmaSet": "17013:295",
+ "rows": [
+  {
+   "id": "horizontal",
+   "label": "horizontal, sm và md",
+   "note": "Khớp: nhãn cột 160 (sm), 200 (md), khe 16; hàng 40, 48; kẻ border-secondary giữa mục (hàng có kẻ 41, 49). Lệch còn lại: khử răng cưa chữ.",
+   "variants": [
+    {
+     "layout": "horizontal",
+     "size": "sm"
+    },
+    {
+     "layout": "horizontal",
+     "size": "md"
+    }
+   ]
+  },
+  {
+   "id": "vertical",
+   "label": "vertical, sm và md",
+   "note": "Khớp: nhãn trên giá trị, khe 2; hàng 62, 74.",
+   "variants": [
+    {
+     "layout": "vertical",
+     "size": "sm"
+    },
+    {
+     "layout": "vertical",
+     "size": "md"
+    }
+   ]
+  },
+  {
+   "id": "grid",
+   "label": "grid, sm và md",
+   "note": "Khớp: 2 cột rộng 228, khe ngang 24, khe dọc 4, không kẻ.",
+   "variants": [
+    {
+     "layout": "grid",
+     "size": "sm"
+    },
+    {
+     "layout": "grid",
+     "size": "md"
+    }
+   ]
+  },
+  {
+   "id": "justified",
+   "label": "justified, sm và md",
+   "note": "Khớp: giá trị căn phải.",
+   "variants": [
+    {
+     "layout": "justified",
+     "size": "sm"
+    },
+    {
+     "layout": "justified",
+     "size": "md"
+    }
+   ]
+  }
+ ],
+ "effects": [],
+ "questions": []
+}

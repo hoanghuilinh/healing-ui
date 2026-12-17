@@ -4,7 +4,7 @@ import * as React from "react"
 import { CheckIcon, CopyIcon } from "@healing-icons/react"
 
 import { DescriptionList, DescriptionListItem } from "@/registry/healing/ui/description-list"
-import { IconButton } from "@/registry/healing/ui/icon-button"
+import { ButtonUtility } from "@/registry/healing/ui/button-utility"
 
 // Nút chép giá trị: tên nêu đối tượng ("Chép mã đơn"), chép xong báo "Đã chép" qua aria-live (A11y Figma).
 function CopyAction({ value, name }: { value: string; name: string }) {
@@ -23,10 +23,10 @@ function CopyAction({ value, name }: { value: string; name: string }) {
   }
   return (
     <>
-      <IconButton
-        size="xs"
+      <ButtonUtility
+        size="4xs"
         hierarchy="tertiary"
-        icon={copied ? <CheckIcon size={16} /> : <CopyIcon size={16} />}
+        icon={copied ? <CheckIcon /> : <CopyIcon />}
         accessibleLabel={`Chép ${name}`}
         onClick={copy}
       />

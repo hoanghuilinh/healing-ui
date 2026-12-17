@@ -65,3 +65,18 @@ test("description list: grid một cột trên mobile", async ({ page }) => {
   expect(g1!.x).toBe(g0!.x)
   expect(g1!.y).toBeGreaterThan(g0!.y)
 })
+
+test("description list: nút hành động cuối hàng, cỡ như Figma", async ({ page }) => {
+  await page.goto("/review/description-list-item")
+  const items = page.locator("#item-action [data-slot=description-list-item]")
+  // sm: nút 20 sát mép phải (mục rộng 480), khung cao 20 ngang dòng chữ; md: nút 24, khung 24.
+  for (const [i, size, line] of [[0, 20, 20], [1, 24, 24]] as const) {
+    const item = (await items.nth(i).boundingBox())!
+    const btn = (await items.nth(i).locator("[data-slot=button-utility]").boundingBox())!
+    expect(btn.width).toBe(size)
+    expect(Math.round(item.x + item.width - (btn.x + btn.width))).toBe(0)
+    const wrap = (await items.nth(i).locator("[data-slot=description-list-action]").boundingBox())!
+    expect(wrap.height).toBe(line)
+    expect((await items.nth(i).boundingBox())!.height).toBe(size === 20 ? 40 : 48)
+  }
+})
