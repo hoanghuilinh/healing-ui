@@ -57,7 +57,7 @@ export default function TimelinePage() {
   return (
     <ComponentDoc
       slug="timeline"
-      status="Aligned"
+      status="Stable"
       figmaNodeId="17018-2422"
       description={
         <p>

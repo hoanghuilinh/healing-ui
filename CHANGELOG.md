@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 17/12/2026
 
+- **Timeline** Stable (trang so Figma và code, Claude tự duyệt theo A13): khớp Figma, không đổi code; mốc cuối giữ không đệm dưới. Từ đây mọi thay đổi ghi ở đây.
 - **Metric** Stable (trang so Metric và Metric trend, Claude tự duyệt theo A13): MetricTrend chữ số thường, viền outline phía trong, đệm 6 và 8 như Figma. Từ đây mọi thay đổi ghi ở đây.
 - **Meter** Stable (trang so Figma và code 4 hàng, Claude tự duyệt theo A13): vạch chỉ giá trị đủ cỡ, viền trắng phía ngoài như Figma; FB-77 (vạch mục tiêu single trong Figma lệch khỏi cung). Từ đây mọi thay đổi ghi ở đây.
 - **Code block** Stable (trang so Figma và code 3 kiểu, Claude tự duyệt theo A13): nút chép nổi góc phải; Xem thêm đè lên phần che mờ, chỉ chữ mờ; thẻ mã vertical viền ngoài, bóng lg; CodeBlockTabs thêm `expandLabel`, `collapseLabel` (thêm mới). Từ đây mọi thay đổi ghi ở đây.
