@@ -257,7 +257,7 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 | 7 | Nav section header | [18951:4054](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18951-4054) | registry/healing/ui/sidebar.tsx | Xong ([bảng](mapping/sidebar.md)) | Xong (CS-099: dòng Code) | Xong | Stable | SidebarGroupLabel (action) |
 | 7 | Nav item (vertical) | [14402:182579](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=14402-182579) | registry/healing/ui/sidebar.tsx | Xong ([bảng](mapping/sidebar.md)) | Xong (CS-145: dòng Code) | Xong | Stable | `SidebarRailButton` (variant full, icon; isActive, icon, hideLabel) |
 | 7 | Nav button | [1165:736](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1165-736) | registry/healing/ui/navigation-menu.tsx | Xong ([bảng](mapping/navigation-menu.md)) | Xong (CS-098: dòng Code) | Xong | Stable | NavigationMenuLink, NavigationMenuTrigger variant app; iconOnly, showDot, showBadge dùng Icon button |
-| 7 | Nav item dropdown | [1152:90366](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1152-90366) | registry/healing/ui/nav-item-dropdown.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Nav item dropdown | [1152:90366](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1152-90366) | registry/healing/ui/sidebar.tsx | Xong ([bảng](mapping/sidebar.md)) | Xong (CS-146: dòng Code) | Xong | Stable | Ghép Collapsible và `SidebarMenuButton` (menu mobile của Header navigation là Blocks); không có component riêng |
 
 ### Trang Tabs ([43:0](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=43-0)) (page đổi tên từ Tab, CS-034)
 
