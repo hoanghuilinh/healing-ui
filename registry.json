@@ -1547,10 +1547,11 @@
       "name": "bubble",
       "type": "registry:ui",
       "title": "Bubble",
-      "description": "Bong bóng tin nhắn: Bubble (type text, media, typing; sent; position single, first, middle, last), BubbleGroup tự tính vị trí, BubbleReactions và BubbleReaction (nút cảm xúc bật tắt).",
+      "description": "Bong bóng tin nhắn: Bubble (type text, media, typing; sent; position single, first, middle, last), BubbleGroup tự tính vị trí, BubbleReactions và BubbleReaction (nút cảm xúc bật tắt), BubbleReactionPicker (thanh chọn cảm xúc, role toolbar).",
       "registryDependencies": [
         "@healing/utils",
-        "@healing/tokens"
+        "@healing/tokens",
+        "@healing/icon-button"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/bubble",
       "files": [
@@ -1558,6 +1559,10 @@
           "path": "registry/healing/ui/bubble.tsx",
           "type": "registry:ui"
         }
+      ],
+      "dependencies": [
+        "@base-ui/react",
+        "@healing-icons/react"
       ]
     },
     {

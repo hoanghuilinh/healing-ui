@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import { HeartIcon, ThumbsUpIcon } from "@healing-icons/react"
 
-import { ToggleReaction } from "@/components/BubbleDemos"
+import { ReactionPickerDemo, ToggleReaction } from "@/components/BubbleDemos"
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
@@ -24,6 +24,13 @@ const REACTION_PROPS = [
   ["count", "số người đã thả (Text sm Medium)", ""],
   ["selected", "mình đã thả: nền bg-brand-primary, viền border-brand; aria-pressed", "false"],
   ["onClick", "thả hoặc bỏ cảm xúc", ""],
+] as const
+const PICKER_PROPS = [
+  ["aria-label", "tên thanh (role toolbar)", "\"Chọn cảm xúc\""],
+  ["onAddReaction", "có thì hiện nút + cuối thanh (Icon button md tertiary) để mở bảng emoji đầy đủ", ""],
+  ["addLabel", "tên nút +", "\"Thêm cảm xúc\""],
+  ["BubbleReactionPickerItem: accessibleLabel", "tên cảm xúc (bắt buộc)", ""],
+  ["BubbleReactionPickerItem: selected", "mình đã thả: nền bg-brand-primary; aria-pressed", "false"],
 ] as const
 
 const CODE = `import { Bubble, BubbleGroup, BubbleReaction, BubbleReactions } from "@/components/ui/bubble"
@@ -49,7 +56,11 @@ const COMPOSITION = `BubbleGroup (một người, nhiều tin liên tiếp)
     ├── nội dung (chữ, ảnh, tệp đính kèm)
     ├── giờ (time)
     └── BubbleReactions
-        └── BubbleReaction (nút, aria-pressed)`
+        └── BubbleReaction (nút, aria-pressed)
+
+BubbleReactionPicker (role toolbar, nổi trên tin khi rê chuột hoặc nhấn giữ)
+├── BubbleReactionPickerItem (nút, aria-pressed)
+└── nút + (khi có onAddReaction)`
 
 const COMPARE: readonly ComparisonItem[] = [
   ["bubble", "một tin trong cuộc trò chuyện giữa người với người: bong bóng, không tên phía trên."],
@@ -77,6 +88,7 @@ export default function BubblePage() {
           <li>Danh sách tin đặt trong vùng có role=&quot;log&quot; (aria-live polite) để trình đọc báo tin mới; mỗi tin nên có tên người gửi ẩn (sr-only) nếu giao diện không hiện tên.</li>
           <li>Đang soạn (typing) là role=&quot;status&quot; tên &quot;Đang soạn tin&quot;; ba chấm là trang trí, ngừng nháy khi bật giảm chuyển động.</li>
           <li>BubbleReaction là nút có aria-pressed; tên gồm cảm xúc và số người (ví dụ &quot;Thích, 2&quot;).</li>
+          <li>BubbleReactionPicker là role=&quot;toolbar&quot;: Tab vào một lần, ← → đi giữa các cảm xúc, Enter hoặc Space để thả; mỗi ô có tên và aria-pressed.</li>
           <li>Màu không là tín hiệu duy nhất: tin mình và tin người khác còn khác bên canh.</li>
         </>
       }
@@ -134,12 +146,17 @@ export default function BubblePage() {
               </BubbleReaction>
             </BubbleReactions>
           </Section>
+
+          <Section level={3} id="reaction-picker" title="Reaction picker" note="Viên cao 48, đệm 4, khe 2, viền border-secondary, shadow-lg. Ô cảm xúc 40 (icon 24), hover bg-primary-hover, đã thả bg-brand-primary. Tab vào một lần, ← → đi giữa các ô.">
+            <ReactionPickerDemo />
+          </Section>
         </>
       }
       api={[
         { name: "Bubble", rows: PROPS },
         { name: "BubbleGroup", rows: GROUP_PROPS },
         { name: "BubbleReactions, BubbleReaction", rows: REACTION_PROPS },
+        { name: "BubbleReactionPicker, BubbleReactionPickerItem", rows: PICKER_PROPS },
       ]}
       shadcnMap={BUBBLE_SHADCN_MAP}
       shadcnDiff={
@@ -150,7 +167,8 @@ export default function BubblePage() {
       figmaDiff={
         <>
           <li>Slot content (tệp đính kèm phía trên chữ) là children của Bubble; slot reactions là prop reactions.</li>
-          <li>Reaction button là BubbleReaction (phần con); Reaction picker (bảng chọn cảm xúc) chưa làm.</li>
+          <li>Reaction button là BubbleReaction, Reaction picker là BubbleReactionPicker (phần con của Bubble).</li>
+          <li>Reaction picker: nút + hiện khi có onAddReaction (Figma showAddButton); vị trí nổi (Popover, Menu) do nơi dùng quyết.</li>
           <li>Ví dụ dùng icon thay emoji (CLAUDE.md A3); nội dung người dùng gửi có thể là emoji.</li>
           <li>position tự tính trong BubbleGroup; vẫn đặt tay được.</li>
         </>
