@@ -139,6 +139,10 @@ const SAMPLES: Record<string, { name: string; jsx: string }> = {
     name: "HoverCard, HoverCardContent, HoverCardTrigger",
     jsx: '<HoverCard><HoverCardTrigger href="/u">@linh</HoverCardTrigger><HoverCardContent>Hồ sơ</HoverCardContent></HoverCard>',
   },
+  rating: {
+    name: "Rating, RatingInput",
+    jsx: '<><Rating value={4.3} count={12} /><RatingInput aria-label="Chấm" defaultValue={3} /></>',
+  },
   tag: {
     name: "Tag, TagGroup",
     jsx: '<TagGroup aria-label="Kỹ năng"><Tag>Figma</Tag><Tag count={3}>Thiết kế</Tag></TagGroup>',

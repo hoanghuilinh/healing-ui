@@ -4,10 +4,11 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 
 ## Đang chạy
 
-- Đang gộp chuỗi PR: #118 đến #132 đã merge; #133 Hover card gộp main, chờ CI.
+- Đang gộp chuỗi PR: #118 đến #133 đã merge; #134 Rating gộp main, chờ CI.
 
 ## Chuỗi đã xong
 
+- 17/12/2026: #133 Hover card Aligned.
 - 17/12/2026: #132 Menubar Aligned, Figma CS-102.
 - 17/12/2026: #131 Toolbar Aligned, Figma CS-101.
 - 17/12/2026: #130 Meter Aligned, Figma CS-100.

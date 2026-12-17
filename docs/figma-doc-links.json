@@ -129,6 +129,9 @@
     { "id": "9291:557669", "name": "Rich text editor floating toolbar", "path": "/docs/components/toolbar" },
     { "id": "13834:2304", "name": "Bulk action bar", "path": "/docs/components/toolbar" },
     { "id": "17018:4362", "name": "Menubar", "path": "/docs/components/menubar" },
-    { "id": "17018:4339", "name": "Menubar item", "path": "/docs/components/menubar" }
+    { "id": "17018:4339", "name": "Menubar item", "path": "/docs/components/menubar" },
+    { "id": "16521:35559", "name": "Rating", "path": "/docs/components/rating" },
+    { "id": "17170:2761", "name": "Rating input", "path": "/docs/components/rating" },
+    { "id": "18769:2614", "name": "Rating field", "path": "/docs/components/rating" }
   ]
 }

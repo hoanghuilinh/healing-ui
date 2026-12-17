@@ -1017,6 +1017,28 @@
       ]
     },
     {
+      "name": "rating",
+      "type": "registry:ui",
+      "title": "Rating",
+      "description": "Điểm đánh giá bằng sao: Rating (hiển thị, giá trị lẻ, type stars, compact, tone) và RatingInput (chấm sao, Base UI RadioGroup).",
+      "dependencies": [
+        "@base-ui/react",
+        "@healing-icons/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/rating",
+      "files": [
+        {
+          "path": "registry/healing/ui/rating.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "toggle",
       "type": "registry:ui",
       "title": "Toggle",

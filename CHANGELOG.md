@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 17/12/2026
 
+- **Rating** Aligned (`@healing/rating`, Claude tự duyệt theo A13): `Rating` hiển thị (role img, giá trị lẻ, `type` stars, compact, `tone`, `size`, `count`) và `RatingInput` chấm sao (Base UI RadioGroup, `size` mặc định md, `invalid`, hover xem trước). Rating field là Field + RatingInput. Figma CS-103.
 - **Hover card** Aligned (`@healing/hover-card`, Claude tự duyệt theo A13): Base UI Preview Card: `HoverCard`, `HoverCardTrigger` (`href`, `delay`, `render` với Link), `HoverCardContent` (`side`, `align`, `sideOffset`); khung như Popover. Figma không có set.
 - **Menubar** Aligned (`@healing/menubar`, Claude tự duyệt theo A13): Base UI Menubar: `Menubar` (`size` sm, md), `MenubarMenu`, `MenubarTrigger`, `MenubarContent`; mục menu dùng chung Menu (`MenubarItem`, `MenubarCheckboxItem`, `MenubarRadioGroup`, `MenubarRadioItem`, `MenubarSub*`, `MenubarShortcut`, `MenubarSeparator`, `MenubarLabel`, `MenubarGroup`). Figma CS-102.
 - **Toolbar** Aligned (`@healing/toolbar`, Claude tự duyệt theo A13): Base UI Toolbar (một điểm Tab, phím mũi tên): `Toolbar` (`variant` plain, floating; `orientation`), `ToolbarButton` (`icon`, `accessibleLabel`, `tooltip`; `pressed` là nút bật tắt), `ToolbarGroup`, `ToolbarSeparator`, `ToolbarLink`. Figma CS-101.

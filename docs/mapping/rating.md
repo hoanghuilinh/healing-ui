@@ -1,0 +1,34 @@
+# Rating: bảng ánh xạ
+
+Claude tự duyệt theo A13 (17/12/2026). Nguồn: Figma Rating 16521:35559, Rating input 17170:2761, Rating field 18769:2614; Ant Rate, MUI Rating. shadcn không có.
+
+## Rating (hiển thị)
+
+| Figma | Code | Ghi chú |
+|---|---|---|
+| size sm · md · lg (sao 16, 20, 24; cách 2, 2, 4) | `size` | Giống |
+| type stars · compact | `type` | Giống |
+| tone default (fg-rating) · neutral (fg-primary) | `tone` | Giống; sao rỗng bg-quaternary |
+| value (text) + padding lớp Stars | `value` (số) | Khác có lý do: code tô theo phần trăm, Figma đặt padding tay |
+| showValue | `showValue` | Giống |
+| showCount + count (text) | `count` (số) | Có count thì hiện |
+| [A11y] role img, aria-label câu đầy đủ | `label` (mặc định "Được đánh giá 4,3 trên 5, 2.184 lượt") | Giống |
+
+## Rating input
+
+| Figma | Code | Ghi chú |
+|---|---|---|
+| size sm · md · lg (mặc định sm) | `size` (mặc định md) | Khác có lý do: sm vùng bấm 20 px dưới 24 (WCAG 2.5.8), Figma Q77 ghi form, mobile dùng md |
+| value 0 đến 5 | `value`, `defaultValue`, `onValueChange`, `max` | 0 là chưa chấm |
+| state focused | vòng focus quanh nhóm (`has-focus-visible`) | Giống (Q79) |
+| state disabled | `disabled` (mờ 50%), thêm `readOnly` | Giống |
+| state invalid | `invalid` (viền sao rỗng border-error, aria-invalid) | Giống |
+| (không có) | rê chuột xem trước mức | Thêm; đề xuất Figma vẽ state hover |
+
+## Rating field
+
+Không thành component: Field + FieldLabel + RatingInput + chữ diễn giải (aria-live) + FieldDescription hoặc FieldError, như các trường khác. Figma size sm dùng RatingInput md, size md dùng lg.
+
+## Rating scale
+
+Chưa làm (NPS 0 đến 10, cảm xúc): API khác (Radio group dạng thang), làm riêng sau.
