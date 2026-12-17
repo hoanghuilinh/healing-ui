@@ -125,3 +125,15 @@ test("block log-in-02, log-in-03: card 440 bo 16 trên desktop, mobile bỏ bo v
     expect(Math.round((await page.getByRole("button", { name: "Sign in", exact: true }).boundingBox())!.width)).toBe(361)
   }
 })
+
+test("block log-in-04: email bắt buộc, OR, bốn nút mạng xã hội cao 44 cách 12", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 960 })
+  await page.goto("/view/log-in-04")
+  await expect(page.getByRole("textbox", { name: /Email/ })).toHaveAttribute("required", "")
+  expect(Math.round((await page.getByRole("button", { name: "Continue with email" }).boundingBox())!.width)).toBe(360)
+  const google = (await page.getByRole("button", { name: "Continue with Google" }).boundingBox())!
+  const apple = (await page.getByRole("button", { name: "Continue with Apple" }).boundingBox())!
+  expect(Math.round(google.height)).toBe(44)
+  expect(Math.round(apple.y + apple.height - google.y)).toBe(212)
+  await expect(page.getByText("OR", { exact: true })).toBeVisible()
+})
