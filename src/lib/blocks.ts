@@ -426,6 +426,14 @@ export const BLOCKS: readonly Block[] = [
     figma: "1398:3040",
     files: ["registry/healing/blocks/blog-07/page.tsx", "registry/healing/blocks/blog-07/components/blog-brand.tsx"],
   },
+  {
+    name: "blog-08",
+    title: "Blog 08",
+    description: "Trang blog đầu trang brand có ô đăng ký email, lưới thẻ có dải mờ trên ảnh, nút Load more thay phân trang.",
+    category: "marketing",
+    figma: "1398:3070",
+    files: ["registry/healing/blocks/blog-08/page.tsx", "registry/healing/blocks/blog-08/components/blog-load-more.tsx"],
+  },
 ]
 
 /** Trang xem riêng của mọi block (test a11y, ảnh chụp). */
