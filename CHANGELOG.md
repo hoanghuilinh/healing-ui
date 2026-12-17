@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 18/12/2026
 
+- **Blocks**: `settings-01` thêm tab Integrations (tìm app, Switch card bật tắt từng app).
 - **Blocks**: `settings-01` thêm tab Security (đổi mật khẩu có thước độ mạnh, xác thực hai bước, danh sách phiên đăng nhập).
 - **Blocks**: `settings-01` thêm tab Profile (ảnh, họ tên, email, ngôn ngữ, múi giờ, giới thiệu); hàng cài đặt tách thành `SettingsRow`.
 - **Blocks**: thêm `dashboard-01` (Figma Dashboard page, overview, chưa có biểu đồ): thẻ số liệu, bảng hoá đơn chọn hàng, phân trang.
