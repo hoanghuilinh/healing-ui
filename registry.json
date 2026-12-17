@@ -3434,6 +3434,32 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "pricing-03",
+      "type": "registry:block",
+      "title": "Pricing 03",
+      "description": "Đầu trang bảng giá theo Figma Pricing page header (large-table-01): Tabs track chuyển Monthly/Annual, bảng so sánh tính năng ba gói có tooltip giải thích.",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/badge",
+        "@healing/button",
+        "@healing/tabs",
+        "@healing/tooltip"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#pricing-03",
+      "files": [
+        {
+          "path": "registry/healing/blocks/pricing-03/page.tsx",
+          "type": "registry:page",
+          "target": "app/pricing-03/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/pricing-03/components/pricing-comparison.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }
