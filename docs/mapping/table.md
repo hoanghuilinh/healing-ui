@@ -31,3 +31,8 @@
 Claude tự duyệt theo A13. Trang so Figma và code: ô dữ liệu (Table cell: text, hover, chọn, số; xs sm md) https://claude.ai/artifact/BNPDdHqtLVUG3Xyj5xBFvj và ô tiêu đề (Table header cell: trái, checkbox, phải) https://claude.ai/artifact/4wasfMUKpHNoVttrLk3PoQ
 - Sửa: Checkbox trong bảng cỡ md 20 (trước 16); ô sau checkbox cách 12 (trước 16); kẻ dưới vẽ phía trong (bóng inset) nên ô cao đúng 48, 64, 72; ô tiêu đề có checkbox cao đúng (line-height 0); kiểu divider tô hàng tiêu đề bg-secondary như mọi ví dụ Figma.
 - Giữ: Figma gộp checkbox và chữ vào một ô, code tách hai th hoặc td (tổng rộng như nhau). Khối ví dụ đầy đủ (thanh lọc, phân trang) là Data table trong Blocks.
+
+## Lên Stable (17/12/2026)
+
+Table cell, Table header cell Stable (đã so khi Table lên Stable, dòng bản đồ cập nhật sau). Ô dữ liệu: https://claude.ai/artifact/BNPDdHqtLVUG3Xyj5xBFvj; ô tiêu đề: https://claude.ai/artifact/4wasfMUKpHNoVttrLk3PoQ
+- 25 type của Table cell là component khác đặt trong TableCell (Badge, Avatar, Progress, nút...), mỗi component đã so riêng.
