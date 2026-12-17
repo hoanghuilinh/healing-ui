@@ -460,6 +460,72 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Trạng thái"
   },
   {
+    "page": "Attachment",
+    "href": "/docs/components/attachment",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Attachment",
+    "href": "/docs/components/attachment",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Attachment",
+    "href": "/docs/components/attachment",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Attachment",
+    "href": "/docs/components/attachment",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Attachment",
+    "href": "/docs/components/attachment",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Attachment",
+    "href": "/docs/components/attachment",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Attachment",
+    "href": "/docs/components/attachment",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Attachment",
+    "href": "/docs/components/attachment",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Attachment",
+    "href": "/docs/components/attachment",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Attachment",
+    "href": "/docs/components/attachment",
+    "id": "type",
+    "title": "Type"
+  },
+  {
+    "page": "Attachment",
+    "href": "/docs/components/attachment",
+    "id": "prompt",
+    "title": "Trong Prompt input"
+  },
+  {
     "page": "Avatar",
     "href": "/docs/components/avatar",
     "id": "installation",

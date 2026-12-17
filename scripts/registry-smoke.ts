@@ -215,6 +215,10 @@ const SAMPLES: Record<string, { name: string; jsx: string }> = {
     name: "List, ListItem, ListItemContent, ListItemTitle",
     jsx: '<List><ListItem render={<a href="#" />}><ListItemContent><ListItemTitle>Mục</ListItemTitle></ListItemContent></ListItem></List>',
   },
+  attachment: {
+    name: "Attachments, Attachment",
+    jsx: '<Attachments><Attachment name="a.pdf" size="1 KB" /></Attachments>',
+  },
   "page-header": {
     name: "PageHeader, SectionHeader",
     jsx: '<><PageHeader title="Members" description="Manage" /><SectionHeader title="Invites" size="md" /></>',

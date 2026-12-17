@@ -579,6 +579,10 @@ export const WHEEL_PICKER_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ["(không có)", "<WheelPicker><WheelPickerColumn options value align /></WheelPicker>", "bộ chọn bánh xe iOS theo Figma"],
 ]
 
+export const ATTACHMENT_SHADCN_MAP: readonly ShadcnMapRow[] = [
+  ["(trong PromptInput của AI Elements)", '<Attachments><Attachment name size type src onRemove /></Attachments>', "tệp đính kèm theo Figma Prompt attachment"],
+]
+
 export const PAGE_HEADER_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ["(không có)", '<PageHeader title description breadcrumb avatar actions divider />', "đầu trang ứng dụng theo Figma Page header"],
   ["(không có)", '<SectionHeader title description actions menu tabs size />', "đầu khối trong trang theo Figma Section header"],
