@@ -3226,6 +3226,78 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Orientation"
   },
   {
+    "page": "Inline field",
+    "href": "/docs/components/inline-field",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Inline field",
+    "href": "/docs/components/inline-field",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Inline field",
+    "href": "/docs/components/inline-field",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Inline field",
+    "href": "/docs/components/inline-field",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Inline field",
+    "href": "/docs/components/inline-field",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Inline field",
+    "href": "/docs/components/inline-field",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Inline field",
+    "href": "/docs/components/inline-field",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Inline field",
+    "href": "/docs/components/inline-field",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Inline field",
+    "href": "/docs/components/inline-field",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Inline field",
+    "href": "/docs/components/inline-field",
+    "id": "inspector",
+    "title": "Panel thuộc tính"
+  },
+  {
+    "page": "Inline field",
+    "href": "/docs/components/inline-field",
+    "id": "sizes",
+    "title": "Size"
+  },
+  {
+    "page": "Inline field",
+    "href": "/docs/components/inline-field",
+    "id": "disabled",
+    "title": "Disabled"
+  },
+  {
     "page": "Input",
     "href": "/docs/components/input",
     "id": "installation",

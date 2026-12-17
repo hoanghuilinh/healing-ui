@@ -851,6 +851,24 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "hasPage": false
   },
   {
+    "name": "Inline field",
+    "slug": "inline-field",
+    "aliases": [
+      "Inline input",
+      "Property input",
+      "Inspector field"
+    ],
+    "keywords": [
+      "inline input",
+      "property input",
+      "inspector field",
+      "compact field"
+    ],
+    "category": "Forms",
+    "group": "components",
+    "hasPage": true
+  },
+  {
     "name": "Input",
     "slug": "input",
     "aliases": [

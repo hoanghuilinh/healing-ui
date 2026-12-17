@@ -523,3 +523,7 @@ export const REQUIREMENT_LIST_SHADCN_MAP: readonly ShadcnMapRow[] = [
 export const EDITABLE_HEADING_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ['<Input className="text-2xl font-semibold border-0" /> (tự dựng)', '<EditableHeading aria-label="Tên task" value={title} onValueChange={setTitle} />', "shadcn không có; Enter lưu, Esc huỷ, không lưu rỗng theo [A11y] của Figma"],
 ]
+
+export const INLINE_FIELD_SHADCN_MAP: readonly ShadcnMapRow[] = [
+  ['<InputGroup><InputGroupAddon>W</InputGroupAddon><InputGroupInput /></InputGroup> (tự dựng)', '<InlineField label="W"><InlineFieldNumber /></InlineField>', "shadcn không có; nhãn trong ô, giá trị căn phải theo Figma Inline field"],
+]
