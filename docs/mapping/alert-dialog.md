@@ -32,3 +32,18 @@
 ## Lên Stable (17/12/2026)
 
 Trang so Figma và code (4 type × horizontal, vertical): https://claude.ai/artifact/H9nctRDbJa2Pn3WAV25c42. Đã sửa: icon mặc định là icon đặc như Figma (circle-warning-fill cho error, trước là tam giác nét; triangle-warning-fill, circle-check-fill, circle-info-fill). Lệch còn lại: khử răng cưa chữ. icon-neutral truyền icon riêng (Figma placeholder). Claude tự duyệt theo A13.
+
+## Mobile dialog (18/12/2026)
+
+Claude tự duyệt theo A13. Figma Mobile dialog 18924:12955 ghi role alertdialog nên gộp vào Alert dialog (bảng mapping chuyển set từ dòng Dialog sang Alert dialog).
+
+| Figma | Code | Ghi chú |
+|---|---|---|
+| layout stacked · inline | `alignment` mobile-stacked · mobile-inline | stacked: nút xếp dọc, nút chính trên; inline: Cancel trái, nút chính phải, chia đôi ở mọi bề ngang |
+| rộng 361, bo Mobile dialog/radius 26 (ultra 36) | `w-[min(361px,…)]`, `rounded-(--mobile-dialog-radius)` | không khung kính như Dialog web |
+| Title & subtitle: lề 16, khe 4, Title Text md Semibold | AlertDialogHeader trong mobile | icon (showIcon) nằm trên tiêu đề, cách 12 |
+| showIcon (mặc định tắt) | `icon={null}` để tắt | code giữ mặc định có icon theo type như Alert dialog web |
+| showContent | nội dung đặt giữa header và chân | |
+| Actions: lề 16, trên 4, khe 12, Button md | AlertDialogFooter trong mobile | |
+
+- Kiểm: test rộng 361, bo 26, lề 16, cỡ chữ, thứ tự nút, chia đôi, focus Cancel khi mở; ảnh chụp 393 so bằng mắt với Figma: khớp.

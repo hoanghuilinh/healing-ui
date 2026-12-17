@@ -240,6 +240,12 @@ export const DOC_SECTIONS: readonly DocSection[] = [
   {
     "page": "Alert dialog",
     "href": "/docs/components/alert-dialog",
+    "id": "mobile",
+    "title": "Mobile"
+  },
+  {
+    "page": "Alert dialog",
+    "href": "/docs/components/alert-dialog",
     "id": "neutral",
     "title": "Icon trung tính"
   },

@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 18/12/2026
 
+- **Alert dialog**: thêm `alignment` `mobile-stacked`, `mobile-inline` (Figma Mobile dialog): rộng 361, bo 26, chữ căn trái, nút xếp dọc hoặc chia đôi.
 - **Video player** (mới): `VideoPlayer`, `VideoActionButton` (Figma Video player, Video action): thẻ video gốc, điều khiển theo Figma, phụ đề, phím tắt.
 - **Drawer**: thêm `type="sheet"` (Bottom sheet: `detent`, `grabber`) và `type="action-sheet"` với `DrawerActionGroup`, `DrawerActionItem`, `DrawerCancel` (Figma Bottom sheet, Action sheet). Không đổi kiểu cũ.
 - **Toast**: thêm `toast.snackbar()` và `SnackbarView` (Figma Snackbar, bản mobile Material 3): nền đảo, một hành động chữ, nút X tuỳ chọn.

@@ -22,7 +22,7 @@ import { Button } from "@/registry/healing/ui/button"
 export const metadata: Metadata = { title: "Alert dialog" }
 
 const PROPS_CONTENT = [
-  ["alignment", "horizontal (icon bên trái, nút canh phải) · vertical (căn giữa, nút xếp dọc rộng hết, nút chính trên)", "horizontal"],
+  ["alignment", "horizontal (icon bên trái, nút canh phải) · vertical (căn giữa, nút xếp dọc rộng hết, nút chính trên) · mobile-stacked, mobile-inline (Figma Mobile dialog: rộng 361, bo 26, chữ căn trái; nút xếp dọc hoặc chia đôi)", "horizontal"],
   ["size", "sm · md · lg · xl như DialogContent", "md"],
 ] as const
 
@@ -158,6 +158,37 @@ export default function AlertDialogPage() {
             </AlertDialog>
           </Section>
 
+          <Section level={3} id="mobile" title="Mobile" note="Figma Mobile dialog: alignment=&quot;mobile-stacked&quot; (nút xếp dọc, nút chính trên; nhãn dài, 3 nút) hoặc &quot;mobile-inline&quot; (Cancel trái, nút chính phải; 2 nút nhãn ngắn). Không khung kính, bo 26; icon={null} để bỏ icon như Figma mặc định.">
+            <div className="flex flex-wrap gap-md">
+              <AlertDialog>
+                <AlertDialogTrigger render={<Button hierarchy="secondary" size="sm" />}>Mobile stacked</AlertDialogTrigger>
+                <AlertDialogContent alignment="mobile-stacked">
+                  <AlertDialogHeader icon={null}>
+                    <AlertDialogTitle>Bật thông báo?</AlertDialogTitle>
+                    <AlertDialogDescription>Nhận nhắc lịch hẹn và tin nhắn mới.</AlertDialogDescription>
+                  </AlertDialogHeader>
+                  <AlertDialogFooter>
+                    <AlertDialogCancel>Để sau</AlertDialogCancel>
+                    <AlertDialogAction>Bật thông báo</AlertDialogAction>
+                  </AlertDialogFooter>
+                </AlertDialogContent>
+              </AlertDialog>
+              <AlertDialog>
+                <AlertDialogTrigger render={<Button hierarchy="secondary" size="sm" />}>Mobile inline</AlertDialogTrigger>
+                <AlertDialogContent alignment="mobile-inline">
+                  <AlertDialogHeader type="error">
+                    <AlertDialogTitle>Xoá ảnh này?</AlertDialogTitle>
+                    <AlertDialogDescription>Ảnh sẽ bị xoá khỏi mọi album.</AlertDialogDescription>
+                  </AlertDialogHeader>
+                  <AlertDialogFooter>
+                    <AlertDialogCancel>Cancel</AlertDialogCancel>
+                    <AlertDialogAction tone="danger">Xoá</AlertDialogAction>
+                  </AlertDialogFooter>
+                </AlertDialogContent>
+              </AlertDialog>
+            </div>
+          </Section>
+
           <Section level={3} id="neutral" title="Icon trung tính" note="type=&quot;icon-neutral&quot;: Featured icon modern gray, tự chọn icon. Cho xác nhận không mang tính cảnh báo.">
             <AlertDialog>
               <AlertDialogTrigger render={<Button hierarchy="secondary" size="sm" />}>Lưu bản sao</AlertDialogTrigger>
@@ -191,7 +222,8 @@ export default function AlertDialogPage() {
         <>
           <li>type của Figma nằm ở AlertDialogHeader; alignment ở AlertDialogContent (header và chân cùng đổi).</li>
           <li>showActions: có hay không AlertDialogFooter.</li>
-          <li>Dưới 768 px chân luôn xếp dọc rộng hết như Dialog.</li>
+          <li>Dưới 768 px chân luôn xếp dọc rộng hết như Dialog (trừ mobile-inline).</li>
+          <li>Mobile dialog (set riêng) là alignment mobile-stacked, mobile-inline của Alert dialog (bảng mapping mục Trùng; role alertdialog như Figma A11y). showContent: đặt nội dung giữa header và chân.</li>
         </>
       }
     />
