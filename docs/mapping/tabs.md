@@ -28,10 +28,14 @@
 | showBadge | (không) | `TabsBadge` | |
 | Tab divider | (không) | `TabsSeparator` | |
 | (panel) | `TabsContent` | `TabsContent` | |
-| breakpoint mobile | (không) | chưa làm | Figma đổi thành Select dưới 768. |
-| showScrollButtons | (không) | chưa làm | |
+| breakpoint mobile | (không) | `TabsSelect` (items, size) | Dưới 768 px hàng tab ẩn, Select hiện; đổi ô là bấm đúng TabsTrigger nên Base UI vẫn giữ trạng thái. |
+| showScrollButtons | (không) | `scrollButtons` ở TabsList | Nút Button utility xs tertiary, chỉ hiện khi tràn, tắt ở hai đầu, không nhận Tab (bàn phím dùng mũi tên). |
 
 ## Khác (có lý do)
 
 - type, size đặt ở TabsList (Figma đặt ở set Tabs là hàng tab), không ở Tabs, vì Tabs còn bao panel.
-- Chưa làm mobile Select và nút cuộn: cần quyết hành vi (một Select tự sinh từ các tab, hay để dev tự đặt). Ghi vào việc tiếp theo trước khi lên Stable.
+- Mobile Select: dev đặt `TabsSelect` với danh sách tab (không tự sinh từ con, vì chữ tab có thể kèm icon, số đếm). Claude chốt theo A13.
+
+## Lên Stable (17/12/2026)
+
+Trang so Figma và code: ngang 15 hàng https://claude.ai/artifact/7nzPJdqsTNxd4dSB8X36zv, dọc 3 hàng https://claude.ai/artifact/WMNMBFUxxh1fhyF49sAbM9. Sửa code: track, track-compact viền phía trong (inset-ring, trước cao hơn 2 px); line-filled sm đệm ngoài 4; line-filled dọc đệm phải và khung trong theo Figma (sm cao 28); đường kẻ dưới họ line vẽ bằng bóng trong để hàng cuộn được. Thêm `TabsSelect` (mobile) và `scrollButtons`. Sửa Figma CS-119: Tabs (vertical) line-filled-brand rộng cố định 74, 82 cắt chữ, nay 101, 109, 118; dòng Code ghi TabsSelect, scrollButtons. Lệch còn lại 1 đến 3 px do bề rộng chữ. Claude tự duyệt theo A13.

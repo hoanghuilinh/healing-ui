@@ -5,7 +5,16 @@ import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
 import { TABS_SHADCN_MAP } from "@/lib/shadcn-map"
-import { Tabs, TabsBadge, TabsContent, TabsList, TabsSeparator, TabsTrigger, type TabsType } from "@/registry/healing/ui/tabs"
+import {
+  Tabs,
+  TabsBadge,
+  TabsContent,
+  TabsList,
+  TabsSelect,
+  TabsSeparator,
+  TabsTrigger,
+  type TabsType,
+} from "@/registry/healing/ui/tabs"
 
 export const metadata: Metadata = { title: "Tabs" }
 
@@ -18,6 +27,8 @@ const LIST_PROPS = [
   ["type", "pill-brand · pill-gray · line · line-filled-brand · line-filled-gray · line-outline · track · track-compact", "pill-brand"],
   ["size", "sm · md · lg", "sm"],
   ["fullWidth", "chia đều bề ngang", "false"],
+  ["scrollButtons", "hàng tràn thì hiện nút cuộn trái, phải (không nhận Tab; bàn phím dùng mũi tên)", "false"],
+  ["scrollLabels", "tên đọc hai nút cuộn", "[\"Scroll left\", \"Scroll right\"]"],
   ["activateOnFocus", "mũi tên vừa chuyển focus vừa chọn tab (Base UI)", "false"],
 ] as const
 
@@ -25,6 +36,7 @@ const PARTS = [
   ["TabsTrigger", "một tab: value, disabled, iconOnly (cần aria-label)", ""],
   ["TabsBadge", "số đếm sau chữ; viên tròn đổi màu brand khi chọn, ô trắng ở pill-gray, track", ""],
   ["TabsSeparator", "vạch ngăn nhóm tab (aria-hidden), cao theo size", ""],
+  ["TabsSelect", "dưới 768 px thay hàng tab bằng Select: items (value, label), size, aria-label", ""],
   ["TabsContent", "nội dung một tab (role tabpanel), value trùng TabsTrigger", ""],
 ] as const
 
@@ -40,10 +52,11 @@ const CODE = `import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/compon
 </Tabs>`
 
 const COMPOSITION = `Tabs (value, orientation)
-├── TabsList (type, size, fullWidth)
+├── TabsList (type, size, fullWidth, scrollButtons)
 │   ├── TabsTrigger (value, iconOnly)
 │   │   └── icon, chữ, TabsBadge
 │   └── TabsSeparator
+├── TabsSelect (items, size): dưới 768 px thay TabsList
 └── TabsContent (value)`
 
 const COMPARE: readonly ComparisonItem[] = [
@@ -82,7 +95,7 @@ export default function TabsPage() {
   return (
     <ComponentDoc
       slug="tabs"
-      status="Aligned"
+      status="Stable"
       figmaNodeId="1118-69893"
       description={
         <p>
@@ -199,6 +212,39 @@ export default function TabsPage() {
               <TabsContent value="login" className="text-sm text-tertiary">
                 Đăng nhập bằng email và mật khẩu.
               </TabsContent>
+            </Tabs>
+          </Section>
+
+          <Section level={3} id="scroll" title="Cuộn ngang" note="Hàng dài hơn khung thì cuộn ngang (ẩn thanh cuộn); scrollButtons hiện nút cuộn khi tràn, nút tắt ở hai đầu. Tab chọn bằng mũi tên tự cuộn vào khung.">
+            <Tabs defaultValue="m1" className="w-full max-w-(--width-md)">
+              <TabsList type="line" size="md" scrollButtons aria-label="Các tháng">
+                {Array.from({ length: 12 }, (_, i) => (
+                  <TabsTrigger key={i} value={`m${i + 1}`}>
+                    Tháng {i + 1}
+                  </TabsTrigger>
+                ))}
+              </TabsList>
+            </Tabs>
+          </Section>
+
+          <Section level={3} id="mobile" title="Mobile" note="Figma breakpoint mobile: dưới 768 px hàng tab đổi thành Select. Đặt TabsSelect cạnh TabsList, cùng value và chữ; thu hẹp cửa sổ để xem.">
+            <Tabs defaultValue="overview" className="w-full">
+              <TabsList type="line" size="md" aria-label="Dự án">
+                <TabsTrigger value="overview">Tổng quan</TabsTrigger>
+                <TabsTrigger value="activity">Hoạt động</TabsTrigger>
+                <TabsTrigger value="settings">Cài đặt</TabsTrigger>
+              </TabsList>
+              <TabsSelect
+                aria-label="Dự án"
+                items={[
+                  { value: "overview", label: "Tổng quan" },
+                  { value: "activity", label: "Hoạt động" },
+                  { value: "settings", label: "Cài đặt" },
+                ]}
+              />
+              <TabsContent value="overview" className="text-sm text-tertiary">Số liệu chính của dự án.</TabsContent>
+              <TabsContent value="activity" className="text-sm text-tertiary">Thay đổi gần đây.</TabsContent>
+              <TabsContent value="settings" className="text-sm text-tertiary">Tên, quyền truy cập.</TabsContent>
             </Tabs>
           </Section>
 

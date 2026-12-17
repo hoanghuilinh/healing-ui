@@ -5940,6 +5940,18 @@ export const DOC_SECTIONS: readonly DocSection[] = [
   {
     "page": "Tabs",
     "href": "/docs/components/tabs",
+    "id": "scroll",
+    "title": "Cuộn ngang"
+  },
+  {
+    "page": "Tabs",
+    "href": "/docs/components/tabs",
+    "id": "mobile",
+    "title": "Mobile"
+  },
+  {
+    "page": "Tabs",
+    "href": "/docs/components/tabs",
     "id": "vertical",
     "title": "Dọc"
   },

@@ -1,0 +1,118 @@
+{
+ "component": "Tabs (vertical)",
+ "figmaSet": "1397:9880",
+ "rows": [
+  {
+   "id": "v-sm",
+   "label": "6 type, sm",
+   "note": "Đã sửa hai phía. Figma CS-119: line-filled-brand dọc rộng cố định 74, 82 nên chữ Overview bị cắt; nay rộng bằng tab dài nhất (101, 109, 118). Code: line-filled dọc đệm phải 10, 12 như Figma, khung trong sm cao 28 đệm 8, md và lg đệm 10, lg đệm trên dưới 4; track viền phía trong. Lệch còn lại 1 đến 3 px do bề rộng chữ.",
+   "variants": [
+    {
+     "type": "pill-brand",
+     "size": "sm",
+     "breakpoint": "desktop"
+    },
+    {
+     "type": "line",
+     "size": "sm",
+     "breakpoint": "desktop"
+    },
+    {
+     "type": "line-filled-brand",
+     "size": "sm",
+     "breakpoint": "desktop"
+    },
+    {
+     "type": "pill-gray",
+     "size": "sm",
+     "breakpoint": "desktop"
+    },
+    {
+     "type": "track",
+     "size": "sm",
+     "breakpoint": "desktop"
+    },
+    {
+     "type": "track-compact",
+     "size": "sm",
+     "breakpoint": "desktop"
+    }
+   ]
+  },
+  {
+   "id": "v-md",
+   "label": "6 type, md",
+   "note": "Đã sửa hai phía. Figma CS-119: line-filled-brand dọc rộng cố định 74, 82 nên chữ Overview bị cắt; nay rộng bằng tab dài nhất (101, 109, 118). Code: line-filled dọc đệm phải 10, 12 như Figma, khung trong sm cao 28 đệm 8, md và lg đệm 10, lg đệm trên dưới 4; track viền phía trong. Lệch còn lại 1 đến 3 px do bề rộng chữ.",
+   "variants": [
+    {
+     "type": "pill-brand",
+     "size": "md",
+     "breakpoint": "desktop"
+    },
+    {
+     "type": "line",
+     "size": "md",
+     "breakpoint": "desktop"
+    },
+    {
+     "type": "line-filled-brand",
+     "size": "md",
+     "breakpoint": "desktop"
+    },
+    {
+     "type": "pill-gray",
+     "size": "md",
+     "breakpoint": "desktop"
+    },
+    {
+     "type": "track",
+     "size": "md",
+     "breakpoint": "desktop"
+    },
+    {
+     "type": "track-compact",
+     "size": "md",
+     "breakpoint": "desktop"
+    }
+   ]
+  },
+  {
+   "id": "v-lg",
+   "label": "6 type, lg",
+   "note": "Đã sửa hai phía. Figma CS-119: line-filled-brand dọc rộng cố định 74, 82 nên chữ Overview bị cắt; nay rộng bằng tab dài nhất (101, 109, 118). Code: line-filled dọc đệm phải 10, 12 như Figma, khung trong sm cao 28 đệm 8, md và lg đệm 10, lg đệm trên dưới 4; track viền phía trong. Lệch còn lại 1 đến 3 px do bề rộng chữ.",
+   "variants": [
+    {
+     "type": "pill-brand",
+     "size": "lg",
+     "breakpoint": "desktop"
+    },
+    {
+     "type": "line",
+     "size": "lg",
+     "breakpoint": "desktop"
+    },
+    {
+     "type": "line-filled-brand",
+     "size": "lg",
+     "breakpoint": "desktop"
+    },
+    {
+     "type": "pill-gray",
+     "size": "lg",
+     "breakpoint": "desktop"
+    },
+    {
+     "type": "track",
+     "size": "lg",
+     "breakpoint": "desktop"
+    },
+    {
+     "type": "track-compact",
+     "size": "lg",
+     "breakpoint": "desktop"
+    }
+   ]
+  }
+ ],
+ "questions": []
+}

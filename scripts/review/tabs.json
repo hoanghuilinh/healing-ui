@@ -1,0 +1,202 @@
+{
+ "component": "Tabs",
+ "figmaSet": "1118:69893",
+ "rows": [
+  {
+   "id": "pill-brand",
+   "label": "pill-brand, md",
+   "note": "Khớp khung, cỡ, màu; lệch còn lại chỉ ở khử răng cưa chữ và 1 px bề rộng chữ.",
+   "variants": [
+    {
+     "type": "pill-brand",
+     "size": "md",
+     "fullWidth": "false",
+     "breakpoint": "desktop"
+    }
+   ]
+  },
+  {
+   "id": "pill-gray",
+   "label": "pill-gray, md",
+   "note": "Khớp khung, cỡ, màu; lệch còn lại chỉ ở khử răng cưa chữ và 1 px bề rộng chữ.",
+   "variants": [
+    {
+     "type": "pill-gray",
+     "size": "md",
+     "fullWidth": "false",
+     "breakpoint": "desktop"
+    }
+   ]
+  },
+  {
+   "id": "line",
+   "label": "line, md",
+   "note": "Khớp. Đường kẻ 1 px dưới hàng tab nay vẽ bằng bóng trong (cùng điểm ảnh) để không bị cắt khi hàng tab cuộn ngang.",
+   "variants": [
+    {
+     "type": "line",
+     "size": "md",
+     "fullWidth": "false",
+     "breakpoint": "desktop"
+    }
+   ]
+  },
+  {
+   "id": "line-filled-brand",
+   "label": "line-filled-brand, md",
+   "note": "Khớp khung, cỡ, màu; lệch còn lại chỉ ở khử răng cưa chữ và 1 px bề rộng chữ.",
+   "variants": [
+    {
+     "type": "line-filled-brand",
+     "size": "md",
+     "fullWidth": "false",
+     "breakpoint": "desktop"
+    }
+   ]
+  },
+  {
+   "id": "line-filled-gray",
+   "label": "line-filled-gray, md",
+   "note": "Khớp khung, cỡ, màu; lệch còn lại chỉ ở khử răng cưa chữ và 1 px bề rộng chữ.",
+   "variants": [
+    {
+     "type": "line-filled-gray",
+     "size": "md",
+     "fullWidth": "false",
+     "breakpoint": "desktop"
+    }
+   ]
+  },
+  {
+   "id": "line-outline",
+   "label": "line-outline, md",
+   "note": "Khớp khung, cỡ, màu; lệch còn lại chỉ ở khử răng cưa chữ và 1 px bề rộng chữ.",
+   "variants": [
+    {
+     "type": "line-outline",
+     "size": "md",
+     "fullWidth": "false",
+     "breakpoint": "desktop"
+    }
+   ]
+  },
+  {
+   "id": "track",
+   "label": "track, md",
+   "note": "Đã sửa: Figma vẽ viền rãnh phía trong (cao 44, compact 36); code trước dùng border nên cao hơn 2 px. Nay viền là inset-ring.",
+   "variants": [
+    {
+     "type": "track",
+     "size": "md",
+     "fullWidth": "false",
+     "breakpoint": "desktop"
+    }
+   ]
+  },
+  {
+   "id": "track-compact",
+   "label": "track-compact, md",
+   "note": "Đã sửa: Figma vẽ viền rãnh phía trong (cao 44, compact 36); code trước dùng border nên cao hơn 2 px. Nay viền là inset-ring.",
+   "variants": [
+    {
+     "type": "track-compact",
+     "size": "md",
+     "fullWidth": "false",
+     "breakpoint": "desktop"
+    }
+   ]
+  },
+  {
+   "id": "pill-brand-sm",
+   "label": "pill-brand, sm",
+   "note": "Khớp khung, cỡ, màu; lệch còn lại chỉ ở khử răng cưa chữ và 1 px bề rộng chữ.",
+   "variants": [
+    {
+     "type": "pill-brand",
+     "size": "sm",
+     "fullWidth": "false",
+     "breakpoint": "desktop"
+    }
+   ]
+  },
+  {
+   "id": "pill-brand-lg",
+   "label": "pill-brand, lg",
+   "note": "Khớp khung, cỡ, màu; lệch còn lại chỉ ở khử răng cưa chữ và 1 px bề rộng chữ.",
+   "variants": [
+    {
+     "type": "pill-brand",
+     "size": "lg",
+     "fullWidth": "false",
+     "breakpoint": "desktop"
+    }
+   ]
+  },
+  {
+   "id": "line-sm",
+   "label": "line, sm",
+   "note": "Khớp. Đường kẻ 1 px dưới hàng tab nay vẽ bằng bóng trong (cùng điểm ảnh) để không bị cắt khi hàng tab cuộn ngang.",
+   "variants": [
+    {
+     "type": "line",
+     "size": "sm",
+     "fullWidth": "false",
+     "breakpoint": "desktop"
+    }
+   ]
+  },
+  {
+   "id": "line-lg",
+   "label": "line, lg",
+   "note": "Khớp. Đường kẻ 1 px dưới hàng tab nay vẽ bằng bóng trong (cùng điểm ảnh) để không bị cắt khi hàng tab cuộn ngang.",
+   "variants": [
+    {
+     "type": "line",
+     "size": "lg",
+     "fullWidth": "false",
+     "breakpoint": "desktop"
+    }
+   ]
+  },
+  {
+   "id": "line-filled-brand-sm",
+   "label": "line-filled-brand, sm",
+   "note": "Đã sửa: line-filled sm đệm ngoài 4 hai bên như Figma (trước 2).",
+   "variants": [
+    {
+     "type": "line-filled-brand",
+     "size": "sm",
+     "fullWidth": "false",
+     "breakpoint": "desktop"
+    }
+   ]
+  },
+  {
+   "id": "line-filled-brand-lg",
+   "label": "line-filled-brand, lg",
+   "note": "Khớp khung, cỡ, màu; lệch còn lại chỉ ở khử răng cưa chữ và 1 px bề rộng chữ.",
+   "variants": [
+    {
+     "type": "line-filled-brand",
+     "size": "lg",
+     "fullWidth": "false",
+     "breakpoint": "desktop"
+    }
+   ]
+  },
+  {
+   "id": "track-full",
+   "label": "track, md, fullWidth",
+   "note": "Đã sửa: Figma vẽ viền rãnh phía trong (cao 44, compact 36); code trước dùng border nên cao hơn 2 px. Nay viền là inset-ring.",
+   "variants": [
+    {
+     "type": "track",
+     "size": "md",
+     "fullWidth": "true",
+     "breakpoint": "desktop"
+    }
+   ]
+  }
+ ],
+ "questions": []
+}
