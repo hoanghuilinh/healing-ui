@@ -354,6 +354,14 @@ export const BLOCKS: readonly Block[] = [
     figma: "1394:210847",
     files: ["registry/healing/blocks/pricing-05/page.tsx", "registry/healing/blocks/pricing-05/components/pricing-callout.tsx"],
   },
+  {
+    name: "pricing-06",
+    title: "Pricing 06",
+    description: "Section bảng giá: ba dòng lợi ích có Featured icon bên trái, một thẻ gói có danh sách tính năng hai cột bên phải.",
+    category: "marketing",
+    figma: "1356:194346",
+    files: ["registry/healing/blocks/pricing-06/page.tsx", "registry/healing/blocks/pricing-06/components/pricing-single.tsx"],
+  },
 ]
 
 /** Trang xem riêng của mọi block (test a11y, ảnh chụp). */
