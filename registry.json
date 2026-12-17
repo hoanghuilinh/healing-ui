@@ -3484,6 +3484,29 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "pricing-05",
+      "type": "registry:block",
+      "title": "Pricing 05",
+      "description": "Section bảng giá theo Figma Pricing section (simple-cards-02): ba thẻ giá đặt trên, gói nổi bật có chú thích mũi tên vẽ tay.",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#pricing-05",
+      "files": [
+        {
+          "path": "registry/healing/blocks/pricing-05/page.tsx",
+          "type": "registry:page",
+          "target": "app/pricing-05/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/pricing-05/components/pricing-callout.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }

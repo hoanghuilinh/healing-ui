@@ -635,3 +635,19 @@ test("block pricing-04: số đo Figma, chữ trái hai thẻ phải 352 x 594, 
   await page.goto("/view/pricing-04")
   expect(Math.round((await page.getByRole("region", { name: "Pricing plans that scale", exact: true }).boundingBox())!.height)).toBe(1426)
 })
+
+test("block pricing-05: số đo Figma, thẻ 392 x 510, chú thích Most popular nhô trên góc thẻ", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto("/view/pricing-05")
+  const sec = page.getByRole("region", { name: "Simple, transparent pricing", exact: true })
+  expect(Math.round((await sec.boundingBox())!.height)).toBe(896)
+  const card = sec.getByRole("listitem").filter({ has: page.getByRole("heading", { name: "Basic plan" }) })
+  const box = (await card.boundingBox())!
+  expect([Math.round(box.width), Math.round(box.height)]).toEqual([392, 510])
+  const note = card.getByText("Most popular!")
+  const nb = (await note.boundingBox())!
+  expect([Math.round(nb.x - box.x), Math.round(nb.y - box.y)]).toEqual([363, -33])
+  await page.setViewportSize({ width: 393, height: 852 })
+  await page.goto("/view/pricing-05")
+  expect(Math.round((await page.getByRole("region", { name: "Simple, transparent pricing", exact: true }).boundingBox())!.height)).toBe(1874)
+})
