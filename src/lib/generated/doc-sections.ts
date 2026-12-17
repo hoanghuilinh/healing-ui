@@ -738,6 +738,12 @@ export const DOC_SECTIONS: readonly DocSection[] = [
   {
     "page": "Breadcrumb",
     "href": "/docs/components/breadcrumb",
+    "id": "dropdown",
+    "title": "Chọn tại chỗ"
+  },
+  {
+    "page": "Breadcrumb",
+    "href": "/docs/components/breadcrumb",
     "id": "mobile",
     "title": "Mobile"
   },

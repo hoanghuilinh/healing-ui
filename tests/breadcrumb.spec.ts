@@ -21,6 +21,26 @@ test("breadcrumb: ARIA, chữ, kiểu button", async ({ page }) => {
   const h = await btn.getByRole("link", { name: "Cài đặt" }).evaluate((e) => e.getBoundingClientRect().height)
   expect(Math.round(h)).toBe(28)
   await expect(btn.locator("[aria-current=page]")).toHaveCSS("border-radius", "6px")
+
+  // text-with-line: kẻ vẽ phía trong như Figma, cao 36 (8 + 20 + 8).
+  const line = page.getByRole("navigation", { name: "Breadcrumb (kẻ trên dưới)" })
+  expect(Math.round(await line.evaluate((e) => e.getBoundingClientRect().height))).toBe(36)
+})
+
+test("breadcrumb: cấp chọn tại chỗ mở Menu", async ({ page }) => {
+  await page.goto(PAGE)
+  const trigger = section(page, "dropdown").getByRole("button", { name: "Healing", exact: true })
+  const box = await trigger.boundingBox()
+  expect(Math.round(box!.height)).toBe(24)
+  await expect(trigger).toHaveCSS("font-weight", "600")
+  // Avatar 24, khe 6, chevron-expand-y 12.
+  const gap = await trigger.evaluate((e) => getComputedStyle(e).columnGap)
+  expect(gap).toBe("6px")
+  expect(Math.round(await trigger.locator("svg").last().evaluate((e) => e.getBoundingClientRect().width))).toBe(12)
+  await trigger.click()
+  await expect(page.getByRole("menuitem")).toHaveText(["Healing", "Studio", "Cá nhân"])
+  await page.keyboard.press("Escape")
+  await expect(trigger).toBeFocused()
 })
 
 test("breadcrumb: ba chấm mở Menu, mobile có liên kết quay lại", async ({ page }) => {
@@ -34,5 +54,8 @@ test("breadcrumb: ba chấm mở Menu, mobile có liên kết quay lại", async
   await page.setViewportSize({ width: 375, height: 800 })
   const mobile = page.getByRole("navigation", { name: "Breadcrumb (mobile)" })
   await expect(mobile.getByRole("list")).toBeHidden()
-  await expect(mobile.getByRole("link", { name: "Component" })).toBeVisible()
+  const back = mobile.getByRole("link", { name: "Component" })
+  await expect(back).toBeVisible()
+  // Figma breakpoint=mobile cao 20: liên kết không bị dòng chữ 24 của nav kéo cao.
+  expect(Math.round(await mobile.evaluate((e) => e.getBoundingClientRect().height))).toBe(20)
 })

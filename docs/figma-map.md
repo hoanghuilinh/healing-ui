@@ -272,8 +272,8 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
-| 6 | Breadcrumb | [18272:392](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18272-392) | registry/healing/ui/breadcrumb.tsx | Xong ([bảng](mapping/breadcrumb.md)) | Chưa | Xong | Aligned | Đổi tên từ Breadcrumbs (CS-031); chưa có account-dropdowns; CS-077 |
-| 6 | Breadcrumb item | [18272:898](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18272-898) | registry/healing/ui/breadcrumb.tsx | Xong ([bảng](mapping/breadcrumb.md)) | Chưa | Xong | Aligned | Tách thành BreadcrumbItem, BreadcrumbSeparator, BreadcrumbEllipsis; CS-077 |
+| 6 | Breadcrumb | [18272:392](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18272-392) | registry/healing/ui/breadcrumb.tsx | Xong ([bảng](mapping/breadcrumb.md)) | Chưa | Xong | Stable | Đổi tên từ Breadcrumbs (CS-031); account-dropdowns là BreadcrumbDropdown; CS-077; FB-76; trang so https://claude.ai/artifact/NU56S4vG7oFAa4FSM88iBy |
+| 6 | Breadcrumb item | [18272:898](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18272-898) | registry/healing/ui/breadcrumb.tsx | Xong ([bảng](mapping/breadcrumb.md)) | Chưa | Xong | Stable | Tách thành BreadcrumbItem, BreadcrumbSeparator, BreadcrumbEllipsis, BreadcrumbDropdown; CS-077 |
 
 ### Trang Pagination ([225:7288](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=225-7288))
 

@@ -3,7 +3,7 @@
 import * as React from "react"
 import { mergeProps } from "@base-ui/react/merge-props"
 import { useRender } from "@base-ui/react/use-render"
-import { ChevronLeftIcon, ChevronRightIcon, DotsIcon } from "@healing-icons/react"
+import { ChevronExpandYIcon, ChevronLeftIcon, ChevronRightIcon, DotsIcon } from "@healing-icons/react"
 
 import { cn } from "@/registry/healing/lib/utils"
 
@@ -37,7 +37,9 @@ function Breadcrumb({ type = "text", separator = "chevron", className, ...props 
         aria-label="Breadcrumb"
         data-slot="breadcrumb"
         data-type={type}
-        className={cn(type === "text-with-line" && "border-y border-(--color-border-secondary) py-md", className)}
+        className={cn(type === "text-with-line" &&
+            // Kẻ vẽ phía trong như stroke inside của Figma: cao 36 = 8 + 20 + 8, viền không cộng thêm.
+            "py-md shadow-[inset_0_1px_0_var(--color-border-secondary),inset_0_-1px_0_var(--color-border-secondary)]", className)}
         {...props}
       />
     </BreadcrumbContext.Provider>
@@ -164,6 +166,38 @@ function BreadcrumbEllipsis({ label = "Show hidden pages", className, ...props }
   )
 }
 
+type BreadcrumbDropdownProps = useRender.ComponentProps<"button">
+
+/**
+ * Mục chọn (Figma type=account-dropdowns, Menu type=account-breadcrumb): nút mở Menu đổi tài khoản, workspace, dự án ngay
+ * trong đường dẫn. Children thường là Avatar sm rounded (aria-hidden, để tên nút đúng bằng chữ) và tên; tự thêm
+ * chevron-expand-y 12. Gắn vào MenuTrigger (tự có aria-haspopup).
+ */
+function BreadcrumbDropdown({ className, render, children, ...props }: BreadcrumbDropdownProps) {
+  return useRender({
+    defaultTagName: "button",
+    render,
+    props: mergeProps<"button">(
+      {
+        ...({ "data-slot": "breadcrumb-dropdown", type: "button" } as object),
+        className: cn(
+          "inline-flex h-6 min-w-0 cursor-pointer items-center gap-sm rounded-sm text-sm font-semibold text-primary outline-none",
+          "focus-visible:shadow-focus-ring [&>svg:last-child]:size-3 [&>svg:last-child]:shrink-0 [&>svg:last-child]:text-fg-quaternary",
+          "hover:[&>svg:last-child]:text-fg-quaternary-hover data-popup-open:[&>svg:last-child]:text-fg-quaternary-hover",
+          className
+        ),
+        children: (
+          <>
+            {children}
+            <ChevronExpandYIcon aria-hidden />
+          </>
+        ),
+      },
+      props
+    ),
+  })
+}
+
 type BreadcrumbBackProps = useRender.ComponentProps<"a">
 
 /**
@@ -171,6 +205,7 @@ type BreadcrumbBackProps = useRender.ComponentProps<"a">
  * (ví dụ BreadcrumbList ẩn dưới 768 px, BreadcrumbBack chỉ hiện dưới 768 px).
  */
 function BreadcrumbBack({ className, render, children, ...props }: BreadcrumbBackProps) {
+  const { type } = React.useContext(BreadcrumbContext)
   return useRender({
     defaultTagName: "a",
     render,
@@ -179,7 +214,9 @@ function BreadcrumbBack({ className, render, children, ...props }: BreadcrumbBac
         ...({ "data-slot": "breadcrumb-back" } as object),
         className: cn(
           LINK_BASE,
-          "gap-sm text-sm text-quaternary hover:text-tertiary-hover [&_svg]:text-fg-quaternary",
+          // flex (không inline-flex): nằm riêng trong nav, không bị dòng chữ 24 của nav kéo cao thành 24.
+          "flex w-fit gap-sm text-sm text-quaternary hover:text-tertiary-hover [&_svg]:text-fg-quaternary",
+          type === "button" && "h-7 rounded-sm px-md py-xs hover:bg-primary-hover",
           className
         ),
         children: (
@@ -197,6 +234,7 @@ function BreadcrumbBack({ className, render, children, ...props }: BreadcrumbBac
 export {
   Breadcrumb,
   BreadcrumbBack,
+  BreadcrumbDropdown,
   BreadcrumbEllipsis,
   BreadcrumbItem,
   BreadcrumbLink,
@@ -204,4 +242,4 @@ export {
   BreadcrumbPage,
   BreadcrumbSeparator,
 }
-export type { BreadcrumbEllipsisProps, BreadcrumbProps, BreadcrumbSeparatorKind, BreadcrumbSeparatorProps, BreadcrumbType }
+export type { BreadcrumbDropdownProps, BreadcrumbEllipsisProps, BreadcrumbProps, BreadcrumbSeparatorKind, BreadcrumbSeparatorProps, BreadcrumbType }
