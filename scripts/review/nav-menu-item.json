@@ -1,0 +1,76 @@
+{
+ "component": "Nav menu item",
+ "figmaSet": "1280:1541",
+ "hoverSelector": "[data-slot=navigation-menu-link]",
+ "rows": [
+  {
+   "id": "default",
+   "label": "default",
+   "note": "Khớp. Lệch còn lại là góc bo của panel thật bên code (hàng nằm trong panel) và con trỏ chuột Figma vẽ ở hover.",
+   "props": {
+    "showBadge": false,
+    "showDescription": true,
+    "showActions": false,
+    "showIcon": true,
+    "title": "Products",
+    "description": "Find the best solution for your business."
+   },
+   "variants": [
+    {
+     "state": "default",
+     "breakpoint": "desktop",
+     "iconType": "default"
+    }
+   ]
+  },
+  {
+   "id": "hover",
+   "label": "hover",
+   "note": "Đã sửa: icon đậm fg-quaternary-hover khi hover như Figma.",
+   "hover": true,
+   "props": {
+    "showBadge": false,
+    "showDescription": true,
+    "showActions": false,
+    "showIcon": true,
+    "title": "Products",
+    "description": "Find the best solution for your business."
+   },
+   "variants": [
+    {
+     "state": "hover",
+     "breakpoint": "desktop",
+     "iconType": "default"
+    }
+   ]
+  },
+  {
+   "id": "focus",
+   "label": "focused",
+   "note": "Đã sửa: icon đậm khi focus như Figma.",
+   "focus": true,
+   "props": {
+    "showBadge": false,
+    "showDescription": true,
+    "showActions": false,
+    "showIcon": true,
+    "title": "Products",
+    "description": "Find the best solution for your business."
+   },
+   "variants": [
+    {
+     "state": "focused",
+     "breakpoint": "desktop",
+     "iconType": "default"
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "not-done",
+   "label": "Phần Figma chưa có trong code",
+   "note": "breakpoint mobile, showBadge, showActions, iconType featured của Nav menu item: dựng bằng nội dung tự do trong NavigationMenuContent (ghi ở figma-map). Header navigation cả thanh là Blocks."
+  }
+ ]
+}
