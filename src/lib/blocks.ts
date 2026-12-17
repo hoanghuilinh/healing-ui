@@ -6,6 +6,7 @@ export type BlockCategory = { slug: string; title: string }
 
 export const BLOCK_CATEGORIES = [
   { slug: "authentication", title: "Authentication" },
+  { slug: "application", title: "Application" },
   { slug: "error-pages", title: "Error pages" },
 ] as const satisfies readonly BlockCategory[]
 
@@ -102,6 +103,18 @@ export const BLOCKS: readonly Block[] = [
     category: "error-pages",
     figma: "1607:263544",
     files: ["registry/healing/blocks/not-found-02/page.tsx", "registry/healing/blocks/not-found-02/components/not-found-links.tsx"],
+  },
+  {
+    name: "app-shell-01",
+    title: "App shell 01",
+    description: "Khung ứng dụng: thanh bên (logo, ô tìm, menu có nhóm con, thẻ dung lượng, thẻ tài khoản), App header (breadcrumb, tìm, thông báo, avatar), Page header, nội dung. Mobile: thanh bên thành ngăn kéo.",
+    category: "application",
+    figma: "19136:1355",
+    files: [
+      "registry/healing/blocks/app-shell-01/page.tsx",
+      "registry/healing/blocks/app-shell-01/components/app-sidebar.tsx",
+      "registry/healing/blocks/app-shell-01/components/app-header.tsx",
+    ],
   },
 ]
 
