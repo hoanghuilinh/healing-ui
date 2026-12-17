@@ -1,0 +1,108 @@
+{
+ "component": "Input OTP",
+ "figmaSet": "1106:66757",
+ "rows": [
+  {
+   "id": "d4",
+   "label": "4 ô, sm md lg",
+   "note": "Khớp từng px: ô 46, 80, 96 (bo 8, 12, 12), khe 8 (sm), 12 (md, lg); viền 1 border-control, shadow-xs; 4 ô không có gạch nối.",
+   "props": {
+    "showLabel": false
+   },
+   "variants": [
+    {
+     "size": "sm",
+     "digits": "4",
+     "invalid": "false"
+    },
+    {
+     "size": "md",
+     "digits": "4",
+     "invalid": "false"
+    },
+    {
+     "size": "lg",
+     "digits": "4",
+     "invalid": "false"
+    }
+   ]
+  },
+  {
+   "id": "d4-invalid",
+   "label": "4 ô, sm md lg, lỗi",
+   "note": "Khớp: viền border-error. Lệch 25 px ở góc bo ô sm (khử răng cưa).",
+   "props": {
+    "showLabel": false
+   },
+   "variants": [
+    {
+     "size": "sm",
+     "digits": "4",
+     "invalid": "true"
+    },
+    {
+     "size": "md",
+     "digits": "4",
+     "invalid": "true"
+    },
+    {
+     "size": "lg",
+     "digits": "4",
+     "invalid": "true"
+    }
+   ]
+  },
+  {
+   "id": "d6",
+   "label": "6 ô, sm md lg",
+   "note": "Khớp từng px: 3 ô, gạch nối \"-\" fg-quaternary rộng 14 (sm), 28 (md, lg), 3 ô.",
+   "props": {
+    "showLabel": false
+   },
+   "variants": [
+    {
+     "size": "sm",
+     "digits": "6",
+     "invalid": "false"
+    },
+    {
+     "size": "md",
+     "digits": "6",
+     "invalid": "false"
+    },
+    {
+     "size": "lg",
+     "digits": "6",
+     "invalid": "false"
+    }
+   ]
+  },
+  {
+   "id": "d6-invalid",
+   "label": "6 ô, sm md lg, lỗi",
+   "note": "Khớp: viền border-error; gạch nối giữ màu thường như Figma. Lệch 42 px ở góc bo ô sm.",
+   "props": {
+    "showLabel": false
+   },
+   "variants": [
+    {
+     "size": "sm",
+     "digits": "6",
+     "invalid": "true"
+    },
+    {
+     "size": "md",
+     "digits": "6",
+     "invalid": "true"
+    },
+    {
+     "size": "lg",
+     "digits": "6",
+     "invalid": "true"
+    }
+   ]
+  }
+ ],
+ "effects": [],
+ "questions": []
+}

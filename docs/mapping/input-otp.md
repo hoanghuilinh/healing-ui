@@ -26,3 +26,8 @@
 - Không truyền children thì tự dựng ô (và gạch khi 6 ô): dùng thường gặp chỉ cần một dòng.
 - Ô thứ 2 trở đi có aria-label "Character n of total" (đổi bằng `slotLabel`); ô đầu lấy tên nhãn của nhóm.
 - md, lg rộng hơn màn hình điện thoại khi có 6 ô: docs khuyên dùng sm trên mobile.
+
+## Lên Stable (17/12/2026)
+
+Claude tự duyệt theo A13. Trang so Figma và code (4 hàng, 12 mẫu): https://claude.ai/artifact/EwHZBmw3NriBHFiFw3krnq
+- Khớp từng px ở 4 và 6 ô, cả 3 cỡ; lỗi chỉ lệch khử răng cưa góc bo ô sm. Không đổi code.
