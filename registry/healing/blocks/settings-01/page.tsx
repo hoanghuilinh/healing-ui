@@ -1,6 +1,7 @@
 import { AppHeader } from "@/registry/healing/blocks/app-shell-01/components/app-header"
 import { AppSidebar } from "@/registry/healing/blocks/app-shell-01/components/app-sidebar"
 import { ProfileSettings } from "@/registry/healing/blocks/settings-01/components/profile-settings"
+import { BillingSettings } from "@/registry/healing/blocks/settings-01/components/billing-settings"
 import { IntegrationSettings } from "@/registry/healing/blocks/settings-01/components/integration-settings"
 import { NotificationSettings } from "@/registry/healing/blocks/settings-01/components/notification-settings"
 import { SecuritySettings } from "@/registry/healing/blocks/settings-01/components/security-settings"
@@ -36,6 +37,8 @@ export default function Page() {
                 <NotificationSettings />
               ) : t === "Profile" ? (
                 <ProfileSettings />
+              ) : t === "Billing" ? (
+                <BillingSettings />
               ) : t === "Integrations" ? (
                 <IntegrationSettings />
               ) : t === "Security" ? (
