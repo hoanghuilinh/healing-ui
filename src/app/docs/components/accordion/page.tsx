@@ -84,7 +84,7 @@ export default function AccordionPage() {
   return (
     <ComponentDoc
       slug="accordion"
-      status="Aligned"
+      status="Stable"
       figmaNodeId="18842-532"
       description={
         <p>

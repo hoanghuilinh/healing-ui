@@ -4,10 +4,11 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 
 ## Đang chạy
 
-- Đang gộp chuỗi PR: #118 đến #163 đã merge; #164 Button group lên Stable gộp main, chờ CI.
+- Đang gộp chuỗi PR: #118 đến #164 đã merge; #165 Accordion lên Stable gộp main, chờ CI.
 
 ## Chuỗi đã xong
 
+- 17/12/2026: #164 Button group lên Stable.
 - 17/12/2026: #163 Segmented control lên Stable Aligned.
 - 17/12/2026: #162 Tabs lên Stable Aligned.
 - 17/12/2026: #161 Skeleton lên Stable Aligned.
