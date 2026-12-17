@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 17/12/2026
 
+- **Card** Stable (trang so Figma và code 4 hàng, Claude tự duyệt theo A13): thêm `CardHeaderMedia` (avatar cạnh tiêu đề), `CardAction wrap` (dưới 768 px nhóm nút xuống dòng riêng như Card header mobile), `CardCornerAction` (Figma showCornerAction); selected vẽ viền 2 px đè lên, thẻ không còn cao thêm khi chọn; thẻ brand kẻ header, footer màu bg-brand-solid_hover. Từ đây mọi thay đổi ghi ở đây.
 - **Accordion** Stable (trang so Figma và code 3 hàng, Claude tự duyệt theo A13): không đổi code. Từ đây mọi thay đổi ghi ở đây.
 - **Button group** Stable (trang so Figma và code 4 hàng, Claude tự duyệt theo A13): viền nhóm vẽ phía trong (cao 36, 40 như Figma, trước 38, 42); md icon đứng đầu đệm trái 12; ô số md rộng 44. Từ đây mọi thay đổi ghi ở đây.
 - **Segmented control** Stable (trang so Figma và code 3 hàng, Claude tự duyệt theo A13): không đổi code. Từ đây mọi thay đổi ghi ở đây.

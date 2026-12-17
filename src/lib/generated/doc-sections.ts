@@ -1098,6 +1098,18 @@ export const DOC_SECTIONS: readonly DocSection[] = [
   {
     "page": "Card",
     "href": "/docs/components/card",
+    "id": "header-mobile",
+    "title": "Header có avatar, nút, menu"
+  },
+  {
+    "page": "Card",
+    "href": "/docs/components/card",
+    "id": "corner-action",
+    "title": "Menu góc thẻ không header"
+  },
+  {
+    "page": "Card",
+    "href": "/docs/components/card",
     "id": "interactive",
     "title": "Bấm được và đang chọn"
   },

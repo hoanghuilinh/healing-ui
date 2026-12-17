@@ -137,3 +137,8 @@ Kinh nghiệm rút ra khi làm Healing UI (Figma sang code), để phiên sau kh
 - Component client đọc `React.Children` để nhận ra phần con theo kiểu (`child.type === X`) sẽ hỏng khi trang là Server Component: con truyền qua ranh giới RSC có thể là phần tử lười, không so được kiểu. Cách làm: phần con tự đăng ký (layout effect ghi vào ref của nhóm), nhóm lấy thứ tự theo DOM (`data-slot`). Ví dụ: `resizable.tsx`.
 - Hàm khai báo trong file "use client" (ví dụ helper tạo dữ liệu) không gọi được từ Server Component: nhận dữ liệu thuần (`{ from, to }`, `"faces"`) rồi tạo trong client. Ví dụ: `RatingScale` `options`.
 - Kéo chuột gọi hàm của context qua closure lúc bắt đầu kéo: tính theo vị trí bắt đầu (`resizeTo(start + tổng delta)`), không cộng dồn delta từng bước trên state cũ.
+
+## 17/12/2026: thêm mục "Lên Stable" thì nối, không ghi đè
+
+- Commit Accordion Stable ghi đè cả `docs/mapping/accordion.md` chỉ còn mục mới (mất phần đo, ánh xạ). Khi thêm mục cuối file dùng `>>` hoặc đọc rồi nối; trước commit xem `git diff --stat` cột xoá của file tài liệu: số dòng xoá lớn bất thường là dấu hiệu ghi đè.
+- Stroke Figma vẽ phía trong và thường không chiếm chỗ khi đổi trạng thái (selected 2 px): code vẽ bằng `::after` đè lên thay vì `border-2`, để thẻ không đổi cỡ.

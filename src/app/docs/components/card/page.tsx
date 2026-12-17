@@ -5,15 +5,18 @@ import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
 import { CARD_SHADCN_MAP } from "@/lib/shadcn-map"
+import { Avatar, AvatarFallback } from "@/registry/healing/ui/avatar"
 import { Badge } from "@/registry/healing/ui/badge"
 import { Button } from "@/registry/healing/ui/button"
 import {
   Card,
   CardAction,
   CardContent,
+  CardCornerAction,
   CardDescription,
   CardFooter,
   CardHeader,
+  CardHeaderMedia,
   CardHeading,
   CardTitle,
   type CardSize,
@@ -36,6 +39,7 @@ const CARD_PROPS = [
 
 const HEADER_PROPS = [["divider", "boolean: đường kẻ dưới header", "true"]] as const
 const TITLE_PROPS = [["level", "2 đến 6: cấp heading", "3"]] as const
+const ACTION_PROPS = [["wrap", "boolean: dưới tablet (768 px) nhóm nút xuống dòng riêng dưới tiêu đề", "false"]] as const
 const PART_PROPS = [["children, className", "nội dung, class thêm", "không có"]] as const
 
 const CODE = `import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardHeading, CardTitle } from "@/components/ui/card"
@@ -56,10 +60,13 @@ const CODE = `import { Card, CardContent, CardDescription, CardFooter, CardHeade
 
 const COMPOSITION = `Card
 ├── CardHeader
+│   ├── CardHeaderMedia (tuỳ chọn: Avatar + CardHeading)
 │   ├── CardHeading
 │   │   ├── CardTitle
 │   │   └── CardDescription
-│   └── CardAction
+│   ├── CardAction wrap (nhóm nút)
+│   └── CardAction (menu ⋮)
+├── CardCornerAction (thẻ không header)
 ├── CardContent
 └── CardFooter`
 
@@ -72,7 +79,7 @@ const COMPARE: readonly ComparisonItem[] = [
 function MoreMenu({ name }: { name: string }) {
   return (
     <Menu>
-      <MenuTrigger render={<IconButton size="sm" hierarchy="tertiary" icon={<DotsVerticalIcon />} accessibleLabel={`Thêm hành động cho ${name}`} />} />
+      <MenuTrigger render={<IconButton size="2xs" hierarchy="tertiary" icon={<DotsVerticalIcon />} accessibleLabel={`Thêm hành động cho ${name}`} />} />
       <MenuContent align="end">
         <MenuItem>
           <PencilIcon />
@@ -105,7 +112,7 @@ export default function CardPage() {
   return (
     <ComponentDoc
       slug="card"
-      status="Aligned"
+      status="Stable"
       figmaNodeId="16463-944"
       description={<p>Khung thẻ gom nội dung về một đối tượng (dự án, gói, chỉ số, widget): header, thân, footer chứa nút.</p>}
       usage={CODE}
@@ -172,6 +179,46 @@ export default function CardPage() {
             </div>
           </Section>
 
+          <Section level={3} id="header-mobile" title="Header có avatar, nút, menu" note="CardHeaderMedia đặt Avatar cạnh tiêu đề (cách 8). CardAction wrap: dưới tablet nhóm nút xuống dòng riêng, menu ⋮ vẫn cạnh tiêu đề (Figma Card header breakpoint mobile). Thu hẹp cửa sổ để xem.">
+            <Card>
+              <CardHeader>
+                <CardHeaderMedia>
+                  <Avatar size="xl" shape="rounded">
+                    <AvatarFallback>DA</AvatarFallback>
+                  </Avatar>
+                  <CardHeading>
+                    <div className="flex items-center gap-sm">
+                      <CardTitle>Dự án Alpha</CardTitle>
+                      <Badge size="sm">12 thành viên</Badge>
+                    </div>
+                    <CardDescription>Theo dõi tiến độ, người phụ trách và hạn chót của dự án.</CardDescription>
+                  </CardHeading>
+                </CardHeaderMedia>
+                <CardAction wrap>
+                  <Button hierarchy="secondary" size="sm">
+                    Xuất
+                  </Button>
+                  <Button size="sm">Thêm thành viên</Button>
+                </CardAction>
+                <CardAction>
+                  <MoreMenu name="Dự án Alpha" />
+                </CardAction>
+              </CardHeader>
+              <CardContent>Tiến độ 8 trên 12 việc; hạn chót thứ Sáu.</CardContent>
+            </Card>
+          </Section>
+
+          <Section level={3} id="corner-action" title="Menu góc thẻ không header" note="CardCornerAction (Figma showCornerAction): nút ⋮ ở góc phải, cách mép bằng padding dọc của header theo size.">
+            <div className="max-w-(--width-md)">
+              <Card>
+                <CardContent className="pr-[calc(var(--card-pad)+28px)]">Doanh thu tháng 12 tăng 18% so với tháng trước, cao nhất năm.</CardContent>
+                <CardCornerAction>
+                  <MoreMenu name="Doanh thu" />
+                </CardCornerAction>
+              </Card>
+            </div>
+          </Section>
+
           <Section level={3} id="interactive" title="Bấm được và đang chọn" note="interactive: liên kết trong CardTitle phủ cả thẻ, hover và focus theo variant. selected: viền border-brand 2 px.">
             <div className="grid gap-2xl tablet:grid-cols-2">
               <Card interactive>
@@ -200,7 +247,8 @@ export default function CardPage() {
         { name: "Card", rows: CARD_PROPS },
         { name: "CardHeader", rows: HEADER_PROPS },
         { name: "CardTitle", rows: TITLE_PROPS },
-        { name: "CardHeading, CardDescription, CardAction, CardContent, CardFooter", rows: PART_PROPS },
+        { name: "CardAction", rows: ACTION_PROPS },
+        { name: "CardHeaderMedia, CardHeading, CardDescription, CardCornerAction, CardContent, CardFooter", rows: PART_PROPS },
       ]}
       shadcnDiff={
         <>
@@ -215,8 +263,8 @@ export default function CardPage() {
           <li>Prop style của Figma là variant trong code (style là prop có sẵn của React).</li>
           <li>Figma mặc định xs (kéo từ Assets); code mặc định md, cỡ thường dùng.</li>
           <li>state hover, focused là trạng thái thật khi interactive; showHeader, showFooter là có hay không phần con.</li>
-          <li>showCornerAction (nút ⋮ cho thẻ không header) chưa thành phần con: đặt CardAction trong CardHeader không viền hoặc tự định vị.</li>
-          <li>Card header breakpoint mobile (nút xuống dưới tiêu đề) và avatar=true chưa làm; ghép bằng className.</li>
+          <li>showCornerAction là phần con CardCornerAction; Card header avatar=true là CardHeaderMedia bọc Avatar.</li>
+          <li>Card header breakpoint không phải prop: CardAction wrap tự xuống dòng dưới tablet (768 px) như bản mobile.</li>
         </>
       }
     />
