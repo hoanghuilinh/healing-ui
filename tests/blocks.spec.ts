@@ -279,3 +279,24 @@ test("block settings-01: tab Billing có thẻ gói giá, đổi thẻ mặc đ�
   await expect(table.getByRole("row")).toHaveCount(11)
   await expect(table.getByText("Failed")).toBeVisible()
 })
+
+test("block cta-01, cta-02: số đo Figma, theme brand chữ on-brand, mobile nút chính lên trên", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto("/view/cta-01")
+  const def = page.getByRole("region", { name: "Start your free trial", exact: true })
+  expect(Math.round((await def.boundingBox())!.height)).toBe(366)
+  expect(await def.getByRole("heading").evaluate((el) => getComputedStyle(el).fontSize)).toBe("36px")
+  const brand = page.getByRole("region", { name: "Start your free trial, brand" })
+  expect(await brand.evaluate((el) => getComputedStyle(el).backgroundColor)).not.toBe(await def.evaluate((el) => getComputedStyle(el).backgroundColor))
+  await page.goto("/view/cta-02")
+  const card = page.getByRole("region", { name: "Start your 30-day free trial", exact: true })
+  expect(Math.round((await card.boundingBox())!.height)).toBe(414)
+  await page.setViewportSize({ width: 393, height: 852 })
+  await page.goto("/view/cta-01")
+  const m = page.getByRole("region", { name: "Start your free trial", exact: true })
+  expect(Math.round((await m.boundingBox())!.height)).toBe(378)
+  const get = (await m.getByRole("link", { name: "Get started" }).boundingBox())!
+  const learn = (await m.getByRole("link", { name: "Learn more" }).boundingBox())!
+  expect(get.y).toBeLessThan(learn.y)
+  expect(Math.round(get.width)).toBe(361)
+})

@@ -1602,6 +1602,52 @@
       ]
     },
     {
+      "name": "cta-02",
+      "type": "registry:block",
+      "title": "CTA 02",
+      "description": "Section kêu gọi hành động theo Figma CTA section (card-horizontal): thẻ chữ trái, hai nút; theme default, brand.",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#cta-02",
+      "files": [
+        {
+          "path": "registry/healing/blocks/cta-02/page.tsx",
+          "type": "registry:page",
+          "target": "app/cta-02/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/cta-02/components/cta-card.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "cta-01",
+      "type": "registry:block",
+      "title": "CTA 01",
+      "description": "Section kêu gọi hành động theo Figma CTA section (simple-centered): tiêu đề, mô tả, hai nút; theme default, brand.",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#cta-01",
+      "files": [
+        {
+          "path": "registry/healing/blocks/cta-01/page.tsx",
+          "type": "registry:page",
+          "target": "app/cta-01/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/cta-01/components/cta-section.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "settings-01",
       "type": "registry:block",
       "title": "Settings 01",

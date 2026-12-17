@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 18/12/2026
 
+- **Blocks**: nhóm Marketing mới với `cta-01` (CTA chữ giữa) và `cta-02` (CTA dạng thẻ), mỗi block có theme default và brand.
 - **Blocks**: `settings-01` thêm tab Billing (thẻ gói giá, thẻ thanh toán, lịch sử hoá đơn); đủ 5 tab như Figma.
 - **Choice card**: thêm `layout="stacked"` (thẻ gói giá như Figma icon-card, badge góc phải thân thẻ) và `children` (giá, hàng link bấm được trong thẻ). Không đổi hành vi cũ.
 - **Blocks**: `settings-01` thêm tab Integrations (tìm app, Switch card bật tắt từng app).
