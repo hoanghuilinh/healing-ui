@@ -43,7 +43,7 @@ export default function ScrollAreaPage() {
   return (
     <ComponentDoc
       slug="scroll-area"
-      status="Aligned"
+      status="Stable"
       figmaNodeId="13845-91743"
       description={
         <p>

@@ -1,0 +1,46 @@
+{
+ "component": "Scroll area",
+ "figmaSet": "13845:91743",
+ "rows": [
+  {
+   "id": "default",
+   "label": "Rãnh default: sm, md, lg",
+   "note": "Đã sửa: rãnh đệm 8 hai đầu (thanh kéo bắt đầu ở 8 như Figma), viền trái vẽ phía trong nên thanh kéo 4 px nằm đúng giữa rãnh 12, 16, 20 (trước lệch nửa pixel, nhoè). Vị trí, cỡ khớp từng px. Lệch có chủ đích: thanh kéo code màu utility-neutral-500 (Figma border-secondary, dưới 3:1 với rãnh), theo dòng A11y của chính set (FB-70).",
+   "variants": [
+    {
+     "style": "default",
+     "size": "sm"
+    },
+    {
+     "style": "default",
+     "size": "md"
+    },
+    {
+     "style": "default",
+     "size": "lg"
+    }
+   ]
+  },
+  {
+   "id": "lighter",
+   "label": "Rãnh lighter: sm, md, lg",
+   "note": "Đã sửa: rãnh đệm 8 hai đầu (thanh kéo bắt đầu ở 8 như Figma), viền trái vẽ phía trong nên thanh kéo 4 px nằm đúng giữa rãnh 12, 16, 20 (trước lệch nửa pixel, nhoè). Vị trí, cỡ khớp từng px. Lệch có chủ đích: thanh kéo code màu utility-neutral-500 (Figma border-primary, dưới 3:1 với rãnh), theo dòng A11y của chính set (FB-70).",
+   "variants": [
+    {
+     "style": "lighter",
+     "size": "sm"
+    },
+    {
+     "style": "lighter",
+     "size": "md"
+    },
+    {
+     "style": "lighter",
+     "size": "lg"
+    }
+   ]
+  }
+ ],
+ "effects": [],
+ "questions": []
+}
