@@ -8224,6 +8224,66 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Chọn nhiều"
   },
   {
+    "page": "Video player",
+    "href": "/docs/components/video-player",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Video player",
+    "href": "/docs/components/video-player",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Video player",
+    "href": "/docs/components/video-player",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Video player",
+    "href": "/docs/components/video-player",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Video player",
+    "href": "/docs/components/video-player",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Video player",
+    "href": "/docs/components/video-player",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Video player",
+    "href": "/docs/components/video-player",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Video player",
+    "href": "/docs/components/video-player",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Video player",
+    "href": "/docs/components/video-player",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Video player",
+    "href": "/docs/components/video-player",
+    "id": "size",
+    "title": "Size"
+  },
+  {
     "page": "Wheel picker",
     "href": "/docs/components/wheel-picker",
     "id": "installation",

@@ -215,6 +215,10 @@ const SAMPLES: Record<string, { name: string; jsx: string }> = {
     name: "List, ListItem, ListItemContent, ListItemTitle",
     jsx: '<List><ListItem render={<a href="#" />}><ListItemContent><ListItemTitle>Mục</ListItemTitle></ListItemContent></ListItem></List>',
   },
+  "video-player": {
+    name: "VideoPlayer",
+    jsx: '<VideoPlayer label="Video" src="/video.webm" size="sm" />',
+  },
   "wheel-picker": {
     name: "WheelPicker, WheelPickerColumn",
     jsx: '<WheelPicker aria-label="Time"><WheelPickerColumn aria-label="Hour" options={["1", "2"]} /></WheelPicker>',
