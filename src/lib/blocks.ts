@@ -166,6 +166,14 @@ export const BLOCKS: readonly Block[] = [
     figma: "1365:198734",
     files: ["registry/healing/blocks/cta-02/page.tsx", "registry/healing/blocks/cta-02/components/cta-card.tsx"],
   },
+  {
+    name: "faq-01",
+    title: "FAQ 01",
+    description: "Section hỏi đáp: tiêu đề giữa, 6 câu hỏi mở đóng (cộng, trừ), thẻ liên hệ có avatar và nút Get in touch; theme default và brand.",
+    category: "marketing",
+    figma: "1360:3728",
+    files: ["registry/healing/blocks/faq-01/page.tsx", "registry/healing/blocks/faq-01/components/faq-section.tsx"],
+  },
 ]
 
 /** Trang xem riêng của mọi block (test a11y, ảnh chụp). */

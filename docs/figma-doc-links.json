@@ -110,6 +110,7 @@
     { "id": "1269:1186", "name": "Forgot password page", "path": "/blocks" },
     { "id": "1269:2058", "name": "Email verification page", "path": "/blocks" },
     { "id": "1365:198734", "name": "CTA section", "path": "/blocks" },
+    { "id": "1360:3728", "name": "FAQ section", "path": "/blocks" },
     { "id": "1607:263544", "name": "404 section", "path": "/blocks" },
     { "id": "19136:1355", "name": "App shell", "path": "/blocks" },
     { "id": "19135:9225", "name": "App header", "path": "/blocks" },
