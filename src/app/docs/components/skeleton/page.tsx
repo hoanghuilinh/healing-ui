@@ -41,7 +41,7 @@ export default function SkeletonPage() {
   return (
     <ComponentDoc
       slug="skeleton"
-      status="Aligned"
+      status="Stable"
       figmaNodeId="15674-50"
       description={
         <p>

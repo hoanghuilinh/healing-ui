@@ -1,0 +1,102 @@
+{
+ "component": "Skeleton",
+ "figmaSet": "15674:50",
+ "rows": [
+  {
+   "id": "line",
+   "label": "line, sm md lg",
+   "note": "Khớp từng px (sai khác màu tối đa 4/255): cỡ, bo góc và màu bg-tertiary. Trang so tắt nhấp nháy để ảnh đứng yên.",
+   "variants": [
+    {
+     "shape": "line",
+     "size": "sm"
+    },
+    {
+     "shape": "line",
+     "size": "md"
+    },
+    {
+     "shape": "line",
+     "size": "lg"
+    }
+   ]
+  },
+  {
+   "id": "circle",
+   "label": "circle, sm md lg",
+   "note": "Khớp từng px (sai khác màu tối đa 4/255): cỡ, bo góc và màu bg-tertiary. Trang so tắt nhấp nháy để ảnh đứng yên.",
+   "variants": [
+    {
+     "shape": "circle",
+     "size": "sm"
+    },
+    {
+     "shape": "circle",
+     "size": "md"
+    },
+    {
+     "shape": "circle",
+     "size": "lg"
+    }
+   ]
+  },
+  {
+   "id": "rectangle",
+   "label": "rectangle, sm md lg",
+   "note": "Khớp từng px (sai khác màu tối đa 4/255): cỡ, bo góc và màu bg-tertiary. Trang so tắt nhấp nháy để ảnh đứng yên.",
+   "variants": [
+    {
+     "shape": "rectangle",
+     "size": "sm"
+    },
+    {
+     "shape": "rectangle",
+     "size": "md"
+    },
+    {
+     "shape": "rectangle",
+     "size": "lg"
+    }
+   ]
+  },
+  {
+   "id": "square",
+   "label": "square, sm md lg",
+   "note": "Khớp từng px (sai khác màu tối đa 4/255): cỡ, bo góc và màu bg-tertiary. Trang so tắt nhấp nháy để ảnh đứng yên.",
+   "variants": [
+    {
+     "shape": "square",
+     "size": "sm"
+    },
+    {
+     "shape": "square",
+     "size": "md"
+    },
+    {
+     "shape": "square",
+     "size": "lg"
+    }
+   ]
+  },
+  {
+   "id": "pill",
+   "label": "pill, sm md lg",
+   "note": "Khớp từng px (sai khác màu tối đa 4/255): cỡ, bo góc và màu bg-tertiary. Trang so tắt nhấp nháy để ảnh đứng yên.",
+   "variants": [
+    {
+     "shape": "pill",
+     "size": "sm"
+    },
+    {
+     "shape": "pill",
+     "size": "md"
+    },
+    {
+     "shape": "pill",
+     "size": "lg"
+    }
+   ]
+  }
+ ],
+ "questions": []
+}

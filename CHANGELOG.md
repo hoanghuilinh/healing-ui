@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 17/12/2026
 
+- **Skeleton** Stable (trang so Figma và code: Skeleton 5 hàng, Skeleton text 4 hàng, khớp từng px, Claude tự duyệt theo A13): không đổi code. Từ đây mọi thay đổi ghi ở đây.
 - **Alert** Stable (trang so Figma và code 14 hàng, Claude tự duyệt theo A13): viền vẽ phía trong như Figma (floating stroke cao 108, full-width 64 và 60, trước cao hơn 1 đến 2 px); lighter full-width bỏ đường kẻ; full-width stroke icon cách chữ 16. Từ đây mọi thay đổi ghi ở đây.
 - **Progress** Stable (trang so Figma và code thanh 4 hàng, vòng 3 hàng, Claude tự duyệt theo A13): sửa vòng circle, half-circle to bằng khung như Figma (trước đó nhỏ hơn một độ dày nét, ví dụ xs 144 thay vì 160); nửa vòng thấp hơn (lg 154). Figma CS-118 sửa cung nửa vòng. Từ đây mọi thay đổi ghi ở đây.
 - **Toggle group** Stable (trang so Figma và code 2 hàng, Claude tự duyệt theo A13): không đổi code; Figma CS-117 sửa màu icon nút bật. Từ đây mọi thay đổi ghi ở đây.

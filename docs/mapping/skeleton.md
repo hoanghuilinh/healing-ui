@@ -21,3 +21,7 @@
 - square lg bo 14 px không có token radius (6, 10 là radius-sm, radius-lg): code ghi `rounded-[14px]` theo Figma.
 - Thẻ là `span` (block) thay `div` như shadcn: đặt được trong đoạn văn, nút mà không sai HTML.
 - Nhấp nháy dùng `animate-pulse` của Tailwind (2 giây một nhịp), chỉ khi `motion-safe`.
+
+## Lên Stable (17/12/2026)
+
+Trang so Figma và code: Skeleton 5 hàng https://claude.ai/artifact/Vv4aSYHkka23Sd6S4QqCyj, Skeleton text 4 hàng https://claude.ai/artifact/EDmHouhsLqu6U3VLkcE6HZ. Khớp từng px (sai khác màu tối đa 4/255), không đổi code. Trang so tắt nhấp nháy để ảnh đứng yên. Claude tự duyệt theo A13.
