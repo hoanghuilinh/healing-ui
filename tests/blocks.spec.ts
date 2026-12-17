@@ -360,3 +360,23 @@ test("block metrics-01: số đo Figma, 4 cột desktop, mobile xếp dọc vạ
   const m = page.getByRole("region", { name: "Build something great", exact: true })
   expect(Math.round((await m.boundingBox())!.height)).toBe(910)
 })
+
+test("block header-01, header-02: số đo Figma, h1, mobile nút chính lên trên, ô tìm 320", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto("/view/header-01")
+  const sec = page.getByRole("region", { name: "Page header", exact: true })
+  expect(Math.round((await sec.boundingBox())!.height)).toBe(438)
+  expect(await sec.getByRole("heading", { level: 1 }).evaluate((el) => getComputedStyle(el).fontSize)).toBe("48px")
+  await page.goto("/view/header-02")
+  const s2 = page.getByRole("region", { name: "Page header", exact: true })
+  expect(Math.round((await s2.boundingBox())!.height)).toBe(438)
+  const search = (await s2.getByRole("search").boundingBox())!
+  expect([Math.round(search.width), Math.round(search.height)]).toEqual([320, 48])
+  await page.setViewportSize({ width: 393, height: 852 })
+  await page.goto("/view/header-01")
+  const m = page.getByRole("region", { name: "Page header", exact: true })
+  expect(Math.round((await m.boundingBox())!.height)).toBe(416)
+  const get = (await m.getByRole("link", { name: "Get started" }).boundingBox())!
+  const chat = (await m.getByRole("link", { name: "Chat to sales" }).boundingBox())!
+  expect(get.y).toBeLessThan(chat.y)
+})

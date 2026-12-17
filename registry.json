@@ -3027,6 +3027,55 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "header-01",
+      "type": "registry:block",
+      "title": "Header 01",
+      "description": "Phần đầu trang con theo Figma Header section (center, buttons): subheading, h1, mô tả, hai nút; theme default, brand.",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#header-01",
+      "files": [
+        {
+          "path": "registry/healing/blocks/header-01/page.tsx",
+          "type": "registry:page",
+          "target": "app/header-01/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/header-01/components/header-section.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "header-02",
+      "type": "registry:block",
+      "title": "Header 02",
+      "description": "Phần đầu trang con theo Figma Header section (left, search-bar): subheading, h1, mô tả, ô tìm; theme default, brand.",
+      "dependencies": [
+        "@healing-icons/react"
+      ],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/input-group"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#header-02",
+      "files": [
+        {
+          "path": "registry/healing/blocks/header-02/page.tsx",
+          "type": "registry:page",
+          "target": "app/header-02/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/header-02/components/header-section.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }
