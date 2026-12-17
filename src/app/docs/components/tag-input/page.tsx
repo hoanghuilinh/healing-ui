@@ -3,7 +3,7 @@ import type { Metadata } from "next"
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
-import { TagInputEmailDemo } from "@/components/TagInputDemos"
+import { TagInputEmailDemo, TagInputMultiLineDemo } from "@/components/TagInputDemos"
 import { TAG_INPUT_SHADCN_MAP } from "@/lib/shadcn-map"
 import { Field, FieldDescription, FieldLabel } from "@/registry/healing/ui/field"
 import { TagInput } from "@/registry/healing/ui/tag-input"
@@ -13,6 +13,7 @@ export const metadata: Metadata = { title: "Tag input" }
 const PROPS = [
   ["value, defaultValue, onValueChange", "các thẻ (string[])", "[]"],
   ["size", "xs · sm · md · lg: ô cao tối thiểu 32, 36, 40, 44; thẻ 20, 24, 28, 28", "md"],
+  ["layout", "single-line · multi-line (ô cao 112, 128 theo size sm, md; kéo giãn dọc; trailing ở góc trên)", "single-line"],
   ["variant", "inner (thẻ trong ô) · outer (thẻ dưới ô)", "inner"],
   ["validate", "(tag) => boolean; false thì thẻ hiện lỗi", ""],
   ["allowDuplicates", "cho thêm thẻ trùng", "false"],
@@ -92,6 +93,10 @@ export default function TagInputPage() {
             </Field>
           </Section>
 
+          <Section level={3} id="multi-line" title="Multi-line" note="Figma layout multi-line: ô cao tối thiểu 128 (sm 112), đệm 12, thẻ chảy từ trên xuống, kéo góc dưới phải để giãn dọc. Bộ đếm đặt ở FieldDescription aside.">
+            <TagInputMultiLineDemo />
+          </Section>
+
           <Section level={3} id="invalid" title="Kiểm giá trị" note="validate trả false thì thẻ lỗi (viền, nền, chữ lỗi, icon cảnh báo); Field invalid và dòng lỗi nêu số thẻ sai.">
             <TagInputEmailDemo />
           </Section>
@@ -111,7 +116,7 @@ export default function TagInputPage() {
       figmaDiff={
         <>
           <li>Ô nhập là textbox, không phải combobox như Figma [A11y] ghi: chưa có danh sách gợi ý. Cần gợi ý thì dùng Combobox multiple.</li>
-          <li>Layout multi-line (ô cao, góc kéo giãn, đếm ký tự) chưa làm; nhãn, gợi ý, lỗi là Field bên ngoài như Input.</li>
+          <li>Layout multi-line: góc kéo giãn là góc resize của trình duyệt (không vẽ icon riêng); bộ đếm đếm số thẻ so với max qua FieldDescription aside, không đếm ký tự như mẫu Figma &quot;0/500&quot;. Nhãn, gợi ý, lỗi là Field bên ngoài như Input.</li>
           <li>style outer: dòng gợi ý Field đặt sau ô thì nằm dưới thẻ (Figma đặt giữa ô và thẻ).</li>
         </>
       }

@@ -5,7 +5,7 @@ Claude tự duyệt theo A13 (17/12/2026). Nguồn: Figma Tag input 16820:2661; 
 | Figma | Code | Ghi chú |
 |---|---|---|
 | layout single-line | `TagInput` | Giống |
-| layout multi-line (resize, mô tả, đếm ký tự) | chưa làm | Để sau |
+| layout multi-line (resize, mô tả, đếm ký tự) | `layout="multi-line"`; bộ đếm qua FieldDescription aside | Thêm 17/12/2026 (A13): đếm số thẻ so với max; góc kéo là resize của trình duyệt |
 | style inner · outer | `variant` | Giống |
 | size xs · sm · md · lg (32, 36, 40, 44) | `size` (mặc định md) | Như Input mặc định md |
 | invalid + thẻ lỗi mẫu | `invalid` (cả ô) + `validate` (từng thẻ) | Thêm: thẻ sai tự lỗi |

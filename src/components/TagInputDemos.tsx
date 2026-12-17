@@ -23,3 +23,16 @@ export function TagInputEmailDemo() {
     </Field>
   )
 }
+
+/** Layout multi-line: ô cao, kéo giãn dọc; bộ đếm số thẻ ở FieldDescription aside. */
+export function TagInputMultiLineDemo() {
+  const [tags, setTags] = React.useState(["an@healing.vn", "binh@healing.vn", "chi@healing.vn"])
+  const max = 10
+  return (
+    <Field className="max-w-100">
+      <FieldLabel>Người nhận</FieldLabel>
+      <TagInput layout="multi-line" size="md" value={tags} onValueChange={setTags} max={max} placeholder="Nhập email rồi Enter" />
+      <FieldDescription aside={`${tags.length}/${max}`}>Mỗi lần mời tối đa {max} người.</FieldDescription>
+    </Field>
+  )
+}

@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 17/12/2026
 
+- **Tag input** (Aligned, thêm không phá API, Claude tự duyệt theo A13): `layout="multi-line"` theo Figma: ô cao tối thiểu 112, 128 (size sm, md), đệm 12, thẻ chảy từ trên, trailing ở góc trên phải, kéo giãn dọc; bộ đếm số thẻ đặt bằng FieldDescription aside.
 - **Tour** (Aligned, Claude tự duyệt theo A13): thêm `spotlight`, `spotlightPadding` (lớp phủ bg-overlay 70% chừa sáng phần tử đích, chỉ để nhìn, không chặn chuột). Sửa lỗi: sang bước mới khung vẫn neo vào phần tử của bước 1.
 - **Carousel** (Aligned, thêm không phá API, Claude tự duyệt theo A13): `orientation="vertical"` (như shadcn; nút trên, dưới; phím ↑ ↓) và `autoPlay` (true là 5 giây, hoặc số mili giây) kèm `CarouselPlayPause` theo APG Auto-rotating carousel: dừng khi rê chuột, focus vào trong; aria-live off khi đang chạy; không tự chạy khi giảm chuyển động. `labels` thêm `play`, `pause`.
 - **Button, Icon button** (Stable, thêm không phá API): `hierarchy="tactile"` (Figma Tactile button, Tactile icon button gộp theo bảng mapping, Claude tự duyệt theo A13): viên thuốc hoặc tròn, thân gradient 3 điểm, đốm sáng to dần khi hover, gờ đáy 2 px lún còn 1 px khi nhấn, bóng Tactile; `tone` thêm `neutral`, `success` (chỉ cho tactile), map sang `data-tactile-tone` brand, gray, green, red (token 4.6 Tactile có sẵn). `TACTILE_TONE`, type `TactileTone` xuất từ button-variants.
