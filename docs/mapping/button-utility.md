@@ -24,3 +24,9 @@
 
 - Tách khỏi Icon button (bảng mapping mục Trùng ghi "cần xem sâu"): thang cỡ 20, 24 dưới control, chỉ ba hierarchy, bo 6 cố định. Cùng vai trò button, nên dựng trên IconButton để chung màu, focus, tooltip.
 - Mặc định size 2xs thay vì 4xs: Figma ghi "thường dùng 2xs"; 4xs dưới vùng bấm 24 px.
+
+## Lên Stable (17/12/2026)
+
+Claude tự duyệt theo A13. Trang so Figma và code (3 hierarchy × 4 cỡ, hover, focused, disabled): https://claude.ai/artifact/BZ1jjucKPWbbm3Pk5SaAsZ
+- Khớp từng pixel, không đổi code.
+- Help icon (Figma 1054:13, icon 16 không khung): giữ ghép ButtonUtility 4xs tertiary + Tooltip để có vòng focus và vùng bấm 24.

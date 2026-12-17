@@ -27,3 +27,11 @@ test("button utility: toolbar, tooltip khi focus", async ({ page }) => {
   await expect(page.getByRole("tooltip")).toHaveText("In đậm")
   await expect(page.getByRole("button", { name: "Xoá (secondary, khoá)" })).toBeDisabled()
 })
+
+test("button utility: icon 16 ở 4xs, 3xs, 2xs (Figma)", async ({ page }) => {
+  await page.goto(PAGE)
+  for (const size of ["4xs", "3xs", "2xs"]) {
+    const icon = page.getByRole("button", { name: `Sao chép (${size})` }).locator("svg")
+    expect((await icon.boundingBox())!.width).toBe(16)
+  }
+})

@@ -54,7 +54,7 @@ export default function ButtonUtilityPage() {
   return (
     <ComponentDoc
       slug="button-utility"
-      status="Aligned"
+      status="Stable"
       figmaNodeId="8003-526508"
       description={
         <p>

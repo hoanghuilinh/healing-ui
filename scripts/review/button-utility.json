@@ -1,0 +1,167 @@
+{
+ "component": "Button utility",
+ "figmaSet": "8003:526508",
+ "hoverSelector": "[data-slot=button-utility]",
+ "swap": {
+  "prop": "icon",
+  "key": "460e43355ae706fe0535c1234cf4e2c955372529"
+ },
+ "rows": [
+  {
+   "id": "secondary",
+   "label": "secondary: 4xs, 3xs, 2xs, xs",
+   "note": "Khớp từng pixel: cỡ 20, 24, 28, 32; icon 16 (xs 20); bo 6.",
+   "variants": [
+    {
+     "size": "4xs",
+     "hierarchy": "secondary",
+     "state": "default"
+    },
+    {
+     "size": "3xs",
+     "hierarchy": "secondary",
+     "state": "default"
+    },
+    {
+     "size": "2xs",
+     "hierarchy": "secondary",
+     "state": "default"
+    },
+    {
+     "size": "xs",
+     "hierarchy": "secondary",
+     "state": "default"
+    }
+   ]
+  },
+  {
+   "id": "tertiary",
+   "label": "tertiary: 4xs, 3xs, 2xs, xs",
+   "note": "Khớp từng pixel.",
+   "variants": [
+    {
+     "size": "4xs",
+     "hierarchy": "tertiary",
+     "state": "default"
+    },
+    {
+     "size": "3xs",
+     "hierarchy": "tertiary",
+     "state": "default"
+    },
+    {
+     "size": "2xs",
+     "hierarchy": "tertiary",
+     "state": "default"
+    },
+    {
+     "size": "xs",
+     "hierarchy": "tertiary",
+     "state": "default"
+    }
+   ]
+  },
+  {
+   "id": "elevated",
+   "label": "elevated: 4xs, 3xs, 2xs, xs",
+   "note": "Khớp từng pixel (viền và bóng).",
+   "variants": [
+    {
+     "size": "4xs",
+     "hierarchy": "elevated",
+     "state": "default"
+    },
+    {
+     "size": "3xs",
+     "hierarchy": "elevated",
+     "state": "default"
+    },
+    {
+     "size": "2xs",
+     "hierarchy": "elevated",
+     "state": "default"
+    },
+    {
+     "size": "xs",
+     "hierarchy": "elevated",
+     "state": "default"
+    }
+   ]
+  },
+  {
+   "id": "hover",
+   "label": "hover: secondary, tertiary, elevated (2xs)",
+   "note": "Khớp nền và viền; Figma có con trỏ chuột và bóng của tooltip phía trên (chỉ là hình minh hoạ). Icon đậm hơn Figma khoảng 3% do khử răng cưa.",
+   "hover": true,
+   "variants": [
+    {
+     "size": "2xs",
+     "hierarchy": "secondary",
+     "state": "hover"
+    },
+    {
+     "size": "2xs",
+     "hierarchy": "tertiary",
+     "state": "hover"
+    },
+    {
+     "size": "2xs",
+     "hierarchy": "elevated",
+     "state": "hover"
+    }
+   ]
+  },
+  {
+   "id": "focused",
+   "label": "focused: secondary, tertiary, elevated (2xs)",
+   "note": "Khớp vòng focus.",
+   "focus": true,
+   "variants": [
+    {
+     "size": "2xs",
+     "hierarchy": "secondary",
+     "state": "focused"
+    },
+    {
+     "size": "2xs",
+     "hierarchy": "tertiary",
+     "state": "focused"
+    },
+    {
+     "size": "2xs",
+     "hierarchy": "elevated",
+     "state": "focused"
+    }
+   ]
+  },
+  {
+   "id": "disabled",
+   "label": "disabled: secondary, tertiary, elevated (2xs)",
+   "note": "Khớp.",
+   "variants": [
+    {
+     "size": "2xs",
+     "hierarchy": "secondary",
+     "state": "disabled"
+    },
+    {
+     "size": "2xs",
+     "hierarchy": "tertiary",
+     "state": "disabled"
+    },
+    {
+     "size": "2xs",
+     "hierarchy": "elevated",
+     "state": "disabled"
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "help-icon",
+   "label": "Help icon (Figma 1054:13, icon 16 không khung)",
+   "note": "Code ghép ButtonUtility 4xs tertiary (khung 20, icon 16, vùng bấm mở rộng 24) + Tooltip, để có vòng focus và vùng bấm đủ lớn; icon nhìn như Figma vì nền tertiary trong suốt. Giữ có chủ đích."
+  }
+ ]
+}
