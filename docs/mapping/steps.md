@@ -38,3 +38,7 @@ Claude tự duyệt theo A13. Trang so Figma và code (12 hàng, đủ 6 layout)
 - Sửa: số đo theo Figma (khoảng cách rail, đệm chữ, đường nối inline dài 144, minimal nối dài 50/52, line viền 4 px).
 - Thêm prop connected (minimal không nối, kèm chữ Bước n trên N) và progressLabel.
 - Giữ: cụm minimal không nối căn giữa thật (Figma lệch trái trong khung 320); đường nối Figma vẽ cao hơn 1 px do vector.
+
+## Set con trong Figma (17/12/2026)
+
+Step 1138:1954 là `Step`; Step icon 1138:23 và Step connector 18285:1552 do `Step` và `Steps` tự vẽ theo `indicator`, `layout`, `connected`, không tách component (người dùng không ghép tay). Figma CS-143 thêm dòng `Code:` cho cả ba set.
