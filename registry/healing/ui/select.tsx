@@ -66,12 +66,12 @@ const selectTriggerVariants = cva(
 )
 
 /** Ô bấm mở menu: giá trị (SelectValue), icon lỗi khi Field lỗi, mũi tên xuống. Rộng 100% khung cha. */
-// Figma Inline select (14485:92421): trong câu văn, tiêu đề; không khung, chữ text-primary, chevron 16.
-// sm cao 20 Text sm, icon 16; md cao 24 Text md, icon 20. focused: vòng focus-ring; mở: chevron fg-brand-primary.
+// Figma Inline select (14485:92421): trong câu văn, tiêu đề; không khung, chữ text-primary, chevron 16 (sm) hoặc 20 (md).
+// sm cao 20 Text sm, icon 16; md cao 24 Text md, icon 20. focused: vòng focus-ring góc vuông; mở: chevron quay lên, giữ fg-quaternary.
 const INLINE_BASE = [
-  "inline-flex w-auto min-w-0 cursor-pointer items-center gap-xxs rounded-xs text-left text-primary outline-none select-none",
+  "inline-flex w-auto min-w-0 cursor-pointer items-center gap-xxs text-left text-primary outline-none select-none",
   "focus-visible:bg-primary focus-visible:shadow-focus-ring",
-  "hover:[&_[data-slot=select-icon]]:text-fg-quaternary-hover data-popup-open:[&_[data-slot=select-icon]]:text-fg-brand-primary",
+  "hover:[&_[data-slot=select-icon]]:text-fg-quaternary-hover data-popup-open:[&_[data-slot=select-icon]]:rotate-180",
   "data-disabled:cursor-not-allowed data-disabled:opacity-50 data-disabled:[&_[data-slot=select-value]]:text-placeholder",
   "[&_[data-slot=select-value]]:flex-none [&_[data-slot=select-value]_svg]:text-fg-quaternary [&>svg]:shrink-0 [&>svg]:text-fg-quaternary",
 ]
@@ -140,7 +140,11 @@ function SelectTrigger({ className, children, variant = "default", ...props }: S
         data-slot="select-icon"
         className={cn(
           "flex shrink-0 text-fg-quaternary",
-          variant === "compact" ? "" : size === "lg" && variant === "default" ? "[&_svg]:size-5" : "[&_svg]:size-4"
+          variant === "compact"
+            ? ""
+            : (size === "lg" && variant === "default") || (variant === "inline" && (size === "md" || size === "lg"))
+              ? "[&_svg]:size-5"
+              : "[&_svg]:size-4"
         )}
       >
         <ChevronDownIcon aria-hidden="true" />

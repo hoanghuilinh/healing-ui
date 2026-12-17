@@ -126,7 +126,7 @@ export default function SelectPage() {
           <Section level={3} id="groups" title="Nhóm, icon trong ô, dòng khoá" note="SelectGroup, SelectLabel, SelectSeparator; icon đặt trước SelectValue; dòng disabled mờ 50%.">
             <GroupsExample />
           </Section>
-          <Section level={3} id="inline" title="Inline select" note="variant inline (Figma Inline select): trong câu văn, tiêu đề; không khung, chevron 16. size sm cao 20 Text sm, md cao 24 Text md. Tên đọc ghép chữ dẫn và giá trị bằng aria-labelledby.">
+          <Section level={3} id="inline" title="Inline select" note="variant inline (Figma Inline select): trong câu văn, tiêu đề; không khung, chevron 16 (sm) hoặc 20 (md). size sm cao 20 Text sm, md cao 24 Text md. Tên đọc ghép chữ dẫn và giá trị bằng aria-labelledby.">
             <InlineExample />
           </Section>
           <Section level={3} id="compact" title="Compact select" note="variant compact (Figma Compact select): ô thu gọn chỉ icon (type icon) hoặc chữ ngắn (type basic); xs 32, sm 36, md 40; lỗi chỉ đổi viền, chữ lỗi đặt ở ô cha. Chỉ có icon thì bắt buộc aria-label.">
