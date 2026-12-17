@@ -365,7 +365,7 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 | 7 | Treemap | [17072:2906](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17072-2906) | registry/healing/ui/treemap.tsx | Chưa | Chưa | Chưa | Planned |  |
 | 7 | Histogram | [17070:3379](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17070-3379) | registry/healing/ui/histogram.tsx | Chưa | Chưa | Chưa | Planned |  |
 | 7 | Box plot | [17070:3706](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17070-3706) | registry/healing/ui/box-plot.tsx | Chưa | Chưa | Chưa | Planned |  |
-| 7 | Meter | [17072:2931](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17072-2931) | registry/healing/ui/meter.tsx | Xong ([bảng](mapping/meter.md)) | Xong (CS-100: dòng Code) | Xong | Aligned | Base UI Meter + cung SVG; zones là prop; thanh ngang chưa làm |
+| 7 | Meter | [17072:2931](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17072-2931) | registry/healing/ui/meter.tsx | Xong ([bảng](mapping/meter.md)) | Xong (CS-100: dòng Code) | Xong | Stable | Base UI Meter + cung SVG; zones là prop; thanh ngang chưa làm; trang so https://claude.ai/artifact/5QhwDw8TZ8oPHYEvQ5NZ74 |
 | 7 | Candlestick chart | [17073:3229](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17073-3229) | registry/healing/ui/candlestick-chart.tsx | Chưa | Chưa | Chưa | Planned |  |
 | 7 | Sankey chart | [17074:2873](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17074-2873) | registry/healing/ui/sankey-chart.tsx | Chưa | Chưa | Chưa | Planned |  |
 | 7 | Map chart | [17076:2905](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17076-2905) | registry/healing/ui/map-chart.tsx | Chưa | Chưa | Chưa | Planned |  |

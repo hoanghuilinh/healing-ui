@@ -49,7 +49,7 @@ export default function MeterPage() {
   return (
     <ComponentDoc
       slug="meter"
-      status="Aligned"
+      status="Stable"
       figmaNodeId="17072-2931"
       description={
         <p>

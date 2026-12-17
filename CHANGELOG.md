@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 17/12/2026
 
+- **Meter** Stable (trang so Figma và code 4 hàng, Claude tự duyệt theo A13): vạch chỉ giá trị đủ cỡ, viền trắng phía ngoài như Figma; FB-77 (vạch mục tiêu single trong Figma lệch khỏi cung). Từ đây mọi thay đổi ghi ở đây.
 - **Code block** Stable (trang so Figma và code 3 kiểu, Claude tự duyệt theo A13): nút chép nổi góc phải; Xem thêm đè lên phần che mờ, chỉ chữ mờ; thẻ mã vertical viền ngoài, bóng lg; CodeBlockTabs thêm `expandLabel`, `collapseLabel` (thêm mới). Từ đây mọi thay đổi ghi ở đây.
 - **Table** Stable (trang so ô dữ liệu và ô tiêu đề, Claude tự duyệt theo A13): checkbox trong bảng cỡ 20 cách chữ 12; kẻ dưới vẽ phía trong (ô không dư 1 px); kiểu divider tô hàng tiêu đề bg-secondary. Từ đây mọi thay đổi ghi ở đây.
 - **Steps** Stable (trang so Figma và code 12 hàng, Claude tự duyệt theo A13): số đo khoảng cách theo Figma; thêm prop `connected` (minimal không nối, hiện chữ tiến độ) và `progressLabel` (thêm mới, không phá vỡ). Từ đây mọi thay đổi ghi ở đây.

@@ -22,10 +22,27 @@ type MeterZone = {
 }
 
 // Số đo Figma: cung rộng 160, 240, 320 (đường giữa nét bán kính 74, 112, 150), nét 12, 16, 20; khung 202, 266, 332.
-const GEO: Record<MeterSize, { w: number; h: number; r: number; sw: number; label: string; value: string }> = {
+const GEO: Record<
+  MeterSize,
+  { w: number; h: number; r: number; sw: number; label: string; value: string }
+> = {
   xs: { w: 202, h: 108, r: 74, sw: 12, label: "text-xs", value: "text-xl" },
-  md: { w: 266, h: 150, r: 112, sw: 16, label: "text-sm", value: "text-display-xs" },
-  xl: { w: 332, h: 192, r: 150, sw: 20, label: "text-sm", value: "text-display-sm" },
+  md: {
+    w: 266,
+    h: 150,
+    r: 112,
+    sw: 16,
+    label: "text-sm",
+    value: "text-display-xs",
+  },
+  xl: {
+    w: 332,
+    h: 192,
+    r: 150,
+    sw: 20,
+    label: "text-sm",
+    value: "text-display-sm",
+  },
 }
 
 const TONE: Record<MeterTone, string> = {
@@ -84,7 +101,8 @@ function Meter({
   const g = GEO[size]
   const cx = g.w / 2
   const cy = g.h - g.sw / 2
-  const frac = (v: number) => Math.min(1, Math.max(0, (v - min) / (max - min || 1)))
+  const frac = (v: number) =>
+    Math.min(1, Math.max(0, (v - min) / (max - min || 1)))
   // Góc: min ở bên trái (180°), max ở bên phải (0°).
   const point = (f: number, radius: number) => {
     const a = Math.PI * (1 - f)
@@ -96,7 +114,13 @@ function Meter({
     return `M ${x0.toFixed(2)} ${y0.toFixed(2)} A ${g.r} ${g.r} 0 0 1 ${x1.toFixed(2)} ${y1.toFixed(2)}`
   }
   const gapF = GAP / (Math.PI * g.r)
-  const radial = (f: number, length: number, width: number, cls: string, key: string) => {
+  const radial = (
+    f: number,
+    length: number,
+    width: number,
+    cls: string,
+    key: string
+  ) => {
     const deg = 90 - 180 * (1 - f) // xoay vạch dọc theo bán kính
     const [x, y] = point(f, g.r)
     return (
@@ -116,7 +140,9 @@ function Meter({
   const current = zones.find((z) => value <= z.to) ?? zones[zones.length - 1]
   // Nhãn hai đầu (single): theo format nếu có, không thì phần trăm như giá trị mặc định của Base UI.
   const scale = (n: number) =>
-    format ? new Intl.NumberFormat(undefined, format).format(n) : new Intl.NumberFormat(undefined, { style: "percent" }).format(frac(n))
+    format
+      ? new Intl.NumberFormat(undefined, format).format(n)
+      : new Intl.NumberFormat(undefined, { style: "percent" }).format(frac(n))
 
   return (
     <MeterPrimitive.Root
@@ -131,40 +157,82 @@ function Meter({
         getAriaValueText ??
         ((formatted) => {
           const text = valueText ?? formatted
-          return type === "zones" && current ? `${text}, ${current.label}` : text
+          return type === "zones" && current
+            ? `${text}, ${current.label}`
+            : text
         })
       }
       className={cn("relative inline-block shrink-0", className)}
       style={{ width: g.w, height: g.h }}
       {...props}
     >
-      <svg aria-hidden width={g.w} height={g.h} viewBox={`0 0 ${g.w} ${g.h}`} className="absolute inset-0 overflow-visible">
+      <svg
+        aria-hidden
+        width={g.w}
+        height={g.h}
+        viewBox={`0 0 ${g.w} ${g.h}`}
+        className="absolute inset-0 overflow-visible"
+      >
         {type === "zones" ? (
           zones.map((z, i) => {
             const f0 = frac(i === 0 ? min : zones[i - 1].to)
             const f1 = frac(z.to)
             const a = i === 0 ? f0 : f0 + gapF / 2
             const b = i === zones.length - 1 ? f1 : f1 - gapF / 2
-            return <path key={i} d={arc(a, b)} fill="none" strokeWidth={g.sw} className={TONE[z.tone]} />
+            return (
+              <path
+                key={i}
+                d={arc(a, b)}
+                fill="none"
+                strokeWidth={g.sw}
+                className={TONE[z.tone]}
+              />
+            )
           })
         ) : (
           <>
-            <path d={arc(0, 1)} fill="none" strokeWidth={g.sw} className="stroke-(--color-bg-tertiary)" />
+            <path
+              d={arc(0, 1)}
+              fill="none"
+              strokeWidth={g.sw}
+              className="stroke-(--color-bg-tertiary)"
+            />
             {frac(value) > 0 ? (
-              <path d={arc(0, frac(value))} fill="none" strokeWidth={g.sw} className={TONE.brand} />
+              <path
+                d={arc(0, frac(value))}
+                fill="none"
+                strokeWidth={g.sw}
+                className={TONE.brand}
+              />
             ) : null}
           </>
         )}
-        {target !== undefined ? radial(frac(target), g.sw + 10, 2, "fill-(--color-fg-primary)", "target") : null}
+        {target !== undefined
+          ? radial(
+              frac(target),
+              g.sw + 10,
+              2,
+              "fill-(--color-fg-primary)",
+              "target"
+            )
+          : null}
         {showMarker
-          ? radial(frac(value), g.sw + 8, 4, "fill-(--color-fg-primary) stroke-(--color-bg-primary) [stroke-width:2]", "marker")
+          ? radial(
+              frac(value),
+              g.sw + 8,
+              4,
+              // Viền 2 bg-primary phía ngoài như Figma: nét 4 vẽ dưới phần tô (paint-order) nên thân vạch giữ đủ 4 × (nét + 8).
+              "fill-(--color-fg-primary) stroke-(--color-bg-primary) [stroke-width:4] [paint-order:stroke]",
+              "marker"
+            )
           : null}
         {showZoneLabels && type === "zones"
           ? zones.map((z, i) => {
               const f0 = frac(i === 0 ? min : zones[i - 1].to)
               const mid = (f0 + frac(z.to)) / 2
               const [x, y] = point(mid, g.r + g.sw / 2 + 6)
-              const anchor = Math.abs(x - cx) < 8 ? "middle" : x < cx ? "end" : "start"
+              const anchor =
+                Math.abs(x - cx) < 8 ? "middle" : x < cx ? "end" : "start"
               return (
                 <text
                   key={i}
@@ -181,20 +249,35 @@ function Meter({
           : null}
         {showZoneLabels && type === "single" ? (
           <>
-            <text x={cx - g.r + g.sw / 2 + 4} y={g.h - 14} className="fill-(--color-text-tertiary) text-xs">
+            <text
+              x={cx - g.r + g.sw / 2 + 4}
+              y={g.h - 14}
+              className="fill-(--color-text-tertiary) text-xs"
+            >
               {scale(min)}
             </text>
-            <text x={cx + g.r - g.sw / 2 - 4} y={g.h - 14} textAnchor="end" className="fill-(--color-text-tertiary) text-xs">
+            <text
+              x={cx + g.r - g.sw / 2 - 4}
+              y={g.h - 14}
+              textAnchor="end"
+              className="fill-(--color-text-tertiary) text-xs"
+            >
               {scale(max)}
             </text>
           </>
         ) : null}
       </svg>
       <div className="absolute inset-x-0 bottom-0 flex flex-col items-center">
-        <MeterPrimitive.Label data-slot="meter-label" className={cn("font-medium text-tertiary", g.label)}>
+        <MeterPrimitive.Label
+          data-slot="meter-label"
+          className={cn("font-medium text-tertiary", g.label)}
+        >
           {label}
         </MeterPrimitive.Label>
-        <MeterPrimitive.Value data-slot="meter-value" className={cn("font-semibold text-primary tabular-nums", g.value)}>
+        <MeterPrimitive.Value
+          data-slot="meter-value"
+          className={cn("font-semibold text-primary tabular-nums", g.value)}
+        >
           {(formatted) => valueText ?? formatted}
         </MeterPrimitive.Value>
       </div>
