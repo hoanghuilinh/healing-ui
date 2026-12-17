@@ -2422,6 +2422,12 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Bật tắt, chọn một"
   },
   {
+    "page": "Context menu",
+    "href": "/docs/components/context-menu",
+    "id": "mobile",
+    "title": "Mobile (iOS)"
+  },
+  {
     "page": "Count badge",
     "href": "/docs/components/count-badge",
     "id": "installation",

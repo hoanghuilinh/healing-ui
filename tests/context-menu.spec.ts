@@ -39,3 +39,19 @@ test("context-menu: focus vùng rồi Shift+F10 mở; ↓ đi dòng; checkbox đ
   await expect(ruler).toHaveAttribute("aria-checked", "true")
   await expect(page.getByRole("menuitemradio", { name: "100%" })).toHaveAttribute("aria-checked", "true")
 })
+
+test("context menu mobile: rộng 250, lề ngang 16, dòng 44, icon 20, chữ Text sm", async ({ page }) => {
+  await page.goto("/docs/components/context-menu")
+  await page.getByText("Nhấn giữ (hoặc chuột phải) vào ảnh").click({ button: "right" })
+  const menu = page.getByRole("menu")
+  await expect(menu).toBeVisible()
+  await expect.poll(() => menu.evaluate((e) => Math.round(e.getBoundingClientRect().width))).toBe(250)
+  await expect(menu).toHaveCSS("padding-left", "16px")
+  await expect(menu).toHaveCSS("padding-top", "0px")
+  const item = menu.getByRole("menuitem", { name: "Copy" })
+  expect(Math.round(await item.evaluate((e) => e.getBoundingClientRect().height))).toBe(44)
+  expect(await item.locator("svg").evaluate((e) => Math.round(e.getBoundingClientRect().width))).toBe(20)
+  // Icon ở cuối dòng (iOS): mép phải icon cách mép khung 16.
+  const [m, ic] = await Promise.all([menu.boundingBox(), item.locator("svg").boundingBox()])
+  expect(Math.round(m!.x + m!.width - (ic!.x + ic!.width))).toBe(16)
+})

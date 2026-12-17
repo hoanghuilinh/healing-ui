@@ -123,12 +123,16 @@ test("menu: MenuAccountItem là menuitemradio, cao 60 (đệm 2 + 56), chọn đ
   const linh = page.getByRole("menuitemradio", { name: /Hoàng Linh/ })
   const studio = page.getByRole("menuitemradio", { name: /Healing Studio/ })
   await expect(linh).toHaveAttribute("aria-checked", "true")
-  const h = await studio.evaluate((e) => {
-    const r = e.getBoundingClientRect()
-    const cs = getComputedStyle(e)
-    return r.height + parseFloat(cs.marginTop) + parseFloat(cs.marginBottom)
-  })
-  expect(h).toBe(60)
+  // Đo sau khi hiệu ứng mở (scale 95% lên 100%) xong.
+  await expect
+    .poll(() =>
+      studio.evaluate((e) => {
+        const r = e.getBoundingClientRect()
+        const cs = getComputedStyle(e)
+        return r.height + parseFloat(cs.marginTop) + parseFloat(cs.marginBottom)
+      })
+    )
+    .toBe(60)
   await studio.click()
   await expect(studio).toHaveAttribute("aria-checked", "true")
   await expect(linh).toHaveAttribute("aria-checked", "false")

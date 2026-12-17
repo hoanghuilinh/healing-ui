@@ -19,7 +19,7 @@ import {
 export const metadata: Metadata = { title: "Menu" }
 
 const ROOT_PROPS = [
-  ["size", "sm · md: dòng cao 32 hoặc 36 (chữ cùng Text sm Semibold)", "sm"],
+  ["size", "sm · md: dòng cao 32 hoặc 36 (chữ cùng Text sm Semibold) · mobile: dòng 44, icon 20, khung lề ngang 16, rộng tối thiểu 250 (Figma Mobile dropdown menu item)", "sm"],
   ["open, defaultOpen, onOpenChange", "trạng thái mở (Base UI Menu.Root)", "đóng"],
   ["modal", "true: khoá cuộn trang và chặn bấm ngoài khi mở", "true"],
   ["disabled", "khoá cả menu", "false"],
@@ -142,7 +142,7 @@ export default function MenuPage() {
           <Section level={3} id="submenu" title="Menu con" note="MenuSubTrigger có chevron phải, giữ nền hover khi menu con mở (state open).">
             <SubmenuExample />
           </Section>
-          <Section level={3} id="sizes" title="Cỡ" note="size ở Menu: sm cao 32, md cao 36; chữ cùng Text sm Semibold.">
+          <Section level={3} id="sizes" title="Cỡ" note="size ở Menu: sm cao 32, md cao 36; mobile cao 44, icon 20 (Figma Mobile dropdown menu item, vùng chạm 44); chữ cùng Text sm Semibold.">
             <SizesExample />
           </Section>
         </>

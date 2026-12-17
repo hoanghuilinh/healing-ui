@@ -6,6 +6,7 @@ import { ContextMenu as ContextMenuPrimitive } from "@base-ui/react/context-menu
 import { cn } from "@/registry/healing/lib/utils"
 import {
   MENU_CONTENT_CLASS,
+  MENU_CONTENT_MOBILE_CLASS,
   MenuCheckboxItem,
   MenuGroup,
   MenuItem,
@@ -49,6 +50,7 @@ type ContextMenuContentProps = ContextMenuPrimitive.Popup.Props &
 
 /** Menu mở tại vị trí con trỏ (dưới, canh trái); cùng khung với Menu: rộng 216 tới 320, bo 12, shadow-lg. */
 function ContextMenuContent({ collisionPadding = 8, side, align, sideOffset, alignOffset, className, ...props }: ContextMenuContentProps) {
+  const size = React.useContext(MenuSizeContext)
   return (
     <ContextMenuPrimitive.Portal>
       <ContextMenuPrimitive.Positioner
@@ -59,7 +61,11 @@ function ContextMenuContent({ collisionPadding = 8, side, align, sideOffset, ali
         collisionPadding={collisionPadding}
         className="isolate z-50 outline-none"
       >
-        <ContextMenuPrimitive.Popup data-slot="context-menu-content" className={cn(MENU_CONTENT_CLASS, className)} {...props} />
+        <ContextMenuPrimitive.Popup
+          data-slot="context-menu-content"
+          className={cn(MENU_CONTENT_CLASS, size === "mobile" && MENU_CONTENT_MOBILE_CLASS, className)}
+          {...props}
+        />
       </ContextMenuPrimitive.Positioner>
     </ContextMenuPrimitive.Portal>
   )

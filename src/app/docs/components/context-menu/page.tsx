@@ -5,12 +5,12 @@ import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
 import { CONTEXT_MENU_SHADCN_MAP } from "@/lib/shadcn-map"
 
-import { BasicExample, CheckboxRadioExample } from "./examples"
+import { BasicExample, CheckboxRadioExample, MobileExample } from "./examples"
 
 export const metadata: Metadata = { title: "Context menu" }
 
 const ROOT_PROPS = [
-  ["size", "sm · md: dòng cao 32 hoặc 36 (Figma Context menu dùng md)", "sm"],
+  ["size", "sm · md: dòng cao 32 hoặc 36 (Figma Context menu dùng md) · mobile: dòng 44, icon 20, rộng 250 (Figma Mobile context menu)", "sm"],
   ["open, defaultOpen, onOpenChange", "trạng thái mở (Base UI ContextMenu.Root)", "đóng"],
   ["disabled", "tắt menu chuột phải, trình duyệt hiện menu của nó", "false"],
 ] as const
@@ -96,6 +96,9 @@ export default function ContextMenuPage() {
           </Section>
           <Section level={3} id="checkbox-radio" title="Bật tắt, chọn một" note="size sm; ContextMenuCheckboxItem, ContextMenuRadioItem giữ menu mở khi bấm.">
             <CheckboxRadioExample />
+          </Section>
+          <Section level={3} id="mobile" title="Mobile (iOS)" note="Figma Mobile context menu: size mobile, khung lề ngang 16, dòng 44 Text sm Semibold, icon 20 đặt cuối dòng (className ml-auto). Nhấn giữ là cử chỉ phụ: mọi lệnh cần có cách khác (nút More). Thẻ xem trước (showPreview) chưa làm.">
+            <MobileExample />
           </Section>
         </>
       }
