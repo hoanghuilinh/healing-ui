@@ -2,11 +2,13 @@ import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 
 import { BLOCKS } from "@/lib/blocks"
+import ForgotPassword01 from "@/registry/healing/blocks/forgot-password-01/page"
 import LogIn01 from "@/registry/healing/blocks/log-in-01/page"
 
 // Trang xem riêng một block (không có thanh trên của site): iframe trong /blocks và nút "Mở tab mới".
 const BLOCK_PAGES: Record<string, React.ComponentType> = {
   "log-in-01": LogIn01,
+  "forgot-password-01": ForgotPassword01,
 }
 
 export const dynamicParams = false

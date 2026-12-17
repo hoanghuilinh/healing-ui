@@ -26,6 +26,17 @@ export const BLOCKS: readonly Block[] = [
     figma: "1267:132039",
     files: ["registry/healing/blocks/log-in-01/page.tsx", "registry/healing/blocks/log-in-01/components/log-in-form.tsx"],
   },
+  {
+    name: "forgot-password-01",
+    title: "Forgot password 01",
+    description: "Luồng quên mật khẩu 4 bước: nhập email, kiểm tra hộp thư, đặt mật khẩu mới có điều kiện, thành công. Bước mở từ link email: ?step=3.",
+    category: "authentication",
+    figma: "1269:1186",
+    files: [
+      "registry/healing/blocks/forgot-password-01/page.tsx",
+      "registry/healing/blocks/forgot-password-01/components/forgot-password-flow.tsx",
+    ],
+  },
 ]
 
 /** Trang xem riêng của mọi block (test a11y, ảnh chụp). */
