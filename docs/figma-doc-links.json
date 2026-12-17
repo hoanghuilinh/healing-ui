@@ -96,6 +96,8 @@
     { "id": "15669:185", "name": "Accordion item", "path": "/docs/components/accordion" },
     { "id": "15671:161", "name": "Segmented control item", "path": "/docs/components/segmented-control" },
     { "id": "15672:121", "name": "List item", "path": "/docs/components/list" },
+    { "id": "15679:93", "name": "Cell", "path": "/docs/components/list" },
+    { "id": "16572:198598", "name": "Cell group", "path": "/docs/components/list" },
     { "id": "15674:50", "name": "Skeleton", "path": "/docs/components/skeleton" },
     { "id": "15676:183", "name": "Popover", "path": "/docs/components/popover" },
     { "id": "16463:944", "name": "Card", "path": "/docs/components/card" },

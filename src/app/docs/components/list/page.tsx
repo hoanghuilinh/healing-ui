@@ -14,6 +14,7 @@ import {
   ListItem,
   ListItemActions,
   ListItemContent,
+  ListGroup,
   ListItemDescription,
   ListItemMedia,
   ListItemTitle,
@@ -176,6 +177,55 @@ export default function ListPage() {
               </List>
             </Card>
           </Section>
+
+          <Section
+            level={3}
+            id="cell"
+            title="Cell (iOS)"
+            note="size cell trong ListGroup: khung bo 12 nền bg-primary trên nền bg-secondary, dòng 44 (hai dòng 62), ô icon màu 30, kẻ dưới lùi theo ô icon, dòng cuối không kẻ; nhấn giữ nền bg-primary_pressed."
+          >
+            <div className="w-full max-w-[393px] rounded-xl bg-secondary px-2xl py-3xl">
+              <ListGroup title="Chung" footer="Thông báo đẩy cần bật quyền trong cài đặt của máy.">
+                <List size="cell">
+                  <ListItem render={<a href="#cell" />}>
+                    <ListItemMedia>
+                      <UserIcon aria-hidden />
+                    </ListItemMedia>
+                    <ListItemContent>
+                      <ListItemTitle>Tài khoản</ListItemTitle>
+                    </ListItemContent>
+                    <ListItemActions>
+                      <ChevronRightIcon aria-hidden />
+                    </ListItemActions>
+                  </ListItem>
+                  <ListItem render={<a href="#cell" />}>
+                    <ListItemMedia className="bg-error-solid">
+                      <BellIcon aria-hidden />
+                    </ListItemMedia>
+                    <ListItemContent>
+                      <ListItemTitle>Thông báo</ListItemTitle>
+                      <ListItemDescription>Âm thanh, huy hiệu</ListItemDescription>
+                    </ListItemContent>
+                    <ListItemValue>Bật</ListItemValue>
+                    <ListItemActions>
+                      <ChevronRightIcon aria-hidden />
+                    </ListItemActions>
+                  </ListItem>
+                  <ListItem render={<button type="button" />} disabled>
+                    <ListItemMedia>
+                      <LockIcon aria-hidden />
+                    </ListItemMedia>
+                    <ListItemContent>
+                      <ListItemTitle>Khoá ứng dụng</ListItemTitle>
+                    </ListItemContent>
+                    <ListItemActions>
+                      <ChevronRightIcon aria-hidden />
+                    </ListItemActions>
+                  </ListItem>
+                </List>
+              </ListGroup>
+            </div>
+          </Section>
         </>
       }
       api={[
@@ -196,7 +246,7 @@ export default function ListPage() {
           <li>lines one, two suy ra từ có ListItemDescription hay không.</li>
           <li>showLeading, showValue, showActions, showTrailing là có hay không phần con tương ứng; trailing và actions chung ListItemActions.</li>
           <li>state hover, focused, active do trình duyệt; chỉ dòng có render (a, button) mới có hover và focus.</li>
-          <li>Cell (iOS) và Content label chưa làm.</li>
+          <li>Cell là size cell của List, Cell group là ListGroup (title, footer). Cell swipe actions (vuốt lộ nút 72) chưa làm: cần cử chỉ kéo, để sau.</li>
         </>
       }
     />

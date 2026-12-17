@@ -36,3 +36,24 @@ test("list: vai trò, tên, selected, disabled", async ({ page }) => {
   await expect(section(page, "actions").getByRole("button", { name: "Sửa Hoàng Linh" })).toBeVisible()
   await expect(section(page, "actions").locator("[data-slot=list-item-row]").first()).not.toHaveAttribute("role", /.+/)
 })
+
+test("list: cell (iOS) đo theo Figma, ListGroup nối tên", async ({ page }) => {
+  await page.goto(PAGE)
+  const cell = section(page, "cell")
+  const list = cell.getByRole("list", { name: "Chung" })
+  await expect(list).toHaveAccessibleDescription("Thông báo đẩy cần bật quyền trong cài đặt của máy.")
+  await expect(list).toHaveCSS("border-radius", "12px")
+  const rows = await cell
+    .locator("[data-slot=list-item-row]")
+    .evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().height)))
+  expect(rows).toEqual([44, 62, 44])
+  const tile = cell.locator("[data-slot=list-item-media]").first()
+  expect(await tile.evaluate((e) => [e.getBoundingClientRect().width, e.querySelector("svg")!.getBoundingClientRect().width])).toEqual([30, 18])
+  // Kẻ dưới bắt đầu sau ô icon (12 + 30 + 10); dòng cuối không kẻ.
+  const after = await cell
+    .locator("[data-slot=list-item-row]")
+    .evaluateAll((els) => els.map((e) => [getComputedStyle(e, "::after").left, getComputedStyle(e, "::after").display]))
+  expect(after[0]).toEqual(["52px", "block"])
+  expect(after[2][1]).toBe("none")
+  await expect(cell.locator("[data-slot=list-item-title]").first()).toHaveCSS("font-weight", "400")
+})
