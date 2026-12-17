@@ -61,15 +61,115 @@ type ListItemProps = useRender.ComponentProps<"div"> & {
   disabled?: boolean
   /** Thuộc tính cho thẻ <li> bao ngoài. */
   itemProps?: React.ComponentProps<"li">
+  /**
+   * Nút lộ ra khi vuốt dòng sang phải (Figma Cell swipe actions side=leading): 1 đến 3 ListSwipeAction, hành động tích cực
+   * (Ghim, Đánh dấu đã đọc).
+   */
+  leadingActions?: React.ReactNode
+  /** Nút lộ ra khi vuốt sang trái (side=trailing): More, hành động phá huỷ đặt cuối (mép ngoài). */
+  trailingActions?: React.ReactNode
+}
+
+// Vuốt: kéo ngang quá 8 px mới tính là vuốt (không chặn cuộn dọc); thả quá nửa bề rộng nút thì mở, không thì đóng.
+const SWIPE_SLOP = 8
+const ACTION_WIDTH = 72
+
+/** Đếm nút vuốt, kể cả khi bọc trong Fragment (<>…</>). */
+function countActions(node: React.ReactNode): number {
+  return React.Children.toArray(node).reduce<number>(
+    (n, child) =>
+      n +
+      (React.isValidElement<{ children?: React.ReactNode }>(child) && child.type === React.Fragment
+        ? countActions(child.props.children)
+        : 1),
+    0,
+  )
+}
+
+function useSwipe(leadingCount: number, trailingCount: number) {
+  const [offset, setOffset] = React.useState(0)
+  const [dragging, setDragging] = React.useState(false)
+  const start = React.useRef<{ x: number; y: number; base: number; active: boolean } | null>(null)
+  const moved = React.useRef(false)
+  const max = leadingCount * ACTION_WIDTH
+  const min = -trailingCount * ACTION_WIDTH
+  const clamp = (v: number) => Math.min(max, Math.max(min, v))
+  const enabled = leadingCount + trailingCount > 0
+  const handlers = enabled
+    ? {
+        onPointerDown: (e: React.PointerEvent) => {
+          if (e.button !== 0) return
+          start.current = { x: e.clientX, y: e.clientY, base: offset, active: false }
+          moved.current = false
+        },
+        onPointerMove: (e: React.PointerEvent) => {
+          const s = start.current
+          if (!s) return
+          const dx = e.clientX - s.x
+          const dy = e.clientY - s.y
+          if (!s.active) {
+            if (Math.abs(dy) > SWIPE_SLOP && Math.abs(dy) > Math.abs(dx)) {
+              start.current = null
+              return
+            }
+            if (Math.abs(dx) < SWIPE_SLOP) return
+            s.active = true
+            moved.current = true
+            setDragging(true)
+            ;(e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId)
+          }
+          setOffset(clamp(s.base + dx))
+        },
+        onPointerUp: () => {
+          const s = start.current
+          start.current = null
+          if (!s?.active) return
+          setDragging(false)
+          setOffset((o) => (o > max / 2 && max > 0 ? max : o < min / 2 && min < 0 ? min : 0))
+        },
+        onPointerCancel: () => {
+          start.current = null
+          setDragging(false)
+          setOffset(0)
+        },
+        // Vừa vuốt thì không tính là bấm dòng; dòng đang mở thì bấm để đóng.
+        onClickCapture: (e: React.MouseEvent) => {
+          if (moved.current) {
+            // Click ngay sau khi thả tay vuốt: nuốt, giữ nguyên vị trí vừa snap.
+            e.preventDefault()
+            e.stopPropagation()
+            moved.current = false
+          } else if (offset !== 0) {
+            e.preventDefault()
+            e.stopPropagation()
+            setOffset(0)
+          }
+        },
+      }
+    : {}
+  return { offset, setOffset, dragging, handlers, open: (side: "leading" | "trailing") => setOffset(side === "leading" ? max : min) }
 }
 
 /**
  * Một dòng. Mặc định là div (không bấm). Bấm được: render={<a href="…" />} (mở trang) hoặc render={<button />}.
  * Dòng có ListItemActions (nút sửa, xoá) thì không bấm cả dòng: không lồng hai điều khiển.
  */
-function ListItem({ selected = false, disabled = false, itemProps, className, render, ...props }: ListItemProps) {
+function ListItem({
+  selected = false,
+  disabled = false,
+  itemProps,
+  leadingActions,
+  trailingActions,
+  className,
+  render,
+  ...props
+}: ListItemProps) {
   const { size } = React.useContext(ListContext)
   const interactive = render !== undefined
+  const leadingCount = countActions(leadingActions)
+  const trailingCount = countActions(trailingActions)
+  const swipe = useSwipe(disabled ? 0 : leadingCount, disabled ? 0 : trailingCount)
+  const swipeable = leadingCount + trailingCount > 0
   const row = useRender({
     defaultTagName: "div",
     render,
@@ -91,16 +191,96 @@ function ListItem({ selected = false, disabled = false, itemProps, className, re
           size === "cell" && interactive && "hover:bg-transparent focus-visible:shadow-none focus-visible:inset-ring-2 focus-visible:inset-ring-(--color-focus-ring)",
           selected && "bg-(--color-bg-selected)",
           disabled && "pointer-events-none",
+          // Dòng vuốt được: nền đặc che các nút phía sau, trượt theo ngón tay, không chặn cuộn dọc.
+          swipeable && "relative z-10 touch-pan-y bg-primary select-none hover:bg-primary",
+          swipeable && !swipe.dragging && "transition-transform duration-200 ease-out motion-reduce:transition-none",
           className,
         ),
+        ...(swipeable
+          ? {
+              ...swipe.handlers,
+              // Liên kết mặc định kéo thả được: trình duyệt huỷ pointer giữa chừng, nên tắt kéo gốc.
+              draggable: false,
+              onDragStart: (e: React.DragEvent) => e.preventDefault(),
+              style: swipe.offset ? { transform: `translateX(${swipe.offset}px)` } : undefined }
+          : {}),
       },
       props,
     ),
   })
+  if (!swipeable) {
+    return (
+      <li data-slot="list-item" {...itemProps}>
+        {row}
+      </li>
+    )
+  }
+  // Bàn phím, trình đọc màn hình: nút vẫn trong DOM sau dòng; focus vào nút thì mở phía đó, rời dòng thì đóng.
+  const side = (which: "leading" | "trailing", children: React.ReactNode) =>
+    children ? (
+      <div
+        data-slot="list-swipe-actions"
+        data-side={which}
+        className={cn("absolute inset-y-0 flex", which === "leading" ? "left-0" : "right-0")}
+        onFocus={() => swipe.open(which)}
+      >
+        {children}
+      </div>
+    ) : null
   return (
-    <li data-slot="list-item" {...itemProps}>
+    <li
+      data-slot="list-item"
+      data-swipe={swipe.offset > 0 ? "leading" : swipe.offset < 0 ? "trailing" : undefined}
+      {...itemProps}
+      className={cn("relative overflow-hidden", itemProps?.className)}
+      onBlur={(e) => {
+        itemProps?.onBlur?.(e)
+        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) swipe.setOffset(0)
+      }}
+      onKeyDown={(e) => {
+        itemProps?.onKeyDown?.(e)
+        if (e.key === "Escape" && swipe.offset !== 0) swipe.setOffset(0)
+      }}
+    >
       {row}
+      {side("leading", leadingActions)}
+      {side("trailing", trailingActions)}
     </li>
+  )
+}
+
+type ListSwipeActionProps = Omit<React.ComponentProps<"button">, "children"> & {
+  /** Icon 18 (bắt buộc). */
+  icon: React.ReactNode
+  /** Nhãn dưới icon (Text xs Medium) và tên đọc. */
+  label: string
+  /** gray (More) · brand (Ghim, Đã đọc) · danger (Xoá; đặt cuối, mép ngoài). Mặc định gray. */
+  tone?: "gray" | "brand" | "danger"
+}
+
+const SWIPE_TONE = {
+  gray: "bg-secondary-solid text-(--color-text-white)",
+  brand: "bg-brand-solid text-(--color-text-on-brand-solid)",
+  danger: "bg-error-solid text-(--color-text-white)",
+}
+
+/** Nút lộ ra khi vuốt dòng (Figma .Swipe action): rộng 72, cao bằng dòng, icon 18 và nhãn. */
+function ListSwipeAction({ icon, label, tone = "gray", className, type = "button", ...props }: ListSwipeActionProps) {
+  return (
+    <button
+      type={type}
+      data-slot="list-swipe-action"
+      data-tone={tone}
+      className={cn(
+        "flex h-full w-18 flex-col items-center justify-center gap-xxs text-xs font-medium outline-none focus-visible:inset-ring-2 focus-visible:inset-ring-(--color-focus-ring-inverse) [&_svg]:size-[18px]",
+        SWIPE_TONE[tone],
+        className,
+      )}
+      {...props}
+    >
+      {icon}
+      <span>{label}</span>
+    </button>
   )
 }
 
@@ -228,5 +408,5 @@ function ListGroup({ title, footer, className, children, ...props }: ListGroupPr
   )
 }
 
-export { List, ListGroup, ListItem, ListItemMedia, ListItemContent, ListItemTitle, ListItemDescription, ListItemValue, ListItemActions }
-export type { ListProps, ListGroupProps, ListItemProps, ListSize }
+export { List, ListGroup, ListItem, ListSwipeAction, ListItemMedia, ListItemContent, ListItemTitle, ListItemDescription, ListItemValue, ListItemActions }
+export type { ListProps, ListGroupProps, ListItemProps, ListSize, ListSwipeActionProps }

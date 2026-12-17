@@ -57,3 +57,36 @@ test("list: cell (iOS) đo theo Figma, ListGroup nối tên", async ({ page }) =
   expect(after[2][1]).toBe("none")
   await expect(cell.locator("[data-slot=list-item-title]").first()).toHaveCSS("font-weight", "400")
 })
+
+test("list: vuốt dòng lộ nút, bàn phím mở và Esc đóng", async ({ page }) => {
+  await page.goto(PAGE)
+  const sec = section(page, "swipe")
+  const row = sec.locator("[data-slot=list-item-row]").first()
+  const li = sec.locator("[data-slot=list-item]").first()
+  await row.scrollIntoViewIfNeeded()
+  const box = (await row.boundingBox())!
+  // Kéo trái 120 px rồi thả: quá nửa 144 nên mở hết (-144).
+  await page.mouse.move(box.x + 300, box.y + box.height / 2)
+  await page.mouse.down()
+  await page.mouse.move(box.x + 240, box.y + box.height / 2, { steps: 5 })
+  await page.mouse.move(box.x + 180, box.y + box.height / 2, { steps: 5 })
+  await page.mouse.up()
+  await expect(li).toHaveAttribute("data-swipe", "trailing")
+  await expect.poll(async () => (await row.boundingBox())!.x).toBeCloseTo(box.x - 144, 0)
+  const del = sec.getByRole("button", { name: "Xoá" }).first()
+  expect(Math.round((await del.boundingBox())!.width)).toBe(72)
+  // Bấm dòng đang mở thì đóng, không mở liên kết.
+  await row.click()
+  await expect(li).not.toHaveAttribute("data-swipe", /.+/)
+  // Bàn phím: Tab từ dòng sang nút Ghim thì mở phía leading; Esc đóng.
+  await row.focus()
+  await page.keyboard.press("Tab")
+  await expect(sec.getByRole("button", { name: "Ghim" }).first()).toBeFocused()
+  await expect(li).toHaveAttribute("data-swipe", "leading")
+  await page.keyboard.press("Escape")
+  await expect(li).not.toHaveAttribute("data-swipe", /.+/)
+  // Xoá thật sự gỡ dòng.
+  await sec.getByRole("button", { name: "Xoá" }).first().focus()
+  await page.keyboard.press("Enter")
+  await expect(sec.getByRole("listitem")).toHaveCount(2)
+})

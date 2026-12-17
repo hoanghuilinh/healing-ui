@@ -48,4 +48,18 @@ Claude tự duyệt theo A13. Figma Cell 15679:93, Cell group 16572:198598 gộp
 | divider | `::after` của dòng | border-secondary, bắt đầu sau ô icon (52) hoặc từ lề 12; dòng cuối không kẻ |
 | state active | `active:bg-primary_pressed` | Không hover (giao diện chạm) |
 | Cell group: showTitle, showFooter | `ListGroup title footer` | Text sm Medium và Text xs text-tertiary, lùi 12, khe 6; nối aria-labelledby, aria-describedby cho List |
-| Cell swipe actions | chưa có | Cần cử chỉ kéo và nút 72; để sau |
+| Cell swipe actions | `ListItem leadingActions trailingActions` + `ListSwipeAction` | Xem mục dưới |
+
+## Cell swipe actions (18/12/2026)
+
+Claude tự duyệt theo A13. Figma Cell swipe actions 17019:197, nút .Swipe action 17019:145.
+
+| Figma | Code | Ghi chú |
+|---|---|---|
+| Nút rộng 72, cao bằng dòng, icon 18, nhãn Text xs Medium | `ListSwipeAction icon label` | Nút thật (button), tên đọc là nhãn |
+| tone gray, brand, danger | `tone` | gray bg-secondary_solid, brand bg-brand-solid, danger bg-error-solid |
+| Vuốt phải lộ nút trái, vuốt trái lộ nút phải | `leadingActions`, `trailingActions` | Pointer events: ngưỡng 8px, kéo dọc thì nhường cuộn trang; thả quá nửa thì mở hết, không thì đóng |
+| (không có) | Bàn phím | Nút nằm trong DOM sau dòng: Tab vào thì dòng tự mở phía đó, Esc hoặc rời dòng thì đóng. Bấm dòng đang mở thì đóng, không mở liên kết |
+| (không có) | `prefers-reduced-motion` | Tắt hiệu ứng trượt khi thả |
+
+Đề xuất Figma (chưa sửa): thêm ghi chú hành vi bàn phím vào description Cell swipe actions (đã ghi ở dòng Code).

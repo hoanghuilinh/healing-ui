@@ -4450,6 +4450,12 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Cell (iOS)"
   },
   {
+    "page": "List",
+    "href": "/docs/components/list",
+    "id": "swipe",
+    "title": "Vuốt dòng (swipe actions)"
+  },
+  {
     "page": "Menu",
     "href": "/docs/components/menu",
     "id": "installation",
