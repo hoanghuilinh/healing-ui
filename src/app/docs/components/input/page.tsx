@@ -47,7 +47,7 @@ export default function InputPage() {
   return (
     <ComponentDoc
       slug="input"
-      status="Aligned"
+      status="Stable"
       figmaNodeId="1090-57817"
       description={
         <p>

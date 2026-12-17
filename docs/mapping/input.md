@@ -41,3 +41,7 @@
 ## Khác shadcn
 
 shadcn Input là thẻ `input` cao 36, ring 3px mờ khi focus-visible. Healing dùng Base UI Input, thêm `size` theo Figma, viền 2px brand khi focus (cả chuột), nền riêng khi chỉ đọc.
+
+## Lên Stable (17/12/2026)
+
+Trang so Figma và code 7 hàng (4 size; có giá trị; hover; focus; lỗi; khoá; chỉ đọc), type default, tắt nhãn: https://claude.ai/artifact/Cd8AsHMMP61Y3TTMUoiq3s. Khớp. Hàng lỗi: Figma có icon circle-warning cuối ô, Input trơn không có (đã chốt ở bảng trên; icon lỗi ở Input group). Claude tự duyệt theo A13.

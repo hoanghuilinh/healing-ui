@@ -1,0 +1,248 @@
+{
+ "component": "Input",
+ "figmaSet": "1090:57817",
+ "hoverSelector": "input",
+ "rows": [
+  {
+   "id": "size",
+   "label": "4 size, placeholder",
+   "note": "Khớp. Cao 32, 36, 40, 44; rộng 320 (code đặt khung 320).",
+   "props": {
+    "showLabel": false
+   },
+   "variants": [
+    {
+     "size": "xs",
+     "type": "default",
+     "invalid": "false",
+     "state": "placeholder"
+    },
+    {
+     "size": "sm",
+     "type": "default",
+     "invalid": "false",
+     "state": "placeholder"
+    },
+    {
+     "size": "md",
+     "type": "default",
+     "invalid": "false",
+     "state": "placeholder"
+    },
+    {
+     "size": "lg",
+     "type": "default",
+     "invalid": "false",
+     "state": "placeholder"
+    }
+   ]
+  },
+  {
+   "id": "filled",
+   "label": "Có giá trị",
+   "note": "Khớp.",
+   "props": {
+    "showLabel": false
+   },
+   "variants": [
+    {
+     "size": "xs",
+     "type": "default",
+     "invalid": "false",
+     "state": "filled"
+    },
+    {
+     "size": "sm",
+     "type": "default",
+     "invalid": "false",
+     "state": "filled"
+    },
+    {
+     "size": "md",
+     "type": "default",
+     "invalid": "false",
+     "state": "filled"
+    },
+    {
+     "size": "lg",
+     "type": "default",
+     "invalid": "false",
+     "state": "filled"
+    }
+   ]
+  },
+  {
+   "id": "hover",
+   "label": "Hover",
+   "hover": true,
+   "note": "Khớp: viền border-control-hover.",
+   "props": {
+    "showLabel": false
+   },
+   "variants": [
+    {
+     "size": "xs",
+     "type": "default",
+     "invalid": "false",
+     "state": "hover"
+    },
+    {
+     "size": "sm",
+     "type": "default",
+     "invalid": "false",
+     "state": "hover"
+    },
+    {
+     "size": "md",
+     "type": "default",
+     "invalid": "false",
+     "state": "hover"
+    },
+    {
+     "size": "lg",
+     "type": "default",
+     "invalid": "false",
+     "state": "hover"
+    }
+   ]
+  },
+  {
+   "id": "focused",
+   "label": "Focus",
+   "focus": true,
+   "note": "Khớp: vòng focus-ring.",
+   "props": {
+    "showLabel": false
+   },
+   "variants": [
+    {
+     "size": "xs",
+     "type": "default",
+     "invalid": "false",
+     "state": "focused"
+    },
+    {
+     "size": "sm",
+     "type": "default",
+     "invalid": "false",
+     "state": "focused"
+    },
+    {
+     "size": "md",
+     "type": "default",
+     "invalid": "false",
+     "state": "focused"
+    },
+    {
+     "size": "lg",
+     "type": "default",
+     "invalid": "false",
+     "state": "focused"
+    }
+   ]
+  },
+  {
+   "id": "invalid",
+   "label": "Lỗi (aria-invalid)",
+   "note": "Viền khớp. Figma có icon circle-warning cuối ô; Input trơn không có (bảng mapping đã chốt), icon lỗi nằm ở Input group.",
+   "props": {
+    "showLabel": false
+   },
+   "variants": [
+    {
+     "size": "xs",
+     "type": "default",
+     "invalid": "true",
+     "state": "filled"
+    },
+    {
+     "size": "sm",
+     "type": "default",
+     "invalid": "true",
+     "state": "filled"
+    },
+    {
+     "size": "md",
+     "type": "default",
+     "invalid": "true",
+     "state": "filled"
+    },
+    {
+     "size": "lg",
+     "type": "default",
+     "invalid": "true",
+     "state": "filled"
+    }
+   ]
+  },
+  {
+   "id": "disabled",
+   "label": "Khoá",
+   "note": "Khớp.",
+   "props": {
+    "showLabel": false
+   },
+   "variants": [
+    {
+     "size": "xs",
+     "type": "default",
+     "invalid": "false",
+     "state": "disabled"
+    },
+    {
+     "size": "sm",
+     "type": "default",
+     "invalid": "false",
+     "state": "disabled"
+    },
+    {
+     "size": "md",
+     "type": "default",
+     "invalid": "false",
+     "state": "disabled"
+    },
+    {
+     "size": "lg",
+     "type": "default",
+     "invalid": "false",
+     "state": "disabled"
+    }
+   ]
+  },
+  {
+   "id": "read-only",
+   "label": "Chỉ đọc (readOnly)",
+   "note": "Khớp: nền bg-secondary.",
+   "props": {
+    "showLabel": false
+   },
+   "variants": [
+    {
+     "size": "xs",
+     "type": "default",
+     "invalid": "false",
+     "state": "read-only"
+    },
+    {
+     "size": "sm",
+     "type": "default",
+     "invalid": "false",
+     "state": "read-only"
+    },
+    {
+     "size": "md",
+     "type": "default",
+     "invalid": "false",
+     "state": "read-only"
+    },
+    {
+     "size": "lg",
+     "type": "default",
+     "invalid": "false",
+     "state": "read-only"
+    }
+   ]
+  }
+ ],
+ "questions": []
+}
