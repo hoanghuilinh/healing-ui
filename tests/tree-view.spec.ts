@@ -47,3 +47,18 @@ test("tree view: chọn nhiều và bấm chuột", async ({ page }) => {
   await tree.getByRole("treeitem", { name: /Nhà cửa/ }).click()
   await expect(tree.getByRole("treeitem", { name: "Bếp" })).toBeVisible()
 })
+
+test("tree view: số đo theo Figma (bo 6, icon cách chữ)", async ({ page }) => {
+  await page.goto(PAGE)
+  // Figma .Tree view item: bo 6; icon cách chữ 6 (sm), 8 (md).
+  const gap = (name: string) =>
+    page
+      .getByRole("tree", { name, exact: true })
+      .locator("[data-slot=tree-view-row] > span.flex-1")
+      .first()
+      .evaluate((el) => getComputedStyle(el).columnGap)
+  const row = page.getByRole("tree", { name: "Tệp dự án", exact: true }).locator("[data-slot=tree-view-row]").first()
+  await expect(row).toHaveCSS("border-top-left-radius", "6px")
+  expect(await gap("Tệp dự án")).toBe("6px")
+  expect(await gap("Tệp dự án (md)")).toBe("8px")
+})

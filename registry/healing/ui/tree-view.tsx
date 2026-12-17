@@ -260,7 +260,7 @@ function TreeViewItem({ value, label, icon, trailing, disabled, children, classN
       <div
         data-slot="tree-view-row"
         className={cn(
-          "flex cursor-pointer items-center gap-md rounded-md px-md text-sm transition-colors duration-100 motion-reduce:transition-none",
+          "flex cursor-pointer items-center gap-md rounded-sm px-md text-sm transition-colors duration-100 motion-reduce:transition-none",
           ROW[tree.size],
           "hover:bg-primary-hover",
           selected && tree.mode === "single" && "bg-secondary hover:bg-secondary",
@@ -297,7 +297,7 @@ function TreeViewItem({ value, label, icon, trailing, disabled, children, classN
             {selected && <CheckIcon className="size-3" />}
           </span>
         )}
-        <span className="flex min-w-0 flex-1 items-center gap-sm">
+        <span className={cn("flex min-w-0 flex-1 items-center", tree.size === "md" ? "gap-md" : "gap-sm")}>
           {icon && <span aria-hidden className="shrink-0 text-fg-quaternary [&_svg]:size-4.5">{icon}</span>}
           <span className={cn("truncate font-semibold", selected ? "text-primary" : "text-tertiary")}>{label}</span>
         </span>

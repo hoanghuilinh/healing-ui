@@ -1,0 +1,124 @@
+{
+ "component": "Tree view item",
+ "figmaSet": "12450:557173",
+ "hoverSelector": ":is([data-slot=tree-view-row], [data-slot=tree-view-item])",
+ "rows": [
+  {
+   "id": "sm",
+   "label": "sm: default, selected",
+   "note": "Đã sửa: bo 6 như Figma (trước 8). Giữ có chủ đích: chữ mục đã chọn text-primary (Figma text-tertiary, FB-79), để mục chọn dễ thấy hơn nền bg-secondary nhạt.",
+   "props": {
+    "showIcon": true,
+    "showCheckbox": false,
+    "showDragHandle": false,
+    "showLevel2": false,
+    "showLevel3": false,
+    "showLevel4": false,
+    "showChevron": true,
+    "showCheck": false,
+    "label": "Label"
+   },
+   "variants": [
+    {
+     "size": "sm",
+     "state": "default",
+     "open": "false",
+     "selected": "false"
+    },
+    {
+     "size": "sm",
+     "state": "default",
+     "open": "false",
+     "selected": "true"
+    }
+   ]
+  },
+  {
+   "id": "md",
+   "label": "md: default, selected",
+   "note": "Đã sửa: icon cách chữ 8 như Figma md (trước 6). Chữ mục chọn như hàng sm.",
+   "props": {
+    "showIcon": true,
+    "showCheckbox": false,
+    "showDragHandle": false,
+    "showLevel2": false,
+    "showLevel3": false,
+    "showLevel4": false,
+    "showChevron": true,
+    "showCheck": false,
+    "label": "Label"
+   },
+   "variants": [
+    {
+     "size": "md",
+     "state": "default",
+     "open": "false",
+     "selected": "false"
+    },
+    {
+     "size": "md",
+     "state": "default",
+     "open": "false",
+     "selected": "true"
+    }
+   ]
+  },
+  {
+   "id": "hover",
+   "label": "sm: hover",
+   "note": "Khớp từng pixel.",
+   "hover": true,
+   "props": {
+    "showIcon": true,
+    "showCheckbox": false,
+    "showDragHandle": false,
+    "showLevel2": false,
+    "showLevel3": false,
+    "showLevel4": false,
+    "showChevron": true,
+    "showCheck": false,
+    "label": "Label"
+   },
+   "variants": [
+    {
+     "size": "sm",
+     "state": "hover",
+     "open": "false",
+     "selected": "false"
+    }
+   ]
+  },
+  {
+   "id": "focus",
+   "label": "sm: focused",
+   "note": "Khớp: viền focus trong 2 px; lệch còn lại do khử răng ở góc bo.",
+   "focus": true,
+   "props": {
+    "showIcon": true,
+    "showCheckbox": false,
+    "showDragHandle": false,
+    "showLevel2": false,
+    "showLevel3": false,
+    "showLevel4": false,
+    "showChevron": true,
+    "showCheck": false,
+    "label": "Label"
+   },
+   "variants": [
+    {
+     "size": "sm",
+     "state": "focused",
+     "open": "false",
+     "selected": "false"
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "not-done",
+   "label": "Phần Figma chưa có trong code",
+   "note": "showDragHandle (kéo thả) chờ Linh duyệt thư viện; showCheck (dấu xong cuối dòng) dùng prop trailing."
+  }
+ ]
+}

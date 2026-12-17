@@ -18,3 +18,10 @@ Claude tự duyệt theo A13 (17/12/2026). Nguồn: Figma Tree view 12451:566966
 | showDragHandle | chưa làm | Kéo thả cần thư viện, để sau |
 
 Phím (APG): ↑ ↓, → mở hoặc vào con, ← đóng hoặc về cha, Home, End, Enter và Space chọn, gõ chữ tìm theo nhãn.
+
+## Lên Stable (17/12/2026)
+
+Claude tự duyệt theo A13. Trang so Figma và code (.Tree view item): https://claude.ai/artifact/JBJio1ZXm15dLishv96qkF
+- Sửa: bo hàng 6 (trước 8); md icon cách chữ 8 (sm giữ 6).
+- Giữ có chủ đích: chữ mục đã chọn text-primary (Figma text-tertiary, FB-79).
+- Khớp: cao 32, 36, đệm, hover, viền focus trong 2 px. Kéo thả (showDragHandle) chờ Linh duyệt thư viện.
