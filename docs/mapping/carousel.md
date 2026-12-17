@@ -12,3 +12,10 @@ Claude tự duyệt theo A13 (17/12/2026). Nguồn: Figma Carousel 17010:24574, 
 | (không có) | Pagination dot group: style dot · line, framed, size; gap 12 | `CarouselIndicators` `variant`, `framed` | Chấm đang xem fg-brand-primary-alt, dài gấp đôi; còn lại bg-quaternary |
 | (không có) | Carousel image | `CarouselIndicators framed` | Không làm component riêng |
 | [A11y] | region carousel, slide "1 of 5", nút có tên, không tự chạy, vuốt có nút | Giống; chấm là nút có aria-current (APG slide picker), ← → trong vùng, aria-live khi bấm | |
+
+## Bổ sung 17/12/2026 (Claude tự duyệt theo A13)
+
+| shadcn | Figma | Healing | Ghi chú |
+|---|---|---|---|
+| `orientation` horizontal · vertical | không có | `orientation` như shadcn | Dọc: chiều cao đặt ở CarouselContent, nút trên, dưới, phím ↑ ↓ |
+| `plugins={[Autoplay()]}` (Embla) | không có | `autoPlay` + `CarouselPlayPause` | APG Auto-rotating carousel: nút dừng đứng đầu Tab, dừng khi hover, focus; aria-live off khi chạy; giảm chuyển động thì không chạy |

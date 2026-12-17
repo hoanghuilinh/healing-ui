@@ -1174,6 +1174,18 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Nhiều slide cùng lúc"
   },
   {
+    "page": "Carousel",
+    "href": "/docs/components/carousel",
+    "id": "vertical",
+    "title": "Dọc"
+  },
+  {
+    "page": "Carousel",
+    "href": "/docs/components/carousel",
+    "id": "autoplay",
+    "title": "Tự chạy"
+  },
+  {
     "page": "Checkbox",
     "href": "/docs/components/checkbox",
     "id": "installation",

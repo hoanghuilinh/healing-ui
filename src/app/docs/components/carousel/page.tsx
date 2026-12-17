@@ -10,6 +10,7 @@ import {
   CarouselIndicators,
   CarouselItem,
   CarouselNext,
+  CarouselPlayPause,
   CarouselPrevious,
 } from "@/registry/healing/ui/carousel"
 
@@ -18,8 +19,10 @@ export const metadata: Metadata = { title: "Carousel" }
 const ROOT_PROPS = [
   ["aria-label", "tên vùng (bắt buộc), ví dụ \"Ảnh sản phẩm\"", ""],
   ["size", "md · lg: nút 36, 44 px; chấm 6, 8 px", "md"],
+  ["orientation", "horizontal · vertical (dọc: đặt chiều cao cho CarouselContent, phím ↑ ↓)", "horizontal"],
+  ["autoPlay", "true (5 giây) · số mili giây: tự chuyển, hết thì về đầu; dừng khi rê chuột, focus; không chạy khi giảm chuyển động", "false"],
   ["loop", "hết slide thì quay về đầu", "false"],
-  ["labels", "tên nút Trước, Sau, tên slide (\"1 of 5\"), tên chấm", "tiếng Anh"],
+  ["labels", "tên nút Trước, Sau, tên slide (\"1 of 5\"), tên chấm, nút tự chạy (play, pause)", "tiếng Anh"],
   ["onSelect, setApi", "nghe vị trí đang xem; nhận API scrollTo, scrollPrevious, scrollNext", ""],
 ] as const
 
@@ -31,6 +34,8 @@ const ITEM_PROPS = [
 ] as const
 
 const ARROW_PROPS = [["children", "đổi icon; tên đọc lấy từ labels", "chevron"]] as const
+
+const PLAY_PROPS = [["(không có prop riêng)", "tên đổi theo trạng thái: labels.pause khi đang chạy, labels.play khi dừng", ""]] as const
 
 const INDICATOR_PROPS = [
   ["variant", "dot · line (Figma style)", "dot"],
@@ -51,10 +56,11 @@ const CODE = `import {
   <CarouselIndicators />
 </Carousel>`
 
-const COMPOSITION = `Carousel (aria-label, size, loop)       ← region "carousel"
+const COMPOSITION = `Carousel (aria-label, size, orientation, autoPlay, loop) ← region "carousel"
 ├── CarouselContent                      ← vùng hiển thị, cuộn có điểm dừng
 │   └── CarouselItem                     ← group "slide", "1 of 5"
-├── CarouselPrevious · CarouselNext      ← nút tròn nổi hai bên
+├── CarouselPlayPause                    ← nút tự chạy (khi autoPlay), đặt đầu tiên
+├── CarouselPrevious · CarouselNext      ← nút tròn nổi hai bên (dọc: trên, dưới)
 └── CarouselIndicators (variant, framed) ← chấm chuyển slide`
 
 const COMPARE: readonly ComparisonItem[] = [
@@ -71,9 +77,9 @@ const SLIDES = [
   ["Hít thở 4-7-8", "bg-secondary text-secondary"],
 ] as const
 
-function Slide({ title, tone, tall = true }: { title: string; tone: string; tall?: boolean }) {
+function Slide({ title, tone, tall = true, fill = false }: { title: string; tone: string; tall?: boolean; fill?: boolean }) {
   return (
-    <div className={`flex ${tall ? "aspect-[16/10]" : "aspect-square"} items-center justify-center p-4xl ${tone}`}>
+    <div className={`flex ${fill ? "h-full" : tall ? "aspect-[16/10]" : "aspect-square"} items-center justify-center p-4xl ${tone}`}>
       <p className="text-center text-lg font-semibold">{title}</p>
     </div>
   )
@@ -88,7 +94,7 @@ export default function CarouselPage() {
       description={
         <p>
           Khung trình chiếu nhiều slide lướt ngang, có nút Trước, Sau và chấm chuyển slide. Vuốt, cuộn bằng bàn di hoặc phím ← →
-          khi focus trong carousel. Không tự chạy. Tên khác: Slider ảnh, Slideshow.
+          khi focus trong carousel. Lướt ngang hoặc dọc; mặc định không tự chạy, bật autoPlay thì kèm nút dừng. Tên khác: Slider ảnh, Slideshow.
         </p>
       }
       usage={CODE}
@@ -98,7 +104,8 @@ export default function CarouselPage() {
           <li>Vùng là region aria-roledescription=&quot;carousel&quot; có tên (aria-label); mỗi slide là group aria-roledescription=&quot;slide&quot; tên &quot;2 of 5&quot;.</li>
           <li>Nút Trước, Sau có tên (&quot;Previous slide&quot;, &quot;Next slide&quot;); ở đầu, cuối thì mờ đi bằng aria-disabled nên focus không bị mất.</li>
           <li>Chấm là nút &quot;Go to slide 2&quot;, chấm đang xem có aria-current; vùng bấm 24 × 24. Vùng hiển thị nhận focus, ← → để chuyển. Bấm nút hoặc chấm thì vùng aria-live đọc &quot;2 of 5&quot;.</li>
-          <li>Không tự chạy (WCAG 2.2.2). Vuốt có nút thay thế (2.5.7). Giảm chuyển động thì chuyển ngay, không trượt.</li>
+          <li>Mặc định không tự chạy. autoPlay theo APG Auto-rotating carousel: nút CarouselPlayPause đứng đầu thứ tự Tab (WCAG 2.2.2), dừng khi rê chuột hoặc focus vào trong, vùng aria-live tắt (off) khi đang chạy để không đọc liên tục; bật giảm chuyển động thì không tự chạy.</li>
+          <li>Vuốt có nút thay thế (2.5.7). Giảm chuyển động thì chuyển ngay, không trượt. Dọc dùng ↑ ↓.</li>
         </>
       }
       comparison={<ComparisonList current="carousel" items={COMPARE} />}
@@ -148,6 +155,36 @@ export default function CarouselPage() {
               <CarouselIndicators variant="line" />
             </Carousel>
           </Section>
+
+          <Section level={3} id="vertical" title="Dọc" note="orientation=&quot;vertical&quot;: đặt chiều cao cho CarouselContent; nút tròn nằm trên, dưới; phím ↑ ↓.">
+            <Carousel aria-label="Tin nổi bật" orientation="vertical" className="max-w-120">
+              <CarouselContent className="h-60">
+                {SLIDES.slice(0, 4).map(([title, tone]) => (
+                  <CarouselItem key={title}>
+                    <Slide title={title} tone={tone} fill />
+                  </CarouselItem>
+                ))}
+              </CarouselContent>
+              <CarouselPrevious />
+              <CarouselNext />
+            </Carousel>
+          </Section>
+
+          <Section level={3} id="autoplay" title="Tự chạy" note="autoPlay={6000}: 6 giây một slide, hết thì về đầu. CarouselPlayPause đặt trước CarouselContent; dừng khi rê chuột hoặc focus vào trong; không chạy khi bật giảm chuyển động.">
+            <Carousel aria-label="Khuyến mãi" autoPlay={6000} className="max-w-160">
+              <CarouselPlayPause />
+              <CarouselContent>
+                {SLIDES.slice(0, 4).map(([title, tone]) => (
+                  <CarouselItem key={title}>
+                    <Slide title={title} tone={tone} />
+                  </CarouselItem>
+                ))}
+              </CarouselContent>
+              <CarouselPrevious />
+              <CarouselNext />
+              <CarouselIndicators framed />
+            </Carousel>
+          </Section>
         </>
       }
       api={[
@@ -156,11 +193,12 @@ export default function CarouselPage() {
         { name: "CarouselItem", rows: ITEM_PROPS },
         { name: "CarouselPrevious, CarouselNext", rows: ARROW_PROPS },
         { name: "CarouselIndicators", rows: INDICATOR_PROPS },
+        { name: "CarouselPlayPause", rows: PLAY_PROPS },
       ]}
       shadcnMap={CAROUSEL_SHADCN_MAP}
       shadcnDiff={
         <>
-          <li>shadcn dùng Embla; Healing cuộn bằng CSS scroll-snap, không thêm thư viện. Chưa có <code>orientation=&quot;vertical&quot;</code> và plugin (autoplay).</li>
+          <li>shadcn dùng Embla; Healing cuộn bằng CSS scroll-snap, không thêm thư viện. <code>orientation</code> giữ như shadcn; tự chạy là prop <code>autoPlay</code> kèm nút CarouselPlayPause thay cho plugin Embla Autoplay.</li>
           <li><code>opts</code> thay bằng prop <code>loop</code>; <code>setApi</code> trả API gọn (selected, count, scrollTo, scrollPrevious, scrollNext).</li>
           <li>Nút Trước, Sau nằm trong vùng hiển thị (Figma), không ra ngoài như shadcn; thêm CarouselIndicators và size.</li>
         </>
@@ -172,6 +210,7 @@ export default function CarouselPage() {
           <li>Figma chưa có trạng thái nút ở đầu, cuối: code làm mờ 50%.</li>
           <li>Mỗi chấm là nút 24 × 24 (WCAG 2.5.8, như ghi chú A11y của Figma), nên chấm md cách nhau 18 px thay vì 12. Đề xuất Figma đổi gap hoặc thêm vùng bấm.</li>
           <li>Vùng hiển thị nhận focus (Tab) để cuộn bằng phím trên Safari; Figma chưa có trạng thái focus của vùng này.</li>
+          <li>Figma chưa có bản dọc và nút tự chạy (CarouselPlayPause): code dùng lại hình nút mũi tên, icon Media pause, Media play.</li>
         </>
       }
     />
