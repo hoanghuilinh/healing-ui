@@ -6244,6 +6244,78 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Disabled"
   },
   {
+    "page": "Social button",
+    "href": "/docs/components/social-button",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Social button",
+    "href": "/docs/components/social-button",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Social button",
+    "href": "/docs/components/social-button",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Social button",
+    "href": "/docs/components/social-button",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Social button",
+    "href": "/docs/components/social-button",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Social button",
+    "href": "/docs/components/social-button",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Social button",
+    "href": "/docs/components/social-button",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Social button",
+    "href": "/docs/components/social-button",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Social button",
+    "href": "/docs/components/social-button",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Social button",
+    "href": "/docs/components/social-button",
+    "id": "sign-in",
+    "title": "Form đăng nhập"
+  },
+  {
+    "page": "Social button",
+    "href": "/docs/components/social-button",
+    "id": "themes",
+    "title": "Theme"
+  },
+  {
+    "page": "Social button",
+    "href": "/docs/components/social-button",
+    "id": "sizes",
+    "title": "Size"
+  },
+  {
     "page": "Spinner",
     "href": "/docs/components/spinner",
     "id": "installation",

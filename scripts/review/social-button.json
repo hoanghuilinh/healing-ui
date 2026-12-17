@@ -1,0 +1,435 @@
+{
+ "component": "Social button",
+ "figmaSet": "1256:130788",
+ "hoverSelector": "[data-slot=\"social-button\"]",
+ "rows": [
+  {
+   "id": "brand-md",
+   "label": "theme brand, md, có chữ",
+   "note": "7 hãng.",
+   "variants": [
+    {
+     "size": "md",
+     "social": "google",
+     "theme": "brand",
+     "state": "default",
+     "showSupportingText": "true"
+    },
+    {
+     "size": "md",
+     "social": "facebook",
+     "theme": "brand",
+     "state": "default",
+     "showSupportingText": "true"
+    },
+    {
+     "size": "md",
+     "social": "github",
+     "theme": "brand",
+     "state": "default",
+     "showSupportingText": "true"
+    },
+    {
+     "size": "md",
+     "social": "apple",
+     "theme": "brand",
+     "state": "default",
+     "showSupportingText": "true"
+    },
+    {
+     "size": "md",
+     "social": "figma",
+     "theme": "brand",
+     "state": "default",
+     "showSupportingText": "true"
+    },
+    {
+     "size": "md",
+     "social": "dribbble",
+     "theme": "brand",
+     "state": "default",
+     "showSupportingText": "true"
+    },
+    {
+     "size": "md",
+     "social": "x",
+     "theme": "brand",
+     "state": "default",
+     "showSupportingText": "true"
+    }
+   ]
+  },
+  {
+   "id": "color-md",
+   "label": "theme color, md, có chữ",
+   "note": "7 hãng.",
+   "variants": [
+    {
+     "size": "md",
+     "social": "google",
+     "theme": "color",
+     "state": "default",
+     "showSupportingText": "true"
+    },
+    {
+     "size": "md",
+     "social": "facebook",
+     "theme": "color",
+     "state": "default",
+     "showSupportingText": "true"
+    },
+    {
+     "size": "md",
+     "social": "github",
+     "theme": "color",
+     "state": "default",
+     "showSupportingText": "true"
+    },
+    {
+     "size": "md",
+     "social": "apple",
+     "theme": "color",
+     "state": "default",
+     "showSupportingText": "true"
+    },
+    {
+     "size": "md",
+     "social": "figma",
+     "theme": "color",
+     "state": "default",
+     "showSupportingText": "true"
+    },
+    {
+     "size": "md",
+     "social": "dribbble",
+     "theme": "color",
+     "state": "default",
+     "showSupportingText": "true"
+    },
+    {
+     "size": "md",
+     "social": "x",
+     "theme": "color",
+     "state": "default",
+     "showSupportingText": "true"
+    }
+   ]
+  },
+  {
+   "id": "gray-md",
+   "label": "theme gray, md, có chữ",
+   "note": "7 hãng.",
+   "variants": [
+    {
+     "size": "md",
+     "social": "google",
+     "theme": "gray",
+     "state": "default",
+     "showSupportingText": "true"
+    },
+    {
+     "size": "md",
+     "social": "facebook",
+     "theme": "gray",
+     "state": "default",
+     "showSupportingText": "true"
+    },
+    {
+     "size": "md",
+     "social": "github",
+     "theme": "gray",
+     "state": "default",
+     "showSupportingText": "true"
+    },
+    {
+     "size": "md",
+     "social": "apple",
+     "theme": "gray",
+     "state": "default",
+     "showSupportingText": "true"
+    },
+    {
+     "size": "md",
+     "social": "figma",
+     "theme": "gray",
+     "state": "default",
+     "showSupportingText": "true"
+    },
+    {
+     "size": "md",
+     "social": "dribbble",
+     "theme": "gray",
+     "state": "default",
+     "showSupportingText": "true"
+    },
+    {
+     "size": "md",
+     "social": "x",
+     "theme": "gray",
+     "state": "default",
+     "showSupportingText": "true"
+    }
+   ]
+  },
+  {
+   "id": "brand-icon",
+   "label": "theme brand, md, chỉ logo",
+   "note": "7 hãng.",
+   "variants": [
+    {
+     "size": "md",
+     "social": "google",
+     "theme": "brand",
+     "state": "default",
+     "showSupportingText": "false"
+    },
+    {
+     "size": "md",
+     "social": "facebook",
+     "theme": "brand",
+     "state": "default",
+     "showSupportingText": "false"
+    },
+    {
+     "size": "md",
+     "social": "github",
+     "theme": "brand",
+     "state": "default",
+     "showSupportingText": "false"
+    },
+    {
+     "size": "md",
+     "social": "apple",
+     "theme": "brand",
+     "state": "default",
+     "showSupportingText": "false"
+    },
+    {
+     "size": "md",
+     "social": "figma",
+     "theme": "brand",
+     "state": "default",
+     "showSupportingText": "false"
+    },
+    {
+     "size": "md",
+     "social": "dribbble",
+     "theme": "brand",
+     "state": "default",
+     "showSupportingText": "false"
+    },
+    {
+     "size": "md",
+     "social": "x",
+     "theme": "brand",
+     "state": "default",
+     "showSupportingText": "false"
+    }
+   ]
+  },
+  {
+   "id": "color-icon",
+   "label": "theme color, md, chỉ logo",
+   "note": "7 hãng.",
+   "variants": [
+    {
+     "size": "md",
+     "social": "google",
+     "theme": "color",
+     "state": "default",
+     "showSupportingText": "false"
+    },
+    {
+     "size": "md",
+     "social": "facebook",
+     "theme": "color",
+     "state": "default",
+     "showSupportingText": "false"
+    },
+    {
+     "size": "md",
+     "social": "github",
+     "theme": "color",
+     "state": "default",
+     "showSupportingText": "false"
+    },
+    {
+     "size": "md",
+     "social": "apple",
+     "theme": "color",
+     "state": "default",
+     "showSupportingText": "false"
+    },
+    {
+     "size": "md",
+     "social": "figma",
+     "theme": "color",
+     "state": "default",
+     "showSupportingText": "false"
+    },
+    {
+     "size": "md",
+     "social": "dribbble",
+     "theme": "color",
+     "state": "default",
+     "showSupportingText": "false"
+    },
+    {
+     "size": "md",
+     "social": "x",
+     "theme": "color",
+     "state": "default",
+     "showSupportingText": "false"
+    }
+   ]
+  },
+  {
+   "id": "gray-icon",
+   "label": "theme gray, md, chỉ logo",
+   "note": "7 hãng.",
+   "variants": [
+    {
+     "size": "md",
+     "social": "google",
+     "theme": "gray",
+     "state": "default",
+     "showSupportingText": "false"
+    },
+    {
+     "size": "md",
+     "social": "facebook",
+     "theme": "gray",
+     "state": "default",
+     "showSupportingText": "false"
+    },
+    {
+     "size": "md",
+     "social": "github",
+     "theme": "gray",
+     "state": "default",
+     "showSupportingText": "false"
+    },
+    {
+     "size": "md",
+     "social": "apple",
+     "theme": "gray",
+     "state": "default",
+     "showSupportingText": "false"
+    },
+    {
+     "size": "md",
+     "social": "figma",
+     "theme": "gray",
+     "state": "default",
+     "showSupportingText": "false"
+    },
+    {
+     "size": "md",
+     "social": "dribbble",
+     "theme": "gray",
+     "state": "default",
+     "showSupportingText": "false"
+    },
+    {
+     "size": "md",
+     "social": "x",
+     "theme": "gray",
+     "state": "default",
+     "showSupportingText": "false"
+    }
+   ]
+  },
+  {
+   "id": "lg",
+   "label": "lg, brand, có chữ và chỉ logo",
+   "note": "Google, Facebook.",
+   "variants": [
+    {
+     "size": "lg",
+     "social": "google",
+     "theme": "brand",
+     "state": "default",
+     "showSupportingText": "true"
+    },
+    {
+     "size": "lg",
+     "social": "google",
+     "theme": "brand",
+     "state": "default",
+     "showSupportingText": "false"
+    },
+    {
+     "size": "lg",
+     "social": "facebook",
+     "theme": "brand",
+     "state": "default",
+     "showSupportingText": "true"
+    },
+    {
+     "size": "lg",
+     "social": "facebook",
+     "theme": "brand",
+     "state": "default",
+     "showSupportingText": "false"
+    }
+   ]
+  },
+  {
+   "id": "hover",
+   "label": "hover, brand",
+   "note": "7 hãng; ép hover.",
+   "hover": true,
+   "variants": [
+    {
+     "size": "md",
+     "social": "google",
+     "theme": "brand",
+     "state": "hover",
+     "showSupportingText": "false"
+    },
+    {
+     "size": "md",
+     "social": "facebook",
+     "theme": "brand",
+     "state": "hover",
+     "showSupportingText": "false"
+    },
+    {
+     "size": "md",
+     "social": "github",
+     "theme": "brand",
+     "state": "hover",
+     "showSupportingText": "false"
+    },
+    {
+     "size": "md",
+     "social": "apple",
+     "theme": "brand",
+     "state": "hover",
+     "showSupportingText": "false"
+    },
+    {
+     "size": "md",
+     "social": "figma",
+     "theme": "brand",
+     "state": "hover",
+     "showSupportingText": "false"
+    },
+    {
+     "size": "md",
+     "social": "dribbble",
+     "theme": "brand",
+     "state": "hover",
+     "showSupportingText": "false"
+    },
+    {
+     "size": "md",
+     "social": "x",
+     "theme": "brand",
+     "state": "hover",
+     "showSupportingText": "false"
+    }
+   ]
+  }
+ ]
+}
