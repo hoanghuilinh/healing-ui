@@ -1,0 +1,72 @@
+{
+ "component": "Search bar",
+ "figmaSet": "16521:36047",
+ "rows": [
+  {
+   "id": "ios-placeholder",
+   "label": "ios, placeholder",
+   "note": "Rộng 393.",
+   "variants": [
+    {
+     "platform": "ios",
+     "state": "placeholder"
+    }
+   ]
+  },
+  {
+   "id": "ios-filled",
+   "label": "ios, filled",
+   "note": "Rộng 393.",
+   "variants": [
+    {
+     "platform": "ios",
+     "state": "filled"
+    }
+   ]
+  },
+  {
+   "id": "ios-focused",
+   "label": "ios, focused",
+   "note": "Rộng 393.",
+   "variants": [
+    {
+     "platform": "ios",
+     "state": "focused"
+    }
+   ]
+  },
+  {
+   "id": "android-placeholder",
+   "label": "android, placeholder",
+   "note": "Rộng 393.",
+   "variants": [
+    {
+     "platform": "android",
+     "state": "placeholder"
+    }
+   ]
+  },
+  {
+   "id": "android-filled",
+   "label": "android, filled",
+   "note": "Rộng 393.",
+   "variants": [
+    {
+     "platform": "android",
+     "state": "filled"
+    }
+   ]
+  },
+  {
+   "id": "android-focused",
+   "label": "android, focused",
+   "note": "Rộng 393.",
+   "variants": [
+    {
+     "platform": "android",
+     "state": "focused"
+    }
+   ]
+  }
+ ]
+}

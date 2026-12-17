@@ -555,3 +555,7 @@ export const SOCIAL_BUTTON_SHADCN_MAP: readonly ShadcnMapRow[] = [
 export const FAB_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ['<Button className="fixed rounded-full shadow-lg"><PlusIcon />Soạn</Button>', '<Fab icon={<PlusIcon />}>Soạn</Fab>', "cỡ, bo góc, bóng theo Figma FAB; tự aria-hidden icon"],
 ]
+
+export const SEARCH_BAR_SHADCN_MAP: readonly ShadcnMapRow[] = [
+  ['<InputGroup><InputGroupAddon><SearchIcon /></InputGroupAddon><InputGroupInput type="search" /></InputGroup>', '<SearchBar platform="ios" />', "dáng iOS, Android theo Figma; Cancel, mũi tên, mic, nút xoá có sẵn"],
+]

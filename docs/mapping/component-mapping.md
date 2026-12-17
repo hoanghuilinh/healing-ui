@@ -71,6 +71,7 @@ Viết tắt nguồn tên: **APG** (W3C ARIA Authoring Practices), **sc** (shadc
 | Label | Label | | .Label 17224:2793 (base, ẩn) | `Label` | size 3, invalid, surface | đổi tên | Figma đặt dấu chấm (base nội bộ); code phát hành như sc. Figma giữ `.Label` làm base, docs gọi Label | sc, APG | không | Đã có (Aligned) |
 | Field | Field | Form field, Form item | Form field 16465:7362, .Hint text 17185:2753 | `Field`, `FieldLabel`, `FieldDescription`, `FieldError`, `FieldGroup`, `FieldSet`, `FieldLegend`, `FieldContent`, `FieldTitle`, `FieldSeparator` | invalid | đổi tên | Tên sc, ADS (Field); .Hint text là `FieldDescription` (hint) và `FieldError` (invalid) | sc, ADS, BUI Field | Label | Đã có (Aligned) |
 | Input | Input | Text field, Text input | Input 1090:57817 (360, type 9) | `Input` | size 4, invalid, state | tách | Figma gộp ô nhập trơn với ô có chữ, dropdown, nút ở hai đầu (type 9). Đề xuất: Input chỉ là ô trơn (như sc); các type có phần đi kèm chuyển sang Input group | sc, M3 Text field | Field | Đã có (Aligned) |
+| (không có) | Search bar | Thanh tìm kiếm, Search field mobile | Search bar 16521:36047 | `SearchBar` | platform 2 | Đã có | Lúc kiểm kê định gộp vào Input `type="search"`; tách vì khác API: role search, nút Cancel, mũi tên quay lại, mic, nút xoá, trạng thái đang gõ (A1b) ([bảng](search-bar.md)) | HIG Search field, M3 Search bar | Input | Sau |
 | Input Group | Input group | Input addon | (nằm trong Input type 9) | `InputGroup`, `InputGroupAddon`, `InputGroupButton`, `InputGroupInput`, `InputGroupText`, `InputGroupTextarea` | không | thiếu | Tách từ Input (API khác: addon, button); Figma cần set riêng hoặc ghi rõ type nào là group | sc | Input, Button | Đã có (Aligned) |
 | Textarea | Textarea | Multi-line text | Textarea 1238:278 (30) | `Textarea` | size 3, resize | khớp | | sc, HTML | Field | Đã có |
 | Input OTP | Input OTP | Verification code input, PIN input, One-time code | Verification code input 1106:66757 (12) | `InputOTP`, `InputOTPGroup`, `InputOTPSlot`, `InputOTPSeparator` | size 3, digits 2 | đổi tên | sc và Ant (Input.OTP) cùng gọi OTP; tên Figma dài, dev tìm "OTP" | sc, Ant | Field | Đã có |
@@ -226,7 +227,6 @@ Viết tắt nguồn tên: **APG** (W3C ARIA Authoring Practices), **sc** (shadc
 | shadcn | Healing đề xuất | Alias | Figma hiện tại | Phần con | Biến thể | Trạng thái | Lý do | Nguồn | Phụ thuộc | Ưu tiên |
 |---|---|---|---|---|---|---|---|---|---|---|
 | (không có) | Khung thiết bị | iPhone, Status bar, Keyboard | iPhone 17 14386:166580, Status bar 16500:100009, Keyboard 13227:4011 | | | thừa | Khung minh hoạ iOS, Android, không phải component web | HIG | | Không |
-| (không có) | Input (search) | Search bar | Search bar 16521:36047 | | platform 2 | gộp | Input `type="search"` dáng mobile | HIG Search field | Input group | Sau |
 | (không có) | App bar | Navigation bar, Top app bar | Navigation bar 14391:111 (50), Top app bar 16516:663 | | | Blocks | Thanh đầu màn hình mobile | HIG, M3 | Icon button | Sau |
 | (không có) | Tab bar | Bottom navigation | Tab bar 18223:509, Tab bar item 14707:1329 | | platform 2 | Blocks | Điều hướng đáy màn hình (link, không phải tablist) | HIG Tab bar, M3 Navigation bar | Link, Badge | Sau |
 | (không có) | Wheel picker | Picker | Wheel picker 14619:3196, column 14619:3135 | | type 5 | khớp | iOS picker; web dùng Select | HIG Picker | | Sau |
@@ -360,6 +360,7 @@ Người mới thường tìm theo việc cần làm, không theo tên component
 | Image upload | avatar upload, profile photo, logo upload, change photo |
 | Social button | sign in with google, login button, oauth, social login |
 | FAB | floating action button, nút nổi, Android |
+| Search bar | thanh tìm kiếm, iOS, Android |
 | Requirement list | input conditions, password requirements, validation checklist |
 | Slider field | kéo để chỉnh số, độ mờ, bảng thuộc tính, scrubber |
 | Spinner | đang tải, loading, chờ, loader |
