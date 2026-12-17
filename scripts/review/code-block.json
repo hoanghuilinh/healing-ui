@@ -1,0 +1,36 @@
+{
+ "component": "Code block",
+ "figmaSet": "1234:243",
+ "rows": [
+  {
+   "id": "horizontal",
+   "label": "horizontal: số dòng bên trái, nút nổi góc phải",
+   "note": "Đã sửa: nút chép (và nút thêm qua actions) nằm nổi góc phải cách mép 12, mã chạy hết bề rộng (trước chiếm một cột bên phải); mã cách cột số dòng 20 (trước 12). Lệch còn lại: Figma khung cố định cao 478, code ôm theo mã (460); màu tô cú pháp Figma vẽ tay không nhất quán giữa hai ví dụ (ví dụ true, String), code tô theo luật chung.",
+   "variants": [
+    {
+     "type": "horizontal"
+    }
+   ]
+  },
+  {
+   "id": "tabs",
+   "label": "vertical-with-tabs: dải tab, thu gọn có Show more",
+   "note": "Đã sửa: nút Show more nằm đè lên phần che mờ, cách đáy khung 32 (trước nằm dưới mã cách đáy 24, khung cao thêm); che mờ chỉ làm chữ nhạt dần, nền thẻ giữ nguyên (trước nền cũng mờ); thẻ mã viền phía ngoài và bóng lg, khung bóng xs như Figma; thêm expandLabel, collapseLabel cho CodeBlockTabs. Giữ: Figma có thêm nút trong thẻ mã, code chỉ để nút chép ở đầu khung (tránh hai nút chép); Figma bo khung trên 12 dưới 20, code bo đều 20.",
+   "variants": [
+    {
+     "type": "vertical-with-tabs"
+    }
+   ]
+  },
+  {
+   "id": "vertical",
+   "label": "vertical: thẻ mã trong khung, thu gọn có Show more",
+   "note": "Đã sửa như hàng trên: nút nổi cách mép thẻ 8, Show more đè lên che mờ, viền ngoài và bóng lg. Lệch còn lại: đường cong che mờ Figma đậm hơn một chút ở giữa dải; màu tô cú pháp (khoá của object Figma để đen).",
+   "variants": [
+    {
+     "type": "vertical"
+    }
+   ]
+  }
+ ]
+}

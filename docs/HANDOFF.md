@@ -88,6 +88,7 @@ Linh chuyển sang tài khoản Claude khác vì tài khoản cũ hết token. M
 2bl. Sidebar Aligned (P2, 17/12/2026, Claude tự duyệt theo A13): flush, floating, thu gọn icon, mobile Drawer, nhóm, mục con; bảng `docs/mapping/sidebar.md`; Figma CS-099, FB-75. Chưa làm: dual-tier, workspace, featured card, account card (Blocks), Nav item surface gray, chat, Nav item (vertical).
 2bm. Meter Aligned (P3, 17/12/2026, Claude tự duyệt theo A13): bán nguyệt, zones là prop; bảng `docs/mapping/meter.md`; Figma CS-100. Chưa làm: dạng thanh ngang, Activity gauge (Charts).
 2bn. Toolbar Aligned (P3, 17/12/2026, Claude tự duyệt theo A13): plain, floating, dọc; Bulk action bar là ví dụ Blocks; bảng `docs/mapping/toolbar.md`; Figma CS-101.
+2dv. Code block Stable (17/12/2026, Claude tự duyệt theo A13): trang so https://claude.ai/artifact/RJ1hH5Dqth71FgmqrW16Qk; nút nổi góc, Xem thêm đè che mờ, viền ngoài và bóng thẻ mã. Kế tiếp: Meter, Metric.
 2du. Table Stable (17/12/2026, Claude tự duyệt theo A13): trang so https://claude.ai/artifact/BNPDdHqtLVUG3Xyj5xBFvj và https://claude.ai/artifact/4wasfMUKpHNoVttrLk3PoQ; checkbox 20 cách 12, kẻ dưới phía trong, nền tiêu đề divider. Kế tiếp: Code block, Meter.
 2dt. Steps Stable (17/12/2026, Claude tự duyệt theo A13): trang so https://claude.ai/artifact/6fhHVX4BafxkYQBMNCcGc2; số đo theo Figma, prop connected và progressLabel. Kế tiếp: Table, Code block.
 2ds. Aspect ratio Stable (17/12/2026, Claude tự duyệt theo A13): trang so https://claude.ai/artifact/1DTA3iHaG6UihgJFUoQZq6; viền ảnh border-image. Kế tiếp: Steps, Table.

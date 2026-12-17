@@ -45,6 +45,7 @@ const PROPS_TABS = [
   ["defaultValue", "tab mở đầu", "tab đầu"],
   ["aria-label", "tên dải tab", "\"Ngôn ngữ\""],
   ["collapsible, collapsedHeight", "như CodeBlock", ""],
+  ["expandLabel, collapseLabel", "như CodeBlock", ""],
 ] as const
 
 const CODE = `import { CodeBlock } from "@/components/ui/code-block"
@@ -71,7 +72,7 @@ export default function CodeBlockPage() {
   return (
     <ComponentDoc
       slug="code-block"
-      status="Aligned"
+      status="Stable"
       figmaNodeId="1234-243"
       description={
         <p>
@@ -105,7 +106,7 @@ export default function CodeBlockPage() {
             <CodeBlockTabs items={INSTALL} aria-label="Lệnh cài Code block" />
           </Section>
 
-          <Section level={3} id="collapsible" title="Thu gọn" note="collapsible: cao 320 px, che mờ 160 px cuối, nút Xem thêm (Button sm secondary).">
+          <Section level={3} id="collapsible" title="Thu gọn" note="collapsible: cao 320 px, che mờ chữ 160 px cuối, nút Xem thêm (Button sm secondary) nằm đè lên phần che mờ, cách đáy 32.">
             <CodeBlock code={LONG} language="ts" variant="vertical" collapsible />
           </Section>
 
@@ -123,6 +124,7 @@ export default function CodeBlockPage() {
           <li>shadcn có Code Block trong AI Elements, tô màu bằng shiki. Healing tô nhẹ cho họ JavaScript, không thêm thư viện (thêm shiki cần Linh duyệt).</li>
           <li>Nút chép tự có (copyButton); shadcn thêm CodeBlockCopyButton làm children.</li>
           <li>Thêm variant vertical, collapsible và CodeBlockTabs theo Figma.</li>
+          <li>Nút chép và actions nằm nổi ở góc trên phải (Figma), mã chạy hết bề rộng.</li>
         </>
       }
       shadcnMap={CODE_BLOCK_SHADCN_MAP}

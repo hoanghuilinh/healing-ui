@@ -46,3 +46,21 @@ test("code block: tab và thu gọn", async ({ page }) => {
   await expect(page.getByRole("button", { name: "Thu gọn" })).toHaveAttribute("aria-expanded", "true")
   expect((await content.boundingBox())!.height).toBeGreaterThan(400)
 })
+
+test("code block: số đo theo Figma (nút nổi góc, Show more đè che mờ)", async ({ page }) => {
+  await page.goto("/review/code-block")
+  const block = page.locator("#horizontal [data-slot=code-block]")
+  const b = (await block.boundingBox())!
+  const actions = (await block.locator("[data-slot=code-block-actions]").boundingBox())!
+  expect(Math.round(b.x + b.width - (actions.x + actions.width))).toBe(12)
+  expect(Math.round(actions.y - b.y)).toBe(12)
+  const nums = (await block.locator("[data-slot=code-block-line-numbers]").boundingBox())!
+  const pre = (await block.locator("pre").boundingBox())!
+  expect(Math.round(pre.x - (nums.x + nums.width))).toBe(20)
+
+  const v = page.locator("#vertical [data-slot=code-block]").first()
+  const vb = (await v.boundingBox())!
+  const more = (await v.getByRole("button", { name: "Show more" }).boundingBox())!
+  expect(Math.round(vb.y + vb.height - (more.y + more.height))).toBe(32)
+  expect(Math.round(vb.height)).toBe(512)
+})

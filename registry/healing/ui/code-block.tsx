@@ -10,14 +10,23 @@ import { IconButton } from "@/registry/healing/ui/icon-button"
 
 // Tô cú pháp nhẹ, không thêm thư viện: chỉ cho họ JavaScript (js, jsx, ts, tsx, json); ngôn ngữ khác để chữ trơn.
 // Màu theo Figma: chú thích utility-green-700, từ khoá utility-pink-600, tên utility-blue-600, còn lại text-primary.
-const HIGHLIGHT_LANGUAGES = new Set(["js", "jsx", "ts", "tsx", "javascript", "typescript", "json"])
+const HIGHLIGHT_LANGUAGES = new Set([
+  "js",
+  "jsx",
+  "ts",
+  "tsx",
+  "javascript",
+  "typescript",
+  "json",
+])
 const KEYWORDS = new Set(
   (
     "import from export default const let var function return new if else for while do switch case break continue " +
     "class extends await async type interface as of in typeof instanceof void null undefined true false this try catch finally throw"
   ).split(" ")
 )
-const TOKEN = /(\/\/[^\n]*|\/\*[\s\S]*?\*\/)|("(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|`(?:\\.|[^`\\])*`)|([A-Za-z_$][\w$]*)/g
+const TOKEN =
+  /(\/\/[^\n]*|\/\*[\s\S]*?\*\/)|("(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|`(?:\\.|[^`\\])*`)|([A-Za-z_$][\w$]*)/g
 
 function highlight(code: string): React.ReactNode[] {
   const out: React.ReactNode[] = []
@@ -144,10 +153,18 @@ function CodeBlock({
   const lines = text.split("\n").length
   const numbers = showLineNumbers ?? variant === "horizontal"
   const collapsed = collapsible && !expanded
-  const body = language && HIGHLIGHT_LANGUAGES.has(language) ? highlight(text) : text
+  const body =
+    language && HIGHLIGHT_LANGUAGES.has(language) ? highlight(text) : text
 
   const actionBar = (actions || copyButton) && (
-    <div data-slot="code-block-actions" className="flex shrink-0 items-center gap-xs">
+    // Figma: nút nằm nổi ở góc (absolute), cách mép 12 (horizontal) hoặc 8 (thẻ mã vertical); mã chạy hết bề rộng.
+    <div
+      data-slot="code-block-actions"
+      className={cn(
+        "absolute z-10 flex items-center gap-xs",
+        variant === "vertical" ? "end-md top-md" : "end-xl top-xl"
+      )}
+    >
       {actions}
       {copyButton && <CodeBlockCopyButton />}
     </div>
@@ -157,9 +174,11 @@ function CodeBlock({
     <div
       data-slot="code-block-content"
       className={cn(
-        "relative flex min-w-0 flex-1 items-start gap-md p-3xl",
-        variant === "vertical" && "rounded-xl bg-primary-alt inset-ring inset-ring-(--color-border-secondary-alt)",
-        collapsed && "overflow-hidden mask-b-from-[calc(100%-160px)] mask-b-to-100%"
+        "relative flex min-w-0 flex-1 items-start p-3xl",
+        // Thẻ mã vertical: viền vẽ phía ngoài (stroke outside) và đổ bóng lg như Figma.
+        variant === "vertical" &&
+          "rounded-xl bg-primary-alt shadow-lg ring-1 ring-(--color-border-secondary-alt)",
+        collapsed && "overflow-hidden"
       )}
       style={collapsed ? { maxHeight: collapsedHeight } : undefined}
     >
@@ -168,7 +187,7 @@ function CodeBlock({
           aria-hidden="true"
           data-slot="code-block-line-numbers"
           className={cn(
-            "-my-3xl -ms-3xl me-xl shrink-0 self-stretch border-e border-secondary bg-secondary px-2xl py-3xl text-right font-mono text-sm text-quaternary select-none",
+            "-my-3xl -ms-3xl me-3xl shrink-0 self-stretch border-e border-secondary bg-secondary px-2xl py-3xl text-right font-mono text-sm text-quaternary select-none",
             variant === "vertical" && "rounded-s-xl"
           )}
         >
@@ -186,6 +205,19 @@ function CodeBlock({
         <code>{body}</code>
       </pre>
       {actionBar}
+      {collapsed && (
+        // Che mờ 160 px cuối bằng lớp phủ cùng màu nền: chỉ chữ mờ dần, nền thẻ giữ nguyên như Figma.
+        <div
+          aria-hidden="true"
+          data-slot="code-block-fade"
+          className={cn(
+            "pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-linear-to-b from-transparent",
+            variant === "vertical"
+              ? "to-(--color-bg-primary-alt)"
+              : "to-(--color-bg-primary)"
+          )}
+        />
+      )}
     </div>
   )
 
@@ -196,19 +228,36 @@ function CodeBlock({
         data-variant={variant}
         data-language={language}
         className={cn(
+          // bare (trong CodeBlockTabs): không làm mốc định vị, để nút Xem thêm canh theo đáy khung tab như Figma.
           "flex min-w-0 flex-col overflow-hidden",
+          !bare && "relative",
           !bare &&
             (variant === "horizontal"
               ? "rounded-xl bg-primary inset-ring inset-ring-(--color-border-secondary)"
-              : "rounded-3xl bg-secondary-alt p-md inset-ring inset-ring-(--color-border-secondary)"),
+              : "rounded-3xl bg-secondary-alt p-md shadow-xs inset-ring inset-ring-(--color-border-secondary)"),
           className
         )}
         {...props}
       >
         {content}
         {collapsible && (
-          <div data-slot="code-block-footer" className="flex justify-center px-5xl pt-xl pb-4xl">
-            <Button size="sm" hierarchy="secondary" aria-expanded={expanded} aria-controls={id} onClick={() => setExpanded((v) => !v)}>
+          // Thu gọn: nút nằm đè lên phần che mờ, cách đáy khung 32 như Figma; mở rộng: nút xuống dưới mã.
+          <div
+            data-slot="code-block-footer"
+            className={cn(
+              "flex justify-center px-5xl pb-5xl",
+              collapsed
+                ? "pointer-events-none absolute inset-x-0 bottom-0 z-10 *:pointer-events-auto"
+                : "pt-xl"
+            )}
+          >
+            <Button
+              size="sm"
+              hierarchy="secondary"
+              aria-expanded={expanded}
+              aria-controls={id}
+              onClick={() => setExpanded((v) => !v)}
+            >
               {expanded ? collapseLabel : expandLabel}
             </Button>
           </div>
@@ -218,7 +267,12 @@ function CodeBlock({
   )
 }
 
-type CodeBlockTabItem = { value: string; label: string; code: string; language?: string }
+type CodeBlockTabItem = {
+  value: string
+  label: string
+  code: string
+  language?: string
+}
 
 type CodeBlockTabsProps = Omit<React.ComponentProps<"div">, "defaultValue"> & {
   /** Mỗi tab một đoạn mã (npm, pnpm, yarn; hoặc từng tệp). */
@@ -228,6 +282,9 @@ type CodeBlockTabsProps = Omit<React.ComponentProps<"div">, "defaultValue"> & {
   "aria-label"?: string
   collapsible?: boolean
   collapsedHeight?: number
+  /** Nhãn nút mở rộng và thu gọn (như CodeBlock). */
+  expandLabel?: string
+  collapseLabel?: string
 }
 
 /**
@@ -241,6 +298,8 @@ function CodeBlockTabs({
   "aria-label": label = "Ngôn ngữ",
   collapsible,
   collapsedHeight,
+  expandLabel,
+  collapseLabel,
   ...props
 }: CodeBlockTabsProps) {
   const [value, setValue] = React.useState(defaultValue ?? items[0]?.value)
@@ -252,13 +311,20 @@ function CodeBlockTabs({
       onValueChange={(next) => setValue(next as string)}
       data-slot="code-block-tabs"
       className={cn(
-        "flex min-w-0 flex-col overflow-hidden rounded-3xl bg-secondary-alt inset-ring inset-ring-(--color-border-secondary)",
+        "relative flex min-w-0 flex-col overflow-hidden rounded-3xl bg-secondary-alt shadow-xs inset-ring inset-ring-(--color-border-secondary)",
         className
       )}
       {...props}
     >
-      <div data-slot="code-block-tabs-header" className="flex items-center gap-xl pt-md pe-md ps-xl">
-        <TabsPrimitive.List activateOnFocus aria-label={label} className="flex min-w-0 flex-1 overflow-x-auto">
+      <div
+        data-slot="code-block-tabs-header"
+        className="flex items-center gap-xl ps-xl pe-md pt-md"
+      >
+        <TabsPrimitive.List
+          activateOnFocus
+          aria-label={label}
+          className="flex min-w-0 flex-1 overflow-x-auto"
+        >
           {items.map((item) => (
             <TabsPrimitive.Tab
               key={item.value}
@@ -270,10 +336,16 @@ function CodeBlockTabs({
             </TabsPrimitive.Tab>
           ))}
         </TabsPrimitive.List>
-        {current && <CodeBlockCopyButton code={current.code.replace(/\n$/, "")} />}
+        {current && (
+          <CodeBlockCopyButton code={current.code.replace(/\n$/, "")} />
+        )}
       </div>
       {items.map((item) => (
-        <TabsPrimitive.Panel key={item.value} value={item.value} className="p-md outline-none">
+        <TabsPrimitive.Panel
+          key={item.value}
+          value={item.value}
+          className="p-md outline-none"
+        >
           <CodeBlock
             bare
             variant="vertical"
@@ -282,6 +354,8 @@ function CodeBlockTabs({
             copyButton={false}
             collapsible={collapsible}
             collapsedHeight={collapsedHeight}
+            expandLabel={expandLabel}
+            collapseLabel={collapseLabel}
           />
         </TabsPrimitive.Panel>
       ))}
@@ -290,4 +364,10 @@ function CodeBlockTabs({
 }
 
 export { CodeBlock, CodeBlockCopyButton, CodeBlockTabs }
-export type { CodeBlockCopyButtonProps, CodeBlockProps, CodeBlockTabItem, CodeBlockTabsProps, CodeBlockVariant }
+export type {
+  CodeBlockCopyButtonProps,
+  CodeBlockProps,
+  CodeBlockTabItem,
+  CodeBlockTabsProps,
+  CodeBlockVariant,
+}
