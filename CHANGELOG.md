@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 17/12/2026
 
+- **Color picker** (Aligned, thêm không phá API, Claude tự duyệt theo A13): ô chọn định dạng HEX · RGB · HSL theo Figma .Color inputs (`formats`, `defaultFormat`); RGB, HSL là 3 ô số (↑ ↓ tăng giảm, Shift 10); giá trị phát ra vẫn là mã hex. `labels.format`, `labels.channels`. Hàm `hsvaToRgb`, `rgbToHsva`, `hsvaToHsl`, `hslToHsva` trong lib/color.ts.
 - **Tag input** (Aligned, thêm không phá API, Claude tự duyệt theo A13): `layout="multi-line"` theo Figma: ô cao tối thiểu 112, 128 (size sm, md), đệm 12, thẻ chảy từ trên, trailing ở góc trên phải, kéo giãn dọc; bộ đếm số thẻ đặt bằng FieldDescription aside.
 - **Tour** (Aligned, Claude tự duyệt theo A13): thêm `spotlight`, `spotlightPadding` (lớp phủ bg-overlay 70% chừa sáng phần tử đích, chỉ để nhìn, không chặn chuột). Sửa lỗi: sang bước mới khung vẫn neo vào phần tử của bước 1.
 - **Carousel** (Aligned, thêm không phá API, Claude tự duyệt theo A13): `orientation="vertical"` (như shadcn; nút trên, dưới; phím ↑ ↓) và `autoPlay` (true là 5 giây, hoặc số mili giây) kèm `CarouselPlayPause` theo APG Auto-rotating carousel: dừng khi rê chuột, focus vào trong; aria-live off khi đang chạy; không tự chạy khi giảm chuyển động. `labels` thêm `play`, `pause`.

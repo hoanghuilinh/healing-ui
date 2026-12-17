@@ -16,6 +16,8 @@ const PROPS = [
   ["swatches", "hàng màu đã lưu: mã hex hoặc { color, name }; là radio group", ""],
   ["swatchesAction", "nút cạnh tiêu đề Saved, ví dụ Link Add", ""],
   ["bare", "bỏ khung (đặt trong popover có khung riêng)", "false"],
+  ["formats", "định dạng trong ô chọn: hex · rgb · hsl; một định dạng thì không có ô chọn. Giá trị phát ra vẫn là mã hex", "[\"hex\", \"rgb\", \"hsl\"]"],
+  ["defaultFormat", "định dạng hiện lúc đầu", "phần tử đầu của formats"],
   ["labels", "tên vùng màu, hue, độ trong, ô HEX, nút hút màu, tiêu đề Saved", "tiếng Anh"],
 ] as const
 
@@ -76,7 +78,7 @@ export default function ColorPickerPage() {
       figmaDiff={
         <>
           <li>Mới làm type solid-color (không tab). Chưa làm palette-picker, gradient-stops, image-upload, các kiểu chỉ hàng ô màu hay một thanh.</li>
-          <li>Ô định dạng (Select HEX, RGB, HSL) của .Color inputs: code chỉ có HEX.</li>
+          <li>Ô định dạng của .Color inputs là thẻ select gốc (không phải Select của Healing): chạy gọn trong popover của Color input, trên điện thoại mở bảng chọn của hệ điều hành.</li>
           <li>Nút hút màu chỉ hiện khi trình duyệt có EyeDropper (Chrome, Edge); Figma luôn hiện.</li>
         </>
       }

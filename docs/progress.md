@@ -56,6 +56,7 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 - Nhánh `claude/carousel-autoplay` (xếp trên tactile-button): Carousel `orientation`, `autoPlay`, `CarouselPlayPause`. Kế tiếp: merge sau #145.
 - Nhánh `claude/tour-spotlight` (xếp trên carousel-autoplay): Tour `spotlight`, sửa neo theo bước. Kế tiếp: merge sau #146.
 - Nhánh `claude/tag-input-multiline` (xếp trên tour-spotlight): Tag input `layout="multi-line"`. Kế tiếp: merge sau #147.
+- Nhánh `claude/color-formats` (xếp trên tag-input-multiline): Color picker định dạng HEX, RGB, HSL. Kế tiếp: merge sau #148.
 
 ## Chuỗi đã xong
 

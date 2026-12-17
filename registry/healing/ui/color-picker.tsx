@@ -3,16 +3,21 @@
 import * as React from "react"
 import { Radio } from "@base-ui/react/radio"
 import { RadioGroup } from "@base-ui/react/radio-group"
-import { EyeDropperIcon } from "@healing-icons/react"
+import { ChevronDownIcon, EyeDropperIcon } from "@healing-icons/react"
 
 import {
   AREA_GRADIENT,
   BLACK,
   clamp,
+  type ColorFormat,
   DEFAULT_COLOR,
   hexToHsva,
+  hslToHsva,
   type Hsva,
   hsvaToHex,
+  hsvaToHsl,
+  hsvaToRgb,
+  rgbToHsva,
   HUE_GRADIENT,
   normalizeHex,
 } from "@/registry/healing/lib/color"
@@ -22,6 +27,8 @@ import { cn } from "@/registry/healing/lib/utils"
 // (docs/mapping/color-picker.md, Claude tự duyệt theo CLAUDE.md A13 ngày 17/12/2026).
 // shadcn chưa có. Tự dựng, không thêm thư viện màu (A3): vùng màu (bão hoà × độ sáng), thanh hue, thanh độ trong,
 // ô mã HEX, nút hút màu (khi trình duyệt có EyeDropper), hàng màu đã lưu.
+// Định dạng ô nhập (Figma .Color inputs, thêm 17/12/2026): ô chọn HEX · RGB · HSL (thẻ select gốc, chạy tốt trong
+// popover của Color input), RGB, HSL là 3 ô số; giá trị phát ra vẫn luôn là mã hex.
 // Giá trị: chuỗi "#RRGGBB" (có độ trong thì "#RRGGBBAA"), chữ hoa.
 // A11y (Figma): vùng màu là slider 2 chiều có aria-valuetext "Saturation 60%, Brightness 80%" (← → bão hoà, ↑ ↓ độ sáng);
 // thanh hue, độ trong là slider; ô màu đã lưu là radio có tên (mã hex nếu không đặt tên).
@@ -102,6 +109,9 @@ type ColorPickerLabels = {
   hue: string
   alpha: string
   hex: string
+  format: string
+  /** Tên 3 ô của RGB, HSL. */
+  channels: { rgb: [string, string, string]; hsl: [string, string, string] }
   alphaInput: string
   eyedropper: string
   saved: string
@@ -113,6 +123,8 @@ const DEFAULT_LABELS: ColorPickerLabels = {
   hue: "Hue",
   alpha: "Opacity",
   hex: "Hex color",
+  format: "Color format",
+  channels: { rgb: ["Red", "Green", "Blue"], hsl: ["Hue", "Saturation", "Lightness"] },
   alphaInput: "Opacity percent",
   eyedropper: "Pick color from screen",
   saved: "Saved",
@@ -134,6 +146,54 @@ type ColorPickerProps = Omit<React.ComponentProps<"div">, "defaultValue" | "onCh
   labels?: Partial<ColorPickerLabels>
   /** Bỏ khung (dùng trong popover có khung riêng). Mặc định false. */
   bare?: boolean
+  /** Định dạng trong ô chọn (Figma .Color inputs). Một định dạng thì không có ô chọn. Mặc định hex, rgb, hsl. */
+  formats?: ColorFormat[]
+  /** Định dạng hiện lúc đầu. Mặc định phần tử đầu của formats. */
+  defaultFormat?: ColorFormat
+}
+
+const FORMAT_LABEL: Record<ColorFormat, string> = { hex: "HEX", rgb: "RGB", hsl: "HSL" }
+const CHANNEL_MAX: Record<"rgb" | "hsl", [number, number, number]> = { rgb: [255, 255, 255], hsl: [360, 100, 100] }
+
+/** Ô số của một kênh: gõ tự do, Enter hoặc rời ô thì kiểm và áp; ↑ ↓ tăng giảm 1 (Shift 10). */
+function ChannelInput({
+  label,
+  value,
+  max,
+  onCommit,
+  className,
+}: {
+  label: string
+  value: number
+  max: number
+  onCommit: (n: number) => void
+  className?: string
+}) {
+  const [draft, setDraft] = React.useState<string | null>(null)
+  const commit = (raw: string | null) => {
+    if (raw !== null && raw !== "") onCommit(Math.min(Math.max(Number(raw), 0), max))
+    setDraft(null)
+  }
+  return (
+    <input
+      aria-label={label}
+      inputMode="numeric"
+      autoComplete="off"
+      value={draft ?? String(value)}
+      onChange={(e) => setDraft(e.target.value.replace(/[^0-9]/g, "").slice(0, 3))}
+      onBlur={() => commit(draft)}
+      onKeyDown={(e) => {
+        if (e.key === "Enter") e.currentTarget.blur()
+        else if (e.key === "ArrowUp" || e.key === "ArrowDown") {
+          e.preventDefault()
+          const step = (e.key === "ArrowUp" ? 1 : -1) * (e.shiftKey ? 10 : 1)
+          onCommit(Math.min(Math.max(value + step, 0), max))
+          setDraft(null)
+        }
+      }}
+      className={cn("w-full min-w-0 bg-transparent px-sm text-center text-sm text-primary tabular-nums outline-none", className)}
+    />
+  )
 }
 
 /**
@@ -149,9 +209,12 @@ function ColorPicker({
   swatchesAction,
   labels: labelsProp,
   bare = false,
+  formats = ["hex", "rgb", "hsl"],
+  defaultFormat,
   className,
   ...props
 }: ColorPickerProps) {
+  const [format, setFormat] = React.useState<ColorFormat>(defaultFormat ?? formats[0] ?? "hex")
   const labels = { ...DEFAULT_LABELS, ...labelsProp }
   const [hsva, setHsva] = React.useState(() => hexToHsva(valueProp ?? defaultValue))
 
@@ -322,25 +385,63 @@ function ColorPicker({
       </div>
 
       <div data-slot="color-picker-inputs" className="flex h-9 rounded-md bg-primary shadow-xs inset-ring inset-ring-(--color-border-control) has-focus-visible:inset-ring-2 has-focus-visible:inset-ring-(--color-border-brand)">
-        <span aria-hidden className="flex items-center pl-lg text-sm font-medium text-tertiary">
-          HEX
-        </span>
-        <input
-          aria-label={labels.hex}
-          spellCheck={false}
-          autoComplete="off"
-          value={hexDraft ?? hsvaToHex(hsva, false)}
-          onChange={(e) => setHexDraft(e.target.value)}
-          onBlur={() => {
-            const next = hexDraft !== null ? normalizeHex(hexDraft) : null
-            if (next) update({ ...hexToHsva(next), a: next.length === 9 ? hexToHsva(next).a : hsva.a })
-            setHexDraft(null)
-          }}
-          onKeyDown={(e) => {
-            if (e.key === "Enter") e.currentTarget.blur()
-          }}
-          className="min-w-0 flex-1 bg-transparent px-lg text-sm text-primary uppercase tabular-nums outline-none"
-        />
+        {formats.length > 1 ? (
+          <span className="relative flex shrink-0 items-center border-r border-(--color-border-control)">
+            <select
+              aria-label={labels.format}
+              value={format}
+              onChange={(e) => setFormat(e.target.value as ColorFormat)}
+              className="h-full cursor-pointer appearance-none rounded-l-md bg-transparent pr-4xl pl-lg text-sm font-medium text-secondary outline-none"
+            >
+              {formats.map((f) => (
+                <option key={f} value={f}>
+                  {FORMAT_LABEL[f]}
+                </option>
+              ))}
+            </select>
+            <ChevronDownIcon aria-hidden className="pointer-events-none absolute right-xs size-4 text-fg-quaternary" />
+          </span>
+        ) : (
+          <span aria-hidden className="flex items-center pl-lg text-sm font-medium text-tertiary">
+            {FORMAT_LABEL[format]}
+          </span>
+        )}
+        {format === "hex" ? (
+          <input
+            aria-label={labels.hex}
+            spellCheck={false}
+            autoComplete="off"
+            value={hexDraft ?? hsvaToHex(hsva, false)}
+            onChange={(e) => setHexDraft(e.target.value)}
+            onBlur={() => {
+              const next = hexDraft !== null ? normalizeHex(hexDraft) : null
+              if (next) update({ ...hexToHsva(next), a: next.length === 9 ? hexToHsva(next).a : hsva.a })
+              setHexDraft(null)
+            }}
+            onKeyDown={(e) => {
+              if (e.key === "Enter") e.currentTarget.blur()
+            }}
+            className="min-w-0 flex-1 bg-transparent px-lg text-sm text-primary uppercase tabular-nums outline-none"
+          />
+        ) : (
+          <span data-slot="color-picker-channels" className="flex min-w-0 flex-1 items-center">
+            {(format === "rgb" ? hsvaToRgb(hsva) : hsvaToHsl(hsva)).map((n, i, all) => (
+              <ChannelInput
+                key={`${format}-${i}`}
+                label={labels.channels[format][i]}
+                value={n}
+                max={CHANNEL_MAX[format][i]}
+                onCommit={(next) => {
+                  const values = [...all] as [number, number, number]
+                  values[i] = next
+                  const c = format === "rgb" ? rgbToHsva(values, hsva.a) : hslToHsva(values, hsva.a)
+                  // Màu xám (S = 0) hoặc đen: giữ hue đang có để thanh hue không nhảy.
+                  update({ ...c, h: c.s === 0 || c.v === 0 ? hsva.h : c.h })
+                }}
+              />
+            ))}
+          </span>
+        )}
         {alpha ? (
           <span className="flex w-16 shrink-0 items-center border-l border-(--color-border-control) pr-lg">
             <input
