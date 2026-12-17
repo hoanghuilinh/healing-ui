@@ -14,6 +14,7 @@
 |---|---|---|---|
 | `size` 2xs · xs · sm · md · lg · xl | VARIANT | `size?: "2xs" \| "xs" \| "sm" \| "md" \| "lg" \| "xl"` | Mặc định code `md` (Figma mặc định 2xs chỉ vì kéo từ Assets ra là cỡ nhỏ nhất; description ghi "thường dùng md"). Lệch có chủ đích, ghi trong docs |
 | `hierarchy` primary · primary-neutral · secondary · secondary-brand · secondary-subtle · tertiary · tertiary-brand · elevated · glass · overlay · overlay-light · overlay-ghost | VARIANT | `hierarchy?:` union 12 giá trị, đúng thứ tự Figma | Mặc định `primary` như Figma |
+| Set riêng Tactile button (18407:1298): `size` 2xs đến xl, `color` brand · gray · green · red | VARIANT | `hierarchy="tactile"`, `tone` default · neutral · success · danger → `data-tactile-tone` | Gộp theo bảng mapping (chỉ khác hình). Thêm 17/12/2026, Claude tự duyệt theo A13 |
 | `tone` default · danger | VARIANT | `tone?: "default" \| "danger"` | danger chỉ có ở primary, secondary, secondary-subtle, tertiary: TypeScript báo lỗi khi ghép sai (union có điều kiện) |
 | `state` default · hover · focused · active | VARIANT | CSS: `hover:`, `focus-visible:`, `active:` | Không thành prop (B3) |
 | `state` disabled | VARIANT | `disabled?: boolean` | Thẻ `<button disabled>`; Base UI `focusableWhenDisabled` khi cần giải thích lý do (description: "ưu tiên để bấm được rồi báo lỗi") |

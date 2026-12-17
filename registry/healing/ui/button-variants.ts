@@ -91,6 +91,21 @@ const buttonVariants = cva(
           "before:bg-(image:--gradient-overlay-border) before:p-px",
           RIM_GRADIENT,
         ],
+        // Figma Tactile button 18407:1298 (gộp thành hierarchy theo bảng mapping): viên thuốc, thân gradient 3 điểm,
+        // đốm sáng toả từ trên (hover to hơn, active mờ đi), gờ viền gradient 1 px (đáy 2 px, nhấn còn 1 px),
+        // bóng Tactile/* (quầng sáng màu, bóng tiếp xúc, vệt sáng trên, bóng tối dưới). Màu lấy từ biến --tactile-*
+        // theo data-tactile-tone (Button, Icon button tự đặt từ tone).
+        tactile: [
+          "rounded-full text-(--tactile-content)",
+          "[--tactile-spot:60%] [--tactile-spot-w:85%] [--tactile-spot-h:50%] hover:[--tactile-spot:100%] hover:[--tactile-spot-w:119%] hover:[--tactile-spot-h:81%] active:[--tactile-spot:30%] active:[--tactile-spot-w:85%] active:[--tactile-spot-h:50%]",
+          "bg-[radial-gradient(ellipse_var(--tactile-spot-w)_var(--tactile-spot-h)_at_50%_10%,color-mix(in_srgb,var(--tactile-highlight)_var(--tactile-spot),transparent),transparent),linear-gradient(var(--tactile-body-top),var(--tactile-body-mid),var(--tactile-body-bottom))]",
+          "before:bg-[linear-gradient(var(--tactile-rim-top),var(--tactile-rim-bottom))] before:px-px before:pt-px before:pb-0.5 active:before:pb-px",
+          RIM_GRADIENT,
+          "shadow-[0_6px_12px_-2px_var(--tactile-glow),0_1px_2px_var(--tactile-shade),inset_0_1.5px_1px_var(--tactile-highlight),inset_0_-2px_3px_var(--tactile-shade)]",
+          "hover:shadow-[0_8px_16px_-2px_var(--tactile-glow),0_1px_2px_var(--tactile-shade),inset_0_1.5px_1px_var(--tactile-highlight),inset_0_-2px_3px_var(--tactile-shade)]",
+          "focus-visible:shadow-[0_0_0_2px_var(--color-bg-primary),0_0_0_4px_var(--color-focus-ring),0_1px_2px_var(--tactile-shade),inset_0_1.5px_1px_var(--tactile-highlight),inset_0_-2px_3px_var(--tactile-shade)]",
+          "active:shadow-[0_0_1px_var(--tactile-shade),inset_0_2px_3px_var(--tactile-shade),inset_0_-1px_1px_var(--tactile-highlight)]",
+        ],
         "overlay-ghost": [
           "bg-transparent text-white hover:bg-overlay-control active:bg-overlay-control-hover",
           "hover:backdrop-blur-lg focus-visible:bg-overlay-control focus-visible:shadow-focus-ring-inverse focus-visible:backdrop-blur-lg active:backdrop-blur-lg",
@@ -101,6 +116,9 @@ const buttonVariants = cva(
       tone: {
         default: "",
         danger: "",
+        // Chỉ cho hierarchy tactile (Figma color gray, green).
+        neutral: "",
+        success: "",
       },
     },
     compoundVariants: [
@@ -139,5 +157,14 @@ const buttonVariants = cva(
 
 type ButtonVariantProps = VariantProps<typeof buttonVariants>
 
-export { buttonVariants, RIM, RIM_GRADIENT }
-export type { ButtonVariantProps }
+type TactileTone = "default" | "neutral" | "success" | "danger"
+/** tone của hierarchy tactile → mode 4.6 Tactile (data-tactile-tone): brand, gray, green, red. */
+const TACTILE_TONE: Record<TactileTone, "brand" | "gray" | "green" | "red"> = {
+  default: "brand",
+  neutral: "gray",
+  success: "green",
+  danger: "red",
+}
+
+export { buttonVariants, RIM, RIM_GRADIENT, TACTILE_TONE }
+export type { ButtonVariantProps, TactileTone }

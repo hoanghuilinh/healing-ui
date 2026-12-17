@@ -4,10 +4,11 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 
 ## Đang chạy
 
-- Đang gộp chuỗi PR: #118 đến #143 đã merge; #144 Color picker gộp main, chờ CI.
+- Đang gộp chuỗi PR: #118 đến #144 đã merge; #145 Tactile button gộp main, chờ CI.
 
 ## Chuỗi đã xong
 
+- 17/12/2026: #144 Color picker Aligned, Figma CS-113.
 - 17/12/2026: #143 Time picker Aligned, Figma CS-112.
 - 17/12/2026: #142 Carousel Aligned, Figma CS-111.
 - 17/12/2026: #141 Tour Aligned, Figma CS-110.

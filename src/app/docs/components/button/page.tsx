@@ -26,16 +26,17 @@ const ON_SURFACE = [
 
 const DANGER = ["primary", "secondary", "secondary-subtle", "tertiary"] as const
 const SIZES = ["2xs", "xs", "sm", "md", "lg", "xl"] as const
+const TACTILE_TONES = ["default", "neutral", "success", "danger"] as const
 
 const PROPS = [
   [
     "hierarchy",
-    "primary · primary-neutral · secondary · secondary-brand · secondary-subtle · tertiary · tertiary-brand · elevated · glass · overlay · overlay-light · overlay-ghost",
+    "primary · primary-neutral · secondary · secondary-brand · secondary-subtle · tertiary · tertiary-brand · elevated · glass · overlay · overlay-light · overlay-ghost · tactile",
     "primary",
   ],
   [
     "tone",
-    "default · danger (chỉ primary, secondary, secondary-subtle, tertiary)",
+    "default · danger (chỉ primary, secondary, secondary-subtle, tertiary, tactile) · neutral · success (chỉ tactile)",
     "default",
   ],
   ["size", "2xs · xs · sm · md · lg · xl", "md (Figma 2xs)"],
@@ -166,6 +167,27 @@ export default function ButtonPage() {
             </Section>
 
             <Section level={3}
+              id="tactile"
+              title="Tactile"
+              note="Nút nổi khối kiểu đồ vật thật (Figma Tactile button): viên thuốc, đốm sáng lớn dần khi hover, lún xuống khi nhấn. Dùng cho một hành động nổi bật trên trang giới thiệu, onboarding, thẻ khuyến mãi; không dùng trong form hay bảng. tone chọn màu: default (brand), neutral, success, danger."
+            >
+              <div className="flex flex-wrap items-center gap-md">
+                {TACTILE_TONES.map((t) => (
+                  <Button key={t} hierarchy="tactile" tone={t} iconLeading={<PlusIcon />}>
+                    {t}
+                  </Button>
+                ))}
+              </div>
+              <div className="mt-xl flex flex-wrap items-end gap-md">
+                {SIZES.map((s) => (
+                  <Button key={s} hierarchy="tactile" size={s}>
+                    {s}
+                  </Button>
+                ))}
+              </div>
+            </Section>
+
+            <Section level={3}
               id="size"
               title="Size"
               note="Cùng chiều cao với Input, Select cùng size. Full-width chỉ dùng từ md trở lên."
@@ -260,7 +282,7 @@ export default function ButtonPage() {
       shadcnDiff={
         <>
           <li>
-            Kiểu dáng tách thành hierarchy (mức nhấn mạnh, 12 giá trị theo Figma) và tone (default, danger) thay cho
+            Kiểu dáng tách thành hierarchy (mức nhấn mạnh, 13 giá trị theo Figma, gồm tactile) và tone (default, danger; tactile thêm neutral, success) thay cho
             variant: có được nút phụ màu đỏ nhẹ (secondary, secondary-subtle, tertiary + danger), shadcn chỉ có nút đỏ đậm.
           </li>
           <li>
