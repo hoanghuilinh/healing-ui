@@ -3,7 +3,7 @@ import type { Metadata } from "next"
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
-import { SidebarDemo, SidebarSectionsDemo, SidebarSlimDemo } from "@/components/SidebarDemos"
+import { SidebarDemo, SidebarRailDemo, SidebarSectionsDemo, SidebarSlimDemo } from "@/components/SidebarDemos"
 import { SIDEBAR_SHADCN_MAP } from "@/lib/shadcn-map"
 
 export const metadata: Metadata = { title: "Sidebar" }
@@ -33,6 +33,14 @@ const SUB_BUTTON_PROPS = [
   ["isActive", "trang hiện tại: đường brand 2 px, nền bg-secondary, Semibold, aria-current", "false"],
   ["size", "sm 32 · md 36", "md"],
   ["href, render", "liên kết (mặc định thẻ a)", ""],
+] as const
+
+const RAIL_PROPS = [
+  ["icon", "icon trên nhãn: 20 (full), 24 trong khung 40 (icon)", ""],
+  ["variant", "full: cả ô đổi nền bg-tertiary · icon: chỉ khung icon nổi bg-primary, cho rail nền xám", "full"],
+  ["isActive", "trang hiện tại: chữ Semibold text-primary, aria-current khi là liên kết", "false"],
+  ["hideLabel", "ẩn nhãn khỏi màn hình, vẫn là tên đọc", "false"],
+  ["render", "liên kết: render={<a href=\"…\" />}", ""],
 ] as const
 
 const TRIGGER_PROPS = [
@@ -130,6 +138,10 @@ export default function SidebarPage() {
           <Section level={3} id="slim" title="Thu gọn" note="Figma type slim: rail 68, mục 36 × 36 chỉ icon, tooltip bên phải; badge, mũi tên, tên nhóm ẩn. defaultOpen={false}.">
             <SidebarSlimDemo />
           </Section>
+
+          <Section level={3} id="rail" title="Rail dọc" note="Figma Nav item (vertical): icon trên, nhãn Text xs dưới, ô đệm 8 bo 8. variant full (nền trắng: trang hiện tại nền bg-tertiary) và icon (rail nền xám: khung icon 40 nổi bg-primary). Dùng cho rail dọc, tab bar; thanh bên đầy đủ dùng SidebarMenuButton.">
+            <SidebarRailDemo />
+          </Section>
         </>
       }
       api={[
@@ -138,6 +150,7 @@ export default function SidebarPage() {
         { name: "SidebarGroupLabel", rows: GROUP_LABEL_PROPS },
         { name: "SidebarMenuButton", rows: BUTTON_PROPS },
         { name: "SidebarMenuSubButton", rows: SUB_BUTTON_PROPS },
+        { name: "SidebarRailButton", rows: RAIL_PROPS },
         { name: "SidebarTrigger", rows: TRIGGER_PROPS },
       ]}
       shadcnMap={SIDEBAR_SHADCN_MAP}

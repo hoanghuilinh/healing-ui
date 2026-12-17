@@ -366,6 +366,82 @@ function collectText(node: React.ReactNode): string {
   return ""
 }
 
+const RAIL_BUTTON = cn(
+  "group/rail-button flex min-w-0 flex-col items-center gap-xs text-xs font-medium text-secondary outline-none transition-colors",
+  "disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50",
+  "data-active:font-semibold data-active:text-primary [&_svg]:shrink-0 [&_svg]:text-fg-quaternary"
+)
+const RAIL_VARIANT = {
+  /** Figma style full-active: cả ô đổi nền, icon 20. */
+  full: "w-full rounded-md p-md hover:bg-primary-hover focus-visible:shadow-focus-ring data-active:bg-tertiary [&_svg]:size-5",
+  /** Figma style icon-active: chỉ khung icon 40 đổi nền (bg-primary nổi), icon 24; hợp thanh nền xám. */
+  icon: "w-full [&_svg]:size-6",
+} as const
+
+// Figma Nav item (vertical) icon-active current: viền 1 px đen 8%, bốn lớp bóng mờ 1 đến 3%, gờ sáng trên, gờ tối dưới.
+const RAIL_ICON_ACTIVE_SHADOW =
+  "group-data-active/rail-button:shadow-[inset_0_1px_0_var(--color-white),inset_0_-1px_0_color-mix(in_srgb,var(--color-black)_3%,transparent),0_1px_2px_-0.5px_color-mix(in_srgb,var(--color-black)_3%,transparent),0_3px_3px_-1px_color-mix(in_srgb,var(--color-black)_3%,transparent),0_8px_5px_-2px_color-mix(in_srgb,var(--color-black)_2%,transparent),0_14px_5px_-3px_color-mix(in_srgb,var(--color-black)_1%,transparent),0_0_0_1px_color-mix(in_srgb,var(--color-black)_8%,transparent)]"
+
+type SidebarRailButtonProps = useRender.ComponentProps<"button"> & {
+  /** Trang hiện tại (Figma current). Liên kết thì ra aria-current="page". */
+  isActive?: boolean
+  /** full (mặc định): cả ô đổi nền · icon: chỉ khung icon đổi nền, cho rail nền xám (Figma surface gray-lighter). */
+  variant?: keyof typeof RAIL_VARIANT
+  /** Icon từ @healing-icons/react. */
+  icon: React.ReactNode
+  /** Ẩn nhãn khỏi màn hình, vẫn là tên đọc (Figma showText=false). */
+  hideLabel?: boolean
+}
+
+/**
+ * Mục điều hướng dọc (Figma Nav item (vertical)): icon trên, nhãn Text xs dưới; cho rail dọc, tab bar.
+ * Đặt trong SidebarMenuItem; liên kết: render={<a href="…" />}.
+ */
+function SidebarRailButton({
+  className,
+  isActive = false,
+  variant = "full",
+  icon,
+  hideLabel = false,
+  render,
+  children,
+  ...props
+}: SidebarRailButtonProps) {
+  const isLink = React.isValidElement(render) && (render.type === "a" || "href" in (render.props as object))
+  return useRender({
+    defaultTagName: "button",
+    render,
+    props: mergeProps<"button">(
+      {
+        ...({ "data-slot": "sidebar-rail-button", "data-variant": variant } as object),
+        ...(isActive ? ({ "data-active": "", ...(isLink ? { "aria-current": "page" } : {}) } as object) : {}),
+        ...(!render ? { type: "button" as const } : {}),
+        className: cn(RAIL_BUTTON, RAIL_VARIANT[variant], className),
+        children: (
+          <>
+            {variant === "icon" ? (
+              <span
+                data-slot="sidebar-rail-icon"
+                className={cn(
+                  "flex size-10 items-center justify-center rounded-md transition-colors group-hover/rail-button:bg-primary-hover group-data-active/rail-button:bg-primary",
+                  RAIL_ICON_ACTIVE_SHADOW,
+                  "group-focus-visible/rail-button:shadow-focus-ring"
+                )}
+              >
+                {icon}
+              </span>
+            ) : (
+              icon
+            )}
+            <span className={cn("w-full truncate text-center", hideLabel && "sr-only")}>{children}</span>
+          </>
+        ),
+      },
+      props
+    ),
+  })
+}
+
 /** Số đếm cuối mục (Figma showBadge): pill xám 20 px. Ẩn khi thu gọn. */
 function SidebarMenuBadge({ className, ...props }: React.ComponentProps<"span">) {
   return (
@@ -505,6 +581,7 @@ export {
   SidebarMenuSubButton,
   SidebarMenuSubItem,
   SidebarProvider,
+  SidebarRailButton,
   SidebarSeparator,
   SidebarTrigger,
   useSidebar,
@@ -516,6 +593,7 @@ export type {
   SidebarMenuSubButtonProps,
   SidebarProps,
   SidebarProviderProps,
+  SidebarRailButtonProps,
   SidebarTriggerProps,
   SidebarVariant,
 }

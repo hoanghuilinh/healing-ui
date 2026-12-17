@@ -92,6 +92,7 @@ Bản đầu 11/12/2026: rà Variables (16 collection, đọc bằng Plugin API)
 | 84 | .Hint text 17185:2753 (tone warning, success) | Icon triangle-warning, circle-check giữ màu xám mặc định của icon trong khi chữ đã đổi text-warning-primary, text-success-primary | Dev đo màu icon theo Figma sẽ ra xám, lệch tông với chữ; code tô icon fg-warning-secondary, fg-success-secondary | Gắn màu icon fg-warning-secondary, fg-success-secondary cho hai tone (như invalid dùng fg-error-secondary) | Thấp | Đề xuất |
 | 85 | Carousel image 1253:237 (set cũ) | Set cũ vẽ lại Carousel với ảnh và chấm framed; size lg đặt mũi tên cách mép 20, còn set Carousel mới 17010:24574 đặt 16 | Dev tra Carousel image sẽ đo lề mũi tên lg khác set mới; hai set cho một component | Đánh dấu set Archive, dùng Carousel với CarouselIndicators framed; hoặc đổi lề lg về 16 | Thấp | Chờ Linh (archive) |
 | 86 | Select menu 14500:40322 | Khung content bo radius-md (8), còn menu của Select state=open và SelectContent bo radius-lg (10) | Inline select, Compact select mở menu bo khác Select | Gắn radius-lg | Thấp | Đã sửa (CS-123) |
+| 87 | Nav item (vertical) 14402:182579 (style icon-active, state hover) | Rê chuột không đổi gì: khung icon trong suốt như state default (style full-active có nền bg-primary_hover) | Người dùng không thấy phản hồi khi rê chuột trên rail nền xám | Tô khung icon bg-primary_hover ở state hover (code đã làm) | Thấp | Đã sửa (CS-145) |
 
 ## Ghi chú không cần sửa Figma (để code xử lý)
 
