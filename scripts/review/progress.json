@@ -1,0 +1,135 @@
+{
+ "component": "Progress",
+ "figmaSet": "1085:57382",
+ "rows": [
+  {
+   "id": "tone-sm",
+   "label": "5 tone, sm (rãnh 4), không chữ",
+   "note": "Khớp: rãnh 4, màu 5 tone.",
+   "variants": [
+    {
+     "size": "sm",
+     "label": "false",
+     "tone": "brand"
+    },
+    {
+     "size": "sm",
+     "label": "false",
+     "tone": "neutral"
+    },
+    {
+     "size": "sm",
+     "label": "false",
+     "tone": "success"
+    },
+    {
+     "size": "sm",
+     "label": "false",
+     "tone": "warning"
+    },
+    {
+     "size": "sm",
+     "label": "false",
+     "tone": "error"
+    }
+   ]
+  },
+  {
+   "id": "tone-md",
+   "label": "5 tone, md (rãnh 8)",
+   "note": "Khớp: rãnh 8.",
+   "variants": [
+    {
+     "size": "md",
+     "label": "false",
+     "tone": "brand"
+    },
+    {
+     "size": "md",
+     "label": "false",
+     "tone": "neutral"
+    },
+    {
+     "size": "md",
+     "label": "false",
+     "tone": "success"
+    },
+    {
+     "size": "md",
+     "label": "false",
+     "tone": "warning"
+    },
+    {
+     "size": "md",
+     "label": "false",
+     "tone": "error"
+    }
+   ]
+  },
+  {
+   "id": "label-sm",
+   "label": "5 vị trí chữ, sm",
+   "note": "right, top, bottom khớp. top-floating, bottom-floating: bong bóng bên Figma tràn khỏi khung instance (không chiếm chỗ) nên ảnh Figma bị cắt; code chừa khoảng 40 cho bong bóng (đã ghi ở bảng mapping). Vị trí bong bóng theo đầu đoạn tô khớp.",
+   "variants": [
+    {
+     "size": "sm",
+     "label": "right",
+     "tone": "brand"
+    },
+    {
+     "size": "sm",
+     "label": "top",
+     "tone": "brand"
+    },
+    {
+     "size": "sm",
+     "label": "bottom",
+     "tone": "brand"
+    },
+    {
+     "size": "sm",
+     "label": "top-floating",
+     "tone": "brand"
+    },
+    {
+     "size": "sm",
+     "label": "bottom-floating",
+     "tone": "brand"
+    }
+   ]
+  },
+  {
+   "id": "label-md",
+   "label": "5 vị trí chữ, md",
+   "note": "Như hàng sm.",
+   "variants": [
+    {
+     "size": "md",
+     "label": "right",
+     "tone": "brand"
+    },
+    {
+     "size": "md",
+     "label": "top",
+     "tone": "brand"
+    },
+    {
+     "size": "md",
+     "label": "bottom",
+     "tone": "brand"
+    },
+    {
+     "size": "md",
+     "label": "top-floating",
+     "tone": "brand"
+    },
+    {
+     "size": "md",
+     "label": "bottom-floating",
+     "tone": "brand"
+    }
+   ]
+  }
+ ],
+ "questions": []
+}

@@ -25,3 +25,7 @@
 
 - Không xuất ProgressTrack, ProgressIndicator, ProgressLabel, ProgressValue như shadcn: bố cục nhãn của Figma có 6 kiểu cố định, gói sẵn đỡ sai khoảng cách. Cần bố cục khác thì đề xuất thêm phần con.
 - Phần trăm tự viết "60%" (không theo Intl) để giống Figma ở mọi locale.
+
+## Lên Stable (17/12/2026)
+
+Trang so Figma và code: thanh 4 hàng https://claude.ai/artifact/MpL14YbPYsrjAsGE8Te5aq, vòng 3 hàng https://claude.ai/artifact/DJDP5vkQoQYcTS9UmDbGnZ. Sửa code: vòng tròn trước đó đặt nét bên trong vòng `ring` nên vòng ngoài nhỏ hơn Figma một độ dày nét (xs 144 thay vì 160); nay bán kính = ring / 2 (nét căn giữa như Figma, vòng ngoài = khung), nửa vòng cao = nửa khung + nửa nét. Sửa Figma CS-118: cung tô nửa vòng là 144° (80% nửa vòng) dù chữ 40%, nay 72°. Lệch còn lại: bong bóng floating bên Figma tràn khỏi khung, code chừa khoảng 40 (có chủ đích); chữ 2xs nửa vòng lệch vài px. Claude tự duyệt theo A13.

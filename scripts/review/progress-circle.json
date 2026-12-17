@@ -1,0 +1,108 @@
+{
+ "component": "Progress (circle)",
+ "figmaSet": "1084:2717",
+ "rows": [
+  {
+   "id": "circle",
+   "label": "Vòng, 6 size, 40%, nhãn Storage used",
+   "note": "Khớp sau khi sửa code: trước đó nét nằm trong vòng ring nên vòng ngoài nhỏ hơn Figma một độ dày nét (xs 144 thay vì 160). Nay bán kính = ring / 2, vòng ngoài = khung như Figma.",
+   "variants": [
+    {
+     "size": "3xs",
+     "shape": "circle",
+     "tone": "brand"
+    },
+    {
+     "size": "2xs",
+     "shape": "circle",
+     "tone": "brand"
+    },
+    {
+     "size": "xs",
+     "shape": "circle",
+     "tone": "brand"
+    },
+    {
+     "size": "sm",
+     "shape": "circle",
+     "tone": "brand"
+    },
+    {
+     "size": "md",
+     "shape": "circle",
+     "tone": "brand"
+    },
+    {
+     "size": "lg",
+     "shape": "circle",
+     "tone": "brand"
+    }
+   ]
+  },
+  {
+   "id": "half-circle",
+   "label": "Nửa vòng, 5 size (Figma không có 3xs)",
+   "note": "Khớp sau Figma CS-118: cung tô nửa vòng trong Figma là 144° (80% nửa vòng) dù chữ ghi 40%; sửa thành 72°. Code cũng sửa bán kính như hàng trên; cao nửa vòng = nửa khung + nửa nét (lg 154). Chữ 2xs bên code cao hơn vài px (lệch nhỏ).",
+   "variants": [
+    {
+     "size": "2xs",
+     "shape": "half-circle",
+     "tone": "brand"
+    },
+    {
+     "size": "xs",
+     "shape": "half-circle",
+     "tone": "brand"
+    },
+    {
+     "size": "sm",
+     "shape": "half-circle",
+     "tone": "brand"
+    },
+    {
+     "size": "md",
+     "shape": "half-circle",
+     "tone": "brand"
+    },
+    {
+     "size": "lg",
+     "shape": "half-circle",
+     "tone": "brand"
+    }
+   ]
+  },
+  {
+   "id": "tone",
+   "label": "5 tone, vòng 2xs",
+   "note": "Khớp 5 tone.",
+   "variants": [
+    {
+     "size": "2xs",
+     "shape": "circle",
+     "tone": "brand"
+    },
+    {
+     "size": "2xs",
+     "shape": "circle",
+     "tone": "neutral"
+    },
+    {
+     "size": "2xs",
+     "shape": "circle",
+     "tone": "success"
+    },
+    {
+     "size": "2xs",
+     "shape": "circle",
+     "tone": "warning"
+    },
+    {
+     "size": "2xs",
+     "shape": "circle",
+     "tone": "error"
+    }
+   ]
+  }
+ ],
+ "questions": []
+}
