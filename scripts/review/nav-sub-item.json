@@ -1,0 +1,93 @@
+{
+ "component": "Nav sub item",
+ "figmaSet": "18951:4074",
+ "hoverSelector": "[data-slot=sidebar-menu-sub-button]",
+ "rows": [
+  {
+   "id": "sm",
+   "label": "sm: default, current, disabled",
+   "note": "Khớp: đường dẫn 1 px, mục hiện tại đường brand 2 px.",
+   "props": {
+    "label": "Label",
+    "showBadge": false
+   },
+   "variants": [
+    {
+     "current": "false",
+     "state": "default",
+     "size": "sm"
+    },
+    {
+     "current": "true",
+     "state": "default",
+     "size": "sm"
+    },
+    {
+     "current": "false",
+     "state": "disabled",
+     "size": "sm"
+    }
+   ]
+  },
+  {
+   "id": "md",
+   "label": "md: default, current, disabled",
+   "note": "Khớp.",
+   "props": {
+    "label": "Label",
+    "showBadge": false
+   },
+   "variants": [
+    {
+     "current": "false",
+     "state": "default",
+     "size": "md"
+    },
+    {
+     "current": "true",
+     "state": "default",
+     "size": "md"
+    },
+    {
+     "current": "false",
+     "state": "disabled",
+     "size": "md"
+    }
+   ]
+  },
+  {
+   "id": "hover",
+   "label": "md: hover",
+   "note": "Khớp.",
+   "hover": true,
+   "props": {
+    "label": "Label",
+    "showBadge": false
+   },
+   "variants": [
+    {
+     "current": "false",
+     "state": "hover",
+     "size": "md"
+    }
+   ]
+  },
+  {
+   "id": "focus",
+   "label": "md: focused",
+   "note": "Khớp.",
+   "focus": true,
+   "props": {
+    "label": "Label",
+    "showBadge": false
+   },
+   "variants": [
+    {
+     "current": "false",
+     "state": "focused",
+     "size": "md"
+    }
+   ]
+  }
+ ]
+}

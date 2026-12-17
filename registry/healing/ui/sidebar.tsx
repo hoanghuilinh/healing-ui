@@ -239,13 +239,13 @@ function SidebarContent({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
-/** Chân thanh: liên kết phụ, thẻ tài khoản (Figma Footer: đệm 16, khe 12). */
+/** Chân thanh: liên kết phụ, thẻ tài khoản (Figma Footer: đệm ngang 16, dưới 20, khe 12; thu gọn đệm 12, dưới 16). */
 function SidebarFooter({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="sidebar-footer"
       className={cn(
-        "flex flex-col gap-xl px-2xl pt-xl pb-2xl group-data-collapsed/sidebar:items-center group-data-collapsed/sidebar:px-xl",
+        "flex flex-col gap-xl px-2xl pb-3xl group-data-collapsed/sidebar:items-center group-data-collapsed/sidebar:px-xl group-data-collapsed/sidebar:pb-2xl",
         className
       )}
       {...props}
@@ -320,7 +320,7 @@ const MENU_BUTTON = cn(
   "hover:bg-primary-hover hover:text-secondary-hover focus-visible:shadow-focus-ring",
   "disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50",
   "data-active:bg-secondary data-active:font-semibold data-active:text-primary data-active:hover:bg-secondary-hover",
-  "[&>svg]:size-5 [&>svg]:shrink-0 [&>svg]:text-fg-quaternary hover:[&>svg]:text-fg-quaternary-hover",
+  "[&>svg]:size-5 [&>svg]:shrink-0 [&>svg]:text-fg-quaternary hover:[&>svg]:text-fg-quaternary-hover data-active:[&>svg]:text-fg-secondary data-active:hover:[&>svg]:text-fg-secondary",
   "[&>span:last-child]:truncate",
   "group-data-collapsed/sidebar:size-9 group-data-collapsed/sidebar:justify-center group-data-collapsed/sidebar:p-0",
   "group-data-collapsed/sidebar:[&>:not(svg)]:sr-only group-data-collapsed/sidebar:[&>svg:not(:first-child)]:hidden"

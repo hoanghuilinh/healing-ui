@@ -95,7 +95,7 @@ export default function SidebarPage() {
   return (
     <ComponentDoc
       slug="sidebar"
-      status="Aligned"
+      status="Stable"
       figmaNodeId="18273-24635"
       description={
         <p>
