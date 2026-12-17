@@ -1,0 +1,510 @@
+{
+ "component": "Pagination",
+ "figmaSet": "1115:68622",
+ "rows": [
+  {
+   "id": "item-2xs",
+   "label": "Pagination item size=2xs: style subtle, brand, neutral × shape square, circle × current true, false",
+   "note": "Khớp: ô 28, bo 8 hoặc tròn, chữ xs; subtle bg-quaternary, brand nền brand có bóng, neutral nền đen; chữ trang hiện tại Semibold. Lệch còn lại: khử răng cưa chữ.",
+   "variants": [
+    {
+     "size": "2xs",
+     "style": "subtle",
+     "shape": "square",
+     "current": "true",
+     "state": "default"
+    },
+    {
+     "size": "2xs",
+     "style": "subtle",
+     "shape": "square",
+     "current": "false",
+     "state": "default"
+    },
+    {
+     "size": "2xs",
+     "style": "subtle",
+     "shape": "circle",
+     "current": "true",
+     "state": "default"
+    },
+    {
+     "size": "2xs",
+     "style": "subtle",
+     "shape": "circle",
+     "current": "false",
+     "state": "default"
+    },
+    {
+     "size": "2xs",
+     "style": "brand",
+     "shape": "square",
+     "current": "true",
+     "state": "default"
+    },
+    {
+     "size": "2xs",
+     "style": "brand",
+     "shape": "square",
+     "current": "false",
+     "state": "default"
+    },
+    {
+     "size": "2xs",
+     "style": "brand",
+     "shape": "circle",
+     "current": "true",
+     "state": "default"
+    },
+    {
+     "size": "2xs",
+     "style": "brand",
+     "shape": "circle",
+     "current": "false",
+     "state": "default"
+    },
+    {
+     "size": "2xs",
+     "style": "neutral",
+     "shape": "square",
+     "current": "true",
+     "state": "default"
+    },
+    {
+     "size": "2xs",
+     "style": "neutral",
+     "shape": "square",
+     "current": "false",
+     "state": "default"
+    },
+    {
+     "size": "2xs",
+     "style": "neutral",
+     "shape": "circle",
+     "current": "true",
+     "state": "default"
+    },
+    {
+     "size": "2xs",
+     "style": "neutral",
+     "shape": "circle",
+     "current": "false",
+     "state": "default"
+    }
+   ]
+  },
+  {
+   "id": "item-xs",
+   "label": "Pagination item size=xs: style subtle, brand, neutral × shape square, circle × current true, false",
+   "note": "Khớp: ô 32, chữ sm. Lệch còn lại: khử răng cưa chữ.",
+   "variants": [
+    {
+     "size": "xs",
+     "style": "subtle",
+     "shape": "square",
+     "current": "true",
+     "state": "default"
+    },
+    {
+     "size": "xs",
+     "style": "subtle",
+     "shape": "square",
+     "current": "false",
+     "state": "default"
+    },
+    {
+     "size": "xs",
+     "style": "subtle",
+     "shape": "circle",
+     "current": "true",
+     "state": "default"
+    },
+    {
+     "size": "xs",
+     "style": "subtle",
+     "shape": "circle",
+     "current": "false",
+     "state": "default"
+    },
+    {
+     "size": "xs",
+     "style": "brand",
+     "shape": "square",
+     "current": "true",
+     "state": "default"
+    },
+    {
+     "size": "xs",
+     "style": "brand",
+     "shape": "square",
+     "current": "false",
+     "state": "default"
+    },
+    {
+     "size": "xs",
+     "style": "brand",
+     "shape": "circle",
+     "current": "true",
+     "state": "default"
+    },
+    {
+     "size": "xs",
+     "style": "brand",
+     "shape": "circle",
+     "current": "false",
+     "state": "default"
+    },
+    {
+     "size": "xs",
+     "style": "neutral",
+     "shape": "square",
+     "current": "true",
+     "state": "default"
+    },
+    {
+     "size": "xs",
+     "style": "neutral",
+     "shape": "square",
+     "current": "false",
+     "state": "default"
+    },
+    {
+     "size": "xs",
+     "style": "neutral",
+     "shape": "circle",
+     "current": "true",
+     "state": "default"
+    },
+    {
+     "size": "xs",
+     "style": "neutral",
+     "shape": "circle",
+     "current": "false",
+     "state": "default"
+    }
+   ]
+  },
+  {
+   "id": "item-sm",
+   "label": "Pagination item size=sm: style subtle, brand, neutral × shape square, circle × current true, false",
+   "note": "Khớp: ô 36, chữ sm. Lệch còn lại: khử răng cưa chữ.",
+   "variants": [
+    {
+     "size": "sm",
+     "style": "subtle",
+     "shape": "square",
+     "current": "true",
+     "state": "default"
+    },
+    {
+     "size": "sm",
+     "style": "subtle",
+     "shape": "square",
+     "current": "false",
+     "state": "default"
+    },
+    {
+     "size": "sm",
+     "style": "subtle",
+     "shape": "circle",
+     "current": "true",
+     "state": "default"
+    },
+    {
+     "size": "sm",
+     "style": "subtle",
+     "shape": "circle",
+     "current": "false",
+     "state": "default"
+    },
+    {
+     "size": "sm",
+     "style": "brand",
+     "shape": "square",
+     "current": "true",
+     "state": "default"
+    },
+    {
+     "size": "sm",
+     "style": "brand",
+     "shape": "square",
+     "current": "false",
+     "state": "default"
+    },
+    {
+     "size": "sm",
+     "style": "brand",
+     "shape": "circle",
+     "current": "true",
+     "state": "default"
+    },
+    {
+     "size": "sm",
+     "style": "brand",
+     "shape": "circle",
+     "current": "false",
+     "state": "default"
+    },
+    {
+     "size": "sm",
+     "style": "neutral",
+     "shape": "square",
+     "current": "true",
+     "state": "default"
+    },
+    {
+     "size": "sm",
+     "style": "neutral",
+     "shape": "square",
+     "current": "false",
+     "state": "default"
+    },
+    {
+     "size": "sm",
+     "style": "neutral",
+     "shape": "circle",
+     "current": "true",
+     "state": "default"
+    },
+    {
+     "size": "sm",
+     "style": "neutral",
+     "shape": "circle",
+     "current": "false",
+     "state": "default"
+    }
+   ]
+  },
+  {
+   "id": "item-states",
+   "label": "Pagination item xs: hover, focused, disabled; current hover, focused; brand, neutral current hover",
+   "note": "Đã sửa: hover ô hiện tại brand thành bg-brand-solid_hover, neutral thành bg-inverse-solid_hover, subtle giữ nguyên (như Figma). Khớp: hover bg-primary_hover, focus vòng focus-ring, disabled chữ mờ. Trang duyệt ép hover bằng class. Lệch còn lại: khử răng cưa chữ.",
+   "variants": [
+    {
+     "size": "xs",
+     "style": "subtle",
+     "shape": "square",
+     "current": "false",
+     "state": "hover"
+    },
+    {
+     "size": "xs",
+     "style": "subtle",
+     "shape": "square",
+     "current": "false",
+     "state": "focused"
+    },
+    {
+     "size": "xs",
+     "style": "subtle",
+     "shape": "square",
+     "current": "false",
+     "state": "disabled"
+    },
+    {
+     "size": "xs",
+     "style": "subtle",
+     "shape": "square",
+     "current": "true",
+     "state": "hover"
+    },
+    {
+     "size": "xs",
+     "style": "subtle",
+     "shape": "square",
+     "current": "true",
+     "state": "focused"
+    },
+    {
+     "size": "xs",
+     "style": "brand",
+     "shape": "square",
+     "current": "true",
+     "state": "hover"
+    },
+    {
+     "size": "xs",
+     "style": "neutral",
+     "shape": "square",
+     "current": "true",
+     "state": "hover"
+    }
+   ]
+  },
+  {
+   "id": "compact",
+   "label": "Pagination compact: numbers 2xs, xs, sm; range 2xs, xs, sm",
+   "note": "Đã sửa: Previous, Next bản gọn dùng chevron như Figma (prop icon); chữ phạm vi Regular (PaginationDetails kind=\"range\"). Giữ có lý do: code rộng hơn 16 px vì chữ số tabular-nums (số không nhảy độ rộng khi đổi trang), mỗi chữ phạm vi rộng hơn khoảng 5 px.",
+   "variants": [
+    {
+     "type": "numbers",
+     "size": "2xs"
+    },
+    {
+     "type": "numbers",
+     "size": "xs"
+    },
+    {
+     "type": "numbers",
+     "size": "sm"
+    },
+    {
+     "type": "range",
+     "size": "2xs"
+    },
+    {
+     "type": "range",
+     "size": "xs"
+    },
+    {
+     "type": "range",
+     "size": "sm"
+    }
+   ]
+  },
+  {
+   "id": "page-default",
+   "label": "Pagination type=page-default, desktop, size sm",
+   "note": "Đã sửa: Previous, Next là Link gray có gạch chân như Figma (trước bỏ gạch chân). Kẻ trên: Figma stroke outside, trang duyệt vẽ bằng bóng trong để cao bằng; docs dùng border-t. Lệch còn lại: khử răng cưa chữ.",
+   "variants": [
+    {
+     "type": "page-default",
+     "breakpoint": "desktop",
+     "size": "sm"
+    }
+   ]
+  },
+  {
+   "id": "page-minimal-center-aligned",
+   "label": "Pagination type=page-minimal-center-aligned, desktop, size sm",
+   "note": "Khớp: Button secondary sm có mũi tên, ô số xs giữa, kẻ trên, đệm trên 20. Lệch còn lại: khử răng cưa chữ.",
+   "variants": [
+    {
+     "type": "page-minimal-center-aligned",
+     "breakpoint": "desktop",
+     "size": "sm"
+    }
+   ]
+  },
+  {
+   "id": "card-default",
+   "label": "Pagination type=card-default, desktop, size sm",
+   "note": "Đã sửa: demo docs dùng ô số xs (32) như Figma (trước sm 36). Khớp: đệm 12/24/16/24. Lệch còn lại: khử răng cưa chữ.",
+   "variants": [
+    {
+     "type": "card-default",
+     "breakpoint": "desktop",
+     "size": "sm"
+    }
+   ]
+  },
+  {
+   "id": "card-minimal-left-aligned",
+   "label": "Pagination type=card-minimal-left-aligned, desktop, size sm",
+   "note": "Mới: Previous, Next chỉ chữ bằng showIcon={false}. Select sm rộng 128 và PaginationDetails ghép ngoài (Select có sẵn). Lệch còn lại: khử răng cưa chữ.",
+   "variants": [
+    {
+     "type": "card-minimal-left-aligned",
+     "breakpoint": "desktop",
+     "size": "sm"
+    }
+   ]
+  },
+  {
+   "id": "card-minimal-center-aligned",
+   "label": "Pagination type=card-minimal-center-aligned, desktop, size sm",
+   "note": "Ghép như left-aligned, chữ vị trí và Select ở giữa. Lệch còn lại: khử răng cưa chữ.",
+   "variants": [
+    {
+     "type": "card-minimal-center-aligned",
+     "breakpoint": "desktop",
+     "size": "sm"
+    }
+   ]
+  },
+  {
+   "id": "card-minimal-right-aligned",
+   "label": "Pagination type=card-minimal-right-aligned, desktop, size sm",
+   "note": "Ghép như left-aligned, chữ vị trí và Select bên trái. Lệch còn lại: khử răng cưa chữ.",
+   "variants": [
+    {
+     "type": "card-minimal-right-aligned",
+     "breakpoint": "desktop",
+     "size": "sm"
+    }
+   ]
+  },
+  {
+   "id": "card-advanced",
+   "label": "Pagination type=card-advanced, desktop, size sm",
+   "note": "Mới (trước chưa làm): ghép Input sm rộng 36, Separator dọc cao 16, Select sm rộng 64; First, Last đổi sang chevron đôi như Figma; nút icon sm (36) qua prop size ở từng nút, ô số xs. Lệch còn lại: khử răng cưa chữ.",
+   "variants": [
+    {
+     "type": "card-advanced",
+     "breakpoint": "desktop",
+     "size": "sm"
+    }
+   ]
+  },
+  {
+   "id": "card-advanced-center-aligned",
+   "label": "Pagination type=card-advanced-center-aligned, desktop, size sm",
+   "note": "Mới: như card-advanced, cụm số ở giữa, chữ Showing page trái, Rows per page phải. Lệch còn lại: khử răng cưa chữ.",
+   "variants": [
+    {
+     "type": "card-advanced-center-aligned",
+     "breakpoint": "desktop",
+     "size": "sm"
+    }
+   ]
+  },
+  {
+   "id": "card-button-group-right-aligned",
+   "label": "Pagination type=card-button-group-right-aligned, desktop, size sm",
+   "note": "Mới (trước chưa làm): PaginationContent variant=\"group\", Previous, Next variant=\"group\": ô cao 36 liền nhau, kẻ dọc 1 vẽ phía trong, khung bo 8 viền border-primary vẽ đè; ô hiện tại bg-quaternary; khoá thì mờ 50% như Figma. Lệch còn lại: khử răng cưa chữ.",
+   "variants": [
+    {
+     "type": "card-button-group-right-aligned",
+     "breakpoint": "desktop",
+     "size": "sm"
+    }
+   ]
+  },
+  {
+   "id": "card-button-group-left-aligned",
+   "label": "Pagination type=card-button-group-left-aligned, desktop, size sm",
+   "note": "Như right-aligned, canh trái. Lệch còn lại: khử răng cưa chữ.",
+   "variants": [
+    {
+     "type": "card-button-group-left-aligned",
+     "breakpoint": "desktop",
+     "size": "sm"
+    }
+   ]
+  },
+  {
+   "id": "mobile",
+   "label": "Pagination mobile, size sm: page-default, page-minimal-center-aligned, card-default",
+   "note": "Khớp: nút icon sm (mũi tên), Page 1 of 10 ở giữa; card-default đệm 12/16. Lệch còn lại: khử răng cưa chữ.",
+   "variants": [
+    {
+     "type": "page-default",
+     "breakpoint": "mobile",
+     "size": "sm"
+    },
+    {
+     "type": "page-minimal-center-aligned",
+     "breakpoint": "mobile",
+     "size": "sm"
+    },
+    {
+     "type": "card-default",
+     "breakpoint": "mobile",
+     "size": "sm"
+    }
+   ]
+  }
+ ],
+ "effects": [],
+ "questions": []
+}

@@ -28,3 +28,12 @@
 - Không có prop `type`: 12 type khác nhau ở cách sắp các phần, ghép bằng phần con giữ API nhỏ và linh hoạt (như shadcn).
 - Chưa làm: card-advanced (Select số dòng, ô nhập trang), card-button-group (ô viền liền), viền gradient skeuomorphic của style brand.
 - Pagination dot group, dot indicator (carousel) để cho Carousel.
+
+## Lên Stable (17/12/2026)
+
+Claude tự duyệt theo A13. Trang so Figma và code (16 hàng: Pagination item, compact, 10 type desktop, mobile): https://claude.ai/artifact/TQDazR2wc2PuAc8PMhm5h8
+- Thêm: `PaginationContent variant="group"` và `variant="group"` cho Previous, Next (Figma card-button-group, .Pagination button group base 1114:68857): ô cao 36 liền nhau, kẻ dọc vẽ phía trong, khung bo 8; khoá mờ 50%.
+- Thêm: prop `icon` (thay mũi tên, ví dụ chevron ở bản gọn, card-advanced), `showIcon` (card-minimal chỉ chữ), `size` ở từng nút (card-advanced: nút sm, ô xs); `PaginationDetails kind="range"` chữ Regular.
+- Sửa: First, Last dùng chevron đôi; hover ô hiện tại brand, neutral đậm hơn (bg-brand-solid_hover, bg-inverse-solid_hover); Link Previous, Next có gạch chân như Figma; demo card-default ô số xs.
+- card-advanced, card-minimal: ghép Input, Select, Separator có sẵn (demo), không thành prop.
+- Giữ có lý do: chữ số tabular-nums (bản gọn rộng hơn Figma khoảng 5 px mỗi chữ phạm vi), để độ rộng không nhảy khi đổi trang.

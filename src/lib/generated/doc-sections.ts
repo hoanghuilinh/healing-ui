@@ -4332,6 +4332,18 @@ export const DOC_SECTIONS: readonly DocSection[] = [
   {
     "page": "Pagination",
     "href": "/docs/components/pagination",
+    "id": "advanced",
+    "title": "Nâng cao"
+  },
+  {
+    "page": "Pagination",
+    "href": "/docs/components/pagination",
+    "id": "group",
+    "title": "Nhóm nút liền"
+  },
+  {
+    "page": "Pagination",
+    "href": "/docs/components/pagination",
     "id": "compact",
     "title": "Bản gọn"
   },

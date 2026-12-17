@@ -3,7 +3,7 @@
 import * as React from "react"
 import { mergeProps } from "@base-ui/react/merge-props"
 import { useRender } from "@base-ui/react/use-render"
-import { ArrowLeftIcon, ArrowRightIcon, ChevronLeftToLineIcon, ChevronRightToLineIcon } from "@healing-icons/react"
+import { ArrowLeftIcon, ArrowRightIcon, DoubleChevronLeftIcon, DoubleChevronRightIcon } from "@healing-icons/react"
 
 import { cn } from "@/registry/healing/lib/utils"
 import { Button } from "@/registry/healing/ui/button"
@@ -22,6 +22,8 @@ type PaginationShape = "square" | "circle"
 
 type Ctx = { size: PaginationSize; itemStyle: PaginationItemStyle; shape: PaginationShape }
 const PaginationContext = React.createContext<Ctx>({ size: "xs", itemStyle: "subtle", shape: "square" })
+// PaginationContent variant="group" (Figma card-button-group): ô liền nhau trong một khung viền, kẻ dọc giữa các ô.
+const GroupContext = React.createContext(false)
 
 type PaginationProps = React.ComponentProps<"nav"> & {
   /** Cỡ ô số và nút icon: 2xs (28) · xs (32, mặc định) · sm (36). Figma Pagination size sm dùng ô xs, md dùng ô sm. */
@@ -42,10 +44,39 @@ function Pagination({ size = "xs", itemStyle = "subtle", shape = "square", class
   )
 }
 
-/** Danh sách ô số trang, khe 2. */
-function PaginationContent({ className, ...props }: React.ComponentProps<"ul">) {
-  return <ul data-slot="pagination-content" className={cn("flex items-center gap-xxs", className)} {...props} />
+type PaginationContentProps = React.ComponentProps<"ul"> & {
+  /**
+   * default: ô số rời, khe 2 · group: Figma card-button-group, mọi ô (cả Previous, Next) liền nhau trong khung viền bo 8,
+   * cao 36, kẻ dọc giữa các ô; đặt Previous, Next trong PaginationItem với variant="group".
+   */
+  variant?: "default" | "group"
 }
+
+/** Danh sách ô số trang, khe 2 (hoặc liền nhau khi variant="group"). */
+function PaginationContent({ variant = "default", className, ...props }: PaginationContentProps) {
+  const group = variant === "group"
+  return (
+    <GroupContext.Provider value={group}>
+      <ul
+        data-slot="pagination-content"
+        data-variant={variant}
+        className={cn(
+          "flex items-center",
+          group
+            ? // Viền khung vẽ phía trong, đè lên nền các ô (Figma stroke inside); ô đầu, ô cuối bo theo khung.
+              "relative rounded-md after:pointer-events-none after:absolute after:inset-0 after:z-20 after:rounded-md after:inset-ring after:inset-ring-(--color-border-primary) [&>li:first-child>*]:rounded-l-md [&>li:last-child>*]:rounded-r-md"
+            : "gap-xxs",
+          className
+        )}
+        {...props}
+      />
+    </GroupContext.Provider>
+  )
+}
+
+// Ô trong khung group: cao 36, kẻ phải 1 (vẽ phía trong), nền bg-primary, hover bg-primary-hover; focus nổi lên trên các ô bên cạnh.
+const GROUP_CELL =
+  "relative h-9 bg-primary shadow-[inset_-1px_0_0_var(--color-border-primary)] outline-none hover:bg-primary-hover focus-visible:z-10 focus-visible:shadow-focus-ring"
 
 /** Một ô trong danh sách (li). */
 function PaginationItem(props: React.ComponentProps<"li">) {
@@ -59,10 +90,11 @@ const ITEM_SIZE: Record<PaginationSize, string> = {
   sm: "h-9 min-w-9 text-sm",
 }
 const CURRENT: Record<PaginationItemStyle, string> = {
-  subtle: "aria-[current=page]:bg-quaternary aria-[current=page]:text-primary",
+  subtle: "aria-[current=page]:bg-quaternary aria-[current=page]:text-primary aria-[current=page]:hover:bg-quaternary aria-[current=page]:hover:text-primary",
   brand:
-    "aria-[current=page]:bg-brand-solid aria-[current=page]:text-on-brand-solid aria-[current=page]:shadow-xs",
-  neutral: "aria-[current=page]:bg-inverse-solid aria-[current=page]:text-primary-on-inverse",
+    "aria-[current=page]:bg-brand-solid aria-[current=page]:text-on-brand-solid aria-[current=page]:shadow-xs aria-[current=page]:hover:bg-brand-solid-hover",
+  neutral:
+    "aria-[current=page]:bg-inverse-solid aria-[current=page]:text-primary-on-inverse aria-[current=page]:hover:bg-inverse-solid-hover",
 }
 
 type PaginationLinkProps = useRender.ComponentProps<"a"> & {
@@ -73,6 +105,7 @@ type PaginationLinkProps = useRender.ComponentProps<"a"> & {
 /** Ô số trang: liên kết (href) hoặc nút qua render. Tên đọc là số; thêm aria-label "Page N" nếu cần rõ hơn. */
 function PaginationLink({ isActive = false, className, render, ...props }: PaginationLinkProps) {
   const { size, itemStyle, shape } = React.useContext(PaginationContext)
+  const group = React.useContext(GroupContext)
   return useRender({
     defaultTagName: "a",
     render,
@@ -80,7 +113,16 @@ function PaginationLink({ isActive = false, className, render, ...props }: Pagin
       {
         ...({ "data-slot": "pagination-link", "data-active": isActive ? "true" : undefined } as object),
         "aria-current": isActive ? "page" : undefined,
-        className: cn(
+        className: group
+          ? cn(
+              GROUP_CELL,
+              "inline-flex min-w-9 cursor-pointer items-center justify-center px-md text-sm font-medium text-quaternary tabular-nums select-none",
+              "transition-colors duration-100 motion-reduce:transition-none hover:text-secondary-hover",
+              "aria-[current=page]:bg-quaternary aria-[current=page]:font-semibold aria-[current=page]:text-primary",
+              "aria-disabled:pointer-events-none aria-disabled:text-disabled",
+              className
+            )
+          : cn(
           "inline-flex cursor-pointer items-center justify-center px-xs font-medium text-quaternary tabular-nums outline-none select-none",
           "transition-colors duration-100 motion-reduce:transition-none",
           "hover:bg-primary-hover hover:text-secondary focus-visible:shadow-focus-ring",
@@ -100,10 +142,15 @@ function PaginationLink({ isActive = false, className, render, ...props }: Pagin
 /** Dấu … thay các trang bị lược: chữ thường, aria-hidden; trình đọc nghe "More pages". */
 function PaginationEllipsis({ className, ...props }: React.ComponentProps<"span">) {
   const { size } = React.useContext(PaginationContext)
+  const group = React.useContext(GroupContext)
   return (
     <span
       data-slot="pagination-ellipsis"
-      className={cn("inline-flex items-center justify-center font-medium text-quaternary", ITEM_SIZE[size], className)}
+      className={cn(
+        "inline-flex items-center justify-center font-medium text-quaternary",
+        group ? cn(GROUP_CELL, "min-w-9 px-md text-sm hover:bg-primary") : ITEM_SIZE[size],
+        className
+      )}
       {...props}
     >
       <span aria-hidden="true">…</span>
@@ -114,7 +161,7 @@ function PaginationEllipsis({ className, ...props }: React.ComponentProps<"span"
 
 type PaginationStepProps = {
   /** link: Link gray có mũi tên (thanh cuối trang) · button: Button secondary sm (chân thẻ, bảng) · icon: Icon button secondary (mobile, bản gọn). */
-  variant?: "link" | "button" | "icon"
+  variant?: "link" | "button" | "icon" | "group"
   /** Có href là liên kết; không có là nút (dùng onClick). */
   href?: string
   onClick?: React.MouseEventHandler<HTMLElement>
@@ -124,6 +171,12 @@ type PaginationStepProps = {
   children?: React.ReactNode
   /** Tên đọc của nút icon. */
   label?: string
+  /** Thay icon mặc định (mũi tên), ví dụ ChevronLeftIcon cho bản gọn, bảng nâng cao như Figma. */
+  icon?: React.ReactNode
+  /** false: chỉ chữ, không mũi tên (Figma card-minimal: Previous, Next không icon). Mặc định true. */
+  showIcon?: boolean
+  /** Cỡ nút icon khác cỡ ô số, ví dụ Figma card-advanced: ô số xs (32), nút icon sm (36). Mặc định theo Pagination. */
+  size?: PaginationSize
   className?: string
 }
 
@@ -135,14 +188,47 @@ function Step({
   disabled,
   children,
   label,
+  size: sizeProp,
+  showIcon = true,
   className,
   slot,
-  icon,
+  icon: iconOverride,
+  defaultIcon,
   defaultText,
   defaultLabel,
-}: PaginationStepProps & { dir: "prev" | "next"; slot: string; icon: React.ReactNode; defaultText: string; defaultLabel: string }) {
-  const { size } = React.useContext(PaginationContext)
+}: PaginationStepProps & { dir: "prev" | "next"; slot: string; defaultIcon: React.ReactNode; defaultText: string; defaultLabel: string }) {
+  const ctx = React.useContext(PaginationContext)
+  const size = sizeProp ?? ctx.size
+  const icon = showIcon || variant === "icon" ? (iconOverride ?? defaultIcon) : undefined
   const anchor = href != null && !disabled ? <a href={href} /> : undefined
+  if (variant === "group") {
+    // Figma .Pagination button group base type leading-icon, trailing-icon: padding 12, khe 4, icon 20, chữ sm Semibold.
+    const cls = cn(
+      GROUP_CELL,
+      "inline-flex cursor-pointer items-center gap-xs px-xl text-sm font-semibold text-secondary hover:text-secondary-hover",
+      "[&>svg]:size-5 [&>svg]:text-fg-quaternary",
+      // Figma state=disabled: cả ô mờ 50%.
+      "aria-disabled:pointer-events-none aria-disabled:opacity-50",
+      className
+    )
+    const content = (
+      <>
+        {dir === "prev" ? icon : null}
+        {/* Chữ có lề 2 mỗi bên như Button (Figma text padding). */}
+        <span className="px-xxs">{children ?? defaultText}</span>
+        {dir === "next" ? icon : null}
+      </>
+    )
+    return href != null ? (
+      <a data-slot={slot} href={disabled ? undefined : href} aria-disabled={disabled || undefined} onClick={onClick} className={cls}>
+        {content}
+      </a>
+    ) : (
+      <button type="button" data-slot={slot} aria-disabled={disabled || undefined} onClick={disabled ? undefined : onClick} className={cls}>
+        {content}
+      </button>
+    )
+  }
   if (variant === "icon") {
     return (
       <IconButton
@@ -187,7 +273,7 @@ function Step({
       onClick={onClick}
       iconLeading={dir === "prev" ? icon : undefined}
       iconTrailing={dir === "next" ? icon : undefined}
-      className={cn("no-underline hover:underline", className)}
+      className={className}
     >
       {children ?? defaultText}
     </Link>
@@ -197,42 +283,47 @@ function Step({
 /** Về trang trước. Ở trang đầu đặt disabled. */
 function PaginationPrevious(props: PaginationStepProps) {
   return (
-    <Step dir="prev" slot="pagination-previous" icon={<ArrowLeftIcon />} defaultText="Previous" defaultLabel="Previous page" {...props} />
+    <Step dir="prev" slot="pagination-previous" defaultIcon={<ArrowLeftIcon />} defaultText="Previous" defaultLabel="Previous page" {...props} />
   )
 }
 
 /** Sang trang sau. Ở trang cuối đặt disabled. */
 function PaginationNext(props: PaginationStepProps) {
-  return <Step dir="next" slot="pagination-next" icon={<ArrowRightIcon />} defaultText="Next" defaultLabel="Next page" {...props} />
+  return <Step dir="next" slot="pagination-next" defaultIcon={<ArrowRightIcon />} defaultText="Next" defaultLabel="Next page" {...props} />
 }
 
 type PaginationEdgeProps = Omit<PaginationStepProps, "variant" | "children">
 
-/** Về trang đầu (Figma showFirstLast): Icon button. */
+/** Về trang đầu (Figma showFirstLast): Icon button, icon chevron đôi. */
 function PaginationFirst(props: PaginationEdgeProps) {
   return (
-    <Step dir="prev" variant="icon" slot="pagination-first" icon={<ChevronLeftToLineIcon />} defaultText="" defaultLabel="First page" {...props} />
+    <Step dir="prev" variant="icon" slot="pagination-first" defaultIcon={<DoubleChevronLeftIcon />} defaultText="" defaultLabel="First page" {...props} />
   )
 }
 
 /** Tới trang cuối (Figma showFirstLast): Icon button. */
 function PaginationLast(props: PaginationEdgeProps) {
   return (
-    <Step dir="next" variant="icon" slot="pagination-last" icon={<ChevronRightToLineIcon />} defaultText="" defaultLabel="Last page" {...props} />
+    <Step dir="next" variant="icon" slot="pagination-last" defaultIcon={<DoubleChevronRightIcon />} defaultText="" defaultLabel="Last page" {...props} />
   )
 }
 
+type PaginationDetailsProps = React.ComponentProps<"p"> & {
+  /** page: "Page 1 of 10", chữ sm Medium · range: "1–50 of 100" của bản gọn, chữ Regular (xs ở size 2xs, sm ở xs, sm). */
+  kind?: "page" | "range"
+}
+
 /**
- * Chữ vị trí: "Page 1 of 10" (Text sm Medium) hoặc phạm vi "1–50 of 100" của bản gọn (Text xs, size 2xs).
+ * Chữ vị trí: "Page 1 of 10" (Text sm Medium) hoặc phạm vi "1–50 of 100" của bản gọn (kind="range", Regular).
  * aria-live polite để đọc lại khi đổi trang.
  */
-function PaginationDetails({ className, ...props }: React.ComponentProps<"p">) {
+function PaginationDetails({ kind = "page", className, ...props }: PaginationDetailsProps) {
   const { size } = React.useContext(PaginationContext)
   return (
     <p
       data-slot="pagination-details"
       aria-live="polite"
-      className={cn("text-secondary tabular-nums", size === "2xs" ? "text-xs" : "text-sm font-medium", className)}
+      className={cn("shrink-0 text-secondary whitespace-nowrap tabular-nums", size === "2xs" ? "text-xs" : "text-sm", kind === "page" && "font-medium", className)}
       {...props}
     />
   )
@@ -250,4 +341,4 @@ export {
   PaginationNext,
   PaginationPrevious,
 }
-export type { PaginationItemStyle, PaginationLinkProps, PaginationProps, PaginationShape, PaginationSize, PaginationStepProps }
+export type { PaginationContentProps, PaginationDetailsProps, PaginationItemStyle, PaginationLinkProps, PaginationProps, PaginationShape, PaginationSize, PaginationStepProps }

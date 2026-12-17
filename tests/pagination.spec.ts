@@ -20,7 +20,8 @@ test("pagination: cỡ ô, trang hiện tại, đổi trang", async ({ page }) =
   await expect(nav.getByRole("button", { name: "Previous" })).toBeEnabled()
 
   const card = page.getByRole("navigation", { name: "Pagination (thẻ)" })
-  await expect(card.getByRole("button", { name: "Page 4", exact: true })).toHaveCSS("height", "36px")
+  // Figma card-default: ô số xs (32), nút Button sm.
+  await expect(card.getByRole("button", { name: "Page 4", exact: true })).toHaveCSS("height", "32px")
   const compact = page.getByRole("navigation", { name: "Pagination (gọn, số trang)" })
   await expect(compact.getByRole("button", { name: "Page 1", exact: true })).toHaveCSS("height", "28px")
   await compact.getByRole("button", { name: "Last page" }).click()
@@ -41,4 +42,41 @@ test("pagination: bản gọn range, mobile", async ({ page }) => {
   await expect(nav.getByRole("list")).toBeHidden()
   await nav.getByRole("button", { name: "Next page" }).click()
   await expect(nav.getByText("Page 2 of 10")).toBeVisible()
+})
+
+test("pagination: nhóm nút liền, nâng cao", async ({ page }) => {
+  await page.goto(PAGE)
+  const group = page.getByRole("navigation", { name: "Pagination (nhóm nút)" })
+  const content = group.locator("[data-slot=pagination-content]")
+  await expect(content).toHaveAttribute("data-variant", "group")
+  const prev = group.getByRole("button", { name: "Previous" })
+  // Figma .Pagination button group base: cao 36, khoá thì mờ 50%, chữ có lề 2 như Button (Previous rộng 111 ở Figma).
+  await expect(prev).toHaveCSS("height", "36px")
+  await expect(prev).toHaveAttribute("aria-disabled", "true")
+  await expect(prev).toHaveCSS("opacity", "0.5")
+  const one = group.getByRole("button", { name: "Page 1", exact: true })
+  await expect(one).toHaveCSS("width", "36px")
+  await group.getByRole("button", { name: "Next" }).click()
+  await expect(group.getByRole("button", { name: "Page 2", exact: true })).toHaveAttribute("aria-current", "page")
+  await expect(prev).not.toHaveAttribute("aria-disabled", "true")
+
+  const adv = page.getByRole("navigation", { name: "Pagination (nâng cao)" })
+  // Ô số xs (32), nút icon sm (36).
+  await expect(adv.getByRole("button", { name: "Page 1", exact: true })).toHaveCSS("height", "32px")
+  await expect(adv.getByRole("button", { name: "Last page" })).toHaveCSS("height", "36px")
+  const input = adv.getByRole("textbox", { name: "Page number" })
+  await input.fill("7")
+  await input.press("Enter")
+  await expect(adv.getByRole("button", { name: "Page 7", exact: true })).toHaveAttribute("aria-current", "page")
+})
+
+test("pagination: hover ô hiện tại, chữ phạm vi Regular", async ({ page }) => {
+  await page.goto("/review/pagination")
+  // Chữ phạm vi bản gọn: Regular (Figma Text sm/Regular).
+  await expect(page.locator("#compact [data-slot=pagination-details]").first()).toHaveCSS("font-weight", "400")
+  await page.goto(PAGE)
+  const brand = page.getByRole("navigation", { name: "Pagination (brand)" }).getByRole("button", { name: "Page 1", exact: true })
+  const before = await brand.evaluate((e) => getComputedStyle(e).backgroundColor)
+  await brand.hover()
+  await expect.poll(() => brand.evaluate((e) => getComputedStyle(e).backgroundColor)).not.toBe(before)
 })
