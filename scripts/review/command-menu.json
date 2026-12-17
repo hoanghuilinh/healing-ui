@@ -1,0 +1,46 @@
+{
+ "component": "Command menu",
+ "figmaSet": "3307:407570",
+ "rows": [
+  {
+   "id": "actions",
+   "label": "type actions: 2 nhóm lệnh, icon, phím tắt",
+   "note": "Đã sửa: ô tìm và kẻ giữa nhóm vẽ phía trong (ô tìm 56 như Figma, trước 57); mục cách nhau 4 (trước lề dọc gộp còn 2); danh sách cao tối đa 424 như Figma type users (trước 384), nên hàng này cuộn ở mục cuối. Giữ có chủ đích: mọi dòng cao 36 (Figma dòng có phím tắt 40, ghi FB-78); phím tắt dùng Kbd md (đệm 6, ⌘ và chữ cách 2), Figma dùng .Command shortcut đệm 4. Mục được trỏ là mục đầu (autoHighlight), Figma vẽ mục 2.",
+   "variants": [
+    {
+     "type": "actions",
+     "text": "default"
+    }
+   ]
+  },
+  {
+   "id": "command-only",
+   "label": "type command-only: chỉ ô tìm",
+   "note": "Khớp, trừ Kbd như trên.",
+   "variants": [
+    {
+     "type": "command-only",
+     "text": "default"
+    }
+   ]
+  },
+  {
+   "id": "empty",
+   "label": "type empty-state: không kết quả, Empty state sm",
+   "note": "Đã sửa: CommandMenuEmpty đệm 24, dưới 40 như Figma; trang mẫu đặt Empty state sm vào trong.",
+   "variants": [
+    {
+     "type": "empty-state",
+     "text": "default"
+    }
+   ]
+  }
+ ],
+ "effects": [
+  {
+   "id": "backdrop-blur",
+   "label": "blur nền lớp phủ của CommandMenuDialog",
+   "note": "Code: bg-overlay/70 và backdrop-blur-md. So với Background overlay của Figma (mọi type đều có lớp phủ 1440 × 960); mở hộp thoại ở trang docs để nhìn."
+  }
+ ]
+}

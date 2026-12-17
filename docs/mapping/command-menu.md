@@ -31,3 +31,9 @@
 - Danh sách có tên "Kết quả" và tabIndex -1: axe đòi listbox có tên và vùng cuộn được phải nhận focus; focus vẫn ở ô tìm.
 - Lọc không phân biệt dấu (Base UI dùng Intl.Collator): gõ "thanh" ra cả "thành viên" và "Thanh toán".
 - Phím tắt mở bảng do trang tự bắt (⌘K đã dành cho Search của docs, ví dụ dùng ⌘⇧K).
+
+## Lên Stable (17/12/2026)
+
+Claude tự duyệt theo A13. Trang so Figma và code (actions, command-only, empty-state): https://claude.ai/artifact/KN6a3UyjAyeDjxUegouKDs
+- Sửa: ô tìm và kẻ giữa nhóm vẽ phía trong (ô tìm 56 như Figma); mục cách nhau 4 (trước lề dọc gộp còn 2); danh sách cao tối đa 424 như Figma type users; CommandMenuEmpty đệm 24, dưới 40.
+- Giữ có chủ đích: mọi dòng cao 36 (Figma dòng có phím tắt 40, FB-78); phím tắt dùng Kbd md.

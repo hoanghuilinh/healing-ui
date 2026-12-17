@@ -45,7 +45,7 @@ function CommandMenuInput({ className, shortcut, ...props }: CommandMenuInputPro
   return (
     <AutocompletePrimitive.InputGroup
       data-slot="command-menu-input-group"
-      className="flex items-center gap-md border-b border-secondary p-2xl"
+      className="flex items-center gap-md p-2xl shadow-[inset_0_-1px_0_var(--color-border-secondary)]"
     >
       <MagnifierIcon aria-hidden="true" className="size-5 shrink-0 text-fg-quaternary" />
       <AutocompletePrimitive.Input
@@ -56,12 +56,12 @@ function CommandMenuInput({ className, shortcut, ...props }: CommandMenuInputPro
         )}
         {...props}
       />
-      {shortcut && <span className="flex shrink-0">{shortcut}</span>}
+      {shortcut && <span className="-my-xxs flex shrink-0">{shortcut}</span>}
     </AutocompletePrimitive.InputGroup>
   )
 }
 
-/** Vùng danh sách cuộn được (cao tối đa 384 hoặc 60% màn hình). Children là hàm (nhóm hoặc mục) => phần tử. */
+/** Vùng danh sách cuộn được (cao tối đa 424 như Figma type users, hoặc 60% màn hình). Children là hàm (nhóm hoặc mục) => phần tử. */
 function CommandMenuList({ className, ...props }: AutocompletePrimitive.List.Props) {
   return (
     <AutocompletePrimitive.List
@@ -69,7 +69,7 @@ function CommandMenuList({ className, ...props }: AutocompletePrimitive.List.Pro
       // Danh sách cuộn được nhưng mục không nhận focus (focus ở ô tìm): tabIndex -1 để cuộn bằng chuột vẫn hợp lệ với axe.
       tabIndex={-1}
       aria-label="Kết quả"
-      className={cn("max-h-[min(60dvh,24rem)] overflow-y-auto overscroll-contain scroll-py-md empty:hidden", className)}
+      className={cn("flex max-h-[min(60dvh,26.5rem)] flex-col overflow-y-auto overscroll-contain scroll-py-md empty:hidden", className)}
       {...props}
     />
   )
@@ -80,12 +80,12 @@ type CommandMenuGroupProps = AutocompletePrimitive.Group.Props & {
   heading?: React.ReactNode
 }
 
-/** Nhóm lệnh: đệm dọc 8, kẻ trên border-secondary giữa các nhóm. */
+/** Nhóm lệnh: đệm dọc 8, kẻ trên border-secondary giữa các nhóm (vẽ phía trong như Figma, không thêm chiều cao). */
 function CommandMenuGroup({ className, heading, children, ...props }: CommandMenuGroupProps) {
   return (
     <AutocompletePrimitive.Group
       data-slot="command-menu-group"
-      className={cn("border-t border-secondary py-md first:border-t-0", className)}
+      className={cn("flex flex-col py-md shadow-[inset_0_1px_0_var(--color-border-secondary)] first:shadow-none", className)}
       {...props}
     >
       {heading && (
@@ -115,7 +115,7 @@ type CommandMenuItemProps = AutocompletePrimitive.Item.Props & {
   shortcut?: React.ReactNode
 }
 
-/** Một lệnh: bo 8, đệm 8 và 10, Text sm Medium; mục đang trỏ nền bg-primary-hover. Bấm hoặc Enter chạy onClick. */
+/** Một lệnh: cách mép 8, cách nhau 4 (Figma đệm 2 trên dưới); bo 8, đệm 8 và 10, Text sm Medium; mọi dòng cao 36 (Kbd 24 thu lề âm 2; Figma dòng có phím tắt cao 40, FB-78). Mục đang trỏ nền bg-primary-hover. Bấm hoặc Enter chạy onClick. */
 function CommandMenuItem({ className, icon, description, stacked, shortcut, children, ...props }: CommandMenuItemProps) {
   return (
     <AutocompletePrimitive.Item
@@ -138,12 +138,12 @@ function CommandMenuItem({ className, icon, description, stacked, shortcut, chil
   )
 }
 
-/** Không có kết quả: báo qua vùng trạng thái của Base UI. */
+/** Không có kết quả: báo qua vùng trạng thái của Base UI. Đệm 24, dưới 40 như Figma type empty-state; đặt Empty state sm vào trong. */
 function CommandMenuEmpty({ className, ...props }: AutocompletePrimitive.Empty.Props) {
   return (
     <AutocompletePrimitive.Empty
       data-slot="command-menu-empty"
-      className={cn("px-2xl text-center text-sm text-tertiary not-empty:py-4xl", className)}
+      className={cn("px-4xl text-center text-sm text-tertiary not-empty:pt-4xl not-empty:pb-6xl", className)}
       {...props}
     />
   )
