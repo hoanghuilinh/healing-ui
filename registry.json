@@ -1544,6 +1544,28 @@
       ]
     },
     {
+      "name": "color-picker-popover",
+      "type": "registry:ui",
+      "title": "Color picker popover",
+      "description": "Nút mở bảng chọn màu dạng thả xuống theo Figma Color picker dropdown: trigger swatch-sm, swatch-md, button, link, select; Base UI Popover chứa ColorPicker.",
+      "dependencies": [
+        "@base-ui/react",
+        "@healing-icons/react"
+      ],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/color-picker"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/color-picker#dropdown",
+      "files": [
+        {
+          "path": "registry/healing/ui/color-picker-popover.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "attachment",
       "type": "registry:ui",
       "title": "Attachment",

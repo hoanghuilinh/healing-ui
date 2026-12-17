@@ -1,0 +1,177 @@
+"use client"
+
+import * as React from "react"
+import { Popover as PopoverPrimitive } from "@base-ui/react/popover"
+import { ChevronDownIcon } from "@healing-icons/react"
+
+import { DEFAULT_COLOR, normalizeHex } from "@/registry/healing/lib/color"
+import { cn } from "@/registry/healing/lib/utils"
+import { ColorPicker, ColorSwatch, type ColorPickerProps } from "@/registry/healing/ui/color-picker"
+
+// Color picker dropdown theo Figma Color picker dropdown 12424:15898 (docs/mapping/color-picker.md,
+// Claude tự duyệt theo CLAUDE.md A13 ngày 18/12/2026). Là khung chứa của ColorPicker: nút mở + popover.
+// Figma type: swatch-sm (20), swatch-md (28), swatch-button (nút 36 có chữ), swatch-button-link (chữ dạng link),
+// select (ô 36 có nhãn ở trên, như Select sm, chỉ có mã màu). Figma type hex-input là ColorInput (file riêng, đã có).
+// A11y (Figma): nút mở có aria-haspopup=dialog, aria-expanded; tên gồm nhãn và màu hiện tại (ví dụ "Theme color" kèm mã màu).
+// Khác Figma: không có nút X ở góc bảng (Figma đặt trên hàng tab Solid, Gradient, Image mà code chưa có tab);
+// đóng bằng Esc, bấm ra ngoài hoặc bấm lại nút mở; focus trả về nút mở.
+
+type ColorPickerPopoverTrigger = "swatch-sm" | "swatch-md" | "button" | "link" | "select"
+
+type ColorPickerPopoverProps = Pick<
+  ColorPickerProps,
+  "alpha" | "swatches" | "swatchesAction" | "labels" | "formats" | "defaultFormat" | "variant"
+> & {
+  value?: string
+  defaultValue?: string
+  onValueChange?: (value: string) => void
+  /** Kiểu nút mở (Figma type). Mặc định swatch-sm. */
+  trigger?: ColorPickerPopoverTrigger
+  /** Nhãn: chữ trên nút (button, link), nhãn trên ô (select), phần đầu tên đọc của mọi kiểu. Mặc định "Color". */
+  label?: string
+  /** Chữ hiện thay mã màu trong ô select và tên đọc, ví dụ "Blue". Mặc định là mã hex. */
+  valueLabel?: (hex: string) => string
+  open?: boolean
+  defaultOpen?: boolean
+  onOpenChange?: (open: boolean) => void
+  disabled?: boolean
+  /** Cạnh canh popover. Mặc định end (Figma: mép phải bảng thẳng mép phải nút); select là start. */
+  align?: "start" | "center" | "end"
+  id?: string
+  className?: string
+}
+
+const TRIGGER: Record<ColorPickerPopoverTrigger, string> = {
+  // Ô màu trần: vòng mở fg-primary 2 cách ô 2 (Figma Color swatch selected), focus vòng focus-ring ngoài cùng.
+  "swatch-sm": "rounded-full data-popup-open:outline-2 data-popup-open:outline-offset-2 data-popup-open:outline-(--color-fg-primary)",
+  "swatch-md": "rounded-full data-popup-open:outline-2 data-popup-open:outline-offset-2 data-popup-open:outline-(--color-fg-primary)",
+  // Như Button secondary sm: cao 36, đệm 8 · 12, khe 4, chữ sm Semibold text-secondary, viền trong border-primary.
+  button: cn(
+    "h-9 gap-xs rounded-md bg-primary py-md pr-xl pl-xl text-sm font-semibold text-secondary shadow-xs-skeuomorphic inset-ring inset-ring-(--color-border-primary)",
+    "hover:bg-primary-hover hover:text-secondary-hover active:bg-(--color-bg-primary-pressed) focus-visible:shadow-focus-ring-shadow-xs-skeuomorphic",
+    "data-popup-open:bg-primary-hover"
+  ),
+  // Chữ dạng link: ô màu 16 cách chữ 6, chữ sm Semibold text-tertiary, mũi tên 12 cách chữ 4.
+  link: "h-5 gap-sm rounded-xs text-sm font-semibold text-tertiary hover:text-tertiary-hover",
+  // Như Select sm: cao 36, đệm 8 · 10 · 8 · 12, khe 8, viền border-control, chữ sm Regular text-primary.
+  select: cn(
+    "h-9 w-full gap-md rounded-md bg-primary py-md pr-lg pl-xl text-sm text-primary shadow-xs inset-ring inset-ring-(--color-border-control)",
+    "hover:inset-ring-(--color-border-control-hover) focus-visible:inset-ring-2 focus-visible:inset-ring-(--color-border-brand) focus-visible:shadow-focus-ring-shadow-xs",
+    "data-popup-open:inset-ring-2 data-popup-open:inset-ring-(--color-border-brand)"
+  ),
+}
+
+/** Nút mở bảng chọn màu dạng thả xuống (Figma Color picker dropdown). */
+function ColorPickerPopover({
+  value: valueProp,
+  defaultValue = DEFAULT_COLOR,
+  onValueChange,
+  trigger = "swatch-sm",
+  label = "Color",
+  valueLabel,
+  open,
+  defaultOpen,
+  onOpenChange,
+  disabled = false,
+  align,
+  id,
+  className,
+  ...pickerProps
+}: ColorPickerPopoverProps) {
+  const [state, setState] = React.useState(defaultValue)
+  const value = normalizeHex(valueProp ?? state) ?? DEFAULT_COLOR
+  const shown = valueLabel ? valueLabel(value) : value
+  const autoId = React.useId()
+  const triggerId = id ?? autoId
+  const labelId = `${triggerId}-label`
+  const valueId = `${triggerId}-value`
+  const isSelect = trigger === "select"
+
+  const button = (
+    <PopoverPrimitive.Trigger
+      id={triggerId}
+      data-slot="color-picker-popover-trigger"
+      data-trigger={trigger}
+      disabled={disabled}
+      aria-haspopup="dialog"
+      // select: tên = nhãn trên ô + giá trị trong ô; các kiểu khác: nhãn và màu (chữ nhìn thấy đứng đầu, WCAG 2.5.3).
+      aria-label={isSelect ? undefined : `${label}, ${shown}`}
+      aria-labelledby={isSelect ? `${labelId} ${valueId}` : undefined}
+      className={cn(
+        "inline-flex shrink-0 cursor-pointer items-center outline-none select-none focus-visible:shadow-focus-ring",
+        "disabled:cursor-not-allowed disabled:opacity-50",
+        TRIGGER[trigger],
+        !isSelect && className
+      )}
+    >
+      {trigger === "swatch-sm" || trigger === "swatch-md" ? (
+        <ColorSwatch color={value} className={trigger === "swatch-md" ? "size-7" : undefined} />
+      ) : (
+        <>
+          {/* Figma select: chỉ có mã màu, không chấm màu. */}
+          {isSelect ? null : <ColorSwatch color={value} className="size-4" />}
+          {trigger === "button" ? (
+            <span className="px-xxs">{label}</span>
+          ) : trigger === "link" ? (
+            <span className="flex items-center gap-xs">
+              {label}
+              <ChevronDownIcon aria-hidden className="size-3 text-fg-quaternary" />
+            </span>
+          ) : (
+            <span id={valueId} className="min-w-0 flex-1 truncate text-left">
+              {shown}
+            </span>
+          )}
+          {trigger === "button" ? <ChevronDownIcon aria-hidden className="size-4 text-fg-quaternary" /> : null}
+          {isSelect ? <ChevronDownIcon aria-hidden className="size-4 text-fg-quaternary" /> : null}
+        </>
+      )}
+    </PopoverPrimitive.Trigger>
+  )
+
+  return (
+    <PopoverPrimitive.Root open={open} defaultOpen={defaultOpen} onOpenChange={(next) => onOpenChange?.(next && !disabled)}>
+      {isSelect ? (
+        <div data-slot="color-picker-popover" className={cn("flex w-full max-w-80 flex-col gap-sm", className)}>
+          {/* Nhãn như Label sm (Figma Label: sm Medium text-secondary); bấm nhãn thì focus nút. */}
+          <label id={labelId} htmlFor={triggerId} className="text-sm font-medium text-secondary">
+            {label}
+          </label>
+          {button}
+        </div>
+      ) : (
+        button
+      )}
+      <PopoverPrimitive.Portal>
+        <PopoverPrimitive.Positioner
+          side="bottom"
+          align={align ?? (isSelect ? "start" : "end")}
+          sideOffset={8}
+          collisionPadding={8}
+          className="isolate z-50"
+        >
+          <PopoverPrimitive.Popup
+            data-slot="color-picker-popover-content"
+            aria-label={label}
+            className={cn(
+              "origin-(--transform-origin) outline-none transition-[opacity,scale] duration-100 motion-reduce:transition-none",
+              "data-starting-style:scale-95 data-starting-style:opacity-0 data-ending-style:scale-95 data-ending-style:opacity-0"
+            )}
+          >
+            <ColorPicker
+              value={value}
+              onValueChange={(next) => {
+                if (valueProp === undefined) setState(next)
+                onValueChange?.(next)
+              }}
+              {...pickerProps}
+            />
+          </PopoverPrimitive.Popup>
+        </PopoverPrimitive.Positioner>
+      </PopoverPrimitive.Portal>
+    </PopoverPrimitive.Root>
+  )
+}
+
+export { ColorPickerPopover }
+export type { ColorPickerPopoverProps, ColorPickerPopoverTrigger }

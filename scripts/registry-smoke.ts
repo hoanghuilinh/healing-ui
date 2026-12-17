@@ -215,6 +215,10 @@ const SAMPLES: Record<string, { name: string; jsx: string }> = {
     name: "List, ListItem, ListItemContent, ListItemTitle",
     jsx: '<List><ListItem render={<a href="#" />}><ListItemContent><ListItemTitle>Mục</ListItemTitle></ListItemContent></ListItem></List>',
   },
+  "color-picker-popover": {
+    name: "ColorPickerPopover",
+    jsx: '<ColorPickerPopover trigger="button" label="Color" defaultValue="#2970FF" />',
+  },
   attachment: {
     name: "Attachments, Attachment",
     jsx: '<Attachments><Attachment name="a.pdf" size="1 KB" /></Attachments>',

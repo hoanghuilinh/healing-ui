@@ -27,3 +27,20 @@ Claude tự duyệt theo A13. Trang so Figma và code: https://claude.ai/artifac
 Color swatch (ColorSwatch, ColorSwatchItem) Stable, Claude tự duyệt theo A13. Trang so 5 hàng: https://claude.ai/artifact/7ubBgnqPEJ8TKeCij3V7uF
 - Thêm ColorSwatchItem (radio có hover, focus, đã chọn như Figma); ô màu đã lưu trong Color picker dùng nó.
 - Chưa làm: type=action (ô dấu cộng), ghi câu hỏi trên trang so.
+
+## Color picker dropdown (18/12/2026)
+
+Claude tự duyệt theo A13. Figma Color picker dropdown 12424:15898 thành `ColorPickerPopover` (file registry riêng `color-picker-popover`, tài liệu ở mục Dropdown trang Color picker).
+
+| Figma | Code | Ghi chú |
+|---|---|---|
+| type swatch-sm, swatch-md | `trigger="swatch-sm"`, `"swatch-md"` | Ô màu 20, 28; đang mở có vòng fg-primary 2 cách ô 2 (như Color swatch selected) |
+| type swatch-button | `trigger="button"` | Như Button secondary sm: cao 36, đệm 8 · 12, khe 4, ô màu 16, chữ sm Semibold text-secondary, mũi tên 16 |
+| type swatch-button-link | `trigger="link"` | Ô màu 16 cách chữ 6, chữ sm Semibold text-tertiary, mũi tên 12 cách chữ 4 |
+| type hex-input | `ColorInput` | Đã có |
+| type select + label | `trigger="select" label` | Như Select sm có Label; tên đọc = nhãn + giá trị (aria-labelledby); `valueLabel` đổi mã thành tên màu |
+| open, Dropdown alignment wrapper | Base UI Popover | Cách nút 8, mép phải thẳng mép phải nút (`align` end; select start) |
+| Close button trong Color picker | không có | Figma đặt trên hàng tab mà code chưa có tab; Esc, bấm ra ngoài, bấm lại nút mở để đóng, focus trả về nút mở |
+| showPercentageInput | `alpha` | Như ColorPicker |
+
+Color picker modal 12427:142023 chưa làm: Figma dùng type palette-picker (chưa làm, xem dòng palette-picker ở trên).
