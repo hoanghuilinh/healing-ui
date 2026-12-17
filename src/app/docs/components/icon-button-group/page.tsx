@@ -71,7 +71,7 @@ export default function IconButtonGroupPage() {
   return (
     <ComponentDoc
       slug="icon-button-group"
-      status="Aligned"
+      status="Stable"
       figmaNodeId="18970-439"
       description={
         <p>

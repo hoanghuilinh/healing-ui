@@ -68,7 +68,7 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 |---|---|---|---|---|---|---|---|---|
 | 2 | Button group | [18277:38156](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18277-38156) | registry/healing/ui/button-group.tsx | Xong ([bảng](mapping/button-group.md)) | Chưa | Xong | Aligned | icon không phải prop nhóm: icon, ButtonGroupText đặt trong mục |
 | 2 | Button group item | [1046:9312](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1046-9312) | registry/healing/ui/button-group.tsx | Xong ([bảng](mapping/button-group.md)) | Chưa | Xong | Aligned | ButtonGroupItem; current thành pressed (aria-pressed) |
-| 2 | Icon button group | [18970:439](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18970-439) | registry/healing/ui/icon-button-group.tsx | Xong ([bảng](mapping/icon-button-group.md)) | FB-40 sửa CS-030 | Xong | Aligned | Mục là IconButton lg bỏ nền; hover nền của hierarchy |
+| 2 | Icon button group | [18970:439](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18970-439) | registry/healing/ui/icon-button-group.tsx | Xong ([bảng](mapping/icon-button-group.md)) | FB-40 sửa CS-030; CS-116: glass, overlay về style mới, dòng Code | Xong | Stable | Mục là IconButton lg bỏ nền; hover nền của hierarchy; trang so Ppon3UdmafGGDDqERAzK9V |
 
 ### Trang Bulk action bar ([13818:44878](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=13818-44878))
 

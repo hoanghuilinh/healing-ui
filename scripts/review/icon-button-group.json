@@ -1,0 +1,68 @@
+{
+ "component": "Icon button group",
+ "figmaSet": "18970:439",
+ "rows": [
+  {
+   "id": "horizontal",
+   "label": "Ngang, 5 hierarchy (secondary, elevated, glass, overlay, overlay-light)",
+   "note": "Khớp sau Figma CS-116: viên glass, overlay, overlay-light trước đó còn lớp sáng gradient và viền trắng cũ (kiểu kẹo bóng đã bỏ ở Icon button từ CS-018); nay dùng fill, viền như Icon button cùng hierarchy. Code không đổi.",
+   "variants": [
+    {
+     "hierarchy": "secondary",
+     "orientation": "horizontal"
+    },
+    {
+     "hierarchy": "elevated",
+     "orientation": "horizontal"
+    },
+    {
+     "hierarchy": "glass",
+     "orientation": "horizontal"
+    },
+    {
+     "hierarchy": "overlay",
+     "orientation": "horizontal"
+    },
+    {
+     "hierarchy": "overlay-light",
+     "orientation": "horizontal"
+    }
+   ]
+  },
+  {
+   "id": "vertical",
+   "label": "Dọc, 5 hierarchy (secondary, elevated, glass, overlay, overlay-light)",
+   "note": "Khớp sau Figma CS-116: viên glass, overlay, overlay-light trước đó còn lớp sáng gradient và viền trắng cũ (kiểu kẹo bóng đã bỏ ở Icon button từ CS-018); nay dùng fill, viền như Icon button cùng hierarchy. Code không đổi.",
+   "variants": [
+    {
+     "hierarchy": "secondary",
+     "orientation": "vertical"
+    },
+    {
+     "hierarchy": "elevated",
+     "orientation": "vertical"
+    },
+    {
+     "hierarchy": "glass",
+     "orientation": "vertical"
+    },
+    {
+     "hierarchy": "overlay",
+     "orientation": "vertical"
+    },
+    {
+     "hierarchy": "overlay-light",
+     "orientation": "vertical"
+    }
+   ]
+  }
+ ],
+ "effects": [
+  {
+   "id": "backdrop-blur",
+   "label": "blur nền của glass, overlay, overlay-light",
+   "note": "Code: backdrop-blur-lg (12 px) trên viên. Khung so nền trắng nên không thấy blur; xem trên nền ảnh ở trang docs mục On media."
+  }
+ ],
+ "questions": []
+}
