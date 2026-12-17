@@ -94,6 +94,51 @@ export default function SkeletonPage() {
             </div>
           </Section>
 
+          <Section level={3} id="patterns" title="Mẫu ghép sẵn" note="Theo Figma Skeleton pattern (Blocks): card, list-item (List item hai dòng có avatar), table-row (Table cell avatar md), profile, accordion-item. Cùng gap, đệm với component thật để bố cục không nhảy khi tải xong.">
+            <div data-slot="skeleton-patterns" className="flex flex-col gap-3xl">
+              <div className="flex flex-wrap items-start gap-3xl">
+                <div aria-busy="true" aria-label="Đang tải thẻ" role="group" data-pattern="card" className="flex w-80 flex-col gap-lg rounded-xl border border-secondary p-xl">
+                  <Skeleton shape="rectangle" size="md" className="w-full" />
+                  <SkeletonText size="lg" className="w-50" />
+                  <SkeletonText size="sm" lines={2} className="max-w-[none]" />
+                </div>
+                <div aria-busy="true" aria-label="Đang tải hồ sơ" role="group" data-pattern="profile" className="flex w-80 flex-col items-center gap-lg rounded-xl border border-secondary p-xl">
+                  <Skeleton shape="circle" size="lg" />
+                  <SkeletonText size="lg" className="w-40" />
+                  <SkeletonText size="sm" className="w-55" />
+                  <div className="flex gap-md">
+                    <Skeleton shape="pill" size="md" className="w-30" />
+                    <Skeleton shape="pill" size="md" className="w-30" />
+                  </div>
+                </div>
+              </div>
+              <div aria-busy="true" aria-label="Đang tải danh sách" role="group" data-pattern="list-item" className="flex w-100 max-w-full items-center gap-lg px-lg py-md">
+                <Skeleton shape="circle" size="md" />
+                <div className="flex min-w-0 flex-1 flex-col gap-xxs">
+                  <SkeletonText size="md" className="w-45" />
+                  <SkeletonText size="sm" className="w-60" />
+                </div>
+              </div>
+              <div className="max-w-full overflow-x-auto">
+                <div aria-busy="true" aria-label="Đang tải bảng" role="group" data-pattern="table-row" className="flex w-180 items-center gap-3xl p-2xl shadow-[inset_0_-1px_0_var(--color-border-secondary)]">
+                  <div className="flex w-48 items-center gap-xl">
+                    <Skeleton shape="circle" size="md" />
+                    <div className="flex w-35 flex-col">
+                      <SkeletonText size="sm" />
+                      <SkeletonText size="sm" className="w-25" />
+                    </div>
+                  </div>
+                  <SkeletonText size="sm" className="w-30" />
+                  <SkeletonText size="sm" className="w-25" />
+                  <SkeletonText size="sm" className="w-20" />
+                </div>
+              </div>
+              <div aria-busy="true" aria-label="Đang tải mục" role="group" data-pattern="accordion-item" className="w-160 max-w-full border-b border-secondary py-xl">
+                <SkeletonText size="md" className="w-60" />
+              </div>
+            </div>
+          </Section>
+
           <Section level={3} id="card" title="Ghép thành thẻ" note="Vùng chứa có aria-busy và tên; các khối bên trong aria-hidden.">
             <div
               aria-busy="true"

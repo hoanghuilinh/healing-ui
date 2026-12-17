@@ -489,7 +489,7 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 |---|---|---|---|---|---|---|---|---|
 | 6 | Skeleton | [15674:50](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=15674-50) | registry/healing/ui/skeleton.tsx | Có | Có | Có | Stable | docs/mapping/skeleton.md; trang so Vv4aSYHkka23Sd6S4QqCyj |
 | 6 | Skeleton text | [18851:201](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18851-201) | registry/healing/ui/skeleton.tsx | Có | Có | Có | Stable | Phần con SkeletonText; trang so EDmHouhsLqu6U3VLkcE6HZ |
-| 6 | Skeleton pattern | [15674:74](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=15674-74) | registry/healing/ui/skeleton-pattern.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 6 | Skeleton pattern | [15674:74](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=15674-74) | src/app/docs/components/skeleton/page.tsx (mục Mẫu ghép sẵn, Blocks) | Xong ([bảng](mapping/skeleton.md)) | Xong (CS-127: dòng Code) | Xong | Stable | Blocks: ghép Skeleton, SkeletonText; test đo đủ 5 type đúng cỡ Figma (320×254, 320×200, 400×62, 720×72, 640×49) |
 
 ### Trang Empty state ([1172:31](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1172-31))
 

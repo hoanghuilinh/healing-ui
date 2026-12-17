@@ -25,3 +25,7 @@
 ## Lên Stable (17/12/2026)
 
 Trang so Figma và code: Skeleton 5 hàng https://claude.ai/artifact/Vv4aSYHkka23Sd6S4QqCyj, Skeleton text 4 hàng https://claude.ai/artifact/EDmHouhsLqu6U3VLkcE6HZ. Khớp từng px (sai khác màu tối đa 4/255), không đổi code. Trang so tắt nhấp nháy để ảnh đứng yên. Claude tự duyệt theo A13.
+
+## Skeleton pattern (17/12/2026)
+
+Skeleton pattern 15674:74 là Blocks (bảng mapping): trang Skeleton có mục Mẫu ghép sẵn đủ 5 type (card, profile, list-item, table-row, accordion-item), ghép từ Skeleton và SkeletonText cùng đệm, gap với component thật. Test đo cỡ khớp Figma từng type. Figma CS-127 dòng Code. Claude tự duyệt theo A13.
