@@ -817,3 +817,20 @@ test("block blog-06: số đo Figma, thẻ ngang hai cột, mobile Select thay T
   await page.getByRole("option", { name: "Design" }).click()
   await expect(root.getByRole("tabpanel").getByRole("article").filter({ visible: true })).toHaveCount(3)
 })
+
+test("block blog-07: số đo Figma, đầu trang brand, hàng tag, mobile 6 bài", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto("/view/blog-07")
+  const root = page.locator("[data-slot=blog-brand]")
+  expect(Math.round((await root.boundingBox())!.height)).toBe(2102)
+  const first = root.getByRole("article").first()
+  const fb = (await first.boundingBox())!
+  expect([Math.round(fb.width), Math.round(fb.height)]).toEqual([392, 433])
+  await expect(first.getByRole("list", { name: "Tags" }).getByRole("listitem")).toHaveCount(3)
+  await expect(first.getByText("Olivia Rhye • 20 Jan 2027")).toBeVisible()
+  await page.setViewportSize({ width: 393, height: 852 })
+  await page.goto("/view/blog-07")
+  // Figma mobile 3486: đầu trang mobile Figma đệm trên 128 (type khác 64); code 64 (FIGMA_FEEDBACK #92).
+  expect(Math.round((await root.boundingBox())!.height)).toBe(3422)
+  await expect(root.getByRole("article").filter({ visible: true })).toHaveCount(6)
+})
