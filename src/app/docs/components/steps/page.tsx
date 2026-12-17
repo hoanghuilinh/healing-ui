@@ -27,6 +27,8 @@ const PROPS = [
   ["size", "sm (icon 24, Text sm) · md (icon 32, Text md)", "sm"],
   ["current", "chỉ số bước hiện tại (0 là đầu): trước là complete, sau là incomplete", ""],
   ["aria-label", "tên danh sách", "\"Tiến trình\""],
+  ["connected", "layout minimal: false bỏ đường nối, icon cách 12 (md 16), canh giữa, có dòng tiến độ (Figma minimal-icons)", "true"],
+  ["progressLabel", "dòng tiến độ của minimal không nối: (n, total) => ReactNode", "\"Bước n trên total\""],
   ["statusText", "chữ ẩn theo trạng thái: { complete, incomplete, error }", "\"Đã xong\", \"Chưa bắt đầu\", \"Có lỗi\""],
 ] as const
 
@@ -68,7 +70,7 @@ export default function StepsPage() {
   return (
     <ComponentDoc
       slug="steps"
-      status="Aligned"
+      status="Stable"
       figmaNodeId="16828-2473"
       description={
         <p>
@@ -131,12 +133,15 @@ export default function StepsPage() {
             </Steps>
           </Section>
 
-          <Section level={3} id="inline" title="Inline và minimal" note="inline (align-left): icon, tiêu đề, đường nối một hàng. minimal: chỉ icon, tiêu đề ẩn.">
+          <Section level={3} id="inline" title="Inline và minimal" note="inline (align-left): icon, tiêu đề, đường nối một hàng. minimal: chỉ icon, tiêu đề ẩn; connected={false} bỏ đường nối, thêm dòng &quot;Bước n trên tổng&quot; (Figma minimal-icons).">
             <div className="flex flex-col gap-4xl">
               <Steps layout="inline" current={1} aria-label="Đăng ký, một hàng">
                 {items()}
               </Steps>
               <Steps layout="minimal" current={2} className="max-w-60" aria-label="Đăng ký, tối giản">
+                {items()}
+              </Steps>
+              <Steps layout="minimal" connected={false} current={2} aria-label="Đăng ký, tối giản không nối">
                 {items()}
               </Steps>
             </div>

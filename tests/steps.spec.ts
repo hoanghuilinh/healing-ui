@@ -38,3 +38,27 @@ test("steps: horizontal xếp dọc trên điện thoại", async ({ page }) => 
   const b = (await items.nth(1).boundingBox())!
   expect(b.y).toBeGreaterThan(a.y + a.height - 1)
 })
+
+test("steps: số đo theo Figma (khung 1008, minimal không nối, inline nối 144)", async ({ page }) => {
+  await page.goto("/review/steps")
+  // horizontal: khung bước tối đa 1008, canh giữa trong 1296.
+  const ol = page.locator("#ic-icon [data-slot=steps]").first()
+  const box = (await ol.boundingBox())!
+  expect(box.width).toBe(1008)
+  // minimal connected={false}: dòng "Step 3 of 4" trước, icon cách 12 (md 16), không có đường nối.
+  const compact = page.locator("#mi-check [data-slot=steps-compact]")
+  await expect(compact.first().locator("[data-slot=steps-progress]")).toHaveText("Step 3 of 4")
+  await expect(compact.first().locator("[data-slot=step-connector]")).toHaveCount(0)
+  for (const [i, gap] of [[0, 12], [1, 16]] as const) {
+    const icons = compact.nth(i).locator("[data-slot=step-indicator]")
+    const a = (await icons.nth(0).boundingBox())!
+    const b = (await icons.nth(1).boundingBox())!
+    expect(Math.round(b.x - (a.x + a.width))).toBe(gap)
+  }
+  // minimal nối: đường nối 50 (md 52), sát icon.
+  const line = page.locator("#mic-check [data-slot=step-connector]")
+  expect((await line.nth(0).boundingBox())!.width).toBe(50)
+  expect((await line.nth(3).boundingBox())!.width).toBe(52)
+  // inline: đường nối cố định 144.
+  expect((await page.locator("#al [data-slot=step-connector]").first().boundingBox())!.width).toBe(144)
+})

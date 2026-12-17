@@ -14,6 +14,7 @@ type StepsContextValue = {
   layout: StepsLayout
   indicator: StepsIndicator
   size: StepsSize
+  connected: boolean
   statusText: Record<Exclude<StepStatus, "current">, string>
 }
 
@@ -21,7 +22,12 @@ const StepsContext = React.createContext<StepsContextValue>({
   layout: "horizontal",
   indicator: "dot",
   size: "sm",
-  statusText: { complete: "Đã xong", incomplete: "Chưa bắt đầu", error: "Có lỗi" },
+  connected: true,
+  statusText: {
+    complete: "Đã xong",
+    incomplete: "Chưa bắt đầu",
+    error: "Có lỗi",
+  },
 })
 
 // Vị trí bước do Steps gắn vào (cloneElement); không phải prop công khai.
@@ -41,6 +47,13 @@ type StepsProps = Omit<React.ComponentProps<"ol">, "children"> & {
   size?: StepsSize
   /** Chỉ số bước hiện tại (0 là bước đầu): bước trước là complete, bước này current, sau là incomplete. */
   current?: number
+  /**
+   * Chỉ layout minimal: true (mặc định, Figma minimal-icons-connected) nối các icon bằng đường kẻ, giãn hết chiều ngang;
+   * false (Figma minimal-icons) bỏ đường nối, icon cách 12 (md 16), canh giữa, có dòng "Bước n trên tổng" phía trước.
+   */
+  connected?: boolean
+  /** Dòng tiến độ của minimal không nối. Mặc định (n, total) => `Bước ${n} trên ${total}`. */
+  progressLabel?: (current: number, total: number) => React.ReactNode
   /** Chữ ẩn cho trình đọc màn hình theo trạng thái. */
   statusText?: Partial<StepsContextValue["statusText"]>
   children: React.ReactNode
@@ -55,53 +68,95 @@ function Steps({
   indicator = "dot",
   size = "sm",
   current,
+  connected = true,
+  progressLabel = (n, total) => `Bước ${n} trên ${total}`,
   statusText,
   className,
   children,
   "aria-label": ariaLabel = "Tiến trình",
   ...props
 }: StepsProps) {
-  const items = React.Children.toArray(children).filter(React.isValidElement) as React.ReactElement<
-    StepProps & { __position?: StepPosition }
-  >[]
+  const items = React.Children.toArray(children).filter(
+    React.isValidElement
+  ) as React.ReactElement<StepProps & { __position?: StepPosition }>[]
   const total = items.length
   const value = React.useMemo<StepsContextValue>(
     () => ({
       layout,
       indicator,
       size,
-      statusText: { complete: "Đã xong", incomplete: "Chưa bắt đầu", error: "Có lỗi", ...statusText },
+      connected: layout !== "minimal" || connected,
+      statusText: {
+        complete: "Đã xong",
+        incomplete: "Chưa bắt đầu",
+        error: "Có lỗi",
+        ...statusText,
+      },
     }),
-    [layout, indicator, size, statusText]
+    [layout, indicator, size, connected, statusText]
+  )
+  const compact = layout === "minimal" && !connected
+  const gap = size === "md" ? "gap-2xl" : "gap-xl"
+
+  const list = (
+    <ol
+      data-slot="steps"
+      data-layout={layout}
+      data-size={size}
+      aria-label={ariaLabel}
+      className={cn(
+        "flex w-full min-w-0",
+        // Figma icons-centered: khung bước rộng 1008 canh giữa (4 bước 252); đổi bằng className (ví dụ bỏ giới hạn rộng).
+        layout === "horizontal" && "flex-col tablet:mx-auto tablet:max-w-252 tablet:flex-row",
+        layout === "vertical" && "flex-col",
+        layout === "line" && "flex-col gap-2xl tablet:flex-row",
+        layout === "inline" &&
+          "flex-col gap-xl tablet:flex-row tablet:items-center tablet:gap-md",
+        layout === "minimal" && "items-center justify-center",
+        compact && ["w-auto", gap],
+        !compact && className
+      )}
+      {...props}
+    >
+      {items.map((child, index) => {
+        const auto: StepStatus =
+          current === undefined
+            ? "incomplete"
+            : index < current
+              ? "complete"
+              : index === current
+                ? "current"
+                : "incomplete"
+        return React.cloneElement(child, {
+          key: child.key ?? index,
+          __position: { index, total, status: child.props.status ?? auto },
+        })
+      })}
+    </ol>
   )
 
   return (
     <StepsContext.Provider value={value}>
-      <ol
-        data-slot="steps"
-        data-layout={layout}
-        data-size={size}
-        aria-label={ariaLabel}
-        className={cn(
-          "flex w-full min-w-0",
-          layout === "horizontal" && "flex-col tablet:flex-row",
-          layout === "vertical" && "flex-col",
-          layout === "line" && "flex-col gap-2xl tablet:flex-row",
-          layout === "inline" && "flex-col gap-xl tablet:flex-row tablet:items-center tablet:gap-md",
-          layout === "minimal" && "items-center",
-          className
-        )}
-        {...props}
-      >
-        {items.map((child, index) => {
-          const auto: StepStatus =
-            current === undefined ? "incomplete" : index < current ? "complete" : index === current ? "current" : "incomplete"
-          return React.cloneElement(child, {
-            key: child.key ?? index,
-            __position: { index, total, status: child.props.status ?? auto },
-          })
-        })}
-      </ol>
+      {compact ? (
+        <div
+          data-slot="steps-compact"
+          className={cn(
+            "flex w-full min-w-0 items-center justify-center",
+            gap,
+            className
+          )}
+        >
+          <span
+            data-slot="steps-progress"
+            className="shrink-0 text-sm font-medium text-secondary"
+          >
+            {progressLabel(Math.min((current ?? 0) + 1, total), total)}
+          </span>
+          {list}
+        </div>
+      ) : (
+        list
+      )}
     </StepsContext.Provider>
   )
 }
@@ -122,7 +177,15 @@ const DESCRIPTION_COLOR: Record<StepStatus, string> = {
 }
 
 /** Ô tròn chỉ trạng thái: chấm, số, dấu tích, cảnh báo hoặc featured icon. */
-function StepIndicator({ status, index, icon }: { status: StepStatus; index: number; icon?: React.ReactNode }) {
+function StepIndicator({
+  status,
+  index,
+  icon,
+}: {
+  status: StepStatus
+  index: number
+  icon?: React.ReactNode
+}) {
   const { indicator, size } = React.useContext(StepsContext)
   const md = size === "md"
 
@@ -159,9 +222,13 @@ function StepIndicator({ status, index, icon }: { status: StepStatus; index: num
         status === "incomplete" &&
           (indicator === "number"
             ? "bg-primary text-quaternary inset-ring inset-ring-(--color-border-secondary)"
-            : cn("bg-primary inset-ring-(--color-border-primary)", md ? "inset-ring-2" : "inset-ring-[1.5px]")),
+            : cn(
+                "bg-primary inset-ring-(--color-border-primary)",
+                md ? "inset-ring-2" : "inset-ring-[1.5px]"
+              )),
         status === "complete" && "bg-brand-solid text-fg-on-brand-solid",
-        status === "current" && "bg-brand-solid text-fg-on-brand-solid shadow-focus-ring",
+        status === "current" &&
+          "bg-brand-solid text-fg-on-brand-solid shadow-focus-ring",
         status === "error" && "bg-error-solid text-fg-white"
       )}
     >
@@ -190,7 +257,11 @@ function Connector({ done, className }: { done: boolean; className?: string }) {
     <span
       aria-hidden="true"
       data-slot="step-connector"
-      className={cn("rounded-full", done ? "bg-fg-brand-primary" : "bg-(--color-border-secondary)", className)}
+      className={cn(
+        "rounded-full",
+        done ? "bg-fg-brand-primary" : "bg-(--color-border-secondary)",
+        className
+      )}
     />
   )
 }
@@ -209,24 +280,42 @@ type StepProps = Omit<React.ComponentProps<"li">, "title"> & {
 }
 
 /** Một bước. Trạng thái: incomplete, complete, current (aria-current="step"), error. */
-function Step({ title, description, status: _status, icon, children, className, ...props }: StepProps) {
-  const { __position: position, ...rest } = props as typeof props & { __position?: StepPosition }
-  const { layout, size, statusText } = React.useContext(StepsContext)
+function Step({
+  title,
+  description,
+  status: _status,
+  icon,
+  children,
+  className,
+  ...props
+}: StepProps) {
+  const { __position: position, ...rest } = props as typeof props & {
+    __position?: StepPosition
+  }
+  const { layout, indicator, size, connected, statusText } = React.useContext(StepsContext)
   const { index = 0, total = 1, status = "incomplete" } = position ?? {}
   void _status
   const first = index === 0
   const last = index === total - 1
   const reached = status === "complete" || status === "current"
 
-  const hidden = status !== "current" && <span className="sr-only">{`, ${statusText[status]}`}</span>
+  const hidden = status !== "current" && (
+    <span className="sr-only">{`, ${statusText[status]}`}</span>
+  )
   const text = (
     <div data-slot="step-text" className="flex min-w-0 flex-col">
-      <span data-slot="step-title" className={cn(TITLE[size], TITLE_COLOR[status])}>
+      <span
+        data-slot="step-title"
+        className={cn(TITLE[size], TITLE_COLOR[status])}
+      >
         {title}
         {hidden}
       </span>
       {description && (
-        <span data-slot="step-description" className={cn(DESCRIPTION[size], DESCRIPTION_COLOR[status])}>
+        <span
+          data-slot="step-description"
+          className={cn(DESCRIPTION[size], DESCRIPTION_COLOR[status])}
+        >
           {description}
         </span>
       )}
@@ -249,7 +338,7 @@ function Step({ title, description, status: _status, icon, children, className, 
   if (layout === "line") {
     return li(
       cn(
-        "flex-1 border-t-4 pt-xl",
+        "flex-1 border-t-4", size === "md" ? "pt-xl" : "pt-md",
         status === "incomplete" && "border-t-(--color-bg-quaternary)",
         reached && "border-t-(--color-fg-brand-primary-alt)",
         status === "error" && "border-t-(--color-border-error)"
@@ -260,28 +349,40 @@ function Step({ title, description, status: _status, icon, children, className, 
 
   if (layout === "inline") {
     return li(
-      cn("flex items-center gap-md", !last && "tablet:flex-1"),
+      cn("flex items-center gap-md"),
       <>
         <StepIndicator status={status} index={index} icon={icon} />
         <span className={cn("shrink-0", TITLE[size], TITLE_COLOR[status])}>
           {title}
           {hidden}
         </span>
-        {!last && <Connector done={status === "complete"} className="hidden h-0.5 min-w-4 flex-1 tablet:block" />}
+        {!last && (
+          <Connector
+            done={status === "complete"}
+            // Figma align-left: đường nối rộng cố định 144.
+            className="hidden h-0.5 w-36 shrink-0 tablet:block"
+          />
+        )}
       </>
     )
   }
 
   if (layout === "minimal") {
     return li(
-      cn("flex items-center", !last && "flex-1"),
+      cn("flex items-center"),
       <>
         <StepIndicator status={status} index={index} icon={icon} />
         <span className="sr-only">
           {title}
           {status === "current" ? "" : `, ${statusText[status]}`}
         </span>
-        {!last && <Connector done={status === "complete"} className="mx-xs h-0.5 flex-1" />}
+        {connected && !last && (
+          <Connector
+            done={status === "complete"}
+            // Figma minimal-icons-connected: đường nối sát icon, rộng 50 (md 52), cả cụm canh giữa.
+            className={cn("h-0.5", size === "md" ? "w-13" : "w-12.5")}
+          />
+        )}
       </>
     )
   }
@@ -289,30 +390,64 @@ function Step({ title, description, status: _status, icon, children, className, 
   // vertical, và horizontal dưới 768 px: icon trái, đường nối dọc; horizontal từ 768 px: icon trên, chữ canh giữa.
   const horizontal = layout === "horizontal"
   return li(
-    cn("flex gap-xl", horizontal && "tablet:flex-1 tablet:flex-col tablet:items-center tablet:text-center"),
+    cn(
+      size === "md" ? "flex gap-2xl" : "flex gap-xl",
+      horizontal &&
+        "tablet:flex-1 tablet:flex-col tablet:items-center tablet:text-center"
+    ),
     <>
       <div
         data-slot="step-rail"
-        className={cn("flex flex-col items-center gap-xs", horizontal && "tablet:flex-row tablet:gap-0 tablet:self-stretch")}
+        className={cn(
+          // Đường nối dọc dừng cách icon kế 4 (md 6) như Figma.
+          "flex flex-col items-center",
+          size === "md" && indicator !== "icon" ? "gap-sm pb-sm" : "gap-xs pb-xs",
+          // Bước cuối không có đường nối: rãnh chỉ cao bằng icon (tablet horizontal vẫn giữ chỗ).
+          last && "pb-0",
+          horizontal && "tablet:flex-row tablet:gap-0 tablet:self-stretch tablet:pb-0"
+        )}
       >
         {horizontal && (
-          <Connector done={reached} className={cn("hidden h-0.5 flex-1 tablet:block", first && "tablet:invisible")} />
+          <Connector
+            done={reached}
+            className={cn(
+              "hidden h-0.5 flex-1 tablet:block",
+              first && "tablet:invisible"
+            )}
+          />
         )}
         <StepIndicator status={status} index={index} icon={icon} />
         <Connector
           done={status === "complete"}
           className={cn(
             "w-0.5 flex-1",
-            last && "invisible",
+            last && (horizontal ? "hidden tablet:block tablet:invisible" : "hidden"),
             horizontal && "tablet:h-0.5 tablet:w-auto",
             horizontal && last && "tablet:invisible"
           )}
         />
       </div>
-      <div className={cn("pt-xxs", !last && "pb-4xl", horizontal && "tablet:px-md tablet:pt-0 tablet:pb-0")}>{text}</div>
+      <div
+        className={cn(
+          // Figma icons-with-text: chữ cách đỉnh 2 (md 4), featured icon 0; đáy 24 (md, featured icon 32).
+          indicator === "icon" ? "pt-0" : size === "md" ? "pt-xs" : "pt-xxs",
+          !last && (size === "md" || indicator === "icon" ? "pb-5xl" : "pb-4xl"),
+          horizontal && "tablet:w-full tablet:pt-0 tablet:pb-0",
+          horizontal && size === "md" && "tablet:[&_[data-slot=step-text]]:gap-xxs"
+        )}
+      >
+        {text}
+      </div>
     </>
   )
 }
 
 export { Step, Steps }
-export type { StepProps, StepsIndicator, StepsLayout, StepsProps, StepsSize, StepStatus }
+export type {
+  StepProps,
+  StepsIndicator,
+  StepsLayout,
+  StepsProps,
+  StepsSize,
+  StepStatus,
+}
