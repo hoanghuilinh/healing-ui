@@ -3556,6 +3556,30 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "pricing-08",
+      "type": "registry:block",
+      "title": "Pricing 08",
+      "description": "Section bảng giá theo Figma Pricing section (featured-cards-03): chữ trái, hai thẻ nền xám có Featured icon nổi trên mép.",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/featured-icon"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#pricing-08",
+      "files": [
+        {
+          "path": "registry/healing/blocks/pricing-08/page.tsx",
+          "type": "registry:page",
+          "target": "app/pricing-08/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/pricing-08/components/pricing-offset.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }
