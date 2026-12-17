@@ -79,6 +79,7 @@ Bản đầu 11/12/2026: rà Variables (16 collection, đọc bằng Plugin API)
 | 71 | Steps 16828:2473 (Step 1138:1954, type number-left, status current) | Tiêu đề bước hiện tại text-secondary, trong khi mọi kiểu khác và mô tả set ghi bước hiện tại chữ text-brand-secondary | Bước hiện tại kiểu số không nổi bật như kiểu khác | Code dùng text-brand-secondary. Đề xuất đổi fill tiêu đề của biến thể number-left current (sm, md) sang text-brand-secondary | Thấp | Đề xuất |
 | 72 | Chip group 18142:3093 ([A11y]) | Ghi chọn một là role radiogroup, chọn nhiều là group + aria-pressed; code dùng Base UI Toggle group: cả hai là group + aria-pressed (như Toggle group) | Dev đọc A11y sẽ dựng hai kiểu khác nhau cho một component | Đề xuất sửa dòng A11y: chọn một và chọn nhiều đều là group có nhãn, chip là button aria-pressed; mũi tên trái phải di chuyển | Thấp | Đề xuất |
 | 73 | System banner 13776:57442 (style=light, chế độ tối) | Primary action Link gray (text-tertiary #a1a1a1) trên nền bg-warning-secondary tối (#733e0a) chỉ 3,35:1, dưới 4.5:1 | Chữ link khó đọc ở dark mode | Đổi Link trên style light sang màu text-secondary (code đã làm), hoặc làm sáng bg-*-secondary ở mode tối | Vừa | Đề xuất |
+| 74 | Dropdown chip 18124:19586 (clearButton) | Nút xoá Close button 5xs (16), 4xs (20) nằm sát chip: vùng bấm dưới 24 px, axe báo target-size | Khó bấm trên cảm ứng, không đạt WCAG 2.5.8 | Code dùng nút 24 px (icon 12 giữ nguyên), lề phải bù; đề xuất Figma đổi clearButton sang 3xs (24) ở mọi size | Thấp | Đề xuất |
 
 ## Ghi chú không cần sửa Figma (để code xử lý)
 

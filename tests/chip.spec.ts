@@ -43,3 +43,22 @@ test("chip: nhóm chọn một, phím", async ({ page }) => {
   await page.keyboard.press("ArrowRight")
   await expect(group.getByRole("button", { name: "Trải nghiệm" })).toBeFocused()
 })
+
+test("suggestion chip, dropdown chip: button thường, mở menu, chọn, xoá", async ({ page }) => {
+  await page.goto("/docs/components/chip")
+  await page.waitForLoadState("networkidle")
+  const sug = page.getByRole("group", { name: "Gợi ý (xs, gray)" }).getByRole("button", { name: "Tóm tắt tài liệu này" })
+  expect(await sug.getAttribute("aria-pressed")).toBeNull()
+  await sug.click()
+  await expect(page.getByRole("status").filter({ hasText: "Đã điền: Tóm tắt tài liệu này" })).toBeVisible()
+
+  const bar = page.getByRole("group", { name: "Bộ lọc (xs)" })
+  const status = bar.getByRole("button", { name: "Trạng thái:" })
+  expect((await status.boundingBox())!.height).toBe(32)
+  await status.click()
+  await page.getByRole("menuitemradio", { name: "Đã xong" }).click()
+  await expect(bar.getByRole("button", { name: "Trạng thái: Đã xong" })).toBeVisible()
+  await bar.getByRole("button", { name: "Xoá lọc trạng thái" }).click()
+  await expect(bar.getByRole("button", { name: "Trạng thái:", exact: true })).toBeVisible()
+  await expect(bar.getByRole("button", { name: "Xoá lọc trạng thái" })).toHaveCount(0)
+})

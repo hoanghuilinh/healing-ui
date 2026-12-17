@@ -110,6 +110,9 @@
     { "id": "14485:92421", "name": "Inline select", "path": "/docs/components/select" },
     { "id": "14485:92143", "name": "Compact select", "path": "/docs/components/select" },
     { "id": "14485:92360", "name": "Compact select for input", "path": "/docs/components/input-group" },
-    { "id": "13776:57442", "name": "System banner", "path": "/docs/components/alert" }
+    { "id": "13776:57442", "name": "System banner", "path": "/docs/components/alert" },
+    { "id": "18366:7898", "name": "Suggestion chip", "path": "/docs/components/chip" },
+    { "id": "18124:19586", "name": "Dropdown chip", "path": "/docs/components/chip" },
+    { "id": "13788:9426", "name": "Filter chip", "path": "/docs/components/chip" }
   ]
 }

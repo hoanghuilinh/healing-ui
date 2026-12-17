@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 17/12/2026
 
+- **Chip** thêm `SuggestionChip` (Figma Suggestion chip: button thường, type gray, white) và `DropdownChip` (Figma Dropdown chip, Filter chip: trigger Menu, `value`, `count`, `onClear`; nút xoá 24 px cạnh chip). Figma CS-096, FB-74.
 - **Alert** thêm `layout="banner"` (Figma System banner, gộp theo bảng mapping; không phá API): dải trạng thái cả ứng dụng dưới header, `variant` thêm light, filled, dark; `size` sm 32, md 44; tiêu đề ∙ mô tả một dòng, dưới 768 px xếp dọc. Figma CS-095, FB-73.
 - **Select** thêm `variant` cho `SelectTrigger` (không phá API cũ): `inline` (Figma Inline select, trong câu văn; size sm 20, md 24) và `compact` (Figma Compact select, ô thu gọn chỉ icon hoặc chữ ngắn; size xs 32, sm 36, md 40). Compact select for input trỏ mục Dropdown trang Input group. Figma CS-094.
 - **Button utility** Aligned (`@healing/button-utility`, Claude tự duyệt theo A13): `ButtonUtility` (`size` 4xs, 3xs, 2xs, xs: 20 đến 32 px; `hierarchy` secondary, tertiary, elevated; `accessibleLabel` bắt buộc, tự có tooltip), dựng trên IconButton. Tách khỏi Icon button (bảng mapping mục Trùng). Figma CS-093 (dòng Code, Từ khoá).

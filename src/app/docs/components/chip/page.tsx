@@ -6,6 +6,7 @@ import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
 import { CHIP_SHADCN_MAP } from "@/lib/shadcn-map"
 import { Avatar, AvatarImage } from "@/registry/healing/ui/avatar"
+import { DropdownChipDemo, SuggestionChipDemo } from "@/components/ChipDemos"
 import { Chip, ChipGroup, type ChipSize, type ChipType } from "@/registry/healing/ui/chip"
 
 export const metadata: Metadata = { title: "Chip" }
@@ -24,6 +25,23 @@ const PROPS = [
   ["showCheck", "dấu check khi chọn", "true"],
   ["count", "số sau chữ (Badge soft gray sm)", ""],
   ["disabled", "không bấm được", "false"],
+] as const
+
+const PROPS_SUGGESTION = [
+  ["size", "3xs · xs · sm · md (hoặc theo nhóm)", "xs"],
+  ["type", "gray · white (trên nền xám)", "gray"],
+  ["icon", "icon 16 (md: 20) trước chữ", ""],
+  ["onClick, disabled", "như Button", ""],
+] as const
+
+const PROPS_DROPDOWN = [
+  ["label", "tên tiêu chí, ví dụ \"Trạng thái:\" (bắt buộc)", ""],
+  ["value", "giá trị đã chọn: hiện Semibold màu brand, chip chuyển trạng thái chọn", ""],
+  ["count", "số giá trị đã chọn (Badge strong brand sm), khi chọn nhiều", ""],
+  ["selected", "ép trạng thái chọn khi không có value, count", "theo value, count"],
+  ["onClear, clearLabel", "có hàm và đang chọn: nút xoá thay mũi tên; tên đọc nút xoá", "\"Xoá bộ lọc\""],
+  ["size, icon, disabled", "như Chip", "xs"],
+  ["wrapperClassName", "lớp của khung bọc chip và nút xoá", ""],
 ] as const
 
 const PROPS_GROUP = [
@@ -178,11 +196,29 @@ export default function ChipPage() {
               </ChipGroup>
             </div>
           </Section>
+          <Section level={3} id="suggestion" title="Suggestion chip" note="SuggestionChip (Figma Suggestion chip): nút bấm một lần để gửi hoặc điền lời nhắc, hành động nhanh; không giữ trạng thái chọn, không aria-pressed. Nhóm đặt trong role=group có aria-label.">
+            <div className="flex flex-col gap-2xl">
+              <SuggestionChipDemo />
+              <div className="rounded-xl bg-secondary p-2xl">
+                <SuggestionChipDemo size="sm" type="white" />
+              </div>
+            </div>
+          </Section>
+
+          <Section level={3} id="dropdown" title="Dropdown chip" note="DropdownChip (Figma Dropdown chip, Filter chip): chip lọc mở Menu, dùng làm trigger bằng render. Đã chọn: viền brand 1,5, tiêu chí + giá trị Semibold màu brand, nút xoá thay mũi tên; chọn nhiều hiện số. Tiêu chí luôn có giá trị (Sắp xếp) thì bỏ onClear.">
+            <div className="flex flex-col gap-2xl">
+              <DropdownChipDemo />
+              <DropdownChipDemo size="3xs" />
+              <DropdownChipDemo size="md" />
+            </div>
+          </Section>
         </>
       }
       api={[
         { name: "Chip", rows: PROPS },
         { name: "ChipGroup", rows: PROPS_GROUP },
+        { name: "SuggestionChip", rows: PROPS_SUGGESTION },
+        { name: "DropdownChip", rows: PROPS_DROPDOWN },
       ]}
       shadcnDiff={
         <>
@@ -194,7 +230,8 @@ export default function ChipPage() {
         <>
           <li>Trục state (hover, focused, active, disabled) là trạng thái trình duyệt; selected là pressed.</li>
           <li>leading=avatar là prop avatar; showIconLeading là có hoặc không truyền icon; showCount là count.</li>
-          <li>Suggestion chip và Dropdown chip chưa làm (sẽ là biến thể của Chip: nút thường và nút mở menu).</li>
+          <li>Suggestion chip, Dropdown chip là component riêng trong cùng file (khác vai trò ARIA: button thường, button mở menu; Chip là toggle). Filter chip trùng Dropdown chip nên dùng DropdownChip.</li>
+          <li>Dropdown chip: nút xoá đặt cạnh chip (không lồng button trong button), che chỗ mũi tên như Figma.</li>
         </>
       }
     />
