@@ -18,6 +18,7 @@
     { "id": "18387:3930", "name": "Reaction picker", "path": "/docs/components/bubble" },
     { "id": "18390:4214", "name": "Message group", "path": "/docs/components/bubble" },
     { "id": "1242:996", "name": "Message", "path": "/docs/components/message" },
+    { "id": "18559:306159", "name": "Requirement list", "path": "/docs/components/requirement-list" },
     { "id": "82:2793", "name": "Avatar label group", "path": "/docs/components/avatar" },
     { "id": "9400:570197", "name": "Table cell lead action", "path": "/docs/components/table" },
     { "id": "1135:618", "name": "Notification", "path": "/docs/components/toast" },

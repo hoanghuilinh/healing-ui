@@ -215,6 +215,10 @@ const SAMPLES: Record<string, { name: string; jsx: string }> = {
     name: "List, ListItem, ListItemContent, ListItemTitle",
     jsx: '<List><ListItem render={<a href="#" />}><ListItemContent><ListItemTitle>Mục</ListItemTitle></ListItemContent></ListItem></List>',
   },
+  "requirement-list": {
+    name: "RequirementList, RequirementItem",
+    jsx: '<RequirementList size="md"><RequirementItem status="met">Ít nhất 8 ký tự</RequirementItem><RequirementItem>Có chữ số</RequirementItem></RequirementList>',
+  },
   message: {
     name: "Message, MessageReply, MessageActions, MessageAction",
     jsx: '<Message sent name="Bạn" time="9:41" status="read" actions={<MessageActions aria-label="Thao tác"><MessageAction icon={<span />} accessibleLabel="Trả lời" /></MessageActions>}><MessageReply>Hỏi</MessageReply>Đáp</Message>',
