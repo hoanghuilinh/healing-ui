@@ -2212,6 +2212,78 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Chữ phụ dưới nhãn"
   },
   {
+    "page": "Content label",
+    "href": "/docs/components/content-label",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Content label",
+    "href": "/docs/components/content-label",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Content label",
+    "href": "/docs/components/content-label",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Content label",
+    "href": "/docs/components/content-label",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Content label",
+    "href": "/docs/components/content-label",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Content label",
+    "href": "/docs/components/content-label",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Content label",
+    "href": "/docs/components/content-label",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Content label",
+    "href": "/docs/components/content-label",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Content label",
+    "href": "/docs/components/content-label",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Content label",
+    "href": "/docs/components/content-label",
+    "id": "settings",
+    "title": "Danh sách cài đặt"
+  },
+  {
+    "page": "Content label",
+    "href": "/docs/components/content-label",
+    "id": "removable",
+    "title": "Thẻ có nút gỡ"
+  },
+  {
+    "page": "Content label",
+    "href": "/docs/components/content-label",
+    "id": "size-container",
+    "title": "Size và container"
+  },
+  {
     "page": "Context menu",
     "href": "/docs/components/context-menu",
     "id": "installation",

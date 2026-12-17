@@ -141,7 +141,8 @@ Viết tắt nguồn tên: **APG** (W3C ARIA Authoring Practices), **sc** (shadc
 | (không có) | Status badge |  | Status badge 18532:4451 | `StatusBadge` | | khớp | Đã Stable, riêng Healing (tách dòng 13/12/2026 để mỗi component có alias riêng) | Figma | Badge | Đã có |
 | Table | Table | | Table 1227:110587 (example 4), Table cell 1222:107305 (225), Table header cell, Table cell editor, Table cell lead action | `Table`, `TableHeader`, `TableBody`, `TableRow`, `TableHead`, `TableCell`, `TableCaption`, `TableFooter` | size 3, rowStyle 2 | khớp | Bảng tĩnh như sc; Table cell editor (sửa tại ô) để Data table | sc, HTML | Checkbox | Đã có |
 | Data Table | Data table | Data grid | Table (example), Table cell editor | (ghép TanStack Table) | | Blocks | sc đặt Data Table là hướng dẫn ghép, không phải component | sc | Table, Checkbox, Menu, Pagination | Sau |
-| Item | List | Item, List item, Row | List item 15672:121 (32), Content label 17187:320, Cell 15679:93 (mobile), Cell group, Cell swipe actions | `List`, `ListItem`, `ListItemMedia`, `ListItemContent`, `ListItemTitle`, `ListItemDescription`, `ListItemValue`, `ListItemActions` | lines 2, size 2 | đổi tên | sc gọi Item; M3, Ant, HIG đều gọi List: luật 2. "Item" quá chung chung khi tìm. Cell (iOS) gộp vào | M3 List, Ant List, HIG List | Avatar, Separator | Đã có |
+| Item | List | Item, List item, Row | List item 15672:121 (32), Cell 15679:93 (mobile), Cell group, Cell swipe actions | `List`, `ListItem`, `ListItemMedia`, `ListItemContent`, `ListItemTitle`, `ListItemDescription`, `ListItemValue`, `ListItemActions` | lines 2, size 2 | đổi tên | sc gọi Item; M3, Ant, HIG đều gọi List: luật 2. "Item" quá chung chung khi tìm. Cell (iOS) gộp vào | M3 List, Ant List, HIG List | Avatar, Separator | Đã có |
+| (không có) | Content label | Content card, Media object | Content label 17187:320 | `ContentLabel` | size 2, container 2 | Đã có | Khối tĩnh (leading, tiêu đề, mô tả, trailing), khác List item bấm được nên tách (A1b); lúc kiểm kê gộp vào List ([bảng](content-label.md)) | Figma, sc Item | Featured icon, Badge, Close button | Sau |
 | (không có) | Description list | Key value list | Description list 17013:295, item 17013:204 | `DescriptionList`, `DescriptionListItem` | layout 4, size 2, emphasis | khớp | HTML `dl`; Ant Descriptions | HTML, Ant | không | Đã có |
 | Kbd | Kbd | Keyboard key, Shortcut | Kbd 16465:4201 | `Kbd`, `KbdGroup` | size 2 | khớp | | sc, HTML | không | Đã có |
 | Code Block | Code block | Code snippet | Code snippet 1234:243 (type 3) | `CodeBlock`, `CodeBlockHeader`, `CodeBlockTitle`, `CodeBlockActions`, `CodeBlockCopyButton`, `CodeBlockContent`, `CodeBlockLine`, `CodeBlockFooter` | type 3 | đổi tên | sc, ADS cùng gọi Code block | sc, ADS | Tabs, Icon button | Đã có |
@@ -354,6 +355,7 @@ Người mới thường tìm theo việc cần làm, không theo tên component
 | Property field | property row, record field, detail field, attribute |
 | Time slot | appointment slot, booking time, available times |
 | Color swatch group | color selector, swatch picker, preset colors |
+| Content label | content card, media object, item header |
 | Requirement list | input conditions, password requirements, validation checklist |
 | Slider field | kéo để chỉnh số, độ mờ, bảng thuộc tính, scrubber |
 | Spinner | đang tải, loading, chờ, loader |

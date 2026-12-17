@@ -215,6 +215,10 @@ const SAMPLES: Record<string, { name: string; jsx: string }> = {
     name: "List, ListItem, ListItemContent, ListItemTitle",
     jsx: '<List><ListItem render={<a href="#" />}><ListItemContent><ListItemTitle>Mục</ListItemTitle></ListItemContent></ListItem></List>',
   },
+  "content-label": {
+    name: "ContentLabel",
+    jsx: '<ContentLabel title="Thông báo" description="Nhận email khi có bình luận mới." />',
+  },
   "color-swatch-group": {
     name: "ColorSwatchGroup, ColorSwatchGroupItem",
     jsx: '<ColorSwatchGroup label="Màu" defaultValue="b"><ColorSwatchGroupItem value="b" name="Blue" color="var(--color-utility-blue-600)" /></ColorSwatchGroup>',
