@@ -54,6 +54,7 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 - Nhánh `claude/color-picker` (xếp trên time-picker): Color picker, Color input Aligned (P3); Figma CS-113. Kế tiếp: PR, merge sau #143. 
 - Nhánh `claude/tactile-button` (xếp trên color-picker, PR #145): Button, Icon button `hierarchy="tactile"`; Figma CS-114. Kế tiếp: merge sau #144; ảnh so trang Button, Icon button lấy lại từ CI.
 - Nhánh `claude/carousel-autoplay` (xếp trên tactile-button): Carousel `orientation`, `autoPlay`, `CarouselPlayPause`. Kế tiếp: merge sau #145.
+- Nhánh `claude/tour-spotlight` (xếp trên carousel-autoplay): Tour `spotlight`, sửa neo theo bước. Kế tiếp: merge sau #146.
 
 ## Chuỗi đã xong
 

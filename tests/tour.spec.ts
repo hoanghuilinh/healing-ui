@@ -60,3 +60,26 @@ test("tour: side left đặt khung bên trái đích", async ({ page }) => {
   const box = await tour.boundingBox()
   expect(box!.x + box!.width).toBeLessThanOrEqual(target!.x)
 })
+
+test("tour spotlight: lớp phủ khoét sáng theo phần tử đích, không chặn chuột", async ({ page }) => {
+  await page.goto("/docs/components/tour")
+  await page.getByRole("button", { name: "Xem với spotlight" }).click()
+  const spot = page.locator("[data-slot=tour-spotlight]")
+  await expect(spot).toBeVisible()
+  await expect(spot).toHaveAttribute("aria-hidden", "true")
+  const box = async (sel: string) => (await page.locator(sel).boundingBox())!
+  await expect.poll(async () => Math.round((await box("[data-slot=tour-spotlight]")).x - (await box("#spot-search")).x)).toBe(-4)
+  expect(await spot.evaluate((e) => getComputedStyle(e).pointerEvents)).toBe("none")
+  await page.getByRole("button", { name: "Next" }).click()
+  await expect.poll(async () => Math.round((await box("[data-slot=tour-spotlight]")).x - (await box("#spot-filter")).x)).toBe(-4)
+  // Khung đổi neo theo bước: mũi tên chỉ vào giữa phần tử đích bước 2 (lỗi cũ: vẫn neo bước 1).
+  await expect
+    .poll(async () => {
+      const arrow = await box("[data-slot=tour-arrow]")
+      const target = await box("#spot-filter")
+      return Math.abs(arrow.x + arrow.width / 2 - (target.x + target.width / 2)) < 4
+    })
+    .toBe(true)
+  await page.keyboard.press("Escape")
+  await expect(spot).toHaveCount(0)
+})

@@ -3,7 +3,7 @@ import type { Metadata } from "next"
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
-import { TourBasicDemo, TourSideDemo } from "@/components/TourDemos"
+import { TourBasicDemo, TourSideDemo, TourSpotlightDemo } from "@/components/TourDemos"
 import { TOUR_SHADCN_MAP } from "@/lib/shadcn-map"
 
 export const metadata: Metadata = { title: "Tour" }
@@ -16,6 +16,8 @@ const TOUR_PROPS = [
   ["labels", "chữ Next, Back, Done, Skip, tên nút đóng, hàm step(current, total)", "\"1 of 4\""],
   ["showStep, showClose, showSkip", "ẩn hiện chữ bước, nút đóng, nút Skip (Figma showHeader, showClose, showFooter)", "true"],
   ["arrow", "mũi tên chỉ về đích", "true"],
+  ["spotlight", "phủ tối trang, chừa sáng phần tử đích (như Ant Design Tour mask)", "false"],
+  ["spotlightPadding", "khoảng sáng quanh phần tử đích, px", "4"],
 ] as const
 
 const STEP_PROPS = [
@@ -62,6 +64,7 @@ export default function TourPage() {
           <li>Khung là dialog không modal, tên lấy từ tiêu đề, mô tả nối aria-describedby; trang phía sau vẫn dùng được.</li>
           <li>Mở tour thì focus vào nút Next; đổi bước thì vùng aria-live đọc &quot;2 of 3&quot;; Back biến mất ở bước đầu thì focus về Next.</li>
           <li>Esc, Skip hoặc nút đóng kết thúc tour và trả focus về phần tử đích. Bấm ra ngoài không đóng.</li>
+          <li>spotlight chỉ là lớp nhìn (aria-hidden, không chặn chuột): trình đọc màn hình và bàn phím không đổi.</li>
           <li>Không tự chuyển bước theo thời gian (WCAG 2.2.1); phần tử đích được cuộn vào tầm nhìn, giảm chuyển động thì cuộn ngay.</li>
         </>
       }
@@ -70,6 +73,9 @@ export default function TourPage() {
         <>
           <Section level={3} id="basic" title="Ba bước" note="Khung 320, đệm 12, các phần cách 10, bo radius-xl; ảnh cao 140; chân Skip (tertiary), Back (secondary), Next (primary), đều size sm.">
             <TourBasicDemo />
+          </Section>
+          <Section level={3} id="spotlight" title="Spotlight" note="spotlight: phủ tối trang (bg-overlay 70%), chừa sáng phần tử đích cách 4 px (spotlightPadding), bo radius-lg; khung sáng trượt theo từng bước. Lớp phủ chỉ để nhìn, vẫn bấm thử được trên trang.">
+            <TourSpotlightDemo />
           </Section>
           <Section level={3} id="side" title="Cạnh" note="side của từng bước: top · right · bottom · left. Bước đơn lẻ ẩn chữ bước và Skip.">
             <TourSideDemo />
@@ -89,7 +95,7 @@ export default function TourPage() {
       figmaDiff={
         <>
           <li>Figma bật tắt các phần bằng property boolean (showHeader, showFooter, showImage); code bật ảnh khi bước có image, ẩn Skip ở bước cuối vì Done đã kết thúc.</li>
-          <li>Figma chưa có lớp phủ làm tối trang (spotlight): code chưa làm, chờ thiết kế.</li>
+          <li>Figma chưa có lớp phủ làm tối trang (spotlight): code làm theo token lớp phủ của Dialog (bg-overlay 70%), khung sáng bo radius-lg; đề xuất Figma thêm property spotlight.</li>
         </>
       }
     />
