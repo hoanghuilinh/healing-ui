@@ -3750,6 +3750,32 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "blog-08",
+      "type": "registry:block",
+      "title": "Blog 08",
+      "description": "Trang blog đầu trang brand theo Figma Blog page header (simple-04): ô đăng ký email, lưới thẻ có dải mờ trên ảnh, nút Load more thay phân trang.",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/field",
+        "@healing/input",
+        "@healing/link"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#blog-08",
+      "files": [
+        {
+          "path": "registry/healing/blocks/blog-08/page.tsx",
+          "type": "registry:page",
+          "target": "app/blog-08/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/blog-08/components/blog-load-more.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }
