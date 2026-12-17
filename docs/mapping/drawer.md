@@ -34,7 +34,7 @@
 
 - Mở bằng chuột thì Base UI đặt focus vào khung, Tab tới ô đầu tiên (không ép focus vào ô).
 - Sửa kèm: lớp phủ Dialog, Alert dialog thiếu mờ 70% (nay bg-overlay/70 như Figma).
-- Chưa làm: Bottom sheet, Action sheet (mobile).
+- Bottom sheet, Action sheet (mobile): làm ngày 18/12/2026, xem mục cuối.
 
 ## Lên Stable (17/12/2026)
 
@@ -44,3 +44,25 @@ Claude tự duyệt theo A13. Trang so Figma và code 4 hàng (header, header c�
 - Sửa: kẻ dưới header, kẻ trên footer vẽ phía trong: cao 68, 92, 80 như Figma (trước 69, 93, 81). Header chỉ có tiêu đề canh giữa, khe 12; có mô tả canh trên, khe 16 (như Figma).
 - Sửa registry: drawer thiếu phụ thuộc @healing-icons/react, @healing/button-utility.
 - Còn lại: Pagination dot group chưa có component (demo vẽ chấm bằng span); Bottom sheet, Action sheet (mobile) là set riêng.
+
+## Bottom sheet, Action sheet (18/12/2026)
+
+Claude tự duyệt theo A13. Figma Bottom sheet 18103:549, Bottom sheet with overlay 15550:13536 (khung trình bày), Action sheet 16508:83; gộp vào Drawer theo bảng mapping mục Trùng (cùng role dialog).
+
+| Figma | Code | Ghi chú |
+|---|---|---|
+| Bottom sheet | `Drawer side="bottom"` + `DrawerContent type="sheet"` | bo trên 20 (radius-3xl), không viền, chừa vùng an toàn đáy bằng env(safe-area-inset-bottom) |
+| size fit · large | `detent` fit · large | large cao 100dvh trừ 69 (852 trừ 59 và 10 như Figma) |
+| showGrabber | `grabber` (mặc định true) | tay nắm 36x5 fg-quaternary, cách trên 8, aria-hidden |
+| .Bottom sheet header type default | `DrawerHeader` trong sheet | lề 16, tiêu đề Text md Semibold, không kẻ dưới; nút X 3xs cách trên 29, phải 16 |
+| slot content | `DrawerBody` trong sheet | lề ngang 16, dọc 8, khe 12 |
+| Mobile footer stretch | `DrawerFooter` trong sheet | kẻ 1 rồi lề 16, nút cách 12; cao 77 với Button lg |
+| showProgress, showSearch, showTabs | đặt Progress, SearchBar, SegmentedControl trong DrawerBody | không là prop |
+| Action sheet | `DrawerContent type="action-sheet"` | thẻ và nút Huỷ cách 8, cách mép 8; rộng tối đa 480 trên màn lớn |
+| Actions card, title, description | `DrawerActionGroup title description` | bg-secondary bo 16; tiêu đề Text sm Medium, mô tả Text xs, kẻ dưới; tiêu đề là tên hộp thoại |
+| Mobile dropdown menu item (inline) | `DrawerActionItem tone` | menuitem cao 44, Text sm Semibold; danger chữ text-error-primary; bấm là đóng |
+| Cancel button | `DrawerCancel` | Button xl secondary rộng hết |
+
+- Hành vi: Action sheet mở thì focus mục đầu, mũi tên lên xuống, Home, End chuyển mục, Esc đóng (Figma A11y).
+- Chưa làm: header Bottom sheet type centered, featured, large-title, media; mục danh sách sheet type list (Mobile dropdown menu item ngoài Action sheet).
+- Kiểm: test đo tay nắm, bo, header, chân 77, mục 44, focus, phím; ảnh chụp 393x852 so bằng mắt với Figma: khớp.

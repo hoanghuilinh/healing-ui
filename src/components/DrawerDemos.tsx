@@ -9,7 +9,10 @@ import { Button } from "@/registry/healing/ui/button"
 import { Checkbox } from "@/registry/healing/ui/checkbox"
 import {
   Drawer,
+  DrawerActionGroup,
+  DrawerActionItem,
   DrawerBody,
+  DrawerCancel,
   DrawerClose,
   DrawerContent,
   DrawerDescription,
@@ -132,6 +135,61 @@ export function DrawerPanelDemo() {
           </DrawerFooter>
         </DrawerPanel>
       ) : null}
+    </div>
+  )
+}
+
+/** Bottom sheet (Figma Bottom sheet): side bottom, type sheet; fit cao theo nội dung, large gần hết màn hình. */
+export function DrawerSheetDemo({ detent = "fit", label }: { detent?: "fit" | "large"; label: string }) {
+  return (
+    <Drawer side="bottom">
+      <DrawerTrigger render={<Button hierarchy="secondary" />}>{label}</DrawerTrigger>
+      <DrawerContent type="sheet" detent={detent}>
+        <DrawerHeader>
+          <DrawerTitle>Chia sẻ album</DrawerTitle>
+          <DrawerDescription>Người nhận xem được mọi ảnh trong album.</DrawerDescription>
+        </DrawerHeader>
+        <DrawerBody>
+          <Field>
+            <FieldLabel>Email người nhận</FieldLabel>
+            <Input type="email" placeholder="ten@vidu.com" />
+          </Field>
+          <div className="flex items-center gap-md">
+            <Checkbox id="sheet-edit" />
+            <Label htmlFor="sheet-edit">Cho phép thêm ảnh</Label>
+          </div>
+        </DrawerBody>
+        <DrawerFooter>
+          <DrawerClose render={<Button size="lg" />}>Gửi lời mời</DrawerClose>
+        </DrawerFooter>
+      </DrawerContent>
+    </Drawer>
+  )
+}
+
+/** Action sheet (Figma Action sheet): thẻ hành động và nút Cancel tách rời; mục cuối tone danger. */
+export function DrawerActionSheetDemo() {
+  const [last, setLast] = React.useState<string | null>(null)
+  const act = (name: string) => () => setLast(name)
+  return (
+    <div className="flex flex-wrap items-center gap-xl">
+      <Drawer side="bottom">
+        <DrawerTrigger render={<Button hierarchy="secondary" />}>Tuỳ chọn dự án</DrawerTrigger>
+        <DrawerContent type="action-sheet">
+          <DrawerActionGroup title="Project options" description="Choose what to do with this project.">
+            <DrawerActionItem onClick={act("Share")}>Share</DrawerActionItem>
+            <DrawerActionItem onClick={act("Duplicate")}>Duplicate</DrawerActionItem>
+            <DrawerActionItem onClick={act("Move to folder")}>Move to folder</DrawerActionItem>
+            <DrawerActionItem tone="danger" onClick={act("Delete project")}>
+              Delete project
+            </DrawerActionItem>
+          </DrawerActionGroup>
+          <DrawerCancel />
+        </DrawerContent>
+      </Drawer>
+      <p className="text-sm text-tertiary" aria-live="polite">
+        {last ? `Đã chọn: ${last}` : "Chưa chọn hành động"}
+      </p>
     </div>
   )
 }

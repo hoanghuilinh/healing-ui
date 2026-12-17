@@ -2820,6 +2820,18 @@ export const DOC_SECTIONS: readonly DocSection[] = [
   {
     "page": "Drawer",
     "href": "/docs/components/drawer",
+    "id": "sheet",
+    "title": "Bottom sheet"
+  },
+  {
+    "page": "Drawer",
+    "href": "/docs/components/drawer",
+    "id": "action-sheet",
+    "title": "Action sheet"
+  },
+  {
+    "page": "Drawer",
+    "href": "/docs/components/drawer",
     "id": "side",
     "title": "Cạnh"
   },
