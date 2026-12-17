@@ -30,3 +30,16 @@
 
 - information stroke: Featured icon brand như instance Figma; mô tả set ghi "màu info cố định". Hiện brand và info đều xanh nên nhìn như nhau.
 - full-width mobile: icon 20 trước tiêu đề (như Figma), chữ và Link xếp dọc.
+
+## Banner (17/12/2026, Claude tự duyệt theo A13)
+
+Đọc [System banner 13776:57442](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=13776-57442). Bảng mapping gộp vào Alert: `layout="banner"`.
+
+| Figma | Code | Đo |
+|---|---|---|
+| size md · sm | `size` md · sm | md cao 44 (đệm 12 48, icon 20, nút X sm); sm cao 32 (đệm 6 48, icon 16, nút X 2xs); nút X sát phải cách 4 |
+| style filled · dark · light · lighter · stroke | `variant` | filled nền *-solid, chữ, icon trắng · dark nền bg-primary-solid, icon fg-*-secondary · light nền *-secondary · lighter nền *-primary · stroke nền bg-primary, vạch dưới border-secondary |
+| title ∙ description | `AlertTitle`, `AlertDescription` trong `AlertText` | Text sm Medium cả hai, cách 8, dấu ∙ ẩn với trình đọc |
+| Primary action | `AlertActions` + `Link` | Link hierarchy white trên filled, dark; gray trên light, lighter, stroke |
+| breakpoint mobile | dưới 768 px tự xếp dọc | md cao 114 với chữ mẫu; sm chỉ tiêu đề một dòng |
+| showClose | `onClose` | Close button dark-background trên filled, dark |

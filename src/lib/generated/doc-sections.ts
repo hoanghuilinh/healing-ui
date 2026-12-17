@@ -160,6 +160,12 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Full width"
   },
   {
+    "page": "Alert",
+    "href": "/docs/components/alert",
+    "id": "banner",
+    "title": "Banner"
+  },
+  {
     "page": "Alert dialog",
     "href": "/docs/components/alert-dialog",
     "id": "installation",

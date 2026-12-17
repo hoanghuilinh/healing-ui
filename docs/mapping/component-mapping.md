@@ -157,7 +157,7 @@ Viết tắt nguồn tên: **APG** (W3C ARIA Authoring Practices), **sc** (shadc
 | shadcn | Healing đề xuất | Alias | Figma hiện tại | Phần con | Biến thể | Trạng thái | Lý do | Nguồn | Phụ thuộc | Ưu tiên |
 |---|---|---|---|---|---|---|---|---|---|---|
 | Alert | Alert | Callout, Inline message | Alert 1130:81134 (intent 5, layout 2) | `Alert`, `AlertTitle`, `AlertDescription`, `AlertAction` | intent 5, style 2, layout 2 | khớp | APG Alert | APG, sc | Featured icon, Button | Đã có |
-| (không có) | Alert (banner) | System banner, Banner | System banner 13776:57442 (100) | | | trùng | Cùng vai trò Alert full-width (Alert đã có layout full-width): gộp | M3 Banner, ADS Banner | Alert | P2 |
+| (không có) | Alert (banner) | System banner, Banner | System banner 13776:57442 (100) | `Alert layout="banner"` | variant filled, dark, light, lighter, stroke; size sm, md | trùng | Cùng vai trò Alert: gộp thành `layout="banner"` (17/12/2026, Claude tự duyệt theo A13) | M3 Banner, ADS Banner | Alert | Đã có |
 | (không có) | Promo banner | Announcement bar | Promo banner 1130:89371 | | type 4 | Blocks | Marketing | Figma | Button | Sau |
 | Toast | Toast | Sonner, Snackbar, Notification | Toast 13766:2045 (60), Notification 1135:618, Snackbar 17018:7843 (mobile) | `Toaster`, `toast()` | intent 5, style 4, size 3 | gộp | Notification (có ảnh, nút) và Snackbar cùng vai trò toast (role status): variant | sc (Sonner), M3 Snackbar | Button | Đã có |
 | Progress | Progress | Progress bar, Progress circle | Progress bar 1085:57382 (60), Progress circle 1084:2717 (55) | `Progress` (label, labelPosition) | shape (bar, circle), size, tone 5 | đổi tên, gộp | APG progressbar, sc Progress; bar và circle chỉ khác hình: variant | APG, sc, M3 (linear, circular) | không | Đã có |

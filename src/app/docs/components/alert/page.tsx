@@ -7,14 +7,15 @@ import { ALERT_SHADCN_MAP } from "@/lib/shadcn-map"
 import { Alert, AlertActions, AlertDescription, AlertText, AlertTitle, type AlertIntent } from "@/registry/healing/ui/alert"
 import { Link } from "@/registry/healing/ui/link"
 
-import { DismissibleAlert } from "./examples"
+import { BannerExamples, DismissibleAlert } from "./examples"
 
 export const metadata: Metadata = { title: "Alert" }
 
 const PROPS = [
   ["intent", "neutral · information · error · warning · success: màu và icon có sẵn", "neutral"],
-  ["variant", "stroke (nền trắng, viền, bóng, Featured icon outline) · lighter (nền nhạt theo intent, icon fill 20)", "stroke"],
-  ["layout", "floating (khung bo 12 trong luồng trang) · full-width (dải sát mép đầu một vùng, tiêu đề và mô tả cùng dòng)", "floating"],
+  ["variant", "stroke (nền trắng, viền, bóng, Featured icon outline) · lighter (nền nhạt theo intent, icon fill 20) · chỉ banner: light, filled (nền màu intent, chữ trắng), dark (nền đảo)", "stroke"],
+  ["layout", "floating (khung bo 12 trong luồng trang) · full-width (dải sát mép đầu một vùng, tiêu đề và mô tả cùng dòng) · banner (dải trạng thái cả ứng dụng dưới header, Figma System banner)", "floating"],
+  ["size", "chỉ banner: md cao 44 · sm dải mảnh cao 32, mobile chỉ hiện tiêu đề", "md"],
   ["icon", "đổi icon (nên dùng với neutral); false để ẩn, khi đó tiêu đề nói rõ loại", "theo intent"],
   ["onClose", "có hàm là hiện nút X (Close button sm)", "không"],
   ["closeLabel", "tên đọc của nút X", "\"Close alert\""],
@@ -138,6 +139,9 @@ export default function AlertPage() {
                 </AlertText>
               </Alert>
             </div>
+          </Section>
+          <Section level={3} id="banner" title="Banner" note="layout=&quot;banner&quot; (Figma System banner): trạng thái ảnh hưởng cả ứng dụng (bảo trì, mất kết nối, email chưa xác minh), đặt ngay dưới header, mỗi màn hình tối đa một. Nội dung canh giữa, tiêu đề ∙ mô tả cùng dòng; variant filled, dark, light, lighter, stroke; size sm là dải mảnh cao 32.">
+            <BannerExamples />
           </Section>
         </>
       }

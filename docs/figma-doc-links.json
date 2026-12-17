@@ -109,6 +109,7 @@
     { "id": "8003:526508", "name": "Button utility", "path": "/docs/components/button-utility" },
     { "id": "14485:92421", "name": "Inline select", "path": "/docs/components/select" },
     { "id": "14485:92143", "name": "Compact select", "path": "/docs/components/select" },
-    { "id": "14485:92360", "name": "Compact select for input", "path": "/docs/components/input-group" }
+    { "id": "14485:92360", "name": "Compact select for input", "path": "/docs/components/input-group" },
+    { "id": "13776:57442", "name": "System banner", "path": "/docs/components/alert" }
   ]
 }

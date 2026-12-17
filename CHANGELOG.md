@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 17/12/2026
 
+- **Alert** thêm `layout="banner"` (Figma System banner, gộp theo bảng mapping; không phá API): dải trạng thái cả ứng dụng dưới header, `variant` thêm light, filled, dark; `size` sm 32, md 44; tiêu đề ∙ mô tả một dòng, dưới 768 px xếp dọc. Figma CS-095, FB-73.
 - **Select** thêm `variant` cho `SelectTrigger` (không phá API cũ): `inline` (Figma Inline select, trong câu văn; size sm 20, md 24) và `compact` (Figma Compact select, ô thu gọn chỉ icon hoặc chữ ngắn; size xs 32, sm 36, md 40). Compact select for input trỏ mục Dropdown trang Input group. Figma CS-094.
 - **Button utility** Aligned (`@healing/button-utility`, Claude tự duyệt theo A13): `ButtonUtility` (`size` 4xs, 3xs, 2xs, xs: 20 đến 32 px; `hierarchy` secondary, tertiary, elevated; `accessibleLabel` bắt buộc, tự có tooltip), dựng trên IconButton. Tách khỏi Icon button (bảng mapping mục Trùng). Figma CS-093 (dòng Code, Từ khoá).
 - **Choice card** Aligned (`@healing/choice-card`, Claude tự duyệt theo A13): `ChoiceCard` (`control` Checkbox, RadioGroupItem hoặc Switch; `title`, `subtext`, `badge`, `description`, `icon`, `size` sm, md, `controlPosition`), cả thẻ là vùng bấm, chọn viền brand 2; đứng riêng tự bọc Field. Gộp ba set Figma Checkbox card, Radio card, Switch card; nhóm dùng CheckboxGroup, RadioGroup. Figma CS-092 (dòng Code 5 set). Field: context có `inRoot`. Test axe chờ networkidle (Base UI gắn aria-labelledby sau hydrate).
