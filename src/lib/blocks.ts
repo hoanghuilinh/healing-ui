@@ -4,7 +4,10 @@
 
 export type BlockCategory = { slug: string; title: string }
 
-export const BLOCK_CATEGORIES = [{ slug: "authentication", title: "Authentication" }] as const satisfies readonly BlockCategory[]
+export const BLOCK_CATEGORIES = [
+  { slug: "authentication", title: "Authentication" },
+  { slug: "error-pages", title: "Error pages" },
+] as const satisfies readonly BlockCategory[]
 
 export type Block = {
   name: string
@@ -83,6 +86,14 @@ export const BLOCKS: readonly Block[] = [
       "registry/healing/blocks/email-verification-01/page.tsx",
       "registry/healing/blocks/email-verification-01/components/email-verification-flow.tsx",
     ],
+  },
+  {
+    name: "not-found-01",
+    title: "404 01",
+    description: "Trang 404 đơn giản: nhãn 404 error, tiêu đề lớn, mô tả, nút Go back và Take me home. Cài vào app/not-found.tsx.",
+    category: "error-pages",
+    figma: "1607:263544",
+    files: ["registry/healing/blocks/not-found-01/page.tsx", "registry/healing/blocks/not-found-01/components/not-found-section.tsx"],
   },
 ]
 
