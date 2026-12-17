@@ -88,6 +88,7 @@ Linh chuyển sang tài khoản Claude khác vì tài khoản cũ hết token. M
 2bl. Sidebar Aligned (P2, 17/12/2026, Claude tự duyệt theo A13): flush, floating, thu gọn icon, mobile Drawer, nhóm, mục con; bảng `docs/mapping/sidebar.md`; Figma CS-099, FB-75. Chưa làm: dual-tier, workspace, featured card, account card (Blocks), Nav item surface gray, chat, Nav item (vertical).
 2bm. Meter Aligned (P3, 17/12/2026, Claude tự duyệt theo A13): bán nguyệt, zones là prop; bảng `docs/mapping/meter.md`; Figma CS-100. Chưa làm: dạng thanh ngang, Activity gauge (Charts).
 2bn. Toolbar Aligned (P3, 17/12/2026, Claude tự duyệt theo A13): plain, floating, dọc; Bulk action bar là ví dụ Blocks; bảng `docs/mapping/toolbar.md`; Figma CS-101.
+307. Skeleton pattern Stable (17/12/2026, Claude tự duyệt theo A13): ví dụ Blocks trên trang Skeleton, test đo cỡ 5 type; CS-127. Kế tiếp: rà tiếp Planned.
 306. Dropdown account list item Stable (17/12/2026, Claude tự duyệt theo A13): MenuAccountItem; trang so https://claude.ai/artifact/RCwXhWKnLQ19QEApsUeBmV; CS-126. Kế tiếp: Avatar label group, Notification, Skeleton pattern.
 305. Menu slot Stable (17/12/2026, Claude tự duyệt theo A13): là MenuContent; menu cao tối đa 320 như Figma; CS-125. Kế tiếp: Dropdown account list item.
 304. Menu header Stable (17/12/2026, Claude tự duyệt theo A13): thêm MenuHeader vào menu.tsx; trang so https://claude.ai/artifact/AzVcCjuy65tQBdi6ZVbEJY; Figma CS-124. Kế tiếp: Menu slot, Dropdown account list item.
