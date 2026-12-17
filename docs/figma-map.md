@@ -854,7 +854,7 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
 | 8 | Sign up page | [1277:1029](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1277-1029) | registry/healing/blocks/sign-up-01 (block) | Có | Có | Có | Aligned | type simple là block sign-up-01 (form AuthForm chung với log-in-01); các type khác làm dần |  |
-| 8 | Log in page | [1267:132397](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1267-132397) | registry/healing/blocks/log-in-01, 02, 03 (block) | Có | Có | Có | Aligned | simple là log-in-01 (kèm tab Sign up), card-separated là log-in-02, card-combined là log-in-03 (form LoginForm chung); 13 type còn lại làm dần |  |
+| 8 | Log in page | [1267:132397](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1267-132397) | registry/healing/blocks/log-in-01 đến 04 (block) | Có | Có | Có | Aligned | simple là log-in-01 (kèm tab Sign up), card-separated là log-in-02, card-combined là log-in-03 (form LoginForm chung), simple-social-logins là log-in-04; 12 type còn lại làm dần |  |
 | 8 | Forgot password page | [1269:1186](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1269-1186) | registry/healing/blocks/forgot-password-01 (block) | Có | Có | Có | Aligned | step 1 đến 4 là block forgot-password-01 (một luồng); sidebar-version chưa làm |  |
 | 8 | Email verification page | [1269:2058](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1269-2058) | registry/healing/blocks/email-verification-01 (block) | Có | Có | Có | Aligned | step 1 đến 3 là block email-verification-01 (một luồng); bước 3 bỏ dòng gửi lại |  |
 
