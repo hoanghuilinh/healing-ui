@@ -29,3 +29,7 @@ Khung menu: bo radius-xl 12, bg-primary, viền 1 px border-secondary_alt, shado
 ## MenuHeader (17/12/2026)
 
 Thêm `MenuHeader` (Figma Menu header type header, avatar-group): title, description, avatar tuỳ chọn; sát mép trên menu, cao 64, viền dưới border-secondary vẽ phía trong, cách dòng đầu 6 (Menu items đệm 6). Stable, Claude tự duyệt theo A13: trang so 2 hàng khớp (chỉ khác ảnh avatar mẫu) https://claude.ai/artifact/AzVcCjuy65tQBdi6ZVbEJY. Figma CS-124 thêm dòng Code. search không làm trong Menu: ô gõ trong role=menu xung đột phím gõ nhảy dòng, dùng Combobox.
+
+## Menu slot (17/12/2026)
+
+Menu slot 15475:18127 là bề mặt menu nổi: trong code là khung `MenuContent` (xuất `MENU_CONTENT_CLASS` cho menu tuỳ biến như Context menu). Bo, viền, bóng, rộng đã so cùng Menu. Thêm theo description Figma: cao tối đa 320 rồi cuộn (trước chỉ giới hạn theo màn hình). showSearch dùng Combobox. Stable, Claude tự duyệt theo A13; Figma CS-125.
