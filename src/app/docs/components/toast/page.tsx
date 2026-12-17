@@ -61,7 +61,7 @@ export default function ToastPage() {
   return (
     <ComponentDoc
       slug="toast"
-      status="Aligned"
+      status="Stable"
       figmaNodeId="13766-2045"
       description={
         <p>

@@ -31,3 +31,10 @@
 - Vùng Toaster là aria-live polite; chỉ error thêm role alert (tránh đọc hai lần với status).
 - light: Link gray đổi sang text-secondary vì text-tertiary trên nền success-secondary ở chế độ tối chỉ đạt 3,5:1 (axe). Đề xuất Figma: FB ghi ở FIGMA_FEEDBACK.
 - Chưa làm: Notification (1135:618), Snackbar (mobile).
+
+## Lên Stable (17/12/2026)
+
+Claude tự duyệt theo A13. Trang so Figma và code 12 hàng (4 style × 3 size, mỗi hàng 5 intent): https://claude.ai/artifact/JdP8YQNJ3swqWjREFCxj32
+
+- Sửa: stroke viền vẽ phía trong (inset-ring), cao 32, 36 như Figma (trước 34, 38); dark mô tả text-white độ mờ 72%; light nút X icon fg-primary.
+- Giữ khác có lý do: light Link text-secondary để đạt 4,5:1 ở chế độ tối (FB-73).
