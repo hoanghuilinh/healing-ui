@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 17/12/2026
 
+- **Bubble** lên Stable: giờ trong bong bóng canh phải như Figma. Trang duyệt chụp ảnh code với chuyển động tắt (reducedMotion).
 - **Bubble** (mới): bong bóng tin nhắn `Bubble` (type text, media, typing; sent; position), `BubbleGroup` tự tính vị trí, `BubbleReactions`, `BubbleReaction` (Figma Bubble, Reaction button). registry slider-field sửa mô tả "bấm vào số để gõ".
 - **Avatar**: trang docs thêm mục Avatar kèm tên (Figma Avatar label group, Blocks). Không đổi component.
 - **Table**: Radio trong bảng mặc định cỡ md 20 như Checkbox (Figma Table cell lead action); prop size của RadioGroupItem vẫn ưu tiên. registry thêm phụ thuộc radio-group.

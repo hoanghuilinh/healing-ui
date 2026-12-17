@@ -57,6 +57,8 @@ try {
   const page = await browser.newPage({
     viewport: { width: 1600, height: 900 },
     colorScheme: "light",
+    // Tắt chuyển động (nháy, quay) để ảnh chụp đứng yên như khung Figma.
+    reducedMotion: "reduce",
   })
   await page.goto(url)
   await page.evaluate(() => document.fonts.ready)

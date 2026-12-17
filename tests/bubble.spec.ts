@@ -19,6 +19,9 @@ test("Bubble: góc theo vị trí, cảm xúc bật tắt, đang soạn", async 
     expect(near).toEqual(want)
   }
 
+  // Giờ canh phải trong bong bóng (Figma Time text-align RIGHT).
+  await expect(page.locator("[data-slot=bubble-time]").first()).toHaveCSS("text-align", "right")
+
   const reaction = page.locator("[data-slot=bubble-reaction]").first()
   const before = await reaction.getAttribute("aria-pressed")
   expect(await reaction.evaluate((el) => el.getBoundingClientRect().height)).toBe(24)

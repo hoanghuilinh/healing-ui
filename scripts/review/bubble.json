@@ -1,0 +1,143 @@
+{
+ "component": "Bubble",
+ "figmaSet": "18388:4346",
+ "rows": [
+  {
+   "id": "text-received",
+   "label": "type text, sent false: single, first, middle, last",
+   "note": "Khớp; chữ hẹp hơn 0,5 px mỗi bong bóng do làm tròn font.",
+   "variants": [
+    {
+     "type": "text",
+     "sent": "false",
+     "position": "single"
+    },
+    {
+     "type": "text",
+     "sent": "false",
+     "position": "first"
+    },
+    {
+     "type": "text",
+     "sent": "false",
+     "position": "middle"
+    },
+    {
+     "type": "text",
+     "sent": "false",
+     "position": "last"
+    }
+   ]
+  },
+  {
+   "id": "text-sent",
+   "label": "type text, sent true: single, first, middle, last",
+   "note": "Khớp.",
+   "variants": [
+    {
+     "type": "text",
+     "sent": "true",
+     "position": "single"
+    },
+    {
+     "type": "text",
+     "sent": "true",
+     "position": "first"
+    },
+    {
+     "type": "text",
+     "sent": "true",
+     "position": "middle"
+    },
+    {
+     "type": "text",
+     "sent": "true",
+     "position": "last"
+    }
+   ]
+  },
+  {
+   "id": "time",
+   "label": "showTime (giờ trong bong bóng): nhận, gửi",
+   "note": "Đã sửa: giờ canh phải như Figma (trước canh trái).",
+   "variants": [
+    {
+     "type": "text",
+     "sent": "false",
+     "position": "single"
+    },
+    {
+     "type": "text",
+     "sent": "true",
+     "position": "single"
+    }
+   ],
+   "props": {
+    "showTime": true
+   }
+  },
+  {
+   "id": "media",
+   "label": "type media: nhận, gửi",
+   "note": "Khung 240 × 160 và góc bo; nội dung ảnh mẫu khác (Figma là Message media grid).",
+   "variants": [
+    {
+     "type": "media",
+     "sent": "false",
+     "position": "single"
+    },
+    {
+     "type": "media",
+     "sent": "true",
+     "position": "first"
+    }
+   ]
+  },
+  {
+   "id": "typing",
+   "label": "type typing",
+   "note": "Khớp từng px (ảnh chụp tắt chuyển động).",
+   "variants": [
+    {
+     "type": "typing",
+     "sent": "false",
+     "position": "single"
+    }
+   ]
+  },
+  {
+   "id": "reaction",
+   "label": "Reaction button: count false/true × selected false/true",
+   "note": "Figma dùng emoji, code dùng icon @healing-icons (luật icon của dự án).",
+   "variants": [
+    {
+     "count": "false",
+     "selected": "false",
+     "state": "default"
+    },
+    {
+     "count": "true",
+     "selected": "false",
+     "state": "default"
+    },
+    {
+     "count": "false",
+     "selected": "true",
+     "state": "default"
+    },
+    {
+     "count": "true",
+     "selected": "true",
+     "state": "default"
+    }
+   ]
+  }
+ ],
+ "effects": [
+  {
+   "id": "typing-pulse",
+   "label": "Ba chấm đang soạn nháy lần lượt",
+   "note": "Figma vẽ tĩnh; code nháy (animate-pulse, lệch 150 ms), ngừng khi bật giảm chuyển động."
+  }
+ ]
+}

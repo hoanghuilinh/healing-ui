@@ -25,7 +25,7 @@ type BubbleProps = Omit<React.ComponentProps<"div">, "children"> & {
   sent?: boolean
   /** single · first · middle · last: vị trí trong chuỗi tin liên tiếp. Trong BubbleGroup tự tính. */
   position?: BubblePosition
-  /** Giờ trong bong bóng, dưới chữ: Text xs. */
+  /** Giờ trong bong bóng, dưới chữ, canh phải: Text xs. */
   time?: React.ReactNode
   /** Phần cảm xúc (BubbleReactions) đè lên mép dưới 8 px. */
   reactions?: React.ReactNode
@@ -74,7 +74,7 @@ function Bubble({ type = "text", sent: sentProp, position = "single", time, reac
         >
           {children}
           {time != null ? (
-            <span data-slot="bubble-time" className={cn("text-xs", sent ? "text-primary-on-brand" : "text-tertiary")}>
+            <span data-slot="bubble-time" className={cn("self-stretch text-right text-xs", sent ? "text-primary-on-brand" : "text-tertiary")}>
               {time}
             </span>
           ) : null}
