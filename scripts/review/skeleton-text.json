@@ -1,0 +1,115 @@
+{
+ "component": "Skeleton text",
+ "figmaSet": "18851:201",
+ "rows": [
+  {
+   "id": "lines-1",
+   "label": "1 dòng, xs đến xl",
+   "note": "Khớp từng px: chiều cao dòng theo line-height, thanh căn giữa dòng, dòng cuối 60% khi nhiều dòng. Trang so tắt nhấp nháy.",
+   "variants": [
+    {
+     "lines": "1",
+     "size": "xs"
+    },
+    {
+     "lines": "1",
+     "size": "sm"
+    },
+    {
+     "lines": "1",
+     "size": "md"
+    },
+    {
+     "lines": "1",
+     "size": "lg"
+    },
+    {
+     "lines": "1",
+     "size": "xl"
+    }
+   ]
+  },
+  {
+   "id": "lines-2",
+   "label": "2 dòng, xs đến xl",
+   "note": "Khớp từng px: chiều cao dòng theo line-height, thanh căn giữa dòng, dòng cuối 60% khi nhiều dòng. Trang so tắt nhấp nháy.",
+   "variants": [
+    {
+     "lines": "2",
+     "size": "xs"
+    },
+    {
+     "lines": "2",
+     "size": "sm"
+    },
+    {
+     "lines": "2",
+     "size": "md"
+    },
+    {
+     "lines": "2",
+     "size": "lg"
+    },
+    {
+     "lines": "2",
+     "size": "xl"
+    }
+   ]
+  },
+  {
+   "id": "lines-3",
+   "label": "3 dòng, xs đến xl",
+   "note": "Khớp từng px: chiều cao dòng theo line-height, thanh căn giữa dòng, dòng cuối 60% khi nhiều dòng. Trang so tắt nhấp nháy.",
+   "variants": [
+    {
+     "lines": "3",
+     "size": "xs"
+    },
+    {
+     "lines": "3",
+     "size": "sm"
+    },
+    {
+     "lines": "3",
+     "size": "md"
+    },
+    {
+     "lines": "3",
+     "size": "lg"
+    },
+    {
+     "lines": "3",
+     "size": "xl"
+    }
+   ]
+  },
+  {
+   "id": "lines-4",
+   "label": "4 dòng, xs đến xl",
+   "note": "Khớp từng px: chiều cao dòng theo line-height, thanh căn giữa dòng, dòng cuối 60% khi nhiều dòng. Trang so tắt nhấp nháy.",
+   "variants": [
+    {
+     "lines": "4",
+     "size": "xs"
+    },
+    {
+     "lines": "4",
+     "size": "sm"
+    },
+    {
+     "lines": "4",
+     "size": "md"
+    },
+    {
+     "lines": "4",
+     "size": "lg"
+    },
+    {
+     "lines": "4",
+     "size": "xl"
+    }
+   ]
+  }
+ ],
+ "questions": []
+}
