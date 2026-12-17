@@ -60,7 +60,7 @@ export default function ToggleGroupPage() {
   return (
     <ComponentDoc
       slug="toggle-group"
-      status="Aligned"
+      status="Stable"
       figmaNodeId="17010-8835"
       description={
         <p>

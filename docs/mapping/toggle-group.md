@@ -19,3 +19,7 @@ Khung auto layout ngang, không padding, khe 4 (spacing-xs), không nền, khôn
 | 5 | A11y | role group, aria-pressed | single: radiogroup, radio | Theo Base UI (code quyết hành vi): role group, aria-pressed. Ghi FB-65 sửa mô tả Figma. |
 | 6 | Item | Toggle trong context | instance Toggle | ToggleGroupItem là Toggle (icon + accessibleLabel, tooltip, hoặc chữ) với `value` bắt buộc. |
 | 7 | Hướng | orientation | chỉ ngang | `orientation` vertical xếp dọc, mũi tên lên xuống. |
+
+## Lên Stable (17/12/2026)
+
+Trang so Figma và code 2 hàng (single, multiple; 4 size): https://claude.ai/artifact/4WPab2o2QD9PXFNkFwFgmd. Lần chụp đầu: icon nút bật trong Figma còn fg-quaternary (mất màu fg-secondary của Toggle pressed sau khi đổi icon), icon text-underline có lớp "color (Stroke)" đen chưa gắn biến. Figma CS-117 gắn lại màu theo trạng thái nút; sau đó khớp, code không đổi. Claude tự duyệt theo A13.
