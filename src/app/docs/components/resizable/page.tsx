@@ -50,7 +50,7 @@ export default function ResizablePage() {
   return (
     <ComponentDoc
       slug="resizable"
-      status="Aligned"
+      status="Stable"
       figmaNodeId="17018-4717"
       description={
         <p>

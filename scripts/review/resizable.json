@@ -1,0 +1,15 @@
+{
+ "component": "Resizable handle",
+ "figmaSet": "17018:4717",
+ "hoverSelector": "[data-slot=resizable-handle]",
+ "rows": [
+  {"id": "v-default", "label": "orientation vertical (code: nhóm ngang), default", "note": "Vùng bấm 24, đường 1 px border-secondary ở px 12; tay nắm 9 × 27 viền border-primary, 3 chấm 3 px fg-quaternary cách 2.", "variants": [{"orientation": "vertical", "state": "default"}]},
+  {"id": "v-hover", "label": "vertical, hover", "note": "Đường border-primary.", "hover": true, "variants": [{"orientation": "vertical", "state": "hover"}]},
+  {"id": "v-focused", "label": "vertical, focused", "note": "Đường 2 px border-brand, tay nắm viền brand và vòng focus.", "focus": true, "variants": [{"orientation": "vertical", "state": "focused"}]},
+  {"id": "v-active", "label": "vertical, active (đang kéo)", "note": "Như focused, chấm fg-brand-primary, không vòng focus. Code: data-dragging.", "variants": [{"orientation": "vertical", "state": "active"}]},
+  {"id": "h-default", "label": "orientation horizontal (code: nhóm dọc), default", "note": "Đường ngang ở px 12, tay nắm 27 × 9.", "variants": [{"orientation": "horizontal", "state": "default"}]},
+  {"id": "h-hover", "label": "horizontal, hover", "note": "", "hover": true, "variants": [{"orientation": "horizontal", "state": "hover"}]},
+  {"id": "h-focused", "label": "horizontal, focused", "note": "", "focus": true, "variants": [{"orientation": "horizontal", "state": "focused"}]},
+  {"id": "h-active", "label": "horizontal, active", "note": "", "variants": [{"orientation": "horizontal", "state": "active"}]}
+ ]
+}

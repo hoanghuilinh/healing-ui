@@ -595,8 +595,8 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 |---|---|---|---|---|---|---|---|---|
 | 6 | Divider | [1252:126874](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1252-126874) | registry/healing/ui/separator.tsx (gộp) | Xong ([bảng](mapping/separator.md)) | Xong (CS-046: dòng Code) | Xong | Aligned | Gộp vào Separator (phương án A): Divider là Separator có children; style dual-line không có (ghép hai Separator) |
 | 6 | Separator | [19170:207](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=19170-207) | registry/healing/ui/separator.tsx | Xong ([bảng](mapping/separator.md)) | Xong (CS-046: dòng Code) | Xong | Stable | Thêm `decorative` (role none) như bản Radix; có children thì thành Divider; trang so UG3qAAGXw19dWeV1QJQCjr |
-| 6 | Resizable handle | [17018:4717](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17018-4717) | registry/healing/ui/resizable.tsx | Xong ([bảng](mapping/resizable.md)) | Xong (CS-109: dòng Code) | Xong | Aligned | `ResizableHandle` (withHandle); nhóm và vùng là phần con code. Figma CS-109 |
-| 6 | Resizable | không có set riêng | registry/healing/ui/resizable.tsx | Xong ([bảng](mapping/resizable.md)) | Không cần (Figma chỉ có tay nắm) | Xong | Aligned | Nhóm và vùng là phần con code; tay nắm theo Resizable handle |
+| 6 | Resizable handle | [17018:4717](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17018-4717) | registry/healing/ui/resizable.tsx | Xong ([bảng](mapping/resizable.md)) | Xong (CS-109: dòng Code) | Xong | Stable | `ResizableHandle` (withHandle); nhóm và vùng là phần con code. Figma CS-109; trang so https://claude.ai/artifact/VjDeeK7ZxDvM2tLkAaCQFS |
+| 6 | Resizable | không có set riêng | registry/healing/ui/resizable.tsx | Xong ([bảng](mapping/resizable.md)) | Không cần (Figma chỉ có tay nắm) | Xong | Stable | Nhóm và vùng là phần con code; tay nắm theo Resizable handle |
 
 ### Trang Scroll area ([13845:91738](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=13845-91738)) (page đổi tên từ Scrollbar, CS-034)
 

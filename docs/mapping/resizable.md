@@ -10,3 +10,8 @@ Claude tự duyệt theo A13 (17/12/2026). Nguồn: Figma Resizable handle 17018
 | (không có) | orientation vertical · horizontal | theo `direction` của nhóm | Figma là hướng đường, code là hướng xếp vùng |
 | (không có) | state hover, focused, active | hover, focus-visible, data-dragging | Giống |
 | Phím của thư viện | [A11y] ← →, Home, End, Enter | Giống | Tự dựng, không thêm thư viện (A3) |
+
+## Lên Stable (17/12/2026)
+
+Claude tự duyệt theo A13. Trang so Figma và code (2 hướng × 4 trạng thái, lệch 0 đến 8 điểm ảnh): https://claude.ai/artifact/VjDeeK7ZxDvM2tLkAaCQFS
+- Sửa: đường 1 px nằm đúng px 12 của vùng 24 (trước dịch nửa px nên nhoè), 2 px ở 11..13; tay nắm ở px 8 như Figma; focus thêm vòng focus quanh tay nắm (Figma focused có shadow).
