@@ -4,62 +4,14 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 
 ## Đang chạy
 
-- #97 `claude/accordion`: Accordion Aligned (code, docs, test 2), Figma CS-068. Đã gộp main (có #96). Kế tiếp: CI, merge.
-- Nhánh `claude/card` (xếp trên accordion): Card Aligned (code, docs, test 2), PR #98, Figma CS-069 xong. Kế tiếp: merge sau #97.
-- Nhánh `claude/slider` (xếp trên card): Slider Aligned (code, docs, test 2), PR #99, Figma CS-070 xong. Kế tiếp: merge sau #98.
-- Nhánh `claude/list` (xếp trên slider): List Aligned (code, docs, test 2), PR #100, Figma CS-071 xong. Kế tiếp: merge sau #99.
-- Nhánh `claude/toast` (xếp trên list): Toast Aligned (code, docs, test 2), thêm sonner, PR #101, Figma CS-072 xong. Kế tiếp: merge sau #100.
-- Nhánh `claude/drawer` (xếp trên toast): Drawer Aligned (code, docs, test 2), sửa lớp phủ Dialog, PR #102, Figma CS-073 xong. Kế tiếp: merge sau #101.
-- Nhánh `claude/tag` (xếp trên drawer): Tag Aligned (code, docs, test 2). PR #103, Figma CS-074 xong. Kế tiếp: merge sau #102.
-- Nhánh `claude/combobox` (xếp trên tag): Combobox Aligned (code, docs, test 2), PR #104, Figma CS-075 xong. Kế tiếp: merge sau #103.
-- Nhánh `claude/empty-state` (xếp trên combobox): Empty state Aligned (code, docs, test 2), PR #105, Figma CS-076 xong. Kế tiếp: merge sau #104.
-- Nhánh `claude/breadcrumb` (xếp trên empty-state): Breadcrumb Aligned (code, docs, test 2), PR #106, Figma CS-077 xong. Kế tiếp: merge sau #105.
-- Nhánh `claude/pagination` (xếp trên breadcrumb): Pagination Aligned (code, docs, test 2), PR #107, Figma CS-078 xong. Kế tiếp: merge sau #106.
-- Nhánh `claude/avatar-group` (xếp trên pagination): Avatar group Aligned (code, docs, test 2), PR #108, Figma CS-079 xong. Kế tiếp: merge sau #107.
-- Nhánh `claude/description-list` (xếp trên avatar-group): Description list Aligned (code, docs, test 2), PR #109, Figma CS-080 xong. Kế tiếp: merge sau #108.
-- Nhánh `claude/aspect-ratio` (xếp trên description-list): Aspect ratio Aligned (code, docs, test 1), PR #110, Figma CS-081 xong. Kế tiếp: merge sau #109.
-- Nhánh `claude/number-input` (xếp trên aspect-ratio): Number input Aligned (code, docs, test 2), PR #111, Figma CS-082 xong. Kế tiếp: merge sau #110.
-- Nhánh `claude/scroll-area` (xếp trên number-input): Scroll area Aligned (code, docs, test 2), Figma CS-083 xong. PR #112, merge sau #111.
-- Nhánh `claude/input-otp` (xếp trên scroll-area): Input OTP Aligned (code, docs, test 2), Figma CS-084 xong. PR #113, merge sau #112.
-- Nhánh `claude/native-select` (xếp trên input-otp): Native select Aligned (code, docs, test 2), Figma không có set. PR #114, merge sau #113.
-- Nhánh `claude/code-block` (xếp trên native-select): Code block Aligned (code, docs, test 2), Figma CS-085 xong. PR #115, merge sau #114.
-- Nhánh `claude/steps` (xếp trên code-block): Steps Aligned (code, docs, test 2), Figma CS-086 xong. PR #116, merge sau #115.
-- Nhánh `claude/table` (xếp trên steps): Table Aligned (code, docs, test 2), Figma CS-087 xong. Kế tiếp: PR, merge sau #116.
-- Nhánh `claude/command-menu` (xếp trên table): Command menu Aligned, PR #118, Figma CS-088 xong. Kế tiếp: merge sau #117.
-- Nhánh `claude/chip` (xếp trên command-menu): Chip Aligned, PR #119, Figma CS-089 xong. Kế tiếp: merge sau #118.
-- Nhánh `claude/password-input` (xếp trên chip): Password input Aligned, PR #120, Figma CS-090 xong. Kế tiếp: merge sau #119.
-- Nhánh `claude/file-upload` (xếp trên password-input): File upload Aligned (code, docs, test 2), Figma CS-091 xong. Kế tiếp: PR, merge sau #120.
-- Nhánh `claude/choice-card` (xếp trên file-upload): Choice card Aligned (code, docs, test 2), Figma CS-092 xong. Kế tiếp: PR, merge sau #121.
-- Nhánh `claude/button-utility` (xếp trên choice-card): Button utility Aligned (code, docs, test 2), Figma CS-093 xong. Kế tiếp: PR, merge sau #122.
-- Nhánh `claude/select-variants` (xếp trên button-utility): Select variant inline, compact; Figma CS-094 xong. Kế tiếp: PR, merge sau #123.
-- Nhánh `claude/system-banner` (xếp trên select-variants): Alert layout banner; Figma CS-095 xong. Kế tiếp: PR, merge sau #124.
-- Nhánh `claude/chip-variants` (xếp trên system-banner): SuggestionChip, DropdownChip; Figma CS-096 xong. PR #126, merge sau #125.
-- Nhánh `claude/help-icon` (xếp trên chip-variants): Help icon trong trang Tooltip; Figma CS-097 xong. PR #127, merge sau #126.
-- Nhánh `claude/navigation-menu` (xếp trên help-icon): Navigation menu Aligned (code, docs, test); Figma CS-098 xong. PR #128, merge sau #127.
-- Nhánh `claude/sidebar` (xếp trên navigation-menu): Sidebar Aligned (code, docs, test 2); Figma CS-099 xong. PR #129, merge sau #128. P2 còn lại cần thư viện (Calendar, Date picker, Date input): Chờ Linh.
-- Nhánh `claude/meter` (xếp trên sidebar): Meter Aligned (P3); Figma CS-100 xong. PR #130, merge sau #129.
-- Nhánh `claude/toolbar` (xếp trên meter): Toolbar Aligned (P3); Figma CS-101 xong. PR #131, merge sau #130.
-- Nhánh `claude/menubar` (xếp trên toolbar): Menubar Aligned (P3); Figma CS-102 xong. Kế tiếp: PR, merge sau #131.
-- Nhánh `claude/hover-card` (xếp trên menubar): Hover card Aligned (P3), Figma không có set. Kế tiếp: PR, merge sau #132. 
-- Nhánh `claude/rating` (xếp trên hover-card): Rating Aligned (P3); Figma CS-103 xong. Kế tiếp: PR, merge sau #133. 
-- Nhánh `claude/metric` (xếp trên rating): Metric Aligned (P3); Figma CS-104 xong. Kế tiếp: PR, merge sau #134. 
-- Nhánh `claude/timeline` (xếp trên metric): Timeline Aligned (P3); Figma CS-105 xong. Kế tiếp: PR, merge sau #135. 
-- Nhánh `claude/tree-view` (xếp trên timeline): Tree view Aligned (P3); Figma CS-106 xong. Kế tiếp: PR, merge sau #136. 
-- Nhánh `claude/rating-scale` (xếp trên tree-view): RatingScale Aligned (P3); Figma CS-107 xong. Kế tiếp: PR, merge sau #137. 
-- Nhánh `claude/tag-input` (xếp trên rating-scale): Tag input Aligned (P3); Figma CS-108 xong. Kế tiếp: PR, merge sau #138. 
-- Nhánh `claude/resizable` (xếp trên tag-input): Resizable Aligned (P3); Figma CS-109 xong. Kế tiếp: PR, merge sau #139.
-- Nhánh `claude/tour` (xếp trên resizable): Tour Aligned (P3); Figma CS-110. Kế tiếp: PR, merge sau #140.
-- Nhánh `claude/carousel` (xếp trên tour): Carousel Aligned (P3); Figma CS-111. Kế tiếp: PR, merge sau #141.
-- Nhánh `claude/time-picker` (xếp trên carousel): Time picker Aligned (P3); Figma CS-112. Kế tiếp: PR, merge sau #142.
-- Nhánh `claude/color-picker` (xếp trên time-picker): Color picker, Color input Aligned (P3); Figma CS-113. Kế tiếp: PR, merge sau #143. 
-- Nhánh `claude/tactile-button` (xếp trên color-picker, PR #145): Button, Icon button `hierarchy="tactile"`; Figma CS-114. Kế tiếp: merge sau #144; ảnh so trang Button, Icon button lấy lại từ CI.
-- Nhánh `claude/carousel-autoplay` (xếp trên tactile-button): Carousel `orientation`, `autoPlay`, `CarouselPlayPause`. Kế tiếp: merge sau #145.
-- Nhánh `claude/tour-spotlight` (xếp trên carousel-autoplay): Tour `spotlight`, sửa neo theo bước. Kế tiếp: merge sau #146.
-- Nhánh `claude/tag-input-multiline` (xếp trên tour-spotlight): Tag input `layout="multi-line"`. Kế tiếp: merge sau #147.
-- Nhánh `claude/color-formats` (xếp trên tag-input-multiline): Color picker định dạng HEX, RGB, HSL. Kế tiếp: merge sau #148.
+- Chuỗi xếp chồng #207 đến #310 (nhánh `claude/*`, mỗi PR xếp trên PR trước): component lên Stable, các block marketing (team, blog, hero, social proof, navbar, careers, content, pricing-02 đến pricing-04), token letter-spacing chữ Display (#308). Script `chain.sh` (scratchpad phiên cloud) merge lần lượt: chờ CI xanh, squash merge, đổi base PR kế tiếp sang main. Cập nhật 18/12/2026 05:40 giờ VN: đã merge tới #206.
+- PR xếp chồng có ảnh so (`test:visual`) đỏ cho tới khi PR dưới vào main: chain.sh chạy lại CI sau khi đổi base. Riêng #308 đổi ảnh chữ Display có chủ đích: chạy `pnpm test:visual:from-ci 308` khi CI xong.
+- Kế tiếp: chain.sh tới #250, rồi chạy lại cho #251 đến #310; sau đó mỗi block mới một PR xếp trên PR cuối.
+- Việc chi tiết từng PR: `docs/HANDOFF.md` (mục đánh số, mới nhất ở đầu danh sách).
 
 ## Chuỗi đã xong
 
+- 18/12/2026: chuỗi #97 đến #206 đã merge (component Aligned rồi Stable, blocks đầu tiên); mục "Đang chạy" cũ (#97 đến #120) bỏ vì đã xong.
 - 16/12/2026: #96 Collapsible Aligned (Figma không có set).
 - 16/12/2026: #95 Skeleton Aligned, Figma CS-067.
 
