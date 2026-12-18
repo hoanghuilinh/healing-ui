@@ -3530,6 +3530,57 @@
       ]
     },
     {
+      "name": "testimonial-05",
+      "type": "registry:block",
+      "title": "Testimonial card",
+      "description": "Centered testimonial inside a card with a subheading.",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/avatar"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#testimonial-05",
+      "files": [
+        {
+          "path": "registry/healing/blocks/testimonial-05/page.tsx",
+          "type": "registry:page",
+          "target": "app/testimonial-05/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/testimonial-05/components/testimonial-card.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "testimonial-06",
+      "type": "registry:block",
+      "title": "Testimonial card video",
+      "description": "Testimonial carousel card with a video thumbnail beside it.",
+      "dependencies": [
+        "@healing-icons/react"
+      ],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/@healing-icons/react",
+        "@healing/carousel",
+        "@healing/rating"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#testimonial-06",
+      "files": [
+        {
+          "path": "registry/healing/blocks/testimonial-06/page.tsx",
+          "type": "registry:page",
+          "target": "app/testimonial-06/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/testimonial-06/components/testimonial-card-video.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "team-01",
       "type": "registry:block",
       "title": "Team 01",

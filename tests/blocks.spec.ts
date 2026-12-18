@@ -2442,6 +2442,47 @@ test("block testimonial-04: desktop khối chữ dạt mép phải, canh đỉnh
   expect(Math.round(q.y - r.y)).toBe(140)
 })
 
+for (const [name, slot, desk, mob] of [
+  ["testimonial-05", "testimonial-card", 584, 536],
+  ["testimonial-06", "testimonial-card-video", 640, 812],
+] as const) {
+  test(`block ${name}: cao khớp Figma desktop và mobile (mọi theme)`, async ({
+    page,
+  }) => {
+    const roots = page.locator(`[data-slot=${slot}]`)
+    const heights = async () => {
+      // testimonial-06: đợi Carousel hiện chấm chuyển (sau khi đo slide) rồi mới đo.
+      if (name === "testimonial-06")
+        await expect(
+          page.locator("[data-slot=carousel-indicator]").first()
+        ).toBeVisible()
+      return (await roots.evaluateAll((els) =>
+        els.map((e) => Math.round(e.getBoundingClientRect().height))
+      )) as number[]
+    }
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.goto(`/view/${name}`)
+    expect(await heights()).toEqual([desk, desk])
+    await page.setViewportSize({ width: 393, height: 900 })
+    await page.reload()
+    expect(await heights()).toEqual([mob, mob])
+  })
+}
+
+test("block testimonial-06: chấm chuyển đổi trích dẫn; nút phát video là liên kết có tên", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto("/view/testimonial-06")
+  const root = page.locator("[data-slot=testimonial-card-video]").first()
+  await expect(root.getByRole("link", { name: "Watch video" })).toBeVisible()
+  await root.getByRole("button", { name: "Go to slide 2" }).click()
+  await expect(
+    root.getByRole("button", { name: "Go to slide 2" })
+  ).toHaveAttribute("aria-current", "true")
+  await expect(root.getByText("Mathilde Lewis")).toBeInViewport()
+})
+
 test("block faq-02: mục đang mở có nền, mục đóng không nền", async ({
   page,
 }) => {
