@@ -2591,6 +2591,98 @@ test("block testimonial-13: cao khớp Figma; desktop 3 cột so le 9 thẻ, mob
   ).toBe(4)
 })
 
+test("block testimonial-14: cao khớp Figma; hai kiểu khung tên; trích dẫn hiện khi focus; mũi tên cuộn một thẻ", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto("/view/testimonial-14")
+  const roots = page.locator("[data-slot=testimonial-glass-cards]")
+  const root = roots.first()
+  expect(Math.round((await root.boundingBox())!.height)).toBe(918)
+  // Dải ảnh bắt đầu thẳng lề nội dung (x 100) và tràn ra mép phải.
+  const card = root.locator("li").first()
+  expect(Math.round((await card.boundingBox())!.x)).toBe(100)
+  // floating: thẻ tên bo 16, cách mép ảnh 16; full: không bo, sát mép.
+  const cap = (r: typeof root) => r.locator("figcaption").first()
+  expect(
+    await cap(root).evaluate((e) => getComputedStyle(e).borderRadius)
+  ).toBe("16px")
+  expect(
+    await cap(roots.nth(1)).evaluate((e) => getComputedStyle(e).borderRadius)
+  ).toBe("0px")
+  const capBox = (await cap(root).boundingBox())!
+  const cardBox = (await card.boundingBox())!
+  expect(Math.round(cardBox.x + cardBox.width - capBox.x - capBox.width)).toBe(
+    16
+  )
+  // Trích dẫn ẩn bằng sr-only, hiện khi focus thẻ.
+  const quote = card.locator("blockquote")
+  expect(Math.round((await quote.boundingBox())!.width)).toBeLessThanOrEqual(1)
+  await card.focus()
+  expect(Math.round((await quote.boundingBox())!.width)).toBeGreaterThan(100)
+  const track = root.locator("ul")
+  await root.getByRole("button", { name: "Next testimonials" }).click()
+  await expect
+    .poll(() => track.evaluate((e) => Math.round(e.scrollLeft)))
+    .toBe(392)
+  await page.setViewportSize({ width: 393, height: 900 })
+  await page.reload()
+  expect(Math.round((await root.boundingBox())!.height)).toBe(928)
+})
+
+test("block testimonial-15: cao khớp Figma; desktop 6 thẻ 3 cột, mobile 3 thẻ và Load more", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto("/view/testimonial-15")
+  const root = page.locator("[data-slot=testimonial-glass-grid]").first()
+  expect(Math.round((await root.boundingBox())!.height)).toBe(1342)
+  const cards = root.locator("[data-slot=testimonial-glass-grid-card]")
+  const visible = () =>
+    cards.evaluateAll((els) => els.filter((e) => e.checkVisibility()).length)
+  expect(await visible()).toBe(6)
+  expect(Math.round((await cards.first().boundingBox())!.width)).toBe(392)
+  await expect(root.getByRole("button", { name: "Load more" })).toBeHidden()
+  await page.setViewportSize({ width: 393, height: 900 })
+  await page.reload()
+  expect(Math.round((await root.boundingBox())!.height)).toBe(1792)
+  expect(await visible()).toBe(3)
+  await root.getByRole("button", { name: "Load more" }).click()
+  expect(await visible()).toBe(6)
+  await expect(cards.nth(3)).toBeFocused()
+  await expect(root.getByRole("button", { name: "Load more" })).toHaveCount(0)
+})
+
+test("block testimonial-16: cao khớp Figma; thẻ màu giữ nguyên ở chế độ tối; link có tên công ty", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto("/view/testimonial-16")
+  const root = page.locator("[data-slot=testimonial-case-studies]").first()
+  expect(Math.round((await root.boundingBox())!.height)).toBe(942)
+  const cards = root.locator("[data-slot=testimonial-case-study]")
+  await expect(cards).toHaveCount(4)
+  const size = (await cards.first().boundingBox())!
+  expect([Math.round(size.width), Math.round(size.height)]).toEqual([384, 504])
+  await expect(
+    root.getByRole("link", { name: "Read case study: Sisyphus" })
+  ).toHaveCount(1)
+  await expect(root.getByRole("img", { name: "Capsule" })).toHaveCount(1)
+  const bgs = () =>
+    cards.evaluateAll((els) =>
+      els.map((e) => getComputedStyle(e).backgroundColor)
+    )
+  const light = await bgs()
+  // Brand mặc định là Blue 600 nên thẻ 1 và 3 cùng màu.
+  expect(new Set(light).size).toBe(3)
+  await page.emulateMedia({ colorScheme: "dark" })
+  await page.evaluate(() => document.documentElement.classList.add("dark"))
+  expect(await bgs()).toEqual(light)
+  await page.setViewportSize({ width: 393, height: 900 })
+  await page.reload()
+  expect(Math.round((await root.boundingBox())!.height)).toBe(1016)
+})
+
 test("block faq-02: mục đang mở có nền, mục đóng không nền", async ({
   page,
 }) => {
