@@ -1141,6 +1141,9 @@ const BLOG_POSTS: { name: string; slot: string; desk: number; header: number; bl
   { name: "blog-post-07", slot: "blog-post-story", desk: 4888, header: 800, blocks: [120, 32, 98, 224, 580, 112, 296, 364, 80, 224, 80, 252, 580, 252, 538, 64], mob: 5208 },
   { name: "blog-post-08", slot: "blog-post-split-framed", desk: 4456, header: 720, blocks: [58, 224, 580, 248, 364, 80, 224, 80, 252, 580, 252, 538, 64], mob: 4888 },
   { name: "blog-post-09", slot: "blog-post-toc", desk: 5238, header: 800, blocks: [120, 32, 98, 224, 580, 112, 358, 364, 80, 224, 80, 252, 1028, 252, 538, 0], mob: 5466 },
+  { name: "blog-post-10", slot: "blog-post-sticky-image", desk: 4936, header: 480, blocks: [150, 32, 98, 280, 524, 112, 358, 420, 80, 280, 80, 308, 524, 280, 594, 48], mob: 5166 },
+  { name: "blog-post-11", slot: "blog-post-featured", desk: 5328, header: 880, blocks: [120, 32, 98, 224, 580, 112, 320, 364, 80, 224, 80, 252, 1028, 252, 538, 48], mob: 5592 },
+  { name: "blog-post-12", slot: "blog-post-brand", desk: 5673, header: 516, blocks: [120, 32, 98, 224, 1028, 248, 364, 80, 224, 80, 252, 804, 252, 538, 64], mob: 5293 },
   // blog-post:next
 ]
 
@@ -1192,4 +1195,30 @@ test("block blog-post-09: mục lục trỏ tới từng h2, thanh bên chỉ hi
   await page.setViewportSize({ width: 393, height: 900 })
   await expect(toc).toBeHidden()
   await expect(page.getByRole("heading", { name: "Contributors" })).toBeVisible()
+})
+
+test("block blog-post-11: mục lục trỏ tới từng h2, mũi tên vẽ tay chỉ hiện từ desktop", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto("/view/blog-post-11")
+  const links = page.getByRole("navigation", { name: "Table of contents" }).getByRole("link")
+  await expect(links).toHaveCount(4)
+  for (const href of await links.evaluateAll((els) => els.map((e) => e.getAttribute("href")))) {
+    await expect(page.locator(`h2${href}`)).toHaveCount(1)
+  }
+  const arrow = page.locator("[data-slot=blog-post-featured] header svg[viewBox=\"0 0 201.9 141.289\"]")
+  await expect(arrow).toBeVisible()
+  await page.setViewportSize({ width: 393, height: 900 })
+  await expect(arrow).toBeHidden()
+})
+
+test("block blog-post-10: ảnh dính bên trái từ desktop, nằm giữa chữ và thân bài trên mobile", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto("/view/blog-post-10")
+  const root = page.locator("[data-slot=blog-post-sticky-image]")
+  const img = root.locator("div.bg-tertiary").first()
+  expect((await img.boundingBox())!.x).toBeLessThan((await root.locator("h1").boundingBox())!.x)
+  await expect(img).toHaveCSS("position", "sticky")
+  await page.setViewportSize({ width: 393, height: 900 })
+  const h1 = (await root.locator("h1").boundingBox())!.y
+  expect((await img.boundingBox())!.y).toBeGreaterThan(h1)
 })

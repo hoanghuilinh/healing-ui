@@ -4435,6 +4435,86 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "blog-post-10",
+      "type": "registry:block",
+      "title": "Blog post: sticky image",
+      "description": "Blog post page with a sticky image on the left, heading and rich text body on the right, and tags.",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/avatar",
+        "@healing/badge",
+        "@healing/badge-group"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#blog-post-10",
+      "files": [
+        {
+          "path": "registry/healing/blocks/blog-post-10/page.tsx",
+          "type": "registry:page",
+          "target": "app/blog-post-10/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/blog-post-10/components/blog-post-sticky-image.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "blog-post-11",
+      "type": "registry:block",
+      "title": "Blog post: featured with arrow",
+      "description": "Blog post page with a large heading, portrait image with a hand-drawn arrow, sticky table of contents and tags.",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/avatar",
+        "@healing/badge",
+        "@healing/badge-group",
+        "@healing/icon-button",
+        "@healing/link",
+        "@healing/social-button"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#blog-post-11",
+      "files": [
+        {
+          "path": "registry/healing/blocks/blog-post-11/page.tsx",
+          "type": "registry:page",
+          "target": "app/blog-post-11/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/blog-post-11/components/blog-post-featured.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "blog-post-12",
+      "type": "registry:block",
+      "title": "Blog post: brand header",
+      "description": "Blog post page with a centered brand-colored header, overlapping cover image, rich text body, tags and share links.",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/avatar",
+        "@healing/badge",
+        "@healing/button",
+        "@healing/icon-button",
+        "@healing/social-button"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#blog-post-12",
+      "files": [
+        {
+          "path": "registry/healing/blocks/blog-post-12/page.tsx",
+          "type": "registry:page",
+          "target": "app/blog-post-12/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/blog-post-12/components/blog-post-brand.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }

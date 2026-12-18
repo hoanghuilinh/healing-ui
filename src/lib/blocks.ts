@@ -634,6 +634,30 @@ export const BLOCKS: readonly Block[] = [
     figma: "1429:223034",
     files: ["registry/healing/blocks/blog-post-09/page.tsx", "registry/healing/blocks/blog-post-09/components/blog-post-toc.tsx"],
   },
+  {
+    name: "blog-post-10",
+    title: "Blog post: sticky image",
+    description: "Trang bài viết (podcast, phỏng vấn): ảnh dính bên trái, chữ và thân bài bên phải, hàng tag cuối bài.",
+    category: "marketing",
+    figma: "1429:223060",
+    files: ["registry/healing/blocks/blog-post-10/page.tsx", "registry/healing/blocks/blog-post-10/components/blog-post-sticky-image.tsx"],
+  },
+  {
+    name: "blog-post-11",
+    title: "Blog post: featured with arrow",
+    description: "Trang bài viết chữ lớn, ảnh đứng có mũi tên vẽ tay, thanh bên mục lục dính, hàng tag cuối bài.",
+    category: "marketing",
+    figma: "1429:223056",
+    files: ["registry/healing/blocks/blog-post-11/page.tsx", "registry/healing/blocks/blog-post-11/components/blog-post-featured.tsx"],
+  },
+  {
+    name: "blog-post-12",
+    title: "Blog post: brand header",
+    description: "Trang bài viết có đầu trang nền brand căn giữa, ảnh bìa đè lên đáy, tag và chia sẻ cuối bài.",
+    category: "marketing",
+    figma: "1429:223052",
+    files: ["registry/healing/blocks/blog-post-12/page.tsx", "registry/healing/blocks/blog-post-12/components/blog-post-brand.tsx"],
+  },
 ]
 
 /** Trang xem riêng của mọi block (test a11y, ảnh chụp). */
