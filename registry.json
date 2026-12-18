@@ -4096,6 +4096,55 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "blog-21",
+      "type": "registry:block",
+      "title": "Blog 21",
+      "description": "Section blog chia hai bên, hai thẻ có nhãn thời gian đọc theo Figma Blog section (split-layout-01).",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/avatar",
+        "@healing/badge",
+        "@healing/button"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#blog-21",
+      "files": [
+        {
+          "path": "registry/healing/blocks/blog-21/page.tsx",
+          "type": "registry:page",
+          "target": "app/blog-21/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/blog-21/components/blog-section-split.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "blog-22",
+      "type": "registry:block",
+      "title": "Blog 22",
+      "description": "Section blog chia hai bên, hai thẻ ngang theo Figma Blog section (split-layout-02).",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/avatar",
+        "@healing/button"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#blog-22",
+      "files": [
+        {
+          "path": "registry/healing/blocks/blog-22/page.tsx",
+          "type": "registry:page",
+          "target": "app/blog-22/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/blog-22/components/blog-section-split-list.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }

@@ -1053,3 +1053,30 @@ test("block blog-20: số đo Figma, thẻ ngang hai cột trên desktop, thẻ 
   expect(Math.round((await root.boundingBox())!.height)).toBe(2126)
   expect(Math.round((await cards.first().boundingBox())!.height)).toBe(424)
 })
+
+for (const [name, slot, desk, mob, card] of [
+  ["blog-21", "blog-section-split", 660, 1334, [372, 468, 436]],
+  ["blog-22", "blog-section-split-list", 747, 1278, [776, 253, 424]],
+] as const) {
+  test(`block ${name}: số đo Figma, nút bên trái trên desktop, nút rộng đầy ở cuối trên mobile`, async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.goto(`/view/${name}`)
+    const root = page.locator(`[data-slot=${slot}]`)
+    expect(Math.round((await root.boundingBox())!.height)).toBe(desk)
+    const cards = root.getByRole("article")
+    await expect(cards).toHaveCount(2)
+    const c = (await cards.first().boundingBox())!
+    expect([Math.round(c.width), Math.round(c.height)]).toEqual([card[0], card[1]])
+    const btn = root.getByRole("link", { name: "View all posts" })
+    await expect(btn).toHaveCount(1)
+    expect(Math.round((await btn.boundingBox())!.x)).toBe(100)
+    await page.setViewportSize({ width: 393, height: 852 })
+    await page.goto(`/view/${name}`)
+    expect(Math.round((await root.boundingBox())!.height)).toBe(mob)
+    expect(Math.round((await cards.first().boundingBox())!.height)).toBe(card[2])
+    await expect(btn).toHaveCount(1)
+    const b = (await btn.boundingBox())!
+    expect(Math.round(b.width)).toBe(361)
+    expect(b.y).toBeGreaterThan((await cards.last().boundingBox())!.y)
+  })
+}
