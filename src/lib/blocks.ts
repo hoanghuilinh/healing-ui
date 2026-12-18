@@ -842,6 +842,22 @@ export const BLOCKS: readonly Block[] = [
     figma: "1377:11884",
     files: ["registry/healing/blocks/testimonial-04/page.tsx", "registry/healing/blocks/testimonial-04/components/testimonial-image.tsx"],
   },
+  {
+    name: "testimonial-05",
+    title: "Testimonial card",
+    description: "Section trích dẫn căn giữa trong thẻ, có dòng phụ.",
+    category: "marketing",
+    figma: "1377:11884",
+    files: ["registry/healing/blocks/testimonial-05/page.tsx", "registry/healing/blocks/testimonial-05/components/testimonial-card.tsx"],
+  },
+  {
+    name: "testimonial-06",
+    title: "Testimonial card video",
+    description: "Thẻ trích dẫn chuyển slide bên trái, ảnh có nút phát video bên phải.",
+    category: "marketing",
+    figma: "1377:11884",
+    files: ["registry/healing/blocks/testimonial-06/page.tsx", "registry/healing/blocks/testimonial-06/components/testimonial-card-video.tsx"],
+  },
 ]
 
 /** Trang xem riêng của mọi block (test a11y, ảnh chụp). */
