@@ -2759,6 +2759,56 @@ test("block team-08: cao khớp Figma; dải thành viên bắt đầu thẳng l
   expect(Math.round((await root.boundingBox())!.height)).toBe(976)
 })
 
+for (const [name, slot, desk, mob, count, cols] of [
+  ["team-09", "team-glass-cards", 1573, 3522, 6, 3],
+  ["team-10", "team-glass-grid", 1463, 3504, 6, 3],
+  ["team-11", "team-glass-split", 1269, 2334, 4, 2],
+] as const) {
+  test(`block ${name}: cao khớp Figma; ${count} thẻ ${cols} cột; tên là liên kết, mạng xã hội có tên`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.goto(`/view/${name}`)
+    const root = page.locator(`[data-slot=${slot}]`).first()
+    expect(Math.round((await root.boundingBox())!.height)).toBe(desk)
+    const items = root.locator("ul").first().locator(":scope > li")
+    await expect(items).toHaveCount(count)
+    const tops = await items.evaluateAll((els) =>
+      els.map((e) => Math.round(e.getBoundingClientRect().top))
+    )
+    expect(new Set(tops.slice(0, cols)).size).toBe(1)
+    await expect(
+      root.getByRole("link", { name: "Alisa Hester", exact: true })
+    ).toHaveCount(1)
+    await expect(
+      root.getByRole("link", { name: /^.+ on (X|LinkedIn|Dribbble)$/ })
+    ).toHaveCount(count * 3)
+    await page.setViewportSize({ width: 393, height: 900 })
+    await page.reload()
+    expect(Math.round((await root.boundingBox())!.height)).toBe(mob)
+  })
+}
+
+test("block team-12: cao khớp Figma; dải thẻ kính bắt đầu thẳng lề, mũi tên cuộn một thẻ", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto("/view/team-12")
+  const root = page.locator("[data-slot=team-glass-carousel]").first()
+  expect(Math.round((await root.boundingBox())!.height)).toBe(950)
+  const cards = root.locator("[data-slot=team-glass-carousel-member]")
+  await expect(cards).toHaveCount(6)
+  expect(Math.round((await cards.first().boundingBox())!.x)).toBe(100)
+  const track = root.getByRole("list", { name: "Team members" })
+  await root.getByRole("button", { name: "Next team members" }).click()
+  await expect
+    .poll(() => track.evaluate((e) => Math.round(e.scrollLeft)))
+    .toBe(416)
+  await page.setViewportSize({ width: 393, height: 900 })
+  await page.reload()
+  expect(Math.round((await root.boundingBox())!.height)).toBe(945)
+})
+
 test("block faq-02: mục đang mở có nền, mục đóng không nền", async ({
   page,
 }) => {
