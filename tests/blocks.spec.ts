@@ -1135,6 +1135,8 @@ test("block blog-post-01: số đo Figma từng khối thân bài, h1 duy nhất
 const BLOG_POSTS: { name: string; slot: string; desk: number; header: number; blocks: number[]; mob: number }[] = [
   { name: "blog-post-02", slot: "blog-post-gallery", desk: 5364, header: 1244, blocks: [58, 224, 1028, 272, 364, 80, 224, 80, 252, 580, 252, 538, 72], mob: 5152 },
   { name: "blog-post-03", slot: "blog-post-centered", desk: 5194, header: 1076, blocks: [120, 32, 98, 224, 804, 310, 364, 80, 224, 80, 252, 580, 252, 538, 64], mob: 5135 },
+  { name: "blog-post-04", slot: "blog-post-simple", desk: 2722, header: 472, blocks: [224, 98, 364, 98, 364, 80, 84, 80, 84, 80, 84, 98, 84, 80, 252], mob: 3384 },
+  { name: "blog-post-05", slot: "blog-post-sidebar", desk: 4411, header: 1189, blocks: [58, 224, 580, 112, 320, 364, 80, 224, 80, 252, 580, 252], mob: 4499 },
   // blog-post:next
 ]
 
@@ -1154,3 +1156,21 @@ for (const bp of BLOG_POSTS) {
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(393)
   })
 }
+
+test("block blog-post-04: Tabs đổi giữa toàn văn và tóm tắt", async ({ page }) => {
+  await page.goto("/view/blog-post-04")
+  const summary = page.getByRole("tab", { name: "Summary" })
+  await summary.click()
+  await expect(summary).toHaveAttribute("aria-selected", "true")
+  await expect(page.getByRole("tabpanel")).toContainText("We never sell your personal data")
+})
+
+test("block blog-post-05: thẻ bản tin gửi được, cột phụ nằm bên phải ở desktop", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto("/view/blog-post-05")
+  const aside = page.getByRole("complementary", { name: "Newsletter" })
+  expect(Math.round((await aside.boundingBox())!.width)).toBe(384)
+  await aside.getByRole("textbox", { name: "Email" }).fill("a@b.co")
+  await aside.getByRole("button", { name: "Subscribe" }).click()
+  await expect(aside.getByRole("status")).toContainText("Thanks for subscribing")
+})
