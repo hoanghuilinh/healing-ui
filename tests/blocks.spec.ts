@@ -2711,6 +2711,54 @@ for (const [name, slot, desk, mob, socials] of [
   })
 }
 
+for (const [name, slot, desk, mob, cols, socials] of [
+  ["team-05", "team-image-cards", 1364, 4674, 4, 0],
+  ["team-06", "team-image-grid", 1142, 4264, 4, 0],
+  ["team-07", "team-image-left", 1675, 4882, 2, 24],
+] as const) {
+  test(`block ${name}: cao khớp Figma; 8 thành viên ${cols} cột; ${socials} link mạng xã hội`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.goto(`/view/${name}`)
+    const root = page.locator(`[data-slot=${slot}]`).first()
+    expect(Math.round((await root.boundingBox())!.height)).toBe(desk)
+    const items = root.locator("ul").first().locator(":scope > li")
+    await expect(items).toHaveCount(8)
+    const tops = await items.evaluateAll((els) =>
+      els.map((e) => Math.round(e.getBoundingClientRect().top))
+    )
+    expect(new Set(tops.slice(0, cols)).size).toBe(1)
+    expect(tops[cols]).toBeGreaterThan(tops[0])
+    await expect(
+      root.getByRole("link", { name: /^.+ on (X|LinkedIn|Dribbble)$/ })
+    ).toHaveCount(socials)
+    await page.setViewportSize({ width: 393, height: 900 })
+    await page.reload()
+    expect(Math.round((await root.boundingBox())!.height)).toBe(mob)
+  })
+}
+
+test("block team-08: cao khớp Figma; dải thành viên bắt đầu thẳng lề, mũi tên cuộn một thẻ", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto("/view/team-08")
+  const root = page.locator("[data-slot=team-carousel]").first()
+  expect(Math.round((await root.boundingBox())!.height)).toBe(842)
+  const cards = root.locator("[data-slot=team-carousel-member]")
+  await expect(cards).toHaveCount(8)
+  expect(Math.round((await cards.first().boundingBox())!.x)).toBe(100)
+  const track = root.getByRole("list", { name: "Team members" })
+  await root.getByRole("button", { name: "Next team members" }).click()
+  await expect
+    .poll(() => track.evaluate((e) => Math.round(e.scrollLeft)))
+    .toBe(312)
+  await page.setViewportSize({ width: 393, height: 900 })
+  await page.reload()
+  expect(Math.round((await root.boundingBox())!.height)).toBe(976)
+})
+
 test("block faq-02: mục đang mở có nền, mục đóng không nền", async ({
   page,
 }) => {
