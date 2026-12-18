@@ -4327,6 +4327,58 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "blog-post-06",
+      "type": "registry:block",
+      "title": "Blog post: split image",
+      "description": "Blog post page with a split text and image header, rich text body and share links.",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/avatar",
+        "@healing/button",
+        "@healing/icon-button",
+        "@healing/social-button"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#blog-post-06",
+      "files": [
+        {
+          "path": "registry/healing/blocks/blog-post-06/page.tsx",
+          "type": "registry:page",
+          "target": "app/blog-post-06/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/blog-post-06/components/blog-post-split.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "blog-post-07",
+      "type": "registry:block",
+      "title": "Blog post: image left",
+      "description": "Story-style blog post page with an image on the left, location heading and author, rich text body and share links.",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/avatar",
+        "@healing/button",
+        "@healing/icon-button",
+        "@healing/social-button"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#blog-post-07",
+      "files": [
+        {
+          "path": "registry/healing/blocks/blog-post-07/page.tsx",
+          "type": "registry:page",
+          "target": "app/blog-post-07/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/blog-post-07/components/blog-post-story.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }
