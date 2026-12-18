@@ -49,7 +49,7 @@ Menu: cách ô 4, rộng 320 (bằng ô), cao tối đa 224 (xs, sm), 256 (md), 
 | Figma | Code | Đo |
 |---|---|---|
 | Inline select size sm · md | `variant="inline"`, `size` sm · md ở Select | cao 20 Text sm (icon 16, khe 4) · 24 Text md (icon 20, khe 6); chevron 16 (sm) · 20 (md) fg-quaternary, hover fg-quaternary_hover, mở chevron quay lên (Figma chevron-up, vẫn fg-quaternary); focused bg-primary + focus-ring góc vuông; disabled mờ 50%, chữ text-placeholder |
-| Compact select size xs · sm · md | `variant="compact"`, `size` xs · sm · md | cao 32, 36, 40; đệm 6, 8, 10 (chỉ chữ: trái 10, 12, 12); khe 2, 4, 4; bo 8, 8, 10; icon, chevron 20; hover bg-primary_hover + border-control_hover; focused focus-ring; invalid chỉ viền border-error |
+| Compact select size xs · sm · md | `variant="compact"`, `size` xs · sm · md | cao 32, 36, 40; đệm 6, 8, 10 (chỉ chữ: trái 10, 12, 12); khe 2, 4, 4; bo 8, 8, 10; icon, chevron 20; hover bg-primary_hover + border-control_hover; focused focus-ring; invalid chỉ viền border-error; đã chọn icon fg-primary; mở chevron quay lên |
 | type icon · basic | icon đặt trước `SelectValue className="sr-only"` · `SelectValue` | Chỉ icon: cần aria-label, giá trị vẫn đọc qua SelectValue ẩn |
 | type country | (chưa) | Chờ bộ icon cờ |
 | Compact select for input | Select trong `InputGroupAddon` (trang Input group, mục Dropdown) | |
@@ -59,3 +59,9 @@ Menu: cách ô 4, rộng 320 (bằng ô), cao tối đa 224 (xs, sm), 256 (md), 
 Inline select (SelectTrigger variant="inline") Stable, Claude tự duyệt theo A13. Trang so 5 trạng thái × 2 cỡ: https://claude.ai/artifact/FxMMcpM8ZKpWmLDmZwYXUA
 - Sửa: chevron cỡ md 20 (trước 16); mở thì chevron quay lên, giữ fg-quaternary (trước đổi brand); vòng focus góc vuông như Figma.
 - Multi-select (12206:577041) không lên Stable được bằng trang so: set vẽ ô Select có menu tìm và nút Cancel, Apply, còn code dùng Combobox multiple (gộp set chờ Linh, FB-68).
+
+## Lên Stable (17/12/2026)
+
+Compact select (SelectTrigger variant="compact") Stable, Claude tự duyệt theo A13. Trang so 6 trạng thái × 2 kiểu × 3 cỡ: https://claude.ai/artifact/NAcBYCYooeFo4ZsidWk7bN
+- Sửa: đã chọn thì icon fg-primary (luật cũ data-filled không bắt); mở thì chevron quay lên.
+- Giữ: chevron to hơn Figma vì gói icon chưa có chevron-down-small (FB-62); Figma focused vẽ chevron quay lên, code chỉ quay khi mở.

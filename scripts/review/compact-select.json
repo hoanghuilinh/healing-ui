@@ -1,0 +1,271 @@
+{
+ "component": "Compact select",
+ "figmaSet": "14485:92143",
+ "hoverSelector": "[data-slot=select-trigger]",
+ "swap": {
+  "prop": "iconLeading",
+  "key": "460e43355ae706fe0535c1234cf4e2c955372529"
+ },
+ "rows": [
+  {
+   "id": "placeholder",
+   "label": "Chưa chọn: icon và chữ, xs sm md",
+   "note": "Khớp khung: xs 32 đệm 6 bo 8, sm 36 đệm 8, md 40 đệm 10 bo 10; chữ lề trái 10, 12, 12. Lệch: chevron code to hơn vì gói icon chưa có chevron-down-small (FB-62 chờ Linh). Code hẹp hơn 1 px do đo chữ.",
+   "variants": [
+    {
+     "type": "icon",
+     "invalid": "false",
+     "state": "placeholder",
+     "size": "xs"
+    },
+    {
+     "type": "icon",
+     "invalid": "false",
+     "state": "placeholder",
+     "size": "sm"
+    },
+    {
+     "type": "icon",
+     "invalid": "false",
+     "state": "placeholder",
+     "size": "md"
+    },
+    {
+     "type": "basic",
+     "invalid": "false",
+     "state": "placeholder",
+     "size": "xs"
+    },
+    {
+     "type": "basic",
+     "invalid": "false",
+     "state": "placeholder",
+     "size": "sm"
+    },
+    {
+     "type": "basic",
+     "invalid": "false",
+     "state": "placeholder",
+     "size": "md"
+    }
+   ]
+  },
+  {
+   "id": "filled",
+   "label": "Đã chọn: icon và chữ, xs sm md",
+   "note": "Đã sửa: đã chọn thì icon fg-primary như Figma (trước đây luật data-filled không bao giờ bắt, icon vẫn xám).",
+   "variants": [
+    {
+     "type": "icon",
+     "invalid": "false",
+     "state": "filled",
+     "size": "xs"
+    },
+    {
+     "type": "icon",
+     "invalid": "false",
+     "state": "filled",
+     "size": "sm"
+    },
+    {
+     "type": "icon",
+     "invalid": "false",
+     "state": "filled",
+     "size": "md"
+    },
+    {
+     "type": "basic",
+     "invalid": "false",
+     "state": "filled",
+     "size": "xs"
+    },
+    {
+     "type": "basic",
+     "invalid": "false",
+     "state": "filled",
+     "size": "sm"
+    },
+    {
+     "type": "basic",
+     "invalid": "false",
+     "state": "filled",
+     "size": "md"
+    }
+   ]
+  },
+  {
+   "id": "hover",
+   "label": "Hover: icon và chữ, xs sm md",
+   "note": "Khớp: nền bg-primary_hover, viền border-control_hover.",
+   "variants": [
+    {
+     "type": "icon",
+     "invalid": "false",
+     "state": "hover",
+     "size": "xs"
+    },
+    {
+     "type": "icon",
+     "invalid": "false",
+     "state": "hover",
+     "size": "sm"
+    },
+    {
+     "type": "icon",
+     "invalid": "false",
+     "state": "hover",
+     "size": "md"
+    },
+    {
+     "type": "basic",
+     "invalid": "false",
+     "state": "hover",
+     "size": "xs"
+    },
+    {
+     "type": "basic",
+     "invalid": "false",
+     "state": "hover",
+     "size": "sm"
+    },
+    {
+     "type": "basic",
+     "invalid": "false",
+     "state": "hover",
+     "size": "md"
+    }
+   ],
+   "hover": true
+  },
+  {
+   "id": "focused",
+   "label": "Focus: icon và chữ, xs sm md",
+   "note": "Khớp vòng focus-ring. Figma vẽ focused với chevron quay lên (giống đang mở); code chỉ quay chevron khi menu mở (đã thêm), focus bằng phím thì chevron xuôi. Figma focused để icon fg-quaternary dù chữ đã chọn; code theo filled.",
+   "variants": [
+    {
+     "type": "icon",
+     "invalid": "false",
+     "state": "focused",
+     "size": "xs"
+    },
+    {
+     "type": "icon",
+     "invalid": "false",
+     "state": "focused",
+     "size": "sm"
+    },
+    {
+     "type": "icon",
+     "invalid": "false",
+     "state": "focused",
+     "size": "md"
+    },
+    {
+     "type": "basic",
+     "invalid": "false",
+     "state": "focused",
+     "size": "xs"
+    },
+    {
+     "type": "basic",
+     "invalid": "false",
+     "state": "focused",
+     "size": "sm"
+    },
+    {
+     "type": "basic",
+     "invalid": "false",
+     "state": "focused",
+     "size": "md"
+    }
+   ],
+   "focus": true
+  },
+  {
+   "id": "disabled",
+   "label": "Disabled: icon và chữ, xs sm md",
+   "note": "Khớp: mờ 50%, chưa chọn.",
+   "variants": [
+    {
+     "type": "icon",
+     "invalid": "false",
+     "state": "disabled",
+     "size": "xs"
+    },
+    {
+     "type": "icon",
+     "invalid": "false",
+     "state": "disabled",
+     "size": "sm"
+    },
+    {
+     "type": "icon",
+     "invalid": "false",
+     "state": "disabled",
+     "size": "md"
+    },
+    {
+     "type": "basic",
+     "invalid": "false",
+     "state": "disabled",
+     "size": "xs"
+    },
+    {
+     "type": "basic",
+     "invalid": "false",
+     "state": "disabled",
+     "size": "sm"
+    },
+    {
+     "type": "basic",
+     "invalid": "false",
+     "state": "disabled",
+     "size": "md"
+    }
+   ]
+  },
+  {
+   "id": "invalid",
+   "label": "Lỗi, chưa chọn: icon và chữ, xs sm md",
+   "note": "Khớp: chỉ đổi viền border-error.",
+   "variants": [
+    {
+     "type": "icon",
+     "invalid": "true",
+     "state": "placeholder",
+     "size": "xs"
+    },
+    {
+     "type": "icon",
+     "invalid": "true",
+     "state": "placeholder",
+     "size": "sm"
+    },
+    {
+     "type": "icon",
+     "invalid": "true",
+     "state": "placeholder",
+     "size": "md"
+    },
+    {
+     "type": "basic",
+     "invalid": "true",
+     "state": "placeholder",
+     "size": "xs"
+    },
+    {
+     "type": "basic",
+     "invalid": "true",
+     "state": "placeholder",
+     "size": "sm"
+    },
+    {
+     "type": "basic",
+     "invalid": "true",
+     "state": "placeholder",
+     "size": "md"
+    }
+   ]
+  }
+ ]
+}
