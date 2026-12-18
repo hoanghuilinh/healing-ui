@@ -4,10 +4,11 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 
 ## Đang chạy
 
-- Đang gộp chuỗi PR: #118 đến #214 đã merge; #215 Compact select lên Stable gộp main, chờ CI.
+- Đang gộp chuỗi PR: #118 đến #215 đã merge; #216 Avatar status bottom, top lên Stable gộp main, chờ CI.
 
 ## Chuỗi đã xong
 
+- 17/12/2026: #215 Compact select lên Stable Aligned.
 - 17/12/2026: #214 Inline select lên Stable Aligned.
 - 17/12/2026: #213 Tab divider lên Stable.
 - 17/12/2026: #212 Tab lên Stable Aligned.
