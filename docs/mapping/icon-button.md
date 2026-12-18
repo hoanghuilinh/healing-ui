@@ -79,3 +79,8 @@ Tương phản `fg-quaternary` (neutral-500): 4,7:1 trên nền trắng, thấp 
 ## Lên Stable (17/12/2026)
 
 Trang so Figma và code 8 hàng và mục blur nền: https://claude.ai/artifact/41E4ZREtJSj1sn4y6BztCL. Khớp; lệch nhỏ: nền secondary-subtle danger bên code nhạt hơn một chút; ảnh chụp Figma không vẽ vòng focus ở secondary-subtle, tertiary (FB-39 đóng). Claude tự duyệt theo A13.
+
+## Lên Stable (17/12/2026)
+
+Tactile icon button (IconButton hierarchy tactile) Stable, Claude tự duyệt theo A13. Trang so 6 hàng: https://claude.ai/artifact/8koSVFbBeXqntn6eYa369E
+- Sửa: icon mờ 60% như Figma (dùng chung lớp tactile với Button).

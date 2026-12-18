@@ -1,0 +1,181 @@
+{
+ "component": "Tactile button",
+ "figmaSet": "18407:1298",
+ "hoverSelector": "[data-slot=button]",
+ "rows": [
+  {
+   "id": "default",
+   "label": "Mặc định: brand, gray, green, red (md)",
+   "note": "Đã sửa: icon mờ 60% như Figma (opacity 0.6). Khớp: md 40, đệm 10/14, khe 4, chữ đệm 2; nền ba nấc body, quầng sáng elip 85%×50% ở 10% đỉnh, bóng Tactile. Code hẹp hơn 1 đến 2 px do đo chữ.",
+   "variants": [
+    {
+     "size": "md",
+     "color": "brand",
+     "state": "default"
+    },
+    {
+     "size": "md",
+     "color": "gray",
+     "state": "default"
+    },
+    {
+     "size": "md",
+     "color": "green",
+     "state": "default"
+    },
+    {
+     "size": "md",
+     "color": "red",
+     "state": "default"
+    }
+   ]
+  },
+  {
+   "id": "hover",
+   "label": "Hover: brand, gray, green, red (md)",
+   "note": "Lệch có lý do: quầng sáng hover cùng hình (119%×81%) nhưng Figma pha màu gradient tới tactile-clear (màu tối trong suốt) không nhân alpha nên mép tối hơn; trình duyệt pha có nhân alpha nên sáng hơn. Bóng glow y8 r16 khớp.",
+   "variants": [
+    {
+     "size": "md",
+     "color": "brand",
+     "state": "hover"
+    },
+    {
+     "size": "md",
+     "color": "gray",
+     "state": "hover"
+    },
+    {
+     "size": "md",
+     "color": "green",
+     "state": "hover"
+    },
+    {
+     "size": "md",
+     "color": "red",
+     "state": "hover"
+    }
+   ],
+   "hover": true
+  },
+  {
+   "id": "focused",
+   "label": "Focus: brand, gray, green, red (md)",
+   "note": "Khớp: vòng 2 bg-primary và 4 focus-ring quanh nút.",
+   "variants": [
+    {
+     "size": "md",
+     "color": "brand",
+     "state": "focused"
+    },
+    {
+     "size": "md",
+     "color": "gray",
+     "state": "focused"
+    },
+    {
+     "size": "md",
+     "color": "green",
+     "state": "focused"
+    },
+    {
+     "size": "md",
+     "color": "red",
+     "state": "focused"
+    }
+   ],
+   "focus": true
+  },
+  {
+   "id": "disabled",
+   "label": "Disabled: brand, gray, green, red (md)",
+   "note": "Khớp: mờ 50%.",
+   "variants": [
+    {
+     "size": "md",
+     "color": "brand",
+     "state": "disabled"
+    },
+    {
+     "size": "md",
+     "color": "gray",
+     "state": "disabled"
+    },
+    {
+     "size": "md",
+     "color": "green",
+     "state": "disabled"
+    },
+    {
+     "size": "md",
+     "color": "red",
+     "state": "disabled"
+    }
+   ]
+  },
+  {
+   "id": "loading",
+   "label": "Loading: brand, gray, green, red (md)",
+   "note": "Khớp: spinner thay icon, chữ Loading...; spinner không mờ.",
+   "variants": [
+    {
+     "size": "md",
+     "color": "brand",
+     "state": "loading"
+    },
+    {
+     "size": "md",
+     "color": "gray",
+     "state": "loading"
+    },
+    {
+     "size": "md",
+     "color": "green",
+     "state": "loading"
+    },
+    {
+     "size": "md",
+     "color": "red",
+     "state": "loading"
+    }
+   ]
+  },
+  {
+   "id": "size",
+   "label": "Cỡ 2xs đến xl (brand)",
+   "note": "Khớp cao 28 đến 48 theo cỡ; chữ và icon theo cỡ Button.",
+   "variants": [
+    {
+     "size": "2xs",
+     "color": "brand",
+     "state": "default"
+    },
+    {
+     "size": "xs",
+     "color": "brand",
+     "state": "default"
+    },
+    {
+     "size": "sm",
+     "color": "brand",
+     "state": "default"
+    },
+    {
+     "size": "md",
+     "color": "brand",
+     "state": "default"
+    },
+    {
+     "size": "lg",
+     "color": "brand",
+     "state": "default"
+    },
+    {
+     "size": "xl",
+     "color": "brand",
+     "state": "default"
+    }
+   ]
+  }
+ ]
+}

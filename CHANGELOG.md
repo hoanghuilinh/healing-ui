@@ -4,6 +4,8 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 17/12/2026
 
+- **Tactile icon button** (IconButton hierarchy tactile) Stable (trang so 6 hàng, Claude tự duyệt theo A13): icon mờ 60%. Từ đây mọi thay đổi ghi ở đây.
+- **Tactile button** (Button hierarchy tactile) Stable (trang so 6 hàng, Claude tự duyệt theo A13): icon mờ 60% như Figma. Từ đây mọi thay đổi ghi ở đây.
 - **.Hint text** (FieldDescription, FieldError) Stable (trang so 5 kiểu × 4 cỡ, Claude tự duyệt theo A13): icon lg, xl 20. Từ đây mọi thay đổi ghi ở đây.
 - **Switch card** (ChoiceCard với Switch) Stable (trang so 5 trạng thái, Claude tự duyệt theo A13). Từ đây mọi thay đổi ghi ở đây.
 - **Avatar empty icon** (AvatarFallback trống) Stable (trang so khung 40, Claude tự duyệt theo A13). Từ đây mọi thay đổi ghi ở đây.

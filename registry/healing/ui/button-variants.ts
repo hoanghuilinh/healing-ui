@@ -97,6 +97,8 @@ const buttonVariants = cva(
         // theo data-tactile-tone (Button, Icon button tự đặt từ tone).
         tactile: [
           "rounded-full text-(--tactile-content)",
+          // Icon mờ 60% như Figma (iconLeading, iconTrailing, icon opacity 0.6); spinner khi loading giữ nguyên.
+          "not-data-loading:[&_[data-slot=button-icon]]:opacity-60",
           "[--tactile-spot:60%] [--tactile-spot-w:85%] [--tactile-spot-h:50%] hover:[--tactile-spot:100%] hover:[--tactile-spot-w:119%] hover:[--tactile-spot-h:81%] active:[--tactile-spot:30%] active:[--tactile-spot-w:85%] active:[--tactile-spot-h:50%]",
           "bg-[radial-gradient(ellipse_var(--tactile-spot-w)_var(--tactile-spot-h)_at_50%_10%,color-mix(in_srgb,var(--tactile-highlight)_var(--tactile-spot),transparent),transparent),linear-gradient(var(--tactile-body-top),var(--tactile-body-mid),var(--tactile-body-bottom))]",
           "before:bg-[linear-gradient(var(--tactile-rim-top),var(--tactile-rim-bottom))] before:px-px before:pt-px before:pb-0.5 active:before:pb-px",
