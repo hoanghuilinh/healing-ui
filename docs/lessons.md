@@ -153,3 +153,10 @@ Kinh nghiệm rút ra khi làm Healing UI (Figma sang code), để phiên sau kh
 - 18/12/2026: axe trên trang /blocks quét cả iframe của mọi block, từ khoảng 40 block thì quá 30 giây trên CI (#303 đến #308 đỏ ở bước test:a11y, không phải test:visual). Sửa: tests/a11y.spec.ts nới thời gian chờ riêng /blocks theo số block (30 giây cộng 2 giây mỗi block), vẫn quét đủ. Khi CI đỏ, xem bước nào hỏng trước khi đoán nguyên nhân.
 - 18/12/2026: Figma "Avatar label group" size md dùng avatar 40, trong code là `Avatar size="lg"` (md của code là 32). Đặt Avatar theo cỡ thật đo trong Figma, không theo tên size của component cha. Chiều cao thẻ không đổi (cột chữ 2 dòng cũng cao 40) nên test đo chiều cao không bắt được: đo thêm kích thước avatar khi so.
 - 18/12/2026: mục registry.json phải khai báo mọi gói npm mà file của nó import (`dependencies`), kể cả khi component phụ thuộc đã kéo gói về: smoke test vẫn xanh nên lỗi nằm im (45 mục thiếu `@healing-icons/react`). Nay check:rules module `registry-deps` chặn; script đăng ký block phải tự điền.
+
+## 18/12/2026: xuất SVG từ Figma mà không đi qua ngữ cảnh
+
+- Nhiều logo SVG (hàng trăm KB) mà trả về qua `use_figma` (`exportAsync SVG_STRING`) thì tốn ngữ cảnh. Dùng MCP `download_assets` với `defaultFormat: "svg"` cho từng node rồi `curl` URL về đĩa (URL trả 202 vài giây đầu: thử lại tới khi 200).
+- File tải về có lẫn khung của component set (rect nền `#F5F5F5`, nhóm `Company logo` chứa đường viền set ở toạ độ âm lớn, nhóm `Company logo_2` có hai rect viền tím). Nội dung thật là con của `Company logo_2` trừ hai rect; bỏ gradient `paint0_*` trong defs.
+- Nhiều SVG cùng trang trùng id (`paint1_linear_...`): tiền tố id theo tên logo, kể cả trong `url(#...)`. Bóng của logo badge tràn ra ngoài khung 48: đặt viewBox theo khung và `overflow-visible` trên svg.
+- Trang `/blocks` gom mọi block: axe quét khoảng 90 giây, quá 30 giây mặc định. Cho test đó `test.setTimeout`, không bỏ quét.

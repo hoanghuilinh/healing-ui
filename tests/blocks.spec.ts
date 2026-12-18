@@ -2221,6 +2221,60 @@ test("block faq-08: ảnh nằm bên phải danh sách ở desktop, xuống dư�
   expect((await img.boundingBox())!.y).toBeGreaterThan(l.y + l.height)
 })
 
+for (const [name, slot, desk, mob, logosDesk, logosMob] of [
+  ["social-proof-02", "social-proof-cards", 608, 420, 8, 7],
+  ["social-proof-03", "social-proof-masked", 288, 264, 8, 10],
+  ["social-proof-04", "social-proof-dual", 352, 376, 12, 8],
+  ["social-proof-05", "social-proof-card", 416, 420, 6, 6],
+] as const) {
+  test(`block ${name}: cao khớp Figma, số logo hiện ở desktop và mobile`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.goto(`/view/${name}`)
+    const root = page.locator(`[data-slot=${slot}]`).first()
+    expect(Math.round((await root.boundingBox())!.height)).toBe(desk)
+    await expect(root.locator("svg[role=img]:visible")).toHaveCount(logosDesk)
+    await page.setViewportSize({ width: 393, height: 900 })
+    await page.reload()
+    expect(Math.round((await root.boundingBox())!.height)).toBe(mob)
+    await expect(root.locator("svg[role=img]:visible")).toHaveCount(logosMob)
+  })
+}
+
+test("block social-proof-02: theme brand và dark mode dùng logo một màu thay logo badge", async ({
+  page,
+}) => {
+  await page.goto("/view/social-proof-02")
+  const light = page.locator(
+    "[data-slot=social-proof-cards][data-theme=default]"
+  )
+  const brand = page.locator("[data-slot=social-proof-cards][data-theme=brand]")
+  await expect(light.getByRole("img", { name: "Wildcrafted" })).toHaveCount(1)
+  await expect(brand.getByRole("img", { name: "Wildcrafted" })).toHaveCount(1)
+  // Badge có ô vuông gradient (filter); bản một màu không có filter.
+  expect(
+    await light
+      .getByRole("img", { name: "Wildcrafted" })
+      .locator("filter")
+      .count()
+  ).toBeGreaterThan(0)
+  expect(
+    await brand
+      .getByRole("img", { name: "Wildcrafted" })
+      .locator("filter")
+      .count()
+  ).toBe(0)
+  await page.emulateMedia({ colorScheme: "dark" })
+  await page.reload()
+  expect(
+    await light
+      .getByRole("img", { name: "Wildcrafted" })
+      .locator("filter")
+      .count()
+  ).toBe(0)
+})
+
 test("block faq-02: mục đang mở có nền, mục đóng không nền", async ({
   page,
 }) => {
