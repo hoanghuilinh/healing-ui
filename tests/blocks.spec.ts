@@ -2,49 +2,88 @@ import { expect, test } from "@playwright/test"
 
 // Blocks: trang /blocks (khung xem: đổi bề ngang, tab Mã) và block log-in-01 ở trang riêng /view/log-in-01.
 
-test("blocks: khung xem đổi bề ngang iframe, tab Mã hiện mã từng file", async ({ page }) => {
+test("blocks: khung xem đổi bề ngang iframe, tab Mã hiện mã từng file", async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 1280, height: 900 })
   await page.goto("/blocks")
   const viewer = page.locator("[data-block=log-in-01]")
   const frame = viewer.locator("iframe")
   await expect(frame).toHaveAttribute("src", "/view/log-in-01")
   await viewer.getByRole("button", { name: "Mobile" }).click()
-  await expect.poll(async () => Math.round((await frame.boundingBox())!.width)).toBe(393)
+  await expect
+    .poll(async () => Math.round((await frame.boundingBox())!.width))
+    .toBe(393)
   await viewer.getByRole("button", { name: "Tablet" }).click()
-  await expect.poll(async () => Math.round((await frame.boundingBox())!.width)).toBe(768)
+  await expect
+    .poll(async () => Math.round((await frame.boundingBox())!.width))
+    .toBe(768)
 
   await viewer.getByRole("tab", { name: "Mã" }).click()
-  await expect(viewer.getByRole("tabpanel").locator("pre").first()).toContainText("export default function Page()")
+  await expect(
+    viewer.getByRole("tabpanel").locator("pre").first()
+  ).toContainText("export default function Page()")
   await viewer.getByRole("button", { name: "components/auth-form.tsx" }).click()
-  await expect(viewer.getByRole("tabpanel").locator("pre").first()).toContainText("export function AuthForm")
-  await expect(viewer.getByText("shadcn@latest add @healing/log-in-01")).toBeVisible()
+  await expect(
+    viewer.getByRole("tabpanel").locator("pre").first()
+  ).toContainText("export function AuthForm")
+  await expect(
+    viewer.getByText("shadcn@latest add @healing/log-in-01")
+  ).toBeVisible()
 })
 
-test("block log-in-01: số đo Figma, đổi tab Sign up, Log in", async ({ page }) => {
+test("block log-in-01: số đo Figma, đổi tab Sign up, Log in", async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 1440, height: 960 })
   await page.goto("/view/log-in-01")
   // Trang riêng: không có thanh trên của site.
   await expect(page.getByRole("navigation", { name: "Chính" })).toHaveCount(0)
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Log in to your account")
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "Log in to your account"
+  )
   const submit = page.getByRole("button", { name: "Sign in", exact: true })
   const box = (await submit.boundingBox())!
   expect([Math.round(box.width), Math.round(box.height)]).toEqual([360, 44])
   expect(Math.round(box.x)).toBe(540)
   // Logo cách mép trên 96 (Figma đệm trên desktop).
-  const logo = (await page.locator("h1").locator("xpath=../..").locator("div").first().boundingBox())!
+  const logo = (await page
+    .locator("h1")
+    .locator("xpath=../..")
+    .locator("div")
+    .first()
+    .boundingBox())!
   expect(Math.round(logo.y)).toBe(96)
-  await expect(page.locator("input[name=email]:visible")).toHaveAttribute("autocomplete", "email")
-  await expect(page.locator("input[name=password]:visible")).toHaveAttribute("autocomplete", "current-password")
+  await expect(page.locator("input[name=email]:visible")).toHaveAttribute(
+    "autocomplete",
+    "email"
+  )
+  await expect(page.locator("input[name=password]:visible")).toHaveAttribute(
+    "autocomplete",
+    "current-password"
+  )
 
   await page.getByRole("button", { name: "Sign up", exact: true }).click()
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Create an account")
-  await expect(page.getByRole("tab", { name: "Sign up" })).toHaveAttribute("aria-selected", "true")
-  await expect(page.locator("input[name=password]:visible")).toHaveAttribute("autocomplete", "new-password")
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "Create an account"
+  )
+  await expect(page.getByRole("tab", { name: "Sign up" })).toHaveAttribute(
+    "aria-selected",
+    "true"
+  )
+  await expect(page.locator("input[name=password]:visible")).toHaveAttribute(
+    "autocomplete",
+    "new-password"
+  )
   await page.getByRole("tab", { name: "Log in" }).click()
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Log in to your account")
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "Log in to your account"
+  )
 })
 
-test("block forgot-password-01: 4 bước, điều kiện mật khẩu, focus về tiêu đề", async ({ page }) => {
+test("block forgot-password-01: 4 bước, điều kiện mật khẩu, focus về tiêu đề", async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 1440, height: 960 })
   await page.goto("/view/forgot-password-01")
   const h1 = page.getByRole("heading", { level: 1 })
@@ -56,7 +95,9 @@ test("block forgot-password-01: 4 bước, điều kiện mật khẩu, focus v�
   await expect(h1).toHaveText("Check your email")
   await expect(h1).toBeFocused()
   await expect(page.getByText("linh@example.com")).toBeVisible()
-  await expect(page.getByRole("link", { name: "Open email app" })).toHaveAttribute("href", "mailto:")
+  await expect(
+    page.getByRole("link", { name: "Open email app" })
+  ).toHaveAttribute("href", "mailto:")
   await page.getByRole("button", { name: "Click to resend" }).click()
   await expect(page.getByRole("status")).toHaveText("We sent the link again.")
 
@@ -76,7 +117,9 @@ test("block forgot-password-01: 4 bước, điều kiện mật khẩu, focus v�
   await expect(page.getByRole("link", { name: "Back to log in" })).toBeVisible()
 })
 
-test("block email-verification-01: 3 bước, Input OTP 4 ô, lỗi khi thiếu số", async ({ page }) => {
+test("block email-verification-01: 3 bước, Input OTP 4 ô, lỗi khi thiếu số", async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 1440, height: 960 })
   await page.goto("/view/email-verification-01")
   const h1 = page.getByRole("heading", { level: 1 })
@@ -95,21 +138,35 @@ test("block email-verification-01: 3 bước, Input OTP 4 ô, lỗi khi thiếu 
   await expect(page.getByRole("link", { name: "Continue" })).toBeVisible()
 })
 
-test("block sign-up-01: mở sẵn tab Sign up, điều kiện mật khẩu đổi theo chữ gõ", async ({ page }) => {
+test("block sign-up-01: mở sẵn tab Sign up, điều kiện mật khẩu đổi theo chữ gõ", async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 1440, height: 960 })
   await page.goto("/view/sign-up-01")
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Create an account")
-  await expect(page.getByRole("tab", { name: "Sign up" })).toHaveAttribute("aria-selected", "true")
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "Create an account"
+  )
+  await expect(page.getByRole("tab", { name: "Sign up" })).toHaveAttribute(
+    "aria-selected",
+    "true"
+  )
   const rules = page.locator("[data-slot=requirement-item]:visible")
   await expect(rules).toHaveCount(2)
   await expect(rules.nth(0)).toHaveAttribute("data-status", "pending")
   await page.locator("input[name=password]:visible").fill("healing!")
   await expect(rules.nth(0)).toHaveAttribute("data-status", "met")
   await expect(rules.nth(1)).toHaveAttribute("data-status", "met")
-  expect(Math.round((await page.getByRole("button", { name: "Get started" }).boundingBox())!.width)).toBe(360)
+  expect(
+    Math.round(
+      (await page.getByRole("button", { name: "Get started" }).boundingBox())!
+        .width
+    )
+  ).toBe(360)
 })
 
-test("block log-in-02, log-in-03: card 440 bo 16 trên desktop, mobile bỏ bo và bóng", async ({ page }) => {
+test("block log-in-02, log-in-03: card 440 bo 16 trên desktop, mobile bỏ bo và bóng", async ({
+  page,
+}) => {
   for (const name of ["log-in-02", "log-in-03"]) {
     await page.setViewportSize({ width: 1440, height: 960 })
     await page.goto(`/view/${name}`)
@@ -117,49 +174,101 @@ test("block log-in-02, log-in-03: card 440 bo 16 trên desktop, mobile bỏ bo v
     const card = form.locator("..")
     const box = (await card.boundingBox())!
     expect(Math.round(box.width)).toBe(440)
-    expect(await card.evaluate((el) => getComputedStyle(el).borderTopLeftRadius)).toBe("16px")
-    expect(Math.round((await page.getByRole("button", { name: "Sign in", exact: true }).boundingBox())!.width)).toBe(name === "log-in-02" ? 376 : 360)
+    expect(
+      await card.evaluate((el) => getComputedStyle(el).borderTopLeftRadius)
+    ).toBe("16px")
+    expect(
+      Math.round(
+        (await page
+          .getByRole("button", { name: "Sign in", exact: true })
+          .boundingBox())!.width
+      )
+    ).toBe(name === "log-in-02" ? 376 : 360)
     await page.setViewportSize({ width: 393, height: 812 })
-    expect(await card.evaluate((el) => getComputedStyle(el).borderTopLeftRadius)).toBe("0px")
-    expect(await card.evaluate((el) => getComputedStyle(el).boxShadow)).toBe("none")
-    expect(Math.round((await page.getByRole("button", { name: "Sign in", exact: true }).boundingBox())!.width)).toBe(361)
+    expect(
+      await card.evaluate((el) => getComputedStyle(el).borderTopLeftRadius)
+    ).toBe("0px")
+    expect(await card.evaluate((el) => getComputedStyle(el).boxShadow)).toBe(
+      "none"
+    )
+    expect(
+      Math.round(
+        (await page
+          .getByRole("button", { name: "Sign in", exact: true })
+          .boundingBox())!.width
+      )
+    ).toBe(361)
   }
 })
 
-test("block log-in-04: email bắt buộc, OR, bốn nút mạng xã hội cao 44 cách 12", async ({ page }) => {
+test("block log-in-04: email bắt buộc, OR, bốn nút mạng xã hội cao 44 cách 12", async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 1440, height: 960 })
   await page.goto("/view/log-in-04")
-  await expect(page.getByRole("textbox", { name: /Email/ })).toHaveAttribute("required", "")
-  expect(Math.round((await page.getByRole("button", { name: "Continue with email" }).boundingBox())!.width)).toBe(360)
-  const google = (await page.getByRole("button", { name: "Continue with Google" }).boundingBox())!
-  const apple = (await page.getByRole("button", { name: "Continue with Apple" }).boundingBox())!
+  await expect(page.getByRole("textbox", { name: /Email/ })).toHaveAttribute(
+    "required",
+    ""
+  )
+  expect(
+    Math.round(
+      (await page
+        .getByRole("button", { name: "Continue with email" })
+        .boundingBox())!.width
+    )
+  ).toBe(360)
+  const google = (await page
+    .getByRole("button", { name: "Continue with Google" })
+    .boundingBox())!
+  const apple = (await page
+    .getByRole("button", { name: "Continue with Apple" })
+    .boundingBox())!
   expect(Math.round(google.height)).toBe(44)
   expect(Math.round(apple.y + apple.height - google.y)).toBe(212)
   await expect(page.getByText("OR", { exact: true })).toBeVisible()
 })
 
-test("block not-found-01: chữ theo Figma, nút xl cạnh nhau trên desktop, xếp dọc trên mobile", async ({ page }) => {
+test("block not-found-01: chữ theo Figma, nút xl cạnh nhau trên desktop, xếp dọc trên mobile", async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 1440, height: 960 })
   await page.goto("/view/not-found-01")
   const h1 = page.getByRole("heading", { level: 1 })
   await expect(h1).toHaveText("We can’t find that page")
   expect(await h1.evaluate((el) => getComputedStyle(el).fontSize)).toBe("60px")
   expect(Math.round((await h1.boundingBox())!.x)).toBe(100)
-  const back = (await page.getByRole("button", { name: "Go back" }).boundingBox())!
-  const home = (await page.getByRole("link", { name: "Take me home" }).boundingBox())!
+  const back = (await page
+    .getByRole("button", { name: "Go back" })
+    .boundingBox())!
+  const home = (await page
+    .getByRole("link", { name: "Take me home" })
+    .boundingBox())!
   expect(Math.round(back.height)).toBe(48)
   expect(Math.round(home.x - back.x - back.width)).toBe(12)
   await page.setViewportSize({ width: 393, height: 812 })
   // Display md trên mobile theo token breakpoint là 30 (Figma khung mobile chưa đặt mode mobile nên hiện 36).
   expect(await h1.evaluate((el) => getComputedStyle(el).fontSize)).toBe("30px")
-  expect(Math.round((await page.getByRole("link", { name: "Take me home" }).boundingBox())!.width)).toBe(361)
+  expect(
+    Math.round(
+      (await page.getByRole("link", { name: "Take me home" }).boundingBox())!
+        .width
+    )
+  ).toBe(361)
 })
 
-test("block not-found-02: Badge 404, ba link gợi ý có mô tả, mục cách nhau 24", async ({ page }) => {
+test("block not-found-02: Badge 404, ba link gợi ý có mô tả, mục cách nhau 24", async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 1440, height: 960 })
   await page.goto("/view/not-found-02")
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Page not found")
-  expect(Math.round((await page.locator("[data-slot=badge]").first().boundingBox())!.height)).toBe(28)
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "Page not found"
+  )
+  expect(
+    Math.round(
+      (await page.locator("[data-slot=badge]").first().boundingBox())!.height
+    )
+  ).toBe(28)
   const items = page.getByRole("listitem")
   await expect(items).toHaveCount(3)
   const a = (await items.nth(0).boundingBox())!
@@ -169,15 +278,26 @@ test("block not-found-02: Badge 404, ba link gợi ý có mô tả, mục cách 
   await expect(page.getByRole("link", { name: "Documentation" })).toBeVisible()
 })
 
-test("block app-shell-01: thanh bên 280, header 64, ô tìm 280; mobile mở thanh bên bằng nút", async ({ page }) => {
+test("block app-shell-01: thanh bên 280, header 64, ô tìm 280; mobile mở thanh bên bằng nút", async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 1440, height: 960 })
   await page.goto("/view/app-shell-01")
   const nav = page.getByRole("navigation", { name: "Main" })
   expect(Math.round((await nav.boundingBox())!.width)).toBe(280)
-  await expect(nav.getByRole("link", { name: "Healing UI", exact: true }).last()).toHaveAttribute("aria-current", "page")
+  await expect(
+    nav.getByRole("link", { name: "Healing UI", exact: true }).last()
+  ).toHaveAttribute("aria-current", "page")
   const header = page.locator("header").first()
   expect(Math.round((await header.boundingBox())!.height)).toBe(64)
-  expect(Math.round((await header.getByRole("searchbox", { name: "Search" }).locator("..").boundingBox())!.width)).toBe(280)
+  expect(
+    Math.round(
+      (await header
+        .getByRole("searchbox", { name: "Search" })
+        .locator("..")
+        .boundingBox())!.width
+    )
+  ).toBe(280)
   await page.getByRole("button", { name: "Dismiss" }).first().click()
   await expect(page.getByRole("heading", { name: "Used space" })).toHaveCount(0)
   await page.setViewportSize({ width: 393, height: 812 })
@@ -186,40 +306,78 @@ test("block app-shell-01: thanh bên 280, header 64, ô tìm 280; mobile mở th
   await expect(page.getByRole("navigation", { name: "Main" })).toBeVisible()
 })
 
-test("block settings-01: tab Notifications mở sẵn, mô tả Switch cùng cỡ nhãn, mobile đổi tab bằng Select", async ({ page }) => {
+test("block settings-01: tab Notifications mở sẵn, mô tả Switch cùng cỡ nhãn, mobile đổi tab bằng Select", async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 1440, height: 960 })
   await page.goto("/view/settings-01")
-  await expect(page.getByRole("tab", { name: "Notifications" })).toHaveAttribute("aria-selected", "true")
-  await expect(page.getByRole("link", { name: "Settings" }).first()).toHaveAttribute("aria-current", "page")
+  await expect(
+    page.getByRole("tab", { name: "Notifications" })
+  ).toHaveAttribute("aria-selected", "true")
+  await expect(
+    page.getByRole("link", { name: "Settings" }).first()
+  ).toHaveAttribute("aria-current", "page")
   const sw = page.getByRole("switch", { name: "Mentions and replies" })
   await expect(sw).toBeChecked()
-  expect(await page.getByText("When someone mentions you").evaluate((el) => getComputedStyle(el).fontSize)).toBe("16px")
+  expect(
+    await page
+      .getByText("When someone mentions you")
+      .evaluate((el) => getComputedStyle(el).fontSize)
+  ).toBe("16px")
   await expect(page.getByRole("checkbox", { name: "SMS" })).not.toBeChecked()
   await expect(page.getByRole("radio", { name: "Light" })).toBeChecked()
   await page.setViewportSize({ width: 393, height: 812 })
   await expect(page.getByRole("tablist")).toBeHidden()
   await page.getByRole("combobox", { name: "Settings sections" }).click()
   await page.getByRole("option", { name: "Billing" }).click()
-  await expect(page.getByText("Manage your plan, payment method and invoices.")).toBeVisible()
+  await expect(
+    page.getByText("Manage your plan, payment method and invoices.")
+  ).toBeVisible()
 })
 
-test("block dashboard-01: bốn thẻ số liệu, chọn tất cả hoá đơn, phân trang", async ({ page }) => {
+test("block dashboard-01: bốn thẻ số liệu, chọn tất cả hoá đơn, phân trang", async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 1440, height: 960 })
   await page.goto("/view/dashboard-01")
-  await expect(page.getByRole("list", { name: "Key metrics" }).getByRole("listitem")).toHaveCount(4)
-  expect(Math.round((await page.getByRole("list", { name: "Key metrics" }).getByRole("listitem").first().boundingBox())!.height)).toBe(140)
+  await expect(
+    page.getByRole("list", { name: "Key metrics" }).getByRole("listitem")
+  ).toHaveCount(4)
+  expect(
+    Math.round(
+      (await page
+        .getByRole("list", { name: "Key metrics" })
+        .getByRole("listitem")
+        .first()
+        .boundingBox())!.height
+    )
+  ).toBe(140)
   const table = page.getByRole("table", { name: "Recent invoices" })
   await expect(table.getByRole("row")).toHaveCount(9)
-  expect(Math.round((await table.getByRole("columnheader", { name: "Date" }).boundingBox())!.x - (await table.boundingBox())!.x)).toBe(176)
+  expect(
+    Math.round(
+      (await table.getByRole("columnheader", { name: "Date" }).boundingBox())!
+        .x - (await table.boundingBox())!.x
+    )
+  ).toBe(176)
   await table.getByRole("checkbox", { name: "Select invoice #3065" }).check()
-  await expect(table.getByRole("checkbox", { name: "Select all invoices" })).toHaveAttribute("aria-checked", "mixed")
+  await expect(
+    table.getByRole("checkbox", { name: "Select all invoices" })
+  ).toHaveAttribute("aria-checked", "mixed")
   await table.getByRole("checkbox", { name: "Select all invoices" }).click()
-  await expect(table.getByRole("checkbox", { name: "Select invoice #3059" })).toBeChecked()
+  await expect(
+    table.getByRole("checkbox", { name: "Select invoice #3059" })
+  ).toBeChecked()
   await page.getByRole("button", { name: "Page 2" }).click()
-  await expect(page.getByRole("button", { name: "Page 2" })).toHaveAttribute("aria-current", "page")
+  await expect(page.getByRole("button", { name: "Page 2" })).toHaveAttribute(
+    "aria-current",
+    "page"
+  )
 })
 
-test("block settings-01: tab Profile có ảnh, họ tên hai cột, Select ngôn ngữ, giới thiệu", async ({ page }) => {
+test("block settings-01: tab Profile có ảnh, họ tên hai cột, Select ngôn ngữ, giới thiệu", async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 1440, height: 960 })
   await page.goto("/view/settings-01")
   await page.getByRole("tab", { name: "Profile" }).click()
@@ -229,27 +387,44 @@ test("block settings-01: tab Profile có ảnh, họ tên hai cột, Select ngô
   const a = (await first.boundingBox())!
   const b = (await last.boundingBox())!
   expect(Math.round(b.y)).toBe(Math.round(a.y))
-  await expect(page.getByRole("combobox", { name: "Language" })).toContainText("English (US)")
-  await expect(page.getByRole("textbox", { name: "Bio" })).toHaveValue(/Product designer/)
+  await expect(page.getByRole("combobox", { name: "Language" })).toContainText(
+    "English (US)"
+  )
+  await expect(page.getByRole("textbox", { name: "Bio" })).toHaveValue(
+    /Product designer/
+  )
   await expect(page.getByRole("button", { name: "Upload" })).toBeVisible()
 })
 
-test("block settings-01: tab Security đo độ mạnh mật khẩu, báo mật khẩu nhập lại lệch, đăng xuất phiên khác", async ({ page }) => {
+test("block settings-01: tab Security đo độ mạnh mật khẩu, báo mật khẩu nhập lại lệch, đăng xuất phiên khác", async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 1440, height: 960 })
   await page.goto("/view/settings-01")
   await page.getByRole("tab", { name: "Security" }).click()
   await page.getByLabel("New password", { exact: true }).fill("Healing1!")
-  await expect(page.locator("[data-slot=password-strength]")).toHaveAttribute("data-strength", "4")
+  await expect(page.locator("[data-slot=password-strength]")).toHaveAttribute(
+    "data-strength",
+    "4"
+  )
   await page.getByLabel("Confirm new password").fill("Healing1")
   await expect(page.getByText("Passwords don’t match.")).toBeVisible()
-  await expect(page.getByRole("switch", { name: "Authenticator app" })).toBeChecked()
-  const sessions = page.getByRole("list", { name: "Where you are signed in" }).getByRole("listitem")
+  await expect(
+    page.getByRole("switch", { name: "Authenticator app" })
+  ).toBeChecked()
+  const sessions = page
+    .getByRole("list", { name: "Where you are signed in" })
+    .getByRole("listitem")
   await expect(sessions).toHaveCount(3)
-  await page.getByRole("button", { name: "Sign out of all other sessions" }).click()
+  await page
+    .getByRole("button", { name: "Sign out of all other sessions" })
+    .click()
   await expect(sessions).toHaveCount(1)
 })
 
-test("block settings-01: tab Integrations lọc app khi gõ, bật tắt bằng Switch card", async ({ page }) => {
+test("block settings-01: tab Integrations lọc app khi gõ, bật tắt bằng Switch card", async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 1440, height: 960 })
   await page.goto("/view/settings-01")
   await page.getByRole("tab", { name: "Integrations" }).click()
@@ -262,10 +437,14 @@ test("block settings-01: tab Integrations lọc app khi gõ, bật tắt bằng 
   await page.getByRole("searchbox", { name: "Search apps" }).fill("analytics")
   await expect(apps).toHaveCount(1)
   await page.getByRole("searchbox", { name: "Search apps" }).fill("zzz")
-  await expect(page.getByRole("status").filter({ hasText: "No apps match" })).toBeVisible()
+  await expect(
+    page.getByRole("status").filter({ hasText: "No apps match" })
+  ).toBeVisible()
 })
 
-test("block settings-01: tab Billing có thẻ gói giá, đổi thẻ mặc định bằng link, bảng hoá đơn", async ({ page }) => {
+test("block settings-01: tab Billing có thẻ gói giá, đổi thẻ mặc định bằng link, bảng hoá đơn", async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 1440, height: 960 })
   await page.goto("/view/settings-01")
   await page.getByRole("tab", { name: "Billing" }).click()
@@ -273,115 +452,214 @@ test("block settings-01: tab Billing có thẻ gói giá, đổi thẻ mặc đ�
   const visa = page.getByRole("radio", { name: "Visa ending in 1234" })
   await expect(visa).toBeChecked()
   await page.getByRole("button", { name: "Set as default" }).click()
-  await expect(page.getByRole("radio", { name: "Mastercard ending in 8899" })).toBeChecked()
+  await expect(
+    page.getByRole("radio", { name: "Mastercard ending in 8899" })
+  ).toBeChecked()
   await expect(visa).not.toBeChecked()
   const table = page.getByRole("table", { name: "Billing history" })
   await expect(table.getByRole("row")).toHaveCount(11)
   await expect(table.getByText("Failed")).toBeVisible()
 })
 
-test("block cta-01, cta-02: số đo Figma, theme brand chữ on-brand, mobile nút chính lên trên", async ({ page }) => {
+test("block cta-01, cta-02: số đo Figma, theme brand chữ on-brand, mobile nút chính lên trên", async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto("/view/cta-01")
-  const def = page.getByRole("region", { name: "Start your free trial", exact: true })
+  const def = page.getByRole("region", {
+    name: "Start your free trial",
+    exact: true,
+  })
   expect(Math.round((await def.boundingBox())!.height)).toBe(366)
-  expect(await def.getByRole("heading").evaluate((el) => getComputedStyle(el).fontSize)).toBe("36px")
-  const brand = page.getByRole("region", { name: "Start your free trial, brand" })
-  expect(await brand.evaluate((el) => getComputedStyle(el).backgroundColor)).not.toBe(await def.evaluate((el) => getComputedStyle(el).backgroundColor))
+  expect(
+    await def
+      .getByRole("heading")
+      .evaluate((el) => getComputedStyle(el).fontSize)
+  ).toBe("36px")
+  const brand = page.getByRole("region", {
+    name: "Start your free trial, brand",
+  })
+  expect(
+    await brand.evaluate((el) => getComputedStyle(el).backgroundColor)
+  ).not.toBe(await def.evaluate((el) => getComputedStyle(el).backgroundColor))
   await page.goto("/view/cta-02")
-  const card = page.getByRole("region", { name: "Start your 30-day free trial", exact: true })
+  const card = page.getByRole("region", {
+    name: "Start your 30-day free trial",
+    exact: true,
+  })
   expect(Math.round((await card.boundingBox())!.height)).toBe(414)
   await page.setViewportSize({ width: 393, height: 852 })
   await page.goto("/view/cta-01")
-  const m = page.getByRole("region", { name: "Start your free trial", exact: true })
+  const m = page.getByRole("region", {
+    name: "Start your free trial",
+    exact: true,
+  })
   expect(Math.round((await m.boundingBox())!.height)).toBe(378)
-  const get = (await m.getByRole("link", { name: "Get started" }).boundingBox())!
-  const learn = (await m.getByRole("link", { name: "Learn more" }).boundingBox())!
+  const get = (await m
+    .getByRole("link", { name: "Get started" })
+    .boundingBox())!
+  const learn = (await m
+    .getByRole("link", { name: "Learn more" })
+    .boundingBox())!
   expect(get.y).toBeLessThan(learn.y)
   expect(Math.round(get.width)).toBe(361)
 })
 
-test("block faq-01: số đo Figma, mục đầu mở sẵn, bấm câu hỏi mở đóng, icon cộng trừ", async ({ page }) => {
+test("block faq-01: số đo Figma, mục đầu mở sẵn, bấm câu hỏi mở đóng, icon cộng trừ", async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto("/view/faq-01")
-  const def = page.getByRole("region", { name: "Frequently asked questions", exact: true })
+  const def = page.getByRole("region", {
+    name: "Frequently asked questions",
+    exact: true,
+  })
   expect(Math.round((await def.boundingBox())!.height)).toBe(1220)
-  expect(await def.getByRole("heading", { level: 2 }).evaluate((el) => getComputedStyle(el).fontSize)).toBe("36px")
-  const first = def.getByRole("button", { name: "Is there a free trial available?" })
-  const second = def.getByRole("button", { name: "Can I change my plan later?" })
+  expect(
+    await def
+      .getByRole("heading", { level: 2 })
+      .evaluate((el) => getComputedStyle(el).fontSize)
+  ).toBe("36px")
+  const first = def.getByRole("button", {
+    name: "Is there a free trial available?",
+  })
+  const second = def.getByRole("button", {
+    name: "Can I change my plan later?",
+  })
   await expect(first).toHaveAttribute("aria-expanded", "true")
   await expect(second).toHaveAttribute("aria-expanded", "false")
   await second.click()
   await expect(second).toHaveAttribute("aria-expanded", "true")
   await expect(def.getByText("Of course. Our pricing scales")).toBeVisible()
-  const brand = page.getByRole("region", { name: "Frequently asked questions, brand" })
-  expect(await brand.evaluate((el) => getComputedStyle(el).backgroundColor)).not.toBe(await def.evaluate((el) => getComputedStyle(el).backgroundColor))
+  const brand = page.getByRole("region", {
+    name: "Frequently asked questions, brand",
+  })
+  expect(
+    await brand.evaluate((el) => getComputedStyle(el).backgroundColor)
+  ).not.toBe(await def.evaluate((el) => getComputedStyle(el).backgroundColor))
   await page.setViewportSize({ width: 393, height: 852 })
   await page.goto("/view/faq-01")
-  const m = page.getByRole("region", { name: "Frequently asked questions", exact: true })
+  const m = page.getByRole("region", {
+    name: "Frequently asked questions",
+    exact: true,
+  })
   expect(Math.round((await m.boundingBox())!.height)).toBe(1246)
-  expect(Math.round((await m.getByRole("link", { name: "Get in touch" }).boundingBox())!.width)).toBeLessThan(361)
+  expect(
+    Math.round(
+      (await m.getByRole("link", { name: "Get in touch" }).boundingBox())!.width
+    )
+  ).toBeLessThan(361)
 })
 
-test("block newsletter-01, newsletter-02: số đo Figma, gửi form báo trạng thái, mobile xếp dọc", async ({ page }) => {
+test("block newsletter-01, newsletter-02: số đo Figma, gửi form báo trạng thái, mobile xếp dọc", async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto("/view/newsletter-01")
-  const sec = page.getByRole("region", { name: "Sign up for our newsletter", exact: true })
+  const sec = page.getByRole("region", {
+    name: "Sign up for our newsletter",
+    exact: true,
+  })
   expect(Math.round((await sec.boundingBox())!.height)).toBe(392)
   const email = sec.getByRole("textbox", { name: "Email" })
   await email.fill("linh@example.com")
   await sec.getByRole("button", { name: "Subscribe" }).click()
-  await expect(sec.getByRole("status")).toHaveText("Thanks for subscribing. Check your inbox to confirm.")
+  await expect(sec.getByRole("status")).toHaveText(
+    "Thanks for subscribing. Check your inbox to confirm."
+  )
   await page.goto("/view/newsletter-02")
-  const card = page.getByRole("region", { name: "Join 2,000+ subscribers", exact: true })
+  const card = page.getByRole("region", {
+    name: "Join 2,000+ subscribers",
+    exact: true,
+  })
   expect(Math.round((await card.boundingBox())!.height)).toBe(414)
   await page.setViewportSize({ width: 393, height: 852 })
   await page.goto("/view/newsletter-01")
-  const m = page.getByRole("region", { name: "Sign up for our newsletter", exact: true })
+  const m = page.getByRole("region", {
+    name: "Sign up for our newsletter",
+    exact: true,
+  })
   expect(Math.round((await m.boundingBox())!.height)).toBe(446)
-  expect(Math.round((await m.getByRole("button", { name: "Subscribe" }).boundingBox())!.width)).toBe(361)
+  expect(
+    Math.round(
+      (await m.getByRole("button", { name: "Subscribe" }).boundingBox())!.width
+    )
+  ).toBe(361)
   await page.goto("/view/newsletter-02")
-  expect(Math.round((await page.getByRole("region", { name: "Join 2,000+ subscribers", exact: true }).boundingBox())!.height)).toBe(526)
+  expect(
+    Math.round(
+      (await page
+        .getByRole("region", { name: "Join 2,000+ subscribers", exact: true })
+        .boundingBox())!.height
+    )
+  ).toBe(526)
 })
 
-test("block metrics-01: số đo Figma, 4 cột desktop, mobile xếp dọc vạch trên", async ({ page }) => {
+test("block metrics-01: số đo Figma, 4 cột desktop, mobile xếp dọc vạch trên", async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto("/view/metrics-01")
-  const sec = page.getByRole("region", { name: "Build something great", exact: true })
+  const sec = page.getByRole("region", {
+    name: "Build something great",
+    exact: true,
+  })
   expect(Math.round((await sec.boundingBox())!.height)).toBe(562)
   const values = sec.getByRole("listitem")
   await expect(values).toHaveCount(4)
-  const [a, b] = [(await values.nth(0).boundingBox())!, (await values.nth(1).boundingBox())!]
+  const [a, b] = [
+    (await values.nth(0).boundingBox())!,
+    (await values.nth(1).boundingBox())!,
+  ]
   expect(a.y).toBe(b.y)
   expect(Math.round(a.height)).toBe(132)
-  expect(await sec.getByText("400+").evaluate((el) => getComputedStyle(el).fontSize)).toBe("48px")
+  expect(
+    await sec.getByText("400+").evaluate((el) => getComputedStyle(el).fontSize)
+  ).toBe("48px")
   await page.setViewportSize({ width: 393, height: 852 })
   await page.goto("/view/metrics-01")
-  const m = page.getByRole("region", { name: "Build something great", exact: true })
+  const m = page.getByRole("region", {
+    name: "Build something great",
+    exact: true,
+  })
   expect(Math.round((await m.boundingBox())!.height)).toBe(910)
 })
 
-test("block header-01, header-02: số đo Figma, h1, mobile nút chính lên trên, ô tìm 320", async ({ page }) => {
+test("block header-01, header-02: số đo Figma, h1, mobile nút chính lên trên, ô tìm 320", async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto("/view/header-01")
   const sec = page.getByRole("region", { name: "Page header", exact: true })
   expect(Math.round((await sec.boundingBox())!.height)).toBe(438)
-  expect(await sec.getByRole("heading", { level: 1 }).evaluate((el) => getComputedStyle(el).fontSize)).toBe("48px")
+  expect(
+    await sec
+      .getByRole("heading", { level: 1 })
+      .evaluate((el) => getComputedStyle(el).fontSize)
+  ).toBe("48px")
   await page.goto("/view/header-02")
   const s2 = page.getByRole("region", { name: "Page header", exact: true })
   expect(Math.round((await s2.boundingBox())!.height)).toBe(438)
   const search = (await s2.getByRole("search").boundingBox())!
-  expect([Math.round(search.width), Math.round(search.height)]).toEqual([320, 48])
+  expect([Math.round(search.width), Math.round(search.height)]).toEqual([
+    320, 48,
+  ])
   await page.setViewportSize({ width: 393, height: 852 })
   await page.goto("/view/header-01")
   const m = page.getByRole("region", { name: "Page header", exact: true })
   expect(Math.round((await m.boundingBox())!.height)).toBe(416)
-  const get = (await m.getByRole("link", { name: "Get started" }).boundingBox())!
-  const chat = (await m.getByRole("link", { name: "Chat to sales" }).boundingBox())!
+  const get = (await m
+    .getByRole("link", { name: "Get started" })
+    .boundingBox())!
+  const chat = (await m
+    .getByRole("link", { name: "Chat to sales" })
+    .boundingBox())!
   expect(get.y).toBeLessThan(chat.y)
 })
 
-test("block contact-01, contact-02: số đo Figma, form gửi báo trạng thái, bộ đếm lời nhắn", async ({ page }) => {
+test("block contact-01, contact-02: số đo Figma, form gửi báo trạng thái, bộ đếm lời nhắn", async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto("/view/contact-01")
   const sec = page.getByRole("region", { name: "Get in touch", exact: true })
@@ -397,15 +675,31 @@ test("block contact-01, contact-02: số đo Figma, form gửi báo trạng thá
   await expect(form.getByText("5/500")).toBeVisible()
   await form.getByRole("checkbox").check()
   await form.getByRole("button", { name: "Send message" }).click()
-  await expect(form.getByRole("status")).toContainText("Thanks for reaching out")
+  await expect(form.getByRole("status")).toContainText(
+    "Thanks for reaching out"
+  )
   await page.setViewportSize({ width: 393, height: 852 })
   await page.goto("/view/contact-01")
-  expect(Math.round((await page.getByRole("region", { name: "Get in touch", exact: true }).boundingBox())!.height)).toBe(826)
+  expect(
+    Math.round(
+      (await page
+        .getByRole("region", { name: "Get in touch", exact: true })
+        .boundingBox())!.height
+    )
+  ).toBe(826)
   await page.goto("/view/contact-02")
-  expect(Math.round((await page.getByRole("region", { name: "Get in touch", exact: true }).boundingBox())!.height)).toBe(998)
+  expect(
+    Math.round(
+      (await page
+        .getByRole("region", { name: "Get in touch", exact: true })
+        .boundingBox())!.height
+    )
+  ).toBe(998)
 })
 
-test("block footer-01: số đo Figma, 6 cột desktop, mobile 3 cột", async ({ page }) => {
+test("block footer-01: số đo Figma, 6 cột desktop, mobile 3 cột", async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto("/view/footer-01")
   const nav = page.getByRole("navigation", { name: "Footer", exact: true })
@@ -413,122 +707,233 @@ test("block footer-01: số đo Figma, 6 cột desktop, mobile 3 cột", async (
   expect(Math.round((await footer.boundingBox())!.height)).toBe(452)
   await expect(nav.getByRole("heading", { level: 2 })).toHaveCount(6)
   const heads = nav.getByRole("heading", { level: 2 })
-  expect((await heads.nth(0).boundingBox())!.y).toBe((await heads.nth(5).boundingBox())!.y)
+  expect((await heads.nth(0).boundingBox())!.y).toBe(
+    (await heads.nth(5).boundingBox())!.y
+  )
   await page.setViewportSize({ width: 393, height: 852 })
   await page.goto("/view/footer-01")
-  expect(Math.round((await page.locator("footer").first().boundingBox())!.height)).toBe(712)
-  const m = page.getByRole("navigation", { name: "Footer", exact: true }).getByRole("heading", { level: 2 })
-  expect((await m.nth(2).boundingBox())!.y).toBeLessThan((await m.nth(3).boundingBox())!.y)
+  expect(
+    Math.round((await page.locator("footer").first().boundingBox())!.height)
+  ).toBe(712)
+  const m = page
+    .getByRole("navigation", { name: "Footer", exact: true })
+    .getByRole("heading", { level: 2 })
+  expect((await m.nth(2).boundingBox())!.y).toBeLessThan(
+    (await m.nth(3).boundingBox())!.y
+  )
 })
 
-test("block features-01: số đo Figma, 3 cột desktop, mobile xếp dọc", async ({ page }) => {
+test("block features-01: số đo Figma, 3 cột desktop, mobile xếp dọc", async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto("/view/features-01")
-  const sec = page.getByRole("region", { name: "Beautiful analytics to grow smarter", exact: true })
+  const sec = page.getByRole("region", {
+    name: "Beautiful analytics to grow smarter",
+    exact: true,
+  })
   expect(Math.round((await sec.boundingBox())!.height)).toBe(816)
   const items = sec.getByRole("listitem")
   await expect(items).toHaveCount(6)
-  expect((await items.nth(0).boundingBox())!.y).toBe((await items.nth(2).boundingBox())!.y)
+  expect((await items.nth(0).boundingBox())!.y).toBe(
+    (await items.nth(2).boundingBox())!.y
+  )
   expect(Math.round((await items.nth(0).boundingBox())!.width)).toBe(392)
   await page.setViewportSize({ width: 393, height: 852 })
   await page.goto("/view/features-01")
-  expect(Math.round((await page.getByRole("region", { name: "Beautiful analytics to grow smarter", exact: true }).boundingBox())!.height)).toBe(1572)
+  expect(
+    Math.round(
+      (await page
+        .getByRole("region", {
+          name: "Beautiful analytics to grow smarter",
+          exact: true,
+        })
+        .boundingBox())!.height
+    )
+  ).toBe(1572)
 })
 
-test("block pricing-01: số đo Figma, thẻ gói 392 x 594, mobile xếp dọc", async ({ page }) => {
+test("block pricing-01: số đo Figma, thẻ gói 392 x 594, mobile xếp dọc", async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto("/view/pricing-01")
-  const sec = page.getByRole("region", { name: "Simple, transparent pricing", exact: true })
+  const sec = page.getByRole("region", {
+    name: "Simple, transparent pricing",
+    exact: true,
+  })
   expect(Math.round((await sec.boundingBox())!.height)).toBe(980)
-  const card = sec.getByRole("listitem").filter({ has: page.getByRole("heading", { name: "Basic plan" }) })
+  const card = sec
+    .getByRole("listitem")
+    .filter({ has: page.getByRole("heading", { name: "Basic plan" }) })
   const box = (await card.boundingBox())!
   expect([Math.round(box.width), Math.round(box.height)]).toEqual([392, 594])
-  await expect(sec.getByRole("list", { name: "Business plan features" }).getByRole("listitem")).toHaveCount(5)
+  await expect(
+    sec
+      .getByRole("list", { name: "Business plan features" })
+      .getByRole("listitem")
+  ).toHaveCount(5)
   await page.setViewportSize({ width: 393, height: 852 })
   await page.goto("/view/pricing-01")
-  expect(Math.round((await page.getByRole("region", { name: "Simple, transparent pricing", exact: true }).boundingBox())!.height)).toBe(2054)
+  expect(
+    Math.round(
+      (await page
+        .getByRole("region", {
+          name: "Simple, transparent pricing",
+          exact: true,
+        })
+        .boundingBox())!.height
+    )
+  ).toBe(2054)
 })
 
-test("block testimonial-01: số đo Figma, chấm chuyển trích dẫn", async ({ page }) => {
+test("block testimonial-01: số đo Figma, chấm chuyển trích dẫn", async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto("/view/testimonial-01")
-  const sec = page.getByRole("region", { name: "Customer testimonials", exact: true })
+  const sec = page.getByRole("region", {
+    name: "Customer testimonials",
+    exact: true,
+  })
   expect(Math.round((await sec.boundingBox())!.height)).toBe(516)
-  expect(await sec.locator("blockquote").first().evaluate((el) => getComputedStyle(el).fontSize)).toBe("36px")
+  expect(
+    await sec
+      .locator("blockquote")
+      .first()
+      .evaluate((el) => getComputedStyle(el).fontSize)
+  ).toBe("36px")
   await sec.getByRole("button", { name: "Go to slide 2" }).click()
-  await expect(sec.getByRole("button", { name: "Go to slide 2" })).toHaveAttribute("aria-current", "true")
+  await expect(
+    sec.getByRole("button", { name: "Go to slide 2" })
+  ).toHaveAttribute("aria-current", "true")
   await page.setViewportSize({ width: 393, height: 852 })
   await page.goto("/view/testimonial-01")
-  expect(Math.round((await page.getByRole("region", { name: "Customer testimonials", exact: true }).boundingBox())!.height)).toBe(554)
+  expect(
+    Math.round(
+      (await page
+        .getByRole("region", { name: "Customer testimonials", exact: true })
+        .boundingBox())!.height
+    )
+  ).toBe(554)
 })
 
-test("block team-01: số đo Figma, 2 cột thành viên desktop, mobile xếp dọc", async ({ page }) => {
+test("block team-01: số đo Figma, 2 cột thành viên desktop, mobile xếp dọc", async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto("/view/team-01")
   const section = page.getByRole("region", { name: "Leadership team" })
   expect(Math.round((await section.boundingBox())!.height)).toBe(720)
   const members = section.getByRole("heading", { level: 3 })
   await expect(members).toHaveCount(6)
-  expect((await members.nth(0).boundingBox())!.y).toBe((await members.nth(1).boundingBox())!.y)
-  await expect(section.getByRole("link", { name: "Amélie Laurent on LinkedIn" })).toBeVisible()
+  expect((await members.nth(0).boundingBox())!.y).toBe(
+    (await members.nth(1).boundingBox())!.y
+  )
+  await expect(
+    section.getByRole("link", { name: "Amélie Laurent on LinkedIn" })
+  ).toBeVisible()
   await page.setViewportSize({ width: 393, height: 852 })
   await page.goto("/view/team-01")
   const m = page.getByRole("region", { name: "Leadership team" })
   expect(Math.round((await m.boundingBox())!.height)).toBe(1590)
   const h = m.getByRole("heading", { level: 3 })
-  expect((await h.nth(0).boundingBox())!.y).toBeLessThan((await h.nth(1).boundingBox())!.y)
+  expect((await h.nth(0).boundingBox())!.y).toBeLessThan(
+    (await h.nth(1).boundingBox())!.y
+  )
 })
 
-test("block blog-01: số đo Figma, 3 bài một hàng desktop, mobile nút xuống cuối", async ({ page }) => {
+test("block blog-01: số đo Figma, 3 bài một hàng desktop, mobile nút xuống cuối", async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto("/view/blog-01")
   const section = page.getByRole("region", { name: "Latest blog posts" })
   expect(Math.round((await section.boundingBox())!.height)).toBe(831)
   const posts = section.getByRole("article")
   await expect(posts).toHaveCount(3)
-  expect((await posts.nth(0).boundingBox())!.y).toBe((await posts.nth(2).boundingBox())!.y)
-  await expect(section.getByRole("link", { name: "View all posts" })).toHaveCount(1)
+  expect((await posts.nth(0).boundingBox())!.y).toBe(
+    (await posts.nth(2).boundingBox())!.y
+  )
+  await expect(
+    section.getByRole("link", { name: "View all posts" })
+  ).toHaveCount(1)
   await page.setViewportSize({ width: 393, height: 852 })
   await page.goto("/view/blog-01")
   const m = page.getByRole("region", { name: "Latest blog posts" })
   expect(Math.round((await m.boundingBox())!.height)).toBe(1782)
   const all = m.getByRole("link", { name: "View all posts" })
-  expect((await all.boundingBox())!.y).toBeGreaterThan((await m.getByRole("article").nth(2).boundingBox())!.y)
+  expect((await all.boundingBox())!.y).toBeGreaterThan(
+    (await m.getByRole("article").nth(2).boundingBox())!.y
+  )
 })
 
-test("block hero-01: số đo Figma, hai nửa desktop, mobile xếp dọc", async ({ page }) => {
+test("block hero-01: số đo Figma, hai nửa desktop, mobile xếp dọc", async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto("/view/hero-01")
-  const section = page.getByRole("region", { name: "People who care about your growth" })
+  const section = page.getByRole("region", {
+    name: "People who care about your growth",
+  })
   expect(Math.round((await section.boundingBox())!.height)).toBe(720)
   const h1 = section.getByRole("heading", { level: 1 })
   expect(Math.round((await h1.boundingBox())!.height)).toBe(216)
-  await expect(section.getByRole("link", { name: /We’re hiring!/ })).toHaveCount(1)
+  await expect(
+    section.getByRole("link", { name: /We’re hiring!/ })
+  ).toHaveCount(1)
   await page.setViewportSize({ width: 393, height: 852 })
   await page.goto("/view/hero-01")
-  const m = page.getByRole("region", { name: "People who care about your growth" })
+  const m = page.getByRole("region", {
+    name: "People who care about your growth",
+  })
   expect(Math.round((await m.boundingBox())!.height)).toBe(874)
   await m.getByRole("textbox", { name: "Email" }).fill("a@b.co")
   await m.getByRole("button", { name: "Get started" }).click()
   await expect(m.getByRole("status")).toHaveText(/Thanks/)
 })
 
-test("block social-proof-01: số đo Figma, 6 logo một hàng desktop, mobile 3 hàng", async ({ page }) => {
+test("block social-proof-01: số đo Figma, 6 logo một hàng desktop, mobile 3 hàng", async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto("/view/social-proof-01")
-  const section = page.getByRole("region", { name: "Join 4,000+ companies already growing" })
+  const section = page.getByRole("region", {
+    name: "Join 4,000+ companies already growing",
+  })
   expect(Math.round((await section.boundingBox())!.height)).toBe(288)
   const logos = section.getByRole("img")
   await expect(logos).toHaveCount(6)
-  expect((await logos.nth(0).boundingBox())!.y).toBe((await logos.nth(5).boundingBox())!.y)
-  expect(Math.round((await section.getByRole("img", { name: "Kintsugi" }).boundingBox())!.width)).toBe(123)
+  expect((await logos.nth(0).boundingBox())!.y).toBe(
+    (await logos.nth(5).boundingBox())!.y
+  )
+  expect(
+    Math.round(
+      (await section.getByRole("img", { name: "Kintsugi" }).boundingBox())!
+        .width
+    )
+  ).toBe(123)
   await page.setViewportSize({ width: 393, height: 852 })
   await page.goto("/view/social-proof-01")
-  expect(Math.round((await page.getByRole("region", { name: "Join 4,000+ companies already growing" }).boundingBox())!.height)).toBe(324)
-  expect(Math.round((await page.getByRole("region", { name: "Customers, brand" }).boundingBox())!.height)).toBe(324)
+  expect(
+    Math.round(
+      (await page
+        .getByRole("region", { name: "Join 4,000+ companies already growing" })
+        .boundingBox())!.height
+    )
+  ).toBe(324)
+  expect(
+    Math.round(
+      (await page
+        .getByRole("region", { name: "Customers, brand" })
+        .boundingBox())!.height
+    )
+  ).toBe(324)
 })
 
-test("block navbar-01: cao 72 desktop với menu thả xuống, mobile 64 với khung menu", async ({ page }) => {
+test("block navbar-01: cao 72 desktop với menu thả xuống, mobile 64 với khung menu", async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto("/view/navbar-01")
   const header = page.locator("[data-slot=site-header]")
@@ -539,174 +944,359 @@ test("block navbar-01: cao 72 desktop với menu thả xuống, mobile 64 với 
   await expect(page.getByRole("link", { name: /Documentation/ })).toBeVisible()
   await page.setViewportSize({ width: 393, height: 852 })
   await page.goto("/view/navbar-01")
-  expect(Math.round((await page.locator("[data-slot=site-header]").boundingBox())!.height)).toBe(64)
+  expect(
+    Math.round(
+      (await page.locator("[data-slot=site-header]").boundingBox())!.height
+    )
+  ).toBe(64)
   const menu = page.getByRole("button", { name: "Menu" })
   await expect(menu).toHaveAttribute("aria-expanded", "false")
   await menu.click()
   await expect(menu).toHaveAttribute("aria-expanded", "true")
   const mobileNav = page.getByRole("navigation", { name: "Main" })
   await mobileNav.getByRole("button", { name: "Resources" }).click()
-  await expect(mobileNav.getByRole("link", { name: /Help and support/ })).toBeVisible()
+  await expect(
+    mobileNav.getByRole("link", { name: /Help and support/ })
+  ).toBeVisible()
   await page.keyboard.press("Escape")
   await expect(menu).toHaveAttribute("aria-expanded", "false")
   await expect(menu).toBeFocused()
 })
 
-test("block careers-01: số đo Figma, 2 cột desktop, mobile 1 cột, brand không có Badge", async ({ page }) => {
+test("block careers-01: số đo Figma, 2 cột desktop, mobile 1 cột, brand không có Badge", async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto("/view/careers-01")
-  const section = page.getByRole("region", { name: "We’re looking for talented people" })
+  const section = page.getByRole("region", {
+    name: "We’re looking for talented people",
+  })
   expect(Math.round((await section.boundingBox())!.height)).toBe(842)
   const jobs = section.getByRole("heading", { level: 3 })
   await expect(jobs).toHaveCount(6)
-  expect((await jobs.nth(0).boundingBox())!.y).toBe((await jobs.nth(1).boundingBox())!.y)
-  expect(Math.round((await page.getByRole("region", { name: "Open positions, brand" }).boundingBox())!.height)).toBe(842)
+  expect((await jobs.nth(0).boundingBox())!.y).toBe(
+    (await jobs.nth(1).boundingBox())!.y
+  )
+  expect(
+    Math.round(
+      (await page
+        .getByRole("region", { name: "Open positions, brand" })
+        .boundingBox())!.height
+    )
+  ).toBe(842)
   await page.setViewportSize({ width: 393, height: 852 })
   await page.goto("/view/careers-01")
-  expect(Math.round((await page.getByRole("region", { name: "We’re looking for talented people" }).boundingBox())!.height)).toBe(1572)
-  expect(Math.round((await page.getByRole("region", { name: "Open positions, brand" }).boundingBox())!.height)).toBe(1380)
+  expect(
+    Math.round(
+      (await page
+        .getByRole("region", { name: "We’re looking for talented people" })
+        .boundingBox())!.height
+    )
+  ).toBe(1572)
+  expect(
+    Math.round(
+      (await page
+        .getByRole("region", { name: "Open positions, brand" })
+        .boundingBox())!.height
+    )
+  ).toBe(1380)
 })
 
-test("block content-01: số đo Figma, hai cột desktop, mobile xếp dọc", async ({ page }) => {
+test("block content-01: số đo Figma, hai cột desktop, mobile xếp dọc", async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto("/view/content-01")
-  const section = page.getByRole("region", { name: "Beautiful analytics to grow smarter" })
+  const section = page.getByRole("region", {
+    name: "Beautiful analytics to grow smarter",
+  })
   expect(Math.round((await section.boundingBox())!.height)).toBe(682)
   const sub = section.getByRole("heading", { name: "How we can help" })
   expect(Math.round((await sub.boundingBox())!.height)).toBe(98)
   await page.setViewportSize({ width: 393, height: 852 })
   await page.goto("/view/content-01")
-  expect(Math.round((await page.getByRole("region", { name: "Beautiful analytics to grow smarter" }).boundingBox())!.height)).toBe(932)
+  expect(
+    Math.round(
+      (await page
+        .getByRole("region", { name: "Beautiful analytics to grow smarter" })
+        .boundingBox())!.height
+    )
+  ).toBe(932)
 })
 
-test("block pricing-02: số đo Figma, thẻ gói 604 x 572, nút chuyển Annual đổi giá", async ({ page }) => {
+test("block pricing-02: số đo Figma, thẻ gói 604 x 572, nút chuyển Annual đổi giá", async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto("/view/pricing-02")
-  const sec = page.getByRole("region", { name: "Plans that fit your scale", exact: true })
+  const sec = page.getByRole("region", {
+    name: "Plans that fit your scale",
+    exact: true,
+  })
   expect(Math.round((await sec.boundingBox())!.height)).toBe(1110)
   const tabs = sec.getByRole("tablist", { name: "Billing period" })
   expect((await tabs.boundingBox())!.height).toBe(52)
   const panel = sec.getByRole("tabpanel")
-  const card = panel.getByRole("listitem").filter({ has: page.getByRole("heading", { name: "Basic plan" }) })
+  const card = panel
+    .getByRole("listitem")
+    .filter({ has: page.getByRole("heading", { name: "Basic plan" }) })
   const box = (await card.boundingBox())!
   expect([Math.round(box.width), Math.round(box.height)]).toEqual([604, 572])
-  await expect(panel.getByRole("list", { name: "Business plan features" }).getByRole("listitem")).toHaveCount(10)
+  await expect(
+    panel
+      .getByRole("list", { name: "Business plan features" })
+      .getByRole("listitem")
+  ).toHaveCount(10)
   await expect(card).toContainText("$10per month")
   await sec.getByRole("tab", { name: "Annual billing" }).click()
-  await expect(sec.getByRole("tab", { name: "Annual billing" })).toHaveAttribute("aria-selected", "true")
-  await expect(sec.getByRole("tabpanel").getByRole("listitem").filter({ has: page.getByRole("heading", { name: "Basic plan" }) })).toContainText("$8per month")
+  await expect(
+    sec.getByRole("tab", { name: "Annual billing" })
+  ).toHaveAttribute("aria-selected", "true")
+  await expect(
+    sec
+      .getByRole("tabpanel")
+      .getByRole("listitem")
+      .filter({ has: page.getByRole("heading", { name: "Basic plan" }) })
+  ).toContainText("$8per month")
   await page.setViewportSize({ width: 393, height: 852 })
   await page.goto("/view/pricing-02")
-  expect(Math.round((await page.getByRole("region", { name: "Plans that fit your scale", exact: true }).boundingBox())!.height)).toBe(2120)
-  expect(Math.round((await page.getByRole("tablist", { name: "Billing period" }).boundingBox())!.width)).toBe(361)
+  expect(
+    Math.round(
+      (await page
+        .getByRole("region", { name: "Plans that fit your scale", exact: true })
+        .boundingBox())!.height
+    )
+  ).toBe(2120)
+  expect(
+    Math.round(
+      (await page
+        .getByRole("tablist", { name: "Billing period" })
+        .boundingBox())!.width
+    )
+  ).toBe(361)
 })
 
-test("block pricing-03: số đo Figma, bảng so sánh 3 gói, tooltip help, mobile xếp từng gói", async ({ page }) => {
+test("block pricing-03: số đo Figma, bảng so sánh 3 gói, tooltip help, mobile xếp từng gói", async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto("/view/pricing-03")
-  const sec = page.getByRole("region", { name: "Compare our plans and find yours", exact: true })
+  const sec = page.getByRole("region", {
+    name: "Compare our plans and find yours",
+    exact: true,
+  })
   expect(Math.round((await sec.boundingBox())!.height)).toBe(2444)
   const table = sec.getByRole("table", { name: "Compare plans" })
   await expect(table.getByRole("columnheader")).toHaveCount(3)
   await expect(table.getByRole("rowheader", { name: /^Users/ })).toBeVisible()
-  const row = table.getByRole("row").filter({ has: page.getByRole("rowheader", { name: /^Audit log/ }) })
+  const row = table
+    .getByRole("row")
+    .filter({ has: page.getByRole("rowheader", { name: /^Audit log/ }) })
   await expect(row).toContainText("Not includedNot includedIncluded")
   expect(Math.round((await row.boundingBox())!.height)).toBe(64)
   await sec.getByRole("button", { name: "About Users" }).focus()
-  await expect(page.getByRole("tooltip")).toContainText("People who can sign in")
+  await expect(page.getByRole("tooltip")).toContainText(
+    "People who can sign in"
+  )
   await sec.getByRole("tab", { name: "Annual billing" }).click()
-  await expect(sec.getByRole("tabpanel").getByRole("table")).toContainText("$32")
+  await expect(sec.getByRole("tabpanel").getByRole("table")).toContainText(
+    "$32"
+  )
   await page.setViewportSize({ width: 393, height: 852 })
   await page.goto("/view/pricing-03")
-  const m = page.getByRole("region", { name: "Compare our plans and find yours", exact: true })
+  const m = page.getByRole("region", {
+    name: "Compare our plans and find yours",
+    exact: true,
+  })
   expect(Math.round((await m.boundingBox())!.height)).toBe(5390)
   await expect(m.getByRole("heading", { level: 3 })).toHaveCount(3)
 })
 
-test("block pricing-04: số đo Figma, chữ trái hai thẻ phải 352 x 594, mobile xếp dọc", async ({ page }) => {
+test("block pricing-04: số đo Figma, chữ trái hai thẻ phải 352 x 594, mobile xếp dọc", async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto("/view/pricing-04")
-  const sec = page.getByRole("region", { name: "Pricing plans that scale", exact: true })
+  const sec = page.getByRole("region", {
+    name: "Pricing plans that scale",
+    exact: true,
+  })
   expect(Math.round((await sec.boundingBox())!.height)).toBe(786)
-  const card = sec.getByRole("listitem").filter({ has: page.getByRole("heading", { name: "Business plan" }) })
+  const card = sec
+    .getByRole("listitem")
+    .filter({ has: page.getByRole("heading", { name: "Business plan" }) })
   const box = (await card.boundingBox())!
-  expect([Math.round(box.x), Math.round(box.width), Math.round(box.height)]).toEqual([988, 352, 594])
+  expect([
+    Math.round(box.x),
+    Math.round(box.width),
+    Math.round(box.height),
+  ]).toEqual([988, 352, 594])
   await page.setViewportSize({ width: 393, height: 852 })
   await page.goto("/view/pricing-04")
-  expect(Math.round((await page.getByRole("region", { name: "Pricing plans that scale", exact: true }).boundingBox())!.height)).toBe(1426)
+  expect(
+    Math.round(
+      (await page
+        .getByRole("region", { name: "Pricing plans that scale", exact: true })
+        .boundingBox())!.height
+    )
+  ).toBe(1426)
 })
 
-test("block pricing-05: số đo Figma, thẻ 392 x 510, chú thích Most popular nhô trên góc thẻ", async ({ page }) => {
+test("block pricing-05: số đo Figma, thẻ 392 x 510, chú thích Most popular nhô trên góc thẻ", async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto("/view/pricing-05")
-  const sec = page.getByRole("region", { name: "Simple, transparent pricing", exact: true })
+  const sec = page.getByRole("region", {
+    name: "Simple, transparent pricing",
+    exact: true,
+  })
   expect(Math.round((await sec.boundingBox())!.height)).toBe(896)
-  const card = sec.getByRole("listitem").filter({ has: page.getByRole("heading", { name: "Basic plan" }) })
+  const card = sec
+    .getByRole("listitem")
+    .filter({ has: page.getByRole("heading", { name: "Basic plan" }) })
   const box = (await card.boundingBox())!
   expect([Math.round(box.width), Math.round(box.height)]).toEqual([392, 510])
   const note = card.getByText("Most popular!")
   const nb = (await note.boundingBox())!
-  expect([Math.round(nb.x - box.x), Math.round(nb.y - box.y)]).toEqual([363, -33])
+  expect([Math.round(nb.x - box.x), Math.round(nb.y - box.y)]).toEqual([
+    363, -33,
+  ])
   await page.setViewportSize({ width: 393, height: 852 })
   await page.goto("/view/pricing-05")
-  expect(Math.round((await page.getByRole("region", { name: "Simple, transparent pricing", exact: true }).boundingBox())!.height)).toBe(1874)
+  expect(
+    Math.round(
+      (await page
+        .getByRole("region", {
+          name: "Simple, transparent pricing",
+          exact: true,
+        })
+        .boundingBox())!.height
+    )
+  ).toBe(1874)
 })
 
-test("block pricing-06: số đo Figma, lợi ích 512 bên trái, thẻ gói 664 x 572", async ({ page }) => {
+test("block pricing-06: số đo Figma, lợi ích 512 bên trái, thẻ gói 664 x 572", async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto("/view/pricing-06")
-  const sec = page.getByRole("region", { name: "Unlock more features", exact: true })
+  const sec = page.getByRole("region", {
+    name: "Unlock more features",
+    exact: true,
+  })
   expect(Math.round((await sec.boundingBox())!.height)).toBe(956)
   const card = sec.locator("div.shadow-lg")
   const box = (await card.boundingBox())!
-  expect([Math.round(box.x), Math.round(box.width), Math.round(box.height)]).toEqual([676, 664, 572])
+  expect([
+    Math.round(box.x),
+    Math.round(box.width),
+    Math.round(box.height),
+  ]).toEqual([676, 664, 572])
   await expect(sec.getByRole("heading", { level: 3 })).toHaveCount(4)
   await page.setViewportSize({ width: 393, height: 852 })
   await page.goto("/view/pricing-06")
-  expect(Math.round((await page.getByRole("region", { name: "Unlock more features", exact: true }).boundingBox())!.height)).toBe(1618)
+  expect(
+    Math.round(
+      (await page
+        .getByRole("region", { name: "Unlock more features", exact: true })
+        .boundingBox())!.height
+    )
+  ).toBe(1618)
 })
 
-test("block pricing-07: số đo Figma, thẻ 392 x 692 hai nút, mobile xếp dọc", async ({ page }) => {
+test("block pricing-07: số đo Figma, thẻ 392 x 692 hai nút, mobile xếp dọc", async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto("/view/pricing-07")
-  const sec = page.getByRole("region", { name: "Plans that fit your scale", exact: true })
+  const sec = page.getByRole("region", {
+    name: "Plans that fit your scale",
+    exact: true,
+  })
   expect(Math.round((await sec.boundingBox())!.height)).toBe(1078)
-  const card = sec.getByRole("listitem").filter({ has: page.getByRole("heading", { name: "Basic plan" }) })
+  const card = sec
+    .getByRole("listitem")
+    .filter({ has: page.getByRole("heading", { name: "Basic plan" }) })
   const box = (await card.boundingBox())!
   expect([Math.round(box.width), Math.round(box.height)]).toEqual([392, 692])
   await expect(card.getByRole("link")).toHaveCount(2)
   await page.setViewportSize({ width: 393, height: 852 })
   await page.goto("/view/pricing-07")
-  expect(Math.round((await page.getByRole("region", { name: "Plans that fit your scale", exact: true }).boundingBox())!.height)).toBe(2366)
+  expect(
+    Math.round(
+      (await page
+        .getByRole("region", { name: "Plans that fit your scale", exact: true })
+        .boundingBox())!.height
+    )
+  ).toBe(2366)
 })
 
-test("block pricing-08: số đo Figma, thẻ nền xám 352 x 514, icon nổi lệch lên 24", async ({ page }) => {
+test("block pricing-08: số đo Figma, thẻ nền xám 352 x 514, icon nổi lệch lên 24", async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto("/view/pricing-08")
-  const sec = page.getByRole("region", { name: "Pricing plans that scale", exact: true })
+  const sec = page.getByRole("region", {
+    name: "Pricing plans that scale",
+    exact: true,
+  })
   expect(Math.round((await sec.boundingBox())!.height)).toBe(706)
-  const card = sec.getByRole("listitem").filter({ has: page.getByRole("heading", { name: "Basic plan" }) })
+  const card = sec
+    .getByRole("listitem")
+    .filter({ has: page.getByRole("heading", { name: "Basic plan" }) })
   const box = (await card.boundingBox())!
-  expect([Math.round(box.x), Math.round(box.width), Math.round(box.height)]).toEqual([604, 352, 514])
+  expect([
+    Math.round(box.x),
+    Math.round(box.width),
+    Math.round(box.height),
+  ]).toEqual([604, 352, 514])
   const icon = (await card.locator("[data-slot=featured-icon]").boundingBox())!
-  expect([Math.round(icon.x - box.x), Math.round(icon.y - box.y)]).toEqual([152, -24])
+  expect([Math.round(icon.x - box.x), Math.round(icon.y - box.y)]).toEqual([
+    152, -24,
+  ])
   await page.setViewportSize({ width: 393, height: 852 })
   await page.goto("/view/pricing-08")
-  expect(Math.round((await page.getByRole("region", { name: "Pricing plans that scale", exact: true }).boundingBox())!.height)).toBe(1362)
+  expect(
+    Math.round(
+      (await page
+        .getByRole("region", { name: "Pricing plans that scale", exact: true })
+        .boundingBox())!.height
+    )
+  ).toBe(1362)
 })
 
-test("block blog-02: số đo Figma, tab lọc, tìm kiếm, sắp xếp, mobile 5 bài", async ({ page }) => {
+test("block blog-02: số đo Figma, tab lọc, tìm kiếm, sắp xếp, mobile 5 bài", async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto("/view/blog-02")
   const root = page.locator("[data-slot=blog-list]")
   // Figma 2207: hàng 2 của Figma là thẻ 436 và hai thẻ 370 cao khác nhau; code dùng lưới 3 cột đều (lệch 15).
   expect(Math.round((await root.boundingBox())!.height)).toBe(2222)
-  expect(Math.round((await root.locator("header").boundingBox())!.height)).toBe(438)
-  expect(Math.round((await page.getByRole("searchbox", { name: "Search posts" }).locator("..").boundingBox())!.height)).toBe(48)
-  expect(Math.round((await root.getByRole("navigation", { name: "Blog pages" }).boundingBox())!.height)).toBe(56)
+  expect(Math.round((await root.locator("header").boundingBox())!.height)).toBe(
+    438
+  )
+  expect(
+    Math.round(
+      (await page
+        .getByRole("searchbox", { name: "Search posts" })
+        .locator("..")
+        .boundingBox())!.height
+    )
+  ).toBe(48)
+  expect(
+    Math.round(
+      (await root
+        .getByRole("navigation", { name: "Blog pages" })
+        .boundingBox())!.height
+    )
+  ).toBe(56)
   const posts = root.getByRole("article")
   await expect(posts).toHaveCount(8)
-  await expect(root.getByRole("heading", { name: "Weekly newsletter" })).toBeVisible()
+  await expect(
+    root.getByRole("heading", { name: "Weekly newsletter" })
+  ).toBeVisible()
   await root.getByRole("tab", { name: "Design" }).click()
   await expect(root.getByRole("article")).toHaveCount(3)
   await root.getByRole("tab", { name: "View all" }).click()
@@ -717,17 +1307,26 @@ test("block blog-02: số đo Figma, tab lọc, tìm kiếm, sắp xếp, mobile
   await page.getByRole("searchbox", { name: "Search posts" }).fill("")
   await root.getByRole("combobox", { name: "Sort posts" }).click()
   await page.getByRole("option", { name: "Oldest first" }).click()
-  await expect(root.getByRole("article").first().getByRole("heading")).toHaveText("Podcast: Creating a better CX Community")
+  await expect(
+    root.getByRole("article").first().getByRole("heading")
+  ).toHaveText("Podcast: Creating a better CX Community")
   await root.getByRole("button", { name: "Page 2" }).click()
-  await expect(root.getByRole("button", { name: "Page 2" })).toHaveAttribute("aria-current", "page")
+  await expect(root.getByRole("button", { name: "Page 2" })).toHaveAttribute(
+    "aria-current",
+    "page"
+  )
   await page.setViewportSize({ width: 393, height: 852 })
   await page.goto("/view/blog-02")
   expect(Math.round((await root.boundingBox())!.height)).toBe(3472)
-  await expect(root.getByRole("article").filter({ visible: true })).toHaveCount(5)
+  await expect(root.getByRole("article").filter({ visible: true })).toHaveCount(
+    5
+  )
   await expect(root.getByText("Page 1 of 10")).toBeVisible()
 })
 
-test("block blog-03: số đo Figma, bài nổi bật chữ phủ desktop, mobile thành thẻ thường", async ({ page }) => {
+test("block blog-03: số đo Figma, bài nổi bật chữ phủ desktop, mobile thành thẻ thường", async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto("/view/blog-03")
   const root = page.locator("[data-slot=blog-featured]")
@@ -736,19 +1335,38 @@ test("block blog-03: số đo Figma, bài nổi bật chữ phủ desktop, mobil
   const fb = (await featured.boundingBox())!
   expect([Math.round(fb.width), Math.round(fb.height)]).toEqual([1240, 734])
   await expect(featured.getByRole("link", { name: "Research" })).toBeVisible()
-  await expect(root.getByRole("article").filter({ visible: true })).toHaveCount(10)
-  expect(Math.round((await root.getByRole("tablist", { name: "Categories" }).boundingBox())!.width)).toBe(1040)
+  await expect(root.getByRole("article").filter({ visible: true })).toHaveCount(
+    10
+  )
+  expect(
+    Math.round(
+      (await root.getByRole("tablist", { name: "Categories" }).boundingBox())!
+        .width
+    )
+  ).toBe(1040)
   await root.getByRole("tab", { name: "Product" }).click()
   await expect(root.getByRole("tabpanel").getByRole("article")).toHaveCount(3)
   await page.setViewportSize({ width: 393, height: 852 })
   await page.goto("/view/blog-03")
   // Figma mobile 3456: Tabs line lg mobile cao 36 trong Figma, code 40 (lệch 4).
   expect(Math.round((await root.boundingBox())!.height)).toBe(3460)
-  await expect(root.getByRole("article").filter({ visible: true })).toHaveCount(6)
-  expect(Math.round((await root.getByRole("article").filter({ visible: true }).first().boundingBox())!.height)).toBe(452)
+  await expect(root.getByRole("article").filter({ visible: true })).toHaveCount(
+    6
+  )
+  expect(
+    Math.round(
+      (await root
+        .getByRole("article")
+        .filter({ visible: true })
+        .first()
+        .boundingBox())!.height
+    )
+  ).toBe(452)
 })
 
-test("block blog-04: số đo Figma, thanh bên Tabs dọc lọc chủ đề, tìm kiếm, mobile 6 bài", async ({ page }) => {
+test("block blog-04: số đo Figma, thanh bên Tabs dọc lọc chủ đề, tìm kiếm, mobile 6 bài", async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto("/view/blog-04")
   const root = page.locator("[data-slot=blog-sidebar]")
@@ -757,23 +1375,35 @@ test("block blog-04: số đo Figma, thanh bên Tabs dọc lọc chủ đề, t�
   const tb = (await tabs.boundingBox())!
   expect([Math.round(tb.x), Math.round(tb.width)]).toEqual([100, 280])
   const art = (await root.getByRole("article").first().boundingBox())!
-  expect([Math.round(art.x), Math.round(art.width), Math.round(art.height)]).toEqual([444, 432, 428])
-  await expect(root.getByRole("link", { name: /^Read post.*UX review presentations/ })).toBeVisible()
+  expect([
+    Math.round(art.x),
+    Math.round(art.width),
+    Math.round(art.height),
+  ]).toEqual([444, 432, 428])
+  await expect(
+    root.getByRole("link", { name: /^Read post.*UX review presentations/ })
+  ).toBeVisible()
   await root.getByRole("tab", { name: "Leadership" }).click()
   await expect(root.getByRole("tabpanel").getByRole("article")).toHaveCount(1)
   await root.getByRole("tab", { name: "Management" }).click()
   await expect(root.getByText("No posts in this category yet.")).toBeVisible()
   await root.getByRole("tab", { name: "View all" }).click()
-  await page.getByRole("searchbox", { name: "Search posts" }).fill("wireframing")
+  await page
+    .getByRole("searchbox", { name: "Search posts" })
+    .fill("wireframing")
   await expect(root.getByRole("tabpanel").getByRole("article")).toHaveCount(1)
   await page.setViewportSize({ width: 393, height: 852 })
   await page.goto("/view/blog-04")
   expect(Math.round((await root.boundingBox())!.height)).toBe(3546)
-  await expect(root.getByRole("article").filter({ visible: true })).toHaveCount(6)
+  await expect(root.getByRole("article").filter({ visible: true })).toHaveCount(
+    6
+  )
   expect(Math.round((await tabs.boundingBox())!.width)).toBe(361)
 })
 
-test("block blog-05: số đo Figma, lưới đè nền xám, Badge group tĩnh, mobile 6 bài", async ({ page }) => {
+test("block blog-05: số đo Figma, lưới đè nền xám, Badge group tĩnh, mobile 6 bài", async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto("/view/blog-05")
   const root = page.locator("[data-slot=blog-library]")
@@ -782,43 +1412,63 @@ test("block blog-05: số đo Figma, lưới đè nền xám, Badge group tĩnh,
   const first = (await root.getByRole("article").first().boundingBox())!
   // Lưới kéo lên đè nền xám 96.
   expect(Math.round(header.y + header.height - first.y)).toBe(96)
-  expect([Math.round(first.width), Math.round(first.height)]).toEqual([392, 457])
+  expect([Math.round(first.width), Math.round(first.height)]).toEqual([
+    392, 457,
+  ])
   await expect(root.getByRole("article")).toHaveCount(9)
-  await expect(root.getByRole("article").first().getByText("8 min read")).toBeVisible()
-  await expect(root.getByRole("article").first().getByRole("button")).toHaveCount(0)
+  await expect(
+    root.getByRole("article").first().getByText("8 min read")
+  ).toBeVisible()
+  await expect(
+    root.getByRole("article").first().getByRole("button")
+  ).toHaveCount(0)
   await root.getByRole("textbox", { name: "Email" }).fill("a@b.co")
   await root.getByRole("button", { name: "Subscribe" }).click()
   await expect(root.getByRole("status")).toHaveText(/Thanks/)
   await page.setViewportSize({ width: 393, height: 852 })
   await page.goto("/view/blog-05")
   expect(Math.round((await root.boundingBox())!.height)).toBe(3494)
-  await expect(root.getByRole("article").filter({ visible: true })).toHaveCount(6)
+  await expect(root.getByRole("article").filter({ visible: true })).toHaveCount(
+    6
+  )
 })
 
-test("block blog-06: số đo Figma, thẻ ngang hai cột, mobile Select thay Tabs", async ({ page }) => {
+test("block blog-06: số đo Figma, thẻ ngang hai cột, mobile Select thay Tabs", async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto("/view/blog-06")
   const root = page.locator("[data-slot=blog-stories]")
   // Figma 1679 (lưới 997, code 4 hàng 213 cách 48 là 996).
   expect(Math.round((await root.boundingBox())!.height)).toBe(1678)
-  expect(Math.round((await root.locator("header").boundingBox())!.height)).toBe(394)
+  expect(Math.round((await root.locator("header").boundingBox())!.height)).toBe(
+    394
+  )
   const cards = root.getByRole("article")
   const a = (await cards.nth(0).boundingBox())!
   const b = (await cards.nth(1).boundingBox())!
-  expect([Math.round(a.width), Math.round(a.height), Math.round(b.x)]).toEqual([604, 213, 736])
+  expect([Math.round(a.width), Math.round(a.height), Math.round(b.x)]).toEqual([
+    604, 213, 736,
+  ])
   await root.getByRole("tab", { name: "Customer Success" }).click()
   await expect(root.getByRole("tabpanel").getByRole("article")).toHaveCount(1)
   await page.setViewportSize({ width: 393, height: 852 })
   await page.goto("/view/blog-06")
   // Figma mobile 3142: mô tả mobile của Figma là đoạn khác dài 5 dòng; code giữ một mô tả (3 dòng), lệch 56.
   expect(Math.round((await root.boundingBox())!.height)).toBe(3086)
-  await expect(root.getByRole("article").filter({ visible: true })).toHaveCount(5)
+  await expect(root.getByRole("article").filter({ visible: true })).toHaveCount(
+    5
+  )
   await root.getByRole("combobox", { name: "Categories" }).click()
   await page.getByRole("option", { name: "Design" }).click()
-  await expect(root.getByRole("tabpanel").getByRole("article").filter({ visible: true })).toHaveCount(3)
+  await expect(
+    root.getByRole("tabpanel").getByRole("article").filter({ visible: true })
+  ).toHaveCount(3)
 })
 
-test("block blog-07: số đo Figma, đầu trang brand, hàng tag, mobile 6 bài", async ({ page }) => {
+test("block blog-07: số đo Figma, đầu trang brand, hàng tag, mobile 6 bài", async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto("/view/blog-07")
   const root = page.locator("[data-slot=blog-brand]")
@@ -826,63 +1476,91 @@ test("block blog-07: số đo Figma, đầu trang brand, hàng tag, mobile 6 bà
   const first = root.getByRole("article").first()
   const fb = (await first.boundingBox())!
   expect([Math.round(fb.width), Math.round(fb.height)]).toEqual([392, 433])
-  await expect(first.getByRole("list", { name: "Tags" }).getByRole("listitem")).toHaveCount(3)
+  await expect(
+    first.getByRole("list", { name: "Tags" }).getByRole("listitem")
+  ).toHaveCount(3)
   await expect(first.getByText("Olivia Rhye • 20 Jan 2027")).toBeVisible()
   await page.setViewportSize({ width: 393, height: 852 })
   await page.goto("/view/blog-07")
   // Figma mobile 3486: đầu trang mobile Figma đệm trên 128 (type khác 64); code 64 (FIGMA_FEEDBACK #92).
   expect(Math.round((await root.boundingBox())!.height)).toBe(3422)
-  await expect(root.getByRole("article").filter({ visible: true })).toHaveCount(6)
+  await expect(root.getByRole("article").filter({ visible: true })).toHaveCount(
+    6
+  )
 })
 
-test("block blog-08: số đo Figma, đầu trang brand, Load more hiện thêm bài", async ({ page }) => {
+test("block blog-08: số đo Figma, đầu trang brand, Load more hiện thêm bài", async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto("/view/blog-08")
   const root = page.locator("[data-slot=blog-load-more]")
   // Figma 2096: tiêu đề "How collaboration makes us better designers" trong Figma xuống 2 dòng (thẻ 429), code vừa 1 dòng (401).
   expect(Math.round((await root.boundingBox())!.height)).toBe(2068)
   const first = (await root.getByRole("article").first().boundingBox())!
-  expect([Math.round(first.width), Math.round(first.height)]).toEqual([392, 401])
+  expect([Math.round(first.width), Math.round(first.height)]).toEqual([
+    392, 401,
+  ])
   await expect(root.getByRole("article")).toHaveCount(9)
   const more = root.getByRole("button", { name: "Load more" })
   expect(Math.round((await more.boundingBox())!.width)).toBe(148)
   await more.click()
   await expect(root.getByRole("article")).toHaveCount(12)
   await expect(root.getByRole("status")).toHaveText("Showing all 12 posts.")
-  await expect(root.getByRole("link", { name: /^Read post.*Running better design critiques/ })).toBeFocused()
+  await expect(
+    root.getByRole("link", {
+      name: /^Read post.*Running better design critiques/,
+    })
+  ).toBeFocused()
   await page.setViewportSize({ width: 393, height: 852 })
   await page.goto("/view/blog-08")
   expect(Math.round((await root.boundingBox())!.height)).toBe(3190)
-  await expect(root.getByRole("article").filter({ visible: true })).toHaveCount(6)
+  await expect(root.getByRole("article").filter({ visible: true })).toHaveCount(
+    6
+  )
   await root.getByRole("button", { name: "Load more" }).click()
-  await expect(root.getByRole("article").filter({ visible: true })).toHaveCount(12)
+  await expect(root.getByRole("article").filter({ visible: true })).toHaveCount(
+    12
+  )
 })
 
-test("block blog-09: số đo Figma, thẻ lớn hai cột, Tabs pill-gray, mobile Select", async ({ page }) => {
+test("block blog-09: số đo Figma, thẻ lớn hai cột, Tabs pill-gray, mobile Select", async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto("/view/blog-09")
   const root = page.locator("[data-slot=blog-library-cards]")
   expect(Math.round((await root.boundingBox())!.height)).toBe(3093)
   const first = (await root.getByRole("article").first().boundingBox())!
-  expect([Math.round(first.width), Math.round(first.height)]).toEqual([604, 543])
+  expect([Math.round(first.width), Math.round(first.height)]).toEqual([
+    604, 543,
+  ])
   await root.getByRole("tab", { name: "Design" }).click()
   await expect(root.getByRole("tabpanel").getByRole("article")).toHaveCount(3)
   await page.setViewportSize({ width: 393, height: 852 })
   await page.goto("/view/blog-09")
   expect(Math.round((await root.boundingBox())!.height)).toBe(3314)
-  await expect(root.getByRole("article").filter({ visible: true })).toHaveCount(6)
+  await expect(root.getByRole("article").filter({ visible: true })).toHaveCount(
+    6
+  )
   await root.getByRole("combobox", { name: "Categories" }).click()
   await page.getByRole("option", { name: "Product" }).click()
-  await expect(root.getByRole("tabpanel").getByRole("article").filter({ visible: true })).toHaveCount(3)
+  await expect(
+    root.getByRole("tabpanel").getByRole("article").filter({ visible: true })
+  ).toHaveCount(3)
 })
 
-test("block blog-10, blog-11: số đo Figma, bài nổi bật lớn, theme brand đè nền", async ({ page }) => {
+test("block blog-10, blog-11: số đo Figma, bài nổi bật lớn, theme brand đè nền", async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto("/view/blog-10")
   const root = page.locator("[data-slot=blog-featured-grid]")
   expect(Math.round((await root.boundingBox())!.height)).toBe(2666)
   const featured = (await root.getByRole("article").first().boundingBox())!
-  expect([Math.round(featured.width), Math.round(featured.height)]).toEqual([1240, 979])
+  expect([Math.round(featured.width), Math.round(featured.height)]).toEqual([
+    1240, 979,
+  ])
   await expect(root.getByRole("article")).toHaveCount(7)
   await page.goto("/view/blog-11")
   expect(Math.round((await root.boundingBox())!.height)).toBe(2664)
@@ -892,39 +1570,58 @@ test("block blog-10, blog-11: số đo Figma, bài nổi bật lớn, theme bran
   await page.setViewportSize({ width: 393, height: 852 })
   await page.goto("/view/blog-10")
   expect(Math.round((await root.boundingBox())!.height)).toBe(3366)
-  await expect(root.getByRole("article").filter({ visible: true })).toHaveCount(6)
+  await expect(root.getByRole("article").filter({ visible: true })).toHaveCount(
+    6
+  )
 })
 
-test("block blog-12: số đo Figma, bài nổi bật, tìm kiếm và Tabs dọc lọc bài", async ({ page }) => {
+test("block blog-12: số đo Figma, bài nổi bật, tìm kiếm và Tabs dọc lọc bài", async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto("/view/blog-12")
   const root = page.locator("[data-slot=blog-featured-sidebar]")
   expect(Math.round((await root.boundingBox())!.height)).toBe(3436)
   const featured = (await root.getByRole("article").first().boundingBox())!
-  expect([Math.round(featured.width), Math.round(featured.height)]).toEqual([1240, 734])
+  expect([Math.round(featured.width), Math.round(featured.height)]).toEqual([
+    1240, 734,
+  ])
   await expect(root.getByRole("tabpanel").getByRole("article")).toHaveCount(8)
   await root.getByRole("tab", { name: "Leadership" }).click()
   await expect(root.getByRole("tabpanel").getByRole("article")).toHaveCount(1)
   await root.getByRole("tab", { name: "View all" }).click()
-  await root.getByRole("searchbox", { name: "Search posts" }).fill("wireframing")
+  await root
+    .getByRole("searchbox", { name: "Search posts" })
+    .fill("wireframing")
   await expect(root.getByRole("tabpanel").getByRole("article")).toHaveCount(1)
   await root.getByRole("tab", { name: "Leadership" }).click()
-  await expect(root.getByRole("tabpanel")).toContainText("No posts match your search.")
+  await expect(root.getByRole("tabpanel")).toContainText(
+    "No posts match your search."
+  )
   await page.setViewportSize({ width: 393, height: 852 })
   await page.goto("/view/blog-12")
-  await expect(root.getByRole("tabpanel").getByRole("article").filter({ visible: true })).toHaveCount(5)
+  await expect(
+    root.getByRole("tabpanel").getByRole("article").filter({ visible: true })
+  ).toHaveCount(5)
   // Figma mobile 3768: instance Tabs dọc ghi đè khe 4, component gốc 8 (FIGMA_FEEDBACK #93).
   expect(Math.round((await root.boundingBox())!.height)).toBe(3792)
 })
 
-test("block blog-13: số đo Figma, bài đầu nổi bật, Tabs dọc và Select mobile cùng lọc", async ({ page }) => {
+test("block blog-13: số đo Figma, bài đầu nổi bật, Tabs dọc và Select mobile cùng lọc", async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto("/view/blog-13")
   const root = page.locator("[data-slot=blog-sidebar-featured]")
   expect(Math.round((await root.boundingBox())!.height)).toBe(3020)
-  const visible = root.getByRole("tabpanel").getByRole("article").filter({ visible: true })
+  const visible = root
+    .getByRole("tabpanel")
+    .getByRole("article")
+    .filter({ visible: true })
   const featured = (await visible.first().boundingBox())!
-  expect([Math.round(featured.width), Math.round(featured.height)]).toEqual([896, 334])
+  expect([Math.round(featured.width), Math.round(featured.height)]).toEqual([
+    896, 334,
+  ])
   await expect(visible).toHaveCount(9)
   await root.getByRole("tab", { name: "Product" }).click()
   await expect(visible).toHaveCount(3)
@@ -937,14 +1634,18 @@ test("block blog-13: số đo Figma, bài đầu nổi bật, Tabs dọc và Sel
   await expect(visible).toHaveCount(1)
 })
 
-test("block blog-14: số đo Figma, bài đầu nổi bật, lưới hai cột, ô đăng ký", async ({ page }) => {
+test("block blog-14: số đo Figma, bài đầu nổi bật, lưới hai cột, ô đăng ký", async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto("/view/blog-14")
   const root = page.locator("[data-slot=blog-two-column]")
   expect(Math.round((await root.boundingBox())!.height)).toBe(3833)
   const visible = root.getByRole("article").filter({ visible: true })
   const featured = (await visible.first().boundingBox())!
-  expect([Math.round(featured.width), Math.round(featured.height)]).toEqual([1240, 424])
+  expect([Math.round(featured.width), Math.round(featured.height)]).toEqual([
+    1240, 424,
+  ])
   await expect(visible).toHaveCount(9)
   await root.getByRole("textbox", { name: "Email" }).fill("linh@example.com")
   await root.getByRole("button", { name: "Get started" }).click()
@@ -955,46 +1656,70 @@ test("block blog-14: số đo Figma, bài đầu nổi bật, lưới hai cột,
   await expect(visible).toHaveCount(6)
 })
 
-test("block blog-15: số đo Figma, phần Recent có hai thẻ ngang, phần All lưới ba cột", async ({ page }) => {
+test("block blog-15: số đo Figma, phần Recent có hai thẻ ngang, phần All lưới ba cột", async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto("/view/blog-15")
   const root = page.locator("[data-slot=blog-recent-all]")
   expect(Math.round((await root.boundingBox())!.height)).toBe(2451)
-  const recent = root.getByRole("region", { name: "Recent blog posts" }).getByRole("article")
+  const recent = root
+    .getByRole("region", { name: "Recent blog posts" })
+    .getByRole("article")
   await expect(recent).toHaveCount(3)
   const side = (await recent.nth(1).boundingBox())!
   expect([Math.round(side.width), Math.round(side.height)]).toEqual([604, 213])
-  await expect(root.getByRole("region", { name: "All blog posts" }).getByRole("article")).toHaveCount(6)
+  await expect(
+    root.getByRole("region", { name: "All blog posts" }).getByRole("article")
+  ).toHaveCount(6)
   await page.setViewportSize({ width: 393, height: 852 })
   await page.goto("/view/blog-15")
   expect(Math.round((await root.boundingBox())!.height)).toBe(3518)
-  await expect(root.getByRole("region", { name: "All blog posts" }).getByRole("article").filter({ visible: true })).toHaveCount(3)
+  await expect(
+    root
+      .getByRole("region", { name: "All blog posts" })
+      .getByRole("article")
+      .filter({ visible: true })
+  ).toHaveCount(3)
 })
 
-test("block blog-16: số đo Figma, tab lọc theo tag, tìm kiếm, Load more chuyển focus", async ({ page }) => {
+test("block blog-16: số đo Figma, tab lọc theo tag, tìm kiếm, Load more chuyển focus", async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto("/view/blog-16")
   const root = page.locator("[data-slot=blog-featured-tabs]")
   expect(Math.round((await root.boundingBox())!.height)).toBe(2225)
-  const grid = root.getByRole("tabpanel").getByRole("article").filter({ visible: true })
+  const grid = root
+    .getByRole("tabpanel")
+    .getByRole("article")
+    .filter({ visible: true })
   await expect(grid).toHaveCount(6)
   await root.getByRole("tab", { name: "Product" }).click()
   await expect(grid).toHaveCount(2)
   await root.getByRole("tab", { name: "View all" }).click()
-  await root.getByRole("searchbox", { name: "Search posts" }).fill("wireframing")
+  await root
+    .getByRole("searchbox", { name: "Search posts" })
+    .fill("wireframing")
   await expect(grid).toHaveCount(1)
   await root.getByRole("searchbox", { name: "Search posts" }).fill("")
   await root.getByRole("button", { name: "Load more" }).click()
   await expect(grid).toHaveCount(8)
   await expect(root.getByRole("status").last()).toHaveText("Showing all posts.")
-  await expect(page.getByRole("link", { name: "Our top 10 Javascript frameworks to use" })).toBeFocused()
+  await expect(
+    page.getByRole("link", { name: "Our top 10 Javascript frameworks to use" })
+  ).toBeFocused()
   await page.setViewportSize({ width: 393, height: 852 })
   await page.goto("/view/blog-16")
   expect(Math.round((await root.boundingBox())!.height)).toBe(3438)
-  await expect(root.getByRole("article").filter({ visible: true })).toHaveCount(6)
+  await expect(root.getByRole("article").filter({ visible: true })).toHaveCount(
+    6
+  )
 })
 
-test("block blog-17: số đo Figma, cột bài 768 giữa trang, thẻ ngang", async ({ page }) => {
+test("block blog-17: số đo Figma, cột bài 768 giữa trang, thẻ ngang", async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto("/view/blog-17")
   const root = page.locator("[data-slot=blog-list-column]")
@@ -1002,43 +1727,67 @@ test("block blog-17: số đo Figma, cột bài 768 giữa trang, thẻ ngang", 
   const cards = root.getByRole("article").filter({ visible: true })
   await expect(cards).toHaveCount(9)
   const first = (await cards.first().boundingBox())!
-  expect([Math.round(first.x), Math.round(first.width), Math.round(first.height)]).toEqual([336, 768, 251])
+  expect([
+    Math.round(first.x),
+    Math.round(first.width),
+    Math.round(first.height),
+  ]).toEqual([336, 768, 251])
   await page.setViewportSize({ width: 393, height: 852 })
   await page.goto("/view/blog-17")
   expect(Math.round((await root.boundingBox())!.height)).toBe(3394)
   await expect(cards).toHaveCount(6)
 })
 
-test("block blog-18: số đo Figma, lưới hai cột, nút View all posts căn phải", async ({ page }) => {
+test("block blog-18: số đo Figma, lưới hai cột, nút View all posts căn phải", async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto("/view/blog-18")
   const root = page.locator("[data-slot=blog-section-grid]")
   expect(Math.round((await root.boundingBox())!.height)).toBe(1611)
   await expect(root.getByRole("article")).toHaveCount(4)
-  const btn = (await root.getByRole("link", { name: "View all posts" }).boundingBox())!
+  const btn = (await root
+    .getByRole("link", { name: "View all posts" })
+    .boundingBox())!
   expect(Math.round(btn.x + btn.width)).toBe(1340)
   await page.setViewportSize({ width: 393, height: 852 })
   await page.goto("/view/blog-18")
   expect(Math.round((await root.boundingBox())!.height)).toBe(2046)
-  expect(Math.round((await root.getByRole("link", { name: "View all posts" }).boundingBox())!.width)).toBe(361)
+  expect(
+    Math.round(
+      (await root.getByRole("link", { name: "View all posts" }).boundingBox())!
+        .width
+    )
+  ).toBe(361)
 })
 
-test("block blog-19: số đo Figma, ba thẻ có tag, nút View all posts ở giữa", async ({ page }) => {
+test("block blog-19: số đo Figma, ba thẻ có tag, nút View all posts ở giữa", async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto("/view/blog-19")
   const root = page.locator("[data-slot=blog-section-centered]")
   expect(Math.round((await root.boundingBox())!.height)).toBe(931)
   await expect(root.getByRole("article")).toHaveCount(3)
   await expect(root.getByRole("heading", { level: 3 })).toHaveCount(3)
-  const btn = (await root.getByRole("link", { name: "View all posts" }).boundingBox())!
+  const btn = (await root
+    .getByRole("link", { name: "View all posts" })
+    .boundingBox())!
   expect(Math.round(btn.x + btn.width / 2)).toBe(720)
   await page.setViewportSize({ width: 393, height: 852 })
   await page.goto("/view/blog-19")
   expect(Math.round((await root.boundingBox())!.height)).toBe(1746)
-  expect(Math.round((await root.getByRole("link", { name: "View all posts" }).boundingBox())!.width)).toBe(361)
+  expect(
+    Math.round(
+      (await root.getByRole("link", { name: "View all posts" }).boundingBox())!
+        .width
+    )
+  ).toBe(361)
 })
 
-test("block blog-20: số đo Figma, thẻ ngang hai cột trên desktop, thẻ dọc trên mobile", async ({ page }) => {
+test("block blog-20: số đo Figma, thẻ ngang hai cột trên desktop, thẻ dọc trên mobile", async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto("/view/blog-20")
   const root = page.locator("[data-slot=blog-section-horizontal]")
@@ -1058,7 +1807,9 @@ for (const [name, slot, desk, mob, card] of [
   ["blog-21", "blog-section-split", 660, 1334, [372, 468, 436]],
   ["blog-22", "blog-section-split-list", 747, 1278, [776, 253, 424]],
 ] as const) {
-  test(`block ${name}: số đo Figma, nút bên trái trên desktop, nút rộng đầy ở cuối trên mobile`, async ({ page }) => {
+  test(`block ${name}: số đo Figma, nút bên trái trên desktop, nút rộng đầy ở cuối trên mobile`, async ({
+    page,
+  }) => {
     await page.setViewportSize({ width: 1440, height: 900 })
     await page.goto(`/view/${name}`)
     const root = page.locator(`[data-slot=${slot}]`)
@@ -1066,14 +1817,19 @@ for (const [name, slot, desk, mob, card] of [
     const cards = root.getByRole("article")
     await expect(cards).toHaveCount(2)
     const c = (await cards.first().boundingBox())!
-    expect([Math.round(c.width), Math.round(c.height)]).toEqual([card[0], card[1]])
+    expect([Math.round(c.width), Math.round(c.height)]).toEqual([
+      card[0],
+      card[1],
+    ])
     const btn = root.getByRole("link", { name: "View all posts" })
     await expect(btn).toHaveCount(1)
     expect(Math.round((await btn.boundingBox())!.x)).toBe(100)
     await page.setViewportSize({ width: 393, height: 852 })
     await page.goto(`/view/${name}`)
     expect(Math.round((await root.boundingBox())!.height)).toBe(mob)
-    expect(Math.round((await cards.first().boundingBox())!.height)).toBe(card[2])
+    expect(Math.round((await cards.first().boundingBox())!.height)).toBe(
+      card[2]
+    )
     await expect(btn).toHaveCount(1)
     const b = (await btn.boundingBox())!
     expect(Math.round(b.width)).toBe(361)
@@ -1085,7 +1841,9 @@ for (const [name, slot, desk, mob, cards] of [
   ["blog-23", "blog-section-carousel", 898, 875, 9],
   ["blog-24", "blog-section-carousel-tags", 866, 847, 4],
 ] as const) {
-  test(`block ${name}: số đo Figma, dải thẻ thẳng mép khung, nút mũi tên cuộn dải`, async ({ page }) => {
+  test(`block ${name}: số đo Figma, dải thẻ thẳng mép khung, nút mũi tên cuộn dải`, async ({
+    page,
+  }) => {
     await page.setViewportSize({ width: 1440, height: 900 })
     await page.goto(`/view/${name}`)
     const root = page.locator(`[data-slot=${slot}]`)
@@ -1099,32 +1857,58 @@ for (const [name, slot, desk, mob, cards] of [
     await expect(prev).toHaveAttribute("aria-disabled", "true")
     expect(Math.round((await next.boundingBox())!.width)).toBe(56)
     await next.click()
-    await expect.poll(async () => Math.round((await items.first().boundingBox())!.x)).toBeLessThan(0)
+    await expect
+      .poll(async () => Math.round((await items.first().boundingBox())!.x))
+      .toBeLessThan(0)
     await expect(prev).not.toHaveAttribute("aria-disabled", "true")
     await page.setViewportSize({ width: 393, height: 852 })
     await page.goto(`/view/${name}`)
     expect(Math.round((await root.boundingBox())!.height)).toBe(mob)
     expect(Math.round((await items.first().boundingBox())!.width)).toBe(320)
-    expect(Math.round((await root.getByRole("link", { name: "View all posts" }).boundingBox())!.width)).toBe(361)
-    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(393)
+    expect(
+      Math.round(
+        (await root
+          .getByRole("link", { name: "View all posts" })
+          .boundingBox())!.width
+      )
+    ).toBe(361)
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth)
+    ).toBe(393)
   })
 }
 
-test("block blog-post-01: số đo Figma từng khối thân bài, h1 duy nhất, nút Copy link chép địa chỉ", async ({ page, context }) => {
+test("block blog-post-01: số đo Figma từng khối thân bài, h1 duy nhất, nút Copy link chép địa chỉ", async ({
+  page,
+  context,
+}) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"])
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto("/view/blog-post-01")
   const root = page.locator("[data-slot=blog-post-large-image]")
   expect(Math.round((await root.boundingBox())!.height)).toBe(5401)
-  expect(Math.round((await root.locator("header").boundingBox())!.height)).toBe(1145)
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("UX review presentations")
+  expect(Math.round((await root.locator("header").boundingBox())!.height)).toBe(
+    1145
+  )
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "UX review presentations"
+  )
   await expect(root.getByRole("heading", { level: 2 })).toHaveCount(4)
-  const blocks = await root.locator(".max-w-\\[672px\\] > *").evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().height)))
-  expect(blocks).toEqual([58, 224, 580, 112, 296, 364, 80, 224, 80, 252, 1028, 252, 538, 72])
+  const blocks = await root
+    .locator(".max-w-\\[672px\\] > *")
+    .evaluateAll((els) =>
+      els.map((e) => Math.round(e.getBoundingClientRect().height))
+    )
+  expect(blocks).toEqual([
+    58, 224, 580, 112, 296, 364, 80, 224, 80, 252, 1028, 252, 538, 72,
+  ])
   await root.getByRole("button", { name: "Copy link" }).click()
   await expect(root.getByRole("button", { name: "Copied" })).toBeVisible()
-  expect(await page.evaluate(() => navigator.clipboard.readText())).toContain("/view/blog-post-01")
-  for (const name of ["Share on X", "Share on Facebook", "Share on LinkedIn"]) await expect(root.getByRole("button", { name })).toBeVisible()
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toContain(
+    "/view/blog-post-01"
+  )
+  for (const name of ["Share on X", "Share on Facebook", "Share on LinkedIn"])
+    await expect(root.getByRole("button", { name })).toBeVisible()
   await page.setViewportSize({ width: 393, height: 852 })
   await page.goto("/view/blog-post-01")
   expect(Math.round((await root.boundingBox())!.height)).toBe(5265)
@@ -1132,91 +1916,232 @@ test("block blog-post-01: số đo Figma từng khối thân bài, h1 duy nhất
 
 // Trang bài viết blog (Figma Blog post page header): chiều cao trang, đầu trang và từng khối thân bài khớp Figma desktop;
 // mobile lệch FB-94 (khung nổi bật mobile trong Figma giãn đoạn 18).
-const BLOG_POSTS: { name: string; slot: string; desk: number; header: number; blocks: number[]; mob: number }[] = [
-  { name: "blog-post-02", slot: "blog-post-gallery", desk: 5364, header: 1244, blocks: [58, 224, 1028, 272, 364, 80, 224, 80, 252, 580, 252, 538, 72], mob: 5152 },
-  { name: "blog-post-03", slot: "blog-post-centered", desk: 5194, header: 1076, blocks: [120, 32, 98, 224, 804, 310, 364, 80, 224, 80, 252, 580, 252, 538, 64], mob: 5135 },
-  { name: "blog-post-04", slot: "blog-post-simple", desk: 2722, header: 472, blocks: [224, 98, 364, 98, 364, 80, 84, 80, 84, 80, 84, 98, 84, 80, 252], mob: 3384 },
-  { name: "blog-post-05", slot: "blog-post-sidebar", desk: 4411, header: 1189, blocks: [58, 224, 580, 112, 320, 364, 80, 224, 80, 252, 580, 252], mob: 4499 },
-  { name: "blog-post-06", slot: "blog-post-split", desk: 4872, header: 720, blocks: [120, 32, 98, 224, 804, 248, 364, 80, 224, 80, 252, 580, 252, 538, 64], mob: 4992 },
-  { name: "blog-post-07", slot: "blog-post-story", desk: 4888, header: 800, blocks: [120, 32, 98, 224, 580, 112, 296, 364, 80, 224, 80, 252, 580, 252, 538, 64], mob: 5208 },
-  { name: "blog-post-08", slot: "blog-post-split-framed", desk: 4456, header: 720, blocks: [58, 224, 580, 248, 364, 80, 224, 80, 252, 580, 252, 538, 64], mob: 4888 },
-  { name: "blog-post-09", slot: "blog-post-toc", desk: 5238, header: 800, blocks: [120, 32, 98, 224, 580, 112, 358, 364, 80, 224, 80, 252, 1028, 252, 538, 0], mob: 5466 },
-  { name: "blog-post-10", slot: "blog-post-sticky-image", desk: 4936, header: 480, blocks: [150, 32, 98, 280, 524, 112, 358, 420, 80, 280, 80, 308, 524, 280, 594, 48], mob: 5166 },
-  { name: "blog-post-11", slot: "blog-post-featured", desk: 5328, header: 880, blocks: [120, 32, 98, 224, 580, 112, 320, 364, 80, 224, 80, 252, 1028, 252, 538, 48], mob: 5592 },
-  { name: "blog-post-12", slot: "blog-post-brand", desk: 5673, header: 516, blocks: [120, 32, 98, 224, 1028, 248, 364, 80, 224, 80, 252, 804, 252, 538, 64], mob: 5293 },
+const BLOG_POSTS: {
+  name: string
+  slot: string
+  desk: number
+  header: number
+  blocks: number[]
+  mob: number
+}[] = [
+  {
+    name: "blog-post-02",
+    slot: "blog-post-gallery",
+    desk: 5364,
+    header: 1244,
+    blocks: [58, 224, 1028, 272, 364, 80, 224, 80, 252, 580, 252, 538, 72],
+    mob: 5152,
+  },
+  {
+    name: "blog-post-03",
+    slot: "blog-post-centered",
+    desk: 5194,
+    header: 1076,
+    blocks: [
+      120, 32, 98, 224, 804, 310, 364, 80, 224, 80, 252, 580, 252, 538, 64,
+    ],
+    mob: 5135,
+  },
+  {
+    name: "blog-post-04",
+    slot: "blog-post-simple",
+    desk: 2722,
+    header: 472,
+    blocks: [224, 98, 364, 98, 364, 80, 84, 80, 84, 80, 84, 98, 84, 80, 252],
+    mob: 3384,
+  },
+  {
+    name: "blog-post-05",
+    slot: "blog-post-sidebar",
+    desk: 4411,
+    header: 1189,
+    blocks: [58, 224, 580, 112, 320, 364, 80, 224, 80, 252, 580, 252],
+    mob: 4499,
+  },
+  {
+    name: "blog-post-06",
+    slot: "blog-post-split",
+    desk: 4872,
+    header: 720,
+    blocks: [
+      120, 32, 98, 224, 804, 248, 364, 80, 224, 80, 252, 580, 252, 538, 64,
+    ],
+    mob: 4992,
+  },
+  {
+    name: "blog-post-07",
+    slot: "blog-post-story",
+    desk: 4888,
+    header: 800,
+    blocks: [
+      120, 32, 98, 224, 580, 112, 296, 364, 80, 224, 80, 252, 580, 252, 538, 64,
+    ],
+    mob: 5208,
+  },
+  {
+    name: "blog-post-08",
+    slot: "blog-post-split-framed",
+    desk: 4456,
+    header: 720,
+    blocks: [58, 224, 580, 248, 364, 80, 224, 80, 252, 580, 252, 538, 64],
+    mob: 4888,
+  },
+  {
+    name: "blog-post-09",
+    slot: "blog-post-toc",
+    desk: 5238,
+    header: 800,
+    blocks: [
+      120, 32, 98, 224, 580, 112, 358, 364, 80, 224, 80, 252, 1028, 252, 538, 0,
+    ],
+    mob: 5466,
+  },
+  {
+    name: "blog-post-10",
+    slot: "blog-post-sticky-image",
+    desk: 4936,
+    header: 480,
+    blocks: [
+      150, 32, 98, 280, 524, 112, 358, 420, 80, 280, 80, 308, 524, 280, 594, 48,
+    ],
+    mob: 5166,
+  },
+  {
+    name: "blog-post-11",
+    slot: "blog-post-featured",
+    desk: 5328,
+    header: 880,
+    blocks: [
+      120, 32, 98, 224, 580, 112, 320, 364, 80, 224, 80, 252, 1028, 252, 538,
+      48,
+    ],
+    mob: 5592,
+  },
+  {
+    name: "blog-post-12",
+    slot: "blog-post-brand",
+    desk: 5673,
+    header: 516,
+    blocks: [
+      120, 32, 98, 224, 1028, 248, 364, 80, 224, 80, 252, 804, 252, 538, 64,
+    ],
+    mob: 5293,
+  },
   // blog-post:next
 ]
 
 for (const bp of BLOG_POSTS) {
-  test(`block ${bp.name}: số đo Figma đầu trang và từng khối thân bài, một h1`, async ({ page }) => {
+  test(`block ${bp.name}: số đo Figma đầu trang và từng khối thân bài, một h1`, async ({
+    page,
+  }) => {
     await page.setViewportSize({ width: 1440, height: 900 })
     await page.goto(`/view/${bp.name}`)
     const root = page.locator(`[data-slot=${bp.slot}]`)
     expect(Math.round((await root.boundingBox())!.height)).toBe(bp.desk)
-    expect(Math.round((await root.locator("header").first().boundingBox())!.height)).toBe(bp.header)
+    expect(
+      Math.round((await root.locator("header").first().boundingBox())!.height)
+    ).toBe(bp.header)
     await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1)
-    const blocks = await root.locator(".max-w-\\[672px\\] > *").evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().height)))
+    const blocks = await root
+      .locator(".max-w-\\[672px\\] > *")
+      .evaluateAll((els) =>
+        els.map((e) => Math.round(e.getBoundingClientRect().height))
+      )
     expect(blocks).toEqual(bp.blocks)
     await page.setViewportSize({ width: 393, height: 852 })
     await page.goto(`/view/${bp.name}`)
     expect(Math.round((await root.boundingBox())!.height)).toBe(bp.mob)
-    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(393)
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth)
+    ).toBe(393)
   })
 }
 
-test("block blog-post-04: Tabs đổi giữa toàn văn và tóm tắt", async ({ page }) => {
+test("block blog-post-04: Tabs đổi giữa toàn văn và tóm tắt", async ({
+  page,
+}) => {
   await page.goto("/view/blog-post-04")
   const summary = page.getByRole("tab", { name: "Summary" })
   await summary.click()
   await expect(summary).toHaveAttribute("aria-selected", "true")
-  await expect(page.getByRole("tabpanel")).toContainText("We never sell your personal data")
+  await expect(page.getByRole("tabpanel")).toContainText(
+    "We never sell your personal data"
+  )
 })
 
-test("block blog-post-05: thẻ bản tin gửi được, cột phụ nằm bên phải ở desktop", async ({ page }) => {
+test("block blog-post-05: thẻ bản tin gửi được, cột phụ nằm bên phải ở desktop", async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto("/view/blog-post-05")
   const aside = page.getByRole("complementary", { name: "Newsletter" })
   expect(Math.round((await aside.boundingBox())!.width)).toBe(384)
   await aside.getByRole("textbox", { name: "Email" }).fill("a@b.co")
   await aside.getByRole("button", { name: "Subscribe" }).click()
-  await expect(aside.getByRole("status")).toContainText("Thanks for subscribing")
+  await expect(aside.getByRole("status")).toContainText(
+    "Thanks for subscribing"
+  )
 })
 
-test("block blog-post-09: mục lục trỏ tới từng h2, thanh bên chỉ hiện từ desktop", async ({ page }) => {
+test("block blog-post-09: mục lục trỏ tới từng h2, thanh bên chỉ hiện từ desktop", async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto("/view/blog-post-09")
   const toc = page.getByRole("navigation", { name: "Table of contents" })
   const links = toc.getByRole("link")
   await expect(links).toHaveCount(4)
-  for (const href of await links.evaluateAll((els) => els.map((e) => e.getAttribute("href")))) {
+  for (const href of await links.evaluateAll((els) =>
+    els.map((e) => e.getAttribute("href"))
+  )) {
     await expect(page.locator(`h2${href}`)).toHaveCount(1)
   }
-  expect(Math.round((await page.getByRole("complementary", { name: "Article details" }).boundingBox())!.width)).toBe(280)
+  expect(
+    Math.round(
+      (await page
+        .getByRole("complementary", { name: "Article details" })
+        .boundingBox())!.width
+    )
+  ).toBe(280)
   await page.setViewportSize({ width: 393, height: 900 })
   await expect(toc).toBeHidden()
-  await expect(page.getByRole("heading", { name: "Contributors" })).toBeVisible()
+  await expect(
+    page.getByRole("heading", { name: "Contributors" })
+  ).toBeVisible()
 })
 
-test("block blog-post-11: mục lục trỏ tới từng h2, mũi tên vẽ tay chỉ hiện từ desktop", async ({ page }) => {
+test("block blog-post-11: mục lục trỏ tới từng h2, mũi tên vẽ tay chỉ hiện từ desktop", async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto("/view/blog-post-11")
-  const links = page.getByRole("navigation", { name: "Table of contents" }).getByRole("link")
+  const links = page
+    .getByRole("navigation", { name: "Table of contents" })
+    .getByRole("link")
   await expect(links).toHaveCount(4)
-  for (const href of await links.evaluateAll((els) => els.map((e) => e.getAttribute("href")))) {
+  for (const href of await links.evaluateAll((els) =>
+    els.map((e) => e.getAttribute("href"))
+  )) {
     await expect(page.locator(`h2${href}`)).toHaveCount(1)
   }
-  const arrow = page.locator("[data-slot=blog-post-featured] header svg[viewBox=\"0 0 201.9 141.289\"]")
+  const arrow = page.locator(
+    '[data-slot=blog-post-featured] header svg[viewBox="0 0 201.9 141.289"]'
+  )
   await expect(arrow).toBeVisible()
   await page.setViewportSize({ width: 393, height: 900 })
   await expect(arrow).toBeHidden()
 })
 
-test("block blog-post-10: ảnh dính bên trái từ desktop, nằm giữa chữ và thân bài trên mobile", async ({ page }) => {
+test("block blog-post-10: ảnh dính bên trái từ desktop, nằm giữa chữ và thân bài trên mobile", async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto("/view/blog-post-10")
   const root = page.locator("[data-slot=blog-post-sticky-image]")
   const img = root.locator("div.bg-tertiary").first()
-  expect((await img.boundingBox())!.x).toBeLessThan((await root.locator("h1").boundingBox())!.x)
+  expect((await img.boundingBox())!.x).toBeLessThan(
+    (await root.locator("h1").boundingBox())!.x
+  )
   await expect(img).toHaveCSS("position", "sticky")
   await page.setViewportSize({ width: 393, height: 900 })
   const h1 = (await root.locator("h1").boundingBox())!.y
@@ -1226,15 +2151,22 @@ test("block blog-post-10: ảnh dính bên trái từ desktop, nằm giữa ch�
 for (const [name, slot, desk, mob] of [
   ["faq-02", "faq-cards", 938, 960],
   ["faq-03", "faq-split", 596, 826],
+  ["faq-04", "faq-split-cards", 804, 1010],
 ] as const) {
-  test(`block ${name}: cao khớp Figma, mục đầu mở sẵn, bấm câu khác thì mở`, async ({ page }) => {
+  test(`block ${name}: cao khớp Figma, mục đầu mở sẵn, bấm câu khác thì mở`, async ({
+    page,
+  }) => {
     await page.setViewportSize({ width: 1440, height: 900 })
     await page.goto(`/view/${name}`)
     const root = page.locator(`[data-slot=${slot}]`).first()
     expect(Math.round((await root.boundingBox())!.height)).toBe(desk)
-    const first = root.getByRole("button", { name: "Is there a free trial available?" })
+    const first = root.getByRole("button", {
+      name: "Is there a free trial available?",
+    })
     await expect(first).toHaveAttribute("aria-expanded", "true")
-    const second = root.getByRole("button", { name: "Can I change my plan later?" })
+    const second = root.getByRole("button", {
+      name: "Can I change my plan later?",
+    })
     await second.click()
     await expect(second).toHaveAttribute("aria-expanded", "true")
     await page.setViewportSize({ width: 393, height: 900 })
@@ -1243,10 +2175,63 @@ for (const [name, slot, desk, mob] of [
   })
 }
 
-test("block faq-02: mục đang mở có nền, mục đóng không nền", async ({ page }) => {
+// faq-05: lưới hỏi đáp thấp hơn Figma 24 vì mục 4 của Figma chép lại câu trả lời dài của mục 1 (FB-95); code dùng câu trả lời đúng.
+for (const [name, slot, desk, mob, cols] of [
+  ["faq-05", "faq-grid", 910, 1580, 3],
+  ["faq-06", "faq-icon-grid-centered", 1120, 1834, 3],
+  ["faq-07", "faq-icon-grid", 974, 1772, 3],
+  ["faq-08", "faq-icon-list-image", 992, 1360, 1],
+] as const) {
+  test(`block ${name}: cao khớp Figma, ${cols} cột ở desktop, một cột ở mobile`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.goto(`/view/${name}`)
+    const root = page.locator(`[data-slot=${slot}]`).first()
+    expect(Math.round((await root.boundingBox())!.height)).toBe(desk)
+    const dts = root.locator("dt, li h3")
+    const tops = await dts.evaluateAll((els) =>
+      els.map((e) => Math.round(e.getBoundingClientRect().top))
+    )
+    expect(tops.filter((t) => t === tops[0]).length).toBe(cols)
+    await page.setViewportSize({ width: 393, height: 900 })
+    await page.reload()
+    expect(Math.round((await root.boundingBox())!.height)).toBe(mob)
+    const tops2 = await dts.evaluateAll((els) =>
+      els.map((e) => Math.round(e.getBoundingClientRect().top))
+    )
+    expect(new Set(tops2).size).toBe(tops2.length)
+  })
+}
+
+test("block faq-08: ảnh nằm bên phải danh sách ở desktop, xuống dưới ở mobile", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto("/view/faq-08")
+  const root = page.locator("[data-slot=faq-icon-list-image]").first()
+  const img = root.locator("div.bg-tertiary")
+  const list = root.locator("ul")
+  expect((await img.boundingBox())!.x).toBeGreaterThan(
+    (await list.boundingBox())!.x + 500
+  )
+  expect(Math.round((await img.boundingBox())!.height)).toBe(560)
+  await page.setViewportSize({ width: 393, height: 900 })
+  const l = (await list.boundingBox())!
+  expect((await img.boundingBox())!.y).toBeGreaterThan(l.y + l.height)
+})
+
+test("block faq-02: mục đang mở có nền, mục đóng không nền", async ({
+  page,
+}) => {
   await page.goto("/view/faq-02")
-  const items = page.locator("[data-slot=faq-cards]").first().locator("h3").locator("..")
-  const bg = (i: number) => items.nth(i).evaluate((e) => getComputedStyle(e).backgroundColor)
+  const items = page
+    .locator("[data-slot=faq-cards]")
+    .first()
+    .locator("h3")
+    .locator("..")
+  const bg = (i: number) =>
+    items.nth(i).evaluate((e) => getComputedStyle(e).backgroundColor)
   expect(await bg(0)).not.toBe("rgba(0, 0, 0, 0)")
   expect(await bg(1)).toBe("rgba(0, 0, 0, 0)")
 })

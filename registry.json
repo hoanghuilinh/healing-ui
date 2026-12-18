@@ -4694,6 +4694,137 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "faq-04",
+      "type": "registry:block",
+      "title": "FAQ: split cards",
+      "description": "FAQ section with the heading on the left and card-style accordion items on the right, default and brand themes.",
+      "dependencies": [
+        "@base-ui/react",
+        "@healing-icons/react"
+      ],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#faq-04",
+      "files": [
+        {
+          "path": "registry/healing/blocks/faq-04/page.tsx",
+          "type": "registry:page",
+          "target": "app/faq-04/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/faq-04/components/faq-split-cards.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "faq-05",
+      "type": "registry:block",
+      "title": "FAQ: grid",
+      "description": "FAQ section with a three-column grid of always-open answers and a horizontal contact card, default and brand themes.",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/link"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#faq-05",
+      "files": [
+        {
+          "path": "registry/healing/blocks/faq-05/page.tsx",
+          "type": "registry:page",
+          "target": "app/faq-05/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/faq-05/components/faq-grid.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "faq-06",
+      "type": "registry:block",
+      "title": "FAQ: icon grid centered",
+      "description": "Centered FAQ section with a three-column grid of featured-icon answers and a contact card with avatars, default and brand themes.",
+      "dependencies": [
+        "@healing-icons/react"
+      ],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/avatar",
+        "@healing/button",
+        "@healing/featured-icon"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#faq-06",
+      "files": [
+        {
+          "path": "registry/healing/blocks/faq-06/page.tsx",
+          "type": "registry:page",
+          "target": "app/faq-06/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/faq-06/components/faq-icon-grid-centered.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "faq-07",
+      "type": "registry:block",
+      "title": "FAQ: icon grid",
+      "description": "FAQ section with a left-aligned three-column grid of featured-icon answers and a horizontal contact card, default and brand themes.",
+      "dependencies": [
+        "@healing-icons/react"
+      ],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/featured-icon"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#faq-07",
+      "files": [
+        {
+          "path": "registry/healing/blocks/faq-07/page.tsx",
+          "type": "registry:page",
+          "target": "app/faq-07/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/faq-07/components/faq-icon-grid.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "faq-08",
+      "type": "registry:block",
+      "title": "FAQ: icon list with image",
+      "description": "FAQ section with a featured-icon list beside an image, default and brand themes.",
+      "dependencies": [
+        "@healing-icons/react"
+      ],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/featured-icon"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#faq-08",
+      "files": [
+        {
+          "path": "registry/healing/blocks/faq-08/page.tsx",
+          "type": "registry:page",
+          "target": "app/faq-08/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/faq-08/components/faq-icon-list-image.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }
