@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 18/12/2026
 
+- **Blocks**: `faq-02` (hỏi đáp dạng thẻ), `faq-03` (hỏi đáp hai cột). Registry: bổ sung "dependencies" còn thiếu cho 45 mục; check:rules thêm module `registry-deps`.
 - **Blocks**: `blog-post-10` (bài viết ảnh dính bên trái), `blog-post-11` (bài viết có mũi tên vẽ tay và mục lục), `blog-post-12` (bài viết đầu trang nền brand). Blog post page header đủ 12 type.
 - **Blocks**: `blog-post-08` (bài viết ảnh đứng trên nền xám), `blog-post-09` (bài viết có thanh bên mục lục).
 - **Blocks**: `blog-post-06` (bài viết đầu trang chia đôi chữ và ảnh), `blog-post-07` (bài viết dạng du ký, ảnh bên trái).

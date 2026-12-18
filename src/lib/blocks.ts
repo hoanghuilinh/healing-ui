@@ -658,6 +658,22 @@ export const BLOCKS: readonly Block[] = [
     figma: "1429:223052",
     files: ["registry/healing/blocks/blog-post-12/page.tsx", "registry/healing/blocks/blog-post-12/components/blog-post-brand.tsx"],
   },
+  {
+    name: "faq-02",
+    title: "FAQ: cards",
+    description: "Section hỏi đáp dạng thẻ: icon bên trái, mục đang mở có nền; hai theme default và brand.",
+    category: "marketing",
+    figma: "1360:3709",
+    files: ["registry/healing/blocks/faq-02/page.tsx", "registry/healing/blocks/faq-02/components/faq-cards.tsx"],
+  },
+  {
+    name: "faq-03",
+    title: "FAQ: split",
+    description: "Section hỏi đáp hai cột: chữ bên trái, danh sách hỏi đáp bên phải; hai theme default và brand.",
+    category: "marketing",
+    figma: "1360:3707",
+    files: ["registry/healing/blocks/faq-03/page.tsx", "registry/healing/blocks/faq-03/components/faq-split.tsx"],
+  },
 ]
 
 /** Trang xem riêng của mọi block (test a11y, ảnh chụp). */

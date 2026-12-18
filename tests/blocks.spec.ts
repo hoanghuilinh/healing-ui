@@ -1222,3 +1222,31 @@ test("block blog-post-10: ảnh dính bên trái từ desktop, nằm giữa ch�
   const h1 = (await root.locator("h1").boundingBox())!.y
   expect((await img.boundingBox())!.y).toBeGreaterThan(h1)
 })
+
+for (const [name, slot, desk, mob] of [
+  ["faq-02", "faq-cards", 938, 960],
+  ["faq-03", "faq-split", 596, 826],
+] as const) {
+  test(`block ${name}: cao khớp Figma, mục đầu mở sẵn, bấm câu khác thì mở`, async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.goto(`/view/${name}`)
+    const root = page.locator(`[data-slot=${slot}]`).first()
+    expect(Math.round((await root.boundingBox())!.height)).toBe(desk)
+    const first = root.getByRole("button", { name: "Is there a free trial available?" })
+    await expect(first).toHaveAttribute("aria-expanded", "true")
+    const second = root.getByRole("button", { name: "Can I change my plan later?" })
+    await second.click()
+    await expect(second).toHaveAttribute("aria-expanded", "true")
+    await page.setViewportSize({ width: 393, height: 900 })
+    await page.reload()
+    expect(Math.round((await root.boundingBox())!.height)).toBe(mob)
+  })
+}
+
+test("block faq-02: mục đang mở có nền, mục đóng không nền", async ({ page }) => {
+  await page.goto("/view/faq-02")
+  const items = page.locator("[data-slot=faq-cards]").first().locator("h3").locator("..")
+  const bg = (i: number) => items.nth(i).evaluate((e) => getComputedStyle(e).backgroundColor)
+  expect(await bg(0)).not.toBe("rgba(0, 0, 0, 0)")
+  expect(await bg(1)).toBe("rgba(0, 0, 0, 0)")
+})
