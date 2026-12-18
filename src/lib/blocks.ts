@@ -994,6 +994,38 @@ export const BLOCKS: readonly Block[] = [
     figma: "1497:249247",
     files: ["registry/healing/blocks/team-08/page.tsx", "registry/healing/blocks/team-08/components/team-carousel.tsx"],
   },
+  {
+    name: "team-09",
+    title: "Team glass cards",
+    description: "Lưới 3 cột thẻ ảnh có khung tên kính mờ nổi, đầu trang căn giữa có hai nút.",
+    category: "marketing",
+    figma: "1497:249247",
+    files: ["registry/healing/blocks/team-09/page.tsx", "registry/healing/blocks/team-09/components/team-glass-cards.tsx"],
+  },
+  {
+    name: "team-10",
+    title: "Team glass grid",
+    description: "Lưới 3 cột thẻ ảnh có khung tên kính mờ sát mép, đầu trang chữ trái.",
+    category: "marketing",
+    figma: "1497:249247",
+    files: ["registry/healing/blocks/team-10/page.tsx", "registry/healing/blocks/team-10/components/team-glass-grid.tsx"],
+  },
+  {
+    name: "team-11",
+    title: "Team glass split",
+    description: "Đầu trang cột trái, lưới 2 cột 4 thẻ ảnh kính mờ bên phải.",
+    category: "marketing",
+    figma: "1497:249247",
+    files: ["registry/healing/blocks/team-11/page.tsx", "registry/healing/blocks/team-11/components/team-glass-split.tsx"],
+  },
+  {
+    name: "team-12",
+    title: "Team glass carousel",
+    description: "Dải thẻ ảnh kính mờ cuộn ngang, nút mũi tên cuộn từng thẻ.",
+    category: "marketing",
+    figma: "1497:249247",
+    files: ["registry/healing/blocks/team-12/page.tsx", "registry/healing/blocks/team-12/components/team-glass-carousel.tsx"],
+  },
 ]
 
 /** Trang xem riêng của mọi block (test a11y, ảnh chụp). */

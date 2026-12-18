@@ -4055,6 +4055,114 @@
       ]
     },
     {
+      "name": "team-09",
+      "type": "registry:block",
+      "title": "Team glass cards",
+      "description": "Three-column grid of photo cards with a floating frosted name panel and a centered header.",
+      "dependencies": [
+        "@healing-icons/react"
+      ],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/social-button"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#team-09",
+      "files": [
+        {
+          "path": "registry/healing/blocks/team-09/page.tsx",
+          "type": "registry:page",
+          "target": "app/team-09/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/team-09/components/team-glass-cards.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "team-10",
+      "type": "registry:block",
+      "title": "Team glass grid",
+      "description": "Three-column grid of photo cards with a full-width frosted name panel and a left-aligned header.",
+      "dependencies": [
+        "@healing-icons/react"
+      ],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/social-button"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#team-10",
+      "files": [
+        {
+          "path": "registry/healing/blocks/team-10/page.tsx",
+          "type": "registry:page",
+          "target": "app/team-10/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/team-10/components/team-glass-grid.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "team-11",
+      "type": "registry:block",
+      "title": "Team glass split",
+      "description": "Header column on the left with a two-column grid of four frosted photo cards.",
+      "dependencies": [
+        "@healing-icons/react"
+      ],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/social-button"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#team-11",
+      "files": [
+        {
+          "path": "registry/healing/blocks/team-11/page.tsx",
+          "type": "registry:page",
+          "target": "app/team-11/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/team-11/components/team-glass-split.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "team-12",
+      "type": "registry:block",
+      "title": "Team glass carousel",
+      "description": "Horizontally scrolling frosted photo cards with arrow buttons.",
+      "dependencies": [
+        "@healing-icons/react"
+      ],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/social-button"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#team-12",
+      "files": [
+        {
+          "path": "registry/healing/blocks/team-12/page.tsx",
+          "type": "registry:page",
+          "target": "app/team-12/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/team-12/components/team-glass-carousel.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "blog-01",
       "type": "registry:block",
       "title": "Blog 01",

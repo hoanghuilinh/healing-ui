@@ -1,0 +1,215 @@
+import * as React from "react"
+import { ArrowUpRightIcon } from "@healing-icons/react"
+
+import { cn } from "@/registry/healing/lib/utils"
+import { Button } from "@/registry/healing/ui/button"
+import { SocialLogo } from "@/registry/healing/ui/social-button"
+
+// Block team-11 (Figma Team section 1497:249247, type image-glass-03): desktop hai cột cách 64: trái rộng 360 (dòng phụ, tiêu đề Display md,
+// mô tả Text xl, cách 32 hai nút xl "About us", "Open positions"), phải lưới 2 cột cách 32 gồm 4 thẻ 3:4 (392x523). Dưới desktop xếp dọc cách
+// 48 (tablet 64), lưới 2 cột (mobile 1 cột cách 24, thẻ cao 444).
+// Thẻ thành viên (Figma Team member image-glass-floating): ảnh nền (ô bg-primary-solid, thay bằng ảnh thật), khung tên ở đáy: lớp chuyển tối,
+// đệm trên 96 (mobile 64), lề 16 (mobile 12); thẻ nền đen 60% viền trong trắng 30% mờ nền 24, bo 12, đệm 20, đáy 24 (mobile đệm ngang 16), cách 16:
+// tên Text xl Semibold là liên kết có mũi tên chéo (Figma Heading and icon), chức danh Text md Semibold, giới thiệu Text md (mobile Text sm)
+// cách 2; logo mạng xã hội 20 trắng cách 20. Chữ trắng.
+
+type Social = "x" | "linkedin" | "dribbble"
+
+type TeamMember = {
+  name: string
+  role: string
+  bio: string
+  href: string
+  socials?: Partial<Record<Social, string>>
+}
+
+const ALL_SOCIALS = { x: "#", linkedin: "#", dribbble: "#" }
+
+// Tiểu sử mẫu dùng tên công ty hư cấu (Figma ghi tên công ty thật, FB-99).
+const MEMBERS: TeamMember[] = [
+  {
+    name: "Alisa Hester",
+    role: "Founder & CEO",
+    bio: "Former co-founder of Hourglass. Early staff at Layers and Catalog.",
+    href: "#alisa-hester",
+    socials: ALL_SOCIALS,
+  },
+  {
+    name: "Rich Wilson",
+    role: "Engineering Manager",
+    bio: "Lead engineering teams at Sisyphus, Quotient, and Capsule.",
+    href: "#rich-wilson",
+    socials: ALL_SOCIALS,
+  },
+  {
+    name: "Annie Stanley",
+    role: "Product Manager",
+    bio: "Former PM for Layers, Warpspeed, Railspeed, and Quixotic.",
+    href: "#annie-stanley",
+    socials: ALL_SOCIALS,
+  },
+  {
+    name: "Johnny Bell",
+    role: "Frontend Developer",
+    bio: "Former frontend dev for Catalog, GlobalBank, and Railspeed.",
+    href: "#johnny-bell",
+    socials: ALL_SOCIALS,
+  },
+  {
+    name: "Mia Ward",
+    role: "Backend Developer",
+    bio: "Lead backend dev at Quotient. Former Capsule and Goodwell.",
+    href: "#mia-ward",
+    socials: ALL_SOCIALS,
+  },
+  {
+    name: "Archie Young",
+    role: "Product Designer",
+    bio: "Founding design team at Layers. Former Ikigai Labs and Hourglass.",
+    href: "#archie-young",
+    socials: ALL_SOCIALS,
+  },
+]
+
+const LINKEDIN =
+  "M22.2234 0H1.77187C0.792187 0 0 0.773438 0 1.72969V22.2656C0 23.2219 0.792187 24 1.77187 24H22.2234C23.2031 24 24 23.2219 24 22.2703V1.72969C24 0.773438 23.2031 0 22.2234 0ZM7.12031 20.4516H3.55781V8.99531H7.12031V20.4516ZM5.33906 7.43438C4.19531 7.43438 3.27188 6.51094 3.27188 5.37187C3.27188 4.23281 4.19531 3.30937 5.33906 3.30937C6.47813 3.30937 7.40156 4.23281 7.40156 5.37187C7.40156 6.50625 6.47813 7.43438 5.33906 7.43438ZM20.4516 20.4516H16.8937V14.8828C16.8937 13.5562 16.8703 11.8453 15.0422 11.8453C13.1906 11.8453 12.9094 13.2937 12.9094 14.7891V20.4516H9.35625V8.99531H12.7687V10.5609H12.8156C13.2891 9.66094 14.4516 8.70938 16.1813 8.70938C19.7859 8.70938 20.4516 11.0813 20.4516 14.1656V20.4516V20.4516Z"
+
+const SOCIAL_LABEL: Record<Social, string> = {
+  x: "X",
+  linkedin: "LinkedIn",
+  dribbble: "Dribbble",
+}
+
+function SocialIcon({ social }: { social: Social }) {
+  if (social === "linkedin") {
+    return (
+      <svg
+        viewBox="0 0 24 24"
+        aria-hidden="true"
+        focusable="false"
+        className="size-5 shrink-0"
+      >
+        <path d={LINKEDIN} fill="currentColor" />
+      </svg>
+    )
+  }
+  return <SocialLogo social={social} variant="mono" className="size-5" />
+}
+
+function SocialLinks({ member }: { member: TeamMember }) {
+  if (!member.socials) return null
+  return (
+    <ul
+      aria-label={`${member.name} social links`}
+      className="flex items-center gap-3xl"
+    >
+      {(Object.keys(member.socials) as Social[]).map((s) => (
+        <li key={s} className="flex">
+          <a
+            href={member.socials![s]}
+            aria-label={`${member.name} on ${SOCIAL_LABEL[s]}`}
+            className="rounded-xs text-white outline-none hover:opacity-80 focus-visible:shadow-focus-ring-inverse"
+          >
+            <SocialIcon social={s} />
+          </a>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+type TeamGlassSplitProps = Omit<React.ComponentProps<"section">, "children"> & {
+  subheading?: React.ReactNode
+  title?: React.ReactNode
+  description?: React.ReactNode
+  members?: TeamMember[]
+}
+
+export function TeamGlassSplit({
+  subheading = "Our team",
+  title = "Leadership team",
+  description = "We’re a cross-disciplinary team that loves to create great experiences for our customers.",
+  members = MEMBERS,
+  className,
+  ...props
+}: TeamGlassSplitProps) {
+  const id = React.useId()
+  const headingId = `${id}-title`
+  return (
+    <section
+      aria-labelledby={props["aria-label"] ? undefined : headingId}
+      data-slot="team-glass-split"
+      className={cn("bg-primary py-8xl tablet:py-10xl", className)}
+      {...props}
+    >
+      <div className="mx-auto flex w-full max-w-[1280px] flex-col gap-7xl px-2xl tablet:gap-8xl tablet:px-3xl desktop:flex-row desktop:items-start desktop:gap-8xl">
+        <div className="flex flex-col gap-5xl desktop:w-[360px] desktop:shrink-0">
+          <div className="flex max-w-[768px] flex-col gap-2xl tablet:gap-3xl">
+            <div className="flex flex-col gap-xl">
+              <p className="text-sm font-semibold text-brand-secondary tablet:text-md">
+                {subheading}
+              </p>
+              <h2
+                id={headingId}
+                className="text-display-md font-semibold text-primary"
+              >
+                {title}
+              </h2>
+            </div>
+            <p className="text-lg text-tertiary tablet:text-xl">
+              {description}
+            </p>
+          </div>
+          <div className="flex w-full flex-col-reverse gap-xl tablet:w-auto tablet:flex-row">
+            <Button
+              size="xl"
+              hierarchy="secondary"
+              render={<a href="#about" />}
+            >
+              About us
+            </Button>
+            <Button size="xl" render={<a href="#careers" />}>
+              Open positions
+            </Button>
+          </div>
+        </div>
+        <ul className="grid flex-1 grid-cols-1 gap-4xl tablet:grid-cols-2 tablet:gap-5xl">
+          {members.slice(0, 4).map((m) => (
+            <li
+              key={m.name}
+              className="relative h-[444px] overflow-hidden tablet:aspect-[3/4] tablet:h-auto"
+            >
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 bg-primary-solid"
+              />
+              <div className="absolute inset-x-0 bottom-0 bg-linear-to-b from-transparent to-(--color-alpha-black-40) px-xl pt-8xl pb-xl tablet:px-2xl tablet:pt-10xl tablet:pb-2xl">
+                <div className="flex flex-col gap-2xl rounded-xl bg-(--color-alpha-black-60)/60 px-2xl pt-3xl pb-4xl text-white ring-1 ring-alpha-white-30 backdrop-blur-xl ring-inset tablet:px-3xl">
+                  <div className="flex flex-col gap-md">
+                    <h3 className="text-xl font-semibold">
+                      <a
+                        href={m.href}
+                        className="flex items-start justify-between gap-2xl rounded-xs outline-none focus-visible:shadow-focus-ring-inverse"
+                      >
+                        {m.name}
+                        <ArrowUpRightIcon
+                          aria-hidden="true"
+                          className="mt-xs size-6 shrink-0 tablet:mt-sm"
+                        />
+                      </a>
+                    </h3>
+                    <p className="flex flex-col gap-xxs">
+                      <span className="text-md font-semibold">{m.role}</span>
+                      <span className="text-sm tablet:text-md">{m.bio}</span>
+                    </p>
+                  </div>
+                  <SocialLinks member={m} />
+                </div>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )
+}
