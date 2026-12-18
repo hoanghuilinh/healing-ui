@@ -2683,6 +2683,34 @@ test("block testimonial-16: cao khớp Figma; thẻ màu giữ nguyên ở chế
   expect(Math.round((await root.boundingBox())!.height)).toBe(1016)
 })
 
+for (const [name, slot, desk, mob, socials] of [
+  ["team-02", "team-centered", 800, 1894, 0],
+  ["team-03", "team-grid", 954, 2612, 24],
+  ["team-04", "team-cards", 1192, 3146, 24],
+] as const) {
+  test(`block ${name}: cao khớp Figma; 8 thành viên 4 cột; ${socials} link mạng xã hội có tên`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.goto(`/view/${name}`)
+    const root = page.locator(`[data-slot=${slot}]`).first()
+    expect(Math.round((await root.boundingBox())!.height)).toBe(desk)
+    const items = root.locator(":scope > div > ul > li")
+    await expect(items).toHaveCount(8)
+    const tops = await items.evaluateAll((els) =>
+      els.map((e) => Math.round(e.getBoundingClientRect().top))
+    )
+    expect(new Set(tops.slice(0, 4)).size).toBe(1)
+    expect(tops[4]).toBeGreaterThan(tops[0])
+    await expect(
+      root.getByRole("link", { name: /^.+ on (X|LinkedIn|Dribbble)$/ })
+    ).toHaveCount(socials)
+    await page.setViewportSize({ width: 393, height: 900 })
+    await page.reload()
+    expect(Math.round((await root.boundingBox())!.height)).toBe(mob)
+  })
+}
+
 test("block faq-02: mục đang mở có nền, mục đóng không nền", async ({
   page,
 }) => {

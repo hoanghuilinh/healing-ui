@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 18/12/2026
 
+- **Blocks**: `team-02` (lưới thành viên căn giữa), `team-03` (lưới thành viên có giới thiệu và mạng xã hội), `team-04` (thẻ thành viên nền xám). `team-01` đổi tiểu sử mẫu sang tên công ty hư cấu.
 - **Blocks**: `testimonial-14` (dải ảnh cuộn ngang có khung tên kính mờ, prop panel floating hoặc full), `testimonial-15` (lưới thẻ ảnh kính mờ, mobile có Load more), `testimonial-16` (dải thẻ case study màu có logo). Testimonial section đủ 16 type.
 - **Blocks**: `testimonial-13` (lưới so le 3 cột thẻ đánh giá có logo, đáy mờ dần).
 - **Blocks**: `testimonial-11` (lưới thẻ đánh giá có logo công ty), `testimonial-12` (wall of love: lưới thẻ có sao).
