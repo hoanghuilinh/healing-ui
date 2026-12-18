@@ -2483,6 +2483,39 @@ test("block testimonial-06: chấm chuyển đổi trích dẫn; nút phát vide
   await expect(root.getByText("Mathilde Lewis")).toBeInViewport()
 })
 
+for (const [name, slot, desk, mob, second] of [
+  ["testimonial-07", "testimonial-split-image", 720, 1014, "Olivia Rhye"],
+  ["testimonial-08", "testimonial-image-panel", 912, 1130, "Candice Wu"],
+  ["testimonial-09", "testimonial-image-right", 912, 970, "Koray Okumus"],
+  ["testimonial-10", "testimonial-abstract-image", 688, 1020, "Olly Schroeder"],
+] as const) {
+  test(`block ${name}: cao khớp Figma; nút mũi tên đổi trích dẫn, slide ẩn không nhận focus`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.goto(`/view/${name}`)
+    const root = page.locator(`[data-slot=${slot}]`)
+    expect(Math.round((await root.boundingBox())!.height)).toBe(desk)
+    await expect(root.getByText(second).first()).toBeHidden()
+    await root.getByRole("button", { name: "Next testimonial" }).click()
+    await expect(root.getByText(second).first()).toBeVisible()
+    await expect(root.locator("[aria-live=polite]")).toContainText(
+      `Testimonial 2 of 3: ${second}`
+    )
+    await root.getByRole("button", { name: "Previous testimonial" }).click()
+    await expect(root.getByText(second).first()).toBeHidden()
+    expect(
+      await root.locator("[inert]").evaluateAll((els) => els.length)
+    ).toBeGreaterThan(0)
+    await page.setViewportSize({ width: 393, height: 900 })
+    await page.reload()
+    expect(Math.round((await root.boundingBox())!.height)).toBe(mob)
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth)
+    ).toBe(393)
+  })
+}
+
 test("block faq-02: mục đang mở có nền, mục đóng không nền", async ({
   page,
 }) => {
