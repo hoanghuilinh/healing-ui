@@ -15,6 +15,17 @@ test("slider field: tên từ nhãn, phím mũi tên đổi giá trị, cao theo
     .locator("[data-slot=slider-field-control]", { hasText: "Label" })
     .evaluateAll((els) => els.map((e) => e.getBoundingClientRect().height))
   expect(heights).toEqual([32, 36, 40, 44])
+  // Thanh tô phủ cả ô theo giá trị (Base UI gắn position:relative lên Track, height:inherit lên Indicator; code phải đè) và không đẩy nhãn.
+  const geo = await page
+    .locator("[data-slot=slider-field-control]")
+    .first()
+    .evaluate((c) => {
+      const box = c.getBoundingClientRect()
+      const fill = c.querySelector("[data-slot=slider-field-indicator]")!.getBoundingClientRect()
+      const label = c.querySelector("[data-slot=slider-field-label]")!.getBoundingClientRect()
+      return { fill: Math.round((fill.width / box.width) * 100), h: fill.height === box.height, labelX: label.x - box.x }
+    })
+  expect(geo).toEqual({ fill: 51, h: true, labelX: 8 })
 })
 
 test("slider field: Enter mở ô gõ, Enter lưu (làm tròn, giới hạn thang), Esc huỷ", async ({ page }) => {

@@ -29,3 +29,9 @@
 
 - Núm ẩn (input range của Base UI) là role slider: tên từ nhãn, aria-valuenow, min, max; ← → ↑ ↓ một bước, Shift hoặc Page Up, Page Down 10 bước, Home, End.
 - Ô gõ là textbox cùng tên nhãn, inputMode decimal.
+
+## Lên Stable (17/12/2026)
+
+Slider field Stable, Claude tự duyệt theo A13. Trang so 10 hàng (4 size × 2 tone, default và disabled; hover hai tone): https://claude.ai/artifact/GggVKt2MM8VfL53M7o6nSV
+- Sửa khi so: Base UI gắn style lên Track (position:relative) và Indicator (height:inherit) nên thanh tô không hiện, nhãn lệch 9 px; code đè bằng absolute!, h-full!, test giữ.
+- dragging, typing: trạng thái thật, kiểm bằng test hành vi.

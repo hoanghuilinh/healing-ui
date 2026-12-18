@@ -40,7 +40,7 @@ export default function SliderFieldPage() {
   return (
     <ComponentDoc
       slug="slider-field"
-      status="Aligned"
+      status="Stable"
       figmaNodeId="18752-600"
       description={
         <p>
