@@ -1139,6 +1139,8 @@ const BLOG_POSTS: { name: string; slot: string; desk: number; header: number; bl
   { name: "blog-post-05", slot: "blog-post-sidebar", desk: 4411, header: 1189, blocks: [58, 224, 580, 112, 320, 364, 80, 224, 80, 252, 580, 252], mob: 4499 },
   { name: "blog-post-06", slot: "blog-post-split", desk: 4872, header: 720, blocks: [120, 32, 98, 224, 804, 248, 364, 80, 224, 80, 252, 580, 252, 538, 64], mob: 4992 },
   { name: "blog-post-07", slot: "blog-post-story", desk: 4888, header: 800, blocks: [120, 32, 98, 224, 580, 112, 296, 364, 80, 224, 80, 252, 580, 252, 538, 64], mob: 5208 },
+  { name: "blog-post-08", slot: "blog-post-split-framed", desk: 4456, header: 720, blocks: [58, 224, 580, 248, 364, 80, 224, 80, 252, 580, 252, 538, 64], mob: 4888 },
+  { name: "blog-post-09", slot: "blog-post-toc", desk: 5238, header: 800, blocks: [120, 32, 98, 224, 580, 112, 358, 364, 80, 224, 80, 252, 1028, 252, 538, 0], mob: 5466 },
   // blog-post:next
 ]
 
@@ -1175,4 +1177,19 @@ test("block blog-post-05: thẻ bản tin gửi được, cột phụ nằm bên
   await aside.getByRole("textbox", { name: "Email" }).fill("a@b.co")
   await aside.getByRole("button", { name: "Subscribe" }).click()
   await expect(aside.getByRole("status")).toContainText("Thanks for subscribing")
+})
+
+test("block blog-post-09: mục lục trỏ tới từng h2, thanh bên chỉ hiện từ desktop", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto("/view/blog-post-09")
+  const toc = page.getByRole("navigation", { name: "Table of contents" })
+  const links = toc.getByRole("link")
+  await expect(links).toHaveCount(4)
+  for (const href of await links.evaluateAll((els) => els.map((e) => e.getAttribute("href")))) {
+    await expect(page.locator(`h2${href}`)).toHaveCount(1)
+  }
+  expect(Math.round((await page.getByRole("complementary", { name: "Article details" }).boundingBox())!.width)).toBe(280)
+  await page.setViewportSize({ width: 393, height: 900 })
+  await expect(toc).toBeHidden()
+  await expect(page.getByRole("heading", { name: "Contributors" })).toBeVisible()
 })
