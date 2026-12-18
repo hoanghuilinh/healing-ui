@@ -160,3 +160,8 @@ Kinh nghiệm rút ra khi làm Healing UI (Figma sang code), để phiên sau kh
 - File tải về có lẫn khung của component set (rect nền `#F5F5F5`, nhóm `Company logo` chứa đường viền set ở toạ độ âm lớn, nhóm `Company logo_2` có hai rect viền tím). Nội dung thật là con của `Company logo_2` trừ hai rect; bỏ gradient `paint0_*` trong defs.
 - Nhiều SVG cùng trang trùng id (`paint1_linear_...`): tiền tố id theo tên logo, kể cả trong `url(#...)`. Bóng của logo badge tràn ra ngoài khung 48: đặt viewBox theo khung và `overflow-visible` trên svg.
 - Trang `/blocks` gom mọi block: axe quét khoảng 90 giây, quá 30 giây mặc định. Cho test đó `test.setTimeout`, không bỏ quét.
+
+## 18/12/2026: thẻ luôn sáng trong trang tối, viền trong của Figma
+
+- Muốn một khung con luôn dùng token sáng (thẻ kính trắng trên ảnh khi trang ở dark mode): đặt `data-theme="light"` trên khung. `color.css` khai báo lại token cho `[data-theme]` nên biến được tính lại. Class `scheme-light` của Tailwind không đủ: biến `light-dark()` đã được tính ở gốc, khung con chỉ thừa hưởng giá trị (test metrics-10 bắt được).
+- Figma vẽ viền (stroke inside) không làm tăng kích thước khung; `border` của CSS thì cộng thêm 2px. Thẻ có viền mà cao phải khớp Figma: dùng `ring-1 ring-inset` (box-shadow) hoặc shadow inset.

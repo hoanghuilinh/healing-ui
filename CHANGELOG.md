@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 18/12/2026
 
+- **Blocks**: `metrics-07` (số liệu cạnh ảnh), `metrics-08` (ảnh bên trái, số liệu bên phải), `metrics-09` (thẻ kính trên ảnh), `metrics-10` (nền brand, thẻ kính sáng đè ảnh). Metrics section đủ 10 type.
 - **Blocks**: `metrics-02` (số liệu căn giữa có vạch), `metrics-03` (dải số liệu tối giản), `metrics-04` (số liệu trong thẻ), `metrics-05` (số liệu có nút và mô tả), `metrics-06` (số liệu có featured icon).
 - **Blocks**: `social-proof-02` (thẻ logo), `social-proof-03` (dải logo mờ hai mép), `social-proof-04` (hai hàng logo), `social-proof-05` (logo trong thẻ). Social proof section đủ 5 type.
 - **Blocks**: `faq-04` (hỏi đáp hai cột dạng thẻ), `faq-05` (lưới hỏi đáp luôn mở), `faq-06` (lưới hỏi đáp có icon, căn giữa), `faq-07` (lưới hỏi đáp có icon, căn trái), `faq-08` (danh sách hỏi đáp bên ảnh). FAQ section đủ 8 type.

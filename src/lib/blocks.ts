@@ -786,6 +786,38 @@ export const BLOCKS: readonly Block[] = [
     figma: "1369:4620",
     files: ["registry/healing/blocks/metrics-06/page.tsx", "registry/healing/blocks/metrics-06/components/metrics-icons.tsx"],
   },
+  {
+    name: "metrics-07",
+    title: "Metrics split image",
+    description: "Section số liệu: đầu căn giữa, lưới 2x2 số liệu cạnh ảnh.",
+    category: "marketing",
+    figma: "1369:702",
+    files: ["registry/healing/blocks/metrics-07/page.tsx", "registry/healing/blocks/metrics-07/components/metrics-split-image.tsx"],
+  },
+  {
+    name: "metrics-08",
+    title: "Metrics image left",
+    description: "Section số liệu: ảnh bên trái, tiêu đề và lưới 2x2 số liệu bên phải.",
+    category: "marketing",
+    figma: "1369:702",
+    files: ["registry/healing/blocks/metrics-08/page.tsx", "registry/healing/blocks/metrics-08/components/metrics-image-left.tsx"],
+  },
+  {
+    name: "metrics-09",
+    title: "Metrics image cards",
+    description: "Section số liệu: ba thẻ kính chữ trắng đặt trên ảnh.",
+    category: "marketing",
+    figma: "1369:702",
+    files: ["registry/healing/blocks/metrics-09/page.tsx", "registry/healing/blocks/metrics-09/components/metrics-image-cards.tsx"],
+  },
+  {
+    name: "metrics-10",
+    title: "Metrics brand image cards",
+    description: "Section số liệu nền brand: tiêu đề, hai nút, ba thẻ kính sáng đè lên ảnh.",
+    category: "marketing",
+    figma: "1369:702",
+    files: ["registry/healing/blocks/metrics-10/page.tsx", "registry/healing/blocks/metrics-10/components/metrics-brand-image-cards.tsx"],
+  },
 ]
 
 /** Trang xem riêng của mọi block (test a11y, ảnh chụp). */
