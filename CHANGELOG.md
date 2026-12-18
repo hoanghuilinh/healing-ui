@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 18/12/2026
 
+- **Blocks**: `blog-16` (thư viện bài viết có bài nổi bật, tab lọc kèm tìm kiếm, Load more).
 - **Blocks**: `blog-15` (trang blog hai phần bài gần đây và tất cả bài).
 - **Blocks**: `blog-14` (thư viện bài viết lưới hai cột, bài đầu nổi bật).
 - **Blocks**: `blog-13` (trang blog có thanh bên lọc chủ đề, bài đầu nổi bật).
