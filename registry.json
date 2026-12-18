@@ -3053,6 +3053,160 @@
       ]
     },
     {
+      "name": "newsletter-05",
+      "type": "registry:block",
+      "title": "Newsletter iPhone mockup",
+      "description": "Newsletter section with copy and email form beside a CSS iPhone mockup showing a sample dashboard.",
+      "dependencies": [
+        "@healing-icons/react"
+      ],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/field",
+        "@healing/input"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#newsletter-05",
+      "files": [
+        {
+          "path": "registry/healing/blocks/newsletter-05/page.tsx",
+          "type": "registry:page",
+          "target": "app/newsletter-05/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/newsletter-05/components/newsletter-iphone.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/newsletter-05/components/iphone-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/newsletter-05/components/mockup-dashboard.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "newsletter-06",
+      "type": "registry:block",
+      "title": "Newsletter iPhone notifications",
+      "description": "Newsletter section with an email form beside an iPhone mockup panel and a stack of notifications.",
+      "dependencies": [
+        "@healing-icons/react"
+      ],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/field",
+        "@healing/input",
+        "@healing/avatar"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#newsletter-06",
+      "files": [
+        {
+          "path": "registry/healing/blocks/newsletter-06/page.tsx",
+          "type": "registry:page",
+          "target": "app/newsletter-06/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/newsletter-06/components/newsletter-iphone-notifications.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/newsletter-06/components/iphone-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/newsletter-06/components/mockup-dashboard.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/newsletter-06/components/notification-queue.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "newsletter-07",
+      "type": "registry:block",
+      "title": "Newsletter two iPhones",
+      "description": "Newsletter section with an email form beside two overlapping iPhone mockups.",
+      "dependencies": [
+        "@healing-icons/react"
+      ],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/field",
+        "@healing/input"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#newsletter-07",
+      "files": [
+        {
+          "path": "registry/healing/blocks/newsletter-07/page.tsx",
+          "type": "registry:page",
+          "target": "app/newsletter-07/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/newsletter-07/components/newsletter-iphones.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/newsletter-07/components/iphone-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/newsletter-07/components/mockup-dashboard.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "newsletter-08",
+      "type": "registry:block",
+      "title": "Newsletter iPhone card",
+      "description": "Newsletter card on a brand background with an email form, an iPhone mockup and notifications.",
+      "dependencies": [
+        "@healing-icons/react"
+      ],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/field",
+        "@healing/input",
+        "@healing/avatar"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#newsletter-08",
+      "files": [
+        {
+          "path": "registry/healing/blocks/newsletter-08/page.tsx",
+          "type": "registry:page",
+          "target": "app/newsletter-08/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/newsletter-08/components/newsletter-iphone-card.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/newsletter-08/components/iphone-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/newsletter-08/components/mockup-dashboard.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/newsletter-08/components/notification-queue.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "metrics-01",
       "type": "registry:block",
       "title": "Metrics 01",

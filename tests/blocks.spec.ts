@@ -2886,6 +2886,59 @@ for (const [name, slot, desk, mob] of [
   })
 }
 
+for (const [name, slot, desk, mob, phones] of [
+  ["newsletter-05", "newsletter-iphone", 592, 806, 1],
+  ["newsletter-06", "newsletter-iphone-notifications", 752, 806, 1],
+  ["newsletter-07", "newsletter-iphones", 704, 806, 2],
+  ["newsletter-08", "newsletter-iphone-card", 672, 852, 1],
+] as const) {
+  test(`block ${name}: cao khớp Figma; ${phones} khung iPhone; gửi email báo trạng thái`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.goto(`/view/${name}`)
+    const root = page.locator(`[data-slot=${slot}]`).first()
+    expect(Math.round((await root.boundingBox())!.height)).toBe(desk)
+    await expect(root.locator("[data-slot=iphone-mockup]")).toHaveCount(phones)
+    const queue = root.locator("[data-slot=notification-queue]")
+    if (name === "newsletter-06" || name === "newsletter-08") {
+      await expect(queue).toBeVisible()
+      await expect(queue).toHaveAttribute("aria-hidden", "true")
+    }
+    await root.getByRole("textbox", { name: "Email" }).fill("a@b.co")
+    await root.getByRole("button", { name: "Subscribe" }).click()
+    await expect(root.getByRole("status")).toHaveText(/Thanks for subscribing/)
+    await page.setViewportSize({ width: 393, height: 900 })
+    await page.reload()
+    expect(Math.round((await root.boundingBox())!.height)).toBe(mob)
+    await expect(queue).toHaveCount(
+      name === "newsletter-06" || name === "newsletter-08" ? 1 : 0
+    )
+    if (await queue.count()) await expect(queue).toBeHidden()
+  })
+}
+
+test("block newsletter-05: khung iPhone 314x640 (mobile 284 rộng) ẩn khỏi trình đọc màn hình, bị cắt ở mép section", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto("/view/newsletter-05")
+  const root = page.locator("[data-slot=newsletter-iphone]").first()
+  const phone = root.locator("[data-slot=iphone-mockup]")
+  await expect(phone).toHaveAttribute("aria-hidden", "true")
+  const r = (await root.boundingBox())!
+  const b = (await phone.boundingBox())!
+  expect([Math.round(b.width), Math.round(b.height)]).toEqual([314, 640])
+  expect(b.y + b.height).toBeGreaterThan(r.y + r.height)
+  expect(await root.evaluate((e) => getComputedStyle(e).overflow)).toBe(
+    "hidden"
+  )
+  await page.setViewportSize({ width: 393, height: 900 })
+  await page.reload()
+  const m = (await phone.boundingBox())!
+  expect(Math.round(m.width)).toBe(284)
+  expect(Math.round(m.x + m.width / 2)).toBe(197)
+})
 test("block faq-02: mục đang mở có nền, mục đóng không nền", async ({
   page,
 }) => {
