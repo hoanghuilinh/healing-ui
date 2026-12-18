@@ -9,6 +9,11 @@ import Faq01 from "@/registry/healing/blocks/faq-01/page"
 import Newsletter01 from "@/registry/healing/blocks/newsletter-01/page"
 import Newsletter02 from "@/registry/healing/blocks/newsletter-02/page"
 import Metrics01 from "@/registry/healing/blocks/metrics-01/page"
+import MetricsCentered from "@/registry/healing/blocks/metrics-02/page"
+import MetricsMinimal from "@/registry/healing/blocks/metrics-03/page"
+import MetricsCard from "@/registry/healing/blocks/metrics-04/page"
+import MetricsActions from "@/registry/healing/blocks/metrics-05/page"
+import MetricsIcons from "@/registry/healing/blocks/metrics-06/page"
 import Header01 from "@/registry/healing/blocks/header-01/page"
 import Header02 from "@/registry/healing/blocks/header-02/page"
 import Contact01 from "@/registry/healing/blocks/contact-01/page"
@@ -104,6 +109,11 @@ const BLOCK_PAGES: Record<string, React.ComponentType> = {
   "newsletter-01": Newsletter01,
   "newsletter-02": Newsletter02,
   "metrics-01": Metrics01,
+  "metrics-02": MetricsCentered,
+  "metrics-03": MetricsMinimal,
+  "metrics-04": MetricsCard,
+  "metrics-05": MetricsActions,
+  "metrics-06": MetricsIcons,
   "header-01": Header01,
   "header-02": Header02,
   "contact-01": Contact01,

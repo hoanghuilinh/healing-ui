@@ -778,7 +778,7 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
-| 8 | Metrics section | [1369:702](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1369-702) | registry/healing/blocks/metrics-01 (block) | Có | Có | Có | Aligned | simple-accent-line là metrics-01 (theme default, brand); số 48 cả mobile (Display 2xl mobile, Display lg desktop); 10 type còn lại làm dần |  |
+| 8 | Metrics section | [1369:702](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1369-702) | registry/healing/blocks/metrics-01 đến 06 (block) | Có | Có | Có | Aligned | simple-accent-line là metrics-01 (theme default, brand); số 48 cả mobile (Display 2xl mobile, Display lg desktop); simple-centered-text là metrics-02, minimal-centered-text là metrics-03, card-gray-light và card-brand-dark là metrics-04 (theme default và brand), simple-with-actions-01 là metrics-05 (mobile ẩn mô tả số liệu như Figma), simple-with-actions-02 là metrics-06; cao khớp Figma cả desktop và mobile; số 60 desktop là Display xl, dưới desktop Display 2xl; split-image-01, 02, image-with-cards-01, 02 làm dần |  |
 | 8 | Metrics section item | [1369:659](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1369-659) | registry/healing/ui/metrics-section-item.tsx | Chưa | Chưa | Chưa | Planned | Tạm dựng trong block metrics-01 (kiểu small-accent-line) |  |
 
 ### Trang Team section ([673:16258](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=673-16258))
