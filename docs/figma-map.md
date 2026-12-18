@@ -765,7 +765,7 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
-| 8 | Testimonial section | [1377:11884](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1377-11884) | registry/healing/blocks/testimonial-01 (block) | Có | Có | Có | Aligned | simple-centered-01 là testimonial-01 (theme default, brand); chấm chuyển là Carousel thật; avatar chữ viết tắt thay ảnh; 16 type còn lại làm dần |  |
+| 8 | Testimonial section | [1377:11884](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1377-11884) | registry/healing/blocks/testimonial-01 đến 04 (block) | Có | Có | Có | Aligned | simple-centered-01 là testimonial-01 (theme default, brand); chấm chuyển là Carousel thật; avatar chữ viết tắt thay ảnh; simple-centered-02 là testimonial-02 (logo trên trích dẫn), simple-centered-03 là testimonial-03 (dải 5 logo; dưới desktop một logo giữa hai nút mũi tên, bấm để xem logo khác), simple-left-aligned là testimonial-04 (ảnh vuông, khối chữ dạt mép phải; bỏ gạch ngang dài trước tên); cao khớp Figma desktop và mobile; 13 type còn lại làm dần |  |
 
 ### Trang Social proof section ([286:15521](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=286-15521))
 

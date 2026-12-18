@@ -818,6 +818,30 @@ export const BLOCKS: readonly Block[] = [
     figma: "1369:702",
     files: ["registry/healing/blocks/metrics-10/page.tsx", "registry/healing/blocks/metrics-10/components/metrics-brand-image-cards.tsx"],
   },
+  {
+    name: "testimonial-02",
+    title: "Testimonial logo",
+    description: "Section trích dẫn căn giữa có logo công ty phía trên.",
+    category: "marketing",
+    figma: "1377:11884",
+    files: ["registry/healing/blocks/testimonial-02/page.tsx", "registry/healing/blocks/testimonial-02/components/testimonial-logo.tsx", "registry/healing/blocks/testimonial-02/components/company-logos.ts"],
+  },
+  {
+    name: "testimonial-03",
+    title: "Testimonial logos",
+    description: "Section trích dẫn căn giữa kèm dải logo khách hàng; mobile xem từng logo bằng nút mũi tên.",
+    category: "marketing",
+    figma: "1377:11884",
+    files: ["registry/healing/blocks/testimonial-03/page.tsx", "registry/healing/blocks/testimonial-03/components/testimonial-logos.tsx", "registry/healing/blocks/testimonial-03/components/company-logos.ts"],
+  },
+  {
+    name: "testimonial-04",
+    title: "Testimonial image",
+    description: "Section trích dẫn căn trái cạnh ảnh vuông, có đánh giá sao.",
+    category: "marketing",
+    figma: "1377:11884",
+    files: ["registry/healing/blocks/testimonial-04/page.tsx", "registry/healing/blocks/testimonial-04/components/testimonial-image.tsx"],
+  },
 ]
 
 /** Trang xem riêng của mọi block (test a11y, ảnh chụp). */
