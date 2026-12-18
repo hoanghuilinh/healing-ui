@@ -3207,6 +3207,158 @@
       ]
     },
     {
+      "name": "newsletter-09",
+      "type": "registry:block",
+      "title": "Newsletter screen mockup",
+      "description": "Newsletter section with checklist and email form beside a screen mockup bleeding off the right edge.",
+      "dependencies": [
+        "@healing-icons/react"
+      ],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/field",
+        "@healing/input"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#newsletter-09",
+      "files": [
+        {
+          "path": "registry/healing/blocks/newsletter-09/page.tsx",
+          "type": "registry:page",
+          "target": "app/newsletter-09/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/newsletter-09/components/newsletter-screen.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/newsletter-09/components/screen-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/newsletter-09/components/desktop-dashboard.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "newsletter-10",
+      "type": "registry:block",
+      "title": "Newsletter screen and iPhone",
+      "description": "Newsletter section with an email form beside a flat 3:2 screen and an overlapping iPhone mockup.",
+      "dependencies": [
+        "@healing-icons/react"
+      ],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/field",
+        "@healing/input"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#newsletter-10",
+      "files": [
+        {
+          "path": "registry/healing/blocks/newsletter-10/page.tsx",
+          "type": "registry:page",
+          "target": "app/newsletter-10/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/newsletter-10/components/newsletter-screen-iphone.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/newsletter-10/components/screen-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/newsletter-10/components/desktop-dashboard.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/newsletter-10/components/iphone-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/newsletter-10/components/mockup-dashboard.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "newsletter-11",
+      "type": "registry:block",
+      "title": "Newsletter centered screen",
+      "description": "Centered newsletter section with a large screen mockup cropped at the bottom edge.",
+      "dependencies": [
+        "@healing-icons/react"
+      ],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/field",
+        "@healing/input"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#newsletter-11",
+      "files": [
+        {
+          "path": "registry/healing/blocks/newsletter-11/page.tsx",
+          "type": "registry:page",
+          "target": "app/newsletter-11/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/newsletter-11/components/newsletter-screen-centered.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/newsletter-11/components/screen-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/newsletter-11/components/desktop-dashboard.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "newsletter-12",
+      "type": "registry:block",
+      "title": "Newsletter screen card",
+      "description": "Newsletter card with an email form and a screen mockup cropped at the card edge.",
+      "dependencies": [
+        "@healing-icons/react"
+      ],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/field",
+        "@healing/input"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#newsletter-12",
+      "files": [
+        {
+          "path": "registry/healing/blocks/newsletter-12/page.tsx",
+          "type": "registry:page",
+          "target": "app/newsletter-12/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/newsletter-12/components/newsletter-screen-card.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/newsletter-12/components/screen-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/newsletter-12/components/desktop-dashboard.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "metrics-01",
       "type": "registry:block",
       "title": "Metrics 01",

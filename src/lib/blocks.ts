@@ -1090,6 +1090,38 @@ export const BLOCKS: readonly Block[] = [
     figma: "1365:209183",
     files: ["registry/healing/blocks/newsletter-08/page.tsx", "registry/healing/blocks/newsletter-08/components/newsletter-iphone-card.tsx", "registry/healing/blocks/newsletter-08/components/iphone-mockup.tsx", "registry/healing/blocks/newsletter-08/components/mockup-dashboard.tsx", "registry/healing/blocks/newsletter-08/components/notification-queue.tsx"],
   },
+  {
+    name: "newsletter-09",
+    title: "Newsletter screen mockup",
+    description: "Section đăng ký bản tin: tiêu đề, 3 dòng có dấu kiểm và ô email bên trái, khung màn hình dashboard tràn ra phải",
+    category: "marketing",
+    figma: "1365:209133",
+    files: ["registry/healing/blocks/newsletter-09/page.tsx", "registry/healing/blocks/newsletter-09/components/newsletter-screen.tsx", "registry/healing/blocks/newsletter-09/components/screen-mockup.tsx", "registry/healing/blocks/newsletter-09/components/desktop-dashboard.tsx"],
+  },
+  {
+    name: "newsletter-10",
+    title: "Newsletter screen and iPhone",
+    description: "Section đăng ký bản tin: chữ và ô email bên trái, màn hình phẳng 3:2 và khung iPhone đè lên bên phải",
+    category: "marketing",
+    figma: "1365:209148",
+    files: ["registry/healing/blocks/newsletter-10/page.tsx", "registry/healing/blocks/newsletter-10/components/newsletter-screen-iphone.tsx", "registry/healing/blocks/newsletter-10/components/screen-mockup.tsx", "registry/healing/blocks/newsletter-10/components/desktop-dashboard.tsx", "registry/healing/blocks/newsletter-10/components/iphone-mockup.tsx", "registry/healing/blocks/newsletter-10/components/mockup-dashboard.tsx"],
+  },
+  {
+    name: "newsletter-11",
+    title: "Newsletter centered screen",
+    description: "Section đăng ký bản tin căn giữa, khung màn hình dashboard lớn bên dưới bị cắt ở mép section",
+    category: "marketing",
+    figma: "1365:209591",
+    files: ["registry/healing/blocks/newsletter-11/page.tsx", "registry/healing/blocks/newsletter-11/components/newsletter-screen-centered.tsx", "registry/healing/blocks/newsletter-11/components/screen-mockup.tsx", "registry/healing/blocks/newsletter-11/components/desktop-dashboard.tsx"],
+  },
+  {
+    name: "newsletter-12",
+    title: "Newsletter screen card",
+    description: "Section đăng ký bản tin trong thẻ nền xám: chữ và ô email bên trái, khung màn hình bị cắt ở mép thẻ bên phải",
+    category: "marketing",
+    figma: "1365:209171",
+    files: ["registry/healing/blocks/newsletter-12/page.tsx", "registry/healing/blocks/newsletter-12/components/newsletter-screen-card.tsx", "registry/healing/blocks/newsletter-12/components/screen-mockup.tsx", "registry/healing/blocks/newsletter-12/components/desktop-dashboard.tsx"],
+  },
 ]
 
 /** Trang xem riêng của mọi block (test a11y, ảnh chụp). */
