@@ -2809,6 +2809,51 @@ test("block team-12: cao khớp Figma; dải thẻ kính bắt đầu thẳng l�
   expect(Math.round((await root.boundingBox())!.height)).toBe(945)
 })
 
+test("block team-13: cao khớp Figma; cụm 3 cột 5 hàng, thẻ lớn hiện giới thiệu, thẻ nhỏ ẩn", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto("/view/team-13")
+  const root = page.locator("[data-slot=team-collage]").first()
+  expect(Math.round((await root.boundingBox())!.height)).toBe(2392)
+  const items = root.locator("ul").first().locator(":scope > li")
+  await expect(items).toHaveCount(8)
+  const box = async (name: string) => {
+    const b = (await items
+      .filter({ has: page.getByRole("link", { name, exact: true }) })
+      .boundingBox())!
+    return [Math.round(b.width), Math.round(b.height)]
+  }
+  expect(await box("Alisa Hester")).toEqual([827, 744])
+  expect(await box("Rich Wilson")).toEqual([413, 360])
+  await expect(
+    root.getByText("Lead engineering teams at Sisyphus")
+  ).toBeHidden()
+  await expect(root.getByText("Former co-founder of Hourglass")).toBeVisible()
+  await page.setViewportSize({ width: 393, height: 900 })
+  await page.reload()
+  expect(Math.round((await root.boundingBox())!.height)).toBe(4571)
+  await expect(
+    root.getByText("Lead engineering teams at Sisyphus")
+  ).toBeVisible()
+})
+
+test("block team-14: cao khớp Figma; cụm 5 ảnh trang trí ẩn với trình đọc màn hình", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto("/view/team-14")
+  const root = page.locator("[data-slot=team-collage-split]").first()
+  expect(Math.round((await root.boundingBox())!.height)).toBe(688)
+  const collage = root.locator("[aria-hidden=true]").first()
+  await expect(collage.locator(":scope > div")).toHaveCount(5)
+  const b = (await collage.boundingBox())!
+  expect([Math.round(b.width), Math.round(b.height)]).toEqual([588, 496])
+  await page.setViewportSize({ width: 393, height: 900 })
+  await page.reload()
+  expect(Math.round((await root.boundingBox())!.height)).toBe(1056)
+})
+
 test("block faq-02: mục đang mở có nền, mục đóng không nền", async ({
   page,
 }) => {

@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 18/12/2026
 
+- **Blocks**: `team-13` (cụm thẻ ảnh kính mờ lớn nhỏ), `team-14` (đầu trang cạnh cụm 5 ảnh). Team section đủ 14 type.
 - **Blocks**: `team-09` đến `team-12` (thẻ ảnh thành viên có khung tên kính mờ: lưới 3 cột nổi, lưới 3 cột sát mép, đầu trang cột trái, dải cuộn ngang).
 - **Blocks**: `team-05` (lưới thành viên có ảnh và giới thiệu), `team-06` (lưới thành viên có ảnh, đầu trang chữ trái), `team-07` (ảnh bên trái, có mạng xã hội), `team-08` (dải thành viên cuộn ngang).
 - **Blocks**: `team-02` (lưới thành viên căn giữa), `team-03` (lưới thành viên có giới thiệu và mạng xã hội), `team-04` (thẻ thành viên nền xám). `team-01` đổi tiểu sử mẫu sang tên công ty hư cấu.

@@ -1026,6 +1026,22 @@ export const BLOCKS: readonly Block[] = [
     figma: "1497:249247",
     files: ["registry/healing/blocks/team-12/page.tsx", "registry/healing/blocks/team-12/components/team-glass-carousel.tsx"],
   },
+  {
+    name: "team-13",
+    title: "Team collage",
+    description: "Cụm thẻ ảnh kính mờ lớn nhỏ xen kẽ, đầu trang căn giữa có hai nút.",
+    category: "marketing",
+    figma: "1497:249247",
+    files: ["registry/healing/blocks/team-13/page.tsx", "registry/healing/blocks/team-13/components/team-collage.tsx"],
+  },
+  {
+    name: "team-14",
+    title: "Team collage split",
+    description: "Đầu trang bên trái, cụm 5 ảnh đặt tự do bên phải.",
+    category: "marketing",
+    figma: "1497:249247",
+    files: ["registry/healing/blocks/team-14/page.tsx", "registry/healing/blocks/team-14/components/team-collage-split.tsx"],
+  },
 ]
 
 /** Trang xem riêng của mọi block (test a11y, ảnh chụp). */
