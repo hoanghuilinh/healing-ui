@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 18/12/2026
 
+- **Blocks**: `blog-13` (trang blog có thanh bên lọc chủ đề, bài đầu nổi bật).
 - **Blocks**: `blog-12` (trang blog có bài nổi bật và thanh bên lọc chủ đề).
 - **Blocks**: `blog-10`, `blog-11` (trang blog có bài nổi bật lớn, theme default và brand).
 - **Blocks**: `blog-09` (thư viện bài viết thẻ lớn hai cột).
