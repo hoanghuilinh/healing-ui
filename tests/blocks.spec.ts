@@ -1137,6 +1137,8 @@ const BLOG_POSTS: { name: string; slot: string; desk: number; header: number; bl
   { name: "blog-post-03", slot: "blog-post-centered", desk: 5194, header: 1076, blocks: [120, 32, 98, 224, 804, 310, 364, 80, 224, 80, 252, 580, 252, 538, 64], mob: 5135 },
   { name: "blog-post-04", slot: "blog-post-simple", desk: 2722, header: 472, blocks: [224, 98, 364, 98, 364, 80, 84, 80, 84, 80, 84, 98, 84, 80, 252], mob: 3384 },
   { name: "blog-post-05", slot: "blog-post-sidebar", desk: 4411, header: 1189, blocks: [58, 224, 580, 112, 320, 364, 80, 224, 80, 252, 580, 252], mob: 4499 },
+  { name: "blog-post-06", slot: "blog-post-split", desk: 4872, header: 720, blocks: [120, 32, 98, 224, 804, 248, 364, 80, 224, 80, 252, 580, 252, 538, 64], mob: 4992 },
+  { name: "blog-post-07", slot: "blog-post-story", desk: 4888, header: 800, blocks: [120, 32, 98, 224, 580, 112, 296, 364, 80, 224, 80, 252, 580, 252, 538, 64], mob: 5208 },
   // blog-post:next
 ]
 

@@ -58,6 +58,8 @@ import BlogPost02 from "@/registry/healing/blocks/blog-post-02/page"
 import BlogPost03 from "@/registry/healing/blocks/blog-post-03/page"
 import BlogPostSimple from "@/registry/healing/blocks/blog-post-04/page"
 import BlogPostSidebar from "@/registry/healing/blocks/blog-post-05/page"
+import BlogPostSplit from "@/registry/healing/blocks/blog-post-06/page"
+import BlogPostStory from "@/registry/healing/blocks/blog-post-07/page"
 import SocialProof01 from "@/registry/healing/blocks/social-proof-01/page"
 import NotFound01 from "@/registry/healing/blocks/not-found-01/page"
 import NotFound02 from "@/registry/healing/blocks/not-found-02/page"
@@ -135,6 +137,8 @@ const BLOCK_PAGES: Record<string, React.ComponentType> = {
   "blog-post-03": BlogPost03,
   "blog-post-04": BlogPostSimple,
   "blog-post-05": BlogPostSidebar,
+  "blog-post-06": BlogPostSplit,
+  "blog-post-07": BlogPostStory,
   "social-proof-01": SocialProof01,
   "not-found-01": NotFound01,
   "not-found-02": NotFound02,

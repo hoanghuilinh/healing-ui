@@ -602,6 +602,22 @@ export const BLOCKS: readonly Block[] = [
     figma: "1429:223044",
     files: ["registry/healing/blocks/blog-post-05/page.tsx", "registry/healing/blocks/blog-post-05/components/blog-post-sidebar.tsx"],
   },
+  {
+    name: "blog-post-06",
+    title: "Blog post: split image",
+    description: "Trang bài viết có đầu trang chia đôi chữ và ảnh, thân bài, chia sẻ cuối bài.",
+    category: "marketing",
+    figma: "1429:223036",
+    files: ["registry/healing/blocks/blog-post-06/page.tsx", "registry/healing/blocks/blog-post-06/components/blog-post-split.tsx"],
+  },
+  {
+    name: "blog-post-07",
+    title: "Blog post: image left",
+    description: "Trang bài viết dạng du ký: ảnh bên trái, chữ có icon vị trí và tác giả bên phải, thân bài, chia sẻ.",
+    category: "marketing",
+    figma: "1429:223064",
+    files: ["registry/healing/blocks/blog-post-07/page.tsx", "registry/healing/blocks/blog-post-07/components/blog-post-story.tsx"],
+  },
 ]
 
 /** Trang xem riêng của mọi block (test a11y, ảnh chụp). */
