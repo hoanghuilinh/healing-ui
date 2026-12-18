@@ -42,6 +42,9 @@ import TestimonialGlassCards from "@/registry/healing/blocks/testimonial-14/page
 import TestimonialGlassGrid from "@/registry/healing/blocks/testimonial-15/page"
 import TestimonialCaseStudies from "@/registry/healing/blocks/testimonial-16/page"
 import Team01 from "@/registry/healing/blocks/team-01/page"
+import TeamCentered from "@/registry/healing/blocks/team-02/page"
+import TeamGrid from "@/registry/healing/blocks/team-03/page"
+import TeamCards from "@/registry/healing/blocks/team-04/page"
 import Blog01 from "@/registry/healing/blocks/blog-01/page"
 import Hero01 from "@/registry/healing/blocks/hero-01/page"
 import Navbar01 from "@/registry/healing/blocks/navbar-01/page"
@@ -161,6 +164,9 @@ const BLOCK_PAGES: Record<string, React.ComponentType> = {
   "testimonial-15": TestimonialGlassGrid,
   "testimonial-16": TestimonialCaseStudies,
   "team-01": Team01,
+  "team-02": TeamCentered,
+  "team-03": TeamGrid,
+  "team-04": TeamCards,
   "blog-01": Blog01,
   "hero-01": Hero01,
   "navbar-01": Navbar01,

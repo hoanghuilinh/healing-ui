@@ -3888,6 +3888,78 @@
       ]
     },
     {
+      "name": "team-02",
+      "type": "registry:block",
+      "title": "Team centered",
+      "description": "Centered four-column grid of team members with avatar, name and role.",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/avatar"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#team-02",
+      "files": [
+        {
+          "path": "registry/healing/blocks/team-02/page.tsx",
+          "type": "registry:page",
+          "target": "app/team-02/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/team-02/components/team-centered.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "team-03",
+      "type": "registry:block",
+      "title": "Team grid",
+      "description": "Four-column grid of team members with avatar, bio and social links.",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/avatar",
+        "@healing/social-button"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#team-03",
+      "files": [
+        {
+          "path": "registry/healing/blocks/team-03/page.tsx",
+          "type": "registry:page",
+          "target": "app/team-03/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/team-03/components/team-grid.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "team-04",
+      "type": "registry:block",
+      "title": "Team cards",
+      "description": "Four-column grid of gray team member cards with header actions.",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/avatar",
+        "@healing/button",
+        "@healing/social-button"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#team-04",
+      "files": [
+        {
+          "path": "registry/healing/blocks/team-04/page.tsx",
+          "type": "registry:page",
+          "target": "app/team-04/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/team-04/components/team-cards.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "blog-01",
       "type": "registry:block",
       "title": "Blog 01",

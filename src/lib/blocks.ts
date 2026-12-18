@@ -938,6 +938,30 @@ export const BLOCKS: readonly Block[] = [
     figma: "1377:11884",
     files: ["registry/healing/blocks/testimonial-16/page.tsx", "registry/healing/blocks/testimonial-16/components/testimonial-case-studies.tsx", "registry/healing/blocks/testimonial-16/components/company-logos.ts"],
   },
+  {
+    name: "team-02",
+    title: "Team centered",
+    description: "Lưới 4 cột thành viên căn giữa: avatar, tên, chức danh.",
+    category: "marketing",
+    figma: "1497:249247",
+    files: ["registry/healing/blocks/team-02/page.tsx", "registry/healing/blocks/team-02/components/team-centered.tsx"],
+  },
+  {
+    name: "team-03",
+    title: "Team grid",
+    description: "Lưới 4 cột thành viên chữ trái: avatar, giới thiệu, mạng xã hội.",
+    category: "marketing",
+    figma: "1497:249247",
+    files: ["registry/healing/blocks/team-03/page.tsx", "registry/healing/blocks/team-03/components/team-grid.tsx"],
+  },
+  {
+    name: "team-04",
+    title: "Team cards",
+    description: "Thẻ thành viên nền xám 4 cột, đầu trang có hai nút.",
+    category: "marketing",
+    figma: "1497:249247",
+    files: ["registry/healing/blocks/team-04/page.tsx", "registry/healing/blocks/team-04/components/team-cards.tsx"],
+  },
 ]
 
 /** Trang xem riêng của mọi block (test a11y, ảnh chụp). */
