@@ -4025,6 +4025,30 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "blog-18",
+      "type": "registry:block",
+      "title": "Blog 18",
+      "description": "Section blog lưới hai cột thẻ lớn theo Figma Blog section (simple-left-aligned-02).",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/link"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#blog-18",
+      "files": [
+        {
+          "path": "registry/healing/blocks/blog-18/page.tsx",
+          "type": "registry:page",
+          "target": "app/blog-18/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/blog-18/components/blog-section-grid.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }

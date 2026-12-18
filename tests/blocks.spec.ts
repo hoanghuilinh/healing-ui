@@ -1008,3 +1008,17 @@ test("block blog-17: số đo Figma, cột bài 768 giữa trang, thẻ ngang", 
   expect(Math.round((await root.boundingBox())!.height)).toBe(3394)
   await expect(cards).toHaveCount(6)
 })
+
+test("block blog-18: số đo Figma, lưới hai cột, nút View all posts căn phải", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto("/view/blog-18")
+  const root = page.locator("[data-slot=blog-section-grid]")
+  expect(Math.round((await root.boundingBox())!.height)).toBe(1611)
+  await expect(root.getByRole("article")).toHaveCount(4)
+  const btn = (await root.getByRole("link", { name: "View all posts" }).boundingBox())!
+  expect(Math.round(btn.x + btn.width)).toBe(1340)
+  await page.setViewportSize({ width: 393, height: 852 })
+  await page.goto("/view/blog-18")
+  expect(Math.round((await root.boundingBox())!.height)).toBe(2046)
+  expect(Math.round((await root.getByRole("link", { name: "View all posts" }).boundingBox())!.width)).toBe(361)
+})
