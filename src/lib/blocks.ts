@@ -714,6 +714,38 @@ export const BLOCKS: readonly Block[] = [
     figma: "1360:3700",
     files: ["registry/healing/blocks/faq-08/page.tsx", "registry/healing/blocks/faq-08/components/faq-icon-list-image.tsx"],
   },
+  {
+    name: "social-proof-02",
+    title: "Social proof: cards",
+    description: "Lưới 8 thẻ logo công ty (style badge); hai theme default và brand.",
+    category: "marketing",
+    figma: "7964:17882",
+    files: ["registry/healing/blocks/social-proof-02/page.tsx", "registry/healing/blocks/social-proof-02/components/social-proof-cards.tsx", "registry/healing/blocks/social-proof-02/components/company-logos.ts"],
+  },
+  {
+    name: "social-proof-03",
+    title: "Social proof: masked",
+    description: "Dải logo một hàng, hai mép mờ dần; hai theme default và brand.",
+    category: "marketing",
+    figma: "7963:10612",
+    files: ["registry/healing/blocks/social-proof-03/page.tsx", "registry/healing/blocks/social-proof-03/components/social-proof-masked.tsx", "registry/healing/blocks/social-proof-03/components/company-logos.ts"],
+  },
+  {
+    name: "social-proof-04",
+    title: "Social proof: dual",
+    description: "Hai hàng logo công ty; hai theme default và brand.",
+    category: "marketing",
+    figma: "4045:426320",
+    files: ["registry/healing/blocks/social-proof-04/page.tsx", "registry/healing/blocks/social-proof-04/components/social-proof-dual.tsx", "registry/healing/blocks/social-proof-04/components/company-logos.ts"],
+  },
+  {
+    name: "social-proof-05",
+    title: "Social proof: card",
+    description: "Dải logo công ty trong thẻ nền xám; hai theme default và brand.",
+    category: "marketing",
+    figma: "1667:399453",
+    files: ["registry/healing/blocks/social-proof-05/page.tsx", "registry/healing/blocks/social-proof-05/components/social-proof-card.tsx", "registry/healing/blocks/social-proof-05/components/company-logos.ts"],
+  },
 ]
 
 /** Trang xem riêng của mọi block (test a11y, ảnh chụp). */

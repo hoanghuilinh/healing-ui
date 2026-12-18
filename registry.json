@@ -3343,6 +3343,110 @@
       ]
     },
     {
+      "name": "social-proof-02",
+      "type": "registry:block",
+      "title": "Social proof: cards",
+      "description": "Social proof section with a grid of company logo cards, default and brand themes.",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#social-proof-02",
+      "files": [
+        {
+          "path": "registry/healing/blocks/social-proof-02/page.tsx",
+          "type": "registry:page",
+          "target": "app/social-proof-02/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/social-proof-02/components/social-proof-cards.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/social-proof-02/components/company-logos.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "social-proof-03",
+      "type": "registry:block",
+      "title": "Social proof: masked",
+      "description": "Social proof section with a single row of company logos fading at both edges, default and brand themes.",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#social-proof-03",
+      "files": [
+        {
+          "path": "registry/healing/blocks/social-proof-03/page.tsx",
+          "type": "registry:page",
+          "target": "app/social-proof-03/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/social-proof-03/components/social-proof-masked.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/social-proof-03/components/company-logos.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "social-proof-04",
+      "type": "registry:block",
+      "title": "Social proof: dual",
+      "description": "Social proof section with two rows of company logos, default and brand themes.",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#social-proof-04",
+      "files": [
+        {
+          "path": "registry/healing/blocks/social-proof-04/page.tsx",
+          "type": "registry:page",
+          "target": "app/social-proof-04/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/social-proof-04/components/social-proof-dual.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/social-proof-04/components/company-logos.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "social-proof-05",
+      "type": "registry:block",
+      "title": "Social proof: card",
+      "description": "Social proof section with company logos inside a card, default and brand themes.",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#social-proof-05",
+      "files": [
+        {
+          "path": "registry/healing/blocks/social-proof-05/page.tsx",
+          "type": "registry:page",
+          "target": "app/social-proof-05/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/social-proof-05/components/social-proof-card.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/social-proof-05/components/company-logos.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "navbar-01",
       "type": "registry:block",
       "title": "Navbar 01",

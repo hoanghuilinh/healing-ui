@@ -73,6 +73,10 @@ import FaqIconGridCentered from "@/registry/healing/blocks/faq-06/page"
 import FaqIconGrid from "@/registry/healing/blocks/faq-07/page"
 import FaqIconListImage from "@/registry/healing/blocks/faq-08/page"
 import SocialProof01 from "@/registry/healing/blocks/social-proof-01/page"
+import SocialProofCards from "@/registry/healing/blocks/social-proof-02/page"
+import SocialProofMasked from "@/registry/healing/blocks/social-proof-03/page"
+import SocialProofDual from "@/registry/healing/blocks/social-proof-04/page"
+import SocialProofCard from "@/registry/healing/blocks/social-proof-05/page"
 import NotFound01 from "@/registry/healing/blocks/not-found-01/page"
 import NotFound02 from "@/registry/healing/blocks/not-found-02/page"
 import AppShell01 from "@/registry/healing/blocks/app-shell-01/page"
@@ -164,6 +168,10 @@ const BLOCK_PAGES: Record<string, React.ComponentType> = {
   "faq-07": FaqIconGrid,
   "faq-08": FaqIconListImage,
   "social-proof-01": SocialProof01,
+  "social-proof-02": SocialProofCards,
+  "social-proof-03": SocialProofMasked,
+  "social-proof-04": SocialProofDual,
+  "social-proof-05": SocialProofCard,
   "not-found-01": NotFound01,
   "not-found-02": NotFound02,
   "app-shell-01": AppShell01,
