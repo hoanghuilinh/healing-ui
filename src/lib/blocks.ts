@@ -746,6 +746,46 @@ export const BLOCKS: readonly Block[] = [
     figma: "1667:399453",
     files: ["registry/healing/blocks/social-proof-05/page.tsx", "registry/healing/blocks/social-proof-05/components/social-proof-card.tsx", "registry/healing/blocks/social-proof-05/components/company-logos.ts"],
   },
+  {
+    name: "metrics-02",
+    title: "Metrics: centered",
+    description: "Đầu căn giữa có featured icon, 3 số liệu cách vạch dọc; hai theme default và brand.",
+    category: "marketing",
+    figma: "1369:3046",
+    files: ["registry/healing/blocks/metrics-02/page.tsx", "registry/healing/blocks/metrics-02/components/metrics-centered.tsx"],
+  },
+  {
+    name: "metrics-03",
+    title: "Metrics: minimal",
+    description: "Chỉ dải 4 số liệu có vạch trên dưới; hai theme default và brand.",
+    category: "marketing",
+    figma: "1374:97",
+    files: ["registry/healing/blocks/metrics-03/page.tsx", "registry/healing/blocks/metrics-03/components/metrics-minimal.tsx"],
+  },
+  {
+    name: "metrics-04",
+    title: "Metrics: card",
+    description: "3 số liệu trong thẻ nền xám hoặc nền brand; hai theme default và brand.",
+    category: "marketing",
+    figma: "1369:5123",
+    files: ["registry/healing/blocks/metrics-04/page.tsx", "registry/healing/blocks/metrics-04/components/metrics-card.tsx"],
+  },
+  {
+    name: "metrics-05",
+    title: "Metrics: with actions",
+    description: "Tiêu đề và hai nút một hàng, 4 số liệu có mô tả bên dưới.",
+    category: "marketing",
+    figma: "1369:4601",
+    files: ["registry/healing/blocks/metrics-05/page.tsx", "registry/healing/blocks/metrics-05/components/metrics-actions.tsx"],
+  },
+  {
+    name: "metrics-06",
+    title: "Metrics: with icons",
+    description: "Tiêu đề và hai nút bên trái, lưới 2 x 2 số liệu có featured icon bên phải.",
+    category: "marketing",
+    figma: "1369:4620",
+    files: ["registry/healing/blocks/metrics-06/page.tsx", "registry/healing/blocks/metrics-06/components/metrics-icons.tsx"],
+  },
 ]
 
 /** Trang xem riêng của mọi block (test a11y, ảnh chụp). */

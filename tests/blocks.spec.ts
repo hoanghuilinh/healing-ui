@@ -2275,6 +2275,57 @@ test("block social-proof-02: theme brand và dark mode dùng logo một màu tha
   ).toBe(0)
 })
 
+for (const [name, slot, desk, mob, count] of [
+  ["metrics-02", "metrics-centered", 542, 722, 3],
+  ["metrics-03", "metrics-minimal", 432, 624, 4],
+  ["metrics-04", "metrics-card", 590, 752, 3],
+  ["metrics-05", "metrics-actions", 514, 938, 4],
+  ["metrics-06", "metrics-icons", 424, 1154, 4],
+] as const) {
+  test(`block ${name}: cao khớp Figma, ${count} số liệu cùng hàng ở desktop, xếp dọc ở mobile`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.goto(`/view/${name}`)
+    const root = page.locator(`[data-slot=${slot}]`).first()
+    expect(Math.round((await root.boundingBox())!.height)).toBe(desk)
+    const items = root.locator("li")
+    await expect(items).toHaveCount(count)
+    const top = async () =>
+      items.evaluateAll((els) =>
+        els.map((e) => Math.round(e.getBoundingClientRect().top))
+      )
+    const desktopTops = await top()
+    // metrics-06 là lưới 2 x 2: hàng đầu có 2 số liệu.
+    expect(desktopTops.filter((t) => t === desktopTops[0]).length).toBe(
+      name === "metrics-06" ? 2 : count
+    )
+    await page.setViewportSize({ width: 393, height: 900 })
+    await page.reload()
+    expect(Math.round((await root.boundingBox())!.height)).toBe(mob)
+    expect(new Set(await top()).size).toBe(count)
+  })
+}
+
+test("block metrics-05, metrics-06: mobile nút chính lên trên, rộng hết; desktop nút chính bên phải", async ({
+  page,
+}) => {
+  for (const name of ["metrics-05", "metrics-06"]) {
+    await page.setViewportSize({ width: 393, height: 900 })
+    await page.goto(`/view/${name}`)
+    const primary = page.getByRole("link", { name: "Get started" })
+    const secondary = page.getByRole("link", { name: "Demo" })
+    const p = (await primary.boundingBox())!
+    const s2 = (await secondary.boundingBox())!
+    expect(p.y).toBeLessThan(s2.y)
+    expect(Math.round(p.width)).toBe(361)
+    await page.setViewportSize({ width: 1440, height: 900 })
+    expect((await primary.boundingBox())!.x).toBeGreaterThan(
+      (await secondary.boundingBox())!.x
+    )
+  }
+})
+
 test("block faq-02: mục đang mở có nền, mục đóng không nền", async ({
   page,
 }) => {

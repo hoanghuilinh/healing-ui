@@ -3030,6 +3030,126 @@
       ]
     },
     {
+      "name": "metrics-02",
+      "type": "registry:block",
+      "title": "Metrics: centered",
+      "description": "Centered metrics section with a featured icon and three metrics separated by dividers, default and brand themes.",
+      "dependencies": [
+        "@healing-icons/react"
+      ],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/featured-icon"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#metrics-02",
+      "files": [
+        {
+          "path": "registry/healing/blocks/metrics-02/page.tsx",
+          "type": "registry:page",
+          "target": "app/metrics-02/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/metrics-02/components/metrics-centered.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "metrics-03",
+      "type": "registry:block",
+      "title": "Metrics: minimal",
+      "description": "Minimal metrics strip with four centered metrics between top and bottom rules, default and brand themes.",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#metrics-03",
+      "files": [
+        {
+          "path": "registry/healing/blocks/metrics-03/page.tsx",
+          "type": "registry:page",
+          "target": "app/metrics-03/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/metrics-03/components/metrics-minimal.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "metrics-04",
+      "type": "registry:block",
+      "title": "Metrics: card",
+      "description": "Metrics section with three metrics inside a gray or brand card, default and brand themes.",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#metrics-04",
+      "files": [
+        {
+          "path": "registry/healing/blocks/metrics-04/page.tsx",
+          "type": "registry:page",
+          "target": "app/metrics-04/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/metrics-04/components/metrics-card.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "metrics-05",
+      "type": "registry:block",
+      "title": "Metrics: with actions",
+      "description": "Metrics section with a heading, two actions and four metrics with descriptions.",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#metrics-05",
+      "files": [
+        {
+          "path": "registry/healing/blocks/metrics-05/page.tsx",
+          "type": "registry:page",
+          "target": "app/metrics-05/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/metrics-05/components/metrics-actions.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "metrics-06",
+      "type": "registry:block",
+      "title": "Metrics: with icons",
+      "description": "Metrics section with a heading and actions beside a two by two grid of metrics with featured icons.",
+      "dependencies": [
+        "@healing-icons/react"
+      ],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/featured-icon"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#metrics-06",
+      "files": [
+        {
+          "path": "registry/healing/blocks/metrics-06/page.tsx",
+          "type": "registry:page",
+          "target": "app/metrics-06/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/metrics-06/components/metrics-icons.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "header-01",
       "type": "registry:block",
       "title": "Header 01",
