@@ -2393,6 +2393,55 @@ test("block metrics-10: thẻ kính luôn sáng ở dark mode; nút chính lên 
   expect(Math.round(p.width)).toBe(361)
 })
 
+for (const [name, slot, desk, mob] of [
+  ["testimonial-02", "testimonial-logo", 536, 542],
+  ["testimonial-03", "testimonial-logos", 552, 542],
+  ["testimonial-04", "testimonial-image", 520, 620],
+] as const) {
+  test(`block ${name}: cao khớp Figma desktop và mobile`, async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.goto(`/view/${name}`)
+    const root = page.locator(`[data-slot=${slot}]`).first()
+    expect(Math.round((await root.boundingBox())!.height)).toBe(desk)
+    await page.setViewportSize({ width: 393, height: 900 })
+    await page.reload()
+    expect(Math.round((await root.boundingBox())!.height)).toBe(mob)
+  })
+}
+
+test("block testimonial-03: desktop hiện 5 logo; mobile một logo, nút mũi tên đổi logo", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto("/view/testimonial-03")
+  const root = page.locator("[data-slot=testimonial-logos]").first()
+  await expect(
+    root.getByRole("list", { name: "Customers" }).getByRole("img")
+  ).toHaveCount(5)
+  await expect(root.getByRole("button", { name: "Next customer" })).toBeHidden()
+  await page.setViewportSize({ width: 393, height: 900 })
+  const pager = root.locator("[data-slot=testimonial-logos-pager]")
+  await expect(root.getByRole("list", { name: "Customers" })).toBeHidden()
+  await expect(pager.getByRole("img")).toHaveAccessibleName("GlobalBank")
+  await pager.getByRole("button", { name: "Next customer" }).click()
+  await expect(pager.getByRole("img")).toHaveAccessibleName("Ikigai Labs")
+  await pager.getByRole("button", { name: "Previous customer" }).click()
+  await pager.getByRole("button", { name: "Previous customer" }).click()
+  await expect(pager.getByRole("img")).toHaveAccessibleName("Warpspeed")
+})
+
+test("block testimonial-04: desktop khối chữ dạt mép phải, canh đỉnh với ảnh như Figma", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto("/view/testimonial-04")
+  const root = page.locator("[data-slot=testimonial-image]").first()
+  const r = (await root.boundingBox())!
+  const q = (await root.locator("blockquote").boundingBox())!
+  expect(Math.round(q.x - r.x)).toBe(572)
+  expect(Math.round(q.y - r.y)).toBe(140)
+})
+
 test("block faq-02: mục đang mở có nền, mục đóng không nền", async ({
   page,
 }) => {
