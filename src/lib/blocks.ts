@@ -674,6 +674,46 @@ export const BLOCKS: readonly Block[] = [
     figma: "1360:3707",
     files: ["registry/healing/blocks/faq-03/page.tsx", "registry/healing/blocks/faq-03/components/faq-split.tsx"],
   },
+  {
+    name: "faq-04",
+    title: "FAQ: split cards",
+    description: "Section hỏi đáp hai cột: chữ bên trái, hỏi đáp dạng thẻ bên phải; hai theme default và brand.",
+    category: "marketing",
+    figma: "1360:3705",
+    files: ["registry/healing/blocks/faq-04/page.tsx", "registry/healing/blocks/faq-04/components/faq-split-cards.tsx"],
+  },
+  {
+    name: "faq-05",
+    title: "FAQ: grid",
+    description: "Lưới 3 cột hỏi đáp luôn mở, có link Learn more, thẻ liên hệ ngang; hai theme default và brand.",
+    category: "marketing",
+    figma: "1360:3702",
+    files: ["registry/healing/blocks/faq-05/page.tsx", "registry/healing/blocks/faq-05/components/faq-grid.tsx"],
+  },
+  {
+    name: "faq-06",
+    title: "FAQ: icon grid centered",
+    description: "Lưới 3 cột hỏi đáp căn giữa có featured icon, thẻ liên hệ có nhóm avatar; hai theme default và brand.",
+    category: "marketing",
+    figma: "1360:3696",
+    files: ["registry/healing/blocks/faq-06/page.tsx", "registry/healing/blocks/faq-06/components/faq-icon-grid-centered.tsx"],
+  },
+  {
+    name: "faq-07",
+    title: "FAQ: icon grid",
+    description: "Lưới 3 cột hỏi đáp căn trái có featured icon, thẻ liên hệ ngang; hai theme default và brand.",
+    category: "marketing",
+    figma: "1360:3698",
+    files: ["registry/healing/blocks/faq-07/page.tsx", "registry/healing/blocks/faq-07/components/faq-icon-grid.tsx"],
+  },
+  {
+    name: "faq-08",
+    title: "FAQ: icon list with image",
+    description: "Danh sách hỏi đáp có featured icon bên cạnh ảnh; hai theme default và brand.",
+    category: "marketing",
+    figma: "1360:3700",
+    files: ["registry/healing/blocks/faq-08/page.tsx", "registry/healing/blocks/faq-08/components/faq-icon-list-image.tsx"],
+  },
 ]
 
 /** Trang xem riêng của mọi block (test a11y, ảnh chụp). */
