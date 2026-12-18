@@ -215,6 +215,10 @@ const SAMPLES: Record<string, { name: string; jsx: string }> = {
     name: "List, ListItem, ListItemContent, ListItemTitle",
     jsx: '<List><ListItem render={<a href="#" />}><ListItemContent><ListItemTitle>Mục</ListItemTitle></ListItemContent></ListItem></List>',
   },
+  "slider-field": {
+    name: "SliderField",
+    jsx: '<SliderField label="Độ mờ" defaultValue={60} />',
+  },
   slider: {
     name: "Slider",
     jsx: '<Slider defaultValue={[20, 80]} thumbLabels={["Từ", "Đến"]} />',

@@ -1,0 +1,187 @@
+"use client"
+
+import * as React from "react"
+import { Slider as SliderPrimitive } from "@base-ui/react/slider"
+
+import { cn } from "@/registry/healing/lib/utils"
+
+// Slider field theo Figma Slider field (18752:600): ô nhập có thanh tô theo giá trị, nhãn trái, số phải.
+// Kéo (hoặc ← →) để đổi; bấm vào số hoặc Enter để gõ số (Figma state=typing), Enter hoặc rời ô để lưu, Esc để huỷ.
+// Bảng ánh xạ: docs/mapping/slider-field.md.
+
+type SliderFieldSize = "xs" | "sm" | "md" | "lg"
+type SliderFieldTone = "neutral" | "brand"
+
+/** Cao 32, 36, 40, 44; đệm ngang 8 (xs), 12; chữ Text sm (xs, sm), Text md (md, lg). */
+const SIZE: Record<SliderFieldSize, string> = {
+  xs: "h-8 px-md text-sm",
+  sm: "h-9 px-xl text-sm",
+  md: "h-10 px-xl text-md",
+  lg: "h-11 px-xl text-md",
+}
+
+/** Màu thanh tô: mặc định, hover, đang kéo. */
+const TONE: Record<SliderFieldTone, string> = {
+  neutral:
+    "bg-tertiary group-hover/slider-field:bg-tertiary-hover group-data-dragging/slider-field:bg-tertiary-pressed",
+  brand:
+    "bg-brand-primary group-hover/slider-field:bg-brand-secondary group-data-dragging/slider-field:bg-brand-primary-pressed",
+}
+
+type SliderFieldProps = Omit<
+  React.ComponentProps<typeof SliderPrimitive.Root>,
+  "value" | "defaultValue" | "onValueChange" | "children" | "className"
+> & {
+  className?: string
+  /** Tên trường, hiện bên trái và là tên của thanh trượt cho trình đọc. */
+  label: React.ReactNode
+  value?: number
+  defaultValue?: number
+  onValueChange?: (value: number) => void
+  /** xs 32 (mặc định) · sm 36 · md 40 · lg 44, cao như Input cùng size. */
+  size?: SliderFieldSize
+  /** neutral (mặc định, thanh tô bg-tertiary) · brand. */
+  tone?: SliderFieldTone
+  /** Định dạng số hiện bên phải và đọc cho trình đọc, ví dụ { style: "unit", unit: "percent" }. */
+  format?: Intl.NumberFormatOptions
+  locale?: Intl.LocalesArgument
+}
+
+function clampStep(v: number, min: number, max: number, step: number) {
+  const stepped = Math.round((v - min) / step) * step + min
+  const decimals = (String(step).split(".")[1] ?? "").length
+  return Math.min(max, Math.max(min, Number(stepped.toFixed(decimals))))
+}
+
+function SliderField({
+  label,
+  value: valueProp,
+  defaultValue,
+  onValueChange,
+  size = "xs",
+  tone = "neutral",
+  min = 0,
+  max = 100,
+  step = 1,
+  format,
+  locale,
+  disabled,
+  className,
+  ...props
+}: SliderFieldProps) {
+  const [inner, setInner] = React.useState(defaultValue ?? min)
+  const value = valueProp ?? inner
+  const [editing, setEditing] = React.useState(false)
+  const [draft, setDraft] = React.useState("")
+  const labelId = React.useId()
+  const formatter = React.useMemo(() => new Intl.NumberFormat(locale, format), [locale, format])
+
+  const commit = (v: number) => {
+    if (valueProp === undefined) setInner(v)
+    onValueChange?.(v)
+  }
+
+  const startEditing = () => {
+    if (disabled) return
+    setDraft(String(value))
+    setEditing(true)
+  }
+
+  const finishEditing = (save: boolean) => {
+    if (save) {
+      // Chấp nhận dấu phẩy thập phân và bỏ ký tự không phải số (%, px...).
+      const n = Number.parseFloat(draft.replace(",", ".").replace(/[^\d.-]/g, ""))
+      if (Number.isFinite(n)) commit(clampStep(n, min, max, step))
+    }
+    setEditing(false)
+  }
+
+  return (
+    <SliderPrimitive.Root
+      data-slot="slider-field"
+      data-size={size}
+      data-tone={tone}
+      data-editing={editing || undefined}
+      // Chữ mờ 50% khi tắt (WCAG miễn tương phản cho thành phần bị tắt); aria-disabled cho trình đọc và axe biết.
+      aria-disabled={disabled || undefined}
+      value={value}
+      onValueChange={(v) => commit(v as number)}
+      min={min}
+      max={max}
+      step={step}
+      format={format}
+      locale={locale}
+      disabled={disabled}
+      className={cn("group/slider-field w-full data-disabled:opacity-50", className)}
+      {...props}
+    >
+      <SliderPrimitive.Control
+        data-slot="slider-field-control"
+        className={cn(
+          "relative isolate flex w-full touch-none items-center gap-md overflow-hidden rounded-md bg-primary shadow-xs select-none",
+          "cursor-ew-resize data-disabled:cursor-not-allowed",
+          // Viền vẽ ở lớp ::after nằm trên thanh tô (như khung Border của Figma).
+          "after:pointer-events-none after:absolute after:inset-0 after:z-10 after:rounded-[inherit] after:inset-ring after:inset-ring-(--color-border-control)",
+          "hover:after:inset-ring-(--color-border-control-hover) data-dragging:after:inset-ring-(--color-border-control-hover)",
+          "has-[input[type=range]:focus-visible]:shadow-focus-ring-shadow-xs",
+          // Đang gõ: viền brand 2 px và vòng focus (Figma state=typing), ẩn thanh tô.
+          "group-data-editing/slider-field:cursor-text group-data-editing/slider-field:shadow-focus-ring-shadow-xs",
+          "group-data-editing/slider-field:after:inset-ring-2 group-data-editing/slider-field:after:inset-ring-(--color-border-brand)",
+          SIZE[size]
+        )}
+      >
+        <SliderPrimitive.Track
+          data-slot="slider-field-track"
+          className="absolute inset-0 -z-10 group-data-editing/slider-field:hidden"
+        >
+          <SliderPrimitive.Indicator data-slot="slider-field-indicator" className={cn("h-full", TONE[tone])} />
+          <SliderPrimitive.Thumb
+            data-slot="slider-field-thumb"
+            aria-labelledby={labelId}
+            className="h-full w-px opacity-0"
+            onKeyDown={(e) => {
+              if (e.key === "Enter") {
+                e.preventDefault()
+                startEditing()
+              }
+            }}
+          />
+        </SliderPrimitive.Track>
+        <span id={labelId} data-slot="slider-field-label" className="min-w-0 flex-1 truncate text-secondary">
+          {label}
+        </span>
+        {editing ? (
+          <input
+            data-slot="slider-field-input"
+            autoFocus
+            aria-labelledby={labelId}
+            inputMode="decimal"
+            value={draft}
+            onChange={(e) => setDraft(e.target.value)}
+            onFocus={(e) => e.target.select()}
+            onBlur={() => finishEditing(true)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter") finishEditing(true)
+              if (e.key === "Escape") finishEditing(false)
+            }}
+            onPointerDown={(e) => e.stopPropagation()}
+            className="w-16 min-w-0 bg-transparent text-right font-medium text-primary tabular-nums outline-none"
+          />
+        ) : (
+          // Bấm vào số để gõ (Figma: bấm để gõ số chính xác); chặn pointerdown để giá trị không nhảy theo chỗ bấm.
+          <span
+            data-slot="slider-field-value"
+            onPointerDown={(e) => e.stopPropagation()}
+            onClick={startEditing}
+            className="shrink-0 cursor-text font-medium text-primary tabular-nums group-data-disabled/slider-field:cursor-not-allowed"
+          >
+            {formatter.format(value)}
+          </span>
+        )}
+      </SliderPrimitive.Control>
+    </SliderPrimitive.Root>
+  )
+}
+
+export { SliderField }
+export type { SliderFieldProps, SliderFieldSize, SliderFieldTone }

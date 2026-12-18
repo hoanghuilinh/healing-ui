@@ -1523,6 +1523,26 @@
       ]
     },
     {
+      "name": "slider-field",
+      "type": "registry:ui",
+      "title": "Slider field",
+      "description": "Ô nhập số dạng thanh trượt: thanh tô theo giá trị, nhãn trái, số phải; kéo cả ô hoặc nhấp đúp để gõ số (size xs, sm, md, lg; tone neutral, brand).",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/slider-field",
+      "files": [
+        {
+          "path": "registry/healing/ui/slider-field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "list",
       "type": "registry:ui",
       "title": "List",
