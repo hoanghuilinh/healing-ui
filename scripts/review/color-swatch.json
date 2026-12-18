@@ -1,0 +1,100 @@
+{
+ "component": "Color swatch",
+ "figmaSet": "12423:52815",
+ "hoverSelector": "[data-slot=color-swatch-item]",
+ "rows": [
+  {
+   "id": "default",
+   "label": "Mặc định: chưa chọn, đã chọn (md 20)",
+   "note": "Khớp (lệch 7 px khử răng cưa). Đã chọn: vòng 2 px nền, 2 px fg-primary bao ngoài, như Figma.",
+   "variants": [
+    {
+     "type": "default",
+     "size": "md",
+     "selected": "false",
+     "state": "default"
+    },
+    {
+     "type": "default",
+     "size": "md",
+     "selected": "true",
+     "state": "default"
+    }
+   ]
+  },
+  {
+   "id": "hover",
+   "label": "Hover: chưa chọn, đã chọn (md 20)",
+   "note": "Khớp (lệch 14 px). Mới thêm: chưa chọn có quầng 4 px alpha-black-10, viền trong đậm lên alpha-black-20.",
+   "variants": [
+    {
+     "type": "default",
+     "size": "md",
+     "selected": "false",
+     "state": "hover"
+    },
+    {
+     "type": "default",
+     "size": "md",
+     "selected": "true",
+     "state": "hover"
+    }
+   ],
+   "hover": true
+  },
+  {
+   "id": "focused",
+   "label": "Focus: chưa chọn, đã chọn (md 20)",
+   "note": "Khớp (lệch 5 px). Mới thêm: chưa chọn dùng focus ring chuẩn; đã chọn đổi vòng ngoài sang màu focus ring.",
+   "variants": [
+    {
+     "type": "default",
+     "size": "md",
+     "selected": "false",
+     "state": "focused"
+    },
+    {
+     "type": "default",
+     "size": "md",
+     "selected": "true",
+     "state": "focused"
+    }
+   ],
+   "focus": true
+  },
+  {
+   "id": "size",
+   "label": "Cỡ sm, md, lg, xl (ColorSwatch)",
+   "note": "Khớp (lệch 5 px). sm 16, md 20, lg 24, xl 28 dùng ColorSwatch với size-4/5/6/7.",
+   "variants": [
+    {
+     "type": "default",
+     "size": "sm",
+     "selected": "false",
+     "state": "default"
+    },
+    {
+     "type": "default",
+     "size": "md",
+     "selected": "false",
+     "state": "default"
+    },
+    {
+     "type": "default",
+     "size": "lg",
+     "selected": "false",
+     "state": "default"
+    },
+    {
+     "type": "default",
+     "size": "xl",
+     "selected": "false",
+     "state": "default"
+    }
+   ]
+  }
+ ],
+ "questions": [
+  "Figma có type=action (ô dấu cộng để lưu màu mới); code chưa có, Color picker hiện lưu màu bằng nút riêng. Có cần làm ô này không?"
+ ]
+}

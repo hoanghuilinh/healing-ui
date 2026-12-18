@@ -21,3 +21,9 @@ Claude tự duyệt theo A13 (17/12/2026). Nguồn: Figma Color picker 12423:526
 Claude tự duyệt theo A13. Trang so Figma và code: https://claude.ai/artifact/71eDw59hcWRTYHnj9LJsvY
 - Sửa: ô chọn định dạng tách riêng rộng 72, cách nhóm ô mã 12, nhãn "Hex"; ô mã hiện không # và có chấm màu 16 (cả bản đầy đủ); ô % rộng 56, "100%" liền; vòng ô màu đã chọn fg-primary (trước brand); minimal bo 12 (trước 16).
 - Giữ có chủ đích: nút X góc trên của Figma solid-color do khung chứa lo (Popover của Color input); tab Solid, Gradient, Image chưa làm. Figma ghi mã 7F56D9 nhưng tay nắm và ô chọn là 155DFC (dữ liệu mẫu lệch, không ảnh hưởng code).
+
+## Lên Stable (17/12/2026)
+
+Color swatch (ColorSwatch, ColorSwatchItem) Stable, Claude tự duyệt theo A13. Trang so 5 hàng: https://claude.ai/artifact/7ubBgnqPEJ8TKeCij3V7uF
+- Thêm ColorSwatchItem (radio có hover, focus, đã chọn như Figma); ô màu đã lưu trong Color picker dùng nó.
+- Chưa làm: type=action (ô dấu cộng), ghi câu hỏi trên trang so.

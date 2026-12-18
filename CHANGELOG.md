@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 17/12/2026
 
+- **Color swatch** (ColorSwatch, ColorSwatchItem) Stable (trang so 5 hàng, Claude tự duyệt theo A13): thêm ColorSwatchItem có hover, focus, đã chọn theo Figma. Từ đây mọi thay đổi ghi ở đây.
 - **Tactile icon button** (IconButton hierarchy tactile) Stable (trang so 6 hàng, Claude tự duyệt theo A13): icon mờ 60%. Từ đây mọi thay đổi ghi ở đây.
 - **Tactile button** (Button hierarchy tactile) Stable (trang so 6 hàng, Claude tự duyệt theo A13): icon mờ 60% như Figma. Từ đây mọi thay đổi ghi ở đây.
 - **.Hint text** (FieldDescription, FieldError) Stable (trang so 5 kiểu × 4 cỡ, Claude tự duyệt theo A13): icon lg, xl 20. Từ đây mọi thay đổi ghi ở đây.
