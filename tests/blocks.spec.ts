@@ -2854,6 +2854,38 @@ test("block team-14: cao khớp Figma; cụm 5 ảnh trang trí ẩn với trìn
   expect(Math.round((await root.boundingBox())!.height)).toBe(1056)
 })
 
+for (const [name, slot, desk, mob] of [
+  ["newsletter-03", "newsletter-left", 286, 446],
+  // Figma mobile 526: tiêu đề 2 dòng; Chrome vẽ vừa 1 dòng nên thấp 38.
+  ["newsletter-04", "newsletter-card-centered", 520, 488],
+] as const) {
+  test(`block ${name}: cao khớp Figma; gửi email báo trạng thái; theme brand đổi nền`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.goto(`/view/${name}`)
+    const roots = page.locator(`[data-slot=${slot}]`)
+    const root = roots.first()
+    expect(Math.round((await root.boundingBox())!.height)).toBe(desk)
+    const form = root.locator("form")
+    expect(Math.round((await form.boundingBox())!.width)).toBe(448)
+    await root.getByRole("textbox", { name: "Email" }).fill("a@b.co")
+    await root.getByRole("button", { name: "Subscribe" }).click()
+    await expect(root.getByRole("status")).toHaveText(/Thanks for subscribing/)
+    const bg = async (i: number) => {
+      const el =
+        name === "newsletter-03"
+          ? roots.nth(i)
+          : roots.nth(i).locator(":scope > div > div")
+      return el.evaluate((e) => getComputedStyle(e).backgroundColor)
+    }
+    expect(await bg(1)).not.toBe(await bg(0))
+    await page.setViewportSize({ width: 393, height: 900 })
+    await page.reload()
+    expect(Math.round((await root.boundingBox())!.height)).toBe(mob)
+  })
+}
+
 test("block faq-02: mục đang mở có nền, mục đóng không nền", async ({
   page,
 }) => {

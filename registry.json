@@ -3003,6 +3003,56 @@
       ]
     },
     {
+      "name": "newsletter-03",
+      "type": "registry:block",
+      "title": "Newsletter left",
+      "description": "Left-aligned newsletter signup with the email form on the right.",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/field",
+        "@healing/input"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#newsletter-03",
+      "files": [
+        {
+          "path": "registry/healing/blocks/newsletter-03/page.tsx",
+          "type": "registry:page",
+          "target": "app/newsletter-03/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/newsletter-03/components/newsletter-left.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "newsletter-04",
+      "type": "registry:block",
+      "title": "Newsletter card centered",
+      "description": "Centered card with heading, description and an email signup form.",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/field",
+        "@healing/input"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#newsletter-04",
+      "files": [
+        {
+          "path": "registry/healing/blocks/newsletter-04/page.tsx",
+          "type": "registry:page",
+          "target": "app/newsletter-04/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/newsletter-04/components/newsletter-card-centered.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "metrics-01",
       "type": "registry:block",
       "title": "Metrics 01",
