@@ -82,9 +82,13 @@ function Separator({
       data-tone={tone}
       className={cn(
         "flex w-full items-center gap-md text-sm font-medium text-tertiary",
-        variant === "band" && "rounded-md bg-secondary py-md",
+        variant === "band" && "bg-secondary",
+        // band giữa: Divider background-fill (bo 8, đệm dọc 8). band đầu hàng: solid-text-divider
+        // (vuông góc, đệm 20 và 6, chữ Text xs Medium viết hoa).
         variant === "band" &&
-          (align === "center" ? "justify-center px-md" : "px-3xl"),
+          (align === "center"
+            ? "justify-center rounded-md px-md py-md"
+            : "rounded-none px-3xl py-sm text-xs uppercase"),
         className
       )}
       style={typeof style === "function" ? undefined : style}

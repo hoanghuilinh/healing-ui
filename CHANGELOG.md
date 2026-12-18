@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 17/12/2026
 
+- **Divider** (Separator có children) Stable (trang so 8 hàng, Claude tự duyệt theo A13): band align="start" cao 28, vuông góc, chữ xs viết hoa sẵn trong component. Từ đây mọi thay đổi ghi ở đây.
 - **System banner** (Alert layout="banner") Stable (trang so 16 hàng, Claude tự duyệt theo A13): neutral dùng icon sparkle-2 như Figma. Từ đây mọi thay đổi ghi ở đây.
 - **Timeline item** (TimelineItem, TimelineMarker) Stable: đã so cùng Timeline (dọc, ngang, trạng thái). Từ đây mọi thay đổi ghi ở đây.
 - **Metric trend** (MetricTrend) Stable: đã so cùng Metric (4 kiểu × 3 hướng). Từ đây mọi thay đổi ghi ở đây.

@@ -23,7 +23,7 @@
 | Divider `type` 7 giá trị | VARIANT | `children` | Chuỗi chữ: Text sm Medium `text-tertiary`; tiêu đề, Button, Icon button, Button group, Segmented control truyền vào |
 | Divider `style` single-line | VARIANT | `variant="line"` (mặc định) | Hai đường hai bên, gap `spacing-md` (8) |
 | Divider `style` background-fill | VARIANT | `variant="band"` | Nền `bg-secondary`, `radius-md`, đệm dọc `spacing-md` |
-| Divider `type` solid-text-divider | VARIANT | `variant="band" align="start"` | Đệm trái `spacing-3xl` (20); vuông góc, chữ hoa bằng `className` |
+| Divider `type` solid-text-divider | VARIANT | `variant="band" align="start"` | Đệm `spacing-3xl` (20) và `spacing-sm` (6); vuông góc; chữ Text xs Medium viết hoa (sẵn trong component) |
 | Divider `style` dual-line | VARIANT | (không có) | Ghép hai Separator quanh nội dung |
 | Divider `label` | TEXT | `children` | |
 
@@ -35,3 +35,9 @@
 ## Lên Stable (17/12/2026)
 
 Trang so Figma và code 2 hàng (ngang, dọc; 4 tone): https://claude.ai/artifact/UG3qAAGXw19dWeV1QJQCjr. Khớp từng pixel (màu và độ dày). Divider có chữ (children) không có set riêng trong Figma nên không so ảnh. Claude tự duyệt theo A13.
+
+## Lên Stable (17/12/2026)
+
+Divider (Separator có children) Stable, Claude tự duyệt theo A13. Trang so 8 hàng (heading, text, button, button-icon × single-line, background-fill; solid-text-divider): https://claude.ai/artifact/XTXEL3eTighH3CzB1VxaT5
+- Sửa: band align="start" (solid-text-divider) sẵn đệm 20 và 6, vuông góc, chữ xs viết hoa; cao 28 như Figma (trước 32, phải tự thêm className).
+- Không có: dual-line (ghép hai Separator).
