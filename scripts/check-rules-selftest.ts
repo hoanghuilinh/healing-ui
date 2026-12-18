@@ -22,7 +22,8 @@ function runCheck(): { code: number; out: string } {
   }
 }
 
-type Case = { name: string; file: string; content: string; expect: string[] }
+/** content: tạo file mới rồi xoá; prepend: chèn vào đầu một file có sẵn rồi hoàn lại. */
+type Case = { name: string; file: string; content?: string; prepend?: string; expect: string[] }
 
 const CASES: Case[] = [
   {
@@ -48,6 +49,12 @@ const CASES: Case[] = [
     file: "registry/healing/lib/_selftest.ts",
     content: "export {}\n",
     expect: ["registry/healing/lib/_selftest.ts  [registry.json]"],
+  },
+  {
+    name: "registry-deps: file import gói npm chưa khai báo trong dependencies",
+    file: "registry/healing/ui/button.tsx",
+    prepend: 'import "_selftest-pkg"\n',
+    expect: ['registry.json button  [registry-deps]  thiếu "dependencies": _selftest-pkg'],
   },
   {
     name: "review-specs: khoá lạ, trùng id, thiếu label",
@@ -80,14 +87,16 @@ if (base.code !== 0) {
 
 for (const c of CASES) {
   const path = join(ROOT, c.file)
-  writeFileSync(path, c.content)
+  const before = c.prepend ? readFileSync(path, "utf8") : null
+  writeFileSync(path, c.prepend ? `${c.prepend}${before}` : (c.content ?? ""))
   try {
     const r = runCheck()
     console.log(`${c.name}: exit ${r.code}`)
     if (r.code === 0) fail("check:rules không báo lỗi")
     for (const e of c.expect) if (!r.out.includes(e)) fail(`thiếu dòng chứa "${e}"`)
   } finally {
-    rmSync(path, { force: true })
+    if (before !== null) writeFileSync(path, before)
+    else rmSync(path, { force: true })
   }
 }
 

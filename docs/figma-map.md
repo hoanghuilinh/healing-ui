@@ -816,7 +816,7 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
-| 8 | FAQ section | [1360:3728](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1360-3728) | registry/healing/blocks/faq-01 (block) | Có | Có | Có | Aligned | accordion-01 là faq-01 (theme default, brand); 7 type còn lại làm dần |  |
+| 8 | FAQ section | [1360:3728](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1360-3728) | registry/healing/blocks/faq-01 đến 03 (block) | Có | Có | Có | Aligned | accordion-01 là faq-01 (theme default, brand); accordion-02 là faq-02 (mục là thẻ bo 16 đệm 24, mục mở nền bg-secondary, icon trái; khớp 938, mobile 960); accordion-03 là faq-03 (hai cột 588 từ desktop, icon phải, không vạch; khớp 596, mobile 826); 5 type còn lại làm dần |  |
 | 8 | FAQ item | [1358:191490](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1358-191490) | registry/healing/ui/faq-item.tsx | Chưa | Chưa | Chưa | Planned | Tạm dựng trong block faq-01 (Base UI Accordion, icon cộng trừ); tách component khi bảng mapping có FAQ item |  |
 
 ### Trang CTA section ([645:15070](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=645-15070))

@@ -1110,7 +1110,8 @@
       "title": "Tag input",
       "description": "Ô nhập nhiều giá trị dạng thẻ: Enter hoặc dấu phẩy để thêm, dán danh sách, Backspace xoá thẻ cuối, validate, aria-live. size xs đến lg, variant inner, outer.",
       "dependencies": [
-        "@base-ui/react"
+        "@base-ui/react",
+        "@healing-icons/react"
       ],
       "registryDependencies": [
         "@healing/utils",
@@ -3267,6 +3268,9 @@
       "type": "registry:block",
       "title": "Blog 01",
       "description": "Section blog theo Figma Blog section (simple-left-aligned-01): đầu trang, nút xem tất cả, 3 thẻ bài viết có ảnh, chủ đề, tóm tắt, tác giả.",
+      "dependencies": [
+        "@healing-icons/react"
+      ],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -3343,6 +3347,9 @@
       "type": "registry:block",
       "title": "Navbar 01",
       "description": "Thanh điều hướng website theo Figma Dropdown header navigation (simple): logo, menu thả xuống, nút đăng nhập, khung menu mobile.",
+      "dependencies": [
+        "@healing-icons/react"
+      ],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -3369,6 +3376,9 @@
       "type": "registry:block",
       "title": "Careers 01",
       "description": "Section tuyển dụng theo Figma Careers section (simple-03): 6 vị trí có phòng ban, mô tả, địa điểm, hình thức; theme default, brand.",
+      "dependencies": [
+        "@healing-icons/react"
+      ],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -3392,6 +3402,9 @@
       "type": "registry:block",
       "title": "Content 01",
       "description": "Section nội dung theo Figma Content section (simple-01): tiêu đề có Featured icon, bài viết định dạng theo Content item.",
+      "dependencies": [
+        "@healing-icons/react"
+      ],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -3415,6 +3428,9 @@
       "type": "registry:block",
       "title": "Pricing 02",
       "description": "Đầu trang bảng giá theo Figma Pricing page header (simple-dual-check-items): Tabs track chuyển Monthly/Annual, hai thẻ gói tính năng hai cột.",
+      "dependencies": [
+        "@healing-icons/react"
+      ],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -3440,6 +3456,9 @@
       "type": "registry:block",
       "title": "Pricing 03",
       "description": "Đầu trang bảng giá theo Figma Pricing page header (large-table-01): Tabs track chuyển Monthly/Annual, bảng so sánh tính năng ba gói có tooltip giải thích.",
+      "dependencies": [
+        "@healing-icons/react"
+      ],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -3466,6 +3485,9 @@
       "type": "registry:block",
       "title": "Pricing 04",
       "description": "Section bảng giá theo Figma Pricing section (featured-cards-01): chữ bên trái, hai thẻ gói có Featured icon bên phải.",
+      "dependencies": [
+        "@healing-icons/react"
+      ],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -3490,6 +3512,9 @@
       "type": "registry:block",
       "title": "Pricing 05",
       "description": "Section bảng giá theo Figma Pricing section (simple-cards-02): ba thẻ giá đặt trên, gói nổi bật có chú thích mũi tên vẽ tay.",
+      "dependencies": [
+        "@healing-icons/react"
+      ],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -3513,6 +3538,9 @@
       "type": "registry:block",
       "title": "Pricing 06",
       "description": "Section bảng giá theo Figma Pricing section (featured-cards-04): lợi ích có Featured icon bên trái, một thẻ gói tính năng hai cột bên phải.",
+      "dependencies": [
+        "@healing-icons/react"
+      ],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -3538,6 +3566,9 @@
       "type": "registry:block",
       "title": "Pricing 07",
       "description": "Section bảng giá theo Figma Pricing section (simple-cards-03): ba thẻ gói hai nút, danh sách tính năng dấu tích viền.",
+      "dependencies": [
+        "@healing-icons/react"
+      ],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -3562,6 +3593,9 @@
       "type": "registry:block",
       "title": "Pricing 08",
       "description": "Section bảng giá theo Figma Pricing section (featured-cards-03): chữ trái, hai thẻ nền xám có Featured icon nổi trên mép.",
+      "dependencies": [
+        "@healing-icons/react"
+      ],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -3586,6 +3620,9 @@
       "type": "registry:block",
       "title": "Blog 02",
       "description": "Trang danh sách blog theo Figma Blog page header (simple-01): tìm kiếm, tab lọc chủ đề, sắp xếp, lưới bài có thẻ đăng ký bản tin, phân trang.",
+      "dependencies": [
+        "@healing-icons/react"
+      ],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -3617,6 +3654,9 @@
       "type": "registry:block",
       "title": "Blog 03",
       "description": "Trang blog có bài nổi bật theo Figma Blog page header (featured-post-01): ảnh lớn có chữ phủ, tab lọc chủ đề, sắp xếp, lưới bài, phân trang.",
+      "dependencies": [
+        "@healing-icons/react"
+      ],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -3643,6 +3683,9 @@
       "type": "registry:block",
       "title": "Blog 04",
       "description": "Trang blog có thanh bên theo Figma Blog page header (sidebar-01): ô đăng ký email, tìm kiếm và Tabs dọc lọc chủ đề, lưới hai cột, phân trang.",
+      "dependencies": [
+        "@healing-icons/react"
+      ],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -3672,6 +3715,9 @@
       "type": "registry:block",
       "title": "Blog 05",
       "description": "Thư viện bài viết theo Figma Blog page header (simple-02): đầu trang xám có ô đăng ký email, lưới bài đè lên nền xám, nhãn chủ đề và thời gian đọc, phân trang.",
+      "dependencies": [
+        "@healing-icons/react"
+      ],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -3700,6 +3746,9 @@
       "type": "registry:block",
       "title": "Blog 06",
       "description": "Trang blog thẻ ngang theo Figma Blog page header (simple-06): đầu trang hai cột có ô đăng ký email, Tabs lọc chủ đề (mobile là Select), lưới hai cột, phân trang.",
+      "dependencies": [
+        "@healing-icons/react"
+      ],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -3729,6 +3778,9 @@
       "type": "registry:block",
       "title": "Blog 07",
       "description": "Trang blog đầu trang màu brand theo Figma Blog page header (simple-03): ô đăng ký email, lưới bài đè lên nền, thẻ có hàng tag nhiều màu, phân trang.",
+      "dependencies": [
+        "@healing-icons/react"
+      ],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -3756,6 +3808,9 @@
       "type": "registry:block",
       "title": "Blog 08",
       "description": "Trang blog đầu trang brand theo Figma Blog page header (simple-04): ô đăng ký email, lưới thẻ có dải mờ trên ảnh, nút Load more thay phân trang.",
+      "dependencies": [
+        "@healing-icons/react"
+      ],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -3782,6 +3837,9 @@
       "type": "registry:block",
       "title": "Blog 09",
       "description": "Thư viện bài viết thẻ lớn theo Figma Blog page header (simple-05): đầu trang xám hai cột có ô đăng ký email, Tabs lọc chủ đề (mobile là Select), lưới hai cột, phân trang.",
+      "dependencies": [
+        "@healing-icons/react"
+      ],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -3811,6 +3869,9 @@
       "type": "registry:block",
       "title": "Blog 10",
       "description": "Trang blog có bài nổi bật lớn theo Figma Blog page header (featured-post-03): ô đăng ký email, thẻ nổi bật rộng đầy, lưới thẻ có hàng tag, phân trang; theme brand cho featured-post-04.",
+      "dependencies": [
+        "@healing-icons/react"
+      ],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -3838,6 +3899,9 @@
       "type": "registry:block",
       "title": "Blog 11",
       "description": "Trang blog có bài nổi bật lớn, đầu trang màu brand theo Figma Blog page header (featured-post-04); cùng component với blog-10 (theme brand).",
+      "dependencies": [
+        "@healing-icons/react"
+      ],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -3865,6 +3929,9 @@
       "type": "registry:block",
       "title": "Blog 12",
       "description": "Trang blog có bài nổi bật và thanh bên lọc chủ đề theo Figma Blog page header (featured-post-02).",
+      "dependencies": [
+        "@healing-icons/react"
+      ],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -3892,6 +3959,9 @@
       "type": "registry:block",
       "title": "Blog 13",
       "description": "Trang blog có thanh bên lọc chủ đề và bài đầu nổi bật theo Figma Blog page header (sidebar-02).",
+      "dependencies": [
+        "@healing-icons/react"
+      ],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -3920,6 +3990,9 @@
       "type": "registry:block",
       "title": "Blog 14",
       "description": "Thư viện bài viết lưới hai cột, bài đầu nổi bật, theo Figma Blog page header (alt-layout-01).",
+      "dependencies": [
+        "@healing-icons/react"
+      ],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -3948,6 +4021,9 @@
       "type": "registry:block",
       "title": "Blog 15",
       "description": "Trang blog hai phần bài gần đây và tất cả bài theo Figma Blog page header (alt-layout-02).",
+      "dependencies": [
+        "@healing-icons/react"
+      ],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -3975,6 +4051,9 @@
       "type": "registry:block",
       "title": "Blog 16",
       "description": "Thư viện bài viết có bài nổi bật, tab lọc kèm tìm kiếm và nút Load more theo Figma Blog page header (alt-layout-03).",
+      "dependencies": [
+        "@healing-icons/react"
+      ],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -4031,6 +4110,9 @@
       "type": "registry:block",
       "title": "Blog 18",
       "description": "Section blog lưới hai cột thẻ lớn theo Figma Blog section (simple-left-aligned-02).",
+      "dependencies": [
+        "@healing-icons/react"
+      ],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -4055,6 +4137,9 @@
       "type": "registry:block",
       "title": "Blog 19",
       "description": "Section blog chữ giữa, ba thẻ có tag theo Figma Blog section (simple-center-aligned-01).",
+      "dependencies": [
+        "@healing-icons/react"
+      ],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -4102,6 +4187,9 @@
       "type": "registry:block",
       "title": "Blog 21",
       "description": "Section blog chia hai bên, hai thẻ có nhãn thời gian đọc theo Figma Blog section (split-layout-01).",
+      "dependencies": [
+        "@healing-icons/react"
+      ],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -4151,6 +4239,9 @@
       "type": "registry:block",
       "title": "Blog 23",
       "description": "Section blog dải thẻ cuộn ngang theo Figma Blog section (carousel-layout-01).",
+      "dependencies": [
+        "@healing-icons/react"
+      ],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -4176,6 +4267,9 @@
       "type": "registry:block",
       "title": "Blog 24",
       "description": "Section blog dải thẻ có tag cuộn ngang theo Figma Blog section (carousel-layout-02).",
+      "dependencies": [
+        "@healing-icons/react"
+      ],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -4201,6 +4295,9 @@
       "type": "registry:block",
       "title": "Blog post 01",
       "description": "Trang bài viết blog ảnh bìa lớn theo Figma Blog post page header (large-image-01).",
+      "dependencies": [
+        "@healing-icons/react"
+      ],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -4228,6 +4325,9 @@
       "type": "registry:block",
       "title": "Blog post 02",
       "description": "Trang bài viết blog có dải ảnh cuộn ngang theo Figma Blog post page header (alternative-02).",
+      "dependencies": [
+        "@healing-icons/react"
+      ],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -4253,6 +4353,9 @@
       "type": "registry:block",
       "title": "Blog post 03",
       "description": "Trang bài viết blog đầu trang căn giữa theo Figma Blog post page header (large-image-02).",
+      "dependencies": [
+        "@healing-icons/react"
+      ],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -4303,6 +4406,9 @@
       "type": "registry:block",
       "title": "Blog post: large image with newsletter",
       "description": "Blog post page with a wide cover image, author row and a newsletter sidebar.",
+      "dependencies": [
+        "@healing-icons/react"
+      ],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -4333,6 +4439,9 @@
       "type": "registry:block",
       "title": "Blog post: split image",
       "description": "Blog post page with a split text and image header, rich text body and share links.",
+      "dependencies": [
+        "@healing-icons/react"
+      ],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -4359,6 +4468,9 @@
       "type": "registry:block",
       "title": "Blog post: image left",
       "description": "Story-style blog post page with an image on the left, location heading and author, rich text body and share links.",
+      "dependencies": [
+        "@healing-icons/react"
+      ],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -4385,6 +4497,9 @@
       "type": "registry:block",
       "title": "Blog post: split framed image",
       "description": "Blog post page with text on the left and a framed portrait image on a gray panel, rich text body and share links.",
+      "dependencies": [
+        "@healing-icons/react"
+      ],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -4411,6 +4526,9 @@
       "type": "registry:block",
       "title": "Blog post: table of contents",
       "description": "Blog post page with a split header and a sticky sidebar: table of contents, contributors, newsletter and share links.",
+      "dependencies": [
+        "@healing-icons/react"
+      ],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -4441,6 +4559,9 @@
       "type": "registry:block",
       "title": "Blog post: sticky image",
       "description": "Blog post page with a sticky image on the left, heading and rich text body on the right, and tags.",
+      "dependencies": [
+        "@healing-icons/react"
+      ],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -4466,6 +4587,9 @@
       "type": "registry:block",
       "title": "Blog post: featured with arrow",
       "description": "Blog post page with a large heading, portrait image with a hand-drawn arrow, sticky table of contents and tags.",
+      "dependencies": [
+        "@healing-icons/react"
+      ],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -4494,6 +4618,9 @@
       "type": "registry:block",
       "title": "Blog post: brand header",
       "description": "Blog post page with a centered brand-colored header, overlapping cover image, rich text body, tags and share links.",
+      "dependencies": [
+        "@healing-icons/react"
+      ],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -4512,6 +4639,58 @@
         },
         {
           "path": "registry/healing/blocks/blog-post-12/components/blog-post-brand.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "faq-02",
+      "type": "registry:block",
+      "title": "FAQ: cards",
+      "description": "FAQ section with card items, leading icons and a highlighted open item.",
+      "dependencies": [
+        "@base-ui/react",
+        "@healing-icons/react"
+      ],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#faq-02",
+      "files": [
+        {
+          "path": "registry/healing/blocks/faq-02/page.tsx",
+          "type": "registry:page",
+          "target": "app/faq-02/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/faq-02/components/faq-cards.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "faq-03",
+      "type": "registry:block",
+      "title": "FAQ: split",
+      "description": "Two-column FAQ section with heading on the left and accordion on the right.",
+      "dependencies": [
+        "@base-ui/react",
+        "@healing-icons/react"
+      ],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#faq-03",
+      "files": [
+        {
+          "path": "registry/healing/blocks/faq-03/page.tsx",
+          "type": "registry:page",
+          "target": "app/faq-03/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/faq-03/components/faq-split.tsx",
           "type": "registry:component"
         }
       ]
