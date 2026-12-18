@@ -4,10 +4,11 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 
 ## Đang chạy
 
-- Đang gộp chuỗi PR: #118 đến #220 đã merge; #221 Color swatch lên Stable gộp main, chờ CI.
+- Đang gộp chuỗi PR: #118 đến #221 đã merge; #222 Carousel image lên Stable gộp main, chờ CI.
 
 ## Chuỗi đã xong
 
+- 17/12/2026: #221 Color swatch lên Stable Aligned.
 - 17/12/2026: #220 Tactile button, Tactile icon button lên Stable Aligned.
 - 17/12/2026: #219 .Hint text lên Stable Aligned.
 - 17/12/2026: #218 Switch card lên Stable Aligned.

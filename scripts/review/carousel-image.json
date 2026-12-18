@@ -1,0 +1,30 @@
+{
+ "component": "Carousel image",
+ "figmaSet": "1253:237",
+ "hoverSelector": "[data-slot=carousel] button",
+ "rows": [
+  {
+   "id": "md",
+   "label": "size md: mũi tên, chấm có khung",
+   "note": "Lệch 136 px, đều có chủ đích: mỗi chấm là nút 24 × 24 (WCAG 2.5.8) nên khung chấm rộng, cao hơn (Figma 96 × 18). Ảnh trong Figma thay bằng nền bg-tertiary để so.",
+   "variants": [
+    {
+     "size": "md"
+    }
+   ]
+  },
+  {
+   "id": "lg",
+   "label": "size lg: mũi tên, chấm có khung",
+   "note": "Lệch 356 px: như md, cộng mũi tên cách mép 16 theo set Carousel mới (17010:24574); set cũ Carousel image đặt 20.",
+   "variants": [
+    {
+     "size": "lg"
+    }
+   ]
+  }
+ ],
+ "questions": [
+  "Carousel image là set cũ (mũi tên lg cách mép 20, set Carousel mới là 16). Có nên lưu trữ set này và dùng Carousel với chấm framed không? (Chờ Linh)"
+ ]
+}

@@ -630,7 +630,7 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
 | 8 | Carousel | [17010:24574](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17010-24574) | registry/healing/ui/carousel.tsx | Xong ([bảng](mapping/carousel.md)) | Xong (CS-111: dòng Code) | Xong | Stable | CSS scroll-snap, không Embla; Figma CS-111; trang so https://claude.ai/artifact/K8W4c4rvYe5zWMQaFe7RLM |
-| 8 | Carousel image | [1253:237](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1253-237) | registry/healing/ui/carousel.tsx | Xong ([bảng](mapping/carousel.md)) | Xong (CS-111: dòng Code) | Xong | Aligned | Set cũ: là Carousel có CarouselIndicators framed |
+| 8 | Carousel image | [1253:237](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1253-237) | registry/healing/ui/carousel.tsx | Xong ([bảng](mapping/carousel.md)) | Xong (CS-111: dòng Code) | Xong | Stable | Set cũ: là Carousel có CarouselIndicators framed; trang so https://claude.ai/artifact/CJLYXAkoydQZ7drV3yquDF |
 
 ## 3 · Mobile
 
