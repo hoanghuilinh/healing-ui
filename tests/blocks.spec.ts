@@ -916,3 +916,23 @@ test("block blog-12: số đo Figma, bài nổi bật, tìm kiếm và Tabs dọ
   // Figma mobile 3768: instance Tabs dọc ghi đè khe 4, component gốc 8 (FIGMA_FEEDBACK #93).
   expect(Math.round((await root.boundingBox())!.height)).toBe(3792)
 })
+
+test("block blog-13: số đo Figma, bài đầu nổi bật, Tabs dọc và Select mobile cùng lọc", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto("/view/blog-13")
+  const root = page.locator("[data-slot=blog-sidebar-featured]")
+  expect(Math.round((await root.boundingBox())!.height)).toBe(3020)
+  const visible = root.getByRole("tabpanel").getByRole("article").filter({ visible: true })
+  const featured = (await visible.first().boundingBox())!
+  expect([Math.round(featured.width), Math.round(featured.height)]).toEqual([896, 334])
+  await expect(visible).toHaveCount(9)
+  await root.getByRole("tab", { name: "Product" }).click()
+  await expect(visible).toHaveCount(3)
+  await page.setViewportSize({ width: 393, height: 852 })
+  await page.goto("/view/blog-13")
+  expect(Math.round((await root.boundingBox())!.height)).toBe(3432)
+  await expect(visible).toHaveCount(6)
+  await root.getByRole("combobox", { name: "Blog categories" }).click()
+  await page.getByRole("option", { name: "Leadership" }).click()
+  await expect(visible).toHaveCount(1)
+})
