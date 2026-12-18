@@ -1,0 +1,98 @@
+{
+ "component": "Inline select",
+ "figmaSet": "14485:92421",
+ "hoverSelector": "[data-slot=select-trigger]",
+ "swap": {
+  "prop": "iconLeading",
+  "key": "460e43355ae706fe0535c1234cf4e2c955372529"
+ },
+ "rows": [
+  {
+   "id": "default",
+   "label": "Mặc định, sm và md",
+   "note": "Đã sửa: chevron cỡ md 16 thành 20 như Figma. Khớp: icon đầu 16 (sm) · 20 (md), khe icon và chữ 4 · 6, chữ và chevron 2. Code hẹp hơn 1 px do đo chữ. Type country chờ bộ cờ.",
+   "variants": [
+    {
+     "size": "sm",
+     "type": "icon",
+     "state": "default"
+    },
+    {
+     "size": "md",
+     "type": "icon",
+     "state": "default"
+    }
+   ]
+  },
+  {
+   "id": "hover",
+   "label": "Hover, sm và md",
+   "note": "Khớp: chevron đổi sang fg-quaternary_hover.",
+   "variants": [
+    {
+     "size": "sm",
+     "type": "icon",
+     "state": "hover"
+    },
+    {
+     "size": "md",
+     "type": "icon",
+     "state": "hover"
+    }
+   ],
+   "hover": true
+  },
+  {
+   "id": "focused",
+   "label": "Focus, sm và md",
+   "note": "Đã sửa: vòng focus góc vuông như Figma (bỏ bo 4).",
+   "variants": [
+    {
+     "size": "sm",
+     "type": "icon",
+     "state": "focused"
+    },
+    {
+     "size": "md",
+     "type": "icon",
+     "state": "focused"
+    }
+   ],
+   "focus": true
+  },
+  {
+   "id": "open",
+   "label": "Đang mở, sm và md",
+   "note": "Đã sửa: chevron quay lên (Figma chevron-up) và giữ fg-quaternary; trước đây code đổi màu brand. Menu mở nhưng ẩn để chỉ so ô bấm.",
+   "variants": [
+    {
+     "size": "sm",
+     "type": "icon",
+     "state": "open"
+    },
+    {
+     "size": "md",
+     "type": "icon",
+     "state": "open"
+    }
+   ]
+  },
+  {
+   "id": "disabled",
+   "label": "Disabled, sm và md",
+   "note": "Khớp: mờ 50%.",
+   "variants": [
+    {
+     "size": "sm",
+     "type": "icon",
+     "state": "disabled"
+    },
+    {
+     "size": "md",
+     "type": "icon",
+     "state": "disabled"
+    }
+   ]
+  }
+ ]
+}
