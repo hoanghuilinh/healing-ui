@@ -53,6 +53,7 @@ import Blog21 from "@/registry/healing/blocks/blog-21/page"
 import Blog22 from "@/registry/healing/blocks/blog-22/page"
 import Blog23 from "@/registry/healing/blocks/blog-23/page"
 import Blog24 from "@/registry/healing/blocks/blog-24/page"
+import BlogPost01 from "@/registry/healing/blocks/blog-post-01/page"
 import SocialProof01 from "@/registry/healing/blocks/social-proof-01/page"
 import NotFound01 from "@/registry/healing/blocks/not-found-01/page"
 import NotFound02 from "@/registry/healing/blocks/not-found-02/page"
@@ -125,6 +126,7 @@ const BLOCK_PAGES: Record<string, React.ComponentType> = {
   "blog-22": Blog22,
   "blog-23": Blog23,
   "blog-24": Blog24,
+  "blog-post-01": BlogPost01,
   "social-proof-01": SocialProof01,
   "not-found-01": NotFound01,
   "not-found-02": NotFound02,
