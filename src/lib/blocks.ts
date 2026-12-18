@@ -962,6 +962,38 @@ export const BLOCKS: readonly Block[] = [
     figma: "1497:249247",
     files: ["registry/healing/blocks/team-04/page.tsx", "registry/healing/blocks/team-04/components/team-cards.tsx"],
   },
+  {
+    name: "team-05",
+    title: "Team image cards",
+    description: "Lưới 4 cột thành viên có ảnh vuông và giới thiệu, đầu trang căn giữa có hai nút.",
+    category: "marketing",
+    figma: "1497:249247",
+    files: ["registry/healing/blocks/team-05/page.tsx", "registry/healing/blocks/team-05/components/team-image-cards.tsx"],
+  },
+  {
+    name: "team-06",
+    title: "Team image grid",
+    description: "Lưới 4 cột thành viên có ảnh vuông, đầu trang chữ trái có hai nút bên phải.",
+    category: "marketing",
+    figma: "1497:249247",
+    files: ["registry/healing/blocks/team-06/page.tsx", "registry/healing/blocks/team-06/components/team-image-grid.tsx"],
+  },
+  {
+    name: "team-07",
+    title: "Team image left",
+    description: "Lưới 2 cột thành viên ảnh bên trái, giới thiệu và mạng xã hội bên phải.",
+    category: "marketing",
+    figma: "1497:249247",
+    files: ["registry/healing/blocks/team-07/page.tsx", "registry/healing/blocks/team-07/components/team-image-left.tsx"],
+  },
+  {
+    name: "team-08",
+    title: "Team carousel",
+    description: "Dải thành viên cuộn ngang có ảnh vuông, nút mũi tên cuộn từng thẻ.",
+    category: "marketing",
+    figma: "1497:249247",
+    files: ["registry/healing/blocks/team-08/page.tsx", "registry/healing/blocks/team-08/components/team-carousel.tsx"],
+  },
 ]
 
 /** Trang xem riêng của mọi block (test a11y, ảnh chụp). */
