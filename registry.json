@@ -1626,6 +1626,106 @@
       ]
     },
     {
+      "name": "cta-03",
+      "type": "registry:block",
+      "title": "CTA left",
+      "description": "Call to action section with copy on the left and two buttons on the right.",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#cta-03",
+      "files": [
+        {
+          "path": "registry/healing/blocks/cta-03/page.tsx",
+          "type": "registry:page",
+          "target": "app/cta-03/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/cta-03/components/cta-left.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "cta-04",
+      "type": "registry:block",
+      "title": "CTA card centered",
+      "description": "Call to action card with centered copy and buttons.",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#cta-04",
+      "files": [
+        {
+          "path": "registry/healing/blocks/cta-04/page.tsx",
+          "type": "registry:page",
+          "target": "app/cta-04/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/cta-04/components/cta-card-centered.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "cta-05",
+      "type": "registry:block",
+      "title": "CTA with logos",
+      "description": "Call to action section with copy, customer logos and two buttons.",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#cta-05",
+      "files": [
+        {
+          "path": "registry/healing/blocks/cta-05/page.tsx",
+          "type": "registry:page",
+          "target": "app/cta-05/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/cta-05/components/cta-logos.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/cta-05/components/company-logos.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "cta-06",
+      "type": "registry:block",
+      "title": "CTA logos split",
+      "description": "Two-column call to action with buttons and a grid of customer logos.",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#cta-06",
+      "files": [
+        {
+          "path": "registry/healing/blocks/cta-06/page.tsx",
+          "type": "registry:page",
+          "target": "app/cta-06/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/cta-06/components/cta-logos-split.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/cta-06/components/company-logos.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "cta-01",
       "type": "registry:block",
       "title": "CTA 01",

@@ -1122,6 +1122,38 @@ export const BLOCKS: readonly Block[] = [
     figma: "1365:209171",
     files: ["registry/healing/blocks/newsletter-12/page.tsx", "registry/healing/blocks/newsletter-12/components/newsletter-screen-card.tsx", "registry/healing/blocks/newsletter-12/components/screen-mockup.tsx", "registry/healing/blocks/newsletter-12/components/desktop-dashboard.tsx"],
   },
+  {
+    name: "cta-03",
+    title: "CTA left",
+    description: "Section kêu gọi hành động: chữ trái, hai nút bên phải",
+    category: "marketing",
+    figma: "1365:198680",
+    files: ["registry/healing/blocks/cta-03/page.tsx", "registry/healing/blocks/cta-03/components/cta-left.tsx"],
+  },
+  {
+    name: "cta-04",
+    title: "CTA card centered",
+    description: "Section kêu gọi hành động trong thẻ, chữ và nút căn giữa",
+    category: "marketing",
+    figma: "1624:435579",
+    files: ["registry/healing/blocks/cta-04/page.tsx", "registry/healing/blocks/cta-04/components/cta-card-centered.tsx"],
+  },
+  {
+    name: "cta-05",
+    title: "CTA with logos",
+    description: "Section kêu gọi hành động: chữ và dải logo khách hàng bên trái, hai nút bên phải",
+    category: "marketing",
+    figma: "1365:198682",
+    files: ["registry/healing/blocks/cta-05/page.tsx", "registry/healing/blocks/cta-05/components/cta-logos.tsx", "registry/healing/blocks/cta-05/components/company-logos.ts"],
+  },
+  {
+    name: "cta-06",
+    title: "CTA logos split",
+    description: "Section kêu gọi hành động hai cột: chữ và nút bên trái, lưới logo khách hàng bên phải",
+    category: "marketing",
+    figma: "1365:198684",
+    files: ["registry/healing/blocks/cta-06/page.tsx", "registry/healing/blocks/cta-06/components/cta-logos-split.tsx", "registry/healing/blocks/cta-06/components/company-logos.ts"],
+  },
 ]
 
 /** Trang xem riêng của mọi block (test a11y, ảnh chụp). */

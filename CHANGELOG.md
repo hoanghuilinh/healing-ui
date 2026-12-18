@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 18/12/2026
 
+- **Blocks**: `cta-03` (chữ trái, nút phải), `cta-04` (thẻ căn giữa), `cta-05` (kèm dải logo khách hàng), `cta-06` (hai cột, lưới logo); theme default và brand.
 - **Blocks**: `newsletter-09` đến `newsletter-12` (Newsletter kèm khung màn hình dựng bằng CSS, dashboard máy tính bằng HTML ở cỡ 1200x800 rồi thu nhỏ: màn hình tràn phải có danh sách lợi ích, màn hình 3:2 kèm iPhone, căn giữa màn hình lớn, thẻ xám); chỉ theme default như Figma. Newsletter CTA section đủ 12 type.
 - **Blocks**: `newsletter-05` đến `newsletter-08` (Newsletter kèm khung iPhone dựng bằng CSS: một máy trên mảng nền, máy cạnh chồng thông báo, hai máy chồng lệch, thẻ brand có máy và thông báo); chỉ theme default như Figma.
 - **Blocks**: `newsletter-03` (chữ trái, ô đăng ký bên phải), `newsletter-04` (thẻ căn giữa có ô đăng ký); theme default và brand.

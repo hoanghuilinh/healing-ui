@@ -2973,6 +2973,39 @@ test("block newsletter-05: khung iPhone 314x640 (mobile 284 rộng) ẩn khỏi 
   expect(Math.round(m.width)).toBe(284)
   expect(Math.round(m.x + m.width / 2)).toBe(197)
 })
+for (const [name, slot, desk, mob, logos] of [
+  ["cta-03", "cta-left", 286, 378, 0],
+  ["cta-04", "cta-card-centered", 494, 458, 0],
+  ["cta-05", "cta-logos", 430, 566, 8],
+  ["cta-06", "cta-logos-split", 426, 614, 9],
+] as const) {
+  test(`block ${name}: cao khớp Figma; hai nút là link; theme brand đổi nền; mobile còn 6 logo`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.goto(`/view/${name}`)
+    const roots = page.locator(`[data-slot=${slot}]`)
+    const root = roots.first()
+    expect(Math.round((await root.boundingBox())!.height)).toBe(desk)
+    await expect(root.getByRole("link", { name: "Get started" })).toBeVisible()
+    await expect(root.getByRole("link", { name: "Learn more" })).toBeVisible()
+    const imgs = root.getByRole("img")
+    await expect(imgs).toHaveCount(logos)
+    const bg = (i: number) => {
+      const el =
+        name === "cta-04"
+          ? roots.nth(i).locator(":scope > div > div")
+          : roots.nth(i)
+      return el.evaluate((e) => getComputedStyle(e).backgroundColor)
+    }
+    expect(await bg(1)).not.toBe(await bg(0))
+    await page.setViewportSize({ width: 393, height: 900 })
+    await page.reload()
+    expect(Math.round((await root.boundingBox())!.height)).toBe(mob)
+    if (logos) await expect(imgs).toHaveCount(6)
+  })
+}
+
 test("block faq-02: mục đang mở có nền, mục đóng không nền", async ({
   page,
 }) => {

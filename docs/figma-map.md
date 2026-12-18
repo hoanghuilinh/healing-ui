@@ -823,7 +823,7 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
-| 8 | CTA section | [1365:198734](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1365-198734) | registry/healing/blocks/cta-01, 02 (block) | Có | Có | Có | Aligned | simple-centered là cta-01, card-horizontal là cta-02 (theme default, brand); 21 type còn lại làm dần (nhiều type cần ảnh, mockup) |  |
+| 8 | CTA section | [1365:198734](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1365-198734) | registry/healing/blocks/cta-01 đến 06 (block) | Có | Có | Có | Aligned | simple-centered là cta-01, card-horizontal là cta-02, simple-left là cta-03, card-vertical là cta-04, simple-logos-01 là cta-05, simple-logos-02 là cta-06 (theme default, brand); 17 type còn lại làm dần (mockup, ảnh) |  |
 
 ### Trang Newsletter CTA section ([641:15058](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=641-15058))
 

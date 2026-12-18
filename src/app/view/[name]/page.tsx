@@ -5,6 +5,10 @@ import { BLOCKS } from "@/lib/blocks"
 import Settings01 from "@/registry/healing/blocks/settings-01/page"
 import Cta01 from "@/registry/healing/blocks/cta-01/page"
 import Cta02 from "@/registry/healing/blocks/cta-02/page"
+import CtaLeft from "@/registry/healing/blocks/cta-03/page"
+import CtaCardCentered from "@/registry/healing/blocks/cta-04/page"
+import CtaLogos from "@/registry/healing/blocks/cta-05/page"
+import CtaLogosSplit from "@/registry/healing/blocks/cta-06/page"
 import Faq01 from "@/registry/healing/blocks/faq-01/page"
 import Newsletter01 from "@/registry/healing/blocks/newsletter-01/page"
 import Newsletter02 from "@/registry/healing/blocks/newsletter-02/page"
@@ -147,6 +151,10 @@ const BLOCK_PAGES: Record<string, React.ComponentType> = {
   "email-verification-01": EmailVerification01,
   "cta-01": Cta01,
   "cta-02": Cta02,
+  "cta-03": CtaLeft,
+  "cta-04": CtaCardCentered,
+  "cta-05": CtaLogos,
+  "cta-06": CtaLogosSplit,
   "faq-01": Faq01,
   "newsletter-01": Newsletter01,
   "newsletter-02": Newsletter02,
