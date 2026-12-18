@@ -1,0 +1,16 @@
+{
+ "component": "Avatar empty icon",
+ "figmaSet": "14350:66486",
+ "rows": [
+  {
+   "id": "avatar",
+   "label": "avatar-placeholder (khung 40)",
+   "note": "Khớp (lệch 47 điểm ảnh khử răng cưa ở mép): đầu tròn 16, thân elip 32 tâm dưới khung, màu fg-tertiary. Code vẽ lại hai Ellipse của Figma. company-placeholder, image-placeholder chưa làm: truyền icon làm children của AvatarFallback.",
+   "variants": [
+    {
+     "type": "avatar-placeholder"
+    }
+   ]
+  }
+ ]
+}

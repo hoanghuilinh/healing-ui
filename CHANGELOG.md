@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 17/12/2026
 
+- **Avatar empty icon** (AvatarFallback trống) Stable (trang so khung 40, Claude tự duyệt theo A13). Từ đây mọi thay đổi ghi ở đây.
 - **Avatar status top** (AvatarBadge position top) Stable (trang so khung 32, Claude tự duyệt theo A13). Từ đây mọi thay đổi ghi ở đây.
 - **Avatar status bottom** (AvatarBadge status) Stable (trang so khung 32, Claude tự duyệt theo A13). Từ đây mọi thay đổi ghi ở đây.
 - **Compact select** (SelectTrigger variant compact) Stable (trang so 6 trạng thái, Claude tự duyệt theo A13): đã chọn thì icon fg-primary, mở thì chevron quay lên. Từ đây mọi thay đổi ghi ở đây.

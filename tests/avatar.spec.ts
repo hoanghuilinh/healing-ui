@@ -78,3 +78,19 @@ test("avatar status Stable: khung status 32 thì chấm 20 lõi 12, badge icon 2
   )
   expect(dots).toEqual(Array(4).fill([20, 12]))
 })
+
+test("avatar empty icon Stable: fallback trống là hình người phủ khung, màu fg-tertiary", async ({ page }) => {
+  await page.goto("/review/avatar-empty-icon")
+  const svg = page.locator("[data-slot=avatar-fallback] svg")
+  const [box, fb] = [await svg.boundingBox(), await page.locator("[data-slot=avatar-fallback]").boundingBox()]
+  expect([box!.width, box!.height]).toEqual([fb!.width, fb!.height])
+  const want = await page.evaluate(() => {
+    const d = document.createElement("div")
+    d.className = "text-fg-tertiary"
+    document.body.append(d)
+    const c = getComputedStyle(d).color
+    d.remove()
+    return c
+  })
+  expect(await svg.evaluate((el) => getComputedStyle(el).fill)).toBe(want)
+})

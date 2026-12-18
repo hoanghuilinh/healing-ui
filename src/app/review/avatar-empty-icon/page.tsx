@@ -1,0 +1,21 @@
+import { Avatar, AvatarFallback } from "@/registry/healing/ui/avatar"
+
+import spec from "../../../../scripts/review/avatar-empty-icon.json"
+
+// Hàng mẫu cùng thứ tự với khung tạm trong Figma: cả hai đọc scripts/review/avatar-empty-icon.json.
+// Figma vẽ riêng hình người trong khung 40; code là AvatarFallback trống của Avatar size lg (40), bỏ nền, viền và bo tròn để chỉ so hình (trong Avatar thật hình người bị cắt theo khung tròn).
+export default function AvatarEmptyIconReview() {
+  return (
+    <main className="flex flex-col items-start gap-xl p-xl">
+      {spec.rows.map((r) => (
+        <div key={r.id} id={r.id} data-review-row className="inline-flex w-fit items-center gap-md bg-primary p-xl">
+          {r.variants.map((v) => (
+            <Avatar key={v.type} size="lg" className="rounded-none [--avatar-radius:0px] after:hidden">
+              <AvatarFallback className="bg-transparent" />
+            </Avatar>
+          ))}
+        </div>
+      ))}
+    </main>
+  )
+}

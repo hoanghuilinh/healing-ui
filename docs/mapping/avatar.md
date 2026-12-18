@@ -53,3 +53,8 @@ Avatar status bottom (AvatarBadge status) Stable, Claude tự duyệt theo A13. 
 
 Avatar status top (AvatarBadge position top) Stable, Claude tự duyệt theo A13. Trang so 6 badge trong khung 32: https://claude.ai/artifact/XrQRbivYkAE4su65F8f4d2
 - Không sửa code. Giữ: verified của Figma là con dấu răng cưa, code là vòng tròn chứa icon badge-check.
+
+## Lên Stable (17/12/2026)
+
+Avatar empty icon (AvatarFallback trống) Stable, Claude tự duyệt theo A13. Trang so avatar-placeholder khung 40: https://claude.ai/artifact/XWnR2AKc8Qv2RDawiin6fQ
+- Không sửa code. Profile photo và status icon giữ Aligned: hai set kiểu cũ khác Avatar mới (FB-83 chờ Linh).
