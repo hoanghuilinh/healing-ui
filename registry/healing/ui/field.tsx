@@ -127,18 +127,18 @@ const hintVariants = cva("flex items-start", {
     size: {
       sm: "gap-xs text-xs",
       md: "gap-sm text-sm",
-      lg: "gap-sm text-md",
-      xl: "gap-sm text-lg",
+      lg: "gap-sm text-md [--hint-icon:20px]",
+      xl: "gap-sm text-lg [--hint-icon:20px]",
     },
   },
   defaultVariants: { size: "md" },
 })
 
 function HintIcon({ icon: Icon, className }: { icon: typeof CircleInfoIcon; className: string }) {
-  // Icon luôn 16 px, canh giữa dòng chữ đầu (cao 1lh).
+  // Icon 16 (sm, md) hoặc 20 (lg, xl) như Figma .Hint text, canh giữa dòng chữ đầu (cao 1lh).
   return (
     <span aria-hidden="true" className={cn("flex h-lh shrink-0 items-center", className)}>
-      <Icon className="size-4" />
+      <Icon className="size-(--hint-icon,16px)" />
     </span>
   )
 }

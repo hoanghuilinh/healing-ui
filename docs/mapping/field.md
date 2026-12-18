@@ -23,7 +23,7 @@
 | Field `showHint` | BOOLEAN | có `FieldDescription` là hiện | |
 | .Hint text `invalid=false` | VARIANT | `FieldDescription` | `text-tertiary`; `icon` hiện circle-info `fg-quaternary` |
 | .Hint text `invalid=true` | VARIANT | `FieldError` | `text-error-primary`; icon circle-warning `fg-error-secondary` bật sẵn |
-| .Hint text `size` sm · md · lg · xl | VARIANT | `size` trên Field (truyền xuống) hoặc từng phần | Text xs, sm, md, lg; cách icon 4 (sm), 6; icon 16 |
+| .Hint text `size` sm · md · lg · xl | VARIANT | `size` trên Field (truyền xuống) hoặc từng phần | Text xs, sm, md, lg; cách icon 4 (sm), 6; icon 16 (sm, md) · 20 (lg, xl) |
 | .Hint text `tone` warning · success | VARIANT | `FieldDescription tone` | Luôn có icon (TypeScript chặn tắt): triangle-warning, circle-check |
 | .Hint text `surface` on-brand | VARIANT | `FieldDescription surface="on-brand"` | Chỉ với tone default |
 | .Hint text `showIcon` | BOOLEAN | `icon` | FieldError mặc định true |
@@ -44,3 +44,9 @@ shadcn Field là `div` tự viết, người dùng tự đặt id. Healing bọc
 ## Lên Stable (17/12/2026)
 
 Trang so Figma và code 2 hàng (không gợi ý, có gợi ý; mỗi hàng invalid false, true): https://claude.ai/artifact/HR9HdskNSuXWDPw1KWF5Nu. Khớp. Lệch đã biết: slot `control` trong Figma cao cố định 40 trong khi ô mẫu là Input xs (32), nên gợi ý bên Figma thấp hơn 8 px (code theo chiều cao thật của ô); icon lỗi trong ô chỉ có ở Input group. Claude tự duyệt theo A13.
+
+## Lên Stable (17/12/2026)
+
+.Hint text (FieldDescription, FieldError) Stable, Claude tự duyệt theo A13. Trang so 5 kiểu × 4 cỡ: https://claude.ai/artifact/3cWYLiDC8TGJQN1e2w89vr
+- Sửa: icon cỡ lg, xl 20 như Figma (trước 16).
+- Giữ: icon warning, success tô màu cùng tông chữ; Figma để xám (FB-84 đề xuất sửa Figma).

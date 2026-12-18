@@ -1,0 +1,176 @@
+{
+ "component": ".Hint text",
+ "figmaSet": "17185:2753",
+ "rows": [
+  {
+   "id": "default",
+   "label": "gợi ý, có icon, sm md lg xl",
+   "variants": [
+    {
+     "size": "sm",
+     "invalid": "false",
+     "tone": "default",
+     "surface": "default"
+    },
+    {
+     "size": "md",
+     "invalid": "false",
+     "tone": "default",
+     "surface": "default"
+    },
+    {
+     "size": "lg",
+     "invalid": "false",
+     "tone": "default",
+     "surface": "default"
+    },
+    {
+     "size": "xl",
+     "invalid": "false",
+     "tone": "default",
+     "surface": "default"
+    }
+   ],
+   "note": "Đã sửa: icon cỡ lg, xl 20 như Figma (trước 16). Khớp: chữ Text xs, sm, md, lg; icon cách chữ 4 (sm), 6; icon canh giữa dòng đầu.",
+   "props": {
+    "showIcon": true
+   }
+  },
+  {
+   "id": "invalid",
+   "label": "lỗi, có icon",
+   "variants": [
+    {
+     "size": "sm",
+     "invalid": "true",
+     "tone": "default",
+     "surface": "default"
+    },
+    {
+     "size": "md",
+     "invalid": "true",
+     "tone": "default",
+     "surface": "default"
+    },
+    {
+     "size": "lg",
+     "invalid": "true",
+     "tone": "default",
+     "surface": "default"
+    },
+    {
+     "size": "xl",
+     "invalid": "true",
+     "tone": "default",
+     "surface": "default"
+    }
+   ],
+   "note": "Khớp: chữ text-error-primary, icon circle-warning fg-error-secondary (FieldError bật icon sẵn).",
+   "props": {
+    "showIcon": true
+   }
+  },
+  {
+   "id": "warning",
+   "label": "warning",
+   "variants": [
+    {
+     "size": "sm",
+     "invalid": "false",
+     "tone": "warning",
+     "surface": "default"
+    },
+    {
+     "size": "md",
+     "invalid": "false",
+     "tone": "warning",
+     "surface": "default"
+    },
+    {
+     "size": "lg",
+     "invalid": "false",
+     "tone": "warning",
+     "surface": "default"
+    },
+    {
+     "size": "xl",
+     "invalid": "false",
+     "tone": "warning",
+     "surface": "default"
+    }
+   ],
+   "note": "Lệch có lý do: Figma để icon xám fg-quaternary dù chữ màu warning; code tô icon fg-warning-secondary cùng tông chữ (đề xuất sửa Figma, FB-84).",
+   "props": {
+    "showIcon": true
+   }
+  },
+  {
+   "id": "success",
+   "label": "success",
+   "variants": [
+    {
+     "size": "sm",
+     "invalid": "false",
+     "tone": "success",
+     "surface": "default"
+    },
+    {
+     "size": "md",
+     "invalid": "false",
+     "tone": "success",
+     "surface": "default"
+    },
+    {
+     "size": "lg",
+     "invalid": "false",
+     "tone": "success",
+     "surface": "default"
+    },
+    {
+     "size": "xl",
+     "invalid": "false",
+     "tone": "success",
+     "surface": "default"
+    }
+   ],
+   "note": "Lệch có lý do: như warning, code tô icon fg-success-secondary (FB-84).",
+   "props": {
+    "showIcon": true
+   }
+  },
+  {
+   "id": "on-brand",
+   "label": "on-brand, có icon (nền trắng như khung tạm)",
+   "variants": [
+    {
+     "size": "sm",
+     "invalid": "false",
+     "tone": "default",
+     "surface": "on-brand"
+    },
+    {
+     "size": "md",
+     "invalid": "false",
+     "tone": "default",
+     "surface": "on-brand"
+    },
+    {
+     "size": "lg",
+     "invalid": "false",
+     "tone": "default",
+     "surface": "on-brand"
+    },
+    {
+     "size": "xl",
+     "invalid": "false",
+     "tone": "default",
+     "surface": "on-brand"
+    }
+   ],
+   "note": "Khớp (chữ text-tertiary_on-brand nhạt vì khung tạm nền trắng; dùng thật trên bg-brand-section).",
+   "props": {
+    "showIcon": true
+   }
+  }
+ ]
+}

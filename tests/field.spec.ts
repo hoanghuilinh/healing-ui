@@ -56,3 +56,15 @@ test("field: FieldSet lấy FieldLegend làm tên nhóm; Field khoá thì ô kho
   await expect(page.locator(`${sec("disabled")} input`)).toBeDisabled()
   await expect(page.locator(`${sec("disabled")} [data-slot=field]`)).toHaveAttribute("data-disabled", "")
 })
+
+test(".Hint text Stable: icon 16 (sm, md) và 20 (lg, xl) ở gợi ý và lỗi", async ({ page }) => {
+  await page.goto("/review/hint-text")
+  const w = await page.evaluate(() =>
+    [...document.querySelectorAll("#default [data-slot=field-description] svg")].map((s) => s.getBoundingClientRect().width)
+  )
+  expect(w).toEqual([16, 16, 20, 20])
+  const err = await page.evaluate(() =>
+    [...document.querySelectorAll("#invalid [data-slot=field-error] svg")].map((s) => s.getBoundingClientRect().width)
+  )
+  expect(err).toEqual([16, 16, 20, 20])
+})
