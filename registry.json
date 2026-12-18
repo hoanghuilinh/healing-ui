@@ -3914,6 +3914,34 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "blog-14",
+      "type": "registry:block",
+      "title": "Blog 14",
+      "description": "Thư viện bài viết lưới hai cột, bài đầu nổi bật, theo Figma Blog page header (alt-layout-01).",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/avatar",
+        "@healing/badge",
+        "@healing/button",
+        "@healing/field",
+        "@healing/input",
+        "@healing/pagination"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#blog-14",
+      "files": [
+        {
+          "path": "registry/healing/blocks/blog-14/page.tsx",
+          "type": "registry:page",
+          "target": "app/blog-14/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/blog-14/components/blog-two-column.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }
