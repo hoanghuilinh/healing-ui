@@ -15,6 +15,7 @@ import {
   UsersIcon,
 } from "@healing-icons/react"
 
+import { Avatar, AvatarFallback, AvatarImage } from "@/registry/healing/ui/avatar"
 import { Button } from "@/registry/healing/ui/button"
 import { IconButton } from "@/registry/healing/ui/icon-button"
 import {
@@ -22,6 +23,7 @@ import {
   MenuCheckboxItem,
   MenuContent,
   MenuGroup,
+  MenuHeader,
   MenuItem,
   MenuLabel,
   MenuRadioGroup,
@@ -219,6 +221,55 @@ export function SizesExample() {
           </MenuContent>
         </Menu>
       ))}
+    </div>
+  )
+}
+
+export function HeaderExample() {
+  return (
+    <div className="flex flex-wrap gap-xl">
+      <Menu>
+        <MenuTrigger render={<Button hierarchy="secondary" iconTrailing={<ChevronDownIcon />} />}>Có avatar</MenuTrigger>
+        <MenuContent className="w-60">
+          <MenuHeader
+            avatar={
+              <Avatar size="lg">
+                <AvatarImage src="/examples/avatar-1.svg" alt="" />
+                <AvatarFallback>HL</AvatarFallback>
+              </Avatar>
+            }
+            title="Hoàng Linh"
+            description="linh@healing.studio"
+          />
+          <MenuItem>
+            <UserIcon />
+            Hồ sơ
+          </MenuItem>
+          <MenuItem>
+            <UserSettingsIcon />
+            Cài đặt
+          </MenuItem>
+          <MenuSeparator />
+          <MenuItem>
+            <ExitDoorIcon />
+            Đăng xuất
+          </MenuItem>
+        </MenuContent>
+      </Menu>
+      <Menu>
+        <MenuTrigger render={<Button hierarchy="secondary" iconTrailing={<ChevronDownIcon />} />}>Không avatar</MenuTrigger>
+        <MenuContent className="w-60">
+          <MenuHeader title="Healing Studio" description="5 thành viên" />
+          <MenuItem>
+            <UsersIcon />
+            Thành viên
+          </MenuItem>
+          <MenuItem>
+            <UserSettingsIcon />
+            Cài đặt nhóm
+          </MenuItem>
+        </MenuContent>
+      </Menu>
     </div>
   )
 }

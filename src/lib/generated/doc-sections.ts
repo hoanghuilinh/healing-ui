@@ -3768,6 +3768,12 @@ export const DOC_SECTIONS: readonly DocSection[] = [
   {
     "page": "Menu",
     "href": "/docs/components/menu",
+    "id": "header",
+    "title": "Phần đầu tài khoản"
+  },
+  {
+    "page": "Menu",
+    "href": "/docs/components/menu",
     "id": "checkbox-radio",
     "title": "Bật tắt, chọn một"
   },

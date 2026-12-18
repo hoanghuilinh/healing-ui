@@ -4,10 +4,11 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 
 ## Đang chạy
 
-- Đang gộp chuỗi PR: #118 đến #228 đã merge; #229 Select menu lên Stable (SelectContent) gộp main, chờ CI.
+- Đang gộp chuỗi PR: #118 đến #229 đã merge; #230 Menu gộp main, chờ CI.
 
 ## Chuỗi đã xong
 
+- 17/12/2026: #229 Select menu lên Stable (SelectContent) Aligned.
 - 17/12/2026: #228 Slider field lên Stable Aligned.
 - 17/12/2026: #227 Slider field Aligned.
 - 17/12/2026: #226 Divider lên Stable.
