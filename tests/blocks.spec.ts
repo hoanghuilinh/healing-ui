@@ -993,3 +993,18 @@ test("block blog-16: số đo Figma, tab lọc theo tag, tìm kiếm, Load more 
   expect(Math.round((await root.boundingBox())!.height)).toBe(3438)
   await expect(root.getByRole("article").filter({ visible: true })).toHaveCount(6)
 })
+
+test("block blog-17: số đo Figma, cột bài 768 giữa trang, thẻ ngang", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto("/view/blog-17")
+  const root = page.locator("[data-slot=blog-list-column]")
+  expect(Math.round((await root.boundingBox())!.height)).toBe(3320)
+  const cards = root.getByRole("article").filter({ visible: true })
+  await expect(cards).toHaveCount(9)
+  const first = (await cards.first().boundingBox())!
+  expect([Math.round(first.x), Math.round(first.width), Math.round(first.height)]).toEqual([336, 768, 251])
+  await page.setViewportSize({ width: 393, height: 852 })
+  await page.goto("/view/blog-17")
+  expect(Math.round((await root.boundingBox())!.height)).toBe(3394)
+  await expect(cards).toHaveCount(6)
+})
