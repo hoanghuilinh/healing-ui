@@ -61,3 +61,12 @@ test("alert banner: cao 44, sm 32, nút X ẩn dải", async ({ page }) => {
   await page.getByRole("button", { name: "Đóng thông báo (filled)" }).click()
   await expect(page.locator("[data-layout=banner][data-variant=filled]")).toHaveCount(0)
 })
+
+test("system banner Stable: md cao 44, sm cao 32; neutral dùng icon sparkle khác icon information (Figma 13776:57442)", async ({ page }) => {
+  await page.goto("/review/system-banner")
+  const h = async (id: string) => (await page.locator(`#${id} [data-slot=alert]`).boundingBox())!.height
+  expect(await h("md-filled")).toBe(44)
+  expect(await h("sm-filled")).toBe(32)
+  const svg = (id: string) => page.locator(`#${id} [data-slot=alert] > span[aria-hidden] svg`).innerHTML()
+  expect(await svg("md-filled")).not.toBe(await svg("md-filled-information"))
+})

@@ -1,0 +1,218 @@
+{
+ "component": "System banner",
+ "figmaSet": "13776:57442",
+ "hoverSelector": "[data-slot=alert-close]",
+ "rows": [
+  {
+   "id": "md-filled",
+   "label": "md, filled, neutral",
+   "note": "Khớp sau khi sửa: banner neutral dùng icon sparkle-2 (fill) như Figma (trước là circle-info). Lệch còn lại là chữ canh giữa lệch dưới 1 px.",
+   "variants": [
+    {
+     "intent": "neutral",
+     "style": "filled",
+     "breakpoint": "desktop",
+     "size": "md"
+    }
+   ]
+  },
+  {
+   "id": "md-dark",
+   "label": "md, dark, neutral",
+   "note": "Khớp sau khi sửa: banner neutral dùng icon sparkle-2 (fill) như Figma (trước là circle-info). Lệch còn lại là chữ canh giữa lệch dưới 1 px.",
+   "variants": [
+    {
+     "intent": "neutral",
+     "style": "dark",
+     "breakpoint": "desktop",
+     "size": "md"
+    }
+   ]
+  },
+  {
+   "id": "md-light",
+   "label": "md, light, neutral",
+   "note": "Khớp sau khi sửa: banner neutral dùng icon sparkle-2 (fill) như Figma (trước là circle-info). Lệch còn lại là chữ canh giữa lệch dưới 1 px.",
+   "variants": [
+    {
+     "intent": "neutral",
+     "style": "light",
+     "breakpoint": "desktop",
+     "size": "md"
+    }
+   ]
+  },
+  {
+   "id": "md-lighter",
+   "label": "md, lighter, neutral",
+   "note": "Khớp sau khi sửa: banner neutral dùng icon sparkle-2 (fill) như Figma (trước là circle-info). Lệch còn lại là chữ canh giữa lệch dưới 1 px.",
+   "variants": [
+    {
+     "intent": "neutral",
+     "style": "lighter",
+     "breakpoint": "desktop",
+     "size": "md"
+    }
+   ]
+  },
+  {
+   "id": "md-stroke",
+   "label": "md, stroke, neutral",
+   "note": "Khớp sau khi sửa: banner neutral dùng icon sparkle-2 (fill) như Figma (trước là circle-info). Lệch còn lại là chữ canh giữa lệch dưới 1 px.",
+   "variants": [
+    {
+     "intent": "neutral",
+     "style": "stroke",
+     "breakpoint": "desktop",
+     "size": "md"
+    }
+   ]
+  },
+  {
+   "id": "sm-filled",
+   "label": "sm, filled, neutral",
+   "note": "Khớp sau khi sửa: banner neutral dùng icon sparkle-2 (fill) như Figma (trước là circle-info). Lệch còn lại là chữ canh giữa lệch dưới 1 px.",
+   "variants": [
+    {
+     "intent": "neutral",
+     "style": "filled",
+     "breakpoint": "desktop",
+     "size": "sm"
+    }
+   ]
+  },
+  {
+   "id": "sm-dark",
+   "label": "sm, dark, neutral",
+   "note": "Khớp sau khi sửa: banner neutral dùng icon sparkle-2 (fill) như Figma (trước là circle-info). Lệch còn lại là chữ canh giữa lệch dưới 1 px.",
+   "variants": [
+    {
+     "intent": "neutral",
+     "style": "dark",
+     "breakpoint": "desktop",
+     "size": "sm"
+    }
+   ]
+  },
+  {
+   "id": "sm-light",
+   "label": "sm, light, neutral",
+   "note": "Khớp sau khi sửa: banner neutral dùng icon sparkle-2 (fill) như Figma (trước là circle-info). Lệch còn lại là chữ canh giữa lệch dưới 1 px.",
+   "variants": [
+    {
+     "intent": "neutral",
+     "style": "light",
+     "breakpoint": "desktop",
+     "size": "sm"
+    }
+   ]
+  },
+  {
+   "id": "sm-lighter",
+   "label": "sm, lighter, neutral",
+   "note": "Khớp sau khi sửa: banner neutral dùng icon sparkle-2 (fill) như Figma (trước là circle-info). Lệch còn lại là chữ canh giữa lệch dưới 1 px.",
+   "variants": [
+    {
+     "intent": "neutral",
+     "style": "lighter",
+     "breakpoint": "desktop",
+     "size": "sm"
+    }
+   ]
+  },
+  {
+   "id": "sm-stroke",
+   "label": "sm, stroke, neutral",
+   "note": "Khớp sau khi sửa: banner neutral dùng icon sparkle-2 (fill) như Figma (trước là circle-info). Lệch còn lại là chữ canh giữa lệch dưới 1 px.",
+   "variants": [
+    {
+     "intent": "neutral",
+     "style": "stroke",
+     "breakpoint": "desktop",
+     "size": "sm"
+    }
+   ]
+  },
+  {
+   "id": "md-filled-error",
+   "label": "md, filled, error",
+   "note": "Khớp; lệch còn lại là chữ canh giữa lệch dưới 1 px.",
+   "variants": [
+    {
+     "intent": "error",
+     "style": "filled",
+     "breakpoint": "desktop",
+     "size": "md"
+    }
+   ]
+  },
+  {
+   "id": "md-filled-warning",
+   "label": "md, filled, warning",
+   "note": "Khớp; lệch còn lại là chữ canh giữa lệch dưới 1 px.",
+   "variants": [
+    {
+     "intent": "warning",
+     "style": "filled",
+     "breakpoint": "desktop",
+     "size": "md"
+    }
+   ]
+  },
+  {
+   "id": "md-filled-success",
+   "label": "md, filled, success",
+   "note": "Khớp; lệch còn lại là chữ canh giữa lệch dưới 1 px.",
+   "variants": [
+    {
+     "intent": "success",
+     "style": "filled",
+     "breakpoint": "desktop",
+     "size": "md"
+    }
+   ]
+  },
+  {
+   "id": "md-filled-information",
+   "label": "md, filled, information",
+   "note": "Khớp; lệch còn lại là chữ canh giữa lệch dưới 1 px.",
+   "variants": [
+    {
+     "intent": "information",
+     "style": "filled",
+     "breakpoint": "desktop",
+     "size": "md"
+    }
+   ]
+  },
+  {
+   "id": "md-light-error",
+   "label": "md, light, error",
+   "note": "Khớp; lệch còn lại là chữ canh giữa lệch dưới 1 px.",
+   "variants": [
+    {
+     "intent": "error",
+     "style": "light",
+     "breakpoint": "desktop",
+     "size": "md"
+    }
+   ]
+  },
+  {
+   "id": "md-light-information",
+   "label": "md, light, information",
+   "note": "Khớp; lệch còn lại là chữ canh giữa lệch dưới 1 px.",
+   "variants": [
+    {
+     "intent": "information",
+     "style": "light",
+     "breakpoint": "desktop",
+     "size": "md"
+    }
+   ]
+  }
+ ],
+ "questions": [
+  "Mobile (breakpoint=mobile) theo media query nên không đặt cạnh nhau được; đã có test cao và ẩn mô tả ở sm."
+ ]
+}

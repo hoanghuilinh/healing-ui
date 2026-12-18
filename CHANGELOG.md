@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 17/12/2026
 
+- **System banner** (Alert layout="banner") Stable (trang so 16 hàng, Claude tự duyệt theo A13): neutral dùng icon sparkle-2 như Figma. Từ đây mọi thay đổi ghi ở đây.
 - **Timeline item** (TimelineItem, TimelineMarker) Stable: đã so cùng Timeline (dọc, ngang, trạng thái). Từ đây mọi thay đổi ghi ở đây.
 - **Metric trend** (MetricTrend) Stable: đã so cùng Metric (4 kiểu × 3 hướng). Từ đây mọi thay đổi ghi ở đây.
 - **Table cell**, **Table header cell** (TableCell, TableHead) Stable: đã so cùng Table (xs sm md, hover, chọn, số; tiêu đề trái, checkbox, phải). Từ đây mọi thay đổi ghi ở đây.

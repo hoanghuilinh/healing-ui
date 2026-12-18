@@ -4,10 +4,11 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 
 ## Đang chạy
 
-- Đang gộp chuỗi PR: #118 đến #223 đã merge; #224 Metric trend, Timeline item lên Stable gộp main, chờ CI.
+- Đang gộp chuỗi PR: #118 đến #224 đã merge; #225 System banner lên Stable gộp main, chờ CI.
 
 ## Chuỗi đã xong
 
+- 17/12/2026: #224 Metric trend, Timeline item lên Stable Aligned.
 - 17/12/2026: #223 Table cell, Table header cell lên Stable Aligned.
 - 17/12/2026: #222 Carousel image lên Stable Aligned.
 - 17/12/2026: #221 Color swatch lên Stable Aligned.

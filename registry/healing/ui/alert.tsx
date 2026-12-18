@@ -6,6 +6,7 @@ import {
   CircleCheckIcon as CircleCheckFillIcon,
   CircleInfoIcon as CircleInfoFillIcon,
   CircleWarningIcon as CircleWarningFillIcon,
+  Sparkle2Icon as Sparkle2FillIcon,
   TriangleWarningIcon as TriangleWarningFillIcon,
 } from "@healing-icons/react/fill"
 
@@ -180,7 +181,8 @@ function Alert({
                 )}
                 aria-hidden
               >
-                {icon ?? t.fill}
+                {/* Figma System banner: neutral dùng sparkle-2 (fill), các intent khác như Alert. */}
+                {icon ?? (intent === "neutral" ? <Sparkle2FillIcon /> : t.fill)}
               </span>
             )}
             <div
