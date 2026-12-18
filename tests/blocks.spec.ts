@@ -2326,6 +2326,73 @@ test("block metrics-05, metrics-06: mobile nút chính lên trên, rộng hết;
   }
 })
 
+for (const [name, slot, desk, mob, count] of [
+  ["metrics-07", "metrics-split-image", 976, 1382, 4],
+  ["metrics-08", "metrics-image-left", 752, 1198, 4],
+  ["metrics-09", "metrics-image-cards", 734, 1058, 3],
+  ["metrics-10", "metrics-brand-image-cards", 806, 1186, 3],
+] as const) {
+  test(`block ${name}: cao khớp Figma, đủ ${count} số liệu`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.goto(`/view/${name}`)
+    const root = page.locator(`[data-slot=${slot}]`).first()
+    expect(Math.round((await root.boundingBox())!.height)).toBe(desk)
+    await expect(root.locator("li")).toHaveCount(count)
+    await page.setViewportSize({ width: 393, height: 900 })
+    await page.reload()
+    // metrics-09 mobile: Figma 1114 vì mô tả mobile dài hơn bản desktop; code dùng một nội dung (FB-96).
+    expect(Math.round((await root.boundingBox())!.height)).toBe(mob)
+  })
+}
+
+test("block metrics-09, metrics-10: ba thẻ cùng hàng ở desktop, xếp dọc ở mobile; viền thẻ không làm tăng chiều cao", async ({
+  page,
+}) => {
+  for (const [name, slot] of [
+    ["metrics-09", "metrics-image-cards"],
+    ["metrics-10", "metrics-brand-image-cards"],
+  ]) {
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.goto(`/view/${name}`)
+    const cards = page.locator(`[data-slot=${slot}] li`)
+    const tops = () =>
+      cards.evaluateAll((els) =>
+        els.map((e) => Math.round(e.getBoundingClientRect().top))
+      )
+    expect(new Set(await tops()).size).toBe(1)
+    expect(Math.round((await cards.first().boundingBox())!.height)).toBe(212)
+    await page.setViewportSize({ width: 393, height: 900 })
+    expect(new Set(await tops()).size).toBe(3)
+  }
+})
+
+test("block metrics-10: thẻ kính luôn sáng ở dark mode; nút chính lên trên ở mobile, bên phải ở desktop", async ({
+  page,
+}) => {
+  await page.emulateMedia({ colorScheme: "dark" })
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto("/view/metrics-10")
+  const label = page
+    .locator("[data-slot=metrics-brand-image-cards] li")
+    .first()
+    .getByText("Projects completed")
+  // text-primary ở dark mode là màu sáng; trong thẻ (scheme-light) phải giữ màu tối.
+  const color = await label.evaluate((e) => getComputedStyle(e).color)
+  const rgb = color.match(/[\d.]+/g)!.map(Number)
+  expect(Math.max(rgb[0], rgb[1], rgb[2])).toBeLessThan(100)
+  const primary = page.getByRole("link", { name: "Get started" })
+  const secondary = page.getByRole("link", { name: "Demo" })
+  expect((await primary.boundingBox())!.x).toBeGreaterThan(
+    (await secondary.boundingBox())!.x
+  )
+  await page.setViewportSize({ width: 393, height: 900 })
+  const p = (await primary.boundingBox())!
+  expect(p.y).toBeLessThan((await secondary.boundingBox())!.y)
+  expect(Math.round(p.width)).toBe(361)
+})
+
 test("block faq-02: mục đang mở có nền, mục đóng không nền", async ({
   page,
 }) => {

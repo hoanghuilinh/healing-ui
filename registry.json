@@ -3150,6 +3150,96 @@
       ]
     },
     {
+      "name": "metrics-07",
+      "type": "registry:block",
+      "title": "Metrics split image",
+      "description": "Metrics section with a centered header and a 2x2 metric grid beside an image.",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#metrics-07",
+      "files": [
+        {
+          "path": "registry/healing/blocks/metrics-07/page.tsx",
+          "type": "registry:page",
+          "target": "app/metrics-07/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/metrics-07/components/metrics-split-image.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "metrics-08",
+      "type": "registry:block",
+      "title": "Metrics image left",
+      "description": "Metrics section with an image on the left and heading plus 2x2 metrics on the right.",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#metrics-08",
+      "files": [
+        {
+          "path": "registry/healing/blocks/metrics-08/page.tsx",
+          "type": "registry:page",
+          "target": "app/metrics-08/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/metrics-08/components/metrics-image-left.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "metrics-09",
+      "type": "registry:block",
+      "title": "Metrics image cards",
+      "description": "Metrics section with three glass cards over an image.",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/badge"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#metrics-09",
+      "files": [
+        {
+          "path": "registry/healing/blocks/metrics-09/page.tsx",
+          "type": "registry:page",
+          "target": "app/metrics-09/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/metrics-09/components/metrics-image-cards.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "metrics-10",
+      "type": "registry:block",
+      "title": "Metrics brand image cards",
+      "description": "Brand metrics section with heading, actions and light glass cards over an image.",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#metrics-10",
+      "files": [
+        {
+          "path": "registry/healing/blocks/metrics-10/page.tsx",
+          "type": "registry:page",
+          "target": "app/metrics-10/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/metrics-10/components/metrics-brand-image-cards.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "header-01",
       "type": "registry:block",
       "title": "Header 01",
