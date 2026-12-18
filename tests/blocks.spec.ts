@@ -1129,3 +1129,28 @@ test("block blog-post-01: số đo Figma từng khối thân bài, h1 duy nhất
   await page.goto("/view/blog-post-01")
   expect(Math.round((await root.boundingBox())!.height)).toBe(5265)
 })
+
+// Trang bài viết blog (Figma Blog post page header): chiều cao trang, đầu trang và từng khối thân bài khớp Figma desktop;
+// mobile lệch FB-94 (khung nổi bật mobile trong Figma giãn đoạn 18).
+const BLOG_POSTS: { name: string; slot: string; desk: number; header: number; blocks: number[]; mob: number }[] = [
+  { name: "blog-post-02", slot: "blog-post-gallery", desk: 5364, header: 1244, blocks: [58, 224, 1028, 272, 364, 80, 224, 80, 252, 580, 252, 538, 72], mob: 5152 },
+  { name: "blog-post-03", slot: "blog-post-centered", desk: 5194, header: 1076, blocks: [120, 32, 98, 224, 804, 310, 364, 80, 224, 80, 252, 580, 252, 538, 64], mob: 5135 },
+  // blog-post:next
+]
+
+for (const bp of BLOG_POSTS) {
+  test(`block ${bp.name}: số đo Figma đầu trang và từng khối thân bài, một h1`, async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.goto(`/view/${bp.name}`)
+    const root = page.locator(`[data-slot=${bp.slot}]`)
+    expect(Math.round((await root.boundingBox())!.height)).toBe(bp.desk)
+    expect(Math.round((await root.locator("header").first().boundingBox())!.height)).toBe(bp.header)
+    await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1)
+    const blocks = await root.locator(".max-w-\\[672px\\] > *").evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().height)))
+    expect(blocks).toEqual(bp.blocks)
+    await page.setViewportSize({ width: 393, height: 852 })
+    await page.goto(`/view/${bp.name}`)
+    expect(Math.round((await root.boundingBox())!.height)).toBe(bp.mob)
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(393)
+  })
+}
