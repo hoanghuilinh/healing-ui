@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 18/12/2026
 
+- **Blocks**: `newsletter-05` đến `newsletter-08` (Newsletter kèm khung iPhone dựng bằng CSS: một máy trên mảng nền, máy cạnh chồng thông báo, hai máy chồng lệch, thẻ brand có máy và thông báo); chỉ theme default như Figma.
 - **Blocks**: `newsletter-03` (chữ trái, ô đăng ký bên phải), `newsletter-04` (thẻ căn giữa có ô đăng ký); theme default và brand.
 - **Blocks**: `team-13` (cụm thẻ ảnh kính mờ lớn nhỏ), `team-14` (đầu trang cạnh cụm 5 ảnh). Team section đủ 14 type.
 - **Blocks**: `team-09` đến `team-12` (thẻ ảnh thành viên có khung tên kính mờ: lưới 3 cột nổi, lưới 3 cột sát mép, đầu trang cột trái, dải cuộn ngang).

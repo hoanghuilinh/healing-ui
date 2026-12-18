@@ -1058,6 +1058,38 @@ export const BLOCKS: readonly Block[] = [
     figma: "1365:208633",
     files: ["registry/healing/blocks/newsletter-04/page.tsx", "registry/healing/blocks/newsletter-04/components/newsletter-card-centered.tsx"],
   },
+  {
+    name: "newsletter-05",
+    title: "Newsletter iPhone mockup",
+    description: "Section đăng ký bản tin: chữ và ô email bên trái, khung iPhone dựng bằng CSS (màn hình dashboard mẫu) bên phải",
+    category: "marketing",
+    figma: "1365:209030",
+    files: ["registry/healing/blocks/newsletter-05/page.tsx", "registry/healing/blocks/newsletter-05/components/newsletter-iphone.tsx", "registry/healing/blocks/newsletter-05/components/iphone-mockup.tsx", "registry/healing/blocks/newsletter-05/components/mockup-dashboard.tsx"],
+  },
+  {
+    name: "newsletter-06",
+    title: "Newsletter iPhone notifications",
+    description: "Section đăng ký bản tin: chữ và ô email bên trái, mảng nền có khung iPhone và chồng thông báo bên phải",
+    category: "marketing",
+    figma: "1365:209083",
+    files: ["registry/healing/blocks/newsletter-06/page.tsx", "registry/healing/blocks/newsletter-06/components/newsletter-iphone-notifications.tsx", "registry/healing/blocks/newsletter-06/components/iphone-mockup.tsx", "registry/healing/blocks/newsletter-06/components/mockup-dashboard.tsx", "registry/healing/blocks/newsletter-06/components/notification-queue.tsx"],
+  },
+  {
+    name: "newsletter-07",
+    title: "Newsletter two iPhones",
+    description: "Section đăng ký bản tin: chữ và ô email bên trái, hai khung iPhone chồng lệch trên mảng nền bên phải",
+    category: "marketing",
+    figma: "1365:209121",
+    files: ["registry/healing/blocks/newsletter-07/page.tsx", "registry/healing/blocks/newsletter-07/components/newsletter-iphones.tsx", "registry/healing/blocks/newsletter-07/components/iphone-mockup.tsx", "registry/healing/blocks/newsletter-07/components/mockup-dashboard.tsx"],
+  },
+  {
+    name: "newsletter-08",
+    title: "Newsletter iPhone card",
+    description: "Section đăng ký bản tin trong thẻ nền brand: chữ và ô email bên trái, khung iPhone và chồng thông báo bên phải",
+    category: "marketing",
+    figma: "1365:209183",
+    files: ["registry/healing/blocks/newsletter-08/page.tsx", "registry/healing/blocks/newsletter-08/components/newsletter-iphone-card.tsx", "registry/healing/blocks/newsletter-08/components/iphone-mockup.tsx", "registry/healing/blocks/newsletter-08/components/mockup-dashboard.tsx", "registry/healing/blocks/newsletter-08/components/notification-queue.tsx"],
+  },
 ]
 
 /** Trang xem riêng của mọi block (test a11y, ảnh chụp). */
