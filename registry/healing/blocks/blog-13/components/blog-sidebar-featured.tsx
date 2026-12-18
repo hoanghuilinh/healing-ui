@@ -25,7 +25,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/registry/healing/ui/
 // 96 (mobile 64). Thanh bên rộng 280: ô tìm Input lg, cách 32 "Blog categories" (Text sm Semibold brand) cách Tabs dọc
 // pill-gray lg 20; cột bài cách thanh bên 64: lưới 2 cột thẻ simple-02 cách 32, hàng cách 48. Bài đầu (desktop) chiếm cả hàng:
 // ảnh cao 334 (rộng phần còn lại) cách nội dung 32; nội dung rộng 280: Badge group brand, tiêu đề Display xs và tóm tắt
-// Text md (cách 8, cách Badge 16), tác giả Avatar md (cách 24). Phân trang rộng cả hai cột, cách 64.
+// Text md (cách 8, cách Badge 16), tác giả Avatar lg 40 (cách 24). Phân trang rộng cả hai cột, cách 64.
 // Mobile (Figma Tabs breakpoint mobile là ô chọn): Select lg rộng đầy thay thanh bên, cách bài 48; 6 thẻ simple-02 thường.
 // Thẻ simple-02: ảnh 3:2 không bo, viền 1 vẽ phía trong (mobile cao 240); Badge group brand tĩnh (chủ đề và thời gian đọc).
 // Ảnh là ô nền bg-tertiary (ảnh mẫu của Figma không đưa vào registry).
@@ -141,10 +141,10 @@ const PAGES = 10
 // Figma mobile: 6 bài mỗi trang (desktop 9 bài, bài đầu nổi bật).
 const MOBILE_POSTS = 6
 
-function PostAuthor({ post, size = "lg" }: { post: BlogPost; size?: "md" | "lg" }) {
+function PostAuthor({ post }: { post: BlogPost }) {
   return (
     <div className="flex items-center gap-md">
-      <Avatar size={size}>
+      <Avatar size="lg">
         <AvatarFallback>{post.initials}</AvatarFallback>
       </Avatar>
       <div className="flex flex-col text-sm">
@@ -207,7 +207,7 @@ function FeaturedCard({ post }: { post: BlogPost }) {
             <p className="text-md text-tertiary">{post.excerpt}</p>
           </div>
         </div>
-        <PostAuthor post={post} size="md" />
+        <PostAuthor post={post} />
       </div>
     </article>
   )

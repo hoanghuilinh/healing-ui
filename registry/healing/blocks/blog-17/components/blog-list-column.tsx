@@ -23,7 +23,7 @@ import {
 // kèm gợi ý, nút xl "Get started") rộng 448 cách chữ 48 (mobile 32, xếp dọc). Phần bài không đệm trên, đệm dưới 96 (mobile 64).
 // Cột bài rộng 768 giữa trang, các thẻ cách 48; thẻ simple-01 ngang (tablet+): ảnh 3:2 rộng nửa thẻ bo 16 cách nội dung 16;
 // nội dung: chủ đề Text sm Semibold brand cách tiêu đề 8, tiêu đề Text lg Semibold, tóm tắt Text md (cách 4), tác giả
-// Avatar md (tên Semibold và ngày Text sm) cách 20. Mobile thẻ dọc (ảnh cao 240), 6 bài như Figma.
+// Avatar lg 40 (tên Semibold và ngày Text sm) cách 20. Mobile thẻ dọc (ảnh cao 240), 6 bài như Figma.
 // Phân trang page-default rộng cả container, cách cột bài 64 (mobile 48).
 // Ảnh là ô nền bg-tertiary (ảnh mẫu của Figma không đưa vào registry). Sửa chính tả mẫu Figma "Tool and strategies".
 // Khác Figma: phân trang mobile Figma shape circle (desktop square); code dùng square cho cả hai.
@@ -156,7 +156,7 @@ function BlogPostCard({ post }: { post: BlogPost }) {
           </div>
         </div>
         <div className="flex items-center gap-md">
-          <Avatar size="md">
+          <Avatar size="lg">
             <AvatarFallback>{post.initials}</AvatarFallback>
           </Avatar>
           <div className="flex flex-col text-sm">

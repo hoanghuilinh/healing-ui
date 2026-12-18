@@ -18,7 +18,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/registry/healing/ui/
 // Đầu trang chữ trái (Display lg, mô tả Text xl, mobile lg), đệm trên dưới 96 (mobile 64); ô đăng ký email (Input lg cao 48
 // kèm gợi ý, nút xl "Get started") rộng 448 cách chữ 48 (mobile 32, xếp dọc). Phần bài không đệm trên, đệm dưới 96 (mobile 64).
 // Bài nổi bật (desktop): ảnh cao 424 bo 16 (rộng phần còn lại) cách nội dung 32; nội dung rộng 360: Badge group brand, tiêu đề
-// Display xs và tóm tắt Text md (cách 8, cách Badge 16), tác giả Avatar md (cách 24). Dưới desktop là thẻ đầu của lưới.
+// Display xs và tóm tắt Text md (cách 8, cách Badge 16), tác giả Avatar lg 40 (cách 24). Dưới desktop là thẻ đầu của lưới.
 // Cách 64: hàng Tabs pill-brand lg (lọc theo tag) và ô tìm Input lg rộng 280 cách 32; mobile chỉ ô tìm rộng đầy (Figma).
 // Lưới 3 cột thẻ simple-03 cách 32, hàng cách 48 (tablet 2, mobile 1 cột), cách hàng tab 48; mobile 6 thẻ kể cả bài nổi bật.
 // Nút Button secondary xl "Load more" có mũi tên xuống, giữa (mobile rộng đầy), cách lưới 64 (mobile 48): bấm thì hiện thêm
@@ -168,7 +168,7 @@ function FeaturedCard({ post }: { post: BlogPost }) {
           </div>
         </div>
         <div className="flex items-center gap-md">
-          <Avatar size="md">
+          <Avatar size="lg">
             <AvatarFallback>{initials(post.author)}</AvatarFallback>
           </Avatar>
           <div className="flex flex-col text-sm">
