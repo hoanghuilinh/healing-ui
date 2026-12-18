@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 18/12/2026
 
+- **Blocks**: `blog-post-01` (trang bài viết blog: ảnh bìa lớn, thân bài, tác giả và chia sẻ).
 - **Blocks**: `blog-23`, `blog-24` (section blog dải thẻ cuộn ngang dùng Carousel).
 - **Blocks**: `blog-21`, `blog-22` (section blog chia hai bên, chữ trái, thẻ phải).
 - **Blocks**: `blog-19` (section blog chữ giữa, ba thẻ có tag), `blog-20` (section blog bốn thẻ ngang hai cột).
