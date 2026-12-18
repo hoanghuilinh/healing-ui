@@ -829,7 +829,7 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
-| 8 | Newsletter CTA section | [1365:208633](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1365-208633) | registry/healing/blocks/newsletter-01 đến 08 (block) | Có | Có | Có | Aligned | simple-centered là newsletter-01, card-horizontal là newsletter-02, simple-left là newsletter-03, card-vertical là newsletter-04 (theme default, brand); ô email đệm 12 cao 48 như instance; cao khớp Figma, trừ newsletter-04 mobile thấp 38 (Chrome vẽ tiêu đề vừa 1 dòng); iphone-mockup-01 đến 04 là newsletter-05 đến 08 (chỉ theme default, khung iPhone CSS, FB-101, FB-102); 4 type screen-mockup làm dần |  |
+| 8 | Newsletter CTA section | [1365:208633](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1365-208633) | registry/healing/blocks/newsletter-01 đến 12 (block) | Có | Có | Có | Aligned | simple-centered là newsletter-01, card-horizontal là newsletter-02, simple-left là newsletter-03, card-vertical là newsletter-04 (theme default, brand); ô email đệm 12 cao 48 như instance; cao khớp Figma, trừ newsletter-04 mobile thấp 38 (Chrome vẽ tiêu đề vừa 1 dòng); iphone-mockup-01 đến 04 là newsletter-05 đến 08 (chỉ theme default, khung iPhone CSS, FB-101, FB-102); screen-mockup-01 đến 04 là newsletter-09 đến 12 (khung màn hình CSS thu nhỏ từ cỡ gốc 1216); newsletter-12 mobile cao hơn 28 (Chrome xuống 4 dòng mô tả) |  |
 
 ### Trang Contact section ([673:20368](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=673-20368))
 
@@ -936,8 +936,8 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 | Không | Browser toolbar | [1594:259096](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1594-259096) | Không | Chưa | Chưa | Chưa | Planned |  |
 | Không | Credit card mockup | [1291:157837](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1291-157837) | Không | Chưa | Chưa | Chưa | Planned |  |
 | Không | iPhone mockup | [1869:445841](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1869-445841) | Không | Chưa | Chưa | Chưa | Planned | Dựng bằng CSS trong block newsletter-05 đến 08 (`iphone-mockup.tsx`), chưa thành component riêng |
-| Không | Modern screen mockup | [8268:120483](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=8268-120483) | Không | Chưa | Chưa | Chưa | Planned |  |
-| Không | Screen mockup 3:2 | [1293:158480](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1293-158480) | Không | Chưa | Chưa | Chưa | Planned |  |
+| Không | Modern screen mockup | [8268:120483](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=8268-120483) | Không | Chưa | Chưa | Chưa | Planned | Dựng bằng CSS trong block newsletter-09 đến 12 (`screen-mockup.tsx`), chưa thành component riêng |
+| Không | Screen mockup 3:2 | [1293:158480](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1293-158480) | Không | Chưa | Chưa | Chưa | Planned | Dựng bằng CSS trong block newsletter-09 đến 12 (`screen-mockup.tsx`), chưa thành component riêng |
 | Không | Macbook Pro mockup | [1316:213](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1316-213) | Không | Chưa | Chưa | Chưa | Planned |  |
 
 ### Trang Hand-drawn ([1291:157819](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1291-157819))

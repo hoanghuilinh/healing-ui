@@ -2918,6 +2918,40 @@ for (const [name, slot, desk, mob, phones] of [
   })
 }
 
+for (const [name, slot, desk, mob, wDesk, wMob] of [
+  ["newsletter-09", "newsletter-screen", 704, 816, 1024, 343],
+  ["newsletter-10", "newsletter-screen-iphone", 760, 834, 768, 0],
+  ["newsletter-11", "newsletter-screen-centered", 806, 768, 1216, 343],
+  // Figma mobile 770: mô tả 3 dòng ở 313; Chrome xuống 4 dòng nên cao hơn 28.
+  ["newsletter-12", "newsletter-screen-card", 672, 798, 768, 342],
+] as const) {
+  test(`block ${name}: cao khớp Figma; khung màn hình thu nhỏ đúng cỡ; gửi email báo trạng thái`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.goto(`/view/${name}`)
+    const root = page.locator(`[data-slot=${slot}]`).first()
+    expect(Math.round((await root.boundingBox())!.height)).toBe(desk)
+    const screen = root.locator("[data-slot=screen-mockup]")
+    await expect(screen).toHaveAttribute("aria-hidden", "true")
+    expect(Math.round((await screen.boundingBox())!.width)).toBe(wDesk)
+    const inner = (await screen.locator(":scope > div").boundingBox())!
+    expect(Math.round(inner.width)).toBe(wDesk)
+    await root.getByRole("textbox", { name: "Email" }).fill("a@b.co")
+    await root.getByRole("button", { name: "Subscribe" }).click()
+    await expect(root.getByRole("status")).toHaveText(/Thanks for subscribing/)
+    await page.setViewportSize({ width: 393, height: 900 })
+    await page.reload()
+    expect(Math.round((await root.boundingBox())!.height)).toBe(mob)
+    if (wMob) {
+      const m = (await screen.locator(":scope > div").boundingBox())!
+      expect(Math.round(m.width)).toBe(wMob)
+    } else {
+      await expect(screen).toBeHidden()
+    }
+  })
+}
+
 test("block newsletter-05: khung iPhone 314x640 (mobile 284 rộng) ẩn khỏi trình đọc màn hình, bị cắt ở mép section", async ({
   page,
 }) => {

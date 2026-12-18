@@ -14,6 +14,10 @@ import NewsletterIphone from "@/registry/healing/blocks/newsletter-05/page"
 import NewsletterIphoneNotifications from "@/registry/healing/blocks/newsletter-06/page"
 import NewsletterIphones from "@/registry/healing/blocks/newsletter-07/page"
 import NewsletterIphoneCard from "@/registry/healing/blocks/newsletter-08/page"
+import NewsletterScreen from "@/registry/healing/blocks/newsletter-09/page"
+import NewsletterScreenIphone from "@/registry/healing/blocks/newsletter-10/page"
+import NewsletterScreenCentered from "@/registry/healing/blocks/newsletter-11/page"
+import NewsletterScreenCard from "@/registry/healing/blocks/newsletter-12/page"
 import Metrics01 from "@/registry/healing/blocks/metrics-01/page"
 import MetricsCentered from "@/registry/healing/blocks/metrics-02/page"
 import MetricsMinimal from "@/registry/healing/blocks/metrics-03/page"
@@ -152,6 +156,10 @@ const BLOCK_PAGES: Record<string, React.ComponentType> = {
   "newsletter-06": NewsletterIphoneNotifications,
   "newsletter-07": NewsletterIphones,
   "newsletter-08": NewsletterIphoneCard,
+  "newsletter-09": NewsletterScreen,
+  "newsletter-10": NewsletterScreenIphone,
+  "newsletter-11": NewsletterScreenCentered,
+  "newsletter-12": NewsletterScreenCard,
   "metrics-01": Metrics01,
   "metrics-02": MetricsCentered,
   "metrics-03": MetricsMinimal,
