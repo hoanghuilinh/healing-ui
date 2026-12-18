@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 18/12/2026
 
+- **Blocks**: `blog-post-08` (bài viết ảnh đứng trên nền xám), `blog-post-09` (bài viết có thanh bên mục lục).
 - **Blocks**: `blog-post-06` (bài viết đầu trang chia đôi chữ và ảnh), `blog-post-07` (bài viết dạng du ký, ảnh bên trái).
 - **Blocks**: `blog-post-04` (trang chính sách có Tabs), `blog-post-05` (bài viết ảnh bìa rộng và cột bản tin).
 - **Blocks**: `blog-post-02` (bài viết có dải ảnh cuộn ngang), `blog-post-03` (bài viết đầu trang căn giữa).

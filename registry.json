@@ -4379,6 +4379,62 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "blog-post-08",
+      "type": "registry:block",
+      "title": "Blog post: split framed image",
+      "description": "Blog post page with text on the left and a framed portrait image on a gray panel, rich text body and share links.",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/avatar",
+        "@healing/button",
+        "@healing/icon-button",
+        "@healing/social-button"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#blog-post-08",
+      "files": [
+        {
+          "path": "registry/healing/blocks/blog-post-08/page.tsx",
+          "type": "registry:page",
+          "target": "app/blog-post-08/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/blog-post-08/components/blog-post-split-framed.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "blog-post-09",
+      "type": "registry:block",
+      "title": "Blog post: table of contents",
+      "description": "Blog post page with a split header and a sticky sidebar: table of contents, contributors, newsletter and share links.",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/avatar",
+        "@healing/badge-group",
+        "@healing/button",
+        "@healing/field",
+        "@healing/icon-button",
+        "@healing/input",
+        "@healing/link",
+        "@healing/social-button"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#blog-post-09",
+      "files": [
+        {
+          "path": "registry/healing/blocks/blog-post-09/page.tsx",
+          "type": "registry:page",
+          "target": "app/blog-post-09/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/blog-post-09/components/blog-post-toc.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }
