@@ -54,3 +54,17 @@ test("choice card: rê chuột lên thẻ thì radio cũng hover (Figma state=ho
   await page.mouse.move(box.x + box.width / 2, box.y + box.height - 6)
   await expect.poll(ring).not.toBe(before)
 })
+
+test("switch card Stable: bật thì viền brand 2, tắt Switch thì thẻ nền disabled_subtle, focus Switch thì thẻ có vòng focus", async ({ page }) => {
+  await page.goto("/review/switch-card")
+  const cards = page.locator("#sm [data-slot=choice-card]")
+  const ring = (i: number) => cards.nth(i).evaluate((el) => getComputedStyle(el).boxShadow)
+  expect(await ring(1)).toContain("0px 0px 0px 2px inset")
+  const bg = (sel: string) => page.locator(sel).first().evaluate((el) => getComputedStyle(el).backgroundColor)
+  expect(await bg("#disabled [data-slot=choice-card]")).not.toBe(await bg("#sm [data-slot=choice-card]"))
+  await page.locator("#sm [role=switch]").first().focus()
+  await page.keyboard.press("Shift+Tab")
+  await page.keyboard.press("Tab")
+  await expect.poll(() => ring(0)).toContain("rgb")
+  expect((await ring(0)).split("rgb").length).toBeGreaterThan(2)
+})

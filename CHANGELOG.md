@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 17/12/2026
 
+- **Switch card** (ChoiceCard với Switch) Stable (trang so 5 trạng thái, Claude tự duyệt theo A13). Từ đây mọi thay đổi ghi ở đây.
 - **Avatar empty icon** (AvatarFallback trống) Stable (trang so khung 40, Claude tự duyệt theo A13). Từ đây mọi thay đổi ghi ở đây.
 - **Avatar status top** (AvatarBadge position top) Stable (trang so khung 32, Claude tự duyệt theo A13). Từ đây mọi thay đổi ghi ở đây.
 - **Avatar status bottom** (AvatarBadge status) Stable (trang so khung 32, Claude tự duyệt theo A13). Từ đây mọi thay đổi ghi ở đây.
