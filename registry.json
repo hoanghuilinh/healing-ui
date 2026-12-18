@@ -3942,6 +3942,33 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "blog-15",
+      "type": "registry:block",
+      "title": "Blog 15",
+      "description": "Trang blog hai phần bài gần đây và tất cả bài theo Figma Blog page header (alt-layout-02).",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/badge",
+        "@healing/button",
+        "@healing/field",
+        "@healing/input",
+        "@healing/pagination"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#blog-15",
+      "files": [
+        {
+          "path": "registry/healing/blocks/blog-15/page.tsx",
+          "type": "registry:page",
+          "target": "app/blog-15/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/blog-15/components/blog-recent-all.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }

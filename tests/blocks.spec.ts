@@ -954,3 +954,19 @@ test("block blog-14: số đo Figma, bài đầu nổi bật, lưới hai cột,
   expect(Math.round((await root.boundingBox())!.height)).toBe(3558)
   await expect(visible).toHaveCount(6)
 })
+
+test("block blog-15: số đo Figma, phần Recent có hai thẻ ngang, phần All lưới ba cột", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto("/view/blog-15")
+  const root = page.locator("[data-slot=blog-recent-all]")
+  expect(Math.round((await root.boundingBox())!.height)).toBe(2451)
+  const recent = root.getByRole("region", { name: "Recent blog posts" }).getByRole("article")
+  await expect(recent).toHaveCount(3)
+  const side = (await recent.nth(1).boundingBox())!
+  expect([Math.round(side.width), Math.round(side.height)]).toEqual([604, 213])
+  await expect(root.getByRole("region", { name: "All blog posts" }).getByRole("article")).toHaveCount(6)
+  await page.setViewportSize({ width: 393, height: 852 })
+  await page.goto("/view/blog-15")
+  expect(Math.round((await root.boundingBox())!.height)).toBe(3518)
+  await expect(root.getByRole("region", { name: "All blog posts" }).getByRole("article").filter({ visible: true })).toHaveCount(3)
+})
