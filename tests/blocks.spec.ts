@@ -2516,6 +2516,52 @@ for (const [name, slot, desk, mob, second] of [
   })
 }
 
+for (const [name, slot, desk, mob, cols, count] of [
+  ["testimonial-11", "testimonial-logo-cards", 886, 1534, 2, 4],
+  // Figma mobile 1842: thẻ 3 xuống 4 dòng trong Figma, Chrome vẽ vừa 3 dòng (chữ sát mép), thấp hơn 24.
+  ["testimonial-12", "testimonial-wall", 878, 1818, 3, 6],
+] as const) {
+  test(`block ${name}: cao khớp Figma, ${count} thẻ ${cols} cột ở desktop, 1 cột ở mobile`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.goto(`/view/${name}`)
+    const root = page.locator(`[data-slot=${slot}]`).first()
+    expect(Math.round((await root.boundingBox())!.height)).toBe(desk)
+    const cards = root.locator("li")
+    await expect(cards).toHaveCount(count)
+    const tops = () =>
+      cards.evaluateAll((els) =>
+        els.map((e) => Math.round(e.getBoundingClientRect().top))
+      )
+    const t = await tops()
+    expect(t.filter((x) => x === t[0]).length).toBe(cols)
+    await expect(root.getByRole("img", { name: "Verified" })).toHaveCount(count)
+    await page.setViewportSize({ width: 393, height: 900 })
+    await page.reload()
+    expect(Math.round((await root.boundingBox())!.height)).toBe(mob)
+    expect(new Set(await tops()).size).toBe(count)
+  })
+}
+
+test("block testimonial-11: logo ở đầu thẻ trên mobile, cạnh tên ở desktop", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 393, height: 900 })
+  await page.goto("/view/testimonial-11")
+  const card = page.locator("[data-slot=testimonial-logo-cards] li").first()
+  const logo = card.getByRole("img", { name: "Warpspeed" })
+  const quote = card.locator("blockquote")
+  expect((await logo.boundingBox())!.y).toBeLessThan(
+    (await quote.boundingBox())!.y
+  )
+  await page.setViewportSize({ width: 1440, height: 900 })
+  const l = (await logo.boundingBox())!
+  const cap = (await card.locator("figcaption").boundingBox())!
+  expect(l.y).toBeGreaterThan((await quote.boundingBox())!.y)
+  expect(l.x).toBeGreaterThan(cap.x + cap.width)
+})
+
 test("block faq-02: mục đang mở có nền, mục đóng không nền", async ({
   page,
 }) => {
