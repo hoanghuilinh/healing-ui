@@ -3581,6 +3581,116 @@
       ]
     },
     {
+      "name": "testimonial-07",
+      "type": "registry:block",
+      "title": "Testimonial split image",
+      "description": "Testimonial carousel with arrows beside a full-bleed image with a floating name card.",
+      "dependencies": [
+        "@healing-icons/react"
+      ],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/@healing-icons/react",
+        "@healing/rating"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#testimonial-07",
+      "files": [
+        {
+          "path": "registry/healing/blocks/testimonial-07/page.tsx",
+          "type": "registry:page",
+          "target": "app/testimonial-07/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/testimonial-07/components/testimonial-split-image.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "testimonial-08",
+      "type": "registry:block",
+      "title": "Testimonial image panel",
+      "description": "Testimonial carousel with stars and an image with a name panel.",
+      "dependencies": [
+        "@healing-icons/react"
+      ],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/@healing-icons/react",
+        "@healing/rating"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#testimonial-08",
+      "files": [
+        {
+          "path": "registry/healing/blocks/testimonial-08/page.tsx",
+          "type": "registry:page",
+          "target": "app/testimonial-08/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/testimonial-08/components/testimonial-image-panel.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "testimonial-09",
+      "type": "registry:block",
+      "title": "Testimonial image right",
+      "description": "Testimonial carousel with stars and avatar beside an image.",
+      "dependencies": [
+        "@healing-icons/react"
+      ],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/@healing-icons/react",
+        "@healing/avatar",
+        "@healing/rating"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#testimonial-09",
+      "files": [
+        {
+          "path": "registry/healing/blocks/testimonial-09/page.tsx",
+          "type": "registry:page",
+          "target": "app/testimonial-09/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/testimonial-09/components/testimonial-image-right.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "testimonial-10",
+      "type": "registry:block",
+      "title": "Testimonial abstract image",
+      "description": "Testimonial carousel beside an abstract collage of images.",
+      "dependencies": [
+        "@healing-icons/react"
+      ],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/@healing-icons/react",
+        "@healing/avatar",
+        "@healing/rating"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#testimonial-10",
+      "files": [
+        {
+          "path": "registry/healing/blocks/testimonial-10/page.tsx",
+          "type": "registry:page",
+          "target": "app/testimonial-10/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/testimonial-10/components/testimonial-abstract-image.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "team-01",
       "type": "registry:block",
       "title": "Team 01",

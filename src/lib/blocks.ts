@@ -858,6 +858,38 @@ export const BLOCKS: readonly Block[] = [
     figma: "1377:11884",
     files: ["registry/healing/blocks/testimonial-06/page.tsx", "registry/healing/blocks/testimonial-06/components/testimonial-card-video.tsx"],
   },
+  {
+    name: "testimonial-07",
+    title: "Testimonial split image",
+    description: "Trích dẫn chuyển slide bằng nút mũi tên, nửa phải là ảnh có thẻ tên nổi.",
+    category: "marketing",
+    figma: "1377:11884",
+    files: ["registry/healing/blocks/testimonial-07/page.tsx", "registry/healing/blocks/testimonial-07/components/testimonial-split-image.tsx"],
+  },
+  {
+    name: "testimonial-08",
+    title: "Testimonial image panel",
+    description: "Trích dẫn có sao chuyển slide, ảnh bên phải có dải tên ở đáy.",
+    category: "marketing",
+    figma: "1377:11884",
+    files: ["registry/healing/blocks/testimonial-08/page.tsx", "registry/healing/blocks/testimonial-08/components/testimonial-image-panel.tsx"],
+  },
+  {
+    name: "testimonial-09",
+    title: "Testimonial image right",
+    description: "Trích dẫn có sao và avatar chuyển slide, ảnh bên phải.",
+    category: "marketing",
+    figma: "1377:11884",
+    files: ["registry/healing/blocks/testimonial-09/page.tsx", "registry/healing/blocks/testimonial-09/components/testimonial-image-right.tsx"],
+  },
+  {
+    name: "testimonial-10",
+    title: "Testimonial abstract image",
+    description: "Trích dẫn chuyển slide cạnh cụm ảnh đặt tự do.",
+    category: "marketing",
+    figma: "1377:11884",
+    files: ["registry/healing/blocks/testimonial-10/page.tsx", "registry/healing/blocks/testimonial-10/components/testimonial-abstract-image.tsx"],
+  },
 ]
 
 /** Trang xem riêng của mọi block (test a11y, ảnh chụp). */
