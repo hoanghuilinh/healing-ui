@@ -914,6 +914,30 @@ export const BLOCKS: readonly Block[] = [
     figma: "1377:11884",
     files: ["registry/healing/blocks/testimonial-13/page.tsx", "registry/healing/blocks/testimonial-13/components/testimonial-masonry.tsx", "registry/healing/blocks/testimonial-13/components/company-logos.ts"],
   },
+  {
+    name: "testimonial-14",
+    title: "Testimonial glass cards",
+    description: "Dải ảnh cuộn ngang, khung tên kính mờ nổi hoặc sát mép, trích dẫn hiện khi rê chuột.",
+    category: "marketing",
+    figma: "1377:11884",
+    files: ["registry/healing/blocks/testimonial-14/page.tsx", "registry/healing/blocks/testimonial-14/components/testimonial-glass-cards.tsx"],
+  },
+  {
+    name: "testimonial-15",
+    title: "Testimonial glass grid",
+    description: "Lưới 3 cột thẻ ảnh có khung tên kính mờ; mobile hiện 3 thẻ và nút Load more.",
+    category: "marketing",
+    figma: "1377:11884",
+    files: ["registry/healing/blocks/testimonial-15/page.tsx", "registry/healing/blocks/testimonial-15/components/testimonial-glass-grid.tsx"],
+  },
+  {
+    name: "testimonial-16",
+    title: "Testimonial case studies",
+    description: "Dải thẻ màu cuộn ngang: khung kính có trích dẫn, link Read case study và logo công ty.",
+    category: "marketing",
+    figma: "1377:11884",
+    files: ["registry/healing/blocks/testimonial-16/page.tsx", "registry/healing/blocks/testimonial-16/components/testimonial-case-studies.tsx", "registry/healing/blocks/testimonial-16/components/company-logos.ts"],
+  },
 ]
 
 /** Trang xem riêng của mọi block (test a11y, ảnh chụp). */

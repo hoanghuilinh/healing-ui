@@ -3781,6 +3781,88 @@
       ]
     },
     {
+      "name": "testimonial-14",
+      "type": "registry:block",
+      "title": "Testimonial glass cards",
+      "description": "Horizontal scrolling image cards with a frosted name panel (floating or full width) and a quote revealed on hover.",
+      "dependencies": [
+        "@healing-icons/react"
+      ],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/rating"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#testimonial-14",
+      "files": [
+        {
+          "path": "registry/healing/blocks/testimonial-14/page.tsx",
+          "type": "registry:page",
+          "target": "app/testimonial-14/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/testimonial-14/components/testimonial-glass-cards.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "testimonial-15",
+      "type": "registry:block",
+      "title": "Testimonial glass grid",
+      "description": "Three-column grid of image cards with a frosted name panel; on small screens shows three cards and a Load more button.",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/rating"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#testimonial-15",
+      "files": [
+        {
+          "path": "registry/healing/blocks/testimonial-15/page.tsx",
+          "type": "registry:page",
+          "target": "app/testimonial-15/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/testimonial-15/components/testimonial-glass-grid.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "testimonial-16",
+      "type": "registry:block",
+      "title": "Testimonial case studies",
+      "description": "Horizontal scrolling colored cards with a frosted quote panel, a Read case study link and a company logo.",
+      "dependencies": [
+        "@healing-icons/react"
+      ],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/link"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#testimonial-16",
+      "files": [
+        {
+          "path": "registry/healing/blocks/testimonial-16/page.tsx",
+          "type": "registry:page",
+          "target": "app/testimonial-16/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/testimonial-16/components/testimonial-case-studies.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/testimonial-16/components/company-logos.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "team-01",
       "type": "registry:block",
       "title": "Team 01",
