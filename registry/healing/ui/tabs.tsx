@@ -422,8 +422,9 @@ function TabsSeparator({ className, ...props }: React.ComponentProps<"span">) {
       aria-hidden
       data-slot="tabs-separator"
       className={cn(
-        "shrink-0 self-center bg-(--color-border-primary)",
-        orientation === "vertical" ? "my-xs h-px w-full" : cn("w-px", SEPARATOR[size]),
+        // Figma Tab divider: vạch 1 px border-secondary, khung rộng 9 (đệm 4 hai bên).
+        "shrink-0 self-center bg-(--color-border-secondary)",
+        orientation === "vertical" ? "my-xs h-px w-full" : cn("mx-xs w-px", SEPARATOR[size]),
         className
       )}
       {...props}

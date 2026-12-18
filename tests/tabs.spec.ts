@@ -100,3 +100,23 @@ test("tab Stable: disabled mờ 50%, chỉ icon vuông 36 (line đệm 10), số
   expect(await color(5)).toBe(unselected)
   expect(await color(3)).not.toBe(unselected)
 })
+
+test("tab divider Stable: vạch 1 px border-secondary, khung rộng 9, cao theo cỡ", async ({ page }) => {
+  await page.goto("/review/tab-divider")
+  for (const [id, h] of [["sm", 16], ["md", 20], ["lg", 24]] as const) {
+    const sep = page.locator(`#${id} [data-slot=tabs-separator]`)
+    const b = (await sep.boundingBox())!
+    expect([b.width, b.height]).toEqual([1, h])
+    await expect(sep).toHaveCSS("margin-left", "4px")
+    await expect(sep).toHaveCSS("margin-right", "4px")
+  }
+  const ref = await page.evaluate(() => {
+    const el = document.createElement("div")
+    el.className = "bg-(--color-border-secondary)"
+    document.body.append(el)
+    const c = getComputedStyle(el).backgroundColor
+    el.remove()
+    return c
+  })
+  await expect(page.locator("#md [data-slot=tabs-separator]")).toHaveCSS("background-color", ref)
+})
