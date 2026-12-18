@@ -2562,6 +2562,35 @@ test("block testimonial-11: logo ở đầu thẻ trên mobile, cạnh tên ở 
   expect(l.x).toBeGreaterThan(cap.x + cap.width)
 })
 
+test("block testimonial-13: cao khớp Figma; desktop 3 cột so le 9 thẻ, mobile 4 thẻ; đáy mờ dần", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto("/view/testimonial-13")
+  const root = page.locator("[data-slot=testimonial-masonry]").first()
+  expect(Math.round((await root.boundingBox())!.height)).toBe(1330)
+  const cards = root.locator("figure")
+  await expect(cards).toHaveCount(9)
+  const cols = root.locator("[data-slot=testimonial-masonry-column]")
+  const tops = await cols.evaluateAll((els) =>
+    els.map((e) => Math.round(e.firstElementChild!.getBoundingClientRect().top))
+  )
+  // Cột đầu lùi 32, cột ba lùi 40 so với cột giữa.
+  expect([tops[0] - tops[1], tops[2] - tops[1]]).toEqual([32, 40])
+  const mask = await cols
+    .first()
+    .evaluate((e) => getComputedStyle(e.parentElement!).maskImage)
+  expect(mask).toContain("linear-gradient")
+  await page.setViewportSize({ width: 393, height: 900 })
+  await page.reload()
+  expect(Math.round((await root.boundingBox())!.height)).toBe(1386)
+  expect(
+    await cards.evaluateAll(
+      (els) => els.filter((e) => e.checkVisibility()).length
+    )
+  ).toBe(4)
+})
+
 test("block faq-02: mục đang mở có nền, mục đóng không nền", async ({
   page,
 }) => {

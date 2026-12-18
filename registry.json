@@ -3750,6 +3750,37 @@
       ]
     },
     {
+      "name": "testimonial-13",
+      "type": "registry:block",
+      "title": "Testimonial masonry",
+      "description": "Staggered three-column review cards with logos and a fading bottom edge.",
+      "dependencies": [
+        "@healing-icons/react"
+      ],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/@healing-icons/react",
+        "@healing/avatar"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#testimonial-13",
+      "files": [
+        {
+          "path": "registry/healing/blocks/testimonial-13/page.tsx",
+          "type": "registry:page",
+          "target": "app/testimonial-13/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/testimonial-13/components/testimonial-masonry.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/testimonial-13/components/company-logos.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "team-01",
       "type": "registry:block",
       "title": "Team 01",

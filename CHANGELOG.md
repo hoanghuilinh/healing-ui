@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 18/12/2026
 
+- **Blocks**: `testimonial-13` (lưới so le 3 cột thẻ đánh giá có logo, đáy mờ dần).
 - **Blocks**: `testimonial-11` (lưới thẻ đánh giá có logo công ty), `testimonial-12` (wall of love: lưới thẻ có sao).
 - **Blocks**: `testimonial-07` (trích dẫn cạnh ảnh sát mép có thẻ tên nổi), `testimonial-08` (ảnh có dải tên ở đáy), `testimonial-09` (avatar và ảnh bên phải), `testimonial-10` (cụm ảnh đặt tự do); đều chuyển trích dẫn bằng nút mũi tên.
 - **Blocks**: `testimonial-05` (trích dẫn trong thẻ), `testimonial-06` (thẻ trích dẫn chuyển slide kèm ảnh có nút phát video).
