@@ -1042,6 +1042,22 @@ export const BLOCKS: readonly Block[] = [
     figma: "1497:249247",
     files: ["registry/healing/blocks/team-14/page.tsx", "registry/healing/blocks/team-14/components/team-collage-split.tsx"],
   },
+  {
+    name: "newsletter-03",
+    title: "Newsletter left",
+    description: "Chữ trái, ô đăng ký email bên phải; theme default và brand.",
+    category: "marketing",
+    figma: "1365:208633",
+    files: ["registry/healing/blocks/newsletter-03/page.tsx", "registry/healing/blocks/newsletter-03/components/newsletter-left.tsx"],
+  },
+  {
+    name: "newsletter-04",
+    title: "Newsletter card centered",
+    description: "Thẻ căn giữa có tiêu đề, mô tả và ô đăng ký email.",
+    category: "marketing",
+    figma: "1365:208633",
+    files: ["registry/healing/blocks/newsletter-04/page.tsx", "registry/healing/blocks/newsletter-04/components/newsletter-card-centered.tsx"],
+  },
 ]
 
 /** Trang xem riêng của mọi block (test a11y, ảnh chụp). */

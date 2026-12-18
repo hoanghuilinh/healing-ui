@@ -8,6 +8,8 @@ import Cta02 from "@/registry/healing/blocks/cta-02/page"
 import Faq01 from "@/registry/healing/blocks/faq-01/page"
 import Newsletter01 from "@/registry/healing/blocks/newsletter-01/page"
 import Newsletter02 from "@/registry/healing/blocks/newsletter-02/page"
+import NewsletterLeft from "@/registry/healing/blocks/newsletter-03/page"
+import NewsletterCardCentered from "@/registry/healing/blocks/newsletter-04/page"
 import Metrics01 from "@/registry/healing/blocks/metrics-01/page"
 import MetricsCentered from "@/registry/healing/blocks/metrics-02/page"
 import MetricsMinimal from "@/registry/healing/blocks/metrics-03/page"
@@ -140,6 +142,8 @@ const BLOCK_PAGES: Record<string, React.ComponentType> = {
   "faq-01": Faq01,
   "newsletter-01": Newsletter01,
   "newsletter-02": Newsletter02,
+  "newsletter-03": NewsletterLeft,
+  "newsletter-04": NewsletterCardCentered,
   "metrics-01": Metrics01,
   "metrics-02": MetricsCentered,
   "metrics-03": MetricsMinimal,
