@@ -3691,6 +3691,65 @@
       ]
     },
     {
+      "name": "testimonial-11",
+      "type": "registry:block",
+      "title": "Testimonial logo cards",
+      "description": "Grid of review cards with company logos and verified ticks.",
+      "dependencies": [
+        "@healing-icons/react"
+      ],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/@healing-icons/react",
+        "@healing/avatar"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#testimonial-11",
+      "files": [
+        {
+          "path": "registry/healing/blocks/testimonial-11/page.tsx",
+          "type": "registry:page",
+          "target": "app/testimonial-11/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/testimonial-11/components/testimonial-logo-cards.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/testimonial-11/components/company-logos.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "testimonial-12",
+      "type": "registry:block",
+      "title": "Testimonial wall",
+      "description": "Wall of love grid of review cards with stars and verified ticks.",
+      "dependencies": [
+        "@healing-icons/react"
+      ],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/@healing-icons/react",
+        "@healing/avatar",
+        "@healing/rating"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#testimonial-12",
+      "files": [
+        {
+          "path": "registry/healing/blocks/testimonial-12/page.tsx",
+          "type": "registry:page",
+          "target": "app/testimonial-12/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/testimonial-12/components/testimonial-wall.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "team-01",
       "type": "registry:block",
       "title": "Team 01",

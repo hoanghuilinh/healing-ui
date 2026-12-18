@@ -165,3 +165,5 @@ Kinh nghiệm rút ra khi làm Healing UI (Figma sang code), để phiên sau kh
 
 - Muốn một khung con luôn dùng token sáng (thẻ kính trắng trên ảnh khi trang ở dark mode): đặt `data-theme="light"` trên khung. `color.css` khai báo lại token cho `[data-theme]` nên biến được tính lại. Class `scheme-light` của Tailwind không đủ: biến `light-dark()` đã được tính ở gốc, khung con chỉ thừa hưởng giá trị (test metrics-10 bắt được).
 - Figma vẽ viền (stroke inside) không làm tăng kích thước khung; `border` của CSS thì cộng thêm 2px. Thẻ có viền mà cao phải khớp Figma: dùng `ring-1 ring-inset` (box-shadow) hoặc shadow inset.
+
+- Icon `@healing-icons/react` tự ẩn khỏi trình đọc màn hình; muốn icon có tên (ví dụ tích xác minh) thì truyền `title`, không phải `role` và `aria-label` (bị bỏ qua, test getByRole bắt được).
