@@ -936,3 +936,21 @@ test("block blog-13: số đo Figma, bài đầu nổi bật, Tabs dọc và Sel
   await page.getByRole("option", { name: "Leadership" }).click()
   await expect(visible).toHaveCount(1)
 })
+
+test("block blog-14: số đo Figma, bài đầu nổi bật, lưới hai cột, ô đăng ký", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto("/view/blog-14")
+  const root = page.locator("[data-slot=blog-two-column]")
+  expect(Math.round((await root.boundingBox())!.height)).toBe(3833)
+  const visible = root.getByRole("article").filter({ visible: true })
+  const featured = (await visible.first().boundingBox())!
+  expect([Math.round(featured.width), Math.round(featured.height)]).toEqual([1240, 424])
+  await expect(visible).toHaveCount(9)
+  await root.getByRole("textbox", { name: "Email" }).fill("linh@example.com")
+  await root.getByRole("button", { name: "Get started" }).click()
+  await expect(root.getByRole("status")).toContainText("Thanks for subscribing")
+  await page.setViewportSize({ width: 393, height: 852 })
+  await page.goto("/view/blog-14")
+  expect(Math.round((await root.boundingBox())!.height)).toBe(3558)
+  await expect(visible).toHaveCount(6)
+})
