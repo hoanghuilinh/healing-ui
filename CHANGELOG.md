@@ -4,6 +4,8 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 17/12/2026
 
+- **Timeline item** (TimelineItem, TimelineMarker) Stable: đã so cùng Timeline (dọc, ngang, trạng thái). Từ đây mọi thay đổi ghi ở đây.
+- **Metric trend** (MetricTrend) Stable: đã so cùng Metric (4 kiểu × 3 hướng). Từ đây mọi thay đổi ghi ở đây.
 - **Table cell**, **Table header cell** (TableCell, TableHead) Stable: đã so cùng Table (xs sm md, hover, chọn, số; tiêu đề trái, checkbox, phải). Từ đây mọi thay đổi ghi ở đây.
 - **Carousel image** (Carousel, CarouselIndicators framed) Stable (trang so 2 hàng, Claude tự duyệt theo A13): không sửa code; set cũ lệch lề mũi tên lg (FB-85). Từ đây mọi thay đổi ghi ở đây.
 - **Color swatch** (ColorSwatch, ColorSwatchItem) Stable (trang so 5 hàng, Claude tự duyệt theo A13): thêm ColorSwatchItem có hover, focus, đã chọn theo Figma. Từ đây mọi thay đổi ghi ở đây.

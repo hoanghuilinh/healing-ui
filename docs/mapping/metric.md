@@ -34,3 +34,7 @@ Metric card, Metric item: Blocks (Card + Metric), không thành component.
 Claude tự duyệt theo A13. Trang so Figma và code: Metric (5 cỡ, 4 vị trí icon md và lg) https://claude.ai/artifact/AeDPKKvsV6D3rti6pngrAe; Metric trend (4 kiểu × 3 hướng) https://claude.ai/artifact/QiE7uRV9SC7D6uQ3cBFKNf
 - Sửa (Metric trend): chữ số thường như Figma (trước tabular, rộng hơn 4 px); outline viền vẽ phía trong (cao 24, trước 26); outline, soft đệm trái 6 phải 8.
 - Metric: khớp, không đổi code.
+
+## Lên Stable (17/12/2026)
+
+Metric trend Stable: đã so cùng Metric (4 kiểu × 3 hướng) https://claude.ai/artifact/QiE7uRV9SC7D6uQ3cBFKNf; dòng bản đồ cập nhật sau.
