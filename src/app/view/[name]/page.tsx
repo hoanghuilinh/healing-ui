@@ -53,6 +53,8 @@ import TeamGlassCards from "@/registry/healing/blocks/team-09/page"
 import TeamGlassGrid from "@/registry/healing/blocks/team-10/page"
 import TeamGlassSplit from "@/registry/healing/blocks/team-11/page"
 import TeamGlassCarousel from "@/registry/healing/blocks/team-12/page"
+import TeamCollage from "@/registry/healing/blocks/team-13/page"
+import TeamCollageSplit from "@/registry/healing/blocks/team-14/page"
 import Blog01 from "@/registry/healing/blocks/blog-01/page"
 import Hero01 from "@/registry/healing/blocks/hero-01/page"
 import Navbar01 from "@/registry/healing/blocks/navbar-01/page"
@@ -183,6 +185,8 @@ const BLOCK_PAGES: Record<string, React.ComponentType> = {
   "team-10": TeamGlassGrid,
   "team-11": TeamGlassSplit,
   "team-12": TeamGlassCarousel,
+  "team-13": TeamCollage,
+  "team-14": TeamCollageSplit,
   "blog-01": Blog01,
   "hero-01": Hero01,
   "navbar-01": Navbar01,
