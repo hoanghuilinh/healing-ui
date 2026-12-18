@@ -906,6 +906,14 @@ export const BLOCKS: readonly Block[] = [
     figma: "1377:11884",
     files: ["registry/healing/blocks/testimonial-12/page.tsx", "registry/healing/blocks/testimonial-12/components/testimonial-wall.tsx"],
   },
+  {
+    name: "testimonial-13",
+    title: "Testimonial masonry",
+    description: "Lưới so le 3 cột thẻ đánh giá có logo, đáy mờ dần.",
+    category: "marketing",
+    figma: "1377:11884",
+    files: ["registry/healing/blocks/testimonial-13/page.tsx", "registry/healing/blocks/testimonial-13/components/testimonial-masonry.tsx", "registry/healing/blocks/testimonial-13/components/company-logos.ts"],
+  },
 ]
 
 /** Trang xem riêng của mọi block (test a11y, ảnh chụp). */

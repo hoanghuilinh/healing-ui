@@ -37,6 +37,7 @@ import TestimonialImageRight from "@/registry/healing/blocks/testimonial-09/page
 import TestimonialAbstractImage from "@/registry/healing/blocks/testimonial-10/page"
 import TestimonialLogoCards from "@/registry/healing/blocks/testimonial-11/page"
 import TestimonialWall from "@/registry/healing/blocks/testimonial-12/page"
+import TestimonialMasonry from "@/registry/healing/blocks/testimonial-13/page"
 import Team01 from "@/registry/healing/blocks/team-01/page"
 import Blog01 from "@/registry/healing/blocks/blog-01/page"
 import Hero01 from "@/registry/healing/blocks/hero-01/page"
@@ -152,6 +153,7 @@ const BLOCK_PAGES: Record<string, React.ComponentType> = {
   "testimonial-10": TestimonialAbstractImage,
   "testimonial-11": TestimonialLogoCards,
   "testimonial-12": TestimonialWall,
+  "testimonial-13": TestimonialMasonry,
   "team-01": Team01,
   "blog-01": Blog01,
   "hero-01": Hero01,
