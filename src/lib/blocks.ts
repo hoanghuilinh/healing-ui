@@ -262,6 +262,14 @@ export const BLOCKS: readonly Block[] = [
     figma: "1377:11884",
     files: ["registry/healing/blocks/testimonial-01/page.tsx", "registry/healing/blocks/testimonial-01/components/testimonial-section.tsx"],
   },
+  {
+    name: "team-01",
+    title: "Team 01",
+    description: "Section đội ngũ: đầu trang chữ trái với hai nút, 6 thành viên có avatar, chức danh, giới thiệu và link mạng xã hội; mobile xếp dọc.",
+    category: "marketing",
+    figma: "1497:249247",
+    files: ["registry/healing/blocks/team-01/page.tsx", "registry/healing/blocks/team-01/components/team-section.tsx"],
+  },
 ]
 
 /** Trang xem riêng của mọi block (test a11y, ảnh chụp). */

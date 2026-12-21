@@ -785,7 +785,7 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
-| 8 | Team section | [1497:249247](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1497-249247) | registry/healing/ui/team-section.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 8 | Team section | [1497:249247](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1497-249247) | registry/healing/blocks/team-01 (block) | Có | Có | Có | Aligned | simple-03 là team-01; avatar chữ viết tắt thay ảnh; logo LinkedIn vẽ trong block (Social button chưa có LinkedIn); 13 type còn lại làm dần |  |
 | 8 | Team member | [1458:240598](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1458-240598) | registry/healing/ui/team-member.tsx | Chưa | Chưa | Chưa | Planned |  |
 
 ### Trang Careers section ([1458:239246](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1458-239246))
