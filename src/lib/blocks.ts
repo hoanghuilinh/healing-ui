@@ -1402,6 +1402,38 @@ export const BLOCKS: readonly Block[] = [
     figma: "https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1438-267698",
     files: ["registry/healing/blocks/contact-16/page.tsx", "registry/healing/blocks/contact-16/components/contact-offices-map.tsx"],
   },
+  {
+    name: "contact-17",
+    title: "Contact 17",
+    description: "Phần đầu có badge, bản đồ và hàng tab cửa hàng (Figma tabs-map-01).",
+    category: "marketing",
+    figma: "https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1438-267698",
+    files: ["registry/healing/blocks/contact-17/page.tsx", "registry/healing/blocks/contact-17/components/contact-store-tabs.tsx"],
+  },
+  {
+    name: "contact-18",
+    title: "Contact 18",
+    description: "Cột tab cửa hàng dọc và bản đồ (Figma tabs-map-02).",
+    category: "marketing",
+    figma: "https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1438-267698",
+    files: ["registry/healing/blocks/contact-18/page.tsx", "registry/healing/blocks/contact-18/components/contact-store-list.tsx"],
+  },
+  {
+    name: "contact-19",
+    title: "Contact 19",
+    description: "Bản đồ ở giữa, ba địa điểm mỗi bên (Figma center-map).",
+    category: "marketing",
+    figma: "https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1438-267698",
+    files: ["registry/healing/blocks/contact-19/page.tsx", "registry/healing/blocks/contact-19/components/contact-center-map.tsx"],
+  },
+  {
+    name: "contact-20",
+    title: "Contact 20",
+    description: "Bản đồ chấm thế giới có ghim văn phòng và tooltip, ba kênh liên hệ (Figma vector-map-03).",
+    category: "marketing",
+    figma: "https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1438-267698",
+    files: ["registry/healing/blocks/contact-20/page.tsx", "registry/healing/blocks/contact-20/components/contact-world-map.tsx"],
+  },
 ]
 
 /** Trang xem riêng của mọi block (test a11y, ảnh chụp). */

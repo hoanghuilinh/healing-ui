@@ -4232,6 +4232,95 @@
       ]
     },
     {
+      "name": "contact-17",
+      "type": "registry:block",
+      "title": "Contact 17",
+      "description": "Section liên hệ theo Figma Contact section (tabs-map-01): bản đồ và hàng tab cửa hàng theo mẫu APG.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/badge"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#contact-17",
+      "files": [
+        {
+          "path": "registry/healing/blocks/contact-17/page.tsx",
+          "type": "registry:page",
+          "target": "app/contact-17/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/contact-17/components/contact-store-tabs.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "contact-18",
+      "type": "registry:block",
+      "title": "Contact 18",
+      "description": "Section liên hệ theo Figma Contact section (tabs-map-02): cột tab cửa hàng dọc và bản đồ.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": ["@healing/utils", "@healing/tokens"],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#contact-18",
+      "files": [
+        {
+          "path": "registry/healing/blocks/contact-18/page.tsx",
+          "type": "registry:page",
+          "target": "app/contact-18/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/contact-18/components/contact-store-list.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "contact-19",
+      "type": "registry:block",
+      "title": "Contact 19",
+      "description": "Section liên hệ theo Figma Contact section (center-map): bản đồ ở giữa, sáu địa điểm hai bên.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": ["@healing/utils", "@healing/tokens"],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#contact-19",
+      "files": [
+        {
+          "path": "registry/healing/blocks/contact-19/page.tsx",
+          "type": "registry:page",
+          "target": "app/contact-19/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/contact-19/components/contact-center-map.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "contact-20",
+      "type": "registry:block",
+      "title": "Contact 20",
+      "description": "Section liên hệ theo Figma Contact section (vector-map-03): bản đồ chấm thế giới có ghim, tooltip, ba kênh liên hệ.",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/badge",
+        "@healing/link",
+        "@healing/tooltip"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#contact-20",
+      "files": [
+        {
+          "path": "registry/healing/blocks/contact-20/page.tsx",
+          "type": "registry:page",
+          "target": "app/contact-20/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/contact-20/components/contact-world-map.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "footer-01",
       "type": "registry:block",
       "title": "Footer 01",

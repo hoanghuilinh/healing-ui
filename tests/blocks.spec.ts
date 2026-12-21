@@ -3267,6 +3267,78 @@ for (const [name, label, desk, mob, brandMob] of [
   })
 }
 
+for (const [name, label, desk, mob] of [
+  ["contact-17", "Our locations", 1058, 1010],
+  ["contact-18", "Visit our stores", 842, 942],
+] as const) {
+  test(`block ${name}: cao khớp Figma ở desktop, tab cửa hàng theo APG đổi nhãn bản đồ`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.goto(`/view/${name}`)
+    const sec = page.getByRole("region", { name: label, exact: true })
+    expect(Math.round((await sec.boundingBox())!.height)).toBe(desk)
+    const tabs = sec.getByRole("tab")
+    await expect(tabs).toHaveCount(3)
+    await expect(tabs.first()).toHaveAttribute("aria-selected", "true")
+    await expect(
+      sec.getByRole("img", { name: "Map showing our store in Melbourne" })
+    ).toBeVisible()
+    await tabs.first().focus()
+    await page.keyboard.press(
+      name === "contact-17" ? "ArrowRight" : "ArrowDown"
+    )
+    await expect(tabs.nth(1)).toBeFocused()
+    await expect(tabs.nth(1)).toHaveAttribute("aria-selected", "true")
+    await expect(sec.getByRole("tabpanel")).toHaveAccessibleName(/Sydney/)
+    await expect(
+      sec.getByRole("img", { name: "Map showing our store in Sydney" })
+    ).toBeVisible()
+    await page.keyboard.press("End")
+    await expect(tabs.nth(2)).toHaveAttribute("aria-selected", "true")
+    await tabs.first().click()
+    await expect(tabs.first()).toHaveAttribute("aria-selected", "true")
+    await page.setViewportSize({ width: 393, height: 900 })
+    await page.reload()
+    // contact-17 mobile cao hơn 4 (Figma khung tiêu đề 34 thay vì 38); contact-18 thấp hơn 120 vì bỏ link trong tab (FB-106).
+    expect(Math.round((await sec.boundingBox())!.height)).toBe(mob)
+  })
+}
+
+test("block contact-19, contact-20: cao khớp Figma; ghim văn phòng hiện tooltip địa chỉ", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto("/view/contact-19")
+  const center = page.getByRole("region", {
+    name: "Visit our stores",
+    exact: true,
+  })
+  expect(Math.round((await center.boundingBox())!.height)).toBe(722)
+  await expect(center.getByRole("heading", { level: 3 })).toHaveCount(6)
+  const map = center.getByRole("img", {
+    name: "Map showing our store locations",
+  })
+  expect(Math.round((await map.boundingBox())!.width)).toBe(512)
+  await page.goto("/view/contact-20")
+  const world = page.getByRole("region", { name: "Our locations", exact: true })
+  expect(Math.round((await world.boundingBox())!.height)).toBe(1046)
+  const pins = world
+    .getByRole("group", { name: "Office locations" })
+    .getByRole("button")
+  await expect(pins).toHaveCount(9)
+  await pins.first().focus()
+  await expect(page.getByRole("tooltip")).toContainText("100 Smith Street")
+  await page.setViewportSize({ width: 393, height: 900 })
+  await page.reload()
+  await expect(
+    world.getByRole("group", { name: "Office locations" })
+  ).toBeHidden()
+  expect(Math.round((await world.boundingBox())!.height)).toBe(698)
+  await page.goto("/view/contact-19")
+  expect(Math.round((await center.boundingBox())!.height)).toBe(1206)
+})
+
 test("block faq-02: mục đang mở có nền, mục đóng không nền", async ({
   page,
 }) => {
