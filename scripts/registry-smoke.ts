@@ -215,6 +215,10 @@ const SAMPLES: Record<string, { name: string; jsx: string }> = {
     name: "List, ListItem, ListItemContent, ListItemTitle",
     jsx: '<List><ListItem render={<a href="#" />}><ListItemContent><ListItemTitle>Mục</ListItemTitle></ListItemContent></ListItem></List>',
   },
+  bubble: {
+    name: "Bubble, BubbleGroup, BubbleReactions, BubbleReaction",
+    jsx: '<BubbleGroup sent><Bubble time="9:41">Chào</Bubble><Bubble reactions={<BubbleReactions><BubbleReaction accessibleLabel="Thích" count={2}>+</BubbleReaction></BubbleReactions>}>Ok</Bubble></BubbleGroup>',
+  },
   "slider-field": {
     name: "SliderField",
     jsx: '<SliderField label="Độ mờ" defaultValue={60} />',

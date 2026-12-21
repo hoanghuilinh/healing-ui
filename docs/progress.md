@@ -4,10 +4,11 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 
 ## Đang chạy
 
-- Đang gộp chuỗi PR: #118 đến #235 đã merge; #236 Avatar gộp main, chờ CI.
+- Đang gộp chuỗi PR: #118 đến #236 đã merge; #237 Bubble gộp main, chờ CI.
 
 ## Chuỗi đã xong
 
+- 17/12/2026: #236 Avatar Aligned.
 - 17/12/2026: #235 Table Aligned.
 - 17/12/2026: #234 Toast: thêm Notification (toast.notification, NotificationView).
 - 17/12/2026: #233 Skeleton Aligned.

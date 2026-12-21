@@ -411,10 +411,10 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 |---|---|---|---|---|---|---|---|---|
 | 7 | Message | [1242:996](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1242-996) | registry/healing/ui/message.tsx | Chưa | Chưa | Chưa | Planned |  |
 | 7 | Message group | [18390:4214](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18390-4214) | registry/healing/ui/message-group.tsx | Chưa | Chưa | Chưa | Planned |  |
-| 7 | Bubble | [18388:4346](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18388-4346) | registry/healing/ui/bubble.tsx | Chưa | Chưa | Chưa | Planned | Đổi tên từ Message bubble (CS-033) |
+| 7 | Bubble | [18388:4346](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18388-4346) | registry/healing/ui/bubble.tsx | Xong ([bảng](mapping/bubble.md)) | Xong (CS-131: dòng Code, Từ khoá) | Xong | Aligned | `Bubble` (type, sent, position), `BubbleGroup`, `BubbleReactions`. Đổi tên từ Message bubble (CS-033); Figma CS-131 |
 | 7 | Message call | [18388:4079](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18388-4079) | registry/healing/ui/message-call.tsx | Chưa | Chưa | Chưa | Planned |  |
 | 7 | Message media grid | [18388:4099](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18388-4099) | registry/healing/ui/message-media-grid.tsx | Chưa | Chưa | Chưa | Planned |  |
-| 7 | Reaction button | [1244:298](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1244-298) | registry/healing/ui/reaction-button.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Reaction button | [1244:298](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1244-298) | registry/healing/ui/bubble.tsx | Xong ([bảng](mapping/bubble.md)) | Xong (CS-131) | Xong | Aligned | Là `BubbleReaction` (selected, count); không tách file riêng vì chỉ dùng trong Bubble |
 | 7 | Reaction picker | [18387:3930](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18387-3930) | registry/healing/ui/reaction-picker.tsx | Chưa | Chưa | Chưa | Planned |  |
 | 7 | Conversation item | [18390:4738](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18390-4738) | registry/healing/ui/conversation-item.tsx | Chưa | Chưa | Chưa | Planned |  |
 | 7 | Assistant message | [18368:1931](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18368-1931) | registry/healing/ui/assistant-message.tsx | Chưa | Chưa | Chưa | Planned |  |
