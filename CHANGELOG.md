@@ -4,6 +4,8 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 21/12/2026
 
+- **Blocks**: `careers-02`, `03`, `04` (Careers section simple-01, simple-02, simple-04): danh sách vị trí một cột (giữa trang, chia đôi với chữ, kèm ảnh); `CareersSection` thêm prop `type`.
+- **Tài liệu**: 16 set mục con của section (Nav menu item dropdown, Team member, Footer link...) ghi là dựng trong block, không có component riêng (CS-302).
 - **Blocks**: `navbar-11` đến `navbar-20` (Full-width header navigation, 10 type): mục Resources mở panel rộng bằng màn hình ngay dưới thanh (floating: thẻ 1240 nổi); khung menu mobile mở panel thẳng trong danh sách. `SiteHeader` thêm prop `fullWidth`.
 - **Navigation menu**: thêm prop `anchor`, `collisionPadding`, `popupClassName` (không phá API) cho panel neo vào header và rộng bằng màn hình.
 - **Blocks**: `email-template-08`, `10` (Email template mockup-01, mockup-02): khung laptop với chân có nút tải app; hai khung iPhone với chữ căn giữa. Email template đủ 10 type.

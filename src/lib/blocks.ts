@@ -2838,6 +2838,42 @@ export const BLOCKS: readonly Block[] = [
     ],
   },
   {
+    name: "careers-02",
+    title: "Careers 02",
+    description:
+      "Section tuyển dụng (simple-01): đầu trang giữa, 5 vị trí một cột 768 giữa trang; theme default và brand.",
+    category: "marketing",
+    figma: "1506:253177",
+    files: [
+      "registry/healing/blocks/careers-02/page.tsx",
+      "registry/healing/blocks/careers-01/components/careers-section.tsx",
+    ],
+  },
+  {
+    name: "careers-03",
+    title: "Careers 03",
+    description:
+      "Section tuyển dụng (simple-02): chữ trái, 5 vị trí một cột bên phải; theme default và brand.",
+    category: "marketing",
+    figma: "1506:253179",
+    files: [
+      "registry/healing/blocks/careers-03/page.tsx",
+      "registry/healing/blocks/careers-01/components/careers-section.tsx",
+    ],
+  },
+  {
+    name: "careers-04",
+    title: "Careers 04",
+    description:
+      "Section tuyển dụng (simple-04): đầu trang trái, 4 vị trí và ảnh bên phải; theme default và brand.",
+    category: "marketing",
+    figma: "1506:253183",
+    files: [
+      "registry/healing/blocks/careers-04/page.tsx",
+      "registry/healing/blocks/careers-01/components/careers-section.tsx",
+    ],
+  },
+  {
     name: "content-01",
     title: "Content 01",
     description:

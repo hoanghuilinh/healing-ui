@@ -12029,6 +12029,78 @@
       ]
     },
     {
+      "name": "careers-02",
+      "type": "registry:block",
+      "title": "Careers 02",
+      "description": "Section tuyển dụng theo Figma Careers section (simple-01): đầu trang giữa, 5 vị trí một cột 768 giữa trang; theme default và brand.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/badge"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#careers-02",
+      "files": [
+        {
+          "path": "registry/healing/blocks/careers-02/page.tsx",
+          "type": "registry:page",
+          "target": "app/careers-02/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/careers-01/components/careers-section.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "careers-03",
+      "type": "registry:block",
+      "title": "Careers 03",
+      "description": "Section tuyển dụng theo Figma Careers section (simple-02): chữ trái, 5 vị trí một cột bên phải; theme default và brand.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/badge"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#careers-03",
+      "files": [
+        {
+          "path": "registry/healing/blocks/careers-03/page.tsx",
+          "type": "registry:page",
+          "target": "app/careers-03/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/careers-01/components/careers-section.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "careers-04",
+      "type": "registry:block",
+      "title": "Careers 04",
+      "description": "Section tuyển dụng theo Figma Careers section (simple-04): đầu trang trái, 4 vị trí và ảnh bên phải; theme default và brand.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/badge"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#careers-04",
+      "files": [
+        {
+          "path": "registry/healing/blocks/careers-04/page.tsx",
+          "type": "registry:page",
+          "target": "app/careers-04/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/careers-01/components/careers-section.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "content-01",
       "type": "registry:block",
       "title": "Content 01",

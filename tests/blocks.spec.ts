@@ -963,6 +963,35 @@ test("block navbar-01: cao 72 desktop với menu thả xuống, mobile 64 với 
   await expect(menu).toBeFocused()
 })
 
+test("block careers-02 đến 04: cao từng section đúng Figma (desktop, mobile, hai theme)", async ({
+  page,
+}) => {
+  // [tên, số vị trí, cao desktop, cao mobile default, cao mobile brand].
+  const cases: [string, number, number, number, number][] = [
+    ["careers-02", 5, 1078, 1294, 1134],
+    ["careers-03", 5, 920, 1382, 1222],
+    ["careers-04", 4, 1040, 1500, 1372],
+  ]
+  for (const [name, count, desktop, mobile, mobileBrand] of cases) {
+    for (const [w, h] of [
+      [1440, [desktop, desktop]],
+      [393, [mobile, mobileBrand]],
+    ] as const) {
+      await page.setViewportSize({ width: w, height: 900 })
+      await page.goto(`/view/${name}`)
+      const sections = page.locator("[data-slot=careers-section]")
+      await expect(sections).toHaveCount(2)
+      await expect(
+        sections.first().getByRole("heading", { level: 3 })
+      ).toHaveCount(count)
+      const heights = await sections.evaluateAll((els) =>
+        els.map((el) => Math.round(el.getBoundingClientRect().height))
+      )
+      expect([name, w, heights]).toEqual([name, w, h])
+    }
+  }
+})
+
 test("block careers-01: số đo Figma, 2 cột desktop, mobile 1 cột, brand không có Badge", async ({
   page,
 }) => {
