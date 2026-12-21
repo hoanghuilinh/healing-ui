@@ -290,9 +290,9 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
 | 7 | Steps | [16828:2473](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=16828-2473) | registry/healing/ui/steps.tsx | Xong ([bảng](mapping/steps.md)) | Xong (CS-086: dòng Code) | Xong | Stable | Đổi tên từ Progress steps; layout 5, indicator dot, number, icon; FB-71 màu tiêu đề number-left; trang so https://claude.ai/artifact/6fhHVX4BafxkYQBMNCcGc2 |
-| 7 | Step icon | [1138:23](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1138-23) | registry/healing/ui/step-icon.tsx | Chưa | Chưa | Chưa | Planned | Đổi tên từ Progress step icon (CS-032) |
-| 7 | Step | [1138:1954](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1138-1954) | registry/healing/ui/step.tsx | Chưa | Chưa | Chưa | Planned | Đổi tên từ Progress step (CS-032) |
-| 7 | Step connector | [18285:1552](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18285-1552) | registry/healing/ui/step-connector.tsx | Chưa | Chưa | Chưa | Planned | Đổi tên từ Progress step connector (CS-032) |
+| 7 | Step icon | [1138:23](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1138-23) | registry/healing/ui/steps.tsx | Xong ([bảng](mapping/steps.md)) | Xong (CS-143: dòng Code) | Xong | Stable | Đổi tên từ Progress step icon (CS-032); vẽ trong `Step` theo `indicator` của Steps, không có component riêng |
+| 7 | Step | [1138:1954](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1138-1954) | registry/healing/ui/steps.tsx | Xong ([bảng](mapping/steps.md)) | Xong (CS-143: dòng Code) | Xong | Stable | Đổi tên từ Progress step (CS-032); `Step` trong steps.tsx (title, description, status) |
+| 7 | Step connector | [18285:1552](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18285-1552) | registry/healing/ui/steps.tsx | Xong ([bảng](mapping/steps.md)) | Xong (CS-143: dòng Code) | Xong | Stable | Đổi tên từ Progress step connector (CS-032); Steps tự vẽ giữa các Step, không có component riêng |
 
 ### Trang Tree view ([12206:573377](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=12206-573377))
 
