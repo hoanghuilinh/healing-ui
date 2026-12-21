@@ -51,6 +51,11 @@ import MetricsImageCards from "@/registry/healing/blocks/metrics-09/page"
 import MetricsBrandImageCards from "@/registry/healing/blocks/metrics-10/page"
 import Header01 from "@/registry/healing/blocks/header-01/page"
 import Header02 from "@/registry/healing/blocks/header-02/page"
+import Header03 from "@/registry/healing/blocks/header-03/page"
+import Header04 from "@/registry/healing/blocks/header-04/page"
+import Header05 from "@/registry/healing/blocks/header-05/page"
+import Header06 from "@/registry/healing/blocks/header-06/page"
+import Header07 from "@/registry/healing/blocks/header-07/page"
 import Contact01 from "@/registry/healing/blocks/contact-01/page"
 import Contact02 from "@/registry/healing/blocks/contact-02/page"
 import Contact03 from "@/registry/healing/blocks/contact-03/page"
@@ -292,6 +297,11 @@ const BLOCK_PAGES: Record<string, React.ComponentType> = {
   "metrics-10": MetricsBrandImageCards,
   "header-01": Header01,
   "header-02": Header02,
+  "header-03": Header03,
+  "header-04": Header04,
+  "header-05": Header05,
+  "header-06": Header06,
+  "header-07": Header07,
   "contact-01": Contact01,
   "contact-02": Contact02,
   "contact-03": Contact03,

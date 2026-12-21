@@ -4070,6 +4070,62 @@ test("block features-39 đến 42: chiều cao Figma desktop và mobile, iPhone 
   }
 })
 
+test("block header-03 đến 07: chiều cao Figma 3 alignment x 5 actions, hai theme, desktop và mobile", async ({
+  page,
+}) => {
+  const cases: [string, number[], number[]][] = [
+    [
+      "header-03",
+      [342, 342, 342, 342, 300, 300],
+      [276, 276, 276, 276, 276, 276],
+    ],
+    [
+      "header-04",
+      [438, 438, 438, 438, 368, 368],
+      [416, 416, 416, 416, 416, 416],
+    ],
+    [
+      "header-05",
+      [442, 430, 442, 430, 388, 376],
+      [360, 348, 360, 348, 360, 348],
+    ],
+    [
+      "header-06",
+      [464, 464, 464, 464, 394, 394],
+      [446, 446, 446, 446, 446, 446],
+    ],
+    [
+      "header-07",
+      [438, 438, 438, 438, 368, 368],
+      [352, 352, 352, 352, 352, 352],
+    ],
+  ]
+  for (const [name, desk, mob] of cases) {
+    expect(await sectionHeights(page, name, 1440)).toEqual(desk)
+    expect(await sectionHeights(page, name, 393)).toEqual(mob)
+  }
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto("/view/header-05")
+  await expect(page.getByRole("heading", { level: 1 })).toHaveCount(6)
+  // Theme brand: chữ tab chưa chọn đổi sang on-brand (pill-brand gốc xám không đọc được trên nền brand, FB-117).
+  const brandTabs = page
+    .locator('section[data-theme="brand"]')
+    .first()
+    .getByRole("tab")
+  await brandTabs.first().focus()
+  await page.keyboard.press("ArrowRight")
+  await expect(brandTabs.nth(1)).toBeFocused()
+  await page.keyboard.press("Enter")
+  await expect(brandTabs.nth(1)).toHaveAttribute("aria-selected", "true")
+  // Space-between desktop: mô tả nằm cột phải cùng hàng tiêu đề.
+  const split = page.locator('section[data-alignment="space-between"]').first()
+  const h1 = await split.getByRole("heading", { level: 1 }).boundingBox()
+  const desc = await split.locator("p").nth(1).boundingBox()
+  expect(desc!.x).toBeGreaterThan(h1!.x + 600)
+  await page.goto("/view/header-06")
+  await expect(page.getByRole("textbox", { name: "Email" })).toHaveCount(6)
+})
+
 test("block faq-02: mục đang mở có nền, mục đóng không nền", async ({
   page,
 }) => {

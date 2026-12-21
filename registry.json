@@ -3808,6 +3808,146 @@
       ]
     },
     {
+      "name": "header-03",
+      "type": "registry:block",
+      "title": "Header 03",
+      "description": "Phần đầu trang con theo Figma Header section (actions none): không có actions; ba alignment center, left, space-between; theme default và brand.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/field",
+        "@healing/input",
+        "@healing/input-group",
+        "@healing/tabs"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#header-03",
+      "files": [
+        {
+          "path": "registry/healing/blocks/header-03/page.tsx",
+          "type": "registry:page",
+          "target": "app/header-03/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/header-03/components/header-section.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "header-04",
+      "type": "registry:block",
+      "title": "Header 04",
+      "description": "Phần đầu trang con theo Figma Header section (actions buttons): hai nút Chat to sales, Get started; ba alignment center, left, space-between; theme default và brand.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/field",
+        "@healing/input",
+        "@healing/input-group",
+        "@healing/tabs"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#header-04",
+      "files": [
+        {
+          "path": "registry/healing/blocks/header-04/page.tsx",
+          "type": "registry:page",
+          "target": "app/header-04/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/header-04/components/header-section.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "header-05",
+      "type": "registry:block",
+      "title": "Header 05",
+      "description": "Phần đầu trang con theo Figma Header section (actions tabs): Tabs chọn kỳ thanh toán; ba alignment center, left, space-between; theme default và brand.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/field",
+        "@healing/input",
+        "@healing/input-group",
+        "@healing/tabs"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#header-05",
+      "files": [
+        {
+          "path": "registry/healing/blocks/header-05/page.tsx",
+          "type": "registry:page",
+          "target": "app/header-05/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/header-05/components/header-section.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "header-06",
+      "type": "registry:block",
+      "title": "Header 06",
+      "description": "Phần đầu trang con theo Figma Header section (actions email-capture): ô email có dòng gợi ý và nút Get started; ba alignment center, left, space-between; theme default và brand.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/field",
+        "@healing/input",
+        "@healing/input-group",
+        "@healing/tabs"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#header-06",
+      "files": [
+        {
+          "path": "registry/healing/blocks/header-06/page.tsx",
+          "type": "registry:page",
+          "target": "app/header-06/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/header-06/components/header-section.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "header-07",
+      "type": "registry:block",
+      "title": "Header 07",
+      "description": "Phần đầu trang con theo Figma Header section (actions search-bar): ô tìm kiếm; ba alignment center, left, space-between; theme default và brand.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/field",
+        "@healing/input",
+        "@healing/input-group",
+        "@healing/tabs"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#header-07",
+      "files": [
+        {
+          "path": "registry/healing/blocks/header-07/page.tsx",
+          "type": "registry:page",
+          "target": "app/header-07/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/header-07/components/header-section.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "contact-01",
       "type": "registry:block",
       "title": "Contact 01",
