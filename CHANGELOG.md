@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 21/12/2026
 
+- **Blocks**: `pricing-14` đến `pricing-19`: 6 type còn lại của Figma Pricing page header với thẻ badge, banner, primary, badge-group; Header section bỏ được dòng nhỏ (`subheading={null}`).
 - **Blocks**: `pricing-09` đến `pricing-13`: đầu trang bảng giá theo Figma Pricing page header (5 type), dùng lại thẻ của pricing-01, 05, 07, 08.
 - **Component**: `gantt-chart` (Aligned): biểu đồ Gantt theo Figma, cột tuần, nhóm thu gọn được, thanh task, summary, milestone, đường hôm nay.
 - **Component**: `resource-schedule` (Aligned): lịch theo tài nguyên (người, phòng) theo Figma, scale giờ hoặc ngày, vạch giờ hiện tại, mobile cuộn ngang.

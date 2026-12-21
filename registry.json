@@ -13372,6 +13372,216 @@
       ]
     },
     {
+      "name": "pricing-14",
+      "type": "registry:block",
+      "title": "Pricing 14",
+      "description": "Đầu trang bảng giá theo Figma Pricing page header (gray-badge). Đầu trang bảng giá nền xám, hai nút; ba thẻ badge đè lên nền, hai nút mỗi thẻ.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/badge",
+        "@healing/badge-group",
+        "@healing/featured-icon",
+        "@healing/tabs",
+        "@healing/field",
+        "@healing/input",
+        "@healing/input-group"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#pricing-14",
+      "files": [
+        {
+          "path": "registry/healing/blocks/pricing-14/page.tsx",
+          "type": "registry:page",
+          "target": "app/pricing-14/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/pricing-14/components/pricing-page-cards.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/header-03/components/header-section.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "pricing-15",
+      "type": "registry:block",
+      "title": "Pricing 15",
+      "description": "Đầu trang bảng giá theo Figma Pricing page header (simple-banner). Đầu trang bảng giá có Tabs đổi giá; thẻ giữa có dải Most popular plan, hai thẻ bên canh đáy.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/badge",
+        "@healing/badge-group",
+        "@healing/featured-icon",
+        "@healing/tabs",
+        "@healing/field",
+        "@healing/input",
+        "@healing/input-group"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#pricing-15",
+      "files": [
+        {
+          "path": "registry/healing/blocks/pricing-15/page.tsx",
+          "type": "registry:page",
+          "target": "app/pricing-15/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/pricing-14/components/pricing-page-cards.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/header-03/components/header-section.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "pricing-16",
+      "type": "registry:block",
+      "title": "Pricing 16",
+      "description": "Đầu trang bảng giá theo Figma Pricing page header (primary-card-icon). Đầu trang bảng giá có Tabs đổi giá; ba thẻ nền brand nhạt có Featured icon.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/badge",
+        "@healing/badge-group",
+        "@healing/featured-icon",
+        "@healing/tabs",
+        "@healing/field",
+        "@healing/input",
+        "@healing/input-group"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#pricing-16",
+      "files": [
+        {
+          "path": "registry/healing/blocks/pricing-16/page.tsx",
+          "type": "registry:page",
+          "target": "app/pricing-16/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/pricing-14/components/pricing-page-cards.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/header-03/components/header-section.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "pricing-17",
+      "type": "registry:block",
+      "title": "Pricing 17",
+      "description": "Đầu trang bảng giá theo Figma Pricing page header (simple-accent-line). Đầu trang bảng giá có Tabs đổi giá; ba thẻ badge liền một khung, vạch brand trên cùng.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/badge",
+        "@healing/badge-group",
+        "@healing/featured-icon",
+        "@healing/tabs",
+        "@healing/field",
+        "@healing/input",
+        "@healing/input-group"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#pricing-17",
+      "files": [
+        {
+          "path": "registry/healing/blocks/pricing-17/page.tsx",
+          "type": "registry:page",
+          "target": "app/pricing-17/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/pricing-14/components/pricing-page-cards.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/header-03/components/header-section.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "pricing-18",
+      "type": "registry:block",
+      "title": "Pricing 18",
+      "description": "Đầu trang bảng giá theo Figma Pricing page header (primary-card-simple). Đầu trang bảng giá canh trái; ba thẻ nền brand nhạt, dòng tích tô đặc.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/badge",
+        "@healing/badge-group",
+        "@healing/featured-icon",
+        "@healing/tabs",
+        "@healing/field",
+        "@healing/input",
+        "@healing/input-group"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#pricing-18",
+      "files": [
+        {
+          "path": "registry/healing/blocks/pricing-18/page.tsx",
+          "type": "registry:page",
+          "target": "app/pricing-18/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/pricing-14/components/pricing-page-cards.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/header-03/components/header-section.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "pricing-19",
+      "type": "registry:block",
+      "title": "Pricing 19",
+      "description": "Đầu trang bảng giá theo Figma Pricing page header (primary-dark-badge-group). Đầu trang bảng giá nền brand, Tabs pill-brand; ba thẻ Badge group đè lên nền.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/badge",
+        "@healing/badge-group",
+        "@healing/featured-icon",
+        "@healing/tabs",
+        "@healing/field",
+        "@healing/input",
+        "@healing/input-group"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#pricing-19",
+      "files": [
+        {
+          "path": "registry/healing/blocks/pricing-19/page.tsx",
+          "type": "registry:page",
+          "target": "app/pricing-19/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/pricing-14/components/pricing-page-cards.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/header-03/components/header-section.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "blog-02",
       "type": "registry:block",
       "title": "Blog 02",

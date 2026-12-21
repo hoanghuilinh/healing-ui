@@ -44,6 +44,7 @@ type HeaderSectionProps = React.ComponentProps<"section"> & {
   theme?: "default" | "brand"
   alignment?: HeaderSectionAlignment
   actions?: HeaderSectionActions
+  /** null: bỏ dòng subheading (Figma Pricing page header "Pricing plans"). */
   subheading?: React.ReactNode
   title?: React.ReactNode
   description?: React.ReactNode
@@ -244,7 +245,9 @@ export function HeaderSection({
     >
       {split ? (
         <div className="mx-auto grid w-full max-w-[1280px] px-2xl [grid-template-areas:'sub'_'h1'_'desc'_'act'] tablet:px-3xl desktop:grid-cols-[1fr_448px] desktop:gap-x-5xl desktop:[grid-template-areas:'sub_sub'_'h1_desc'_'act_desc']">
-          <div className="mb-xl [grid-area:sub]">{sub}</div>
+          {subheading == null ? null : (
+            <div className="mb-xl [grid-area:sub]">{sub}</div>
+          )}
           <div className="[grid-area:h1]">{heading}</div>
           <div className="mt-2xl [grid-area:desc] tablet:mt-4xl desktop:mt-xl">
             {desc}
@@ -272,7 +275,7 @@ export function HeaderSection({
         >
           <div className="flex max-w-[768px] flex-col gap-2xl tablet:gap-4xl">
             <div className="flex flex-col gap-xl">
-              {sub}
+              {subheading == null ? null : sub}
               {heading}
             </div>
             {desc}

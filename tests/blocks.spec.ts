@@ -5628,3 +5628,57 @@ test("block pricing-12, 13: Tabs và Switch đổi giá", async ({ page }) => {
   }).toPass()
   await expect(page.getByText("Billed monthly.").first()).toBeVisible()
 })
+
+test("block pricing-14 đến 19: thẻ gói kiểu mới, số đo Figma Pricing page header", async ({
+  page,
+}) => {
+  // [block, cao trang desktop, cao trang mobile, rộng x cao thẻ đầu desktop, cao thẻ đầu mobile] đo trong Figma 1393:7528.
+  const cases: [string, number, number, number, number, number][] = [
+    ["14", 1123, 2279, 392, 589, 565],
+    ["15", 1108, 2064, 392, 562, 532],
+    ["16", 1064, 2014, 392, 562, 530],
+    ["17", 1099, 2119, 413, 589, 565],
+    ["18", 948, 1902, 392, 510, 486],
+    ["19", 1068, 2070, 392, 574, 542],
+  ]
+  for (const [w, mobile] of [
+    [1440, false],
+    [393, true],
+  ] as const) {
+    await page.setViewportSize({ width: w, height: 900 })
+    for (const [n, hd, hm, cw, chd, chm] of cases) {
+      await page.goto(`/view/pricing-${n}`)
+      const root = page.locator('[data-slot="pricing-page-cards"]')
+      expect(
+        Math.round((await root.boundingBox())!.height),
+        `pricing-${n} ${w}`
+      ).toBe(mobile ? hm : hd)
+      await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1)
+      const card = await root.locator("ul > li").first().boundingBox()
+      expect(
+        mobile
+          ? Math.round(card!.height)
+          : [Math.round(card!.width), Math.round(card!.height)],
+        `pricing-${n} thẻ ${w}`
+      ).toEqual(mobile ? chm : [cw, chd])
+    }
+  }
+  // simple-banner: thẻ phổ biến có dải "Most popular plan", cao hơn 44px.
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto("/view/pricing-15")
+  const cards = page
+    .locator('[data-slot="pricing-page-cards"] ul')
+    .first()
+    .locator(":scope > li")
+  expect(Math.round((await cards.nth(1).boundingBox())!.height)).toBe(606)
+  await expect(cards.nth(1).getByText("Most popular plan")).toBeVisible()
+})
+
+test("block pricing-15: Tabs đổi giá theo năm", async ({ page }) => {
+  await page.goto("/view/pricing-15")
+  await expect(page.getByText("$10/mth")).toBeVisible()
+  await expect(async () => {
+    await page.getByRole("tab", { name: "Annual billing" }).click()
+    await expect(page.getByText("$8/mth")).toBeVisible({ timeout: 1000 })
+  }).toPass()
+})

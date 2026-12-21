@@ -3324,6 +3324,84 @@ export const BLOCKS: readonly Block[] = [
     ],
   },
   {
+    name: "pricing-14",
+    title: "Pricing 14",
+    description:
+      "Đầu trang bảng giá nền xám, hai nút; ba thẻ badge đè lên nền, hai nút mỗi thẻ.",
+    category: "marketing",
+    figma: "1393:5827",
+    files: [
+      "registry/healing/blocks/pricing-14/page.tsx",
+      "registry/healing/blocks/pricing-14/components/pricing-page-cards.tsx",
+      "registry/healing/blocks/header-03/components/header-section.tsx",
+    ],
+  },
+  {
+    name: "pricing-15",
+    title: "Pricing 15",
+    description:
+      "Đầu trang bảng giá có Tabs đổi giá; thẻ giữa có dải Most popular plan, hai thẻ bên canh đáy.",
+    category: "marketing",
+    figma: "1356:194586",
+    files: [
+      "registry/healing/blocks/pricing-15/page.tsx",
+      "registry/healing/blocks/pricing-14/components/pricing-page-cards.tsx",
+      "registry/healing/blocks/header-03/components/header-section.tsx",
+    ],
+  },
+  {
+    name: "pricing-16",
+    title: "Pricing 16",
+    description:
+      "Đầu trang bảng giá có Tabs đổi giá; ba thẻ nền brand nhạt có Featured icon.",
+    category: "marketing",
+    figma: "1357:1613",
+    files: [
+      "registry/healing/blocks/pricing-16/page.tsx",
+      "registry/healing/blocks/pricing-14/components/pricing-page-cards.tsx",
+      "registry/healing/blocks/header-03/components/header-section.tsx",
+    ],
+  },
+  {
+    name: "pricing-17",
+    title: "Pricing 17",
+    description:
+      "Đầu trang bảng giá có Tabs đổi giá; ba thẻ badge liền một khung, vạch brand trên cùng.",
+    category: "marketing",
+    figma: "1356:193918",
+    files: [
+      "registry/healing/blocks/pricing-17/page.tsx",
+      "registry/healing/blocks/pricing-14/components/pricing-page-cards.tsx",
+      "registry/healing/blocks/header-03/components/header-section.tsx",
+    ],
+  },
+  {
+    name: "pricing-18",
+    title: "Pricing 18",
+    description:
+      "Đầu trang bảng giá canh trái; ba thẻ nền brand nhạt, dòng tích tô đặc.",
+    category: "marketing",
+    figma: "1357:1599",
+    files: [
+      "registry/healing/blocks/pricing-18/page.tsx",
+      "registry/healing/blocks/pricing-14/components/pricing-page-cards.tsx",
+      "registry/healing/blocks/header-03/components/header-section.tsx",
+    ],
+  },
+  {
+    name: "pricing-19",
+    title: "Pricing 19",
+    description:
+      "Đầu trang bảng giá nền brand, Tabs pill-brand; ba thẻ Badge group đè lên nền.",
+    category: "marketing",
+    figma: "1356:193628",
+    files: [
+      "registry/healing/blocks/pricing-19/page.tsx",
+      "registry/healing/blocks/pricing-14/components/pricing-page-cards.tsx",
+      "registry/healing/blocks/header-03/components/header-section.tsx",
+    ],
+  },
+  {
     name: "blog-02",
     title: "Blog 02",
     description:

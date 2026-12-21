@@ -280,6 +280,12 @@ import Pricing10 from "@/registry/healing/blocks/pricing-10/page"
 import Pricing11 from "@/registry/healing/blocks/pricing-11/page"
 import Pricing12 from "@/registry/healing/blocks/pricing-12/page"
 import Pricing13 from "@/registry/healing/blocks/pricing-13/page"
+import Pricing14 from "@/registry/healing/blocks/pricing-14/page"
+import Pricing15 from "@/registry/healing/blocks/pricing-15/page"
+import Pricing16 from "@/registry/healing/blocks/pricing-16/page"
+import Pricing17 from "@/registry/healing/blocks/pricing-17/page"
+import Pricing18 from "@/registry/healing/blocks/pricing-18/page"
+import Pricing19 from "@/registry/healing/blocks/pricing-19/page"
 import Blog02 from "@/registry/healing/blocks/blog-02/page"
 import Blog03 from "@/registry/healing/blocks/blog-03/page"
 import Blog04 from "@/registry/healing/blocks/blog-04/page"
@@ -722,6 +728,12 @@ const BLOCK_PAGES: Record<string, React.ComponentType> = {
   "pricing-11": Pricing11,
   "pricing-12": Pricing12,
   "pricing-13": Pricing13,
+  "pricing-14": Pricing14,
+  "pricing-15": Pricing15,
+  "pricing-16": Pricing16,
+  "pricing-17": Pricing17,
+  "pricing-18": Pricing18,
+  "pricing-19": Pricing19,
   "blog-02": Blog02,
   "blog-03": Blog03,
   "blog-04": Blog04,
