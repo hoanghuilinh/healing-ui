@@ -2666,6 +2666,61 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "contact-01",
+      "type": "registry:block",
+      "title": "Contact 01",
+      "description": "Section liên hệ theo Figma Contact section (simple-icons-02): ba kênh có Featured icon và link; theme default, brand.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/featured-icon",
+        "@healing/link"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#contact-01",
+      "files": [
+        {
+          "path": "registry/healing/blocks/contact-01/page.tsx",
+          "type": "registry:page",
+          "target": "app/contact-01/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/contact-01/components/contact-section.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "contact-02",
+      "type": "registry:block",
+      "title": "Contact 02",
+      "description": "Section form liên hệ theo Figma Contact section (simple-form-01): họ tên, email, số điện thoại, lời nhắn, đồng ý chính sách.",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/checkbox",
+        "@healing/field",
+        "@healing/input",
+        "@healing/input-group",
+        "@healing/label",
+        "@healing/select",
+        "@healing/textarea"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#contact-02",
+      "files": [
+        {
+          "path": "registry/healing/blocks/contact-02/page.tsx",
+          "type": "registry:page",
+          "target": "app/contact-02/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/contact-02/components/contact-form-section.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }
