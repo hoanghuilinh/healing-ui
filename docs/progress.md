@@ -4,10 +4,11 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 
 ## Đang chạy
 
-- Đang gộp chuỗi PR: #118 đến #285 đã merge; #286 Blocks gộp main, chờ CI.
+- Đang gộp chuỗi PR: #118 đến #286 đã merge; #287 Blocks gộp main, chờ CI.
 
 ## Chuỗi đã xong
 
+- 17/12/2026: #286 Blocks Aligned.
 - 17/12/2026: #285 Blocks Aligned.
 - 17/12/2026: #284 Blocks Aligned.
 - 17/12/2026: #283 Blocks: settings-01.
