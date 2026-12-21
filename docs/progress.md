@@ -4,10 +4,11 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 
 ## Đang chạy
 
-- Đang gộp chuỗi PR: #118 đến #271 đã merge; #272 List gộp main, chờ CI.
+- Đang gộp chuỗi PR: #118 đến #272 đã merge; #273 Color picker popover (Figma Color picker dropdown) gộp main, chờ CI.
 
 ## Chuỗi đã xong
 
+- 17/12/2026: #272 List Aligned.
 - 17/12/2026: #271 Attachment Aligned.
 - 17/12/2026: #270 Page header Aligned.
 - 17/12/2026: #269 Dialog Aligned.

@@ -179,3 +179,47 @@ test("color swatch Stable: hover quầng 4 alpha-black-10, chọn vòng fg-prima
   await expect(item).toBeFocused()
   expect(await shadow("default", 0)).toContain("0px 0px 0px 4px")
 })
+
+test("color-picker: dropdown 5 kiểu nút mở, đo, mở, đổi màu, Esc trả focus", async ({ page }) => {
+  // Bảng cao 492: màn cao đủ để bảng thả xuống dưới nút thay vì dạt sang bên.
+  await page.setViewportSize({ width: 1280, height: 1400 })
+  await page.goto("/docs/components/color-picker")
+  const sec = page.locator("#dropdown").locator("xpath=ancestor::section[1]")
+  const triggers = sec.locator("[data-slot=color-picker-popover-trigger]")
+  await expect(triggers).toHaveCount(5)
+  const size = async (i: number) => {
+    const b = (await triggers.nth(i).boundingBox())!
+    return [Math.round(b.width), Math.round(b.height)]
+  }
+  expect(await size(0)).toEqual([20, 20])
+  expect(await size(1)).toEqual([28, 28])
+  expect((await size(2))[1]).toBe(36)
+  expect((await size(3))[1]).toBe(20)
+  expect(await size(4)).toEqual([320, 36])
+  // Tên đọc gồm nhãn và màu; select: nhãn trên ô + giá trị.
+  await expect(triggers.nth(2)).toHaveAccessibleName("Màu, #2970FF")
+  await expect(triggers.nth(4)).toHaveAccessibleName("Màu chủ đề #2970FF")
+
+  const btn = triggers.nth(2)
+  await btn.evaluate((e) => e.scrollIntoView({ block: "start" }))
+  await page.mouse.wheel(0, -200)
+  await btn.click()
+  await expect(btn).toHaveAttribute("aria-expanded", "true")
+  const popup = page.locator("[data-slot=color-picker-popover-content]")
+  await expect(popup).toBeVisible()
+  const bb = (await btn.boundingBox())!
+  const pb = (await popup.boundingBox())!
+  // Cách nút 8 (dưới, hoặc trên khi thiếu chỗ), mép phải thẳng mép phải nút.
+  const below = Math.round(pb.y - (bb.y + bb.height))
+  const above = Math.round(bb.y - (pb.y + pb.height))
+  expect(below === 8 || above === 8).toBe(true)
+  expect(Math.round(pb.x + pb.width)).toBe(Math.round(bb.x + bb.width))
+  const hex = popup.getByRole("textbox", { name: "Hex color" })
+  await hex.fill("12B76A")
+  await hex.press("Enter")
+  await expect(sec.getByTestId("color-popover-value")).toContainText("#12B76A")
+  await page.keyboard.press("Escape")
+  await expect(popup).toBeHidden()
+  await expect(btn).toBeFocused()
+  await expect(triggers.nth(0)).toHaveAccessibleName("Màu nền, #12B76A")
+})
