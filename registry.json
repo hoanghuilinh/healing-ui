@@ -1544,6 +1544,61 @@
       ]
     },
     {
+      "name": "settings-01",
+      "type": "registry:block",
+      "title": "Settings 01",
+      "description": "Trang cài đặt theo Figma Settings page (notifications): Tabs dọc, Switch, Checkbox, Radio có mô tả; dùng khung app-shell-01.",
+      "dependencies": [
+        "@healing-icons/react"
+      ],
+      "registryDependencies": [
+        "@healing/tokens",
+        "@healing/utils",
+        "@healing/avatar",
+        "@healing/badge",
+        "@healing/breadcrumb",
+        "@healing/button",
+        "@healing/button-utility",
+        "@healing/checkbox",
+        "@healing/checkbox-group",
+        "@healing/close-button",
+        "@healing/collapsible",
+        "@healing/empty-state",
+        "@healing/featured-icon",
+        "@healing/field",
+        "@healing/icon-button",
+        "@healing/input-group",
+        "@healing/kbd",
+        "@healing/link",
+        "@healing/page-header",
+        "@healing/progress",
+        "@healing/radio-group",
+        "@healing/sidebar",
+        "@healing/switch",
+        "@healing/tabs"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#settings-01",
+      "files": [
+        {
+          "path": "registry/healing/blocks/settings-01/page.tsx",
+          "type": "registry:page",
+          "target": "app/settings/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/settings-01/components/notification-settings.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/app-shell-01/components/app-sidebar.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/app-shell-01/components/app-header.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "app-shell-01",
       "type": "registry:block",
       "title": "App shell 01",
