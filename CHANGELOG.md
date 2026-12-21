@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 21/12/2026
 
+- **Component**: `resource-schedule` (Aligned): lịch theo tài nguyên (người, phòng) theo Figma, scale giờ hoặc ngày, vạch giờ hiện tại, mobile cuộn ngang.
 - **Component**: `day-planner` (Aligned): kế hoạch trong ngày dạng thẻ theo Figma, dải tuần, trục giờ 64 mỗi giờ, thẻ người tham dự, giờ, ghi chú.
 - **Component**: `time-slot-picker` (Aligned): chọn khung giờ đặt hẹn theo Figma, cột theo ngày ở desktop, dải tuần và các buổi ở mobile, một lựa chọn trên cả picker.
 - **Component**: `event-calendar` (Aligned): lịch sự kiện theo Figma, bốn view day, week (lưới giờ, hàng All day, vạch giờ hiện tại, mobile 3 ngày), month (chip, +N more, mobile chấm màu) và agenda.

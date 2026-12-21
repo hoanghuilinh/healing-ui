@@ -1473,6 +1473,25 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "hasPage": true
   },
   {
+    "name": "Resource schedule",
+    "slug": "resource-schedule",
+    "aliases": [
+      "Resource timeline",
+      "Scheduler resource view",
+      "Room booking"
+    ],
+    "keywords": [
+      "lịch tài nguyên",
+      "đặt phòng",
+      "phân ca",
+      "lịch nhóm",
+      "resource timeline"
+    ],
+    "category": "Forms",
+    "group": "components",
+    "hasPage": true
+  },
+  {
     "name": "Rich text editor",
     "slug": "rich-text-editor",
     "aliases": [

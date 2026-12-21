@@ -6550,6 +6550,72 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Ba vùng, không núm"
   },
   {
+    "page": "Resource schedule",
+    "href": "/docs/components/resource-schedule",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Resource schedule",
+    "href": "/docs/components/resource-schedule",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Resource schedule",
+    "href": "/docs/components/resource-schedule",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Resource schedule",
+    "href": "/docs/components/resource-schedule",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Resource schedule",
+    "href": "/docs/components/resource-schedule",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Resource schedule",
+    "href": "/docs/components/resource-schedule",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Resource schedule",
+    "href": "/docs/components/resource-schedule",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Resource schedule",
+    "href": "/docs/components/resource-schedule",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Resource schedule",
+    "href": "/docs/components/resource-schedule",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Resource schedule",
+    "href": "/docs/components/resource-schedule",
+    "id": "hours",
+    "title": "Theo giờ"
+  },
+  {
+    "page": "Resource schedule",
+    "href": "/docs/components/resource-schedule",
+    "id": "days",
+    "title": "Theo ngày"
+  },
+  {
     "page": "Scroll area",
     "href": "/docs/components/scroll-area",
     "id": "installation",

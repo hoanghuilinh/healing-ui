@@ -179,3 +179,4 @@ Kinh nghiệm rút ra khi làm Healing UI (Figma sang code), để phiên sau kh
 - 21/12/2026: `max-w-none` trong dự án ra 0px vì token spacing `none` (0) ghi đè; muốn bỏ giới hạn bề rộng dùng `max-w-[none]`.
 - 21/12/2026 (CS-311): lại quên `dec()` khi nối dòng vào description Time slot picker (có `&quot;`), ra `&amp;quot;`; sửa ngay trong đợt. Viết `dec` vào mọi script sửa description, kể cả khi tưởng chuỗi không có dấu nháy.
 - 21/12/2026 (CS-312): sau mỗi đợt CS có sửa description phải quét lại (bản rút gọn: đếm `ENTITY.test(decode(desc))` trên mọi COMPONENT, COMPONENT_SET); lần này phát hiện muộn 36 set bị mã hoá lặp từ nhiều đợt.
+- 21/12/2026: thêm trang cho component đang làm ví dụ "Coming soon" trong test (nav.spec, search.spec) thì đổi ví dụ ngay trong PR đó; Calendar có trang ở PR 420 làm search.spec đỏ từ 420 tới 429.

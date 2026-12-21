@@ -1840,3 +1840,14 @@ export const DAY_PLANNER_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ["", "eventActions", "Nút góc thẻ (More options)"],
   ["", "startHour · endHour · now", "Trục giờ, giờ hiện tại"],
 ]
+
+export const RESOURCE_SCHEDULE_SHADCN_MAP: readonly ShadcnMapRow[] = [
+  [
+    "(không có)",
+    "<ResourceSchedule resources events>",
+    "shadcn không có lịch tài nguyên",
+  ],
+  ["", "scale", "hours (giờ trong ngày) hoặc days (ngày trong tuần)"],
+  ["", "selectedEventId · onEventSelect", "Chọn sự kiện"],
+  ["", "now", "Vạch dọc giờ hiện tại"],
+]

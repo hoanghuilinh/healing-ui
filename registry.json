@@ -1156,6 +1156,20 @@
       "dependencies": ["@healing-icons/react"]
     },
     {
+      "name": "resource-schedule",
+      "type": "registry:ui",
+      "title": "Resource schedule",
+      "description": "Lịch theo tài nguyên (người, phòng) trên trục giờ hoặc ngày.",
+      "registryDependencies": ["@healing/utils", "@healing/tokens"],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/resource-schedule",
+      "files": [
+        {
+          "path": "registry/healing/ui/resource-schedule.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "date-input",
       "type": "registry:ui",
       "title": "Date input",
