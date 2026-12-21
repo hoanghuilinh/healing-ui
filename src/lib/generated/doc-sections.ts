@@ -2748,6 +2748,12 @@ export const DOC_SECTIONS: readonly DocSection[] = [
   {
     "page": "Dialog",
     "href": "/docs/components/dialog",
+    "id": "mobile-footer",
+    "title": "Chân màn hình di động"
+  },
+  {
+    "page": "Dialog",
+    "href": "/docs/components/dialog",
     "id": "no-close",
     "title": "Không có nút X"
   },

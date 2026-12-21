@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import { CircleCheckIcon } from "@healing-icons/react/fill"
+import { CircleCheckIcon, CircleInfoIcon } from "@healing-icons/react/fill"
 
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
@@ -15,6 +15,7 @@ import {
   DialogContent,
   DialogDescription,
   DialogFooter,
+  DialogFooterLeading,
   DialogHeader,
   DialogTitle,
   DialogTrigger,
@@ -22,6 +23,7 @@ import {
 import { FeaturedIcon } from "@/registry/healing/ui/featured-icon"
 import { Field, FieldLabel } from "@/registry/healing/ui/field"
 import { Input } from "@/registry/healing/ui/input"
+import { Link } from "@/registry/healing/ui/link"
 
 export const metadata: Metadata = { title: "Dialog" }
 
@@ -55,7 +57,9 @@ const HEADER_PROPS = [
 ] as const
 
 const FOOTER_PROPS = [
-  ["orientation", "horizontal (nút ôm chữ, canh phải) · vertical (xếp dọc, nút chính trên cùng); màn hẹp luôn dọc", "horizontal"],
+  ["orientation", "horizontal (nút ôm chữ, canh phải) · vertical (xếp dọc, nút chính trên cùng); màn hẹp luôn dọc · stretch (chỉ mobile: nút chia đều một hàng, phần trái nằm trên)", "horizontal"],
+  ["variant", "dialog · mobile (Figma Mobile footer: chân màn hình ứng dụng, padding 16, nút lg, luôn một hàng, chừa vùng an toàn; dùng ngoài Dialog)", "dialog"],
+  ["material", "chỉ mobile: solid (bg-primary) · glass (kính mờ, shadow-lg)", "solid"],
   ["divider", "đường kẻ trên footer", "true"],
 ] as const
 
@@ -240,6 +244,58 @@ export default function DialogPage() {
             </Dialog>
           </Section>
 
+          <Section
+            level={3}
+            id="mobile-footer"
+            title="Chân màn hình di động"
+            note="variant=&quot;mobile&quot; (Figma Mobile footer): đặt cuối màn hình ứng dụng, ngoài Dialog. Nút Button lg; phần trái là DialogFooterLeading (information, summary, legal); stretch chia đều nút; glass kính mờ trên nội dung cuộn."
+          >
+            <div className="flex w-full max-w-[393px] flex-col gap-3xl">
+              <DialogFooter variant="mobile">
+                <Button size="lg" hierarchy="secondary">Huỷ</Button>
+                <Button size="lg">Tiếp tục</Button>
+              </DialogFooter>
+              <DialogFooter variant="mobile">
+                <Button size="lg" hierarchy="secondary">Huỷ</Button>
+                <Button size="lg" tone="danger">Rời nhóm</Button>
+              </DialogFooter>
+              <DialogFooter variant="mobile">
+                <DialogFooterLeading>
+                  <CircleInfoIcon aria-hidden />
+                  Đã lưu nháp
+                </DialogFooterLeading>
+                <Button size="lg">Gửi</Button>
+              </DialogFooter>
+              <DialogFooter variant="mobile">
+                <DialogFooterLeading className="flex-col items-start gap-0">
+                  <span className="text-sm text-tertiary">Tổng cộng</span>
+                  <span className="text-lg font-semibold text-primary">1.250.000 ₫</span>
+                </DialogFooterLeading>
+                <Button size="lg">Thanh toán</Button>
+              </DialogFooter>
+              <DialogFooter variant="mobile" orientation="stretch">
+                <DialogFooterLeading className="justify-center gap-xs text-xs text-tertiary">
+                  Khi tiếp tục, bạn đồng ý với
+                  <Link size="xs" hierarchy="gray" href="#mobile-footer">
+                    Điều khoản
+                  </Link>
+                </DialogFooterLeading>
+                <Button size="lg" hierarchy="secondary">Để sau</Button>
+                <Button size="lg">Đồng ý</Button>
+              </DialogFooter>
+              <DialogFooter variant="mobile" orientation="vertical">
+                <Button size="lg" hierarchy="secondary">Bỏ qua</Button>
+                <Button size="lg">Bật thông báo</Button>
+              </DialogFooter>
+              <div className="overflow-hidden rounded-xl bg-[url(/examples/sample-video-poster.jpg)] bg-cover pt-7xl">
+                <DialogFooter variant="mobile" material="glass" divider={false}>
+                  <Button size="lg" hierarchy="secondary">Huỷ</Button>
+                  <Button size="lg">Lưu ảnh</Button>
+                </DialogFooter>
+              </div>
+            </div>
+          </Section>
+
           <Section level={3} id="no-close" title="Không có nút X" note="showCloseButton={false}: đóng bằng nút ở chân hoặc Esc. Dùng khi footer đã có nút Huỷ rõ ràng.">
             <Dialog>
               <DialogTrigger render={<Button hierarchy="secondary" size="sm" />}>Xuất báo cáo</DialogTrigger>
@@ -280,6 +336,7 @@ export default function DialogPage() {
           <li>Dialog (khung màn hình có lớp phủ) và Base dialog gộp vào DialogContent; breakpoint mobile là màn hẹp tự co (cách mép 16), footer tự xếp dọc.</li>
           <li>Slot content là DialogBody; showHeader, showFooter là có hay không phần con.</li>
           <li>Footer type checkbox, information, toggle, stepper, link-button là DialogFooterLeading chứa component tương ứng; type stretch là orientation=&quot;vertical&quot;.</li>
+          <li>Mobile footer (14411:16140) là DialogFooter variant=&quot;mobile&quot;: basic, danger (Button tone danger), checkbox, toggle, information, stepper, link-button, summary dùng DialogFooterLeading; stretch, information-vertical, legal là orientation=&quot;stretch&quot;; vertical là orientation=&quot;vertical&quot;.</li>
           <li>Chưa làm: cột aside (showAside, ít dùng).</li>
           <li>Header chừa phải 56 px cho nút X ở mọi alignment (Figma left để chữ chạy dưới nút X).</li>
         </>

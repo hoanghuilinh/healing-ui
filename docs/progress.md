@@ -4,10 +4,11 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 
 ## Đang chạy
 
-- Đang gộp chuỗi PR: #118 đến #267 đã merge; #268 App bar gộp main, chờ CI.
+- Đang gộp chuỗi PR: #118 đến #268 đã merge; #269 Dialog gộp main, chờ CI.
 
 ## Chuỗi đã xong
 
+- 17/12/2026: #268 App bar: thanh đầu màn hình di động.
 - 17/12/2026: #267 Tab bar Aligned.
 - 17/12/2026: #266 List Aligned.
 - 17/12/2026: #265 Menu, Context menu Aligned.
