@@ -4541,6 +4541,54 @@ export const BLOCKS: readonly Block[] = [
       "registry/healing/blocks/contact-20/components/contact-world-map.tsx",
     ],
   },
+  {
+    name: "contact-21",
+    title: "Contact 21",
+    description:
+      "Đầu trang Liên hệ (simple-links-01): Header section căn giữa và 3 kênh liên hệ chữ giữa.",
+    category: "marketing",
+    figma: "1457:244921",
+    files: [
+      "registry/healing/blocks/contact-21/page.tsx",
+      "registry/healing/blocks/contact-21/components/contact-page-header.tsx",
+      "registry/healing/blocks/contact-02/components/contact-form-section.tsx",
+      "registry/healing/blocks/contact-03/components/contact-channels.tsx",
+      "registry/healing/blocks/contact-06/components/contact-cards.tsx",
+      "registry/healing/blocks/header-03/components/header-section.tsx",
+    ],
+  },
+  {
+    name: "contact-22",
+    title: "Contact 22",
+    description:
+      "Đầu trang Liên hệ (simple-links-02): Header section căn trái và 4 thẻ liên hệ.",
+    category: "marketing",
+    figma: "1457:244923",
+    files: [
+      "registry/healing/blocks/contact-22/page.tsx",
+      "registry/healing/blocks/contact-21/components/contact-page-header.tsx",
+      "registry/healing/blocks/contact-02/components/contact-form-section.tsx",
+      "registry/healing/blocks/contact-03/components/contact-channels.tsx",
+      "registry/healing/blocks/contact-06/components/contact-cards.tsx",
+      "registry/healing/blocks/header-03/components/header-section.tsx",
+    ],
+  },
+  {
+    name: "contact-23",
+    title: "Contact 23",
+    description:
+      "Đầu trang Liên hệ (simple-form): Header section căn giữa và form liên hệ rộng 480.",
+    category: "marketing",
+    figma: "1457:244828",
+    files: [
+      "registry/healing/blocks/contact-23/page.tsx",
+      "registry/healing/blocks/contact-21/components/contact-page-header.tsx",
+      "registry/healing/blocks/contact-02/components/contact-form-section.tsx",
+      "registry/healing/blocks/contact-03/components/contact-channels.tsx",
+      "registry/healing/blocks/contact-06/components/contact-cards.tsx",
+      "registry/healing/blocks/header-03/components/header-section.tsx",
+    ],
+  },
 ]
 
 /** Trang xem riêng của mọi block (test a11y, ảnh chụp). */

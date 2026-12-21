@@ -76,6 +76,9 @@ import Contact17 from "@/registry/healing/blocks/contact-17/page"
 import Contact18 from "@/registry/healing/blocks/contact-18/page"
 import Contact19 from "@/registry/healing/blocks/contact-19/page"
 import Contact20 from "@/registry/healing/blocks/contact-20/page"
+import Contact21 from "@/registry/healing/blocks/contact-21/page"
+import Contact22 from "@/registry/healing/blocks/contact-22/page"
+import Contact23 from "@/registry/healing/blocks/contact-23/page"
 import Footer01 from "@/registry/healing/blocks/footer-01/page"
 import FooterSimpleLinks from "@/registry/healing/blocks/footer-02/page"
 import FooterMinimal from "@/registry/healing/blocks/footer-03/page"
@@ -460,6 +463,9 @@ const BLOCK_PAGES: Record<string, React.ComponentType> = {
   "contact-18": Contact18,
   "contact-19": Contact19,
   "contact-20": Contact20,
+  "contact-21": Contact21,
+  "contact-22": Contact22,
+  "contact-23": Contact23,
   "footer-01": Footer01,
   "footer-02": FooterSimpleLinks,
   "footer-03": FooterMinimal,

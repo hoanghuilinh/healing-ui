@@ -92,30 +92,48 @@ export function ContactCards({
           </div>
           <p className="text-lg text-tertiary tablet:text-xl">{description}</p>
         </div>
-        <ul className="grid gap-4xl tablet:grid-cols-2 desktop:grid-cols-4">
-          {cards.map((card) => (
-            <li
-              key={card.title}
-              className="flex flex-col items-start gap-7xl bg-secondary p-4xl tablet:gap-8xl desktop:min-h-[290px]"
-            >
-              <FeaturedIcon size="lg" color="brand" type="solid">
-                {card.icon}
-              </FeaturedIcon>
-              <div className="flex flex-col items-start gap-2xl tablet:gap-3xl">
-                <div className="flex flex-col gap-xs">
-                  <h3 className="text-lg font-semibold text-primary">
-                    {card.title}
-                  </h3>
-                  <p className="text-md text-tertiary">{card.description}</p>
-                </div>
-                <Link size="md" hierarchy="color" href={card.href}>
-                  {card.action}
-                </Link>
-              </div>
-            </li>
-          ))}
-        </ul>
+        <ContactCardGrid cards={cards} />
       </div>
     </section>
+  )
+}
+
+/** Lưới thẻ liên hệ (.Contact text featured-icon-card): desktop 4 cột cách 24, tablet 2 cột, mobile xếp dọc. */
+export function ContactCardGrid({
+  cards = CARDS,
+  className,
+}: {
+  cards?: Card[]
+  className?: string
+}) {
+  return (
+    <ul
+      className={cn(
+        "grid gap-4xl tablet:grid-cols-2 desktop:grid-cols-4",
+        className
+      )}
+    >
+      {cards.map((card) => (
+        <li
+          key={card.title}
+          className="flex flex-col items-start gap-7xl bg-secondary p-4xl tablet:gap-8xl desktop:min-h-[290px]"
+        >
+          <FeaturedIcon size="lg" color="brand" type="solid">
+            {card.icon}
+          </FeaturedIcon>
+          <div className="flex flex-col items-start gap-2xl tablet:gap-3xl">
+            <div className="flex flex-col gap-xs">
+              <h3 className="text-lg font-semibold text-primary">
+                {card.title}
+              </h3>
+              <p className="text-md text-tertiary">{card.description}</p>
+            </div>
+            <Link size="md" hierarchy="color" href={card.href}>
+              {card.action}
+            </Link>
+          </div>
+        </li>
+      ))}
+    </ul>
   )
 }

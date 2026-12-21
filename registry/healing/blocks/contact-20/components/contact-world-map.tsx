@@ -52,7 +52,7 @@ function WorldDots() {
     <svg
       viewBox="0 0 1025 488"
       aria-hidden="true"
-      className="fill-(--color-border-primary) absolute inset-0 size-full"
+      className="absolute inset-0 size-full fill-(--color-border-primary)"
     >
       {circles}
     </svg>

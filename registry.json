@@ -6152,6 +6152,156 @@
       ]
     },
     {
+      "name": "contact-21",
+      "type": "registry:block",
+      "title": "Contact 21",
+      "description": "Đầu trang Liên hệ theo Figma Contact page header (simple-links-01): Header section căn giữa và 3 kênh liên hệ chữ giữa.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/checkbox",
+        "@healing/field",
+        "@healing/input",
+        "@healing/input-group",
+        "@healing/label",
+        "@healing/select",
+        "@healing/textarea",
+        "@healing/featured-icon",
+        "@healing/link",
+        "@healing/tabs"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#contact-21",
+      "files": [
+        {
+          "path": "registry/healing/blocks/contact-21/page.tsx",
+          "type": "registry:page",
+          "target": "app/contact-21/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/contact-21/components/contact-page-header.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/contact-02/components/contact-form-section.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/contact-03/components/contact-channels.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/contact-06/components/contact-cards.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/header-03/components/header-section.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "contact-22",
+      "type": "registry:block",
+      "title": "Contact 22",
+      "description": "Đầu trang Liên hệ theo Figma Contact page header (simple-links-02): Header section căn trái và 4 thẻ liên hệ.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/checkbox",
+        "@healing/field",
+        "@healing/input",
+        "@healing/input-group",
+        "@healing/label",
+        "@healing/select",
+        "@healing/textarea",
+        "@healing/featured-icon",
+        "@healing/link",
+        "@healing/tabs"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#contact-22",
+      "files": [
+        {
+          "path": "registry/healing/blocks/contact-22/page.tsx",
+          "type": "registry:page",
+          "target": "app/contact-22/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/contact-21/components/contact-page-header.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/contact-02/components/contact-form-section.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/contact-03/components/contact-channels.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/contact-06/components/contact-cards.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/header-03/components/header-section.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "contact-23",
+      "type": "registry:block",
+      "title": "Contact 23",
+      "description": "Đầu trang Liên hệ theo Figma Contact page header (simple-form): Header section căn giữa và form liên hệ rộng 480.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/checkbox",
+        "@healing/field",
+        "@healing/input",
+        "@healing/input-group",
+        "@healing/label",
+        "@healing/select",
+        "@healing/textarea",
+        "@healing/featured-icon",
+        "@healing/link",
+        "@healing/tabs"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#contact-23",
+      "files": [
+        {
+          "path": "registry/healing/blocks/contact-23/page.tsx",
+          "type": "registry:page",
+          "target": "app/contact-23/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/contact-21/components/contact-page-header.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/contact-02/components/contact-form-section.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/contact-03/components/contact-channels.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/contact-06/components/contact-cards.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/header-03/components/header-section.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "footer-01",
       "type": "registry:block",
       "title": "Footer 01",

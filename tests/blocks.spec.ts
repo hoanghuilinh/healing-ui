@@ -5228,6 +5228,40 @@ test("block press-01: chiều cao, logo 32 và màu theo theme đúng Figma", as
   expect(colors[1]).toContain("/ 0.84")
 })
 
+test("block contact-21 đến 23: đầu trang Liên hệ cao đúng Figma", async ({
+  page,
+}) => {
+  // [tên, desktop: header, phần dưới; mobile: header, phần dưới] theo Figma Contact page header.
+  // contact-22 mobile: thẻ Visit us giữ địa chỉ hai dòng như contact-06, cao hơn Figma 24.
+  const cases: [string, number[], number[]][] = [
+    ["contact-21", [342, 264], [292, 600]],
+    ["contact-22", [342, 386], [292, 1120]],
+    ["contact-23", [342, 682], [276, 744]],
+  ]
+  const measure = () =>
+    page.evaluate(() =>
+      [
+        ...document.querySelector('[data-slot="contact-page-header"]')!
+          .children,
+      ].map((c) => Math.round(c.getBoundingClientRect().height))
+    )
+  for (const [name, desktop, mobile] of cases) {
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.goto(`/view/${name}`)
+    expect([name, await measure()]).toEqual([name, desktop])
+    await page.setViewportSize({ width: 393, height: 812 })
+    expect([name, await measure()]).toEqual([name, mobile])
+  }
+  // Tiêu đề trang là h1 (Header section); form rộng 480 ở desktop.
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto("/view/contact-23")
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "Get in touch"
+  )
+  const form = await page.locator("form").boundingBox()
+  expect(Math.round(form!.width)).toBe(480)
+})
+
 test("block faq-02: mục đang mở có nền, mục đóng không nền", async ({
   page,
 }) => {
