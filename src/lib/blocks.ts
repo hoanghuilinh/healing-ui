@@ -225,6 +225,61 @@ export const BLOCKS: readonly Block[] = [
     files: ["registry/healing/blocks/sign-up-01/page.tsx", "registry/healing/blocks/log-in-01/components/auth-form.tsx"],
   },
   {
+    name: "sign-up-02",
+    title: "Sign up 02",
+    description: "Trang đăng ký, form tên, email, mật khẩu trong card tách khỏi đầu trang, nền xám.",
+    category: "authentication",
+    figma: "1277:863",
+    files: [
+      "registry/healing/blocks/sign-up-02/page.tsx",
+      "registry/healing/blocks/sign-up-02/components/signup-form.tsx",
+    ],
+  },
+  {
+    name: "sign-up-03",
+    title: "Sign up 03",
+    description: "Trang đăng ký, đầu trang và form chung một card; tên và email bắt buộc.",
+    category: "authentication",
+    figma: "1277:818",
+    files: [
+      "registry/healing/blocks/sign-up-03/page.tsx",
+      "registry/healing/blocks/sign-up-02/components/signup-form.tsx",
+    ],
+  },
+  {
+    name: "sign-up-04",
+    title: "Sign up 04",
+    description: "Trang đăng ký có thanh trên (logo, Log in), Tabs Sign up · Log in kiểu track, link SAML SSO.",
+    category: "authentication",
+    figma: "1277:883",
+    files: [
+      "registry/healing/blocks/sign-up-04/page.tsx",
+      "registry/healing/blocks/log-in-01/components/auth-form.tsx",
+    ],
+  },
+  {
+    name: "sign-up-05",
+    title: "Sign up 05",
+    description: "Trang đăng ký ưu tiên mạng xã hội: Google, GitHub trước, đường kẻ, rồi email; link SAML SSO.",
+    category: "authentication",
+    figma: "1277:948",
+    files: [
+      "registry/healing/blocks/sign-up-05/page.tsx",
+      "registry/healing/blocks/sign-up-02/components/signup-form.tsx",
+    ],
+  },
+  {
+    name: "sign-up-06",
+    title: "Sign up 06",
+    description: "Trang đăng ký bằng email (Get started) hoặc bốn nút mạng xã hội, ngăn bằng OR.",
+    category: "authentication",
+    figma: "1277:982",
+    files: [
+      "registry/healing/blocks/sign-up-06/page.tsx",
+      "registry/healing/blocks/sign-up-02/components/signup-form.tsx",
+    ],
+  },
+  {
     name: "forgot-password-01",
     title: "Forgot password 01",
     description: "Luồng quên mật khẩu 4 bước: nhập email, kiểm tra hộp thư, đặt mật khẩu mới có điều kiện, thành công. Bước mở từ link email: ?step=3.",

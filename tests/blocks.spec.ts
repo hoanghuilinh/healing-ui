@@ -4383,6 +4383,46 @@ test("block log-in-14 đến 16: cột form đúng Figma, nửa media cắt ở 
   await expect(page.getByText("Track users over time")).toBeVisible()
 })
 
+test("block sign-up-02 đến 06: chiều cao đúng Figma, điều kiện mật khẩu đổi trạng thái", async ({
+  page,
+}) => {
+  const col = page
+    .locator('[class*="max-w-[440px]"], [class*="max-w-[360px]"]')
+    .first()
+  // [tên, desktop: đỉnh, cao] theo Figma Sign up page.
+  const cases: [string, number, number][] = [
+    ["sign-up-02", 96, 732],
+    ["sign-up-03", 96, 716],
+    ["sign-up-04", 168, 680],
+    ["sign-up-05", 96, 439],
+    ["sign-up-06", 96, 618],
+  ]
+  for (const [name, top, h] of cases) {
+    await page.setViewportSize({ width: 1440, height: 960 })
+    await page.goto(`/view/${name}`)
+    const box = (await col.boundingBox())!
+    expect([name, Math.round(box.y), Math.round(box.height)]).toEqual([
+      name,
+      top,
+      h,
+    ])
+    await page.setViewportSize({ width: 393, height: 812 })
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth)
+    ).toBe(393)
+  }
+  // sign-up-02: gõ mật khẩu đủ 8 ký tự thì điều kiện chuyển sang met.
+  await page.goto("/view/sign-up-02")
+  await expect(page.getByText("not met")).toHaveCount(1)
+  await page.getByLabel("Password", { exact: true }).fill("abcdefgh")
+  await expect(page.getByText("not met")).toHaveCount(0)
+  // sign-up-06: bốn nút mạng xã hội sau OR.
+  await page.goto("/view/sign-up-06")
+  await expect(
+    page.getByRole("button", { name: /^Sign up with / })
+  ).toHaveCount(4)
+})
+
 test("block faq-02: mục đang mở có nền, mục đóng không nền", async ({
   page,
 }) => {

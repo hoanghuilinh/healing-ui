@@ -61,6 +61,8 @@ type AuthFormProps = React.ComponentProps<"div"> & {
   tabsType?: "track-compact" | "track"
   /** Thêm class cho dòng chuyển tab cuối (log-in-07 ẩn nó từ tablet). */
   switchClassName?: string
+  /** Điều kiện mật khẩu khi đăng ký: all (8 ký tự và ký tự đặc biệt, dưới ô) hoặc length (chỉ 8 ký tự, trong Field; sign-up-04). */
+  passwordRules?: "all" | "length"
 }
 
 export function AuthForm({
@@ -68,6 +70,7 @@ export function AuthForm({
   logoClassName,
   tabsType = "track-compact",
   switchClassName,
+  passwordRules = "all",
   className,
   children,
   ...props
@@ -214,21 +217,37 @@ export function AuthForm({
                   onChange={(e) => setNewPassword(e.target.value)}
                   required
                 />
+                {passwordRules === "length" ? (
+                  <RequirementList id={`${id}-rules`} size="md">
+                    <RequirementItem
+                      status={longEnough ? "met" : "pending"}
+                      statusLabel={longEnough ? "met" : "not met"}
+                    >
+                      Must be at least 8 characters.
+                    </RequirementItem>
+                  </RequirementList>
+                ) : null}
               </Field>
-              <RequirementList id={`${id}-rules`} size="md" className="gap-xl">
-                <RequirementItem
-                  status={longEnough ? "met" : "pending"}
-                  statusLabel={longEnough ? "met" : "not met"}
+              {passwordRules === "all" ? (
+                <RequirementList
+                  id={`${id}-rules`}
+                  size="md"
+                  className="gap-xl"
                 >
-                  Must be at least 8 characters
-                </RequirementItem>
-                <RequirementItem
-                  status={special ? "met" : "pending"}
-                  statusLabel={special ? "met" : "not met"}
-                >
-                  Must contain one special character
-                </RequirementItem>
-              </RequirementList>
+                  <RequirementItem
+                    status={longEnough ? "met" : "pending"}
+                    statusLabel={longEnough ? "met" : "not met"}
+                  >
+                    Must be at least 8 characters
+                  </RequirementItem>
+                  <RequirementItem
+                    status={special ? "met" : "pending"}
+                    statusLabel={special ? "met" : "not met"}
+                  >
+                    Must contain one special character
+                  </RequirementItem>
+                </RequirementList>
+              ) : null}
             </div>
             <div className="flex flex-col gap-2xl">
               <Button type="submit" size="lg" className="w-full">
