@@ -37,9 +37,10 @@ function MenuTrigger(props: MenuPrimitive.Trigger.Props) {
 type MenuContentProps = MenuPrimitive.Popup.Props &
   Pick<MenuPrimitive.Positioner.Props, "side" | "align" | "sideOffset" | "alignOffset" | "collisionPadding">
 
-// Khung menu: bo radius-xl 12, viền border-secondary_alt, shadow-lg, padding dọc 6 (dòng tự lùi ngang 6).
+// Khung menu (Figma Menu slot): bo radius-xl 12, viền border-secondary_alt, shadow-lg, padding dọc 6 (dòng tự lùi ngang 6);
+// rộng 216 tới 320, cao tối đa 320 rồi cuộn.
 const POPUP = [
-  "relative w-max min-w-54 max-w-80 max-h-(--available-height) origin-(--transform-origin)",
+  "relative w-max min-w-54 max-w-80 max-h-[min(20rem,var(--available-height))] origin-(--transform-origin)",
   "overflow-x-hidden overflow-y-auto overscroll-contain rounded-xl bg-primary py-sm text-secondary shadow-lg",
   "inset-ring inset-ring-(--color-border-secondary-alt) outline-none [scrollbar-width:thin]",
   "transition-[opacity,scale] duration-100 motion-reduce:transition-none",

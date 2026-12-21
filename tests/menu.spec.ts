@@ -107,3 +107,12 @@ test("menu: MenuHeader sát mép trên, cao 64, cách dòng đầu 6; ↓ vào t
   expect(geo).toEqual({ top: 0, height: 64, gap: 6 })
   await expect(menu.locator("[data-slot=menu-header]")).toContainText("Hoàng Linh")
 })
+
+test("menu: khung cao tối đa 320 rồi cuộn (Figma Menu slot)", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 })
+  await page.goto(PAGE)
+  await page.getByRole("button", { name: "Tuỳ chọn" }).click()
+  const menu = page.getByRole("menu")
+  await expect(menu).toBeVisible()
+  expect(await menu.evaluate((m) => [getComputedStyle(m).maxHeight, getComputedStyle(m).overflowY])).toEqual(["320px", "auto"])
+})
