@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 21/12/2026
 
+- **Blocks**: `not-found-03` đến `not-found-06` (404 section simple-03 đến 06: icon trên lưới nền mờ, 3 thẻ gợi ý, hình chữ 404 kèm ô tìm, Badge kèm danh sách link). Component `NotFoundCenter` chung (variant icon, cards, search, list)
 - **Blocks**: `header-03` đến `header-07` (Header section đủ 3 alignment x 5 actions: chỉ chữ, hai nút, Tabs, ô email, ô tìm; mỗi block ba alignment center, left, space-between, hai theme). Component `HeaderSection` chung có prop `alignment`, `actions`, `action`
 - **Blocks**: `features-39` đến `features-42` (Features section center-mockup-01, 02 và large-screen-mockup-01, 02: chữ căn giữa có Badge, màn hình lớn hoặc màn hình 3:2 kèm iPhone, 3 tính năng căn giữa có Learn more; hoặc một màn hình lớn tràn mép dưới). Hoàn tất 42 type của Features section
 - **Blocks**: `features-35` đến `features-38` (Features section tabs-mockup-09 đến 12: tab dọc có Learn more, hình là hai iPhone so le hoặc ba kiểu thẻ ngân hàng). `FeaturesTabsSide` thêm prop `media`; sân khấu thẻ tách thành `CreditCardStage` dùng chung (features-23 đến 25 dùng lại, không đổi giao diện)

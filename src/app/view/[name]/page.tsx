@@ -230,6 +230,10 @@ import SocialProofDual from "@/registry/healing/blocks/social-proof-04/page"
 import SocialProofCard from "@/registry/healing/blocks/social-proof-05/page"
 import NotFound01 from "@/registry/healing/blocks/not-found-01/page"
 import NotFound02 from "@/registry/healing/blocks/not-found-02/page"
+import NotFound03 from "@/registry/healing/blocks/not-found-03/page"
+import NotFound04 from "@/registry/healing/blocks/not-found-04/page"
+import NotFound05 from "@/registry/healing/blocks/not-found-05/page"
+import NotFound06 from "@/registry/healing/blocks/not-found-06/page"
 import AppShell01 from "@/registry/healing/blocks/app-shell-01/page"
 import Dashboard01 from "@/registry/healing/blocks/dashboard-01/page"
 import EmailVerification01 from "@/registry/healing/blocks/email-verification-01/page"
@@ -476,6 +480,10 @@ const BLOCK_PAGES: Record<string, React.ComponentType> = {
   "social-proof-05": SocialProofCard,
   "not-found-01": NotFound01,
   "not-found-02": NotFound02,
+  "not-found-03": NotFound03,
+  "not-found-04": NotFound04,
+  "not-found-05": NotFound05,
+  "not-found-06": NotFound06,
   "app-shell-01": AppShell01,
   "settings-01": Settings01,
   "dashboard-01": Dashboard01,

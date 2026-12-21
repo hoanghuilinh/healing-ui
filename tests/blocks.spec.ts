@@ -4126,6 +4126,49 @@ test("block header-03 đến 07: chiều cao Figma 3 alignment x 5 actions, hai 
   await expect(page.getByRole("textbox", { name: "Email" })).toHaveCount(6)
 })
 
+test("block not-found-03 đến 06: h1, hai nút, phần riêng từng type (lưới nền, thẻ, ô tìm, danh sách link)", async ({
+  page,
+}) => {
+  for (const w of [1440, 393]) {
+    await page.setViewportSize({ width: w, height: 900 })
+    for (const name of [
+      "not-found-03",
+      "not-found-04",
+      "not-found-05",
+      "not-found-06",
+    ]) {
+      await page.goto(`/view/${name}`)
+      await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1)
+      await expect(page.getByRole("button", { name: "Go back" })).toBeVisible()
+      const home = page.getByRole("link", { name: /home/ })
+      await expect(home).toHaveAttribute("href", "/")
+      const back = await page
+        .getByRole("button", { name: "Go back" })
+        .boundingBox()
+      const homeBox = await home.boundingBox()
+      // Desktop: hai nút cạnh nhau; mobile: xếp dọc, nút chính trên.
+      if (w === 1440) expect(Math.round(back!.y)).toBe(Math.round(homeBox!.y))
+      else expect(homeBox!.y).toBeLessThan(back!.y)
+    }
+  }
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto("/view/not-found-04")
+  await expect(page.getByRole("listitem")).toHaveCount(3)
+  const card = await page.getByRole("listitem").first().boundingBox()
+  expect(Math.round(card!.height)).toBe(224)
+  await page.goto("/view/not-found-05")
+  await expect(page.getByRole("search")).toHaveCount(1)
+  await expect(
+    page.getByRole("searchbox", { name: "Search our site" })
+  ).toBeVisible()
+  await page.goto("/view/not-found-06")
+  const links = page.getByRole("list").getByRole("link")
+  await expect(links).toHaveCount(3)
+  expect(Math.round((await page.getByRole("list").boundingBox())!.width)).toBe(
+    512
+  )
+})
+
 test("block faq-02: mục đang mở có nền, mục đóng không nền", async ({
   page,
 }) => {

@@ -2163,6 +2163,118 @@
       ]
     },
     {
+      "name": "not-found-03",
+      "type": "registry:block",
+      "title": "404 03",
+      "description": "Trang 404 theo Figma 404 section (simple-03): Featured icon trên lưới nền mờ, Go back và Take me home.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/badge",
+        "@healing/button",
+        "@healing/featured-icon",
+        "@healing/input-group",
+        "@healing/link"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#not-found-03",
+      "files": [
+        {
+          "path": "registry/healing/blocks/not-found-03/page.tsx",
+          "type": "registry:page",
+          "target": "app/not-found.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/not-found-03/components/not-found-center.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "not-found-04",
+      "type": "registry:block",
+      "title": "404 04",
+      "description": "Trang 404 theo Figma 404 section (simple-04): nhãn 404 error, Go back, Go home, 3 thẻ gợi ý có Learn more.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/badge",
+        "@healing/button",
+        "@healing/featured-icon",
+        "@healing/input-group",
+        "@healing/link"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#not-found-04",
+      "files": [
+        {
+          "path": "registry/healing/blocks/not-found-04/page.tsx",
+          "type": "registry:page",
+          "target": "app/not-found.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/not-found-04/components/not-found-center.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "not-found-05",
+      "type": "registry:block",
+      "title": "404 05",
+      "description": "Trang 404 theo Figma 404 section (simple-05): hình chữ 404 sau tiêu đề, ô tìm trong trang, Go back, Go home.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/badge",
+        "@healing/button",
+        "@healing/featured-icon",
+        "@healing/input-group",
+        "@healing/link"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#not-found-05",
+      "files": [
+        {
+          "path": "registry/healing/blocks/not-found-05/page.tsx",
+          "type": "registry:page",
+          "target": "app/not-found.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/not-found-05/components/not-found-center.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "not-found-06",
+      "type": "registry:block",
+      "title": "404 06",
+      "description": "Trang 404 theo Figma 404 section (simple-06): Badge trên lưới nền mờ, Go back, Go home, danh sách 3 link gợi ý có đường kẻ.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/badge",
+        "@healing/button",
+        "@healing/featured-icon",
+        "@healing/input-group",
+        "@healing/link"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#not-found-06",
+      "files": [
+        {
+          "path": "registry/healing/blocks/not-found-06/page.tsx",
+          "type": "registry:page",
+          "target": "app/not-found.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/not-found-06/components/not-found-center.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "not-found-01",
       "type": "registry:block",
       "title": "404 01",
