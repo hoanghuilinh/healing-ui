@@ -2453,6 +2453,32 @@ export const BLOCKS: readonly Block[] = [
     ],
   },
   {
+    name: "hero-39",
+    title: "Hero 39",
+    description:
+      "Hero đầu trang (simple-text-01): nền xám, chữ trái, hai nút, ô ảnh rộng bên dưới.",
+    category: "marketing",
+    figma: "1316:4768",
+    files: [
+      "registry/healing/blocks/hero-39/page.tsx",
+      "registry/healing/blocks/hero-39/components/hero-simple-text.tsx",
+      "registry/healing/blocks/hero-07/components/hero-pattern.tsx",
+    ],
+  },
+  {
+    name: "hero-40",
+    title: "Hero 40",
+    description:
+      "Hero đầu trang (simple-text-02): nền brand, chữ trái có gạch chân zigzag, hai nút, ô ảnh rộng bên dưới.",
+    category: "marketing",
+    figma: "1316:7604",
+    files: [
+      "registry/healing/blocks/hero-40/page.tsx",
+      "registry/healing/blocks/hero-39/components/hero-simple-text.tsx",
+      "registry/healing/blocks/hero-07/components/hero-pattern.tsx",
+    ],
+  },
+  {
     name: "social-proof-01",
     title: "Social proof 01",
     description:

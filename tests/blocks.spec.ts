@@ -4979,6 +4979,43 @@ test("block hero-36 đến 38: chiều cao, tiêu đề và mảng khối đúng
   }
 })
 
+test("block hero-39, 40: chiều cao, tiêu đề, ô ảnh và gạch chân đúng Figma", async ({
+  page,
+}) => {
+  const box = (selector: string) =>
+    page.evaluate((sel) => {
+      const s = document.querySelector("section")!.getBoundingClientRect()
+      const r = document.querySelector(sel)!.getBoundingClientRect()
+      return [r.x, r.y - s.y, r.width, r.height].map(Math.round)
+    }, selector)
+  for (const name of ["hero-39", "hero-40"]) {
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.goto(`/view/${name}`)
+    // Figma (đã trừ thanh điều hướng): section 1096, h1 tại (100, 96) rộng 1024 cao 144, ô ảnh 1240 x 516 tại đỉnh 484.
+    expect(
+      Math.round((await page.locator("section").first().boundingBox())!.height)
+    ).toBe(1096)
+    expect(await box("h1")).toEqual([100, 96, 1024, 144])
+    expect(await box("section > div > div:last-child")).toEqual([
+      100, 484, 1240, 516,
+    ])
+    await page.setViewportSize({ width: 393, height: 812 })
+    expect(
+      Math.round((await page.locator("section").first().boundingBox())!.height)
+    ).toBe(848)
+    expect(await box("section > div > div:last-child")).toEqual([
+      16, 544, 361, 240,
+    ])
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth)
+    ).toBe(393)
+  }
+  // 02: gạch chân dưới chữ "experiences", đỉnh 142 (mobile) như Figma.
+  const underline = await box("h1 svg")
+  expect(underline[1]).toBe(142)
+  expect(underline[3]).toBe(8)
+})
+
 test("block faq-02: mục đang mở có nền, mục đóng không nền", async ({
   page,
 }) => {
