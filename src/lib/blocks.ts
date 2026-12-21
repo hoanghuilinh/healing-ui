@@ -190,6 +190,14 @@ export const BLOCKS: readonly Block[] = [
     figma: "1365:208633",
     files: ["registry/healing/blocks/newsletter-02/page.tsx", "registry/healing/blocks/newsletter-02/components/newsletter-card.tsx"],
   },
+  {
+    name: "metrics-01",
+    title: "Metrics 01",
+    description: "Section số liệu nổi bật: Featured icon, tiêu đề, 4 số liệu có vạch nhấn và link; theme default và brand.",
+    category: "marketing",
+    figma: "1369:702",
+    files: ["registry/healing/blocks/metrics-01/page.tsx", "registry/healing/blocks/metrics-01/components/metrics-section.tsx"],
+  },
 ]
 
 /** Trang xem riêng của mọi block (test a11y, ảnh chụp). */
