@@ -3,7 +3,7 @@
 import * as React from "react"
 import { ArrowLeftIcon, ArrowRightIcon } from "@healing-icons/react"
 
-import { COMPANY_LOGOS } from "@/registry/healing/blocks/testimonial-16/components/company-logos"
+import { COMPANY_LOGOS } from "@/registry/healing/blocks/testimonial-16/components/company-logos-testimonial-16"
 import { cn } from "@/registry/healing/lib/utils"
 import { Button } from "@/registry/healing/ui/button"
 import { Link } from "@/registry/healing/ui/link"

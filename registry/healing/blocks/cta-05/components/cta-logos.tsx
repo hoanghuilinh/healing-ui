@@ -3,7 +3,7 @@ import * as React from "react"
 import { cn } from "@/registry/healing/lib/utils"
 import { Button } from "@/registry/healing/ui/button"
 
-import { COMPANY_LOGOS, type CompanyLogo } from "./company-logos"
+import { COMPANY_LOGOS, type CompanyLogo } from "./company-logos-cta-05"
 
 // Block cta-05 (Figma CTA section 1365:198682, type simple-logos-01): đệm trên dưới 96 (mobile 64), khung 1280 lề 20 (mobile 16).
 // Desktop: cột trái gồm chữ rộng 768 (tiêu đề Display md, mô tả Text xl cách 20) và dải 8 logo cao 40 (cách ngang 32, dọc 16, rộng

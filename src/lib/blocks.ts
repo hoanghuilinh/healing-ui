@@ -204,7 +204,7 @@ export const BLOCKS: readonly Block[] = [
     description: "Phần đầu trang con chữ giữa: subheading, tiêu đề h1, mô tả, nút Chat to sales và Get started; theme default và brand.",
     category: "marketing",
     figma: "1322:1923",
-    files: ["registry/healing/blocks/header-01/page.tsx", "registry/healing/blocks/header-01/components/header-section.tsx"],
+    files: ["registry/healing/blocks/header-01/page.tsx", "registry/healing/blocks/header-01/components/header-section-header-01.tsx"],
   },
   {
     name: "header-02",
@@ -212,7 +212,7 @@ export const BLOCKS: readonly Block[] = [
     description: "Phần đầu trang con canh trái có ô tìm (trang Blog, Help); theme default và brand.",
     category: "marketing",
     figma: "1322:1923",
-    files: ["registry/healing/blocks/header-02/page.tsx", "registry/healing/blocks/header-02/components/header-section.tsx"],
+    files: ["registry/healing/blocks/header-02/page.tsx", "registry/healing/blocks/header-02/components/header-section-header-02.tsx"],
   },
   {
     name: "contact-01",
@@ -295,7 +295,7 @@ export const BLOCKS: readonly Block[] = [
     files: [
       "registry/healing/blocks/social-proof-01/page.tsx",
       "registry/healing/blocks/social-proof-01/components/social-proof-section.tsx",
-      "registry/healing/blocks/social-proof-01/components/company-logos.ts",
+      "registry/healing/blocks/social-proof-01/components/company-logos-social-proof-01.ts",
     ],
   },
   {
@@ -720,7 +720,7 @@ export const BLOCKS: readonly Block[] = [
     description: "Lưới 8 thẻ logo công ty (style badge); hai theme default và brand.",
     category: "marketing",
     figma: "7964:17882",
-    files: ["registry/healing/blocks/social-proof-02/page.tsx", "registry/healing/blocks/social-proof-02/components/social-proof-cards.tsx", "registry/healing/blocks/social-proof-02/components/company-logos.ts"],
+    files: ["registry/healing/blocks/social-proof-02/page.tsx", "registry/healing/blocks/social-proof-02/components/social-proof-cards.tsx", "registry/healing/blocks/social-proof-02/components/company-logos-social-proof-02.ts"],
   },
   {
     name: "social-proof-03",
@@ -728,7 +728,7 @@ export const BLOCKS: readonly Block[] = [
     description: "Dải logo một hàng, hai mép mờ dần; hai theme default và brand.",
     category: "marketing",
     figma: "7963:10612",
-    files: ["registry/healing/blocks/social-proof-03/page.tsx", "registry/healing/blocks/social-proof-03/components/social-proof-masked.tsx", "registry/healing/blocks/social-proof-03/components/company-logos.ts"],
+    files: ["registry/healing/blocks/social-proof-03/page.tsx", "registry/healing/blocks/social-proof-03/components/social-proof-masked.tsx", "registry/healing/blocks/social-proof-03/components/company-logos-social-proof-03.ts"],
   },
   {
     name: "social-proof-04",
@@ -736,7 +736,7 @@ export const BLOCKS: readonly Block[] = [
     description: "Hai hàng logo công ty; hai theme default và brand.",
     category: "marketing",
     figma: "4045:426320",
-    files: ["registry/healing/blocks/social-proof-04/page.tsx", "registry/healing/blocks/social-proof-04/components/social-proof-dual.tsx", "registry/healing/blocks/social-proof-04/components/company-logos.ts"],
+    files: ["registry/healing/blocks/social-proof-04/page.tsx", "registry/healing/blocks/social-proof-04/components/social-proof-dual.tsx", "registry/healing/blocks/social-proof-04/components/company-logos-social-proof-04.ts"],
   },
   {
     name: "social-proof-05",
@@ -744,7 +744,7 @@ export const BLOCKS: readonly Block[] = [
     description: "Dải logo công ty trong thẻ nền xám; hai theme default và brand.",
     category: "marketing",
     figma: "1667:399453",
-    files: ["registry/healing/blocks/social-proof-05/page.tsx", "registry/healing/blocks/social-proof-05/components/social-proof-card.tsx", "registry/healing/blocks/social-proof-05/components/company-logos.ts"],
+    files: ["registry/healing/blocks/social-proof-05/page.tsx", "registry/healing/blocks/social-proof-05/components/social-proof-card.tsx", "registry/healing/blocks/social-proof-05/components/company-logos-social-proof-05.ts"],
   },
   {
     name: "metrics-02",
@@ -824,7 +824,7 @@ export const BLOCKS: readonly Block[] = [
     description: "Section trích dẫn căn giữa có logo công ty phía trên.",
     category: "marketing",
     figma: "1377:11884",
-    files: ["registry/healing/blocks/testimonial-02/page.tsx", "registry/healing/blocks/testimonial-02/components/testimonial-logo.tsx", "registry/healing/blocks/testimonial-02/components/company-logos.ts"],
+    files: ["registry/healing/blocks/testimonial-02/page.tsx", "registry/healing/blocks/testimonial-02/components/testimonial-logo.tsx", "registry/healing/blocks/testimonial-02/components/company-logos-testimonial-02.ts"],
   },
   {
     name: "testimonial-03",
@@ -832,7 +832,7 @@ export const BLOCKS: readonly Block[] = [
     description: "Section trích dẫn căn giữa kèm dải logo khách hàng; mobile xem từng logo bằng nút mũi tên.",
     category: "marketing",
     figma: "1377:11884",
-    files: ["registry/healing/blocks/testimonial-03/page.tsx", "registry/healing/blocks/testimonial-03/components/testimonial-logos.tsx", "registry/healing/blocks/testimonial-03/components/company-logos.ts"],
+    files: ["registry/healing/blocks/testimonial-03/page.tsx", "registry/healing/blocks/testimonial-03/components/testimonial-logos.tsx", "registry/healing/blocks/testimonial-03/components/company-logos-testimonial-03.ts"],
   },
   {
     name: "testimonial-04",
@@ -896,7 +896,7 @@ export const BLOCKS: readonly Block[] = [
     description: "Lưới 4 thẻ đánh giá có logo công ty và tích xác minh.",
     category: "marketing",
     figma: "1377:11884",
-    files: ["registry/healing/blocks/testimonial-11/page.tsx", "registry/healing/blocks/testimonial-11/components/testimonial-logo-cards.tsx", "registry/healing/blocks/testimonial-11/components/company-logos.ts"],
+    files: ["registry/healing/blocks/testimonial-11/page.tsx", "registry/healing/blocks/testimonial-11/components/testimonial-logo-cards.tsx", "registry/healing/blocks/testimonial-11/components/company-logos-testimonial-11.ts"],
   },
   {
     name: "testimonial-12",
@@ -912,7 +912,7 @@ export const BLOCKS: readonly Block[] = [
     description: "Lưới so le 3 cột thẻ đánh giá có logo, đáy mờ dần.",
     category: "marketing",
     figma: "1377:11884",
-    files: ["registry/healing/blocks/testimonial-13/page.tsx", "registry/healing/blocks/testimonial-13/components/testimonial-masonry.tsx", "registry/healing/blocks/testimonial-13/components/company-logos.ts"],
+    files: ["registry/healing/blocks/testimonial-13/page.tsx", "registry/healing/blocks/testimonial-13/components/testimonial-masonry.tsx", "registry/healing/blocks/testimonial-13/components/company-logos-testimonial-13.ts"],
   },
   {
     name: "testimonial-14",
@@ -936,7 +936,7 @@ export const BLOCKS: readonly Block[] = [
     description: "Dải thẻ màu cuộn ngang: khung kính có trích dẫn, link Read case study và logo công ty.",
     category: "marketing",
     figma: "1377:11884",
-    files: ["registry/healing/blocks/testimonial-16/page.tsx", "registry/healing/blocks/testimonial-16/components/testimonial-case-studies.tsx", "registry/healing/blocks/testimonial-16/components/company-logos.ts"],
+    files: ["registry/healing/blocks/testimonial-16/page.tsx", "registry/healing/blocks/testimonial-16/components/testimonial-case-studies.tsx", "registry/healing/blocks/testimonial-16/components/company-logos-testimonial-16.ts"],
   },
   {
     name: "team-02",
@@ -1144,7 +1144,7 @@ export const BLOCKS: readonly Block[] = [
     description: "Section kêu gọi hành động: chữ và dải logo khách hàng bên trái, hai nút bên phải",
     category: "marketing",
     figma: "1365:198682",
-    files: ["registry/healing/blocks/cta-05/page.tsx", "registry/healing/blocks/cta-05/components/cta-logos.tsx", "registry/healing/blocks/cta-05/components/company-logos.ts"],
+    files: ["registry/healing/blocks/cta-05/page.tsx", "registry/healing/blocks/cta-05/components/cta-logos.tsx", "registry/healing/blocks/cta-05/components/company-logos-cta-05.ts"],
   },
   {
     name: "cta-06",
@@ -1152,7 +1152,7 @@ export const BLOCKS: readonly Block[] = [
     description: "Section kêu gọi hành động hai cột: chữ và nút bên trái, lưới logo khách hàng bên phải",
     category: "marketing",
     figma: "1365:198684",
-    files: ["registry/healing/blocks/cta-06/page.tsx", "registry/healing/blocks/cta-06/components/cta-logos-split.tsx", "registry/healing/blocks/cta-06/components/company-logos.ts"],
+    files: ["registry/healing/blocks/cta-06/page.tsx", "registry/healing/blocks/cta-06/components/cta-logos-split.tsx", "registry/healing/blocks/cta-06/components/company-logos-cta-06.ts"],
   },
   {
     name: "cta-07",

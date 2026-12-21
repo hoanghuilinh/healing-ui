@@ -1446,7 +1446,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/cta-05/components/company-logos.ts",
+          "path": "registry/healing/blocks/cta-05/components/company-logos-cta-05.ts",
           "type": "registry:component"
         }
       ]
@@ -1473,7 +1473,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/cta-06/components/company-logos.ts",
+          "path": "registry/healing/blocks/cta-06/components/company-logos-cta-06.ts",
           "type": "registry:component"
         }
       ]
@@ -3778,7 +3778,7 @@
           "target": "app/header-01/page.tsx"
         },
         {
-          "path": "registry/healing/blocks/header-01/components/header-section.tsx",
+          "path": "registry/healing/blocks/header-01/components/header-section-header-01.tsx",
           "type": "registry:component"
         }
       ]
@@ -3802,7 +3802,7 @@
           "target": "app/header-02/page.tsx"
         },
         {
-          "path": "registry/healing/blocks/header-02/components/header-section.tsx",
+          "path": "registry/healing/blocks/header-02/components/header-section-header-02.tsx",
           "type": "registry:component"
         }
       ]
@@ -3978,7 +3978,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/testimonial-02/components/company-logos.ts",
+          "path": "registry/healing/blocks/testimonial-02/components/company-logos-testimonial-02.ts",
           "type": "registry:component"
         }
       ]
@@ -3992,7 +3992,6 @@
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
-        "@healing/@healing-icons/react",
         "@healing/avatar"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/blocks#testimonial-03",
@@ -4007,7 +4006,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/testimonial-03/components/company-logos.ts",
+          "path": "registry/healing/blocks/testimonial-03/components/company-logos-testimonial-03.ts",
           "type": "registry:component"
         }
       ]
@@ -4067,7 +4066,6 @@
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
-        "@healing/@healing-icons/react",
         "@healing/carousel",
         "@healing/rating"
       ],
@@ -4093,7 +4091,6 @@
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
-        "@healing/@healing-icons/react",
         "@healing/rating"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/blocks#testimonial-07",
@@ -4118,7 +4115,6 @@
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
-        "@healing/@healing-icons/react",
         "@healing/rating"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/blocks#testimonial-08",
@@ -4143,7 +4139,6 @@
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
-        "@healing/@healing-icons/react",
         "@healing/avatar",
         "@healing/rating"
       ],
@@ -4169,7 +4164,6 @@
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
-        "@healing/@healing-icons/react",
         "@healing/avatar",
         "@healing/rating"
       ],
@@ -4195,7 +4189,6 @@
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
-        "@healing/@healing-icons/react",
         "@healing/avatar"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/blocks#testimonial-11",
@@ -4210,7 +4203,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/testimonial-11/components/company-logos.ts",
+          "path": "registry/healing/blocks/testimonial-11/components/company-logos-testimonial-11.ts",
           "type": "registry:component"
         }
       ]
@@ -4224,7 +4217,6 @@
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
-        "@healing/@healing-icons/react",
         "@healing/avatar",
         "@healing/rating"
       ],
@@ -4250,7 +4242,6 @@
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
-        "@healing/@healing-icons/react",
         "@healing/avatar"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/blocks#testimonial-13",
@@ -4265,7 +4256,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/testimonial-13/components/company-logos.ts",
+          "path": "registry/healing/blocks/testimonial-13/components/company-logos-testimonial-13.ts",
           "type": "registry:component"
         }
       ]
@@ -4343,7 +4334,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/testimonial-16/components/company-logos.ts",
+          "path": "registry/healing/blocks/testimonial-16/components/company-logos-testimonial-16.ts",
           "type": "registry:component"
         }
       ]
@@ -4755,7 +4746,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/social-proof-01/components/company-logos.ts",
+          "path": "registry/healing/blocks/social-proof-01/components/company-logos-social-proof-01.ts",
           "type": "registry:component"
         }
       ]
@@ -4778,7 +4769,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/social-proof-02/components/company-logos.ts",
+          "path": "registry/healing/blocks/social-proof-02/components/company-logos-social-proof-02.ts",
           "type": "registry:component"
         }
       ]
@@ -4801,7 +4792,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/social-proof-03/components/company-logos.ts",
+          "path": "registry/healing/blocks/social-proof-03/components/company-logos-social-proof-03.ts",
           "type": "registry:component"
         }
       ]
@@ -4824,7 +4815,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/social-proof-04/components/company-logos.ts",
+          "path": "registry/healing/blocks/social-proof-04/components/company-logos-social-proof-04.ts",
           "type": "registry:component"
         }
       ]
@@ -4847,7 +4838,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/social-proof-05/components/company-logos.ts",
+          "path": "registry/healing/blocks/social-proof-05/components/company-logos-social-proof-05.ts",
           "type": "registry:component"
         }
       ]

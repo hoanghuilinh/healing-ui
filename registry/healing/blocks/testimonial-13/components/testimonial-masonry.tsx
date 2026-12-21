@@ -4,7 +4,7 @@ import { BadgeCheckIcon } from "@healing-icons/react/fill"
 import { cn } from "@/registry/healing/lib/utils"
 import { Avatar, AvatarFallback } from "@/registry/healing/ui/avatar"
 
-import { COMPANY_LOGOS, type CompanyLogo } from "./company-logos"
+import { COMPANY_LOGOS, type CompanyLogo } from "./company-logos-testimonial-13"
 
 // Block testimonial-13 (Figma Testimonial section 1377:11884, type social-cards-03): đệm trên dưới 96 (mobile 64), khung 1280 lề 20
 // (mobile 16), đầu và lưới cách 64. Đầu căn giữa rộng 768: tiêu đề Display md Semibold cách mô tả Text xl (mobile lg) 20 (mobile 16).

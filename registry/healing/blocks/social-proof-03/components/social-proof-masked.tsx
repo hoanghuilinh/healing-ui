@@ -4,7 +4,7 @@ import { cn } from "@/registry/healing/lib/utils"
 import {
   COMPANY_LOGOS,
   type CompanyLogo,
-} from "@/registry/healing/blocks/social-proof-03/components/company-logos"
+} from "@/registry/healing/blocks/social-proof-03/components/company-logos-social-proof-03"
 
 // Block social-proof-03 (Figma Social proof section 1294:161217, type full-width-masked): đệm trên dưới 96 (mobile 64), khung 1280
 // lề 20 (mobile 16). Câu dẫn Text md Medium giữa, cách dải logo 32. Dải logo một hàng không xuống dòng, căn giữa và tràn hai mép,

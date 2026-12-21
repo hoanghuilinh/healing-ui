@@ -3,7 +3,7 @@ import * as React from "react"
 import { cn } from "@/registry/healing/lib/utils"
 import { Avatar, AvatarFallback } from "@/registry/healing/ui/avatar"
 
-import { COMPANY_LOGOS, type CompanyLogo } from "./company-logos"
+import { COMPANY_LOGOS, type CompanyLogo } from "./company-logos-testimonial-02"
 
 // Block testimonial-02 (Figma Testimonial section 1377:11884, type simple-centered-02): đệm trên dưới 96 (mobile 64), khung 1280
 // lề 20 (mobile 16), mọi thứ căn giữa cách nhau 32: logo công ty cao 40, trích dẫn Display lg Medium (48, mobile Display md 30),

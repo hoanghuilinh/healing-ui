@@ -4,7 +4,7 @@ import { cn } from "@/registry/healing/lib/utils"
 import {
   COMPANY_LOGOS,
   type CompanyLogo,
-} from "@/registry/healing/blocks/social-proof-05/components/company-logos"
+} from "@/registry/healing/blocks/social-proof-05/components/company-logos-social-proof-05"
 
 // Block social-proof-05 (Figma Social proof section 1294:161217, type card): nền section bg-primary, đệm trên dưới 96 (mobile 64).
 // Desktop: thẻ trong khung 1280 lề 20, nền bg-secondary bo 16, đệm 64 32; mobile thẻ tràn hết bề ngang, không bo, đệm 48 24.

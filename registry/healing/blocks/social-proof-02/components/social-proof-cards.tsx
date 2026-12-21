@@ -5,7 +5,7 @@ import {
   COMPANY_BADGES,
   COMPANY_LOGOS,
   type CompanyLogo,
-} from "@/registry/healing/blocks/social-proof-02/components/company-logos"
+} from "@/registry/healing/blocks/social-proof-02/components/company-logos-social-proof-02"
 
 // Block social-proof-02 (Figma Social proof section 1294:161217, type cards): đệm trên dưới 96 (mobile 64), khung 1280 lề 20
 // (mobile 16). Câu dẫn Text md Medium giữa, cách lưới 40 (mobile 32). Desktop lưới 4 cột thẻ cao 168 cách 16: thẻ bg-secondary

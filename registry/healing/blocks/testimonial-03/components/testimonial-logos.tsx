@@ -6,7 +6,7 @@ import { ArrowLeftIcon, ArrowRightIcon } from "@healing-icons/react"
 import { cn } from "@/registry/healing/lib/utils"
 import { Avatar, AvatarFallback } from "@/registry/healing/ui/avatar"
 
-import { COMPANY_LOGOS, type CompanyLogo } from "./company-logos"
+import { COMPANY_LOGOS, type CompanyLogo } from "./company-logos-testimonial-03"
 
 // Block testimonial-03 (Figma Testimonial section 1377:11884, type simple-centered-03): đệm trên dưới 96 (mobile 64), khung 1280
 // lề 20 (mobile 16). Trích dẫn Display lg Medium (48, mobile Display md 30) cách phần tên 32; Avatar xl rounded cách tên 16; tên
