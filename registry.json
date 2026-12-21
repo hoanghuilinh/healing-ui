@@ -13235,6 +13235,22 @@
         {
           "path": "registry/healing/blocks/footer-07/components/footer-app-links.tsx",
           "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-11/components/laptop-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-11/components/desktop-dashboard.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-40/components/iphone-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-40/components/mockup-dashboard.tsx",
+          "type": "registry:component"
         }
       ]
     },
@@ -13264,6 +13280,22 @@
         },
         {
           "path": "registry/healing/blocks/footer-07/components/footer-app-links.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-11/components/laptop-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-11/components/desktop-dashboard.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-40/components/iphone-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-40/components/mockup-dashboard.tsx",
           "type": "registry:component"
         }
       ]
@@ -13295,6 +13327,22 @@
         {
           "path": "registry/healing/blocks/footer-07/components/footer-app-links.tsx",
           "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-11/components/laptop-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-11/components/desktop-dashboard.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-40/components/iphone-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-40/components/mockup-dashboard.tsx",
+          "type": "registry:component"
         }
       ]
     },
@@ -13324,6 +13372,22 @@
         },
         {
           "path": "registry/healing/blocks/footer-07/components/footer-app-links.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-11/components/laptop-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-11/components/desktop-dashboard.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-40/components/iphone-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-40/components/mockup-dashboard.tsx",
           "type": "registry:component"
         }
       ]
@@ -13355,6 +13419,22 @@
         {
           "path": "registry/healing/blocks/footer-07/components/footer-app-links.tsx",
           "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-11/components/laptop-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-11/components/desktop-dashboard.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-40/components/iphone-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-40/components/mockup-dashboard.tsx",
+          "type": "registry:component"
         }
       ]
     },
@@ -13384,6 +13464,22 @@
         },
         {
           "path": "registry/healing/blocks/footer-07/components/footer-app-links.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-11/components/laptop-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-11/components/desktop-dashboard.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-40/components/iphone-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-40/components/mockup-dashboard.tsx",
           "type": "registry:component"
         }
       ]
@@ -13415,6 +13511,22 @@
         {
           "path": "registry/healing/blocks/footer-07/components/footer-app-links.tsx",
           "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-11/components/laptop-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-11/components/desktop-dashboard.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-40/components/iphone-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-40/components/mockup-dashboard.tsx",
+          "type": "registry:component"
         }
       ]
     },
@@ -13444,6 +13556,114 @@
         },
         {
           "path": "registry/healing/blocks/footer-07/components/footer-app-links.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-11/components/laptop-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-11/components/desktop-dashboard.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-40/components/iphone-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-40/components/mockup-dashboard.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "email-template-08",
+      "type": "registry:block",
+      "title": "Email template 08",
+      "description": "Email mẫu theo Figma Email template (mockup-01): khung laptop, tiêu đề, nút có mũi tên, chân có nút tải app.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/social-button",
+        "@healing/video-player"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#email-template-08",
+      "files": [
+        {
+          "path": "registry/healing/blocks/email-template-08/page.tsx",
+          "type": "registry:page",
+          "target": "app/email-template-08/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/email-template-01/components/email-template.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/footer-07/components/footer-app-links.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-11/components/laptop-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-11/components/desktop-dashboard.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-40/components/iphone-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-40/components/mockup-dashboard.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "email-template-10",
+      "type": "registry:block",
+      "title": "Email template 10",
+      "description": "Email mẫu theo Figma Email template (mockup-02): hai khung iPhone, chữ căn giữa, hai nút tải app, chân có vạch ngăn.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/social-button",
+        "@healing/video-player"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#email-template-10",
+      "files": [
+        {
+          "path": "registry/healing/blocks/email-template-10/page.tsx",
+          "type": "registry:page",
+          "target": "app/email-template-10/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/email-template-01/components/email-template.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/footer-07/components/footer-app-links.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-11/components/laptop-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-11/components/desktop-dashboard.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-40/components/iphone-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-40/components/mockup-dashboard.tsx",
           "type": "registry:component"
         }
       ]

@@ -1,7 +1,10 @@
 import * as React from "react"
-import { AsteriskIcon } from "@healing-icons/react"
+import { ArrowRightIcon, AsteriskIcon } from "@healing-icons/react"
 
 import { cn } from "@/registry/healing/lib/utils"
+import { LaptopMockup } from "@/registry/healing/blocks/features-11/components/laptop-mockup"
+import { IphoneMockup } from "@/registry/healing/blocks/features-40/components/iphone-mockup"
+import { MockupDashboard } from "@/registry/healing/blocks/features-40/components/mockup-dashboard"
 import { StoreBadge } from "@/registry/healing/blocks/footer-07/components/footer-app-links"
 import { Button } from "@/registry/healing/ui/button"
 import { SocialLogo } from "@/registry/healing/ui/social-button"
@@ -20,7 +23,12 @@ import { VideoPlayer } from "@/registry/healing/ui/video-player"
 // Đầu center-aligned: logo giữa; left-aligned có link: "Log in" Text md Semibold và ba logo mạng xã hội cách 24, cùng hàng logo.
 // Chân center-aligned có actions: "Download the app" Text md Semibold, mô tả Text sm, hai nút tải app (như footer-07) cách 24, ba logo
 // mạng xã hội, chữ cam kết và bản quyền; center-aligned-divider: vạch trên, chữ, bốn link Text sm cách 16, bản quyền. Chữ giữa.
-// Figma có dấu gạch ngang dài trong chữ mẫu (giữa "fun" và "welcome", trước "The team"): code dùng dấu phẩy và bỏ dấu (FB-132).
+// Block email-template-08, 10 (mockup-01, mockup-02): mockup-01 là khung laptop (features-11) 528 thu nhỏ 0.6875, cao 304 như Figma;
+// chân left-aligned có actions ("Download the app" và hai nút tải app bên trái, trên chữ cam kết). mockup-02 là ô bg-tertiary
+// 528x400 cắt mép có hai khung iPhone 244 (features-40, dựng 314 thu nhỏ) ở (60, 64) và (224, 32), chữ Text lg căn giữa.
+// Mobile: laptop và ô điện thoại thu nhỏ theo bề rộng 263 (màn 375 trừ đệm 32 và 24 hai bên).
+// Figma có dấu gạch ngang dài trong chữ mẫu (giữa "fun" và "welcome", trước "The team", giữa "email" và "we’ll"): code dùng dấu
+// phẩy và bỏ dấu (FB-132).
 
 export type EmailTemplateType =
   | "simple-welcome-01"
@@ -31,6 +39,8 @@ export type EmailTemplateType =
   | "video-welcome-01"
   | "video-welcome-02"
   | "video-welcome-03"
+  | "mockup-01"
+  | "mockup-02"
 
 // Logo Instagram chưa có trong social-logos.ts nên vẽ tại đây (Figma Social icon instagram grayscale).
 const INSTAGRAM = [
@@ -156,7 +166,7 @@ function EmailHeader({ variant }: { variant: HeaderVariant }) {
   )
 }
 
-type FooterVariant = "left" | "center-app" | "center-divider"
+type FooterVariant = "left" | "left-app" | "center-app" | "center-divider"
 
 const UNSUBSCRIBE = (
   <>
@@ -168,38 +178,48 @@ const UNSUBSCRIBE = (
   </>
 )
 
+function StoreBadges() {
+  return (
+    <div className="flex gap-xl">
+      <StoreBadge
+        store={{
+          logo: "apple",
+          small: "Download on the",
+          big: "App Store",
+          href: "#app-store",
+        }}
+      />
+      <StoreBadge
+        store={{
+          logo: "google",
+          small: "Get it on",
+          big: "Google Play",
+          href: "#google-play",
+        }}
+      />
+    </div>
+  )
+}
+
+function DownloadApp({ center = false }: { center?: boolean }) {
+  return (
+    <div className={cn("flex flex-col gap-4xl", center && "items-center")}>
+      <div className="flex flex-col gap-md">
+        <p className="text-md font-semibold text-primary">Download the app</p>
+        <p className="text-sm text-tertiary">
+          Get the most of Healing UI by installing our new mobile app.
+        </p>
+      </div>
+      <StoreBadges />
+    </div>
+  )
+}
+
 function EmailFooter({ variant }: { variant: FooterVariant }) {
   if (variant === "center-app") {
     return (
       <footer className="flex flex-col items-center gap-5xl px-4xl py-5xl text-center">
-        <div className="flex flex-col items-center gap-4xl">
-          <div className="flex flex-col gap-md">
-            <p className="text-md font-semibold text-primary">
-              Download the app
-            </p>
-            <p className="text-sm text-tertiary">
-              Get the most of Healing UI by installing our new mobile app.
-            </p>
-          </div>
-          <div className="flex gap-xl">
-            <StoreBadge
-              store={{
-                logo: "apple",
-                small: "Download on the",
-                big: "App Store",
-                href: "#app-store",
-              }}
-            />
-            <StoreBadge
-              store={{
-                logo: "google",
-                small: "Get it on",
-                big: "Google Play",
-                href: "#google-play",
-              }}
-            />
-          </div>
-        </div>
+        <DownloadApp center />
         <SocialLinks />
         <p className="text-sm text-tertiary">
           Healing UI is committed to sustainable building. This email was sent
@@ -239,6 +259,7 @@ function EmailFooter({ variant }: { variant: FooterVariant }) {
   }
   return (
     <footer className="flex flex-col gap-7xl px-4xl py-5xl">
+      {variant === "left-app" && <DownloadApp />}
       <p className="text-sm text-tertiary">
         This email was sent to{" "}
         <a
@@ -327,6 +348,79 @@ function Divider() {
 }
 
 function Body({ type }: { type: EmailTemplateType }) {
+  if (type === "mockup-01") {
+    return (
+      <div className="flex flex-col items-start gap-7xl px-4xl py-5xl">
+        <div className="flex h-[152px] w-full justify-center tablet:h-[304px]">
+          <LaptopMockup className="w-[263px] [--mockup-scale:0.3424] tablet:w-[528px] tablet:[--mockup-scale:0.6875]" />
+        </div>
+        <div className="flex flex-col items-start gap-5xl">
+          <div className="flex flex-col gap-2xl">
+            <h1 className="text-display-xs font-semibold text-primary">
+              Introducing Healing UI
+            </h1>
+            <div className="text-md text-tertiary">
+              <p>
+                We’re glad to have you onboard! You’re already on your way to
+                creating beautiful visual products.
+              </p>
+              <p>
+                Whether you’re here for your brand, for a cause, or just for
+                fun, welcome! If there’s anything you need, we’ll be here every
+                step of the way.
+              </p>
+              {SIGN_OFF}
+            </div>
+          </div>
+          <Button
+            size="md"
+            iconTrailing={<ArrowRightIcon />}
+            render={<a href="#download" />}
+          >
+            Download now
+          </Button>
+        </div>
+      </div>
+    )
+  }
+  if (type === "mockup-02") {
+    return (
+      <div className="flex flex-col items-center gap-5xl px-4xl py-5xl text-center">
+        <div className="relative h-[199px] w-full overflow-hidden bg-tertiary tablet:h-[400px]">
+          <div className="absolute top-0 left-1/2 h-[400px] w-[528px] origin-top -translate-x-1/2 scale-[0.498] tablet:scale-100">
+            {[
+              { left: 60, top: 64 },
+              { left: 224, top: 32 },
+            ].map((pos) => (
+              <div
+                key={pos.left}
+                className="absolute h-[497px] w-[244px]"
+                style={{ left: pos.left, top: pos.top }}
+              >
+                <IphoneMockup className="w-[314px] origin-top-left scale-[0.7771] desktop:w-[314px]">
+                  <MockupDashboard />
+                </IphoneMockup>
+              </div>
+            ))}
+          </div>
+        </div>
+        <div className="flex flex-col gap-2xl">
+          <h1 className="text-display-xs font-semibold text-primary">
+            Welcome to Healing UI!
+          </h1>
+          <p className="text-lg text-tertiary">
+            Hi Olivia, thanks for checking out Healing UI. Get the most of
+            Healing UI by installing our new mobile app.
+          </p>
+        </div>
+        <StoreBadges />
+        <p className="text-lg text-tertiary">
+          If you have any questions, just reply to this email, we’ll be happy to
+          hear from you!
+        </p>
+      </div>
+    )
+  }
   if (type === "simple-welcome-01") {
     return (
       <div className="flex flex-col items-start gap-5xl px-4xl py-5xl text-md text-tertiary">
@@ -550,6 +644,8 @@ const HEADER: Record<EmailTemplateType, HeaderVariant> = {
   "video-welcome-01": "center",
   "video-welcome-02": "left-social",
   "video-welcome-03": "left",
+  "mockup-01": "left-social",
+  "mockup-02": "center",
 }
 
 const FOOTER: Record<EmailTemplateType, FooterVariant> = {
@@ -561,6 +657,8 @@ const FOOTER: Record<EmailTemplateType, FooterVariant> = {
   "video-welcome-01": "center-app",
   "video-welcome-02": "left",
   "video-welcome-03": "center-divider",
+  "mockup-01": "left-app",
+  "mockup-02": "center-divider",
 }
 
 type EmailTemplateProps = React.ComponentProps<"article"> & {

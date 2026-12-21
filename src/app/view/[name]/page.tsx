@@ -320,6 +320,8 @@ import EmailTemplate02 from "@/registry/healing/blocks/email-template-02/page"
 import EmailTemplate06 from "@/registry/healing/blocks/email-template-06/page"
 import EmailTemplate07 from "@/registry/healing/blocks/email-template-07/page"
 import EmailTemplate09 from "@/registry/healing/blocks/email-template-09/page"
+import EmailTemplate08 from "@/registry/healing/blocks/email-template-08/page"
+import EmailTemplate10 from "@/registry/healing/blocks/email-template-10/page"
 import EmailTemplate03 from "@/registry/healing/blocks/email-template-03/page"
 import EmailTemplate04 from "@/registry/healing/blocks/email-template-04/page"
 import EmailTemplate05 from "@/registry/healing/blocks/email-template-05/page"
@@ -408,6 +410,8 @@ const BLOCK_PAGES: Record<string, React.ComponentType> = {
   "email-template-06": EmailTemplate06,
   "email-template-07": EmailTemplate07,
   "email-template-09": EmailTemplate09,
+  "email-template-08": EmailTemplate08,
+  "email-template-10": EmailTemplate10,
   "email-template-03": EmailTemplate03,
   "email-template-04": EmailTemplate04,
   "email-template-05": EmailTemplate05,
