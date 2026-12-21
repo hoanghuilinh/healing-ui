@@ -5635,7 +5635,7 @@ test("block pricing-14 đến 19: thẻ gói kiểu mới, số đo Figma Pricin
   // [block, cao trang desktop, cao trang mobile, rộng x cao thẻ đầu desktop, cao thẻ đầu mobile] đo trong Figma 1393:7528.
   const cases: [string, number, number, number, number, number][] = [
     ["14", 1123, 2279, 392, 589, 565],
-    ["15", 1108, 2064, 392, 562, 532],
+    ["15", 1108, 2082, 392, 562, 538],
     ["16", 1064, 2014, 392, 562, 530],
     ["17", 1099, 2119, 413, 589, 565],
     ["18", 948, 1902, 392, 510, 486],

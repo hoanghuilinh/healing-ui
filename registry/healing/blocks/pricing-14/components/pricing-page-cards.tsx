@@ -228,10 +228,7 @@ function BannerCard({ plan, billing }: { plan: Plan; billing: Billing }) {
         </p>
       ) : null}
       <div className="flex flex-col items-center gap-2xl px-4xl pt-5xl text-center tablet:px-5xl">
-        <Price
-          value={plan.price[billing]}
-          className="text-display-md text-primary tablet:text-display-lg"
-        />
+        <Price value={plan.price[billing]} className="text-primary" />
         <div className="flex flex-col gap-xs">
           <h3 className="text-xl font-semibold text-primary">{plan.name}</h3>
           <p className="text-md text-tertiary">{plan.description}</p>
