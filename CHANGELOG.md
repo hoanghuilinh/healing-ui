@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 18/12/2026
 
+- **Blocks**: thêm `not-found-02` (Figma 404 section, simple-02): 404 có ba link gợi ý.
 - **Blocks**: nhóm Error pages, thêm `not-found-01` (Figma 404 section, simple-01), cài vào `app/not-found.tsx`.
 - **Blocks**: thêm `log-in-04` (Figma Log in page, simple-social-logins): email hoặc bốn nút mạng xã hội.
 - **Blocks**: thêm `log-in-02` (Figma Log in page, card-separated) và `log-in-03` (card-combined), dùng chung `LoginForm`.

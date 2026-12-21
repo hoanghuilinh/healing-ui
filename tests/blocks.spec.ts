@@ -154,3 +154,17 @@ test("block not-found-01: chữ theo Figma, nút xl cạnh nhau trên desktop, x
   expect(await h1.evaluate((el) => getComputedStyle(el).fontSize)).toBe("30px")
   expect(Math.round((await page.getByRole("link", { name: "Take me home" }).boundingBox())!.width)).toBe(361)
 })
+
+test("block not-found-02: Badge 404, ba link gợi ý có mô tả, mục cách nhau 24", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 960 })
+  await page.goto("/view/not-found-02")
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Page not found")
+  expect(Math.round((await page.locator("[data-slot=badge]").first().boundingBox())!.height)).toBe(28)
+  const items = page.getByRole("listitem")
+  await expect(items).toHaveCount(3)
+  const a = (await items.nth(0).boundingBox())!
+  const b = (await items.nth(1).boundingBox())!
+  expect(Math.round(a.height)).toBe(52)
+  expect(Math.round(b.y - a.y - a.height)).toBe(24)
+  await expect(page.getByRole("link", { name: "Documentation" })).toBeVisible()
+})
