@@ -146,8 +146,8 @@ Viết tắt nguồn tên: **APG** (W3C ARIA Authoring Practices), **sc** (shadc
 | (không có) | Bar list, Tracker, Category bar, Bullet chart, Delta bar, Spark chart | | 17056:315, 17056:893, 17055:85, 17066:92, 17066:125, 17053:2788 | | | Blocks | Biểu đồ nhỏ: mục Charts | Tremor | Chart | Sau |
 | (không có) | Metric | Stat, Statistic, KPI | Metric 19005:2682, Metric item 1560:266217, Metric trend 1563:260319, Metric card 19005:4107 | `Metric`, `MetricTrend` | size 5 | khớp | Metric card, Metric item là Blocks (Card + Metric). Code 17/12/2026 (Claude tự duyệt theo A13): các bật tắt Figma thành prop có nội dung | Tremor, Ant Statistic | Badge | Đã có |
 | (không có) | Timeline | Activity feed | Timeline 17018:2422, Timeline item, Activity feed 1254:128631 | `Timeline`, `TimelineItem` | orientation 2, status 4 | khớp | Activity feed là Blocks dựng từ Timeline (trùng vai trò). Code 17/12/2026 (Claude tự duyệt theo A13): thêm `TimelineMarker` | Ant Timeline | Avatar | Đã có |
-| Message | Message | | Message 1242:996, Message group 18390:4214 | `Message`, `MessageGroup`, `MessageAvatar`, `MessageContent`, `MessageHeader`, `MessageFooter` | type 9, sent | khớp | Chat giữa người với người | sc | Avatar, Bubble | Sau |
-| Bubble | Bubble | Message bubble | Message bubble 18388:4346, Reaction button 1244:298, Reaction picker 18387:3930 | `Bubble`, `BubbleGroup`, `BubbleReactions`, `BubbleReaction`, `BubbleReactionPicker`, `BubbleReactionPickerItem` | type 3, position 4 | Đã có | Tên sc; reaction là `BubbleReactions`; không có `BubbleContent` vì nội dung là children ([bảng](bubble.md)) | sc | Toggle | Sau |
+| Message | Message | | Message 1242:996 | `Message`, `MessageAvatar`, `MessageContent`, `MessageHeader`, `MessageFooter` | type 9, sent | khớp | Chat giữa người với người | sc | Avatar, Bubble | Sau |
+| Bubble | Bubble | Message bubble | Message bubble 18388:4346, Message group 18390:4214, Reaction button 1244:298, Reaction picker 18387:3930 | `Bubble`, `BubbleGroup`, `BubbleReactions`, `BubbleReaction`, `BubbleReactionPicker`, `BubbleReactionPickerItem` | type 3, position 4 | Đã có | Tên sc; reaction là `BubbleReactions`; không có `BubbleContent` vì nội dung là children; Message group là `BubbleGroup` (name, avatar, status) ([bảng](bubble.md)) | sc | Toggle | Sau |
 | Message Scroller | Message scroller | | không có | `MessageScroller` và phần con | | thiếu | Hành vi cuộn chat; không cần Figma | sc | Scroll area | Sau |
 | Marker | Marker | System message | không có (Message type có "system"?) | `Marker`, `MarkerIcon`, `MarkerContent` | | thiếu | Dòng trạng thái giữa hội thoại | sc | Separator | Sau |
 | (không có) | Message call, Message media grid, Message action, Conversation item | | 18388:4079, 18388:4099, 9206:602532, 18390:4738 | | | Blocks | Pattern chat | Figma | Message, List | Sau |
@@ -280,7 +280,7 @@ Người mới thường tìm theo việc cần làm, không theo tên component
 | Badge duo | nhãn và giá trị, phiên bản, độ phủ, coverage, version |
 | Badge group | thông báo tính năng mới, what's new, cập nhật mới |
 | Breadcrumb | đường dẫn trang, đang ở đâu |
-| Bubble | chat bubble, message bubble, iMessage bubble, tapback |
+| Bubble | chat bubble, message bubble, iMessage bubble, tapback, chat bubble group, message cluster, conversation thread |
 | Button | nút, gửi, lưu, submit, call to action |
 | Button group | nhóm nút, nút liền nhau, nút tăng giảm số lượng, phân trang, thao tác copy edit share |
 | Button utility | nút công cụ, thanh công cụ, nút sao chép, toolbar button, nút icon nhỏ |
