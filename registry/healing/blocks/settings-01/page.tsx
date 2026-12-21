@@ -1,11 +1,12 @@
 import { AppHeader } from "@/registry/healing/blocks/app-shell-01/components/app-header"
 import { AppSidebar } from "@/registry/healing/blocks/app-shell-01/components/app-sidebar"
+import { ProfileSettings } from "@/registry/healing/blocks/settings-01/components/profile-settings"
 import { NotificationSettings } from "@/registry/healing/blocks/settings-01/components/notification-settings"
 import { PageHeader } from "@/registry/healing/ui/page-header"
 import { SidebarInset, SidebarProvider } from "@/registry/healing/ui/sidebar"
 import { Tabs, TabsContent, TabsList, TabsSelect, TabsTrigger } from "@/registry/healing/ui/tabs"
 
-// Trang cài đặt (Figma Settings page 17152:5001, type notifications) trong khung app-shell-01: Page header, Tabs dọc
+// Trang cài đặt (Figma Settings page 17152:5001, type notifications và profile) trong khung app-shell-01: Page header, Tabs dọc
 // pill-gray md (Profile, Notifications, Integrations, Billing, Security) cách nội dung 32; dưới 768 thành Select (TabsSelect). Tab khác: thay bằng form của sản phẩm.
 const TABS = ["Profile", "Notifications", "Integrations", "Billing", "Security"]
 
@@ -29,7 +30,13 @@ export default function Page() {
           </TabsList>
           {TABS.map((t) => (
             <TabsContent key={t} value={t.toLowerCase()} className="min-w-0 flex-1">
-              {t === "Notifications" ? <NotificationSettings /> : <p className="text-sm text-tertiary">{t} settings go here.</p>}
+              {t === "Notifications" ? (
+                <NotificationSettings />
+              ) : t === "Profile" ? (
+                <ProfileSettings />
+              ) : (
+                <p className="text-sm text-tertiary">{t} settings go here.</p>
+              )}
             </TabsContent>
           ))}
         </Tabs>

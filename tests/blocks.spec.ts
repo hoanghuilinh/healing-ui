@@ -218,3 +218,18 @@ test("block dashboard-01: bốn thẻ số liệu, chọn tất cả hoá đơn,
   await page.getByRole("button", { name: "Page 2" }).click()
   await expect(page.getByRole("button", { name: "Page 2" })).toHaveAttribute("aria-current", "page")
 })
+
+test("block settings-01: tab Profile có ảnh, họ tên hai cột, Select ngôn ngữ, giới thiệu", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 960 })
+  await page.goto("/view/settings-01")
+  await page.getByRole("tab", { name: "Profile" }).click()
+  const first = page.getByRole("textbox", { name: "First name" })
+  const last = page.getByRole("textbox", { name: "Last name" })
+  await expect(first).toHaveValue("Olivia")
+  const a = (await first.boundingBox())!
+  const b = (await last.boundingBox())!
+  expect(Math.round(b.y)).toBe(Math.round(a.y))
+  await expect(page.getByRole("combobox", { name: "Language" })).toContainText("English (US)")
+  await expect(page.getByRole("textbox", { name: "Bio" })).toHaveValue(/Product designer/)
+  await expect(page.getByRole("button", { name: "Upload" })).toBeVisible()
+})
