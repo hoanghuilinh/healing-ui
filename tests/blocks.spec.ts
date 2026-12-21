@@ -3924,6 +3924,41 @@ test("block features-26: iPhone 314 desktop, 284 mobile giữ đúng tỉ lệ",
   expect(Math.round(b.height)).toBe(579)
 })
 
+test("block features-27 đến 30: chiều cao Figma desktop và mobile", async ({
+  page,
+}) => {
+  const cases: [string, number[], number[]][] = [
+    ["features-27", [1144], [1172]],
+    ["features-28", [1144], [1360]],
+    ["features-29", [1144], [1360]],
+    ["features-30", [1272], [1360]],
+  ]
+  for (const [name, desk, mob] of cases) {
+    expect(await sectionHeights(page, name, 1440)).toEqual(desk)
+    expect(await sectionHeights(page, name, 393)).toEqual(mob)
+  }
+})
+
+test("block features-27: tab tính năng chọn bằng phím mũi tên, vạch brand theo tab đang chọn", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto("/view/features-27")
+  const tabs = page.getByRole("tab")
+  await expect(tabs).toHaveCount(3)
+  await expect(tabs.nth(0)).toHaveAttribute("aria-selected", "true")
+  await tabs.nth(0).focus()
+  await page.keyboard.press("ArrowRight")
+  await expect(tabs.nth(1)).toBeFocused()
+  await page.keyboard.press("Enter")
+  await expect(tabs.nth(1)).toHaveAttribute("aria-selected", "true")
+  const border = (i: number) =>
+    tabs.nth(i).evaluate((e) => getComputedStyle(e).borderTopColor)
+  expect(await border(1)).not.toBe(await border(0))
+  await expect(page.getByRole("tabpanel")).toHaveCount(1)
+  expect(Math.round((await tabs.nth(0).boundingBox())!.height)).toBe(128)
+})
+
 test("block faq-02: mục đang mở có nền, mục đóng không nền", async ({
   page,
 }) => {

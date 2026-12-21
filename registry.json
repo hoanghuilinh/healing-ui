@@ -5535,6 +5535,166 @@
       ]
     },
     {
+      "name": "features-27",
+      "type": "registry:block",
+      "title": "Features 27",
+      "description": "Section tính năng theo Figma Features section (tabs-mockup-01): mockup màn hình phía trên, 3 tab tính năng có vạch chỉ báo.",
+      "dependencies": ["@base-ui/react", "@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/badge"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#features-27",
+      "files": [
+        {
+          "path": "registry/healing/blocks/features-27/page.tsx",
+          "type": "registry:page",
+          "target": "app/features-27/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/features-27/components/features-tabs-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-27/components/screen-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-27/components/desktop-dashboard.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-27/components/iphone-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-27/components/mockup-dashboard.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "features-28",
+      "type": "registry:block",
+      "title": "Features 28",
+      "description": "Section tính năng theo Figma Features section (tabs-mockup-02): hai iPhone so le phía trên, 3 tab tính năng.",
+      "dependencies": ["@base-ui/react", "@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/badge"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#features-28",
+      "files": [
+        {
+          "path": "registry/healing/blocks/features-28/page.tsx",
+          "type": "registry:page",
+          "target": "app/features-28/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/features-28/components/features-tabs-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-28/components/screen-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-28/components/desktop-dashboard.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-28/components/iphone-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-28/components/mockup-dashboard.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "features-29",
+      "type": "registry:block",
+      "title": "Features 29",
+      "description": "Section tính năng theo Figma Features section (tabs-mockup-03): một iPhone phía trên, 3 tab tính năng.",
+      "dependencies": ["@base-ui/react", "@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/badge"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#features-29",
+      "files": [
+        {
+          "path": "registry/healing/blocks/features-29/page.tsx",
+          "type": "registry:page",
+          "target": "app/features-29/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/features-29/components/features-tabs-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-29/components/screen-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-29/components/desktop-dashboard.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-29/components/iphone-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-29/components/mockup-dashboard.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "features-30",
+      "type": "registry:block",
+      "title": "Features 30",
+      "description": "Section tính năng theo Figma Features section (tabs-mockup-04): iPhone trên nền vòm kèm thông báo kính mờ, 3 tab tính năng.",
+      "dependencies": ["@base-ui/react", "@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/badge"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#features-30",
+      "files": [
+        {
+          "path": "registry/healing/blocks/features-30/page.tsx",
+          "type": "registry:page",
+          "target": "app/features-30/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/features-30/components/features-tabs-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-30/components/screen-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-30/components/desktop-dashboard.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-30/components/iphone-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-30/components/mockup-dashboard.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "pricing-01",
       "type": "registry:block",
       "title": "Pricing 01",
