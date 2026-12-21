@@ -8994,6 +8994,303 @@
       ]
     },
     {
+      "name": "navbar-02",
+      "type": "registry:block",
+      "title": "Navbar 02",
+      "description": "Thanh điều hướng website theo Figma Dropdown header navigation (simple-2-col-with-footer): panel hai nhóm có featured icon, chân có link, khung menu mobile.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/badge",
+        "@healing/button",
+        "@healing/collapsible",
+        "@healing/featured-icon",
+        "@healing/link",
+        "@healing/navigation-menu"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#navbar-02",
+      "files": [
+        {
+          "path": "registry/healing/blocks/navbar-02/page.tsx",
+          "type": "registry:page",
+          "target": "app/navbar-02/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/navbar-02/components/nav-panels.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/navbar-01/components/site-header.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "navbar-03",
+      "type": "registry:block",
+      "title": "Navbar 03",
+      "description": "Thanh điều hướng website theo Figma Dropdown header navigation (featured-posts): panel tài nguyên và ba bài blog có ảnh, khung menu mobile.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/badge",
+        "@healing/button",
+        "@healing/collapsible",
+        "@healing/featured-icon",
+        "@healing/link",
+        "@healing/navigation-menu"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#navbar-03",
+      "files": [
+        {
+          "path": "registry/healing/blocks/navbar-03/page.tsx",
+          "type": "registry:page",
+          "target": "app/navbar-03/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/navbar-02/components/nav-panels.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/navbar-01/components/site-header.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "navbar-04",
+      "type": "registry:block",
+      "title": "Navbar 04",
+      "description": "Thanh điều hướng website theo Figma Dropdown header navigation (simple-2-col): panel 10 mục hai cột, khung menu mobile.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/badge",
+        "@healing/button",
+        "@healing/collapsible",
+        "@healing/featured-icon",
+        "@healing/link",
+        "@healing/navigation-menu"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#navbar-04",
+      "files": [
+        {
+          "path": "registry/healing/blocks/navbar-04/page.tsx",
+          "type": "registry:page",
+          "target": "app/navbar-04/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/navbar-02/components/nav-panels.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/navbar-01/components/site-header.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "navbar-05",
+      "type": "registry:block",
+      "title": "Navbar 05",
+      "description": "Thanh điều hướng website theo Figma Dropdown header navigation (2-col-with-links-and-footer): panel cột link, hai nhóm, chân hai nút, khung menu mobile.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/badge",
+        "@healing/button",
+        "@healing/collapsible",
+        "@healing/featured-icon",
+        "@healing/link",
+        "@healing/navigation-menu"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#navbar-05",
+      "files": [
+        {
+          "path": "registry/healing/blocks/navbar-05/page.tsx",
+          "type": "registry:page",
+          "target": "app/navbar-05/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/navbar-02/components/nav-panels.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/navbar-01/components/site-header.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "navbar-06",
+      "type": "registry:block",
+      "title": "Navbar 06",
+      "description": "Thanh điều hướng website theo Figma Dropdown header navigation (floating-2-col-with-links-and-footer): thanh nổi bo góc; panel cột link, hai nhóm, chân hai nút, khung menu mobile.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/badge",
+        "@healing/button",
+        "@healing/collapsible",
+        "@healing/featured-icon",
+        "@healing/link",
+        "@healing/navigation-menu"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#navbar-06",
+      "files": [
+        {
+          "path": "registry/healing/blocks/navbar-06/page.tsx",
+          "type": "registry:page",
+          "target": "app/navbar-06/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/navbar-02/components/nav-panels.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/navbar-01/components/site-header.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "navbar-07",
+      "type": "registry:block",
+      "title": "Navbar 07",
+      "description": "Thanh điều hướng website theo Figma Dropdown header navigation (simple-with-footer): panel 5 mục, chân link All resources, khung menu mobile.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/badge",
+        "@healing/button",
+        "@healing/collapsible",
+        "@healing/featured-icon",
+        "@healing/link",
+        "@healing/navigation-menu"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#navbar-07",
+      "files": [
+        {
+          "path": "registry/healing/blocks/navbar-07/page.tsx",
+          "type": "registry:page",
+          "target": "app/navbar-07/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/navbar-02/components/nav-panels.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/navbar-01/components/site-header.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "navbar-08",
+      "type": "registry:block",
+      "title": "Navbar 08",
+      "description": "Thanh điều hướng website theo Figma Dropdown header navigation (floating-simple-with-footer): thanh nổi bo góc; panel 5 mục, chân link, khung menu mobile.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/badge",
+        "@healing/button",
+        "@healing/collapsible",
+        "@healing/featured-icon",
+        "@healing/link",
+        "@healing/navigation-menu"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#navbar-08",
+      "files": [
+        {
+          "path": "registry/healing/blocks/navbar-08/page.tsx",
+          "type": "registry:page",
+          "target": "app/navbar-08/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/navbar-02/components/nav-panels.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/navbar-01/components/site-header.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "navbar-09",
+      "type": "registry:block",
+      "title": "Navbar 09",
+      "description": "Thanh điều hướng website theo Figma Dropdown header navigation (featured-card): panel 4 mục và thẻ thông báo có ảnh, khung menu mobile.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/badge",
+        "@healing/button",
+        "@healing/collapsible",
+        "@healing/featured-icon",
+        "@healing/link",
+        "@healing/navigation-menu"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#navbar-09",
+      "files": [
+        {
+          "path": "registry/healing/blocks/navbar-09/page.tsx",
+          "type": "registry:page",
+          "target": "app/navbar-09/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/navbar-02/components/nav-panels.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/navbar-01/components/site-header.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "navbar-10",
+      "type": "registry:block",
+      "title": "Navbar 10",
+      "description": "Thanh điều hướng website theo Figma Dropdown header navigation (floating-featured-card): thanh nổi bo góc; panel 4 mục và thẻ thông báo, khung menu mobile.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/badge",
+        "@healing/button",
+        "@healing/collapsible",
+        "@healing/featured-icon",
+        "@healing/link",
+        "@healing/navigation-menu"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#navbar-10",
+      "files": [
+        {
+          "path": "registry/healing/blocks/navbar-10/page.tsx",
+          "type": "registry:page",
+          "target": "app/navbar-10/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/navbar-02/components/nav-panels.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/navbar-01/components/site-header.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "careers-01",
       "type": "registry:block",
       "title": "Careers 01",

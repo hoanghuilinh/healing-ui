@@ -172,6 +172,15 @@ import TeamCollageSplit from "@/registry/healing/blocks/team-14/page"
 import Blog01 from "@/registry/healing/blocks/blog-01/page"
 import Hero01 from "@/registry/healing/blocks/hero-01/page"
 import Navbar01 from "@/registry/healing/blocks/navbar-01/page"
+import Navbar02 from "@/registry/healing/blocks/navbar-02/page"
+import Navbar03 from "@/registry/healing/blocks/navbar-03/page"
+import Navbar04 from "@/registry/healing/blocks/navbar-04/page"
+import Navbar05 from "@/registry/healing/blocks/navbar-05/page"
+import Navbar06 from "@/registry/healing/blocks/navbar-06/page"
+import Navbar07 from "@/registry/healing/blocks/navbar-07/page"
+import Navbar08 from "@/registry/healing/blocks/navbar-08/page"
+import Navbar09 from "@/registry/healing/blocks/navbar-09/page"
+import Navbar10 from "@/registry/healing/blocks/navbar-10/page"
 import Careers01 from "@/registry/healing/blocks/careers-01/page"
 import Content01 from "@/registry/healing/blocks/content-01/page"
 import Pricing02 from "@/registry/healing/blocks/pricing-02/page"
@@ -494,6 +503,15 @@ const BLOCK_PAGES: Record<string, React.ComponentType> = {
   "blog-01": Blog01,
   "hero-01": Hero01,
   "navbar-01": Navbar01,
+  "navbar-02": Navbar02,
+  "navbar-03": Navbar03,
+  "navbar-04": Navbar04,
+  "navbar-05": Navbar05,
+  "navbar-06": Navbar06,
+  "navbar-07": Navbar07,
+  "navbar-08": Navbar08,
+  "navbar-09": Navbar09,
+  "navbar-10": Navbar10,
   "careers-01": Careers01,
   "content-01": Content01,
   "pricing-02": Pricing02,

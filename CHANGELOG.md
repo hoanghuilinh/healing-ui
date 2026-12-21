@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 21/12/2026
 
+- **Blocks**: `navbar-02` đến `navbar-10` (Dropdown header navigation 9 type còn lại). Component `NavbarMega`; `SiteHeader` (navbar-01) thêm prop tuỳ chọn `floating`, `align` và mục `panel` (panel tự dựng cho desktop và mobile)
 - **Blocks**: `sign-up-17` đến `sign-up-21` (Sign up page sidebar-progress-01, 02, simple-progress-01, 02, 03). Component `SignUpProgress`: bước chọn mật khẩu của đăng ký nhiều bước, dùng `Steps` (vertical, minimal, horizontal, line). Trang Sign up đủ 21 type
 - **Blocks**: `sign-up-13` đến `sign-up-16` (Sign up page split-quote-carousel, split-image-background, split-app-mockup, split-arrow). Component `SignUpShowcase` (carousel trích dẫn, nền ảnh, điện thoại dashboard, mũi tên vẽ tay)
 - **Blocks**: `sign-up-07` đến `sign-up-12` (Sign up page split-image, split-quote-image-01, 02, split-mockup, split-mockup-quote, split-carousel). Component `SignUpSplit`; `SignUpEmailSocial` thêm prop tuỳ chọn `count`, `dividerLabel`; log-in-14 xuất `BrandCarousel`, `QuoteMockup` để dùng lại

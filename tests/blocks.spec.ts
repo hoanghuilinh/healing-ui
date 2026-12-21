@@ -4551,8 +4551,71 @@ test("block sign-up-17 đến 21: form mật khẩu và Steps đúng Figma, đi�
   await page.goto("/view/sign-up-21")
   const rule = page.getByText("Must be at least 8 characters.").last()
   await page.getByLabel("Password", { exact: true }).fill("abcdefgh")
-  await expect(page.locator("[data-slot=field]").first()).not.toContainText("not met")
+  await expect(page.locator("[data-slot=field]").first()).not.toContainText(
+    "not met"
+  )
   await expect(rule).toBeVisible()
+})
+
+test("block navbar-02 đến 10: panel Resources đúng cỡ Figma, khung menu mobile mở được panel", async ({
+  page,
+}) => {
+  // [tên, cao thanh desktop, rộng và cao panel theo Figma (chưa tính viền 1)].
+  const cases: [string, number, number, number][] = [
+    ["navbar-02", 72, 640, 402],
+    ["navbar-03", 72, 768, 448],
+    ["navbar-04", 72, 640, 464],
+    ["navbar-05", 72, 800, 480],
+    ["navbar-06", 76, 800, 480],
+    ["navbar-07", 72, 336, 524],
+    ["navbar-08", 76, 336, 524],
+    ["navbar-09", 72, 640, 374],
+    ["navbar-10", 76, 640, 374],
+  ]
+  for (const [name, barH, w, h] of cases) {
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.goto(`/view/${name}`)
+    const header = page.locator("header").first()
+    expect([name, Math.round((await header.boundingBox())!.height)]).toEqual([
+      name,
+      barH,
+    ])
+    const trigger = page.getByRole("button", { name: "Resources" })
+    await trigger.click()
+    await expect(trigger).toHaveAttribute("aria-expanded", "true")
+    const popup = page.locator("[data-slot=navigation-menu-popup]")
+    await expect(popup).toBeVisible()
+    await page.waitForTimeout(400)
+    const box = (await popup.boundingBox())!
+    expect([
+      name,
+      Math.round(box.width) - 2,
+      Math.round(box.height) - 2,
+    ]).toEqual([name, w, h])
+    // Panel canh giữa dưới mục Resources.
+    const t = (await trigger.boundingBox())!
+    expect(Math.abs(box.x + box.width / 2 - (t.x + t.width / 2))).toBeLessThan(
+      2
+    )
+    await page.keyboard.press("Escape")
+    await expect(popup).toBeHidden()
+    await page.setViewportSize({ width: 393, height: 812 })
+    await page.goto(`/view/${name}`)
+    await page.getByRole("button", { name: "Menu" }).click()
+    const sub = page.getByRole("button", { name: "Resources" })
+    await sub.click()
+    await expect(sub).toHaveAttribute("aria-expanded", "true")
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth)
+    ).toBe(393)
+  }
+  // featured-card: Dismiss ẩn thẻ thông báo.
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto("/view/navbar-09")
+  await page.getByRole("button", { name: "Resources" }).click()
+  await expect(page.getByText("We've just released an update!")).toBeVisible()
+  await page.getByRole("button", { name: "Dismiss" }).click()
+  await expect(page.getByText("We've just released an update!")).toHaveCount(0)
 })
 
 test("block faq-02: mục đang mở có nền, mục đóng không nền", async ({

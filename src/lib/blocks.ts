@@ -1894,6 +1894,123 @@ export const BLOCKS: readonly Block[] = [
     ],
   },
   {
+    name: "navbar-02",
+    title: "Navbar 02",
+    description:
+      "Thanh điều hướng website (simple-2-col-with-footer): panel hai nhóm có featured icon, chân có link; khung menu mobile.",
+    category: "marketing",
+    figma: "1288:35766",
+    files: [
+      "registry/healing/blocks/navbar-02/page.tsx",
+      "registry/healing/blocks/navbar-02/components/nav-panels.tsx",
+      "registry/healing/blocks/navbar-01/components/site-header.tsx",
+    ],
+  },
+  {
+    name: "navbar-03",
+    title: "Navbar 03",
+    description:
+      "Thanh điều hướng website (featured-posts): panel tài nguyên và ba bài blog có ảnh; khung menu mobile.",
+    category: "marketing",
+    figma: "1288:34115",
+    files: [
+      "registry/healing/blocks/navbar-03/page.tsx",
+      "registry/healing/blocks/navbar-02/components/nav-panels.tsx",
+      "registry/healing/blocks/navbar-01/components/site-header.tsx",
+    ],
+  },
+  {
+    name: "navbar-04",
+    title: "Navbar 04",
+    description:
+      "Thanh điều hướng website (simple-2-col): panel 10 mục hai cột; khung menu mobile.",
+    category: "marketing",
+    figma: "1288:34173",
+    files: [
+      "registry/healing/blocks/navbar-04/page.tsx",
+      "registry/healing/blocks/navbar-02/components/nav-panels.tsx",
+      "registry/healing/blocks/navbar-01/components/site-header.tsx",
+    ],
+  },
+  {
+    name: "navbar-05",
+    title: "Navbar 05",
+    description:
+      "Thanh điều hướng website (2-col-with-links-and-footer): panel cột link, hai nhóm, chân hai nút; khung menu mobile.",
+    category: "marketing",
+    figma: "1288:32070",
+    files: [
+      "registry/healing/blocks/navbar-05/page.tsx",
+      "registry/healing/blocks/navbar-02/components/nav-panels.tsx",
+      "registry/healing/blocks/navbar-01/components/site-header.tsx",
+    ],
+  },
+  {
+    name: "navbar-06",
+    title: "Navbar 06",
+    description:
+      "Thanh điều hướng website (floating-2-col-with-links-and-footer): thanh nổi bo góc; panel cột link, hai nhóm, chân hai nút; khung menu mobile.",
+    category: "marketing",
+    figma: "7865:349447",
+    files: [
+      "registry/healing/blocks/navbar-06/page.tsx",
+      "registry/healing/blocks/navbar-02/components/nav-panels.tsx",
+      "registry/healing/blocks/navbar-01/components/site-header.tsx",
+    ],
+  },
+  {
+    name: "navbar-07",
+    title: "Navbar 07",
+    description:
+      "Thanh điều hướng website (simple-with-footer): panel 5 mục, chân link All resources; khung menu mobile.",
+    category: "marketing",
+    figma: "1288:32128",
+    files: [
+      "registry/healing/blocks/navbar-07/page.tsx",
+      "registry/healing/blocks/navbar-02/components/nav-panels.tsx",
+      "registry/healing/blocks/navbar-01/components/site-header.tsx",
+    ],
+  },
+  {
+    name: "navbar-08",
+    title: "Navbar 08",
+    description:
+      "Thanh điều hướng website (floating-simple-with-footer): thanh nổi bo góc; panel 5 mục, chân link; khung menu mobile.",
+    category: "marketing",
+    figma: "7865:353659",
+    files: [
+      "registry/healing/blocks/navbar-08/page.tsx",
+      "registry/healing/blocks/navbar-02/components/nav-panels.tsx",
+      "registry/healing/blocks/navbar-01/components/site-header.tsx",
+    ],
+  },
+  {
+    name: "navbar-09",
+    title: "Navbar 09",
+    description:
+      "Thanh điều hướng website (featured-card): panel 4 mục và thẻ thông báo có ảnh; khung menu mobile.",
+    category: "marketing",
+    figma: "1288:30710",
+    files: [
+      "registry/healing/blocks/navbar-09/page.tsx",
+      "registry/healing/blocks/navbar-02/components/nav-panels.tsx",
+      "registry/healing/blocks/navbar-01/components/site-header.tsx",
+    ],
+  },
+  {
+    name: "navbar-10",
+    title: "Navbar 10",
+    description:
+      "Thanh điều hướng website (floating-featured-card): thanh nổi bo góc; panel 4 mục và thẻ thông báo; khung menu mobile.",
+    category: "marketing",
+    figma: "7865:343855",
+    files: [
+      "registry/healing/blocks/navbar-10/page.tsx",
+      "registry/healing/blocks/navbar-02/components/nav-panels.tsx",
+      "registry/healing/blocks/navbar-01/components/site-header.tsx",
+    ],
+  },
+  {
     name: "careers-01",
     title: "Careers 01",
     description:
