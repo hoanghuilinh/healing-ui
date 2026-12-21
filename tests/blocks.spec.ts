@@ -3674,6 +3674,72 @@ test("block features-05: 4 thẻ một hàng desktop, xếp dọc mobile", async
   )
 })
 
+test("block features-07 đến 10: chiều cao Figma desktop và mobile", async ({
+  page,
+}) => {
+  const cases: [string, number[], number[]][] = [
+    ["features-07", [466], [712]],
+    ["features-08", [736], [828]],
+    ["features-09", [888], [1748]],
+    // Mô tả dùng tên chung thay tên ứng dụng thật (FB-112): mobile có 3 thẻ xuống 3 dòng (Figma 1 thẻ) nên cao hơn 48.
+    ["features-10", [856], [1704]],
+  ]
+  for (const [name, desk, mob] of cases) {
+    expect(await sectionHeights(page, name, 1440)).toEqual(desk)
+    expect(await sectionHeights(page, name, 393)).toEqual(mob)
+  }
+})
+
+test("block features-07: ô ứng dụng có tên, mobile Button primary lên trước", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 393, height: 900 })
+  await page.goto("/view/features-07")
+  const section = page.locator("section").first()
+  const list = section.getByRole("list", { name: "Integrations" })
+  await expect(list.getByRole("listitem")).toHaveCount(8)
+  await expect(list.getByText("Docs", { exact: true })).toBeAttached()
+  const all = await section
+    .getByRole("link", { name: "All integrations" })
+    .boundingBox()
+  const demo = await section.getByRole("link", { name: "Demo" }).boundingBox()
+  expect(all!.y).toBeLessThan(demo!.y)
+  expect(all!.width).toBe(361)
+  await page.setViewportSize({ width: 1440, height: 900 })
+  const all2 = await section
+    .getByRole("link", { name: "All integrations" })
+    .boundingBox()
+  const demo2 = await section.getByRole("link", { name: "Demo" }).boundingBox()
+  expect(demo2!.x).toBeLessThan(all2!.x)
+})
+
+test("block features-08: 16 ô, desktop 8 ô một hàng, mobile 4", async ({
+  page,
+}) => {
+  for (const [w, perRow] of [
+    [1440, 8],
+    [393, 4],
+  ]) {
+    await page.setViewportSize({ width: w, height: 900 })
+    await page.goto("/view/features-08")
+    const items = page.locator("section ul li")
+    await expect(items).toHaveCount(16)
+    const ys = await items.evaluateAll((els) =>
+      els.map((e) => Math.round(e.getBoundingClientRect().y))
+    )
+    expect(ys.filter((y) => y === ys[0]).length).toBe(perRow)
+  }
+})
+
+test("block features-09: Link View integration có tên tích hợp", async ({
+  page,
+}) => {
+  await page.goto("/view/features-09")
+  await expect(
+    page.getByRole("link", { name: "View integration for Docs integration" })
+  ).toBeVisible()
+})
+
 test("block faq-02: mục đang mở có nền, mục đóng không nền", async ({
   page,
 }) => {

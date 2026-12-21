@@ -4953,6 +4953,100 @@
       ]
     },
     {
+      "name": "features-07",
+      "type": "registry:block",
+      "title": "Features 07",
+      "description": "Section tính năng theo Figma Features section (integrations-icons-01): cột chữ trái có Badge và hai Button, 8 ô ứng dụng bên phải.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/badge",
+        "@healing/button"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#features-07",
+      "files": [
+        {
+          "path": "registry/healing/blocks/features-07/page.tsx",
+          "type": "registry:page",
+          "target": "app/features-07/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/features-07/components/features-integrations-split.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "features-08",
+      "type": "registry:block",
+      "title": "Features 08",
+      "description": "Section tính năng theo Figma Features section (integrations-icons-02): chữ căn giữa, 16 ô ứng dụng, Button All integrations.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#features-08",
+      "files": [
+        {
+          "path": "registry/healing/blocks/features-08/page.tsx",
+          "type": "registry:page",
+          "target": "app/features-08/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/features-08/components/features-integrations-grid.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "features-09",
+      "type": "registry:block",
+      "title": "Features 09",
+      "description": "Section tính năng theo Figma Features section (integrations-icons-03): 6 tích hợp căn giữa có Link View integration, 3 cột.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/badge",
+        "@healing/link"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#features-09",
+      "files": [
+        {
+          "path": "registry/healing/blocks/features-09/page.tsx",
+          "type": "registry:page",
+          "target": "app/features-09/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/features-09/components/features-integrations-list.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "features-10",
+      "type": "registry:block",
+      "title": "Features 10",
+      "description": "Section tính năng theo Figma Features section (integrations-icons-04): 6 thẻ tích hợp, icon nhô ở mép trên, 3 cột.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": ["@healing/utils", "@healing/tokens"],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#features-10",
+      "files": [
+        {
+          "path": "registry/healing/blocks/features-10/page.tsx",
+          "type": "registry:page",
+          "target": "app/features-10/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/features-10/components/features-integrations-cards.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "pricing-01",
       "type": "registry:block",
       "title": "Pricing 01",

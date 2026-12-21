@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 21/12/2026
 
+- **Blocks**: `features-07` (cột chữ có Badge và hai nút, 8 ô ứng dụng), `features-08` (chữ căn giữa, 16 ô ứng dụng, nút All integrations), `features-09` (6 tích hợp có View integration), `features-10` (6 thẻ tích hợp có icon nhô mép trên); ô ứng dụng dùng icon trung tính thay logo thật (FB-112)
 - **Blocks**: `features-02` (ba tính năng căn giữa), `features-03` (6 tính năng có Learn more), `features-04` (cột chữ trái, 6 tính năng chỉ chữ), `features-05` (4 thẻ tính năng nền xám), `features-06` (cột chữ trái, 4 thẻ 2 cột); features-02 đến 04 có theme brand
 - **Blocks**: `footer-17` (khối bản tin có huy hiệu khách hàng, 6 cột liên kết, logo và bản quyền), `footer-18` (khối kêu gọi căn giữa, 6 cột liên kết), `footer-19` (khối dùng thử có hai nút, mô tả, 5 cột liên kết, mạng xã hội), `footer-20` (khối kêu gọi căn giữa, hàng liên kết, nút tải app, mạng xã hội); theme default và brand. Footer đủ 20 type
 - **Blocks**: `footer-13` (dải bản tin, huy hiệu đánh giá, 5 cột liên kết, mạng xã hội), `footer-14` (dải "Get notified" có ô email, huy hiệu khách hàng, 5 cột liên kết), `footer-15` (khối kêu gọi căn giữa với hai Button xl, liên kết pháp lý), `footer-16` (logo, 3 cột liên kết, khẩu hiệu và bản quyền); theme default và brand
