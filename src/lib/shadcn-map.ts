@@ -531,3 +531,7 @@ export const INLINE_FIELD_SHADCN_MAP: readonly ShadcnMapRow[] = [
 export const PROPERTY_FIELD_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ['<div className="flex"><span>Status</span><DropdownMenuTrigger>…</DropdownMenuTrigger></div> (tự dựng)', '<PropertyField label="Status"><MenuTrigger render={<PropertyFieldValue>…</PropertyFieldValue>} /></PropertyField>', "shadcn không có; cột nhãn 128 và ô giá trị sửa tại chỗ theo Figma Property field"],
 ]
+
+export const TIME_SLOT_SHADCN_MAP: readonly ShadcnMapRow[] = [
+  ['<ToggleGroup type="single">…</ToggleGroup> (tự dựng)', '<TimeSlotGroup label="Morning"><TimeSlot value="09:00">9:00 AM</TimeSlot></TimeSlotGroup>', "shadcn không có; radio theo [A11y] của Figma Time slot, giờ kín vẫn hiện"],
+]

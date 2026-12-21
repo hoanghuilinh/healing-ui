@@ -6892,6 +6892,78 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Trạng thái"
   },
   {
+    "page": "Time slot",
+    "href": "/docs/components/time-slot",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Time slot",
+    "href": "/docs/components/time-slot",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Time slot",
+    "href": "/docs/components/time-slot",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Time slot",
+    "href": "/docs/components/time-slot",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Time slot",
+    "href": "/docs/components/time-slot",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Time slot",
+    "href": "/docs/components/time-slot",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Time slot",
+    "href": "/docs/components/time-slot",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Time slot",
+    "href": "/docs/components/time-slot",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Time slot",
+    "href": "/docs/components/time-slot",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Time slot",
+    "href": "/docs/components/time-slot",
+    "id": "week",
+    "title": "Theo cột ngày"
+  },
+  {
+    "page": "Time slot",
+    "href": "/docs/components/time-slot",
+    "id": "sessions",
+    "title": "Theo buổi"
+  },
+  {
+    "page": "Time slot",
+    "href": "/docs/components/time-slot",
+    "id": "sizes",
+    "title": "Size và trạng thái"
+  },
+  {
     "page": "Timeline",
     "href": "/docs/components/timeline",
     "id": "installation",

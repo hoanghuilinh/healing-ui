@@ -1544,6 +1544,27 @@
       ]
     },
     {
+      "name": "time-slot",
+      "type": "registry:ui",
+      "title": "Time slot",
+      "description": "Ô giờ đặt hẹn: TimeSlotGroup (radiogroup, type wrap hoặc column, size 2xs, xs, label) và TimeSlot (radio; đang chọn nền brand viền gradient; giờ kín vẫn hiện, đọc unavailable).",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/time-slot",
+      "files": [
+        {
+          "path": "registry/healing/ui/time-slot.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "property-field",
       "type": "registry:ui",
       "title": "Property field",
