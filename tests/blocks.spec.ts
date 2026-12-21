@@ -3521,6 +3521,54 @@ test("block footer-12: ô email có nhãn ẩn, gửi báo trạng thái", async
   await expect(footer.getByRole("status")).toHaveText("Thanks for subscribing.")
 })
 
+test("block footer-13 đến 16: chiều cao Figma desktop và mobile", async ({
+  page,
+}) => {
+  const cases: [string, number[], number[]][] = [
+    ["footer-13", [602, 602], [1240, 1240]],
+    // Bản brand ẩn huy hiệu khách hàng như Figma nên mobile thấp hơn 60.
+    ["footer-14", [624, 624], [1216, 1156]],
+    ["footer-15", [488, 488], [556, 556]],
+    ["footer-16", [480, 480], [600, 600]],
+  ]
+  for (const [name, desk, mob] of cases) {
+    expect(await footerHeights(page, name, 1440)).toEqual(desk)
+    expect(await footerHeights(page, name, 393)).toEqual(mob)
+  }
+})
+
+test("block footer-13: dải bản tin có ô email nhãn ẩn, gửi báo trạng thái", async ({
+  page,
+}) => {
+  await page.goto("/view/footer-13")
+  const footer = page.locator("footer").first()
+  await expect(
+    footer.getByRole("heading", { name: "Join our newsletter" })
+  ).toBeVisible()
+  await footer.getByLabel("Email address").fill("hi@example.com")
+  await footer.getByRole("button", { name: "Subscribe" }).click()
+  await expect(footer.getByRole("status")).toHaveText("Thanks for subscribing.")
+  await expect(
+    footer.getByRole("img", { name: "Rated 5 out of 5" })
+  ).toBeVisible()
+})
+
+test("block footer-15: hai nút kêu gọi, mobile tràn rộng xếp dọc", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 393, height: 852 })
+  await page.goto("/view/footer-15")
+  const footer = page.locator("footer").first()
+  const demo = footer.getByRole("link", { name: "View demo" })
+  const start = footer.getByRole("link", { name: "Get started" })
+  expect(Math.round((await demo.boundingBox())!.width)).toBe(361)
+  expect((await start.boundingBox())!.y).toBeGreaterThan(
+    (await demo.boundingBox())!.y
+  )
+  await page.setViewportSize({ width: 1440, height: 900 })
+  expect((await start.boundingBox())!.y).toBe((await demo.boundingBox())!.y)
+})
+
 test("block faq-02: mục đang mở có nền, mục đóng không nền", async ({
   page,
 }) => {
