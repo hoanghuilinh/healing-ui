@@ -1049,6 +1049,26 @@
       "dependencies": ["@base-ui/react", "@healing-icons/react"]
     },
     {
+      "name": "date-input",
+      "type": "registry:ui",
+      "title": "Date input",
+      "description": "Ô gõ ngày MM/DD/YYYY tự chèn dấu /, một ngày hoặc khoảng ngày (hai ô trong một khung), báo lỗi định dạng bằng aria-invalid.",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/calendar",
+        "@healing/input-group"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/date-input",
+      "files": [
+        {
+          "path": "registry/healing/ui/date-input.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": ["@healing-icons/react"]
+    },
+    {
       "name": "date-picker",
       "type": "registry:ui",
       "title": "Date picker",
@@ -1058,7 +1078,7 @@
         "@healing/tokens",
         "@healing/button",
         "@healing/calendar",
-        "@healing/input",
+        "@healing/date-input",
         "@healing/popover"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/date-picker",

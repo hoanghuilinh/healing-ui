@@ -2710,6 +2710,84 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Trên icon"
   },
   {
+    "page": "Date input",
+    "href": "/docs/components/date-input",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Date input",
+    "href": "/docs/components/date-input",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Date input",
+    "href": "/docs/components/date-input",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Date input",
+    "href": "/docs/components/date-input",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Date input",
+    "href": "/docs/components/date-input",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Date input",
+    "href": "/docs/components/date-input",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Date input",
+    "href": "/docs/components/date-input",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Date input",
+    "href": "/docs/components/date-input",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Date input",
+    "href": "/docs/components/date-input",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Date input",
+    "href": "/docs/components/date-input",
+    "id": "field",
+    "title": "Trong Field"
+  },
+  {
+    "page": "Date input",
+    "href": "/docs/components/date-input",
+    "id": "range",
+    "title": "Khoảng ngày"
+  },
+  {
+    "page": "Date input",
+    "href": "/docs/components/date-input",
+    "id": "sizes",
+    "title": "Cỡ"
+  },
+  {
+    "page": "Date input",
+    "href": "/docs/components/date-input",
+    "id": "states",
+    "title": "Trạng thái"
+  },
+  {
     "page": "Date picker",
     "href": "/docs/components/date-picker",
     "id": "installation",

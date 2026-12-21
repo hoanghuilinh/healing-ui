@@ -1767,3 +1767,12 @@ export const DATE_PICKER_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ],
   ["(không có)", "presets", "Cột khoảng định sẵn như Figma"],
 ]
+
+export const DATE_INPUT_SHADCN_MAP: readonly ShadcnMapRow[] = [
+  [
+    '<Input type="date" />',
+    "<DateInput value={date} onValueChange={setDate} />",
+    "Ô chữ MM/DD/YYYY thay ô ngày của trình duyệt: giao diện như Figma",
+  ],
+  ["(không có)", '<DateInput mode="range" />', "Hai ô từ, đến trong một khung"],
+]

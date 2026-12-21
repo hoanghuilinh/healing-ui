@@ -6,7 +6,7 @@ import { CalendarIcon } from "@healing-icons/react"
 import { cn } from "@/registry/healing/lib/utils"
 import { Button } from "@/registry/healing/ui/button"
 import { Calendar, type DateRange } from "@/registry/healing/ui/calendar"
-import { Input } from "@/registry/healing/ui/input"
+import { DateInput } from "@/registry/healing/ui/date-input"
 import {
   Popover,
   PopoverContent,
@@ -19,7 +19,7 @@ import {
 // "Oct 8, 2026 – Oct 14, 2026". Lịch nổi căn mép phải nút, bo 16, viền border-secondary_alt, shadow-xl.
 // single (328 rộng): lịch md, hàng ô gõ ngày (MM/DD/YYYY) và nút Today, chân Cancel, Apply chia đôi.
 // range desktop (808): cột preset 152 (Today, Yesterday, This week...; mục chọn nền bg-secondary), hai lịch, mỗi lịch một
-// cột 328 có vạch ngăn; chân: hai ô gõ ngày nối bằng gạch ngắn, Cancel, Apply. Dưới 768: một tháng, bỏ cột preset.
+// cột 328 có vạch ngăn; chân: hai Date input nối bằng gạch ngắn, Cancel, Apply. Dưới 768: một tháng, bỏ cột preset.
 // Chọn trong lịch chỉ là nháp; Apply mới đổi giá trị, Cancel hoặc Esc giữ giá trị cũ.
 
 type Preset = { label: string; range: (today: Date) => DateRange }
@@ -88,66 +88,6 @@ function useWide() {
     },
     () => window.matchMedia("(min-width: 768px)").matches,
     () => true
-  )
-}
-
-function pad(n: number) {
-  return String(n).padStart(2, "0")
-}
-function toText(d?: Date) {
-  return d
-    ? `${pad(d.getMonth() + 1)}/${pad(d.getDate())}/${d.getFullYear()}`
-    : ""
-}
-function parseText(s: string): Date | null {
-  const m = /^\s*(\d{1,2})\/(\d{1,2})\/(\d{4})\s*$/.exec(s)
-  if (!m) return null
-  const d = new Date(Number(m[3]), Number(m[1]) - 1, Number(m[2]))
-  return d.getMonth() === Number(m[1]) - 1 ? d : null
-}
-
-/** Ô gõ ngày MM/DD/YYYY (Figma Date input sm); gõ xong (Enter hoặc rời ô) thì đổi lịch. */
-function DateText({
-  label,
-  value,
-  onCommit,
-}: {
-  label: string
-  value?: Date
-  onCommit: (d: Date) => void
-}) {
-  const [text, setText] = React.useState(toText(value))
-  const [invalid, setInvalid] = React.useState(false)
-  const [prev, setPrev] = React.useState(value)
-  if (prev !== value) {
-    setPrev(value)
-    setText(toText(value))
-    setInvalid(false)
-  }
-  const commit = () => {
-    if (text.trim() === "") return
-    const d = parseText(text)
-    setInvalid(!d)
-    if (d) onCommit(d)
-  }
-  return (
-    <Input
-      size="sm"
-      aria-label={label}
-      placeholder="MM/DD/YYYY"
-      inputMode="numeric"
-      value={text}
-      aria-invalid={invalid || undefined}
-      onChange={(e) => setText(e.target.value)}
-      onBlur={commit}
-      onKeyDown={(e) => {
-        if (e.key === "Enter") {
-          e.preventDefault()
-          commit()
-        }
-      }}
-      className="min-w-0 flex-1"
-    />
   )
 }
 
@@ -375,13 +315,15 @@ function DatePicker(props: DatePickerProps) {
                   locale={locale}
                 />
                 <div className="flex w-70 items-center gap-xl">
-                  <DateText
-                    label="Date"
+                  <DateInput
+                    size="sm"
+                    aria-label="Date"
                     value={draft as Date | undefined}
-                    onCommit={(d) => {
+                    onValueChange={(d) => {
                       setDraft(d)
-                      setMonth(d)
+                      if (d) setMonth(d)
                     }}
+                    className="flex-1"
                   />
                   <Button
                     size="sm"
@@ -405,27 +347,29 @@ function DatePicker(props: DatePickerProps) {
             >
               {range ? (
                 <>
-                  <div className="flex items-center gap-md tablet:*:data-[slot=input]:w-50 tablet:*:data-[slot=input]:flex-none">
-                    <DateText
-                      label="Start date"
+                  <div className="flex items-center gap-md *:data-date-input:flex-1 tablet:*:data-date-input:w-50 tablet:*:data-date-input:flex-none">
+                    <DateInput
+                      size="sm"
+                      aria-label="Start date"
                       value={dr.from}
-                      onCommit={(d) => {
+                      onValueChange={(d) => {
                         setDraft({
                           from: d,
-                          to: dr.to && dr.to >= d ? dr.to : undefined,
+                          to: d && dr.to && dr.to >= d ? dr.to : undefined,
                         })
-                        setMonth(d)
+                        if (d) setMonth(d)
                       }}
                     />
                     <span aria-hidden className="text-md text-quaternary">
                       –
                     </span>
-                    <DateText
-                      label="End date"
+                    <DateInput
+                      size="sm"
+                      aria-label="End date"
                       value={dr.to}
-                      onCommit={(d) =>
+                      onValueChange={(d) =>
                         setDraft(
-                          dr.from && d >= dr.from
+                          !d || (dr.from && d >= dr.from)
                             ? { from: dr.from, to: d }
                             : { from: d, to: undefined }
                         )
