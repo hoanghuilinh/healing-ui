@@ -854,7 +854,7 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
 | 8 | Sign up page | [1277:1029](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1277-1029) | registry/healing/ui/sign-up-page.tsx | Chưa | Chưa | Chưa | Planned |  |
-| 8 | Log in page | [1267:132397](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1267-132397) | registry/healing/ui/log-in-page.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 8 | Log in page | [1267:132397](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1267-132397) | registry/healing/blocks/log-in-01 (block) | Có | Có | Có | Aligned | type simple là block log-in-01 (kèm tab Sign up dùng chung khung); 15 type còn lại làm dần (log-in-02…) |  |
 | 8 | Forgot password page | [1269:1186](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1269-1186) | registry/healing/ui/forgot-password-page.tsx | Chưa | Chưa | Chưa | Planned |  |
 | 8 | Email verification page | [1269:2058](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1269-2058) | registry/healing/ui/email-verification-page.tsx | Chưa | Chưa | Chưa | Planned |  |
 
