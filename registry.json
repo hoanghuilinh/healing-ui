@@ -2950,6 +2950,56 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "newsletter-01",
+      "type": "registry:block",
+      "title": "Newsletter 01",
+      "description": "Section mời đăng ký bản tin theo Figma Newsletter CTA section (simple-centered): tiêu đề, ô email, nút; theme default, brand.",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/field",
+        "@healing/input"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#newsletter-01",
+      "files": [
+        {
+          "path": "registry/healing/blocks/newsletter-01/page.tsx",
+          "type": "registry:page",
+          "target": "app/newsletter-01/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/newsletter-01/components/newsletter-section.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "newsletter-02",
+      "type": "registry:block",
+      "title": "Newsletter 02",
+      "description": "Section mời đăng ký bản tin theo Figma Newsletter CTA section (card-horizontal): thẻ chữ trái, ô email; theme default, brand.",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/field",
+        "@healing/input"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#newsletter-02",
+      "files": [
+        {
+          "path": "registry/healing/blocks/newsletter-02/page.tsx",
+          "type": "registry:page",
+          "target": "app/newsletter-02/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/newsletter-02/components/newsletter-card.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }

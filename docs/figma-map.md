@@ -829,7 +829,7 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
-| 8 | Newsletter CTA section | [1365:208633](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1365-208633) | registry/healing/ui/newsletter-cta-section.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 8 | Newsletter CTA section | [1365:208633](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1365-208633) | registry/healing/blocks/newsletter-01, 02 (block) | Có | Có | Có | Aligned | simple-centered là newsletter-01, card-horizontal là newsletter-02 (theme default, brand); ô email đệm 12 cao 48 như instance; 10 type còn lại (mockup) làm dần |  |
 
 ### Trang Contact section ([673:20368](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=673-20368))
 
