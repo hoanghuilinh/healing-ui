@@ -5032,6 +5032,72 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Invalid, disabled, read-only"
   },
   {
+    "page": "Page header",
+    "href": "/docs/components/page-header",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Page header",
+    "href": "/docs/components/page-header",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Page header",
+    "href": "/docs/components/page-header",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Page header",
+    "href": "/docs/components/page-header",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Page header",
+    "href": "/docs/components/page-header",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Page header",
+    "href": "/docs/components/page-header",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Page header",
+    "href": "/docs/components/page-header",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Page header",
+    "href": "/docs/components/page-header",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Page header",
+    "href": "/docs/components/page-header",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Page header",
+    "href": "/docs/components/page-header",
+    "id": "page",
+    "title": "Page header"
+  },
+  {
+    "page": "Page header",
+    "href": "/docs/components/page-header",
+    "id": "section",
+    "title": "Section header"
+  },
+  {
     "page": "Pagination",
     "href": "/docs/components/pagination",
     "id": "installation",

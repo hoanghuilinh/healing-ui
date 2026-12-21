@@ -1544,6 +1544,23 @@
       ]
     },
     {
+      "name": "page-header",
+      "type": "registry:ui",
+      "title": "Page header",
+      "description": "Đầu trang và đầu khối theo Figma Page header, Section header: PageHeader (h1; breadcrumb, avatar, actions), SectionHeader (h2; size sm, md; actions, menu, tabs).",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/page-header",
+      "files": [
+        {
+          "path": "registry/healing/ui/page-header.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "app-bar",
       "type": "registry:ui",
       "title": "App bar",
