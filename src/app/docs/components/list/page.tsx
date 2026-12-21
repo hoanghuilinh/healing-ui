@@ -4,6 +4,7 @@ import { BellIcon, ChevronRightIcon, GearIcon, GlobeIcon, LockIcon, PencilIcon, 
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
+import { ListSwipeDemo } from "@/components/ListDemos"
 import { LIST_SHADCN_MAP } from "@/lib/shadcn-map"
 import { Avatar, AvatarFallback } from "@/registry/healing/ui/avatar"
 import { Badge } from "@/registry/healing/ui/badge"
@@ -29,8 +30,10 @@ const PROPS_ITEM = [
   ["selected", "mục đang chọn: nền bg-selected, tiêu đề đậm màu brand, aria-current", "false"],
   ["disabled", "khoá dòng", "false"],
   ["itemProps", "thuộc tính cho thẻ <li> bao ngoài", ""],
+  ["leadingActions, trailingActions", "1 đến 3 ListSwipeAction lộ ra khi vuốt phải, trái (Figma Cell swipe actions); phá huỷ đặt cuối", ""],
 ] as const
 const PROPS_PARTS = [
+  ["ListSwipeAction", "nút vuốt rộng 72: icon, label, tone gray · brand · danger", ""],
   ["ListItemMedia", "phần đầu: icon, Avatar, Featured icon, Checkbox, Radio", ""],
   ["ListItemContent", "cột chữ, giãn hết chỗ còn lại", ""],
   ["ListItemTitle, ListItemDescription", "tiêu đề và mô tả (lines two)", ""],
@@ -226,6 +229,15 @@ export default function ListPage() {
               </ListGroup>
             </div>
           </Section>
+
+          <Section
+            level={3}
+            id="swipe"
+            title="Vuốt dòng (swipe actions)"
+            note="leadingActions, trailingActions (Figma Cell swipe actions): vuốt phải lộ Ghim, vuốt trái lộ Thêm và Xoá; nút rộng 72, icon 18, nhãn Text xs. Thả quá nửa nút thì mở, chạm dòng để đóng. Bàn phím: Tab vào nút thì dòng tự mở, Esc hoặc rời dòng thì đóng."
+          >
+            <ListSwipeDemo />
+          </Section>
         </>
       }
       api={[
@@ -246,7 +258,7 @@ export default function ListPage() {
           <li>lines one, two suy ra từ có ListItemDescription hay không.</li>
           <li>showLeading, showValue, showActions, showTrailing là có hay không phần con tương ứng; trailing và actions chung ListItemActions.</li>
           <li>state hover, focused, active do trình duyệt; chỉ dòng có render (a, button) mới có hover và focus.</li>
-          <li>Cell là size cell của List, Cell group là ListGroup (title, footer). Cell swipe actions (vuốt lộ nút 72) chưa làm: cần cử chỉ kéo, để sau.</li>
+          <li>Cell là size cell của List, Cell group là ListGroup (title, footer). Cell swipe actions là leadingActions, trailingActions với ListSwipeAction (tone gray, brand, danger).</li>
         </>
       }
     />

@@ -4,10 +4,11 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 
 ## Đang chạy
 
-- Đang gộp chuỗi PR: #118 đến #270 đã merge; #271 Attachment gộp main, chờ CI.
+- Đang gộp chuỗi PR: #118 đến #271 đã merge; #272 List gộp main, chờ CI.
 
 ## Chuỗi đã xong
 
+- 17/12/2026: #271 Attachment Aligned.
 - 17/12/2026: #270 Page header Aligned.
 - 17/12/2026: #269 Dialog Aligned.
 - 17/12/2026: #268 App bar: thanh đầu màn hình di động.
