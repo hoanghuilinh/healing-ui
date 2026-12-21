@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 21/12/2026
 
+- **Blocks**: `footer-02` (một hàng logo, 6 liên kết, bản quyền), `footer-03` (logo và bản quyền), `footer-04` (mạng xã hội, logo giữa, bản quyền), `footer-05` (logo, ô đăng ký email có nhãn ẩn và dòng trạng thái, bản quyền); theme default và brand
 - **Blocks**: `contact-17` (bản đồ và hàng tab cửa hàng), `contact-18` (cột tab cửa hàng dọc và bản đồ), `contact-19` (bản đồ giữa, sáu địa điểm hai bên), `contact-20` (bản đồ chấm thế giới có 9 ghim văn phòng, tooltip địa chỉ); tab theo mẫu APG. Contact section đủ 20 type.
 - **Blocks**: `contact-13` (bốn kênh có icon và thẻ form), `contact-14` (ba kênh có Featured icon và bản đồ), `contact-15` (dải nền có hai văn phòng, ảnh rộng đè mép), `contact-16` (như contact-15 với bản đồ); theme default và brand. Bản đồ là ô role="img" có nhãn để thay bằng bản đồ nhúng.
 - **Blocks**: `contact-09` (ảnh và form), `contact-10` (form có nhóm Services, ảnh tràn mép nửa phải), `contact-11` (cột thông tin nền brand và form có Services), `contact-12` (cột thông tin nền xám và form); form gửi báo bằng role="status" như contact-02.

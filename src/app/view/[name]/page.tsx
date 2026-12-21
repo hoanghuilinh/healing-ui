@@ -72,6 +72,10 @@ import Contact18 from "@/registry/healing/blocks/contact-18/page"
 import Contact19 from "@/registry/healing/blocks/contact-19/page"
 import Contact20 from "@/registry/healing/blocks/contact-20/page"
 import Footer01 from "@/registry/healing/blocks/footer-01/page"
+import FooterSimpleLinks from "@/registry/healing/blocks/footer-02/page"
+import FooterMinimal from "@/registry/healing/blocks/footer-03/page"
+import FooterSocialRow from "@/registry/healing/blocks/footer-04/page"
+import FooterSubscribe from "@/registry/healing/blocks/footer-05/page"
 import Features01 from "@/registry/healing/blocks/features-01/page"
 import Pricing01 from "@/registry/healing/blocks/pricing-01/page"
 import Testimonial01 from "@/registry/healing/blocks/testimonial-01/page"
@@ -253,6 +257,10 @@ const BLOCK_PAGES: Record<string, React.ComponentType> = {
   "contact-19": Contact19,
   "contact-20": Contact20,
   "footer-01": Footer01,
+  "footer-02": FooterSimpleLinks,
+  "footer-03": FooterMinimal,
+  "footer-04": FooterSocialRow,
+  "footer-05": FooterSubscribe,
   "features-01": Features01,
   "pricing-01": Pricing01,
   "testimonial-01": Testimonial01,

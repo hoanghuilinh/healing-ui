@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test"
+import { expect, test, type Page } from "@playwright/test"
 
 // Blocks: trang /blocks (khung xem: đổi bề ngang, tab Mã) và block log-in-01 ở trang riêng /view/log-in-01.
 
@@ -3337,6 +3337,74 @@ test("block contact-19, contact-20: cao khớp Figma; ghim văn phòng hiện to
   expect(Math.round((await world.boundingBox())!.height)).toBe(698)
   await page.goto("/view/contact-19")
   expect(Math.round((await center.boundingBox())!.height)).toBe(1206)
+})
+
+const footerHeights = async (page: Page, name: string, w: number) => {
+  await page.setViewportSize({ width: w, height: 900 })
+  await page.goto(`/view/${name}`)
+  return Promise.all(
+    (await page.locator("footer").all()).map(async (f) =>
+      Math.round((await f.boundingBox())!.height)
+    )
+  )
+}
+
+test("block footer-02 đến 05: chiều cao Figma desktop và mobile, hai theme", async ({
+  page,
+}) => {
+  const cases: [string, number, number][] = [
+    ["footer-02", 124, 308],
+    ["footer-03", 124, 192],
+    ["footer-04", 124, 236],
+    ["footer-05", 224, 328],
+  ]
+  for (const [name, desk, mob] of cases) {
+    expect(await footerHeights(page, name, 1440)).toEqual([desk, desk])
+    expect(await footerHeights(page, name, 393)).toEqual([mob, mob])
+  }
+})
+
+test("block footer-02: 6 liên kết một hàng desktop, 2 cột mobile", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto("/view/footer-02")
+  const links = page
+    .getByRole("navigation", { name: "Footer", exact: true })
+    .getByRole("link")
+  await expect(links).toHaveCount(6)
+  expect((await links.nth(0).boundingBox())!.y).toBe(
+    (await links.nth(5).boundingBox())!.y
+  )
+  await page.setViewportSize({ width: 393, height: 852 })
+  expect((await links.nth(0).boundingBox())!.y).toBe(
+    (await links.nth(1).boundingBox())!.y
+  )
+  expect((await links.nth(2).boundingBox())!.y).toBeGreaterThan(
+    (await links.nth(0).boundingBox())!.y
+  )
+})
+
+test("block footer-04: 5 liên kết mạng xã hội có tên truy cập", async ({
+  page,
+}) => {
+  await page.goto("/view/footer-04")
+  const footer = page.locator("footer").first()
+  for (const n of ["X", "LinkedIn", "Facebook", "GitHub", "Dribbble"])
+    await expect(
+      footer.getByRole("link", { name: `Healing UI on ${n}` })
+    ).toBeVisible()
+})
+
+test("block footer-05: ô email có nhãn, gửi báo trạng thái", async ({
+  page,
+}) => {
+  await page.goto("/view/footer-05")
+  const footer = page.locator("footer").first()
+  const email = footer.getByLabel("Email address")
+  await email.fill("hi@example.com")
+  await footer.getByRole("button", { name: "Subscribe" }).click()
+  await expect(footer.getByRole("status")).toHaveText("Thanks for subscribing.")
 })
 
 test("block faq-02: mục đang mở có nền, mục đóng không nền", async ({
