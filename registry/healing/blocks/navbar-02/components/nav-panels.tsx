@@ -52,22 +52,24 @@ export type NavbarMegaType =
   | "featured-card"
   | "floating-featured-card"
 
-type Item = {
+export type Item = {
   title: string
   description: string
   href: string
   icon: React.ReactNode
   badge?: string
+  /** Badge có chấm màu (Figma Badge modern dot, ví dụ "We're hiring!" success). */
+  badgeColor?: "success"
 }
 
 // Mô tả tối đa hai dòng như Figma (cột hẹp cắt bằng dấu ba chấm).
-const CLAMP = "[&>span:last-child>span:nth-child(2)]:line-clamp-2"
+export const CLAMP = "[&>span:last-child>span:nth-child(2)]:line-clamp-2"
 
-const LINK_ROW =
+export const LINK_ROW =
   "flex w-full items-start gap-xl rounded-md p-xl text-sm text-primary outline-none transition-colors hover:bg-primary-hover focus-visible:shadow-focus-ring"
 
 /** Một mục của panel. featured: icon trong featured icon 40 (modern, gray); brand: icon 20 màu brand. */
-function PanelLink({
+export function PanelLink({
   item,
   mobile,
   iconStyle = "brand",
@@ -89,9 +91,15 @@ function PanelLink({
   const title = item.badge ? (
     <span className="inline-flex items-center gap-md">
       {item.title}
-      <Badge type="modern" size="sm">
-        {item.badge}
-      </Badge>
+      {item.badgeColor ? (
+        <Badge type="modern" size="sm" dot color={item.badgeColor}>
+          {item.badge}
+        </Badge>
+      ) : (
+        <Badge type="modern" size="sm">
+          {item.badge}
+        </Badge>
+      )}
     </span>
   ) : (
     item.title
@@ -105,7 +113,9 @@ function PanelLink({
         {icon}
         <span className="flex min-w-0 flex-col gap-xs">
           <span className="font-semibold">{title}</span>
-          <span className="text-tertiary">{item.description}</span>
+          {item.description ? (
+            <span className="text-tertiary">{item.description}</span>
+          ) : null}
         </span>
       </a>
     )
@@ -123,13 +133,13 @@ function PanelLink({
 }
 
 /** Tiêu đề nhóm: Text sm Semibold màu brand. */
-function SectionHeading({ children }: { children: React.ReactNode }) {
+export function SectionHeading({ children }: { children: React.ReactNode }) {
   return (
     <p className="text-sm font-semibold text-brand-secondary">{children}</p>
   )
 }
 
-function Section({
+export function Section({
   heading,
   items,
   mobile,
@@ -161,31 +171,31 @@ function Section({
 }
 
 /** Ô ảnh tạm (bg-tertiary); thay bằng ảnh thật. */
-function ImageSlot({ className }: { className?: string }) {
+export function ImageSlot({ className }: { className?: string }) {
   return <div aria-hidden className={cn("rounded-sm bg-tertiary", className)} />
 }
 
-const BLOGS: Item = {
+export const BLOGS: Item = {
   title: "Blogs",
   description:
     "The latest industry news and guides curated by our expert team.",
   href: "#blog",
   icon: <BookIcon />,
 }
-const STORIES: Item = {
+export const STORIES: Item = {
   title: "Customer stories",
   description:
     "Learn how our customers are using Healing UI to 10x their growth.",
   href: "#stories",
   icon: <Sparkle2Icon />,
 }
-const VIDEOS: Item = {
+export const VIDEOS: Item = {
   title: "Video tutorials",
   description: "Get up and running on our newest features and in-depth guides.",
   href: "#videos",
   icon: <CirclePlayIcon />,
 }
-const DOCS: Item = {
+export const DOCS: Item = {
   title: "Documentation",
   description:
     "In-depth articles on our tools and technologies to empower teams.",
@@ -207,7 +217,7 @@ const API: Item = {
   icon: <CubeIcon />,
 }
 
-const PRODUCTS: Item[] = [
+export const PRODUCTS: Item[] = [
   {
     title: "Interactive reports",
     description: "Learn about your users.",
@@ -233,7 +243,7 @@ const PRODUCTS: Item[] = [
     icon: <UsersIcon />,
   },
 ]
-const USE_CASES: Item[] = [
+export const USE_CASES: Item[] = [
   {
     title: "Convert",
     description: "Analyze conversion rates.",
@@ -306,7 +316,7 @@ function TwoColWithFooter({ mobile }: { mobile: boolean }) {
   )
 }
 
-const POSTS = [
+export const POSTS = [
   {
     title: "Auto Layout explained",
     description:

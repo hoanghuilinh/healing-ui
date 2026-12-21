@@ -4,6 +4,8 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 21/12/2026
 
+- **Blocks**: `navbar-11` đến `navbar-20` (Full-width header navigation, 10 type): mục Resources mở panel rộng bằng màn hình ngay dưới thanh (floating: thẻ 1240 nổi); khung menu mobile mở panel thẳng trong danh sách. `SiteHeader` thêm prop `fullWidth`.
+- **Navigation menu**: thêm prop `anchor`, `collisionPadding`, `popupClassName` (không phá API) cho panel neo vào header và rộng bằng màn hình.
 - **Blocks**: `email-template-08`, `10` (Email template mockup-01, mockup-02): khung laptop với chân có nút tải app; hai khung iPhone với chữ căn giữa. Email template đủ 10 type.
 - **Blocks**: `email-template-02`, `06`, `07`, `09` (Email template image-welcome, video-welcome-01, 02, 03): ảnh, video, đầu logo giữa hoặc có mạng xã hội, chân có nút tải app hoặc vạch ngăn.
 - **Blocks**: nhóm mới **Email**: `email-template-01`, `03`, `04`, `05` (Email template simple-welcome-01, simple-verification, simple-invite, simple-welcome-02). Component `EmailTemplate`: email mẫu rộng 640 có đầu, thân, chân.

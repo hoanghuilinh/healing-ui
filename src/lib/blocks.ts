@@ -2686,6 +2686,146 @@ export const BLOCKS: readonly Block[] = [
     ],
   },
   {
+    name: "navbar-11",
+    title: "Navbar 11",
+    description:
+      "Header website (2-col-with-sidebar): panel rộng bằng màn hình, hai nhóm mục và khối video Tutorials nền xám; khung menu mobile.",
+    category: "marketing",
+    figma: "1288:4072",
+    files: [
+      "registry/healing/blocks/navbar-11/page.tsx",
+      "registry/healing/blocks/navbar-11/components/full-width-panels.tsx",
+      "registry/healing/blocks/navbar-02/components/nav-panels.tsx",
+      "registry/healing/blocks/navbar-01/components/site-header.tsx",
+    ],
+  },
+  {
+    name: "navbar-12",
+    title: "Navbar 12",
+    description:
+      "Header website (2-col-with-links): panel rộng bằng màn hình, ba nhóm mục và cột link Get started; khung menu mobile.",
+    category: "marketing",
+    figma: "1288:25846",
+    files: [
+      "registry/healing/blocks/navbar-12/page.tsx",
+      "registry/healing/blocks/navbar-11/components/full-width-panels.tsx",
+      "registry/healing/blocks/navbar-02/components/nav-panels.tsx",
+      "registry/healing/blocks/navbar-01/components/site-header.tsx",
+    ],
+  },
+  {
+    name: "navbar-13",
+    title: "Navbar 13",
+    description:
+      "Header website (blog-posts-with-sidebar): panel rộng bằng màn hình, cột Blog categories và lưới 6 bài viết hai cột; khung menu mobile.",
+    category: "marketing",
+    figma: "1288:23983",
+    files: [
+      "registry/healing/blocks/navbar-13/page.tsx",
+      "registry/healing/blocks/navbar-11/components/full-width-panels.tsx",
+      "registry/healing/blocks/navbar-02/components/nav-panels.tsx",
+      "registry/healing/blocks/navbar-01/components/site-header.tsx",
+    ],
+  },
+  {
+    name: "navbar-14",
+    title: "Navbar 14",
+    description:
+      "Header website (4-col-with-footer): panel rộng bằng màn hình, bốn nhóm mục featured icon, chân nền xám có link; khung menu mobile.",
+    category: "marketing",
+    figma: "1288:23952",
+    files: [
+      "registry/healing/blocks/navbar-14/page.tsx",
+      "registry/healing/blocks/navbar-11/components/full-width-panels.tsx",
+      "registry/healing/blocks/navbar-02/components/nav-panels.tsx",
+      "registry/healing/blocks/navbar-01/components/site-header.tsx",
+    ],
+  },
+  {
+    name: "navbar-15",
+    title: "Navbar 15",
+    description:
+      "Header website (blog-posts-with-footer): panel rộng bằng màn hình, lưới 9 bài viết ba cột, chân hai nút; khung menu mobile.",
+    category: "marketing",
+    figma: "1288:17194",
+    files: [
+      "registry/healing/blocks/navbar-15/page.tsx",
+      "registry/healing/blocks/navbar-11/components/full-width-panels.tsx",
+      "registry/healing/blocks/navbar-02/components/nav-panels.tsx",
+      "registry/healing/blocks/navbar-01/components/site-header.tsx",
+    ],
+  },
+  {
+    name: "navbar-16",
+    title: "Navbar 16",
+    description:
+      "Header website (floating-blog-posts-with-footer): panel rộng bằng màn hình, thanh nổi; thẻ panel lưới 9 bài viết, chân hai nút; khung menu mobile.",
+    category: "marketing",
+    figma: "7865:339584",
+    files: [
+      "registry/healing/blocks/navbar-16/page.tsx",
+      "registry/healing/blocks/navbar-11/components/full-width-panels.tsx",
+      "registry/healing/blocks/navbar-02/components/nav-panels.tsx",
+      "registry/healing/blocks/navbar-01/components/site-header.tsx",
+    ],
+  },
+  {
+    name: "navbar-17",
+    title: "Navbar 17",
+    description:
+      "Header website (3-col-with-sidebar): panel rộng bằng màn hình, ba nhóm mục và thẻ cập nhật; khung menu mobile.",
+    category: "marketing",
+    figma: "1288:17210",
+    files: [
+      "registry/healing/blocks/navbar-17/page.tsx",
+      "registry/healing/blocks/navbar-11/components/full-width-panels.tsx",
+      "registry/healing/blocks/navbar-02/components/nav-panels.tsx",
+      "registry/healing/blocks/navbar-01/components/site-header.tsx",
+    ],
+  },
+  {
+    name: "navbar-18",
+    title: "Navbar 18",
+    description:
+      "Header website (4-col-slim-with-footer): panel rộng bằng màn hình, một hàng bốn mục featured icon, chân nền xám có link; khung menu mobile.",
+    category: "marketing",
+    figma: "1288:15563",
+    files: [
+      "registry/healing/blocks/navbar-18/page.tsx",
+      "registry/healing/blocks/navbar-11/components/full-width-panels.tsx",
+      "registry/healing/blocks/navbar-02/components/nav-panels.tsx",
+      "registry/healing/blocks/navbar-01/components/site-header.tsx",
+    ],
+  },
+  {
+    name: "navbar-19",
+    title: "Navbar 19",
+    description:
+      "Header website (floating-4-col-slim-with-footer): panel rộng bằng màn hình, thanh nổi; thẻ panel một hàng bốn mục, chân có link; khung menu mobile.",
+    category: "marketing",
+    figma: "7864:323939",
+    files: [
+      "registry/healing/blocks/navbar-19/page.tsx",
+      "registry/healing/blocks/navbar-11/components/full-width-panels.tsx",
+      "registry/healing/blocks/navbar-02/components/nav-panels.tsx",
+      "registry/healing/blocks/navbar-01/components/site-header.tsx",
+    ],
+  },
+  {
+    name: "navbar-20",
+    title: "Navbar 20",
+    description:
+      "Header website (floating-2-col-with-sidebar): panel rộng bằng màn hình, thanh nổi; thẻ panel hai nhóm mục và khối video, hai nút; khung menu mobile.",
+    category: "marketing",
+    figma: "7864:324046",
+    files: [
+      "registry/healing/blocks/navbar-20/page.tsx",
+      "registry/healing/blocks/navbar-11/components/full-width-panels.tsx",
+      "registry/healing/blocks/navbar-02/components/nav-panels.tsx",
+      "registry/healing/blocks/navbar-01/components/site-header.tsx",
+    ],
+  },
+  {
     name: "careers-01",
     title: "Careers 01",
     description:

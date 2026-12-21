@@ -4618,6 +4618,59 @@ test("block navbar-02 đến 10: panel Resources đúng cỡ Figma, khung menu m
   await expect(page.getByText("We've just released an update!")).toHaveCount(0)
 })
 
+test("block navbar-11 đến 20: panel Resources rộng bằng màn hình, cao đúng Figma, Esc đóng và trả focus", async ({
+  page,
+}) => {
+  // [tên, cao thanh desktop, cao panel theo Figma Full-width header navigation (Menu, floating gồm khoảng cách 12)].
+  const cases: [string, number, number][] = [
+    ["navbar-11", 72, 438],
+    ["navbar-12", 72, 348],
+    ["navbar-13", 72, 388],
+    ["navbar-14", 72, 418],
+    ["navbar-15", 72, 468],
+    ["navbar-16", 76, 480],
+    ["navbar-17", 72, 348],
+    ["navbar-18", 72, 202],
+    ["navbar-19", 76, 206],
+    ["navbar-20", 76, 446],
+  ]
+  for (const [name, barH, h] of cases) {
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.goto(`/view/${name}`)
+    const header = page.locator("header").first()
+    expect([name, Math.round((await header.boundingBox())!.height)]).toEqual([
+      name,
+      barH,
+    ])
+    const trigger = page.getByRole("button", { name: "Resources" })
+    await trigger.click()
+    await expect(trigger).toHaveAttribute("aria-expanded", "true")
+    const popup = page.locator("[data-slot=navigation-menu-popup]")
+    await expect(popup).toBeVisible()
+    await page.waitForTimeout(400)
+    const box = (await popup.boundingBox())!
+    expect([
+      name,
+      Math.round(box.x),
+      Math.round(box.y),
+      Math.round(box.width),
+      Math.round(box.height),
+    ]).toEqual([name, 0, barH, 1440, h])
+    await page.keyboard.press("Escape")
+    await expect(popup).toBeHidden()
+    await expect(trigger).toBeFocused()
+    await page.setViewportSize({ width: 393, height: 812 })
+    await page.goto(`/view/${name}`)
+    await page.getByRole("button", { name: "Menu" }).click()
+    const sub = page.getByRole("button", { name: "Resources" })
+    await sub.click()
+    await expect(sub).toHaveAttribute("aria-expanded", "true")
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth)
+    ).toBe(393)
+  }
+})
+
 test("block hero-02 đến 06: chiều cao và vị trí tiêu đề đúng Figma, hàng đợi tệp xoá được", async ({
   page,
 }) => {

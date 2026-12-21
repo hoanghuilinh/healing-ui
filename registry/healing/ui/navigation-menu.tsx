@@ -23,7 +23,7 @@ const InContentCtx = React.createContext(false)
  */
 const navigationMenuTriggerStyle = cva(
   [
-    "group/nav-trigger inline-flex w-max shrink-0 items-center justify-center text-sm whitespace-nowrap outline-none transition-colors",
+    "group/nav-trigger inline-flex w-max shrink-0 items-center justify-center text-sm whitespace-nowrap transition-colors outline-none",
     "focus-visible:shadow-focus-ring disabled:pointer-events-none disabled:opacity-50",
     "[&_svg]:pointer-events-none [&_svg]:shrink-0",
   ],
@@ -34,7 +34,7 @@ const navigationMenuTriggerStyle = cva(
           "h-8 gap-xs rounded-sm px-md py-sm font-medium text-secondary",
           "hover:bg-primary-hover hover:text-secondary-hover data-popup-open:bg-primary-hover",
           "data-active:bg-secondary data-active:font-semibold data-active:text-secondary-hover data-active:hover:bg-secondary-hover",
-          "[&_svg]:size-5 [&_svg]:text-fg-quaternary data-active:[&_svg]:text-fg-quaternary-hover [&_[data-slot=navigation-menu-chevron]]:size-4",
+          "[&_[data-slot=navigation-menu-chevron]]:size-4 [&_svg]:size-5 [&_svg]:text-fg-quaternary data-active:[&_svg]:text-fg-quaternary-hover",
         ],
         website: [
           "h-7 gap-xxs rounded-md px-sm py-xs font-semibold text-secondary",
@@ -48,9 +48,14 @@ const navigationMenuTriggerStyle = cva(
 )
 
 type NavigationMenuProps = NavigationMenuPrimitive.Root.Props &
-  Pick<NavigationMenuPrimitive.Positioner.Props, "align" | "sideOffset"> & {
+  Pick<
+    NavigationMenuPrimitive.Positioner.Props,
+    "align" | "sideOffset" | "anchor" | "collisionPadding"
+  > & {
     /** app: mục trong ứng dụng (Nav button) · website: header website (Dropdown header navigation button). Mặc định app. */
     variant?: NavigationMenuVariant
+    /** Thêm class cho khung panel (Popup), ví dụ panel toàn chiều rộng bỏ bo góc và viền (Full-width header navigation). */
+    popupClassName?: string
   }
 
 /** Thẻ nav chứa danh sách liên kết; panel mở dưới mục có NavigationMenuTrigger. Đặt aria-label khi trang có nhiều nav. */
@@ -58,6 +63,9 @@ function NavigationMenu({
   variant = "app",
   align = "start",
   sideOffset = 8,
+  anchor,
+  collisionPadding = 16,
+  popupClassName,
   className,
   children,
   ...props
@@ -76,7 +84,8 @@ function NavigationMenu({
             side="bottom"
             align={align}
             sideOffset={sideOffset}
-            collisionPadding={16}
+            anchor={anchor}
+            collisionPadding={collisionPadding}
             className={cn(
               "isolate z-50 h-(--positioner-height) w-(--positioner-width) max-w-(--available-width)",
               "transition-[top,left,right,bottom] duration-300 data-instant:transition-none motion-reduce:transition-none"
@@ -87,7 +96,8 @@ function NavigationMenu({
               className={cn(
                 "relative h-(--popup-height) w-(--popup-width) origin-(--transform-origin) overflow-hidden rounded-2xl border border-secondary-alt bg-primary text-sm text-primary shadow-lg outline-none",
                 "transition-[opacity,scale,width,height] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
-                "data-starting-style:scale-95 data-starting-style:opacity-0 data-ending-style:scale-95 data-ending-style:opacity-0"
+                "data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0",
+                popupClassName
               )}
             >
               <NavigationMenuPrimitive.Viewport className="relative size-full overflow-hidden" />
@@ -100,7 +110,10 @@ function NavigationMenu({
 }
 
 /** Danh sách mục ngang (Figma slot items, cách 2). */
-function NavigationMenuList({ className, ...props }: NavigationMenuPrimitive.List.Props) {
+function NavigationMenuList({
+  className,
+  ...props
+}: NavigationMenuPrimitive.List.Props) {
   return (
     <NavigationMenuPrimitive.List
       data-slot="navigation-menu-list"
@@ -110,9 +123,16 @@ function NavigationMenuList({ className, ...props }: NavigationMenuPrimitive.Lis
   )
 }
 
-function NavigationMenuItem({ className, ...props }: NavigationMenuPrimitive.Item.Props) {
+function NavigationMenuItem({
+  className,
+  ...props
+}: NavigationMenuPrimitive.Item.Props) {
   return (
-    <NavigationMenuPrimitive.Item data-slot="navigation-menu-item" className={cn("relative", className)} {...props} />
+    <NavigationMenuPrimitive.Item
+      data-slot="navigation-menu-item"
+      className={cn("relative", className)}
+      {...props}
+    />
   )
 }
 
@@ -130,7 +150,11 @@ function wrapText(children: React.ReactNode) {
 }
 
 /** Nút mở panel (Figma showChevron, open): aria-expanded theo panel, mũi tên xoay khi mở. */
-function NavigationMenuTrigger({ className, children, ...props }: NavigationMenuPrimitive.Trigger.Props) {
+function NavigationMenuTrigger({
+  className,
+  children,
+  ...props
+}: NavigationMenuPrimitive.Trigger.Props) {
   const variant = React.useContext(VariantCtx)
   return (
     <NavigationMenuPrimitive.Trigger
@@ -149,14 +173,17 @@ function NavigationMenuTrigger({ className, children, ...props }: NavigationMenu
 }
 
 /** Nội dung panel của một mục (Figma Menu: đệm 8, các Nav menu item cách 2). */
-function NavigationMenuContent({ className, ...props }: NavigationMenuPrimitive.Content.Props) {
+function NavigationMenuContent({
+  className,
+  ...props
+}: NavigationMenuPrimitive.Content.Props) {
   return (
     <InContentCtx.Provider value>
       <NavigationMenuPrimitive.Content
         data-slot="navigation-menu-content"
         className={cn(
           "flex w-max max-w-[calc(100vw-2rem)] flex-col gap-xxs p-md",
-          "transition-[opacity,translate] duration-300 motion-reduce:transition-none data-starting-style:opacity-0 data-ending-style:opacity-0",
+          "transition-[opacity,translate] duration-300 data-ending-style:opacity-0 data-starting-style:opacity-0 motion-reduce:transition-none",
           "data-starting-style:data-[activation-direction=left]:-translate-x-1/2 data-starting-style:data-[activation-direction=right]:translate-x-1/2",
           "data-ending-style:data-[activation-direction=left]:translate-x-1/2 data-ending-style:data-[activation-direction=right]:-translate-x-1/2",
           className
@@ -178,7 +205,13 @@ type NavigationMenuLinkProps = NavigationMenuPrimitive.Link.Props & {
  * Liên kết. Ở thanh ngang: kiểu Nav button; `active` cho trang hiện tại (aria-current="page", chữ Semibold).
  * Trong NavigationMenuContent: kiểu Nav menu item (rộng 320, tiêu đề, mô tả, icon).
  */
-function NavigationMenuLink({ className, icon, description, children, ...props }: NavigationMenuLinkProps) {
+function NavigationMenuLink({
+  className,
+  icon,
+  description,
+  children,
+  ...props
+}: NavigationMenuLinkProps) {
   const variant = React.useContext(VariantCtx)
   const inContent = React.useContext(InContentCtx)
   if (!inContent) {
@@ -197,7 +230,7 @@ function NavigationMenuLink({ className, icon, description, children, ...props }
     <NavigationMenuPrimitive.Link
       data-slot="navigation-menu-link"
       className={cn(
-        "flex w-80 max-w-full items-start gap-xl rounded-md p-xl text-sm text-primary outline-none transition-colors",
+        "flex w-80 max-w-full items-start gap-xl rounded-md p-xl text-sm text-primary transition-colors outline-none",
         "hover:bg-primary-hover focus-visible:shadow-focus-ring data-active:bg-primary-hover",
         "[&>svg]:size-5 [&>svg]:shrink-0 [&>svg]:text-fg-quaternary hover:[&>svg]:text-fg-quaternary-hover focus-visible:[&>svg]:text-fg-quaternary-hover data-active:[&>svg]:text-fg-quaternary-hover",
         className
@@ -207,7 +240,9 @@ function NavigationMenuLink({ className, icon, description, children, ...props }
       {icon}
       <span className="flex min-w-0 flex-col gap-xs">
         <span className="font-semibold">{children}</span>
-        {description ? <span className="text-tertiary">{description}</span> : null}
+        {description ? (
+          <span className="text-tertiary">{description}</span>
+        ) : null}
       </span>
     </NavigationMenuPrimitive.Link>
   )
@@ -222,4 +257,8 @@ export {
   NavigationMenuTrigger,
   navigationMenuTriggerStyle,
 }
-export type { NavigationMenuLinkProps, NavigationMenuProps, NavigationMenuVariant }
+export type {
+  NavigationMenuLinkProps,
+  NavigationMenuProps,
+  NavigationMenuVariant,
+}

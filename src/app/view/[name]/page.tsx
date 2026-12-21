@@ -232,6 +232,16 @@ import Navbar07 from "@/registry/healing/blocks/navbar-07/page"
 import Navbar08 from "@/registry/healing/blocks/navbar-08/page"
 import Navbar09 from "@/registry/healing/blocks/navbar-09/page"
 import Navbar10 from "@/registry/healing/blocks/navbar-10/page"
+import Navbar11 from "@/registry/healing/blocks/navbar-11/page"
+import Navbar12 from "@/registry/healing/blocks/navbar-12/page"
+import Navbar13 from "@/registry/healing/blocks/navbar-13/page"
+import Navbar14 from "@/registry/healing/blocks/navbar-14/page"
+import Navbar15 from "@/registry/healing/blocks/navbar-15/page"
+import Navbar16 from "@/registry/healing/blocks/navbar-16/page"
+import Navbar17 from "@/registry/healing/blocks/navbar-17/page"
+import Navbar18 from "@/registry/healing/blocks/navbar-18/page"
+import Navbar19 from "@/registry/healing/blocks/navbar-19/page"
+import Navbar20 from "@/registry/healing/blocks/navbar-20/page"
 import Careers01 from "@/registry/healing/blocks/careers-01/page"
 import Content01 from "@/registry/healing/blocks/content-01/page"
 import Content02 from "@/registry/healing/blocks/content-02/page"
@@ -644,6 +654,16 @@ const BLOCK_PAGES: Record<string, React.ComponentType> = {
   "navbar-08": Navbar08,
   "navbar-09": Navbar09,
   "navbar-10": Navbar10,
+  "navbar-11": Navbar11,
+  "navbar-12": Navbar12,
+  "navbar-13": Navbar13,
+  "navbar-14": Navbar14,
+  "navbar-15": Navbar15,
+  "navbar-16": Navbar16,
+  "navbar-17": Navbar17,
+  "navbar-18": Navbar18,
+  "navbar-19": Navbar19,
+  "navbar-20": Navbar20,
   "careers-01": Careers01,
   "content-01": Content01,
   "content-02": Content02,

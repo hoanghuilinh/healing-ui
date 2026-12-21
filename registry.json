@@ -11635,6 +11635,376 @@
       ]
     },
     {
+      "name": "navbar-11",
+      "type": "registry:block",
+      "title": "Navbar 11",
+      "description": "Header website theo Figma Full-width header navigation (2-col-with-sidebar): panel rộng bằng màn hình, hai nhóm mục và khối video Tutorials nền xám; khung menu mobile.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/badge",
+        "@healing/button",
+        "@healing/collapsible",
+        "@healing/featured-icon",
+        "@healing/link",
+        "@healing/navigation-menu"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#navbar-11",
+      "files": [
+        {
+          "path": "registry/healing/blocks/navbar-11/page.tsx",
+          "type": "registry:page",
+          "target": "app/navbar-11/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/navbar-11/components/full-width-panels.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/navbar-02/components/nav-panels.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/navbar-01/components/site-header.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "navbar-12",
+      "type": "registry:block",
+      "title": "Navbar 12",
+      "description": "Header website theo Figma Full-width header navigation (2-col-with-links): panel rộng bằng màn hình, ba nhóm mục và cột link Get started; khung menu mobile.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/badge",
+        "@healing/button",
+        "@healing/collapsible",
+        "@healing/featured-icon",
+        "@healing/link",
+        "@healing/navigation-menu"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#navbar-12",
+      "files": [
+        {
+          "path": "registry/healing/blocks/navbar-12/page.tsx",
+          "type": "registry:page",
+          "target": "app/navbar-12/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/navbar-11/components/full-width-panels.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/navbar-02/components/nav-panels.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/navbar-01/components/site-header.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "navbar-13",
+      "type": "registry:block",
+      "title": "Navbar 13",
+      "description": "Header website theo Figma Full-width header navigation (blog-posts-with-sidebar): panel rộng bằng màn hình, cột Blog categories và lưới 6 bài viết hai cột; khung menu mobile.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/badge",
+        "@healing/button",
+        "@healing/collapsible",
+        "@healing/featured-icon",
+        "@healing/link",
+        "@healing/navigation-menu"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#navbar-13",
+      "files": [
+        {
+          "path": "registry/healing/blocks/navbar-13/page.tsx",
+          "type": "registry:page",
+          "target": "app/navbar-13/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/navbar-11/components/full-width-panels.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/navbar-02/components/nav-panels.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/navbar-01/components/site-header.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "navbar-14",
+      "type": "registry:block",
+      "title": "Navbar 14",
+      "description": "Header website theo Figma Full-width header navigation (4-col-with-footer): panel rộng bằng màn hình, bốn nhóm mục featured icon, chân nền xám có link; khung menu mobile.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/badge",
+        "@healing/button",
+        "@healing/collapsible",
+        "@healing/featured-icon",
+        "@healing/link",
+        "@healing/navigation-menu"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#navbar-14",
+      "files": [
+        {
+          "path": "registry/healing/blocks/navbar-14/page.tsx",
+          "type": "registry:page",
+          "target": "app/navbar-14/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/navbar-11/components/full-width-panels.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/navbar-02/components/nav-panels.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/navbar-01/components/site-header.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "navbar-15",
+      "type": "registry:block",
+      "title": "Navbar 15",
+      "description": "Header website theo Figma Full-width header navigation (blog-posts-with-footer): panel rộng bằng màn hình, lưới 9 bài viết ba cột, chân hai nút; khung menu mobile.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/badge",
+        "@healing/button",
+        "@healing/collapsible",
+        "@healing/featured-icon",
+        "@healing/link",
+        "@healing/navigation-menu"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#navbar-15",
+      "files": [
+        {
+          "path": "registry/healing/blocks/navbar-15/page.tsx",
+          "type": "registry:page",
+          "target": "app/navbar-15/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/navbar-11/components/full-width-panels.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/navbar-02/components/nav-panels.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/navbar-01/components/site-header.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "navbar-16",
+      "type": "registry:block",
+      "title": "Navbar 16",
+      "description": "Header website theo Figma Full-width header navigation (floating-blog-posts-with-footer): panel rộng bằng màn hình, thanh nổi; thẻ panel lưới 9 bài viết, chân hai nút; khung menu mobile.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/badge",
+        "@healing/button",
+        "@healing/collapsible",
+        "@healing/featured-icon",
+        "@healing/link",
+        "@healing/navigation-menu"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#navbar-16",
+      "files": [
+        {
+          "path": "registry/healing/blocks/navbar-16/page.tsx",
+          "type": "registry:page",
+          "target": "app/navbar-16/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/navbar-11/components/full-width-panels.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/navbar-02/components/nav-panels.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/navbar-01/components/site-header.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "navbar-17",
+      "type": "registry:block",
+      "title": "Navbar 17",
+      "description": "Header website theo Figma Full-width header navigation (3-col-with-sidebar): panel rộng bằng màn hình, ba nhóm mục và thẻ cập nhật; khung menu mobile.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/badge",
+        "@healing/button",
+        "@healing/collapsible",
+        "@healing/featured-icon",
+        "@healing/link",
+        "@healing/navigation-menu"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#navbar-17",
+      "files": [
+        {
+          "path": "registry/healing/blocks/navbar-17/page.tsx",
+          "type": "registry:page",
+          "target": "app/navbar-17/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/navbar-11/components/full-width-panels.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/navbar-02/components/nav-panels.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/navbar-01/components/site-header.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "navbar-18",
+      "type": "registry:block",
+      "title": "Navbar 18",
+      "description": "Header website theo Figma Full-width header navigation (4-col-slim-with-footer): panel rộng bằng màn hình, một hàng bốn mục featured icon, chân nền xám có link; khung menu mobile.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/badge",
+        "@healing/button",
+        "@healing/collapsible",
+        "@healing/featured-icon",
+        "@healing/link",
+        "@healing/navigation-menu"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#navbar-18",
+      "files": [
+        {
+          "path": "registry/healing/blocks/navbar-18/page.tsx",
+          "type": "registry:page",
+          "target": "app/navbar-18/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/navbar-11/components/full-width-panels.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/navbar-02/components/nav-panels.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/navbar-01/components/site-header.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "navbar-19",
+      "type": "registry:block",
+      "title": "Navbar 19",
+      "description": "Header website theo Figma Full-width header navigation (floating-4-col-slim-with-footer): panel rộng bằng màn hình, thanh nổi; thẻ panel một hàng bốn mục, chân có link; khung menu mobile.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/badge",
+        "@healing/button",
+        "@healing/collapsible",
+        "@healing/featured-icon",
+        "@healing/link",
+        "@healing/navigation-menu"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#navbar-19",
+      "files": [
+        {
+          "path": "registry/healing/blocks/navbar-19/page.tsx",
+          "type": "registry:page",
+          "target": "app/navbar-19/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/navbar-11/components/full-width-panels.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/navbar-02/components/nav-panels.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/navbar-01/components/site-header.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "navbar-20",
+      "type": "registry:block",
+      "title": "Navbar 20",
+      "description": "Header website theo Figma Full-width header navigation (floating-2-col-with-sidebar): panel rộng bằng màn hình, thanh nổi; thẻ panel hai nhóm mục và khối video, hai nút; khung menu mobile.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/badge",
+        "@healing/button",
+        "@healing/collapsible",
+        "@healing/featured-icon",
+        "@healing/link",
+        "@healing/navigation-menu"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#navbar-20",
+      "files": [
+        {
+          "path": "registry/healing/blocks/navbar-20/page.tsx",
+          "type": "registry:page",
+          "target": "app/navbar-20/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/navbar-11/components/full-width-panels.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/navbar-02/components/nav-panels.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/navbar-01/components/site-header.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "careers-01",
       "type": "registry:block",
       "title": "Careers 01",

@@ -36,6 +36,9 @@ import {
 // 40 (icon 24) mở khung menu ngay dưới header: danh sách mục cao 44 (mục có menu con là Collapsible), đệm trên dưới 20, viền
 // dưới; chân khung đệm 24 16: hai cột link sm gray cách 24, link cách 12; hai nút md rộng đầy cách 12 (Sign up lên trên), cách 32.
 // Nút menu là disclosure (aria-expanded, aria-controls); Esc đóng khung và trả focus về nút.
+// fullWidth (Full-width header navigation, navbar-11 đến 20): panel neo vào cả header, rộng bằng màn hình, sát đáy thanh,
+// không bo góc, không viền, bóng lg (floating: panel tự vẽ thẻ 1240 bo 16 cách thanh 12). Mobile: panel nằm thẳng trong danh
+// sách (không bọc thẻ viền).
 // Logo: logomark tạm (khối brand có AsteriskIcon) và chữ, như footer-01, tới khi có component Logo.
 
 type NavLeaf = {
@@ -132,6 +135,8 @@ type SiteHeaderProps = React.ComponentProps<"header"> & {
   floating?: boolean
   /** Vị trí panel so với mục: start (simple) hoặc center (các type có panel tự dựng). */
   align?: "start" | "center"
+  /** Figma Full-width header navigation: panel rộng bằng header (panel tự đặt bề rộng nội dung 1280). */
+  fullWidth?: boolean
 }
 
 export type { NavEntry, NavLeaf }
@@ -140,10 +145,12 @@ export function SiteHeader({
   nav = NAV,
   floating = false,
   align = "start",
+  fullWidth = false,
   className,
   ...props
 }: SiteHeaderProps) {
   const [open, setOpen] = React.useState(false)
+  const headerRef = React.useRef<HTMLElement>(null)
   const menuId = React.useId()
   const buttonRef = React.useRef<HTMLButtonElement>(null)
 
@@ -161,6 +168,7 @@ export function SiteHeader({
 
   return (
     <header
+      ref={headerRef}
       data-slot="site-header"
       className={cn(
         "relative z-10 bg-primary",
@@ -181,7 +189,15 @@ export function SiteHeader({
           <Logo />
           <NavigationMenu
             variant="website"
-            align={align}
+            align={fullWidth ? "start" : align}
+            {...(fullWidth && {
+              anchor: headerRef,
+              sideOffset: 0,
+              collisionPadding: 0,
+              popupClassName: floating
+                ? "rounded-none border-0 bg-transparent shadow-none"
+                : "rounded-none border-0 shadow-lg",
+            })}
             aria-label="Main"
             className="hidden desktop:flex"
           >
@@ -193,7 +209,12 @@ export function SiteHeader({
                       <NavigationMenuTrigger>
                         {entry.label}
                       </NavigationMenuTrigger>
-                      <NavigationMenuContent className="gap-0 p-0">
+                      <NavigationMenuContent
+                        className={cn(
+                          "gap-0 p-0",
+                          fullWidth && "w-(--anchor-width) max-w-[none]"
+                        )}
+                      >
                         {entry.panel(false)}
                       </NavigationMenuContent>
                     </>
@@ -271,7 +292,9 @@ export function SiteHeader({
                       />
                     </CollapsibleTrigger>
                     <CollapsibleContent>
-                      {entry.panel ? (
+                      {entry.panel && fullWidth ? (
+                        entry.panel(true)
+                      ) : entry.panel ? (
                         <div className="mx-xl mb-xl overflow-hidden rounded-xl border border-secondary bg-primary">
                           {entry.panel(true)}
                         </div>
