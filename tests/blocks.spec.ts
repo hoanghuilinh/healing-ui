@@ -5111,6 +5111,53 @@ test("block content-02 đến 05: chiều cao và đoạn văn đúng Figma", as
   expect(offset).toBe(32)
 })
 
+test("block content-06 đến 08: chiều cao, ảnh và nút đúng Figma", async ({
+  page,
+}) => {
+  // [tên, desktop: cao, [x, đỉnh, rộng, cao] ảnh; mobile: cao, đỉnh ảnh, đỉnh nút primary] theo Figma.
+  const cases: [string, number, number[], number, number, number][] = [
+    ["content-06", 1020, [752, 364, 588, 560], 1302, 998, 342],
+    ["content-07", 864, [752, 96, 588, 640], 1544, 764, 1372],
+    ["content-08", 846, [752, 96, 588, 654], 1200, 896, 740],
+  ]
+  const measure = () =>
+    page.evaluate(() => {
+      const s = document.querySelector("section")!.getBoundingClientRect()
+      const image = [
+        ...document.querySelectorAll("[aria-hidden=true].bg-tertiary, figure"),
+      ]
+        .map((e) => e.getBoundingClientRect())
+        .find((r) => r.width > 0)!
+      const buttons = [...document.querySelectorAll("section a")]
+        .map((e) => e.getBoundingClientRect())
+        .filter((r) => r.width > 0)
+      return {
+        height: Math.round(s.height),
+        image: [image.x, image.y - s.y, image.width, image.height].map(
+          Math.round
+        ),
+        primaryTop: Math.round(Math.min(...buttons.map((r) => r.y)) - s.y),
+      }
+    })
+  for (const [name, h, image, mh, mImage, mButton] of cases) {
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.goto(`/view/${name}`)
+    const d = await measure()
+    expect([name, d.height, d.image]).toEqual([name, h, image])
+    await page.setViewportSize({ width: 393, height: 812 })
+    const m = await measure()
+    expect([name, m.height, m.image[1], m.primaryTop]).toEqual([
+      name,
+      mh,
+      mImage,
+      mButton,
+    ])
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth)
+    ).toBe(393)
+  }
+})
+
 test("block faq-02: mục đang mở có nền, mục đóng không nền", async ({
   page,
 }) => {

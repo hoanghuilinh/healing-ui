@@ -11240,6 +11240,75 @@
       ]
     },
     {
+      "name": "content-06",
+      "type": "registry:block",
+      "title": "Content 06",
+      "description": "Section nội dung theo Figma Content section (split-image-01): đầu mục và nút bên trên, bài viết trái, ảnh phải.",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#content-06",
+      "files": [
+        {
+          "path": "registry/healing/blocks/content-06/page.tsx",
+          "type": "registry:page",
+          "target": "app/content-06/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/content-06/components/content-split-image.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "content-07",
+      "type": "registry:block",
+      "title": "Content 07",
+      "description": "Section nội dung theo Figma Content section (split-image-02): bài viết có đường kẻ và hai nút bên trái, ảnh có thẻ tên ở đáy bên phải.",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#content-07",
+      "files": [
+        {
+          "path": "registry/healing/blocks/content-07/page.tsx",
+          "type": "registry:page",
+          "target": "app/content-07/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/content-06/components/content-split-image.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "content-08",
+      "type": "registry:block",
+      "title": "Content 08",
+      "description": "Section nội dung theo Figma Content section (split-image-03): đầu mục, bài viết, hai nút căn giữa dọc bên trái, ảnh cao bên phải.",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#content-08",
+      "files": [
+        {
+          "path": "registry/healing/blocks/content-08/page.tsx",
+          "type": "registry:page",
+          "target": "app/content-08/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/content-06/components/content-split-image.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "pricing-02",
       "type": "registry:block",
       "title": "Pricing 02",
