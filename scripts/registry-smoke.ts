@@ -215,6 +215,10 @@ const SAMPLES: Record<string, { name: string; jsx: string }> = {
     name: "List, ListItem, ListItemContent, ListItemTitle",
     jsx: '<List><ListItem render={<a href="#" />}><ListItemContent><ListItemTitle>Mục</ListItemTitle></ListItemContent></ListItem></List>',
   },
+  "tab-bar": {
+    name: "TabBar, TabBarItem",
+    jsx: '<TabBar aria-label="Main"><TabBarItem href="#" icon={<span />} label="Home" selected /></TabBar>',
+  },
   "video-player": {
     name: "VideoPlayer",
     jsx: '<VideoPlayer label="Video" src="/video.webm" size="sm" />',
