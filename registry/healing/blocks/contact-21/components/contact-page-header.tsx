@@ -6,7 +6,9 @@ import { ContactChannels } from "@/registry/healing/blocks/contact-03/components
 import { ContactCardGrid } from "@/registry/healing/blocks/contact-06/components/contact-cards"
 import { ContactServicesForm } from "@/registry/healing/blocks/contact-10/components/contact-split-form"
 import { MapMockup } from "@/registry/healing/blocks/contact-14/components/contact-channels-map"
+import { ContactWorldMapBody } from "@/registry/healing/blocks/contact-20/components/contact-world-map"
 import { Link } from "@/registry/healing/ui/link"
+import { LocationIcon } from "@healing-icons/react"
 import { HeaderSection } from "@/registry/healing/blocks/header-03/components/header-section"
 
 // Block contact-21 đến 23 (Figma Contact page header 1457:244929): đầu trang Liên hệ = Header section (h1, actions none) và phần
@@ -21,6 +23,11 @@ import { HeaderSection } from "@/registry/healing/blocks/header-03/components/he
 // tiêu đề Display md, mô tả Text xl cách 20.
 // form-and-image-02: ảnh tràn mép nửa trái; nửa phải đệm 96, khối 448 giữa; tiêu đề Display lg, mô tả có link email cách 24;
 // form có nhóm Services như contact-10 (Figma mobile bỏ Services; code giữ ở mọi cỡ, FB-131).
+// Block contact-27, 28 (map-01, map-02): Header center và phần dưới cách 64 (mobile 48).
+// map-01: bản đồ cao 400 (mobile 320) là ô role img như contact-14, ba địa điểm (.Contact text icon-top-centered): icon vị trí 24
+// fg-brand-primary, tên Text lg Semibold, mô tả Text md cách 4, link md; các phần cách 16 (mobile 12); 3 cột cách 32, mobile xếp dọc
+// cách 40. Figma để link địa điểm là hi@company.com, code giữ như vậy.
+// map-02: bản đồ chấm có ghim văn phòng (chỉ từ desktop) và ba kênh chữ giữa như contact-20.
 // form-and-map: nửa trái như form-and-image-02 (khối giữa theo chiều dọc, cao tối thiểu 960), bản đồ tràn mép nửa phải.
 
 export type ContactPageHeaderType =
@@ -30,6 +37,8 @@ export type ContactPageHeaderType =
   | "form-and-image-01"
   | "form-and-image-02"
   | "form-and-map"
+  | "map-01"
+  | "map-02"
 
 type SplitType = "form-and-image-01" | "form-and-image-02" | "form-and-map"
 
@@ -56,12 +65,39 @@ const HEADER: Record<
     title: "Get in touch",
     description: "We’d love to hear from you. Please fill out this form.",
   },
+  "map-01": {
+    alignment: "center",
+    title: "Our locations",
+    description: "Come visit our friendly team at one of our offices.",
+  },
+  "map-02": {
+    alignment: "center",
+    title: "We’d love to hear from you",
+    description: "We have offices and teams all around the world.",
+  },
 }
 
-function Body({ children }: { children: React.ReactNode }) {
+const LOCATIONS = [
+  { title: "Retail store", description: "Mon-Sat 9am to 5pm." },
+  { title: "Showroom", description: "Mon-Fri 9am to 5pm." },
+  { title: "Head office", description: "Mon-Fri 9am to 5pm." },
+]
+
+function Body({
+  className,
+  children,
+}: {
+  className?: string
+  children: React.ReactNode
+}) {
   return (
     <div className="bg-primary pb-8xl tablet:pb-10xl">
-      <div className="mx-auto w-full max-w-[1280px] px-2xl tablet:px-3xl">
+      <div
+        className={cn(
+          "mx-auto w-full max-w-[1280px] px-2xl tablet:px-3xl",
+          className
+        )}
+      >
         {children}
       </div>
     </div>
@@ -207,6 +243,43 @@ export function ContactPageHeader({
       {type === "simple-links-02" && (
         <Body>
           <ContactCardGrid />
+        </Body>
+      )}
+      {type === "map-01" && (
+        <Body className="flex flex-col gap-7xl tablet:gap-8xl">
+          <MapMockup
+            label="Map showing our locations"
+            className="h-[320px] w-full tablet:h-[400px]"
+          />
+          <ul className="grid gap-6xl text-center tablet:grid-cols-3 tablet:gap-5xl">
+            {LOCATIONS.map((location) => (
+              <li
+                key={location.title}
+                className="flex flex-col items-center gap-xl tablet:gap-2xl"
+              >
+                <LocationIcon
+                  aria-hidden
+                  className="size-6 text-fg-brand-primary"
+                />
+                <div className="flex flex-col gap-xs">
+                  <h2 className="text-lg font-semibold text-primary">
+                    {location.title}
+                  </h2>
+                  <p className="text-md text-tertiary">
+                    {location.description}
+                  </p>
+                </div>
+                <Link size="md" hierarchy="color" href="mailto:hi@company.com">
+                  hi@company.com
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </Body>
+      )}
+      {type === "map-02" && (
+        <Body className="flex flex-col gap-7xl tablet:gap-8xl">
+          <ContactWorldMapBody />
         </Body>
       )}
       {type === "simple-form" && (

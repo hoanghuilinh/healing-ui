@@ -5297,6 +5297,37 @@ test("block contact-24 đến 26: đầu trang Liên hệ hai nửa đúng Figma
   }
 })
 
+test("block contact-27, 28: đầu trang Liên hệ có bản đồ đúng Figma", async ({
+  page,
+}) => {
+  // [tên, desktop: [header, phần dưới], [x, đỉnh, rộng, cao] bản đồ; mobile: [header, phần dưới]] theo Figma.
+  const cases: [string, number[], number[], number[]][] = [
+    ["contact-27", [342, 696], [100, 342, 1240, 400], [276, 896]],
+    ["contact-28", [342, 748], [208, 342, 1024, 488], [320, 432]],
+  ]
+  const measure = () =>
+    page.evaluate(() => {
+      const s = document.querySelector('[data-slot="contact-page-header"]')!
+      const sr = s.getBoundingClientRect()
+      const m = s
+        .querySelector('[role="img"], [role="group"]')!
+        .getBoundingClientRect()
+      return {
+        parts: [...s.children].map((c) =>
+          Math.round(c.getBoundingClientRect().height)
+        ),
+        map: [m.x, m.y - sr.y, m.width, m.height].map(Math.round),
+      }
+    })
+  for (const [name, parts, map, mobile] of cases) {
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.goto(`/view/${name}`)
+    expect([name, await measure()]).toEqual([name, { parts, map }])
+    await page.setViewportSize({ width: 393, height: 812 })
+    expect([name, (await measure()).parts]).toEqual([name, mobile])
+  }
+})
+
 test("block faq-02: mục đang mở có nền, mục đóng không nền", async ({
   page,
 }) => {

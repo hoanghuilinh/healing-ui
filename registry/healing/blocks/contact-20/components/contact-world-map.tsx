@@ -181,62 +181,77 @@ export function ContactWorldMap({
           </div>
           <p className="text-lg text-tertiary tablet:text-xl">{description}</p>
         </div>
-        <div
-          role="group"
-          aria-label="Office locations"
-          className="relative mx-auto hidden h-[488px] w-[1024px] desktop:block"
-        >
-          <WorldDots />
-          {offices.map((office) => (
-            <Tooltip key={office.city}>
-              <TooltipTrigger
-                render={
-                  <button
-                    type="button"
-                    aria-label={office.city}
-                    style={{ left: office.x - 20, top: office.y - 20 }}
-                    className="group/pin absolute flex size-10 cursor-pointer items-center justify-center rounded-full outline-none focus-visible:shadow-focus-ring"
-                  />
-                }
-              >
-                <span
-                  aria-hidden
-                  className="absolute size-12 rounded-full bg-fg-brand-secondary/10 transition-transform group-hover/pin:scale-110"
-                />
-                <span
-                  aria-hidden
-                  className="absolute size-7 rounded-full bg-fg-brand-secondary/20"
-                />
-                <span
-                  aria-hidden
-                  className="relative size-2 rounded-full bg-fg-brand-secondary"
-                />
-              </TooltipTrigger>
-              <TooltipContent variant="stroke" description={office.address}>
-                {office.city}
-              </TooltipContent>
-            </Tooltip>
-          ))}
-        </div>
-        <ul className="grid gap-6xl tablet:grid-cols-3 tablet:gap-5xl">
-          {channels.map((channel) => (
-            <li
-              key={channel.title}
-              className="flex flex-col items-center gap-2xl text-center tablet:gap-3xl"
-            >
-              <div className="flex flex-col gap-xs">
-                <h3 className="text-lg font-semibold text-primary">
-                  {channel.title}
-                </h3>
-                <p className="text-md text-tertiary">{channel.description}</p>
-              </div>
-              <Link size="md" hierarchy="color" href={channel.href}>
-                {channel.action}
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <ContactWorldMapBody offices={offices} channels={channels} />
       </div>
     </section>
+  )
+}
+
+/** Bản đồ chấm có ghim văn phòng (chỉ từ desktop) và ba kênh liên hệ chữ giữa (.Contact text text-only-center-aligned). */
+export function ContactWorldMapBody({
+  offices = OFFICES,
+  channels = CHANNELS,
+}: {
+  offices?: Office[]
+  channels?: Channel[]
+}) {
+  return (
+    <>
+      <div
+        role="group"
+        aria-label="Office locations"
+        className="relative mx-auto hidden h-[488px] w-[1024px] desktop:block"
+      >
+        <WorldDots />
+        {offices.map((office) => (
+          <Tooltip key={office.city}>
+            <TooltipTrigger
+              render={
+                <button
+                  type="button"
+                  aria-label={office.city}
+                  style={{ left: office.x - 20, top: office.y - 20 }}
+                  className="group/pin absolute flex size-10 cursor-pointer items-center justify-center rounded-full outline-none focus-visible:shadow-focus-ring"
+                />
+              }
+            >
+              <span
+                aria-hidden
+                className="absolute size-12 rounded-full bg-fg-brand-secondary/10 transition-transform group-hover/pin:scale-110"
+              />
+              <span
+                aria-hidden
+                className="absolute size-7 rounded-full bg-fg-brand-secondary/20"
+              />
+              <span
+                aria-hidden
+                className="relative size-2 rounded-full bg-fg-brand-secondary"
+              />
+            </TooltipTrigger>
+            <TooltipContent variant="stroke" description={office.address}>
+              {office.city}
+            </TooltipContent>
+          </Tooltip>
+        ))}
+      </div>
+      <ul className="grid gap-6xl tablet:grid-cols-3 tablet:gap-5xl">
+        {channels.map((channel) => (
+          <li
+            key={channel.title}
+            className="flex flex-col items-center gap-2xl text-center tablet:gap-3xl"
+          >
+            <div className="flex flex-col gap-xs">
+              <h3 className="text-lg font-semibold text-primary">
+                {channel.title}
+              </h3>
+              <p className="text-md text-tertiary">{channel.description}</p>
+            </div>
+            <Link size="md" hierarchy="color" href={channel.href}>
+              {channel.action}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </>
   )
 }
