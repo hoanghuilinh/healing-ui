@@ -4034,6 +4034,42 @@ test("block features-35 đến 38: chiều cao Figma desktop và mobile, hình t
   ).toHaveCount(2)
 })
 
+test("block features-39 đến 42: chiều cao Figma desktop và mobile, iPhone 244 thu nhỏ, màn hình tràn mép dưới", async ({
+  page,
+}) => {
+  const cases: [string, number[], number[]][] = [
+    ["features-39", [1544], [1378]],
+    ["features-40", [1286], [1508]],
+    ["features-41", [880], [642]],
+    ["features-42", [880], [640]],
+  ]
+  for (const [name, desk, mob] of cases) {
+    expect(await sectionHeights(page, name, 1440)).toEqual(desk)
+    expect(await sectionHeights(page, name, 393)).toEqual(mob)
+  }
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto("/view/features-40")
+  const phone = page
+    .locator('[data-slot="iphone-mockup"]')
+    .filter({ visible: true })
+  await expect(phone).toHaveCount(1)
+  const box = await phone.boundingBox()
+  expect(Math.round(box!.width)).toBe(244)
+  await expect(page.getByRole("link", { name: /Learn more/ })).toHaveCount(3)
+  for (const name of ["features-41", "features-42"]) {
+    await page.goto(`/view/${name}`)
+    const section = await page.locator("section").first().boundingBox()
+    const screen = await page
+      .locator('[data-slot="screen-mockup"] > div')
+      .first()
+      .boundingBox()
+    // Màn hình cao hơn phần lộ ra: đáy màn hình vượt đáy section (bị cắt).
+    expect(screen!.y + screen!.height).toBeGreaterThan(
+      section!.y + section!.height
+    )
+  }
+})
+
 test("block faq-02: mục đang mở có nền, mục đóng không nền", async ({
   page,
 }) => {

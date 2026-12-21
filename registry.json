@@ -6059,6 +6059,146 @@
       ]
     },
     {
+      "name": "features-39",
+      "type": "registry:block",
+      "title": "Features 39",
+      "description": "Section tính năng theo Figma Features section (center-mockup-01): chữ đầu căn giữa có Badge chấm, màn hình lớn Modern screen mockup, 3 tính năng căn giữa có Learn more.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/badge",
+        "@healing/featured-icon",
+        "@healing/link"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#features-39",
+      "files": [
+        {
+          "path": "registry/healing/blocks/features-39/page.tsx",
+          "type": "registry:page",
+          "target": "app/features-39/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/features-39/components/features-center-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-39/components/screen-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-39/components/desktop-dashboard.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-39/components/iphone-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-39/components/mockup-dashboard.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "features-40",
+      "type": "registry:block",
+      "title": "Features 40",
+      "description": "Section tính năng theo Figma Features section (center-mockup-02): chữ đầu căn giữa có Badge, màn hình 3:2 và iPhone đè lên (mobile iPhone trên mảng nền), 3 tính năng căn giữa có Learn more.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/badge",
+        "@healing/featured-icon",
+        "@healing/link"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#features-40",
+      "files": [
+        {
+          "path": "registry/healing/blocks/features-40/page.tsx",
+          "type": "registry:page",
+          "target": "app/features-40/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/features-40/components/features-center-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-40/components/screen-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-40/components/desktop-dashboard.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-40/components/iphone-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-40/components/mockup-dashboard.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "features-41",
+      "type": "registry:block",
+      "title": "Features 41",
+      "description": "Section tính năng theo Figma Features section (large-screen-mockup-01): chữ đầu căn giữa, Modern screen mockup lớn tràn mép dưới section.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": ["@healing/utils", "@healing/tokens"],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#features-41",
+      "files": [
+        {
+          "path": "registry/healing/blocks/features-41/page.tsx",
+          "type": "registry:page",
+          "target": "app/features-41/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/features-41/components/features-large-screen.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-41/components/screen-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-41/components/desktop-dashboard.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "features-42",
+      "type": "registry:block",
+      "title": "Features 42",
+      "description": "Section tính năng theo Figma Features section (large-screen-mockup-02): chữ đầu căn giữa, Screen mockup 3:2 lớn không bóng tràn mép dưới section.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": ["@healing/utils", "@healing/tokens"],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#features-42",
+      "files": [
+        {
+          "path": "registry/healing/blocks/features-42/page.tsx",
+          "type": "registry:page",
+          "target": "app/features-42/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/features-42/components/features-large-screen.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-42/components/screen-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-42/components/desktop-dashboard.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "pricing-01",
       "type": "registry:block",
       "title": "Pricing 01",

@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 21/12/2026
 
+- **Blocks**: `features-39` đến `features-42` (Features section center-mockup-01, 02 và large-screen-mockup-01, 02: chữ căn giữa có Badge, màn hình lớn hoặc màn hình 3:2 kèm iPhone, 3 tính năng căn giữa có Learn more; hoặc một màn hình lớn tràn mép dưới). Hoàn tất 42 type của Features section
 - **Blocks**: `features-35` đến `features-38` (Features section tabs-mockup-09 đến 12: tab dọc có Learn more, hình là hai iPhone so le hoặc ba kiểu thẻ ngân hàng). `FeaturesTabsSide` thêm prop `media`; sân khấu thẻ tách thành `CreditCardStage` dùng chung (features-23 đến 25 dùng lại, không đổi giao diện)
 - **Blocks**: `features-31` đến `features-34` (Features section tabs-mockup-05 đến 08: 3 tab dọc có vạch trái và Link Learn more, hình bên phải là mockup màn hình trên ô xám, màn hình kèm mockup điện thoại, laptop, màn hình lớn tràn mép)
 - **Blocks**: `features-27` đến `features-30` (Features section tabs-mockup-01 đến 04: hình phía trên, 3 tab tính năng có vạch chỉ báo dùng Base UI Tabs; hình là mockup màn hình, hai iPhone, một iPhone, iPhone trên nền vòm kèm thông báo kính mờ)
