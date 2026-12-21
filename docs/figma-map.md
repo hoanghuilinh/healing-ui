@@ -868,7 +868,7 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
-| 8 | Email template | [1387:210037](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1387-210037) | registry/healing/blocks/email-template-01, 03 đến 05 (block) | Có | Có | Một phần | Planned | simple-welcome-01, simple-verification, simple-invite, simple-welcome-02 là email-template-01, 03, 04, 05 (EmailTemplate, bản xem trước trên web; nhóm Email mới ở trang Blocks); logo tạm như navbar-01; mã xác minh là ô tĩnh; logo Instagram vẽ tại chỗ; dấu gạch ngang dài trong chữ mẫu bỏ (FB-132); image-welcome, video-welcome-01 đến 03, mockup-01, 02 làm dần |
+| 8 | Email template | [1387:210037](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1387-210037) | registry/healing/blocks/email-template-01 đến 07, 09 (block) | Có | Có | Một phần | Planned | simple-welcome-01, image-welcome, simple-verification, simple-invite, simple-welcome-02, video-welcome-01, 02, 03 là email-template-01 đến 07, 09 (EmailTemplate; video là VideoPlayer md, nút tải app như footer-07; email-template-06 chân thấp 20; bản xem trước trên web; nhóm Email mới ở trang Blocks); logo tạm như navbar-01; mã xác minh là ô tĩnh; logo Instagram vẽ tại chỗ; dấu gạch ngang dài trong chữ mẫu bỏ (FB-132); mockup-01, 02 (email-template-08, 10) làm dần |
 
 ### Trang App shell ([19135:9224](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=19135-9224))
 

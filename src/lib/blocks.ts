@@ -4704,6 +4704,7 @@ export const BLOCKS: readonly Block[] = [
     files: [
       "registry/healing/blocks/email-template-01/page.tsx",
       "registry/healing/blocks/email-template-01/components/email-template.tsx",
+      "registry/healing/blocks/footer-07/components/footer-app-links.tsx",
     ],
   },
   {
@@ -4716,6 +4717,7 @@ export const BLOCKS: readonly Block[] = [
     files: [
       "registry/healing/blocks/email-template-03/page.tsx",
       "registry/healing/blocks/email-template-01/components/email-template.tsx",
+      "registry/healing/blocks/footer-07/components/footer-app-links.tsx",
     ],
   },
   {
@@ -4728,6 +4730,7 @@ export const BLOCKS: readonly Block[] = [
     files: [
       "registry/healing/blocks/email-template-04/page.tsx",
       "registry/healing/blocks/email-template-01/components/email-template.tsx",
+      "registry/healing/blocks/footer-07/components/footer-app-links.tsx",
     ],
   },
   {
@@ -4740,6 +4743,59 @@ export const BLOCKS: readonly Block[] = [
     files: [
       "registry/healing/blocks/email-template-05/page.tsx",
       "registry/healing/blocks/email-template-01/components/email-template.tsx",
+      "registry/healing/blocks/footer-07/components/footer-app-links.tsx",
+    ],
+  },
+  {
+    name: "email-template-02",
+    title: "Email template 02",
+    description:
+      "Email mẫu rộng 640 (image-welcome): chào mừng có ảnh, tiêu đề và nút Log in.",
+    category: "email",
+    figma: "1387:207941",
+    files: [
+      "registry/healing/blocks/email-template-02/page.tsx",
+      "registry/healing/blocks/email-template-01/components/email-template.tsx",
+      "registry/healing/blocks/footer-07/components/footer-app-links.tsx",
+    ],
+  },
+  {
+    name: "email-template-06",
+    title: "Email template 06",
+    description:
+      "Email mẫu rộng 640 (video-welcome-01): chào mừng có video, đầu logo giữa, chân có nút tải app.",
+    category: "email",
+    figma: "1387:207942",
+    files: [
+      "registry/healing/blocks/email-template-06/page.tsx",
+      "registry/healing/blocks/email-template-01/components/email-template.tsx",
+      "registry/healing/blocks/footer-07/components/footer-app-links.tsx",
+    ],
+  },
+  {
+    name: "email-template-07",
+    title: "Email template 07",
+    description:
+      "Email mẫu rộng 640 (video-welcome-02): video hướng dẫn, đầu có Log in và mạng xã hội, nút Watch video.",
+    category: "email",
+    figma: "1387:207943",
+    files: [
+      "registry/healing/blocks/email-template-07/page.tsx",
+      "registry/healing/blocks/email-template-01/components/email-template.tsx",
+      "registry/healing/blocks/footer-07/components/footer-app-links.tsx",
+    ],
+  },
+  {
+    name: "email-template-09",
+    title: "Email template 09",
+    description:
+      "Email mẫu rộng 640 (video-welcome-03): video ở đầu, tiêu đề, hai nút, chân có vạch ngăn.",
+    category: "email",
+    figma: "1387:207945",
+    files: [
+      "registry/healing/blocks/email-template-09/page.tsx",
+      "registry/healing/blocks/email-template-01/components/email-template.tsx",
+      "registry/healing/blocks/footer-07/components/footer-app-links.tsx",
     ],
   },
 ]

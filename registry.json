@@ -13218,7 +13218,8 @@
         "@healing/utils",
         "@healing/tokens",
         "@healing/button",
-        "@healing/social-button"
+        "@healing/social-button",
+        "@healing/video-player"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/blocks#email-template-01",
       "files": [
@@ -13229,6 +13230,40 @@
         },
         {
           "path": "registry/healing/blocks/email-template-01/components/email-template.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/footer-07/components/footer-app-links.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "email-template-02",
+      "type": "registry:block",
+      "title": "Email template 02",
+      "description": "Email mẫu theo Figma Email template (image-welcome): chào mừng có ảnh, tiêu đề và nút Log in.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/social-button",
+        "@healing/video-player"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#email-template-02",
+      "files": [
+        {
+          "path": "registry/healing/blocks/email-template-02/page.tsx",
+          "type": "registry:page",
+          "target": "app/email-template-02/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/email-template-01/components/email-template.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/footer-07/components/footer-app-links.tsx",
           "type": "registry:component"
         }
       ]
@@ -13243,7 +13278,8 @@
         "@healing/utils",
         "@healing/tokens",
         "@healing/button",
-        "@healing/social-button"
+        "@healing/social-button",
+        "@healing/video-player"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/blocks#email-template-03",
       "files": [
@@ -13254,6 +13290,10 @@
         },
         {
           "path": "registry/healing/blocks/email-template-01/components/email-template.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/footer-07/components/footer-app-links.tsx",
           "type": "registry:component"
         }
       ]
@@ -13268,7 +13308,8 @@
         "@healing/utils",
         "@healing/tokens",
         "@healing/button",
-        "@healing/social-button"
+        "@healing/social-button",
+        "@healing/video-player"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/blocks#email-template-04",
       "files": [
@@ -13279,6 +13320,10 @@
         },
         {
           "path": "registry/healing/blocks/email-template-01/components/email-template.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/footer-07/components/footer-app-links.tsx",
           "type": "registry:component"
         }
       ]
@@ -13293,7 +13338,8 @@
         "@healing/utils",
         "@healing/tokens",
         "@healing/button",
-        "@healing/social-button"
+        "@healing/social-button",
+        "@healing/video-player"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/blocks#email-template-05",
       "files": [
@@ -13304,6 +13350,100 @@
         },
         {
           "path": "registry/healing/blocks/email-template-01/components/email-template.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/footer-07/components/footer-app-links.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "email-template-06",
+      "type": "registry:block",
+      "title": "Email template 06",
+      "description": "Email mẫu theo Figma Email template (video-welcome-01): chào mừng có video, đầu logo giữa, chân có nút tải app.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/social-button",
+        "@healing/video-player"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#email-template-06",
+      "files": [
+        {
+          "path": "registry/healing/blocks/email-template-06/page.tsx",
+          "type": "registry:page",
+          "target": "app/email-template-06/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/email-template-01/components/email-template.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/footer-07/components/footer-app-links.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "email-template-07",
+      "type": "registry:block",
+      "title": "Email template 07",
+      "description": "Email mẫu theo Figma Email template (video-welcome-02): video hướng dẫn, đầu có Log in và mạng xã hội, nút Watch video.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/social-button",
+        "@healing/video-player"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#email-template-07",
+      "files": [
+        {
+          "path": "registry/healing/blocks/email-template-07/page.tsx",
+          "type": "registry:page",
+          "target": "app/email-template-07/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/email-template-01/components/email-template.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/footer-07/components/footer-app-links.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "email-template-09",
+      "type": "registry:block",
+      "title": "Email template 09",
+      "description": "Email mẫu theo Figma Email template (video-welcome-03): video ở đầu, tiêu đề, hai nút, chân có vạch ngăn.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/social-button",
+        "@healing/video-player"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#email-template-09",
+      "files": [
+        {
+          "path": "registry/healing/blocks/email-template-09/page.tsx",
+          "type": "registry:page",
+          "target": "app/email-template-09/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/email-template-01/components/email-template.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/footer-07/components/footer-app-links.tsx",
           "type": "registry:component"
         }
       ]

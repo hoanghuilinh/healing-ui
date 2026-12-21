@@ -2,8 +2,10 @@ import * as React from "react"
 import { AsteriskIcon } from "@healing-icons/react"
 
 import { cn } from "@/registry/healing/lib/utils"
+import { StoreBadge } from "@/registry/healing/blocks/footer-07/components/footer-app-links"
 import { Button } from "@/registry/healing/ui/button"
 import { SocialLogo } from "@/registry/healing/ui/social-button"
+import { VideoPlayer } from "@/registry/healing/ui/video-player"
 
 // Block email-template-01, 03, 04, 05 (Figma Email template 1387:210037, type simple-welcome-01, simple-verification, simple-invite,
 // simple-welcome-02): email mẫu rộng 640, đệm 32, nền bg-primary. Đây là bản xem trước trên web (bố cục, chữ, token); gửi email thật
@@ -13,13 +15,22 @@ import { SocialLogo } from "@/registry/healing/ui/social-button"
 // chữ Text md text-tertiary, nút md primary.
 // Chân (.Email template footer left-aligned): đệm 32 24, chữ Text sm text-tertiary có link gạch chân text-brand-secondary, cách 48
 // hàng logo (logomark 24) và ba logo mạng xã hội 20 xám cách 16.
+// Block email-template-02, 06, 07, 09 (image-welcome, video-welcome-01, 02, 03): ảnh 528x320 là ô nền, video là Video player md
+// (bản xem trước; email thật thay bằng ảnh có nút phát dẫn tới trang video). Tiêu đề Display xs (24) Semibold, chữ Text lg cách 16.
+// Đầu center-aligned: logo giữa; left-aligned có link: "Log in" Text md Semibold và ba logo mạng xã hội cách 24, cùng hàng logo.
+// Chân center-aligned có actions: "Download the app" Text md Semibold, mô tả Text sm, hai nút tải app (như footer-07) cách 24, ba logo
+// mạng xã hội, chữ cam kết và bản quyền; center-aligned-divider: vạch trên, chữ, bốn link Text sm cách 16, bản quyền. Chữ giữa.
 // Figma có dấu gạch ngang dài trong chữ mẫu (giữa "fun" và "welcome", trước "The team"): code dùng dấu phẩy và bỏ dấu (FB-132).
 
 export type EmailTemplateType =
   | "simple-welcome-01"
+  | "image-welcome"
   | "simple-verification"
   | "simple-invite"
   | "simple-welcome-02"
+  | "video-welcome-01"
+  | "video-welcome-02"
+  | "video-welcome-03"
 
 // Logo Instagram chưa có trong social-logos.ts nên vẽ tại đây (Figma Social icon instagram grayscale).
 const INSTAGRAM = [
@@ -59,7 +70,69 @@ function EmailLogo({ small = false }: { small?: boolean }) {
   )
 }
 
-function EmailHeader({ links = false }: { links?: boolean }) {
+function SocialLinks({ className }: { className?: string }) {
+  return (
+    <ul className={cn("flex gap-2xl text-fg-quaternary", className)}>
+      {(["x", "facebook"] as const).map((social) => (
+        <li key={social} className="flex">
+          <a
+            href={`#${social}`}
+            aria-label={social === "x" ? "X" : "Facebook"}
+            className="flex size-5 rounded-xs outline-none focus-visible:shadow-focus-ring"
+          >
+            <SocialLogo social={social} variant="mono" />
+          </a>
+        </li>
+      ))}
+      <li className="flex">
+        <a
+          href="#instagram"
+          aria-label="Instagram"
+          className="flex size-5 rounded-xs outline-none focus-visible:shadow-focus-ring"
+        >
+          <svg
+            viewBox="0 0 20 20"
+            aria-hidden="true"
+            focusable="false"
+            className="size-5"
+          >
+            {INSTAGRAM.map((d) => (
+              <path key={d.slice(0, 12)} d={d} fill="currentColor" />
+            ))}
+          </svg>
+        </a>
+      </li>
+    </ul>
+  )
+}
+
+type HeaderVariant = "left" | "left-links" | "left-social" | "center"
+
+function EmailHeader({ variant }: { variant: HeaderVariant }) {
+  if (variant === "center") {
+    return (
+      <header className="flex justify-center p-4xl">
+        <EmailLogo />
+      </header>
+    )
+  }
+  if (variant === "left-social") {
+    return (
+      <header className="flex items-center justify-between gap-4xl p-4xl">
+        <EmailLogo />
+        <div className="flex items-center gap-4xl">
+          <a
+            href="#login"
+            className="rounded-xs text-md font-semibold text-primary outline-none focus-visible:shadow-focus-ring"
+          >
+            Log in
+          </a>
+          <SocialLinks />
+        </div>
+      </header>
+    )
+  }
+  const links = variant === "left-links"
   return (
     <header className="flex flex-col gap-5xl p-4xl">
       <EmailLogo />
@@ -83,7 +156,87 @@ function EmailHeader({ links = false }: { links?: boolean }) {
   )
 }
 
-function EmailFooter() {
+type FooterVariant = "left" | "center-app" | "center-divider"
+
+const UNSUBSCRIBE = (
+  <>
+    If you’d prefer to not receive these emails, please{" "}
+    <a href="#unsubscribe" className={cn(LINK, "text-brand-secondary")}>
+      unsubscribe
+    </a>
+    .
+  </>
+)
+
+function EmailFooter({ variant }: { variant: FooterVariant }) {
+  if (variant === "center-app") {
+    return (
+      <footer className="flex flex-col items-center gap-5xl px-4xl py-5xl text-center">
+        <div className="flex flex-col items-center gap-4xl">
+          <div className="flex flex-col gap-md">
+            <p className="text-md font-semibold text-primary">
+              Download the app
+            </p>
+            <p className="text-sm text-tertiary">
+              Get the most of Healing UI by installing our new mobile app.
+            </p>
+          </div>
+          <div className="flex gap-xl">
+            <StoreBadge
+              store={{
+                logo: "apple",
+                small: "Download on the",
+                big: "App Store",
+                href: "#app-store",
+              }}
+            />
+            <StoreBadge
+              store={{
+                logo: "google",
+                small: "Get it on",
+                big: "Google Play",
+                href: "#google-play",
+              }}
+            />
+          </div>
+        </div>
+        <SocialLinks />
+        <p className="text-sm text-tertiary">
+          Healing UI is committed to sustainable building. This email was sent
+          with 200% carbon offset. {UNSUBSCRIBE}
+          <br />© 2026 Healing UI 100 Smith Street, Melbourne VIC 3000
+        </p>
+      </footer>
+    )
+  }
+  if (variant === "center-divider") {
+    return (
+      <footer className="flex flex-col items-center gap-5xl px-4xl py-5xl text-center text-sm text-tertiary">
+        <hr className="-mb-px w-full border-t border-secondary" />
+        <p>
+          You’re receiving this email because you subscribed to receive
+          marketing emails. {UNSUBSCRIBE}
+        </p>
+        <ul className="flex gap-2xl">
+          {["Terms", "Privacy", "Cookies", "Contact us"].map((label) => (
+            <li key={label} className="flex">
+              <a
+                href={`#${label.toLowerCase().replace(/\s+/g, "-")}`}
+                className="rounded-xs outline-none focus-visible:shadow-focus-ring"
+              >
+                {label}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <p>
+          © 2026 Healing UI
+          <br />
+          100 Smith Street, Melbourne VIC 3000
+        </p>
+      </footer>
+    )
+  }
   return (
     <footer className="flex flex-col gap-7xl px-4xl py-5xl">
       <p className="text-sm text-tertiary">
@@ -107,44 +260,7 @@ function EmailFooter() {
       </p>
       <div className="flex items-center justify-between gap-7xl">
         <EmailLogo small />
-        <ul className="flex gap-2xl text-fg-quaternary">
-          <li className="flex">
-            <a
-              href="#x"
-              aria-label="X"
-              className="flex size-5 rounded-xs outline-none focus-visible:shadow-focus-ring"
-            >
-              <SocialLogo social="x" variant="mono" />
-            </a>
-          </li>
-          <li className="flex">
-            <a
-              href="#facebook"
-              aria-label="Facebook"
-              className="flex size-5 rounded-xs outline-none focus-visible:shadow-focus-ring"
-            >
-              <SocialLogo social="facebook" variant="mono" />
-            </a>
-          </li>
-          <li className="flex">
-            <a
-              href="#instagram"
-              aria-label="Instagram"
-              className="flex size-5 rounded-xs outline-none focus-visible:shadow-focus-ring"
-            >
-              <svg
-                viewBox="0 0 20 20"
-                aria-hidden="true"
-                focusable="false"
-                className="size-5"
-              >
-                {INSTAGRAM.map((d) => (
-                  <path key={d.slice(0, 12)} d={d} fill="currentColor" />
-                ))}
-              </svg>
-            </a>
-          </li>
-        </ul>
+        <SocialLinks />
       </div>
     </footer>
   )
@@ -193,6 +309,19 @@ const UPDATES = [
   },
 ]
 
+function Video() {
+  return (
+    <VideoPlayer
+      size="md"
+      label="Healing UI intro, video"
+      src="/examples/sample-video.webm"
+      poster="/examples/sample-video-poster.jpg"
+      preload="metadata"
+      className="w-full max-w-[none]"
+    />
+  )
+}
+
 function Divider() {
   return <hr className="-mb-px w-20 border-t border-secondary" />
 }
@@ -217,6 +346,97 @@ function Body({ type }: { type: EmailTemplateType }) {
         <Button size="md" render={<a href="#login" />}>
           Log in
         </Button>
+      </div>
+    )
+  }
+  if (type === "image-welcome") {
+    return (
+      <div className="flex flex-col items-start gap-7xl px-4xl py-5xl">
+        <div aria-hidden className="h-80 w-full bg-tertiary" />
+        <div className="flex flex-col gap-2xl">
+          <h1 className="text-display-xs font-semibold text-primary">
+            Hi Olivia,
+          </h1>
+          <div className="text-lg text-tertiary">
+            <p>
+              We’re glad to have you onboard! You’re already on your way to
+              creating beautiful visual products.
+            </p>
+            <p>
+              Whether you’re here for your brand, for a cause, or just for fun,
+              welcome! If there’s anything you need, we’ll be here every step of
+              the way.
+            </p>
+            {SIGN_OFF}
+          </div>
+        </div>
+        <Button size="md" render={<a href="#login" />}>
+          Log in
+        </Button>
+      </div>
+    )
+  }
+  if (type === "video-welcome-01") {
+    return (
+      <div className="flex flex-col gap-5xl px-4xl py-5xl text-md text-tertiary">
+        <div>
+          <p>Hi Olivia,</p>
+          <p>
+            Welcome to Healing UI! You’re already on your way to creating
+            beautiful visual products.
+          </p>
+          <p>
+            We’ve created a quick intro video to get you up and running as soon
+            as possible. If you have any questions, please get in touch.
+          </p>
+        </div>
+        <Video />
+        {SIGN_OFF}
+      </div>
+    )
+  }
+  if (type === "video-welcome-02") {
+    return (
+      <div className="flex flex-col items-center gap-5xl px-4xl py-5xl">
+        <div className="flex flex-col gap-2xl self-stretch">
+          <h1 className="text-display-xs font-semibold text-primary">
+            How to get up and running
+          </h1>
+          <p className="text-lg text-tertiary">
+            We’ve created a quick intro video to get you up and running as soon
+            as possible. Don’t hesitate to get in touch.
+          </p>
+        </div>
+        <Video />
+        <Button size="md" render={<a href="#watch" />}>
+          Watch video
+        </Button>
+      </div>
+    )
+  }
+  if (type === "video-welcome-03") {
+    return (
+      <div className="flex flex-col items-center gap-7xl px-4xl py-5xl">
+        <Video />
+        <div className="flex flex-col gap-2xl self-stretch">
+          <h1 className="text-display-xs font-semibold text-primary">
+            Welcome to Healing UI!
+          </h1>
+          <p className="text-lg text-tertiary">
+            Hi Olivia, thanks for checking out Healing UI. Here are a few tips
+            to help you get up and running as soon as possible. If you have any
+            questions, just reply to this email, we’ll be happy to hear from
+            you!
+          </p>
+        </div>
+        <div className="flex gap-xl">
+          <Button size="md" hierarchy="secondary" render={<a href="#watch" />}>
+            Watch intro
+          </Button>
+          <Button size="md" render={<a href="#login" />}>
+            Log in
+          </Button>
+        </div>
       </div>
     )
   }
@@ -321,6 +541,28 @@ function Body({ type }: { type: EmailTemplateType }) {
   )
 }
 
+const HEADER: Record<EmailTemplateType, HeaderVariant> = {
+  "simple-welcome-01": "left-links",
+  "image-welcome": "left",
+  "simple-verification": "left",
+  "simple-invite": "left",
+  "simple-welcome-02": "left",
+  "video-welcome-01": "center",
+  "video-welcome-02": "left-social",
+  "video-welcome-03": "left",
+}
+
+const FOOTER: Record<EmailTemplateType, FooterVariant> = {
+  "simple-welcome-01": "left",
+  "image-welcome": "left",
+  "simple-verification": "left",
+  "simple-invite": "left",
+  "simple-welcome-02": "left",
+  "video-welcome-01": "center-app",
+  "video-welcome-02": "left",
+  "video-welcome-03": "center-divider",
+}
+
 type EmailTemplateProps = React.ComponentProps<"article"> & {
   type?: EmailTemplateType
 }
@@ -337,9 +579,9 @@ export function EmailTemplate({
       className={cn("mx-auto w-full max-w-[640px] bg-primary p-5xl", className)}
       {...props}
     >
-      <EmailHeader links={type === "simple-welcome-01"} />
+      <EmailHeader variant={HEADER[type]} />
       <Body type={type} />
-      <EmailFooter />
+      <EmailFooter variant={FOOTER[type]} />
     </article>
   )
 }

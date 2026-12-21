@@ -5328,7 +5328,7 @@ test("block contact-27, 28: đầu trang Liên hệ có bản đồ đúng Figma
   }
 })
 
-test("block email-template-01, 03 đến 05: cao từng phần đúng Figma", async ({
+test("block email-template-01 đến 07, 09: cao từng phần đúng Figma", async ({
   page,
 }) => {
   // [tên, [cả email, đầu, thân, chân]] theo Figma Email template (rộng 640).
@@ -5337,6 +5337,11 @@ test("block email-template-01, 03 đến 05: cao từng phần đúng Figma", as
     ["email-template-03", [730, 80, 390, 196]],
     ["email-template-04", [588, 80, 248, 196]],
     ["email-template-05", [1484, 80, 1144, 196]],
+    ["email-template-02", [1104, 80, 764, 196]],
+    // Chân center-aligned: chữ cam kết 3 dòng (Figma 4), thấp hơn Figma 20.
+    ["email-template-06", [1061, 80, 593, 324]],
+    ["email-template-07", [909, 80, 569, 196]],
+    ["email-template-09", [1061, 80, 657, 260]],
   ]
   await page.setViewportSize({ width: 1440, height: 900 })
   for (const [name, heights] of cases) {

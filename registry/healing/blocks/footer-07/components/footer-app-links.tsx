@@ -130,7 +130,7 @@ const STORES = [
   },
 ] as const
 
-function StoreBadge({ store }: { store: (typeof STORES)[number] }) {
+export function StoreBadge({ store }: { store: (typeof STORES)[number] }) {
   return (
     <a
       href={store.href}
@@ -142,7 +142,9 @@ function StoreBadge({ store }: { store: (typeof STORES)[number] }) {
         className="size-6 shrink-0"
       />
       <span className="flex flex-col whitespace-nowrap">
-        <span className="text-[8px] leading-[10px] uppercase">{store.small}</span>
+        <span className="text-[8px] leading-[10px] uppercase">
+          {store.small}
+        </span>
         <span className="text-[15px] leading-[18px] font-semibold tracking-tight">
           {store.big}
         </span>
