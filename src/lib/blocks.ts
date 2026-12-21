@@ -27,6 +27,22 @@ export const BLOCKS: readonly Block[] = [
     files: ["registry/healing/blocks/log-in-01/page.tsx", "registry/healing/blocks/log-in-01/components/auth-form.tsx"],
   },
   {
+    name: "log-in-02",
+    title: "Log in 02",
+    description: "Trang đăng nhập, form trong card tách khỏi đầu trang trên nền xám; mobile card tràn hai mép.",
+    category: "authentication",
+    figma: "1267:132073",
+    files: ["registry/healing/blocks/log-in-02/page.tsx", "registry/healing/blocks/log-in-02/components/login-form.tsx"],
+  },
+  {
+    name: "log-in-03",
+    title: "Log in 03",
+    description: "Trang đăng nhập, đầu trang và form chung một card trên nền xám; mobile bỏ card.",
+    category: "authentication",
+    figma: "1267:132090",
+    files: ["registry/healing/blocks/log-in-03/page.tsx", "registry/healing/blocks/log-in-02/components/login-form.tsx"],
+  },
+  {
     name: "sign-up-01",
     title: "Sign up 01",
     description: "Trang đăng ký đơn giản: tên, email, mật khẩu có điều kiện, đăng ký Google, GitHub. Cùng form với Log in 01, mở sẵn tab Sign up.",

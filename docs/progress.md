@@ -4,10 +4,11 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 
 ## Đang chạy
 
-- Đang gộp chuỗi PR: #118 đến #276 đã merge; #277 Blocks gộp main, chờ CI.
+- Đang gộp chuỗi PR: #118 đến #277 đã merge; #278 Blocks gộp main, chờ CI.
 
 ## Chuỗi đã xong
 
+- 17/12/2026: #277 Blocks: sign-up-01, AuthForm dùng chung.
 - 17/12/2026: #276 Blocks Aligned.
 - 17/12/2026: #275 Blocks Aligned.
 - 17/12/2026: #274 Blocks Aligned.
