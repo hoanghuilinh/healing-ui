@@ -5932,6 +5932,12 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Thu gọn"
   },
   {
+    "page": "Sidebar",
+    "href": "/docs/components/sidebar",
+    "id": "rail",
+    "title": "Rail dọc"
+  },
+  {
     "page": "Skeleton",
     "href": "/docs/components/skeleton",
     "id": "installation",

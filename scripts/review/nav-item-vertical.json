@@ -1,0 +1,87 @@
+{
+ "component": "Nav item (vertical)",
+ "figmaSet": "14402:182579",
+ "hoverSelector": "[data-slot=\"sidebar-rail-button\"]",
+ "rows": [
+  {
+   "id": "full-default",
+   "label": "style full-active, current false, state default",
+   "note": "icon placeholder là Plus bên code.",
+   "variants": [
+    {
+     "current": "false",
+     "state": "default",
+     "surface": "white",
+     "style": "full-active"
+    }
+   ]
+  },
+  {
+   "id": "full-hover",
+   "label": "style full-active, current false, state hover",
+   "note": "icon placeholder là Plus bên code; ép hover.",
+   "variants": [
+    {
+     "current": "false",
+     "state": "hover",
+     "surface": "white",
+     "style": "full-active"
+    }
+   ],
+   "hover": true
+  },
+  {
+   "id": "full-current",
+   "label": "style full-active, current true, state default",
+   "note": "icon placeholder là Plus bên code.",
+   "variants": [
+    {
+     "current": "true",
+     "state": "default",
+     "surface": "white",
+     "style": "full-active"
+    }
+   ]
+  },
+  {
+   "id": "icon-default",
+   "label": "style icon-active, current false, state default",
+   "note": "icon placeholder là Plus bên code.",
+   "variants": [
+    {
+     "current": "false",
+     "state": "default",
+     "surface": "gray-lighter",
+     "style": "icon-active"
+    }
+   ]
+  },
+  {
+   "id": "icon-hover",
+   "label": "style icon-active, current false, state hover",
+   "note": "icon placeholder là Plus bên code; ép hover.",
+   "variants": [
+    {
+     "current": "false",
+     "state": "hover",
+     "surface": "gray-lighter",
+     "style": "icon-active"
+    }
+   ],
+   "hover": true
+  },
+  {
+   "id": "icon-current",
+   "label": "style icon-active, current true, state default",
+   "note": "icon placeholder là Plus bên code.",
+   "variants": [
+    {
+     "current": "true",
+     "state": "default",
+     "surface": "gray-lighter",
+     "style": "icon-active"
+    }
+   ]
+  }
+ ]
+}
