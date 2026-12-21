@@ -298,6 +298,14 @@ export const BLOCKS: readonly Block[] = [
       "registry/healing/blocks/social-proof-01/components/company-logos.ts",
     ],
   },
+  {
+    name: "navbar-01",
+    title: "Navbar 01",
+    description: "Thanh điều hướng website: logo, menu thả xuống (Navigation menu), Log in, Sign up; dưới desktop có nút mở khung menu với menu con và link phụ.",
+    category: "marketing",
+    figma: "1288:26576",
+    files: ["registry/healing/blocks/navbar-01/page.tsx", "registry/healing/blocks/navbar-01/components/site-header.tsx"],
+  },
 ]
 
 /** Trang xem riêng của mọi block (test a11y, ảnh chụp). */
