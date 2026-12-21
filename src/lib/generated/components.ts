@@ -882,6 +882,25 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "hasPage": true
   },
   {
+    "name": "Gantt chart",
+    "slug": "gantt-chart",
+    "aliases": [
+      "Project timeline",
+      "Roadmap chart",
+      "Gantt"
+    ],
+    "keywords": [
+      "biểu đồ gantt",
+      "kế hoạch dự án",
+      "tiến độ dự án",
+      "lộ trình",
+      "roadmap"
+    ],
+    "category": "Forms",
+    "group": "components",
+    "hasPage": true
+  },
+  {
     "name": "Hover card",
     "slug": "hover-card",
     "aliases": [

@@ -1851,3 +1851,10 @@ export const RESOURCE_SCHEDULE_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ["", "selectedEventId · onEventSelect", "Chọn sự kiện"],
   ["", "now", "Vạch dọc giờ hiện tại"],
 ]
+
+export const GANTT_CHART_SHADCN_MAP: readonly ShadcnMapRow[] = [
+  ["(không có)", "<GanttChart tasks>", "shadcn không có biểu đồ Gantt"],
+  ["", "children (trong task)", "Nhóm việc, thanh summary"],
+  ["", "expanded · onExpandedChange", "Nhóm đang mở"],
+  ["", "today", "Đường hôm nay"],
+]

@@ -1170,6 +1170,21 @@
       ]
     },
     {
+      "name": "gantt-chart",
+      "type": "registry:ui",
+      "title": "Gantt chart",
+      "description": "Biểu đồ Gantt: việc theo tuần, nhóm thu gọn được, mốc và đường hôm nay.",
+      "registryDependencies": ["@healing/utils", "@healing/tokens"],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/gantt-chart",
+      "files": [
+        {
+          "path": "registry/healing/ui/gantt-chart.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": ["@healing-icons/react"]
+    },
+    {
       "name": "date-input",
       "type": "registry:ui",
       "title": "Date input",

@@ -1,0 +1,64 @@
+import { expect, test } from "@playwright/test"
+
+// Gantt chart: kích thước Figma (header 40, hàng 44, cột tên 240 / 118), thanh theo ngày, thu gọn nhóm, đường hôm nay.
+
+test("gantt chart: thanh theo ngày và thu gọn nhóm", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 1000 })
+  await page.goto("/docs/components/gantt-chart")
+  const g = page.locator('[data-slot="gantt-chart"]').first()
+  const table = g.getByRole("table")
+  await expect(table.getByRole("columnheader")).toHaveCount(9)
+  await expect(table.getByRole("columnheader").nth(1)).toHaveText("Aug 31")
+  const head = await table.getByRole("columnheader").first().boundingBox()
+  expect(head?.height).toBe(40)
+  expect(head?.width).toBe(240)
+  await expect(table.getByRole("row")).toHaveCount(12)
+  expect(
+    (await table.getByRole("rowheader").first().boundingBox())?.height
+  ).toBe(44)
+
+  // User interviews Aug 31 tới Sep 11 (12 ngày): lệch 2, rộng 12/56 track trừ 4.
+  const cell = await table.getByRole("cell").nth(1).boundingBox()
+  const bar = table.getByRole("cell").nth(1).locator('[data-type="task"]')
+  await expect(bar).toContainText("User interviews, Aug 31 – Sep 11")
+  const box = await bar.boundingBox()
+  expect(Math.round(box!.x - cell!.x)).toBe(2)
+  expect(Math.round(box!.width)).toBe(Math.round((cell!.width * 12) / 56 - 4))
+  await expect(bar).toHaveCSS("height", "28px")
+  await expect(table.locator('[data-type="summary"]').first()).toHaveCSS(
+    "height",
+    "6px"
+  )
+  await expect(table.locator('[data-type="milestone"]')).toHaveCount(2)
+  await expect(g.getByText("Today, Sep 30")).toBeAttached()
+  await expect(g.locator('[data-slot="gantt-chart-today"]')).toBeAttached()
+
+  const research = table.getByRole("button", { name: "Research" })
+  await expect(research).toHaveAttribute("aria-expanded", "true")
+  await expect(async () => {
+    await research.click()
+    await expect(research).toHaveAttribute("aria-expanded", "false", {
+      timeout: 1000,
+    })
+  }).toPass()
+  await expect(table.getByRole("row")).toHaveCount(10)
+})
+
+test("gantt chart: điều khiển nhóm và mobile", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 800 })
+  await page.goto("/docs/components/gantt-chart")
+  const g = page.locator('[data-slot="gantt-chart"]').nth(1)
+  const table = g.getByRole("table")
+  await expect(table.getByRole("row")).toHaveCount(7)
+  expect(
+    (await table.getByRole("rowheader").first().boundingBox())?.width
+  ).toBe(118)
+  expect(await g.evaluate((el) => el.scrollWidth > el.clientWidth)).toBe(true)
+  await expect(async () => {
+    await table.getByRole("button", { name: "Build" }).click()
+    await expect(page.getByText("Open groups: design, build")).toBeVisible({
+      timeout: 1000,
+    })
+  }).toPass()
+  await expect(table.getByRole("row")).toHaveCount(10)
+})

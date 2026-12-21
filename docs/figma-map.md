@@ -200,7 +200,7 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 | 7 | Time slot picker | [19064:1979](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=19064-1979) | registry/healing/ui/time-slot-picker.tsx | Có ([bảng](mapping/time-slot-picker.md)) | Có (CS-311: dòng Code, Từ khoá) | Có | Aligned | Tiêu đề cột chỉ kẻ dưới (Figma có kẻ phải dù cột cách 12); mobile thêm buổi Evening |
 | 7 | Day planner | [19064:3355](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=19064-3355) | registry/healing/ui/day-planner.tsx | Có ([bảng](mapping/day-planner.md)) | Có (CS-313: dòng Code, Từ khoá) | Có | Aligned | Thẻ gần giờ nhau tự đẩy xuống (Figma không vẽ); tiêu đề là chữ, nút chọn tháng truyền qua title |
 | 7 | Time slot | [19059:58](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=19059-58) | registry/healing/ui/time-slot.tsx | Xong ([bảng](mapping/time-slot.md)) | Xong (CS-140: dòng Code, Từ khoá) | Xong | Stable | `TimeSlotGroup` (type, size, label, value), `TimeSlot` (value, disabled) |
-| 7 | Gantt chart | [19085:3999](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=19085-3999) | registry/healing/ui/gantt-chart.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Gantt chart | [19085:3999](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=19085-3999) | registry/healing/ui/gantt-chart.tsx | Có ([bảng](mapping/gantt-chart.md)) | Có (CS-315: dòng Code, Tên khác, Từ khoá) | Có | Aligned | role=table thay treegrid (nút nhóm aria-expanded, chưa có phím mũi tên giữa ô); mobile cuộn ngang, ẩn người phụ trách |
 
 ### Trang Color picker ([12206:573373](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=12206-573373))
 

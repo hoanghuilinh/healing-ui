@@ -3934,6 +3934,72 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Trạng thái dòng tệp"
   },
   {
+    "page": "Gantt chart",
+    "href": "/docs/components/gantt-chart",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Gantt chart",
+    "href": "/docs/components/gantt-chart",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Gantt chart",
+    "href": "/docs/components/gantt-chart",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Gantt chart",
+    "href": "/docs/components/gantt-chart",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Gantt chart",
+    "href": "/docs/components/gantt-chart",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Gantt chart",
+    "href": "/docs/components/gantt-chart",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Gantt chart",
+    "href": "/docs/components/gantt-chart",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Gantt chart",
+    "href": "/docs/components/gantt-chart",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Gantt chart",
+    "href": "/docs/components/gantt-chart",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Gantt chart",
+    "href": "/docs/components/gantt-chart",
+    "id": "default",
+    "title": "Mặc định"
+  },
+  {
+    "page": "Gantt chart",
+    "href": "/docs/components/gantt-chart",
+    "id": "controlled",
+    "title": "Điều khiển nhóm mở"
+  },
+  {
     "page": "Hover card",
     "href": "/docs/components/hover-card",
     "id": "installation",
