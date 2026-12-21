@@ -215,6 +215,10 @@ const SAMPLES: Record<string, { name: string; jsx: string }> = {
     name: "List, ListItem, ListItemContent, ListItemTitle",
     jsx: '<List><ListItem render={<a href="#" />}><ListItemContent><ListItemTitle>Mục</ListItemTitle></ListItemContent></ListItem></List>',
   },
+  "image-upload": {
+    name: "ImageUpload",
+    jsx: '<ImageUpload title="Ảnh đại diện" description="PNG, JPG, tối đa 2 MB." />',
+  },
   "content-label": {
     name: "ContentLabel",
     jsx: '<ContentLabel title="Thông báo" description="Nhận email khi có bình luận mới." />',

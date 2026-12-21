@@ -1341,6 +1341,16 @@
         "swatch picker",
         "preset colors"
       ]
+    },
+    {
+      "id": "13781:94629",
+      "name": "Image upload",
+      "keywords": [
+        "avatar upload",
+        "profile photo",
+        "logo upload",
+        "change photo"
+      ]
     }
   ]
 }

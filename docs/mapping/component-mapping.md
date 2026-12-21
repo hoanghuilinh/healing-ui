@@ -105,7 +105,8 @@ Viết tắt nguồn tên: **APG** (W3C ARIA Authoring Practices), **sc** (shadc
 | (không có) | Time slot | Time slot button, Appointment slot | Time slot 19059:58, .Time slot group 19061:1446 | `TimeSlot`, `TimeSlotGroup` | size 2, selected, state 4; group type 2 | Đã có | Lúc kiểm kê để Blocks Schedule; ô giờ là radio dùng lại nhiều nơi nên thành component (A1b); Time slot picker là ví dụ ghép ([bảng](time-slot.md)) | Figma | không | Sau |
 | (không có) | Color picker | | Color picker 12423:52680, dropdown, modal, Color swatch | `ColorPicker`, `ColorSwatch` | type 12 | khớp | Riêng Healing; dropdown, modal là khung chứa (gộp như Date picker). Code 17/12/2026 (Claude tự duyệt theo A13): type solid-color, tự dựng không thêm thư viện | Ant ColorPicker, ADS | Popover, Slider | Đã có |
 | (không có) | Color swatch group | Color selector, Swatch picker | Color swatch group 18862:8404 | `ColorSwatchGroup`, `ColorSwatchGroupItem` | size 3, invalid | Đã có | Hàng ô màu chọn một trên form, khác Color picker (popover); radiogroup có nhãn, gợi ý ([bảng](color-swatch-group.md)) | Figma (Zen DS Color-Selector) | Color picker (ColorSwatch), Label | Sau |
-| (không có) | File upload | Dropzone, File input | File upload 1175:101149, Image upload 13781:94629, File upload item 1175:100366 | `FileUploadDropzone`, `FileUploadList`, `FileUploadItem` | type 2, status 3 | khớp | Image upload là variant; File upload item gần sc Attachment (xem dòng AI) | Ant Upload, ADS | Button, Progress | Đã có |
+| (không có) | File upload | Dropzone, File input | File upload 1175:101149, File upload item 1175:100366 | `FileUploadDropzone`, `FileUploadList`, `FileUploadItem` | type 2, status 3 | khớp | Image upload tách riêng (một ảnh, không dropzone); File upload item gần sc Attachment (xem dòng AI) | Ant Upload, ADS | Button, Progress | Đã có |
+| (không có) | Image upload | Avatar upload, Logo upload, Profile photo | Image upload 13781:94629 | `ImageUpload` | alignment 2, status 4 | Đã có | Lúc kiểm kê là variant của File upload; khác API (một ảnh có xem trước, nút Upload, Remove, không dropzone) nên tách (A1b) ([bảng](image-upload.md)) | Figma | Avatar, Button | Sau |
 | (không có) | Rich text editor | Text editor, WYSIWYG | Text editor 9292:559325, toolbar, floating toolbar, Text editor icon | | type 2 | đổi tên | "Text editor" dễ nhầm với Textarea; "Rich text editor" là tên phổ biến | Ant (không), ADS Editor, Tiptap | Toolbar, Toggle | Sau |
 | (không có) | Tag | Removable chip | Tag 3307:417515 (189), Tag group 18599:28802 | `Tag`, `TagGroup` | size 3, icon 5, action 3 | khớp | Có nút xoá (button bên trong); khác Badge (tĩnh) và Chip (chọn được) | ADS Tag, Ant Tag, React Aria TagGroup | Badge (hình), Icon button | Đã có |
 | (không có) | Chip | Filter chip, Choice chip | Chip 13696:6812 (400), Chip group 18142:3093 | `Chip`, `ChipGroup` | type 5, selected, size 4 | khớp | Chip chọn được (aria-pressed hoặc checkbox) | M3 Chip | Toggle | Đã có |
@@ -356,6 +357,7 @@ Người mới thường tìm theo việc cần làm, không theo tên component
 | Time slot | appointment slot, booking time, available times |
 | Color swatch group | color selector, swatch picker, preset colors |
 | Content label | content card, media object, item header |
+| Image upload | avatar upload, profile photo, logo upload, change photo |
 | Requirement list | input conditions, password requirements, validation checklist |
 | Slider field | kéo để chỉnh số, độ mờ, bảng thuộc tính, scrubber |
 | Spinner | đang tải, loading, chờ, loader |
