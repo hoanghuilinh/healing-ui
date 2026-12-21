@@ -2878,6 +2878,72 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Ngày khoá"
   },
   {
+    "page": "Day planner",
+    "href": "/docs/components/day-planner",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Day planner",
+    "href": "/docs/components/day-planner",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Day planner",
+    "href": "/docs/components/day-planner",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Day planner",
+    "href": "/docs/components/day-planner",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Day planner",
+    "href": "/docs/components/day-planner",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Day planner",
+    "href": "/docs/components/day-planner",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Day planner",
+    "href": "/docs/components/day-planner",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Day planner",
+    "href": "/docs/components/day-planner",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Day planner",
+    "href": "/docs/components/day-planner",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Day planner",
+    "href": "/docs/components/day-planner",
+    "id": "default",
+    "title": "Mặc định"
+  },
+  {
+    "page": "Day planner",
+    "href": "/docs/components/day-planner",
+    "id": "close-events",
+    "title": "Sự kiện gần giờ nhau"
+  },
+  {
     "page": "Description list",
     "href": "/docs/components/description-list",
     "id": "installation",

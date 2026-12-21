@@ -654,6 +654,24 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "hasPage": true
   },
   {
+    "name": "Day planner",
+    "slug": "day-planner",
+    "aliases": [
+      "Agenda timeline",
+      "Schedule list"
+    ],
+    "keywords": [
+      "kế hoạch ngày",
+      "lịch trong ngày",
+      "việc hôm nay",
+      "daily plan",
+      "timeline ngày"
+    ],
+    "category": "Forms",
+    "group": "components",
+    "hasPage": true
+  },
+  {
     "name": "Description list",
     "slug": "description-list",
     "aliases": [

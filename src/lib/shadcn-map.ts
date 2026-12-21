@@ -1833,3 +1833,10 @@ export const TIME_SLOT_PICKER_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ["", "day · onDayChange", "Ngày đang xem ở mobile"],
   ["", "columns · size", "Số cột desktop, cỡ ô như Time slot"],
 ]
+
+export const DAY_PLANNER_SHADCN_MAP: readonly ShadcnMapRow[] = [
+  ["(không có)", "<DayPlanner events>", "shadcn không có kế hoạch ngày"],
+  ["", "date · onDateChange", "Ngày đang xem, dải tuần"],
+  ["", "eventActions", "Nút góc thẻ (More options)"],
+  ["", "startHour · endHour · now", "Trục giờ, giờ hiện tại"],
+]

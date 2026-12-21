@@ -1141,6 +1141,21 @@
       ]
     },
     {
+      "name": "day-planner",
+      "type": "registry:ui",
+      "title": "Day planner",
+      "description": "Kế hoạch trong ngày dạng thẻ: dải tuần có chấm ngày có sự kiện, trục giờ 64 mỗi giờ, thẻ sự kiện theo giờ bắt đầu (người tham dự, giờ, ghi chú).",
+      "registryDependencies": ["@healing/utils", "@healing/tokens"],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/day-planner",
+      "files": [
+        {
+          "path": "registry/healing/ui/day-planner.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": ["@healing-icons/react"]
+    },
+    {
       "name": "date-input",
       "type": "registry:ui",
       "title": "Date input",
