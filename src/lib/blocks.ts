@@ -7,6 +7,7 @@ export type BlockCategory = { slug: string; title: string }
 export const BLOCK_CATEGORIES = [
   { slug: "authentication", title: "Authentication" },
   { slug: "application", title: "Application" },
+  { slug: "marketing", title: "Marketing" },
   { slug: "error-pages", title: "Error pages" },
 ] as const satisfies readonly BlockCategory[]
 
@@ -148,6 +149,22 @@ export const BLOCKS: readonly Block[] = [
       "registry/healing/blocks/app-shell-01/components/app-sidebar.tsx",
       "registry/healing/blocks/app-shell-01/components/app-header.tsx",
     ],
+  },
+  {
+    name: "cta-01",
+    title: "CTA 01",
+    description: "Section kêu gọi hành động chữ giữa: tiêu đề, mô tả, nút Learn more và Get started; theme default và brand.",
+    category: "marketing",
+    figma: "1365:198734",
+    files: ["registry/healing/blocks/cta-01/page.tsx", "registry/healing/blocks/cta-01/components/cta-section.tsx"],
+  },
+  {
+    name: "cta-02",
+    title: "CTA 02",
+    description: "Section kêu gọi hành động dạng thẻ: chữ trái, hai nút phải (mobile xếp dọc); theme default và brand.",
+    category: "marketing",
+    figma: "1365:198734",
+    files: ["registry/healing/blocks/cta-02/page.tsx", "registry/healing/blocks/cta-02/components/cta-card.tsx"],
   },
 ]
 
