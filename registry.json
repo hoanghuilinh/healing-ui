@@ -12429,6 +12429,33 @@
       ]
     },
     {
+      "name": "bulk-action-bar-01",
+      "type": "registry:block",
+      "title": "Bulk action bar 01",
+      "description": "Bảng tệp chọn được nhiều dòng; thanh hành động hàng loạt nổi ở đáy (Figma Bulk action bar, dựng từ Toolbar floating): số mục đã chọn, bỏ chọn, Download, Share, Move, Archive, Delete.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/badge",
+        "@healing/checkbox",
+        "@healing/table",
+        "@healing/toolbar"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#bulk-action-bar-01",
+      "files": [
+        {
+          "path": "registry/healing/blocks/bulk-action-bar-01/page.tsx",
+          "type": "registry:page",
+          "target": "app/bulk-action-bar-01/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/bulk-action-bar-01/components/bulk-action-bar.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "content-01",
       "type": "registry:block",
       "title": "Content 01",

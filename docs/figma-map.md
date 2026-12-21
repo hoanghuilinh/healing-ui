@@ -74,7 +74,7 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
-| 7 | Bulk action bar | [13834:2304](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=13834-2304) | registry/healing/ui/bulk-action-bar.tsx | Chưa | Xong (CS-101: dòng Code) | Chưa | Planned | Blocks dựng từ Toolbar floating (ví dụ ở trang Toolbar) |
+| 7 | Bulk action bar | [13834:2304](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=13834-2304) | registry/healing/blocks/bulk-action-bar-01 (block) | Có | Xong (CS-101, CS-305: dòng Code) | Có | Aligned | Block dựng từ Toolbar floating (bo 16, đệm 8, cao 48 như Figma): bảng tệp chọn nhiều dòng, thanh hiện khi có dòng chọn; nút ToolbarButton tertiary thay Button secondary của Figma (đi bằng phím mũi tên, đã chốt ở CS-101); mobile nút chỉ icon |
 
 ### Trang Inline CTA ([127:2907](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=127-2907))
 

@@ -3013,6 +3013,18 @@ export const BLOCKS: readonly Block[] = [
     ],
   },
   {
+    name: "bulk-action-bar-01",
+    title: "Bulk action bar 01",
+    description:
+      "Bảng tệp chọn nhiều dòng; thanh hành động hàng loạt nổi ở đáy (Toolbar floating): số mục đã chọn, bỏ chọn, năm nút.",
+    category: "application",
+    figma: "13834:2304",
+    files: [
+      "registry/healing/blocks/bulk-action-bar-01/page.tsx",
+      "registry/healing/blocks/bulk-action-bar-01/components/bulk-action-bar.tsx",
+    ],
+  },
+  {
     name: "content-01",
     title: "Content 01",
     description:

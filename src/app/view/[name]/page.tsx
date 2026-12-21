@@ -257,6 +257,7 @@ import InlineCta04 from "@/registry/healing/blocks/inline-cta-04/page"
 import InlineCta05 from "@/registry/healing/blocks/inline-cta-05/page"
 import InlineCta06 from "@/registry/healing/blocks/inline-cta-06/page"
 import InlineCta07 from "@/registry/healing/blocks/inline-cta-07/page"
+import BulkActionBar01 from "@/registry/healing/blocks/bulk-action-bar-01/page"
 import Content01 from "@/registry/healing/blocks/content-01/page"
 import Content02 from "@/registry/healing/blocks/content-02/page"
 import Content03 from "@/registry/healing/blocks/content-03/page"
@@ -693,6 +694,7 @@ const BLOCK_PAGES: Record<string, React.ComponentType> = {
   "inline-cta-05": InlineCta05,
   "inline-cta-06": InlineCta06,
   "inline-cta-07": InlineCta07,
+  "bulk-action-bar-01": BulkActionBar01,
   "content-01": Content01,
   "content-02": Content02,
   "content-03": Content03,

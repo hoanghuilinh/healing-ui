@@ -1076,6 +1076,40 @@ test("block inline-cta-01 đến 07: cao đúng Figma (desktop, mobile), nút ch
   expect(primary!.y).toBeLessThan(secondary!.y)
 })
 
+test("block bulk-action-bar-01: chọn dòng hiện thanh 48, không cướp focus, phím mũi tên, Esc bỏ chọn, xoá bớt dòng", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 800 })
+  await page.goto("/view/bulk-action-bar-01")
+  const bar = page.locator("[data-slot=bulk-action-bar]")
+  await expect(bar).toHaveCount(0)
+  const first = page.getByRole("checkbox", { name: "Select Q4 report.xlsx" })
+  await first.click()
+  await page.getByRole("checkbox", { name: "Select Press kit.zip" }).click()
+  await expect(bar).toBeVisible()
+  await expect(
+    page.getByRole("checkbox", { name: "Select Press kit.zip" })
+  ).toBeFocused()
+  expect(Math.round((await bar.boundingBox())!.height)).toBe(48)
+  await expect(
+    bar.getByRole("button", { name: "Delete 2 files" })
+  ).toBeVisible()
+  // Phím mũi tên đi giữa các nút của thanh (APG Toolbar).
+  await bar.getByRole("button", { name: "Download 2 files" }).focus()
+  await page.keyboard.press("ArrowRight")
+  await expect(bar.getByRole("button", { name: "Share 2 files" })).toBeFocused()
+  // Esc bỏ chọn, thanh ẩn.
+  await page.keyboard.press("Escape")
+  await expect(bar).toHaveCount(0)
+  // Xoá: dòng đã chọn biến mất.
+  await first.click()
+  await bar.getByRole("button", { name: "Delete 1 file" }).click()
+  await expect(
+    page.getByRole("checkbox", { name: "Select Q4 report.xlsx" })
+  ).toHaveCount(0)
+  await expect(page.locator("tbody tr")).toHaveCount(5)
+})
+
 test("block careers-01: số đo Figma, 2 cột desktop, mobile 1 cột, brand không có Badge", async ({
   page,
 }) => {
