@@ -5242,6 +5242,144 @@
       ]
     },
     {
+      "name": "features-18",
+      "type": "registry:block",
+      "title": "Features 18",
+      "description": "Section tính năng theo Figma Features section (icons-and-mockup-01): lưới 2 x 2 tính năng, màn hình máy tính và iPhone tràn mép.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/featured-icon"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#features-18",
+      "files": [
+        {
+          "path": "registry/healing/blocks/features-18/page.tsx",
+          "type": "registry:page",
+          "target": "app/features-18/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/features-18/components/features-devices-grid.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-18/components/iphone-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-18/components/mockup-dashboard.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-18/components/screen-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-18/components/desktop-dashboard.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "features-19",
+      "type": "registry:block",
+      "title": "Features 19",
+      "description": "Section tính năng theo Figma Features section (icons-and-mockup-02): 3 tính năng có Learn more, iPhone trên mảng nền giọt.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/featured-icon",
+        "@healing/link"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#features-19",
+      "files": [
+        {
+          "path": "registry/healing/blocks/features-19/page.tsx",
+          "type": "registry:page",
+          "target": "app/features-19/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/features-19/components/features-phone-list.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-19/components/iphone-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-19/components/mockup-dashboard.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "features-20",
+      "type": "registry:block",
+      "title": "Features 20",
+      "description": "Section tính năng theo Figma Features section (icons-and-mockup-03): 3 tính năng có Learn more, hai iPhone so le.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/featured-icon",
+        "@healing/link"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#features-20",
+      "files": [
+        {
+          "path": "registry/healing/blocks/features-20/page.tsx",
+          "type": "registry:page",
+          "target": "app/features-20/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/features-20/components/features-phones-list.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-20/components/iphone-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-20/components/mockup-dashboard.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "features-21",
+      "type": "registry:block",
+      "title": "Features 21",
+      "description": "Section tính năng theo Figma Features section (icons-and-mockup-04): iPhone ở giữa, mỗi bên 2 tính năng.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/featured-icon"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#features-21",
+      "files": [
+        {
+          "path": "registry/healing/blocks/features-21/page.tsx",
+          "type": "registry:page",
+          "target": "app/features-21/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/features-21/components/features-phone-center.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-21/components/iphone-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-21/components/mockup-dashboard.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "pricing-01",
       "type": "registry:block",
       "title": "Pricing 01",

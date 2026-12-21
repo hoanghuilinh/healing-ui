@@ -3834,6 +3834,44 @@ test("block features-16: Learn more có tên hàng, họa tiết nét chỉ desk
   await expect(pattern).toBeHidden()
 })
 
+test("block features-18 đến 21: chiều cao Figma desktop và mobile", async ({
+  page,
+}) => {
+  const cases: [string, number[], number[]][] = [
+    ["features-18", [928], [1516]],
+    // Chữ mẫu "Untitled’s" đổi thành "our" nên mô tả thứ 3 mobile ngắn đi một dòng (-24).
+    ["features-19", [1056], [1342]],
+    ["features-20", [976], [1286]],
+    ["features-21", [1056], [1516]],
+  ]
+  for (const [name, desk, mob] of cases) {
+    expect(await sectionHeights(page, name, 1440)).toEqual(desk)
+    expect(await sectionHeights(page, name, 393)).toEqual(mob)
+  }
+})
+
+test("block features-18 đến 21: khung iPhone 314 desktop, 284 mobile", async ({
+  page,
+}) => {
+  for (const [name, desk] of [
+    ["features-18", 1],
+    ["features-19", 1],
+    ["features-20", 2],
+    ["features-21", 1],
+  ] as const) {
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.goto(`/view/${name}`)
+    const phones = page
+      .locator('[data-slot="iphone-mockup"]')
+      .filter({ visible: true })
+    await expect(phones).toHaveCount(desk)
+    expect(Math.round((await phones.first().boundingBox())!.width)).toBe(314)
+    await page.setViewportSize({ width: 393, height: 900 })
+    await expect(phones).toHaveCount(1)
+    expect(Math.round((await phones.first().boundingBox())!.width)).toBe(284)
+  }
+})
+
 test("block faq-02: mục đang mở có nền, mục đóng không nền", async ({
   page,
 }) => {
