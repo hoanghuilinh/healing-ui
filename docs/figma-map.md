@@ -335,7 +335,7 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 | 6 | Table cell | [1222:107305](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1222-107305) | registry/healing/ui/table.tsx (TableCell) | Xong ([bảng](mapping/table.md)) | Xong (CS-087: dòng Code) | Xong | Stable | 25 type là nội dung đặt trong TableCell; trang so https://claude.ai/artifact/BNPDdHqtLVUG3Xyj5xBFvj |
 | 6 | Table header cell | [1221:107933](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1221-107933) | registry/healing/ui/table.tsx (TableHead) | Xong ([bảng](mapping/table.md)) | Xong (CS-087: dòng Code) | Xong | Stable | TableHead sort, onSort, icon; cột số text-right; trang so https://claude.ai/artifact/4wasfMUKpHNoVttrLk3PoQ |
 | 6 | Table cell editor | [13806:22078](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=13806-22078) | registry/healing/ui/table-cell-editor.tsx | Chưa | Chưa | Chưa | Planned |  |
-| 6 | Table cell lead action | [9400:570197](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=9400-570197) | registry/healing/ui/table-cell-lead-action.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 6 | Table cell lead action | [9400:570197](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=9400-570197) | registry/healing/ui/table.tsx (Checkbox, RadioGroupItem, Switch trong TableCell) | Xong ([bảng](mapping/table.md)) | Xong (CS-129: dòng Code) | Xong | Stable | Control đầu dòng: Table đặt Checkbox, Radio md 20; Switch sm; test đo cỡ; ví dụ #lead-action |
 
 ### Trang List ([15662:30](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=15662-30))
 
