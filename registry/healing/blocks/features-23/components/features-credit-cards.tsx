@@ -7,9 +7,9 @@ import {
 } from "@healing-icons/react"
 
 import {
-  CreditCard,
-  type CreditCardTheme,
-} from "@/registry/healing/blocks/features-23/components/credit-card"
+  CreditCardStage,
+  type CreditCardStageVariant,
+} from "@/registry/healing/blocks/features-23/components/credit-card-stage"
 import { cn } from "@/registry/healing/lib/utils"
 import { FeaturedIcon } from "@/registry/healing/ui/featured-icon"
 import { Link } from "@/registry/healing/ui/link"
@@ -50,121 +50,8 @@ const FEATURES: Feature[] = [
   },
 ]
 
-type Matrix = [number, number, number, number, number, number]
-
-type Placement = {
-  theme?: CreditCardTheme
-  cardholder?: string
-  shadow?: boolean
-  // Figma relativeTransform [[a, c, tx], [b, d, ty]] viết thành [a, c, tx, b, d, ty], kèm bề rộng thẻ.
-  mobile: { width: number; m: Matrix }
-  desktop: { width: number; m: Matrix }
-}
-
-const LAYOUTS: Record<
-  "fan" | "stack" | "spread",
-  { box: string; cards: Placement[] }
-> = {
-  fan: {
-    box: "bg-tertiary desktop:h-[640px]",
-    cards: [
-      {
-        theme: "brand-dark",
-        cardholder: "Phoenix Baker",
-        mobile: { width: 265, m: [0.866, -0.5, 92.457, 0.5, 0.866, 74.258] },
-        desktop: {
-          width: 496,
-          m: [0.866, -0.499, 106.054, 0.501, 0.866, 158.852],
-        },
-      },
-      {
-        theme: "transparent",
-        cardholder: "Olivia Rhye",
-        mobile: { width: 265, m: [0.5, -0.866, 251.284, 0.866, 0.5, -31.506] },
-        desktop: {
-          width: 496,
-          m: [0.499, -0.866, 402.449, 0.866, 0.501, -38.858],
-        },
-      },
-    ],
-  },
-  stack: {
-    box: "bg-tertiary desktop:h-[560px] desktop:rounded-2xl",
-    cards: [
-      {
-        shadow: true,
-        mobile: { width: 259, m: [0.866, -0.866, 151.693, 0.5, 0.5, 144.471] },
-        desktop: { width: 375, m: [0.866, -0.866, 223, 0.5, 0.5, 272] },
-      },
-      {
-        theme: "gray-dark",
-        cardholder: "Phoenix Baker",
-        mobile: { width: 259, m: [0.866, -0.866, 151.693, 0.5, 0.5, 100.354] },
-        desktop: { width: 375, m: [0.866, -0.866, 223, 0.5, 0.5, 208] },
-      },
-      {
-        theme: "transparent",
-        cardholder: "Olivia Rhye",
-        mobile: { width: 259, m: [0.866, -0.866, 151.693, 0.5, 0.5, 56.234] },
-        desktop: { width: 375, m: [0.866, -0.866, 223, 0.5, 0.5, 144] },
-      },
-      {
-        theme: "brand-dark",
-        cardholder: "Lana Steiner",
-        mobile: { width: 259, m: [0.866, -0.866, 151.693, 0.5, 0.5, 12.117] },
-        desktop: { width: 375, m: [0.866, -0.866, 223, 0.5, 0.5, 80] },
-      },
-      {
-        theme: "transparent-gradient",
-        cardholder: "Demi Wilkinson",
-        mobile: { width: 259, m: [0.866, -0.866, 151.693, 0.5, 0.5, -32] },
-        desktop: { width: 375, m: [0.866, -0.866, 223, 0.5, 0.5, 16] },
-      },
-    ],
-  },
-  spread: {
-    box: "bg-linear-150 from-(--color-brand-800) to-(--color-brand-700) desktop:h-[560px]",
-    cards: [
-      {
-        theme: "transparent-gradient",
-        cardholder: "Phoenix Baker",
-        mobile: { width: 312, m: [0.866, -0.866, 176.969, 0.5, 0.5, 111.844] },
-        desktop: {
-          width: 479,
-          m: [0.866, -0.866, 257.552, 0.501, 0.501, 231.697],
-        },
-      },
-      {
-        theme: "transparent-gradient",
-        cardholder: "Olivia Rhye",
-        mobile: {
-          width: 312,
-          m: [0.707, -0.966, 211.144, 0.707, 0.259, 39.654],
-        },
-        desktop: {
-          width: 479,
-          m: [0.706, -0.966, 309.953, 0.708, 0.259, 120.813],
-        },
-      },
-      {
-        theme: "transparent-gradient",
-        cardholder: "Lana Steiner",
-        mobile: { width: 312, m: [0.5, -1, 246.657, 0.866, 0, -23.361] },
-        desktop: { width: 479, m: [0.499, -1, 364.407, 0.866, 0, 24.021] },
-      },
-    ],
-  },
-}
-
-// Ma trận CSS matrix(a, b, c, d, tx, ty); thẻ dựng ở khung gốc 316 nên nhân tỉ lệ; bóng dựng đúng kích thước nên không nhân.
-function toCss({ width, m }: { width: number; m: Matrix }, scale: boolean) {
-  const s = scale ? width / 316 : 1
-  const [a, c, tx, b, d, ty] = m
-  return `matrix(${a * s}, ${b * s}, ${c * s}, ${d * s}, ${tx}, ${ty})`
-}
-
 type FeaturesCreditCardsProps = React.ComponentProps<"section"> & {
-  variant?: "fan" | "stack" | "spread"
+  variant?: CreditCardStageVariant
   subheading?: React.ReactNode
   title?: React.ReactNode
   description?: React.ReactNode
@@ -180,7 +67,6 @@ export function FeaturesCreditCards({
   className,
   ...props
 }: FeaturesCreditCardsProps) {
-  const layout = LAYOUTS[variant]
   return (
     <section
       className={cn(
@@ -246,48 +132,7 @@ export function FeaturesCreditCards({
               </li>
             ))}
           </ul>
-          <div
-            aria-hidden="true"
-            className={cn(
-              "relative -mx-2xl h-[320px] tablet:-mx-3xl desktop:mx-0 desktop:flex-1",
-              layout.box
-            )}
-          >
-            <div className="absolute inset-y-0 left-1/2 w-[393px] -translate-x-1/2 desktop:left-0 desktop:w-full desktop:translate-x-0">
-              {layout.cards.map((card, i) => {
-                const style = {
-                  "--card-m": toCss(card.mobile, !card.shadow),
-                  "--card-d": toCss(card.desktop, !card.shadow),
-                } as React.CSSProperties
-                const position =
-                  "absolute top-0 left-0 origin-top-left [transform:var(--card-m)] desktop:[transform:var(--card-d)]"
-                return card.shadow ? (
-                  <div
-                    key={i}
-                    style={
-                      {
-                        ...style,
-                        "--shadow-w": `${card.mobile.width}px`,
-                        "--shadow-dw": `${card.desktop.width}px`,
-                      } as React.CSSProperties
-                    }
-                    className={cn(
-                      position,
-                      "aspect-[375/226] w-(--shadow-w) rounded-3xl bg-(--color-neutral-900) opacity-15 blur-[16px] desktop:w-(--shadow-dw)"
-                    )}
-                  />
-                ) : (
-                  <CreditCard
-                    key={i}
-                    style={style}
-                    theme={card.theme}
-                    cardholder={card.cardholder}
-                    className={position}
-                  />
-                )
-              })}
-            </div>
-          </div>
+          <CreditCardStage variant={variant} className="desktop:flex-1" />
         </div>
       </div>
     </section>

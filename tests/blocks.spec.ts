@@ -4005,6 +4005,35 @@ test("block features-31: tab dọc chọn bằng phím, Link Learn more nằm ng
   expect(Math.round(linkBox.y - (tab.y + tab.height))).toBe(16)
 })
 
+test("block features-35 đến 38: chiều cao Figma desktop và mobile, hình thay qua prop media", async ({
+  page,
+}) => {
+  const cases: [string, number[], number[]][] = [
+    ["features-35", [976], [1340]],
+    ["features-36", [1056], [1308]],
+    ["features-37", [976], [1308]],
+    ["features-38", [976], [1308]],
+  ]
+  for (const [name, desk, mob] of cases) {
+    expect(await sectionHeights(page, name, 1440)).toEqual(desk)
+    expect(await sectionHeights(page, name, 393)).toEqual(mob)
+  }
+  await page.setViewportSize({ width: 1440, height: 900 })
+  for (const [name, count] of [
+    ["features-36", 2],
+    ["features-37", 4],
+    ["features-38", 3],
+  ] as const) {
+    await page.goto(`/view/${name}`)
+    await expect(page.locator('[data-slot="credit-card"]')).toHaveCount(count)
+    await expect(page.getByRole("tab")).toHaveCount(3)
+  }
+  await page.goto("/view/features-35")
+  await expect(
+    page.locator('[data-slot="iphone-mockup"]').filter({ visible: true })
+  ).toHaveCount(2)
+})
+
 test("block faq-02: mục đang mở có nền, mục đóng không nền", async ({
   page,
 }) => {

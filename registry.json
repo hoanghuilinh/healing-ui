@@ -5433,6 +5433,10 @@
         {
           "path": "registry/healing/blocks/features-23/components/credit-card.tsx",
           "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-23/components/credit-card-stage.tsx",
+          "type": "registry:component"
         }
       ]
     },
@@ -5462,6 +5466,10 @@
         {
           "path": "registry/healing/blocks/features-24/components/credit-card.tsx",
           "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-24/components/credit-card-stage.tsx",
+          "type": "registry:component"
         }
       ]
     },
@@ -5490,6 +5498,10 @@
         },
         {
           "path": "registry/healing/blocks/features-25/components/credit-card.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-25/components/credit-card-stage.tsx",
           "type": "registry:component"
         }
       ]
@@ -5850,6 +5862,198 @@
         },
         {
           "path": "registry/healing/blocks/features-34/components/laptop-mockup.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "features-35",
+      "type": "registry:block",
+      "title": "Features 35",
+      "description": "Section tính năng theo Figma Features section (tabs-mockup-09): 3 tab dọc có Learn more bên trái, hai iPhone so le bên phải.",
+      "dependencies": ["@base-ui/react", "@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/link"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#features-35",
+      "files": [
+        {
+          "path": "registry/healing/blocks/features-35/page.tsx",
+          "type": "registry:page",
+          "target": "app/features-35/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/features-35/components/features-tabs-side.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-35/components/screen-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-35/components/desktop-dashboard.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-35/components/mockup-dashboard.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-35/components/laptop-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-35/components/iphone-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-35/components/phones-stage.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "features-36",
+      "type": "registry:block",
+      "title": "Features 36",
+      "description": "Section tính năng theo Figma Features section (tabs-mockup-10): 3 tab dọc bên trái, hai thẻ ngân hàng xoay chéo trên ô xám.",
+      "dependencies": ["@base-ui/react", "@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/link"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#features-36",
+      "files": [
+        {
+          "path": "registry/healing/blocks/features-36/page.tsx",
+          "type": "registry:page",
+          "target": "app/features-36/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/features-36/components/features-tabs-side.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-36/components/screen-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-36/components/desktop-dashboard.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-36/components/mockup-dashboard.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-36/components/laptop-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-36/components/credit-card.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-36/components/credit-card-stage.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "features-37",
+      "type": "registry:block",
+      "title": "Features 37",
+      "description": "Section tính năng theo Figma Features section (tabs-mockup-11): 3 tab dọc bên trái, 4 thẻ ngân hàng isometric xếp chồng.",
+      "dependencies": ["@base-ui/react", "@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/link"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#features-37",
+      "files": [
+        {
+          "path": "registry/healing/blocks/features-37/page.tsx",
+          "type": "registry:page",
+          "target": "app/features-37/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/features-37/components/features-tabs-side.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-37/components/screen-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-37/components/desktop-dashboard.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-37/components/mockup-dashboard.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-37/components/laptop-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-37/components/credit-card.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-37/components/credit-card-stage.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "features-38",
+      "type": "registry:block",
+      "title": "Features 38",
+      "description": "Section tính năng theo Figma Features section (tabs-mockup-12): 3 tab dọc bên trái, 3 thẻ kính mờ xoè trên nền brand.",
+      "dependencies": ["@base-ui/react", "@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/link"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#features-38",
+      "files": [
+        {
+          "path": "registry/healing/blocks/features-38/page.tsx",
+          "type": "registry:page",
+          "target": "app/features-38/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/features-38/components/features-tabs-side.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-38/components/screen-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-38/components/desktop-dashboard.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-38/components/mockup-dashboard.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-38/components/laptop-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-38/components/credit-card.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-38/components/credit-card-stage.tsx",
           "type": "registry:component"
         }
       ]
