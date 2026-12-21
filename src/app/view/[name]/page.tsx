@@ -268,6 +268,12 @@ import SignUp03 from "@/registry/healing/blocks/sign-up-03/page"
 import SignUp04 from "@/registry/healing/blocks/sign-up-04/page"
 import SignUp05 from "@/registry/healing/blocks/sign-up-05/page"
 import SignUp06 from "@/registry/healing/blocks/sign-up-06/page"
+import SignUp07 from "@/registry/healing/blocks/sign-up-07/page"
+import SignUp08 from "@/registry/healing/blocks/sign-up-08/page"
+import SignUp09 from "@/registry/healing/blocks/sign-up-09/page"
+import SignUp10 from "@/registry/healing/blocks/sign-up-10/page"
+import SignUp11 from "@/registry/healing/blocks/sign-up-11/page"
+import SignUp12 from "@/registry/healing/blocks/sign-up-12/page"
 
 // Trang xem riêng một block (không có thanh trên của site): iframe trong /blocks và nút "Mở tab mới".
 const BLOCK_PAGES: Record<string, React.ComponentType> = {
@@ -293,6 +299,12 @@ const BLOCK_PAGES: Record<string, React.ComponentType> = {
   "sign-up-04": SignUp04,
   "sign-up-05": SignUp05,
   "sign-up-06": SignUp06,
+  "sign-up-07": SignUp07,
+  "sign-up-08": SignUp08,
+  "sign-up-09": SignUp09,
+  "sign-up-10": SignUp10,
+  "sign-up-11": SignUp11,
+  "sign-up-12": SignUp12,
   "forgot-password-01": ForgotPassword01,
   "email-verification-01": EmailVerification01,
   "cta-01": Cta01,

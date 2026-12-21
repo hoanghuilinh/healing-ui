@@ -3301,6 +3301,372 @@
       ]
     },
     {
+      "name": "sign-up-07",
+      "type": "registry:block",
+      "title": "Sign up 07",
+      "description": "Trang đăng ký theo Figma Sign up page (split-image): form và ảnh bo trái 80 bên phải.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/field",
+        "@healing/input",
+        "@healing/link",
+        "@healing/password-input",
+        "@healing/rating",
+        "@healing/requirement-list",
+        "@healing/separator",
+        "@healing/social-button",
+        "@healing/checkbox"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#sign-up-07",
+      "files": [
+        {
+          "path": "registry/healing/blocks/sign-up-07/page.tsx",
+          "type": "registry:page",
+          "target": "app/signup/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/sign-up-07/components/signup-split.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/sign-up-02/components/signup-form.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/cta-20/components/quote-image.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-41/components/screen-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-41/components/desktop-dashboard.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/log-in-14/components/login-split-media.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/log-in-02/components/login-form.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-22/components/chart-mockup.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "sign-up-08",
+      "type": "registry:block",
+      "title": "Sign up 08",
+      "description": "Trang đăng ký theo Figma Sign up page (split-quote-image-01): form và ảnh có thẻ trích dẫn nổi.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/field",
+        "@healing/input",
+        "@healing/link",
+        "@healing/password-input",
+        "@healing/rating",
+        "@healing/requirement-list",
+        "@healing/separator",
+        "@healing/social-button",
+        "@healing/checkbox"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#sign-up-08",
+      "files": [
+        {
+          "path": "registry/healing/blocks/sign-up-08/page.tsx",
+          "type": "registry:page",
+          "target": "app/signup/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/sign-up-07/components/signup-split.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/sign-up-02/components/signup-form.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/cta-20/components/quote-image.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-41/components/screen-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-41/components/desktop-dashboard.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/log-in-14/components/login-split-media.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/log-in-02/components/login-form.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-22/components/chart-mockup.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "sign-up-09",
+      "type": "registry:block",
+      "title": "Sign up 09",
+      "description": "Trang đăng ký theo Figma Sign up page (split-quote-image-02): form và bốn nút mạng xã hội, OR, email; ảnh bo 20 có khung trích dẫn.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/field",
+        "@healing/input",
+        "@healing/link",
+        "@healing/password-input",
+        "@healing/rating",
+        "@healing/requirement-list",
+        "@healing/separator",
+        "@healing/social-button",
+        "@healing/checkbox"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#sign-up-09",
+      "files": [
+        {
+          "path": "registry/healing/blocks/sign-up-09/page.tsx",
+          "type": "registry:page",
+          "target": "app/signup/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/sign-up-07/components/signup-split.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/sign-up-02/components/signup-form.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/cta-20/components/quote-image.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-41/components/screen-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-41/components/desktop-dashboard.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/log-in-14/components/login-split-media.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/log-in-02/components/login-form.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-22/components/chart-mockup.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "sign-up-10",
+      "type": "registry:block",
+      "title": "Sign up 10",
+      "description": "Trang đăng ký theo Figma Sign up page (split-mockup): form và dashboard tràn mép phải.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/field",
+        "@healing/input",
+        "@healing/link",
+        "@healing/password-input",
+        "@healing/rating",
+        "@healing/requirement-list",
+        "@healing/separator",
+        "@healing/social-button",
+        "@healing/checkbox"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#sign-up-10",
+      "files": [
+        {
+          "path": "registry/healing/blocks/sign-up-10/page.tsx",
+          "type": "registry:page",
+          "target": "app/signup/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/sign-up-07/components/signup-split.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/sign-up-02/components/signup-form.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/cta-20/components/quote-image.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-41/components/screen-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-41/components/desktop-dashboard.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/log-in-14/components/login-split-media.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/log-in-02/components/login-form.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-22/components/chart-mockup.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "sign-up-11",
+      "type": "registry:block",
+      "title": "Sign up 11",
+      "description": "Trang đăng ký theo Figma Sign up page (split-mockup-quote): form và trích dẫn trên dashboard tràn mép.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/field",
+        "@healing/input",
+        "@healing/link",
+        "@healing/password-input",
+        "@healing/rating",
+        "@healing/requirement-list",
+        "@healing/separator",
+        "@healing/social-button",
+        "@healing/checkbox"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#sign-up-11",
+      "files": [
+        {
+          "path": "registry/healing/blocks/sign-up-11/page.tsx",
+          "type": "registry:page",
+          "target": "app/signup/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/sign-up-07/components/signup-split.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/sign-up-02/components/signup-form.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/cta-20/components/quote-image.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-41/components/screen-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-41/components/desktop-dashboard.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/log-in-14/components/login-split-media.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/log-in-02/components/login-form.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-22/components/chart-mockup.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "sign-up-12",
+      "type": "registry:block",
+      "title": "Sign up 12",
+      "description": "Trang đăng ký theo Figma Sign up page (split-carousel): form và carousel trên nền brand bo 20.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/field",
+        "@healing/input",
+        "@healing/link",
+        "@healing/password-input",
+        "@healing/rating",
+        "@healing/requirement-list",
+        "@healing/separator",
+        "@healing/social-button",
+        "@healing/checkbox"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#sign-up-12",
+      "files": [
+        {
+          "path": "registry/healing/blocks/sign-up-12/page.tsx",
+          "type": "registry:page",
+          "target": "app/signup/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/sign-up-07/components/signup-split.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/sign-up-02/components/signup-form.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/cta-20/components/quote-image.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-41/components/screen-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-41/components/desktop-dashboard.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/log-in-14/components/login-split-media.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/log-in-02/components/login-form.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-22/components/chart-mockup.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "email-verification-01",
       "type": "registry:block",
       "title": "Email verification 01",

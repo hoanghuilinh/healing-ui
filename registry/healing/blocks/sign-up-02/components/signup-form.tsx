@@ -185,32 +185,37 @@ const SOCIALS = [
 /**
  * social-first (simple-social-login-leading): Google, GitHub; Divider; email.
  * email-first (simple-social-logins): email; Divider OR; Google, GitHub, Facebook, Apple. Các khối cách 24.
+ * count, dividerLabel: đổi số nút và chữ trên Divider (split-quote-image-02: bốn nút, OR, rồi email).
  */
 export function SignUpEmailSocial({
   order,
+  count = order === "social-first" ? 2 : 4,
+  dividerLabel = order === "social-first" ? undefined : "OR",
 }: {
   order: "social-first" | "email-first"
+  count?: 2 | 4
+  dividerLabel?: string
 }) {
-  const socials = order === "social-first" ? SOCIALS.slice(0, 2) : SOCIALS
   const group = (
     <SocialButtonGroup size="lg">
-      {socials.map(([social, name]) => (
+      {SOCIALS.slice(0, count).map(([social, name]) => (
         <SocialButton key={social} social={social} theme="color" size="lg">
           Sign up with {name}
         </SocialButton>
       ))}
     </SocialButtonGroup>
   )
+  const divider = <Separator>{dividerLabel}</Separator>
   return order === "social-first" ? (
     <div className="flex flex-col gap-4xl">
       {group}
-      <Separator />
+      {divider}
       <EmailOnlyForm />
     </div>
   ) : (
     <div className="flex flex-col gap-4xl">
       <EmailOnlyForm />
-      <Separator>OR</Separator>
+      {divider}
       {group}
     </div>
   )

@@ -69,7 +69,7 @@ const CHEVRON =
   "inline-flex size-9 shrink-0 items-center justify-center rounded-full text-fg-white outline-none hover:bg-(--color-alpha-white-10) focus-visible:shadow-focus-ring [&>svg]:size-5"
 
 /** split-carousel: biểu đồ 432 x 300 (thẻ Users over time và vòng Active users), tiêu đề on-brand, mũi tên 36 và 6 chấm (chấm đang chọn dài 16). */
-function BrandCarousel() {
+export function BrandCarousel() {
   const [index, setIndex] = React.useState(0)
   const count = SLIDES.length
   const go = (i: number) => setIndex((i + count) % count)
@@ -146,7 +146,7 @@ function BrandCarousel() {
 }
 
 /** split-mockup-quote: trích dẫn Display sm Medium, tên Text lg, chức danh Text md, 5 sao neutral; cách 80 là dashboard tràn mép. */
-function QuoteMockup() {
+export function QuoteMockup() {
   return (
     <div className="absolute inset-x-0 top-0 flex flex-col gap-9xl pt-10xl pr-8xl pl-9xl">
       <figure className="flex flex-col gap-4xl">

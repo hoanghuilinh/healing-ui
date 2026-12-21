@@ -4423,6 +4423,46 @@ test("block sign-up-02 đến 06: chiều cao đúng Figma, điều kiện mật
   ).toHaveCount(4)
 })
 
+test("block sign-up-07 đến 12: cột form đúng Figma, chân trang có email hỗ trợ, dưới 1024 chỉ còn form", async ({
+  page,
+}) => {
+  const col = page.locator('[class*="max-w-[360px]"]').first()
+  // [tên, desktop: trái, đỉnh, cao, có chân trang] theo Figma Sign up page split-*.
+  const cases: [string, number, number, number, boolean][] = [
+    ["sign-up-07", 180, 174, 612, true],
+    ["sign-up-08", 180, 174, 612, false],
+    ["sign-up-09", 180, 171, 618, false],
+    ["sign-up-10", 108, 174, 612, true],
+    ["sign-up-11", 108, 174, 612, true],
+    ["sign-up-12", 180, 174, 612, true],
+  ]
+  for (const [name, left, top, h, footer] of cases) {
+    await page.setViewportSize({ width: 1440, height: 960 })
+    await page.goto(`/view/${name}`)
+    const box = (await col.boundingBox())!
+    expect([
+      name,
+      Math.round(box.x),
+      Math.round(box.y),
+      Math.round(box.height),
+    ]).toEqual([name, left, top, h])
+    await expect(
+      page.getByRole("link", { name: "help@company.com" })
+    ).toHaveCount(footer ? 1 : 0)
+    expect(
+      await page.evaluate(() => document.documentElement.scrollHeight)
+    ).toBe(960)
+    await page.setViewportSize({ width: 393, height: 812 })
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth)
+    ).toBe(393)
+    if (footer)
+      await expect(
+        page.getByRole("link", { name: "help@company.com" })
+      ).toBeHidden()
+  }
+})
+
 test("block faq-02: mục đang mở có nền, mục đóng không nền", async ({
   page,
 }) => {
