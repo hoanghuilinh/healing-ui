@@ -3047,6 +3047,43 @@ for (const [name, slot, desk, mob, phones, screens] of [
   })
 }
 
+for (const [name, slot, desk, mob] of [
+  ["cta-15", "cta-abstract-images", 688, 940],
+  ["cta-16", "cta-split-image", 720, 820],
+  // Figma mobile 706 dùng chữ khác desktop (tiêu đề 1 dòng, mô tả 2 dòng); code giữ chữ desktop nên cao hơn 10.
+  ["cta-17", "cta-split-image-columns", 784, 716],
+  ["cta-18", "cta-split-image-centered", 982, 738],
+  ["cta-19", "cta-split-image-card", 592, 746],
+] as const) {
+  test(`block ${name}: cao khớp Figma; ảnh trang trí ẩn khỏi trình đọc màn hình; hai nút là link`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.goto(`/view/${name}`)
+    const roots = page.locator(`[data-slot=${slot}]`)
+    const root = roots.first()
+    expect(Math.round((await root.boundingBox())!.height)).toBe(desk)
+    await expect(root.locator("[aria-hidden=true]").first()).toBeAttached()
+    await expect(root.getByRole("img")).toHaveCount(0)
+    const primary = root.getByRole("link", { name: "Get started" })
+    const secondary = root.getByRole("link", { name: "Learn more" })
+    expect((await secondary.boundingBox())!.x).toBeLessThan(
+      (await primary.boundingBox())!.x
+    )
+    if (name === "cta-15") {
+      const bg = (i: number) =>
+        roots.nth(i).evaluate((e) => getComputedStyle(e).backgroundColor)
+      expect(await bg(1)).not.toBe(await bg(0))
+    }
+    await page.setViewportSize({ width: 393, height: 900 })
+    await page.reload()
+    expect(Math.round((await root.boundingBox())!.height)).toBe(mob)
+    expect((await primary.boundingBox())!.y).toBeLessThan(
+      (await secondary.boundingBox())!.y
+    )
+  })
+}
+
 test("block faq-02: mục đang mở có nền, mục đóng không nền", async ({
   page,
 }) => {

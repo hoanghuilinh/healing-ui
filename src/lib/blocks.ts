@@ -1218,6 +1218,46 @@ export const BLOCKS: readonly Block[] = [
     figma: "1365:198719",
     files: ["registry/healing/blocks/cta-14/page.tsx", "registry/healing/blocks/cta-14/components/cta-screen-card.tsx", "registry/healing/blocks/cta-14/components/desktop-dashboard.tsx", "registry/healing/blocks/cta-14/components/screen-mockup.tsx"],
   },
+  {
+    name: "cta-15",
+    title: "CTA abstract images",
+    description: "Kêu gọi hành động cạnh cụm 5 ảnh đặt tự do.",
+    category: "marketing",
+    figma: "1365:198726",
+    files: ["registry/healing/blocks/cta-15/page.tsx", "registry/healing/blocks/cta-15/components/cta-abstract-images.tsx"],
+  },
+  {
+    name: "cta-16",
+    title: "CTA split image",
+    description: "Kêu gọi hành động chia đôi: chữ có danh sách lợi ích, nửa còn lại là ảnh cao trọn section.",
+    category: "marketing",
+    figma: "1365:198709",
+    files: ["registry/healing/blocks/cta-16/page.tsx", "registry/healing/blocks/cta-16/components/cta-split-image.tsx"],
+  },
+  {
+    name: "cta-17",
+    title: "CTA split image columns",
+    description: "Kêu gọi hành động hai cột: chữ và hai nút cạnh ảnh.",
+    category: "marketing",
+    figma: "1365:198707",
+    files: ["registry/healing/blocks/cta-17/page.tsx", "registry/healing/blocks/cta-17/components/cta-split-image-columns.tsx"],
+  },
+  {
+    name: "cta-18",
+    title: "CTA split image centered",
+    description: "Kêu gọi hành động căn giữa trên nền xám, ảnh rộng đè lên mép dưới.",
+    category: "marketing",
+    figma: "1365:198705",
+    files: ["registry/healing/blocks/cta-18/page.tsx", "registry/healing/blocks/cta-18/components/cta-split-image-centered.tsx"],
+  },
+  {
+    name: "cta-19",
+    title: "CTA split image card",
+    description: "Thẻ kêu gọi hành động nền thương hiệu với ảnh bên phải.",
+    category: "marketing",
+    figma: "1365:198703",
+    files: ["registry/healing/blocks/cta-19/page.tsx", "registry/healing/blocks/cta-19/components/cta-split-image-card.tsx"],
+  },
 ]
 
 /** Trang xem riêng của mọi block (test a11y, ảnh chụp). */

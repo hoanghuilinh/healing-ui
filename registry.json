@@ -1753,6 +1753,122 @@
       "dependencies": ["@healing-icons/react"]
     },
     {
+      "name": "cta-15",
+      "type": "registry:block",
+      "title": "CTA abstract images",
+      "description": "CTA section with copy and two buttons beside a free-form collage of five images.",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#cta-15",
+      "files": [
+        {
+          "path": "registry/healing/blocks/cta-15/page.tsx",
+          "type": "registry:page",
+          "target": "app/cta-15/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/cta-15/components/cta-abstract-images.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "cta-16",
+      "type": "registry:block",
+      "title": "CTA split image",
+      "description": "Split CTA section: copy with a checklist on one half, a full-height image on the other.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#cta-16",
+      "files": [
+        {
+          "path": "registry/healing/blocks/cta-16/page.tsx",
+          "type": "registry:page",
+          "target": "app/cta-16/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/cta-16/components/cta-split-image.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "cta-17",
+      "type": "registry:block",
+      "title": "CTA split image columns",
+      "description": "Two-column CTA section with copy and buttons beside an image.",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#cta-17",
+      "files": [
+        {
+          "path": "registry/healing/blocks/cta-17/page.tsx",
+          "type": "registry:page",
+          "target": "app/cta-17/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/cta-17/components/cta-split-image-columns.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "cta-18",
+      "type": "registry:block",
+      "title": "CTA split image centered",
+      "description": "Centered CTA on a gray band with a wide image overlapping its bottom edge.",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#cta-18",
+      "files": [
+        {
+          "path": "registry/healing/blocks/cta-18/page.tsx",
+          "type": "registry:page",
+          "target": "app/cta-18/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/cta-18/components/cta-split-image-centered.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "cta-19",
+      "type": "registry:block",
+      "title": "CTA split image card",
+      "description": "Brand CTA card with copy and buttons beside an image.",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#cta-19",
+      "files": [
+        {
+          "path": "registry/healing/blocks/cta-19/page.tsx",
+          "type": "registry:page",
+          "target": "app/cta-19/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/cta-19/components/cta-split-image-card.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "cta-01",
       "type": "registry:block",
       "title": "CTA 01",
