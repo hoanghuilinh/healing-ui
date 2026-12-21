@@ -5153,6 +5153,95 @@
       ]
     },
     {
+      "name": "features-15",
+      "type": "registry:block",
+      "title": "Features 15",
+      "description": "Section tính năng theo Figma Features section (alternating-layout-01): 3 hàng chữ có dòng tích xen kẽ với mockup màn hình.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/featured-icon"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#features-15",
+      "files": [
+        {
+          "path": "registry/healing/blocks/features-15/page.tsx",
+          "type": "registry:page",
+          "target": "app/features-15/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/features-15/components/features-alternating-checks.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-15/components/screen-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-15/components/desktop-dashboard.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "features-16",
+      "type": "registry:block",
+      "title": "Features 16",
+      "description": "Section tính năng theo Figma Features section (alternating-layout-02): 3 hàng chữ có hai nút xen kẽ với mockup trong khung xám.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/featured-icon",
+        "@healing/button"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#features-16",
+      "files": [
+        {
+          "path": "registry/healing/blocks/features-16/page.tsx",
+          "type": "registry:page",
+          "target": "app/features-16/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/features-16/components/features-alternating-actions.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-16/components/screen-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-16/components/desktop-dashboard.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "features-17",
+      "type": "registry:block",
+      "title": "Features 17",
+      "description": "Section tính năng theo Figma Features section (alternating-layout-04): 3 hàng chữ có dòng tích xen kẽ với ảnh sát mép trang.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/featured-icon"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#features-17",
+      "files": [
+        {
+          "path": "registry/healing/blocks/features-17/page.tsx",
+          "type": "registry:page",
+          "target": "app/features-17/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/features-17/components/features-alternating-images.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "pricing-01",
       "type": "registry:block",
       "title": "Pricing 01",

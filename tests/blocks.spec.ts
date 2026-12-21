@@ -3790,6 +3790,50 @@ test("block features-13: mỗi cỡ màn hình chỉ hiện một trình phát v
   }
 })
 
+test("block features-15 đến 17: chiều cao Figma desktop và mobile", async ({
+  page,
+}) => {
+  const cases: [string, number[], number[]][] = [
+    ["features-15", [2176], [2510]],
+    // Figma mobile dùng mô tả ngắn hơn desktop ở hàng 1, 2 (FB-114); code một nội dung nên mobile cao hơn 72.
+    ["features-16", [1840], [2340]],
+    ["features-17", [2392], [2540]],
+  ]
+  for (const [name, desk, mob] of cases) {
+    expect(await sectionHeights(page, name, 1440)).toEqual(desk)
+    expect(await sectionHeights(page, name, 393)).toEqual(mob)
+  }
+})
+
+test("block features-15: mockup xen kẽ trái phải ở desktop, 343 ở mobile", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto("/view/features-15")
+  const mocks = page.locator('[data-slot="screen-mockup"]')
+  await expect(mocks).toHaveCount(3)
+  const xs = await mocks.evaluateAll((els) =>
+    els.map((e) => Math.round(e.getBoundingClientRect().x))
+  )
+  expect(xs).toEqual([768, -91, 768])
+  await page.setViewportSize({ width: 393, height: 900 })
+  expect(Math.round((await mocks.first().boundingBox())!.width)).toBe(343)
+})
+
+test("block features-16: Learn more có tên hàng, họa tiết nét chỉ desktop", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto("/view/features-16")
+  await expect(
+    page.getByRole("link", { name: "Learn more about share team inboxes" })
+  ).toBeVisible()
+  const pattern = page.locator("svg[width='298']").first()
+  await expect(pattern).toBeVisible()
+  await page.setViewportSize({ width: 393, height: 900 })
+  await expect(pattern).toBeHidden()
+})
+
 test("block faq-02: mục đang mở có nền, mục đóng không nền", async ({
   page,
 }) => {

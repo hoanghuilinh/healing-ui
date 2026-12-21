@@ -747,7 +747,7 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
-| 8 | Features section | [1344:104](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1344-104) | registry/healing/blocks/features-01 đến 14 (block) | Có | Có | Có | Aligned | simple-icons-02 là features-01 (theme default, brand); simple-icons-01, 03, 04, icon-cards-01, 02 là features-02 đến 06 (FB-111); integrations-icons-01 đến 04 là features-07 đến 10 (FB-112); icons-and-image-01 đến 04 là features-11 đến 14 (FB-113); 28 type còn lại (mockup, tab, ảnh) làm dần |  |
+| 8 | Features section | [1344:104](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1344-104) | registry/healing/blocks/features-01 đến 17 (block) | Có | Có | Có | Aligned | simple-icons-02 là features-01 (theme default, brand); simple-icons-01, 03, 04, icon-cards-01, 02 là features-02 đến 06 (FB-111); integrations-icons-01 đến 04 là features-07 đến 10 (FB-112); icons-and-image-01 đến 04 là features-11 đến 14 (FB-113); alternating-layout-01, 02, 04 là features-15 đến 17 (FB-114); 25 type còn lại (mockup, tab, ảnh) làm dần |  |
 | 8 | Feature text | [1327:180772](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1327-180772) | registry/healing/ui/feature-text.tsx | Chưa | Chưa | Chưa | Planned |  |
 | 8 | Feature tab | [3285:387130](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=3285-387130) | registry/healing/ui/feature-tab.tsx | Chưa | Chưa | Chưa | Planned |  |
 

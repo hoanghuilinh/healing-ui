@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 21/12/2026
 
+- **Blocks**: `features-15` (3 hàng chữ có dòng tích xen kẽ mockup màn hình), `features-16` (3 hàng có hai nút xen kẽ mockup trong khung xám, họa tiết nét), `features-17` (3 hàng có dòng tích xen kẽ ô ảnh sát mép trang)
 - **Blocks**: `features-11` (lưới 2 x 2 tính năng, khung laptop có dashboard mẫu, mũi tên vẽ tay), `features-12` (3 tính năng có Learn more, ô ảnh), `features-13` (dải nền xám, video đè mép dưới), `features-14` (dải nền xám, ô ảnh rộng đè mép dưới)
 - **Blocks**: `features-07` (cột chữ có Badge và hai nút, 8 ô ứng dụng), `features-08` (chữ căn giữa, 16 ô ứng dụng, nút All integrations), `features-09` (6 tích hợp có View integration), `features-10` (6 thẻ tích hợp có icon nhô mép trên); ô ứng dụng dùng icon trung tính thay logo thật (FB-112)
 - **Blocks**: `features-02` (ba tính năng căn giữa), `features-03` (6 tính năng có Learn more), `features-04` (cột chữ trái, 6 tính năng chỉ chữ), `features-05` (4 thẻ tính năng nền xám), `features-06` (cột chữ trái, 4 thẻ 2 cột); features-02 đến 04 có theme brand
