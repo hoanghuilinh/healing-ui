@@ -1,4 +1,8 @@
-import { LoginForm, LoginHeader, SignUpPrompt } from "@/registry/healing/blocks/log-in-02/components/login-form"
+import {
+  LoginForm,
+  LoginHeader,
+  SignUpPrompt,
+} from "@/registry/healing/blocks/log-in-02/components/login-form"
 
 // Trang đăng nhập, form trong card tách khỏi đầu trang (Figma Log in page type card-separated).
 // Desktop: nền bg-secondary, cột 440, card bg-primary radius 16 đệm 32 shadow-sm; đệm trang trên 96, dưới 48.
@@ -7,7 +11,11 @@ export default function Page() {
   return (
     <div className="flex min-h-svh flex-col items-center bg-secondary pt-7xl pb-7xl tablet:px-3xl tablet:pt-10xl">
       <div className="flex w-full flex-col gap-5xl tablet:max-w-[440px]">
-        <LoginHeader title="Log in to your account" description="Welcome back! Please enter your details." className="px-2xl tablet:px-0" />
+        <LoginHeader
+          title="Log in to your account"
+          description="Welcome back! Please enter your details."
+          className="px-2xl tablet:px-0"
+        />
         <div className="bg-primary px-2xl pt-5xl pb-6xl tablet:rounded-2xl tablet:p-5xl tablet:shadow-sm">
           <LoginForm />
         </div>

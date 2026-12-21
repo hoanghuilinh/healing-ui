@@ -4244,6 +4244,56 @@ test("block not-found-12 đến 14: hình minh hoạ bên phải (desktop) hoặ
   }
 })
 
+test("block log-in-05 đến 08: cột 360 cao đúng Figma, thanh trên log-in-07 chỉ từ tablet", async ({
+  page,
+}) => {
+  const col = page.locator('[class*="max-w-[360px]"]').first()
+  // [tên, desktop: đỉnh, cao; mobile: đỉnh, cao] theo Figma Log in page.
+  const cases: [string, number, number, number, number][] = [
+    ["log-in-05", 96, 604, 48, 566],
+    ["log-in-06", 96, 439, 48, 449],
+    ["log-in-07", 168, 608, 48, 658],
+    ["log-in-08", 96, 690, 48, 662],
+  ]
+  for (const [name, top, h, mTop, mH] of cases) {
+    await page.setViewportSize({ width: 1440, height: 960 })
+    await page.goto(`/view/${name}`)
+    let box = (await col.boundingBox())!
+    expect([name, Math.round(box.y), Math.round(box.height)]).toEqual([
+      name,
+      top,
+      h,
+    ])
+    await page.setViewportSize({ width: 393, height: 812 })
+    box = (await col.boundingBox())!
+    expect([name, Math.round(box.y), Math.round(box.height)]).toEqual([
+      name,
+      mTop,
+      mH,
+    ])
+  }
+  // log-in-06: nút mạng xã hội đứng trước ô email.
+  await page.goto("/view/log-in-06")
+  const google = (await page
+    .getByRole("button", { name: "Continue with Google" })
+    .boundingBox())!
+  const email = (await page
+    .getByRole("textbox", { name: /Email/ })
+    .boundingBox())!
+  expect(google.y).toBeLessThan(email.y)
+  // log-in-07: thanh trên ẩn ở mobile, hiện từ tablet; Tabs vẫn đổi form.
+  await expect(page.locator("header")).toHaveCount(0)
+  await page.goto("/view/log-in-07")
+  await expect(page.locator("header")).toBeHidden()
+  await page.setViewportSize({ width: 1440, height: 960 })
+  await expect(page.locator("header")).toBeVisible()
+  await expect(
+    page.getByRole("link", { name: "Continue with SAML SSO" })
+  ).toBeVisible()
+  await page.getByRole("tab", { name: "Sign up" }).click()
+  await expect(page.getByRole("button", { name: "Get started" })).toBeVisible()
+})
+
 test("block faq-02: mục đang mở có nền, mục đóng không nền", async ({
   page,
 }) => {

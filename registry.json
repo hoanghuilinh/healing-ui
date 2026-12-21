@@ -2573,6 +2573,144 @@
       ]
     },
     {
+      "name": "log-in-05",
+      "type": "registry:block",
+      "title": "Log in 05",
+      "description": "Trang đăng nhập theo Figma Log in page (simple-minimal): logo có chữ, nhãn bắt buộc, Sign up và Forgot password cuối.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/checkbox",
+        "@healing/field",
+        "@healing/input",
+        "@healing/link",
+        "@healing/password-input",
+        "@healing/separator",
+        "@healing/social-button"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#log-in-05",
+      "files": [
+        {
+          "path": "registry/healing/blocks/log-in-05/page.tsx",
+          "type": "registry:page",
+          "target": "app/login/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/log-in-05/components/login-simple.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/log-in-02/components/login-form.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "log-in-06",
+      "type": "registry:block",
+      "title": "Log in 06",
+      "description": "Trang đăng nhập theo Figma Log in page (simple-social-login-leading): Google, GitHub trước, email sau, SAML SSO.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/checkbox",
+        "@healing/field",
+        "@healing/input",
+        "@healing/link",
+        "@healing/password-input",
+        "@healing/separator",
+        "@healing/social-button"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#log-in-06",
+      "files": [
+        {
+          "path": "registry/healing/blocks/log-in-06/page.tsx",
+          "type": "registry:page",
+          "target": "app/login/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/log-in-05/components/login-simple.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/log-in-02/components/login-form.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "log-in-07",
+      "type": "registry:block",
+      "title": "Log in 07",
+      "description": "Trang đăng nhập theo Figma Log in page (simple-header-navigation): thanh trên có logo và Sign up, Tabs track, SAML SSO.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/checkbox",
+        "@healing/field",
+        "@healing/input",
+        "@healing/link",
+        "@healing/password-input",
+        "@healing/separator",
+        "@healing/social-button",
+        "@healing/requirement-list",
+        "@healing/tabs"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#log-in-07",
+      "files": [
+        {
+          "path": "registry/healing/blocks/log-in-07/page.tsx",
+          "type": "registry:page",
+          "target": "app/login/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/log-in-01/components/auth-form.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "log-in-08",
+      "type": "registry:block",
+      "title": "Log in 08",
+      "description": "Trang đăng nhập theo Figma Log in page (simple-illustration): hình mây có biểu tượng đăng nhập thay logo.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/checkbox",
+        "@healing/field",
+        "@healing/input",
+        "@healing/link",
+        "@healing/password-input",
+        "@healing/separator",
+        "@healing/social-button"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#log-in-08",
+      "files": [
+        {
+          "path": "registry/healing/blocks/log-in-08/page.tsx",
+          "type": "registry:page",
+          "target": "app/login/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/log-in-05/components/login-simple.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/log-in-02/components/login-form.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "log-in-03",
       "type": "registry:block",
       "title": "Log in 03",

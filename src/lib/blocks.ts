@@ -60,6 +60,53 @@ export const BLOCKS: readonly Block[] = [
     ],
   },
   {
+    name: "log-in-05",
+    title: "Log in 05",
+    description: "Trang đăng nhập tối giản: logo có chữ, email và mật khẩu bắt buộc, cuối là Sign up và Forgot password.",
+    category: "authentication",
+    figma: "1267:132056",
+    files: [
+      "registry/healing/blocks/log-in-05/page.tsx",
+      "registry/healing/blocks/log-in-05/components/login-simple.tsx",
+      "registry/healing/blocks/log-in-02/components/login-form.tsx",
+    ],
+  },
+  {
+    name: "log-in-06",
+    title: "Log in 06",
+    description: "Trang đăng nhập ưu tiên mạng xã hội: Google, GitHub trước, ngăn bằng đường kẻ, rồi email; link SAML SSO.",
+    category: "authentication",
+    figma: "1267:132018",
+    files: [
+      "registry/healing/blocks/log-in-06/page.tsx",
+      "registry/healing/blocks/log-in-05/components/login-simple.tsx",
+      "registry/healing/blocks/log-in-02/components/login-form.tsx",
+    ],
+  },
+  {
+    name: "log-in-07",
+    title: "Log in 07",
+    description: "Trang đăng nhập có thanh trên (logo, Sign up), Tabs Sign up · Log in kiểu track, link SAML SSO.",
+    category: "authentication",
+    figma: "1267:132107",
+    files: [
+      "registry/healing/blocks/log-in-07/page.tsx",
+      "registry/healing/blocks/log-in-01/components/auth-form.tsx",
+    ],
+  },
+  {
+    name: "log-in-08",
+    title: "Log in 08",
+    description: "Trang đăng nhập có hình mây và biểu tượng đăng nhập thay logo, form như Log in 02.",
+    category: "authentication",
+    figma: "1267:132124",
+    files: [
+      "registry/healing/blocks/log-in-08/page.tsx",
+      "registry/healing/blocks/log-in-05/components/login-simple.tsx",
+      "registry/healing/blocks/log-in-02/components/login-form.tsx",
+    ],
+  },
+  {
     name: "sign-up-01",
     title: "Sign up 01",
     description: "Trang đăng ký đơn giản: tên, email, mật khẩu có điều kiện, đăng ký Google, GitHub. Cùng form với Log in 01, mở sẵn tab Sign up.",
