@@ -676,9 +676,9 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
-| 8 | Action sheet | [16508:83](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=16508-83) | registry/healing/ui/action-sheet.tsx | Chưa | Chưa | Chưa | Planned |  |
-| 8 | Bottom sheet with overlay | [15550:13536](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=15550-13536) | registry/healing/ui/bottom-sheet-with-overlay.tsx | Chưa | Chưa | Chưa | Planned |  |
-| 8 | Bottom sheet | [18103:549](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18103-549) | registry/healing/ui/bottom-sheet.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 8 | Action sheet | [16508:83](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=16508-83) | registry/healing/ui/drawer.tsx | Có | Có | Có | Stable | Drawer type action-sheet (DrawerActionGroup, DrawerActionItem, DrawerCancel); CS-154 |
+| 8 | Bottom sheet with overlay | [15550:13536](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=15550-13536) | registry/healing/ui/drawer.tsx | Có | Có | Có | Stable | Khung trình bày; code là Drawer type sheet; CS-154 |
+| 8 | Bottom sheet | [18103:549](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18103-549) | registry/healing/ui/drawer.tsx | Có | Có | Có | Stable | Drawer side bottom, type sheet (detent, grabber); header centered, featured, large-title, media chưa làm; CS-154 |
 
 ### Trang Snackbar ([17017:25](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17017-25))
 
