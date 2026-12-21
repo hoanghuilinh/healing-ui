@@ -63,3 +63,7 @@ Claude tự duyệt theo A13. Trang so Figma và code: Nav item và khung Sideba
 | label, icon | children, `icon` | nhãn Text xs, cắt một dòng |
 
 Style icon-active trong Figma trước đây không đổi gì khi hover; CS-145 tô khung icon bg-primary_hover như code (FB-87). Icon mục hiện tại giữ fg-quaternary như Figma.
+
+## Nav item dropdown (17/12/2026)
+
+[Nav item dropdown 1152:90366](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1152-90366) (open, current, state) là một Nav item làm nút mở và danh sách Nav item bên dưới, dùng trong menu mobile của Header navigation (Blocks). Code ghép: `Collapsible` chứa `SidebarMenuButton` làm `CollapsibleTrigger` (aria-expanded, aria-controls có sẵn), `CollapsibleContent` là `SidebarMenu` các `SidebarMenuButton` (như ví dụ nhóm con ở trang Sidebar). Không tách component vì không có hành vi riêng. Figma CS-146.

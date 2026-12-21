@@ -27,6 +27,7 @@
     { "id": "17187:320", "name": "Content label", "path": "/docs/components/content-label" },
     { "id": "13781:94629", "name": "Image upload", "path": "/docs/components/image-upload" },
     { "id": "14402:182579", "name": "Nav item (vertical)", "path": "/docs/components/sidebar" },
+    { "id": "1152:90366", "name": "Nav item dropdown", "path": "/docs/components/sidebar" },
     { "id": "1138:1954", "name": "Step", "path": "/docs/components/steps" },
     { "id": "1138:23", "name": "Step icon", "path": "/docs/components/steps" },
     { "id": "18285:1552", "name": "Step connector", "path": "/docs/components/steps" },
