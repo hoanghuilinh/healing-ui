@@ -8852,6 +8852,161 @@
       ]
     },
     {
+      "name": "hero-02",
+      "type": "registry:block",
+      "title": "Hero 02",
+      "description": "Hero đầu trang theo Figma Hero header section (split-image-02): Badge group, hai nút, ảnh nửa phải cắt chéo.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/avatar",
+        "@healing/avatar-group",
+        "@healing/badge-group",
+        "@healing/button",
+        "@healing/field",
+        "@healing/file-upload",
+        "@healing/input",
+        "@healing/rating"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#hero-02",
+      "files": [
+        {
+          "path": "registry/healing/blocks/hero-02/page.tsx",
+          "type": "registry:page",
+          "target": "app/hero-02/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/hero-02/components/hero-split.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "hero-03",
+      "type": "registry:block",
+      "title": "Hero 03",
+      "description": "Hero đầu trang theo Figma Hero header section (split-image-03): hai nút, ảnh bo góc lớn có hàng đợi tệp.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/avatar",
+        "@healing/avatar-group",
+        "@healing/badge-group",
+        "@healing/button",
+        "@healing/field",
+        "@healing/file-upload",
+        "@healing/input",
+        "@healing/rating"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#hero-03",
+      "files": [
+        {
+          "path": "registry/healing/blocks/hero-03/page.tsx",
+          "type": "registry:page",
+          "target": "app/hero-03/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/hero-02/components/hero-split.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "hero-04",
+      "type": "registry:block",
+      "title": "Hero 04",
+      "description": "Hero đầu trang theo Figma Hero header section (split-image-04): ô email, đánh giá 5 sao, ảnh bên phải.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/avatar",
+        "@healing/avatar-group",
+        "@healing/badge-group",
+        "@healing/button",
+        "@healing/field",
+        "@healing/file-upload",
+        "@healing/input",
+        "@healing/rating"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#hero-04",
+      "files": [
+        {
+          "path": "registry/healing/blocks/hero-04/page.tsx",
+          "type": "registry:page",
+          "target": "app/hero-04/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/hero-02/components/hero-split.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "hero-05",
+      "type": "registry:block",
+      "title": "Hero 05",
+      "description": "Hero đầu trang theo Figma Hero header section (split-image-05): nền lưới, tiêu đề rộng đè lên ảnh bo hai góc.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/avatar",
+        "@healing/avatar-group",
+        "@healing/badge-group",
+        "@healing/button",
+        "@healing/field",
+        "@healing/file-upload",
+        "@healing/input",
+        "@healing/rating"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#hero-05",
+      "files": [
+        {
+          "path": "registry/healing/blocks/hero-05/page.tsx",
+          "type": "registry:page",
+          "target": "app/hero-05/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/hero-02/components/hero-split.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "hero-06",
+      "type": "registry:block",
+      "title": "Hero 06",
+      "description": "Hero đầu trang theo Figma Hero header section (split-image-06): nền chấm, ô email, ảnh có nút phát video và mũi tên vẽ tay.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/avatar",
+        "@healing/avatar-group",
+        "@healing/badge-group",
+        "@healing/button",
+        "@healing/field",
+        "@healing/file-upload",
+        "@healing/input",
+        "@healing/rating"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#hero-06",
+      "files": [
+        {
+          "path": "registry/healing/blocks/hero-06/page.tsx",
+          "type": "registry:page",
+          "target": "app/hero-06/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/hero-02/components/hero-split.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "social-proof-01",
       "type": "registry:block",
       "title": "Social proof 01",

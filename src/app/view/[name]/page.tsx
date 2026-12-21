@@ -171,6 +171,11 @@ import TeamCollage from "@/registry/healing/blocks/team-13/page"
 import TeamCollageSplit from "@/registry/healing/blocks/team-14/page"
 import Blog01 from "@/registry/healing/blocks/blog-01/page"
 import Hero01 from "@/registry/healing/blocks/hero-01/page"
+import Hero02 from "@/registry/healing/blocks/hero-02/page"
+import Hero03 from "@/registry/healing/blocks/hero-03/page"
+import Hero04 from "@/registry/healing/blocks/hero-04/page"
+import Hero05 from "@/registry/healing/blocks/hero-05/page"
+import Hero06 from "@/registry/healing/blocks/hero-06/page"
 import Navbar01 from "@/registry/healing/blocks/navbar-01/page"
 import Navbar02 from "@/registry/healing/blocks/navbar-02/page"
 import Navbar03 from "@/registry/healing/blocks/navbar-03/page"
@@ -502,6 +507,11 @@ const BLOCK_PAGES: Record<string, React.ComponentType> = {
   "team-14": TeamCollageSplit,
   "blog-01": Blog01,
   "hero-01": Hero01,
+  "hero-02": Hero02,
+  "hero-03": Hero03,
+  "hero-04": Hero04,
+  "hero-05": Hero05,
+  "hero-06": Hero06,
   "navbar-01": Navbar01,
   "navbar-02": Navbar02,
   "navbar-03": Navbar03,

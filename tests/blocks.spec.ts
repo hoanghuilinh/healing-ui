@@ -4618,6 +4618,46 @@ test("block navbar-02 đến 10: panel Resources đúng cỡ Figma, khung menu m
   await expect(page.getByText("We've just released an update!")).toHaveCount(0)
 })
 
+test("block hero-02 đến 06: chiều cao và vị trí tiêu đề đúng Figma, hàng đợi tệp xoá được", async ({
+  page,
+}) => {
+  // [tên, desktop: cao section, đỉnh tiêu đề, trái tiêu đề; mobile: cao section] theo Figma (đã trừ thanh điều hướng).
+  const cases: [string, number, number, number, number][] = [
+    ["hero-02", 720, 171, 164, 845],
+    ["hero-03", 800, 207, 100, 800],
+    ["hero-04", 800, 145, 100, 912],
+    ["hero-05", 800, 207, 100, 804],
+    ["hero-06", 800, 194, 100, 834],
+  ]
+  for (const [name, secH, top, left, mobileH] of cases) {
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.goto(`/view/${name}`)
+    const section = page.locator("section").first()
+    const h1 = page.getByRole("heading", { level: 1 })
+    const s = (await section.boundingBox())!
+    const h = (await h1.boundingBox())!
+    expect([
+      name,
+      Math.round(s.height),
+      Math.round(h.y - s.y),
+      Math.round(h.x),
+    ]).toEqual([name, secH, top, left])
+    await page.setViewportSize({ width: 393, height: 812 })
+    expect([name, Math.round((await section.boundingBox())!.height)]).toEqual([
+      name,
+      mobileH,
+    ])
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth)
+    ).toBe(393)
+  }
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto("/view/hero-03")
+  await expect(page.getByText("My Podcast - Episode 1.mp3")).toBeVisible()
+  await page.getByRole("button", { name: /Episode 1\.mp3/ }).click()
+  await expect(page.getByText("My Podcast - Episode 1.mp3")).toHaveCount(0)
+})
+
 test("block faq-02: mục đang mở có nền, mục đóng không nền", async ({
   page,
 }) => {

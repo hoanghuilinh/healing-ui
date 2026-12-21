@@ -1869,6 +1869,66 @@ export const BLOCKS: readonly Block[] = [
     ],
   },
   {
+    name: "hero-02",
+    title: "Hero 02",
+    description:
+      "Hero đầu trang chia đôi (split-image-02): Badge group, hai nút, ảnh nửa phải cắt chéo.",
+    category: "marketing",
+    figma: "1307:3807",
+    files: [
+      "registry/healing/blocks/hero-02/page.tsx",
+      "registry/healing/blocks/hero-02/components/hero-split.tsx",
+    ],
+  },
+  {
+    name: "hero-03",
+    title: "Hero 03",
+    description:
+      "Hero đầu trang chia đôi (split-image-03): hai nút, ảnh bo góc lớn có hàng đợi tệp.",
+    category: "marketing",
+    figma: "1307:1266",
+    files: [
+      "registry/healing/blocks/hero-03/page.tsx",
+      "registry/healing/blocks/hero-02/components/hero-split.tsx",
+    ],
+  },
+  {
+    name: "hero-04",
+    title: "Hero 04",
+    description:
+      "Hero đầu trang chia đôi (split-image-04): ô email, đánh giá 5 sao, ảnh bên phải.",
+    category: "marketing",
+    figma: "1307:3963",
+    files: [
+      "registry/healing/blocks/hero-04/page.tsx",
+      "registry/healing/blocks/hero-02/components/hero-split.tsx",
+    ],
+  },
+  {
+    name: "hero-05",
+    title: "Hero 05",
+    description:
+      "Hero đầu trang chia đôi (split-image-05): nền lưới, tiêu đề rộng đè lên ảnh bo hai góc.",
+    category: "marketing",
+    figma: "1659:439361",
+    files: [
+      "registry/healing/blocks/hero-05/page.tsx",
+      "registry/healing/blocks/hero-02/components/hero-split.tsx",
+    ],
+  },
+  {
+    name: "hero-06",
+    title: "Hero 06",
+    description:
+      "Hero đầu trang chia đôi (split-image-06): nền chấm, ô email, ảnh có nút phát video và mũi tên vẽ tay.",
+    category: "marketing",
+    figma: "1659:439347",
+    files: [
+      "registry/healing/blocks/hero-06/page.tsx",
+      "registry/healing/blocks/hero-02/components/hero-split.tsx",
+    ],
+  },
+  {
     name: "social-proof-01",
     title: "Social proof 01",
     description:
