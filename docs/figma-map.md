@@ -80,7 +80,7 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
-| 7 | Inline CTA | [1255:131915](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1255-131915) | registry/healing/ui/inline-cta.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Inline CTA | [1255:131915](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1255-131915) | registry/healing/blocks/inline-cta-01 đến 07 (block) | Có | Có (CS-304: dòng Code) | Có | Aligned | Bảng mapping xếp vào Blocks nên dựng thành block, không có component riêng; type image là inline-cta-01, actions 02, email-field 03, change-plan 04, upgrade-plan 05, payment-method 06, receipt 07; cao khớp Figma desktop và mobile; ảnh là ô nền, icon tệp dùng FileIcon; FB-135 |
 
 ### Trang Link ([15662:25](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=15662-25))
 

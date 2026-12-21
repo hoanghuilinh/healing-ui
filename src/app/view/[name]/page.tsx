@@ -250,6 +250,13 @@ import Careers05 from "@/registry/healing/blocks/careers-05/page"
 import Careers06 from "@/registry/healing/blocks/careers-06/page"
 import Careers07 from "@/registry/healing/blocks/careers-07/page"
 import Careers08 from "@/registry/healing/blocks/careers-08/page"
+import InlineCta01 from "@/registry/healing/blocks/inline-cta-01/page"
+import InlineCta02 from "@/registry/healing/blocks/inline-cta-02/page"
+import InlineCta03 from "@/registry/healing/blocks/inline-cta-03/page"
+import InlineCta04 from "@/registry/healing/blocks/inline-cta-04/page"
+import InlineCta05 from "@/registry/healing/blocks/inline-cta-05/page"
+import InlineCta06 from "@/registry/healing/blocks/inline-cta-06/page"
+import InlineCta07 from "@/registry/healing/blocks/inline-cta-07/page"
 import Content01 from "@/registry/healing/blocks/content-01/page"
 import Content02 from "@/registry/healing/blocks/content-02/page"
 import Content03 from "@/registry/healing/blocks/content-03/page"
@@ -679,6 +686,13 @@ const BLOCK_PAGES: Record<string, React.ComponentType> = {
   "careers-06": Careers06,
   "careers-07": Careers07,
   "careers-08": Careers08,
+  "inline-cta-01": InlineCta01,
+  "inline-cta-02": InlineCta02,
+  "inline-cta-03": InlineCta03,
+  "inline-cta-04": InlineCta04,
+  "inline-cta-05": InlineCta05,
+  "inline-cta-06": InlineCta06,
+  "inline-cta-07": InlineCta07,
   "content-01": Content01,
   "content-02": Content02,
   "content-03": Content03,

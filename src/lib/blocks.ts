@@ -2922,6 +2922,97 @@ export const BLOCKS: readonly Block[] = [
     ],
   },
   {
+    name: "inline-cta-01",
+    title: "Inline CTA 01",
+    description:
+      "Khối kêu gọi hành động chèn giữa nội dung (image): ảnh trái (mobile trên), chữ và hai nút.",
+    category: "application",
+    figma: "1255:131888",
+    files: [
+      "registry/healing/blocks/inline-cta-01/page.tsx",
+      "registry/healing/blocks/inline-cta-01/components/inline-cta.tsx",
+      "registry/healing/blocks/settings-01/components/payment-logos.ts",
+    ],
+  },
+  {
+    name: "inline-cta-02",
+    title: "Inline CTA 02",
+    description:
+      "Khối kêu gọi hành động chèn giữa nội dung (actions): chữ và hai nút.",
+    category: "application",
+    figma: "1255:131889",
+    files: [
+      "registry/healing/blocks/inline-cta-02/page.tsx",
+      "registry/healing/blocks/inline-cta-01/components/inline-cta.tsx",
+      "registry/healing/blocks/settings-01/components/payment-logos.ts",
+    ],
+  },
+  {
+    name: "inline-cta-03",
+    title: "Inline CTA 03",
+    description:
+      "Khối kêu gọi hành động chèn giữa nội dung (email-field): ô email có nhãn và nút đăng ký.",
+    category: "application",
+    figma: "1255:131908",
+    files: [
+      "registry/healing/blocks/inline-cta-03/page.tsx",
+      "registry/healing/blocks/inline-cta-01/components/inline-cta.tsx",
+      "registry/healing/blocks/settings-01/components/payment-logos.ts",
+    ],
+  },
+  {
+    name: "inline-cta-04",
+    title: "Inline CTA 04",
+    description:
+      "Khối kêu gọi hành động chèn giữa nội dung (change-plan): thẻ gói có giá, mô tả và hai nút.",
+    category: "application",
+    figma: "1255:131909",
+    files: [
+      "registry/healing/blocks/inline-cta-04/page.tsx",
+      "registry/healing/blocks/inline-cta-01/components/inline-cta.tsx",
+      "registry/healing/blocks/settings-01/components/payment-logos.ts",
+    ],
+  },
+  {
+    name: "inline-cta-05",
+    title: "Inline CTA 05",
+    description:
+      "Khối kêu gọi hành động chèn giữa nội dung (upgrade-plan): ba dòng lợi ích có dấu tích và hai nút.",
+    category: "application",
+    figma: "1255:131912",
+    files: [
+      "registry/healing/blocks/inline-cta-05/page.tsx",
+      "registry/healing/blocks/inline-cta-01/components/inline-cta.tsx",
+      "registry/healing/blocks/settings-01/components/payment-logos.ts",
+    ],
+  },
+  {
+    name: "inline-cta-06",
+    title: "Inline CTA 06",
+    description:
+      "Khối kêu gọi hành động chèn giữa nội dung (payment-method): thẻ phương thức thanh toán (logo, hạn, email hoá đơn) và nút Edit.",
+    category: "application",
+    figma: "1255:131910",
+    files: [
+      "registry/healing/blocks/inline-cta-06/page.tsx",
+      "registry/healing/blocks/inline-cta-01/components/inline-cta.tsx",
+      "registry/healing/blocks/settings-01/components/payment-logos.ts",
+    ],
+  },
+  {
+    name: "inline-cta-07",
+    title: "Inline CTA 07",
+    description:
+      "Khối kêu gọi hành động chèn giữa nội dung (receipt): tệp hoá đơn và hai nút.",
+    category: "application",
+    figma: "1255:131911",
+    files: [
+      "registry/healing/blocks/inline-cta-07/page.tsx",
+      "registry/healing/blocks/inline-cta-01/components/inline-cta.tsx",
+      "registry/healing/blocks/settings-01/components/payment-logos.ts",
+    ],
+  },
+  {
     name: "content-01",
     title: "Content 01",
     description:

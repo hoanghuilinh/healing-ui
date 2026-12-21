@@ -1036,6 +1036,46 @@ test("block careers-05 đến 08: cao đúng Figma (desktop, mobile), bộ lọc
   await expect(section.locator("li.group\\/job")).toHaveCount(5)
 })
 
+test("block inline-cta-01 đến 07: cao đúng Figma (desktop, mobile), nút chính lên trên ở mobile", async ({
+  page,
+}) => {
+  // [tên, cao desktop 768, cao mobile 361].
+  const cases: [string, number, number][] = [
+    ["inline-cta-01", 150, 410],
+    ["inline-cta-02", 150, 202],
+    ["inline-cta-03", 180, 244],
+    ["inline-cta-04", 320, 328],
+    ["inline-cta-05", 346, 410],
+    ["inline-cta-06", 214, 202],
+    ["inline-cta-07", 186, 258],
+  ]
+  for (const [name, desktop, mobile] of cases) {
+    for (const [w, size] of [
+      [1440, [768, desktop]],
+      [393, [361, mobile]],
+    ] as const) {
+      await page.setViewportSize({ width: w, height: 900 })
+      await page.goto(`/view/${name}`)
+      const cta = page.locator("[data-slot=inline-cta]")
+      await expect(cta.getByRole("heading", { level: 3 })).toHaveCount(1)
+      const box = await cta.evaluate((el) => {
+        const r = el.getBoundingClientRect()
+        return [Math.round(r.width), Math.round(r.height)]
+      })
+      expect([name, w, box]).toEqual([name, w, size])
+    }
+  }
+  // Mobile: nút chính (Upgrade plan) nằm trên nút phụ (Dismiss).
+  await page.goto("/view/inline-cta-02")
+  const primary = await page
+    .getByRole("button", { name: "Upgrade plan" })
+    .boundingBox()
+  const secondary = await page
+    .getByRole("button", { name: "Dismiss" })
+    .boundingBox()
+  expect(primary!.y).toBeLessThan(secondary!.y)
+})
+
 test("block careers-01: số đo Figma, 2 cột desktop, mobile 1 cột, brand không có Badge", async ({
   page,
 }) => {

@@ -12205,6 +12205,230 @@
       ]
     },
     {
+      "name": "inline-cta-01",
+      "type": "registry:block",
+      "title": "Inline CTA 01",
+      "description": "Khối kêu gọi hành động chèn giữa nội dung theo Figma Inline CTA (image): ảnh trái (mobile trên), chữ và hai nút.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/field",
+        "@healing/featured-icon",
+        "@healing/input-group",
+        "@healing/link"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#inline-cta-01",
+      "files": [
+        {
+          "path": "registry/healing/blocks/inline-cta-01/page.tsx",
+          "type": "registry:page",
+          "target": "app/inline-cta-01/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/inline-cta-01/components/inline-cta.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/settings-01/components/payment-logos.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "inline-cta-02",
+      "type": "registry:block",
+      "title": "Inline CTA 02",
+      "description": "Khối kêu gọi hành động chèn giữa nội dung theo Figma Inline CTA (actions): chữ và hai nút.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/field",
+        "@healing/featured-icon",
+        "@healing/input-group",
+        "@healing/link"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#inline-cta-02",
+      "files": [
+        {
+          "path": "registry/healing/blocks/inline-cta-02/page.tsx",
+          "type": "registry:page",
+          "target": "app/inline-cta-02/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/inline-cta-01/components/inline-cta.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/settings-01/components/payment-logos.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "inline-cta-03",
+      "type": "registry:block",
+      "title": "Inline CTA 03",
+      "description": "Khối kêu gọi hành động chèn giữa nội dung theo Figma Inline CTA (email-field): ô email có nhãn và nút đăng ký.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/field",
+        "@healing/featured-icon",
+        "@healing/input-group",
+        "@healing/link"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#inline-cta-03",
+      "files": [
+        {
+          "path": "registry/healing/blocks/inline-cta-03/page.tsx",
+          "type": "registry:page",
+          "target": "app/inline-cta-03/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/inline-cta-01/components/inline-cta.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/settings-01/components/payment-logos.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "inline-cta-04",
+      "type": "registry:block",
+      "title": "Inline CTA 04",
+      "description": "Khối kêu gọi hành động chèn giữa nội dung theo Figma Inline CTA (change-plan): thẻ gói có giá, mô tả và hai nút.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/field",
+        "@healing/featured-icon",
+        "@healing/input-group",
+        "@healing/link"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#inline-cta-04",
+      "files": [
+        {
+          "path": "registry/healing/blocks/inline-cta-04/page.tsx",
+          "type": "registry:page",
+          "target": "app/inline-cta-04/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/inline-cta-01/components/inline-cta.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/settings-01/components/payment-logos.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "inline-cta-05",
+      "type": "registry:block",
+      "title": "Inline CTA 05",
+      "description": "Khối kêu gọi hành động chèn giữa nội dung theo Figma Inline CTA (upgrade-plan): ba dòng lợi ích có dấu tích và hai nút.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/field",
+        "@healing/featured-icon",
+        "@healing/input-group",
+        "@healing/link"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#inline-cta-05",
+      "files": [
+        {
+          "path": "registry/healing/blocks/inline-cta-05/page.tsx",
+          "type": "registry:page",
+          "target": "app/inline-cta-05/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/inline-cta-01/components/inline-cta.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/settings-01/components/payment-logos.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "inline-cta-06",
+      "type": "registry:block",
+      "title": "Inline CTA 06",
+      "description": "Khối kêu gọi hành động chèn giữa nội dung theo Figma Inline CTA (payment-method): thẻ phương thức thanh toán (logo, hạn, email hoá đơn) và nút Edit.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/field",
+        "@healing/featured-icon",
+        "@healing/input-group",
+        "@healing/link"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#inline-cta-06",
+      "files": [
+        {
+          "path": "registry/healing/blocks/inline-cta-06/page.tsx",
+          "type": "registry:page",
+          "target": "app/inline-cta-06/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/inline-cta-01/components/inline-cta.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/settings-01/components/payment-logos.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "inline-cta-07",
+      "type": "registry:block",
+      "title": "Inline CTA 07",
+      "description": "Khối kêu gọi hành động chèn giữa nội dung theo Figma Inline CTA (receipt): tệp hoá đơn và hai nút.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/field",
+        "@healing/featured-icon",
+        "@healing/input-group",
+        "@healing/link"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#inline-cta-07",
+      "files": [
+        {
+          "path": "registry/healing/blocks/inline-cta-07/page.tsx",
+          "type": "registry:page",
+          "target": "app/inline-cta-07/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/inline-cta-01/components/inline-cta.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/settings-01/components/payment-logos.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "content-01",
       "type": "registry:block",
       "title": "Content 01",

@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 21/12/2026
 
+- **Blocks**: `inline-cta-01` đến `07` (Figma Inline CTA, 7 type: image, actions, email-field, change-plan, upgrade-plan, payment-method, receipt): khối kêu gọi hành động chèn giữa nội dung ứng dụng; nhóm blocks application.
 - **Blocks**: `careers-05` đến `08` (Careers section card-01 đến card-04): tin tuyển dụng dạng thẻ (Job post card-01, card-02); lọc theo phòng ban (Tabs, mobile Select) và theo địa điểm (Select) chạy thật; nhóm theo phòng ban.
 - **Blocks**: `careers-02`, `03`, `04` (Careers section simple-01, simple-02, simple-04): danh sách vị trí một cột (giữa trang, chia đôi với chữ, kèm ảnh); `CareersSection` thêm prop `type`.
 - **Tài liệu**: 16 set mục con của section (Nav menu item dropdown, Team member, Footer link...) ghi là dựng trong block, không có component riêng (CS-302).
