@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 21/12/2026
 
+- **Component**: `date-picker` (Aligned): nút mở lịch nổi theo Figma Date picker dropdown; mode single (lịch, ô gõ ngày MM/DD/YYYY, Today, Cancel, Apply, 328 × 504) và range (cột preset, hai tháng, hai ô từ đến, 808 × 452; dưới 768 một tháng). Chọn là nháp, Apply mới đổi giá trị. Calendar thêm `data-slot="calendar-month"`.
 - **Component**: `calendar` (Aligned): lưới chọn ngày theo Figma .Date picker calendar; mode single, range, một hoặc hai tháng, size md, sm, ô chọn tháng năm, phím theo APG. Tự dựng, không thêm react-day-picker. Trang docs, bảng ánh xạ `docs/mapping/calendar.md`, test hành vi.
 - **Blocks**: `bulk-action-bar-01` (Figma Bulk action bar): bảng tệp chọn nhiều dòng, thanh hành động hàng loạt nổi ở đáy dựng từ Toolbar floating; Esc bỏ chọn, số mục đọc qua aria-live.
 - **Blocks**: `inline-cta-01` đến `07` (Figma Inline CTA, 7 type: image, actions, email-field, change-plan, upgrade-plan, payment-method, receipt): khối kêu gọi hành động chèn giữa nội dung ứng dụng; nhóm blocks application.

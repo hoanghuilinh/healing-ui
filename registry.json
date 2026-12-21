@@ -1049,6 +1049,28 @@
       "dependencies": ["@base-ui/react", "@healing-icons/react"]
     },
     {
+      "name": "date-picker",
+      "type": "registry:ui",
+      "title": "Date picker",
+      "description": "Nút mở lịch nổi chọn một ngày hoặc khoảng ngày: Popover + Calendar, ô gõ ngày, Today, cột khoảng định sẵn, Cancel và Apply.",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/calendar",
+        "@healing/input",
+        "@healing/popover"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/date-picker",
+      "files": [
+        {
+          "path": "registry/healing/ui/date-picker.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": ["@healing-icons/react"]
+    },
+    {
       "name": "color-picker",
       "type": "registry:ui",
       "title": "Color picker",

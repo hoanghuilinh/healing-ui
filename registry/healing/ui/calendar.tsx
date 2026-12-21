@@ -338,6 +338,7 @@ function Calendar(props: CalendarProps) {
         return (
           <div
             key={index}
+            data-slot="calendar-month"
             className={cn(
               "flex flex-col gap-md",
               size === "md" ? "w-70" : "w-56"

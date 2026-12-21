@@ -2710,6 +2710,84 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Trên icon"
   },
   {
+    "page": "Date picker",
+    "href": "/docs/components/date-picker",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Date picker",
+    "href": "/docs/components/date-picker",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Date picker",
+    "href": "/docs/components/date-picker",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Date picker",
+    "href": "/docs/components/date-picker",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Date picker",
+    "href": "/docs/components/date-picker",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Date picker",
+    "href": "/docs/components/date-picker",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Date picker",
+    "href": "/docs/components/date-picker",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Date picker",
+    "href": "/docs/components/date-picker",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Date picker",
+    "href": "/docs/components/date-picker",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Date picker",
+    "href": "/docs/components/date-picker",
+    "id": "single",
+    "title": "Một ngày"
+  },
+  {
+    "page": "Date picker",
+    "href": "/docs/components/date-picker",
+    "id": "range",
+    "title": "Khoảng ngày"
+  },
+  {
+    "page": "Date picker",
+    "href": "/docs/components/date-picker",
+    "id": "sizes",
+    "title": "Cỡ"
+  },
+  {
+    "page": "Date picker",
+    "href": "/docs/components/date-picker",
+    "id": "disabled-days",
+    "title": "Ngày khoá"
+  },
+  {
     "page": "Description list",
     "href": "/docs/components/description-list",
     "id": "installation",

@@ -1748,3 +1748,22 @@ export const CALENDAR_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ['mode="multiple"', "(chưa có)", "Figma chưa có hình chọn nhiều ngày rời"],
   ["(không có)", 'size="sm"', "Ô 32 cho lịch nhỏ trong panel (Figma size sm)"],
 ]
+
+export const DATE_PICKER_SHADCN_MAP: readonly ShadcnMapRow[] = [
+  [
+    "<Popover><PopoverTrigger render={<Button />} /><PopoverContent><Calendar /></PopoverContent></Popover>",
+    "<DatePicker value={date} onValueChange={setDate} />",
+    "Đóng gói thành một component",
+  ],
+  [
+    '<Calendar mode="range" numberOfMonths={2} />',
+    '<DatePicker mode="range" />',
+    "Hai tháng trên desktop, một tháng dưới 768",
+  ],
+  [
+    "onSelect (đổi ngay)",
+    "onValueChange (khi Apply)",
+    "Chọn trong lịch là nháp",
+  ],
+  ["(không có)", "presets", "Cột khoảng định sẵn như Figma"],
+]
