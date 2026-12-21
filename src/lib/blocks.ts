@@ -1314,6 +1314,30 @@ export const BLOCKS: readonly Block[] = [
     figma: "https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1438-267698",
     files: ["registry/healing/blocks/contact-05/page.tsx", "registry/healing/blocks/contact-05/components/contact-locations.tsx"],
   },
+  {
+    name: "contact-06",
+    title: "Contact 06",
+    description: "Phần đầu căn trái và bốn thẻ liên hệ có Featured icon (Figma icon-cards-01).",
+    category: "marketing",
+    figma: "https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1438-267698",
+    files: ["registry/healing/blocks/contact-06/page.tsx", "registry/healing/blocks/contact-06/components/contact-cards.tsx"],
+  },
+  {
+    name: "contact-07",
+    title: "Contact 07",
+    description: "Phần đầu bên trái, lưới 2x2 thẻ liên hệ có icon bên phải (Figma icon-cards-02).",
+    category: "marketing",
+    figma: "https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1438-267698",
+    files: ["registry/healing/blocks/contact-07/page.tsx", "registry/healing/blocks/contact-07/components/contact-icon-grid.tsx"],
+  },
+  {
+    name: "contact-08",
+    title: "Contact 08",
+    description: "Phần đầu căn giữa có badge, ảnh rộng và ba thẻ liên hệ (Figma icon-cards-03).",
+    category: "marketing",
+    figma: "https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1438-267698",
+    files: ["registry/healing/blocks/contact-08/page.tsx", "registry/healing/blocks/contact-08/components/contact-image-cards.tsx"],
+  },
 ]
 
 /** Trang xem riêng của mọi block (test a11y, ảnh chụp). */

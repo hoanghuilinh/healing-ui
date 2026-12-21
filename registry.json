@@ -3932,6 +3932,81 @@
       ]
     },
     {
+      "name": "contact-06",
+      "type": "registry:block",
+      "title": "Contact 06",
+      "description": "Section liên hệ theo Figma Contact section (icon-cards-01): phần đầu và bốn thẻ có Featured icon.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/featured-icon",
+        "@healing/link"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#contact-06",
+      "files": [
+        {
+          "path": "registry/healing/blocks/contact-06/page.tsx",
+          "type": "registry:page",
+          "target": "app/contact-06/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/contact-06/components/contact-cards.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "contact-07",
+      "type": "registry:block",
+      "title": "Contact 07",
+      "description": "Section liên hệ theo Figma Contact section (icon-cards-02): phần đầu bên trái, lưới 2x2 thẻ có icon.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/link"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#contact-07",
+      "files": [
+        {
+          "path": "registry/healing/blocks/contact-07/page.tsx",
+          "type": "registry:page",
+          "target": "app/contact-07/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/contact-07/components/contact-icon-grid.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "contact-08",
+      "type": "registry:block",
+      "title": "Contact 08",
+      "description": "Section liên hệ theo Figma Contact section (icon-cards-03): phần đầu có badge, ảnh rộng, ba thẻ liên hệ.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/badge",
+        "@healing/featured-icon",
+        "@healing/link"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#contact-08",
+      "files": [
+        {
+          "path": "registry/healing/blocks/contact-08/page.tsx",
+          "type": "registry:page",
+          "target": "app/contact-08/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/contact-08/components/contact-image-cards.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "footer-01",
       "type": "registry:block",
       "title": "Footer 01",

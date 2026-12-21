@@ -3153,6 +3153,32 @@ for (const [name, label, desk, mob, h3] of [
   })
 }
 
+for (const [name, label, desk, mob, cards] of [
+  ["contact-06", "We’d love to hear from you", 676, 1384, 4],
+  ["contact-07", "Get in touch", 664, 1162, 4],
+  ["contact-08", "We’d love to hear from you", 1340, 1420, 3],
+] as const) {
+  test(`block ${name}: cao khớp Figma, thẻ liên hệ có link mailto và tel`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.goto(`/view/${name}`)
+    const sec = page.getByRole("region", { name: label, exact: true })
+    expect(Math.round((await sec.boundingBox())!.height)).toBe(desk)
+    await expect(sec.getByRole("heading", { level: 3 })).toHaveCount(cards)
+    await expect(
+      sec.getByRole("link", { name: "sales@company.com" })
+    ).toHaveAttribute("href", "mailto:sales@company.com")
+    await expect(
+      sec.getByRole("link", { name: "+1 (555) 000-0000" })
+    ).toHaveAttribute("href", "tel:+15550000000")
+    await page.setViewportSize({ width: 393, height: 900 })
+    await page.reload()
+    // Mobile: thẻ Visit us giữ địa chỉ hai dòng (Figma mobile ghi hi@company.com), nên contact-06, 08 cao hơn Figma 24.
+    expect(Math.round((await sec.boundingBox())!.height)).toBe(mob)
+  })
+}
+
 test("block faq-02: mục đang mở có nền, mục đóng không nền", async ({
   page,
 }) => {
