@@ -2864,6 +2864,32 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "hero-01",
+      "type": "registry:block",
+      "title": "Hero 01",
+      "description": "Hero đầu trang theo Figma Hero header section (split-image-01, phần Section): Badge group, tiêu đề, ô email, ảnh tràn mép.",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/badge-group",
+        "@healing/button",
+        "@healing/field",
+        "@healing/input"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#hero-01",
+      "files": [
+        {
+          "path": "registry/healing/blocks/hero-01/page.tsx",
+          "type": "registry:page",
+          "target": "app/hero-01/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/hero-01/components/hero-section.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }
