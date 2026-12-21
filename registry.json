@@ -1049,6 +1049,21 @@
       "dependencies": ["@base-ui/react", "@healing-icons/react"]
     },
     {
+      "name": "direction",
+      "type": "registry:ui",
+      "title": "Direction provider",
+      "description": "Báo hướng chữ ltr, rtl cho component Base UI bên trong (phím mũi tên, phía mở lớp nổi); useDirection đọc hướng.",
+      "registryDependencies": ["@healing/utils"],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/direction-provider",
+      "files": [
+        {
+          "path": "registry/healing/ui/direction.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": ["@base-ui/react"]
+    },
+    {
       "name": "date-input",
       "type": "registry:ui",
       "title": "Date input",

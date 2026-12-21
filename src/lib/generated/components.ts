@@ -695,7 +695,7 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "keywords": [],
     "category": "Foundations, utility",
     "group": "components",
-    "hasPage": false
+    "hasPage": true
   },
   {
     "name": "Dot",

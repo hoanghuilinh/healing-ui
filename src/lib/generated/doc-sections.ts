@@ -3076,6 +3076,60 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Không có nút X"
   },
   {
+    "page": "Direction provider",
+    "href": "/docs/components/direction-provider",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Direction provider",
+    "href": "/docs/components/direction-provider",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Direction provider",
+    "href": "/docs/components/direction-provider",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Direction provider",
+    "href": "/docs/components/direction-provider",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Direction provider",
+    "href": "/docs/components/direction-provider",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Direction provider",
+    "href": "/docs/components/direction-provider",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Direction provider",
+    "href": "/docs/components/direction-provider",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Direction provider",
+    "href": "/docs/components/direction-provider",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Direction provider",
+    "href": "/docs/components/direction-provider",
+    "id": "rtl",
+    "title": "Phải sang trái"
+  },
+  {
     "page": "Dot",
     "href": "/docs/components/dot",
     "id": "installation",

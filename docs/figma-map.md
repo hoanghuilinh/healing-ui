@@ -571,6 +571,7 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 | 6 | Accordion item | [15669:185](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=15669-185) | registry/healing/ui/accordion.tsx | Xong ([bảng](mapping/accordion.md)) | Xong (CS-068) | Xong | Stable | Phần con AccordionItem, AccordionTrigger, AccordionContent |
 | 6 | Accordion | [18842:532](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18842-532) | registry/healing/ui/accordion.tsx | Xong ([bảng](mapping/accordion.md)) | Xong (CS-068) | Xong | Stable | Đổi tên từ Accordion group (CS-031); trang so TNT5GfbJiWcDZvPbWiGRgX |
 | 6 | Collapsible | không có | registry/healing/ui/collapsible.tsx | Xong ([bảng](mapping/collapsible.md)) | Không cần (Figma không có set) | Xong | Stable | Không có hình riêng (bảng mapping): nền cho Accordion, Sidebar, Tree view; Stable không cần trang so (không có hình Figma), kiểm bằng test hành vi |
+| 6 | Direction provider | không có | registry/healing/ui/direction.tsx | Xong ([bảng](mapping/direction-provider.md)) | Không cần (Figma không có set) | Xong | Stable | Hành vi, không có hình (bảng mapping); kiểm bằng test hành vi |
 | 6 | Hover card | không có | registry/healing/ui/hover-card.tsx | Xong ([bảng](mapping/hover-card.md)) | Không cần (Figma không có set) | Xong | Aligned | Khung dùng hình Popover; đề xuất Figma thêm set khi có thiết kế thẻ hồ sơ |
 
 ### Trang Page header ([185:2718](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=185-2718))

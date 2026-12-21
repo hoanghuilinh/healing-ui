@@ -1776,3 +1776,12 @@ export const DATE_INPUT_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ],
   ["(không có)", '<DateInput mode="range" />', "Hai ô từ, đến trong một khung"],
 ]
+
+export const DIRECTION_SHADCN_MAP: readonly ShadcnMapRow[] = [
+  [
+    '<DirectionProvider dir="rtl">',
+    '<DirectionProvider direction="rtl">',
+    "Nhận cả hai tên; direction như Base UI",
+  ],
+  ["useDirection()", "useDirection()", "Giống"],
+]

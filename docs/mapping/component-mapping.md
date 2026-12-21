@@ -39,7 +39,7 @@ Viết tắt nguồn tên: **APG** (W3C ARIA Authoring Practices), **sc** (shadc
 | shadcn | Healing đề xuất | Alias | Figma hiện tại | Phần con | Biến thể | Trạng thái | Lý do | Nguồn | Phụ thuộc | Ưu tiên |
 |---|---|---|---|---|---|---|---|---|---|---|
 | Typography | Typography | Text styles, Prose | Trang Typography (text style, không phải set) | không | text style Figma | khớp | Trang foundations, đã có `/docs/typography` | sc | tokens | Đã có |
-| Direction | Direction provider | RTL | không có | `DirectionProvider`, `useDirection` | không | thiếu | Hành vi, không cần Figma; cần khi hỗ trợ RTL | sc, BUI | không | Sau |
+| Direction | Direction provider | RTL | không có | `DirectionProvider`, `useDirection` | không | thiếu | Hành vi, không cần Figma; cần khi hỗ trợ RTL. Code 21/12/2026 (Claude tự duyệt theo A13): bọc Base UI DirectionProvider, nhận direction và dir | sc, BUI | không | Đã có |
 | (không có) | Featured icon | Icon tile | Featured icon 1102:5338 (510) | không | size 6, color 12, type 8 | khớp | Riêng Healing; dùng trong Alert, Empty state, Dialog | Figma | Icon | Đã có |
 | (không có) | Icon set, logo, flag | Brand icon, Social icon, Payment method icon, File type icon, Folder icon, Integration icon, Flag, Cursor, Emoji, Star icon, Check icon, Check item text | 12 set trên trang Icons, 5 set trên trang Logos | không | nhiều | thừa | Asset (hình), không phải component có hành vi; phát hành sau dưới dạng gói asset nếu cần | Figma | không | Sau |
 
