@@ -4463,6 +4463,50 @@ test("block sign-up-07 đến 12: cột form đúng Figma, chân trang có email
   }
 })
 
+test("block sign-up-13 đến 16: cột form đúng Figma, carousel trích dẫn đổi slide", async ({
+  page,
+}) => {
+  const col = page.locator('[class*="max-w-[360px]"]').first()
+  // [tên, desktop: trái, đỉnh, cao] theo Figma Sign up page; mobile: đỉnh 48, cao 662.
+  const cases: [string, number, number, number][] = [
+    ["sign-up-13", 900, 174, 612],
+    ["sign-up-14", 1004, 142, 676],
+    ["sign-up-15", 180, 174, 612],
+    ["sign-up-16", 180, 212, 536],
+  ]
+  for (const [name, left, top, h] of cases) {
+    await page.setViewportSize({ width: 1440, height: 960 })
+    await page.goto(`/view/${name}`)
+    let box = (await col.boundingBox())!
+    expect([
+      name,
+      Math.round(box.x),
+      Math.round(box.y),
+      Math.round(box.height),
+    ]).toEqual([name, left, top, h])
+    expect(
+      await page.evaluate(() => document.documentElement.scrollHeight)
+    ).toBe(960)
+    await page.setViewportSize({ width: 393, height: 812 })
+    box = (await col.boundingBox())!
+    expect([name, Math.round(box.y), Math.round(box.height)]).toEqual([
+      name,
+      48,
+      662,
+    ])
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth)
+    ).toBe(393)
+  }
+  await page.setViewportSize({ width: 1440, height: 960 })
+  await page.goto("/view/sign-up-13")
+  await page.getByRole("button", { name: "Next testimonial" }).click()
+  await expect(
+    page.getByRole("button", { name: "Go to slide 2" })
+  ).toHaveAttribute("aria-current", "true")
+  await expect(page.getByText("Candice Wu")).toBeVisible()
+})
+
 test("block faq-02: mục đang mở có nền, mục đóng không nền", async ({
   page,
 }) => {

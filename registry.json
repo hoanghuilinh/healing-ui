@@ -3667,6 +3667,194 @@
       ]
     },
     {
+      "name": "sign-up-13",
+      "type": "registry:block",
+      "title": "Sign up 13",
+      "description": "Trang đăng ký theo Figma Sign up page (split-quote-carousel): carousel trích dẫn trên nền xám bên trái, form bên phải.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/avatar",
+        "@healing/avatar-group",
+        "@healing/button",
+        "@healing/field",
+        "@healing/icon-button",
+        "@healing/input",
+        "@healing/link",
+        "@healing/password-input",
+        "@healing/rating",
+        "@healing/requirement-list",
+        "@healing/separator",
+        "@healing/social-button"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#sign-up-13",
+      "files": [
+        {
+          "path": "registry/healing/blocks/sign-up-13/page.tsx",
+          "type": "registry:page",
+          "target": "app/signup/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/sign-up-13/components/signup-showcase.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/sign-up-02/components/signup-form.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-39/components/iphone-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-39/components/mockup-dashboard.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "sign-up-14",
+      "type": "registry:block",
+      "title": "Sign up 14",
+      "description": "Trang đăng ký theo Figma Sign up page (split-image-background): ảnh phủ lớp brand có tiêu đề lớn và đánh giá, form 512 bên phải.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/avatar",
+        "@healing/avatar-group",
+        "@healing/button",
+        "@healing/field",
+        "@healing/icon-button",
+        "@healing/input",
+        "@healing/link",
+        "@healing/password-input",
+        "@healing/rating",
+        "@healing/requirement-list",
+        "@healing/separator",
+        "@healing/social-button"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#sign-up-14",
+      "files": [
+        {
+          "path": "registry/healing/blocks/sign-up-14/page.tsx",
+          "type": "registry:page",
+          "target": "app/signup/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/sign-up-13/components/signup-showcase.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/sign-up-02/components/signup-form.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-39/components/iphone-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-39/components/mockup-dashboard.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "sign-up-15",
+      "type": "registry:block",
+      "title": "Sign up 15",
+      "description": "Trang đăng ký theo Figma Sign up page (split-app-mockup): form bên trái, iPhone có dashboard bên phải.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/avatar",
+        "@healing/avatar-group",
+        "@healing/button",
+        "@healing/field",
+        "@healing/icon-button",
+        "@healing/input",
+        "@healing/link",
+        "@healing/password-input",
+        "@healing/rating",
+        "@healing/requirement-list",
+        "@healing/separator",
+        "@healing/social-button"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#sign-up-15",
+      "files": [
+        {
+          "path": "registry/healing/blocks/sign-up-15/page.tsx",
+          "type": "registry:page",
+          "target": "app/signup/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/sign-up-13/components/signup-showcase.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/sign-up-02/components/signup-form.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-39/components/iphone-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-39/components/mockup-dashboard.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "sign-up-16",
+      "type": "registry:block",
+      "title": "Sign up 16",
+      "description": "Trang đăng ký theo Figma Sign up page (split-arrow): form có mũi tên vẽ tay chỉ sang ảnh có khung chữ trắng.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/avatar",
+        "@healing/avatar-group",
+        "@healing/button",
+        "@healing/field",
+        "@healing/icon-button",
+        "@healing/input",
+        "@healing/link",
+        "@healing/password-input",
+        "@healing/rating",
+        "@healing/requirement-list",
+        "@healing/separator",
+        "@healing/social-button"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#sign-up-16",
+      "files": [
+        {
+          "path": "registry/healing/blocks/sign-up-16/page.tsx",
+          "type": "registry:page",
+          "target": "app/signup/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/sign-up-13/components/signup-showcase.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/sign-up-02/components/signup-form.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-39/components/iphone-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-39/components/mockup-dashboard.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "email-verification-01",
       "type": "registry:block",
       "title": "Email verification 01",
