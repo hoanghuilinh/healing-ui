@@ -3863,6 +3863,75 @@
       ]
     },
     {
+      "name": "contact-03",
+      "type": "registry:block",
+      "title": "Contact 03",
+      "description": "Section ba kênh liên hệ căn giữa theo Figma Contact section (simple-icons-01), theme default và brand.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/featured-icon",
+        "@healing/link"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#contact-03",
+      "files": [
+        {
+          "path": "registry/healing/blocks/contact-03/page.tsx",
+          "type": "registry:page",
+          "target": "app/contact-03/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/contact-03/components/contact-channels.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "contact-04",
+      "type": "registry:block",
+      "title": "Contact 04",
+      "description": "Section liên hệ căn trái theo Figma Contact section (simple-icons-03): phần đầu và ba kênh, theme default và brand.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/featured-icon",
+        "@healing/link"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#contact-04",
+      "files": [
+        {
+          "path": "registry/healing/blocks/contact-04/page.tsx",
+          "type": "registry:page",
+          "target": "app/contact-04/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/contact-04/components/contact-split.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "contact-05",
+      "type": "registry:block",
+      "title": "Contact 05",
+      "description": "Section danh sách địa điểm theo Figma Contact section (simple-icons-04), theme default và brand.",
+      "registryDependencies": ["@healing/utils", "@healing/tokens"],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#contact-05",
+      "files": [
+        {
+          "path": "registry/healing/blocks/contact-05/page.tsx",
+          "type": "registry:page",
+          "target": "app/contact-05/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/contact-05/components/contact-locations.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "footer-01",
       "type": "registry:block",
       "title": "Footer 01",

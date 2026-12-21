@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 21/12/2026
 
+- **Blocks**: `contact-03` (ba kênh liên hệ căn giữa, không phần đầu), `contact-04` (phần đầu và ba kênh căn trái), `contact-05` (sáu địa điểm cạnh phần đầu, địa chỉ dùng thẻ address); theme default và brand.
 - **Blocks**: `cta-20` đến `cta-23` (CTA kèm ảnh có thẻ trích dẫn dạng carousel: chia đôi, hai cột, và bản đảo ảnh sang trái); chỉ theme default như Figma. CTA section đủ 23 type.
 - **Blocks**: `cta-15` (cụm 5 ảnh, theme default và brand), `cta-16` đến `cta-19` (CTA kèm ảnh: chia đôi có danh sách lợi ích, hai cột, căn giữa có ảnh rộng đè nền xám, thẻ brand có ảnh); ảnh là ô nền trang trí để thay bằng ảnh thật.
 - **Blocks**: `cta-07` đến `cta-14` (CTA kèm khung iPhone hoặc màn hình dựng bằng CSS, dùng lại khung của newsletter-05 đến 12 với hai nút Learn more, Get started thay ô email); chỉ theme default như Figma.

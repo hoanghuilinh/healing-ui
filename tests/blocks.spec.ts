@@ -3116,6 +3116,43 @@ for (const [name, slot, desk, mob] of [
   })
 }
 
+for (const [name, label, desk, mob, h3] of [
+  ["contact-03", "Contact channels", 360, 664, 3],
+  ["contact-04", "Get in touch", 554, 826, 3],
+  ["contact-05", "Visit our stores", 496, 890, 6],
+] as const) {
+  test(`block ${name}: cao khớp Figma ở desktop và mobile, theme brand đổi nền`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.goto(`/view/${name}`)
+    const sec = page.getByRole("region", { name: label, exact: true })
+    const brand = page.getByRole("region", { name: `${label}, brand` })
+    expect(Math.round((await sec.boundingBox())!.height)).toBe(desk)
+    await expect(sec.getByRole("heading", { level: 3 })).toHaveCount(h3)
+    const bg = (l: typeof sec) =>
+      l.evaluate((e) => getComputedStyle(e).backgroundColor)
+    expect(await bg(brand)).not.toBe(await bg(sec))
+    if (name === "contact-05") {
+      const x = (i: number) =>
+        sec
+          .locator("li")
+          .nth(i)
+          .boundingBox()
+          .then((b) => Math.round(b!.x))
+      expect(await x(0)).toBe(524)
+      expect(await x(1)).toBe(908)
+    } else {
+      await expect(
+        sec.getByRole("link", { name: "hi@company.com" })
+      ).toHaveAttribute("href", "mailto:hi@company.com")
+    }
+    await page.setViewportSize({ width: 393, height: 900 })
+    await page.reload()
+    expect(Math.round((await sec.boundingBox())!.height)).toBe(mob)
+  })
+}
+
 test("block faq-02: mục đang mở có nền, mục đóng không nền", async ({
   page,
 }) => {

@@ -1290,6 +1290,30 @@ export const BLOCKS: readonly Block[] = [
     figma: "1375:201710",
     files: ["registry/healing/blocks/cta-23/page.tsx", "registry/healing/blocks/cta-23/components/cta-split-image-quote-columns-reverse.tsx", "registry/healing/blocks/cta-23/components/quote-image.tsx"],
   },
+  {
+    name: "contact-03",
+    title: "Contact 03",
+    description: "Ba kênh liên hệ căn giữa, không có phần đầu (Figma simple-icons-01), theme default và brand.",
+    category: "marketing",
+    figma: "https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1438-267698",
+    files: ["registry/healing/blocks/contact-03/page.tsx", "registry/healing/blocks/contact-03/components/contact-channels.tsx"],
+  },
+  {
+    name: "contact-04",
+    title: "Contact 04",
+    description: "Section liên hệ căn trái: phần đầu và ba kênh (Figma simple-icons-03), theme default và brand.",
+    category: "marketing",
+    figma: "https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1438-267698",
+    files: ["registry/healing/blocks/contact-04/page.tsx", "registry/healing/blocks/contact-04/components/contact-split.tsx"],
+  },
+  {
+    name: "contact-05",
+    title: "Contact 05",
+    description: "Danh sách sáu địa điểm cửa hàng cạnh phần đầu (Figma simple-icons-04), theme default và brand.",
+    category: "marketing",
+    figma: "https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1438-267698",
+    files: ["registry/healing/blocks/contact-05/page.tsx", "registry/healing/blocks/contact-05/components/contact-locations.tsx"],
+  },
 ]
 
 /** Trang xem riêng của mọi block (test a11y, ảnh chụp). */
