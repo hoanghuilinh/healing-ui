@@ -9839,6 +9839,435 @@
       ]
     },
     {
+      "name": "hero-23",
+      "type": "registry:block",
+      "title": "Hero 23",
+      "description": "Hero đầu trang theo Figma Hero header section (card-mockup-01): chữ giữa, thẻ brand và thẻ kính mờ trên khung xám bên dưới.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/badge-group",
+        "@healing/button",
+        "@healing/field",
+        "@healing/input"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#hero-23",
+      "files": [
+        {
+          "path": "registry/healing/blocks/hero-23/page.tsx",
+          "type": "registry:page",
+          "target": "app/hero-23/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/hero-23/components/hero-card-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-23/components/card-layouts.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-23/components/credit-card.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-07/components/hero-pattern.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "hero-24",
+      "type": "registry:block",
+      "title": "Hero 24",
+      "description": "Hero đầu trang theo Figma Hero header section (card-mockup-02): chữ trái, thẻ brand và thẻ kính mờ xoay trên khung xám bên phải.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/badge-group",
+        "@healing/button",
+        "@healing/field",
+        "@healing/input"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#hero-24",
+      "files": [
+        {
+          "path": "registry/healing/blocks/hero-24/page.tsx",
+          "type": "registry:page",
+          "target": "app/hero-24/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/hero-23/components/hero-card-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-23/components/card-layouts.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-23/components/credit-card.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-07/components/hero-pattern.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "hero-25",
+      "type": "registry:block",
+      "title": "Hero 25",
+      "description": "Hero đầu trang theo Figma Hero header section (card-mockup-03): chữ giữa, năm thẻ kính mờ xoè trên khung brand bên dưới.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/badge-group",
+        "@healing/button",
+        "@healing/field",
+        "@healing/input"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#hero-25",
+      "files": [
+        {
+          "path": "registry/healing/blocks/hero-25/page.tsx",
+          "type": "registry:page",
+          "target": "app/hero-25/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/hero-23/components/hero-card-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-23/components/card-layouts.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-23/components/credit-card.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-07/components/hero-pattern.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "hero-26",
+      "type": "registry:block",
+      "title": "Hero 26",
+      "description": "Hero đầu trang theo Figma Hero header section (card-mockup-04): chữ trái, ba thẻ kính mờ nghiêng trên khung brand bên phải.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/badge-group",
+        "@healing/button",
+        "@healing/field",
+        "@healing/input"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#hero-26",
+      "files": [
+        {
+          "path": "registry/healing/blocks/hero-26/page.tsx",
+          "type": "registry:page",
+          "target": "app/hero-26/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/hero-23/components/hero-card-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-23/components/card-layouts.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-23/components/credit-card.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-07/components/hero-pattern.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "hero-27",
+      "type": "registry:block",
+      "title": "Hero 27",
+      "description": "Hero đầu trang theo Figma Hero header section (card-mockup-05): chữ giữa có subheading, hai thẻ brand nghiêng bên dưới.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/badge-group",
+        "@healing/button",
+        "@healing/field",
+        "@healing/input"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#hero-27",
+      "files": [
+        {
+          "path": "registry/healing/blocks/hero-27/page.tsx",
+          "type": "registry:page",
+          "target": "app/hero-27/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/hero-23/components/hero-card-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-23/components/card-layouts.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-23/components/credit-card.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-07/components/hero-pattern.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "hero-28",
+      "type": "registry:block",
+      "title": "Hero 28",
+      "description": "Hero đầu trang theo Figma Hero header section (card-mockup-06): nền brand, chữ giữa có subheading, năm thẻ kính mờ xoè bên dưới.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/badge-group",
+        "@healing/button",
+        "@healing/field",
+        "@healing/input"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#hero-28",
+      "files": [
+        {
+          "path": "registry/healing/blocks/hero-28/page.tsx",
+          "type": "registry:page",
+          "target": "app/hero-28/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/hero-23/components/hero-card-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-23/components/card-layouts.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-23/components/credit-card.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-07/components/hero-pattern.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "hero-29",
+      "type": "registry:block",
+      "title": "Hero 29",
+      "description": "Hero đầu trang theo Figma Hero header section (card-mockup-07): nền brand, chữ trái có subheading, ba thẻ kính mờ nghiêng bên phải.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/badge-group",
+        "@healing/button",
+        "@healing/field",
+        "@healing/input"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#hero-29",
+      "files": [
+        {
+          "path": "registry/healing/blocks/hero-29/page.tsx",
+          "type": "registry:page",
+          "target": "app/hero-29/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/hero-23/components/hero-card-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-23/components/card-layouts.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-23/components/credit-card.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-07/components/hero-pattern.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "hero-30",
+      "type": "registry:block",
+      "title": "Hero 30",
+      "description": "Hero đầu trang theo Figma Hero header section (card-mockup-08): chữ trái có ô email và ba dòng check, lưới thẻ kính mờ nghiêng bên dưới.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/badge-group",
+        "@healing/button",
+        "@healing/field",
+        "@healing/input"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#hero-30",
+      "files": [
+        {
+          "path": "registry/healing/blocks/hero-30/page.tsx",
+          "type": "registry:page",
+          "target": "app/hero-30/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/hero-23/components/hero-card-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-23/components/card-layouts.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-23/components/credit-card.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-07/components/hero-pattern.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "hero-31",
+      "type": "registry:block",
+      "title": "Hero 31",
+      "description": "Hero đầu trang theo Figma Hero header section (card-mockup-09): chữ trái, chồng bốn thẻ nghiêng trên khung xám bo góc bên phải.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/badge-group",
+        "@healing/button",
+        "@healing/field",
+        "@healing/input"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#hero-31",
+      "files": [
+        {
+          "path": "registry/healing/blocks/hero-31/page.tsx",
+          "type": "registry:page",
+          "target": "app/hero-31/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/hero-23/components/hero-card-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-23/components/card-layouts.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-23/components/credit-card.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-07/components/hero-pattern.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "hero-32",
+      "type": "registry:block",
+      "title": "Hero 32",
+      "description": "Hero đầu trang theo Figma Hero header section (card-mockup-10): chữ trái, chín thẻ nhiều màu nghiêng trong khung bo góc bên dưới.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/badge-group",
+        "@healing/button",
+        "@healing/field",
+        "@healing/input"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#hero-32",
+      "files": [
+        {
+          "path": "registry/healing/blocks/hero-32/page.tsx",
+          "type": "registry:page",
+          "target": "app/hero-32/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/hero-23/components/hero-card-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-23/components/card-layouts.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-23/components/credit-card.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-07/components/hero-pattern.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "hero-33",
+      "type": "registry:block",
+      "title": "Hero 33",
+      "description": "Hero đầu trang theo Figma Hero header section (card-mockup-11): chia đôi, chữ trái có ô email, chín thẻ nhiều màu bên phải.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/badge-group",
+        "@healing/button",
+        "@healing/field",
+        "@healing/input"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#hero-33",
+      "files": [
+        {
+          "path": "registry/healing/blocks/hero-33/page.tsx",
+          "type": "registry:page",
+          "target": "app/hero-33/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/hero-23/components/hero-card-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-23/components/card-layouts.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-23/components/credit-card.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-07/components/hero-pattern.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "social-proof-01",
       "type": "registry:block",
       "title": "Social proof 01",

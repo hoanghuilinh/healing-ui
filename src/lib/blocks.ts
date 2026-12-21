@@ -2220,6 +2220,171 @@ export const BLOCKS: readonly Block[] = [
     ],
   },
   {
+    name: "hero-23",
+    title: "Hero 23",
+    description:
+      "Hero đầu trang (card-mockup-01): chữ giữa, thẻ brand và thẻ kính mờ trên khung xám bên dưới.",
+    category: "marketing",
+    figma: "1316:3586",
+    files: [
+      "registry/healing/blocks/hero-23/page.tsx",
+      "registry/healing/blocks/hero-23/components/hero-card-mockup.tsx",
+      "registry/healing/blocks/hero-23/components/card-layouts.ts",
+      "registry/healing/blocks/hero-23/components/credit-card.tsx",
+      "registry/healing/blocks/hero-07/components/hero-pattern.tsx",
+    ],
+  },
+  {
+    name: "hero-24",
+    title: "Hero 24",
+    description:
+      "Hero đầu trang (card-mockup-02): chữ trái, thẻ brand và thẻ kính mờ xoay trên khung xám bên phải.",
+    category: "marketing",
+    figma: "1302:2946",
+    files: [
+      "registry/healing/blocks/hero-24/page.tsx",
+      "registry/healing/blocks/hero-23/components/hero-card-mockup.tsx",
+      "registry/healing/blocks/hero-23/components/card-layouts.ts",
+      "registry/healing/blocks/hero-23/components/credit-card.tsx",
+      "registry/healing/blocks/hero-07/components/hero-pattern.tsx",
+    ],
+  },
+  {
+    name: "hero-25",
+    title: "Hero 25",
+    description:
+      "Hero đầu trang (card-mockup-03): chữ giữa, năm thẻ kính mờ xoè trên khung brand bên dưới.",
+    category: "marketing",
+    figma: "1316:3592",
+    files: [
+      "registry/healing/blocks/hero-25/page.tsx",
+      "registry/healing/blocks/hero-23/components/hero-card-mockup.tsx",
+      "registry/healing/blocks/hero-23/components/card-layouts.ts",
+      "registry/healing/blocks/hero-23/components/credit-card.tsx",
+      "registry/healing/blocks/hero-07/components/hero-pattern.tsx",
+    ],
+  },
+  {
+    name: "hero-26",
+    title: "Hero 26",
+    description:
+      "Hero đầu trang (card-mockup-04): chữ trái, ba thẻ kính mờ nghiêng trên khung brand bên phải.",
+    category: "marketing",
+    figma: "1303:723",
+    files: [
+      "registry/healing/blocks/hero-26/page.tsx",
+      "registry/healing/blocks/hero-23/components/hero-card-mockup.tsx",
+      "registry/healing/blocks/hero-23/components/card-layouts.ts",
+      "registry/healing/blocks/hero-23/components/credit-card.tsx",
+      "registry/healing/blocks/hero-07/components/hero-pattern.tsx",
+    ],
+  },
+  {
+    name: "hero-27",
+    title: "Hero 27",
+    description:
+      "Hero đầu trang (card-mockup-05): chữ giữa có subheading, hai thẻ brand nghiêng bên dưới.",
+    category: "marketing",
+    figma: "1319:1249",
+    files: [
+      "registry/healing/blocks/hero-27/page.tsx",
+      "registry/healing/blocks/hero-23/components/hero-card-mockup.tsx",
+      "registry/healing/blocks/hero-23/components/card-layouts.ts",
+      "registry/healing/blocks/hero-23/components/credit-card.tsx",
+      "registry/healing/blocks/hero-07/components/hero-pattern.tsx",
+    ],
+  },
+  {
+    name: "hero-28",
+    title: "Hero 28",
+    description:
+      "Hero đầu trang (card-mockup-06): nền brand, chữ giữa có subheading, năm thẻ kính mờ xoè bên dưới.",
+    category: "marketing",
+    figma: "1319:1230",
+    files: [
+      "registry/healing/blocks/hero-28/page.tsx",
+      "registry/healing/blocks/hero-23/components/hero-card-mockup.tsx",
+      "registry/healing/blocks/hero-23/components/card-layouts.ts",
+      "registry/healing/blocks/hero-23/components/credit-card.tsx",
+      "registry/healing/blocks/hero-07/components/hero-pattern.tsx",
+    ],
+  },
+  {
+    name: "hero-29",
+    title: "Hero 29",
+    description:
+      "Hero đầu trang (card-mockup-07): nền brand, chữ trái có subheading, ba thẻ kính mờ nghiêng bên phải.",
+    category: "marketing",
+    figma: "1319:1266",
+    files: [
+      "registry/healing/blocks/hero-29/page.tsx",
+      "registry/healing/blocks/hero-23/components/hero-card-mockup.tsx",
+      "registry/healing/blocks/hero-23/components/card-layouts.ts",
+      "registry/healing/blocks/hero-23/components/credit-card.tsx",
+      "registry/healing/blocks/hero-07/components/hero-pattern.tsx",
+    ],
+  },
+  {
+    name: "hero-30",
+    title: "Hero 30",
+    description:
+      "Hero đầu trang (card-mockup-08): chữ trái có ô email và ba dòng check, lưới thẻ kính mờ nghiêng bên dưới.",
+    category: "marketing",
+    figma: "1307:13375",
+    files: [
+      "registry/healing/blocks/hero-30/page.tsx",
+      "registry/healing/blocks/hero-23/components/hero-card-mockup.tsx",
+      "registry/healing/blocks/hero-23/components/card-layouts.ts",
+      "registry/healing/blocks/hero-23/components/credit-card.tsx",
+      "registry/healing/blocks/hero-07/components/hero-pattern.tsx",
+    ],
+  },
+  {
+    name: "hero-31",
+    title: "Hero 31",
+    description:
+      "Hero đầu trang (card-mockup-09): chữ trái, chồng bốn thẻ nghiêng trên khung xám bo góc bên phải.",
+    category: "marketing",
+    figma: "1316:3614",
+    files: [
+      "registry/healing/blocks/hero-31/page.tsx",
+      "registry/healing/blocks/hero-23/components/hero-card-mockup.tsx",
+      "registry/healing/blocks/hero-23/components/card-layouts.ts",
+      "registry/healing/blocks/hero-23/components/credit-card.tsx",
+      "registry/healing/blocks/hero-07/components/hero-pattern.tsx",
+    ],
+  },
+  {
+    name: "hero-32",
+    title: "Hero 32",
+    description:
+      "Hero đầu trang (card-mockup-10): chữ trái, chín thẻ nhiều màu nghiêng trong khung bo góc bên dưới.",
+    category: "marketing",
+    figma: "1316:3610",
+    files: [
+      "registry/healing/blocks/hero-32/page.tsx",
+      "registry/healing/blocks/hero-23/components/hero-card-mockup.tsx",
+      "registry/healing/blocks/hero-23/components/card-layouts.ts",
+      "registry/healing/blocks/hero-23/components/credit-card.tsx",
+      "registry/healing/blocks/hero-07/components/hero-pattern.tsx",
+    ],
+  },
+  {
+    name: "hero-33",
+    title: "Hero 33",
+    description:
+      "Hero đầu trang (card-mockup-11): chia đôi, chữ trái có ô email, chín thẻ nhiều màu bên phải.",
+    category: "marketing",
+    figma: "1316:3602",
+    files: [
+      "registry/healing/blocks/hero-33/page.tsx",
+      "registry/healing/blocks/hero-23/components/hero-card-mockup.tsx",
+      "registry/healing/blocks/hero-23/components/card-layouts.ts",
+      "registry/healing/blocks/hero-23/components/credit-card.tsx",
+      "registry/healing/blocks/hero-07/components/hero-pattern.tsx",
+    ],
+  },
+  {
     name: "social-proof-01",
     title: "Social proof 01",
     description:

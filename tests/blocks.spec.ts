@@ -4798,6 +4798,83 @@ test("block hero-19 đến 22: chiều cao và vị trí tiêu đề đúng Figm
   )
 })
 
+test("block hero-23 đến 33: chiều cao và tiêu đề đúng Figma, thẻ đặt đúng chỗ và ẩn với trình đọc màn hình", async ({
+  page,
+}) => {
+  // [tên, desktop: cao section, đỉnh tiêu đề, trái tiêu đề; mobile: cao section, đỉnh tiêu đề] theo Figma (đã trừ thanh điều hướng).
+  const cases: [string, number, number, number, number, number][] = [
+    ["hero-23", 940, 144, 208, 864, 108],
+    ["hero-24", 800, 246, 100, 884, 108],
+    ["hero-25", 976, 144, 208, 704, 108],
+    ["hero-26", 720, 206, 100, 884, 108],
+    ["hero-27", 926, 132, 336, 736, 96],
+    ["hero-28", 982, 132, 336, 644, 96],
+    ["hero-29", 720, 215, 100, 844, 96],
+    ["hero-30", 1086, 96, 100, 1054, 64],
+    ["hero-31", 720, 206, 100, 912, 108],
+    ["hero-32", 1092, 96, 100, 868, 64],
+    ["hero-33", 720, 176, 164, 914, 108],
+  ]
+  for (const [name, secH, top, left, mobileH, mobileTop] of cases) {
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.goto(`/view/${name}`)
+    const section = page.locator("section").first()
+    const h1 = page.getByRole("heading", { level: 1 })
+    const s = (await section.boundingBox())!
+    const h = (await h1.boundingBox())!
+    expect([
+      name,
+      Math.round(s.height),
+      Math.round(h.y - s.y),
+      Math.round(h.x),
+    ]).toEqual([name, secH, top, left])
+    await page.setViewportSize({ width: 393, height: 812 })
+    const sm = (await section.boundingBox())!
+    const hm = (await h1.boundingBox())!
+    expect([name, Math.round(sm.height), Math.round(hm.y - sm.y)]).toEqual([
+      name,
+      mobileH,
+      mobileTop,
+    ])
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth)
+    ).toBe(393)
+  }
+  // Thẻ trên cùng của 09 (Demi Wilkinson) đặt theo ma trận Figma: góc trên trái ở (237, 16) của khung 604 x 560.
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto("/view/hero-31")
+  const stage = page.locator("[data-slot=hero-card-stage]")
+  await expect(stage).toHaveAttribute("aria-hidden", "true")
+  const box = (await stage.boundingBox())!
+  expect([Math.round(box.width), Math.round(box.height)]).toEqual([604, 560])
+  const corner = await page.evaluate(() => {
+    const cards = [
+      ...document.querySelectorAll<HTMLElement>(
+        "[data-slot=hero-card-stage] [data-slot=credit-card]"
+      ),
+    ].filter((card) => card.offsetParent !== null)
+    const stageBox = document
+      .querySelector("[data-slot=hero-card-stage]")!
+      .getBoundingClientRect()
+    const top = cards[cards.length - 1]
+    const m = new DOMMatrix(getComputedStyle(top).transform)
+    const parent = top.parentElement!.getBoundingClientRect()
+    return [
+      cards.length,
+      Math.round(parent.left + m.e - stageBox.left),
+      Math.round(parent.top + m.f - stageBox.top),
+    ]
+  })
+  expect(corner).toEqual([4, 237, 16])
+  // Ô email của 08 gửi được.
+  await page.goto("/view/hero-30")
+  await page.getByRole("textbox", { name: "Email" }).fill("a@b.co")
+  await page.getByRole("button", { name: "Get started" }).click()
+  await expect(page.getByRole("status")).toHaveText(
+    "Thanks! We’ll be in touch shortly."
+  )
+})
+
 test("block faq-02: mục đang mở có nền, mục đóng không nền", async ({
   page,
 }) => {
