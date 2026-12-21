@@ -4338,6 +4338,51 @@ test("block log-in-09 đến 13: cột form đúng vị trí Figma, dưới 1024
   )
 })
 
+test("block log-in-14 đến 16: cột form đúng Figma, nửa media cắt ở chiều cao màn hình, carousel đổi slide", async ({
+  page,
+}) => {
+  const col = page.locator('[class*="max-w-[360px]"]').first()
+  const cases: [string, number][] = [
+    ["log-in-14", 180],
+    ["log-in-15", 108],
+    ["log-in-16", 140],
+  ]
+  for (const [name, left] of cases) {
+    await page.setViewportSize({ width: 1440, height: 960 })
+    await page.goto(`/view/${name}`)
+    let box = (await col.boundingBox())!
+    expect([
+      name,
+      Math.round(box.x),
+      Math.round(box.y),
+      Math.round(box.height),
+    ]).toEqual([name, left, 106, 652])
+    expect(
+      await page.evaluate(() => document.documentElement.scrollHeight)
+    ).toBe(960)
+    await page.setViewportSize({ width: 393, height: 812 })
+    box = (await col.boundingBox())!
+    expect([name, Math.round(box.y), Math.round(box.height)]).toEqual([
+      name,
+      48,
+      590,
+    ])
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth)
+    ).toBe(393)
+  }
+  await page.setViewportSize({ width: 1440, height: 960 })
+  await page.goto("/view/log-in-14")
+  await expect(
+    page.getByRole("button", { name: "Go to slide 1" })
+  ).toHaveAttribute("aria-current", "true")
+  await page.getByRole("button", { name: "Next slide" }).click()
+  await expect(
+    page.getByRole("button", { name: "Go to slide 2" })
+  ).toHaveAttribute("aria-current", "true")
+  await expect(page.getByText("Track users over time")).toBeVisible()
+})
+
 test("block faq-02: mục đang mở có nền, mục đóng không nền", async ({
   page,
 }) => {

@@ -259,6 +259,9 @@ import LogIn10 from "@/registry/healing/blocks/log-in-10/page"
 import LogIn11 from "@/registry/healing/blocks/log-in-11/page"
 import LogIn12 from "@/registry/healing/blocks/log-in-12/page"
 import LogIn13 from "@/registry/healing/blocks/log-in-13/page"
+import LogIn14 from "@/registry/healing/blocks/log-in-14/page"
+import LogIn15 from "@/registry/healing/blocks/log-in-15/page"
+import LogIn16 from "@/registry/healing/blocks/log-in-16/page"
 import SignUp01 from "@/registry/healing/blocks/sign-up-01/page"
 
 // Trang xem riêng một block (không có thanh trên của site): iframe trong /blocks và nút "Mở tab mới".
@@ -276,6 +279,9 @@ const BLOCK_PAGES: Record<string, React.ComponentType> = {
   "log-in-11": LogIn11,
   "log-in-12": LogIn12,
   "log-in-13": LogIn13,
+  "log-in-14": LogIn14,
+  "log-in-15": LogIn15,
+  "log-in-16": LogIn16,
   "sign-up-01": SignUp01,
   "forgot-password-01": ForgotPassword01,
   "email-verification-01": EmailVerification01,

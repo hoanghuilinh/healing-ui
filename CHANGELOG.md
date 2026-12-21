@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 21/12/2026
 
+- **Blocks**: `log-in-14` đến `log-in-16` (Log in page split-carousel, split-mockup, split-mockup-quote). Component `LoginSplitMedia`, dùng lại biểu đồ mẫu (features-22) và `ScreenMockup` (features-41); Log in page đủ 16 type
 - **Blocks**: `log-in-09` đến `log-in-13` (Log in page split-image, split-quote, split-quote-image-01, 02, 03). Component `LoginSplit`, dùng lại `LoginForm` (log-in-02) và `QuoteImage` (cta-20)
 - **Blocks**: `log-in-05` đến `log-in-08` (Log in page simple-minimal, simple-social-login-leading, simple-header-navigation, simple-illustration). Component `LoginSimple`; `AuthForm` thêm prop tuỳ chọn `logoClassName`, `tabsType`, `switchClassName`, `children`; tiêu đề và mô tả cách 8 ở mobile như Figma
 - **Blocks**: `not-found-12` đến `not-found-14` (404 section illustration, screen-mockup, under-maintenance: hình mây có kính lúp, màn hình dashboard tràn mép phải, hình nét chữ 404 kèm ô tìm). Component `NotFoundMedia`; 404 section đủ 14 type

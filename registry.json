@@ -2911,6 +2911,147 @@
       ]
     },
     {
+      "name": "log-in-14",
+      "type": "registry:block",
+      "title": "Log in 14",
+      "description": "Trang đăng nhập theo Figma Log in page (split-carousel): form và carousel trên nền brand (biểu đồ mẫu, mũi tên, chấm).",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/checkbox",
+        "@healing/field",
+        "@healing/input",
+        "@healing/link",
+        "@healing/password-input",
+        "@healing/rating",
+        "@healing/social-button"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#log-in-14",
+      "files": [
+        {
+          "path": "registry/healing/blocks/log-in-14/page.tsx",
+          "type": "registry:page",
+          "target": "app/login/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/log-in-14/components/login-split-media.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/log-in-02/components/login-form.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-22/components/chart-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-41/components/screen-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-41/components/desktop-dashboard.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "log-in-15",
+      "type": "registry:block",
+      "title": "Log in 15",
+      "description": "Trang đăng nhập theo Figma Log in page (split-mockup): form và dashboard trong khung màn hình tràn mép phải.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/checkbox",
+        "@healing/field",
+        "@healing/input",
+        "@healing/link",
+        "@healing/password-input",
+        "@healing/rating",
+        "@healing/social-button"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#log-in-15",
+      "files": [
+        {
+          "path": "registry/healing/blocks/log-in-15/page.tsx",
+          "type": "registry:page",
+          "target": "app/login/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/log-in-14/components/login-split-media.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/log-in-02/components/login-form.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-22/components/chart-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-41/components/screen-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-41/components/desktop-dashboard.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "log-in-16",
+      "type": "registry:block",
+      "title": "Log in 16",
+      "description": "Trang đăng nhập theo Figma Log in page (split-mockup-quote): form và trích dẫn trên dashboard tràn mép.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/checkbox",
+        "@healing/field",
+        "@healing/input",
+        "@healing/link",
+        "@healing/password-input",
+        "@healing/rating",
+        "@healing/social-button"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#log-in-16",
+      "files": [
+        {
+          "path": "registry/healing/blocks/log-in-16/page.tsx",
+          "type": "registry:page",
+          "target": "app/login/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/log-in-14/components/login-split-media.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/log-in-02/components/login-form.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-22/components/chart-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-41/components/screen-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-41/components/desktop-dashboard.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "log-in-03",
       "type": "registry:block",
       "title": "Log in 03",
