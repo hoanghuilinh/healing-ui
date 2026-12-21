@@ -808,7 +808,7 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
-| 8 | Content section | [1431:222569](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1431-222569) | registry/healing/ui/content-section.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 8 | Content section | [1431:222569](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1431-222569) | registry/healing/blocks/content-01 (block) | Có | Có | Có | Aligned | simple-01 là content-01; Content item (paragraph, heading lg) định dạng bằng CSS trên h3, p con, chưa tách component; 9 type còn lại làm dần |  |
 | 8 | Blog post page header | [1429:223090](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1429-223090) | registry/healing/ui/blog-post-page-header.tsx | Chưa | Chưa | Chưa | Planned |  |
 | 8 | Content item | [3947:417447](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=3947-417447) | registry/healing/ui/content-item.tsx | Chưa | Chưa | Chưa | Planned |  |
 

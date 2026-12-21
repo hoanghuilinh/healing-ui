@@ -314,6 +314,14 @@ export const BLOCKS: readonly Block[] = [
     figma: "1507:252424",
     files: ["registry/healing/blocks/careers-01/page.tsx", "registry/healing/blocks/careers-01/components/careers-section.tsx"],
   },
+  {
+    name: "content-01",
+    title: "Content 01",
+    description: "Section nội dung: Featured icon, tiêu đề, mô tả bên trái; bài viết (đoạn văn, tiêu đề mục) bên phải; dưới desktop xếp dọc.",
+    category: "marketing",
+    figma: "1431:222569",
+    files: ["registry/healing/blocks/content-01/page.tsx", "registry/healing/blocks/content-01/components/content-section.tsx"],
+  },
 ]
 
 /** Trang xem riêng của mọi block (test a11y, ảnh chụp). */

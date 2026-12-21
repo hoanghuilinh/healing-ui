@@ -2962,6 +2962,29 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "content-01",
+      "type": "registry:block",
+      "title": "Content 01",
+      "description": "Section nội dung theo Figma Content section (simple-01): tiêu đề có Featured icon, bài viết định dạng theo Content item.",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/featured-icon"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#content-01",
+      "files": [
+        {
+          "path": "registry/healing/blocks/content-01/page.tsx",
+          "type": "registry:page",
+          "target": "app/content-01/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/content-01/components/content-section.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }
