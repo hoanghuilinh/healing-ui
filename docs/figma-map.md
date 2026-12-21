@@ -650,7 +650,7 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
-| 8 | Search bar | [16521:36047](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=16521-36047) | registry/healing/ui/search-bar.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 8 | Search bar | [16521:36047](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=16521-36047) | registry/healing/ui/search-bar.tsx | Xong ([bảng](mapping/search-bar.md)) | Xong (CS-149: dòng Code) | Xong | Stable | `SearchBar` (platform, active) |
 
 ### Trang Navigation bar ([14226:606](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=14226-606))
 

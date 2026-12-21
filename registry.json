@@ -1544,6 +1544,26 @@
       ]
     },
     {
+      "name": "search-bar",
+      "type": "registry:ui",
+      "title": "Search bar",
+      "description": "Thanh tìm kiếm mobile: SearchBar (platform ios, android; Cancel, mũi tên quay lại, mic, nút xoá).",
+      "dependencies": [
+        "@healing-icons/react"
+      ],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/search-bar",
+      "files": [
+        {
+          "path": "registry/healing/ui/search-bar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "fab",
       "type": "registry:ui",
       "title": "FAB",

@@ -1450,6 +1450,22 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "hasPage": true
   },
   {
+    "name": "Search bar",
+    "slug": "search-bar",
+    "aliases": [
+      "Thanh tìm kiếm",
+      "Search field mobile"
+    ],
+    "keywords": [
+      "thanh tìm kiếm",
+      "iOS",
+      "Android"
+    ],
+    "category": "Forms",
+    "group": "components",
+    "hasPage": true
+  },
+  {
     "name": "Segmented control",
     "slug": "segmented-control",
     "aliases": [
