@@ -4134,6 +4134,104 @@
       ]
     },
     {
+      "name": "contact-13",
+      "type": "registry:block",
+      "title": "Contact 13",
+      "description": "Section liên hệ theo Figma Contact section (icons-and-form): bốn kênh liên hệ và thẻ form, theme default và brand.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/checkbox",
+        "@healing/field",
+        "@healing/input",
+        "@healing/link",
+        "@healing/textarea"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#contact-13",
+      "files": [
+        {
+          "path": "registry/healing/blocks/contact-13/page.tsx",
+          "type": "registry:page",
+          "target": "app/contact-13/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/contact-13/components/contact-channels-form.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "contact-14",
+      "type": "registry:block",
+      "title": "Contact 14",
+      "description": "Section liên hệ theo Figma Contact section (icons-and-map-01): ba kênh liên hệ và bản đồ, theme default và brand.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/featured-icon",
+        "@healing/link"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#contact-14",
+      "files": [
+        {
+          "path": "registry/healing/blocks/contact-14/page.tsx",
+          "type": "registry:page",
+          "target": "app/contact-14/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/contact-14/components/contact-channels-map.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "contact-15",
+      "type": "registry:block",
+      "title": "Contact 15",
+      "description": "Section liên hệ theo Figma Contact section (icons-and-image): hai văn phòng và ảnh rộng, theme default và brand.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": ["@healing/utils", "@healing/tokens"],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#contact-15",
+      "files": [
+        {
+          "path": "registry/healing/blocks/contact-15/page.tsx",
+          "type": "registry:page",
+          "target": "app/contact-15/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/contact-15/components/contact-offices-image.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "contact-16",
+      "type": "registry:block",
+      "title": "Contact 16",
+      "description": "Section liên hệ theo Figma Contact section (icons-and-map-02): hai văn phòng và bản đồ, theme default và brand.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/featured-icon"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#contact-16",
+      "files": [
+        {
+          "path": "registry/healing/blocks/contact-16/page.tsx",
+          "type": "registry:page",
+          "target": "app/contact-16/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/contact-16/components/contact-offices-map.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "footer-01",
       "type": "registry:block",
       "title": "Footer 01",

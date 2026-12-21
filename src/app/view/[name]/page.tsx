@@ -63,6 +63,10 @@ import Contact09 from "@/registry/healing/blocks/contact-09/page"
 import Contact10 from "@/registry/healing/blocks/contact-10/page"
 import Contact11 from "@/registry/healing/blocks/contact-11/page"
 import Contact12 from "@/registry/healing/blocks/contact-12/page"
+import Contact13 from "@/registry/healing/blocks/contact-13/page"
+import Contact14 from "@/registry/healing/blocks/contact-14/page"
+import Contact15 from "@/registry/healing/blocks/contact-15/page"
+import Contact16 from "@/registry/healing/blocks/contact-16/page"
 import Footer01 from "@/registry/healing/blocks/footer-01/page"
 import Features01 from "@/registry/healing/blocks/features-01/page"
 import Pricing01 from "@/registry/healing/blocks/pricing-01/page"
@@ -236,6 +240,10 @@ const BLOCK_PAGES: Record<string, React.ComponentType> = {
   "contact-10": Contact10,
   "contact-11": Contact11,
   "contact-12": Contact12,
+  "contact-13": Contact13,
+  "contact-14": Contact14,
+  "contact-15": Contact15,
+  "contact-16": Contact16,
   "footer-01": Footer01,
   "features-01": Features01,
   "pricing-01": Pricing01,

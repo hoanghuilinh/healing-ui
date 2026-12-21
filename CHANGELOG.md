@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 21/12/2026
 
+- **Blocks**: `contact-13` (bốn kênh có icon và thẻ form), `contact-14` (ba kênh có Featured icon và bản đồ), `contact-15` (dải nền có hai văn phòng, ảnh rộng đè mép), `contact-16` (như contact-15 với bản đồ); theme default và brand. Bản đồ là ô role="img" có nhãn để thay bằng bản đồ nhúng.
 - **Blocks**: `contact-09` (ảnh và form), `contact-10` (form có nhóm Services, ảnh tràn mép nửa phải), `contact-11` (cột thông tin nền brand và form có Services), `contact-12` (cột thông tin nền xám và form); form gửi báo bằng role="status" như contact-02.
 - **Blocks**: `contact-06` (bốn thẻ liên hệ có Featured icon), `contact-07` (lưới 2x2 thẻ có icon cạnh phần đầu), `contact-08` (phần đầu có badge, ảnh rộng, ba thẻ); chỉ theme default như Figma.
 - **Blocks**: `contact-03` (ba kênh liên hệ căn giữa, không phần đầu), `contact-04` (phần đầu và ba kênh căn trái), `contact-05` (sáu địa điểm cạnh phần đầu, địa chỉ dùng thẻ address); theme default và brand.

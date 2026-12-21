@@ -3226,6 +3226,47 @@ for (const [name, label, desk, mob, submit] of [
   })
 }
 
+for (const [name, label, desk, mob, brandMob] of [
+  ["contact-13", "Chat to our friendly team", 958, 1584, 1648],
+  ["contact-14", "Get in touch", 812, 1142, 1142],
+  ["contact-15", "Chat to our friendly team", 960, 806, 806],
+  ["contact-16", "Our locations", 936, 818, 818],
+] as const) {
+  test(`block ${name}: cao khớp Figma ở desktop, theme brand đổi nền, bản đồ có nhãn`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.goto(`/view/${name}`)
+    const sec = page.getByRole("region", { name: label, exact: true })
+    const brand = page.getByRole("region", { name: `${label}, brand` })
+    expect(Math.round((await sec.boundingBox())!.height)).toBe(desk)
+    expect(Math.round((await brand.boundingBox())!.height)).toBe(desk)
+    const bg = (l: typeof sec, sel: string) =>
+      l
+        .locator(sel)
+        .first()
+        .evaluate((e) => getComputedStyle(e).backgroundColor)
+    const strip =
+      name === "contact-15" || name === "contact-16" ? "div" : ":scope"
+    expect(await bg(brand, strip)).not.toBe(await bg(sec, strip))
+    if (name === "contact-14" || name === "contact-16") {
+      const map = sec.getByRole("img", { name: /^Map showing our office/ })
+      expect(Math.round((await map.boundingBox())!.height)).toBe(
+        name === "contact-14" ? 426 : 516
+      )
+    }
+    if (name === "contact-13") {
+      await sec.getByRole("textbox", { name: "Message" }).fill("Hi")
+      await expect(sec.getByText("2/500")).toBeVisible()
+    }
+    await page.setViewportSize({ width: 393, height: 900 })
+    await page.reload()
+    // Mobile contact-13, 15: tiêu đề một dòng (Figma xuống hai dòng) nên thấp hơn Figma 38.
+    expect(Math.round((await sec.boundingBox())!.height)).toBe(mob)
+    expect(Math.round((await brand.boundingBox())!.height)).toBe(brandMob)
+  })
+}
+
 test("block faq-02: mục đang mở có nền, mục đóng không nền", async ({
   page,
 }) => {

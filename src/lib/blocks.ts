@@ -1370,6 +1370,38 @@ export const BLOCKS: readonly Block[] = [
     figma: "https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1438-267698",
     files: ["registry/healing/blocks/contact-12/page.tsx", "registry/healing/blocks/contact-12/components/contact-sidebar-simple-form.tsx"],
   },
+  {
+    name: "contact-13",
+    title: "Contact 13",
+    description: "Bốn kênh liên hệ có icon và thẻ form (Figma icons-and-form), theme default và brand.",
+    category: "marketing",
+    figma: "https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1438-267698",
+    files: ["registry/healing/blocks/contact-13/page.tsx", "registry/healing/blocks/contact-13/components/contact-channels-form.tsx"],
+  },
+  {
+    name: "contact-14",
+    title: "Contact 14",
+    description: "Ba kênh liên hệ có Featured icon và bản đồ (Figma icons-and-map-01), theme default và brand.",
+    category: "marketing",
+    figma: "https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1438-267698",
+    files: ["registry/healing/blocks/contact-14/page.tsx", "registry/healing/blocks/contact-14/components/contact-channels-map.tsx"],
+  },
+  {
+    name: "contact-15",
+    title: "Contact 15",
+    description: "Dải nền có phần đầu và hai văn phòng, ảnh rộng đè mép dưới (Figma icons-and-image), theme default và brand.",
+    category: "marketing",
+    figma: "https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1438-267698",
+    files: ["registry/healing/blocks/contact-15/page.tsx", "registry/healing/blocks/contact-15/components/contact-offices-image.tsx"],
+  },
+  {
+    name: "contact-16",
+    title: "Contact 16",
+    description: "Dải nền có phần đầu và hai văn phòng, bản đồ rộng đè mép dưới (Figma icons-and-map-02), theme default và brand.",
+    category: "marketing",
+    figma: "https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1438-267698",
+    files: ["registry/healing/blocks/contact-16/page.tsx", "registry/healing/blocks/contact-16/components/contact-offices-map.tsx"],
+  },
 ]
 
 /** Trang xem riêng của mọi block (test a11y, ảnh chụp). */
