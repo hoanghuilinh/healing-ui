@@ -1,0 +1,166 @@
+{
+ "component": "FAB",
+ "figmaSet": "16516:718",
+ "hoverSelector": "[data-slot=\"fab\"]",
+ "rows": [
+  {
+   "id": "brand-icon",
+   "label": "kind brand, chỉ icon",
+   "note": "sm 40, md 56, lg 96.",
+   "variants": [
+    {
+     "size": "sm",
+     "kind": "brand",
+     "extended": "false",
+     "state": "default"
+    },
+    {
+     "size": "md",
+     "kind": "brand",
+     "extended": "false",
+     "state": "default"
+    },
+    {
+     "size": "lg",
+     "kind": "brand",
+     "extended": "false",
+     "state": "default"
+    }
+   ]
+  },
+  {
+   "id": "brand-extended",
+   "label": "kind brand, extended",
+   "note": "Có chữ Label.",
+   "variants": [
+    {
+     "size": "sm",
+     "kind": "brand",
+     "extended": "true",
+     "state": "default"
+    },
+    {
+     "size": "md",
+     "kind": "brand",
+     "extended": "true",
+     "state": "default"
+    },
+    {
+     "size": "lg",
+     "kind": "brand",
+     "extended": "true",
+     "state": "default"
+    }
+   ]
+  },
+  {
+   "id": "secondary-icon",
+   "label": "kind secondary, chỉ icon",
+   "note": "sm 40, md 56, lg 96.",
+   "variants": [
+    {
+     "size": "sm",
+     "kind": "secondary",
+     "extended": "false",
+     "state": "default"
+    },
+    {
+     "size": "md",
+     "kind": "secondary",
+     "extended": "false",
+     "state": "default"
+    },
+    {
+     "size": "lg",
+     "kind": "secondary",
+     "extended": "false",
+     "state": "default"
+    }
+   ]
+  },
+  {
+   "id": "secondary-extended",
+   "label": "kind secondary, extended",
+   "note": "Có chữ Label.",
+   "variants": [
+    {
+     "size": "sm",
+     "kind": "secondary",
+     "extended": "true",
+     "state": "default"
+    },
+    {
+     "size": "md",
+     "kind": "secondary",
+     "extended": "true",
+     "state": "default"
+    },
+    {
+     "size": "lg",
+     "kind": "secondary",
+     "extended": "true",
+     "state": "default"
+    }
+   ]
+  },
+  {
+   "id": "brand-hover",
+   "label": "kind brand, hover",
+   "note": "Hover chuột.",
+   "hover": true,
+   "variants": [
+    {
+     "size": "md",
+     "kind": "brand",
+     "extended": "false",
+     "state": "hover"
+    },
+    {
+     "size": "md",
+     "kind": "brand",
+     "extended": "true",
+     "state": "hover"
+    }
+   ]
+  },
+  {
+   "id": "secondary-hover",
+   "label": "kind secondary, hover",
+   "note": "Hover chuột.",
+   "hover": true,
+   "variants": [
+    {
+     "size": "md",
+     "kind": "secondary",
+     "extended": "false",
+     "state": "hover"
+    },
+    {
+     "size": "md",
+     "kind": "secondary",
+     "extended": "true",
+     "state": "hover"
+    }
+   ]
+  },
+  {
+   "id": "disabled",
+   "label": "disabled",
+   "note": "Mờ 50%.",
+   "variants": [
+    {
+     "size": "md",
+     "kind": "brand",
+     "extended": "true",
+     "state": "disabled"
+    },
+    {
+     "size": "md",
+     "kind": "secondary",
+     "extended": "true",
+     "state": "disabled"
+    }
+   ]
+  }
+ ]
+}

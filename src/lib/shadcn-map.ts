@@ -551,3 +551,7 @@ export const IMAGE_UPLOAD_SHADCN_MAP: readonly ShadcnMapRow[] = [
 export const SOCIAL_BUTTON_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ['<Button variant="outline"><svg>…</svg>Login with Google</Button>', '<SocialButton social="google" theme="color" />', "logo và màu hãng có sẵn theo Figma Social button"],
 ]
+
+export const FAB_SHADCN_MAP: readonly ShadcnMapRow[] = [
+  ['<Button className="fixed rounded-full shadow-lg"><PlusIcon />Soạn</Button>', '<Fab icon={<PlusIcon />}>Soạn</Fab>', "cỡ, bo góc, bóng theo Figma FAB; tự aria-hidden icon"],
+]

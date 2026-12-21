@@ -767,6 +767,22 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "hasPage": false
   },
   {
+    "name": "FAB",
+    "slug": "fab",
+    "aliases": [
+      "Floating action button",
+      "Nút nổi"
+    ],
+    "keywords": [
+      "floating action button",
+      "nút nổi",
+      "Android"
+    ],
+    "category": "Actions",
+    "group": "components",
+    "hasPage": true
+  },
+  {
     "name": "Featured icon",
     "slug": "featured-icon",
     "aliases": [

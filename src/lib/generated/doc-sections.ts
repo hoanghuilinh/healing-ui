@@ -2914,6 +2914,78 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Canh trái trong thẻ"
   },
   {
+    "page": "FAB",
+    "href": "/docs/components/fab",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "FAB",
+    "href": "/docs/components/fab",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "FAB",
+    "href": "/docs/components/fab",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "FAB",
+    "href": "/docs/components/fab",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "FAB",
+    "href": "/docs/components/fab",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "FAB",
+    "href": "/docs/components/fab",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "FAB",
+    "href": "/docs/components/fab",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "FAB",
+    "href": "/docs/components/fab",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "FAB",
+    "href": "/docs/components/fab",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "FAB",
+    "href": "/docs/components/fab",
+    "id": "variants",
+    "title": "Size và kind"
+  },
+  {
+    "page": "FAB",
+    "href": "/docs/components/fab",
+    "id": "disabled",
+    "title": "Disabled"
+  },
+  {
+    "page": "FAB",
+    "href": "/docs/components/fab",
+    "id": "placement",
+    "title": "Vị trí"
+  },
+  {
     "page": "Featured icon",
     "href": "/docs/components/featured-icon",
     "id": "installation",
