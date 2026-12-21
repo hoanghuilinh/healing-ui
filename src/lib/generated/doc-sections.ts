@@ -316,6 +316,72 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Không bo góc"
   },
   {
+    "page": "Assistant message",
+    "href": "/docs/components/assistant-message",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Assistant message",
+    "href": "/docs/components/assistant-message",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Assistant message",
+    "href": "/docs/components/assistant-message",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Assistant message",
+    "href": "/docs/components/assistant-message",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Assistant message",
+    "href": "/docs/components/assistant-message",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Assistant message",
+    "href": "/docs/components/assistant-message",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Assistant message",
+    "href": "/docs/components/assistant-message",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Assistant message",
+    "href": "/docs/components/assistant-message",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Assistant message",
+    "href": "/docs/components/assistant-message",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Assistant message",
+    "href": "/docs/components/assistant-message",
+    "id": "conversation",
+    "title": "Hội thoại"
+  },
+  {
+    "page": "Assistant message",
+    "href": "/docs/components/assistant-message",
+    "id": "states",
+    "title": "Trạng thái"
+  },
+  {
     "page": "Avatar",
     "href": "/docs/components/avatar",
     "id": "installation",
