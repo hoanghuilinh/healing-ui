@@ -2489,6 +2489,7 @@ export const BLOCKS: readonly Block[] = [
     files: [
       "registry/healing/blocks/hero-41/page.tsx",
       "registry/healing/blocks/hero-41/components/hero-abstract-angles.tsx",
+      "registry/healing/blocks/hero-41/components/angled-edge.tsx",
       "registry/healing/blocks/hero-07/components/laptop-mockup.tsx",
       "registry/healing/blocks/hero-07/components/screen-mockup.tsx",
       "registry/healing/blocks/hero-07/components/desktop-dashboard.tsx",
@@ -2505,6 +2506,7 @@ export const BLOCKS: readonly Block[] = [
     files: [
       "registry/healing/blocks/hero-42/page.tsx",
       "registry/healing/blocks/hero-41/components/hero-abstract-angles.tsx",
+      "registry/healing/blocks/hero-41/components/angled-edge.tsx",
       "registry/healing/blocks/hero-07/components/laptop-mockup.tsx",
       "registry/healing/blocks/hero-07/components/screen-mockup.tsx",
       "registry/healing/blocks/hero-07/components/desktop-dashboard.tsx",
@@ -2521,6 +2523,7 @@ export const BLOCKS: readonly Block[] = [
     files: [
       "registry/healing/blocks/hero-43/page.tsx",
       "registry/healing/blocks/hero-41/components/hero-abstract-angles.tsx",
+      "registry/healing/blocks/hero-41/components/angled-edge.tsx",
       "registry/healing/blocks/hero-07/components/laptop-mockup.tsx",
       "registry/healing/blocks/hero-07/components/screen-mockup.tsx",
       "registry/healing/blocks/hero-07/components/desktop-dashboard.tsx",
@@ -2537,6 +2540,7 @@ export const BLOCKS: readonly Block[] = [
     files: [
       "registry/healing/blocks/hero-44/page.tsx",
       "registry/healing/blocks/hero-41/components/hero-abstract-angles.tsx",
+      "registry/healing/blocks/hero-41/components/angled-edge.tsx",
       "registry/healing/blocks/hero-07/components/laptop-mockup.tsx",
       "registry/healing/blocks/hero-07/components/screen-mockup.tsx",
       "registry/healing/blocks/hero-07/components/desktop-dashboard.tsx",
@@ -3226,6 +3230,96 @@ export const BLOCKS: readonly Block[] = [
     figma: "1652:380515",
     files: [
       "registry/healing/blocks/pricing-08/page.tsx",
+      "registry/healing/blocks/pricing-08/components/pricing-offset.tsx",
+    ],
+  },
+  {
+    name: "pricing-09",
+    title: "Pricing 09",
+    description:
+      "Đầu trang bảng giá: Header section canh trái (h1), ba thẻ gói có Featured icon.",
+    category: "marketing",
+    figma: "1356:192892",
+    files: [
+      "registry/healing/blocks/pricing-09/page.tsx",
+      "registry/healing/blocks/pricing-09/components/pricing-page-header.tsx",
+      "registry/healing/blocks/header-03/components/header-section.tsx",
+      "registry/healing/blocks/hero-41/components/angled-edge.tsx",
+      "registry/healing/blocks/pricing-01/components/pricing-section.tsx",
+      "registry/healing/blocks/pricing-05/components/pricing-callout.tsx",
+      "registry/healing/blocks/pricing-07/components/pricing-dual-action.tsx",
+      "registry/healing/blocks/pricing-08/components/pricing-offset.tsx",
+    ],
+  },
+  {
+    name: "pricing-10",
+    title: "Pricing 10",
+    description:
+      "Đầu trang bảng giá: Header section canh trái, ba thẻ gói, mũi tên vẽ tay Most popular.",
+    category: "marketing",
+    figma: "1393:775",
+    files: [
+      "registry/healing/blocks/pricing-10/page.tsx",
+      "registry/healing/blocks/pricing-09/components/pricing-page-header.tsx",
+      "registry/healing/blocks/header-03/components/header-section.tsx",
+      "registry/healing/blocks/hero-41/components/angled-edge.tsx",
+      "registry/healing/blocks/pricing-01/components/pricing-section.tsx",
+      "registry/healing/blocks/pricing-05/components/pricing-callout.tsx",
+      "registry/healing/blocks/pricing-07/components/pricing-dual-action.tsx",
+      "registry/healing/blocks/pricing-08/components/pricing-offset.tsx",
+    ],
+  },
+  {
+    name: "pricing-11",
+    title: "Pricing 11",
+    description:
+      "Đầu trang bảng giá: Header section canh giữa có hai nút, ba thẻ nền xám với Featured icon nổi mép trên.",
+    category: "marketing",
+    figma: "1393:1949",
+    files: [
+      "registry/healing/blocks/pricing-11/page.tsx",
+      "registry/healing/blocks/pricing-09/components/pricing-page-header.tsx",
+      "registry/healing/blocks/header-03/components/header-section.tsx",
+      "registry/healing/blocks/hero-41/components/angled-edge.tsx",
+      "registry/healing/blocks/pricing-01/components/pricing-section.tsx",
+      "registry/healing/blocks/pricing-05/components/pricing-callout.tsx",
+      "registry/healing/blocks/pricing-07/components/pricing-dual-action.tsx",
+      "registry/healing/blocks/pricing-08/components/pricing-offset.tsx",
+    ],
+  },
+  {
+    name: "pricing-12",
+    title: "Pricing 12",
+    description:
+      "Đầu trang bảng giá: Header section canh giữa có Tabs Monthly/Annual đổi giá, ba thẻ gói hai nút.",
+    category: "marketing",
+    figma: "1356:194434",
+    files: [
+      "registry/healing/blocks/pricing-12/page.tsx",
+      "registry/healing/blocks/pricing-09/components/pricing-page-header.tsx",
+      "registry/healing/blocks/header-03/components/header-section.tsx",
+      "registry/healing/blocks/hero-41/components/angled-edge.tsx",
+      "registry/healing/blocks/pricing-01/components/pricing-section.tsx",
+      "registry/healing/blocks/pricing-05/components/pricing-callout.tsx",
+      "registry/healing/blocks/pricing-07/components/pricing-dual-action.tsx",
+      "registry/healing/blocks/pricing-08/components/pricing-offset.tsx",
+    ],
+  },
+  {
+    name: "pricing-13",
+    title: "Pricing 13",
+    description:
+      "Đầu trang bảng giá nền brand nhạt, mép góc cạnh, Switch đổi giá năm, tháng, ba thẻ gói có Featured icon.",
+    category: "marketing",
+    figma: "1356:193784",
+    files: [
+      "registry/healing/blocks/pricing-13/page.tsx",
+      "registry/healing/blocks/pricing-09/components/pricing-page-header.tsx",
+      "registry/healing/blocks/header-03/components/header-section.tsx",
+      "registry/healing/blocks/hero-41/components/angled-edge.tsx",
+      "registry/healing/blocks/pricing-01/components/pricing-section.tsx",
+      "registry/healing/blocks/pricing-05/components/pricing-callout.tsx",
+      "registry/healing/blocks/pricing-07/components/pricing-dual-action.tsx",
       "registry/healing/blocks/pricing-08/components/pricing-offset.tsx",
     ],
   },

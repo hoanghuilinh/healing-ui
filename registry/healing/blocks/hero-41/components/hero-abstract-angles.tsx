@@ -7,6 +7,7 @@ import { Button } from "@/registry/healing/ui/button"
 import { VideoPlayer } from "@/registry/healing/ui/video-player"
 import { LaptopMockup } from "@/registry/healing/blocks/hero-07/components/laptop-mockup"
 import { ScreenPlain } from "@/registry/healing/blocks/hero-07/components/screen-mockup"
+import { AngledEdge } from "@/registry/healing/blocks/hero-41/components/angled-edge"
 
 // Block hero-41 đến 44 (Figma Hero header section 1316:3622, type abstract-angles-01 đến 04, phần Header section; thanh điều
 // hướng là block navbar riêng). Phần trên nền utility-brand-50-alt: badge pill-color, tiêu đề text-brand-primary, mô tả
@@ -24,48 +25,6 @@ export type HeroAbstractAnglesType =
   | "abstract-angles-02"
   | "abstract-angles-03"
   | "abstract-angles-04"
-
-const BAND = "M0 58.35L466.67 0V71.11L0 129.46Z"
-const BAND_WIDE = "M0 85.34L680 0V71.11L0 156.45Z"
-const BAND_SM = "M0 28.46L227.64 0V34.69L0 63.15Z"
-const BAND_SM_WIDE = "M0 41.63L331.71 0V34.69L0 76.32Z"
-
-/** Mép dưới góc cạnh của phần trên (Figma Background pattern), vẽ theo toạ độ khung 64 của Figma. */
-function AngledEdge() {
-  const fill = (n: number) => `var(--color-utility-brand-${n}-alt)`
-  return (
-    <div aria-hidden className="relative h-16">
-      <svg
-        viewBox="-480 0 2400 430"
-        fill="none"
-        className="absolute top-0 left-1/2 hidden w-[2400px] -translate-x-1/2 desktop:block"
-      >
-        <path d="M-480 0H1920V87.56L-480 387.56Z" fill={fill(50)} />
-        <path d={BAND} fill={fill(100)} transform="translate(1320 104)" />
-        <path d={BAND_WIDE} fill={fill(200)} transform="translate(840 66)" />
-        <path d={BAND} fill={fill(400)} transform="translate(1018 0)" />
-        <path d={BAND} fill={fill(100)} transform="translate(-80 208)" />
-        <path d={BAND} fill={fill(400)} transform="translate(-249 300)" />
-      </svg>
-      <svg
-        viewBox="-405 0 1171 300"
-        fill="none"
-        className="absolute top-0 left-[calc(50%-601.5px)] w-[1171px] desktop:hidden"
-      >
-        <path d="M-405 0H765.73V146.71L-405 293.05Z" fill={fill(50)} />
-        <path d={BAND_SM} fill={fill(100)} transform="translate(397 164)" />
-        <path
-          d={BAND_SM_WIDE}
-          fill={fill(200)}
-          transform="translate(246 135)"
-        />
-        <path d={BAND_SM} fill={fill(400)} transform="translate(332 103)" />
-        <path d={BAND_SM} fill={fill(100)} transform="translate(-99 192)" />
-        <path d={BAND_SM} fill={fill(400)} transform="translate(-182 236)" />
-      </svg>
-    </div>
-  )
-}
 
 function Media({ type }: { type: HeroAbstractAnglesType }) {
   if (type === "abstract-angles-03") {

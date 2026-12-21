@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 21/12/2026
 
+- **Blocks**: `pricing-09` đến `pricing-13`: đầu trang bảng giá theo Figma Pricing page header (5 type), dùng lại thẻ của pricing-01, 05, 07, 08.
 - **Component**: `gantt-chart` (Aligned): biểu đồ Gantt theo Figma, cột tuần, nhóm thu gọn được, thanh task, summary, milestone, đường hôm nay.
 - **Component**: `resource-schedule` (Aligned): lịch theo tài nguyên (người, phòng) theo Figma, scale giờ hoặc ngày, vạch giờ hiện tại, mobile cuộn ngang.
 - **Component**: `day-planner` (Aligned): kế hoạch trong ngày dạng thẻ theo Figma, dải tuần, trục giờ 64 mỗi giờ, thẻ người tham dự, giờ, ghi chú.

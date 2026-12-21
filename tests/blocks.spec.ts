@@ -5577,3 +5577,54 @@ test("block faq-02: mục đang mở có nền, mục đóng không nền", asyn
   expect(await bg(0)).not.toBe("rgba(0, 0, 0, 0)")
   expect(await bg(1)).toBe("rgba(0, 0, 0, 0)")
 })
+
+test("block pricing-09 đến 13: đầu trang bảng giá, số đo Figma Pricing page header", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  // [block, cao trang, cao Header section, rộng x cao thẻ] đo trong Figma 1393:7528.
+  const cases: [string, number, number, number, number][] = [
+    ["09", 1032, 342, 392, 594],
+    ["10", 1008, 342, 392, 570],
+    ["11", 1048, 438, 392, 514],
+    ["12", 1230, 442, 392, 692],
+    ["13", 1112, 422, 392, 594],
+  ]
+  for (const [n, h, head, w, ch] of cases) {
+    await page.goto(`/view/pricing-${n}`)
+    const root = page.locator('[data-slot="pricing-page-header"]')
+    expect(Math.round((await root.boundingBox())!.height), `pricing-${n}`).toBe(
+      h
+    )
+    expect(
+      Math.round((await root.locator("section").first().boundingBox())!.height)
+    ).toBe(head)
+    await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1)
+    const card = await root.locator("ul > li").first().boundingBox()
+    expect(
+      [Math.round(card!.width), Math.round(card!.height)],
+      `pricing-${n} thẻ`
+    ).toEqual([w, ch])
+  }
+})
+
+test("block pricing-12, 13: Tabs và Switch đổi giá", async ({ page }) => {
+  await page.goto("/view/pricing-12")
+  await expect(page.getByText("$10", { exact: true })).toBeVisible()
+  await expect(async () => {
+    await page.getByRole("tab", { name: "Annual billing" }).click()
+    await expect(page.getByText("$8", { exact: true })).toBeVisible({
+      timeout: 1000,
+    })
+  }).toPass()
+
+  await page.goto("/view/pricing-13")
+  await expect(page.getByText("$10/mth")).toBeVisible()
+  const sw = page.getByRole("switch", { name: "Annual billing" })
+  await expect(sw).toBeChecked()
+  await expect(async () => {
+    await sw.click()
+    await expect(page.getByText("$12/mth")).toBeVisible({ timeout: 1000 })
+  }).toPass()
+  await expect(page.getByText("Billed monthly.").first()).toBeVisible()
+})

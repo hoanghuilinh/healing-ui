@@ -11229,6 +11229,10 @@
           "type": "registry:component"
         },
         {
+          "path": "registry/healing/blocks/hero-41/components/angled-edge.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "registry/healing/blocks/hero-07/components/laptop-mockup.tsx",
           "type": "registry:component"
         },
@@ -11268,6 +11272,10 @@
         },
         {
           "path": "registry/healing/blocks/hero-41/components/hero-abstract-angles.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-41/components/angled-edge.tsx",
           "type": "registry:component"
         },
         {
@@ -11313,6 +11321,10 @@
           "type": "registry:component"
         },
         {
+          "path": "registry/healing/blocks/hero-41/components/angled-edge.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "registry/healing/blocks/hero-07/components/laptop-mockup.tsx",
           "type": "registry:component"
         },
@@ -11352,6 +11364,10 @@
         },
         {
           "path": "registry/healing/blocks/hero-41/components/hero-abstract-angles.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-41/components/angled-edge.tsx",
           "type": "registry:component"
         },
         {
@@ -13073,6 +13089,281 @@
           "path": "registry/healing/blocks/pricing-08/page.tsx",
           "type": "registry:page",
           "target": "app/pricing-08/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/pricing-08/components/pricing-offset.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "pricing-09",
+      "type": "registry:block",
+      "title": "Pricing 09",
+      "description": "Đầu trang bảng giá theo Figma Pricing page header (simple-icon). Đầu trang bảng giá: Header section canh trái (h1), ba thẻ gói có Featured icon.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/badge",
+        "@healing/featured-icon",
+        "@healing/switch",
+        "@healing/tabs",
+        "@healing/field",
+        "@healing/input",
+        "@healing/input-group"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#pricing-09",
+      "files": [
+        {
+          "path": "registry/healing/blocks/pricing-09/page.tsx",
+          "type": "registry:page",
+          "target": "app/pricing-09/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/pricing-09/components/pricing-page-header.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/header-03/components/header-section.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-41/components/angled-edge.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/pricing-01/components/pricing-section.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/pricing-05/components/pricing-callout.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/pricing-07/components/pricing-dual-action.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/pricing-08/components/pricing-offset.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "pricing-10",
+      "type": "registry:block",
+      "title": "Pricing 10",
+      "description": "Đầu trang bảng giá theo Figma Pricing page header (simple-call-out). Đầu trang bảng giá: Header section canh trái, ba thẻ gói, mũi tên vẽ tay \"Most popular!\".",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/badge",
+        "@healing/featured-icon",
+        "@healing/switch",
+        "@healing/tabs",
+        "@healing/field",
+        "@healing/input",
+        "@healing/input-group"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#pricing-10",
+      "files": [
+        {
+          "path": "registry/healing/blocks/pricing-10/page.tsx",
+          "type": "registry:page",
+          "target": "app/pricing-10/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/pricing-09/components/pricing-page-header.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/header-03/components/header-section.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-41/components/angled-edge.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/pricing-01/components/pricing-section.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/pricing-05/components/pricing-callout.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/pricing-07/components/pricing-dual-action.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/pricing-08/components/pricing-offset.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "pricing-11",
+      "type": "registry:block",
+      "title": "Pricing 11",
+      "description": "Đầu trang bảng giá theo Figma Pricing page header (simple-icon-offset). Đầu trang bảng giá: Header section canh giữa có hai nút, ba thẻ nền xám với Featured icon nổi mép trên.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/badge",
+        "@healing/featured-icon",
+        "@healing/switch",
+        "@healing/tabs",
+        "@healing/field",
+        "@healing/input",
+        "@healing/input-group"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#pricing-11",
+      "files": [
+        {
+          "path": "registry/healing/blocks/pricing-11/page.tsx",
+          "type": "registry:page",
+          "target": "app/pricing-11/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/pricing-09/components/pricing-page-header.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/header-03/components/header-section.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-41/components/angled-edge.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/pricing-01/components/pricing-section.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/pricing-05/components/pricing-callout.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/pricing-07/components/pricing-dual-action.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/pricing-08/components/pricing-offset.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "pricing-12",
+      "type": "registry:block",
+      "title": "Pricing 12",
+      "description": "Đầu trang bảng giá theo Figma Pricing page header (simple-dual-action). Đầu trang bảng giá: Header section canh giữa có Tabs Monthly/Annual đổi giá, ba thẻ gói hai nút.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/badge",
+        "@healing/featured-icon",
+        "@healing/switch",
+        "@healing/tabs",
+        "@healing/field",
+        "@healing/input",
+        "@healing/input-group"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#pricing-12",
+      "files": [
+        {
+          "path": "registry/healing/blocks/pricing-12/page.tsx",
+          "type": "registry:page",
+          "target": "app/pricing-12/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/pricing-09/components/pricing-page-header.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/header-03/components/header-section.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-41/components/angled-edge.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/pricing-01/components/pricing-section.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/pricing-05/components/pricing-callout.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/pricing-07/components/pricing-dual-action.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/pricing-08/components/pricing-offset.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "pricing-13",
+      "type": "registry:block",
+      "title": "Pricing 13",
+      "description": "Đầu trang bảng giá theo Figma Pricing page header (abstract-angles). Đầu trang bảng giá nền brand nhạt, mép góc cạnh, Switch đổi giá năm, tháng, ba thẻ gói có Featured icon.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/badge",
+        "@healing/featured-icon",
+        "@healing/switch",
+        "@healing/tabs",
+        "@healing/field",
+        "@healing/input",
+        "@healing/input-group"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#pricing-13",
+      "files": [
+        {
+          "path": "registry/healing/blocks/pricing-13/page.tsx",
+          "type": "registry:page",
+          "target": "app/pricing-13/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/pricing-09/components/pricing-page-header.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/header-03/components/header-section.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-41/components/angled-edge.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/pricing-01/components/pricing-section.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/pricing-05/components/pricing-callout.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/pricing-07/components/pricing-dual-action.tsx",
+          "type": "registry:component"
         },
         {
           "path": "registry/healing/blocks/pricing-08/components/pricing-offset.tsx",
