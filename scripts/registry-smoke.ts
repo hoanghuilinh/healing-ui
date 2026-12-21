@@ -215,6 +215,10 @@ const SAMPLES: Record<string, { name: string; jsx: string }> = {
     name: "List, ListItem, ListItemContent, ListItemTitle",
     jsx: '<List><ListItem render={<a href="#" />}><ListItemContent><ListItemTitle>Mục</ListItemTitle></ListItemContent></ListItem></List>',
   },
+  message: {
+    name: "Message, MessageReply, MessageActions, MessageAction",
+    jsx: '<Message sent name="Bạn" time="9:41" status="read" actions={<MessageActions aria-label="Thao tác"><MessageAction icon={<span />} accessibleLabel="Trả lời" /></MessageActions>}><MessageReply>Hỏi</MessageReply>Đáp</Message>',
+  },
   bubble: {
     name: "Bubble, BubbleGroup, BubbleReactions, BubbleReaction, BubbleReactionPicker, BubbleReactionPickerItem",
     jsx: '<><BubbleReactionPicker><BubbleReactionPickerItem accessibleLabel="Thích">+</BubbleReactionPickerItem></BubbleReactionPicker><BubbleGroup sent><Bubble time="9:41">Chào</Bubble><Bubble reactions={<BubbleReactions><BubbleReaction accessibleLabel="Thích" count={2}>+</BubbleReaction></BubbleReactions>}>Ok</Bubble></BubbleGroup></>',

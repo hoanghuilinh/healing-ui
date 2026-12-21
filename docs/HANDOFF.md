@@ -88,6 +88,7 @@ Linh chuyển sang tài khoản Claude khác vì tài khoản cũ hết token. M
 2bl. Sidebar Aligned (P2, 17/12/2026, Claude tự duyệt theo A13): flush, floating, thu gọn icon, mobile Drawer, nhóm, mục con; bảng `docs/mapping/sidebar.md`; Figma CS-099, FB-75. Chưa làm: dual-tier, workspace, featured card, account card (Blocks), Nav item surface gray, chat, Nav item (vertical).
 2bm. Meter Aligned (P3, 17/12/2026, Claude tự duyệt theo A13): bán nguyệt, zones là prop; bảng `docs/mapping/meter.md`; Figma CS-100. Chưa làm: dạng thanh ngang, Activity gauge (Charts).
 2bn. Toolbar Aligned (P3, 17/12/2026, Claude tự duyệt theo A13): plain, floating, dọc; Bulk action bar là ví dụ Blocks; bảng `docs/mapping/toolbar.md`; Figma CS-101.
+315. Message Aligned (17/12/2026, Claude tự duyệt theo A13): type message, message-reply, writing, actionsPanel; CS-134. Kế tiếp: trang so lên Stable, rồi type file, audio, video, image, link.
 314. Message group Stable (17/12/2026, Claude tự duyệt theo A13): là `BubbleGroup` (name, avatar, status); CS-133; trang so https://claude.ai/artifact/12aQsJGbbe7YWR7q58hjpK. Kế tiếp: Message (dạng dòng, 9 type).
 313. Reaction picker Stable (17/12/2026, Claude tự duyệt theo A13): `BubbleReactionPicker` trong bubble.tsx; CS-132; trang so https://claude.ai/artifact/1PjZMJzW3S9GFVKrxUcQZ6 (vòng focus code rõ hơn Figma, có lý do a11y). Kế tiếp: Message.
 312. Bubble Stable (17/12/2026, Claude tự duyệt theo A13): giờ canh phải; trang so https://claude.ai/artifact/W6GDLi5ycAswBoWb3jHk3Y. Kế tiếp: Reaction picker, Message.

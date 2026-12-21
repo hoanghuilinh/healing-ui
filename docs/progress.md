@@ -4,10 +4,11 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 
 ## Đang chạy
 
-- Đang gộp chuỗi PR: #118 đến #239 đã merge; #240 Message group gộp main, chờ CI.
+- Đang gộp chuỗi PR: #118 đến #240 đã merge; #241 Message gộp main, chờ CI.
 
 ## Chuỗi đã xong
 
+- 17/12/2026: #240 Message group Aligned.
 - 17/12/2026: #239 Reaction picker Aligned.
 - 17/12/2026: #238 Bubble lên Stable Aligned.
 - 17/12/2026: #237 Bubble: bong bóng tin nhắn.
