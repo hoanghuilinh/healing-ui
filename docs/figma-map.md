@@ -190,7 +190,7 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
-| 5 | Event calendar | [8022:24550](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=8022-24550) | registry/healing/ui/event-calendar.tsx | Có ([bảng](mapping/event-calendar.md)) | Có (CS-310: dòng Code) | Có | Aligned | Đổi tên từ Calendar (CS-031); month, agenda (CS-310); week, day làm sau |
+| 5 | Event calendar | [8022:24550](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=8022-24550) | registry/healing/ui/event-calendar.tsx | Có ([bảng](mapping/event-calendar.md)) | Có (CS-310: dòng Code) | Có | Aligned | Đổi tên từ Calendar (CS-031); đủ 4 type (CS-310); sự kiện trùng giờ chia cột |
 
 ### Trang Schedule ([19059:25](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=19059-25))
 

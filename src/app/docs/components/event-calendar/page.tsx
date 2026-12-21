@@ -10,6 +10,8 @@ import {
   EventCalendarAgendaDemo,
   EventCalendarMonthDemo,
   EventCalendarSundayDemo,
+  EventCalendarDayDemo,
+  EventCalendarWeekDemo,
 } from "@/components/EventCalendarDemos"
 import { EVENT_CALENDAR_SHADCN_MAP } from "@/lib/shadcn-map"
 
@@ -21,12 +23,12 @@ const ROOT = [
     "CalendarEvent[]: id, title, start, end, color, description, dot, attendees",
     "",
   ],
+  ["view · defaultView · onViewChange", "day · week · month · agenda", "month"],
   [
-    "view · defaultView · onViewChange",
-    "month · agenda (week, day làm sau)",
-    "month",
+    "views",
+    "các view hiện trong Segmented control",
+    "day, week, month, agenda",
   ],
-  ["views", "các view hiện trong Segmented control", "month, agenda"],
   [
     "date · defaultDate · onDateChange",
     "ngày đang xem: tháng của lưới, ngày bắt đầu agenda, ngày chọn ở mobile",
@@ -41,6 +43,13 @@ const ROOT = [
   ["onSearch", "có thì hiện nút tìm", ""],
   ["today", "ngày coi là hôm nay (demo, test)", "new Date()"],
   ["locale", "định dạng tên tháng, thứ, giờ (Intl)", "en-US"],
+  [
+    "now",
+    "giờ của vạch giờ hiện tại ở week, day (demo, test)",
+    "giờ máy, tự cập nhật",
+  ],
+  ["scrollToHour", "giờ cuộn tới khi mở week, day", "8"],
+  ["aside", "cột phải day view desktop, dưới lịch nhỏ (chi tiết sự kiện)", ""],
   ["weekStartsOn", "1 Thứ hai · 0 Chủ nhật", "1"],
 ] as const
 const EVENT = [
@@ -53,6 +62,7 @@ const EVENT = [
   ],
   ["description", "chữ phụ ở agenda (nơi họp, ghi chú)", ""],
   ["dot", "chấm màu trước tên trong ô tháng", "false"],
+  ["allDay", "cả ngày: hàng All day của week, day; không hiện giờ", "false"],
   ["attendees", "người tham gia ở agenda desktop (AvatarGroup sm)", ""],
 ] as const
 
@@ -68,6 +78,8 @@ const CODE = `import { EventCalendar } from "@/components/ui/event-calendar"
 
 const COMPOSITION = `EventCalendar
 ├── header: date icon, tháng, Week N, ButtonGroup (prev, Today, next), SegmentedControl, Add event, tìm
+├── week, day: hàng tiêu đề ngày, hàng All day, lưới giờ cuộn (96 mỗi giờ), vạch giờ hiện tại
+│   └── day desktop: cột phải (lịch nhỏ, aside); day mobile: dải 7 ngày
 ├── month: table 7 cột; ô ngày (nút ngày, tối đa 3 chip, +N more mở Popover)
 │   └── mobile: chấm màu, danh sách sự kiện của ngày chọn dưới lưới
 └── agenda: nhóm theo ngày (date icon, nhãn), mục sự kiện (giờ, thanh màu, tên, mô tả, người tham gia)`
@@ -75,7 +87,7 @@ const COMPOSITION = `EventCalendar
 const COMPARE: readonly ComparisonItem[] = [
   [
     "event-calendar",
-    "xem và mở sự kiện theo tháng hoặc danh sách; dữ liệu do app cấp.",
+    "xem và mở sự kiện theo ngày, tuần, tháng hoặc danh sách; dữ liệu do app cấp.",
   ],
   ["calendar", "lưới chọn một ngày hoặc khoảng ngày, không có sự kiện."],
   ["date-picker", "ô nhập có Calendar trong popover, để điền ngày vào form."],
@@ -89,11 +101,11 @@ export default function EventCalendarPage() {
       figmaNodeId="8022:24550"
       description={
         <p>
-          Lịch sự kiện: header với tháng, số tuần, điều hướng và chọn view; lưới
-          tháng có chip sự kiện hoặc danh sách agenda nhóm theo ngày. Dưới 1024
-          ô tháng chỉ còn chấm màu, chọn ngày thì danh sách sự kiện hiện dưới
-          lưới. Component chỉ hiển thị: tạo, sửa sự kiện do app xử lý qua
-          onAddEvent, onEventSelect.
+          Lịch sự kiện: header với tháng, số tuần, điều hướng và chọn view; bốn
+          view day, week (lưới giờ), month (chip sự kiện) và agenda (danh sách
+          nhóm theo ngày). Dưới 1024 week còn 3 ngày, ô tháng chỉ còn chấm màu.
+          Component chỉ hiển thị: tạo, sửa sự kiện do app xử lý qua onAddEvent,
+          onEventSelect.
         </p>
       }
       usage={CODE}
@@ -113,6 +125,12 @@ export default function EventCalendarPage() {
             Nút prev, next có aria-label; tiêu đề tháng là h2, vùng lịch được
             gắn nhãn bằng tiêu đề đó.
           </li>
+          <li>
+            Lưới giờ week, day là vùng cuộn có nhãn Time grid, nhận Tab để cuộn
+            bằng phím. Sự kiện là nút đọc tên, giờ, ngày; vạch giờ hiện tại là
+            trang trí (aria-hidden). Dải 7 ngày của day mobile là nút
+            aria-pressed.
+          </li>
         </>
       }
       comparison={<ComparisonList current="event-calendar" items={COMPARE} />}
@@ -125,6 +143,22 @@ export default function EventCalendarPage() {
             note="Tối đa 3 chip mỗi ô, còn lại gom vào +N more. Thu hẹp dưới 1024 để xem bố cục mobile."
           >
             <EventCalendarMonthDemo />
+          </Section>
+          <Section
+            level={3}
+            id="week"
+            title="Week"
+            note="Lưới giờ 96 mỗi giờ, hàng All day, vạch giờ hiện tại; sự kiện trùng giờ chia cột. Dưới 1024 hiện 3 ngày từ ngày đang xem."
+          >
+            <EventCalendarWeekDemo />
+          </Section>
+          <Section
+            level={3}
+            id="day"
+            title="Day"
+            note="Desktop có cột phải: lịch nhỏ và aside (chi tiết sự kiện do app dựng). Mobile có dải 7 ngày để đổi ngày."
+          >
+            <EventCalendarDayDemo />
           </Section>
           <Section
             level={3}
@@ -159,8 +193,10 @@ export default function EventCalendarPage() {
       figmaDiff={
         <>
           <li>
-            Đợt này có month và agenda; week-view, day-view của Figma làm sau
-            (Segmented control chỉ hiện view có code).
+            Sự kiện trùng giờ chia cột trong ngày (Figma không vẽ trường hợp
+            này). Sự kiện ngắn hơn 30 phút vẫn cao bằng ô 30 phút; dưới 45 phút
+            chỉ hiện tên. Chi tiết sự kiện ở day view là slot aside do app dựng
+            (Figma .Calendar event details).
           </li>
           <li>
             Tablet dùng bố cục mobile (Figma chỉ có desktop và mobile); ngưỡng

@@ -1107,6 +1107,7 @@
         "@healing/tokens",
         "@healing/badge",
         "@healing/button",
+        "@healing/calendar",
         "@healing/button-group",
         "@healing/icon-button",
         "@healing/popover",

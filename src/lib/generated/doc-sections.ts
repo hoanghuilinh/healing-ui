@@ -3516,6 +3516,18 @@ export const DOC_SECTIONS: readonly DocSection[] = [
   {
     "page": "Event calendar",
     "href": "/docs/components/event-calendar",
+    "id": "week",
+    "title": "Week"
+  },
+  {
+    "page": "Event calendar",
+    "href": "/docs/components/event-calendar",
+    "id": "day",
+    "title": "Day"
+  },
+  {
+    "page": "Event calendar",
+    "href": "/docs/components/event-calendar",
     "id": "agenda",
     "title": "Agenda"
   },

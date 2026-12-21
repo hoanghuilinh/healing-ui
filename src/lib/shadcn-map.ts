@@ -1816,7 +1816,8 @@ export const MESSAGE_SCROLLER_SHADCN_MAP: readonly ShadcnMapRow[] = [
 
 export const EVENT_CALENDAR_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ["(không có)", "<EventCalendar events>", "shadcn không có lịch sự kiện"],
-  ["", "view · views · onViewChange", "month, agenda; week, day sau"],
+  ["", "view · views · onViewChange", "day, week, month, agenda"],
+  ["", "now · scrollToHour · aside", "Lưới giờ week, day"],
   ["", "date · onDateChange", "Như month của Calendar"],
   ["", "selectedEventId · onEventSelect", "Chip, mục agenda aria-pressed"],
   ["", "onAddEvent · onSearch", "Có thì hiện nút"],

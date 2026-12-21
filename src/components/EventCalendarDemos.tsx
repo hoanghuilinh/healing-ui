@@ -26,7 +26,54 @@ function Team({ n = 3 }: { n?: number }) {
   )
 }
 
+const NOW = new Date(2026, 9, 8, 14, 20)
+
 const EVENTS: CalendarEvent[] = [
+  {
+    id: "a1",
+    title: "Team offsite",
+    start: at(6, 0),
+    color: "indigo",
+    dot: true,
+    allDay: true,
+  },
+  {
+    id: "a2",
+    title: "Ava's birthday",
+    start: at(8, 0),
+    color: "pink",
+    dot: true,
+    allDay: true,
+  },
+  {
+    id: "a3",
+    title: "Half marathon",
+    start: at(10, 0),
+    color: "green",
+    dot: true,
+    allDay: true,
+  },
+  {
+    id: "w1",
+    title: "Deep work",
+    start: at(7, 9),
+    end: at(7, 10, 30),
+    color: "blue",
+  },
+  {
+    id: "w2",
+    title: "Design review",
+    start: at(7, 10, 30),
+    end: at(7, 11, 30),
+    color: "indigo",
+  },
+  {
+    id: "w3",
+    title: "Content planning",
+    start: at(5, 11),
+    end: at(5, 12),
+    color: "blue",
+  },
   {
     id: "e1",
     title: "Monthly catch-up",
@@ -164,6 +211,70 @@ const EVENTS: CalendarEvent[] = [
     color: "pink",
   },
 ]
+
+function EventDetails({ event }: { event?: CalendarEvent }) {
+  if (!event) {
+    return (
+      <p className="text-sm text-tertiary">Select an event to see details.</p>
+    )
+  }
+  const time = new Intl.DateTimeFormat("en-US", {
+    hour: "numeric",
+    minute: "2-digit",
+  })
+  return (
+    <div className="flex flex-col gap-md">
+      <h3 className="text-md font-semibold text-primary">{event.title}</h3>
+      <p className="text-sm text-tertiary">
+        {event.allDay
+          ? "All day"
+          : `${time.format(event.start)}${event.end ? ` – ${time.format(event.end)}` : ""}`}
+      </p>
+      {event.description ? (
+        <p className="text-sm text-secondary">{event.description}</p>
+      ) : null}
+      {event.attendees}
+    </div>
+  )
+}
+
+export function EventCalendarWeekDemo() {
+  const [selected, setSelected] = React.useState<string | undefined>()
+  return (
+    <div className="h-228 w-full">
+      <EventCalendar
+        events={EVENTS}
+        today={TODAY}
+        now={NOW}
+        defaultView="week"
+        selectedEventId={selected}
+        onEventSelect={(e) => setSelected(e.id)}
+        onAddEvent={() => {}}
+        onSearch={() => {}}
+        className="h-full"
+      />
+    </div>
+  )
+}
+
+export function EventCalendarDayDemo() {
+  const [selected, setSelected] = React.useState<string | undefined>("e7")
+  return (
+    <div className="h-228 w-full">
+      <EventCalendar
+        events={EVENTS}
+        today={TODAY}
+        now={NOW}
+        defaultView="day"
+        selectedEventId={selected}
+        onEventSelect={(e) => setSelected(e.id)}
+        onAddEvent={() => {}}
+        aside={<EventDetails event={EVENTS.find((e) => e.id === selected)} />}
+        className="h-full"
+      />
+    </div>
+  )
+}
 
 export function EventCalendarMonthDemo() {
   const [selected, setSelected] = React.useState<string | undefined>("e7")

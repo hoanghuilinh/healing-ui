@@ -18,12 +18,15 @@ test("event calendar: lưới tháng desktop", async ({ page }) => {
   const chips = cell.locator('[data-slot="event-calendar-event"]')
   await expect(chips).toHaveCount(3)
   await expect(chips.first()).toHaveCSS("height", "24px")
-  const usability = chips.filter({ hasText: "Usability tests" })
-  await expect(usability).toHaveAttribute("aria-pressed", "true")
+  // Cả ngày (Ava's birthday) đứng đầu, không có giờ.
+  await expect(chips.first()).toHaveText(/^Ava's birthday/)
 
-  await cell.getByText("+2 more").click()
+  await cell.getByText("+3 more").click()
   const pop = page.getByRole("dialog")
-  await expect(pop.locator('[data-slot="event-calendar-event"]')).toHaveCount(5)
+  await expect(pop.locator('[data-slot="event-calendar-event"]')).toHaveCount(6)
+  await expect(
+    pop.getByRole("button", { name: /^Usability tests/ })
+  ).toHaveAttribute("aria-pressed", "true")
   await pop
     .getByRole("button", { name: "Yoga class 6:00 PM Thursday, October 8" })
     .click()
@@ -39,11 +42,11 @@ test("event calendar: lưới tháng desktop", async ({ page }) => {
 
 test("event calendar: agenda", async ({ page }) => {
   await page.goto("/docs/components/event-calendar")
-  const cal = page.locator('[data-slot="event-calendar"]').nth(1)
+  const cal = page.locator('[data-slot="event-calendar"]').nth(3)
   const today = cal.getByRole("region", { name: /^Today/ })
   await expect(
     today.locator('[data-slot="event-calendar-agenda-item"]')
-  ).toHaveCount(5)
+  ).toHaveCount(6)
   await expect(cal.getByRole("region", { name: /^Tomorrow/ })).toBeVisible()
   await cal.getByRole("radio", { name: "Month" }).click()
   await expect(cal.locator("table")).toBeVisible()
@@ -61,11 +64,66 @@ test("event calendar: mobile chấm màu và danh sách ngày chọn", async ({
   await expect(cal.getByRole("heading", { level: 3 })).toContainText("Oct 8")
   await expect(
     cal.locator('[data-slot="event-calendar-agenda-item"]')
-  ).toHaveCount(5)
+  ).toHaveCount(6)
   await cal.getByRole("button", { name: /^Friday, October 9\b/ }).click()
   await expect(
     cal.locator('[data-slot="event-calendar-agenda-item"]')
   ).toHaveCount(1)
   const box = await cal.boundingBox()
   expect(box!.width).toBeLessThanOrEqual(375)
+})
+
+test("event calendar: week, lưới giờ theo Figma", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 1100 })
+  await page.goto("/docs/components/event-calendar")
+  const cal = page.locator('[data-slot="event-calendar"]').nth(1)
+  await expect(cal.getByText("Oct 5, 2026 – Oct 11, 2026")).toBeVisible()
+  const grid = cal.locator('[data-slot="event-calendar-time-grid"]')
+  // Deep work 9:00 tới 10:30: cao 90 phút × 96 / 60 trừ 2 × 6.
+  const deep = grid.getByRole("button", { name: /^Deep work/ })
+  await expect(deep).toHaveCSS("height", "132px")
+  // All day ở hàng riêng, giờ cuộn mở ở 8 AM.
+  await expect(
+    grid.getByRole("button", { name: /^Ava's birthday/ })
+  ).toBeVisible()
+  const scroller = grid.getByRole("region", { name: "Time grid" })
+  await expect
+    .poll(() => scroller.evaluate((el) => el.scrollTop))
+    .toBe(8 * 96 - 8)
+  await expect(grid.locator('[data-slot="event-calendar-now"]')).toContainText(
+    "2:20 PM"
+  )
+  await cal.getByRole("button", { name: "Next week" }).click()
+  await expect(cal.getByText("Oct 12, 2026 – Oct 18, 2026")).toBeVisible()
+})
+
+test("event calendar: day, aside và mobile 3 ngày", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 1100 })
+  await page.goto("/docs/components/event-calendar")
+  const day = page.locator('[data-slot="event-calendar"]').nth(2)
+  await expect(
+    day.getByRole("heading", { name: "October 8, 2026" })
+  ).toBeVisible()
+  const aside = day.getByRole("complementary", { name: "Details" })
+  await expect(aside.getByText("Usability tests")).toBeVisible()
+  // Bấm lại tới khi trang hydrate xong (HTML tĩnh có nút nhưng chưa có handler).
+  await expect(async () => {
+    await day.getByRole("button", { name: /^Lunch with Olivia/ }).click()
+    await expect(aside.getByText("Corner bistro")).toBeVisible({
+      timeout: 1000,
+    })
+  }).toPass()
+  await day.getByRole("button", { name: "Next day" }).click()
+  await expect(
+    day.getByRole("heading", { name: "October 9, 2026" })
+  ).toBeVisible()
+
+  await page.setViewportSize({ width: 375, height: 900 })
+  const week = page.locator('[data-slot="event-calendar"]').nth(1)
+  await expect(week.getByText("Oct 8, 2026 – Oct 10, 2026")).toBeVisible()
+  await expect(day.getByRole("complementary")).toHaveCount(0)
+  await day.getByRole("button", { name: "Saturday, October 10" }).click()
+  await expect(
+    day.getByRole("heading", { name: "October 10, 2026" })
+  ).toBeVisible()
 })
