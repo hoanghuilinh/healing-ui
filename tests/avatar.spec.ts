@@ -94,3 +94,11 @@ test("avatar empty icon Stable: fallback trống là hình người phủ khung,
   })
   expect(await svg.evaluate((el) => getComputedStyle(el).fill)).toBe(want)
 })
+
+test("avatar: avatar kèm tên cao 36, 40, 48 như Figma Avatar label group", async ({ page }) => {
+  await page.goto("/docs/components/avatar")
+  const h = await page
+    .locator("[data-slot=avatar-label-examples] > div")
+    .evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().height)))
+  expect(h).toEqual([36, 40, 48])
+})

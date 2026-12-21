@@ -58,3 +58,7 @@ Avatar status top (AvatarBadge position top) Stable, Claude tự duyệt theo A1
 
 Avatar empty icon (AvatarFallback trống) Stable, Claude tự duyệt theo A13. Trang so avatar-placeholder khung 40: https://claude.ai/artifact/XWnR2AKc8Qv2RDawiin6fQ
 - Không sửa code. Profile photo và status icon giữ Aligned: hai set kiểu cũ khác Avatar mới (FB-83 chờ Linh).
+
+## Avatar label group (17/12/2026)
+
+Avatar label group 82:2793 là Blocks (bảng mapping): trang Avatar có mục Avatar kèm tên, 3 cỡ theo Figma (sm avatar 32, tên Text sm Semibold, dòng phụ xs; md 40, sm, sm; lg 48, md, md; cách 8; tên text-primary, dòng phụ text-tertiary). Test đo cao 36, 40, 48. Figma CS-130. Claude tự duyệt theo A13.
