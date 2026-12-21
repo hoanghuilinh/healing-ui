@@ -211,7 +211,8 @@ Viết tắt nguồn tên: **APG** (W3C ARIA Authoring Practices), **sc** (shadc
 |---|---|---|---|---|---|---|---|---|---|---|
 | Aspect Ratio | Aspect ratio | Image ratio | Image ratio 15237:8467 (ratio 6) | `AspectRatio` | ratio 6 | đổi tên | Tên CSS và sc | sc, CSS | không | Đã có |
 | Carousel | Carousel | Slider (ảnh) | Carousel 17010:24574, Carousel image 1253:237 | `Carousel`, `CarouselContent`, `CarouselItem`, `CarouselPrevious`, `CarouselNext` | controls 3 | khớp | APG Carousel; thêm phần chấm (Carousel indicators). Code 17/12/2026 (Claude tự duyệt theo A13): CSS scroll-snap, không thêm Embla | APG, sc | Icon button | Đã có |
-| (không có) | Video player, Audio player | | Video player 9264:576771, Video action 13400:687, Audio waveform 15448:12426 | | | khớp | Riêng Healing, ít dùng | Figma | Slider, Icon button | Sau |
+| (không có) | Video player | | Video player 9264:576771, Video action 13400:687, .Video action button, .Video actions bar | `VideoPlayer`, `VideoActionButton` | size 3 | khớp | Riêng Healing, ít dùng; thẻ video gốc, điều khiển tự dựng | Figma | Slider, Tooltip | Đã có |
+| (không có) | Audio player | | Audio waveform 15448:12426 | | | khớp | Riêng Healing, ít dùng | Figma | Slider, Icon button | Sau |
 
 ## 10. AI Elements (cụm riêng trên sidebar)
 

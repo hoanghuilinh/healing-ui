@@ -578,3 +578,7 @@ export const ASSISTANT_MESSAGE_SHADCN_MAP: readonly ShadcnMapRow[] = [
 export const WHEEL_PICKER_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ["(không có)", "<WheelPicker><WheelPickerColumn options value align /></WheelPicker>", "bộ chọn bánh xe iOS theo Figma"],
 ]
+
+export const VIDEO_PLAYER_SHADCN_MAP: readonly ShadcnMapRow[] = [
+  ["(không có)", '<VideoPlayer label src poster size="md"><track kind="captions" /></VideoPlayer>', "trình phát video theo Figma, thẻ video gốc"],
+]
