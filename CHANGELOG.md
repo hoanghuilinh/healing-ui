@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 21/12/2026
 
+- **Component**: `time-slot-picker` (Aligned): chọn khung giờ đặt hẹn theo Figma, cột theo ngày ở desktop, dải tuần và các buổi ở mobile, một lựa chọn trên cả picker.
 - **Component**: `event-calendar` (Aligned): lịch sự kiện theo Figma, bốn view day, week (lưới giờ, hàng All day, vạch giờ hiện tại, mobile 3 ngày), month (chip, +N more, mobile chấm màu) và agenda.
 - **Component**: `message-scroller` (Aligned): khung cuộn hội thoại theo API shadcn Message Scroller, tự dựng không thêm gói @shadcn/react: mở ở cuối, autoScroll khi ở mép cuối, scrollAnchor đưa lượt mới lên gần đỉnh (peek 64), nút về cuối, useMessageScroller.
 - **Component**: `marker` (Stable): dòng đánh dấu giữa hội thoại như shadcn (default, border, separator; MarkerIcon, MarkerContent; render thành link, nút). Không có hình Figma.

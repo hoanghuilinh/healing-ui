@@ -197,7 +197,7 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
 | 7 | Resource schedule | [19062:2215](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=19062-2215) | registry/healing/ui/resource-schedule.tsx | Chưa | Chưa | Chưa | Planned |  |
-| 7 | Time slot picker | [19064:1979](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=19064-1979) | registry/healing/ui/time-slot-picker.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Time slot picker | [19064:1979](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=19064-1979) | registry/healing/ui/time-slot-picker.tsx | Có ([bảng](mapping/time-slot-picker.md)) | Có (CS-311: dòng Code, Từ khoá) | Có | Aligned | Tiêu đề cột chỉ kẻ dưới (Figma có kẻ phải dù cột cách 12); mobile thêm buổi Evening |
 | 7 | Day planner | [19064:3355](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=19064-3355) | registry/healing/ui/day-planner.tsx | Chưa | Chưa | Chưa | Planned |  |
 | 7 | Time slot | [19059:58](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=19059-58) | registry/healing/ui/time-slot.tsx | Xong ([bảng](mapping/time-slot.md)) | Xong (CS-140: dòng Code, Từ khoá) | Xong | Stable | `TimeSlotGroup` (type, size, label, value), `TimeSlot` (value, disabled) |
 | 7 | Gantt chart | [19085:3999](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=19085-3999) | registry/healing/ui/gantt-chart.tsx | Chưa | Chưa | Chưa | Planned |  |

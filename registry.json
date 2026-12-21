@@ -1123,6 +1123,24 @@
       "dependencies": ["@healing-icons/react"]
     },
     {
+      "name": "time-slot-picker",
+      "type": "registry:ui",
+      "title": "Time slot picker",
+      "description": "Chọn khung giờ đặt hẹn: cột theo ngày ở desktop, dải tuần và các buổi ở mobile; một lựa chọn trên cả picker, giờ kín vẫn hiện.",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/time-slot"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/time-slot-picker",
+      "files": [
+        {
+          "path": "registry/healing/ui/time-slot-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "date-input",
       "type": "registry:ui",
       "title": "Date input",

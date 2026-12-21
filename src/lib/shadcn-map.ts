@@ -1822,3 +1822,14 @@ export const EVENT_CALENDAR_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ["", "selectedEventId · onEventSelect", "Chip, mục agenda aria-pressed"],
   ["", "onAddEvent · onSearch", "Có thì hiện nút"],
 ]
+
+export const TIME_SLOT_PICKER_SHADCN_MAP: readonly ShadcnMapRow[] = [
+  [
+    "(không có)",
+    "<TimeSlotPicker slots>",
+    "shadcn chỉ có ví dụ Calendar kèm giờ",
+  ],
+  ["", "value · onValueChange", "Một lựa chọn trên cả picker"],
+  ["", "day · onDayChange", "Ngày đang xem ở mobile"],
+  ["", "columns · size", "Số cột desktop, cỡ ô như Time slot"],
+]

@@ -177,3 +177,5 @@ Kinh nghiệm rút ra khi làm Healing UI (Figma sang code), để phiên sau kh
 - 21/12/2026 (not-found-12): test tìm hình SVG trang trí đừng lọc theo `svg[aria-hidden]` (icon trong nút cũng aria-hidden); lọc theo `viewBox` riêng của hình hoặc gắn data-slot.
 - 21/12/2026 (log-in-07): `<header>` nằm trong `<main>` hay `<section>` không có vai trò banner, nên `getByRole("banner")` không thấy; test dùng `locator("header")`.
 - 21/12/2026: `max-w-none` trong dự án ra 0px vì token spacing `none` (0) ghi đè; muốn bỏ giới hạn bề rộng dùng `max-w-[none]`.
+- 21/12/2026 (CS-311): lại quên `dec()` khi nối dòng vào description Time slot picker (có `&quot;`), ra `&amp;quot;`; sửa ngay trong đợt. Viết `dec` vào mọi script sửa description, kể cả khi tưởng chuỗi không có dấu nháy.
+- 21/12/2026 (CS-312): sau mỗi đợt CS có sửa description phải quét lại (bản rút gọn: đếm `ENTITY.test(decode(desc))` trên mọi COMPONENT, COMPONENT_SET); lần này phát hiện muộn 36 set bị mã hoá lặp từ nhiều đợt.

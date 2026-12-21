@@ -8374,6 +8374,72 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Size và trạng thái"
   },
   {
+    "page": "Time slot picker",
+    "href": "/docs/components/time-slot-picker",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Time slot picker",
+    "href": "/docs/components/time-slot-picker",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Time slot picker",
+    "href": "/docs/components/time-slot-picker",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Time slot picker",
+    "href": "/docs/components/time-slot-picker",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Time slot picker",
+    "href": "/docs/components/time-slot-picker",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Time slot picker",
+    "href": "/docs/components/time-slot-picker",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Time slot picker",
+    "href": "/docs/components/time-slot-picker",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Time slot picker",
+    "href": "/docs/components/time-slot-picker",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Time slot picker",
+    "href": "/docs/components/time-slot-picker",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Time slot picker",
+    "href": "/docs/components/time-slot-picker",
+    "id": "default",
+    "title": "Mặc định"
+  },
+  {
+    "page": "Time slot picker",
+    "href": "/docs/components/time-slot-picker",
+    "id": "booking",
+    "title": "Đặt hẹn"
+  },
+  {
     "page": "Timeline",
     "href": "/docs/components/timeline",
     "id": "installation",
