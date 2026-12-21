@@ -37,6 +37,7 @@
     { "id": "18266:338", "name": "Mobile context menu", "path": "/docs/components/context-menu" },
     { "id": "15575:83749", "name": "Mobile dropdown menu item", "path": "/docs/components/menu" },
     { "id": "18924:12955", "name": "Mobile dialog", "path": "/docs/components/alert-dialog" },
+    { "id": "18365:906", "name": "Prompt attachment", "path": "/docs/components/attachment" },
     { "id": "1239:122640", "name": "Page header", "path": "/docs/components/page-header" },
     { "id": "1214:38", "name": "Section header", "path": "/docs/components/page-header" },
     { "id": "14411:16140", "name": "Mobile footer", "path": "/docs/components/dialog" },

@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 18/12/2026
 
+- **Attachment** (mới): `Attachments`, `Attachment` (Figma Prompt attachment): tệp đính kèm trong Prompt input hoặc tin đã gửi; type file, image; nút gỡ có tên.
 - **Page header** (mới): `PageHeader`, `SectionHeader` (Figma Page header, Section header): tiêu đề trang (h1) và đầu khối (h2) với mô tả, nút, breadcrumb, avatar, menu, tabs.
 - **Dialog**: `DialogFooter` thêm `variant="mobile"`, `material` (solid, glass) và `orientation="stretch"` (Figma Mobile footer): chân màn hình ứng dụng di động, dùng ngoài Dialog.
 - **App bar** (mới): `AppBar` (Figma Navigation bar, Top app bar): thanh đầu màn hình di động iOS, Android; tiêu đề thường, hai dòng, lớn; nền solid, secondary, glass, fade, overlay.

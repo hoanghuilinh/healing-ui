@@ -223,7 +223,7 @@ Viết tắt nguồn tên: **APG** (W3C ARIA Authoring Practices), **sc** (shadc
 |---|---|---|---|---|---|---|---|---|---|---|
 | AI Elements: Message | Assistant message | AI message | Assistant message 18368:1931 (role 2), .Message branch 18367:1781 | `AssistantConversation`, `AssistantMessage`, `AssistantMessageActions`, `AssistantMessageAction`, `AssistantMessageBranch` | from 2, status 3 | Đã có | sc AI Elements "Message" trùng tên Message (chat người): giữ "Assistant message" cho rõ; Figma role thành `from` như AI Elements ([bảng](assistant-message.md)) | sc AI Elements | Message, Button utility, Toggle | Sau |
 | AI Elements: Prompt Input | Prompt input | Chat input, Composer | Prompt input 17011:1433 (112), Prompt attachment 18365:906 | `PromptInput`, `PromptInputTextarea`, `PromptInputFooter`, `PromptInputTools`, `PromptInputButton`, `PromptInputAttachButton`, `PromptInputDictation`, `PromptInputSubmit` | layout 2, variant 4, size 2 | Đã có | Ghép như AI Elements; Toolbar gọi là Footer theo Figma; style đổi thành variant; đính kèm chờ gộp Attachment ([bảng](prompt-input.md)) | sc AI Elements, Figma | Icon button | Sau |
-| Attachment | Attachment | File chip | Prompt attachment 18365:906, File upload item 1175:100366 | `Attachment` và phần con | type 2 | trùng | Hai set Figma cùng vai trò (tệp đính kèm có trạng thái tải): một Attachment | sc | Progress | Sau |
+| Attachment | Attachment | File chip, Prompt attachment | Prompt attachment 18365:906 (File upload item 1175:100366 giữ ở File upload) | `Attachments`, `Attachment` | type 2 | trùng | Hai set Figma cùng vai trò; code 18/12/2026 (Claude tự duyệt theo A13): Attachment cho tệp đã chọn (không tiến độ), FileUploadItem đã Stable giữ cho danh sách đang tải | sc | Button utility | Đã có |
 | AI Elements: Suggestion | Suggestion | Prompt suggestion | Suggestion chip 18366:7898, Assistant welcome 18369:1971 | | | gộp | Suggestion là Chip gửi prompt; Assistant welcome là Blocks | sc AI Elements | Chip | Sau |
 | AI Elements: 18 trang còn lại (Chain of thought, Chat, Checkpoint, Confirmation, Context, File tree, Inline citation, Model selector, Plan, Queue, Reasoning, Sources, Stack trace, Subagent, Task, Terminal, Test results, Tool), Trace, Questionnaire | (giữ tên sc) | | không có | | | thiếu | Giai đoạn 5; đọc sâu khi làm | sc | Trace, Collapsible | Sau |
 
@@ -383,6 +383,7 @@ Người mới thường tìm theo việc cần làm, không theo tên component
 | Tooltip | gợi ý khi rê chuột, chú thích nhỏ, hint |
 | Tour | hướng dẫn lần đầu, onboarding, giới thiệu tính năng |
 | App bar | top app bar, header Android, thanh đầu màn hình iOS |
+| Attachment | attachment chip, file chip, prompt attachment, tệp đính kèm, đính kèm file |
 | Page header | page title, page heading, tiêu đề trang, đầu khối |
 | Tab bar | bottom navigation, thanh tab đáy, iOS, Android |
 | Tree view | cây thư mục, danh sách lồng nhau |

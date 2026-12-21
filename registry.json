@@ -1544,6 +1544,27 @@
       ]
     },
     {
+      "name": "attachment",
+      "type": "registry:ui",
+      "title": "Attachment",
+      "description": "Tệp đính kèm theo Figma Prompt attachment: Attachments (danh sách có tên), Attachment (type file, image; tên, dung lượng, nút gỡ).",
+      "dependencies": [
+        "@healing-icons/react"
+      ],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button-utility"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/attachment",
+      "files": [
+        {
+          "path": "registry/healing/ui/attachment.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "page-header",
       "type": "registry:ui",
       "title": "Page header",
