@@ -4,10 +4,11 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 
 ## Đang chạy
 
-- Đang gộp chuỗi PR: #118 đến #241 đã merge; #242 Message gộp main, chờ CI.
+- Đang gộp chuỗi PR: #118 đến #242 đã merge; #243 Message gộp main, chờ CI.
 
 ## Chuỗi đã xong
 
+- 17/12/2026: #242 Message Aligned.
 - 17/12/2026: #241 Message Aligned.
 - 17/12/2026: #240 Message group Aligned.
 - 17/12/2026: #239 Reaction picker Aligned.

@@ -2,7 +2,7 @@
 
 Đọc [Message 1242:996](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1242-996) (type 9 × sent 2 × actionsPanel 2), .Message action panel, .Message action button, .Message status icon. shadcn không có (AI Elements Message là hội thoại với trợ lý, ở Healing là Assistant message).
 
-**Trạng thái: Aligned** (Claude tự duyệt theo A13, 17/12/2026). Figma CS-134. Đợt này: type message, message-reply, writing và actionsPanel; các type tệp, media, liên kết làm đợt sau. Trang so 3 type: https://claude.ai/artifact/KVYt2Nfc6nf15pkHtisJpv (đã sửa cảm xúc canh phải, trích dẫn nền ngược, cụm thao tác ghim tối, ba chấm so le). Lên Stable khi đủ 9 type.
+**Trạng thái: Stable** (Claude tự duyệt theo A13, 17/12/2026). Figma CS-134. Đợt này: type message, message-reply, writing và actionsPanel; các type tệp, media, liên kết làm đợt sau. Trang so 3 type: https://claude.ai/artifact/KVYt2Nfc6nf15pkHtisJpv (đã sửa cảm xúc canh phải, trích dẫn nền ngược, cụm thao tác ghim tối, ba chấm so le). Đợt 2 (tệp, thoại, ảnh, video, liên kết): trang so https://claude.ai/artifact/D82qqgyshta6YNP1ubZuaH. Đủ 9 type, lên Stable.
 
 ## Đo từ Figma
 
@@ -15,6 +15,15 @@
 - Cụm thao tác: 114 × 32, đệm 6 và 8, khe 6, nền bg-primary_alt, bo 8, shadow-xl; đặt tuyệt đối cách phải 8, đè mép dưới khung 12. Nút 20, bo 4, icon 16 fg-quaternary, hover fg-quaternary_hover.
 - Trạng thái: unread một dấu fg-quaternary, read hai dấu fg-brand-secondary, failed cảnh báo fg-error-primary.
 
+## Đo từ Figma (đợt 2)
+
+- file: icon File type 40 cách 12; tên Text sm Medium text-secondary, dung lượng Text sm text-tertiary.
+- audio: nút tròn 32 nền fg-brand-primary_alt, sóng âm vạch 1 px fg-brand-primary_alt, thời lượng Text xs text-tertiary, khe 8.
+- image: ảnh 4:3 bo 6 viền border-image, dưới là tên và dung lượng Text sm, khe 4.
+- video: Video player sm bo 8, viền alpha-black-10.
+- link-minimal: thẻ con nền bg-primary viền border-secondary bo 8, đệm 8 12 8 8, icon link 16, tiêu đề, mô tả; đường dẫn Text md text-brand-secondary.
+- link-preview: ảnh Open graph 292 × 153 bo 6, đường dẫn.
+
 ## Ánh xạ
 
 | Figma | Code | Ghi chú |
@@ -24,7 +33,9 @@
 | `type` message | children là chữ | |
 | `type` message-reply | `MessageReply` trong children | blockquote |
 | `type` writing | `typing` | role status |
-| `type` file · audio · video · image · link-minimal · link-preview | (đợt sau) | Tạm đặt nội dung vào children |
+| `type` file · audio | `type` + `MessageFile` (icon, fileName, fileSize), `MessageAudio` (duration, playing) | Khung nền bg-primary, đệm 12 ở cả tin nhận |
+| `type` video · image | `type` + `MessageVideo`, `MessageImage` (fileName, fileSize) | Không khung; ảnh 4:3 bo 6, video 16:9 bo 8 |
+| `type` link-minimal · link-preview | `type` + `MessageLinkCard` (title, description), `MessageLinkPreview`, `MessageLink` | Khung đệm 12 |
 | `actionsPanel` | `actions` (MessageActions) | Hiện khi rê chuột, focus-within; trạng thái thật |
 | senderName, time | `name`, `time`, `dateTime` | |
 | showStatusIcon | `status` unread · read · failed | Icon có tên đọc |
