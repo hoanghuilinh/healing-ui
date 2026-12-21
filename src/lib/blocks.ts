@@ -43,6 +43,18 @@ export const BLOCKS: readonly Block[] = [
     files: ["registry/healing/blocks/log-in-03/page.tsx", "registry/healing/blocks/log-in-02/components/login-form.tsx"],
   },
   {
+    name: "log-in-04",
+    title: "Log in 04",
+    description: "Trang đăng nhập bằng email (Continue with email) hoặc bốn nút mạng xã hội Google, GitHub, Facebook, Apple, ngăn bằng OR.",
+    category: "authentication",
+    figma: "1267:132032",
+    files: [
+      "registry/healing/blocks/log-in-04/page.tsx",
+      "registry/healing/blocks/log-in-04/components/email-social-login.tsx",
+      "registry/healing/blocks/log-in-02/components/login-form.tsx",
+    ],
+  },
+  {
     name: "sign-up-01",
     title: "Sign up 01",
     description: "Trang đăng ký đơn giản: tên, email, mật khẩu có điều kiện, đăng ký Google, GitHub. Cùng form với Log in 01, mở sẵn tab Sign up.",
