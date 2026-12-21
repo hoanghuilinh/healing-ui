@@ -488,6 +488,66 @@ export const BLOCKS: readonly Block[] = [
     ],
   },
   {
+    name: "sign-up-17",
+    title: "Sign up 17",
+    description:
+      "Đăng ký nhiều bước, bước chọn mật khẩu: cột trái nền xám có Steps featured icon, chấm phân trang dưới form.",
+    category: "authentication",
+    figma: "1277:791",
+    files: [
+      "registry/healing/blocks/sign-up-17/page.tsx",
+      "registry/healing/blocks/sign-up-17/components/signup-progress.tsx",
+    ],
+  },
+  {
+    name: "sign-up-18",
+    title: "Sign up 18",
+    description:
+      "Đăng ký nhiều bước, bước chọn mật khẩu: cột trái nền brand có Steps số, thanh phân trang ở đáy.",
+    category: "authentication",
+    figma: "1277:770",
+    files: [
+      "registry/healing/blocks/sign-up-18/page.tsx",
+      "registry/healing/blocks/sign-up-17/components/signup-progress.tsx",
+    ],
+  },
+  {
+    name: "sign-up-19",
+    title: "Sign up 19",
+    description:
+      "Đăng ký nhiều bước, bước chọn mật khẩu giữa trang, Steps minimal (chấm, dấu tích) ở đáy.",
+    category: "authentication",
+    figma: "1277:784",
+    files: [
+      "registry/healing/blocks/sign-up-19/page.tsx",
+      "registry/healing/blocks/sign-up-17/components/signup-progress.tsx",
+    ],
+  },
+  {
+    name: "sign-up-20",
+    title: "Sign up 20",
+    description:
+      "Đăng ký nhiều bước, bước chọn mật khẩu giữa trang, Steps featured icon canh giữa ở đáy.",
+    category: "authentication",
+    figma: "1277:777",
+    files: [
+      "registry/healing/blocks/sign-up-20/page.tsx",
+      "registry/healing/blocks/sign-up-17/components/signup-progress.tsx",
+    ],
+  },
+  {
+    name: "sign-up-21",
+    title: "Sign up 21",
+    description:
+      "Đăng ký nhiều bước, bước chọn mật khẩu giữa trang, Steps thanh ngang có chữ ở đáy.",
+    category: "authentication",
+    figma: "1277:756",
+    files: [
+      "registry/healing/blocks/sign-up-21/page.tsx",
+      "registry/healing/blocks/sign-up-17/components/signup-progress.tsx",
+    ],
+  },
+  {
     name: "forgot-password-01",
     title: "Forgot password 01",
     description:

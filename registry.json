@@ -3855,6 +3855,156 @@
       ]
     },
     {
+      "name": "sign-up-17",
+      "type": "registry:block",
+      "title": "Sign up 17",
+      "description": "Trang đăng ký theo Figma Sign up page (sidebar-progress-01): cột trái nền xám có Steps featured icon, form mật khẩu có chấm phân trang.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/featured-icon",
+        "@healing/field",
+        "@healing/input",
+        "@healing/password-input",
+        "@healing/requirement-list",
+        "@healing/steps"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#sign-up-17",
+      "files": [
+        {
+          "path": "registry/healing/blocks/sign-up-17/page.tsx",
+          "type": "registry:page",
+          "target": "app/signup/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/sign-up-17/components/signup-progress.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "sign-up-18",
+      "type": "registry:block",
+      "title": "Sign up 18",
+      "description": "Trang đăng ký theo Figma Sign up page (sidebar-progress-02): cột trái nền brand có Steps số, thanh phân trang ở đáy.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/featured-icon",
+        "@healing/field",
+        "@healing/input",
+        "@healing/password-input",
+        "@healing/requirement-list",
+        "@healing/steps"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#sign-up-18",
+      "files": [
+        {
+          "path": "registry/healing/blocks/sign-up-18/page.tsx",
+          "type": "registry:page",
+          "target": "app/signup/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/sign-up-17/components/signup-progress.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "sign-up-19",
+      "type": "registry:block",
+      "title": "Sign up 19",
+      "description": "Trang đăng ký theo Figma Sign up page (simple-progress-01): form mật khẩu giữa trang, Steps minimal ở đáy.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/featured-icon",
+        "@healing/field",
+        "@healing/input",
+        "@healing/password-input",
+        "@healing/requirement-list",
+        "@healing/steps"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#sign-up-19",
+      "files": [
+        {
+          "path": "registry/healing/blocks/sign-up-19/page.tsx",
+          "type": "registry:page",
+          "target": "app/signup/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/sign-up-17/components/signup-progress.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "sign-up-20",
+      "type": "registry:block",
+      "title": "Sign up 20",
+      "description": "Trang đăng ký theo Figma Sign up page (simple-progress-02): form mật khẩu giữa trang, Steps icons-centered ở đáy.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/featured-icon",
+        "@healing/field",
+        "@healing/input",
+        "@healing/password-input",
+        "@healing/requirement-list",
+        "@healing/steps"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#sign-up-20",
+      "files": [
+        {
+          "path": "registry/healing/blocks/sign-up-20/page.tsx",
+          "type": "registry:page",
+          "target": "app/signup/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/sign-up-17/components/signup-progress.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "sign-up-21",
+      "type": "registry:block",
+      "title": "Sign up 21",
+      "description": "Trang đăng ký theo Figma Sign up page (simple-progress-03): form mật khẩu giữa trang, Steps text-with-line ở đáy.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/featured-icon",
+        "@healing/field",
+        "@healing/input",
+        "@healing/password-input",
+        "@healing/requirement-list",
+        "@healing/steps"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#sign-up-21",
+      "files": [
+        {
+          "path": "registry/healing/blocks/sign-up-21/page.tsx",
+          "type": "registry:page",
+          "target": "app/signup/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/sign-up-17/components/signup-progress.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "email-verification-01",
       "type": "registry:block",
       "title": "Email verification 01",

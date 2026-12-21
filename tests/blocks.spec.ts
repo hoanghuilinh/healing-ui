@@ -4507,6 +4507,54 @@ test("block sign-up-13 đến 16: cột form đúng Figma, carousel trích dẫn
   await expect(page.getByText("Candice Wu")).toBeVisible()
 })
 
+test("block sign-up-17 đến 21: form mật khẩu và Steps đúng Figma, điều kiện 8 ký tự đổi trạng thái", async ({
+  page,
+}) => {
+  // [tên, desktop: trái ô mật khẩu, đỉnh, đỉnh Steps (null: Steps ở cột trái 128)]; mobile: đỉnh ô đầu.
+  const cases: [string, number, number, number, number][] = [
+    ["sign-up-17", 732, 348, 128, 222],
+    ["sign-up-18", 732, 324, 128, 198],
+    ["sign-up-19", 540, 260, 872, 198],
+    ["sign-up-20", 540, 260, 804, 198],
+    ["sign-up-21", 540, 260, 844, 198],
+  ]
+  for (const [name, left, top, stepsTop, mobileTop] of cases) {
+    await page.setViewportSize({ width: 1440, height: 960 })
+    await page.goto(`/view/${name}`)
+    const field = page.locator("[data-slot=field]").first()
+    let box = (await field.boundingBox())!
+    expect([name, Math.round(box.x), Math.round(box.y)]).toEqual([
+      name,
+      left,
+      top,
+    ])
+    const steps = page.getByRole("list", { name: "Sign up steps" })
+    const sBox = (await steps.boundingBox())!
+    expect([name, Math.round(sBox.y)]).toEqual([name, stepsTop])
+    await expect(steps.locator('[aria-current="step"]')).toHaveCount(1)
+    expect(
+      await page.evaluate(() => document.documentElement.scrollHeight)
+    ).toBe(960)
+    await page.setViewportSize({ width: 393, height: 812 })
+    box = (await field.boundingBox())!
+    expect([
+      name,
+      Math.round(box.x),
+      Math.round(box.y),
+      Math.round(box.width),
+    ]).toEqual([name, 16, mobileTop, 361])
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth)
+    ).toBe(393)
+  }
+  await page.setViewportSize({ width: 1440, height: 960 })
+  await page.goto("/view/sign-up-21")
+  const rule = page.getByText("Must be at least 8 characters.").last()
+  await page.getByLabel("Password", { exact: true }).fill("abcdefgh")
+  await expect(page.locator("[data-slot=field]").first()).not.toContainText("not met")
+  await expect(rule).toBeVisible()
+})
+
 test("block faq-02: mục đang mở có nền, mục đóng không nền", async ({
   page,
 }) => {
