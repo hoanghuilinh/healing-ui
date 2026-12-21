@@ -4707,6 +4707,52 @@ test("block hero-07 đến 14: chiều cao và vị trí tiêu đề đúng Figm
   await expect(page.getByRole("list", { name: "Customers" })).toHaveCount(1)
 })
 
+test("block hero-15 đến 18: chiều cao và vị trí tiêu đề đúng Figma, ô số điện thoại gửi được", async ({
+  page,
+}) => {
+  // [tên, desktop: cao section, đỉnh tiêu đề, trái tiêu đề; mobile: cao section] theo Figma (đã trừ thanh điều hướng).
+  const cases: [string, number, number, number, number][] = [
+    ["hero-15", 832, 280, 100, 840],
+    ["hero-16", 760, 205, 100, 780],
+    ["hero-17", 672, 105, 100, 870],
+    ["hero-18", 800, 143, 100, 982],
+  ]
+  for (const [name, secH, top, left, mobileH] of cases) {
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.goto(`/view/${name}`)
+    const section = page.locator("section").first()
+    const h1 = page.getByRole("heading", { level: 1 })
+    const s = (await section.boundingBox())!
+    const h = (await h1.boundingBox())!
+    expect([
+      name,
+      Math.round(s.height),
+      Math.round(h.y - s.y),
+      Math.round(h.x),
+    ]).toEqual([name, secH, top, left])
+    await page.setViewportSize({ width: 393, height: 812 })
+    expect([name, Math.round((await section.boundingBox())!.height)]).toEqual([
+      name,
+      mobileH,
+    ])
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth)
+    ).toBe(393)
+  }
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto("/view/hero-17")
+  const phone = page.getByRole("textbox", { name: "Phone number" })
+  await expect(phone).toHaveAttribute("placeholder", "+1 (555) 000-0000")
+  await phone.fill("5550000000")
+  await page.getByRole("button", { name: "Text me a link" }).click()
+  await expect(page.getByRole("status")).toHaveText(
+    "Thanks! We’ve sent you a download link."
+  )
+  await page.goto("/view/hero-15")
+  await expect(page.getByRole("link", { name: /App Store/ })).toBeVisible()
+  await expect(page.getByRole("link", { name: /Google Play/ })).toBeVisible()
+})
+
 test("block faq-02: mục đang mở có nền, mục đóng không nền", async ({
   page,
 }) => {

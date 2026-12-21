@@ -9,7 +9,8 @@ import { Button } from "@/registry/healing/ui/button"
 
 import { COMPANY_LOGOS } from "./company-logos-hero-07"
 import { LaptopMockup } from "./laptop-mockup"
-import { MockupDashboard } from "./mockup-dashboard"
+import { BackgroundPattern, type HeroPattern } from "./hero-pattern"
+import { PhoneScreen } from "./phone-screen"
 import { ScreenMockup, ScreenPlain } from "./screen-mockup"
 
 // Block hero-07 đến 14 (Figma Hero header section 1316:3622, type screen-mockup-01 đến 08, phần Section; thanh điều hướng là
@@ -33,8 +34,6 @@ export type HeroScreenMockupType =
   | "screen-mockup-07"
   | "screen-mockup-08"
 
-type Pattern = "grid-md" | "grid-sm" | "grid-dot" | "grid-check" | "tech-grid"
-
 const ANALYTICS = "Beautiful analytics to grow smarter"
 const BANKING = "Beautiful banking to grow smarter"
 const LONG =
@@ -47,7 +46,7 @@ const BUDGET =
 type Config = {
   title: string
   description: string
-  pattern: Pattern
+  pattern: HeroPattern
   badge?: "dashboard" | "hiring-pill" | "hiring-modern"
 }
 
@@ -92,46 +91,6 @@ const CONFIG: Record<HeroScreenMockupType, Config> = {
     pattern: "grid-dot",
     badge: "hiring-modern",
   },
-}
-
-/** Nền họa tiết, mờ dần từ trên xuống theo hình elip (Figma _Background mask). */
-function BackgroundPattern({ pattern }: { pattern: Pattern }) {
-  const line = "var(--color-border-secondary)"
-  const styles: Record<Pattern, React.CSSProperties> = {
-    "grid-md": {
-      backgroundImage: `linear-gradient(to right, ${line} 1px, transparent 1px), linear-gradient(to bottom, ${line} 1px, transparent 1px)`,
-      backgroundSize: "96px 96px",
-      backgroundPosition: "center top",
-    },
-    "grid-sm": {
-      backgroundImage: `linear-gradient(to right, ${line} 1px, transparent 1px), linear-gradient(to bottom, ${line} 1px, transparent 1px)`,
-      backgroundSize: "64px 64px",
-      backgroundPosition: "center top",
-    },
-    "grid-dot": {
-      backgroundImage:
-        "radial-gradient(var(--color-border-primary) 1.5px, transparent 1.5px)",
-      backgroundSize: "24px 24px",
-    },
-    "grid-check": {
-      backgroundImage: `conic-gradient(var(--color-bg-secondary) 25%, transparent 0 50%, var(--color-bg-secondary) 0 75%, transparent 0)`,
-      backgroundSize: "192px 192px",
-      backgroundPosition: "center top",
-    },
-    "tech-grid": {
-      backgroundImage:
-        "radial-gradient(var(--color-border-primary) 1px, transparent 1px)",
-      backgroundSize: "8px 8px",
-    },
-  }
-  return (
-    <div
-      aria-hidden
-      data-slot="hero-pattern"
-      style={styles[pattern]}
-      className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[960px] [mask-image:radial-gradient(ellipse_50%_50%_at_50%_0%,black,transparent)] desktop:h-[1440px]"
-    />
-  )
 }
 
 function Badge({ kind }: { kind: NonNullable<Config["badge"]> }) {
@@ -222,23 +181,6 @@ function Logos({ className }: { className?: string }) {
         </li>
       ))}
     </ul>
-  )
-}
-
-/** Khung "Modern screen mockup" bản mobile (293 x 592): viền bo như bản desktop thu nhỏ, màn hình là dashboard mobile. */
-function PhoneScreen() {
-  return (
-    <div
-      aria-hidden="true"
-      data-slot="screen-mockup"
-      className="h-[592px] w-[293px] shrink-0 rounded-[24px] bg-primary p-[3px] shadow-xl ring-1 ring-(--color-border-secondary-alt) select-none"
-    >
-      <div className="h-full rounded-[21px] bg-primary p-[3px] shadow-[inset_0_0_4px_var(--color-alpha-black-10)]">
-        <div className="h-full overflow-hidden rounded-[18px] bg-primary ring-2 ring-utility-neutral-200">
-          <MockupDashboard />
-        </div>
-      </div>
-    </div>
   )
 }
 

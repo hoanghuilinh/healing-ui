@@ -9030,6 +9030,14 @@
           "type": "registry:component"
         },
         {
+          "path": "registry/healing/blocks/hero-07/components/hero-pattern.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-07/components/phone-screen.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "registry/healing/blocks/hero-07/components/screen-mockup.tsx",
           "type": "registry:component"
         },
@@ -9072,6 +9080,14 @@
         },
         {
           "path": "registry/healing/blocks/hero-07/components/hero-screen-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-07/components/hero-pattern.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-07/components/phone-screen.tsx",
           "type": "registry:component"
         },
         {
@@ -9120,6 +9136,14 @@
           "type": "registry:component"
         },
         {
+          "path": "registry/healing/blocks/hero-07/components/hero-pattern.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-07/components/phone-screen.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "registry/healing/blocks/hero-07/components/screen-mockup.tsx",
           "type": "registry:component"
         },
@@ -9162,6 +9186,14 @@
         },
         {
           "path": "registry/healing/blocks/hero-07/components/hero-screen-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-07/components/hero-pattern.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-07/components/phone-screen.tsx",
           "type": "registry:component"
         },
         {
@@ -9210,6 +9242,14 @@
           "type": "registry:component"
         },
         {
+          "path": "registry/healing/blocks/hero-07/components/hero-pattern.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-07/components/phone-screen.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "registry/healing/blocks/hero-07/components/screen-mockup.tsx",
           "type": "registry:component"
         },
@@ -9252,6 +9292,14 @@
         },
         {
           "path": "registry/healing/blocks/hero-07/components/hero-screen-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-07/components/hero-pattern.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-07/components/phone-screen.tsx",
           "type": "registry:component"
         },
         {
@@ -9300,6 +9348,14 @@
           "type": "registry:component"
         },
         {
+          "path": "registry/healing/blocks/hero-07/components/hero-pattern.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-07/components/phone-screen.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "registry/healing/blocks/hero-07/components/screen-mockup.tsx",
           "type": "registry:component"
         },
@@ -9345,6 +9401,14 @@
           "type": "registry:component"
         },
         {
+          "path": "registry/healing/blocks/hero-07/components/hero-pattern.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-07/components/phone-screen.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "registry/healing/blocks/hero-07/components/screen-mockup.tsx",
           "type": "registry:component"
         },
@@ -9362,6 +9426,246 @@
         },
         {
           "path": "registry/healing/blocks/hero-07/components/company-logos-hero-07.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "hero-15",
+      "type": "registry:block",
+      "title": "Hero 15",
+      "description": "Hero đầu trang theo Figma Hero header section (iphone-mockup-01): Badge group, nút tải ứng dụng, iPhone trên vệt nền.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/avatar",
+        "@healing/avatar-group",
+        "@healing/badge-group",
+        "@healing/button",
+        "@healing/input-group",
+        "@healing/label",
+        "@healing/rating",
+        "@healing/select",
+        "@healing/social-button"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#hero-15",
+      "files": [
+        {
+          "path": "registry/healing/blocks/hero-15/page.tsx",
+          "type": "registry:page",
+          "target": "app/hero-15/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/hero-15/components/hero-iphone.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-15/components/iphone-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-15/components/notification-queue.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-07/components/hero-pattern.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-07/components/phone-screen.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-07/components/screen-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-07/components/desktop-dashboard.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-07/components/mockup-dashboard.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "hero-16",
+      "type": "registry:block",
+      "title": "Hero 16",
+      "description": "Hero đầu trang theo Figma Hero header section (iphone-mockup-02): nút tải ứng dụng, màn hình phẳng tràn phải và iPhone đè mép trái.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/avatar",
+        "@healing/avatar-group",
+        "@healing/badge-group",
+        "@healing/button",
+        "@healing/input-group",
+        "@healing/label",
+        "@healing/rating",
+        "@healing/select",
+        "@healing/social-button"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#hero-16",
+      "files": [
+        {
+          "path": "registry/healing/blocks/hero-16/page.tsx",
+          "type": "registry:page",
+          "target": "app/hero-16/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/hero-15/components/hero-iphone.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-15/components/iphone-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-15/components/notification-queue.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-07/components/hero-pattern.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-07/components/phone-screen.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-07/components/screen-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-07/components/desktop-dashboard.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-07/components/mockup-dashboard.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "hero-17",
+      "type": "registry:block",
+      "title": "Hero 17",
+      "description": "Hero đầu trang theo Figma Hero header section (iphone-mockup-03): ô số điện thoại, khung màn hình và khung điện thoại tràn xuống đáy.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/avatar",
+        "@healing/avatar-group",
+        "@healing/badge-group",
+        "@healing/button",
+        "@healing/input-group",
+        "@healing/label",
+        "@healing/rating",
+        "@healing/select",
+        "@healing/social-button"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#hero-17",
+      "files": [
+        {
+          "path": "registry/healing/blocks/hero-17/page.tsx",
+          "type": "registry:page",
+          "target": "app/hero-17/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/hero-15/components/hero-iphone.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-15/components/iphone-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-15/components/notification-queue.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-07/components/hero-pattern.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-07/components/phone-screen.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-07/components/screen-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-07/components/desktop-dashboard.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-07/components/mockup-dashboard.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "hero-18",
+      "type": "registry:block",
+      "title": "Hero 18",
+      "description": "Hero đầu trang theo Figma Hero header section (iphone-mockup-04): hai nút và đánh giá, iPhone trong khối nền bo tròn, chồng thông báo.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/avatar",
+        "@healing/avatar-group",
+        "@healing/badge-group",
+        "@healing/button",
+        "@healing/input-group",
+        "@healing/label",
+        "@healing/rating",
+        "@healing/select",
+        "@healing/social-button"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#hero-18",
+      "files": [
+        {
+          "path": "registry/healing/blocks/hero-18/page.tsx",
+          "type": "registry:page",
+          "target": "app/hero-18/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/hero-15/components/hero-iphone.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-15/components/iphone-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-15/components/notification-queue.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-07/components/hero-pattern.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-07/components/phone-screen.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-07/components/screen-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-07/components/desktop-dashboard.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-07/components/mockup-dashboard.tsx",
           "type": "registry:component"
         }
       ]
