@@ -4920,6 +4920,65 @@ test("block hero-34, 35: chiều cao, tiêu đề và thẻ đăng ký đúng Fi
   )
 })
 
+test("block hero-36 đến 38: chiều cao, tiêu đề và mảng khối đúng Figma", async ({
+  page,
+}) => {
+  // [tên, desktop: cao section, đỉnh h1, trái h1, [x, đỉnh, rộng, cao] khối; mobile: cao, đỉnh h1, đỉnh khối] theo Figma
+  // (đã trừ thanh điều hướng).
+  const cases: [
+    string,
+    number,
+    number,
+    number,
+    number[],
+    number,
+    number,
+    number,
+  ][] = [
+    ["hero-36", 900, 236, 100, [736, 64, 592, 740], 906, 64, 500],
+    ["hero-37", 720, 150, 164, [720, 0, 720, 720], 950, 108, 544],
+    ["hero-38", 932, 144, 208, [112, 532, 1216, 304], 950, 108, 544],
+  ]
+  const measure = () =>
+    page.evaluate(() => {
+      const s = document.querySelector("section")!.getBoundingClientRect()
+      const h = document.querySelector("h1")!.getBoundingClientRect()
+      const svg = [...document.querySelectorAll("section svg[viewBox]")]
+        .map((e) => e.getBoundingClientRect())
+        .filter((r) => r.width > 0)
+        .at(-1)!
+      return {
+        height: Math.round(s.height),
+        top: Math.round(h.y - s.y),
+        left: Math.round(h.x),
+        shapes: [svg.x, svg.y - s.y, svg.width, svg.height].map(Math.round),
+      }
+    })
+  for (const [name, secH, top, left, shapes, mobileH, mTop, mShapes] of cases) {
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.goto(`/view/${name}`)
+    const d = await measure()
+    expect([name, d.height, d.top, d.left, d.shapes]).toEqual([
+      name,
+      secH,
+      top,
+      left,
+      shapes,
+    ])
+    await page.setViewportSize({ width: 393, height: 812 })
+    const m = await measure()
+    expect([name, m.height, m.top, m.shapes]).toEqual([
+      name,
+      mobileH,
+      mTop,
+      [16, mShapes, 361, 342],
+    ])
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth)
+    ).toBe(393)
+  }
+})
+
 test("block faq-02: mục đang mở có nền, mục đóng không nền", async ({
   page,
 }) => {

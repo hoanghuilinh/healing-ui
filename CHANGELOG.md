@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 21/12/2026
 
+- **Blocks**: `hero-36`, `hero-37`, `hero-38` (Hero header section geometric-shapes-01, 03, 04). Component `HeroGeometric`: chữ trái, hai nửa hoặc căn giữa, mảng khối hình học xuất SVG từ Figma gắn biến màu brand (`geometric-shapes.tsx`).
 - **Blocks**: `hero-34`, `hero-35` (Hero header section split-form-01, 02). Component `HeroSplitForm`: chữ trái có đánh giá hoặc ba dòng check, thẻ đăng ký (tên, email, Google, GitHub) bên phải, mũi tên vẽ tay
 - **Blocks**: `hero-23` đến `hero-33` (Hero header section card-mockup-01 đến 11). Component `HeroCardMockup`: thẻ ngân hàng (`CreditCard`, thêm 5 theme có dải tối) đặt nghiêng theo ma trận lấy từ Figma (`card-layouts.ts`), ô email, ba dòng check, vầng sáng trắng
 - **Blocks**: `hero-19` đến `hero-22` (Hero header section color-card-01 đến 04). Component `HeroColorCard`: thẻ màu brand có ô email, biểu đồ đường và đồng hồ tròn vẽ tĩnh bằng SVG (không thêm thư viện), màn hình phẳng, họa tiết đường kẻ

@@ -2411,6 +2411,48 @@ export const BLOCKS: readonly Block[] = [
     ],
   },
   {
+    name: "hero-36",
+    title: "Hero 36",
+    description:
+      "Hero đầu trang (geometric-shapes-01): chữ trái, mảng khối hình học màu brand bên phải.",
+    category: "marketing",
+    figma: "1316:8585",
+    files: [
+      "registry/healing/blocks/hero-36/page.tsx",
+      "registry/healing/blocks/hero-36/components/hero-geometric.tsx",
+      "registry/healing/blocks/hero-36/components/geometric-shapes.tsx",
+      "registry/healing/blocks/hero-07/components/hero-pattern.tsx",
+    ],
+  },
+  {
+    name: "hero-37",
+    title: "Hero 37",
+    description:
+      "Hero đầu trang (geometric-shapes-03): hai nửa, chữ trái có badge, mảng khối vuông 720 bên phải.",
+    category: "marketing",
+    figma: "1316:9395",
+    files: [
+      "registry/healing/blocks/hero-37/page.tsx",
+      "registry/healing/blocks/hero-36/components/hero-geometric.tsx",
+      "registry/healing/blocks/hero-36/components/geometric-shapes.tsx",
+      "registry/healing/blocks/hero-07/components/hero-pattern.tsx",
+    ],
+  },
+  {
+    name: "hero-38",
+    title: "Hero 38",
+    description:
+      "Hero đầu trang (geometric-shapes-04): chữ căn giữa có badge, dải khối hình học 1216 x 304 bên dưới.",
+    category: "marketing",
+    figma: "1316:10255",
+    files: [
+      "registry/healing/blocks/hero-38/page.tsx",
+      "registry/healing/blocks/hero-36/components/hero-geometric.tsx",
+      "registry/healing/blocks/hero-36/components/geometric-shapes.tsx",
+      "registry/healing/blocks/hero-07/components/hero-pattern.tsx",
+    ],
+  },
+  {
     name: "social-proof-01",
     title: "Social proof 01",
     description:

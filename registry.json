@@ -10338,6 +10338,105 @@
       ]
     },
     {
+      "name": "hero-36",
+      "type": "registry:block",
+      "title": "Hero 36",
+      "description": "Hero đầu trang theo Figma Hero header section (geometric-shapes-01): chữ trái, mảng khối hình học màu brand bên phải.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/badge-group",
+        "@healing/button"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#hero-36",
+      "files": [
+        {
+          "path": "registry/healing/blocks/hero-36/page.tsx",
+          "type": "registry:page",
+          "target": "app/hero-36/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/hero-36/components/hero-geometric.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-36/components/geometric-shapes.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-07/components/hero-pattern.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "hero-37",
+      "type": "registry:block",
+      "title": "Hero 37",
+      "description": "Hero đầu trang theo Figma Hero header section (geometric-shapes-03): hai nửa, chữ trái có badge, mảng khối vuông 720 bên phải.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/badge-group",
+        "@healing/button"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#hero-37",
+      "files": [
+        {
+          "path": "registry/healing/blocks/hero-37/page.tsx",
+          "type": "registry:page",
+          "target": "app/hero-37/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/hero-36/components/hero-geometric.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-36/components/geometric-shapes.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-07/components/hero-pattern.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "hero-38",
+      "type": "registry:block",
+      "title": "Hero 38",
+      "description": "Hero đầu trang theo Figma Hero header section (geometric-shapes-04): chữ căn giữa có badge, dải khối hình học 1216 x 304 bên dưới.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/badge-group",
+        "@healing/button"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#hero-38",
+      "files": [
+        {
+          "path": "registry/healing/blocks/hero-38/page.tsx",
+          "type": "registry:page",
+          "target": "app/hero-38/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/hero-36/components/hero-geometric.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-36/components/geometric-shapes.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-07/components/hero-pattern.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "social-proof-01",
       "type": "registry:block",
       "title": "Social proof 01",
