@@ -2741,6 +2741,30 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "features-01",
+      "type": "registry:block",
+      "title": "Features 01",
+      "description": "Section tính năng theo Figma Features section (simple-icons-02): 6 tính năng có Featured icon; theme default, brand.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/featured-icon"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#features-01",
+      "files": [
+        {
+          "path": "registry/healing/blocks/features-01/page.tsx",
+          "type": "registry:page",
+          "target": "app/features-01/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/features-01/components/features-section.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }

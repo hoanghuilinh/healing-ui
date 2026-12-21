@@ -420,3 +420,17 @@ test("block footer-01: số đo Figma, 6 cột desktop, mobile 3 cột", async (
   const m = page.getByRole("navigation", { name: "Footer", exact: true }).getByRole("heading", { level: 2 })
   expect((await m.nth(2).boundingBox())!.y).toBeLessThan((await m.nth(3).boundingBox())!.y)
 })
+
+test("block features-01: số đo Figma, 3 cột desktop, mobile xếp dọc", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto("/view/features-01")
+  const sec = page.getByRole("region", { name: "Beautiful analytics to grow smarter", exact: true })
+  expect(Math.round((await sec.boundingBox())!.height)).toBe(816)
+  const items = sec.getByRole("listitem")
+  await expect(items).toHaveCount(6)
+  expect((await items.nth(0).boundingBox())!.y).toBe((await items.nth(2).boundingBox())!.y)
+  expect(Math.round((await items.nth(0).boundingBox())!.width)).toBe(392)
+  await page.setViewportSize({ width: 393, height: 852 })
+  await page.goto("/view/features-01")
+  expect(Math.round((await page.getByRole("region", { name: "Beautiful analytics to grow smarter", exact: true }).boundingBox())!.height)).toBe(1572)
+})
