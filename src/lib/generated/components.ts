@@ -1290,7 +1290,8 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "name": "Prompt input",
     "slug": "prompt-input",
     "aliases": [
-      "Chat input"
+      "Chat input",
+      "Composer"
     ],
     "keywords": [
       "ô chat",
@@ -1303,7 +1304,7 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     ],
     "category": "AI Elements",
     "group": "ai",
-    "hasPage": false
+    "hasPage": true
   },
   {
     "name": "Property field",

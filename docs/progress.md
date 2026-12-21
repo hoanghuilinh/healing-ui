@@ -4,10 +4,11 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 
 ## Đang chạy
 
-- Đang gộp chuỗi PR: #118 đến #256 đã merge; #257 Search bar gộp main, chờ CI.
+- Đang gộp chuỗi PR: #118 đến #257 đã merge; #258 Prompt input gộp main, chờ CI.
 
 ## Chuỗi đã xong
 
+- 17/12/2026: #257 Search bar Aligned.
 - 17/12/2026: #256 FAB Aligned.
 - 17/12/2026: #255 Social button Aligned.
 - 17/12/2026: #254 Nav item dropdown: ghi là ghép Collapsible và SidebarMenuButton.

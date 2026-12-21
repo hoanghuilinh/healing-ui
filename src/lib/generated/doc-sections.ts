@@ -5194,6 +5194,84 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Nửa vòng"
   },
   {
+    "page": "Prompt input",
+    "href": "/docs/components/prompt-input",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Prompt input",
+    "href": "/docs/components/prompt-input",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Prompt input",
+    "href": "/docs/components/prompt-input",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Prompt input",
+    "href": "/docs/components/prompt-input",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Prompt input",
+    "href": "/docs/components/prompt-input",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Prompt input",
+    "href": "/docs/components/prompt-input",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Prompt input",
+    "href": "/docs/components/prompt-input",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Prompt input",
+    "href": "/docs/components/prompt-input",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Prompt input",
+    "href": "/docs/components/prompt-input",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Prompt input",
+    "href": "/docs/components/prompt-input",
+    "id": "chat",
+    "title": "Gửi lời nhắc"
+  },
+  {
+    "page": "Prompt input",
+    "href": "/docs/components/prompt-input",
+    "id": "variants",
+    "title": "Style"
+  },
+  {
+    "page": "Prompt input",
+    "href": "/docs/components/prompt-input",
+    "id": "layout",
+    "title": "Layout và size"
+  },
+  {
+    "page": "Prompt input",
+    "href": "/docs/components/prompt-input",
+    "id": "states",
+    "title": "Trạng thái"
+  },
+  {
     "page": "Property field",
     "href": "/docs/components/property-field",
     "id": "installation",
