@@ -88,6 +88,7 @@ Linh chuyển sang tài khoản Claude khác vì tài khoản cũ hết token. M
 2bl. Sidebar Aligned (P2, 17/12/2026, Claude tự duyệt theo A13): flush, floating, thu gọn icon, mobile Drawer, nhóm, mục con; bảng `docs/mapping/sidebar.md`; Figma CS-099, FB-75. Chưa làm: dual-tier, workspace, featured card, account card (Blocks), Nav item surface gray, chat, Nav item (vertical).
 2bm. Meter Aligned (P3, 17/12/2026, Claude tự duyệt theo A13): bán nguyệt, zones là prop; bảng `docs/mapping/meter.md`; Figma CS-100. Chưa làm: dạng thanh ngang, Activity gauge (Charts).
 2bn. Toolbar Aligned (P3, 17/12/2026, Claude tự duyệt theo A13): plain, floating, dọc; Bulk action bar là ví dụ Blocks; bảng `docs/mapping/toolbar.md`; Figma CS-101.
+312. Bubble Stable (17/12/2026, Claude tự duyệt theo A13): giờ canh phải; trang so https://claude.ai/artifact/W6GDLi5ycAswBoWb3jHk3Y. Kế tiếp: Reaction picker, Message.
 311. Bubble Aligned (17/12/2026, Claude tự duyệt theo A13): `Bubble`, `BubbleGroup`, `BubbleReactions`, `BubbleReaction` (gộp Reaction button); CS-131. Kế tiếp: trang duyệt lên Stable, Reaction picker.
 310. Avatar label group Stable (17/12/2026, Claude tự duyệt theo A13): ví dụ Blocks trên trang Avatar; CS-130. Kế tiếp: Planned P7 (Blocks), Table cell editor chờ quyết Data table.
 309. Table cell lead action Stable (17/12/2026, Claude tự duyệt theo A13): Radio trong bảng md 20, ví dụ radio và Switch; CS-129. Kế tiếp: Table cell editor, Avatar label group.
