@@ -61,6 +61,23 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "hasPage": true
   },
   {
+    "name": "App bar",
+    "slug": "app-bar",
+    "aliases": [
+      "Navigation bar",
+      "Top app bar",
+      "Header mobile"
+    ],
+    "keywords": [
+      "top app bar",
+      "header Android",
+      "thanh đầu màn hình iOS"
+    ],
+    "category": "Navigation",
+    "group": "components",
+    "hasPage": true
+  },
+  {
     "name": "Aspect ratio",
     "slug": "aspect-ratio",
     "aliases": [

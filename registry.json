@@ -1544,6 +1544,23 @@
       ]
     },
     {
+      "name": "app-bar",
+      "type": "registry:ui",
+      "title": "App bar",
+      "description": "Thanh đầu màn hình di động theo Figma Navigation bar (iOS) và Top app bar (Android): AppBar (platform, variant, material, title, subtitle, leading, trailing, accessory).",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/app-bar",
+      "files": [
+        {
+          "path": "registry/healing/ui/app-bar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "tab-bar",
       "type": "registry:ui",
       "title": "Tab bar",
