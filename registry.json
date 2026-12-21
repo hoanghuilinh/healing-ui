@@ -1098,6 +1098,30 @@
       "dependencies": ["@healing-icons/react"]
     },
     {
+      "name": "event-calendar",
+      "type": "registry:ui",
+      "title": "Event calendar",
+      "description": "Lịch sự kiện: lưới tháng có chip sự kiện và +N more, danh sách agenda theo ngày, bố cục mobile chấm màu; header điều hướng, chọn view.",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/badge",
+        "@healing/button",
+        "@healing/button-group",
+        "@healing/icon-button",
+        "@healing/popover",
+        "@healing/segmented-control"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/event-calendar",
+      "files": [
+        {
+          "path": "registry/healing/ui/event-calendar.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": ["@healing-icons/react"]
+    },
+    {
       "name": "date-input",
       "type": "registry:ui",
       "title": "Date input",

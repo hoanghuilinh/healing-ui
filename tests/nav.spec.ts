@@ -40,7 +40,7 @@ test("component chưa có trang: sidebar ghi Coming soon, không phải link", a
     nav.getByRole("link", { name: "Badge", exact: true })
   ).toBeVisible()
   await expect(
-    nav.getByRole("link", { name: "Event calendar", exact: true })
+    nav.getByRole("link", { name: "Rich text editor", exact: true })
   ).toHaveCount(0)
-  await expect(nav.getByText("Event calendar", { exact: true })).toBeVisible()
+  await expect(nav.getByText("Rich text editor", { exact: true })).toBeVisible()
 })

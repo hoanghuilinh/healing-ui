@@ -3454,6 +3454,78 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Canh trái trong thẻ"
   },
   {
+    "page": "Event calendar",
+    "href": "/docs/components/event-calendar",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Event calendar",
+    "href": "/docs/components/event-calendar",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Event calendar",
+    "href": "/docs/components/event-calendar",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Event calendar",
+    "href": "/docs/components/event-calendar",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Event calendar",
+    "href": "/docs/components/event-calendar",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Event calendar",
+    "href": "/docs/components/event-calendar",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Event calendar",
+    "href": "/docs/components/event-calendar",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Event calendar",
+    "href": "/docs/components/event-calendar",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Event calendar",
+    "href": "/docs/components/event-calendar",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Event calendar",
+    "href": "/docs/components/event-calendar",
+    "id": "month",
+    "title": "Month"
+  },
+  {
+    "page": "Event calendar",
+    "href": "/docs/components/event-calendar",
+    "id": "agenda",
+    "title": "Agenda"
+  },
+  {
+    "page": "Event calendar",
+    "href": "/docs/components/event-calendar",
+    "id": "week-start",
+    "title": "Tuần bắt đầu Chủ nhật"
+  },
+  {
     "page": "FAB",
     "href": "/docs/components/fab",
     "id": "installation",
