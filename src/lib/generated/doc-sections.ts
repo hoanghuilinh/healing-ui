@@ -4300,6 +4300,12 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Hành động"
   },
   {
+    "page": "List",
+    "href": "/docs/components/list",
+    "id": "cell",
+    "title": "Cell (iOS)"
+  },
+  {
     "page": "Menu",
     "href": "/docs/components/menu",
     "id": "installation",
