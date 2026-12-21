@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 18/12/2026
 
+- **Choice card**: thêm `layout="stacked"` (thẻ gói giá như Figma icon-card, badge góc phải thân thẻ) và `children` (giá, hàng link bấm được trong thẻ). Không đổi hành vi cũ.
 - **Blocks**: `settings-01` thêm tab Integrations (tìm app, Switch card bật tắt từng app).
 - **Blocks**: `settings-01` thêm tab Security (đổi mật khẩu có thước độ mạnh, xác thực hai bước, danh sách phiên đăng nhập).
 - **Blocks**: `settings-01` thêm tab Profile (ảnh, họ tên, email, ngôn ngữ, múi giờ, giới thiệu); hàng cài đặt tách thành `SettingsRow`.

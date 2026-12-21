@@ -17,7 +17,8 @@
 | Checkbox card · Radio card · Switch card | FieldLabel bọc Field | `ChoiceCard control={…}` | Một component; control quyết vai trò ARIA. |
 | size sm · md | (không) | `size` | Control nhận size theo thẻ nếu chưa đặt. |
 | checked, state | data-checked | trạng thái của control | Viền brand qua `has-data-checked`. |
-| type (icon-simple, avatar...) | (không) | `icon` | Thẻ icon lớn, media chưa làm. |
+| type (icon-simple, avatar, payment-icon) | (không) | `icon` | Hàng link Default, Edit của payment-icon là `children`. |
+| type icon-card | (không) | `layout="stacked"` | Đầu thẻ (icon, tiêu đề Text lg, control, kẻ dưới vẽ phía trong), thân đệm 16 (mô tả, children), `badge` góc phải thân. media chưa làm. |
 | supporting text | FieldDescription | `description` | Nối aria-describedby. |
 | Checkbox card group · Radio card group | CheckboxGroup, RadioGroup | dùng nhóm có sẵn | Không thêm component nhóm. |
 
@@ -36,3 +37,7 @@ Claude tự duyệt theo A13. Trang so Figma và code: Radio card https://claude
 
 Switch card (ChoiceCard control Switch) Stable, Claude tự duyệt theo A13. Trang so 5 trạng thái: https://claude.ai/artifact/7Lz92mEr1Q15odxPBXrdR9
 - Không sửa code. Type icon-simple, avatar dùng prop icon (đã so ở Radio card).
+
+## Thêm layout stacked và children (18/12/2026)
+
+Claude tự duyệt theo A13 (thêm không phá API Stable). Đo Figma Radio card type icon-card: đầu thẻ đệm 12, phải 20, cao 64 (Featured icon md 40, tiêu đề 18/28), kẻ dưới stroke 1 phía trong (2 brand khi chọn); thân đệm 16, giá Display md Semibold, kỳ hạn Text md, mô tả, Badge góc phải cách mép 16 (Figma đặt tuyệt đối; code đặt trong hàng với mô tả để thẻ hẹp không đè chữ). type payment-icon: hàng link (Default, Edit) dưới mô tả cách 12, là `children` nằm trên lớp nhãn phủ nên bấm link không chọn thẻ.
