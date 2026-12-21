@@ -1,7 +1,11 @@
 "use client"
 
 import * as React from "react"
-import { CheckDoubleIcon, CheckIcon, CircleWarningIcon } from "@healing-icons/react"
+import {
+  CheckDoubleIcon,
+  CheckIcon,
+  CircleWarningIcon,
+} from "@healing-icons/react"
 
 import { cn } from "@/registry/healing/lib/utils"
 
@@ -10,10 +14,21 @@ import { cn } from "@/registry/healing/lib/utils"
 
 type MessageStatus = "unread" | "read" | "failed"
 
-const STATUS: Record<MessageStatus, { icon: React.ReactNode; label: string; color: string }> = {
+const STATUS: Record<
+  MessageStatus,
+  { icon: React.ReactNode; label: string; color: string }
+> = {
   unread: { icon: <CheckIcon />, label: "Đã gửi", color: "text-fg-quaternary" },
-  read: { icon: <CheckDoubleIcon />, label: "Đã xem", color: "text-fg-brand-secondary" },
-  failed: { icon: <CircleWarningIcon />, label: "Gửi lỗi", color: "text-fg-error-primary" },
+  read: {
+    icon: <CheckDoubleIcon />,
+    label: "Đã xem",
+    color: "text-fg-brand-secondary",
+  },
+  failed: {
+    icon: <CircleWarningIcon />,
+    label: "Gửi lỗi",
+    color: "text-fg-error-primary",
+  },
 }
 
 type MessageProps = Omit<React.ComponentProps<"article">, "children"> & {
@@ -69,16 +84,29 @@ function Message({
           {avatar}
         </span>
       ) : null}
-      <div data-slot="message-content" className="flex min-w-0 flex-1 flex-col gap-sm">
-        <header data-slot="message-header" className="flex min-h-5 items-center gap-md">
-          <span id={nameId} className="min-w-0 flex-1 truncate text-sm font-medium text-secondary">
+      <div
+        data-slot="message-content"
+        className="flex min-w-0 flex-1 flex-col gap-sm"
+      >
+        <header
+          data-slot="message-header"
+          className="flex min-h-5 items-center gap-md"
+        >
+          <span
+            id={nameId}
+            className="min-w-0 flex-1 truncate text-sm font-medium text-secondary"
+          >
             {name}
           </span>
           {!typing && (time != null || st) ? (
             <span className="flex shrink-0 items-center gap-xxs text-xs text-tertiary">
               {time != null ? <time dateTime={dateTime}>{time}</time> : null}
               {st ? (
-                <span role="img" aria-label={st.label} className={cn("flex [&_svg]:size-4", st.color)}>
+                <span
+                  role="img"
+                  aria-label={st.label}
+                  className={cn("flex [&_svg]:size-4", st.color)}
+                >
                   {st.icon}
                 </span>
               ) : null}
@@ -93,10 +121,17 @@ function Message({
               aria-label="Đang soạn tin"
               className="flex items-center gap-xs rounded-md rounded-tl-none bg-secondary p-lg inset-ring inset-ring-(--color-border-secondary)"
             >
-              {["bg-fg-tertiary", "bg-fg-quaternary", "bg-fg-tertiary"].map((bg, i) => (
-                <span key={i} aria-hidden className="flex h-2 items-center">
+              {[
+                ["bg-fg-tertiary", "items-end"],
+                ["bg-fg-quaternary", "items-start"],
+                ["bg-fg-tertiary", "items-end"],
+              ].map(([bg, align], i) => (
+                <span key={i} aria-hidden className={cn("flex h-2", align)}>
                   <span
-                    className={cn("size-1 rounded-full motion-safe:animate-pulse", bg)}
+                    className={cn(
+                      "size-1 rounded-full motion-safe:animate-pulse",
+                      bg
+                    )}
                     style={{ animationDelay: `${i * 150}ms` }}
                   />
                 </span>
@@ -106,8 +141,10 @@ function Message({
             <div
               data-slot="message-body"
               className={cn(
-                "flex w-full flex-col gap-sm rounded-md px-xl py-md text-md text-primary wrap-break-word inset-ring inset-ring-(--color-border-secondary)",
-                sent ? "rounded-tr-none bg-primary" : "rounded-tl-none bg-secondary"
+                "flex w-full flex-col gap-sm rounded-md px-xl py-md text-md wrap-break-word text-primary inset-ring inset-ring-(--color-border-secondary)",
+                sent
+                  ? "rounded-tr-none bg-primary"
+                  : "rounded-tl-none bg-secondary"
               )}
             >
               {children}
@@ -122,19 +159,29 @@ function Message({
             </div>
           ) : null}
         </div>
-        {reactions != null && !typing ? <div data-slot="message-reactions">{reactions}</div> : null}
+        {reactions != null && !typing ? (
+          <div
+            data-slot="message-reactions"
+            className="flex justify-end [&_[data-slot=bubble-reactions]]:gap-xs"
+          >
+            {reactions}
+          </div>
+        ) : null}
       </div>
     </article>
   )
 }
 
-/** Trích tin được trả lời trong khung (Figma type message-reply): viền trái 3 px border-brand, Text sm, text-tertiary. */
-function MessageReply({ className, ...props }: React.ComponentProps<"blockquote">) {
+/** Trích tin được trả lời trong khung (Figma type message-reply): viền trái 3 px border-brand, Text sm, text-tertiary; nền ngược với khung (tin nhận bg-primary, tin gửi bg-secondary). */
+function MessageReply({
+  className,
+  ...props
+}: React.ComponentProps<"blockquote">) {
   return (
     <blockquote
       data-slot="message-reply"
       className={cn(
-        "w-full rounded-md bg-primary px-xl py-md text-sm text-tertiary",
+        "w-full rounded-md bg-primary px-xl py-md text-sm text-tertiary group-data-sent/message:bg-secondary",
         "shadow-[inset_3px_0_0_var(--color-border-brand),inset_0_0_0_1px_var(--color-border-secondary)]",
         className
       )}
@@ -143,19 +190,26 @@ function MessageReply({ className, ...props }: React.ComponentProps<"blockquote"
   )
 }
 
-/** Cụm thao tác của tin (Figma .Message action panel): nền bg-primary-alt, bo 8, đệm 6 và 8, khe 6, shadow-xl. Cần aria-label. */
+/** Cụm thao tác của tin (Figma .Message action panel): luôn ở chế độ tối (Figma ghim mode Dark), nền bg-primary-alt, bo 8, đệm 6 và 8, khe 6, shadow-xl. Cần aria-label. */
 function MessageActions({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="message-actions"
+      data-theme="dark"
       role="toolbar"
-      className={cn("flex items-center gap-sm rounded-md bg-primary-alt px-md py-sm shadow-xl", className)}
+      className={cn(
+        "flex items-center gap-sm rounded-md bg-primary-alt px-md py-sm shadow-xl",
+        className
+      )}
       {...props}
     />
   )
 }
 
-type MessageActionProps = Omit<React.ComponentProps<"button">, "children" | "aria-label"> & {
+type MessageActionProps = Omit<
+  React.ComponentProps<"button">,
+  "children" | "aria-label"
+> & {
   /** Icon 16 từ @healing-icons/react. */
   icon: React.ReactNode
   /** Tên đọc (bắt buộc), ví dụ "Trả lời". */
@@ -163,7 +217,12 @@ type MessageActionProps = Omit<React.ComponentProps<"button">, "children" | "ari
 }
 
 /** Một nút trong MessageActions (Figma .Message action button): ô 20, icon 16 fg-quaternary, hover fg-quaternary-hover. */
-function MessageAction({ icon, accessibleLabel, className, ...props }: MessageActionProps) {
+function MessageAction({
+  icon,
+  accessibleLabel,
+  className,
+  ...props
+}: MessageActionProps) {
   return (
     <button
       type="button"

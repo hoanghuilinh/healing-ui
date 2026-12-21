@@ -1,0 +1,57 @@
+{
+ "component": "Message",
+ "figmaSet": "1242:996",
+ "rows": [
+  {
+   "id": "message",
+   "label": "type message: nhận, gửi (showReactions, showStatusIcon)",
+   "note": "Đã sửa: hàng cảm xúc canh phải như Figma (trước canh trái), khe 4. Emoji Figma, icon code (luật icon).",
+   "variants": [
+    {
+     "type": "message",
+     "sent": "false",
+     "actionsPanel": "false"
+    },
+    {
+     "type": "message",
+     "sent": "true",
+     "actionsPanel": "false"
+    }
+   ]
+  },
+  {
+   "id": "reply",
+   "label": "type message-reply: nhận, gửi",
+   "note": "Đã sửa: khung trích nền ngược với khung tin (tin gửi bg-secondary) như Figma.",
+   "variants": [
+    {
+     "type": "message-reply",
+     "sent": "false",
+     "actionsPanel": "false"
+    },
+    {
+     "type": "message-reply",
+     "sent": "true",
+     "actionsPanel": "false"
+    }
+   ]
+  },
+  {
+   "id": "actions",
+   "label": "actionsPanel true (nhận); type writing",
+   "note": "Đã sửa: cụm thao tác luôn tối (Figma ghim mode Dark cho .Message action panel); ba chấm so le dưới, trên, dưới như Figma. Icon thao tác trong Figma là icon mẫu.",
+   "variants": [
+    {
+     "type": "message",
+     "sent": "false",
+     "actionsPanel": "true"
+    },
+    {
+     "type": "writing",
+     "sent": "false",
+     "actionsPanel": "false"
+    }
+   ]
+  }
+ ]
+}
