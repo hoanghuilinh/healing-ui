@@ -9,6 +9,7 @@ export const BLOCK_CATEGORIES = [
   { slug: "application", title: "Application" },
   { slug: "marketing", title: "Marketing" },
   { slug: "error-pages", title: "Error pages" },
+  { slug: "email", title: "Email" },
 ] as const satisfies readonly BlockCategory[]
 
 export type Block = {
@@ -4691,6 +4692,54 @@ export const BLOCKS: readonly Block[] = [
       "registry/healing/blocks/contact-14/components/contact-channels-map.tsx",
       "registry/healing/blocks/contact-20/components/contact-world-map.tsx",
       "registry/healing/blocks/header-03/components/header-section.tsx",
+    ],
+  },
+  {
+    name: "email-template-01",
+    title: "Email template 01",
+    description:
+      "Email mẫu rộng 640 (simple-welcome-01): chào mừng, đầu có hàng link, nút Log in; đầu có logo, chân có chữ hủy đăng ký và logo mạng xã hội.",
+    category: "email",
+    figma: "1387:207940",
+    files: [
+      "registry/healing/blocks/email-template-01/page.tsx",
+      "registry/healing/blocks/email-template-01/components/email-template.tsx",
+    ],
+  },
+  {
+    name: "email-template-03",
+    title: "Email template 03",
+    description:
+      "Email mẫu rộng 640 (simple-verification): mã xác minh 4 số và nút Verify email; đầu có logo, chân có chữ hủy đăng ký và logo mạng xã hội.",
+    category: "email",
+    figma: "1387:210034",
+    files: [
+      "registry/healing/blocks/email-template-03/page.tsx",
+      "registry/healing/blocks/email-template-01/components/email-template.tsx",
+    ],
+  },
+  {
+    name: "email-template-04",
+    title: "Email template 04",
+    description:
+      "Email mẫu rộng 640 (simple-invite): lời mời vào nhóm và nút Accept the invite; đầu có logo, chân có chữ hủy đăng ký và logo mạng xã hội.",
+    category: "email",
+    figma: "1387:210035",
+    files: [
+      "registry/healing/blocks/email-template-04/page.tsx",
+      "registry/healing/blocks/email-template-01/components/email-template.tsx",
+    ],
+  },
+  {
+    name: "email-template-05",
+    title: "Email template 05",
+    description:
+      "Email mẫu rộng 640 (simple-welcome-02): chào mừng có ảnh, ba link cập nhật cách bằng vạch ngăn, nút Get started; đầu có logo, chân có chữ hủy đăng ký và logo mạng xã hội.",
+    category: "email",
+    figma: "1387:210036",
+    files: [
+      "registry/healing/blocks/email-template-05/page.tsx",
+      "registry/healing/blocks/email-template-01/components/email-template.tsx",
     ],
   },
 ]

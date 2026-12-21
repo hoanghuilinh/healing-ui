@@ -13207,6 +13207,106 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "email-template-01",
+      "type": "registry:block",
+      "title": "Email template 01",
+      "description": "Email mẫu theo Figma Email template (simple-welcome-01): chào mừng, đầu có hàng link, nút Log in.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/social-button"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#email-template-01",
+      "files": [
+        {
+          "path": "registry/healing/blocks/email-template-01/page.tsx",
+          "type": "registry:page",
+          "target": "app/email-template-01/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/email-template-01/components/email-template.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "email-template-03",
+      "type": "registry:block",
+      "title": "Email template 03",
+      "description": "Email mẫu theo Figma Email template (simple-verification): mã xác minh 4 số và nút Verify email.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/social-button"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#email-template-03",
+      "files": [
+        {
+          "path": "registry/healing/blocks/email-template-03/page.tsx",
+          "type": "registry:page",
+          "target": "app/email-template-03/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/email-template-01/components/email-template.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "email-template-04",
+      "type": "registry:block",
+      "title": "Email template 04",
+      "description": "Email mẫu theo Figma Email template (simple-invite): lời mời vào nhóm và nút Accept the invite.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/social-button"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#email-template-04",
+      "files": [
+        {
+          "path": "registry/healing/blocks/email-template-04/page.tsx",
+          "type": "registry:page",
+          "target": "app/email-template-04/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/email-template-01/components/email-template.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "email-template-05",
+      "type": "registry:block",
+      "title": "Email template 05",
+      "description": "Email mẫu theo Figma Email template (simple-welcome-02): chào mừng có ảnh, ba link cập nhật cách bằng vạch ngăn, nút Get started.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/social-button"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#email-template-05",
+      "files": [
+        {
+          "path": "registry/healing/blocks/email-template-05/page.tsx",
+          "type": "registry:page",
+          "target": "app/email-template-05/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/email-template-01/components/email-template.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }

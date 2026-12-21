@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 21/12/2026
 
+- **Blocks**: nhóm mới **Email**: `email-template-01`, `03`, `04`, `05` (Email template simple-welcome-01, simple-verification, simple-invite, simple-welcome-02). Component `EmailTemplate`: email mẫu rộng 640 có đầu, thân, chân.
 - **Blocks**: `contact-27`, `contact-28` (Contact page header map-01, map-02); Contact page header đủ 8 type. `ContactWorldMapBody` (contact-20) xuất ra để dùng lại.
 - **Blocks**: `contact-24` đến `contact-26` (Contact page header form-and-image-01, 02, form-and-map): tiêu đề và form một nửa, ảnh hoặc bản đồ nửa kia; `ContactServicesForm` (contact-10) và `MapMockup` (contact-14) xuất ra để dùng lại.
 - **Blocks**: `contact-21` đến `contact-23` (Contact page header simple-links-01, 02, simple-form). Component `ContactPageHeader`; `ContactForm` (contact-02) và `ContactCardGrid` (contact-06) xuất ra để dùng lại.

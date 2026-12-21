@@ -5328,6 +5328,34 @@ test("block contact-27, 28: đầu trang Liên hệ có bản đồ đúng Figma
   }
 })
 
+test("block email-template-01, 03 đến 05: cao từng phần đúng Figma", async ({
+  page,
+}) => {
+  // [tên, [cả email, đầu, thân, chân]] theo Figma Email template (rộng 640).
+  const cases: [string, number[]][] = [
+    ["email-template-01", [724, 136, 328, 196]],
+    ["email-template-03", [730, 80, 390, 196]],
+    ["email-template-04", [588, 80, 248, 196]],
+    ["email-template-05", [1484, 80, 1144, 196]],
+  ]
+  await page.setViewportSize({ width: 1440, height: 900 })
+  for (const [name, heights] of cases) {
+    await page.goto(`/view/${name}`)
+    const d = await page.evaluate(() => {
+      const s = document.querySelector('[data-slot="email-template"]')!
+      return [s, ...s.children].map((c) =>
+        Math.round(c.getBoundingClientRect().height)
+      )
+    })
+    expect([name, d]).toEqual([name, heights])
+  }
+  // Mã xác minh đọc được như một nhóm có nhãn.
+  await page.goto("/view/email-template-03")
+  await expect(
+    page.getByRole("group", { name: "Verification code 3066" })
+  ).toBeVisible()
+})
+
 test("block faq-02: mục đang mở có nền, mục đóng không nền", async ({
   page,
 }) => {

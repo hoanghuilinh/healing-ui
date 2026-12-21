@@ -315,6 +315,10 @@ import NotFound14 from "@/registry/healing/blocks/not-found-14/page"
 import AppShell01 from "@/registry/healing/blocks/app-shell-01/page"
 import Dashboard01 from "@/registry/healing/blocks/dashboard-01/page"
 import EmailVerification01 from "@/registry/healing/blocks/email-verification-01/page"
+import EmailTemplate01 from "@/registry/healing/blocks/email-template-01/page"
+import EmailTemplate03 from "@/registry/healing/blocks/email-template-03/page"
+import EmailTemplate04 from "@/registry/healing/blocks/email-template-04/page"
+import EmailTemplate05 from "@/registry/healing/blocks/email-template-05/page"
 import ForgotPassword01 from "@/registry/healing/blocks/forgot-password-01/page"
 import LogIn01 from "@/registry/healing/blocks/log-in-01/page"
 import LogIn02 from "@/registry/healing/blocks/log-in-02/page"
@@ -395,6 +399,10 @@ const BLOCK_PAGES: Record<string, React.ComponentType> = {
   "sign-up-21": SignUp21,
   "forgot-password-01": ForgotPassword01,
   "email-verification-01": EmailVerification01,
+  "email-template-01": EmailTemplate01,
+  "email-template-03": EmailTemplate03,
+  "email-template-04": EmailTemplate04,
+  "email-template-05": EmailTemplate05,
   "cta-01": Cta01,
   "cta-02": Cta02,
   "cta-03": CtaLeft,
