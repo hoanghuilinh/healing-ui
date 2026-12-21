@@ -5346,6 +5346,12 @@ export const DOC_SECTIONS: readonly DocSection[] = [
   {
     "page": "Skeleton",
     "href": "/docs/components/skeleton",
+    "id": "patterns",
+    "title": "Mẫu ghép sẵn"
+  },
+  {
+    "page": "Skeleton",
+    "href": "/docs/components/skeleton",
     "id": "card",
     "title": "Ghép thành thẻ"
   },
