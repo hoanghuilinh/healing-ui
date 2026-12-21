@@ -2479,6 +2479,70 @@ export const BLOCKS: readonly Block[] = [
     ],
   },
   {
+    name: "hero-41",
+    title: "Hero 41",
+    description:
+      "Hero đầu trang (abstract-angles-01): nền brand nhạt có mép góc cạnh, chữ giữa, video 960 x 540 bên dưới.",
+    category: "marketing",
+    figma: "1316:3623",
+    files: [
+      "registry/healing/blocks/hero-41/page.tsx",
+      "registry/healing/blocks/hero-41/components/hero-abstract-angles.tsx",
+      "registry/healing/blocks/hero-07/components/laptop-mockup.tsx",
+      "registry/healing/blocks/hero-07/components/screen-mockup.tsx",
+      "registry/healing/blocks/hero-07/components/desktop-dashboard.tsx",
+      "registry/healing/blocks/hero-07/components/mockup-dashboard.tsx",
+    ],
+  },
+  {
+    name: "hero-42",
+    title: "Hero 42",
+    description:
+      "Hero đầu trang (abstract-angles-02): như hero-41, ảnh Figma vẽ video ở trạng thái dừng.",
+    category: "marketing",
+    figma: "1316:3375",
+    files: [
+      "registry/healing/blocks/hero-42/page.tsx",
+      "registry/healing/blocks/hero-41/components/hero-abstract-angles.tsx",
+      "registry/healing/blocks/hero-07/components/laptop-mockup.tsx",
+      "registry/healing/blocks/hero-07/components/screen-mockup.tsx",
+      "registry/healing/blocks/hero-07/components/desktop-dashboard.tsx",
+      "registry/healing/blocks/hero-07/components/mockup-dashboard.tsx",
+    ],
+  },
+  {
+    name: "hero-43",
+    title: "Hero 43",
+    description:
+      "Hero đầu trang (abstract-angles-03): nền brand nhạt có mép góc cạnh, chữ giữa, màn hình phẳng 1024 bên dưới.",
+    category: "marketing",
+    figma: "1316:3370",
+    files: [
+      "registry/healing/blocks/hero-43/page.tsx",
+      "registry/healing/blocks/hero-41/components/hero-abstract-angles.tsx",
+      "registry/healing/blocks/hero-07/components/laptop-mockup.tsx",
+      "registry/healing/blocks/hero-07/components/screen-mockup.tsx",
+      "registry/healing/blocks/hero-07/components/desktop-dashboard.tsx",
+      "registry/healing/blocks/hero-07/components/mockup-dashboard.tsx",
+    ],
+  },
+  {
+    name: "hero-44",
+    title: "Hero 44",
+    description:
+      "Hero đầu trang (abstract-angles-04): nền brand nhạt có mép góc cạnh, chữ giữa, laptop 1024 cắt sát đáy.",
+    category: "marketing",
+    figma: "1316:3365",
+    files: [
+      "registry/healing/blocks/hero-44/page.tsx",
+      "registry/healing/blocks/hero-41/components/hero-abstract-angles.tsx",
+      "registry/healing/blocks/hero-07/components/laptop-mockup.tsx",
+      "registry/healing/blocks/hero-07/components/screen-mockup.tsx",
+      "registry/healing/blocks/hero-07/components/desktop-dashboard.tsx",
+      "registry/healing/blocks/hero-07/components/mockup-dashboard.tsx",
+    ],
+  },
+  {
     name: "social-proof-01",
     title: "Social proof 01",
     description:

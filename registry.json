@@ -10493,6 +10493,174 @@
       ]
     },
     {
+      "name": "hero-41",
+      "type": "registry:block",
+      "title": "Hero 41",
+      "description": "Hero đầu trang theo Figma Hero header section (abstract-angles-01): nền brand nhạt có mép góc cạnh, chữ giữa, video 960 x 540 bên dưới.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/badge-group",
+        "@healing/button",
+        "@healing/video-player"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#hero-41",
+      "files": [
+        {
+          "path": "registry/healing/blocks/hero-41/page.tsx",
+          "type": "registry:page",
+          "target": "app/hero-41/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/hero-41/components/hero-abstract-angles.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-07/components/laptop-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-07/components/screen-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-07/components/desktop-dashboard.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-07/components/mockup-dashboard.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "hero-42",
+      "type": "registry:block",
+      "title": "Hero 42",
+      "description": "Hero đầu trang theo Figma Hero header section (abstract-angles-02): như hero-41, ảnh Figma vẽ video ở trạng thái dừng.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/badge-group",
+        "@healing/button",
+        "@healing/video-player"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#hero-42",
+      "files": [
+        {
+          "path": "registry/healing/blocks/hero-42/page.tsx",
+          "type": "registry:page",
+          "target": "app/hero-42/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/hero-41/components/hero-abstract-angles.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-07/components/laptop-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-07/components/screen-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-07/components/desktop-dashboard.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-07/components/mockup-dashboard.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "hero-43",
+      "type": "registry:block",
+      "title": "Hero 43",
+      "description": "Hero đầu trang theo Figma Hero header section (abstract-angles-03): nền brand nhạt có mép góc cạnh, chữ giữa, màn hình phẳng 1024 bên dưới.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/badge-group",
+        "@healing/button",
+        "@healing/video-player"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#hero-43",
+      "files": [
+        {
+          "path": "registry/healing/blocks/hero-43/page.tsx",
+          "type": "registry:page",
+          "target": "app/hero-43/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/hero-41/components/hero-abstract-angles.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-07/components/laptop-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-07/components/screen-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-07/components/desktop-dashboard.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-07/components/mockup-dashboard.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "hero-44",
+      "type": "registry:block",
+      "title": "Hero 44",
+      "description": "Hero đầu trang theo Figma Hero header section (abstract-angles-04): nền brand nhạt có mép góc cạnh, chữ giữa, laptop 1024 cắt sát đáy.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/badge-group",
+        "@healing/button",
+        "@healing/video-player"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#hero-44",
+      "files": [
+        {
+          "path": "registry/healing/blocks/hero-44/page.tsx",
+          "type": "registry:page",
+          "target": "app/hero-44/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/hero-41/components/hero-abstract-angles.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-07/components/laptop-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-07/components/screen-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-07/components/desktop-dashboard.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-07/components/mockup-dashboard.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "social-proof-01",
       "type": "registry:block",
       "title": "Social proof 01",

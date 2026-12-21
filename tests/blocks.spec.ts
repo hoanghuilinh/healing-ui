@@ -5016,6 +5016,60 @@ test("block hero-39, 40: chiều cao, tiêu đề, ô ảnh và gạch chân đ�
   expect(underline[3]).toBe(8)
 })
 
+test("block hero-41 đến 44: chiều cao, tiêu đề và hình đúng Figma", async ({
+  page,
+}) => {
+  // [tên, desktop: cao section, [x, đỉnh, rộng, cao] hình; mobile: cao section, [x, đỉnh, rộng, cao] hình] theo Figma (đã trừ thanh
+  // điều hướng). Video mobile của 01 theo 16:9 (Figma 194, FB-127).
+  const cases: [string, number, number[], number, number[]][] = [
+    ["hero-41", 1168, [240, 532, 960, 540], 839, [16, 572, 361, 203]],
+    ["hero-42", 1168, [240, 532, 960, 540], 839, [16, 572, 361, 203]],
+    ["hero-43", 1310, [208, 532, 1024, 682], 864, [26, 572, 342, 228]],
+    ["hero-44", 948, [208, 532, 1024, 599], 838, [26, 572, 342, 200]],
+  ]
+  const measure = () =>
+    page.evaluate(() => {
+      const s = document.querySelector("section")!.getBoundingClientRect()
+      const h = document.querySelector("h1")!.getBoundingClientRect()
+      const media = [
+        ...document.querySelectorAll(
+          "section video, [data-slot=screen-mockup], [data-slot=laptop-mockup]"
+        ),
+      ]
+        .map((e) => e.getBoundingClientRect())
+        .find((r) => r.width > 0)!
+      return {
+        height: Math.round(s.height),
+        heading: [h.x, h.y - s.y, h.height].map(Math.round),
+        media: [media.x, media.y - s.y, media.width, media.height].map(
+          Math.round
+        ),
+      }
+    })
+  for (const [name, secH, media, mobileH, mobileMedia] of cases) {
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.goto(`/view/${name}`)
+    const d = await measure()
+    expect([name, d.height, d.heading, d.media]).toEqual([
+      name,
+      secH,
+      [208, 144, 144],
+      media,
+    ])
+    await page.setViewportSize({ width: 393, height: 812 })
+    const m = await measure()
+    expect([name, m.height, m.heading, m.media]).toEqual([
+      name,
+      mobileH,
+      [16, 108, 132],
+      mobileMedia,
+    ])
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth)
+    ).toBe(393)
+  }
+})
+
 test("block faq-02: mục đang mở có nền, mục đóng không nền", async ({
   page,
 }) => {
