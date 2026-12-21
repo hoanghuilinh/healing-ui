@@ -2415,6 +2415,105 @@
       ]
     },
     {
+      "name": "not-found-12",
+      "type": "registry:block",
+      "title": "404 12",
+      "description": "Trang 404 theo Figma 404 section (illustration): chữ trái, hình mây có kính lúp bên phải, Go back, Take me home.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/input-group"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#not-found-12",
+      "files": [
+        {
+          "path": "registry/healing/blocks/not-found-12/page.tsx",
+          "type": "registry:page",
+          "target": "app/not-found.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/not-found-12/components/not-found-media.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/not-found-12/components/screen-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/not-found-12/components/desktop-dashboard.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "not-found-13",
+      "type": "registry:block",
+      "title": "404 13",
+      "description": "Trang 404 theo Figma 404 section (screen-mockup): chữ trái, màn hình dashboard tràn mép phải, Go back, Go home.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/input-group"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#not-found-13",
+      "files": [
+        {
+          "path": "registry/healing/blocks/not-found-13/page.tsx",
+          "type": "registry:page",
+          "target": "app/not-found.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/not-found-13/components/not-found-media.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/not-found-13/components/screen-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/not-found-13/components/desktop-dashboard.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "not-found-14",
+      "type": "registry:block",
+      "title": "404 14",
+      "description": "Trang 404 theo Figma 404 section (under-maintenance): chữ trái, hình nét chữ 404, ô tìm.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/input-group"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#not-found-14",
+      "files": [
+        {
+          "path": "registry/healing/blocks/not-found-14/page.tsx",
+          "type": "registry:page",
+          "target": "app/not-found.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/not-found-14/components/not-found-media.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/not-found-14/components/screen-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/not-found-14/components/desktop-dashboard.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "not-found-01",
       "type": "registry:block",
       "title": "404 01",

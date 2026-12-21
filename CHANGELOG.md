@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 21/12/2026
 
+- **Blocks**: `not-found-12` đến `not-found-14` (404 section illustration, screen-mockup, under-maintenance: hình mây có kính lúp, màn hình dashboard tràn mép phải, hình nét chữ 404 kèm ô tìm). Component `NotFoundMedia`; 404 section đủ 14 type
 - **Blocks**: `not-found-07` đến `not-found-11` (404 section split-image-01 đến 05: chữ trái ảnh phải; icon trên vòng tròn đồng tâm kèm ô tìm, hai nút, tiêu đề dài kèm ô tìm, Badge kèm hai nút, ô tìm kèm link gợi ý). Component `NotFoundSplit` chung, prop `image` thay ô ảnh
 - **Blocks**: `not-found-03` đến `not-found-06` (404 section simple-03 đến 06: icon trên lưới nền mờ, 3 thẻ gợi ý, hình chữ 404 kèm ô tìm, Badge kèm danh sách link). Component `NotFoundCenter` chung (variant icon, cards, search, list)
 - **Blocks**: `header-03` đến `header-07` (Header section đủ 3 alignment x 5 actions: chỉ chữ, hai nút, Tabs, ô email, ô tìm; mỗi block ba alignment center, left, space-between, hai theme). Component `HeaderSection` chung có prop `alignment`, `actions`, `action`

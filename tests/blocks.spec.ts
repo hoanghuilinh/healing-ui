@@ -4205,6 +4205,45 @@ test("block not-found-07 đến 11: chữ trái ảnh phải (desktop), ảnh d�
   }
 })
 
+test("block not-found-12 đến 14: hình minh hoạ bên phải (desktop) hoặc trên chữ (mobile), màn hình tràn mép phải", async ({
+  page,
+}) => {
+  for (const [name, search] of [
+    ["not-found-12", false],
+    ["not-found-13", false],
+    ["not-found-14", true],
+  ] as const) {
+    await page.setViewportSize({ width: 1440, height: 960 })
+    await page.goto(`/view/${name}`)
+    await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1)
+    await expect(page.getByRole("search")).toHaveCount(search ? 1 : 0)
+    await expect(page.getByRole("button", { name: "Go back" })).toHaveCount(
+      search ? 0 : 1
+    )
+    const h1 = await page.getByRole("heading", { level: 1 }).boundingBox()
+    if (name === "not-found-13") {
+      const screen = await page
+        .locator('[data-slot="screen-mockup"] > div')
+        .boundingBox()
+      expect(screen!.x).toBeGreaterThan(h1!.x + 500)
+      expect(screen!.x + screen!.width).toBeGreaterThan(1440)
+    } else {
+      const art = page
+        .locator('svg[viewBox="0 0 480 350"], svg[viewBox="0 0 514 164"]')
+        .filter({ visible: true })
+      await expect(art).toHaveCount(1)
+      const box = await art.boundingBox()
+      expect(box!.x).toBeGreaterThan(h1!.x + 500)
+      expect(Math.round(box!.width)).toBe(name === "not-found-12" ? 480 : 514)
+      await page.setViewportSize({ width: 393, height: 900 })
+      const m = await art.boundingBox()
+      const mh1 = await page.getByRole("heading", { level: 1 }).boundingBox()
+      expect(Math.round(m!.width)).toBe(name === "not-found-12" ? 152 : 280)
+      expect(m!.y).toBeLessThan(mh1!.y)
+    }
+  }
+})
+
 test("block faq-02: mục đang mở có nền, mục đóng không nền", async ({
   page,
 }) => {

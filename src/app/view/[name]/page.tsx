@@ -239,6 +239,9 @@ import NotFound08 from "@/registry/healing/blocks/not-found-08/page"
 import NotFound09 from "@/registry/healing/blocks/not-found-09/page"
 import NotFound10 from "@/registry/healing/blocks/not-found-10/page"
 import NotFound11 from "@/registry/healing/blocks/not-found-11/page"
+import NotFound12 from "@/registry/healing/blocks/not-found-12/page"
+import NotFound13 from "@/registry/healing/blocks/not-found-13/page"
+import NotFound14 from "@/registry/healing/blocks/not-found-14/page"
 import AppShell01 from "@/registry/healing/blocks/app-shell-01/page"
 import Dashboard01 from "@/registry/healing/blocks/dashboard-01/page"
 import EmailVerification01 from "@/registry/healing/blocks/email-verification-01/page"
@@ -494,6 +497,9 @@ const BLOCK_PAGES: Record<string, React.ComponentType> = {
   "not-found-09": NotFound09,
   "not-found-10": NotFound10,
   "not-found-11": NotFound11,
+  "not-found-12": NotFound12,
+  "not-found-13": NotFound13,
+  "not-found-14": NotFound14,
   "app-shell-01": AppShell01,
   "settings-01": Settings01,
   "dashboard-01": Dashboard01,
