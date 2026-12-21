@@ -1982,5 +1982,21 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "category": "Media",
     "group": "components",
     "hasPage": false
+  },
+  {
+    "name": "Wheel picker",
+    "slug": "wheel-picker",
+    "aliases": [
+      "Picker",
+      "Scroll picker"
+    ],
+    "keywords": [
+      "bộ chọn cuộn",
+      "chọn giờ iOS",
+      "picker wheel"
+    ],
+    "category": "Forms",
+    "group": "components",
+    "hasPage": true
   }
 ]

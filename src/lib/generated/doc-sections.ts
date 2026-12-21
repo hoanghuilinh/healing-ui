@@ -8204,5 +8204,77 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "href": "/docs/components/tree-view",
     "id": "multiple",
     "title": "Chọn nhiều"
+  },
+  {
+    "page": "Wheel picker",
+    "href": "/docs/components/wheel-picker",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Wheel picker",
+    "href": "/docs/components/wheel-picker",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Wheel picker",
+    "href": "/docs/components/wheel-picker",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Wheel picker",
+    "href": "/docs/components/wheel-picker",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Wheel picker",
+    "href": "/docs/components/wheel-picker",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Wheel picker",
+    "href": "/docs/components/wheel-picker",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Wheel picker",
+    "href": "/docs/components/wheel-picker",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Wheel picker",
+    "href": "/docs/components/wheel-picker",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Wheel picker",
+    "href": "/docs/components/wheel-picker",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Wheel picker",
+    "href": "/docs/components/wheel-picker",
+    "id": "time",
+    "title": "Giờ 12h"
+  },
+  {
+    "page": "Wheel picker",
+    "href": "/docs/components/wheel-picker",
+    "id": "date",
+    "title": "Ngày"
+  },
+  {
+    "page": "Wheel picker",
+    "href": "/docs/components/wheel-picker",
+    "id": "duration",
+    "title": "Khoảng thời gian"
   }
 ]

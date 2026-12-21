@@ -1544,6 +1544,23 @@
       ]
     },
     {
+      "name": "wheel-picker",
+      "type": "registry:ui",
+      "title": "Wheel picker",
+      "description": "Bộ chọn kiểu bánh xe iOS: WheelPicker, WheelPickerColumn (spinbutton: options, value, align), WheelPickerLabel.",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/wheel-picker",
+      "files": [
+        {
+          "path": "registry/healing/ui/wheel-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "assistant-message",
       "type": "registry:ui",
       "title": "Assistant message",

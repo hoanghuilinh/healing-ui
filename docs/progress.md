@@ -4,10 +4,11 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 
 ## Đang chạy
 
-- Đang gộp chuỗi PR: #118 đến #258 đã merge; #259 Assistant message gộp main, chờ CI.
+- Đang gộp chuỗi PR: #118 đến #259 đã merge; #260 Wheel picker gộp main, chờ CI.
 
 ## Chuỗi đã xong
 
+- 17/12/2026: #259 Assistant message Aligned.
 - 17/12/2026: #258 Prompt input Aligned.
 - 17/12/2026: #257 Search bar Aligned.
 - 17/12/2026: #256 FAB Aligned.

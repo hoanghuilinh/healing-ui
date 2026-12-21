@@ -574,3 +574,7 @@ export const ASSISTANT_MESSAGE_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ["<MessageBranch><MessageBranchSelector>", "<AssistantMessageBranch current count>", "chỉ thanh chuyển ‹ 1/3 ›"],
   ["<Conversation>", "<AssistantConversation>", "role log"],
 ]
+
+export const WHEEL_PICKER_SHADCN_MAP: readonly ShadcnMapRow[] = [
+  ["(không có)", "<WheelPicker><WheelPickerColumn options value align /></WheelPicker>", "bộ chọn bánh xe iOS theo Figma"],
+]
