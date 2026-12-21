@@ -24,7 +24,15 @@ export const BLOCKS: readonly Block[] = [
     description: "Trang đăng nhập đơn giản: logo, tab Sign up · Log in, email, mật khẩu, ghi nhớ, quên mật khẩu, đăng nhập Google, GitHub.",
     category: "authentication",
     figma: "1267:132039",
-    files: ["registry/healing/blocks/log-in-01/page.tsx", "registry/healing/blocks/log-in-01/components/log-in-form.tsx"],
+    files: ["registry/healing/blocks/log-in-01/page.tsx", "registry/healing/blocks/log-in-01/components/auth-form.tsx"],
+  },
+  {
+    name: "sign-up-01",
+    title: "Sign up 01",
+    description: "Trang đăng ký đơn giản: tên, email, mật khẩu có điều kiện, đăng ký Google, GitHub. Cùng form với Log in 01, mở sẵn tab Sign up.",
+    category: "authentication",
+    figma: "1277:1029",
+    files: ["registry/healing/blocks/sign-up-01/page.tsx", "registry/healing/blocks/log-in-01/components/auth-form.tsx"],
   },
   {
     name: "forgot-password-01",

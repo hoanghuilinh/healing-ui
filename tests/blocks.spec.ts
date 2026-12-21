@@ -15,8 +15,8 @@ test("blocks: khung xem đổi bề ngang iframe, tab Mã hiện mã từng file
 
   await viewer.getByRole("tab", { name: "Mã" }).click()
   await expect(viewer.getByRole("tabpanel").locator("pre").first()).toContainText("export default function Page()")
-  await viewer.getByRole("button", { name: "components/log-in-form.tsx" }).click()
-  await expect(viewer.getByRole("tabpanel").locator("pre").first()).toContainText("export function LogInForm")
+  await viewer.getByRole("button", { name: "components/auth-form.tsx" }).click()
+  await expect(viewer.getByRole("tabpanel").locator("pre").first()).toContainText("export function AuthForm")
   await expect(viewer.getByText("shadcn@latest add @healing/log-in-01")).toBeVisible()
 })
 
@@ -93,4 +93,18 @@ test("block email-verification-01: 3 bước, Input OTP 4 ô, lỗi khi thiếu 
   await page.getByRole("button", { name: "Verify email" }).click()
   await expect(h1).toHaveText("Email verified")
   await expect(page.getByRole("link", { name: "Continue" })).toBeVisible()
+})
+
+test("block sign-up-01: mở sẵn tab Sign up, điều kiện mật khẩu đổi theo chữ gõ", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 960 })
+  await page.goto("/view/sign-up-01")
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Create an account")
+  await expect(page.getByRole("tab", { name: "Sign up" })).toHaveAttribute("aria-selected", "true")
+  const rules = page.locator("[data-slot=requirement-item]:visible")
+  await expect(rules).toHaveCount(2)
+  await expect(rules.nth(0)).toHaveAttribute("data-status", "pending")
+  await page.locator("input[name=password]:visible").fill("healing!")
+  await expect(rules.nth(0)).toHaveAttribute("data-status", "met")
+  await expect(rules.nth(1)).toHaveAttribute("data-status", "met")
+  expect(Math.round((await page.getByRole("button", { name: "Get started" }).boundingBox())!.width)).toBe(360)
 })

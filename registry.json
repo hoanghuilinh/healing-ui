@@ -1544,6 +1544,40 @@
       ]
     },
     {
+      "name": "sign-up-01",
+      "type": "registry:block",
+      "title": "Sign up 01",
+      "description": "Trang đăng ký theo Figma Sign up page (simple): tên, email, mật khẩu có điều kiện, Google, GitHub; dùng chung form với log-in-01.",
+      "dependencies": [
+        "@healing-icons/react"
+      ],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/checkbox",
+        "@healing/field",
+        "@healing/input",
+        "@healing/link",
+        "@healing/password-input",
+        "@healing/requirement-list",
+        "@healing/social-button",
+        "@healing/tabs"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#sign-up-01",
+      "files": [
+        {
+          "path": "registry/healing/blocks/sign-up-01/page.tsx",
+          "type": "registry:page",
+          "target": "app/signup/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/log-in-01/components/auth-form.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "email-verification-01",
       "type": "registry:block",
       "title": "Email verification 01",
@@ -1622,6 +1656,7 @@
         "@healing/input",
         "@healing/link",
         "@healing/password-input",
+        "@healing/requirement-list",
         "@healing/social-button",
         "@healing/tabs"
       ],
@@ -1633,7 +1668,7 @@
           "target": "app/login/page.tsx"
         },
         {
-          "path": "registry/healing/blocks/log-in-01/components/log-in-form.tsx",
+          "path": "registry/healing/blocks/log-in-01/components/auth-form.tsx",
           "type": "registry:component"
         }
       ]

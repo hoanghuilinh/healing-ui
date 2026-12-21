@@ -8,9 +8,9 @@ import type { Block } from "@/lib/blocks"
 // Đọc mã các file của block lúc build (trang tĩnh) rồi đưa cho BlockViewer. Đường dẫn import giữ như registry
 // (@/registry/healing/...); shadcn CLI đổi theo components.json của dự án khi cài.
 export function BlockDisplay({ block }: { block: Block }) {
-  const prefix = `registry/healing/blocks/${block.name}/`
+  // Hiện đường dẫn trong block (page.tsx, components/…), kể cả file dùng chung từ block khác.
   const files = block.files.map((path) => ({
-    path: path.startsWith(prefix) ? path.slice(prefix.length) : path,
+    path: path.replace(/^registry\/healing\/blocks\/[^/]+\//, ""),
     code: readFileSync(join(process.cwd(), path), "utf8"),
   }))
   return <BlockViewer block={block} files={files} install={<PackageCommand command={`shadcn@latest add @healing/${block.name}`} />} />
