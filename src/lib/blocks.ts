@@ -37,6 +37,17 @@ export const BLOCKS: readonly Block[] = [
       "registry/healing/blocks/forgot-password-01/components/forgot-password-flow.tsx",
     ],
   },
+  {
+    name: "email-verification-01",
+    title: "Email verification 01",
+    description: "Luồng xác minh email 3 bước: kiểm tra hộp thư, nhập mã 4 số (Input OTP), đã xác minh. Mở thẳng bước: ?step=2.",
+    category: "authentication",
+    figma: "1269:2058",
+    files: [
+      "registry/healing/blocks/email-verification-01/page.tsx",
+      "registry/healing/blocks/email-verification-01/components/email-verification-flow.tsx",
+    ],
+  },
 ]
 
 /** Trang xem riêng của mọi block (test a11y, ảnh chụp). */

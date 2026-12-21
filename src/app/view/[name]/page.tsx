@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 
 import { BLOCKS } from "@/lib/blocks"
+import EmailVerification01 from "@/registry/healing/blocks/email-verification-01/page"
 import ForgotPassword01 from "@/registry/healing/blocks/forgot-password-01/page"
 import LogIn01 from "@/registry/healing/blocks/log-in-01/page"
 
@@ -9,6 +10,7 @@ import LogIn01 from "@/registry/healing/blocks/log-in-01/page"
 const BLOCK_PAGES: Record<string, React.ComponentType> = {
   "log-in-01": LogIn01,
   "forgot-password-01": ForgotPassword01,
+  "email-verification-01": EmailVerification01,
 }
 
 export const dynamicParams = false

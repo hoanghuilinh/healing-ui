@@ -93,6 +93,7 @@ Bản đầu 11/12/2026: rà Variables (16 collection, đọc bằng Plugin API)
 | 85 | Carousel image 1253:237 (set cũ) | Set cũ vẽ lại Carousel với ảnh và chấm framed; size lg đặt mũi tên cách mép 20, còn set Carousel mới 17010:24574 đặt 16 | Dev tra Carousel image sẽ đo lề mũi tên lg khác set mới; hai set cho một component | Đánh dấu set Archive, dùng Carousel với CarouselIndicators framed; hoặc đổi lề lg về 16 | Thấp | Chờ Linh (archive) |
 | 86 | Select menu 14500:40322 | Khung content bo radius-md (8), còn menu của Select state=open và SelectContent bo radius-lg (10) | Inline select, Compact select mở menu bo khác Select | Gắn radius-lg | Thấp | Đã sửa (CS-123) |
 | 87 | Nav item (vertical) 14402:182579 (style icon-active, state hover) | Rê chuột không đổi gì: khung icon trong suốt như state default (style full-active có nền bg-primary_hover) | Người dùng không thấy phản hồi khi rê chuột trên rail nền xám | Tô khung icon bg-primary_hover ở state hover (code đã làm) | Thấp | Đã sửa (CS-145) |
+| 88 | Email verification page 1269:2058 (step-3-success) | Màn "Email verified" vẫn có dòng "Didn’t receive the email? Click to resend" | Đã xác minh thì không còn gì để gửi lại; dev chép nguyên sẽ để thừa một hành động | Bỏ dòng Row trong step-3-success (cả desktop, mobile). Code block email-verification-01 đã bỏ (CS-168) | Thấp | Chờ Linh |
 
 ## Ghi chú không cần sửa Figma (để code xử lý)
 
