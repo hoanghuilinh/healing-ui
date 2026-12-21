@@ -4,10 +4,11 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 
 ## Đang chạy
 
-- Đang gộp chuỗi PR: #118 đến #230 đã merge; #231 Menu slot lên Stable; menu cao tối đa 320 gộp main, chờ CI.
+- Đang gộp chuỗi PR: #118 đến #231 đã merge; #232 Menu gộp main, chờ CI.
 
 ## Chuỗi đã xong
 
+- 17/12/2026: #231 Menu slot lên Stable; menu cao tối đa 320 Aligned.
 - 17/12/2026: #230 Menu: thêm MenuHeader (Menu header).
 - 17/12/2026: #229 Select menu lên Stable (SelectContent) Aligned.
 - 17/12/2026: #228 Slider field lên Stable Aligned.

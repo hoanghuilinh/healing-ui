@@ -33,3 +33,7 @@ Thêm `MenuHeader` (Figma Menu header type header, avatar-group): title, descrip
 ## Menu slot (17/12/2026)
 
 Menu slot 15475:18127 là bề mặt menu nổi: trong code là khung `MenuContent` (xuất `MENU_CONTENT_CLASS` cho menu tuỳ biến như Context menu). Bo, viền, bóng, rộng đã so cùng Menu. Thêm theo description Figma: cao tối đa 320 rồi cuộn (trước chỉ giới hạn theo màn hình). showSearch dùng Combobox. Stable, Claude tự duyệt theo A13; Figma CS-125.
+
+## MenuAccountItem (17/12/2026)
+
+Thêm `MenuAccountItem` (Figma Dropdown account list item 12471:593498): menuitemradio trong MenuRadioGroup; avatar 40, tên Text sm Semibold, email text-tertiary, vòng radio 16 góc trên phải; đệm ngoài 6 ngang 2 dọc, trong 8, bo sm, cách nhau 6; cao 60. Đã chọn: vòng brand-control và chấm trắng như Radio (Figma chỉ có chưa chọn). Stable, Claude tự duyệt theo A13: https://claude.ai/artifact/RCwXhWKnLQ19QEApsUeBmV. Figma CS-126.

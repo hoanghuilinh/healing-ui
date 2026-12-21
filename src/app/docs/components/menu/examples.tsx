@@ -20,6 +20,7 @@ import { Button } from "@/registry/healing/ui/button"
 import { IconButton } from "@/registry/healing/ui/icon-button"
 import {
   Menu,
+  MenuAccountItem,
   MenuCheckboxItem,
   MenuContent,
   MenuGroup,
@@ -267,6 +268,45 @@ export function HeaderExample() {
           <MenuItem>
             <UserSettingsIcon />
             Cài đặt nhóm
+          </MenuItem>
+        </MenuContent>
+      </Menu>
+    </div>
+  )
+}
+
+const ACCOUNTS = [
+  { id: "linh", name: "Hoàng Linh", email: "linh@healing.studio", img: "/examples/avatar-1.svg", initials: "HL" },
+  { id: "studio", name: "Healing Studio", email: "team@healing.studio", img: "/examples/avatar-2.svg", initials: "HS" },
+]
+
+export function AccountExample() {
+  const [account, setAccount] = React.useState("linh")
+  return (
+    <div className="flex">
+      <Menu>
+        <MenuTrigger render={<Button hierarchy="secondary" iconTrailing={<ChevronDownIcon />} />}>Đổi tài khoản</MenuTrigger>
+        <MenuContent className="w-62">
+          <MenuRadioGroup value={account} onValueChange={setAccount}>
+            {ACCOUNTS.map((a) => (
+              <MenuAccountItem
+                key={a.id}
+                value={a.id}
+                avatar={
+                  <Avatar size="lg" shape="rounded">
+                    <AvatarImage src={a.img} alt="" />
+                    <AvatarFallback>{a.initials}</AvatarFallback>
+                  </Avatar>
+                }
+                name={a.name}
+                email={a.email}
+              />
+            ))}
+          </MenuRadioGroup>
+          <MenuSeparator />
+          <MenuItem>
+            <ExitDoorIcon />
+            Đăng xuất
           </MenuItem>
         </MenuContent>
       </Menu>
