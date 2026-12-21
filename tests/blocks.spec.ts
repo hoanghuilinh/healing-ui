@@ -4294,6 +4294,50 @@ test("block log-in-05 đến 08: cột 360 cao đúng Figma, thanh trên log-in-
   await expect(page.getByRole("button", { name: "Get started" })).toBeVisible()
 })
 
+test("block log-in-09 đến 13: cột form đúng vị trí Figma, dưới 1024 chỉ còn form", async ({
+  page,
+}) => {
+  const col = page.locator('[class*="max-w-[360px]"]').first()
+  // [tên, desktop: trái, đỉnh, cao] theo Figma Log in page split-*; mobile: đỉnh 48, cao 590.
+  const cases: [string, number, number, number][] = [
+    ["log-in-09", 180, 134, 596],
+    ["log-in-10", 900, 210, 540],
+    ["log-in-11", 180, 210, 540],
+    ["log-in-12", 180, 210, 540],
+    ["log-in-13", 180, 182, 596],
+  ]
+  for (const [name, left, top, h] of cases) {
+    await page.setViewportSize({ width: 1440, height: 960 })
+    await page.goto(`/view/${name}`)
+    let box = (await col.boundingBox())!
+    expect([
+      name,
+      Math.round(box.x),
+      Math.round(box.y),
+      Math.round(box.height),
+    ]).toEqual([name, left, top, h])
+    await expect(page.getByText("© Healing UI 2077").first()).toBeVisible()
+    await page.setViewportSize({ width: 393, height: 812 })
+    box = (await col.boundingBox())!
+    expect([name, Math.round(box.y), Math.round(box.height)]).toEqual([
+      name,
+      48,
+      590,
+    ])
+    await expect(page.getByText("© Healing UI 2077").first()).toBeHidden()
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth)
+    ).toBe(393)
+  }
+  // log-in-11: nút Next đổi trích dẫn, thông báo qua aria-live.
+  await page.setViewportSize({ width: 1440, height: 960 })
+  await page.goto("/view/log-in-11")
+  await page.getByRole("button", { name: "Next testimonial" }).click()
+  await expect(page.locator("[aria-live=polite]")).toContainText(
+    "Testimonial 2 of 3"
+  )
+})
+
 test("block faq-02: mục đang mở có nền, mục đóng không nền", async ({
   page,
 }) => {

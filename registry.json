@@ -2711,6 +2711,206 @@
       ]
     },
     {
+      "name": "log-in-09",
+      "type": "registry:block",
+      "title": "Log in 09",
+      "description": "Trang đăng nhập theo Figma Log in page (split-image): form và ảnh bên phải.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/avatar",
+        "@healing/button",
+        "@healing/checkbox",
+        "@healing/field",
+        "@healing/input",
+        "@healing/link",
+        "@healing/password-input",
+        "@healing/rating",
+        "@healing/social-button"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#log-in-09",
+      "files": [
+        {
+          "path": "registry/healing/blocks/log-in-09/page.tsx",
+          "type": "registry:page",
+          "target": "app/login/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/log-in-09/components/login-split.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/log-in-02/components/login-form.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/cta-20/components/quote-image.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "log-in-10",
+      "type": "registry:block",
+      "title": "Log in 10",
+      "description": "Trang đăng nhập theo Figma Log in page (split-quote): form và trích dẫn trên nền xám bên trái.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/avatar",
+        "@healing/button",
+        "@healing/checkbox",
+        "@healing/field",
+        "@healing/input",
+        "@healing/link",
+        "@healing/password-input",
+        "@healing/rating",
+        "@healing/social-button"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#log-in-10",
+      "files": [
+        {
+          "path": "registry/healing/blocks/log-in-10/page.tsx",
+          "type": "registry:page",
+          "target": "app/login/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/log-in-09/components/login-split.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/log-in-02/components/login-form.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/cta-20/components/quote-image.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "log-in-11",
+      "type": "registry:block",
+      "title": "Log in 11",
+      "description": "Trang đăng nhập theo Figma Log in page (split-quote-image-01): form và ảnh bo trái có trích dẫn chữ trắng.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/avatar",
+        "@healing/button",
+        "@healing/checkbox",
+        "@healing/field",
+        "@healing/input",
+        "@healing/link",
+        "@healing/password-input",
+        "@healing/rating",
+        "@healing/social-button"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#log-in-11",
+      "files": [
+        {
+          "path": "registry/healing/blocks/log-in-11/page.tsx",
+          "type": "registry:page",
+          "target": "app/login/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/log-in-09/components/login-split.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/log-in-02/components/login-form.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/cta-20/components/quote-image.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "log-in-12",
+      "type": "registry:block",
+      "title": "Log in 12",
+      "description": "Trang đăng nhập theo Figma Log in page (split-quote-image-02): form và ảnh có thẻ trích dẫn nổi.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/avatar",
+        "@healing/button",
+        "@healing/checkbox",
+        "@healing/field",
+        "@healing/input",
+        "@healing/link",
+        "@healing/password-input",
+        "@healing/rating",
+        "@healing/social-button"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#log-in-12",
+      "files": [
+        {
+          "path": "registry/healing/blocks/log-in-12/page.tsx",
+          "type": "registry:page",
+          "target": "app/login/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/log-in-09/components/login-split.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/log-in-02/components/login-form.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/cta-20/components/quote-image.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "log-in-13",
+      "type": "registry:block",
+      "title": "Log in 13",
+      "description": "Trang đăng nhập theo Figma Log in page (split-quote-image-03): form và ảnh bo 20 có khung trích dẫn sát đáy.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/avatar",
+        "@healing/button",
+        "@healing/checkbox",
+        "@healing/field",
+        "@healing/input",
+        "@healing/link",
+        "@healing/password-input",
+        "@healing/rating",
+        "@healing/social-button"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#log-in-13",
+      "files": [
+        {
+          "path": "registry/healing/blocks/log-in-13/page.tsx",
+          "type": "registry:page",
+          "target": "app/login/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/log-in-09/components/login-split.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/log-in-02/components/login-form.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/cta-20/components/quote-image.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "log-in-03",
       "type": "registry:block",
       "title": "Log in 03",
