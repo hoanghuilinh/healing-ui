@@ -11,7 +11,7 @@ test("date picker: cỡ lịch nổi như Figma", async ({ page }) => {
   const triggers = page.locator('[data-slot="date-picker-trigger"]')
   const content = page.locator('[data-slot="date-picker-content"]')
   await expect(triggers.first()).toHaveText("Select date")
-  await expect(triggers.first()).toHaveCSS("height", "36px")
+  await expect(triggers.first()).toHaveCSS("height", "32px")
 
   await triggers.first().click()
   await expect(content).toBeVisible()

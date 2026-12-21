@@ -23,7 +23,7 @@ const PROPS = [
     "Date, hoặc { from, to } khi range; đổi khi bấm Apply",
     "",
   ],
-  ["size", "cỡ nút mở: xs 32 · sm 36 · md 40", "sm"],
+  ["size", "cỡ nút mở: xs 32 · sm 36 · md 40", "xs"],
   ["placeholder", "chữ khi chưa chọn", '"Select date" · "Select dates"'],
   [
     "presets",

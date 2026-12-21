@@ -11,7 +11,7 @@ Claude tự duyệt theo A13 (21/12/2026). Nguồn: Figma Date picker dropdown 1
 | (không có) | type available-times | (chưa làm) | |
 | `selected`, `onSelect` | state placeholder · filled | `value`, `defaultValue`, `onValueChange` | Đổi khi Apply; chữ nút "Oct 8, 2026 – Oct 14, 2026" |
 | Button variant outline | Button secondary, icon calendar | Button secondary, `iconLeading` CalendarIcon | |
-| (không có) | size xs · sm · md | `size` mặc định sm | |
+| (không có) | size xs · sm · md | `size` mặc định xs như Figma | |
 | (không có) | Date input sm trong chân | Input sm, MM/DD/YYYY | Date input theo đoạn sau |
 | PopoverContent align start | menu căn mép phải nút | `align="end"` | |
 | (không có) | modal 1547:269867 · sheet 19029:15585 | (chưa làm) | Cùng component, khung khác |

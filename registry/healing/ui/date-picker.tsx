@@ -152,7 +152,7 @@ function DateText({
 }
 
 type DatePickerBaseProps = {
-  /** Cỡ nút mở: xs 32 · sm 36 (mặc định) · md 40, như Button. */
+  /** Cỡ nút mở: xs 32 (mặc định, như Figma) · sm 36 · md 40, như Button. */
   size?: "xs" | "sm" | "md"
   placeholder?: string
   /** Ngày không chọn được (truyền xuống Calendar). */
@@ -191,7 +191,7 @@ type DatePickerProps = DatePickerSingleProps | DatePickerRangeProps
 function DatePicker(props: DatePickerProps) {
   const {
     mode = "single",
-    size = "sm",
+    size = "xs",
     placeholder,
     isDateDisabled,
     disabled,
