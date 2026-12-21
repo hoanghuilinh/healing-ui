@@ -1,0 +1,34 @@
+{
+ "component": "Reaction picker",
+ "figmaSet": "18387:3930",
+ "hoverSelector": "[data-review-hover]",
+ "rows": [
+  {
+   "id": "picker",
+   "label": "Reaction picker mặc định (6 cảm xúc và nút +)",
+   "note": "Khung, khe, ô 40 khớp; Figma dùng emoji, code dùng icon @healing-icons (luật icon của dự án).",
+   "variants": [
+    {}
+   ]
+  },
+  {
+   "id": "items",
+   "label": ".Reaction picker item: default, hover, focused, selected",
+   "note": "Khớp ô 40, hover, selected. focused: Figma có hiệu ứng nhưng gần như không thấy ở ảnh; code giữ vòng focus-ring rõ như mọi nút (WCAG 2.4.7). Icon đã chọn tô fg-brand-primary vì icon không có màu riêng như emoji.",
+   "variants": [
+    {
+     "state": "default"
+    },
+    {
+     "state": "hover"
+    },
+    {
+     "state": "focused"
+    },
+    {
+     "state": "selected"
+    }
+   ]
+  }
+ ]
+}

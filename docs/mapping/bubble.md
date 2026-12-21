@@ -24,9 +24,11 @@
 | (khung chuỗi tin) | `BubbleGroup` | Thêm trong code, đề xuất Figma có frame mẫu |
 | Reaction button | `BubbleReaction` | `selected` (aria-pressed), `count`, `accessibleLabel` |
 | (hàng cảm xúc) | `BubbleReactions` | Đè mép dưới 8 px qua prop `reactions` |
+| Reaction picker | `BubbleReactionPicker` | role toolbar; `onAddReaction` bật nút + (showAddButton) |
+| .Reaction picker item `state` | `BubbleReactionPickerItem` | `selected` (aria-pressed); hover, focused là trạng thái thật |
 
 ## Khác shadcn và bảng mapping
 
 - Bảng mapping cũ ghi `BubbleContent`; bỏ vì nội dung là children, thêm phần con không giúp gì.
 - Reaction button không tách file riêng: chỉ dùng trong Bubble, đặt tên `BubbleReaction` cho dễ tìm.
-- Reaction picker (18387:3930) chưa làm: cần Popover với lưới cảm xúc, để việc sau.
+- Reaction picker (18387:3930) là `BubbleReactionPicker` (Base UI Toolbar): đo cao 48, đệm 4, khe 2, ô 40, icon 24, rộng 300 với 6 ô và nút +. Vị trí nổi do nơi dùng quyết (Popover, Mobile context menu). Stable, trang so https://claude.ai/artifact/1PjZMJzW3S9GFVKrxUcQZ6.
