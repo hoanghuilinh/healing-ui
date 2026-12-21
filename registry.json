@@ -4430,6 +4430,85 @@
       ]
     },
     {
+      "name": "footer-06",
+      "type": "registry:block",
+      "title": "Footer 06",
+      "description": "Chân trang theo Figma Footer (large-02): logo, mô tả, huy hiệu đánh giá, 5 cột liên kết, mạng xã hội; theme default, brand.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/social-button"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#footer-06",
+      "files": [
+        {
+          "path": "registry/healing/blocks/footer-06/page.tsx",
+          "type": "registry:page",
+          "target": "app/footer-06/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/footer-06/components/footer-ratings.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/footer-06/components/footer-wreath.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "footer-07",
+      "type": "registry:block",
+      "title": "Footer 07",
+      "description": "Chân trang theo Figma Footer (large-03): 5 cột liên kết, nút tải app, logo, bản quyền; theme default, brand.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/social-button"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#footer-07",
+      "files": [
+        {
+          "path": "registry/healing/blocks/footer-07/page.tsx",
+          "type": "registry:page",
+          "target": "app/footer-07/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/footer-07/components/footer-app-links.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "footer-08",
+      "type": "registry:block",
+      "title": "Footer 08",
+      "description": "Chân trang theo Figma Footer (large-04): logo, mô tả, huy hiệu khách hàng, 2 cột liên kết, đăng ký bản tin; theme default, brand.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/avatar",
+        "@healing/avatar-group",
+        "@healing/button",
+        "@healing/input"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#footer-08",
+      "files": [
+        {
+          "path": "registry/healing/blocks/footer-08/page.tsx",
+          "type": "registry:page",
+          "target": "app/footer-08/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/footer-08/components/footer-newsletter-columns.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "features-01",
       "type": "registry:block",
       "title": "Features 01",

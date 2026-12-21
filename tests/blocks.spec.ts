@@ -3407,6 +3407,66 @@ test("block footer-05: ô email có nhãn, gửi báo trạng thái", async ({
   await expect(footer.getByRole("status")).toHaveText("Thanks for subscribing.")
 })
 
+test("block footer-06 đến 08: chiều cao Figma desktop và mobile", async ({
+  page,
+}) => {
+  const cases: [string, number[], number[]][] = [
+    ["footer-06", [444, 444], [940, 940]],
+    ["footer-07", [452, 452], [836, 836]],
+    // Bản brand ẩn huy hiệu khách hàng như Figma nên mobile thấp hơn 60.
+    ["footer-08", [444, 444], [844, 784]],
+  ]
+  for (const [name, desk, mob] of cases) {
+    expect(await footerHeights(page, name, 1440)).toEqual(desk)
+    expect(await footerHeights(page, name, 393)).toEqual(mob)
+  }
+})
+
+test("block footer-06: huy hiệu đánh giá có tên, 5 cột liên kết", async ({
+  page,
+}) => {
+  await page.goto("/view/footer-06")
+  const footer = page.locator("footer").first()
+  await expect(
+    footer.getByRole("img", { name: "Rated 5 out of 5" })
+  ).toBeVisible()
+  await expect(
+    footer
+      .getByRole("navigation", { name: "Footer", exact: true })
+      .getByRole("heading", { level: 2 })
+  ).toHaveCount(5)
+})
+
+test("block footer-07: hai nút tải app có tên, mobile lên đầu", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 393, height: 852 })
+  await page.goto("/view/footer-07")
+  const footer = page.locator("footer").first()
+  const store = footer.getByRole("link", { name: "Download on the App Store" })
+  await expect(store).toBeVisible()
+  await expect(
+    footer.getByRole("link", { name: "Get it on Google Play" })
+  ).toBeVisible()
+  const nav = footer.getByRole("navigation", { name: "Footer", exact: true })
+  expect((await store.boundingBox())!.y).toBeLessThan(
+    (await nav.boundingBox())!.y
+  )
+})
+
+test("block footer-08: ô bản tin có nhãn, gửi báo trạng thái", async ({
+  page,
+}) => {
+  await page.goto("/view/footer-08")
+  const footer = page.locator("footer").first()
+  await footer.getByLabel("Stay up to date").fill("hi@example.com")
+  await footer.getByRole("button", { name: "Subscribe" }).click()
+  await expect(footer.getByRole("status")).toHaveText("Thanks for subscribing.")
+  await expect(
+    footer.getByRole("link", { name: /Join 2,000\+ companies/ })
+  ).toBeVisible()
+})
+
 test("block faq-02: mục đang mở có nền, mục đóng không nền", async ({
   page,
 }) => {
