@@ -3036,6 +3036,30 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "pricing-04",
+      "type": "registry:block",
+      "title": "Pricing 04",
+      "description": "Section bảng giá theo Figma Pricing section (featured-cards-01): chữ bên trái, hai thẻ gói có Featured icon bên phải.",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/featured-icon"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#pricing-04",
+      "files": [
+        {
+          "path": "registry/healing/blocks/pricing-04/page.tsx",
+          "type": "registry:page",
+          "target": "app/pricing-04/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/pricing-04/components/pricing-featured.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }
