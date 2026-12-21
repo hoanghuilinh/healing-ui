@@ -10268,6 +10268,76 @@
       ]
     },
     {
+      "name": "hero-34",
+      "type": "registry:block",
+      "title": "Hero 34",
+      "description": "Hero đầu trang theo Figma Hero header section (split-form-01): chữ trái có đánh giá, thẻ đăng ký nền xám bên phải có mũi tên vẽ tay.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/avatar",
+        "@healing/avatar-group",
+        "@healing/button",
+        "@healing/field",
+        "@healing/input",
+        "@healing/link",
+        "@healing/rating",
+        "@healing/social-button"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#hero-34",
+      "files": [
+        {
+          "path": "registry/healing/blocks/hero-34/page.tsx",
+          "type": "registry:page",
+          "target": "app/hero-34/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/hero-34/components/hero-split-form.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-07/components/hero-pattern.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "hero-35",
+      "type": "registry:block",
+      "title": "Hero 35",
+      "description": "Hero đầu trang theo Figma Hero header section (split-form-02): chữ trái có ba dòng check, thẻ đăng ký trong khung bo tròn bên phải.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/avatar",
+        "@healing/avatar-group",
+        "@healing/button",
+        "@healing/field",
+        "@healing/input",
+        "@healing/link",
+        "@healing/rating",
+        "@healing/social-button"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#hero-35",
+      "files": [
+        {
+          "path": "registry/healing/blocks/hero-35/page.tsx",
+          "type": "registry:page",
+          "target": "app/hero-35/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/hero-34/components/hero-split-form.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-07/components/hero-pattern.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "social-proof-01",
       "type": "registry:block",
       "title": "Social proof 01",

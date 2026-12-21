@@ -4875,6 +4875,51 @@ test("block hero-23 đến 33: chiều cao và tiêu đề đúng Figma, thẻ �
   )
 })
 
+test("block hero-34, 35: chiều cao, tiêu đề và thẻ đăng ký đúng Figma, form gửi được", async ({
+  page,
+}) => {
+  // [tên, desktop: cao section, đỉnh h1, đỉnh form, trái form; mobile: cao, đỉnh tiêu đề form] theo Figma (đã trừ thanh điều hướng).
+  const cases: [string, number, number, number, number, number, number][] = [
+    ["hero-34", 774, 193, 258, 940, 986, 430],
+    ["hero-35", 878, 212, 306, 900, 1108, 552],
+  ]
+  for (const [name, secH, top, formTop, formLeft, mobileH, h2Top] of cases) {
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.goto(`/view/${name}`)
+    const section = page.locator("section").first()
+    const s = (await section.boundingBox())!
+    const h = (await page.getByRole("heading", { level: 1 }).boundingBox())!
+    const f = (await page.locator("form").boundingBox())!
+    expect([
+      name,
+      Math.round(s.height),
+      Math.round(h.y - s.y),
+      Math.round(f.y - s.y),
+      Math.round(f.x),
+    ]).toEqual([name, secH, top, formTop, formLeft])
+    await page.setViewportSize({ width: 393, height: 812 })
+    const sm = (await section.boundingBox())!
+    const h2 = (await page
+      .getByRole("heading", { level: 2, name: "Create an account" })
+      .boundingBox())!
+    expect([name, Math.round(sm.height), Math.round(h2.y - sm.y)]).toEqual([
+      name,
+      mobileH,
+      h2Top,
+    ])
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth)
+    ).toBe(393)
+  }
+  const form = page.getByRole("form", { name: "Create an account" })
+  await form.getByRole("textbox", { name: "Name" }).fill("Olivia Rhye")
+  await form.getByRole("textbox", { name: "Email" }).fill("a@b.co")
+  await form.getByRole("button", { name: "Get started" }).click()
+  await expect(page.getByRole("status")).toHaveText(
+    "Thanks! Check your inbox to finish signing up."
+  )
+})
+
 test("block faq-02: mục đang mở có nền, mục đóng không nền", async ({
   page,
 }) => {

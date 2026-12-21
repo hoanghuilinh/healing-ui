@@ -2385,6 +2385,32 @@ export const BLOCKS: readonly Block[] = [
     ],
   },
   {
+    name: "hero-34",
+    title: "Hero 34",
+    description:
+      "Hero đầu trang (split-form-01): chữ trái có đánh giá, thẻ đăng ký nền xám bên phải có mũi tên vẽ tay.",
+    category: "marketing",
+    figma: "1659:439258",
+    files: [
+      "registry/healing/blocks/hero-34/page.tsx",
+      "registry/healing/blocks/hero-34/components/hero-split-form.tsx",
+      "registry/healing/blocks/hero-07/components/hero-pattern.tsx",
+    ],
+  },
+  {
+    name: "hero-35",
+    title: "Hero 35",
+    description:
+      "Hero đầu trang (split-form-02): chữ trái có ba dòng check, thẻ đăng ký trong khung bo tròn bên phải.",
+    category: "marketing",
+    figma: "1659:439309",
+    files: [
+      "registry/healing/blocks/hero-35/page.tsx",
+      "registry/healing/blocks/hero-34/components/hero-split-form.tsx",
+      "registry/healing/blocks/hero-07/components/hero-pattern.tsx",
+    ],
+  },
+  {
     name: "social-proof-01",
     title: "Social proof 01",
     description:
