@@ -3084,6 +3084,38 @@ for (const [name, slot, desk, mob] of [
   })
 }
 
+for (const [name, slot, desk, mob] of [
+  ["cta-20", "cta-split-image-quote", 720, 1220],
+  ["cta-21", "cta-split-image-quote-columns", 912, 1116],
+  ["cta-22", "cta-split-image-quote-reverse", 720, 1220],
+  ["cta-23", "cta-split-image-quote-columns-reverse", 912, 1116],
+] as const) {
+  test(`block ${name}: cao khớp Figma; thẻ trích dẫn là carousel, nút Next đổi slide và báo qua aria-live`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.goto(`/view/${name}`)
+    const root = page.locator(`[data-slot=${slot}]`).first()
+    expect(Math.round((await root.boundingBox())!.height)).toBe(desk)
+    await expect(root.getByRole("link", { name: "Get started" })).toBeVisible()
+    const region = root.getByRole("region", { name: "Testimonials" })
+    await expect(region).toHaveAttribute("aria-roledescription", "carousel")
+    expect(Math.round((await region.boundingBox())!.height)).toBe(720)
+    const live = region.locator("[aria-live=polite]")
+    await expect(live).toHaveText(/1 of 3: Lana Steiner/)
+    await region.getByRole("button", { name: "Next testimonial" }).click()
+    await expect(live).toHaveText(/2 of 3: Olivia Rhye/)
+    await expect(region.getByText("Olivia Rhye", { exact: true })).toBeVisible()
+    await region.getByRole("button", { name: "Previous testimonial" }).click()
+    await region.getByRole("button", { name: "Previous testimonial" }).click()
+    await expect(live).toHaveText(/3 of 3: Phoenix Baker/)
+    await page.setViewportSize({ width: 393, height: 900 })
+    await page.reload()
+    expect(Math.round((await root.boundingBox())!.height)).toBe(mob)
+    expect(Math.round((await region.boundingBox())!.height)).toBe(680)
+  })
+}
+
 test("block faq-02: mục đang mở có nền, mục đóng không nền", async ({
   page,
 }) => {

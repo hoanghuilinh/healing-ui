@@ -22,6 +22,10 @@ import CtaSplitImage from "@/registry/healing/blocks/cta-16/page"
 import CtaSplitImageColumns from "@/registry/healing/blocks/cta-17/page"
 import CtaSplitImageCentered from "@/registry/healing/blocks/cta-18/page"
 import CtaSplitImageCard from "@/registry/healing/blocks/cta-19/page"
+import CtaSplitImageQuote from "@/registry/healing/blocks/cta-20/page"
+import CtaSplitImageQuoteColumns from "@/registry/healing/blocks/cta-21/page"
+import CtaSplitImageQuoteReverse from "@/registry/healing/blocks/cta-22/page"
+import CtaSplitImageQuoteColumnsReverse from "@/registry/healing/blocks/cta-23/page"
 import Faq01 from "@/registry/healing/blocks/faq-01/page"
 import Newsletter01 from "@/registry/healing/blocks/newsletter-01/page"
 import Newsletter02 from "@/registry/healing/blocks/newsletter-02/page"
@@ -181,6 +185,10 @@ const BLOCK_PAGES: Record<string, React.ComponentType> = {
   "cta-17": CtaSplitImageColumns,
   "cta-18": CtaSplitImageCentered,
   "cta-19": CtaSplitImageCard,
+  "cta-20": CtaSplitImageQuote,
+  "cta-21": CtaSplitImageQuoteColumns,
+  "cta-22": CtaSplitImageQuoteReverse,
+  "cta-23": CtaSplitImageQuoteColumnsReverse,
   "faq-01": Faq01,
   "newsletter-01": Newsletter01,
   "newsletter-02": Newsletter02,

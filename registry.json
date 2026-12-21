@@ -1869,6 +1869,122 @@
       ]
     },
     {
+      "name": "cta-20",
+      "type": "registry:block",
+      "title": "CTA split image quote",
+      "description": "Split CTA section with a checklist beside an image carrying a floating testimonial carousel.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/rating"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#cta-20",
+      "files": [
+        {
+          "path": "registry/healing/blocks/cta-20/page.tsx",
+          "type": "registry:page",
+          "target": "app/cta-20/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/cta-20/components/cta-split-image-quote.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/cta-20/components/quote-image.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "cta-21",
+      "type": "registry:block",
+      "title": "CTA split image quote columns",
+      "description": "Two-column CTA section beside an image with a testimonial carousel docked at the bottom.",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/rating"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#cta-21",
+      "files": [
+        {
+          "path": "registry/healing/blocks/cta-21/page.tsx",
+          "type": "registry:page",
+          "target": "app/cta-21/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/cta-21/components/cta-split-image-quote-columns.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/cta-21/components/quote-image.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "dependencies": ["@healing-icons/react"]
+    },
+    {
+      "name": "cta-22",
+      "type": "registry:block",
+      "title": "CTA split image quote reverse",
+      "description": "Like cta-20 with the image on the left.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/rating"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#cta-22",
+      "files": [
+        {
+          "path": "registry/healing/blocks/cta-22/page.tsx",
+          "type": "registry:page",
+          "target": "app/cta-22/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/cta-22/components/cta-split-image-quote-reverse.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/cta-22/components/quote-image.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "cta-23",
+      "type": "registry:block",
+      "title": "CTA split image quote columns reverse",
+      "description": "Like cta-21 with the image in the left column.",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/rating"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#cta-23",
+      "files": [
+        {
+          "path": "registry/healing/blocks/cta-23/page.tsx",
+          "type": "registry:page",
+          "target": "app/cta-23/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/cta-23/components/cta-split-image-quote-columns-reverse.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/cta-23/components/quote-image.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "dependencies": ["@healing-icons/react"]
+    },
+    {
       "name": "cta-01",
       "type": "registry:block",
       "title": "CTA 01",

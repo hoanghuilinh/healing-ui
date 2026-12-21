@@ -1258,6 +1258,38 @@ export const BLOCKS: readonly Block[] = [
     figma: "1365:198703",
     files: ["registry/healing/blocks/cta-19/page.tsx", "registry/healing/blocks/cta-19/components/cta-split-image-card.tsx"],
   },
+  {
+    name: "cta-20",
+    title: "CTA split image quote",
+    description: "Kêu gọi hành động chia đôi, ảnh có thẻ trích dẫn nổi và nút chuyển.",
+    category: "marketing",
+    figma: "1375:201397",
+    files: ["registry/healing/blocks/cta-20/page.tsx", "registry/healing/blocks/cta-20/components/cta-split-image-quote.tsx", "registry/healing/blocks/cta-20/components/quote-image.tsx"],
+  },
+  {
+    name: "cta-21",
+    title: "CTA split image quote columns",
+    description: "Kêu gọi hành động hai cột, ảnh có thẻ trích dẫn sát đáy và nút chuyển.",
+    category: "marketing",
+    figma: "1375:201399",
+    files: ["registry/healing/blocks/cta-21/page.tsx", "registry/healing/blocks/cta-21/components/cta-split-image-quote-columns.tsx", "registry/healing/blocks/cta-21/components/quote-image.tsx"],
+  },
+  {
+    name: "cta-22",
+    title: "CTA split image quote reverse",
+    description: "Như cta-20 nhưng ảnh nằm bên trái.",
+    category: "marketing",
+    figma: "1375:201514",
+    files: ["registry/healing/blocks/cta-22/page.tsx", "registry/healing/blocks/cta-22/components/cta-split-image-quote-reverse.tsx", "registry/healing/blocks/cta-22/components/quote-image.tsx"],
+  },
+  {
+    name: "cta-23",
+    title: "CTA split image quote columns reverse",
+    description: "Như cta-21 nhưng ảnh nằm cột trái.",
+    category: "marketing",
+    figma: "1375:201710",
+    files: ["registry/healing/blocks/cta-23/page.tsx", "registry/healing/blocks/cta-23/components/cta-split-image-quote-columns-reverse.tsx", "registry/healing/blocks/cta-23/components/quote-image.tsx"],
+  },
 ]
 
 /** Trang xem riêng của mọi block (test a11y, ảnh chụp). */
