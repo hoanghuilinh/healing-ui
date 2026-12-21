@@ -4007,6 +4007,133 @@
       ]
     },
     {
+      "name": "contact-09",
+      "type": "registry:block",
+      "title": "Contact 09",
+      "description": "Section liên hệ theo Figma Contact section (simple-form-02): ảnh bên trái, form bên phải.",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/checkbox",
+        "@healing/field",
+        "@healing/input",
+        "@healing/input-group",
+        "@healing/label",
+        "@healing/select",
+        "@healing/textarea"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#contact-09",
+      "files": [
+        {
+          "path": "registry/healing/blocks/contact-09/page.tsx",
+          "type": "registry:page",
+          "target": "app/contact-09/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/contact-09/components/contact-image-form.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "contact-10",
+      "type": "registry:block",
+      "title": "Contact 10",
+      "description": "Section liên hệ theo Figma Contact section (simple-form-03): form có nhóm Services và ảnh tràn mép.",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/checkbox",
+        "@healing/field",
+        "@healing/input",
+        "@healing/input-group",
+        "@healing/label",
+        "@healing/select",
+        "@healing/textarea",
+        "@healing/link"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#contact-10",
+      "files": [
+        {
+          "path": "registry/healing/blocks/contact-10/page.tsx",
+          "type": "registry:page",
+          "target": "app/contact-10/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/contact-10/components/contact-split-form.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "contact-11",
+      "type": "registry:block",
+      "title": "Contact 11",
+      "description": "Section liên hệ theo Figma Contact section (simple-form-05): cột thông tin nền brand, form có nhóm Services.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/checkbox",
+        "@healing/field",
+        "@healing/input",
+        "@healing/input-group",
+        "@healing/label",
+        "@healing/select",
+        "@healing/textarea",
+        "@healing/link",
+        "@healing/social-button"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#contact-11",
+      "files": [
+        {
+          "path": "registry/healing/blocks/contact-11/page.tsx",
+          "type": "registry:page",
+          "target": "app/contact-11/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/contact-11/components/contact-sidebar-form.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "contact-12",
+      "type": "registry:block",
+      "title": "Contact 12",
+      "description": "Section liên hệ theo Figma Contact section (simple-form-04): cột thông tin nền xám và form.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/checkbox",
+        "@healing/field",
+        "@healing/input",
+        "@healing/input-group",
+        "@healing/label",
+        "@healing/select",
+        "@healing/textarea",
+        "@healing/link",
+        "@healing/social-button"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#contact-12",
+      "files": [
+        {
+          "path": "registry/healing/blocks/contact-12/page.tsx",
+          "type": "registry:page",
+          "target": "app/contact-12/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/contact-12/components/contact-sidebar-simple-form.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "footer-01",
       "type": "registry:block",
       "title": "Footer 01",

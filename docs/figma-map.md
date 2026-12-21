@@ -835,7 +835,7 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
-| 8 | Contact section | [1438:267698](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1438-267698) | registry/healing/blocks/contact-01 đến 08 (block) | Có | Có | Có | Aligned | simple-icons-02 là contact-01 (theme default, brand), simple-form-01 là contact-02 (Figma chỉ có default), simple-icons-01 là contact-03, simple-icons-03 là contact-04, simple-icons-04 là contact-05 (default, brand), icon-cards-01, 02, 03 là contact-06, 07, 08 (default); 12 type còn lại (form, bản đồ, ảnh, tab) làm dần |  |
+| 8 | Contact section | [1438:267698](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1438-267698) | registry/healing/blocks/contact-01 đến 12 (block) | Có | Có | Có | Aligned | simple-icons-02 là contact-01 (theme default, brand), simple-form-01 là contact-02 (Figma chỉ có default), simple-icons-01 là contact-03, simple-icons-03 là contact-04, simple-icons-04 là contact-05 (default, brand), icon-cards-01, 02, 03 là contact-06, 07, 08 (default), simple-form-02, 03, 05, 04 là contact-09, 10, 11, 12 (default); 8 type còn lại (icons-and-form, bản đồ, ảnh, tab) làm dần |  |
 | 8 | Contact page header | [1457:244929](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1457-244929) | registry/healing/ui/contact-page-header.tsx | Chưa | Chưa | Chưa | Planned |  |
 | 8 | Contact text | [1437:3](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1437-3) | registry/healing/ui/contact-text.tsx | Chưa | Chưa | Chưa | Planned |  |
 

@@ -3179,6 +3179,53 @@ for (const [name, label, desk, mob, cards] of [
   })
 }
 
+for (const [name, label, desk, mob, submit] of [
+  ["contact-09", "Contact us", 960, 966, "Send message"],
+  [
+    "contact-10",
+    "Let’s level up your brand, together",
+    1072,
+    1132,
+    "Get started",
+  ],
+  ["contact-11", "Level up your brand", 1028, 1776, "Get started"],
+  ["contact-12", "Contact form", 960, 1490, "Send message"],
+] as const) {
+  test(`block ${name}: cao khớp Figma ở desktop, gửi form báo trạng thái`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.goto(`/view/${name}`)
+    const sec = page.getByRole("region", { name: label, exact: true })
+    expect(Math.round((await sec.boundingBox())!.height)).toBe(desk)
+    await sec.getByRole("textbox", { name: "First name" }).fill("Linh")
+    await sec.getByRole("textbox", { name: "Last name" }).fill("Hoang")
+    await sec.getByRole("textbox", { name: "Email" }).fill("linh@example.com")
+    await sec.getByRole("textbox", { name: "Message" }).fill("Hello")
+    await expect(sec.getByText("5/500")).toBeVisible()
+    if (submit === "Get started") {
+      const services = sec.getByRole("group", { name: "Services" })
+      await expect(services.getByRole("checkbox")).toHaveCount(6)
+      await services.getByRole("checkbox").first().check()
+    } else {
+      await sec.getByRole("checkbox").check()
+    }
+    if (name === "contact-11" || name === "contact-12") {
+      const aside = sec.getByRole("complementary", { name: "Contact details" })
+      await expect(aside.getByRole("heading", { level: 3 })).toHaveCount(3)
+      await expect(aside.getByRole("link", { name: "LinkedIn" })).toBeVisible()
+    }
+    await sec.getByRole("button", { name: submit }).click()
+    await expect(sec.getByRole("status")).toContainText(
+      "Thanks for reaching out"
+    )
+    await page.setViewportSize({ width: 393, height: 900 })
+    await page.reload()
+    // Mobile: contact-10, 11 giữ nhóm Services, contact-11, 12 giữ cột thông tin (Figma mobile bỏ, FB-104) nên cao hơn Figma.
+    expect(Math.round((await sec.boundingBox())!.height)).toBe(mob)
+  })
+}
+
 test("block faq-02: mục đang mở có nền, mục đóng không nền", async ({
   page,
 }) => {

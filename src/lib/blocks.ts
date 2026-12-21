@@ -1338,6 +1338,38 @@ export const BLOCKS: readonly Block[] = [
     figma: "https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1438-267698",
     files: ["registry/healing/blocks/contact-08/page.tsx", "registry/healing/blocks/contact-08/components/contact-image-cards.tsx"],
   },
+  {
+    name: "contact-09",
+    title: "Contact 09",
+    description: "Ảnh bên trái, form liên hệ bên phải (Figma simple-form-02).",
+    category: "marketing",
+    figma: "https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1438-267698",
+    files: ["registry/healing/blocks/contact-09/page.tsx", "registry/healing/blocks/contact-09/components/contact-image-form.tsx"],
+  },
+  {
+    name: "contact-10",
+    title: "Contact 10",
+    description: "Nửa trái form có nhóm Services, nửa phải ảnh tràn mép (Figma simple-form-03).",
+    category: "marketing",
+    figma: "https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1438-267698",
+    files: ["registry/healing/blocks/contact-10/page.tsx", "registry/healing/blocks/contact-10/components/contact-split-form.tsx"],
+  },
+  {
+    name: "contact-11",
+    title: "Contact 11",
+    description: "Cột thông tin liên hệ nền brand và form có nhóm Services (Figma simple-form-05).",
+    category: "marketing",
+    figma: "https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1438-267698",
+    files: ["registry/healing/blocks/contact-11/page.tsx", "registry/healing/blocks/contact-11/components/contact-sidebar-form.tsx"],
+  },
+  {
+    name: "contact-12",
+    title: "Contact 12",
+    description: "Cột thông tin liên hệ nền xám và form không tiêu đề (Figma simple-form-04).",
+    category: "marketing",
+    figma: "https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1438-267698",
+    files: ["registry/healing/blocks/contact-12/page.tsx", "registry/healing/blocks/contact-12/components/contact-sidebar-simple-form.tsx"],
+  },
 ]
 
 /** Trang xem riêng của mọi block (test a11y, ảnh chụp). */
