@@ -4169,6 +4169,42 @@ test("block not-found-03 đến 06: h1, hai nút, phần riêng từng type (lư
   )
 })
 
+test("block not-found-07 đến 11: chữ trái ảnh phải (desktop), ảnh dưới chữ (mobile), phần thao tác theo type", async ({
+  page,
+}) => {
+  const cases: [string, number, boolean, boolean, number][] = [
+    // tên, cao ảnh mobile, có ô tìm, có hai nút, số link gợi ý
+    ["not-found-07", 240, true, false, 0],
+    ["not-found-08", 240, false, true, 0],
+    ["not-found-09", 240, true, false, 0],
+    ["not-found-10", 280, false, true, 0],
+    ["not-found-11", 280, true, false, 3],
+  ]
+  for (const [name, mobileImage, search, buttons, links] of cases) {
+    await page.setViewportSize({ width: 1440, height: 960 })
+    await page.goto(`/view/${name}`)
+    await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1)
+    await expect(page.getByRole("search")).toHaveCount(search ? 1 : 0)
+    await expect(page.getByRole("button", { name: "Go back" })).toHaveCount(
+      buttons ? 1 : 0
+    )
+    await expect(page.getByRole("listitem")).toHaveCount(links)
+    const img = page.locator('[data-slot="not-found-image"]')
+    const h1 = await page.getByRole("heading", { level: 1 }).boundingBox()
+    const box = await img.boundingBox()
+    expect(box!.x).toBeGreaterThan(h1!.x + 500)
+    expect(Math.round(box!.width)).toBe(
+      ["not-found-08", "not-found-09"].includes(name) ? 720 : 696
+    )
+    await page.setViewportSize({ width: 393, height: 900 })
+    const m = await img.boundingBox()
+    const mh1 = await page.getByRole("heading", { level: 1 }).boundingBox()
+    expect(Math.round(m!.height)).toBe(mobileImage)
+    expect(Math.round(m!.width)).toBe(361)
+    expect(m!.y).toBeGreaterThan(mh1!.y)
+  }
+})
+
 test("block faq-02: mục đang mở có nền, mục đóng không nền", async ({
   page,
 }) => {
