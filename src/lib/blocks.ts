@@ -306,6 +306,14 @@ export const BLOCKS: readonly Block[] = [
     figma: "1288:26576",
     files: ["registry/healing/blocks/navbar-01/page.tsx", "registry/healing/blocks/navbar-01/components/site-header.tsx"],
   },
+  {
+    name: "careers-01",
+    title: "Careers 01",
+    description: "Section tuyển dụng: đầu trang chữ trái, 6 vị trí (tên, phòng ban, mô tả, địa điểm, hình thức) xếp 2 cột; theme default và brand.",
+    category: "marketing",
+    figma: "1507:252424",
+    files: ["registry/healing/blocks/careers-01/page.tsx", "registry/healing/blocks/careers-01/components/careers-section.tsx"],
+  },
 ]
 
 /** Trang xem riêng của mọi block (test a11y, ảnh chụp). */
