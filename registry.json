@@ -4830,6 +4830,129 @@
       ]
     },
     {
+      "name": "features-02",
+      "type": "registry:block",
+      "title": "Features 02",
+      "description": "Section tính năng theo Figma Features section (simple-icons-01): ba tính năng căn giữa; theme default, brand.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/featured-icon"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#features-02",
+      "files": [
+        {
+          "path": "registry/healing/blocks/features-02/page.tsx",
+          "type": "registry:page",
+          "target": "app/features-02/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/features-02/components/features-trio.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "features-03",
+      "type": "registry:block",
+      "title": "Features 03",
+      "description": "Section tính năng theo Figma Features section (simple-icons-03): 6 tính năng có icon và Learn more; theme default, brand.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/featured-icon",
+        "@healing/link"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#features-03",
+      "files": [
+        {
+          "path": "registry/healing/blocks/features-03/page.tsx",
+          "type": "registry:page",
+          "target": "app/features-03/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/features-03/components/features-links.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "features-04",
+      "type": "registry:block",
+      "title": "Features 04",
+      "description": "Section tính năng theo Figma Features section (simple-icons-04): cột chữ trái, 6 tính năng chỉ chữ; theme default, brand.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/featured-icon"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#features-04",
+      "files": [
+        {
+          "path": "registry/healing/blocks/features-04/page.tsx",
+          "type": "registry:page",
+          "target": "app/features-04/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/features-04/components/features-side-text.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "features-05",
+      "type": "registry:block",
+      "title": "Features 05",
+      "description": "Section tính năng theo Figma Features section (icon-cards-01): 4 thẻ tính năng có icon và Learn more.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/featured-icon",
+        "@healing/link"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#features-05",
+      "files": [
+        {
+          "path": "registry/healing/blocks/features-05/page.tsx",
+          "type": "registry:page",
+          "target": "app/features-05/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/features-05/components/features-icon-cards.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "features-06",
+      "type": "registry:block",
+      "title": "Features 06",
+      "description": "Section tính năng theo Figma Features section (icon-cards-02): cột chữ trái, 4 thẻ tính năng 2 cột.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/featured-icon",
+        "@healing/link"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#features-06",
+      "files": [
+        {
+          "path": "registry/healing/blocks/features-06/page.tsx",
+          "type": "registry:page",
+          "target": "app/features-06/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/features-06/components/features-side-cards.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "pricing-01",
       "type": "registry:block",
       "title": "Pricing 01",

@@ -3620,6 +3620,60 @@ test("block footer-20: hai nút kêu gọi, nút tải app, hàng liên kết", 
   ).toHaveCount(6)
 })
 
+const sectionHeights = async (page: Page, name: string, w: number) => {
+  await page.setViewportSize({ width: w, height: 900 })
+  await page.goto(`/view/${name}`)
+  return Promise.all(
+    (await page.locator("section").all()).map(async (s) =>
+      Math.round((await s.boundingBox())!.height)
+    )
+  )
+}
+
+test("block features-02 đến 06: chiều cao Figma desktop và mobile", async ({
+  page,
+}) => {
+  const cases: [string, number[], number[]][] = [
+    ["features-02", [360, 360], [688, 688]],
+    ["features-03", [896, 896], [1812, 1812]],
+    ["features-04", [568, 568], [1244, 1244]],
+    // Figma mobile bỏ Link trong thẻ (FB-111); code giữ nên cao hơn 4 x 40.
+    ["features-05", [744], [1604]],
+    ["features-06", [832], [1612]],
+  ]
+  for (const [name, desk, mob] of cases) {
+    expect(await sectionHeights(page, name, 1440)).toEqual(desk)
+    expect(await sectionHeights(page, name, 393)).toEqual(mob)
+  }
+})
+
+test("block features-03: 6 mục có Learn more với tên tính năng", async ({
+  page,
+}) => {
+  await page.goto("/view/features-03")
+  const section = page.locator("section").first()
+  await expect(section.getByRole("listitem")).toHaveCount(6)
+  await expect(
+    section.getByRole("link", { name: "Learn more about share team inboxes" })
+  ).toBeVisible()
+})
+
+test("block features-05: 4 thẻ một hàng desktop, xếp dọc mobile", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto("/view/features-05")
+  const cards = page.locator("section").first().getByRole("listitem")
+  await expect(cards).toHaveCount(4)
+  expect((await cards.nth(0).boundingBox())!.y).toBe(
+    (await cards.nth(3).boundingBox())!.y
+  )
+  await page.setViewportSize({ width: 393, height: 852 })
+  expect((await cards.nth(1).boundingBox())!.y).toBeGreaterThan(
+    (await cards.nth(0).boundingBox())!.y
+  )
+})
+
 test("block faq-02: mục đang mở có nền, mục đóng không nền", async ({
   page,
 }) => {
