@@ -15,9 +15,10 @@ for (const path of PAGES) {
       await expect(page.locator("html")).toHaveClass(new RegExp(theme))
       // Base UI Field gắn aria-labelledby sau hydrate (docs/lessons.md): chờ trang tải xong mới quét, trang nặng mới không lỗi ngẫu nhiên.
       await page.waitForLoadState("networkidle")
+      // options() ghi đè cả runOnly, nên phải gọi trước withTags (gọi sau thì axe chạy mọi luật, kể cả best-practice).
       const results = await new AxeBuilder({ page })
-        .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
         .options(blocks ? { iframes: false } : {})
+        .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
         .analyze()
       expect(results.violations).toEqual([])
     })
