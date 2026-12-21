@@ -11148,6 +11148,98 @@
       ]
     },
     {
+      "name": "content-02",
+      "type": "registry:block",
+      "title": "Content 02",
+      "description": "Section nội dung theo Figma Content section (simple-02): đầu mục và đường kẻ bên trái, đoạn văn hai cột.",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/avatar"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#content-02",
+      "files": [
+        {
+          "path": "registry/healing/blocks/content-02/page.tsx",
+          "type": "registry:page",
+          "target": "app/content-02/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/content-02/components/content-simple.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "content-03",
+      "type": "registry:block",
+      "title": "Content 03",
+      "description": "Section nội dung theo Figma Content section (simple-03): đầu mục rộng 768, đoạn văn hai cột bên dưới.",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/avatar"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#content-03",
+      "files": [
+        {
+          "path": "registry/healing/blocks/content-03/page.tsx",
+          "type": "registry:page",
+          "target": "app/content-03/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/content-02/components/content-simple.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "content-04",
+      "type": "registry:block",
+      "title": "Content 04",
+      "description": "Section nội dung theo Figma Content section (simple-04): chỉ đoạn văn hai cột.",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/avatar"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#content-04",
+      "files": [
+        {
+          "path": "registry/healing/blocks/content-04/page.tsx",
+          "type": "registry:page",
+          "target": "app/content-04/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/content-02/components/content-simple.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "content-05",
+      "type": "registry:block",
+      "title": "Content 05",
+      "description": "Section nội dung theo Figma Content section (simple-05): trích dẫn căn giữa có ảnh đại diện, tên và vai trò.",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/avatar"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#content-05",
+      "files": [
+        {
+          "path": "registry/healing/blocks/content-05/page.tsx",
+          "type": "registry:page",
+          "target": "app/content-05/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/content-02/components/content-simple.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "pricing-02",
       "type": "registry:block",
       "title": "Pricing 02",

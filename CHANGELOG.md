@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 21/12/2026
 
+- **Blocks**: `content-02` đến `content-05` (Content section simple-02 đến 05). Component `ContentSimple`: đoạn văn hai cột, có hoặc không có đầu mục và đường kẻ; trích dẫn căn giữa có ảnh đại diện.
 - **Blocks**: `hero-41` đến `hero-44` (Hero header section abstract-angles-01 đến 04). Component `HeroAbstractAngles`: phần trên nền brand nhạt có mép góc cạnh (5 dải xiên), chữ căn giữa; bên dưới là video, màn hình phẳng hoặc laptop. Hero header section đủ 44 type.
 - **Blocks**: `hero-39`, `hero-40` (Hero header section simple-text-01, 02). Component `HeroSimpleText`: tiêu đề lớn, hai nút, ô ảnh rộng; 02 nền brand có nét gạch chân dưới một chữ.
 - **Blocks**: `hero-36`, `hero-37`, `hero-38` (Hero header section geometric-shapes-01, 03, 04). Component `HeroGeometric`: chữ trái, hai nửa hoặc căn giữa, mảng khối hình học xuất SVG từ Figma gắn biến màu brand (`geometric-shapes.tsx`).

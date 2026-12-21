@@ -226,6 +226,10 @@ import Navbar09 from "@/registry/healing/blocks/navbar-09/page"
 import Navbar10 from "@/registry/healing/blocks/navbar-10/page"
 import Careers01 from "@/registry/healing/blocks/careers-01/page"
 import Content01 from "@/registry/healing/blocks/content-01/page"
+import Content02 from "@/registry/healing/blocks/content-02/page"
+import Content03 from "@/registry/healing/blocks/content-03/page"
+import Content04 from "@/registry/healing/blocks/content-04/page"
+import Content05 from "@/registry/healing/blocks/content-05/page"
 import Pricing02 from "@/registry/healing/blocks/pricing-02/page"
 import Pricing03 from "@/registry/healing/blocks/pricing-03/page"
 import Pricing04 from "@/registry/healing/blocks/pricing-04/page"
@@ -600,6 +604,10 @@ const BLOCK_PAGES: Record<string, React.ComponentType> = {
   "navbar-10": Navbar10,
   "careers-01": Careers01,
   "content-01": Content01,
+  "content-02": Content02,
+  "content-03": Content03,
+  "content-04": Content04,
+  "content-05": Content05,
   "pricing-02": Pricing02,
   "pricing-03": Pricing03,
   "pricing-04": Pricing04,

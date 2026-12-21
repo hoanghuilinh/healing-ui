@@ -5070,6 +5070,47 @@ test("block hero-41 đến 44: chiều cao, tiêu đề và hình đúng Figma",
   }
 })
 
+test("block content-02 đến 05: chiều cao và đoạn văn đúng Figma", async ({
+  page,
+}) => {
+  // [tên, cao desktop (Figma), cao mobile]. Mobile simple-02, 03, 04 khác Figma vì Figma mobile dùng chữ khác bản desktop
+  // (02 bỏ đoạn trái, 03 và 04 dùng đoạn phải dài); code giữ cùng nội dung ở mọi cỡ (FB-128).
+  const cases: [string, number, number][] = [
+    ["content-02", 750, 1304],
+    ["content-03", 808, 1324],
+    ["content-04", 584, 1040],
+    ["content-05", 454, 456],
+  ]
+  for (const [name, desktop, mobile] of cases) {
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.goto(`/view/${name}`)
+    const section = page.locator("section").first()
+    expect([name, Math.round((await section.boundingBox())!.height)]).toEqual([
+      name,
+      desktop,
+    ])
+    await page.setViewportSize({ width: 393, height: 812 })
+    expect([name, Math.round((await section.boundingBox())!.height)]).toEqual([
+      name,
+      mobile,
+    ])
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth)
+    ).toBe(393)
+  }
+  // simple-02: đường kẻ trên đoạn văn trái, đoạn văn cách 32 như Figma.
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto("/view/content-02")
+  const offset = await page.evaluate(() => {
+    const line = document.querySelector("section .border-t")!
+    return Math.round(
+      line.querySelector("p")!.getBoundingClientRect().y -
+        line.getBoundingClientRect().y
+    )
+  })
+  expect(offset).toBe(32)
+})
+
 test("block faq-02: mục đang mở có nền, mục đóng không nền", async ({
   page,
 }) => {

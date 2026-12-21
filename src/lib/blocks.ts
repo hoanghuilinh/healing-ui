@@ -2709,6 +2709,53 @@ export const BLOCKS: readonly Block[] = [
     ],
   },
   {
+    name: "content-02",
+    title: "Content 02",
+    description:
+      "Section nội dung (simple-02): đầu mục và đường kẻ bên trái, đoạn văn hai cột.",
+    category: "marketing",
+    figma: "1431:222561",
+    files: [
+      "registry/healing/blocks/content-02/page.tsx",
+      "registry/healing/blocks/content-02/components/content-simple.tsx",
+    ],
+  },
+  {
+    name: "content-03",
+    title: "Content 03",
+    description:
+      "Section nội dung (simple-03): đầu mục rộng 768, đoạn văn hai cột bên dưới.",
+    category: "marketing",
+    figma: "1431:222563",
+    files: [
+      "registry/healing/blocks/content-03/page.tsx",
+      "registry/healing/blocks/content-02/components/content-simple.tsx",
+    ],
+  },
+  {
+    name: "content-04",
+    title: "Content 04",
+    description: "Section nội dung (simple-04): chỉ đoạn văn hai cột.",
+    category: "marketing",
+    figma: "1639:463504",
+    files: [
+      "registry/healing/blocks/content-04/page.tsx",
+      "registry/healing/blocks/content-02/components/content-simple.tsx",
+    ],
+  },
+  {
+    name: "content-05",
+    title: "Content 05",
+    description:
+      "Section nội dung (simple-05): trích dẫn căn giữa có ảnh đại diện, tên và vai trò.",
+    category: "marketing",
+    figma: "1639:463539",
+    files: [
+      "registry/healing/blocks/content-05/page.tsx",
+      "registry/healing/blocks/content-02/components/content-simple.tsx",
+    ],
+  },
+  {
     name: "pricing-02",
     title: "Pricing 02",
     description:
