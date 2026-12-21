@@ -3,7 +3,7 @@ import type { Metadata } from "next"
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
-import { StaticToast, ToastTriggers } from "@/components/ToastDemos"
+import { DemoAvatar, StaticNotification, StaticToast, ToastTriggers } from "@/components/ToastDemos"
 import { TOAST_SHADCN_MAP } from "@/lib/shadcn-map"
 import type { ToastIntent, ToastVariant } from "@/registry/healing/ui/toast"
 
@@ -20,6 +20,16 @@ const PROPS_TOAST = [
   ["closable", "hiện nút X", "true"],
   ["duration", "mili giây; mặc định 5000, có hành động thì không tự ẩn", "5000"],
   ["id, onDismiss, onAutoClose", "như sonner; toast() trả về id, đóng bằng toast.dismiss(id)", ""],
+] as const
+const PROPS_NOTIFICATION = [
+  ["title (tham số 1)", "tiêu đề, tối đa hai dòng", ""],
+  ["description", "mô tả Text sm text-secondary", ""],
+  ["intent", "brand · success · warning · error (icon nổi bật outline, cách chữ 8) · gray (modern, cách 16); bỏ trống là không icon", "không có"],
+  ["icon", "đổi glyph trong icon nổi bật", "theo intent"],
+  ["avatar, time", "Avatar 40 thay icon; time cạnh tiêu đề (text-quaternary)", ""],
+  ["progress, progressLabel", "0 đến 100: thanh tiến độ md có nhãn dưới; gọi lại với cùng id để cập nhật", ""],
+  ["action, secondaryAction", "Link brand và Link gray (phụ đứng trước); bấm xong tự đóng", ""],
+  ["closable, duration, id", "như toast(); có hành động hoặc tiến độ thì không tự ẩn", "true, 5000"],
 ] as const
 const PROPS_TOASTER = [
   ["position", "top-left · top-center · top-right · bottom-left · bottom-center · bottom-right", "bottom-right"],
@@ -119,10 +129,46 @@ export default function ToastPage() {
               />
             </div>
           </Section>
+
+          <Section level={3} id="notification" title="Notification" note="toast.notification(): thẻ 400 nền bg-primary_alt, bo 12, shadow-lg; icon nổi bật outline (brand, success, warning, error), modern (gray), avatar kèm thời gian, hoặc thanh tiến độ. Dùng NotificationView để đặt tĩnh trong trung tâm thông báo.">
+            <div data-slot="notification-examples" className="flex w-full max-w-100 flex-col gap-xl">
+              <StaticNotification
+                intent="brand"
+                title="Có bản cập nhật mới"
+                description="Bản 2.4 thêm chế độ tối cho trang báo cáo."
+                secondaryAction={{ label: "Bỏ qua" }}
+                action={{ label: "Xem thay đổi" }}
+              />
+              <StaticNotification
+                intent="error"
+                title="Không thanh toán được"
+                description="Thẻ đã hết hạn. Cập nhật thẻ để không gián đoạn dịch vụ."
+                secondaryAction={{ label: "Bỏ qua" }}
+                action={{ label: "Cập nhật thẻ" }}
+              />
+              <StaticNotification
+                avatar={<DemoAvatar />}
+                time="2 phút trước"
+                title="Minh Tú nhắc tới bạn"
+                description="“Linh xem giúp màn hình thanh toán nhé.”"
+                secondaryAction={{ label: "Bỏ qua" }}
+                action={{ label: "Trả lời" }}
+              />
+              <StaticNotification
+                progress={40}
+                title="Đang tải lên 3 tệp"
+                description="Còn khoảng 2 phút."
+                secondaryAction={{ label: "Huỷ" }}
+                action={{ label: "Xem tệp" }}
+              />
+              <StaticNotification title="Đã lưu bản nháp" description="Bản nháp tự lưu mỗi 30 giây." />
+            </div>
+          </Section>
         </>
       }
       api={[
         { name: "toast(title, options)", rows: PROPS_TOAST },
+        { name: "toast.notification(title, options), NotificationView", rows: PROPS_NOTIFICATION },
         { name: "Toaster", rows: PROPS_TOASTER },
       ]}
       shadcnDiff={
@@ -137,7 +183,7 @@ export default function ToastPage() {
         <>
           <li>Property style của Figma thành variant.</li>
           <li>showIcon, showActions, showSecondaryAction, showClose, showDescription là có hay không icon, action, secondaryAction, closable, description.</li>
-          <li>Notification (1135:618) và Snackbar (mobile) chưa làm.</li>
+          <li>Notification (1135:618) là toast.notification() và NotificationView; type theo intent, avatar, progress. breakpoint mobile là cùng bố cục co theo bề rộng. type image (ảnh bên trái, rộng 496) chưa làm. Snackbar (mobile) chưa làm.</li>
         </>
       }
     />

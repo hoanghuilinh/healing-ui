@@ -30,7 +30,7 @@
 - Có hành động thì mặc định không tự ẩn (WCAG 2.2.1, theo ghi chú A11y của Figma); sonner mặc định 4 giây, Healing 5 giây.
 - Vùng Toaster là aria-live polite; chỉ error thêm role alert (tránh đọc hai lần với status).
 - light: Link gray đổi sang text-secondary vì text-tertiary trên nền success-secondary ở chế độ tối chỉ đạt 3,5:1 (axe). Đề xuất Figma: FB ghi ở FIGMA_FEEDBACK.
-- Chưa làm: Notification (1135:618), Snackbar (mobile).
+- Notification (1135:618): `toast.notification()` và `NotificationView` (17/12/2026). Chưa làm: Notification type image, Snackbar (mobile).
 
 ## Lên Stable (17/12/2026)
 
@@ -38,3 +38,13 @@ Claude tự duyệt theo A13. Trang so Figma và code 12 hàng (4 style × 3 siz
 
 - Sửa: stroke viền vẽ phía trong (inset-ring), cao 32, 36 như Figma (trước 34, 38); dark mô tả text-white độ mờ 72%; light nút X icon fg-primary.
 - Giữ khác có lý do: light Link text-secondary để đạt 4,5:1 ở chế độ tối (FB-73).
+
+## Notification (17/12/2026)
+
+Gộp vào Toast (bảng mapping): `toast.notification(title, options)` hiện qua cùng Toaster; `NotificationView` vẽ tĩnh (trung tâm thông báo).
+- Khung: rộng 400, bg-primary_alt, viền trong border-secondary_alt, bo xl, shadow-lg, đệm 16; nút X sm cách góc 8; chữ chừa 32 bên phải.
+- intent brand, success, warning, error: Featured icon outline md, cách chữ 8, chữ lùi 2. gray: modern, cách 16. avatar (Avatar 40) kèm time text-quaternary. progress: thanh md, chữ dưới canh phải (progressText), glyph cloud-upload.
+- Tiêu đề tối đa hai dòng; hành động phụ (Link gray) trước hành động chính (Link color), cách 12.
+- breakpoint mobile: cùng bố cục co theo bề rộng (Figma 377 chỉ cao hơn vì chữ xuống dòng). type image chưa làm.
+- Có hành động hoặc tiến độ thì không tự ẩn (WCAG 2.2.1). error là role alert.
+- Stable, Claude tự duyệt theo A13: trang so 8 type khớp (lệch chỉ khử răng cưa chữ) https://claude.ai/artifact/HA6aJ3zmYdxThDfm3zDbAE. Figma CS-128.

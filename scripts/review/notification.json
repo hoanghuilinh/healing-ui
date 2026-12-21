@@ -1,0 +1,94 @@
+{
+ "component": "Notification",
+ "figmaSet": "1135:618",
+ "rows": [
+  {
+   "id": "primary-icon",
+   "label": "type primary-icon, breakpoint desktop",
+   "note": "Khớp.",
+   "variants": [
+    {
+     "type": "primary-icon",
+     "breakpoint": "desktop"
+    }
+   ]
+  },
+  {
+   "id": "gray-icon",
+   "label": "type gray-icon, breakpoint desktop",
+   "note": "Khớp.",
+   "variants": [
+    {
+     "type": "gray-icon",
+     "breakpoint": "desktop"
+    }
+   ]
+  },
+  {
+   "id": "success-icon",
+   "label": "type success-icon, breakpoint desktop",
+   "note": "Khớp.",
+   "variants": [
+    {
+     "type": "success-icon",
+     "breakpoint": "desktop"
+    }
+   ]
+  },
+  {
+   "id": "warning-icon",
+   "label": "type warning-icon, breakpoint desktop",
+   "note": "Khớp.",
+   "variants": [
+    {
+     "type": "warning-icon",
+     "breakpoint": "desktop"
+    }
+   ]
+  },
+  {
+   "id": "error-icon",
+   "label": "type error-icon, breakpoint desktop",
+   "note": "Khớp.",
+   "variants": [
+    {
+     "type": "error-icon",
+     "breakpoint": "desktop"
+    }
+   ]
+  },
+  {
+   "id": "no-icon",
+   "label": "type no-icon, breakpoint desktop",
+   "note": "Khớp.",
+   "variants": [
+    {
+     "type": "no-icon",
+     "breakpoint": "desktop"
+    }
+   ]
+  },
+  {
+   "id": "avatar",
+   "label": "type avatar, breakpoint desktop",
+   "note": "Khớp.",
+   "variants": [
+    {
+     "type": "avatar",
+     "breakpoint": "desktop"
+    }
+   ]
+  },
+  {
+   "id": "progress-indicator",
+   "label": "type progress-indicator, breakpoint desktop",
+   "note": "Khớp.",
+   "variants": [
+    {
+     "type": "progress-indicator",
+     "breakpoint": "desktop"
+    }
+   ]
+  }
+ ]
+}

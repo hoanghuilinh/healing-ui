@@ -4,10 +4,11 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 
 ## Đang chạy
 
-- Đang gộp chuỗi PR: #118 đến #232 đã merge; #233 Skeleton gộp main, chờ CI.
+- Đang gộp chuỗi PR: #118 đến #233 đã merge; #234 Toast gộp main, chờ CI.
 
 ## Chuỗi đã xong
 
+- 17/12/2026: #233 Skeleton Aligned.
 - 17/12/2026: #232 Menu Aligned.
 - 17/12/2026: #231 Menu slot lên Stable; menu cao tối đa 320 Aligned.
 - 17/12/2026: #230 Menu: thêm MenuHeader (Menu header).
