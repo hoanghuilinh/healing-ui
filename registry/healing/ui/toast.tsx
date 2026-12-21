@@ -8,7 +8,7 @@ import {
   Sparkle2Icon as Sparkle2FillIcon,
   TriangleWarningIcon as TriangleWarningFillIcon,
 } from "@healing-icons/react/fill"
-import { CircleCheckIcon, CircleInfoIcon, CircleWarningIcon, CloudUploadIcon, CubeIcon } from "@healing-icons/react"
+import { CircleCheckIcon, CircleInfoIcon, CircleWarningIcon, CloudUploadIcon, CubeIcon, XmarkIcon } from "@healing-icons/react"
 import { Toaster as Sonner, toast as sonnerToast, type ExternalToast, type ToasterProps as SonnerProps } from "sonner"
 
 import { cn } from "@/registry/healing/lib/utils"
@@ -427,6 +427,88 @@ function notification(title: React.ReactNode, options: NotificationOptions = {})
 }
 toast.notification = notification
 
+type SnackbarViewProps = Omit<React.ComponentProps<"div">, "children"> & {
+  /** Thông điệp: Text sm, tối đa hai dòng (Figma lines=one, two tự theo độ dài). */
+  message: React.ReactNode
+  /** Một hành động chữ (Undo, Retry): Text sm Semibold. */
+  action?: ToastAction
+  /** Có hàm là hiện nút X 48 (Figma showClose: Snackbar không tự ẩn). */
+  onClose?: () => void
+  closeLabel?: string
+}
+
+// Nút chữ, nút X trên nền đảo: cao 48 (vùng chạm), hover nền inverse-solid_hover, focus vòng inverse.
+const SNACKBAR_BUTTON =
+  "inline-flex h-12 shrink-0 cursor-pointer items-center justify-center rounded-xs text-sm font-semibold text-primary-on-inverse outline-none hover:bg-inverse-solid-hover focus-visible:shadow-focus-ring-inverse"
+
+/**
+ * Hình Snackbar theo Figma (Material 3, bản mobile của Toast): rộng 361, cao tối thiểu 48 (hai dòng 68), nền bg-inverse-solid,
+ * bo 4, shadow-lg, đệm trái 16, phải 4. Gọi bằng toast.snackbar(); dùng trực tiếp khi cần vẽ tĩnh.
+ */
+function SnackbarView({ message, action, onClose, closeLabel = "Close notification", className, ...props }: SnackbarViewProps) {
+  return (
+    <div
+      data-slot="snackbar"
+      className={cn(
+        "pointer-events-auto flex min-h-12 w-full max-w-[361px] items-center gap-xs rounded-xs bg-inverse-solid pr-xs pl-2xl shadow-lg",
+        className
+      )}
+      {...props}
+    >
+      <p data-slot="snackbar-message" className="line-clamp-2 min-w-0 flex-1 py-[14px] text-sm text-primary-on-inverse">
+        {message}
+      </p>
+      {action ? (
+        action.href ? (
+          <a href={action.href} onClick={action.onClick} className={cn(SNACKBAR_BUTTON, "px-xl")}>
+            {action.label}
+          </a>
+        ) : (
+          <button type="button" onClick={action.onClick} className={cn(SNACKBAR_BUTTON, "px-xl")}>
+            {action.label}
+          </button>
+        )
+      ) : null}
+      {onClose ? (
+        <button type="button" aria-label={closeLabel} onClick={onClose} className={cn(SNACKBAR_BUTTON, "w-12")}>
+          <XmarkIcon aria-hidden className="size-5" />
+        </button>
+      ) : null}
+    </div>
+  )
+}
+
+type SnackbarOptions = Pick<SnackbarViewProps, "action" | "closeLabel"> &
+  Pick<ExternalToast, "id" | "duration" | "onDismiss" | "onAutoClose"> & {
+    /** Hiện nút X (mặc định false như Figma; bật khi không tự ẩn). */
+    closable?: boolean
+  }
+
+/** Hiện một Snackbar qua cùng Toaster. Có hành động thì giữ ít nhất 10 giây (WCAG 2.2.1), không thì 5 giây. */
+function snackbar(message: React.ReactNode, options: SnackbarOptions = {}) {
+  const { id, duration, onDismiss, onAutoClose, closable = false, action, closeLabel } = options
+  return sonnerToast.custom(
+    (toastId) => (
+      <SnackbarView
+        message={message}
+        closeLabel={closeLabel}
+        action={
+          action && {
+            ...action,
+            onClick: (event) => {
+              action.onClick?.(event)
+              sonnerToast.dismiss(toastId)
+            },
+          }
+        }
+        onClose={closable ? () => sonnerToast.dismiss(toastId) : undefined}
+      />
+    ),
+    { id, duration: duration ?? (action ? 10000 : 5000), onDismiss, onAutoClose }
+  )
+}
+toast.snackbar = snackbar
+
 type ToasterProps = Omit<SonnerProps, "toastOptions" | "richColors" | "closeButton" | "icons" | "theme" | "invert">
 
 /** Đặt một lần ở layout gốc. Mặc định góc dưới phải, rộng 390, cách nhau 8, tối đa 3 toast hiện cùng lúc. */
@@ -444,5 +526,5 @@ function Toaster({ position = "bottom-right", gap = 8, visibleToasts = 3, style,
   )
 }
 
-export { NotificationView, Toaster, toast, ToastView }
-export type { NotificationIntent, NotificationOptions, NotificationViewProps, ToasterProps, ToastOptions, ToastViewProps, ToastIntent, ToastVariant, ToastSize, ToastAction }
+export { NotificationView, SnackbarView, Toaster, toast, ToastView }
+export type { NotificationIntent, NotificationOptions, NotificationViewProps, SnackbarOptions, SnackbarViewProps, ToasterProps, ToastOptions, ToastViewProps, ToastIntent, ToastVariant, ToastSize, ToastAction }

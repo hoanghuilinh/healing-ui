@@ -3,7 +3,7 @@ import type { Metadata } from "next"
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
-import { DemoAvatar, StaticNotification, StaticToast, ToastTriggers } from "@/components/ToastDemos"
+import { DemoAvatar, StaticNotification, StaticSnackbar, StaticToast, ToastTriggers } from "@/components/ToastDemos"
 import { TOAST_SHADCN_MAP } from "@/lib/shadcn-map"
 import type { ToastIntent, ToastVariant } from "@/registry/healing/ui/toast"
 
@@ -21,6 +21,13 @@ const PROPS_TOAST = [
   ["duration", "mili giây; mặc định 5000, có hành động thì không tự ẩn", "5000"],
   ["id, onDismiss, onAutoClose", "như sonner; toast() trả về id, đóng bằng toast.dismiss(id)", ""],
 ] as const
+const PROPS_SNACKBAR = [
+  ["message (tham số 1)", "thông điệp Text sm, tối đa hai dòng", ""],
+  ["action", "một hành động chữ (Undo, Retry): { label, onClick | href }", ""],
+  ["closable", "hiện nút X 48 (khi không tự ẩn)", "false"],
+  ["duration", "ms; mặc định 10000 khi có hành động (WCAG 2.2.1), không thì 5000", ""],
+] as const
+
 const PROPS_NOTIFICATION = [
   ["title (tham số 1)", "tiêu đề, tối đa hai dòng", ""],
   ["description", "mô tả Text sm text-secondary", ""],
@@ -164,11 +171,19 @@ export default function ToastPage() {
               <StaticNotification title="Đã lưu bản nháp" description="Bản nháp tự lưu mỗi 30 giây." />
             </div>
           </Section>
+          <Section level={3} id="snackbar" title="Snackbar" note="toast.snackbar(): bản mobile (Material 3) ở đáy màn hình: nền bg-inverse-solid, bo 4, cao 48 (hai dòng 68), một hành động chữ đậm, nút X tuỳ chọn. Dùng SnackbarView để vẽ tĩnh.">
+            <div className="flex w-full flex-col gap-xl">
+              <StaticSnackbar message="Message" actionLabel="Action" />
+              <StaticSnackbar message="Đã lưu ảnh vào thư viện. Mở ứng dụng Ảnh để xem và chỉnh sửa." actionLabel="Open" closable />
+              <StaticSnackbar message="Đã gửi tin nhắn" />
+            </div>
+          </Section>
         </>
       }
       api={[
         { name: "toast(title, options)", rows: PROPS_TOAST },
         { name: "toast.notification(title, options), NotificationView", rows: PROPS_NOTIFICATION },
+        { name: "toast.snackbar(message, options), SnackbarView", rows: PROPS_SNACKBAR },
         { name: "Toaster", rows: PROPS_TOASTER },
       ]}
       shadcnDiff={

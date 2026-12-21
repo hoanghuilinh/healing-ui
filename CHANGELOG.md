@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 18/12/2026
 
+- **Toast**: thêm `toast.snackbar()` và `SnackbarView` (Figma Snackbar, bản mobile Material 3): nền đảo, một hành động chữ, nút X tuỳ chọn.
 - **Wheel picker** (mới): `WheelPicker`, `WheelPickerColumn`, `WheelPickerLabel` (Figma Wheel picker, Wheel picker column): bộ chọn kiểu bánh xe iOS; mỗi cột là spinbutton.
 
 ## 17/12/2026

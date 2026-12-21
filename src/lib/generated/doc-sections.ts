@@ -7714,6 +7714,12 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Notification"
   },
   {
+    "page": "Toast",
+    "href": "/docs/components/toast",
+    "id": "snackbar",
+    "title": "Snackbar"
+  },
+  {
     "page": "Toggle",
     "href": "/docs/components/toggle",
     "id": "installation",

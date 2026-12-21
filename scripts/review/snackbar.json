@@ -1,0 +1,10 @@
+{
+ "component": "Snackbar",
+ "figmaSet": "17018:7843",
+ "hoverSelector": "[data-slot=\"snackbar\"] button",
+ "rows": [
+  { "id": "action", "label": "lines one, có hành động", "note": "Mặc định Figma: Message, Action.", "variants": [{ "lines": "one", "showAction": true, "showClose": false }] },
+  { "id": "close", "label": "lines one, hành động và nút X", "note": "showClose bật khi Snackbar không tự ẩn.", "variants": [{ "lines": "one", "showAction": true, "showClose": true }] },
+  { "id": "plain", "label": "lines one, chỉ thông điệp", "note": "Không hành động: tự ẩn sau 5 giây.", "variants": [{ "lines": "one", "showAction": false, "showClose": false }] }
+ ]
+}
