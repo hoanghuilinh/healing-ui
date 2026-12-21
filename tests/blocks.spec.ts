@@ -3959,6 +3959,52 @@ test("block features-27: tab tính năng chọn bằng phím mũi tên, vạch b
   expect(Math.round((await tabs.nth(0).boundingBox())!.height)).toBe(128)
 })
 
+test("block features-31 đến 34: chiều cao Figma desktop và mobile", async ({
+  page,
+}) => {
+  const cases: [string, number[], number[]][] = [
+    ["features-31", [944], [1264]],
+    ["features-32", [928], [1348]],
+    ["features-33", [976], [1226]],
+    ["features-34", [928], [1218]],
+  ]
+  for (const [name, desk, mob] of cases) {
+    expect(await sectionHeights(page, name, 1440)).toEqual(desk)
+    expect(await sectionHeights(page, name, 393)).toEqual(mob)
+  }
+})
+
+test("block features-31: tab dọc chọn bằng phím, Link Learn more nằm ngoài nút tab", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto("/view/features-31")
+  // Tablist dùng display: contents để grid xếp Link dưới từng tab: vẫn phải còn trong cây a11y.
+  await expect(
+    page.getByRole("tablist", { includeHidden: false })
+  ).toHaveAttribute("aria-orientation", "vertical")
+  const tabs = page.getByRole("tab")
+  await expect(tabs).toHaveCount(3)
+  await expect(tabs.locator("a")).toHaveCount(0)
+  await expect(
+    page.getByRole("link", { name: "Learn more about deliver instant answers" })
+  ).toBeVisible()
+  await tabs.nth(0).focus()
+  await page.keyboard.press("ArrowDown")
+  await expect(tabs.nth(1)).toBeFocused()
+  await page.keyboard.press("Enter")
+  await expect(tabs.nth(1)).toHaveAttribute("aria-selected", "true")
+  const border = (i: number) =>
+    tabs.nth(i).evaluate((e) => getComputedStyle(e).borderLeftColor)
+  expect(await border(1)).not.toBe(await border(0))
+  const link = page.getByRole("link", {
+    name: "Learn more about share team inboxes",
+  })
+  const tab = (await tabs.nth(0).boundingBox())!
+  const linkBox = (await link.boundingBox())!
+  expect(Math.round(linkBox.y - (tab.y + tab.height))).toBe(16)
+})
+
 test("block faq-02: mục đang mở có nền, mục đóng không nền", async ({
   page,
 }) => {

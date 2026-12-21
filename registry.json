@@ -5695,6 +5695,166 @@
       ]
     },
     {
+      "name": "features-31",
+      "type": "registry:block",
+      "title": "Features 31",
+      "description": "Section tính năng theo Figma Features section (tabs-mockup-05): 3 tab dọc có Learn more bên trái, mockup màn hình trên ô nền xám bên phải.",
+      "dependencies": ["@base-ui/react", "@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/link"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#features-31",
+      "files": [
+        {
+          "path": "registry/healing/blocks/features-31/page.tsx",
+          "type": "registry:page",
+          "target": "app/features-31/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/features-31/components/features-tabs-side.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-31/components/screen-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-31/components/desktop-dashboard.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-31/components/mockup-dashboard.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-31/components/laptop-mockup.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "features-32",
+      "type": "registry:block",
+      "title": "Features 32",
+      "description": "Section tính năng theo Figma Features section (tabs-mockup-06): 3 tab dọc bên trái, mockup màn hình và mockup điện thoại tràn mép bên phải.",
+      "dependencies": ["@base-ui/react", "@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/link"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#features-32",
+      "files": [
+        {
+          "path": "registry/healing/blocks/features-32/page.tsx",
+          "type": "registry:page",
+          "target": "app/features-32/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/features-32/components/features-tabs-side.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-32/components/screen-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-32/components/desktop-dashboard.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-32/components/mockup-dashboard.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-32/components/laptop-mockup.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "features-33",
+      "type": "registry:block",
+      "title": "Features 33",
+      "description": "Section tính năng theo Figma Features section (tabs-mockup-07): 3 tab dọc bên trái, laptop tràn mép phải.",
+      "dependencies": ["@base-ui/react", "@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/link"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#features-33",
+      "files": [
+        {
+          "path": "registry/healing/blocks/features-33/page.tsx",
+          "type": "registry:page",
+          "target": "app/features-33/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/features-33/components/features-tabs-side.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-33/components/screen-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-33/components/desktop-dashboard.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-33/components/mockup-dashboard.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-33/components/laptop-mockup.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "features-34",
+      "type": "registry:block",
+      "title": "Features 34",
+      "description": "Section tính năng theo Figma Features section (tabs-mockup-08): 3 tab dọc bên trái, mockup màn hình lớn tràn mép phải.",
+      "dependencies": ["@base-ui/react", "@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/link"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#features-34",
+      "files": [
+        {
+          "path": "registry/healing/blocks/features-34/page.tsx",
+          "type": "registry:page",
+          "target": "app/features-34/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/features-34/components/features-tabs-side.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-34/components/screen-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-34/components/desktop-dashboard.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-34/components/mockup-dashboard.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-34/components/laptop-mockup.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "pricing-01",
       "type": "registry:block",
       "title": "Pricing 01",

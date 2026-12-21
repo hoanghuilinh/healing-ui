@@ -121,6 +121,10 @@ import FeaturesTabsScreen from "@/registry/healing/blocks/features-27/page"
 import FeaturesTabsPhones from "@/registry/healing/blocks/features-28/page"
 import FeaturesTabsPhone from "@/registry/healing/blocks/features-29/page"
 import FeaturesTabsNotifications from "@/registry/healing/blocks/features-30/page"
+import FeaturesTabsSideScreen from "@/registry/healing/blocks/features-31/page"
+import FeaturesTabsSidePhone from "@/registry/healing/blocks/features-32/page"
+import FeaturesTabsSideLaptop from "@/registry/healing/blocks/features-33/page"
+import FeaturesTabsSideBleed from "@/registry/healing/blocks/features-34/page"
 import Pricing01 from "@/registry/healing/blocks/pricing-01/page"
 import Testimonial01 from "@/registry/healing/blocks/testimonial-01/page"
 import TestimonialLogo from "@/registry/healing/blocks/testimonial-02/page"
@@ -350,6 +354,10 @@ const BLOCK_PAGES: Record<string, React.ComponentType> = {
   "features-28": FeaturesTabsPhones,
   "features-29": FeaturesTabsPhone,
   "features-30": FeaturesTabsNotifications,
+  "features-31": FeaturesTabsSideScreen,
+  "features-32": FeaturesTabsSidePhone,
+  "features-33": FeaturesTabsSideLaptop,
+  "features-34": FeaturesTabsSideBleed,
   "pricing-01": Pricing01,
   "testimonial-01": Testimonial01,
   "testimonial-02": TestimonialLogo,
