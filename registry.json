@@ -11309,6 +11309,68 @@
       ]
     },
     {
+      "name": "content-09",
+      "type": "registry:block",
+      "title": "Content 09",
+      "description": "Section nội dung theo Figma Content section (rich-text-01): bài viết dài một cột: đoạn mở đầu, tiêu đề mục, ảnh ngang và dọc có chú thích, trích dẫn, khung nổi bật, tác giả và nút chia sẻ.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/avatar",
+        "@healing/button",
+        "@healing/icon-button",
+        "@healing/social-button"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#content-09",
+      "files": [
+        {
+          "path": "registry/healing/blocks/content-09/page.tsx",
+          "type": "registry:page",
+          "target": "app/content-09/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/content-09/components/content-rich-text.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/blog-post-07/components/blog-post-story.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "content-10",
+      "type": "registry:block",
+      "title": "Content 10",
+      "description": "Section nội dung theo Figma Content section (rich-text-02): trang chính sách một cột: đoạn văn và tiêu đề mục lg, md.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/avatar",
+        "@healing/button",
+        "@healing/icon-button",
+        "@healing/social-button"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#content-10",
+      "files": [
+        {
+          "path": "registry/healing/blocks/content-10/page.tsx",
+          "type": "registry:page",
+          "target": "app/content-10/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/content-09/components/content-rich-text.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/blog-post-07/components/blog-post-story.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "pricing-02",
       "type": "registry:block",
       "title": "Pricing 02",

@@ -21,7 +21,7 @@ import { SocialLogo } from "@/registry/healing/ui/social-button"
 type Author = { name: string; role: string; initials: string }
 
 /** Tác giả: Avatar xl 48, tên Text md Semibold, dòng phụ Text md. */
-function AuthorLabel({
+export function AuthorLabel({
   name,
   detail,
   initials,
@@ -72,7 +72,7 @@ function ShareLogo({ social }: { social: "x" | "facebook" | "linkedin" }) {
 }
 
 /** Nút Copy link (chép địa chỉ trang, chữ đổi thành "Copied" 2 giây, báo cho trình đọc màn hình) và ba nút chia sẻ. */
-function ShareLinks({ className }: { className?: string }) {
+export function ShareLinks({ className }: { className?: string }) {
   const [copied, setCopied] = React.useState(false)
   React.useEffect(() => {
     if (!copied) return
@@ -124,7 +124,7 @@ function SharePost() {
 }
 
 // Thân bài theo Figma Rich text (các Content item). Tablet trở lên dùng số đo desktop.
-function ArticleHeading({
+export function ArticleHeading({
   size = "md",
   spaced = false,
   children,
@@ -150,7 +150,7 @@ function ArticleHeading({
 }
 
 /** Đoạn văn Text lg (mobile md), các đoạn liền nhau; trong khung nổi bật luôn Text lg. */
-function ArticleText({
+export function ArticleText({
   large,
   children,
 }: {
@@ -170,17 +170,17 @@ function ArticleText({
 }
 
 /** Đoạn mở đầu Text xl (mobile md). */
-function ArticleLead({ children }: { children: React.ReactNode }) {
+export function ArticleLead({ children }: { children: React.ReactNode }) {
   return <p className="text-md text-tertiary tablet:text-xl">{children}</p>
 }
 
 /** Vạch ngăn border-secondary, đệm trên 32 (tính cả vạch). */
-function ArticleDivider() {
+export function ArticleDivider() {
   return <hr className="h-8 border-t-0 border-b border-secondary" />
 }
 
 /** Ảnh bo 12 có chú thích (icon liên kết, Text sm), đệm trên dưới 48 (mobile 40). */
-function ArticleImage({
+export function ArticleImage({
   ratio,
   caption,
 }: {
@@ -214,7 +214,7 @@ function ArticleImage({
  * fg-brand-primary_alt (bar), người nói là dòng chữ (cite) hoặc avatar, tên, chức danh (author); quote-center căn giữa,
  * avatar vuông bo trên tên. Đệm dưới 48 (mobile 40), đệm trên như vậy khi spaced.
  */
-function ArticleQuote({
+export function ArticleQuote({
   cite,
   author,
   center = false,
@@ -284,7 +284,7 @@ function ArticleQuote({
 }
 
 /** Khung nổi bật (Figma feature-text): nền bg-secondary bo 16, đệm 32 (mobile 24 x 20), đệm trên dưới 48 (mobile 32). */
-function ArticleFeature({
+export function ArticleFeature({
   title,
   children,
 }: {

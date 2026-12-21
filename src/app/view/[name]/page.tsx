@@ -233,6 +233,8 @@ import Content05 from "@/registry/healing/blocks/content-05/page"
 import Content06 from "@/registry/healing/blocks/content-06/page"
 import Content07 from "@/registry/healing/blocks/content-07/page"
 import Content08 from "@/registry/healing/blocks/content-08/page"
+import Content09 from "@/registry/healing/blocks/content-09/page"
+import Content10 from "@/registry/healing/blocks/content-10/page"
 import Pricing02 from "@/registry/healing/blocks/pricing-02/page"
 import Pricing03 from "@/registry/healing/blocks/pricing-03/page"
 import Pricing04 from "@/registry/healing/blocks/pricing-04/page"
@@ -614,6 +616,8 @@ const BLOCK_PAGES: Record<string, React.ComponentType> = {
   "content-06": Content06,
   "content-07": Content07,
   "content-08": Content08,
+  "content-09": Content09,
+  "content-10": Content10,
   "pricing-02": Pricing02,
   "pricing-03": Pricing03,
   "pricing-04": Pricing04,

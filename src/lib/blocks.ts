@@ -2792,6 +2792,32 @@ export const BLOCKS: readonly Block[] = [
     ],
   },
   {
+    name: "content-09",
+    title: "Content 09",
+    description:
+      "Section nội dung (rich-text-01): bài viết dài một cột: đoạn mở đầu, tiêu đề mục, ảnh ngang và dọc có chú thích, trích dẫn, khung nổi bật, tác giả và nút chia sẻ.",
+    category: "marketing",
+    figma: "1646:383132",
+    files: [
+      "registry/healing/blocks/content-09/page.tsx",
+      "registry/healing/blocks/content-09/components/content-rich-text.tsx",
+      "registry/healing/blocks/blog-post-07/components/blog-post-story.tsx",
+    ],
+  },
+  {
+    name: "content-10",
+    title: "Content 10",
+    description:
+      "Section nội dung (rich-text-02): trang chính sách một cột: đoạn văn và tiêu đề mục lg, md.",
+    category: "marketing",
+    figma: "1646:383254",
+    files: [
+      "registry/healing/blocks/content-10/page.tsx",
+      "registry/healing/blocks/content-09/components/content-rich-text.tsx",
+      "registry/healing/blocks/blog-post-07/components/blog-post-story.tsx",
+    ],
+  },
+  {
     name: "pricing-02",
     title: "Pricing 02",
     description:

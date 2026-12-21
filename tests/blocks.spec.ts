@@ -5158,6 +5158,40 @@ test("block content-06 đến 08: chiều cao, ảnh và nút đúng Figma", asy
   }
 })
 
+test("block content-09, 10: chiều cao từng mục và cuối bài đúng Figma", async ({
+  page,
+}) => {
+  // [tên, desktop: cao, mục đầu, mục cuối; mobile: cao] theo Figma (mobile content-09 thấp hơn 36: FB-129).
+  const cases: [string, number, number[], number][] = [
+    ["content-09", 4544, [120, 32, 98, 224, 580], 4724],
+    ["content-10", 2346, [224, 98, 364, 98, 364], 3032],
+  ]
+  const measure = () =>
+    page.evaluate(() => {
+      const s = document.querySelector('[data-slot="content-rich-text"]')!
+      const col = s.firstElementChild!.firstElementChild!
+      return {
+        height: Math.round(s.getBoundingClientRect().height),
+        items: [...col.children].map((c) =>
+          Math.round(c.getBoundingClientRect().height)
+        ),
+      }
+    })
+  for (const [name, h, first, mh] of cases) {
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.goto(`/view/${name}`)
+    const d = await measure()
+    expect([name, d.height, d.items.slice(0, 5)]).toEqual([name, h, first])
+    await page.setViewportSize({ width: 393, height: 812 })
+    expect([name, (await measure()).height]).toEqual([name, mh])
+  }
+  // rich-text-01: cuối bài là tác giả và nút chia sẻ cao 72 (đệm trên 24).
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto("/view/content-09")
+  await expect(page.getByText("Product Designer, Layers")).toBeVisible()
+  await expect(page.getByRole("button", { name: "Copy link" })).toBeVisible()
+})
+
 test("block faq-02: mục đang mở có nền, mục đóng không nền", async ({
   page,
 }) => {

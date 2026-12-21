@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 21/12/2026
 
+- **Blocks**: `content-09`, `content-10` (Content section rich-text-01, 02). Component `ContentRichText`: bài viết dài một cột và trang chính sách, dùng lại phần thân bài của `blog-post-07`. Content section đủ 10 type.
 - **Blocks**: `content-06` đến `content-08` (Content section split-image-01 đến 03). Component `ContentSplitImage`: bài viết một bên, ảnh 588 bên kia; 07 có thẻ tên ở đáy ảnh.
 - **Blocks**: `content-02` đến `content-05` (Content section simple-02 đến 05). Component `ContentSimple`: đoạn văn hai cột, có hoặc không có đầu mục và đường kẻ; trích dẫn căn giữa có ảnh đại diện.
 - **Blocks**: `hero-41` đến `hero-44` (Hero header section abstract-angles-01 đến 04). Component `HeroAbstractAngles`: phần trên nền brand nhạt có mép góc cạnh (5 dải xiên), chữ căn giữa; bên dưới là video, màn hình phẳng hoặc laptop. Hero header section đủ 44 type.
