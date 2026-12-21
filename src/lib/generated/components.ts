@@ -1267,6 +1267,22 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "hasPage": false
   },
   {
+    "name": "Requirement list",
+    "slug": "requirement-list",
+    "aliases": [
+      "Checklist",
+      "Password requirements"
+    ],
+    "keywords": [
+      "input conditions",
+      "password requirements",
+      "validation checklist"
+    ],
+    "category": "Forms",
+    "group": "components",
+    "hasPage": true
+  },
+  {
     "name": "Resizable",
     "slug": "resizable",
     "aliases": [

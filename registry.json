@@ -1544,6 +1544,26 @@
       ]
     },
     {
+      "name": "requirement-list",
+      "type": "registry:ui",
+      "title": "Requirement list",
+      "description": "Danh sách điều kiện dưới ô nhập: RequirementList (size sm, md; aria-live) và RequirementItem (status pending, met, failed; icon và chữ đọc kèm trạng thái).",
+      "dependencies": [
+        "@healing-icons/react"
+      ],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/requirement-list",
+      "files": [
+        {
+          "path": "registry/healing/ui/requirement-list.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "message",
       "type": "registry:ui",
       "title": "Message",

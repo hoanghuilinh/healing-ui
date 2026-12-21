@@ -1,0 +1,26 @@
+{
+ "component": "Requirement list",
+ "figmaSet": "18559:306159",
+ "rows": [
+  {
+   "id": "sm",
+   "label": "size sm: pending, met, failed",
+   "note": "",
+   "variants": [
+    {
+     "size": "sm"
+    }
+   ]
+  },
+  {
+   "id": "md",
+   "label": "size md: pending, met, failed",
+   "note": "",
+   "variants": [
+    {
+     "size": "md"
+    }
+   ]
+  }
+ ]
+}

@@ -515,3 +515,7 @@ export const BUBBLE_SHADCN_MAP: readonly ShadcnMapRow[] = [
 export const MESSAGE_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ['<div className="flex gap-3"><Avatar />…</div> (tự dựng)', '<Message name time avatar>…</Message>', "shadcn không có; tin dạng dòng theo Figma Message"],
 ]
+
+export const REQUIREMENT_LIST_SHADCN_MAP: readonly ShadcnMapRow[] = [
+  ['<ul className="text-sm">…</ul> (tự dựng)', '<RequirementList><RequirementItem status="met">…</RequirementItem></RequirementList>', "shadcn không có; trạng thái từng dòng theo Figma Requirement list"],
+]
