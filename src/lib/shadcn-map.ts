@@ -1792,3 +1792,24 @@ export const MARKER_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ["render={<a />}", "render={<a />}", "Giống"],
   ["<MarkerIcon>, <MarkerContent>", "<MarkerIcon>, <MarkerContent>", "Giống"],
 ]
+
+export const MESSAGE_SCROLLER_SHADCN_MAP: readonly ShadcnMapRow[] = [
+  [
+    "<MessageScrollerProvider autoScroll>",
+    "<MessageScrollerProvider autoScroll>",
+    "Giống; autoScroll mặc định true",
+  ],
+  ["scrollPreviousItemPeek", "scrollPreviousItemPeek", "Giống, mặc định 64"],
+  ["<MessageScrollerItem scrollAnchor messageId>", "Giống", "Giống"],
+  [
+    '<MessageScrollerButton direction="end">',
+    "Giống",
+    "Icon button secondary tròn",
+  ],
+  [
+    "useMessageScroller()",
+    "useMessageScroller()",
+    "scrollToEnd, scrollToStart, scrollToItem, atEnd, atStart",
+  ],
+  ["useMessageScrollerVisibility", "(chưa có)", "Chưa làm theo dõi tin đã xem"],
+]

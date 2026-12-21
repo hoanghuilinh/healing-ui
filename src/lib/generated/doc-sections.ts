@@ -5074,6 +5074,60 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Liên kết"
   },
   {
+    "page": "Message scroller",
+    "href": "/docs/components/message-scroller",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Message scroller",
+    "href": "/docs/components/message-scroller",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Message scroller",
+    "href": "/docs/components/message-scroller",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Message scroller",
+    "href": "/docs/components/message-scroller",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Message scroller",
+    "href": "/docs/components/message-scroller",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Message scroller",
+    "href": "/docs/components/message-scroller",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Message scroller",
+    "href": "/docs/components/message-scroller",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Message scroller",
+    "href": "/docs/components/message-scroller",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Message scroller",
+    "href": "/docs/components/message-scroller",
+    "id": "streaming",
+    "title": "Stream câu trả lời"
+  },
+  {
     "page": "Meter",
     "href": "/docs/components/meter",
     "id": "installation",

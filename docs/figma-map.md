@@ -573,6 +573,7 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 | 6 | Collapsible | không có | registry/healing/ui/collapsible.tsx | Xong ([bảng](mapping/collapsible.md)) | Không cần (Figma không có set) | Xong | Stable | Không có hình riêng (bảng mapping): nền cho Accordion, Sidebar, Tree view; Stable không cần trang so (không có hình Figma), kiểm bằng test hành vi |
 | 6 | Direction provider | không có | registry/healing/ui/direction.tsx | Xong ([bảng](mapping/direction-provider.md)) | Không cần (Figma không có set) | Xong | Stable | Hành vi, không có hình (bảng mapping); kiểm bằng test hành vi |
 | 6 | Marker | không có | registry/healing/ui/marker.tsx | Xong ([bảng](mapping/marker.md)) | Không cần (Figma không có set) | Xong | Stable | Không có hình (bảng mapping): như shadcn, màu cỡ theo token; kiểm bằng test hành vi |
+| 6 | Message scroller | không có | registry/healing/ui/message-scroller.tsx | Có ([bảng](mapping/message-scroller.md)) | Không cần (Figma không có set) | Có | Aligned | Không có hình (bảng mapping); tự dựng không thêm @shadcn/react; chưa có theo dõi tin đã xem |
 | 6 | Hover card | không có | registry/healing/ui/hover-card.tsx | Xong ([bảng](mapping/hover-card.md)) | Không cần (Figma không có set) | Xong | Aligned | Khung dùng hình Popover; đề xuất Figma thêm set khi có thiết kế thẻ hồ sơ |
 
 ### Trang Page header ([185:2718](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=185-2718))
