@@ -2,6 +2,10 @@
 
 Thay đổi của component phát hành qua registry `@healing` (cài bằng `npx shadcn add @healing/<tên>`). Component Stable: mọi thay đổi sau đều ghi ở đây (docs/components-plan.md F3).
 
+## 21/12/2026
+
+- **Blocks**: `cta-07` đến `cta-14` (CTA kèm khung iPhone hoặc màn hình dựng bằng CSS, dùng lại khung của newsletter-05 đến 12 với hai nút Learn more, Get started thay ô email); chỉ theme default như Figma.
+
 ## 18/12/2026
 
 - **Blocks**: `cta-03` (chữ trái, nút phải), `cta-04` (thẻ căn giữa), `cta-05` (kèm dải logo khách hàng), `cta-06` (hai cột, lưới logo); theme default và brand.

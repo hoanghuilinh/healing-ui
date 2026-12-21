@@ -3006,6 +3006,47 @@ for (const [name, slot, desk, mob, logos] of [
   })
 }
 
+for (const [name, slot, desk, mob, phones, screens] of [
+  // Mobile cao hơn Figma 64 ở 4 type iPhone: Figma dùng hàng huy hiệu cửa hàng ứng dụng cao 44, code thay bằng hai nút xếp dọc (FB-103).
+  ["cta-07", "cta-iphone", 592, 748, 1, 0],
+  ["cta-08", "cta-iphone-notifications", 752, 748, 1, 0],
+  ["cta-09", "cta-iphones", 704, 748, 2, 0],
+  ["cta-10", "cta-iphone-card", 672, 746, 1, 0],
+  ["cta-11", "cta-screen", 704, 786, 0, 1],
+  ["cta-12", "cta-screen-iphone", 760, 748, 1, 1],
+  ["cta-13", "cta-screen-centered", 734, 672, 0, 1],
+  ["cta-14", "cta-screen-card", 672, 722, 0, 1],
+] as const) {
+  test(`block ${name}: cao khớp Figma; mockup ẩn khỏi trình đọc màn hình; hai nút là link, mobile nút chính lên trên`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.goto(`/view/${name}`)
+    const root = page.locator(`[data-slot=${slot}]`).first()
+    expect(Math.round((await root.boundingBox())!.height)).toBe(desk)
+    const phone = root.locator("[data-slot=iphone-mockup]")
+    await expect(phone).toHaveCount(phones)
+    for (let i = 0; i < phones; i++)
+      await expect(phone.nth(i)).toHaveAttribute("aria-hidden", "true")
+    const screen = root.locator("[data-slot=screen-mockup]")
+    await expect(screen).toHaveCount(screens)
+    if (screens) await expect(screen).toHaveAttribute("aria-hidden", "true")
+    const primary = root.getByRole("link", { name: "Get started" })
+    const secondary = root.getByRole("link", { name: "Learn more" })
+    const a = (await secondary.boundingBox())!
+    const b = (await primary.boundingBox())!
+    expect(a.x).toBeLessThan(b.x)
+    expect(Math.round(a.y)).toBe(Math.round(b.y))
+    await page.setViewportSize({ width: 393, height: 900 })
+    await page.reload()
+    expect(Math.round((await root.boundingBox())!.height)).toBe(mob)
+    const m1 = (await primary.boundingBox())!
+    const m2 = (await secondary.boundingBox())!
+    expect(m1.y).toBeLessThan(m2.y)
+    expect(Math.round(m1.width)).toBe(Math.round(m2.width))
+  })
+}
+
 test("block faq-02: mục đang mở có nền, mục đóng không nền", async ({
   page,
 }) => {

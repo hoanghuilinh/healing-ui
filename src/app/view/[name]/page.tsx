@@ -9,6 +9,14 @@ import CtaLeft from "@/registry/healing/blocks/cta-03/page"
 import CtaCardCentered from "@/registry/healing/blocks/cta-04/page"
 import CtaLogos from "@/registry/healing/blocks/cta-05/page"
 import CtaLogosSplit from "@/registry/healing/blocks/cta-06/page"
+import CtaIphone from "@/registry/healing/blocks/cta-07/page"
+import CtaIphoneNotifications from "@/registry/healing/blocks/cta-08/page"
+import CtaIphones from "@/registry/healing/blocks/cta-09/page"
+import CtaIphoneCard from "@/registry/healing/blocks/cta-10/page"
+import CtaScreen from "@/registry/healing/blocks/cta-11/page"
+import CtaScreenIphone from "@/registry/healing/blocks/cta-12/page"
+import CtaScreenCentered from "@/registry/healing/blocks/cta-13/page"
+import CtaScreenCard from "@/registry/healing/blocks/cta-14/page"
 import Faq01 from "@/registry/healing/blocks/faq-01/page"
 import Newsletter01 from "@/registry/healing/blocks/newsletter-01/page"
 import Newsletter02 from "@/registry/healing/blocks/newsletter-02/page"
@@ -155,6 +163,14 @@ const BLOCK_PAGES: Record<string, React.ComponentType> = {
   "cta-04": CtaCardCentered,
   "cta-05": CtaLogos,
   "cta-06": CtaLogosSplit,
+  "cta-07": CtaIphone,
+  "cta-08": CtaIphoneNotifications,
+  "cta-09": CtaIphones,
+  "cta-10": CtaIphoneCard,
+  "cta-11": CtaScreen,
+  "cta-12": CtaScreenIphone,
+  "cta-13": CtaScreenCentered,
+  "cta-14": CtaScreenCard,
   "faq-01": Faq01,
   "newsletter-01": Newsletter01,
   "newsletter-02": Newsletter02,
