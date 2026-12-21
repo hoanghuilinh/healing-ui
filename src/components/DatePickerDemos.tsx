@@ -67,3 +67,42 @@ export function DatePickerDisabledDaysDemo() {
     />
   )
 }
+
+export function DatePickerModalDemo() {
+  const [range, setRange] = React.useState<DateRange>({})
+  return (
+    <div className="flex flex-wrap items-start gap-xl">
+      <DatePicker
+        presentation="modal"
+        today={TODAY}
+        placeholder="Modal: one date"
+      />
+      <DatePicker
+        presentation="modal"
+        mode="range"
+        value={range}
+        onValueChange={setRange}
+        today={TODAY}
+        placeholder="Modal: date range"
+      />
+    </div>
+  )
+}
+
+export function DatePickerSheetDemo() {
+  return (
+    <div className="flex flex-wrap items-start gap-xl">
+      <DatePicker
+        presentation="sheet"
+        today={TODAY}
+        placeholder="Sheet: one date"
+      />
+      <DatePicker
+        presentation="sheet"
+        mode="range"
+        today={TODAY}
+        placeholder="Sheet: date range"
+      />
+    </div>
+  )
+}

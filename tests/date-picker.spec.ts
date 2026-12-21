@@ -105,3 +105,65 @@ test("date picker: mobile một tháng, không có preset", async ({ page }) => 
   await expect(dialog.getByRole("button", { name: "Last week" })).toHaveCount(0)
   await expect(dialog).toHaveCSS("width", "328px")
 })
+
+test("date picker: tablet range một tháng (808 tràn ở 768)", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 800, height: 900 })
+  await page.goto(URL)
+  await page.locator('[data-slot="date-picker-trigger"]').nth(1).click()
+  const dialog = page.getByRole("dialog", { name: "Choose dates" })
+  await expect(dialog.getByRole("grid")).toHaveCount(1)
+  await expect(dialog).toHaveCSS("width", "328px")
+})
+
+test("date picker modal: hộp thoại giữa màn hình, cỡ như menu", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 1000 })
+  await page.goto(URL)
+  await page.getByRole("button", { name: "Modal: one date" }).click()
+  const dialog = page.getByRole("dialog", { name: "Choose date" })
+  await expect(dialog).toHaveCSS("width", "328px")
+  await expect(dialog).toHaveCSS("height", "504px")
+  const box = await dialog.boundingBox()
+  expect(Math.round(box!.x + box!.width / 2)).toBe(640)
+  await page.keyboard.press("Escape")
+  await expect(dialog).toBeHidden()
+
+  const trigger = page.getByRole("button", { name: "Modal: date range" })
+  await trigger.click()
+  const range = page.getByRole("dialog", { name: "Choose dates" })
+  await expect(range).toHaveCSS("width", "808px")
+  await expect(range).toHaveCSS("height", "452px")
+  await range.getByRole("button", { name: "This week" }).click()
+  await range.getByRole("button", { name: "Apply" }).click()
+  await expect(
+    page.locator('[data-slot="date-picker-trigger"]', {
+      hasText: "Oct 26, 2026 – Nov 1, 2026",
+    })
+  ).toBeVisible()
+})
+
+test("date picker sheet: Bottom sheet, chân tóm tắt khoảng", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 393, height: 852 })
+  await page.goto(URL)
+  await page.getByRole("button", { name: "Sheet: date range" }).click()
+  const sheet = page.getByRole("dialog", { name: "Select dates" })
+  await expect(sheet).toBeVisible()
+  await expect(sheet.getByText("No dates selected")).toBeVisible()
+  await sheet.getByRole("button", { name: "Thursday, October 8, 2026" }).click()
+  await sheet
+    .getByRole("button", { name: "Wednesday, October 14, 2026" })
+    .click()
+  await expect(sheet.getByText("Oct 8 – Oct 14, 7 days")).toBeVisible()
+  await sheet.getByRole("button", { name: "Apply" }).click()
+  await expect(sheet).toBeHidden()
+  await expect(
+    page.locator('[data-slot="date-picker-trigger"]', {
+      hasText: "Oct 8, 2026 – Oct 14, 2026",
+    })
+  ).toHaveCount(2)
+})

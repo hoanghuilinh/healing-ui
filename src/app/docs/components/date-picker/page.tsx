@@ -7,7 +7,9 @@ import {
 import { ComponentDoc } from "@/components/ComponentDoc"
 import {
   DatePickerDisabledDaysDemo,
+  DatePickerModalDemo,
   DatePickerRangeDemo,
+  DatePickerSheetDemo,
   DatePickerSingleDemo,
   DatePickerSizesDemo,
 } from "@/components/DatePickerDemos"
@@ -22,6 +24,11 @@ const PROPS = [
     "value, defaultValue, onValueChange",
     "Date, hoặc { from, to } khi range; đổi khi bấm Apply",
     "",
+  ],
+  [
+    "presentation",
+    "dropdown (Popover dưới nút) · modal (hộp thoại giữa màn hình) · sheet (Bottom sheet cho di động)",
+    "dropdown",
   ],
   ["size", "cỡ nút mở: xs 32 · sm 36 · md 40", "xs"],
   ["placeholder", "chữ khi chưa chọn", '"Select date" · "Select dates"'],
@@ -112,9 +119,25 @@ export default function DatePickerPage() {
             level={3}
             id="range"
             title="Khoảng ngày"
-            note="type dual-dates: desktop có cột preset và hai tháng; dưới 768 còn một tháng, không có preset."
+            note="type dual-dates: desktop có cột preset và hai tháng; dưới 1024 còn một tháng, không có preset."
           >
             <DatePickerRangeDemo />
+          </Section>
+          <Section
+            level={3}
+            id="modal"
+            title="Modal"
+            note="presentation modal (Figma Date picker modal): cùng nội dung, hộp thoại giữa màn hình có nền mờ; dùng khi không đủ chỗ thả xuống."
+          >
+            <DatePickerModalDemo />
+          </Section>
+          <Section
+            level={3}
+            id="sheet"
+            title="Sheet"
+            note="presentation sheet (Figma Date picker sheet): Bottom sheet cho di động, nút lg; range có chân tóm tắt khoảng và số ngày."
+          >
+            <DatePickerSheetDemo />
           </Section>
           <Section
             level={3}
@@ -151,8 +174,14 @@ export default function DatePickerPage() {
       figmaDiff={
         <>
           <li>
-            Một component cho cả dropdown; modal (1547:269867) và sheet
-            (19029:15585) chưa làm, sẽ là khung khác của cùng component.
+            Ba set dropdown (1150:16803), modal (1547:269867), sheet
+            (19029:15585) là một component, chọn khung bằng presentation.
+          </li>
+          <li>
+            Sheet range: Figma xếp nhiều tháng cuộn dọc (header static); code
+            một tháng có nút chuyển tháng; sheet single cao 506 (Figma 540, lịch
+            md 280 giữ nguyên thay vì giãn theo bề ngang). Chưa có type
+            month-year (Wheel picker): ô chọn tháng, năm của lịch là listbox.
           </li>
           <li>
             Ô gõ ngày là Input thường (MM/DD/YYYY), chưa phải Date input theo
@@ -160,7 +189,8 @@ export default function DatePickerPage() {
           </li>
           <li>
             Mobile range: Figma có link Last week, Last month, Last year; code
-            ẩn preset dưới 768. Chưa làm type available-times.
+            ẩn preset dưới 1024 (tablet cũng một tháng, như Figma modal). Chưa
+            làm type available-times.
           </li>
         </>
       }

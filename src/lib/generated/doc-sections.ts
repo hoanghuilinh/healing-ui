@@ -2856,6 +2856,18 @@ export const DOC_SECTIONS: readonly DocSection[] = [
   {
     "page": "Date picker",
     "href": "/docs/components/date-picker",
+    "id": "modal",
+    "title": "Modal"
+  },
+  {
+    "page": "Date picker",
+    "href": "/docs/components/date-picker",
+    "id": "sheet",
+    "title": "Sheet"
+  },
+  {
+    "page": "Date picker",
+    "href": "/docs/components/date-picker",
     "id": "sizes",
     "title": "Cỡ"
   },

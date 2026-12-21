@@ -6,7 +6,7 @@ Claude tự duyệt theo A13 (21/12/2026). Nguồn: Figma Date picker dropdown 1
 |---|---|---|---|
 | Popover + Button + Calendar tự ghép | Date picker dropdown (open, type, state, breakpoint, size) | `DatePicker` một component | Figma có đủ phần nên đóng gói |
 | `mode="single"` | type single-date (328×504) | `mode` single (mặc định) | Lịch md, ô gõ ngày + Today, Cancel, Apply chia đôi |
-| `mode="range"` + `numberOfMonths={2}` | type dual-dates (808×452) | `mode="range"` | Desktop: cột preset 152, hai tháng có vạch ngăn; dưới 768: một tháng |
+| `mode="range"` + `numberOfMonths={2}` | type dual-dates (808×452) | `mode="range"` | Desktop: cột preset 152, hai tháng có vạch ngăn; dưới 1024: một tháng (Figma modal: tablet dùng bản mobile vì 808 tràn ở 768) |
 | (không có) | .Date picker list item (Today, Yesterday...) | `presets` (true, false, mảng) | Mục chọn nền bg-secondary, aria-pressed |
 | (không có) | type available-times | (chưa làm) | |
 | `selected`, `onSelect` | state placeholder · filled | `value`, `defaultValue`, `onValueChange` | Đổi khi Apply; chữ nút "Oct 8, 2026 – Oct 14, 2026" |
@@ -14,4 +14,4 @@ Claude tự duyệt theo A13 (21/12/2026). Nguồn: Figma Date picker dropdown 1
 | (không có) | size xs · sm · md | `size` mặc định xs như Figma | |
 | (không có) | Date input sm trong chân | Input sm, MM/DD/YYYY | Date input theo đoạn sau |
 | PopoverContent align start | menu căn mép phải nút | `align="end"` | |
-| (không có) | modal 1547:269867 · sheet 19029:15585 | (chưa làm) | Cùng component, khung khác |
+| (không có) | modal 1547:269867 · sheet 19029:15585 | `presentation` dropdown · modal · sheet | Cùng nội dung, khung Popover, hộp thoại (nền mờ), Bottom sheet. Sheet range: một tháng có nút chuyển thay vì nhiều tháng cuộn dọc; chưa có month-year (Wheel picker) |

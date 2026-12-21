@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 21/12/2026
 
+- **Component**: `date-picker` thêm prop `presentation` dropdown · modal · sheet (Figma Date picker modal, Date picker sheet): hộp thoại giữa màn hình hoặc Bottom sheet, cùng nội dung; range hai tháng và cột preset chỉ từ 1024 (tablet một tháng như Figma modal).
 - **Component**: `date-input` (Aligned): ô gõ ngày MM/DD/YYYY theo Figma Date input, tự chèn dấu "/", lỗi định dạng bằng aria-invalid; mode single, range (hai ô trong một khung), size xs đến lg, showIcon, readOnly. Date picker dùng Date input cho ô gõ ngày trong lịch nổi.
 - **Component**: `date-picker` (Aligned): nút mở lịch nổi theo Figma Date picker dropdown; mode single (lịch, ô gõ ngày MM/DD/YYYY, Today, Cancel, Apply, 328 × 504) và range (cột preset, hai tháng, hai ô từ đến, 808 × 452; dưới 768 một tháng). Chọn là nháp, Apply mới đổi giá trị. Calendar thêm `data-slot="calendar-month"`.
 - **Component**: `calendar` (Aligned): lưới chọn ngày theo Figma .Date picker calendar; mode single, range, một hoặc hai tháng, size md, sm, ô chọn tháng năm, phím theo APG. Tự dựng, không thêm react-day-picker. Trang docs, bảng ánh xạ `docs/mapping/calendar.md`, test hành vi.

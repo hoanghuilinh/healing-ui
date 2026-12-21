@@ -1079,6 +1079,8 @@
         "@healing/button",
         "@healing/calendar",
         "@healing/date-input",
+        "@healing/dialog",
+        "@healing/drawer",
         "@healing/popover"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/date-picker",
@@ -1088,7 +1090,7 @@
           "type": "registry:ui"
         }
       ],
-      "dependencies": ["@healing-icons/react"]
+      "dependencies": ["@base-ui/react", "@healing-icons/react"]
     },
     {
       "name": "color-picker",
