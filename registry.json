@@ -13582,6 +13582,46 @@
       ]
     },
     {
+      "name": "pricing-20",
+      "type": "registry:block",
+      "title": "Pricing 20",
+      "description": "Đầu trang bảng giá canh trái, Tabs và thanh trượt số người dùng; bảng so sánh ba gói, cột Business viền brand.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/badge",
+        "@healing/featured-icon",
+        "@healing/tabs",
+        "@healing/tooltip",
+        "@healing/slider",
+        "@healing/field",
+        "@healing/input",
+        "@healing/input-group"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#pricing-19",
+      "files": [
+        {
+          "path": "registry/healing/blocks/pricing-20/page.tsx",
+          "type": "registry:page",
+          "target": "app/pricing-20/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/pricing-20/components/pricing-users-table.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/pricing-03/components/pricing-comparison.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/header-03/components/header-section.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "blog-02",
       "type": "registry:block",
       "title": "Blog 02",

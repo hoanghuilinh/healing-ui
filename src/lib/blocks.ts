@@ -3402,6 +3402,20 @@ export const BLOCKS: readonly Block[] = [
     ],
   },
   {
+    name: "pricing-20",
+    title: "Pricing 20",
+    description:
+      "Đầu trang bảng giá canh trái, Tabs và thanh trượt số người dùng; bảng so sánh ba gói, cột Business viền brand.",
+    category: "marketing",
+    figma: "1356:194790",
+    files: [
+      "registry/healing/blocks/pricing-20/page.tsx",
+      "registry/healing/blocks/pricing-20/components/pricing-users-table.tsx",
+      "registry/healing/blocks/pricing-03/components/pricing-comparison.tsx",
+      "registry/healing/blocks/header-03/components/header-section.tsx",
+    ],
+  },
+  {
     name: "blog-02",
     title: "Blog 02",
     description:

@@ -66,6 +66,8 @@ type SliderProps = Omit<SliderPrimitive.Root.Props<number | readonly number[]>, 
   thumbLabels?: readonly string[]
   /** Chữ đọc cho từng giá trị, ví dụ (v) => `${v} triệu đồng`. Mặc định là số đã định dạng theo format. */
   getValueText?: (formattedValue: string, value: number, index: number) => string
+  /** Chữ hiện của nhãn giá trị (valueLabel), ví dụ (f) => `${f} users`. Mặc định là số đã định dạng. */
+  formatValueLabel?: (formattedValue: string, value: number, index: number) => React.ReactNode
 }
 
 /**
@@ -80,6 +82,7 @@ function Slider({
   ticks = false,
   thumbLabels,
   getValueText,
+  formatValueLabel,
   value,
   defaultValue,
   format,
@@ -155,7 +158,8 @@ function Slider({
               )}
               render={(thumbProps, state) => {
                 const v = state.values[i] ?? 0
-                const text = formatter.format(v)
+                const formatted = formatter.format(v)
+                const text = formatValueLabel ? formatValueLabel(formatted, v, i) : formatted
                 return (
                   <div {...thumbProps}>
                     {thumbProps.children}

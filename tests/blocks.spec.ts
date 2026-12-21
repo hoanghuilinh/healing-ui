@@ -5682,3 +5682,39 @@ test("block pricing-15: Tabs đổi giá theo năm", async ({ page }) => {
     await expect(page.getByText("$8/mth")).toBeVisible({ timeout: 1000 })
   }).toPass()
 })
+
+test("block pricing-20: bảng so sánh có thanh trượt người dùng, số đo Figma large-table-02", async ({
+  page,
+}) => {
+  // Figma 1356:194790 (desktop 2448) và 1356:194816 (mobile 5214; code giữ Tabs ở mobile nên cao hơn 84).
+  for (const [w, h] of [
+    [1440, 2448],
+    [393, 5298],
+  ] as const) {
+    await page.setViewportSize({ width: w, height: 900 })
+    await page.goto("/view/pricing-20")
+    const root = page.locator('[data-slot="pricing-users-table"]')
+    expect(Math.round((await root.boundingBox())!.height), `${w}`).toBe(h)
+  }
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto("/view/pricing-20")
+  const table = page.getByRole("table", { name: "Compare plans" })
+  expect(Math.round((await table.locator("thead").boundingBox())!.height)).toBe(334)
+  await expect(table.getByRole("row")).toHaveCount(1 + 6 + 1 + 8 + 1 + 4 + 1)
+
+  const slider = page.getByRole("slider", { name: "Number of users" })
+  await expect(slider).toHaveAttribute("aria-valuetext", "12 users")
+  await expect(page.getByText("12 users", { exact: true })).toBeVisible()
+  await expect(async () => {
+    await slider.focus()
+    await page.keyboard.press("ArrowRight")
+    await expect(slider).toHaveAttribute("aria-valuetext", "13 users", { timeout: 1000 })
+  }).toPass()
+  await expect(page.getByText("13 users", { exact: true })).toBeVisible()
+
+  await expect(table.getByText("$20/mth")).toBeVisible()
+  await expect(async () => {
+    await page.getByRole("tab", { name: "Annual billing" }).click()
+    await expect(table.getByText("$16/mth")).toBeVisible({ timeout: 1000 })
+  }).toPass()
+})
