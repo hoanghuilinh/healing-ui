@@ -76,7 +76,8 @@ Viết tắt nguồn tên: **APG** (W3C ARIA Authoring Practices), **sc** (shadc
 | (không có) | Number input | Number field, Stepper | Number input 16821:36515 (80) | `NumberInput` | controls 2, size 4 | khớp | APG chỉ có role spinbutton (không hệ nào dùng làm tên); BUI NumberField, Ant InputNumber; "Number input" dễ hiểu | BUI, Ant, Chakra | Input, Icon button | Đã có |
 | (không có) | Password input | Password strength | Password strength 17018:7826 | `PasswordInput`, `PasswordStrength` | strength 5 | khớp | Tách trang riêng (17/12/2026, Claude tự duyệt theo A13; trước ghi gộp vào Input): ô có nút mắt và thước đo là API riêng, dùng nhiều, cần đúng a11y; dựng trên Input group | Figma, Mantine PasswordInput | Input group | Đã có |
 | (không có) | Tag input | Tags input, Chips input | Tag input 16820:2661 (108) | | layout 2, style 2 | khớp | Nhập tự do tạo thẻ; khác Combobox multiple (có danh sách gợi ý). Code 17/12/2026 (Claude tự duyệt theo A13): `TagInput` single-line, inner, outer; multi-line để sau | Mantine TagsInput | Tag, Input | Đã có |
-| (không có) | Inline field, Property field | Inline edit | 18559:307692, 18561:8443 | | | Blocks | Pattern sửa tại chỗ (bảng thuộc tính) | Figma | Input | Sau |
+| (không có) | Property field | Inline edit | 18561:8443 | | | Blocks | Pattern sửa tại chỗ (bảng thuộc tính) | Figma | Input | Sau |
+| (không có) | Inline field | Inline input, Property input, Inspector field | Inline field 18559:307692 | `InlineField`, `InlineFieldInput`, `InlineFieldNumber`, `InlineFieldSelectTrigger`, `InlineFieldColor` | size 3, type 4, state 4 | Đã có | Lúc kiểm kê gộp vào Blocks Inline edit; có cấu trúc và API riêng nên thành component (A1b) ([bảng](inline-field.md)) | Figma | Select, Color picker, Button utility | Sau |
 | (không có) | Editable heading | Inline edit title, Editable title | Editable heading 18559:306234 | `EditableHeading` | size 3, state 4 | Đã có | Lúc kiểm kê gộp vào Blocks Inline edit; có API riêng (lưu, huỷ, level) nên thành component (A1b) ([bảng](editable-heading.md)) | Figma | không | Sau |
 | (không có) | Requirement list | Checklist, Password requirements | Requirement list 18559:306159, .Requirement item 18559:306156 | `RequirementList`, `RequirementItem` | size 2, status 3 | Đã có | Lúc kiểm kê để Blocks; có vai trò riêng (ul aria-live, trạng thái đọc bằng chữ) nên thành component (A1b) ([bảng](requirement-list.md)) | Figma | không | Sau |
 | (không có) | Color input | | 18559:306955 | `ColorInput` | size 4 | gộp | Input có ô màu ở đầu: Input group. Code 17/12/2026 (Claude tự duyệt theo A13): file registry riêng `ColorInput` dựng trên Input group (có hành vi mở Color picker, kiểm mã hex); tài liệu là mục Color input ở trang Input group | Figma | Input group | Đã có |
@@ -347,6 +348,7 @@ Người mới thường tìm theo việc cần làm, không theo tên component
 | Skip link | bỏ qua điều hướng, nhảy tới nội dung chính, skip navigation, dùng bàn phím |
 | Slider | thanh kéo, chọn khoảng giá, range |
 | Editable heading | inline edit title, heading field, editable title |
+| Inline field | inline input, property input, inspector field, compact field |
 | Requirement list | input conditions, password requirements, validation checklist |
 | Slider field | kéo để chỉnh số, độ mờ, bảng thuộc tính, scrubber |
 | Spinner | đang tải, loading, chờ, loader |
