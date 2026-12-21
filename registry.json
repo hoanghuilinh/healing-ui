@@ -1544,6 +1544,51 @@
       ]
     },
     {
+      "name": "app-shell-01",
+      "type": "registry:block",
+      "title": "App shell 01",
+      "description": "Khung ứng dụng theo Figma App shell (flush, top bar): Sidebar, App header, Page header, nội dung.",
+      "dependencies": [
+        "@healing-icons/react"
+      ],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/avatar",
+        "@healing/badge",
+        "@healing/breadcrumb",
+        "@healing/button",
+        "@healing/button-utility",
+        "@healing/close-button",
+        "@healing/collapsible",
+        "@healing/empty-state",
+        "@healing/featured-icon",
+        "@healing/icon-button",
+        "@healing/input-group",
+        "@healing/kbd",
+        "@healing/link",
+        "@healing/page-header",
+        "@healing/progress",
+        "@healing/sidebar"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#app-shell-01",
+      "files": [
+        {
+          "path": "registry/healing/blocks/app-shell-01/page.tsx",
+          "type": "registry:page",
+          "target": "app/dashboard/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/app-shell-01/components/app-sidebar.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/app-shell-01/components/app-header.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "not-found-02",
       "type": "registry:block",
       "title": "404 02",

@@ -874,8 +874,8 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
-| 8 | App shell | [19136:1355](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=19136-1355) | registry/healing/ui/app-shell.tsx | Chưa | Chưa | Chưa | Planned |  |
-| 8 | App header | [19135:9225](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=19135-9225) | registry/healing/ui/app-header.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 8 | App shell | [19136:1355](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=19136-1355) | registry/healing/blocks/app-shell-01 (block) | Có | Có | Có | Aligned | style flush, top bar, desktop là block app-shell-01; mobile dùng ngăn kéo thanh bên và header web (Figma mobile dùng App bar, Tab bar: làm ở block sau) |  |
+| 8 | App header | [19135:9225](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=19135-9225) | registry/healing/blocks/app-shell-01/components/app-header.tsx (block) | Có | Có | Có | Aligned | phần của block app-shell-01 (breadcrumb, ô tìm, Help, Notifications, avatar) |  |
 
 ### Trang Dashboard page ([17133:470](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17133-470))
 
