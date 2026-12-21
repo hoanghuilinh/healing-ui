@@ -512,3 +512,18 @@ test("block hero-01: số đo Figma, hai nửa desktop, mobile xếp dọc", asy
   await m.getByRole("button", { name: "Get started" }).click()
   await expect(m.getByRole("status")).toHaveText(/Thanks/)
 })
+
+test("block social-proof-01: số đo Figma, 6 logo một hàng desktop, mobile 3 hàng", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto("/view/social-proof-01")
+  const section = page.getByRole("region", { name: "Join 4,000+ companies already growing" })
+  expect(Math.round((await section.boundingBox())!.height)).toBe(288)
+  const logos = section.getByRole("img")
+  await expect(logos).toHaveCount(6)
+  expect((await logos.nth(0).boundingBox())!.y).toBe((await logos.nth(5).boundingBox())!.y)
+  expect(Math.round((await section.getByRole("img", { name: "Kintsugi" }).boundingBox())!.width)).toBe(123)
+  await page.setViewportSize({ width: 393, height: 852 })
+  await page.goto("/view/social-proof-01")
+  expect(Math.round((await page.getByRole("region", { name: "Join 4,000+ companies already growing" }).boundingBox())!.height)).toBe(324)
+  expect(Math.round((await page.getByRole("region", { name: "Customers, brand" }).boundingBox())!.height)).toBe(324)
+})

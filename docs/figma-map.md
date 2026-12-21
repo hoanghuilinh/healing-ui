@@ -771,7 +771,7 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
-| 8 | Social proof section | [1294:161217](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1294-161217) | registry/healing/ui/social-proof-section.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 8 | Social proof section | [1294:161217](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1294-161217) | registry/healing/blocks/social-proof-01 (block) | Có | Có | Có | Aligned | full-width là social-proof-01 (theme default, brand); 6 logo Company logo xuất SVG vào block (company-logos.ts), logomark màu qua biến primitive; dark và brand một màu như darkMode; 4 type còn lại làm dần |  |
 | 8 | Press mentions section | [1345:564](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1345-564) | registry/healing/ui/press-mentions-section.tsx | Chưa | Chưa | Chưa | Planned |  |
 
 ### Trang Metrics section ([291:164](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=291-164))
