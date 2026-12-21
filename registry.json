@@ -12101,6 +12101,110 @@
       ]
     },
     {
+      "name": "careers-05",
+      "type": "registry:block",
+      "title": "Careers 05",
+      "description": "Section tuyển dụng theo Figma Careers section (card-01): đầu trang giữa, Tabs lọc phòng ban (mobile Select), 5 thẻ vị trí 768 giữa trang.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/badge",
+        "@healing/select",
+        "@healing/tabs"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#careers-05",
+      "files": [
+        {
+          "path": "registry/healing/blocks/careers-05/page.tsx",
+          "type": "registry:page",
+          "target": "app/careers-05/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/careers-05/components/careers-cards.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "careers-06",
+      "type": "registry:block",
+      "title": "Careers 06",
+      "description": "Section tuyển dụng theo Figma Careers section (card-02): chữ trái, lọc địa điểm và 5 thẻ vị trí bên phải.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/badge",
+        "@healing/select",
+        "@healing/tabs"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#careers-06",
+      "files": [
+        {
+          "path": "registry/healing/blocks/careers-06/page.tsx",
+          "type": "registry:page",
+          "target": "app/careers-06/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/careers-05/components/careers-cards.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "careers-07",
+      "type": "registry:block",
+      "title": "Careers 07",
+      "description": "Section tuyển dụng theo Figma Careers section (card-03): đầu trang giữa có Badge, ảnh, thẻ vị trí nhóm theo phòng ban.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/badge",
+        "@healing/select",
+        "@healing/tabs"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#careers-07",
+      "files": [
+        {
+          "path": "registry/healing/blocks/careers-07/page.tsx",
+          "type": "registry:page",
+          "target": "app/careers-07/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/careers-05/components/careers-cards.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "careers-08",
+      "type": "registry:block",
+      "title": "Careers 08",
+      "description": "Section tuyển dụng theo Figma Careers section (card-04): đầu trang trái có lọc địa điểm, nhóm phòng ban có cột chữ, ảnh cuối.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/badge",
+        "@healing/select",
+        "@healing/tabs"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#careers-08",
+      "files": [
+        {
+          "path": "registry/healing/blocks/careers-08/page.tsx",
+          "type": "registry:page",
+          "target": "app/careers-08/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/careers-05/components/careers-cards.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "content-01",
       "type": "registry:block",
       "title": "Content 01",

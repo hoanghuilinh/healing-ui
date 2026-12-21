@@ -246,6 +246,10 @@ import Careers01 from "@/registry/healing/blocks/careers-01/page"
 import Careers02 from "@/registry/healing/blocks/careers-02/page"
 import Careers03 from "@/registry/healing/blocks/careers-03/page"
 import Careers04 from "@/registry/healing/blocks/careers-04/page"
+import Careers05 from "@/registry/healing/blocks/careers-05/page"
+import Careers06 from "@/registry/healing/blocks/careers-06/page"
+import Careers07 from "@/registry/healing/blocks/careers-07/page"
+import Careers08 from "@/registry/healing/blocks/careers-08/page"
 import Content01 from "@/registry/healing/blocks/content-01/page"
 import Content02 from "@/registry/healing/blocks/content-02/page"
 import Content03 from "@/registry/healing/blocks/content-03/page"
@@ -671,6 +675,10 @@ const BLOCK_PAGES: Record<string, React.ComponentType> = {
   "careers-02": Careers02,
   "careers-03": Careers03,
   "careers-04": Careers04,
+  "careers-05": Careers05,
+  "careers-06": Careers06,
+  "careers-07": Careers07,
+  "careers-08": Careers08,
   "content-01": Content01,
   "content-02": Content02,
   "content-03": Content03,

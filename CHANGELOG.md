@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 21/12/2026
 
+- **Blocks**: `careers-05` đến `08` (Careers section card-01 đến card-04): tin tuyển dụng dạng thẻ (Job post card-01, card-02); lọc theo phòng ban (Tabs, mobile Select) và theo địa điểm (Select) chạy thật; nhóm theo phòng ban.
 - **Blocks**: `careers-02`, `03`, `04` (Careers section simple-01, simple-02, simple-04): danh sách vị trí một cột (giữa trang, chia đôi với chữ, kèm ảnh); `CareersSection` thêm prop `type`.
 - **Tài liệu**: 16 set mục con của section (Nav menu item dropdown, Team member, Footer link...) ghi là dựng trong block, không có component riêng (CS-302).
 - **Blocks**: `navbar-11` đến `navbar-20` (Full-width header navigation, 10 type): mục Resources mở panel rộng bằng màn hình ngay dưới thanh (floating: thẻ 1240 nổi); khung menu mobile mở panel thẳng trong danh sách. `SiteHeader` thêm prop `fullWidth`.

@@ -2874,6 +2874,54 @@ export const BLOCKS: readonly Block[] = [
     ],
   },
   {
+    name: "careers-05",
+    title: "Careers 05",
+    description:
+      "Section tuyển dụng (card-01): đầu trang giữa, Tabs lọc phòng ban (mobile Select), 5 thẻ vị trí 768 giữa trang.",
+    category: "marketing",
+    figma: "1507:252409",
+    files: [
+      "registry/healing/blocks/careers-05/page.tsx",
+      "registry/healing/blocks/careers-05/components/careers-cards.tsx",
+    ],
+  },
+  {
+    name: "careers-06",
+    title: "Careers 06",
+    description:
+      "Section tuyển dụng (card-02): chữ trái, lọc địa điểm và 5 thẻ vị trí bên phải.",
+    category: "marketing",
+    figma: "1507:252418",
+    files: [
+      "registry/healing/blocks/careers-06/page.tsx",
+      "registry/healing/blocks/careers-05/components/careers-cards.tsx",
+    ],
+  },
+  {
+    name: "careers-07",
+    title: "Careers 07",
+    description:
+      "Section tuyển dụng (card-03): đầu trang giữa có Badge, ảnh, thẻ vị trí nhóm theo phòng ban.",
+    category: "marketing",
+    figma: "1507:252420",
+    files: [
+      "registry/healing/blocks/careers-07/page.tsx",
+      "registry/healing/blocks/careers-05/components/careers-cards.tsx",
+    ],
+  },
+  {
+    name: "careers-08",
+    title: "Careers 08",
+    description:
+      "Section tuyển dụng (card-04): đầu trang trái có lọc địa điểm, nhóm phòng ban có cột chữ, ảnh cuối.",
+    category: "marketing",
+    figma: "1507:252422",
+    files: [
+      "registry/healing/blocks/careers-08/page.tsx",
+      "registry/healing/blocks/careers-05/components/careers-cards.tsx",
+    ],
+  },
+  {
     name: "content-01",
     title: "Content 01",
     description:

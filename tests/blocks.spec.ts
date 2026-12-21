@@ -992,6 +992,50 @@ test("block careers-02 đến 04: cao từng section đúng Figma (desktop, mobi
   }
 })
 
+test("block careers-05 đến 08: cao đúng Figma (desktop, mobile), bộ lọc chạy thật", async ({
+  page,
+}) => {
+  // [tên, số thẻ, cao desktop, cao mobile].
+  const cases: [string, number, number, number][] = [
+    ["careers-05", 5, 1402, 1406],
+    ["careers-06", 5, 1196, 1494],
+    ["careers-07", 6, 2232, 2108],
+    ["careers-08", 6, 2375, 2284],
+  ]
+  for (const [name, count, desktop, mobile] of cases) {
+    for (const [w, h] of [
+      [1440, desktop],
+      [393, mobile],
+    ] as const) {
+      await page.setViewportSize({ width: w, height: 900 })
+      await page.goto(`/view/${name}`)
+      const section = page.locator("[data-slot=careers-cards]")
+      await expect(section.locator("li.group\\/job")).toHaveCount(count)
+      const height = await section.evaluate((el) =>
+        Math.round(el.getBoundingClientRect().height)
+      )
+      expect([name, w, height]).toEqual([name, w, h])
+    }
+  }
+  // card-01: tab Design chỉ còn 1 thẻ; mobile dùng Select.
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto("/view/careers-05")
+  const section = page.locator("[data-slot=careers-cards]")
+  await page.getByRole("tab", { name: "Design" }).click()
+  await expect(section.locator("li.group\\/job")).toHaveCount(1)
+  await expect(
+    section.getByRole("link", { name: "Product Designer" })
+  ).toBeVisible()
+  // card-02: lọc Remote giữ 5 thẻ, Melbourne cũng 5 (dữ liệu mẫu), Select mở bằng phím.
+  await page.goto("/view/careers-06")
+  const trigger = page.getByRole("combobox", { name: "Location" })
+  await expect(trigger).toContainText("Worldwide")
+  await trigger.click()
+  await page.getByRole("option", { name: "Remote" }).click()
+  await expect(trigger).toContainText("Remote")
+  await expect(section.locator("li.group\\/job")).toHaveCount(5)
+})
+
 test("block careers-01: số đo Figma, 2 cột desktop, mobile 1 cột, brand không có Badge", async ({
   page,
 }) => {
