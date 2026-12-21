@@ -1294,6 +1294,15 @@
         "message cluster",
         "conversation thread"
       ]
+    },
+    {
+      "id": "18559:306234",
+      "name": "Editable heading",
+      "keywords": [
+        "inline edit title",
+        "heading field",
+        "editable title"
+      ]
     }
   ]
 }

@@ -2614,6 +2614,78 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Cạnh"
   },
   {
+    "page": "Editable heading",
+    "href": "/docs/components/editable-heading",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Editable heading",
+    "href": "/docs/components/editable-heading",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Editable heading",
+    "href": "/docs/components/editable-heading",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Editable heading",
+    "href": "/docs/components/editable-heading",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Editable heading",
+    "href": "/docs/components/editable-heading",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Editable heading",
+    "href": "/docs/components/editable-heading",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Editable heading",
+    "href": "/docs/components/editable-heading",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Editable heading",
+    "href": "/docs/components/editable-heading",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Editable heading",
+    "href": "/docs/components/editable-heading",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Editable heading",
+    "href": "/docs/components/editable-heading",
+    "id": "task",
+    "title": "Tên task"
+  },
+  {
+    "page": "Editable heading",
+    "href": "/docs/components/editable-heading",
+    "id": "sizes",
+    "title": "Size"
+  },
+  {
+    "page": "Editable heading",
+    "href": "/docs/components/editable-heading",
+    "id": "placeholder",
+    "title": "Trống"
+  },
+  {
     "page": "Empty state",
     "href": "/docs/components/empty-state",
     "id": "installation",

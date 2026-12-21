@@ -1544,6 +1544,26 @@
       ]
     },
     {
+      "name": "editable-heading",
+      "type": "registry:ui",
+      "title": "Editable heading",
+      "description": "Tiêu đề sửa tại chỗ: EditableHeading (size h1, h2, h3; textarea tự giãn; Enter lưu, Esc huỷ, không lưu rỗng; level bọc thẻ tiêu đề).",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/editable-heading",
+      "files": [
+        {
+          "path": "registry/healing/ui/editable-heading.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "requirement-list",
       "type": "registry:ui",
       "title": "Requirement list",
