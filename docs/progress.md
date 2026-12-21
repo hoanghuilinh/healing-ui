@@ -4,10 +4,11 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 
 ## Đang chạy
 
-- Đang gộp chuỗi PR: #118 đến #297 đã merge; #298 Blocks gộp main, chờ CI.
+- Đang gộp chuỗi PR: #118 đến #298 đã merge; #299 Blocks gộp main, chờ CI.
 
 ## Chuỗi đã xong
 
+- 17/12/2026: #298 Blocks: pricing-01 (Pricing section simple-cards-01).
 - 17/12/2026: #297 Blocks Aligned.
 - 17/12/2026: #296 Blocks Aligned.
 - 17/12/2026: #295 Blocks: contact-01, contact-02 (Contact section).
