@@ -4,6 +4,9 @@ import { cn } from "@/registry/healing/lib/utils"
 import { ContactForm } from "@/registry/healing/blocks/contact-02/components/contact-form-section"
 import { ContactChannels } from "@/registry/healing/blocks/contact-03/components/contact-channels"
 import { ContactCardGrid } from "@/registry/healing/blocks/contact-06/components/contact-cards"
+import { ContactServicesForm } from "@/registry/healing/blocks/contact-10/components/contact-split-form"
+import { MapMockup } from "@/registry/healing/blocks/contact-14/components/contact-channels-map"
+import { Link } from "@/registry/healing/ui/link"
 import { HeaderSection } from "@/registry/healing/blocks/header-03/components/header-section"
 
 // Block contact-21 đến 23 (Figma Contact page header 1457:244929): đầu trang Liên hệ = Header section (h1, actions none) và phần
@@ -11,16 +14,31 @@ import { HeaderSection } from "@/registry/healing/blocks/header-03/components/he
 // simple-links-01: Header center, 3 kênh liên hệ chữ giữa như contact-03.
 // simple-links-02: Header left, 4 thẻ liên hệ như contact-06.
 // simple-form: Header center, form liên hệ như contact-02 rộng 480 giữa khung (mobile tràn rộng).
+// Block contact-24 đến 26 (form-and-image-01, form-and-image-02, form-and-map): không có Header section; tiêu đề h1 và form trong
+// khối 448, ảnh hoặc bản đồ là ô trang trí (ảnh aria-hidden, bản đồ role img) chỉ hiện từ desktop như Figma. Mobile đệm 64, lề 16,
+// tiêu đề 36 (Display lg bản mobile), mô tả Text lg cách 16, cách form 48.
+// form-and-image-01: đệm trên 64 dưới 96, khung 1280 hai cột 588 cách 64; khối 448 giữa cột trái; ảnh cao 800 bên phải;
+// tiêu đề Display md, mô tả Text xl cách 20.
+// form-and-image-02: ảnh tràn mép nửa trái; nửa phải đệm 96, khối 448 giữa; tiêu đề Display lg, mô tả có link email cách 24;
+// form có nhóm Services như contact-10 (Figma mobile bỏ Services; code giữ ở mọi cỡ, FB-131).
+// form-and-map: nửa trái như form-and-image-02 (khối giữa theo chiều dọc, cao tối thiểu 960), bản đồ tràn mép nửa phải.
 
 export type ContactPageHeaderType =
-  "simple-links-01" | "simple-links-02" | "simple-form"
+  | "simple-links-01"
+  | "simple-links-02"
+  | "simple-form"
+  | "form-and-image-01"
+  | "form-and-image-02"
+  | "form-and-map"
+
+type SplitType = "form-and-image-01" | "form-and-image-02" | "form-and-map"
 
 type ContactPageHeaderProps = React.ComponentProps<"div"> & {
   type?: ContactPageHeaderType
 }
 
 const HEADER: Record<
-  ContactPageHeaderType,
+  Exclude<ContactPageHeaderType, SplitType>,
   { alignment: "center" | "left"; title: string; description: string }
 > = {
   "simple-links-01": {
@@ -50,11 +68,122 @@ function Body({ children }: { children: React.ReactNode }) {
   )
 }
 
+function Intro({
+  large,
+  children,
+}: {
+  large?: boolean
+  children: React.ReactNode
+}) {
+  return (
+    <div
+      className={cn(
+        "flex flex-col gap-2xl",
+        large ? "tablet:gap-4xl" : "tablet:gap-3xl"
+      )}
+    >
+      <h1
+        className={cn(
+          "text-display-lg font-semibold text-primary",
+          !large && "tablet:text-display-md"
+        )}
+      >
+        Contact us
+      </h1>
+      <p className="text-lg text-tertiary tablet:text-xl">{children}</p>
+    </div>
+  )
+}
+
+function Split({
+  type,
+  className,
+  ...props
+}: React.ComponentProps<"div"> & { type: SplitType }) {
+  if (type === "form-and-image-01") {
+    return (
+      <div
+        data-slot="contact-page-header"
+        data-type={type}
+        className={cn(
+          "bg-primary py-8xl tablet:pt-8xl tablet:pb-10xl",
+          className
+        )}
+        {...props}
+      >
+        <div className="mx-auto grid w-full max-w-[1280px] gap-8xl px-2xl tablet:px-3xl desktop:grid-cols-2">
+          <div className="flex items-center justify-center">
+            <div className="flex w-full flex-col gap-7xl tablet:w-[448px]">
+              <Intro>Our friendly team would love to hear from you.</Intro>
+              <ContactForm />
+            </div>
+          </div>
+          <div
+            aria-hidden
+            className="hidden h-[800px] bg-tertiary desktop:block"
+          />
+        </div>
+      </div>
+    )
+  }
+  const image = type === "form-and-image-02"
+  const media = image ? (
+    <div aria-hidden className="hidden bg-tertiary desktop:block" />
+  ) : (
+    <MapMockup
+      label="Map showing our office in Melbourne"
+      className="hidden desktop:flex"
+    />
+  )
+  return (
+    <div
+      data-slot="contact-page-header"
+      data-type={type}
+      className={cn(
+        "grid bg-primary desktop:grid-cols-2",
+        !image && "desktop:min-h-[960px]",
+        className
+      )}
+      {...props}
+    >
+      {image && media}
+      <div className="flex items-center justify-center px-2xl py-8xl tablet:px-3xl tablet:py-10xl">
+        <div className="flex w-full flex-col gap-7xl tablet:w-[448px]">
+          {image ? (
+            <Intro large>
+              You can reach us anytime via{" "}
+              <Link
+                size="md"
+                hierarchy="color"
+                href="mailto:hi@example.com"
+                className="text-lg font-normal tablet:text-xl"
+              >
+                hi@example.com
+              </Link>
+            </Intro>
+          ) : (
+            <Intro large>Our friendly team would love to hear from you.</Intro>
+          )}
+          {image ? <ContactServicesForm /> : <ContactForm />}
+        </div>
+      </div>
+      {!image && media}
+    </div>
+  )
+}
+
 export function ContactPageHeader({
   type = "simple-form",
   className,
   ...props
 }: ContactPageHeaderProps) {
+  if (
+    type === "form-and-image-01" ||
+    type === "form-and-image-02" ||
+    type === "form-and-map"
+  ) {
+    return <Split type={type} className={className} {...props} />
+  }
   const header = HEADER[type]
   return (
     <div

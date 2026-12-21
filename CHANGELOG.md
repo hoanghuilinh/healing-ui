@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 21/12/2026
 
+- **Blocks**: `contact-24` đến `contact-26` (Contact page header form-and-image-01, 02, form-and-map): tiêu đề và form một nửa, ảnh hoặc bản đồ nửa kia; `ContactServicesForm` (contact-10) và `MapMockup` (contact-14) xuất ra để dùng lại.
 - **Blocks**: `contact-21` đến `contact-23` (Contact page header simple-links-01, 02, simple-form). Component `ContactPageHeader`; `ContactForm` (contact-02) và `ContactCardGrid` (contact-06) xuất ra để dùng lại.
 - **Blocks**: `press-01` (Press mentions section). Component `PressMentionsSection`: câu dẫn và dải logo báo chí mẫu, theme default, brand.
 - **Blocks**: `content-09`, `content-10` (Content section rich-text-01, 02). Component `ContentRichText`: bài viết dài một cột và trang chính sách, dùng lại phần thân bài của `blog-post-07`. Content section đủ 10 type.

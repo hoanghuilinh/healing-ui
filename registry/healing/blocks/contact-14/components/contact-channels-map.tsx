@@ -45,7 +45,7 @@ const CHANNELS: Channel[] = [
   },
 ]
 
-function MapMockup({
+export function MapMockup({
   label,
   className,
 }: {

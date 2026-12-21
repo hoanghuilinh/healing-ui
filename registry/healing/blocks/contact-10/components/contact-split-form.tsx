@@ -72,11 +72,6 @@ export function ContactSplitForm({
   className,
   ...props
 }: ContactSplitFormProps) {
-  const id = React.useId()
-  const [country, setCountry] = React.useState("US")
-  const [message, setMessage] = React.useState("")
-  const [sent, setSent] = React.useState(false)
-  const code = COUNTRIES.find((c) => c.value === country)?.code
   return (
     <section className={cn("flex bg-primary", className)} {...props}>
       <div className="flex flex-1 justify-center px-2xl py-8xl tablet:px-3xl tablet:py-10xl">
@@ -89,141 +84,153 @@ export function ContactSplitForm({
               {description}
             </p>
           </div>
-          <form
-            className="flex w-full flex-col gap-5xl"
-            onSubmit={(event) => {
-              event.preventDefault()
-              setSent(true)
-            }}
-          >
-            <div className="flex flex-col gap-4xl">
-              <div className="flex flex-col gap-4xl tablet:flex-row tablet:gap-5xl">
-                <Field className="flex-1">
-                  <FieldLabel htmlFor={`${id}-first`} required>
-                    First name
-                  </FieldLabel>
-                  <Input
-                    id={`${id}-first`}
-                    name="first-name"
-                    size="lg"
-                    placeholder="First name"
-                    autoComplete="given-name"
-                    required
-                  />
-                </Field>
-                <Field className="flex-1">
-                  <FieldLabel htmlFor={`${id}-last`} required>
-                    Last name
-                  </FieldLabel>
-                  <Input
-                    id={`${id}-last`}
-                    name="last-name"
-                    size="lg"
-                    placeholder="Last name"
-                    autoComplete="family-name"
-                    required
-                  />
-                </Field>
-              </div>
-              <Field>
-                <FieldLabel htmlFor={`${id}-email`} required>
-                  Email
-                </FieldLabel>
-                <Input
-                  id={`${id}-email`}
-                  name="email"
-                  type="email"
-                  size="lg"
-                  placeholder="you@company.com"
-                  autoComplete="email"
-                  required
-                />
-              </Field>
-              {/* Không bọc Field: Field gắn cùng id cho mọi ô bên trong (Select và ô số), nên dùng Label htmlFor như contact-02. */}
-              <div className="flex flex-col gap-sm">
-                <Label htmlFor={`${id}-phone`}>Phone number</Label>
-                <InputGroup size="lg">
-                  <InputGroupAddon>
-                    <Select
-                      size="lg"
-                      items={COUNTRIES}
-                      value={country}
-                      onValueChange={(value) => value && setCountry(value)}
-                    >
-                      <SelectTrigger aria-label="Country code">
-                        <SelectValue />
-                      </SelectTrigger>
-                      <SelectContent className="w-48">
-                        {COUNTRIES.map((c) => (
-                          <SelectItem
-                            key={c.value}
-                            value={c.value}
-                            description={c.code}
-                          >
-                            {c.label}
-                          </SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
-                  </InputGroupAddon>
-                  <InputGroupInput
-                    id={`${id}-phone`}
-                    name="phone"
-                    type="tel"
-                    autoComplete="tel-national"
-                    placeholder={`${code} (555) 000-0000`}
-                  />
-                </InputGroup>
-              </div>
-              <Field>
-                <FieldLabel htmlFor={`${id}-message`} required>
-                  Message
-                </FieldLabel>
-                <Textarea
-                  id={`${id}-message`}
-                  name="message"
-                  size="md"
-                  placeholder="Leave us a message..."
-                  maxLength={MAX}
-                  value={message}
-                  onValueChange={setMessage}
-                  required
-                />
-                <FieldDescription aside={`${message.length}/${MAX}`}>
-                  {""}
-                </FieldDescription>
-              </Field>
-              <fieldset className="flex flex-col gap-2xl">
-                <legend className="mb-2xl text-sm font-medium text-secondary">
-                  Services
-                </legend>
-                <div className="grid grid-cols-2 gap-x-8xl gap-y-2xl">
-                  {SERVICES.map((service) => (
-                    <Field key={service} orientation="horizontal" size="sm">
-                      <Checkbox name="services" value={service} size="sm" />
-                      <FieldLabel>{service}</FieldLabel>
-                    </Field>
-                  ))}
-                </div>
-              </fieldset>
-            </div>
-            <div className="flex flex-col gap-2xl">
-              <Button type="submit" size="xl" className="w-full">
-                Get started
-              </Button>
-              <p
-                role="status"
-                className="text-center text-sm text-secondary empty:hidden"
-              >
-                {sent
-                  ? "Thanks for reaching out. We’ll get back to you within one business day."
-                  : ""}
-              </p>
-            </div>
-          </form>
+          <ContactServicesForm />
         </div>
       </div>
       <div aria-hidden className="hidden flex-1 bg-tertiary desktop:block" />
     </section>
+  )
+}
+
+/** Form liên hệ có nhóm Services (Figma Form của simple-form-03): trường như ContactForm, 6 ô Services 2 cột, nút Get started. */
+export function ContactServicesForm({ className }: { className?: string }) {
+  const id = React.useId()
+  const [country, setCountry] = React.useState("US")
+  const [message, setMessage] = React.useState("")
+  const [sent, setSent] = React.useState(false)
+  const code = COUNTRIES.find((c) => c.value === country)?.code
+  return (
+    <form
+      className={cn("flex w-full flex-col gap-5xl", className)}
+      onSubmit={(event) => {
+        event.preventDefault()
+        setSent(true)
+      }}
+    >
+      <div className="flex flex-col gap-4xl">
+        <div className="flex flex-col gap-4xl tablet:flex-row tablet:gap-5xl">
+          <Field className="flex-1">
+            <FieldLabel htmlFor={`${id}-first`} required>
+              First name
+            </FieldLabel>
+            <Input
+              id={`${id}-first`}
+              name="first-name"
+              size="lg"
+              placeholder="First name"
+              autoComplete="given-name"
+              required
+            />
+          </Field>
+          <Field className="flex-1">
+            <FieldLabel htmlFor={`${id}-last`} required>
+              Last name
+            </FieldLabel>
+            <Input
+              id={`${id}-last`}
+              name="last-name"
+              size="lg"
+              placeholder="Last name"
+              autoComplete="family-name"
+              required
+            />
+          </Field>
+        </div>
+        <Field>
+          <FieldLabel htmlFor={`${id}-email`} required>
+            Email
+          </FieldLabel>
+          <Input
+            id={`${id}-email`}
+            name="email"
+            type="email"
+            size="lg"
+            placeholder="you@company.com"
+            autoComplete="email"
+            required
+          />
+        </Field>
+        {/* Không bọc Field: Field gắn cùng id cho mọi ô bên trong (Select và ô số), nên dùng Label htmlFor như contact-02. */}
+        <div className="flex flex-col gap-sm">
+          <Label htmlFor={`${id}-phone`}>Phone number</Label>
+          <InputGroup size="lg">
+            <InputGroupAddon>
+              <Select
+                size="lg"
+                items={COUNTRIES}
+                value={country}
+                onValueChange={(value) => value && setCountry(value)}
+              >
+                <SelectTrigger aria-label="Country code">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent className="w-48">
+                  {COUNTRIES.map((c) => (
+                    <SelectItem
+                      key={c.value}
+                      value={c.value}
+                      description={c.code}
+                    >
+                      {c.label}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </InputGroupAddon>
+            <InputGroupInput
+              id={`${id}-phone`}
+              name="phone"
+              type="tel"
+              autoComplete="tel-national"
+              placeholder={`${code} (555) 000-0000`}
+            />
+          </InputGroup>
+        </div>
+        <Field>
+          <FieldLabel htmlFor={`${id}-message`} required>
+            Message
+          </FieldLabel>
+          <Textarea
+            id={`${id}-message`}
+            name="message"
+            size="md"
+            placeholder="Leave us a message..."
+            maxLength={MAX}
+            value={message}
+            onValueChange={setMessage}
+            required
+          />
+          <FieldDescription aside={`${message.length}/${MAX}`}>
+            {""}
+          </FieldDescription>
+        </Field>
+        <fieldset className="flex flex-col gap-2xl">
+          <legend className="mb-2xl text-sm font-medium text-secondary">
+            Services
+          </legend>
+          <div className="grid grid-cols-2 gap-x-8xl gap-y-2xl">
+            {SERVICES.map((service) => (
+              <Field key={service} orientation="horizontal" size="sm">
+                <Checkbox name="services" value={service} size="sm" />
+                <FieldLabel>{service}</FieldLabel>
+              </Field>
+            ))}
+          </div>
+        </fieldset>
+      </div>
+      <div className="flex flex-col gap-2xl">
+        <Button type="submit" size="xl" className="w-full">
+          Get started
+        </Button>
+        <p
+          role="status"
+          className="text-center text-sm text-secondary empty:hidden"
+        >
+          {sent
+            ? "Thanks for reaching out. We’ll get back to you within one business day."
+            : ""}
+        </p>
+      </div>
+    </form>
   )
 }

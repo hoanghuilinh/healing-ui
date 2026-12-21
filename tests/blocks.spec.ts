@@ -5262,6 +5262,41 @@ test("block contact-21 đến 23: đầu trang Liên hệ cao đúng Figma", asy
   expect(Math.round(form!.width)).toBe(480)
 })
 
+test("block contact-24 đến 26: đầu trang Liên hệ hai nửa đúng Figma", async ({
+  page,
+}) => {
+  // [tên, desktop: cao, [x, đỉnh] h1, [x, đỉnh, rộng, cao] ảnh hoặc bản đồ; mobile: cao] theo Figma.
+  // contact-25 mobile giữ nhóm Services (Figma mobile bỏ), cao hơn 128 (FB-131).
+  const cases: [string, number, number[], number[], number][] = [
+    ["contact-24", 960, [170, 100], [752, 64, 588, 800], 972],
+    ["contact-25", 1048, [856, 96], [0, 0, 720, 1048], 1100],
+    ["contact-26", 960, [136, 106], [720, 0, 720, 960], 972],
+  ]
+  const measure = () =>
+    page.evaluate(() => {
+      const s = document.querySelector('[data-slot="contact-page-header"]')!
+      const sr = s.getBoundingClientRect()
+      const h = s.querySelector("h1")!.getBoundingClientRect()
+      const m = s
+        .querySelector('[aria-hidden="true"].bg-tertiary, [role="img"]')!
+        .getBoundingClientRect()
+      return {
+        height: Math.round(sr.height),
+        h1: [h.x, h.y - sr.y].map(Math.round),
+        media: [m.x, m.y - sr.y, m.width, m.height].map(Math.round),
+      }
+    })
+  for (const [name, h, h1, media, mh] of cases) {
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.goto(`/view/${name}`)
+    expect([name, await measure()]).toEqual([name, { height: h, h1, media }])
+    await page.setViewportSize({ width: 393, height: 812 })
+    const m = await measure()
+    // Mobile: ảnh, bản đồ ẩn như Figma.
+    expect([name, m.height, m.media[2]]).toEqual([name, mh, 0])
+  }
+})
+
 test("block faq-02: mục đang mở có nền, mục đóng không nền", async ({
   page,
 }) => {

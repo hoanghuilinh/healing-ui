@@ -6196,6 +6196,14 @@
           "type": "registry:component"
         },
         {
+          "path": "registry/healing/blocks/contact-10/components/contact-split-form.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/contact-14/components/contact-channels-map.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "registry/healing/blocks/header-03/components/header-section.tsx",
           "type": "registry:component"
         }
@@ -6246,6 +6254,14 @@
           "type": "registry:component"
         },
         {
+          "path": "registry/healing/blocks/contact-10/components/contact-split-form.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/contact-14/components/contact-channels-map.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "registry/healing/blocks/header-03/components/header-section.tsx",
           "type": "registry:component"
         }
@@ -6293,6 +6309,188 @@
         },
         {
           "path": "registry/healing/blocks/contact-06/components/contact-cards.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/contact-10/components/contact-split-form.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/contact-14/components/contact-channels-map.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/header-03/components/header-section.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "contact-24",
+      "type": "registry:block",
+      "title": "Contact 24",
+      "description": "Đầu trang Liên hệ theo Figma Contact page header (form-and-image-01): tiêu đề, form bên trái và ảnh bên phải.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/checkbox",
+        "@healing/field",
+        "@healing/input",
+        "@healing/input-group",
+        "@healing/label",
+        "@healing/select",
+        "@healing/textarea",
+        "@healing/featured-icon",
+        "@healing/link",
+        "@healing/tabs"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#contact-24",
+      "files": [
+        {
+          "path": "registry/healing/blocks/contact-24/page.tsx",
+          "type": "registry:page",
+          "target": "app/contact-24/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/contact-21/components/contact-page-header.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/contact-02/components/contact-form-section.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/contact-03/components/contact-channels.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/contact-06/components/contact-cards.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/contact-10/components/contact-split-form.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/contact-14/components/contact-channels-map.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/header-03/components/header-section.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "contact-25",
+      "type": "registry:block",
+      "title": "Contact 25",
+      "description": "Đầu trang Liên hệ theo Figma Contact page header (form-and-image-02): ảnh tràn mép bên trái, tiêu đề và form có nhóm Services bên phải.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/checkbox",
+        "@healing/field",
+        "@healing/input",
+        "@healing/input-group",
+        "@healing/label",
+        "@healing/select",
+        "@healing/textarea",
+        "@healing/featured-icon",
+        "@healing/link",
+        "@healing/tabs"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#contact-25",
+      "files": [
+        {
+          "path": "registry/healing/blocks/contact-25/page.tsx",
+          "type": "registry:page",
+          "target": "app/contact-25/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/contact-21/components/contact-page-header.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/contact-02/components/contact-form-section.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/contact-03/components/contact-channels.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/contact-06/components/contact-cards.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/contact-10/components/contact-split-form.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/contact-14/components/contact-channels-map.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/header-03/components/header-section.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "contact-26",
+      "type": "registry:block",
+      "title": "Contact 26",
+      "description": "Đầu trang Liên hệ theo Figma Contact page header (form-and-map): tiêu đề và form bên trái, bản đồ tràn mép bên phải.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/checkbox",
+        "@healing/field",
+        "@healing/input",
+        "@healing/input-group",
+        "@healing/label",
+        "@healing/select",
+        "@healing/textarea",
+        "@healing/featured-icon",
+        "@healing/link",
+        "@healing/tabs"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#contact-26",
+      "files": [
+        {
+          "path": "registry/healing/blocks/contact-26/page.tsx",
+          "type": "registry:page",
+          "target": "app/contact-26/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/contact-21/components/contact-page-header.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/contact-02/components/contact-form-section.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/contact-03/components/contact-channels.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/contact-06/components/contact-cards.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/contact-10/components/contact-split-form.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/contact-14/components/contact-channels-map.tsx",
           "type": "registry:component"
         },
         {
