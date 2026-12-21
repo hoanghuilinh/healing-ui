@@ -1064,6 +1064,21 @@
       "dependencies": ["@base-ui/react"]
     },
     {
+      "name": "marker",
+      "type": "registry:ui",
+      "title": "Marker",
+      "description": "Dòng đánh dấu giữa hội thoại: trạng thái, ghi chú hệ thống, dòng kẻ dưới, nhãn ngăn (ngày); render thành link hoặc nút.",
+      "registryDependencies": ["@healing/utils", "@healing/tokens"],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/marker",
+      "files": [
+        {
+          "path": "registry/healing/ui/marker.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": ["@base-ui/react", "class-variance-authority"]
+    },
+    {
       "name": "date-input",
       "type": "registry:ui",
       "title": "Date input",

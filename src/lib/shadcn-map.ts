@@ -1785,3 +1785,10 @@ export const DIRECTION_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ],
   ["useDirection()", "useDirection()", "Giống"],
 ]
+
+export const MARKER_SHADCN_MAP: readonly ShadcnMapRow[] = [
+  ["<Marker>", "<Marker>", "Giống"],
+  ['variant="default" | "border" | "separator"', "variant giống", "Giống"],
+  ["render={<a />}", "render={<a />}", "Giống"],
+  ["<MarkerIcon>, <MarkerContent>", "<MarkerIcon>, <MarkerContent>", "Giống"],
+]

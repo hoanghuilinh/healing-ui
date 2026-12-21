@@ -4762,6 +4762,72 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Vuốt dòng (swipe actions)"
   },
   {
+    "page": "Marker",
+    "href": "/docs/components/marker",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Marker",
+    "href": "/docs/components/marker",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Marker",
+    "href": "/docs/components/marker",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Marker",
+    "href": "/docs/components/marker",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Marker",
+    "href": "/docs/components/marker",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Marker",
+    "href": "/docs/components/marker",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Marker",
+    "href": "/docs/components/marker",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Marker",
+    "href": "/docs/components/marker",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Marker",
+    "href": "/docs/components/marker",
+    "id": "variants",
+    "title": "Biến thể"
+  },
+  {
+    "page": "Marker",
+    "href": "/docs/components/marker",
+    "id": "status",
+    "title": "Trạng thái đang chạy"
+  },
+  {
+    "page": "Marker",
+    "href": "/docs/components/marker",
+    "id": "link-button",
+    "title": "Link và nút"
+  },
+  {
     "page": "Menu",
     "href": "/docs/components/menu",
     "id": "installation",

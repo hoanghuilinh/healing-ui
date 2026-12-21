@@ -1087,7 +1087,7 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "keywords": [],
     "category": "Data display",
     "group": "components",
-    "hasPage": false
+    "hasPage": true
   },
   {
     "name": "Menu",

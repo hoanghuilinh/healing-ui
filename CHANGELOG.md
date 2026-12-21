@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 21/12/2026
 
+- **Component**: `marker` (Stable): dòng đánh dấu giữa hội thoại như shadcn (default, border, separator; MarkerIcon, MarkerContent; render thành link, nút). Không có hình Figma.
 - **Component**: `direction` (Direction provider, Stable): bọc Base UI DirectionProvider, nhận `direction` hoặc `dir`; `useDirection`. Không có hình Figma.
 - **Component**: `date-picker` thêm prop `presentation` dropdown · modal · sheet (Figma Date picker modal, Date picker sheet): hộp thoại giữa màn hình hoặc Bottom sheet, cùng nội dung; range hai tháng và cột preset chỉ từ 1024 (tablet một tháng như Figma modal).
 - **Component**: `date-input` (Aligned): ô gõ ngày MM/DD/YYYY theo Figma Date input, tự chèn dấu "/", lỗi định dạng bằng aria-invalid; mode single, range (hai ô trong một khung), size xs đến lg, showIcon, readOnly. Date picker dùng Date input cho ô gõ ngày trong lịch nổi.
