@@ -755,10 +755,10 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
-| 8 | Pricing section | [1394:207156](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1394-207156) | registry/healing/ui/pricing-section.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 8 | Pricing section | [1394:207156](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1394-207156) | registry/healing/blocks/pricing-01 (block) | Có | Có | Có | Aligned | simple-cards-01 là pricing-01; 7 type còn lại (featured-cards, công tắc tháng năm) làm dần |  |
 | 8 | Pricing page header | [1393:7528](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1393-7528) | registry/healing/ui/pricing-page-header.tsx | Chưa | Chưa | Chưa | Planned |  |
 | 8 | Pricing table cell | [1354:1721](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1354-1721) | registry/healing/ui/pricing-table-cell.tsx | Chưa | Chưa | Chưa | Planned |  |
-| 8 | Pricing tier card | [1346:182709](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1346-182709) | registry/healing/ui/pricing-tier-card.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 8 | Pricing tier card | [1346:182709](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1346-182709) | registry/healing/ui/pricing-tier-card.tsx | Chưa | Chưa | Chưa | Planned | Tạm dựng trong block pricing-01 (type icon) |  |
 | 8 | Pricing table cell header | [1346:182342](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1346-182342) | registry/healing/ui/pricing-table-cell-header.tsx | Chưa | Chưa | Chưa | Planned |  |
 
 ### Trang Testimonial section ([648:16272](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=648-16272))

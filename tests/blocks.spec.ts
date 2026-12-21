@@ -434,3 +434,17 @@ test("block features-01: số đo Figma, 3 cột desktop, mobile xếp dọc", a
   await page.goto("/view/features-01")
   expect(Math.round((await page.getByRole("region", { name: "Beautiful analytics to grow smarter", exact: true }).boundingBox())!.height)).toBe(1572)
 })
+
+test("block pricing-01: số đo Figma, thẻ gói 392 x 594, mobile xếp dọc", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto("/view/pricing-01")
+  const sec = page.getByRole("region", { name: "Simple, transparent pricing", exact: true })
+  expect(Math.round((await sec.boundingBox())!.height)).toBe(980)
+  const card = sec.getByRole("listitem").filter({ has: page.getByRole("heading", { name: "Basic plan" }) })
+  const box = (await card.boundingBox())!
+  expect([Math.round(box.width), Math.round(box.height)]).toEqual([392, 594])
+  await expect(sec.getByRole("list", { name: "Business plan features" }).getByRole("listitem")).toHaveCount(5)
+  await page.setViewportSize({ width: 393, height: 852 })
+  await page.goto("/view/pricing-01")
+  expect(Math.round((await page.getByRole("region", { name: "Simple, transparent pricing", exact: true }).boundingBox())!.height)).toBe(2054)
+})
