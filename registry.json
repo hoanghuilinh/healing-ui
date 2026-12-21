@@ -9671,6 +9671,174 @@
       ]
     },
     {
+      "name": "hero-19",
+      "type": "registry:block",
+      "title": "Hero 19",
+      "description": "Hero đầu trang theo Figma Hero header section (color-card-01): thẻ màu brand chữ giữa, biểu đồ và đồng hồ tròn đè đáy thẻ.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/field",
+        "@healing/input"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#hero-19",
+      "files": [
+        {
+          "path": "registry/healing/blocks/hero-19/page.tsx",
+          "type": "registry:page",
+          "target": "app/hero-19/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/hero-19/components/hero-color-card.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-19/components/chart-card.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-19/components/line-pattern.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-07/components/screen-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-07/components/desktop-dashboard.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "hero-20",
+      "type": "registry:block",
+      "title": "Hero 20",
+      "description": "Hero đầu trang theo Figma Hero header section (color-card-02): thẻ màu brand chia đôi, biểu đồ và đồng hồ tròn bên phải.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/field",
+        "@healing/input"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#hero-20",
+      "files": [
+        {
+          "path": "registry/healing/blocks/hero-20/page.tsx",
+          "type": "registry:page",
+          "target": "app/hero-20/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/hero-19/components/hero-color-card.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-19/components/chart-card.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-19/components/line-pattern.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-07/components/screen-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-07/components/desktop-dashboard.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "hero-21",
+      "type": "registry:block",
+      "title": "Hero 21",
+      "description": "Hero đầu trang theo Figma Hero header section (color-card-03): thẻ màu brand chữ giữa, màn hình phẳng đè đáy thẻ.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/field",
+        "@healing/input"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#hero-21",
+      "files": [
+        {
+          "path": "registry/healing/blocks/hero-21/page.tsx",
+          "type": "registry:page",
+          "target": "app/hero-21/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/hero-19/components/hero-color-card.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-19/components/chart-card.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-19/components/line-pattern.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-07/components/screen-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-07/components/desktop-dashboard.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "hero-22",
+      "type": "registry:block",
+      "title": "Hero 22",
+      "description": "Hero đầu trang theo Figma Hero header section (color-card-04): thẻ màu brand chia đôi, màn hình phẳng bên phải.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/field",
+        "@healing/input"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#hero-22",
+      "files": [
+        {
+          "path": "registry/healing/blocks/hero-22/page.tsx",
+          "type": "registry:page",
+          "target": "app/hero-22/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/hero-19/components/hero-color-card.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-19/components/chart-card.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-19/components/line-pattern.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-07/components/screen-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-07/components/desktop-dashboard.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "social-proof-01",
       "type": "registry:block",
       "title": "Social proof 01",

@@ -2156,6 +2156,70 @@ export const BLOCKS: readonly Block[] = [
     ],
   },
   {
+    name: "hero-19",
+    title: "Hero 19",
+    description:
+      "Hero đầu trang (color-card-01): thẻ màu brand chữ giữa, biểu đồ và đồng hồ tròn đè đáy thẻ.",
+    category: "marketing",
+    figma: "1316:3567",
+    files: [
+      "registry/healing/blocks/hero-19/page.tsx",
+      "registry/healing/blocks/hero-19/components/hero-color-card.tsx",
+      "registry/healing/blocks/hero-19/components/chart-card.tsx",
+      "registry/healing/blocks/hero-19/components/line-pattern.tsx",
+      "registry/healing/blocks/hero-07/components/screen-mockup.tsx",
+      "registry/healing/blocks/hero-07/components/desktop-dashboard.tsx",
+    ],
+  },
+  {
+    name: "hero-20",
+    title: "Hero 20",
+    description:
+      "Hero đầu trang (color-card-02): thẻ màu brand chia đôi, biểu đồ và đồng hồ tròn bên phải.",
+    category: "marketing",
+    figma: "1304:164334",
+    files: [
+      "registry/healing/blocks/hero-20/page.tsx",
+      "registry/healing/blocks/hero-19/components/hero-color-card.tsx",
+      "registry/healing/blocks/hero-19/components/chart-card.tsx",
+      "registry/healing/blocks/hero-19/components/line-pattern.tsx",
+      "registry/healing/blocks/hero-07/components/screen-mockup.tsx",
+      "registry/healing/blocks/hero-07/components/desktop-dashboard.tsx",
+    ],
+  },
+  {
+    name: "hero-21",
+    title: "Hero 21",
+    description:
+      "Hero đầu trang (color-card-03): thẻ màu brand chữ giữa, màn hình phẳng đè đáy thẻ.",
+    category: "marketing",
+    figma: "1316:3544",
+    files: [
+      "registry/healing/blocks/hero-21/page.tsx",
+      "registry/healing/blocks/hero-19/components/hero-color-card.tsx",
+      "registry/healing/blocks/hero-19/components/chart-card.tsx",
+      "registry/healing/blocks/hero-19/components/line-pattern.tsx",
+      "registry/healing/blocks/hero-07/components/screen-mockup.tsx",
+      "registry/healing/blocks/hero-07/components/desktop-dashboard.tsx",
+    ],
+  },
+  {
+    name: "hero-22",
+    title: "Hero 22",
+    description:
+      "Hero đầu trang (color-card-04): thẻ màu brand chia đôi, màn hình phẳng bên phải.",
+    category: "marketing",
+    figma: "1316:3533",
+    files: [
+      "registry/healing/blocks/hero-22/page.tsx",
+      "registry/healing/blocks/hero-19/components/hero-color-card.tsx",
+      "registry/healing/blocks/hero-19/components/chart-card.tsx",
+      "registry/healing/blocks/hero-19/components/line-pattern.tsx",
+      "registry/healing/blocks/hero-07/components/screen-mockup.tsx",
+      "registry/healing/blocks/hero-07/components/desktop-dashboard.tsx",
+    ],
+  },
+  {
     name: "social-proof-01",
     title: "Social proof 01",
     description:

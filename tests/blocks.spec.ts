@@ -4753,6 +4753,51 @@ test("block hero-15 đến 18: chiều cao và vị trí tiêu đề đúng Figm
   await expect(page.getByRole("link", { name: /Google Play/ })).toBeVisible()
 })
 
+test("block hero-19 đến 22: chiều cao và vị trí tiêu đề đúng Figma, ô email trên thẻ màu gửi được", async ({
+  page,
+}) => {
+  // [tên, desktop: cao section, đỉnh tiêu đề, trái tiêu đề; mobile: cao section] theo Figma (đã trừ thanh điều hướng).
+  const cases: [string, number, number, number, number][] = [
+    ["hero-19", 1198, 128, 336, 858],
+    ["hero-20", 768, 159, 164, 830],
+    ["hero-21", 1218, 128, 336, 786],
+    ["hero-22", 768, 114, 164, 786],
+  ]
+  for (const [name, secH, top, left, mobileH] of cases) {
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.goto(`/view/${name}`)
+    const section = page.locator("section").first()
+    const h1 = page.getByRole("heading", { level: 1 })
+    const s = (await section.boundingBox())!
+    const h = (await h1.boundingBox())!
+    expect([
+      name,
+      Math.round(s.height),
+      Math.round(h.y - s.y),
+      Math.round(h.x),
+    ]).toEqual([name, secH, top, left])
+    await page.setViewportSize({ width: 393, height: 812 })
+    expect([name, Math.round((await section.boundingBox())!.height)]).toEqual([
+      name,
+      mobileH,
+    ])
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth)
+    ).toBe(393)
+  }
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto("/view/hero-19")
+  await expect(page.locator("[data-slot=chart-card]")).toHaveAttribute(
+    "aria-hidden",
+    "true"
+  )
+  await page.getByRole("textbox", { name: "Email" }).fill("a@b.co")
+  await page.getByRole("button", { name: "Get started" }).click()
+  await expect(page.getByRole("status")).toHaveText(
+    "Thanks! We’ll be in touch shortly."
+  )
+})
+
 test("block faq-02: mục đang mở có nền, mục đóng không nền", async ({
   page,
 }) => {

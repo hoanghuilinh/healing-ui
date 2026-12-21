@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 21/12/2026
 
+- **Blocks**: `hero-19` đến `hero-22` (Hero header section color-card-01 đến 04). Component `HeroColorCard`: thẻ màu brand có ô email, biểu đồ đường và đồng hồ tròn vẽ tĩnh bằng SVG (không thêm thư viện), màn hình phẳng, họa tiết đường kẻ
 - **Blocks**: `hero-15` đến `hero-18` (Hero header section iphone-mockup-01 đến 04). Component `HeroIphone`: nút tải ứng dụng, ô số điện thoại có chọn mã nước, đánh giá, iPhone, khung màn hình, chồng thông báo. Nền họa tiết và khung điện thoại của hero-07 tách thành file dùng chung (`hero-pattern.tsx`, `phone-screen.tsx`)
 - **Blocks**: `hero-07` đến `hero-14` (Hero header section screen-mockup-01 đến 08). Component `HeroScreenMockup`: chữ giữa hoặc chia đôi, khung màn hình, màn hình phẳng, laptop (tràn mép phải hoặc cắt dưới), Badge group, dải logo, năm kiểu nền họa tiết
 - **Blocks**: `hero-02` đến `hero-06` (Hero header section split-image-02 đến 06). Component `HeroSplit`: ảnh cắt chéo, hàng đợi tệp, ô email và đánh giá, nền lưới, nền chấm có nút phát video và mũi tên vẽ tay
