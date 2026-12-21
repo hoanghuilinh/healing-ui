@@ -5380,6 +5380,161 @@
       ]
     },
     {
+      "name": "features-22",
+      "type": "registry:block",
+      "title": "Features 22",
+      "description": "Section tính năng theo Figma Features section (icons-and-mockup-05): thẻ biểu đồ đường và vòng Activity gauge ở giữa, mỗi bên 2 tính năng.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/featured-icon"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#features-22",
+      "files": [
+        {
+          "path": "registry/healing/blocks/features-22/page.tsx",
+          "type": "registry:page",
+          "target": "app/features-22/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/features-22/components/features-chart-center.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-22/components/chart-mockup.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "features-23",
+      "type": "registry:block",
+      "title": "Features 23",
+      "description": "Section tính năng theo Figma Features section (icons-and-mockup-06): 3 tính năng có Link bên trái, hai thẻ ngân hàng xoay chéo trên ô nền xám bên phải.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/featured-icon",
+        "@healing/link"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#features-23",
+      "files": [
+        {
+          "path": "registry/healing/blocks/features-23/page.tsx",
+          "type": "registry:page",
+          "target": "app/features-23/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/features-23/components/features-credit-cards.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-23/components/credit-card.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "features-24",
+      "type": "registry:block",
+      "title": "Features 24",
+      "description": "Section tính năng theo Figma Features section (icons-and-mockup-07): 3 tính năng có Link bên trái, 4 thẻ ngân hàng isometric xếp chồng bên phải.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/featured-icon",
+        "@healing/link"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#features-24",
+      "files": [
+        {
+          "path": "registry/healing/blocks/features-24/page.tsx",
+          "type": "registry:page",
+          "target": "app/features-24/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/features-24/components/features-credit-cards.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-24/components/credit-card.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "features-25",
+      "type": "registry:block",
+      "title": "Features 25",
+      "description": "Section tính năng theo Figma Features section (icons-and-mockup-08): 3 tính năng có Link bên trái, 3 thẻ kính mờ xoè trên nền brand bên phải.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/featured-icon",
+        "@healing/link"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#features-25",
+      "files": [
+        {
+          "path": "registry/healing/blocks/features-25/page.tsx",
+          "type": "registry:page",
+          "target": "app/features-25/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/features-25/components/features-credit-cards.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-25/components/credit-card.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "features-26",
+      "type": "registry:block",
+      "title": "Features 26",
+      "description": "Section tính năng theo Figma Features section (alternating-layout-03): 3 hàng xen kẽ chữ có dấu tích và ô mockup màn hình, iPhone tràn mép.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/featured-icon"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#features-26",
+      "files": [
+        {
+          "path": "registry/healing/blocks/features-26/page.tsx",
+          "type": "registry:page",
+          "target": "app/features-26/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/features-26/components/features-alternating-mockups.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-26/components/screen-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-26/components/desktop-dashboard.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-26/components/iphone-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-26/components/mockup-dashboard.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "pricing-01",
       "type": "registry:block",
       "title": "Pricing 01",

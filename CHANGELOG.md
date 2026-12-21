@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 21/12/2026
 
+- **Blocks**: `features-22` (thẻ biểu đồ đường và vòng Activity gauge ở giữa, mỗi bên 2 tính năng), `features-23` đến `features-25` (3 tính năng có Learn more cạnh hình thẻ ngân hàng: xoay chéo, isometric xếp chồng, kính mờ xoè trên nền brand; component `CreditCard` dựng bằng CSS), `features-26` (3 hàng xen kẽ có dấu tích, ô nền mockup màn hình và iPhone tràn mép)
 - **Blocks**: `features-18` (lưới 2 x 2 tính năng, mockup màn hình và iPhone tràn mép), `features-19` (3 tính năng có Learn more, iPhone trên mảng nền giọt), `features-20` (3 tính năng, hai iPhone so le), `features-21` (iPhone ở giữa, mỗi bên 2 tính năng)
 - **Blocks**: `features-15` (3 hàng chữ có dòng tích xen kẽ mockup màn hình), `features-16` (3 hàng có hai nút xen kẽ mockup trong khung xám, họa tiết nét), `features-17` (3 hàng có dòng tích xen kẽ ô ảnh sát mép trang)
 - **Blocks**: `features-11` (lưới 2 x 2 tính năng, khung laptop có dashboard mẫu, mũi tên vẽ tay), `features-12` (3 tính năng có Learn more, ô ảnh), `features-13` (dải nền xám, video đè mép dưới), `features-14` (dải nền xám, ô ảnh rộng đè mép dưới)

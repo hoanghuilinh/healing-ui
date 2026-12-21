@@ -3872,6 +3872,58 @@ test("block features-18 đến 21: khung iPhone 314 desktop, 284 mobile", async 
   }
 })
 
+test("block features-22 đến 26: chiều cao Figma desktop và mobile", async ({
+  page,
+}) => {
+  const cases: [string, number[], number[]][] = [
+    ["features-22", [824], [1492]],
+    // Chữ mẫu "Untitled’s" đổi thành "our" nên mô tả thứ 3 mobile ngắn đi một dòng (-24).
+    ["features-23", [1056], [1310]],
+    ["features-24", [976], [1310]],
+    ["features-25", [976], [1310]],
+    ["features-26", [2176], [2818]],
+  ]
+  for (const [name, desk, mob] of cases) {
+    expect(await sectionHeights(page, name, 1440)).toEqual(desk)
+    expect(await sectionHeights(page, name, 393)).toEqual(mob)
+  }
+})
+
+test("block features-23 đến 25: số thẻ ngân hàng và ô hình 664", async ({
+  page,
+}) => {
+  for (const [name, count] of [
+    ["features-23", 2],
+    ["features-24", 4],
+    ["features-25", 3],
+  ] as const) {
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.goto(`/view/${name}`)
+    const cards = page.locator('[data-slot="credit-card"]')
+    await expect(cards).toHaveCount(count)
+    const box = cards.first().locator("../..")
+    expect(Math.round((await box.boundingBox())!.width)).toBe(664)
+    await expect(box).toHaveAttribute("aria-hidden", "true")
+  }
+})
+
+test("block features-26: iPhone 314 desktop, 284 mobile giữ đúng tỉ lệ", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto("/view/features-26")
+  const phones = page
+    .locator('[data-slot="iphone-mockup"]')
+    .filter({ visible: true })
+  await expect(phones).toHaveCount(3)
+  expect(Math.round((await phones.first().boundingBox())!.width)).toBe(314)
+  await page.setViewportSize({ width: 393, height: 900 })
+  await expect(phones).toHaveCount(2)
+  const b = (await phones.first().boundingBox())!
+  expect(Math.round(b.width)).toBe(284)
+  expect(Math.round(b.height)).toBe(579)
+})
+
 test("block faq-02: mục đang mở có nền, mục đóng không nền", async ({
   page,
 }) => {

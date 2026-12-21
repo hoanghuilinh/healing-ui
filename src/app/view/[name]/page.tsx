@@ -112,6 +112,11 @@ import FeaturesDevicesGrid from "@/registry/healing/blocks/features-18/page"
 import FeaturesPhoneList from "@/registry/healing/blocks/features-19/page"
 import FeaturesPhonesList from "@/registry/healing/blocks/features-20/page"
 import FeaturesPhoneCenter from "@/registry/healing/blocks/features-21/page"
+import FeaturesChartCenter from "@/registry/healing/blocks/features-22/page"
+import FeaturesCreditCardsFan from "@/registry/healing/blocks/features-23/page"
+import FeaturesCreditCardsStack from "@/registry/healing/blocks/features-24/page"
+import FeaturesCreditCardsSpread from "@/registry/healing/blocks/features-25/page"
+import FeaturesAlternatingMockups from "@/registry/healing/blocks/features-26/page"
 import Pricing01 from "@/registry/healing/blocks/pricing-01/page"
 import Testimonial01 from "@/registry/healing/blocks/testimonial-01/page"
 import TestimonialLogo from "@/registry/healing/blocks/testimonial-02/page"
@@ -332,6 +337,11 @@ const BLOCK_PAGES: Record<string, React.ComponentType> = {
   "features-19": FeaturesPhoneList,
   "features-20": FeaturesPhonesList,
   "features-21": FeaturesPhoneCenter,
+  "features-22": FeaturesChartCenter,
+  "features-23": FeaturesCreditCardsFan,
+  "features-24": FeaturesCreditCardsStack,
+  "features-25": FeaturesCreditCardsSpread,
+  "features-26": FeaturesAlternatingMockups,
   "pricing-01": Pricing01,
   "testimonial-01": Testimonial01,
   "testimonial-02": TestimonialLogo,
@@ -435,13 +445,17 @@ export function generateStaticParams() {
   return BLOCKS.map((b) => ({ name: b.name }))
 }
 
-export async function generateMetadata({ params }: PageProps<"/view/[name]">): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: PageProps<"/view/[name]">): Promise<Metadata> {
   const { name } = await params
   const block = BLOCKS.find((b) => b.name === name)
   return { title: block?.title ?? name, robots: { index: false } }
 }
 
-export default async function BlockViewPage({ params }: PageProps<"/view/[name]">) {
+export default async function BlockViewPage({
+  params,
+}: PageProps<"/view/[name]">) {
   const { name } = await params
   const Block = BLOCK_PAGES[name]
   if (!Block) notFound()

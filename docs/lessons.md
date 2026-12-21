@@ -167,3 +167,4 @@ Kinh nghiệm rút ra khi làm Healing UI (Figma sang code), để phiên sau kh
 - Figma vẽ viền (stroke inside) không làm tăng kích thước khung; `border` của CSS thì cộng thêm 2px. Thẻ có viền mà cao phải khớp Figma: dùng `ring-1 ring-inset` (box-shadow) hoặc shadow inset.
 
 - Icon `@healing-icons/react` tự ẩn khỏi trình đọc màn hình; muốn icon có tên (ví dụ tích xác minh) thì truyền `title`, không phải `role` và `aria-label` (bị bỏ qua, test getByRole bắt được).
+- 21/12/2026 (features-23 đến 25): bảng màu Tailwind của dự án không có `white`, `black`, nên `bg-white/10`, `ring-white/30`, `from-white/30`, `bg-black/10` không sinh CSS (prettier đẩy class lạ lên đầu là dấu hiệu). Dùng `bg-(--color-white)/10`, `text-fg-white`. Chữ trang trí trong hình minh hoạ (thẻ ngân hàng chữ trắng trên kính mờ) vẽ bằng SVG `<text>` trong khung aria-hidden: axe vẫn đo tương phản chữ HTML dù có aria-hidden.
