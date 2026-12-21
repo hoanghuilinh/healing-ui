@@ -199,6 +199,40 @@ function MenuLabel({ className, ...props }: MenuPrimitive.GroupLabel.Props) {
   )
 }
 
+type MenuHeaderProps = Omit<React.ComponentProps<"div">, "title"> & {
+  /** Dòng đậm: tên người dùng, tên nhóm. Text sm Semibold text-primary. */
+  title: React.ReactNode
+  /** Dòng phụ: email, vai trò. Text sm text-tertiary. */
+  description?: React.ReactNode
+  /** Avatar 40 (size md) bên trái: Figma type avatar-group. Không có thì là type header. */
+  avatar?: React.ReactNode
+}
+
+/**
+ * Phần đầu menu (Menu header type header, avatar-group): tài khoản đang đăng nhập ở đầu MenuContent.
+ * Đặt đầu tiên: sát mép trên menu, cách dòng đầu 6 như Figma. Không bấm được, không là menuitem; viền dưới 1 px border-secondary vẽ phía trong (cao 64 như Figma).
+ * Có avatar: đệm 12, avatar cách chữ 8. Không avatar: đệm ngang 16, dọc 12.
+ */
+function MenuHeader({ className, title, description, avatar, ...props }: MenuHeaderProps) {
+  return (
+    <div
+      data-slot="menu-header"
+      className={cn(
+        "-mt-sm mb-sm flex min-w-0 items-center gap-md text-sm shadow-[inset_0_-1px_0_var(--color-border-secondary)]",
+        avatar ? "p-xl" : "px-2xl py-xl",
+        className
+      )}
+      {...props}
+    >
+      {avatar}
+      <div className="flex min-w-0 flex-col">
+        <span className="truncate font-semibold text-primary">{title}</span>
+        {description ? <span className="truncate text-tertiary">{description}</span> : null}
+      </div>
+    </div>
+  )
+}
+
 /** Vạch ngăn (Menu item divider=true): 1 px border-secondary hết bề ngang, cao 9 (cách 4 trên dưới). */
 function MenuSeparator({ className, ...props }: MenuPrimitive.Separator.Props) {
   return (
@@ -261,6 +295,7 @@ export {
   MenuCheckboxItem,
   MenuContent,
   MenuGroup,
+  MenuHeader,
   MenuItem,
   MenuLabel,
   MenuRadioGroup,

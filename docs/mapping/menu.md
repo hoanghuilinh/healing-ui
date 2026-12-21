@@ -24,4 +24,8 @@ Khung menu: bo radius-xl 12, bg-primary, viền 1 px border-secondary_alt, shado
 | 8 | Chữ phụ | không có | showDescription | `description` ở MenuItem, MenuCheckboxItem, MenuRadioItem: dòng dưới nhãn, thẳng chữ (lùi 24 khi có icon). |
 | 9 | Phím tắt | MenuShortcut (span) | shortcut Text xs Medium text-quaternary | Giữ `MenuShortcut` là span chữ (không dùng Kbd) như Figma; chỉ để nhìn. |
 | 10 | Rộng, vị trí | rộng bằng nút, mở dưới, cách 4 | rộng 216 đến 240, mở dưới | Mở dưới, canh trái, cách 8 (theo Figma: mọi type trong set đều cách nút 8; đo lại khi lên Stable 16/12/2026); rộng theo nội dung 216 đến 320 (không theo nút: menu mở từ nút ba chấm vẫn đủ rộng). |
-| 11 | Menu header | không có | avatar-group, header, search | subheading là MenuLabel (màu brand như Figma). header (avatar, tên, email) và avatar-group chờ Avatar; search là Combobox. |
+| 11 | Menu header | không có | avatar-group, header, search | subheading là MenuLabel (màu brand như Figma). header và avatar-group là `MenuHeader` (title, description, avatar; thêm 17/12/2026, CS-124); search là Combobox (ô gõ trong role=menu xung đột phím gõ nhảy dòng). |
+
+## MenuHeader (17/12/2026)
+
+Thêm `MenuHeader` (Figma Menu header type header, avatar-group): title, description, avatar tuỳ chọn; sát mép trên menu, cao 64, viền dưới border-secondary vẽ phía trong, cách dòng đầu 6 (Menu items đệm 6). Stable, Claude tự duyệt theo A13: trang so 2 hàng khớp (chỉ khác ảnh avatar mẫu) https://claude.ai/artifact/AzVcCjuy65tQBdi6ZVbEJY. Figma CS-124 thêm dòng Code. search không làm trong Menu: ô gõ trong role=menu xung đột phím gõ nhảy dòng, dùng Combobox.

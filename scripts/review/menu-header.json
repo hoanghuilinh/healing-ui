@@ -1,0 +1,26 @@
+{
+ "component": "Menu header",
+ "figmaSet": "3281:382878",
+ "rows": [
+  {
+   "id": "header",
+   "label": "type header (MenuHeader không avatar)",
+   "note": "Khớp.",
+   "variants": [
+    {
+     "type": "header"
+    }
+   ]
+  },
+  {
+   "id": "avatar-group",
+   "label": "type avatar-group (MenuHeader có avatar)",
+   "note": "Khớp khung; ảnh avatar mẫu khác ảnh trong Figma.",
+   "variants": [
+    {
+     "type": "avatar-group"
+    }
+   ]
+  }
+ ]
+}

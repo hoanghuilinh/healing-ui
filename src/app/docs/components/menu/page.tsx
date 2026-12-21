@@ -9,6 +9,7 @@ import {
   BasicExample,
   CheckboxRadioExample,
   GroupsExample,
+  HeaderExample,
   IconTriggerExample,
   SizesExample,
   SubmenuExample,
@@ -46,6 +47,7 @@ const CHECK_PROPS = [
 ] as const
 const PART_PROPS = [
   ["MenuGroup, MenuLabel", "nhóm có tên; tên Text xs Semibold text-brand-secondary", "không có"],
+  ["MenuHeader", "phần đầu menu: title, description, avatar (Avatar size lg); cao 64, viền dưới border-secondary; không bấm được", "không có"],
   ["MenuSeparator", "vạch 1 px border-secondary hết bề ngang, cách 4 trên dưới", "không có"],
   ["MenuShortcut", "phím tắt Text xs Medium text-quaternary ở cuối dòng (chỉ để nhìn)", "không có"],
   ["MenuSub, MenuSubTrigger, MenuSubContent", "menu con: dòng mở có chevron phải, menu con mở bên phải", "không có"],
@@ -126,6 +128,9 @@ export default function MenuPage() {
           <Section level={3} id="groups" title="Nhóm, chữ phụ, dòng khoá" note="MenuGroup + MenuLabel (Menu header subheading); description dưới nhãn; disabled mờ 50%.">
             <GroupsExample />
           </Section>
+          <Section level={3} id="header" title="Phần đầu tài khoản" note="MenuHeader đặt đầu MenuContent: tên, dòng phụ, avatar 40 tuỳ chọn (Figma Menu header type avatar-group, header); sát mép trên, viền dưới, cách dòng đầu 6. Không bấm được.">
+            <HeaderExample />
+          </Section>
           <Section level={3} id="checkbox-radio" title="Bật tắt, chọn một" note="MenuCheckboxItem có dấu check, MenuRadioItem có chấm brand ở cuối dòng; hai loại dòng này giữ menu mở khi bấm (closeOnClick mặc định false), MenuItem thì đóng.">
             <CheckboxRadioExample />
           </Section>
@@ -143,7 +148,7 @@ export default function MenuPage() {
         { name: "MenuContent, MenuSubContent", rows: CONTENT_PROPS },
         { name: "MenuItem", rows: ITEM_PROPS },
         { name: "MenuCheckboxItem, MenuRadioGroup, MenuRadioItem", rows: CHECK_PROPS },
-        { name: "MenuGroup, MenuLabel, MenuSeparator, MenuShortcut, MenuSub", rows: PART_PROPS },
+        { name: "MenuGroup, MenuLabel, MenuHeader, MenuSeparator, MenuShortcut, MenuSub", rows: PART_PROPS },
       ]}
       shadcnDiff={
         <>
@@ -151,7 +156,7 @@ export default function MenuPage() {
           <li>tone=&quot;danger&quot; thay variant=&quot;destructive&quot; (cùng cách gọi với Button, Badge của Healing UI).</li>
           <li>size sm · md ở Menu (Figma); shadcn một cỡ.</li>
           <li>Dấu check và chấm của CheckboxItem, RadioItem ở cuối dòng (Figma phần cuối); shadcn đặt đầu dòng nên có prop inset. Healing UI bỏ inset.</li>
-          <li>Thêm description ở dòng; MenuLabel màu brand (Figma subheading).</li>
+          <li>Thêm description ở dòng; MenuLabel màu brand (Figma subheading); thêm MenuHeader (phần đầu tài khoản).</li>
         </>
       }
       shadcnMap={MENU_SHADCN_MAP}
@@ -160,7 +165,7 @@ export default function MenuPage() {
           <li>type của Menu (button-simple, icon-simple, account-…) là nút mở tự chọn qua MenuTrigger render; account-card, integrations là Blocks.</li>
           <li>state hover, focused, active, open, disabled theo tương tác và prop disabled.</li>
           <li>Phần cuối Switch, Checkbox, Radio (showTrailing) trong code là MenuCheckboxItem (dấu check) và MenuRadioItem (chấm); Switch chờ component Switch.</li>
-          <li>Menu header type header, avatar-group, search chờ Avatar và Combobox; subheading là MenuLabel.</li>
+          <li>Menu header: header và avatar-group là MenuHeader (có avatar hay không); subheading là MenuLabel; search (ô lọc trong menu) dùng Combobox thay Menu, vì ô gõ trong role=menu xung đột phím gõ nhảy dòng.</li>
         </>
       }
     />
