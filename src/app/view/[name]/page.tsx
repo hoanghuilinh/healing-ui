@@ -101,6 +101,10 @@ import FeaturesIntegrationsSplit from "@/registry/healing/blocks/features-07/pag
 import FeaturesIntegrationsGrid from "@/registry/healing/blocks/features-08/page"
 import FeaturesIntegrationsList from "@/registry/healing/blocks/features-09/page"
 import FeaturesIntegrationsCards from "@/registry/healing/blocks/features-10/page"
+import FeaturesLaptopGrid from "@/registry/healing/blocks/features-11/page"
+import FeaturesImageList from "@/registry/healing/blocks/features-12/page"
+import FeaturesVideoBand from "@/registry/healing/blocks/features-13/page"
+import FeaturesImageBand from "@/registry/healing/blocks/features-14/page"
 import Pricing01 from "@/registry/healing/blocks/pricing-01/page"
 import Testimonial01 from "@/registry/healing/blocks/testimonial-01/page"
 import TestimonialLogo from "@/registry/healing/blocks/testimonial-02/page"
@@ -310,6 +314,10 @@ const BLOCK_PAGES: Record<string, React.ComponentType> = {
   "features-08": FeaturesIntegrationsGrid,
   "features-09": FeaturesIntegrationsList,
   "features-10": FeaturesIntegrationsCards,
+  "features-11": FeaturesLaptopGrid,
+  "features-12": FeaturesImageList,
+  "features-13": FeaturesVideoBand,
+  "features-14": FeaturesImageBand,
   "pricing-01": Pricing01,
   "testimonial-01": Testimonial01,
   "testimonial-02": TestimonialLogo,

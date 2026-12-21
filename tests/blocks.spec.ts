@@ -3740,6 +3740,56 @@ test("block features-09: Link View integration có tên tích hợp", async ({
   ).toBeVisible()
 })
 
+test("block features-11 đến 14: chiều cao Figma desktop và mobile", async ({
+  page,
+}) => {
+  const cases: [string, number[], number[]][] = [
+    ["features-11", [976], [1506]],
+    ["features-12", [976], [1254]],
+    ["features-13", [1024], [923]],
+    ["features-14", [1000], [960]],
+  ]
+  for (const [name, desk, mob] of cases) {
+    expect(await sectionHeights(page, name, 1440)).toEqual(desk)
+    expect(await sectionHeights(page, name, 393)).toEqual(mob)
+  }
+})
+
+test("block features-11: laptop rộng 768 desktop, 407 mobile; mũi tên chỉ desktop", async ({
+  page,
+}) => {
+  for (const [w, width, arrow] of [
+    [1440, 768, true],
+    [393, 407, false],
+  ] as const) {
+    await page.setViewportSize({ width: w, height: 900 })
+    await page.goto("/view/features-11")
+    const laptop = page.locator('[data-slot="laptop-mockup"]')
+    expect(Math.round((await laptop.boundingBox())!.width)).toBe(width)
+    await expect(page.locator("section > div svg[width='283']")).toBeVisible({
+      visible: arrow,
+    })
+  }
+})
+
+test("block features-13: mỗi cỡ màn hình chỉ hiện một trình phát video", async ({
+  page,
+}) => {
+  for (const [w, width] of [
+    [1440, 960],
+    [393, 361],
+  ]) {
+    await page.setViewportSize({ width: w, height: 900 })
+    await page.goto("/view/features-13")
+    const players = page.getByRole("group", {
+      name: "Introducing team inboxes, video",
+    })
+    await expect(players.filter({ visible: true })).toHaveCount(1)
+    const box = await players.filter({ visible: true }).boundingBox()
+    expect(Math.round(box!.width)).toBe(width)
+  }
+})
+
 test("block faq-02: mục đang mở có nền, mục đóng không nền", async ({
   page,
 }) => {

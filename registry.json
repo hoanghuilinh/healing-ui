@@ -5047,6 +5047,112 @@
       ]
     },
     {
+      "name": "features-11",
+      "type": "registry:block",
+      "title": "Features 11",
+      "description": "Section tính năng theo Figma Features section (icons-and-image-01): lưới 2 x 2 tính năng, khung laptop có dashboard mẫu và mũi tên vẽ tay.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/featured-icon"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#features-11",
+      "files": [
+        {
+          "path": "registry/healing/blocks/features-11/page.tsx",
+          "type": "registry:page",
+          "target": "app/features-11/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/features-11/components/features-laptop-grid.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-11/components/laptop-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-11/components/desktop-dashboard.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "features-12",
+      "type": "registry:block",
+      "title": "Features 12",
+      "description": "Section tính năng theo Figma Features section (icons-and-image-02): 3 tính năng icon bên trái có Learn more, ảnh bên phải.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/featured-icon",
+        "@healing/link"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#features-12",
+      "files": [
+        {
+          "path": "registry/healing/blocks/features-12/page.tsx",
+          "type": "registry:page",
+          "target": "app/features-12/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/features-12/components/features-image-list.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "features-13",
+      "type": "registry:block",
+      "title": "Features 13",
+      "description": "Section tính năng theo Figma Features section (icons-and-image-03): dải nền xám chữ và 2 tính năng, video đè mép dưới.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/featured-icon",
+        "@healing/video-player"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#features-13",
+      "files": [
+        {
+          "path": "registry/healing/blocks/features-13/page.tsx",
+          "type": "registry:page",
+          "target": "app/features-13/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/features-13/components/features-video-band.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "features-14",
+      "type": "registry:block",
+      "title": "Features 14",
+      "description": "Section tính năng theo Figma Features section (icons-and-image-04): dải nền xám chữ và 2 tính năng, ảnh rộng đè mép dưới.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/featured-icon"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#features-14",
+      "files": [
+        {
+          "path": "registry/healing/blocks/features-14/page.tsx",
+          "type": "registry:page",
+          "target": "app/features-14/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/features-14/components/features-image-band.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "pricing-01",
       "type": "registry:block",
       "title": "Pricing 01",
