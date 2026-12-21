@@ -4,10 +4,11 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 
 ## Đang chạy
 
-- Đang gộp chuỗi PR: #118 đến #263 đã merge; #264 Alert dialog gộp main, chờ CI.
+- Đang gộp chuỗi PR: #118 đến #264 đã merge; #265 Menu, Context menu gộp main, chờ CI.
 
 ## Chuỗi đã xong
 
+- 17/12/2026: #264 Alert dialog Aligned.
 - 17/12/2026: #263 Video player Aligned.
 - 17/12/2026: #262 Drawer Aligned.
 - 17/12/2026: #261 Toast Aligned.

@@ -13,11 +13,14 @@ import { cn } from "@/registry/healing/lib/utils"
 // Khác shadcn: tên Menu (APG, bảng mapping); size sm · md đặt ở Menu; tone danger thay variant destructive;
 // dấu check, chấm của CheckboxItem, RadioItem ở cuối dòng (Figma phần cuối), không lùi đầu dòng (bỏ inset).
 
-type MenuSize = "sm" | "md"
+type MenuSize = "sm" | "md" | "mobile"
 const MenuSizeContext = React.createContext<MenuSize>("sm")
 
 type MenuProps = MenuPrimitive.Root.Props & {
-  /** sm (mặc định) · md: dòng cao 32 hoặc 36 px, chữ cùng Text sm Semibold, chỉ khác padding dọc. */
+  /**
+   * sm (mặc định) · md: dòng cao 32 hoặc 36 px, chữ cùng Text sm Semibold, chỉ khác padding dọc ·
+   * mobile (Figma Mobile dropdown menu item, Mobile context menu): dòng cao 44, icon 20, khung lề ngang 16, rộng tối thiểu 250.
+   */
   size?: MenuSize
 }
 
@@ -48,6 +51,8 @@ const POPUP = [
 ].join(" ")
 /** Class khung menu, dùng chung cho Context menu. */
 const MENU_CONTENT_CLASS = POPUP
+/** Thêm cho size mobile (Figma Mobile context menu: slot items lề ngang 16, không lề dọc; rộng 250). */
+const MENU_CONTENT_MOBILE_CLASS = "min-w-[250px] px-2xl py-0 inset-ring-0"
 
 /** Menu thả xuống: mặc định mở dưới nút, canh trái, cách 8 px (Figma); rộng theo nội dung, từ 216 tới 320 px. */
 function MenuContent({
@@ -59,6 +64,7 @@ function MenuContent({
   className,
   ...props
 }: MenuContentProps) {
+  const size = React.useContext(MenuSizeContext)
   return (
     <MenuPrimitive.Portal>
       <MenuPrimitive.Positioner
@@ -69,7 +75,11 @@ function MenuContent({
         collisionPadding={collisionPadding}
         className="isolate z-50 outline-none"
       >
-        <MenuPrimitive.Popup data-slot="menu-content" className={cn(POPUP, className)} {...props} />
+        <MenuPrimitive.Popup
+          data-slot="menu-content"
+          className={cn(POPUP, size === "mobile" && MENU_CONTENT_MOBILE_CLASS, className)}
+          {...props}
+        />
       </MenuPrimitive.Positioner>
     </MenuPrimitive.Portal>
   )
@@ -79,6 +89,10 @@ function MenuContent({
 const ITEM_SIZE: Record<MenuSize, string> = {
   sm: "min-h-8 py-sm",
   md: "min-h-9 py-md",
+  // Figma Mobile dropdown menu item: cao 44 (đệm dọc 12), mục không lề ngang (khung lo lề 16), icon 20; đang chạm nền bg-tertiary.
+  // Nền chạm trải hết bề ngang khung (lùi -16, đệm 16) để vùng sáng không sát chữ.
+  mobile:
+    "-mx-2xl min-h-11 rounded-none px-2xl py-xl [&_svg:not([class*='size-'])]:size-5 data-highlighted:bg-tertiary active:bg-tertiary [&_[data-slot$=indicator]_svg]:size-5",
 }
 
 const itemBase = [
@@ -101,10 +115,15 @@ type MenuItemProps = MenuPrimitive.Item.Props & {
 }
 
 function ItemDescription({ children }: { children: React.ReactNode }) {
+  const size = React.useContext(MenuSizeContext)
   return (
     <span
       data-slot="menu-item-description"
-      className="order-last basis-full text-xs font-normal text-tertiary group-has-[>svg]/menu-item:pl-6"
+      className={cn(
+        "order-last basis-full text-xs font-normal text-tertiary group-has-[>svg]/menu-item:pl-6",
+        // Figma Mobile dropdown menu item layout stacked: Text xs Medium text-quaternary, cách nhãn 2; lùi theo icon 20.
+        size === "mobile" && "mt-xxs font-medium text-quaternary group-has-[>svg]/menu-item:pl-7"
+      )}
     >
       {children}
     </span>
@@ -333,6 +352,7 @@ export {
   Menu,
   MenuAccountItem,
   MENU_CONTENT_CLASS,
+  MENU_CONTENT_MOBILE_CLASS,
   MenuCheckboxItem,
   MenuContent,
   MenuGroup,

@@ -697,8 +697,8 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
-| 8 | Mobile context menu | [18266:338](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18266-338) | registry/healing/ui/mobile-context-menu.tsx | Chưa | Chưa | Chưa | Planned |  |
-| 8 | Mobile dropdown menu item | [15575:83749](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=15575-83749) | registry/healing/ui/mobile-dropdown-menu-item.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 8 | Mobile context menu | [18266:338](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18266-338) | registry/healing/ui/context-menu.tsx | Có | Có | Có | Stable | ContextMenu size mobile; thẻ xem trước chưa làm; CS-157 |
+| 8 | Mobile dropdown menu item | [15575:83749](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=15575-83749) | registry/healing/ui/menu.tsx | Có | Có | Có | Stable | MenuItem size mobile (Menu, ContextMenu); CS-157 |
 
 ### Trang Cell ([15662:43](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=15662-43))
 
