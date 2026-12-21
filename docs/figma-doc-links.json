@@ -113,6 +113,7 @@
     { "id": "19136:1355", "name": "App shell", "path": "/blocks" },
     { "id": "19135:9225", "name": "App header", "path": "/blocks" },
     { "id": "17152:5001", "name": "Settings page", "path": "/blocks" },
+    { "id": "17152:5002", "name": "Dashboard page", "path": "/blocks" },
     { "id": "17019:197", "name": "Cell swipe actions", "path": "/docs/components/list" },
     { "id": "16572:198598", "name": "Cell group", "path": "/docs/components/list" },
     { "id": "15674:50", "name": "Skeleton", "path": "/docs/components/skeleton" },
