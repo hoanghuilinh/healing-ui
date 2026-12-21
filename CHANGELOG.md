@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 21/12/2026
 
+- **Blocks**: `footer-17` (khối bản tin có huy hiệu khách hàng, 6 cột liên kết, logo và bản quyền), `footer-18` (khối kêu gọi căn giữa, 6 cột liên kết), `footer-19` (khối dùng thử có hai nút, mô tả, 5 cột liên kết, mạng xã hội), `footer-20` (khối kêu gọi căn giữa, hàng liên kết, nút tải app, mạng xã hội); theme default và brand. Footer đủ 20 type
 - **Blocks**: `footer-13` (dải bản tin, huy hiệu đánh giá, 5 cột liên kết, mạng xã hội), `footer-14` (dải "Get notified" có ô email, huy hiệu khách hàng, 5 cột liên kết), `footer-15` (khối kêu gọi căn giữa với hai Button xl, liên kết pháp lý), `footer-16` (logo, 3 cột liên kết, khẩu hiệu và bản quyền); theme default và brand
 - **Blocks**: `footer-09` (mô tả, hàng liên kết, nút tải app, hàng mạng xã hội), `footer-10` (hàng liên kết, ô đăng ký bản tin, liên kết pháp lý), `footer-11` (logo và liên kết căn giữa, liên kết pháp lý), `footer-12` (như footer-11, hàng dưới có ô đăng ký email); theme default và brand
 - **Blocks**: `footer-06` (mô tả, huy hiệu đánh giá có vòng nguyệt quế, 5 cột liên kết, hàng mạng xã hội), `footer-07` (5 cột liên kết, hai nút tải app, logo và bản quyền), `footer-08` (huy hiệu khách hàng, 2 cột liên kết, ô đăng ký bản tin có nhãn và dòng trạng thái, liên kết pháp lý); theme default và brand

@@ -3569,6 +3569,57 @@ test("block footer-15: hai nút kêu gọi, mobile tràn rộng xếp dọc", as
   expect((await start.boundingBox())!.y).toBe((await demo.boundingBox())!.y)
 })
 
+test("block footer-17 đến 20: chiều cao Figma desktop và mobile", async ({
+  page,
+}) => {
+  const cases: [string, number[], number[]][] = [
+    // Bản brand ẩn huy hiệu khách hàng như Figma nên thấp hơn 60.
+    ["footer-17", [702, 642], [1040, 980]],
+    ["footer-18", [696, 696], [1020, 1020]],
+    ["footer-19", [656, 656], [1160, 1160]],
+    ["footer-20", [696, 696], [896, 896]],
+  ]
+  for (const [name, desk, mob] of cases) {
+    expect(await footerHeights(page, name, 1440)).toEqual(desk)
+    expect(await footerHeights(page, name, 393)).toEqual(mob)
+  }
+})
+
+test("block footer-18: 6 cột liên kết, mobile 3 cột hai hàng", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 393, height: 852 })
+  await page.goto("/view/footer-18")
+  const heads = page
+    .locator("footer")
+    .first()
+    .getByRole("navigation", { name: "Footer", exact: true })
+    .getByRole("heading", { level: 2 })
+  await expect(heads).toHaveCount(6)
+  expect((await heads.nth(2).boundingBox())!.y).toBe(
+    (await heads.nth(0).boundingBox())!.y
+  )
+  expect((await heads.nth(3).boundingBox())!.y).toBeGreaterThan(
+    (await heads.nth(0).boundingBox())!.y
+  )
+})
+
+test("block footer-20: hai nút kêu gọi, nút tải app, hàng liên kết", async ({
+  page,
+}) => {
+  await page.goto("/view/footer-20")
+  const footer = page.locator("footer").first()
+  await expect(footer.getByRole("link", { name: "View demo" })).toBeVisible()
+  await expect(
+    footer.getByRole("link", { name: "Download on the App Store" })
+  ).toBeVisible()
+  await expect(
+    footer
+      .getByRole("navigation", { name: "Footer", exact: true })
+      .getByRole("link")
+  ).toHaveCount(6)
+})
+
 test("block faq-02: mục đang mở có nền, mục đóng không nền", async ({
   page,
 }) => {

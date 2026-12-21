@@ -87,6 +87,10 @@ import FooterNewsletterBand from "@/registry/healing/blocks/footer-13/page"
 import FooterLaunchBand from "@/registry/healing/blocks/footer-14/page"
 import FooterCta from "@/registry/healing/blocks/footer-15/page"
 import FooterTagline from "@/registry/healing/blocks/footer-16/page"
+import FooterNewsletterGrid from "@/registry/healing/blocks/footer-17/page"
+import FooterCtaGrid from "@/registry/healing/blocks/footer-18/page"
+import FooterTrialSplit from "@/registry/healing/blocks/footer-19/page"
+import FooterCtaApp from "@/registry/healing/blocks/footer-20/page"
 import Features01 from "@/registry/healing/blocks/features-01/page"
 import Pricing01 from "@/registry/healing/blocks/pricing-01/page"
 import Testimonial01 from "@/registry/healing/blocks/testimonial-01/page"
@@ -283,6 +287,10 @@ const BLOCK_PAGES: Record<string, React.ComponentType> = {
   "footer-14": FooterLaunchBand,
   "footer-15": FooterCta,
   "footer-16": FooterTagline,
+  "footer-17": FooterNewsletterGrid,
+  "footer-18": FooterCtaGrid,
+  "footer-19": FooterTrialSplit,
+  "footer-20": FooterCtaApp,
   "features-01": Features01,
   "pricing-01": Pricing01,
   "testimonial-01": Testimonial01,
