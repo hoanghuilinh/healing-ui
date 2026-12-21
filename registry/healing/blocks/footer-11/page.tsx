@@ -1,0 +1,15 @@
+import { FooterCentered } from "@/registry/healing/blocks/footer-11/components/footer-centered"
+
+// Chân trang (Figma Footer type large-15), hai theme: default và brand.
+export default function Page() {
+  return (
+    <div className="flex flex-col">
+      <FooterCentered aria-label="Site footer" />
+      <FooterCentered
+        theme="brand"
+        aria-label="Site footer, brand"
+        navLabel="Footer, brand"
+      />
+    </div>
+  )
+}

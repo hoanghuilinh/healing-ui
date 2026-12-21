@@ -843,7 +843,7 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
-| 8 | Footer | [1517:334473](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1517-334473) | registry/healing/blocks/footer-01 đến 08 (block) | Có | Có | Có | Aligned | large-01 là footer-01 (theme default, brand); link chân trang text-sm như instance (Link md trong Figma cỡ 14); small-01 đến 04 là footer-02 đến 05 (FB-107: thiếu logo AngelList, Layers); large-02, 03, 04 là footer-06, 07, 08 (FB-108); 12 type còn lại làm dần |  |
+| 8 | Footer | [1517:334473](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1517-334473) | registry/healing/blocks/footer-01 đến 12 (block) | Có | Có | Có | Aligned | large-01 là footer-01 (theme default, brand); link chân trang text-sm như instance (Link md trong Figma cỡ 14); small-01 đến 04 là footer-02 đến 05 (FB-107: thiếu logo AngelList, Layers); large-02, 03, 04 là footer-06, 07, 08 (FB-108); large-07, 08, 15, 16 là footer-09 đến 12; 8 type còn lại làm dần |  |
 | 8 | Footer links column | [3288:570969](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=3288-570969) | registry/healing/ui/footer-links-column.tsx | Chưa | Chưa | Chưa | Planned |  |
 | 8 | Footer link | [3288:570928](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=3288-570928) | registry/healing/ui/footer-link.tsx | Chưa | Chưa | Chưa | Planned |  |
 

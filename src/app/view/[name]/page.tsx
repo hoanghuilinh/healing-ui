@@ -79,6 +79,10 @@ import FooterSubscribe from "@/registry/healing/blocks/footer-05/page"
 import FooterRatings from "@/registry/healing/blocks/footer-06/page"
 import FooterAppLinks from "@/registry/healing/blocks/footer-07/page"
 import FooterNewsletterColumns from "@/registry/healing/blocks/footer-08/page"
+import FooterAppRow from "@/registry/healing/blocks/footer-09/page"
+import FooterNewsletterRow from "@/registry/healing/blocks/footer-10/page"
+import FooterCentered from "@/registry/healing/blocks/footer-11/page"
+import FooterCenteredSubscribe from "@/registry/healing/blocks/footer-12/page"
 import Features01 from "@/registry/healing/blocks/features-01/page"
 import Pricing01 from "@/registry/healing/blocks/pricing-01/page"
 import Testimonial01 from "@/registry/healing/blocks/testimonial-01/page"
@@ -267,6 +271,10 @@ const BLOCK_PAGES: Record<string, React.ComponentType> = {
   "footer-06": FooterRatings,
   "footer-07": FooterAppLinks,
   "footer-08": FooterNewsletterColumns,
+  "footer-09": FooterAppRow,
+  "footer-10": FooterNewsletterRow,
+  "footer-11": FooterCentered,
+  "footer-12": FooterCenteredSubscribe,
   "features-01": Features01,
   "pricing-01": Pricing01,
   "testimonial-01": Testimonial01,

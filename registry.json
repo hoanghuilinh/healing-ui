@@ -4509,6 +4509,100 @@
       ]
     },
     {
+      "name": "footer-09",
+      "type": "registry:block",
+      "title": "Footer 09",
+      "description": "Chân trang theo Figma Footer (large-07): mô tả, hàng liên kết, nút tải app, mạng xã hội; theme default, brand.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/social-button"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#footer-09",
+      "files": [
+        {
+          "path": "registry/healing/blocks/footer-09/page.tsx",
+          "type": "registry:page",
+          "target": "app/footer-09/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/footer-09/components/footer-app-row.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "footer-10",
+      "type": "registry:block",
+      "title": "Footer 10",
+      "description": "Chân trang theo Figma Footer (large-08): hàng liên kết, đăng ký bản tin, liên kết pháp lý; theme default, brand.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/input"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#footer-10",
+      "files": [
+        {
+          "path": "registry/healing/blocks/footer-10/page.tsx",
+          "type": "registry:page",
+          "target": "app/footer-10/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/footer-10/components/footer-newsletter-row.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "footer-11",
+      "type": "registry:block",
+      "title": "Footer 11",
+      "description": "Chân trang theo Figma Footer (large-15): logo và liên kết căn giữa, liên kết pháp lý; theme default, brand.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": ["@healing/utils", "@healing/tokens"],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#footer-11",
+      "files": [
+        {
+          "path": "registry/healing/blocks/footer-11/page.tsx",
+          "type": "registry:page",
+          "target": "app/footer-11/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/footer-11/components/footer-centered.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "footer-12",
+      "type": "registry:block",
+      "title": "Footer 12",
+      "description": "Chân trang theo Figma Footer (large-16): logo và liên kết căn giữa, ô đăng ký email, bản quyền; theme default, brand.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/input"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#footer-12",
+      "files": [
+        {
+          "path": "registry/healing/blocks/footer-12/page.tsx",
+          "type": "registry:page",
+          "target": "app/footer-12/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/footer-12/components/footer-centered-subscribe.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "features-01",
       "type": "registry:block",
       "title": "Features 01",
