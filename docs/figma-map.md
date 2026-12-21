@@ -772,7 +772,7 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
 | 8 | Social proof section | [1294:161217](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1294-161217) | registry/healing/blocks/social-proof-01 đến 05 (block) | Có | Có | Có | Aligned | full-width là social-proof-01 (theme default, brand); 6 logo Company logo xuất SVG vào block (company-logos.ts), logomark màu qua biến primitive; dark và brand một màu như darkMode; cards là social-proof-02 (lưới 8 thẻ logo style badge, brand và dark dùng logo một màu; mobile hai hàng tràn mép như Figma); full-width-masked là social-proof-03 (một hàng, hai mép mờ bằng mask-image); full-width-dual là social-proof-04 (12 logo hai hàng, mobile 8); card là social-proof-05 (logo trong thẻ bg-secondary, mobile tràn hết ngang); cao khớp Figma cả desktop và mobile; mỗi block có file company-logos.ts riêng chỉ chứa logo mình dùng; đủ 5 type |  |
-| 8 | Press mentions section | [1345:564](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1345-564) | registry/healing/ui/press-mentions-section.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 8 | Press mentions section | [1345:564](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1345-564) | registry/healing/blocks/press-01 (block) | Có | Có | Có | Aligned | press-01 (theme default, brand); Press logo là logo báo thật nên code dùng 6 logo công ty mẫu của social-proof-01, một màu fg-secondary (brand fg-white 84%) (FB-130) |
 
 ### Trang Metrics section ([291:164](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=291-164))
 

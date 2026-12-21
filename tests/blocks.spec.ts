@@ -5192,6 +5192,42 @@ test("block content-09, 10: chiều cao từng mục và cuối bài đúng Figm
   await expect(page.getByRole("button", { name: "Copy link" })).toBeVisible()
 })
 
+test("block press-01: chiều cao, logo 32 và màu theo theme đúng Figma", async ({
+  page,
+}) => {
+  // Figma Press mentions section: desktop 280 (logo một hàng ở đỉnh 152), mobile 456 (logo xếp dọc cách 16).
+  for (const [w, h, tops] of [
+    [1440, 280, [152, 152]],
+    [393, 456, [120, 168]],
+  ] as const) {
+    await page.setViewportSize({ width: w, height: 900 })
+    await page.goto("/view/press-01")
+    const d = await page.evaluate(() =>
+      [
+        ...document.querySelectorAll('[data-slot="press-mentions-section"]'),
+      ].map((s) => {
+        const sr = s.getBoundingClientRect()
+        const logos = [...s.querySelectorAll("li svg")].map((e) =>
+          e.getBoundingClientRect()
+        )
+        return {
+          height: Math.round(sr.height),
+          tops: logos.slice(0, 2).map((r) => Math.round(r.y - sr.y)),
+          heights: [...new Set(logos.map((r) => Math.round(r.height)))],
+        }
+      })
+    )
+    for (const s of d) expect(s).toEqual({ height: h, tops, heights: [32] })
+  }
+  const colors = await page.evaluate(() =>
+    [
+      ...document.querySelectorAll('[data-slot="press-mentions-section"] ul'),
+    ].map((u) => getComputedStyle(u).color)
+  )
+  expect(colors[0]).toBe("rgb(64, 64, 64)")
+  expect(colors[1]).toContain("/ 0.84")
+})
+
 test("block faq-02: mục đang mở có nền, mục đóng không nền", async ({
   page,
 }) => {

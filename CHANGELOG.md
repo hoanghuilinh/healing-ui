@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 21/12/2026
 
+- **Blocks**: `press-01` (Press mentions section). Component `PressMentionsSection`: câu dẫn và dải logo báo chí mẫu, theme default, brand.
 - **Blocks**: `content-09`, `content-10` (Content section rich-text-01, 02). Component `ContentRichText`: bài viết dài một cột và trang chính sách, dùng lại phần thân bài của `blog-post-07`. Content section đủ 10 type.
 - **Blocks**: `content-06` đến `content-08` (Content section split-image-01 đến 03). Component `ContentSplitImage`: bài viết một bên, ảnh 588 bên kia; 07 có thẻ tên ở đáy ảnh.
 - **Blocks**: `content-02` đến `content-05` (Content section simple-02 đến 05). Component `ContentSimple`: đoạn văn hai cột, có hoặc không có đầu mục và đường kẻ; trích dẫn căn giữa có ảnh đại diện.

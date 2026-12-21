@@ -3457,6 +3457,19 @@ export const BLOCKS: readonly Block[] = [
     ],
   },
   {
+    name: "press-01",
+    title: "Press 01",
+    description:
+      "Dải logo báo chí: câu dẫn giữa và 6 logo mẫu một màu (desktop một hàng, mobile xếp dọc); theme default và brand.",
+    category: "marketing",
+    figma: "1345:564",
+    files: [
+      "registry/healing/blocks/press-01/page.tsx",
+      "registry/healing/blocks/press-01/components/press-mentions-section.tsx",
+      "registry/healing/blocks/social-proof-01/components/company-logos-social-proof-01.ts",
+    ],
+  },
+  {
     name: "metrics-02",
     title: "Metrics: centered",
     description:

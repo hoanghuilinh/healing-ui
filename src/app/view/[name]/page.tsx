@@ -289,6 +289,7 @@ import SocialProofCards from "@/registry/healing/blocks/social-proof-02/page"
 import SocialProofMasked from "@/registry/healing/blocks/social-proof-03/page"
 import SocialProofDual from "@/registry/healing/blocks/social-proof-04/page"
 import SocialProofCard from "@/registry/healing/blocks/social-proof-05/page"
+import Press01 from "@/registry/healing/blocks/press-01/page"
 import NotFound01 from "@/registry/healing/blocks/not-found-01/page"
 import NotFound02 from "@/registry/healing/blocks/not-found-02/page"
 import NotFound03 from "@/registry/healing/blocks/not-found-03/page"
@@ -672,6 +673,7 @@ const BLOCK_PAGES: Record<string, React.ComponentType> = {
   "social-proof-03": SocialProofMasked,
   "social-proof-04": SocialProofDual,
   "social-proof-05": SocialProofCard,
+  "press-01": Press01,
   "not-found-01": NotFound01,
   "not-found-02": NotFound02,
   "not-found-03": NotFound03,

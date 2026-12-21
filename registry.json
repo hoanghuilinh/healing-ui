@@ -10776,6 +10776,29 @@
       ]
     },
     {
+      "name": "press-01",
+      "type": "registry:block",
+      "title": "Press 01",
+      "description": "Dải logo báo chí theo Figma Press mentions section: câu dẫn, 6 logo mẫu một màu (desktop một hàng, mobile xếp dọc); theme default, brand.",
+      "registryDependencies": ["@healing/utils", "@healing/tokens"],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#press-01",
+      "files": [
+        {
+          "path": "registry/healing/blocks/press-01/page.tsx",
+          "type": "registry:page",
+          "target": "app/press-01/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/press-01/components/press-mentions-section.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/social-proof-01/components/company-logos-social-proof-01.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "navbar-01",
       "type": "registry:block",
       "title": "Navbar 01",
