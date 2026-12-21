@@ -1029,6 +1029,26 @@
       ]
     },
     {
+      "name": "calendar",
+      "type": "registry:ui",
+      "title": "Calendar",
+      "description": "Lưới chọn ngày theo tháng (một ngày hoặc khoảng ngày, một hoặc hai tháng), phím theo APG; tự dựng, không thêm thư viện lịch.",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button-utility",
+        "@healing/select"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/calendar",
+      "files": [
+        {
+          "path": "registry/healing/ui/calendar.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": ["@base-ui/react", "@healing-icons/react"]
+    },
+    {
       "name": "color-picker",
       "type": "registry:ui",
       "title": "Color picker",

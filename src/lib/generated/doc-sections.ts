@@ -1324,6 +1324,78 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Khoá"
   },
   {
+    "page": "Calendar",
+    "href": "/docs/components/calendar",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Calendar",
+    "href": "/docs/components/calendar",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Calendar",
+    "href": "/docs/components/calendar",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Calendar",
+    "href": "/docs/components/calendar",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Calendar",
+    "href": "/docs/components/calendar",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Calendar",
+    "href": "/docs/components/calendar",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Calendar",
+    "href": "/docs/components/calendar",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Calendar",
+    "href": "/docs/components/calendar",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Calendar",
+    "href": "/docs/components/calendar",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Calendar",
+    "href": "/docs/components/calendar",
+    "id": "single",
+    "title": "Một ngày"
+  },
+  {
+    "page": "Calendar",
+    "href": "/docs/components/calendar",
+    "id": "range",
+    "title": "Khoảng ngày, hai tháng"
+  },
+  {
+    "page": "Calendar",
+    "href": "/docs/components/calendar",
+    "id": "small",
+    "title": "Cỡ sm, ngày khoá"
+  },
+  {
     "page": "Card",
     "href": "/docs/components/card",
     "id": "installation",
