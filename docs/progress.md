@@ -4,10 +4,11 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 
 ## Đang chạy
 
-- Đang gộp chuỗi PR: #118 đến #248 đã merge; #249 Color swatch group gộp main, chờ CI.
+- Đang gộp chuỗi PR: #118 đến #249 đã merge; #250 Content label gộp main, chờ CI.
 
 ## Chuỗi đã xong
 
+- 17/12/2026: #249 Color swatch group: hàng ô màu chọn một.
 - 17/12/2026: #248 Time slot Aligned.
 - 17/12/2026: #247 Property field Aligned.
 - 17/12/2026: #246 Inline field Aligned.

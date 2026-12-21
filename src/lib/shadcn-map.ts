@@ -539,3 +539,7 @@ export const TIME_SLOT_SHADCN_MAP: readonly ShadcnMapRow[] = [
 export const COLOR_SWATCH_GROUP_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ['<RadioGroup>…</RadioGroup> với ô màu tự dựng', '<ColorSwatchGroup label="Màu"><ColorSwatchGroupItem value="blue" name="Blue" color="…" /></ColorSwatchGroup>', "shadcn không có; radiogroup theo [A11y] của Figma Color swatch group"],
 ]
+
+export const CONTENT_LABEL_SHADCN_MAP: readonly ShadcnMapRow[] = [
+  ['<Item><ItemMedia /><ItemContent><ItemTitle /><ItemDescription /></ItemContent><ItemActions /></Item>', '<ContentLabel leading={…} title="…" description="…" trailing={…} />', "khối tĩnh, props theo các show* của Figma Content label"],
+]
