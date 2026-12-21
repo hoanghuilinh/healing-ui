@@ -1544,6 +1544,32 @@
       ]
     },
     {
+      "name": "not-found-01",
+      "type": "registry:block",
+      "title": "404 01",
+      "description": "Trang 404 theo Figma 404 section (simple-01): nhãn, tiêu đề, mô tả, Go back, Take me home.",
+      "dependencies": [
+        "@healing-icons/react"
+      ],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#not-found-01",
+      "files": [
+        {
+          "path": "registry/healing/blocks/not-found-01/page.tsx",
+          "type": "registry:page",
+          "target": "app/not-found.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/not-found-01/components/not-found-section.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "log-in-04",
       "type": "registry:block",
       "title": "Log in 04",

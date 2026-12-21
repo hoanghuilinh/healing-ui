@@ -137,3 +137,20 @@ test("block log-in-04: email bắt buộc, OR, bốn nút mạng xã hội cao 4
   expect(Math.round(apple.y + apple.height - google.y)).toBe(212)
   await expect(page.getByText("OR", { exact: true })).toBeVisible()
 })
+
+test("block not-found-01: chữ theo Figma, nút xl cạnh nhau trên desktop, xếp dọc trên mobile", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 960 })
+  await page.goto("/view/not-found-01")
+  const h1 = page.getByRole("heading", { level: 1 })
+  await expect(h1).toHaveText("We can’t find that page")
+  expect(await h1.evaluate((el) => getComputedStyle(el).fontSize)).toBe("60px")
+  expect(Math.round((await h1.boundingBox())!.x)).toBe(100)
+  const back = (await page.getByRole("button", { name: "Go back" }).boundingBox())!
+  const home = (await page.getByRole("link", { name: "Take me home" }).boundingBox())!
+  expect(Math.round(back.height)).toBe(48)
+  expect(Math.round(home.x - back.x - back.width)).toBe(12)
+  await page.setViewportSize({ width: 393, height: 812 })
+  // Display md trên mobile theo token breakpoint là 30 (Figma khung mobile chưa đặt mode mobile nên hiện 36).
+  expect(await h1.evaluate((el) => getComputedStyle(el).fontSize)).toBe("30px")
+  expect(Math.round((await page.getByRole("link", { name: "Take me home" }).boundingBox())!.width)).toBe(361)
+})
