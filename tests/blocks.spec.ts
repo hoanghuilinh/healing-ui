@@ -4658,6 +4658,55 @@ test("block hero-02 đến 06: chiều cao và vị trí tiêu đề đúng Figm
   await expect(page.getByText("My Podcast - Episode 1.mp3")).toHaveCount(0)
 })
 
+test("block hero-07 đến 14: chiều cao và vị trí tiêu đề đúng Figma, hình minh hoạ ẩn khỏi trình đọc màn hình", async ({
+  page,
+}) => {
+  // [tên, desktop: cao section, đỉnh tiêu đề, trái tiêu đề; mobile: cao section] theo Figma (đã trừ thanh điều hướng;
+  // 08 và 10 mobile gồm cả khối logo bên dưới). hero-10 mobile dùng mô tả ngắn như desktop (FB-124) nên thấp hơn Figma 28.
+  const cases: [string, number, number, number, number][] = [
+    ["hero-07", 908, 96, 208, 778],
+    ["hero-08", 790, 114, 100, 982],
+    ["hero-09", 1020, 96, 208, 776],
+    ["hero-10", 754, 96, 100, 1008],
+    ["hero-11", 956, 144, 208, 888],
+    ["hero-12", 868, 280, 100, 766],
+    ["hero-13", 1020, 144, 208, 822],
+    ["hero-14", 672, 182, 100, 794],
+  ]
+  for (const [name, secH, top, left, mobileH] of cases) {
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.goto(`/view/${name}`)
+    const section = page.locator("section").first()
+    const h1 = page.getByRole("heading", { level: 1 })
+    const s = (await section.boundingBox())!
+    const h = (await h1.boundingBox())!
+    expect([
+      name,
+      Math.round(s.height),
+      Math.round(h.y - s.y),
+      Math.round(h.x),
+    ]).toEqual([name, secH, top, left])
+    await expect(
+      section
+        .locator("[data-slot=screen-mockup], [data-slot=laptop-mockup]")
+        .first()
+    ).toHaveAttribute("aria-hidden", "true")
+    await page.setViewportSize({ width: 393, height: 812 })
+    expect([name, Math.round((await section.boundingBox())!.height)]).toEqual([
+      name,
+      mobileH,
+    ])
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth)
+    ).toBe(393)
+  }
+  // Dải logo: desktop nằm dưới chữ, mobile thành khối riêng; luôn chỉ một danh sách hiện.
+  await page.goto("/view/hero-08")
+  await expect(page.getByRole("list", { name: "Customers" })).toHaveCount(1)
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await expect(page.getByRole("list", { name: "Customers" })).toHaveCount(1)
+})
+
 test("block faq-02: mục đang mở có nền, mục đóng không nền", async ({
   page,
 }) => {

@@ -176,6 +176,14 @@ import Hero03 from "@/registry/healing/blocks/hero-03/page"
 import Hero04 from "@/registry/healing/blocks/hero-04/page"
 import Hero05 from "@/registry/healing/blocks/hero-05/page"
 import Hero06 from "@/registry/healing/blocks/hero-06/page"
+import Hero07 from "@/registry/healing/blocks/hero-07/page"
+import Hero08 from "@/registry/healing/blocks/hero-08/page"
+import Hero09 from "@/registry/healing/blocks/hero-09/page"
+import Hero10 from "@/registry/healing/blocks/hero-10/page"
+import Hero11 from "@/registry/healing/blocks/hero-11/page"
+import Hero12 from "@/registry/healing/blocks/hero-12/page"
+import Hero13 from "@/registry/healing/blocks/hero-13/page"
+import Hero14 from "@/registry/healing/blocks/hero-14/page"
 import Navbar01 from "@/registry/healing/blocks/navbar-01/page"
 import Navbar02 from "@/registry/healing/blocks/navbar-02/page"
 import Navbar03 from "@/registry/healing/blocks/navbar-03/page"
@@ -512,6 +520,14 @@ const BLOCK_PAGES: Record<string, React.ComponentType> = {
   "hero-04": Hero04,
   "hero-05": Hero05,
   "hero-06": Hero06,
+  "hero-07": Hero07,
+  "hero-08": Hero08,
+  "hero-09": Hero09,
+  "hero-10": Hero10,
+  "hero-11": Hero11,
+  "hero-12": Hero12,
+  "hero-13": Hero13,
+  "hero-14": Hero14,
   "navbar-01": Navbar01,
   "navbar-02": Navbar02,
   "navbar-03": Navbar03,

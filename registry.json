@@ -9007,6 +9007,366 @@
       ]
     },
     {
+      "name": "hero-07",
+      "type": "registry:block",
+      "title": "Hero 07",
+      "description": "Hero đầu trang theo Figma Hero header section (screen-mockup-01): chữ giữa, khung màn hình cắt dưới, nền lưới.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/badge-group",
+        "@healing/button"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#hero-07",
+      "files": [
+        {
+          "path": "registry/healing/blocks/hero-07/page.tsx",
+          "type": "registry:page",
+          "target": "app/hero-07/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/hero-07/components/hero-screen-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-07/components/screen-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-07/components/desktop-dashboard.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-07/components/laptop-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-07/components/mockup-dashboard.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-07/components/company-logos-hero-07.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "hero-08",
+      "type": "registry:block",
+      "title": "Hero 08",
+      "description": "Hero đầu trang theo Figma Hero header section (screen-mockup-02): chia đôi, laptop tràn phải, dải logo.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/badge-group",
+        "@healing/button"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#hero-08",
+      "files": [
+        {
+          "path": "registry/healing/blocks/hero-08/page.tsx",
+          "type": "registry:page",
+          "target": "app/hero-08/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/hero-07/components/hero-screen-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-07/components/screen-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-07/components/desktop-dashboard.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-07/components/laptop-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-07/components/mockup-dashboard.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-07/components/company-logos-hero-07.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "hero-09",
+      "type": "registry:block",
+      "title": "Hero 09",
+      "description": "Hero đầu trang theo Figma Hero header section (screen-mockup-03): chữ giữa, màn hình phẳng.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/badge-group",
+        "@healing/button"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#hero-09",
+      "files": [
+        {
+          "path": "registry/healing/blocks/hero-09/page.tsx",
+          "type": "registry:page",
+          "target": "app/hero-09/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/hero-07/components/hero-screen-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-07/components/screen-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-07/components/desktop-dashboard.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-07/components/laptop-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-07/components/mockup-dashboard.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-07/components/company-logos-hero-07.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "hero-10",
+      "type": "registry:block",
+      "title": "Hero 10",
+      "description": "Hero đầu trang theo Figma Hero header section (screen-mockup-04): chia đôi, màn hình phẳng tràn phải, dải logo.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/badge-group",
+        "@healing/button"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#hero-10",
+      "files": [
+        {
+          "path": "registry/healing/blocks/hero-10/page.tsx",
+          "type": "registry:page",
+          "target": "app/hero-10/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/hero-07/components/hero-screen-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-07/components/screen-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-07/components/desktop-dashboard.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-07/components/laptop-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-07/components/mockup-dashboard.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-07/components/company-logos-hero-07.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "hero-11",
+      "type": "registry:block",
+      "title": "Hero 11",
+      "description": "Hero đầu trang theo Figma Hero header section (screen-mockup-05): Badge group, khung màn hình cắt sát đáy, nền ô vuông.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/badge-group",
+        "@healing/button"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#hero-11",
+      "files": [
+        {
+          "path": "registry/healing/blocks/hero-11/page.tsx",
+          "type": "registry:page",
+          "target": "app/hero-11/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/hero-07/components/hero-screen-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-07/components/screen-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-07/components/desktop-dashboard.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-07/components/laptop-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-07/components/mockup-dashboard.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-07/components/company-logos-hero-07.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "hero-12",
+      "type": "registry:block",
+      "title": "Hero 12",
+      "description": "Hero đầu trang theo Figma Hero header section (screen-mockup-06): chia đôi, Badge group, laptop lớn tràn phải.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/badge-group",
+        "@healing/button"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#hero-12",
+      "files": [
+        {
+          "path": "registry/healing/blocks/hero-12/page.tsx",
+          "type": "registry:page",
+          "target": "app/hero-12/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/hero-07/components/hero-screen-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-07/components/screen-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-07/components/desktop-dashboard.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-07/components/laptop-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-07/components/mockup-dashboard.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-07/components/company-logos-hero-07.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "hero-13",
+      "type": "registry:block",
+      "title": "Hero 13",
+      "description": "Hero đầu trang theo Figma Hero header section (screen-mockup-07): Badge group, khung màn hình cắt dưới, nền chấm dày.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/badge-group",
+        "@healing/button"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#hero-13",
+      "files": [
+        {
+          "path": "registry/healing/blocks/hero-13/page.tsx",
+          "type": "registry:page",
+          "target": "app/hero-13/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/hero-07/components/hero-screen-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-07/components/screen-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-07/components/desktop-dashboard.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-07/components/laptop-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-07/components/mockup-dashboard.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-07/components/company-logos-hero-07.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "hero-14",
+      "type": "registry:block",
+      "title": "Hero 14",
+      "description": "Hero đầu trang theo Figma Hero header section (screen-mockup-08): chia đôi, Badge group, khung màn hình tràn phải.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/badge-group",
+        "@healing/button"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#hero-14",
+      "files": [
+        {
+          "path": "registry/healing/blocks/hero-14/page.tsx",
+          "type": "registry:page",
+          "target": "app/hero-14/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/hero-07/components/hero-screen-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-07/components/screen-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-07/components/desktop-dashboard.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-07/components/laptop-mockup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-07/components/mockup-dashboard.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-07/components/company-logos-hero-07.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "social-proof-01",
       "type": "registry:block",
       "title": "Social proof 01",
