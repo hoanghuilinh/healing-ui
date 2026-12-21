@@ -2,6 +2,7 @@ import { AppHeader } from "@/registry/healing/blocks/app-shell-01/components/app
 import { AppSidebar } from "@/registry/healing/blocks/app-shell-01/components/app-sidebar"
 import { ProfileSettings } from "@/registry/healing/blocks/settings-01/components/profile-settings"
 import { NotificationSettings } from "@/registry/healing/blocks/settings-01/components/notification-settings"
+import { SecuritySettings } from "@/registry/healing/blocks/settings-01/components/security-settings"
 import { PageHeader } from "@/registry/healing/ui/page-header"
 import { SidebarInset, SidebarProvider } from "@/registry/healing/ui/sidebar"
 import { Tabs, TabsContent, TabsList, TabsSelect, TabsTrigger } from "@/registry/healing/ui/tabs"
@@ -34,6 +35,8 @@ export default function Page() {
                 <NotificationSettings />
               ) : t === "Profile" ? (
                 <ProfileSettings />
+              ) : t === "Security" ? (
+                <SecuritySettings />
               ) : (
                 <p className="text-sm text-tertiary">{t} settings go here.</p>
               )}
