@@ -1240,6 +1240,24 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "hasPage": false
   },
   {
+    "name": "Property field",
+    "slug": "property-field",
+    "aliases": [
+      "Property row",
+      "Record field",
+      "Detail field"
+    ],
+    "keywords": [
+      "property row",
+      "record field",
+      "detail field",
+      "attribute"
+    ],
+    "category": "Forms",
+    "group": "components",
+    "hasPage": true
+  },
+  {
     "name": "Questionnaire",
     "slug": "questionnaire",
     "aliases": [],

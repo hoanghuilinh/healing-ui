@@ -527,3 +527,7 @@ export const EDITABLE_HEADING_SHADCN_MAP: readonly ShadcnMapRow[] = [
 export const INLINE_FIELD_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ['<InputGroup><InputGroupAddon>W</InputGroupAddon><InputGroupInput /></InputGroup> (tự dựng)', '<InlineField label="W"><InlineFieldNumber /></InlineField>', "shadcn không có; nhãn trong ô, giá trị căn phải theo Figma Inline field"],
 ]
+
+export const PROPERTY_FIELD_SHADCN_MAP: readonly ShadcnMapRow[] = [
+  ['<div className="flex"><span>Status</span><DropdownMenuTrigger>…</DropdownMenuTrigger></div> (tự dựng)', '<PropertyField label="Status"><MenuTrigger render={<PropertyFieldValue>…</PropertyFieldValue>} /></PropertyField>', "shadcn không có; cột nhãn 128 và ô giá trị sửa tại chỗ theo Figma Property field"],
+]

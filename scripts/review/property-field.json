@@ -1,0 +1,112 @@
+{
+ "component": "Property field",
+ "figmaSet": "18561:8442",
+ "hoverSelector": "[data-slot=\"property-field-value\"]",
+ "rows": [
+  {
+   "id": "field",
+   "label": "Property field mặc định (status)",
+   "note": "rộng 400.",
+   "variants": [
+    {
+     "type": "field",
+     "state": "filled"
+    }
+   ]
+  },
+  {
+   "id": "filled",
+   "label": ".Property value state filled: text, select, status, person, tags",
+   "note": "rộng 280.",
+   "variants": [
+    {
+     "type": "text",
+     "state": "filled"
+    },
+    {
+     "type": "select",
+     "state": "filled"
+    },
+    {
+     "type": "status",
+     "state": "filled"
+    },
+    {
+     "type": "person",
+     "state": "filled"
+    },
+    {
+     "type": "tags",
+     "state": "filled"
+    }
+   ]
+  },
+  {
+   "id": "hover",
+   "label": ".Property value state hover: text, select, status, person, tags",
+   "note": "rộng 280.",
+   "variants": [
+    {
+     "type": "text",
+     "state": "hover"
+    },
+    {
+     "type": "select",
+     "state": "hover"
+    },
+    {
+     "type": "status",
+     "state": "hover"
+    },
+    {
+     "type": "person",
+     "state": "hover"
+    },
+    {
+     "type": "tags",
+     "state": "hover"
+    }
+   ],
+   "hover": true
+  },
+  {
+   "id": "focused",
+   "label": ".Property value state focused: text, select, status, person, tags",
+   "note": "rộng 280. Ảnh Figma không vẽ bóng spread nên thiếu vòng focus ngoài.",
+   "variants": [
+    {
+     "type": "text",
+     "state": "focused"
+    },
+    {
+     "type": "select",
+     "state": "focused"
+    },
+    {
+     "type": "status",
+     "state": "focused"
+    },
+    {
+     "type": "person",
+     "state": "focused"
+    },
+    {
+     "type": "tags",
+     "state": "focused"
+    }
+   ],
+   "focus": true
+  },
+  {
+   "id": "placeholder",
+   "label": ".Property value state placeholder",
+   "note": "",
+   "variants": [
+    {
+     "type": "text",
+     "state": "placeholder"
+    }
+   ]
+  }
+ ]
+}

@@ -4,10 +4,11 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 
 ## Đang chạy
 
-- Đang gộp chuỗi PR: #118 đến #245 đã merge; #246 Inline field gộp main, chờ CI.
+- Đang gộp chuỗi PR: #118 đến #246 đã merge; #247 Property field gộp main, chờ CI.
 
 ## Chuỗi đã xong
 
+- 17/12/2026: #246 Inline field Aligned.
 - 17/12/2026: #245 Editable heading Aligned.
 - 17/12/2026: #244 Requirement list Aligned.
 - 17/12/2026: #243 Message Aligned.
