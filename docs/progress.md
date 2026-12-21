@@ -4,10 +4,11 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 
 ## Đang chạy
 
-- Đang gộp chuỗi PR: #118 đến #309 đã merge; #310 Block pricing-04 gộp main, chờ CI.
+- Đang gộp chuỗi PR: #118 đến #310 đã merge; #311 Tài liệu gộp main, chờ CI.
 
 ## Chuỗi đã xong
 
+- 17/12/2026: #310 Block pricing-04 Aligned.
 - 17/12/2026: #309 Block pricing-03 Aligned.
 - 17/12/2026: #308 Token: letter-spacing chữ Display theo Figma.
 - 17/12/2026: #307 Block pricing-02 Aligned.
@@ -221,6 +222,7 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 - 17/12/2026: #99 Slider Aligned, Figma CS-070.
 - 16/12/2026: #98 Card Aligned, Figma CS-069.
 - 16/12/2026: #97 Accordion Aligned, Figma CS-068.
+- 18/12/2026: chuỗi #97 đến #206 đã merge (component Aligned rồi Stable, blocks đầu tiên); mục "Đang chạy" cũ (#97 đến #120) bỏ vì đã xong.
 - 16/12/2026: #96 Collapsible Aligned (Figma không có set).
 - 16/12/2026: #95 Skeleton Aligned, Figma CS-067.
 
