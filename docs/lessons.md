@@ -148,3 +148,5 @@ Kinh nghiệm rút ra khi làm Healing UI (Figma sang code), để phiên sau kh
 - Đừng nối `pnpm -s check:rules | tail` trong chuỗi `&&`: ống nuốt mã thoát, lỗi lọt qua (17/12/2026 lọt chữ "#1024"). Chạy riêng hoặc dùng `set -o pipefail`.
 - Heredoc chứa backtick (markdown) phải có dấu nháy: `<<'EOF'`, truyền biến qua env hoặc argv; heredoc không nháy chạy backtick như lệnh và xoá mất chữ.
 - CI đỏ vì "Failed to install browsers" (apt 403 tới packages.microsoft.com) là lỗi hạ tầng: chạy lại job (`gh api -X POST repos/<o>/<r>/actions/jobs/<id>/rerun`), không sửa code.
+
+- 18/12/2026: `git add -A` trên nhánh A khi còn file mới (chưa track) của việc B làm dở thì file B lọt vào commit A (stash không cất file chưa track). Trước khi đổi nhánh: `git stash -u`, hoặc chỉ `git add` đúng đường dẫn. Đã lỡ đẩy thì thêm commit gỡ ra, không viết lại lịch sử.

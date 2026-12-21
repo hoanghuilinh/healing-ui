@@ -1605,7 +1605,7 @@
       "name": "settings-01",
       "type": "registry:block",
       "title": "Settings 01",
-      "description": "Trang cài đặt theo Figma Settings page (profile, notifications, integrations, security): Tabs dọc, ảnh, họ tên, vùng, giới thiệu, Switch, Checkbox, Radio, Switch card app kết nối, đổi mật khẩu, phiên đăng nhập; dùng khung app-shell-01.",
+      "description": "Trang cài đặt theo Figma Settings page (profile, notifications, integrations, billing, security): Tabs dọc, ảnh, họ tên, vùng, giới thiệu, Switch, Checkbox, Radio, Switch card app kết nối, thẻ gói giá, thẻ thanh toán, lịch sử hoá đơn, đổi mật khẩu, phiên đăng nhập; dùng khung app-shell-01.",
       "dependencies": [
         "@healing-icons/react"
       ],
@@ -1633,12 +1633,14 @@
         "@healing/link",
         "@healing/list",
         "@healing/page-header",
+        "@healing/pagination",
         "@healing/password-input",
         "@healing/progress",
         "@healing/radio-group",
         "@healing/select",
         "@healing/sidebar",
         "@healing/switch",
+        "@healing/table",
         "@healing/tabs",
         "@healing/textarea"
       ],
@@ -1648,6 +1650,14 @@
           "path": "registry/healing/blocks/settings-01/page.tsx",
           "type": "registry:page",
           "target": "app/settings/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/settings-01/components/billing-settings.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/settings-01/components/payment-logos.ts",
+          "type": "registry:lib"
         },
         {
           "path": "registry/healing/blocks/settings-01/components/integration-settings.tsx",

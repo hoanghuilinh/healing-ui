@@ -200,7 +200,7 @@ test("block settings-01: tab Notifications mở sẵn, mô tả Switch cùng c�
   await expect(page.getByRole("tablist")).toBeHidden()
   await page.getByRole("combobox", { name: "Settings sections" }).click()
   await page.getByRole("option", { name: "Billing" }).click()
-  await expect(page.getByText("Billing settings go here.")).toBeVisible()
+  await expect(page.getByText("Manage your plan, payment method and invoices.")).toBeVisible()
 })
 
 test("block dashboard-01: bốn thẻ số liệu, chọn tất cả hoá đơn, phân trang", async ({ page }) => {
@@ -263,4 +263,19 @@ test("block settings-01: tab Integrations lọc app khi gõ, bật tắt bằng 
   await expect(apps).toHaveCount(1)
   await page.getByRole("searchbox", { name: "Search apps" }).fill("zzz")
   await expect(page.getByRole("status").filter({ hasText: "No apps match" })).toBeVisible()
+})
+
+test("block settings-01: tab Billing có thẻ gói giá, đổi thẻ mặc định bằng link, bảng hoá đơn", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 960 })
+  await page.goto("/view/settings-01")
+  await page.getByRole("tab", { name: "Billing" }).click()
+  await expect(page.getByRole("radio", { name: "Basic plan" })).toBeChecked()
+  const visa = page.getByRole("radio", { name: "Visa ending in 1234" })
+  await expect(visa).toBeChecked()
+  await page.getByRole("button", { name: "Set as default" }).click()
+  await expect(page.getByRole("radio", { name: "Mastercard ending in 8899" })).toBeChecked()
+  await expect(visa).not.toBeChecked()
+  const table = page.getByRole("table", { name: "Billing history" })
+  await expect(table.getByRole("row")).toHaveCount(11)
+  await expect(table.getByText("Failed")).toBeVisible()
 })
