@@ -1351,6 +1351,16 @@
         "logo upload",
         "change photo"
       ]
+    },
+    {
+      "id": "1256:130788",
+      "name": "Social button",
+      "keywords": [
+        "sign in with google",
+        "login button",
+        "oauth",
+        "social login"
+      ]
     }
   ]
 }

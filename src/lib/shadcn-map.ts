@@ -547,3 +547,7 @@ export const CONTENT_LABEL_SHADCN_MAP: readonly ShadcnMapRow[] = [
 export const IMAGE_UPLOAD_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ["<Avatar /> với <Input type=\"file\" /> và <Button> tự ghép", '<ImageUpload title="…" src={src} onFileSelect={…} onRemove={…} />', "shadcn không có; theo Figma Image upload"],
 ]
+
+export const SOCIAL_BUTTON_SHADCN_MAP: readonly ShadcnMapRow[] = [
+  ['<Button variant="outline"><svg>…</svg>Login with Google</Button>', '<SocialButton social="google" theme="color" />', "logo và màu hãng có sẵn theo Figma Social button"],
+]
