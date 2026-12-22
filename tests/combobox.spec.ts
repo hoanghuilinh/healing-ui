@@ -61,8 +61,39 @@ test("combobox: chọn nhiều, chip có tên nút X, Backspace", async ({ page 
   await input.fill("Lê")
   await page.getByRole("option", { name: "Lê An" }).click()
   await expect(chips).toHaveText(["NLNguyễn Lan", "LALê An"])
-  // Chọn xong danh sách tự đóng. Không bấm Escape ở đây: khi danh sách đã đóng, Base UI xoá mọi lựa chọn.
   await expect(input).toHaveAttribute("aria-expanded", "false")
   await input.press("Backspace")
   await expect(chips).toHaveCount(1)
+})
+
+test("combobox: chọn nhiều, Escape giữ lựa chọn, chỉ xoá chữ; ô trống thì trả Escape ra ngoài", async ({ page }) => {
+  await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
+  const sec = section(page, "multiple")
+  const chips = sec.locator("[data-slot=combobox-chip]")
+  const input = sec.getByRole("combobox", { name: "Người nhận" })
+  // Đếm Escape lọt ra ngoài ô (Dialog, Drawer nghe ở document).
+  await page.evaluate(() => {
+    document.body.dataset.esc = "0"
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") document.body.dataset.esc = String(Number(document.body.dataset.esc) + 1)
+    })
+  })
+  await input.click()
+  await expect(input).toHaveAttribute("aria-expanded", "true")
+  await input.press("Escape")
+  await expect(input).toHaveAttribute("aria-expanded", "false")
+  await expect(chips).toHaveCount(2)
+  const before = Number(await page.locator("body").getAttribute("data-esc"))
+  await input.press("Escape")
+  await expect(page.locator("body")).toHaveAttribute("data-esc", String(before + 1))
+  await expect(chips).toHaveCount(2)
+
+  await input.fill("Lê")
+  await expect(input).toHaveAttribute("aria-expanded", "true")
+  await input.press("Escape")
+  await expect(input).toHaveAttribute("aria-expanded", "false")
+  await input.press("Escape")
+  await expect(input).toHaveValue("")
+  await expect(chips).toHaveCount(2)
 })

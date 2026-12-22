@@ -118,7 +118,7 @@ export default function ComboboxPage() {
         <>
           <li>Base UI Combobox theo APG Combobox: ô có role combobox, aria-expanded, aria-controls tới listbox; dòng đang trỏ báo qua aria-activedescendant nên focus vẫn ở ô.</li>
           <li>Bàn phím: gõ để lọc; ↓ mở và đi xuống, ↑ đi lên; Enter chọn; Esc đóng (lần nữa xoá chữ); Home, End trong ô vẫn là di chuyển con trỏ chữ.</li>
-          <li>Chọn nhiều: Backspace ở ô trống xoá chip cuối; ← từ đầu ô đi vào các chip, Delete hoặc Backspace xoá chip đang focus. Nút X của chip có tên &ldquo;Remove &lt;nhãn&gt;&rdquo;.</li>
+          <li>Chọn nhiều: Esc không bao giờ xoá lựa chọn, chỉ đóng danh sách rồi xoá chữ đang gõ; Backspace ở ô trống xoá chip cuối; ← từ đầu ô đi vào các chip, Delete hoặc Backspace xoá chip đang focus. Nút X của chip có tên &ldquo;Remove &lt;nhãn&gt;&rdquo;.</li>
           <li>Đặt trong Field: FieldLabel là tên của ô; Field invalid làm ô viền đỏ và hiện icon cảnh báo (không chỉ dựa vào màu).</li>
           <li>Phím tắt trong ô (shortcut) chỉ là chữ trang trí (aria-hidden); nơi dùng tự gắn phím và nói trong nhãn nếu cần.</li>
         </>
@@ -162,6 +162,7 @@ export default function ComboboxPage() {
           <li>size đặt ở Combobox (ô, chip, menu cùng cỡ), 4 cỡ như Input; shadcn không có size.</li>
           <li>ComboboxInput có icon kính lúp đầu ô và shortcut cuối ô như Figma; nút mũi tên (showTrigger) mặc định tắt vì Figma không có, shadcn mặc định bật.</li>
           <li>Không cần useComboboxAnchor: ComboboxChips là khung neo (Base UI InputGroup), danh sách tự rộng bằng khung chip.</li>
+          <li>Chọn nhiều: Esc khi danh sách đã đóng giữ các lựa chọn; mặc định của Base UI (và shadcn) là xoá hết.</li>
           <li>Thêm description ở ComboboxItem, avatar và removeLabel ở ComboboxChip; menu cách ô 6 px theo Figma.</li>
         </>
       }

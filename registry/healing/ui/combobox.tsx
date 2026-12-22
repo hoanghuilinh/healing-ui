@@ -25,11 +25,23 @@ type ComboboxProps<Value, Multiple extends boolean | undefined = false> = Combob
 /** Ô gõ để lọc danh sách gợi ý rồi chọn một (hoặc nhiều với `multiple`). Truyền `items` để Base UI tự lọc. */
 function Combobox<Value, Multiple extends boolean | undefined = false>({
   size = "md",
+  onValueChange,
   ...props
 }: ComboboxProps<Value, Multiple>) {
+  const handleValueChange: typeof onValueChange = (value, details) => {
+    // Base UI xoá mọi lựa chọn khi bấm Esc lúc danh sách đã đóng. Chọn nhiều: chỉ xoá chữ đang gõ, giữ lựa chọn.
+    if (props.multiple && details.reason === "escape-key") {
+      details.cancel()
+      // Ô không còn chữ để xoá thì trả Esc cho Dialog, Drawer bên ngoài.
+      const target = details.event.target
+      if (!(target instanceof HTMLInputElement && target.value)) details.allowPropagation()
+      return
+    }
+    onValueChange?.(value, details)
+  }
   return (
     <ComboboxSizeContext.Provider value={size}>
-      <ComboboxPrimitive.Root {...props} />
+      <ComboboxPrimitive.Root {...props} onValueChange={handleValueChange} />
     </ComboboxSizeContext.Provider>
   )
 }
@@ -57,7 +69,7 @@ type ComboboxInputProps = Omit<ComboboxPrimitive.Input.Props, "size" | "classNam
 
 /**
  * Ô gõ: InputGroup cùng viền, focus, lỗi như Input. Lỗi: aria-invalid hoặc Field cha lỗi (icon cảnh báo tự hiện).
- * Gõ để lọc, mũi tên xuống mở danh sách, Enter chọn, Esc đóng.
+ * Gõ để lọc, mũi tên xuống mở danh sách, Enter chọn, Esc đóng (lần nữa xoá chữ; chọn nhiều vẫn giữ lựa chọn).
  */
 function ComboboxInput({
   className,
