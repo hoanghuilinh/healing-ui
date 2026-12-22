@@ -894,3 +894,25 @@ test("block blog-10, blog-11: số đo Figma, bài nổi bật lớn, theme bran
   expect(Math.round((await root.boundingBox())!.height)).toBe(3366)
   await expect(root.getByRole("article").filter({ visible: true })).toHaveCount(6)
 })
+
+test("block blog-12: số đo Figma, bài nổi bật, tìm kiếm và Tabs dọc lọc bài", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto("/view/blog-12")
+  const root = page.locator("[data-slot=blog-featured-sidebar]")
+  expect(Math.round((await root.boundingBox())!.height)).toBe(3436)
+  const featured = (await root.getByRole("article").first().boundingBox())!
+  expect([Math.round(featured.width), Math.round(featured.height)]).toEqual([1240, 734])
+  await expect(root.getByRole("tabpanel").getByRole("article")).toHaveCount(8)
+  await root.getByRole("tab", { name: "Leadership" }).click()
+  await expect(root.getByRole("tabpanel").getByRole("article")).toHaveCount(1)
+  await root.getByRole("tab", { name: "View all" }).click()
+  await root.getByRole("searchbox", { name: "Search posts" }).fill("wireframing")
+  await expect(root.getByRole("tabpanel").getByRole("article")).toHaveCount(1)
+  await root.getByRole("tab", { name: "Leadership" }).click()
+  await expect(root.getByRole("tabpanel")).toContainText("No posts match your search.")
+  await page.setViewportSize({ width: 393, height: 852 })
+  await page.goto("/view/blog-12")
+  await expect(root.getByRole("tabpanel").getByRole("article").filter({ visible: true })).toHaveCount(5)
+  // Figma mobile 3768: instance Tabs dọc ghi đè khe 4, component gốc 8 (FIGMA_FEEDBACK #93).
+  expect(Math.round((await root.boundingBox())!.height)).toBe(3792)
+})
