@@ -5217,7 +5217,6 @@ export const BLOCKS: readonly Block[] = [
     files: [
       "registry/healing/blocks/email-template-01/page.tsx",
       "registry/healing/blocks/email-template-01/components/email-template.tsx",
-      "registry/healing/blocks/footer-07/components/footer-app-links.tsx",
       "registry/healing/blocks/features-11/components/laptop-mockup.tsx",
       "registry/healing/blocks/features-11/components/desktop-dashboard.tsx",
       "registry/healing/blocks/features-40/components/iphone-mockup.tsx",
@@ -5234,7 +5233,6 @@ export const BLOCKS: readonly Block[] = [
     files: [
       "registry/healing/blocks/email-template-03/page.tsx",
       "registry/healing/blocks/email-template-01/components/email-template.tsx",
-      "registry/healing/blocks/footer-07/components/footer-app-links.tsx",
       "registry/healing/blocks/features-11/components/laptop-mockup.tsx",
       "registry/healing/blocks/features-11/components/desktop-dashboard.tsx",
       "registry/healing/blocks/features-40/components/iphone-mockup.tsx",
@@ -5251,7 +5249,6 @@ export const BLOCKS: readonly Block[] = [
     files: [
       "registry/healing/blocks/email-template-04/page.tsx",
       "registry/healing/blocks/email-template-01/components/email-template.tsx",
-      "registry/healing/blocks/footer-07/components/footer-app-links.tsx",
       "registry/healing/blocks/features-11/components/laptop-mockup.tsx",
       "registry/healing/blocks/features-11/components/desktop-dashboard.tsx",
       "registry/healing/blocks/features-40/components/iphone-mockup.tsx",
@@ -5268,7 +5265,6 @@ export const BLOCKS: readonly Block[] = [
     files: [
       "registry/healing/blocks/email-template-05/page.tsx",
       "registry/healing/blocks/email-template-01/components/email-template.tsx",
-      "registry/healing/blocks/footer-07/components/footer-app-links.tsx",
       "registry/healing/blocks/features-11/components/laptop-mockup.tsx",
       "registry/healing/blocks/features-11/components/desktop-dashboard.tsx",
       "registry/healing/blocks/features-40/components/iphone-mockup.tsx",
@@ -5285,7 +5281,6 @@ export const BLOCKS: readonly Block[] = [
     files: [
       "registry/healing/blocks/email-template-02/page.tsx",
       "registry/healing/blocks/email-template-01/components/email-template.tsx",
-      "registry/healing/blocks/footer-07/components/footer-app-links.tsx",
       "registry/healing/blocks/features-11/components/laptop-mockup.tsx",
       "registry/healing/blocks/features-11/components/desktop-dashboard.tsx",
       "registry/healing/blocks/features-40/components/iphone-mockup.tsx",
@@ -5302,7 +5297,6 @@ export const BLOCKS: readonly Block[] = [
     files: [
       "registry/healing/blocks/email-template-06/page.tsx",
       "registry/healing/blocks/email-template-01/components/email-template.tsx",
-      "registry/healing/blocks/footer-07/components/footer-app-links.tsx",
       "registry/healing/blocks/features-11/components/laptop-mockup.tsx",
       "registry/healing/blocks/features-11/components/desktop-dashboard.tsx",
       "registry/healing/blocks/features-40/components/iphone-mockup.tsx",
@@ -5319,7 +5313,6 @@ export const BLOCKS: readonly Block[] = [
     files: [
       "registry/healing/blocks/email-template-07/page.tsx",
       "registry/healing/blocks/email-template-01/components/email-template.tsx",
-      "registry/healing/blocks/footer-07/components/footer-app-links.tsx",
       "registry/healing/blocks/features-11/components/laptop-mockup.tsx",
       "registry/healing/blocks/features-11/components/desktop-dashboard.tsx",
       "registry/healing/blocks/features-40/components/iphone-mockup.tsx",
@@ -5336,7 +5329,6 @@ export const BLOCKS: readonly Block[] = [
     files: [
       "registry/healing/blocks/email-template-09/page.tsx",
       "registry/healing/blocks/email-template-01/components/email-template.tsx",
-      "registry/healing/blocks/footer-07/components/footer-app-links.tsx",
       "registry/healing/blocks/features-11/components/laptop-mockup.tsx",
       "registry/healing/blocks/features-11/components/desktop-dashboard.tsx",
       "registry/healing/blocks/features-40/components/iphone-mockup.tsx",
@@ -5353,7 +5345,6 @@ export const BLOCKS: readonly Block[] = [
     files: [
       "registry/healing/blocks/email-template-08/page.tsx",
       "registry/healing/blocks/email-template-01/components/email-template.tsx",
-      "registry/healing/blocks/footer-07/components/footer-app-links.tsx",
       "registry/healing/blocks/features-11/components/laptop-mockup.tsx",
       "registry/healing/blocks/features-11/components/desktop-dashboard.tsx",
       "registry/healing/blocks/features-40/components/iphone-mockup.tsx",
@@ -5370,7 +5361,6 @@ export const BLOCKS: readonly Block[] = [
     files: [
       "registry/healing/blocks/email-template-10/page.tsx",
       "registry/healing/blocks/email-template-01/components/email-template.tsx",
-      "registry/healing/blocks/footer-07/components/footer-app-links.tsx",
       "registry/healing/blocks/features-11/components/laptop-mockup.tsx",
       "registry/healing/blocks/features-11/components/desktop-dashboard.tsx",
       "registry/healing/blocks/features-40/components/iphone-mockup.tsx",

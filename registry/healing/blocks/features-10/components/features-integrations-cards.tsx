@@ -14,7 +14,7 @@ import { cn } from "@/registry/healing/lib/utils"
 // (subheading brand), cách 64 (mobile 48) là 6 thẻ nền bg-secondary bo 16, đệm 24, chữ căn giữa (tên, mô tả cách 4).
 // Ô ứng dụng 64 (mobile 52) nằm giữa mép trên thẻ (nhô lên một nửa); thẻ chừa 24 phía trên cho phần nhô.
 // Desktop 3 cột cách 32, hàng cách 64; tablet 2 cột; mobile xếp dọc cách 40.
-// Figma dùng logo và tên ứng dụng thật: code thay bằng icon trung tính, tên chung (FB-112). Figma chỉ có theme default.
+// Nội dung mẫu không mang thương hiệu thật (FB-112): Figma dùng logo công ty hư cấu, code dùng icon và tên chung. Figma chỉ có theme default.
 
 type Integration = { name: string; icon: React.ReactNode; description: string }
 

@@ -23,7 +23,7 @@ import { Tabs, TabsList, TabsTrigger } from "@/registry/healing/ui/tabs"
 // brand, cách tiêu đề 12; tiêu đề Display lg (48, mobile 36) là h1; mô tả Text xl (mobile lg).
 // alignment center, left: chữ tối đa 768 (căn giữa hoặc trái), mô tả cách tiêu đề 24 (mobile 16), actions cách chữ 48 (mobile 32).
 // alignment space-between (desktop): subheading trên cùng; dưới là hai cột cách 32: trái tiêu đề và actions (cách 32), phải mô tả
-// rộng 448 lệch xuống 12 (Figma: Tabs cách tiêu đề 48). Từ mobile tới tablet: như left.
+// rộng 448 lệch xuống 12. Từ mobile tới tablet: như left.
 // actions: none; buttons (Chat to sales, Get started xl; mobile xếp dọc tràn rộng, nút chính trên); tabs (Tabs track lg, mobile tràn
 // rộng; theme brand dùng pill-brand cao 40 như Figma, chữ tab chưa chọn đổi sang on-brand: FB-117); email-capture (Input lg cao 48
 // có dòng gợi ý và nút xl, rộng 448, mobile xếp dọc); search-bar (Input group lg rộng 320, mobile tràn rộng cao 44, form role search).
@@ -251,13 +251,7 @@ export function HeaderSection({
           </div>
           {actionNode ? (
             <div
-              className={cn(
-                "mt-5xl [grid-area:act] tablet:mt-7xl",
-                // Figma: Tabs cách tiêu đề 48, các actions khác 32.
-                actions === "tabs" && !action
-                  ? "desktop:mt-7xl"
-                  : "desktop:mt-5xl"
-              )}
+              className="mt-5xl [grid-area:act] tablet:mt-7xl desktop:mt-5xl"
             >
               {actionNode}
             </div>

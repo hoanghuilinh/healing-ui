@@ -119,7 +119,7 @@ export default function DatePickerPage() {
             level={3}
             id="range"
             title="Khoảng ngày"
-            note="type dual-dates: desktop có cột preset và hai tháng; dưới 1024 còn một tháng, không có preset."
+            note="type dual-dates: desktop có cột preset và hai tháng; dưới 1024 còn một tháng, preset là Select dưới hai ô ngày."
           >
             <DatePickerRangeDemo />
           </Section>
@@ -188,9 +188,8 @@ export default function DatePickerPage() {
             đoạn (16821:13235, Planned).
           </li>
           <li>
-            Mobile range: Figma có link Last week, Last month, Last year; code
-            ẩn preset dưới 1024 (tablet cũng một tháng, như Figma modal). Chưa
-            làm type available-times.
+            Range dưới 1024 (tablet cũng một tháng, như Figma modal): preset là
+            Select sm dưới hai ô ngày. Chưa làm type available-times.
           </li>
         </>
       }

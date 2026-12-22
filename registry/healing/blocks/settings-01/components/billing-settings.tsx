@@ -35,8 +35,8 @@ const PLANS = [
 ]
 
 const CARDS = [
-  { value: "visa", title: "Visa ending in 1234", hint: "Expires 06/2028" },
-  { value: "mastercard", title: "Mastercard ending in 8899", hint: "Expires 11/2027" },
+  { value: "card", title: "Card ending in 1234", hint: "Expires 06/2028" },
+  { value: "card-dark", title: "Card ending in 8899", hint: "Expires 11/2027" },
 ] as const
 
 type Status = "paid" | "refunded" | "failed"
@@ -71,7 +71,7 @@ function CardLogo({ method }: { method: keyof typeof PAYMENT_LOGOS }) {
 }
 
 export function BillingSettings() {
-  const [card, setCard] = React.useState<string>("visa")
+  const [card, setCard] = React.useState<string>("card")
   const [selected, setSelected] = React.useState<string[]>([])
   const [page, setPage] = React.useState(1)
   const all = selected.length === INVOICES.length

@@ -12,7 +12,7 @@ import { MockupDashboard } from "./mockup-dashboard"
 // Text xl cách 24) và hai nút xl (Learn more, Get started; mobile xếp dọc tràn rộng, nút chính lên trên) cách 48; phải là khung iPhone 314x640 giữa cột trên mảng nền bg-secondary, phần dưới máy bị cắt ở mép
 // section. Mobile: xếp dọc cách 64, tiêu đề Display sm, mô tả Text lg, hai nút xếp dọc; vùng máy cao 360, máy 284 rộng.
 //
-// Figma dùng huy hiệu App Store và Google Play (thương hiệu thật, xem FB-103); code thay bằng hai nút như các type screen-mockup.
+// Hai nút hành động như các type screen-mockup.
 
 type CtaIphoneProps = React.ComponentProps<"section"> & {
   primaryAction?: React.ReactNode

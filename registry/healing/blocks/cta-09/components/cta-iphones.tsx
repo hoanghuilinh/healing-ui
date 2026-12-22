@@ -10,7 +10,7 @@ import { MockupDashboard } from "./mockup-dashboard"
 // Block cta-09 (Figma CTA section 1365:198714, type iphone-mockup-03; chỉ có theme default): chữ và hai nút xl (Learn more, Get started; mobile xếp dọc tràn rộng, nút chính lên trên) như cta-07;
 // cột phải là mảng bg-tertiary 588x512 (mobile tràn rộng 393x360) chứa hai khung iPhone chồng lệch: sau ở (48, 112), trước ở (226, 48),
 // rộng 314 (mobile 268 ở (16, 56) và (109, 24)); phần thừa bị cắt ở mép mảng.
-// Figma dùng huy hiệu App Store và Google Play (thương hiệu thật, xem FB-103); code thay bằng hai nút như các type screen-mockup.
+// Hai nút hành động như các type screen-mockup.
 
 type CtaIphonesProps = React.ComponentProps<"section"> & {
   primaryAction?: React.ReactNode

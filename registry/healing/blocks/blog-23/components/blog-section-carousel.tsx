@@ -50,9 +50,9 @@ const POSTS: BlogPost[] = [
   },
   {
     category: "Product",
-    title: "Migrating to Linear 101",
+    title: "Project planning 101",
     excerpt:
-      "Linear helps streamline software projects, sprints, tasks, and bug tracking. Here’s how to get started.",
+      "Boards help streamline software projects, sprints, tasks, and bug tracking. Here’s how to get started.",
     href: "#migrating-to-linear",
     author: "Phoenix Baker",
     initials: "PB",
@@ -72,9 +72,9 @@ const POSTS: BlogPost[] = [
   },
   {
     category: "Leadership",
-    title: "Bill Walsh leadership lessons",
+    title: "Leadership lessons from sports",
     excerpt:
-      "Like to know the secrets of transforming a 2-14 team into a 3x Super Bowl winning Dynasty?",
+      "Want to know the secrets of turning a struggling team into one that wins again and again?",
     href: "#bill-walsh-leadership-lessons",
     author: "Alec Whitten",
     initials: "AW",

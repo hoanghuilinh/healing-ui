@@ -24,7 +24,7 @@ import { Button } from "@/registry/healing/ui/button"
 // Block features-08 (Figma Features section 1344:104, type integrations-icons-02): chữ đầu căn giữa rộng tối đa 768
 // (subheading brand, tiêu đề, mô tả), cách 64 (mobile 48) là 16 ô ứng dụng 88 (mobile 68) cách 32 (mobile 16) trong khung
 // 1024 (desktop 8 ô một hàng, mobile 4), cách 64 (mobile 48) là Button xl primary "All integrations" căn giữa.
-// Figma dùng logo ứng dụng thật: code thay bằng ô icon trung tính, tên chung (FB-112). Figma chỉ có theme default.
+// Nội dung mẫu không mang thương hiệu thật (FB-112): Figma dùng logo công ty hư cấu, code dùng icon và tên chung. Figma chỉ có theme default.
 
 type Integration = { name: string; icon: React.ReactNode }
 

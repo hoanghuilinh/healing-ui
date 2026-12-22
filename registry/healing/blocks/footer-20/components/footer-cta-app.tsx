@@ -65,46 +65,12 @@ function LinksRow({
   )
 }
 
-const STORES = [
-  {
-    logo: "apple",
-    small: "Download on the",
-    big: "App Store",
-    href: "#app-store",
-  },
-  {
-    logo: "google",
-    small: "Get it on",
-    big: "Google Play",
-    href: "#google-play",
-  },
-] as const
+const APPS = [
+  { label: "iOS app", href: "#ios-app" },
+  { label: "Android app", href: "#android-app" },
+]
 
-function StoreBadge({ store }: { store: (typeof STORES)[number] }) {
-  return (
-    <a
-      href={store.href}
-      className="flex h-10 w-[135px] items-center gap-sm rounded-md bg-(--color-black) px-lg text-fg-white shadow-[inset_0_0_0_1px_var(--color-fg-quaternary)] outline-none focus-visible:shadow-focus-ring"
-    >
-      <SocialLogo
-        social={store.logo}
-        variant={store.logo === "apple" ? "mono" : "color"}
-        className="size-6 shrink-0"
-      />
-      <span className="flex flex-col whitespace-nowrap">
-        <span className="text-[8px] leading-[10px] uppercase">
-          {store.small}
-        </span>
-        <span className="text-[15px] leading-[18px] font-semibold tracking-tight">
-          {store.big}
-        </span>
-      </span>
-    </a>
-  )
-}
-
-// Logo LinkedIn chưa có trong social-logos.ts nên vẽ tại đây (như blog-post-03). Figma còn AngelList và Layers, social-logos.ts
-// chưa có nên bỏ (FB-107).
+// Logo LinkedIn chưa có trong social-logos.ts nên vẽ tại đây (như blog-post-03)..
 const LINKEDIN =
   "M22.2234 0H1.77187C0.792187 0 0 0.773438 0 1.72969V22.2656C0 23.2219 0.792187 24 1.77187 24H22.2234C23.2031 24 24 23.2219 24 22.2703V1.72969C24 0.773438 23.2031 0 22.2234 0ZM7.12031 20.4516H3.55781V8.99531H7.12031V20.4516ZM5.33906 7.43438C4.19531 7.43438 3.27188 6.51094 3.27188 5.37187C3.27188 4.23281 4.19531 3.30937 5.33906 3.30937C6.47813 3.30937 7.40156 4.23281 7.40156 5.37187C7.40156 6.50625 6.47813 7.43438 5.33906 7.43438ZM20.4516 20.4516H16.8937V14.8828C16.8937 13.5562 16.8703 11.8453 15.0422 11.8453C13.1906 11.8453 12.9094 13.2937 12.9094 14.7891V20.4516H9.35625V8.99531H12.7687V10.5609H12.8156C13.2891 9.66094 14.4516 8.70938 16.1813 8.70938C19.7859 8.70938 20.4516 11.0813 20.4516 14.1656V20.4516V20.4516Z"
 
@@ -268,7 +234,7 @@ export function FooterCtaApp({
             </div>
             <LinksRow brand={brand} label={navLabel} />
           </div>
-          <div className="flex flex-col gap-2xl desktop:w-[135px] desktop:shrink-0">
+          <div className="flex flex-col gap-2xl desktop:shrink-0">
             <h2
               className={cn(
                 "text-sm font-semibold",
@@ -278,8 +244,15 @@ export function FooterCtaApp({
               Get the app
             </h2>
             <div className="flex gap-2xl desktop:flex-col">
-              {STORES.map((store) => (
-                <StoreBadge key={store.big} store={store} />
+              {APPS.map((app) => (
+                <Button
+                  key={app.label}
+                  size="sm"
+                  hierarchy="secondary"
+                  render={<a href={app.href} />}
+                >
+                  {app.label}
+                </Button>
               ))}
             </div>
           </div>

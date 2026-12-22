@@ -52,8 +52,8 @@ const POSTS: BlogPost[] = [
     tags: [{ label: "Design", color: "brand" }, { label: "Research", color: "indigo" }, { label: "Presentation", color: "pink" }],
   },
   {
-    title: "Migrating to Linear 101",
-    excerpt: "Linear helps streamline software projects, sprints, tasks, and bug tracking. Here’s how to get started.",
+    title: "Project planning 101",
+    excerpt: "Boards help streamline software projects, sprints, tasks, and bug tracking. Here’s how to get started.",
     href: "#migrating-to-linear",
     author: "Phoenix Baker",
     date: "19 Jan 2027",
@@ -70,8 +70,8 @@ const POSTS: BlogPost[] = [
     tags: [{ label: "Software Development", color: "success" }, { label: "Tools", color: "pink" }],
   },
   {
-    title: "Bill Walsh leadership lessons",
-    excerpt: "Like to know the secrets of transforming a 2-14 team into a 3x Super Bowl winning Dynasty?",
+    title: "Leadership lessons from sports",
+    excerpt: "Want to know the secrets of turning a struggling team into one that wins again and again?",
     href: "#bill-walsh-leadership-lessons",
     author: "Alec Whitten",
     date: "17 Jan 2027",

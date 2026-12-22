@@ -144,7 +144,7 @@ function CardLogo() {
       aria-hidden="true"
       focusable="false"
       className="h-8 w-11.5 shrink-0 rounded-xs bg-fg-white inset-ring inset-ring-(--color-border-secondary)"
-      dangerouslySetInnerHTML={{ __html: PAYMENT_LOGOS.visa.svg }}
+      dangerouslySetInnerHTML={{ __html: PAYMENT_LOGOS.card.svg }}
     />
   )
 }
@@ -166,7 +166,7 @@ const CONTENT: Record<InlineCtaType, Content> = {
     title: "Your free trial ends in 7 days",
     description:
       "Upgrade now to keep your projects, files and team in one place.",
-    pad: "p-2xl tablet:p-4xl",
+    pad: "px-2xl py-3xl tablet:p-4xl",
   },
   "email-field": {
     title: "Get product updates",
@@ -177,7 +177,7 @@ const CONTENT: Record<InlineCtaType, Content> = {
   "change-plan": {
     title: "Change your plan",
     description: "Pick the plan that fits your team.",
-    pad: "px-2xl pt-3xl pb-2xl tablet:p-4xl",
+    pad: "px-2xl py-3xl tablet:p-4xl",
   },
   "upgrade-plan": {
     title: "Upgrade to Pro",
@@ -187,12 +187,12 @@ const CONTENT: Record<InlineCtaType, Content> = {
   "payment-method": {
     title: "Payment method",
     description: "Change how you pay for your plan.",
-    pad: "px-2xl pt-3xl pb-2xl tablet:p-4xl",
+    pad: "px-2xl py-3xl tablet:p-4xl",
   },
   receipt: {
     title: "Your receipt is ready",
     description: "Download the invoice for your records.",
-    pad: "p-4xl",
+    pad: "px-2xl py-3xl tablet:p-4xl",
   },
 }
 
@@ -260,7 +260,7 @@ function Body({ type }: { type: InlineCtaType }) {
           <div className="flex min-w-0 flex-1 flex-col gap-md">
             <div className="flex items-start justify-between gap-md">
               <div className="flex flex-col text-sm">
-                <p className="font-medium text-primary">Visa ending in 1234</p>
+                <p className="font-medium text-primary">Card ending in 1234</p>
                 <p className="text-tertiary">Expires 06/2028</p>
               </div>
               <Button

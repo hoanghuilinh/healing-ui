@@ -22,7 +22,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/registry/healing/ui/select"
-import { SocialLogo } from "@/registry/healing/ui/social-button"
 
 import {
   BackgroundPattern,
@@ -83,55 +82,6 @@ const CONFIG: Record<
     description: CREATORS,
     pattern: "grid-dot",
   },
-}
-
-const STORES = [
-  {
-    logo: "apple",
-    small: "Download on the",
-    big: "App Store",
-    href: "#app-store",
-    width: "w-[132px]",
-  },
-  {
-    logo: "google",
-    small: "Get it on",
-    big: "Google Play",
-    href: "#google-play",
-    width: "w-[149px]",
-  },
-] as const
-
-/** Hai nút tải ứng dụng (Figma Mobile app store badge size lg, cao 44) cách 12. */
-function StoreBadges() {
-  return (
-    <div className="flex gap-xl">
-      {STORES.map((store) => (
-        <a
-          key={store.big}
-          href={store.href}
-          className={cn(
-            "flex h-11 items-center gap-sm rounded-md bg-(--color-black) px-lg text-fg-white shadow-[inset_0_0_0_1px_var(--color-fg-quaternary)] outline-none focus-visible:shadow-focus-ring",
-            store.width
-          )}
-        >
-          <SocialLogo
-            social={store.logo}
-            variant={store.logo === "apple" ? "mono" : "color"}
-            className="size-6 shrink-0"
-          />
-          <span className="flex flex-col whitespace-nowrap">
-            <span className="text-[8px] leading-[10px] uppercase">
-              {store.small}
-            </span>
-            <span className="text-[15px] leading-[18px] font-semibold tracking-tight">
-              {store.big}
-            </span>
-          </span>
-        </a>
-      ))}
-    </div>
-  )
 }
 
 /** Hai nút xl cách 12; dưới tablet xếp dọc rộng đầy, Sign up lên trên. */
@@ -419,7 +369,7 @@ export function HeroIphone({
             </p>
           </div>
           {type === "iphone-mockup-01" || type === "iphone-mockup-02" ? (
-            <StoreBadges />
+            <Actions />
           ) : null}
           {type === "iphone-mockup-03" ? <PhoneCapture /> : null}
           {type === "iphone-mockup-04" ? (

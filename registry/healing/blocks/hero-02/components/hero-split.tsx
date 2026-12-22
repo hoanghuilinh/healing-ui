@@ -196,16 +196,16 @@ function FileQueue() {
   )
 }
 
-/** Nền lưới 96 (05) hoặc chấm 24 (06), mờ dần từ trên xuống theo hình tròn. */
+/** Nền lưới 96 (05) hoặc chấm 3 cách 23 (06), mờ dần từ trên xuống theo hình elip; cùng số đo với hero-07/components/hero-pattern.tsx. */
 function BackgroundPattern({ kind }: { kind: "grid" | "dots" }) {
   return (
     <div
       aria-hidden
       className={cn(
-        "pointer-events-none absolute inset-x-0 top-0 h-[1440px] [mask-image:radial-gradient(ellipse_50%_50%_at_50%_0%,black,transparent)]",
+        "pointer-events-none absolute inset-x-0 top-0 h-[1440px] [mask-image:radial-gradient(ellipse_52%_100%_at_50%_0%,black,transparent_95%)]",
         kind === "grid"
-          ? "bg-[linear-gradient(to_right,var(--color-border-secondary)_1px,transparent_1px),linear-gradient(to_bottom,var(--color-border-secondary)_1px,transparent_1px)] bg-size-[96px_96px] bg-position-[48px_0]"
-          : "bg-[radial-gradient(var(--color-border-primary)_1.5px,transparent_1.5px)] bg-size-[24px_24px]"
+          ? "bg-[linear-gradient(to_right,var(--color-border-secondary)_1px,transparent_1px),linear-gradient(to_bottom,var(--color-border-secondary)_1px,transparent_1px)] bg-size-[96px_96px] bg-position-[calc(50%+48px)_0]"
+          : "bg-[radial-gradient(var(--color-utility-neutral-300)_1.25px,transparent_1.75px)] bg-size-[23px_23px] bg-top"
       )}
     />
   )
