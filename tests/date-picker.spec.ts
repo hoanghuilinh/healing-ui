@@ -96,7 +96,7 @@ test("date picker: khoảng ngày, preset, ô từ đến", async ({ page }) => 
   await expect(trigger).toHaveText("Oct 19, 2026 – Nov 2, 2026")
 })
 
-test("date picker: mobile một tháng, không có preset", async ({ page }) => {
+test("date picker: mobile một tháng, preset là Select", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 900 })
   await page.goto(URL)
   await page.locator('[data-slot="date-picker-trigger"]').nth(1).click()
@@ -104,6 +104,17 @@ test("date picker: mobile một tháng, không có preset", async ({ page }) => 
   await expect(dialog.getByRole("grid")).toHaveCount(1)
   await expect(dialog.getByRole("button", { name: "Last week" })).toHaveCount(0)
   await expect(dialog).toHaveCSS("width", "328px")
+  const preset = dialog.getByRole("combobox", { name: "Date ranges" })
+  await preset.click()
+  await page.getByRole("option", { name: "Last week" }).click()
+  await expect(preset).toHaveText("Last week")
+  await expect(dialog).toBeVisible()
+  await expect(dialog.getByRole("textbox", { name: "Start date" })).toHaveValue(
+    "10/19/2026"
+  )
+  await expect(dialog.getByRole("textbox", { name: "End date" })).toHaveValue(
+    "10/25/2026"
+  )
 })
 
 test("date picker: tablet range một tháng (808 tràn ở 768)", async ({

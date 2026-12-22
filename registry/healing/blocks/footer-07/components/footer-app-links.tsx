@@ -2,14 +2,14 @@ import * as React from "react"
 import { AsteriskIcon } from "@healing-icons/react"
 
 import { cn } from "@/registry/healing/lib/utils"
-import { SocialLogo } from "@/registry/healing/ui/social-button"
+import { Button } from "@/registry/healing/ui/button"
 
 // Block footer-07 (Figma Footer 1517:334473, type large-03): đệm trên 64 dưới 48 (mobile 48, 48), hai khối cách 64 (mobile 48).
-// Desktop: 5 cột liên kết (rộng 183, cách 32) và cột "Get the app" rộng 135 cách 64; mobile cột app lên đầu (hai nút một hàng
-// cách 16), 5 cột liên kết thành hàng 3 rồi hàng 2. Nút tải app cao 40, viền, nền đen (Figma Mobile app store badge); logo
-// Google Play chưa có trong social-logos.ts nên dùng logo Google (FB-108).
+// Desktop: 5 cột liên kết (rộng 183, cách 32) và cột "Get the app" cách 64; mobile cột app lên đầu (hai nút một hàng
+// cách 16), 5 cột liên kết thành hàng 3 rồi hàng 2. Hai nút iOS app, Android app là
+// Button secondary sm trung tính, không dùng huy hiệu thương hiệu (FB-108).
 // Hàng dưới kẻ trên border-secondary, đệm trên 32: logo trái, bản quyền phải; mobile xếp dọc cách 24.
-// theme brand: nền bg-brand-section, chữ on-brand, kẻ border-brand-alt (vẽ bằng bóng inset như nét trong của Figma); nút tải app giữ nền đen như Figma.
+// theme brand: nền bg-brand-section, chữ on-brand, kẻ border-brand-alt (vẽ bằng bóng inset như nét trong của Figma).
 
 type FooterColumn = { title: string; links: { label: string; href: string }[] }
 
@@ -49,14 +49,9 @@ const ALL_COLUMNS: Record<string, FooterColumn> = {
   },
   social: {
     title: "Social",
-    links: [
-      "Twitter",
-      "LinkedIn",
-      "Facebook",
-      "GitHub",
-      "AngelList",
-      "Dribbble",
-    ].map(l),
+    links: ["X", "LinkedIn", "Facebook", "GitHub", "Dribbble", "YouTube"].map(
+      l
+    ),
   },
   legal: {
     title: "Legal",
@@ -115,43 +110,10 @@ const COLUMNS = ["product", "company", "resources", "social", "legal"].map(
   (k) => ALL_COLUMNS[k]
 )
 
-const STORES = [
-  {
-    logo: "apple",
-    small: "Download on the",
-    big: "App Store",
-    href: "#app-store",
-  },
-  {
-    logo: "google",
-    small: "Get it on",
-    big: "Google Play",
-    href: "#google-play",
-  },
-] as const
-
-export function StoreBadge({ store }: { store: (typeof STORES)[number] }) {
-  return (
-    <a
-      href={store.href}
-      className="flex h-10 w-[135px] items-center gap-sm rounded-md bg-(--color-black) px-lg text-fg-white shadow-[inset_0_0_0_1px_var(--color-fg-quaternary)] outline-none focus-visible:shadow-focus-ring"
-    >
-      <SocialLogo
-        social={store.logo}
-        variant={store.logo === "apple" ? "mono" : "color"}
-        className="size-6 shrink-0"
-      />
-      <span className="flex flex-col whitespace-nowrap">
-        <span className="text-[8px] leading-[10px] uppercase">
-          {store.small}
-        </span>
-        <span className="text-[15px] leading-[18px] font-semibold tracking-tight">
-          {store.big}
-        </span>
-      </span>
-    </a>
-  )
-}
+const APPS = [
+  { label: "iOS app", href: "#ios-app" },
+  { label: "Android app", href: "#android-app" },
+]
 
 // Logo sản phẩm: thay khối này bằng logo thật (Figma .Footer logo, cao 28).
 function FooterLogo({ brand }: { brand: boolean }) {
@@ -223,7 +185,7 @@ export function FooterAppLinks({
               />
             ))}
           </nav>
-          <div className="order-1 flex flex-col gap-2xl desktop:order-2 desktop:w-[135px] desktop:shrink-0">
+          <div className="order-1 flex flex-col gap-2xl desktop:order-2 desktop:shrink-0">
             <h2
               className={cn(
                 "text-sm font-semibold",
@@ -233,8 +195,15 @@ export function FooterAppLinks({
               Get the app
             </h2>
             <div className="flex gap-2xl desktop:flex-col">
-              {STORES.map((store) => (
-                <StoreBadge key={store.big} store={store} />
+              {APPS.map((app) => (
+                <Button
+                  key={app.label}
+                  size="sm"
+                  hierarchy="secondary"
+                  render={<a href={app.href} />}
+                >
+                  {app.label}
+                </Button>
               ))}
             </div>
           </div>

@@ -28,6 +28,13 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/registry/healing/ui/popover"
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/registry/healing/ui/select"
 
 // Figma: Date picker dropdown (1150:16803), .Date picker menu (1150:1925), .Date picker list item (1150:62).
 // Bảng ánh xạ: docs/mapping/date-picker.md. Ghép Popover + Calendar như shadcn (pattern), thêm ô gõ ngày, nút Today, Cancel, Apply.
@@ -35,7 +42,7 @@ import {
 // "Oct 8, 2026 – Oct 14, 2026". Lịch nổi căn mép phải nút, bo 16, viền border-secondary_alt, shadow-xl.
 // single (328 rộng): lịch md, hàng ô gõ ngày (MM/DD/YYYY) và nút Today, chân Cancel, Apply chia đôi.
 // range desktop (808): cột preset 152 (Today, Yesterday, This week...; mục chọn nền bg-secondary), hai lịch, mỗi lịch một
-// cột 328 có vạch ngăn; chân: hai Date input nối bằng gạch ngắn, Cancel, Apply. Dưới 1024: một tháng, bỏ cột preset.
+// cột 328 có vạch ngăn; chân: hai Date input nối bằng gạch ngắn, Cancel, Apply. Dưới 1024: một tháng, cột preset thay bằng Select dưới hai ô ngày.
 // Chọn trong lịch chỉ là nháp; Apply mới đổi giá trị, Cancel hoặc Esc giữ giá trị cũ.
 
 type Preset = { label: string; range: (today: Date) => DateRange }
@@ -143,7 +150,7 @@ type DatePickerRangeProps = DatePickerBaseProps & {
   value?: DateRange
   defaultValue?: DateRange
   onValueChange?: (value: DateRange) => void
-  /** Cột khoảng ngày định sẵn (desktop). false: ẩn; mảng: thay danh sách mặc định. */
+  /** Khoảng ngày định sẵn: desktop là cột bên trái, dưới 1024 là Select dưới hai ô ngày. false: ẩn; mảng: thay danh sách mặc định. */
   presets?: boolean | Preset[]
 }
 
@@ -225,12 +232,21 @@ function DatePicker(props: DatePickerProps) {
       : undefined
 
   const presets =
-    range && (props as DatePickerRangeProps).presets !== false && wide
+    range && (props as DatePickerRangeProps).presets !== false
       ? Array.isArray((props as DatePickerRangeProps).presets)
         ? ((props as DatePickerRangeProps).presets as Preset[])
         : DEFAULT_PRESETS
       : null
   const dr = (draft ?? {}) as DateRange
+  const activePreset = presets?.find((p) => {
+    const pr = p.range(today)
+    return sameDay(pr.from, dr.from) && sameDay(pr.to, dr.to)
+  })
+  const applyPreset = (p: Preset) => {
+    const pr = p.range(today)
+    setDraft(pr)
+    if (pr.from) setMonth(pr.from)
+  }
 
   const footerButtons = (
     <>
@@ -361,23 +377,19 @@ function DatePicker(props: DatePickerProps) {
 
   const panel = (
     <div className="flex">
-      {presets ? (
+      {presets && wide ? (
         <ul
           aria-label="Date ranges"
           className="flex w-38 shrink-0 flex-col gap-xxs border-r border-secondary p-xl"
         >
           {presets.map((p) => {
-            const pr = p.range(today)
-            const on = sameDay(pr.from, dr.from) && sameDay(pr.to, dr.to)
+            const on = activePreset === p
             return (
               <li key={p.label}>
                 <button
                   type="button"
                   aria-pressed={on}
-                  onClick={() => {
-                    setDraft(pr)
-                    if (pr.from) setMonth(pr.from)
-                  }}
+                  onClick={() => applyPreset(p)}
                   className={cn(
                     "flex h-9 w-full cursor-pointer items-center rounded-md px-xl text-left text-sm font-medium text-secondary outline-none",
                     "transition-colors duration-100 hover:bg-primary-hover focus-visible:shadow-focus-ring motion-reduce:transition-none",
@@ -478,6 +490,31 @@ function DatePicker(props: DatePickerProps) {
                   }
                 />
               </div>
+              {presets && !wide ? (
+                <Select
+                  size="sm"
+                  items={presets.map((p) => ({
+                    value: p.label,
+                    label: p.label,
+                  }))}
+                  value={activePreset?.label ?? null}
+                  onValueChange={(v) => {
+                    const p = presets.find((x) => x.label === v)
+                    if (p) applyPreset(p)
+                  }}
+                >
+                  <SelectTrigger aria-label="Date ranges">
+                    <SelectValue placeholder="Select range" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {presets.map((p) => (
+                      <SelectItem key={p.label} value={p.label}>
+                        {p.label}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              ) : null}
               <div className="flex justify-end gap-xl">{footerButtons}</div>
             </>
           ) : (

@@ -144,7 +144,7 @@ function CardLogo() {
       aria-hidden="true"
       focusable="false"
       className="h-8 w-11.5 shrink-0 rounded-xs bg-fg-white inset-ring inset-ring-(--color-border-secondary)"
-      dangerouslySetInnerHTML={{ __html: PAYMENT_LOGOS.visa.svg }}
+      dangerouslySetInnerHTML={{ __html: PAYMENT_LOGOS.card.svg }}
     />
   )
 }
@@ -260,7 +260,7 @@ function Body({ type }: { type: InlineCtaType }) {
           <div className="flex min-w-0 flex-1 flex-col gap-md">
             <div className="flex items-start justify-between gap-md">
               <div className="flex flex-col text-sm">
-                <p className="font-medium text-primary">Visa ending in 1234</p>
+                <p className="font-medium text-primary">Card ending in 1234</p>
                 <p className="text-tertiary">Expires 06/2028</p>
               </div>
               <Button

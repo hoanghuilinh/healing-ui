@@ -151,11 +151,10 @@ test("block sign-up-01: mở sẵn tab Sign up, điều kiện mật khẩu đ�
     "true"
   )
   const rules = page.locator("[data-slot=requirement-item]:visible")
-  await expect(rules).toHaveCount(2)
+  await expect(rules).toHaveCount(1)
   await expect(rules.nth(0)).toHaveAttribute("data-status", "pending")
   await page.locator("input[name=password]:visible").fill("healing!")
   await expect(rules.nth(0)).toHaveAttribute("data-status", "met")
-  await expect(rules.nth(1)).toHaveAttribute("data-status", "met")
   expect(
     Math.round(
       (await page.getByRole("button", { name: "Get started" }).boundingBox())!
@@ -449,13 +448,13 @@ test("block settings-01: tab Billing có thẻ gói giá, đổi thẻ mặc đ�
   await page.goto("/view/settings-01")
   await page.getByRole("tab", { name: "Billing" }).click()
   await expect(page.getByRole("radio", { name: "Basic plan" })).toBeChecked()
-  const visa = page.getByRole("radio", { name: "Visa ending in 1234" })
-  await expect(visa).toBeChecked()
+  const firstCard = page.getByRole("radio", { name: "Card ending in 1234" })
+  await expect(firstCard).toBeChecked()
   await page.getByRole("button", { name: "Set as default" }).click()
   await expect(
-    page.getByRole("radio", { name: "Mastercard ending in 8899" })
+    page.getByRole("radio", { name: "Card ending in 8899" })
   ).toBeChecked()
-  await expect(visa).not.toBeChecked()
+  await expect(firstCard).not.toBeChecked()
   const table = page.getByRole("table", { name: "Billing history" })
   await expect(table.getByRole("row")).toHaveCount(11)
   await expect(table.getByText("Failed")).toBeVisible()
@@ -3559,7 +3558,7 @@ test("block footer-06 đến 08: chiều cao Figma desktop và mobile", async ({
 }) => {
   const cases: [string, number[], number[]][] = [
     ["footer-06", [444, 444], [940, 940]],
-    ["footer-07", [452, 452], [836, 836]],
+    ["footer-07", [452, 452], [832, 832]],
     // Bản brand ẩn huy hiệu khách hàng như Figma nên mobile thấp hơn 60.
     ["footer-08", [444, 444], [844, 784]],
   ]
@@ -3590,11 +3589,9 @@ test("block footer-07: hai nút tải app có tên, mobile lên đầu", async (
   await page.setViewportSize({ width: 393, height: 852 })
   await page.goto("/view/footer-07")
   const footer = page.locator("footer").first()
-  const store = footer.getByRole("link", { name: "Download on the App Store" })
+  const store = footer.getByRole("link", { name: "iOS app" })
   await expect(store).toBeVisible()
-  await expect(
-    footer.getByRole("link", { name: "Get it on Google Play" })
-  ).toBeVisible()
+  await expect(footer.getByRole("link", { name: "Android app" })).toBeVisible()
   const nav = footer.getByRole("navigation", { name: "Footer", exact: true })
   expect((await store.boundingBox())!.y).toBeLessThan(
     (await nav.boundingBox())!.y
@@ -3618,7 +3615,7 @@ test("block footer-09 đến 12: chiều cao Figma desktop và mobile, hai theme
   page,
 }) => {
   const cases: [string, number, number][] = [
-    ["footer-09", 388, 580],
+    ["footer-09", 388, 576],
     ["footer-10", 308, 564],
     ["footer-11", 308, 376],
     ["footer-12", 332, 476],
@@ -3724,7 +3721,7 @@ test("block footer-17 đến 20: chiều cao Figma desktop và mobile", async ({
     ["footer-17", [702, 642], [1040, 980]],
     ["footer-18", [696, 696], [1020, 1020]],
     ["footer-19", [656, 656], [1160, 1160]],
-    ["footer-20", [696, 696], [896, 896]],
+    ["footer-20", [696, 696], [892, 892]],
   ]
   for (const [name, desk, mob] of cases) {
     expect(await footerHeights(page, name, 1440)).toEqual(desk)
@@ -3757,9 +3754,7 @@ test("block footer-20: hai nút kêu gọi, nút tải app, hàng liên kết", 
   await page.goto("/view/footer-20")
   const footer = page.locator("footer").first()
   await expect(footer.getByRole("link", { name: "View demo" })).toBeVisible()
-  await expect(
-    footer.getByRole("link", { name: "Download on the App Store" })
-  ).toBeVisible()
+  await expect(footer.getByRole("link", { name: "iOS app" })).toBeVisible()
   await expect(
     footer
       .getByRole("navigation", { name: "Footer", exact: true })
@@ -4912,8 +4907,8 @@ test("block hero-15 đến 18: chiều cao và vị trí tiêu đề đúng Figm
 }) => {
   // [tên, desktop: cao section, đỉnh tiêu đề, trái tiêu đề; mobile: cao section] theo Figma (đã trừ thanh điều hướng).
   const cases: [string, number, number, number, number][] = [
-    ["hero-15", 832, 280, 100, 840],
-    ["hero-16", 760, 205, 100, 780],
+    ["hero-15", 832, 278, 100, 904],
+    ["hero-16", 760, 203, 100, 844],
     ["hero-17", 672, 105, 100, 870],
     ["hero-18", 800, 143, 100, 982],
   ]
@@ -4949,8 +4944,9 @@ test("block hero-15 đến 18: chiều cao và vị trí tiêu đề đúng Figm
     "Thanks! We’ve sent you a download link."
   )
   await page.goto("/view/hero-15")
-  await expect(page.getByRole("link", { name: /App Store/ })).toBeVisible()
-  await expect(page.getByRole("link", { name: /Google Play/ })).toBeVisible()
+  const main = page.locator("section").first()
+  await expect(main.getByRole("link", { name: "Demo" })).toBeVisible()
+  await expect(main.getByRole("link", { name: "Sign up" })).toBeVisible()
 })
 
 test("block hero-19 đến 22: chiều cao và vị trí tiêu đề đúng Figma, ô email trên thẻ màu gửi được", async ({
@@ -5539,11 +5535,11 @@ test("block email-template-01 đến 10: cao từng phần đúng Figma", async 
     ["email-template-05", [1484, 80, 1144, 196]],
     ["email-template-02", [1104, 80, 764, 196]],
     // Chân center-aligned: chữ cam kết 3 dòng (Figma 4), thấp hơn Figma 20.
-    ["email-template-06", [1061, 80, 593, 324]],
+    ["email-template-06", [1057, 80, 593, 320]],
     ["email-template-07", [909, 80, 569, 196]],
     ["email-template-09", [1061, 80, 657, 260]],
-    ["email-template-08", [1208, 80, 704, 360]],
-    ["email-template-10", [1164, 80, 760, 260]],
+    ["email-template-08", [1204, 80, 704, 356]],
+    ["email-template-10", [1160, 80, 756, 260]],
   ]
   await page.setViewportSize({ width: 1440, height: 900 })
   for (const [name, heights] of cases) {
@@ -5699,7 +5695,9 @@ test("block pricing-20: bảng so sánh có thanh trượt người dùng, số 
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto("/view/pricing-20")
   const table = page.getByRole("table", { name: "Compare plans" })
-  expect(Math.round((await table.locator("thead").boundingBox())!.height)).toBe(334)
+  expect(Math.round((await table.locator("thead").boundingBox())!.height)).toBe(
+    334
+  )
   await expect(table.getByRole("row")).toHaveCount(1 + 6 + 1 + 8 + 1 + 4 + 1)
 
   const slider = page.getByRole("slider", { name: "Number of users" })
@@ -5708,7 +5706,9 @@ test("block pricing-20: bảng so sánh có thanh trượt người dùng, số 
   await expect(async () => {
     await slider.focus()
     await page.keyboard.press("ArrowRight")
-    await expect(slider).toHaveAttribute("aria-valuetext", "13 users", { timeout: 1000 })
+    await expect(slider).toHaveAttribute("aria-valuetext", "13 users", {
+      timeout: 1000,
+    })
   }).toPass()
   await expect(page.getByText("13 users", { exact: true })).toBeVisible()
 

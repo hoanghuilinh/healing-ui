@@ -11,7 +11,7 @@ import { NotificationQueue } from "./notification-queue"
 // Block cta-08 (Figma CTA section 1365:198712, type iphone-mockup-02; chỉ có theme default): chữ và hai nút xl (Learn more, Get started; mobile xếp dọc tràn rộng, nút chính lên trên) như cta-07;
 // cột phải là mảng bg-tertiary 588x560 (mobile tràn rộng 393x360, sát mép màn hình) chứa khung iPhone 314x640 cách trên 64 (mobile 284
 // rộng cách trên 24), phần dưới máy bị cắt ở mép mảng. Desktop có thêm 4 thông báo (320 rộng, cách 12) lấn ra trái mảng 80, mờ dần.
-// Figma dùng huy hiệu App Store và Google Play (thương hiệu thật, xem FB-103); code thay bằng hai nút như các type screen-mockup.
+// Hai nút hành động như các type screen-mockup.
 
 type CtaIphoneNotificationsProps = React.ComponentProps<"section"> & {
   primaryAction?: React.ReactNode

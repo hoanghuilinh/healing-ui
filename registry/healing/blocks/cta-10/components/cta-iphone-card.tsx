@@ -12,7 +12,7 @@ import { NotificationQueue } from "./notification-queue"
 // 1280 lề 20 (mobile 16). Thẻ nền bg-brand-section bo 24 (mobile 16), desktop cao 480 chia hai nửa 620: trái là chữ on-brand (tiêu đề
 // Display md, mô tả Text xl cách 20, hai nút xl (Learn more, Get started; mobile xếp dọc tràn rộng, nút chính lên trên) cách 48, đệm 64, căn giữa dọc); phải là khung iPhone 314 ở (236, 40) bị cắt ở mép thẻ và
 // 4 thông báo lấn sang trái. Mobile: chữ đệm 40/24/48, tiêu đề Display sm; vùng máy cao 280, máy 268 rộng, không thông báo.
-// Figma dùng huy hiệu App Store và Google Play (thương hiệu thật, xem FB-103); code thay bằng hai nút như các type screen-mockup.
+// Hai nút hành động như các type screen-mockup.
 
 type CtaIphoneCardProps = React.ComponentProps<"section"> & {
   primaryAction?: React.ReactNode

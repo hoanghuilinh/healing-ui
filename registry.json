@@ -1217,7 +1217,8 @@
         "@healing/date-input",
         "@healing/dialog",
         "@healing/drawer",
-        "@healing/popover"
+        "@healing/popover",
+        "@healing/select"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/date-picker",
       "files": [
@@ -2226,7 +2227,6 @@
         "@healing/choice-card",
         "@healing/close-button",
         "@healing/collapsible",
-        "@healing/empty-state",
         "@healing/featured-icon",
         "@healing/field",
         "@healing/icon-button",
@@ -7009,7 +7009,7 @@
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
-        "@healing/social-button"
+        "@healing/button"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/blocks#footer-07",
       "files": [
@@ -7060,6 +7060,7 @@
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
+        "@healing/button",
         "@healing/social-button"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/blocks#footer-09",
@@ -10158,8 +10159,7 @@
         "@healing/input-group",
         "@healing/label",
         "@healing/rating",
-        "@healing/select",
-        "@healing/social-button"
+        "@healing/select"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/blocks#hero-15",
       "files": [
@@ -14771,10 +14771,6 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/footer-07/components/footer-app-links.tsx",
-          "type": "registry:component"
-        },
-        {
           "path": "registry/healing/blocks/features-11/components/laptop-mockup.tsx",
           "type": "registry:component"
         },
@@ -14814,10 +14810,6 @@
         },
         {
           "path": "registry/healing/blocks/email-template-01/components/email-template.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/healing/blocks/footer-07/components/footer-app-links.tsx",
           "type": "registry:component"
         },
         {
@@ -14863,10 +14855,6 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/footer-07/components/footer-app-links.tsx",
-          "type": "registry:component"
-        },
-        {
           "path": "registry/healing/blocks/features-11/components/laptop-mockup.tsx",
           "type": "registry:component"
         },
@@ -14906,10 +14894,6 @@
         },
         {
           "path": "registry/healing/blocks/email-template-01/components/email-template.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/healing/blocks/footer-07/components/footer-app-links.tsx",
           "type": "registry:component"
         },
         {
@@ -14955,10 +14939,6 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/footer-07/components/footer-app-links.tsx",
-          "type": "registry:component"
-        },
-        {
           "path": "registry/healing/blocks/features-11/components/laptop-mockup.tsx",
           "type": "registry:component"
         },
@@ -14998,10 +14978,6 @@
         },
         {
           "path": "registry/healing/blocks/email-template-01/components/email-template.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/healing/blocks/footer-07/components/footer-app-links.tsx",
           "type": "registry:component"
         },
         {
@@ -15047,10 +15023,6 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/footer-07/components/footer-app-links.tsx",
-          "type": "registry:component"
-        },
-        {
           "path": "registry/healing/blocks/features-11/components/laptop-mockup.tsx",
           "type": "registry:component"
         },
@@ -15090,10 +15062,6 @@
         },
         {
           "path": "registry/healing/blocks/email-template-01/components/email-template.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/healing/blocks/footer-07/components/footer-app-links.tsx",
           "type": "registry:component"
         },
         {
@@ -15139,10 +15107,6 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/footer-07/components/footer-app-links.tsx",
-          "type": "registry:component"
-        },
-        {
           "path": "registry/healing/blocks/features-11/components/laptop-mockup.tsx",
           "type": "registry:component"
         },
@@ -15182,10 +15146,6 @@
         },
         {
           "path": "registry/healing/blocks/email-template-01/components/email-template.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/healing/blocks/footer-07/components/footer-app-links.tsx",
           "type": "registry:component"
         },
         {

@@ -2,6 +2,13 @@
 
 Thay đổi của component phát hành qua registry `@healing` (cài bằng `npx shadcn add @healing/<tên>`). Component Stable: mọi thay đổi sau đều ghi ở đây (docs/components-plan.md F3).
 
+## 22/12/2026
+
+- **Date picker**: `mode="range"` dưới 1024 có Select chọn khoảng ngày định sẵn dưới hai ô ngày (trước đây ẩn preset). Thêm phụ thuộc `@healing/select`.
+- **Blocks**: hoạ tiết nền của hero (`hero-pattern.tsx`, hero-02) vẽ lại theo số đo Figma: lưới sm 80, chấm 3 cách 23, ô tô rải rác, tech-grid chấm 6 cách 12, mặt nạ mờ dần hết chiều cao.
+- **Blocks**: bỏ thương hiệu thật trong nội dung mẫu: footer-07, 09, 20, email-template có nút iOS app, Android app; hero-15, 16 dùng Demo, Sign up; settings-01 và inline-cta dùng hình thẻ trung tính (`PAYMENT_LOGOS.card`, `card-dark` thay `visa`, `mastercard`).
+- **Blocks**: cột Social của footer là X, LinkedIn, Facebook, GitHub, Dribbble, YouTube; log-in-01, sign-up còn một điều kiện mật khẩu (từ 8 ký tự).
+
 ## 21/12/2026
 
 - **Blocks**: `pricing-20`: bảng so sánh có thanh trượt số người dùng (Figma Pricing page header type large-table-02), cột gói nổi bật viền brand.

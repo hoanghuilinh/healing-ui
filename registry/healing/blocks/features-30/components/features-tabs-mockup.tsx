@@ -57,7 +57,7 @@ const NOTIFICATIONS: { initials: string; parts: [string, boolean][] }[] = [
     initials: "CW",
     parts: [
       ["Candice Wu", true],
-      [" and 2 other gave you kudos on ", false],
+      [" and 2 others gave you kudos on ", false],
       ["Design 101", true],
       [" post", false],
     ],
