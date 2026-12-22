@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 18/12/2026
 
+- **Blocks**: `blog-07` (trang blog đầu trang màu brand, thẻ có hàng tag).
 - **Blocks**: `blog-06` (trang blog thẻ ngang, mobile Select thay Tabs).
 - **Blocks**: `blog-05` (thư viện bài viết, đầu trang xám có ô đăng ký, lưới đè nền).
 - **Blocks**: `blog-04` (trang blog có thanh bên tìm kiếm và Tabs dọc lọc chủ đề).
