@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import Link from "next/link"
 
 import { CodeBlock, Section } from "@/components/DocSection"
 import { ThemeScope } from "@/components/ThemeScope"
@@ -46,6 +47,13 @@ export default function ThemingPage() {
           Component chỉ dùng token (biến CSS sinh từ Figma), không có màu viết
           tay. Đổi chủ đề bằng thuộc tính HTML, giống đặt mode trên frame trong
           Figma: không phải sửa component.
+        </p>
+        <p className="text-md text-tertiary">
+          Muốn chọn nhanh và chép mã:{" "}
+          <Link href="/create" className="text-brand-secondary underline underline-offset-2">
+            trang Create
+          </Link>
+          .
         </p>
       </header>
 

@@ -94,8 +94,7 @@ function useMinute() {
   )
 }
 
-/** Kế hoạch trong ngày dạng thẻ: dải tuần, trục giờ và thẻ sự kiện theo giờ bắt đầu. */
-function DayPlanner({
+function DayPlannerRoot({
   events,
   date: dateProp,
   defaultDate,
@@ -336,6 +335,16 @@ function DayPlanner({
         </div>
       </div>
     </div>
+  )
+}
+
+/** Kế hoạch trong ngày dạng thẻ: dải tuần, trục giờ và thẻ sự kiện theo giờ bắt đầu. */
+// "Hôm nay" đọc giờ máy, Next (Cache Components) không cho đọc khi dựng trang tĩnh nếu không có Suspense: bọc sẵn ở đây.
+function DayPlanner(props: DayPlannerProps) {
+  return (
+    <React.Suspense fallback={<div aria-hidden="true" className={"min-h-98 w-full"} />}>
+      <DayPlannerRoot {...props} />
+    </React.Suspense>
   )
 }
 

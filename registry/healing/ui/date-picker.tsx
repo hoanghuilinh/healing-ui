@@ -156,7 +156,7 @@ type DatePickerRangeProps = DatePickerBaseProps & {
 
 type DatePickerProps = DatePickerSingleProps | DatePickerRangeProps
 
-function DatePicker(props: DatePickerProps) {
+function DatePickerRoot(props: DatePickerProps) {
   const {
     mode = "single",
     size = "xs",
@@ -568,6 +568,21 @@ function DatePicker(props: DatePickerProps) {
         {panel}
       </PopoverContent>
     </Popover>
+  )
+}
+
+// "Hôm nay" đọc giờ máy, Next (Cache Components) không cho đọc khi dựng trang tĩnh nếu không có Suspense: bọc sẵn ở đây.
+function DatePicker(props: DatePickerProps) {
+  return (
+    <React.Suspense
+      fallback={
+        <Button hierarchy="secondary" size={props.size ?? "xs"} iconLeading={<CalendarIcon />} disabled className={props.className}>
+          {props.placeholder ?? (props.mode === "range" ? "Select dates" : "Select date")}
+        </Button>
+      }
+    >
+      <DatePickerRoot {...props} />
+    </React.Suspense>
   )
 }
 

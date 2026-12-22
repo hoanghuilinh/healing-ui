@@ -32,11 +32,11 @@ export function BlockViewer({ block, files, install }: { block: Block; files: re
       <Tabs defaultValue="preview" className="gap-xl">
         <div className="flex flex-wrap items-center gap-x-2xl gap-y-md">
           <div className="mr-auto flex min-w-0 basis-full flex-col gap-xs desktop:basis-auto">
-            <h3 id={headingId} className="text-lg font-semibold">
+            <h2 id={headingId} className="text-lg font-semibold">
               <a href={`#${block.name}`} className="hover:underline">
                 {block.title}
               </a>
-            </h3>
+            </h2>
             <p className="text-sm text-tertiary">{block.description}</p>
           </div>
           <TabsList type="track-compact" size="sm" aria-label={`${block.title}: xem`} className="w-auto">

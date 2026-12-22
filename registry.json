@@ -1145,6 +1145,21 @@
       "dependencies": []
     },
     {
+      "name": "typeset",
+      "type": "registry:ui",
+      "title": "Typeset",
+      "description": "Kiểu chữ cho HTML thường (Markdown, CMS, Rich text editor): tiêu đề, đoạn, danh sách, trích dẫn, mã, ảnh, bảng; hai cỡ md cho bài viết, sm cho tài liệu.",
+      "registryDependencies": ["@healing/utils", "@healing/tokens"],
+      "docs": "Docs: https://healing-ui.vercel.app/typeset",
+      "files": [
+        {
+          "path": "registry/healing/ui/typeset.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": ["@base-ui/react"]
+    },
+    {
       "name": "message-scroller",
       "type": "registry:ui",
       "title": "Message scroller",

@@ -25,7 +25,8 @@ test("button utility: toolbar, tooltip khi focus", async ({ page }) => {
   await bold.focus()
   await page.keyboard.press("Tab")
   await page.keyboard.press("Shift+Tab")
-  await expect(page.getByRole("tooltip")).toHaveText("In đậm")
+  // Tooltip của nút trước có thể còn đang mờ dần (data-closed): chỉ đọc cái đang mở.
+  await expect(page.locator('[role="tooltip"][data-open]')).toHaveText("In đậm")
   await expect(page.getByRole("button", { name: "Xoá (secondary, khoá)" })).toBeDisabled()
 })
 

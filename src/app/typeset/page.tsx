@@ -1,9 +1,73 @@
 import type { Metadata } from "next"
 
-import { ComingSoon } from "@/components/ComingSoon"
+import { CodeBlock, PropsTable, Section } from "@/components/DocSection"
+import { PackageCommand } from "@/components/PackageCommand"
+import { TypesetDemo } from "@/components/TypesetDemo"
+import { CONTAINER } from "@/lib/site"
+import { cn } from "@/registry/healing/lib/utils"
 
 export const metadata: Metadata = { title: "Typeset" }
 
-export default function Page() {
-  return <ComingSoon title="Typeset" note="Bộ kiểu chữ cho trang nội dung dài: tiêu đề, đoạn văn, danh sách, trích dẫn, bảng." />
+const USAGE = `import { Typeset } from "@/components/ui/typeset"
+
+// HTML từ Markdown hoặc CMS (đã lọc mã độc)
+<Typeset render={<article />}>
+  <Markdown>{post.body}</Markdown>
+</Typeset>
+
+// Giá trị HTML của Rich text editor
+<Typeset size="sm" dangerouslySetInnerHTML={{ __html: sanitize(html) }} />`
+
+const PROPS = [
+  ["size", "md: bài viết · sm: tài liệu, điều khoản", "md"],
+  ["render", "đổi thẻ, ví dụ <article />", "<div />"],
+  [
+    "className",
+    'đổi bề rộng dòng, ví dụ "max-w-(--width-3xl)"',
+    "rộng tối đa 672",
+  ],
+] as const
+
+// Typeset (CLAUDE.md A12): kiểu chữ cho nội dung dài viết bằng HTML thường.
+export default function TypesetPage() {
+  return (
+    <div className={cn(CONTAINER, "flex flex-col gap-6xl py-6xl")}>
+      <header className="flex flex-col gap-md">
+        <h1 className="text-display-sm font-semibold">Typeset</h1>
+        <p className="max-w-(--paragraph-max-width) text-tertiary">
+          Bọc HTML thường (Markdown, CMS, trình soạn văn bản) để có ngay kiểu
+          chữ và khoảng cách của Healing UI. Số đo lấy từ trang bài viết trong
+          Figma.
+        </p>
+      </header>
+      <Section id="preview" title="Xem trước">
+        <TypesetDemo />
+      </Section>
+      <Section id="installation" title="Installation">
+        <PackageCommand command="shadcn@latest add @healing/typeset" />
+      </Section>
+      <Section id="usage" title="Usage">
+        <CodeBlock code={USAGE} />
+      </Section>
+      <Section id="api" title="API Reference">
+        <PropsTable caption="Props của Typeset" rows={PROPS} />
+      </Section>
+      <Section id="notes" title="Lưu ý">
+        <ul className="flex max-w-(--paragraph-max-width) list-disc flex-col gap-xs ps-xl text-sm text-secondary">
+          <li>
+            Component Healing đặt trực tiếp giữa bài giữ nguyên hình; chỉ thẻ
+            HTML thường nhận kiểu.
+          </li>
+          <li>
+            Bảng rộng và khối mã: đặt tabIndex=0 để cuộn được bằng phím trên
+            điện thoại.
+          </li>
+          <li>
+            Typeset không lọc HTML. Nội dung người dùng nhập phải lọc trước khi
+            đưa vào.
+          </li>
+        </ul>
+      </Section>
+    </div>
+  )
 }

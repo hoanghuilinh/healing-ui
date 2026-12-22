@@ -235,8 +235,7 @@ type EventCalendarProps = {
   className?: string
 }
 
-/** Lịch sự kiện: header (ngày, tháng, điều hướng, chọn view), lưới tháng hoặc danh sách agenda. */
-function EventCalendar({
+function EventCalendarRoot({
   events,
   view: viewProp,
   defaultView = "month",
@@ -1034,6 +1033,16 @@ function EventCalendar({
         timeGrid()
       )}
     </section>
+  )
+}
+
+/** Lịch sự kiện: header (ngày, tháng, điều hướng, chọn view), lưới tháng hoặc danh sách agenda. */
+// "Hôm nay" đọc giờ máy, Next (Cache Components) không cho đọc khi dựng trang tĩnh nếu không có Suspense: bọc sẵn ở đây.
+function EventCalendar(props: EventCalendarProps) {
+  return (
+    <React.Suspense fallback={<div aria-hidden="true" className={"min-h-228 w-full"} />}>
+      <EventCalendarRoot {...props} />
+    </React.Suspense>
   )
 }
 

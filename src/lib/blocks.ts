@@ -5363,3 +5363,31 @@ export const BLOCKS: readonly Block[] = [
 
 /** Trang xem riêng của mọi block (test a11y, ảnh chụp). */
 export const BLOCK_VIEW_PAGES = BLOCKS.map((b) => `/view/${b.name}`)
+
+export type BlockGroup = {
+  /** Phần đầu tên block (hero-01 thuộc hero), cũng là đường dẫn /blocks/<slug>. */
+  slug: string
+  title: string
+  category: Block["category"]
+  blocks: readonly Block[]
+}
+
+/** Nhóm block suy từ tên và tiêu đề ("Hero 01" thành "Hero"), xếp theo BLOCK_CATEGORIES rồi theo tên: thêm block không phải khai báo nhóm. */
+export const BLOCK_GROUPS: readonly BlockGroup[] = BLOCK_CATEGORIES.flatMap((category) => {
+  const groups = new Map<string, Block[]>()
+  for (const block of BLOCKS) {
+    if (block.category !== category.slug) continue
+    const slug = block.name.replace(/-\d+$/, "")
+    groups.set(slug, [...(groups.get(slug) ?? []), block])
+  }
+  return [...groups]
+    .map(([slug, blocks]) => ({
+      slug,
+      title: blocks[0].title.replace(/\s+\d+$/, ""),
+      category: category.slug,
+      blocks,
+    }))
+    .sort((a, b) => a.title.localeCompare(b.title, "en"))
+})
+
+export const BLOCK_GROUP_PAGES = BLOCK_GROUPS.map((group) => `/blocks/${group.slug}`)

@@ -3,8 +3,23 @@ import Link from "next/link"
 
 import { SiteSearch } from "@/components/SiteSearch"
 import { ThemeToggle } from "@/components/ThemeToggle"
+import { BLOCK_GROUPS } from "@/lib/blocks"
+import type { SearchItem } from "@/lib/search"
 import { CONTAINER, SITE_NAME, TOP_NAV } from "@/lib/site"
 import { cn } from "@/registry/healing/lib/utils"
+
+const SEARCH_EXTRA: SearchItem[] = [
+  { label: "Charts", href: "/charts", group: "Trang", aliases: ["Chart examples"], keywords: ["biểu đồ mẫu"] },
+  { label: "Typeset", href: "/typeset", group: "Trang", aliases: ["Prose", "Markdown"], keywords: ["bài viết", "nội dung dài"] },
+  { label: "Create", href: "/create", group: "Trang", aliases: ["Theme builder"], keywords: ["tạo theme", "đổi màu"] },
+  ...BLOCK_GROUPS.map((group) => ({
+    label: group.title,
+    href: `/blocks/${group.slug}`,
+    group: "Blocks",
+    aliases: [],
+    keywords: [],
+  })),
+]
 
 // Thanh trên cùng theo cấu trúc A12: tên site, Docs, Components, Blocks, Charts, Typeset, Create, Search (Cmd+K).
 export function SiteHeader() {
@@ -39,7 +54,7 @@ export function SiteHeader() {
           </ul>
         </nav>
         <div className="ml-auto flex items-center gap-md">
-          <SiteSearch />
+          <SiteSearch extra={SEARCH_EXTRA} />
           <ThemeToggle />
         </div>
       </div>

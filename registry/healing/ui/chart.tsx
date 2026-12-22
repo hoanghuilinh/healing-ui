@@ -87,13 +87,16 @@ function ChartContainer({
           style={{ ...colors, ...style } as React.CSSProperties}
           {...props}
         >
-          <RechartsPrimitive.ResponsiveContainer
-            width="100%"
-            height="100%"
-            initialDimension={initialDimension}
-          >
-            {children}
-          </RechartsPrimitive.ResponsiveContainer>
+          {/* Recharts gọi Math.random(): Next (Cache Components) cần Suspense mới dựng được trang tĩnh. Khung đã có cỡ sẵn. */}
+          <React.Suspense fallback={null}>
+            <RechartsPrimitive.ResponsiveContainer
+              width="100%"
+              height="100%"
+              initialDimension={initialDimension}
+            >
+              {children}
+            </RechartsPrimitive.ResponsiveContainer>
+          </React.Suspense>
         </div>
       </div>
     </ChartContext.Provider>

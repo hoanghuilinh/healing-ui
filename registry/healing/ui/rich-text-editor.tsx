@@ -27,6 +27,7 @@ import { Placeholder } from "@tiptap/extensions"
 import {
   EditorContent,
   useEditor,
+  type UseEditorOptions,
   useEditorState,
   type Editor,
   type Extensions,
@@ -694,6 +695,28 @@ function assignRef(
 
 const toHtml = (editor: Editor) => (editor.isEmpty ? "" : editor.getHTML())
 
+const noopSubscribe = () => () => {}
+/** false ở server và lúc hydrate, true ngay sau đó. */
+const useMounted = () =>
+  React.useSyncExternalStore(
+    noopSubscribe,
+    () => true,
+    () => false
+  )
+
+/** Tạo editor chỉ ở trình duyệt: useEditor gọi Math.random(), Next (Cache Components) không cho gọi khi dựng trang tĩnh. */
+function EditorHost({
+  options,
+  onEditor,
+}: {
+  options: UseEditorOptions
+  onEditor: (editor: Editor | null) => void
+}) {
+  const editor = useEditor(options)
+  React.useEffect(() => onEditor(editor), [editor, onEditor])
+  return null
+}
+
 function EditorRoot({
   control,
   controlRef,
@@ -780,7 +803,9 @@ function EditorRoot({
     toolbar,
   ])
 
-  const editor = useEditor({
+  const mounted = useMounted()
+  const [editor, setEditor] = React.useState<Editor | null>(null)
+  const options: UseEditorOptions = {
     immediatelyRender: false,
     shouldRerenderOnTransaction: false,
     autofocus: autoFocus ? "end" : false,
@@ -810,7 +835,7 @@ function EditorRoot({
       },
     },
     onUpdate: ({ editor: current }) => onValueChange?.(toHtml(current)),
-  })
+  }
 
   React.useEffect(() => {
     if (!editor) return
@@ -885,6 +910,7 @@ function EditorRoot({
         )}
         {...props}
       >
+        {mounted ? <EditorHost options={options} onEditor={setEditor} /> : null}
         {toolbar === "fixed" ? (
           <Toolbar
             ref={toolbarRef}
@@ -934,14 +960,16 @@ function EditorRoot({
             contentClassName
           )}
         >
-          <EditorContent
-            editor={editor}
-            className={cn(
-              "h-full",
-              "[&_.is-editor-empty:first-child]:before:pointer-events-none [&_.is-editor-empty:first-child]:before:float-start [&_.is-editor-empty:first-child]:before:h-0 [&_.is-editor-empty:first-child]:before:text-placeholder [&_.is-editor-empty:first-child]:before:content-[attr(data-placeholder)]",
-              "[&_.ProseMirror-selectednode]:outline-2 [&_.ProseMirror-selectednode]:outline-(--color-border-brand)"
-            )}
-          />
+          {editor ? (
+            <EditorContent
+              editor={editor}
+              className={cn(
+                "h-full",
+                "[&_.is-editor-empty:first-child]:before:pointer-events-none [&_.is-editor-empty:first-child]:before:float-start [&_.is-editor-empty:first-child]:before:h-0 [&_.is-editor-empty:first-child]:before:text-placeholder [&_.is-editor-empty:first-child]:before:content-[attr(data-placeholder)]",
+                "[&_.ProseMirror-selectednode]:outline-2 [&_.ProseMirror-selectednode]:outline-(--color-border-brand)"
+              )}
+            />
+          ) : null}
         </div>
         {name ? (
           <input

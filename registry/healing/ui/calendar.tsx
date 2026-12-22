@@ -174,7 +174,7 @@ function PeriodSelect({
   )
 }
 
-function Calendar(props: CalendarProps) {
+function CalendarRoot(props: CalendarProps) {
   const {
     mode = "single",
     selected,
@@ -518,6 +518,15 @@ function Calendar(props: CalendarProps) {
         )
       })}
     </div>
+  )
+}
+
+// "Hôm nay" đọc giờ máy, Next (Cache Components) không cho đọc khi dựng trang tĩnh nếu không có Suspense: bọc sẵn ở đây.
+function Calendar(props: CalendarProps) {
+  return (
+    <React.Suspense fallback={<div aria-hidden="true" className={props.size === "sm" ? "min-h-72 w-56" : "min-h-86 w-70"} />}>
+      <CalendarRoot {...props} />
+    </React.Suspense>
   )
 }
 

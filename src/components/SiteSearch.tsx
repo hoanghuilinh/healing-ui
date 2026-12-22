@@ -11,7 +11,7 @@ import {
   useState,
 } from "react"
 
-import { searchDocs, type SearchHit } from "@/lib/search"
+import { SEARCH_ITEMS, searchDocs, type SearchHit, type SearchItem } from "@/lib/search"
 import { cn } from "@/registry/healing/lib/utils"
 import { Kbd } from "@/registry/healing/ui/kbd"
 
@@ -19,7 +19,8 @@ import { Kbd } from "@/registry/healing/ui/kbd"
 // Mẫu APG "combobox có listbox": focus nằm ở ô nhập, mũi tên đổi mục đang chọn (aria-activedescendant), Enter mở trang.
 // Nhãn phím tắt theo hệ điều hành (Kbd mod): máy Apple ghi ⌘K, còn lại Ctrl K.
 
-export function SiteSearch() {
+/** extra: mục ngoài mục lục docs (trang Charts, nhóm Blocks), truyền từ server để không kéo dữ liệu block vào client. */
+export function SiteSearch({ extra = [] }: { extra?: readonly SearchItem[] }) {
   const router = useRouter()
   const [open, setOpen] = useState(false)
   const [query, setQuery] = useState("")
@@ -28,14 +29,15 @@ export function SiteSearch() {
   const listRef = useRef<HTMLDivElement>(null)
   const id = useId()
 
-  const hits = useMemo(() => searchDocs(query), [query])
-  // Chỉ mục có trang mới chọn được bằng phím; mục "Coming soon" vẫn hiện để người dùng biết đã có trong lộ trình.
-  const selectable = useMemo(() => hits.filter((h) => h.href), [hits])
+  const hits = useMemo(() => searchDocs(query, [...SEARCH_ITEMS, ...extra]), [query, extra])
   const groups = useMemo(() => {
     const m = new Map<string, SearchHit[]>()
     for (const h of hits) m.set(h.group, [...(m.get(h.group) ?? []), h])
     return [...m]
   }, [hits])
+  // Chỉ mục có trang mới chọn được bằng phím; mục "Coming soon" vẫn hiện để người dùng biết đã có trong lộ trình.
+  // Lấy theo nhóm để mũi tên đi đúng thứ tự đang hiện.
+  const selectable = useMemo(() => groups.flatMap(([, items]) => items).filter((h) => h.href), [groups])
   const current = selectable[active]
   const optionId = (h: SearchHit) =>
     `${id}-${h.group}-${h.href ?? h.label}`.replace(/[^\w-]+/g, "-")
