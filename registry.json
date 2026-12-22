@@ -3545,6 +3545,35 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "blog-16",
+      "type": "registry:block",
+      "title": "Blog 16",
+      "description": "Thư viện bài viết có bài nổi bật, tab lọc kèm tìm kiếm và nút Load more theo Figma Blog page header (alt-layout-03).",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/avatar",
+        "@healing/badge",
+        "@healing/button",
+        "@healing/field",
+        "@healing/input",
+        "@healing/input-group",
+        "@healing/tabs"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#blog-16",
+      "files": [
+        {
+          "path": "registry/healing/blocks/blog-16/page.tsx",
+          "type": "registry:page",
+          "target": "app/blog-16/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/blog-16/components/blog-featured-tabs.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }
