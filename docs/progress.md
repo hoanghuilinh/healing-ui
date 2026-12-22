@@ -4,10 +4,11 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 
 ## Đang chạy
 
-- Đang gộp chuỗi PR: #118 đến #310 đã merge; #311 Tài liệu gộp main, chờ CI.
+- Đang gộp chuỗi PR: #118 đến #311 đã merge; #312 Block pricing-05 gộp main, chờ CI.
 
 ## Chuỗi đã xong
 
+- 17/12/2026: #311 Tài liệu Aligned.
 - 17/12/2026: #310 Block pricing-04 Aligned.
 - 17/12/2026: #309 Block pricing-03 Aligned.
 - 17/12/2026: #308 Token: letter-spacing chữ Display theo Figma.
