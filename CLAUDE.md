@@ -144,6 +144,7 @@ Thêm: `pnpm lint`, `pnpm typecheck`, `pnpm tokens:contrast`, `pnpm test:a11y`, 
 
 **Commit, PR**
 - Mỗi việc một nhánh `claude/<chủ-đề>`, PR nháp.
+- Gom việc cùng nhóm (ví dụ các block cùng section) vào một PR; tối đa 3 PR mở chờ nhau cùng lúc. Đủ 3 thì merge xong mới mở tiếp, hoặc thêm vào PR đang mở (CI mỗi PR khoảng 20 phút, chuỗi dài thì chờ cả ngày).
 - Chờ CI (lint, typecheck, build, a11y, Vercel) xanh hết mới chuyển ready, squash merge, xoá nhánh local. Từ 13/12/2026 tắt deploy preview cho nhánh `claude/*` (`vercel.json` khối `git.deploymentEnabled`, gói Hobby chỉ 100 deploy mỗi ngày, chuỗi PR xếp chồng dùng hết lượt): PR không còn check Vercel, chỉ chờ CI; merge xong không có deploy nào chạy theo. Giữ tắt tới khi ra mắt website (Linh không dùng preview: duyệt bằng trang duyệt artifact, ảnh CI, hoặc chạy `pnpm dev` trên máy theo README). Từ 22/12/2026 `main` cũng không tự deploy (Linh duyệt): 82 commit một ngày dùng gần hết lượt chung của mọi project. Một tác vụ lịch deploy `main` mỗi sáng, nên link "Code:" trong Figma tới component mới chậm nhất một ngày. Không tự bật lại, không deploy theo từng PR; cần gấp thì hỏi Linh.
 - Claude được tự merge và tự kiểm tra khi CI xanh.
 - Ảnh so (`test:visual`) đỏ: tìm nguyên nhân trước (xem ảnh diff trong log CI), không chạy lại CI cho tới khi xanh. Lệch có chủ đích thì lấy ảnh CI làm ảnh gốc (`pnpm test:visual:from-ci <PR>`) và cho Linh xem; lệch không chủ đích là lỗi cần sửa. (Chốt 13/12/2026 sau 3 lần CI sạch kể từ bản sửa blur.)

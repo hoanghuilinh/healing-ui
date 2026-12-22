@@ -4,11 +4,13 @@ import { readdirSync } from "node:fs"
 import { join } from "node:path"
 import type { Check } from "./lib/check/common.ts"
 import { check as grepRules } from "./lib/check/grep-rules.ts"
+import { check as registryDeps } from "./lib/check/registry-deps.ts"
 import { check as registryFiles } from "./lib/check/registry-files.ts"
+import { check as registryNames } from "./lib/check/registry-names.ts"
 import { check as reviewSpecs } from "./lib/check/review-specs.ts"
 
 const ROOT = process.cwd()
-const CHECKS: Check[] = [grepRules, registryFiles, reviewSpecs]
+const CHECKS: Check[] = [grepRules, registryDeps, registryFiles, registryNames, reviewSpecs]
 
 let failures = 0
 const report = (line: string) => {

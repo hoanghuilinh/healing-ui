@@ -1324,6 +1324,78 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Khoá"
   },
   {
+    "page": "Calendar",
+    "href": "/docs/components/calendar",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Calendar",
+    "href": "/docs/components/calendar",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Calendar",
+    "href": "/docs/components/calendar",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Calendar",
+    "href": "/docs/components/calendar",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Calendar",
+    "href": "/docs/components/calendar",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Calendar",
+    "href": "/docs/components/calendar",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Calendar",
+    "href": "/docs/components/calendar",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Calendar",
+    "href": "/docs/components/calendar",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Calendar",
+    "href": "/docs/components/calendar",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Calendar",
+    "href": "/docs/components/calendar",
+    "id": "single",
+    "title": "Một ngày"
+  },
+  {
+    "page": "Calendar",
+    "href": "/docs/components/calendar",
+    "id": "range",
+    "title": "Khoảng ngày, hai tháng"
+  },
+  {
+    "page": "Calendar",
+    "href": "/docs/components/calendar",
+    "id": "small",
+    "title": "Cỡ sm, ngày khoá"
+  },
+  {
     "page": "Card",
     "href": "/docs/components/card",
     "id": "installation",
@@ -2644,6 +2716,240 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Trên icon"
   },
   {
+    "page": "Date input",
+    "href": "/docs/components/date-input",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Date input",
+    "href": "/docs/components/date-input",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Date input",
+    "href": "/docs/components/date-input",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Date input",
+    "href": "/docs/components/date-input",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Date input",
+    "href": "/docs/components/date-input",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Date input",
+    "href": "/docs/components/date-input",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Date input",
+    "href": "/docs/components/date-input",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Date input",
+    "href": "/docs/components/date-input",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Date input",
+    "href": "/docs/components/date-input",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Date input",
+    "href": "/docs/components/date-input",
+    "id": "field",
+    "title": "Trong Field"
+  },
+  {
+    "page": "Date input",
+    "href": "/docs/components/date-input",
+    "id": "range",
+    "title": "Khoảng ngày"
+  },
+  {
+    "page": "Date input",
+    "href": "/docs/components/date-input",
+    "id": "sizes",
+    "title": "Cỡ"
+  },
+  {
+    "page": "Date input",
+    "href": "/docs/components/date-input",
+    "id": "states",
+    "title": "Trạng thái"
+  },
+  {
+    "page": "Date picker",
+    "href": "/docs/components/date-picker",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Date picker",
+    "href": "/docs/components/date-picker",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Date picker",
+    "href": "/docs/components/date-picker",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Date picker",
+    "href": "/docs/components/date-picker",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Date picker",
+    "href": "/docs/components/date-picker",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Date picker",
+    "href": "/docs/components/date-picker",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Date picker",
+    "href": "/docs/components/date-picker",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Date picker",
+    "href": "/docs/components/date-picker",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Date picker",
+    "href": "/docs/components/date-picker",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Date picker",
+    "href": "/docs/components/date-picker",
+    "id": "single",
+    "title": "Một ngày"
+  },
+  {
+    "page": "Date picker",
+    "href": "/docs/components/date-picker",
+    "id": "range",
+    "title": "Khoảng ngày"
+  },
+  {
+    "page": "Date picker",
+    "href": "/docs/components/date-picker",
+    "id": "modal",
+    "title": "Modal"
+  },
+  {
+    "page": "Date picker",
+    "href": "/docs/components/date-picker",
+    "id": "sheet",
+    "title": "Sheet"
+  },
+  {
+    "page": "Date picker",
+    "href": "/docs/components/date-picker",
+    "id": "sizes",
+    "title": "Cỡ"
+  },
+  {
+    "page": "Date picker",
+    "href": "/docs/components/date-picker",
+    "id": "disabled-days",
+    "title": "Ngày khoá"
+  },
+  {
+    "page": "Day planner",
+    "href": "/docs/components/day-planner",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Day planner",
+    "href": "/docs/components/day-planner",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Day planner",
+    "href": "/docs/components/day-planner",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Day planner",
+    "href": "/docs/components/day-planner",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Day planner",
+    "href": "/docs/components/day-planner",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Day planner",
+    "href": "/docs/components/day-planner",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Day planner",
+    "href": "/docs/components/day-planner",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Day planner",
+    "href": "/docs/components/day-planner",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Day planner",
+    "href": "/docs/components/day-planner",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Day planner",
+    "href": "/docs/components/day-planner",
+    "id": "default",
+    "title": "Mặc định"
+  },
+  {
+    "page": "Day planner",
+    "href": "/docs/components/day-planner",
+    "id": "close-events",
+    "title": "Sự kiện gần giờ nhau"
+  },
+  {
     "page": "Description list",
     "href": "/docs/components/description-list",
     "id": "installation",
@@ -2840,6 +3146,60 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "href": "/docs/components/dialog",
     "id": "no-close",
     "title": "Không có nút X"
+  },
+  {
+    "page": "Direction provider",
+    "href": "/docs/components/direction-provider",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Direction provider",
+    "href": "/docs/components/direction-provider",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Direction provider",
+    "href": "/docs/components/direction-provider",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Direction provider",
+    "href": "/docs/components/direction-provider",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Direction provider",
+    "href": "/docs/components/direction-provider",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Direction provider",
+    "href": "/docs/components/direction-provider",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Direction provider",
+    "href": "/docs/components/direction-provider",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Direction provider",
+    "href": "/docs/components/direction-provider",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Direction provider",
+    "href": "/docs/components/direction-provider",
+    "id": "rtl",
+    "title": "Phải sang trái"
   },
   {
     "page": "Dot",
@@ -3164,6 +3524,90 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "href": "/docs/components/empty-state",
     "id": "left",
     "title": "Canh trái trong thẻ"
+  },
+  {
+    "page": "Event calendar",
+    "href": "/docs/components/event-calendar",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Event calendar",
+    "href": "/docs/components/event-calendar",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Event calendar",
+    "href": "/docs/components/event-calendar",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Event calendar",
+    "href": "/docs/components/event-calendar",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Event calendar",
+    "href": "/docs/components/event-calendar",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Event calendar",
+    "href": "/docs/components/event-calendar",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Event calendar",
+    "href": "/docs/components/event-calendar",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Event calendar",
+    "href": "/docs/components/event-calendar",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Event calendar",
+    "href": "/docs/components/event-calendar",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Event calendar",
+    "href": "/docs/components/event-calendar",
+    "id": "month",
+    "title": "Month"
+  },
+  {
+    "page": "Event calendar",
+    "href": "/docs/components/event-calendar",
+    "id": "week",
+    "title": "Week"
+  },
+  {
+    "page": "Event calendar",
+    "href": "/docs/components/event-calendar",
+    "id": "day",
+    "title": "Day"
+  },
+  {
+    "page": "Event calendar",
+    "href": "/docs/components/event-calendar",
+    "id": "agenda",
+    "title": "Agenda"
+  },
+  {
+    "page": "Event calendar",
+    "href": "/docs/components/event-calendar",
+    "id": "week-start",
+    "title": "Tuần bắt đầu Chủ nhật"
   },
   {
     "page": "FAB",
@@ -3500,6 +3944,72 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "href": "/docs/components/file-upload",
     "id": "status",
     "title": "Trạng thái dòng tệp"
+  },
+  {
+    "page": "Gantt chart",
+    "href": "/docs/components/gantt-chart",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Gantt chart",
+    "href": "/docs/components/gantt-chart",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Gantt chart",
+    "href": "/docs/components/gantt-chart",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Gantt chart",
+    "href": "/docs/components/gantt-chart",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Gantt chart",
+    "href": "/docs/components/gantt-chart",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Gantt chart",
+    "href": "/docs/components/gantt-chart",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Gantt chart",
+    "href": "/docs/components/gantt-chart",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Gantt chart",
+    "href": "/docs/components/gantt-chart",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Gantt chart",
+    "href": "/docs/components/gantt-chart",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Gantt chart",
+    "href": "/docs/components/gantt-chart",
+    "id": "default",
+    "title": "Mặc định"
+  },
+  {
+    "page": "Gantt chart",
+    "href": "/docs/components/gantt-chart",
+    "id": "controlled",
+    "title": "Điều khiển nhóm mở"
   },
   {
     "page": "Hover card",
@@ -4480,6 +4990,72 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Vuốt dòng (swipe actions)"
   },
   {
+    "page": "Marker",
+    "href": "/docs/components/marker",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Marker",
+    "href": "/docs/components/marker",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Marker",
+    "href": "/docs/components/marker",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Marker",
+    "href": "/docs/components/marker",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Marker",
+    "href": "/docs/components/marker",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Marker",
+    "href": "/docs/components/marker",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Marker",
+    "href": "/docs/components/marker",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Marker",
+    "href": "/docs/components/marker",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Marker",
+    "href": "/docs/components/marker",
+    "id": "variants",
+    "title": "Biến thể"
+  },
+  {
+    "page": "Marker",
+    "href": "/docs/components/marker",
+    "id": "status",
+    "title": "Trạng thái đang chạy"
+  },
+  {
+    "page": "Marker",
+    "href": "/docs/components/marker",
+    "id": "link-button",
+    "title": "Link và nút"
+  },
+  {
     "page": "Menu",
     "href": "/docs/components/menu",
     "id": "installation",
@@ -4724,6 +5300,60 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "href": "/docs/components/message",
     "id": "links",
     "title": "Liên kết"
+  },
+  {
+    "page": "Message scroller",
+    "href": "/docs/components/message-scroller",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Message scroller",
+    "href": "/docs/components/message-scroller",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Message scroller",
+    "href": "/docs/components/message-scroller",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Message scroller",
+    "href": "/docs/components/message-scroller",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Message scroller",
+    "href": "/docs/components/message-scroller",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Message scroller",
+    "href": "/docs/components/message-scroller",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Message scroller",
+    "href": "/docs/components/message-scroller",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Message scroller",
+    "href": "/docs/components/message-scroller",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Message scroller",
+    "href": "/docs/components/message-scroller",
+    "id": "streaming",
+    "title": "Stream câu trả lời"
   },
   {
     "page": "Meter",
@@ -5996,6 +6626,72 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "href": "/docs/components/resizable",
     "id": "three",
     "title": "Ba vùng, không núm"
+  },
+  {
+    "page": "Resource schedule",
+    "href": "/docs/components/resource-schedule",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Resource schedule",
+    "href": "/docs/components/resource-schedule",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Resource schedule",
+    "href": "/docs/components/resource-schedule",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Resource schedule",
+    "href": "/docs/components/resource-schedule",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Resource schedule",
+    "href": "/docs/components/resource-schedule",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Resource schedule",
+    "href": "/docs/components/resource-schedule",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Resource schedule",
+    "href": "/docs/components/resource-schedule",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Resource schedule",
+    "href": "/docs/components/resource-schedule",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Resource schedule",
+    "href": "/docs/components/resource-schedule",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Resource schedule",
+    "href": "/docs/components/resource-schedule",
+    "id": "hours",
+    "title": "Theo giờ"
+  },
+  {
+    "page": "Resource schedule",
+    "href": "/docs/components/resource-schedule",
+    "id": "days",
+    "title": "Theo ngày"
   },
   {
     "page": "Scroll area",
@@ -7886,6 +8582,72 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "href": "/docs/components/time-slot",
     "id": "sizes",
     "title": "Size và trạng thái"
+  },
+  {
+    "page": "Time slot picker",
+    "href": "/docs/components/time-slot-picker",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Time slot picker",
+    "href": "/docs/components/time-slot-picker",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Time slot picker",
+    "href": "/docs/components/time-slot-picker",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Time slot picker",
+    "href": "/docs/components/time-slot-picker",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Time slot picker",
+    "href": "/docs/components/time-slot-picker",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Time slot picker",
+    "href": "/docs/components/time-slot-picker",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Time slot picker",
+    "href": "/docs/components/time-slot-picker",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Time slot picker",
+    "href": "/docs/components/time-slot-picker",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Time slot picker",
+    "href": "/docs/components/time-slot-picker",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Time slot picker",
+    "href": "/docs/components/time-slot-picker",
+    "id": "default",
+    "title": "Mặc định"
+  },
+  {
+    "page": "Time slot picker",
+    "href": "/docs/components/time-slot-picker",
+    "id": "booking",
+    "title": "Đặt hẹn"
   },
   {
     "page": "Timeline",

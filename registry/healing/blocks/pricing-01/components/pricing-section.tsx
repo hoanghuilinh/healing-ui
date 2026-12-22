@@ -1,5 +1,10 @@
 import * as React from "react"
-import { BoltIcon, CheckIcon, CrownIcon, LayersIcon } from "@healing-icons/react"
+import {
+  BoltIcon,
+  CheckIcon,
+  CrownIcon,
+  LayersIcon,
+} from "@healing-icons/react"
 
 import { cn } from "@/registry/healing/lib/utils"
 import { Button } from "@/registry/healing/ui/button"
@@ -14,15 +19,28 @@ import { FeaturedIcon } from "@/registry/healing/ui/featured-icon"
 // dấu tích fg-brand-primary, Text md text-tertiary cách 12) cách 16, đệm 32 32 40 (mobile 32 24 24).
 // Chân: nền bg-secondary, kẻ trên border-secondary, đệm 32 (mobile 24 24 32), nút xl tràn rộng.
 
-type Plan = { icon: React.ReactNode; name: string; price: string; note: string; features: string[]; href: string }
+export type Plan = {
+  icon: React.ReactNode
+  name: string
+  price: string
+  note: string
+  features: string[]
+  href: string
+}
 
-const PLANS: Plan[] = [
+export const PLANS: Plan[] = [
   {
     icon: <BoltIcon />,
     name: "Basic plan",
     price: "$10/mth",
     note: "Billed annually.",
-    features: ["Access to all basic features", "Basic reporting and analytics", "Up to 10 individual users", "20 GB individual data", "Basic chat and email support"],
+    features: [
+      "Access to all basic features",
+      "Basic reporting and analytics",
+      "Up to 10 individual users",
+      "20 GB individual data",
+      "Basic chat and email support",
+    ],
     href: "#basic",
   },
   {
@@ -30,7 +48,13 @@ const PLANS: Plan[] = [
     name: "Business plan",
     price: "$20/mth",
     note: "Billed annually.",
-    features: ["200+ integrations", "Advanced reporting and analytics", "Up to 20 individual users", "40 GB individual data", "Priority chat and email support"],
+    features: [
+      "200+ integrations",
+      "Advanced reporting and analytics",
+      "Up to 20 individual users",
+      "40 GB individual data",
+      "Priority chat and email support",
+    ],
     href: "#business",
   },
   {
@@ -38,10 +62,87 @@ const PLANS: Plan[] = [
     name: "Enterprise plan",
     price: "$40/mth",
     note: "Billed annually.",
-    features: ["Advanced custom fields", "Audit log and data history", "Unlimited individual users", "Unlimited individual data", "Personalized + priority service"],
+    features: [
+      "Advanced custom fields",
+      "Audit log and data history",
+      "Unlimited individual users",
+      "Unlimited individual data",
+      "Personalized + priority service",
+    ],
     href: "#enterprise",
   },
 ]
+
+export function PricingIconCards({
+  plans = PLANS,
+  className,
+}: {
+  plans?: Plan[]
+  className?: string
+}) {
+  return (
+    <ul
+      className={cn(
+        "grid gap-2xl tablet:grid-cols-2 tablet:gap-5xl desktop:grid-cols-3",
+        className
+      )}
+    >
+      {plans.map((plan) => (
+        <li
+          key={plan.name}
+          className="flex flex-col overflow-hidden rounded-2xl bg-primary shadow-lg ring-1 ring-(--color-border-secondary-alt)"
+        >
+          <div className="flex flex-col items-center gap-md px-4xl pt-4xl text-center tablet:px-5xl tablet:pt-5xl">
+            <div className="flex flex-col items-center gap-2xl">
+              <FeaturedIcon size="lg" color="brand" type="soft">
+                {plan.icon}
+              </FeaturedIcon>
+              <h3 className="text-xl font-semibold text-brand-secondary">
+                {plan.name}
+              </h3>
+            </div>
+            <p className="text-display-lg font-semibold text-primary">
+              {plan.price}
+            </p>
+            <p className="text-md text-tertiary">{plan.note}</p>
+          </div>
+          <ul
+            aria-label={`${plan.name} features`}
+            className="flex flex-1 flex-col gap-2xl px-4xl pt-5xl pb-4xl tablet:px-5xl tablet:pb-6xl"
+          >
+            {plan.features.map((feature) => (
+              <li
+                key={feature}
+                className="flex items-start gap-xl text-md text-tertiary"
+              >
+                <span
+                  aria-hidden
+                  className="flex size-6 shrink-0 items-center justify-center rounded-full bg-brand-primary text-fg-brand-primary"
+                >
+                  <CheckIcon className="size-4" />
+                </span>
+                {feature}
+              </li>
+            ))}
+          </ul>
+          <div className="bg-secondary px-4xl pt-4xl pb-5xl shadow-[inset_0_1px_0_var(--color-border-secondary)] tablet:p-5xl">
+            <Button
+              size="xl"
+              className="w-full"
+              render={<a href={plan.href} />}
+            >
+              Get started
+              <span className="sr-only">
+                {" "}
+                with the {plan.name.toLowerCase()}
+              </span>
+            </Button>
+          </div>
+        </li>
+      ))}
+    </ul>
+  )
+}
 
 type PricingSectionProps = React.ComponentProps<"section"> & {
   subheading?: React.ReactNode
@@ -59,49 +160,23 @@ export function PricingSection({
   ...props
 }: PricingSectionProps) {
   return (
-    <section className={cn("bg-primary py-8xl tablet:py-10xl", className)} {...props}>
+    <section
+      className={cn("bg-primary py-8xl tablet:py-10xl", className)}
+      {...props}
+    >
       <div className="mx-auto flex w-full max-w-[1280px] flex-col gap-7xl px-2xl tablet:gap-8xl tablet:px-3xl">
         <div className="flex max-w-[768px] flex-col gap-2xl tablet:gap-3xl">
           <div className="flex flex-col gap-xl">
-            <p className="text-sm font-semibold text-brand-secondary tablet:text-md">{subheading}</p>
-            <h2 className="text-display-md font-semibold text-primary">{title}</h2>
+            <p className="text-sm font-semibold text-brand-secondary tablet:text-md">
+              {subheading}
+            </p>
+            <h2 className="text-display-md font-semibold text-primary">
+              {title}
+            </h2>
           </div>
           <p className="text-lg text-tertiary tablet:text-xl">{description}</p>
         </div>
-        <ul className="grid gap-2xl tablet:grid-cols-2 tablet:gap-5xl desktop:grid-cols-3">
-          {plans.map((plan) => (
-            <li
-              key={plan.name}
-              className="flex flex-col overflow-hidden rounded-2xl bg-primary shadow-lg ring-1 ring-(--color-border-secondary-alt)"
-            >
-              <div className="flex flex-col items-center gap-md px-4xl pt-4xl text-center tablet:px-5xl tablet:pt-5xl">
-                <div className="flex flex-col items-center gap-2xl">
-                  <FeaturedIcon size="lg" color="brand" type="soft">
-                    {plan.icon}
-                  </FeaturedIcon>
-                  <h3 className="text-xl font-semibold text-brand-secondary">{plan.name}</h3>
-                </div>
-                <p className="text-display-lg font-semibold text-primary">{plan.price}</p>
-                <p className="text-md text-tertiary">{plan.note}</p>
-              </div>
-              <ul aria-label={`${plan.name} features`} className="flex flex-1 flex-col gap-2xl px-4xl pt-5xl pb-4xl tablet:px-5xl tablet:pb-6xl">
-                {plan.features.map((feature) => (
-                  <li key={feature} className="flex items-start gap-xl text-md text-tertiary">
-                    <span aria-hidden className="flex size-6 shrink-0 items-center justify-center rounded-full bg-brand-primary text-fg-brand-primary">
-                      <CheckIcon className="size-4" />
-                    </span>
-                    {feature}
-                  </li>
-                ))}
-              </ul>
-              <div className="bg-secondary px-4xl pt-4xl pb-5xl shadow-[inset_0_1px_0_var(--color-border-secondary)] tablet:p-5xl">
-                <Button size="xl" className="w-full" render={<a href={plan.href} />}>
-                  Get started<span className="sr-only"> with the {plan.name.toLowerCase()}</span>
-                </Button>
-              </div>
-            </li>
-          ))}
-        </ul>
+        <PricingIconCards plans={plans} />
       </div>
     </section>
   )

@@ -1,7 +1,7 @@
 import * as React from "react"
 
 import { cn } from "@/registry/healing/lib/utils"
-import { COMPANY_LOGOS, type CompanyLogo } from "@/registry/healing/blocks/social-proof-01/components/company-logos"
+import { COMPANY_LOGOS, type CompanyLogo } from "@/registry/healing/blocks/social-proof-01/components/company-logos-social-proof-01"
 
 // Block social-proof-01 (Figma Social proof section 1294:161217, type full-width): đệm trên dưới 96 (mobile 64), khung 1280
 // lề 20 (mobile 16). Câu dẫn Text md Medium giữa, cách dải logo 32. Logo (Figma Company logo style default) cao 40 (mobile 36),

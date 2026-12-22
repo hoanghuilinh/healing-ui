@@ -1334,6 +1334,50 @@
       ]
     },
     {
+      "id": "19085:3999",
+      "name": "Gantt chart",
+      "keywords": [
+        "biểu đồ gantt",
+        "kế hoạch dự án",
+        "tiến độ dự án",
+        "lộ trình",
+        "roadmap"
+      ]
+    },
+    {
+      "id": "19062:2215",
+      "name": "Resource schedule",
+      "keywords": [
+        "lịch tài nguyên",
+        "đặt phòng",
+        "phân ca",
+        "lịch nhóm",
+        "resource timeline"
+      ]
+    },
+    {
+      "id": "19064:3355",
+      "name": "Day planner",
+      "keywords": [
+        "kế hoạch ngày",
+        "lịch trong ngày",
+        "việc hôm nay",
+        "daily plan",
+        "timeline ngày"
+      ]
+    },
+    {
+      "id": "19064:1979",
+      "name": "Time slot picker",
+      "keywords": [
+        "chọn khung giờ",
+        "giờ trống",
+        "đặt hẹn",
+        "appointment picker",
+        "booking calendar"
+      ]
+    },
+    {
       "id": "18862:8404",
       "name": "Color swatch group",
       "keywords": [

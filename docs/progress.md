@@ -4,10 +4,11 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 
 ## Đang chạy
 
-- Đang gộp chuỗi PR: #118 đến #336 đã merge; #337 Block blog-post-04, 05 gộp main, chờ CI.
+- PR gộp `claude/gop-blocks-components`: chứa toàn bộ #338 đến #434 (block blog-post, faq, features, hero, contact, email template, navbar, careers, pricing; Calendar, Date picker, Event calendar, Gantt chart và các component lịch). Merge xong thì đóng các PR đó.
 
 ## Chuỗi đã xong
 
+- 17/12/2026: #337 Block blog-post-04, 05 Aligned.
 - 17/12/2026: #336 Block blog-post-02, 03 Aligned.
 - 17/12/2026: #335 Block blog-post-01 Aligned.
 - 17/12/2026: #334 Block blog-23, blog-24 Aligned.

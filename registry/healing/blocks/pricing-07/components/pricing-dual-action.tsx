@@ -14,7 +14,7 @@ import { Button } from "@/registry/healing/ui/button"
 // Semibold, dòng phụ cách 4; 5 dòng tích (Check item text line brand: vòng viền 24 fg-brand-primary, Text md text-tertiary cách 12)
 // cách 16.
 
-type Plan = {
+export type Plan = {
   name: string
   badge?: React.ReactNode
   price: string
@@ -25,14 +25,20 @@ type Plan = {
   salesHref: string
 }
 
-const PLANS: Plan[] = [
+export const PLANS: Plan[] = [
   {
     name: "Basic plan",
     badge: "Popular",
     price: "$10",
     description: "Basic features for up to 10 users.",
     intro: "Everything in Starter plus…",
-    features: ["Access to basic features", "Basic reporting and analytics", "Up to 10 individual users", "20 GB individual data", "Basic chat and email support"],
+    features: [
+      "Access to basic features",
+      "Basic reporting and analytics",
+      "Up to 10 individual users",
+      "20 GB individual data",
+      "Basic chat and email support",
+    ],
     href: "#basic",
     salesHref: "#sales",
   },
@@ -45,7 +51,13 @@ const PLANS: Plan[] = [
         Everything in <span className="font-semibold">Basic</span> plus….
       </>
     ),
-    features: ["200+ integrations", "Advanced reporting and analytics", "Up to 20 individual users", "40 GB individual data", "Priority chat and email support"],
+    features: [
+      "200+ integrations",
+      "Advanced reporting and analytics",
+      "Up to 20 individual users",
+      "40 GB individual data",
+      "Priority chat and email support",
+    ],
     href: "#business",
     salesHref: "#sales",
   },
@@ -58,11 +70,113 @@ const PLANS: Plan[] = [
         Everything in <span className="font-semibold">Business</span> plus….
       </>
     ),
-    features: ["Advanced custom fields", "Audit log and data history", "Unlimited individual users", "Unlimited individual data", "Personalized + priority service"],
+    features: [
+      "Advanced custom fields",
+      "Audit log and data history",
+      "Unlimited individual users",
+      "Unlimited individual data",
+      "Personalized + priority service",
+    ],
     href: "#enterprise",
     salesHref: "#sales",
   },
 ]
+
+export function PricingDualActionCards({
+  plans = PLANS,
+  className,
+}: {
+  plans?: Plan[]
+  className?: string
+}) {
+  return (
+    <ul
+      className={cn(
+        "grid gap-2xl tablet:grid-cols-2 tablet:gap-5xl desktop:grid-cols-3",
+        className
+      )}
+    >
+      {plans.map((plan) => (
+        <li
+          key={plan.name}
+          className="flex flex-col overflow-hidden rounded-2xl bg-primary shadow-lg ring-1 ring-(--color-border-secondary-alt)"
+        >
+          <div className="flex flex-col gap-5xl px-4xl pt-4xl pb-5xl shadow-[inset_0_-1px_0_var(--color-border-secondary)] tablet:p-5xl">
+            <div className="flex flex-col gap-2xl">
+              <div className="flex items-center justify-between gap-2xl">
+                <h3 className="text-lg font-semibold text-tertiary">
+                  {plan.name}
+                </h3>
+                {plan.badge ? (
+                  <Badge type="outline-pill" size="lg" color="brand">
+                    {plan.badge}
+                  </Badge>
+                ) : null}
+              </div>
+              <p className="flex items-end gap-xs">
+                <span className="text-display-2xl font-semibold text-primary tablet:text-display-xl">
+                  {plan.price}
+                </span>
+                <span className="text-md font-medium text-tertiary">
+                  per month
+                </span>
+              </p>
+              <p className="text-md text-tertiary">{plan.description}</p>
+            </div>
+            <div className="flex flex-col gap-xl">
+              <Button
+                size="xl"
+                className="w-full"
+                render={<a href={plan.href} />}
+              >
+                Get started
+                <span className="sr-only">
+                  {" "}
+                  with the {plan.name.toLowerCase()}
+                </span>
+              </Button>
+              <Button
+                size="xl"
+                hierarchy="secondary"
+                className="w-full"
+                render={<a href={plan.salesHref} />}
+              >
+                Chat to sales
+                <span className="sr-only">
+                  {" "}
+                  about the {plan.name.toLowerCase()}
+                </span>
+              </Button>
+            </div>
+          </div>
+          <div className="flex flex-1 flex-col gap-4xl px-4xl pt-5xl pb-6xl tablet:px-5xl">
+            <div className="flex flex-col gap-xs text-md">
+              <h4 className="font-semibold text-primary">FEATURES</h4>
+              <p className="text-tertiary">{plan.intro}</p>
+            </div>
+            <ul
+              aria-label={`${plan.name} features`}
+              className="flex flex-col gap-2xl"
+            >
+              {plan.features.map((feature) => (
+                <li
+                  key={feature}
+                  className="flex items-start gap-xl text-md text-tertiary"
+                >
+                  <CircleCheckIcon
+                    aria-hidden
+                    className="size-6 shrink-0 text-fg-brand-primary"
+                  />
+                  {feature}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </li>
+      ))}
+    </ul>
+  )
+}
 
 type PricingDualActionProps = Omit<React.ComponentProps<"section">, "title"> & {
   subheading?: React.ReactNode
@@ -80,63 +194,23 @@ export function PricingDualAction({
   ...props
 }: PricingDualActionProps) {
   return (
-    <section className={cn("bg-primary py-8xl tablet:py-10xl", className)} {...props}>
+    <section
+      className={cn("bg-primary py-8xl tablet:py-10xl", className)}
+      {...props}
+    >
       <div className="mx-auto flex w-full max-w-[1280px] flex-col gap-7xl px-2xl tablet:gap-8xl tablet:px-3xl">
         <div className="mx-auto flex max-w-[768px] flex-col gap-2xl text-center tablet:gap-3xl">
           <div className="flex flex-col gap-xl">
-            <p className="text-sm font-semibold text-brand-secondary tablet:text-md">{subheading}</p>
-            <h2 className="text-display-md font-semibold text-primary">{title}</h2>
+            <p className="text-sm font-semibold text-brand-secondary tablet:text-md">
+              {subheading}
+            </p>
+            <h2 className="text-display-md font-semibold text-primary">
+              {title}
+            </h2>
           </div>
           <p className="text-lg text-tertiary tablet:text-xl">{description}</p>
         </div>
-        <ul className="grid gap-2xl tablet:grid-cols-2 tablet:gap-5xl desktop:grid-cols-3">
-          {plans.map((plan) => (
-            <li
-              key={plan.name}
-              className="flex flex-col overflow-hidden rounded-2xl bg-primary shadow-lg ring-1 ring-(--color-border-secondary-alt)"
-            >
-              <div className="flex flex-col gap-5xl px-4xl pt-4xl pb-5xl shadow-[inset_0_-1px_0_var(--color-border-secondary)] tablet:p-5xl">
-                <div className="flex flex-col gap-2xl">
-                  <div className="flex items-center justify-between gap-2xl">
-                    <h3 className="text-lg font-semibold text-tertiary">{plan.name}</h3>
-                    {plan.badge ? (
-                      <Badge type="outline-pill" size="lg" color="brand">
-                        {plan.badge}
-                      </Badge>
-                    ) : null}
-                  </div>
-                  <p className="flex items-end gap-xs">
-                    <span className="text-display-2xl font-semibold text-primary tablet:text-display-xl">{plan.price}</span>
-                    <span className="text-md font-medium text-tertiary">per month</span>
-                  </p>
-                  <p className="text-md text-tertiary">{plan.description}</p>
-                </div>
-                <div className="flex flex-col gap-xl">
-                  <Button size="xl" className="w-full" render={<a href={plan.href} />}>
-                    Get started<span className="sr-only"> with the {plan.name.toLowerCase()}</span>
-                  </Button>
-                  <Button size="xl" hierarchy="secondary" className="w-full" render={<a href={plan.salesHref} />}>
-                    Chat to sales<span className="sr-only"> about the {plan.name.toLowerCase()}</span>
-                  </Button>
-                </div>
-              </div>
-              <div className="flex flex-1 flex-col gap-4xl px-4xl pt-5xl pb-6xl tablet:px-5xl">
-                <div className="flex flex-col gap-xs text-md">
-                  <h4 className="font-semibold text-primary">FEATURES</h4>
-                  <p className="text-tertiary">{plan.intro}</p>
-                </div>
-                <ul aria-label={`${plan.name} features`} className="flex flex-col gap-2xl">
-                  {plan.features.map((feature) => (
-                    <li key={feature} className="flex items-start gap-xl text-md text-tertiary">
-                      <CircleCheckIcon aria-hidden className="size-6 shrink-0 text-fg-brand-primary" />
-                      {feature}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </li>
-          ))}
-        </ul>
+        <PricingDualActionCards plans={plans} />
       </div>
     </section>
   )

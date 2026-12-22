@@ -43,3 +43,4 @@ Header navigation của Figma là cả thanh đầu trang (logo, mục, tìm ki�
 Claude tự duyệt theo A13. Trang so Figma và code: Nav button https://claude.ai/artifact/99kyrv3WCt5JesxaCN5qwq; nút header website https://claude.ai/artifact/LsWzLKAneK4qRNXnSwKdNf; Nav menu item https://claude.ai/artifact/XGX8aNVednu949N8twf1Kb
 - Sửa: chữ của mục ngang đệm 2 mỗi bên (Figma Text padding, slot navigation-menu-label); mũi tên kiểu app 16 (trước 20); thẻ trong panel icon đậm fg-quaternary-hover khi hover, focus, active.
 - Khớp: cao, nền current, hover, focus; thẻ panel đệm 12, icon 20.
+- Thêm 21/12/2026 (không phá API): prop `anchor`, `collisionPadding`, `popupClassName` cho NavigationMenu, để panel neo vào cả header và rộng bằng màn hình (Figma Full-width header navigation, block navbar-11 đến 20).

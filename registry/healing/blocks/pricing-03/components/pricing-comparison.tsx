@@ -32,8 +32,8 @@ type Plan = {
   salesHref: string
 }
 
-type Feature = { label: string; hint: string; values: Value[] }
-type FeatureGroup = { title: string; features: Feature[] }
+export type Feature = { label: string; hint: string; values: Value[] }
+export type FeatureGroup = { title: string; features: Feature[] }
 
 const PLANS: Plan[] = [
   {
@@ -63,7 +63,7 @@ const PLANS: Plan[] = [
   },
 ]
 
-const GROUPS: FeatureGroup[] = [
+export const GROUPS: FeatureGroup[] = [
   {
     title: "Overview",
     features: [
@@ -104,7 +104,7 @@ const BILLING: { value: Billing; label: string }[] = [
   { value: "annual", label: "Annual billing" },
 ]
 
-function Cell({ value }: { value: Value }) {
+export function Cell({ value }: { value: Value }) {
   if (value === true)
     return (
       <>
@@ -122,7 +122,7 @@ function Cell({ value }: { value: Value }) {
   return <span className="text-sm text-tertiary">{value}</span>
 }
 
-function GroupTitle({ children }: { children: React.ReactNode }) {
+export function GroupTitle({ children }: { children: React.ReactNode }) {
   return (
     <span className="flex items-center gap-xs text-sm font-semibold text-primary">
       <span aria-hidden className="flex size-6 shrink-0 items-center justify-center rounded-full bg-utility-brand-100 text-utility-brand-600">

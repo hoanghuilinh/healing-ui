@@ -13,6 +13,7 @@ import { SocialLogo } from "@/registry/healing/ui/social-button"
 // chức danh Text md màu brand, giới thiệu Text md cách 8; logo mạng xã hội 20 xám cách 16, cách phần chữ 16.
 // Logo LinkedIn chưa có trong social-logos.ts (Social button chưa có LinkedIn) nên vẽ tại đây bằng đường SVG xuất từ Figma
 // Social icon platform=linkedin grayscale=true, một màu currentColor.
+// Tiểu sử mẫu dùng tên công ty hư cấu (Figma ghi tên công ty thật, FB-99).
 
 type Social = "x" | "linkedin" | "dribbble"
 
@@ -26,12 +27,12 @@ const SOCIAL_LABEL: Record<Social, string> = { x: "X", linkedin: "LinkedIn", dri
 const ALL_SOCIALS = { x: "#", linkedin: "#", dribbble: "#" }
 
 const MEMBERS: TeamMember[] = [
-  { name: "Amélie Laurent", role: "Founder & CEO", bio: "Former co-founder of Opendoor. Early staff at Spotify and Clearbit.", initials: "AL", socials: ALL_SOCIALS },
-  { name: "Nikolas Gibbons", role: "Engineering Manager", bio: "Lead engineering teams at Figma, Pitch, and Protocol Labs.", initials: "NG", socials: ALL_SOCIALS },
-  { name: "Sienna Hewitt", role: "Product Manager", bio: "Former PM for Linear, Lambda School, and On Deck.", initials: "SH", socials: ALL_SOCIALS },
-  { name: "Lily-Rose Chedjou", role: "Frontend Developer", bio: "Former frontend dev for Linear, Coinbase, and Postscript.", initials: "LC", socials: ALL_SOCIALS },
-  { name: "Zahra Christensen", role: "Backend Developer", bio: "Lead backend dev at Clearbit. Former Clearbit and Loom.", initials: "ZC", socials: ALL_SOCIALS },
-  { name: "Caitlyn King", role: "Product Designer", bio: "Founding design team at Figma. Former Pleo, Stripe, and Tile.", initials: "CK", socials: ALL_SOCIALS },
+  { name: "Amélie Laurent", role: "Founder & CEO", bio: "Former co-founder of Hourglass. Early staff at Layers and Catalog.", initials: "AL", socials: ALL_SOCIALS },
+  { name: "Nikolas Gibbons", role: "Engineering Manager", bio: "Lead engineering teams at Sisyphus, Quotient, and Capsule.", initials: "NG", socials: ALL_SOCIALS },
+  { name: "Sienna Hewitt", role: "Product Manager", bio: "Former PM for Layers, Warpspeed, and Command+R.", initials: "SH", socials: ALL_SOCIALS },
+  { name: "Lily-Rose Chedjou", role: "Frontend Developer", bio: "Former frontend dev for Catalog, GlobalBank, and Railspeed.", initials: "LC", socials: ALL_SOCIALS },
+  { name: "Zahra Christensen", role: "Backend Developer", bio: "Lead backend dev at Quotient. Former Capsule and Goodwell.", initials: "ZC", socials: ALL_SOCIALS },
+  { name: "Caitlyn King", role: "Product Designer", bio: "Founding design team at Layers. Former Ikigai Labs and Hourglass.", initials: "CK", socials: ALL_SOCIALS },
 ]
 
 function SocialIcon({ social }: { social: Social }) {

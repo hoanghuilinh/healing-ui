@@ -15,7 +15,11 @@ import {
 
 import { cn } from "@/registry/healing/lib/utils"
 import { Button } from "@/registry/healing/ui/button"
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/registry/healing/ui/collapsible"
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from "@/registry/healing/ui/collapsible"
 import { Link } from "@/registry/healing/ui/link"
 import {
   NavigationMenu,
@@ -32,22 +36,72 @@ import {
 // 40 (icon 24) mở khung menu ngay dưới header: danh sách mục cao 44 (mục có menu con là Collapsible), đệm trên dưới 20, viền
 // dưới; chân khung đệm 24 16: hai cột link sm gray cách 24, link cách 12; hai nút md rộng đầy cách 12 (Sign up lên trên), cách 32.
 // Nút menu là disclosure (aria-expanded, aria-controls); Esc đóng khung và trả focus về nút.
+// fullWidth (Full-width header navigation, navbar-11 đến 20): panel neo vào cả header, rộng bằng màn hình, sát đáy thanh,
+// không bo góc, không viền, bóng lg (floating: panel tự vẽ thẻ 1240 bo 16 cách thanh 12). Mobile: panel nằm thẳng trong danh
+// sách (không bọc thẻ viền).
 // Logo: logomark tạm (khối brand có AsteriskIcon) và chữ, như footer-01, tới khi có component Logo.
 
-type NavLeaf = { title: string; description: string; href: string; icon: React.ReactNode }
-type NavEntry = { label: string; href?: string; items?: NavLeaf[] }
+type NavLeaf = {
+  title: string
+  description: string
+  href: string
+  icon: React.ReactNode
+}
+type NavEntry = {
+  label: string
+  href?: string
+  items?: NavLeaf[]
+  /** Panel tự dựng thay cho danh sách items (navbar-02 đến 10): mobile=false trong menu thả xuống, true trong khung menu mobile. */
+  panel?: (mobile: boolean) => React.ReactNode
+}
 
 const RESOURCES: NavLeaf[] = [
-  { title: "Blogs", description: "The latest industry news and guides curated by our expert team.", href: "#blog", icon: <BookIcon /> },
-  { title: "Customer stories", description: "Learn how our customers are using Healing UI to 10x their growth.", href: "#stories", icon: <Sparkle2Icon /> },
-  { title: "Video tutorials", description: "Get up and running on our newest features and in-depth guides.", href: "#videos", icon: <CirclePlayIcon /> },
-  { title: "Documentation", description: "In-depth articles on our tools and technologies to empower teams.", href: "#docs", icon: <SquareCodeIcon /> },
-  { title: "Help and support", description: "Need help with something? Our expert team is here to help 24/7.", href: "#support", icon: <LifeRingIcon /> },
+  {
+    title: "Blogs",
+    description:
+      "The latest industry news and guides curated by our expert team.",
+    href: "#blog",
+    icon: <BookIcon />,
+  },
+  {
+    title: "Customer stories",
+    description:
+      "Learn how our customers are using Healing UI to 10x their growth.",
+    href: "#stories",
+    icon: <Sparkle2Icon />,
+  },
+  {
+    title: "Video tutorials",
+    description:
+      "Get up and running on our newest features and in-depth guides.",
+    href: "#videos",
+    icon: <CirclePlayIcon />,
+  },
+  {
+    title: "Documentation",
+    description:
+      "In-depth articles on our tools and technologies to empower teams.",
+    href: "#docs",
+    icon: <SquareCodeIcon />,
+  },
+  {
+    title: "Help and support",
+    description:
+      "Need help with something? Our expert team is here to help 24/7.",
+    href: "#support",
+    icon: <LifeRingIcon />,
+  },
 ]
 
 const NAV: NavEntry[] = [
-  { label: "Products", items: RESOURCES.map((r) => ({ ...r, href: `${r.href}-products` })) },
-  { label: "Services", items: RESOURCES.map((r) => ({ ...r, href: `${r.href}-services` })) },
+  {
+    label: "Products",
+    items: RESOURCES.map((r) => ({ ...r, href: `${r.href}-products` })),
+  },
+  {
+    label: "Services",
+    items: RESOURCES.map((r) => ({ ...r, href: `${r.href}-services` })),
+  },
   { label: "Pricing", href: "#pricing" },
   { label: "Resources", items: RESOURCES },
   { label: "About", href: "#about" },
@@ -60,8 +114,14 @@ const FOOTER_LINKS = [
 
 function Logo() {
   return (
-    <a href="#home" className="flex w-fit shrink-0 items-center gap-md rounded-xs outline-none focus-visible:shadow-focus-ring">
-      <span aria-hidden className="flex size-7 items-center justify-center rounded-md bg-brand-solid text-fg-white">
+    <a
+      href="#home"
+      className="flex w-fit shrink-0 items-center gap-md rounded-xs outline-none focus-visible:shadow-focus-ring"
+    >
+      <span
+        aria-hidden
+        className="flex size-7 items-center justify-center rounded-md bg-brand-solid text-fg-white"
+      >
         <AsteriskIcon className="size-[18px]" />
       </span>
       <span className="text-lg font-semibold text-primary">Healing UI</span>
@@ -69,10 +129,28 @@ function Logo() {
   )
 }
 
-type SiteHeaderProps = React.ComponentProps<"header"> & { nav?: NavEntry[] }
+type SiteHeaderProps = React.ComponentProps<"header"> & {
+  nav?: NavEntry[]
+  /** Figma floating-*: thanh nổi bo góc có viền, cách đỉnh 12 (desktop cao 76, mobile 64). */
+  floating?: boolean
+  /** Vị trí panel so với mục: start (simple) hoặc center (các type có panel tự dựng). */
+  align?: "start" | "center"
+  /** Figma Full-width header navigation: panel rộng bằng header (panel tự đặt bề rộng nội dung 1280). */
+  fullWidth?: boolean
+}
 
-export function SiteHeader({ nav = NAV, className, ...props }: SiteHeaderProps) {
+export type { NavEntry, NavLeaf }
+
+export function SiteHeader({
+  nav = NAV,
+  floating = false,
+  align = "start",
+  fullWidth = false,
+  className,
+  ...props
+}: SiteHeaderProps) {
   const [open, setOpen] = React.useState(false)
+  const headerRef = React.useRef<HTMLElement>(null)
   const menuId = React.useId()
   const buttonRef = React.useRef<HTMLButtonElement>(null)
 
@@ -89,27 +167,79 @@ export function SiteHeader({ nav = NAV, className, ...props }: SiteHeaderProps) 
   }, [open])
 
   return (
-    <header data-slot="site-header" className={cn("relative z-10 bg-primary", className)} {...props}>
-      <div className="mx-auto flex h-16 max-w-[1280px] items-center justify-between ps-2xl pe-xl desktop:h-[72px] desktop:gap-2xl desktop:px-3xl">
+    <header
+      ref={headerRef}
+      data-slot="site-header"
+      className={cn(
+        "relative z-10 bg-primary",
+        floating && "py-xl desktop:bg-transparent desktop:pb-0",
+        className
+      )}
+      {...props}
+    >
+      <div
+        className={cn(
+          "mx-auto flex max-w-[1280px] items-center justify-between",
+          floating
+            ? "h-10 ps-2xl pe-xl desktop:h-16 desktop:w-[calc(100%-2.5rem)] desktop:max-w-[1240px] desktop:gap-2xl desktop:rounded-[22px] desktop:border desktop:border-secondary desktop:bg-primary desktop:py-xl desktop:ps-2xl desktop:pe-xl desktop:shadow-xs"
+            : "h-16 ps-2xl pe-xl desktop:h-[72px] desktop:gap-2xl desktop:px-3xl"
+        )}
+      >
         <div className="flex items-center gap-3xl">
           <Logo />
-          <NavigationMenu variant="website" aria-label="Main" className="hidden desktop:flex">
+          <NavigationMenu
+            variant="website"
+            align={fullWidth ? "start" : align}
+            {...(fullWidth && {
+              anchor: headerRef,
+              sideOffset: 0,
+              collisionPadding: 0,
+              popupClassName: floating
+                ? "rounded-none border-0 bg-transparent shadow-none"
+                : "rounded-none border-0 shadow-lg",
+            })}
+            aria-label="Main"
+            className="hidden desktop:flex"
+          >
             <NavigationMenuList>
               {nav.map((entry) => (
                 <NavigationMenuItem key={entry.label}>
-                  {entry.items ? (
+                  {entry.panel ? (
                     <>
-                      <NavigationMenuTrigger>{entry.label}</NavigationMenuTrigger>
+                      <NavigationMenuTrigger>
+                        {entry.label}
+                      </NavigationMenuTrigger>
+                      <NavigationMenuContent
+                        className={cn(
+                          "gap-0 p-0",
+                          fullWidth && "w-(--anchor-width) max-w-[none]"
+                        )}
+                      >
+                        {entry.panel(false)}
+                      </NavigationMenuContent>
+                    </>
+                  ) : entry.items ? (
+                    <>
+                      <NavigationMenuTrigger>
+                        {entry.label}
+                      </NavigationMenuTrigger>
                       <NavigationMenuContent>
                         {entry.items.map((leaf) => (
-                          <NavigationMenuLink key={leaf.href} href={leaf.href} icon={leaf.icon} description={leaf.description}>
+                          <NavigationMenuLink
+                            key={leaf.href}
+                            href={leaf.href}
+                            icon={leaf.icon}
+                            description={leaf.description}
+                          >
                             {leaf.title}
                           </NavigationMenuLink>
                         ))}
                       </NavigationMenuContent>
                     </>
                   ) : (
-                    <NavigationMenuLink href={entry.href}>{entry.label}</NavigationMenuLink>
+                    <NavigationMenuLink href={entry.href}>
+                      {entry.label}
+                    </NavigationMenuLink>
                   )}
                 </NavigationMenuItem>
               ))}
@@ -131,9 +261,13 @@ export function SiteHeader({ nav = NAV, className, ...props }: SiteHeaderProps) 
           aria-expanded={open}
           aria-controls={menuId}
           onClick={() => setOpen((v) => !v)}
-          className="flex size-10 items-center justify-center rounded-md text-fg-secondary outline-none transition-colors hover:bg-primary-hover hover:text-fg-secondary-hover focus-visible:shadow-focus-ring desktop:hidden"
+          className="flex size-10 items-center justify-center rounded-md text-fg-secondary transition-colors outline-none hover:bg-primary-hover hover:text-fg-secondary-hover focus-visible:shadow-focus-ring desktop:hidden"
         >
-          {open ? <XmarkIcon aria-hidden className="size-6" /> : <MenuIcon aria-hidden className="size-6" />}
+          {open ? (
+            <XmarkIcon aria-hidden className="size-6" />
+          ) : (
+            <MenuIcon aria-hidden className="size-6" />
+          )}
         </button>
       </div>
       <div
@@ -141,11 +275,14 @@ export function SiteHeader({ nav = NAV, className, ...props }: SiteHeaderProps) 
         hidden={!open}
         className="absolute inset-x-0 top-full max-h-[calc(100dvh-4rem)] overflow-y-auto bg-primary shadow-lg desktop:hidden"
       >
-        <nav aria-label="Main" className="py-3xl shadow-[inset_0_-1px_0_var(--color-border-secondary)]">
+        <nav
+          aria-label="Main"
+          className="py-3xl shadow-[inset_0_-1px_0_var(--color-border-secondary)]"
+        >
           <ul className="flex flex-col gap-xxs">
             {nav.map((entry) => (
               <li key={entry.label}>
-                {entry.items ? (
+                {entry.items || entry.panel ? (
                   <Collapsible>
                     <CollapsibleTrigger className="group/sub flex w-full items-center justify-between gap-xl px-2xl py-xl text-sm font-semibold text-primary outline-none hover:bg-primary-hover focus-visible:shadow-focus-ring">
                       {entry.label}
@@ -155,22 +292,34 @@ export function SiteHeader({ nav = NAV, className, ...props }: SiteHeaderProps) 
                       />
                     </CollapsibleTrigger>
                     <CollapsibleContent>
-                      <ul className="flex flex-col gap-xxs px-xl py-xs">
-                        {entry.items.map((leaf) => (
-                          <li key={leaf.href}>
-                            <a
-                              href={leaf.href}
-                              className="flex items-start gap-xl rounded-md p-xl text-sm outline-none hover:bg-primary-hover focus-visible:shadow-focus-ring [&>svg]:size-5 [&>svg]:shrink-0 [&>svg]:text-fg-quaternary"
-                            >
-                              {leaf.icon}
-                              <span className="flex min-w-0 flex-col gap-xs">
-                                <span className="font-semibold text-primary">{leaf.title}</span>
-                                <span className="text-tertiary">{leaf.description}</span>
-                              </span>
-                            </a>
-                          </li>
-                        ))}
-                      </ul>
+                      {entry.panel && fullWidth ? (
+                        entry.panel(true)
+                      ) : entry.panel ? (
+                        <div className="mx-xl mb-xl overflow-hidden rounded-xl border border-secondary bg-primary">
+                          {entry.panel(true)}
+                        </div>
+                      ) : (
+                        <ul className="flex flex-col gap-xxs px-xl py-xs">
+                          {(entry.items ?? []).map((leaf) => (
+                            <li key={leaf.href}>
+                              <a
+                                href={leaf.href}
+                                className="flex items-start gap-xl rounded-md p-xl text-sm outline-none hover:bg-primary-hover focus-visible:shadow-focus-ring [&>svg]:size-5 [&>svg]:shrink-0 [&>svg]:text-fg-quaternary"
+                              >
+                                {leaf.icon}
+                                <span className="flex min-w-0 flex-col gap-xs">
+                                  <span className="font-semibold text-primary">
+                                    {leaf.title}
+                                  </span>
+                                  <span className="text-tertiary">
+                                    {leaf.description}
+                                  </span>
+                                </span>
+                              </a>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
                     </CollapsibleContent>
                   </Collapsible>
                 ) : (
@@ -191,7 +340,11 @@ export function SiteHeader({ nav = NAV, className, ...props }: SiteHeaderProps) 
               <ul key={i} className="flex flex-col gap-xl">
                 {col.map((label) => (
                   <li key={label} className="flex">
-                    <Link href={`#${label.toLowerCase().replace(/\s+/g, "-")}`} size="sm" hierarchy="gray">
+                    <Link
+                      href={`#${label.toLowerCase().replace(/\s+/g, "-")}`}
+                      size="sm"
+                      hierarchy="gray"
+                    >
                       {label}
                     </Link>
                   </li>
@@ -203,7 +356,11 @@ export function SiteHeader({ nav = NAV, className, ...props }: SiteHeaderProps) 
             <Button size="md" render={<a href="#signup" />}>
               Sign up
             </Button>
-            <Button size="md" hierarchy="secondary" render={<a href="#login" />}>
+            <Button
+              size="md"
+              hierarchy="secondary"
+              render={<a href="#login" />}
+            >
               Log in
             </Button>
           </div>

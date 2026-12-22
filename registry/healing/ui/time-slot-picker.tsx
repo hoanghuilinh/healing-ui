@@ -1,0 +1,275 @@
+"use client"
+
+import * as React from "react"
+
+import { cn } from "@/registry/healing/lib/utils"
+import { TimeSlot, TimeSlotGroup } from "@/registry/healing/ui/time-slot"
+
+// Figma Time slot picker 19064:1979 (breakpoint desktop, mobile), dùng Time slot 19059:58, .Time slot group 19061:1446
+// và .Calendar column header. Bảng ánh xạ: docs/mapping/time-slot-picker.md.
+// Desktop (từ 1024): mỗi ngày một cột (.Time slot group type=column) rộng đều, khe 12.
+// Mobile: dải 7 ngày của tuần (chấm brand = còn giờ trống), dưới là các buổi Morning, Afternoon, Evening (type=wrap).
+// Một lựa chọn trên cả picker: mỗi nhóm là radiogroup riêng, value của nhóm khác để trống.
+
+type TimeSlotPickerSlot = {
+  start: Date
+  /** Đã kín: vẫn hiện, không chọn được (Figma state=disabled). */
+  disabled?: boolean
+}
+
+type TimeSlotPickerProps = {
+  slots: readonly TimeSlotPickerSlot[]
+  /** Giờ đang chọn (start của slot). */
+  value?: Date | null
+  defaultValue?: Date | null
+  onValueChange?: (value: Date) => void
+  /** Ngày đang xem ở mobile (dải tuần). Mặc định ngày của value hoặc ngày đầu còn giờ. */
+  day?: Date
+  defaultDay?: Date
+  onDayChange?: (day: Date) => void
+  /** Số cột ngày ở desktop (Figma 5). */
+  columns?: number
+  today?: Date
+  locale?: string
+  /** 1 Thứ hai (mặc định) · 0 Chủ nhật, cho dải tuần mobile. */
+  weekStartsOn?: 0 | 1
+  /** Kích thước ô: xs 32 (mặc định, như Figma) · 2xs 28. */
+  size?: "2xs" | "xs"
+  className?: string
+}
+
+const startOfDay = (d: Date) =>
+  new Date(d.getFullYear(), d.getMonth(), d.getDate())
+const addDays = (d: Date, n: number) =>
+  new Date(d.getFullYear(), d.getMonth(), d.getDate() + n)
+const dayKey = (d: Date) => d.toDateString()
+const slotKey = (d: Date) => String(d.getTime())
+
+const PERIODS = [
+  { label: "Morning", from: 0, to: 12 },
+  { label: "Afternoon", from: 12, to: 17 },
+  { label: "Evening", from: 17, to: 24 },
+] as const
+
+function useWide() {
+  return React.useSyncExternalStore(
+    (cb) => {
+      const mq = window.matchMedia("(min-width: 1024px)")
+      mq.addEventListener("change", cb)
+      return () => mq.removeEventListener("change", cb)
+    },
+    () => window.matchMedia("(min-width: 1024px)").matches,
+    () => true
+  )
+}
+
+/** Chọn khung giờ đặt hẹn: cột theo ngày ở desktop, dải tuần và các buổi ở mobile. */
+function TimeSlotPicker({
+  slots,
+  value: valueProp,
+  defaultValue = null,
+  onValueChange,
+  day: dayProp,
+  defaultDay,
+  onDayChange,
+  columns = 5,
+  today: todayProp,
+  locale = "en-US",
+  weekStartsOn = 1,
+  size = "xs",
+  className,
+}: TimeSlotPickerProps) {
+  const wide = useWide()
+  const today = React.useMemo(
+    () => startOfDay(todayProp ?? new Date()),
+    [todayProp]
+  )
+  const [valueInner, setValueInner] = React.useState(defaultValue)
+  const value = valueProp === undefined ? valueInner : valueProp
+  const select = (d: Date) => {
+    if (valueProp === undefined) setValueInner(d)
+    onValueChange?.(d)
+  }
+
+  const fmt = React.useMemo(
+    () => ({
+      weekday: new Intl.DateTimeFormat(locale, { weekday: "short" }),
+      full: new Intl.DateTimeFormat(locale, {
+        weekday: "long",
+        month: "long",
+        day: "numeric",
+      }),
+      time: new Intl.DateTimeFormat(locale, {
+        hour: "numeric",
+        minute: "2-digit",
+      }),
+    }),
+    [locale]
+  )
+
+  // Slot theo ngày, theo giờ.
+  const byDay = React.useMemo(() => {
+    const map = new Map<string, TimeSlotPickerSlot[]>()
+    for (const s of [...slots].sort(
+      (a, b) => a.start.getTime() - b.start.getTime()
+    )) {
+      const k = dayKey(s.start)
+      map.set(k, [...(map.get(k) ?? []), s])
+    }
+    return map
+  }, [slots])
+  const days = [...byDay.values()].map((l) => startOfDay(l[0].start))
+  const findSlot = (key: string) =>
+    slots.find((s) => slotKey(s.start) === key)?.start
+
+  const firstOpen =
+    days.find((d) => byDay.get(dayKey(d))!.some((s) => !s.disabled)) ?? today
+  const [dayInner, setDayInner] = React.useState(() =>
+    startOfDay(defaultDay ?? value ?? firstOpen)
+  )
+  const day = dayProp ? startOfDay(dayProp) : dayInner
+  const setDay = (d: Date) => {
+    if (dayProp === undefined) setDayInner(d)
+    onDayChange?.(d)
+  }
+
+  const group = (
+    key: string,
+    list: readonly TimeSlotPickerSlot[],
+    props: Pick<React.ComponentProps<typeof TimeSlotGroup>, "type" | "label">
+  ) => {
+    const selected = list.find(
+      (s) => value && s.start.getTime() === value.getTime()
+    )
+    return (
+      <TimeSlotGroup
+        key={key}
+        size={size}
+        value={selected ? slotKey(selected.start) : null}
+        onValueChange={(v) => {
+          const d = findSlot(String(v))
+          if (d) select(d)
+        }}
+        {...props}
+      >
+        {list.map((s) => (
+          <TimeSlot
+            key={slotKey(s.start)}
+            value={slotKey(s.start)}
+            disabled={s.disabled}
+          >
+            {fmt.time.format(s.start)}
+          </TimeSlot>
+        ))}
+      </TimeSlotGroup>
+    )
+  }
+
+  const dateBadge = (d: Date, selected = false) => (
+    <span
+      className={cn(
+        "flex size-6 items-center justify-center rounded-full text-xs font-semibold text-secondary",
+        d.getTime() === today.getTime() && "bg-secondary",
+        selected && "bg-brand-solid text-on-brand-solid"
+      )}
+    >
+      {d.getDate()}
+    </span>
+  )
+
+  if (wide) {
+    const shown = days.slice(0, columns)
+    return (
+      <div
+        data-slot="time-slot-picker"
+        className={cn("grid gap-xl", className)}
+        style={{
+          gridTemplateColumns: `repeat(${Math.max(shown.length, 1)}, minmax(0, 1fr))`,
+        }}
+      >
+        {shown.map((d) =>
+          group(dayKey(d), byDay.get(dayKey(d))!, {
+            type: "column",
+            label: (
+              <span className="flex h-10 items-center justify-center gap-xs p-md shadow-[inset_0_-1px_0_var(--color-border-secondary)]">
+                <span
+                  aria-hidden
+                  className="text-xs font-medium text-quaternary"
+                >
+                  {fmt.weekday.format(d)}
+                </span>
+                <span aria-hidden>{dateBadge(d)}</span>
+                <span className="sr-only">{fmt.full.format(d)}</span>
+              </span>
+            ),
+          })
+        )}
+      </div>
+    )
+  }
+
+  // Mobile: dải tuần chứa ngày đang xem.
+  const weekStart = addDays(day, -((day.getDay() - weekStartsOn + 7) % 7))
+  const week = Array.from({ length: 7 }, (_, i) => addDays(weekStart, i))
+  const dayList = byDay.get(dayKey(day)) ?? []
+  return (
+    <div
+      data-slot="time-slot-picker"
+      className={cn("flex flex-col gap-2xl", className)}
+    >
+      <div className="grid grid-cols-7">
+        {week.map((d, i) => {
+          const open = (byDay.get(dayKey(d)) ?? []).some((s) => !s.disabled)
+          const selected = d.getTime() === day.getTime()
+          return (
+            <button
+              key={dayKey(d)}
+              type="button"
+              aria-pressed={selected}
+              aria-current={
+                d.getTime() === today.getTime() ? "date" : undefined
+              }
+              onClick={() => setDay(d)}
+              className={cn(
+                "flex min-w-0 cursor-pointer flex-col items-center gap-sm p-md outline-none",
+                "shadow-[inset_0_-1px_0_var(--color-border-secondary)] hover:bg-primary-hover focus-visible:shadow-focus-ring",
+                i < 6 && "border-r border-secondary"
+              )}
+            >
+              <span className="text-xs font-medium text-quaternary">
+                {fmt.weekday.format(d)}
+              </span>
+              {dateBadge(d, selected)}
+              <span
+                aria-hidden
+                className={cn(
+                  "size-1 rounded-full",
+                  open ? "bg-fg-brand-primary" : "bg-transparent"
+                )}
+              />
+              <span className="sr-only">
+                {fmt.full.format(d)}
+                {open ? ", slots available" : ""}
+              </span>
+            </button>
+          )
+        })}
+      </div>
+      {dayList.length ? (
+        PERIODS.map((p) => {
+          const list = dayList.filter(
+            (s) => s.start.getHours() >= p.from && s.start.getHours() < p.to
+          )
+          return list.length
+            ? group(p.label, list, { type: "wrap", label: p.label })
+            : null
+        })
+      ) : (
+        <p className="text-sm text-tertiary">No times available</p>
+      )}
+    </div>
+  )
+}
+
+export { TimeSlotPicker }
+export type { TimeSlotPickerProps, TimeSlotPickerSlot }

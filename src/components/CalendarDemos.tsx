@@ -1,0 +1,56 @@
+"use client"
+
+import * as React from "react"
+
+import { Calendar, type DateRange } from "@/registry/healing/ui/calendar"
+
+// Ngày mẫu như Figma: tháng 10/2026, hôm nay 30 (cố định để ảnh so không đổi theo ngày chạy).
+const TODAY = new Date(2026, 9, 30)
+
+export function CalendarSingleDemo() {
+  const [date, setDate] = React.useState<Date | undefined>(new Date(2026, 9, 8))
+  return (
+    <div className="flex flex-col gap-xl">
+      <Calendar selected={date} onSelect={setDate} today={TODAY} />
+      <p className="text-sm text-tertiary" aria-live="polite">
+        Đã chọn: {date ? date.toLocaleDateString("vi-VN") : "chưa chọn"}
+      </p>
+    </div>
+  )
+}
+
+export function CalendarRangeDemo() {
+  const [range, setRange] = React.useState<DateRange>({
+    from: new Date(2026, 9, 8),
+    to: new Date(2026, 9, 14),
+  })
+  return (
+    <div className="flex flex-col gap-xl overflow-x-auto">
+      <Calendar
+        mode="range"
+        numberOfMonths={2}
+        selected={range}
+        onSelect={setRange}
+        today={TODAY}
+      />
+      <p className="text-sm text-tertiary" aria-live="polite">
+        Từ {range.from ? range.from.toLocaleDateString("vi-VN") : "…"} đến{" "}
+        {range.to ? range.to.toLocaleDateString("vi-VN") : "…"}
+      </p>
+    </div>
+  )
+}
+
+export function CalendarSmallDemo() {
+  const [date, setDate] = React.useState<Date | undefined>()
+  // Không chọn được thứ bảy, chủ nhật và ngày trước hôm nay.
+  return (
+    <Calendar
+      size="sm"
+      selected={date}
+      onSelect={setDate}
+      today={TODAY}
+      disabled={(d) => d.getDay() === 0 || d.getDay() === 6 || d < TODAY}
+    />
+  )
+}

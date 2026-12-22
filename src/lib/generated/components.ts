@@ -314,7 +314,7 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     ],
     "category": "Forms",
     "group": "components",
-    "hasPage": false
+    "hasPage": true
   },
   {
     "name": "Card",
@@ -635,7 +635,7 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     ],
     "category": "Forms",
     "group": "components",
-    "hasPage": false
+    "hasPage": true
   },
   {
     "name": "Date picker",
@@ -651,7 +651,25 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     ],
     "category": "Forms",
     "group": "components",
-    "hasPage": false
+    "hasPage": true
+  },
+  {
+    "name": "Day planner",
+    "slug": "day-planner",
+    "aliases": [
+      "Agenda timeline",
+      "Schedule list"
+    ],
+    "keywords": [
+      "kế hoạch ngày",
+      "lịch trong ngày",
+      "việc hôm nay",
+      "daily plan",
+      "timeline ngày"
+    ],
+    "category": "Forms",
+    "group": "components",
+    "hasPage": true
   },
   {
     "name": "Description list",
@@ -695,7 +713,7 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "keywords": [],
     "category": "Foundations, utility",
     "group": "components",
-    "hasPage": false
+    "hasPage": true
   },
   {
     "name": "Dot",
@@ -782,7 +800,7 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     ],
     "category": "Forms",
     "group": "components",
-    "hasPage": false
+    "hasPage": true
   },
   {
     "name": "FAB",
@@ -858,6 +876,25 @@ export const COMPONENTS: readonly ComponentEntry[] = [
       "tải tệp lên",
       "kéo thả tệp",
       "dropzone"
+    ],
+    "category": "Forms",
+    "group": "components",
+    "hasPage": true
+  },
+  {
+    "name": "Gantt chart",
+    "slug": "gantt-chart",
+    "aliases": [
+      "Project timeline",
+      "Roadmap chart",
+      "Gantt"
+    ],
+    "keywords": [
+      "biểu đồ gantt",
+      "kế hoạch dự án",
+      "tiến độ dự án",
+      "lộ trình",
+      "roadmap"
     ],
     "category": "Forms",
     "group": "components",
@@ -1087,7 +1124,7 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "keywords": [],
     "category": "Data display",
     "group": "components",
-    "hasPage": false
+    "hasPage": true
   },
   {
     "name": "Menu",
@@ -1143,7 +1180,7 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "keywords": [],
     "category": "Data display",
     "group": "components",
-    "hasPage": false
+    "hasPage": true
   },
   {
     "name": "Meter",
@@ -1451,6 +1488,25 @@ export const COMPONENTS: readonly ComponentEntry[] = [
       "split view"
     ],
     "category": "Layout",
+    "group": "components",
+    "hasPage": true
+  },
+  {
+    "name": "Resource schedule",
+    "slug": "resource-schedule",
+    "aliases": [
+      "Resource timeline",
+      "Scheduler resource view",
+      "Room booking"
+    ],
+    "keywords": [
+      "lịch tài nguyên",
+      "đặt phòng",
+      "phân ca",
+      "lịch nhóm",
+      "resource timeline"
+    ],
+    "category": "Forms",
     "group": "components",
     "hasPage": true
   },
@@ -1883,6 +1939,24 @@ export const COMPONENTS: readonly ComponentEntry[] = [
       "appointment slot",
       "booking time",
       "available times"
+    ],
+    "category": "Forms",
+    "group": "components",
+    "hasPage": true
+  },
+  {
+    "name": "Time slot picker",
+    "slug": "time-slot-picker",
+    "aliases": [
+      "Appointment picker",
+      "Booking slots"
+    ],
+    "keywords": [
+      "chọn khung giờ",
+      "giờ trống",
+      "đặt hẹn",
+      "appointment picker",
+      "booking calendar"
     ],
     "category": "Forms",
     "group": "components",

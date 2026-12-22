@@ -20,6 +20,7 @@ const PROPS = [
   ["ticks", "true: 5 vạch 0, 25, 50, 75, 100%; số: số vạch", "false"],
   ["thumbLabels", "tên từng núm khi có hai núm", ""],
   ["getValueText", "chữ đọc cho giá trị (aria-valuetext)", "số đã định dạng"],
+  ["formatValueLabel", "chữ hiện của nhãn giá trị (valueLabel bottom, top-floating)", "số đã định dạng"],
   ["format, locale", "Intl.NumberFormat cho số hiển thị và đọc", ""],
   ["disabled, name, orientation", "như Base UI Slider", ""],
 ] as const
