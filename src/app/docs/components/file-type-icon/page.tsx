@@ -52,7 +52,7 @@ export default function FileTypeIconPage() {
   return (
     <ComponentDoc
       slug="file-type-icon"
-      status="Aligned"
+      status="Stable"
       figmaNodeId="4916:411695"
       description={
         <p>

@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import { Dialog as DialogPrimitive } from "@base-ui/react/dialog"
-import { CalendarIcon } from "@healing-icons/react"
+import { CalendarIcon, ClockIcon } from "@healing-icons/react"
 
 import { cn } from "@/registry/healing/lib/utils"
 import { Button } from "@/registry/healing/ui/button"
@@ -28,6 +28,7 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/registry/healing/ui/popover"
+import { ScrollArea } from "@/registry/healing/ui/scroll-area"
 import {
   Select,
   SelectContent,
@@ -35,6 +36,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/registry/healing/ui/select"
+import { TimeSlot, TimeSlotGroup } from "@/registry/healing/ui/time-slot"
 
 // Figma: Date picker dropdown (1150:16803), .Date picker menu (1150:1925), .Date picker list item (1150:62).
 // Bảng ánh xạ: docs/mapping/date-picker.md. Ghép Popover + Calendar như shadcn (pattern), thêm ô gõ ngày, nút Today, Cancel, Apply.
@@ -43,7 +45,11 @@ import {
 // single (328 rộng): lịch md, hàng ô gõ ngày (MM/DD/YYYY) và nút Today, chân Cancel, Apply chia đôi.
 // range desktop (808): cột preset 152 (Today, Yesterday, This week...; mục chọn nền bg-secondary), hai lịch, mỗi lịch một
 // cột 328 có vạch ngăn; chân: hai Date input nối bằng gạch ngắn, Cancel, Apply. Dưới 1024: một tháng, cột preset thay bằng Select dưới hai ô ngày.
+// times (Figma available-times, 528 rộng): thêm cột "Available times" 200 bên phải lịch; dưới 768 cột này thành Select dưới ô ngày.
 // Chọn trong lịch chỉ là nháp; Apply mới đổi giá trị, Cancel hoặc Esc giữ giá trị cũ.
+
+/** Giờ chọn được, dạng 24 giờ "HH:mm"; disabled: đã kín, vẫn hiện nhưng không chọn được. */
+type TimeOption = string | { value: string; disabled?: boolean }
 
 type Preset = { label: string; range: (today: Date) => DateRange }
 
@@ -98,18 +104,25 @@ const DEFAULT_PRESETS: Preset[] = [
   },
 ]
 
+const timeOf = (d: Date) =>
+  `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`
+const withTime = (d: Date, time: string) => {
+  const [h, m] = time.split(":").map(Number)
+  return new Date(d.getFullYear(), d.getMonth(), d.getDate(), h, m)
+}
+
 const sameDay = (a?: Date, b?: Date) =>
   !!a && !!b && a.toDateString() === b.toDateString()
 
-/** true khi màn hình từ desktop (1024) trở lên; lần vẽ đầu (server) coi là desktop. Range hai tháng rộng 808 nên tablet dùng một tháng (Figma modal: tablet dùng bản mobile). */
-function useWide() {
+/** true khi màn hình khớp query, mặc định từ desktop (1024) trở lên; lần vẽ đầu (server) coi là desktop. Range hai tháng rộng 808 nên tablet dùng một tháng (Figma modal: tablet dùng bản mobile). */
+function useWide(query = "(min-width: 1024px)") {
   return React.useSyncExternalStore(
     (cb) => {
-      const mq = window.matchMedia("(min-width: 1024px)")
+      const mq = window.matchMedia(query)
       mq.addEventListener("change", cb)
       return () => mq.removeEventListener("change", cb)
     },
-    () => window.matchMedia("(min-width: 1024px)").matches,
+    () => window.matchMedia(query).matches,
     () => true
   )
 }
@@ -125,6 +138,8 @@ type DatePickerBaseProps = {
   presentation?: "dropdown" | "modal" | "sheet"
   /** Ngày không chọn được (truyền xuống Calendar). */
   isDateDisabled?: (date: Date) => boolean
+  /** Ngày có sự kiện: chấm dưới số (truyền xuống Calendar). */
+  hasEvent?: (date: Date) => boolean
   /** Khoá cả nút mở. */
   disabled?: boolean
   today?: Date
@@ -143,6 +158,11 @@ type DatePickerSingleProps = DatePickerBaseProps & {
   value?: Date
   defaultValue?: Date
   onValueChange?: (value: Date | undefined) => void
+  /**
+   * Chọn thêm giờ (Figma available-times): danh sách giờ "HH:mm", hoặc hàm trả danh sách theo ngày đang chọn.
+   * value khi đó gồm cả giờ; phải chọn đủ ngày và giờ mới bấm được Apply.
+   */
+  times?: TimeOption[] | ((date: Date) => TimeOption[])
 }
 
 type DatePickerRangeProps = DatePickerBaseProps & {
@@ -163,6 +183,7 @@ function DatePickerRoot(props: DatePickerProps) {
     placeholder,
     presentation = "dropdown",
     isDateDisabled,
+    hasEvent,
     disabled,
     today: todayProp,
     locale = "en-US",
@@ -195,9 +216,14 @@ function DatePickerRoot(props: DatePickerProps) {
     )?.(v)
   }
 
+  const timesId = React.useId()
   const [openInner, setOpenInner] = React.useState(defaultOpen)
   const open = openProp ?? openInner
   const [draft, setDraft] = React.useState<Date | DateRange | undefined>(value)
+  const times = props.mode === "range" ? undefined : props.times
+  const [time, setTime] = React.useState<string | undefined>(
+    times && value ? timeOf(value as Date) : undefined
+  )
   const anchor =
     (range
       ? (value as DateRange | undefined)?.from
@@ -206,6 +232,7 @@ function DatePickerRoot(props: DatePickerProps) {
   const setOpen = (next: boolean) => {
     if (next) {
       setDraft(value)
+      setTime(times && value ? timeOf(value as Date) : undefined)
       setMonth(anchor)
     }
     if (openProp === undefined) setOpenInner(next)
@@ -213,6 +240,7 @@ function DatePickerRoot(props: DatePickerProps) {
   }
 
   const wide = useWide()
+  const tablet = useWide("(min-width: 768px)")
   const fmt = React.useMemo(
     () =>
       new Intl.DateTimeFormat(locale, {
@@ -222,13 +250,35 @@ function DatePickerRoot(props: DatePickerProps) {
       }),
     [locale]
   )
+  const timeFmt = React.useMemo(
+    () =>
+      new Intl.DateTimeFormat(locale, { hour: "numeric", minute: "2-digit" }),
+    [locale]
+  )
+  const timeLabel = (t: string) => timeFmt.format(withTime(today, t))
+  const timesFor = (d: Date) =>
+    ((typeof times === "function" ? times(d) : times) ?? []).map((t) =>
+      typeof t === "string" ? { value: t, disabled: false } : t
+    )
+  const timeOptions = timesFor((draft as Date | undefined) ?? today)
+  // Đổi ngày mà giờ đang chọn không còn trong ngày mới thì bỏ giờ.
+  const pickDate = (d: Date | undefined) => {
+    setDraft(d)
+    if (times && d && !timesFor(d).some((t) => t.value === time && !t.disabled))
+      setTime(undefined)
+  }
+  const incomplete = !!times && !(draft && time)
+  const apply = () => {
+    commit(times && draft && time ? withTime(draft as Date, time) : draft)
+    setOpen(false)
+  }
   const r = (value ?? {}) as DateRange
   const label = range
     ? r.from
       ? `${fmt.format(r.from)}${r.to ? ` – ${fmt.format(r.to)}` : ""}`
       : undefined
     : value
-      ? fmt.format(value as Date)
+      ? `${fmt.format(value as Date)}${times ? ` ${timeFmt.format(value as Date)}` : ""}`
       : undefined
 
   const presets =
@@ -254,17 +304,15 @@ function DatePickerRoot(props: DatePickerProps) {
         size="sm"
         hierarchy="secondary"
         onClick={() => setOpen(false)}
-        className={range ? undefined : "flex-1"}
+        className={range || (times && tablet) ? undefined : "flex-1"}
       >
         Cancel
       </Button>
       <Button
         size="sm"
-        onClick={() => {
-          commit(draft)
-          setOpen(false)
-        }}
-        className={range ? undefined : "flex-1"}
+        disabled={incomplete}
+        onClick={apply}
+        className={range || (times && tablet) ? undefined : "flex-1"}
       >
         Apply
       </Button>
@@ -287,6 +335,30 @@ function DatePickerRoot(props: DatePickerProps) {
     label ?? placeholder ?? (range ? "Select dates" : "Select date")
   const dialogLabel = range ? "Choose dates" : "Choose date"
 
+  const timeSelect = times ? (
+    <Select
+      size="sm"
+      items={timeOptions.map((t) => ({
+        value: t.value,
+        label: timeLabel(t.value),
+      }))}
+      value={time ?? null}
+      onValueChange={(v) => setTime(v as string)}
+    >
+      <SelectTrigger aria-label="Time" className="w-70">
+        <ClockIcon aria-hidden="true" className="size-4 text-fg-quaternary" />
+        <SelectValue placeholder="Select time" />
+      </SelectTrigger>
+      <SelectContent>
+        {timeOptions.map((t) => (
+          <SelectItem key={t.value} value={t.value} disabled={t.disabled}>
+            {timeLabel(t.value)}
+          </SelectItem>
+        ))}
+      </SelectContent>
+    </Select>
+  ) : null
+
   if (presentation === "sheet") {
     const days =
       dr.from && dr.to
@@ -305,7 +377,7 @@ function DatePickerRoot(props: DatePickerProps) {
           <DrawerHeader divider={false}>
             <DrawerTitle>{range ? "Select dates" : "Select date"}</DrawerTitle>
           </DrawerHeader>
-          <DrawerBody className="items-center">
+          <DrawerBody className="items-center gap-2xl">
             {range ? (
               <Calendar
                 mode="range"
@@ -314,20 +386,23 @@ function DatePickerRoot(props: DatePickerProps) {
                 month={month}
                 onMonthChange={setMonth}
                 disabled={isDateDisabled}
+                hasEvent={hasEvent}
                 today={today}
                 locale={locale}
               />
             ) : (
               <Calendar
                 selected={draft as Date | undefined}
-                onSelect={(d) => setDraft(d)}
+                onSelect={pickDate}
                 month={month}
                 onMonthChange={setMonth}
                 disabled={isDateDisabled}
+                hasEvent={hasEvent}
                 today={today}
                 locale={locale}
               />
             )}
+            {timeSelect}
           </DrawerBody>
           {range ? (
             <DrawerFooter layout="end" className="items-center">
@@ -359,13 +434,7 @@ function DatePickerRoot(props: DatePickerProps) {
               >
                 Cancel
               </Button>
-              <Button
-                size="lg"
-                onClick={() => {
-                  commit(draft)
-                  setOpen(false)
-                }}
-              >
+              <Button size="lg" disabled={incomplete} onClick={apply}>
                 Apply
               </Button>
             </DrawerFooter>
@@ -375,155 +444,227 @@ function DatePickerRoot(props: DatePickerProps) {
     )
   }
 
-  const panel = (
-    <div className="flex">
-      {presets && wide ? (
-        <ul
-          aria-label="Date ranges"
-          className="flex w-38 shrink-0 flex-col gap-xxs border-r border-secondary p-xl"
-        >
-          {presets.map((p) => {
-            const on = activePreset === p
-            return (
-              <li key={p.label}>
-                <button
-                  type="button"
-                  aria-pressed={on}
-                  onClick={() => applyPreset(p)}
-                  className={cn(
-                    "flex h-9 w-full cursor-pointer items-center rounded-md px-xl text-left text-sm font-medium text-secondary outline-none",
-                    "transition-colors duration-100 hover:bg-primary-hover focus-visible:shadow-focus-ring motion-reduce:transition-none",
-                    on && "bg-secondary text-secondary-hover"
-                  )}
-                >
-                  {p.label}
-                </button>
-              </li>
-            )
-          })}
-        </ul>
-      ) : null}
+  const dateField = (className: string) => (
+    <>
+      <DateInput
+        size="sm"
+        aria-label="Date"
+        value={draft as Date | undefined}
+        onValueChange={(d) => {
+          pickDate(d)
+          if (d) setMonth(d)
+        }}
+        className={className}
+      />
+      <Button
+        size="sm"
+        hierarchy="secondary"
+        onClick={() => {
+          pickDate(today)
+          setMonth(today)
+        }}
+      >
+        Today
+      </Button>
+    </>
+  )
+
+  const panel =
+    times && tablet ? (
       <div className="flex flex-col">
-        {range ? (
+        <div className="flex">
           <Calendar
-            mode="range"
-            numberOfMonths={wide ? 2 : 1}
-            selected={dr}
-            onSelect={(v) => setDraft(v)}
+            selected={draft as Date | undefined}
+            onSelect={pickDate}
             month={month}
             onMonthChange={setMonth}
             disabled={isDateDisabled}
+            hasEvent={hasEvent}
             today={today}
             locale={locale}
-            className="gap-0 *:data-[slot=calendar-month]:box-content *:data-[slot=calendar-month]:px-4xl *:data-[slot=calendar-month]:py-3xl [&>[data-slot=calendar-month]+[data-slot=calendar-month]]:shadow-[inset_1px_0_0_var(--color-border-secondary)]"
+            className="px-4xl py-3xl"
           />
-        ) : (
-          <div className="flex flex-col gap-2xl px-4xl py-3xl">
+          <div className="relative w-50 border-l border-secondary">
+            {/* absolute: chiều cao cột theo lịch, danh sách giờ dài thì cuộn. */}
+            <div className="absolute inset-0 flex flex-col">
+              <h3
+                id={timesId}
+                className="px-2xl pt-6.5 pb-2xl text-center text-sm font-semibold text-secondary"
+              >
+                Available times
+              </h3>
+              <ScrollArea
+                aria-label="Available times"
+                className="flex-1 mask-b-from-[calc(100%-4rem)] [&_[data-slot=scroll-area-scrollbar]]:bg-transparent [&_[data-slot=scroll-area-scrollbar]]:shadow-none"
+              >
+                <TimeSlotGroup
+                  type="column"
+                  aria-labelledby={timesId}
+                  value={time ?? null}
+                  onValueChange={(v) => setTime(v as string)}
+                  className="pt-xxs pr-md pb-16 pl-3xl *:gap-sm"
+                >
+                  {timeOptions.map((t) => (
+                    <TimeSlot
+                      key={t.value}
+                      value={t.value}
+                      disabled={t.disabled}
+                      className="scroll-mt-xs scroll-mb-16"
+                      ref={
+                        t.value === time
+                          ? (el: HTMLElement | null) =>
+                              el?.scrollIntoView({ block: "nearest" })
+                          : undefined
+                      }
+                    >
+                      {timeLabel(t.value)}
+                    </TimeSlot>
+                  ))}
+                </TimeSlotGroup>
+              </ScrollArea>
+            </div>
+          </div>
+        </div>
+        <div className="flex items-center justify-between gap-xl p-2xl shadow-[inset_0_1px_0_var(--color-border-secondary)]">
+          <div className="flex items-center gap-xl">{dateField("w-32")}</div>
+          <div className="flex items-center gap-xl">{footerButtons}</div>
+        </div>
+      </div>
+    ) : (
+      <div className="flex">
+        {presets && wide ? (
+          <ul
+            aria-label="Date ranges"
+            className="flex w-38 shrink-0 flex-col gap-xxs border-r border-secondary p-xl"
+          >
+            {presets.map((p) => {
+              const on = activePreset === p
+              return (
+                <li key={p.label}>
+                  <button
+                    type="button"
+                    aria-pressed={on}
+                    onClick={() => applyPreset(p)}
+                    className={cn(
+                      "flex h-9 w-full cursor-pointer items-center rounded-md px-xl text-left text-sm font-medium text-secondary outline-none",
+                      "transition-colors duration-100 hover:bg-primary-hover focus-visible:shadow-focus-ring motion-reduce:transition-none",
+                      on && "bg-secondary text-secondary-hover"
+                    )}
+                  >
+                    {p.label}
+                  </button>
+                </li>
+              )
+            })}
+          </ul>
+        ) : null}
+        <div className="flex flex-col">
+          {range ? (
             <Calendar
-              selected={draft as Date | undefined}
-              onSelect={(d) => setDraft(d)}
+              mode="range"
+              numberOfMonths={wide ? 2 : 1}
+              selected={dr}
+              onSelect={(v) => setDraft(v)}
               month={month}
               onMonthChange={setMonth}
               disabled={isDateDisabled}
+              hasEvent={hasEvent}
               today={today}
               locale={locale}
+              className="gap-0 *:data-[slot=calendar-month]:box-content *:data-[slot=calendar-month]:px-4xl *:data-[slot=calendar-month]:py-3xl [&>[data-slot=calendar-month]+[data-slot=calendar-month]]:shadow-[inset_1px_0_0_var(--color-border-secondary)]"
             />
-            <div className="flex w-70 items-center gap-xl">
-              <DateInput
-                size="sm"
-                aria-label="Date"
-                value={draft as Date | undefined}
-                onValueChange={(d) => {
-                  setDraft(d)
-                  if (d) setMonth(d)
-                }}
-                className="flex-1"
-              />
-              <Button
-                size="sm"
-                hierarchy="secondary"
-                onClick={() => {
-                  setDraft(today)
-                  setMonth(today)
-                }}
-              >
-                Today
-              </Button>
-            </div>
-          </div>
-        )}
-        <div
-          className={cn(
-            "flex w-0 min-w-full items-center gap-xl p-2xl shadow-[inset_0_1px_0_var(--color-border-secondary)]",
-            range &&
-              "flex-col items-stretch desktop:flex-row desktop:items-center desktop:justify-between"
-          )}
-        >
-          {range ? (
-            <>
-              <div className="flex items-center gap-md *:data-date-input:flex-1 desktop:*:data-date-input:w-50 desktop:*:data-date-input:flex-none">
-                <DateInput
-                  size="sm"
-                  aria-label="Start date"
-                  value={dr.from}
-                  onValueChange={(d) => {
-                    setDraft({
-                      from: d,
-                      to: d && dr.to && dr.to >= d ? dr.to : undefined,
-                    })
-                    if (d) setMonth(d)
-                  }}
-                />
-                <span aria-hidden className="text-md text-quaternary">
-                  –
-                </span>
-                <DateInput
-                  size="sm"
-                  aria-label="End date"
-                  value={dr.to}
-                  onValueChange={(d) =>
-                    setDraft(
-                      !d || (dr.from && d >= dr.from)
-                        ? { from: dr.from, to: d }
-                        : { from: d, to: undefined }
-                    )
-                  }
-                />
-              </div>
-              {presets && !wide ? (
-                <Select
-                  size="sm"
-                  items={presets.map((p) => ({
-                    value: p.label,
-                    label: p.label,
-                  }))}
-                  value={activePreset?.label ?? null}
-                  onValueChange={(v) => {
-                    const p = presets.find((x) => x.label === v)
-                    if (p) applyPreset(p)
-                  }}
-                >
-                  <SelectTrigger aria-label="Date ranges">
-                    <SelectValue placeholder="Select range" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {presets.map((p) => (
-                      <SelectItem key={p.label} value={p.label}>
-                        {p.label}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              ) : null}
-              <div className="flex justify-end gap-xl">{footerButtons}</div>
-            </>
           ) : (
-            footerButtons
+            <div className="flex flex-col gap-2xl px-4xl py-3xl">
+              <Calendar
+                selected={draft as Date | undefined}
+                onSelect={pickDate}
+                month={month}
+                onMonthChange={setMonth}
+                disabled={isDateDisabled}
+                hasEvent={hasEvent}
+                today={today}
+                locale={locale}
+              />
+              <div className="flex w-70 flex-col gap-xl">
+                <div className="flex items-center gap-xl">
+                  {dateField("flex-1")}
+                </div>
+                {timeSelect}
+              </div>
+            </div>
           )}
+          <div
+            className={cn(
+              "flex w-0 min-w-full items-center gap-xl p-2xl shadow-[inset_0_1px_0_var(--color-border-secondary)]",
+              range &&
+                "flex-col items-stretch desktop:flex-row desktop:items-center desktop:justify-between"
+            )}
+          >
+            {range ? (
+              <>
+                <div className="flex items-center gap-md *:data-date-input:flex-1 desktop:*:data-date-input:w-50 desktop:*:data-date-input:flex-none">
+                  <DateInput
+                    size="sm"
+                    aria-label="Start date"
+                    value={dr.from}
+                    onValueChange={(d) => {
+                      setDraft({
+                        from: d,
+                        to: d && dr.to && dr.to >= d ? dr.to : undefined,
+                      })
+                      if (d) setMonth(d)
+                    }}
+                  />
+                  <span aria-hidden className="text-md text-quaternary">
+                    –
+                  </span>
+                  <DateInput
+                    size="sm"
+                    aria-label="End date"
+                    value={dr.to}
+                    onValueChange={(d) =>
+                      setDraft(
+                        !d || (dr.from && d >= dr.from)
+                          ? { from: dr.from, to: d }
+                          : { from: d, to: undefined }
+                      )
+                    }
+                  />
+                </div>
+                {presets && !wide ? (
+                  <Select
+                    size="sm"
+                    items={presets.map((p) => ({
+                      value: p.label,
+                      label: p.label,
+                    }))}
+                    value={activePreset?.label ?? null}
+                    onValueChange={(v) => {
+                      const p = presets.find((x) => x.label === v)
+                      if (p) applyPreset(p)
+                    }}
+                  >
+                    <SelectTrigger aria-label="Date ranges">
+                      <SelectValue placeholder="Select range" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {presets.map((p) => (
+                        <SelectItem key={p.label} value={p.label}>
+                          {p.label}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                ) : null}
+                <div className="flex justify-end gap-xl">{footerButtons}</div>
+              </>
+            ) : (
+              footerButtons
+            )}
+          </div>
         </div>
       </div>
-    </div>
-  )
+    )
   const shell =
     "overflow-hidden rounded-2xl bg-primary text-sm text-primary shadow-xl inset-ring inset-ring-(--color-border-secondary-alt) outline-none"
 
@@ -576,8 +717,15 @@ function DatePicker(props: DatePickerProps) {
   return (
     <React.Suspense
       fallback={
-        <Button hierarchy="secondary" size={props.size ?? "xs"} iconLeading={<CalendarIcon />} disabled className={props.className}>
-          {props.placeholder ?? (props.mode === "range" ? "Select dates" : "Select date")}
+        <Button
+          hierarchy="secondary"
+          size={props.size ?? "xs"}
+          iconLeading={<CalendarIcon />}
+          disabled
+          className={props.className}
+        >
+          {props.placeholder ??
+            (props.mode === "range" ? "Select dates" : "Select date")}
         </Button>
       }
     >
@@ -587,4 +735,9 @@ function DatePicker(props: DatePickerProps) {
 }
 
 export { DatePicker, DEFAULT_PRESETS as DATE_PICKER_PRESETS }
-export type { DatePickerProps, DateRange, Preset as DatePickerPreset }
+export type {
+  TimeOption as DatePickerTime,
+  DatePickerProps,
+  DateRange,
+  Preset as DatePickerPreset,
+}

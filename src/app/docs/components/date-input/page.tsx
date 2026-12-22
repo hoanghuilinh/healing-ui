@@ -57,7 +57,7 @@ export default function DateInputPage() {
   return (
     <ComponentDoc
       slug="date-input"
-      status="Aligned"
+      status="Stable"
       figmaNodeId="16821:13235"
       description={
         <p>

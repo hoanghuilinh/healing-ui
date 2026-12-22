@@ -613,7 +613,7 @@ function commonLayers({
           ifOverflow="visible"
           label={{
             value: referenceLine.label ?? "Target",
-            position: "insideBottomRight",
+            position: "insideBottomLeft",
             offset: 2,
             className: cn(
               HALO,

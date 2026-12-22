@@ -69,7 +69,7 @@ export default function RichTextEditorPage() {
   return (
     <ComponentDoc
       slug="rich-text-editor"
-      status="Aligned"
+      status="Stable"
       figmaNodeId="9292:559325"
       description={
         <p>

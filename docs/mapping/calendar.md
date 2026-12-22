@@ -16,5 +16,10 @@ Claude tự duyệt theo A13 (21/12/2026). Nguồn: Figma .Date picker calendar 
 | (không có) | size sm (ô 32) · md (ô 40) | `size` mặc định md | |
 | `locale` (date-fns) | | `locale` chuỗi Intl, mặc định en-US | Không cần date-fns |
 | (không có) | hôm nay: nền bg-secondary, viền border-brand | `today` (mặc định ngày máy) | Prop để demo, test cố định ngày |
-| (không có) | showActiveDot (chấm sự kiện) | (chưa làm) | Dùng cho Event calendar sau |
+| (không có) | showActiveDot (chấm sự kiện) | `hasEvent: (date) => boolean` | Chấm 5; tên ngày đọc thêm "has events" |
+| (không có) | header interactive · static | `header` mặc định interactive | static: chỉ tên tháng, md semibold |
 | [A11y] | grid, columnheader có abbr, gridcell aria-selected, aria-current=date; mũi tên, PageUp/Down, Shift, Home/End; một ô tabindex 0 | Giống | Tiêu đề tháng ẩn (aria-live polite) làm tên lưới |
+
+## Lên Stable (22/12/2026)
+
+So ảnh 4 biến thể .Date picker calendar: khớp. Bổ sung hai phần trước đây thiếu: chấm sự kiện (`hasEvent`), `header="static"`.

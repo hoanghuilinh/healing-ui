@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 
 import {
+  CalendarEventsDemo,
   CalendarRangeDemo,
   CalendarSingleDemo,
   CalendarSmallDemo,
@@ -26,6 +27,12 @@ const PROPS = [
   ["numberOfMonths", "1 · 2: số tháng đứng cạnh nhau", "1"],
   ["size", "md: ô 40, rộng 280 · sm: ô 32, rộng 224", "md"],
   ["disabled", "hàm (date) => boolean: ngày không chọn được", ""],
+  ["hasEvent", "hàm (date) => boolean: ngày có chấm sự kiện", ""],
+  [
+    "header",
+    "interactive: nút tháng và ô chọn tháng, năm · static: chỉ tên tháng",
+    "interactive",
+  ],
   ["weekStartsOn", "1 Thứ hai · 0 Chủ nhật", "1"],
   ["locale", "chuỗi Intl cho tên tháng, thứ, tên đọc của ô", '"en-US"'],
   ["today", "ngày coi là hôm nay (demo, test)", "ngày máy"],
@@ -62,7 +69,7 @@ export default function CalendarPage() {
   return (
     <ComponentDoc
       slug="calendar"
-      status="Aligned"
+      status="Stable"
       figmaNodeId="19019:23156"
       description={
         <p>
@@ -123,6 +130,14 @@ export default function CalendarPage() {
             note="size sm (ô 32); thứ bảy, chủ nhật và ngày đã qua không chọn được."
           >
             <CalendarSmallDemo />
+          </Section>
+          <Section
+            level={3}
+            id="events"
+            title="Ngày có sự kiện, header tĩnh"
+            note="hasEvent: chấm dưới số, trình đọc màn hình nghe thêm has events. header static: chỉ tên tháng, dùng khi nơi khác điều khiển tháng."
+          >
+            <CalendarEventsDemo />
           </Section>
         </>
       }

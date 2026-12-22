@@ -13,3 +13,7 @@ Claude tự duyệt theo A13 (22/12/2026; Linh giao Claude cân nhắc và chọ
 | (không có) | `variant` card, plain | plain đặt trong khung tin nhắn |
 
 Quyết định: dùng thẻ audio gốc, không thêm thư viện (wavesurfer.js khoảng 30 KB trở lên, phần cần chỉ là vẽ vạch và tua). `getAudioPeaks` tính đỉnh sóng bằng Web Audio; tệp dài nên tính sẵn ở máy chủ. Phát một trình thì trình khác dừng.
+
+## Lên Stable (22/12/2026)
+
+So ảnh Audio waveform với code: cao 34, vạch đã phát fg-brand-primary_alt. Phần khác (nút, thời gian) không có trong Figma. Ví dụ chọn tệp dùng File upload.

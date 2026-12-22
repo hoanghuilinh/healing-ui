@@ -41,6 +41,10 @@ type CalendarBaseProps = Omit<
   disabled?: (date: Date) => boolean
   /** Ngày đầu tuần: 1 Thứ hai (mặc định, như Figma) · 0 Chủ nhật. */
   weekStartsOn?: 0 | 1
+  /** Ngày có sự kiện: hiện chấm brand dưới số, trình đọc màn hình nghe thêm "has events". */
+  hasEvent?: (date: Date) => boolean
+  /** interactive (mặc định): nút tháng trước, tháng sau và ô chọn tháng, năm · static: chỉ tên tháng (nơi khác điều khiển tháng). */
+  header?: "interactive" | "static"
   /** Hôm nay (để demo, test); mặc định ngày máy. */
   today?: Date
   /** Ngôn ngữ tên tháng, thứ (Intl); mặc định en-US. */
@@ -185,6 +189,8 @@ function CalendarRoot(props: CalendarProps) {
     onMonthChange,
     numberOfMonths = 1,
     disabled,
+    hasEvent,
+    header = "interactive",
     weekStartsOn = 1,
     today: todayProp,
     locale = "en-US",
@@ -344,55 +350,66 @@ function CalendarRoot(props: CalendarProps) {
               size === "md" ? "w-70" : "w-56"
             )}
           >
-            <div className="flex items-center justify-between">
-              {/* Lịch thứ hai không có nút lùi, lịch đầu không có nút tới (Figma để opacity 0): giữ chỗ để tiêu đề căn giữa. */}
-              {first ? (
-                <ButtonUtility
-                  size={size === "md" ? "xs" : "3xs"}
-                  hierarchy="tertiary"
-                  icon={<ChevronLeftIcon />}
-                  accessibleLabel="Previous month"
-                  onClick={() => setMonth(addMonths(month, -1))}
-                />
-              ) : (
-                <span
-                  aria-hidden
-                  className={size === "md" ? "size-8" : "size-6"}
-                />
-              )}
-              <div className="flex items-center gap-md">
-                <PeriodSelect
-                  label="Month"
-                  value={m.getMonth()}
-                  options={monthOptions}
-                  onChange={(v) =>
-                    setMonth(addMonths(new Date(m.getFullYear(), v, 1), -index))
-                  }
-                />
-                <PeriodSelect
-                  label="Year"
-                  value={m.getFullYear()}
-                  options={years}
-                  onChange={(v) =>
-                    setMonth(addMonths(new Date(v, m.getMonth(), 1), -index))
-                  }
-                />
+            {header === "static" ? (
+              <div
+                aria-hidden="true"
+                className="flex h-8 items-center justify-center text-md font-semibold text-primary"
+              >
+                {titleFormat.format(m)}
               </div>
-              {last ? (
-                <ButtonUtility
-                  size={size === "md" ? "xs" : "3xs"}
-                  hierarchy="tertiary"
-                  icon={<ChevronRightIcon />}
-                  accessibleLabel="Next month"
-                  onClick={() => setMonth(addMonths(month, 1))}
-                />
-              ) : (
-                <span
-                  aria-hidden
-                  className={size === "md" ? "size-8" : "size-6"}
-                />
-              )}
-            </div>
+            ) : (
+              <div className="flex items-center justify-between">
+                {/* Lịch thứ hai không có nút lùi, lịch đầu không có nút tới (Figma để opacity 0): giữ chỗ để tiêu đề căn giữa. */}
+                {first ? (
+                  <ButtonUtility
+                    size={size === "md" ? "xs" : "3xs"}
+                    hierarchy="tertiary"
+                    icon={<ChevronLeftIcon />}
+                    accessibleLabel="Previous month"
+                    onClick={() => setMonth(addMonths(month, -1))}
+                  />
+                ) : (
+                  <span
+                    aria-hidden
+                    className={size === "md" ? "size-8" : "size-6"}
+                  />
+                )}
+                <div className="flex items-center gap-md">
+                  <PeriodSelect
+                    label="Month"
+                    value={m.getMonth()}
+                    options={monthOptions}
+                    onChange={(v) =>
+                      setMonth(
+                        addMonths(new Date(m.getFullYear(), v, 1), -index)
+                      )
+                    }
+                  />
+                  <PeriodSelect
+                    label="Year"
+                    value={m.getFullYear()}
+                    options={years}
+                    onChange={(v) =>
+                      setMonth(addMonths(new Date(v, m.getMonth(), 1), -index))
+                    }
+                  />
+                </div>
+                {last ? (
+                  <ButtonUtility
+                    size={size === "md" ? "xs" : "3xs"}
+                    hierarchy="tertiary"
+                    icon={<ChevronRightIcon />}
+                    accessibleLabel="Next month"
+                    onClick={() => setMonth(addMonths(month, 1))}
+                  />
+                ) : (
+                  <span
+                    aria-hidden
+                    className={size === "md" ? "size-8" : "size-6"}
+                  />
+                )}
+              </div>
+            )}
             <div id={titleId} aria-live="polite" className="sr-only">
               {titleFormat.format(m)}
             </div>
@@ -454,6 +471,7 @@ function CalendarRoot(props: CalendarProps) {
                         date < range.to
                       const isToday = sameDay(date, today)
                       const off = isDisabled(date)
+                      const event = !!hasEvent?.(date)
                       const lastOfMonth =
                         date.getDate() ===
                         new Date(m.getFullYear(), m.getMonth() + 1, 0).getDate()
@@ -484,7 +502,11 @@ function CalendarRoot(props: CalendarProps) {
                             data-selected={isSelected || undefined}
                             data-range-middle={inRange || undefined}
                             tabIndex={sameDay(date, tabDate) ? 0 : -1}
-                            aria-label={fullDate.format(date)}
+                            aria-label={
+                              event
+                                ? `${fullDate.format(date)}, has events`
+                                : fullDate.format(date)
+                            }
                             aria-current={isToday ? "date" : undefined}
                             aria-disabled={off || undefined}
                             onClick={() => {
@@ -506,6 +528,19 @@ function CalendarRoot(props: CalendarProps) {
                             )}
                           >
                             {date.getDate()}
+                            {event ? (
+                              <span
+                                aria-hidden="true"
+                                data-slot="calendar-event-dot"
+                                className={cn(
+                                  "absolute left-1/2 size-1.25 -translate-x-1/2 rounded-full",
+                                  size === "md" ? "bottom-1" : "bottom-px",
+                                  isSelected
+                                    ? "bg-fg-on-brand-solid"
+                                    : "bg-fg-brand-primary"
+                                )}
+                              />
+                            ) : null}
                           </button>
                         </td>
                       )
@@ -524,7 +559,14 @@ function CalendarRoot(props: CalendarProps) {
 // "Hôm nay" đọc giờ máy, Next (Cache Components) không cho đọc khi dựng trang tĩnh nếu không có Suspense: bọc sẵn ở đây.
 function Calendar(props: CalendarProps) {
   return (
-    <React.Suspense fallback={<div aria-hidden="true" className={props.size === "sm" ? "min-h-72 w-56" : "min-h-86 w-70"} />}>
+    <React.Suspense
+      fallback={
+        <div
+          aria-hidden="true"
+          className={props.size === "sm" ? "min-h-72 w-56" : "min-h-86 w-70"}
+        />
+      }
+    >
       <CalendarRoot {...props} />
     </React.Suspense>
   )

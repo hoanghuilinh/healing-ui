@@ -72,7 +72,7 @@ export default function DayPlannerPage() {
   return (
     <ComponentDoc
       slug="day-planner"
-      status="Aligned"
+      status="Stable"
       figmaNodeId="19064:3355"
       description={
         <p>

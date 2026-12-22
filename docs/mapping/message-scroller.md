@@ -11,3 +11,7 @@ Claude tự duyệt theo A13 (21/12/2026). Không có hình Figma (bảng mappin
 | `useMessageScroller` | | scrollToEnd, scrollToStart, scrollToItem, atEnd, atStart | |
 | `useMessageScrollerScrollable`, `useMessageScrollerVisibility` | | (chưa làm) | |
 | Giữ chỗ khi chèn tin cũ lên đầu | | Dựa vào overflow-anchor của trình duyệt | |
+
+## Lên Stable (22/12/2026)
+
+Figma không có hình; kiểm bằng test hành vi (mở ở cuối, đi theo stream, neo lượt mới, nút về cuối).

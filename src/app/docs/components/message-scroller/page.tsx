@@ -88,7 +88,7 @@ export default function MessageScrollerPage() {
   return (
     <ComponentDoc
       slug="message-scroller"
-      status="Aligned"
+      status="Stable"
       description={
         <p>
           Khung cuộn cho hội thoại chat: mở ở tin mới nhất, đi theo câu trả lời

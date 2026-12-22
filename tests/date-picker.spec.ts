@@ -178,3 +178,57 @@ test("date picker sheet: Bottom sheet, chân tóm tắt khoảng", async ({
     })
   ).toHaveCount(2)
 })
+
+test("date picker times: cột giờ, đủ ngày và giờ mới Apply được", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 1000 })
+  await page.goto(URL)
+  await page.waitForLoadState("networkidle")
+  const trigger = page
+    .locator('[data-slot="date-picker-trigger"]')
+    .filter({ hasText: /10:30/ })
+  await trigger.click()
+  const content = page.locator('[data-slot="date-picker-content"]')
+  await expect(content).toHaveCSS("width", "528px")
+  await expect(content).toHaveCSS("height", "452px")
+  const slots = content.getByRole("radiogroup", { name: "Available times" })
+  await expect(slots.getByRole("radio")).toHaveCount(9)
+  await expect(slots.getByRole("radio", { name: "10:30 AM" })).toBeChecked()
+
+  // Thứ bảy chỉ có 3 giờ, vẫn còn 10:30 nên giữ giờ.
+  await content.getByRole("button", { name: /October 10, 2026/ }).click()
+  await expect(slots.getByRole("radio")).toHaveCount(3)
+  await expect(slots.getByRole("radio", { name: "10:30 AM" })).toBeChecked()
+
+  // 13:00 có ở thứ hai, không có ở chủ nhật: đổi sang chủ nhật thì bỏ giờ, Apply khoá.
+  await content.getByRole("button", { name: /October 12, 2026/ }).click()
+  await slots.getByRole("radio", { name: "1:00 PM" }).click()
+  await content.getByRole("button", { name: /October 11, 2026/ }).click()
+  const apply = content.getByRole("button", { name: "Apply" })
+  await expect(apply).toBeDisabled()
+  await slots.getByRole("radio", { name: "9:00 AM" }).click()
+  await apply.click()
+  await expect(
+    page.getByRole("button", { name: "Oct 11, 2026 9:00 AM" })
+  ).toBeVisible()
+})
+
+test("date picker times: mobile, giờ là Select", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 900 })
+  await page.goto(URL)
+  await page.waitForLoadState("networkidle")
+  await page
+    .locator('[data-slot="date-picker-trigger"]')
+    .filter({ hasText: /10:30/ })
+    .click()
+  const content = page.locator('[data-slot="date-picker-content"]')
+  await expect(content).toHaveCSS("width", "328px")
+  await expect(content.getByRole("radiogroup")).toHaveCount(0)
+  await content.getByRole("combobox", { name: "Time" }).click()
+  await page.getByRole("option", { name: "12:00 PM" }).click()
+  await content.getByRole("button", { name: "Apply" }).click()
+  await expect(
+    page.getByRole("button", { name: "Oct 8, 2026 12:00 PM" })
+  ).toBeVisible()
+})

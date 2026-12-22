@@ -4,6 +4,10 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 22/12/2026
 
+- **Date picker**: thêm `times` (chọn ngày và giờ còn trống, Figma available-times) và `hasEvent`. Thêm phụ thuộc `@healing/scroll-area`, `@healing/time-slot`. API cũ không đổi.
+- **Calendar**: thêm `hasEvent` (chấm dưới ngày có sự kiện, có tên đọc) và `header="static"`.
+- **Event calendar**: lịch nhỏ ở view ngày có chấm ở ngày có sự kiện (Figma).
+- **Lên Stable**: Audio player, Calendar, Chart, Date input, Date picker, Day planner, Event calendar, File type icon, Gantt chart, Hover card, Message scroller, Payment method icon, Resource schedule, Rich text editor, Time slot picker. Từ đây mọi thay đổi ghi ở đây.
 - **Next 16 Cache Components**: `rich-text-editor`, `calendar`, `date-picker`, `event-calendar`, `day-planner`, `time-slot-picker` và các biểu đồ không còn làm hỏng `next build` ở trang tĩnh (dự án Next mới bật sẵn chế độ này). Không phải đổi gì khi dùng.
 - **Audio player**, **Video player**: thanh tua không còn cảnh báo khi chưa có thời lượng.
 - **Component**: `typeset` (Stable): kiểu chữ cho HTML thường (Markdown, CMS), hai cỡ, không ảnh hưởng component đặt giữa bài.

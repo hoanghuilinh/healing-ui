@@ -13,3 +13,7 @@ Claude tự duyệt theo A13 (21/12/2026). Nguồn: Figma Date input 16821:13235
 | (không có) | month, day, year (đoạn) | một textbox, tự chèn "/" | Theo dòng A11y của Figma |
 | (không có) | showTimeSelector, showInputHelpIcon | (chưa làm) | Ghép Time picker, InputGroupAddon |
 | (không có) | showLabel, showHint | Field, FieldLabel, FieldDescription | Như Input |
+
+## Lên Stable (22/12/2026)
+
+So ảnh 80 biến thể: khớp. Không có ô giờ trong ô ngày (showTimeSelector): dùng Date picker `times`.

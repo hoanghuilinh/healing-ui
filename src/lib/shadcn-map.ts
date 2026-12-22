@@ -1747,6 +1747,7 @@ export const CALENDAR_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ],
   ['mode="multiple"', "(chưa có)", "Figma chưa có hình chọn nhiều ngày rời"],
   ["(không có)", 'size="sm"', "Ô 32 cho lịch nhỏ trong panel (Figma size sm)"],
+  ["(không có)", "hasEvent · header", "Chấm sự kiện, header tĩnh"],
 ]
 
 export const DATE_PICKER_SHADCN_MAP: readonly ShadcnMapRow[] = [
@@ -1766,6 +1767,7 @@ export const DATE_PICKER_SHADCN_MAP: readonly ShadcnMapRow[] = [
     "Chọn trong lịch là nháp",
   ],
   ["(không có)", "presets", "Cột khoảng định sẵn như Figma"],
+  ["(không có)", "times", "Chọn thêm giờ còn trống (Figma available-times)"],
 ]
 
 export const DATE_INPUT_SHADCN_MAP: readonly ShadcnMapRow[] = [

@@ -5,7 +5,7 @@ import * as React from "react"
 import { SAMPLE_AUDIO } from "@/lib/audio-samples"
 import { AudioPlayer, getAudioPeaks } from "@/registry/healing/ui/audio-player"
 import { Avatar, AvatarFallback } from "@/registry/healing/ui/avatar"
-import { Field, FieldError, FieldLabel } from "@/registry/healing/ui/field"
+import { FileUploadDropzone } from "@/registry/healing/ui/file-upload"
 
 export function AudioPlayerDemo() {
   return (
@@ -70,16 +70,16 @@ export function AudioPlayerFileDemo() {
   React.useEffect(() => () => void (url && URL.revokeObjectURL(url)), [url])
   return (
     <div className="flex w-full max-w-150 flex-col gap-xl">
-      <Field invalid={error}>
-        <FieldLabel htmlFor={id}>Audio file</FieldLabel>
-        <input
-          id={id}
-          type="file"
+      <div className="flex flex-col gap-sm">
+        <FileUploadDropzone
+          size="sm"
           accept="audio/*"
-          className="text-sm text-tertiary"
-          onChange={async (e) => {
-            const picked = e.target.files?.[0]
-            if (!picked) return
+          action="Choose an audio file"
+          dragText="or drop it here"
+          hint="MP3, WAV or M4A"
+          invalid={error}
+          aria-describedby={error ? id : undefined}
+          onFilesChange={async ([picked]) => {
             try {
               const peaks = await getAudioPeaks(picked)
               setFile({
@@ -93,12 +93,10 @@ export function AudioPlayerFileDemo() {
             }
           }}
         />
-        {error ? (
-          <FieldError match>
-            This file can&apos;t be read. Choose an audio file.
-          </FieldError>
-        ) : null}
-      </Field>
+        <p id={id} role="alert" className="text-sm text-error-primary">
+          {error ? "This file can't be read. Choose an audio file." : null}
+        </p>
+      </div>
       {file ? (
         <AudioPlayer
           key={file.url}

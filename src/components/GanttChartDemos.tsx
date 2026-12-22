@@ -11,7 +11,7 @@ const d = (m: number, day: number) => new Date(2026, m - 1, day)
 
 function Who({ children }: { children: string }) {
   return (
-    <Avatar size="xs">
+    <Avatar size="xs" color="blue">
       <AvatarFallback>{children}</AvatarFallback>
     </Avatar>
   )

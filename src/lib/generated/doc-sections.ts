@@ -1474,6 +1474,12 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Cỡ sm, ngày khoá"
   },
   {
+    "page": "Calendar",
+    "href": "/docs/components/calendar",
+    "id": "events",
+    "title": "Ngày có sự kiện, header tĩnh"
+  },
+  {
     "page": "Card",
     "href": "/docs/components/card",
     "id": "installation",
@@ -3350,6 +3356,12 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "href": "/docs/components/date-picker",
     "id": "range",
     "title": "Khoảng ngày"
+  },
+  {
+    "page": "Date picker",
+    "href": "/docs/components/date-picker",
+    "id": "times",
+    "title": "Ngày và giờ"
   },
   {
     "page": "Date picker",

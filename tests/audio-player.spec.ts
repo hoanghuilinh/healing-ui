@@ -65,7 +65,7 @@ test("audio player: đọc sóng từ tệp, tệp sai báo lỗi, khung hẹp k
   await page.setViewportSize({ width: 375, height: 800 })
   await page.goto("/docs/components/audio-player")
   await page.waitForLoadState("networkidle")
-  const input = page.getByLabel("Audio file")
+  const input = page.locator('main input[type="file"]')
   await input.setInputFiles({
     name: "notes.mp3",
     mimeType: "audio/mpeg",
