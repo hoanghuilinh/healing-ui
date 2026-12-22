@@ -4,7 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 22/12/2026
 
-- **Combobox**: ở kiểu chọn nhiều (`multiple`), Esc khi danh sách đã đóng không còn xoá mọi lựa chọn (mặc định của Base UI). Ô trống thì Esc đi ra ngoài: trong Dialog, Esc lần đầu đóng danh sách, lần sau đóng hộp thoại. API không đổi.
+- **Combobox**: Esc khi danh sách đã đóng không còn xoá giá trị, kể cả mọi lựa chọn của kiểu `multiple` (mặc định của Base UI). Bỏ chọn bằng cách xoá hết chữ, nút X hoặc Backspace. Esc đi ra ngoài: trong Dialog, Esc lần đầu đóng danh sách, lần sau đóng hộp thoại. API không đổi.
 
 ## 21/12/2026
 

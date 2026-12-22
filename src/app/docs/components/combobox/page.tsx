@@ -118,8 +118,8 @@ export default function ComboboxPage() {
       accessibility={
         <>
           <li>Base UI Combobox theo APG Combobox: ô có role combobox, aria-expanded, aria-controls tới listbox; dòng đang trỏ báo qua aria-activedescendant nên focus vẫn ở ô.</li>
-          <li>Bàn phím: gõ để lọc; ↓ mở và đi xuống, ↑ đi lên; Enter chọn; Esc đóng (lần nữa xoá chữ); Home, End trong ô vẫn là di chuyển con trỏ chữ.</li>
-          <li>Chọn nhiều: Esc không bao giờ xoá lựa chọn, chỉ đóng danh sách và xoá chữ đang gõ; Backspace ở ô trống xoá chip cuối; ← từ đầu ô đi vào các chip, Delete hoặc Backspace xoá chip đang focus. Nút X của chip có tên &ldquo;Remove &lt;nhãn&gt;&rdquo;.</li>
+          <li>Bàn phím: gõ để lọc; ↓ mở và đi xuống, ↑ đi lên; Enter chọn; Esc đóng danh sách, không bao giờ xoá giá trị (xoá hết chữ hoặc nút X để bỏ chọn); danh sách đã đóng thì Esc đi ra ngoài, nên Dialog đóng được; Home, End trong ô vẫn là di chuyển con trỏ chữ.</li>
+          <li>Chọn nhiều: Esc đóng danh sách, xoá chữ đang gõ và giữ mọi lựa chọn; Backspace ở ô trống xoá chip cuối; ← từ đầu ô đi vào các chip, Delete hoặc Backspace xoá chip đang focus. Nút X của chip có tên &ldquo;Remove &lt;nhãn&gt;&rdquo;.</li>
           <li>Đặt trong Field: FieldLabel là tên của ô; Field invalid làm ô viền đỏ và hiện icon cảnh báo (không chỉ dựa vào màu).</li>
           <li>Phím tắt trong ô (shortcut) chỉ là chữ trang trí (aria-hidden); nơi dùng tự gắn phím và nói trong nhãn nếu cần.</li>
         </>
@@ -139,7 +139,7 @@ export default function ComboboxPage() {
           <Section level={3} id="multiple" title="Chọn nhiều" note="Figma multiple=true: ComboboxChips, ComboboxChip (Tag md có avatar), ComboboxChipsInput. Nhiều chip thì xuống dòng.">
             <MultipleExample />
           </Section>
-          <Section level={3} id="dialog" title="Trong hộp thoại" note="Chọn nhiều trong Dialog: danh sách nổi trên hộp thoại; Esc đi từng bước, không làm mất người đã chọn.">
+          <Section level={3} id="dialog" title="Trong hộp thoại" note="Danh sách nổi trên hộp thoại; Esc đóng danh sách trước, hộp thoại sau, không làm mất giá trị đã chọn.">
             <DialogExample />
           </Section>
           <Section level={3} id="groups" title="Nhóm, nút mũi tên" note="items dạng nhóm: ComboboxGroup, ComboboxLabel, ComboboxCollection, ComboboxSeparator.">
@@ -166,7 +166,7 @@ export default function ComboboxPage() {
           <li>size đặt ở Combobox (ô, chip, menu cùng cỡ), 4 cỡ như Input; shadcn không có size.</li>
           <li>ComboboxInput có icon kính lúp đầu ô và shortcut cuối ô như Figma; nút mũi tên (showTrigger) mặc định tắt vì Figma không có, shadcn mặc định bật.</li>
           <li>Không cần useComboboxAnchor: ComboboxChips là khung neo (Base UI InputGroup), danh sách tự rộng bằng khung chip.</li>
-          <li>Chọn nhiều: Esc khi danh sách đã đóng giữ các lựa chọn; mặc định của Base UI (và shadcn) là xoá hết.</li>
+          <li>Esc khi danh sách đã đóng giữ giá trị và các lựa chọn; mặc định của Base UI (và shadcn) là xoá hết.</li>
           <li>Thêm description ở ComboboxItem, avatar và removeLabel ở ComboboxChip; menu cách ô 6 px theo Figma.</li>
         </>
       }

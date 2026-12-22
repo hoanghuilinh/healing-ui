@@ -25,25 +25,24 @@ type ComboboxProps<Value, Multiple extends boolean | undefined = false> = Combob
 /** Ô gõ để lọc danh sách gợi ý rồi chọn một (hoặc nhiều với `multiple`). Truyền `items` để Base UI tự lọc. */
 function Combobox<Value, Multiple extends boolean | undefined = false>({
   size = "md",
-  onValueChange,
   ...props
 }: ComboboxProps<Value, Multiple>) {
-  const handleValueChange: typeof onValueChange = (value, details) => {
-    // Base UI xoá mọi lựa chọn khi bấm Esc lúc danh sách đã đóng. Chọn nhiều: giữ lựa chọn, chỉ xoá chữ còn trong ô.
-    if (props.multiple && details.reason === "escape-key") {
-      details.cancel()
-      // Ô không còn chữ để xoá thì trả Esc cho Dialog, Drawer bên ngoài.
-      const target = details.event.target
-      if (!(target instanceof HTMLInputElement && target.value)) details.allowPropagation()
-      return
-    }
-    onValueChange?.(value, details)
-  }
   return (
     <ComboboxSizeContext.Provider value={size}>
-      <ComboboxPrimitive.Root {...props} onValueChange={handleValueChange} />
+      <ComboboxPrimitive.Root {...props} />
     </ComboboxSizeContext.Provider>
   )
+}
+
+/**
+ * Base UI xoá giá trị (mọi lựa chọn khi `multiple`) lúc bấm Esc mà danh sách đã đóng, và chặn phím đó nên Dialog bên ngoài
+ * không đóng. Ở đây Esc chỉ đóng danh sách; đã đóng thì giữ giá trị và để Esc đi ra ngoài.
+ */
+function keepValueOnEscape(onKeyDown: ComboboxPrimitive.Input.Props["onKeyDown"]): ComboboxPrimitive.Input.Props["onKeyDown"] {
+  return (event) => {
+    if (event.key === "Escape" && event.currentTarget.getAttribute("aria-expanded") !== "true") event.preventBaseUIHandler()
+    onKeyDown?.(event)
+  }
 }
 
 /** Giá trị đang chọn. Trong ComboboxChips: children là hàm (value) => các ComboboxChip. */
@@ -69,7 +68,7 @@ type ComboboxInputProps = Omit<ComboboxPrimitive.Input.Props, "size" | "classNam
 
 /**
  * Ô gõ: InputGroup cùng viền, focus, lỗi như Input. Lỗi: aria-invalid hoặc Field cha lỗi (icon cảnh báo tự hiện).
- * Gõ để lọc, mũi tên xuống mở danh sách, Enter chọn, Esc đóng (lần nữa xoá giá trị; chọn nhiều thì giữ lựa chọn).
+ * Gõ để lọc, mũi tên xuống mở danh sách, Enter chọn, Esc đóng (không xoá giá trị).
  */
 function ComboboxInput({
   className,
@@ -80,6 +79,7 @@ function ComboboxInput({
   clearLabel = "Clear",
   triggerLabel = "Open list",
   disabled,
+  onKeyDown,
   ...props
 }: ComboboxInputProps) {
   const size = React.useContext(ComboboxSizeContext)
@@ -100,6 +100,7 @@ function ComboboxInput({
         disabled={disabled}
         // data-slot riêng làm luật pl-md của InputGroup không bắt: tự đặt khoảng icon và chữ 8 như Figma.
         render={<InputGroupInput className={leading != null ? "pl-md" : undefined} />}
+        onKeyDown={keepValueOnEscape(onKeyDown)}
         {...props}
       />
       {shortcut != null || showClear || showTrigger ? (
@@ -252,7 +253,7 @@ function ComboboxChip({ className, children, avatar, showRemove = true, removeLa
 }
 
 /** Ô gõ trong ComboboxChips, chiếm phần còn lại của dòng (tối thiểu 64). */
-function ComboboxChipsInput({ className, ...props }: Omit<ComboboxPrimitive.Input.Props, "size">) {
+function ComboboxChipsInput({ className, onKeyDown, ...props }: Omit<ComboboxPrimitive.Input.Props, "size">) {
   const size = React.useContext(ComboboxSizeContext)
   return (
     <ComboboxPrimitive.Input
@@ -262,6 +263,7 @@ function ComboboxChipsInput({ className, ...props }: Omit<ComboboxPrimitive.Inpu
         size === "xs" || size === "sm" ? "h-5 text-sm" : "text-md",
         className
       )}
+      onKeyDown={keepValueOnEscape(onKeyDown)}
       {...props}
     />
   )

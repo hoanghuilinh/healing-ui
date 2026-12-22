@@ -177,6 +177,8 @@ export function MultipleExample() {
   )
 }
 
+const PROJECTS = ["Healing UI", "Healing Icons", "FanPlus Live"]
+
 export function DialogExample() {
   return (
     <Dialog>
@@ -186,7 +188,23 @@ export function DialogExample() {
           <DialogTitle>Chia sẻ dự án</DialogTitle>
           <DialogDescription>Người được chọn nhận email mời xem dự án.</DialogDescription>
         </DialogHeader>
-        <DialogBody>
+        <DialogBody className="flex flex-col gap-xl">
+          <Field>
+            <FieldLabel>Dự án</FieldLabel>
+            <Combobox items={PROJECTS} defaultValue="Healing UI">
+              <ComboboxInput placeholder="Tìm dự án" />
+              <ComboboxContent>
+                <ComboboxEmpty>Không có dự án khớp.</ComboboxEmpty>
+                <ComboboxList>
+                  {(project: string) => (
+                    <ComboboxItem key={project} value={project}>
+                      {project}
+                    </ComboboxItem>
+                  )}
+                </ComboboxList>
+              </ComboboxContent>
+            </Combobox>
+          </Field>
           <PeopleField label="Chia sẻ với" description="Esc lần đầu đóng danh sách, lần sau mới đóng hộp thoại." />
         </DialogBody>
         <DialogFooter>
