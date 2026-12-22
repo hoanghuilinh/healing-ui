@@ -9,17 +9,15 @@ concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
+# Các job chạy song song, mỗi job tự build (khoảng 1 phút) nên không phải chờ nhau. Job check ở cuối gom kết quả:
+# xanh khi mọi job đều xanh. Thêm file test mới thì không phải sửa gì, Playwright tự chia vào các shard.
 jobs:
-  check:
+  static:
+    name: Kiểm tra tĩnh, build, registry
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 24
-          cache: pnpm
-      - run: pnpm install --frozen-lockfile
+      - uses: ./.github/actions/setup
       - run: pnpm check:rules
       - run: pnpm check:rules:selftest
       - run: pnpm figma:links
@@ -35,23 +33,62 @@ jobs:
       - run: pnpm build
       - name: registry:smoke (cài mọi component @healing vào dự án Next trống rồi build)
         run: pnpm registry:smoke
-      - run: pnpm exec playwright install --with-deps chromium
-        id: browser
-      # Bốn nhân của máy CI. Ba bước dưới độc lập: bước trước đỏ vẫn chạy tiếp để một lần CI thấy hết lỗi.
-      - run: pnpm test:a11y --workers=4
+
+  behavior:
+    name: Hành vi, a11y, reflow (${{ matrix.shard }}/6)
+    runs-on: ubuntu-latest
+    strategy:
+      # Một shard đỏ thì các shard khác vẫn chạy hết, để một lần CI thấy đủ lỗi.
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4, 5, 6]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+        with:
+          site: "true"
+      # Bốn nhân của máy CI.
+      - run: pnpm test:a11y --workers=4 --shard=${{ matrix.shard }}/6
+
+  visual:
+    name: Ảnh so
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+        with:
+          site: "true"
       - run: pnpm test:visual
-        if: ${{ !cancelled() && steps.browser.outcome == 'success' }}
+      # scripts/visual-from-ci.ts lấy ảnh gốc mới từ artifact này.
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
           name: visual-diff
           path: test-results/
           retention-days: 14
+
+  shots:
+    name: Ảnh chụp mọi trang
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+        with:
+          site: "true"
       - run: pnpm test:shots --workers=4
-        if: ${{ !cancelled() && steps.browser.outcome == 'success' }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: screenshots
           path: screenshots/
           retention-days: 14
+
+  check:
+    if: always()
+    needs: [static, behavior, visual, shots]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Mọi job đều xanh
+        run: |
+          echo '${{ toJSON(needs) }}'
+          test '${{ contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') || contains(needs.*.result, 'skipped') }}' = 'false'

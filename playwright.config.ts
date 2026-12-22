@@ -21,6 +21,8 @@ export default defineConfig({
     {
       name: "behavior",
       testIgnore: OWN_COMMAND,
+      // Test nào cũng tự mở trang riêng nên chạy song song được; CI chia đều cho các shard theo số test, không theo tệp.
+      fullyParallel: true,
       use: {
         ...devices["Desktop Chrome"],
         // Font hinting mỗi máy một kiểu (CI là full) làm chữ rộng hẹp khác nhau, xuống dòng khác, chiều cao đo lệch 20 đến 56 px.

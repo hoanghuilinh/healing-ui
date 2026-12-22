@@ -8,9 +8,6 @@ import { PAGES } from "./pages"
 // Section có overflow-hidden thì trang không cuộn nhưng chữ bị cắt mất: kiểm thêm chữ nào lòi khỏi khung cắt.
 const WIDTHS = [320, 375, 768, 1024, 1280]
 
-// Mỗi trang một test độc lập: chia cho các worker, nếu không cả file dồn vào một worker (14 phút).
-test.describe.configure({ mode: "parallel" })
-
 /** Số px trang tràn ngang và các chữ bị khung overflow-hidden cắt (chữ có dấu ba chấm, chữ trang trí không tính). */
 async function measure(page: Page) {
   return page.evaluate(async () => {
