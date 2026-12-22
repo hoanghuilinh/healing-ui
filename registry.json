@@ -2373,7 +2373,8 @@
         "@healing/switch",
         "@healing/table",
         "@healing/tabs",
-        "@healing/textarea"
+        "@healing/textarea",
+        "@healing/payment-method-icon"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/blocks#settings-01",
       "files": [
@@ -2385,10 +2386,6 @@
         {
           "path": "registry/healing/blocks/settings-01/components/billing-settings.tsx",
           "type": "registry:component"
-        },
-        {
-          "path": "registry/healing/blocks/settings-01/components/payment-logos.ts",
-          "type": "registry:lib"
         },
         {
           "path": "registry/healing/blocks/settings-01/components/integration-settings.tsx",
@@ -4456,6 +4453,54 @@
       "files": [
         {
           "path": "registry/healing/ui/color-picker-popover.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "file-type-icon",
+      "type": "registry:ui",
+      "title": "File type icon",
+      "description": "Icon loại tệp theo Figma: nhận đuôi hoặc tên tệp, màu theo loại; variant default, gray, solid; cỡ 32, 40; hình thay nhãn (glyph).",
+      "registryDependencies": ["@healing/utils", "@healing/tokens"],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/file-type-icon",
+      "files": [
+        {
+          "path": "registry/healing/ui/file-type-icon.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "payment-method-icon",
+      "type": "registry:ui",
+      "title": "Payment method icon",
+      "description": "Thẻ phương thức thanh toán theo Figma: hình thẻ trung tính (card, card-dark), cỡ 34 × 24 và 46 × 32, nhận logo riêng qua children.",
+      "registryDependencies": ["@healing/utils", "@healing/tokens"],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/payment-method-icon",
+      "files": [
+        {
+          "path": "registry/healing/ui/payment-method-icon.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "audio-player",
+      "type": "registry:ui",
+      "title": "Audio player",
+      "description": "Trình phát âm thanh trên thẻ audio gốc: nút phát, dạng sóng theo Figma Audio waveform (hoặc thanh trượt), thời gian, tốc độ, tắt tiếng; AudioWaveform, getAudioPeaks.",
+      "dependencies": ["@base-ui/react", "@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/icon-button",
+        "@healing/slider"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/audio-player",
+      "files": [
+        {
+          "path": "registry/healing/ui/audio-player.tsx",
           "type": "registry:ui"
         }
       ]
@@ -12580,7 +12625,8 @@
         "@healing/field",
         "@healing/featured-icon",
         "@healing/input-group",
-        "@healing/link"
+        "@healing/link",
+        "@healing/payment-method-icon"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/blocks#inline-cta-01",
       "files": [
@@ -12591,10 +12637,6 @@
         },
         {
           "path": "registry/healing/blocks/inline-cta-01/components/inline-cta.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/healing/blocks/settings-01/components/payment-logos.ts",
           "type": "registry:component"
         }
       ]
@@ -12612,7 +12654,8 @@
         "@healing/field",
         "@healing/featured-icon",
         "@healing/input-group",
-        "@healing/link"
+        "@healing/link",
+        "@healing/payment-method-icon"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/blocks#inline-cta-02",
       "files": [
@@ -12623,10 +12666,6 @@
         },
         {
           "path": "registry/healing/blocks/inline-cta-01/components/inline-cta.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/healing/blocks/settings-01/components/payment-logos.ts",
           "type": "registry:component"
         }
       ]
@@ -12644,7 +12683,8 @@
         "@healing/field",
         "@healing/featured-icon",
         "@healing/input-group",
-        "@healing/link"
+        "@healing/link",
+        "@healing/payment-method-icon"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/blocks#inline-cta-03",
       "files": [
@@ -12655,10 +12695,6 @@
         },
         {
           "path": "registry/healing/blocks/inline-cta-01/components/inline-cta.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/healing/blocks/settings-01/components/payment-logos.ts",
           "type": "registry:component"
         }
       ]
@@ -12676,7 +12712,8 @@
         "@healing/field",
         "@healing/featured-icon",
         "@healing/input-group",
-        "@healing/link"
+        "@healing/link",
+        "@healing/payment-method-icon"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/blocks#inline-cta-04",
       "files": [
@@ -12687,10 +12724,6 @@
         },
         {
           "path": "registry/healing/blocks/inline-cta-01/components/inline-cta.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/healing/blocks/settings-01/components/payment-logos.ts",
           "type": "registry:component"
         }
       ]
@@ -12708,7 +12741,8 @@
         "@healing/field",
         "@healing/featured-icon",
         "@healing/input-group",
-        "@healing/link"
+        "@healing/link",
+        "@healing/payment-method-icon"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/blocks#inline-cta-05",
       "files": [
@@ -12719,10 +12753,6 @@
         },
         {
           "path": "registry/healing/blocks/inline-cta-01/components/inline-cta.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/healing/blocks/settings-01/components/payment-logos.ts",
           "type": "registry:component"
         }
       ]
@@ -12740,7 +12770,8 @@
         "@healing/field",
         "@healing/featured-icon",
         "@healing/input-group",
-        "@healing/link"
+        "@healing/link",
+        "@healing/payment-method-icon"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/blocks#inline-cta-06",
       "files": [
@@ -12751,10 +12782,6 @@
         },
         {
           "path": "registry/healing/blocks/inline-cta-01/components/inline-cta.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/healing/blocks/settings-01/components/payment-logos.ts",
           "type": "registry:component"
         }
       ]
@@ -12772,7 +12799,8 @@
         "@healing/field",
         "@healing/featured-icon",
         "@healing/input-group",
-        "@healing/link"
+        "@healing/link",
+        "@healing/payment-method-icon"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/blocks#inline-cta-07",
       "files": [
@@ -12783,10 +12811,6 @@
         },
         {
           "path": "registry/healing/blocks/inline-cta-01/components/inline-cta.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/healing/blocks/settings-01/components/payment-logos.ts",
           "type": "registry:component"
         }
       ]

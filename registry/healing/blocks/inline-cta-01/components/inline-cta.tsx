@@ -8,7 +8,6 @@ import {
   LayersIcon,
 } from "@healing-icons/react"
 
-import { PAYMENT_LOGOS } from "@/registry/healing/blocks/settings-01/components/payment-logos"
 import { cn } from "@/registry/healing/lib/utils"
 import { Button } from "@/registry/healing/ui/button"
 import { Field, FieldLabel } from "@/registry/healing/ui/field"
@@ -19,6 +18,7 @@ import {
   InputGroupInput,
 } from "@/registry/healing/ui/input-group"
 import { Link } from "@/registry/healing/ui/link"
+import { PaymentMethodIcon } from "@/registry/healing/ui/payment-method-icon"
 
 // Block inline-cta-01 đến 07 (Figma Inline CTA 1255:131915): khối kêu gọi hành động chèn giữa nội dung ứng dụng. Khung
 // rộng tối đa 768, viền border-secondary bo 12; tiêu đề Text md Semibold (h3), mô tả Text sm tertiary, cách 2; nội dung cách 20.
@@ -137,18 +137,6 @@ const BENEFITS = [
   },
 ]
 
-function CardLogo() {
-  return (
-    <svg
-      viewBox="0 0 46 32"
-      aria-hidden="true"
-      focusable="false"
-      className="h-8 w-11.5 shrink-0 rounded-xs bg-fg-white inset-ring inset-ring-(--color-border-secondary)"
-      dangerouslySetInnerHTML={{ __html: PAYMENT_LOGOS.card.svg }}
-    />
-  )
-}
-
 type Content = {
   title: string
   description: string
@@ -256,7 +244,7 @@ function Body({ type }: { type: InlineCtaType }) {
     case "payment-method":
       return (
         <div className={cn("flex items-start gap-xl p-2xl", INNER)}>
-          <CardLogo />
+          <PaymentMethodIcon size="md" />
           <div className="flex min-w-0 flex-1 flex-col gap-md">
             <div className="flex items-start justify-between gap-md">
               <div className="flex flex-col text-sm">

@@ -1,0 +1,85 @@
+import { expect, test } from "@playwright/test"
+
+// Audio player: tên, thanh tua, phát dừng, một trình phát một lúc, tốc độ, dạng sóng co theo khung.
+
+test("audio player: tên, số đo, tua bằng phím", async ({ page }) => {
+  await page.goto("/docs/components/audio-player")
+  const player = page.getByRole("group", { name: "Weekly update" })
+  await expect(player.locator("[data-slot=audio-waveform]")).toHaveCSS(
+    "height",
+    "32px"
+  )
+  const seek = player.getByRole("slider", { name: "Seek" })
+  await expect(seek).toHaveAttribute("aria-valuetext", "0:00 of 0:14")
+  await seek.focus()
+  await page.keyboard.press("ArrowRight")
+  await expect(seek).toHaveAttribute("aria-valuetext", "0:05 of 0:14")
+  await expect(player.locator("[data-slot=audio-time]")).toHaveText("0:05")
+  const played = await player
+    .locator("[data-slot=audio-waveform] [data-played]")
+    .count()
+  const all = await player.locator("[data-slot=audio-waveform] > span").count()
+  expect(played / all).toBeGreaterThan(0.3)
+  expect(played / all).toBeLessThan(0.42)
+  await page.keyboard.press("End")
+  await expect(seek).toHaveAttribute("aria-valuetext", /^0:14 of 0:14$/)
+  await page.keyboard.press("Home")
+  await expect(seek).toHaveAttribute("aria-valuetext", "0:00 of 0:14")
+})
+
+test("audio player: phát, dừng, phát trình khác thì dừng, tốc độ, tắt tiếng", async ({
+  page,
+}) => {
+  await page.goto("/docs/components/audio-player")
+  const first = page.getByRole("group", { name: "Weekly update" })
+  const second = page.getByRole("group", { name: "Podcast episode" })
+  await first.getByRole("button", { name: "Play", exact: true }).click()
+  await expect(first.getByRole("button", { name: "Pause" })).toBeVisible()
+  await expect
+    .poll(() =>
+      first.locator("audio").evaluate((a: HTMLAudioElement) => a.currentTime)
+    )
+    .toBeGreaterThan(0.2)
+  await second.getByRole("button", { name: "Play", exact: true }).click()
+  await expect(second.getByRole("button", { name: "Pause" })).toBeVisible()
+  await expect(
+    first.getByRole("button", { name: "Play", exact: true })
+  ).toBeVisible()
+  await second.getByRole("button", { name: "Pause" }).click()
+  await expect(second.locator("audio")).toHaveJSProperty("paused", true)
+
+  await first.getByRole("button", { name: "Playback speed 1×" }).click()
+  await expect(
+    first.getByRole("button", { name: "Playback speed 1.25×" })
+  ).toBeVisible()
+  await expect(first.locator("audio")).toHaveJSProperty("playbackRate", 1.25)
+  await first.getByRole("button", { name: "Mute" }).click()
+  await expect(first.getByRole("button", { name: "Unmute" })).toBeVisible()
+})
+
+test("audio player: đọc sóng từ tệp, tệp sai báo lỗi, khung hẹp không tràn", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 375, height: 800 })
+  await page.goto("/docs/components/audio-player")
+  const input = page.getByLabel("Audio file")
+  await input.setInputFiles({
+    name: "notes.mp3",
+    mimeType: "audio/mpeg",
+    buffer: Buffer.from("not audio"),
+  })
+  await expect(
+    page.getByText("This file can't be read. Choose an audio file.")
+  ).toBeVisible()
+  await input.setInputFiles("public/examples/sample-audio.mp3")
+  const player = page.getByRole("group", { name: "sample-audio.mp3" })
+  await expect(player.getByRole("slider", { name: "Seek" })).toHaveAttribute(
+    "aria-valuetext",
+    "0:00 of 0:14"
+  )
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= window.innerWidth
+    )
+  ).toBe(true)
+})

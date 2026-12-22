@@ -1873,3 +1873,15 @@ export const CHART_SHADCN_MAP: readonly ShadcnMapRow[] = [
 export const RICH_TEXT_EDITOR_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ["(không có)", "<RichTextEditor />", "Tiptap 3; giá trị HTML"],
 ]
+
+export const AUDIO_PLAYER_SHADCN_MAP: readonly ShadcnMapRow[] = [
+  ["(không có)", '<AudioPlayer label src peaks />', "thẻ audio gốc, dạng sóng theo Figma"],
+]
+
+export const FILE_TYPE_ICON_SHADCN_MAP: readonly ShadcnMapRow[] = [
+  ["(không có)", '<FileTypeIcon format="pdf" />', "theo Figma File type icon"],
+]
+
+export const PAYMENT_METHOD_ICON_SHADCN_MAP: readonly ShadcnMapRow[] = [
+  ["(không có)", '<PaymentMethodIcon method="card" />', "theo Figma Payment method icon"],
+]

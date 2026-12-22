@@ -526,6 +526,84 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Trong Prompt input"
   },
   {
+    "page": "Audio player",
+    "href": "/docs/components/audio-player",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Audio player",
+    "href": "/docs/components/audio-player",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Audio player",
+    "href": "/docs/components/audio-player",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Audio player",
+    "href": "/docs/components/audio-player",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Audio player",
+    "href": "/docs/components/audio-player",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Audio player",
+    "href": "/docs/components/audio-player",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Audio player",
+    "href": "/docs/components/audio-player",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Audio player",
+    "href": "/docs/components/audio-player",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Audio player",
+    "href": "/docs/components/audio-player",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Audio player",
+    "href": "/docs/components/audio-player",
+    "id": "waveform",
+    "title": "Dạng sóng"
+  },
+  {
+    "page": "Audio player",
+    "href": "/docs/components/audio-player",
+    "id": "slider",
+    "title": "Thanh trượt"
+  },
+  {
+    "page": "Audio player",
+    "href": "/docs/components/audio-player",
+    "id": "voice",
+    "title": "Tin nhắn thoại"
+  },
+  {
+    "page": "Audio player",
+    "href": "/docs/components/audio-player",
+    "id": "file",
+    "title": "Đọc sóng từ tệp"
+  },
+  {
     "page": "Avatar",
     "href": "/docs/components/avatar",
     "id": "installation",
@@ -3994,6 +4072,84 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Khoá"
   },
   {
+    "page": "File type icon",
+    "href": "/docs/components/file-type-icon",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "File type icon",
+    "href": "/docs/components/file-type-icon",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "File type icon",
+    "href": "/docs/components/file-type-icon",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "File type icon",
+    "href": "/docs/components/file-type-icon",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "File type icon",
+    "href": "/docs/components/file-type-icon",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "File type icon",
+    "href": "/docs/components/file-type-icon",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "File type icon",
+    "href": "/docs/components/file-type-icon",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "File type icon",
+    "href": "/docs/components/file-type-icon",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "File type icon",
+    "href": "/docs/components/file-type-icon",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "File type icon",
+    "href": "/docs/components/file-type-icon",
+    "id": "formats",
+    "title": "Theo đuôi tệp"
+  },
+  {
+    "page": "File type icon",
+    "href": "/docs/components/file-type-icon",
+    "id": "variants",
+    "title": "Kiểu và cỡ"
+  },
+  {
+    "page": "File type icon",
+    "href": "/docs/components/file-type-icon",
+    "id": "glyph",
+    "title": "Hình thay nhãn"
+  },
+  {
+    "page": "File type icon",
+    "href": "/docs/components/file-type-icon",
+    "id": "list",
+    "title": "Trong danh sách"
+  },
+  {
     "page": "File upload",
     "href": "/docs/components/file-upload",
     "id": "installation",
@@ -6128,6 +6284,78 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "href": "/docs/components/password-input",
     "id": "size",
     "title": "Size"
+  },
+  {
+    "page": "Payment method icon",
+    "href": "/docs/components/payment-method-icon",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Payment method icon",
+    "href": "/docs/components/payment-method-icon",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Payment method icon",
+    "href": "/docs/components/payment-method-icon",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Payment method icon",
+    "href": "/docs/components/payment-method-icon",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Payment method icon",
+    "href": "/docs/components/payment-method-icon",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Payment method icon",
+    "href": "/docs/components/payment-method-icon",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Payment method icon",
+    "href": "/docs/components/payment-method-icon",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Payment method icon",
+    "href": "/docs/components/payment-method-icon",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Payment method icon",
+    "href": "/docs/components/payment-method-icon",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Payment method icon",
+    "href": "/docs/components/payment-method-icon",
+    "id": "methods",
+    "title": "Hình có sẵn"
+  },
+  {
+    "page": "Payment method icon",
+    "href": "/docs/components/payment-method-icon",
+    "id": "custom",
+    "title": "Logo riêng"
+  },
+  {
+    "page": "Payment method icon",
+    "href": "/docs/components/payment-method-icon",
+    "id": "choice",
+    "title": "Trong form thanh toán"
   },
   {
     "page": "Popover",

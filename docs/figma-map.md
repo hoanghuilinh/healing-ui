@@ -15,13 +15,13 @@ Cập nhật bảng khi Figma thêm, xoá, đổi tên component (chạy lại i
 | 7 | Featured icon | [1102:5338](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1102-5338) | registry/healing/ui/featured-icon.tsx | Xong ([bảng](mapping/featured-icon.md)) | Xong (CS-060: dòng Code) | Xong | Stable | type emoji chưa làm (A3 cấm emoji làm icon, chờ Linh); trang so 5W4EJgefw7gicSr6uvLreZ |
 | Không | Flag | [16200:83061](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=16200-83061) | Không | Chưa | Chưa | Chưa | Planned |  |
 | Không | Social icon | [1457:244804](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1457-244804) | registry/healing/ui/social-button.tsx | Xong ([bảng](mapping/social-button.md)) | Xong (CS-147: dòng Code) | Xong | Stable | `SocialLogo` (7 hãng có trong Social button; các platform khác chưa có) |
-| Không | Payment method icon | [1142:83268](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1142-83268) | Không | Chưa | Chưa | Chưa | Planned |  |
+| Không | Payment method icon | [1142:83268](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1142-83268) | registry/healing/ui/payment-method-icon.tsx | Có ([bảng](mapping/payment-method-icon.md)) | Có | Có | Aligned | Chỉ hình trung tính; logo hãng qua children |
 | Không | Check item text | [1345:1610](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1345-1610) | Không | Chưa | Chưa | Chưa | Planned |  |
 | Không | Check icon | [1254:137887](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1254-137887) | Không | Chưa | Chưa | Chưa | Planned |  |
 | Không | Integration icon | [12464:573740](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=12464-573740) | Không | Chưa | Chưa | Chưa | Planned |  |
 | Không | Cursor | [9342:257073](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=9342-257073) | Không | Chưa | Chưa | Chưa | Planned |  |
 | Không | Brand icon | [17022:12609](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17022-12609) | Không | Chưa | Chưa | Chưa | Planned |  |
-| Không | File type icon | [4916:411695](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=4916-411695) | Không | Chưa | Chưa | Chưa | Planned |  |
+| Không | File type icon | [4916:411695](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=4916-411695) | registry/healing/ui/file-type-icon.tsx | Có ([bảng](mapping/file-type-icon.md)) | Có | Có | Aligned |  |
 | Không | Folder icon | [7585:9240](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=7585-9240) | Không | Chưa | Chưa | Chưa | Planned |  |
 | Không | Star icon | [1232:9](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1232-9) | Không | Chưa | Chưa | Chưa | Planned |  |
 | Không | Emoji | [1244:296](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1244-296) | Không | Chưa | Chưa | Chưa | Planned |  |
@@ -575,6 +575,7 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 | 6 | Direction provider | không có | registry/healing/ui/direction.tsx | Xong ([bảng](mapping/direction-provider.md)) | Không cần (Figma không có set) | Xong | Stable | Hành vi, không có hình (bảng mapping); kiểm bằng test hành vi |
 | 6 | Marker | không có | registry/healing/ui/marker.tsx | Xong ([bảng](mapping/marker.md)) | Không cần (Figma không có set) | Xong | Stable | Không có hình (bảng mapping): như shadcn, màu cỡ theo token; kiểm bằng test hành vi |
 | 6 | Message scroller | không có | registry/healing/ui/message-scroller.tsx | Có ([bảng](mapping/message-scroller.md)) | Không cần (Figma không có set) | Có | Aligned | Không có hình (bảng mapping); tự dựng không thêm @shadcn/react; chưa có theo dõi tin đã xem |
+| 8 | Audio player | không có | registry/healing/ui/audio-player.tsx | Có ([bảng](mapping/audio-player.md)) | Không cần (Figma chỉ có Audio waveform) | Có | Aligned | Figma có dạng sóng Audio waveform 15448:12426 (dòng riêng ở Trang Audio) |
 | 6 | Hover card | không có | registry/healing/ui/hover-card.tsx | Xong ([bảng](mapping/hover-card.md)) | Không cần (Figma không có set) | Xong | Aligned | Khung dùng hình Popover; đề xuất Figma thêm set khi có thiết kế thẻ hồ sơ |
 
 ### Trang Page header ([185:2718](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=185-2718))
@@ -624,7 +625,7 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
-| 8 | Audio waveform | [15448:12426](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=15448-12426) | registry/healing/ui/audio-waveform.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 8 | Audio waveform | [15448:12426](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=15448-12426) | registry/healing/ui/audio-player.tsx (AudioWaveform) | Có ([bảng](mapping/audio-player.md)) | Có | Có | Aligned | |
 
 ### Trang Aspect ratio ([15237:8459](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=15237-8459)) (page đổi tên từ Image ratio, CS-034)
 

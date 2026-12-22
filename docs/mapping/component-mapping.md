@@ -41,7 +41,7 @@ Viết tắt nguồn tên: **APG** (W3C ARIA Authoring Practices), **sc** (shadc
 | Typography | Typography | Text styles, Prose | Trang Typography (text style, không phải set) | không | text style Figma | khớp | Trang foundations, đã có `/docs/typography` | sc | tokens | Đã có |
 | Direction | Direction provider | RTL | không có | `DirectionProvider`, `useDirection` | không | thiếu | Hành vi, không cần Figma; cần khi hỗ trợ RTL. Code 21/12/2026 (Claude tự duyệt theo A13): bọc Base UI DirectionProvider, nhận direction và dir | sc, BUI | không | Đã có |
 | (không có) | Featured icon | Icon tile | Featured icon 1102:5338 (510) | không | size 6, color 12, type 8 | khớp | Riêng Healing; dùng trong Alert, Empty state, Dialog | Figma | Icon | Đã có |
-| (không có) | Icon set, logo, flag | Brand icon, Social icon, Payment method icon, File type icon, Folder icon, Integration icon, Flag, Cursor, Emoji, Star icon, Check icon, Check item text | 12 set trên trang Icons, 5 set trên trang Logos | không | nhiều | thừa | Asset (hình), không phải component có hành vi; phát hành sau dưới dạng gói asset nếu cần | Figma | không | Sau |
+| (không có) | Icon set, logo, flag | Brand icon, Social icon, Folder icon, Integration icon, Flag, Cursor, Emoji, Star icon, Check icon, Check item text | 12 set trên trang Icons, 5 set trên trang Logos | không | nhiều | thừa | Asset (hình), không phải component có hành vi; phát hành sau dưới dạng gói asset nếu cần | Figma | không | Sau |
 
 ## 2. Actions
 
@@ -218,7 +218,9 @@ Viết tắt nguồn tên: **APG** (W3C ARIA Authoring Practices), **sc** (shadc
 | Aspect Ratio | Aspect ratio | Image ratio | Image ratio 15237:8467 (ratio 6) | `AspectRatio` | ratio 6 | đổi tên | Tên CSS và sc | sc, CSS | không | Đã có |
 | Carousel | Carousel | Slider (ảnh) | Carousel 17010:24574, Carousel image 1253:237 | `Carousel`, `CarouselContent`, `CarouselItem`, `CarouselPrevious`, `CarouselNext` | controls 3 | khớp | APG Carousel; thêm phần chấm (Carousel indicators). Code 17/12/2026 (Claude tự duyệt theo A13): CSS scroll-snap, không thêm Embla | APG, sc | Icon button | Đã có |
 | (không có) | Video player | | Video player 9264:576771, Video action 13400:687, .Video action button, .Video actions bar | `VideoPlayer`, `VideoActionButton` | size 3 | khớp | Riêng Healing, ít dùng; thẻ video gốc, điều khiển tự dựng | Figma | Slider, Tooltip | Đã có |
-| (không có) | Audio player | | Audio waveform 15448:12426 | | | khớp | Riêng Healing, ít dùng | Figma | Slider, Icon button | Sau |
+| (không có) | Audio player | | Audio waveform 15448:12426 | `AudioPlayer`, `AudioWaveform`, `getAudioPeaks` | size 2, variant 2 | khớp | Riêng Healing; Figma chỉ có dạng sóng, phần còn lại dựng từ component có sẵn; thẻ audio gốc | Figma | Slider, Icon button | Đã có |
+| (không có) | File type icon | File icon | File type icon 4916:411695 | `FileTypeIcon`, `getFileFormat` | variant 3, size 2 | khớp | 60 hình gộp thành format và glyph; đổi quyết định "asset" ngày 22/12/2026 (Linh giao Claude chọn) vì danh sách tệp, tải lên đều cần | Figma | (không) | Đã có |
+| (không có) | Payment method icon | Payment icon | Payment method icon 1142:83268 | `PaymentMethodIcon` | method 2, size 2 | khớp | Chỉ hình trung tính, logo hãng truyền qua children (nhãn hiệu); đổi quyết định "asset" ngày 22/12/2026 | Figma | (không) | Đã có |
 
 ## 10. AI Elements (cụm riêng trên sidebar)
 
@@ -285,6 +287,8 @@ Người mới thường tìm theo việc cần làm, không theo tên component
 | Assistant message | AI chat bubble, chat turn, assistant response, prompt bubble, conversation message |
 | Attachment | attachment chip, file chip, prompt attachment, tệp đính kèm, đính kèm file |
 | Audio player | phát âm thanh, tin nhắn thoại, podcast, dạng sóng |
+| File type icon | icon tệp, loại tệp, pdf, docx, đuôi tệp |
+| Payment method icon | thẻ thanh toán, phương thức thanh toán, logo thẻ, visa |
 | Avatar | ảnh đại diện, profile picture |
 | Avatar group | thành viên, người tham gia, người xem, stacked avatars |
 | Badge | nhãn, trạng thái ngắn, label nhỏ |

@@ -764,7 +764,6 @@ export const BLOCKS: readonly Block[] = [
     files: [
       "registry/healing/blocks/settings-01/page.tsx",
       "registry/healing/blocks/settings-01/components/billing-settings.tsx",
-      "registry/healing/blocks/settings-01/components/payment-logos.ts",
       "registry/healing/blocks/settings-01/components/integration-settings.tsx",
       "registry/healing/blocks/settings-01/components/notification-settings.tsx",
       "registry/healing/blocks/settings-01/components/profile-settings.tsx",
@@ -2935,7 +2934,6 @@ export const BLOCKS: readonly Block[] = [
     files: [
       "registry/healing/blocks/inline-cta-01/page.tsx",
       "registry/healing/blocks/inline-cta-01/components/inline-cta.tsx",
-      "registry/healing/blocks/settings-01/components/payment-logos.ts",
     ],
   },
   {
@@ -2948,7 +2946,6 @@ export const BLOCKS: readonly Block[] = [
     files: [
       "registry/healing/blocks/inline-cta-02/page.tsx",
       "registry/healing/blocks/inline-cta-01/components/inline-cta.tsx",
-      "registry/healing/blocks/settings-01/components/payment-logos.ts",
     ],
   },
   {
@@ -2961,7 +2958,6 @@ export const BLOCKS: readonly Block[] = [
     files: [
       "registry/healing/blocks/inline-cta-03/page.tsx",
       "registry/healing/blocks/inline-cta-01/components/inline-cta.tsx",
-      "registry/healing/blocks/settings-01/components/payment-logos.ts",
     ],
   },
   {
@@ -2974,7 +2970,6 @@ export const BLOCKS: readonly Block[] = [
     files: [
       "registry/healing/blocks/inline-cta-04/page.tsx",
       "registry/healing/blocks/inline-cta-01/components/inline-cta.tsx",
-      "registry/healing/blocks/settings-01/components/payment-logos.ts",
     ],
   },
   {
@@ -2987,7 +2982,6 @@ export const BLOCKS: readonly Block[] = [
     files: [
       "registry/healing/blocks/inline-cta-05/page.tsx",
       "registry/healing/blocks/inline-cta-01/components/inline-cta.tsx",
-      "registry/healing/blocks/settings-01/components/payment-logos.ts",
     ],
   },
   {
@@ -3000,7 +2994,6 @@ export const BLOCKS: readonly Block[] = [
     files: [
       "registry/healing/blocks/inline-cta-06/page.tsx",
       "registry/healing/blocks/inline-cta-01/components/inline-cta.tsx",
-      "registry/healing/blocks/settings-01/components/payment-logos.ts",
     ],
   },
   {
@@ -3013,7 +3006,6 @@ export const BLOCKS: readonly Block[] = [
     files: [
       "registry/healing/blocks/inline-cta-07/page.tsx",
       "registry/healing/blocks/inline-cta-01/components/inline-cta.tsx",
-      "registry/healing/blocks/settings-01/components/payment-logos.ts",
     ],
   },
   {

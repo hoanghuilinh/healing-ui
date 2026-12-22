@@ -1,0 +1,15 @@
+# Audio player: bảng ánh xạ
+
+Claude tự duyệt theo A13 (22/12/2026; Linh giao Claude cân nhắc và chọn). Nguồn: Figma Audio waveform 15448:12426; thẻ audio của HTML; APG Slider. shadcn không có.
+
+| Figma | Code | Ghi chú |
+|---|---|---|
+| Audio waveform (cao 32, vạch 2, khe 2) | `AudioWaveform peaks progress` | Vẽ từ đỉnh sóng thật, số vạch theo bề ngang; aria-hidden |
+| Vector màu fg-brand-primary_alt | vạch đã phát | Vạch chưa phát là border-primary |
+| mô tả: thanh tua role slider, "0:42 of 1:30" | input range phủ lên sóng | Mũi tên 5 giây, Page Up Down 15 giây, Home End |
+| (không có) | nút phát | IconButton primary tròn, 32 (sm), 40 (md) |
+| (không có) | không có `peaks` | Slider thường, không vẽ sóng giả |
+| (không có) | `showSpeed`, `showMute`, `actions` | Tuỳ chọn |
+| (không có) | `variant` card, plain | plain đặt trong khung tin nhắn |
+
+Quyết định: dùng thẻ audio gốc, không thêm thư viện (wavesurfer.js khoảng 30 KB trở lên, phần cần chỉ là vẽ vạch và tua). `getAudioPeaks` tính đỉnh sóng bằng Web Audio; tệp dài nên tính sẵn ở máy chủ. Phát một trình thì trình khác dừng.

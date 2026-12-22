@@ -141,7 +141,7 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     ],
     "category": "Media",
     "group": "components",
-    "hasPage": false
+    "hasPage": true
   },
   {
     "name": "Avatar",
@@ -866,6 +866,23 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "hasPage": false
   },
   {
+    "name": "File type icon",
+    "slug": "file-type-icon",
+    "aliases": [
+      "File icon"
+    ],
+    "keywords": [
+      "icon tệp",
+      "loại tệp",
+      "pdf",
+      "docx",
+      "đuôi tệp"
+    ],
+    "category": "Media",
+    "group": "components",
+    "hasPage": true
+  },
+  {
     "name": "File upload",
     "slug": "file-upload",
     "aliases": [
@@ -1318,6 +1335,22 @@ export const COMPONENTS: readonly ComponentEntry[] = [
       "password strength"
     ],
     "category": "Forms",
+    "group": "components",
+    "hasPage": true
+  },
+  {
+    "name": "Payment method icon",
+    "slug": "payment-method-icon",
+    "aliases": [
+      "Payment icon"
+    ],
+    "keywords": [
+      "thẻ thanh toán",
+      "phương thức thanh toán",
+      "logo thẻ",
+      "visa"
+    ],
+    "category": "Media",
     "group": "components",
     "hasPage": true
   },
