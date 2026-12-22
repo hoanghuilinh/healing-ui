@@ -310,7 +310,7 @@ export function EventCalendarSundayDemo() {
   return (
     <div className="h-200 w-full max-desktop:h-auto">
       <EventCalendar
-        events={EVENTS.slice(0, 8)}
+        events={EVENTS}
         today={TODAY}
         weekStartsOn={0}
         views={["month"]}

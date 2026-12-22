@@ -1,5 +1,7 @@
 import { expect, test, type Page } from "@playwright/test"
 
+import { DOCS_PAGES } from "../src/lib/site"
+
 // So ảnh tự động trang /docs/components/button, /docs/components/badge, /docs/components/badge-group, /docs/components/dot, các trang component khác và 4 trang token với ảnh gốc đã duyệt (tests/visual.spec.ts-snapshots).
 // Ảnh gốc chụp trên máy CI (Chromium, font máy khác làm chữ lệch khoảng 6% điểm ảnh), nên
 // phần so ảnh chỉ chạy khi có biến CI. Đổi giao diện có chủ đích: đẩy lên, CI đỏ, chạy
@@ -35,6 +37,31 @@ const CHECKBOX_STATIC = ["states", "size", "description", "trailing", "disabled-
 const KBD_STATIC = ["basic", "size", "group", "mod", "button", "input-group"]
 const INPUT_GROUP_STATIC = ["icon", "text", "button", "password", "search", "size", "states", "field", "counter", "textarea"]
 const INPUT_STATES = { hover: ["hover"], focus: ["focus", "focus-visible"] } as const
+// Các trang đã so từng mục ở trên. Trang component còn lại so cả phần Examples, một ảnh sáng mỗi trang
+// (tương phản chế độ tối đã có tests/a11y.spec.ts).
+const SECTION_PAGES = [
+  "button",
+  "badge",
+  "badge-group",
+  "dot",
+  "count-badge",
+  "status-badge",
+  "badge-duo",
+  "icon-button",
+  "icon-button-group",
+  "spinner",
+  "label",
+  "separator",
+  "input",
+  "field",
+  "checkbox",
+  "input-group",
+  "kbd",
+].map((name) => `/docs/components/${name}`)
+const EXAMPLE_PAGES = DOCS_PAGES.filter(
+  (path) =>
+    path.startsWith("/docs/components/") && !SECTION_PAGES.includes(path)
+)
 const TOKEN_PAGES = [
   "/docs/colors",
   "/docs/gradients",
@@ -240,6 +267,23 @@ for (const theme of ["light", "dark"] as const) {
         )
       })
     }
+  })
+}
+
+for (const path of EXAMPLE_PAGES) {
+  const name = path.split("/").pop()
+  test(`visual: ${name} examples`, async ({ page }) => {
+    test.skip(
+      !process.env.CI,
+      "So ảnh chỉ chạy trên CI (ảnh gốc chụp ở máy CI)"
+    )
+    // Demo theo ngày (lịch, đồng hồ đếm) luôn đứng ở cùng một thời điểm.
+    await page.clock.setFixedTime(new Date("2026-12-22T03:00:00Z"))
+    await open(page, "light", path)
+    await page.waitForLoadState("networkidle")
+    await expect(
+      page.locator('section[aria-labelledby="examples"]')
+    ).toHaveScreenshot(`${name}-examples.png`, OPTS)
   })
 }
 
