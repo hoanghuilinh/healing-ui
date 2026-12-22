@@ -834,3 +834,26 @@ test("block blog-07: số đo Figma, đầu trang brand, hàng tag, mobile 6 bà
   expect(Math.round((await root.boundingBox())!.height)).toBe(3422)
   await expect(root.getByRole("article").filter({ visible: true })).toHaveCount(6)
 })
+
+test("block blog-08: số đo Figma, đầu trang brand, Load more hiện thêm bài", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto("/view/blog-08")
+  const root = page.locator("[data-slot=blog-load-more]")
+  // Figma 2096: tiêu đề "How collaboration makes us better designers" trong Figma xuống 2 dòng (thẻ 429), code vừa 1 dòng (401).
+  expect(Math.round((await root.boundingBox())!.height)).toBe(2068)
+  const first = (await root.getByRole("article").first().boundingBox())!
+  expect([Math.round(first.width), Math.round(first.height)]).toEqual([392, 401])
+  await expect(root.getByRole("article")).toHaveCount(9)
+  const more = root.getByRole("button", { name: "Load more" })
+  expect(Math.round((await more.boundingBox())!.width)).toBe(148)
+  await more.click()
+  await expect(root.getByRole("article")).toHaveCount(12)
+  await expect(root.getByRole("status")).toHaveText("Showing all 12 posts.")
+  await expect(root.getByRole("link", { name: /^Read post.*Running better design critiques/ })).toBeFocused()
+  await page.setViewportSize({ width: 393, height: 852 })
+  await page.goto("/view/blog-08")
+  expect(Math.round((await root.boundingBox())!.height)).toBe(3190)
+  await expect(root.getByRole("article").filter({ visible: true })).toHaveCount(6)
+  await root.getByRole("button", { name: "Load more" }).click()
+  await expect(root.getByRole("article").filter({ visible: true })).toHaveCount(12)
+})
