@@ -3242,6 +3242,34 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "blog-05",
+      "type": "registry:block",
+      "title": "Blog 05",
+      "description": "Thư viện bài viết theo Figma Blog page header (simple-02): đầu trang xám có ô đăng ký email, lưới bài đè lên nền xám, nhãn chủ đề và thời gian đọc, phân trang.",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/avatar",
+        "@healing/badge",
+        "@healing/button",
+        "@healing/field",
+        "@healing/input",
+        "@healing/pagination"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#blog-05",
+      "files": [
+        {
+          "path": "registry/healing/blocks/blog-05/page.tsx",
+          "type": "registry:page",
+          "target": "app/blog-05/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/blog-05/components/blog-library.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }

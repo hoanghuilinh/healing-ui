@@ -772,3 +772,25 @@ test("block blog-04: số đo Figma, thanh bên Tabs dọc lọc chủ đề, t�
   await expect(root.getByRole("article").filter({ visible: true })).toHaveCount(6)
   expect(Math.round((await tabs.boundingBox())!.width)).toBe(361)
 })
+
+test("block blog-05: số đo Figma, lưới đè nền xám, Badge group tĩnh, mobile 6 bài", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto("/view/blog-05")
+  const root = page.locator("[data-slot=blog-library]")
+  expect(Math.round((await root.boundingBox())!.height)).toBe(2174)
+  const header = (await root.locator("header").boundingBox())!
+  const first = (await root.getByRole("article").first().boundingBox())!
+  // Lưới kéo lên đè nền xám 96.
+  expect(Math.round(header.y + header.height - first.y)).toBe(96)
+  expect([Math.round(first.width), Math.round(first.height)]).toEqual([392, 457])
+  await expect(root.getByRole("article")).toHaveCount(9)
+  await expect(root.getByRole("article").first().getByText("8 min read")).toBeVisible()
+  await expect(root.getByRole("article").first().getByRole("button")).toHaveCount(0)
+  await root.getByRole("textbox", { name: "Email" }).fill("a@b.co")
+  await root.getByRole("button", { name: "Subscribe" }).click()
+  await expect(root.getByRole("status")).toHaveText(/Thanks/)
+  await page.setViewportSize({ width: 393, height: 852 })
+  await page.goto("/view/blog-05")
+  expect(Math.round((await root.boundingBox())!.height)).toBe(3494)
+  await expect(root.getByRole("article").filter({ visible: true })).toHaveCount(6)
+})
