@@ -102,19 +102,21 @@ export default function BadgePage() {
             >
               <div className="flex flex-col gap-md">
                 {BADGE_TYPES.map((t) => (
-                  <div key={t} className="flex flex-wrap items-center gap-sm">
-                    <code className="w-28 font-mono text-sm text-tertiary">{t}</code>
-                    {BADGE_COLORS.map((c) =>
-                      t === "modern" ? (
-                        <Badge key={c} type={t} color={c} dot>
-                          {c}
-                        </Badge>
-                      ) : (
-                        <Badge key={c} type={t} color={c}>
-                          {c}
-                        </Badge>
-                      )
-                    )}
+                  <div key={t} className="flex flex-col gap-sm tablet:flex-row tablet:items-baseline">
+                    <code className="w-28 shrink-0 font-mono text-sm text-tertiary">{t}</code>
+                    <div className="flex min-w-0 flex-wrap items-center gap-sm">
+                      {BADGE_COLORS.map((c) =>
+                        t === "modern" ? (
+                          <Badge key={c} type={t} color={c} dot>
+                            {c}
+                          </Badge>
+                        ) : (
+                          <Badge key={c} type={t} color={c}>
+                            {c}
+                          </Badge>
+                        )
+                      )}
+                    </div>
                   </div>
                 ))}
               </div>
