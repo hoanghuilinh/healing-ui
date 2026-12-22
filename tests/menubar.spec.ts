@@ -33,8 +33,8 @@ test("menubar: mục đang mở nền bg-active chữ text-primary (Figma open)"
   const before = await file.evaluate((el) => getComputedStyle(el).backgroundColor)
   await file.click()
   await expect(file).toHaveAttribute("data-popup-open", "")
-  const open = await file.evaluate((el) => getComputedStyle(el).backgroundColor)
-  expect(open).not.toBe(before)
+  // Nền đổi dần (transition): chờ tới khi khác, không đọc ngay một lần.
+  await expect(file).not.toHaveCSS("background-color", before)
   const bar = page.getByRole("menubar").first()
   expect(await bar.evaluate((el) => getComputedStyle(el).padding)).toBe("4px")
   await page.keyboard.press("Escape")
