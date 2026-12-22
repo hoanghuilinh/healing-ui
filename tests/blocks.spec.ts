@@ -679,3 +679,18 @@ test("block pricing-07: số đo Figma, thẻ 392 x 692 hai nút, mobile xếp d
   await page.goto("/view/pricing-07")
   expect(Math.round((await page.getByRole("region", { name: "Plans that fit your scale", exact: true }).boundingBox())!.height)).toBe(2366)
 })
+
+test("block pricing-08: số đo Figma, thẻ nền xám 352 x 514, icon nổi lệch lên 24", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto("/view/pricing-08")
+  const sec = page.getByRole("region", { name: "Pricing plans that scale", exact: true })
+  expect(Math.round((await sec.boundingBox())!.height)).toBe(706)
+  const card = sec.getByRole("listitem").filter({ has: page.getByRole("heading", { name: "Basic plan" }) })
+  const box = (await card.boundingBox())!
+  expect([Math.round(box.x), Math.round(box.width), Math.round(box.height)]).toEqual([604, 352, 514])
+  const icon = (await card.locator("[data-slot=featured-icon]").boundingBox())!
+  expect([Math.round(icon.x - box.x), Math.round(icon.y - box.y)]).toEqual([152, -24])
+  await page.setViewportSize({ width: 393, height: 852 })
+  await page.goto("/view/pricing-08")
+  expect(Math.round((await page.getByRole("region", { name: "Pricing plans that scale", exact: true }).boundingBox())!.height)).toBe(1362)
+})
