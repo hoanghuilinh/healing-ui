@@ -119,7 +119,7 @@ export default function ContextMenuPage() {
         <>
           <li>Figma vẽ con trỏ và menu cách con trỏ 10 px để trình bày; code mở menu sát điểm bấm (Base UI lệch vài px để dòng đầu nằm dưới con trỏ).</li>
           <li>type simple, advanced là nội dung mẫu (có icon hay không), không phải prop.</li>
-          <li>Mobile context menu (18266:338) chưa làm: gộp làm variant sau khi có Drawer (bảng mapping).</li>
+          <li>Mobile context menu (18266:338) là size mobile (dòng 44, icon 20); thẻ xem trước (showPreview) chưa làm.</li>
         </>
       }
     />

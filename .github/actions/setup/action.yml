@@ -1,0 +1,24 @@
+name: Chuẩn bị máy
+description: pnpm, Node và thư viện. site true thì build trang docs và cài Chromium để chạy Playwright.
+
+inputs:
+  site:
+    description: Build trang docs và cài Chromium
+    default: "false"
+
+runs:
+  using: composite
+  steps:
+    - uses: pnpm/action-setup@v4
+    - uses: actions/setup-node@v4
+      with:
+        node-version: 24
+        cache: pnpm
+    - run: pnpm install --frozen-lockfile
+      shell: bash
+    - if: inputs.site == 'true'
+      run: pnpm build
+      shell: bash
+    - if: inputs.site == 'true'
+      run: pnpm exec playwright install --with-deps chromium
+      shell: bash

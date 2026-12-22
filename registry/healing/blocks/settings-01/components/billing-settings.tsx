@@ -198,7 +198,8 @@ export function BillingSettings() {
             </TableBody>
           </Table>
           <Pagination aria-label="Billing history pages" className="w-full justify-between border-t border-secondary px-2xl pt-xl pb-2xl tablet:px-4xl">
-            <PaginationPrevious variant="button" disabled={page === 1} onClick={() => setPage(page - 1)} />
+            <PaginationPrevious className="hidden tablet:inline-flex" variant="button" disabled={page === 1} onClick={() => setPage(page - 1)} />
+            <PaginationPrevious className="tablet:hidden" size="sm" variant="icon" disabled={page === 1} onClick={() => setPage(page - 1)} />
             <PaginationContent className="hidden tablet:flex">
               {pages.map((p, i) => (
                 <PaginationItem key={p ?? `gap-${i}`}>
@@ -215,7 +216,8 @@ export function BillingSettings() {
             <PaginationDetails className="tablet:hidden">
               Page {page} of {TOTAL}
             </PaginationDetails>
-            <PaginationNext variant="button" disabled={page === TOTAL} onClick={() => setPage(page + 1)} />
+            <PaginationNext className="hidden tablet:inline-flex" variant="button" disabled={page === TOTAL} onClick={() => setPage(page + 1)} />
+            <PaginationNext className="tablet:hidden" size="sm" variant="icon" disabled={page === TOTAL} onClick={() => setPage(page + 1)} />
           </Pagination>
         </div>
       </section>

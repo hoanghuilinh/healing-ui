@@ -164,7 +164,7 @@ export default function DrawerPage() {
           <Section level={3} id="header-extras" title="Icon, số đếm, hành động" note="Figma left-icon, showNumber, showButton: icon (DrawerHeaderIcon khi có mô tả), DrawerTitle badge, actions. Chân có Checkbox bên trái (Figma footer checkbox).">
             <DrawerHeaderExtrasDemo />
           </Section>
-          <Section level={3} id="inline" title="Inline" note="Figma type=inline: DrawerPanel nằm cạnh nội dung trang, không lớp phủ, không khoá focus; là aside có tên theo tiêu đề.">
+          <Section level={3} id="inline" title="Inline" note="Figma type=inline: DrawerPanel nằm cạnh nội dung trang, không lớp phủ, không khoá focus; là aside có tên theo tiêu đề. Màn hẹp hơn 768 px không đủ chỗ cho hai cột: cho khung rộng hết, ẩn nội dung tới khi đóng.">
             <DrawerPanelDemo />
           </Section>
           <Section level={3} id="sheet" title="Bottom sheet" note="Figma Bottom sheet: side bottom, type sheet. Tay nắm là trang trí; luôn có nút X và chạm nền để đóng (WCAG 2.5.7). detent large cao gần hết màn hình, thân cuộn, chân dính đáy.">

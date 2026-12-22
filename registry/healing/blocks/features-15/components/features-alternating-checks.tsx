@@ -96,7 +96,7 @@ export function FeaturesAlternatingChecks({
         {rows.map((row, i) => (
           <div
             key={row.title}
-            className="grid gap-6xl desktop:grid-cols-2 desktop:items-center desktop:gap-10xl"
+            className="grid grid-cols-1 gap-6xl desktop:grid-cols-2 desktop:items-center desktop:gap-10xl"
           >
             <div className="flex flex-col gap-5xl">
               <div className="flex flex-col gap-3xl">

@@ -323,11 +323,11 @@ export function ContactSidebarForm({
                 <legend className="mb-2xl text-sm font-medium text-secondary">
                   Services
                 </legend>
-                <div className="grid grid-cols-2 gap-x-8xl gap-y-2xl">
+                <div className="grid grid-flow-col grid-cols-[1fr_auto] grid-rows-3 gap-x-xl gap-y-2xl tablet:gap-x-8xl">
                   {SERVICES.map((service) => (
                     <Field key={service} orientation="horizontal" size="sm">
-                      <Checkbox name="services" value={service} size="sm" />
-                      <FieldLabel>{service}</FieldLabel>
+                      <Checkbox name="services" value={service} size="md" />
+                      <FieldLabel size="md">{service}</FieldLabel>
                     </Field>
                   ))}
                 </div>

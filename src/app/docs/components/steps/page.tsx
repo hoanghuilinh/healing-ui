@@ -172,7 +172,8 @@ export default function StepsPage() {
           <li>layout của Figma đổi tên: icons-centered thành horizontal, icons-with-text thành vertical, text-with-line thành line, align-left thành inline, minimal-icons-connected thành minimal.</li>
           <li>type (icon, number, featured-icon, check) thành indicator (dot, number, icon); breakpoint tự theo màn hình.</li>
           <li>Bước hiện tại kiểu number-left: Figma để tiêu đề text-secondary, code dùng text-brand-secondary như mọi kiểu khác (FB-71).</li>
-          <li>minimal-icons (không nối) và dòng &quot;Step 3 of 4&quot; chưa làm: thêm khi có nhu cầu.</li>
+          <li>minimal-icons (không nối) là layout minimal với connected=false, kèm chữ Bước n trên N (progressLabel).</li>
+          <li>align-left (inline): đường nối dài 144 như Figma, khung hẹp hơn thì mọi đường nối ngắn lại đều nhau (tối thiểu 16).</li>
         </>
       }
     />

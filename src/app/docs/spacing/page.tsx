@@ -33,7 +33,7 @@ function TokenTable({
   bar: "width" | "square"
 }) {
   return (
-    <div tabIndex={0} className="overflow-x-auto">
+    <div tabIndex={0} className="relative overflow-x-auto">
       <table className="w-full text-left text-sm">
         <caption className="sr-only">{caption}</caption>
         <thead className="text-tertiary">

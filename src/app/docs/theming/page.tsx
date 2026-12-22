@@ -58,7 +58,7 @@ export default function ThemingPage() {
       </header>
 
       <Section id="axes" title="Các trục chủ đề">
-        <div tabIndex={0} className="overflow-x-auto">
+        <div tabIndex={0} className="relative overflow-x-auto">
           <table className="w-full table-fixed text-left text-sm">
             <caption className="sr-only">Thuộc tính chủ đề</caption>
             <thead className="text-tertiary">

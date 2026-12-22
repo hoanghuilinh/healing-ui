@@ -78,7 +78,7 @@ export default function ColorSwatchGroupPage() {
           <Section level={3} id="sizes" title="Size" note="sm ô 20, md 24, lg 28; khe 8; vòng chọn fg-primary cách ô 2.">
             <div className="flex w-full flex-col gap-3xl">
               {(["sm", "md", "lg"] as const).map((size) => (
-                <ColorSwatchGroup key={size} size={size} label={`Size ${size}`} defaultValue="blue" className="w-80">
+                <ColorSwatchGroup key={size} size={size} label={`Size ${size}`} defaultValue="blue" className="w-full max-w-80">
                   {LABEL_COLORS.map(item)}
                 </ColorSwatchGroup>
               ))}
@@ -86,7 +86,7 @@ export default function ColorSwatchGroupPage() {
           </Section>
 
           <Section level={3} id="invalid" title="Lỗi" note="Hint thành dòng lỗi có icon.">
-            <ColorSwatchGroup label="Màu sự kiện" hint="Chọn một màu cho sự kiện." invalid className="w-80">
+            <ColorSwatchGroup label="Màu sự kiện" hint="Chọn một màu cho sự kiện." invalid className="w-full max-w-80">
               {LABEL_COLORS.map(item)}
             </ColorSwatchGroup>
           </Section>

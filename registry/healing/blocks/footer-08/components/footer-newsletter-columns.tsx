@@ -144,7 +144,7 @@ function SocialProofBadge() {
   return (
     <a
       href="#customers"
-      className="flex w-fit items-center gap-xl rounded-full bg-primary-alt py-sm pr-md pl-sm shadow-[inset_0_0_0_1px_var(--color-border-secondary-alt)] outline-none focus-visible:shadow-focus-ring"
+      className="flex w-fit items-center gap-xl rounded-full max-tablet:max-w-full bg-primary-alt py-sm pr-md pl-sm shadow-[inset_0_0_0_1px_var(--color-border-secondary-alt)] outline-none focus-visible:shadow-focus-ring"
     >
       <AvatarGroup size="sm" aria-hidden>
         {PEOPLE.map((p) => (
@@ -154,9 +154,9 @@ function SocialProofBadge() {
         ))}
       </AvatarGroup>
       <span aria-hidden className="h-4 w-px bg-(--color-border-primary)" />
-      <span className="flex items-center gap-sm text-sm font-medium whitespace-nowrap text-primary">
+      <span className="flex items-center gap-sm text-sm font-medium text-primary tablet:whitespace-nowrap">
         Join 2,000+ companies
-        <ChevronRightIcon aria-hidden className="size-4 text-fg-quaternary" />
+        <ChevronRightIcon aria-hidden className="size-4 shrink-0 text-fg-quaternary" />
       </span>
     </a>
   )
@@ -194,8 +194,8 @@ export function FooterNewsletterColumns({
       {...props}
     >
       <div className="mx-auto flex w-full max-w-[1280px] flex-col gap-7xl px-2xl tablet:px-3xl desktop:gap-8xl">
-        <div className="flex flex-col gap-7xl desktop:flex-row desktop:justify-between">
-          <div className="flex flex-col gap-4xl desktop:w-[320px]">
+        <div className="flex flex-col gap-7xl desktop:flex-row desktop:justify-between desktop:gap-8xl">
+          <div className="flex flex-col gap-4xl desktop:w-[320px] desktop:shrink-0">
             <FooterLogo brand={brand} />
             <p
               className={cn(
@@ -207,7 +207,7 @@ export function FooterNewsletterColumns({
             </p>
             {brand ? null : <SocialProofBadge />}
           </div>
-          <div className="flex flex-col gap-7xl desktop:w-[712px] desktop:flex-row desktop:gap-5xl">
+          <div className="flex flex-col gap-7xl desktop:w-[712px] desktop:min-w-0 desktop:flex-row desktop:gap-5xl">
             <nav
               aria-label={navLabel}
               className="order-2 grid grid-cols-2 gap-5xl desktop:order-1 desktop:w-[320px]"

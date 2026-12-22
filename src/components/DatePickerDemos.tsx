@@ -60,11 +60,13 @@ export function DatePickerSizesDemo() {
 
 export function DatePickerDisabledDaysDemo() {
   return (
-    <DatePicker
-      today={TODAY}
-      placeholder="Pick a weekday"
-      isDateDisabled={(d) => d.getDay() === 0 || d.getDay() === 6 || d < TODAY}
-    />
+    <div className="flex items-start">
+      <DatePicker
+        today={TODAY}
+        placeholder="Pick a weekday"
+        isDateDisabled={(d) => d.getDay() === 0 || d.getDay() === 6 || d < TODAY}
+      />
+    </div>
   )
 }
 
@@ -86,15 +88,17 @@ export function DatePickerTimesDemo() {
     new Date(2026, 9, 8, 10, 30)
   )
   return (
-    <DatePicker
-      value={value}
-      onValueChange={setValue}
-      today={TODAY}
-      hasEvent={(d) => [1, 30].includes(d.getDate())}
-      times={(d) =>
-        d.getDay() === 0 || d.getDay() === 6 ? TIMES.slice(0, 3) : TIMES
-      }
-    />
+    <div className="flex items-start">
+      <DatePicker
+        value={value}
+        onValueChange={setValue}
+        today={TODAY}
+        hasEvent={(d) => [1, 30].includes(d.getDate())}
+        times={(d) =>
+          d.getDay() === 0 || d.getDay() === 6 ? TIMES.slice(0, 3) : TIMES
+        }
+      />
+    </div>
   )
 }
 

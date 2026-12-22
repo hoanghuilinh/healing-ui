@@ -283,7 +283,7 @@ function JobCardLocation({ job }: { job: Job }) {
               </Badge>
             </span>
           </div>
-          <div className="flex items-center gap-md">
+          <div className="flex flex-wrap items-center gap-md">
             <Badge type="modern" size="md" flag={<GlobeIcon />}>
               <span className="tablet:hidden">{job.locationShort}</span>
               <span className="hidden tablet:inline">{job.location}</span>
@@ -496,9 +496,9 @@ function CardTwo({ id }: { id: string }) {
         subheading="We’re hiring!"
         title="Join our team"
         description={PHILOSOPHY}
-        className="desktop:w-[588px] desktop:shrink-0"
+        className="desktop:min-w-0 desktop:flex-1"
       />
-      <div className="flex flex-col gap-5xl tablet:gap-4xl desktop:w-[588px] desktop:shrink-0">
+      <div className="flex flex-col gap-5xl tablet:gap-4xl desktop:min-w-0 desktop:flex-1">
         <div className="flex items-center justify-end gap-2xl">
           <span className="hidden text-md text-tertiary tablet:inline">
             Filter by location
@@ -608,7 +608,7 @@ function CardFour({ id }: { id: string }) {
             <JobList
               jobs={jobs}
               variant="location"
-              className="desktop:w-[768px] desktop:shrink-0"
+              className="desktop:max-w-[768px] desktop:min-w-0 desktop:flex-1"
             />
           </section>
         ))}

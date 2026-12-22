@@ -18,7 +18,11 @@ export function Section({
 }) {
   const H = level === 2 ? "h2" : "h3"
   return (
-    <section className="flex scroll-mt-xl flex-col gap-xl" aria-labelledby={id}>
+    // Nút, link đặt thẳng trong mục (ví dụ nút mở Dialog) ôm chữ, không giãn hết khung.
+    <section
+      className="flex scroll-mt-xl flex-col gap-xl [&>a]:self-start [&>button]:self-start"
+      aria-labelledby={id}
+    >
       <div className="flex flex-col gap-xs">
         <H
           id={id}
@@ -63,7 +67,7 @@ export function PropsTable({
   heads?: readonly [string, string]
 }) {
   return (
-    <div tabIndex={0} className="overflow-x-auto">
+    <div tabIndex={0} className="relative overflow-x-auto">
       <table className="w-full text-left text-sm">
         <caption className="sr-only">{caption}</caption>
         <thead className="text-tertiary">
@@ -85,9 +89,9 @@ export function PropsTable({
           {rows.map(([name, values, def]) => (
             <tr key={name} className="border-b border-secondary align-top">
               <td className="py-sm pr-xl font-mono text-primary">{name}</td>
-              <td className="py-sm pr-xl text-secondary">{values}</td>
+              <td className="py-sm pr-xl text-secondary max-tablet:min-w-60">{values}</td>
               {!heads && (
-                <td className="py-sm font-mono text-secondary">{def}</td>
+                <td className="py-sm font-mono text-secondary max-tablet:min-w-32">{def}</td>
               )}
             </tr>
           ))}

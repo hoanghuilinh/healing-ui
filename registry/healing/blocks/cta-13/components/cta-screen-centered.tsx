@@ -45,7 +45,7 @@ export function CtaScreenCentered({
     <section
       data-slot="cta-screen-centered"
       className={cn(
-        "bg-primary py-8xl desktop:pt-10xl desktop:pb-0",
+        "overflow-hidden bg-primary py-8xl desktop:pt-10xl desktop:pb-0",
         className
       )}
       {...props}

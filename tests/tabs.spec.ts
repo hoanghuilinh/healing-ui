@@ -127,3 +127,32 @@ test("tab divider Stable: vạch 1 px border-secondary, khung rộng 9, cao theo
   })
   await expect(page.locator("#md [data-slot=tabs-separator]")).toHaveCSS("background-color", ref)
 })
+
+test("tabs: hàng dài hơn khung cuộn ngang trong hàng (không cần scrollButtons), tab đang chọn luôn trong khung", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" })
+  await page.setViewportSize({ width: 1280, height: 900 })
+  await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
+  // Đủ chỗ: hàng không phải khung cuộn, vòng focus nằm ngoài tab như Figma.
+  const list = section(page, "type").getByRole("tablist").nth(3)
+  const last = list.getByRole("tab").last()
+  await expect(list).toHaveCSS("overflow-x", "visible")
+  await last.click()
+  await page.keyboard.press("Home")
+  await page.keyboard.press("End")
+  await expect(last).toBeFocused()
+  await expect(last.locator("[data-slot=tabs-trigger-content]")).not.toHaveCSS("box-shadow", "none")
+  // Thu hẹp: hàng thành khung cuộn, tự cuộn tới tab đang chọn; vòng focus vẽ phía trong để không bị cắt.
+  await page.setViewportSize({ width: 320, height: 900 })
+  await expect(list).toHaveCSS("overflow-x", "auto")
+  await expect
+    .poll(async () => {
+      const [l, t] = [(await list.boundingBox())!, (await last.boundingBox())!]
+      return t.x >= l.x && t.x + t.width <= l.x + l.width + 0.5
+    })
+    .toBe(true)
+  await expect(last.locator("[data-slot=tabs-trigger-content]")).toHaveCSS("outline-offset", "-2px")
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320)
+  await page.keyboard.press("Home")
+  await expect.poll(() => list.evaluate((e) => e.scrollLeft)).toBeLessThanOrEqual(4)
+})

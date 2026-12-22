@@ -284,7 +284,7 @@ export function BlogList({
         <Tabs defaultValue={ALL} className="mx-auto flex max-w-[1280px] flex-col gap-7xl px-2xl tablet:gap-8xl tablet:px-3xl">
           <div className="flex flex-col gap-5xl tablet:flex-row tablet:items-center tablet:justify-between">
             <div className="-mx-2xl overflow-x-auto px-2xl tablet:mx-0 tablet:px-0">
-              <TabsList type="track-compact" size="lg" aria-label="Categories" className="w-max">
+              <TabsList type="track-compact" size="lg" aria-label="Categories" className="w-max min-w-max">
                 <TabsTrigger value={ALL}>View all</TabsTrigger>
                 {categories.map((c) => (
                   <TabsTrigger key={c} value={c}>

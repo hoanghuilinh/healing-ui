@@ -71,7 +71,7 @@ function LocationList({
   return (
     <ul
       className={cn(
-        "flex flex-col gap-4xl desktop:w-[300px] desktop:shrink-0 desktop:gap-7xl desktop:text-center",
+        "flex flex-col gap-4xl desktop:w-[300px] desktop:gap-7xl desktop:text-center",
         className
       )}
     >
@@ -135,7 +135,7 @@ export function ContactCenterMap({
           </div>
           <MapMockup
             label={mapLabel}
-            className="h-[240px] desktop:h-[336px] desktop:w-[512px] desktop:shrink-0"
+            className="h-[240px] desktop:h-[336px] desktop:w-[512px]"
           />
         </div>
       </div>

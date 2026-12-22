@@ -72,6 +72,7 @@ function Steps({
   progressLabel = (n, total) => `Bước ${n} trên ${total}`,
   statusText,
   className,
+  style,
   children,
   "aria-label": ariaLabel = "Tiến trình",
   ...props
@@ -110,12 +111,19 @@ function Steps({
         layout === "horizontal" && "flex-col tablet:mx-auto tablet:max-w-252 tablet:flex-row",
         layout === "vertical" && "flex-col",
         layout === "line" && "flex-col gap-2xl tablet:flex-row",
+        // Figma align-left: hàng canh trái, đường nối 144. Khung hẹp hơn thì các đường nối cùng ngắn lại (tối thiểu 16),
+        // tiêu đề giữ nguyên một dòng cho tới khi hết chỗ.
         layout === "inline" &&
-          "flex-col gap-xl tablet:flex-row tablet:items-center tablet:gap-md",
+          "flex-col gap-xl tablet:grid tablet:w-fit tablet:max-w-full tablet:grid-cols-[repeat(var(--steps-gaps),auto_minmax(1rem,1fr))_auto] tablet:gap-md",
         layout === "minimal" && "items-center justify-center",
         compact && ["w-auto", gap],
         !compact && className
       )}
+      style={
+        layout === "inline"
+          ? ({ "--steps-gaps": total - 1, ...style } as React.CSSProperties)
+          : style
+      }
       {...props}
     >
       {items.map((child, index) => {
@@ -328,7 +336,8 @@ function Step({
       data-slot="step"
       data-status={status}
       aria-current={status === "current" ? "step" : undefined}
-      className={cn(cls, className)}
+      // relative: chữ ẩn (sr-only, absolute) nằm trong bước, không kéo dài trang khi danh sách ở trong khung cuộn.
+      className={cn("relative", cls, className)}
       {...rest}
     >
       {content}
@@ -349,18 +358,23 @@ function Step({
 
   if (layout === "inline") {
     return li(
-      cn("flex items-center gap-md"),
+      cn(
+        "flex min-w-0 items-center tablet:grid tablet:grid-cols-subgrid",
+        !last && "tablet:col-span-2"
+      ),
       <>
-        <StepIndicator status={status} index={index} icon={icon} />
-        <span className={cn("shrink-0", TITLE[size], TITLE_COLOR[status])}>
-          {title}
-          {hidden}
+        <span className="flex min-w-0 items-center gap-md">
+          <StepIndicator status={status} index={index} icon={icon} />
+          <span className={cn("min-w-0", TITLE[size], TITLE_COLOR[status])}>
+            {title}
+            {hidden}
+          </span>
         </span>
         {!last && (
           <Connector
             done={status === "complete"}
-            // Figma align-left: đường nối rộng cố định 144.
-            className="hidden h-0.5 w-36 shrink-0 tablet:block"
+            // Khối 144 trong ::before chỉ để giữ chỗ (bề rộng mong muốn); đường nối thật rộng theo cột.
+            className="hidden h-0.5 overflow-hidden before:block before:w-36 tablet:block"
           />
         )}
       </>
@@ -369,7 +383,7 @@ function Step({
 
   if (layout === "minimal") {
     return li(
-      cn("flex items-center"),
+      cn("flex min-w-0 items-center"),
       <>
         <StepIndicator status={status} index={index} icon={icon} />
         <span className="sr-only">
@@ -379,8 +393,8 @@ function Step({
         {connected && !last && (
           <Connector
             done={status === "complete"}
-            // Figma minimal-icons-connected: đường nối sát icon, rộng 50 (md 52), cả cụm canh giữa.
-            className={cn("h-0.5", size === "md" ? "w-13" : "w-12.5")}
+            // Figma minimal-icons-connected: đường nối sát icon, rộng 50 (md 52), cả cụm canh giữa; khung hẹp thì ngắn lại.
+            className={cn("h-0.5 min-w-0", size === "md" ? "w-13" : "w-12.5")}
           />
         )}
       </>

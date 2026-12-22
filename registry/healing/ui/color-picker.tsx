@@ -581,7 +581,7 @@ function ColorPicker({
               onKeyDown={(e) => {
                 if (e.key === "Enter") e.currentTarget.blur()
               }}
-              className="min-w-0 flex-1 bg-transparent px-lg text-sm text-primary uppercase tabular-nums outline-none"
+              className="w-full min-w-0 flex-1 bg-transparent px-lg text-sm text-primary uppercase tabular-nums outline-none"
             />
           ) : (
             <span data-slot="color-picker-channels" className="flex min-w-0 flex-1 items-center">

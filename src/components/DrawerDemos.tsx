@@ -4,6 +4,7 @@ import * as React from "react"
 import { BellIcon } from "@healing-icons/react"
 import { CircleInfoIcon } from "@healing-icons/react/fill"
 
+import { cn } from "@/registry/healing/lib/utils"
 import { Badge } from "@/registry/healing/ui/badge"
 import { Button } from "@/registry/healing/ui/button"
 import { Checkbox } from "@/registry/healing/ui/checkbox"
@@ -101,12 +102,12 @@ export function DrawerHeaderExtrasDemo() {
   )
 }
 
-/** Figma type=inline: DrawerPanel bên cạnh nội dung, không lớp phủ; nút X ẩn khung. */
+/** Figma type=inline: DrawerPanel bên cạnh nội dung, không lớp phủ; nút X ẩn khung. Dưới 768 px không đủ chỗ cho hai cột: khung chiếm hết, nội dung hiện lại khi đóng. */
 export function DrawerPanelDemo() {
   const [open, setOpen] = React.useState(true)
   return (
     <div className="flex h-[420px] w-full overflow-hidden rounded-xl border border-secondary">
-      <div className="flex min-w-0 flex-1 flex-col items-start gap-md p-2xl text-secondary">
+      <div className={cn("flex min-w-0 flex-1 flex-col items-start gap-md p-2xl text-secondary", open && "max-tablet:hidden")}>
         Nội dung trang.
         {open ? null : (
           <Button hierarchy="secondary" size="sm" onClick={() => setOpen(true)}>
@@ -115,7 +116,7 @@ export function DrawerPanelDemo() {
         )}
       </div>
       {open ? (
-        <DrawerPanel size="sm" onClose={() => setOpen(false)} closeLabel="Đóng chi tiết">
+        <DrawerPanel size="sm" className="max-tablet:w-full max-tablet:border-l-0" onClose={() => setOpen(false)} closeLabel="Đóng chi tiết">
           <DrawerHeader>
             <DrawerTitle>Chi tiết</DrawerTitle>
             <DrawerDescription>Đơn hàng số 1024</DrawerDescription>

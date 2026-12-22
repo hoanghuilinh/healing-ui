@@ -27,7 +27,7 @@
 ## Khác (có lý do)
 
 - Núm sm 16 có lớp before đệm vùng chạm tới 24 (WCAG 2.5.8, theo ghi chú A11y trong Figma).
-- Slider field (18752:600) chưa làm: ô số kiêm thanh trượt cho panel thuộc tính, ưu tiên sau.
+- Slider field (18752:600), ô số kiêm thanh trượt cho panel thuộc tính: component riêng `SliderField` (docs/mapping/slider-field.md).
 
 ## Lên Stable (17/12/2026)
 

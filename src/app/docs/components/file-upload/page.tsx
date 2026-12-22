@@ -85,7 +85,7 @@ export default function FileUploadPage() {
       comparison={<ComparisonList current="file-upload" items={COMPARE} />}
       examples={
         <>
-          <Section level={3} id="queue" title="Nhiều tệp, có tiến độ" note="Chọn hoặc thả tệp để thử: tiến độ giả lập, tệp quá 5 MB báo lỗi, dòng lỗi có Thử lại.">
+          <Section level={3} id="queue" title="Nhiều tệp, có tiến độ" note="Chọn hoặc thả tệp để thử: tiến độ giả lập, tệp quá 5 MB báo lỗi, dòng lỗi có Thử lại. Dòng mẫu đứng ở 40% để xem trạng thái đang tải.">
             <FileUploadDemo />
           </Section>
 
@@ -132,7 +132,7 @@ export default function FileUploadPage() {
           <li>File upload (khung có nhãn, gợi ý) là Field + FileUploadDropzone + FileUploadList; showLabel, showHint là FieldLabel, FieldDescription.</li>
           <li>status in-progress là uploading; iconType file-type, thumbnail là prop icon (code chưa có bộ icon loại tệp).</li>
           <li>breakpoint desktop, mobile: vùng thả rộng theo khung chứa.</li>
-          <li>Image upload chưa làm (sẽ ghép Avatar và nút).</li>
+          <li>Image upload (ảnh đại diện, ảnh bìa) là component riêng ImageUpload.</li>
         </>
       }
     />

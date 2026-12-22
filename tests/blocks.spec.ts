@@ -694,7 +694,7 @@ test("block contact-01, contact-02: số đo Figma, form gửi báo trạng thá
   await expect(sec.getByRole("heading", { level: 3 })).toHaveCount(3)
   await page.goto("/view/contact-02")
   const form = page.getByRole("region", { name: "Get in touch", exact: true })
-  expect(Math.round((await form.boundingBox())!.height)).toBe(972)
+  expect(Math.round((await form.boundingBox())!.height)).toBe(976)
   await form.getByRole("textbox", { name: "First name" }).fill("Linh")
   await form.getByRole("textbox", { name: "Last name" }).fill("Hoang")
   await form.getByRole("textbox", { name: "Email" }).fill("linh@example.com")
@@ -721,7 +721,7 @@ test("block contact-01, contact-02: số đo Figma, form gửi báo trạng thá
         .getByRole("region", { name: "Get in touch", exact: true })
         .boundingBox())!.height
     )
-  ).toBe(998)
+  ).toBe(1002)
 })
 
 test("block footer-01: số đo Figma, 6 cột desktop, mobile 3 cột", async ({
@@ -3353,16 +3353,16 @@ for (const [name, label, desk, mob, cards] of [
 }
 
 for (const [name, label, desk, mob, submit] of [
-  ["contact-09", "Contact us", 960, 966, "Send message"],
+  ["contact-09", "Contact us", 960, 970, "Send message"],
   [
     "contact-10",
     "Let’s level up your brand, together",
-    1072,
-    1132,
+    1084,
+    1124,
     "Get started",
   ],
-  ["contact-11", "Level up your brand", 1028, 1776, "Get started"],
-  ["contact-12", "Contact form", 960, 1490, "Send message"],
+  ["contact-11", "Level up your brand", 1040, 1768, "Get started"],
+  ["contact-12", "Contact form", 960, 1494, "Send message"],
 ] as const) {
   test(`block ${name}: cao khớp Figma ở desktop, gửi form báo trạng thái`, async ({
     page,
@@ -3394,13 +3394,13 @@ for (const [name, label, desk, mob, submit] of [
     )
     await page.setViewportSize({ width: 393, height: 900 })
     await page.reload()
-    // Mobile: contact-10, 11 giữ nhóm Services, contact-11, 12 giữ cột thông tin (Figma mobile bỏ, FB-104) nên cao hơn Figma.
+    // Mobile: contact-11, 12 giữ cột thông tin (Figma mobile bỏ, FB-104) nên cao hơn Figma.
     expect(Math.round((await sec.boundingBox())!.height)).toBe(mob)
   })
 }
 
 for (const [name, label, desk, mob, brandMob] of [
-  ["contact-13", "Chat to our friendly team", 958, 1584, 1648],
+  ["contact-13", "Chat to our friendly team", 962, 1588, 1652],
   ["contact-14", "Get in touch", 812, 1142, 1142],
   ["contact-15", "Chat to our friendly team", 960, 806, 806],
   ["contact-16", "Our locations", 936, 818, 818],
@@ -5459,7 +5459,7 @@ test("block contact-21 đến 23: đầu trang Liên hệ cao đúng Figma", asy
   const cases: [string, number[], number[]][] = [
     ["contact-21", [342, 264], [292, 600]],
     ["contact-22", [342, 386], [292, 1120]],
-    ["contact-23", [342, 682], [276, 744]],
+    ["contact-23", [342, 686], [276, 748]],
   ]
   const measure = () =>
     page.evaluate(() =>
@@ -5489,11 +5489,11 @@ test("block contact-24 đến 26: đầu trang Liên hệ hai nửa đúng Figma
   page,
 }) => {
   // [tên, desktop: cao, [x, đỉnh] h1, [x, đỉnh, rộng, cao] ảnh hoặc bản đồ; mobile: cao] theo Figma.
-  // contact-25 mobile giữ nhóm Services (Figma mobile bỏ), cao hơn 128 (FB-131).
+  // contact-25 mobile: Figma có thêm ô đồng ý mà bản desktop không có, cao hơn code 48 (FB-138).
   const cases: [string, number, number[], number[], number][] = [
-    ["contact-24", 960, [170, 100], [752, 64, 588, 800], 972],
-    ["contact-25", 1048, [856, 96], [0, 0, 720, 1048], 1100],
-    ["contact-26", 960, [136, 106], [720, 0, 720, 960], 972],
+    ["contact-24", 960, [170, 98], [752, 64, 588, 800], 976],
+    ["contact-25", 1060, [856, 96], [0, 0, 720, 1060], 1092],
+    ["contact-26", 960, [136, 104], [720, 0, 720, 960], 976],
   ]
   const measure = () =>
     page.evaluate(() => {

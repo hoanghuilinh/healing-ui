@@ -14,7 +14,7 @@ import { cn } from "@/registry/healing/lib/utils"
 import { FeaturedIcon } from "@/registry/healing/ui/featured-icon"
 
 // Block features-22 (Figma Features section 1344:104, type icons-and-mockup-05): chữ đầu căn giữa rộng 768, cách 64 (mobile
-// 48) là thân. Desktop ba cột 332 | 448 | 332 cách 64: hai cột ngoài mỗi cột 2 tính năng cách 48 (Featured icon lg gray
+// 48) là thân. Desktop ba cột 332 | 448 | 332 (dưới 1280 co theo cùng tỉ lệ) cách 64: hai cột ngoài mỗi cột 2 tính năng cách 48 (Featured icon lg gray
 // modern trên, tên, mô tả); cột giữa là thẻ biểu đồ 480 x 384 (tràn cột 32) và vòng Activity gauge 232 nền kính mờ đặt ở
 // (272, 272), chạm mép dưới section. Mobile: 4 tính năng xếp dọc cách 40, mockup xuống cuối: thẻ 361 x 272, vòng 192 ở
 // (233, 120) tràn ra ngoài màn hình (section cắt phần thừa như Figma). Figma chỉ có theme default.
@@ -120,14 +120,14 @@ export function FeaturesChartCenter({
           </div>
           <p className="text-lg text-tertiary tablet:text-xl">{description}</p>
         </div>
-        <div className="flex flex-col gap-6xl tablet:gap-7xl desktop:grid desktop:grid-cols-[332px_448px_332px] desktop:items-start desktop:gap-8xl">
+        <div className="flex flex-col gap-6xl tablet:gap-7xl desktop:grid desktop:grid-cols-[minmax(0,332fr)_minmax(0,448fr)_minmax(0,332fr)] desktop:items-start desktop:gap-8xl">
           <FeatureList features={features.slice(0, 2)} />
           <div
             aria-hidden="true"
             className="relative mt-md h-[272px] max-desktop:order-last tablet:mt-0 desktop:order-none desktop:h-auto desktop:self-stretch"
           >
-            <LineChartCard className="h-full desktop:h-[384px] desktop:w-[480px]" />
-            <div className="absolute top-[120px] right-[-64px] size-[192px] rounded-full bg-(--color-alpha-white-90) p-2xl backdrop-blur-sm desktop:top-[272px] desktop:right-auto desktop:left-[272px] desktop:size-[232px]">
+            <LineChartCard className="h-full desktop:h-[384px] desktop:w-[calc(100%+32px)]" />
+            <div className="absolute top-[120px] right-[-64px] size-[192px] rounded-full bg-(--color-alpha-white-90) p-2xl backdrop-blur-sm desktop:top-[272px] desktop:right-[-56px] desktop:size-[232px]">
               <ActivityGauge className="size-full" />
             </div>
           </div>

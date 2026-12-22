@@ -29,7 +29,8 @@
 ## Khác (có lý do)
 
 - Bước hiện tại kiểu number-left: Figma để tiêu đề text-secondary; code dùng text-brand-secondary như mọi kiểu và như mô tả set (FB-71).
-- minimal-icons (không nối) và dòng "Step 3 of 4" chưa làm.
+- minimal-icons (không nối) và dòng "Step 3 of 4" là `connected={false}` kèm `progressLabel`.
+- inline từ 768 px: đường nối dài 144 như Figma khi đủ chỗ, khung hẹp thì mọi đường nối ngắn lại đều nhau, tối thiểu 16 (lưới cột `minmax(1rem, 1fr)`). minimal: đường nối cũng co được. Trước 22/12/2026 bốn bước làm trang cuộn ngang ở 768 và 1024.
 - Đường nối dọc của kiểu số trong Figma là nét đứt; code dùng nét liền cho mọi kiểu (ít biến thể, dễ đọc).
 
 ## Lên Stable (17/12/2026)

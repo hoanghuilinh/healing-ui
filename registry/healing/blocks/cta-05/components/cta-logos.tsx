@@ -51,7 +51,7 @@ export function CtaLogos({
       {...props}
     >
       <div className="mx-auto grid w-full max-w-[1280px] gap-x-5xl px-2xl tablet:px-3xl desktop:grid-cols-[1fr_auto]">
-        <div className="flex flex-col gap-2xl tablet:gap-3xl desktop:w-[768px]">
+        <div className="flex flex-col gap-2xl tablet:gap-3xl desktop:max-w-[768px]">
           <h2
             className={cn(
               "text-display-md font-semibold",
@@ -76,7 +76,7 @@ export function CtaLogos({
         <ul
           aria-label="Customers"
           className={cn(
-            "mt-7xl flex flex-wrap items-center justify-center gap-x-5xl gap-y-2xl desktop:w-[768px] desktop:justify-start",
+            "mt-7xl flex flex-wrap items-center justify-center gap-x-5xl gap-y-2xl desktop:col-span-2 desktop:max-w-[768px] desktop:justify-start",
             brand
               ? "text-primary-on-brand [&_path]:fill-current [&_rect]:fill-current"
               : "text-primary dark:[&_path]:fill-current dark:[&_rect]:fill-current"

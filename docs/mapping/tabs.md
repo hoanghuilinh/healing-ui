@@ -34,6 +34,7 @@
 ## Khác (có lý do)
 
 - type, size đặt ở TabsList (Figma đặt ở set Tabs là hàng tab), không ở Tabs, vì Tabs còn bao panel.
+- Hàng ngang dài hơn khung luôn cuộn ngang trong hàng (không cần `scrollButtons`), tab đang chọn tự cuộn vào khung. Lúc đó vòng focus là viền 2 px vẽ phía trong tab (track vẫn dùng vòng ngoài vì rãnh có đệm 4); hàng vừa khung thì vòng ngoài như Figma. Trước 22/12/2026 hàng dài làm cả trang cuộn ngang ở điện thoại.
 - Mobile Select: dev đặt `TabsSelect` với danh sách tab (không tự sinh từ con, vì chữ tab có thể kèm icon, số đếm). Claude chốt theo A13.
 
 ## Lên Stable (17/12/2026)

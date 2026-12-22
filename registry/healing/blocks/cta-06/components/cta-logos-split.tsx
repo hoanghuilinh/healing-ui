@@ -49,7 +49,7 @@ export function CtaLogosSplit({
       )}
       {...props}
     >
-      <div className="mx-auto grid w-full max-w-[1280px] px-2xl tablet:px-3xl desktop:grid-cols-[588px_588px] desktop:grid-rows-[auto_auto] desktop:content-center desktop:gap-x-8xl">
+      <div className="mx-auto grid w-full max-w-[1280px] px-2xl tablet:px-3xl desktop:grid-cols-2 desktop:grid-rows-[auto_auto] desktop:content-center desktop:gap-x-8xl">
         <div className="flex flex-col gap-2xl tablet:gap-3xl desktop:self-end">
           <h2
             className={cn(

@@ -152,7 +152,7 @@ export default function SliderPage() {
           <li>mode single, range suy ra từ value (số hoặc mảng), không là prop riêng.</li>
           <li>Property style của Figma thành thumbStyle; label (vị trí nhãn giá trị) thành valueLabel để không nhầm với nhãn trường.</li>
           <li>isDisabled là disabled; showTicks là ticks (thêm cách đặt số vạch).</li>
-          <li>Slider field (18752:600) chưa làm: là ô số kiêm thanh trượt cho panel thuộc tính, ưu tiên sau.</li>
+          <li>Slider field (18752:600), ô số kiêm thanh trượt cho panel thuộc tính, là component riêng SliderField.</li>
         </>
       }
     />

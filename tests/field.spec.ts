@@ -69,3 +69,31 @@ test(".Hint text Stable: icon 16 (sm, md) và 20 (lg, xl) ở gợi ý và lỗi
   )
   expect(err).toEqual([16, 16, 20, 20])
 })
+
+test("field ngang: nhãn dài xuống dòng thì Checkbox, Radio, Switch vẫn ngang giữa dòng chữ đầu, mọi cỡ", async ({ page }) => {
+  for (const name of ["checkbox", "radio-group", "switch"]) {
+    await page.goto(`/docs/components/${name}`)
+    await page.waitForLoadState("networkidle")
+    // Kéo hẹp mọi hàng có ô và nhãn đứng cạnh nhau, thay nhãn bằng chữ dài để chắc chắn xuống dòng.
+    const rows = await page.evaluate(() =>
+      [...document.querySelectorAll<HTMLElement>("[data-slot=field], [data-slot=field-item]")].flatMap((row) => {
+        const box = row.querySelector<HTMLElement>(":scope > :is([data-slot=checkbox], [data-slot=radio-group-item], [data-slot=switch])")
+        const label = row.querySelector<HTMLElement>(":scope > [data-slot=field-label]")
+        const text = label?.querySelector("span span")
+        // Chỉ xét ô và nhãn cùng cỡ như Figma (mặc định sm).
+        if (!box?.offsetHeight || !label || !text || row.querySelector("[data-slot=field-content]")) return []
+        row.style.width = "150px"
+        text.textContent = "Strategy and consulting for growing teams"
+        const line = parseFloat(getComputedStyle(label).lineHeight)
+        const a = box.getBoundingClientRect()
+        const b = label.getBoundingClientRect()
+        return [{ size: box.dataset.size, lines: Math.round(b.height / line), lech: a.top + a.height / 2 - (b.top + line / 2) }]
+      })
+    )
+    expect(rows.length, name).toBeGreaterThan(2)
+    for (const r of rows) {
+      expect(r.lines, `${name} ${r.size}`).toBeGreaterThan(1)
+      expect(Math.abs(r.lech), `${name} ${r.size}`).toBeLessThanOrEqual(0.5)
+    }
+  }
+})

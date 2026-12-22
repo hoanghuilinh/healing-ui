@@ -99,7 +99,7 @@ function InlineFieldInput({ className, ...props }: Omit<React.ComponentProps<"in
       data-slot="inline-field-input"
       disabled={disabled}
       autoComplete="off"
-      className={cn(VALUE_TEXT, "flex-1", className)}
+      className={cn(VALUE_TEXT, "w-full flex-1", className)}
       {...props}
     />
   )

@@ -127,7 +127,7 @@ function EmailHeader({ variant }: { variant: HeaderVariant }) {
   }
   if (variant === "left-social") {
     return (
-      <header className="flex items-center justify-between gap-4xl p-4xl">
+      <header className="flex flex-wrap items-center justify-between gap-x-4xl gap-y-xl p-4xl">
         <EmailLogo />
         <div className="flex items-center gap-4xl">
           <a

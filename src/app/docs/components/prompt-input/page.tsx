@@ -108,7 +108,7 @@ export default function PromptInputPage() {
       shadcnDiff={
         <>
           <li>Theo AI Elements PromptInput (ghép form, textarea, toolbar, tools, submit); gộp Toolbar thành Footer theo Figma.</li>
-          <li>Chưa có phần đính kèm (Prompt attachment): bảng mapping ghi trùng với File upload item, gộp thành Attachment sau.</li>
+          <li>Tệp đính kèm (Figma Prompt attachment) là component Attachment, đặt trước ô nhập (xem trang Attachment, mục Trong Prompt input).</li>
         </>
       }
       figmaDiff={

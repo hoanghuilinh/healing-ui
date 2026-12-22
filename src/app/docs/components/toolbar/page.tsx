@@ -42,6 +42,12 @@ const BUTTON_PROPS = [
   ["disabled", "khoá; vẫn nhận focus bằng phím mũi tên (focusableWhenDisabled)", "false"],
 ] as const
 
+const BULK = [
+  ["Tải xuống", <DownloadIcon key="i" />],
+  ["Lưu trữ", <ArchiveIcon key="i" />],
+  ["Xoá", <TrashIcon key="i" />],
+] as const
+
 const CODE = `import { Toolbar, ToolbarButton, ToolbarSeparator } from "@/components/ui/toolbar"
 
 <Toolbar aria-label="Định dạng">
@@ -124,23 +130,23 @@ export default function ToolbarPage() {
             </Toolbar>
           </Section>
 
-          <Section level={3} id="bulk" title="Thao tác hàng loạt" note="Bulk action bar (Figma 13834:2304) là Blocks dựng từ Toolbar floating: số mục đã chọn (aria-live), các nút có chữ. Tên nút nói rõ số lượng.">
+          <Section level={3} id="bulk" title="Thao tác hàng loạt" note="Bulk action bar (Figma 13834:2304) là Blocks dựng từ Toolbar floating: số mục đã chọn (aria-live), các nút có icon trước chữ (dưới 768 px chỉ còn icon). Tên đọc của nút nói rõ số lượng: Xoá 3 mục.">
             <Toolbar variant="floating" aria-label="Thao tác với 3 mục đã chọn">
               <span aria-live="polite" className="px-md text-sm font-semibold text-secondary">
                 Đã chọn 3
               </span>
               <ToolbarSeparator />
-              <ToolbarButton>
-                <span className="inline-flex items-center gap-xs [&_svg]:size-5 [&_svg]:text-fg-quaternary">
-                  <DownloadIcon aria-hidden /> Tải xuống
-                </span>
-              </ToolbarButton>
-              <ToolbarButton>
-                <span className="inline-flex items-center gap-xs [&_svg]:size-5 [&_svg]:text-fg-quaternary">
-                  <ArchiveIcon aria-hidden /> Lưu trữ
-                </span>
-              </ToolbarButton>
-              <ToolbarButton icon={<TrashIcon />} accessibleLabel="Xoá 3 mục" />
+              {BULK.map(([label, icon]) => (
+                <ToolbarButton
+                  key={label}
+                  icon={icon}
+                  tooltip={false}
+                  aria-label={`${label} 3 mục`}
+                  className="max-tablet:w-(--control-height-xs) max-tablet:px-0 max-tablet:[&>span:last-child]:hidden"
+                >
+                  {label}
+                </ToolbarButton>
+              ))}
             </Toolbar>
           </Section>
 

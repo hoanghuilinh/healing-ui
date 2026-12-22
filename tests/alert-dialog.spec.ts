@@ -72,6 +72,8 @@ test("alert dialog mobile: rộng 361, bo 26, lề 16, tiêu đề Text md; stac
   const d2 = page.getByRole("alertdialog", { name: "Xoá ảnh này?" })
   const c2 = d2.getByRole("button", { name: "Cancel" })
   await expect(c2).toBeFocused()
+  // Chờ hộp thoại phóng xong (vào từ 95%) rồi mới đo hai nút, nếu không hai lần đo rơi vào hai khung hình khác nhau.
+  await expect.poll(() => d2.evaluate((e) => Math.round(e.getBoundingClientRect().width))).toBe(361)
   const [a, b] = await Promise.all([c2.boundingBox(), d2.getByRole("button", { name: "Xoá" }).boundingBox()])
   expect(a!.x).toBeLessThan(b!.x)
   expect(Math.abs(a!.y - b!.y)).toBeLessThan(1)

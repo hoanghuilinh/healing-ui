@@ -15,6 +15,8 @@ Claude tự duyệt theo A13 (17/12/2026). Nguồn: Figma Rich text editor toolb
 
 A11y: role toolbar cần aria-label; Tab vào một lần, phím mũi tên đi giữa nút (Base UI roving tabindex); nút chỉ icon có aria-label và tooltip.
 
+Ngang hết chỗ thì xuống hàng trong khung (`flex-wrap`); thanh muốn một hàng và tự cuộn thì đặt `flex-nowrap overflow-x-auto` như block bulk-action-bar-01.
+
 ## Lên Stable (17/12/2026)
 
 Claude tự duyệt theo A13. Trang so Figma và code: thanh nổi https://claude.ai/artifact/LR9tMKw73ALbKu8U8S75j9; nút (Rich text editor icon) https://claude.ai/artifact/WMrEq7KfDD69FwQLddaD68

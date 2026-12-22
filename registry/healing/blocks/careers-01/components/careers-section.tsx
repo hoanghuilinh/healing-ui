@@ -163,7 +163,7 @@ export function CareersSection({
       className={cn(
         "flex max-w-[768px] flex-col gap-2xl tablet:gap-3xl",
         center && "mx-auto text-center",
-        type === "simple-02" && "desktop:w-[588px] desktop:shrink-0"
+        type === "simple-02" && "desktop:min-w-0 desktop:flex-1"
       )}
     >
       <div className="flex flex-col gap-xl">
@@ -198,7 +198,7 @@ export function CareersSection({
           : "grid grid-cols-1 gap-y-5xl tablet:grid-cols-2 tablet:gap-x-8xl tablet:gap-y-7xl",
         center && "mx-auto w-full max-w-[768px]",
         (type === "simple-02" || type === "simple-04") &&
-          "desktop:w-[588px] desktop:shrink-0"
+          "desktop:min-w-0 desktop:flex-1"
       )}
     >
       {jobs.map((job) => (
@@ -272,7 +272,7 @@ export function CareersSection({
           {list}
           <div
             aria-hidden
-            className="h-60 w-full bg-tertiary desktop:h-[624px] desktop:w-[588px] desktop:shrink-0"
+            className="h-60 w-full bg-tertiary desktop:h-[624px] desktop:min-w-0 desktop:flex-1"
           />
         </div>
       </>

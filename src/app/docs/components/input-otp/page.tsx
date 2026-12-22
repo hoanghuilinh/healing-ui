@@ -87,7 +87,7 @@ export default function InputOTPPage() {
             </Field>
           </Section>
 
-          <Section level={3} id="size" title="Size" note="sm, md, lg: ô 46, 80, 96 px; khe 8, 12, 12. md, lg rộng hơn màn hình điện thoại khi có 6 ô: dùng sm trên mobile.">
+          <Section level={3} id="size" title="Size" note="sm, md, lg: ô 46, 80, 96 px; khe 8, 12, 12. Khung hẹp thì các ô hẹp lại đều nhau; 6 ô trên điện thoại nên dùng sm.">
             <div className="flex flex-col gap-xl overflow-x-auto">
               {SIZES.map((size) => (
                 <InputOTP key={size} length={4} size={size} aria-label={`Mã, cỡ ${size}`} defaultValue="12" />

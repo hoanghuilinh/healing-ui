@@ -139,7 +139,7 @@ function BlogPostCard({ post, horizontal }: { post: BlogPost; horizontal?: boole
         aria-hidden="true"
         className={cn(
           "h-[240px] w-full shrink-0 rounded-2xl bg-tertiary tablet:aspect-[3/2] tablet:h-auto",
-          horizontal && "desktop:aspect-auto desktop:h-[213px] desktop:w-[320px]"
+          horizontal && "desktop:aspect-auto desktop:h-[213px] desktop:w-[min(320px,54%)]"
         )}
       />
       <div className="flex min-w-0 flex-1 flex-col gap-4xl">

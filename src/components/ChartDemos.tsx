@@ -202,7 +202,7 @@ const FLAT = [6, 8, 6, 7, 6, 8, 7]
 
 export function SparkChartDemo() {
   return (
-    <div className="grid grid-cols-3 gap-3xl">
+    <div className="flex flex-wrap gap-3xl">
       {(["area", "line", "bar"] as const).map((type) => (
         <div key={type} className="flex flex-col gap-2xl">
           <SparkChart
@@ -294,6 +294,7 @@ export function ChartCardStateDemo() {
     <div className="flex flex-col gap-2xl">
       <SegmentedControl
         aria-label="Card state"
+        className="max-tablet:w-full max-tablet:*:min-w-0"
         value={state}
         onValueChange={(value) => setState(value as ChartCardState)}
       >

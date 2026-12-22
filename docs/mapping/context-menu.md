@@ -1,6 +1,6 @@
 # Context menu: bảng ánh xạ (A11 bước 1 đến 3)
 
-Đọc [Context menu 11547:540792](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=11547-540792) ngày 16/12/2026: `type` simple · advanced, `open` false · true (4 biến thể). Menu mở là khung Menu (bo 12, padding dọc 6) với Menu item size md, rộng 216 (simple) và 240 (advanced); con trỏ 20 × 20, menu cách con trỏ 10 sang phải. [Mobile context menu 18266:338] chưa làm (gộp làm variant sau khi có Drawer, bảng mapping).
+Đọc [Context menu 11547:540792](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=11547-540792) ngày 16/12/2026: `type` simple · advanced, `open` false · true (4 biến thể). Menu mở là khung Menu (bo 12, padding dọc 6) với Menu item size md, rộng 216 (simple) và 240 (advanced); con trỏ 20 × 20, menu cách con trỏ 10 sang phải. [Mobile context menu 18266:338] là `size="mobile"` (thẻ xem trước chưa làm).
 
 **Trạng thái: Stable (17/12/2026, Claude tự duyệt theo A13); code `registry/healing/ui/context-menu.tsx`, trang `/docs/components/context-menu`.**
 

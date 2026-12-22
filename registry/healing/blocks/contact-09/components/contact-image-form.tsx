@@ -181,7 +181,7 @@ export function ContactImageForm({
               </Field>
               <Field orientation="horizontal" size="sm">
                 <Checkbox name="privacy" size="md" required />
-                <FieldLabel>
+                <FieldLabel size="md">
                   You agree to our friendly{" "}
                   <a
                     href="#privacy"

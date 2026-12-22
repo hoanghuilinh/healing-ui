@@ -258,7 +258,7 @@ function ComboboxChipsInput({ className, ...props }: Omit<ComboboxPrimitive.Inpu
     <ComboboxPrimitive.Input
       data-slot="input-group-control"
       className={cn(
-        "h-6 min-w-16 flex-1 bg-transparent text-primary outline-none placeholder:text-placeholder disabled:cursor-not-allowed",
+        "h-6 w-full min-w-16 flex-1 bg-transparent text-primary outline-none placeholder:text-placeholder disabled:cursor-not-allowed",
         size === "xs" || size === "sm" ? "h-5 text-sm" : "text-md",
         className
       )}

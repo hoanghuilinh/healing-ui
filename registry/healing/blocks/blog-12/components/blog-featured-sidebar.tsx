@@ -351,9 +351,9 @@ export function BlogFeaturedSidebar({
                 )
               })}
               <Pagination size="sm" aria-label="Blog pages" className="w-full justify-between pt-2xl shadow-[inset_0_1px_0_var(--color-border-secondary)] tablet:pt-3xl">
-                <PaginationPrevious variant="icon" className="tablet:hidden" disabled={page === 1} onClick={() => setPage(page - 1)} />
-                <PaginationPrevious variant="button" className="hidden tablet:inline-flex" disabled={page === 1} onClick={() => setPage(page - 1)} />
-                <PaginationContent className="hidden tablet:flex">
+                <PaginationPrevious variant="icon" className="desktop:hidden" disabled={page === 1} onClick={() => setPage(page - 1)} />
+                <PaginationPrevious variant="button" className="hidden desktop:inline-flex" disabled={page === 1} onClick={() => setPage(page - 1)} />
+                <PaginationContent className="hidden desktop:flex">
                   {pageItems.map((p, i) => (
                     <PaginationItem key={p ?? `gap-${i}`}>
                       {p === null ? (
@@ -366,11 +366,11 @@ export function BlogFeaturedSidebar({
                     </PaginationItem>
                   ))}
                 </PaginationContent>
-                <PaginationDetails className="tablet:hidden">
+                <PaginationDetails className="desktop:hidden">
                   Page {page} of {PAGES}
                 </PaginationDetails>
-                <PaginationNext variant="button" className="hidden tablet:inline-flex" disabled={page === PAGES} onClick={() => setPage(page + 1)} />
-                <PaginationNext variant="icon" className="tablet:hidden" disabled={page === PAGES} onClick={() => setPage(page + 1)} />
+                <PaginationNext variant="button" className="hidden desktop:inline-flex" disabled={page === PAGES} onClick={() => setPage(page + 1)} />
+                <PaginationNext variant="icon" className="desktop:hidden" disabled={page === PAGES} onClick={() => setPage(page + 1)} />
               </Pagination>
             </div>
           </Tabs>

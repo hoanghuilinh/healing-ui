@@ -3,9 +3,7 @@ import { expect, test } from "@playwright/test"
 
 import { PAGES, THEMES } from "./pages"
 
-// Hơn 1.000 trang độc lập: chạy song song trong cùng file, không dồn vào một worker (30 phút trên CI).
-test.describe.configure({ mode: "parallel" })
-
+// Hơn 1.000 test độc lập, mỗi trang hai mode sáng, tối: chạy song song (fullyParallel ở playwright.config.ts).
 for (const path of PAGES) {
   for (const theme of THEMES) {
     test(`axe: ${path} (${theme})`, async ({ page }) => {

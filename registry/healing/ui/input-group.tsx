@@ -133,7 +133,9 @@ function InputGroupInput({ className, htmlSize, disabled, ...props }: InputGroup
       data-slot="input-group-control"
       size={htmlSize}
       disabled={disabled ?? groupDisabled}
-      className={cn(CONTROL_BASE, CONTROL_SIZE[size], className)}
+      // w-full đi cùng flex-1: không đổi bề rộng, chỉ để ô co được dưới bề rộng mặc định của thẻ input (khoảng 20 chữ),
+      // nhờ vậy cột chứa nhóm vừa khung hẹp (WCAG 1.4.10, 320 px). Có htmlSize thì giữ bề rộng theo số ký tự.
+      className={cn(CONTROL_BASE, htmlSize === undefined && "w-full", CONTROL_SIZE[size], className)}
       {...props}
     />
   )
@@ -153,7 +155,7 @@ function InputGroupTextarea({ className, disabled, onValueChange, ...props }: In
       render={<textarea />}
       disabled={disabled ?? groupDisabled}
       onValueChange={onValueChange ? (v) => onValueChange(v) : undefined}
-      className={cn(CONTROL_BASE, textareaVariants({ size: TEXTAREA_SIZE[size], bare: true }), "resize-none", className)}
+      className={cn(CONTROL_BASE, "w-full", textareaVariants({ size: TEXTAREA_SIZE[size], bare: true }), "resize-none", className)}
       {...(props as Omit<InputPrimitive.Props, "className">)}
     />
   )

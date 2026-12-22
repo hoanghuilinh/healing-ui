@@ -100,7 +100,7 @@ pnpm tokens:import     # file xuất từ Figma (scripts/figma/README.md) -> tok
 pnpm tokens:contrast   # kiểm tra tương phản mọi cặp token, sáng và tối
 pnpm test:a11y         # mọi file test trừ visual, shots (project "behavior" trong playwright.config.ts, file mới tự chạy): axe trên mọi trang docs phải 0 lỗi, test hành vi, test template (mọi trang component đủ mục bắt buộc của A12)
 pnpm test:shots        # chụp 375px và 1280px, sáng và tối vào screenshots/ (CI tải lên artifact)
-pnpm test:visual       # so ảnh trang component với ảnh gốc (chỉ trên CI) + test cấu trúc viền; lệch thì CI đỏ
+pnpm test:visual       # so ảnh mọi trang component (phần Examples, bản sáng; 17 trang nền tảng so từng mục, thêm tối, hover, focus) và trang token với ảnh gốc (chỉ trên CI) + test cấu trúc viền; lệch thì CI đỏ
 pnpm test:visual:from-ci <PR> # đổi giao diện có chủ đích: lấy ảnh CI vừa chụp làm ảnh gốc, xem rồi commit
 pnpm figma:scan        # in đoạn quét Figma (description, Code syntax, link docs cũ) để dán vào MCP use_figma; phải ok: true (A9)
 pnpm figma:links       # kiểm link docs trong Figma (bản chụp docs/figma-doc-links.json): link hỏng thì CI dừng, link cũ còn redirect thì cảnh báo

@@ -51,7 +51,7 @@ function CommandMenuInput({ className, shortcut, ...props }: CommandMenuInputPro
       <AutocompletePrimitive.Input
         data-slot="command-menu-input"
         className={cn(
-          "h-6 min-w-0 flex-1 bg-transparent text-md text-primary outline-none placeholder:text-placeholder",
+          "h-6 w-full min-w-0 flex-1 bg-transparent text-md text-primary outline-none placeholder:text-placeholder",
           className
         )}
         {...props}

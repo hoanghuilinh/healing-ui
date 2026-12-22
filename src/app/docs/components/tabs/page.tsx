@@ -302,7 +302,7 @@ export default function TabsPage() {
       figmaDiff={
         <>
           <li>Tabs và Tabs (vertical) là một component: orientation ở Tabs. type line-vertical, line-filled-vertical của Tab là line, line-filled-brand khi dọc.</li>
-          <li>breakpoint mobile (đổi thành Select) và showScrollButtons chưa làm (ghi vào việc tiếp theo); hàng tab dài hơn khung thì bọc TabsList trong vùng cuộn ngang.</li>
+          <li>breakpoint mobile (đổi thành Select) là TabsSelect, showScrollButtons là scrollButtons. Hàng tab dài hơn khung luôn cuộn ngang trong hàng, tab đang chọn tự cuộn vào khung; khi đó vòng focus vẽ phía trong tab để không bị khung cuộn cắt.</li>
           <li>selected là value của Tabs; showIcon, showBadge là icon, TabsBadge làm con.</li>
         </>
       }

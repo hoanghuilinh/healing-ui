@@ -21,3 +21,4 @@ A11y: role="meter", aria-valuetext = giá trị + tên vùng hiện tại; SVG a
 Claude tự duyệt theo A13. Trang so Figma và code (zones, single; có và không vạch mục tiêu; xs md xl): https://claude.ai/artifact/5QhwDw8TZ8oPHYEvQ5NZ74
 - Sửa: vạch chỉ giá trị đủ 4 × (nét + 8), viền trắng 2 vẽ phía ngoài (paint-order) như Figma.
 - Giữ: tên vùng đặt giữa mỗi vùng (Figma cố định ba vị trí); vạch mục tiêu type single đặt trên cung (Figma lệch ra ngoài, FB-77).
+- Khung hẹp hơn 202, 266, 332 thì cung co theo khung, giữ tỉ lệ (22/12/2026).

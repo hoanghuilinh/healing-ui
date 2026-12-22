@@ -198,7 +198,8 @@ export default function ToastPage() {
         <>
           <li>Property style của Figma thành variant.</li>
           <li>showIcon, showActions, showSecondaryAction, showClose, showDescription là có hay không icon, action, secondaryAction, closable, description.</li>
-          <li>Notification (1135:618) là toast.notification() và NotificationView; type theo intent, avatar, progress. breakpoint mobile là cùng bố cục co theo bề rộng. type image (ảnh bên trái, rộng 496) chưa làm. Snackbar (mobile) chưa làm.</li>
+          <li>Notification (1135:618) là toast.notification() và NotificationView; type theo intent, avatar, progress. breakpoint mobile là cùng bố cục co theo bề rộng. type image (ảnh bên trái, rộng 496) chưa làm.</li>
+          <li>Snackbar (17018:7843, mobile) là toast.snackbar() và SnackbarView.</li>
         </>
       }
     />

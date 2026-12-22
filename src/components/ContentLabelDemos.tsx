@@ -74,7 +74,7 @@ export function VariantsDemo() {
         )
         return (
           <div key={size} className="flex flex-col items-start gap-xl desktop:flex-row">
-            <ContentLabel size={size} leading={leading} title="Content title" description="Supporting text" className="w-80" />
+            <ContentLabel size={size} leading={leading} title="Content title" description="Supporting text" className="w-full max-w-80" />
             <ContentLabel
               size={size}
               container="card"
@@ -84,7 +84,7 @@ export function VariantsDemo() {
               badge={<Badge size="sm" color="gray">Label</Badge>}
               description="Supporting text"
               onRemove={() => {}}
-              className="w-90"
+              className="w-full max-w-90"
             />
           </div>
         )
