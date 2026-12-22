@@ -324,6 +324,15 @@ function HistoryButton({ type }: { type: "undo" | "redo" }) {
   )
 }
 
+// Popup đóng xong animation mới trả focus. Lúc đó người dùng có thể đã sang nút khác trong editor: giữ nguyên, không giật focus.
+function returnFocus(editor: Editor | null) {
+  const dom = editor?.view.dom
+  const inside = dom
+    ?.closest("[data-slot=rich-text-editor]")
+    ?.contains(document.activeElement)
+  return inside ? false : (dom ?? true)
+}
+
 function TextStyleSelect() {
   const { editor, disabled } = useRichTextEditor()
   const value = useTool((current) => {
@@ -358,7 +367,7 @@ function TextStyleSelect() {
             </SelectTrigger>
           }
         />
-        <SelectContent finalFocus={() => editor?.view.dom ?? true}>
+        <SelectContent finalFocus={() => returnFocus(editor)}>
           {TEXT_STYLES.map((style) => (
             <SelectItem key={style.value} value={style.value}>
               {style.label}
@@ -395,10 +404,7 @@ function ColorMenu() {
         }
         render={<MenuTrigger />}
       />
-      <MenuContent
-        className="min-w-40"
-        finalFocus={() => editor?.view.dom ?? true}
-      >
+      <MenuContent className="min-w-40" finalFocus={() => returnFocus(editor)}>
         <MenuRadioGroup
           value={value}
           onValueChange={(next: string) => {
@@ -486,7 +492,7 @@ function LinkButton() {
         align="start"
         aria-label="Link"
         initialFocus={inputRef}
-        finalFocus={() => editor?.view.dom ?? true}
+        finalFocus={() => returnFocus(editor)}
       >
         {/* Không dùng form: editor có thể nằm trong form của trang. */}
         <Field invalid={invalid}>
