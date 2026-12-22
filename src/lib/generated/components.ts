@@ -7,7 +7,7 @@ export type ComponentEntry = {
   /** Từ khoá theo việc (mục 16 của bảng), chỉ cho search. */
   keywords: readonly string[]
   category: string
-  group: "components" | "ai"
+  group: "components" | "charts" | "ai"
   /** Có trang docs (src/app/docs/components/<slug>). Không có thì sidebar ghi "Coming soon". */
   hasPage: boolean
 }
@@ -24,6 +24,23 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     ],
     "category": "Layout",
     "group": "components",
+    "hasPage": true
+  },
+  {
+    "name": "Activity gauge",
+    "slug": "activity-gauge",
+    "aliases": [
+      "Radial chart",
+      "Progress rings"
+    ],
+    "keywords": [
+      "vòng tiến độ",
+      "vòng hoạt động",
+      "mục tiêu ngày",
+      "activity rings"
+    ],
+    "category": "Charts",
+    "group": "charts",
     "hasPage": true
   },
   {
@@ -75,6 +92,19 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     ],
     "category": "Navigation",
     "group": "components",
+    "hasPage": true
+  },
+  {
+    "name": "Area chart",
+    "slug": "area-chart",
+    "aliases": [],
+    "keywords": [
+      "biểu đồ vùng",
+      "biểu đồ miền",
+      "xu hướng"
+    ],
+    "category": "Charts",
+    "group": "charts",
     "hasPage": true
   },
   {
@@ -221,6 +251,53 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "hasPage": true
   },
   {
+    "name": "Bar chart",
+    "slug": "bar-chart",
+    "aliases": [
+      "Column chart"
+    ],
+    "keywords": [
+      "biểu đồ cột",
+      "biểu đồ thanh",
+      "column chart"
+    ],
+    "category": "Charts",
+    "group": "charts",
+    "hasPage": true
+  },
+  {
+    "name": "Bar list",
+    "slug": "bar-list",
+    "aliases": [
+      "Ranked list"
+    ],
+    "keywords": [
+      "danh sách xếp hạng",
+      "trang xem nhiều nhất",
+      "nguồn truy cập",
+      "top sources"
+    ],
+    "category": "Charts",
+    "group": "charts",
+    "hasPage": true
+  },
+  {
+    "name": "Box plot",
+    "slug": "box-plot",
+    "aliases": [
+      "Box and whisker plot"
+    ],
+    "keywords": [
+      "biểu đồ hộp",
+      "trung vị",
+      "tứ phân vị",
+      "ngoại lai"
+    ],
+    "category": "Charts",
+    "group": "charts",
+    "hasPage": true
+  },
+  {
     "name": "Breadcrumb",
     "slug": "breadcrumb",
     "aliases": [
@@ -251,6 +328,20 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     ],
     "category": "Data display",
     "group": "components",
+    "hasPage": true
+  },
+  {
+    "name": "Bullet chart",
+    "slug": "bullet-chart",
+    "aliases": [],
+    "keywords": [
+      "so với mục tiêu",
+      "thực tế và kế hoạch",
+      "vùng đánh giá",
+      "target"
+    ],
+    "category": "Charts",
+    "group": "charts",
     "hasPage": true
   },
   {
@@ -317,6 +408,23 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "hasPage": true
   },
   {
+    "name": "Candlestick chart",
+    "slug": "candlestick-chart",
+    "aliases": [
+      "OHLC chart",
+      "Stock chart"
+    ],
+    "keywords": [
+      "biểu đồ nến",
+      "giá cổ phiếu",
+      "chứng khoán",
+      "tỉ giá"
+    ],
+    "category": "Charts",
+    "group": "charts",
+    "hasPage": true
+  },
+  {
     "name": "Card",
     "slug": "card",
     "aliases": [
@@ -347,6 +455,20 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "hasPage": true
   },
   {
+    "name": "Category bar",
+    "slug": "category-bar",
+    "aliases": [],
+    "keywords": [
+      "thanh phân đoạn",
+      "phân bổ ngân sách",
+      "dung lượng lưu trữ",
+      "thang điểm"
+    ],
+    "category": "Charts",
+    "group": "charts",
+    "hasPage": true
+  },
+  {
     "name": "Chain of thought",
     "slug": "chain-of-thought",
     "aliases": [],
@@ -366,8 +488,22 @@ export const COMPONENTS: readonly ComponentEntry[] = [
       "dashboard",
       "graph"
     ],
-    "category": "Data display",
-    "group": "components",
+    "category": "Charts",
+    "group": "charts",
+    "hasPage": true
+  },
+  {
+    "name": "Chart card",
+    "slug": "chart-card",
+    "aliases": [],
+    "keywords": [
+      "thẻ biểu đồ",
+      "khung biểu đồ",
+      "thẻ dashboard",
+      "trạng thái tải biểu đồ"
+    ],
+    "category": "Charts",
+    "group": "charts",
     "hasPage": true
   },
   {
@@ -526,6 +662,21 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "hasPage": true
   },
   {
+    "name": "Combo chart",
+    "slug": "combo-chart",
+    "aliases": [
+      "Composed chart"
+    ],
+    "keywords": [
+      "biểu đồ kết hợp",
+      "cột và đường",
+      "hai trục"
+    ],
+    "category": "Charts",
+    "group": "charts",
+    "hasPage": true
+  },
+  {
     "name": "Combobox",
     "slug": "combobox",
     "aliases": [
@@ -672,6 +823,20 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "hasPage": true
   },
   {
+    "name": "Delta bar",
+    "slug": "delta-bar",
+    "aliases": [],
+    "keywords": [
+      "mức tăng giảm",
+      "chênh lệch",
+      "so với kỳ trước",
+      "lệch so với mục tiêu"
+    ],
+    "category": "Charts",
+    "group": "charts",
+    "hasPage": true
+  },
+  {
     "name": "Description list",
     "slug": "description-list",
     "aliases": [
@@ -713,6 +878,22 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "keywords": [],
     "category": "Foundations, utility",
     "group": "components",
+    "hasPage": true
+  },
+  {
+    "name": "Donut chart",
+    "slug": "donut-chart",
+    "aliases": [
+      "Pie chart"
+    ],
+    "keywords": [
+      "biểu đồ tròn",
+      "biểu đồ vòng",
+      "pie chart",
+      "tỉ trọng"
+    ],
+    "category": "Charts",
+    "group": "charts",
     "hasPage": true
   },
   {
@@ -899,6 +1080,20 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "hasPage": true
   },
   {
+    "name": "Funnel chart",
+    "slug": "funnel-chart",
+    "aliases": [],
+    "keywords": [
+      "biểu đồ phễu",
+      "tỉ lệ chuyển đổi",
+      "conversion",
+      "bước rơi rụng"
+    ],
+    "category": "Charts",
+    "group": "charts",
+    "hasPage": true
+  },
+  {
     "name": "Gantt chart",
     "slug": "gantt-chart",
     "aliases": [
@@ -915,6 +1110,38 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     ],
     "category": "Forms",
     "group": "components",
+    "hasPage": true
+  },
+  {
+    "name": "Heatmap",
+    "slug": "heatmap",
+    "aliases": [
+      "Heat map",
+      "Calendar heatmap",
+      "Contribution graph"
+    ],
+    "keywords": [
+      "bản đồ nhiệt",
+      "giờ cao điểm",
+      "lịch hoạt động",
+      "theo giờ và ngày"
+    ],
+    "category": "Charts",
+    "group": "charts",
+    "hasPage": true
+  },
+  {
+    "name": "Histogram",
+    "slug": "histogram",
+    "aliases": [],
+    "keywords": [
+      "biểu đồ tần suất",
+      "phân bố",
+      "phân phối",
+      "khoảng giá trị"
+    ],
+    "category": "Charts",
+    "group": "charts",
     "hasPage": true
   },
   {
@@ -1101,6 +1328,19 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "hasPage": true
   },
   {
+    "name": "Line chart",
+    "slug": "line-chart",
+    "aliases": [],
+    "keywords": [
+      "biểu đồ đường",
+      "xu hướng",
+      "dự báo"
+    ],
+    "category": "Charts",
+    "group": "charts",
+    "hasPage": true
+  },
+  {
     "name": "Link",
     "slug": "link",
     "aliases": [
@@ -1130,6 +1370,25 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     ],
     "category": "Data display",
     "group": "components",
+    "hasPage": true
+  },
+  {
+    "name": "Map chart",
+    "slug": "map-chart",
+    "aliases": [
+      "World map chart",
+      "Vietnam map chart",
+      "Choropleth map",
+      "Bubble map"
+    ],
+    "keywords": [
+      "bản đồ",
+      "theo quốc gia",
+      "theo tỉnh thành",
+      "vị trí khách hàng"
+    ],
+    "category": "Charts",
+    "group": "charts",
     "hasPage": true
   },
   {
@@ -1449,6 +1708,21 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "hasPage": true
   },
   {
+    "name": "Radar chart",
+    "slug": "radar-chart",
+    "aliases": [
+      "Spider chart"
+    ],
+    "keywords": [
+      "biểu đồ mạng nhện",
+      "so nhiều tiêu chí",
+      "đánh giá kỹ năng"
+    ],
+    "category": "Charts",
+    "group": "charts",
+    "hasPage": true
+  },
+  {
     "name": "Radio group",
     "slug": "radio-group",
     "aliases": [
@@ -1557,6 +1831,39 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     ],
     "category": "Forms",
     "group": "components",
+    "hasPage": true
+  },
+  {
+    "name": "Sankey chart",
+    "slug": "sankey-chart",
+    "aliases": [
+      "Sankey diagram",
+      "Flow diagram"
+    ],
+    "keywords": [
+      "dòng chảy",
+      "luồng truy cập",
+      "dòng tiền",
+      "hành trình người dùng"
+    ],
+    "category": "Charts",
+    "group": "charts",
+    "hasPage": true
+  },
+  {
+    "name": "Scatter chart",
+    "slug": "scatter-chart",
+    "aliases": [
+      "Scatter plot",
+      "Bubble chart"
+    ],
+    "keywords": [
+      "biểu đồ phân tán",
+      "tương quan",
+      "biểu đồ bong bóng"
+    ],
+    "category": "Charts",
+    "group": "charts",
     "hasPage": true
   },
   {
@@ -1740,6 +2047,21 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "keywords": [],
     "category": "AI Elements",
     "group": "ai",
+    "hasPage": true
+  },
+  {
+    "name": "Spark chart",
+    "slug": "spark-chart",
+    "aliases": [
+      "Sparkline"
+    ],
+    "keywords": [
+      "biểu đồ nhỏ",
+      "sparkline",
+      "biểu đồ mini"
+    ],
+    "category": "Charts",
+    "group": "charts",
     "hasPage": true
   },
   {
@@ -2117,6 +2439,22 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "hasPage": true
   },
   {
+    "name": "Tracker",
+    "slug": "tracker",
+    "aliases": [
+      "Uptime tracker"
+    ],
+    "keywords": [
+      "uptime",
+      "lịch sử trạng thái",
+      "chấm công",
+      "lịch sử deploy"
+    ],
+    "category": "Charts",
+    "group": "charts",
+    "hasPage": true
+  },
+  {
     "name": "Tree view",
     "slug": "tree-view",
     "aliases": [
@@ -2131,6 +2469,22 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "hasPage": true
   },
   {
+    "name": "Treemap",
+    "slug": "treemap",
+    "aliases": [
+      "Tree map"
+    ],
+    "keywords": [
+      "bản đồ cây",
+      "cơ cấu",
+      "tỉ trọng nhiều mục",
+      "ngân sách theo mục"
+    ],
+    "category": "Charts",
+    "group": "charts",
+    "hasPage": true
+  },
+  {
     "name": "Video player",
     "slug": "video-player",
     "aliases": [],
@@ -2141,6 +2495,22 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     ],
     "category": "Media",
     "group": "components",
+    "hasPage": true
+  },
+  {
+    "name": "Waterfall chart",
+    "slug": "waterfall-chart",
+    "aliases": [
+      "Bridge chart"
+    ],
+    "keywords": [
+      "biểu đồ thác nước",
+      "lãi lỗ",
+      "tăng giảm từng khoản",
+      "dòng tiền"
+    ],
+    "category": "Charts",
+    "group": "charts",
     "hasPage": true
   },
   {

@@ -11,6 +11,7 @@ import {
 import { cn } from "@/registry/healing/lib/utils"
 import {
   cartesianLayers,
+  labelWidth,
   CartesianFrame,
   COMPACT,
   DatumTooltip,
@@ -130,7 +131,7 @@ function EdgeTick({
   const active = useActiveLabelX()
   if (!scale) return null
   // Nhãn đầu, cuối canh vào trong khung nên lấn thêm nửa nhãn về phía nhãn kế bên.
-  const space = Math.max(...edges.map((edge) => edge.length)) * 7 * 1.5 + 8
+  const space = labelWidth(edges) * 1.5 + 8
   const step = compact ? count : Math.ceil(space / scale.slot)
   const last = index === count - 1 && count % step === 0 ? [count] : []
   return [index, ...last].map((edge) => {

@@ -14,6 +14,10 @@ import { Badge } from "@/registry/healing/ui/badge"
 import { Button } from "@/registry/healing/ui/button"
 import { Card, CardDescription, CardTitle } from "@/registry/healing/ui/card"
 import {
+  chartText,
+  type ChartTextProps,
+} from "@/registry/healing/ui/chart-base"
+import {
   EmptyState,
   EmptyStateContent,
   EmptyStateDescription,
@@ -54,25 +58,27 @@ type ChartCardProps = Omit<React.ComponentProps<"section">, "title"> & {
   onRetry?: () => void
   /** Nút Clear filters khi state="no-results". */
   onClearFilters?: () => void
-  /** Đổi chữ thông điệp của state đang hiện. */
+  /** Đổi tiêu đề, mô tả của state đang hiện. */
   message?: { title?: React.ReactNode; description?: React.ReactNode }
+  /** Đổi chữ có sẵn (tiếng Anh). Dùng chung bộ chữ với các biểu đồ. */
+  labels?: ChartTextProps["labels"]
 }
 
 const MESSAGE = {
   empty: {
     icon: ChartColumnIcon,
-    title: "No data yet",
-    description: "Data will appear here once it is collected.",
+    title: "emptyTitle",
+    description: "emptyText",
   },
   error: {
     icon: TriangleWarningIcon,
-    title: "Couldn’t load data",
-    description: "Check your connection and try again.",
+    title: "errorTitle",
+    description: "errorText",
   },
   "no-results": {
     icon: MagnifierSlashIcon,
-    title: "No results",
-    description: "Try changing the filters or date range.",
+    title: "noResultsTitle",
+    description: "noResultsText",
   },
 } as const
 
@@ -95,11 +101,13 @@ function ChartCard({
   onRetry,
   onClearFilters,
   message,
+  labels,
   className,
   children,
   ...props
 }: ChartCardProps) {
   const id = React.useId()
+  const names = chartText({ labels }).labels
   const good = delta?.positive ?? delta?.direction === "up"
   const DeltaIcon = delta?.direction === "down" ? ArrowDownIcon : ArrowUpIcon
   const info =
@@ -164,62 +172,68 @@ function ChartCard({
           data-slot="chart-card-content"
           className="flex min-h-[254px] flex-col tablet:min-h-[294px]"
         >
-          {state === "default" && children}
-          {state === "loading" && (
-            <div className="flex flex-1 flex-col justify-end gap-md">
-              <span className="sr-only">Loading chart</span>
-              <div aria-hidden className="flex h-47 items-end gap-md">
-                {BARS.map((height, i) => (
-                  <Skeleton
-                    key={i}
-                    shape="rectangle"
-                    className="w-auto flex-1 rounded-xs max-tablet:nth-[n+10]:hidden"
-                    style={{ height: `${height}%` }}
-                  />
-                ))}
+          {/* Có sẵn từ đầu nên trình đọc màn hình đọc được lúc state đổi; biểu đồ nằm ngoài để không đọc cả bảng số. */}
+          <div
+            role="status"
+            className={state === "default" ? undefined : "flex flex-1 flex-col"}
+          >
+            {state === "loading" && (
+              <div className="flex flex-1 flex-col justify-end gap-md">
+                <span className="sr-only">{names.loading}</span>
+                <div aria-hidden className="flex h-47 items-end gap-md">
+                  {BARS.map((height, i) => (
+                    <Skeleton
+                      key={i}
+                      shape="rectangle"
+                      className="w-auto flex-1 rounded-xs max-tablet:nth-[n+10]:hidden"
+                      style={{ height: `${height}%` }}
+                    />
+                  ))}
+                </div>
+                <Skeleton shape="line" className="h-3 w-full" />
               </div>
-              <Skeleton shape="line" className="h-3 w-full" />
-            </div>
-          )}
-          {info && (
-            <EmptyState className="my-auto gap-xl">
-              <EmptyStateHeader>
-                <EmptyStateMedia className="mb-md">
-                  <FeaturedIcon
-                    type="soft"
-                    size="md"
-                    color={state === "error" ? "error" : "gray"}
-                  >
-                    <info.icon />
-                  </FeaturedIcon>
-                </EmptyStateMedia>
-                <EmptyStateTitle as="p" className="text-sm">
-                  {message?.title ?? info.title}
-                </EmptyStateTitle>
-                <EmptyStateDescription>
-                  {message?.description ?? info.description}
-                </EmptyStateDescription>
-              </EmptyStateHeader>
-              {state === "error" && onRetry && (
-                <EmptyStateContent className="w-auto">
-                  <Button size="sm" hierarchy="secondary" onClick={onRetry}>
-                    Try again
-                  </Button>
-                </EmptyStateContent>
-              )}
-              {state === "no-results" && onClearFilters && (
-                <EmptyStateContent className="w-auto">
-                  <Button
-                    size="sm"
-                    hierarchy="tertiary"
-                    onClick={onClearFilters}
-                  >
-                    Clear filters
-                  </Button>
-                </EmptyStateContent>
-              )}
-            </EmptyState>
-          )}
+            )}
+            {info && (
+              <EmptyState className="my-auto gap-xl">
+                <EmptyStateHeader>
+                  <EmptyStateMedia className="mb-md">
+                    <FeaturedIcon
+                      type="soft"
+                      size="md"
+                      color={state === "error" ? "error" : "gray"}
+                    >
+                      <info.icon />
+                    </FeaturedIcon>
+                  </EmptyStateMedia>
+                  <EmptyStateTitle as="p" className="text-sm">
+                    {message?.title ?? names[info.title]}
+                  </EmptyStateTitle>
+                  <EmptyStateDescription>
+                    {message?.description ?? names[info.description]}
+                  </EmptyStateDescription>
+                </EmptyStateHeader>
+                {state === "error" && onRetry && (
+                  <EmptyStateContent className="w-auto">
+                    <Button size="sm" hierarchy="secondary" onClick={onRetry}>
+                      {names.retry}
+                    </Button>
+                  </EmptyStateContent>
+                )}
+                {state === "no-results" && onClearFilters && (
+                  <EmptyStateContent className="w-auto">
+                    <Button
+                      size="sm"
+                      hierarchy="tertiary"
+                      onClick={onClearFilters}
+                    >
+                      {names.clearFilters}
+                    </Button>
+                  </EmptyStateContent>
+                )}
+              </EmptyState>
+            )}
+          </div>
+          {state === "default" && children}
         </div>
         {footer && <div className="text-xs text-quaternary">{footer}</div>}
       </Card>

@@ -1280,6 +1280,20 @@
       ]
     },
     {
+      "name": "chart-labels",
+      "type": "registry:ui",
+      "title": "Chart labels",
+      "description": "Chữ có sẵn của mọi biểu đồ bằng tiếng Việt, tiếng Nhật.",
+      "registryDependencies": ["@healing/tokens", "@healing/chart-base"],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/chart",
+      "files": [
+        {
+          "path": "registry/healing/ui/chart-labels.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "chart-marks",
       "type": "registry:ui",
       "title": "Chart marks",
@@ -1807,6 +1821,7 @@
         "@healing/badge",
         "@healing/button",
         "@healing/card",
+        "@healing/chart-base",
         "@healing/empty-state",
         "@healing/featured-icon",
         "@healing/skeleton"

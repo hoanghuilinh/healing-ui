@@ -6,6 +6,7 @@ import { Bar, BarChart as RechartsBarChart } from "recharts"
 import { cn } from "@/registry/healing/lib/utils"
 import {
   cartesianLayers,
+  labelWidth,
   CartesianFrame,
   DatumTooltip,
   HALO,
@@ -79,12 +80,21 @@ function WaterfallBars({
   steps: readonly Step[]
   colors: Record<Kind, string>
   showConnectors: boolean
-  /** Số ngắn trên cột; bỏ trống thì không có nhãn. */
+  /** Số trên cột; bỏ trống thì không có nhãn. */
   dataLabel?: (value: number) => string
 }) {
   const scale = usePlotScale(steps.length)
   if (!scale) return null
   const width = scale.slot * 0.6
+  const labels = dataLabel
+    ? steps.map((step) =>
+        step.kind === "total"
+          ? dataLabel(step.value)
+          : chartSigned(step.value, dataLabel)
+      )
+    : []
+  // Ô hẹp hơn nhãn thì bỏ nhãn: số vẫn có ở tooltip và bảng.
+  const fits = dataLabel && scale.slot >= labelWidth(labels) + 4
   return steps.map((step, index) => {
     const x = scale.x(index) - width / 2
     const top = scale.y(Math.max(step.from, step.to))
@@ -111,8 +121,7 @@ function WaterfallBars({
             strokeDasharray="3 3"
           />
         )}
-        {/* Ô hẹp hơn nhãn thì bỏ nhãn: số vẫn có ở tooltip và bảng. */}
-        {dataLabel && scale.slot >= 40 && (
+        {fits && (
           <text
             x={x + width / 2}
             y={top - 6}
@@ -122,9 +131,7 @@ function WaterfallBars({
               "fill-(--color-text-secondary) text-xs font-medium"
             )}
           >
-            {step.kind === "total"
-              ? dataLabel(step.value)
-              : chartSigned(step.value, dataLabel)}
+            {labels[index]}
           </text>
         )}
       </g>
@@ -252,7 +259,9 @@ function WaterfallChart(props: WaterfallChartProps) {
             steps={steps}
             colors={colors}
             showConnectors={showConnectors}
-            dataLabel={showDataLabels ? text.compact : undefined}
+            dataLabel={
+              showDataLabels ? (rest.valueFormatter ?? text.compact) : undefined
+            }
           />
         </PlotLayer>
         {layers.front}

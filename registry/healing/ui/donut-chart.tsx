@@ -154,8 +154,17 @@ function DonutChart({
                 shape={(sector) => {
                   const key = data[sector.index ?? 0]?.key ?? ""
                   return (
+                    // Không rải cả sector: Recharts gộp dòng dữ liệu vào đó, có khoá "key" trùng key của React.
                     <Sector
-                      {...sector}
+                      className="recharts-sector"
+                      cx={sector.cx}
+                      cy={sector.cy}
+                      innerRadius={sector.innerRadius}
+                      outerRadius={sector.outerRadius}
+                      startAngle={sector.startAngle}
+                      endAngle={sector.endAngle}
+                      stroke={sector.stroke}
+                      strokeWidth={sector.strokeWidth}
                       fill={chartColor(config, key)}
                       opacity={highlight && highlight !== key ? 0.3 : 1}
                     />

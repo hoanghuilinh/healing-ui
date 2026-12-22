@@ -167,15 +167,23 @@ function useActiveLabelX() {
 /** Mỗi nhãn cần ngần này bề rộng khi trục có nhiều mốc (Figma Candlestick: ô 58 thì cách một nhãn). */
 const LABEL_SPACE = 72
 
-/** Nhãn trục danh mục nằm ngang; khung hẹp chỉ hiện đầu và cuối. Nhường chỗ cho nhãn đang trỏ. */
+/** Bề rộng của nhãn 12 px dài nhất, ước theo 7 px mỗi ký tự: đủ để biết nhãn có vừa ô không. */
+const labelWidth = (labels: readonly string[]) =>
+  Math.max(0, ...labels.map((label) => label.length)) * 7
+
+/** Nhãn trục danh mục nằm ngang; khung hẹp không đủ chỗ thì chỉ hiện đầu và cuối. Nhường chỗ cho nhãn đang trỏ. */
 function CategoryTick({
   x,
   index = 0,
   payload,
   visibleTicksCount = 0,
+  count = 0,
   even = false,
 }: TickProps & {
+  /** Recharts tự truyền: số nhãn còn lại sau khi bỏ nhãn đè nhau. */
   visibleTicksCount?: number
+  /** Tổng số mốc của trục. */
+  count?: number
   /** Trục có quá nhiều mốc: cách đều vài mốc mới hiện một nhãn. */
   even?: boolean
 }) {
@@ -183,21 +191,21 @@ function CategoryTick({
   const compact = (useChartWidth() ?? 0) < COMPACT
   const active = useActiveLabelX()
   if (!plot) return null
-  const first = index === 0
-  const last = index === visibleTicksCount - 1
-  if (compact && !first && !last) return null
   const step = even
     ? Math.ceil(LABEL_SPACE / (plot.width / visibleTicksCount))
     : 1
-  if (!compact && index % step) return null
-  const edge = compact ? (first ? plot.x : plot.x + plot.width) : Number(x)
-  if (active && Math.abs(active.x - edge) < (compact ? 48 : 24)) return null
+  const ends = compact && (step > 1 || visibleTicksCount < count)
+  const first = index === 0
+  const last = index === visibleTicksCount - 1
+  if (ends ? !first && !last : index % step) return null
+  const edge = ends ? (first ? plot.x : plot.x + plot.width) : Number(x)
+  if (active && Math.abs(active.x - edge) < (ends ? 48 : 24)) return null
   return (
     <text
       className={TICK}
       x={edge}
       y={plot.y + plot.height + 26}
-      textAnchor={compact ? (first ? "start" : "end") : "middle"}
+      textAnchor={ends ? (first ? "start" : "end") : "middle"}
     >
       {rowText(payload?.value)}
     </text>
@@ -304,6 +312,7 @@ type ShapeProps = {
   width?: number
   height?: number
   fill?: string
+  opacity?: number | string
   index?: number
 }
 
@@ -314,6 +323,7 @@ function BarShape({
   width = 0,
   height = 0,
   fill,
+  opacity,
   horizontal,
   gap,
   rounded,
@@ -337,12 +347,12 @@ function BarShape({
       ? [0, 2, 2, 0]
       : [2, 2, 0, 0]
   return (
-    <>
+    <g opacity={opacity}>
       <Rectangle {...box} radius={radius} fill={fill} />
       {stripes && (
         <Rectangle {...box} radius={radius} fill={`url(#${stripes})`} />
       )}
-    </>
+    </g>
   )
 }
 
@@ -372,6 +382,7 @@ function barShape({
         width={props.width}
         height={props.height}
         fill={props.fill}
+        opacity={props.opacity}
         horizontal={horizontal}
         gap={stacked && filled[0] !== key}
         rounded={!stacked || filled[filled.length - 1] === key}
@@ -659,7 +670,11 @@ function cartesianLayers({
         axisLine={false}
         tickLine={false}
         interval={tick ? 0 : "preserveStartEnd"}
-        tick={showXAxis ? (tick ?? <CategoryTick />) : false}
+        tick={
+          showXAxis
+            ? (tick ?? <CategoryTick count={chart.data.length} />)
+            : false
+        }
       />,
       <YAxis
         key="y"
@@ -743,6 +758,7 @@ export {
   DatumTooltip,
   DIM,
   endLabel,
+  labelWidth,
   GRID,
   HALO,
   MARGIN,

@@ -42,12 +42,13 @@ const COLOR: Record<TrackerStatus, string> = {
   neutral: "bg-quaternary",
 }
 
-const TEXT: Record<TrackerStatus, string> = {
-  success: "Operational",
-  warning: "Degraded",
-  error: "Outage",
-  neutral: "No data",
-}
+/** Khoá chữ mặc định trong bộ chữ chung. */
+const TEXT = {
+  success: "operational",
+  warning: "degraded",
+  error: "outage",
+  neutral: "noData",
+} as const satisfies Record<TrackerStatus, string>
 
 /** Dải ô trạng thái theo thời gian: uptime, lịch sử deploy, chấm công. */
 function Tracker({
@@ -61,10 +62,8 @@ function Tracker({
   ...props
 }: TrackerProps) {
   const names = chartText({ labels }).labels
-  const statusOf = (block: TrackerBlock) =>
-    block.text ??
-    statusLabels?.[block.status ?? "neutral"] ??
-    TEXT[block.status ?? "neutral"]
+  const statusOf = ({ text, status = "neutral" }: TrackerBlock) =>
+    text ?? statusLabels?.[status] ?? names[TEXT[status]]
   return (
     <div
       data-slot="tracker"

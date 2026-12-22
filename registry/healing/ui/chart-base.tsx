@@ -141,6 +141,20 @@ const CHART_LABELS = {
   close: "Close",
   up: "Up",
   down: "Down",
+  // Tracker
+  operational: "Operational",
+  degraded: "Degraded",
+  outage: "Outage",
+  // Chart card
+  loading: "Loading chart",
+  emptyTitle: "No data yet",
+  emptyText: "Data will appear here once it is collected.",
+  errorTitle: "Couldn’t load data",
+  errorText: "Check your connection and try again.",
+  retry: "Try again",
+  noResultsTitle: "No results",
+  noResultsText: "Try changing the filters or date range.",
+  clearFilters: "Clear filters",
 }
 
 type ChartLabels = Record<keyof typeof CHART_LABELS, string>

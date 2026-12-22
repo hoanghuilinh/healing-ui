@@ -1,9 +1,29 @@
 {
   "scannedAt": "2026-12-13T12:13:59.999Z",
   "note": "Dòng \"Từ khoá:\" của từng set Figma, lấy từ kết quả pnpm figma:scan (khoá keywords). pnpm mapping:build so với mục 16 của docs/mapping/component-mapping.md. pending: lệch đã biết, chờ đợt CS ghi kèm (cảnh báo, không dừng); xoá khỏi pending sau đợt CS và quét lại. skip: component không có set riêng để gắn từ khoá.",
-  "pending": {},
+  "pending": {
+    "Activity gauge": "CS-333",
+    "Bar list": "CS-333",
+    "Box plot": "CS-333",
+    "Bullet chart": "CS-333",
+    "Candlestick chart": "CS-333",
+    "Category bar": "CS-333",
+    "Chart card": "CS-333",
+    "Delta bar": "CS-333",
+    "Funnel chart": "CS-333",
+    "Heatmap": "CS-333",
+    "Histogram": "CS-333",
+    "Map chart": "CS-333",
+    "Radar chart": "CS-333",
+    "Sankey chart": "CS-333",
+    "Scatter chart": "CS-333",
+    "Tracker": "CS-333",
+    "Treemap": "CS-333",
+    "Waterfall chart": "CS-333"
+  },
   "skip": {
-    "Calendar": "không publish riêng, nằm trong Date picker"
+    "Calendar": "không publish riêng, nằm trong Date picker",
+    "Chart": "trang tổng quan của cụm Charts, không có set riêng"
   },
   "sets": [
     {

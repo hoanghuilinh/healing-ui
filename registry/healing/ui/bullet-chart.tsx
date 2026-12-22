@@ -29,8 +29,9 @@ type BulletChartProps = Omit<React.ComponentProps<"div">, "children"> &
     valueFormatter?: (value: number) => string
   }
 
+// Ba bậc xám khác nhau ở cả hai chế độ (Figma dùng border-primary cho vùng đầu: ở chế độ tối trùng vùng giữa).
 const RANGE = [
-  "bg-(--color-border-primary)",
+  "bg-(--color-fg-disabled-subtle)",
   "bg-(--color-bg-quaternary)",
   "bg-(--color-bg-tertiary)",
 ]

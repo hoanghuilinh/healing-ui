@@ -359,6 +359,7 @@ const SAMPLES: Record<string, { name: string; jsx: string }> = {
   "rich-text-editor": { name: "RichTextEditor", jsx: '<RichTextEditor aria-label="Nội dung" defaultValue="<p>Chào</p>" />' },
   calendar: { name: "Calendar", jsx: '<Calendar mode="single" />' },
   marker: { name: "Marker", jsx: "<Marker>Hôm nay</Marker>" },
+  "chart-labels": { name: "CHART_LABELS_VI", jsx: "<p>{CHART_LABELS_VI.total}</p>" },
   "area-chart": { name: "AreaChart", jsx: '<AreaChart data={[{ m: "T1", a: 1 }, { m: "T2", a: 2 }]} index="m" config={{ a: { label: "A" } }} label="A tăng" />' },
   "line-chart": { name: "LineChart", jsx: '<LineChart data={[{ m: "T1", a: 1 }, { m: "T2", a: 2 }]} index="m" config={{ a: { label: "A" } }} label="A tăng" />' },
   "bar-chart": { name: "BarChart", jsx: '<BarChart data={[{ m: "T1", a: 1 }, { m: "T2", a: 2 }]} index="m" config={{ a: { label: "A" } }} label="A tăng" />' },

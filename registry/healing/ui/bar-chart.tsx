@@ -7,7 +7,6 @@ import {
   LabelList,
   BarChart as RechartsBarChart,
   ReferenceLine,
-  useChartWidth,
   usePlotArea,
   XAxis,
   YAxis,
@@ -19,8 +18,8 @@ import {
   axisValues,
   barShape,
   cartesianLayers,
+  labelWidth,
   CartesianFrame,
-  COMPACT,
   DIM,
   GRID,
   HALO,
@@ -50,32 +49,26 @@ const PERCENT_TICKS = [0, 0.25, 0.5, 0.75, 1]
 function ValueTick({
   x,
   index = 0,
-  payload,
-  visibleTicksCount = 0,
-  format,
+  labels,
 }: TickProps & {
-  visibleTicksCount?: number
-  format: (value: number) => string
+  /** Nhãn của mọi mốc, theo thứ tự. */
+  labels: readonly string[]
 }) {
   const plot = usePlotArea()
-  const compact = (useChartWidth() ?? 0) < COMPACT
   if (!plot) return null
-  // Khung hẹp nhiều mốc: cách một nhãn, đường lưới vẫn đủ.
-  if (compact && visibleTicksCount > 5 && index % 2) return null
+  // Không đủ chỗ thì cách vài nhãn, đường lưới vẫn đủ. Nhãn đầu, cuối canh vào trong nên lấn thêm nửa nhãn.
+  const slot = plot.width / Math.max(1, labels.length - 1)
+  if (index % Math.ceil((labelWidth(labels) * 1.5 + 8) / slot)) return null
   return (
     <text
       className={TICK}
       x={x}
       y={plot.y + plot.height + 18}
       textAnchor={
-        index === 0
-          ? "start"
-          : index === visibleTicksCount - 1
-            ? "end"
-            : "middle"
+        index === 0 ? "start" : index === labels.length - 1 ? "end" : "middle"
       }
     >
-      {format(Number(payload?.value))}
+      {labels[index]}
     </text>
   )
 }
@@ -87,14 +80,15 @@ function barLabel({
   data,
   stacked,
   horizontal,
-  format,
+  labels,
 }: {
   keys: readonly string[]
   key: string
   data: readonly Datum[]
   stacked: boolean
   horizontal: boolean
-  format: (value: number) => string
+  /** Nhãn của từng danh mục. */
+  labels: readonly string[]
 }) {
   return function BarValue(props: {
     x?: number | string
@@ -103,21 +97,20 @@ function barLabel({
     height?: number | string
     index?: number
   }) {
-    const row = data[props.index ?? 0] ?? {}
-    const values = keys.map((k) => rowNumber(row, k) ?? 0)
-    const at = keys.indexOf(key)
+    const index = props.index ?? 0
+    const values = keys.map((k) => rowNumber(data[index] ?? {}, k) ?? 0)
     const top = stacked
       ? values.reduce((found, v, i) => (v ? i : found), -1)
       : values.indexOf(Math.max(...values))
-    if (at !== top) return null
-    const value = stacked ? values.reduce((a, b) => a + b, 0) : values[at]
+    if (keys.indexOf(key) !== top) return null
     const x = Number(props.x)
     const y = Number(props.y)
     const width = Number(props.width)
     const height = Number(props.height)
-    // Cột hẹp: cách một nhãn để không đè nhau (Figma mobile).
-    const group = stacked ? width : width * keys.length
-    if (!horizontal && group < 32 && (props.index ?? 0) % 2) return null
+    // Ô danh mục (cột chiếm 80%) hẹp hơn nhãn: cách vài nhãn để không đè nhau (Figma mobile).
+    const slot = (stacked ? width : width * keys.length) * 1.25
+    const step = Math.ceil((labelWidth(labels) + 4) / slot)
+    if (!horizontal && index % step) return null
     return (
       <text
         x={horizontal ? x + width + 6 : x + width / 2}
@@ -129,7 +122,7 @@ function barLabel({
           "fill-(--color-text-secondary) text-xs font-medium"
         )}
       >
-        {format(value)}
+        {labels[index]}
       </text>
     )
   }
@@ -210,6 +203,14 @@ function BarChart(props: BarChartProps) {
     bars: true,
     percent,
   })
+  // Nhãn trên cột theo valueFormatter; không có thì viết gọn 1.2K.
+  const labels = data.map((row) => {
+    const values = series.visible.map((key) => rowNumber(row, key) ?? 0)
+    const value = stacked
+      ? values.reduce((sum, v) => sum + v, 0)
+      : Math.max(...values)
+    return (chart.valueFormatter ?? text.compact)(value)
+  })
   const bars = series.visible.map((key) => (
     <Bar
       key={key}
@@ -238,7 +239,7 @@ function BarChart(props: BarChartProps) {
             data,
             stacked,
             horizontal,
-            format: text.compact,
+            labels,
           })}
         />
       )}
@@ -257,7 +258,13 @@ function BarChart(props: BarChartProps) {
         layout={horizontal ? "vertical" : "horizontal"}
         margin={
           horizontal
-            ? { ...MARGIN, top: 0, right: showDataLabels ? 40 : 1 }
+            ? {
+                ...MARGIN,
+                top: 0,
+                right: showDataLabels
+                  ? Math.max(40, labelWidth(labels) + 8)
+                  : 1,
+              }
             : { ...MARGIN, top: showDataLabels ? 20 : 8 }
         }
         barCategoryGap="10%"
@@ -298,7 +305,9 @@ function BarChart(props: BarChartProps) {
                 tick={
                   showXAxis ? (
                     <ValueTick
-                      format={percent ? (v) => text.percent(v) : valueFormatter}
+                      labels={ticks.map((tick) =>
+                        percent ? text.percent(tick) : valueFormatter(tick)
+                      )}
                     />
                   ) : (
                     false
