@@ -7,6 +7,7 @@ export const PAGES = [
   "/",
   ...DOCS_PAGES,
   "/charts",
+  "/typeset",
   ...SOON_PAGES,
   "/blocks",
   ...BLOCK_GROUP_PAGES,

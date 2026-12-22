@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 22/12/2026
 
+- **Component**: `typeset` (Stable): kiểu chữ cho HTML thường (Markdown, CMS), hai cỡ, không ảnh hưởng component đặt giữa bài.
 - **Component**: `trace` (Stable): các dòng kể việc trợ lý AI đã làm, mở ra được chi tiết, theo API shadcn Trace.
 - **Component**: `questionnaire` (Stable): bộ câu hỏi từng bước, dựng từ Choice card, không cần @shadcn/react.
 - **AI Elements**: 18 trang mẫu ghép (Chain of thought, Chat, Checkpoint, Confirmation, Context, File tree, Inline citation, Model selector, Plan, Queue, Reasoning, Sources, Stack trace, Subagent, Task, Terminal, Test results, Tool): cài component thành phần rồi chép mã.

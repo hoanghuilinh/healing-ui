@@ -18,6 +18,7 @@ const ROOT = resolve(import.meta.dirname, "..")
 const PUBLIC_R = join(ROOT, "public", "r")
 
 const SAMPLES: Record<string, { name: string; jsx: string }> = {
+  typeset: { name: "Typeset", jsx: "<Typeset><h2>Title</h2><p>Text</p></Typeset>" },
   trace: {
     name: "Trace, TraceLine, TraceTitle",
     jsx: '<Trace><TraceLine status="running"><TraceTitle>Running tests</TraceTitle></TraceLine></Trace>',
