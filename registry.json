@@ -3270,6 +3270,35 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "blog-06",
+      "type": "registry:block",
+      "title": "Blog 06",
+      "description": "Trang blog thẻ ngang theo Figma Blog page header (simple-06): đầu trang hai cột có ô đăng ký email, Tabs lọc chủ đề (mobile là Select), lưới hai cột, phân trang.",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/avatar",
+        "@healing/button",
+        "@healing/field",
+        "@healing/input",
+        "@healing/pagination",
+        "@healing/select",
+        "@healing/tabs"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#blog-06",
+      "files": [
+        {
+          "path": "registry/healing/blocks/blog-06/page.tsx",
+          "type": "registry:page",
+          "target": "app/blog-06/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/blog-06/components/blog-stories.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }

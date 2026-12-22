@@ -794,3 +794,26 @@ test("block blog-05: số đo Figma, lưới đè nền xám, Badge group tĩnh,
   expect(Math.round((await root.boundingBox())!.height)).toBe(3494)
   await expect(root.getByRole("article").filter({ visible: true })).toHaveCount(6)
 })
+
+test("block blog-06: số đo Figma, thẻ ngang hai cột, mobile Select thay Tabs", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto("/view/blog-06")
+  const root = page.locator("[data-slot=blog-stories]")
+  // Figma 1679 (lưới 997, code 4 hàng 213 cách 48 là 996).
+  expect(Math.round((await root.boundingBox())!.height)).toBe(1678)
+  expect(Math.round((await root.locator("header").boundingBox())!.height)).toBe(394)
+  const cards = root.getByRole("article")
+  const a = (await cards.nth(0).boundingBox())!
+  const b = (await cards.nth(1).boundingBox())!
+  expect([Math.round(a.width), Math.round(a.height), Math.round(b.x)]).toEqual([604, 213, 736])
+  await root.getByRole("tab", { name: "Customer Success" }).click()
+  await expect(root.getByRole("tabpanel").getByRole("article")).toHaveCount(1)
+  await page.setViewportSize({ width: 393, height: 852 })
+  await page.goto("/view/blog-06")
+  // Figma mobile 3142: mô tả mobile của Figma là đoạn khác dài 5 dòng; code giữ một mô tả (3 dòng), lệch 56.
+  expect(Math.round((await root.boundingBox())!.height)).toBe(3086)
+  await expect(root.getByRole("article").filter({ visible: true })).toHaveCount(5)
+  await root.getByRole("combobox", { name: "Categories" }).click()
+  await page.getByRole("option", { name: "Design" }).click()
+  await expect(root.getByRole("tabpanel").getByRole("article").filter({ visible: true })).toHaveCount(3)
+})
