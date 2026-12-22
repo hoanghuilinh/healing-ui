@@ -205,6 +205,24 @@ export default function FieldPage() {
 
           <Section
             level={3}
+            id="responsive"
+            title="Tự xếp ngang"
+            note='orientation="responsive": nhãn trên ô khi khung hẹp, nhãn cạnh ô khi FieldGroup rộng từ 28rem. Tính theo khung chứa, không theo màn hình.'
+          >
+            <FieldGroup>
+              <Field orientation="responsive">
+                <FieldLabel>Tên nhóm</FieldLabel>
+                <Input placeholder="Nhóm thiết kế" />
+              </Field>
+              <Field orientation="responsive">
+                <FieldLabel>Múi giờ</FieldLabel>
+                <Input placeholder="GMT+7" />
+              </Field>
+            </FieldGroup>
+          </Section>
+
+          <Section
+            level={3}
             id="disabled"
             title="Khoá"
             note="disabled trên Field: ô khoá, nhãn đổi màu; gợi ý giữ màu để vẫn đọc rõ (Figma .Hint text không có trạng thái khoá)."

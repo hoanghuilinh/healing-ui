@@ -6,6 +6,7 @@ const PAGE = "/docs/components/kbd"
 
 test("kbd: size sm, md cao 20, 24 px; tối thiểu vuông; nhóm cách 4 px", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   const groups = page.locator('section[aria-labelledby="size"] [data-slot=kbd-group]')
   for (const [i, h] of [20, 24].entries()) {
     const boxes = await groups.nth(i).locator("[data-slot=kbd]").evaluateAll((els) =>
@@ -21,6 +22,7 @@ test("kbd: size sm, md cao 20, 24 px; tối thiểu vuông; nhóm cách 4 px", a
 
 test("kbd: ký hiệu có tên đọc ẩn, ký hiệu hiện ra aria-hidden, không có aria-label", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   const sec = page.locator('section[aria-labelledby="group"]')
   await expect(sec.locator("[data-slot=kbd]").first()).toHaveText("Ctrl")
   const shift = sec.locator("[data-slot=kbd]").nth(1)
@@ -36,6 +38,7 @@ test("kbd: ký hiệu có tên đọc ẩn, ký hiệu hiện ra aria-hidden, kh
 
 test("kbd: mod hiện Ctrl ở máy không phải Apple", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   const k = page.locator('section[aria-labelledby="mod"] [data-slot=kbd]').first()
   await expect(k).toHaveText("Ctrl K")
   await expect(page.getByRole("button", { name: /Tìm component/ }).locator("[data-slot=kbd]")).toHaveText("Ctrl K")
@@ -48,6 +51,7 @@ test.describe("máy Apple", () => {
   })
   test("kbd: mod hiện ⌘ trên máy Apple, đọc là Command", async ({ page }) => {
     await page.goto(PAGE)
+    await page.waitForLoadState("networkidle")
     const k = page.locator('section[aria-labelledby="mod"] [data-slot=kbd]').first()
     await expect(k.locator('[aria-hidden="true"]')).toHaveText("⌘")
     await expect(k.locator(".sr-only")).toHaveText(/Command/)
@@ -57,6 +61,7 @@ test.describe("máy Apple", () => {
 
 test("kbd: chữ text-quaternary, không nền, không bấm được", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   const k = page.locator('section[aria-labelledby="basic"] [data-slot=kbd]').first()
   const s = await k.evaluate((e) => {
     const c = getComputedStyle(e)

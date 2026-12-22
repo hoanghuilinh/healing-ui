@@ -7,6 +7,7 @@ const PAGE = "/docs/components/toggle-group"
 
 test("toggle group: chọn một, mũi tên di chuyển, Space bật nút mới tắt nút cũ", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   const group = page.getByRole("group", { name: "Căn lề", exact: true })
   const left = group.getByRole("button", { name: "Căn trái", exact: true })
   const center = group.getByRole("button", { name: "Căn giữa", exact: true })
@@ -21,6 +22,7 @@ test("toggle group: chọn một, mũi tên di chuyển, Space bật nút mới 
 
 test("toggle group: multiple bật nhiều nút cùng lúc", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   const group = page.getByRole("group", { name: "Định dạng chữ", exact: true })
   await expect(group.getByRole("button", { name: "In đậm", exact: true })).toHaveAttribute("aria-pressed", "true")
   await expect(group.getByRole("button", { name: "In nghiêng", exact: true })).toHaveAttribute("aria-pressed", "true")
@@ -32,6 +34,7 @@ test("toggle group: multiple bật nhiều nút cùng lúc", async ({ page }) =>
 
 test("toggle group: size của nhóm truyền xuống nút; khe 4 px", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   const H: Record<string, number> = { xs: 32, sm: 36, md: 40, lg: 44 }
   for (const size of Object.keys(H)) {
     const boxes = await page

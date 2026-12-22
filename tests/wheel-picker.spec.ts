@@ -2,6 +2,7 @@ import { expect, test } from "@playwright/test"
 
 test("Wheel picker: spinbutton, phím, bấm hàng lân cận", async ({ page }) => {
   await page.goto("/docs/components/wheel-picker")
+  await page.waitForLoadState("networkidle")
   const time = page.getByRole("group", { name: "Time" })
   expect((await time.boundingBox())!.height).toBe(176)
   const hour = time.getByRole("spinbutton", { name: "Hour" })

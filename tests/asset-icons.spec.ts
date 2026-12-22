@@ -6,6 +6,7 @@ test("file type icon: cỡ, nhãn, tên đọc, trang trí khi đứng cạnh t�
   page,
 }) => {
   await page.goto("/docs/components/file-type-icon")
+  await page.waitForLoadState("networkidle")
   const pdf = page.getByRole("img", { name: "PDF", exact: true }).first()
   const box = (await pdf.boundingBox())!
   expect([box.width, box.height]).toEqual([40, 40])
@@ -26,6 +27,7 @@ test("payment method icon: cỡ 34 × 24, 46 × 32, logo riêng nằm trong th�
   page,
 }) => {
   await page.goto("/docs/components/payment-method-icon")
+  await page.waitForLoadState("networkidle")
   const size = async (name: string, i: number) => {
     const b = (await page
       .getByRole("img", { name, exact: true })

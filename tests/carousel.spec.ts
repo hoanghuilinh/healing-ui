@@ -6,6 +6,7 @@ const PAGE = "/docs/components/carousel"
 test("carousel: tên APG, nút và chấm chuyển slide", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" })
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   const region = page.getByRole("region", { name: "Chủ đề nổi bật" })
   await expect(region).toHaveAttribute("aria-roledescription", "carousel")
   await expect(region.getByRole("group", { name: "1 of 5" })).toHaveAttribute("aria-roledescription", "slide")
@@ -35,6 +36,7 @@ test("carousel: tên APG, nút và chấm chuyển slide", async ({ page }) => {
 test("carousel: phím ← → khi focus trong vùng", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" })
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   const region = page.getByRole("region", { name: "Chủ đề nổi bật" })
   const dots = region.getByRole("button", { name: /^Go to slide/ })
   await region.getByRole("button", { name: "Next slide" }).focus()
@@ -49,6 +51,7 @@ test("carousel: phím ← → khi focus trong vùng", async ({ page }) => {
 test("carousel: lg loop, chấm framed nổi trên ảnh", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" })
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   const region = page.getByRole("region", { name: "Ảnh khu nghỉ dưỡng" })
   const prev = region.getByRole("button", { name: "Previous slide" })
   expect((await prev.boundingBox())?.width).toBe(44)
@@ -65,6 +68,7 @@ test("carousel: lg loop, chấm framed nổi trên ảnh", async ({ page }) => {
 test("carousel: nhiều slide cùng lúc, số chấm là số điểm dừng", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 })
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   const region = page.getByRole("region", { name: "Bài tập gợi ý" })
   await expect(region.getByRole("button", { name: /^Go to slide/ })).toHaveCount(3)
   const mark = region.locator("[data-slot=carousel-indicator-mark]").first()
@@ -73,6 +77,7 @@ test("carousel: nhiều slide cùng lúc, số chấm là số điểm dừng", 
 
 test("carousel Stable: chấm cách ảnh 16, hàng chấm cao bằng chấm, nút chấm vẫn 24 × 24 (Figma controls=dots)", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   const carousel = page.locator("[data-slot=carousel-indicators]:not(.z-10)").first().locator("xpath=..")
   const view = (await carousel.locator("[data-slot=carousel-content]").boundingBox())!
   const mark = (await carousel.locator("[data-slot=carousel-indicator-mark]").first().boundingBox())!
@@ -86,6 +91,7 @@ test("carousel Stable: chấm cách ảnh 16, hàng chấm cao bằng chấm, n�
 
 test("carousel image Stable: mũi tên md 36 · lg 44 cách mép 16, khung chấm cách đáy 16 (Figma Carousel image 1253:237)", async ({ page }) => {
   await page.goto("/review/carousel-image")
+  await page.waitForLoadState("networkidle")
   for (const [id, arrow] of [
     ["md", 36],
     ["lg", 44],

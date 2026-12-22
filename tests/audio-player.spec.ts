@@ -4,6 +4,7 @@ import { expect, test } from "@playwright/test"
 
 test("audio player: tên, số đo, tua bằng phím", async ({ page }) => {
   await page.goto("/docs/components/audio-player")
+  await page.waitForLoadState("networkidle")
   const player = page.getByRole("group", { name: "Weekly update" })
   await expect(player.locator("[data-slot=audio-waveform]")).toHaveCSS(
     "height",
@@ -31,6 +32,7 @@ test("audio player: phát, dừng, phát trình khác thì dừng, tốc độ, 
   page,
 }) => {
   await page.goto("/docs/components/audio-player")
+  await page.waitForLoadState("networkidle")
   const first = page.getByRole("group", { name: "Weekly update" })
   const second = page.getByRole("group", { name: "Podcast episode" })
   await first.getByRole("button", { name: "Play", exact: true }).click()
@@ -62,6 +64,7 @@ test("audio player: đọc sóng từ tệp, tệp sai báo lỗi, khung hẹp k
 }) => {
   await page.setViewportSize({ width: 375, height: 800 })
   await page.goto("/docs/components/audio-player")
+  await page.waitForLoadState("networkidle")
   const input = page.getByLabel("Audio file")
   await input.setInputFiles({
     name: "notes.mp3",

@@ -5,6 +5,7 @@ import { expect, test, type Page } from "@playwright/test"
 const open = async (page: Page, width: number) => {
   await page.setViewportSize({ width, height: 900 })
   await page.goto("/docs/components/chart")
+  await page.waitForLoadState("networkidle")
   await expect(
     page.locator('[data-slot="area-chart"] .recharts-area-curve').first()
   ).toBeAttached()

@@ -19,6 +19,7 @@ const tokenColor = (page: Page, cls: string) =>
 
 test("input: size xs, sm, md, lg cao 32, 36, 40, 44", async ({ page }) => {
   await page.goto("/docs/components/input")
+  await page.waitForLoadState("networkidle")
   const h = await page
     .locator('section[aria-labelledby="size"] [data-slot="input"]')
     .evaluateAll((els) => els.map((e) => e.getBoundingClientRect().height))
@@ -27,6 +28,7 @@ test("input: size xs, sm, md, lg cao 32, 36, 40, 44", async ({ page }) => {
 
 test("input: focus bằng chuột viền 2px màu border-brand", async ({ page }) => {
   await page.goto("/docs/components/input")
+  await page.waitForLoadState("networkidle")
   const before = await style(page, "#st-empty", "box-shadow")
   await page.locator("#st-empty").click()
   await expect(page.locator("#st-empty")).toBeFocused()
@@ -47,6 +49,7 @@ test("input: focus bằng chuột viền 2px màu border-brand", async ({ page }
 
 test("input: aria-invalid viền màu border-error, có tên và mô tả lỗi", async ({ page }) => {
   await page.goto("/docs/components/input")
+  await page.waitForLoadState("networkidle")
   const err = await page.evaluate(() => {
     const p = document.createElement("p")
     p.style.color = "var(--color-border-error)"
@@ -62,6 +65,7 @@ test("input: aria-invalid viền màu border-error, có tên và mô tả lỗi"
 
 test("input: chỉ đọc nền bg-secondary, khoá không nền đó và mờ 50%", async ({ page }) => {
   await page.goto("/docs/components/input")
+  await page.waitForLoadState("networkidle")
   const secondary = await page.evaluate(() => {
     const p = document.createElement("p")
     p.className = "bg-secondary"
@@ -78,6 +82,7 @@ test("input: chỉ đọc nền bg-secondary, khoá không nền đó và mờ 5
 
 test("input: placeholder màu text-placeholder", async ({ page }) => {
   await page.goto("/docs/components/input")
+  await page.waitForLoadState("networkidle")
   const ph = await page
     .locator("#st-empty")
     .evaluate((e) => getComputedStyle(e, "::placeholder").color)

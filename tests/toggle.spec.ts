@@ -7,6 +7,7 @@ const PAGE = "/docs/components/toggle"
 
 test("toggle: aria-pressed, Space và bấm chuột bật tắt, tên giữ nguyên", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   const pin = page.getByRole("button", { name: "Ghim", exact: true })
   await expect(pin).toHaveAttribute("aria-pressed", "false")
   await pin.focus()
@@ -19,6 +20,7 @@ test("toggle: aria-pressed, Space và bấm chuột bật tắt, tên giữ nguy
 
 test("toggle: cao theo size, chỉ icon thì vuông; bật nền bg-active, icon fg-secondary", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   const rows = await page.locator('section[aria-labelledby="size"] [data-slot=toggle]').evaluateAll((els) =>
     els.map((e) => {
       const r = e.getBoundingClientRect()
@@ -57,6 +59,7 @@ test("toggle: cao theo size, chỉ icon thì vuông; bật nền bg-active, icon
 
 test("toggle: chỉ icon có tooltip chuỗi kèm phím tắt", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   await page.getByRole("button", { name: "In nghiêng", exact: true }).hover()
   await expect(page.getByRole("tooltip")).toHaveText("In nghiêng (Ctrl I)")
 })

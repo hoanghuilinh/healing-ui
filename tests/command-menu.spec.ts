@@ -7,6 +7,7 @@ const PAGE = "/docs/components/command-menu"
 
 test("command menu: lọc, phím, chạy lệnh", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   const input = page.getByRole("combobox", { name: "Tìm lệnh", exact: true })
   await expect(input).toHaveAttribute("aria-controls", /.+/)
   const list = page.locator(`#${await input.getAttribute("aria-controls")}`)
@@ -36,6 +37,7 @@ test("command menu: lọc, phím, chạy lệnh", async ({ page }) => {
 
 test("command menu: hộp thoại", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   const open = page.getByRole("button", { name: "Mở bảng lệnh" })
   await open.click()
   const dialog = page.getByRole("dialog", { name: "Bảng lệnh" })
@@ -60,11 +62,10 @@ test("command menu: hộp thoại", async ({ page }) => {
 
 test("command menu: số đo theo Figma (ô tìm 56, mục cách 4, kẻ nhóm không thêm cao)", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   const input = page.getByRole("combobox", { name: "Tìm lệnh", exact: true })
   const group = input.locator("xpath=..")
   expect((await group.boundingBox())!.height).toBe(56)
-  // id của danh sách gắn sau hydrate.
-  await expect(input).toHaveAttribute("aria-controls", /.+/)
   const list = page.locator(`#${await input.getAttribute("aria-controls")}`)
   const a = (await list.getByRole("option").nth(0).boundingBox())!
   const b = (await list.getByRole("option").nth(1).boundingBox())!

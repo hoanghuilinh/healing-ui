@@ -7,6 +7,7 @@ const PAGE = "/docs/components/input-otp"
 
 test("input otp: gõ, dán, xoá, tên", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   const group = page.getByRole("group", { name: "Mã xác thực" })
   const slots = group.locator("[data-slot=input-otp-slot]")
   await expect(slots).toHaveCount(6)
@@ -40,6 +41,7 @@ test("input otp: gõ, dán, xoá, tên", async ({ page }) => {
 
 test("input otp: cỡ, lỗi, khoá", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   for (const [size, px, gap] of [
     ["sm", 46, 8],
     ["md", 80, 12],

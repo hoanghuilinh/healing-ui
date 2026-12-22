@@ -5,6 +5,7 @@ const PAGE = "/docs/components/meter"
 
 test("meter: role, aria-valuetext có vùng, khung 202 / 266 / 332", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   const zones = page.locator("section[aria-labelledby=zones]").getByRole("meter")
   await expect(zones).toHaveCount(3)
   await expect(zones.nth(0)).toHaveAttribute("aria-valuetext", /Kém$/)
@@ -27,6 +28,7 @@ test("meter: role, aria-valuetext có vùng, khung 202 / 266 / 332", async ({ pa
 
 test("meter: vạch giá trị đủ cỡ, viền trắng phía ngoài (Figma)", async ({ page }) => {
   await page.goto("/review/meter")
+  await page.waitForLoadState("networkidle")
   const marker = page.locator("#zones [data-size=md] svg rect").last()
   await expect(marker).toHaveAttribute("width", "4")
   await expect(marker).toHaveAttribute("height", "24")

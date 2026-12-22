@@ -9,6 +9,7 @@ const sec = (page: Page, id: string) => page.locator(`section[aria-labelledby="$
 
 test("checkbox-group: role group có tên từ legend, mô tả từ FieldDescription; bấm nhãn đổi ô", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   const group = sec(page, "vertical").getByRole("group", { name: "Hiện trên màn hình chính" })
   await expect(group).toHaveAccessibleDescription("Có thể đổi lại trong Cài đặt.")
   const tasks = group.getByRole("checkbox", { name: "Việc cần làm" })
@@ -22,6 +23,7 @@ test("checkbox-group: role group có tên từ legend, mô tả từ FieldDescri
 
 test("checkbox-group: dọc cách 12 px, ngang cách 16 px", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   const gaps = (id: string, axis: "x" | "y") =>
     sec(page, id)
       .locator("[data-slot=checkbox-group] > *")
@@ -46,6 +48,7 @@ test("checkbox-group: dọc cách 12 px, ngang cách 16 px", async ({ page }) =>
 
 test("checkbox-group: size sm, md ô 16, 20 px; nhãn 14, 16 px; gợi ý 12, 14 px; mô tả mục cùng cỡ nhãn", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   const got = await sec(page, "size")
     .locator("[data-slot=checkbox-group]")
     .evaluateAll((gs) =>
@@ -68,6 +71,7 @@ test("checkbox-group: size sm, md ô 16, 20 px; nhãn 14, 16 px; gợi ý 12, 14
 
 test("checkbox-group: invalid đặt lỗi mọi ô và hiện FieldError; disabled khoá mọi ô", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   const inv = sec(page, "invalid").getByRole("checkbox")
   await expect(inv).toHaveCount(3)
   for (const b of await inv.all()) await expect(b).toHaveAttribute("aria-invalid", "true")
@@ -80,6 +84,7 @@ test("checkbox-group: invalid đặt lỗi mọi ô và hiện FieldError; disab
 
 test("checkbox-group: Chọn tất cả (parent) chuyển một phần, tất cả, bỏ hết", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   const s = sec(page, "select-all")
   const all = s.getByRole("checkbox", { name: "Chọn tất cả" })
   await expect(all).toHaveAttribute("aria-checked", "mixed")
@@ -92,6 +97,7 @@ test("checkbox-group: Chọn tất cả (parent) chuyển một phần, tất c�
 
 test("checkbox-group: trong form báo lỗi khi chưa chọn, lưu giá trị mảng", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   const s = sec(page, "form")
   await s.getByRole("button", { name: "Lưu" }).click()
   await expect(s.getByText("Chọn ít nhất một chủ đề.")).toBeVisible()
@@ -103,6 +109,7 @@ test("checkbox-group: trong form báo lỗi khi chưa chọn, lưu giá trị m�
 
 test("checkbox-group: xếp ngang rộng bằng hàng ô (gợi ý không kéo rộng nhóm), như Figma", async ({ page }) => {
   await page.goto("/review/checkbox-group")
+  await page.waitForLoadState("networkidle")
   for (const g of await page.locator("#horizontal [data-slot=checkbox-group]").all()) {
     const w = await g.evaluate((e) => {
       const items = [...e.querySelectorAll(":scope > [data-slot=field-item]")].map((x) => x.getBoundingClientRect())

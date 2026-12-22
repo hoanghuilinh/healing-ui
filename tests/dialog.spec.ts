@@ -7,6 +7,7 @@ const PAGE = "/docs/components/dialog"
 
 test("dialog: mở có tên, focus vào ô đầu, Esc đóng và trả focus về nút", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   const trigger = page.locator('section[aria-labelledby="basic"]').getByRole("button", { name: "Đổi tên" })
   await trigger.click()
   const dialog = page.getByRole("dialog", { name: "Đổi tên dự án" })
@@ -20,6 +21,7 @@ test("dialog: mở có tên, focus vào ô đầu, Esc đóng và trả focus v�
 
 test("dialog: Tab chỉ đi trong hộp thoại; nút Huỷ và nút X đóng", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   const trigger = page.locator('section[aria-labelledby="basic"]').getByRole("button", { name: "Đổi tên" })
   await trigger.click()
   const dialog = page.getByRole("dialog", { name: "Đổi tên dự án" })
@@ -37,6 +39,7 @@ test("dialog: Tab chỉ đi trong hộp thoại; nút Huỷ và nút X đóng", 
 
 test("dialog: rộng theo size, khung kính và nút X theo Figma", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   const W: Record<string, number> = { sm: 384, md: 448, lg: 576, xl: 768 }
   for (const size of ["sm", "md", "lg", "xl"]) {
     await page.locator('section[aria-labelledby="size"]').getByRole("button", { name: new RegExp(`^${size} `) }).click()
@@ -67,6 +70,7 @@ test("dialog: footer ngang nút ôm chữ canh phải từ 768, màn hẹp xếp
   }
   await page.setViewportSize({ width: 1280, height: 800 })
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   await page.locator('section[aria-labelledby="basic"]').getByRole("button", { name: "Đổi tên" }).click()
   await page.waitForTimeout(400)
   expect(await measure()).toEqual({ right: 20, wide: false })
@@ -81,6 +85,7 @@ test("dialog: nhiều bước có nút quay lại, header inline icon cách ch�
   await page.emulateMedia({ reducedMotion: "reduce" })
   await page.setViewportSize({ width: 1280, height: 900 })
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   await page.locator('section[aria-labelledby="steps"]').getByRole("button", { name: "Mời thành viên" }).click()
   const dialog = page.getByRole("dialog", { name: "Chọn nhóm" })
   await expect(dialog).toBeVisible()
@@ -104,6 +109,7 @@ test("dialog: phần trái footer ở bên trái từ 768, màn hẹp nằm trê
   await page.emulateMedia({ reducedMotion: "reduce" })
   const measure = async () => {
     await page.goto(PAGE)
+    await page.waitForLoadState("networkidle")
     await page.locator('section[aria-labelledby="footer-leading"]').getByRole("button", { name: "Rời trang" }).click()
     const dialog = page.getByRole("dialog", { name: "Rời trang khi chưa lưu?" })
     await expect(dialog).toBeVisible()
@@ -125,6 +131,7 @@ test("dialog: phần trái footer ở bên trái từ 768, màn hẹp nằm trê
 
 test("dialog: footer mobile (Figma Mobile footer) đo theo Figma", async ({ page }) => {
   await page.goto("/docs/components/dialog")
+  await page.waitForLoadState("networkidle")
   const footers = page.locator('section[aria-labelledby="mobile-footer"] [data-slot=dialog-footer]')
   const box = async (i: number) => (await footers.nth(i).boundingBox())!
   // basic: 1 + 16 + 44 + 16 = 77; legal 105 (chữ 16 + khe 12); vertical 133.
