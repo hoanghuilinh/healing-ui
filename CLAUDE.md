@@ -52,7 +52,7 @@ Healing UI là thư viện component **độc lập** dựng từ design system 
 | Icon | `@healing-icons/react` | Bộ của Linh. Cấm Lucide, Heroicons, Font Awesome, Material, emoji, kể cả placeholder |
 | Font | Lấy theo text style trong Figma, qua `next/font`, subset `latin` + `vietnamese` | Không giả định Inter |
 | Node | >= 22.6, CI dùng 24 | Chạy script `.ts` bằng `--experimental-strip-types` |
-| Hosting | Vercel Hobby | Deploy khi push `main`, preview mỗi PR |
+| Hosting | Vercel Hobby | Không tự deploy theo push; deploy `main` mỗi ngày một lần (xem "Commit, PR") |
 | Phát hành | shadcn registry riêng, namespace `@healing` | Dev cài bằng `npx shadcn add @healing/button` |
 
 - Chỉ thêm thư viện khi thật cần; ghi lý do vào bảng "Quyết định đã chốt" trong `docs/HANDOFF.md`.
@@ -144,7 +144,7 @@ Thêm: `pnpm lint`, `pnpm typecheck`, `pnpm tokens:contrast`, `pnpm test:a11y`, 
 
 **Commit, PR**
 - Mỗi việc một nhánh `claude/<chủ-đề>`, PR nháp.
-- Chờ CI (lint, typecheck, build, a11y, Vercel) xanh hết mới chuyển ready, squash merge, xoá nhánh local. Từ 13/12/2026 tắt deploy preview cho nhánh `claude/*` (`vercel.json` khối `git.deploymentEnabled`, gói Hobby chỉ 100 deploy mỗi ngày, chuỗi PR xếp chồng dùng hết lượt): PR không còn check Vercel, chỉ chờ CI; sau khi merge xem deploy production của main. Giữ tắt tới khi ra mắt website (Linh không dùng preview: duyệt bằng trang duyệt artifact, ảnh CI, hoặc chạy `pnpm dev` trên máy theo README); main vẫn deploy vì link "Code:" trong Figma trỏ tới site.
+- Chờ CI (lint, typecheck, build, a11y, Vercel) xanh hết mới chuyển ready, squash merge, xoá nhánh local. Từ 13/12/2026 tắt deploy preview cho nhánh `claude/*` (`vercel.json` khối `git.deploymentEnabled`, gói Hobby chỉ 100 deploy mỗi ngày, chuỗi PR xếp chồng dùng hết lượt): PR không còn check Vercel, chỉ chờ CI; merge xong không có deploy nào chạy theo. Giữ tắt tới khi ra mắt website (Linh không dùng preview: duyệt bằng trang duyệt artifact, ảnh CI, hoặc chạy `pnpm dev` trên máy theo README). Từ 22/12/2026 `main` cũng không tự deploy (Linh duyệt): 82 commit một ngày dùng gần hết lượt chung của mọi project. Một tác vụ lịch deploy `main` mỗi sáng, nên link "Code:" trong Figma tới component mới chậm nhất một ngày. Không tự bật lại, không deploy theo từng PR; cần gấp thì hỏi Linh.
 - Claude được tự merge và tự kiểm tra khi CI xanh.
 - Ảnh so (`test:visual`) đỏ: tìm nguyên nhân trước (xem ảnh diff trong log CI), không chạy lại CI cho tới khi xanh. Lệch có chủ đích thì lấy ảnh CI làm ảnh gốc (`pnpm test:visual:from-ci <PR>`) và cho Linh xem; lệch không chủ đích là lỗi cần sửa. (Chốt 13/12/2026 sau 3 lần CI sạch kể từ bản sửa blur.)
 - Tác giả commit: tên và email của Linh (Vercel Hobby chặn deploy nếu tác giả khác chủ project, kể cả commit do GitHub Actions tạo). Cuối commit có dòng `Co-Authored-By` của Claude.
