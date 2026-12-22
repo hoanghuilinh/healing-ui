@@ -3960,6 +3960,12 @@ export const DOC_SECTIONS: readonly DocSection[] = [
   {
     "page": "Date picker",
     "href": "/docs/components/date-picker",
+    "id": "presets",
+    "title": "Khoảng định sẵn"
+  },
+  {
+    "page": "Date picker",
+    "href": "/docs/components/date-picker",
     "id": "times",
     "title": "Ngày và giờ"
   },

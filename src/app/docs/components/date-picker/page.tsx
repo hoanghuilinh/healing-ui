@@ -8,6 +8,7 @@ import { ComponentDoc } from "@/components/ComponentDoc"
 import {
   DatePickerDisabledDaysDemo,
   DatePickerModalDemo,
+  DatePickerPresetsDemo,
   DatePickerRangeDemo,
   DatePickerSheetDemo,
   DatePickerSingleDemo,
@@ -37,6 +38,11 @@ const PROPS = [
     "presets",
     "range: cột khoảng định sẵn (desktop); false ẩn, mảng { label, range(today) } thay danh sách",
     "true",
+  ],
+  [
+    "showPresetName",
+    'range: giá trị trùng một khoảng định sẵn thì nút mở hiện tên khoảng ("Last 30 days") thay hai ngày',
+    "false",
   ],
   [
     "times",
@@ -133,6 +139,14 @@ export default function DatePickerPage() {
           </Section>
           <Section
             level={3}
+            id="presets"
+            title="Khoảng định sẵn"
+            note="presets tự khai và showPresetName: giá trị trùng một khoảng thì nút mở hiện tên khoảng, chọn ngày lẻ thì hiện hai ngày. Hợp với thanh lọc, dashboard."
+          >
+            <DatePickerPresetsDemo />
+          </Section>
+          <Section
+            level={3}
             id="times"
             title="Ngày và giờ"
             note="times (Figma available-times): từ 768 có cột giờ bên phải lịch; hẹp hơn, cột này thành Select. Đủ ngày và giờ mới bấm được Apply."
@@ -200,12 +214,12 @@ export default function DatePickerPage() {
             month-year (Wheel picker): ô chọn tháng, năm của lịch là listbox.
           </li>
           <li>
-            Ô gõ ngày là Input thường (MM/DD/YYYY), chưa phải Date input theo
-            đoạn (16821:13235, Planned).
+            Ô gõ ngày là Date input (16821:13235): gõ liền MM/DD/YYYY trong một
+            ô, không chia đoạn tháng, ngày, năm.
           </li>
           <li>
             Range dưới 1024 (tablet cũng một tháng, như Figma modal): preset là
-            Select sm dưới hai ô ngày. Chưa làm type available-times.
+            Select sm dưới hai ô ngày.
           </li>
         </>
       }

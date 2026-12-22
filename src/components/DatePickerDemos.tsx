@@ -48,6 +48,36 @@ export function DatePickerRangeDemo() {
   )
 }
 
+export function DatePickerPresetsDemo() {
+  const [range, setRange] = React.useState<DateRange>({
+    from: new Date(2026, 9, 1),
+    to: TODAY,
+  })
+  return (
+    <div className="flex items-start">
+      <DatePicker
+        mode="range"
+        size="sm"
+        showPresetName
+        presets={[7, 30, 90].map((days) => ({
+          label: `Last ${days} days`,
+          range: (today) => ({
+            from: new Date(
+              today.getFullYear(),
+              today.getMonth(),
+              today.getDate() - days + 1
+            ),
+            to: today,
+          }),
+        }))}
+        value={range}
+        onValueChange={setRange}
+        today={TODAY}
+      />
+    </div>
+  )
+}
+
 export function DatePickerSizesDemo() {
   return (
     <div className="flex flex-wrap items-center gap-xl">
@@ -64,7 +94,9 @@ export function DatePickerDisabledDaysDemo() {
       <DatePicker
         today={TODAY}
         placeholder="Pick a weekday"
-        isDateDisabled={(d) => d.getDay() === 0 || d.getDay() === 6 || d < TODAY}
+        isDateDisabled={(d) =>
+          d.getDay() === 0 || d.getDay() === 6 || d < TODAY
+        }
       />
     </div>
   )

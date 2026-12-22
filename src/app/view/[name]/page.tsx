@@ -270,6 +270,14 @@ import MetricCard09 from "@/registry/healing/blocks/metric-card-09/page"
 import ActivityFeed01 from "@/registry/healing/blocks/activity-feed-01/page"
 import ActivityFeed02 from "@/registry/healing/blocks/activity-feed-02/page"
 import ActivityFeed03 from "@/registry/healing/blocks/activity-feed-03/page"
+import FilterBar01 from "@/registry/healing/blocks/filter-bar-01/page"
+import FilterBar02 from "@/registry/healing/blocks/filter-bar-02/page"
+import FilterBar03 from "@/registry/healing/blocks/filter-bar-03/page"
+import FilterBar04 from "@/registry/healing/blocks/filter-bar-04/page"
+import FilterBar05 from "@/registry/healing/blocks/filter-bar-05/page"
+import FilterBar06 from "@/registry/healing/blocks/filter-bar-06/page"
+import FilterBar07 from "@/registry/healing/blocks/filter-bar-07/page"
+import FilterBar08 from "@/registry/healing/blocks/filter-bar-08/page"
 import Content01 from "@/registry/healing/blocks/content-01/page"
 import Content02 from "@/registry/healing/blocks/content-02/page"
 import Content03 from "@/registry/healing/blocks/content-03/page"
@@ -731,6 +739,14 @@ const BLOCK_PAGES: Record<string, React.ComponentType> = {
   "activity-feed-01": ActivityFeed01,
   "activity-feed-02": ActivityFeed02,
   "activity-feed-03": ActivityFeed03,
+  "filter-bar-01": FilterBar01,
+  "filter-bar-02": FilterBar02,
+  "filter-bar-03": FilterBar03,
+  "filter-bar-04": FilterBar04,
+  "filter-bar-05": FilterBar05,
+  "filter-bar-06": FilterBar06,
+  "filter-bar-07": FilterBar07,
+  "filter-bar-08": FilterBar08,
   "content-01": Content01,
   "content-02": Content02,
   "content-03": Content03,

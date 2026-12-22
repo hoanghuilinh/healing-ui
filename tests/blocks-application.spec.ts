@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test"
+import { expect, test, type Locator, type Page } from "@playwright/test"
 
 // Block ứng dụng dựng từ set Figma: Metric card (19005:4107), Activity feed (1254:128631). Trang nhóm, khung xem và link nằm ở
 // blocks.spec.ts.
@@ -159,4 +159,246 @@ test("block activity-feed-01: chưa xem có chữ, giờ có máy đọc, tệp 
   await expect(
     feed.getByRole("link", { name: "Meeting notes.txt" })
   ).toBeVisible()
+})
+
+// Filter bar (12232:376165), Filter dropdown menu (12232:366410), Filter drawer (12232:375462).
+
+const count = (page: Page) => page.getByRole("status").filter({ visible: true })
+const rows = (page: Page) => page.getByRole("row")
+const ruleRows = (scope: Page | Locator) =>
+  scope.getByRole("group", { name: /^Filter \d+$/ })
+const filters = (page: Page) =>
+  page.getByRole("button", { name: /^Filters/ }).filter({ visible: true })
+
+const openView = async (page: Page, name: string, width = 1280) => {
+  await page.setViewportSize({ width, height: 900 })
+  await page.goto(`/view/${name}`)
+  await page.waitForLoadState("networkidle")
+}
+
+test("block filter-bar-01: ⌘K vào ô tìm, gõ là lọc, đếm lại; bỏ lọc trả focus về số kết quả", async ({
+  page,
+}) => {
+  await openView(page, "filter-bar-01")
+  await expect(count(page)).toHaveText("10 orders")
+  await page.keyboard.press("ControlOrMeta+k")
+  const search = page.getByRole("searchbox", { name: "Search orders" })
+  await expect(search).toBeFocused()
+  await page.keyboard.type("lana")
+  await expect(count(page)).toHaveText("1 order")
+  await expect(rows(page)).toHaveCount(2)
+  await search.fill("nobody")
+  await expect(
+    page.getByRole("heading", { name: "No orders match" })
+  ).toBeVisible()
+  await page.getByRole("button", { name: "Clear filters" }).last().click()
+  await expect(rows(page)).toHaveCount(11)
+  await expect(search).toHaveValue("")
+  await expect(count(page)).toBeFocused()
+})
+
+test("block filter-bar-01: menu Filters bằng bàn phím, bản nháp chỉ áp dụng khi Apply", async ({
+  page,
+}) => {
+  await openView(page, "filter-bar-01")
+  await filters(page).focus()
+  await page.keyboard.press("Enter")
+  await expect(page.getByRole("button", { name: "Add filter" })).toBeFocused()
+  await page.keyboard.press("Enter")
+  const menu = page.getByRole("dialog", { name: "Filters" })
+  await expect(menu.getByRole("combobox", { name: "Field" })).toBeFocused()
+
+  // Chọn trường Total rồi gõ số; Enter trong ô số là Apply.
+  await page.keyboard.press("Enter")
+  await page.getByRole("option", { name: "Total" }).click()
+  await menu.getByRole("textbox", { name: "Value" }).fill("1,000")
+  await expect(count(page)).toHaveText("10 orders")
+  await page.keyboard.press("Enter")
+  await expect(menu).toHaveCount(0)
+  await expect(filters(page)).toHaveAccessibleName("Filters, 1 active")
+  await expect(filters(page)).toBeFocused()
+  await expect(count(page)).toHaveText("3 orders")
+
+  // Esc bỏ thay đổi: thêm một dòng rồi thoát, bộ lọc vẫn như cũ.
+  await page.keyboard.press("Enter")
+  await menu.getByRole("button", { name: "Add filter" }).click()
+  await expect(ruleRows(menu)).toHaveCount(2)
+  await page.keyboard.press("Escape")
+  await expect(menu).toHaveCount(0)
+  await expect(count(page)).toHaveText("3 orders")
+
+  // Gỡ điều kiện cuối là bỏ lọc ngay.
+  await page.keyboard.press("Enter")
+  await expect(ruleRows(menu)).toHaveCount(1)
+  await menu.getByRole("button", { name: "Remove filter 1" }).click()
+  await expect(page.getByText("No filters yet")).toBeVisible()
+  await expect(count(page)).toHaveText("10 orders")
+})
+
+test("block filter-bar-01: ô chọn nhiều trong menu không làm menu đóng, Apply hai lớp", async ({
+  page,
+}) => {
+  await openView(page, "filter-bar-01")
+  await filters(page).click()
+  await page.getByRole("button", { name: "Add filter" }).click()
+  const menu = page.getByRole("dialog", { name: "Filters" })
+  await menu.getByRole("combobox", { name: "Field" }).click()
+  await page.getByRole("option", { name: "Country" }).click()
+  await menu.getByRole("combobox", { name: "Value" }).click()
+  await page.getByRole("option", { name: "Canada" }).click()
+  await page.getByRole("option", { name: "Germany" }).click()
+  await expect(menu).toBeVisible()
+  await page
+    .getByRole("dialog", { name: "Value" })
+    .getByRole("button", { name: "Apply" })
+    .click()
+  await expect(menu).toBeVisible()
+  await expect(menu.getByRole("combobox", { name: "Value" })).toContainText(
+    "Canada+1"
+  )
+  await menu.getByRole("combobox", { name: "Condition" }).click()
+  await page.getByRole("option", { name: "is none of" }).click()
+  await menu.getByRole("button", { name: "Apply" }).click()
+  await expect(count(page)).toHaveText("6 orders")
+})
+
+test("block filter-bar-02: ô chọn nhiều chỉ lọc khi Apply, Clear bỏ hết mà giữ focus", async ({
+  page,
+}) => {
+  await openView(page, "filter-bar-02")
+  const clear = page.getByRole("button", { name: "Clear", exact: true })
+  await expect(clear).toHaveAttribute("aria-disabled", "true")
+  await page.getByRole("combobox", { name: "Status" }).click()
+  await page.getByRole("option", { name: "Paid" }).click()
+  await expect(count(page)).toHaveText("10 orders")
+  await page.getByRole("button", { name: "Cancel" }).click()
+  await expect(page.getByRole("dialog")).toHaveCount(0)
+  await expect(count(page)).toHaveText("10 orders")
+  await page.getByRole("combobox", { name: "Status" }).click()
+  await page.getByRole("option", { name: "Paid" }).click()
+  await page.getByRole("button", { name: "Apply" }).click()
+  await expect(count(page)).toHaveText("6 orders")
+  await clear.click()
+  await expect(count(page)).toHaveText("10 orders")
+  await expect(clear).toBeFocused()
+})
+
+test("block filter-bar-03, 04: điều kiện trên thanh áp dụng ngay; màn hẹp gom vào ngăn lọc có số", async ({
+  page,
+}) => {
+  await openView(page, "filter-bar-03")
+  const first = page.getByRole("group", { name: "Filter 1" })
+  await first.getByRole("combobox", { name: "Field" }).click()
+  await page.getByRole("option", { name: "Customer" }).click()
+  await first.getByRole("textbox", { name: "Value" }).fill("an")
+  await expect(count(page)).toHaveText("5 orders")
+  await page.getByRole("button", { name: "Add filter" }).click()
+  await expect(
+    page
+      .getByRole("group", { name: "Filter 2" })
+      .getByRole("combobox", { name: "Field" })
+  ).toBeFocused()
+  await first.getByRole("button", { name: "Remove filter 1" }).click()
+  await expect(page.getByRole("button", { name: "Add filter" })).toBeFocused()
+  await expect(count(page)).toHaveText("10 orders")
+
+  await openView(page, "filter-bar-04", 393)
+  await expect(count(page)).toHaveText("4 orders")
+  await expect(filters(page)).toHaveAccessibleName("Filters, 3 active")
+  await filters(page).click()
+  const drawer = page.getByRole("dialog", { name: "Filters" })
+  await expect(ruleRows(drawer)).toHaveCount(3)
+  await drawer.getByRole("button", { name: "Remove filter 3" }).click()
+  await expect(drawer.getByRole("button", { name: "Add filter" })).toBeFocused()
+  await expect(count(page)).toHaveCount(0)
+  await drawer.getByRole("button", { name: "Apply" }).click()
+  await expect(drawer).toHaveCount(0)
+  await expect(filters(page)).toHaveAccessibleName("Filters, 2 active")
+  await expect(count(page)).toHaveText("6 orders")
+})
+
+test("block filter-bar-05: ô chọn trên thanh và ngăn lọc chung một bộ điều kiện; kính lúp mở ô tìm", async ({
+  page,
+}) => {
+  await openView(page, "filter-bar-05")
+  await expect(page.getByRole("button", { name: "Last 30 days" })).toBeVisible()
+  await page.getByRole("combobox", { name: "Channel" }).click()
+  await page.getByRole("option", { name: "Retail" }).click()
+  await expect(count(page)).toHaveText("3 orders")
+  // Trên thanh đã thấy kênh nên nút Filters chưa đếm; màn hẹp ẩn ô kênh thì nút đếm nó.
+  await expect(filters(page)).toHaveAccessibleName("Filters")
+  await page.setViewportSize({ width: 393, height: 900 })
+  await expect(filters(page)).toHaveAccessibleName("Filters, 1 active")
+
+  await page.setViewportSize({ width: 1280, height: 900 })
+  const open = page.getByRole("button", { name: "Search orders" })
+  await expect(open).toHaveAttribute("aria-expanded", "false")
+  await open.click()
+  const search = page.getByRole("searchbox", { name: "Search orders" })
+  await expect(search).toBeFocused()
+  await page.keyboard.type("lana")
+  await expect(count(page)).toHaveText("1 order")
+  await page.keyboard.press("Escape")
+  await expect(search).toHaveCount(0)
+  await expect(open).toBeFocused()
+  await expect(count(page)).toHaveText("3 orders")
+})
+
+test("block filter-bar-06, 08: Today, số ngày và khoảng ngày cùng một giá trị; điện thoại vẫn chọn được ngày", async ({
+  page,
+}) => {
+  await openView(page, "filter-bar-06")
+  const period = page.getByRole("combobox", { name: "Period" })
+  await expect(period).toContainText("30 days")
+  await page.getByRole("button", { name: "Today" }).click()
+  await expect(period).toContainText("Custom")
+  await expect(count(page)).toHaveText("2 orders")
+  await expect(
+    page.getByRole("button", { name: "Jan 6, 2026 – Jan 6, 2026" })
+  ).toBeVisible()
+  await period.click()
+  await page.getByRole("option", { name: "7 days" }).click()
+  await expect(count(page)).toHaveText("7 orders")
+
+  await openView(page, "filter-bar-08", 393)
+  await page.getByRole("button", { name: "Select dates" }).click()
+  await page.getByRole("combobox", { name: "Date ranges" }).click()
+  await page.getByRole("option", { name: "Last year" }).click()
+  await page
+    .getByRole("dialog", { name: "Choose dates" })
+    .getByRole("button", { name: "Apply" })
+    .click()
+  await expect(count(page)).toHaveText("4 orders")
+})
+
+test("block filter-bar-07: đổi tab giữ chữ đang tìm và bộ lọc", async ({
+  page,
+}) => {
+  await openView(page, "filter-bar-07")
+  const search = page.getByRole("searchbox", { name: "Search orders" })
+  await search.fill("a")
+  await expect(count(page)).toHaveText("9 orders")
+  await page.getByRole("tab", { name: "Pending" }).click()
+  await expect(count(page)).toHaveText("2 orders")
+  await expect(search).toHaveValue("a")
+  await expect(page.getByRole("tabpanel")).toHaveAccessibleName("Pending")
+})
+
+test("block filter-bar: gõ tìm, mở ô tìm, hiện link bỏ lọc không đẩy bảng xuống từ 768 px", async ({
+  page,
+}) => {
+  const top = () =>
+    page
+      .getByRole("table")
+      .evaluate((table) => Math.round(table.getBoundingClientRect().top))
+  for (const width of [768, 1024, 1280])
+    for (const name of ["01", "05", "06", "07"]) {
+      await openView(page, `filter-bar-${name}`, width)
+      const before = await top()
+      if (name === "05")
+        await page.getByRole("button", { name: "Search orders" }).click()
+      await page.getByRole("searchbox", { name: "Search orders" }).fill("a")
+      await expect(count(page)).toHaveText("9 orders")
+      expect(await top(), `${name} ở ${width}`).toBe(before)
+    }
 })
