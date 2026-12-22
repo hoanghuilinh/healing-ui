@@ -1080,3 +1080,32 @@ for (const [name, slot, desk, mob, card] of [
     expect(b.y).toBeGreaterThan((await cards.last().boundingBox())!.y)
   })
 }
+
+for (const [name, slot, desk, mob, cards] of [
+  ["blog-23", "blog-section-carousel", 898, 875, 9],
+  ["blog-24", "blog-section-carousel-tags", 866, 847, 4],
+] as const) {
+  test(`block ${name}: số đo Figma, dải thẻ thẳng mép khung, nút mũi tên cuộn dải`, async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.goto(`/view/${name}`)
+    const root = page.locator(`[data-slot=${slot}]`)
+    expect(Math.round((await root.boundingBox())!.height)).toBe(desk)
+    const items = root.locator("[data-slot=carousel-item]")
+    await expect(items).toHaveCount(cards)
+    const first = (await items.first().boundingBox())!
+    expect([Math.round(first.x), Math.round(first.width)]).toEqual([100, 384])
+    const prev = root.getByRole("button", { name: "Previous slide" })
+    const next = root.getByRole("button", { name: "Next slide" })
+    await expect(prev).toHaveAttribute("aria-disabled", "true")
+    expect(Math.round((await next.boundingBox())!.width)).toBe(56)
+    await next.click()
+    await expect.poll(async () => Math.round((await items.first().boundingBox())!.x)).toBeLessThan(0)
+    await expect(prev).not.toHaveAttribute("aria-disabled", "true")
+    await page.setViewportSize({ width: 393, height: 852 })
+    await page.goto(`/view/${name}`)
+    expect(Math.round((await root.boundingBox())!.height)).toBe(mob)
+    expect(Math.round((await items.first().boundingBox())!.width)).toBe(320)
+    expect(Math.round((await root.getByRole("link", { name: "View all posts" }).boundingBox())!.width)).toBe(361)
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(393)
+  })
+}
