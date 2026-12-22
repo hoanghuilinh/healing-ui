@@ -1115,6 +1115,36 @@
       "dependencies": ["@base-ui/react", "class-variance-authority"]
     },
     {
+      "name": "trace",
+      "type": "registry:ui",
+      "title": "Trace",
+      "description": "Các dòng kể việc trợ lý AI đã làm, mở ra được chi tiết: status running, error, pending; lồng nhau; nền của các mẫu AI Elements.",
+      "registryDependencies": ["@healing/utils", "@healing/tokens", "@healing/collapsible"],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/trace",
+      "files": [
+        {
+          "path": "registry/healing/ui/trace.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": ["@healing-icons/react"]
+    },
+    {
+      "name": "questionnaire",
+      "type": "registry:ui",
+      "title": "Questionnaire",
+      "description": "Bộ câu hỏi từng bước: chọn một, chọn nhiều, tự nhập, bỏ qua, quay lại; kiểm câu bắt buộc, phím số, gửi bằng form hoặc onComplete.",
+      "registryDependencies": ["@healing/utils", "@healing/tokens", "@healing/button", "@healing/checkbox", "@healing/checkbox-group", "@healing/choice-card", "@healing/field", "@healing/input", "@healing/kbd", "@healing/radio-group"],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/questionnaire",
+      "files": [
+        {
+          "path": "registry/healing/ui/questionnaire.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": []
+    },
+    {
       "name": "message-scroller",
       "type": "registry:ui",
       "title": "Message scroller",

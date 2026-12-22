@@ -4,6 +4,10 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 22/12/2026
 
+- **Component**: `trace` (Stable): các dòng kể việc trợ lý AI đã làm, mở ra được chi tiết, theo API shadcn Trace.
+- **Component**: `questionnaire` (Stable): bộ câu hỏi từng bước, dựng từ Choice card, không cần @shadcn/react.
+- **AI Elements**: 18 trang mẫu ghép (Chain of thought, Chat, Checkpoint, Confirmation, Context, File tree, Inline citation, Model selector, Plan, Queue, Reasoning, Sources, Stack trace, Subagent, Task, Terminal, Test results, Tool): cài component thành phần rồi chép mã.
+- **Code block**: thêm `size="sm"`, `wrap`, `maxHeight`, `tone="error"` cho kết quả lệnh. Mặc định không đổi.
 - **Component**: `chart` (Aligned): khung biểu đồ theo API shadcn trên Recharts, thêm chú thích bấm được và bảng dữ liệu cho trình đọc màn hình.
 - **Component**: `cartesian-chart` (AreaChart, LineChart, BarChart, ComboChart), `donut-chart`, `chart-card` (Aligned): dựng sẵn theo Figma, có đường mục tiêu, mốc sự kiện, dự báo, so kỳ trước, đủ trạng thái tải, rỗng, lỗi.
 - **Component**: `spark-chart` (Aligned): biểu đồ nhỏ bằng SVG, không cần Recharts.

@@ -4,10 +4,11 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 
 ## Đang chạy
 
-- PR `claude/remaining-components`: Chart, Rich text editor, Audio player, File type icon, Payment method icon, Color picker palette, code đi kèm 46 góp ý Figma.
+- PR `claude/ai-elements`: Trace, Questionnaire, 18 mẫu AI Elements.
 
 ## Chuỗi đã xong
 
+- 22/12/2026: #442 Chart, Rich text editor, Audio player, File type icon, Payment method icon, bảng màu của Color picker, code đi kèm 46 góp ý Figma.
 - 22/12/2026: #437 gộp #338 đến #434 (block còn lại, Calendar, Date picker, Event calendar, Gantt chart và các component lịch).
 - 17/12/2026: #337 Block blog-post-04, 05 Aligned.
 - 17/12/2026: #336 Block blog-post-02, 03 Aligned.

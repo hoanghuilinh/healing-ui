@@ -1648,6 +1648,60 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Tự chạy"
   },
   {
+    "page": "Chain of thought",
+    "href": "/docs/components/chain-of-thought",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Chain of thought",
+    "href": "/docs/components/chain-of-thought",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Chain of thought",
+    "href": "/docs/components/chain-of-thought",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Chain of thought",
+    "href": "/docs/components/chain-of-thought",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Chain of thought",
+    "href": "/docs/components/chain-of-thought",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Chain of thought",
+    "href": "/docs/components/chain-of-thought",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Chain of thought",
+    "href": "/docs/components/chain-of-thought",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Chain of thought",
+    "href": "/docs/components/chain-of-thought",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Chain of thought",
+    "href": "/docs/components/chain-of-thought",
+    "id": "demo",
+    "title": "Demo"
+  },
+  {
     "page": "Chart",
     "href": "/docs/components/chart",
     "id": "installation",
@@ -1778,6 +1832,60 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "href": "/docs/components/chart",
     "id": "card-states",
     "title": "Chart card: trạng thái"
+  },
+  {
+    "page": "Chat",
+    "href": "/docs/components/chat",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Chat",
+    "href": "/docs/components/chat",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Chat",
+    "href": "/docs/components/chat",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Chat",
+    "href": "/docs/components/chat",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Chat",
+    "href": "/docs/components/chat",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Chat",
+    "href": "/docs/components/chat",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Chat",
+    "href": "/docs/components/chat",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Chat",
+    "href": "/docs/components/chat",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Chat",
+    "href": "/docs/components/chat",
+    "id": "demo",
+    "title": "Demo"
   },
   {
     "page": "Checkbox",
@@ -1982,6 +2090,60 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "href": "/docs/components/checkbox-group",
     "id": "form",
     "title": "Trong form"
+  },
+  {
+    "page": "Checkpoint",
+    "href": "/docs/components/checkpoint",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Checkpoint",
+    "href": "/docs/components/checkpoint",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Checkpoint",
+    "href": "/docs/components/checkpoint",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Checkpoint",
+    "href": "/docs/components/checkpoint",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Checkpoint",
+    "href": "/docs/components/checkpoint",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Checkpoint",
+    "href": "/docs/components/checkpoint",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Checkpoint",
+    "href": "/docs/components/checkpoint",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Checkpoint",
+    "href": "/docs/components/checkpoint",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Checkpoint",
+    "href": "/docs/components/checkpoint",
+    "id": "demo",
+    "title": "Demo"
   },
   {
     "page": "Chip",
@@ -2734,6 +2896,60 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Chữ phụ dưới nhãn"
   },
   {
+    "page": "Confirmation",
+    "href": "/docs/components/confirmation",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Confirmation",
+    "href": "/docs/components/confirmation",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Confirmation",
+    "href": "/docs/components/confirmation",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Confirmation",
+    "href": "/docs/components/confirmation",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Confirmation",
+    "href": "/docs/components/confirmation",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Confirmation",
+    "href": "/docs/components/confirmation",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Confirmation",
+    "href": "/docs/components/confirmation",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Confirmation",
+    "href": "/docs/components/confirmation",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Confirmation",
+    "href": "/docs/components/confirmation",
+    "id": "demo",
+    "title": "Demo"
+  },
+  {
     "page": "Content label",
     "href": "/docs/components/content-label",
     "id": "installation",
@@ -2804,6 +3020,60 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "href": "/docs/components/content-label",
     "id": "size-container",
     "title": "Size và container"
+  },
+  {
+    "page": "Context",
+    "href": "/docs/components/context",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Context",
+    "href": "/docs/components/context",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Context",
+    "href": "/docs/components/context",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Context",
+    "href": "/docs/components/context",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Context",
+    "href": "/docs/components/context",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Context",
+    "href": "/docs/components/context",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Context",
+    "href": "/docs/components/context",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Context",
+    "href": "/docs/components/context",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Context",
+    "href": "/docs/components/context",
+    "id": "demo",
+    "title": "Demo"
   },
   {
     "page": "Context menu",
@@ -4084,6 +4354,60 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Khoá"
   },
   {
+    "page": "File tree",
+    "href": "/docs/components/file-tree",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "File tree",
+    "href": "/docs/components/file-tree",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "File tree",
+    "href": "/docs/components/file-tree",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "File tree",
+    "href": "/docs/components/file-tree",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "File tree",
+    "href": "/docs/components/file-tree",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "File tree",
+    "href": "/docs/components/file-tree",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "File tree",
+    "href": "/docs/components/file-tree",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "File tree",
+    "href": "/docs/components/file-tree",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "File tree",
+    "href": "/docs/components/file-tree",
+    "id": "demo",
+    "title": "Demo"
+  },
+  {
     "page": "File type icon",
     "href": "/docs/components/file-type-icon",
     "id": "installation",
@@ -4580,6 +4904,60 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "href": "/docs/components/image-upload",
     "id": "status",
     "title": "Trạng thái"
+  },
+  {
+    "page": "Inline citation",
+    "href": "/docs/components/inline-citation",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Inline citation",
+    "href": "/docs/components/inline-citation",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Inline citation",
+    "href": "/docs/components/inline-citation",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Inline citation",
+    "href": "/docs/components/inline-citation",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Inline citation",
+    "href": "/docs/components/inline-citation",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Inline citation",
+    "href": "/docs/components/inline-citation",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Inline citation",
+    "href": "/docs/components/inline-citation",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Inline citation",
+    "href": "/docs/components/inline-citation",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Inline citation",
+    "href": "/docs/components/inline-citation",
+    "id": "demo",
+    "title": "Demo"
   },
   {
     "page": "Inline field",
@@ -5824,6 +6202,60 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Trên nền brand"
   },
   {
+    "page": "Model selector",
+    "href": "/docs/components/model-selector",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Model selector",
+    "href": "/docs/components/model-selector",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Model selector",
+    "href": "/docs/components/model-selector",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Model selector",
+    "href": "/docs/components/model-selector",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Model selector",
+    "href": "/docs/components/model-selector",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Model selector",
+    "href": "/docs/components/model-selector",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Model selector",
+    "href": "/docs/components/model-selector",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Model selector",
+    "href": "/docs/components/model-selector",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Model selector",
+    "href": "/docs/components/model-selector",
+    "id": "demo",
+    "title": "Demo"
+  },
+  {
     "page": "Native select",
     "href": "/docs/components/native-select",
     "id": "installation",
@@ -6370,6 +6802,66 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Trong form thanh toán"
   },
   {
+    "page": "Plan",
+    "href": "/docs/components/plan",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Plan",
+    "href": "/docs/components/plan",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Plan",
+    "href": "/docs/components/plan",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Plan",
+    "href": "/docs/components/plan",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Plan",
+    "href": "/docs/components/plan",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Plan",
+    "href": "/docs/components/plan",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Plan",
+    "href": "/docs/components/plan",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Plan",
+    "href": "/docs/components/plan",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Plan",
+    "href": "/docs/components/plan",
+    "id": "demo",
+    "title": "Demo"
+  },
+  {
+    "page": "Plan",
+    "href": "/docs/components/plan",
+    "id": "running",
+    "title": "Đang viết kế hoạch"
+  },
+  {
     "page": "Popover",
     "href": "/docs/components/popover",
     "id": "installation",
@@ -6676,6 +7168,120 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Trống"
   },
   {
+    "page": "Questionnaire",
+    "href": "/docs/components/questionnaire",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Questionnaire",
+    "href": "/docs/components/questionnaire",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Questionnaire",
+    "href": "/docs/components/questionnaire",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Questionnaire",
+    "href": "/docs/components/questionnaire",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Questionnaire",
+    "href": "/docs/components/questionnaire",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Questionnaire",
+    "href": "/docs/components/questionnaire",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Questionnaire",
+    "href": "/docs/components/questionnaire",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Questionnaire",
+    "href": "/docs/components/questionnaire",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Questionnaire",
+    "href": "/docs/components/questionnaire",
+    "id": "demo",
+    "title": "Demo"
+  },
+  {
+    "page": "Questionnaire",
+    "href": "/docs/components/questionnaire",
+    "id": "shortcuts",
+    "title": "Phím số"
+  },
+  {
+    "page": "Queue",
+    "href": "/docs/components/queue",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Queue",
+    "href": "/docs/components/queue",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Queue",
+    "href": "/docs/components/queue",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Queue",
+    "href": "/docs/components/queue",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Queue",
+    "href": "/docs/components/queue",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Queue",
+    "href": "/docs/components/queue",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Queue",
+    "href": "/docs/components/queue",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Queue",
+    "href": "/docs/components/queue",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Queue",
+    "href": "/docs/components/queue",
+    "id": "demo",
+    "title": "Demo"
+  },
+  {
     "page": "Radio group",
     "href": "/docs/components/radio-group",
     "id": "installation",
@@ -6860,6 +7466,60 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "href": "/docs/components/rating",
     "id": "field",
     "title": "Rating field"
+  },
+  {
+    "page": "Reasoning",
+    "href": "/docs/components/reasoning",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Reasoning",
+    "href": "/docs/components/reasoning",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Reasoning",
+    "href": "/docs/components/reasoning",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Reasoning",
+    "href": "/docs/components/reasoning",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Reasoning",
+    "href": "/docs/components/reasoning",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Reasoning",
+    "href": "/docs/components/reasoning",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Reasoning",
+    "href": "/docs/components/reasoning",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Reasoning",
+    "href": "/docs/components/reasoning",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Reasoning",
+    "href": "/docs/components/reasoning",
+    "id": "demo",
+    "title": "Demo"
   },
   {
     "page": "Requirement list",
@@ -8026,6 +8686,60 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Size"
   },
   {
+    "page": "Sources",
+    "href": "/docs/components/sources",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Sources",
+    "href": "/docs/components/sources",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Sources",
+    "href": "/docs/components/sources",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Sources",
+    "href": "/docs/components/sources",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Sources",
+    "href": "/docs/components/sources",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Sources",
+    "href": "/docs/components/sources",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Sources",
+    "href": "/docs/components/sources",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Sources",
+    "href": "/docs/components/sources",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Sources",
+    "href": "/docs/components/sources",
+    "id": "demo",
+    "title": "Demo"
+  },
+  {
     "page": "Spinner",
     "href": "/docs/components/spinner",
     "id": "installation",
@@ -8108,6 +8822,60 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "href": "/docs/components/spinner",
     "id": "busy",
     "title": "Vùng nội dung đang tải"
+  },
+  {
+    "page": "Stack trace",
+    "href": "/docs/components/stack-trace",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Stack trace",
+    "href": "/docs/components/stack-trace",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Stack trace",
+    "href": "/docs/components/stack-trace",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Stack trace",
+    "href": "/docs/components/stack-trace",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Stack trace",
+    "href": "/docs/components/stack-trace",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Stack trace",
+    "href": "/docs/components/stack-trace",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Stack trace",
+    "href": "/docs/components/stack-trace",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Stack trace",
+    "href": "/docs/components/stack-trace",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Stack trace",
+    "href": "/docs/components/stack-trace",
+    "id": "demo",
+    "title": "Demo"
   },
   {
     "page": "Status badge",
@@ -8264,6 +9032,66 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "href": "/docs/components/steps",
     "id": "error",
     "title": "Lỗi"
+  },
+  {
+    "page": "Subagent",
+    "href": "/docs/components/subagent",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Subagent",
+    "href": "/docs/components/subagent",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Subagent",
+    "href": "/docs/components/subagent",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Subagent",
+    "href": "/docs/components/subagent",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Subagent",
+    "href": "/docs/components/subagent",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Subagent",
+    "href": "/docs/components/subagent",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Subagent",
+    "href": "/docs/components/subagent",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Subagent",
+    "href": "/docs/components/subagent",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Subagent",
+    "href": "/docs/components/subagent",
+    "id": "demo",
+    "title": "Demo"
+  },
+  {
+    "page": "Subagent",
+    "href": "/docs/components/subagent",
+    "id": "states",
+    "title": "Nhiều tác tử song song"
   },
   {
     "page": "Switch",
@@ -8804,6 +9632,174 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "href": "/docs/components/tag-input",
     "id": "disabled",
     "title": "Disabled"
+  },
+  {
+    "page": "Task",
+    "href": "/docs/components/task",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Task",
+    "href": "/docs/components/task",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Task",
+    "href": "/docs/components/task",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Task",
+    "href": "/docs/components/task",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Task",
+    "href": "/docs/components/task",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Task",
+    "href": "/docs/components/task",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Task",
+    "href": "/docs/components/task",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Task",
+    "href": "/docs/components/task",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Task",
+    "href": "/docs/components/task",
+    "id": "demo",
+    "title": "Demo"
+  },
+  {
+    "page": "Terminal",
+    "href": "/docs/components/terminal",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Terminal",
+    "href": "/docs/components/terminal",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Terminal",
+    "href": "/docs/components/terminal",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Terminal",
+    "href": "/docs/components/terminal",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Terminal",
+    "href": "/docs/components/terminal",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Terminal",
+    "href": "/docs/components/terminal",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Terminal",
+    "href": "/docs/components/terminal",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Terminal",
+    "href": "/docs/components/terminal",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Terminal",
+    "href": "/docs/components/terminal",
+    "id": "demo",
+    "title": "Demo"
+  },
+  {
+    "page": "Terminal",
+    "href": "/docs/components/terminal",
+    "id": "error",
+    "title": "Lệnh hỏng"
+  },
+  {
+    "page": "Test results",
+    "href": "/docs/components/test-results",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Test results",
+    "href": "/docs/components/test-results",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Test results",
+    "href": "/docs/components/test-results",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Test results",
+    "href": "/docs/components/test-results",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Test results",
+    "href": "/docs/components/test-results",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Test results",
+    "href": "/docs/components/test-results",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Test results",
+    "href": "/docs/components/test-results",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Test results",
+    "href": "/docs/components/test-results",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Test results",
+    "href": "/docs/components/test-results",
+    "id": "demo",
+    "title": "Demo"
   },
   {
     "page": "Textarea",
@@ -9448,6 +10444,66 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Dọc và khoá"
   },
   {
+    "page": "Tool",
+    "href": "/docs/components/tool",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Tool",
+    "href": "/docs/components/tool",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Tool",
+    "href": "/docs/components/tool",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Tool",
+    "href": "/docs/components/tool",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Tool",
+    "href": "/docs/components/tool",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Tool",
+    "href": "/docs/components/tool",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Tool",
+    "href": "/docs/components/tool",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Tool",
+    "href": "/docs/components/tool",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Tool",
+    "href": "/docs/components/tool",
+    "id": "demo",
+    "title": "Demo"
+  },
+  {
+    "page": "Tool",
+    "href": "/docs/components/tool",
+    "id": "states",
+    "title": "Trạng thái"
+  },
+  {
     "page": "Toolbar",
     "href": "/docs/components/toolbar",
     "id": "installation",
@@ -9698,6 +10754,72 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "href": "/docs/components/tour",
     "id": "side",
     "title": "Cạnh"
+  },
+  {
+    "page": "Trace",
+    "href": "/docs/components/trace",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Trace",
+    "href": "/docs/components/trace",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Trace",
+    "href": "/docs/components/trace",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Trace",
+    "href": "/docs/components/trace",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Trace",
+    "href": "/docs/components/trace",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Trace",
+    "href": "/docs/components/trace",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Trace",
+    "href": "/docs/components/trace",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Trace",
+    "href": "/docs/components/trace",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Trace",
+    "href": "/docs/components/trace",
+    "id": "demo",
+    "title": "Demo"
+  },
+  {
+    "page": "Trace",
+    "href": "/docs/components/trace",
+    "id": "states",
+    "title": "Trạng thái"
+  },
+  {
+    "page": "Trace",
+    "href": "/docs/components/trace",
+    "id": "nested",
+    "title": "Lồng nhau"
   },
   {
     "page": "Tree view",

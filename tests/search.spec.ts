@@ -52,18 +52,13 @@ test("Ctrl+K mở hộp tìm, mũi tên và Enter mở trang", async ({ page }) 
   await expect(page.getByRole("dialog")).toHaveCount(0)
 })
 
-test("component Coming soon hiện trong kết quả nhưng không chọn được", async ({ page }) => {
+test("mẫu AI Elements tìm được và mở được bằng bàn phím", async ({ page }) => {
   await page.goto("/docs")
   await page.getByRole("button", { name: /Tìm component/ }).click()
-  // Ví dụ phải là component chưa có trang (Rich text editor có trang từ 22/12/2026).
   await page.getByRole("combobox").fill("model selector")
-  const editor = page.getByRole("option", { name: /Model selector/ }).first()
-  await expect(editor).toHaveAttribute("aria-disabled", "true")
-  await expect(editor).toContainText("Coming soon")
+  await expect(page.getByRole("option", { name: /Model selector/ }).first()).not.toContainText("Coming soon")
   await page.keyboard.press("Enter")
-  await expect(page).toHaveURL(/\/docs$/)
-  await page.keyboard.press("Escape")
-  await expect(page.getByRole("dialog")).toHaveCount(0)
+  await expect(page).toHaveURL(/\/docs\/components\/model-selector$/)
 })
 
 test("nhãn phím tắt: Ctrl K trên Windows", async ({ browser }) => {
