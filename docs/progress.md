@@ -4,10 +4,11 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 
 ## Đang chạy
 
-- Đang gộp chuỗi PR: #118 đến #331 đã merge; #332 Block blog-19, blog-20 gộp main, chờ CI.
+- Đang gộp chuỗi PR: #118 đến #332 đã merge; #333 Block blog-21, blog-22 gộp main, chờ CI.
 
 ## Chuỗi đã xong
 
+- 17/12/2026: #332 Block blog-19, blog-20 Aligned.
 - 17/12/2026: #331 Block blog-18 Aligned.
 - 17/12/2026: #330 Block blog-17 Aligned.
 - 17/12/2026: #329 Block blog-16 Aligned.

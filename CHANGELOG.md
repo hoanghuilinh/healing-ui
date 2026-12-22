@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 18/12/2026
 
+- **Blocks**: `blog-21`, `blog-22` (section blog chia hai bên, chữ trái, thẻ phải).
 - **Blocks**: `blog-19` (section blog chữ giữa, ba thẻ có tag), `blog-20` (section blog bốn thẻ ngang hai cột).
 - **Blocks**: `blog-18` (section blog lưới hai cột thẻ lớn).
 - **Blocks**: `blog-17` (danh sách bài một cột thẻ ngang).

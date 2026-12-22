@@ -530,6 +530,22 @@ export const BLOCKS: readonly Block[] = [
     figma: "1398:6056",
     files: ["registry/healing/blocks/blog-20/page.tsx", "registry/healing/blocks/blog-20/components/blog-section-horizontal.tsx"],
   },
+  {
+    name: "blog-21",
+    title: "Blog 21",
+    description: "Section blog chia hai bên: chữ và nút bên trái, hai thẻ có nhãn thời gian đọc bên phải.",
+    category: "marketing",
+    figma: "1398:10880",
+    files: ["registry/healing/blocks/blog-21/page.tsx", "registry/healing/blocks/blog-21/components/blog-section-split.tsx"],
+  },
+  {
+    name: "blog-22",
+    title: "Blog 22",
+    description: "Section blog chia hai bên: chữ và nút bên trái, hai thẻ ngang xếp dọc bên phải.",
+    category: "marketing",
+    figma: "1398:13919",
+    files: ["registry/healing/blocks/blog-22/page.tsx", "registry/healing/blocks/blog-22/components/blog-section-split-list.tsx"],
+  },
 ]
 
 /** Trang xem riêng của mọi block (test a11y, ảnh chụp). */
