@@ -2,6 +2,10 @@
 
 Thay đổi của component phát hành qua registry `@healing` (cài bằng `npx shadcn add @healing/<tên>`). Component Stable: mọi thay đổi sau đều ghi ở đây (docs/components-plan.md F3).
 
+## 22/12/2026
+
+- **Tài liệu dự án** (không đổi component): CLAUDE.md đổi luật deploy, `main` lên Vercel mỗi ngày một lần thay vì theo từng commit.
+
 ## 18/12/2026
 
 - **Blocks**: `blog-12` (trang blog có bài nổi bật và thanh bên lọc chủ đề).

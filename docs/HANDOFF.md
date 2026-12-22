@@ -347,7 +347,7 @@ Cập nhật 13/12/2026 (phiên 8): đổi hướng sang thư viện độc lậ
 | Ngày | Quyết định | Lý do |
 |---|---|---|
 | 16/12/2026 | Chế độ tự chạy (CLAUDE.md A13): Claude tự duyệt đề xuất, tự đi tiếp lộ trình, tác vụ lịch gọi lại phiên sau khi hết hạn mức; việc rủi ro gom vào danh sách Chờ Linh | Linh hầu như luôn duyệt tất cả theo đề xuất, tin kết quả làm chung |
-| 22/12/2026 | `vercel.json` `git.deploymentEnabled.main: false`: `main` không tự deploy nữa, chỉ deploy khi cần | 82 commit vào `main` trong 24 giờ dùng gần hết 100 lượt deploy mỗi ngày của cả tài khoản, các project khác không deploy được. Đổi lại: link "Code:" trong Figma chỉ tới bản deploy gần nhất |
+| 22/12/2026 | `vercel.json` `git.deploymentEnabled.main: false`: `main` không tự deploy nữa, deploy mỗi ngày một lần bằng tác vụ lịch | 82 commit vào `main` trong 24 giờ dùng gần hết 100 lượt deploy mỗi ngày của cả tài khoản, các project khác không deploy được. Đổi lại: link "Code:" trong Figma tới component mới chậm nhất một ngày |
 | 12/12/2026 | `vercel.json` `ignoreCommand`: bỏ qua build Vercel khi commit cuối chỉ đổi `docs/`, `tests/`, `*.md`, `.github/`, `screenshots/` | Vercel Hobby giới hạn 100 deploy mỗi ngày (chạm ngày 12/12). Chỉ xét commit cuối: preview PR có thể cũ nếu commit cuối chỉ đổi tài liệu; `main` squash merge nên luôn đúng |
 | 11/12/2026 | Base UI thay vì Radix | Ổn định, mặc định của shadcn, có Combobox; dự án mới không có gì phải di chuyển |
 | 11/12/2026 | Một repo theo mẫu shadcn registry, không monorepo | Ít cấu hình, dễ vibe code |
