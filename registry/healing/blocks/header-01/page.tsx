@@ -1,4 +1,4 @@
-import { HeaderSection } from "@/registry/healing/blocks/header-01/components/header-section"
+import { HeaderSection } from "@/registry/healing/blocks/header-01/components/header-section-header-01"
 
 // Phần đầu trang con (Figma Header section alignment=center, actions=buttons), hai theme: default và brand.
 export default function Page() {
