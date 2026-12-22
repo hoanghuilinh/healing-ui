@@ -66,7 +66,7 @@ test("combobox: chọn nhiều, chip có tên nút X, Backspace", async ({ page 
   await expect(chips).toHaveCount(1)
 })
 
-test("combobox: chọn nhiều, Escape giữ lựa chọn, chỉ xoá chữ; ô trống thì trả Escape ra ngoài", async ({ page }) => {
+test("combobox: chọn nhiều, Escape giữ lựa chọn, xoá chữ khi đóng; ô trống thì trả Escape ra ngoài", async ({ page }) => {
   await page.goto(PAGE)
   await page.waitForLoadState("networkidle")
   const sec = section(page, "multiple")
@@ -93,7 +93,30 @@ test("combobox: chọn nhiều, Escape giữ lựa chọn, chỉ xoá chữ; ô 
   await expect(input).toHaveAttribute("aria-expanded", "true")
   await input.press("Escape")
   await expect(input).toHaveAttribute("aria-expanded", "false")
-  await input.press("Escape")
   await expect(input).toHaveValue("")
   await expect(chips).toHaveCount(2)
+})
+
+test("combobox trong Dialog: chọn được, Escape đi từng bước rồi mới đóng hộp thoại", async ({ page }) => {
+  await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
+  await page.getByRole("button", { name: "Chia sẻ dự án" }).click()
+  const dialog = page.getByRole("dialog", { name: "Chia sẻ dự án" })
+  const chips = dialog.locator("[data-slot=combobox-chip]")
+  const input = dialog.getByRole("combobox", { name: "Chia sẻ với" })
+  await expect(chips).toHaveCount(2)
+  await input.fill("Lê")
+  await page.getByRole("option", { name: "Lê An" }).click()
+  await expect(chips).toHaveCount(3)
+  await expect(input).toHaveAttribute("aria-expanded", "false")
+
+  await input.fill("Ph")
+  await expect(input).toHaveAttribute("aria-expanded", "true")
+  await input.press("Escape")
+  await expect(input).toHaveAttribute("aria-expanded", "false")
+  await expect(dialog).toBeVisible()
+  await expect(chips).toHaveCount(3)
+  await expect(input).toHaveValue("")
+  await input.press("Escape")
+  await expect(dialog).toBeHidden()
 })

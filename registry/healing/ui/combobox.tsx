@@ -29,7 +29,7 @@ function Combobox<Value, Multiple extends boolean | undefined = false>({
   ...props
 }: ComboboxProps<Value, Multiple>) {
   const handleValueChange: typeof onValueChange = (value, details) => {
-    // Base UI xoá mọi lựa chọn khi bấm Esc lúc danh sách đã đóng. Chọn nhiều: chỉ xoá chữ đang gõ, giữ lựa chọn.
+    // Base UI xoá mọi lựa chọn khi bấm Esc lúc danh sách đã đóng. Chọn nhiều: giữ lựa chọn, chỉ xoá chữ còn trong ô.
     if (props.multiple && details.reason === "escape-key") {
       details.cancel()
       // Ô không còn chữ để xoá thì trả Esc cho Dialog, Drawer bên ngoài.
@@ -69,7 +69,7 @@ type ComboboxInputProps = Omit<ComboboxPrimitive.Input.Props, "size" | "classNam
 
 /**
  * Ô gõ: InputGroup cùng viền, focus, lỗi như Input. Lỗi: aria-invalid hoặc Field cha lỗi (icon cảnh báo tự hiện).
- * Gõ để lọc, mũi tên xuống mở danh sách, Enter chọn, Esc đóng (lần nữa xoá chữ; chọn nhiều vẫn giữ lựa chọn).
+ * Gõ để lọc, mũi tên xuống mở danh sách, Enter chọn, Esc đóng (lần nữa xoá giá trị; chọn nhiều thì giữ lựa chọn).
  */
 function ComboboxInput({
   className,
