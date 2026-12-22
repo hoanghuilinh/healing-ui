@@ -6814,6 +6814,90 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Theo ngày"
   },
   {
+    "page": "Rich text editor",
+    "href": "/docs/components/rich-text-editor",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Rich text editor",
+    "href": "/docs/components/rich-text-editor",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Rich text editor",
+    "href": "/docs/components/rich-text-editor",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Rich text editor",
+    "href": "/docs/components/rich-text-editor",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Rich text editor",
+    "href": "/docs/components/rich-text-editor",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Rich text editor",
+    "href": "/docs/components/rich-text-editor",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Rich text editor",
+    "href": "/docs/components/rich-text-editor",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Rich text editor",
+    "href": "/docs/components/rich-text-editor",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Rich text editor",
+    "href": "/docs/components/rich-text-editor",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Rich text editor",
+    "href": "/docs/components/rich-text-editor",
+    "id": "default",
+    "title": "Cơ bản"
+  },
+  {
+    "page": "Rich text editor",
+    "href": "/docs/components/rich-text-editor",
+    "id": "advanced",
+    "title": "Đầy đủ công cụ"
+  },
+  {
+    "page": "Rich text editor",
+    "href": "/docs/components/rich-text-editor",
+    "id": "floating",
+    "title": "Thanh nổi"
+  },
+  {
+    "page": "Rich text editor",
+    "href": "/docs/components/rich-text-editor",
+    "id": "form",
+    "title": "Trong form"
+  },
+  {
+    "page": "Rich text editor",
+    "href": "/docs/components/rich-text-editor",
+    "id": "states",
+    "title": "Chỉ đọc, khoá"
+  },
+  {
     "page": "Scroll area",
     "href": "/docs/components/scroll-area",
     "id": "installation",

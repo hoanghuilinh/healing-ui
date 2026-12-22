@@ -1,0 +1,938 @@
+"use client"
+
+import * as React from "react"
+import { Field as FieldPrimitive } from "@base-ui/react/field"
+import { Toolbar as ToolbarPrimitive } from "@base-ui/react/toolbar"
+import {
+  ImageIcon,
+  LinkIcon,
+  OrderedListIcon,
+  QuoteIcon,
+  RedoIcon,
+  TextAlignCenterIcon,
+  TextAlignLeftIcon,
+  TextAlignRightIcon,
+  TextBoldIcon,
+  TextIcon,
+  TextItalicIcon,
+  TextStrikethroughIcon,
+  TextUnderlineIcon,
+  UndoIcon,
+  UnorderedListIcon,
+} from "@healing-icons/react"
+import Image from "@tiptap/extension-image"
+import TextAlign from "@tiptap/extension-text-align"
+import { Color, TextStyle } from "@tiptap/extension-text-style"
+import { Placeholder } from "@tiptap/extensions"
+import {
+  EditorContent,
+  useEditor,
+  useEditorState,
+  type Editor,
+  type Extensions,
+} from "@tiptap/react"
+import { BubbleMenu } from "@tiptap/react/menus"
+import StarterKit from "@tiptap/starter-kit"
+
+import { cn } from "@/registry/healing/lib/utils"
+import { Button } from "@/registry/healing/ui/button"
+import { Field, FieldError, FieldLabel } from "@/registry/healing/ui/field"
+import { Input } from "@/registry/healing/ui/input"
+import {
+  Menu,
+  MenuContent,
+  MenuRadioGroup,
+  MenuRadioItem,
+  MenuTrigger,
+} from "@/registry/healing/ui/menu"
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/registry/healing/ui/popover"
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/registry/healing/ui/select"
+import {
+  Toolbar,
+  ToolbarButton,
+  ToolbarSeparator,
+} from "@/registry/healing/ui/toolbar"
+
+// Rich text editor theo Figma 9292:559325, thanh công cụ 9291:557668, thanh nổi 9291:557669
+// (docs/mapping/rich-text-editor.md, Claude tự duyệt theo A13, 22/12/2026). Lõi Tiptap 3 (Linh duyệt thư viện 22/12/2026).
+// Trong Field: tự nối nhãn, gợi ý, lỗi như Input. Giá trị là chuỗi HTML.
+
+type RichTextEditorSize = "sm" | "md"
+type RichTextEditorTool =
+  | "text-style"
+  | "bold"
+  | "italic"
+  | "underline"
+  | "strike"
+  | "color"
+  | "align-left"
+  | "align-center"
+  | "align-right"
+  | "bullet-list"
+  | "ordered-list"
+  | "blockquote"
+  | "link"
+  | "image"
+  | "undo"
+  | "redo"
+  | "separator"
+
+/** Bộ nút theo Figma: simple, advanced của thanh cố định; floating là type simple của thanh nổi. */
+const RICH_TEXT_TOOLS = {
+  simple: [
+    "bold",
+    "italic",
+    "underline",
+    "separator",
+    "color",
+    "separator",
+    "align-left",
+    "align-center",
+    "bullet-list",
+  ],
+  advanced: [
+    "text-style",
+    "bold",
+    "italic",
+    "underline",
+    "separator",
+    "color",
+    "separator",
+    "align-left",
+    "align-center",
+    "bullet-list",
+    "separator",
+    "link",
+    "image",
+  ],
+  floating: [
+    "bold",
+    "italic",
+    "underline",
+    "align-left",
+    "align-center",
+    "link",
+  ],
+} as const satisfies Record<string, readonly RichTextEditorTool[]>
+
+/** Kiểu chữ của nội dung, dùng lại khi hiển thị HTML đã lưu (HTML từ người dùng phải lọc ở máy chủ trước). */
+const RICH_TEXT_CONTENT = [
+  "break-words [&>*+*]:mt-md",
+  "[&_h1]:text-xl [&_h1]:font-semibold [&_h2]:text-lg [&_h2]:font-semibold [&_h3]:text-md [&_h3]:font-semibold [&>:is(h1,h2,h3):not(:first-child)]:mt-2xl",
+  "[&_ul]:list-disc [&_ul]:ps-3xl [&_ol]:list-decimal [&_ol]:ps-3xl [&_li+li]:mt-xs [&_li::marker]:text-tertiary",
+  "[&_blockquote]:border-s-2 [&_blockquote]:border-(--color-border-primary) [&_blockquote]:ps-xl [&_blockquote]:text-tertiary",
+  "[&_a]:text-brand-secondary [&_a]:underline [&_a]:underline-offset-2",
+  "[&_code]:rounded-xs [&_code]:bg-tertiary [&_code]:px-xs [&_code]:font-mono [&_pre]:overflow-x-auto [&_pre]:rounded-md [&_pre]:bg-secondary [&_pre]:p-xl [&_pre_code]:bg-transparent [&_pre_code]:p-0",
+  "[&_img]:h-auto [&_img]:max-w-full [&_img]:rounded-md [&_hr]:my-2xl [&_hr]:border-(--color-border-secondary)",
+].join(" ")
+
+const TEXT_STYLES = [
+  { value: "paragraph", label: "Paragraph" },
+  { value: "1", label: "Heading 1" },
+  { value: "2", label: "Heading 2" },
+  { value: "3", label: "Heading 3" },
+]
+
+// Màu là biến của hệ thống nên đổi theo sáng, tối và luôn đủ tương phản.
+const TEXT_COLORS = [
+  { value: "", label: "Default", dot: "bg-fg-primary" },
+  {
+    value: "var(--color-text-tertiary)",
+    label: "Gray",
+    dot: "bg-(--color-text-tertiary)",
+  },
+  {
+    value: "var(--color-text-brand-secondary)",
+    label: "Brand",
+    dot: "bg-(--color-text-brand-secondary)",
+  },
+  {
+    value: "var(--color-text-error-primary)",
+    label: "Red",
+    dot: "bg-(--color-text-error-primary)",
+  },
+  {
+    value: "var(--color-text-warning-primary)",
+    label: "Orange",
+    dot: "bg-(--color-text-warning-primary)",
+  },
+  {
+    value: "var(--color-text-success-primary)",
+    label: "Green",
+    dot: "bg-(--color-text-success-primary)",
+  },
+]
+
+type EditorContextValue = {
+  editor: Editor | null
+  disabled: boolean
+  onImageUpload?: (file: File) => Promise<string>
+}
+const EditorContext = React.createContext<EditorContextValue | null>(null)
+
+/** Editor Tiptap của RichTextEditor bao ngoài, để viết nút riêng trong `toolbarEnd`. */
+function useRichTextEditor() {
+  const context = React.useContext(EditorContext)
+  if (!context)
+    throw new Error("useRichTextEditor phải nằm trong RichTextEditor")
+  return context
+}
+
+/** Đọc trạng thái editor, chỉ vẽ lại khi kết quả đổi. */
+function useTool<T>(select: (editor: Editor) => T, fallback: T): T {
+  const { editor } = useRichTextEditor()
+  return (
+    useEditorState({
+      editor,
+      selector: ({ editor: current }) => (current ? select(current) : fallback),
+    }) ?? fallback
+  )
+}
+
+type ToggleTool = {
+  label: string
+  icon: React.ReactNode
+  keys?: string
+  active: (editor: Editor) => boolean
+  run: (editor: Editor) => void
+}
+
+const align = (
+  value: "left" | "center" | "right",
+  label: string,
+  icon: React.ReactNode,
+  key: string
+): ToggleTool => ({
+  label,
+  icon,
+  keys: `Control+Shift+${key} Meta+Shift+${key}`,
+  active: (editor) =>
+    editor.isActive({ textAlign: value }) ||
+    (value === "left" &&
+      !editor.isActive({ textAlign: "center" }) &&
+      !editor.isActive({ textAlign: "right" })),
+  run: (editor) => editor.chain().focus().setTextAlign(value).run(),
+})
+
+const TOGGLES = {
+  bold: {
+    label: "Bold",
+    icon: <TextBoldIcon />,
+    keys: "Control+B Meta+B",
+    active: (editor) => editor.isActive("bold"),
+    run: (editor) => editor.chain().focus().toggleBold().run(),
+  },
+  italic: {
+    label: "Italic",
+    icon: <TextItalicIcon />,
+    keys: "Control+I Meta+I",
+    active: (editor) => editor.isActive("italic"),
+    run: (editor) => editor.chain().focus().toggleItalic().run(),
+  },
+  underline: {
+    label: "Underline",
+    icon: <TextUnderlineIcon />,
+    keys: "Control+U Meta+U",
+    active: (editor) => editor.isActive("underline"),
+    run: (editor) => editor.chain().focus().toggleUnderline().run(),
+  },
+  strike: {
+    label: "Strikethrough",
+    icon: <TextStrikethroughIcon />,
+    keys: "Control+Shift+S Meta+Shift+S",
+    active: (editor) => editor.isActive("strike"),
+    run: (editor) => editor.chain().focus().toggleStrike().run(),
+  },
+  "align-left": align("left", "Align left", <TextAlignLeftIcon />, "L"),
+  "align-center": align("center", "Align center", <TextAlignCenterIcon />, "E"),
+  "align-right": align("right", "Align right", <TextAlignRightIcon />, "R"),
+  "bullet-list": {
+    label: "Bulleted list",
+    icon: <UnorderedListIcon />,
+    keys: "Control+Shift+8 Meta+Shift+8",
+    active: (editor) => editor.isActive("bulletList"),
+    run: (editor) => editor.chain().focus().toggleBulletList().run(),
+  },
+  "ordered-list": {
+    label: "Numbered list",
+    icon: <OrderedListIcon />,
+    keys: "Control+Shift+7 Meta+Shift+7",
+    active: (editor) => editor.isActive("orderedList"),
+    run: (editor) => editor.chain().focus().toggleOrderedList().run(),
+  },
+  blockquote: {
+    label: "Quote",
+    icon: <QuoteIcon />,
+    keys: "Control+Shift+B Meta+Shift+B",
+    active: (editor) => editor.isActive("blockquote"),
+    run: (editor) => editor.chain().focus().toggleBlockquote().run(),
+  },
+} satisfies Partial<Record<RichTextEditorTool, ToggleTool>>
+
+function ToggleButton({ tool }: { tool: ToggleTool }) {
+  const { editor, disabled } = useRichTextEditor()
+  const active = useTool(tool.active, false)
+  return (
+    <ToolbarButton
+      icon={tool.icon}
+      accessibleLabel={tool.label}
+      aria-keyshortcuts={tool.keys}
+      pressed={active}
+      disabled={disabled}
+      onClick={() => editor && tool.run(editor)}
+    />
+  )
+}
+
+function HistoryButton({ type }: { type: "undo" | "redo" }) {
+  const { editor, disabled } = useRichTextEditor()
+  const can = useTool((current) => current.can()[type](), false)
+  return (
+    <ToolbarButton
+      icon={type === "undo" ? <UndoIcon /> : <RedoIcon />}
+      accessibleLabel={type === "undo" ? "Undo" : "Redo"}
+      aria-keyshortcuts={
+        type === "undo" ? "Control+Z Meta+Z" : "Control+Shift+Z Meta+Shift+Z"
+      }
+      disabled={disabled || !can}
+      onClick={() => editor?.chain().focus()[type]().run()}
+    />
+  )
+}
+
+function TextStyleSelect() {
+  const { editor, disabled } = useRichTextEditor()
+  const value = useTool((current) => {
+    const level = [1, 2, 3].find((l) =>
+      current.isActive("heading", { level: l })
+    )
+    return level ? String(level) : "paragraph"
+  }, "paragraph")
+  // Field riêng để ô chọn không nhận nhãn, lỗi của Field bao ngoài editor.
+  return (
+    <FieldPrimitive.Root className="contents">
+      <Select
+        size="sm"
+        items={TEXT_STYLES}
+        value={value}
+        disabled={disabled}
+        onValueChange={(next) => {
+          const chain = editor?.chain().focus()
+          if (next === "paragraph") chain?.setParagraph().run()
+          else chain?.setHeading({ level: Number(next) as 1 | 2 | 3 }).run()
+        }}
+      >
+        <ToolbarPrimitive.Button
+          disabled={disabled}
+          render={
+            <SelectTrigger aria-label="Text style" className="me-xl w-38">
+              <TextIcon
+                aria-hidden="true"
+                className="size-4 text-fg-quaternary"
+              />
+              <SelectValue className="flex-1 text-start" />
+            </SelectTrigger>
+          }
+        />
+        <SelectContent finalFocus={() => editor?.view.dom ?? true}>
+          {TEXT_STYLES.map((style) => (
+            <SelectItem key={style.value} value={style.value}>
+              {style.label}
+            </SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
+    </FieldPrimitive.Root>
+  )
+}
+
+function ColorMenu() {
+  const { editor, disabled } = useRichTextEditor()
+  const value = useTool(
+    (current) => String(current.getAttributes("textStyle").color ?? ""),
+    ""
+  )
+  const current = TEXT_COLORS.find((color) => color.value === value)
+  return (
+    <Menu>
+      <ToolbarButton
+        disabled={disabled}
+        accessibleLabel={`Text color, ${current?.label ?? "Custom"}`}
+        tooltip="Text color"
+        icon={
+          <span className="flex size-5 items-center justify-center">
+            <span
+              className={cn(
+                "size-4 rounded-full",
+                current?.dot ?? "bg-fg-primary"
+              )}
+            />
+          </span>
+        }
+        render={<MenuTrigger />}
+      />
+      <MenuContent
+        className="min-w-40"
+        finalFocus={() => editor?.view.dom ?? true}
+      >
+        <MenuRadioGroup
+          value={value}
+          onValueChange={(next: string) => {
+            const chain = editor?.chain().focus()
+            if (next) chain?.setColor(next).run()
+            else chain?.unsetColor().run()
+          }}
+        >
+          {TEXT_COLORS.map((color) => (
+            <MenuRadioItem key={color.label} value={color.value} closeOnClick>
+              <span
+                aria-hidden="true"
+                className={cn("size-4 shrink-0 rounded-full", color.dot)}
+              />
+              {color.label}
+            </MenuRadioItem>
+          ))}
+        </MenuRadioGroup>
+      </MenuContent>
+    </Menu>
+  )
+}
+
+// Chỉ nhận http, https, mailto, tel; gõ thiếu giao thức thì thêm https.
+function toUrl(input: string) {
+  const text = input.trim()
+  if (!text) return null
+  const withProtocol = /^(https?:\/\/|mailto:|tel:)/i.test(text)
+    ? text
+    : /^[^\s@/]+@[^\s@/]+\.[^\s@/]+$/.test(text)
+      ? `mailto:${text}`
+      : /^[a-z][a-z0-9+.-]*:(?!\d)/i.test(text)
+        ? null
+        : `https://${text}`
+  return withProtocol && URL.canParse(withProtocol) ? withProtocol : null
+}
+
+function LinkButton() {
+  const { editor, disabled } = useRichTextEditor()
+  const active = useTool((current) => current.isActive("link"), false)
+  const [open, setOpen] = React.useState(false)
+  const [url, setUrl] = React.useState("")
+  const [invalid, setInvalid] = React.useState(false)
+  const inputRef = React.useRef<HTMLInputElement>(null)
+
+  const apply = () => {
+    const href = toUrl(url)
+    if (!href || !editor) {
+      setInvalid(true)
+      inputRef.current?.focus()
+      return
+    }
+    const chain = editor.chain().focus().extendMarkRange("link")
+    if (editor.state.selection.empty && !active)
+      chain
+        .insertContent({
+          type: "text",
+          text: url.trim(),
+          marks: [{ type: "link", attrs: { href } }],
+        })
+        .run()
+    else chain.setLink({ href }).run()
+    setOpen(false)
+  }
+
+  return (
+    <Popover
+      open={open}
+      onOpenChange={(next) => {
+        if (next) {
+          setUrl(String(editor?.getAttributes("link").href ?? ""))
+          setInvalid(false)
+        }
+        setOpen(next)
+      }}
+    >
+      <ToolbarButton
+        disabled={disabled}
+        icon={<LinkIcon />}
+        accessibleLabel={active ? "Edit link" : "Insert link"}
+        data-pressed={active ? "" : undefined}
+        render={<PopoverTrigger />}
+      />
+      <PopoverContent
+        align="start"
+        aria-label="Link"
+        initialFocus={inputRef}
+        finalFocus={() => editor?.view.dom ?? true}
+      >
+        {/* Không dùng form: editor có thể nằm trong form của trang. */}
+        <Field invalid={invalid}>
+          <FieldLabel>Link URL</FieldLabel>
+          <Input
+            ref={inputRef}
+            size="sm"
+            type="url"
+            placeholder="https://example.com"
+            value={url}
+            onValueChange={(next) => {
+              setUrl(next)
+              setInvalid(false)
+            }}
+            onKeyDown={(event) => {
+              if (event.key !== "Enter") return
+              event.preventDefault()
+              apply()
+            }}
+          />
+          <FieldError match={invalid}>Enter a valid URL.</FieldError>
+        </Field>
+        <div className="flex justify-end gap-md">
+          {active ? (
+            <Button
+              type="button"
+              size="xs"
+              hierarchy="secondary"
+              onClick={() => {
+                editor
+                  ?.chain()
+                  .focus()
+                  .extendMarkRange("link")
+                  .unsetLink()
+                  .run()
+                setOpen(false)
+              }}
+            >
+              Remove link
+            </Button>
+          ) : null}
+          <Button type="button" size="xs" onClick={apply}>
+            Apply
+          </Button>
+        </div>
+      </PopoverContent>
+    </Popover>
+  )
+}
+
+function ImageButton() {
+  const { editor, disabled, onImageUpload } = useRichTextEditor()
+  const inputRef = React.useRef<HTMLInputElement>(null)
+  const [state, setState] = React.useState<"idle" | "uploading" | "error">(
+    "idle"
+  )
+  if (!onImageUpload) return null
+  return (
+    <>
+      <ToolbarButton
+        icon={<ImageIcon />}
+        accessibleLabel="Insert image"
+        disabled={disabled || state === "uploading"}
+        onClick={() => inputRef.current?.click()}
+      />
+      <input
+        ref={inputRef}
+        type="file"
+        accept="image/*"
+        hidden
+        onChange={async (event) => {
+          const file = event.target.files?.[0]
+          event.target.value = ""
+          if (!file) return
+          setState("uploading")
+          try {
+            const src = await onImageUpload(file)
+            editor
+              ?.chain()
+              .focus()
+              .setImage({ src, alt: file.name.replace(/\.[^.]+$/, "") })
+              .run()
+            setState("idle")
+          } catch {
+            setState("error")
+          }
+        }}
+      />
+      <span role="status" className="sr-only">
+        {state === "uploading"
+          ? "Uploading image"
+          : state === "error"
+            ? "Couldn’t upload image"
+            : ""}
+      </span>
+    </>
+  )
+}
+
+function Tool({ tool }: { tool: RichTextEditorTool }) {
+  switch (tool) {
+    case "separator":
+      return <ToolbarSeparator />
+    case "text-style":
+      return <TextStyleSelect />
+    case "color":
+      return <ColorMenu />
+    case "link":
+      return <LinkButton />
+    case "image":
+      return <ImageButton />
+    case "undo":
+    case "redo":
+      return <HistoryButton type={tool} />
+    default:
+      return <ToggleButton tool={TOGGLES[tool]} />
+  }
+}
+
+type RichTextEditorProps = Omit<
+  React.ComponentProps<"div">,
+  "children" | "defaultValue" | "onChange" | "ref"
+> & {
+  /** HTML ban đầu (không điều khiển). */
+  defaultValue?: string
+  /** HTML đang có (điều khiển từ ngoài). */
+  value?: string
+  /** Gọi với HTML mới; nội dung trống trả chuỗi rỗng. */
+  onValueChange?: (html: string) => void
+  placeholder?: string
+  /** sm (mặc định): chữ Text sm, đệm 16, bo 8 · md: Text md, đệm 20, bo 12. */
+  size?: RichTextEditorSize
+  /** fixed (mặc định): thanh trên ô soạn · floating: thanh nổi khi bôi chọn chữ (Alt F10 đưa focus vào thanh). */
+  toolbar?: "fixed" | "floating"
+  /** Danh sách nút. Mặc định: fixed sm là simple, fixed md là advanced, floating là floating. */
+  tools?: readonly RichTextEditorTool[]
+  /** Nội dung thêm ở cuối thanh, dùng với useRichTextEditor (ví dụ nút AI). */
+  toolbarEnd?: React.ReactNode
+  /** Tải ảnh lên, trả về URL. Không có thì ẩn nút chèn ảnh. */
+  onImageUpload?: (file: File) => Promise<string>
+  /** Extension Tiptap thêm; giữ tham chiếu ổn định (khai báo ngoài component). */
+  extensions?: Extensions
+  /** Tên trường khi gửi form (kèm input ẩn chứa HTML). */
+  name?: string
+  disabled?: boolean
+  readOnly?: boolean
+  /** Kéo giãn chiều cao ở góc. Mặc định true. */
+  resizable?: boolean
+  /** Lớp của khung soạn, thường để đổi chiều cao. */
+  contentClassName?: string
+  autoFocus?: boolean
+}
+
+const FRAME = [
+  "relative overflow-auto bg-primary text-primary shadow-xs inset-ring inset-ring-(--color-border-control) [scrollbar-width:thin]",
+  "transition-[box-shadow] duration-100 motion-reduce:transition-none hover:inset-ring-(--color-border-control-hover)",
+  "has-[[contenteditable]:focus]:inset-ring-2 has-[[contenteditable]:focus]:inset-ring-(--color-border-brand) has-[[contenteditable]:focus]:shadow-focus-ring-shadow-xs",
+  "in-data-invalid:inset-ring-(--color-border-error) in-data-invalid:hover:inset-ring-(--color-border-error-hover)",
+  "in-data-invalid:has-[[contenteditable]:focus]:inset-ring-(--color-border-error) in-data-invalid:has-[[contenteditable]:focus]:shadow-focus-ring-error-shadow-xs",
+  "data-readonly:bg-secondary data-readonly:shadow-none",
+].join(" ")
+
+type ControlProps = Pick<
+  React.ComponentProps<"div">,
+  "id" | "aria-labelledby" | "aria-describedby" | "aria-invalid"
+>
+
+/** Ô soạn thảo có định dạng. Đặt trong Field để có nhãn, gợi ý, lỗi; đứng riêng thì cần aria-label. */
+function RichTextEditor(props: RichTextEditorProps) {
+  // Field.Control cho id, nhãn, mô tả; phần nhập thật là contenteditable của Tiptap.
+  return (
+    <FieldPrimitive.Control
+      render={(control, state) => (
+        <EditorRoot
+          {...props}
+          control={{
+            id: control.id,
+            "aria-labelledby": control["aria-labelledby"],
+            "aria-describedby": control["aria-describedby"],
+            "aria-invalid": control["aria-invalid"],
+          }}
+          controlRef={
+            (control as { ref?: React.Ref<HTMLElement> }).ref ?? undefined
+          }
+          fieldDisabled={state.disabled}
+        />
+      )}
+    />
+  )
+}
+
+function assignRef(
+  ref: React.Ref<HTMLElement> | undefined,
+  node: HTMLElement | null
+) {
+  if (typeof ref === "function") ref(node)
+  else if (ref) ref.current = node
+}
+
+const toHtml = (editor: Editor) => (editor.isEmpty ? "" : editor.getHTML())
+
+function EditorRoot({
+  control,
+  controlRef,
+  fieldDisabled,
+  defaultValue = "",
+  value,
+  onValueChange,
+  placeholder,
+  size = "sm",
+  toolbar = "fixed",
+  tools,
+  toolbarEnd,
+  onImageUpload,
+  extensions,
+  name,
+  disabled: disabledProp = false,
+  readOnly = false,
+  resizable = true,
+  className,
+  contentClassName,
+  autoFocus = false,
+  "aria-label": ariaLabel,
+  "aria-invalid": ariaInvalid,
+  ...props
+}: RichTextEditorProps & {
+  control: ControlProps
+  controlRef?: React.Ref<HTMLElement>
+  fieldDisabled: boolean
+}) {
+  const disabled = disabledProp || fieldDisabled
+  const { id, "aria-labelledby": labelId, "aria-describedby": hintId } = control
+  const invalid = Boolean(ariaInvalid ?? control["aria-invalid"])
+  const editable = !disabled && !readOnly
+  const rootRef = React.useRef<HTMLDivElement>(null)
+  const toolbarRef = React.useRef<HTMLDivElement>(null)
+  // BubbleMenu dựng thanh khi chưa gắn vào trang, Toolbar chưa biết thứ tự nút: dựng lại một lần lúc hiện.
+  const [attached, setAttached] = React.useState(false)
+  const list =
+    tools ??
+    RICH_TEXT_TOOLS[
+      toolbar === "floating"
+        ? "floating"
+        : size === "md"
+          ? "advanced"
+          : "simple"
+    ]
+
+  // Tiptap giữ thuộc tính của editor theo object này; đổi thì setOptions.
+  const attributes = React.useMemo(() => {
+    const entries = {
+      id,
+      role: "textbox",
+      "aria-multiline": "true",
+      "aria-label": ariaLabel,
+      "aria-labelledby": ariaLabel ? undefined : labelId,
+      "aria-describedby": hintId,
+      "aria-invalid": invalid ? "true" : undefined,
+      "aria-disabled": disabled ? "true" : undefined,
+      "aria-readonly": readOnly ? "true" : undefined,
+      "aria-keyshortcuts": toolbar === "floating" ? "Alt+F10" : undefined,
+      tabindex: disabled ? "-1" : "0",
+      class: cn(
+        "min-h-full outline-none",
+        size === "md" ? "p-3xl text-md" : "p-2xl text-sm",
+        RICH_TEXT_CONTENT
+      ),
+    }
+    return Object.fromEntries(
+      Object.entries(entries).filter(
+        (entry): entry is [string, string] => entry[1] !== undefined
+      )
+    )
+  }, [
+    ariaLabel,
+    disabled,
+    hintId,
+    id,
+    invalid,
+    labelId,
+    readOnly,
+    size,
+    toolbar,
+  ])
+
+  const editor = useEditor({
+    immediatelyRender: false,
+    shouldRerenderOnTransaction: false,
+    autofocus: autoFocus ? "end" : false,
+    editable,
+    content: value ?? defaultValue,
+    extensions: [
+      StarterKit.configure({
+        heading: { levels: [1, 2, 3] },
+        link: { openOnClick: false, defaultProtocol: "https" },
+      }),
+      TextAlign.configure({ types: ["heading", "paragraph"] }),
+      TextStyle,
+      Color,
+      Image,
+      Placeholder.configure({ placeholder: placeholder ?? "" }),
+      ...(extensions ?? []),
+    ],
+    editorProps: {
+      attributes,
+      handleKeyDown: (_, event) => {
+        if (!event.altKey || event.key !== "F10") return false
+        const first = toolbarRef.current?.querySelector<HTMLElement>(
+          "[data-slot=toolbar-button]:not([data-disabled]), [data-slot=select-trigger]"
+        )
+        first?.focus()
+        return Boolean(first)
+      },
+    },
+    onUpdate: ({ editor: current }) => onValueChange?.(toHtml(current)),
+  })
+
+  React.useEffect(() => {
+    if (!editor) return
+    editor.setOptions({
+      editorProps: { ...editor.options.editorProps, attributes },
+    })
+  }, [editor, attributes])
+
+  React.useEffect(() => {
+    if (editor && editor.isEditable !== editable)
+      editor.setEditable(editable, false)
+  }, [editor, editable])
+
+  React.useEffect(() => {
+    if (!editor || value === undefined || value === toHtml(editor)) return
+    editor.commands.setContent(value, { emitUpdate: false })
+  }, [editor, value])
+
+  // Nối ref cho Field (focus khi lỗi) và bấm nhãn thì vào ô soạn (contenteditable không tự nhận như input).
+  React.useEffect(() => {
+    if (!editor) return
+    assignRef(controlRef, editor.view.dom)
+    const label = labelId ? document.getElementById(labelId) : null
+    const focus = () => editor.commands.focus()
+    label?.addEventListener("click", focus)
+    return () => {
+      label?.removeEventListener("click", focus)
+      assignRef(controlRef, null)
+    }
+  }, [editor, controlRef, labelId])
+
+  const html = useEditorState({
+    editor,
+    selector: ({ editor: current }) =>
+      name && current ? toHtml(current) : null,
+  })
+
+  const context = React.useMemo(
+    () => ({ editor, disabled: !editable, onImageUpload }),
+    [editor, editable, onImageUpload]
+  )
+  const buttons = (
+    <>
+      {list.map((tool, index) =>
+        // Bỏ vạch chia đứng trước nút ảnh đã ẩn.
+        tool === "image" && !onImageUpload ? null : (
+          <Tool key={`${tool}-${index}`} tool={tool} />
+        )
+      )}
+      {toolbarEnd}
+    </>
+  )
+  // Esc trong thanh đưa focus về ô soạn.
+  const onToolbarKeyDown = (event: React.KeyboardEvent) => {
+    if (event.key === "Escape" && !event.defaultPrevented)
+      editor?.commands.focus()
+  }
+
+  return (
+    <EditorContext.Provider value={context}>
+      <div
+        ref={rootRef}
+        data-slot="rich-text-editor"
+        data-size={size}
+        data-toolbar={toolbar}
+        data-invalid={invalid ? "" : undefined}
+        className={cn(
+          "relative flex w-full min-w-0 flex-col",
+          size === "md" ? "gap-xl" : "gap-md",
+          disabled && "opacity-50",
+          className
+        )}
+        {...props}
+      >
+        {toolbar === "fixed" ? (
+          <Toolbar
+            ref={toolbarRef}
+            aria-label="Formatting"
+            className="w-full flex-wrap"
+            onKeyDown={onToolbarKeyDown}
+          >
+            {buttons}
+          </Toolbar>
+        ) : null}
+        {toolbar === "floating" && editor ? (
+          <BubbleMenu
+            editor={editor}
+            // Đặt ngoài khung soạn để không bị vùng cuộn cắt.
+            appendTo={() => rootRef.current ?? document.body}
+            options={{
+              placement: "top-start",
+              offset: 8,
+              shift: { padding: 8 },
+              onShow: () => setAttached(true),
+            }}
+            shouldShow={({ editor: current, state }) =>
+              current.isEditable && !state.selection.empty
+            }
+            className="z-50 max-w-[calc(100vw-2rem)]"
+          >
+            <Toolbar
+              key={attached ? "attached" : "detached"}
+              ref={toolbarRef}
+              variant="floating"
+              aria-label="Formatting"
+              className="max-w-full flex-wrap"
+              onKeyDown={onToolbarKeyDown}
+            >
+              {buttons}
+            </Toolbar>
+          </BubbleMenu>
+        ) : null}
+        <div
+          data-slot="rich-text-editor-content"
+          data-readonly={readOnly ? "" : undefined}
+          className={cn(
+            FRAME,
+            size === "md" ? "h-[424px] rounded-xl" : "h-[352px] rounded-md",
+            resizable && editable && "min-h-28 resize-y",
+            disabled && "cursor-not-allowed",
+            contentClassName
+          )}
+        >
+          <EditorContent
+            editor={editor}
+            className={cn(
+              "h-full",
+              "[&_.is-editor-empty:first-child]:before:pointer-events-none [&_.is-editor-empty:first-child]:before:float-start [&_.is-editor-empty:first-child]:before:h-0 [&_.is-editor-empty:first-child]:before:text-placeholder [&_.is-editor-empty:first-child]:before:content-[attr(data-placeholder)]",
+              "[&_.ProseMirror-selectednode]:outline-2 [&_.ProseMirror-selectednode]:outline-(--color-border-brand)"
+            )}
+          />
+        </div>
+        {name ? (
+          <input
+            type="hidden"
+            name={name}
+            value={html ?? value ?? defaultValue}
+            disabled={disabled}
+          />
+        ) : null}
+      </div>
+    </EditorContext.Provider>
+  )
+}
+
+export { RICH_TEXT_CONTENT, RICH_TEXT_TOOLS, RichTextEditor, useRichTextEditor }
+export type { RichTextEditorProps, RichTextEditorSize, RichTextEditorTool }

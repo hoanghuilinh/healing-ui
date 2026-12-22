@@ -1869,3 +1869,7 @@ export const CHART_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ["", "AreaChart · LineChart · BarChart · ComboChart", "Dựng sẵn theo Figma"],
   ["", "DonutChart · SparkChart · ChartCard", "Dựng sẵn theo Figma"],
 ]
+
+export const RICH_TEXT_EDITOR_SHADCN_MAP: readonly ShadcnMapRow[] = [
+  ["(không có)", "<RichTextEditor />", "Tiptap 3; giá trị HTML"],
+]

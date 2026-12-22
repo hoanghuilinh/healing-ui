@@ -7,6 +7,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 - **Component**: `chart` (Aligned): khung biểu đồ theo API shadcn trên Recharts, thêm chú thích bấm được và bảng dữ liệu cho trình đọc màn hình.
 - **Component**: `cartesian-chart` (AreaChart, LineChart, BarChart, ComboChart), `donut-chart`, `chart-card` (Aligned): dựng sẵn theo Figma, có đường mục tiêu, mốc sự kiện, dự báo, so kỳ trước, đủ trạng thái tải, rỗng, lỗi.
 - **Component**: `spark-chart` (Aligned): biểu đồ nhỏ bằng SVG, không cần Recharts.
+- **Component**: `rich-text-editor` (Aligned): ô soạn văn bản có định dạng trên Tiptap, thanh cố định hoặc nổi, giá trị HTML, dùng trong Field.
 
 ## 21/12/2026
 

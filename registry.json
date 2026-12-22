@@ -821,6 +821,42 @@
       ]
     },
     {
+      "name": "rich-text-editor",
+      "type": "registry:ui",
+      "title": "Rich text editor",
+      "description": "Ô soạn văn bản có định dạng trên nền Tiptap: thanh cố định hoặc nổi, tiêu đề, danh sách, màu, liên kết, ảnh; giá trị HTML, dùng trong Field.",
+      "dependencies": [
+        "@base-ui/react",
+        "@healing-icons/react",
+        "@tiptap/react",
+        "@tiptap/pm",
+        "@tiptap/starter-kit",
+        "@tiptap/extensions",
+        "@tiptap/extension-text-align",
+        "@tiptap/extension-text-style",
+        "@tiptap/extension-image",
+        "@floating-ui/dom"
+      ],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/field",
+        "@healing/input",
+        "@healing/menu",
+        "@healing/popover",
+        "@healing/select",
+        "@healing/toolbar"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/rich-text-editor",
+      "files": [
+        {
+          "path": "registry/healing/ui/rich-text-editor.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "toolbar",
       "type": "registry:ui",
       "title": "Toolbar",
