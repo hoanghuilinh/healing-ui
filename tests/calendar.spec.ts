@@ -88,3 +88,16 @@ test("calendar: khoảng ngày nối dải, bấm lần hai trước ngày đầ
   await sat.click({ force: true })
   await expect(sat).not.toHaveAttribute("data-selected")
 })
+
+test("calendar: chấm sự kiện có tên đọc, header tĩnh không có nút tháng", async ({
+  page,
+}) => {
+  await page.goto("/docs/components/calendar")
+  const demo = page.locator('[data-slot="calendar"]').last()
+  await expect(demo.locator('[data-slot="calendar-event-dot"]')).toHaveCount(3)
+  await expect(
+    demo.getByRole("button", { name: "Thursday, October 1, 2026, has events" })
+  ).toBeVisible()
+  await expect(demo.getByRole("button", { name: "Next month" })).toHaveCount(0)
+  await expect(demo.getByRole("grid", { name: "October 2026" })).toBeVisible()
+})

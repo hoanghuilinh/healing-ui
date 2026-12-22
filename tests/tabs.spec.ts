@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test"
+import { openPanel } from "./open-panel"
 
 // Tabs (docs/mapping/tabs.md): role tablist, mũi tên đổi tab và panel, bỏ qua tab tắt; đo theo Figma
 // (cao theo size, line gạch 2 px, line-filled cao 44, track rãnh padding 4), dọc dùng mũi tên xuống.
@@ -34,7 +35,7 @@ test("tabs: phím, panel, tab tắt, dọc", async ({ page }) => {
   await page.keyboard.press("ArrowRight")
   await page.keyboard.press("Enter")
   await expect(basic.getByRole("tab", { name: "Thành viên" })).toHaveAttribute("aria-selected", "true")
-  await expect(basic.getByRole("tabpanel")).toHaveText("8 người có quyền chỉnh sửa dự án.")
+  await expect(openPanel(basic)).toHaveText("8 người có quyền chỉnh sửa dự án.")
 
   const dis = section(page, "disabled")
   await expect(dis.getByRole("tab", { name: "Thanh toán" })).toHaveAttribute("aria-disabled", "true")
@@ -81,7 +82,7 @@ test("tabs: dưới 768 px hàng tab đổi thành Select, đổi ô là đổi 
   expect(await box.evaluate((e) => (e as HTMLElement).offsetHeight)).toBe(40)
   await box.click()
   await page.getByRole("option", { name: "Cài đặt" }).click()
-  await expect(s.getByRole("tabpanel")).toHaveText("Tên, quyền truy cập.")
+  await expect(openPanel(s)).toHaveText("Tên, quyền truy cập.")
   await expect(box).toHaveText(/Cài đặt/)
   await page.setViewportSize({ width: 1280, height: 800 })
   await expect(box).toBeHidden()

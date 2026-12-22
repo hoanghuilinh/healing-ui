@@ -42,7 +42,7 @@ export default function PaymentMethodIconPage() {
   return (
     <ComponentDoc
       slug="payment-method-icon"
-      status="Aligned"
+      status="Stable"
       figmaNodeId="1142:83268"
       description={
         <p>

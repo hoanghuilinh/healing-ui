@@ -61,7 +61,7 @@ export default function AudioPlayerPage() {
   return (
     <ComponentDoc
       slug="audio-player"
-      status="Aligned"
+      status="Stable"
       figmaNodeId="15448:12426"
       description={
         <p>

@@ -41,6 +41,20 @@ export function CalendarRangeDemo() {
   )
 }
 
+export function CalendarEventsDemo() {
+  const [date, setDate] = React.useState<Date | undefined>(new Date(2026, 9, 8))
+  return (
+    <Calendar
+      header="static"
+      month={new Date(2026, 9, 1)}
+      selected={date}
+      onSelect={setDate}
+      today={TODAY}
+      hasEvent={(d) => [1, 8, 30].includes(d.getDate())}
+    />
+  )
+}
+
 export function CalendarSmallDemo() {
   const [date, setDate] = React.useState<Date | undefined>()
   // Không chọn được thứ bảy, chủ nhật và ngày trước hôm nay.

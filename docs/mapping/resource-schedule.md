@@ -13,3 +13,7 @@ Claude tự duyệt theo A13 (21/12/2026). Figma: Resource schedule 19062:2215 (
 | Cột hôm nay (days) | tự theo `today` | Nền bg-secondary-alt |
 | breakpoint desktop, mobile | theo 1024 | Mobile cột thời gian tối thiểu 72, cuộn ngang, cột tên dính trái |
 | (không có) | `selectedEventId`, `onEventSelect` | Figma chỉ vẽ trạng thái chọn của event |
+
+## Lên Stable (22/12/2026)
+
+So ảnh view ngày, tuần, desktop và mobile: khớp.

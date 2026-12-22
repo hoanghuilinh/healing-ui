@@ -364,7 +364,7 @@ const SAMPLES: Record<string, { name: string; jsx: string }> = {
   "spark-chart": { name: "SparkChart", jsx: "<SparkChart data={[1, 2, 3]} />" },
   "chart-card": { name: "ChartCard", jsx: '<ChartCard title="Doanh thu">Biểu đồ</ChartCard>' },
   "date-input": { name: "DateInput", jsx: '<DateInput aria-label="Ngày" />' },
-  "date-picker": { name: "DatePicker", jsx: '<DatePicker aria-label="Ngày" />' },
+  "date-picker": { name: "DatePicker", jsx: '<DatePicker aria-label="Ngày" times={["09:00", "10:30"]} />' },
   toggle: { name: "Toggle", jsx: "<Toggle>Đậm</Toggle>" },
   "toggle-group": { name: "ToggleGroup, ToggleGroupItem", jsx: '<ToggleGroup aria-label="Căn"><ToggleGroupItem value="a">Trái</ToggleGroupItem></ToggleGroup>' },
   checkbox: { name: "Checkbox", jsx: '<Checkbox aria-label="Đồng ý" defaultChecked />' },

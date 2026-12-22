@@ -36,4 +36,4 @@
 
 Claude tự duyệt theo A13. Trang so Figma và code (actions, command-only, empty-state): https://claude.ai/artifact/KN6a3UyjAyeDjxUegouKDs
 - Sửa: ô tìm và kẻ giữa nhóm vẽ phía trong (ô tìm 56 như Figma); mục cách nhau 4 (trước lề dọc gộp còn 2); danh sách cao tối đa 424 như Figma type users; CommandMenuEmpty đệm 24, dưới 40.
-- Giữ có chủ đích: mọi dòng cao 36 (Figma dòng có phím tắt 40, FB-78); phím tắt dùng Kbd md.
+- Giữ có chủ đích: mọi dòng cao 36 (Figma sửa theo ở CS-332); phím tắt dùng Kbd md.

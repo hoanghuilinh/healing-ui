@@ -68,6 +68,36 @@ export function DatePickerDisabledDaysDemo() {
   )
 }
 
+// Giờ còn trống trong ngày; chủ nhật và thứ bảy ít giờ hơn.
+const TIMES = [
+  "09:00",
+  "09:30",
+  "10:30",
+  { value: "11:30", disabled: true },
+  "12:00",
+  "12:30",
+  "13:00",
+  "13:30",
+  "14:00",
+]
+
+export function DatePickerTimesDemo() {
+  const [value, setValue] = React.useState<Date | undefined>(
+    new Date(2026, 9, 8, 10, 30)
+  )
+  return (
+    <DatePicker
+      value={value}
+      onValueChange={setValue}
+      today={TODAY}
+      hasEvent={(d) => [1, 30].includes(d.getDate())}
+      times={(d) =>
+        d.getDay() === 0 || d.getDay() === 6 ? TIMES.slice(0, 3) : TIMES
+      }
+    />
+  )
+}
+
 export function DatePickerModalDemo() {
   const [range, setRange] = React.useState<DateRange>({})
   return (

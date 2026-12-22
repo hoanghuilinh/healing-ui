@@ -136,7 +136,7 @@ export default function ChartPage() {
   return (
     <ComponentDoc
       slug="chart"
-      status="Aligned"
+      status="Stable"
       figmaNodeId="17050:7392"
       description={
         <p>

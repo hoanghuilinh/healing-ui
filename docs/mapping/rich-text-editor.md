@@ -22,3 +22,7 @@ Claude tự duyệt theo A13 (22/12/2026); Linh duyệt thêm thư viện Tiptap
 Bàn phím: Alt F10 vào thanh, Esc về ô soạn, mũi tên giữa các nút.
 
 Focus sau khi đóng popup (Text style, Text color, Link): về ô soạn, trừ khi người dùng đã sang nút khác trong editor (Base UI trả focus sau animation khoảng 120 ms, nếu luôn trả về thì menu vừa mở bị đóng).
+
+## Lên Stable (22/12/2026)
+
+So ảnh 4 biến thể: khớp. Ô chọn cỡ chữ của Figma gộp vào ô kiểu chữ.

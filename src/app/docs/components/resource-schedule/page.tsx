@@ -78,7 +78,7 @@ export default function ResourceSchedulePage() {
   return (
     <ComponentDoc
       slug="resource-schedule"
-      status="Aligned"
+      status="Stable"
       figmaNodeId="19062:2215"
       description={
         <p>

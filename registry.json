@@ -1390,7 +1390,9 @@
         "@healing/dialog",
         "@healing/drawer",
         "@healing/popover",
-        "@healing/select"
+        "@healing/scroll-area",
+        "@healing/select",
+        "@healing/time-slot"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/date-picker",
       "files": [

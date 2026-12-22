@@ -11,3 +11,7 @@ Claude tự duyệt theo A13 (21/12/2026). Figma: Time slot picker 19064:1979 (b
 | một ô selected | `value`, `onValueChange` | Mỗi nhóm là radiogroup, nhóm khác để trống |
 | (không có) | `day`, `onDayChange` | Ngày đang xem ở mobile |
 | Time slot size | `size` xs (mặc định), 2xs | Theo Time slot |
+
+## Lên Stable (22/12/2026)
+
+So ảnh desktop, mobile: khớp. Vạch dọc ở mép phải đầu cột trong Figma là phần thừa của .Calendar column header, code không vẽ.

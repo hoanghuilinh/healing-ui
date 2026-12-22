@@ -12,6 +12,7 @@ import {
   DatePickerSheetDemo,
   DatePickerSingleDemo,
   DatePickerSizesDemo,
+  DatePickerTimesDemo,
 } from "@/components/DatePickerDemos"
 import { Section } from "@/components/DocSection"
 import { DATE_PICKER_SHADCN_MAP } from "@/lib/shadcn-map"
@@ -37,6 +38,12 @@ const PROPS = [
     "range: cột khoảng định sẵn (desktop); false ẩn, mảng { label, range(today) } thay danh sách",
     "true",
   ],
+  [
+    "times",
+    'single: chọn thêm giờ; mảng "HH:mm" hoặc { value, disabled }, hoặc hàm (date) => mảng. value gồm cả giờ',
+    "",
+  ],
+  ["hasEvent", "hàm (date) => boolean: ngày có chấm sự kiện", ""],
   ["isDateDisabled", "hàm (date) => boolean: ngày không chọn được", ""],
   ["disabled", "khoá nút mở", "false"],
   ["open, defaultOpen, onOpenChange", "điều khiển lịch nổi", ""],
@@ -56,6 +63,7 @@ const COMPOSITION = `DatePicker (mode, size)
 └── Popover (căn mép phải nút)
     ├── cột preset (range, desktop): Today · Yesterday · This week ...
     ├── Calendar (range desktop: 2 tháng)
+    ├── cột giờ Available times (times): Time slot group; mobile là Select
     ├── single: ô gõ ngày MM/DD/YYYY + nút Today
     └── chân: [ô từ – ô đến] · Cancel · Apply`
 
@@ -67,7 +75,7 @@ const COMPARE: readonly ComparisonItem[] = [
   ["calendar", "lưới ngày luôn hiện trên trang, chọn là đổi ngay."],
   [
     "time-picker",
-    "chọn giờ, phút; ghép cạnh Date picker khi cần cả ngày và giờ.",
+    "chọn giờ, phút bất kỳ; Date picker times chỉ cho chọn trong các giờ còn trống.",
   ],
 ]
 
@@ -75,7 +83,7 @@ export default function DatePickerPage() {
   return (
     <ComponentDoc
       slug="date-picker"
-      status="Aligned"
+      status="Stable"
       figmaNodeId="1150:16803"
       description={
         <p>
@@ -122,6 +130,14 @@ export default function DatePickerPage() {
             note="type dual-dates: desktop có cột preset và hai tháng; dưới 1024 còn một tháng, preset là Select dưới hai ô ngày."
           >
             <DatePickerRangeDemo />
+          </Section>
+          <Section
+            level={3}
+            id="times"
+            title="Ngày và giờ"
+            note="times (Figma available-times): từ 768 có cột giờ bên phải lịch; hẹp hơn, cột này thành Select. Đủ ngày và giờ mới bấm được Apply."
+          >
+            <DatePickerTimesDemo />
           </Section>
           <Section
             level={3}

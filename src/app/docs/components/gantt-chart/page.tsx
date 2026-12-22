@@ -86,7 +86,7 @@ export default function GanttChartPage() {
   return (
     <ComponentDoc
       slug="gantt-chart"
-      status="Aligned"
+      status="Stable"
       figmaNodeId="19085:3999"
       description={
         <p>

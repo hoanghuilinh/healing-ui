@@ -32,3 +32,7 @@ Kiểm bằng máy (OKLab, mô phỏng mù màu): chart-1 đến chart-8 brand m
 - Mốc trục tự tính (bước 1, 2, 2.5, 5) thay vì để Recharts chọn: Recharts cho mốc như 950, 1.900, 2.850.
 - Hai trục: trục phải cùng số khoảng với trục trái để trùng đường lưới. Tài liệu khuyên ưu tiên hai biểu đồ riêng.
 - `animate` mặc định tắt: dashboard cập nhật liên tục không nên vẽ lại từ đầu.
+
+## Lên Stable (22/12/2026)
+
+So ảnh Area, Donut, Chart card (5 trạng thái) với trang docs: khớp màu, chú thích, trục. Nhãn đường mục tiêu chuyển sang đầu trục để không đè điểm cuối.

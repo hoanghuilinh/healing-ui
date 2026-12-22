@@ -48,7 +48,7 @@ export default function HoverCardPage() {
   return (
     <ComponentDoc
       slug="hover-card"
-      status="Aligned"
+      status="Stable"
       description={
         <p>
           Thẻ xem trước hiện khi rê chuột hoặc focus vào một liên kết: hồ sơ người dùng, trang, sản phẩm. Thông tin trong thẻ

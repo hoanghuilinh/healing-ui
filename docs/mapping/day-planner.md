@@ -15,3 +15,7 @@ Claude tự duyệt theo A13 (21/12/2026). Figma: Day planner 19064:3355 (breakp
 | showMenu | `eventActions` | Figma Icon button 2xs tertiary "More options" |
 | breakpoint desktop, mobile | Tự theo bề ngang thẻ (container query) | |
 | (không có) | Thẻ gần giờ tự đẩy xuống cách 8 | Figma không vẽ trường hợp chồng |
+
+## Lên Stable (22/12/2026)
+
+So ảnh desktop 448 và mobile 361: khớp. Đầu trang mặc định là chữ tháng, truyền `title` khi cần nút chọn tháng.

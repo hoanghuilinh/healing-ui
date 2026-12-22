@@ -13,3 +13,7 @@ Claude tự duyệt theo A13 (22/12/2026; Linh giao Claude cân nhắc và chọ
 | color auto | màu theo đuôi | solid: xanh lá, cam dùng bậc 700 (Figma 600) để chữ trắng đủ 4,5:1 |
 
 Quyết định: vẽ bằng một component thay cho xuất 60 SVG: nhẹ hơn, nhận đuôi bất kỳ, đổi màu theo token.
+
+## Lên Stable (22/12/2026)
+
+So ảnh 3 kiểu, 2 cỡ: khớp.

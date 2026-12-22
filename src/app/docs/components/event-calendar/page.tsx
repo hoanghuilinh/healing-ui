@@ -97,7 +97,7 @@ export default function EventCalendarPage() {
   return (
     <ComponentDoc
       slug="event-calendar"
-      status="Aligned"
+      status="Stable"
       figmaNodeId="8022:24550"
       description={
         <p>

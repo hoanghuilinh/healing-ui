@@ -714,6 +714,7 @@ function EventCalendarRoot({
                 selected={date}
                 onSelect={setDate}
                 today={today}
+                hasEvent={(d) => byDay.has(dayKey(d))}
                 weekStartsOn={weekStartsOn}
                 locale={locale}
               />

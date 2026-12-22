@@ -61,7 +61,7 @@ export default function TimeSlotPickerPage() {
   return (
     <ComponentDoc
       slug="time-slot-picker"
-      status="Aligned"
+      status="Stable"
       figmaNodeId="19064:1979"
       description={
         <p>

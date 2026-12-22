@@ -14,3 +14,7 @@ Claude tự duyệt theo A13 (21/12/2026). Figma: Event calendar 8022:24550 (typ
 | .Calendar header | header | Date icon (desktop), tháng, badge Week N, ButtonGroup, SegmentedControl, Add event, tìm |
 | .Calendar event/Month view: color, showDot, selected | `color`, `dot`, `selectedEventId` | Chip utility 50/200/700; chọn nền 700 |
 | .Calendar agenda item | mục agenda | Cột giờ, thanh màu, tên, mô tả, `attendees` |
+
+## Lên Stable (22/12/2026)
+
+So ảnh 4 view (day, week, month, agenda): khớp. Khung hẹp thì đầu trang xuống dòng, giờ trong chip tháng ẩn.

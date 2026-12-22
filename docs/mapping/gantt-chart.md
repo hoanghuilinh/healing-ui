@@ -16,3 +16,7 @@ Claude tự duyệt theo A13 (21/12/2026). Figma: Gantt chart 19085:3999 (breakp
 | Today (.Calendar time marker vertical) | `today` | Chấm 8 và vạch 1 fg-brand-primary-alt; chữ ẩn "Today, Sep 30" |
 | x = tuần × 110 | `start`, `end` | Thanh cách mép ngày 2 mỗi bên; `end` tính cả ngày đó |
 | breakpoint desktop, mobile | theo 1024 | Cột tên 240 / 118, cuộn ngang, cột tên dính trái |
+
+## Lên Stable (22/12/2026)
+
+So ảnh desktop, mobile: khớp. Ví dụ dùng Avatar `color="blue"` cho giống.
