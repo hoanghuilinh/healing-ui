@@ -4,10 +4,11 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 
 ## Đang chạy
 
-- PR gộp `claude/gop-blocks-components`: chứa toàn bộ #338 đến #434 (block blog-post, faq, features, hero, contact, email template, navbar, careers, pricing; Calendar, Date picker, Event calendar, Gantt chart và các component lịch). Merge xong thì đóng các PR đó.
+- PR `claude/remaining-components`: Chart, Rich text editor, Audio player, File type icon, Payment method icon, Color picker palette, code đi kèm 46 góp ý Figma.
 
 ## Chuỗi đã xong
 
+- 22/12/2026: #437 gộp #338 đến #434 (block còn lại, Calendar, Date picker, Event calendar, Gantt chart và các component lịch).
 - 17/12/2026: #337 Block blog-post-04, 05 Aligned.
 - 17/12/2026: #336 Block blog-post-02, 03 Aligned.
 - 17/12/2026: #335 Block blog-post-01 Aligned.

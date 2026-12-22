@@ -7,6 +7,9 @@ import { PAGES, THEMES } from "./pages"
 const WIDTHS = [375, 1280]
 const MAX_HEIGHT = 16_000
 
+// Trang độc lập: chạy song song trong cùng file.
+test.describe.configure({ mode: "parallel" })
+
 for (const path of PAGES) {
   for (const theme of THEMES) {
     for (const width of WIDTHS) {

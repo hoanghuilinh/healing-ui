@@ -47,7 +47,7 @@ jobs:
           name: visual-diff
           path: test-results/
           retention-days: 14
-      - run: pnpm test:shots
+      - run: pnpm test:shots --workers=4
         if: ${{ !cancelled() && steps.browser.outcome == 'success' }}
       - uses: actions/upload-artifact@v4
         if: always()
