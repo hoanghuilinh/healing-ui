@@ -170,7 +170,7 @@ function ChartCard({
         )}
         <div
           data-slot="chart-card-content"
-          className="flex min-h-[254px] flex-col tablet:min-h-[294px]"
+          className="flex min-h-[254px] flex-1 flex-col tablet:min-h-[294px]"
         >
           {/* Có sẵn từ đầu nên trình đọc màn hình đọc được lúc state đổi; biểu đồ nằm ngoài để không đọc cả bảng số. */}
           <div

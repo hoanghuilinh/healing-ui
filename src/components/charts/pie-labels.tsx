@@ -23,6 +23,7 @@ export function PieLabels() {
         variant="pie"
         showDataLabels
         legendPosition="bottom"
+        className="m-auto"
         data={DATA}
         config={CONFIG}
         label="Search 42%, Direct 26%, Social 18%, Other 14%"

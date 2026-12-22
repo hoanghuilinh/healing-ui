@@ -80,7 +80,11 @@ function ChartMarks({
     )
     for (const element of elements)
       element.setAttribute("data-active", by === "key" ? "key" : "pointer")
+    // Khung đổi cỡ thì hình đang trỏ có thể đã dời chỗ hoặc bị ẩn.
+    const close = () => setActive(null)
+    window.addEventListener("resize", close)
     return () => {
+      window.removeEventListener("resize", close)
       for (const element of elements) element.removeAttribute("data-active")
     }
   }, [id, by])
@@ -168,8 +172,8 @@ function ChartMarks({
       }
       onPointerCancel={() => setActive(null)}
       onFocus={(event) => {
-        if (event.currentTarget.matches(":focus-visible") && !mark)
-          show(marks.find((item) => shown(root.current, item)))
+        if (event.currentTarget.matches(":focus-visible"))
+          show(mark ?? marks.find((item) => shown(root.current, item)))
       }}
       onBlur={() => setActive(null)}
       onKeyDown={move}

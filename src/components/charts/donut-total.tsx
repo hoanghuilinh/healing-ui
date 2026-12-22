@@ -21,6 +21,7 @@ export function DonutTotal() {
     <ChartCard title="Traffic sources" description="Sessions this week">
       <DonutChart
         showLegendValue
+        className="m-auto"
         data={DATA}
         config={CONFIG}
         centerLabel="Sessions"

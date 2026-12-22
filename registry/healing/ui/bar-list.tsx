@@ -93,67 +93,66 @@ function BarList({
             <li
               key={item.key ?? item.name}
               className={cn(
-                "relative col-span-2 grid h-8 grid-cols-subgrid items-center",
+                "relative isolate col-span-2 grid h-8 grid-cols-subgrid items-center",
                 clickable &&
-                  "before:absolute before:-inset-x-xs before:inset-y-0 before:rounded-sm before:transition-colors before:duration-100 hover:before:bg-tertiary motion-reduce:before:transition-none"
+                  "before:absolute before:-inset-x-xs before:inset-y-0 before:-z-1 before:rounded-sm before:transition-colors before:duration-100 hover:before:bg-tertiary motion-reduce:before:transition-none"
               )}
             >
-              <span className="relative flex h-full min-w-0 items-center">
-                <span
-                  aria-hidden
-                  className={cn(
-                    "absolute inset-y-0 start-0 rounded-xs forced-colors:bg-[Highlight]",
-                    item.highlighted
-                      ? "bg-utility-brand-200"
-                      : "bg-brand-secondary"
-                  )}
-                  // Có giá trị thì thanh luôn thấy được, dù chỉ 2 px.
-                  style={{
-                    width: `${share * 100}%`,
-                    minWidth: share > 0 ? 2 : 0,
-                  }}
-                />
-                <span className="relative flex min-w-0 items-center gap-sm px-md text-primary">
-                  {item.icon && (
-                    <span
-                      aria-hidden
-                      className="shrink-0 text-fg-quaternary [&_svg]:size-4"
-                    >
-                      {item.icon}
-                    </span>
-                  )}
-                  {item.href != null ? (
-                    <a
-                      href={item.href}
-                      target={item.target}
-                      rel={external ? "noreferrer" : undefined}
-                      className={HIT}
-                    >
-                      {item.name}
-                      {external && (
-                        <span className="sr-only"> ({text.labels.newTab})</span>
-                      )}
-                    </a>
-                  ) : onValueChange ? (
-                    <button
-                      type="button"
-                      onClick={() => onValueChange(item)}
-                      className={HIT}
-                    >
-                      {item.name}
-                    </button>
-                  ) : (
-                    <span className="truncate">{item.name}</span>
-                  )}
-                  {external && (
-                    <ExternalLinkIcon
-                      aria-hidden
-                      className="size-3.5 shrink-0 text-fg-quaternary"
-                    />
-                  )}
-                </span>
+              {/* Thanh và tên cùng nằm một ô lưới, không đặt relative: vùng bấm của tên phủ được cả hàng. */}
+              <span
+                aria-hidden
+                className={cn(
+                  "col-start-1 row-start-1 h-full rounded-xs forced-colors:bg-[Highlight]",
+                  item.highlighted
+                    ? "bg-utility-brand-200"
+                    : "bg-brand-secondary"
+                )}
+                // Có giá trị thì thanh luôn thấy được, dù chỉ 2 px.
+                style={{
+                  width: `${share * 100}%`,
+                  minWidth: share > 0 ? 2 : 0,
+                }}
+              />
+              <span className="col-start-1 row-start-1 flex min-w-0 items-center gap-sm px-md text-primary">
+                {item.icon && (
+                  <span
+                    aria-hidden
+                    className="shrink-0 text-fg-tertiary [&_svg]:size-4"
+                  >
+                    {item.icon}
+                  </span>
+                )}
+                {item.href != null ? (
+                  <a
+                    href={item.href}
+                    target={item.target}
+                    rel={external ? "noreferrer" : undefined}
+                    className={HIT}
+                  >
+                    {item.name}
+                    {external && (
+                      <span className="sr-only"> ({text.labels.newTab})</span>
+                    )}
+                  </a>
+                ) : onValueChange ? (
+                  <button
+                    type="button"
+                    onClick={() => onValueChange(item)}
+                    className={HIT}
+                  >
+                    {item.name}
+                  </button>
+                ) : (
+                  <span className="truncate">{item.name}</span>
+                )}
+                {external && (
+                  <ExternalLinkIcon
+                    aria-hidden
+                    className="size-3.5 shrink-0 text-fg-tertiary"
+                  />
+                )}
               </span>
-              <span className="relative text-end font-medium text-primary tabular-nums">
+              <span className="text-end font-medium text-primary tabular-nums">
                 {format(item.value)}
               </span>
             </li>

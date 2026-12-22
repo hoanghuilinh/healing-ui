@@ -1,7 +1,10 @@
 import type { Metadata } from "next"
 
 import { MarksChartNotes, ChartStateNote } from "@/components/ChartDocNotes"
-import { TreemapDemo } from "@/components/ChartShapeDemos"
+import {
+  TreemapDemo,
+  TreemapSequentialDemo,
+} from "@/components/ChartShapeDemos"
 import { ComparisonList } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
@@ -80,7 +83,7 @@ export default function TreemapPage() {
             title="Một màu theo độ lớn"
             note="colorScale sequential: khi các mục cùng loại, ví dụ dung lượng từng thư mục."
           >
-            <TreemapDemo colorScale="sequential" />
+            <TreemapSequentialDemo />
           </Section>
         </>
       }

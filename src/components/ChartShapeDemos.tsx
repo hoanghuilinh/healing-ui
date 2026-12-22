@@ -25,7 +25,7 @@ import {
   ScatterChart,
   type ScatterChartProps,
 } from "@/registry/healing/ui/scatter-chart"
-import { Treemap, type TreemapProps } from "@/registry/healing/ui/treemap"
+import { Treemap } from "@/registry/healing/ui/treemap"
 
 // Demo Scatter, Radar, Activity gauge, Heatmap, Treemap, Funnel, Sankey. Chạy ở Server Component như trong app.
 
@@ -220,13 +220,33 @@ const BUDGET = [
   { name: "Other", value: 3, color: "var(--color-chart-neutral)" },
 ]
 
-export function TreemapDemo(props: Pick<TreemapProps, "colorScale">) {
+export function TreemapDemo() {
   return (
     <Treemap
       data={BUDGET}
       valueFormatter={(value) => `${value}%`}
       label="Budget by team. Engineering and marketing take more than half"
-      {...props}
+    />
+  )
+}
+
+const FOLDERS = [
+  { name: "Photos", value: 128 },
+  { name: "Videos", value: 96 },
+  { name: "Projects", value: 54 },
+  { name: "Backups", value: 41 },
+  { name: "Music", value: 22 },
+  { name: "Documents", value: 12 },
+  { name: "Mail", value: 6 },
+]
+
+export function TreemapSequentialDemo() {
+  return (
+    <Treemap
+      data={FOLDERS}
+      colorScale="sequential"
+      valueFormatter={(value) => `${value} GB`}
+      label="Storage by folder. Photos and videos take 62% of 359 GB"
     />
   )
 }

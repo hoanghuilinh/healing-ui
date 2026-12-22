@@ -133,6 +133,7 @@ const CHART_LABELS = {
   q3: "Q3",
   max: "Max",
   outliers: "Outliers",
+  none: "None",
   samples: "Samples",
   // Candlestick
   open: "Open",

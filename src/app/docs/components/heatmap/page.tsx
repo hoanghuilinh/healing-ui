@@ -69,8 +69,8 @@ export default function HeatmapPage() {
       figmaNodeId="17065-3162"
       description={
         <p>
-          Bản đồ nhiệt: màu càng đậm số càng lớn. Heatmap là lưới hàng × cột
-          (ngày và giờ, nhóm và tháng); CalendarHeatmap là lịch từng ngày.
+          Bản đồ nhiệt: màu càng nổi trên nền, số càng lớn. Heatmap là lưới hàng
+          × cột (ngày và giờ, nhóm và tháng); CalendarHeatmap là lịch từng ngày.
         </p>
       }
       usage={CODE}

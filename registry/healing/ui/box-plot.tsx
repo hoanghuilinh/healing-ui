@@ -185,6 +185,9 @@ function BoxPlot(props: BoxPlotProps) {
   const color = (key: string) => chartColor(config, key)
   const nameOf = (key: string) => config[key]?.label ?? key
   const single = series.keys.length === 1
+  const counted = rows.some((row) =>
+    series.keys.some((key) => row[key]?.count != null)
+  )
 
   const plotted = rows.map((row, at) => {
     const values = series.visible.flatMap((key) => {
@@ -269,7 +272,7 @@ function BoxPlot(props: BoxPlotProps) {
           names.q3,
           names.max,
           names.outliers,
-          names.samples,
+          ...(counted ? [names.samples] : []),
         ],
         rows: rows.flatMap((row, at) =>
           series.keys.map((key) => {
@@ -280,8 +283,12 @@ function BoxPlot(props: BoxPlotProps) {
               ...(["min", "q1", "median", "q3", "max"] as const).map((stat) =>
                 box ? valueFormatter(box[stat]) : names.noData
               ),
-              box?.outliers.map(valueFormatter).join(", ") || "0",
-              box?.count == null ? names.noData : text.number(box.count),
+              box
+                ? box.outliers.map(valueFormatter).join(", ") || names.none
+                : names.noData,
+              ...(counted
+                ? [box?.count == null ? names.noData : text.number(box.count)]
+                : []),
             ]
           })
         ),
