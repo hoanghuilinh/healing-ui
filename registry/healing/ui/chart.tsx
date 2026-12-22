@@ -66,6 +66,8 @@ function ChartContainer({
             "[&_.recharts-polar-grid_:is(line,path,circle)]:stroke-(--color-border-secondary)",
             "[&_.recharts-cartesian-axis-tick_text]:fill-(--color-text-quaternary)",
             "[&_.recharts-layer]:outline-none [&_.recharts-sector]:outline-none",
+            // Trước khi đo được khung, Recharts vẽ theo initialDimension: thu hình cho vừa, trang hẹp không cuộn ngang.
+            "[&_.recharts-wrapper]:max-w-[100cqw]",
             "[&_.recharts-surface]:rounded-sm [&_.recharts-surface]:outline-none [&_.recharts-surface:focus-visible]:shadow-focus-ring",
             className
           )}

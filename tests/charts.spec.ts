@@ -59,3 +59,24 @@ test("charts: Xem mã có lệnh cài và mã, đóng thì trả focus", async (
   await expect(dialog).toHaveCount(0)
   await expect(button).toBeFocused()
 })
+
+test.describe("chưa chạy script", () => {
+  test.use({ javaScriptEnabled: false })
+
+  // HTML dựng sẵn vẽ biểu đồ theo cỡ tạm 640 px: điện thoại chậm thấy trang này vài giây trước khi đo được khung.
+  test("charts: hình thu vừa khung, trang không cuộn ngang", async ({
+    page,
+  }) => {
+    await page.goto("/charts")
+    await expect(page.locator(".recharts-wrapper").first()).toBeVisible()
+    for (const width of [320, 375, 768, 1024]) {
+      await page.setViewportSize({ width, height: 900 })
+      const extra = await page.evaluate(
+        () =>
+          document.documentElement.scrollWidth -
+          document.documentElement.clientWidth
+      )
+      expect(extra, `${width} px`).toBe(0)
+    }
+  })
+})

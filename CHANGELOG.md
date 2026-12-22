@@ -15,6 +15,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 - **Chart card**: thêm `labels`; trạng thái tải, trống, lỗi được đọc ra khi đổi; nội dung giãn theo thẻ nên các thẻ cùng hàng cao bằng nhau. Mặc định không đổi.
 - **Avatar** cỡ 2xs: chữ viết tắt chỉ hiện chữ đầu (hai chữ không vừa khung 16 px). Tên đọc bởi trình đọc màn hình không đổi.
 - **Property field**: tên của ô giá trị lấy từ chính nội dung nút ("Assignee Hoàng Linh") thay cho `aria-labelledby`, nên avatar trong ô không làm sai tên.
+- **Chart** (khung chung của biểu đồ Recharts): trong lúc tải, trước khi đo được khung, trang trên điện thoại không còn cuộn ngang (trước đây khung tạm rộng 640 px).
 - **Tooltip của biểu đồ**: Esc đóng tooltip dù chỉ rê chuột (WCAG 1.4.13), sang điểm khác thì hiện lại; biểu đồ trong Dialog thì Esc lần đầu đóng tooltip, lần sau đóng Dialog.
 - **Trang Charts**: từ 14 lên 33 mẫu, xếp theo câu hỏi cần trả lời; mỗi mẫu là một thẻ hoàn chỉnh để chép.
 - **Docs**: mở thẳng một trang thì mục lục bên trái tự cuộn tới dòng đang mở.
