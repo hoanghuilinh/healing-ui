@@ -31,16 +31,14 @@ test("đường dẫn cũ của trang component chuyển sang /docs/components/<
   await expect(page).toHaveURL(/\/docs\/components\/badge$/)
 })
 
-test("component chưa có trang: sidebar ghi Coming soon, không phải link", async ({
-  page,
-}) => {
+// Từ 22/12/2026 mọi component trong bảng mapping đều có trang: không mục nào còn là chữ "Coming soon".
+test("mọi component trong sidebar là link tới trang", async ({ page }) => {
   await page.goto("/docs/components")
   const nav = page.getByRole("navigation", { name: "Tài liệu" })
-  await expect(
-    nav.getByRole("link", { name: "Badge", exact: true })
-  ).toBeVisible()
-  await expect(
-    nav.getByRole("link", { name: "Model selector", exact: true })
-  ).toHaveCount(0)
-  await expect(nav.getByText("Model selector", { exact: true })).toBeVisible()
+  await expect(nav.getByRole("link", { name: "Badge", exact: true })).toBeVisible()
+  await expect(nav.getByRole("link", { name: "Model selector", exact: true })).toHaveAttribute(
+    "href",
+    "/docs/components/model-selector"
+  )
+  await expect(nav.getByText("Coming soon")).toHaveCount(0)
 })

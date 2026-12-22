@@ -124,6 +124,14 @@ type CodeBlockProps = Omit<React.ComponentProps<"div">, "children"> & {
   /** Nhãn nút mở rộng và thu gọn. */
   expandLabel?: string
   collapseLabel?: string
+  /** md (mặc định): như Figma · sm: khung gọn cho kết quả lệnh, lỗi trong Trace: chữ 12, đệm 12, bo 8, không số dòng. */
+  size?: "sm" | "md"
+  /** Xuống dòng thay vì cuộn ngang (nhật ký, thông báo lỗi). */
+  wrap?: boolean
+  /** Cao tối đa, px; dài hơn thì cuộn trong khung. */
+  maxHeight?: number
+  /** error: chữ text-error-primary (lệnh hỏng). */
+  tone?: "default" | "error"
   /** Bỏ khung ngoài (dùng trong CodeBlockTabs). */
   bare?: boolean
 }
@@ -143,6 +151,10 @@ function CodeBlock({
   actions,
   expandLabel = "Xem thêm",
   collapseLabel = "Thu gọn",
+  size = "md",
+  wrap = false,
+  maxHeight,
+  tone = "default",
   bare = false,
   className,
   ...props
@@ -151,7 +163,8 @@ function CodeBlock({
   const [expanded, setExpanded] = React.useState(false)
   const text = code.replace(/\n$/, "")
   const lines = text.split("\n").length
-  const numbers = showLineNumbers ?? variant === "horizontal"
+  const small = size === "sm"
+  const numbers = showLineNumbers ?? (variant === "horizontal" && !small)
   const collapsed = collapsible && !expanded
   const body =
     language && HIGHLIGHT_LANGUAGES.has(language) ? highlight(text) : text
@@ -162,7 +175,11 @@ function CodeBlock({
       data-slot="code-block-actions"
       className={cn(
         "absolute z-10 flex items-center gap-xs",
-        variant === "vertical" ? "end-md top-md" : "end-xl top-xl"
+        small
+          ? "end-xs top-xs"
+          : variant === "vertical"
+            ? "end-md top-md"
+            : "end-xl top-xl"
       )}
     >
       {actions}
@@ -174,7 +191,8 @@ function CodeBlock({
     <div
       data-slot="code-block-content"
       className={cn(
-        "relative flex min-w-0 flex-1 items-start p-3xl",
+        "relative flex min-w-0 flex-1 items-start",
+        small ? "p-xl" : "p-3xl",
         // Thẻ mã vertical: viền vẽ phía ngoài (stroke outside) và đổ bóng lg như Figma.
         variant === "vertical" &&
           "rounded-xl bg-primary-alt shadow-lg ring-1 ring-(--color-border-secondary-alt)",
@@ -200,7 +218,16 @@ function CodeBlock({
         id={id}
         tabIndex={0}
         data-slot="code-block-pre"
-        className="min-w-0 flex-1 overflow-x-auto font-mono text-sm text-primary outline-none focus-visible:rounded-xs focus-visible:shadow-focus-ring"
+        className={cn(
+          "min-w-0 flex-1 overflow-x-auto font-mono outline-none focus-visible:rounded-xs focus-visible:shadow-focus-ring",
+          small ? "text-xs" : "text-sm",
+          // Khung gọn: chừa chỗ nút chép để dòng đầu không chui dưới nút.
+          small && copyButton && "me-4xl",
+          tone === "error" ? "text-error-primary" : "text-primary",
+          wrap && "wrap-anywhere whitespace-pre-wrap",
+          maxHeight !== undefined && "overflow-y-auto"
+        )}
+        style={{ maxHeight }}
       >
         <code>{body}</code>
       </pre>
@@ -226,6 +253,7 @@ function CodeBlock({
       <div
         data-slot="code-block"
         data-variant={variant}
+        data-size={size}
         data-language={language}
         className={cn(
           // bare (trong CodeBlockTabs): không làm mốc định vị, để nút Xem thêm canh theo đáy khung tab như Figma.
@@ -233,7 +261,10 @@ function CodeBlock({
           !bare && "relative",
           !bare &&
             (variant === "horizontal"
-              ? "rounded-xl bg-primary inset-ring inset-ring-(--color-border-secondary)"
+              ? cn(
+                  small ? "rounded-md" : "rounded-xl",
+                  "bg-primary inset-ring inset-ring-(--color-border-secondary)"
+                )
               : "rounded-3xl bg-secondary-alt p-md shadow-xs inset-ring inset-ring-(--color-border-secondary)"),
           className
         )}

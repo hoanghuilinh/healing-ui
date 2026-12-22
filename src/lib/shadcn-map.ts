@@ -1885,3 +1885,19 @@ export const FILE_TYPE_ICON_SHADCN_MAP: readonly ShadcnMapRow[] = [
 export const PAYMENT_METHOD_ICON_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ["(không có)", '<PaymentMethodIcon method="card" />', "theo Figma Payment method icon"],
 ]
+
+export const TRACE_SHADCN_MAP: readonly ShadcnMapRow[] = [
+  ["<Trace>, <TraceLine status>", "Giống", "Giống: running, error, pending"],
+  ["<TraceIcon>, <TraceTitle>, <TraceDescription>", "Giống", "Giống"],
+  ["<TraceCollapsible>, Trigger, Content", "Giống", "Giống (open, defaultOpen, keepMounted)"],
+  ["<CodeBlock size=\"sm\"><CodeBlockContent wrap className=\"max-h-64\">", "<CodeBlock size=\"sm\" wrap maxHeight={256} code={…} />", "Mã truyền bằng prop code"],
+]
+
+export const QUESTIONNAIRE_SHADCN_MAP: readonly ShadcnMapRow[] = [
+  ["<Questionnaire items>", "<Questionnaire items>", "required, multiple đặt trong items"],
+  ["item, onItemChange", "index, onIndexChange", "Vị trí của câu, tính từ 0"],
+  ["<QuestionnaireItem>, Title, Description, Choices, Choice, Error", "Giống", "Giống"],
+  ["<QuestionnaireInput>", "<QuestionnaireInput label>", "label bắt buộc, luôn hiện"],
+  ["<QuestionnaireActions>, Previous, Skip, Next, Submit", "Giống", "Giống; tự ẩn theo câu"],
+  ["phím tắt chữ hoặc số", "shortcuts", "Chỉ số 1 đến 9"],
+]

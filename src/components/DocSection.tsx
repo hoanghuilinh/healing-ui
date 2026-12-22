@@ -18,14 +18,13 @@ export function Section({
 }) {
   const H = level === 2 ? "h2" : "h3"
   return (
-    <section
-      className="flex scroll-mt-xl flex-col gap-xl"
-      aria-labelledby={id}
-    >
+    <section className="flex scroll-mt-xl flex-col gap-xl" aria-labelledby={id}>
       <div className="flex flex-col gap-xs">
         <H
           id={id}
-          className={level === 2 ? "text-lg font-semibold" : "text-md font-semibold"}
+          className={
+            level === 2 ? "text-lg font-semibold" : "text-md font-semibold"
+          }
         >
           {title}
         </H>
@@ -45,7 +44,10 @@ export function CodeBlock({ code }: { code: string }) {
       >
         <code>{code}</code>
       </pre>
-      <CopyButton text={code} className="absolute top-md right-md bg-secondary" />
+      <CopyButton
+        text={code}
+        className="absolute top-md right-md bg-secondary"
+      />
     </div>
   )
 }
@@ -53,9 +55,12 @@ export function CodeBlock({ code }: { code: string }) {
 export function PropsTable({
   caption,
   rows,
+  heads,
 }: {
   caption: string
   rows: readonly (readonly [string, string, string])[]
+  /** Hai cột tự đặt tên thay cho Prop, Giá trị, Mặc định. */
+  heads?: readonly [string, string]
 }) {
   return (
     <div tabIndex={0} className="overflow-x-auto">
@@ -64,14 +69,16 @@ export function PropsTable({
         <thead className="text-tertiary">
           <tr className="border-b border-secondary">
             <th scope="col" className="py-sm pr-xl font-medium">
-              Prop
+              {heads?.[0] ?? "Prop"}
             </th>
             <th scope="col" className="py-sm pr-xl font-medium">
-              Giá trị
+              {heads?.[1] ?? "Giá trị"}
             </th>
-            <th scope="col" className="py-sm font-medium">
-              Mặc định
-            </th>
+            {!heads && (
+              <th scope="col" className="py-sm font-medium">
+                Mặc định
+              </th>
+            )}
           </tr>
         </thead>
         <tbody>
@@ -79,7 +86,9 @@ export function PropsTable({
             <tr key={name} className="border-b border-secondary align-top">
               <td className="py-sm pr-xl font-mono text-primary">{name}</td>
               <td className="py-sm pr-xl text-secondary">{values}</td>
-              <td className="py-sm font-mono text-secondary">{def}</td>
+              {!heads && (
+                <td className="py-sm font-mono text-secondary">{def}</td>
+              )}
             </tr>
           ))}
         </tbody>

@@ -18,6 +18,8 @@ export type ApiPart = {
   /** Tên phần con trong code, ví dụ IconButtonGroupItem. */
   name: string
   rows: readonly (readonly [string, string, string])[]
+  /** Tên hai cột khi bảng không phải props (mẫu AI Elements): bỏ cột Mặc định. */
+  heads?: readonly [string, string]
 }
 
 /** Id và tiêu đề các mục cố định của template; scripts/mapping-build.ts đọc để search tìm được tiêu đề mục. */
@@ -47,6 +49,7 @@ export function ComponentDoc({
   description,
   figmaNodeId,
   installNote,
+  parts,
   usage,
   composition,
   accessibility,
@@ -65,6 +68,8 @@ export function ComponentDoc({
   figmaNodeId?: string
   /** Bước thêm sau lệnh cài (lệnh cài theo pnpm, npm, yarn, bun luôn hiện sẵn). */
   installNote?: string
+  /** Mẫu ghép (AI Elements) không có gói riêng: cài các component này rồi chép mã ở Usage. */
+  parts?: readonly string[]
   usage: string
   /** Cây phần con, dạng code. */
   composition?: string
@@ -125,7 +130,14 @@ export function ComponentDoc({
         </header>
 
         <Section id="installation" title={TEMPLATE_SECTIONS.installation}>
-          <PackageCommand command={`shadcn@latest add @healing/${slug}`} />
+          <PackageCommand
+            command={`shadcn@latest add ${(parts ?? [slug]).map((p) => `@healing/${p}`).join(" ")}`}
+          />
+          {parts && (
+            <p className="text-sm text-tertiary">
+              {entry.name} là mẫu ghép từ các component trên: cài xong, chép mã ở mục Usage rồi sửa theo dữ liệu của bạn.
+            </p>
+          )}
           {installNote && <CodeBlock code={installNote} />}
         </Section>
 
@@ -170,7 +182,7 @@ export function ComponentDoc({
               {api.length > 1 && (
                 <h3 className="font-mono text-md font-semibold">{part.name}</h3>
               )}
-              <PropsTable caption={`Props của ${part.name}`} rows={part.rows} />
+              <PropsTable caption={part.heads ? part.name : `Props của ${part.name}`} rows={part.rows} heads={part.heads} />
             </div>
           ))}
         </Section>

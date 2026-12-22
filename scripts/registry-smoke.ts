@@ -18,6 +18,14 @@ const ROOT = resolve(import.meta.dirname, "..")
 const PUBLIC_R = join(ROOT, "public", "r")
 
 const SAMPLES: Record<string, { name: string; jsx: string }> = {
+  trace: {
+    name: "Trace, TraceLine, TraceTitle",
+    jsx: '<Trace><TraceLine status="running"><TraceTitle>Running tests</TraceTitle></TraceLine></Trace>',
+  },
+  questionnaire: {
+    name: "Questionnaire, QuestionnaireItem, QuestionnaireTitle",
+    jsx: '<Questionnaire items={[{ name: "a" }]}><QuestionnaireItem name="a"><QuestionnaireTitle>Goal?</QuestionnaireTitle></QuestionnaireItem></Questionnaire>',
+  },
   button: { name: "Button", jsx: "<Button>Button</Button>" },
   "icon-button": {
     name: "IconButton",

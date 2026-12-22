@@ -353,7 +353,7 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "keywords": [],
     "category": "AI Elements",
     "group": "ai",
-    "hasPage": false
+    "hasPage": true
   },
   {
     "name": "Chart",
@@ -377,7 +377,7 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "keywords": [],
     "category": "AI Elements",
     "group": "ai",
-    "hasPage": false
+    "hasPage": true
   },
   {
     "name": "Checkbox",
@@ -413,7 +413,7 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "keywords": [],
     "category": "AI Elements",
     "group": "ai",
-    "hasPage": false
+    "hasPage": true
   },
   {
     "name": "Chip",
@@ -564,7 +564,7 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "keywords": [],
     "category": "AI Elements",
     "group": "ai",
-    "hasPage": false
+    "hasPage": true
   },
   {
     "name": "Content label",
@@ -589,7 +589,7 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "keywords": [],
     "category": "AI Elements",
     "group": "ai",
-    "hasPage": false
+    "hasPage": true
   },
   {
     "name": "Context menu",
@@ -863,7 +863,7 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "keywords": [],
     "category": "AI Elements",
     "group": "ai",
-    "hasPage": false
+    "hasPage": true
   },
   {
     "name": "File type icon",
@@ -986,7 +986,7 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "keywords": [],
     "category": "AI Elements",
     "group": "ai",
-    "hasPage": false
+    "hasPage": true
   },
   {
     "name": "Inline field",
@@ -1240,7 +1240,7 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "keywords": [],
     "category": "AI Elements",
     "group": "ai",
-    "hasPage": false
+    "hasPage": true
   },
   {
     "name": "Native select",
@@ -1361,7 +1361,7 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "keywords": [],
     "category": "AI Elements",
     "group": "ai",
-    "hasPage": false
+    "hasPage": true
   },
   {
     "name": "Popover",
@@ -1437,7 +1437,7 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "keywords": [],
     "category": "AI Elements",
     "group": "ai",
-    "hasPage": false
+    "hasPage": true
   },
   {
     "name": "Queue",
@@ -1446,7 +1446,7 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "keywords": [],
     "category": "AI Elements",
     "group": "ai",
-    "hasPage": false
+    "hasPage": true
   },
   {
     "name": "Radio group",
@@ -1489,7 +1489,7 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "keywords": [],
     "category": "AI Elements",
     "group": "ai",
-    "hasPage": false
+    "hasPage": true
   },
   {
     "name": "Requirement list",
@@ -1740,7 +1740,7 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "keywords": [],
     "category": "AI Elements",
     "group": "ai",
-    "hasPage": false
+    "hasPage": true
   },
   {
     "name": "Spinner",
@@ -1766,7 +1766,7 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "keywords": [],
     "category": "AI Elements",
     "group": "ai",
-    "hasPage": false
+    "hasPage": true
   },
   {
     "name": "Status badge",
@@ -1807,7 +1807,7 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "keywords": [],
     "category": "AI Elements",
     "group": "ai",
-    "hasPage": false
+    "hasPage": true
   },
   {
     "name": "Switch",
@@ -1913,7 +1913,7 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "keywords": [],
     "category": "AI Elements",
     "group": "ai",
-    "hasPage": false
+    "hasPage": true
   },
   {
     "name": "Terminal",
@@ -1922,7 +1922,7 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "keywords": [],
     "category": "AI Elements",
     "group": "ai",
-    "hasPage": false
+    "hasPage": true
   },
   {
     "name": "Test results",
@@ -1931,7 +1931,7 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "keywords": [],
     "category": "AI Elements",
     "group": "ai",
-    "hasPage": false
+    "hasPage": true
   },
   {
     "name": "Textarea",
@@ -2066,7 +2066,7 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "keywords": [],
     "category": "AI Elements",
     "group": "ai",
-    "hasPage": false
+    "hasPage": true
   },
   {
     "name": "Toolbar",
@@ -2114,7 +2114,7 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "keywords": [],
     "category": "AI Elements",
     "group": "ai",
-    "hasPage": false
+    "hasPage": true
   },
   {
     "name": "Tree view",
