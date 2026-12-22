@@ -110,7 +110,7 @@ export default function SwitchPage() {
           <Section level={3} id="variant" title="Kiểu" note="default; ultra: viền border-control và ký hiệu O (tắt), I (bật) trong rãnh; glossy: núm có viền, chấm brand khi bật.">
             <div className="flex flex-col gap-xl">
               {VARIANTS.map((variant) => (
-                <div key={variant} className="flex items-center gap-xl">
+                <div key={variant} className="flex flex-wrap items-center gap-xl">
                   <span className="w-16 text-sm text-tertiary">{variant}</span>
                   {SIZES.map((size) => (
                     <div key={size} className="flex items-center gap-md">

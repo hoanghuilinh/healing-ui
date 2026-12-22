@@ -196,7 +196,7 @@ export function BulkActionBar() {
             variant="floating"
             aria-label={`Actions for ${plural(count)}`}
             data-slot="bulk-action-bar"
-            className="max-w-full gap-md overflow-x-auto rounded-2xl p-md"
+            className="flex-nowrap gap-md overflow-x-auto rounded-2xl p-md"
           >
             <ToolbarButton
               aria-label={`Clear selection, ${plural(count)} selected`}

@@ -16,6 +16,8 @@ Claude tự duyệt theo A13 (17/12/2026). Nguồn: Figma Timeline 17018:2422, T
 
 Activity feed: Blocks dựng từ Timeline.
 
+Ngang: các mốc rộng hơn khung thì Timeline tự cuộn ngang trong khung (nhận Tab, cuộn bằng phím mũi tên, có vòng focus), trang không cuộn (22/12/2026).
+
 ## Lên Stable (17/12/2026)
 
 Claude tự duyệt theo A13. Trang so Figma và code (dọc, ngang sm md, trạng thái): https://claude.ai/artifact/W6p4Xg78HUjbgZT2AorXnL

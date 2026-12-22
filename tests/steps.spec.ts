@@ -65,3 +65,17 @@ test("steps: số đo theo Figma (khung 1008, minimal không nối, inline nối
   // inline: đường nối cố định 144.
   expect((await page.locator("#al [data-slot=step-connector]").first().boundingBox())!.width).toBe(144)
 })
+
+test("steps inline: khung hẹp thì mọi đường nối ngắn lại đều nhau, tiêu đề vẫn một dòng", async ({ page }) => {
+  await page.setViewportSize({ width: 1024, height: 900 })
+  await page.goto("/docs/components/steps")
+  await page.waitForLoadState("networkidle")
+  const steps = page.locator('section[aria-labelledby="inline"] [data-slot=steps]').first()
+  const widths = await steps.locator("[data-slot=step-connector]").evaluateAll((els) => els.map((e) => e.getBoundingClientRect().width))
+  expect(Math.max(...widths) - Math.min(...widths)).toBeLessThan(1)
+  expect(widths[0]).toBeGreaterThanOrEqual(16)
+  expect(widths[0]).toBeLessThan(144)
+  // Một hàng: mọi bước cao bằng nhau, bằng chiều cao icon.
+  const heights = await steps.locator("[data-slot=step]").evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().height)))
+  expect(new Set(heights).size).toBe(1)
+})

@@ -25,7 +25,7 @@
 
 - Không truyền children thì tự dựng ô (và gạch khi 6 ô): dùng thường gặp chỉ cần một dòng.
 - Ô thứ 2 trở đi có aria-label "Character n of total" (đổi bằng `slotLabel`); ô đầu lấy tên nhãn của nhóm.
-- md, lg rộng hơn màn hình điện thoại khi có 6 ô: docs khuyên dùng sm trên mobile.
+- Khung hẹp hơn tổng bề rộng các ô thì ô hẹp lại đều nhau, giữ chiều cao (sm 6 ô ở màn 320; md, lg ở màn 375). Vẫn khuyên dùng sm trên mobile.
 
 ## Lên Stable (17/12/2026)
 

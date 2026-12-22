@@ -28,8 +28,8 @@ function Toolbar({ variant = "plain", orientation = "horizontal", className, ...
       data-variant={variant}
       orientation={orientation}
       className={cn(
-        "flex w-fit items-center gap-xxs",
-        orientation === "vertical" && "flex-col",
+        // Ngang: khung hẹp thì xuống dòng, không tràn trang.
+        orientation === "vertical" ? "flex w-fit flex-col items-center gap-xxs" : "flex w-fit max-w-full flex-wrap items-center gap-xxs",
         variant === "floating" && "rounded-xl bg-primary p-sm shadow-lg inset-ring inset-ring-(--color-border-secondary)",
         className
       )}

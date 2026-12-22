@@ -92,7 +92,8 @@ function DonutChart({
       className={cn(
         "flex w-fit max-w-full",
         legendPosition === "right"
-          ? "items-center gap-2xl"
+          ? // Khung hẹp (điện thoại 320): chú thích xuống dưới vòng.
+            "flex-wrap items-center justify-center gap-2xl"
           : "flex-col items-center gap-2xl",
         className
       )}

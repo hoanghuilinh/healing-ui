@@ -208,7 +208,7 @@ function TagInput({
       aria-invalid={invalid || undefined}
       placeholder={variant === "inner" && tags.length > 0 ? undefined : placeholder}
       className={cn(
-        "min-w-20 flex-1 bg-transparent text-primary outline-none placeholder:text-placeholder disabled:cursor-not-allowed",
+        "w-full min-w-20 flex-1 bg-transparent text-primary outline-none placeholder:text-placeholder disabled:cursor-not-allowed",
         b.text,
         b.control
       )}

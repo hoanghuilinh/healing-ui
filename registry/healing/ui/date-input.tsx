@@ -218,7 +218,7 @@ function DateInput(props: DateInputProps) {
             invalid={!!invalidProp || badStart || order}
             onInvalidChange={setBadStart}
             onCommit={(d) => commit({ from: d, to: r?.to })}
-            className="field-sizing-content flex-none pr-0"
+            className="field-sizing-content w-auto flex-none pr-0"
           />
           <InputGroupText aria-hidden className="px-md text-quaternary">
             –

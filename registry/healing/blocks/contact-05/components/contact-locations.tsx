@@ -83,7 +83,7 @@ export function ContactLocations({
             {description}
           </p>
         </div>
-        <ul className="grid gap-4xl tablet:grid-cols-[repeat(2,320px)] tablet:gap-x-8xl tablet:gap-y-5xl">
+        <ul className="grid gap-4xl tablet:grid-cols-[repeat(2,minmax(0,320px))] tablet:gap-x-8xl tablet:gap-y-5xl">
           {locations.map((location) => (
             <li key={location.city} className="flex flex-col gap-xs">
               <h3

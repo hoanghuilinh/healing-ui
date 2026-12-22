@@ -24,10 +24,12 @@ type TabsType =
 type TabsSize = "sm" | "md" | "lg"
 type TabsOrientation = "horizontal" | "vertical"
 
-const ListCtx = React.createContext<{ type: TabsType; size: TabsSize; orientation: TabsOrientation }>({
+const ListCtx = React.createContext<{ type: TabsType; size: TabsSize; orientation: TabsOrientation; scrolls: boolean }>({
   type: "pill-brand",
   size: "sm",
   orientation: "horizontal",
+  // Hàng tab đang là khung cuộn (dài hơn khung, hoặc chưa đo): vòng focus vẽ phía trong để không bị cắt.
+  scrolls: false,
 })
 
 const OrientationCtx = React.createContext<TabsOrientation>("horizontal")
@@ -62,7 +64,7 @@ function Tabs({ className, orientation = "horizontal", onValueChange, ...props }
             onValueChange?.(v, details)
           }}
           className={cn(
-            "flex flex-col gap-2xl data-[orientation=vertical]:flex-row",
+            "flex max-w-full min-w-0 flex-col gap-2xl data-[orientation=vertical]:flex-row",
             // Có TabsSelect: dưới 768 px ẩn hàng tab, hiện Select (Figma breakpoint mobile).
             "max-tablet:[&:has(>[data-slot=tabs-select])>[data-slot=tabs-list]]:hidden max-tablet:[&:has(>[data-slot=tabs-select])>[data-slot=tabs-scroll]]:hidden",
             className
@@ -112,8 +114,8 @@ type TabsListProps = Omit<TabsPrimitive.List.Props, "className"> & {
   /** Chia đều bề ngang cho các tab. */
   fullWidth?: boolean
   /**
-   * Hàng ngang dài hơn khung thì cuộn ngang; true hiện nút cuộn trái, phải (Figma showScrollButtons) khi tràn.
-   * Nút không nhận Tab: bàn phím dùng mũi tên trong hàng tab, tab chọn tự cuộn vào khung.
+   * Hàng ngang dài hơn khung luôn cuộn ngang được, tab chọn tự cuộn vào khung; true thêm nút cuộn trái, phải
+   * (Figma showScrollButtons) khi tràn. Nút không nhận Tab: bàn phím dùng mũi tên trong hàng tab.
    */
   scrollButtons?: boolean
   /** Tên đọc của nút cuộn. Mặc định "Scroll left", "Scroll right". */
@@ -132,27 +134,48 @@ function TabsList({
   ...props
 }: TabsListProps) {
   const orientation = React.useContext(OrientationCtx)
-  const value = React.useMemo(() => ({ type, size, orientation }), [type, size, orientation])
-  const scroll = scrollButtons && orientation === "horizontal"
+  const selected = React.useContext(ValueCtx)?.value
+  const horizontal = orientation === "horizontal"
+  const scroll = scrollButtons && horizontal
   const ref = React.useRef<HTMLDivElement>(null)
-  const [edge, setEdge] = React.useState({ overflow: false, start: true, end: true })
+  // overflow null: chưa đo (HTML từ máy chủ). Khi đó vẫn cho cuộn, để trang không tràn trước khi JavaScript chạy.
+  const [edge, setEdge] = React.useState<{ overflow: boolean | null; start: boolean; end: boolean }>({
+    overflow: null,
+    start: true,
+    end: true,
+  })
+  const scrolls = horizontal && edge.overflow !== false
+  const value = React.useMemo(() => ({ type, size, orientation, scrolls }), [type, size, orientation, scrolls])
   React.useEffect(() => {
     const el = ref.current
-    if (!scroll || !el) return
+    if (!horizontal || !el) return
     const update = () => {
       const max = el.scrollWidth - el.clientWidth
-      setEdge({ overflow: max > 1, start: el.scrollLeft <= 1, end: el.scrollLeft >= max - 1 })
+      const left = Math.abs(el.scrollLeft)
+      const next = { overflow: max > 1, start: left <= 1, end: left >= max - 1 }
+      setEdge((prev) => (prev.overflow === next.overflow && prev.start === next.start && prev.end === next.end ? prev : next))
     }
-    update()
+    // Theo dõi cả từng tab: chữ, số đếm đổi thì bề rộng hàng đổi mà khung không đổi.
     const ro = new ResizeObserver(update)
     ro.observe(el)
+    for (const tab of el.children) ro.observe(tab)
     el.addEventListener("scroll", update, { passive: true })
     return () => {
       ro.disconnect()
       el.removeEventListener("scroll", update)
     }
-  }, [scroll])
-  const by = (dir: -1 | 1) => ref.current?.scrollBy({ left: dir * ref.current.clientWidth * 0.8, behavior: "smooth" })
+  }, [horizontal, children])
+  // Tab đang chọn khuất ngoài khung (mở trang ở tab cuối trên điện thoại, thu hẹp cửa sổ): cuộn hàng tới đó, không cuộn trang.
+  React.useEffect(() => {
+    const el = ref.current
+    const tab = el?.querySelector<HTMLElement>("[data-slot=tabs-trigger][data-active]")
+    if (!horizontal || !el || !tab || el.scrollWidth <= el.clientWidth) return
+    const start = tab.offsetLeft - 4
+    const end = tab.offsetLeft + tab.offsetWidth + 4 - el.clientWidth
+    if (el.scrollLeft > start) el.scrollLeft = start
+    else if (el.scrollLeft < end) el.scrollLeft = end
+  }, [horizontal, selected, scrolls])
+  const by = (dir: -1 | 1) => ref.current?.scrollBy({ left: dir * ref.current.clientWidth * 0.8 })
   const lineFamily = isLine(type) || isFilled(type)
   const list = (
     <TabsPrimitive.List
@@ -166,8 +189,10 @@ function TabsList({
         // Figma track lg: rãnh đệm 6, bo 12 (sm, md đệm 4, bo 10).
         type === "track" && size === "lg" && "rounded-xl p-sm",
         fullWidth && "*:data-[slot=tabs-trigger]:flex-1",
-        scroll &&
-          "min-w-0 flex-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
+        horizontal && "max-w-full",
+        scrolls &&
+          "overflow-x-auto overscroll-x-contain scroll-px-xs [scrollbar-width:none] motion-safe:scroll-smooth [&::-webkit-scrollbar]:hidden",
+        scroll && "min-w-0 flex-1",
         // Hàng cuộn: đường kẻ nằm ở khung ngoài để chạy dưới cả nút cuộn như Figma.
         scroll && lineFamily && "shadow-none",
         className
@@ -271,13 +296,20 @@ const TRIGGER_BASE =
 // Kiểu khung (pill, track): tab là khung bo.
 const PILL: Partial<Record<TabsType, string>> = {
   "pill-brand":
-    "rounded-sm hover:bg-brand-primary-alt hover:text-brand-secondary data-active:bg-brand-primary-alt data-active:text-brand-secondary data-active:[&_svg]:text-fg-brand-secondary-hover focus-visible:shadow-focus-ring",
+    "rounded-sm hover:bg-brand-primary-alt hover:text-brand-secondary data-active:bg-brand-primary-alt data-active:text-brand-secondary data-active:[&_svg]:text-fg-brand-secondary-hover",
   "pill-gray":
-    "rounded-sm hover:bg-primary-hover hover:text-secondary data-active:bg-tertiary data-active:text-secondary focus-visible:shadow-focus-ring",
+    "rounded-sm hover:bg-primary-hover hover:text-secondary data-active:bg-tertiary data-active:text-secondary",
   track:
     "rounded-sm hover:text-secondary data-active:bg-primary-alt data-active:text-secondary data-active:shadow-sm data-active:inset-ring data-active:inset-ring-(--color-border-secondary) focus-visible:shadow-focus-ring data-active:focus-visible:shadow-focus-ring-shadow-sm",
   "track-compact":
-    "rounded-md hover:text-secondary data-active:bg-primary-alt data-active:text-secondary data-active:shadow-xs data-active:inset-ring data-active:inset-ring-(--color-border-primary) focus-visible:shadow-focus-ring",
+    "rounded-md hover:text-secondary data-active:bg-primary-alt data-active:text-secondary data-active:shadow-xs data-active:inset-ring data-active:inset-ring-(--color-border-primary)",
+}
+// Vòng focus của mọi kiểu trừ track (track có sẵn đệm 4 nên vòng luôn vừa rãnh). Theo Figma vòng nằm ngoài tab;
+// khi hàng tab là khung cuộn thì vẽ phía trong, vì khung cuộn cắt phần tràn ra ngoài.
+const FOCUS = { out: "focus-visible:shadow-focus-ring", in: "focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--color-focus-ring)" }
+const FOCUS_FILLED = {
+  out: "focus-visible:*:data-[slot=tabs-trigger-content]:shadow-focus-ring",
+  in: "focus-visible:*:data-[slot=tabs-trigger-content]:outline-2 focus-visible:*:data-[slot=tabs-trigger-content]:-outline-offset-2 focus-visible:*:data-[slot=tabs-trigger-content]:outline-(--color-focus-ring)",
 }
 // Figma disabled: cả tab mờ 50%, màu giữ như chưa chọn; rê chuột không đổi.
 const DISABLED_HOVER = "data-disabled:hover:bg-transparent data-disabled:hover:text-quaternary data-disabled:hover:[&_svg]:text-fg-quaternary"
@@ -332,23 +364,25 @@ type TabsTriggerProps = Omit<TabsPrimitive.Tab.Props, "className"> & {
 
 /** Một tab (role tab). Con: icon (trước chữ), chữ, TabsBadge. */
 function TabsTrigger({ className, iconOnly, children, ...props }: TabsTriggerProps) {
-  const { type, size, orientation } = React.useContext(ListCtx)
+  const { type, size, orientation, scrolls } = React.useContext(ListCtx)
   const vertical = orientation === "vertical"
   const filled = isFilled(type)
   const line = isLine(type)
+  const ring = scrolls ? "in" : "out"
 
   let cls: string
   if (line) {
     cls = cn(
       UNDERLINE[orientation],
       vertical ? LINE_V_BOX[size] : LINE_BOX[size],
-      "hover:text-secondary data-active:text-brand-secondary data-active:[&_svg]:text-fg-brand-secondary-hover focus-visible:shadow-focus-ring",
+      "hover:text-secondary data-active:text-brand-secondary data-active:[&_svg]:text-fg-brand-secondary-hover",
+      FOCUS[ring],
       UNDERLINE_ACTIVE.brand
     )
   } else if (filled) {
-    cls = cn(UNDERLINE[orientation], FILLED_OUTER[orientation][size], FILLED[type], "focus-visible:*:data-[slot=tabs-trigger-content]:shadow-focus-ring")
+    cls = cn(UNDERLINE[orientation], FILLED_OUTER[orientation][size], FILLED[type], FOCUS_FILLED[ring])
   } else {
-    cls = cn(BOX[size], PILL[type], DISABLED_HOVER, vertical && "justify-start")
+    cls = cn(BOX[size], PILL[type], type !== "track" && FOCUS[ring], DISABLED_HOVER, vertical && "justify-start")
   }
 
   return (

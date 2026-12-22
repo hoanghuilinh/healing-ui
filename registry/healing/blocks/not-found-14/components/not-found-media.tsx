@@ -233,7 +233,7 @@ export function NotFoundMedia({
     <section
       data-variant={variant}
       className={cn(
-        "mx-auto grid w-full max-w-[1280px] px-2xl tablet:px-3xl desktop:items-center desktop:gap-5xl",
+        "mx-auto grid w-full max-w-[1280px] grid-cols-1 px-2xl tablet:px-3xl desktop:items-center desktop:gap-5xl",
         screen
           ? "gap-8xl desktop:grid-cols-[512px_1fr] desktop:gap-[64px]"
           : "desktop:grid-cols-2",

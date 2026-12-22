@@ -11,25 +11,35 @@ import {
   type FileUploadStatus,
 } from "@/registry/healing/ui/file-upload"
 
-type Upload = { id: number; name: string; bytes: number; progress: number; status: FileUploadStatus }
+type Upload = {
+  id: number
+  name: string
+  bytes: number
+  progress: number
+  status: FileUploadStatus
+  /** Dòng mẫu đứng yên để lúc nào mở trang cũng xem được trạng thái đang tải. */
+  sample?: boolean
+}
 
 const MAX = 5 * 1024 * 1024
+
+const isRunning = (i: Upload) => i.status === "uploading" && !i.sample
 
 /** Tải nhiều tệp: chọn hoặc thả tệp, tiến độ giả lập, tệp quá 5 MB báo lỗi, thử lại, xoá. */
 export function FileUploadDemo({ type = "bar" }: { type?: "bar" | "fill" }) {
   const [items, setItems] = React.useState<Upload[]>([
     { id: 1, name: "bao-cao-quy-4.pdf", bytes: 204800, progress: 100, status: "complete" },
-    { id: 2, name: "anh-bia-chien-dich.png", bytes: 1572864, progress: 40, status: "uploading" },
+    { id: 2, name: "anh-bia-chien-dich.png", bytes: 1572864, progress: 40, status: "uploading", sample: true },
     { id: 3, name: "hop-dong.docx", bytes: 819200, progress: 0, status: "error" },
   ])
   const nextId = React.useRef(10)
 
   React.useEffect(() => {
-    if (!items.some((i) => i.status === "uploading")) return
+    if (!items.some(isRunning)) return
     const t = window.setInterval(() => {
       setItems((list) =>
         list.map((i) => {
-          if (i.status !== "uploading") return i
+          if (!isRunning(i)) return i
           const progress = Math.min(100, i.progress + 7)
           return { ...i, progress, status: progress >= 100 ? "complete" : "uploading" }
         })

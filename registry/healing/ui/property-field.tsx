@@ -108,7 +108,7 @@ function PropertyFieldInput({ className, placeholder = "Empty", ...props }: Reac
       autoComplete="off"
       className={cn(
         VALUE_CLASS,
-        "bg-transparent placeholder:text-placeholder focus:bg-primary focus:inset-ring-2 focus:inset-ring-(--color-border-brand) focus:shadow-focus-ring-shadow-xs",
+        "w-full bg-transparent placeholder:text-placeholder focus:bg-primary focus:inset-ring-2 focus:inset-ring-(--color-border-brand) focus:shadow-focus-ring-shadow-xs",
         className,
       )}
       {...props}

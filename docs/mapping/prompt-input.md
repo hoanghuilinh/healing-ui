@@ -38,4 +38,4 @@
 
 - Toolbar của AI Elements gọi là `PromptInputFooter` theo tên Figma (Footer).
 - Bật tắt nút (showDictation...) là thả component vào, như cách ghép của AI Elements.
-- Phần đính kèm chưa làm: bảng mapping mục Trùng ghi Prompt attachment trùng File upload item, sẽ gộp thành Attachment.
+- Tệp đính kèm là component `Attachment` (docs/mapping/attachment.md), đặt trước ô nhập.

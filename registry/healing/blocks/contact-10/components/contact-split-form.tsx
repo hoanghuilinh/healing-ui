@@ -30,8 +30,8 @@ import { Textarea } from "@/registry/healing/ui/textarea"
 // Block contact-10 (Figma Contact section 1438:267698, type simple-form-03): nửa trái là form, nửa phải là ảnh tràn mép.
 // Desktop hai nửa 50%; nửa trái đệm trên dưới 96, khối rộng 448 giữa; ảnh cao bằng section, không bo góc, là ô nền trang trí
 // aria-hidden (mobile ẩn như Figma). Mobile đệm 64, lề 16. Tiêu đề Display md Semibold, mô tả Text xl (mobile lg) có link email,
-// cách 20 (mobile 16), cách form 48. Form: trường như contact-02, nhóm Services 6 ô (2 cột cách 64, hàng cách 16), nút Get started.
-// Figma để trống nhãn 6 ô Services (FB-104): code dùng nhãn mẫu. Figma chỉ có theme default.
+// cách 20 (mobile 16), cách form 48. Form: trường như contact-02, nhóm Services 6 ô Checkbox md xếp theo cột (3 ô mỗi cột,
+// cột phải rộng theo nhãn dài nhất; hai cột cách 64, mobile 12; hàng cách 16), nút Get started. Figma chỉ có theme default.
 
 const COUNTRIES = [
   { value: "US", label: "US", code: "+1" },
@@ -208,11 +208,11 @@ export function ContactServicesForm({ className }: { className?: string }) {
           <legend className="mb-2xl text-sm font-medium text-secondary">
             Services
           </legend>
-          <div className="grid grid-cols-2 gap-x-8xl gap-y-2xl">
+          <div className="grid grid-flow-col grid-cols-[1fr_auto] grid-rows-3 gap-x-xl gap-y-2xl tablet:gap-x-8xl">
             {SERVICES.map((service) => (
               <Field key={service} orientation="horizontal" size="sm">
-                <Checkbox name="services" value={service} size="sm" />
-                <FieldLabel>{service}</FieldLabel>
+                <Checkbox name="services" value={service} size="md" />
+                <FieldLabel size="md">{service}</FieldLabel>
               </Field>
             ))}
           </div>

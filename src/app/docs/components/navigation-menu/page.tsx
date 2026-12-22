@@ -227,7 +227,7 @@ export default function NavigationMenuPage() {
           >
             <div className="h-96 w-full">
               <NavigationMenu aria-label="Ứng dụng">
-                <NavigationMenuList>
+                <NavigationMenuList className="flex-wrap">
                   <NavigationMenuItem>
                     <NavigationMenuLink href="#app" active>
                       Tổng quan
@@ -256,7 +256,7 @@ export default function NavigationMenuPage() {
           >
             <div className="h-96 w-full">
               <NavigationMenu variant="website" aria-label="Website">
-                <NavigationMenuList className="gap-xl">
+                <NavigationMenuList className="flex-wrap gap-xl">
                   <NavigationMenuItem>
                     <NavigationMenuTrigger>Sản phẩm</NavigationMenuTrigger>
                     <Panel items={PRODUCTS} prefix="website" />
@@ -282,7 +282,7 @@ export default function NavigationMenuPage() {
             note="Figma showIconLeading: icon 20 fg-quaternary trước chữ (mục hiện tại fg-quaternary-hover)."
           >
             <NavigationMenu aria-label="Có icon">
-              <NavigationMenuList>
+              <NavigationMenuList className="flex-wrap">
                 <NavigationMenuItem>
                   <NavigationMenuLink href="#icon" icon={<HouseIcon />} active>
                     Trang chủ

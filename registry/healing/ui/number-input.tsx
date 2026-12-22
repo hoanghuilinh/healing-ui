@@ -93,7 +93,7 @@ function NumberInput({
       aria-invalid={invalid || undefined}
       {...inputProps}
       className={cn(
-        "min-w-0 flex-1 bg-transparent outline-none placeholder:text-placeholder disabled:cursor-not-allowed",
+        "w-full min-w-0 flex-1 bg-transparent outline-none placeholder:text-placeholder disabled:cursor-not-allowed",
         TEXT[size],
         horizontal ? "px-md text-center" : PAD[size],
         inputProps?.className as string | undefined

@@ -130,7 +130,7 @@ function SearchBar({
             onKeyDown?.(e)
           }}
           className={cn(
-            "h-6 min-w-0 flex-1 bg-transparent text-md text-primary outline-none placeholder:text-tertiary",
+            "h-6 w-full min-w-0 flex-1 bg-transparent text-md text-primary outline-none placeholder:text-tertiary",
             "[&::-webkit-search-cancel-button]:appearance-none [&::-webkit-search-decoration]:appearance-none",
             inputClassName
           )}

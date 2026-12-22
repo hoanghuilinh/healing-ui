@@ -4,10 +4,11 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 
 ## Đang chạy
 
-- PR `claude/stable-rest`: 15 component cuối lên Stable, Date picker chọn giờ, chấm sự kiện ở Calendar và Event calendar, đóng góp ý Figma mức thấp (CS-330).
+- PR `claude/visual-all`: ảnh so cho 126 trang component còn lại, hết cuộn ngang ở mọi trang (test reflow), nút demo không kéo dài.
 
 ## Chuỗi đã xong
 
+- 22/12/2026: #445 15 component cuối lên Stable, Date picker chọn giờ, chấm sự kiện ở Calendar và Event calendar, đóng góp ý Figma mức thấp (CS-330).
 - 22/12/2026: #444 Blocks tách trang theo nhóm, trang Charts, Typeset, Create; sửa lỗi build với Cache Components.
 - 22/12/2026: #443 Trace, Questionnaire, 18 mẫu AI Elements.
 - 22/12/2026: #442 Chart, Rich text editor, Audio player, File type icon, Payment method icon, bảng màu của Color picker, code đi kèm 46 góp ý Figma.

@@ -25,7 +25,7 @@ import { Textarea } from "@/registry/healing/ui/textarea"
 // icon 24 brand, tên Text lg Semibold, mô tả Text md cách 4, link md; các phần cách 16 (mobile 12); lưới 2 cột cách ngang 32,
 // dọc 48 (mobile xếp dọc cách 40). Thẻ form rộng 512: nền bg-secondary, bo 16, đệm 40 trên dưới 32 hai bên (mobile không có thẻ);
 // form: Họ, Tên, Email, Message (bộ đếm 500), ô đồng ý chính sách, nút xl Send message cách 32.
-// theme brand: nền bg-brand-section, chữ on-brand, link white; thẻ form nền bg-primary, mobile vẫn có thẻ (đệm 32 trên dưới, 16 hai bên).
+// theme brand: nền bg-brand-section, chữ on-brand, link white; thẻ form nền bg-primary, mobile là dải rộng hết màn hình, không bo góc (đệm 32 trên dưới, 16 hai bên).
 
 type Channel = {
   icon: React.ReactNode
@@ -178,7 +178,7 @@ export function ContactChannelsForm({
             className={cn(
               "flex flex-col gap-5xl tablet:rounded-2xl tablet:px-5xl tablet:py-6xl desktop:w-[512px] desktop:shrink-0",
               brand
-                ? "rounded-2xl bg-primary px-2xl py-5xl"
+                ? "-mx-2xl bg-primary px-2xl py-5xl tablet:mx-0"
                 : "tablet:bg-secondary"
             )}
             onSubmit={(event) => {
@@ -249,7 +249,7 @@ export function ContactChannelsForm({
               </Field>
               <Field orientation="horizontal" size="sm">
                 <Checkbox name="privacy" size="md" required />
-                <FieldLabel>
+                <FieldLabel size="md">
                   You agree to our friendly{" "}
                   <a
                     href="#privacy"

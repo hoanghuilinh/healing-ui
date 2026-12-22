@@ -22,7 +22,7 @@ import { HeaderSection } from "@/registry/healing/blocks/header-03/components/he
 // form-and-image-01: đệm trên 64 dưới 96, khung 1280 hai cột 588 cách 64; khối 448 giữa cột trái; ảnh cao 800 bên phải;
 // tiêu đề Display md, mô tả Text xl cách 20.
 // form-and-image-02: ảnh tràn mép nửa trái; nửa phải đệm 96, khối 448 giữa; tiêu đề Display lg, mô tả có link email cách 24;
-// form có nhóm Services như contact-10 (Figma mobile bỏ Services; code giữ ở mọi cỡ, FB-131).
+// form có nhóm Services như contact-10 (2 cột ở mọi cỡ, như Figma).
 // Block contact-27, 28 (map-01, map-02): Header center và phần dưới cách 64 (mobile 48).
 // map-01: bản đồ cao 400 (mobile 320) là ô role img như contact-14, ba địa điểm (.Contact text icon-top-centered): icon vị trí 24
 // fg-brand-primary, tên Text lg Semibold, mô tả Text md cách 4, link md; các phần cách 16 (mobile 12); 3 cột cách 32, mobile xếp dọc

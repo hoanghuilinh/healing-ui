@@ -51,6 +51,11 @@ const fieldVariants = cva("group/field flex w-full gap-sm data-disabled:cursor-n
         "has-[>[data-slot=checkbox][data-size=md]]:gap-xl has-[>[data-slot=checkbox][data-size=lg]]:gap-xl",
         "has-[>[data-slot=radio-group-item][data-size=md]]:gap-xl has-[>[data-slot=radio-group-item][data-size=lg]]:gap-xl",
         "has-[>[data-slot=switch][data-size=md]]:gap-xl has-[>[data-slot=switch][data-size=lg]]:gap-xl",
+        // Nhãn dài xuống dòng thì ô vẫn ngang dòng đầu (Figma canh trên, ô lùi 2 px): canh theo chân chữ. Ô không có chữ nên
+        // mang thêm một ký tự vô hình rộng 0, cùng cỡ chữ với nhãn (sm, md, lg), làm mốc; nhãn một dòng không đổi vị trí.
+        "has-[>[data-slot=field-label]]:has-[>:is([data-slot=checkbox],[data-slot=radio-group-item],[data-slot=switch])]:items-baseline",
+        "[&>:is([data-slot=checkbox],[data-slot=radio-group-item],[data-slot=switch])]:before:invisible [&>:is([data-slot=checkbox],[data-slot=radio-group-item],[data-slot=switch])]:before:w-0 [&>:is([data-slot=checkbox],[data-slot=radio-group-item],[data-slot=switch])]:before:content-['x'] [&>:is([data-slot=checkbox],[data-slot=radio-group-item],[data-slot=switch])]:before:text-sm",
+        "[&>:is([data-slot=checkbox],[data-slot=radio-group-item],[data-slot=switch])[data-size=md]]:before:text-md [&>:is([data-slot=checkbox],[data-slot=radio-group-item],[data-slot=switch])[data-size=lg]]:before:text-lg",
       ],
       // Dọc trên khung hẹp, ngang khi FieldGroup rộng từ 28rem (container query).
       responsive:

@@ -116,10 +116,10 @@ function EmailCapture() {
 
 const PEOPLE = ["O", "P", "L", "D", "M"]
 
-/** Năm ảnh đại diện 40 chồng nhau, 5 sao, 5.0, from 200+ reviews (cách 16). */
+/** Năm ảnh đại diện 40 chồng nhau, 5 sao, 5.0, from 200+ reviews (cách 16; màn hẹp hơn 340 px thì điểm xuống dưới). */
 function Reviews() {
   return (
-    <div className="flex items-center gap-2xl">
+    <div className="flex flex-wrap items-center gap-x-2xl gap-y-lg">
       <AvatarGroup size="lg" aria-hidden>
         {PEOPLE.map((p) => (
           <Avatar key={p}>

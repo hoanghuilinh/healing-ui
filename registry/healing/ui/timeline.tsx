@@ -31,7 +31,16 @@ function Timeline({ orientation = "vertical", size = "sm", className, ...props }
       <ol
         data-slot="timeline"
         data-orientation={orientation}
-        className={cn("flex", orientation === "vertical" ? "flex-col" : "flex-row overflow-x-auto", className)}
+        // Ngang: hàng mốc cuộn trong khung của nó, cuộn được bằng phím (axe scrollable-region-focusable).
+        tabIndex={orientation === "horizontal" ? 0 : undefined}
+        className={cn(
+          "flex",
+          orientation === "vertical"
+            ? "flex-col"
+            : // relative: chữ ẩn của từng mốc (sr-only, absolute) nằm trong vùng cuộn, không kéo dài trang.
+              "relative flex-row overflow-x-auto overscroll-x-contain rounded-xs outline-none focus-visible:shadow-focus-ring",
+          className
+        )}
         {...props}
       />
     </TimelineCtx.Provider>

@@ -4,6 +4,14 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 22/12/2026
 
+- **Tabs**: hàng tab ngang dài hơn khung tự cuộn trong hàng (trước đây cả trang cuộn ngang), tab đang chọn luôn cuộn vào khung kể cả khi đổi bề ngang cửa sổ. Khi hàng cuộn, vòng focus là viền phía trong tab để không bị cắt. API không đổi.
+- **Steps**: `layout="inline"` khi khung hẹp thì mọi đường nối ngắn lại đều nhau (tối thiểu 16, đủ chỗ vẫn 144), bước cuối không còn chồng lên đường nối; `minimal` co theo khung.
+- **Timeline** ngang: tràn thì cuộn trong khung của nó, cuộn được bằng bàn phím. **Toolbar** ngang: hết chỗ thì xuống hàng.
+- **Các ô nhập có phụ kiện** (Input group, Number input, Search bar, Command menu, Combobox nhiều lựa chọn, Tag input, Color picker, Inline field, Property field, Date input): co được hẹp hơn 230 px, form ở màn 320 px không còn tràn.
+- **Input OTP**: ô hẹp lại khi 6 ô không đủ chỗ. **Meter**: co theo khung, giữ tỉ lệ. **Donut chart**: chú thích bên phải xuống dưới khi hẹp. **Choice card**: giá, badge xuống dòng thay vì đẩy ô chọn ra ngoài thẻ.
+- **Field** ngang: nhãn dài xuống dòng thì Checkbox, Radio, Switch vẫn ngang dòng chữ đầu như Figma (trước đây nằm giữa cả khối chữ). Nhãn một dòng không đổi.
+- **Blocks**: 42 block hết cuộn ngang ở 320, 768 hoặc 1024 px (careers, contact, cta, footer, blog, newsletter, log-in, sign-up, email-template); dashboard-01, settings-01 dùng nút icon cho phân trang trên điện thoại như Figma; ô đồng ý và nhóm Services của 6 block Contact về đúng cỡ md (chữ 16 px), xếp theo cột; form nền brand của `contact-13` trên điện thoại là dải rộng hết màn hình như Figma.
+- **Blocks**: chữ không còn bị cắt ở mép: `features-21`, `features-22` ở 1024 px (cột phải trước đây mất 235 px), `features-15`, `features-16`, `not-found-12` tới `not-found-14`, hàng điểm đánh giá của các hero ở 320 px. `dashboard-01`: số cột thẻ số liệu theo bề rộng vùng nội dung.
 - **Date picker**: thêm `times` (chọn ngày và giờ còn trống, Figma available-times) và `hasEvent`. Thêm phụ thuộc `@healing/scroll-area`, `@healing/time-slot`. API cũ không đổi.
 - **Calendar**: thêm `hasEvent` (chấm dưới ngày có sự kiện, có tên đọc) và `header="static"`.
 - **Event calendar**: lịch nhỏ ở view ngày có chấm ở ngày có sự kiện (Figma).

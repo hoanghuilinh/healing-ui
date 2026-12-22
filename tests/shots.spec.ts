@@ -10,21 +10,29 @@ const MAX_HEIGHT = 16_000
 // Trang độc lập: chạy song song trong cùng file.
 test.describe.configure({ mode: "parallel" })
 
+// Mỗi trang mở một lần rồi đổi chế độ sáng tối và bề ngang: mở lại 4 lần tốn 12 phút CI cho 556 trang (22/12/2026).
 for (const path of PAGES) {
-  for (const theme of THEMES) {
+  test(`shot: ${path}`, async ({ page }) => {
+    test.setTimeout(240_000)
+    await page.emulateMedia({ colorScheme: THEMES[0], reducedMotion: "reduce" })
+    await page.setViewportSize({ width: WIDTHS[0], height: 900 })
+    await page.goto(path)
+    const base = path === "/" ? "home" : path.slice(1).replaceAll("/", "-")
     for (const width of WIDTHS) {
-      test(`shot: ${path} ${theme} ${width}`, async ({ page }) => {
-        await page.setViewportSize({ width, height: 900 })
+      await page.setViewportSize({ width, height: 900 })
+      for (const theme of THEMES) {
         await page.emulateMedia({ colorScheme: theme, reducedMotion: "reduce" })
-        await page.goto(path)
-        const name = (path === "/" ? "home" : path.slice(1).replaceAll("/", "-")) + `-${theme}-${width}.png`
-        // Chromium không chụp nổi ảnh quá cao (/blocks gom hơn 200 block): chia thành nhiều phần, phần đầu giữ tên cũ.
-        const height = await page.evaluate(() => document.documentElement.scrollHeight)
+        // Hai khung hình: đủ để ResizeObserver (biểu đồ, hàng tab) và matchMedia chạy xong.
+        const height = await page.evaluate(async () => {
+          await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))
+          return document.documentElement.scrollHeight
+        })
+        const name = `${base}-${theme}-${width}.png`
+        // Chromium không chụp nổi ảnh quá cao: chia thành nhiều phần, phần đầu giữ tên cũ.
         if (height <= MAX_HEIGHT) {
           await page.screenshot({ path: `screenshots/${name}`, fullPage: true })
-          return
+          continue
         }
-        test.setTimeout(240_000)
         for (let y = 0, part = 1; y < height; y += MAX_HEIGHT, part++) {
           await page.screenshot({
             path: `screenshots/${part === 1 ? name : name.replace(".png", `-${part}.png`)}`,
@@ -32,7 +40,7 @@ for (const path of PAGES) {
             clip: { x: 0, y, width, height: Math.min(MAX_HEIGHT, height - y) },
           })
         }
-      })
+      }
     }
-  }
+  })
 }

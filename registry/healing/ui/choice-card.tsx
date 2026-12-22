@@ -79,7 +79,8 @@ function ChoiceCard({
       badge={layout === "stacked" ? undefined : badge}
       // Nhãn phủ cả thẻ (lớp ::after) để bấm chỗ nào cũng chọn; control nằm trên (z-10) vẫn bấm trực tiếp được.
       className={cn(
-        "cursor-pointer text-secondary after:absolute after:inset-0 after:rounded-[inherit] after:content-[''] in-data-disabled:cursor-not-allowed",
+        // Thẻ hẹp: chữ phụ, Badge xuống dòng thay vì đẩy control ra ngoài thẻ.
+        "cursor-pointer flex-wrap gap-y-0 text-secondary after:absolute after:inset-0 after:rounded-[inherit] after:content-[''] in-data-disabled:cursor-not-allowed",
         layout === "stacked" && "text-lg font-semibold text-primary"
       )}
     >

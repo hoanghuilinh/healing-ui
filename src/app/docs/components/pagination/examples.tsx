@@ -16,6 +16,7 @@ import {
   PaginationPrevious,
   type PaginationProps,
 } from "@/registry/healing/ui/pagination"
+import { cn } from "@/registry/healing/lib/utils"
 import { Input } from "@/registry/healing/ui/input"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/registry/healing/ui/select"
 import { Separator } from "@/registry/healing/ui/separator"
@@ -30,9 +31,9 @@ function pagesFor(current: number, total = TOTAL): (number | null)[] {
   return [1, null, current - 1, current, current + 1, null, total]
 }
 
-function Pages({ page, setPage }: { page: number; setPage: (p: number) => void }) {
+function Pages({ page, setPage, className }: { page: number; setPage: (p: number) => void; className?: string }) {
   return (
-    <PaginationContent>
+    <PaginationContent className={className}>
       {pagesFor(page).map((p, i) => (
         <PaginationItem key={p ?? `gap-${i}`}>
           {p == null ? (
@@ -67,32 +68,36 @@ export function PageExample(props: Pick<PaginationProps, "itemStyle" | "shape" |
   )
 }
 
-/** Figma type card-default: chân thẻ, bảng; Button secondary. */
+/** Figma type card-default: chân thẻ, bảng; Button secondary. Dưới 768 px: nút icon sm và "Page 1 of 10" như Figma mobile. */
 export function CardExample() {
   const [page, setPage] = React.useState(4)
   return (
     <Pagination aria-label="Pagination (thẻ)" className="w-full justify-between">
-      <PaginationPrevious variant="button" disabled={page === 1} onClick={() => setPage(page - 1)} />
+      <PaginationPrevious className="hidden tablet:inline-flex" variant="button" disabled={page === 1} onClick={() => setPage(page - 1)} />
+      <PaginationPrevious className="tablet:hidden" size="sm" variant="icon" disabled={page === 1} onClick={() => setPage(page - 1)} />
       <div className="hidden tablet:block">
         <Pages page={page} setPage={setPage} />
       </div>
       <PaginationDetails className="tablet:hidden">
         Page {page} of {TOTAL}
       </PaginationDetails>
-      <PaginationNext variant="button" disabled={page === TOTAL} onClick={() => setPage(page + 1)} />
+      <PaginationNext className="hidden tablet:inline-flex" variant="button" disabled={page === TOTAL} onClick={() => setPage(page + 1)} />
+      <PaginationNext className="tablet:hidden" size="sm" variant="icon" disabled={page === TOTAL} onClick={() => setPage(page + 1)} />
     </Pagination>
   )
 }
 
-/** Figma type card-minimal-right-aligned: chữ vị trí trái, hai nút phải. */
+/** Figma type card-minimal-right-aligned: chữ vị trí trái, hai nút phải. Dưới 768 px: nút icon hai bên như Figma mobile. */
 export function MinimalExample() {
   const [page, setPage] = React.useState(1)
   return (
     <Pagination aria-label="Pagination (gọn trong thẻ)" className="w-full justify-between">
+      <PaginationPrevious className="tablet:hidden" size="sm" variant="icon" disabled={page === 1} onClick={() => setPage(page - 1)} />
       <PaginationDetails>
         Page {page} of {TOTAL}
       </PaginationDetails>
-      <div className="flex gap-xl">
+      <PaginationNext className="tablet:hidden" size="sm" variant="icon" disabled={page === TOTAL} onClick={() => setPage(page + 1)} />
+      <div className="hidden gap-xl tablet:flex">
         <PaginationPrevious variant="button" disabled={page === 1} onClick={() => setPage(page - 1)} />
         <PaginationNext variant="button" disabled={page === TOTAL} onClick={() => setPage(page + 1)} />
       </div>
@@ -109,7 +114,10 @@ export function CompactExample() {
       <Pagination size="2xs" aria-label="Pagination (gọn, số trang)" className="gap-md">
         <PaginationFirst disabled={page === 1} onClick={() => setPage(1)} />
         <PaginationPrevious variant="icon" icon={<ChevronLeftIcon />} disabled={page === 1} onClick={() => setPage(page - 1)} />
-        <Pages page={page} setPage={setPage} />
+        <PaginationDetails className="tablet:hidden">
+          Page {page} of {TOTAL}
+        </PaginationDetails>
+        <Pages className="hidden tablet:flex" page={page} setPage={setPage} />
         <PaginationNext variant="icon" icon={<ChevronRightIcon />} disabled={page === TOTAL} onClick={() => setPage(page + 1)} />
         <PaginationLast disabled={page === TOTAL} onClick={() => setPage(TOTAL)} />
       </Pagination>
@@ -126,7 +134,7 @@ export function CompactExample() {
 
 const ROWS = { "10": "10", "20": "20", "50": "50" }
 
-/** Figma type card-advanced: ô nhập trang, chọn số dòng; First, Previous, số, Next, Last. Ô số xs (32), nút icon sm (36). */
+/** Figma type card-advanced: ô nhập trang, chọn số dòng; First, Previous, số, Next, Last. Ô số xs (32), nút icon sm (36). Dưới 768 px chỉ còn bốn nút và "Page 1 of 10" như Figma mobile. */
 export function AdvancedExample() {
   const [page, setPage] = React.useState(1)
   const [draft, setDraft] = React.useState("1")
@@ -137,7 +145,7 @@ export function AdvancedExample() {
   }
   return (
     <Pagination aria-label="Pagination (nâng cao)" className="w-full flex-wrap justify-between gap-y-xl">
-      <div className="flex items-center gap-2xl text-sm text-secondary">
+      <div className="hidden items-center gap-2xl text-sm text-secondary tablet:flex">
         <label className="flex items-center gap-md">
           Page
           <Input
@@ -171,11 +179,14 @@ export function AdvancedExample() {
           </Select>
         </div>
       </div>
-      <div className="flex items-center gap-2xl">
+      <div className="flex w-full items-center justify-between gap-2xl tablet:w-auto">
         <div className="flex gap-md">
           <PaginationFirst size="sm" disabled={page === 1} onClick={() => go(1)} />
           <PaginationPrevious size="sm" variant="icon" icon={<ChevronLeftIcon />} disabled={page === 1} onClick={() => go(page - 1)} />
         </div>
+        <PaginationDetails className="tablet:hidden">
+          Page {page} of {TOTAL}
+        </PaginationDetails>
         <div className="hidden tablet:block">
           <Pages page={page} setPage={go} />
         </div>
@@ -188,12 +199,17 @@ export function AdvancedExample() {
   )
 }
 
-/** Figma type card-button-group: mọi ô liền nhau trong một khung viền (PaginationContent variant="group"). */
+/** Figma type card-button-group: mọi ô liền nhau trong một khung viền (PaginationContent variant="group"). Dưới 768 px: icon và "Page 1 of 10". */
 export function GroupExample({ align = "end" }: { align?: "start" | "end" }) {
   const [page, setPage] = React.useState(1)
   return (
-    <Pagination aria-label={align === "end" ? "Pagination (nhóm nút)" : "Pagination (nhóm nút, canh trái)"} className={align === "end" ? "w-full justify-end" : "w-full"}>
-      <PaginationContent variant="group">
+    <Pagination aria-label={align === "end" ? "Pagination (nhóm nút)" : "Pagination (nhóm nút, canh trái)"} className={cn("w-full max-tablet:justify-between", align === "end" && "justify-end")}>
+      <PaginationPrevious className="tablet:hidden" size="sm" variant="icon" disabled={page === 1} onClick={() => setPage(page - 1)} />
+      <PaginationDetails className="tablet:hidden">
+        Page {page} of {TOTAL}
+      </PaginationDetails>
+      <PaginationNext className="tablet:hidden" size="sm" variant="icon" disabled={page === TOTAL} onClick={() => setPage(page + 1)} />
+      <PaginationContent variant="group" className="hidden tablet:flex">
         <PaginationItem>
           <PaginationPrevious variant="group" disabled={page === 1} onClick={() => setPage(page - 1)} />
         </PaginationItem>

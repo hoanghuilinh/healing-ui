@@ -162,16 +162,15 @@ function Meter({
             : text
         })
       }
-      className={cn("relative inline-block shrink-0", className)}
-      style={{ width: g.w, height: g.h }}
+      // Khung hẹp hơn thì cả đồng hồ thu nhỏ theo tỉ lệ (svg theo viewBox), không tràn.
+      className={cn("relative inline-block max-w-full shrink-0", className)}
+      style={{ width: g.w, aspectRatio: `${g.w} / ${g.h}` }}
       {...props}
     >
       <svg
         aria-hidden
-        width={g.w}
-        height={g.h}
         viewBox={`0 0 ${g.w} ${g.h}`}
-        className="absolute inset-0 overflow-visible"
+        className="absolute inset-0 size-full overflow-visible"
       >
         {type === "zones" ? (
           zones.map((z, i) => {

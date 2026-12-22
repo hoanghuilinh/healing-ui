@@ -61,7 +61,7 @@ function WorldDots() {
 
 type Office = { city: string; address: string; x: number; y: number }
 
-// x, y: tâm ghim theo pixel trên khung 1024x488 (lấy từ vị trí ghim trong Figma).
+// x, y: tâm ghim theo pixel trên khung 1024x488 (lấy từ vị trí ghim trong Figma); vẽ theo phần trăm nên khung hẹp hơn vẫn đúng chỗ.
 const OFFICES: Office[] = [
   {
     city: "Melbourne, AUS",
@@ -200,7 +200,7 @@ export function ContactWorldMapBody({
       <div
         role="group"
         aria-label="Office locations"
-        className="relative mx-auto hidden h-[488px] w-[1024px] desktop:block"
+        className="relative mx-auto hidden aspect-[1024/488] w-full max-w-[1024px] desktop:block"
       >
         <WorldDots />
         {offices.map((office) => (
@@ -210,8 +210,8 @@ export function ContactWorldMapBody({
                 <button
                   type="button"
                   aria-label={office.city}
-                  style={{ left: office.x - 20, top: office.y - 20 }}
-                  className="group/pin absolute flex size-10 cursor-pointer items-center justify-center rounded-full outline-none focus-visible:shadow-focus-ring"
+                  style={{ left: `${(office.x / 1024) * 100}%`, top: `${(office.y / 488) * 100}%` }}
+                  className="group/pin absolute -mt-5 -ml-5 flex size-10 cursor-pointer items-center justify-center rounded-full outline-none focus-visible:shadow-focus-ring"
                 />
               }
             >

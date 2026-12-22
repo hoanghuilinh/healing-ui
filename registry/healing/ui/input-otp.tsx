@@ -27,6 +27,7 @@ const InputOTPContext = React.createContext<InputOTPContextValue>({
 })
 
 // Ô vuông 46, 80, 96; bo 10, 12, 12; chữ Display sm, lg, xl Medium; khe 8, 12, 12.
+// Khung hẹp (điện thoại 320): các ô cùng thu bề ngang, giữ chiều cao; Figma không vẽ trường hợp này.
 const SLOT: Record<InputOTPSize, string> = {
   sm: "size-11.5 rounded-lg text-display-sm",
   md: "size-20 rounded-xl text-display-lg",
@@ -87,7 +88,7 @@ function InputOTP({
         data-slot="input-otp"
         data-size={size}
         length={length}
-        className={cn("group/input-otp flex items-center", GAP[size], className)}
+        className={cn("group/input-otp flex max-w-full min-w-0 items-center", GAP[size], className)}
         {...props}
       >
         {auto}
@@ -98,7 +99,7 @@ function InputOTP({
 
 function InputOTPGroup({ className, ...props }: React.ComponentProps<"div">) {
   const { size } = React.useContext(InputOTPContext)
-  return <div data-slot="input-otp-group" className={cn("flex items-center", GAP[size], className)} {...props} />
+  return <div data-slot="input-otp-group" className={cn("flex min-w-0 items-center", GAP[size], className)} {...props} />
 }
 
 type InputOTPSlotProps = Omit<OTPFieldPrimitive.Input.Props, "className"> & {
@@ -117,7 +118,7 @@ function InputOTPSlot({ className, index, ...props }: InputOTPSlotProps) {
       placeholder="0"
       {...(invalid ? { "aria-invalid": true } : {})}
       className={cn(
-        "min-w-0 shrink-0 bg-primary p-0 text-center font-medium text-primary shadow-xs outline-none",
+        "min-w-0 shrink bg-primary p-0 text-center font-medium text-primary shadow-xs outline-none",
         "inset-ring inset-ring-(--color-border-control) transition-[box-shadow] duration-100",
         // Ô trống: không hiện chữ gợi ý; ô đang focus hiện "0" màu brand nhạt (Figma focused).
         "placeholder:text-transparent focus:placeholder:text-brand-tertiary-alt",

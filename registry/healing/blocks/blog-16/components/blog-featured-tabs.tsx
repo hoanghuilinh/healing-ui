@@ -312,7 +312,7 @@ export function BlogFeaturedTabs({
           <Tabs defaultValue={ALL} className="flex flex-col gap-7xl">
             <div className="flex flex-col gap-5xl tablet:flex-row tablet:items-center">
               <div className="-mx-2xl hidden min-w-0 overflow-x-auto px-2xl tablet:mx-0 tablet:block tablet:flex-1 tablet:px-0">
-                <TabsList type="pill-brand" size="lg" aria-label="Categories" className="w-max">
+                <TabsList type="pill-brand" size="lg" aria-label="Categories" className="w-max min-w-max">
                   <TabsTrigger value={ALL}>View all</TabsTrigger>
                   {categories.map((c) => (
                     <TabsTrigger key={c} value={c}>
