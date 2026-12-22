@@ -36,8 +36,11 @@ jobs:
       - name: registry:smoke (cài mọi component @healing vào dự án Next trống rồi build)
         run: pnpm registry:smoke
       - run: pnpm exec playwright install --with-deps chromium
-      - run: pnpm test:a11y
+        id: browser
+      # Bốn nhân của máy CI. Ba bước dưới độc lập: bước trước đỏ vẫn chạy tiếp để một lần CI thấy hết lỗi.
+      - run: pnpm test:a11y --workers=4
       - run: pnpm test:visual
+        if: ${{ !cancelled() && steps.browser.outcome == 'success' }}
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
@@ -45,6 +48,7 @@ jobs:
           path: test-results/
           retention-days: 14
       - run: pnpm test:shots
+        if: ${{ !cancelled() && steps.browser.outcome == 'success' }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
