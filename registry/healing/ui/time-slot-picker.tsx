@@ -63,8 +63,7 @@ function useWide() {
   )
 }
 
-/** Chọn khung giờ đặt hẹn: cột theo ngày ở desktop, dải tuần và các buổi ở mobile. */
-function TimeSlotPicker({
+function TimeSlotPickerRoot({
   slots,
   value: valueProp,
   defaultValue = null,
@@ -268,6 +267,16 @@ function TimeSlotPicker({
         <p className="text-sm text-tertiary">No times available</p>
       )}
     </div>
+  )
+}
+
+/** Chọn khung giờ đặt hẹn: cột theo ngày ở desktop, dải tuần và các buổi ở mobile. */
+// "Hôm nay" đọc giờ máy, Next (Cache Components) không cho đọc khi dựng trang tĩnh nếu không có Suspense: bọc sẵn ở đây.
+function TimeSlotPicker(props: TimeSlotPickerProps) {
+  return (
+    <React.Suspense fallback={<div aria-hidden="true" className={"min-h-70 w-full"} />}>
+      <TimeSlotPickerRoot {...props} />
+    </React.Suspense>
   )
 }
 

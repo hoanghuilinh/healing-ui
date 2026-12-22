@@ -311,7 +311,7 @@ function VideoPlayer({
                 aria-label={labels.seek}
                 className="min-w-0 flex-1"
                 min={0}
-                max={duration || 0}
+                max={duration || 1}
                 step={1}
                 largeStep={5}
                 value={Math.min(time, duration || 0)}

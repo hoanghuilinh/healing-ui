@@ -4,7 +4,7 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 
 ## Đang chạy
 
-- PR `claude/blocks-by-group`: Blocks tách trang theo nhóm, trang Charts, Typeset.
+- PR `claude/blocks-by-group`: Blocks tách trang theo nhóm, trang Charts, Typeset, Create; sửa lỗi build với Cache Components.
 
 ## Chuỗi đã xong
 

@@ -96,3 +96,21 @@ test("CodeBlock: nút Chép code", async ({ page, context }) => {
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(code)
   await expect(page.getByRole("status").filter({ hasText: "Đã chép vào bộ nhớ tạm" })).toHaveCount(1)
 })
+
+test("nhóm Blocks và trang Create tìm được; mũi tên theo thứ tự đang hiện", async ({ page }) => {
+  await page.goto("/docs")
+  await page.waitForLoadState("networkidle")
+  await page.keyboard.press("Control+k")
+  const box = page.getByRole("combobox", { name: "Tên component hoặc tên khác" })
+  await box.fill("ca")
+  const options = page.locator('[role="option"]:not([aria-disabled])')
+  for (let i = 0; i < 8; i++) {
+    await expect(options.nth(i)).toHaveAttribute("aria-selected", "true")
+    await page.keyboard.press("ArrowDown")
+  }
+  await box.fill("tao theme")
+  await expect(page.getByRole("option", { name: /Create/ })).toBeVisible()
+  await box.fill("testimonial")
+  await page.keyboard.press("Enter")
+  await expect(page).toHaveURL(/\/blocks\/testimonial$/)
+})

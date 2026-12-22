@@ -327,7 +327,7 @@ function AudioPlayer({
           <input
             type="range"
             min={0}
-            max={duration || 0}
+            max={duration || 1}
             step={0.1}
             value={at}
             aria-label={labels.seek}
