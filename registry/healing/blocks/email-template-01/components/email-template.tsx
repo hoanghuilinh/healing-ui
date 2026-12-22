@@ -5,7 +5,6 @@ import { cn } from "@/registry/healing/lib/utils"
 import { LaptopMockup } from "@/registry/healing/blocks/features-11/components/laptop-mockup"
 import { IphoneMockup } from "@/registry/healing/blocks/features-40/components/iphone-mockup"
 import { MockupDashboard } from "@/registry/healing/blocks/features-40/components/mockup-dashboard"
-import { StoreBadge } from "@/registry/healing/blocks/footer-07/components/footer-app-links"
 import { Button } from "@/registry/healing/ui/button"
 import { SocialLogo } from "@/registry/healing/ui/social-button"
 import { VideoPlayer } from "@/registry/healing/ui/video-player"
@@ -178,25 +177,19 @@ const UNSUBSCRIBE = (
   </>
 )
 
-function StoreBadges() {
+function AppButtons() {
   return (
     <div className="flex gap-xl">
-      <StoreBadge
-        store={{
-          logo: "apple",
-          small: "Download on the",
-          big: "App Store",
-          href: "#app-store",
-        }}
-      />
-      <StoreBadge
-        store={{
-          logo: "google",
-          small: "Get it on",
-          big: "Google Play",
-          href: "#google-play",
-        }}
-      />
+      <Button size="sm" hierarchy="secondary" render={<a href="#ios-app" />}>
+        iOS app
+      </Button>
+      <Button
+        size="sm"
+        hierarchy="secondary"
+        render={<a href="#android-app" />}
+      >
+        Android app
+      </Button>
     </div>
   )
 }
@@ -210,7 +203,7 @@ function DownloadApp({ center = false }: { center?: boolean }) {
           Get the most of Healing UI by installing our new mobile app.
         </p>
       </div>
-      <StoreBadges />
+      <AppButtons />
     </div>
   )
 }
@@ -263,10 +256,10 @@ function EmailFooter({ variant }: { variant: FooterVariant }) {
       <p className="text-sm text-tertiary">
         This email was sent to{" "}
         <a
-          href="mailto:username@gmail.com"
+          href="mailto:username@example.com"
           className={cn(LINK, "text-brand-secondary")}
         >
-          username@gmail.com
+          username@example.com
         </a>
         . If you&apos;d rather not receive this kind of email, you can{" "}
         <a href="#unsubscribe" className={cn(LINK, "text-brand-secondary")}>
@@ -413,7 +406,7 @@ function Body({ type }: { type: EmailTemplateType }) {
             Healing UI by installing our new mobile app.
           </p>
         </div>
-        <StoreBadges />
+        <AppButtons />
         <p className="text-lg text-tertiary">
           If you have any questions, just reply to this email, we’ll be happy to
           hear from you!

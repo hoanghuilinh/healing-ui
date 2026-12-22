@@ -233,3 +233,54 @@ test("color-picker: dropdown 5 kiểu nút mở, đo, mở, đổi màu, Esc tr�
   await expect(btn).toBeFocused()
   await expect(triggers.nth(0)).toHaveAccessibleName("Màu nền, #12B76A")
 })
+
+test("color-picker palette: lưới 17 × 11, phím, chọn màu, giữ độ trong", async ({ page }) => {
+  await page.goto("/docs/components/color-picker")
+  await page.waitForLoadState("networkidle")
+  const grid = page.getByRole("grid", { name: "Color palette" })
+  const picker = page.locator("[data-slot=color-picker][data-variant=palette]")
+  const value = page.getByTestId("color-palette-value")
+  expect((await picker.boundingBox())!.width).toBe(380)
+  await expect(grid.getByRole("button")).toHaveCount(187)
+  const current = grid.getByRole("button", { name: "Indigo 600 #4F39F6" })
+  expect((await current.boundingBox())!.width).toBe(20)
+  await expect(grid.getByRole("gridcell", { selected: true })).toHaveCount(1)
+  // "100" không bị cắt trong ô %.
+  expect(
+    await picker.getByRole("textbox", { name: "Opacity percent" }).evaluate((el) => el.scrollWidth <= el.clientWidth)
+  ).toBe(true)
+  await current.focus()
+  await page.keyboard.press("ArrowLeft")
+  await page.keyboard.press("ArrowUp")
+  await expect(grid.getByRole("button", { name: /^Blue 500 / })).toBeFocused()
+  await page.keyboard.press("Enter")
+  await expect(value).toContainText("#2B7FFF")
+  await page.keyboard.press("Home")
+  await expect(grid.getByRole("button", { name: /^Lime 500 / })).toBeFocused()
+  await picker.getByRole("slider", { name: "Opacity" }).focus()
+  await page.keyboard.press("Shift+ArrowLeft")
+  await grid.getByRole("button", { name: /^Red 600 / }).click()
+  await expect(value).toContainText("#E7000BE6")
+})
+
+test("color-picker modal: focus ô đang chọn, Esc trả focus, vừa mobile", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 700 })
+  await page.goto("/docs/components/color-picker")
+  await page.waitForLoadState("networkidle")
+  const open = page.getByRole("button", { name: "Choose color" })
+  await open.click()
+  const dialog = page.getByRole("dialog", { name: "Choose a color" })
+  await expect(dialog.getByRole("button", { name: /^Indigo 600 / })).toBeFocused()
+  // Chờ hiệu ứng mở (scale) xong rồi đo.
+  await expect
+    .poll(async () => {
+      const box = (await dialog.boundingBox())!
+      return [Math.round(box.x), Math.round(box.width)]
+    })
+    .toEqual([16, 343])
+  await dialog.getByRole("button", { name: /^Green 600 / }).click()
+  await expect(page.getByTestId("color-modal-value")).toContainText("#00A63E")
+  await page.keyboard.press("Escape")
+  await expect(dialog).toBeHidden()
+  await expect(open).toBeFocused()
+})

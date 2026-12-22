@@ -1,0 +1,24 @@
+# Rich text editor: bảng ánh xạ
+
+Claude tự duyệt theo A13 (22/12/2026); Linh duyệt thêm thư viện Tiptap cùng ngày. Nguồn: Figma 9292:559325, 9291:557668, 9291:557669, 9291:551743; Tiptap 3; APG Toolbar.
+
+| Figma | Code | Ghi chú |
+|---|---|---|
+| Rich text editor | `RichTextEditor` | Tiptap StarterKit, TextAlign, Color, Image, Placeholder; giá trị HTML |
+| type=default, floating-toolbar | `toolbar` fixed, floating | floating dùng BubbleMenu, chỉ hiện khi bôi chọn |
+| size sm | `size="sm"` | Text sm, đệm 16, bo 8, khung 352, cách thanh 8 |
+| size md | `size="md"` | Text md, đệm 20, bo 12, khung 424, cách thanh 12 |
+| toolbar simple, advanced | `tools` | Mặc định sm là simple, md là advanced (thanh nổi cũng vậy); bộ nút ở `RICH_TEXT_TOOLS` |
+| Rich text editor icon | `ToolbarButton` | 32, icon 20 |
+| ô chọn phông, cỡ chữ | tool `text-style` | Đổi thành Paragraph, Heading 1 đến 3 |
+| color-picker | tool `color` | Menu 6 màu là biến của hệ thống, đổi theo sáng tối |
+| link | tool `link` | Popover nhập URL; chỉ nhận http, https, mailto, tel |
+| insert-image | tool `image` + `onImageUpload` | Không có hàm tải lên thì ẩn |
+| generate | `toolbarEnd` + `useRichTextEditor` | Tuỳ dịch vụ của dự án |
+| add, more-options, insert-video, attach-file, insert-code, dismiss-keyboard, justify | không dựng sẵn | Thêm bằng `extensions` và `toolbarEnd` |
+| showLabel, showHint | `FieldLabel`, `FieldDescription` | |
+| showScrollBar, showResizeHandle | thanh cuộn trình duyệt, `resizable` | |
+
+Bàn phím: Alt F10 vào thanh, Esc về ô soạn, mũi tên giữa các nút.
+
+Focus sau khi đóng popup (Text style, Text color, Link): về ô soạn, trừ khi người dùng đã sang nút khác trong editor (Base UI trả focus sau animation khoảng 120 ms, nếu luôn trả về thì menu vừa mở bị đóng).

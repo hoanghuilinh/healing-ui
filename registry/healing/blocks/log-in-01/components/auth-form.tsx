@@ -51,8 +51,6 @@ const COPY = {
 
 type Mode = keyof typeof COPY
 
-const SPECIAL = /[^A-Za-z0-9]/
-
 type AuthFormProps = React.ComponentProps<"div"> & {
   defaultMode?: Mode
   /** Thêm class cho logomark (log-in-07 ẩn logomark từ tablet vì logo đã ở thanh trên). */
@@ -78,7 +76,6 @@ export function AuthForm({
   const [mode, setMode] = React.useState<Mode>(defaultMode)
   const [newPassword, setNewPassword] = React.useState("")
   const longEnough = newPassword.length >= 8
-  const special = SPECIAL.test(newPassword)
   const copy = COPY[mode]
   const id = React.useId()
   const onSubmit = (event: React.FormEvent<HTMLFormElement>) => {
@@ -238,13 +235,7 @@ export function AuthForm({
                     status={longEnough ? "met" : "pending"}
                     statusLabel={longEnough ? "met" : "not met"}
                   >
-                    Must be at least 8 characters
-                  </RequirementItem>
-                  <RequirementItem
-                    status={special ? "met" : "pending"}
-                    statusLabel={special ? "met" : "not met"}
-                  >
-                    Must contain one special character
+                    Must be at least 8 characters.
                   </RequirementItem>
                 </RequirementList>
               ) : null}

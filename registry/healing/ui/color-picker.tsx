@@ -20,6 +20,8 @@ import {
   rgbToHsva,
   HUE_GRADIENT,
   normalizeHex,
+  PALETTE,
+  PALETTE_STEPS,
 } from "@/registry/healing/lib/color"
 import { cn } from "@/registry/healing/lib/utils"
 
@@ -136,6 +138,8 @@ function useDrag(onMove: DragHandler) {
 
 type ColorPickerLabels = {
   area: string
+  /** Tên lưới màu của variant palette. */
+  palette: string
   areaText: (saturation: string, brightness: string) => string
   hue: string
   alpha: string
@@ -150,6 +154,7 @@ type ColorPickerLabels = {
 
 const DEFAULT_LABELS: ColorPickerLabels = {
   area: "Color",
+  palette: "Color palette",
   areaText: (s, b) => `Saturation ${s}, Brightness ${b}`,
   hue: "Hue",
   alpha: "Opacity",
@@ -183,9 +188,10 @@ type ColorPickerProps = Omit<React.ComponentProps<"div">, "defaultValue" | "onCh
   defaultFormat?: ColorFormat
   /**
    * default: có vùng màu (Figma type solid-color) · minimal: chỉ nút hút màu, thanh hue, độ trong và ô HEX có chấm màu,
-   * rộng 312, đệm 16 (Figma type minimal-picker), cho popover nhỏ, thanh công cụ.
+   * rộng 312, đệm 16 (Figma type minimal-picker), cho popover nhỏ, thanh công cụ · palette: lưới 17 sắc × 11 bậc thay
+   * vùng màu và thanh hue, rộng 380 (Figma type palette-picker), cho chọn nhanh trong bảng màu hệ thống.
    */
-  variant?: "default" | "minimal"
+  variant?: "default" | "minimal" | "palette"
 }
 
 const FORMAT_LABEL: Record<ColorFormat, string> = { hex: "Hex", rgb: "RGB", hsl: "HSL" }
@@ -233,6 +239,86 @@ function ChannelInput({
 }
 
 /**
+ * Lưới màu (Figma type palette-picker): grid một điểm Tab, mũi tên đi từng ô, Home End đầu cuối hàng.
+ * Ô 20 sát nhau nhỏ hơn 24 của WCAG 2.5.8: đạt nhờ ngoại lệ Equivalent, ô mã màu ngay dưới chọn được mọi màu.
+ */
+function PaletteGrid({ value, label, onPick }: { value: string; label: string; onPick: (hex: string) => void }) {
+  const ref = React.useRef<HTMLDivElement>(null)
+  const found = PALETTE.flatMap((hue, x) => hue.colors.map((c, y) => ({ c, x, y }))).find(({ c }) => c === value)
+  const [focused, setFocused] = React.useState<{ x: number; y: number } | null>(null)
+  const active = focused ?? found ?? { x: 0, y: 0 }
+  const go = (x: number, y: number) => {
+    const next = { x: clamp(x, 0, PALETTE.length - 1), y: clamp(y, 0, PALETTE_STEPS.length - 1) }
+    setFocused(next)
+    ref.current?.querySelector<HTMLElement>(`[data-cell="${next.x}-${next.y}"]`)?.focus()
+  }
+  return (
+    <div
+      ref={ref}
+      role="grid"
+      aria-label={label}
+      data-slot="color-picker-palette"
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget)) setFocused(null)
+      }}
+      onKeyDown={(e) => {
+        const { x, y } = active
+        const rtl = getComputedStyle(e.currentTarget).direction === "rtl" ? -1 : 1
+        const map: Record<string, [number, number]> = {
+          ArrowRight: [x + rtl, y],
+          ArrowLeft: [x - rtl, y],
+          ArrowDown: [x, y + 1],
+          ArrowUp: [x, y - 1],
+          Home: [0, e.ctrlKey ? 0 : y],
+          End: [PALETTE.length - 1, e.ctrlKey ? PALETTE_STEPS.length - 1 : y],
+          PageUp: [x, 0],
+          PageDown: [x, PALETTE_STEPS.length - 1],
+        }
+        const next = map[e.key]
+        if (!next) return
+        e.preventDefault()
+        go(...next)
+      }}
+      className="relative flex w-full flex-col rounded-lg"
+    >
+      {PALETTE_STEPS.map((step, y) => (
+        <div key={step} role="row" className="flex">
+          {PALETTE.map((hue, x) => {
+            const color = hue.colors[y]
+            const selected = color === value
+            const last = { x: x === PALETTE.length - 1, y: y === PALETTE_STEPS.length - 1 }
+            return (
+              <div key={hue.name} role="gridcell" aria-selected={selected} className="flex min-w-0 flex-1">
+                <button
+                  type="button"
+                  data-cell={`${x}-${y}`}
+                  tabIndex={active.x === x && active.y === y ? 0 : -1}
+                  aria-label={`${hue.name} ${step} ${color}`}
+                  onFocus={() => setFocused({ x, y })}
+                  onClick={() => onPick(color)}
+                  className={cn(
+                    "relative aspect-square w-full cursor-pointer outline-none",
+                    x === 0 && y === 0 && "rounded-ss-lg",
+                    last.x && y === 0 && "rounded-se-lg",
+                    x === 0 && last.y && "rounded-es-lg",
+                    last.x && last.y && "rounded-ee-lg",
+                    // Ô chọn: vòng trắng 2 (Figma), thêm viền tối 1 ngoài để thấy trên ô sáng.
+                    selected && "z-1 inset-ring-2 inset-ring-(--color-white) outline-1 outline-(--color-alpha-black-50)",
+                    "hover:z-1 focus-visible:z-2 focus-visible:rounded-xs focus-visible:shadow-focus-ring"
+                  )}
+                  style={{ backgroundColor: color }}
+                />
+              </div>
+            )
+          })}
+        </div>
+      ))}
+      <span aria-hidden className="pointer-events-none absolute inset-0 rounded-lg inset-ring inset-ring-(--color-alpha-black-10)" />
+    </div>
+  )
+}
+
+/**
  * Bảng chọn màu (Figma Color picker type=solid-color, chưa có tab Gradient, Image): rộng 320, đệm 20, các phần cách 16;
  * vùng màu vuông bo 8; thanh hue và độ trong cao 12; ô HEX và %.
  */
@@ -252,6 +338,8 @@ function ColorPicker({
   ...props
 }: ColorPickerProps) {
   const minimal = variant === "minimal"
+  const palette = variant === "palette"
+  const alphaLabelId = React.useId()
   const [formatState, setFormat] = React.useState<ColorFormat>(defaultFormat ?? formats[0] ?? "hex")
   // minimal: chỉ ô HEX (Figma minimal-picker không có ô chọn định dạng).
   const format = minimal ? "hex" : formatState
@@ -328,7 +416,7 @@ function ColorPicker({
       data-variant={variant}
       className={cn(
         "flex max-w-full flex-col gap-2xl text-sm",
-        minimal ? "w-78" : "w-80",
+        minimal ? "w-78" : palette ? "w-95" : "w-80",
         !bare && "bg-primary shadow-lg inset-ring inset-ring-(--color-border-secondary-alt)",
         !bare && (minimal ? "rounded-xl" : "rounded-2xl"),
         !bare && (minimal ? "p-2xl" : "p-3xl"),
@@ -336,7 +424,15 @@ function ColorPicker({
       )}
       {...props}
     >
-      {minimal ? null : (
+      {palette ? (
+        <PaletteGrid
+          value={opaque}
+          label={labels.palette}
+          onPick={(color) => update({ ...hexToHsva(color), a: hsva.a })}
+        />
+      ) : null}
+
+      {minimal || palette ? null : (
         <div
           role="slider"
           tabIndex={0}
@@ -370,8 +466,14 @@ function ColorPicker({
         </div>
       )}
 
+      {palette && alpha ? (
+        <p id={alphaLabelId} className="-mb-xs text-sm font-semibold text-secondary">
+          {labels.alpha}
+        </p>
+      ) : null}
+      {palette && !alpha ? null : (
       <div className="flex items-center gap-xl">
-        {hasEyeDropper ? (
+        {hasEyeDropper && !palette ? (
           <button
             type="button"
             aria-label={labels.eyedropper}
@@ -386,6 +488,7 @@ function ColorPicker({
           </button>
         ) : null}
         <div className="flex min-w-0 flex-1 flex-col gap-xl">
+          {palette ? null : (
           <div
             role="slider"
             tabIndex={0}
@@ -403,6 +506,7 @@ function ColorPicker({
             <span aria-hidden className="pointer-events-none absolute inset-0 rounded-full inset-ring inset-ring-(--color-alpha-black-10)" />
             <Handle color={`hsl(${hsva.h} 100% 50%)`} style={{ left: `${(hsva.h / 360) * 100}%`, top: "50%" }} />
           </div>
+          )}
           {alpha ? (
             <div
               role="slider"
@@ -430,6 +534,7 @@ function ColorPicker({
           ) : null}
         </div>
       </div>
+      )}
 
       {/* Figma .Color inputs: ô chọn định dạng rộng 72 tách riêng, cách nhóm ô mã 12. */}
       <div data-slot="color-picker-inputs" className="flex gap-xl">
@@ -498,7 +603,7 @@ function ColorPicker({
             </span>
           )}
           {alpha ? (
-            <span className="flex w-14 shrink-0 items-center border-l border-(--color-border-control) pr-lg">
+            <span className="flex w-14 shrink-0 items-center border-l border-(--color-border-control) pr-md">
               <input
                 aria-label={labels.alphaInput}
                 inputMode="numeric"
@@ -511,7 +616,7 @@ function ColorPicker({
                 onKeyDown={(e) => {
                   if (e.key === "Enter") e.currentTarget.blur()
                 }}
-                className="w-full min-w-0 bg-transparent pl-lg text-right text-sm text-primary tabular-nums outline-none"
+                className="w-full min-w-0 bg-transparent pl-xs text-right text-sm text-primary tabular-nums outline-none"
               />
               <span aria-hidden className="text-sm text-tertiary">
                 %

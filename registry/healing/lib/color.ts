@@ -79,3 +79,25 @@ export function hslToHsva([h, s, l]: [number, number, number], a = 1): Hsva {
   const v = ll + sl * Math.min(ll, 1 - ll)
   return { h: clamp(h, 0, 360) % 360, s: v === 0 ? 0 : 2 * (1 - ll / v), v, a }
 }
+
+/** Bảng màu của Color picker variant palette (Figma type palette-picker, đọc từ 0. Primitives): 17 sắc × 11 bậc. */
+export const PALETTE_STEPS = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950] as const
+export const PALETTE: readonly { name: string; colors: readonly string[] }[] = [
+  { name: "Lime", colors: "#F7FEE7 #ECFCCA #D8F999 #BBF451 #9AE600 #7CCF00 #5EA500 #497D00 #3C6300 #35530E #192E03".split(" ") },
+  { name: "Green", colors: "#F0FDF4 #DCFCE7 #B9F8CF #7BF1A8 #05DF72 #00C950 #00A63E #008236 #016630 #0D542B #032E15".split(" ") },
+  { name: "Emerald", colors: "#ECFDF5 #D0FAE5 #A4F4CF #5EE9B5 #00D492 #00BC7D #009966 #007A55 #006045 #004F3B #002C22".split(" ") },
+  { name: "Teal", colors: "#F0FDFA #CBFBF1 #96F7E4 #46ECD5 #00D5BE #00BBA7 #009689 #00786F #005F5A #0B4F4A #022F2E".split(" ") },
+  { name: "Cyan", colors: "#ECFEFF #CEFAFE #A2F4FD #53EAFD #00D3F2 #00B8DB #0092B8 #007595 #005F78 #104E64 #053345".split(" ") },
+  { name: "Sky", colors: "#F0F9FF #DFF2FE #B8E6FE #74D4FF #00BCFF #00A6F4 #0084D1 #0069A8 #00598A #024A70 #052F4A".split(" ") },
+  { name: "Blue", colors: "#EFF6FF #DBEAFE #BEDBFF #8EC5FF #51A2FF #2B7FFF #155DFC #1447E6 #193CB8 #1C398E #162456".split(" ") },
+  { name: "Indigo", colors: "#EEF2FF #E0E7FF #C6D2FF #A3B3FF #7C86FF #615FFF #4F39F6 #432DD7 #372AAC #312C85 #1E1A4D".split(" ") },
+  { name: "Violet", colors: "#F5F3FF #EDE9FE #DDD6FF #C4B4FF #A684FF #8E51FF #7F22FE #7008E7 #5D0EC0 #4D179A #2F0D68".split(" ") },
+  { name: "Purple", colors: "#FAF5FF #F3E8FF #E9D4FF #DAB2FF #C27AFF #AD46FF #9810FA #8200DB #6E11B0 #59168B #3C0366".split(" ") },
+  { name: "Fuchsia", colors: "#FDF4FF #FAE8FF #F6CFFF #F4A8FF #ED6AFF #E12AFB #C800DE #A800B7 #8A0194 #721378 #4B004F".split(" ") },
+  { name: "Pink", colors: "#FDF2F8 #FCE7F3 #FCCEE8 #FDA5D5 #FB64B6 #F6339A #E60076 #C6005C #A3004C #861043 #510424".split(" ") },
+  { name: "Rose", colors: "#FFF1F2 #FFE4E6 #FFCCD3 #FFA1AD #FF637E #FF2056 #EC003F #C70036 #A50036 #8B0836 #4D0218".split(" ") },
+  { name: "Red", colors: "#FEF2F2 #FFE2E2 #FFC9C9 #FFA2A2 #FF6467 #FB2C36 #E7000B #C10007 #9F0712 #82181A #460809".split(" ") },
+  { name: "Orange", colors: "#FFF7ED #FFEDD4 #FFD6A7 #FFB86A #FF8904 #FF6900 #F54900 #CA3500 #9F2D00 #7E2A0C #441306".split(" ") },
+  { name: "Amber", colors: "#FFFBEB #FEF3C6 #FEE685 #FFD230 #FFB900 #FE9A00 #E17100 #BB4D00 #973C00 #7B3306 #461901".split(" ") },
+  { name: "Yellow", colors: "#FEFCE8 #FEF9C2 #FFF085 #FFDF20 #FDC700 #F0B100 #D08700 #A65F00 #894B00 #733E0A #432004".split(" ") },
+]

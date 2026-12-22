@@ -526,6 +526,84 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Trong Prompt input"
   },
   {
+    "page": "Audio player",
+    "href": "/docs/components/audio-player",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Audio player",
+    "href": "/docs/components/audio-player",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Audio player",
+    "href": "/docs/components/audio-player",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Audio player",
+    "href": "/docs/components/audio-player",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Audio player",
+    "href": "/docs/components/audio-player",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Audio player",
+    "href": "/docs/components/audio-player",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Audio player",
+    "href": "/docs/components/audio-player",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Audio player",
+    "href": "/docs/components/audio-player",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Audio player",
+    "href": "/docs/components/audio-player",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Audio player",
+    "href": "/docs/components/audio-player",
+    "id": "waveform",
+    "title": "Dạng sóng"
+  },
+  {
+    "page": "Audio player",
+    "href": "/docs/components/audio-player",
+    "id": "slider",
+    "title": "Thanh trượt"
+  },
+  {
+    "page": "Audio player",
+    "href": "/docs/components/audio-player",
+    "id": "voice",
+    "title": "Tin nhắn thoại"
+  },
+  {
+    "page": "Audio player",
+    "href": "/docs/components/audio-player",
+    "id": "file",
+    "title": "Đọc sóng từ tệp"
+  },
+  {
     "page": "Avatar",
     "href": "/docs/components/avatar",
     "id": "installation",
@@ -1570,6 +1648,138 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Tự chạy"
   },
   {
+    "page": "Chart",
+    "href": "/docs/components/chart",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Chart",
+    "href": "/docs/components/chart",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Chart",
+    "href": "/docs/components/chart",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Chart",
+    "href": "/docs/components/chart",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Chart",
+    "href": "/docs/components/chart",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Chart",
+    "href": "/docs/components/chart",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Chart",
+    "href": "/docs/components/chart",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Chart",
+    "href": "/docs/components/chart",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Chart",
+    "href": "/docs/components/chart",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Chart",
+    "href": "/docs/components/chart",
+    "id": "area",
+    "title": "Area chart"
+  },
+  {
+    "page": "Chart",
+    "href": "/docs/components/chart",
+    "id": "area-stacked",
+    "title": "Area chart: cộng dồn"
+  },
+  {
+    "page": "Chart",
+    "href": "/docs/components/chart",
+    "id": "line",
+    "title": "Line chart"
+  },
+  {
+    "page": "Chart",
+    "href": "/docs/components/chart",
+    "id": "line-marks",
+    "title": "Line chart: mục tiêu, mốc, dự báo"
+  },
+  {
+    "page": "Chart",
+    "href": "/docs/components/chart",
+    "id": "bar",
+    "title": "Bar chart"
+  },
+  {
+    "page": "Chart",
+    "href": "/docs/components/chart",
+    "id": "bar-stacked",
+    "title": "Bar chart: chồng, sọc và nhãn"
+  },
+  {
+    "page": "Chart",
+    "href": "/docs/components/chart",
+    "id": "bar-percent",
+    "title": "Bar chart: tỉ lệ 100%"
+  },
+  {
+    "page": "Chart",
+    "href": "/docs/components/chart",
+    "id": "bar-horizontal",
+    "title": "Bar chart: nằm ngang"
+  },
+  {
+    "page": "Chart",
+    "href": "/docs/components/chart",
+    "id": "combo",
+    "title": "Combo chart: hai trục"
+  },
+  {
+    "page": "Chart",
+    "href": "/docs/components/chart",
+    "id": "donut",
+    "title": "Donut chart"
+  },
+  {
+    "page": "Chart",
+    "href": "/docs/components/chart",
+    "id": "spark",
+    "title": "Spark chart"
+  },
+  {
+    "page": "Chart",
+    "href": "/docs/components/chart",
+    "id": "card",
+    "title": "Chart card"
+  },
+  {
+    "page": "Chart",
+    "href": "/docs/components/chart",
+    "id": "card-states",
+    "title": "Chart card: trạng thái"
+  },
+  {
     "page": "Checkbox",
     "href": "/docs/components/checkbox",
     "id": "installation",
@@ -2258,6 +2468,18 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "href": "/docs/components/color-picker",
     "id": "no-alpha",
     "title": "Không độ trong"
+  },
+  {
+    "page": "Color picker",
+    "href": "/docs/components/color-picker",
+    "id": "palette",
+    "title": "Bảng màu"
+  },
+  {
+    "page": "Color picker",
+    "href": "/docs/components/color-picker",
+    "id": "modal",
+    "title": "Hộp thoại"
   },
   {
     "page": "Color picker",
@@ -3860,6 +4082,84 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "href": "/docs/components/field",
     "id": "disabled",
     "title": "Khoá"
+  },
+  {
+    "page": "File type icon",
+    "href": "/docs/components/file-type-icon",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "File type icon",
+    "href": "/docs/components/file-type-icon",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "File type icon",
+    "href": "/docs/components/file-type-icon",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "File type icon",
+    "href": "/docs/components/file-type-icon",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "File type icon",
+    "href": "/docs/components/file-type-icon",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "File type icon",
+    "href": "/docs/components/file-type-icon",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "File type icon",
+    "href": "/docs/components/file-type-icon",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "File type icon",
+    "href": "/docs/components/file-type-icon",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "File type icon",
+    "href": "/docs/components/file-type-icon",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "File type icon",
+    "href": "/docs/components/file-type-icon",
+    "id": "formats",
+    "title": "Theo đuôi tệp"
+  },
+  {
+    "page": "File type icon",
+    "href": "/docs/components/file-type-icon",
+    "id": "variants",
+    "title": "Kiểu và cỡ"
+  },
+  {
+    "page": "File type icon",
+    "href": "/docs/components/file-type-icon",
+    "id": "glyph",
+    "title": "Hình thay nhãn"
+  },
+  {
+    "page": "File type icon",
+    "href": "/docs/components/file-type-icon",
+    "id": "list",
+    "title": "Trong danh sách"
   },
   {
     "page": "File upload",
@@ -5998,6 +6298,78 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Size"
   },
   {
+    "page": "Payment method icon",
+    "href": "/docs/components/payment-method-icon",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Payment method icon",
+    "href": "/docs/components/payment-method-icon",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Payment method icon",
+    "href": "/docs/components/payment-method-icon",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Payment method icon",
+    "href": "/docs/components/payment-method-icon",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Payment method icon",
+    "href": "/docs/components/payment-method-icon",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Payment method icon",
+    "href": "/docs/components/payment-method-icon",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Payment method icon",
+    "href": "/docs/components/payment-method-icon",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Payment method icon",
+    "href": "/docs/components/payment-method-icon",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Payment method icon",
+    "href": "/docs/components/payment-method-icon",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Payment method icon",
+    "href": "/docs/components/payment-method-icon",
+    "id": "methods",
+    "title": "Hình có sẵn"
+  },
+  {
+    "page": "Payment method icon",
+    "href": "/docs/components/payment-method-icon",
+    "id": "custom",
+    "title": "Logo riêng"
+  },
+  {
+    "page": "Payment method icon",
+    "href": "/docs/components/payment-method-icon",
+    "id": "choice",
+    "title": "Trong form thanh toán"
+  },
+  {
     "page": "Popover",
     "href": "/docs/components/popover",
     "id": "installation",
@@ -6692,6 +7064,90 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "href": "/docs/components/resource-schedule",
     "id": "days",
     "title": "Theo ngày"
+  },
+  {
+    "page": "Rich text editor",
+    "href": "/docs/components/rich-text-editor",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Rich text editor",
+    "href": "/docs/components/rich-text-editor",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Rich text editor",
+    "href": "/docs/components/rich-text-editor",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Rich text editor",
+    "href": "/docs/components/rich-text-editor",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Rich text editor",
+    "href": "/docs/components/rich-text-editor",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Rich text editor",
+    "href": "/docs/components/rich-text-editor",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Rich text editor",
+    "href": "/docs/components/rich-text-editor",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Rich text editor",
+    "href": "/docs/components/rich-text-editor",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Rich text editor",
+    "href": "/docs/components/rich-text-editor",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Rich text editor",
+    "href": "/docs/components/rich-text-editor",
+    "id": "default",
+    "title": "Cơ bản"
+  },
+  {
+    "page": "Rich text editor",
+    "href": "/docs/components/rich-text-editor",
+    "id": "advanced",
+    "title": "Đầy đủ công cụ"
+  },
+  {
+    "page": "Rich text editor",
+    "href": "/docs/components/rich-text-editor",
+    "id": "floating",
+    "title": "Thanh nổi"
+  },
+  {
+    "page": "Rich text editor",
+    "href": "/docs/components/rich-text-editor",
+    "id": "form",
+    "title": "Trong form"
+  },
+  {
+    "page": "Rich text editor",
+    "href": "/docs/components/rich-text-editor",
+    "id": "states",
+    "title": "Chỉ đọc, khoá"
   },
   {
     "page": "Scroll area",

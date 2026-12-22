@@ -83,6 +83,27 @@
       ]
     },
     {
+      "id": "4916:411695",
+      "name": "File type icon",
+      "keywords": [
+        "icon tệp",
+        "loại tệp",
+        "pdf",
+        "docx",
+        "đuôi tệp"
+      ]
+    },
+    {
+      "id": "1142:83268",
+      "name": "Payment method icon",
+      "keywords": [
+        "thẻ thanh toán",
+        "phương thức thanh toán",
+        "logo thẻ",
+        "visa"
+      ]
+    },
+    {
       "id": "15448:12426",
       "name": "Audio waveform",
       "keywords": [
@@ -1331,6 +1352,68 @@
         "appointment slot",
         "booking time",
         "available times"
+      ]
+    },
+    {
+      "id": "17050:7392",
+      "name": "Area chart",
+      "keywords": [
+        "biểu đồ vùng",
+        "biểu đồ miền",
+        "xu hướng"
+      ]
+    },
+    {
+      "id": "17050:9018",
+      "name": "Bar chart",
+      "keywords": [
+        "biểu đồ cột",
+        "biểu đồ thanh",
+        "column chart"
+      ]
+    },
+    {
+      "id": "17050:9987",
+      "name": "Combo chart",
+      "keywords": [
+        "biểu đồ kết hợp",
+        "cột và đường",
+        "hai trục"
+      ]
+    },
+    {
+      "id": "17050:7631",
+      "name": "Line chart",
+      "keywords": [
+        "biểu đồ đường",
+        "xu hướng",
+        "dự báo"
+      ]
+    },
+    {
+      "id": "1084:114",
+      "name": "Donut chart",
+      "keywords": [
+        "biểu đồ tròn",
+        "biểu đồ vòng",
+        "pie chart",
+        "tỉ trọng"
+      ]
+    },
+    {
+      "id": "17053:2788",
+      "name": "Spark chart",
+      "keywords": [
+        "biểu đồ nhỏ",
+        "sparkline",
+        "biểu đồ mini"
+      ]
+    },
+    {
+      "id": "17046:2652",
+      "name": "Chart legend",
+      "keywords": [
+        "chú thích biểu đồ"
       ]
     },
     {

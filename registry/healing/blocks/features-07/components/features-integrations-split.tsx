@@ -19,7 +19,7 @@ import { Button } from "@/registry/healing/ui/button"
 // outline-pill brand (lg, mobile md) cách 12 (mobile 16) là tiêu đề, mô tả cách 20 (mobile 16), cách 32 là hai Button xl
 // (Demo secondary có icon phát, All integrations primary; mobile xếp dọc full width, primary lên trước). Phải là 8 ô ứng dụng
 // 88 (mobile 68) đệm 4 (mobile 2), viền border-primary, bóng skeuomorphic, cách 32 (mobile 16), căn giữa.
-// Figma dùng logo ứng dụng thật (Notion, Slack, ...): code thay bằng ô icon trung tính, tên chung (FB-112).
+// Nội dung mẫu không mang thương hiệu thật (FB-112): Figma dùng logo công ty hư cấu, code dùng icon và tên chung.
 // Figma chỉ có theme default.
 
 export type Integration = { name: string; icon: React.ReactNode }

@@ -19,7 +19,7 @@ const COLUMNS: FooterColumn[] = [
   { title: "Company", links: ["About us", "Careers", "Press", "News", "Media kit", "Contact"].map(l) },
   { title: "Resources", links: ["Blog", "Newsletter", "Events", "Help centre", "Tutorials", "Support"].map(l) },
   { title: "Use cases", links: ["Startups", "Enterprise", "Government", "SaaS centre", "Marketplaces", "Ecommerce"].map(l) },
-  { title: "Social", links: ["Twitter", "LinkedIn", "Facebook", "GitHub", "AngelList", "Dribbble"].map(l) },
+  { title: "Social", links: ["X", "LinkedIn", "Facebook", "GitHub", "Dribbble", "YouTube"].map(l) },
   { title: "Legal", links: ["Terms", "Privacy", "Cookies", "Licenses", "Settings", "Contact"].map(l) },
 ]
 

@@ -3,7 +3,6 @@
 import * as React from "react"
 import { ArrowDownIcon, ArrowRotateAnticlockwiseIcon, CheckIcon, LayoutTopIcon, UsersIcon, XmarkIcon } from "@healing-icons/react"
 
-import { PAYMENT_LOGOS } from "@/registry/healing/blocks/settings-01/components/payment-logos"
 import { SettingsRow as Row } from "@/registry/healing/blocks/settings-01/components/settings-row"
 import { Badge } from "@/registry/healing/ui/badge"
 import { Button } from "@/registry/healing/ui/button"
@@ -24,6 +23,7 @@ import {
 } from "@/registry/healing/ui/pagination"
 import { RadioGroup, RadioGroupItem } from "@/registry/healing/ui/radio-group"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/registry/healing/ui/table"
+import { PaymentMethodIcon } from "@/registry/healing/ui/payment-method-icon"
 
 // Nội dung tab Billing của block settings-01 (Figma Settings page type billing): Section header có Upgrade plan; hàng Current
 // plan là hai ChoiceCard stacked (Figma Radio card icon-card: giá Display md, Badge Current plan); hàng Payment method là hai
@@ -35,8 +35,8 @@ const PLANS = [
 ]
 
 const CARDS = [
-  { value: "visa", title: "Visa ending in 1234", hint: "Expires 06/2028" },
-  { value: "mastercard", title: "Mastercard ending in 8899", hint: "Expires 11/2027" },
+  { value: "card", title: "Card ending in 1234", hint: "Expires 06/2028" },
+  { value: "card-dark", title: "Card ending in 8899", hint: "Expires 11/2027" },
 ] as const
 
 type Status = "paid" | "refunded" | "failed"
@@ -57,21 +57,8 @@ const INVOICES = MONTHS.map((m, i) => ({
 
 const TOTAL = 10
 
-/** Logo thẻ trên nền trắng có viền (Figma Payment method icon md 46 × 32, bo radius-xs); tên đọc nằm ở tiêu đề thẻ. */
-function CardLogo({ method }: { method: keyof typeof PAYMENT_LOGOS }) {
-  return (
-    <svg
-      viewBox="0 0 46 32"
-      aria-hidden="true"
-      focusable="false"
-      className="h-8 w-11.5 shrink-0 rounded-xs bg-fg-white inset-ring inset-ring-(--color-border-secondary)"
-      dangerouslySetInnerHTML={{ __html: PAYMENT_LOGOS[method].svg }}
-    />
-  )
-}
-
 export function BillingSettings() {
-  const [card, setCard] = React.useState<string>("visa")
+  const [card, setCard] = React.useState<string>("card")
   const [selected, setSelected] = React.useState<string[]>([])
   const [page, setPage] = React.useState(1)
   const all = selected.length === INVOICES.length
@@ -127,7 +114,7 @@ export function BillingSettings() {
               key={c.value}
               control={<RadioGroupItem value={c.value} />}
               controlPosition="end"
-              icon={<CardLogo method={c.value} />}
+              icon={<PaymentMethodIcon method={c.value} size="md" />}
               title={c.title}
               description={c.hint}
             >

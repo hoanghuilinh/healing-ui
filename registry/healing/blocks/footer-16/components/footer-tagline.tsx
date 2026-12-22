@@ -47,14 +47,9 @@ const ALL_COLUMNS: Record<string, FooterColumn> = {
   },
   social: {
     title: "Social",
-    links: [
-      "Twitter",
-      "LinkedIn",
-      "Facebook",
-      "GitHub",
-      "AngelList",
-      "Dribbble",
-    ].map(l),
+    links: ["X", "LinkedIn", "Facebook", "GitHub", "Dribbble", "YouTube"].map(
+      l
+    ),
   },
   legal: {
     title: "Legal",

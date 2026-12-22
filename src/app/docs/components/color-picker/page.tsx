@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 
-import { ColorPickerDemo, ColorPickerPopoverDemo } from "@/components/ColorDemos"
+import { ColorPickerDemo, ColorPickerModalDemo, ColorPickerPaletteDemo, ColorPickerPopoverDemo } from "@/components/ColorDemos"
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
@@ -18,7 +18,7 @@ const PROPS = [
   ["bare", "bỏ khung (đặt trong popover có khung riêng)", "false"],
   ["formats", "định dạng trong ô chọn: hex · rgb · hsl; một định dạng thì không có ô chọn. Giá trị phát ra vẫn là mã hex", "[\"hex\", \"rgb\", \"hsl\"]"],
   ["defaultFormat", "định dạng hiện lúc đầu", "phần tử đầu của formats"],
-  ["variant", "default (có vùng màu, Figma solid-color) · minimal (thanh hue, độ trong, ô HEX; rộng 312, Figma minimal-picker)", "default"],
+  ["variant", "default (có vùng màu, Figma solid-color) · minimal (thanh hue, độ trong, ô HEX; rộng 312, Figma minimal-picker) · palette (lưới 17 sắc × 11 bậc, rộng 380, Figma palette-picker)", "default"],
   ["labels", "tên vùng màu, hue, độ trong, ô HEX, nút hút màu, tiêu đề Saved", "tiếng Anh"],
 ] as const
 
@@ -31,6 +31,15 @@ const PROPS_POPOVER = [
   ["align", "cạnh canh popover với nút", "end (select: start)"],
   ["disabled", "khoá nút mở", "false"],
   ["alpha, swatches, swatchesAction, labels, formats, defaultFormat, variant", "chuyển cho ColorPicker bên trong", ""],
+] as const
+
+const PROPS_MODAL = [
+  ["trigger", "phần tử nút mở, ví dụ Button; bỏ trống thì điều khiển bằng open", ""],
+  ["title", "tên hộp thoại cho trình đọc màn hình", "\"Choose a color\""],
+  ["closeLabel", "chữ nút đóng, chỉ hiện khi đi tới bằng bàn phím", "\"Close\""],
+  ["open, defaultOpen, onOpenChange", "điều khiển hộp thoại", ""],
+  ["variant", "như ColorPicker", "palette"],
+  ["các prop khác của ColorPicker", "chuyển cho ColorPicker bên trong", ""],
 ] as const
 
 const CODE = COLOR_PICKER_USAGE
@@ -65,6 +74,8 @@ export default function ColorPickerPage() {
         <>
           <li>Vùng màu là slider có aria-valuetext &quot;Saturation 60%, Brightness 80%&quot;: ← → đổi bão hoà, ↑ ↓ đổi độ sáng, giữ Shift bước 10%.</li>
           <li>Thanh hue (0 đến 360°) và độ trong (0 đến 100%) là slider: mũi tên, Page Up Down, Home End.</li>
+          <li>Bảng màu (palette) là grid một điểm Tab: mũi tên đi từng ô, Home End đầu cuối hàng, Page Up Down đầu cuối cột; ô có tên &quot;Blue 600&quot; kèm mã.</li>
+          <li>Ô bảng màu rộng 20 (WCAG 2.5.8 cần 24): đạt nhờ ngoại lệ Equivalent, vì ô mã màu ngay dưới chọn được mọi màu.</li>
           <li>Mã màu gõ được ở ô HEX (Enter hoặc rời ô để áp dụng), nên không bắt buộc kéo.</li>
           <li>Ô màu đã lưu là radio có tên (&quot;Blue {SAMPLE.blue}&quot;), không chỉ dựa vào màu; ô đang chọn có vòng fg-primary (Figma Color swatch selected).</li>
         </>
@@ -81,12 +92,18 @@ export default function ColorPickerPage() {
           <Section level={3} id="no-alpha" title="Không độ trong" note="alpha false: bỏ thanh và ô %, giá trị luôn 6 số.">
             <ColorPicker alpha={false} defaultValue={SAMPLE.green} />
           </Section>
+          <Section level={3} id="palette" title="Bảng màu" note="variant palette (Figma type=palette-picker): 17 sắc × 11 bậc của hệ thống, rộng 380.">
+            <ColorPickerPaletteDemo />
+          </Section>
+          <Section level={3} id="modal" title="Hộp thoại" note="ColorPickerModal (Figma Color picker modal).">
+            <ColorPickerModalDemo />
+          </Section>
           <Section level={3} id="minimal" title="Minimal" note="variant minimal (Figma type=minimal-picker): rộng 312, đệm 16; không có vùng màu và ô chọn định dạng; ô HEX có chấm màu đang chọn. Cho popover nhỏ, thanh công cụ.">
             <ColorPicker variant="minimal" defaultValue={SAMPLE.green} aria-label="Màu chữ" />
           </Section>
         </>
       }
-      api={[{ name: "ColorPicker", rows: PROPS }, { name: "ColorPickerPopover", rows: PROPS_POPOVER }]}
+      api={[{ name: "ColorPicker", rows: PROPS }, { name: "ColorPickerPopover", rows: PROPS_POPOVER }, { name: "ColorPickerModal", rows: PROPS_MODAL }]}
       shadcnMap={COLOR_PICKER_SHADCN_MAP}
       shadcnDiff={
         <>
@@ -95,10 +112,10 @@ export default function ColorPickerPage() {
       }
       figmaDiff={
         <>
-          <li>Đã làm type solid-color (không tab) và minimal-picker. Chưa làm palette-picker (ô 20 px sát nhau dưới mức 24 × 24 của WCAG 2.5.8, đề xuất Figma đổi), gradient-stops, image-upload, các kiểu chỉ hàng ô màu hay một thanh.</li>
+          <li>Đã làm type solid-color (không tab), minimal-picker, palette-picker. Chưa làm gradient-stops, image-upload, các kiểu chỉ hàng ô màu hay một thanh.</li>
           <li>Ô định dạng của .Color inputs là thẻ select gốc (không phải Select của Healing): chạy gọn trong popover của Color input, trên điện thoại mở bảng chọn của hệ điều hành.</li>
           <li>Color picker dropdown: không có nút X ở góc bảng (Figma đặt trên hàng tab Solid, Gradient, Image mà code chưa có tab, đặt vào sẽ đè vùng màu); đóng bằng Esc, bấm ra ngoài hoặc bấm lại nút mở. Kiểu hex-input dùng Color input.</li>
-          <li>Color picker modal chưa làm: dùng type palette-picker (chưa làm vì lý do trên).</li>
+          <li>Color picker modal: thêm nút Close chỉ hiện khi đi tới bằng bàn phím (Figma không có nút đóng).</li>
           <li>Nút hút màu chỉ hiện khi trình duyệt có EyeDropper (Chrome, Edge); Figma luôn hiện.</li>
         </>
       }

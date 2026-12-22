@@ -10,7 +10,7 @@ import { SocialLogo } from "@/registry/healing/ui/social-button"
 // Text md text-tertiary rộng 320 và huy hiệu đánh giá (vòng nguyệt quế 29x64 hai bên, 5 sao 13 fg-rating, "Best Design Tool"
 // 11,2 Semibold, "2,000+ reviews" 9,6 Medium), cách 64 là 5 cột liên kết rộng 146 cách 32 (mobile hàng 3 cột rồi hàng 2 cột,
 // cách 32). Khối dưới kẻ trên border-secondary, đệm 48 (mobile 40): bản quyền trái, 5 mạng xã hội phải cách 16 (mobile mạng xã
-// hội trên, cách 24). Figma còn AngelList và Layers chưa có logo nên bỏ (FB-107).
+// hội trên, cách 24).
 // theme brand: nền bg-brand-section, mô tả text-tertiary-on-brand, vòng nguyệt quế fg-white, chữ huy hiệu on-brand, kẻ border-brand-alt (vẽ bằng bóng inset như nét trong của Figma).
 
 type FooterColumn = { title: string; links: { label: string; href: string }[] }
@@ -51,14 +51,9 @@ const ALL_COLUMNS: Record<string, FooterColumn> = {
   },
   social: {
     title: "Social",
-    links: [
-      "Twitter",
-      "LinkedIn",
-      "Facebook",
-      "GitHub",
-      "AngelList",
-      "Dribbble",
-    ].map(l),
+    links: ["X", "LinkedIn", "Facebook", "GitHub", "Dribbble", "YouTube"].map(
+      l
+    ),
   },
   legal: {
     title: "Legal",
@@ -117,8 +112,7 @@ const COLUMNS = ["product", "company", "resources", "social", "legal"].map(
   (k) => ALL_COLUMNS[k]
 )
 
-// Logo LinkedIn chưa có trong social-logos.ts nên vẽ tại đây (như blog-post-03). Figma còn AngelList và Layers, social-logos.ts
-// chưa có nên bỏ (FB-107).
+// Logo LinkedIn chưa có trong social-logos.ts nên vẽ tại đây (như blog-post-03)..
 const LINKEDIN =
   "M22.2234 0H1.77187C0.792187 0 0 0.773438 0 1.72969V22.2656C0 23.2219 0.792187 24 1.77187 24H22.2234C23.2031 24 24 23.2219 24 22.2703V1.72969C24 0.773438 23.2031 0 22.2234 0ZM7.12031 20.4516H3.55781V8.99531H7.12031V20.4516ZM5.33906 7.43438C4.19531 7.43438 3.27188 6.51094 3.27188 5.37187C3.27188 4.23281 4.19531 3.30937 5.33906 3.30937C6.47813 3.30937 7.40156 4.23281 7.40156 5.37187C7.40156 6.50625 6.47813 7.43438 5.33906 7.43438ZM20.4516 20.4516H16.8937V14.8828C16.8937 13.5562 16.8703 11.8453 15.0422 11.8453C13.1906 11.8453 12.9094 13.2937 12.9094 14.7891V20.4516H9.35625V8.99531H12.7687V10.5609H12.8156C13.2891 9.66094 14.4516 8.70938 16.1813 8.70938C19.7859 8.70938 20.4516 11.0813 20.4516 14.1656V20.4516V20.4516Z"
 

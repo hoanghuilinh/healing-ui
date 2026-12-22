@@ -821,6 +821,42 @@
       ]
     },
     {
+      "name": "rich-text-editor",
+      "type": "registry:ui",
+      "title": "Rich text editor",
+      "description": "Ô soạn văn bản có định dạng trên nền Tiptap: thanh cố định hoặc nổi, tiêu đề, danh sách, màu, liên kết, ảnh; giá trị HTML, dùng trong Field.",
+      "dependencies": [
+        "@base-ui/react",
+        "@healing-icons/react",
+        "@tiptap/react",
+        "@tiptap/pm",
+        "@tiptap/starter-kit",
+        "@tiptap/extensions",
+        "@tiptap/extension-text-align",
+        "@tiptap/extension-text-style",
+        "@tiptap/extension-image",
+        "@floating-ui/dom"
+      ],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/field",
+        "@healing/input",
+        "@healing/menu",
+        "@healing/popover",
+        "@healing/select",
+        "@healing/toolbar"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/rich-text-editor",
+      "files": [
+        {
+          "path": "registry/healing/ui/rich-text-editor.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "toolbar",
       "type": "registry:ui",
       "title": "Toolbar",
@@ -1170,6 +1206,97 @@
       ]
     },
     {
+      "name": "chart",
+      "type": "registry:ui",
+      "title": "Chart",
+      "description": "Khung biểu đồ theo API shadcn (Recharts): ChartContainer, ChartTooltip, ChartLegend, chú thích bấm được, bảng dữ liệu.",
+      "registryDependencies": ["@healing/utils", "@healing/tokens"],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/chart",
+      "files": [
+        {
+          "path": "registry/healing/ui/chart.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": ["recharts"]
+    },
+    {
+      "name": "cartesian-chart",
+      "type": "registry:ui",
+      "title": "Area, Line, Bar, Combo chart",
+      "description": "Biểu đồ vùng, đường, cột, kết hợp dựng sẵn: tooltip, chú thích, đường mục tiêu, dự báo, kỳ trước.",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/chart"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/chart",
+      "files": [
+        {
+          "path": "registry/healing/ui/cartesian-chart.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": ["recharts"]
+    },
+    {
+      "name": "donut-chart",
+      "type": "registry:ui",
+      "title": "Donut chart",
+      "description": "Biểu đồ vòng và tròn: 5 cỡ, nhãn giữa, chú thích kèm tỉ lệ.",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/chart"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/chart",
+      "files": [
+        {
+          "path": "registry/healing/ui/donut-chart.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": ["recharts"]
+    },
+    {
+      "name": "spark-chart",
+      "type": "registry:ui",
+      "title": "Spark chart",
+      "description": "Biểu đồ nhỏ không trục bằng SVG cho thẻ số liệu, hàng bảng.",
+      "registryDependencies": ["@healing/utils", "@healing/tokens"],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/chart",
+      "files": [
+        {
+          "path": "registry/healing/ui/spark-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "chart-card",
+      "type": "registry:ui",
+      "title": "Chart card",
+      "description": "Thẻ biểu đồ: chọn kỳ, số KPI, đủ trạng thái tải, rỗng, lỗi, không có kết quả.",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/badge",
+        "@healing/button",
+        "@healing/card",
+        "@healing/empty-state",
+        "@healing/featured-icon",
+        "@healing/skeleton"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/chart",
+      "files": [
+        {
+          "path": "registry/healing/ui/chart-card.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": ["@healing-icons/react"]
+    },
+    {
       "name": "gantt-chart",
       "type": "registry:ui",
       "title": "Gantt chart",
@@ -1217,7 +1344,8 @@
         "@healing/date-input",
         "@healing/dialog",
         "@healing/drawer",
-        "@healing/popover"
+        "@healing/popover",
+        "@healing/select"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/date-picker",
       "files": [
@@ -2226,7 +2354,6 @@
         "@healing/choice-card",
         "@healing/close-button",
         "@healing/collapsible",
-        "@healing/empty-state",
         "@healing/featured-icon",
         "@healing/field",
         "@healing/icon-button",
@@ -2246,7 +2373,8 @@
         "@healing/switch",
         "@healing/table",
         "@healing/tabs",
-        "@healing/textarea"
+        "@healing/textarea",
+        "@healing/payment-method-icon"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/blocks#settings-01",
       "files": [
@@ -2258,10 +2386,6 @@
         {
           "path": "registry/healing/blocks/settings-01/components/billing-settings.tsx",
           "type": "registry:component"
-        },
-        {
-          "path": "registry/healing/blocks/settings-01/components/payment-logos.ts",
-          "type": "registry:lib"
         },
         {
           "path": "registry/healing/blocks/settings-01/components/integration-settings.tsx",
@@ -4295,6 +4419,26 @@
       ]
     },
     {
+      "name": "color-picker-modal",
+      "type": "registry:ui",
+      "title": "Color picker modal",
+      "description": "Hộp thoại chọn màu theo Figma Color picker modal: lưới 17 sắc × 11 bậc, độ trong, mã màu, màu đã lưu; Base UI Dialog chứa ColorPicker variant palette.",
+      "dependencies": ["@base-ui/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/color-picker",
+        "@healing/dialog"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/color-picker#modal",
+      "files": [
+        {
+          "path": "registry/healing/ui/color-picker-modal.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "color-picker-popover",
       "type": "registry:ui",
       "title": "Color picker popover",
@@ -4309,6 +4453,54 @@
       "files": [
         {
           "path": "registry/healing/ui/color-picker-popover.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "file-type-icon",
+      "type": "registry:ui",
+      "title": "File type icon",
+      "description": "Icon loại tệp theo Figma: nhận đuôi hoặc tên tệp, màu theo loại; variant default, gray, solid; cỡ 32, 40; hình thay nhãn (glyph).",
+      "registryDependencies": ["@healing/utils", "@healing/tokens"],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/file-type-icon",
+      "files": [
+        {
+          "path": "registry/healing/ui/file-type-icon.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "payment-method-icon",
+      "type": "registry:ui",
+      "title": "Payment method icon",
+      "description": "Thẻ phương thức thanh toán theo Figma: hình thẻ trung tính (card, card-dark), cỡ 34 × 24 và 46 × 32, nhận logo riêng qua children.",
+      "registryDependencies": ["@healing/utils", "@healing/tokens"],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/payment-method-icon",
+      "files": [
+        {
+          "path": "registry/healing/ui/payment-method-icon.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "audio-player",
+      "type": "registry:ui",
+      "title": "Audio player",
+      "description": "Trình phát âm thanh trên thẻ audio gốc: nút phát, dạng sóng theo Figma Audio waveform (hoặc thanh trượt), thời gian, tốc độ, tắt tiếng; AudioWaveform, getAudioPeaks.",
+      "dependencies": ["@base-ui/react", "@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/icon-button",
+        "@healing/slider"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/audio-player",
+      "files": [
+        {
+          "path": "registry/healing/ui/audio-player.tsx",
           "type": "registry:ui"
         }
       ]
@@ -7009,7 +7201,7 @@
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
-        "@healing/social-button"
+        "@healing/button"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/blocks#footer-07",
       "files": [
@@ -7060,6 +7252,7 @@
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
+        "@healing/button",
         "@healing/social-button"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/blocks#footer-09",
@@ -10158,8 +10351,7 @@
         "@healing/input-group",
         "@healing/label",
         "@healing/rating",
-        "@healing/select",
-        "@healing/social-button"
+        "@healing/select"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/blocks#hero-15",
       "files": [
@@ -12433,7 +12625,8 @@
         "@healing/field",
         "@healing/featured-icon",
         "@healing/input-group",
-        "@healing/link"
+        "@healing/link",
+        "@healing/payment-method-icon"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/blocks#inline-cta-01",
       "files": [
@@ -12444,10 +12637,6 @@
         },
         {
           "path": "registry/healing/blocks/inline-cta-01/components/inline-cta.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/healing/blocks/settings-01/components/payment-logos.ts",
           "type": "registry:component"
         }
       ]
@@ -12465,7 +12654,8 @@
         "@healing/field",
         "@healing/featured-icon",
         "@healing/input-group",
-        "@healing/link"
+        "@healing/link",
+        "@healing/payment-method-icon"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/blocks#inline-cta-02",
       "files": [
@@ -12476,10 +12666,6 @@
         },
         {
           "path": "registry/healing/blocks/inline-cta-01/components/inline-cta.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/healing/blocks/settings-01/components/payment-logos.ts",
           "type": "registry:component"
         }
       ]
@@ -12497,7 +12683,8 @@
         "@healing/field",
         "@healing/featured-icon",
         "@healing/input-group",
-        "@healing/link"
+        "@healing/link",
+        "@healing/payment-method-icon"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/blocks#inline-cta-03",
       "files": [
@@ -12508,10 +12695,6 @@
         },
         {
           "path": "registry/healing/blocks/inline-cta-01/components/inline-cta.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/healing/blocks/settings-01/components/payment-logos.ts",
           "type": "registry:component"
         }
       ]
@@ -12529,7 +12712,8 @@
         "@healing/field",
         "@healing/featured-icon",
         "@healing/input-group",
-        "@healing/link"
+        "@healing/link",
+        "@healing/payment-method-icon"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/blocks#inline-cta-04",
       "files": [
@@ -12540,10 +12724,6 @@
         },
         {
           "path": "registry/healing/blocks/inline-cta-01/components/inline-cta.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/healing/blocks/settings-01/components/payment-logos.ts",
           "type": "registry:component"
         }
       ]
@@ -12561,7 +12741,8 @@
         "@healing/field",
         "@healing/featured-icon",
         "@healing/input-group",
-        "@healing/link"
+        "@healing/link",
+        "@healing/payment-method-icon"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/blocks#inline-cta-05",
       "files": [
@@ -12572,10 +12753,6 @@
         },
         {
           "path": "registry/healing/blocks/inline-cta-01/components/inline-cta.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/healing/blocks/settings-01/components/payment-logos.ts",
           "type": "registry:component"
         }
       ]
@@ -12593,7 +12770,8 @@
         "@healing/field",
         "@healing/featured-icon",
         "@healing/input-group",
-        "@healing/link"
+        "@healing/link",
+        "@healing/payment-method-icon"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/blocks#inline-cta-06",
       "files": [
@@ -12604,10 +12782,6 @@
         },
         {
           "path": "registry/healing/blocks/inline-cta-01/components/inline-cta.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/healing/blocks/settings-01/components/payment-logos.ts",
           "type": "registry:component"
         }
       ]
@@ -12625,7 +12799,8 @@
         "@healing/field",
         "@healing/featured-icon",
         "@healing/input-group",
-        "@healing/link"
+        "@healing/link",
+        "@healing/payment-method-icon"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/blocks#inline-cta-07",
       "files": [
@@ -12636,10 +12811,6 @@
         },
         {
           "path": "registry/healing/blocks/inline-cta-01/components/inline-cta.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/healing/blocks/settings-01/components/payment-logos.ts",
           "type": "registry:component"
         }
       ]
@@ -14771,10 +14942,6 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/footer-07/components/footer-app-links.tsx",
-          "type": "registry:component"
-        },
-        {
           "path": "registry/healing/blocks/features-11/components/laptop-mockup.tsx",
           "type": "registry:component"
         },
@@ -14814,10 +14981,6 @@
         },
         {
           "path": "registry/healing/blocks/email-template-01/components/email-template.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/healing/blocks/footer-07/components/footer-app-links.tsx",
           "type": "registry:component"
         },
         {
@@ -14863,10 +15026,6 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/footer-07/components/footer-app-links.tsx",
-          "type": "registry:component"
-        },
-        {
           "path": "registry/healing/blocks/features-11/components/laptop-mockup.tsx",
           "type": "registry:component"
         },
@@ -14906,10 +15065,6 @@
         },
         {
           "path": "registry/healing/blocks/email-template-01/components/email-template.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/healing/blocks/footer-07/components/footer-app-links.tsx",
           "type": "registry:component"
         },
         {
@@ -14955,10 +15110,6 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/footer-07/components/footer-app-links.tsx",
-          "type": "registry:component"
-        },
-        {
           "path": "registry/healing/blocks/features-11/components/laptop-mockup.tsx",
           "type": "registry:component"
         },
@@ -14998,10 +15149,6 @@
         },
         {
           "path": "registry/healing/blocks/email-template-01/components/email-template.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/healing/blocks/footer-07/components/footer-app-links.tsx",
           "type": "registry:component"
         },
         {
@@ -15047,10 +15194,6 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/footer-07/components/footer-app-links.tsx",
-          "type": "registry:component"
-        },
-        {
           "path": "registry/healing/blocks/features-11/components/laptop-mockup.tsx",
           "type": "registry:component"
         },
@@ -15090,10 +15233,6 @@
         },
         {
           "path": "registry/healing/blocks/email-template-01/components/email-template.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/healing/blocks/footer-07/components/footer-app-links.tsx",
           "type": "registry:component"
         },
         {
@@ -15139,10 +15278,6 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/footer-07/components/footer-app-links.tsx",
-          "type": "registry:component"
-        },
-        {
           "path": "registry/healing/blocks/features-11/components/laptop-mockup.tsx",
           "type": "registry:component"
         },
@@ -15182,10 +15317,6 @@
         },
         {
           "path": "registry/healing/blocks/email-template-01/components/email-template.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/healing/blocks/footer-07/components/footer-app-links.tsx",
           "type": "registry:component"
         },
         {

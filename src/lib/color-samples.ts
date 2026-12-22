@@ -20,6 +20,7 @@ export const SAMPLE = {
   brand: "#2970FF",
   green: "#16A34A",
   blue: "#2563EB",
+  indigo: "#4F39F6",
 }
 
 export const COLOR_PICKER_USAGE = `import { ColorPicker } from "@/components/ui/color-picker"

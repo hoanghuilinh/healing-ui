@@ -15,13 +15,13 @@ Cập nhật bảng khi Figma thêm, xoá, đổi tên component (chạy lại i
 | 7 | Featured icon | [1102:5338](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1102-5338) | registry/healing/ui/featured-icon.tsx | Xong ([bảng](mapping/featured-icon.md)) | Xong (CS-060: dòng Code) | Xong | Stable | type emoji chưa làm (A3 cấm emoji làm icon, chờ Linh); trang so 5W4EJgefw7gicSr6uvLreZ |
 | Không | Flag | [16200:83061](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=16200-83061) | Không | Chưa | Chưa | Chưa | Planned |  |
 | Không | Social icon | [1457:244804](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1457-244804) | registry/healing/ui/social-button.tsx | Xong ([bảng](mapping/social-button.md)) | Xong (CS-147: dòng Code) | Xong | Stable | `SocialLogo` (7 hãng có trong Social button; các platform khác chưa có) |
-| Không | Payment method icon | [1142:83268](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1142-83268) | Không | Chưa | Chưa | Chưa | Planned |  |
+| Không | Payment method icon | [1142:83268](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1142-83268) | registry/healing/ui/payment-method-icon.tsx | Có ([bảng](mapping/payment-method-icon.md)) | Có | Có | Aligned | Chỉ hình trung tính; logo hãng qua children |
 | Không | Check item text | [1345:1610](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1345-1610) | Không | Chưa | Chưa | Chưa | Planned |  |
 | Không | Check icon | [1254:137887](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1254-137887) | Không | Chưa | Chưa | Chưa | Planned |  |
 | Không | Integration icon | [12464:573740](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=12464-573740) | Không | Chưa | Chưa | Chưa | Planned |  |
 | Không | Cursor | [9342:257073](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=9342-257073) | Không | Chưa | Chưa | Chưa | Planned |  |
 | Không | Brand icon | [17022:12609](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17022-12609) | Không | Chưa | Chưa | Chưa | Planned |  |
-| Không | File type icon | [4916:411695](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=4916-411695) | Không | Chưa | Chưa | Chưa | Planned |  |
+| Không | File type icon | [4916:411695](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=4916-411695) | registry/healing/ui/file-type-icon.tsx | Có ([bảng](mapping/file-type-icon.md)) | Có | Có | Aligned |  |
 | Không | Folder icon | [7585:9240](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=7585-9240) | Không | Chưa | Chưa | Chưa | Planned |  |
 | Không | Star icon | [1232:9](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1232-9) | Không | Chưa | Chưa | Chưa | Planned |  |
 | Không | Emoji | [1244:296](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1244-296) | Không | Chưa | Chưa | Chưa | Planned |  |
@@ -208,7 +208,7 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 |---|---|---|---|---|---|---|---|---|
 | 7 | Color picker | [12423:52680](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=12423-52680) | registry/healing/ui/color-picker.tsx | Xong ([bảng](mapping/color-picker.md)) | Xong (CS-113: dòng Code) | Xong | Stable | Mới có type solid-color (không tab); Figma CS-113; trang so https://claude.ai/artifact/71eDw59hcWRTYHnj9LJsvY |
 | 7 | Color picker dropdown | [12424:15898](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=12424-15898) | registry/healing/ui/color-picker-popover.tsx (ColorPickerPopover) | Có | Có | Có | Stable |  |
-| 7 | Color picker modal | [12427:142023](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=12427-142023) | registry/healing/ui/color-picker-modal.tsx | Chưa | Chưa | Chưa | Planned | Chờ type palette-picker (ô 20 sát nhau dưới WCAG 2.5.8, cần Figma đổi) |
+| 7 | Color picker modal | [12427:142023](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=12427-142023) | registry/healing/ui/color-picker-modal.tsx (ColorPickerModal) | Có | Có | Có | Aligned |  |
 | 7 | Color swatch | [12423:52815](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=12423-52815) | registry/healing/ui/color-picker.tsx | Xong ([bảng](mapping/color-picker.md)) | Xong (CS-113: dòng Code) | Xong | Stable | `ColorSwatch` trong color-picker.tsx; Figma CS-113; trang so https://claude.ai/artifact/7ubBgnqPEJ8TKeCij3V7uF |
 | 7 | Color swatch group | [18862:8404](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18862-8404) | registry/healing/ui/color-swatch-group.tsx | Xong ([bảng](mapping/color-swatch-group.md)) | Xong (CS-141: dòng Code, Từ khoá) | Xong | Stable | `ColorSwatchGroup` (size, label, hint, invalid, value), `ColorSwatchGroupItem` (value, color, name) |
 
@@ -224,11 +224,11 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
-| 7 | Rich text editor | [9292:559325](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=9292-559325) | registry/healing/ui/rich-text-editor.tsx | Chưa | Chưa | Chưa | Planned | Đổi tên từ Text editor (CS-033) |
+| 7 | Rich text editor | [9292:559325](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=9292-559325) | registry/healing/ui/rich-text-editor.tsx | Có ([bảng](mapping/rich-text-editor.md)) | Xong | Có | Aligned | Đổi tên từ Text editor (CS-033). Tiptap 3 |
 | 7 | Toolbar | không có set riêng | registry/healing/ui/toolbar.tsx | Xong ([bảng](mapping/toolbar.md)) | Xong (CS-101: dòng Code ở hai set Rich text editor toolbar) | Xong | Stable | Khung chung của Rich text editor toolbar, floating toolbar, Bulk action bar (APG Toolbar); trang so https://claude.ai/artifact/LR9tMKw73ALbKu8U8S75j9 |
-| 7 | Rich text editor toolbar | [9291:557668](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=9291-557668) | registry/healing/ui/rich-text-editor-toolbar.tsx | Chưa | Xong (CS-101: dòng Code) | Chưa | Planned | Đổi tên từ Text editor toolbar (CS-033). Khung là Toolbar variant plain; làm cùng Rich text editor |
-| 7 | Rich text editor floating toolbar | [9291:557669](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=9291-557669) | registry/healing/ui/rich-text-editor-floating-toolbar.tsx | Chưa | Xong (CS-101: dòng Code) | Chưa | Planned | Đổi tên từ Text editor floating toolbar (CS-033). Khung là Toolbar variant floating; làm cùng Rich text editor |
-| 7 | Rich text editor icon | [9291:551743](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=9291-551743) | registry/healing/ui/rich-text-editor-icon.tsx | Chưa | Chưa | Chưa | Planned | Đổi tên từ Text editor icon (CS-033) |
+| 7 | Rich text editor toolbar | [9291:557668](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=9291-557668) | registry/healing/ui/rich-text-editor.tsx | Có ([bảng](mapping/rich-text-editor.md)) | Xong | Có | Aligned | Trong RichTextEditor (toolbar fixed) |
+| 7 | Rich text editor floating toolbar | [9291:557669](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=9291-557669) | registry/healing/ui/rich-text-editor.tsx | Có ([bảng](mapping/rich-text-editor.md)) | Xong | Có | Aligned | Trong RichTextEditor (toolbar floating) |
+| 7 | Rich text editor icon | [9291:551743](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=9291-551743) | registry/healing/ui/rich-text-editor.tsx | Có ([bảng](mapping/rich-text-editor.md)) | Xong | Có | Aligned | ToolbarButton |
 
 ### Trang Tag ([3306:403749](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=3306-403749))
 
@@ -353,13 +353,14 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
-| 7 | Chart card | [17062:3959](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17062-3959) | registry/healing/ui/chart-card.tsx | Chưa | Chưa | Chưa | Planned |  |
-| 7 | Area chart | [17050:7392](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17050-7392) | registry/healing/ui/area-chart.tsx | Chưa | Chưa | Chưa | Planned |  |
-| 7 | Bar chart | [17050:9018](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17050-9018) | registry/healing/ui/bar-chart.tsx | Chưa | Chưa | Chưa | Planned |  |
-| 7 | Combo chart | [17050:9987](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17050-9987) | registry/healing/ui/combo-chart.tsx | Chưa | Chưa | Chưa | Planned |  |
-| 7 | Line chart | [17050:7631](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17050-7631) | registry/healing/ui/line-chart.tsx | Chưa | Chưa | Chưa | Planned |  |
-| 7 | Donut chart | [1084:114](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1084-114) | registry/healing/ui/donut-chart.tsx | Chưa | Chưa | Chưa | Planned |  |
-| 7 | Spark chart | [17053:2788](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17053-2788) | registry/healing/ui/spark-chart.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Chart | [1050:146949](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1050-146949) | registry/healing/ui/chart.tsx | Có ([bảng](mapping/chart.md)) | Chưa | Có | Aligned | Cả trang; khung chung ChartContainer, ChartTooltip, ChartLegend |
+| 7 | Chart card | [17062:3959](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17062-3959) | registry/healing/ui/chart-card.tsx | Có ([bảng](mapping/chart.md)) | Chưa | Có | Aligned | trang docs Chart |
+| 7 | Area chart | [17050:7392](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17050-7392) | registry/healing/ui/cartesian-chart.tsx | Có ([bảng](mapping/chart.md)) | Chưa | Có | Aligned | trang docs Chart |
+| 7 | Bar chart | [17050:9018](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17050-9018) | registry/healing/ui/cartesian-chart.tsx | Có ([bảng](mapping/chart.md)) | Chưa | Có | Aligned | trang docs Chart |
+| 7 | Combo chart | [17050:9987](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17050-9987) | registry/healing/ui/cartesian-chart.tsx | Có ([bảng](mapping/chart.md)) | Chưa | Có | Aligned | trang docs Chart |
+| 7 | Line chart | [17050:7631](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17050-7631) | registry/healing/ui/cartesian-chart.tsx | Có ([bảng](mapping/chart.md)) | Chưa | Có | Aligned | trang docs Chart |
+| 7 | Donut chart | [1084:114](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1084-114) | registry/healing/ui/donut-chart.tsx | Có ([bảng](mapping/chart.md)) | Chưa | Có | Aligned | trang docs Chart |
+| 7 | Spark chart | [17053:2788](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17053-2788) | registry/healing/ui/spark-chart.tsx | Có ([bảng](mapping/chart.md)) | Chưa | Có | Aligned | trang docs Chart |
 | 7 | Scatter chart | [17064:3378](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17064-3378) | registry/healing/ui/scatter-chart.tsx | Chưa | Chưa | Chưa | Planned |  |
 | 7 | Heatmap | [17065:3162](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17065-3162) | registry/healing/ui/heatmap.tsx | Chưa | Chưa | Chưa | Planned |  |
 | 7 | Funnel chart | [17065:3240](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17065-3240) | registry/healing/ui/funnel-chart.tsx | Chưa | Chưa | Chưa | Planned |  |
@@ -373,9 +374,9 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 | 7 | Map chart | [17076:2905](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17076-2905) | registry/healing/ui/map-chart.tsx | Chưa | Chưa | Chưa | Planned |  |
 | 7 | Activity gauge | [1078:155](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1078-155) | registry/healing/ui/activity-gauge.tsx | Chưa | Chưa | Chưa | Planned |  |
 | 7 | Radar chart | [1084:7362](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1084-7362) | registry/healing/ui/radar-chart.tsx | Chưa | Chưa | Chưa | Planned |  |
-| 7 | Chart marker | [8100:193259](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=8100-193259) | registry/healing/ui/chart-marker.tsx | Chưa | Chưa | Chưa | Planned |  |
-| 7 | Legend item | [17045:2553](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17045-2553) | registry/healing/ui/legend-item.tsx | Chưa | Chưa | Chưa | Planned |  |
-| 7 | Chart legend | [17046:2652](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17046-2652) | registry/healing/ui/chart-legend.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Chart marker | [8100:193259](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=8100-193259) | registry/healing/ui/chart.tsx | Có ([bảng](mapping/chart.md)) | Chưa | Có | Aligned | trang docs Chart |
+| 7 | Legend item | [17045:2553](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17045-2553) | registry/healing/ui/chart.tsx | Có ([bảng](mapping/chart.md)) | Chưa | Có | Aligned | trang docs Chart |
+| 7 | Chart legend | [17046:2652](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17046-2652) | registry/healing/ui/chart.tsx | Có ([bảng](mapping/chart.md)) | Chưa | Có | Aligned | trang docs Chart |
 
 ### Trang Bar list ([17055:98](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17055-98))
 
@@ -574,6 +575,7 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 | 6 | Direction provider | không có | registry/healing/ui/direction.tsx | Xong ([bảng](mapping/direction-provider.md)) | Không cần (Figma không có set) | Xong | Stable | Hành vi, không có hình (bảng mapping); kiểm bằng test hành vi |
 | 6 | Marker | không có | registry/healing/ui/marker.tsx | Xong ([bảng](mapping/marker.md)) | Không cần (Figma không có set) | Xong | Stable | Không có hình (bảng mapping): như shadcn, màu cỡ theo token; kiểm bằng test hành vi |
 | 6 | Message scroller | không có | registry/healing/ui/message-scroller.tsx | Có ([bảng](mapping/message-scroller.md)) | Không cần (Figma không có set) | Có | Aligned | Không có hình (bảng mapping); tự dựng không thêm @shadcn/react; chưa có theo dõi tin đã xem |
+| 8 | Audio player | không có | registry/healing/ui/audio-player.tsx | Có ([bảng](mapping/audio-player.md)) | Không cần (Figma chỉ có Audio waveform) | Có | Aligned | Figma có dạng sóng Audio waveform 15448:12426 (dòng riêng ở Trang Audio) |
 | 6 | Hover card | không có | registry/healing/ui/hover-card.tsx | Xong ([bảng](mapping/hover-card.md)) | Không cần (Figma không có set) | Xong | Aligned | Khung dùng hình Popover; đề xuất Figma thêm set khi có thiết kế thẻ hồ sơ |
 
 ### Trang Page header ([185:2718](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=185-2718))
@@ -623,7 +625,7 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
-| 8 | Audio waveform | [15448:12426](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=15448-12426) | registry/healing/ui/audio-waveform.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 8 | Audio waveform | [15448:12426](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=15448-12426) | registry/healing/ui/audio-player.tsx (AudioWaveform) | Có ([bảng](mapping/audio-player.md)) | Có | Có | Aligned | |
 
 ### Trang Aspect ratio ([15237:8459](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=15237-8459)) (page đổi tên từ Image ratio, CS-034)
 

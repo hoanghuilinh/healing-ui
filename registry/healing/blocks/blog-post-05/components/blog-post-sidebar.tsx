@@ -472,7 +472,7 @@ export function BlogPostSidebar({
   category = "Leadership",
   categoryHref = "#leadership",
   readTime = "8 min read",
-  title = "Bill Walsh leadership lessons",
+  title = "Leadership lessons from sports",
   description = "Like to know the secrets of turning a struggling team into a winning one? Here are the lessons that made the difference.",
   authorName = "Alec Whitten",
   date = "17 Jan 2027",

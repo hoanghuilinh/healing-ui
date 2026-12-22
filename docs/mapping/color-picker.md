@@ -13,7 +13,8 @@ Claude tự duyệt theo A13 (17/12/2026). Nguồn: Figma Color picker 12423:526
 | Ant `presets` | Saved styles: tiêu đề Saved, Link Add, Color swatch 20 | `swatches`, `swatchesAction` | Radio group, ô chọn có vòng fg-primary 2 (Figma Selected ring) |
 | (không có) | showTabs (Solid, Gradient, Image) | chưa làm | |
 | (không có) | type minimal-picker | `variant="minimal"` | Thêm 17/12/2026 (A13): rộng 312, đệm 16, không vùng màu, ô HEX có chấm màu |
-| (không có) | type palette-picker, gradient-stops, image-upload, *-swatches, sliders | chưa làm | palette-picker: ô 20 px sát nhau dưới mức 24 × 24 (WCAG 2.5.8), cần Figma đổi trước; gradient, image cần thiết kế API riêng |
+| (không có) | type palette-picker | `variant="palette"` | Thêm 22/12/2026 (A13): rộng 380, lưới 17 × 11 ô 20; WCAG 2.5.8 đạt nhờ ngoại lệ Equivalent (ô mã màu ngay dưới). Ô chọn thêm viền tối 1 ngoài vòng trắng để thấy trên ô sáng |
+| (không có) | type gradient-stops, image-upload, *-swatches, sliders | chưa làm | gradient, image cần thiết kế API riêng |
 | (không có) | Color swatch | `ColorSwatch` | Ô cờ khi trong suốt, viền trong alpha-black-10 |
 
 ## Lên Stable (17/12/2026)
@@ -43,4 +44,4 @@ Claude tự duyệt theo A13. Figma Color picker dropdown 12424:15898 thành `Co
 | Close button trong Color picker | không có | Figma đặt trên hàng tab mà code chưa có tab; Esc, bấm ra ngoài, bấm lại nút mở để đóng, focus trả về nút mở |
 | showPercentageInput | `alpha` | Như ColorPicker |
 
-Color picker modal 12427:142023 chưa làm: Figma dùng type palette-picker (chưa làm, xem dòng palette-picker ở trên).
+Color picker modal 12427:142023: `ColorPickerModal` (file `color-picker-modal`, 22/12/2026, A13), ColorPicker palette trong hộp thoại giữa màn hình; mở thì focus ô đang chọn.

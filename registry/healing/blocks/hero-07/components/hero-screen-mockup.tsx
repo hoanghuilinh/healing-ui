@@ -21,8 +21,8 @@ import { ScreenMockup, ScreenPlain } from "./screen-mockup"
 //   phẳng 768, 06 laptop 1216, 08 khung bo 1024 cắt ở 512. 02 và 04 có dải logo "Trusted by 4,000+ companies" dưới chữ; ở mobile
 //   dải logo thành một khối riêng căn giữa dưới hình (Figma Social proof section full-width).
 // Dưới 1024: chữ căn giữa, đệm 64, lề 16, hình 343 (màn hình phẳng 342, 05 là khung điện thoại 293 cắt ở 360).
-// Nền họa tiết (Background pattern) vẽ gần đúng bằng CSS, mờ dần từ trên xuống: grid (ô 96 hoặc 64), grid-dot (chấm 24),
-// grid-check (ô vuông xen kẽ 96), tech-grid (chấm dày 8). Màn hình mẫu là dashboard dựng bằng HTML; thay bằng ảnh thật khi dùng.
+// Nền họa tiết (Background pattern) vẽ bằng CSS, mờ dần từ trên xuống: grid (ô 96 hoặc 80), grid-dot (chấm 3 cách 23),
+// grid-check (lưới 96, ô tô rải rác), tech-grid (chấm 6 cách 12). Màn hình mẫu là dashboard dựng bằng HTML; thay bằng ảnh thật khi dùng.
 
 export type HeroScreenMockupType =
   | "screen-mockup-01"
