@@ -2,6 +2,10 @@
 
 Thay đổi của component phát hành qua registry `@healing` (cài bằng `npx shadcn add @healing/<tên>`). Component Stable: mọi thay đổi sau đều ghi ở đây (docs/components-plan.md F3).
 
+## 22/12/2026
+
+- **Combobox**: ở kiểu chọn nhiều (`multiple`), Esc khi danh sách đã đóng không còn xoá mọi lựa chọn (mặc định của Base UI). Ô trống thì Esc đi ra ngoài: trong Dialog, Esc lần đầu đóng danh sách, lần sau đóng hộp thoại. API không đổi.
+
 ## 21/12/2026
 
 - **Blocks**: `pricing-20`: bảng so sánh có thanh trượt số người dùng (Figma Pricing page header type large-table-02), cột gói nổi bật viền brand.
