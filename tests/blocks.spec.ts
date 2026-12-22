@@ -1,6 +1,7 @@
 import { expect, test, type Page } from "@playwright/test"
 
 import { BLOCK_GROUPS, BLOCKS } from "../src/lib/blocks"
+import { openPanel } from "./open-panel"
 
 // Blocks: mục lục /blocks, trang nhóm /blocks/<nhóm> (khung xem: đổi bề ngang, tab Mã) và block log-in-01 ở trang riêng /view/log-in-01.
 
@@ -48,11 +49,11 @@ test("blocks: khung xem đổi bề ngang iframe, tab Mã hiện mã từng file
 
   await viewer.getByRole("tab", { name: "Mã" }).click()
   await expect(
-    viewer.getByRole("tabpanel").locator("pre").first()
+    openPanel(viewer).locator("pre").first()
   ).toContainText("export default function Page()")
   await viewer.getByRole("button", { name: "components/auth-form.tsx" }).click()
   await expect(
-    viewer.getByRole("tabpanel").locator("pre").first()
+    openPanel(viewer).locator("pre").first()
   ).toContainText("export function AuthForm")
   await expect(
     viewer.getByText("shadcn@latest add @healing/log-in-01")
@@ -1209,7 +1210,7 @@ test("block pricing-02: số đo Figma, thẻ gói 604 x 572, nút chuyển Annu
   expect(Math.round((await sec.boundingBox())!.height)).toBe(1110)
   const tabs = sec.getByRole("tablist", { name: "Billing period" })
   expect((await tabs.boundingBox())!.height).toBe(52)
-  const panel = sec.getByRole("tabpanel")
+  const panel = openPanel(sec)
   const card = panel
     .getByRole("listitem")
     .filter({ has: page.getByRole("heading", { name: "Basic plan" }) })
@@ -1226,8 +1227,7 @@ test("block pricing-02: số đo Figma, thẻ gói 604 x 572, nút chuyển Annu
     sec.getByRole("tab", { name: "Annual billing" })
   ).toHaveAttribute("aria-selected", "true")
   await expect(
-    sec
-      .getByRole("tabpanel")
+    openPanel(sec)
       .getByRole("listitem")
       .filter({ has: page.getByRole("heading", { name: "Basic plan" }) })
   ).toContainText("$8per month")
@@ -1272,7 +1272,7 @@ test("block pricing-03: số đo Figma, bảng so sánh 3 gói, tooltip help, mo
     "People who can sign in"
   )
   await sec.getByRole("tab", { name: "Annual billing" }).click()
-  await expect(sec.getByRole("tabpanel").getByRole("table")).toContainText(
+  await expect(openPanel(sec).getByRole("table")).toContainText(
     "$32"
   )
   await page.setViewportSize({ width: 393, height: 852 })
@@ -1518,7 +1518,7 @@ test("block blog-03: số đo Figma, bài nổi bật chữ phủ desktop, mobil
     )
   ).toBe(1040)
   await root.getByRole("tab", { name: "Product" }).click()
-  await expect(root.getByRole("tabpanel").getByRole("article")).toHaveCount(3)
+  await expect(openPanel(root).getByRole("article")).toHaveCount(3)
   await page.setViewportSize({ width: 393, height: 852 })
   await page.goto("/view/blog-03")
   // Figma mobile 3456: Tabs line lg mobile cao 36 trong Figma, code 40 (lệch 4).
@@ -1557,14 +1557,14 @@ test("block blog-04: số đo Figma, thanh bên Tabs dọc lọc chủ đề, t�
     root.getByRole("link", { name: /^Read post.*UX review presentations/ })
   ).toBeVisible()
   await root.getByRole("tab", { name: "Leadership" }).click()
-  await expect(root.getByRole("tabpanel").getByRole("article")).toHaveCount(1)
+  await expect(openPanel(root).getByRole("article")).toHaveCount(1)
   await root.getByRole("tab", { name: "Management" }).click()
   await expect(root.getByText("No posts in this category yet.")).toBeVisible()
   await root.getByRole("tab", { name: "View all" }).click()
   await page
     .getByRole("searchbox", { name: "Search posts" })
     .fill("wireframing")
-  await expect(root.getByRole("tabpanel").getByRole("article")).toHaveCount(1)
+  await expect(openPanel(root).getByRole("article")).toHaveCount(1)
   await page.setViewportSize({ width: 393, height: 852 })
   await page.goto("/view/blog-04")
   expect(Math.round((await root.boundingBox())!.height)).toBe(3546)
@@ -1624,7 +1624,7 @@ test("block blog-06: số đo Figma, thẻ ngang hai cột, mobile Select thay T
     604, 213, 736,
   ])
   await root.getByRole("tab", { name: "Customer Success" }).click()
-  await expect(root.getByRole("tabpanel").getByRole("article")).toHaveCount(1)
+  await expect(openPanel(root).getByRole("article")).toHaveCount(1)
   await page.setViewportSize({ width: 393, height: 852 })
   await page.goto("/view/blog-06")
   // Figma mobile 3142: mô tả mobile của Figma là đoạn khác dài 5 dòng; code giữ một mô tả (3 dòng), lệch 56.
@@ -1635,7 +1635,7 @@ test("block blog-06: số đo Figma, thẻ ngang hai cột, mobile Select thay T
   await root.getByRole("combobox", { name: "Categories" }).click()
   await page.getByRole("option", { name: "Design" }).click()
   await expect(
-    root.getByRole("tabpanel").getByRole("article").filter({ visible: true })
+    openPanel(root).getByRole("article").filter({ visible: true })
   ).toHaveCount(3)
 })
 
@@ -1709,7 +1709,7 @@ test("block blog-09: số đo Figma, thẻ lớn hai cột, Tabs pill-gray, mobi
     604, 543,
   ])
   await root.getByRole("tab", { name: "Design" }).click()
-  await expect(root.getByRole("tabpanel").getByRole("article")).toHaveCount(3)
+  await expect(openPanel(root).getByRole("article")).toHaveCount(3)
   await page.setViewportSize({ width: 393, height: 852 })
   await page.goto("/view/blog-09")
   expect(Math.round((await root.boundingBox())!.height)).toBe(3314)
@@ -1719,7 +1719,7 @@ test("block blog-09: số đo Figma, thẻ lớn hai cột, Tabs pill-gray, mobi
   await root.getByRole("combobox", { name: "Categories" }).click()
   await page.getByRole("option", { name: "Product" }).click()
   await expect(
-    root.getByRole("tabpanel").getByRole("article").filter({ visible: true })
+    openPanel(root).getByRole("article").filter({ visible: true })
   ).toHaveCount(3)
 })
 
@@ -1759,22 +1759,22 @@ test("block blog-12: số đo Figma, bài nổi bật, tìm kiếm và Tabs dọ
   expect([Math.round(featured.width), Math.round(featured.height)]).toEqual([
     1240, 734,
   ])
-  await expect(root.getByRole("tabpanel").getByRole("article")).toHaveCount(8)
+  await expect(openPanel(root).getByRole("article")).toHaveCount(8)
   await root.getByRole("tab", { name: "Leadership" }).click()
-  await expect(root.getByRole("tabpanel").getByRole("article")).toHaveCount(1)
+  await expect(openPanel(root).getByRole("article")).toHaveCount(1)
   await root.getByRole("tab", { name: "View all" }).click()
   await root
     .getByRole("searchbox", { name: "Search posts" })
     .fill("wireframing")
-  await expect(root.getByRole("tabpanel").getByRole("article")).toHaveCount(1)
+  await expect(openPanel(root).getByRole("article")).toHaveCount(1)
   await root.getByRole("tab", { name: "Leadership" }).click()
   // Đang đổi tab thì tab cũ còn trong DOM một lát.
-  await expect(root.getByRole("tabpanel")).toHaveCount(1)
-  await expect(root.getByRole("tabpanel")).toContainText("No posts match your search.")
+  await expect(openPanel(root)).toHaveCount(1)
+  await expect(openPanel(root)).toContainText("No posts match your search.")
   await page.setViewportSize({ width: 393, height: 852 })
   await page.goto("/view/blog-12")
   await expect(
-    root.getByRole("tabpanel").getByRole("article").filter({ visible: true })
+    openPanel(root).getByRole("article").filter({ visible: true })
   ).toHaveCount(5)
   // Figma mobile 3768: instance Tabs dọc ghi đè khe 4, component gốc 8 (FIGMA_FEEDBACK #93).
   expect(Math.round((await root.boundingBox())!.height)).toBe(3792)
@@ -2237,7 +2237,7 @@ test("block blog-post-04: Tabs đổi giữa toàn văn và tóm tắt", async (
   const summary = page.getByRole("tab", { name: "Summary" })
   await summary.click()
   await expect(summary).toHaveAttribute("aria-selected", "true")
-  await expect(page.getByRole("tabpanel")).toContainText(
+  await expect(openPanel(page)).toContainText(
     "We never sell your personal data"
   )
 })
@@ -3463,7 +3463,7 @@ for (const [name, label, desk, mob] of [
     )
     await expect(tabs.nth(1)).toBeFocused()
     await expect(tabs.nth(1)).toHaveAttribute("aria-selected", "true")
-    await expect(sec.getByRole("tabpanel")).toHaveAccessibleName(/Sydney/)
+    await expect(openPanel(sec)).toHaveAccessibleName(/Sydney/)
     await expect(
       sec.getByRole("img", { name: "Map showing our store in Sydney" })
     ).toBeVisible()
@@ -4124,7 +4124,7 @@ test("block features-27: tab tính năng chọn bằng phím mũi tên, vạch b
   const border = (i: number) =>
     tabs.nth(i).evaluate((e) => getComputedStyle(e).borderTopColor)
   expect(await border(1)).not.toBe(await border(0))
-  await expect(page.getByRole("tabpanel")).toHaveCount(1)
+  await expect(openPanel(page)).toHaveCount(1)
   expect(Math.round((await tabs.nth(0).boundingBox())!.height)).toBe(128)
 })
 

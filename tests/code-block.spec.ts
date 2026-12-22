@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test"
+import { openPanel } from "./open-panel"
 
 // Code block (docs/mapping/code-block.md): số dòng aria-hidden, bo góc theo Figma, tô cú pháp, nút chép báo
 // trạng thái, tab đổi mã, thu gọn có aria-expanded.
@@ -38,7 +39,7 @@ test("code block: tab và thu gọn", async ({ page }) => {
   await tabs.getByRole("tab", { name: "pnpm", exact: true }).focus()
   await page.keyboard.press("ArrowRight")
   await expect(tabs.getByRole("tab", { name: "npm", exact: true })).toHaveAttribute("aria-selected", "true")
-  await expect(page.locator("[data-slot=code-block-tabs]").getByRole("tabpanel")).toContainText("npx shadcn@latest add @healing/code-block")
+  await expect(openPanel(page.locator("[data-slot=code-block-tabs]"))).toContainText("npx shadcn@latest add @healing/code-block")
 
   const more = page.getByRole("button", { name: "Xem thêm" })
   await expect(more).toHaveAttribute("aria-expanded", "false")

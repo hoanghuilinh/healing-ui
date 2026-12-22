@@ -4,6 +4,7 @@ import { join } from "node:path"
 import { expect, test } from "@playwright/test"
 
 import { TEMPLATE_SECTIONS } from "../src/components/ComponentDoc"
+import { openPanel } from "./open-panel"
 
 // Mọi trang component dựng bằng template ComponentDoc (CLAUDE.md A12):
 // đủ mục bắt buộc, đúng thứ tự, mục lục bên phải khớp các mục trên trang.
@@ -64,19 +65,19 @@ test("PackageCommand: tab pnpm, npm, yarn, bun", async ({ page }) => {
   await expect(lists.first()).toBeVisible()
   const n = await lists.count()
   expect(n).toBeGreaterThan(1)
-  await expect(page.getByRole("tabpanel").first()).toContainText("pnpm dlx shadcn@latest init")
+  await expect(openPanel(page).first()).toContainText("pnpm dlx shadcn@latest init")
   await lists.first().getByRole("tab", { name: "npm", exact: true }).click()
   for (let i = 0; i < n; i++) {
     await expect(lists.nth(i).getByRole("tab", { name: "npm", exact: true })).toHaveAttribute("aria-selected", "true")
   }
-  await expect(page.getByRole("tabpanel").first()).toContainText("npx shadcn@latest init")
-  await expect(page.getByRole("tabpanel").filter({ hasText: "@healing-icons/react" })).toContainText("npm install @healing-icons/react")
+  await expect(openPanel(page).first()).toContainText("npx shadcn@latest init")
+  await expect(openPanel(page).filter({ hasText: "@healing-icons/react" })).toContainText("npm install @healing-icons/react")
   // Phím mũi tên chuyển tab (Base UI Tabs).
   await lists.first().getByRole("tab", { name: "npm", exact: true }).focus()
   await page.keyboard.press("ArrowRight")
   await expect(lists.first().getByRole("tab", { name: "yarn" })).toBeFocused()
   await page.reload()
-  await expect(page.getByRole("tabpanel").first()).toContainText("npx shadcn@latest init")
+  await expect(openPanel(page).first()).toContainText("npx shadcn@latest init")
   await page.evaluate(() => localStorage.removeItem("hui:pm"))
 })
 
