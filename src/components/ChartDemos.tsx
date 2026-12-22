@@ -6,12 +6,11 @@ import { DotsVerticalIcon } from "@healing-icons/react"
 import { ButtonUtility } from "@/registry/healing/ui/button-utility"
 import {
   AreaChart,
-  BarChart,
-  ComboChart,
-  LineChart,
   type AreaChartProps,
-  type BarChartProps,
-} from "@/registry/healing/ui/cartesian-chart"
+} from "@/registry/healing/ui/area-chart"
+import { BarChart, type BarChartProps } from "@/registry/healing/ui/bar-chart"
+import { ComboChart } from "@/registry/healing/ui/combo-chart"
+import { LineChart } from "@/registry/healing/ui/line-chart"
 import type { ChartConfig } from "@/registry/healing/ui/chart"
 import {
   ChartCard,
