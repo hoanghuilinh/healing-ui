@@ -14,6 +14,8 @@ import {
   ShortcutExample,
   SizesExample,
   StatesExample,
+  TriggerExample,
+  TriggerRenderExample,
 } from "./examples"
 
 export const metadata: Metadata = { title: "Combobox" }
@@ -32,9 +34,15 @@ const INPUT_PROPS = [
   ["placeholder", "chữ khi trống, text-placeholder", "không có"],
   ["icon", "icon đầu ô; null để bỏ", "kính lúp"],
   ["shortcut", "phím tắt cuối ô (Kbd), ẩn khi đang gõ; nơi dùng tự bắt phím", "không có"],
-  ["showClear, clearLabel", "nút X xoá giá trị", "false, \"Clear\""],
-  ["showTrigger, triggerLabel", "nút mũi tên mở danh sách", "false, \"Open list\""],
+  ["showClear, clearLabel", "nút X xoá giá trị (ô gõ nằm ngoài bảng)", "false, \"Clear\""],
+  ["showTrigger, triggerLabel", "nút mũi tên mở danh sách (ô gõ nằm ngoài bảng)", "false, \"Open list\""],
   ["disabled, aria-invalid", "khoá; lỗi (Field invalid cũng làm ô lỗi)", "false"],
+] as const
+const TRIGGER_PROPS = [
+  ["ComboboxTrigger", "ô bấm mở bảng có ô tìm; cùng cỡ, viền, lỗi như Select. render: dùng hình của Button, Chip thay cho ô", "không có"],
+  ["ComboboxValue placeholder", "chữ khi chưa chọn, text-placeholder", "không có"],
+  ["ComboboxValue max", "chọn nhiều: số nhãn hiện ra, phần còn lại gộp thành +2; trình đọc vẫn đọc đủ", "hiện tất cả"],
+  ["ComboboxFooter", "chân bảng có vạch trên, hai nút đứng hai mép (Huỷ, Áp dụng)", "không có"],
 ] as const
 const CHIPS_PROPS = [
   ["ComboboxChips", "khung chọn nhiều, cùng viền và focus như ô; icon (mặc định kính lúp), shortcut (phím tắt cuối khung, ẩn khi đang gõ), disabled", "không có"],
@@ -44,18 +52,19 @@ const CHIPS_PROPS = [
 ] as const
 const CONTENT_PROPS = [
   ["side, align", "cạnh và canh của danh sách so với khung ô", "bottom, start"],
-  ["sideOffset", "khoảng cách tới ô (px), theo Figma", "6"],
+  ["sideOffset", "khoảng cách tới ô (px), theo Figma", "6; có ComboboxTrigger thì 4"],
   ["anchor", "phần tử neo khác (mặc định cả khung ô hoặc khung chip)", "khung ô"],
 ] as const
 const ITEM_PROPS = [
   ["value", "giá trị của dòng", "bắt buộc"],
   ["description", "chữ phụ text-tertiary sau nhãn (Figma showDescription)", "không có"],
+  ["indicator", "check (dấu check bên phải) · checkbox (ô tick bên trái, cho chọn nhiều)", "check"],
   ["disabled", "khoá dòng, mờ 50%", "false"],
   ["children", "nhãn; icon, Avatar đặt trước chữ", "không có"],
 ] as const
 const PART_PROPS = [
   ["ComboboxList", "vùng cuộn; children là hàm (item, index) khi có items", "không có"],
-  ["ComboboxEmpty", "dòng báo không có kết quả, chỉ hiện khi lọc ra rỗng", "không có"],
+  ["ComboboxEmpty", "dòng báo không có kết quả, chỉ hiện khi lọc ra rỗng; đặt EmptyState size=\"xs\" vào trong để có icon, nút", "không có"],
   ["ComboboxGroup, ComboboxLabel, ComboboxCollection, ComboboxSeparator", "nhóm có tên với items dạng nhóm", "không có"],
 ] as const
 
@@ -85,14 +94,18 @@ const COMPOSITION = `Combobox (size, items, multiple, value, onValueChange)
 │   ├── ComboboxValue
 │   │   └── ComboboxChip (avatar, removeLabel)
 │   └── ComboboxChipsInput
+│   hoặc ComboboxTrigger (ô bấm; ComboboxInput chuyển vào ComboboxContent)
+│   └── ComboboxValue (placeholder, max)
 └── ComboboxContent
+    ├── ComboboxInput (chỉ khi có ComboboxTrigger)
     ├── ComboboxEmpty
-    └── ComboboxList
-        ├── ComboboxItem (value, description)
-        └── ComboboxGroup
-            ├── ComboboxLabel
-            ├── ComboboxCollection
-            └── ComboboxSeparator`
+    ├── ComboboxList
+    │   ├── ComboboxItem (value, description, indicator)
+    │   └── ComboboxGroup
+    │       ├── ComboboxLabel
+    │       ├── ComboboxCollection
+    │       └── ComboboxSeparator
+    └── ComboboxFooter`
 
 const COMPARE: readonly ComparisonItem[] = [
   ["combobox", "danh sách dài, cần gõ để tìm rồi chọn (người, thành phố, quốc gia)."],
@@ -111,6 +124,7 @@ export default function ComboboxPage() {
         <p>
           Ô gõ để lọc danh sách gợi ý rồi chọn. Ô giống Input (4 cỡ, kính lúp đầu ô, phím tắt cuối ô, lỗi, khoá); danh sách
           mở ngay dưới, rộng bằng ô. Chọn nhiều với <code>multiple</code>: giá trị thành chip có nút X, Backspace xoá chip cuối.
+          Chỗ hẹp như thanh lọc: dùng <code>ComboboxTrigger</code>, ô bấm như Select, ô tìm nằm trong bảng.
         </p>
       }
       usage={CODE}
@@ -120,6 +134,8 @@ export default function ComboboxPage() {
           <li>Base UI Combobox theo APG Combobox: ô có role combobox, aria-expanded, aria-controls tới listbox; dòng đang trỏ báo qua aria-activedescendant nên focus vẫn ở ô.</li>
           <li>Bàn phím: gõ để lọc; ↓ mở và đi xuống, ↑ đi lên; Enter chọn; Esc đóng (lần nữa xoá chữ); Home, End trong ô vẫn là di chuyển con trỏ chữ.</li>
           <li>Chọn nhiều: Esc không bao giờ xoá lựa chọn, chỉ đóng danh sách và xoá chữ đang gõ; Backspace ở ô trống xoá chip cuối; ← từ đầu ô đi vào các chip, Delete hoặc Backspace xoá chip đang focus. Nút X của chip có tên &ldquo;Remove &lt;nhãn&gt;&rdquo;.</li>
+          <li>Trỏ dòng bằng phím có thêm viền trong 2 px màu focus-ring, không chỉ đổi nền; rê chuột thì chỉ đổi nền.</li>
+          <li>ComboboxTrigger: role combobox mở hộp thoại (aria-haspopup dialog) lấy tên theo nhãn của ô bấm. Enter, Space, ↓, ↑ mở bảng, focus vào ô tìm; Enter chọn hoặc bỏ dòng đang trỏ, chọn nhiều thì bảng không đóng; Tab tới các nút chân bảng; Esc đóng và trả focus về ô bấm.</li>
           <li>Đặt trong Field: FieldLabel là tên của ô; Field invalid làm ô viền đỏ và hiện icon cảnh báo (không chỉ dựa vào màu).</li>
           <li>Phím tắt trong ô (shortcut) chỉ là chữ trang trí (aria-hidden); nơi dùng tự gắn phím và nói trong nhãn nếu cần.</li>
         </>
@@ -130,7 +146,7 @@ export default function ComboboxPage() {
           <Section level={3} id="basic" title="Cơ bản" note="items là mảng chữ; Base UI tự lọc theo chữ gõ. ComboboxEmpty hiện khi không còn dòng nào.">
             <BasicExample />
           </Section>
-          <Section level={3} id="sizes" title="Cỡ" note="size ở Combobox: ô cao 32, 36, 40, 44; icon 16 ở xs, 20 ở cỡ khác; menu như Select.">
+          <Section level={3} id="sizes" title="Cỡ" note="size ở Combobox: ô gõ và ô bấm cao 32, 36, 40, 44; icon 16 ở xs, sm, 20 ở md, lg; menu như Select.">
             <SizesExample />
           </Section>
           <Section level={3} id="shortcut" title="Phím tắt, chữ phụ, nút xoá" note="Figma showShortcut, showDescription. Giá trị là object: itemToStringLabel lấy nhãn.">
@@ -138,6 +154,12 @@ export default function ComboboxPage() {
           </Section>
           <Section level={3} id="multiple" title="Chọn nhiều" note="Figma multiple=true: ComboboxChips, ComboboxChip (Tag md có avatar), ComboboxChipsInput. Nhiều chip thì xuống dòng.">
             <MultipleExample />
+          </Section>
+          <Section level={3} id="trigger" title="Ô bấm, ô tìm trong bảng" note="Figma Multi-select: ComboboxTrigger thay ô gõ, ComboboxInput nằm trong ComboboxContent. Bên trái chọn nhiều, sửa trên bản nháp rồi mới Áp dụng (indicator checkbox, ComboboxFooter); bên phải chọn một.">
+            <TriggerExample />
+          </Section>
+          <Section level={3} id="trigger-render" title="Mở từ nút" note="render nhận Button, Chip hay phần tử khác: giữ hình phần tử đó, không thêm khung và mũi tên.">
+            <TriggerRenderExample />
           </Section>
           <Section level={3} id="dialog" title="Trong hộp thoại" note="Chọn nhiều trong Dialog: danh sách nổi trên hộp thoại; Esc đi từng bước, không làm mất người đã chọn.">
             <DialogExample />
@@ -156,6 +178,7 @@ export default function ComboboxPage() {
       api={[
         { name: "Combobox", rows: ROOT_PROPS },
         { name: "ComboboxInput", rows: INPUT_PROPS },
+        { name: "ComboboxTrigger, ComboboxValue, ComboboxFooter", rows: TRIGGER_PROPS },
         { name: "ComboboxChips, ComboboxChip, ComboboxChipsInput, ComboboxValue", rows: CHIPS_PROPS },
         { name: "ComboboxContent", rows: CONTENT_PROPS },
         { name: "ComboboxItem", rows: ITEM_PROPS },
@@ -168,6 +191,8 @@ export default function ComboboxPage() {
           <li>Không cần useComboboxAnchor: ComboboxChips là khung neo (Base UI InputGroup), danh sách tự rộng bằng khung chip.</li>
           <li>Chọn nhiều: Esc khi danh sách đã đóng giữ các lựa chọn; mặc định của Base UI (và shadcn) là xoá hết.</li>
           <li>Thêm description ở ComboboxItem, avatar và removeLabel ở ComboboxChip; menu cách ô 6 px theo Figma.</li>
+          <li>ComboboxTrigger có sẵn hình ô Select (khung, mũi tên, lỗi, khoá); shadcn để trống, tự gắn Button qua render. Truyền render thì hai bên như nhau.</li>
+          <li>Thêm ComboboxValue max, ComboboxItem indicator, ComboboxFooter; ComboboxInput đặt trong bảng tự bỏ khung riêng.</li>
         </>
       }
       shadcnMap={COMBOBOX_SHADCN_MAP}
@@ -175,6 +200,8 @@ export default function ComboboxPage() {
         <>
           <li>Nhãn, gợi ý (showLabel, showHint) là Field, FieldLabel, FieldDescription bên ngoài như Input.</li>
           <li>Figma multiple một dòng; code cho chip xuống dòng khi nhiều để không mất giá trị (đề xuất thêm vào Figma).</li>
+          <li>Set Multi-select là Combobox multiple dùng ComboboxTrigger: value, supportingText (&ldquo;+2&rdquo;) là ComboboxValue max; emptyTitle, emptyDescription, Clear search là EmptyState xs đặt trong ComboboxEmpty.</li>
+          <li>Figma ghi Space chọn dòng; ở code focus nằm trong ô tìm nên Space gõ dấu cách, Enter chọn (như APG).</li>
           <li>showCreate ghép bằng một ComboboxItem có icon plus (demo Tạo giá trị mới), không thành prop.</li>
           <li>Thêm ComboboxEmpty, nhóm, nút X, nút mũi tên (Figma chưa có), đề xuất bổ sung.</li>
           <li>Thanh cuộn (showScrollBar) là thanh cuộn mảnh của trình duyệt.</li>

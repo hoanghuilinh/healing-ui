@@ -2,20 +2,49 @@
 
 import * as React from "react"
 import { Combobox as ComboboxPrimitive } from "@base-ui/react/combobox"
-import { CheckIcon, ChevronDownIcon, MagnifierIcon, XmarkIcon } from "@healing-icons/react"
+import { CheckIcon, ChevronDownIcon, CircleWarningIcon, MagnifierIcon, XmarkIcon } from "@healing-icons/react"
 
 import { cn } from "@/registry/healing/lib/utils"
+import { checkboxVariants } from "@/registry/healing/ui/checkbox"
 import { Kbd } from "@/registry/healing/ui/kbd"
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@/registry/healing/ui/input-group"
+import { selectTriggerVariants } from "@/registry/healing/ui/select"
 
 // Combobox theo Figma Combobox 16826:15221 (multiple, size, invalid, state; showShortcut, showDescription) và
 // .Select menu item 3281:380429 (docs/mapping/combobox.md, Claude tự duyệt theo CLAUDE.md A13 ngày 17/12/2026).
 // Khung shadcn (Base UI Combobox): Root, Input (trong InputGroup), Content (Portal + Positioner + Popup), List, Item,
 // Empty, Group, Label, Separator, Chips, Chip, ChipsInput, Value. Khác shadcn: size đặt ở Combobox (ô, chip, menu cùng cỡ);
 // ô có icon kính lúp đầu và phím tắt cuối như Figma, mũi tên xuống tắt mặc định; menu tự neo vào cả khung chip.
+// Figma Multi-select 12206:577041 là cùng component: ComboboxTrigger (ô bấm như Select), ComboboxInput đặt trong
+// ComboboxContent (ô tìm đầu bảng), ComboboxItem indicator="checkbox", ComboboxFooter (Cancel, Apply).
 
 type ComboboxSize = "xs" | "sm" | "md" | "lg"
 const ComboboxSizeContext = React.createContext<ComboboxSize>("md")
+
+type ComboboxRootContextValue = {
+  /** Có ComboboxTrigger: ô gõ nằm trong bảng; bảng cách ô 4 và cao hơn để chứa ô tìm, chân bảng. */
+  hasTrigger: boolean
+  setHasTrigger: (value: boolean) => void
+  /** Dòng đang trỏ do bàn phím: hiện thêm viền focus. */
+  keyboard: boolean
+  labelOf: (value: unknown) => string
+}
+const ComboboxRootContext = React.createContext<ComboboxRootContextValue>({
+  hasTrigger: false,
+  setHasTrigger: () => {},
+  keyboard: false,
+  labelOf: String,
+})
+/** true khi đang ở trong ComboboxContent. */
+const ComboboxPopupContext = React.createContext(false)
+
+// Nhãn của một giá trị, cùng cách Base UI tìm: itemToStringLabel, value.label, rồi items có cùng value.
+function resolveLabel(value: unknown, items: unknown, itemToStringLabel?: (value: never) => string): string {
+  if (itemToStringLabel && value != null) return itemToStringLabel(value as never)
+  if (value !== null && typeof value === "object" && "label" in value) return String(value.label)
+  const flat = (Array.isArray(items) ? items : []).flatMap((item) => (Array.isArray(item?.items) ? item.items : [item]))
+  return String(flat.find((item) => item?.value === value)?.label ?? value)
+}
 
 type ComboboxProps<Value, Multiple extends boolean | undefined = false> = ComboboxPrimitive.Root.Props<Value, Multiple> & {
   /** xs · sm · md (mặc định) · lg: ô cao 32, 36, 40, 44 như Input, Select; chip Tag sm (xs, sm) hoặc md (md, lg). */
@@ -26,8 +55,21 @@ type ComboboxProps<Value, Multiple extends boolean | undefined = false> = Combob
 function Combobox<Value, Multiple extends boolean | undefined = false>({
   size = "md",
   onValueChange,
+  onItemHighlighted,
   ...props
 }: ComboboxProps<Value, Multiple>) {
+  const [hasTrigger, setHasTrigger] = React.useState(false)
+  const [keyboard, setKeyboard] = React.useState(false)
+  const { items, itemToStringLabel } = props
+  const context = React.useMemo<ComboboxRootContextValue>(
+    () => ({
+      hasTrigger,
+      setHasTrigger,
+      keyboard,
+      labelOf: (value) => resolveLabel(value, items, itemToStringLabel),
+    }),
+    [hasTrigger, keyboard, items, itemToStringLabel]
+  )
   const handleValueChange: typeof onValueChange = (value, details) => {
     // Base UI xoá mọi lựa chọn khi bấm Esc lúc danh sách đã đóng. Chọn nhiều: giữ lựa chọn, chỉ xoá chữ còn trong ô.
     if (props.multiple && details.reason === "escape-key") {
@@ -41,14 +83,106 @@ function Combobox<Value, Multiple extends boolean | undefined = false>({
   }
   return (
     <ComboboxSizeContext.Provider value={size}>
-      <ComboboxPrimitive.Root {...props} onValueChange={handleValueChange} />
+      <ComboboxRootContext.Provider value={context}>
+        <ComboboxPrimitive.Root
+          {...props}
+          onValueChange={handleValueChange}
+          onItemHighlighted={(value, details) => {
+            setKeyboard(details.reason === "keyboard")
+            onItemHighlighted?.(value, details)
+          }}
+        />
+      </ComboboxRootContext.Provider>
     </ComboboxSizeContext.Provider>
   )
 }
 
-/** Giá trị đang chọn. Trong ComboboxChips: children là hàm (value) => các ComboboxChip. */
-function ComboboxValue(props: ComboboxPrimitive.Value.Props) {
-  return <ComboboxPrimitive.Value data-slot="combobox-value" {...props} />
+type ComboboxValueProps = ComboboxPrimitive.Value.Props & {
+  /**
+   * Chọn nhiều trong ComboboxTrigger: số nhãn hiện ra, phần còn lại gộp thành "+2" (Figma supportingText).
+   * Trình đọc vẫn đọc đủ mọi nhãn. Không đặt: hiện tất cả, cách nhau dấu phẩy.
+   */
+  max?: number
+}
+
+/**
+ * Giá trị đang chọn. Trong ComboboxChips: children là hàm (value) => các ComboboxChip.
+ * Trong ComboboxTrigger: placeholder khi chưa chọn, max để gộp bớt.
+ */
+function ComboboxValue({ max, ...props }: ComboboxValueProps) {
+  const { labelOf } = React.useContext(ComboboxRootContext)
+  if (max === undefined || props.children != null) return <ComboboxPrimitive.Value {...props} />
+  return (
+    <ComboboxPrimitive.Value>
+      {(value: unknown) => {
+        const labels = (Array.isArray(value) ? value : value == null ? [] : [value]).map(labelOf)
+        if (labels.length === 0) return props.placeholder
+        const rest = labels.slice(max)
+        return (
+          <span className="flex min-w-0 items-center gap-sm">
+            <span className="truncate">{labels.slice(0, max).join(", ")}</span>
+            {rest.length > 0 ? (
+              <>
+                <span aria-hidden="true" className="shrink-0 font-normal text-tertiary">
+                  +{rest.length}
+                </span>
+                <span className="sr-only">, {rest.join(", ")}</span>
+              </>
+            ) : null}
+          </span>
+        )
+      }}
+    </ComboboxPrimitive.Value>
+  )
+}
+
+type ComboboxTriggerProps = Omit<ComboboxPrimitive.Trigger.Props, "className"> & {
+  className?: string
+}
+
+/**
+ * Ô bấm mở bảng có ô tìm bên trong (Figma Multi-select; shadcn ComboboxTrigger): cùng cỡ, viền, lỗi như Select.
+ * children thường là <ComboboxValue placeholder max />. Truyền render (Button, Chip) thì giữ nguyên hình phần tử đó.
+ * Bấm, Enter, Space, mũi tên lên xuống đều mở; focus vào ô tìm, đóng thì trả về ô bấm. Cần tên: FieldLabel hoặc aria-label.
+ */
+function ComboboxTrigger({ className, children, render, ...props }: ComboboxTriggerProps) {
+  const size = React.useContext(ComboboxSizeContext)
+  const { setHasTrigger } = React.useContext(ComboboxRootContext)
+  React.useLayoutEffect(() => {
+    setHasTrigger(true)
+    return () => setHasTrigger(false)
+  }, [setHasTrigger])
+  if (render) {
+    return (
+      <ComboboxPrimitive.Trigger data-slot="combobox-trigger" render={render} className={className} {...props}>
+        {children}
+      </ComboboxPrimitive.Trigger>
+    )
+  }
+  return (
+    <ComboboxPrimitive.Trigger
+      data-slot="combobox-trigger"
+      data-size={size}
+      className={cn(selectTriggerVariants({ size }), "group/combobox-trigger", className)}
+      {...props}
+    >
+      <span
+        data-slot="combobox-trigger-value"
+        className={cn(
+          "min-w-0 flex-1 truncate font-medium has-[>*]:flex has-[>*]:items-center has-[>*]:gap-md [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-5",
+          "group-data-placeholder/combobox-trigger:font-normal group-data-placeholder/combobox-trigger:text-placeholder"
+        )}
+      >
+        {children}
+      </span>
+      <CircleWarningIcon
+        aria-hidden="true"
+        data-slot="combobox-error-icon"
+        className="hidden size-4 shrink-0 text-fg-error-secondary group-data-invalid/combobox-trigger:block group-aria-invalid/combobox-trigger:block"
+      />
+      <ChevronDownIcon aria-hidden="true" className={cn("shrink-0 text-fg-quaternary", size === "lg" ? "size-5" : "size-4")} />
+    </ComboboxPrimitive.Trigger>
+  )
 }
 
 type ComboboxInputProps = Omit<ComboboxPrimitive.Input.Props, "size" | "className"> & {
@@ -67,9 +201,29 @@ type ComboboxInputProps = Omit<ComboboxPrimitive.Input.Props, "size" | "classNam
   triggerLabel?: string
 }
 
+// Ô tìm đầu bảng (Figma Menu header): cao 44, 44, 44, 48 gồm vạch dưới; icon 16 (xs, sm) hoặc 20; không khung riêng.
+const SEARCH: Record<ComboboxSize, string> = {
+  xs: "h-11 pr-md pl-xl text-sm [&_svg]:size-4",
+  sm: "h-11 pr-md pl-xl text-sm [&_svg]:size-4",
+  md: "h-11 px-xl text-md [&_svg]:size-5",
+  lg: "h-12 px-xl text-md [&_svg]:size-5",
+}
+
+// Bảng có ô tìm là hộp thoại (role dialog): lấy tên theo ô bấm đang mở nó, trừ khi nơi dùng đã đặt tên.
+function namePopup(node: HTMLElement | null) {
+  const popup = node?.closest("[data-slot=combobox-content]")
+  if (!popup?.id || popup.hasAttribute("aria-label") || popup.hasAttribute("aria-labelledby")) return
+  const trigger = popup.ownerDocument.querySelector(`[aria-controls="${CSS.escape(popup.id)}"]`)
+  for (const name of ["aria-labelledby", "aria-label"]) {
+    const value = trigger?.getAttribute(name)
+    if (value) return popup.setAttribute(name, value)
+  }
+}
+
 /**
  * Ô gõ: InputGroup cùng viền, focus, lỗi như Input. Lỗi: aria-invalid hoặc Field cha lỗi (icon cảnh báo tự hiện).
  * Gõ để lọc, mũi tên xuống mở danh sách, Enter chọn, Esc đóng (lần nữa xoá giá trị; chọn nhiều thì giữ lựa chọn).
+ * Đặt trong ComboboxContent (đi cùng ComboboxTrigger): thành ô tìm đầu bảng, không khung riêng; tên mặc định là placeholder.
  */
 function ComboboxInput({
   className,
@@ -83,7 +237,35 @@ function ComboboxInput({
   ...props
 }: ComboboxInputProps) {
   const size = React.useContext(ComboboxSizeContext)
+  const inPopup = React.useContext(ComboboxPopupContext)
   const leading = icon === undefined ? <MagnifierIcon aria-hidden /> : icon
+  if (inPopup) {
+    return (
+      <div
+        ref={namePopup}
+        data-slot="combobox-search"
+        className={cn(
+          "flex shrink-0 items-center gap-md border-b border-secondary text-fg-quaternary [&_svg]:shrink-0",
+          SEARCH[size],
+          className
+        )}
+      >
+        {leading}
+        <ComboboxPrimitive.Input
+          data-slot="combobox-input"
+          disabled={disabled}
+          aria-label={props["aria-labelledby"] ? undefined : props.placeholder}
+          className="h-full w-full min-w-0 flex-1 bg-transparent text-primary outline-none placeholder:text-placeholder disabled:cursor-not-allowed"
+          {...props}
+        />
+        {shortcut != null ? (
+          <span aria-hidden className="flex shrink-0">
+            {React.isValidElement(shortcut) ? shortcut : <Kbd>{shortcut}</Kbd>}
+          </span>
+        ) : null}
+      </div>
+    )
+  }
   return (
     <ComboboxPrimitive.InputGroup
       data-slot="combobox-input-group"
@@ -274,26 +456,38 @@ const CONTENT: Record<ComboboxSize, string> = {
   md: "rounded-xl max-h-[min(16rem,var(--available-height))]",
   lg: "rounded-xl max-h-[min(20rem,var(--available-height))]",
 }
+// Bảng có ô tìm và chân bảng (Figma Multi-select): cao tối đa 372, 408, 472.
+const CONTENT_SEARCH: Record<ComboboxSize, string> = {
+  xs: "max-h-[min(23.25rem,var(--available-height))]",
+  sm: "max-h-[min(23.25rem,var(--available-height))]",
+  md: "max-h-[min(25.5rem,var(--available-height))]",
+  lg: "max-h-[min(29.5rem,var(--available-height))]",
+}
 
 type ComboboxContentProps = ComboboxPrimitive.Popup.Props &
   Pick<ComboboxPrimitive.Positioner.Props, "align" | "alignOffset" | "side" | "sideOffset" | "anchor">
 
-/** Danh sách nổi dưới ô, cách 6 px, rộng bằng cả khung ô; nền bg-primary, viền trong border-secondary_alt, shadow-lg. */
+/**
+ * Danh sách nổi dưới ô, rộng bằng cả khung ô; nền bg-primary, viền trong border-secondary_alt, shadow-lg.
+ * Cách ô gõ 6 px, cách ComboboxTrigger 4 px như Select.
+ */
 function ComboboxContent({
   className,
+  children,
   side = "bottom",
-  sideOffset = 6,
+  sideOffset,
   align = "start",
   alignOffset = 0,
   anchor,
   ...props
 }: ComboboxContentProps) {
   const size = React.useContext(ComboboxSizeContext)
+  const { hasTrigger } = React.useContext(ComboboxRootContext)
   return (
     <ComboboxPrimitive.Portal>
       <ComboboxPrimitive.Positioner
         side={side}
-        sideOffset={sideOffset}
+        sideOffset={sideOffset ?? (hasTrigger ? 4 : 6)}
         align={align}
         alignOffset={alignOffset}
         anchor={anchor}
@@ -308,10 +502,13 @@ function ComboboxContent({
             "transition-[opacity,scale] duration-100 motion-reduce:transition-none",
             "data-starting-style:scale-95 data-starting-style:opacity-0 data-ending-style:scale-95 data-ending-style:opacity-0",
             CONTENT[size],
+            hasTrigger && CONTENT_SEARCH[size],
             className
           )}
           {...props}
-        />
+        >
+          <ComboboxPopupContext.Provider value={true}>{children}</ComboboxPopupContext.Provider>
+        </ComboboxPrimitive.Popup>
       </ComboboxPrimitive.Positioner>
     </ComboboxPrimitive.Portal>
   )
@@ -320,9 +517,11 @@ function ComboboxContent({
 /** Vùng cuộn chứa các dòng. children là hàm (item) => ComboboxItem khi Combobox có `items`. */
 function ComboboxList({ className, ...props }: ComboboxPrimitive.List.Props) {
   const size = React.useContext(ComboboxSizeContext)
+  const { keyboard } = React.useContext(ComboboxRootContext)
   return (
     <ComboboxPrimitive.List
       data-slot="combobox-list"
+      data-keyboard={keyboard || undefined}
       className={cn(
         "min-h-0 flex-1 overflow-y-auto overscroll-contain outline-none [scrollbar-width:thin] data-empty:p-0",
         size === "xs" || size === "sm" ? "p-xs" : "p-sm",
@@ -344,17 +543,22 @@ const ITEM: Record<ComboboxSize, string> = {
 type ComboboxItemProps = ComboboxPrimitive.Item.Props & {
   /** Chữ phụ sau nhãn, text-tertiary (Figma showDescription). */
   description?: React.ReactNode
+  /** check (mặc định): dấu check brand bên phải · checkbox: ô tick 16 (lg 20) bên trái cho chọn nhiều (Figma .Multi-select menu item). */
+  indicator?: "check" | "checkbox"
 }
 
-/** Một gợi ý. Đang trỏ (phím hoặc chuột): nền bg-primary_hover. Đã chọn: dấu check brand bên phải. */
-function ComboboxItem({ className, children, description, ...props }: ComboboxItemProps) {
+/** Một gợi ý. Đang trỏ: nền bg-primary_hover, trỏ bằng phím thêm viền trong 2 px focus-ring. Đã chọn: dấu check hoặc ô tick. */
+function ComboboxItem({ className, children, description, indicator = "check", ...props }: ComboboxItemProps) {
   const size = React.useContext(ComboboxSizeContext)
+  const checkbox = indicator === "checkbox"
   return (
     <ComboboxPrimitive.Item
       data-slot="combobox-item"
       className={cn(
         "relative flex w-full cursor-pointer items-center gap-md rounded-sm text-primary outline-none select-none",
-        "data-highlighted:bg-primary-hover data-selected:bg-primary-hover",
+        "data-highlighted:bg-primary-hover",
+        "in-data-keyboard:data-highlighted:inset-ring-2 in-data-keyboard:data-highlighted:inset-ring-(--color-focus-ring)",
+        !checkbox && "data-selected:bg-primary-hover",
         "data-disabled:cursor-not-allowed data-disabled:opacity-50",
         "[&_svg:not([class*='size-'])]:size-5 [&_svg]:shrink-0",
         ITEM[size],
@@ -362,8 +566,22 @@ function ComboboxItem({ className, children, description, ...props }: ComboboxIt
       )}
       {...props}
     >
-      <span className="flex min-w-0 flex-1 items-center gap-md">
-        <span data-slot="combobox-item-text" className="flex min-w-0 items-center gap-md truncate">
+      {checkbox ? (
+        <ComboboxPrimitive.ItemIndicator
+          keepMounted
+          data-slot="combobox-item-checkbox"
+          render={(indicatorProps, state) => (
+            <span {...indicatorProps} data-checked={state.selected ? "" : undefined}>
+              {state.selected ? (
+                <CheckIcon aria-hidden="true" strokeWidth={2.5} className={cn("text-fg-on-brand-control", size === "lg" ? "size-3.5" : "size-3")} />
+              ) : null}
+            </span>
+          )}
+          className={checkboxVariants({ size: size === "lg" ? "md" : "sm" })}
+        />
+      ) : null}
+      <span className={cn("flex min-w-0 flex-1 items-center", checkbox ? "gap-sm" : "gap-md")}>
+        <span data-slot="combobox-item-text" className={cn("flex min-w-0 items-center gap-md truncate", checkbox && "font-medium")}>
           {children}
         </span>
         {description != null ? (
@@ -372,14 +590,19 @@ function ComboboxItem({ className, children, description, ...props }: ComboboxIt
           </span>
         ) : null}
       </span>
-      <ComboboxPrimitive.ItemIndicator data-slot="combobox-item-indicator" className="flex shrink-0 text-fg-brand-primary">
-        <CheckIcon aria-hidden="true" className="size-4" />
-      </ComboboxPrimitive.ItemIndicator>
+      {checkbox ? null : (
+        <ComboboxPrimitive.ItemIndicator data-slot="combobox-item-indicator" className="flex shrink-0 text-fg-brand-primary">
+          <CheckIcon aria-hidden="true" className="size-4" />
+        </ComboboxPrimitive.ItemIndicator>
+      )}
     </ComboboxPrimitive.Item>
   )
 }
 
-/** Dòng báo không có kết quả; chỉ hiện khi lọc ra rỗng. Đặt trong ComboboxContent, trước ComboboxList. */
+/**
+ * Dòng báo không có kết quả; chỉ hiện khi lọc ra rỗng. Đặt trong ComboboxContent, trước ComboboxList.
+ * Đặt EmptyState size="xs" vào trong để có icon, tiêu đề, nút xoá chữ tìm (Figma Multi-select no-results).
+ */
 function ComboboxEmpty({ className, ...props }: ComboboxPrimitive.Empty.Props) {
   const size = React.useContext(ComboboxSizeContext)
   return (
@@ -388,6 +611,7 @@ function ComboboxEmpty({ className, ...props }: ComboboxPrimitive.Empty.Props) {
       className={cn(
         "text-tertiary empty:hidden",
         size === "xs" || size === "sm" ? "px-lg py-md text-sm" : "px-xl py-lg text-md",
+        "has-[[data-slot=empty-state]]:px-2xl has-[[data-slot=empty-state]]:py-3xl",
         className
       )}
       {...props}
@@ -427,6 +651,18 @@ function ComboboxSeparator({ className, ...props }: ComboboxPrimitive.Separator.
   )
 }
 
+/** Chân bảng (Figma Menu footer): vạch trên border-secondary_alt, đệm 12; hai nút đứng hai mép (Cancel trái, Apply phải). */
+function ComboboxFooter({ className, ...props }: React.ComponentProps<"div">) {
+  return (
+    <div
+      data-slot="combobox-footer"
+      // Vạch trên đè lên 1 px cuối của danh sách nên chân bảng vẫn cao 56, 60 như Figma.
+      className={cn("relative -mt-px flex shrink-0 items-center justify-between gap-xl border-t border-secondary-alt p-xl", className)}
+      {...props}
+    />
+  )
+}
+
 export {
   Combobox,
   ComboboxChip,
@@ -435,12 +671,24 @@ export {
   ComboboxCollection,
   ComboboxContent,
   ComboboxEmpty,
+  ComboboxFooter,
   ComboboxGroup,
   ComboboxInput,
   ComboboxItem,
   ComboboxLabel,
   ComboboxList,
   ComboboxSeparator,
+  ComboboxTrigger,
   ComboboxValue,
 }
-export type { ComboboxChipProps, ComboboxChipsProps, ComboboxContentProps, ComboboxInputProps, ComboboxItemProps, ComboboxProps, ComboboxSize }
+export type {
+  ComboboxChipProps,
+  ComboboxChipsProps,
+  ComboboxContentProps,
+  ComboboxInputProps,
+  ComboboxItemProps,
+  ComboboxProps,
+  ComboboxSize,
+  ComboboxTriggerProps,
+  ComboboxValueProps,
+}

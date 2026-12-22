@@ -154,6 +154,7 @@ Bản đầu 11/12/2026: rà Variables (16 collection, đọc bằng Plugin API)
 | 146 | Bullet chart (17066:92) | Vùng kém dùng border-primary, ở Dark trùng màu với vùng giữa (bg-quaternary) | Ở Dark chỉ còn hai vùng đánh giá thay vì ba | Đổi sang fg-disabled_subtle | Vừa | Đã sửa 23/12/2026 (CS-333) |
 | 147 | Bar list row (17056:448) | Icon fg-quaternary trên thanh màu chỉ khoảng 2:1 ở Dark | Icon khó thấy | Đổi sang fg-tertiary | Thấp | Đã sửa 23/12/2026 (CS-333) |
 | 148 | 24 set trong trang Charts (1050:146949) | Dòng Code ghi ý định cũ (react-simple-maps, lightweight-charts, Recharts FunnelChart) hoặc cùng trỏ trang Chart; 17 set thiếu Từ khoá; Bar list ghi aria-sort (không hợp lệ cho danh sách) | Dev đọc nhầm thư viện, tìm không ra component; ghi chú a11y sai | Trỏ trang docs của từng biểu đồ kèm prop, thêm Tên khác, Từ khoá, sửa ghi chú a11y | Thấp | Đã sửa 23/12/2026 (CS-333) |
+| 149 | Metric trend (trong Metric 19005:2682), Dashboard page analytics (17162:2981) | Chỉ có trend tăng (xanh) và giảm (đỏ); chỉ số giảm mới là tốt như Bounce rate thì không diễn tả được | Trang mẫu tô đỏ Bounce rate giảm 2,1% dù đó là tin tốt; người xem hiểu ngược. Code đã có `direction` để tách hướng mũi tên khỏi màu | Thêm property direction (up, down, flat) hoặc hai variant "giảm là tốt", "tăng là xấu"; đổi màu Bounce rate sang xanh | Vừa | Chờ Linh (thêm property), màu mẫu Claude sửa được |
 
 ## Ghi chú không cần sửa Figma (để code xử lý)
 

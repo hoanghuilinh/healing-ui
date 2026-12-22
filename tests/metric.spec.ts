@@ -29,3 +29,15 @@ test("metric trend: số đo theo Figma (outline cao 24, viền trong, đệm 6 
   const pad = await pill.evaluate((el) => [getComputedStyle(el).paddingLeft, getComputedStyle(el).paddingRight, getComputedStyle(el).borderTopWidth])
   expect(pad).toEqual(["6px", "8px", "0px"])
 })
+
+test("metric trend: giảm là tốt thì xanh nhưng vẫn mũi tên xuống, đọc Giảm", async ({ page }) => {
+  await page.goto(PAGE)
+  const trend = page.locator('section[aria-labelledby="direction"] [data-slot=metric-trend]')
+  await expect(trend.nth(0)).toHaveAttribute("data-direction", "down")
+  await expect(trend.nth(0)).toContainText("Giảm 2,1%")
+  await expect(trend.nth(1)).toContainText("Tăng 18%")
+  const colors = await trend.evaluateAll((all) => all.map((el) => getComputedStyle(el.firstElementChild!).color))
+  const reference = page.locator('section[aria-labelledby="trend"] [data-slot=metric-trend]')
+  const [good, bad] = await reference.evaluateAll((all) => all.slice(0, 2).map((el) => getComputedStyle(el.firstElementChild!).color))
+  expect(colors).toEqual([good, bad])
+})

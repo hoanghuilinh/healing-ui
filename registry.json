@@ -937,7 +937,7 @@
       "name": "metric",
       "type": "registry:ui",
       "title": "Metric",
-      "description": "Một số liệu đứng riêng: Metric (nhãn, giá trị, đơn vị, icon, size xs đến xl, iconPlacement, surface) và MetricTrend (tăng, giảm: arrow, trend, outline, soft).",
+      "description": "Một số liệu đứng riêng: Metric (nhãn, giá trị, đơn vị, icon, size xs đến xl, iconPlacement, surface) và MetricTrend (tăng, giảm: arrow, trend, outline, soft; direction khi giảm mới là tốt).",
       "dependencies": ["@healing-icons/react"],
       "registryDependencies": ["@healing/utils", "@healing/tokens"],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/metric",
@@ -5531,7 +5531,7 @@
       "name": "empty-state",
       "type": "registry:ui",
       "title": "Empty state",
-      "description": "Trạng thái trống (chưa có dữ liệu, không có kết quả, lỗi tải, không có quyền): EmptyState (size sm, md, lg; align center, left), EmptyStateHeader, EmptyStateMedia, EmptyStateTitle, EmptyStateDescription, EmptyStateContent.",
+      "description": "Trạng thái trống (chưa có dữ liệu, không có kết quả, lỗi tải, không có quyền): EmptyState (size xs, sm, md, lg; align center, left), EmptyStateHeader, EmptyStateMedia, EmptyStateTitle, EmptyStateDescription, EmptyStateContent.",
       "registryDependencies": ["@healing/utils", "@healing/tokens"],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/empty-state",
       "files": [
@@ -5545,13 +5545,15 @@
       "name": "combobox",
       "type": "registry:ui",
       "title": "Combobox",
-      "description": "Ô gõ để lọc rồi chọn (APG Combobox): Combobox (size xs, sm, md, lg; multiple), ComboboxInput (kính lúp, phím tắt, nút xoá), ComboboxChips, ComboboxChip, ComboboxChipsInput, ComboboxContent, ComboboxList, ComboboxItem (description), ComboboxEmpty, nhóm.",
+      "description": "Ô gõ để lọc rồi chọn (APG Combobox): Combobox (size xs, sm, md, lg; multiple), ComboboxInput (kính lúp, phím tắt, nút xoá), ComboboxTrigger (ô bấm như Select, ô tìm nằm trong bảng), ComboboxValue (max), ComboboxChips, ComboboxChip, ComboboxChipsInput, ComboboxContent, ComboboxList, ComboboxItem (description, indicator), ComboboxEmpty, ComboboxFooter, nhóm.",
       "dependencies": ["@base-ui/react", "@healing-icons/react"],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
+        "@healing/checkbox",
         "@healing/input-group",
-        "@healing/kbd"
+        "@healing/kbd",
+        "@healing/select"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/combobox",
       "files": [

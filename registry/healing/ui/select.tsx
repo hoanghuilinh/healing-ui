@@ -164,7 +164,8 @@ function SelectValue({ className, ...props }: SelectPrimitive.Value.Props) {
     <SelectPrimitive.Value
       data-slot="select-value"
       className={cn(
-        "flex min-w-0 flex-1 items-center gap-md truncate data-placeholder:text-placeholder",
+        // Chỉ có chữ thì là khối để chữ dài kết thúc bằng "…"; có icon, ảnh thì thành hàng.
+        "min-w-0 flex-1 truncate has-[>*]:flex has-[>*]:items-center has-[>*]:gap-md data-placeholder:text-placeholder",
         className
       )}
       {...props}

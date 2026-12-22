@@ -209,8 +209,8 @@ const SAMPLES: Record<string, { name: string; jsx: string }> = {
     jsx: "<EmptyState><EmptyStateHeader><EmptyStateTitle>Chưa có dự án</EmptyStateTitle><EmptyStateDescription>Tạo dự án đầu tiên.</EmptyStateDescription></EmptyStateHeader></EmptyState>",
   },
   combobox: {
-    name: "Combobox, ComboboxInput, ComboboxContent, ComboboxList, ComboboxItem",
-    jsx: '<Combobox items={["Huế", "Đà Nẵng"]}><ComboboxInput placeholder="Tìm" aria-label="Thành phố" /><ComboboxContent><ComboboxList><ComboboxItem value="Huế">Huế</ComboboxItem></ComboboxList></ComboboxContent></Combobox>',
+    name: "Combobox, ComboboxInput, ComboboxTrigger, ComboboxValue, ComboboxContent, ComboboxList, ComboboxItem",
+    jsx: '<><Combobox items={["Huế", "Đà Nẵng"]}><ComboboxInput placeholder="Tìm" aria-label="Thành phố" /><ComboboxContent><ComboboxList><ComboboxItem value="Huế">Huế</ComboboxItem></ComboboxList></ComboboxContent></Combobox><Combobox multiple items={["Huế", "Đà Nẵng"]}><ComboboxTrigger aria-label="Điểm đến"><ComboboxValue placeholder="Chọn" max={1} /></ComboboxTrigger><ComboboxContent><ComboboxInput placeholder="Tìm" /><ComboboxList><ComboboxItem value="Huế" indicator="checkbox">Huế</ComboboxItem></ComboboxList></ComboboxContent></Combobox></>',
   },
   drawer: {
     name: "Drawer, DrawerTrigger, DrawerContent, DrawerHeader, DrawerTitle, DrawerBody",

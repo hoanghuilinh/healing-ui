@@ -22,12 +22,12 @@ import { Link } from "@/registry/healing/ui/link"
 export const metadata: Metadata = { title: "Empty state" }
 
 const ROOT_PROPS = [
-  ["size", "sm · md · lg: tiêu đề 16, 18, 20; phần đầu cách nút 24 hoặc 32; dùng Button cùng size", "sm"],
+  ["size", "xs (trong menu, popover) · sm · md · lg: tiêu đề 14, 16, 18, 20; phần đầu cách nút 12, 24, 32, 32; dùng Button cùng size", "sm"],
   ["align", "center · left (trong thẻ, bảng, panel)", "center"],
 ] as const
 const PART_PROPS = [
   ["EmptyStateHeader", "phần đầu: media, tiêu đề, mô tả; chữ rộng tối đa 352", "không có"],
-  ["EmptyStateMedia", "hình đầu (Featured icon lg, xl ở size lg); aria-hidden", "không có"],
+  ["EmptyStateMedia", "hình đầu (Featured icon sm ở size xs, lg ở sm và md, xl ở lg); aria-hidden", "không có"],
   ["EmptyStateTitle", "tiêu đề Semibold; as đổi thẻ theo cấp trang", "h3"],
   ["EmptyStateDescription", "mô tả text-tertiary; link bên trong gạch chân", "không có"],
   ["EmptyStateContent", "hàng nút: nút phụ trước, nút chính sau, khe 12; dưới 768 px xếp dọc, nút chính trên", "không có"],
@@ -121,7 +121,7 @@ export default function EmptyStatePage() {
       description={
         <p>
           Thay cho vùng nội dung khi không có gì để hiện: hình đầu (Featured icon), tiêu đề, mô tả lý do và việc có thể làm,
-          hàng nút. Ba cỡ, canh giữa hoặc canh trái; lỗi tải, không có quyền dùng Featured icon màu error.
+          hàng nút. Bốn cỡ, canh giữa hoặc canh trái; lỗi tải, không có quyền dùng Featured icon màu error.
         </p>
       }
       usage={CODE}
@@ -144,6 +144,39 @@ export default function EmptyStatePage() {
             <div className="flex flex-col gap-6xl">
               <Example size="md" />
               <Example size="lg" />
+            </div>
+          </Section>
+          <Section level={3} id="xs" title="Trong menu, popover" note="size xs: tiêu đề 14, Featured icon sm, khoảng cách 12. Trái: danh sách tìm không ra (Combobox); phải: bộ lọc còn trống, canh trái, không có hình.">
+            <div className="flex flex-wrap items-start gap-3xl">
+              <div className="w-80 rounded-lg border border-secondary-alt bg-primary px-2xl py-3xl shadow-lg">
+                <EmptyState size="xs">
+                  <EmptyStateHeader>
+                    <EmptyStateMedia>
+                      <FeaturedIcon size="sm" color="gray" type="modern">
+                        <MagnifierIcon />
+                      </FeaturedIcon>
+                    </EmptyStateMedia>
+                    <EmptyStateTitle as="p">Không có quốc gia khớp</EmptyStateTitle>
+                    <EmptyStateDescription>Thử tên khác hoặc tìm theo khu vực.</EmptyStateDescription>
+                  </EmptyStateHeader>
+                  <EmptyStateContent>
+                    <Link size="xs">Xoá chữ tìm</Link>
+                  </EmptyStateContent>
+                </EmptyState>
+              </div>
+              <div className="w-80 rounded-md border border-secondary-alt bg-primary p-2xl shadow-lg">
+                <EmptyState size="xs" align="left">
+                  <EmptyStateHeader>
+                    <EmptyStateTitle as="p">Chưa có bộ lọc</EmptyStateTitle>
+                    <EmptyStateDescription>Thêm bộ lọc để thu gọn danh sách.</EmptyStateDescription>
+                  </EmptyStateHeader>
+                  <EmptyStateContent>
+                    <Button size="xs" hierarchy="secondary" iconLeading={<PlusIcon />}>
+                      Thêm bộ lọc
+                    </Button>
+                  </EmptyStateContent>
+                </EmptyState>
+              </div>
             </div>
           </Section>
           <Section level={3} id="no-results" title="Không có kết quả" note="Icon kính lúp; một nút xoá bộ lọc.">
@@ -202,7 +235,7 @@ export default function EmptyStatePage() {
       shadcnDiff={
         <>
           <li>Tên Empty state (bảng mapping): &ldquo;Empty&rdquo; là tính từ, khó tìm; Atlassian, Polaris, Carbon gọi Empty state.</li>
-          <li>Thêm size sm, md, lg và align center, left theo Figma; shadcn chỉ có một cỡ canh giữa.</li>
+          <li>Thêm size xs, sm, md, lg và align center, left theo Figma; shadcn chỉ có một cỡ canh giữa.</li>
           <li>EmptyStateMedia không có variant: đặt Featured icon (hoặc ảnh, nhóm avatar) bên trong.</li>
           <li>EmptyStateContent là hàng nút, xếp dọc trên mobile (nút chính trên) theo Figma.</li>
         </>
@@ -213,6 +246,7 @@ export default function EmptyStatePage() {
           <li>icon (featured-icon, users-row, folder-icon, illustration…) là nội dung đặt vào EmptyStateMedia; tone=error là Featured icon color error.</li>
           <li>Chưa làm: pattern (lưới, vòng đồng tâm), spot-illustration, folder-icon, file-type-icon (chờ bộ ảnh minh hoạ trong code).</li>
           <li>showMedia, showActions: có hay không có phần con tương ứng.</li>
+          <li>size xs lấy từ Multi-select state=no-results và Filter dropdown menu state=empty; set Empty state trong Figma chưa có cỡ này.</li>
         </>
       }
     />

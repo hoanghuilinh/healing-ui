@@ -4,6 +4,10 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 23/12/2026
 
+- **Combobox**: thêm `ComboboxTrigger` (ô bấm như Select, ô tìm nằm trong bảng, theo Figma Multi-select), `ComboboxFooter` (hàng Huỷ, Áp dụng), `ComboboxItem indicator="checkbox"`, `ComboboxValue max` ("Việt Nam +2", trình đọc nghe đủ tên). Trỏ dòng bằng phím có viền focus 2 px (trước chỉ đổi nền). Thêm phụ thuộc `@healing/checkbox`, `@healing/select`.
+- **Empty state**: thêm `size="xs"` cho menu, popover. Link trong hàng nút canh giữa trên điện thoại (trước đây dính mép trái).
+- **Metric**: `MetricTrend` thêm `direction` cho chỉ số giảm mới là tốt (tỉ lệ thoát ↓ màu xanh). `size="sm"` cách nhãn và giá trị 10 như Figma (trước 8).
+- **Select**: chữ dài hơn ô kết thúc bằng "…" (trước đây bị cắt ngang chữ).
 - **Component**: 18 biểu đồ mới (Stable), mỗi loại cài riêng:
   - Phân bố: `histogram`, `box-plot`, `scatter-chart` (thêm `size` thành biểu đồ bong bóng), `heatmap` (ma trận và lịch).
   - Thành phần, xếp hạng: `treemap`, `funnel-chart`, `category-bar`, `bar-list`.

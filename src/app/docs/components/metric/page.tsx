@@ -30,7 +30,8 @@ const METRIC_PROPS = [
 
 const TREND_PROPS = [
   ["value", "mức đổi, ví dụ \"12%\" (bắt buộc)", ""],
-  ["trend", "positive · negative · neutral", "positive"],
+  ["trend", "positive · negative · neutral: tốt, xấu, không đổi (màu)", "positive"],
+  ["direction", "up · down · flat: hướng mũi tên và chữ đọc; đặt riêng khi giảm là tốt", "theo trend"],
   ["type", "arrow · trend · outline (khung viền, chữ xám) · soft (viên thuốc nền nhạt)", "arrow"],
   ["comparison", "câu so sánh, ví dụ \"so với tháng trước\"", ""],
   ["surface", "default · on-brand", "default"],
@@ -79,7 +80,7 @@ export default function MetricPage() {
       accessibility={
         <>
           <li>Giá trị không phải heading; đọc liền theo thứ tự nhãn, giá trị, xu hướng.</li>
-          <li>MetricTrend có chữ ẩn &quot;Tăng&quot;, &quot;Giảm&quot;, &quot;Không đổi&quot; trước mức đổi; mũi tên aria-hidden; màu chỉ bổ trợ.</li>
+          <li>MetricTrend có chữ ẩn &quot;Tăng&quot;, &quot;Giảm&quot;, &quot;Không đổi&quot; trước mức đổi; mũi tên aria-hidden; màu chỉ bổ trợ. Số giảm là tin tốt thì đặt trend=&quot;positive&quot; direction=&quot;down&quot;: vẫn đọc &quot;Giảm&quot;.</li>
           <li>Icon trang trí ẩn với trình đọc; Help icon và action cần tên (accessibleLabel).</li>
         </>
       }
@@ -177,6 +178,25 @@ export default function MetricPage() {
                   <MetricTrend type={t} trend="neutral" value="0%" comparison="so với tháng trước" />
                 </div>
               ))}
+            </div>
+          </Section>
+
+          <Section level={3} id="direction" title="Giảm là tốt" note="trend nói tốt hay xấu (màu), direction nói tăng hay giảm (mũi tên, chữ đọc). Mặc định đi cùng nhau; tách ra khi số giảm là tin tốt hoặc tăng là tin xấu.">
+            <div className="grid gap-4xl tablet:grid-cols-2">
+              <Metric
+                size="md"
+                label="Tỷ lệ thoát"
+                value="41,2"
+                unit="%"
+                trend={<MetricTrend type="soft" trend="positive" direction="down" value="2,1%" comparison="so với tháng trước" />}
+              />
+              <Metric
+                size="md"
+                label="Chi phí máy chủ"
+                value="3.910"
+                unit="USD"
+                trend={<MetricTrend type="soft" trend="negative" direction="up" value="18%" comparison="so với tháng trước" />}
+              />
             </div>
           </Section>
 

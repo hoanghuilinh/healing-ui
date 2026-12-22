@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { PlusIcon } from "@healing-icons/react"
+import { MagnifierIcon, PlusIcon } from "@healing-icons/react"
 
 import { Avatar, AvatarFallback } from "@/registry/healing/ui/avatar"
 import { Button } from "@/registry/healing/ui/button"
@@ -13,12 +13,14 @@ import {
   ComboboxCollection,
   ComboboxContent,
   ComboboxEmpty,
+  ComboboxFooter,
   ComboboxGroup,
   ComboboxInput,
   ComboboxItem,
   ComboboxLabel,
   ComboboxList,
   ComboboxSeparator,
+  ComboboxTrigger,
   ComboboxValue,
   type ComboboxSize,
 } from "@/registry/healing/ui/combobox"
@@ -33,10 +35,36 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/registry/healing/ui/dialog"
+import {
+  EmptyState,
+  EmptyStateContent,
+  EmptyStateDescription,
+  EmptyStateHeader,
+  EmptyStateMedia,
+  EmptyStateTitle,
+} from "@/registry/healing/ui/empty-state"
+import { FeaturedIcon } from "@/registry/healing/ui/featured-icon"
+import {
+  Field,
+  FieldDescription,
+  FieldError,
+  FieldLabel,
+} from "@/registry/healing/ui/field"
 import { Kbd } from "@/registry/healing/ui/kbd"
-import { Field, FieldDescription, FieldError, FieldLabel } from "@/registry/healing/ui/field"
+import { Link } from "@/registry/healing/ui/link"
 
-const CITIES = ["Hà Nội", "Hải Phòng", "Huế", "Đà Nẵng", "Nha Trang", "Đà Lạt", "TP Hồ Chí Minh", "Cần Thơ", "Vũng Tàu", "Quy Nhơn"]
+const CITIES = [
+  "Hà Nội",
+  "Hải Phòng",
+  "Huế",
+  "Đà Nẵng",
+  "Nha Trang",
+  "Đà Lạt",
+  "TP Hồ Chí Minh",
+  "Cần Thơ",
+  "Vũng Tàu",
+  "Quy Nhơn",
+]
 
 function CityList() {
   return (
@@ -66,15 +94,48 @@ export function BasicExample() {
   )
 }
 
+const SIZES: ComboboxSize[] = ["xs", "sm", "md", "lg"]
+
 export function SizesExample() {
   return (
-    <div className="flex max-w-80 flex-col gap-xl">
-      {(["xs", "sm", "md", "lg"] as ComboboxSize[]).map((size) => (
-        <Combobox key={size} items={CITIES} size={size}>
-          <ComboboxInput placeholder={`Thành phố (${size})`} aria-label={`Thành phố cỡ ${size}`} />
-          <CityList />
-        </Combobox>
-      ))}
+    <div className="grid gap-4xl tablet:grid-cols-2">
+      <div className="flex flex-col gap-xl">
+        {SIZES.map((size) => (
+          <Combobox key={size} items={CITIES} size={size}>
+            <ComboboxInput
+              placeholder={`Thành phố (${size})`}
+              aria-label={`Thành phố cỡ ${size}`}
+            />
+            <CityList />
+          </Combobox>
+        ))}
+      </div>
+      <div className="flex flex-col gap-xl">
+        {SIZES.map((size) => (
+          <Combobox
+            key={size}
+            items={CITIES}
+            size={size}
+            multiple
+            defaultValue={["Huế", "Đà Nẵng", "Đà Lạt"]}
+          >
+            <ComboboxTrigger aria-label={`Các thành phố cỡ ${size}`}>
+              <ComboboxValue placeholder="Mọi thành phố" max={1} />
+            </ComboboxTrigger>
+            <ComboboxContent>
+              <ComboboxInput placeholder="Tìm thành phố" />
+              <ComboboxEmpty>Không có thành phố khớp.</ComboboxEmpty>
+              <ComboboxList>
+                {(city: string) => (
+                  <ComboboxItem key={city} value={city} indicator="checkbox">
+                    {city}
+                  </ComboboxItem>
+                )}
+              </ComboboxList>
+            </ComboboxContent>
+          </Combobox>
+        ))}
+      </div>
     </div>
   )
 }
@@ -99,7 +160,11 @@ export function ShortcutExample() {
     <Field className="max-w-80">
       <FieldLabel>Người duyệt</FieldLabel>
       <Combobox items={PEOPLE} itemToStringLabel={(p: Person) => p.name}>
-        <ComboboxInput placeholder="Tìm người" shortcut={<Kbd mod>K</Kbd>} showClear />
+        <ComboboxInput
+          placeholder="Tìm người"
+          shortcut={<Kbd mod>K</Kbd>}
+          showClear
+        />
         <ComboboxContent>
           <ComboboxEmpty>Không tìm thấy người.</ComboboxEmpty>
           <ComboboxList>
@@ -111,12 +176,22 @@ export function ShortcutExample() {
           </ComboboxList>
         </ComboboxContent>
       </Combobox>
-      <FieldDescription>Chữ phụ (description) là email; nút X xoá giá trị.</FieldDescription>
+      <FieldDescription>
+        Chữ phụ (description) là email; nút X xoá giá trị.
+      </FieldDescription>
     </Field>
   )
 }
 
-function PeopleField({ label, description, className }: { label: string; description: string; className?: string }) {
+function PeopleField({
+  label,
+  description,
+  className,
+}: {
+  label: string
+  description: string
+  className?: string
+}) {
   const [value, setValue] = React.useState<Person[]>([PEOPLE[0], PEOPLE[1]])
   return (
     <Field className={className}>
@@ -177,20 +252,196 @@ export function MultipleExample() {
   )
 }
 
+type Country = { code: string; label: string; region: string }
+const COUNTRIES: Country[] = [
+  { code: "VN", label: "Việt Nam", region: "Đông Nam Á" },
+  { code: "JP", label: "Nhật Bản", region: "Đông Á" },
+  { code: "KR", label: "Hàn Quốc", region: "Đông Á" },
+  { code: "SG", label: "Singapore", region: "Đông Nam Á" },
+  { code: "TH", label: "Thái Lan", region: "Đông Nam Á" },
+  { code: "AU", label: "Úc", region: "Châu Đại Dương" },
+  { code: "FR", label: "Pháp", region: "Châu Âu" },
+  { code: "DE", label: "Đức", region: "Châu Âu" },
+  { code: "US", label: "Hoa Kỳ", region: "Bắc Mỹ" },
+]
+
+/** Chọn nhiều rồi mới áp dụng: sửa trên bản nháp, Huỷ, Esc hay bấm ra ngoài đều bỏ nháp. */
+function CountriesField() {
+  const [value, setValue] = React.useState<Country[]>(COUNTRIES.slice(0, 3))
+  const [draft, setDraft] = React.useState(value)
+  const [query, setQuery] = React.useState("")
+  const [open, setOpen] = React.useState(false)
+  return (
+    <Field>
+      <FieldLabel>Quốc gia</FieldLabel>
+      <Combobox
+        items={COUNTRIES}
+        multiple
+        size="sm"
+        value={open ? draft : value}
+        onValueChange={setDraft}
+        inputValue={query}
+        onInputValueChange={setQuery}
+        open={open}
+        onOpenChange={(next) => {
+          if (next) setDraft(value)
+          setOpen(next)
+        }}
+      >
+        <ComboboxTrigger>
+          <ComboboxValue placeholder="Tất cả quốc gia" max={1} />
+        </ComboboxTrigger>
+        <ComboboxContent>
+          <ComboboxInput placeholder="Tìm quốc gia" />
+          <ComboboxEmpty>
+            <EmptyState size="xs">
+              <EmptyStateHeader>
+                <EmptyStateMedia>
+                  <FeaturedIcon size="sm" type="modern" color="gray">
+                    <MagnifierIcon />
+                  </FeaturedIcon>
+                </EmptyStateMedia>
+                <EmptyStateTitle as="p">Không có quốc gia khớp</EmptyStateTitle>
+                <EmptyStateDescription>
+                  Thử tên khác hoặc gõ ít chữ hơn.
+                </EmptyStateDescription>
+              </EmptyStateHeader>
+              <EmptyStateContent>
+                <Link size="xs" onClick={() => setQuery("")}>
+                  Xoá chữ tìm
+                </Link>
+              </EmptyStateContent>
+            </EmptyState>
+          </ComboboxEmpty>
+          <ComboboxList>
+            {(country: Country) => (
+              <ComboboxItem
+                key={country.code}
+                value={country}
+                indicator="checkbox"
+                description={country.region}
+              >
+                {country.label}
+              </ComboboxItem>
+            )}
+          </ComboboxList>
+          <ComboboxFooter>
+            <Button
+              size="xs"
+              hierarchy="secondary"
+              onClick={() => setOpen(false)}
+            >
+              Huỷ
+            </Button>
+            <Button
+              size="xs"
+              hierarchy="secondary"
+              onClick={() => {
+                setValue(draft)
+                setOpen(false)
+              }}
+            >
+              Áp dụng
+            </Button>
+          </ComboboxFooter>
+        </ComboboxContent>
+      </Combobox>
+      <FieldDescription>
+        max gộp phần còn lại thành +2; trình đọc vẫn đọc đủ tên.
+      </FieldDescription>
+    </Field>
+  )
+}
+
+function OwnerField() {
+  return (
+    <Field>
+      <FieldLabel>Người phụ trách</FieldLabel>
+      <Combobox
+        items={PEOPLE}
+        size="sm"
+        itemToStringLabel={(p: Person) => p.name}
+      >
+        <ComboboxTrigger>
+          <ComboboxValue placeholder="Chọn một người" />
+        </ComboboxTrigger>
+        <ComboboxContent>
+          <ComboboxInput placeholder="Tìm người" />
+          <ComboboxEmpty>Không tìm thấy người.</ComboboxEmpty>
+          <ComboboxList>
+            {(p: Person) => (
+              <ComboboxItem key={p.id} value={p} description={p.email}>
+                {p.name}
+              </ComboboxItem>
+            )}
+          </ComboboxList>
+        </ComboboxContent>
+      </Combobox>
+      <FieldDescription>
+        Chọn một: bấm dòng nào là đóng và dùng ngay dòng đó.
+      </FieldDescription>
+    </Field>
+  )
+}
+
+export function TriggerExample() {
+  return (
+    <div className="grid gap-4xl tablet:grid-cols-2">
+      <CountriesField />
+      <OwnerField />
+    </div>
+  )
+}
+
+export function TriggerRenderExample() {
+  return (
+    <Combobox items={CITIES} size="sm">
+      <ComboboxTrigger
+        render={
+          <Button size="sm" hierarchy="secondary" iconLeading={<PlusIcon />} />
+        }
+        aria-label="Thêm điểm dừng"
+      >
+        <ComboboxValue placeholder="Thêm điểm dừng" />
+      </ComboboxTrigger>
+      <ComboboxContent className="w-64">
+        <ComboboxInput placeholder="Tìm thành phố" />
+        <ComboboxEmpty>Không có thành phố khớp.</ComboboxEmpty>
+        <ComboboxList>
+          {(city: string) => (
+            <ComboboxItem key={city} value={city}>
+              {city}
+            </ComboboxItem>
+          )}
+        </ComboboxList>
+      </ComboboxContent>
+    </Combobox>
+  )
+}
+
 export function DialogExample() {
   return (
     <Dialog>
-      <DialogTrigger render={<Button hierarchy="secondary" size="sm" />}>Chia sẻ dự án</DialogTrigger>
+      <DialogTrigger render={<Button hierarchy="secondary" size="sm" />}>
+        Chia sẻ dự án
+      </DialogTrigger>
       <DialogContent>
         <DialogHeader>
           <DialogTitle>Chia sẻ dự án</DialogTitle>
-          <DialogDescription>Người được chọn nhận email mời xem dự án.</DialogDescription>
+          <DialogDescription>
+            Người được chọn nhận email mời xem dự án.
+          </DialogDescription>
         </DialogHeader>
         <DialogBody>
-          <PeopleField label="Chia sẻ với" description="Esc lần đầu đóng danh sách, lần sau mới đóng hộp thoại." />
+          <PeopleField
+            label="Chia sẻ với"
+            description="Esc lần đầu đóng danh sách, lần sau mới đóng hộp thoại."
+          />
         </DialogBody>
         <DialogFooter>
-          <DialogClose render={<Button hierarchy="secondary" />}>Huỷ</DialogClose>
+          <DialogClose render={<Button hierarchy="secondary" />}>
+            Huỷ
+          </DialogClose>
           <DialogClose render={<Button />}>Gửi lời mời</DialogClose>
         </DialogFooter>
       </DialogContent>
@@ -230,7 +481,9 @@ export function GroupsExample() {
           </ComboboxList>
         </ComboboxContent>
       </Combobox>
-      <FieldDescription>showTrigger thêm nút mũi tên để mở danh sách bằng chuột.</FieldDescription>
+      <FieldDescription>
+        showTrigger thêm nút mũi tên để mở danh sách bằng chuột.
+      </FieldDescription>
     </Field>
   )
 }
@@ -251,7 +504,9 @@ export function CreateExample() {
         value={value}
         inputValue={query}
         onInputValueChange={setQuery}
-        filter={(item: string, q: string) => item === CREATE || item.toLowerCase().includes(q.toLowerCase())}
+        filter={(item: string, q: string) =>
+          item === CREATE || item.toLowerCase().includes(q.toLowerCase())
+        }
         onValueChange={(v: string | null) => {
           if (v === CREATE) {
             setLabels((ls) => [...ls, trimmed])
@@ -280,7 +535,9 @@ export function CreateExample() {
           </ComboboxList>
         </ComboboxContent>
       </Combobox>
-      <FieldDescription>Figma showCreate: dòng Tạo ở cuối khi chữ gõ chưa có trong danh sách.</FieldDescription>
+      <FieldDescription>
+        Figma showCreate: dòng Tạo ở cuối khi chữ gõ chưa có trong danh sách.
+      </FieldDescription>
     </Field>
   )
 }

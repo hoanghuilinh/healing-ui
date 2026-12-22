@@ -3396,6 +3396,18 @@ export const DOC_SECTIONS: readonly DocSection[] = [
   {
     "page": "Combobox",
     "href": "/docs/components/combobox",
+    "id": "trigger",
+    "title": "Ô bấm, ô tìm trong bảng"
+  },
+  {
+    "page": "Combobox",
+    "href": "/docs/components/combobox",
+    "id": "trigger-render",
+    "title": "Mở từ nút"
+  },
+  {
+    "page": "Combobox",
+    "href": "/docs/components/combobox",
     "id": "dialog",
     "title": "Trong hộp thoại"
   },
@@ -4730,6 +4742,12 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "href": "/docs/components/empty-state",
     "id": "size",
     "title": "Cỡ"
+  },
+  {
+    "page": "Empty state",
+    "href": "/docs/components/empty-state",
+    "id": "xs",
+    "title": "Trong menu, popover"
   },
   {
     "page": "Empty state",
@@ -7268,6 +7286,12 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "href": "/docs/components/metric",
     "id": "trend",
     "title": "MetricTrend"
+  },
+  {
+    "page": "Metric",
+    "href": "/docs/components/metric",
+    "id": "direction",
+    "title": "Giảm là tốt"
   },
   {
     "page": "Metric",

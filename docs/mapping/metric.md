@@ -23,7 +23,8 @@ Claude tự duyệt theo A13 (17/12/2026). Nguồn: Figma Metric 19005:2682, Met
 | Figma | Code | Ghi chú |
 |---|---|---|
 | type arrow · trend · outline · soft | `type` | Giống |
-| trend positive · negative · neutral | `trend` | Giống; chữ ẩn "Tăng", "Giảm", "Không đổi" |
+| trend positive · negative · neutral | `trend` | Giống: màu nói tốt, xấu; chữ ẩn "Tăng", "Giảm", "Không đổi" theo `direction` |
+| (không có) | `direction` up · down · flat (mặc định theo trend) | Khác có lý do: tỉ lệ thoát giảm là tốt, Figma chỉ có trend nên trang mẫu Dashboard đang tô đỏ (FB-149) |
 | value, comparison (+ showComparison) | `value`, `comparison` | Có comparison thì hiện |
 | surface | `surface` | Giống |
 
@@ -38,3 +39,8 @@ Claude tự duyệt theo A13. Trang so Figma và code: Metric (5 cỡ, 4 vị tr
 ## Lên Stable (17/12/2026)
 
 Metric trend Stable: đã so cùng Metric (4 kiểu × 3 hướng) https://claude.ai/artifact/QiE7uRV9SC7D6uQ3cBFKNf; dòng bản đồ cập nhật sau.
+
+## Sửa sau Stable (23/12/2026)
+
+- Metric cỡ sm: khoảng icon với thân 10 như Figma (trước 8). Đo lại set gốc 19005:2682: 8, 10, 10, 12, 12.
+- Metric trend: thêm `direction`, mặc định không đổi hành vi cũ.

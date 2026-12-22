@@ -26,10 +26,11 @@ test("empty state: cỡ chữ, khoảng cách theo size", async ({ page }) => {
         textWidth: Math.round(header.width),
       }
     })
-  // Thứ tự trên trang: basic (sm), size md, size lg.
+  // Thứ tự trên trang: basic (sm), size md, size lg, xs (Figma Multi-select no-results: khe 12, 2, 12).
   expect(await measure(0)).toEqual({ title: "16px", desc: "14px", mediaToTitle: 16, titleToDesc: 4, headerToActions: 24, textWidth: 352 })
   expect(await measure(1)).toEqual({ title: "18px", desc: "14px", mediaToTitle: 20, titleToDesc: 8, headerToActions: 32, textWidth: 352 })
   expect(await measure(2)).toEqual({ title: "20px", desc: "16px", mediaToTitle: 20, titleToDesc: 8, headerToActions: 32, textWidth: 352 })
+  expect(await measure(3)).toEqual({ title: "14px", desc: "14px", mediaToTitle: 12, titleToDesc: 2, headerToActions: 12, textWidth: 286 })
   await expect(section(page, "basic").getByRole("heading", { level: 3, name: "Chưa có dự án" })).toBeVisible()
 })
 
