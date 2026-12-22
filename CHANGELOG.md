@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 18/12/2026
 
+- **Blocks**: `blog-post-04` (trang chính sách có Tabs), `blog-post-05` (bài viết ảnh bìa rộng và cột bản tin).
 - **Blocks**: `blog-post-02` (bài viết có dải ảnh cuộn ngang), `blog-post-03` (bài viết đầu trang căn giữa).
 - **Blocks**: `blog-post-01` (trang bài viết blog: ảnh bìa lớn, thân bài, tác giả và chia sẻ).
 - **Blocks**: `blog-23`, `blog-24` (section blog dải thẻ cuộn ngang dùng Carousel).
