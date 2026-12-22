@@ -1109,3 +1109,23 @@ for (const [name, slot, desk, mob, cards] of [
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(393)
   })
 }
+
+test("block blog-post-01: số đo Figma từng khối thân bài, h1 duy nhất, nút Copy link chép địa chỉ", async ({ page, context }) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"])
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto("/view/blog-post-01")
+  const root = page.locator("[data-slot=blog-post-large-image]")
+  expect(Math.round((await root.boundingBox())!.height)).toBe(5401)
+  expect(Math.round((await root.locator("header").boundingBox())!.height)).toBe(1145)
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("UX review presentations")
+  await expect(root.getByRole("heading", { level: 2 })).toHaveCount(4)
+  const blocks = await root.locator(".max-w-\\[672px\\] > *").evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().height)))
+  expect(blocks).toEqual([58, 224, 580, 112, 296, 364, 80, 224, 80, 252, 1028, 252, 538, 72])
+  await root.getByRole("button", { name: "Copy link" }).click()
+  await expect(root.getByRole("button", { name: "Copied" })).toBeVisible()
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toContain("/view/blog-post-01")
+  for (const name of ["Share on X", "Share on Facebook", "Share on LinkedIn"]) await expect(root.getByRole("button", { name })).toBeVisible()
+  await page.setViewportSize({ width: 393, height: 852 })
+  await page.goto("/view/blog-post-01")
+  expect(Math.round((await root.boundingBox())!.height)).toBe(5265)
+})
