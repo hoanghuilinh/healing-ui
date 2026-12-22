@@ -2394,6 +2394,18 @@ export const DOC_SECTIONS: readonly DocSection[] = [
   {
     "page": "Color picker",
     "href": "/docs/components/color-picker",
+    "id": "palette",
+    "title": "Bảng màu"
+  },
+  {
+    "page": "Color picker",
+    "href": "/docs/components/color-picker",
+    "id": "modal",
+    "title": "Hộp thoại"
+  },
+  {
+    "page": "Color picker",
+    "href": "/docs/components/color-picker",
     "id": "minimal",
     "title": "Minimal"
   },

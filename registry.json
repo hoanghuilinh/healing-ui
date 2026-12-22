@@ -4422,6 +4422,26 @@
       ]
     },
     {
+      "name": "color-picker-modal",
+      "type": "registry:ui",
+      "title": "Color picker modal",
+      "description": "Hộp thoại chọn màu theo Figma Color picker modal: lưới 17 sắc × 11 bậc, độ trong, mã màu, màu đã lưu; Base UI Dialog chứa ColorPicker variant palette.",
+      "dependencies": ["@base-ui/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/color-picker",
+        "@healing/dialog"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/color-picker#modal",
+      "files": [
+        {
+          "path": "registry/healing/ui/color-picker-modal.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "color-picker-popover",
       "type": "registry:ui",
       "title": "Color picker popover",
