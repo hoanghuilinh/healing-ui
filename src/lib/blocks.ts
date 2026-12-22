@@ -204,7 +204,7 @@ export const BLOCKS: readonly Block[] = [
     description: "Phần đầu trang con chữ giữa: subheading, tiêu đề h1, mô tả, nút Chat to sales và Get started; theme default và brand.",
     category: "marketing",
     figma: "1322:1923",
-    files: ["registry/healing/blocks/header-01/page.tsx", "registry/healing/blocks/header-01/components/header-section.tsx"],
+    files: ["registry/healing/blocks/header-01/page.tsx", "registry/healing/blocks/header-01/components/header-section-header-01.tsx"],
   },
   {
     name: "header-02",
@@ -212,7 +212,7 @@ export const BLOCKS: readonly Block[] = [
     description: "Phần đầu trang con canh trái có ô tìm (trang Blog, Help); theme default và brand.",
     category: "marketing",
     figma: "1322:1923",
-    files: ["registry/healing/blocks/header-02/page.tsx", "registry/healing/blocks/header-02/components/header-section.tsx"],
+    files: ["registry/healing/blocks/header-02/page.tsx", "registry/healing/blocks/header-02/components/header-section-header-02.tsx"],
   },
   {
     name: "contact-01",
