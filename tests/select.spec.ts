@@ -6,6 +6,7 @@ const PAGE = "/docs/components/select"
 
 test("select: tên từ FieldLabel, mở bằng mũi tên, Enter chọn, focus về ô", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   const cb = page.getByRole("combobox", { name: "Trái cây" })
   await expect(cb).toHaveAccessibleDescription(/Chọn một giá trị/)
   await cb.focus()
@@ -22,6 +23,7 @@ test("select: tên từ FieldLabel, mở bằng mũi tên, Enter chọn, focus v
 
 test("select: menu dưới ô cách 4, rộng bằng ô; dòng đã chọn aria-selected; Esc đóng", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   const cb = page.getByRole("combobox", { name: "size md" })
   await cb.click()
   const popup = page.locator("[data-slot=select-content]")
@@ -42,6 +44,7 @@ test("select: menu dưới ô cách 4, rộng bằng ô; dòng đã chọn aria-
 
 test("select: 4 cỡ cao 32, 36, 40, 44", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   for (const [size, h] of [["xs", 32], ["sm", 36], ["md", 40], ["lg", 44]] as const) {
     const cb = page.getByRole("combobox", { name: `size ${size}` })
     expect(await cb.evaluate((el) => (el as HTMLElement).offsetHeight)).toBe(h)
@@ -50,6 +53,7 @@ test("select: 4 cỡ cao 32, 36, 40, 44", async ({ page }) => {
 
 test("select: Field lỗi thì aria-invalid và hiện icon; chỉ đọc mở xem được, không đổi được", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   const invalid = page.getByRole("combobox", { name: "Lỗi" })
   await expect(invalid).toHaveAttribute("aria-invalid", "true")
   await expect(invalid.locator("[data-slot=select-error-icon]")).toBeVisible()

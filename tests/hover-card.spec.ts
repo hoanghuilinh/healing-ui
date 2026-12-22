@@ -5,6 +5,7 @@ const PAGE = "/docs/components/hover-card"
 
 test("hover-card: focus hiện thẻ, Esc đóng, khung 320", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   const link = page.getByRole("link", { name: "@hoanglinh" })
   await expect(link).toHaveAttribute("href", "#profile")
   await link.focus()
@@ -21,6 +22,7 @@ test("hover-card: focus hiện thẻ, Esc đóng, khung 320", async ({ page }) =
 
 test("hover-card: rê chuột mở sau khoảng chờ", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   await page.getByRole("link", { name: "@hoanglinh" }).hover()
   const card = page.locator("[data-slot=hover-card-content]")
   await page.waitForTimeout(250)

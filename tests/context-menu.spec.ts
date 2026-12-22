@@ -7,6 +7,7 @@ const PAGE = "/docs/components/context-menu"
 
 test("context-menu: chuột phải mở menu tại con trỏ, dòng md cao 36, Esc đóng", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   const area = page.locator('section[aria-labelledby="basic"] [data-slot=context-menu-trigger]')
   await area.scrollIntoViewIfNeeded()
   const box = (await area.boundingBox())!
@@ -29,6 +30,7 @@ test("context-menu: chuột phải mở menu tại con trỏ, dòng md cao 36, E
 
 test("context-menu: focus vùng rồi Shift+F10 mở; ↓ đi dòng; checkbox đổi aria-checked", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   const area = page.locator('section[aria-labelledby="checkbox-radio"] [data-slot=context-menu-trigger]')
   await area.focus()
   await page.keyboard.press("Shift+F10")
@@ -42,6 +44,7 @@ test("context-menu: focus vùng rồi Shift+F10 mở; ↓ đi dòng; checkbox đ
 
 test("context menu mobile: rộng 250, lề ngang 16, dòng 44, icon 20, chữ Text sm", async ({ page }) => {
   await page.goto("/docs/components/context-menu")
+  await page.waitForLoadState("networkidle")
   await page.getByText("Nhấn giữ (hoặc chuột phải) vào ảnh").click({ button: "right" })
   const menu = page.getByRole("menu")
   await expect(menu).toBeVisible()

@@ -5,6 +5,7 @@ const PAGE = "/docs/components/tree-view"
 
 test("tree view: phím theo APG", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   const tree = page.getByRole("tree", { name: "Tệp dự án", exact: true })
   const item = (name: string) => tree.getByRole("treeitem", { name, exact: true })
   // Tab vào cây: tới mục đã chọn, sau đó chỉ một mục có tabindex 0.
@@ -40,6 +41,7 @@ test("tree view: phím theo APG", async ({ page }) => {
 
 test("tree view: chọn nhiều và bấm chuột", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   const tree = page.getByRole("tree", { name: "Danh mục" })
   await expect(tree).toHaveAttribute("aria-multiselectable", "true")
   await tree.getByRole("treeitem", { name: "Quần" }).click()
@@ -50,6 +52,7 @@ test("tree view: chọn nhiều và bấm chuột", async ({ page }) => {
 
 test("tree view: số đo theo Figma (bo 6, icon cách chữ)", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   // Figma .Tree view item: bo 6; icon cách chữ 6 (sm), 8 (md).
   const gap = (name: string) =>
     page

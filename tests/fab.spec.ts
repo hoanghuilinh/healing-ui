@@ -2,6 +2,7 @@ import { expect, test } from "@playwright/test"
 
 test("FAB: số đo Figma, tên đọc", async ({ page }) => {
   await page.goto("/docs/components/fab")
+  await page.waitForLoadState("networkidle")
   const brand = page.getByRole("group", { name: "Kind brand" })
   const box = async (name: string) => (await brand.getByRole("button", { name, exact: true }).boundingBox())!
   const sm = await box("Thêm (brand sm)")

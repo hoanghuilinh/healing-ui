@@ -5,6 +5,7 @@ const PAGE = "/docs/components/menubar"
 
 test("menubar: cỡ, mở bằng phím, chuyển menu, Esc", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   const bar = page.getByRole("menubar").first()
   expect((await bar.boundingBox())?.height).toBe(40)
   const file = bar.getByRole("menuitem", { name: "Tệp" })
@@ -27,6 +28,7 @@ test("menubar: cỡ, mở bằng phím, chuyển menu, Esc", async ({ page }) =>
 
 test("menubar: mục đang mở nền bg-active chữ text-primary (Figma open)", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   const file = page.getByRole("menubar").first().getByRole("menuitem", { name: "Tệp" })
   const before = await file.evaluate((el) => getComputedStyle(el).backgroundColor)
   await file.click()

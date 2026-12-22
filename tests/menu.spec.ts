@@ -6,6 +6,7 @@ const PAGE = "/docs/components/menu"
 
 test("menu: nút mở có aria-haspopup, ↓ mở vào dòng đầu, Esc đóng và trả focus", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   const trigger = page.getByRole("button", { name: "Tuỳ chọn" })
   await expect(trigger).toHaveAttribute("aria-haspopup", "menu")
   await trigger.focus()
@@ -23,6 +24,7 @@ test("menu: nút mở có aria-haspopup, ↓ mở vào dòng đầu, Esc đóng 
 
 test("menu: mở dưới nút cách 8, rộng 216 tới 320; dòng sm cao 32, md cao 36; danger màu lỗi", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   await page.getByRole("button", { name: "Tuỳ chọn" }).click()
   const popup = page.locator("[data-slot=menu-content]")
   await expect(popup).toBeVisible()
@@ -54,6 +56,7 @@ test("menu: mở dưới nút cách 8, rộng 216 tới 320; dòng sm cao 32, md
 
 test("menu: nút ba chấm có tên; checkbox, radio đổi aria-checked", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   const dots = page.getByRole("button", { name: "Thêm hành động" })
   await expect(dots).toHaveAttribute("aria-haspopup", "menu")
 
@@ -72,6 +75,7 @@ test("menu: nút ba chấm có tên; checkbox, radio đổi aria-checked", async
 
 test("menu: → mở menu con bên phải, ← đóng và về dòng mở", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   await page.getByRole("button", { name: "Tệp" }).click()
   const sub = page.getByRole("menuitem", { name: "Chia sẻ" })
   await sub.hover()
@@ -93,24 +97,27 @@ test("menu: → mở menu con bên phải, ← đóng và về dòng mở", asyn
 
 test("menu: MenuHeader sát mép trên, cao 64, cách dòng đầu 6; ↓ vào thẳng dòng đầu (header không là menuitem)", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   const trigger = page.getByRole("button", { name: "Có avatar" })
   await trigger.focus()
   await page.keyboard.press("ArrowDown")
   const menu = page.getByRole("menu")
   await expect(page.getByRole("menuitem", { name: "Hồ sơ" })).toBeFocused()
-  const geo = await menu.evaluate((m) => {
+  // Đang mở thì menu còn phóng to dần: đo tới khi đứng yên.
+  const geo = () => menu.evaluate((m) => {
     const box = m.getBoundingClientRect()
     const h = m.querySelector("[data-slot=menu-header]")!.getBoundingClientRect()
     const first = m.querySelector("[role=menuitem]")!.getBoundingClientRect()
     return { top: h.top - box.top, height: h.height, gap: first.top - h.bottom }
   })
-  expect(geo).toEqual({ top: 0, height: 64, gap: 6 })
+  await expect.poll(geo).toEqual({ top: 0, height: 64, gap: 6 })
   await expect(menu.locator("[data-slot=menu-header]")).toContainText("Hoàng Linh")
 })
 
 test("menu: khung cao tối đa 320 rồi cuộn (Figma Menu slot)", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 })
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   await page.getByRole("button", { name: "Tuỳ chọn" }).click()
   const menu = page.getByRole("menu")
   await expect(menu).toBeVisible()
@@ -119,6 +126,7 @@ test("menu: khung cao tối đa 320 rồi cuộn (Figma Menu slot)", async ({ pa
 
 test("menu: MenuAccountItem là menuitemradio, cao 60 (đệm 2 + 56), chọn đổi aria-checked và vòng radio", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   await page.getByRole("button", { name: "Đổi tài khoản" }).click()
   const linh = page.getByRole("menuitemradio", { name: /Hoàng Linh/ })
   const studio = page.getByRole("menuitemradio", { name: /Healing Studio/ })

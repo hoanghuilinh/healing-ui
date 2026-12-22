@@ -9,6 +9,7 @@ const sec = (page: Page, id: string) => page.locator(`section[aria-labelledby="$
 
 test("radio-group: role radiogroup có tên từ legend, mô tả; bấm nhãn chọn; mũi tên đổi lựa chọn", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   const group = sec(page, "vertical").getByRole("radiogroup", { name: "Nhận bản tin" })
   await expect(group).toHaveAccessibleDescription("Gửi vào sáng thứ Hai.")
   const week = group.getByRole("radio", { name: "Hằng tuần" })
@@ -24,6 +25,7 @@ test("radio-group: role radiogroup có tên từ legend, mô tả; bấm nhãn c
 
 test("radio-group: dọc cách 12 px, ngang cách 16 px và rộng bằng hàng mục", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   const ys = await sec(page, "vertical")
     .locator("[data-slot=radio-group] > *")
     .evaluateAll((els) => {
@@ -41,6 +43,7 @@ test("radio-group: dọc cách 12 px, ngang cách 16 px và rộng bằng hàng 
 
 test("radio-group: size sm, md vòng 16, 20 px, chấm 6, 8 px; nhãn 14, 16 px; gợi ý 12, 14 px", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   const got = await sec(page, "size")
     .locator("[data-slot=radio-group]")
     .evaluateAll((gs) =>
@@ -59,6 +62,7 @@ test("radio-group: size sm, md vòng 16, 20 px, chấm 6, 8 px; nhãn 14, 16 px;
 
 test("radio-group: invalid đặt lỗi mọi mục (đã chọn nền đỏ) và hiện FieldError; disabled khoá mọi mục", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   const inv = sec(page, "invalid").getByRole("radiogroup").nth(1)
   await expect(inv.getByText("Bản tin hằng ngày đã ngừng, chọn lựa chọn khác.")).toBeVisible()
   for (const r of await inv.locator("[data-slot=radio-group-item]").all()) await expect(r).toHaveAttribute("data-invalid", "")
@@ -81,6 +85,7 @@ test("radio-group: invalid đặt lỗi mọi mục (đã chọn nền đỏ) v�
 
 test("radio-group: mục khoá riêng có lý do; form báo lỗi khi chưa chọn, lưu giá trị", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   await expect(sec(page, "description").getByRole("radio", { name: "Hoả tốc" })).toHaveAttribute("aria-disabled", "true")
   const s = sec(page, "form")
   await s.getByRole("button", { name: "Lưu" }).click()
@@ -93,6 +98,7 @@ test("radio-group: mục khoá riêng có lý do; form báo lỗi khi chưa ch�
 
 test("radio: vòng cách chữ 8 px ở sm, 12 px ở md, lg (Figma text=true)", async ({ page }) => {
   await page.goto("/review/radio")
+  await page.waitForLoadState("networkidle")
   const items = page.locator("#text [data-slot=field-item]")
   for (const [i, gap] of [[0, 8], [1, 12], [2, 12]] as const) {
     const g = await items.nth(i).evaluate((el) => getComputedStyle(el).columnGap)

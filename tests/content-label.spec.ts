@@ -2,6 +2,7 @@ import { expect, test } from "@playwright/test"
 
 test("Content label: số đo Figma, Switch có tên, nút gỡ", async ({ page }) => {
   await page.goto("/docs/components/content-label")
+  await page.waitForLoadState("networkidle")
   const blocks = page.locator("section[aria-labelledby=size-container] [data-slot=content-label]")
   const h = async (i: number) => Math.round((await blocks.nth(i).boundingBox())!.height)
   expect([await h(0), await h(1), await h(2), await h(3)]).toEqual([40, 72, 48, 80])

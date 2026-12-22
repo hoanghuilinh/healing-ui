@@ -7,6 +7,7 @@ const section = (page: import("@playwright/test").Page, id: string) => page.loca
 
 test("card: đo theo Figma", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   const m = await section(page, "size")
     .locator("[data-slot=card]")
     .evaluateAll((els) =>
@@ -29,6 +30,7 @@ test("card: đo theo Figma", async ({ page }) => {
 
 test("card: bấm được cả thẻ, hành động riêng vẫn bấm được", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   const card = section(page, "interactive").locator("[data-slot=card]").first()
   await card.scrollIntoViewIfNeeded()
   const box = (await card.boundingBox())!
@@ -51,6 +53,7 @@ test("card: header avatar, nút xuống dòng dưới tablet, menu góc", async 
   }
   await page.setViewportSize({ width: 1280, height: 900 })
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   let b = await box()
   expect(b.heading.left - b.avatar.right).toBe(8)
   expect(b.buttons.top).toBe(b.menu.top)

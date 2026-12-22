@@ -2,6 +2,7 @@ import { expect, test } from "@playwright/test"
 
 test("Inline field: số đo Figma, nhãn thật, số, chọn, màu", async ({ page }) => {
   await page.goto("/docs/components/inline-field")
+  await page.waitForLoadState("networkidle")
   const frame = (name: string) =>
     page.getByRole("textbox", { name }).evaluate((el) => {
       const f = el.closest("[data-slot=inline-field]")!

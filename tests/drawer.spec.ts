@@ -8,6 +8,7 @@ const section = (page: import("@playwright/test").Page, id: string) => page.loca
 test("drawer: đo theo Figma", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 })
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   for (const [label, width] of [
     ["Mở sm", 384],
     ["Mở md", 448],
@@ -37,6 +38,7 @@ test("drawer: đo theo Figma", async ({ page }) => {
 
 test("drawer: tên, focus, đóng", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   const trigger = section(page, "basic").getByRole("button", { name: "Sửa hồ sơ" })
   await trigger.click()
   const dlg = page.getByRole("dialog", { name: "Sửa hồ sơ" })
@@ -62,6 +64,7 @@ test("drawer: tên, focus, đóng", async ({ page }) => {
 
 test("drawer: nhiều bước, header có icon và số đếm, panel inline", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   await section(page, "steps").getByRole("button", { name: "Tạo dự án" }).click()
   const dlg = page.getByRole("dialog", { name: "Thông tin dự án" })
   await expect(dlg.getByRole("button", { name: "Bước trước" })).toHaveCount(0)
@@ -93,6 +96,7 @@ test("drawer: nhiều bước, header có icon và số đếm, panel inline", a
 test("bottom sheet: tay nắm 36x5, bo trên 20, header lề 16, chân 77; action sheet: thẻ bo 16, mục 44, focus mục đầu, mũi tên, chọn là đóng", async ({ page }) => {
   await page.setViewportSize({ width: 393, height: 852 })
   await page.goto("/docs/components/drawer")
+  await page.waitForLoadState("networkidle")
   await page.getByRole("button", { name: "Sheet fit" }).click()
   const sheet = page.getByRole("dialog", { name: "Chia sẻ album" })
   await expect(sheet).toBeVisible()

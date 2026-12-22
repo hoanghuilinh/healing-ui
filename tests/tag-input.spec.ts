@@ -5,6 +5,7 @@ const PAGE = "/docs/components/tag-input"
 
 test("tag input: thêm, xoá bằng phím", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   const input = page.getByRole("textbox", { name: "Nhãn", exact: true })
   const field = page.locator("[data-slot=field]").first()
   const tags = field.locator("[data-slot=tag]")
@@ -39,6 +40,7 @@ test("tag input: thêm, xoá bằng phím", async ({ page }) => {
 
 test("tag input: dán danh sách, thẻ sai, cao ô", async ({ page, context }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   const email = page.getByRole("textbox", { name: "Mời thành viên" })
   await expect(page.getByRole("button", { name: "Xoá an@healing, giá trị không hợp lệ" })).toBeVisible()
   await expect(email).toHaveAttribute("aria-invalid", "true")
@@ -56,6 +58,7 @@ test("tag input: dán danh sách, thẻ sai, cao ô", async ({ page, context }) 
 
 test("tag input multi-line: ô cao 128, kéo giãn dọc, bộ đếm theo số thẻ", async ({ page }) => {
   await page.goto("/docs/components/tag-input")
+  await page.waitForLoadState("networkidle")
   const sec = page.locator('section[aria-labelledby="multi-line"]')
   const box = sec.locator("[data-slot=tag-input]")
   await expect(box).toHaveAttribute("data-layout", "multi-line")
@@ -76,6 +79,7 @@ test("tag input multi-line: ô cao 128, kéo giãn dọc, bộ đếm theo số 
 
 test("tag input: cỡ thẻ, chữ gõ, đệm và icon lỗi theo Figma", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   // Figma single-line: thẻ 20 (xs, sm), 24 (md, lg); đệm phải 8 (xs), 12 (sm, md, lg); thẻ cách chữ 6.
   for (const [s, tagH, pr] of [["xs", 20, "8px"], ["sm", 20, "12px"], ["md", 24, "12px"], ["lg", 24, "12px"]] as const) {
     const input = page.getByRole("textbox", { name: `Nhãn (${s})` })

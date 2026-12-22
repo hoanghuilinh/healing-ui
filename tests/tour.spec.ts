@@ -5,6 +5,7 @@ const PAGE = "/docs/components/tour"
 
 test("tour: focus vào Next, đi tới lui, khung 320 neo dưới đích", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   await page.getByRole("button", { name: "Bắt đầu tour" }).click()
   const tour = page.getByRole("dialog", { name: "Tìm nhanh" })
   await expect(tour).toBeVisible()
@@ -28,6 +29,7 @@ test("tour: focus vào Next, đi tới lui, khung 320 neo dưới đích", async
 
 test("tour: Esc kết thúc, focus về phần tử đích; bấm ra ngoài không đóng", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   await page.getByRole("button", { name: "Bắt đầu tour" }).click()
   const tour = page.locator("[data-slot=tour]")
   await page.getByRole("button", { name: "Next" }).click()
@@ -40,6 +42,7 @@ test("tour: Esc kết thúc, focus về phần tử đích; bấm ra ngoài khô
 
 test("tour: Done ở bước cuối gọi onFinish, Skip ẩn ở bước cuối", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   await page.getByRole("button", { name: "Bắt đầu tour" }).click()
   await page.getByRole("button", { name: "Next" }).click()
   await page.getByRole("button", { name: "Next" }).click()
@@ -52,6 +55,7 @@ test("tour: Done ở bước cuối gọi onFinish, Skip ẩn ở bước cuối
 
 test("tour: side left đặt khung bên trái đích", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   await page.getByRole("button", { name: "side left" }).click()
   const tour = page.locator("[data-slot=tour]")
   await expect(tour).toBeVisible()
@@ -63,6 +67,7 @@ test("tour: side left đặt khung bên trái đích", async ({ page }) => {
 
 test("tour spotlight: lớp phủ khoét sáng theo phần tử đích, không chặn chuột", async ({ page }) => {
   await page.goto("/docs/components/tour")
+  await page.waitForLoadState("networkidle")
   await page.getByRole("button", { name: "Xem với spotlight" }).click()
   const spot = page.locator("[data-slot=tour-spotlight]")
   await expect(spot).toBeVisible()
@@ -86,6 +91,7 @@ test("tour spotlight: lớp phủ khoét sáng theo phần tử đích, không c
 
 test("tour Stable: mũi tên 12 xoay 45°, viền border-secondary, tâm nằm trên mép khung (Figma CS-121)", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   await page.getByRole("button", { name: "Bắt đầu tour" }).click()
   const tour = page.locator("[data-slot=tour]")
   const arrow = tour.locator("[data-slot=tour-arrow]")

@@ -2,6 +2,7 @@ import { expect, test } from "@playwright/test"
 
 test("Social button: số đo Figma, tên đọc, nhóm", async ({ page }) => {
   await page.goto("/docs/components/social-button")
+  await page.waitForLoadState("networkidle")
   const sizes = page.locator("section[aria-labelledby=sizes]")
   const md = (await sizes.getByRole("button", { name: "Sign in with Google" }).first().boundingBox())!
   expect(md.height).toBe(40)

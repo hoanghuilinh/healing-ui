@@ -4,6 +4,7 @@ const PAGE = "/docs/components/slider-field"
 
 test("slider field: tên từ nhãn, phím mũi tên đổi giá trị, cao theo size", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   const slider = page.getByRole("slider", { name: "Độ mờ" }).first()
   await expect(slider).toHaveAttribute("aria-valuenow", "60")
   await slider.focus()
@@ -30,6 +31,7 @@ test("slider field: tên từ nhãn, phím mũi tên đổi giá trị, cao theo
 
 test("slider field: Enter mở ô gõ, Enter lưu (làm tròn, giới hạn thang), Esc huỷ", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   const field = page.locator("[data-slot=slider-field]").first()
   const slider = field.getByRole("slider")
   await slider.focus()

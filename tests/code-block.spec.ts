@@ -8,6 +8,7 @@ const PAGE = "/docs/components/code-block"
 test("code block: horizontal, vertical, tô màu, chép", async ({ page, context }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"])
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   const block = page.locator("[data-slot=code-block][data-variant=horizontal]").first()
   await expect(block.locator("[data-slot=code-block-line-numbers]")).toHaveAttribute("aria-hidden", "true")
   await expect(block.locator("[data-slot=code-block-line-numbers] > div")).toHaveCount(8)
@@ -31,6 +32,7 @@ test("code block: horizontal, vertical, tô màu, chép", async ({ page, context
 
 test("code block: tab và thu gọn", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   const tabs = page.getByRole("tablist", { name: "Lệnh cài Code block" })
   await expect(tabs.getByRole("tab")).toHaveCount(4)
   await tabs.getByRole("tab", { name: "pnpm", exact: true }).focus()
@@ -49,6 +51,7 @@ test("code block: tab và thu gọn", async ({ page }) => {
 
 test("code block: số đo theo Figma (nút nổi góc, Show more đè che mờ)", async ({ page }) => {
   await page.goto("/review/code-block")
+  await page.waitForLoadState("networkidle")
   const block = page.locator("#horizontal [data-slot=code-block]")
   const b = (await block.boundingBox())!
   const actions = (await block.locator("[data-slot=code-block-actions]").boundingBox())!

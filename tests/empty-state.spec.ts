@@ -7,6 +7,7 @@ const section = (page: import("@playwright/test").Page, id: string) => page.loca
 
 test("empty state: cỡ chữ, khoảng cách theo size", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   const roots = page.locator("[data-slot=empty-state]")
   const measure = (i: number) =>
     roots.nth(i).evaluate((root) => {
@@ -35,6 +36,7 @@ test("empty state: cỡ chữ, khoảng cách theo size", async ({ page }) => {
 test("empty state: mobile xếp dọc, nút chính trên", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 800 })
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   const sec = section(page, "basic")
   const primary = await sec.getByRole("button", { name: "Tạo dự án" }).boundingBox()
   const secondary = await sec.getByRole("button", { name: "Tìm hiểu thêm" }).boundingBox()

@@ -7,6 +7,7 @@ const PAGE = "/docs/components/avatar-group"
 
 test("avatar group: cỡ, độ chồng, ô +N, nút thêm", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   for (const [size, px, overlap] of [
     ["sm", 24, 4],
     ["md", 32, 8],
@@ -40,6 +41,7 @@ test("avatar group: cỡ, độ chồng, ô +N, nút thêm", async ({ page }) =>
 
 test("avatar group: compact", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   for (const [size, h, avatar] of [
     ["sm", 28, 24],
     ["md", 36, 32],
