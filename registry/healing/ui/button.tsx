@@ -1,9 +1,9 @@
 "use client"
 
 import * as React from "react"
-import { Button as ButtonPrimitive } from "@base-ui/react/button"
 
 import { cn } from "@/registry/healing/lib/utils"
+import { ButtonRoot, type ButtonRootProps } from "@/registry/healing/ui/button-root"
 import { SpinnerGraphic } from "@/registry/healing/ui/spinner"
 import {
   buttonVariants,
@@ -24,7 +24,7 @@ type ButtonTone =
   /** Figma Tactile button: tone default (brand), neutral (gray), success (green), danger (red). */
   | { hierarchy: "tactile"; tone?: TactileTone }
 
-type ButtonProps = Omit<ButtonPrimitive.Props, "className"> &
+type ButtonProps = Omit<ButtonRootProps, "className"> &
   ButtonTone & {
     className?: string
     size?: ButtonSize
@@ -60,7 +60,7 @@ function Button({
   const labelId = React.useId()
 
   return (
-    <ButtonPrimitive
+    <ButtonRoot
       data-slot="button"
       type={type}
       disabled={disabled || loading}
@@ -105,7 +105,7 @@ function Button({
           ) : null}
         </>
       )}
-    </ButtonPrimitive>
+    </ButtonRoot>
   )
 }
 

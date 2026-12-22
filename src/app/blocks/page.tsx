@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 
+import { BlockHashRedirect } from "@/components/BlockHashRedirect"
 import { BLOCK_CATEGORIES, BLOCK_GROUPS, BLOCKS } from "@/lib/blocks"
 import { CONTAINER } from "@/lib/site"
 import { cn } from "@/registry/healing/lib/utils"
@@ -12,6 +13,7 @@ export const metadata: Metadata = { title: "Blocks" }
 export default function BlocksPage() {
   return (
     <div className={cn(CONTAINER, "flex flex-col gap-6xl py-6xl")}>
+      <BlockHashRedirect groups={BLOCK_GROUPS.map(({ slug }) => slug)} />
       <header className="flex flex-col gap-md">
         <h1 className="text-display-sm font-semibold">Blocks</h1>
         <p className="max-w-(--paragraph-max-width) text-tertiary">

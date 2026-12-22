@@ -123,7 +123,7 @@ function BlogPostCard({ post, featured = false }: { post: BlogPost; featured?: b
             <h2 className={cn("flex items-start justify-between gap-2xl font-semibold text-primary", featured ? "text-lg tablet:text-display-xs" : "text-lg")}>
               <a
                 href={post.href}
-                className="rounded-xs outline-none after:absolute after:inset-0 after:rounded-2xl after:content-[''] focus-visible:after:shadow-focus-ring"
+                className="rounded-xs outline-none after:absolute after:inset-0 after:z-1 after:rounded-2xl after:content-[''] focus-visible:after:shadow-focus-ring"
               >
                 {post.title}
               </a>

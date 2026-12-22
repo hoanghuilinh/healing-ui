@@ -109,7 +109,7 @@ function BlogPostCard({ post }: { post: BlogPost }) {
             <h3 className="flex items-start justify-between gap-2xl text-lg font-semibold text-primary">
               <a
                 href={post.href}
-                className="rounded-xs outline-none after:absolute after:inset-0 after:rounded-2xl after:content-[''] focus-visible:after:shadow-focus-ring"
+                className="rounded-xs outline-none after:absolute after:inset-0 after:z-1 after:rounded-2xl after:content-[''] focus-visible:after:shadow-focus-ring"
               >
                 {post.title}
               </a>

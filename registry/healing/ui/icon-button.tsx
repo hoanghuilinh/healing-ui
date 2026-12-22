@@ -1,9 +1,9 @@
 "use client"
 
 import * as React from "react"
-import { Button as ButtonPrimitive } from "@base-ui/react/button"
 
 import { cn } from "@/registry/healing/lib/utils"
+import { ButtonRoot, type ButtonRootProps } from "@/registry/healing/ui/button-root"
 import { SpinnerGraphic } from "@/registry/healing/ui/spinner"
 import {
   buttonVariants,
@@ -91,7 +91,7 @@ const COUNT_POS: Record<IconButtonSize, string> = {
 }
 
 type IconButtonProps = Omit<
-  ButtonPrimitive.Props,
+  ButtonRootProps,
   "className" | "children" | "aria-label"
 > &
   IconButtonTone & {
@@ -131,7 +131,7 @@ function IconButton({
   ...props
 }: IconButtonProps) {
   const button = (
-    <ButtonPrimitive
+    <ButtonRoot
       data-slot="icon-button"
       type={type}
       aria-label={accessibleLabel}
@@ -182,7 +182,7 @@ function IconButton({
           className={cn("absolute", COUNT_POS[size])}
         />
       ) : null}
-    </ButtonPrimitive>
+    </ButtonRoot>
   )
   if (tooltip === false) return button
   return (

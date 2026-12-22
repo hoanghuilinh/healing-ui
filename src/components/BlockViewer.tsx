@@ -22,16 +22,61 @@ type Viewport = keyof typeof VIEWPORTS
 
 export type BlockFile = { path: string; code: string }
 
-export function BlockViewer({ block, files, install }: { block: Block; files: readonly BlockFile[]; install: React.ReactNode }) {
+const FRAME_MIN = 320
+const FRAME_MAX = 900
+
+/** Khung cao theo block: thấp nhất 320 (đủ chỗ mở một menu), cao nhất 900 rồi cuộn bên trong. */
+function fitFrame(frame: HTMLIFrameElement) {
+  const main = frame.contentDocument?.getElementById("main")
+  if (!main) return
+  const before = frame.getBoundingClientRect()
+  // Luôn đo lúc khung cao 900: block cao bằng màn hình (min-h-dvh) báo đúng 900 thay vì co dần theo khung.
+  frame.style.height = `${FRAME_MAX}px`
+  const height = Math.min(FRAME_MAX, Math.max(FRAME_MIN, Math.ceil(main.getBoundingClientRect().height)))
+  frame.style.height = `${height}px`
+  // Khung nằm phía trên màn hình đổi cao thì trang phải đứng yên; Safari chưa tự giữ chỗ (overflow-anchor).
+  if (before.bottom < 0 && !CSS.supports("overflow-anchor", "auto")) window.scrollBy(0, height - before.height)
+}
+
+/** Theo dõi nội dung trong iframe: tải xong, đổi bề ngang, block tự đổi cao thì khung đổi theo. */
+function useFittedFrame() {
+  const ref = React.useRef<HTMLIFrameElement>(null)
+  const observer = React.useRef<ResizeObserver>(null)
+  const watch = React.useCallback(() => {
+    const frame = ref.current
+    const main = frame?.contentDocument?.getElementById("main")
+    observer.current?.disconnect()
+    if (!frame || !main) return
+    observer.current = new ResizeObserver(() => fitFrame(frame))
+    observer.current.observe(main)
+  }, [])
+  React.useEffect(() => {
+    // Iframe có thể tải xong trước khi React gắn onLoad.
+    watch()
+    return () => observer.current?.disconnect()
+  }, [watch])
+  return { ref, onLoad: watch }
+}
+
+type BlockViewerProps = {
+  block: Block
+  files: readonly BlockFile[]
+  /** Chiều cao block ở cỡ Desktop, đo sẵn (pnpm blocks:heights): khung đúng cỡ ngay từ đầu. Không có: 900. */
+  height?: number
+  install: React.ReactNode
+}
+
+export function BlockViewer({ block, files, height = FRAME_MAX, install }: BlockViewerProps) {
   const [viewport, setViewport] = React.useState<Viewport>("desktop")
   const [file, setFile] = React.useState(files[0]?.path ?? "")
   const current = files.find((f) => f.path === file) ?? files[0]
   const headingId = `${block.name}-title`
+  const frame = useFittedFrame()
   return (
     <section aria-labelledby={headingId} data-slot="block-viewer" data-block={block.name} className="flex scroll-mt-20 flex-col gap-xl" id={block.name}>
       <Tabs defaultValue="preview" className="gap-xl">
         <div className="flex flex-wrap items-center gap-x-2xl gap-y-md">
-          <div className="mr-auto flex min-w-0 basis-full flex-col gap-xs desktop:basis-auto">
+          <div className="mr-auto flex min-w-0 basis-full flex-col gap-xs desktop:flex-1 desktop:basis-0">
             <h2 id={headingId} className="text-lg font-semibold">
               <a href={`#${block.name}`} className="hover:underline">
                 {block.title}
@@ -62,11 +107,12 @@ export function BlockViewer({ block, files, install }: { block: Block; files: re
         <TabsContent value="preview">
           <div className="flex justify-center overflow-hidden rounded-xl border border-secondary bg-secondary">
             <iframe
+              {...frame}
               src={`/view/${block.name}`}
               title={`${block.title}: xem trước`}
               loading="lazy"
-              style={{ width: VIEWPORTS[viewport].width }}
-              className={cn("h-[900px] max-w-full bg-primary", viewport !== "desktop" && "border-x border-secondary")}
+              style={{ width: VIEWPORTS[viewport].width, "--block-height": `${Math.max(FRAME_MIN, height)}px` } as React.CSSProperties}
+              className={cn("h-[900px] max-w-full bg-primary desktop:h-(--block-height)", viewport !== "desktop" && "border-x border-secondary")}
             />
           </div>
         </TabsContent>

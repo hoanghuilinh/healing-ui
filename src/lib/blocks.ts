@@ -3021,6 +3021,130 @@ export const BLOCKS: readonly Block[] = [
     ],
   },
   {
+    name: "metric-card-01",
+    title: "Metric card 01",
+    description:
+      "Hàng thẻ số liệu cơ bản: icon, nhãn, giá trị, xu hướng so với tháng trước, menu ba chấm; bốn cột, hẹp dần còn hai và một.",
+    category: "application",
+    figma: "19005:2788",
+    files: [
+      "registry/healing/blocks/metric-card-01/page.tsx",
+      "registry/healing/blocks/metric-card-01/components/kpi-cards.tsx",
+      "registry/healing/blocks/metric-card-01/components/metric-card.tsx",
+    ],
+  },
+  {
+    name: "metric-card-02",
+    title: "Metric card 02",
+    description:
+      "Thẻ số liệu có vùng xu hướng tám tháng trải hết bề ngang (Spark chart), điểm cuối là số đang hiện.",
+    category: "application",
+    figma: "19005:2849",
+    files: [
+      "registry/healing/blocks/metric-card-02/page.tsx",
+      "registry/healing/blocks/metric-card-02/components/sparkline-cards.tsx",
+      "registry/healing/blocks/metric-card-01/components/metric-card.tsx",
+    ],
+  },
+  {
+    name: "metric-card-03",
+    title: "Metric card 03",
+    description:
+      "Thẻ số liệu có cột theo tháng, tháng này tô đậm; số giảm mới là tốt (Refunds) vẫn tô xanh với mũi tên xuống.",
+    category: "application",
+    figma: "19005:2910",
+    files: [
+      "registry/healing/blocks/metric-card-03/page.tsx",
+      "registry/healing/blocks/metric-card-03/components/spark-bar-cards.tsx",
+      "registry/healing/blocks/metric-card-01/components/metric-card.tsx",
+    ],
+  },
+  {
+    name: "metric-card-04",
+    title: "Metric card 04",
+    description:
+      "Thẻ số liệu so với mục tiêu tháng: thanh tiến độ có nhãn mục tiêu và phần trăm.",
+    category: "application",
+    figma: "19005:2975",
+    files: [
+      "registry/healing/blocks/metric-card-04/page.tsx",
+      "registry/healing/blocks/metric-card-04/components/goal-cards.tsx",
+      "registry/healing/blocks/metric-card-01/components/metric-card.tsx",
+    ],
+  },
+  {
+    name: "metric-card-05",
+    title: "Metric card 05",
+    description:
+      "Một thẻ so ba số liệu cùng loại: tiêu đề chung, ba cột chia đều; khung hẹp thì xếp dọc.",
+    category: "application",
+    figma: "19005:3037",
+    files: [
+      "registry/healing/blocks/metric-card-05/page.tsx",
+      "registry/healing/blocks/metric-card-05/components/comparison-card.tsx",
+      "registry/healing/blocks/metric-card-01/components/metric-card.tsx",
+    ],
+  },
+  {
+    name: "metric-card-06",
+    title: "Metric card 06",
+    description:
+      "Thẻ số liệu chia theo nhóm: thanh tỉ lệ (Category bar) và từng nhóm có chấm màu, giá trị, phần trăm.",
+    category: "application",
+    figma: "19005:3148",
+    files: [
+      "registry/healing/blocks/metric-card-06/page.tsx",
+      "registry/healing/blocks/metric-card-06/components/category-cards.tsx",
+      "registry/healing/blocks/metric-card-01/components/metric-card.tsx",
+    ],
+  },
+  {
+    name: "metric-card-07",
+    title: "Metric card 07",
+    description:
+      "Một số liệu chính nền brand nhạt có xu hướng và nút sang báo cáo, bốn số liệu phụ xếp cạnh thành lưới.",
+    category: "application",
+    figma: "19005:3260",
+    files: [
+      "registry/healing/blocks/metric-card-07/page.tsx",
+      "registry/healing/blocks/metric-card-07/components/hero-metrics.tsx",
+      "registry/healing/blocks/metric-card-01/components/metric-card.tsx",
+    ],
+  },
+  {
+    name: "metric-card-08",
+    title: "Metric card 08",
+    description:
+      "Ô số liệu gọn cho điện thoại, hai cột; cả ô là một liên kết sang trang chi tiết.",
+    category: "application",
+    figma: "19005:3348",
+    files: [
+      "registry/healing/blocks/metric-card-08/page.tsx",
+      "registry/healing/blocks/metric-card-08/components/metric-tiles.tsx",
+      "registry/healing/blocks/metric-card-01/components/metric-card.tsx",
+    ],
+  },
+  {
+    name: "metric-card-09",
+    title: "Metric card 09",
+    description:
+      "Trạng thái đang tải của cả tám kiểu thẻ: khung xương cao đúng bằng thẻ có số liệu nên trang không nhảy khi tải xong.",
+    category: "application",
+    figma: "19005:3801",
+    files: [
+      "registry/healing/blocks/metric-card-09/page.tsx",
+      "registry/healing/blocks/metric-card-01/components/kpi-cards.tsx",
+      "registry/healing/blocks/metric-card-02/components/sparkline-cards.tsx",
+      "registry/healing/blocks/metric-card-03/components/spark-bar-cards.tsx",
+      "registry/healing/blocks/metric-card-04/components/goal-cards.tsx",
+      "registry/healing/blocks/metric-card-05/components/comparison-card.tsx",
+      "registry/healing/blocks/metric-card-06/components/category-cards.tsx",
+      "registry/healing/blocks/metric-card-07/components/hero-metrics.tsx",
+      "registry/healing/blocks/metric-card-08/components/metric-tiles.tsx",
+      "registry/healing/blocks/metric-card-01/components/metric-card.tsx",
+    ],
+  },
+  {
     name: "content-01",
     title: "Content 01",
     description:

@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs"
 import { expect, test, type Page } from "@playwright/test"
 
 import { BLOCK_GROUPS, BLOCKS } from "../src/lib/blocks"
@@ -30,6 +31,24 @@ test("blocks: mục lục dẫn tới mọi nhóm, trang nhóm có đủ block v
   await expect(page).not.toHaveURL(/\/blocks\/hero$/)
 })
 
+test("blocks: link cũ /blocks#tên và link trong registry đều dẫn tới đúng block", async ({
+  page,
+}) => {
+  await page.goto("/blocks#hero-05")
+  await expect(page).toHaveURL(/\/blocks\/hero#hero-05$/)
+  await expect(page.locator("[data-block=hero-05]")).toBeInViewport()
+
+  const { items } = JSON.parse(readFileSync("registry.json", "utf8")) as {
+    items: { name: string; type: string; docs?: string }[]
+  }
+  const wrong = items.filter(
+    ({ name, type, docs }) =>
+      type === "registry:block" &&
+      !docs?.endsWith(`/blocks/${name.replace(/-\d+$/, "")}#${name}`)
+  )
+  expect(wrong.map(({ name }) => name)).toEqual([])
+})
+
 test("blocks: khung xem đổi bề ngang iframe, tab Mã hiện mã từng file", async ({
   page,
 }) => {
@@ -58,6 +77,31 @@ test("blocks: khung xem đổi bề ngang iframe, tab Mã hiện mã từng file
   await expect(
     viewer.getByText("shadcn@latest add @healing/log-in-01")
   ).toBeVisible()
+})
+
+test("blocks: khung xem cao theo block thấp, block cả màn hình giữ 900", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 900 })
+  const frame = (name: string) =>
+    page.locator(`[data-block=${name}]`).locator("iframe")
+  const height = async (name: string) =>
+    Math.round((await frame(name).boundingBox())!.height)
+  await page.goto("/blocks/metric-card")
+  // Hàng thẻ cao 264 kể cả lề: khung thấp nhất 320, đủ chỗ mở một menu.
+  await expect.poll(() => height("metric-card-01")).toBe(320)
+  // Cỡ Mobile: bốn thẻ xếp dọc nên khung tự cao lên, dài quá 900 thì cuộn bên trong.
+  await page
+    .locator("[data-block=metric-card-01]")
+    .getByRole("button", { name: "Mobile" })
+    .click()
+  await expect.poll(() => height("metric-card-01")).toBe(900)
+
+  await page.goto("/blocks/log-in")
+  await expect
+    .poll(async () => (await frame("log-in-01").contentFrame().getByRole("main").count()))
+    .toBe(1)
+  await expect.poll(() => height("log-in-01")).toBe(900)
 })
 
 test("block log-in-01: số đo Figma, đổi tab Sign up, Log in", async ({
@@ -5744,4 +5788,27 @@ test("block pricing-20: bảng so sánh có thanh trượt người dùng, số 
     await page.getByRole("tab", { name: "Annual billing" }).click()
     await expect(table.getByText("$16/mth")).toBeVisible({ timeout: 1000 })
   }).toPass()
+})
+
+test("block blog: bấm trúng ảnh tác giả trong thẻ vẫn mở bài viết", async ({
+  page,
+}) => {
+  for (const name of ["blog-01", "blog-03", "blog-13", "blog-20"]) {
+    await page.goto(`/view/${name}`)
+    const avatars = page.locator("article [data-slot=avatar]:visible")
+    await expect(avatars.first()).toBeVisible()
+    // Liên kết của bài phủ cả thẻ: điểm giữa ảnh tác giả phải trúng liên kết đó.
+    const covered = await avatars.evaluateAll((nodes) =>
+      nodes.map((node) => {
+        node.scrollIntoView({ block: "center" })
+        const box = node.getBoundingClientRect()
+        const hit = document.elementFromPoint(
+          box.x + box.width / 2,
+          box.y + box.height / 2
+        )
+        return hit?.closest("a") ? "link" : "avatar"
+      })
+    )
+    expect(new Set(covered), name).toEqual(new Set(["link"]))
+  }
 })

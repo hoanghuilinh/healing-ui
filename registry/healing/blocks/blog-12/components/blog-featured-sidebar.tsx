@@ -156,7 +156,7 @@ function FeaturedArticle({ post }: { post: BlogPost }) {
             <h2 className="text-display-xs font-semibold">
               <a
                 href={post.href}
-                className="rounded-xs outline-none after:absolute after:inset-0 after:content-[''] focus-visible:after:shadow-focus-ring"
+                className="rounded-xs outline-none after:absolute after:inset-0 after:z-1 after:content-[''] focus-visible:after:shadow-focus-ring"
               >
                 {post.title}
               </a>
@@ -201,7 +201,7 @@ function PostTitle({ post, rounded }: { post: BlogPost; rounded?: boolean }) {
         <a
           href={post.href}
           className={cn(
-            "rounded-xs outline-none after:absolute after:inset-0 after:content-[''] focus-visible:after:shadow-focus-ring",
+            "rounded-xs outline-none after:absolute after:inset-0 after:z-1 after:content-[''] focus-visible:after:shadow-focus-ring",
             rounded && "after:rounded-2xl"
           )}
         >

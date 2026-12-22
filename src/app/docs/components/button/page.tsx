@@ -263,14 +263,18 @@ export default function ButtonPage() {
             <Section level={3}
               id="link"
               title="Link có hình nút"
-              note="Base UI không cho Button render thành thẻ a. Dùng buttonVariants trên thẻ a."
+              note="Truyền render là thẻ có href (a, Link của Next): Button thành link thật, đúng vai trò, bấm giữa mở tab mới, icon giữ nguyên chỗ. Trong trang server cần gắn thẳng lên thẻ a thì dùng buttonVariants."
             >
-              <div>
-                <a
-                  href="#hierarchy"
-                  className={buttonVariants({ hierarchy: "secondary" })}
+              <div className="flex flex-wrap items-center gap-md">
+                <Button
+                  hierarchy="secondary"
+                  iconTrailing={<ArrowRightIcon />}
+                  render={<a href="#hierarchy" />}
                 >
-                  <span className="px-xxs">Xem các hierarchy</span>
+                  Xem các hierarchy
+                </Button>
+                <a href="#size" className={buttonVariants({ hierarchy: "tertiary" })}>
+                  <span className="px-xxs">Xem các size</span>
                 </a>
               </div>
             </Section>

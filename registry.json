@@ -2198,7 +2198,7 @@
         "@healing/sidebar",
         "@healing/table"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#dashboard-01",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/dashboard#dashboard-01",
       "files": [
         {
           "path": "registry/healing/blocks/dashboard-01/page.tsx",
@@ -2233,7 +2233,7 @@
         "@healing/tokens",
         "@healing/button"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#cta-02",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/cta#cta-02",
       "files": [
         {
           "path": "registry/healing/blocks/cta-02/page.tsx",
@@ -2256,7 +2256,7 @@
         "@healing/tokens",
         "@healing/button"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#cta-03",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/cta#cta-03",
       "files": [
         {
           "path": "registry/healing/blocks/cta-03/page.tsx",
@@ -2279,7 +2279,7 @@
         "@healing/tokens",
         "@healing/button"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#cta-04",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/cta#cta-04",
       "files": [
         {
           "path": "registry/healing/blocks/cta-04/page.tsx",
@@ -2302,7 +2302,7 @@
         "@healing/tokens",
         "@healing/button"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#cta-05",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/cta#cta-05",
       "files": [
         {
           "path": "registry/healing/blocks/cta-05/page.tsx",
@@ -2329,7 +2329,7 @@
         "@healing/tokens",
         "@healing/button"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#cta-06",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/cta#cta-06",
       "files": [
         {
           "path": "registry/healing/blocks/cta-06/page.tsx",
@@ -2356,7 +2356,7 @@
         "@healing/tokens",
         "@healing/button"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#cta-07",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/cta#cta-07",
       "files": [
         {
           "path": "registry/healing/blocks/cta-07/page.tsx",
@@ -2389,7 +2389,7 @@
         "@healing/button",
         "@healing/avatar"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#cta-08",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/cta#cta-08",
       "files": [
         {
           "path": "registry/healing/blocks/cta-08/page.tsx",
@@ -2425,7 +2425,7 @@
         "@healing/tokens",
         "@healing/button"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#cta-09",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/cta#cta-09",
       "files": [
         {
           "path": "registry/healing/blocks/cta-09/page.tsx",
@@ -2458,7 +2458,7 @@
         "@healing/button",
         "@healing/avatar"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#cta-10",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/cta#cta-10",
       "files": [
         {
           "path": "registry/healing/blocks/cta-10/page.tsx",
@@ -2495,7 +2495,7 @@
         "@healing/tokens",
         "@healing/button"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#cta-11",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/cta#cta-11",
       "files": [
         {
           "path": "registry/healing/blocks/cta-11/page.tsx",
@@ -2526,7 +2526,7 @@
         "@healing/tokens",
         "@healing/button"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#cta-12",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/cta#cta-12",
       "files": [
         {
           "path": "registry/healing/blocks/cta-12/page.tsx",
@@ -2566,7 +2566,7 @@
         "@healing/tokens",
         "@healing/button"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#cta-13",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/cta#cta-13",
       "files": [
         {
           "path": "registry/healing/blocks/cta-13/page.tsx",
@@ -2598,7 +2598,7 @@
         "@healing/tokens",
         "@healing/button"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#cta-14",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/cta#cta-14",
       "files": [
         {
           "path": "registry/healing/blocks/cta-14/page.tsx",
@@ -2630,7 +2630,7 @@
         "@healing/tokens",
         "@healing/button"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#cta-15",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/cta#cta-15",
       "files": [
         {
           "path": "registry/healing/blocks/cta-15/page.tsx",
@@ -2654,7 +2654,7 @@
         "@healing/tokens",
         "@healing/button"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#cta-16",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/cta#cta-16",
       "files": [
         {
           "path": "registry/healing/blocks/cta-16/page.tsx",
@@ -2677,7 +2677,7 @@
         "@healing/tokens",
         "@healing/button"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#cta-17",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/cta#cta-17",
       "files": [
         {
           "path": "registry/healing/blocks/cta-17/page.tsx",
@@ -2700,7 +2700,7 @@
         "@healing/tokens",
         "@healing/button"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#cta-18",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/cta#cta-18",
       "files": [
         {
           "path": "registry/healing/blocks/cta-18/page.tsx",
@@ -2723,7 +2723,7 @@
         "@healing/tokens",
         "@healing/button"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#cta-19",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/cta#cta-19",
       "files": [
         {
           "path": "registry/healing/blocks/cta-19/page.tsx",
@@ -2748,7 +2748,7 @@
         "@healing/button",
         "@healing/rating"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#cta-20",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/cta#cta-20",
       "files": [
         {
           "path": "registry/healing/blocks/cta-20/page.tsx",
@@ -2776,7 +2776,7 @@
         "@healing/button",
         "@healing/rating"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#cta-21",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/cta#cta-21",
       "files": [
         {
           "path": "registry/healing/blocks/cta-21/page.tsx",
@@ -2806,7 +2806,7 @@
         "@healing/button",
         "@healing/rating"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#cta-22",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/cta#cta-22",
       "files": [
         {
           "path": "registry/healing/blocks/cta-22/page.tsx",
@@ -2834,7 +2834,7 @@
         "@healing/button",
         "@healing/rating"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#cta-23",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/cta#cta-23",
       "files": [
         {
           "path": "registry/healing/blocks/cta-23/page.tsx",
@@ -2862,7 +2862,7 @@
         "@healing/tokens",
         "@healing/button"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#cta-01",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/cta#cta-01",
       "files": [
         {
           "path": "registry/healing/blocks/cta-01/page.tsx",
@@ -2916,7 +2916,7 @@
         "@healing/textarea",
         "@healing/payment-method-icon"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#settings-01",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/settings#settings-01",
       "files": [
         {
           "path": "registry/healing/blocks/settings-01/page.tsx",
@@ -2983,7 +2983,7 @@
         "@healing/progress",
         "@healing/sidebar"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#app-shell-01",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/app-shell#app-shell-01",
       "files": [
         {
           "path": "registry/healing/blocks/app-shell-01/page.tsx",
@@ -3013,7 +3013,7 @@
         "@healing/button",
         "@healing/link"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#not-found-02",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/not-found#not-found-02",
       "files": [
         {
           "path": "registry/healing/blocks/not-found-02/page.tsx",
@@ -3041,7 +3041,7 @@
         "@healing/input-group",
         "@healing/link"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#not-found-03",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/not-found#not-found-03",
       "files": [
         {
           "path": "registry/healing/blocks/not-found-03/page.tsx",
@@ -3069,7 +3069,7 @@
         "@healing/input-group",
         "@healing/link"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#not-found-04",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/not-found#not-found-04",
       "files": [
         {
           "path": "registry/healing/blocks/not-found-04/page.tsx",
@@ -3097,7 +3097,7 @@
         "@healing/input-group",
         "@healing/link"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#not-found-05",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/not-found#not-found-05",
       "files": [
         {
           "path": "registry/healing/blocks/not-found-05/page.tsx",
@@ -3125,7 +3125,7 @@
         "@healing/input-group",
         "@healing/link"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#not-found-06",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/not-found#not-found-06",
       "files": [
         {
           "path": "registry/healing/blocks/not-found-06/page.tsx",
@@ -3153,7 +3153,7 @@
         "@healing/input-group",
         "@healing/link"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#not-found-07",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/not-found#not-found-07",
       "files": [
         {
           "path": "registry/healing/blocks/not-found-07/page.tsx",
@@ -3181,7 +3181,7 @@
         "@healing/input-group",
         "@healing/link"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#not-found-08",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/not-found#not-found-08",
       "files": [
         {
           "path": "registry/healing/blocks/not-found-08/page.tsx",
@@ -3209,7 +3209,7 @@
         "@healing/input-group",
         "@healing/link"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#not-found-09",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/not-found#not-found-09",
       "files": [
         {
           "path": "registry/healing/blocks/not-found-09/page.tsx",
@@ -3237,7 +3237,7 @@
         "@healing/input-group",
         "@healing/link"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#not-found-10",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/not-found#not-found-10",
       "files": [
         {
           "path": "registry/healing/blocks/not-found-10/page.tsx",
@@ -3265,7 +3265,7 @@
         "@healing/input-group",
         "@healing/link"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#not-found-11",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/not-found#not-found-11",
       "files": [
         {
           "path": "registry/healing/blocks/not-found-11/page.tsx",
@@ -3290,7 +3290,7 @@
         "@healing/button",
         "@healing/input-group"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#not-found-12",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/not-found#not-found-12",
       "files": [
         {
           "path": "registry/healing/blocks/not-found-12/page.tsx",
@@ -3323,7 +3323,7 @@
         "@healing/button",
         "@healing/input-group"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#not-found-13",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/not-found#not-found-13",
       "files": [
         {
           "path": "registry/healing/blocks/not-found-13/page.tsx",
@@ -3356,7 +3356,7 @@
         "@healing/button",
         "@healing/input-group"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#not-found-14",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/not-found#not-found-14",
       "files": [
         {
           "path": "registry/healing/blocks/not-found-14/page.tsx",
@@ -3388,7 +3388,7 @@
         "@healing/tokens",
         "@healing/button"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#not-found-01",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/not-found#not-found-01",
       "files": [
         {
           "path": "registry/healing/blocks/not-found-01/page.tsx",
@@ -3419,7 +3419,7 @@
         "@healing/separator",
         "@healing/social-button"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#log-in-04",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/log-in#log-in-04",
       "files": [
         {
           "path": "registry/healing/blocks/log-in-04/page.tsx",
@@ -3454,7 +3454,7 @@
         "@healing/separator",
         "@healing/social-button"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#log-in-05",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/log-in#log-in-05",
       "files": [
         {
           "path": "registry/healing/blocks/log-in-05/page.tsx",
@@ -3489,7 +3489,7 @@
         "@healing/separator",
         "@healing/social-button"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#log-in-06",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/log-in#log-in-06",
       "files": [
         {
           "path": "registry/healing/blocks/log-in-06/page.tsx",
@@ -3526,7 +3526,7 @@
         "@healing/requirement-list",
         "@healing/tabs"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#log-in-07",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/log-in#log-in-07",
       "files": [
         {
           "path": "registry/healing/blocks/log-in-07/page.tsx",
@@ -3557,7 +3557,7 @@
         "@healing/separator",
         "@healing/social-button"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#log-in-08",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/log-in#log-in-08",
       "files": [
         {
           "path": "registry/healing/blocks/log-in-08/page.tsx",
@@ -3593,7 +3593,7 @@
         "@healing/rating",
         "@healing/social-button"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#log-in-09",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/log-in#log-in-09",
       "files": [
         {
           "path": "registry/healing/blocks/log-in-09/page.tsx",
@@ -3633,7 +3633,7 @@
         "@healing/rating",
         "@healing/social-button"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#log-in-10",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/log-in#log-in-10",
       "files": [
         {
           "path": "registry/healing/blocks/log-in-10/page.tsx",
@@ -3673,7 +3673,7 @@
         "@healing/rating",
         "@healing/social-button"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#log-in-11",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/log-in#log-in-11",
       "files": [
         {
           "path": "registry/healing/blocks/log-in-11/page.tsx",
@@ -3713,7 +3713,7 @@
         "@healing/rating",
         "@healing/social-button"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#log-in-12",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/log-in#log-in-12",
       "files": [
         {
           "path": "registry/healing/blocks/log-in-12/page.tsx",
@@ -3753,7 +3753,7 @@
         "@healing/rating",
         "@healing/social-button"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#log-in-13",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/log-in#log-in-13",
       "files": [
         {
           "path": "registry/healing/blocks/log-in-13/page.tsx",
@@ -3792,7 +3792,7 @@
         "@healing/rating",
         "@healing/social-button"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#log-in-14",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/log-in#log-in-14",
       "files": [
         {
           "path": "registry/healing/blocks/log-in-14/page.tsx",
@@ -3839,7 +3839,7 @@
         "@healing/rating",
         "@healing/social-button"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#log-in-15",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/log-in#log-in-15",
       "files": [
         {
           "path": "registry/healing/blocks/log-in-15/page.tsx",
@@ -3886,7 +3886,7 @@
         "@healing/rating",
         "@healing/social-button"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#log-in-16",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/log-in#log-in-16",
       "files": [
         {
           "path": "registry/healing/blocks/log-in-16/page.tsx",
@@ -3932,7 +3932,7 @@
         "@healing/password-input",
         "@healing/social-button"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#log-in-03",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/log-in#log-in-03",
       "files": [
         {
           "path": "registry/healing/blocks/log-in-03/page.tsx",
@@ -3962,7 +3962,7 @@
         "@healing/password-input",
         "@healing/social-button"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#log-in-02",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/log-in#log-in-02",
       "files": [
         {
           "path": "registry/healing/blocks/log-in-02/page.tsx",
@@ -3994,7 +3994,7 @@
         "@healing/social-button",
         "@healing/tabs"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#sign-up-01",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/sign-up#sign-up-01",
       "files": [
         {
           "path": "registry/healing/blocks/sign-up-01/page.tsx",
@@ -4025,7 +4025,7 @@
         "@healing/separator",
         "@healing/social-button"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#sign-up-02",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/sign-up#sign-up-02",
       "files": [
         {
           "path": "registry/healing/blocks/sign-up-02/page.tsx",
@@ -4056,7 +4056,7 @@
         "@healing/separator",
         "@healing/social-button"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#sign-up-03",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/sign-up#sign-up-03",
       "files": [
         {
           "path": "registry/healing/blocks/sign-up-03/page.tsx",
@@ -4089,7 +4089,7 @@
         "@healing/checkbox",
         "@healing/tabs"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#sign-up-04",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/sign-up#sign-up-04",
       "files": [
         {
           "path": "registry/healing/blocks/sign-up-04/page.tsx",
@@ -4120,7 +4120,7 @@
         "@healing/separator",
         "@healing/social-button"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#sign-up-05",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/sign-up#sign-up-05",
       "files": [
         {
           "path": "registry/healing/blocks/sign-up-05/page.tsx",
@@ -4151,7 +4151,7 @@
         "@healing/separator",
         "@healing/social-button"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#sign-up-06",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/sign-up#sign-up-06",
       "files": [
         {
           "path": "registry/healing/blocks/sign-up-06/page.tsx",
@@ -4184,7 +4184,7 @@
         "@healing/social-button",
         "@healing/checkbox"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#sign-up-07",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/sign-up#sign-up-07",
       "files": [
         {
           "path": "registry/healing/blocks/sign-up-07/page.tsx",
@@ -4245,7 +4245,7 @@
         "@healing/social-button",
         "@healing/checkbox"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#sign-up-08",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/sign-up#sign-up-08",
       "files": [
         {
           "path": "registry/healing/blocks/sign-up-08/page.tsx",
@@ -4306,7 +4306,7 @@
         "@healing/social-button",
         "@healing/checkbox"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#sign-up-09",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/sign-up#sign-up-09",
       "files": [
         {
           "path": "registry/healing/blocks/sign-up-09/page.tsx",
@@ -4367,7 +4367,7 @@
         "@healing/social-button",
         "@healing/checkbox"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#sign-up-10",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/sign-up#sign-up-10",
       "files": [
         {
           "path": "registry/healing/blocks/sign-up-10/page.tsx",
@@ -4428,7 +4428,7 @@
         "@healing/social-button",
         "@healing/checkbox"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#sign-up-11",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/sign-up#sign-up-11",
       "files": [
         {
           "path": "registry/healing/blocks/sign-up-11/page.tsx",
@@ -4489,7 +4489,7 @@
         "@healing/social-button",
         "@healing/checkbox"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#sign-up-12",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/sign-up#sign-up-12",
       "files": [
         {
           "path": "registry/healing/blocks/sign-up-12/page.tsx",
@@ -4552,7 +4552,7 @@
         "@healing/separator",
         "@healing/social-button"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#sign-up-13",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/sign-up#sign-up-13",
       "files": [
         {
           "path": "registry/healing/blocks/sign-up-13/page.tsx",
@@ -4599,7 +4599,7 @@
         "@healing/separator",
         "@healing/social-button"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#sign-up-14",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/sign-up#sign-up-14",
       "files": [
         {
           "path": "registry/healing/blocks/sign-up-14/page.tsx",
@@ -4646,7 +4646,7 @@
         "@healing/separator",
         "@healing/social-button"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#sign-up-15",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/sign-up#sign-up-15",
       "files": [
         {
           "path": "registry/healing/blocks/sign-up-15/page.tsx",
@@ -4693,7 +4693,7 @@
         "@healing/separator",
         "@healing/social-button"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#sign-up-16",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/sign-up#sign-up-16",
       "files": [
         {
           "path": "registry/healing/blocks/sign-up-16/page.tsx",
@@ -4735,7 +4735,7 @@
         "@healing/requirement-list",
         "@healing/steps"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#sign-up-17",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/sign-up#sign-up-17",
       "files": [
         {
           "path": "registry/healing/blocks/sign-up-17/page.tsx",
@@ -4765,7 +4765,7 @@
         "@healing/requirement-list",
         "@healing/steps"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#sign-up-18",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/sign-up#sign-up-18",
       "files": [
         {
           "path": "registry/healing/blocks/sign-up-18/page.tsx",
@@ -4795,7 +4795,7 @@
         "@healing/requirement-list",
         "@healing/steps"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#sign-up-19",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/sign-up#sign-up-19",
       "files": [
         {
           "path": "registry/healing/blocks/sign-up-19/page.tsx",
@@ -4825,7 +4825,7 @@
         "@healing/requirement-list",
         "@healing/steps"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#sign-up-20",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/sign-up#sign-up-20",
       "files": [
         {
           "path": "registry/healing/blocks/sign-up-20/page.tsx",
@@ -4855,7 +4855,7 @@
         "@healing/requirement-list",
         "@healing/steps"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#sign-up-21",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/sign-up#sign-up-21",
       "files": [
         {
           "path": "registry/healing/blocks/sign-up-21/page.tsx",
@@ -4883,7 +4883,7 @@
         "@healing/input-otp",
         "@healing/link"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#email-verification-01",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/email-verification#email-verification-01",
       "files": [
         {
           "path": "registry/healing/blocks/email-verification-01/page.tsx",
@@ -4913,7 +4913,7 @@
         "@healing/password-input",
         "@healing/requirement-list"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#forgot-password-01",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/forgot-password#forgot-password-01",
       "files": [
         {
           "path": "registry/healing/blocks/forgot-password-01/page.tsx",
@@ -4945,7 +4945,7 @@
         "@healing/social-button",
         "@healing/tabs"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#log-in-01",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/log-in#log-in-01",
       "files": [
         {
           "path": "registry/healing/blocks/log-in-01/page.tsx",
@@ -5581,6 +5581,10 @@
           "type": "registry:ui"
         },
         {
+          "path": "registry/healing/ui/button-root.tsx",
+          "type": "registry:ui"
+        },
+        {
           "path": "registry/healing/ui/button-variants.ts",
           "type": "registry:ui"
         }
@@ -5763,7 +5767,7 @@
         "@healing/avatar",
         "@healing/button"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#faq-01",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/faq#faq-01",
       "files": [
         {
           "path": "registry/healing/blocks/faq-01/page.tsx",
@@ -5788,7 +5792,7 @@
         "@healing/field",
         "@healing/input"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#newsletter-01",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/newsletter#newsletter-01",
       "files": [
         {
           "path": "registry/healing/blocks/newsletter-01/page.tsx",
@@ -5813,7 +5817,7 @@
         "@healing/field",
         "@healing/input"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#newsletter-02",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/newsletter#newsletter-02",
       "files": [
         {
           "path": "registry/healing/blocks/newsletter-02/page.tsx",
@@ -5838,7 +5842,7 @@
         "@healing/field",
         "@healing/input"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#newsletter-03",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/newsletter#newsletter-03",
       "files": [
         {
           "path": "registry/healing/blocks/newsletter-03/page.tsx",
@@ -5863,7 +5867,7 @@
         "@healing/field",
         "@healing/input"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#newsletter-04",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/newsletter#newsletter-04",
       "files": [
         {
           "path": "registry/healing/blocks/newsletter-04/page.tsx",
@@ -5889,7 +5893,7 @@
         "@healing/field",
         "@healing/input"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#newsletter-05",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/newsletter#newsletter-05",
       "files": [
         {
           "path": "registry/healing/blocks/newsletter-05/page.tsx",
@@ -5924,7 +5928,7 @@
         "@healing/input",
         "@healing/avatar"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#newsletter-06",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/newsletter#newsletter-06",
       "files": [
         {
           "path": "registry/healing/blocks/newsletter-06/page.tsx",
@@ -5962,7 +5966,7 @@
         "@healing/field",
         "@healing/input"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#newsletter-07",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/newsletter#newsletter-07",
       "files": [
         {
           "path": "registry/healing/blocks/newsletter-07/page.tsx",
@@ -5997,7 +6001,7 @@
         "@healing/input",
         "@healing/avatar"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#newsletter-08",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/newsletter#newsletter-08",
       "files": [
         {
           "path": "registry/healing/blocks/newsletter-08/page.tsx",
@@ -6035,7 +6039,7 @@
         "@healing/field",
         "@healing/input"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#newsletter-09",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/newsletter#newsletter-09",
       "files": [
         {
           "path": "registry/healing/blocks/newsletter-09/page.tsx",
@@ -6069,7 +6073,7 @@
         "@healing/field",
         "@healing/input"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#newsletter-10",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/newsletter#newsletter-10",
       "files": [
         {
           "path": "registry/healing/blocks/newsletter-10/page.tsx",
@@ -6111,7 +6115,7 @@
         "@healing/field",
         "@healing/input"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#newsletter-11",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/newsletter#newsletter-11",
       "files": [
         {
           "path": "registry/healing/blocks/newsletter-11/page.tsx",
@@ -6145,7 +6149,7 @@
         "@healing/field",
         "@healing/input"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#newsletter-12",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/newsletter#newsletter-12",
       "files": [
         {
           "path": "registry/healing/blocks/newsletter-12/page.tsx",
@@ -6178,7 +6182,7 @@
         "@healing/featured-icon",
         "@healing/link"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#metrics-01",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/metrics#metrics-01",
       "files": [
         {
           "path": "registry/healing/blocks/metrics-01/page.tsx",
@@ -6202,7 +6206,7 @@
         "@healing/tokens",
         "@healing/featured-icon"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#metrics-02",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/metrics#metrics-02",
       "files": [
         {
           "path": "registry/healing/blocks/metrics-02/page.tsx",
@@ -6221,7 +6225,7 @@
       "title": "Metrics: minimal",
       "description": "Minimal metrics strip with four centered metrics between top and bottom rules, default and brand themes.",
       "registryDependencies": ["@healing/utils", "@healing/tokens"],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#metrics-03",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/metrics#metrics-03",
       "files": [
         {
           "path": "registry/healing/blocks/metrics-03/page.tsx",
@@ -6240,7 +6244,7 @@
       "title": "Metrics: card",
       "description": "Metrics section with three metrics inside a gray or brand card, default and brand themes.",
       "registryDependencies": ["@healing/utils", "@healing/tokens"],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#metrics-04",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/metrics#metrics-04",
       "files": [
         {
           "path": "registry/healing/blocks/metrics-04/page.tsx",
@@ -6263,7 +6267,7 @@
         "@healing/tokens",
         "@healing/button"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#metrics-05",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/metrics#metrics-05",
       "files": [
         {
           "path": "registry/healing/blocks/metrics-05/page.tsx",
@@ -6288,7 +6292,7 @@
         "@healing/button",
         "@healing/featured-icon"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#metrics-06",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/metrics#metrics-06",
       "files": [
         {
           "path": "registry/healing/blocks/metrics-06/page.tsx",
@@ -6307,7 +6311,7 @@
       "title": "Metrics split image",
       "description": "Metrics section with a centered header and a 2x2 metric grid beside an image.",
       "registryDependencies": ["@healing/utils", "@healing/tokens"],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#metrics-07",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/metrics#metrics-07",
       "files": [
         {
           "path": "registry/healing/blocks/metrics-07/page.tsx",
@@ -6326,7 +6330,7 @@
       "title": "Metrics image left",
       "description": "Metrics section with an image on the left and heading plus 2x2 metrics on the right.",
       "registryDependencies": ["@healing/utils", "@healing/tokens"],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#metrics-08",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/metrics#metrics-08",
       "files": [
         {
           "path": "registry/healing/blocks/metrics-08/page.tsx",
@@ -6349,7 +6353,7 @@
         "@healing/tokens",
         "@healing/badge"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#metrics-09",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/metrics#metrics-09",
       "files": [
         {
           "path": "registry/healing/blocks/metrics-09/page.tsx",
@@ -6372,7 +6376,7 @@
         "@healing/tokens",
         "@healing/button"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#metrics-10",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/metrics#metrics-10",
       "files": [
         {
           "path": "registry/healing/blocks/metrics-10/page.tsx",
@@ -6395,7 +6399,7 @@
         "@healing/tokens",
         "@healing/button"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#header-01",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/header#header-01",
       "files": [
         {
           "path": "registry/healing/blocks/header-01/page.tsx",
@@ -6419,7 +6423,7 @@
         "@healing/tokens",
         "@healing/input-group"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#header-02",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/header#header-02",
       "files": [
         {
           "path": "registry/healing/blocks/header-02/page.tsx",
@@ -6447,7 +6451,7 @@
         "@healing/input-group",
         "@healing/tabs"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#header-03",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/header#header-03",
       "files": [
         {
           "path": "registry/healing/blocks/header-03/page.tsx",
@@ -6475,7 +6479,7 @@
         "@healing/input-group",
         "@healing/tabs"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#header-04",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/header#header-04",
       "files": [
         {
           "path": "registry/healing/blocks/header-04/page.tsx",
@@ -6503,7 +6507,7 @@
         "@healing/input-group",
         "@healing/tabs"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#header-05",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/header#header-05",
       "files": [
         {
           "path": "registry/healing/blocks/header-05/page.tsx",
@@ -6531,7 +6535,7 @@
         "@healing/input-group",
         "@healing/tabs"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#header-06",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/header#header-06",
       "files": [
         {
           "path": "registry/healing/blocks/header-06/page.tsx",
@@ -6559,7 +6563,7 @@
         "@healing/input-group",
         "@healing/tabs"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#header-07",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/header#header-07",
       "files": [
         {
           "path": "registry/healing/blocks/header-07/page.tsx",
@@ -6584,7 +6588,7 @@
         "@healing/featured-icon",
         "@healing/link"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#contact-01",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/contact#contact-01",
       "files": [
         {
           "path": "registry/healing/blocks/contact-01/page.tsx",
@@ -6614,7 +6618,7 @@
         "@healing/select",
         "@healing/textarea"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#contact-02",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/contact#contact-02",
       "files": [
         {
           "path": "registry/healing/blocks/contact-02/page.tsx",
@@ -6639,7 +6643,7 @@
         "@healing/featured-icon",
         "@healing/link"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#contact-03",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/contact#contact-03",
       "files": [
         {
           "path": "registry/healing/blocks/contact-03/page.tsx",
@@ -6664,7 +6668,7 @@
         "@healing/featured-icon",
         "@healing/link"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#contact-04",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/contact#contact-04",
       "files": [
         {
           "path": "registry/healing/blocks/contact-04/page.tsx",
@@ -6683,7 +6687,7 @@
       "title": "Contact 05",
       "description": "Section danh sách địa điểm theo Figma Contact section (simple-icons-04), theme default và brand.",
       "registryDependencies": ["@healing/utils", "@healing/tokens"],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#contact-05",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/contact#contact-05",
       "files": [
         {
           "path": "registry/healing/blocks/contact-05/page.tsx",
@@ -6708,7 +6712,7 @@
         "@healing/featured-icon",
         "@healing/link"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#contact-06",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/contact#contact-06",
       "files": [
         {
           "path": "registry/healing/blocks/contact-06/page.tsx",
@@ -6732,7 +6736,7 @@
         "@healing/tokens",
         "@healing/link"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#contact-07",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/contact#contact-07",
       "files": [
         {
           "path": "registry/healing/blocks/contact-07/page.tsx",
@@ -6758,7 +6762,7 @@
         "@healing/featured-icon",
         "@healing/link"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#contact-08",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/contact#contact-08",
       "files": [
         {
           "path": "registry/healing/blocks/contact-08/page.tsx",
@@ -6788,7 +6792,7 @@
         "@healing/select",
         "@healing/textarea"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#contact-09",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/contact#contact-09",
       "files": [
         {
           "path": "registry/healing/blocks/contact-09/page.tsx",
@@ -6819,7 +6823,7 @@
         "@healing/textarea",
         "@healing/link"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#contact-10",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/contact#contact-10",
       "files": [
         {
           "path": "registry/healing/blocks/contact-10/page.tsx",
@@ -6852,7 +6856,7 @@
         "@healing/link",
         "@healing/social-button"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#contact-11",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/contact#contact-11",
       "files": [
         {
           "path": "registry/healing/blocks/contact-11/page.tsx",
@@ -6885,7 +6889,7 @@
         "@healing/link",
         "@healing/social-button"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#contact-12",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/contact#contact-12",
       "files": [
         {
           "path": "registry/healing/blocks/contact-12/page.tsx",
@@ -6914,7 +6918,7 @@
         "@healing/link",
         "@healing/textarea"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#contact-13",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/contact#contact-13",
       "files": [
         {
           "path": "registry/healing/blocks/contact-13/page.tsx",
@@ -6939,7 +6943,7 @@
         "@healing/featured-icon",
         "@healing/link"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#contact-14",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/contact#contact-14",
       "files": [
         {
           "path": "registry/healing/blocks/contact-14/page.tsx",
@@ -6959,7 +6963,7 @@
       "description": "Section liên hệ theo Figma Contact section (icons-and-image): hai văn phòng và ảnh rộng, theme default và brand.",
       "dependencies": ["@healing-icons/react"],
       "registryDependencies": ["@healing/utils", "@healing/tokens"],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#contact-15",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/contact#contact-15",
       "files": [
         {
           "path": "registry/healing/blocks/contact-15/page.tsx",
@@ -6983,7 +6987,7 @@
         "@healing/tokens",
         "@healing/featured-icon"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#contact-16",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/contact#contact-16",
       "files": [
         {
           "path": "registry/healing/blocks/contact-16/page.tsx",
@@ -7007,7 +7011,7 @@
         "@healing/tokens",
         "@healing/badge"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#contact-17",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/contact#contact-17",
       "files": [
         {
           "path": "registry/healing/blocks/contact-17/page.tsx",
@@ -7027,7 +7031,7 @@
       "description": "Section liên hệ theo Figma Contact section (tabs-map-02): cột tab cửa hàng dọc và bản đồ.",
       "dependencies": ["@healing-icons/react"],
       "registryDependencies": ["@healing/utils", "@healing/tokens"],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#contact-18",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/contact#contact-18",
       "files": [
         {
           "path": "registry/healing/blocks/contact-18/page.tsx",
@@ -7047,7 +7051,7 @@
       "description": "Section liên hệ theo Figma Contact section (center-map): bản đồ ở giữa, sáu địa điểm hai bên.",
       "dependencies": ["@healing-icons/react"],
       "registryDependencies": ["@healing/utils", "@healing/tokens"],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#contact-19",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/contact#contact-19",
       "files": [
         {
           "path": "registry/healing/blocks/contact-19/page.tsx",
@@ -7072,7 +7076,7 @@
         "@healing/link",
         "@healing/tooltip"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#contact-20",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/contact#contact-20",
       "files": [
         {
           "path": "registry/healing/blocks/contact-20/page.tsx",
@@ -7108,7 +7112,7 @@
         "@healing/badge",
         "@healing/tooltip"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#contact-21",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/contact#contact-21",
       "files": [
         {
           "path": "registry/healing/blocks/contact-21/page.tsx",
@@ -7172,7 +7176,7 @@
         "@healing/badge",
         "@healing/tooltip"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#contact-22",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/contact#contact-22",
       "files": [
         {
           "path": "registry/healing/blocks/contact-22/page.tsx",
@@ -7236,7 +7240,7 @@
         "@healing/badge",
         "@healing/tooltip"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#contact-23",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/contact#contact-23",
       "files": [
         {
           "path": "registry/healing/blocks/contact-23/page.tsx",
@@ -7300,7 +7304,7 @@
         "@healing/badge",
         "@healing/tooltip"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#contact-24",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/contact#contact-24",
       "files": [
         {
           "path": "registry/healing/blocks/contact-24/page.tsx",
@@ -7364,7 +7368,7 @@
         "@healing/badge",
         "@healing/tooltip"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#contact-25",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/contact#contact-25",
       "files": [
         {
           "path": "registry/healing/blocks/contact-25/page.tsx",
@@ -7428,7 +7432,7 @@
         "@healing/badge",
         "@healing/tooltip"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#contact-26",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/contact#contact-26",
       "files": [
         {
           "path": "registry/healing/blocks/contact-26/page.tsx",
@@ -7492,7 +7496,7 @@
         "@healing/badge",
         "@healing/tooltip"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#contact-27",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/contact#contact-27",
       "files": [
         {
           "path": "registry/healing/blocks/contact-27/page.tsx",
@@ -7556,7 +7560,7 @@
         "@healing/badge",
         "@healing/tooltip"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#contact-28",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/contact#contact-28",
       "files": [
         {
           "path": "registry/healing/blocks/contact-28/page.tsx",
@@ -7604,7 +7608,7 @@
       "description": "Chân trang theo Figma Footer (large-01): 6 cột liên kết, logo, bản quyền; theme default, brand.",
       "dependencies": ["@healing-icons/react"],
       "registryDependencies": ["@healing/utils", "@healing/tokens"],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#footer-01",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/footer#footer-01",
       "files": [
         {
           "path": "registry/healing/blocks/footer-01/page.tsx",
@@ -7624,7 +7628,7 @@
       "description": "Chân trang theo Figma Footer (small-01): logo, 6 liên kết, bản quyền một hàng; theme default, brand.",
       "dependencies": ["@healing-icons/react"],
       "registryDependencies": ["@healing/utils", "@healing/tokens"],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#footer-02",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/footer#footer-02",
       "files": [
         {
           "path": "registry/healing/blocks/footer-02/page.tsx",
@@ -7644,7 +7648,7 @@
       "description": "Chân trang theo Figma Footer (small-02): logo và bản quyền; theme default, brand.",
       "dependencies": ["@healing-icons/react"],
       "registryDependencies": ["@healing/utils", "@healing/tokens"],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#footer-03",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/footer#footer-03",
       "files": [
         {
           "path": "registry/healing/blocks/footer-03/page.tsx",
@@ -7668,7 +7672,7 @@
         "@healing/tokens",
         "@healing/social-button"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#footer-04",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/footer#footer-04",
       "files": [
         {
           "path": "registry/healing/blocks/footer-04/page.tsx",
@@ -7693,7 +7697,7 @@
         "@healing/button",
         "@healing/input"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#footer-05",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/footer#footer-05",
       "files": [
         {
           "path": "registry/healing/blocks/footer-05/page.tsx",
@@ -7717,7 +7721,7 @@
         "@healing/tokens",
         "@healing/social-button"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#footer-06",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/footer#footer-06",
       "files": [
         {
           "path": "registry/healing/blocks/footer-06/page.tsx",
@@ -7745,7 +7749,7 @@
         "@healing/tokens",
         "@healing/button"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#footer-07",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/footer#footer-07",
       "files": [
         {
           "path": "registry/healing/blocks/footer-07/page.tsx",
@@ -7772,7 +7776,7 @@
         "@healing/button",
         "@healing/input"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#footer-08",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/footer#footer-08",
       "files": [
         {
           "path": "registry/healing/blocks/footer-08/page.tsx",
@@ -7797,7 +7801,7 @@
         "@healing/button",
         "@healing/social-button"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#footer-09",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/footer#footer-09",
       "files": [
         {
           "path": "registry/healing/blocks/footer-09/page.tsx",
@@ -7822,7 +7826,7 @@
         "@healing/button",
         "@healing/input"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#footer-10",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/footer#footer-10",
       "files": [
         {
           "path": "registry/healing/blocks/footer-10/page.tsx",
@@ -7842,7 +7846,7 @@
       "description": "Chân trang theo Figma Footer (large-15): logo và liên kết căn giữa, liên kết pháp lý; theme default, brand.",
       "dependencies": ["@healing-icons/react"],
       "registryDependencies": ["@healing/utils", "@healing/tokens"],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#footer-11",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/footer#footer-11",
       "files": [
         {
           "path": "registry/healing/blocks/footer-11/page.tsx",
@@ -7867,7 +7871,7 @@
         "@healing/button",
         "@healing/input"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#footer-12",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/footer#footer-12",
       "files": [
         {
           "path": "registry/healing/blocks/footer-12/page.tsx",
@@ -7893,7 +7897,7 @@
         "@healing/input",
         "@healing/social-button"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#footer-13",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/footer#footer-13",
       "files": [
         {
           "path": "registry/healing/blocks/footer-13/page.tsx",
@@ -7925,7 +7929,7 @@
         "@healing/input",
         "@healing/social-button"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#footer-14",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/footer#footer-14",
       "files": [
         {
           "path": "registry/healing/blocks/footer-14/page.tsx",
@@ -7949,7 +7953,7 @@
         "@healing/tokens",
         "@healing/button"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#footer-15",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/footer#footer-15",
       "files": [
         {
           "path": "registry/healing/blocks/footer-15/page.tsx",
@@ -7969,7 +7973,7 @@
       "description": "Chân trang theo Figma Footer (large-14): logo, 3 cột liên kết, khẩu hiệu, bản quyền; theme default, brand.",
       "dependencies": ["@healing-icons/react"],
       "registryDependencies": ["@healing/utils", "@healing/tokens"],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#footer-16",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/footer#footer-16",
       "files": [
         {
           "path": "registry/healing/blocks/footer-16/page.tsx",
@@ -7996,7 +8000,7 @@
         "@healing/button",
         "@healing/input"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#footer-17",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/footer#footer-17",
       "files": [
         {
           "path": "registry/healing/blocks/footer-17/page.tsx",
@@ -8020,7 +8024,7 @@
         "@healing/tokens",
         "@healing/button"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#footer-18",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/footer#footer-18",
       "files": [
         {
           "path": "registry/healing/blocks/footer-18/page.tsx",
@@ -8045,7 +8049,7 @@
         "@healing/button",
         "@healing/social-button"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#footer-19",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/footer#footer-19",
       "files": [
         {
           "path": "registry/healing/blocks/footer-19/page.tsx",
@@ -8070,7 +8074,7 @@
         "@healing/button",
         "@healing/social-button"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#footer-20",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/footer#footer-20",
       "files": [
         {
           "path": "registry/healing/blocks/footer-20/page.tsx",
@@ -8094,7 +8098,7 @@
         "@healing/tokens",
         "@healing/featured-icon"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#features-01",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/features#features-01",
       "files": [
         {
           "path": "registry/healing/blocks/features-01/page.tsx",
@@ -8118,7 +8122,7 @@
         "@healing/tokens",
         "@healing/featured-icon"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#features-02",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/features#features-02",
       "files": [
         {
           "path": "registry/healing/blocks/features-02/page.tsx",
@@ -8143,7 +8147,7 @@
         "@healing/featured-icon",
         "@healing/link"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#features-03",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/features#features-03",
       "files": [
         {
           "path": "registry/healing/blocks/features-03/page.tsx",
@@ -8167,7 +8171,7 @@
         "@healing/tokens",
         "@healing/featured-icon"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#features-04",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/features#features-04",
       "files": [
         {
           "path": "registry/healing/blocks/features-04/page.tsx",
@@ -8192,7 +8196,7 @@
         "@healing/featured-icon",
         "@healing/link"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#features-05",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/features#features-05",
       "files": [
         {
           "path": "registry/healing/blocks/features-05/page.tsx",
@@ -8217,7 +8221,7 @@
         "@healing/featured-icon",
         "@healing/link"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#features-06",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/features#features-06",
       "files": [
         {
           "path": "registry/healing/blocks/features-06/page.tsx",
@@ -8242,7 +8246,7 @@
         "@healing/badge",
         "@healing/button"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#features-07",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/features#features-07",
       "files": [
         {
           "path": "registry/healing/blocks/features-07/page.tsx",
@@ -8266,7 +8270,7 @@
         "@healing/tokens",
         "@healing/button"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#features-08",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/features#features-08",
       "files": [
         {
           "path": "registry/healing/blocks/features-08/page.tsx",
@@ -8291,7 +8295,7 @@
         "@healing/badge",
         "@healing/link"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#features-09",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/features#features-09",
       "files": [
         {
           "path": "registry/healing/blocks/features-09/page.tsx",
@@ -8311,7 +8315,7 @@
       "description": "Section tính năng theo Figma Features section (integrations-icons-04): 6 thẻ tích hợp, icon nhô ở mép trên, 3 cột.",
       "dependencies": ["@healing-icons/react"],
       "registryDependencies": ["@healing/utils", "@healing/tokens"],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#features-10",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/features#features-10",
       "files": [
         {
           "path": "registry/healing/blocks/features-10/page.tsx",
@@ -8335,7 +8339,7 @@
         "@healing/tokens",
         "@healing/featured-icon"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#features-11",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/features#features-11",
       "files": [
         {
           "path": "registry/healing/blocks/features-11/page.tsx",
@@ -8368,7 +8372,7 @@
         "@healing/featured-icon",
         "@healing/link"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#features-12",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/features#features-12",
       "files": [
         {
           "path": "registry/healing/blocks/features-12/page.tsx",
@@ -8393,7 +8397,7 @@
         "@healing/featured-icon",
         "@healing/video-player"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#features-13",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/features#features-13",
       "files": [
         {
           "path": "registry/healing/blocks/features-13/page.tsx",
@@ -8417,7 +8421,7 @@
         "@healing/tokens",
         "@healing/featured-icon"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#features-14",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/features#features-14",
       "files": [
         {
           "path": "registry/healing/blocks/features-14/page.tsx",
@@ -8441,7 +8445,7 @@
         "@healing/tokens",
         "@healing/featured-icon"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#features-15",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/features#features-15",
       "files": [
         {
           "path": "registry/healing/blocks/features-15/page.tsx",
@@ -8474,7 +8478,7 @@
         "@healing/featured-icon",
         "@healing/button"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#features-16",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/features#features-16",
       "files": [
         {
           "path": "registry/healing/blocks/features-16/page.tsx",
@@ -8506,7 +8510,7 @@
         "@healing/tokens",
         "@healing/featured-icon"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#features-17",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/features#features-17",
       "files": [
         {
           "path": "registry/healing/blocks/features-17/page.tsx",
@@ -8530,7 +8534,7 @@
         "@healing/tokens",
         "@healing/featured-icon"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#features-18",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/features#features-18",
       "files": [
         {
           "path": "registry/healing/blocks/features-18/page.tsx",
@@ -8571,7 +8575,7 @@
         "@healing/featured-icon",
         "@healing/link"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#features-19",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/features#features-19",
       "files": [
         {
           "path": "registry/healing/blocks/features-19/page.tsx",
@@ -8604,7 +8608,7 @@
         "@healing/featured-icon",
         "@healing/link"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#features-20",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/features#features-20",
       "files": [
         {
           "path": "registry/healing/blocks/features-20/page.tsx",
@@ -8636,7 +8640,7 @@
         "@healing/tokens",
         "@healing/featured-icon"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#features-21",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/features#features-21",
       "files": [
         {
           "path": "registry/healing/blocks/features-21/page.tsx",
@@ -8668,7 +8672,7 @@
         "@healing/tokens",
         "@healing/featured-icon"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#features-22",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/features#features-22",
       "files": [
         {
           "path": "registry/healing/blocks/features-22/page.tsx",
@@ -8697,7 +8701,7 @@
         "@healing/featured-icon",
         "@healing/link"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#features-23",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/features#features-23",
       "files": [
         {
           "path": "registry/healing/blocks/features-23/page.tsx",
@@ -8730,7 +8734,7 @@
         "@healing/featured-icon",
         "@healing/link"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#features-24",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/features#features-24",
       "files": [
         {
           "path": "registry/healing/blocks/features-24/page.tsx",
@@ -8763,7 +8767,7 @@
         "@healing/featured-icon",
         "@healing/link"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#features-25",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/features#features-25",
       "files": [
         {
           "path": "registry/healing/blocks/features-25/page.tsx",
@@ -8795,7 +8799,7 @@
         "@healing/tokens",
         "@healing/featured-icon"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#features-26",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/features#features-26",
       "files": [
         {
           "path": "registry/healing/blocks/features-26/page.tsx",
@@ -8835,7 +8839,7 @@
         "@healing/tokens",
         "@healing/badge"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#features-27",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/features#features-27",
       "files": [
         {
           "path": "registry/healing/blocks/features-27/page.tsx",
@@ -8875,7 +8879,7 @@
         "@healing/tokens",
         "@healing/badge"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#features-28",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/features#features-28",
       "files": [
         {
           "path": "registry/healing/blocks/features-28/page.tsx",
@@ -8915,7 +8919,7 @@
         "@healing/tokens",
         "@healing/badge"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#features-29",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/features#features-29",
       "files": [
         {
           "path": "registry/healing/blocks/features-29/page.tsx",
@@ -8955,7 +8959,7 @@
         "@healing/tokens",
         "@healing/badge"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#features-30",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/features#features-30",
       "files": [
         {
           "path": "registry/healing/blocks/features-30/page.tsx",
@@ -8995,7 +8999,7 @@
         "@healing/tokens",
         "@healing/link"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#features-31",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/features#features-31",
       "files": [
         {
           "path": "registry/healing/blocks/features-31/page.tsx",
@@ -9035,7 +9039,7 @@
         "@healing/tokens",
         "@healing/link"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#features-32",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/features#features-32",
       "files": [
         {
           "path": "registry/healing/blocks/features-32/page.tsx",
@@ -9075,7 +9079,7 @@
         "@healing/tokens",
         "@healing/link"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#features-33",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/features#features-33",
       "files": [
         {
           "path": "registry/healing/blocks/features-33/page.tsx",
@@ -9115,7 +9119,7 @@
         "@healing/tokens",
         "@healing/link"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#features-34",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/features#features-34",
       "files": [
         {
           "path": "registry/healing/blocks/features-34/page.tsx",
@@ -9155,7 +9159,7 @@
         "@healing/tokens",
         "@healing/link"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#features-35",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/features#features-35",
       "files": [
         {
           "path": "registry/healing/blocks/features-35/page.tsx",
@@ -9203,7 +9207,7 @@
         "@healing/tokens",
         "@healing/link"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#features-36",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/features#features-36",
       "files": [
         {
           "path": "registry/healing/blocks/features-36/page.tsx",
@@ -9251,7 +9255,7 @@
         "@healing/tokens",
         "@healing/link"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#features-37",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/features#features-37",
       "files": [
         {
           "path": "registry/healing/blocks/features-37/page.tsx",
@@ -9299,7 +9303,7 @@
         "@healing/tokens",
         "@healing/link"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#features-38",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/features#features-38",
       "files": [
         {
           "path": "registry/healing/blocks/features-38/page.tsx",
@@ -9349,7 +9353,7 @@
         "@healing/featured-icon",
         "@healing/link"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#features-39",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/features#features-39",
       "files": [
         {
           "path": "registry/healing/blocks/features-39/page.tsx",
@@ -9391,7 +9395,7 @@
         "@healing/featured-icon",
         "@healing/link"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#features-40",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/features#features-40",
       "files": [
         {
           "path": "registry/healing/blocks/features-40/page.tsx",
@@ -9427,7 +9431,7 @@
       "description": "Section tính năng theo Figma Features section (large-screen-mockup-01): chữ đầu căn giữa, Modern screen mockup lớn tràn mép dưới section.",
       "dependencies": ["@healing-icons/react"],
       "registryDependencies": ["@healing/utils", "@healing/tokens"],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#features-41",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/features#features-41",
       "files": [
         {
           "path": "registry/healing/blocks/features-41/page.tsx",
@@ -9455,7 +9459,7 @@
       "description": "Section tính năng theo Figma Features section (large-screen-mockup-02): chữ đầu căn giữa, Screen mockup 3:2 lớn không bóng tràn mép dưới section.",
       "dependencies": ["@healing-icons/react"],
       "registryDependencies": ["@healing/utils", "@healing/tokens"],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#features-42",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/features#features-42",
       "files": [
         {
           "path": "registry/healing/blocks/features-42/page.tsx",
@@ -9488,7 +9492,7 @@
         "@healing/button",
         "@healing/featured-icon"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#pricing-01",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/pricing#pricing-01",
       "files": [
         {
           "path": "registry/healing/blocks/pricing-01/page.tsx",
@@ -9513,7 +9517,7 @@
         "@healing/carousel",
         "@healing/rating"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#testimonial-01",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/testimonial#testimonial-01",
       "files": [
         {
           "path": "registry/healing/blocks/testimonial-01/page.tsx",
@@ -9536,7 +9540,7 @@
         "@healing/tokens",
         "@healing/avatar"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#testimonial-02",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/testimonial#testimonial-02",
       "files": [
         {
           "path": "registry/healing/blocks/testimonial-02/page.tsx",
@@ -9564,7 +9568,7 @@
         "@healing/tokens",
         "@healing/avatar"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#testimonial-03",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/testimonial#testimonial-03",
       "files": [
         {
           "path": "registry/healing/blocks/testimonial-03/page.tsx",
@@ -9591,7 +9595,7 @@
         "@healing/tokens",
         "@healing/rating"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#testimonial-04",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/testimonial#testimonial-04",
       "files": [
         {
           "path": "registry/healing/blocks/testimonial-04/page.tsx",
@@ -9614,7 +9618,7 @@
         "@healing/tokens",
         "@healing/avatar"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#testimonial-05",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/testimonial#testimonial-05",
       "files": [
         {
           "path": "registry/healing/blocks/testimonial-05/page.tsx",
@@ -9639,7 +9643,7 @@
         "@healing/carousel",
         "@healing/rating"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#testimonial-06",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/testimonial#testimonial-06",
       "files": [
         {
           "path": "registry/healing/blocks/testimonial-06/page.tsx",
@@ -9663,7 +9667,7 @@
         "@healing/tokens",
         "@healing/rating"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#testimonial-07",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/testimonial#testimonial-07",
       "files": [
         {
           "path": "registry/healing/blocks/testimonial-07/page.tsx",
@@ -9687,7 +9691,7 @@
         "@healing/tokens",
         "@healing/rating"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#testimonial-08",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/testimonial#testimonial-08",
       "files": [
         {
           "path": "registry/healing/blocks/testimonial-08/page.tsx",
@@ -9712,7 +9716,7 @@
         "@healing/avatar",
         "@healing/rating"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#testimonial-09",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/testimonial#testimonial-09",
       "files": [
         {
           "path": "registry/healing/blocks/testimonial-09/page.tsx",
@@ -9737,7 +9741,7 @@
         "@healing/avatar",
         "@healing/rating"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#testimonial-10",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/testimonial#testimonial-10",
       "files": [
         {
           "path": "registry/healing/blocks/testimonial-10/page.tsx",
@@ -9761,7 +9765,7 @@
         "@healing/tokens",
         "@healing/avatar"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#testimonial-11",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/testimonial#testimonial-11",
       "files": [
         {
           "path": "registry/healing/blocks/testimonial-11/page.tsx",
@@ -9790,7 +9794,7 @@
         "@healing/avatar",
         "@healing/rating"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#testimonial-12",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/testimonial#testimonial-12",
       "files": [
         {
           "path": "registry/healing/blocks/testimonial-12/page.tsx",
@@ -9814,7 +9818,7 @@
         "@healing/tokens",
         "@healing/avatar"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#testimonial-13",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/testimonial#testimonial-13",
       "files": [
         {
           "path": "registry/healing/blocks/testimonial-13/page.tsx",
@@ -9843,7 +9847,7 @@
         "@healing/button",
         "@healing/rating"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#testimonial-14",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/testimonial#testimonial-14",
       "files": [
         {
           "path": "registry/healing/blocks/testimonial-14/page.tsx",
@@ -9867,7 +9871,7 @@
         "@healing/button",
         "@healing/rating"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#testimonial-15",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/testimonial#testimonial-15",
       "files": [
         {
           "path": "registry/healing/blocks/testimonial-15/page.tsx",
@@ -9892,7 +9896,7 @@
         "@healing/button",
         "@healing/link"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#testimonial-16",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/testimonial#testimonial-16",
       "files": [
         {
           "path": "registry/healing/blocks/testimonial-16/page.tsx",
@@ -9921,7 +9925,7 @@
         "@healing/button",
         "@healing/social-button"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#team-01",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/team#team-01",
       "files": [
         {
           "path": "registry/healing/blocks/team-01/page.tsx",
@@ -9944,7 +9948,7 @@
         "@healing/tokens",
         "@healing/avatar"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#team-02",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/team#team-02",
       "files": [
         {
           "path": "registry/healing/blocks/team-02/page.tsx",
@@ -9968,7 +9972,7 @@
         "@healing/avatar",
         "@healing/social-button"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#team-03",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/team#team-03",
       "files": [
         {
           "path": "registry/healing/blocks/team-03/page.tsx",
@@ -9993,7 +9997,7 @@
         "@healing/button",
         "@healing/social-button"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#team-04",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/team#team-04",
       "files": [
         {
           "path": "registry/healing/blocks/team-04/page.tsx",
@@ -10016,7 +10020,7 @@
         "@healing/tokens",
         "@healing/button"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#team-05",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/team#team-05",
       "files": [
         {
           "path": "registry/healing/blocks/team-05/page.tsx",
@@ -10039,7 +10043,7 @@
         "@healing/tokens",
         "@healing/button"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#team-06",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/team#team-06",
       "files": [
         {
           "path": "registry/healing/blocks/team-06/page.tsx",
@@ -10062,7 +10066,7 @@
         "@healing/tokens",
         "@healing/social-button"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#team-07",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/team#team-07",
       "files": [
         {
           "path": "registry/healing/blocks/team-07/page.tsx",
@@ -10086,7 +10090,7 @@
         "@healing/tokens",
         "@healing/button"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#team-08",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/team#team-08",
       "files": [
         {
           "path": "registry/healing/blocks/team-08/page.tsx",
@@ -10111,7 +10115,7 @@
         "@healing/button",
         "@healing/social-button"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#team-09",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/team#team-09",
       "files": [
         {
           "path": "registry/healing/blocks/team-09/page.tsx",
@@ -10136,7 +10140,7 @@
         "@healing/button",
         "@healing/social-button"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#team-10",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/team#team-10",
       "files": [
         {
           "path": "registry/healing/blocks/team-10/page.tsx",
@@ -10161,7 +10165,7 @@
         "@healing/button",
         "@healing/social-button"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#team-11",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/team#team-11",
       "files": [
         {
           "path": "registry/healing/blocks/team-11/page.tsx",
@@ -10186,7 +10190,7 @@
         "@healing/button",
         "@healing/social-button"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#team-12",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/team#team-12",
       "files": [
         {
           "path": "registry/healing/blocks/team-12/page.tsx",
@@ -10211,7 +10215,7 @@
         "@healing/button",
         "@healing/social-button"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#team-13",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/team#team-13",
       "files": [
         {
           "path": "registry/healing/blocks/team-13/page.tsx",
@@ -10234,7 +10238,7 @@
         "@healing/tokens",
         "@healing/button"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#team-14",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/team#team-14",
       "files": [
         {
           "path": "registry/healing/blocks/team-14/page.tsx",
@@ -10259,7 +10263,7 @@
         "@healing/avatar",
         "@healing/button"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#blog-01",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/blog#blog-01",
       "files": [
         {
           "path": "registry/healing/blocks/blog-01/page.tsx",
@@ -10285,7 +10289,7 @@
         "@healing/field",
         "@healing/input"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#hero-01",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/hero#hero-01",
       "files": [
         {
           "path": "registry/healing/blocks/hero-01/page.tsx",
@@ -10316,7 +10320,7 @@
         "@healing/input",
         "@healing/rating"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#hero-02",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/hero#hero-02",
       "files": [
         {
           "path": "registry/healing/blocks/hero-02/page.tsx",
@@ -10347,7 +10351,7 @@
         "@healing/input",
         "@healing/rating"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#hero-03",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/hero#hero-03",
       "files": [
         {
           "path": "registry/healing/blocks/hero-03/page.tsx",
@@ -10378,7 +10382,7 @@
         "@healing/input",
         "@healing/rating"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#hero-04",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/hero#hero-04",
       "files": [
         {
           "path": "registry/healing/blocks/hero-04/page.tsx",
@@ -10409,7 +10413,7 @@
         "@healing/input",
         "@healing/rating"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#hero-05",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/hero#hero-05",
       "files": [
         {
           "path": "registry/healing/blocks/hero-05/page.tsx",
@@ -10440,7 +10444,7 @@
         "@healing/input",
         "@healing/rating"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#hero-06",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/hero#hero-06",
       "files": [
         {
           "path": "registry/healing/blocks/hero-06/page.tsx",
@@ -10465,7 +10469,7 @@
         "@healing/badge-group",
         "@healing/button"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#hero-07",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/hero#hero-07",
       "files": [
         {
           "path": "registry/healing/blocks/hero-07/page.tsx",
@@ -10518,7 +10522,7 @@
         "@healing/badge-group",
         "@healing/button"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#hero-08",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/hero#hero-08",
       "files": [
         {
           "path": "registry/healing/blocks/hero-08/page.tsx",
@@ -10571,7 +10575,7 @@
         "@healing/badge-group",
         "@healing/button"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#hero-09",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/hero#hero-09",
       "files": [
         {
           "path": "registry/healing/blocks/hero-09/page.tsx",
@@ -10624,7 +10628,7 @@
         "@healing/badge-group",
         "@healing/button"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#hero-10",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/hero#hero-10",
       "files": [
         {
           "path": "registry/healing/blocks/hero-10/page.tsx",
@@ -10677,7 +10681,7 @@
         "@healing/badge-group",
         "@healing/button"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#hero-11",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/hero#hero-11",
       "files": [
         {
           "path": "registry/healing/blocks/hero-11/page.tsx",
@@ -10730,7 +10734,7 @@
         "@healing/badge-group",
         "@healing/button"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#hero-12",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/hero#hero-12",
       "files": [
         {
           "path": "registry/healing/blocks/hero-12/page.tsx",
@@ -10783,7 +10787,7 @@
         "@healing/badge-group",
         "@healing/button"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#hero-13",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/hero#hero-13",
       "files": [
         {
           "path": "registry/healing/blocks/hero-13/page.tsx",
@@ -10836,7 +10840,7 @@
         "@healing/badge-group",
         "@healing/button"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#hero-14",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/hero#hero-14",
       "files": [
         {
           "path": "registry/healing/blocks/hero-14/page.tsx",
@@ -10895,7 +10899,7 @@
         "@healing/rating",
         "@healing/select"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#hero-15",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/hero#hero-15",
       "files": [
         {
           "path": "registry/healing/blocks/hero-15/page.tsx",
@@ -10955,7 +10959,7 @@
         "@healing/select",
         "@healing/social-button"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#hero-16",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/hero#hero-16",
       "files": [
         {
           "path": "registry/healing/blocks/hero-16/page.tsx",
@@ -11015,7 +11019,7 @@
         "@healing/select",
         "@healing/social-button"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#hero-17",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/hero#hero-17",
       "files": [
         {
           "path": "registry/healing/blocks/hero-17/page.tsx",
@@ -11075,7 +11079,7 @@
         "@healing/select",
         "@healing/social-button"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#hero-18",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/hero#hero-18",
       "files": [
         {
           "path": "registry/healing/blocks/hero-18/page.tsx",
@@ -11129,7 +11133,7 @@
         "@healing/field",
         "@healing/input"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#hero-19",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/hero#hero-19",
       "files": [
         {
           "path": "registry/healing/blocks/hero-19/page.tsx",
@@ -11171,7 +11175,7 @@
         "@healing/field",
         "@healing/input"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#hero-20",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/hero#hero-20",
       "files": [
         {
           "path": "registry/healing/blocks/hero-20/page.tsx",
@@ -11213,7 +11217,7 @@
         "@healing/field",
         "@healing/input"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#hero-21",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/hero#hero-21",
       "files": [
         {
           "path": "registry/healing/blocks/hero-21/page.tsx",
@@ -11255,7 +11259,7 @@
         "@healing/field",
         "@healing/input"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#hero-22",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/hero#hero-22",
       "files": [
         {
           "path": "registry/healing/blocks/hero-22/page.tsx",
@@ -11298,7 +11302,7 @@
         "@healing/field",
         "@healing/input"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#hero-23",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/hero#hero-23",
       "files": [
         {
           "path": "registry/healing/blocks/hero-23/page.tsx",
@@ -11337,7 +11341,7 @@
         "@healing/field",
         "@healing/input"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#hero-24",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/hero#hero-24",
       "files": [
         {
           "path": "registry/healing/blocks/hero-24/page.tsx",
@@ -11376,7 +11380,7 @@
         "@healing/field",
         "@healing/input"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#hero-25",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/hero#hero-25",
       "files": [
         {
           "path": "registry/healing/blocks/hero-25/page.tsx",
@@ -11415,7 +11419,7 @@
         "@healing/field",
         "@healing/input"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#hero-26",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/hero#hero-26",
       "files": [
         {
           "path": "registry/healing/blocks/hero-26/page.tsx",
@@ -11454,7 +11458,7 @@
         "@healing/field",
         "@healing/input"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#hero-27",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/hero#hero-27",
       "files": [
         {
           "path": "registry/healing/blocks/hero-27/page.tsx",
@@ -11493,7 +11497,7 @@
         "@healing/field",
         "@healing/input"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#hero-28",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/hero#hero-28",
       "files": [
         {
           "path": "registry/healing/blocks/hero-28/page.tsx",
@@ -11532,7 +11536,7 @@
         "@healing/field",
         "@healing/input"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#hero-29",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/hero#hero-29",
       "files": [
         {
           "path": "registry/healing/blocks/hero-29/page.tsx",
@@ -11571,7 +11575,7 @@
         "@healing/field",
         "@healing/input"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#hero-30",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/hero#hero-30",
       "files": [
         {
           "path": "registry/healing/blocks/hero-30/page.tsx",
@@ -11610,7 +11614,7 @@
         "@healing/field",
         "@healing/input"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#hero-31",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/hero#hero-31",
       "files": [
         {
           "path": "registry/healing/blocks/hero-31/page.tsx",
@@ -11649,7 +11653,7 @@
         "@healing/field",
         "@healing/input"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#hero-32",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/hero#hero-32",
       "files": [
         {
           "path": "registry/healing/blocks/hero-32/page.tsx",
@@ -11688,7 +11692,7 @@
         "@healing/field",
         "@healing/input"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#hero-33",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/hero#hero-33",
       "files": [
         {
           "path": "registry/healing/blocks/hero-33/page.tsx",
@@ -11731,7 +11735,7 @@
         "@healing/rating",
         "@healing/social-button"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#hero-34",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/hero#hero-34",
       "files": [
         {
           "path": "registry/healing/blocks/hero-34/page.tsx",
@@ -11766,7 +11770,7 @@
         "@healing/rating",
         "@healing/social-button"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#hero-35",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/hero#hero-35",
       "files": [
         {
           "path": "registry/healing/blocks/hero-35/page.tsx",
@@ -11795,7 +11799,7 @@
         "@healing/badge-group",
         "@healing/button"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#hero-36",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/hero#hero-36",
       "files": [
         {
           "path": "registry/healing/blocks/hero-36/page.tsx",
@@ -11828,7 +11832,7 @@
         "@healing/badge-group",
         "@healing/button"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#hero-37",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/hero#hero-37",
       "files": [
         {
           "path": "registry/healing/blocks/hero-37/page.tsx",
@@ -11861,7 +11865,7 @@
         "@healing/badge-group",
         "@healing/button"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#hero-38",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/hero#hero-38",
       "files": [
         {
           "path": "registry/healing/blocks/hero-38/page.tsx",
@@ -11893,7 +11897,7 @@
         "@healing/tokens",
         "@healing/button"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#hero-39",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/hero#hero-39",
       "files": [
         {
           "path": "registry/healing/blocks/hero-39/page.tsx",
@@ -11921,7 +11925,7 @@
         "@healing/tokens",
         "@healing/button"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#hero-40",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/hero#hero-40",
       "files": [
         {
           "path": "registry/healing/blocks/hero-40/page.tsx",
@@ -11951,7 +11955,7 @@
         "@healing/button",
         "@healing/video-player"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#hero-41",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/hero#hero-41",
       "files": [
         {
           "path": "registry/healing/blocks/hero-41/page.tsx",
@@ -11997,7 +12001,7 @@
         "@healing/button",
         "@healing/video-player"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#hero-42",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/hero#hero-42",
       "files": [
         {
           "path": "registry/healing/blocks/hero-42/page.tsx",
@@ -12043,7 +12047,7 @@
         "@healing/button",
         "@healing/video-player"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#hero-43",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/hero#hero-43",
       "files": [
         {
           "path": "registry/healing/blocks/hero-43/page.tsx",
@@ -12089,7 +12093,7 @@
         "@healing/button",
         "@healing/video-player"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#hero-44",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/hero#hero-44",
       "files": [
         {
           "path": "registry/healing/blocks/hero-44/page.tsx",
@@ -12128,7 +12132,7 @@
       "title": "Social proof 01",
       "description": "Dải logo khách hàng theo Figma Social proof section (full-width): câu dẫn, 6 logo công ty mẫu; theme default, brand.",
       "registryDependencies": ["@healing/utils", "@healing/tokens"],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#social-proof-01",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/social-proof#social-proof-01",
       "files": [
         {
           "path": "registry/healing/blocks/social-proof-01/page.tsx",
@@ -12151,7 +12155,7 @@
       "title": "Social proof: cards",
       "description": "Social proof section with a grid of company logo cards, default and brand themes.",
       "registryDependencies": ["@healing/utils", "@healing/tokens"],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#social-proof-02",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/social-proof#social-proof-02",
       "files": [
         {
           "path": "registry/healing/blocks/social-proof-02/page.tsx",
@@ -12174,7 +12178,7 @@
       "title": "Social proof: masked",
       "description": "Social proof section with a single row of company logos fading at both edges, default and brand themes.",
       "registryDependencies": ["@healing/utils", "@healing/tokens"],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#social-proof-03",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/social-proof#social-proof-03",
       "files": [
         {
           "path": "registry/healing/blocks/social-proof-03/page.tsx",
@@ -12197,7 +12201,7 @@
       "title": "Social proof: dual",
       "description": "Social proof section with two rows of company logos, default and brand themes.",
       "registryDependencies": ["@healing/utils", "@healing/tokens"],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#social-proof-04",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/social-proof#social-proof-04",
       "files": [
         {
           "path": "registry/healing/blocks/social-proof-04/page.tsx",
@@ -12220,7 +12224,7 @@
       "title": "Social proof: card",
       "description": "Social proof section with company logos inside a card, default and brand themes.",
       "registryDependencies": ["@healing/utils", "@healing/tokens"],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#social-proof-05",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/social-proof#social-proof-05",
       "files": [
         {
           "path": "registry/healing/blocks/social-proof-05/page.tsx",
@@ -12243,7 +12247,7 @@
       "title": "Press 01",
       "description": "Dải logo báo chí theo Figma Press mentions section: câu dẫn, 6 logo mẫu một màu (desktop một hàng, mobile xếp dọc); theme default, brand.",
       "registryDependencies": ["@healing/utils", "@healing/tokens"],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#press-01",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/press#press-01",
       "files": [
         {
           "path": "registry/healing/blocks/press-01/page.tsx",
@@ -12274,7 +12278,7 @@
         "@healing/link",
         "@healing/navigation-menu"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#navbar-01",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/navbar#navbar-01",
       "files": [
         {
           "path": "registry/healing/blocks/navbar-01/page.tsx",
@@ -12303,7 +12307,7 @@
         "@healing/link",
         "@healing/navigation-menu"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#navbar-02",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/navbar#navbar-02",
       "files": [
         {
           "path": "registry/healing/blocks/navbar-02/page.tsx",
@@ -12336,7 +12340,7 @@
         "@healing/link",
         "@healing/navigation-menu"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#navbar-03",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/navbar#navbar-03",
       "files": [
         {
           "path": "registry/healing/blocks/navbar-03/page.tsx",
@@ -12369,7 +12373,7 @@
         "@healing/link",
         "@healing/navigation-menu"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#navbar-04",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/navbar#navbar-04",
       "files": [
         {
           "path": "registry/healing/blocks/navbar-04/page.tsx",
@@ -12402,7 +12406,7 @@
         "@healing/link",
         "@healing/navigation-menu"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#navbar-05",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/navbar#navbar-05",
       "files": [
         {
           "path": "registry/healing/blocks/navbar-05/page.tsx",
@@ -12435,7 +12439,7 @@
         "@healing/link",
         "@healing/navigation-menu"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#navbar-06",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/navbar#navbar-06",
       "files": [
         {
           "path": "registry/healing/blocks/navbar-06/page.tsx",
@@ -12468,7 +12472,7 @@
         "@healing/link",
         "@healing/navigation-menu"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#navbar-07",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/navbar#navbar-07",
       "files": [
         {
           "path": "registry/healing/blocks/navbar-07/page.tsx",
@@ -12501,7 +12505,7 @@
         "@healing/link",
         "@healing/navigation-menu"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#navbar-08",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/navbar#navbar-08",
       "files": [
         {
           "path": "registry/healing/blocks/navbar-08/page.tsx",
@@ -12534,7 +12538,7 @@
         "@healing/link",
         "@healing/navigation-menu"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#navbar-09",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/navbar#navbar-09",
       "files": [
         {
           "path": "registry/healing/blocks/navbar-09/page.tsx",
@@ -12567,7 +12571,7 @@
         "@healing/link",
         "@healing/navigation-menu"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#navbar-10",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/navbar#navbar-10",
       "files": [
         {
           "path": "registry/healing/blocks/navbar-10/page.tsx",
@@ -12600,7 +12604,7 @@
         "@healing/link",
         "@healing/navigation-menu"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#navbar-11",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/navbar#navbar-11",
       "files": [
         {
           "path": "registry/healing/blocks/navbar-11/page.tsx",
@@ -12637,7 +12641,7 @@
         "@healing/link",
         "@healing/navigation-menu"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#navbar-12",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/navbar#navbar-12",
       "files": [
         {
           "path": "registry/healing/blocks/navbar-12/page.tsx",
@@ -12674,7 +12678,7 @@
         "@healing/link",
         "@healing/navigation-menu"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#navbar-13",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/navbar#navbar-13",
       "files": [
         {
           "path": "registry/healing/blocks/navbar-13/page.tsx",
@@ -12711,7 +12715,7 @@
         "@healing/link",
         "@healing/navigation-menu"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#navbar-14",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/navbar#navbar-14",
       "files": [
         {
           "path": "registry/healing/blocks/navbar-14/page.tsx",
@@ -12748,7 +12752,7 @@
         "@healing/link",
         "@healing/navigation-menu"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#navbar-15",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/navbar#navbar-15",
       "files": [
         {
           "path": "registry/healing/blocks/navbar-15/page.tsx",
@@ -12785,7 +12789,7 @@
         "@healing/link",
         "@healing/navigation-menu"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#navbar-16",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/navbar#navbar-16",
       "files": [
         {
           "path": "registry/healing/blocks/navbar-16/page.tsx",
@@ -12822,7 +12826,7 @@
         "@healing/link",
         "@healing/navigation-menu"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#navbar-17",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/navbar#navbar-17",
       "files": [
         {
           "path": "registry/healing/blocks/navbar-17/page.tsx",
@@ -12859,7 +12863,7 @@
         "@healing/link",
         "@healing/navigation-menu"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#navbar-18",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/navbar#navbar-18",
       "files": [
         {
           "path": "registry/healing/blocks/navbar-18/page.tsx",
@@ -12896,7 +12900,7 @@
         "@healing/link",
         "@healing/navigation-menu"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#navbar-19",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/navbar#navbar-19",
       "files": [
         {
           "path": "registry/healing/blocks/navbar-19/page.tsx",
@@ -12933,7 +12937,7 @@
         "@healing/link",
         "@healing/navigation-menu"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#navbar-20",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/navbar#navbar-20",
       "files": [
         {
           "path": "registry/healing/blocks/navbar-20/page.tsx",
@@ -12965,7 +12969,7 @@
         "@healing/tokens",
         "@healing/badge"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#careers-01",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/careers#careers-01",
       "files": [
         {
           "path": "registry/healing/blocks/careers-01/page.tsx",
@@ -12989,7 +12993,7 @@
         "@healing/tokens",
         "@healing/badge"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#careers-02",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/careers#careers-02",
       "files": [
         {
           "path": "registry/healing/blocks/careers-02/page.tsx",
@@ -13013,7 +13017,7 @@
         "@healing/tokens",
         "@healing/badge"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#careers-03",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/careers#careers-03",
       "files": [
         {
           "path": "registry/healing/blocks/careers-03/page.tsx",
@@ -13037,7 +13041,7 @@
         "@healing/tokens",
         "@healing/badge"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#careers-04",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/careers#careers-04",
       "files": [
         {
           "path": "registry/healing/blocks/careers-04/page.tsx",
@@ -13063,7 +13067,7 @@
         "@healing/select",
         "@healing/tabs"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#careers-05",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/careers#careers-05",
       "files": [
         {
           "path": "registry/healing/blocks/careers-05/page.tsx",
@@ -13089,7 +13093,7 @@
         "@healing/select",
         "@healing/tabs"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#careers-06",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/careers#careers-06",
       "files": [
         {
           "path": "registry/healing/blocks/careers-06/page.tsx",
@@ -13115,7 +13119,7 @@
         "@healing/select",
         "@healing/tabs"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#careers-07",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/careers#careers-07",
       "files": [
         {
           "path": "registry/healing/blocks/careers-07/page.tsx",
@@ -13141,7 +13145,7 @@
         "@healing/select",
         "@healing/tabs"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#careers-08",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/careers#careers-08",
       "files": [
         {
           "path": "registry/healing/blocks/careers-08/page.tsx",
@@ -13170,7 +13174,7 @@
         "@healing/link",
         "@healing/payment-method-icon"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#inline-cta-01",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/inline-cta#inline-cta-01",
       "files": [
         {
           "path": "registry/healing/blocks/inline-cta-01/page.tsx",
@@ -13199,7 +13203,7 @@
         "@healing/link",
         "@healing/payment-method-icon"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#inline-cta-02",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/inline-cta#inline-cta-02",
       "files": [
         {
           "path": "registry/healing/blocks/inline-cta-02/page.tsx",
@@ -13228,7 +13232,7 @@
         "@healing/link",
         "@healing/payment-method-icon"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#inline-cta-03",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/inline-cta#inline-cta-03",
       "files": [
         {
           "path": "registry/healing/blocks/inline-cta-03/page.tsx",
@@ -13257,7 +13261,7 @@
         "@healing/link",
         "@healing/payment-method-icon"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#inline-cta-04",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/inline-cta#inline-cta-04",
       "files": [
         {
           "path": "registry/healing/blocks/inline-cta-04/page.tsx",
@@ -13286,7 +13290,7 @@
         "@healing/link",
         "@healing/payment-method-icon"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#inline-cta-05",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/inline-cta#inline-cta-05",
       "files": [
         {
           "path": "registry/healing/blocks/inline-cta-05/page.tsx",
@@ -13315,7 +13319,7 @@
         "@healing/link",
         "@healing/payment-method-icon"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#inline-cta-06",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/inline-cta#inline-cta-06",
       "files": [
         {
           "path": "registry/healing/blocks/inline-cta-06/page.tsx",
@@ -13344,7 +13348,7 @@
         "@healing/link",
         "@healing/payment-method-icon"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#inline-cta-07",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/inline-cta#inline-cta-07",
       "files": [
         {
           "path": "registry/healing/blocks/inline-cta-07/page.tsx",
@@ -13371,7 +13375,7 @@
         "@healing/table",
         "@healing/toolbar"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#bulk-action-bar-01",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/bulk-action-bar#bulk-action-bar-01",
       "files": [
         {
           "path": "registry/healing/blocks/bulk-action-bar-01/page.tsx",
@@ -13380,6 +13384,335 @@
         },
         {
           "path": "registry/healing/blocks/bulk-action-bar-01/components/bulk-action-bar.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "metric-card-01",
+      "type": "registry:block",
+      "title": "Metric card 01",
+      "description": "Hàng thẻ số liệu cơ bản: icon, nhãn, giá trị, xu hướng so với tháng trước, menu ba chấm; bốn cột, hẹp dần còn hai và một.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button-utility",
+        "@healing/card",
+        "@healing/featured-icon",
+        "@healing/menu",
+        "@healing/metric",
+        "@healing/skeleton"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/metric-card#metric-card-01",
+      "files": [
+        {
+          "path": "registry/healing/blocks/metric-card-01/page.tsx",
+          "type": "registry:page",
+          "target": "app/metric-card-01/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/metric-card-01/components/kpi-cards.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/metric-card-01/components/metric-card.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "metric-card-02",
+      "type": "registry:block",
+      "title": "Metric card 02",
+      "description": "Thẻ số liệu có vùng xu hướng tám tháng trải hết bề ngang (Spark chart), điểm cuối là số đang hiện.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button-utility",
+        "@healing/card",
+        "@healing/menu",
+        "@healing/metric",
+        "@healing/skeleton",
+        "@healing/spark-chart"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/metric-card#metric-card-02",
+      "files": [
+        {
+          "path": "registry/healing/blocks/metric-card-02/page.tsx",
+          "type": "registry:page",
+          "target": "app/metric-card-02/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/metric-card-02/components/sparkline-cards.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/metric-card-01/components/metric-card.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "metric-card-03",
+      "type": "registry:block",
+      "title": "Metric card 03",
+      "description": "Thẻ số liệu có cột theo tháng, tháng này tô đậm; số giảm mới là tốt (Refunds) vẫn tô xanh với mũi tên xuống.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button-utility",
+        "@healing/card",
+        "@healing/menu",
+        "@healing/metric",
+        "@healing/skeleton",
+        "@healing/spark-chart"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/metric-card#metric-card-03",
+      "files": [
+        {
+          "path": "registry/healing/blocks/metric-card-03/page.tsx",
+          "type": "registry:page",
+          "target": "app/metric-card-03/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/metric-card-03/components/spark-bar-cards.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/metric-card-01/components/metric-card.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "metric-card-04",
+      "type": "registry:block",
+      "title": "Metric card 04",
+      "description": "Thẻ số liệu so với mục tiêu tháng: thanh tiến độ có nhãn mục tiêu và phần trăm.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button-utility",
+        "@healing/card",
+        "@healing/menu",
+        "@healing/metric",
+        "@healing/progress",
+        "@healing/skeleton"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/metric-card#metric-card-04",
+      "files": [
+        {
+          "path": "registry/healing/blocks/metric-card-04/page.tsx",
+          "type": "registry:page",
+          "target": "app/metric-card-04/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/metric-card-04/components/goal-cards.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/metric-card-01/components/metric-card.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "metric-card-05",
+      "type": "registry:block",
+      "title": "Metric card 05",
+      "description": "Một thẻ so ba số liệu cùng loại: tiêu đề chung, ba cột chia đều; khung hẹp thì xếp dọc.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button-utility",
+        "@healing/card",
+        "@healing/menu",
+        "@healing/metric",
+        "@healing/skeleton"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/metric-card#metric-card-05",
+      "files": [
+        {
+          "path": "registry/healing/blocks/metric-card-05/page.tsx",
+          "type": "registry:page",
+          "target": "app/metric-card-05/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/metric-card-05/components/comparison-card.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/metric-card-01/components/metric-card.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "metric-card-06",
+      "type": "registry:block",
+      "title": "Metric card 06",
+      "description": "Thẻ số liệu chia theo nhóm: thanh tỉ lệ (Category bar) và từng nhóm có chấm màu, giá trị, phần trăm.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button-utility",
+        "@healing/card",
+        "@healing/category-bar",
+        "@healing/menu",
+        "@healing/metric",
+        "@healing/skeleton"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/metric-card#metric-card-06",
+      "files": [
+        {
+          "path": "registry/healing/blocks/metric-card-06/page.tsx",
+          "type": "registry:page",
+          "target": "app/metric-card-06/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/metric-card-06/components/category-cards.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/metric-card-01/components/metric-card.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "metric-card-07",
+      "type": "registry:block",
+      "title": "Metric card 07",
+      "description": "Một số liệu chính nền brand nhạt có xu hướng và nút sang báo cáo, bốn số liệu phụ xếp cạnh thành lưới.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/button-utility",
+        "@healing/card",
+        "@healing/menu",
+        "@healing/metric",
+        "@healing/skeleton",
+        "@healing/spark-chart"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/metric-card#metric-card-07",
+      "files": [
+        {
+          "path": "registry/healing/blocks/metric-card-07/page.tsx",
+          "type": "registry:page",
+          "target": "app/metric-card-07/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/metric-card-07/components/hero-metrics.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/metric-card-01/components/metric-card.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "metric-card-08",
+      "type": "registry:block",
+      "title": "Metric card 08",
+      "description": "Ô số liệu gọn cho điện thoại, hai cột; cả ô là một liên kết sang trang chi tiết.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button-utility",
+        "@healing/card",
+        "@healing/featured-icon",
+        "@healing/menu",
+        "@healing/metric",
+        "@healing/skeleton"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/metric-card#metric-card-08",
+      "files": [
+        {
+          "path": "registry/healing/blocks/metric-card-08/page.tsx",
+          "type": "registry:page",
+          "target": "app/metric-card-08/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/metric-card-08/components/metric-tiles.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/metric-card-01/components/metric-card.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "metric-card-09",
+      "type": "registry:block",
+      "title": "Metric card 09",
+      "description": "Trạng thái đang tải của cả tám kiểu thẻ: khung xương cao đúng bằng thẻ có số liệu nên trang không nhảy khi tải xong.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/button-utility",
+        "@healing/card",
+        "@healing/category-bar",
+        "@healing/featured-icon",
+        "@healing/menu",
+        "@healing/metric",
+        "@healing/progress",
+        "@healing/skeleton",
+        "@healing/spark-chart"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/metric-card#metric-card-09",
+      "files": [
+        {
+          "path": "registry/healing/blocks/metric-card-09/page.tsx",
+          "type": "registry:page",
+          "target": "app/metric-card-09/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/metric-card-01/components/kpi-cards.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/metric-card-02/components/sparkline-cards.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/metric-card-03/components/spark-bar-cards.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/metric-card-04/components/goal-cards.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/metric-card-05/components/comparison-card.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/metric-card-06/components/category-cards.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/metric-card-07/components/hero-metrics.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/metric-card-08/components/metric-tiles.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/metric-card-01/components/metric-card.tsx",
           "type": "registry:component"
         }
       ]
@@ -13395,7 +13728,7 @@
         "@healing/tokens",
         "@healing/featured-icon"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#content-01",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/content#content-01",
       "files": [
         {
           "path": "registry/healing/blocks/content-01/page.tsx",
@@ -13418,7 +13751,7 @@
         "@healing/tokens",
         "@healing/avatar"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#content-02",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/content#content-02",
       "files": [
         {
           "path": "registry/healing/blocks/content-02/page.tsx",
@@ -13441,7 +13774,7 @@
         "@healing/tokens",
         "@healing/avatar"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#content-03",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/content#content-03",
       "files": [
         {
           "path": "registry/healing/blocks/content-03/page.tsx",
@@ -13464,7 +13797,7 @@
         "@healing/tokens",
         "@healing/avatar"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#content-04",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/content#content-04",
       "files": [
         {
           "path": "registry/healing/blocks/content-04/page.tsx",
@@ -13487,7 +13820,7 @@
         "@healing/tokens",
         "@healing/avatar"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#content-05",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/content#content-05",
       "files": [
         {
           "path": "registry/healing/blocks/content-05/page.tsx",
@@ -13510,7 +13843,7 @@
         "@healing/tokens",
         "@healing/button"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#content-06",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/content#content-06",
       "files": [
         {
           "path": "registry/healing/blocks/content-06/page.tsx",
@@ -13533,7 +13866,7 @@
         "@healing/tokens",
         "@healing/button"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#content-07",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/content#content-07",
       "files": [
         {
           "path": "registry/healing/blocks/content-07/page.tsx",
@@ -13556,7 +13889,7 @@
         "@healing/tokens",
         "@healing/button"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#content-08",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/content#content-08",
       "files": [
         {
           "path": "registry/healing/blocks/content-08/page.tsx",
@@ -13583,7 +13916,7 @@
         "@healing/icon-button",
         "@healing/social-button"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#content-09",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/content#content-09",
       "files": [
         {
           "path": "registry/healing/blocks/content-09/page.tsx",
@@ -13614,7 +13947,7 @@
         "@healing/icon-button",
         "@healing/social-button"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#content-10",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/content#content-10",
       "files": [
         {
           "path": "registry/healing/blocks/content-10/page.tsx",
@@ -13644,7 +13977,7 @@
         "@healing/button",
         "@healing/tabs"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#pricing-02",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/pricing#pricing-02",
       "files": [
         {
           "path": "registry/healing/blocks/pricing-02/page.tsx",
@@ -13671,7 +14004,7 @@
         "@healing/tabs",
         "@healing/tooltip"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#pricing-03",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/pricing#pricing-03",
       "files": [
         {
           "path": "registry/healing/blocks/pricing-03/page.tsx",
@@ -13696,7 +14029,7 @@
         "@healing/button",
         "@healing/featured-icon"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#pricing-04",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/pricing#pricing-04",
       "files": [
         {
           "path": "registry/healing/blocks/pricing-04/page.tsx",
@@ -13720,7 +14053,7 @@
         "@healing/tokens",
         "@healing/button"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#pricing-05",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/pricing#pricing-05",
       "files": [
         {
           "path": "registry/healing/blocks/pricing-05/page.tsx",
@@ -13746,7 +14079,7 @@
         "@healing/button",
         "@healing/featured-icon"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#pricing-06",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/pricing#pricing-06",
       "files": [
         {
           "path": "registry/healing/blocks/pricing-06/page.tsx",
@@ -13771,7 +14104,7 @@
         "@healing/badge",
         "@healing/button"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#pricing-07",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/pricing#pricing-07",
       "files": [
         {
           "path": "registry/healing/blocks/pricing-07/page.tsx",
@@ -13796,7 +14129,7 @@
         "@healing/button",
         "@healing/featured-icon"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#pricing-08",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/pricing#pricing-08",
       "files": [
         {
           "path": "registry/healing/blocks/pricing-08/page.tsx",
@@ -13827,7 +14160,7 @@
         "@healing/input",
         "@healing/input-group"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#pricing-09",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/pricing#pricing-09",
       "files": [
         {
           "path": "registry/healing/blocks/pricing-09/page.tsx",
@@ -13882,7 +14215,7 @@
         "@healing/input",
         "@healing/input-group"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#pricing-10",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/pricing#pricing-10",
       "files": [
         {
           "path": "registry/healing/blocks/pricing-10/page.tsx",
@@ -13937,7 +14270,7 @@
         "@healing/input",
         "@healing/input-group"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#pricing-11",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/pricing#pricing-11",
       "files": [
         {
           "path": "registry/healing/blocks/pricing-11/page.tsx",
@@ -13992,7 +14325,7 @@
         "@healing/input",
         "@healing/input-group"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#pricing-12",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/pricing#pricing-12",
       "files": [
         {
           "path": "registry/healing/blocks/pricing-12/page.tsx",
@@ -14047,7 +14380,7 @@
         "@healing/input",
         "@healing/input-group"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#pricing-13",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/pricing#pricing-13",
       "files": [
         {
           "path": "registry/healing/blocks/pricing-13/page.tsx",
@@ -14102,7 +14435,7 @@
         "@healing/input",
         "@healing/input-group"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#pricing-14",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/pricing#pricing-14",
       "files": [
         {
           "path": "registry/healing/blocks/pricing-14/page.tsx",
@@ -14137,7 +14470,7 @@
         "@healing/input",
         "@healing/input-group"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#pricing-15",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/pricing#pricing-15",
       "files": [
         {
           "path": "registry/healing/blocks/pricing-15/page.tsx",
@@ -14172,7 +14505,7 @@
         "@healing/input",
         "@healing/input-group"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#pricing-16",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/pricing#pricing-16",
       "files": [
         {
           "path": "registry/healing/blocks/pricing-16/page.tsx",
@@ -14207,7 +14540,7 @@
         "@healing/input",
         "@healing/input-group"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#pricing-17",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/pricing#pricing-17",
       "files": [
         {
           "path": "registry/healing/blocks/pricing-17/page.tsx",
@@ -14242,7 +14575,7 @@
         "@healing/input",
         "@healing/input-group"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#pricing-18",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/pricing#pricing-18",
       "files": [
         {
           "path": "registry/healing/blocks/pricing-18/page.tsx",
@@ -14277,7 +14610,7 @@
         "@healing/input",
         "@healing/input-group"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#pricing-19",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/pricing#pricing-19",
       "files": [
         {
           "path": "registry/healing/blocks/pricing-19/page.tsx",
@@ -14313,7 +14646,7 @@
         "@healing/input",
         "@healing/input-group"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#pricing-19",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/pricing#pricing-20",
       "files": [
         {
           "path": "registry/healing/blocks/pricing-20/page.tsx",
@@ -14353,7 +14686,7 @@
         "@healing/select",
         "@healing/tabs"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#blog-02",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/blog#blog-02",
       "files": [
         {
           "path": "registry/healing/blocks/blog-02/page.tsx",
@@ -14380,7 +14713,7 @@
         "@healing/select",
         "@healing/tabs"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#blog-03",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/blog#blog-03",
       "files": [
         {
           "path": "registry/healing/blocks/blog-03/page.tsx",
@@ -14410,7 +14743,7 @@
         "@healing/pagination",
         "@healing/tabs"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#blog-04",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/blog#blog-04",
       "files": [
         {
           "path": "registry/healing/blocks/blog-04/page.tsx",
@@ -14439,7 +14772,7 @@
         "@healing/input",
         "@healing/pagination"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#blog-05",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/blog#blog-05",
       "files": [
         {
           "path": "registry/healing/blocks/blog-05/page.tsx",
@@ -14469,7 +14802,7 @@
         "@healing/select",
         "@healing/tabs"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#blog-06",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/blog#blog-06",
       "files": [
         {
           "path": "registry/healing/blocks/blog-06/page.tsx",
@@ -14497,7 +14830,7 @@
         "@healing/input",
         "@healing/pagination"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#blog-07",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/blog#blog-07",
       "files": [
         {
           "path": "registry/healing/blocks/blog-07/page.tsx",
@@ -14524,7 +14857,7 @@
         "@healing/input",
         "@healing/link"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#blog-08",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/blog#blog-08",
       "files": [
         {
           "path": "registry/healing/blocks/blog-08/page.tsx",
@@ -14554,7 +14887,7 @@
         "@healing/select",
         "@healing/tabs"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#blog-09",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/blog#blog-09",
       "files": [
         {
           "path": "registry/healing/blocks/blog-09/page.tsx",
@@ -14582,7 +14915,7 @@
         "@healing/input",
         "@healing/pagination"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#blog-10",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/blog#blog-10",
       "files": [
         {
           "path": "registry/healing/blocks/blog-10/page.tsx",
@@ -14610,7 +14943,7 @@
         "@healing/input",
         "@healing/pagination"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#blog-11",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/blog#blog-11",
       "files": [
         {
           "path": "registry/healing/blocks/blog-11/page.tsx",
@@ -14638,7 +14971,7 @@
         "@healing/pagination",
         "@healing/tabs"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#blog-12",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/blog#blog-12",
       "files": [
         {
           "path": "registry/healing/blocks/blog-12/page.tsx",
@@ -14667,7 +15000,7 @@
         "@healing/select",
         "@healing/tabs"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#blog-13",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/blog#blog-13",
       "files": [
         {
           "path": "registry/healing/blocks/blog-13/page.tsx",
@@ -14696,7 +15029,7 @@
         "@healing/input",
         "@healing/pagination"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#blog-14",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/blog#blog-14",
       "files": [
         {
           "path": "registry/healing/blocks/blog-14/page.tsx",
@@ -14724,7 +15057,7 @@
         "@healing/input",
         "@healing/pagination"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#blog-15",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/blog#blog-15",
       "files": [
         {
           "path": "registry/healing/blocks/blog-15/page.tsx",
@@ -14754,7 +15087,7 @@
         "@healing/input-group",
         "@healing/tabs"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#blog-16",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/blog#blog-16",
       "files": [
         {
           "path": "registry/healing/blocks/blog-16/page.tsx",
@@ -14781,7 +15114,7 @@
         "@healing/input",
         "@healing/pagination"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#blog-17",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/blog#blog-17",
       "files": [
         {
           "path": "registry/healing/blocks/blog-17/page.tsx",
@@ -14806,7 +15139,7 @@
         "@healing/button",
         "@healing/link"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#blog-18",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/blog#blog-18",
       "files": [
         {
           "path": "registry/healing/blocks/blog-18/page.tsx",
@@ -14831,7 +15164,7 @@
         "@healing/badge",
         "@healing/button"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#blog-19",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/blog#blog-19",
       "files": [
         {
           "path": "registry/healing/blocks/blog-19/page.tsx",
@@ -14854,7 +15187,7 @@
         "@healing/tokens",
         "@healing/avatar"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#blog-20",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/blog#blog-20",
       "files": [
         {
           "path": "registry/healing/blocks/blog-20/page.tsx",
@@ -14880,7 +15213,7 @@
         "@healing/badge",
         "@healing/button"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#blog-21",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/blog#blog-21",
       "files": [
         {
           "path": "registry/healing/blocks/blog-21/page.tsx",
@@ -14904,7 +15237,7 @@
         "@healing/avatar",
         "@healing/button"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#blog-22",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/blog#blog-22",
       "files": [
         {
           "path": "registry/healing/blocks/blog-22/page.tsx",
@@ -14930,7 +15263,7 @@
         "@healing/carousel",
         "@healing/link"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#blog-23",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/blog#blog-23",
       "files": [
         {
           "path": "registry/healing/blocks/blog-23/page.tsx",
@@ -14956,7 +15289,7 @@
         "@healing/button",
         "@healing/carousel"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#blog-24",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/blog#blog-24",
       "files": [
         {
           "path": "registry/healing/blocks/blog-24/page.tsx",
@@ -14984,7 +15317,7 @@
         "@healing/icon-button",
         "@healing/social-button"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#blog-post-01",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/blog-post#blog-post-01",
       "files": [
         {
           "path": "registry/healing/blocks/blog-post-01/page.tsx",
@@ -15010,7 +15343,7 @@
         "@healing/badge",
         "@healing/carousel"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#blog-post-02",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/blog-post#blog-post-02",
       "files": [
         {
           "path": "registry/healing/blocks/blog-post-02/page.tsx",
@@ -15038,7 +15371,7 @@
         "@healing/icon-button",
         "@healing/social-button"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#blog-post-03",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/blog-post#blog-post-03",
       "files": [
         {
           "path": "registry/healing/blocks/blog-post-03/page.tsx",
@@ -15061,7 +15394,7 @@
         "@healing/tokens",
         "@healing/tabs"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#blog-post-04",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/blog-post#blog-post-04",
       "files": [
         {
           "path": "registry/healing/blocks/blog-post-04/page.tsx",
@@ -15092,7 +15425,7 @@
         "@healing/input",
         "@healing/social-button"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#blog-post-05",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/blog-post#blog-post-05",
       "files": [
         {
           "path": "registry/healing/blocks/blog-post-05/page.tsx",
@@ -15119,7 +15452,7 @@
         "@healing/icon-button",
         "@healing/social-button"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#blog-post-06",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/blog-post#blog-post-06",
       "files": [
         {
           "path": "registry/healing/blocks/blog-post-06/page.tsx",
@@ -15146,7 +15479,7 @@
         "@healing/icon-button",
         "@healing/social-button"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#blog-post-07",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/blog-post#blog-post-07",
       "files": [
         {
           "path": "registry/healing/blocks/blog-post-07/page.tsx",
@@ -15173,7 +15506,7 @@
         "@healing/icon-button",
         "@healing/social-button"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#blog-post-08",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/blog-post#blog-post-08",
       "files": [
         {
           "path": "registry/healing/blocks/blog-post-08/page.tsx",
@@ -15204,7 +15537,7 @@
         "@healing/link",
         "@healing/social-button"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#blog-post-09",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/blog-post#blog-post-09",
       "files": [
         {
           "path": "registry/healing/blocks/blog-post-09/page.tsx",
@@ -15230,7 +15563,7 @@
         "@healing/badge",
         "@healing/badge-group"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#blog-post-10",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/blog-post#blog-post-10",
       "files": [
         {
           "path": "registry/healing/blocks/blog-post-10/page.tsx",
@@ -15259,7 +15592,7 @@
         "@healing/link",
         "@healing/social-button"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#blog-post-11",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/blog-post#blog-post-11",
       "files": [
         {
           "path": "registry/healing/blocks/blog-post-11/page.tsx",
@@ -15287,7 +15620,7 @@
         "@healing/icon-button",
         "@healing/social-button"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#blog-post-12",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/blog-post#blog-post-12",
       "files": [
         {
           "path": "registry/healing/blocks/blog-post-12/page.tsx",
@@ -15307,7 +15640,7 @@
       "description": "FAQ section with card items, leading icons and a highlighted open item.",
       "dependencies": ["@base-ui/react", "@healing-icons/react"],
       "registryDependencies": ["@healing/utils", "@healing/tokens"],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#faq-02",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/faq#faq-02",
       "files": [
         {
           "path": "registry/healing/blocks/faq-02/page.tsx",
@@ -15327,7 +15660,7 @@
       "description": "Two-column FAQ section with heading on the left and accordion on the right.",
       "dependencies": ["@base-ui/react", "@healing-icons/react"],
       "registryDependencies": ["@healing/utils", "@healing/tokens"],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#faq-03",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/faq#faq-03",
       "files": [
         {
           "path": "registry/healing/blocks/faq-03/page.tsx",
@@ -15347,7 +15680,7 @@
       "description": "FAQ section with the heading on the left and card-style accordion items on the right, default and brand themes.",
       "dependencies": ["@base-ui/react", "@healing-icons/react"],
       "registryDependencies": ["@healing/utils", "@healing/tokens"],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#faq-04",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/faq#faq-04",
       "files": [
         {
           "path": "registry/healing/blocks/faq-04/page.tsx",
@@ -15371,7 +15704,7 @@
         "@healing/button",
         "@healing/link"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#faq-05",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/faq#faq-05",
       "files": [
         {
           "path": "registry/healing/blocks/faq-05/page.tsx",
@@ -15397,7 +15730,7 @@
         "@healing/button",
         "@healing/featured-icon"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#faq-06",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/faq#faq-06",
       "files": [
         {
           "path": "registry/healing/blocks/faq-06/page.tsx",
@@ -15422,7 +15755,7 @@
         "@healing/button",
         "@healing/featured-icon"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#faq-07",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/faq#faq-07",
       "files": [
         {
           "path": "registry/healing/blocks/faq-07/page.tsx",
@@ -15446,7 +15779,7 @@
         "@healing/tokens",
         "@healing/featured-icon"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#faq-08",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/faq#faq-08",
       "files": [
         {
           "path": "registry/healing/blocks/faq-08/page.tsx",
@@ -15472,7 +15805,7 @@
         "@healing/social-button",
         "@healing/video-player"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#email-template-01",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/email-template#email-template-01",
       "files": [
         {
           "path": "registry/healing/blocks/email-template-01/page.tsx",
@@ -15514,7 +15847,7 @@
         "@healing/social-button",
         "@healing/video-player"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#email-template-02",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/email-template#email-template-02",
       "files": [
         {
           "path": "registry/healing/blocks/email-template-02/page.tsx",
@@ -15556,7 +15889,7 @@
         "@healing/social-button",
         "@healing/video-player"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#email-template-03",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/email-template#email-template-03",
       "files": [
         {
           "path": "registry/healing/blocks/email-template-03/page.tsx",
@@ -15598,7 +15931,7 @@
         "@healing/social-button",
         "@healing/video-player"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#email-template-04",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/email-template#email-template-04",
       "files": [
         {
           "path": "registry/healing/blocks/email-template-04/page.tsx",
@@ -15640,7 +15973,7 @@
         "@healing/social-button",
         "@healing/video-player"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#email-template-05",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/email-template#email-template-05",
       "files": [
         {
           "path": "registry/healing/blocks/email-template-05/page.tsx",
@@ -15682,7 +16015,7 @@
         "@healing/social-button",
         "@healing/video-player"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#email-template-06",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/email-template#email-template-06",
       "files": [
         {
           "path": "registry/healing/blocks/email-template-06/page.tsx",
@@ -15724,7 +16057,7 @@
         "@healing/social-button",
         "@healing/video-player"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#email-template-07",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/email-template#email-template-07",
       "files": [
         {
           "path": "registry/healing/blocks/email-template-07/page.tsx",
@@ -15766,7 +16099,7 @@
         "@healing/social-button",
         "@healing/video-player"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#email-template-09",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/email-template#email-template-09",
       "files": [
         {
           "path": "registry/healing/blocks/email-template-09/page.tsx",
@@ -15808,7 +16141,7 @@
         "@healing/social-button",
         "@healing/video-player"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#email-template-08",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/email-template#email-template-08",
       "files": [
         {
           "path": "registry/healing/blocks/email-template-08/page.tsx",
@@ -15850,7 +16183,7 @@
         "@healing/social-button",
         "@healing/video-player"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/blocks#email-template-10",
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/email-template#email-template-10",
       "files": [
         {
           "path": "registry/healing/blocks/email-template-10/page.tsx",
