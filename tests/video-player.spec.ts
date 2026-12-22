@@ -7,6 +7,7 @@ const PAGE = "/docs/components/video-player"
 test("video player: khung theo size, bo 12, nút phát 64, nút 32, lề thanh điều khiển", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 })
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   const players = page.locator("[data-slot=video-player]")
   const geo = await players.evaluateAll((els) => els.map((e) => [Math.round(e.getBoundingClientRect().width), Math.round(e.getBoundingClientRect().height)]))
   expect(geo).toEqual([[320, 180], [560, 315], [720, 405]])
@@ -26,6 +27,7 @@ test("video player: khung theo size, bo 12, nút phát 64, nút 32, lề thanh �
 
 test("video player: phát, dừng, phím Space và M, tua, phụ đề", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   const player = page.locator("[data-slot=video-player]").nth(1)
   const video = player.locator("video")
   await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.readyState)).toBeGreaterThan(0)

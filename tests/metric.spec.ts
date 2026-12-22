@@ -5,6 +5,7 @@ const PAGE = "/docs/components/metric"
 
 test("metric: size, xu hướng đọc được, icon start", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   const values = page.locator("[data-slot=metric][data-size] [data-slot=metric-value]")
   const fontSize = async (size: string) =>
     page.locator(`[data-slot=metric][data-size=${size}] [data-slot=metric-value]`).first().evaluate((el) => getComputedStyle(el).fontSize)
@@ -22,6 +23,7 @@ test("metric: size, xu hướng đọc được, icon start", async ({ page }) =
 
 test("metric trend: số đo theo Figma (outline cao 24, viền trong, đệm 6 và 8)", async ({ page }) => {
   await page.goto("/review/metric-trend")
+  await page.waitForLoadState("networkidle")
   const pill = page.locator("#outline [data-slot=metric-trend] > span").first()
   expect((await pill.boundingBox())!.height).toBe(24)
   const pad = await pill.evaluate((el) => [getComputedStyle(el).paddingLeft, getComputedStyle(el).paddingRight, getComputedStyle(el).borderTopWidth])

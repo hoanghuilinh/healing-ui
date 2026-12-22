@@ -5,6 +5,7 @@ import { expect, test } from "@playwright/test"
 
 test("skip-link: Tab đầu tiên hiện liên kết, Enter chuyển focus vào main", async ({ page }) => {
   await page.goto("/docs/components/link")
+  await page.waitForLoadState("networkidle")
   const skip = page.locator("[data-slot=skip-link]").first()
   expect((await skip.boundingBox())?.width ?? 0).toBeLessThanOrEqual(1)
   await page.keyboard.press("Tab")

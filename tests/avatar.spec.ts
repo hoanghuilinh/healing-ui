@@ -7,6 +7,7 @@ const PAGE = "/docs/components/avatar"
 
 test("avatar: kích thước theo size, rounded lùi lớp nền như Figma", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   const rows = await page.locator('section[aria-labelledby="size"] [data-slot=avatar]').evaluateAll((els) =>
     els.map((e) => {
       const r = e.getBoundingClientRect()
@@ -26,6 +27,7 @@ test("avatar: kích thước theo size, rounded lùi lớp nền như Figma", as
 
 test("avatar: ảnh lỗi hiện chữ viết tắt; fallback trống là hình người; ảnh tải được thì không có fallback", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   const content = page.locator('section[aria-labelledby="content"] [data-slot=avatar]')
   await expect(content.nth(0).locator("img")).toHaveAttribute("alt", "Ảnh của An")
   await expect(content.nth(0).locator("[data-slot=avatar-fallback]")).toHaveCount(0)
@@ -36,6 +38,7 @@ test("avatar: ảnh lỗi hiện chữ viết tắt; fallback trống là hình 
 
 test("avatar: badge status có tên đọc, badge icon có label, vị trí theo góc", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   const status = page.locator('section[aria-labelledby="status"]')
   for (const name of ["Đang online", "Offline", "Bận", "Vắng mặt", "Có thông báo mới"]) {
     await expect(status.getByRole("img", { name, exact: true }).first()).toBeVisible()
@@ -64,6 +67,7 @@ test("avatar: badge status có tên đọc, badge icon có label, vị trí theo
 
 test("avatar status Stable: khung status 32 thì chấm 20 lõi 12, badge icon 28 nền 24 icon 16, notification 16 lõi 12", async ({ page }) => {
   await page.goto("/review/avatar-status-top")
+  await page.waitForLoadState("networkidle")
   const sizes = await page.evaluate(() =>
     [...document.querySelectorAll("[data-slot=avatar-badge]")].map((b) => {
       const inner = b.firstElementChild as HTMLElement
@@ -73,6 +77,7 @@ test("avatar status Stable: khung status 32 thì chấm 20 lõi 12, badge icon 2
   )
   expect(sizes).toEqual([...Array(5).fill([28, 24, 16]), [16, 12, 0]])
   await page.goto("/review/avatar-status-bottom")
+  await page.waitForLoadState("networkidle")
   const dots = await page.evaluate(() =>
     [...document.querySelectorAll("[data-slot=avatar-badge]")].map((b) => [b.getBoundingClientRect().width, b.firstElementChild!.getBoundingClientRect().width])
   )
@@ -81,6 +86,7 @@ test("avatar status Stable: khung status 32 thì chấm 20 lõi 12, badge icon 2
 
 test("avatar empty icon Stable: fallback trống là hình người phủ khung, màu fg-tertiary", async ({ page }) => {
   await page.goto("/review/avatar-empty-icon")
+  await page.waitForLoadState("networkidle")
   const svg = page.locator("[data-slot=avatar-fallback] svg")
   const [box, fb] = [await svg.boundingBox(), await page.locator("[data-slot=avatar-fallback]").boundingBox()]
   expect([box!.width, box!.height]).toEqual([fb!.width, fb!.height])
@@ -97,6 +103,7 @@ test("avatar empty icon Stable: fallback trống là hình người phủ khung,
 
 test("avatar: avatar kèm tên cao 36, 40, 48 như Figma Avatar label group", async ({ page }) => {
   await page.goto("/docs/components/avatar")
+  await page.waitForLoadState("networkidle")
   const h = await page
     .locator("[data-slot=avatar-label-examples] > div")
     .evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().height)))

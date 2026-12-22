@@ -7,6 +7,7 @@ const PAGE = "/docs/components/close-button"
 
 test("close-button: cạnh, padding, icon theo size", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   const rows = await page.locator('section[aria-labelledby="size"] [data-slot=close-button]').evaluateAll((els) =>
     els.map((e) => {
       const r = e.getBoundingClientRect()
@@ -26,6 +27,7 @@ test("close-button: cạnh, padding, icon theo size", async ({ page }) => {
 
 test("close-button: tên đọc, phím, khoá", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   const base = page.getByRole("button", { name: "Close (base)" })
   await expect(base).toBeVisible()
   await expect(base.locator("svg")).toHaveAttribute("aria-hidden", "true")

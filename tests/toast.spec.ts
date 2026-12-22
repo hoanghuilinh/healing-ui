@@ -7,6 +7,7 @@ const section = (page: import("@playwright/test").Page, id: string) => page.loca
 
 test("toast: đo theo Figma", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   const m = await section(page, "size")
     .locator("[data-slot=toast]")
     .evaluateAll((els) => els.map((e) => [Math.round(e.getBoundingClientRect().height), getComputedStyle(e).borderTopLeftRadius]))
@@ -38,6 +39,7 @@ test("toast: đo theo Figma", async ({ page }) => {
 
 test("toast: hiện, đọc, đóng", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   const region = page.getByRole("region", { name: /Notifications/ })
   await page.getByRole("button", { name: "Toast mặc định" }).click()
   await expect(region.getByText("Đã lưu bản nháp")).toBeVisible()
@@ -56,6 +58,7 @@ test("toast: hiện, đọc, đóng", async ({ page }) => {
 test("notification: rộng 400, nút X cách góc 8, icon outline cách chữ 8, avatar cách 16; lỗi là role alert", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 })
   await page.goto("/docs/components/toast")
+  await page.waitForLoadState("networkidle")
   const cards = page.locator("[data-slot=notification-examples] [data-slot=notification]")
   const geo = await cards.evaluateAll((els) =>
     els.map((e) => {
@@ -73,6 +76,7 @@ test("notification: rộng 400, nút X cách góc 8, icon outline cách chữ 8,
 
 test("snackbar: cao 48 (hai dòng 68), bo 4, nút cao 48, X có tên; hiện thật qua toast.snackbar", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   const bars = section(page, "snackbar").locator("[data-slot=snackbar]")
   const geo = await bars.evaluateAll((els) =>
     els.map((e) => [Math.round(e.getBoundingClientRect().height), getComputedStyle(e).borderTopLeftRadius]),

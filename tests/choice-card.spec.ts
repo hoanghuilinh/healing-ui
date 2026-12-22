@@ -8,6 +8,7 @@ const card = (page: import("@playwright/test").Page, title: string) =>
 
 test("choice card: bấm thẻ chọn radio, viền brand", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   const solo = card(page, "Cá nhân")
   const radio = solo.getByRole("radio")
   await expect(radio).not.toBeChecked()
@@ -21,6 +22,7 @@ test("choice card: bấm thẻ chọn radio, viền brand", async ({ page }) => 
 
 test("choice card: checkbox, switch, mô tả nối aria, size", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   const push = card(page, "Thông báo đẩy")
   const cb = push.getByRole("checkbox")
   await expect(cb).not.toBeChecked()
@@ -45,6 +47,7 @@ test("choice card: checkbox, switch, mô tả nối aria, size", async ({ page }
 
 test("choice card: rê chuột lên thẻ thì radio cũng hover (Figma state=hover)", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   const solo = card(page, "Cá nhân")
   const radio = solo.getByRole("radio")
   await solo.scrollIntoViewIfNeeded()
@@ -57,6 +60,7 @@ test("choice card: rê chuột lên thẻ thì radio cũng hover (Figma state=ho
 
 test("switch card Stable: bật thì viền brand 2, tắt Switch thì thẻ nền disabled_subtle, focus Switch thì thẻ có vòng focus", async ({ page }) => {
   await page.goto("/review/switch-card")
+  await page.waitForLoadState("networkidle")
   const cards = page.locator("#sm [data-slot=choice-card]")
   const ring = (i: number) => cards.nth(i).evaluate((el) => getComputedStyle(el).boxShadow)
   expect(await ring(1)).toContain("0px 0px 0px 2px inset")
@@ -72,6 +76,7 @@ test("switch card Stable: bật thì viền brand 2, tắt Switch thì thẻ n�
 test("choice card stacked (Figma icon-card): đầu thẻ cao 64 có kẻ dưới, thân đệm 16, bấm thân thẻ chọn radio", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 })
   await page.goto("/docs/components/choice-card")
+  await page.waitForLoadState("networkidle")
   const sec = page.locator("section[aria-labelledby=stacked]")
   const business = sec.getByRole("radio", { name: "Business plan" })
   const card = sec.locator("[data-layout=stacked]").nth(1)

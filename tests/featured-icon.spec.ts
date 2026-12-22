@@ -3,6 +3,7 @@ import { expect, test } from "@playwright/test"
 // Featured icon: kích thước khung, đĩa trong và vòng outline theo Figma (1102:5338); icon ẩn với trình đọc.
 test("featured-icon: khung, icon, đĩa trong theo size và type", async ({ page }) => {
   await page.goto("/docs/components/featured-icon")
+  await page.waitForLoadState("networkidle")
   const sizes = page.locator("#size").locator("xpath=ancestor::section[1]").locator("[data-slot=featured-icon]")
   const read = (i: number) =>
     sizes.nth(i).evaluate((e) => {

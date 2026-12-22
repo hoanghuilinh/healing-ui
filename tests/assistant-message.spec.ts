@@ -2,6 +2,7 @@ import { expect, test } from "@playwright/test"
 
 test("Assistant message: bong bóng, hành động, chuyển phiên bản", async ({ page }) => {
   await page.goto("/docs/components/assistant-message")
+  await page.waitForLoadState("networkidle")
   const conv = page.locator("section[aria-labelledby=conversation]").getByRole("log")
   const user = conv.getByRole("article", { name: "You said" })
   const bubble = user.locator("[data-slot=assistant-message-body]")

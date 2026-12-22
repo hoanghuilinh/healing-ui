@@ -7,6 +7,7 @@ const PAGE = "/docs/components/file-upload"
 
 test("file upload: vùng thả, chọn tệp", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   const drop = page.getByRole("button", { name: /Tệp đính kèm Bấm để tải lên/ })
   await expect(drop).toBeVisible()
   expect((await drop.boundingBox())!.height).toBe(124)
@@ -29,6 +30,7 @@ test("file upload: vùng thả, chọn tệp", async ({ page }) => {
 
 test("file upload: dòng tệp, lỗi, thử lại, xoá", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   const list = page.getByRole("list", { name: "Tệp đã chọn" }).first()
   const err = list.getByRole("listitem").filter({ hasText: "hop-dong.docx" })
   await expect(err.getByRole("alert")).toContainText("Lỗi tải lên")
@@ -44,6 +46,7 @@ test("file upload: dòng tệp, lỗi, thử lại, xoá", async ({ page }) => {
 
 test("file upload: số đo dòng tệp theo Figma", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   const statusList = page.getByRole("list", { name: "Ví dụ trạng thái" })
   const row = statusList.locator("[data-slot=file-upload-item][data-status=uploading]").first()
   // Icon cách chữ 8px (Figma Content gap 8); thanh tiến độ md cao 8; nhãn % cao 20.

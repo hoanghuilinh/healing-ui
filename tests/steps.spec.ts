@@ -8,6 +8,7 @@ const PAGE = "/docs/components/steps"
 test("steps: cấu trúc, trạng thái, cỡ", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 })
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   const list = page.getByRole("list", { name: "Đăng ký, ngang" })
   const items = list.getByRole("listitem")
   await expect(items).toHaveCount(4)
@@ -33,6 +34,7 @@ test("steps: cấu trúc, trạng thái, cỡ", async ({ page }) => {
 test("steps: horizontal xếp dọc trên điện thoại", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 800 })
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   const items = page.getByRole("list", { name: "Đăng ký, ngang" }).getByRole("listitem")
   const a = (await items.nth(0).boundingBox())!
   const b = (await items.nth(1).boundingBox())!
@@ -41,6 +43,7 @@ test("steps: horizontal xếp dọc trên điện thoại", async ({ page }) => 
 
 test("steps: số đo theo Figma (khung 1008, minimal không nối, inline nối 144)", async ({ page }) => {
   await page.goto("/review/steps")
+  await page.waitForLoadState("networkidle")
   // horizontal: khung bước tối đa 1008, canh giữa trong 1296.
   const ol = page.locator("#ic-icon [data-slot=steps]").first()
   const box = (await ol.boundingBox())!

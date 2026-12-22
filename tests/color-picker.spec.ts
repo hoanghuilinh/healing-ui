@@ -4,6 +4,7 @@ import { expect, test } from "@playwright/test"
 
 test("color-picker: phím, HEX, màu đã lưu", async ({ page }) => {
   await page.goto("/docs/components/color-picker")
+  await page.waitForLoadState("networkidle")
   const picker = page.locator("[data-slot=color-picker]").first()
   const value = page.getByTestId("color-picker-value")
   const area = picker.getByRole("slider", { name: "Color" })
@@ -35,6 +36,7 @@ test("color-picker: phím, HEX, màu đã lưu", async ({ page }) => {
 
 test("color-picker: kéo trên vùng màu đổi độ sáng", async ({ page }) => {
   await page.goto("/docs/components/color-picker")
+  await page.waitForLoadState("networkidle")
   const area = page.locator("[data-slot=color-picker]").first().getByRole("slider", { name: "Color" })
   await area.scrollIntoViewIfNeeded()
   const box = (await area.boundingBox())!
@@ -48,6 +50,7 @@ test("color-picker: kéo trên vùng màu đổi độ sáng", async ({ page }) 
 
 test("color-input: mở picker, đổi màu; gõ sai báo lỗi", async ({ page }) => {
   await page.goto("/docs/components/input-group#color-input")
+  await page.waitForLoadState("networkidle")
   const input = page.getByRole("textbox", { name: "Màu thương hiệu" })
   await expect(input).toHaveValue("#2970FF")
   await page.getByRole("button", { name: "Open color picker" }).first().click()
@@ -71,6 +74,7 @@ test("color-input: mở picker, đổi màu; gõ sai báo lỗi", async ({ page 
 
 test("color-input: cỡ 32 đến 44, chỉ đọc không mở", async ({ page }) => {
   await page.goto("/docs/components/input-group#color-input")
+  await page.waitForLoadState("networkidle")
   for (const [size, h] of [["xs", 32], ["sm", 36], ["md", 40], ["lg", 44]] as const) {
     const group = page.locator("[data-slot=color-input]").filter({ has: page.getByRole("textbox", { name: `Màu cỡ ${size}` }) })
     expect((await group.boundingBox())?.height).toBe(h)
@@ -82,6 +86,7 @@ test("color-input: cỡ 32 đến 44, chỉ đọc không mở", async ({ page }
 
 test("color-picker: đổi định dạng RGB, HSL; gõ kênh đổi màu", async ({ page }) => {
   await page.goto("/docs/components/color-picker")
+  await page.waitForLoadState("networkidle")
   const picker = page.locator("[data-slot=color-picker]").first()
   const hexOf = () => picker.getByRole("textbox", { name: "Hex color" })
   await hexOf().fill("#FF0000")
@@ -109,6 +114,7 @@ test("color-picker: đổi định dạng RGB, HSL; gõ kênh đổi màu", asyn
 
 test("color-picker minimal: không vùng màu, rộng 312, hue và ô HEX vẫn chạy", async ({ page }) => {
   await page.goto("/docs/components/color-picker")
+  await page.waitForLoadState("networkidle")
   const picker = page.locator("[data-slot=color-picker][data-variant=minimal]")
   await expect(picker.getByRole("slider", { name: "Color", exact: true })).toHaveCount(0)
   await expect(picker.getByRole("combobox")).toHaveCount(0)
@@ -125,6 +131,7 @@ test("color-picker minimal: không vùng màu, rộng 312, hue và ô HEX vẫn 
 
 test("color-picker Stable: ô định dạng 72 tách riêng cách 12, mã không có #, vòng chọn fg-primary, minimal bo 12", async ({ page }) => {
   await page.goto("/docs/components/color-picker")
+  await page.waitForLoadState("networkidle")
   const picker = page.locator("[data-slot=color-picker][data-variant=default]").first()
   const format = picker.getByRole("combobox")
   await expect(format).toHaveText(/Hex/)
@@ -151,6 +158,7 @@ test("color-picker Stable: ô định dạng 72 tách riêng cách 12, mã khôn
 
 test("color-input Stable: ô màu 20 cách mép 12 (xs 8), chữ cách mép 40 (xs 36) như Figma", async ({ page }) => {
   await page.goto("/review/color-input")
+  await page.waitForLoadState("networkidle")
   for (const [id, sw, text] of [["xs", 8, 36], ["md", 12, 40]] as const) {
     const group = page.locator(`#${id} [data-slot=color-input]`)
     const g = (await group.boundingBox())!
@@ -165,6 +173,7 @@ test("color-input Stable: ô màu 20 cách mép 12 (xs 8), chữ cách mép 40 (
 
 test("color swatch Stable: hover quầng 4 alpha-black-10, chọn vòng fg-primary, focus vòng sát ô khi chưa chọn", async ({ page }) => {
   await page.goto("/review/color-swatch")
+  await page.waitForLoadState("networkidle")
   const sw = (row: string, i: number) => page.locator(`#${row} [data-slot=color-swatch]`).nth(i)
   const shadow = (row: string, i: number) => sw(row, i).evaluate((el) => getComputedStyle(el).boxShadow)
   expect(await shadow("default", 0)).toBe("none")
@@ -184,6 +193,7 @@ test("color-picker: dropdown 5 kiểu nút mở, đo, mở, đổi màu, Esc tr�
   // Bảng cao 492: màn cao đủ để bảng thả xuống dưới nút thay vì dạt sang bên.
   await page.setViewportSize({ width: 1280, height: 1400 })
   await page.goto("/docs/components/color-picker")
+  await page.waitForLoadState("networkidle")
   const sec = page.locator("#dropdown").locator("xpath=ancestor::section[1]")
   const triggers = sec.locator("[data-slot=color-picker-popover-trigger]")
   await expect(triggers).toHaveCount(5)

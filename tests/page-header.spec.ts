@@ -7,6 +7,7 @@ const section = (page: import("@playwright/test").Page, id: string) => page.loca
 
 test("page-header: đo theo Figma", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   const ph = section(page, "page").locator("[data-slot=page-header]")
   const t = ph.first().locator("[data-slot=page-header-title]")
   await expect(t).toHaveCSS("font-size", "20px")
@@ -28,6 +29,7 @@ test("page-header: đo theo Figma", async ({ page }) => {
 test("page-header: màn hẹp nút xuống dưới chữ", async ({ page }) => {
   await page.setViewportSize({ width: 393, height: 900 })
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   const ph = section(page, "page").locator("[data-slot=page-header]").first()
   const text = (await ph.locator("[data-slot=page-header-text]").boundingBox())!
   const act = (await ph.locator("[data-slot=page-header-actions]").boundingBox())!

@@ -8,6 +8,7 @@ const color = (page: import("@playwright/test").Page, sel: string) =>
 
 test("label: dấu * aria-hidden, tên trường không đọc dấu *", async ({ page }) => {
   await page.goto("/docs/components/label")
+  await page.waitForLoadState("networkidle")
   const star = page.locator('section[aria-labelledby="required"] [data-slot="label-required"]')
   await expect(star).toHaveAttribute("aria-hidden", "true")
   await expect(star).toHaveText("*")
@@ -17,6 +18,7 @@ test("label: dấu * aria-hidden, tên trường không đọc dấu *", async (
 
 test("label: cỡ sm, md, lg là chữ 14, 16, 18 px, đậm 500", async ({ page }) => {
   await page.goto("/docs/components/label")
+  await page.waitForLoadState("networkidle")
   const got = await page
     .locator('section[aria-labelledby="size"] [data-slot="label"]')
     .evaluateAll((els) =>
@@ -31,6 +33,7 @@ test("label: cỡ sm, md, lg là chữ 14, 16, 18 px, đậm 500", async ({ page
 
 test("label: control khoá thì nhãn đổi màu text-disabled", async ({ page }) => {
   await page.goto("/docs/components/label")
+  await page.waitForLoadState("networkidle")
   const on = await color(page, 'label[for="opt-remember"]')
   const off = await color(page, 'label[for="opt-disabled"]')
   expect(off).not.toBe(on)
@@ -47,6 +50,7 @@ test("label: control khoá thì nhãn đổi màu text-disabled", async ({ page 
 
 test("label: trong khung data-invalid dấu * đổi sang text-error-primary", async ({ page }) => {
   await page.goto("/docs/components/label")
+  await page.waitForLoadState("networkidle")
   const invalid = await color(page, 'section[aria-labelledby="invalid"] [data-slot="label-required"]')
   const err = await color(page, 'section[aria-labelledby="invalid"] [data-slot="field-error"]')
   expect(invalid).toBe(err)

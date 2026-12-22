@@ -7,6 +7,7 @@ const PAGE = "/docs/components/sidebar"
 test("sidebar: rộng 280, mục 36, active, thu gọn 68 có tooltip, nhóm con", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 })
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   const nav = page.getByRole("navigation", { name: "Ứng dụng" })
   await expect(nav).toBeVisible()
   expect((await nav.boundingBox())?.width).toBe(280)
@@ -54,6 +55,7 @@ test("sidebar: rộng 280, mục 36, active, thu gọn 68 có tooltip, nhóm con
 test("sidebar: mobile là ngăn kéo, Esc đóng và trả focus", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 800 })
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   await expect(page.getByRole("navigation", { name: "Ứng dụng" })).toHaveCount(0)
   const menu = page.getByRole("button", { name: "Mở menu" }).first()
   await menu.click()

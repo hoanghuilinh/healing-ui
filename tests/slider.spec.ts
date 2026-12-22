@@ -7,6 +7,7 @@ const section = (page: import("@playwright/test").Page, id: string) => page.loca
 
 test("slider: đo theo Figma", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   const m = await section(page, "size")
     .locator("[data-slot=slider]")
     .evaluateAll((els) =>
@@ -31,6 +32,7 @@ test("slider: đo theo Figma", async ({ page }) => {
 
 test("slider: tên, phím, bấm rãnh", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   const vol = section(page, "field").getByRole("slider", { name: "Âm lượng" })
   await expect(vol).toHaveAttribute("aria-valuenow", "60")
   await vol.focus()

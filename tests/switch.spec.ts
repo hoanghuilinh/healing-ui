@@ -7,6 +7,7 @@ const PAGE = "/docs/components/switch"
 
 test("switch: role switch, Space bật tắt, bấm nhãn bật tắt", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   const sw = page.getByRole("switch", { name: "Chế độ tối" })
   await expect(sw).toHaveAttribute("aria-checked", "false")
   await sw.focus()
@@ -18,6 +19,7 @@ test("switch: role switch, Space bật tắt, bấm nhãn bật tắt", async ({
 
 test("switch: kích thước rãnh, núm theo size và variant; bật thì núm sát phải", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   const rows = await page.locator('section[aria-labelledby="variant"] [data-slot=switch]').evaluateAll((els) =>
     els.map((e) => {
       const r = e.getBoundingClientRect()
@@ -40,6 +42,7 @@ test("switch: kích thước rãnh, núm theo size và variant; bật thì núm 
 
 test("switch: lỗi bật nền error-solid, tắt viền border-error; khoá mờ 50%", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   const color = (v: string) =>
     page.evaluate((x) => {
       const p = document.createElement("p")

@@ -7,6 +7,7 @@ const PAGE = "/docs/components/password-input"
 
 test("password input: nút mắt", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   const input = page.getByLabel("Mật khẩu", { exact: true })
   await expect(input).toHaveAttribute("type", "password")
   await expect(input).toHaveAttribute("autocomplete", "current-password")
@@ -26,6 +27,7 @@ test("password input: nút mắt", async ({ page }) => {
 
 test("password input: thước đo và điều kiện", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   const input = page.getByLabel("Mật khẩu mới").and(page.locator("input"))
   await expect(input).toHaveAttribute("autocomplete", "new-password")
   const id = await input.getAttribute("aria-describedby")

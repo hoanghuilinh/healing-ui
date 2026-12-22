@@ -8,6 +8,7 @@ const section = (page: import("@playwright/test").Page, id: string) => page.loca
 
 test("tabs: đo size và type", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   const heights = await section(page, "size")
     .getByRole("tablist")
     .evaluateAll((els) => els.map((e) => (e.querySelector("[role=tab]") as HTMLElement).offsetHeight))
@@ -27,6 +28,7 @@ test("tabs: đo size và type", async ({ page }) => {
 
 test("tabs: phím, panel, tab tắt, dọc", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   const basic = section(page, "basic")
   await basic.getByRole("tab", { name: "Tổng quan" }).focus()
   await page.keyboard.press("ArrowRight")
@@ -46,6 +48,7 @@ test("tabs: phím, panel, tab tắt, dọc", async ({ page }) => {
 
 test("tabs: cuộn ngang có nút cuộn, tab chọn bằng phím cuộn vào khung", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   const s = section(page, "scroll")
   const list = s.getByRole("tablist")
   const left = s.getByRole("button", { name: "Scroll left" })
@@ -69,6 +72,7 @@ test("tabs: cuộn ngang có nút cuộn, tab chọn bằng phím cuộn vào kh
 test("tabs: dưới 768 px hàng tab đổi thành Select, đổi ô là đổi panel", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 800 })
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   const s = section(page, "mobile")
   await expect(s.getByRole("tablist")).toBeHidden()
   const box = s.getByRole("combobox", { name: "Dự án" })
@@ -86,6 +90,7 @@ test("tabs: dưới 768 px hàng tab đổi thành Select, đổi ô là đổi 
 
 test("tab Stable: disabled mờ 50%, chỉ icon vuông 36 (line đệm 10), số đếm xám ở line-filled-gray, line-outline khi chọn", async ({ page }) => {
   await page.goto("/review/tab")
+  await page.waitForLoadState("networkidle")
   const disabled = page.locator("#disabled [data-slot=tabs-trigger]").first()
   await expect(disabled).toHaveCSS("opacity", "0.5")
   const icons = page.locator("#icon-only [data-slot=tabs-trigger]")
@@ -103,6 +108,7 @@ test("tab Stable: disabled mờ 50%, chỉ icon vuông 36 (line đệm 10), số
 
 test("tab divider Stable: vạch 1 px border-secondary, khung rộng 9, cao theo cỡ", async ({ page }) => {
   await page.goto("/review/tab-divider")
+  await page.waitForLoadState("networkidle")
   for (const [id, h] of [["sm", 16], ["md", 20], ["lg", 24]] as const) {
     const sep = page.locator(`#${id} [data-slot=tabs-separator]`)
     const b = (await sep.boundingBox())!

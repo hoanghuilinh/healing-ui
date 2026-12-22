@@ -7,6 +7,7 @@ const section = (page: import("@playwright/test").Page, id: string) => page.loca
 
 test("attachment: đo theo Figma", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   const list = section(page, "type").getByRole("list", { name: "Tệp mẫu" })
   const file = list.locator("[data-type=file]").first()
   expect(Math.round((await file.boundingBox())!.height)).toBe(56)
@@ -22,6 +23,7 @@ test("attachment: đo theo Figma", async ({ page }) => {
 
 test("attachment: gỡ tệp, focus về ô nhập", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   const prompt = section(page, "prompt")
   await expect(prompt.getByRole("list", { name: "Attachments" }).getByRole("listitem")).toHaveCount(3)
   await expect(prompt.getByRole("img", { name: "Ảnh chụp màn hình trang chủ" })).toBeVisible()

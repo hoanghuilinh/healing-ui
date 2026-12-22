@@ -5,6 +5,7 @@ const PAGE = "/docs/components/time-picker"
 
 test("time-picker: tên, mở menu, ↑ ↓ đổi giờ, Enter đóng", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   const trigger = page.getByRole("button", { name: "Giờ hẹn 09:30 AM" })
   await expect(trigger).toHaveAttribute("aria-haspopup", "dialog")
   expect((await trigger.boundingBox())?.height).toBe(40)
@@ -33,6 +34,7 @@ test("time-picker: tên, mở menu, ↑ ↓ đổi giờ, Enter đóng", async (
 
 test("time-picker: Esc trả focus, bấm ô chọn, báo lỗi trước 08:00", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   await page.getByRole("button", { name: /^Giờ hẹn/ }).click()
   const menu = page.getByRole("dialog", { name: "Choose time" })
   await menu.getByRole("listbox", { name: "Hours" }).getByRole("option", { name: "07" }).click()
@@ -46,6 +48,7 @@ test("time-picker: Esc trả focus, bấm ô chọn, báo lỗi trước 08:00",
 
 test("time-picker: 24h không có cột Period, bước 15", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   await page.getByRole("button", { name: /^Giờ nhắc \(24h\)/ }).click()
   const menu = page.getByRole("dialog", { name: "Choose time" })
   await expect(menu.getByRole("listbox")).toHaveCount(2)
@@ -56,6 +59,7 @@ test("time-picker: 24h không có cột Period, bước 15", async ({ page }) =>
 
 test("time-picker: chỉ đọc không mở, cỡ 32 36 40", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   await page.getByRole("button", { name: /^Chỉ đọc/ }).click()
   await expect(page.getByRole("dialog")).toHaveCount(0)
   for (const [size, h] of [["xs", 32], ["sm", 36], ["md", 40]] as const) {
@@ -65,6 +69,7 @@ test("time-picker: chỉ đọc không mở, cỡ 32 36 40", async ({ page }) =>
 
 test("time-picker: icon đồng hồ 16 ở xs, sm và 20 ở md, bo 8 (Figma)", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   for (const [size, w] of [["xs", "16px"], ["sm", "16px"], ["md", "20px"]] as const) {
     const t = page.getByRole("button", { name: `Cỡ ${size} size ${size}` })
     await expect(t.locator("[data-slot=time-picker-icon] svg")).toHaveCSS("width", w)

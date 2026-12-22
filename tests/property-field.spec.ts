@@ -2,6 +2,7 @@ import { expect, test } from "@playwright/test"
 
 test("Property field: số đo Figma, tên nút gồm nhãn và giá trị, mở menu", async ({ page }) => {
   await page.goto("/docs/components/property-field")
+  await page.waitForLoadState("networkidle")
   const panel = page.getByRole("region", { name: "Thuộc tính task" })
   const status = panel.getByRole("button", { name: "Status In progress" })
   const geo = await status.evaluate((el) => {

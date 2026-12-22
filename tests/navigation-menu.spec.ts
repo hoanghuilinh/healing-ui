@@ -6,6 +6,7 @@ const PAGE = "/docs/components/navigation-menu"
 
 test("navigation-menu: cỡ mục, active, mở panel bằng phím, Esc đóng", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   const app = page.getByRole("navigation", { name: "Ứng dụng" })
   const active = app.getByRole("link", { name: "Tổng quan" })
   await expect(active).toHaveAttribute("aria-current", "page")
@@ -31,6 +32,7 @@ test("navigation-menu: cỡ mục, active, mở panel bằng phím, Esc đóng",
 
 test("navigation-menu: chữ đệm 2, mũi tên 16, icon thẻ đậm khi hover (Figma)", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   const app = page.getByRole("navigation", { name: "Ứng dụng" })
   const trigger = app.getByRole("button", { name: "Sản phẩm" })
   // Figma Nav button: Text padding 0 2; mũi tên chevron 16 (icon trước chữ 20).
