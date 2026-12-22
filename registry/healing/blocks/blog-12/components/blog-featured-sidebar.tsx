@@ -23,7 +23,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/registry/healing/ui/
 // Đầu trang chữ giữa (Display lg, mô tả Text xl, mobile lg), đệm trên dưới 96 (mobile 64). Phần bài không đệm trên, đệm dưới
 // 96 (mobile 64). Bài nổi bật (tablet+): ảnh tỉ lệ 1240:734, góc trái trên có tai gấp 80 (nửa trên trái màu nền trang, nửa
 // dưới phải bg-primary-solid); dải dưới nền chuyển từ trong suốt tới alpha-black-40 (đệm trên 96), đệm 32: tiêu đề Display xs,
-// tóm tắt Text md (cách 8) bên trái, tác giả (Avatar md, tên Semibold và ngày Text sm) bên phải cách 24, chữ trắng.
+// tóm tắt Text md (cách 8) bên trái, tác giả (Avatar lg 40, tên Semibold và ngày Text sm) bên phải cách 24, chữ trắng.
 // Mobile bài nổi bật là thẻ simple-01 (ảnh bo 16, chủ đề brand, tiêu đề, tóm tắt, tác giả).
 // Dưới bài nổi bật cách 64 (mobile 48): thanh bên rộng 280 (mobile rộng đầy) gồm ô tìm Input lg, rồi "Blog categories"
 // (Text sm Semibold brand) cách Tabs dọc line lg 20; cột bài cách thanh bên 64: lưới 2 cột thẻ simple-02 cách 32, hàng cách 48
@@ -164,7 +164,7 @@ function FeaturedArticle({ post }: { post: BlogPost }) {
             <p className="text-md">{post.excerpt}</p>
           </div>
           <div className="flex shrink-0 items-center gap-md">
-            <Avatar size="md">
+            <Avatar size="lg">
               <AvatarFallback>{post.initials}</AvatarFallback>
             </Avatar>
             <div className="flex flex-col text-sm">
