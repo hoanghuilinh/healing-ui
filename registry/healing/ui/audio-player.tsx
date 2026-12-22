@@ -185,10 +185,13 @@ function AudioPlayer({
   onDurationChange,
   onVolumeChange,
   onError,
+  onEmptied,
+  ref,
   ...props
 }: AudioPlayerProps) {
   const labels = { ...LABELS, ...labelsProp }
   const audioRef = React.useRef<HTMLAudioElement>(null)
+  React.useImperativeHandle(ref, () => audioRef.current!, [])
   const [playing, setPlaying] = React.useState(false)
   const [time, setTime] = React.useState(0)
   const [loaded, setLoaded] = React.useState(0)
@@ -230,7 +233,11 @@ function AudioPlayer({
   const cycleSpeed = () => {
     const at = SPEEDS.indexOf(speed as (typeof SPEEDS)[number])
     const next = SPEEDS[(at + 1) % SPEEDS.length]
-    if (audioRef.current) audioRef.current.playbackRate = next
+    if (audioRef.current) {
+      audioRef.current.playbackRate = next
+      // Đổi src thì trình duyệt lấy lại defaultPlaybackRate: đặt cả hai để tốc độ đã chọn còn nguyên.
+      audioRef.current.defaultPlaybackRate = next
+    }
     setSpeed(next)
   }
 
@@ -284,6 +291,13 @@ function AudioPlayer({
         onVolumeChange={(e) => {
           setMuted(e.currentTarget.muted)
           onVolumeChange?.(e)
+        }}
+        onEmptied={(e) => {
+          // Đổi src khi đang phát: trình duyệt dừng mà không báo pause.
+          setPlaying(false)
+          setTime(0)
+          setLoaded(0)
+          onEmptied?.(e)
         }}
         onError={(e) => {
           setPlaying(false)

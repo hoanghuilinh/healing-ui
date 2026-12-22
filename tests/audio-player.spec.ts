@@ -86,3 +86,28 @@ test("audio player: đọc sóng từ tệp, tệp sai báo lỗi, khung hẹp k
     )
   ).toBe(true)
 })
+
+test("audio player: đổi tệp khi đang phát thì dừng, giữ tốc độ đã chọn", async ({
+  page,
+}) => {
+  await page.goto("/docs/components/audio-player")
+  await page.waitForLoadState("networkidle")
+  const player = page.getByRole("group", { name: "Weekly update" })
+  const audio = player.locator("audio")
+  await player.getByRole("button", { name: "Playback speed 1×" }).click()
+  await player.getByRole("button", { name: "Play", exact: true }).click()
+  await expect
+    .poll(() => audio.evaluate((a: HTMLAudioElement) => a.currentTime))
+    .toBeGreaterThan(0.2)
+  await audio.evaluate((a: HTMLAudioElement) => {
+    a.src = "/examples/sample-audio.mp3?b"
+  })
+  await expect(
+    player.getByRole("button", { name: "Play", exact: true })
+  ).toBeVisible()
+  await expect(player.getByRole("slider", { name: "Seek" })).toHaveAttribute(
+    "aria-valuetext",
+    "0:00 of 0:14"
+  )
+  await expect(audio).toHaveJSProperty("playbackRate", 1.25)
+})
