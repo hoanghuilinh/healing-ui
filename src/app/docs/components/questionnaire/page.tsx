@@ -18,7 +18,11 @@ const ROOT = [
     "bắt buộc",
   ],
   ["index, defaultIndex, onIndexChange", "câu đang hiện, tính từ 0", "0"],
-  ["defaultAnswers", "Record<name, string[]>: giá trị của các đáp án chọn sẵn", ""],
+  [
+    "defaultAnswers",
+    "Record<name, string[]>: giá trị của các đáp án chọn sẵn",
+    "",
+  ],
   [
     "onComplete",
     "(answers) => void, gọi khi xong câu cuối; không truyền thì form gửi như thường (FormData)",
