@@ -1,5 +1,7 @@
 import { expect, test } from "@playwright/test"
 
+import { hydrated } from "./hydrated"
+
 // Resizable: separator đủ aria, phím đổi kích thước, Home End, Enter thu gọn và khôi phục, kéo chuột.
 const PAGE = "/docs/components/resizable"
 
@@ -46,9 +48,13 @@ test("resizable: dọc", async ({ page }) => {
 test("resizable Stable: đường 1 px ở px 12 của vùng 24, tay nắm 9 × 27 ở px 8; focus có vòng focus (Figma Resizable handle)", async ({ page }) => {
   await page.goto("/docs/components/resizable")
   const handle = page.locator("[data-slot=resizable-handle][aria-orientation=vertical]").first()
+  // Kích thước khung chốt sau hydrate: đo khi vị trí đã đứng yên.
+  await hydrated(handle)
+  await expect
+    .poll(async () => (await handle.locator("span").first().boundingBox())!.x - (await handle.boundingBox())!.x)
+    .toBe(12)
   const hb = (await handle.boundingBox())!
   const line = (await handle.locator("span").first().boundingBox())!
-  expect(line.x - hb.x).toBe(12)
   expect(line.width).toBe(1)
   const grip = handle.locator("span").nth(1)
   const gb = (await grip.boundingBox())!

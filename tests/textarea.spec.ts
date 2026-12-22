@@ -1,5 +1,7 @@
 import { expect, test, type Page } from "@playwright/test"
 
+import { hydrated } from "./hydrated"
+
 // Hành vi Textarea (không phụ thuộc điểm ảnh): chiều cao tối thiểu 3 size, cao dần theo chữ, padding 12,
 // focus 2px, lỗi và hover lỗi, khoá và chỉ đọc không kéo đổi cỡ, nối với Field. Số đo: docs/mapping/textarea.md.
 
@@ -88,6 +90,7 @@ test("textarea: resize-none tắt kéo; bộ đếm đổi theo chữ", async ({
   await page.goto("/docs/components/textarea")
   expect(await style(page, `${sec("no-resize")} textarea`, "resize")).toBe("none")
   const ta = page.locator(`${sec("counter")} textarea`)
+  await hydrated(ta)
   await ta.fill("Xin chào")
   await expect(page.locator(sec("counter"))).toContainText("8/200")
   // Xoá hết chữ: dòng lỗi thay gợi ý, bộ đếm vẫn hiện trên dòng lỗi và đổi màu lỗi (FieldError aside).

@@ -63,6 +63,8 @@ test("command menu: số đo theo Figma (ô tìm 56, mục cách 4, kẻ nhóm k
   const input = page.getByRole("combobox", { name: "Tìm lệnh", exact: true })
   const group = input.locator("xpath=..")
   expect((await group.boundingBox())!.height).toBe(56)
+  // id của danh sách gắn sau hydrate.
+  await expect(input).toHaveAttribute("aria-controls", /.+/)
   const list = page.locator(`#${await input.getAttribute("aria-controls")}`)
   const a = (await list.getByRole("option").nth(0).boundingBox())!
   const b = (await list.getByRole("option").nth(1).boundingBox())!

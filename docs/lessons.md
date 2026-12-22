@@ -192,3 +192,5 @@ Kinh nghiệm rút ra khi làm Healing UI (Figma sang code), để phiên sau kh
 - CI đỏ có loại do hạ tầng (tải trình duyệt bị 403, GitHub trả 502): đọc log trước, đúng là hạ tầng mới chạy lại job. Còn lại phải tìm nguyên nhân.
 - Hai block có file cùng tên nhưng khác nội dung (header-section, features-credit-cards, credit-card): `shadcn add` cả hai thì file cài sau ghi đè file cài trước. `pnpm check:rules` nay có module `registry-names` bắt lỗi này; bản khác thì đặt tên kèm tên block, bản giống hệt nhau giữ chung tên. Một file có thể được nhiều block dùng chung, đổi tên thì sửa import ở mọi nơi.
 - Đổi trang docs có chủ đích (#308, letter-spacing chữ Display) phải cập nhật ảnh gốc trong cùng PR, không để CI phát hiện hộ.
+- Test thao tác ngay sau `goto` (rê chuột, gõ chữ, đọc id do React gắn) đỏ ngẫu nhiên khi máy bận vì trang chưa hydrate. Dùng `hydrated(locator)` trong `tests/hydrated.ts` trước thao tác đầu tiên, không thêm `waitForTimeout`.
+- Thanh công cụ dựng ngoài trang rồi mới gắn vào (Tiptap BubbleMenu) làm Base UI Toolbar không biết thứ tự nút: dựng lại một lần khi thanh hiện. Ô chọn đặt trong Field bao ngoài sẽ nhận nhãn của Field đó: bọc Field riêng.
