@@ -7,6 +7,7 @@ const section = (page: import("@playwright/test").Page, id: string) => page.loca
 
 test("breadcrumb: ARIA, chữ, kiểu button", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   const nav = page.getByRole("navigation", { name: "Breadcrumb", exact: true })
   await expect(nav.getByRole("listitem")).toHaveCount(4)
   await expect(nav.getByRole("link")).toHaveText(["", "Cài đặt", "Nhóm"])
@@ -29,6 +30,7 @@ test("breadcrumb: ARIA, chữ, kiểu button", async ({ page }) => {
 
 test("breadcrumb: cấp chọn tại chỗ mở Menu", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   const trigger = section(page, "dropdown").getByRole("button", { name: "Healing", exact: true })
   const box = await trigger.boundingBox()
   expect(Math.round(box!.height)).toBe(24)
@@ -45,6 +47,7 @@ test("breadcrumb: cấp chọn tại chỗ mở Menu", async ({ page }) => {
 
 test("breadcrumb: ba chấm mở Menu, mobile có liên kết quay lại", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   const ellipsis = section(page, "ellipsis").getByRole("button", { name: "Show hidden pages" })
   await ellipsis.click()
   await expect(page.getByRole("menuitem")).toHaveText(["Dự án", "Thiết kế", "Thư viện"])

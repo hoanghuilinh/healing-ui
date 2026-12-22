@@ -7,6 +7,7 @@ const section = (page: import("@playwright/test").Page, id: string) => page.loca
 
 test("tag: đo theo Figma", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   const m = await section(page, "size")
     .locator("[data-slot=tag]")
     .evaluateAll((els) =>
@@ -29,6 +30,7 @@ test("tag: đo theo Figma", async ({ page }) => {
 
 test("tag: xoá, focus, nhóm", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   const group = section(page, "removable").getByRole("list", { name: "Kỹ năng đã chọn" })
   await expect(group.getByRole("listitem")).toHaveCount(6)
   const figma = group.getByRole("button", { name: "Remove Figma" })
@@ -45,6 +47,7 @@ test("tag: xoá, focus, nhóm", async ({ page }) => {
 
 test("tag: icon cảnh báo invalid 12 ở sm, md, 16 ở lg", async ({ page }) => {
   await page.goto("/review/tag")
+  await page.waitForLoadState("networkidle")
   const sizes = await page
     .locator("#states [data-invalid] svg")
     .evaluateAll((els) => els.filter((e) => !e.closest("button")).map((e) => Math.round(e.getBoundingClientRect().width)))

@@ -909,6 +909,8 @@ test("block blog-12: số đo Figma, bài nổi bật, tìm kiếm và Tabs dọ
   await root.getByRole("searchbox", { name: "Search posts" }).fill("wireframing")
   await expect(root.getByRole("tabpanel").getByRole("article")).toHaveCount(1)
   await root.getByRole("tab", { name: "Leadership" }).click()
+  // Đang đổi tab thì tab cũ còn trong DOM một lát.
+  await expect(root.getByRole("tabpanel")).toHaveCount(1)
   await expect(root.getByRole("tabpanel")).toContainText("No posts match your search.")
   await page.setViewportSize({ width: 393, height: 852 })
   await page.goto("/view/blog-12")

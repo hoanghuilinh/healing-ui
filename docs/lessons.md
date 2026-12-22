@@ -67,6 +67,9 @@ Kinh nghiệm rút ra khi làm Healing UI (Figma sang code), để phiên sau kh
 ## Kiểm thử, so ảnh
 - **Thuộc tính aria của Base UI Field (`aria-labelledby`, `aria-describedby`) gắn sau hydrate.** Test đọc ngay sau `goto` thấy rỗng; chờ `waitForLoadState("networkidle")` trước.
 - **`pkill -f "next start -p 3100"` có thể không khớp** vì tiến trình đổi tên thành `next-server`. Tìm PID (`ps aux | grep next-server`) rồi `kill <PID>` trước khi chạy test sau khi build lại.
+- **CI chỉ chạy file test có tên trong script (22/12/2026).** `test:a11y` liệt kê từng file, nên 105 trên 119 file test (kể cả `field-responsive.spec.ts` viết để chặn lỗi `sm:`) chưa từng chạy trên CI mà không ai biết. Sửa: project `behavior` gom mọi file trừ visual, shots. Test chỉ có ích khi CI chạy nó: thêm file test mới thì xem log CI có tên file đó.
+- **Chiều cao đo được phụ thuộc font hinting của máy (22/12/2026).** 20 test block đạt trên máy, đỏ trên CI, lệch đúng bội số một dòng chữ: hinting full làm chữ rộng hơn nên xuống dòng khác. Dựng lại bằng `--font-render-hinting=full` với `chrome-headless-shell` (Chromium đầy đủ bỏ qua cờ này); project `behavior` đặt `none`.
+- **Test đỏ lúc có lúc không có thể là hành vi thật (Combobox, 22/12/2026).** Escape khi danh sách đã đóng làm Base UI xoá sạch lựa chọn; test bấm Escape ngay sau khi chọn nên kết quả tuỳ danh sách đóng kịp hay chưa. Ghi trạng thái từng bước (`aria-expanded`, số chip) trước khi kết luận là chập chờn.
 - **Trạng thái focus có transition 100ms:** đọc style bằng `expect.poll`, không đọc một lần.
 
 - Chụp ảnh bằng `pnpm start` sau khi build lại: tắt server cũ trước (`pkill -f next-server`), không thì trang mất CSS (server cũ giữ tên file CSS của bản build trước).

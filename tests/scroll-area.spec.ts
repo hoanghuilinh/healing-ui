@@ -7,6 +7,7 @@ const PAGE = "/docs/components/scroll-area"
 
 test("scroll area: rãnh, thanh kéo, phím", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   const region = page.getByRole("region", { name: "Các phiên bản" })
   await expect(region).toHaveAttribute("tabindex", "0")
   const root = region.locator("xpath=..")
@@ -37,6 +38,7 @@ test("scroll area: rãnh, thanh kéo, phím", async ({ page }) => {
 
 test("scroll area: cuộn ngang", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   const region = page.getByRole("region", { name: "Điểm đến" })
   const bar = region.locator("xpath=..").locator("[data-slot=scroll-area-scrollbar][data-orientation=horizontal]")
   await expect(bar).toBeVisible()
@@ -48,6 +50,7 @@ test("scroll area: cuộn ngang", async ({ page }) => {
 
 test("scroll area: rãnh đệm 8, thanh kéo giữa rãnh như Figma", async ({ page }) => {
   await page.goto("/review/scroll-area")
+  await page.waitForLoadState("networkidle")
   for (const [i, track] of [[0, 12], [1, 16], [2, 20]] as const) {
     const bar = page.locator("#default [data-slot=scroll-area-scrollbar]").nth(i)
     const b = (await bar.boundingBox())!

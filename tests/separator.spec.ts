@@ -5,6 +5,7 @@ import { expect, test } from "@playwright/test"
 
 test("separator: đường trơn role separator, cao 1 px; dọc có aria-orientation", async ({ page }) => {
   await page.goto("/docs/components/separator")
+  await page.waitForLoadState("networkidle")
   const h = page.locator('section[aria-labelledby="orientation"] [data-slot="separator"][aria-orientation="horizontal"]').first()
   await expect(h).toHaveAttribute("role", "separator")
   expect(await h.evaluate((e) => e.getBoundingClientRect().height)).toBe(1)
@@ -16,6 +17,7 @@ test("separator: đường trơn role separator, cao 1 px; dọc có aria-orient
 
 test("separator: decorative thành role none, aria-hidden, vẫn rộng 1 px theo chiều cao hàng", async ({ page }) => {
   await page.goto("/docs/components/separator")
+  await page.waitForLoadState("networkidle")
   const v = page.locator('section[aria-labelledby="orientation"] [data-slot="separator"][aria-orientation="vertical"]').first()
   await expect(v).toHaveAttribute("role", "none")
   await expect(v).toHaveAttribute("aria-hidden", "true")
@@ -29,6 +31,7 @@ test("separator: decorative thành role none, aria-hidden, vẫn rộng 1 px the
 
 test("separator: có children thì không mang role, đường aria-hidden, nút Tab tới được", async ({ page }) => {
   await page.goto("/docs/components/separator")
+  await page.waitForLoadState("networkidle")
   const withText = page.locator('section[aria-labelledby="text"] [data-slot="separator"]').first()
   await expect(withText).not.toHaveAttribute("role", /.*/)
   expect(await withText.locator('> span[aria-hidden="true"]').count()).toBe(2)
@@ -43,6 +46,7 @@ test("separator: có children thì không mang role, đường aria-hidden, nút
 
 test("separator: band nền bg-secondary, không có đường", async ({ page }) => {
   await page.goto("/docs/components/separator")
+  await page.waitForLoadState("networkidle")
   const band = page.locator('section[aria-labelledby="band"] [data-slot="separator"][data-variant="band"]').first()
   expect(await band.locator('> span[aria-hidden="true"]').count()).toBe(0)
   const bg = await band.evaluate((e) => getComputedStyle(e).backgroundColor)
@@ -51,6 +55,7 @@ test("separator: band nền bg-secondary, không có đường", async ({ page }
 
 test("divider Stable: band giữa cao 36 bo 8; band đầu hàng (solid-text-divider) cao 28, vuông góc, chữ hoa 12 (Figma Divider 1252:126874)", async ({ page }) => {
   await page.goto("/review/divider")
+  await page.waitForLoadState("networkidle")
   const band = page.locator("#text-background-fill [data-slot=separator]")
   expect((await band.boundingBox())!.height).toBe(36)
   await expect(band).toHaveCSS("border-top-left-radius", "8px")

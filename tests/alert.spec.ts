@@ -9,6 +9,7 @@ const section = (page: import("@playwright/test").Page, id: string) => page.loca
 test("alert: role theo intent, đo floating stroke và lighter", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 })
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   const alerts = section(page, "intent").locator("[data-slot=alert]")
   await expect(alerts).toHaveCount(5)
   expect(await alerts.evaluateAll((els) => els.map((e) => e.getAttribute("role")))).toEqual([
@@ -38,6 +39,7 @@ test("alert: role theo intent, đo floating stroke và lighter", async ({ page }
 test("alert: nút X đóng; dưới 768 px icon và nút X cùng hàng", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 800 })
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   const alert = section(page, "actions").locator("[data-slot=alert]")
   const icon = await alert.locator("[data-slot=featured-icon]").boundingBox()
   const close = await alert.getByRole("button", { name: "Close alert" }).boundingBox()
@@ -64,6 +66,7 @@ test("alert banner: cao 44, sm 32, nút X ẩn dải", async ({ page }) => {
 
 test("system banner Stable: md cao 44, sm cao 32; neutral dùng icon sparkle khác icon information (Figma 13776:57442)", async ({ page }) => {
   await page.goto("/review/system-banner")
+  await page.waitForLoadState("networkidle")
   const h = async (id: string) => (await page.locator(`#${id} [data-slot=alert]`).boundingBox())!.height
   expect(await h("md-filled")).toBe(44)
   expect(await h("sm-filled")).toBe(32)

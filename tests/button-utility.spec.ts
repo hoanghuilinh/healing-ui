@@ -6,6 +6,7 @@ const PAGE = "/docs/components/button-utility"
 
 test("button utility: cỡ, bo góc", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   for (const [size, px] of [["4xs", 20], ["3xs", 24], ["2xs", 28], ["xs", 32]] as const) {
     const b = page.getByRole("button", { name: `Sao chép (${size})` })
     const box = (await b.boundingBox())!
@@ -30,6 +31,7 @@ test("button utility: toolbar, tooltip khi focus", async ({ page }) => {
 
 test("button utility: icon 16 ở 4xs, 3xs, 2xs (Figma)", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   for (const size of ["4xs", "3xs", "2xs"]) {
     const icon = page.getByRole("button", { name: `Sao chép (${size})` }).locator("svg")
     expect((await icon.boundingBox())!.width).toBe(16)

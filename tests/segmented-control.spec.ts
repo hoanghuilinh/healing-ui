@@ -8,6 +8,7 @@ const section = (page: import("@playwright/test").Page, id: string) => page.loca
 
 test("segmented control: cao theo size, mục tối thiểu 80, chọn có chữ đậm", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   const groups = section(page, "size").getByRole("radiogroup")
   await expect(groups).toHaveCount(4)
   const m = await groups.evaluateAll((els) =>
@@ -31,6 +32,7 @@ test("segmented control: cao theo size, mục tối thiểu 80, chọn có chữ
 
 test("segmented control: mũi tên đổi lựa chọn, bỏ qua mục tắt, chia đều", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   const group = section(page, "disabled").getByRole("radiogroup")
   await group.getByRole("radio", { name: "Ngày" }).focus()
   await page.keyboard.press("ArrowRight")

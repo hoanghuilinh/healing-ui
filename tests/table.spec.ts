@@ -7,6 +7,7 @@ const PAGE = "/docs/components/table"
 
 test("table: cỡ, tiêu đề, khung cuộn", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   const heights: Record<string, [number, number]> = { xs: [32, 48], sm: [40, 64], md: [44, 72] }
   for (const [size, [head, cell]] of Object.entries(heights)) {
     const table = page.getByRole("table", { name: `Hoá đơn, cỡ ${size}` })
@@ -26,6 +27,7 @@ test("table: cỡ, tiêu đề, khung cuộn", async ({ page }) => {
 
 test("table: chọn hàng và sắp xếp", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   const table = page.getByRole("table", { name: "Thành viên nhóm" })
   const all = table.getByRole("checkbox", { name: "Chọn tất cả" })
   await expect(all).toHaveAttribute("aria-checked", "mixed")
@@ -50,6 +52,7 @@ test("table: chọn hàng và sắp xếp", async ({ page }) => {
 
 test("table: số đo theo Figma (checkbox 20 cách chữ 12, kẻ dưới phía trong, nền tiêu đề divider)", async ({ page }) => {
   await page.goto("/review/table")
+  await page.waitForLoadState("networkidle")
   const row = page.locator("#text tr").last()
   const box = await row.locator("[role=checkbox]").boundingBox()
   expect(box!.width).toBe(20)
@@ -60,10 +63,12 @@ test("table: số đo theo Figma (checkbox 20 cách chữ 12, kẻ dưới phía
   expect(shadow).toContain("inset")
 
   await page.goto("/review/table-head")
+  await page.waitForLoadState("networkidle")
   const th = page.locator("#h-check th").last()
   expect((await th.boundingBox())!.height).toBe(44)
 
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   const head = page.getByRole("table", { name: "Hoá đơn", exact: true }).getByRole("columnheader").first()
   const bg = await head.evaluate((el) => getComputedStyle(el).backgroundColor)
   expect(bg).not.toBe("rgba(0, 0, 0, 0)")
@@ -71,6 +76,7 @@ test("table: số đo theo Figma (checkbox 20 cách chữ 12, kẻ dưới phía
 
 test("table: lead action radio md 20 (chọn một hàng), Switch sm 36 × 20", async ({ page }) => {
   await page.goto("/docs/components/table")
+  await page.waitForLoadState("networkidle")
   const table = page.getByRole("table", { name: "Gói dịch vụ" })
   const radios = page.getByRole("radio", { name: /Chọn gói/ })
   const box = await radios.first().boundingBox()

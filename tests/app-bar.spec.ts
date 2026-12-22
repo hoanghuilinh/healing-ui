@@ -8,6 +8,7 @@ const h = async (l: import("@playwright/test").Locator) => Math.round((await l.b
 
 test("app-bar: đo theo Figma", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   const bars = section(page, "ios").locator("[data-slot=app-bar]")
   // default 56 + kẻ 1; large-title 44 + 6 + 52 + 16 = 118; inline-large 56.
   expect(await h(bars.nth(0))).toBe(57)
@@ -30,6 +31,7 @@ test("app-bar: đo theo Figma", async ({ page }) => {
 
 test("app-bar: header, nút có tên, overlay chữ trắng", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   const ios = section(page, "ios")
   // header trong main không phải landmark banner: kiểm thẻ.
   expect(await ios.locator("[data-slot=app-bar]").first().evaluate((e) => e.tagName)).toBe("HEADER")

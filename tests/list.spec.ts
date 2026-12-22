@@ -7,6 +7,7 @@ const section = (page: import("@playwright/test").Page, id: string) => page.loca
 
 test("list: đo theo Figma", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   const rows = await section(page, "basic")
     .locator("[data-slot=list-item-row]")
     .evaluateAll((els) => els.map((e) => [Math.round(e.getBoundingClientRect().height), getComputedStyle(e).paddingLeft]))
@@ -24,6 +25,7 @@ test("list: đo theo Figma", async ({ page }) => {
 
 test("list: vai trò, tên, selected, disabled", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   const basic = section(page, "basic")
   await expect(basic.getByRole("list")).toBeVisible()
   await expect(basic.getByRole("listitem")).toHaveCount(4)
@@ -39,6 +41,7 @@ test("list: vai trò, tên, selected, disabled", async ({ page }) => {
 
 test("list: cell (iOS) đo theo Figma, ListGroup nối tên", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   const cell = section(page, "cell")
   const list = cell.getByRole("list", { name: "Chung" })
   await expect(list).toHaveAccessibleDescription("Thông báo đẩy cần bật quyền trong cài đặt của máy.")
@@ -60,6 +63,7 @@ test("list: cell (iOS) đo theo Figma, ListGroup nối tên", async ({ page }) =
 
 test("list: vuốt dòng lộ nút, bàn phím mở và Esc đóng", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   const sec = section(page, "swipe")
   const row = sec.locator("[data-slot=list-item-row]").first()
   const li = sec.locator("[data-slot=list-item]").first()

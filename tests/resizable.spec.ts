@@ -5,6 +5,7 @@ const PAGE = "/docs/components/resizable"
 
 test("resizable: phím và kéo", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   const handle = page.getByRole("separator", { name: "Đổi rộng danh sách" })
   await expect(handle).toHaveAttribute("aria-valuenow", "35")
   await expect(handle).toHaveAttribute("aria-orientation", "vertical")
@@ -36,6 +37,7 @@ test("resizable: phím và kéo", async ({ page }) => {
 
 test("resizable: dọc", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   const handle = page.getByRole("separator", { name: "Đổi cao trình soạn" })
   await expect(handle).toHaveAttribute("aria-orientation", "horizontal")
   await handle.focus()
@@ -45,6 +47,7 @@ test("resizable: dọc", async ({ page }) => {
 
 test("resizable Stable: đường 1 px ở px 12 của vùng 24, tay nắm 9 × 27 ở px 8; focus có vòng focus (Figma Resizable handle)", async ({ page }) => {
   await page.goto("/docs/components/resizable")
+  await page.waitForLoadState("networkidle")
   const handle = page.locator("[data-slot=resizable-handle][aria-orientation=vertical]").first()
   const hb = (await handle.boundingBox())!
   const line = (await handle.locator("span").first().boundingBox())!

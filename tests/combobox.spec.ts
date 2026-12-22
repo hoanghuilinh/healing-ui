@@ -8,6 +8,7 @@ const section = (page: import("@playwright/test").Page, id: string) => page.loca
 
 test("combobox: cỡ ô, lọc, chọn bằng phím, menu dưới ô", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   const heights = await section(page, "sizes")
     .locator("[data-slot=combobox-input-group]")
     .evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().height)))
@@ -48,6 +49,7 @@ test("combobox: cỡ ô, lọc, chọn bằng phím, menu dưới ô", async ({ 
 
 test("combobox: chọn nhiều, chip có tên nút X, Backspace", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   const sec = section(page, "multiple")
   const chips = sec.locator("[data-slot=combobox-chip]")
   await expect(chips).toHaveCount(2)
@@ -59,7 +61,8 @@ test("combobox: chọn nhiều, chip có tên nút X, Backspace", async ({ page 
   await input.fill("Lê")
   await page.getByRole("option", { name: "Lê An" }).click()
   await expect(chips).toHaveText(["NLNguyễn Lan", "LALê An"])
-  await input.press("Escape")
+  // Chọn xong danh sách tự đóng. Không bấm Escape ở đây: khi danh sách đã đóng, Base UI xoá mọi lựa chọn.
+  await expect(input).toHaveAttribute("aria-expanded", "false")
   await input.press("Backspace")
   await expect(chips).toHaveCount(1)
 })

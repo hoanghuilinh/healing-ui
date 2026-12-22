@@ -8,6 +8,7 @@ const section = (page: import("@playwright/test").Page, id: string) => page.loca
 test("accordion: heading, mở một mục, phím", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" })
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   const s = section(page, "type")
   const first = s.locator("[data-type=divider]")
   await expect(first.getByRole("heading", { level: 3, name: "Bao lâu thì nhận được hàng?" })).toBeVisible()
@@ -26,6 +27,7 @@ test("accordion: heading, mở một mục, phím", async ({ page }) => {
 
 test("accordion: đo theo Figma", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   const m = await section(page, "size")
     .locator("[data-slot=accordion-item]")
     .evaluateAll((els) =>

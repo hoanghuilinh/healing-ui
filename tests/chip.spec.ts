@@ -7,6 +7,7 @@ const PAGE = "/docs/components/chip"
 
 test("chip: cỡ, chọn nhiều, dấu check", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   const heights: Record<string, number> = { "3xs": 24, xs: 32, sm: 36, md: 40 }
   for (const [size, h] of Object.entries(heights)) {
     const chip = page.getByRole("group", { name: `Danh mục, cỡ ${size}` }).getByRole("button").first()
@@ -32,6 +33,7 @@ test("chip: cỡ, chọn nhiều, dấu check", async ({ page }) => {
 
 test("chip: nhóm chọn một, phím", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   const group = page.getByRole("group", { name: "Danh mục", exact: true })
   const all = group.getByRole("button", { name: "Tất cả" })
   const ui = group.getByRole("button", { name: "Giao diện" })
@@ -65,6 +67,7 @@ test("suggestion chip, dropdown chip: button thường, mở menu, chọn, xoá"
 
 test("chip: đã chọn mà khoá bỏ màu brand; icon nút xoá 12", async ({ page }) => {
   await page.goto("/review/chip")
+  await page.waitForLoadState("networkidle")
   // Hàng chip-states: chip cuối là gray, đã chọn, khoá. Figma: nền, viền disabled_subtle, chữ disabled.
   const chips = page.locator("#chip-states [data-slot=chip]")
   const off = chips.nth(3)

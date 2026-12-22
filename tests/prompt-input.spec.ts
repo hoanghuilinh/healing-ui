@@ -2,6 +2,7 @@ import { expect, test } from "@playwright/test"
 
 test("Prompt input: số đo Figma, Enter gửi, Dừng, nghe", async ({ page }) => {
   await page.goto("/docs/components/prompt-input")
+  await page.waitForLoadState("networkidle")
   const chat = page.locator("section[aria-labelledby=chat]")
   const field = chat.locator("[data-slot=prompt-input-field]")
   expect((await field.boundingBox())!.height).toBe(116)

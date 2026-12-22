@@ -8,6 +8,7 @@ const section = (page: import("@playwright/test").Page, id: string) => page.loca
 
 test("button group: đo size, đường chia, chỉ icon", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   const groups = section(page, "size").locator("[data-slot=button-group]")
   await expect(groups).toHaveCount(2)
   const m = await groups.evaluateAll((els) =>
@@ -31,6 +32,7 @@ test("button group: đo size, đường chia, chỉ icon", async ({ page }) => {
 
 test("button group: stepper, pressed, nút tách", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   const stepper = section(page, "stepper")
   const minus = stepper.getByRole("button", { name: "Giảm" })
   await expect(minus).toBeDisabled()

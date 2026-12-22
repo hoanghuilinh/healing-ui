@@ -7,6 +7,7 @@ const PAGE = "/docs/components/native-select"
 
 test("native select: nhãn, chọn, cỡ", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   const select = page.getByRole("combobox", { name: "Thành phố" }).first()
   await expect(select).toHaveValue("")
   const placeholder = await select.evaluate((el) => getComputedStyle(el).color)
@@ -24,6 +25,7 @@ test("native select: nhãn, chọn, cỡ", async ({ page }) => {
 
 test("native select: lỗi và disabled", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   const invalid = page.locator("select[aria-invalid=true]")
   await expect(invalid).toHaveCount(1)
   const ring = await invalid.evaluate((el) => getComputedStyle(el).boxShadow)
@@ -33,6 +35,7 @@ test("native select: lỗi và disabled", async ({ page }) => {
 
 test("native select: khung giống Select từng size", async ({ page }) => {
   await page.goto("/review/native-select")
+  await page.waitForLoadState("networkidle")
   for (const size of ["xs", "sm", "md", "lg"]) {
     const row = page.locator(`#row-${size}`)
     const read = (sel: string) =>

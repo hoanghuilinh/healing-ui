@@ -2,6 +2,7 @@ import { expect, test } from "@playwright/test"
 
 test("Message: số đo Figma, góc vuông phía người gửi, trạng thái, thao tác khi focus", async ({ page }) => {
   await page.goto("/docs/components/message")
+  await page.waitForLoadState("networkidle")
   const log = page.getByRole("log", { name: "Kênh thiết kế" })
   const received = log.getByRole("article").first()
   const geo = await received.evaluate((el) => {
@@ -43,6 +44,7 @@ test("Message: số đo Figma, góc vuông phía người gửi, trạng thái, 
 
 test("Message: kiểu khung theo type (file, audio, image, link)", async ({ page }) => {
   await page.goto("/docs/components/message")
+  await page.waitForLoadState("networkidle")
   const body = (type: string) => page.locator(`[data-slot=message][data-type=${type}] [data-slot=message-body]`).first()
   const style = (type: string) =>
     body(type).evaluate((el) => {

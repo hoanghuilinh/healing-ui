@@ -59,6 +59,7 @@ test("field: FieldSet lấy FieldLegend làm tên nhóm; Field khoá thì ô kho
 
 test(".Hint text Stable: icon 16 (sm, md) và 20 (lg, xl) ở gợi ý và lỗi", async ({ page }) => {
   await page.goto("/review/hint-text")
+  await page.waitForLoadState("networkidle")
   const w = await page.evaluate(() =>
     [...document.querySelectorAll("#default [data-slot=field-description] svg")].map((s) => s.getBoundingClientRect().width)
   )

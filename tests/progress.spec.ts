@@ -8,6 +8,7 @@ const section = (page: import("@playwright/test").Page, id: string) => page.loca
 
 test("progress: aria và đo thanh", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   const bar = page.getByRole("progressbar", { name: "Đang tải lên, cỡ md" })
   await expect(bar).toHaveAttribute("aria-valuenow", "60")
   await expect(bar).toHaveAttribute("aria-valuetext", "60%")
@@ -34,6 +35,7 @@ test("progress: aria và đo thanh", async ({ page }) => {
 
 test("progress: vòng theo size", async ({ page }) => {
   await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
   const sizes = await section(page, "circle")
     .locator("[data-slot=progress-ring]")
     .evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().width)))

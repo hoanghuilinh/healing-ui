@@ -2,6 +2,7 @@ import { expect, test } from "@playwright/test"
 
 test("Sidebar rail: số đo Figma Nav item (vertical), chọn mục", async ({ page }) => {
   await page.goto("/docs/components/sidebar")
+  await page.waitForLoadState("networkidle")
   const full = page.getByRole("navigation", { name: "Rail nền trắng" })
   const home = full.getByRole("button", { name: "Trang chủ" })
   expect(Math.round((await home.boundingBox())!.height)).toBe(56)
