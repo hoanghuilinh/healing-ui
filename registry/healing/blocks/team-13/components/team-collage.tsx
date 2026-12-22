@@ -203,7 +203,7 @@ export function TeamCollage({
         </div>
       </div>
       <div className="mx-auto w-full max-w-[1280px] px-2xl tablet:px-3xl">
-        <ul className="grid grid-cols-1 gap-4xl tablet:grid-cols-2 tablet:gap-5xl desktop:grid-cols-3 desktop:grid-rows-[repeat(5,360px)] desktop:gap-x-0 desktop:gap-y-4xl">
+        <ul className="grid grid-cols-1 gap-4xl tablet:grid-cols-2 tablet:gap-5xl desktop:grid-cols-3 desktop:grid-rows-[repeat(5,360px)] desktop:gap-4xl">
           {members.map((m) => (
             <li
               key={m.name}

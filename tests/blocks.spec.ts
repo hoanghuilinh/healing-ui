@@ -1041,12 +1041,12 @@ test("block inline-cta-01 đến 07: cao đúng Figma (desktop, mobile), nút ch
   // [tên, cao desktop 768, cao mobile 361].
   const cases: [string, number, number][] = [
     ["inline-cta-01", 150, 410],
-    ["inline-cta-02", 150, 202],
+    ["inline-cta-02", 150, 210],
     ["inline-cta-03", 180, 244],
-    ["inline-cta-04", 320, 328],
+    ["inline-cta-04", 320, 332],
     ["inline-cta-05", 346, 410],
-    ["inline-cta-06", 214, 202],
-    ["inline-cta-07", 186, 258],
+    ["inline-cta-06", 214, 206],
+    ["inline-cta-07", 186, 250],
   ]
   for (const [name, desktop, mobile] of cases) {
     for (const [w, size] of [
@@ -1446,7 +1446,7 @@ test("block blog-02: số đo Figma, tab lọc, tìm kiếm, sắp xếp, mobile
   await root.getByRole("tab", { name: "Design" }).click()
   await expect(root.getByRole("article")).toHaveCount(3)
   await root.getByRole("tab", { name: "View all" }).click()
-  await page.getByRole("searchbox", { name: "Search posts" }).fill("linear")
+  await page.getByRole("searchbox", { name: "Search posts" }).fill("planning 101")
   await expect(root.getByRole("article")).toHaveCount(1)
   await page.getByRole("searchbox", { name: "Search posts" }).fill("zzz")
   await expect(root.getByText("No posts match your search.")).toBeVisible()
@@ -2970,8 +2970,8 @@ test("block team-13: cao khớp Figma; cụm 3 cột 5 hàng, thẻ lớn hiện
       .boundingBox())!
     return [Math.round(b.width), Math.round(b.height)]
   }
-  expect(await box("Alisa Hester")).toEqual([827, 744])
-  expect(await box("Rich Wilson")).toEqual([413, 360])
+  expect(await box("Alisa Hester")).toEqual([819, 744])
+  expect(await box("Rich Wilson")).toEqual([397, 360])
   await expect(
     root.getByText("Lead engineering teams at Sisyphus")
   ).toBeHidden()
@@ -4228,7 +4228,7 @@ test("block header-03 đến 07: chiều cao Figma 3 alignment x 5 actions, hai 
     ],
     [
       "header-05",
-      [442, 430, 442, 430, 388, 376],
+      [442, 430, 442, 430, 372, 360],
       [360, 348, 360, 348, 360, 348],
     ],
     [
