@@ -4,6 +4,7 @@ import * as React from "react"
 import { PlusIcon } from "@healing-icons/react"
 
 import { Avatar, AvatarFallback } from "@/registry/healing/ui/avatar"
+import { Button } from "@/registry/healing/ui/button"
 import {
   Combobox,
   ComboboxChip,
@@ -21,6 +22,17 @@ import {
   ComboboxValue,
   type ComboboxSize,
 } from "@/registry/healing/ui/combobox"
+import {
+  Dialog,
+  DialogBody,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/registry/healing/ui/dialog"
 import { Kbd } from "@/registry/healing/ui/kbd"
 import { Field, FieldDescription, FieldError, FieldLabel } from "@/registry/healing/ui/field"
 
@@ -104,11 +116,11 @@ export function ShortcutExample() {
   )
 }
 
-export function MultipleExample() {
+function PeopleField({ label, description, className }: { label: string; description: string; className?: string }) {
   const [value, setValue] = React.useState<Person[]>([PEOPLE[0], PEOPLE[1]])
   return (
-    <Field className="max-w-100">
-      <FieldLabel>Người nhận</FieldLabel>
+    <Field className={className}>
+      <FieldLabel>{label}</FieldLabel>
       <Combobox
         items={PEOPLE}
         multiple
@@ -150,8 +162,39 @@ export function MultipleExample() {
           </ComboboxList>
         </ComboboxContent>
       </Combobox>
-      <FieldDescription>Backspace ở ô trống xoá người cuối; mũi tên trái đi qua các chip.</FieldDescription>
+      <FieldDescription>{description}</FieldDescription>
     </Field>
+  )
+}
+
+export function MultipleExample() {
+  return (
+    <PeopleField
+      label="Người nhận"
+      description="Backspace ở ô trống xoá người cuối; mũi tên trái đi qua các chip."
+      className="max-w-100"
+    />
+  )
+}
+
+export function DialogExample() {
+  return (
+    <Dialog>
+      <DialogTrigger render={<Button hierarchy="secondary" size="sm" />}>Chia sẻ dự án</DialogTrigger>
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>Chia sẻ dự án</DialogTitle>
+          <DialogDescription>Người được chọn nhận email mời xem dự án.</DialogDescription>
+        </DialogHeader>
+        <DialogBody>
+          <PeopleField label="Chia sẻ với" description="Esc lần đầu đóng danh sách, lần sau mới đóng hộp thoại." />
+        </DialogBody>
+        <DialogFooter>
+          <DialogClose render={<Button hierarchy="secondary" />}>Huỷ</DialogClose>
+          <DialogClose render={<Button />}>Gửi lời mời</DialogClose>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
   )
 }
 
