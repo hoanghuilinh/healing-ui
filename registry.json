@@ -5054,7 +5054,8 @@
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
-        "@healing/button-utility"
+        "@healing/button-utility",
+        "@healing/file-type-icon"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/attachment",
       "files": [
@@ -13713,6 +13714,97 @@
         },
         {
           "path": "registry/healing/blocks/metric-card-01/components/metric-card.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "activity-feed-01",
+      "type": "registry:block",
+      "title": "Activity feed 01",
+      "description": "Dòng hoạt động của nhóm, mới nhất trước, kẻ ngang giữa các mục: ai làm gì, lúc nào, kèm tệp, tin nhắn hoặc nhãn; mục chưa xem có chấm xanh.",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/attachment",
+        "@healing/avatar",
+        "@healing/badge",
+        "@healing/bubble",
+        "@healing/dot"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/activity-feed#activity-feed-01",
+      "files": [
+        {
+          "path": "registry/healing/blocks/activity-feed-01/page.tsx",
+          "type": "registry:page",
+          "target": "app/activity-feed-01/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/activity-feed-01/components/activity-feed.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/activity-feed-01/components/team-activity.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "activity-feed-02",
+      "type": "registry:block",
+      "title": "Activity feed 02",
+      "description": "Lịch sử dự án nhóm theo ngày (Today, Yesterday), chấm nối dọc từ ảnh người này sang người kế.",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/attachment",
+        "@healing/avatar",
+        "@healing/bubble",
+        "@healing/dot"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/activity-feed#activity-feed-02",
+      "files": [
+        {
+          "path": "registry/healing/blocks/activity-feed-02/page.tsx",
+          "type": "registry:page",
+          "target": "app/activity-feed-02/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/activity-feed-01/components/activity-feed.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/activity-feed-02/components/activity-by-day.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "activity-feed-03",
+      "type": "registry:block",
+      "title": "Activity feed 03",
+      "description": "Thẻ hoạt động gần đây cỡ nhỏ cho cột bên của trang tổng quan: năm mục mới nhất và link View all.",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/avatar",
+        "@healing/card",
+        "@healing/dot",
+        "@healing/link"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/activity-feed#activity-feed-03",
+      "files": [
+        {
+          "path": "registry/healing/blocks/activity-feed-03/page.tsx",
+          "type": "registry:page",
+          "target": "app/activity-feed-03/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/activity-feed-01/components/activity-feed.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/activity-feed-03/components/recent-activity-card.tsx",
           "type": "registry:component"
         }
       ]

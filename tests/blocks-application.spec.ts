@@ -1,6 +1,7 @@
 import { expect, test, type Page } from "@playwright/test"
 
-// Block ứng dụng dựng từ set Figma: Metric card (19005:4107). Trang nhóm, khung xem và link nằm ở blocks.spec.ts.
+// Block ứng dụng dựng từ set Figma: Metric card (19005:4107), Activity feed (1254:128631). Trang nhóm, khung xem và link nằm ở
+// blocks.spec.ts.
 
 const cardHeights = (page: Page) =>
   page
@@ -90,4 +91,72 @@ test("block metric-card-08: cả ô là một liên kết, tên đọc đủ s�
   const box = (await card.boundingBox())!
   await page.mouse.click(box.x + 30, box.y + box.height - 30)
   await expect(page).toHaveURL(/#conversion$/)
+})
+
+test("block activity-feed: nhịp 72 px như Figma ở cả ba kiểu, chấm nối dừng ở mục cuối nhóm", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 900 })
+  // Mục không có nội dung kèm: ảnh 40 (cỡ sm: 32), chữ 40, cách mục sau 32.
+  for (const [name, avatar] of [
+    ["activity-feed-01", 40],
+    ["activity-feed-02", 40],
+    ["activity-feed-03", 32],
+  ] as const) {
+    await page.goto(`/view/${name}`)
+    const items = page.getByRole("list").first().locator(":scope > li")
+    const tops = await items.evaluateAll((rows) =>
+      rows
+        .filter(
+          (row) =>
+            !row.querySelector(
+              "[data-slot=attachment], [data-slot=bubble], [data-slot=badge]"
+            )
+        )
+        .map((row) => {
+          const next = row.nextElementSibling
+          const top = (li: Element) =>
+            li.querySelector("[data-slot=avatar]")!.getBoundingClientRect().top
+          return next ? Math.round(top(next) - top(row)) : 72
+        })
+    )
+    expect(new Set(tops), name).toEqual(new Set([72]))
+    const box = (await items
+      .first()
+      .locator("[data-slot=avatar]")
+      .boundingBox())!
+    expect(Math.round(box.height), name).toBe(avatar)
+  }
+  await page.goto("/view/activity-feed-02")
+  const days = page
+    .getByRole("list")
+    .filter({ has: page.locator(":scope > li") })
+  await expect(page.getByRole("heading", { level: 3 })).toHaveText([
+    "Today",
+    "Yesterday",
+    "Fri, Jan 2",
+  ])
+  // Mỗi nhóm là một ol mang tên ngày; mục cuối không có chấm nối.
+  for (const day of ["Today", "Yesterday", "Fri, Jan 2"]) {
+    const list = page.getByRole("list", { name: day, exact: true })
+    await expect(
+      list.locator(":scope > li").last().locator("span.w-0\\.5")
+    ).toBeHidden()
+  }
+  expect(await days.count()).toBeGreaterThanOrEqual(3)
+})
+
+test("block activity-feed-01: chưa xem có chữ, giờ có máy đọc, tệp là liên kết", async ({
+  page,
+}) => {
+  await page.goto("/view/activity-feed-01")
+  const feed = page.getByRole("list", { name: "Team activity" })
+  await expect(feed.getByText("Unread")).toHaveCount(4)
+  await expect(feed.locator("time").first()).toHaveAttribute(
+    "datetime",
+    /^2026-01-06T/
+  )
+  await expect(
+    feed.getByRole("link", { name: "Meeting notes.txt" })
+  ).toBeVisible()
 })

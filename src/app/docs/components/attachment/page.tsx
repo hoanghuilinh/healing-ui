@@ -13,7 +13,8 @@ const PROPS = [
   ["type", "file (icon 40, tên, dung lượng) · image (ảnh 56 × 56)", "file"],
   ["size", "dung lượng, ví dụ 1,2 MB", ""],
   ["src", "ảnh thu nhỏ (type image)", ""],
-  ["icon", "icon loại tệp 40 (type file)", "ô xám, icon tệp"],
+  ["icon", "icon loại tệp 40 (type file)", "FileTypeIcon theo đuôi tệp"],
+  ["href, target, download", "địa chỉ tệp đã gửi: bấm cả thẻ hoặc ảnh để mở", ""],
   ["onRemove", "có thì hiện nút gỡ (Figma showRemove); tệp đã gửi thì bỏ", ""],
   ["removeLabel", "tên nút gỡ", "Remove + tên tệp"],
 ] as const
@@ -29,7 +30,7 @@ const CODE = `import { Attachment, Attachments } from "@/components/ui/attachmen
 const COMPOSITION = `Attachments (ul, aria-label)
 └── Attachment (li; type file, image)
     ├── icon loại tệp hoặc ảnh
-    ├── tên, dung lượng
+    ├── tên (liên kết khi có href), dung lượng
     └── nút gỡ (ButtonUtility)`
 
 const COMPARE: readonly ComparisonItem[] = [
@@ -55,6 +56,7 @@ export default function AttachmentPage() {
       accessibility={
         <>
           <li>Attachments là danh sách có tên (mặc định Attachments), mỗi tệp một mục; tên tệp đọc được, ảnh có alt là tên tệp.</li>
+          <li>Có href thì tên tệp là liên kết phủ cả thẻ (ảnh: liên kết có tên là tên tệp), focus vẽ vòng quanh thẻ.</li>
           <li>Nút gỡ có tên &quot;Remove&quot; kèm tên tệp và tooltip; gỡ xong chuyển focus về ô nhập (nơi dùng đặt, xem ví dụ) để không mất vị trí.</li>
           <li>Nút gỡ ảnh 20 nằm góc ảnh 56: tâm cách nút khác ít nhất 24 nên đạt vùng chạm tối thiểu (2.5.8).</li>
         </>
@@ -62,7 +64,7 @@ export default function AttachmentPage() {
       comparison={<ComparisonList current="attachment" items={COMPARE} />}
       examples={
         <>
-          <Section level={3} id="type" title="Type" note="file: viền border-secondary, bo 12, đệm 8, icon 40, tên Text sm Medium, dung lượng Text xs. image: 56 × 56 bo 12, nút gỡ Button utility elevated 4xs ở góc. Hàng dưới: tệp đã gửi (không onRemove).">
+          <Section level={3} id="type" title="Type" note="file: viền border-secondary, bo 12, đệm 8, icon 40, tên Text sm Medium, dung lượng Text xs. image: 56 × 56 bo 12, nút gỡ Button utility elevated 4xs ở góc. Hàng dưới: tệp đã gửi, không có onRemove, có href nên bấm để mở.">
             <AttachmentTypesDemo />
           </Section>
           <Section level={3} id="prompt" title="Trong Prompt input" note="Attachments đặt trước ô nhập; bấm X để gỡ, nút kẹp giấy thêm lại tệp mẫu.">
@@ -79,7 +81,8 @@ export default function AttachmentPage() {
       figmaDiff={
         <>
           <li>Figma Prompt attachment và File upload item trùng vai trò; code giữ FileUploadItem (đã Stable, có tiến độ) và thêm Attachment cho tệp đã chọn, không tiến độ.</li>
-          <li>File type icon (biểu tượng PDF, DOC… có màu) chưa có trong code: mặc định ô xám có icon tệp, truyền icon riêng qua prop icon.</li>
+          <li>Figma chọn loại tệp bằng tay ở File type icon; code lấy theo đuôi trong tên tệp, vẫn thay được qua prop icon.</li>
+          <li>href là phần thêm trong code: tệp đã gửi mở được bằng chuột và bàn phím.</li>
           <li>showRemove là có hay không onRemove.</li>
         </>
       }

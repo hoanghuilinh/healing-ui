@@ -267,6 +267,9 @@ import MetricCard06 from "@/registry/healing/blocks/metric-card-06/page"
 import MetricCard07 from "@/registry/healing/blocks/metric-card-07/page"
 import MetricCard08 from "@/registry/healing/blocks/metric-card-08/page"
 import MetricCard09 from "@/registry/healing/blocks/metric-card-09/page"
+import ActivityFeed01 from "@/registry/healing/blocks/activity-feed-01/page"
+import ActivityFeed02 from "@/registry/healing/blocks/activity-feed-02/page"
+import ActivityFeed03 from "@/registry/healing/blocks/activity-feed-03/page"
 import Content01 from "@/registry/healing/blocks/content-01/page"
 import Content02 from "@/registry/healing/blocks/content-02/page"
 import Content03 from "@/registry/healing/blocks/content-03/page"
@@ -725,6 +728,9 @@ const BLOCK_PAGES: Record<string, React.ComponentType> = {
   "metric-card-07": MetricCard07,
   "metric-card-08": MetricCard08,
   "metric-card-09": MetricCard09,
+  "activity-feed-01": ActivityFeed01,
+  "activity-feed-02": ActivityFeed02,
+  "activity-feed-03": ActivityFeed03,
   "content-01": Content01,
   "content-02": Content02,
   "content-03": Content03,

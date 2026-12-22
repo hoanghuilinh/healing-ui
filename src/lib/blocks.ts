@@ -3145,6 +3145,45 @@ export const BLOCKS: readonly Block[] = [
     ],
   },
   {
+    name: "activity-feed-01",
+    title: "Activity feed 01",
+    description:
+      "Dòng hoạt động của nhóm, mới nhất trước, kẻ ngang giữa các mục: ai làm gì, lúc nào, kèm tệp, tin nhắn hoặc nhãn; mục chưa xem có chấm xanh.",
+    category: "application",
+    figma: "1254:128621",
+    files: [
+      "registry/healing/blocks/activity-feed-01/page.tsx",
+      "registry/healing/blocks/activity-feed-01/components/activity-feed.tsx",
+      "registry/healing/blocks/activity-feed-01/components/team-activity.tsx",
+    ],
+  },
+  {
+    name: "activity-feed-02",
+    title: "Activity feed 02",
+    description:
+      "Lịch sử dự án nhóm theo ngày (Today, Yesterday), chấm nối dọc từ ảnh người này sang người kế.",
+    category: "application",
+    figma: "1254:129961",
+    files: [
+      "registry/healing/blocks/activity-feed-02/page.tsx",
+      "registry/healing/blocks/activity-feed-01/components/activity-feed.tsx",
+      "registry/healing/blocks/activity-feed-02/components/activity-by-day.tsx",
+    ],
+  },
+  {
+    name: "activity-feed-03",
+    title: "Activity feed 03",
+    description:
+      "Thẻ hoạt động gần đây cỡ nhỏ cho cột bên của trang tổng quan: năm mục mới nhất và link View all.",
+    category: "application",
+    figma: "3251:453107",
+    files: [
+      "registry/healing/blocks/activity-feed-03/page.tsx",
+      "registry/healing/blocks/activity-feed-01/components/activity-feed.tsx",
+      "registry/healing/blocks/activity-feed-03/components/recent-activity-card.tsx",
+    ],
+  },
+  {
     name: "content-01",
     title: "Content 01",
     description:
