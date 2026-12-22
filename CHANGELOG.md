@@ -4,6 +4,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 18/12/2026
 
+- **Blocks**: `blog-03` (trang blog có bài nổi bật chữ phủ trên ảnh).
 - **Blocks**: `blog-02` (trang danh sách blog: tìm kiếm, tab lọc, sắp xếp, thẻ bản tin, phân trang).
 - **Blocks**: `pricing-08` (thẻ nền xám có Featured icon nổi trên mép).
 - **Blocks**: `pricing-07` (ba thẻ gói hai nút, dấu tích viền brand).

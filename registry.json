@@ -3187,6 +3187,32 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "blog-03",
+      "type": "registry:block",
+      "title": "Blog 03",
+      "description": "Trang blog có bài nổi bật theo Figma Blog page header (featured-post-01): ảnh lớn có chữ phủ, tab lọc chủ đề, sắp xếp, lưới bài, phân trang.",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/avatar",
+        "@healing/pagination",
+        "@healing/select",
+        "@healing/tabs"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#blog-03",
+      "files": [
+        {
+          "path": "registry/healing/blocks/blog-03/page.tsx",
+          "type": "registry:page",
+          "target": "app/blog-03/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/blog-03/components/blog-featured.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }
