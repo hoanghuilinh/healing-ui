@@ -150,3 +150,4 @@ Kinh nghiệm rút ra khi làm Healing UI (Figma sang code), để phiên sau kh
 - CI đỏ vì "Failed to install browsers" (apt 403 tới packages.microsoft.com) là lỗi hạ tầng: chạy lại job (`gh api -X POST repos/<o>/<r>/actions/jobs/<id>/rerun`), không sửa code.
 
 - 18/12/2026: `git add -A` trên nhánh A khi còn file mới (chưa track) của việc B làm dở thì file B lọt vào commit A (stash không cất file chưa track). Trước khi đổi nhánh: `git stash -u`, hoặc chỉ `git add` đúng đường dẫn. Đã lỡ đẩy thì thêm commit gỡ ra, không viết lại lịch sử.
+- 18/12/2026: axe trên trang /blocks quét cả iframe của mọi block, từ khoảng 40 block thì quá 30 giây trên CI (#303 đến #308 đỏ ở bước test:a11y, không phải test:visual). Sửa: tests/a11y.spec.ts nới thời gian chờ riêng /blocks theo số block (30 giây cộng 2 giây mỗi block), vẫn quét đủ. Khi CI đỏ, xem bước nào hỏng trước khi đoán nguyên nhân.
