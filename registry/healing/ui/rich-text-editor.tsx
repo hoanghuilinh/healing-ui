@@ -87,7 +87,7 @@ type RichTextEditorTool =
   | "redo"
   | "separator"
 
-/** Bộ nút theo Figma: simple, advanced của thanh cố định; floating là type simple của thanh nổi. */
+/** Bộ nút theo Figma: simple, advanced của thanh cố định; floating, floating-advanced của thanh nổi. */
 const RICH_TEXT_TOOLS = {
   simple: [
     "bold",
@@ -122,6 +122,20 @@ const RICH_TEXT_TOOLS = {
     "align-left",
     "align-center",
     "link",
+  ],
+  "floating-advanced": [
+    "bold",
+    "italic",
+    "underline",
+    "separator",
+    "color",
+    "separator",
+    "align-left",
+    "align-center",
+    "bullet-list",
+    "separator",
+    "link",
+    "image",
   ],
 } as const satisfies Record<string, readonly RichTextEditorTool[]>
 
@@ -607,7 +621,7 @@ type RichTextEditorProps = Omit<
   size?: RichTextEditorSize
   /** fixed (mặc định): thanh trên ô soạn · floating: thanh nổi khi bôi chọn chữ (Alt F10 đưa focus vào thanh). */
   toolbar?: "fixed" | "floating"
-  /** Danh sách nút. Mặc định: fixed sm là simple, fixed md là advanced, floating là floating. */
+  /** Danh sách nút. Mặc định: fixed: simple (sm), advanced (md); floating: floating (sm), floating-advanced (md). */
   tools?: readonly RichTextEditorTool[]
   /** Nội dung thêm ở cuối thanh, dùng với useRichTextEditor (ví dụ nút AI). */
   toolbarEnd?: React.ReactNode
@@ -715,7 +729,9 @@ function EditorRoot({
     tools ??
     RICH_TEXT_TOOLS[
       toolbar === "floating"
-        ? "floating"
+        ? size === "md"
+          ? "floating-advanced"
+          : "floating"
         : size === "md"
           ? "advanced"
           : "simple"
