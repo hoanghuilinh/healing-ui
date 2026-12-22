@@ -1,4 +1,4 @@
-import type { CreditCardTheme } from "./credit-card"
+import type { CreditCardTheme } from "./credit-card-hero-23"
 
 // Vị trí thẻ của từng type (Figma Hero header section 1316:3622, card-mockup-01 đến 11), lấy từ ma trận biến đổi của Figma
 // tính theo góc trên trái khung hình: [theme, rộng, [a, c, tx, b, d, ty], tên chủ thẻ]. Thẻ gốc 316 x 190 nên tỉ lệ là rộng / 316.

@@ -57,6 +57,12 @@ const CASES: Case[] = [
     expect: ['registry.json button  [registry-deps]  thiếu "dependencies": _selftest-pkg'],
   },
   {
+    name: "registry-names: hai block có file trùng tên khác nội dung",
+    file: "registry/healing/blocks/features-36/components/credit-card.tsx",
+    prepend: "// _selftest\n",
+    expect: ["[registry-names]  trùng tên khác nội dung"],
+  },
+  {
     name: "review-specs: khoá lạ, trùng id, thiếu label",
     file: "scripts/review/_selftest.json",
     content: JSON.stringify({

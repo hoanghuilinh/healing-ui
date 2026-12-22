@@ -894,7 +894,7 @@ export const BLOCKS: readonly Block[] = [
     figma: "1322:1923",
     files: [
       "registry/healing/blocks/header-03/page.tsx",
-      "registry/healing/blocks/header-03/components/header-section.tsx",
+      "registry/healing/blocks/header-03/components/header-section-header-03.tsx",
     ],
   },
   {
@@ -906,7 +906,7 @@ export const BLOCKS: readonly Block[] = [
     figma: "1322:1923",
     files: [
       "registry/healing/blocks/header-04/page.tsx",
-      "registry/healing/blocks/header-04/components/header-section.tsx",
+      "registry/healing/blocks/header-04/components/header-section-header-04.tsx",
     ],
   },
   {
@@ -918,7 +918,7 @@ export const BLOCKS: readonly Block[] = [
     figma: "1322:1923",
     files: [
       "registry/healing/blocks/header-05/page.tsx",
-      "registry/healing/blocks/header-05/components/header-section.tsx",
+      "registry/healing/blocks/header-05/components/header-section-header-05.tsx",
     ],
   },
   {
@@ -930,7 +930,7 @@ export const BLOCKS: readonly Block[] = [
     figma: "1322:1923",
     files: [
       "registry/healing/blocks/header-06/page.tsx",
-      "registry/healing/blocks/header-06/components/header-section.tsx",
+      "registry/healing/blocks/header-06/components/header-section-header-06.tsx",
     ],
   },
   {
@@ -942,7 +942,7 @@ export const BLOCKS: readonly Block[] = [
     figma: "1322:1923",
     files: [
       "registry/healing/blocks/header-07/page.tsx",
-      "registry/healing/blocks/header-07/components/header-section.tsx",
+      "registry/healing/blocks/header-07/components/header-section-header-07.tsx",
     ],
   },
   {
@@ -1501,7 +1501,7 @@ export const BLOCKS: readonly Block[] = [
     figma: "1344:104",
     files: [
       "registry/healing/blocks/features-23/page.tsx",
-      "registry/healing/blocks/features-23/components/features-credit-cards.tsx",
+      "registry/healing/blocks/features-23/components/features-credit-cards-features-23.tsx",
       "registry/healing/blocks/features-23/components/credit-card.tsx",
       "registry/healing/blocks/features-23/components/credit-card-stage.tsx",
     ],
@@ -1515,7 +1515,7 @@ export const BLOCKS: readonly Block[] = [
     figma: "1344:104",
     files: [
       "registry/healing/blocks/features-24/page.tsx",
-      "registry/healing/blocks/features-24/components/features-credit-cards.tsx",
+      "registry/healing/blocks/features-24/components/features-credit-cards-features-24.tsx",
       "registry/healing/blocks/features-24/components/credit-card.tsx",
       "registry/healing/blocks/features-24/components/credit-card-stage.tsx",
     ],
@@ -1529,7 +1529,7 @@ export const BLOCKS: readonly Block[] = [
     figma: "1344:104",
     files: [
       "registry/healing/blocks/features-25/page.tsx",
-      "registry/healing/blocks/features-25/components/features-credit-cards.tsx",
+      "registry/healing/blocks/features-25/components/features-credit-cards-features-25.tsx",
       "registry/healing/blocks/features-25/components/credit-card.tsx",
       "registry/healing/blocks/features-25/components/credit-card-stage.tsx",
     ],
@@ -2231,7 +2231,7 @@ export const BLOCKS: readonly Block[] = [
       "registry/healing/blocks/hero-23/page.tsx",
       "registry/healing/blocks/hero-23/components/hero-card-mockup.tsx",
       "registry/healing/blocks/hero-23/components/card-layouts.ts",
-      "registry/healing/blocks/hero-23/components/credit-card.tsx",
+      "registry/healing/blocks/hero-23/components/credit-card-hero-23.tsx",
       "registry/healing/blocks/hero-07/components/hero-pattern.tsx",
     ],
   },
@@ -2246,7 +2246,7 @@ export const BLOCKS: readonly Block[] = [
       "registry/healing/blocks/hero-24/page.tsx",
       "registry/healing/blocks/hero-23/components/hero-card-mockup.tsx",
       "registry/healing/blocks/hero-23/components/card-layouts.ts",
-      "registry/healing/blocks/hero-23/components/credit-card.tsx",
+      "registry/healing/blocks/hero-23/components/credit-card-hero-23.tsx",
       "registry/healing/blocks/hero-07/components/hero-pattern.tsx",
     ],
   },
@@ -2261,7 +2261,7 @@ export const BLOCKS: readonly Block[] = [
       "registry/healing/blocks/hero-25/page.tsx",
       "registry/healing/blocks/hero-23/components/hero-card-mockup.tsx",
       "registry/healing/blocks/hero-23/components/card-layouts.ts",
-      "registry/healing/blocks/hero-23/components/credit-card.tsx",
+      "registry/healing/blocks/hero-23/components/credit-card-hero-23.tsx",
       "registry/healing/blocks/hero-07/components/hero-pattern.tsx",
     ],
   },
@@ -2276,7 +2276,7 @@ export const BLOCKS: readonly Block[] = [
       "registry/healing/blocks/hero-26/page.tsx",
       "registry/healing/blocks/hero-23/components/hero-card-mockup.tsx",
       "registry/healing/blocks/hero-23/components/card-layouts.ts",
-      "registry/healing/blocks/hero-23/components/credit-card.tsx",
+      "registry/healing/blocks/hero-23/components/credit-card-hero-23.tsx",
       "registry/healing/blocks/hero-07/components/hero-pattern.tsx",
     ],
   },
@@ -2291,7 +2291,7 @@ export const BLOCKS: readonly Block[] = [
       "registry/healing/blocks/hero-27/page.tsx",
       "registry/healing/blocks/hero-23/components/hero-card-mockup.tsx",
       "registry/healing/blocks/hero-23/components/card-layouts.ts",
-      "registry/healing/blocks/hero-23/components/credit-card.tsx",
+      "registry/healing/blocks/hero-23/components/credit-card-hero-23.tsx",
       "registry/healing/blocks/hero-07/components/hero-pattern.tsx",
     ],
   },
@@ -2306,7 +2306,7 @@ export const BLOCKS: readonly Block[] = [
       "registry/healing/blocks/hero-28/page.tsx",
       "registry/healing/blocks/hero-23/components/hero-card-mockup.tsx",
       "registry/healing/blocks/hero-23/components/card-layouts.ts",
-      "registry/healing/blocks/hero-23/components/credit-card.tsx",
+      "registry/healing/blocks/hero-23/components/credit-card-hero-23.tsx",
       "registry/healing/blocks/hero-07/components/hero-pattern.tsx",
     ],
   },
@@ -2321,7 +2321,7 @@ export const BLOCKS: readonly Block[] = [
       "registry/healing/blocks/hero-29/page.tsx",
       "registry/healing/blocks/hero-23/components/hero-card-mockup.tsx",
       "registry/healing/blocks/hero-23/components/card-layouts.ts",
-      "registry/healing/blocks/hero-23/components/credit-card.tsx",
+      "registry/healing/blocks/hero-23/components/credit-card-hero-23.tsx",
       "registry/healing/blocks/hero-07/components/hero-pattern.tsx",
     ],
   },
@@ -2336,7 +2336,7 @@ export const BLOCKS: readonly Block[] = [
       "registry/healing/blocks/hero-30/page.tsx",
       "registry/healing/blocks/hero-23/components/hero-card-mockup.tsx",
       "registry/healing/blocks/hero-23/components/card-layouts.ts",
-      "registry/healing/blocks/hero-23/components/credit-card.tsx",
+      "registry/healing/blocks/hero-23/components/credit-card-hero-23.tsx",
       "registry/healing/blocks/hero-07/components/hero-pattern.tsx",
     ],
   },
@@ -2351,7 +2351,7 @@ export const BLOCKS: readonly Block[] = [
       "registry/healing/blocks/hero-31/page.tsx",
       "registry/healing/blocks/hero-23/components/hero-card-mockup.tsx",
       "registry/healing/blocks/hero-23/components/card-layouts.ts",
-      "registry/healing/blocks/hero-23/components/credit-card.tsx",
+      "registry/healing/blocks/hero-23/components/credit-card-hero-23.tsx",
       "registry/healing/blocks/hero-07/components/hero-pattern.tsx",
     ],
   },
@@ -2366,7 +2366,7 @@ export const BLOCKS: readonly Block[] = [
       "registry/healing/blocks/hero-32/page.tsx",
       "registry/healing/blocks/hero-23/components/hero-card-mockup.tsx",
       "registry/healing/blocks/hero-23/components/card-layouts.ts",
-      "registry/healing/blocks/hero-23/components/credit-card.tsx",
+      "registry/healing/blocks/hero-23/components/credit-card-hero-23.tsx",
       "registry/healing/blocks/hero-07/components/hero-pattern.tsx",
     ],
   },
@@ -2381,7 +2381,7 @@ export const BLOCKS: readonly Block[] = [
       "registry/healing/blocks/hero-33/page.tsx",
       "registry/healing/blocks/hero-23/components/hero-card-mockup.tsx",
       "registry/healing/blocks/hero-23/components/card-layouts.ts",
-      "registry/healing/blocks/hero-23/components/credit-card.tsx",
+      "registry/healing/blocks/hero-23/components/credit-card-hero-23.tsx",
       "registry/healing/blocks/hero-07/components/hero-pattern.tsx",
     ],
   },
@@ -3243,7 +3243,7 @@ export const BLOCKS: readonly Block[] = [
     files: [
       "registry/healing/blocks/pricing-09/page.tsx",
       "registry/healing/blocks/pricing-09/components/pricing-page-header.tsx",
-      "registry/healing/blocks/header-03/components/header-section.tsx",
+      "registry/healing/blocks/header-03/components/header-section-header-03.tsx",
       "registry/healing/blocks/hero-41/components/angled-edge.tsx",
       "registry/healing/blocks/pricing-01/components/pricing-section.tsx",
       "registry/healing/blocks/pricing-05/components/pricing-callout.tsx",
@@ -3261,7 +3261,7 @@ export const BLOCKS: readonly Block[] = [
     files: [
       "registry/healing/blocks/pricing-10/page.tsx",
       "registry/healing/blocks/pricing-09/components/pricing-page-header.tsx",
-      "registry/healing/blocks/header-03/components/header-section.tsx",
+      "registry/healing/blocks/header-03/components/header-section-header-03.tsx",
       "registry/healing/blocks/hero-41/components/angled-edge.tsx",
       "registry/healing/blocks/pricing-01/components/pricing-section.tsx",
       "registry/healing/blocks/pricing-05/components/pricing-callout.tsx",
@@ -3279,7 +3279,7 @@ export const BLOCKS: readonly Block[] = [
     files: [
       "registry/healing/blocks/pricing-11/page.tsx",
       "registry/healing/blocks/pricing-09/components/pricing-page-header.tsx",
-      "registry/healing/blocks/header-03/components/header-section.tsx",
+      "registry/healing/blocks/header-03/components/header-section-header-03.tsx",
       "registry/healing/blocks/hero-41/components/angled-edge.tsx",
       "registry/healing/blocks/pricing-01/components/pricing-section.tsx",
       "registry/healing/blocks/pricing-05/components/pricing-callout.tsx",
@@ -3297,7 +3297,7 @@ export const BLOCKS: readonly Block[] = [
     files: [
       "registry/healing/blocks/pricing-12/page.tsx",
       "registry/healing/blocks/pricing-09/components/pricing-page-header.tsx",
-      "registry/healing/blocks/header-03/components/header-section.tsx",
+      "registry/healing/blocks/header-03/components/header-section-header-03.tsx",
       "registry/healing/blocks/hero-41/components/angled-edge.tsx",
       "registry/healing/blocks/pricing-01/components/pricing-section.tsx",
       "registry/healing/blocks/pricing-05/components/pricing-callout.tsx",
@@ -3315,7 +3315,7 @@ export const BLOCKS: readonly Block[] = [
     files: [
       "registry/healing/blocks/pricing-13/page.tsx",
       "registry/healing/blocks/pricing-09/components/pricing-page-header.tsx",
-      "registry/healing/blocks/header-03/components/header-section.tsx",
+      "registry/healing/blocks/header-03/components/header-section-header-03.tsx",
       "registry/healing/blocks/hero-41/components/angled-edge.tsx",
       "registry/healing/blocks/pricing-01/components/pricing-section.tsx",
       "registry/healing/blocks/pricing-05/components/pricing-callout.tsx",
@@ -3333,7 +3333,7 @@ export const BLOCKS: readonly Block[] = [
     files: [
       "registry/healing/blocks/pricing-14/page.tsx",
       "registry/healing/blocks/pricing-14/components/pricing-page-cards.tsx",
-      "registry/healing/blocks/header-03/components/header-section.tsx",
+      "registry/healing/blocks/header-03/components/header-section-header-03.tsx",
     ],
   },
   {
@@ -3346,7 +3346,7 @@ export const BLOCKS: readonly Block[] = [
     files: [
       "registry/healing/blocks/pricing-15/page.tsx",
       "registry/healing/blocks/pricing-14/components/pricing-page-cards.tsx",
-      "registry/healing/blocks/header-03/components/header-section.tsx",
+      "registry/healing/blocks/header-03/components/header-section-header-03.tsx",
     ],
   },
   {
@@ -3359,7 +3359,7 @@ export const BLOCKS: readonly Block[] = [
     files: [
       "registry/healing/blocks/pricing-16/page.tsx",
       "registry/healing/blocks/pricing-14/components/pricing-page-cards.tsx",
-      "registry/healing/blocks/header-03/components/header-section.tsx",
+      "registry/healing/blocks/header-03/components/header-section-header-03.tsx",
     ],
   },
   {
@@ -3372,7 +3372,7 @@ export const BLOCKS: readonly Block[] = [
     files: [
       "registry/healing/blocks/pricing-17/page.tsx",
       "registry/healing/blocks/pricing-14/components/pricing-page-cards.tsx",
-      "registry/healing/blocks/header-03/components/header-section.tsx",
+      "registry/healing/blocks/header-03/components/header-section-header-03.tsx",
     ],
   },
   {
@@ -3385,7 +3385,7 @@ export const BLOCKS: readonly Block[] = [
     files: [
       "registry/healing/blocks/pricing-18/page.tsx",
       "registry/healing/blocks/pricing-14/components/pricing-page-cards.tsx",
-      "registry/healing/blocks/header-03/components/header-section.tsx",
+      "registry/healing/blocks/header-03/components/header-section-header-03.tsx",
     ],
   },
   {
@@ -3398,7 +3398,7 @@ export const BLOCKS: readonly Block[] = [
     files: [
       "registry/healing/blocks/pricing-19/page.tsx",
       "registry/healing/blocks/pricing-14/components/pricing-page-cards.tsx",
-      "registry/healing/blocks/header-03/components/header-section.tsx",
+      "registry/healing/blocks/header-03/components/header-section-header-03.tsx",
     ],
   },
   {
@@ -3412,7 +3412,7 @@ export const BLOCKS: readonly Block[] = [
       "registry/healing/blocks/pricing-20/page.tsx",
       "registry/healing/blocks/pricing-20/components/pricing-users-table.tsx",
       "registry/healing/blocks/pricing-03/components/pricing-comparison.tsx",
-      "registry/healing/blocks/header-03/components/header-section.tsx",
+      "registry/healing/blocks/header-03/components/header-section-header-03.tsx",
     ],
   },
   {
@@ -5071,7 +5071,7 @@ export const BLOCKS: readonly Block[] = [
       "registry/healing/blocks/contact-10/components/contact-split-form.tsx",
       "registry/healing/blocks/contact-14/components/contact-channels-map.tsx",
       "registry/healing/blocks/contact-20/components/contact-world-map.tsx",
-      "registry/healing/blocks/header-03/components/header-section.tsx",
+      "registry/healing/blocks/header-03/components/header-section-header-03.tsx",
     ],
   },
   {
@@ -5090,7 +5090,7 @@ export const BLOCKS: readonly Block[] = [
       "registry/healing/blocks/contact-10/components/contact-split-form.tsx",
       "registry/healing/blocks/contact-14/components/contact-channels-map.tsx",
       "registry/healing/blocks/contact-20/components/contact-world-map.tsx",
-      "registry/healing/blocks/header-03/components/header-section.tsx",
+      "registry/healing/blocks/header-03/components/header-section-header-03.tsx",
     ],
   },
   {
@@ -5109,7 +5109,7 @@ export const BLOCKS: readonly Block[] = [
       "registry/healing/blocks/contact-10/components/contact-split-form.tsx",
       "registry/healing/blocks/contact-14/components/contact-channels-map.tsx",
       "registry/healing/blocks/contact-20/components/contact-world-map.tsx",
-      "registry/healing/blocks/header-03/components/header-section.tsx",
+      "registry/healing/blocks/header-03/components/header-section-header-03.tsx",
     ],
   },
   {
@@ -5128,7 +5128,7 @@ export const BLOCKS: readonly Block[] = [
       "registry/healing/blocks/contact-10/components/contact-split-form.tsx",
       "registry/healing/blocks/contact-14/components/contact-channels-map.tsx",
       "registry/healing/blocks/contact-20/components/contact-world-map.tsx",
-      "registry/healing/blocks/header-03/components/header-section.tsx",
+      "registry/healing/blocks/header-03/components/header-section-header-03.tsx",
     ],
   },
   {
@@ -5147,7 +5147,7 @@ export const BLOCKS: readonly Block[] = [
       "registry/healing/blocks/contact-10/components/contact-split-form.tsx",
       "registry/healing/blocks/contact-14/components/contact-channels-map.tsx",
       "registry/healing/blocks/contact-20/components/contact-world-map.tsx",
-      "registry/healing/blocks/header-03/components/header-section.tsx",
+      "registry/healing/blocks/header-03/components/header-section-header-03.tsx",
     ],
   },
   {
@@ -5166,7 +5166,7 @@ export const BLOCKS: readonly Block[] = [
       "registry/healing/blocks/contact-10/components/contact-split-form.tsx",
       "registry/healing/blocks/contact-14/components/contact-channels-map.tsx",
       "registry/healing/blocks/contact-20/components/contact-world-map.tsx",
-      "registry/healing/blocks/header-03/components/header-section.tsx",
+      "registry/healing/blocks/header-03/components/header-section-header-03.tsx",
     ],
   },
   {
@@ -5185,7 +5185,7 @@ export const BLOCKS: readonly Block[] = [
       "registry/healing/blocks/contact-10/components/contact-split-form.tsx",
       "registry/healing/blocks/contact-14/components/contact-channels-map.tsx",
       "registry/healing/blocks/contact-20/components/contact-world-map.tsx",
-      "registry/healing/blocks/header-03/components/header-section.tsx",
+      "registry/healing/blocks/header-03/components/header-section-header-03.tsx",
     ],
   },
   {
@@ -5204,7 +5204,7 @@ export const BLOCKS: readonly Block[] = [
       "registry/healing/blocks/contact-10/components/contact-split-form.tsx",
       "registry/healing/blocks/contact-14/components/contact-channels-map.tsx",
       "registry/healing/blocks/contact-20/components/contact-world-map.tsx",
-      "registry/healing/blocks/header-03/components/header-section.tsx",
+      "registry/healing/blocks/header-03/components/header-section-header-03.tsx",
     ],
   },
   {

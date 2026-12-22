@@ -14,7 +14,7 @@ import { Badge } from "@/registry/healing/ui/badge"
 import { BadgeGroup } from "@/registry/healing/ui/badge-group"
 import { Button } from "@/registry/healing/ui/button"
 import { FeaturedIcon } from "@/registry/healing/ui/featured-icon"
-import { HeaderSection } from "@/registry/healing/blocks/header-03/components/header-section"
+import { HeaderSection } from "@/registry/healing/blocks/header-03/components/header-section-header-03"
 
 // Block pricing-14 đến 19 (Figma Pricing page header 1393:7528, type gray-badge, simple-banner, primary-card-icon,
 // simple-accent-line, primary-card-simple, primary-dark-badge-group): Header section (h1) và 3 thẻ gói (Pricing tier card) kiểu

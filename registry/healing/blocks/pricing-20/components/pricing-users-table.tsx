@@ -18,7 +18,7 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/registry/healing/ui/tooltip"
-import { HeaderSection } from "@/registry/healing/blocks/header-03/components/header-section"
+import { HeaderSection } from "@/registry/healing/blocks/header-03/components/header-section-header-03"
 import {
   Cell,
   GROUPS,

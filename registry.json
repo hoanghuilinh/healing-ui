@@ -5721,7 +5721,7 @@
           "target": "app/header-03/page.tsx"
         },
         {
-          "path": "registry/healing/blocks/header-03/components/header-section.tsx",
+          "path": "registry/healing/blocks/header-03/components/header-section-header-03.tsx",
           "type": "registry:component"
         }
       ]
@@ -5749,7 +5749,7 @@
           "target": "app/header-04/page.tsx"
         },
         {
-          "path": "registry/healing/blocks/header-04/components/header-section.tsx",
+          "path": "registry/healing/blocks/header-04/components/header-section-header-04.tsx",
           "type": "registry:component"
         }
       ]
@@ -5777,7 +5777,7 @@
           "target": "app/header-05/page.tsx"
         },
         {
-          "path": "registry/healing/blocks/header-05/components/header-section.tsx",
+          "path": "registry/healing/blocks/header-05/components/header-section-header-05.tsx",
           "type": "registry:component"
         }
       ]
@@ -5805,7 +5805,7 @@
           "target": "app/header-06/page.tsx"
         },
         {
-          "path": "registry/healing/blocks/header-06/components/header-section.tsx",
+          "path": "registry/healing/blocks/header-06/components/header-section-header-06.tsx",
           "type": "registry:component"
         }
       ]
@@ -5833,7 +5833,7 @@
           "target": "app/header-07/page.tsx"
         },
         {
-          "path": "registry/healing/blocks/header-07/components/header-section.tsx",
+          "path": "registry/healing/blocks/header-07/components/header-section-header-07.tsx",
           "type": "registry:component"
         }
       ]
@@ -6410,7 +6410,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/header-03/components/header-section.tsx",
+          "path": "registry/healing/blocks/header-03/components/header-section-header-03.tsx",
           "type": "registry:component"
         }
       ]
@@ -6474,7 +6474,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/header-03/components/header-section.tsx",
+          "path": "registry/healing/blocks/header-03/components/header-section-header-03.tsx",
           "type": "registry:component"
         }
       ]
@@ -6538,7 +6538,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/header-03/components/header-section.tsx",
+          "path": "registry/healing/blocks/header-03/components/header-section-header-03.tsx",
           "type": "registry:component"
         }
       ]
@@ -6602,7 +6602,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/header-03/components/header-section.tsx",
+          "path": "registry/healing/blocks/header-03/components/header-section-header-03.tsx",
           "type": "registry:component"
         }
       ]
@@ -6666,7 +6666,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/header-03/components/header-section.tsx",
+          "path": "registry/healing/blocks/header-03/components/header-section-header-03.tsx",
           "type": "registry:component"
         }
       ]
@@ -6730,7 +6730,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/header-03/components/header-section.tsx",
+          "path": "registry/healing/blocks/header-03/components/header-section-header-03.tsx",
           "type": "registry:component"
         }
       ]
@@ -6794,7 +6794,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/header-03/components/header-section.tsx",
+          "path": "registry/healing/blocks/header-03/components/header-section-header-03.tsx",
           "type": "registry:component"
         }
       ]
@@ -6858,7 +6858,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/header-03/components/header-section.tsx",
+          "path": "registry/healing/blocks/header-03/components/header-section-header-03.tsx",
           "type": "registry:component"
         }
       ]
@@ -7970,7 +7970,7 @@
           "target": "app/features-23/page.tsx"
         },
         {
-          "path": "registry/healing/blocks/features-23/components/features-credit-cards.tsx",
+          "path": "registry/healing/blocks/features-23/components/features-credit-cards-features-23.tsx",
           "type": "registry:component"
         },
         {
@@ -8003,7 +8003,7 @@
           "target": "app/features-24/page.tsx"
         },
         {
-          "path": "registry/healing/blocks/features-24/components/features-credit-cards.tsx",
+          "path": "registry/healing/blocks/features-24/components/features-credit-cards-features-24.tsx",
           "type": "registry:component"
         },
         {
@@ -8036,7 +8036,7 @@
           "target": "app/features-25/page.tsx"
         },
         {
-          "path": "registry/healing/blocks/features-25/components/features-credit-cards.tsx",
+          "path": "registry/healing/blocks/features-25/components/features-credit-cards-features-25.tsx",
           "type": "registry:component"
         },
         {
@@ -10580,7 +10580,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/hero-23/components/credit-card.tsx",
+          "path": "registry/healing/blocks/hero-23/components/credit-card-hero-23.tsx",
           "type": "registry:component"
         },
         {
@@ -10619,7 +10619,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/hero-23/components/credit-card.tsx",
+          "path": "registry/healing/blocks/hero-23/components/credit-card-hero-23.tsx",
           "type": "registry:component"
         },
         {
@@ -10658,7 +10658,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/hero-23/components/credit-card.tsx",
+          "path": "registry/healing/blocks/hero-23/components/credit-card-hero-23.tsx",
           "type": "registry:component"
         },
         {
@@ -10697,7 +10697,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/hero-23/components/credit-card.tsx",
+          "path": "registry/healing/blocks/hero-23/components/credit-card-hero-23.tsx",
           "type": "registry:component"
         },
         {
@@ -10736,7 +10736,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/hero-23/components/credit-card.tsx",
+          "path": "registry/healing/blocks/hero-23/components/credit-card-hero-23.tsx",
           "type": "registry:component"
         },
         {
@@ -10775,7 +10775,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/hero-23/components/credit-card.tsx",
+          "path": "registry/healing/blocks/hero-23/components/credit-card-hero-23.tsx",
           "type": "registry:component"
         },
         {
@@ -10814,7 +10814,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/hero-23/components/credit-card.tsx",
+          "path": "registry/healing/blocks/hero-23/components/credit-card-hero-23.tsx",
           "type": "registry:component"
         },
         {
@@ -10853,7 +10853,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/hero-23/components/credit-card.tsx",
+          "path": "registry/healing/blocks/hero-23/components/credit-card-hero-23.tsx",
           "type": "registry:component"
         },
         {
@@ -10892,7 +10892,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/hero-23/components/credit-card.tsx",
+          "path": "registry/healing/blocks/hero-23/components/credit-card-hero-23.tsx",
           "type": "registry:component"
         },
         {
@@ -10931,7 +10931,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/hero-23/components/credit-card.tsx",
+          "path": "registry/healing/blocks/hero-23/components/credit-card-hero-23.tsx",
           "type": "registry:component"
         },
         {
@@ -10970,7 +10970,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/hero-23/components/credit-card.tsx",
+          "path": "registry/healing/blocks/hero-23/components/credit-card-hero-23.tsx",
           "type": "registry:component"
         },
         {
@@ -13126,7 +13126,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/header-03/components/header-section.tsx",
+          "path": "registry/healing/blocks/header-03/components/header-section-header-03.tsx",
           "type": "registry:component"
         },
         {
@@ -13181,7 +13181,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/header-03/components/header-section.tsx",
+          "path": "registry/healing/blocks/header-03/components/header-section-header-03.tsx",
           "type": "registry:component"
         },
         {
@@ -13236,7 +13236,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/header-03/components/header-section.tsx",
+          "path": "registry/healing/blocks/header-03/components/header-section-header-03.tsx",
           "type": "registry:component"
         },
         {
@@ -13291,7 +13291,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/header-03/components/header-section.tsx",
+          "path": "registry/healing/blocks/header-03/components/header-section-header-03.tsx",
           "type": "registry:component"
         },
         {
@@ -13346,7 +13346,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/header-03/components/header-section.tsx",
+          "path": "registry/healing/blocks/header-03/components/header-section-header-03.tsx",
           "type": "registry:component"
         },
         {
@@ -13401,7 +13401,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/header-03/components/header-section.tsx",
+          "path": "registry/healing/blocks/header-03/components/header-section-header-03.tsx",
           "type": "registry:component"
         }
       ]
@@ -13436,7 +13436,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/header-03/components/header-section.tsx",
+          "path": "registry/healing/blocks/header-03/components/header-section-header-03.tsx",
           "type": "registry:component"
         }
       ]
@@ -13471,7 +13471,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/header-03/components/header-section.tsx",
+          "path": "registry/healing/blocks/header-03/components/header-section-header-03.tsx",
           "type": "registry:component"
         }
       ]
@@ -13506,7 +13506,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/header-03/components/header-section.tsx",
+          "path": "registry/healing/blocks/header-03/components/header-section-header-03.tsx",
           "type": "registry:component"
         }
       ]
@@ -13541,7 +13541,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/header-03/components/header-section.tsx",
+          "path": "registry/healing/blocks/header-03/components/header-section-header-03.tsx",
           "type": "registry:component"
         }
       ]
@@ -13576,7 +13576,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/header-03/components/header-section.tsx",
+          "path": "registry/healing/blocks/header-03/components/header-section-header-03.tsx",
           "type": "registry:component"
         }
       ]
@@ -13616,7 +13616,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/header-03/components/header-section.tsx",
+          "path": "registry/healing/blocks/header-03/components/header-section-header-03.tsx",
           "type": "registry:component"
         }
       ]

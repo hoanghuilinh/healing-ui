@@ -19,7 +19,7 @@ import {
 } from "@/registry/healing/blocks/hero-07/components/hero-pattern"
 
 import { CARD_LAYOUTS, type CardPlacement } from "./card-layouts"
-import { CreditCard } from "./credit-card"
+import { CreditCard } from "./credit-card-hero-23"
 
 // Block hero-23 đến 33 (Figma Hero header section 1316:3622, type card-mockup-01 đến 11, phần Section; thanh điều hướng là
 // block navbar riêng). Hình là các thẻ ngân hàng (CreditCard) đặt nghiêng theo ma trận lấy từ Figma (card-layouts.ts):

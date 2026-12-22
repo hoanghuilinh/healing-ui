@@ -5,7 +5,7 @@ import * as React from "react"
 import { cn } from "@/registry/healing/lib/utils"
 import { Badge } from "@/registry/healing/ui/badge"
 import { Switch } from "@/registry/healing/ui/switch"
-import { HeaderSection } from "@/registry/healing/blocks/header-03/components/header-section"
+import { HeaderSection } from "@/registry/healing/blocks/header-03/components/header-section-header-03"
 import { AngledEdge } from "@/registry/healing/blocks/hero-41/components/angled-edge"
 import {
   PLANS as ICON_PLANS,

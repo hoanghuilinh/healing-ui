@@ -1,4 +1,4 @@
-import { HeaderSection } from "@/registry/healing/blocks/header-05/components/header-section"
+import { HeaderSection } from "@/registry/healing/blocks/header-05/components/header-section-header-05"
 
 // Phần đầu trang con (Figma Header section actions=tabs): ba alignment center, left, space-between; hai theme default, brand.
 export default function Page() {
