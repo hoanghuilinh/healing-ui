@@ -3381,6 +3381,60 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "blog-10",
+      "type": "registry:block",
+      "title": "Blog 10",
+      "description": "Trang blog có bài nổi bật lớn theo Figma Blog page header (featured-post-03): ô đăng ký email, thẻ nổi bật rộng đầy, lưới thẻ có hàng tag, phân trang; theme brand cho featured-post-04.",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/badge",
+        "@healing/button",
+        "@healing/field",
+        "@healing/input",
+        "@healing/pagination"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#blog-10",
+      "files": [
+        {
+          "path": "registry/healing/blocks/blog-10/page.tsx",
+          "type": "registry:page",
+          "target": "app/blog-10/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/blog-10/components/blog-featured-grid.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "blog-11",
+      "type": "registry:block",
+      "title": "Blog 11",
+      "description": "Trang blog có bài nổi bật lớn, đầu trang màu brand theo Figma Blog page header (featured-post-04); cùng component với blog-10 (theme brand).",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/badge",
+        "@healing/button",
+        "@healing/field",
+        "@healing/input",
+        "@healing/pagination"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#blog-11",
+      "files": [
+        {
+          "path": "registry/healing/blocks/blog-11/page.tsx",
+          "type": "registry:page",
+          "target": "app/blog-11/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/blog-10/components/blog-featured-grid.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }
