@@ -81,6 +81,45 @@ test("line chart: tooltip bằng chuột và bàn phím", async ({ page }) => {
   )
 })
 
+test("biểu đồ có trục: Esc đóng tooltip, sang điểm khác thì hiện lại", async ({
+  page,
+}) => {
+  await open(page, "line-chart")
+  // Đếm Esc lọt ra ngoài biểu đồ (Dialog nghe ở document).
+  await page.evaluate(() => {
+    document.body.dataset.esc = "0"
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape")
+        document.body.dataset.esc = String(
+          Number(document.body.dataset.esc) + 1
+        )
+    })
+  })
+  const escapes = (count: number) =>
+    expect(page.locator("body")).toHaveAttribute("data-esc", String(count))
+  const line = chart(page, "line-chart")
+  // Focus không nằm trong biểu đồ, chỉ rê chuột.
+  const tip = await hover(page, line, 0.4)
+  const heading = await tip.locator("div").first().textContent()
+  await page.keyboard.press("Escape")
+  await expect(tip).toHaveCount(0)
+  await escapes(0)
+  // Chuột rung trong cùng một điểm thì vẫn đóng.
+  const box = (await frame(line).boundingBox())!
+  const y = box.y + box.height * 0.4
+  await page.mouse.move(box.x + box.width * 0.4 + 2, y)
+  await expect(tip).toHaveCount(0)
+  await page.keyboard.press("Escape")
+  await escapes(1)
+  await page.mouse.move(box.x + box.width * 0.6, y)
+  await expect(tip).toBeVisible()
+  await expect(tip.locator("div").first()).not.toHaveText(heading!)
+  await page.mouse.move(0, 0)
+  await expect(tip).toHaveCount(0)
+  // Quay lại điểm đã đóng: hiện bình thường.
+  await expect(await hover(page, line, 0.4)).toContainText(heading!)
+})
+
 test("line chart: chú thích bật tắt chuỗi, giữ màu và giữ lại một chuỗi", async ({
   page,
 }) => {

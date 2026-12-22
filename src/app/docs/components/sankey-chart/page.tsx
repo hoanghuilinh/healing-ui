@@ -101,8 +101,8 @@ export default function SankeyChartPage() {
       figmaDiff={
         <>
           <li>
-            Mọi cột cùng một thang nên so được độ dày giữa các cột; trong Figma
-            mỗi cột một thang.
+            Số cột và vị trí nút tính từ links; nút lớn tự xếp lên trên, muốn
+            giữ thứ tự của nodes thì đặt sortOrder là none.
           </li>
           <ChartStateNote />
         </>

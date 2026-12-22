@@ -51,7 +51,7 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 | 7 | Button utility | [8003:526508](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=8003-526508) | registry/healing/ui/button-utility.tsx | Xong ([bảng](mapping/button-utility.md)) | Xong (CS-093: dòng Code, Từ khoá) | Xong | Stable | Dựng trên IconButton; 4 cỡ 20 đến 32, 3 hierarchy, luôn có tooltip; trang so https://claude.ai/artifact/BZ1jjucKPWbbm3Pk5SaAsZ |
 | 7 | Social button group | [18277:4675](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18277-4675) | registry/healing/ui/social-button.tsx | Xong ([bảng](mapping/social-button.md)) | Xong (CS-147: dòng Code) | Xong | Stable | `SocialButtonGroup` (layout buttons, icons; size) trong social-button.tsx |
 | 7 | Social button | [1256:130788](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1256-130788) | registry/healing/ui/social-button.tsx | Xong ([bảng](mapping/social-button.md)) | Xong (CS-147: dòng Code) | Xong | Stable | `SocialButton` (social, theme, size, iconOnly), `SocialLogo` |
-| 7 | Mobile app store badge | [1303:2162](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1303-2162) | registry/healing/ui/mobile-app-store-badge.tsx | Chưa | Chưa | Chưa | Planned |  |
+| Không | Mobile app store badge | [1303:2162](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1303-2162) | Không | Chưa | Chưa | Chưa | Planned | Huy hiệu App Store, Google Play là nhãn hiệu của hãng: không phát hành trong kho; dự án dùng thì tải bản chính thức của hãng |
 | 7 | Toggle group | [17010:8835](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17010-8835) | registry/healing/ui/toggle-group.tsx | Xong ([bảng](mapping/toggle-group.md)) | Xong (CS-056: dòng Code, A11y FB-65; CS-117: màu icon nút bật) | Xong | Stable | type là prop multiple; size truyền xuống Toggle; trang so 4WPab2o2QD9PXFNkFwFgmd |
 | 7 | Toggle | [17010:8571](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17010-8571) | registry/healing/ui/toggle.tsx | Xong ([bảng](mapping/toggle.md)) | Xong (CS-056: dòng Code) | Xong | Stable | Dùng buttonVariants tertiary; iconOnly là prop icon |
 
@@ -353,43 +353,43 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
-| 7 | Chart | [1050:146949](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1050-146949) | registry/healing/ui/chart.tsx | Có ([bảng](mapping/chart.md)) | Chưa | Có | Stable | Cả trang; khung chung ChartContainer, ChartTooltip, ChartLegend |
-| 7 | Chart card | [17062:3959](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17062-3959) | registry/healing/ui/chart-card.tsx | Có ([bảng](mapping/chart.md)) | Chưa | Có | Stable | trang docs Chart |
-| 7 | Area chart | [17050:7392](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17050-7392) | registry/healing/ui/cartesian-chart.tsx | Có ([bảng](mapping/chart.md)) | Chưa | Có | Stable | trang docs Chart |
-| 7 | Bar chart | [17050:9018](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17050-9018) | registry/healing/ui/cartesian-chart.tsx | Có ([bảng](mapping/chart.md)) | Chưa | Có | Stable | trang docs Chart |
-| 7 | Combo chart | [17050:9987](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17050-9987) | registry/healing/ui/cartesian-chart.tsx | Có ([bảng](mapping/chart.md)) | Chưa | Có | Stable | trang docs Chart |
-| 7 | Line chart | [17050:7631](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17050-7631) | registry/healing/ui/cartesian-chart.tsx | Có ([bảng](mapping/chart.md)) | Chưa | Có | Stable | trang docs Chart |
-| 7 | Donut chart | [1084:114](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1084-114) | registry/healing/ui/donut-chart.tsx | Có ([bảng](mapping/chart.md)) | Chưa | Có | Stable | trang docs Chart |
-| 7 | Spark chart | [17053:2788](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17053-2788) | registry/healing/ui/spark-chart.tsx | Có ([bảng](mapping/chart.md)) | Chưa | Có | Stable | trang docs Chart |
-| 7 | Scatter chart | [17064:3378](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17064-3378) | registry/healing/ui/scatter-chart.tsx | Chưa | Chưa | Chưa | Planned |  |
-| 7 | Heatmap | [17065:3162](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17065-3162) | registry/healing/ui/heatmap.tsx | Chưa | Chưa | Chưa | Planned |  |
-| 7 | Funnel chart | [17065:3240](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17065-3240) | registry/healing/ui/funnel-chart.tsx | Chưa | Chưa | Chưa | Planned |  |
-| 7 | Waterfall chart | [17070:3062](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17070-3062) | registry/healing/ui/waterfall-chart.tsx | Chưa | Chưa | Chưa | Planned |  |
-| 7 | Treemap | [17072:2906](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17072-2906) | registry/healing/ui/treemap.tsx | Chưa | Chưa | Chưa | Planned |  |
-| 7 | Histogram | [17070:3379](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17070-3379) | registry/healing/ui/histogram.tsx | Chưa | Chưa | Chưa | Planned |  |
-| 7 | Box plot | [17070:3706](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17070-3706) | registry/healing/ui/box-plot.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Chart | [1050:146949](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1050-146949) | registry/healing/ui/chart.tsx, registry/healing/ui/chart-base.tsx | Xong ([bảng](mapping/chart.md)) | Xong (CS-333: từng set trỏ trang riêng) | Xong | Stable | Cả trang; khung chung ChartContainer, ChartTooltip, ChartLegend; trang docs là trang tổng quan của cụm Charts |
+| 7 | Chart card | [17062:3959](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17062-3959) | registry/healing/ui/chart-card.tsx | Xong ([bảng](mapping/chart.md)) | Xong (CS-333: dòng Code) | Xong | Stable | showMenu, showAction gộp thành action |
+| 7 | Area chart | [17050:7392](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17050-7392) | registry/healing/ui/area-chart.tsx | Xong ([bảng](mapping/chart.md)) | Xong (CS-333: dòng Code) | Xong | Stable | breakpoint là bề rộng khung (480), không phải màn hình |
+| 7 | Bar chart | [17050:9018](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17050-9018) | registry/healing/ui/bar-chart.tsx | Xong ([bảng](mapping/chart.md)) | Xong (CS-333: dòng Code) | Xong | Stable | Nhãn số khi cột đứng cạnh nhau chỉ ghi cột cao nhất mỗi nhóm |
+| 7 | Combo chart | [17050:9987](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17050-9987) | registry/healing/ui/combo-chart.tsx | Xong ([bảng](mapping/chart.md)) | Xong (CS-333: dòng Code) | Xong | Stable | lines chọn chuỗi vẽ đường |
+| 7 | Line chart | [17050:7631](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17050-7631) | registry/healing/ui/line-chart.tsx | Xong ([bảng](mapping/chart.md)) | Xong (CS-333: dòng Code) | Xong | Stable | Nhãn đường mục tiêu ở đầu trục để không đè điểm mới nhất |
+| 7 | Donut chart | [1084:114](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1084-114) | registry/healing/ui/donut-chart.tsx | Xong ([bảng](mapping/chart.md)) | Xong (CS-333: dòng Code) | Xong | Stable | Tỉ lệ tính từ value |
+| 7 | Spark chart | [17053:2788](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17053-2788) | registry/healing/ui/spark-chart.tsx | Xong ([bảng](mapping/chart.md)) | Xong (CS-333: dòng Code) | Xong | Stable | SVG thuần, không cần Recharts |
+| 7 | Scatter chart | [17064:3378](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17064-3378) | registry/healing/ui/scatter-chart.tsx | Xong ([bảng](mapping/chart.md)) | Xong (CS-333: dòng Code) | Xong | Stable | showAxisLabels mặc định bật (Figma tắt); bubble là có size |
+| 7 | Heatmap | [17065:3162](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17065-3162) | registry/healing/ui/heatmap.tsx | Xong ([bảng](mapping/chart.md)) | Xong (CS-333: dòng Code) | Xong | Stable | Một set thành hai component: Heatmap (matrix), CalendarHeatmap (calendar) |
+| 7 | Funnel chart | [17065:3240](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17065-3240) | registry/healing/ui/funnel-chart.tsx | Xong ([bảng](mapping/chart.md)) | Xong (CS-333: dòng Code) | Xong | Stable | Khung hẹp tự đổi sang horizontal |
+| 7 | Waterfall chart | [17070:3062](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17070-3062) | registry/healing/ui/waterfall-chart.tsx | Xong ([bảng](mapping/chart.md)) | Xong (CS-333: dòng Code) | Xong | Stable | Tự cộng dồn từ value; thêm showConnectors, isIncreasePositive |
+| 7 | Treemap | [17072:2906](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17072-2906) | registry/healing/ui/treemap.tsx | Xong ([bảng](mapping/chart.md)) | Xong (CS-333: dòng Code) | Xong | Stable | Diện tích tính theo giá trị; một cấp |
+| 7 | Histogram | [17070:3379](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17070-3379) | registry/healing/ui/histogram.tsx | Xong ([bảng](mapping/chart.md)) | Xong (CS-333: dòng Code) | Xong | Stable | Tự chia khoảng từ dãy số; không có legend vì một chuỗi |
+| 7 | Box plot | [17070:3706](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17070-3706) | registry/healing/ui/box-plot.tsx | Xong ([bảng](mapping/chart.md)) | Xong (CS-333: dòng Code) | Xong | Stable | Tự tính tứ phân vị; dưới 5 mẫu hiện điểm thật |
 | 7 | Meter | [17072:2931](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17072-2931) | registry/healing/ui/meter.tsx | Xong ([bảng](mapping/meter.md)) | Xong (CS-100: dòng Code) | Xong | Stable | Base UI Meter + cung SVG; zones là prop; thanh ngang chưa làm; trang so https://claude.ai/artifact/5QhwDw8TZ8oPHYEvQ5NZ74 |
-| 7 | Candlestick chart | [17073:3229](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17073-3229) | registry/healing/ui/candlestick-chart.tsx | Chưa | Chưa | Chưa | Planned |  |
-| 7 | Sankey chart | [17074:2873](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17074-2873) | registry/healing/ui/sankey-chart.tsx | Chưa | Chưa | Chưa | Planned |  |
-| 7 | Map chart | [17076:2905](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17076-2905) | registry/healing/ui/map-chart.tsx | Chưa | Chưa | Chưa | Planned |  |
-| 7 | Activity gauge | [1078:155](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1078-155) | registry/healing/ui/activity-gauge.tsx | Chưa | Chưa | Chưa | Planned |  |
-| 7 | Radar chart | [1084:7362](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1084-7362) | registry/healing/ui/radar-chart.tsx | Chưa | Chưa | Chưa | Planned |  |
-| 7 | Chart marker | [8100:193259](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=8100-193259) | registry/healing/ui/chart.tsx | Có ([bảng](mapping/chart.md)) | Chưa | Có | Stable | trang docs Chart |
-| 7 | Legend item | [17045:2553](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17045-2553) | registry/healing/ui/chart.tsx | Có ([bảng](mapping/chart.md)) | Chưa | Có | Stable | trang docs Chart |
-| 7 | Chart legend | [17046:2652](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17046-2652) | registry/healing/ui/chart.tsx | Có ([bảng](mapping/chart.md)) | Chưa | Có | Stable | trang docs Chart |
+| 7 | Candlestick chart | [17073:3229](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17073-3229) | registry/healing/ui/candlestick-chart.tsx | Xong ([bảng](mapping/chart.md)) | Xong (CS-333: dòng Code) | Xong | Stable | upColor, downColor đổi màu theo thị trường |
+| 7 | Sankey chart | [17074:2873](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17074-2873) | registry/healing/ui/sankey-chart.tsx | Xong ([bảng](mapping/chart.md)) | Xong (CS-333: dòng Code) | Xong | Stable | Số cột, vị trí nút tính từ links |
+| 7 | Map chart | [17076:2905](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17076-2905) | registry/healing/ui/world-map-chart.tsx, registry/healing/ui/vietnam-map-chart.tsx | Xong ([bảng](mapping/chart.md)) | Xong (CS-333: dòng Code) | Xong | Stable | Một set thành hai component; thế giới xoay 11 độ, bỏ Nam Cực; chưa tô màu theo 34 tỉnh, thành |
+| 7 | Activity gauge | [1078:155](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1078-155) | registry/healing/ui/activity-gauge.tsx | Xong ([bảng](mapping/chart.md)) | Xong (CS-333: dòng Code) | Xong | Stable | Thêm max cho từng vòng, nhãn giữa |
+| 7 | Radar chart | [1084:7362](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1084-7362) | registry/healing/ui/radar-chart.tsx | Xong ([bảng](mapping/chart.md)) | Xong (CS-333: dòng Code) | Xong | Stable | Tên tiêu chí xuống dòng khi khung hẹp |
+| 7 | Chart marker | [8100:193259](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=8100-193259) | registry/healing/ui/chart.tsx | Xong ([bảng](mapping/chart.md)) | Xong (CS-333: dòng Code) | Xong | Stable | tooltip, cursor, activeDot |
+| 7 | Legend item | [17045:2553](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17045-2553) | registry/healing/ui/chart-base.tsx | Xong ([bảng](mapping/chart.md)) | Xong (CS-333: dòng Code) | Xong | Stable | Một phần tử của ChartLegendList |
+| 7 | Chart legend | [17046:2652](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17046-2652) | registry/healing/ui/chart-base.tsx | Xong ([bảng](mapping/chart.md)) | Xong (CS-333: dòng Code) | Xong | Stable | `ChartLegendList`; thêm swatch dashed |
 
 ### Trang Bar list ([17055:98](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17055-98))
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
-| 7 | Bar list | [17056:315](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17056-315) | registry/healing/ui/bar-list.tsx | Chưa | Chưa | Chưa | Planned |  |
-| 7 | Bar list row | [17056:448](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17056-448) | registry/healing/ui/bar-list-row.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Bar list | [17056:315](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17056-315) | registry/healing/ui/bar-list.tsx | Xong ([bảng](mapping/chart.md)) | Xong (CS-333: dòng Code) | Xong | Stable | Độ dài thanh tính từ value; hàng nhỏ nhất vẫn thấy thanh |
+| 7 | Bar list row | [17056:448](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17056-448) | registry/healing/ui/bar-list.tsx | Xong ([bảng](mapping/chart.md)) | Xong (CS-333: dòng Code) | Xong | Stable | Một phần tử của data |
 
 ### Trang Tracker ([17055:99](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17055-99))
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
-| 7 | Tracker | [17056:893](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17056-893) | registry/healing/ui/tracker.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Tracker | [17056:893](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17056-893) | registry/healing/ui/tracker.tsx | Xong ([bảng](mapping/chart.md)) | Xong (CS-333: dòng Code) | Xong | Stable | Khung hẹp bớt số ô (30, 60, 90) thay vì làm ô quá mảnh |
 
 ### Trang Metric ([185:279](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=185-279))
 
@@ -477,9 +477,9 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 |---|---|---|---|---|---|---|---|---|
 | 6 | Progress | [1085:57382](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1085-57382) | registry/healing/ui/progress.tsx | Xong ([bảng](mapping/progress.md)) | Xong (CS-066: dòng Code) | Xong | Stable | Đổi tên từ Progress bar (CS-031) ; shape bar, label của Figma là labelPosition; trang so MpL14YbPYsrjAsGE8Te5aq |
 | 6 | Progress (circle) | [1084:2717](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1084-2717) | registry/healing/ui/progress.tsx | Xong ([bảng](mapping/progress.md)) | Xong (CS-066: dòng Code; CS-118 cung nửa vòng) | Xong | Stable | Đổi tên từ Progress circle (CS-031) ; shape circle, half-circle; trang so DJDP5vkQoQYcTS9UmDbGnZ |
-| 7 | Category bar | [17055:85](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17055-85) | registry/healing/ui/category-bar.tsx | Chưa | Chưa | Chưa | Planned |  |
-| 7 | Bullet chart | [17066:92](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17066-92) | registry/healing/ui/bullet-chart.tsx | Chưa | Chưa | Chưa | Planned |  |
-| 7 | Delta bar | [17066:125](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17066-125) | registry/healing/ui/delta-bar.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Category bar | [17055:85](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17055-85) | registry/healing/ui/category-bar.tsx | Xong ([bảng](mapping/chart.md)) | Xong (CS-333: dòng Code) | Xong | Stable | Số ở ranh giới tự ẩn khi sát nhau |
+| 7 | Bullet chart | [17066:92](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17066-92) | registry/healing/ui/bullet-chart.tsx | Xong ([bảng](mapping/chart.md)) | Xong (CS-333: dòng Code) | Xong | Stable | role meter; vùng, mục tiêu tính từ dữ liệu |
+| 7 | Delta bar | [17066:125](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17066-125) | registry/healing/ui/delta-bar.tsx | Xong ([bảng](mapping/chart.md)) | Xong (CS-333: dòng Code) | Xong | Stable | trend, percent tính từ value và max |
 
 ### Trang Spinner ([1172:32](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1172-32)) (page đổi tên từ Loading indicator, CS-034)
 

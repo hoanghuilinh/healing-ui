@@ -6,7 +6,7 @@ export function AxisChartNotes() {
     <>
       <li>
         Vùng vẽ là một điểm dừng Tab: mũi tên trái, phải đưa tooltip qua từng
-        điểm.
+        điểm, Esc đóng tooltip.
       </li>
       <DataTableNote />
     </>

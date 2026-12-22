@@ -360,6 +360,8 @@ const SAMPLES: Record<string, { name: string; jsx: string }> = {
   calendar: { name: "Calendar", jsx: '<Calendar mode="single" />' },
   marker: { name: "Marker", jsx: "<Marker>Hôm nay</Marker>" },
   "chart-labels": { name: "CHART_LABELS_VI", jsx: "<p>{CHART_LABELS_VI.total}</p>" },
+  "chart-base": { name: "ChartDataTable", jsx: '<ChartDataTable caption="A" columns={["Tháng", "A"]} rows={[["T1", "1"]]} />' },
+  "chart-marks": { name: "ChartMarks", jsx: '<ChartMarks label="A" marks={[{ id: "a", heading: "A" }]}><span data-mark="a">A</span></ChartMarks>' },
   "area-chart": { name: "AreaChart", jsx: '<AreaChart data={[{ m: "T1", a: 1 }, { m: "T2", a: 2 }]} index="m" config={{ a: { label: "A" } }} label="A tăng" />' },
   "line-chart": { name: "LineChart", jsx: '<LineChart data={[{ m: "T1", a: 1 }, { m: "T2", a: 2 }]} index="m" config={{ a: { label: "A" } }} label="A tăng" />' },
   "bar-chart": { name: "BarChart", jsx: '<BarChart data={[{ m: "T1", a: 1 }, { m: "T2", a: 2 }]} index="m" config={{ a: { label: "A" } }} label="A tăng" />' },
@@ -530,9 +532,11 @@ try {
     `${lines.join("\n")}\n\n${extra.join("\n")}\n\nexport default function Page() {\n  return (\n    <main>\n${body.join("\n")}\n    </main>\n  )\n}\n`
   )
   await run("pnpm", ["build"], app)
-  if (missing.length)
+  // Khung trục của area, line, bar…: chỉ dùng bên trong các biểu đồ đó, đã dựng cùng chúng.
+  const remind = missing.filter((name) => name !== "cartesian-frame")
+  if (remind.length)
     console.warn(
-      `registry-smoke: chưa có mẫu render cho ${missing.join(", ")} (thêm vào SAMPLES)`
+      `registry-smoke: chưa có mẫu render cho ${remind.join(", ")} (thêm vào SAMPLES)`
     )
   console.log(
     `registry-smoke: đạt, cài và build ${[...ui, ...blocks].map((i) => i.name).join(", ")}`

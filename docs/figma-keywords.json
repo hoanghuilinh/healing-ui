@@ -1,26 +1,7 @@
 {
-  "scannedAt": "2026-12-13T12:13:59.999Z",
+  "scannedAt": "2026-12-22T21:35:00.000Z",
   "note": "Dòng \"Từ khoá:\" của từng set Figma, lấy từ kết quả pnpm figma:scan (khoá keywords). pnpm mapping:build so với mục 16 của docs/mapping/component-mapping.md. pending: lệch đã biết, chờ đợt CS ghi kèm (cảnh báo, không dừng); xoá khỏi pending sau đợt CS và quét lại. skip: component không có set riêng để gắn từ khoá.",
-  "pending": {
-    "Activity gauge": "CS-333",
-    "Bar list": "CS-333",
-    "Box plot": "CS-333",
-    "Bullet chart": "CS-333",
-    "Candlestick chart": "CS-333",
-    "Category bar": "CS-333",
-    "Chart card": "CS-333",
-    "Delta bar": "CS-333",
-    "Funnel chart": "CS-333",
-    "Heatmap": "CS-333",
-    "Histogram": "CS-333",
-    "Map chart": "CS-333",
-    "Radar chart": "CS-333",
-    "Sankey chart": "CS-333",
-    "Scatter chart": "CS-333",
-    "Tracker": "CS-333",
-    "Treemap": "CS-333",
-    "Waterfall chart": "CS-333"
-  },
+  "pending": {},
   "skip": {
     "Calendar": "không publish riêng, nằm trong Date picker",
     "Chart": "trang tổng quan của cụm Charts, không có set riêng"
@@ -290,11 +271,10 @@
       "id": "17062:3959",
       "name": "Chart card",
       "keywords": [
-        "biểu đồ",
-        "đồ thị",
-        "thống kê",
-        "dashboard",
-        "graph"
+        "thẻ biểu đồ",
+        "khung biểu đồ",
+        "thẻ dashboard",
+        "trạng thái tải biểu đồ"
       ]
     },
     {
@@ -1536,6 +1516,174 @@
         "login button",
         "oauth",
         "social login"
+      ]
+    },
+    {
+      "id": "17064:3378",
+      "name": "Scatter chart",
+      "keywords": [
+        "biểu đồ phân tán",
+        "tương quan",
+        "biểu đồ bong bóng"
+      ]
+    },
+    {
+      "id": "17065:3162",
+      "name": "Heatmap",
+      "keywords": [
+        "bản đồ nhiệt",
+        "giờ cao điểm",
+        "lịch hoạt động",
+        "theo giờ và ngày"
+      ]
+    },
+    {
+      "id": "17065:3240",
+      "name": "Funnel chart",
+      "keywords": [
+        "biểu đồ phễu",
+        "tỉ lệ chuyển đổi",
+        "conversion",
+        "bước rơi rụng"
+      ]
+    },
+    {
+      "id": "17070:3062",
+      "name": "Waterfall chart",
+      "keywords": [
+        "biểu đồ thác nước",
+        "lãi lỗ",
+        "tăng giảm từng khoản",
+        "dòng tiền"
+      ]
+    },
+    {
+      "id": "17072:2906",
+      "name": "Treemap",
+      "keywords": [
+        "bản đồ cây",
+        "cơ cấu",
+        "tỉ trọng nhiều mục",
+        "ngân sách theo mục"
+      ]
+    },
+    {
+      "id": "17070:3379",
+      "name": "Histogram",
+      "keywords": [
+        "biểu đồ tần suất",
+        "phân bố",
+        "phân phối",
+        "khoảng giá trị"
+      ]
+    },
+    {
+      "id": "17070:3706",
+      "name": "Box plot",
+      "keywords": [
+        "biểu đồ hộp",
+        "trung vị",
+        "tứ phân vị",
+        "ngoại lai"
+      ]
+    },
+    {
+      "id": "17073:3229",
+      "name": "Candlestick chart",
+      "keywords": [
+        "biểu đồ nến",
+        "giá cổ phiếu",
+        "chứng khoán",
+        "tỉ giá"
+      ]
+    },
+    {
+      "id": "17074:2873",
+      "name": "Sankey chart",
+      "keywords": [
+        "dòng chảy",
+        "luồng truy cập",
+        "dòng tiền",
+        "hành trình người dùng"
+      ]
+    },
+    {
+      "id": "17076:2905",
+      "name": "Map chart",
+      "keywords": [
+        "bản đồ",
+        "theo quốc gia",
+        "theo tỉnh thành",
+        "vị trí khách hàng"
+      ]
+    },
+    {
+      "id": "1078:155",
+      "name": "Activity gauge",
+      "keywords": [
+        "vòng tiến độ",
+        "vòng hoạt động",
+        "mục tiêu ngày",
+        "activity rings"
+      ]
+    },
+    {
+      "id": "1084:7362",
+      "name": "Radar chart",
+      "keywords": [
+        "biểu đồ mạng nhện",
+        "so nhiều tiêu chí",
+        "đánh giá kỹ năng"
+      ]
+    },
+    {
+      "id": "17056:315",
+      "name": "Bar list",
+      "keywords": [
+        "danh sách xếp hạng",
+        "trang xem nhiều nhất",
+        "nguồn truy cập",
+        "top sources"
+      ]
+    },
+    {
+      "id": "17056:893",
+      "name": "Tracker",
+      "keywords": [
+        "uptime",
+        "lịch sử trạng thái",
+        "chấm công",
+        "lịch sử deploy"
+      ]
+    },
+    {
+      "id": "17055:85",
+      "name": "Category bar",
+      "keywords": [
+        "thanh phân đoạn",
+        "phân bổ ngân sách",
+        "dung lượng lưu trữ",
+        "thang điểm"
+      ]
+    },
+    {
+      "id": "17066:92",
+      "name": "Bullet chart",
+      "keywords": [
+        "so với mục tiêu",
+        "thực tế và kế hoạch",
+        "vùng đánh giá",
+        "target"
+      ]
+    },
+    {
+      "id": "17066:125",
+      "name": "Delta bar",
+      "keywords": [
+        "mức tăng giảm",
+        "chênh lệch",
+        "so với kỳ trước",
+        "lệch so với mục tiêu"
       ]
     }
   ]

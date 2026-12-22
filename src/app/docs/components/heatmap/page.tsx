@@ -152,9 +152,6 @@ export default function HeatmapPage() {
             Một set trong Figma (type matrix, calendar), hai component trong
             code vì dữ liệu khác hình.
           </li>
-          <li>
-            Nhãn tháng của lịch nằm đúng cột tuần có ngày 1; Figma chia đều.
-          </li>
           <ChartStateNote />
         </>
       }

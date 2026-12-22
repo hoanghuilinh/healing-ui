@@ -69,6 +69,11 @@ test("heatmap: rê chuột, ô không có số liệu, chênh lệch hai màu", 
   await expect(spoken(map)).toBeEmpty()
   await page.mouse.move(0, 0)
   await expect(tooltip(page)).toHaveCount(0)
+  // Chỉ rê chuột, focus ở ngoài: Esc vẫn đóng.
+  await mark(map, "6-3").hover()
+  await expect(tooltip(page)).toBeVisible()
+  await page.keyboard.press("Escape")
+  await expect(tooltip(page)).toHaveCount(0)
 
   const change = chart(page, "heatmap", 1)
   const color = (id: string) =>

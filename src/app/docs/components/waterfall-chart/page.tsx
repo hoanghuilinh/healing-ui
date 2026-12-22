@@ -109,7 +109,6 @@ export default function WaterfallChartPage() {
       }
       figmaDiff={
         <>
-          <li>Cột tổng màu chart-1 ở cả biểu đồ và chú thích.</li>
           <li>
             Quá 12 khoản thì gộp khoản nhỏ vào Other: component không tự gộp vì
             không biết khoản nào quan trọng.

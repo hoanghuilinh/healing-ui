@@ -4,6 +4,8 @@ Kinh nghiệm rút ra khi làm Healing UI (Figma sang code), để phiên sau kh
 
 ## Figma (Plugin API qua MCP `use_figma`)
 
+- **Bản chụp Figma trong kho phải quét lại sau mỗi đợt thêm component (23/12/2026).** `docs/figma-doc-links.json` đứng ở 16/12 trong khi có thêm 23 link mới, nên `figma:links` không kiểm được các link đó. Quét bằng `scripts/figma/scan-all.js`, chia trang thành ba lệnh chạy cùng lúc (0 đến 60, 60 đến 108, còn lại) để không quá 60 giây; ghi lại đúng kiểu mỗi mục một dòng để diff dễ đọc.
+- **Hình minh hoạ biểu đồ trong Figma cũng có thể sai số.** 10 trên 17 set có chỗ hình không khớp số (Sankey mỗi cột một tỉ lệ, nhãn Histogram lệch mép cột, chú thích Waterfall khác màu cột). Dựng code theo số liệu, không chép hình; chỗ lệch thì ghi FB rồi sửa Figma.
 - Lệnh ghi trên set lớn (Badge 1.530 biến thể) hay quá 60 giây rồi bị huỷ, hoặc vẫn chạy ngầm và chặn lệnh sau: chia theo một trục (mỗi lần một type), đợi khoảng 1 phút rồi đọc lại bằng lệnh nhỏ (`findChild` một biến thể).
 - Sửa nhiều đợt thì lấy biến nguồn từ biến thể KHÔNG bị sửa trong đợt (ví dụ icon=false). Lấy từ biến thể đợt trước đã đổi sẽ gắn sai (CS-029: dáng soft bị gắn xs/xs, phát hiện nhờ đọc lại, chạy lại thì đúng).
 - Icon trong component là icon thư viện [HL] Icons (remote): đổi bằng `importComponentByKeyAsync(key)`; key tìm bằng `search_design_system`. Trang duyệt có `swap` trong spec.
@@ -33,6 +35,14 @@ Kinh nghiệm rút ra khi làm Healing UI (Figma sang code), để phiên sau kh
 - **Mọi lệnh sửa description phải giải mã trước khi gán, kể cả chỉ nối thêm một dòng.** CS-031 đến CS-038 nối dòng vào chuỗi getter (đã mã hoá) rồi gán lại: 88 description bị mã hoá thêm lớp, phát hiện ở lần quét A9 (CS-039). Mẫu bắt buộc: `const dec=s=>{let p;do{p=s;s=s.replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&amp;/g,"&")}while(s!==p);return s}`, rồi `n.description = dec(n.description) + "\n…"`. Sau mỗi đợt chạy `scripts/figma/scan-descriptions.js` (count phải 0) ngay trong đợt đó, không để đến lần quét sau.
 ## Code (Tailwind, Base UI, Next)
 
+- **Cụm Charts (23/12/2026), những chỗ dễ sai khi vẽ biểu đồ:**
+  - Recharts 3 vẽ theo lớp z-index, không theo thứ tự trong JSX: con trỏ ở lớp 200 nên nền hover đè lên hình tự vẽ. Hình tự vẽ (hộp, nến, đường nối) bọc trong `PlotLayer` của `cartesian-frame`.
+  - Không rải `{...sector}` hay `{...props}` của Recharts vào phần tử: dữ liệu của người dùng lẫn trong đó, có khoá `key` thì React báo lỗi. Chỉ truyền thuộc tính cần.
+  - Nét không đổi khi SVG co giãn: `vectorEffect` phải là thuộc tính trên chính hình; đặt bằng class thì không áp cho hình dùng qua `<use>`. Ghép nhiều path thành một thì `m` đầu mỗi path phải đổi thành `M` toạ độ tuyệt đối.
+  - Prop hỏng âm thầm: `highlight` của Bar chart, Combo chart không làm mờ gì từ lúc phát hành vì không có demo và test nào dùng. Mỗi prop phải có một demo hoặc một test chạm tới.
+  - Chữ trong biểu đồ (Total, No data, Target) gom một bộ (`chart-labels`) thay vì mỗi component một prop: dịch một lần, dùng cho mọi loại.
+  - Esc đóng tooltip phải nghe ở `window`, không nghe trên khung biểu đồ: người rê chuột không có focus trong biểu đồ (WCAG 1.4.13). Nghe ở pha capture và `stopPropagation` để Dialog bên ngoài không đóng theo.
+- **Tên của nút có chữ trang trí (23/12/2026).** Nút đặt tên bằng `aria-label`, `aria-labelledby` mà bên trong có chữ `aria-hidden` (chữ viết tắt của Avatar) thì axe báo `label-content-name-mismatch`: chữ nhìn thấy không nằm trong tên. Để nút lấy tên từ nội dung, phần nhãn thêm bằng `<span className="sr-only">`.
 - Sửa file bằng Python `str.replace` thay mọi chỗ trùng: chuỗi import trong khối code mẫu (CODE) cũng bị sửa. Dùng `count==1` trước khi thay, hoặc thay với tham số 1.
 - Trang foundations đọc thẳng file token lúc build (`src/lib/css-tokens.ts`, server component, `node:fs`) để khỏi khai báo tay; thanh mẫu dài đặt `absolute` trong ô có `overflow-hidden` để không đẩy rộng bảng.
 
@@ -80,6 +90,9 @@ Kinh nghiệm rút ra khi làm Healing UI (Figma sang code), để phiên sau kh
 - **`has-disabled:` bắt cả phần tử con bị tắt (17/12/2026, Native select).** Khung bọc `<select>` có `has-disabled:opacity-50` thì option gợi ý `disabled` bên trong cũng khớp, cả ô mờ 50% và axe báo tương phản 1,96:1. Ghi rõ phần tử: `has-[select:disabled]:`.
 
 ## Kiểm thử, so ảnh
+- **Câu chữ trong tài liệu và thẻ mẫu cũng phải kiểm như code (23/12/2026).** Khi viết test cho cụm Charts lộ ra: thẻ ghi "90 ngày" nhưng điện thoại chỉ vẽ 30 ô, "màu càng đậm" sai ở chế độ tối vì thang màu đảo chiều, số trung bình ghi tay không khớp dữ liệu. Số trong chữ thì tính từ dữ liệu; câu mô tả hình thì đọc lại ở khung hẹp, khung rộng và chế độ tối.
+- **Đổi component dùng chung thì tìm mọi test đọc chữ của nó.** Avatar 2xs bớt một chữ làm đỏ test của Combobox (đọc cả chữ trong avatar). Trước khi chạy cả bộ: `grep` tên component và chữ mẫu trong `tests/`.
+- **Lỗi hydration ngay sau khi sửa file ở `next dev` có thể là module cũ.** Tải lại trang hoặc khởi động lại server dev rồi mới kết luận.
 - **Thuộc tính aria của Base UI Field (`aria-labelledby`, `aria-describedby`) gắn sau hydrate.** Test đọc ngay sau `goto` thấy rỗng; chờ `waitForLoadState("networkidle")` trước.
 - **`pkill -f "next start -p 3100"` có thể không khớp** vì tiến trình đổi tên thành `next-server`. Tìm PID (`ps aux | grep next-server`) rồi `kill <PID>` trước khi chạy test sau khi build lại.
 - **CI chỉ chạy file test có tên trong script (22/12/2026).** `test:a11y` liệt kê từng file, nên 105 trên 119 file test (kể cả `field-responsive.spec.ts` viết để chặn lỗi `sm:`) chưa từng chạy trên CI mà không ai biết. Sửa: project `behavior` gom mọi file trừ visual, shots. Test chỉ có ích khi CI chạy nó: thêm file test mới thì xem log CI có tên file đó.
@@ -125,6 +138,7 @@ Kinh nghiệm rút ra khi làm Healing UI (Figma sang code), để phiên sau kh
 
 ## GitHub, quyền, phiên cloud
 
+- **CI chậm thì chia job chạy song song trước khi bỏ bớt test (22/12/2026, #446).** Một job chạy tuần tự mất 33 phút; tách static, behavior (6 phần), visual, shots còn dưới 14 phút mà không bỏ test nào. Phần chạy lâu nhất quyết định tổng thời gian nên chia đều theo số phút, không theo số file.
 - **Proxy chặn GraphQL:** dùng REST (`gh api repos/...`); PR nháp sang ready: `POST .../pulls/<n>/ccr/ready_for_review`. Xoá nhánh remote, đổi Settings repo: Linh làm tay.
 - **`git fetch` có lúc không cập nhật `origin/main`.** Dùng refspec rõ: `git fetch origin +refs/heads/main:refs/remotes/origin/main`, rồi kiểm tra SHA bằng `gh api repos/.../commits/main`.
 - **Vercel Hobby hết 100 deploy/ngày: gộp PR xếp chồng.** Giới hạn chặn ngay lúc tạo deployment, trước `ignoreCommand`, nên commit chỉ đổi docs vẫn tốn lượt khi đã hết. Khi có chuỗi PR xếp chồng (#24, #25, #26): chờ PR trên cùng có Vercel xanh, đổi base của nó sang `main`, squash merge một lần, đóng các PR dưới kèm ghi chú "đã gộp vào #N". Một lượt deploy thay vì ba.

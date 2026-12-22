@@ -13,11 +13,12 @@ const oldLinks = []
 const links = [] // mọi link docs, lưu vào docs/figma-doc-links.json
 const keywords = [] // dòng "Từ khoá:" của từng set, lưu vào docs/figma-keywords.json (CI so với mục 16 bảng mapping)
 const KEYWORDS = /Từ khoá:\s*([^\n]+)/ // thường là một dòng riêng; vài set cũ (Tag input) viết giữa đoạn đầu
-const LINK = /healing-ui\.vercel\.app(\/docs[^\s"'<>)#?]*)/g
+const LINK = /healing-ui\.vercel\.app(\/[^\s"'<>)#?]*)/g // /docs/..., /blocks
 const checkLinks = (id, name, desc) => {
   if (typeof DOC_PATHS === "undefined") return
   for (const m of decode(decode(desc || "")).matchAll(LINK)) {
     const path = m[1].replace(/[.,;:]+$/, "").replace(/\/$/, "")
+    if (links.some((l) => l.id === id && l.path === path)) continue // một set nhắc một link nhiều lần (mỗi type một dòng Code)
     links.push({ id, name, path })
     if (!DOC_PATHS.includes(path)) oldLinks.push({ id, name, path })
   }

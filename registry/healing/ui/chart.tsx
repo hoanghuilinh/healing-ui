@@ -88,8 +88,37 @@ function ChartContainer({
   )
 }
 
-/** Recharts Tooltip. Nội dung đặt bằng content={<ChartTooltipContent />}. */
-const ChartTooltip = RechartsPrimitive.Tooltip
+/**
+ * Recharts Tooltip, thêm Esc để đóng (WCAG 1.4.13): sang điểm khác thì hiện lại.
+ * Nội dung đặt bằng content={<ChartTooltipContent />}.
+ */
+function ChartTooltip(
+  props: React.ComponentProps<typeof RechartsPrimitive.Tooltip>
+) {
+  const point: unknown = RechartsPrimitive.useActiveTooltipDataPoints()?.[0]
+  const [closed, setClosed] = React.useState<unknown>()
+  const hidden = closed !== undefined && closed === point
+  if (closed !== undefined && !hidden) setClosed(undefined)
+
+  React.useEffect(() => {
+    if (point === undefined || hidden) return
+    const close = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return
+      // Chỉ đóng tooltip, không đóng Dialog chứa biểu đồ.
+      event.stopPropagation()
+      setClosed(point)
+    }
+    window.addEventListener("keydown", close, true)
+    return () => window.removeEventListener("keydown", close, true)
+  }, [point, hidden])
+
+  return (
+    <RechartsPrimitive.Tooltip
+      {...props}
+      active={hidden ? false : props.active}
+    />
+  )
+}
 
 type TooltipItem = {
   dataKey?: unknown

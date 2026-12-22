@@ -3,7 +3,7 @@
 import * as React from "react"
 import { CalendarIcon, CircleCheckIcon, FlagIcon, TagIcon, UserIcon, PlusIcon } from "@healing-icons/react"
 
-import { Avatar } from "@/registry/healing/ui/avatar"
+import { Avatar, AvatarFallback } from "@/registry/healing/ui/avatar"
 import { Badge } from "@/registry/healing/ui/badge"
 import { ButtonUtility } from "@/registry/healing/ui/button-utility"
 import { Menu, MenuContent, MenuRadioGroup, MenuRadioItem, MenuTrigger } from "@/registry/healing/ui/menu"
@@ -53,7 +53,11 @@ export function TaskPropertiesDemo() {
       >
         <PropertyFieldValue>
           <Tag
-            avatar={<Avatar size="2xs" />}
+            avatar={
+              <Avatar size="2xs" color="blue">
+                <AvatarFallback>HL</AvatarFallback>
+              </Avatar>
+            }
           >
             Hoàng Linh
           </Tag>

@@ -122,8 +122,10 @@ function AvatarPlaceholder() {
 }
 
 function AvatarFallback({ className, children, ...props }: AvatarPrimitive.Fallback.Props) {
-  const { color } = React.useContext(AvatarContext)
+  const { color, size } = React.useContext(AvatarContext)
   const empty = children == null || children === ""
+  // Khung 16 px chỉ vừa một chữ, như Figma.
+  const initials = size === "2xs" && typeof children === "string" ? [...children.normalize()][0] : children
   return (
     <AvatarPrimitive.Fallback
       data-slot="avatar-fallback"
@@ -134,7 +136,7 @@ function AvatarFallback({ className, children, ...props }: AvatarPrimitive.Fallb
       )}
       {...props}
     >
-      {empty ? <AvatarPlaceholder /> : children}
+      {empty ? <AvatarPlaceholder /> : initials}
     </AvatarPrimitive.Fallback>
   )
 }

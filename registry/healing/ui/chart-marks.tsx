@@ -82,9 +82,17 @@ function ChartMarks({
       element.setAttribute("data-active", by === "key" ? "key" : "pointer")
     // Khung đổi cỡ thì hình đang trỏ có thể đã dời chỗ hoặc bị ẩn.
     const close = () => setActive(null)
+    // Esc đóng tooltip dù focus ở đâu (WCAG 1.4.13), không đóng Dialog chứa biểu đồ.
+    const escape = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return
+      event.stopPropagation()
+      close()
+    }
     window.addEventListener("resize", close)
+    window.addEventListener("keydown", escape, true)
     return () => {
       window.removeEventListener("resize", close)
+      window.removeEventListener("keydown", escape, true)
       for (const element of elements) element.removeAttribute("data-active")
     }
   }, [id, by])
@@ -131,11 +139,6 @@ function ChartMarks({
 
   const move = (event: React.KeyboardEvent) => {
     if (event.altKey || event.ctrlKey || event.metaKey) return
-    if (event.key === "Escape") {
-      // Chỉ đóng tooltip, không đóng Dialog chứa biểu đồ.
-      if (mark) event.stopPropagation()
-      return setActive(null)
-    }
     const by = {
       ArrowRight: step.right,
       ArrowLeft: -step.right,

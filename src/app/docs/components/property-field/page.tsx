@@ -11,7 +11,7 @@ import { PropertyField, PropertyFieldValue } from "@/registry/healing/ui/propert
 export const metadata: Metadata = { title: "Property field" }
 
 const FIELD_PROPS = [
-  ["label", "nhãn thuộc tính, nối với ô giá trị bằng aria-labelledby; cắt một dòng", ""],
+  ["label", "nhãn thuộc tính, cũng là phần đầu tên đọc của ô giá trị (Status In progress); cắt một dòng", ""],
   ["icon", "icon 20 fg-quaternary trước nhãn (trang trí, ẩn với trình đọc)", ""],
   ["action", "nút cuối cột nhãn: ButtonUtility size 3xs tertiary có tên (ví dụ Add assignee)", ""],
   ["children", "PropertyFieldValue hoặc PropertyFieldInput", ""],

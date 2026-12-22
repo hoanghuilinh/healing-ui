@@ -106,12 +106,8 @@ export default function HistogramPage() {
       figmaDiff={
         <>
           <li>
-            Nhãn trục X nằm ở mép khoảng, đúng vị trí của cận dưới; Figma vẽ
-            nhãn ở giữa cột.
-          </li>
-          <li>
-            Trung bình có nhãn kèm số; khoảng nhiều nhất và trung vị đọc được ở
-            bảng.
+            Trên hình chỉ đánh dấu trung bình; trung vị và khoảng nhiều nhất đọc
+            được ở bảng dữ liệu.
           </li>
           <ChartStateNote />
         </>

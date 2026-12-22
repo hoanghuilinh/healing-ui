@@ -23,6 +23,10 @@ test("avatar: kích thước theo size, rounded lùi lớp nền như Figma", as
     if (shape === "circle") expect(pad).toBe("0px")
     else if (INSET[size]) expect(pad).toBe(INSET[size])
   }
+  // 16 px chỉ vừa một chữ.
+  const letters = (size: string) => page.locator(`section[aria-labelledby="size"] [data-size="${size}"] [data-slot=avatar-fallback]`)
+  await expect(letters("2xs")).toHaveText(["H", "H"])
+  await expect(letters("xs")).toHaveText(["HL", "HL"])
 })
 
 test("avatar: ảnh lỗi hiện chữ viết tắt; fallback trống là hình người; ảnh tải được thì không có fallback", async ({ page }) => {

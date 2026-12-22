@@ -114,7 +114,6 @@ export default function CandlestickChartPage() {
       }
       figmaDiff={
         <>
-          <li>Thân nến tăng tô màu nền để bấc không lộ qua thân.</li>
           <li>
             Khối lượng giao dịch chưa có: đặt một Bar chart thấp ngay bên dưới,
             cùng yAxisWidth thì hai trục X thẳng nhau.

@@ -1,5 +1,6 @@
 "use client"
 
+import * as React from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 
@@ -8,12 +9,25 @@ import { cn } from "@/registry/healing/lib/utils"
 
 const ROW = "flex items-center justify-between gap-sm rounded-md px-md py-xs text-sm"
 
-// Sidebar docs: Get Started, Foundations, Components (A-Z từ bảng mapping), AI Elements.
+// Sidebar docs: Get Started, Foundations, Components (A-Z từ bảng mapping), Charts, AI Elements.
 // Component chưa có trang: hiện tên mờ kèm nhãn "Coming soon", không phải link (không viết docs tạm, A10).
 export function DocsNav() {
   const pathname = usePathname()
+  const nav = React.useRef<HTMLElement>(null)
+
+  // Mở thẳng một trang (ô tìm, link từ Figma): cuộn mục lục tới dòng đang mở. Dòng đã thấy sẵn thì đứng yên.
+  React.useEffect(() => {
+    const frame = nav.current?.parentElement
+    const link = nav.current?.querySelector("[aria-current=page]")
+    if (!frame || !link) return
+    const box = frame.getBoundingClientRect()
+    const row = link.getBoundingClientRect()
+    if (row.top < box.top || row.bottom > box.bottom)
+      frame.scrollTop += row.top - box.top - (box.height - row.height) / 2
+  }, [pathname])
+
   return (
-    <nav aria-label="Tài liệu" className="flex flex-col gap-xl">
+    <nav ref={nav} aria-label="Tài liệu" className="flex flex-col gap-xl">
       {DOCS_NAV.map((g) => (
         <div key={g.title} className="flex flex-col gap-xs">
           <h2 className="px-md text-xs font-semibold text-tertiary">
