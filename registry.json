@@ -86,9 +86,7 @@
       "type": "registry:lib",
       "title": "cn",
       "description": "Hàm cn biết tên token Healing (p-md, rounded-xl, text-sm).",
-      "dependencies": [
-        "cn"
-      ],
+      "dependencies": ["cn"],
       "files": [
         {
           "path": "registry/healing/lib/utils.ts",
@@ -105,13 +103,8 @@
       "type": "registry:ui",
       "title": "Label",
       "description": "Nhãn của trường và lựa chọn: 3 size, dấu * bắt buộc, chữ phụ, Badge, nền on-brand.",
-      "dependencies": [
-        "class-variance-authority"
-      ],
-      "registryDependencies": [
-        "@healing/utils",
-        "@healing/tokens"
-      ],
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": ["@healing/utils", "@healing/tokens"],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/label",
       "files": [
         {
@@ -125,14 +118,8 @@
       "type": "registry:ui",
       "title": "Link",
       "description": "Liên kết văn bản luôn gạch chân: size xs, sm, md; hierarchy color, gray, white; icon trước, sau; không có href thì là nút có hình Link; mở tab mới tự đọc thêm.",
-      "dependencies": [
-        "@base-ui/react",
-        "class-variance-authority"
-      ],
-      "registryDependencies": [
-        "@healing/utils",
-        "@healing/tokens"
-      ],
+      "dependencies": ["@base-ui/react", "class-variance-authority"],
+      "registryDependencies": ["@healing/utils", "@healing/tokens"],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/link",
       "files": [
         {
@@ -146,10 +133,7 @@
       "type": "registry:ui",
       "title": "Skip link",
       "description": "Liên kết bỏ qua điều hướng (WCAG 2.4.1): ẩn tới khi nhận focus, hiện góc trên trái, bấm thì chuyển focus vào nội dung chính.",
-      "registryDependencies": [
-        "@healing/utils",
-        "@healing/tokens"
-      ],
+      "registryDependencies": ["@healing/utils", "@healing/tokens"],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/skip-link",
       "files": [
         {
@@ -204,9 +188,7 @@
       "type": "registry:ui",
       "title": "Alert",
       "description": "Thông báo trong trang: intent neutral, information, error, warning, success; variant stroke, lighter; layout floating, full-width; icon theo intent, AlertActions, nút X; role alert hoặc status.",
-      "dependencies": [
-        "@healing-icons/react"
-      ],
+      "dependencies": ["@healing-icons/react"],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -226,10 +208,7 @@
       "type": "registry:ui",
       "title": "Alert dialog",
       "description": "Hộp thoại hỏi quyết định (role alertdialog, bấm ngoài không đóng): AlertDialogHeader type information, error, warning, success, icon-neutral (Featured icon); alignment horizontal, vertical; AlertDialogCancel, AlertDialogAction.",
-      "dependencies": [
-        "@base-ui/react",
-        "@healing-icons/react"
-      ],
+      "dependencies": ["@base-ui/react", "@healing-icons/react"],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -250,10 +229,7 @@
       "type": "registry:ui",
       "title": "Dialog",
       "description": "Hộp thoại giữa màn hình trên lớp phủ mờ: DialogContent size sm, md, lg, xl (384 đến 768), khung kính 4 px; DialogHeader alignment (left, center, inline), icon, onBack; DialogBody cuộn; DialogFooter nút canh phải, DialogFooterLeading bên trái; nút X là CloseButton.",
-      "dependencies": [
-        "@base-ui/react",
-        "@healing-icons/react"
-      ],
+      "dependencies": ["@base-ui/react", "@healing-icons/react"],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -273,10 +249,7 @@
       "type": "registry:ui",
       "title": "Popover",
       "description": "Lớp nổi gắn với nút mở: PopoverContent (side, align, arrow), PopoverHeader (tiêu đề, nút X), PopoverDescription, PopoverFooter, PopoverClose.",
-      "dependencies": [
-        "@base-ui/react",
-        "@healing-icons/react"
-      ],
+      "dependencies": ["@base-ui/react", "@healing-icons/react"],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -295,13 +268,8 @@
       "type": "registry:ui",
       "title": "Progress",
       "description": "Tiến độ xác định (Base UI Progress, role progressbar): shape bar, circle, half-circle; size; tone brand, neutral, success, warning, error; label và labelPosition right, top, bottom, top-floating, bottom-floating.",
-      "dependencies": [
-        "@base-ui/react"
-      ],
-      "registryDependencies": [
-        "@healing/utils",
-        "@healing/tokens"
-      ],
+      "dependencies": ["@base-ui/react"],
+      "registryDependencies": ["@healing/utils", "@healing/tokens"],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/progress",
       "files": [
         {
@@ -315,10 +283,7 @@
       "type": "registry:ui",
       "title": "Tooltip",
       "description": "Chú thích ngắn khi rê chuột hoặc focus: TooltipContent (variant neutral, stroke, overlay; arrow; description; shortcut), TooltipProvider, TooltipTrigger.",
-      "dependencies": [
-        "@base-ui/react",
-        "class-variance-authority"
-      ],
+      "dependencies": ["@base-ui/react", "class-variance-authority"],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -337,13 +302,8 @@
       "type": "registry:ui",
       "title": "Context menu",
       "description": "Menu chuột phải tại chỗ con trỏ: ContextMenu (size sm, md), ContextMenuTrigger, ContextMenuContent; phần con là bí danh của Menu (Item tone danger, CheckboxItem, RadioGroup, RadioItem, Group, Label, Separator, Shortcut, Sub).",
-      "dependencies": [
-        "@base-ui/react"
-      ],
-      "registryDependencies": [
-        "@healing/utils",
-        "@healing/menu"
-      ],
+      "dependencies": ["@base-ui/react"],
+      "registryDependencies": ["@healing/utils", "@healing/menu"],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/context-menu",
       "files": [
         {
@@ -357,14 +317,8 @@
       "type": "registry:ui",
       "title": "Menu",
       "description": "Danh sách hành động mở từ một nút: Menu (size sm, md), MenuTrigger, MenuContent, MenuItem (tone danger, description), MenuCheckboxItem, MenuRadioGroup, MenuRadioItem, MenuGroup, MenuLabel, MenuSeparator, MenuShortcut, MenuSub, MenuSubTrigger, MenuSubContent.",
-      "dependencies": [
-        "@base-ui/react",
-        "@healing-icons/react"
-      ],
-      "registryDependencies": [
-        "@healing/utils",
-        "@healing/tokens"
-      ],
+      "dependencies": ["@base-ui/react", "@healing-icons/react"],
+      "registryDependencies": ["@healing/utils", "@healing/tokens"],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/menu",
       "files": [
         {
@@ -383,10 +337,7 @@
         "@healing-icons/react",
         "class-variance-authority"
       ],
-      "registryDependencies": [
-        "@healing/utils",
-        "@healing/tokens"
-      ],
+      "registryDependencies": ["@healing/utils", "@healing/tokens"],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/select",
       "files": [
         {
@@ -400,13 +351,8 @@
       "type": "registry:ui",
       "title": "Segmented control",
       "description": "Chọn đúng một trong 2 đến 5 lựa chọn trên một rãnh (role radiogroup, mũi tên đổi lựa chọn): size xs, sm, md, lg; type default, overlay, overlay-light; mục có icon, chỉ icon, Count badge.",
-      "dependencies": [
-        "@base-ui/react"
-      ],
-      "registryDependencies": [
-        "@healing/utils",
-        "@healing/tokens"
-      ],
+      "dependencies": ["@base-ui/react"],
+      "registryDependencies": ["@healing/utils", "@healing/tokens"],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/segmented-control",
       "files": [
         {
@@ -420,10 +366,7 @@
       "type": "registry:ui",
       "title": "Radio group",
       "description": "Nhóm chọn đúng một: RadioGroup (orientation dọc, ngang, responsive; size sm, md; invalid, disabled cả nhóm) và RadioGroupItem (vòng 16, 20, 24 px).",
-      "dependencies": [
-        "@base-ui/react",
-        "class-variance-authority"
-      ],
+      "dependencies": ["@base-ui/react", "class-variance-authority"],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -442,10 +385,7 @@
       "type": "registry:ui",
       "title": "Spinner",
       "description": "Chỉ báo đang tải: 3 kiểu (line-simple, line-spinner, dot-circle), size inline và sm đến xl, nhãn tuỳ chọn.",
-      "registryDependencies": [
-        "@healing/utils",
-        "@healing/tokens"
-      ],
+      "registryDependencies": ["@healing/utils", "@healing/tokens"],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/spinner",
       "files": [
         {
@@ -482,14 +422,8 @@
       "type": "registry:ui",
       "title": "Input",
       "description": "Ô nhập một dòng: 4 size, viền và vòng focus theo Figma, lỗi qua aria-invalid hoặc Field, chỉ đọc, khoá.",
-      "dependencies": [
-        "@base-ui/react",
-        "class-variance-authority"
-      ],
-      "registryDependencies": [
-        "@healing/utils",
-        "@healing/tokens"
-      ],
+      "dependencies": ["@base-ui/react", "class-variance-authority"],
+      "registryDependencies": ["@healing/utils", "@healing/tokens"],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/input",
       "files": [
         {
@@ -503,14 +437,8 @@
       "type": "registry:ui",
       "title": "Switch",
       "description": "Công tắc bật tắt có hiệu lực ngay: size sm, md, lg (rãnh 36, 44, 52 px), variant default, ultra (ký hiệu I/O), glossy, icon trong núm; lỗi qua aria-invalid hoặc Field; nhãn đặt bằng Field ngang.",
-      "dependencies": [
-        "@base-ui/react",
-        "class-variance-authority"
-      ],
-      "registryDependencies": [
-        "@healing/utils",
-        "@healing/tokens"
-      ],
+      "dependencies": ["@base-ui/react", "class-variance-authority"],
+      "registryDependencies": ["@healing/utils", "@healing/tokens"],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/switch",
       "files": [
         {
@@ -524,10 +452,7 @@
       "type": "registry:ui",
       "title": "Tabs",
       "description": "Hàng tab chuyển nội dung cùng cấp (Base UI Tabs): type pill-brand, pill-gray, line, line-filled-brand, line-filled-gray, line-outline, track, track-compact; size sm, md, lg; fullWidth; orientation; TabsBadge, TabsSeparator.",
-      "dependencies": [
-        "@base-ui/react",
-        "@healing-icons/react"
-      ],
+      "dependencies": ["@base-ui/react", "@healing-icons/react"],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -547,14 +472,8 @@
       "type": "registry:ui",
       "title": "Avatar",
       "description": "Hình đại diện: ảnh, chữ viết tắt hoặc hình người; size 2xs đến 6xl, shape circle, rounded, 8 màu fallback; AvatarBadge cho trạng thái (online, offline, busy, away, notification) hoặc icon góc trên.",
-      "dependencies": [
-        "@base-ui/react",
-        "class-variance-authority"
-      ],
-      "registryDependencies": [
-        "@healing/utils",
-        "@healing/tokens"
-      ],
+      "dependencies": ["@base-ui/react", "class-variance-authority"],
+      "registryDependencies": ["@healing/utils", "@healing/tokens"],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/avatar",
       "files": [
         {
@@ -568,9 +487,7 @@
       "type": "registry:ui",
       "title": "Avatar group",
       "description": "Nhóm avatar chồng lên nhau: variant default (ô +N, nút thêm người) và compact (khung pill, số đếm); size sm, md, lg; danh sách ul cho trình đọc màn hình.",
-      "dependencies": [
-        "@healing-icons/react"
-      ],
+      "dependencies": ["@healing-icons/react"],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -590,10 +507,7 @@
       "type": "registry:ui",
       "title": "Description list",
       "description": "Cặp nhãn và giá trị chỉ để đọc (dl, dt, dd): layout horizontal, vertical, justified, grid; size sm, md; dòng tổng emphasis; nút hành động cạnh giá trị.",
-      "registryDependencies": [
-        "@healing/utils",
-        "@healing/tokens"
-      ],
+      "registryDependencies": ["@healing/utils", "@healing/tokens"],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/description-list",
       "files": [
         {
@@ -607,10 +521,7 @@
       "type": "registry:ui",
       "title": "Aspect ratio",
       "description": "Khung giữ tỉ lệ rộng, cao (CSS aspect-ratio) cho ảnh, video, iframe; bo 12 px như Figma hoặc không bo.",
-      "registryDependencies": [
-        "@healing/utils",
-        "@healing/tokens"
-      ],
+      "registryDependencies": ["@healing/utils", "@healing/tokens"],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/aspect-ratio",
       "files": [
         {
@@ -624,14 +535,8 @@
       "type": "registry:ui",
       "title": "Number input",
       "description": "Ô nhập số có nút tăng giảm (Base UI NumberField): controls horizontal, vertical; size xs đến lg như Input; min, max, step, định dạng tiền tệ, phần trăm.",
-      "dependencies": [
-        "@base-ui/react",
-        "@healing-icons/react"
-      ],
-      "registryDependencies": [
-        "@healing/utils",
-        "@healing/tokens"
-      ],
+      "dependencies": ["@base-ui/react", "@healing-icons/react"],
+      "registryDependencies": ["@healing/utils", "@healing/tokens"],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/number-input",
       "files": [
         {
@@ -645,13 +550,8 @@
       "type": "registry:ui",
       "title": "Scroll area",
       "description": "Vùng cuộn có thanh cuộn tự vẽ (Base UI ScrollArea): size sm, md, lg (rãnh 12, 16, 20), variant default, lighter, orientation vertical, horizontal, both; thanh kéo đạt 3:1.",
-      "dependencies": [
-        "@base-ui/react"
-      ],
-      "registryDependencies": [
-        "@healing/utils",
-        "@healing/tokens"
-      ],
+      "dependencies": ["@base-ui/react"],
+      "registryDependencies": ["@healing/utils", "@healing/tokens"],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/scroll-area",
       "files": [
         {
@@ -665,13 +565,8 @@
       "type": "registry:ui",
       "title": "Input OTP",
       "description": "Ô nhập mã xác thực mỗi ô một ký tự (Base UI OTPField): length 4, 6 (gạch giữa hai nhóm), size sm, md, lg, invalid; gõ tự sang ô kế, dán cả mã, autocomplete one-time-code.",
-      "dependencies": [
-        "@base-ui/react"
-      ],
-      "registryDependencies": [
-        "@healing/utils",
-        "@healing/tokens"
-      ],
+      "dependencies": ["@base-ui/react"],
+      "registryDependencies": ["@healing/utils", "@healing/tokens"],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/input-otp",
       "files": [
         {
@@ -690,10 +585,7 @@
         "@healing-icons/react",
         "class-variance-authority"
       ],
-      "registryDependencies": [
-        "@healing/utils",
-        "@healing/tokens"
-      ],
+      "registryDependencies": ["@healing/utils", "@healing/tokens"],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/native-select",
       "files": [
         {
@@ -707,10 +599,7 @@
       "type": "registry:ui",
       "title": "Code block",
       "description": "Khối mã nguồn có nút chép: CodeBlock (variant horizontal có số dòng, vertical; collapsible che mờ và nút Xem thêm; tô cú pháp nhẹ cho họ JavaScript), CodeBlockTabs (tab npm, pnpm hoặc từng tệp), CodeBlockCopyButton.",
-      "dependencies": [
-        "@base-ui/react",
-        "@healing-icons/react"
-      ],
+      "dependencies": ["@base-ui/react", "@healing-icons/react"],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -730,13 +619,8 @@
       "type": "registry:ui",
       "title": "Steps",
       "description": "Các bước của một quy trình: Steps (ol; layout horizontal, vertical, line, inline, minimal; indicator dot, number, icon; size sm, md; current), Step (title, description, status incomplete, complete, current, error; nội dung con). aria-current step và chữ ẩn theo trạng thái.",
-      "dependencies": [
-        "@healing-icons/react"
-      ],
-      "registryDependencies": [
-        "@healing/utils",
-        "@healing/tokens"
-      ],
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": ["@healing/utils", "@healing/tokens"],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/steps",
       "files": [
         {
@@ -750,9 +634,7 @@
       "type": "registry:ui",
       "title": "Table",
       "description": "Bảng tĩnh dùng thẻ table: Table (size xs, sm, md; rowStyle divider, striped; framed; khung cuộn ngang có tên), TableHeader, TableBody, TableFooter, TableRow (selected), TableHead (sort, onSort, icon), TableCell, TableCaption.",
-      "dependencies": [
-        "@healing-icons/react"
-      ],
+      "dependencies": ["@healing-icons/react"],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -772,14 +654,8 @@
       "type": "registry:ui",
       "title": "Command menu",
       "description": "Bảng lệnh (command palette, Cmd+K) trên Base UI Autocomplete: CommandMenu (items, lọc khi gõ), CommandMenuInput (shortcut), CommandMenuList, CommandMenuGroup (heading), CommandMenuCollection, CommandMenuItem (icon, description, stacked, shortcut), CommandMenuEmpty, CommandMenuSeparator, CommandMenuFooter, CommandMenuDialog (trigger, label).",
-      "dependencies": [
-        "@base-ui/react",
-        "@healing-icons/react"
-      ],
-      "registryDependencies": [
-        "@healing/utils",
-        "@healing/tokens"
-      ],
+      "dependencies": ["@base-ui/react", "@healing-icons/react"],
+      "registryDependencies": ["@healing/utils", "@healing/tokens"],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/command-menu",
       "files": [
         {
@@ -817,9 +693,7 @@
       "type": "registry:ui",
       "title": "Password input",
       "description": "Ô mật khẩu có nút mắt (PasswordInput, aria-pressed) và thước đo độ mạnh (PasswordStrength: 4 vạch, mức độ, điều kiện, aria-live); hàm getPasswordRules, getPasswordStrength.",
-      "dependencies": [
-        "@healing-icons/react"
-      ],
+      "dependencies": ["@healing-icons/react"],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -838,9 +712,7 @@
       "type": "registry:ui",
       "title": "File upload",
       "description": "Tải tệp lên: FileUploadDropzone (nút mở hộp chọn tệp, kéo thả; size sm, md; hint, invalid), FileUploadList, FileUploadItem (status uploading, complete, error; progress; type bar, fill; huỷ, xoá, thử lại), hàm formatFileSize.",
-      "dependencies": [
-        "@healing-icons/react"
-      ],
+      "dependencies": ["@healing-icons/react"],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -879,9 +751,7 @@
       "type": "registry:ui",
       "title": "Button utility",
       "description": "Nút icon nhỏ cho thanh công cụ, hàng bảng, trình soạn thảo: ButtonUtility (size 4xs, 3xs, 2xs, xs: 20 đến 32 px; hierarchy secondary, tertiary, elevated; accessibleLabel bắt buộc, tự có tooltip).",
-      "dependencies": [
-        "@base-ui/react"
-      ],
+      "dependencies": ["@base-ui/react"],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -905,10 +775,7 @@
         "@healing-icons/react",
         "class-variance-authority"
       ],
-      "registryDependencies": [
-        "@healing/utils",
-        "@healing/tokens"
-      ],
+      "registryDependencies": ["@healing/utils", "@healing/tokens"],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/navigation-menu",
       "files": [
         {
@@ -922,10 +789,7 @@
       "type": "registry:ui",
       "title": "Sidebar",
       "description": "Thanh điều hướng dọc của ứng dụng: SidebarProvider (Ctrl/⌘+B), Sidebar (variant flush, floating; collapsible icon: rail 68; mobile là Drawer), SidebarHeader, SidebarContent, SidebarFooter, SidebarGroup, SidebarGroupLabel, SidebarMenu, SidebarMenuButton (isActive, tooltip khi thu gọn), SidebarMenuBadge, SidebarMenuAction, SidebarMenuSub, SidebarTrigger, SidebarInset.",
-      "dependencies": [
-        "@base-ui/react",
-        "@healing-icons/react"
-      ],
+      "dependencies": ["@base-ui/react", "@healing-icons/react"],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -946,13 +810,8 @@
       "type": "registry:ui",
       "title": "Meter",
       "description": "Đồng hồ bán nguyệt đo một giá trị so với vùng ngưỡng hoặc mục tiêu (role meter): Meter (type zones, single; size xs, md, xl; zones, target, showMarker, showZoneLabels).",
-      "dependencies": [
-        "@base-ui/react"
-      ],
-      "registryDependencies": [
-        "@healing/utils",
-        "@healing/tokens"
-      ],
+      "dependencies": ["@base-ui/react"],
+      "registryDependencies": ["@healing/utils", "@healing/tokens"],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/meter",
       "files": [
         {
@@ -966,9 +825,7 @@
       "type": "registry:ui",
       "title": "Toolbar",
       "description": "Thanh công cụ role toolbar (một điểm Tab, phím mũi tên): Toolbar (variant plain, floating; orientation), ToolbarButton (icon, accessibleLabel, tooltip; pressed là nút bật tắt), ToolbarGroup, ToolbarSeparator, ToolbarLink.",
-      "dependencies": [
-        "@base-ui/react"
-      ],
+      "dependencies": ["@base-ui/react"],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -988,9 +845,7 @@
       "type": "registry:ui",
       "title": "Menubar",
       "description": "Thanh menu lệnh kiểu ứng dụng desktop (role menubar): Menubar (size sm, md), MenubarMenu, MenubarTrigger, MenubarContent; mục menu dùng chung Menu (MenubarItem, MenubarCheckboxItem, MenubarRadioItem, MenubarSub, MenubarShortcut).",
-      "dependencies": [
-        "@base-ui/react"
-      ],
+      "dependencies": ["@base-ui/react"],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -1009,13 +864,8 @@
       "type": "registry:ui",
       "title": "Hover card",
       "description": "Thẻ xem trước khi rê chuột hoặc focus vào liên kết (Base UI Preview Card): HoverCard, HoverCardTrigger (href, delay), HoverCardContent (side, align).",
-      "dependencies": [
-        "@base-ui/react"
-      ],
-      "registryDependencies": [
-        "@healing/utils",
-        "@healing/tokens"
-      ],
+      "dependencies": ["@base-ui/react"],
+      "registryDependencies": ["@healing/utils", "@healing/tokens"],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/hover-card",
       "files": [
         {
@@ -1052,13 +902,8 @@
       "type": "registry:ui",
       "title": "Metric",
       "description": "Một số liệu đứng riêng: Metric (nhãn, giá trị, đơn vị, icon, size xs đến xl, iconPlacement, surface) và MetricTrend (tăng, giảm: arrow, trend, outline, soft).",
-      "dependencies": [
-        "@healing-icons/react"
-      ],
-      "registryDependencies": [
-        "@healing/utils",
-        "@healing/tokens"
-      ],
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": ["@healing/utils", "@healing/tokens"],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/metric",
       "files": [
         {
@@ -1072,10 +917,7 @@
       "type": "registry:ui",
       "title": "Timeline",
       "description": "Dòng thời gian (ol): Timeline (orientation, size), TimelineItem (status default, complete, current, incomplete; badge, cột giờ), TimelineMarker (dot, current, incomplete, icon, avatar).",
-      "registryDependencies": [
-        "@healing/utils",
-        "@healing/tokens"
-      ],
+      "registryDependencies": ["@healing/utils", "@healing/tokens"],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/timeline",
       "files": [
         {
@@ -1089,13 +931,8 @@
       "type": "registry:ui",
       "title": "Tree view",
       "description": "Cây phân cấp theo W3C APG: TreeView (role tree; size, selectionMode single, multiple, none; expanded, selected) và TreeViewItem lồng nhau (treeitem; icon, trailing, disabled). Đủ phím, roving tabindex.",
-      "dependencies": [
-        "@healing-icons/react"
-      ],
-      "registryDependencies": [
-        "@healing/utils",
-        "@healing/tokens"
-      ],
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": ["@healing/utils", "@healing/tokens"],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/tree-view",
       "files": [
         {
@@ -1109,9 +946,7 @@
       "type": "registry:ui",
       "title": "Tag input",
       "description": "Ô nhập nhiều giá trị dạng thẻ: Enter hoặc dấu phẩy để thêm, dán danh sách, Backspace xoá thẻ cuối, validate, aria-live. size xs đến lg, variant inner, outer.",
-      "dependencies": [
-        "@base-ui/react"
-      ],
+      "dependencies": ["@base-ui/react"],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -1130,10 +965,7 @@
       "type": "registry:ui",
       "title": "Resizable",
       "description": "Các vùng đổi kích thước được theo W3C APG Window splitter (không thêm thư viện): ResizablePanelGroup (direction), ResizablePanel (defaultSize, minSize, maxSize, collapsible), ResizableHandle (role separator, kéo, phím).",
-      "registryDependencies": [
-        "@healing/utils",
-        "@healing/tokens"
-      ],
+      "registryDependencies": ["@healing/utils", "@healing/tokens"],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/resizable",
       "files": [
         {
@@ -1147,9 +979,7 @@
       "type": "registry:ui",
       "title": "Tour",
       "description": "Chuỗi khung gợi ý neo vào phần tử trên trang (Base UI Popover): steps { target, title, description, image, side }, Next, Back, Skip, Done, focus về phần tử đích khi kết thúc.",
-      "dependencies": [
-        "@base-ui/react"
-      ],
+      "dependencies": ["@base-ui/react"],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -1169,13 +999,8 @@
       "type": "registry:ui",
       "title": "Carousel",
       "description": "Trình chiếu slide lướt ngang bằng CSS scroll-snap (không Embla): Carousel (size, loop, setApi), CarouselContent, CarouselItem, CarouselPrevious, CarouselNext, CarouselIndicators (dot, line, framed); theo W3C APG Carousel.",
-      "dependencies": [
-        "@healing-icons/react"
-      ],
-      "registryDependencies": [
-        "@healing/utils",
-        "@healing/tokens"
-      ],
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": ["@healing/utils", "@healing/tokens"],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/carousel",
       "files": [
         {
@@ -1189,10 +1014,7 @@
       "type": "registry:ui",
       "title": "Time picker",
       "description": "Ô chọn giờ cùng hình Select, menu cột Hours, Minutes, Period (Base UI Popover, mỗi cột là listbox): value \"HH:mm\", format 12h · 24h, minuteStep, size xs · sm · md, invalid, readOnly.",
-      "dependencies": [
-        "@base-ui/react",
-        "@healing-icons/react"
-      ],
+      "dependencies": ["@base-ui/react", "@healing-icons/react"],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -1211,14 +1033,8 @@
       "type": "registry:ui",
       "title": "Color picker",
       "description": "Bảng chọn màu tự dựng (không thêm thư viện): vùng màu là slider 2 chiều, thanh hue, độ trong, ô HEX và %, nút hút màu (EyeDropper), màu đã lưu là radio group; ColorSwatch.",
-      "dependencies": [
-        "@base-ui/react",
-        "@healing-icons/react"
-      ],
-      "registryDependencies": [
-        "@healing/utils",
-        "@healing/tokens"
-      ],
+      "dependencies": ["@base-ui/react", "@healing-icons/react"],
+      "registryDependencies": ["@healing/utils", "@healing/tokens"],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/color-picker",
       "files": [
         {
@@ -1236,9 +1052,7 @@
       "type": "registry:ui",
       "title": "Color input",
       "description": "Ô nhập màu: Input group có ô màu mở Color picker (Base UI Popover) và ô mã hex; size xs đến lg, invalid, onValidityChange, readOnly.",
-      "dependencies": [
-        "@base-ui/react"
-      ],
+      "dependencies": ["@base-ui/react"],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -1258,10 +1072,7 @@
       "type": "registry:ui",
       "title": "Toggle",
       "description": "Nút giữ trạng thái nhấn (aria-pressed): size xs, sm, md, lg như Button; bật nền bg-active; chỉ có icon thì nút vuông, accessibleLabel và tooltip; iconLeading, iconTrailing.",
-      "dependencies": [
-        "@base-ui/react",
-        "class-variance-authority"
-      ],
+      "dependencies": ["@base-ui/react", "class-variance-authority"],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -1281,13 +1092,8 @@
       "type": "registry:ui",
       "title": "Toggle group",
       "description": "Nhóm Toggle sát nhau (khe 4 px): size xs, sm, md, lg cho cả nhóm; multiple để bật nhiều nút; mũi tên di chuyển giữa các nút.",
-      "dependencies": [
-        "@base-ui/react"
-      ],
-      "registryDependencies": [
-        "@healing/utils",
-        "@healing/toggle"
-      ],
+      "dependencies": ["@base-ui/react"],
+      "registryDependencies": ["@healing/utils", "@healing/toggle"],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/toggle-group",
       "files": [
         {
@@ -1306,10 +1112,7 @@
         "@healing-icons/react",
         "class-variance-authority"
       ],
-      "registryDependencies": [
-        "@healing/utils",
-        "@healing/tokens"
-      ],
+      "registryDependencies": ["@healing/utils", "@healing/tokens"],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/checkbox",
       "files": [
         {
@@ -1323,10 +1126,7 @@
       "type": "registry:ui",
       "title": "Checkbox group",
       "description": "Nhóm ô chọn nhiều giữ giá trị mảng: orientation (dọc, ngang, responsive), size sm, md, invalid, disabled cả nhóm, ô Chọn tất cả (allValues, Checkbox parent).",
-      "dependencies": [
-        "@base-ui/react",
-        "class-variance-authority"
-      ],
+      "dependencies": ["@base-ui/react", "class-variance-authority"],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -1371,14 +1171,8 @@
       "type": "registry:ui",
       "title": "Textarea",
       "description": "Ô nhập nhiều dòng: 3 size, cao dần theo chữ, kéo dọc; viền, focus, lỗi, chỉ đọc, khoá như Input; tự nối với Field.",
-      "dependencies": [
-        "@base-ui/react",
-        "class-variance-authority"
-      ],
-      "registryDependencies": [
-        "@healing/utils",
-        "@healing/tokens"
-      ],
+      "dependencies": ["@base-ui/react", "class-variance-authority"],
+      "registryDependencies": ["@healing/utils", "@healing/tokens"],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/textarea",
       "files": [
         {
@@ -1392,14 +1186,8 @@
       "type": "registry:ui",
       "title": "Kbd",
       "description": "Phím và tổ hợp phím: Kbd (size sm, md; mod tự hiện ⌘ trên máy Apple, Ctrl ở máy khác; ký hiệu phím có tên đọc), KbdGroup.",
-      "dependencies": [
-        "@healing-icons/react",
-        "class-variance-authority"
-      ],
-      "registryDependencies": [
-        "@healing/utils",
-        "@healing/tokens"
-      ],
+      "dependencies": ["@healing-icons/react", "class-variance-authority"],
+      "registryDependencies": ["@healing/utils", "@healing/tokens"],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/kbd",
       "files": [
         {
@@ -1413,13 +1201,8 @@
       "type": "registry:ui",
       "title": "Separator",
       "description": "Đường phân cách ngang, dọc, 4 tone; có children thì thành đường có chữ hoặc nút ở giữa (gộp Divider).",
-      "dependencies": [
-        "@base-ui/react"
-      ],
-      "registryDependencies": [
-        "@healing/utils",
-        "@healing/tokens"
-      ],
+      "dependencies": ["@base-ui/react"],
+      "registryDependencies": ["@healing/utils", "@healing/tokens"],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/separator",
       "files": [
         {
@@ -1433,10 +1216,7 @@
       "type": "registry:ui",
       "title": "Skeleton",
       "description": "Khối giữ chỗ khi đang tải: Skeleton (shape line, circle, square, pill, rectangle; size sm, md, lg) và SkeletonText (lines, size xs đến xl theo line-height). aria-hidden, dừng nhấp nháy khi giảm chuyển động.",
-      "registryDependencies": [
-        "@healing/utils",
-        "@healing/tokens"
-      ],
+      "registryDependencies": ["@healing/utils", "@healing/tokens"],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/skeleton",
       "files": [
         {
@@ -1450,13 +1230,8 @@
       "type": "registry:ui",
       "title": "Collapsible",
       "description": "Mở, đóng một vùng nội dung (APG Disclosure, Base UI Collapsible): Collapsible, CollapsibleTrigger, CollapsibleContent trượt chiều cao, tắt khi giảm chuyển động.",
-      "dependencies": [
-        "@base-ui/react"
-      ],
-      "registryDependencies": [
-        "@healing/utils",
-        "@healing/tokens"
-      ],
+      "dependencies": ["@base-ui/react"],
+      "registryDependencies": ["@healing/utils", "@healing/tokens"],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/collapsible",
       "files": [
         {
@@ -1470,14 +1245,8 @@
       "type": "registry:ui",
       "title": "Accordion",
       "description": "Nhóm mục mở, đóng (Base UI Accordion, APG Accordion): type divider, card, filled; size sm, md, lg; AccordionTrigger có icon đầu và headingLevel; nội dung trượt chiều cao.",
-      "dependencies": [
-        "@base-ui/react",
-        "@healing-icons/react"
-      ],
-      "registryDependencies": [
-        "@healing/utils",
-        "@healing/tokens"
-      ],
+      "dependencies": ["@base-ui/react", "@healing-icons/react"],
+      "registryDependencies": ["@healing/utils", "@healing/tokens"],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/accordion",
       "files": [
         {
@@ -1491,10 +1260,7 @@
       "type": "registry:ui",
       "title": "Card",
       "description": "Khung thẻ: variant outline, elevated, filled, plain, tinted, brand; size xs đến lg; selected, interactive; CardHeader (divider), CardHeading, CardTitle, CardDescription, CardAction, CardContent, CardFooter.",
-      "registryDependencies": [
-        "@healing/utils",
-        "@healing/tokens"
-      ],
+      "registryDependencies": ["@healing/utils", "@healing/tokens"],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/card",
       "files": [
         {
@@ -1508,10 +1274,7 @@
       "type": "registry:ui",
       "title": "Slider",
       "description": "Thanh trượt một giá trị hoặc khoảng (hai núm): size sm, md; tone brand, neutral, overlay; thumbStyle ring, dot; valueLabel bottom, top-floating; ticks.",
-      "registryDependencies": [
-        "@healing/utils",
-        "@healing/tokens"
-      ],
+      "registryDependencies": ["@healing/utils", "@healing/tokens"],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/slider",
       "files": [
         {
@@ -1519,22 +1282,15 @@
           "type": "registry:ui"
         }
       ],
-      "dependencies": [
-        "@base-ui/react"
-      ]
+      "dependencies": ["@base-ui/react"]
     },
     {
       "name": "slider-field",
       "type": "registry:ui",
       "title": "Slider field",
       "description": "Ô nhập số dạng thanh trượt: thanh tô theo giá trị, nhãn trái, số phải; kéo cả ô hoặc bấm vào số để gõ (size xs, sm, md, lg; tone neutral, brand).",
-      "dependencies": [
-        "@base-ui/react"
-      ],
-      "registryDependencies": [
-        "@healing/utils",
-        "@healing/tokens"
-      ],
+      "dependencies": ["@base-ui/react"],
+      "registryDependencies": ["@healing/utils", "@healing/tokens"],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/slider-field",
       "files": [
         {
@@ -1548,9 +1304,7 @@
       "type": "registry:block",
       "title": "Dashboard 01",
       "description": "Bảng điều khiển theo Figma Dashboard page (overview, chưa có biểu đồ): thẻ số liệu, bảng hoá đơn; dùng khung app-shell-01.",
-      "dependencies": [
-        "@healing-icons/react"
-      ],
+      "dependencies": ["@healing-icons/react"],
       "registryDependencies": [
         "@healing/tokens",
         "@healing/utils",
@@ -1652,9 +1406,7 @@
       "type": "registry:block",
       "title": "Settings 01",
       "description": "Trang cài đặt theo Figma Settings page (profile, notifications, integrations, billing, security): Tabs dọc, ảnh, họ tên, vùng, giới thiệu, Switch, Checkbox, Radio, Switch card app kết nối, thẻ gói giá, thẻ thanh toán, lịch sử hoá đơn, đổi mật khẩu, phiên đăng nhập; dùng khung app-shell-01.",
-      "dependencies": [
-        "@healing-icons/react"
-      ],
+      "dependencies": ["@healing-icons/react"],
       "registryDependencies": [
         "@healing/tokens",
         "@healing/utils",
@@ -1740,9 +1492,7 @@
       "type": "registry:block",
       "title": "App shell 01",
       "description": "Khung ứng dụng theo Figma App shell (flush, top bar): Sidebar, App header, Page header, nội dung.",
-      "dependencies": [
-        "@healing-icons/react"
-      ],
+      "dependencies": ["@healing-icons/react"],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -1785,9 +1535,7 @@
       "type": "registry:block",
       "title": "404 02",
       "description": "Trang 404 theo Figma 404 section (simple-02): Badge, Go back, Go home, ba link gợi ý.",
-      "dependencies": [
-        "@healing-icons/react"
-      ],
+      "dependencies": ["@healing-icons/react"],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -1813,9 +1561,7 @@
       "type": "registry:block",
       "title": "404 01",
       "description": "Trang 404 theo Figma 404 section (simple-01): nhãn, tiêu đề, mô tả, Go back, Take me home.",
-      "dependencies": [
-        "@healing-icons/react"
-      ],
+      "dependencies": ["@healing-icons/react"],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -1839,9 +1585,7 @@
       "type": "registry:block",
       "title": "Log in 04",
       "description": "Trang đăng nhập theo Figma Log in page (simple-social-logins): Continue with email, OR, Google, GitHub, Facebook, Apple.",
-      "dependencies": [
-        "@healing-icons/react"
-      ],
+      "dependencies": ["@healing-icons/react"],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -1876,9 +1620,7 @@
       "type": "registry:block",
       "title": "Log in 03",
       "description": "Trang đăng nhập theo Figma Log in page (card-combined): đầu trang và form chung một card, mobile bỏ card.",
-      "dependencies": [
-        "@healing-icons/react"
-      ],
+      "dependencies": ["@healing-icons/react"],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -1908,9 +1650,7 @@
       "type": "registry:block",
       "title": "Log in 02",
       "description": "Trang đăng nhập theo Figma Log in page (card-separated): form trong card tách khỏi đầu trang.",
-      "dependencies": [
-        "@healing-icons/react"
-      ],
+      "dependencies": ["@healing-icons/react"],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -1940,9 +1680,7 @@
       "type": "registry:block",
       "title": "Sign up 01",
       "description": "Trang đăng ký theo Figma Sign up page (simple): tên, email, mật khẩu có điều kiện, Google, GitHub; dùng chung form với log-in-01.",
-      "dependencies": [
-        "@healing-icons/react"
-      ],
+      "dependencies": ["@healing-icons/react"],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -1974,9 +1712,7 @@
       "type": "registry:block",
       "title": "Email verification 01",
       "description": "Luồng xác minh email theo Figma Email verification page: kiểm tra hộp thư, nhập mã 4 số, đã xác minh.",
-      "dependencies": [
-        "@healing-icons/react"
-      ],
+      "dependencies": ["@healing-icons/react"],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -2004,9 +1740,7 @@
       "type": "registry:block",
       "title": "Forgot password 01",
       "description": "Luồng quên mật khẩu theo Figma Forgot password page: nhập email, kiểm tra hộp thư, đặt mật khẩu mới có điều kiện, thành công.",
-      "dependencies": [
-        "@healing-icons/react"
-      ],
+      "dependencies": ["@healing-icons/react"],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -2036,9 +1770,7 @@
       "type": "registry:block",
       "title": "Log in 01",
       "description": "Trang đăng nhập theo Figma Log in page (simple): logo, tab Sign up và Log in, email, mật khẩu, ghi nhớ, quên mật khẩu, Google, GitHub.",
-      "dependencies": [
-        "@healing-icons/react"
-      ],
+      "dependencies": ["@healing-icons/react"],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -2070,10 +1802,7 @@
       "type": "registry:ui",
       "title": "Color picker popover",
       "description": "Nút mở bảng chọn màu dạng thả xuống theo Figma Color picker dropdown: trigger swatch-sm, swatch-md, button, link, select; Base UI Popover chứa ColorPicker.",
-      "dependencies": [
-        "@base-ui/react",
-        "@healing-icons/react"
-      ],
+      "dependencies": ["@base-ui/react", "@healing-icons/react"],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -2092,9 +1821,7 @@
       "type": "registry:ui",
       "title": "Attachment",
       "description": "Tệp đính kèm theo Figma Prompt attachment: Attachments (danh sách có tên), Attachment (type file, image; tên, dung lượng, nút gỡ).",
-      "dependencies": [
-        "@healing-icons/react"
-      ],
+      "dependencies": ["@healing-icons/react"],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -2113,10 +1840,7 @@
       "type": "registry:ui",
       "title": "Page header",
       "description": "Đầu trang và đầu khối theo Figma Page header, Section header: PageHeader (h1; breadcrumb, avatar, actions), SectionHeader (h2; size sm, md; actions, menu, tabs).",
-      "registryDependencies": [
-        "@healing/utils",
-        "@healing/tokens"
-      ],
+      "registryDependencies": ["@healing/utils", "@healing/tokens"],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/page-header",
       "files": [
         {
@@ -2130,10 +1854,7 @@
       "type": "registry:ui",
       "title": "App bar",
       "description": "Thanh đầu màn hình di động theo Figma Navigation bar (iOS) và Top app bar (Android): AppBar (platform, variant, material, title, subtitle, leading, trailing, accessory).",
-      "registryDependencies": [
-        "@healing/utils",
-        "@healing/tokens"
-      ],
+      "registryDependencies": ["@healing/utils", "@healing/tokens"],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/app-bar",
       "files": [
         {
@@ -2147,9 +1868,7 @@
       "type": "registry:ui",
       "title": "Tab bar",
       "description": "Thanh tab đáy màn hình di động theo Figma: TabBar (platform ios, android; layout docked, floating; material solid, glass), TabBarItem (icon, nhãn, số đếm, chấm).",
-      "dependencies": [
-        "@base-ui/react"
-      ],
+      "dependencies": ["@base-ui/react"],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -2169,9 +1888,7 @@
       "type": "registry:ui",
       "title": "Video player",
       "description": "Trình phát video theo Figma: VideoPlayer (size sm, md, lg; nút phát giữa, thanh điều khiển, phụ đề, toàn màn hình), VideoActionButton.",
-      "dependencies": [
-        "@healing-icons/react"
-      ],
+      "dependencies": ["@healing-icons/react"],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -2191,10 +1908,7 @@
       "type": "registry:ui",
       "title": "Wheel picker",
       "description": "Bộ chọn kiểu bánh xe iOS: WheelPicker, WheelPickerColumn (spinbutton: options, value, align), WheelPickerLabel.",
-      "registryDependencies": [
-        "@healing/utils",
-        "@healing/tokens"
-      ],
+      "registryDependencies": ["@healing/utils", "@healing/tokens"],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/wheel-picker",
       "files": [
         {
@@ -2208,9 +1922,7 @@
       "type": "registry:ui",
       "title": "Assistant message",
       "description": "Lượt hội thoại với trợ lý AI: AssistantConversation, AssistantMessage (from user, assistant; status default, pending, error), AssistantMessageActions, AssistantMessageAction, AssistantMessageBranch.",
-      "dependencies": [
-        "@healing-icons/react"
-      ],
+      "dependencies": ["@healing-icons/react"],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -2230,9 +1942,7 @@
       "type": "registry:ui",
       "title": "Prompt input",
       "description": "Ô nhập lời nhắc AI: PromptInput (layout stacked, inline; variant outline, gray, elevated, glass; size md, lg), PromptInputTextarea, PromptInputFooter, PromptInputTools, PromptInputButton, PromptInputAttachButton, PromptInputDictation, PromptInputSubmit.",
-      "dependencies": [
-        "@healing-icons/react"
-      ],
+      "dependencies": ["@healing-icons/react"],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -2251,13 +1961,8 @@
       "type": "registry:ui",
       "title": "Search bar",
       "description": "Thanh tìm kiếm mobile: SearchBar (platform ios, android; Cancel, mũi tên quay lại, mic, nút xoá).",
-      "dependencies": [
-        "@healing-icons/react"
-      ],
-      "registryDependencies": [
-        "@healing/utils",
-        "@healing/tokens"
-      ],
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": ["@healing/utils", "@healing/tokens"],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/search-bar",
       "files": [
         {
@@ -2271,10 +1976,7 @@
       "type": "registry:ui",
       "title": "FAB",
       "description": "Floating action button: Fab (icon, chữ extended tuỳ chọn; size sm, md, lg; kind brand, secondary).",
-      "dependencies": [
-        "@base-ui/react",
-        "class-variance-authority"
-      ],
+      "dependencies": ["@base-ui/react", "class-variance-authority"],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -2293,9 +1995,7 @@
       "type": "registry:ui",
       "title": "Social button",
       "description": "Nút đăng nhập bằng mạng xã hội: SocialButton (social, theme brand, color, gray; size md, lg; iconOnly), SocialButtonGroup (layout buttons, icons), SocialLogo.",
-      "dependencies": [
-        "@base-ui/react"
-      ],
+      "dependencies": ["@base-ui/react"],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -2318,9 +2018,7 @@
       "type": "registry:ui",
       "title": "Image upload",
       "description": "Tải ảnh đại diện hoặc logo: ImageUpload (alignment, title, description, src, shape, uploading, error, onFileSelect, onRemove).",
-      "dependencies": [
-        "@healing-icons/react"
-      ],
+      "dependencies": ["@healing-icons/react"],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -2358,10 +2056,7 @@
       "type": "registry:ui",
       "title": "Color swatch group",
       "description": "Hàng ô màu chọn một: ColorSwatchGroup (radiogroup; size sm, md, lg; label, hint, invalid) và ColorSwatchGroupItem (radio; color, name).",
-      "dependencies": [
-        "@base-ui/react",
-        "@healing-icons/react"
-      ],
+      "dependencies": ["@base-ui/react", "@healing-icons/react"],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -2381,9 +2076,7 @@
       "type": "registry:ui",
       "title": "Time slot",
       "description": "Ô giờ đặt hẹn: TimeSlotGroup (radiogroup, type wrap hoặc column, size 2xs, xs, label) và TimeSlot (radio; đang chọn nền brand viền gradient; giờ kín vẫn hiện, đọc unavailable).",
-      "dependencies": [
-        "@base-ui/react"
-      ],
+      "dependencies": ["@base-ui/react"],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -2402,13 +2095,8 @@
       "type": "registry:ui",
       "title": "Property field",
       "description": "Dòng thuộc tính bản ghi: PropertyField (label, icon, action; cột nhãn 128), PropertyFieldValue (nút mở picker, type text, select, placeholder Empty) và PropertyFieldInput (gõ chữ tại chỗ).",
-      "dependencies": [
-        "@healing-icons/react"
-      ],
-      "registryDependencies": [
-        "@healing/utils",
-        "@healing/tokens"
-      ],
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": ["@healing/utils", "@healing/tokens"],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/property-field",
       "files": [
         {
@@ -2422,10 +2110,7 @@
       "type": "registry:ui",
       "title": "Inline field",
       "description": "Ô một dòng cho panel thuộc tính: InlineField (label trong ô, size xs, sm, md, disabled) và giá trị InlineFieldInput, InlineFieldNumber, InlineFieldSelectTrigger (trong Select), InlineFieldColor (mở Color picker).",
-      "dependencies": [
-        "@base-ui/react",
-        "@healing-icons/react"
-      ],
+      "dependencies": ["@base-ui/react", "@healing-icons/react"],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -2446,13 +2131,8 @@
       "type": "registry:ui",
       "title": "Editable heading",
       "description": "Tiêu đề sửa tại chỗ: EditableHeading (size h1, h2, h3; textarea tự giãn; Enter lưu, Esc huỷ, không lưu rỗng; level bọc thẻ tiêu đề).",
-      "dependencies": [
-        "class-variance-authority"
-      ],
-      "registryDependencies": [
-        "@healing/utils",
-        "@healing/tokens"
-      ],
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": ["@healing/utils", "@healing/tokens"],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/editable-heading",
       "files": [
         {
@@ -2466,13 +2146,8 @@
       "type": "registry:ui",
       "title": "Requirement list",
       "description": "Danh sách điều kiện dưới ô nhập: RequirementList (size sm, md; aria-live) và RequirementItem (status pending, met, failed; icon và chữ đọc kèm trạng thái).",
-      "dependencies": [
-        "@healing-icons/react"
-      ],
-      "registryDependencies": [
-        "@healing/utils",
-        "@healing/tokens"
-      ],
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": ["@healing/utils", "@healing/tokens"],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/requirement-list",
       "files": [
         {
@@ -2486,13 +2161,8 @@
       "type": "registry:ui",
       "title": "Message",
       "description": "Tin nhắn dạng dòng: Message (name, time, status, avatar, type 9 như Figma, typing, reactions, actions), MessageReply, MessageFile, MessageAudio, MessageImage, MessageVideo, MessageLinkCard, MessageLinkPreview, MessageLink, MessageActions và MessageAction.",
-      "dependencies": [
-        "@healing-icons/react"
-      ],
-      "registryDependencies": [
-        "@healing/utils",
-        "@healing/tokens"
-      ],
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": ["@healing/utils", "@healing/tokens"],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/message",
       "files": [
         {
@@ -2518,20 +2188,14 @@
           "type": "registry:ui"
         }
       ],
-      "dependencies": [
-        "@base-ui/react",
-        "@healing-icons/react"
-      ]
+      "dependencies": ["@base-ui/react", "@healing-icons/react"]
     },
     {
       "name": "list",
       "type": "registry:ui",
       "title": "List",
       "description": "Danh sách đối tượng: List (size sm, md), ListItem (render a hoặc button, selected, disabled), ListItemMedia, ListItemContent, ListItemTitle, ListItemDescription, ListItemValue, ListItemActions.",
-      "registryDependencies": [
-        "@healing/utils",
-        "@healing/tokens"
-      ],
+      "registryDependencies": ["@healing/utils", "@healing/tokens"],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/list",
       "files": [
         {
@@ -2539,19 +2203,14 @@
           "type": "registry:ui"
         }
       ],
-      "dependencies": [
-        "@base-ui/react"
-      ]
+      "dependencies": ["@base-ui/react"]
     },
     {
       "name": "toast",
       "type": "registry:ui",
       "title": "Toast",
       "description": "Thông báo tạm thời: Toaster (sonner) và toast() vẽ theo Figma; intent 5, variant filled, dark, light, stroke; size sm, md, lg; hành động, nút X; toast.notification() và NotificationView (Figma Notification: icon nổi bật, avatar, tiến độ).",
-      "dependencies": [
-        "sonner",
-        "@healing-icons/react"
-      ],
+      "dependencies": ["sonner", "@healing-icons/react"],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -2586,23 +2245,15 @@
           "type": "registry:ui"
         }
       ],
-      "dependencies": [
-        "@base-ui/react",
-        "@healing-icons/react"
-      ]
+      "dependencies": ["@base-ui/react", "@healing-icons/react"]
     },
     {
       "name": "tag",
       "type": "registry:ui",
       "title": "Tag",
       "description": "Thẻ giá trị gỡ được: Tag (size sm, md, lg; icon, avatar, dot; onRemove, count; invalid, disabled) và TagGroup (wrap, scroll; role list).",
-      "dependencies": [
-        "@healing-icons/react"
-      ],
-      "registryDependencies": [
-        "@healing/utils",
-        "@healing/tokens"
-      ],
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": ["@healing/utils", "@healing/tokens"],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/tag",
       "files": [
         {
@@ -2616,10 +2267,7 @@
       "type": "registry:ui",
       "title": "Pagination",
       "description": "Phân trang: Pagination (size 2xs, xs, sm; itemStyle subtle, brand, neutral; shape square, circle), PaginationContent (variant default, group), PaginationItem, PaginationLink (isActive), PaginationEllipsis, PaginationPrevious, PaginationNext (variant link, button, icon, group; icon, showIcon, size), PaginationFirst, PaginationLast, PaginationDetails (kind page, range).",
-      "dependencies": [
-        "@base-ui/react",
-        "@healing-icons/react"
-      ],
+      "dependencies": ["@base-ui/react", "@healing-icons/react"],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -2640,14 +2288,8 @@
       "type": "registry:ui",
       "title": "Breadcrumb",
       "description": "Đường dẫn phân cấp: Breadcrumb (type text, text-with-line, button; separator chevron, slash), BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbPage, BreadcrumbSeparator, BreadcrumbEllipsis (nút mở Menu), BreadcrumbDropdown (cấp chọn tại chỗ, mở Menu), BreadcrumbBack (mobile).",
-      "dependencies": [
-        "@base-ui/react",
-        "@healing-icons/react"
-      ],
-      "registryDependencies": [
-        "@healing/utils",
-        "@healing/tokens"
-      ],
+      "dependencies": ["@base-ui/react", "@healing-icons/react"],
+      "registryDependencies": ["@healing/utils", "@healing/tokens"],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/breadcrumb",
       "files": [
         {
@@ -2661,10 +2303,7 @@
       "type": "registry:ui",
       "title": "Empty state",
       "description": "Trạng thái trống (chưa có dữ liệu, không có kết quả, lỗi tải, không có quyền): EmptyState (size sm, md, lg; align center, left), EmptyStateHeader, EmptyStateMedia, EmptyStateTitle, EmptyStateDescription, EmptyStateContent.",
-      "registryDependencies": [
-        "@healing/utils",
-        "@healing/tokens"
-      ],
+      "registryDependencies": ["@healing/utils", "@healing/tokens"],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/empty-state",
       "files": [
         {
@@ -2678,10 +2317,7 @@
       "type": "registry:ui",
       "title": "Combobox",
       "description": "Ô gõ để lọc rồi chọn (APG Combobox): Combobox (size xs, sm, md, lg; multiple), ComboboxInput (kính lúp, phím tắt, nút xoá), ComboboxChips, ComboboxChip, ComboboxChipsInput, ComboboxContent, ComboboxList, ComboboxItem (description), ComboboxEmpty, nhóm.",
-      "dependencies": [
-        "@base-ui/react",
-        "@healing-icons/react"
-      ],
+      "dependencies": ["@base-ui/react", "@healing-icons/react"],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -2701,10 +2337,7 @@
       "type": "registry:ui",
       "title": "Button",
       "description": "Nút bấm cho hành động: 12 hierarchy, tone danger, 6 size, loading.",
-      "dependencies": [
-        "@base-ui/react",
-        "class-variance-authority"
-      ],
+      "dependencies": ["@base-ui/react", "class-variance-authority"],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -2727,10 +2360,7 @@
       "type": "registry:ui",
       "title": "Icon button",
       "description": "Nút chỉ có icon: 12 hierarchy, tone danger, 6 size, chấm và số đếm, loading, tooltip từ accessibleLabel.",
-      "dependencies": [
-        "@base-ui/react",
-        "class-variance-authority"
-      ],
+      "dependencies": ["@base-ui/react", "class-variance-authority"],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -2753,13 +2383,8 @@
       "type": "registry:ui",
       "title": "Button group",
       "description": "Các nút liền nhau cho hành động cùng chủ đề: ButtonGroup (size sm, md; orientation), ButtonGroupItem (icon, chỉ icon, pressed, render làm trigger Menu), ButtonGroupText (giá trị bước tăng giảm).",
-      "dependencies": [
-        "@base-ui/react"
-      ],
-      "registryDependencies": [
-        "@healing/utils",
-        "@healing/tokens"
-      ],
+      "dependencies": ["@base-ui/react"],
+      "registryDependencies": ["@healing/utils", "@healing/tokens"],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/button-group",
       "files": [
         {
@@ -2773,9 +2398,7 @@
       "type": "registry:ui",
       "title": "Icon button group",
       "description": "Viên bo tròn gom 1 đến 3 Icon button: 5 hierarchy, ngang hoặc dọc.",
-      "dependencies": [
-        "@healing-icons/react"
-      ],
+      "dependencies": ["@healing-icons/react"],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -2795,13 +2418,8 @@
       "type": "registry:ui",
       "title": "Dot",
       "description": "Chấm trạng thái: 3 size, 12 màu, solid, outline, highlighted, viền tách.",
-      "dependencies": [
-        "class-variance-authority"
-      ],
-      "registryDependencies": [
-        "@healing/utils",
-        "@healing/tokens"
-      ],
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": ["@healing/utils", "@healing/tokens"],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/dot",
       "files": [
         {
@@ -2815,13 +2433,8 @@
       "type": "registry:ui",
       "title": "Count badge",
       "description": "Số đếm dạng viên tròn: 3 size, error · brand · gray, solid · soft, viền tách, tự đổi số lớn thành 99+.",
-      "dependencies": [
-        "class-variance-authority"
-      ],
-      "registryDependencies": [
-        "@healing/utils",
-        "@healing/tokens"
-      ],
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": ["@healing/utils", "@healing/tokens"],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/count-badge",
       "files": [
         {
@@ -2835,14 +2448,8 @@
       "type": "registry:ui",
       "title": "Status badge",
       "description": "Trạng thái công việc có icon tiến độ: to-do, in-progress, in-review, done, blocked, cancelled; 3 size.",
-      "dependencies": [
-        "class-variance-authority",
-        "@healing-icons/react"
-      ],
-      "registryDependencies": [
-        "@healing/utils",
-        "@healing/tokens"
-      ],
+      "dependencies": ["class-variance-authority", "@healing-icons/react"],
+      "registryDependencies": ["@healing/utils", "@healing/tokens"],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/status-badge",
       "files": [
         {
@@ -2856,13 +2463,8 @@
       "type": "registry:ui",
       "title": "Badge duo",
       "description": "Badge hai phần: nhãn có màu và giá trị nền trắng; brand · error · success · gray.",
-      "dependencies": [
-        "class-variance-authority"
-      ],
-      "registryDependencies": [
-        "@healing/utils",
-        "@healing/tokens"
-      ],
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": ["@healing/utils", "@healing/tokens"],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/badge-duo",
       "files": [
         {
@@ -2876,9 +2478,7 @@
       "type": "registry:ui",
       "title": "Badge",
       "description": "Nhãn trạng thái, phân loại: 6 type, 12 màu, 3 size, dot, icon, cờ, avatar, nút xoá.",
-      "dependencies": [
-        "@healing-icons/react"
-      ],
+      "dependencies": ["@healing-icons/react"],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -2901,10 +2501,7 @@
       "type": "registry:ui",
       "title": "Badge group",
       "description": "Badge kèm câu thông báo, là liên kết hoặc nút: 2 type, 5 màu, 2 size, Badge trước hoặc sau.",
-      "dependencies": [
-        "@base-ui/react",
-        "@healing-icons/react"
-      ],
+      "dependencies": ["@base-ui/react", "@healing-icons/react"],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -2928,10 +2525,7 @@
       "type": "registry:block",
       "title": "FAQ 01",
       "description": "Section hỏi đáp theo Figma FAQ section (accordion-01): tiêu đề giữa, danh sách mở đóng, thẻ liên hệ; theme default, brand.",
-      "dependencies": [
-        "@base-ui/react",
-        "@healing-icons/react"
-      ],
+      "dependencies": ["@base-ui/react", "@healing-icons/react"],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -3006,9 +2600,7 @@
       "type": "registry:block",
       "title": "Metrics 01",
       "description": "Section số liệu theo Figma Metrics section (simple-accent-line): tiêu đề, 4 số liệu có vạch nhấn và link; theme default, brand.",
-      "dependencies": [
-        "@healing-icons/react"
-      ],
+      "dependencies": ["@healing-icons/react"],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -3046,7 +2638,7 @@
           "target": "app/header-01/page.tsx"
         },
         {
-          "path": "registry/healing/blocks/header-01/components/header-section.tsx",
+          "path": "registry/healing/blocks/header-01/components/header-section-header-01.tsx",
           "type": "registry:component"
         }
       ]
@@ -3056,9 +2648,7 @@
       "type": "registry:block",
       "title": "Header 02",
       "description": "Phần đầu trang con theo Figma Header section (left, search-bar): subheading, h1, mô tả, ô tìm; theme default, brand.",
-      "dependencies": [
-        "@healing-icons/react"
-      ],
+      "dependencies": ["@healing-icons/react"],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -3072,7 +2662,7 @@
           "target": "app/header-02/page.tsx"
         },
         {
-          "path": "registry/healing/blocks/header-02/components/header-section.tsx",
+          "path": "registry/healing/blocks/header-02/components/header-section-header-02.tsx",
           "type": "registry:component"
         }
       ]
@@ -3082,9 +2672,7 @@
       "type": "registry:block",
       "title": "Contact 01",
       "description": "Section liên hệ theo Figma Contact section (simple-icons-02): ba kênh có Featured icon và link; theme default, brand.",
-      "dependencies": [
-        "@healing-icons/react"
-      ],
+      "dependencies": ["@healing-icons/react"],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -3139,13 +2727,8 @@
       "type": "registry:block",
       "title": "Footer 01",
       "description": "Chân trang theo Figma Footer (large-01): 6 cột liên kết, logo, bản quyền; theme default, brand.",
-      "dependencies": [
-        "@healing-icons/react"
-      ],
-      "registryDependencies": [
-        "@healing/utils",
-        "@healing/tokens"
-      ],
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": ["@healing/utils", "@healing/tokens"],
       "docs": "Docs: https://healing-ui.vercel.app/blocks#footer-01",
       "files": [
         {
@@ -3164,9 +2747,7 @@
       "type": "registry:block",
       "title": "Features 01",
       "description": "Section tính năng theo Figma Features section (simple-icons-02): 6 tính năng có Featured icon; theme default, brand.",
-      "dependencies": [
-        "@healing-icons/react"
-      ],
+      "dependencies": ["@healing-icons/react"],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -3190,9 +2771,7 @@
       "type": "registry:block",
       "title": "Pricing 01",
       "description": "Section bảng giá theo Figma Pricing section (simple-cards-01): ba thẻ gói giá có icon, tính năng, nút.",
-      "dependencies": [
-        "@healing-icons/react"
-      ],
+      "dependencies": ["@healing-icons/react"],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -3317,10 +2896,7 @@
       "type": "registry:block",
       "title": "Social proof 01",
       "description": "Dải logo khách hàng theo Figma Social proof section (full-width): câu dẫn, 6 logo công ty mẫu; theme default, brand.",
-      "registryDependencies": [
-        "@healing/utils",
-        "@healing/tokens"
-      ],
+      "registryDependencies": ["@healing/utils", "@healing/tokens"],
       "docs": "Docs: https://healing-ui.vercel.app/blocks#social-proof-01",
       "files": [
         {
