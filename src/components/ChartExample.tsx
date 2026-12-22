@@ -37,7 +37,11 @@ export function ChartExample({
     ),
   ]
   return (
-    <div data-chart={slug} className="flex h-full flex-col gap-md">
+    // Hai thẻ cùng hàng cao bằng nhau.
+    <div
+      data-chart={slug}
+      className="flex h-full flex-col gap-md [&>[data-slot=chart-card]]:flex-1"
+    >
       <div className="flex items-center justify-between gap-md">
         <p className="text-sm text-tertiary">{title}</p>
         <Dialog>

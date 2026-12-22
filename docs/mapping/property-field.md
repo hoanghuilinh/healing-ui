@@ -16,7 +16,7 @@
 | Figma | Code | Ghi chú |
 |---|---|---|
 | Property field | `PropertyField` | |
-| text label | `label` | nối bằng aria-labelledby |
+| text label | `label` | phần đầu tên đọc của ô giá trị ("Status In progress"); ô gõ chữ nối bằng aria-labelledby |
 | showIcon, icon | `icon` | có hay không |
 | showAction | `action` | truyền ButtonUtility 3xs tertiary có tên |
 | .Property value | `PropertyFieldValue` | nút; đặt làm render của MenuTrigger, PopoverTrigger |

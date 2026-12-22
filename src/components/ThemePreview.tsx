@@ -17,7 +17,7 @@ import {
   CardHeading,
   CardTitle,
 } from "@/registry/healing/ui/card"
-import { AreaChart } from "@/registry/healing/ui/cartesian-chart"
+import { AreaChart } from "@/registry/healing/ui/area-chart"
 import { ChartCard } from "@/registry/healing/ui/chart-card"
 import { Checkbox } from "@/registry/healing/ui/checkbox"
 import { Field, FieldItem, FieldLabel } from "@/registry/healing/ui/field"

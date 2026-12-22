@@ -1,6 +1,6 @@
 "use client"
 
-import { BarChart } from "@/registry/healing/ui/cartesian-chart"
+import { BarChart } from "@/registry/healing/ui/bar-chart"
 import { ChartCard } from "@/registry/healing/ui/chart-card"
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun"]

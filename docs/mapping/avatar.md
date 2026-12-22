@@ -37,6 +37,7 @@ Nguồn: shadcn bản Base UI (`avatar.tsx`: `Avatar` size sm · default · lg, 
 | 2 | Size | sm · default · lg | 2xs đến 6xl | `size` 11 cỡ như Figma, mặc định md (32, gần default của shadcn). |
 | 3 | Shape | tròn | circle · rounded | `shape` circle · rounded. |
 | 4 | content | do phần con | image · initials · placeholder | Không là prop: có `AvatarImage` thì là ảnh, `AvatarFallback` có chữ là initials, không chữ là placeholder. |
+| 4b | Số chữ | không giới hạn | 2xs 1 chữ, từ xs 2 chữ | `AvatarFallback` ở 2xs tự lấy chữ đầu (hai chữ rộng hơn khung 16 nên luôn bị cắt). xs vừa hai chữ, trừ cặp rất rộng như "WM". |
 | 5 | Màu | không có | color 8 (chỉ initials) | `color` trên Avatar, Fallback đọc qua context. Placeholder luôn gray như Figma. |
 | 6 | Badge | span tự tô, bottom-right | status bottom 5, status top 6 | `AvatarBadge` `status` online · offline · busy · away · notification; không status thì icon (children) với `color` blue · violet · green · gray · red; `position` bottom · top. |
 | 7 | A11y badge | không có | | Status là role="img" có tên tiếng Việt sẵn; icon cần `label`, không có thì aria-hidden. Busy, away, offline khác hình, không chỉ khác màu. |

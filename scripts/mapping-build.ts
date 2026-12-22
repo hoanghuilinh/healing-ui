@@ -30,7 +30,7 @@ type Entry = {
   aliases: string[]
   keywords: string[]
   category: string
-  group: "components" | "ai"
+  group: "components" | "charts" | "ai"
   /** Cột "Figma hiện tại" có node id: component đã có set trong Figma. */
   hasFigmaSet?: boolean
   /** Node id ở cột "Figma hiện tại" (dòng nhiều tên, số id bằng số tên: chia theo vị trí). */
@@ -69,14 +69,14 @@ for (const line of md.split("\n")) {
       )
     continue
   }
-  // Mục 1 đến 10: component; 11 Mobile để giai đoạn 5; 12 trở đi là bảng tổng hợp.
-  if (index < 1 || index > 10 || !line.startsWith("| ")) continue
+  // Mục 1 đến 10 và 17: component; 11 Mobile để giai đoạn 5; 12 đến 16 là bảng tổng hợp.
+  if (!((index >= 1 && index <= 10) || index === 17) || !line.startsWith("| ")) continue
   const cells = line.split("|").slice(1, -1).map((c) => c.trim())
   if (cells.length < 11 || cells[0] === "shadcn" || /^-+$/.test(cells[0]))
     continue
   const [sc, healing, alias, figma, , , status] = cells
   if (SKIP_STATUS.test(status)) continue
-  const group = index === 10 ? "ai" : "components"
+  const group = index === 10 ? "ai" : index === 17 ? "charts" : "components"
 
   let names: string[]
   if (/giữ tên sc/.test(healing)) {
@@ -241,7 +241,7 @@ export type ComponentEntry = {
   /** Từ khoá theo việc (mục 16 của bảng), chỉ cho search. */
   keywords: readonly string[]
   category: string
-  group: "components" | "ai"
+  group: "components" | "charts" | "ai"
   /** Có trang docs (src/app/docs/components/<slug>). Không có thì sidebar ghi "Coming soon". */
   hasPage: boolean
 }

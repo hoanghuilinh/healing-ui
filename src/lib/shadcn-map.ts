@@ -1868,8 +1868,19 @@ export const CHART_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ["ChartLegend", "ChartLegend", "Recharts Legend"],
   ["ChartLegendContent", "ChartLegendContent", "Thêm hidden, onToggle"],
   ["ChartStyle", "(bỏ)", "Biến CSS đặt trên khung"],
-  ["", "AreaChart · LineChart · BarChart · ComboChart", "Dựng sẵn theo Figma"],
-  ["", "DonutChart · SparkChart · ChartCard", "Dựng sẵn theo Figma"],
+  ["", "ChartLegendList · ChartDataTable", "Chú thích bấm được, bảng cho trình đọc màn hình"],
+  ["(ví dụ chép mã ở trang Charts)", "AreaChart, LineChart, BarChart…", "Mỗi loại một component, xem các trang trong cụm Charts"],
+]
+
+/** Biểu đồ dựng sẵn: shadcn chép ví dụ ghép Recharts, Healing UI là một component. */
+export const CHART_PREBUILT_SHADCN_MAP: readonly ShadcnMapRow[] = [
+  ["<ChartContainer config>", "config", "Cùng dạng config; màu bỏ trống lấy theo thứ tự khoá"],
+  ["<AreaChart data accessibilityLayer>", "data", "Phím mũi tên luôn bật"],
+  ["<XAxis dataKey tickFormatter>", "index", "Khoá của trục danh mục"],
+  ["<YAxis>, <CartesianGrid>", "showYAxis, showGridLines, valueFormatter", "Mốc trục tự làm tròn"],
+  ["<ChartTooltip content>", "showTooltip", "Mặc định bật"],
+  ["<ChartLegend content>", "showLegend, interactiveLegend", "Tự hiện khi có từ 2 chuỗi"],
+  ["<Area dataKey fill stroke>", "(theo config)", "Mỗi khoá config một chuỗi"],
 ]
 
 export const RICH_TEXT_EDITOR_SHADCN_MAP: readonly ShadcnMapRow[] = [

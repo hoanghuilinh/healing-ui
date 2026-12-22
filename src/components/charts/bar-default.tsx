@@ -1,6 +1,6 @@
 "use client"
 
-import { BarChart } from "@/registry/healing/ui/cartesian-chart"
+import { BarChart } from "@/registry/healing/ui/bar-chart"
 import { ChartCard } from "@/registry/healing/ui/chart-card"
 
 const DATA = [
@@ -19,7 +19,7 @@ export function BarDefault() {
       title="Orders by day"
       description="This week"
       value="793"
-      delta={{ value: "-3.2%", direction: "down", positive: false }}
+      delta={{ value: "−3.2%", direction: "down", positive: false }}
       note="vs last week"
     >
       <BarChart

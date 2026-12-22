@@ -4,10 +4,11 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 
 ## Đang chạy
 
-- PR `claude/visual-all`: ảnh so cho 126 trang component còn lại, hết cuộn ngang ở mọi trang (test reflow), nút demo không kéo dài.
+- PR #447 `claude/charts-mo-rong`: cụm Charts, 17 loại biểu đồ mới, mỗi loại một trang; tách nền biểu đồ; trang /charts 33 mẫu; Figma CS-333.
 
 ## Chuỗi đã xong
 
+- 23/12/2026: #446 không trang nào cuộn ngang hay cắt chữ từ 320 đến 1280, ảnh so phủ mọi trang component, CI chạy song song (33 phút xuống dưới 14 phút).
 - 22/12/2026: #445 15 component cuối lên Stable, Date picker chọn giờ, chấm sự kiện ở Calendar và Event calendar, đóng góp ý Figma mức thấp (CS-330).
 - 22/12/2026: #444 Blocks tách trang theo nhóm, trang Charts, Typeset, Create; sửa lỗi build với Cache Components.
 - 22/12/2026: #443 Trace, Questionnaire, 18 mẫu AI Elements.

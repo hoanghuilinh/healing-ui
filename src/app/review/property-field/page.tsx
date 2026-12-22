@@ -2,7 +2,7 @@
 
 import { CircleCheckIcon } from "@healing-icons/react"
 
-import { Avatar } from "@/registry/healing/ui/avatar"
+import { Avatar, AvatarFallback } from "@/registry/healing/ui/avatar"
 import { Badge } from "@/registry/healing/ui/badge"
 import { PropertyField, PropertyFieldValue } from "@/registry/healing/ui/property-field"
 import { Tag } from "@/registry/healing/ui/tag"
@@ -28,7 +28,7 @@ function Content({ v }: { v: V }) {
     case "person":
       return (
         <PropertyFieldValue>
-          <Tag avatar={<Avatar size="2xs" />}>Label</Tag>
+          <Tag avatar={<Avatar size="2xs"><AvatarFallback /></Avatar>}>Label</Tag>
         </PropertyFieldValue>
       )
     case "tags":

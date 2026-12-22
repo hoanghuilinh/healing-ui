@@ -1119,7 +1119,11 @@
       "type": "registry:ui",
       "title": "Trace",
       "description": "Các dòng kể việc trợ lý AI đã làm, mở ra được chi tiết: status running, error, pending; lồng nhau; nền của các mẫu AI Elements.",
-      "registryDependencies": ["@healing/utils", "@healing/tokens", "@healing/collapsible"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/collapsible"
+      ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/trace",
       "files": [
         {
@@ -1134,7 +1138,18 @@
       "type": "registry:ui",
       "title": "Questionnaire",
       "description": "Bộ câu hỏi từng bước: chọn một, chọn nhiều, tự nhập, bỏ qua, quay lại; kiểm câu bắt buộc, phím số, gửi bằng form hoặc onComplete.",
-      "registryDependencies": ["@healing/utils", "@healing/tokens", "@healing/button", "@healing/checkbox", "@healing/checkbox-group", "@healing/choice-card", "@healing/field", "@healing/input", "@healing/kbd", "@healing/radio-group"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/checkbox",
+        "@healing/checkbox-group",
+        "@healing/choice-card",
+        "@healing/field",
+        "@healing/input",
+        "@healing/kbd",
+        "@healing/radio-group"
+      ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/questionnaire",
       "files": [
         {
@@ -1251,57 +1266,188 @@
       ]
     },
     {
+      "name": "chart-base",
+      "type": "registry:ui",
+      "title": "Chart base",
+      "description": "Nền chung của biểu đồ, không cần Recharts: thang màu, trục số tròn, chữ và số theo ngôn ngữ, chú thích, khung tooltip, bảng dữ liệu.",
+      "registryDependencies": ["@healing/utils", "@healing/tokens"],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/chart",
+      "files": [
+        {
+          "path": "registry/healing/ui/chart-base.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "chart-labels",
+      "type": "registry:ui",
+      "title": "Chart labels",
+      "description": "Chữ có sẵn của mọi biểu đồ bằng tiếng Việt, tiếng Nhật.",
+      "registryDependencies": ["@healing/tokens", "@healing/chart-base"],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/chart",
+      "files": [
+        {
+          "path": "registry/healing/ui/chart-labels.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "chart-marks",
+      "type": "registry:ui",
+      "title": "Chart marks",
+      "description": "Tương tác cho biểu đồ dựng bằng HTML, SVG: tooltip theo con trỏ, một điểm dừng Tab rồi phím mũi tên qua từng hình, đọc số liệu cho trình đọc màn hình.",
+      "dependencies": ["@base-ui/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/chart-base"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/chart",
+      "files": [
+        {
+          "path": "registry/healing/ui/chart-marks.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "chart",
       "type": "registry:ui",
       "title": "Chart",
       "description": "Khung biểu đồ theo API shadcn (Recharts): ChartContainer, ChartTooltip, ChartLegend, chú thích bấm được, bảng dữ liệu.",
-      "registryDependencies": ["@healing/utils", "@healing/tokens"],
+      "dependencies": ["recharts"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/chart-base"
+      ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/chart",
       "files": [
         {
           "path": "registry/healing/ui/chart.tsx",
           "type": "registry:ui"
         }
-      ],
-      "dependencies": ["recharts"]
+      ]
     },
     {
-      "name": "cartesian-chart",
+      "name": "cartesian-frame",
       "type": "registry:ui",
-      "title": "Area, Line, Bar, Combo chart",
-      "description": "Biểu đồ vùng, đường, cột, kết hợp dựng sẵn: tooltip, chú thích, đường mục tiêu, dự báo, kỳ trước.",
+      "title": "Cartesian frame",
+      "description": "Khung trục X, Y dùng chung trên Recharts: lưới, nhãn trục, tooltip, chú thích, đường mục tiêu, mốc sự kiện, bảng dữ liệu.",
+      "dependencies": ["recharts"],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
-        "@healing/chart"
+        "@healing/chart",
+        "@healing/chart-base"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/chart",
       "files": [
         {
-          "path": "registry/healing/ui/cartesian-chart.tsx",
+          "path": "registry/healing/ui/cartesian-frame.tsx",
           "type": "registry:ui"
         }
+      ]
+    },
+    {
+      "name": "area-chart",
+      "type": "registry:ui",
+      "title": "Area chart",
+      "description": "Xu hướng theo thời gian có nhấn vào độ lớn: thường, cộng dồn, tỉ lệ 100%.",
+      "dependencies": ["recharts"],
+      "registryDependencies": [
+        "@healing/tokens",
+        "@healing/cartesian-frame",
+        "@healing/chart-base"
       ],
-      "dependencies": ["recharts"]
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/area-chart",
+      "files": [
+        {
+          "path": "registry/healing/ui/area-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "line-chart",
+      "type": "registry:ui",
+      "title": "Line chart",
+      "description": "Xu hướng của một đến vài chuỗi: so kỳ trước, dự báo, đường mục tiêu, mốc sự kiện.",
+      "dependencies": ["recharts"],
+      "registryDependencies": [
+        "@healing/tokens",
+        "@healing/cartesian-frame",
+        "@healing/chart-base"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/line-chart",
+      "files": [
+        {
+          "path": "registry/healing/ui/line-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "bar-chart",
+      "type": "registry:ui",
+      "title": "Bar chart",
+      "description": "So sánh giữa các danh mục hoặc kỳ: nhóm, chồng, tỉ lệ 100%, dọc hoặc ngang, sọc cho in đen trắng.",
+      "dependencies": ["recharts"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/cartesian-frame",
+        "@healing/chart",
+        "@healing/chart-base"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/bar-chart",
+      "files": [
+        {
+          "path": "registry/healing/ui/bar-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "combo-chart",
+      "type": "registry:ui",
+      "title": "Combo chart",
+      "description": "Cột và đường trên cùng trục danh mục, một hoặc hai trục số.",
+      "dependencies": ["recharts"],
+      "registryDependencies": [
+        "@healing/tokens",
+        "@healing/cartesian-frame",
+        "@healing/chart-base"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/combo-chart",
+      "files": [
+        {
+          "path": "registry/healing/ui/combo-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "donut-chart",
       "type": "registry:ui",
       "title": "Donut chart",
       "description": "Biểu đồ vòng và tròn: 5 cỡ, nhãn giữa, chú thích kèm tỉ lệ.",
+      "dependencies": ["recharts"],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
-        "@healing/chart"
+        "@healing/chart",
+        "@healing/chart-base"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/docs/components/chart",
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/donut-chart",
       "files": [
         {
           "path": "registry/healing/ui/donut-chart.tsx",
           "type": "registry:ui"
         }
-      ],
-      "dependencies": ["recharts"]
+      ]
     },
     {
       "name": "spark-chart",
@@ -1309,10 +1455,356 @@
       "title": "Spark chart",
       "description": "Biểu đồ nhỏ không trục bằng SVG cho thẻ số liệu, hàng bảng.",
       "registryDependencies": ["@healing/utils", "@healing/tokens"],
-      "docs": "Docs: https://healing-ui.vercel.app/docs/components/chart",
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/spark-chart",
       "files": [
         {
           "path": "registry/healing/ui/spark-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "waterfall-chart",
+      "type": "registry:ui",
+      "title": "Waterfall chart",
+      "description": "Từ số đầu đến số cuối qua từng khoản tăng, giảm; tổng tự tính.",
+      "dependencies": ["recharts"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/cartesian-frame",
+        "@healing/chart-base"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/waterfall-chart",
+      "files": [
+        {
+          "path": "registry/healing/ui/waterfall-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "histogram",
+      "type": "registry:ui",
+      "title": "Histogram",
+      "description": "Phân bố của một chỉ số: tự chia khoảng, đường trung bình.",
+      "dependencies": ["recharts"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/cartesian-frame",
+        "@healing/chart-base"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/histogram",
+      "files": [
+        {
+          "path": "registry/healing/ui/histogram.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "box-plot",
+      "type": "registry:ui",
+      "title": "Box plot",
+      "description": "So phân bố giữa các nhóm: trung vị, tứ phân vị, giá trị ngoại lai.",
+      "dependencies": ["recharts"],
+      "registryDependencies": [
+        "@healing/tokens",
+        "@healing/cartesian-frame",
+        "@healing/chart-base"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/box-plot",
+      "files": [
+        {
+          "path": "registry/healing/ui/box-plot.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "candlestick-chart",
+      "type": "registry:ui",
+      "title": "Candlestick chart",
+      "description": "Giá mở, cao, thấp, đóng theo phiên; nến tăng rỗng, nến giảm đặc.",
+      "dependencies": ["recharts"],
+      "registryDependencies": [
+        "@healing/tokens",
+        "@healing/cartesian-frame",
+        "@healing/chart-base"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/candlestick-chart",
+      "files": [
+        {
+          "path": "registry/healing/ui/candlestick-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "scatter-chart",
+      "type": "registry:ui",
+      "title": "Scatter chart",
+      "description": "Tương quan giữa hai chỉ số; thêm chỉ số thứ ba thành bong bóng.",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/chart-base",
+        "@healing/chart-marks"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/scatter-chart",
+      "files": [
+        {
+          "path": "registry/healing/ui/scatter-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "radar-chart",
+      "type": "registry:ui",
+      "title": "Radar chart",
+      "description": "So nhiều tiêu chí cùng thang đo của một đến ba đối tượng.",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/chart-base",
+        "@healing/chart-marks"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/radar-chart",
+      "files": [
+        {
+          "path": "registry/healing/ui/radar-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "activity-gauge",
+      "type": "registry:ui",
+      "title": "Activity gauge",
+      "description": "Vòng tiến độ của vài chỉ số cùng lúc, có số ở giữa.",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/chart-base",
+        "@healing/chart-marks"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/activity-gauge",
+      "files": [
+        {
+          "path": "registry/healing/ui/activity-gauge.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "heatmap",
+      "type": "registry:ui",
+      "title": "Heatmap",
+      "description": "Bản đồ nhiệt hàng × cột và lịch hoạt động từng ngày.",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/chart-base",
+        "@healing/chart-marks"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/heatmap",
+      "files": [
+        {
+          "path": "registry/healing/ui/heatmap.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "treemap",
+      "type": "registry:ui",
+      "title": "Treemap",
+      "description": "Tỉ trọng của nhiều phần trong một tổng bằng diện tích ô.",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/chart-base",
+        "@healing/chart-marks"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/treemap",
+      "files": [
+        {
+          "path": "registry/healing/ui/treemap.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "funnel-chart",
+      "type": "registry:ui",
+      "title": "Funnel chart",
+      "description": "Số người còn lại sau từng bước, kèm tỉ lệ chuyển đổi.",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/chart-base",
+        "@healing/chart-marks"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/funnel-chart",
+      "files": [
+        {
+          "path": "registry/healing/ui/funnel-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sankey-chart",
+      "type": "registry:ui",
+      "title": "Sankey chart",
+      "description": "Dòng chảy giữa các bước, độ dày dải theo lượng.",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/chart-base",
+        "@healing/chart-marks"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/sankey-chart",
+      "files": [
+        {
+          "path": "registry/healing/ui/sankey-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "world-map-chart",
+      "type": "registry:ui",
+      "title": "World map chart",
+      "description": "Bản đồ thế giới tô màu theo số liệu từng nước, kèm dữ liệu bản đồ.",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/chart-base",
+        "@healing/chart-marks"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/map-chart",
+      "files": [
+        {
+          "path": "registry/healing/ui/world-map-chart.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/healing/ui/world-map-data.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "vietnam-map-chart",
+      "type": "registry:ui",
+      "title": "Vietnam map chart",
+      "description": "Bản đồ Việt Nam có bong bóng theo địa điểm, luôn có quần đảo Hoàng Sa và Trường Sa.",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/chart-base",
+        "@healing/chart-marks"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/map-chart",
+      "files": [
+        {
+          "path": "registry/healing/ui/vietnam-map-chart.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/healing/ui/vietnam-map-data.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "bar-list",
+      "type": "registry:ui",
+      "title": "Bar list",
+      "description": "Danh sách xếp hạng, mỗi hàng một thanh tỉ lệ; hàng có thể là link hoặc nút.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/chart-base"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/bar-list",
+      "files": [
+        {
+          "path": "registry/healing/ui/bar-list.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "category-bar",
+      "type": "registry:ui",
+      "title": "Category bar",
+      "description": "Một thanh chia đoạn theo tỉ lệ, có vạch giá trị hiện tại.",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/chart-base",
+        "@healing/chart-marks"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/category-bar",
+      "files": [
+        {
+          "path": "registry/healing/ui/category-bar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "bullet-chart",
+      "type": "registry:ui",
+      "title": "Bullet chart",
+      "description": "Một chỉ số so với mục tiêu và các vùng đánh giá.",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/chart-base"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/bullet-chart",
+      "files": [
+        {
+          "path": "registry/healing/ui/bullet-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "delta-bar",
+      "type": "registry:ui",
+      "title": "Delta bar",
+      "description": "Mức tăng, giảm vẽ từ giữa sang hai bên.",
+      "registryDependencies": ["@healing/utils", "@healing/tokens"],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/delta-bar",
+      "files": [
+        {
+          "path": "registry/healing/ui/delta-bar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tracker",
+      "type": "registry:ui",
+      "title": "Tracker",
+      "description": "Dải ô trạng thái theo thời gian: uptime, lịch sử deploy, chấm công.",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/chart-base",
+        "@healing/chart-marks"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/tracker",
+      "files": [
+        {
+          "path": "registry/healing/ui/tracker.tsx",
           "type": "registry:ui"
         }
       ]
@@ -1322,24 +1814,25 @@
       "type": "registry:ui",
       "title": "Chart card",
       "description": "Thẻ biểu đồ: chọn kỳ, số KPI, đủ trạng thái tải, rỗng, lỗi, không có kết quả.",
+      "dependencies": ["@healing-icons/react"],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
         "@healing/badge",
         "@healing/button",
         "@healing/card",
+        "@healing/chart-base",
         "@healing/empty-state",
         "@healing/featured-icon",
         "@healing/skeleton"
       ],
-      "docs": "Docs: https://healing-ui.vercel.app/docs/components/chart",
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/chart-card",
       "files": [
         {
           "path": "registry/healing/ui/chart-card.tsx",
           "type": "registry:ui"
         }
-      ],
-      "dependencies": ["@healing-icons/react"]
+      ]
     },
     {
       "name": "gantt-chart",

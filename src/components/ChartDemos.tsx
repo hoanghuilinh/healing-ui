@@ -2,17 +2,38 @@
 
 import * as React from "react"
 import { DotsVerticalIcon } from "@healing-icons/react"
+import {
+  Bar,
+  BarChart as RechartsBarChart,
+  CartesianGrid,
+  ReferenceLine,
+  XAxis,
+  YAxis,
+} from "recharts"
 
 import { ButtonUtility } from "@/registry/healing/ui/button-utility"
 import {
   AreaChart,
-  BarChart,
-  ComboChart,
-  LineChart,
   type AreaChartProps,
-  type BarChartProps,
-} from "@/registry/healing/ui/cartesian-chart"
-import type { ChartConfig } from "@/registry/healing/ui/chart"
+} from "@/registry/healing/ui/area-chart"
+import { BarChart, type BarChartProps } from "@/registry/healing/ui/bar-chart"
+import { CHART_LABELS_VI } from "@/registry/healing/ui/chart-labels"
+import { ComboChart } from "@/registry/healing/ui/combo-chart"
+import {
+  LineChart,
+  type LineChartProps,
+} from "@/registry/healing/ui/line-chart"
+import {
+  ChartContainer,
+  ChartLegendList,
+  ChartTooltip,
+  ChartTooltipContent,
+  type ChartConfig,
+} from "@/registry/healing/ui/chart"
+import {
+  CHART_DIVERGING,
+  ChartScaleLegend,
+} from "@/registry/healing/ui/chart-base"
 import {
   ChartCard,
   type ChartCardState,
@@ -84,6 +105,20 @@ export function AreaChartDemo(
   )
 }
 
+export function AreaChartMarksDemo() {
+  return (
+    <AreaChart
+      data={DATA}
+      index="month"
+      config={{ organic: { label: "Organic" } }}
+      label="Organic visits this year and last year. Above target since March, except in summer"
+      comparison={{ key: "previous", label: "Last year" }}
+      referenceLine={{ value: 3000, label: "Target" }}
+      annotation={{ at: "Apr", label: "New site" }}
+    />
+  )
+}
+
 export function LineChartDemo() {
   return (
     <LineChart
@@ -111,8 +146,25 @@ export function LineChartMarksDemo() {
   )
 }
 
+export function LineChartLabelsDemo(
+  props: Pick<LineChartProps, "highlight" | "curve">
+) {
+  return (
+    <LineChart
+      {...BASE}
+      {...props}
+      showDataLabels
+      showLegend={false}
+      label="Website visits by channel. Paid passes organic in November"
+    />
+  )
+}
+
 export function BarChartDemo(
-  props: Pick<BarChartProps, "type" | "pattern" | "showDataLabels">
+  props: Pick<
+    BarChartProps,
+    "type" | "pattern" | "showDataLabels" | "highlight"
+  >
 ) {
   return (
     <BarChart
@@ -163,6 +215,23 @@ export function ComboChartDemo() {
   )
 }
 
+export function ComboChartTargetDemo() {
+  return (
+    <ComboChart
+      data={DATA}
+      index="month"
+      config={{
+        paid: { label: "Paid" },
+        referral: { label: "Referral" },
+        organic: { label: "Organic" },
+      }}
+      lines={["organic"]}
+      barType="stacked"
+      label="Paid and referral visits stacked, organic visits as a line"
+    />
+  )
+}
+
 const BROWSERS = [
   { key: "chrome", value: 420 },
   { key: "safari", value: 310 },
@@ -181,7 +250,13 @@ const BROWSER_CONFIG = {
 export function DonutChartDemo(
   props: Pick<
     DonutChartProps,
-    "variant" | "size" | "legendPosition" | "showLegendValue" | "showDataLabels"
+    | "variant"
+    | "size"
+    | "legendPosition"
+    | "showLegend"
+    | "showLegendValue"
+    | "showDataLabels"
+    | "highlight"
   >
 ) {
   return (
@@ -319,6 +394,128 @@ export function ChartCardStateDemo() {
           label="Orders by month"
         />
       </ChartCard>
+    </div>
+  )
+}
+
+// Trang Chart: tự ghép với Recharts khi chưa có loại dựng sẵn, ở đây là cột thu, chi hai phía của mốc 0.
+const MONEY = [
+  { month: "Jan", in: 42, out: -31 },
+  { month: "Feb", in: 38, out: -35 },
+  { month: "Mar", in: 51, out: -33 },
+  { month: "Apr", in: 47, out: -40 },
+  { month: "May", in: 55, out: -38 },
+  { month: "Jun", in: 60, out: -36 },
+]
+const MONEY_CONFIG = {
+  in: { label: "Money in", color: "var(--color-chart-positive)" },
+  out: { label: "Money out", color: "var(--color-chart-negative)" },
+} satisfies ChartConfig
+
+const money = (value: number) => `${value < 0 ? "−" : ""}$${Math.abs(value)}k`
+
+export function ChartComposeDemo() {
+  return (
+    <figure className="flex w-full min-w-0 flex-col gap-md">
+      <ChartLegendList
+        className="justify-end"
+        items={[
+          { key: "in", ...MONEY_CONFIG.in },
+          { key: "out", ...MONEY_CONFIG.out },
+        ]}
+      />
+      <ChartContainer config={MONEY_CONFIG}>
+        <RechartsBarChart
+          data={MONEY}
+          stackOffset="sign"
+          barCategoryGap="30%"
+          accessibilityLayer
+          aria-label="Money in and out by month, in thousands of dollars"
+        >
+          <CartesianGrid vertical={false} />
+          <XAxis dataKey="month" axisLine={false} tickLine={false} />
+          <YAxis
+            axisLine={false}
+            tickLine={false}
+            width={48}
+            tickFormatter={money}
+          />
+          <ReferenceLine y={0} stroke="var(--color-border-primary)" />
+          <ChartTooltip
+            content={<ChartTooltipContent valueFormatter={money} />}
+          />
+          <Bar
+            dataKey="in"
+            stackId="money"
+            fill="var(--color-in)"
+            isAnimationActive={false}
+          />
+          <Bar
+            dataKey="out"
+            stackId="money"
+            fill="var(--color-out)"
+            isAnimationActive={false}
+          />
+        </RechartsBarChart>
+      </ChartContainer>
+    </figure>
+  )
+}
+
+export function ChartColorDemo() {
+  return (
+    <div className="flex flex-col gap-3xl">
+      <ChartLegendList
+        items={Array.from({ length: 8 }, (_, i) => ({
+          key: `chart-${i + 1}`,
+          label: `chart-${i + 1}`,
+          color: `var(--color-chart-${i + 1})`,
+        }))}
+      />
+      <ChartLegendList
+        items={["positive", "negative", "neutral"].map((name) => ({
+          key: name,
+          label: `chart-${name}`,
+          color: `var(--color-chart-${name})`,
+        }))}
+      />
+      <ChartScaleLegend />
+      <ChartScaleLegend colors={CHART_DIVERGING} low="Down" high="Up" />
+    </div>
+  )
+}
+
+export function ChartLocaleDemo() {
+  return (
+    <div className="flex flex-col gap-4xl">
+      <LineChart
+        data={DATA.map((row, i) => ({ ...row, month: `Th${i + 1}` }))}
+        index="month"
+        config={{
+          organic: { label: "Tìm kiếm" },
+          paid: { label: "Quảng cáo" },
+        }}
+        referenceLine={{ value: 3000 }}
+        locale="vi-VN"
+        labels={CHART_LABELS_VI}
+        label="Lượt truy cập theo kênh, tháng 1 đến tháng 12"
+      />
+      <DonutChart
+        data={BROWSERS}
+        config={{
+          chrome: { label: "Ứng dụng máy tính" },
+          safari: { label: "Web di động" },
+          firefox: { label: "Ứng dụng di động" },
+          edge: { label: "Máy tính bảng" },
+          other: { label: "Khác", color: "var(--color-chart-neutral)" },
+        }}
+        centerLabel="Tổng"
+        centerValue="1.000"
+        showLegendValue
+        locale="vi-VN"
+        labels={CHART_LABELS_VI}
+        label="Phiên theo nền tảng. Ứng dụng máy tính chiếm 42%"
+      />
     </div>
   )
 }

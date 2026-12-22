@@ -133,7 +133,7 @@ export default function MeterPage() {
       figmaDiff={
         <>
           <li>Vùng ngưỡng là prop zones (Figma cố định 3 vùng 40, 70, 100); tên vùng tính vị trí theo giữa mỗi vùng, quanh cung.</li>
-          <li>Thanh ngang (Base UI Meter dạng track, indicator) chưa làm: Figma chỉ có hình bán nguyệt. Activity gauge (1078:155) là chart, làm cùng Charts.</li>
+          <li>Thanh ngang (Base UI Meter dạng track, indicator) chưa làm: Figma chỉ có hình bán nguyệt. Nhiều vòng tiến độ cùng lúc (Figma Activity gauge 1078:155) là component riêng: Activity gauge.</li>
           <li>Trạng thái loading, empty, error thuộc Chart card (Figma ghi chart không có state riêng).</li>
         </>
       }

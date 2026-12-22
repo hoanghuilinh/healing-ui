@@ -1,0 +1,247 @@
+import * as React from "react"
+
+import { cn } from "@/registry/healing/lib/utils"
+import {
+  ChartDataTable,
+  ChartLegendList,
+  chartColor,
+  chartText,
+  niceAxis,
+  type ChartConfig,
+  type ChartTextProps,
+} from "@/registry/healing/ui/chart-base"
+import { ChartMarks } from "@/registry/healing/ui/chart-marks"
+
+// Radar chart theo Figma 1084:7362, khung .Radar chart base (docs/mapping/chart.md, Claude tự duyệt theo A13 ngày 23/12/2026).
+// data, index, config giống Line, Bar chart. Hình là SVG, chữ là HTML nên không co theo khung; chạy được trong Server Component.
+
+type RadarChartProps = Omit<React.ComponentProps<"figure">, "children"> &
+  ChartTextProps & {
+    /** Tên và ý chính, đọc bởi trình đọc màn hình. */
+    label: string
+    /** Mỗi dòng một trục (tiêu chí), 5 đến 8 trục. */
+    data: readonly Record<string, unknown>[]
+    /** Khoá chứa tên trục. */
+    index: string
+    /** Chuỗi dữ liệu, tối đa 3. Chuỗi đầu vẽ trên cùng. */
+    config: ChartConfig
+    /** Giá trị ở vòng ngoài cùng, chung cho mọi trục. Mặc định số tròn trên giá trị lớn nhất. */
+    max?: number
+    valueFormatter?: (value: number) => string
+    /** Mặc định hiện khi có từ hai chuỗi. */
+    showLegend?: boolean
+    legendPosition?: "bottom" | "right"
+    showGridLines?: boolean
+    /** Số ở các vòng, trên trục thứ nhất. Mặc định tắt vì che dữ liệu. */
+    showTickLabels?: boolean
+    showTooltip?: boolean
+  }
+
+const RINGS = [0.2, 0.4, 0.6, 0.8, 1]
+const fixed = (value: number) => Number(value.toFixed(4))
+
+/** So sánh nhiều tiêu chí cùng thang đo của một đến ba đối tượng. */
+function RadarChart({
+  label,
+  data,
+  index,
+  config,
+  max: end,
+  valueFormatter,
+  locale,
+  labels,
+  showLegend,
+  legendPosition = "bottom",
+  showGridLines = true,
+  showTickLabels = false,
+  showTooltip = true,
+  className,
+  ...props
+}: RadarChartProps) {
+  const text = chartText({ locale, labels })
+  const format = valueFormatter ?? text.number
+  const keys = Object.keys(config)
+  const number = (row: Record<string, unknown>, key: string) => {
+    const value = row[key]
+    return typeof value === "number" ? value : null
+  }
+  const values = data.flatMap((row) => keys.map((key) => number(row, key) ?? 0))
+  const max = end ?? niceAxis(values).at(-1) ?? 1
+  // Trục đầu ở 12 giờ, đi theo chiều kim đồng hồ; toạ độ tính theo bán kính 1.
+  const at = (i: number, radius: number) => {
+    const angle = (i / data.length) * 2 * Math.PI
+    return {
+      x: fixed(radius * Math.sin(angle)),
+      y: fixed(-radius * Math.cos(angle)),
+    }
+  }
+  const polygon = (radius: (i: number) => number) =>
+    data
+      .map((_, i) => at(i, radius(i)))
+      .map((p) => `${p.x},${p.y}`)
+      .join(" ")
+  const share = (row: Record<string, unknown>, key: string) =>
+    max > 0 ? Math.min(1, Math.max(0, (number(row, key) ?? 0) / max)) : 0
+  // Tâm cách mép trên một bán kính và 32 cho nhãn; số trục lẻ thì đáy hình cao hơn đỉnh nên khung thấp lại theo.
+  const low = Math.max(0, ...data.map((_, i) => at(i, 1).y))
+  const place = (p: { x: number; y: number }, offset = 0) => ({
+    left: `calc(50% + (var(--r) + ${offset}px) * ${p.x})`,
+    top: `calc(32px + var(--r) + (var(--r) + ${offset}px) * ${p.y})`,
+  })
+  const show = (row: Record<string, unknown>, key: string) => {
+    const value = number(row, key)
+    return value == null ? text.labels.noData : format(value)
+  }
+  const line = { vectorEffect: "non-scaling-stroke" as const }
+  return (
+    <figure
+      data-slot="radar-chart"
+      aria-label={label}
+      className={cn(
+        "flex w-full min-w-0",
+        legendPosition === "right"
+          ? "flex-wrap items-start justify-center gap-2xl"
+          : "flex-col items-center gap-2xl",
+        className
+      )}
+      {...props}
+    >
+      {/* Bán kính 160 như Figma; khung hẹp thì thu lại để chừa 76 mỗi bên cho nhãn. */}
+      <div
+        className={cn(
+          "@container w-full min-w-0",
+          legendPosition === "right" && "max-w-120 grow basis-72"
+        )}
+      >
+        <ChartMarks
+          label={label}
+          marks={
+            showTooltip
+              ? data.map((row, i) => ({
+                  id: String(i),
+                  heading: String(row[index] ?? ""),
+                  rows: keys.map((key) => ({
+                    label: config[key]?.label ?? key,
+                    value: show(row, key),
+                    color: chartColor(config, key),
+                  })),
+                }))
+              : []
+          }
+          className="h-[calc(var(--r)*var(--tall)+64px)] w-full text-sm [--r:min(160px,50cqw-76px)]"
+          style={{ "--tall": 1 + low } as React.CSSProperties}
+        >
+          <svg
+            viewBox="-1 -1 2 2"
+            className="absolute top-8 left-1/2 size-[calc(2*var(--r))] -translate-x-1/2 overflow-visible forced-color-adjust-none"
+          >
+            {showGridLines && (
+              <g fill="none" stroke="var(--color-utility-neutral-100)">
+                {RINGS.map((ring) => (
+                  <polygon key={ring} points={polygon(() => ring)} {...line} />
+                ))}
+                {data.map((_, i) => {
+                  const p = at(i, 1)
+                  return <line key={i} x2={p.x} y2={p.y} {...line} />
+                })}
+              </g>
+            )}
+            {keys.toReversed().map((key) => (
+              <polygon
+                key={key}
+                points={polygon((i) => share(data[i] ?? {}, key))}
+                fill={chartColor(config, key)}
+                fillOpacity={0.2}
+                stroke={chartColor(config, key)}
+                strokeWidth={2}
+                strokeLinejoin="round"
+                {...line}
+              />
+            ))}
+            {/* Vùng trỏ của một trục: nửa góc mỗi bên. */}
+            {showTooltip &&
+              data.map((_, i) => {
+                const reach = 1.3
+                const points = [
+                  at(i - 0.5, reach),
+                  at(i, reach),
+                  at(i + 0.5, reach),
+                ].map((p) => `${p.x},${p.y}`)
+                return (
+                  <polygon
+                    key={i}
+                    data-mark={i}
+                    points={`0,0 ${points.join(" ")}`}
+                    fill="transparent"
+                  />
+                )
+              })}
+          </svg>
+          {data.map((row, i) => {
+            const p = at(i, 1)
+            return (
+              <React.Fragment key={i}>
+                <span
+                  data-with={i}
+                  className="absolute w-max max-w-18 text-center font-medium text-tertiary @[480px]:max-w-30 data-active:text-primary"
+                  style={{
+                    ...place(p, 12),
+                    transform: `translate(${(p.x - 1) * 50}%, ${(p.y - 1) * 50}%)`,
+                  }}
+                >
+                  {String(row[index] ?? "")}
+                </span>
+                {keys.toReversed().map((key) => (
+                  <span
+                    key={key}
+                    data-with={i}
+                    className="pointer-events-none absolute size-3 -translate-1/2 rounded-full border-2 border-(--color-bg-primary) opacity-0 forced-color-adjust-none data-active:opacity-100"
+                    style={{
+                      ...place(at(i, share(row, key))),
+                      background: chartColor(config, key),
+                    }}
+                  />
+                ))}
+              </React.Fragment>
+            )
+          })}
+          {showTickLabels &&
+            RINGS.map((ring) => (
+              <span
+                key={ring}
+                className="pointer-events-none absolute -translate-y-1/2 ps-xs text-xs text-quaternary"
+                style={place(at(0, ring))}
+              >
+                {format(max * ring)}
+              </span>
+            ))}
+        </ChartMarks>
+      </div>
+      {(showLegend ?? keys.length > 1) && (
+        <ChartLegendList
+          orientation={legendPosition === "right" ? "vertical" : "horizontal"}
+          className={legendPosition === "bottom" ? "justify-center" : undefined}
+          items={keys.map((key) => ({
+            key,
+            label: config[key]?.label ?? key,
+            color: chartColor(config, key),
+          }))}
+        />
+      )}
+      <ChartDataTable
+        caption={label}
+        columns={[
+          text.labels.criteria,
+          ...keys.map((key) => config[key]?.label ?? key),
+        ]}
+        rows={data.map((row) => [
+          String(row[index] ?? ""),
+          ...keys.map((key) => show(row, key)),
+        ])}
+      />
+    </figure>
+  )
+}
+
+export { RadarChart }
+export type { RadarChartProps }

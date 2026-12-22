@@ -49,6 +49,7 @@ export function ComponentDoc({
   description,
   figmaNodeId,
   installNote,
+  packages,
   parts,
   usage,
   composition,
@@ -68,6 +69,8 @@ export function ComponentDoc({
   figmaNodeId?: string
   /** Bước thêm sau lệnh cài (lệnh cài theo pnpm, npm, yarn, bun luôn hiện sẵn). */
   installNote?: string
+  /** Gói registry cần cài khi khác slug, ví dụ Map chart có một gói cho mỗi bản đồ. */
+  packages?: readonly string[]
   /** Mẫu ghép (AI Elements) không có gói riêng: cài các component này rồi chép mã ở Usage. */
   parts?: readonly string[]
   usage: string
@@ -131,7 +134,7 @@ export function ComponentDoc({
 
         <Section id="installation" title={TEMPLATE_SECTIONS.installation}>
           <PackageCommand
-            command={`shadcn@latest add ${(parts ?? [slug]).map((p) => `@healing/${p}`).join(" ")}`}
+            command={`shadcn@latest add ${(packages ?? parts ?? [slug]).map((p) => `@healing/${p}`).join(" ")}`}
           />
           {parts && (
             <p className="text-sm text-tertiary">

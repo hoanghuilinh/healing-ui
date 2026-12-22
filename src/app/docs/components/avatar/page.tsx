@@ -102,7 +102,7 @@ export default function AvatarPage() {
             </div>
           </Section>
 
-          <Section level={3} id="size" title="Size" note="2xs 16 px đến 6xl 160 px. Chữ viết tắt theo text style Figma: xs đến display lg.">
+          <Section level={3} id="size" title="Size" note="2xs 16 px đến 6xl 160 px. Chữ viết tắt theo text style Figma: xs đến display lg; 2xs chỉ vừa một chữ nên tự lấy chữ đầu.">
             <div className="flex flex-col gap-lg">
               {(["circle", "rounded"] as const).map((shape) => (
                 <div key={shape} className="flex flex-wrap items-end gap-md">

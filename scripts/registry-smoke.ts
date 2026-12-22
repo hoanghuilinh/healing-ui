@@ -359,7 +359,31 @@ const SAMPLES: Record<string, { name: string; jsx: string }> = {
   "rich-text-editor": { name: "RichTextEditor", jsx: '<RichTextEditor aria-label="Nội dung" defaultValue="<p>Chào</p>" />' },
   calendar: { name: "Calendar", jsx: '<Calendar mode="single" />' },
   marker: { name: "Marker", jsx: "<Marker>Hôm nay</Marker>" },
-  "cartesian-chart": { name: "AreaChart", jsx: '<AreaChart data={[{ m: "T1", a: 1 }, { m: "T2", a: 2 }]} index="m" config={{ a: { label: "A" } }} label="A tăng" />' },
+  "chart-labels": { name: "CHART_LABELS_VI", jsx: "<p>{CHART_LABELS_VI.total}</p>" },
+  "chart-base": { name: "ChartDataTable", jsx: '<ChartDataTable caption="A" columns={["Tháng", "A"]} rows={[["T1", "1"]]} />' },
+  "chart-marks": { name: "ChartMarks", jsx: '<ChartMarks label="A" marks={[{ id: "a", heading: "A" }]}><span data-mark="a">A</span></ChartMarks>' },
+  "area-chart": { name: "AreaChart", jsx: '<AreaChart data={[{ m: "T1", a: 1 }, { m: "T2", a: 2 }]} index="m" config={{ a: { label: "A" } }} label="A tăng" />' },
+  "line-chart": { name: "LineChart", jsx: '<LineChart data={[{ m: "T1", a: 1 }, { m: "T2", a: 2 }]} index="m" config={{ a: { label: "A" } }} label="A tăng" />' },
+  "bar-chart": { name: "BarChart", jsx: '<BarChart data={[{ m: "T1", a: 1 }, { m: "T2", a: 2 }]} index="m" config={{ a: { label: "A" } }} label="A tăng" />' },
+  "combo-chart": { name: "ComboChart", jsx: '<ComboChart data={[{ m: "T1", a: 1, b: 2 }]} index="m" config={{ a: { label: "A" }, b: { label: "B" } }} lines={["b"]} label="A và B" />' },
+  "waterfall-chart": { name: "WaterfallChart", jsx: '<WaterfallChart label="Dòng tiền" data={[{ label: "Đầu kỳ", value: 5, total: true }, { label: "Bán", value: 2 }, { label: "Cuối kỳ", total: true }]} />' },
+  histogram: { name: "Histogram", jsx: '<Histogram label="Thời gian tải" data={[1, 2, 2, 3, 3, 3, 4]} />' },
+  "box-plot": { name: "BoxPlot", jsx: '<BoxPlot label="Điểm" index="g" data={[{ g: "A", a: [1, 2, 3, 4, 5, 6] }]} config={{ a: { label: "Điểm" } }} />' },
+  "candlestick-chart": { name: "CandlestickChart", jsx: '<CandlestickChart label="Giá" data={[{ date: "1/12", open: 1, high: 4, low: 1, close: 3 }]} />' },
+  "scatter-chart": { name: "ScatterChart", jsx: '<ScatterChart label="Giá và số bán" data={[{ price: 1, sales: 2 }]} x="price" y="sales" xAxisLabel="Giá" yAxisLabel="Số bán" />' },
+  "radar-chart": { name: "RadarChart", jsx: '<RadarChart label="Kỹ năng" index="n" data={[{ n: "A", a: 3 }, { n: "B", a: 4 }, { n: "C", a: 5 }]} config={{ a: { label: "Điểm" } }} max={5} />' },
+  "activity-gauge": { name: "ActivityGauge", jsx: '<ActivityGauge label="Mục tiêu ngày" data={[{ key: "a", value: 60 }]} config={{ a: { label: "Bước chân" } }} />' },
+  heatmap: { name: "Heatmap", jsx: '<Heatmap label="Lượt xem theo giờ" valueLabel="Lượt xem" rows={["T2"]} columns={["08", "09"]} data={[[1, 2]]} />' },
+  treemap: { name: "Treemap", jsx: '<Treemap label="Ngân sách" data={[{ name: "A", value: 3 }, { name: "B", value: 1 }]} />' },
+  "funnel-chart": { name: "FunnelChart", jsx: '<FunnelChart label="Phễu" data={[{ label: "Xem", value: 10 }, { label: "Mua", value: 4 }]} />' },
+  "sankey-chart": { name: "SankeyChart", jsx: '<SankeyChart label="Luồng" nodes={[{ id: "a", label: "A" }, { id: "b", label: "B" }]} links={[{ source: "a", target: "b", value: 3 }]} />' },
+  "world-map-chart": { name: "WorldMapChart", jsx: '<WorldMapChart label="Khách theo nước" valueLabel="Khách" data={[{ code: "VN", value: 4 }, { code: "JP", value: 2 }]} />' },
+  "vietnam-map-chart": { name: "VietnamMapChart", jsx: '<VietnamMapChart label="Đơn hàng" valueLabel="Đơn hàng" data={[{ name: "Hà Nội", lng: 105.85, lat: 21.03, value: 4 }]} />' },
+  "bar-list": { name: "BarList", jsx: '<BarList label="Nguồn" data={[{ name: "Google", value: 5 }, { name: "Trực tiếp", value: 3 }]} />' },
+  "category-bar": { name: "CategoryBar", jsx: '<CategoryBar label="Dung lượng" config={{ a: { label: "Ảnh" } }} data={[{ key: "a", value: 60 }]} />' },
+  "bullet-chart": { name: "BulletChart", jsx: '<BulletChart label="Doanh thu" value={68} target={85} ranges={[50, 80, 100]} />' },
+  "delta-bar": { name: "DeltaBar", jsx: '<DeltaBar value={25} label="+25%" />' },
+  tracker: { name: "Tracker", jsx: '<Tracker label="Uptime" data={[{ label: "Ngày 1", status: "success" }]} />' },
   "donut-chart": { name: "DonutChart", jsx: '<DonutChart data={[{ key: "a", value: 1 }]} config={{ a: { label: "A" } }} label="A 100%" />' },
   "spark-chart": { name: "SparkChart", jsx: "<SparkChart data={[1, 2, 3]} />" },
   "chart-card": { name: "ChartCard", jsx: '<ChartCard title="Doanh thu">Biểu đồ</ChartCard>' },
@@ -508,9 +532,11 @@ try {
     `${lines.join("\n")}\n\n${extra.join("\n")}\n\nexport default function Page() {\n  return (\n    <main>\n${body.join("\n")}\n    </main>\n  )\n}\n`
   )
   await run("pnpm", ["build"], app)
-  if (missing.length)
+  // Khung trục của area, line, bar…: chỉ dùng bên trong các biểu đồ đó, đã dựng cùng chúng.
+  const remind = missing.filter((name) => name !== "cartesian-frame")
+  if (remind.length)
     console.warn(
-      `registry-smoke: chưa có mẫu render cho ${missing.join(", ")} (thêm vào SAMPLES)`
+      `registry-smoke: chưa có mẫu render cho ${remind.join(", ")} (thêm vào SAMPLES)`
     )
   console.log(
     `registry-smoke: đạt, cài và build ${[...ui, ...blocks].map((i) => i.name).join(", ")}`

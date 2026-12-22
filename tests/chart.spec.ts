@@ -1,88 +1,75 @@
-import { expect, test, type Page } from "@playwright/test"
+import { expect, test, type Locator, type Page } from "@playwright/test"
 
-// Chart: số đo Figma, tooltip chuột và bàn phím, chú thích bật tắt, mốc trục tròn, khung hẹp, trạng thái Chart card.
+// Biểu đồ có trục (Recharts) và Chart card: số đo Figma, tooltip chuột và bàn phím, chú thích bật tắt, mốc trục tròn,
+// khung hẹp, làm nổi một chuỗi, nhãn theo valueFormatter, chữ theo ngôn ngữ. Biểu đồ HTML, SVG ở chart-marks.spec.ts.
 
-const open = async (page: Page, width: number) => {
+const open = async (page: Page, slug: string, width = 1440) => {
   await page.setViewportSize({ width, height: 900 })
-  await page.goto("/docs/components/chart")
+  await page.goto(`/docs/components/${slug}`)
   await page.waitForLoadState("networkidle")
-  await expect(
-    page.locator('[data-slot="area-chart"] .recharts-area-curve').first()
-  ).toBeAttached()
 }
-const ticks = (chart: ReturnType<Page["locator"]>, axis: "x" | "y") =>
-  chart.locator(`.recharts-${axis}Axis-tick-labels text`).allTextContents()
+const chart = (page: Page, slot: string, n = 0) =>
+  page.locator(`[data-slot="${slot}"]`).nth(n)
+const ticks = (root: Locator, axis: "x" | "y") =>
+  root.locator(`.recharts-${axis}Axis-tick-labels text`)
+const frame = (root: Locator) => root.locator('[data-slot="chart-container"]')
 
-test("chart: khung, trục và bảng dữ liệu", async ({ page }) => {
-  await open(page, 1440)
-  const area = page.locator('[data-slot="area-chart"]').first()
-  await expect(area.locator('[data-slot="chart-container"]')).toHaveCSS(
-    "height",
-    "262px"
-  )
-  expect(await ticks(area, "y")).toEqual([
+/** Rê chuột tới một điểm trong khung biểu đồ, tính theo phần của khung, rồi trả về tooltip. */
+const hover = async (page: Page, root: Locator, x: number, y = 0.4) => {
+  await root.scrollIntoViewIfNeeded()
+  const box = (await frame(root).boundingBox())!
+  await page.mouse.move(box.x + box.width * x, box.y + box.height * y)
+  const tip = root.locator('[data-slot="chart-tooltip"]')
+  await expect(tip).toBeVisible()
+  return tip
+}
+
+test("area chart: khung, trục và bảng số liệu", async ({ page }) => {
+  await open(page, "area-chart")
+  const area = chart(page, "area-chart")
+  await expect(frame(area)).toHaveCSS("height", "262px")
+  await expect(ticks(area, "y")).toHaveText([
     "0",
     "1,000",
     "2,000",
     "3,000",
     "4,000",
   ])
-  expect(await ticks(area, "x")).toHaveLength(12)
-  await expect(area.locator(".recharts-area-curve").first()).toHaveAttribute(
-    "stroke",
-    "var(--color-chart-1)"
-  )
-  await expect(area.locator(".recharts-area-curve").first()).toHaveAttribute(
-    "stroke-width",
-    "2"
-  )
+  await expect(ticks(area, "x")).toHaveCount(12)
+  const curve = area.locator(".recharts-area-curve").first()
+  await expect(curve).toHaveAttribute("stroke", "var(--color-chart-1)")
+  await expect(curve).toHaveAttribute("stroke-width", "2")
   await expect(area.getByRole("row")).toHaveCount(13)
   await expect(
     area.getByRole("row", { name: "Aug 2,903 2,012 1,700" })
   ).toBeAttached()
-
-  // Hai trục cùng số mốc nên trùng đường lưới.
-  const combo = page.locator('[data-slot="combo-chart"]')
-  expect(await ticks(combo, "y")).toEqual([
-    "0",
-    "1,000",
-    "2,000",
-    "3,000",
-    "4,000",
+  // 100%: trục là phần trăm, bảng vẫn giữ số thật.
+  const percent = chart(page, "area-chart", 2)
+  await expect(ticks(percent, "y")).toHaveText([
     "0%",
-    "6%",
-    "12%",
-    "18%",
-    "24%",
+    "25%",
+    "50%",
+    "75%",
+    "100%",
   ])
-  // Cột nằm ngang: trục đủ tròn mà không thừa.
-  const bars = page.locator('[data-slot="bar-chart"]').nth(3)
-  expect(await ticks(bars, "x")).toEqual([
-    "0",
-    "500",
-    "1,000",
-    "1,500",
-    "2,000",
-    "2,500",
-  ])
+  await expect(
+    percent.getByRole("row", { name: "Aug 2,903 2,012 1,700" })
+  ).toBeAttached()
 })
 
-test("chart: tooltip bằng chuột và bàn phím", async ({ page }) => {
-  await open(page, 1440)
-  const marks = page.locator('[data-slot="line-chart"]').nth(1)
-  await marks.scrollIntoViewIfNeeded()
-  const box = await marks.locator('[data-slot="chart-container"]').boundingBox()
-  await page.mouse.move(box!.x + box!.width * 0.4, box!.y + 100)
-  const tip = marks.locator('[data-slot="chart-tooltip"]')
-  await expect(tip).toBeVisible()
+test("line chart: tooltip bằng chuột và bàn phím", async ({ page }) => {
+  await open(page, "line-chart")
+  const marks = page.locator('[data-slot="line-chart"]', {
+    hasText: "Forecast",
+  })
+  const tip = await hover(page, marks, 0.4)
   // Kỳ so sánh ghi tên hiển thị, không lộ khoá dữ liệu.
   await expect(tip).toContainText("Last year")
   await expect(tip).not.toContainText("previous")
   await page.mouse.move(0, 0)
 
-  const line = page.locator('[data-slot="line-chart"]').first()
-  const svg = line.getByRole("application", { name: /Website visits/ })
-  await svg.focus()
+  const line = chart(page, "line-chart")
+  await line.getByRole("application", { name: /Website visits/ }).focus()
   await expect(async () => {
     await page.keyboard.press("ArrowRight")
     await expect(line.locator('[data-slot="chart-tooltip"]')).toBeVisible({
@@ -92,14 +79,52 @@ test("chart: tooltip bằng chuột và bàn phím", async ({ page }) => {
   await expect(line.locator('[data-slot="chart-tooltip"]')).toContainText(
     "Organic"
   )
-  await page.keyboard.press("Escape")
 })
 
-test("chart: chú thích bật tắt chuỗi, giữ màu và giữ lại một chuỗi", async ({
+test("biểu đồ có trục: Esc đóng tooltip, sang điểm khác thì hiện lại", async ({
   page,
 }) => {
-  await open(page, 1440)
-  const line = page.locator('[data-slot="line-chart"]').first()
+  await open(page, "line-chart")
+  // Đếm Esc lọt ra ngoài biểu đồ (Dialog nghe ở document).
+  await page.evaluate(() => {
+    document.body.dataset.esc = "0"
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape")
+        document.body.dataset.esc = String(
+          Number(document.body.dataset.esc) + 1
+        )
+    })
+  })
+  const escapes = (count: number) =>
+    expect(page.locator("body")).toHaveAttribute("data-esc", String(count))
+  const line = chart(page, "line-chart")
+  // Focus không nằm trong biểu đồ, chỉ rê chuột.
+  const tip = await hover(page, line, 0.4)
+  const heading = await tip.locator("div").first().textContent()
+  await page.keyboard.press("Escape")
+  await expect(tip).toHaveCount(0)
+  await escapes(0)
+  // Chuột rung trong cùng một điểm thì vẫn đóng.
+  const box = (await frame(line).boundingBox())!
+  const y = box.y + box.height * 0.4
+  await page.mouse.move(box.x + box.width * 0.4 + 2, y)
+  await expect(tip).toHaveCount(0)
+  await page.keyboard.press("Escape")
+  await escapes(1)
+  await page.mouse.move(box.x + box.width * 0.6, y)
+  await expect(tip).toBeVisible()
+  await expect(tip.locator("div").first()).not.toHaveText(heading!)
+  await page.mouse.move(0, 0)
+  await expect(tip).toHaveCount(0)
+  // Quay lại điểm đã đóng: hiện bình thường.
+  await expect(await hover(page, line, 0.4)).toContainText(heading!)
+})
+
+test("line chart: chú thích bật tắt chuỗi, giữ màu và giữ lại một chuỗi", async ({
+  page,
+}) => {
+  await open(page, "line-chart")
+  const line = chart(page, "line-chart")
   const curves = line.locator(".recharts-line-curve")
   await expect(curves).toHaveCount(3)
   const organic = line.getByRole("button", { name: "Organic" })
@@ -118,51 +143,229 @@ test("chart: chú thích bật tắt chuỗi, giữ màu và giữ lại một c
   await expect(curves).toHaveCount(2)
 })
 
-test("chart: donut, spark và chart card", async ({ page }) => {
-  await open(page, 1440)
-  const donut = page.locator('[data-slot="donut-chart"]').first()
-  await expect(donut.locator('[data-slot="chart-container"]')).toHaveCSS(
-    "height",
-    "200px"
+test("bar chart: nằm ngang, nhãn tổng, làm nổi một chuỗi", async ({ page }) => {
+  await open(page, "bar-chart")
+  // Trục đủ tròn mà không thừa.
+  const countries = page.locator('[data-slot="bar-chart"]', {
+    hasText: "Vietnam",
+  })
+  await expect(ticks(countries, "x")).toHaveText([
+    "0",
+    "500",
+    "1,000",
+    "1,500",
+    "2,000",
+    "2,500",
+  ])
+  // Cột chồng: nhãn trên đầu cột là tổng, 2,890 + 2,338 + 1,200 = 6,428.
+  await expect(
+    chart(page, "bar-chart", 1).getByText("6.4K", { exact: true })
+  ).toBeVisible()
+  // highlight: chuỗi khác mờ còn 30%.
+  const bars = chart(page, "bar-chart", 3).locator(".recharts-bar-rectangles")
+  await expect(bars).toHaveCount(3)
+  await expect(bars.nth(0).locator("g[opacity]").first()).toHaveAttribute(
+    "opacity",
+    "1"
   )
+  await expect(bars.nth(1).locator("g[opacity]").first()).toHaveAttribute(
+    "opacity",
+    "0.3"
+  )
+})
+
+test("combo chart: hai trục cùng số mốc nên trùng đường lưới", async ({
+  page,
+}) => {
+  await open(page, "combo-chart")
+  const combo = page.locator('[data-slot="combo-chart"]', {
+    hasText: "Conversion rate",
+  })
+  await expect(ticks(combo, "y")).toHaveText([
+    "0",
+    "1,000",
+    "2,000",
+    "3,000",
+    "4,000",
+    "0%",
+    "6%",
+    "12%",
+    "18%",
+    "24%",
+  ])
+})
+
+test("donut chart, spark chart: cỡ, số lát, tên đọc", async ({ page }) => {
+  await open(page, "donut-chart")
+  const donut = chart(page, "donut-chart")
+  await expect(frame(donut)).toHaveCSS("height", "200px")
   await expect(donut.locator(".recharts-pie-sector")).toHaveCount(5)
   await expect(
     donut.getByRole("row", { name: "Mobile web 310 31%" })
   ).toBeAttached()
 
+  await open(page, "spark-chart")
   const spark = page.getByRole("img", { name: "Up over 7 days" }).first()
   await expect(spark).toHaveCSS("width", "80px")
   await expect(spark).toHaveCSS("height", "32px")
+})
 
-  const cards = page.locator('[data-slot="chart-card"]')
+test("waterfall chart: tổng tự cộng, tooltip, nhãn theo valueFormatter", async ({
+  page,
+}) => {
+  await open(page, "waterfall-chart")
+  const cash = chart(page, "waterfall-chart")
+  await expect(frame(cash)).toHaveCSS("height", "262px")
+  await expect(cash.getByRole("row", { name: /^Start/ })).toHaveText(
+    "StartTotal4,200"
+  )
+  await expect(cash.getByRole("row", { name: /^Refunds/ })).toHaveText(
+    "Refunds−4006,500"
+  )
+  await expect(cash.getByRole("row", { name: /^End/ })).toHaveText(
+    "EndTotal3,400"
+  )
+  const tip = await hover(page, cash, 0.5)
+  await expect(tip).toContainText("Running total")
+
+  // Chi phí: tăng là xấu nên cột tăng màu đỏ, cột giảm màu xanh; nhãn có đơn vị và dấu.
+  const cost = chart(page, "waterfall-chart", 2)
+  const swatch = (name: string) =>
+    cost
+      .locator('[data-slot="chart-legend"] li', { hasText: name })
+      .locator("[aria-hidden]")
+  await expect(swatch("Increase")).toHaveAttribute(
+    "style",
+    /--color-chart-negative/
+  )
+  await expect(swatch("Decrease")).toHaveAttribute(
+    "style",
+    /--color-chart-positive/
+  )
+  for (const text of ["$82k", "+$18k", "−$21k", "$76k"])
+    await expect(cost.locator("svg").getByText(text)).toBeVisible()
+})
+
+test("histogram: khoảng tròn, trung bình, tỉ lệ cộng đủ", async ({ page }) => {
+  await open(page, "histogram")
+  const raw = chart(page, "histogram")
+  await expect(raw.locator("svg").getByText("Mean 197 ms")).toBeVisible()
+  const counts = await raw
+    .locator("tbody tr td:first-of-type")
+    .allTextContents()
+  // 240 số đo, mỗi số nằm trong đúng một khoảng.
+  expect(counts.map(Number).reduce((a, b) => a + b, 0)).toBe(240)
+  await expect(
+    raw.getByRole("row", { name: "100 ms – 125 ms 19 7.9%" })
+  ).toBeAttached()
+  const tip = await hover(page, raw, 0.15, 0.8)
+  await expect(tip).toContainText("Requests")
+  await expect(tip).toContainText("Share")
+})
+
+test("box plot: năm số thống kê, ngoại lai, nhóm ít mẫu hiện từng điểm", async ({
+  page,
+}) => {
+  await open(page, "box-plot")
+  const delivery = chart(page, "box-plot")
+  await expect(delivery.getByRole("row", { name: /^North/ })).toHaveText(
+    "North1.52.43.145.8None480"
+  )
+  await expect(delivery.getByRole("row", { name: /^South/ })).toHaveText(
+    "South0.81.52.234.45.6, 6.1640"
+  )
+  const tip = await hover(page, delivery, 0.15)
+  await expect(tip).toContainText("Median")
+  await expect(tip).toContainText("480")
+
+  const scores = chart(page, "box-plot", 1)
+  // Tứ phân vị nội suy như QUARTILE.INC của Excel.
+  await expect(
+    scores.getByRole("row", { name: "Sales Web 40 46.75 54.5 62.25 70 94 40" })
+  ).toBeAttached()
+  // Số thô: 5 hộp, còn nhóm Pilot trên App (4 mẫu) là 4 điểm; thêm 3 ngoại lai của Web.
+  await expect(scores.locator("svg circle")).toHaveCount(7)
+})
+
+test("candlestick chart: nến tăng rỗng, nến giảm đặc, đổi màu theo thị trường", async ({
+  page,
+}) => {
+  await open(page, "candlestick-chart")
+  const price = chart(page, "candlestick-chart")
+  await expect(price.getByRole("row")).toHaveCount(21)
+  await expect(price.getByRole("row", { name: /^Nov 10/ })).toHaveText(
+    "Nov 10167.5173.8164.6171.9Up +2.63%"
+  )
+  // Trục giá không bắt đầu từ 0.
+  await expect(ticks(price, "y").first()).toHaveText("160")
+  const legend = (n: number, name: string) =>
+    chart(page, "candlestick-chart", n)
+      .locator('[data-slot="chart-legend"] li', { hasText: name })
+      .locator("[aria-hidden]")
+  await expect(legend(0, "Up")).toHaveAttribute("style", /chart-positive/)
+  await expect(legend(2, "Up")).toHaveAttribute("style", /chart-negative/)
+  const tip = await hover(page, price, 0.5)
+  for (const text of ["Open", "High", "Low", "Close"])
+    await expect(tip).toContainText(text)
+})
+
+test("chart: tự ghép với Recharts, chữ và số theo ngôn ngữ", async ({
+  page,
+}) => {
+  await open(page, "chart")
+  const money = page.getByRole("application", { name: /Money in and out/ })
+  await expect(money.locator(".recharts-bar-rectangle")).toHaveCount(12)
+  await expect(money).toContainText("−$30k")
+
+  const line = chart(page, "line-chart")
+  await expect(ticks(line, "y").last()).toHaveText("4.000")
+  await expect(line.locator("svg").getByText("Mục tiêu")).toBeVisible()
+  await expect(
+    line.getByRole("columnheader", { name: "Danh mục" })
+  ).toBeAttached()
+  await expect(
+    chart(page, "donut-chart").getByRole("columnheader", { name: "Tỉ lệ" })
+  ).toBeAttached()
+})
+
+test("chart card: đổi kỳ, tải lại, giữ chiều cao, đọc trạng thái", async ({
+  page,
+}) => {
+  await open(page, "chart-card")
   const visits = page.getByRole("region", { name: "Website visits" })
   await expect(visits).toContainText("84,502")
   await visits.getByRole("radio", { name: "3 months" }).click()
   await expect(visits.getByRole("row")).toHaveCount(4)
+  // Bảng số liệu nằm ngoài vùng status, không bị đọc cả bảng khi biểu đồ hiện ra.
+  await expect(visits.getByRole("status")).toBeEmpty()
 
-  const orders = cards.nth(1)
-  await expect(orders).toContainText("Couldn’t load data")
+  const orders = page.getByRole("region", { name: "Orders" })
+  const status = orders.getByRole("status")
+  await expect(status).toContainText("Couldn’t load data")
   const before = (await orders.boundingBox())!.height
   await orders.getByRole("button", { name: "Try again" }).click()
   await expect(orders).toHaveAttribute("aria-busy", "true")
+  await expect(status).toContainText("Loading chart")
   expect((await orders.boundingBox())!.height).toBe(before)
   await expect(orders.locator('[data-slot="bar-chart"]')).toBeVisible()
+  await expect(status).toBeEmpty()
   expect(
     Math.abs((await orders.boundingBox())!.height - before)
   ).toBeLessThanOrEqual(1)
 })
 
-test("chart: khung hẹp", async ({ page }) => {
-  await open(page, 375)
-  const area = page.locator('[data-slot="area-chart"]').first()
-  await expect(area.locator('[data-slot="chart-container"]')).toHaveCSS(
-    "height",
-    "222px"
-  )
-  expect(await ticks(area, "x")).toEqual(["Jan", "Dec"])
-  expect(
-    await page.evaluate(
-      () => document.documentElement.scrollWidth <= window.innerWidth
-    )
-  ).toBe(true)
+test("biểu đồ có trục: khung hẹp", async ({ page }) => {
+  await open(page, "area-chart", 375)
+  const area = chart(page, "area-chart")
+  await expect(frame(area)).toHaveCSS("height", "222px")
+  // 12 tháng không đủ chỗ: chỉ ghi đầu và cuối.
+  await expect(ticks(area, "x")).toHaveText(["Jan", "Dec"])
+  // 4 vùng thì đủ chỗ: ghi hết.
+  await open(page, "box-plot", 375)
+  await expect(ticks(chart(page, "box-plot"), "x")).toHaveText([
+    "North",
+    "Central",
+    "South",
+    "Islands",
+  ])
 })

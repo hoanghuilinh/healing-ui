@@ -8,7 +8,7 @@ import { cn } from "@/registry/healing/lib/utils"
 // Figma Property field (18561:8443) và .Property value (18561:8442), bảng ánh xạ docs/mapping/property-field.md.
 // Một dòng thuộc tính của bản ghi: cột nhãn 128 (icon 20, nhãn, nút thêm), ô giá trị bấm để sửa tại chỗ.
 
-const PropertyFieldContext = React.createContext<{ labelId: string } | null>(null)
+const PropertyFieldContext = React.createContext<{ label: React.ReactNode; labelId: string } | null>(null)
 
 function usePropertyField() {
   const ctx = React.useContext(PropertyFieldContext)
@@ -17,7 +17,7 @@ function usePropertyField() {
 }
 
 type PropertyFieldProps = Omit<React.ComponentProps<"div">, "children"> & {
-  /** Nhãn thuộc tính (Status, Assignee, Due date). Nối với ô giá trị bằng aria-labelledby. */
+  /** Nhãn thuộc tính (Status, Assignee, Due date). Cũng là phần đầu tên của ô giá trị. */
   label: React.ReactNode
   /** Icon 20 trước nhãn (trang trí, ẩn với trình đọc). Figma showIcon, icon. */
   icon?: React.ReactNode
@@ -30,7 +30,7 @@ type PropertyFieldProps = Omit<React.ComponentProps<"div">, "children"> & {
 function PropertyField({ label, icon, action, className, children, ...props }: PropertyFieldProps) {
   const labelId = React.useId()
   return (
-    <PropertyFieldContext.Provider value={{ labelId }}>
+    <PropertyFieldContext.Provider value={{ label, labelId }}>
       <div data-slot="property-field" className={cn("flex w-full min-w-0 items-start gap-md", className)} {...props}>
         <div data-slot="property-field-label" className="flex h-10 w-32 shrink-0 items-center gap-md">
           {icon != null && (
@@ -71,8 +71,7 @@ type PropertyFieldValueProps = Omit<React.ComponentProps<"button">, "type"> & {
  * Tên nút gồm nhãn và giá trị (ví dụ "Status In progress"); trống đọc chữ placeholder.
  */
 function PropertyFieldValue({ type = "text", placeholder = "Empty", className, children, ...props }: PropertyFieldValueProps) {
-  const { labelId } = usePropertyField()
-  const valueId = React.useId()
+  const { label } = usePropertyField()
   const empty = children == null || children === "" || (Array.isArray(children) && children.length === 0)
   return (
     <button
@@ -80,11 +79,12 @@ function PropertyFieldValue({ type = "text", placeholder = "Empty", className, c
       data-slot="property-field-value"
       data-type={type}
       data-empty={empty || undefined}
-      aria-labelledby={`${labelId} ${valueId}`}
       className={cn(VALUE_CLASS, className)}
       {...props}
     >
-      <span id={valueId} className={cn("flex min-w-0 flex-1 flex-wrap items-center gap-xs", empty && "text-placeholder")}>
+      {/* Không dùng aria-labelledby: chữ tắt trong avatar là trang trí nên sẽ bị báo thiếu trong tên nút (WCAG 2.5.3). */}
+      <span className="sr-only">{label} </span>
+      <span className={cn("flex min-w-0 flex-1 flex-wrap items-center gap-xs", empty && "text-placeholder")}>
         {empty ? placeholder : children}
       </span>
       {type === "select" && (

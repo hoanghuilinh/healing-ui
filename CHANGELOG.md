@@ -2,6 +2,24 @@
 
 Thay đổi của component phát hành qua registry `@healing` (cài bằng `npx shadcn add @healing/<tên>`). Component Stable: mọi thay đổi sau đều ghi ở đây (docs/components-plan.md F3).
 
+## 23/12/2026
+
+- **Component**: 18 biểu đồ mới (Stable), mỗi loại cài riêng:
+  - Phân bố: `histogram`, `box-plot`, `scatter-chart` (thêm `size` thành biểu đồ bong bóng), `heatmap` (ma trận và lịch).
+  - Thành phần, xếp hạng: `treemap`, `funnel-chart`, `category-bar`, `bar-list`.
+  - Thay đổi, so mục tiêu: `waterfall-chart`, `candlestick-chart`, `bullet-chart`, `delta-bar`, `radar-chart`, `activity-gauge`.
+  - Luồng, vị trí, trạng thái: `sankey-chart`, `world-map-chart`, `vietnam-map-chart`, `tracker`.
+- **Component**: `chart-labels`: bộ chữ tiếng Việt, tiếng Nhật cho mọi biểu đồ (`labels={CHART_LABELS_VI}`), dùng cùng `locale` để số và ngày viết đúng kiểu.
+- **Đổi tên tệp**: mục `cartesian-chart` tách thành `area-chart`, `line-chart`, `bar-chart`, `combo-chart`. Đã cài `cartesian-chart` thì vẫn chạy; muốn nhận bản mới thì cài từng loại rồi đổi đường dẫn import. Tên component và prop không đổi.
+- **Area, Line, Bar, Combo, Donut chart**: thêm `locale`, `labels`. Sửa lỗi `highlight` của Bar chart, Combo chart không làm mờ các chuỗi còn lại. Khung hẹp chỉ rút nhãn trục X còn đầu và cuối khi thật sự thiếu chỗ (trước đây luôn rút). Nhãn số trên cột theo đúng `valueFormatter` (trước đây mất đơn vị).
+- **Chart card**: thêm `labels`; trạng thái tải, trống, lỗi được đọc ra khi đổi; nội dung giãn theo thẻ nên các thẻ cùng hàng cao bằng nhau. Mặc định không đổi.
+- **Avatar** cỡ 2xs: chữ viết tắt chỉ hiện chữ đầu (hai chữ không vừa khung 16 px). Tên đọc bởi trình đọc màn hình không đổi.
+- **Property field**: tên của ô giá trị lấy từ chính nội dung nút ("Assignee Hoàng Linh") thay cho `aria-labelledby`, nên avatar trong ô không làm sai tên.
+- **Chart** (khung chung của biểu đồ Recharts): trong lúc tải, trước khi đo được khung, trang trên điện thoại không còn cuộn ngang (trước đây khung tạm rộng 640 px).
+- **Tooltip của biểu đồ**: Esc đóng tooltip dù chỉ rê chuột (WCAG 1.4.13), sang điểm khác thì hiện lại; biểu đồ trong Dialog thì Esc lần đầu đóng tooltip, lần sau đóng Dialog.
+- **Trang Charts**: từ 14 lên 33 mẫu, xếp theo câu hỏi cần trả lời; mỗi mẫu là một thẻ hoàn chỉnh để chép.
+- **Docs**: mở thẳng một trang thì mục lục bên trái tự cuộn tới dòng đang mở.
+
 ## 22/12/2026
 
 - **Tabs**: hàng tab ngang dài hơn khung tự cuộn trong hàng (trước đây cả trang cuộn ngang), tab đang chọn luôn cuộn vào khung kể cả khi đổi bề ngang cửa sổ. Khi hàng cuộn, vòng focus là viền phía trong tab để không bị cắt. API không đổi.

@@ -82,6 +82,66 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Disabled"
   },
   {
+    "page": "Activity gauge",
+    "href": "/docs/components/activity-gauge",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Activity gauge",
+    "href": "/docs/components/activity-gauge",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Activity gauge",
+    "href": "/docs/components/activity-gauge",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Activity gauge",
+    "href": "/docs/components/activity-gauge",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Activity gauge",
+    "href": "/docs/components/activity-gauge",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Activity gauge",
+    "href": "/docs/components/activity-gauge",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Activity gauge",
+    "href": "/docs/components/activity-gauge",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Activity gauge",
+    "href": "/docs/components/activity-gauge",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Activity gauge",
+    "href": "/docs/components/activity-gauge",
+    "id": "size",
+    "title": "Size"
+  },
+  {
+    "page": "Activity gauge",
+    "href": "/docs/components/activity-gauge",
+    "id": "legend",
+    "title": "Chú thích có số, bên phải"
+  },
+  {
     "page": "Alert",
     "href": "/docs/components/alert",
     "id": "installation",
@@ -320,6 +380,84 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "href": "/docs/components/app-bar",
     "id": "android",
     "title": "Android"
+  },
+  {
+    "page": "Area chart",
+    "href": "/docs/components/area-chart",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Area chart",
+    "href": "/docs/components/area-chart",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Area chart",
+    "href": "/docs/components/area-chart",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Area chart",
+    "href": "/docs/components/area-chart",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Area chart",
+    "href": "/docs/components/area-chart",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Area chart",
+    "href": "/docs/components/area-chart",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Area chart",
+    "href": "/docs/components/area-chart",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Area chart",
+    "href": "/docs/components/area-chart",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Area chart",
+    "href": "/docs/components/area-chart",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Area chart",
+    "href": "/docs/components/area-chart",
+    "id": "type",
+    "title": "Cạnh nhau"
+  },
+  {
+    "page": "Area chart",
+    "href": "/docs/components/area-chart",
+    "id": "stacked",
+    "title": "Cộng dồn"
+  },
+  {
+    "page": "Area chart",
+    "href": "/docs/components/area-chart",
+    "id": "percent",
+    "title": "Tỉ lệ 100%"
+  },
+  {
+    "page": "Area chart",
+    "href": "/docs/components/area-chart",
+    "id": "marks",
+    "title": "So kỳ trước, mục tiêu, mốc"
   },
   {
     "page": "Aspect ratio",
@@ -952,6 +1090,210 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Size và mũi tên"
   },
   {
+    "page": "Bar chart",
+    "href": "/docs/components/bar-chart",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Bar chart",
+    "href": "/docs/components/bar-chart",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Bar chart",
+    "href": "/docs/components/bar-chart",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Bar chart",
+    "href": "/docs/components/bar-chart",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Bar chart",
+    "href": "/docs/components/bar-chart",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Bar chart",
+    "href": "/docs/components/bar-chart",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Bar chart",
+    "href": "/docs/components/bar-chart",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Bar chart",
+    "href": "/docs/components/bar-chart",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Bar chart",
+    "href": "/docs/components/bar-chart",
+    "id": "type",
+    "title": "Cạnh nhau"
+  },
+  {
+    "page": "Bar chart",
+    "href": "/docs/components/bar-chart",
+    "id": "stacked",
+    "title": "Chồng, có sọc và nhãn"
+  },
+  {
+    "page": "Bar chart",
+    "href": "/docs/components/bar-chart",
+    "id": "percent",
+    "title": "Tỉ lệ 100%"
+  },
+  {
+    "page": "Bar chart",
+    "href": "/docs/components/bar-chart",
+    "id": "highlight",
+    "title": "Làm nổi một chuỗi"
+  },
+  {
+    "page": "Bar chart",
+    "href": "/docs/components/bar-chart",
+    "id": "horizontal",
+    "title": "Nằm ngang"
+  },
+  {
+    "page": "Bar list",
+    "href": "/docs/components/bar-list",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Bar list",
+    "href": "/docs/components/bar-list",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Bar list",
+    "href": "/docs/components/bar-list",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Bar list",
+    "href": "/docs/components/bar-list",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Bar list",
+    "href": "/docs/components/bar-list",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Bar list",
+    "href": "/docs/components/bar-list",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Bar list",
+    "href": "/docs/components/bar-list",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Bar list",
+    "href": "/docs/components/bar-list",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Bar list",
+    "href": "/docs/components/bar-list",
+    "id": "basic",
+    "title": "Cơ bản"
+  },
+  {
+    "page": "Bar list",
+    "href": "/docs/components/bar-list",
+    "id": "link",
+    "title": "Icon và link"
+  },
+  {
+    "page": "Bar list",
+    "href": "/docs/components/bar-list",
+    "id": "select",
+    "title": "Bấm để lọc"
+  },
+  {
+    "page": "Box plot",
+    "href": "/docs/components/box-plot",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Box plot",
+    "href": "/docs/components/box-plot",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Box plot",
+    "href": "/docs/components/box-plot",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Box plot",
+    "href": "/docs/components/box-plot",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Box plot",
+    "href": "/docs/components/box-plot",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Box plot",
+    "href": "/docs/components/box-plot",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Box plot",
+    "href": "/docs/components/box-plot",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Box plot",
+    "href": "/docs/components/box-plot",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Box plot",
+    "href": "/docs/components/box-plot",
+    "id": "summary",
+    "title": "Tính sẵn ở máy chủ"
+  },
+  {
+    "page": "Box plot",
+    "href": "/docs/components/box-plot",
+    "id": "raw",
+    "title": "Số thô, hai chuỗi"
+  },
+  {
     "page": "Breadcrumb",
     "href": "/docs/components/breadcrumb",
     "id": "installation",
@@ -1118,6 +1460,66 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "href": "/docs/components/bubble",
     "id": "reaction-picker",
     "title": "Reaction picker"
+  },
+  {
+    "page": "Bullet chart",
+    "href": "/docs/components/bullet-chart",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Bullet chart",
+    "href": "/docs/components/bullet-chart",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Bullet chart",
+    "href": "/docs/components/bullet-chart",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Bullet chart",
+    "href": "/docs/components/bullet-chart",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Bullet chart",
+    "href": "/docs/components/bullet-chart",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Bullet chart",
+    "href": "/docs/components/bullet-chart",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Bullet chart",
+    "href": "/docs/components/bullet-chart",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Bullet chart",
+    "href": "/docs/components/bullet-chart",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Bullet chart",
+    "href": "/docs/components/bullet-chart",
+    "id": "size",
+    "title": "Size"
+  },
+  {
+    "page": "Bullet chart",
+    "href": "/docs/components/bullet-chart",
+    "id": "list",
+    "title": "Nhiều chỉ số"
   },
   {
     "page": "Button",
@@ -1480,6 +1882,72 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Ngày có sự kiện, header tĩnh"
   },
   {
+    "page": "Candlestick chart",
+    "href": "/docs/components/candlestick-chart",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Candlestick chart",
+    "href": "/docs/components/candlestick-chart",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Candlestick chart",
+    "href": "/docs/components/candlestick-chart",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Candlestick chart",
+    "href": "/docs/components/candlestick-chart",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Candlestick chart",
+    "href": "/docs/components/candlestick-chart",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Candlestick chart",
+    "href": "/docs/components/candlestick-chart",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Candlestick chart",
+    "href": "/docs/components/candlestick-chart",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Candlestick chart",
+    "href": "/docs/components/candlestick-chart",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Candlestick chart",
+    "href": "/docs/components/candlestick-chart",
+    "id": "basic",
+    "title": "Cơ bản"
+  },
+  {
+    "page": "Candlestick chart",
+    "href": "/docs/components/candlestick-chart",
+    "id": "marks",
+    "title": "Giá mục tiêu và mốc"
+  },
+  {
+    "page": "Candlestick chart",
+    "href": "/docs/components/candlestick-chart",
+    "id": "market",
+    "title": "Màu theo thị trường"
+  },
+  {
     "page": "Card",
     "href": "/docs/components/card",
     "id": "installation",
@@ -1654,6 +2122,66 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Tự chạy"
   },
   {
+    "page": "Category bar",
+    "href": "/docs/components/category-bar",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Category bar",
+    "href": "/docs/components/category-bar",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Category bar",
+    "href": "/docs/components/category-bar",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Category bar",
+    "href": "/docs/components/category-bar",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Category bar",
+    "href": "/docs/components/category-bar",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Category bar",
+    "href": "/docs/components/category-bar",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Category bar",
+    "href": "/docs/components/category-bar",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Category bar",
+    "href": "/docs/components/category-bar",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Category bar",
+    "href": "/docs/components/category-bar",
+    "id": "parts",
+    "title": "Tỉ trọng"
+  },
+  {
+    "page": "Category bar",
+    "href": "/docs/components/category-bar",
+    "id": "marker",
+    "title": "Thang điểm"
+  },
+  {
     "page": "Chain of thought",
     "href": "/docs/components/chain-of-thought",
     "id": "installation",
@@ -1764,80 +2292,80 @@ export const DOC_SECTIONS: readonly DocSection[] = [
   {
     "page": "Chart",
     "href": "/docs/components/chart",
-    "id": "area",
-    "title": "Area chart"
+    "id": "compose",
+    "title": "Tự ghép với Recharts"
   },
   {
     "page": "Chart",
     "href": "/docs/components/chart",
-    "id": "area-stacked",
-    "title": "Area chart: cộng dồn"
+    "id": "color",
+    "title": "Màu"
   },
   {
     "page": "Chart",
     "href": "/docs/components/chart",
-    "id": "line",
-    "title": "Line chart"
+    "id": "locale",
+    "title": "Ngôn ngữ"
   },
   {
-    "page": "Chart",
-    "href": "/docs/components/chart",
-    "id": "line-marks",
-    "title": "Line chart: mục tiêu, mốc, dự báo"
+    "page": "Chart card",
+    "href": "/docs/components/chart-card",
+    "id": "installation",
+    "title": "Installation"
   },
   {
-    "page": "Chart",
-    "href": "/docs/components/chart",
-    "id": "bar",
-    "title": "Bar chart"
+    "page": "Chart card",
+    "href": "/docs/components/chart-card",
+    "id": "usage",
+    "title": "Usage"
   },
   {
-    "page": "Chart",
-    "href": "/docs/components/chart",
-    "id": "bar-stacked",
-    "title": "Bar chart: chồng, sọc và nhãn"
+    "page": "Chart card",
+    "href": "/docs/components/chart-card",
+    "id": "composition",
+    "title": "Composition"
   },
   {
-    "page": "Chart",
-    "href": "/docs/components/chart",
-    "id": "bar-percent",
-    "title": "Bar chart: tỉ lệ 100%"
+    "page": "Chart card",
+    "href": "/docs/components/chart-card",
+    "id": "accessibility",
+    "title": "Accessibility"
   },
   {
-    "page": "Chart",
-    "href": "/docs/components/chart",
-    "id": "bar-horizontal",
-    "title": "Bar chart: nằm ngang"
+    "page": "Chart card",
+    "href": "/docs/components/chart-card",
+    "id": "examples",
+    "title": "Examples"
   },
   {
-    "page": "Chart",
-    "href": "/docs/components/chart",
-    "id": "combo",
-    "title": "Combo chart: hai trục"
+    "page": "Chart card",
+    "href": "/docs/components/chart-card",
+    "id": "api-reference",
+    "title": "API Reference"
   },
   {
-    "page": "Chart",
-    "href": "/docs/components/chart",
-    "id": "donut",
-    "title": "Donut chart"
+    "page": "Chart card",
+    "href": "/docs/components/chart-card",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
   },
   {
-    "page": "Chart",
-    "href": "/docs/components/chart",
-    "id": "spark",
-    "title": "Spark chart"
+    "page": "Chart card",
+    "href": "/docs/components/chart-card",
+    "id": "figma-diff",
+    "title": "Khác Figma"
   },
   {
-    "page": "Chart",
-    "href": "/docs/components/chart",
-    "id": "card",
-    "title": "Chart card"
+    "page": "Chart card",
+    "href": "/docs/components/chart-card",
+    "id": "default",
+    "title": "Cơ bản"
   },
   {
-    "page": "Chart",
-    "href": "/docs/components/chart",
-    "id": "card-states",
-    "title": "Chart card: trạng thái"
+    "page": "Chart card",
+    "href": "/docs/components/chart-card",
+    "id": "states",
+    "title": "Trạng thái"
   },
   {
     "page": "Chat",
@@ -2728,6 +3256,66 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Lỗi"
   },
   {
+    "page": "Combo chart",
+    "href": "/docs/components/combo-chart",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Combo chart",
+    "href": "/docs/components/combo-chart",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Combo chart",
+    "href": "/docs/components/combo-chart",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Combo chart",
+    "href": "/docs/components/combo-chart",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Combo chart",
+    "href": "/docs/components/combo-chart",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Combo chart",
+    "href": "/docs/components/combo-chart",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Combo chart",
+    "href": "/docs/components/combo-chart",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Combo chart",
+    "href": "/docs/components/combo-chart",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Combo chart",
+    "href": "/docs/components/combo-chart",
+    "id": "single",
+    "title": "Một trục"
+  },
+  {
+    "page": "Combo chart",
+    "href": "/docs/components/combo-chart",
+    "id": "dual",
+    "title": "Hai trục"
+  },
+  {
     "page": "Combobox",
     "href": "/docs/components/combobox",
     "id": "installation",
@@ -3454,6 +4042,66 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Sự kiện gần giờ nhau"
   },
   {
+    "page": "Delta bar",
+    "href": "/docs/components/delta-bar",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Delta bar",
+    "href": "/docs/components/delta-bar",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Delta bar",
+    "href": "/docs/components/delta-bar",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Delta bar",
+    "href": "/docs/components/delta-bar",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Delta bar",
+    "href": "/docs/components/delta-bar",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Delta bar",
+    "href": "/docs/components/delta-bar",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Delta bar",
+    "href": "/docs/components/delta-bar",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Delta bar",
+    "href": "/docs/components/delta-bar",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Delta bar",
+    "href": "/docs/components/delta-bar",
+    "id": "basic",
+    "title": "Trong danh sách"
+  },
+  {
+    "page": "Delta bar",
+    "href": "/docs/components/delta-bar",
+    "id": "cost",
+    "title": "Khi giảm là tốt"
+  },
+  {
     "page": "Description list",
     "href": "/docs/components/description-list",
     "id": "installation",
@@ -3704,6 +4352,78 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "href": "/docs/components/direction-provider",
     "id": "rtl",
     "title": "Phải sang trái"
+  },
+  {
+    "page": "Donut chart",
+    "href": "/docs/components/donut-chart",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Donut chart",
+    "href": "/docs/components/donut-chart",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Donut chart",
+    "href": "/docs/components/donut-chart",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Donut chart",
+    "href": "/docs/components/donut-chart",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Donut chart",
+    "href": "/docs/components/donut-chart",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Donut chart",
+    "href": "/docs/components/donut-chart",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Donut chart",
+    "href": "/docs/components/donut-chart",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Donut chart",
+    "href": "/docs/components/donut-chart",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Donut chart",
+    "href": "/docs/components/donut-chart",
+    "id": "donut",
+    "title": "Donut"
+  },
+  {
+    "page": "Donut chart",
+    "href": "/docs/components/donut-chart",
+    "id": "pie",
+    "title": "Pie"
+  },
+  {
+    "page": "Donut chart",
+    "href": "/docs/components/donut-chart",
+    "id": "size",
+    "title": "Size"
+  },
+  {
+    "page": "Donut chart",
+    "href": "/docs/components/donut-chart",
+    "id": "highlight",
+    "title": "Làm nổi một phần"
   },
   {
     "page": "Dot",
@@ -4582,6 +5302,72 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Trạng thái dòng tệp"
   },
   {
+    "page": "Funnel chart",
+    "href": "/docs/components/funnel-chart",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Funnel chart",
+    "href": "/docs/components/funnel-chart",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Funnel chart",
+    "href": "/docs/components/funnel-chart",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Funnel chart",
+    "href": "/docs/components/funnel-chart",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Funnel chart",
+    "href": "/docs/components/funnel-chart",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Funnel chart",
+    "href": "/docs/components/funnel-chart",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Funnel chart",
+    "href": "/docs/components/funnel-chart",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Funnel chart",
+    "href": "/docs/components/funnel-chart",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Funnel chart",
+    "href": "/docs/components/funnel-chart",
+    "id": "vertical",
+    "title": "Dọc"
+  },
+  {
+    "page": "Funnel chart",
+    "href": "/docs/components/funnel-chart",
+    "id": "horizontal",
+    "title": "Ngang"
+  },
+  {
+    "page": "Funnel chart",
+    "href": "/docs/components/funnel-chart",
+    "id": "problem",
+    "title": "Chỉ ra bước có vấn đề"
+  },
+  {
     "page": "Gantt chart",
     "href": "/docs/components/gantt-chart",
     "id": "installation",
@@ -4646,6 +5432,144 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "href": "/docs/components/gantt-chart",
     "id": "controlled",
     "title": "Điều khiển nhóm mở"
+  },
+  {
+    "page": "Heatmap",
+    "href": "/docs/components/heatmap",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Heatmap",
+    "href": "/docs/components/heatmap",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Heatmap",
+    "href": "/docs/components/heatmap",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Heatmap",
+    "href": "/docs/components/heatmap",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Heatmap",
+    "href": "/docs/components/heatmap",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Heatmap",
+    "href": "/docs/components/heatmap",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Heatmap",
+    "href": "/docs/components/heatmap",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Heatmap",
+    "href": "/docs/components/heatmap",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Heatmap",
+    "href": "/docs/components/heatmap",
+    "id": "matrix",
+    "title": "Hàng × cột"
+  },
+  {
+    "page": "Heatmap",
+    "href": "/docs/components/heatmap",
+    "id": "diverging",
+    "title": "Chênh lệch quanh 0"
+  },
+  {
+    "page": "Heatmap",
+    "href": "/docs/components/heatmap",
+    "id": "calendar",
+    "title": "Lịch từng ngày"
+  },
+  {
+    "page": "Heatmap",
+    "href": "/docs/components/heatmap",
+    "id": "locale",
+    "title": "Tiếng Việt, tuần từ thứ Hai"
+  },
+  {
+    "page": "Histogram",
+    "href": "/docs/components/histogram",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Histogram",
+    "href": "/docs/components/histogram",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Histogram",
+    "href": "/docs/components/histogram",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Histogram",
+    "href": "/docs/components/histogram",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Histogram",
+    "href": "/docs/components/histogram",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Histogram",
+    "href": "/docs/components/histogram",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Histogram",
+    "href": "/docs/components/histogram",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Histogram",
+    "href": "/docs/components/histogram",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Histogram",
+    "href": "/docs/components/histogram",
+    "id": "raw",
+    "title": "Số đo thô"
+  },
+  {
+    "page": "Histogram",
+    "href": "/docs/components/histogram",
+    "id": "bins",
+    "title": "Số khoảng"
+  },
+  {
+    "page": "Histogram",
+    "href": "/docs/components/histogram",
+    "id": "counted",
+    "title": "Đếm sẵn ở máy chủ"
   },
   {
     "page": "Hover card",
@@ -5506,6 +6430,78 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Trên nền brand"
   },
   {
+    "page": "Line chart",
+    "href": "/docs/components/line-chart",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Line chart",
+    "href": "/docs/components/line-chart",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Line chart",
+    "href": "/docs/components/line-chart",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Line chart",
+    "href": "/docs/components/line-chart",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Line chart",
+    "href": "/docs/components/line-chart",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Line chart",
+    "href": "/docs/components/line-chart",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Line chart",
+    "href": "/docs/components/line-chart",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Line chart",
+    "href": "/docs/components/line-chart",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Line chart",
+    "href": "/docs/components/line-chart",
+    "id": "interactive",
+    "title": "Chú thích bấm được"
+  },
+  {
+    "page": "Line chart",
+    "href": "/docs/components/line-chart",
+    "id": "labels",
+    "title": "Tên ở cuối đường"
+  },
+  {
+    "page": "Line chart",
+    "href": "/docs/components/line-chart",
+    "id": "marks",
+    "title": "Mục tiêu, mốc, dự báo"
+  },
+  {
+    "page": "Line chart",
+    "href": "/docs/components/line-chart",
+    "id": "curve",
+    "title": "Bậc thang"
+  },
+  {
     "page": "Link",
     "href": "/docs/components/link",
     "id": "installation",
@@ -5678,6 +6674,72 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "href": "/docs/components/list",
     "id": "swipe",
     "title": "Vuốt dòng (swipe actions)"
+  },
+  {
+    "page": "Map chart",
+    "href": "/docs/components/map-chart",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Map chart",
+    "href": "/docs/components/map-chart",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Map chart",
+    "href": "/docs/components/map-chart",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Map chart",
+    "href": "/docs/components/map-chart",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Map chart",
+    "href": "/docs/components/map-chart",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Map chart",
+    "href": "/docs/components/map-chart",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Map chart",
+    "href": "/docs/components/map-chart",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Map chart",
+    "href": "/docs/components/map-chart",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Map chart",
+    "href": "/docs/components/map-chart",
+    "id": "world",
+    "title": "Thế giới"
+  },
+  {
+    "page": "Map chart",
+    "href": "/docs/components/map-chart",
+    "id": "diverging",
+    "title": "Chênh lệch, tiếng Việt"
+  },
+  {
+    "page": "Map chart",
+    "href": "/docs/components/map-chart",
+    "id": "vietnam",
+    "title": "Việt Nam"
   },
   {
     "page": "Marker",
@@ -7294,6 +8356,72 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Demo"
   },
   {
+    "page": "Radar chart",
+    "href": "/docs/components/radar-chart",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Radar chart",
+    "href": "/docs/components/radar-chart",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Radar chart",
+    "href": "/docs/components/radar-chart",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Radar chart",
+    "href": "/docs/components/radar-chart",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Radar chart",
+    "href": "/docs/components/radar-chart",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Radar chart",
+    "href": "/docs/components/radar-chart",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Radar chart",
+    "href": "/docs/components/radar-chart",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Radar chart",
+    "href": "/docs/components/radar-chart",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Radar chart",
+    "href": "/docs/components/radar-chart",
+    "id": "basic",
+    "title": "Hai đối tượng"
+  },
+  {
+    "page": "Radar chart",
+    "href": "/docs/components/radar-chart",
+    "id": "legend",
+    "title": "Chú thích bên phải, số ở vòng"
+  },
+  {
+    "page": "Radar chart",
+    "href": "/docs/components/radar-chart",
+    "id": "single",
+    "title": "Một đối tượng"
+  },
+  {
     "page": "Radio group",
     "href": "/docs/components/radio-group",
     "id": "installation",
@@ -7820,6 +8948,132 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "href": "/docs/components/rich-text-editor",
     "id": "states",
     "title": "Chỉ đọc, khoá"
+  },
+  {
+    "page": "Sankey chart",
+    "href": "/docs/components/sankey-chart",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Sankey chart",
+    "href": "/docs/components/sankey-chart",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Sankey chart",
+    "href": "/docs/components/sankey-chart",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Sankey chart",
+    "href": "/docs/components/sankey-chart",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Sankey chart",
+    "href": "/docs/components/sankey-chart",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Sankey chart",
+    "href": "/docs/components/sankey-chart",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Sankey chart",
+    "href": "/docs/components/sankey-chart",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Sankey chart",
+    "href": "/docs/components/sankey-chart",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Sankey chart",
+    "href": "/docs/components/sankey-chart",
+    "id": "basic",
+    "title": "Cơ bản"
+  },
+  {
+    "page": "Sankey chart",
+    "href": "/docs/components/sankey-chart",
+    "id": "order",
+    "title": "Giữ thứ tự"
+  },
+  {
+    "page": "Scatter chart",
+    "href": "/docs/components/scatter-chart",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Scatter chart",
+    "href": "/docs/components/scatter-chart",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Scatter chart",
+    "href": "/docs/components/scatter-chart",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Scatter chart",
+    "href": "/docs/components/scatter-chart",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Scatter chart",
+    "href": "/docs/components/scatter-chart",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Scatter chart",
+    "href": "/docs/components/scatter-chart",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Scatter chart",
+    "href": "/docs/components/scatter-chart",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Scatter chart",
+    "href": "/docs/components/scatter-chart",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Scatter chart",
+    "href": "/docs/components/scatter-chart",
+    "id": "category",
+    "title": "Theo nhóm"
+  },
+  {
+    "page": "Scatter chart",
+    "href": "/docs/components/scatter-chart",
+    "id": "bubble",
+    "title": "Bong bóng"
+  },
+  {
+    "page": "Scatter chart",
+    "href": "/docs/components/scatter-chart",
+    "id": "highlight",
+    "title": "Làm nổi một nhóm"
   },
   {
     "page": "Scroll area",
@@ -8750,6 +10004,66 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "href": "/docs/components/sources",
     "id": "demo",
     "title": "Demo"
+  },
+  {
+    "page": "Spark chart",
+    "href": "/docs/components/spark-chart",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Spark chart",
+    "href": "/docs/components/spark-chart",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Spark chart",
+    "href": "/docs/components/spark-chart",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Spark chart",
+    "href": "/docs/components/spark-chart",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Spark chart",
+    "href": "/docs/components/spark-chart",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Spark chart",
+    "href": "/docs/components/spark-chart",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Spark chart",
+    "href": "/docs/components/spark-chart",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Spark chart",
+    "href": "/docs/components/spark-chart",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Spark chart",
+    "href": "/docs/components/spark-chart",
+    "id": "type",
+    "title": "Type, trend, size"
+  },
+  {
+    "page": "Spark chart",
+    "href": "/docs/components/spark-chart",
+    "id": "table",
+    "title": "Trong bảng"
   },
   {
     "page": "Spinner",
@@ -10834,6 +12148,66 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Lồng nhau"
   },
   {
+    "page": "Tracker",
+    "href": "/docs/components/tracker",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Tracker",
+    "href": "/docs/components/tracker",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Tracker",
+    "href": "/docs/components/tracker",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Tracker",
+    "href": "/docs/components/tracker",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Tracker",
+    "href": "/docs/components/tracker",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Tracker",
+    "href": "/docs/components/tracker",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Tracker",
+    "href": "/docs/components/tracker",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Tracker",
+    "href": "/docs/components/tracker",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Tracker",
+    "href": "/docs/components/tracker",
+    "id": "uptime",
+    "title": "Uptime"
+  },
+  {
+    "page": "Tracker",
+    "href": "/docs/components/tracker",
+    "id": "runs",
+    "title": "Từng lần chạy"
+  },
+  {
     "page": "Tree view",
     "href": "/docs/components/tree-view",
     "id": "installation",
@@ -10906,6 +12280,66 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Chọn nhiều"
   },
   {
+    "page": "Treemap",
+    "href": "/docs/components/treemap",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Treemap",
+    "href": "/docs/components/treemap",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Treemap",
+    "href": "/docs/components/treemap",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Treemap",
+    "href": "/docs/components/treemap",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Treemap",
+    "href": "/docs/components/treemap",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Treemap",
+    "href": "/docs/components/treemap",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Treemap",
+    "href": "/docs/components/treemap",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Treemap",
+    "href": "/docs/components/treemap",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Treemap",
+    "href": "/docs/components/treemap",
+    "id": "categorical",
+    "title": "Mỗi mục một màu"
+  },
+  {
+    "page": "Treemap",
+    "href": "/docs/components/treemap",
+    "id": "sequential",
+    "title": "Một màu theo độ lớn"
+  },
+  {
     "page": "Video player",
     "href": "/docs/components/video-player",
     "id": "installation",
@@ -10964,6 +12398,72 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "href": "/docs/components/video-player",
     "id": "size",
     "title": "Size"
+  },
+  {
+    "page": "Waterfall chart",
+    "href": "/docs/components/waterfall-chart",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Waterfall chart",
+    "href": "/docs/components/waterfall-chart",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Waterfall chart",
+    "href": "/docs/components/waterfall-chart",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Waterfall chart",
+    "href": "/docs/components/waterfall-chart",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Waterfall chart",
+    "href": "/docs/components/waterfall-chart",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Waterfall chart",
+    "href": "/docs/components/waterfall-chart",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Waterfall chart",
+    "href": "/docs/components/waterfall-chart",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Waterfall chart",
+    "href": "/docs/components/waterfall-chart",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Waterfall chart",
+    "href": "/docs/components/waterfall-chart",
+    "id": "basic",
+    "title": "Cơ bản"
+  },
+  {
+    "page": "Waterfall chart",
+    "href": "/docs/components/waterfall-chart",
+    "id": "subtotal",
+    "title": "Tổng giữa chừng"
+  },
+  {
+    "page": "Waterfall chart",
+    "href": "/docs/components/waterfall-chart",
+    "id": "cost",
+    "title": "Khi tăng là xấu"
   },
   {
     "page": "Wheel picker",

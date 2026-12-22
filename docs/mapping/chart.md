@@ -1,6 +1,20 @@
-# Chart: bảng ánh xạ
+# Chart: bảng ánh xạ (cụm Charts)
 
-Claude tự duyệt theo A13 (22/12/2026); Linh duyệt thêm thư viện Recharts cùng ngày. Khung lấy từ shadcn Chart (Base UI, Recharts 3); tên prop theo Tremor và Figma.
+Claude tự duyệt theo A13 (22/12/2026, mở rộng 23/12/2026); Linh duyệt thêm thư viện Recharts 22/12/2026. Khung lấy từ shadcn Chart (Base UI, Recharts 3); tên prop theo Tremor và Figma. Trang Chart là trang tổng quan của cụm, mỗi loại biểu đồ có trang riêng.
+
+## Tệp
+
+| Tệp | Vai trò | Recharts |
+|---|---|---|
+| `chart-base` | Màu, chú thích, khung tooltip, bảng số liệu, mốc trục, chữ và cách viết số | Không, chạy ở Server Component |
+| `chart-labels` | Chữ có sẵn bằng tiếng Việt, tiếng Nhật; tiếng Anh nằm sẵn trong `chart-base` | Không |
+| `chart-marks` | Tooltip, phím mũi tên cho biểu đồ dựng bằng HTML, SVG | Không |
+| `chart` | API shadcn Chart để tự ghép với Recharts; xuất lại các tên của `chart-base` | Có |
+| `cartesian-frame` | Trục, lưới, tooltip, đường mục tiêu của biểu đồ có trục X danh mục | Có |
+
+Recharts chỉ dùng ở area, line, bar, combo, donut, histogram, waterfall, box plot, candlestick. 15 loại còn lại là HTML, SVG thuần: không tải thư viện vẽ, dựng được trong Server Component.
+
+## Biểu đồ
 
 | Figma | Code | Ghi chú |
 |---|---|---|
@@ -9,12 +23,36 @@ Claude tự duyệt theo A13 (22/12/2026); Linh duyệt thêm thư viện Rechar
 | Bar chart 17050:9018 | `BarChart` | Khe nhóm 10%, khe cột 2, bo 2 ở đầu, chồng nhau hở 1; layout horizontal là cột nằm ngang |
 | Combo chart 17050:9987 | `ComboChart` | `lines` chọn chuỗi vẽ đường; axis dual bắt buộc tên hai trục; đường có viền nền 2 để tách khỏi cột |
 | Donut chart 1084:114 | `DonutChart` | 120, 160, 200, 240, 280; lỗ 75%; khe 2; nhãn % từ 8% |
-| Spark chart 17053:2788 | `SparkChart` | SVG thuần, không Recharts, chạy được ở Server Component; 80 × 32, 112 × 48 |
+| Spark chart 17053:2788 | `SparkChart` | 80 × 32, 112 × 48; không cần "use client" |
+| Waterfall chart 17070:3062 | `WaterfallChart` | Tự cộng dồn từ `value`; `total` là cột tổng; đường nối nét đứt border-primary |
+| Histogram 17070:3379 | `Histogram` | `data` là dãy số (tự chia khoảng tròn) hoặc khoảng đã chia; nhãn trục ở mép cột |
+| Box plot 17070:3706 | `BoxPlot` | Tự tính tứ phân vị; râu tới số xa nhất trong 1,5 IQR; dưới 5 mẫu hiện điểm thật |
+| Candlestick chart 17073:3229 | `CandlestickChart` | Tăng thân rỗng, giảm thân đặc; `upColor`, `downColor` đổi theo thị trường |
+| Scatter chart 17064:3378 | `ScatterChart` | Điểm 8; có `size` là bubble 8 đến 36, diện tích theo giá trị |
+| Heatmap 17065:3162, matrix | `Heatmap` | Hàng × cột; `scale` sequential, diverging |
+| Heatmap 17065:3162, calendar | `CalendarHeatmap` | Dữ liệu theo ngày; tự chọn hàng đầu tuần, tên tháng ở tuần có ngày 1 |
+| Funnel chart 17065:3240 | `FunnelChart` | layout vertical, horizontal; khung hẹp tự sang horizontal |
+| Treemap 17072:2906 | `Treemap` | Thuật toán squarified; categorical nền 24%, sequential ba bậc |
+| Sankey chart 17074:2873 | `SankeyChart` | Mọi cột một tỉ lệ; nút lớn lên trên (`sortOrder`) |
+| Map chart 17076:2905, world | `WorldMapChart` | Mã nước ISO 3166-1 hai chữ; sequential, diverging |
+| Map chart 17076:2905, vietnam | `VietnamMapChart` | Bong bóng theo kinh độ, vĩ độ; luôn có Hoàng Sa, Trường Sa |
+| Radar chart 1084:7362 | `RadarChart` | Tối đa 3 chuỗi, vùng tô 20%; tên tiêu chí xuống dòng khi hẹp |
+| Activity gauge 1078:155 | `ActivityGauge` | 160, 200, 240, 280; mỗi vòng một `max` |
+| Bar list 17056:315, Bar list row 17056:448 | `BarList` | Hàng là phần tử của `data`; có `href` là link, có `onValueChange` thì cả hàng là nút |
+| Category bar 17055:85 | `CategoryBar` | `marker` là vạch giá trị; số ở ranh giới tự ẩn khi sát nhau |
+| Bullet chart 17066:92 | `BulletChart` | role meter; `ranges` tối đa 3 vùng, ba bậc xám |
+| Delta bar 17066:125 | `DeltaBar` | `value` có dấu; trang trí (aria-hidden) khi không có `label` |
+| Tracker 17056:893 | `Tracker` | Khung hẹp hiện 30, 60, 90 ô gần nhất |
 | Chart card 17062:3959 | `ChartCard` | Card lg, dưới 768 như Card sm; đủ 5 state, vùng nội dung giữ chiều cao |
 | Chart legend 17046:2652, Legend item 17045:2553 | `ChartLegendList` | Mục cao 24, cách 2; swatch square, line, dot, thêm dashed; `onToggle` thành button aria-pressed |
 | Chart marker 8100:193259 | tooltip, cursor, activeDot | Vạch 1 border-primary; cột dùng nền bg-tertiary |
+
+## Thuộc tính
+
+| Figma | Code | Ghi chú |
+|---|---|---|
 | showLegend, showXAxis, showYAxis, showGridLines, showTooltip, showDataLabels | cùng tên | showTooltip mặc định bật trong code (Figma tắt vì là ảnh tĩnh) |
-| showAxisLabels | `xAxisLabel`, `yAxisLabel` | Có chữ là hiện |
+| showAxisLabels | `xAxisLabel`, `yAxisLabel` | Có chữ là hiện; Scatter chart bắt buộc có tên hai trục nên còn giữ `showAxisLabels` |
 | showReferenceLine | `referenceLine` | value, label (mặc định Target) |
 | showAnnotation | `annotation` | at, label |
 | showForecast | `forecast` | from, label, band (cận dưới, cận trên) |
@@ -22,17 +60,28 @@ Claude tự duyệt theo A13 (22/12/2026); Linh duyệt thêm thư viện Rechar
 | highlightSeries | `highlight` | Khoá chuỗi; chuỗi khác còn 30% |
 | showPattern | `pattern` | Sọc 45° ở chuỗi thứ hai, tư |
 | breakpoint desktop, mobile | theo bề rộng khung (480) | Cao 262 và 222 (vùng vẽ 240, 200); hẹp thì trục X chỉ đầu và cuối |
+| (không có) | `label` | Bắt buộc: tên đọc của biểu đồ và tên của bảng số liệu ẩn |
+| (không có) | `locale`, `labels` | Cách viết số, ngày và mọi chữ có sẵn; bộ chữ tiếng Việt, tiếng Nhật ở `chart-labels` |
 
 ## Màu
 
 Kiểm bằng máy (OKLab, mô phỏng mù màu): chart-1 đến chart-8 brand mặc định, chế độ sáng đạt độ sáng, độ đậm, tách màu mù màu (thấp nhất 12,9), tương phản 3:1. Chế độ tối đạt tách màu (10,6) và tương phản, riêng độ sáng cao hơn dải khuyến nghị ở 6 màu (rực hơn trên nền tối). Giữ token của Figma, không đổi.
+
+Thang chart-seq đảo chiều ở chế độ tối (số lớn sáng hơn), nên tài liệu ghi "màu càng nổi trên nền, số càng lớn", không ghi "càng đậm".
 
 ## Quyết định
 
 - Mốc trục tự tính (bước 1, 2, 2.5, 5) thay vì để Recharts chọn: Recharts cho mốc như 950, 1.900, 2.850.
 - Hai trục: trục phải cùng số khoảng với trục trái để trùng đường lưới. Tài liệu khuyên ưu tiên hai biểu đồ riêng.
 - `animate` mặc định tắt: dashboard cập nhật liên tục không nên vẽ lại từ đầu.
+- Mỗi loại một tệp, một trang (23/12/2026): cài đúng loại cần dùng, tìm "biểu đồ phễu" tới thẳng trang Funnel chart. Bỏ mục `cartesian-chart` gộp bốn loại; người đã cài giữ nguyên tệp của mình.
+- Bàn phím: cả biểu đồ là một điểm dừng Tab, phím mũi tên đi qua từng điểm hoặc từng hình. Biểu đồ nhiều ô (heatmap, tracker, bản đồ) không thành hàng trăm điểm dừng. Esc đóng tooltip cả khi chỉ rê chuột (WCAG 1.4.13); biểu đồ nằm trong Dialog thì Esc lần sau mới đóng Dialog.
+- Mọi biểu đồ kèm bảng số liệu cho trình đọc màn hình, trừ loại tự đọc được bằng chữ: Bar list (danh sách), Bullet chart (role meter), Delta bar và Spark chart (đứng cạnh con số).
+- Số âm, số có dấu dùng "−" (U+2212), rộng bằng "+" nên cột số thẳng hàng.
+- Bản đồ thế giới lấy đường viền từ Natural Earth 1:110m (phạm vi công cộng), theo ranh giới thực tế nên không dùng để nói về chủ quyền; sản phẩm ở Việt Nam dùng `VietnamMapChart`. Chưa tô màu theo 34 tỉnh, thành: cần dữ liệu ranh giới chính thức sau sáp nhập 2025.
+- Không làm: biểu đồ 3D, đồng hồ kim, biểu đồ bong bóng xếp khối. Đồng hồ một chỉ số là [Meter](meter.md), kế hoạch theo thời gian là Gantt chart.
 
-## Lên Stable (22/12/2026)
+## Lên Stable
 
-So ảnh Area, Donut, Chart card (5 trạng thái) với trang docs: khớp màu, chú thích, trục. Nhãn đường mục tiêu chuyển sang đầu trục để không đè điểm cuối.
+- 22/12/2026: so ảnh Area, Donut, Chart card (5 trạng thái) với trang docs, khớp màu, chú thích, trục. Nhãn đường mục tiêu chuyển sang đầu trục để không đè điểm cuối.
+- 23/12/2026: 17 set còn lại so ảnh Figma và trang docs ở chế độ sáng, tối, khung rộng và hẹp. Mười chỗ Figma sai hoặc thiếu đã sửa ở CS-333 (FB-139 đến FB-148).

@@ -1,6 +1,6 @@
 # Bảng mapping toàn bộ component (giai đoạn 1, bản _v01)
 
-Lập 13/12/2026. **Trạng thái: Linh duyệt toàn bộ theo đề xuất ngày 13/12/2026** (8 quyết định, cách hiểu luật tên 1, Tour). Giai đoạn 2 làm từng đợt: **đợt 1, 1b, 1c và page A-Z xong (CS-031 đến CS-034, 13/12/2026)**: mọi dòng `đổi tên` đã mang tên mới trong Figma (cột "Figma hiện tại" còn ghi tên cũ để tra; .Label, Radio, List item giữ tên vì là base hoặc phần con); page component xếp A-Z; page 📘 Components dựng lại (CS-035); set thừa, trùng có dòng `Code:` trong description (CS-036). Gộp property (CS-037, Linh duyệt): Tabs và Progress giữ hai set trong Figma, code là một component có `orientation`, `shape`; Divider gộp vào Separator ở giai đoạn 4. **Giai đoạn 2 xong** (chờ Linh publish thư viện). Code chưa làm theo bảng.
+Lập 13/12/2026. **Trạng thái: Linh duyệt toàn bộ theo đề xuất ngày 13/12/2026** (8 quyết định, cách hiểu luật tên 1, Tour). Giai đoạn 2 làm từng đợt: **đợt 1, 1b, 1c và page A-Z xong (CS-031 đến CS-034, 13/12/2026)**: mọi dòng `đổi tên` đã mang tên mới trong Figma (cột "Figma hiện tại" còn ghi tên cũ để tra; .Label, Radio, List item giữ tên vì là base hoặc phần con); page component xếp A-Z; page 📘 Components dựng lại (CS-035); set thừa, trùng có dòng `Code:` trong description (CS-036). Gộp property (CS-037, Linh duyệt): Tabs và Progress giữ hai set trong Figma, code là một component có `orientation`, `shape`; Divider gộp vào Separator ở giai đoạn 4. **Giai đoạn 2 xong** (chờ Linh publish thư viện). Code đã làm theo bảng: mọi mục có trang docs (23/12/2026).
 
 Bảng này quyết **tên** (CLAUDE.md A1). Đổi tên thì sửa bảng trước, Figma và code theo sau.
 
@@ -155,9 +155,7 @@ Viết tắt nguồn tên: **APG** (W3C ARIA Authoring Practices), **sc** (shadc
 | (không có) | Description list | Key value list | Description list 17013:295, item 17013:204 | `DescriptionList`, `DescriptionListItem` | layout 4, size 2, emphasis | khớp | HTML `dl`; Ant Descriptions | HTML, Ant | không | Đã có |
 | Kbd | Kbd | Keyboard key, Shortcut | Kbd 16465:4201 | `Kbd`, `KbdGroup` | size 2 | khớp | | sc, HTML | không | Đã có |
 | Code Block | Code block | Code snippet | Code snippet 1234:243 (type 3) | `CodeBlock`, `CodeBlockHeader`, `CodeBlockTitle`, `CodeBlockActions`, `CodeBlockCopyButton`, `CodeBlockContent`, `CodeBlockLine`, `CodeBlockFooter` | type 3 | đổi tên | sc, ADS cùng gọi Code block | sc, ADS | Tabs, Icon button | Đã có |
-| Chart | Chart | | Chart card 17062:3959 + 22 set biểu đồ (Area, Bar, Combo, Line, Donut, Spark, Scatter, Heatmap, Funnel, Waterfall, Treemap, Histogram, Box plot, Candlestick, Sankey, Map, Activity gauge, Radar, Chart marker, Legend item, Chart legend) | `ChartContainer`, `ChartTooltip`, `ChartTooltipContent`, `ChartLegend`, `ChartLegendContent` | nhiều | khớp | Component Chart (khung, tooltip, legend) như sc; Area, Line, Bar, Combo, Donut, Spark chart và Chart card dựng sẵn, cùng trang Chart (22/12/2026, Claude tự duyệt theo A13); Recharts được Linh duyệt 22/12/2026. Còn lại: Scatter, Heatmap, Funnel, Waterfall, Treemap, Histogram, Box plot, Candlestick, Sankey, Map, Radar, Activity gauge ([bảng](chart.md)) | sc, Tremor | Card, Recharts | Đã có |
-| (không có) | Meter | Gauge | Meter 17072:2931, Activity gauge 1078:155 | `Meter` | size 3, type 2 | tách | APG Meter (role meter) khác Progress (progressbar): giá trị đo, không phải tiến độ. BUI có Meter. Code: hình bán nguyệt theo Figma, zones là prop (17/12/2026, Claude tự duyệt theo A13); Activity gauge làm cùng Charts | APG Meter, BUI | không | Đã có |
-| (không có) | Bar list, Tracker, Category bar, Bullet chart, Delta bar, Spark chart | | 17056:315, 17056:893, 17055:85, 17066:92, 17066:125, 17053:2788 | | | Blocks | Biểu đồ nhỏ: mục Charts | Tremor | Chart | Sau |
+| (không có) | Meter | Gauge | Meter 17072:2931 | `Meter` | size 3, type 2 | tách | APG Meter (role meter) khác Progress (progressbar): giá trị đo, không phải tiến độ. BUI có Meter. Code: hình bán nguyệt theo Figma, zones là prop (17/12/2026, Claude tự duyệt theo A13); Activity gauge ở mục 17 | APG Meter, BUI | không | Đã có |
 | (không có) | Metric | Stat, Statistic, KPI | Metric 19005:2682, Metric item 1560:266217, Metric trend 1563:260319, Metric card 19005:4107 | `Metric`, `MetricTrend` | size 5 | khớp | Metric card, Metric item là Blocks (Card + Metric). Code 17/12/2026 (Claude tự duyệt theo A13): các bật tắt Figma thành prop có nội dung | Tremor, Ant Statistic | Badge | Đã có |
 | (không có) | Timeline | Activity feed | Timeline 17018:2422, Timeline item, Activity feed 1254:128631 | `Timeline`, `TimelineItem` | orientation 2, status 4 | khớp | Activity feed là Blocks dựng từ Timeline (trùng vai trò). Code 17/12/2026 (Claude tự duyệt theo A13): thêm `TimelineMarker` | Ant Timeline | Avatar | Đã có |
 | Message | Message | | Message 1242:996 | `Message`, `MessageReply`, `MessageActions`, `MessageAction`, `MessageFile`, `MessageAudio`, `MessageImage`, `MessageVideo`, `MessageLinkCard`, `MessageLinkPreview`, `MessageLink` | type 9, sent | Đã có | Chat dạng dòng; avatar, tên, giờ, trạng thái, cảm xúc là prop ([bảng](message.md)) | sc | Avatar, Bubble | Sau |
@@ -303,6 +301,30 @@ Người mới thường tìm theo việc cần làm, không theo tên component
 | Card | thẻ, khối nội dung |
 | Carousel | trình chiếu ảnh, slider ảnh, slideshow |
 | Chart | biểu đồ, đồ thị, thống kê, dashboard, graph |
+| Activity gauge | vòng tiến độ, vòng hoạt động, mục tiêu ngày, activity rings |
+| Area chart | biểu đồ vùng, biểu đồ miền, xu hướng |
+| Bar chart | biểu đồ cột, biểu đồ thanh, column chart |
+| Bar list | danh sách xếp hạng, trang xem nhiều nhất, nguồn truy cập, top sources |
+| Box plot | biểu đồ hộp, trung vị, tứ phân vị, ngoại lai |
+| Bullet chart | so với mục tiêu, thực tế và kế hoạch, vùng đánh giá, target |
+| Candlestick chart | biểu đồ nến, giá cổ phiếu, chứng khoán, tỉ giá |
+| Category bar | thanh phân đoạn, phân bổ ngân sách, dung lượng lưu trữ, thang điểm |
+| Chart card | thẻ biểu đồ, khung biểu đồ, thẻ dashboard, trạng thái tải biểu đồ |
+| Combo chart | biểu đồ kết hợp, cột và đường, hai trục |
+| Delta bar | mức tăng giảm, chênh lệch, so với kỳ trước, lệch so với mục tiêu |
+| Donut chart | biểu đồ tròn, biểu đồ vòng, pie chart, tỉ trọng |
+| Funnel chart | biểu đồ phễu, tỉ lệ chuyển đổi, conversion, bước rơi rụng |
+| Heatmap | bản đồ nhiệt, giờ cao điểm, lịch hoạt động, theo giờ và ngày |
+| Histogram | biểu đồ tần suất, phân bố, phân phối, khoảng giá trị |
+| Line chart | biểu đồ đường, xu hướng, dự báo |
+| Map chart | bản đồ, theo quốc gia, theo tỉnh thành, vị trí khách hàng |
+| Radar chart | biểu đồ mạng nhện, so nhiều tiêu chí, đánh giá kỹ năng |
+| Sankey chart | dòng chảy, luồng truy cập, dòng tiền, hành trình người dùng |
+| Scatter chart | biểu đồ phân tán, tương quan, biểu đồ bong bóng |
+| Spark chart | biểu đồ nhỏ, sparkline, biểu đồ mini |
+| Tracker | uptime, lịch sử trạng thái, chấm công, lịch sử deploy |
+| Treemap | bản đồ cây, cơ cấu, tỉ trọng nhiều mục, ngân sách theo mục |
+| Waterfall chart | biểu đồ thác nước, lãi lỗ, tăng giảm từng khoản, dòng tiền |
 | Checkbox | đánh dấu, đồng ý điều khoản, chọn nhiều |
 | Checkbox group | chọn nhiều, danh sách checkbox, đánh dấu nhiều mục, multi select |
 | Chip | lọc nhanh, bộ lọc, chọn nhanh, filter |
@@ -399,3 +421,35 @@ Người mới thường tìm theo việc cần làm, không theo tên component
 | Tab bar | bottom navigation, thanh tab đáy, iOS, Android |
 | Tree view | cây thư mục, danh sách lồng nhau |
 | Video player | phát video, xem video, play video |
+
+## 17. Charts (cụm riêng trên sidebar)
+
+Từ 23/12/2026 mỗi loại biểu đồ một trang, như Tremor, MUI X, Mantine: người tìm "biểu đồ phễu" tới thẳng trang Funnel chart thay vì cuộn một trang dài. Trang Chart là trang tổng quan (chọn loại nào, màu, ngôn ngữ, tự ghép với Recharts). Chi tiết: [bảng](chart.md).
+
+| shadcn | Healing đề xuất | Alias | Figma hiện tại | Phần con | Biến thể | Trạng thái | Lý do | Nguồn | Phụ thuộc | Ưu tiên |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Chart | Chart |  | Trang Charts 1050:146949 | `ChartContainer`, `ChartTooltip`, `ChartTooltipContent`, `ChartLegend`, `ChartLegendContent`, `ChartLegendList`, `ChartDataTable` | indicator 4 | khớp | Khung, tooltip, chú thích như sc, để tự ghép với Recharts; trang này là trang tổng quan của cụm. Recharts được Linh duyệt 22/12/2026 | sc | Recharts | Đã có |
+| (không có) | Area chart |  | Area chart 17050:7392 | `AreaChart` | type 3, fill 3, curve 3 | khớp | Dựng sẵn theo Figma; tách khỏi trang Chart (Claude tự duyệt theo A13, 23/12/2026) | Tremor, Figma | Chart | Đã có |
+| (không có) | Line chart |  | Line chart 17050:7631 | `LineChart` | curve 3 | khớp | Dựng sẵn theo Figma | Tremor, Figma | Chart | Đã có |
+| (không có) | Bar chart | Column chart | Bar chart 17050:9018 | `BarChart` | type 3, layout 2 | khớp | Dựng sẵn theo Figma; cột đứng và cột nằm ngang là một component (layout) | Tremor, Figma | Chart | Đã có |
+| (không có) | Combo chart | Composed chart | Combo chart 17050:9987 | `ComboChart` | barType 2, axis 2 | khớp | Cột và đường chung trục danh mục | Tremor, Figma | Chart | Đã có |
+| (không có) | Donut chart | Pie chart | Donut chart 1084:114 | `DonutChart` | variant 2, size 5 | khớp | Pie chỉ khác lỗ giữa nên là variant | Tremor, Figma | Chart | Đã có |
+| (không có) | Spark chart | Sparkline | Spark chart 17053:2788 | `SparkChart` | type 3, trend 4, size 2 | khớp | SVG thuần, không cần Recharts | Tremor, Figma | không | Đã có |
+| (không có) | Chart card |  | Chart card 17062:3959 | `ChartCard` | state 5 | khớp | Khung thẻ và mọi trạng thái (tải, rỗng, lỗi) của biểu đồ nằm ở đây, theo Figma | Figma | Card, Empty state | Đã có |
+| (không có) | Waterfall chart | Bridge chart | Waterfall chart 17070:3062 | `WaterfallChart` | không | khớp | Khoản tăng, giảm khác cột chồng: tự cộng dồn, có cột tổng (Claude tự duyệt theo A13, 23/12/2026) | Figma, MUI X | Chart | Đã có |
+| (không có) | Histogram |  | Histogram 17070:3379 | `Histogram` | không | khớp | Trục X là số liên tục và tự chia khoảng, khác Bar chart (danh mục) | Figma, MUI X | Chart | Đã có |
+| (không có) | Box plot | Box and whisker plot | Box plot 17070:3706 | `BoxPlot` | không | khớp | Tự tính tứ phân vị; nhóm dưới 5 mẫu hiện điểm thật | Figma | Chart | Đã có |
+| (không có) | Candlestick chart | OHLC chart, Stock chart | Candlestick chart 17073:3229 | `CandlestickChart` | không | khớp | Nến tăng rỗng, nến giảm đặc để phân biệt không chỉ bằng màu | Figma | Chart | Đã có |
+| (không có) | Scatter chart | Scatter plot, Bubble chart | Scatter chart 17064:3378 | `ScatterChart` | có size là bong bóng | khớp | Hai trục số; không cần Recharts | Figma, Mantine | Chart | Đã có |
+| (không có) | Radar chart | Spider chart | Radar chart 1084:7362 | `RadarChart` | legendPosition 2 | khớp | Dựng bằng SVG nên chạy được ở Server Component | Figma, Mantine | Chart | Đã có |
+| (không có) | Activity gauge | Radial chart, Progress rings | Activity gauge 1078:155 | `ActivityGauge` | size 4 | khớp | Nhiều vòng cùng lúc, có chú thích; một giá trị thì dùng Meter hoặc Progress | Figma | Chart | Đã có |
+| (không có) | Heatmap | Heat map, Calendar heatmap, Contribution graph | Heatmap 17065:3162 | `Heatmap`, `CalendarHeatmap` | scale 2 | tách | Hai API khác nhau (hàng × cột, theo ngày) nên hai component chung một trang | Figma, Mantine | Chart | Đã có |
+| (không có) | Treemap | Tree map | Treemap 17072:2906 | `Treemap` | colorScale 2 | khớp | Tỉ trọng khi có nhiều mục hơn Donut chart | Figma, Mantine | Chart | Đã có |
+| (không có) | Funnel chart |  | Funnel chart 17065:3240 | `FunnelChart` | layout 2 | khớp | Bước theo thứ tự, kèm tỉ lệ giữ lại | Figma, Mantine | Chart | Đã có |
+| (không có) | Sankey chart | Sankey diagram, Flow diagram | Sankey chart 17074:2873 | `SankeyChart` | không | khớp | Dòng chảy giữa nhiều bước; phễu chỉ có một đường | Figma, MUI X | Chart | Đã có |
+| (không có) | Map chart | World map chart, Vietnam map chart, Choropleth map, Bubble map | Map chart 17076:2905 | `WorldMapChart`, `VietnamMapChart` | region 2 | tách | Hai tệp để app dùng một bản đồ không tải dữ liệu bản đồ kia; Việt Nam luôn có Hoàng Sa, Trường Sa (Claude tự duyệt theo A13, 23/12/2026) | Figma | Chart | Đã có |
+| (không có) | Bar list | Ranked list | Bar list 17056:315 | `BarList` | sortOrder 3 | khớp | Danh sách xếp hạng, hàng có thể là link hoặc nút | Tremor | Chart | Đã có |
+| (không có) | Category bar |  | Category bar 17055:85 | `CategoryBar` | không | khớp | Một thanh chia đoạn, có vạch giá trị | Tremor | Chart | Đã có |
+| (không có) | Bullet chart |  | Bullet chart 17066:92 | `BulletChart` | size 2 | khớp | role meter: một chỉ số so với mục tiêu, gọn trong một hàng | Figma | Chart | Đã có |
+| (không có) | Delta bar |  | Delta bar 17066:125 | `DeltaBar` | không | khớp | Chênh lệch quanh mốc 0, đặt cạnh con số | Tremor | không | Đã có |
+| (không có) | Tracker | Uptime tracker | Tracker 17056:893 | `Tracker` | status 4 | khớp | Trạng thái theo thời gian, mỗi ô một mốc | Tremor | Chart | Đã có |

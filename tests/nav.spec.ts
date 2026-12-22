@@ -42,3 +42,27 @@ test("mọi component trong sidebar là link tới trang", async ({ page }) => {
   )
   await expect(nav.getByText("Coming soon")).toHaveCount(0)
 })
+
+test("mở thẳng một trang: mục lục cuộn tới dòng đang mở, trang đứng yên", async ({ page }) => {
+  for (const [width, height] of [
+    [1280, 800],
+    [375, 800],
+  ]) {
+    await page.setViewportSize({ width, height })
+    await page.goto("/docs/components/tracker")
+    const nav = page.getByRole("navigation", { name: "Tài liệu" })
+    const link = nav.getByRole("link", { name: "Tracker", exact: true })
+    await expect(link).toHaveAttribute("aria-current", "page")
+    await expect(link).toBeInViewport()
+    expect(await page.evaluate(() => window.scrollY)).toBe(0)
+  }
+  // Bấm một dòng đang thấy thì mục lục không nhảy.
+  await page.setViewportSize({ width: 1280, height: 800 })
+  const nav = page.getByRole("navigation", { name: "Tài liệu" })
+  const next = nav.getByRole("link", { name: "Treemap", exact: true })
+  const before = (await next.boundingBox())!.y
+  await next.click()
+  await expect(page).toHaveURL(/\/docs\/components\/treemap$/)
+  await expect(next).toHaveAttribute("aria-current", "page")
+  expect((await next.boundingBox())!.y).toBe(before)
+})

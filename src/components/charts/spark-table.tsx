@@ -26,7 +26,7 @@ const ROWS: {
   {
     page: "Blog",
     views: "1,890",
-    change: "-8%",
+    change: "−8%",
     trend: "negative",
     data: [34, 33, 35, 30, 28, 27, 25],
   },

@@ -13,6 +13,10 @@ import {
   chartColor,
   type ChartConfig,
 } from "@/registry/healing/ui/chart"
+import {
+  chartText,
+  type ChartTextProps,
+} from "@/registry/healing/ui/chart-base"
 
 // Donut chart theo Figma 1084:114 (docs/mapping/chart.md, Claude tự duyệt theo A13 ngày 22/12/2026).
 // Đường kính 120, 160, 200, 240, 280; lỗ 75%; khe trắng 2 giữa các lát.
@@ -30,30 +34,31 @@ const SIZE: Record<
   lg: { box: "size-70", label: "text-sm", value: "text-display-md", px: 280 },
 }
 
-type DonutChartProps = Omit<React.ComponentProps<"figure">, "children"> & {
-  /** Tên biểu đồ, đọc bởi trình đọc màn hình. */
-  label: string
-  /** Mỗi dòng một phần; key khớp với config. Phần nhỏ gộp vào Other (màu chart-neutral), tối đa 7 phần. */
-  data: readonly { key: string; value: number }[]
-  config: ChartConfig
-  /** donut (mặc định) · pie: đặc, không có nhãn giữa. */
-  variant?: "donut" | "pie"
-  /** Đường kính 120, 160, 200, 240, 280. Mặc định sm. */
-  size?: DonutSize
-  /** Chữ và số ở giữa vòng, thường là tổng (chỉ donut). */
-  centerLabel?: React.ReactNode
-  centerValue?: React.ReactNode
-  showLegend?: boolean
-  legendPosition?: "right" | "bottom"
-  /** Thêm tỉ lệ sau nhãn chú thích. */
-  showLegendValue?: boolean
-  /** Nhãn % trên lát từ 8% trở lên; dùng từ size sm. */
-  showDataLabels?: boolean
-  showTooltip?: boolean
-  /** Khoá lát làm nổi, lát khác mờ 30%. */
-  highlight?: string
-  valueFormatter?: (value: number) => string
-}
+type DonutChartProps = Omit<React.ComponentProps<"figure">, "children"> &
+  ChartTextProps & {
+    /** Tên biểu đồ, đọc bởi trình đọc màn hình. */
+    label: string
+    /** Mỗi dòng một phần; key khớp với config. Phần nhỏ gộp vào Other (màu chart-neutral), tối đa 7 phần. */
+    data: readonly { key: string; value: number }[]
+    config: ChartConfig
+    /** donut (mặc định) · pie: đặc, không có nhãn giữa. */
+    variant?: "donut" | "pie"
+    /** Đường kính 120, 160, 200, 240, 280. Mặc định sm. */
+    size?: DonutSize
+    /** Chữ và số ở giữa vòng, thường là tổng (chỉ donut). */
+    centerLabel?: React.ReactNode
+    centerValue?: React.ReactNode
+    showLegend?: boolean
+    legendPosition?: "right" | "bottom"
+    /** Thêm tỉ lệ sau nhãn chú thích. */
+    showLegendValue?: boolean
+    /** Nhãn % trên lát từ 8% trở lên; dùng từ size sm. */
+    showDataLabels?: boolean
+    showTooltip?: boolean
+    /** Khoá lát làm nổi, lát khác mờ 30%. */
+    highlight?: string
+    valueFormatter?: (value: number) => string
+  }
 
 const RAD = Math.PI / 180
 
@@ -72,13 +77,17 @@ function DonutChart({
   showDataLabels = false,
   showTooltip = true,
   highlight,
-  valueFormatter = (value) => value.toLocaleString("en-US"),
+  valueFormatter,
+  locale,
+  labels,
   className,
   ...props
 }: DonutChartProps) {
+  const text = chartText({ locale, labels })
+  const names = text.labels
+  const format = valueFormatter ?? text.number
   const total = data.reduce((sum, item) => sum + item.value, 0)
-  const share = (value: number) =>
-    total ? `${Math.round((value / total) * 100)}%` : "0%"
+  const share = (value: number) => text.percent(total ? value / total : 0)
   const s = SIZE[size]
   const donut = variant === "donut"
   const radius = s.px / 2
@@ -124,7 +133,7 @@ function DonutChart({
                       indicator="dot"
                       className="min-w-40"
                       valueFormatter={(value) =>
-                        `${valueFormatter(value)} (${share(value)})`
+                        `${format(value)} (${share(value)})`
                       }
                     />
                   }
@@ -145,8 +154,17 @@ function DonutChart({
                 shape={(sector) => {
                   const key = data[sector.index ?? 0]?.key ?? ""
                   return (
+                    // Không rải cả sector: Recharts gộp dòng dữ liệu vào đó, có khoá "key" trùng key của React.
                     <Sector
-                      {...sector}
+                      className="recharts-sector"
+                      cx={sector.cx}
+                      cy={sector.cy}
+                      innerRadius={sector.innerRadius}
+                      outerRadius={sector.outerRadius}
+                      startAngle={sector.startAngle}
+                      endAngle={sector.endAngle}
+                      stroke={sector.stroke}
+                      strokeWidth={sector.strokeWidth}
                       fill={chartColor(config, key)}
                       opacity={highlight && highlight !== key ? 0.3 : 1}
                     />
@@ -213,10 +231,10 @@ function DonutChart({
       )}
       <ChartDataTable
         caption={label}
-        columns={["Category", "Value", "Share"]}
+        columns={[names.category, names.value, names.share]}
         rows={data.map((item) => [
           name(item.key),
-          valueFormatter(item.value),
+          format(item.value),
           share(item.value),
         ])}
       />

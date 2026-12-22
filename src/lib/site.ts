@@ -9,7 +9,7 @@ export const SITE_DESCRIPTION =
 export const CONTAINER =
   "mx-auto w-full max-w-(--container-max-width-desktop) px-(--container-padding)"
 
-import { COMPONENTS } from "./generated/components"
+import { COMPONENTS, type ComponentEntry } from "./generated/components"
 
 export type NavItem = {
   label: string
@@ -28,11 +28,16 @@ export const TOP_NAV = [
   { href: "/create", label: "Create" },
 ] as const
 
-const fromMapping = (group: "components" | "ai"): NavItem[] =>
+const fromMapping = (group: ComponentEntry["group"]): NavItem[] =>
   COMPONENTS.filter((c) => c.group === group).map((c) => ({
     label: c.name,
     href: c.hasPage ? `/docs/components/${c.slug}` : undefined,
   }))
+
+// Cụm Charts: trang tổng quan Chart đứng đầu, các loại biểu đồ theo A-Z.
+const CHARTS = fromMapping("charts").sort(
+  (a, b) => Number(b.label === "Chart") - Number(a.label === "Chart")
+)
 
 /** Mục lục docs site: sidebar, trang /docs và test dùng chung. Component lấy từ bảng mapping (pnpm mapping:build). */
 export const DOCS_NAV: readonly NavGroup[] = [
@@ -56,6 +61,7 @@ export const DOCS_NAV: readonly NavGroup[] = [
     ],
   },
   { title: "Components", items: fromMapping("components") },
+  { title: "Charts", items: CHARTS },
   { title: "AI Elements", items: fromMapping("ai") },
 ]
 

@@ -60,7 +60,8 @@ test("combobox: chọn nhiều, chip có tên nút X, Backspace", async ({ page 
   const input = sec.getByRole("combobox", { name: "Người nhận" })
   await input.fill("Lê")
   await page.getByRole("option", { name: "Lê An" }).click()
-  await expect(chips).toHaveText(["NLNguyễn Lan", "LALê An"])
+  // Avatar 2xs (16 px) chỉ hiện chữ đầu của "NL", "LA".
+  await expect(chips).toHaveText(["NNguyễn Lan", "LLê An"])
   await expect(input).toHaveAttribute("aria-expanded", "false")
   await input.press("Backspace")
   await expect(chips).toHaveCount(1)

@@ -4,38 +4,23 @@ import * as React from "react"
 import * as RechartsPrimitive from "recharts"
 
 import { cn } from "@/registry/healing/lib/utils"
+import {
+  ChartDataTable,
+  ChartLegendList,
+  ChartTooltipFrame,
+  chartColor,
+  chartNumber,
+  type ChartConfig,
+  type ChartDataTableProps,
+  type ChartLegendItem,
+  type ChartLegendListProps,
+  type ChartSwatch,
+} from "@/registry/healing/ui/chart-base"
 
-// Chart: khung chung của mọi biểu đồ, theo API shadcn Chart (Recharts 3) và Figma Chart legend 17046:2652,
+// Chart: khung chung của biểu đồ Recharts, theo API shadcn Chart (Recharts 3) và Figma Chart legend 17046:2652,
 // Legend item 17045:2553, Chart marker 8100:193259 (docs/mapping/chart.md, Claude tự duyệt theo A13 ngày 22/12/2026).
 // Khác shadcn: màu mặc định chart-1 đến chart-8 theo thứ tự config; màu đặt bằng biến CSS trên khung, không chèn thẻ <style>;
-// thêm ChartLegendList (chú thích HTML, bấm được) và ChartDataTable (bảng dữ liệu cho trình đọc màn hình).
-
-/** Mỗi khoá là một chuỗi dữ liệu. Thứ tự khoá quyết định màu mặc định, nên giữ nguyên khi lọc bớt chuỗi. */
-type ChartConfig = Record<
-  string,
-  {
-    label?: React.ReactNode
-    icon?: React.ComponentType
-  } & (
-    | {
-        /** Màu CSS, ví dụ var(--color-chart-neutral). Bỏ trống: chart-1, chart-2... theo thứ tự. */
-        color?: string
-        theme?: never
-      }
-    | { color?: never; theme: { light: string; dark: string } }
-  )
->
-
-/** Màu của một chuỗi. Quá 8 chuỗi thì dùng màu trung tính: nên gộp phần dư vào Other. */
-function chartColor(config: ChartConfig, key: string) {
-  const item = config[key]
-  if (item?.theme) return `light-dark(${item.theme.light}, ${item.theme.dark})`
-  if (item?.color) return item.color
-  const index = Object.keys(config).indexOf(key)
-  return index >= 0 && index < 8
-    ? `var(--color-chart-${index + 1})`
-    : "var(--color-chart-neutral)"
-}
+// thêm ChartLegendList (chú thích HTML, bấm được) và ChartDataTable (bảng dữ liệu cho trình đọc màn hình), nằm ở chart-base.
 
 const ChartContext = React.createContext<{ config: ChartConfig } | null>(null)
 
@@ -81,6 +66,8 @@ function ChartContainer({
             "[&_.recharts-polar-grid_:is(line,path,circle)]:stroke-(--color-border-secondary)",
             "[&_.recharts-cartesian-axis-tick_text]:fill-(--color-text-quaternary)",
             "[&_.recharts-layer]:outline-none [&_.recharts-sector]:outline-none",
+            // Trước khi đo được khung, Recharts vẽ theo initialDimension: thu hình cho vừa, trang hẹp không cuộn ngang.
+            "[&_.recharts-wrapper]:max-w-[100cqw]",
             "[&_.recharts-surface]:rounded-sm [&_.recharts-surface]:outline-none [&_.recharts-surface:focus-visible]:shadow-focus-ring",
             className
           )}
@@ -103,34 +90,37 @@ function ChartContainer({
   )
 }
 
-/** square: cột, vùng · line: đường · dot: điểm, lát · dashed: chuỗi so sánh (Figma Legend item swatch). */
-type ChartSwatch = "square" | "line" | "dot" | "dashed"
+/**
+ * Recharts Tooltip, thêm Esc để đóng (WCAG 1.4.13): sang điểm khác thì hiện lại.
+ * Nội dung đặt bằng content={<ChartTooltipContent />}.
+ */
+function ChartTooltip(
+  props: React.ComponentProps<typeof RechartsPrimitive.Tooltip>
+) {
+  const point: unknown = RechartsPrimitive.useActiveTooltipDataPoints()?.[0]
+  const [closed, setClosed] = React.useState<unknown>()
+  const hidden = closed !== undefined && closed === point
+  if (closed !== undefined && !hidden) setClosed(undefined)
 
-function Swatch({ type, color }: { type: ChartSwatch; color?: string }) {
-  if (type === "dashed")
-    return (
-      <span
-        aria-hidden
-        className="w-3.5 shrink-0 border-t-2 border-dashed"
-        style={{ borderColor: color }}
-      />
-    )
+  React.useEffect(() => {
+    if (point === undefined || hidden) return
+    const close = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return
+      // Chỉ đóng tooltip, không đóng Dialog chứa biểu đồ.
+      event.stopPropagation()
+      setClosed(point)
+    }
+    window.addEventListener("keydown", close, true)
+    return () => window.removeEventListener("keydown", close, true)
+  }, [point, hidden])
+
   return (
-    <span
-      aria-hidden
-      className={cn(
-        "shrink-0 forced-color-adjust-none",
-        type === "line" && "h-[3px] w-3.5 rounded-full",
-        type === "square" && "size-2 rounded-xxs",
-        type === "dot" && "size-2 rounded-full"
-      )}
-      style={{ background: color }}
+    <RechartsPrimitive.Tooltip
+      {...props}
+      active={hidden ? false : props.active}
     />
   )
 }
-
-/** Recharts Tooltip. Nội dung đặt bằng content={<ChartTooltipContent />}. */
-const ChartTooltip = RechartsPrimitive.Tooltip
 
 type TooltipItem = {
   dataKey?: unknown
@@ -174,7 +164,7 @@ function ChartTooltipContent({
   hideIndicator = false,
   nameKey,
   labelFormatter,
-  valueFormatter = (value) => value.toLocaleString("en-US"),
+  valueFormatter = chartNumber,
   className,
   style,
 }: ChartTooltipContentProps) {
@@ -186,148 +176,39 @@ function ChartTooltipContent({
       ? config[label].label
       : label
   return (
-    <div
-      data-slot="chart-tooltip"
-      className={cn(
-        "w-max max-w-80 min-w-50 rounded-md bg-primary text-sm shadow-md inset-ring inset-ring-(--color-border-secondary)",
-        className
-      )}
+    <ChartTooltipFrame
+      className={className}
       style={style}
-    >
-      {!hideLabel && title != null && title !== "" && (
-        <div className="border-b border-secondary px-2xl py-md font-medium text-primary">
-          {labelFormatter ? labelFormatter(title) : title}
-        </div>
-      )}
-      <div className="flex flex-col gap-xs px-2xl py-md">
-        {items.map((item, index) => {
-          const key = keyOf(item, nameKey)
-          const Icon = config[key]?.icon
-          return (
-            <div key={`${key}-${index}`} className="flex items-center gap-md">
-              {Icon ? (
-                <span
-                  aria-hidden
-                  className="shrink-0 text-fg-quaternary [&_svg]:size-4"
-                >
-                  <Icon />
-                </span>
-              ) : (
-                !hideIndicator && (
-                  <Swatch
-                    type={
-                      typeof indicator === "function"
-                        ? indicator(key)
-                        : indicator
-                    }
-                    color={key in config ? chartColor(config, key) : item.color}
-                  />
-                )
-              )}
-              <span className="flex-1 text-secondary">
-                {config[key]?.label ?? String(item.name ?? key)}
-              </span>
-              <span className="ps-2xl font-medium text-primary tabular-nums">
-                {typeof item.value === "number"
-                  ? valueFormatter(item.value, key)
-                  : Array.isArray(item.value)
-                    ? item.value
-                        .map((v) => valueFormatter(Number(v), key))
-                        .join(" – ")
-                    : String(item.value ?? "")}
-              </span>
-            </div>
-          )
-        })}
-      </div>
-    </div>
-  )
-}
-
-type ChartLegendItem = {
-  key: string
-  label: React.ReactNode
-  color: string
-  swatch?: ChartSwatch
-  /** Chữ số sau nhãn, ví dụ tỉ lệ của lát. */
-  value?: React.ReactNode
-  /** Không bật, tắt được (kỳ so sánh, mục tiêu) dù danh sách có onToggle. */
-  fixed?: boolean
-}
-
-type ChartLegendListProps = Omit<
-  React.ComponentProps<"ul">,
-  "children" | "hidden" | "onToggle"
-> & {
-  items: readonly ChartLegendItem[]
-  /** Khoá các chuỗi đang ẩn: mục mờ 40% (Figma state=inactive). */
-  hidden?: readonly string[]
-  /** Có hàm thì mỗi mục là nút bật, tắt chuỗi. */
-  onToggle?: (key: string) => void
-  orientation?: "horizontal" | "vertical"
-}
-
-const LEGEND_ITEM =
-  "flex min-h-6 items-center gap-sm rounded-xs px-md py-xs text-start text-xs text-secondary"
-
-/** Chú thích dạng HTML (Figma Chart legend): mỗi mục cao 24, cách nhau 2, tự xuống dòng. */
-function ChartLegendList({
-  items,
-  hidden = [],
-  onToggle,
-  orientation = "horizontal",
-  className,
-  ...props
-}: ChartLegendListProps) {
-  return (
-    <ul
-      data-slot="chart-legend"
-      className={cn(
-        "flex gap-xxs",
-        orientation === "vertical"
-          ? "flex-col items-start"
-          : "flex-wrap items-center",
-        className
-      )}
-      {...props}
-    >
-      {items.map((item) => {
-        const off = hidden.includes(item.key)
-        const body = (
-          <>
-            <Swatch type={item.swatch ?? "square"} color={item.color} />
-            <span>{item.label}</span>
-            {item.value != null && (
-              <span className="font-medium text-primary tabular-nums">
-                {item.value}
-              </span>
-            )}
-          </>
-        )
-        return (
-          <li key={item.key}>
-            {onToggle && !item.fixed ? (
-              <button
-                type="button"
-                aria-pressed={!off}
-                onClick={() => onToggle(item.key)}
-                className={cn(
-                  LEGEND_ITEM,
-                  "cursor-pointer transition-colors duration-100 outline-none hover:bg-tertiary focus-visible:shadow-focus-ring motion-reduce:transition-none",
-                  off && "[&>*]:opacity-40"
-                )}
-              >
-                {body}
-              </button>
-            ) : (
-              <span className={cn(LEGEND_ITEM, off && "[&>*]:opacity-40")}>
-                {body}
-              </span>
-            )}
-          </li>
-        )
+      heading={
+        hideLabel || title == null || title === ""
+          ? undefined
+          : labelFormatter
+            ? labelFormatter(title)
+            : title
+      }
+      rows={items.map((item) => {
+        const key = keyOf(item, nameKey)
+        const Icon = config[key]?.icon
+        return {
+          label: config[key]?.label ?? String(item.name ?? key),
+          value:
+            typeof item.value === "number"
+              ? valueFormatter(item.value, key)
+              : Array.isArray(item.value)
+                ? item.value
+                    .map((v) => valueFormatter(Number(v), key))
+                    .join(" – ")
+                : String(item.value ?? ""),
+          color: hideIndicator
+            ? undefined
+            : key in config
+              ? chartColor(config, key)
+              : item.color,
+          swatch: typeof indicator === "function" ? indicator(key) : indicator,
+          icon: Icon && <Icon />,
+        }
       })}
-    </ul>
+    />
   )
 }
 
@@ -383,55 +264,6 @@ function ChartLegendContent({
         className
       )}
     />
-  )
-}
-
-type ChartDataTableProps = {
-  caption: string
-  columns: readonly React.ReactNode[]
-  rows: readonly (readonly React.ReactNode[])[]
-  className?: string
-}
-
-/** Bảng dữ liệu của biểu đồ. Mặc định chỉ trình đọc màn hình thấy; truyền className="not-sr-only" để hiện. */
-function ChartDataTable({
-  caption,
-  columns,
-  rows,
-  className,
-}: ChartDataTableProps) {
-  return (
-    <div data-slot="chart-data-table" className={cn("sr-only", className)}>
-      <table className="w-full text-sm text-secondary [&_td]:py-sm [&_th]:py-sm [&_th]:text-start [&_th]:font-medium">
-        <caption className="sr-only">{caption}</caption>
-        <thead>
-          <tr>
-            {columns.map((column, i) => (
-              <th key={i} scope="col">
-                {column}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((row, i) => (
-            <tr key={i} className="border-t border-secondary">
-              {row.map((cell, j) =>
-                j === 0 ? (
-                  <th key={j} scope="row">
-                    {cell}
-                  </th>
-                ) : (
-                  <td key={j} className="tabular-nums">
-                    {cell}
-                  </td>
-                )
-              )}
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
   )
 }
 
