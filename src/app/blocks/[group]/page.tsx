@@ -17,7 +17,9 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { group } = await params
-  return { title: `${BLOCK_GROUPS.find(({ slug }) => slug === group)?.title ?? ""} blocks` }
+  return {
+    title: `${BLOCK_GROUPS.find(({ slug }) => slug === group)?.title ?? ""} blocks`,
+  }
 }
 
 const LINK =
@@ -40,13 +42,17 @@ export default async function BlockGroupPage({ params }: Props) {
         </Link>
         <h1 className="text-display-sm font-semibold">{title}</h1>
         <p className="text-tertiary">
-          {blocks.length} block. Mỗi block xem được ở ba cỡ màn hình, có mã và lệnh cài.
+          {blocks.length} block. Mỗi block xem được ở ba cỡ màn hình, có mã và
+          lệnh cài.
         </p>
       </header>
       {blocks.map((block) => (
         <BlockDisplay key={block.name} block={block} />
       ))}
-      <nav aria-label="Nhóm trước, nhóm sau" className="flex flex-wrap justify-between gap-xl border-t border-secondary pt-3xl">
+      <nav
+        aria-label="Nhóm trước, nhóm sau"
+        className="flex flex-wrap justify-between gap-xl border-t border-secondary pt-3xl"
+      >
         {previous && (
           <Link href={`/blocks/${previous.slug}`} className={LINK}>
             <ArrowLeftIcon aria-hidden="true" />

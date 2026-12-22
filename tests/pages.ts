@@ -6,6 +6,7 @@ import { DOCS_PAGES, SOON_PAGES } from "../src/lib/site"
 export const PAGES = [
   "/",
   ...DOCS_PAGES,
+  "/charts",
   ...SOON_PAGES,
   "/blocks",
   ...BLOCK_GROUP_PAGES,

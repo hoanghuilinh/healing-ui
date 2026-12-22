@@ -15,23 +15,32 @@ export default function BlocksPage() {
       <header className="flex flex-col gap-md">
         <h1 className="text-display-sm font-semibold">Blocks</h1>
         <p className="max-w-(--paragraph-max-width) text-tertiary">
-          {BLOCKS.length} khối giao diện dựng sẵn từ component Healing UI theo thiết kế Figma. Chọn một nhóm để xem trước ở ba
-          cỡ màn hình, rồi sao chép mã hoặc cài bằng shadcn CLI.
+          {BLOCKS.length} khối giao diện dựng sẵn từ component Healing UI theo
+          thiết kế Figma. Chọn một nhóm để xem trước ở ba cỡ màn hình, rồi sao
+          chép mã hoặc cài bằng shadcn CLI.
         </p>
       </header>
       {BLOCK_CATEGORIES.map((category) => (
-        <section key={category.slug} aria-labelledby={`cat-${category.slug}`} className="flex flex-col gap-xl">
+        <section
+          key={category.slug}
+          aria-labelledby={`cat-${category.slug}`}
+          className="flex flex-col gap-xl"
+        >
           <h2 id={`cat-${category.slug}`} className="text-xl font-semibold">
             {category.title}
           </h2>
           <ul className="grid gap-xl tablet:grid-cols-2 desktop:grid-cols-4">
-            {BLOCK_GROUPS.filter((group) => group.category === category.slug).map((group) => (
+            {BLOCK_GROUPS.filter(
+              (group) => group.category === category.slug
+            ).map((group) => (
               <li key={group.slug}>
                 <Link
                   href={`/blocks/${group.slug}`}
-                  className="flex items-baseline justify-between gap-md rounded-xl bg-primary p-2xl outline-none inset-ring inset-ring-(--color-border-secondary) hover:bg-primary-hover focus-visible:shadow-focus-ring"
+                  className="flex items-baseline justify-between gap-md rounded-xl bg-primary p-2xl inset-ring inset-ring-(--color-border-secondary) outline-none hover:bg-primary-hover focus-visible:shadow-focus-ring"
                 >
-                  <span className="text-md font-semibold text-primary">{group.title}</span>
+                  <span className="text-md font-semibold text-primary">
+                    {group.title}
+                  </span>
                   <span className="shrink-0 text-sm text-tertiary tabular-nums">
                     {group.blocks.length} <span className="sr-only">block</span>
                   </span>
