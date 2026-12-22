@@ -2,6 +2,12 @@
 
 Thay đổi của component phát hành qua registry `@healing` (cài bằng `npx shadcn add @healing/<tên>`). Component Stable: mọi thay đổi sau đều ghi ở đây (docs/components-plan.md F3).
 
+## 22/12/2026
+
+- **Component**: `chart` (Aligned): khung biểu đồ theo API shadcn trên Recharts, thêm chú thích bấm được và bảng dữ liệu cho trình đọc màn hình.
+- **Component**: `cartesian-chart` (AreaChart, LineChart, BarChart, ComboChart), `donut-chart`, `chart-card` (Aligned): dựng sẵn theo Figma, có đường mục tiêu, mốc sự kiện, dự báo, so kỳ trước, đủ trạng thái tải, rỗng, lỗi.
+- **Component**: `spark-chart` (Aligned): biểu đồ nhỏ bằng SVG, không cần Recharts.
+
 ## 21/12/2026
 
 - **Blocks**: `pricing-20`: bảng so sánh có thanh trượt số người dùng (Figma Pricing page header type large-table-02), cột gói nổi bật viền brand.

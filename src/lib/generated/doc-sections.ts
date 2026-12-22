@@ -1570,6 +1570,138 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Tự chạy"
   },
   {
+    "page": "Chart",
+    "href": "/docs/components/chart",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Chart",
+    "href": "/docs/components/chart",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Chart",
+    "href": "/docs/components/chart",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Chart",
+    "href": "/docs/components/chart",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Chart",
+    "href": "/docs/components/chart",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Chart",
+    "href": "/docs/components/chart",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Chart",
+    "href": "/docs/components/chart",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Chart",
+    "href": "/docs/components/chart",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Chart",
+    "href": "/docs/components/chart",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Chart",
+    "href": "/docs/components/chart",
+    "id": "area",
+    "title": "Area chart"
+  },
+  {
+    "page": "Chart",
+    "href": "/docs/components/chart",
+    "id": "area-stacked",
+    "title": "Area chart: cộng dồn"
+  },
+  {
+    "page": "Chart",
+    "href": "/docs/components/chart",
+    "id": "line",
+    "title": "Line chart"
+  },
+  {
+    "page": "Chart",
+    "href": "/docs/components/chart",
+    "id": "line-marks",
+    "title": "Line chart: mục tiêu, mốc, dự báo"
+  },
+  {
+    "page": "Chart",
+    "href": "/docs/components/chart",
+    "id": "bar",
+    "title": "Bar chart"
+  },
+  {
+    "page": "Chart",
+    "href": "/docs/components/chart",
+    "id": "bar-stacked",
+    "title": "Bar chart: chồng, sọc và nhãn"
+  },
+  {
+    "page": "Chart",
+    "href": "/docs/components/chart",
+    "id": "bar-percent",
+    "title": "Bar chart: tỉ lệ 100%"
+  },
+  {
+    "page": "Chart",
+    "href": "/docs/components/chart",
+    "id": "bar-horizontal",
+    "title": "Bar chart: nằm ngang"
+  },
+  {
+    "page": "Chart",
+    "href": "/docs/components/chart",
+    "id": "combo",
+    "title": "Combo chart: hai trục"
+  },
+  {
+    "page": "Chart",
+    "href": "/docs/components/chart",
+    "id": "donut",
+    "title": "Donut chart"
+  },
+  {
+    "page": "Chart",
+    "href": "/docs/components/chart",
+    "id": "spark",
+    "title": "Spark chart"
+  },
+  {
+    "page": "Chart",
+    "href": "/docs/components/chart",
+    "id": "card",
+    "title": "Chart card"
+  },
+  {
+    "page": "Chart",
+    "href": "/docs/components/chart",
+    "id": "card-states",
+    "title": "Chart card: trạng thái"
+  },
+  {
     "page": "Checkbox",
     "href": "/docs/components/checkbox",
     "id": "installation",

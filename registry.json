@@ -1170,6 +1170,97 @@
       ]
     },
     {
+      "name": "chart",
+      "type": "registry:ui",
+      "title": "Chart",
+      "description": "Khung biểu đồ theo API shadcn (Recharts): ChartContainer, ChartTooltip, ChartLegend, chú thích bấm được, bảng dữ liệu.",
+      "registryDependencies": ["@healing/utils", "@healing/tokens"],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/chart",
+      "files": [
+        {
+          "path": "registry/healing/ui/chart.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": ["recharts"]
+    },
+    {
+      "name": "cartesian-chart",
+      "type": "registry:ui",
+      "title": "Area, Line, Bar, Combo chart",
+      "description": "Biểu đồ vùng, đường, cột, kết hợp dựng sẵn: tooltip, chú thích, đường mục tiêu, dự báo, kỳ trước.",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/chart"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/chart",
+      "files": [
+        {
+          "path": "registry/healing/ui/cartesian-chart.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": ["recharts"]
+    },
+    {
+      "name": "donut-chart",
+      "type": "registry:ui",
+      "title": "Donut chart",
+      "description": "Biểu đồ vòng và tròn: 5 cỡ, nhãn giữa, chú thích kèm tỉ lệ.",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/chart"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/chart",
+      "files": [
+        {
+          "path": "registry/healing/ui/donut-chart.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": ["recharts"]
+    },
+    {
+      "name": "spark-chart",
+      "type": "registry:ui",
+      "title": "Spark chart",
+      "description": "Biểu đồ nhỏ không trục bằng SVG cho thẻ số liệu, hàng bảng.",
+      "registryDependencies": ["@healing/utils", "@healing/tokens"],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/chart",
+      "files": [
+        {
+          "path": "registry/healing/ui/spark-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "chart-card",
+      "type": "registry:ui",
+      "title": "Chart card",
+      "description": "Thẻ biểu đồ: chọn kỳ, số KPI, đủ trạng thái tải, rỗng, lỗi, không có kết quả.",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/badge",
+        "@healing/button",
+        "@healing/card",
+        "@healing/empty-state",
+        "@healing/featured-icon",
+        "@healing/skeleton"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/chart",
+      "files": [
+        {
+          "path": "registry/healing/ui/chart-card.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": ["@healing-icons/react"]
+    },
+    {
       "name": "gantt-chart",
       "type": "registry:ui",
       "title": "Gantt chart",

@@ -353,13 +353,14 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
-| 7 | Chart card | [17062:3959](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17062-3959) | registry/healing/ui/chart-card.tsx | Chưa | Chưa | Chưa | Planned |  |
-| 7 | Area chart | [17050:7392](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17050-7392) | registry/healing/ui/area-chart.tsx | Chưa | Chưa | Chưa | Planned |  |
-| 7 | Bar chart | [17050:9018](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17050-9018) | registry/healing/ui/bar-chart.tsx | Chưa | Chưa | Chưa | Planned |  |
-| 7 | Combo chart | [17050:9987](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17050-9987) | registry/healing/ui/combo-chart.tsx | Chưa | Chưa | Chưa | Planned |  |
-| 7 | Line chart | [17050:7631](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17050-7631) | registry/healing/ui/line-chart.tsx | Chưa | Chưa | Chưa | Planned |  |
-| 7 | Donut chart | [1084:114](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1084-114) | registry/healing/ui/donut-chart.tsx | Chưa | Chưa | Chưa | Planned |  |
-| 7 | Spark chart | [17053:2788](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17053-2788) | registry/healing/ui/spark-chart.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Chart | [1050:146949](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1050-146949) | registry/healing/ui/chart.tsx | Có ([bảng](mapping/chart.md)) | Chưa | Có | Aligned | Cả trang; khung chung ChartContainer, ChartTooltip, ChartLegend |
+| 7 | Chart card | [17062:3959](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17062-3959) | registry/healing/ui/chart-card.tsx | Có ([bảng](mapping/chart.md)) | Chưa | Có | Aligned | trang docs Chart |
+| 7 | Area chart | [17050:7392](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17050-7392) | registry/healing/ui/cartesian-chart.tsx | Có ([bảng](mapping/chart.md)) | Chưa | Có | Aligned | trang docs Chart |
+| 7 | Bar chart | [17050:9018](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17050-9018) | registry/healing/ui/cartesian-chart.tsx | Có ([bảng](mapping/chart.md)) | Chưa | Có | Aligned | trang docs Chart |
+| 7 | Combo chart | [17050:9987](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17050-9987) | registry/healing/ui/cartesian-chart.tsx | Có ([bảng](mapping/chart.md)) | Chưa | Có | Aligned | trang docs Chart |
+| 7 | Line chart | [17050:7631](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17050-7631) | registry/healing/ui/cartesian-chart.tsx | Có ([bảng](mapping/chart.md)) | Chưa | Có | Aligned | trang docs Chart |
+| 7 | Donut chart | [1084:114](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1084-114) | registry/healing/ui/donut-chart.tsx | Có ([bảng](mapping/chart.md)) | Chưa | Có | Aligned | trang docs Chart |
+| 7 | Spark chart | [17053:2788](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17053-2788) | registry/healing/ui/spark-chart.tsx | Có ([bảng](mapping/chart.md)) | Chưa | Có | Aligned | trang docs Chart |
 | 7 | Scatter chart | [17064:3378](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17064-3378) | registry/healing/ui/scatter-chart.tsx | Chưa | Chưa | Chưa | Planned |  |
 | 7 | Heatmap | [17065:3162](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17065-3162) | registry/healing/ui/heatmap.tsx | Chưa | Chưa | Chưa | Planned |  |
 | 7 | Funnel chart | [17065:3240](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17065-3240) | registry/healing/ui/funnel-chart.tsx | Chưa | Chưa | Chưa | Planned |  |
@@ -373,9 +374,9 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 | 7 | Map chart | [17076:2905](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17076-2905) | registry/healing/ui/map-chart.tsx | Chưa | Chưa | Chưa | Planned |  |
 | 7 | Activity gauge | [1078:155](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1078-155) | registry/healing/ui/activity-gauge.tsx | Chưa | Chưa | Chưa | Planned |  |
 | 7 | Radar chart | [1084:7362](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1084-7362) | registry/healing/ui/radar-chart.tsx | Chưa | Chưa | Chưa | Planned |  |
-| 7 | Chart marker | [8100:193259](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=8100-193259) | registry/healing/ui/chart-marker.tsx | Chưa | Chưa | Chưa | Planned |  |
-| 7 | Legend item | [17045:2553](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17045-2553) | registry/healing/ui/legend-item.tsx | Chưa | Chưa | Chưa | Planned |  |
-| 7 | Chart legend | [17046:2652](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17046-2652) | registry/healing/ui/chart-legend.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Chart marker | [8100:193259](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=8100-193259) | registry/healing/ui/chart.tsx | Có ([bảng](mapping/chart.md)) | Chưa | Có | Aligned | trang docs Chart |
+| 7 | Legend item | [17045:2553](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17045-2553) | registry/healing/ui/chart.tsx | Có ([bảng](mapping/chart.md)) | Chưa | Có | Aligned | trang docs Chart |
+| 7 | Chart legend | [17046:2652](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17046-2652) | registry/healing/ui/chart.tsx | Có ([bảng](mapping/chart.md)) | Chưa | Có | Aligned | trang docs Chart |
 
 ### Trang Bar list ([17055:98](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17055-98))
 

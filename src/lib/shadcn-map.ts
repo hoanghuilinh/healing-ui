@@ -1858,3 +1858,14 @@ export const GANTT_CHART_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ["", "expanded · onExpandedChange", "Nhóm đang mở"],
   ["", "today", "Đường hôm nay"],
 ]
+
+export const CHART_SHADCN_MAP: readonly ShadcnMapRow[] = [
+  ["ChartContainer", "ChartContainer", "config như shadcn; color bỏ trống lấy chart-1 đến chart-8"],
+  ["ChartTooltip", "ChartTooltip", "Recharts Tooltip"],
+  ["ChartTooltipContent", "ChartTooltipContent", "indicator square, line, dot, dashed"],
+  ["ChartLegend", "ChartLegend", "Recharts Legend"],
+  ["ChartLegendContent", "ChartLegendContent", "Thêm hidden, onToggle"],
+  ["ChartStyle", "(bỏ)", "Biến CSS đặt trên khung"],
+  ["", "AreaChart · LineChart · BarChart · ComboChart", "Dựng sẵn theo Figma"],
+  ["", "DonutChart · SparkChart · ChartCard", "Dựng sẵn theo Figma"],
+]
