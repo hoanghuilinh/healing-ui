@@ -3798,6 +3798,58 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "blog-post-02",
+      "type": "registry:block",
+      "title": "Blog post 02",
+      "description": "Trang bài viết blog có dải ảnh cuộn ngang theo Figma Blog post page header (alternative-02).",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/avatar",
+        "@healing/badge",
+        "@healing/carousel"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#blog-post-02",
+      "files": [
+        {
+          "path": "registry/healing/blocks/blog-post-02/page.tsx",
+          "type": "registry:page",
+          "target": "app/blog-post-02/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/blog-post-02/components/blog-post-gallery.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "blog-post-03",
+      "type": "registry:block",
+      "title": "Blog post 03",
+      "description": "Trang bài viết blog đầu trang căn giữa theo Figma Blog post page header (large-image-02).",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/avatar",
+        "@healing/badge",
+        "@healing/button",
+        "@healing/icon-button",
+        "@healing/social-button"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks#blog-post-03",
+      "files": [
+        {
+          "path": "registry/healing/blocks/blog-post-03/page.tsx",
+          "type": "registry:page",
+          "target": "app/blog-post-03/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/blog-post-03/components/blog-post-centered.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }
