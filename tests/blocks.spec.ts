@@ -1,12 +1,39 @@
 import { expect, test, type Page } from "@playwright/test"
 
-// Blocks: trang /blocks (khung xem: đổi bề ngang, tab Mã) và block log-in-01 ở trang riêng /view/log-in-01.
+import { BLOCK_GROUPS, BLOCKS } from "../src/lib/blocks"
+
+// Blocks: mục lục /blocks, trang nhóm /blocks/<nhóm> (khung xem: đổi bề ngang, tab Mã) và block log-in-01 ở trang riêng /view/log-in-01.
+
+test("blocks: mục lục dẫn tới mọi nhóm, trang nhóm có đủ block và nhóm kế", async ({
+  page,
+}) => {
+  await page.goto("/blocks")
+  const main = page.getByRole("main")
+  await expect(main.getByRole("listitem")).toHaveCount(BLOCK_GROUPS.length)
+  // Mỗi block nằm đúng một nhóm.
+  expect(BLOCK_GROUPS.flatMap((group) => group.blocks)).toHaveLength(
+    BLOCKS.length
+  )
+  await main.getByRole("link", { name: /^Hero/ }).click()
+  await expect(page).toHaveURL(/\/blocks\/hero$/)
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Hero")
+  const heroes = BLOCKS.filter((block) => /^hero-\d+$/.test(block.name))
+  await expect(page.locator("[data-slot=block-viewer]")).toHaveCount(
+    heroes.length
+  )
+  await page
+    .getByRole("navigation", { name: "Nhóm trước, nhóm sau" })
+    .getByRole("link")
+    .last()
+    .click()
+  await expect(page).not.toHaveURL(/\/blocks\/hero$/)
+})
 
 test("blocks: khung xem đổi bề ngang iframe, tab Mã hiện mã từng file", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1280, height: 900 })
-  await page.goto("/blocks")
+  await page.goto("/blocks/log-in")
   const viewer = page.locator("[data-block=log-in-01]")
   const frame = viewer.locator("iframe")
   await expect(frame).toHaveAttribute("src", "/view/log-in-01")

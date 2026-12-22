@@ -9,10 +9,9 @@ test.describe.configure({ mode: "parallel" })
 for (const path of PAGES) {
   for (const theme of THEMES) {
     test(`axe: ${path} (${theme})`, async ({ page }) => {
-      // /blocks gom mọi block thành khung xem (iframe /view/<tên>). Mỗi /view/<tên> đã có test axe riêng trong PAGES, nên ở
-      // /blocks chỉ quét khung chính (thẻ iframe vẫn được kiểm tên): quét cả khung con mất hơn 4 phút khi có trên 200 block.
-      const blocks = path === "/blocks"
-      if (blocks) test.setTimeout(240_000)
+      // /blocks/<nhóm> gồm các khung xem (iframe /view/<tên>). Mỗi /view/<tên> đã có test axe riêng trong PAGES, nên ở đây
+      // chỉ quét khung chính (thẻ iframe vẫn được kiểm tên).
+      const blocks = path.startsWith("/blocks/")
       await page.emulateMedia({ colorScheme: theme })
       await page.goto(path)
       await expect(page.locator("html")).toHaveClass(new RegExp(theme))

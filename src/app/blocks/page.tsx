@@ -1,37 +1,46 @@
 import type { Metadata } from "next"
+import Link from "next/link"
 
-import { BlockDisplay } from "@/components/BlockDisplay"
-import { BLOCK_CATEGORIES, BLOCKS } from "@/lib/blocks"
+import { BLOCK_CATEGORIES, BLOCK_GROUPS, BLOCKS } from "@/lib/blocks"
 import { CONTAINER } from "@/lib/site"
 import { cn } from "@/registry/healing/lib/utils"
 
 export const metadata: Metadata = { title: "Blocks" }
 
-// Blocks (CLAUDE.md A10 giai đoạn 5, A12 cấu trúc như shadcn): khối giao diện ghép từ nhiều component, sao chép
-// hoặc cài bằng shadcn CLI. Nhóm theo loại; mỗi block có xem trước theo bề ngang màn hình và mã.
+// Mục lục Blocks (CLAUDE.md A10 giai đoạn 5, A12): chọn nhóm rồi sang /blocks/<nhóm> xem từng block.
+// Không xếp mọi block vào một trang: gần 400 khung xem và mã nguồn làm trang quá nặng.
 export default function BlocksPage() {
   return (
     <div className={cn(CONTAINER, "flex flex-col gap-6xl py-6xl")}>
       <header className="flex flex-col gap-md">
         <h1 className="text-display-sm font-semibold">Blocks</h1>
         <p className="max-w-(--paragraph-max-width) text-tertiary">
-          Khối giao diện dựng sẵn từ component Healing UI theo thiết kế Figma: trang đăng nhập, đăng ký, bảng điều khiển. Sao chép
-          mã hoặc cài bằng shadcn CLI rồi đổi nội dung.
+          {BLOCKS.length} khối giao diện dựng sẵn từ component Healing UI theo thiết kế Figma. Chọn một nhóm để xem trước ở ba
+          cỡ màn hình, rồi sao chép mã hoặc cài bằng shadcn CLI.
         </p>
       </header>
-      {BLOCK_CATEGORIES.map((cat) => {
-        const items = BLOCKS.filter((b) => b.category === cat.slug)
-        return (
-          <section key={cat.slug} aria-labelledby={`cat-${cat.slug}`} className="flex flex-col gap-4xl">
-            <h2 id={`cat-${cat.slug}`} className="text-xl font-semibold">
-              {cat.title}
-            </h2>
-            {items.map((b) => (
-              <BlockDisplay key={b.name} block={b} />
+      {BLOCK_CATEGORIES.map((category) => (
+        <section key={category.slug} aria-labelledby={`cat-${category.slug}`} className="flex flex-col gap-xl">
+          <h2 id={`cat-${category.slug}`} className="text-xl font-semibold">
+            {category.title}
+          </h2>
+          <ul className="grid gap-xl tablet:grid-cols-2 desktop:grid-cols-4">
+            {BLOCK_GROUPS.filter((group) => group.category === category.slug).map((group) => (
+              <li key={group.slug}>
+                <Link
+                  href={`/blocks/${group.slug}`}
+                  className="flex items-baseline justify-between gap-md rounded-xl bg-primary p-2xl outline-none inset-ring inset-ring-(--color-border-secondary) hover:bg-primary-hover focus-visible:shadow-focus-ring"
+                >
+                  <span className="text-md font-semibold text-primary">{group.title}</span>
+                  <span className="shrink-0 text-sm text-tertiary tabular-nums">
+                    {group.blocks.length} <span className="sr-only">block</span>
+                  </span>
+                </Link>
+              </li>
             ))}
-          </section>
-        )
-      })}
+          </ul>
+        </section>
+      ))}
     </div>
   )
 }
