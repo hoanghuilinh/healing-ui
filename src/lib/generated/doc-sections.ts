@@ -2346,6 +2346,12 @@ export const DOC_SECTIONS: readonly DocSection[] = [
   {
     "page": "Combobox",
     "href": "/docs/components/combobox",
+    "id": "dialog",
+    "title": "Trong hộp thoại"
+  },
+  {
+    "page": "Combobox",
+    "href": "/docs/components/combobox",
     "id": "groups",
     "title": "Nhóm, nút mũi tên"
   },
