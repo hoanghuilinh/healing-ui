@@ -10,7 +10,7 @@ export const metadata: Metadata = { title: "Assistant message" }
 
 const MESSAGE_PROPS = [
   ["from", "user (bong bóng canh phải, rộng tối đa 560) · assistant (chữ trần rộng hết cột)", ""],
-  ["status", "default · pending (đang gửi, đang nghĩ) · error", "default"],
+  ["status", "default · pending (đang gửi, đang nghĩ) · streaming (chữ đang chạy tới, chưa hiện hàng hành động) · error", "default"],
   ["children", "chữ và nội dung tuỳ ý (Code block, danh sách, ảnh)", ""],
   ["actions", "hàng hành động (AssistantMessageActions)", ""],
   ["branch", "AssistantMessageBranch, đứng trước hàng hành động", ""],
@@ -71,7 +71,7 @@ export default function AssistantMessagePage() {
       accessibility={
         <>
           <li>Khung hội thoại role log (aria-live polite, aria-relevant additions); mỗi lượt là article có tên ẩn &quot;You said&quot;, &quot;Assistant said&quot;.</li>
-          <li>Đang nghĩ: aria-busy trên lượt đó; chỉ thêm chữ khi trả lời xong để trình đọc màn hình không đọc từng chữ.</li>
+          <li>pending, streaming: aria-busy trên lượt đó để trình đọc màn hình không đọc từng chữ. Trả lời xong thì báo một câu ngắn trong vùng role status đặt ngoài khung hội thoại, như block Assistant 01.</li>
           <li>Thích, không thích là Toggle (aria-pressed); các nút chỉ icon có tên và tooltip; hàng hành động luôn hiện, đi bằng Tab.</li>
           <li>Lỗi có icon và chữ (role alert), nút Retry có tên rõ.</li>
           <li>Đổi phiên bản: nhóm &quot;Response versions&quot;, đọc &quot;Response 2 of 3&quot; khi đổi; nút đầu, cuối bị khoá.</li>
@@ -104,6 +104,8 @@ export default function AssistantMessagePage() {
         <>
           <li>role là from (tránh trùng thuộc tính role của HTML). showActions, showBranch, showContent: truyền actions, branch, children.</li>
           <li>Thêm AssistantConversation (role log) theo ghi chú A11y của Figma.</li>
+          <li>status streaming là phần thêm trong code: Figma chỉ vẽ lúc đang nghĩ và lúc trả lời xong.</li>
+          <li>Icon Thích, Không thích là 20 như các nút cùng hàng (Figma vẽ 16 vì Toggle xs dùng icon 16).</li>
         </>
       }
     />

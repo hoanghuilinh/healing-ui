@@ -9,7 +9,7 @@ import { PROMPT_INPUT_SHADCN_MAP } from "@/lib/shadcn-map"
 export const metadata: Metadata = { title: "Prompt input" }
 
 const ROOT_PROPS = [
-  ["layout", "stacked (chữ trên, nút dưới) · inline (một hàng bo tròn)", "stacked"],
+  ["layout", "stacked (chữ trên, nút dưới) · inline (một hàng bo tròn, gõ nhiều dòng thì cao dần, nút ở đáy)", "stacked"],
   ["variant", "outline · gray · elevated · glass (Figma style)", "outline"],
   ["size", "md (nút 36, Text md) · lg (nút 40, Text lg)", "md"],
   ["value, defaultValue, onValueChange", "chữ trong ô", ""],
@@ -114,6 +114,7 @@ export default function PromptInputPage() {
       figmaDiff={
         <>
           <li>style là variant (tránh trùng style của React). state hover, focused là CSS; filled, placeholder là ô có hoặc không có chữ; loading là status=&quot;streaming&quot; của nút gửi.</li>
+          <li>inline: bo 32 thay cho full, một dòng trông như nhau; gõ nhiều dòng thì góc vẫn gọn và nút nằm ở đáy (Figma chỉ vẽ một dòng).</li>
           <li>showDictation, showEmoji, showModelPicker: thả nút vào Footer thay vì bật tắt.</li>
         </>
       }

@@ -22,6 +22,7 @@ const ROOT_PROPS = [
   ["orientation", "horizontal · vertical (dọc: đặt chiều cao cho CarouselContent, phím ↑ ↓)", "horizontal"],
   ["autoPlay", "true (5 giây) · số mili giây: tự chuyển, hết thì về đầu; dừng khi rê chuột, focus; không chạy khi giảm chuyển động", "false"],
   ["loop", "hết slide thì quay về đầu", "false"],
+  ["startIndex", "slide mở đầu, đếm từ 0; ví dụ mở trình xem ảnh ở đúng ảnh vừa bấm", "0"],
   ["labels", "tên nút Trước, Sau, tên slide (\"1 of 5\"), tên chấm, nút tự chạy (play, pause)", "theo LabelsProvider, rồi tiếng Anh"],
   ["onSelect, setApi", "nghe vị trí đang xem; nhận API scrollTo, scrollPrevious, scrollNext", ""],
 ] as const

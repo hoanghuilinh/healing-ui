@@ -102,6 +102,8 @@ type CarouselProps = Omit<React.ComponentProps<"section">, "onSelect"> & {
   autoPlay?: boolean | number
   /** Hết slide thì quay về đầu (và ngược lại). Mặc định false. */
   loop?: boolean
+  /** Slide mở đầu, đếm từ 0, ví dụ ảnh vừa bấm khi mở trình xem ảnh. Mặc định 0. */
+  startIndex?: number
   labels?: Partial<CarouselLabels>
   /** Gọi khi đổi vị trí đang xem. */
   onSelect?: (index: number) => void
@@ -119,6 +121,7 @@ function Carousel({
   orientation = "horizontal",
   autoPlay = false,
   loop = false,
+  startIndex = 0,
   labels: labelsProp,
   onSelect,
   setApi,
@@ -135,7 +138,7 @@ function Carousel({
   const vertical = orientation === "vertical"
   const labels = useLabels("carousel", LABELS, labelsProp)
   const viewportRef = React.useRef<HTMLDivElement>(null)
-  const [state, setState] = React.useState({ selected: 0, count: 0, atStart: true, atEnd: true })
+  const [state, setState] = React.useState({ selected: startIndex, count: 0, atStart: true, atEnd: true })
   const [announce, setAnnounce] = React.useState("")
   const frame = React.useRef(0)
 
@@ -181,6 +184,14 @@ function Carousel({
     cancelAnimationFrame(frame.current)
     frame.current = requestAnimationFrame(measure)
   }, [measure])
+
+  // Chỉ lúc gắn vào trang: đứng ngay ở slide mở đầu, không cuộn tới.
+  React.useLayoutEffect(() => {
+    const vp = viewportRef.current
+    const stops = startIndex > 0 ? getStops() : []
+    if (vp && stops.length) vp[vertical ? "scrollTop" : "scrollLeft"] = stops[Math.min(startIndex, stops.length - 1)]
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
 
   React.useLayoutEffect(() => {
     measure()

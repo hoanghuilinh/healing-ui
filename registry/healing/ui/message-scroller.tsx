@@ -25,6 +25,12 @@ const LABELS = {
 
 const EDGE = 2
 
+/** Cuộn êm; người dùng tắt chuyển động thì nhảy thẳng tới nơi. */
+const smooth = (): ScrollBehavior =>
+  window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ? "instant"
+    : "smooth"
+
 // Ba context tách nhau: giá trị để vẽ (StateCtx), nơi gắn phần tử (ElementCtx, setter của useState), hàm điều khiển
 // (ApiCtx, chỉ gọi trong sự kiện, effect). Tách để không đọc ref trong lúc vẽ (luật React Compiler).
 type ScrollerState = { atEnd: boolean; atStart: boolean; slack: number }
@@ -38,6 +44,7 @@ type ScrollerApi = {
   scrollToStart: (behavior?: ScrollBehavior) => void
   scrollToItem: (messageId: string, behavior?: ScrollBehavior) => void
   measure: () => void
+  /** Người đọc tự cuộn: thôi nhắm hàng, chỉ đi theo tin mới khi đang ở cuối. */
   release: () => void
 }
 
@@ -50,6 +57,20 @@ function useRequired<T>(ctx: React.Context<T | null>, part: string): T {
   if (!v)
     throw new Error(`${part} must be used inside <MessageScrollerProvider>.`)
   return v
+}
+
+/** Báo phần tử cho provider, đồng thời trả ref cho nơi dùng. */
+function useElement(
+  set: (el: HTMLDivElement | null) => void,
+  ref: React.Ref<HTMLDivElement> | undefined
+) {
+  const own = React.useRef<HTMLDivElement>(null)
+  React.useImperativeHandle(ref, () => own.current!, [])
+  React.useLayoutEffect(() => {
+    set(own.current)
+    return () => set(null)
+  }, [set])
+  return own
 }
 
 type MessageScrollerProviderProps = {
@@ -79,27 +100,68 @@ function MessageScrollerProvider({
   }, [viewportEl, contentEl])
   const following = React.useRef(initialScroll === "end")
   const anchor = React.useRef<HTMLElement | null>(null)
+  // Hàng đang cuộn tới (null: tới nơi rồi, hoặc người đọc đã tự cuộn). Hàng chưa từng hiện chỉ có chiều cao tạm
+  // (content-visibility) nên đích còn đổi trên đường đi; ready là lúc bắt đầu cuộn được.
+  const aim = React.useRef<{
+    el: HTMLElement
+    behavior: ScrollBehavior
+    ready: boolean
+  } | null>(null)
   const mounted = React.useRef(false)
   const [atEnd, setAtEnd] = React.useState(true)
   const [atStart, setAtStart] = React.useState(true)
   const [slack, setSlack] = React.useState(0)
-  const slackRef = React.useRef(0)
+
+  const topOf = React.useCallback(
+    (el: HTMLElement) => Math.max(0, el.offsetTop - scrollPreviousItemPeek),
+    [scrollPreviousItemPeek]
+  )
 
   const measure = React.useCallback(() => {
     const vp = viewportRef.current
     if (!vp) return
+    const end = () => vp.scrollHeight - vp.clientHeight
+    const target = aim.current
+    // Hàng sát cuối không lên gần đỉnh được: cuộn hết cỡ là tới nơi.
+    const there = () =>
+      !target ||
+      (target.ready &&
+        Math.abs(vp.scrollTop - Math.min(topOf(target.el), end())) <= EDGE)
     setAtStart(vp.scrollTop <= EDGE)
-    setAtEnd(vp.scrollHeight - vp.scrollTop - vp.clientHeight <= EDGE)
-  }, [])
+    // Đang cuộn tới một hàng thì chờ tới nơi, để nút về cuối không nháy.
+    if (!there()) return
+    setAtEnd(end() - vp.scrollTop <= EDGE)
+    if (!target) return
+    // Hàng vừa lộ ra còn có thể đổi chiều cao: đứng yên một nhịp mới thôi nhắm.
+    window.setTimeout(() => {
+      if (aim.current === target && there()) aim.current = null
+    }, 100)
+  }, [topOf])
 
-  // Khoảng đệm dưới cùng: đủ để hàng neo lên được gần đỉnh; nội dung dài ra thì co lại.
+  /** Đi theo nội dung hoặc cuộn tiếp tới hàng đang nhắm, rồi đo lại hai mép. */
+  const sync = React.useCallback(() => {
+    const vp = viewportRef.current
+    if (!vp) return
+    if (autoScroll && following.current) vp.scrollTop = vp.scrollHeight
+    if (aim.current?.ready) {
+      const { el, behavior } = aim.current
+      vp.scrollTo({ top: topOf(el), behavior })
+    }
+    measure()
+  }, [autoScroll, measure, topOf])
+
+  // Khoảng đệm dưới cùng: đủ để hàng neo lên được gần đỉnh; nội dung dài ra thì co lại. Đo từ hàng neo tới khoảng đệm, không
+  // lấy scrollHeight vì hội thoại ngắn vẫn cao bằng khung.
   const computeSlack = React.useCallback(() => {
     const vp = viewportRef.current
     const content = contentRef.current
     const el = anchor.current
-    if (!vp || !content || !el || !el.isConnected) return 0
-    const contentHeight = content.scrollHeight - slackRef.current
-    const below = contentHeight - el.offsetTop
+    if (!vp || !content || !el?.isConnected) return 0
+    const spacer = content.lastElementChild as HTMLElement
+    const below =
+      spacer.offsetTop -
+      el.offsetTop +
+      parseFloat(getComputedStyle(content).paddingBottom)
     return Math.max(
       0,
       Math.round(vp.clientHeight - below - scrollPreviousItemPeek)
@@ -107,76 +169,72 @@ function MessageScrollerProvider({
   }, [scrollPreviousItemPeek])
 
   const update = React.useCallback(() => {
-    const vp = viewportRef.current
-    if (!vp) return
+    const spacer = contentRef.current?.lastElementChild as HTMLElement | null
+    if (!spacer) return
     const next = computeSlack()
-    if (next !== slackRef.current) {
-      slackRef.current = next
-      setSlack(next)
-    }
-    if (autoScroll && following.current) vp.scrollTop = vp.scrollHeight
-    measure()
-  }, [autoScroll, computeSlack, measure])
+    // Khoảng đệm sắp đổi thì đợi vẽ xong (effect dưới đây), cuộn trước là lệch một dòng rồi giật lại.
+    if (next === spacer.offsetHeight) sync()
+    else setSlack(next)
+  }, [computeSlack, sync])
+
+  React.useLayoutEffect(sync, [slack, sync])
 
   const scrollToEnd = React.useCallback(
-    (behavior: ScrollBehavior = "smooth") => {
+    (behavior: ScrollBehavior = smooth()) => {
       const vp = viewportRef.current
       if (!vp) return
       following.current = true
+      aim.current = null
       vp.scrollTo({ top: vp.scrollHeight, behavior })
     },
     []
   )
 
   const scrollToStart = React.useCallback(
-    (behavior: ScrollBehavior = "smooth") => {
+    (behavior: ScrollBehavior = smooth()) => {
       following.current = false
+      aim.current = null
       viewportRef.current?.scrollTo({ top: 0, behavior })
     },
     []
   )
 
   const scrollToItem = React.useCallback(
-    (messageId: string, behavior: ScrollBehavior = "smooth") => {
-      const vp = viewportRef.current
-      const el = vp?.querySelector<HTMLElement>(
+    (messageId: string, behavior: ScrollBehavior = smooth()) => {
+      const el = viewportRef.current?.querySelector<HTMLElement>(
         `[data-message-id="${CSS.escape(messageId)}"]`
       )
-      if (!vp || !el) return
+      if (!el) return
       following.current = false
-      vp.scrollTo({
-        top: Math.max(0, el.offsetTop - scrollPreviousItemPeek),
-        behavior,
-      })
+      aim.current = { el, behavior, ready: true }
+      sync()
     },
-    [scrollPreviousItemPeek]
+    [sync]
   )
 
   const registerAnchor = React.useCallback(
     (el: HTMLElement) => {
       // Hàng neo có sẵn lúc mở không kéo màn hình: chỉ neo hàng thêm sau.
       if (!mounted.current) return
-      const vp = viewportRef.current
-      if (!vp) return
       anchor.current = el
       following.current = false
-      const next = computeSlack()
-      slackRef.current = next
-      setSlack(next)
-      // Đợi khoảng đệm vẽ xong rồi mới cuộn.
-      requestAnimationFrame(() => {
-        vp.scrollTo({
-          top: Math.max(0, el.offsetTop - scrollPreviousItemPeek),
-          behavior: "smooth",
+      aim.current = { el, behavior: smooth(), ready: false }
+      // Qua khung hình đầu thì hàng mới có chiều cao thật.
+      requestAnimationFrame(() =>
+        requestAnimationFrame(() => {
+          if (aim.current?.el !== el) return
+          aim.current.ready = true
+          update()
         })
-      })
+      )
     },
-    [computeSlack, scrollPreviousItemPeek]
+    [update]
   )
 
   const release = React.useCallback(() => {
     const vp = viewportRef.current
     if (!vp) return
+    aim.current = null
     following.current = vp.scrollHeight - vp.scrollTop - vp.clientHeight <= EDGE
   }, [])
 
@@ -245,6 +303,7 @@ type MessageScrollerViewportProps = React.ComponentProps<"div"> & {
 
 /** Vùng cuộn: nhận focus để cuộn bằng phím; cuộn lên, chọn chữ, bấm phím thì thôi đi theo tin mới. */
 function MessageScrollerViewport({
+  ref,
   className,
   onScroll,
   onWheel,
@@ -256,11 +315,13 @@ function MessageScrollerViewport({
 }: MessageScrollerViewportProps) {
   const labels = useLabels("message-scroller", LABELS)
   const { setViewport } = useRequired(ElementCtx, "MessageScrollerViewport")
+  const { atEnd } = useRequired(StateCtx, "MessageScrollerViewport")
   const api = useRequired(ApiCtx, "MessageScrollerViewport")
+  const own = useElement(setViewport, ref)
   const userIntent = () => requestAnimationFrame(() => api.release())
   return (
     <div
-      ref={setViewport}
+      ref={own}
       data-slot="message-scroller-viewport"
       role="region"
       aria-label={ariaLabel ?? labels.viewport}
@@ -268,6 +329,8 @@ function MessageScrollerViewport({
       className={cn(
         "size-full min-h-0 min-w-0 [scrollbar-gutter:stable] overflow-y-auto overscroll-contain rounded-[inherit] outline-none",
         "focus-visible:shadow-focus-ring",
+        // Đang ở cuối thì component tự giữ vị trí; để trình duyệt giữ thêm thì mỗi dòng mới giật một khung hình.
+        atEnd && "[overflow-anchor:none]",
         className
       )}
       onScroll={(e) => {
@@ -297,15 +360,17 @@ function MessageScrollerViewport({
 
 /** Danh sách hàng (role="log": trình đọc màn hình đọc hàng mới thêm, lịch sự). Khoảng đệm cuối để neo hàng mới. */
 function MessageScrollerContent({
+  ref,
   className,
   children,
   ...props
 }: React.ComponentProps<"div">) {
   const { setContent } = useRequired(ElementCtx, "MessageScrollerContent")
   const { slack } = useRequired(StateCtx, "MessageScrollerContent")
+  const own = useElement(setContent, ref)
   return (
     <div
-      ref={setContent}
+      ref={own}
       data-slot="message-scroller-content"
       role="log"
       aria-live="polite"
@@ -333,21 +398,23 @@ type MessageScrollerItemProps = React.ComponentProps<"div"> & {
 
 /** Một hàng của hội thoại (tin nhắn, Marker, dòng đang soạn). Bọc mọi con trực tiếp của Content. */
 function MessageScrollerItem({
+  ref,
   className,
   messageId,
   scrollAnchor = false,
   ...props
 }: MessageScrollerItemProps) {
   const api = useRequired(ApiCtx, "MessageScrollerItem")
-  const ref = React.useRef<HTMLDivElement>(null)
+  const own = React.useRef<HTMLDivElement>(null)
+  React.useImperativeHandle(ref, () => own.current!, [])
   React.useLayoutEffect(() => {
-    if (scrollAnchor && ref.current) api.registerAnchor(ref.current)
+    if (scrollAnchor && own.current) api.registerAnchor(own.current)
     // Chỉ khi hàng mới gắn vào.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
   return (
     <div
-      ref={ref}
+      ref={own}
       data-slot="message-scroller-item"
       data-message-id={messageId}
       data-scroll-anchor={scrollAnchor || undefined}

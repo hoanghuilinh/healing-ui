@@ -137,7 +137,7 @@ export default function InputGroupPage() {
       comparison={<ComparisonList current="input-group" items={COMPARE} />}
       examples={
         <>
-          <Section level={3} id="icon" title="Icon" note="Icon đầu hoặc cuối ô, màu fg-quaternary; 16 px ở xs, 20 px từ sm.">
+          <Section level={3} id="icon" title="Icon" note="Icon đầu hoặc cuối ô, màu fg-quaternary; 16 px ở xs, 20 px từ sm. Icon có cỡ riêng (size-*) hoặc nằm trong component khác thì giữ nguyên.">
             <div className="flex flex-col gap-xl">
               <Row>
                 <Label htmlFor="ic-email">Email</Label>
@@ -231,7 +231,7 @@ export default function InputGroupPage() {
             </div>
           </Section>
 
-          <Section level={3} id="help" title="Help icon" note="Figma showInputHelpIcon: InputGroupButton có icon circle-question cuối ô; Icon button tự hiện Tooltip (chuỗi tooltip là lời giải thích, accessibleLabel là tên nút).">
+          <Section level={3} id="help" title="Help icon" note="Figma showInputHelpIcon: InputGroupButton có icon circle-question 16 cuối ô; Icon button tự hiện Tooltip (chuỗi tooltip là lời giải thích, accessibleLabel là tên nút).">
             <Row>
               <Label htmlFor="help-code">Mã giới thiệu</Label>
               <InputGroup>
@@ -241,6 +241,7 @@ export default function InputGroupPage() {
                     icon={<CircleQuestionIcon />}
                     accessibleLabel="Mã giới thiệu là gì?"
                     tooltip="Mã 6 ký tự bạn bè gửi cho bạn, nhập để cả hai cùng nhận ưu đãi."
+                    className="[&_svg]:size-4"
                   />
                 </InputGroupAddon>
               </InputGroup>

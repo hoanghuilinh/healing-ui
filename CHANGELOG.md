@@ -4,6 +4,18 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 23/12/2026
 
+- **Blocks**: 5 block trò chuyện mới, dựng theo set Figma:
+  - `chat-01`: hộp thư có tìm, lọc tin chưa đọc, ảnh và trình xem ảnh, cuộc gọi, tệp, ô soạn đính kèm được; điện thoại xem lần lượt danh sách rồi hội thoại.
+  - `chat-02`: khung hỗ trợ khách mở từ nút nổi, không chặn trang, báo số tin mới khi khung đang đóng.
+  - `chat-03`: trả lời một yêu cầu hỗ trợ, có trích tin, câu trả lời mẫu, chọn tên người gửi.
+  - `assistant-01`: trợ lý AI cả trang, từ màn chào tới hội thoại chạy chữ; dừng, trả lời lại, sao chép, đánh giá, đính kèm tệp.
+  - `assistant-02`: trợ lý AI cạnh trang, dưới 1024 px là ngăn kéo; hội thoại còn nguyên khi đóng mở.
+- **Message scroller**: gửi liên tiếp thì tin nào cũng lên đúng gần đỉnh khung (trước đây từ tin thứ ba nằm lệch, nút về cuối hiện thừa); câu trả lời dài ra không còn làm khung giật một dòng; người dùng tắt chuyển động thì nhảy thẳng tới nơi; ba phần con nhận `ref`.
+- **Prompt input**: đang trả lời mà gõ sẵn câu tiếp, bấm Stop thì chỉ dừng, chữ còn trong ô (trước đây bị gửi luôn). `layout="inline"` gõ nhiều dòng thì góc vẫn gọn, nút nằm ở đáy (trước đây khung phồng thành hình bầu dục).
+- **Assistant message**: thêm `status="streaming"` cho lúc chữ đang chạy: trình đọc màn hình không đọc từng chữ, hàng hành động chờ trả lời xong mới hiện. Icon Thích, Không thích cùng cỡ các nút bên cạnh.
+- **Carousel**: thêm `startIndex` (slide mở đầu). **Popover**: `PopoverContent` nhận `positionMethod`, cho nút mở đứng yên theo màn hình.
+- **Input group**: icon của component đặt trong khung (Attachment, Button utility…) giữ cỡ riêng, trước đây bị ép về cỡ icon của ô.
+- **Bubble**: giờ của tin ảnh mình gửi đọc được trên nền sáng (trước đây chữ trắng).
 - **Chữ có sẵn trong component, đổi mặc định**: mọi chữ component tự viết (nút, tên đọc cho trình đọc màn hình, "Loading", "No results"…) giờ mặc định là tiếng Anh. Trước đây 32 component để sẵn tiếng Việt, số còn lại tiếng Anh, nên một trang có thể lẫn hai thứ tiếng. Sản phẩm tiếng Việt: cài `labels-vi` rồi bọc ứng dụng một lần, không phải truyền từng prop. Chữ đã truyền bằng prop vẫn như cũ.
 - **Thư viện**: `labels` (`LabelsProvider`, `useLabels`, `useLocale`, `LabelText`), `labels-vi`, `labels-ja`: đổi chữ, cách viết số, ngày, giờ của cả ứng dụng ở một nơi, dùng thẳng trong `app/layout.tsx`. Thứ tự: prop, `LabelsProvider` gần nhất, tiếng Anh. Hướng dẫn và bảng toàn bộ chữ: trang [Language](https://healing-ui.vercel.app/docs/language).
 - **Number input**, **Slider**: dịch được cả chữ mà Base UI tự viết bằng tiếng Anh (nút tăng, giảm; "Number field"; đầu, cuối khoảng). Slider hai núm không có `thumbLabels` thì cả hai núm lấy tên chung (trước đây không có tên).

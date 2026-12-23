@@ -20,4 +20,5 @@ Bắt đầu 18/12/2026, Claude tự duyệt theo CLAUDE.md A13. Cấu trúc nh�
 2. Xong: Error page (404 section), App shell, App header, Dashboard page, Settings page.
 3. Xong: Marketing: Header navigation, Hero, Feature, Pricing, Testimonial, FAQ, CTA, Footer, Promo banner...
 4. Xong 23/12/2026: Bulk action bar, Metric card, Activity feed, Filter bar, Section label và Section footer (form-section).
-5. Còn lại: nhóm chat (Assistant welcome, Message call, Message media grid, Message action, Conversation item), rồi Data table kèm Table cell editor.
+5. Xong 23/12/2026: chat-01 đến 03 (hộp thư, khung hỗ trợ, trả lời yêu cầu), assistant-01, 02 (trợ lý AI cả trang, cạnh trang).
+6. Còn lại: Data table kèm Table cell editor.

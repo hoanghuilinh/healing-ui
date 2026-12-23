@@ -284,6 +284,11 @@ import FilterBar07 from "@/registry/healing/blocks/filter-bar-07/page"
 import FilterBar08 from "@/registry/healing/blocks/filter-bar-08/page"
 import FormSection01 from "@/registry/healing/blocks/form-section-01/page"
 import FormSection02 from "@/registry/healing/blocks/form-section-02/page"
+import Chat01 from "@/registry/healing/blocks/chat-01/page"
+import Chat02 from "@/registry/healing/blocks/chat-02/page"
+import Chat03 from "@/registry/healing/blocks/chat-03/page"
+import Assistant01 from "@/registry/healing/blocks/assistant-01/page"
+import Assistant02 from "@/registry/healing/blocks/assistant-02/page"
 import Content01 from "@/registry/healing/blocks/content-01/page"
 import Content02 from "@/registry/healing/blocks/content-02/page"
 import Content03 from "@/registry/healing/blocks/content-03/page"
@@ -761,6 +766,11 @@ const BLOCK_PAGES: Record<string, React.ComponentType> = {
   "filter-bar-08": FilterBar08,
   "form-section-01": FormSection01,
   "form-section-02": FormSection02,
+  "chat-01": Chat01,
+  "chat-02": Chat02,
+  "chat-03": Chat03,
+  "assistant-01": Assistant01,
+  "assistant-02": Assistant02,
   "content-01": Content01,
   "content-02": Content02,
   "content-03": Content03,

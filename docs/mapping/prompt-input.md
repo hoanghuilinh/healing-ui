@@ -7,7 +7,7 @@
 ## Đo từ Figma
 
 - stacked: ô đệm 12 (lg 16), khe 8, bo 12; chữ đệm ngang 4, tối thiểu 2 dòng (md 48, lg 56); hàng nút cao 36 (lg 40), khe 8; slot tools khe 4. Cao md 116, lg 136.
-- inline: bo tròn; đệm 10 (lg 12); md cao 56, lg 64; nút tròn.
+- inline: bo tròn; đệm 10 (lg 12); md cao 56, lg 64; nút tròn. Code bo 32 (một dòng vẫn tròn hẳn), nhiều dòng thì nút ở đáy.
 - outline: bg-primary, viền border-primary 1 px, shadow-xs; hover border-primary_hover. gray: bg-secondary, không viền, shadow-xs. elevated: bg-primary, viền border-image, shadow-md, hover shadow-lg. glass: alpha-white-80, viền border-secondary, backdrop-blur-lg-shadow-lg.
 - focused: viền border-brand 2 px; outline focus-ring-shadow-xs, gray focus-ring, elevated focus-ring-shadow-sm, glass focus ring cộng shadow-lg.
 - Chữ Text md (lg Text lg); placeholder text-placeholder; value text-primary; listening statusText text-tertiary.

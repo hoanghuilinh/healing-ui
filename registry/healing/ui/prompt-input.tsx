@@ -62,9 +62,10 @@ const VARIANT: Record<PromptInputVariant, string> = {
     `${FOCUS}:shadow-[var(--shadow-focus-ring),var(--shadow-lg)] ${FOCUS}:inset-ring-2 ${FOCUS}:inset-ring-(--color-border-brand)`
   ),
 }
+// inline: bo 32 nên một dòng là tròn hẳn; gõ nhiều dòng thì góc vẫn gọn và nút nằm ở đáy.
 const FIELD: Record<PromptInputLayout, Record<PromptInputSize, string>> = {
   stacked: { md: "flex-col rounded-xl p-xl", lg: "flex-col rounded-xl p-2xl" },
-  inline: { md: "flex-row items-center rounded-full p-lg", lg: "flex-row items-center rounded-full p-xl" },
+  inline: { md: "flex-row items-end rounded-5xl p-lg", lg: "flex-row items-end rounded-5xl p-xl" },
 }
 
 type PromptInputProps = Omit<React.ComponentProps<"form">, "onSubmit" | "children"> & {
@@ -203,7 +204,7 @@ function PromptInputTextarea({ className, placeholder, onKeyDown, onChange, ...p
         "block max-h-60 w-full min-w-0 resize-none bg-transparent px-xs text-primary outline-none [field-sizing:content]",
         listening ? "placeholder:text-tertiary" : "placeholder:text-placeholder",
         size === "md" ? "text-md" : "text-lg",
-        layout === "stacked" ? (size === "md" ? "min-h-12" : "min-h-14") : "flex-1",
+        layout === "stacked" ? (size === "md" ? "min-h-12" : "min-h-14") : "flex-1 py-sm",
         className
       )}
       {...props}
@@ -302,7 +303,11 @@ function PromptInputSubmit({
         type="button"
         icon={<MediaStopOutlineIcon />}
         accessibleLabel={stopLabel ?? labels.stop}
-        onClick={onStop}
+        onClick={(e) => {
+          // Dừng xong là nút này thành nút gửi ngay trong lần bấm đó; không chặn thì trình duyệt gửi luôn chữ đang gõ dở.
+          e.preventDefault()
+          onStop?.()
+        }}
         disabled={disabled}
         {...props}
       />

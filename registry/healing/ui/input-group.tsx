@@ -50,10 +50,11 @@ const inputGroupVariants = cva(
   {
     variants: {
       size: {
-        xs: "text-sm [&_svg]:size-4",
-        sm: "text-sm [&_svg]:size-5",
-        md: "text-md [&_svg]:size-5",
-        lg: "text-md [&_svg]:size-5",
+        // Cỡ icon mặc định. Icon có cỡ riêng, hoặc nằm trong component tự đặt cỡ (Attachment, Button utility), thì giữ nguyên.
+        xs: "text-sm [&_:where(svg:not([class*=size-]))]:size-4",
+        sm: "text-sm [&_:where(svg:not([class*=size-]))]:size-5",
+        md: "text-md [&_:where(svg:not([class*=size-]))]:size-5",
+        lg: "text-md [&_:where(svg:not([class*=size-]))]:size-5",
       },
     },
     defaultVariants: { size: "md" },
@@ -264,7 +265,8 @@ function InputGroupButton(props: InputGroupButtonProps) {
   const { variant = "inline", className, ...rest } = props
   const btnSize = variant === "segment" ? size : INLINE_SIZE[size]
   const hierarchy = rest.hierarchy ?? (variant === "segment" ? "secondary" : "tertiary")
-  const cls = cn(variant === "segment" && SEGMENT, className)
+  // Nút trong ô: icon bằng cỡ icon của nhóm.
+  const cls = cn(variant === "segment" ? SEGMENT : size === "xs" ? "[&_svg]:size-4" : "[&_svg]:size-5", className)
   const shared = { "data-variant": variant, size: btnSize, hierarchy, className: cls, disabled: rest.disabled ?? groupDisabled }
   if ("icon" in rest && rest.icon !== undefined) {
     return <IconButton {...({ ...rest, ...shared } as IconButtonProps)} />

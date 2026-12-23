@@ -116,6 +116,10 @@ export default function MessageScrollerPage() {
             là thôi đi theo; chỉ nút về cuối mới đi theo lại.
           </li>
           <li>
+            Người dùng tắt chuyển động (prefers-reduced-motion) thì nhảy thẳng
+            tới nơi, không cuộn êm.
+          </li>
+          <li>
             Nút về cuối có tên (Scroll to end); khi đã ở cuối thì ẩn và không
             nhận Tab.
           </li>

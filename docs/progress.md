@@ -4,10 +4,11 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 
 ## Đang chạy
 
-- `claude/mot-ngon-ngu`: chữ có sẵn trong component về một ngôn ngữ mặc định (tiếng Anh), đổi cả ứng dụng ở một nơi bằng `LabelsProvider`; bộ chữ tiếng Việt, tiếng Nhật; trang hướng dẫn `/docs/language`; `check:rules` chặn chữ tiếng Việt viết thẳng trong component và bộ dịch thiếu chữ.
+- `claude/block-chat`: 5 block trò chuyện (chat-01 hộp thư, chat-02 khung hỗ trợ, chat-03 trả lời yêu cầu, assistant-01, 02 trợ lý AI) dựng theo set Figma; sửa Message scroller (neo tin, giật khi chữ chạy), Prompt input (nút Stop, ô nhiều dòng), Assistant message (`streaming`), Carousel `startIndex`.
 
 ## Chuỗi đã xong
 
+- 23/12/2026: #449 chữ có sẵn trong 70 component về một ngôn ngữ mặc định (tiếng Anh), đổi cả ứng dụng ở một nơi bằng `LabelsProvider`; bộ chữ tiếng Việt, tiếng Nhật; trang `/docs/language`; `check:rules` chặn chữ viết thẳng và bộ dịch thiếu chữ.
 - 23/12/2026: #448 28 block ứng dụng: Metric card, Activity feed, Filter bar, Dashboard ba kiểu, Promo banner, Form section; Combobox chọn nhiều có nút Áp dụng; hộp tìm trên site gọn hơn; Figma CS-334, CS-335.
 - 23/12/2026: #447 cụm Charts: 17 loại biểu đồ mới (gồm bản đồ), mỗi loại một trang; trang /charts 33 mẫu; Figma CS-333.
 - 23/12/2026: #446 không trang nào cuộn ngang hay cắt chữ từ 320 đến 1280, ảnh so phủ mọi trang component, CI chạy song song (33 phút xuống dưới 14 phút).
