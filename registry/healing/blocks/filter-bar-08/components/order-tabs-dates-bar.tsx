@@ -2,12 +2,12 @@
 
 import * as React from "react"
 
+import { TODAY } from "@/registry/healing/blocks/filter-bar-01/components/date-ranges"
 import { FilterDrawer } from "@/registry/healing/blocks/filter-bar-01/components/filter-drawer"
 import type { FilterRule } from "@/registry/healing/blocks/filter-bar-01/components/filter-rules"
 import {
   findOrders,
   ORDER_FIELDS,
-  TODAY,
 } from "@/registry/healing/blocks/filter-bar-01/components/orders"
 import {
   OrderCount,

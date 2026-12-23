@@ -1,7 +1,7 @@
 import { expect, test, type Locator, type Page } from "@playwright/test"
 
-// Block ứng dụng dựng từ set Figma: Metric card (19005:4107), Activity feed (1254:128631). Trang nhóm, khung xem và link nằm ở
-// blocks.spec.ts.
+// Block ứng dụng dựng từ set Figma: Metric card (19005:4107), Activity feed (1254:128631), Filter bar (12232:376165), App shell
+// (19136:1355), Dashboard page (17152:5002). Trang nhóm, khung xem và link nằm ở blocks.spec.ts.
 
 const cardHeights = (page: Page) =>
   page
@@ -401,4 +401,270 @@ test("block filter-bar: gõ tìm, mở ô tìm, hiện link bỏ lọc không đ
       await expect(count(page)).toHaveText("9 orders")
       expect(await top(), `${name} ở ${width}`).toBe(before)
     }
+})
+
+// App shell (19136:1355) và ba kiểu của Dashboard page (17152:5002).
+
+const cardSizes = (page: Page) =>
+  page.locator("main [data-slot=card]").evaluateAll((cards) =>
+    cards.map((card) => {
+      const { width, height } = card.getBoundingClientRect()
+      return `${Math.round(width)}x${Math.round(height)}`
+    })
+  )
+const metric = (page: Page, name: string) =>
+  page
+    .getByRole("list", { name: "Key metrics" })
+    .getByRole("listitem")
+    .filter({ hasText: name })
+const tabBar = (page: Page) =>
+  page.getByRole("navigation", { name: "Main sections" })
+/** Dòng đếm khách của trang Analytics. */
+const found = (page: Page) =>
+  page.getByRole("search", { name: "Traffic" }).getByRole("status")
+
+test("block app-shell-01: thanh bên 280 từ 1024, hẹp hơn là ngăn kéo mở từ App header", async ({
+  page,
+}) => {
+  await openView(page, "app-shell-01", 1440)
+  const nav = page.getByRole("navigation", { name: "Main", exact: true })
+  await expect(nav).toHaveCSS("width", "280px")
+  await expect(
+    nav.getByRole("link", { name: "Healing UI", exact: true }).last()
+  ).toHaveAttribute("aria-current", "page")
+  const header = page.getByRole("banner")
+  await expect(header).toHaveCSS("height", "64px")
+  await expect(
+    header.getByRole("searchbox", { name: "Search" }).locator("..")
+  ).toHaveCSS("width", "280px")
+  await expect(tabBar(page)).toBeHidden()
+  await nav.getByRole("button", { name: "Dismiss" }).click()
+  await expect(page.getByRole("heading", { name: "Used space" })).toHaveCount(0)
+
+  await page.setViewportSize({ width: 1000, height: 900 })
+  await expect(nav).toBeHidden()
+  const open = header.getByRole("button", { name: "Open menu" })
+  await expect(open).toHaveAttribute("aria-expanded", "false")
+  await open.click()
+  await expect(nav).toBeVisible()
+  await page.keyboard.press("Escape")
+  await expect(nav).toBeHidden()
+  await expect(open).toBeFocused()
+})
+
+test("block app-shell-01: điện thoại có App bar, Tab bar; hành động của trang gom vào menu", async ({
+  page,
+}) => {
+  await openView(page, "app-shell-01", 393)
+  await expect(
+    page.getByRole("heading", { level: 1, name: "Settings" })
+  ).toBeVisible()
+  await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1)
+  await expect(
+    tabBar(page).getByRole("link", { name: "Home" })
+  ).toHaveAttribute("aria-current", "page")
+  await page
+    .getByRole("button", { name: "More options, new notifications" })
+    .click()
+  await expect(page.getByRole("menuitem")).toHaveText([
+    "Add member",
+    "Export",
+    "Invite",
+    /Notifications/,
+    "Help",
+  ])
+  await page.keyboard.press("Escape")
+  await expect(page.getByRole("menu")).toHaveCount(0)
+  await page.getByRole("button", { name: "Open menu" }).click()
+  await expect(
+    page.getByRole("navigation", { name: "Main", exact: true })
+  ).toBeVisible()
+})
+
+test("khung ứng dụng trên điện thoại: Tab bar dính đáy không che phần tử đang focus, màn thấp thì không dính", async ({
+  page,
+}) => {
+  await openView(page, "dashboard-02", 393)
+  await page.setViewportSize({ width: 393, height: 600 })
+  await expect(tabBar(page)).toHaveCSS("position", "sticky")
+  await page.keyboard.press("Tab")
+  await expect(
+    page.getByRole("link", { name: "Skip to content" })
+  ).toBeFocused()
+  const last = tabBar(page).getByRole("link").last()
+  let stops = 0
+  while (!(await last.evaluate((el) => el === document.activeElement))) {
+    await page.keyboard.press("Tab")
+    const hidden = await tabBar(page).evaluate((bar) => {
+      const el = document.activeElement!
+      if (bar.contains(el)) return ""
+      const under =
+        el.getBoundingClientRect().bottom - bar.getBoundingClientRect().top
+      return under > 0.5 ? el.outerHTML.slice(0, 120) : ""
+    })
+    expect(hidden).toBe("")
+    expect(++stops).toBeLessThan(60)
+  }
+  expect(stops).toBeGreaterThan(20)
+  await page.setViewportSize({ width: 393, height: 400 })
+  await expect(tabBar(page)).toHaveCSS("position", "static")
+})
+
+test("block dashboard-01: thẻ đúng cỡ Figma ở máy tính và điện thoại", async ({
+  page,
+}) => {
+  await openView(page, "dashboard-01", 1440)
+  await expect
+    .poll(() => cardSizes(page))
+    .toEqual([...Array(4).fill("265x140"), "696x462", "400x462"])
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "Welcome back, Olivia"
+  )
+  await page.setViewportSize({ width: 393, height: 900 })
+  await expect
+    .poll(async () => (await cardSizes(page)).slice(0, 5))
+    .toEqual([...Array(4).fill("176x112"), "361x444"])
+})
+
+test("block dashboard-01: đổi kỳ của biểu đồ thì đọc lại tổng, mới mở trang thì im lặng", async ({
+  page,
+}) => {
+  await openView(page, "dashboard-01", 1440)
+  const revenue = page.getByRole("region", { name: "Revenue", exact: true })
+  const said = page.getByRole("status").filter({ hasText: "Revenue" })
+  await expect(revenue).toContainText("$455,607")
+  await expect(said).toHaveCount(0)
+  await revenue.getByRole("radio", { name: "30 days" }).click()
+  await expect(revenue).toContainText("$48,210")
+  await expect(said).toHaveText("Revenue, 30 days: $48,210")
+})
+
+test("block dashboard-01: hoá đơn sắp xếp, lật trang, chọn cả trang; máy tính bảng không phải cuộn ngang", async ({
+  page,
+}) => {
+  await openView(page, "dashboard-01", 1440)
+  const table = page.getByRole("table", { name: "Recent invoices" })
+  const first = table.getByRole("row").nth(1)
+  await expect(table.getByRole("row")).toHaveCount(11)
+  await expect(first).toContainText("#3066")
+  await table.getByRole("checkbox", { name: "Select invoice #3065" }).check()
+  const all = table.getByRole("checkbox", { name: /^Select all/ })
+  await expect(all).toHaveAttribute("aria-checked", "mixed")
+  await all.click()
+  await expect(
+    table.getByRole("checkbox", { name: "Select invoice #3057" })
+  ).toBeChecked()
+
+  const pages = page.getByRole("navigation", { name: "Invoices pages" })
+  await pages.getByRole("button", { name: "Page 2", exact: true }).click()
+  await expect(first).toContainText("#3056")
+  await expect(all).toHaveAttribute("aria-checked", "false")
+  await table.getByRole("button", { name: "Invoice" }).click()
+  await expect(table.getByRole("columnheader").nth(1)).toHaveAttribute(
+    "aria-sort",
+    "ascending"
+  )
+  // Sắp xếp lại thì về trang đầu.
+  await expect(first).toContainText("#2967")
+
+  // Trang này có ngày hai chữ số nên cột Date rộng nhất.
+  const scroll = page.locator("[data-slot=table-scroll]").filter({ has: table })
+  for (const width of [768, 1023, 1024, 1100]) {
+    await page.setViewportSize({ width, height: 900 })
+    await expect
+      .poll(
+        () => scroll.evaluate((el) => el.scrollWidth - el.clientWidth),
+        `rộng ${width}`
+      )
+      .toBe(0)
+  }
+})
+
+test("block dashboard-02: một bộ lọc cho cả trang, thẻ, phễu và danh sách luôn cùng một số", async ({
+  page,
+}) => {
+  await openView(page, "dashboard-02", 1440)
+  await expect(metric(page, "Visitors")).toContainText("24,830")
+  const top = page.getByRole("region", { name: "Top pages" })
+  const traffic = page.getByRole("region", { name: "Traffic by channel" })
+  const funnel = page.getByRole("region", { name: "Conversion funnel" })
+  await traffic.getByRole("radio", { name: "30 days" }).click()
+
+  await page.getByRole("combobox", { name: "Channel" }).click()
+  await page.getByRole("option", { name: "Direct" }).click()
+  await expect(metric(page, "Visitors")).toContainText("7,220")
+  await expect(traffic).toContainText("7,220")
+  await expect(funnel).toContainText("7,220")
+  await expect(found(page)).toHaveText("7,220 visitors")
+
+  // Bấm một trang trong danh sách: số của trang đó thành số của cả bảng.
+  const row = top.getByRole("button", { name: /^\/features/ })
+  const value = (await row.textContent())!.replace("/features", "")
+  await row.click()
+  await expect(metric(page, "Visitors")).toContainText(value)
+  await expect(traffic).toContainText(value)
+  await expect(top.getByRole("button", { name: /^\// })).toHaveCount(1)
+
+  const clear = page.getByRole("button", { name: "Clear", exact: true })
+  await clear.click()
+  await expect(metric(page, "Visitors")).toContainText("24,830")
+  await expect(clear).toBeFocused()
+  await expect(clear).toHaveAttribute("aria-disabled", "true")
+})
+
+test("block dashboard-02: tìm không ra trang nào, Clear filters trong thẻ giữ focus ở thẻ", async ({
+  page,
+}) => {
+  await openView(page, "dashboard-02", 1440)
+  await page.getByRole("button", { name: "Search pages" }).click()
+  await page.keyboard.type("nothing here")
+  await expect(metric(page, "Visitors")).toContainText("No data")
+  const top = page.getByRole("region", { name: "Top pages" })
+  await top.getByRole("button", { name: "Clear filters" }).click()
+  await expect(top.getByRole("button", { name: /^\// })).toHaveCount(5)
+  await expect(top.locator("[data-slot=chart-card-content]")).toBeFocused()
+})
+
+test("block dashboard-02: điều kiện hai giá trị từ ngăn lọc hiện ở ô chọn; điện thoại bỏ lọc bằng một chạm", async ({
+  page,
+}) => {
+  await openView(page, "dashboard-02", 393)
+  await filters(page).click()
+  const drawer = page.getByRole("dialog", { name: "Filters" })
+  await drawer.getByRole("button", { name: "Add filter" }).click()
+  const rule = ruleRows(drawer).first()
+  await rule.getByRole("combobox").first().click()
+  await page.getByRole("option", { name: "Channel" }).click()
+  await rule.getByRole("combobox").last().click()
+  await page.getByRole("option", { name: "Direct" }).click()
+  await page.getByRole("option", { name: "Paid ads" }).click()
+  // Apply của ô chọn, rồi Apply của ngăn lọc.
+  await page.getByRole("button", { name: "Apply" }).last().click()
+  await expect(page.getByRole("option")).toHaveCount(0)
+  await drawer.getByRole("button", { name: "Apply" }).click()
+  await expect(drawer).toHaveCount(0)
+  await expect(found(page)).toHaveText("10,720 visitors")
+  await expect(filters(page)).toHaveAccessibleName("Filters, 1 active")
+
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await expect(page.getByRole("combobox", { name: "Channel" })).toContainText(
+    "Direct+1"
+  )
+  await page.setViewportSize({ width: 393, height: 900 })
+  await page.getByRole("button", { name: "Clear filters" }).click()
+  await expect(metric(page, "Visitors")).toContainText("24,830")
+  await expect(found(page)).toBeFocused()
+})
+
+test("block dashboard-03: lần đầu dùng chỉ có một trạng thái trống và hai việc để bắt đầu", async ({
+  page,
+}) => {
+  await openView(page, "dashboard-03", 1440)
+  await expect(
+    page.getByRole("heading", { level: 2, name: "No data yet" })
+  ).toBeVisible()
+  await expect(page.locator("main").getByRole("button")).toHaveText([
+    "Import CSV",
+    "Connect data source",
+  ])
 })

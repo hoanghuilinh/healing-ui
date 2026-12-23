@@ -23,6 +23,18 @@ export type Block = {
   files: readonly string[]
 }
 
+/**
+ * Block là cả một trang (đăng nhập, trang lỗi, khung ứng dụng) thì gốc của nó là <main>. Khối là một phần của trang thì không, vì trang
+ * chứa nó mới có main.
+ */
+export function isFullPage(block: Pick<Block, "name" | "category">) {
+  return (
+    block.category === "authentication" ||
+    block.category === "error-pages" ||
+    /^(app-shell|settings|dashboard)-/.test(block.name)
+  )
+}
+
 export const BLOCKS: readonly Block[] = [
   {
     name: "log-in-01",
@@ -745,13 +757,16 @@ export const BLOCKS: readonly Block[] = [
     name: "app-shell-01",
     title: "App shell 01",
     description:
-      "Khung ứng dụng: thanh bên (logo, ô tìm, menu có nhóm con, thẻ dung lượng, thẻ tài khoản), App header (breadcrumb, tìm, thông báo, avatar), Page header, nội dung. Mobile: thanh bên thành ngăn kéo.",
+      "Khung ứng dụng: thanh bên (logo, ô tìm, menu có nhóm con, thẻ dung lượng, thẻ tài khoản), App header (breadcrumb, tìm, thông báo, avatar), Page header, nội dung. Điện thoại: App bar, Tab bar dính đáy; thanh bên thành ngăn kéo.",
     category: "application",
     figma: "19136:1355",
     files: [
       "registry/healing/blocks/app-shell-01/page.tsx",
-      "registry/healing/blocks/app-shell-01/components/app-sidebar.tsx",
+      "registry/healing/blocks/app-shell-01/components/app-shell.tsx",
       "registry/healing/blocks/app-shell-01/components/app-header.tsx",
+      "registry/healing/blocks/app-shell-01/components/app-sidebar.tsx",
+      "registry/healing/blocks/app-shell-01/components/mobile-bars.tsx",
+      "registry/healing/blocks/app-shell-01/components/page-actions.tsx",
     ],
   },
   {
@@ -763,29 +778,93 @@ export const BLOCKS: readonly Block[] = [
     figma: "17152:5001",
     files: [
       "registry/healing/blocks/settings-01/page.tsx",
+      "registry/healing/blocks/app-shell-01/components/app-shell.tsx",
+      "registry/healing/blocks/app-shell-01/components/app-header.tsx",
+      "registry/healing/blocks/app-shell-01/components/app-sidebar.tsx",
+      "registry/healing/blocks/app-shell-01/components/mobile-bars.tsx",
+      "registry/healing/blocks/app-shell-01/components/page-actions.tsx",
+      "registry/healing/blocks/settings-01/components/profile-settings.tsx",
+      "registry/healing/blocks/settings-01/components/settings-row.tsx",
       "registry/healing/blocks/settings-01/components/billing-settings.tsx",
       "registry/healing/blocks/settings-01/components/integration-settings.tsx",
       "registry/healing/blocks/settings-01/components/notification-settings.tsx",
-      "registry/healing/blocks/settings-01/components/profile-settings.tsx",
       "registry/healing/blocks/settings-01/components/security-settings.tsx",
-      "registry/healing/blocks/settings-01/components/settings-row.tsx",
-      "registry/healing/blocks/app-shell-01/components/app-sidebar.tsx",
-      "registry/healing/blocks/app-shell-01/components/app-header.tsx",
     ],
   },
   {
     name: "dashboard-01",
     title: "Dashboard 01",
     description:
-      "Bảng điều khiển trong khung app-shell-01: Page header có avatar, bốn thẻ số liệu (Metric), bảng hoá đơn chọn được hàng, có phân trang. Chưa có hàng biểu đồ.",
+      "Trang tổng quan: bốn thẻ số liệu, doanh thu theo kênh đổi được kỳ 12 tháng, 30 ngày, 7 ngày, đơn hàng theo kênh, bảng hoá đơn chọn hàng, sắp xếp, phân trang. Điện thoại: ô số liệu hai cột, hoá đơn thành danh sách.",
     category: "application",
-    figma: "17152:5002",
+    figma: "17139:25",
     files: [
       "registry/healing/blocks/dashboard-01/page.tsx",
-      "registry/healing/blocks/dashboard-01/components/metric-cards.tsx",
-      "registry/healing/blocks/dashboard-01/components/recent-invoices.tsx",
-      "registry/healing/blocks/app-shell-01/components/app-sidebar.tsx",
+      "registry/healing/blocks/app-shell-01/components/app-shell.tsx",
       "registry/healing/blocks/app-shell-01/components/app-header.tsx",
+      "registry/healing/blocks/app-shell-01/components/app-sidebar.tsx",
+      "registry/healing/blocks/app-shell-01/components/mobile-bars.tsx",
+      "registry/healing/blocks/app-shell-01/components/page-actions.tsx",
+      "registry/healing/blocks/dashboard-01/components/channel-chart.tsx",
+      "registry/healing/blocks/metric-card-01/components/card-menu.tsx",
+      "registry/healing/blocks/dashboard-01/components/chart-row.tsx",
+      "registry/healing/blocks/dashboard-01/components/metric-cards.tsx",
+      "registry/healing/blocks/metric-card-01/components/metric-card.tsx",
+      "registry/healing/blocks/dashboard-01/components/recent-invoices.tsx",
+      "registry/healing/blocks/dashboard-01/components/invoices.ts",
+      "registry/healing/blocks/dashboard-01/components/revenue-chart.tsx",
+      "registry/healing/blocks/dashboard-01/components/period-chart-card.tsx",
+      "registry/healing/blocks/dashboard-01/components/revenue.ts",
+    ],
+  },
+  {
+    name: "dashboard-02",
+    title: "Dashboard 02",
+    description:
+      "Trang phân tích lượt truy cập: thanh lọc theo kênh, thiết bị, nước, khoảng ngày, trang; mọi thẻ số liệu, biểu đồ cột chồng, phễu chuyển đổi và danh sách trang đổi theo bộ lọc.",
+    category: "application",
+    figma: "17162:2981",
+    files: [
+      "registry/healing/blocks/dashboard-02/page.tsx",
+      "registry/healing/blocks/app-shell-01/components/app-shell.tsx",
+      "registry/healing/blocks/app-shell-01/components/app-header.tsx",
+      "registry/healing/blocks/app-shell-01/components/app-sidebar.tsx",
+      "registry/healing/blocks/app-shell-01/components/mobile-bars.tsx",
+      "registry/healing/blocks/app-shell-01/components/page-actions.tsx",
+      "registry/healing/blocks/dashboard-01/components/chart-row.tsx",
+      "registry/healing/blocks/dashboard-01/components/metric-cards.tsx",
+      "registry/healing/blocks/metric-card-01/components/metric-card.tsx",
+      "registry/healing/blocks/metric-card-01/components/card-menu.tsx",
+      "registry/healing/blocks/dashboard-01/components/period-chart-card.tsx",
+      "registry/healing/blocks/dashboard-02/components/analytics-toolbar.tsx",
+      "registry/healing/blocks/dashboard-02/components/traffic.ts",
+      "registry/healing/blocks/filter-bar-01/components/date-ranges.ts",
+      "registry/healing/blocks/filter-bar-01/components/filter-rules.ts",
+      "registry/healing/blocks/filter-bar-01/components/filter-drawer.tsx",
+      "registry/healing/blocks/filter-bar-01/components/filter-rule-fields.tsx",
+      "registry/healing/blocks/filter-bar-01/components/multi-select-filter.tsx",
+      "registry/healing/blocks/filter-bar-01/components/filter-trigger.tsx",
+      "registry/healing/blocks/filter-bar-01/components/use-filter-draft.ts",
+      "registry/healing/blocks/filter-bar-01/components/filter-shortcuts.ts",
+      "registry/healing/blocks/filter-bar-01/components/search-toggle.tsx",
+      "registry/healing/blocks/filter-bar-01/components/search-field.tsx",
+      "registry/healing/blocks/filter-bar-01/components/select-filter.tsx",
+    ],
+  },
+  {
+    name: "dashboard-03",
+    title: "Dashboard 03",
+    description:
+      "Trang tổng quan khi chưa có dữ liệu: Empty state với một việc cần làm (kết nối nguồn dữ liệu hoặc nhập CSV), khung và menu giữ nguyên.",
+    category: "application",
+    figma: "19136:10636",
+    files: [
+      "registry/healing/blocks/dashboard-03/page.tsx",
+      "registry/healing/blocks/app-shell-01/components/app-shell.tsx",
+      "registry/healing/blocks/app-shell-01/components/app-header.tsx",
+      "registry/healing/blocks/app-shell-01/components/app-sidebar.tsx",
+      "registry/healing/blocks/app-shell-01/components/mobile-bars.tsx",
+      "registry/healing/blocks/app-shell-01/components/page-actions.tsx",
     ],
   },
   {
@@ -3031,6 +3110,7 @@ export const BLOCKS: readonly Block[] = [
       "registry/healing/blocks/metric-card-01/page.tsx",
       "registry/healing/blocks/metric-card-01/components/kpi-cards.tsx",
       "registry/healing/blocks/metric-card-01/components/metric-card.tsx",
+      "registry/healing/blocks/metric-card-01/components/card-menu.tsx",
     ],
   },
   {
@@ -3044,6 +3124,7 @@ export const BLOCKS: readonly Block[] = [
       "registry/healing/blocks/metric-card-02/page.tsx",
       "registry/healing/blocks/metric-card-02/components/sparkline-cards.tsx",
       "registry/healing/blocks/metric-card-01/components/metric-card.tsx",
+      "registry/healing/blocks/metric-card-01/components/card-menu.tsx",
     ],
   },
   {
@@ -3057,6 +3138,7 @@ export const BLOCKS: readonly Block[] = [
       "registry/healing/blocks/metric-card-03/page.tsx",
       "registry/healing/blocks/metric-card-03/components/spark-bar-cards.tsx",
       "registry/healing/blocks/metric-card-01/components/metric-card.tsx",
+      "registry/healing/blocks/metric-card-01/components/card-menu.tsx",
     ],
   },
   {
@@ -3070,6 +3152,7 @@ export const BLOCKS: readonly Block[] = [
       "registry/healing/blocks/metric-card-04/page.tsx",
       "registry/healing/blocks/metric-card-04/components/goal-cards.tsx",
       "registry/healing/blocks/metric-card-01/components/metric-card.tsx",
+      "registry/healing/blocks/metric-card-01/components/card-menu.tsx",
     ],
   },
   {
@@ -3083,6 +3166,7 @@ export const BLOCKS: readonly Block[] = [
       "registry/healing/blocks/metric-card-05/page.tsx",
       "registry/healing/blocks/metric-card-05/components/comparison-card.tsx",
       "registry/healing/blocks/metric-card-01/components/metric-card.tsx",
+      "registry/healing/blocks/metric-card-01/components/card-menu.tsx",
     ],
   },
   {
@@ -3096,6 +3180,7 @@ export const BLOCKS: readonly Block[] = [
       "registry/healing/blocks/metric-card-06/page.tsx",
       "registry/healing/blocks/metric-card-06/components/category-cards.tsx",
       "registry/healing/blocks/metric-card-01/components/metric-card.tsx",
+      "registry/healing/blocks/metric-card-01/components/card-menu.tsx",
     ],
   },
   {
@@ -3109,6 +3194,7 @@ export const BLOCKS: readonly Block[] = [
       "registry/healing/blocks/metric-card-07/page.tsx",
       "registry/healing/blocks/metric-card-07/components/hero-metrics.tsx",
       "registry/healing/blocks/metric-card-01/components/metric-card.tsx",
+      "registry/healing/blocks/metric-card-01/components/card-menu.tsx",
     ],
   },
   {
@@ -3122,6 +3208,7 @@ export const BLOCKS: readonly Block[] = [
       "registry/healing/blocks/metric-card-08/page.tsx",
       "registry/healing/blocks/metric-card-08/components/metric-tiles.tsx",
       "registry/healing/blocks/metric-card-01/components/metric-card.tsx",
+      "registry/healing/blocks/metric-card-01/components/card-menu.tsx",
     ],
   },
   {
@@ -3134,6 +3221,8 @@ export const BLOCKS: readonly Block[] = [
     files: [
       "registry/healing/blocks/metric-card-09/page.tsx",
       "registry/healing/blocks/metric-card-01/components/kpi-cards.tsx",
+      "registry/healing/blocks/metric-card-01/components/metric-card.tsx",
+      "registry/healing/blocks/metric-card-01/components/card-menu.tsx",
       "registry/healing/blocks/metric-card-02/components/sparkline-cards.tsx",
       "registry/healing/blocks/metric-card-03/components/spark-bar-cards.tsx",
       "registry/healing/blocks/metric-card-04/components/goal-cards.tsx",
@@ -3141,7 +3230,6 @@ export const BLOCKS: readonly Block[] = [
       "registry/healing/blocks/metric-card-06/components/category-cards.tsx",
       "registry/healing/blocks/metric-card-07/components/hero-metrics.tsx",
       "registry/healing/blocks/metric-card-08/components/metric-tiles.tsx",
-      "registry/healing/blocks/metric-card-01/components/metric-card.tsx",
     ],
   },
   {
@@ -3153,8 +3241,8 @@ export const BLOCKS: readonly Block[] = [
     figma: "1254:128621",
     files: [
       "registry/healing/blocks/activity-feed-01/page.tsx",
-      "registry/healing/blocks/activity-feed-01/components/activity-feed.tsx",
       "registry/healing/blocks/activity-feed-01/components/team-activity.tsx",
+      "registry/healing/blocks/activity-feed-01/components/activity-feed.tsx",
     ],
   },
   {
@@ -3166,8 +3254,8 @@ export const BLOCKS: readonly Block[] = [
     figma: "1254:129961",
     files: [
       "registry/healing/blocks/activity-feed-02/page.tsx",
-      "registry/healing/blocks/activity-feed-01/components/activity-feed.tsx",
       "registry/healing/blocks/activity-feed-02/components/activity-by-day.tsx",
+      "registry/healing/blocks/activity-feed-01/components/activity-feed.tsx",
     ],
   },
   {
@@ -3179,8 +3267,8 @@ export const BLOCKS: readonly Block[] = [
     figma: "3251:453107",
     files: [
       "registry/healing/blocks/activity-feed-03/page.tsx",
-      "registry/healing/blocks/activity-feed-01/components/activity-feed.tsx",
       "registry/healing/blocks/activity-feed-03/components/recent-activity-card.tsx",
+      "registry/healing/blocks/activity-feed-01/components/activity-feed.tsx",
     ],
   },
   {
@@ -3193,6 +3281,7 @@ export const BLOCKS: readonly Block[] = [
     files: [
       "registry/healing/blocks/filter-bar-01/page.tsx",
       "registry/healing/blocks/filter-bar-01/components/order-search-bar.tsx",
+      "registry/healing/blocks/filter-bar-01/components/date-ranges.ts",
       "registry/healing/blocks/filter-bar-01/components/filter-drawer.tsx",
       "registry/healing/blocks/filter-bar-01/components/filter-rule-fields.tsx",
       "registry/healing/blocks/filter-bar-01/components/filter-rules.ts",
@@ -3272,15 +3361,19 @@ export const BLOCKS: readonly Block[] = [
     files: [
       "registry/healing/blocks/filter-bar-05/page.tsx",
       "registry/healing/blocks/filter-bar-05/components/order-toolbar.tsx",
+      "registry/healing/blocks/filter-bar-01/components/date-ranges.ts",
       "registry/healing/blocks/filter-bar-01/components/filter-drawer.tsx",
       "registry/healing/blocks/filter-bar-01/components/filter-rule-fields.tsx",
       "registry/healing/blocks/filter-bar-01/components/filter-rules.ts",
       "registry/healing/blocks/filter-bar-01/components/multi-select-filter.tsx",
       "registry/healing/blocks/filter-bar-01/components/filter-trigger.tsx",
       "registry/healing/blocks/filter-bar-01/components/use-filter-draft.ts",
+      "registry/healing/blocks/filter-bar-01/components/filter-shortcuts.ts",
       "registry/healing/blocks/filter-bar-01/components/orders.ts",
       "registry/healing/blocks/filter-bar-01/components/orders-table.tsx",
+      "registry/healing/blocks/filter-bar-01/components/search-toggle.tsx",
       "registry/healing/blocks/filter-bar-01/components/search-field.tsx",
+      "registry/healing/blocks/filter-bar-01/components/select-filter.tsx",
     ],
   },
   {
@@ -3293,6 +3386,7 @@ export const BLOCKS: readonly Block[] = [
     files: [
       "registry/healing/blocks/filter-bar-06/page.tsx",
       "registry/healing/blocks/filter-bar-06/components/order-dates-bar.tsx",
+      "registry/healing/blocks/filter-bar-01/components/date-ranges.ts",
       "registry/healing/blocks/filter-bar-01/components/filter-drawer.tsx",
       "registry/healing/blocks/filter-bar-01/components/filter-rule-fields.tsx",
       "registry/healing/blocks/filter-bar-01/components/filter-rules.ts",
@@ -3336,6 +3430,7 @@ export const BLOCKS: readonly Block[] = [
     files: [
       "registry/healing/blocks/filter-bar-08/page.tsx",
       "registry/healing/blocks/filter-bar-08/components/order-tabs-dates-bar.tsx",
+      "registry/healing/blocks/filter-bar-01/components/date-ranges.ts",
       "registry/healing/blocks/filter-bar-01/components/filter-drawer.tsx",
       "registry/healing/blocks/filter-bar-01/components/filter-rule-fields.tsx",
       "registry/healing/blocks/filter-bar-01/components/filter-rules.ts",

@@ -153,7 +153,7 @@ function QuoteOverImage({ image }: { image?: React.ReactNode }) {
   )
 }
 
-type LoginSplitProps = React.ComponentProps<"div"> & {
+type LoginSplitProps = React.ComponentProps<"main"> & {
   variant?: LoginSplitVariant
   /** Ảnh thật cho nửa ảnh (split-image, split-quote-image-01); mặc định là ô nền. */
   image?: React.ReactNode
@@ -217,7 +217,7 @@ export function LoginSplit({
   )
 
   return (
-    <div
+    <main
       className={cn("relative flex min-h-svh bg-primary", className)}
       {...props}
     >
@@ -256,6 +256,6 @@ export function LoginSplit({
           <QuoteImage variant="flush" className="h-full rounded-[20px]" />
         </div>
       ) : null}
-    </div>
+    </main>
   )
 }

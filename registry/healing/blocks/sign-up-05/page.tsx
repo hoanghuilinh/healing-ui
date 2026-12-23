@@ -8,7 +8,7 @@ import { Link } from "@/registry/healing/ui/link"
 // Divider; email và Get started; link Continue with SAML SSO. Cột 360, các khối cách 32; đệm trên 96 (mobile 48).
 export default function Page() {
   return (
-    <div className="flex min-h-svh flex-col items-center bg-primary px-2xl pt-7xl pb-7xl tablet:px-3xl tablet:pt-10xl">
+    <main className="flex min-h-svh flex-col items-center bg-primary px-2xl pt-7xl pb-7xl tablet:px-3xl tablet:pt-10xl">
       <div className="flex w-full max-w-[360px] flex-col gap-5xl">
         <SignUpHeader compact />
         <SignUpEmailSocial order="social-first" />
@@ -16,6 +16,6 @@ export default function Page() {
           Continue with SAML SSO
         </Link>
       </div>
-    </div>
+    </main>
   )
 }

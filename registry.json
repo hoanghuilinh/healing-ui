@@ -2171,31 +2171,40 @@
       "name": "dashboard-01",
       "type": "registry:block",
       "title": "Dashboard 01",
-      "description": "Bảng điều khiển theo Figma Dashboard page (overview, chưa có biểu đồ): thẻ số liệu, bảng hoá đơn; dùng khung app-shell-01.",
+      "description": "Trang tổng quan: bốn thẻ số liệu, doanh thu theo kênh đổi được kỳ 12 tháng, 30 ngày, 7 ngày, đơn hàng theo kênh, bảng hoá đơn chọn hàng, sắp xếp, phân trang. Điện thoại: ô số liệu hai cột, hoá đơn thành danh sách.",
       "dependencies": ["@healing-icons/react"],
       "registryDependencies": [
-        "@healing/tokens",
         "@healing/utils",
+        "@healing/tokens",
+        "@healing/app-bar",
+        "@healing/area-chart",
         "@healing/avatar",
         "@healing/badge",
         "@healing/breadcrumb",
         "@healing/button",
         "@healing/button-utility",
         "@healing/card",
+        "@healing/chart-base",
+        "@healing/chart-card",
         "@healing/checkbox",
         "@healing/close-button",
         "@healing/collapsible",
-        "@healing/empty-state",
-        "@healing/featured-icon",
+        "@healing/donut-chart",
         "@healing/icon-button",
         "@healing/input-group",
         "@healing/kbd",
         "@healing/link",
+        "@healing/list",
+        "@healing/menu",
         "@healing/metric",
         "@healing/page-header",
         "@healing/pagination",
         "@healing/progress",
+        "@healing/segmented-control",
         "@healing/sidebar",
+        "@healing/skeleton",
+        "@healing/skip-link",
+        "@healing/tab-bar",
         "@healing/table"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/blocks/dashboard#dashboard-01",
@@ -2206,11 +2215,11 @@
           "target": "app/dashboard/page.tsx"
         },
         {
-          "path": "registry/healing/blocks/dashboard-01/components/metric-cards.tsx",
+          "path": "registry/healing/blocks/app-shell-01/components/app-shell.tsx",
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/dashboard-01/components/recent-invoices.tsx",
+          "path": "registry/healing/blocks/app-shell-01/components/app-header.tsx",
           "type": "registry:component"
         },
         {
@@ -2218,7 +2227,256 @@
           "type": "registry:component"
         },
         {
+          "path": "registry/healing/blocks/app-shell-01/components/mobile-bars.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/app-shell-01/components/page-actions.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/dashboard-01/components/channel-chart.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/metric-card-01/components/card-menu.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/dashboard-01/components/chart-row.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/dashboard-01/components/metric-cards.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/metric-card-01/components/metric-card.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/dashboard-01/components/recent-invoices.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/dashboard-01/components/invoices.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/dashboard-01/components/revenue-chart.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/dashboard-01/components/period-chart-card.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/dashboard-01/components/revenue.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "dashboard-02",
+      "type": "registry:block",
+      "title": "Dashboard 02",
+      "description": "Trang phân tích lượt truy cập: thanh lọc theo kênh, thiết bị, nước, khoảng ngày, trang; mọi thẻ số liệu, biểu đồ cột chồng, phễu chuyển đổi và danh sách trang đổi theo bộ lọc.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/app-bar",
+        "@healing/avatar",
+        "@healing/badge",
+        "@healing/bar-chart",
+        "@healing/bar-list",
+        "@healing/breadcrumb",
+        "@healing/button",
+        "@healing/button-utility",
+        "@healing/calendar",
+        "@healing/card",
+        "@healing/chart-base",
+        "@healing/chart-card",
+        "@healing/close-button",
+        "@healing/collapsible",
+        "@healing/combobox",
+        "@healing/date-picker",
+        "@healing/drawer",
+        "@healing/featured-icon",
+        "@healing/field",
+        "@healing/funnel-chart",
+        "@healing/icon-button",
+        "@healing/input",
+        "@healing/input-group",
+        "@healing/kbd",
+        "@healing/link",
+        "@healing/menu",
+        "@healing/metric",
+        "@healing/page-header",
+        "@healing/progress",
+        "@healing/segmented-control",
+        "@healing/select",
+        "@healing/sidebar",
+        "@healing/skeleton",
+        "@healing/skip-link",
+        "@healing/tab-bar"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/dashboard#dashboard-02",
+      "files": [
+        {
+          "path": "registry/healing/blocks/dashboard-02/page.tsx",
+          "type": "registry:page",
+          "target": "app/analytics/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/app-shell-01/components/app-shell.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "registry/healing/blocks/app-shell-01/components/app-header.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/app-shell-01/components/app-sidebar.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/app-shell-01/components/mobile-bars.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/app-shell-01/components/page-actions.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/dashboard-01/components/chart-row.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/dashboard-01/components/metric-cards.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/metric-card-01/components/metric-card.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/metric-card-01/components/card-menu.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/dashboard-01/components/period-chart-card.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/dashboard-02/components/analytics-toolbar.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/dashboard-02/components/traffic.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/filter-bar-01/components/date-ranges.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/filter-bar-01/components/filter-rules.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/filter-bar-01/components/filter-drawer.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/filter-bar-01/components/filter-rule-fields.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/filter-bar-01/components/multi-select-filter.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/filter-bar-01/components/filter-trigger.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/filter-bar-01/components/use-filter-draft.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/filter-bar-01/components/filter-shortcuts.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/filter-bar-01/components/search-toggle.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/filter-bar-01/components/search-field.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/filter-bar-01/components/select-filter.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "dashboard-03",
+      "type": "registry:block",
+      "title": "Dashboard 03",
+      "description": "Trang tổng quan khi chưa có dữ liệu: Empty state với một việc cần làm (kết nối nguồn dữ liệu hoặc nhập CSV), khung và menu giữ nguyên.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/app-bar",
+        "@healing/avatar",
+        "@healing/badge",
+        "@healing/breadcrumb",
+        "@healing/button",
+        "@healing/button-utility",
+        "@healing/close-button",
+        "@healing/collapsible",
+        "@healing/empty-state",
+        "@healing/featured-icon",
+        "@healing/icon-button",
+        "@healing/input-group",
+        "@healing/kbd",
+        "@healing/link",
+        "@healing/menu",
+        "@healing/page-header",
+        "@healing/progress",
+        "@healing/sidebar",
+        "@healing/skip-link",
+        "@healing/tab-bar"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/dashboard#dashboard-03",
+      "files": [
+        {
+          "path": "registry/healing/blocks/dashboard-03/page.tsx",
+          "type": "registry:page",
+          "target": "app/dashboard/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/app-shell-01/components/app-shell.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/app-shell-01/components/app-header.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/app-shell-01/components/app-sidebar.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/app-shell-01/components/mobile-bars.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/app-shell-01/components/page-actions.tsx",
           "type": "registry:component"
         }
       ]
@@ -2882,8 +3140,9 @@
       "description": "Trang cài đặt theo Figma Settings page (profile, notifications, integrations, billing, security): Tabs dọc, ảnh, họ tên, vùng, giới thiệu, Switch, Checkbox, Radio, Switch card app kết nối, thẻ gói giá, thẻ thanh toán, lịch sử hoá đơn, đổi mật khẩu, phiên đăng nhập; dùng khung app-shell-01.",
       "dependencies": ["@healing-icons/react"],
       "registryDependencies": [
-        "@healing/tokens",
         "@healing/utils",
+        "@healing/tokens",
+        "@healing/app-bar",
         "@healing/avatar",
         "@healing/badge",
         "@healing/breadcrumb",
@@ -2903,18 +3162,21 @@
         "@healing/kbd",
         "@healing/link",
         "@healing/list",
+        "@healing/menu",
         "@healing/page-header",
         "@healing/pagination",
         "@healing/password-input",
+        "@healing/payment-method-icon",
         "@healing/progress",
         "@healing/radio-group",
         "@healing/select",
         "@healing/sidebar",
+        "@healing/skip-link",
         "@healing/switch",
+        "@healing/tab-bar",
         "@healing/table",
         "@healing/tabs",
-        "@healing/textarea",
-        "@healing/payment-method-icon"
+        "@healing/textarea"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/blocks/settings#settings-01",
       "files": [
@@ -2922,6 +3184,34 @@
           "path": "registry/healing/blocks/settings-01/page.tsx",
           "type": "registry:page",
           "target": "app/settings/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/app-shell-01/components/app-shell.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/app-shell-01/components/app-header.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/app-shell-01/components/app-sidebar.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/app-shell-01/components/mobile-bars.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/app-shell-01/components/page-actions.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/settings-01/components/profile-settings.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/settings-01/components/settings-row.tsx",
+          "type": "registry:component"
         },
         {
           "path": "registry/healing/blocks/settings-01/components/billing-settings.tsx",
@@ -2936,23 +3226,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/settings-01/components/profile-settings.tsx",
-          "type": "registry:component"
-        },
-        {
           "path": "registry/healing/blocks/settings-01/components/security-settings.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/healing/blocks/settings-01/components/settings-row.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/healing/blocks/app-shell-01/components/app-sidebar.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/healing/blocks/app-shell-01/components/app-header.tsx",
           "type": "registry:component"
         }
       ]
@@ -2961,11 +3235,12 @@
       "name": "app-shell-01",
       "type": "registry:block",
       "title": "App shell 01",
-      "description": "Khung ứng dụng theo Figma App shell (flush, top bar): Sidebar, App header, Page header, nội dung.",
+      "description": "Khung ứng dụng theo Figma App shell (flush, top bar): Skip link, Sidebar, App header, Page header, nội dung; điện thoại dùng App bar và Tab bar. Component AppShell dùng lại cho mọi trang.",
       "dependencies": ["@healing-icons/react"],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
+        "@healing/app-bar",
         "@healing/avatar",
         "@healing/badge",
         "@healing/breadcrumb",
@@ -2979,9 +3254,12 @@
         "@healing/input-group",
         "@healing/kbd",
         "@healing/link",
+        "@healing/menu",
         "@healing/page-header",
         "@healing/progress",
-        "@healing/sidebar"
+        "@healing/sidebar",
+        "@healing/skip-link",
+        "@healing/tab-bar"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/blocks/app-shell#app-shell-01",
       "files": [
@@ -2991,11 +3269,23 @@
           "target": "app/dashboard/page.tsx"
         },
         {
-          "path": "registry/healing/blocks/app-shell-01/components/app-sidebar.tsx",
+          "path": "registry/healing/blocks/app-shell-01/components/app-shell.tsx",
           "type": "registry:component"
         },
         {
           "path": "registry/healing/blocks/app-shell-01/components/app-header.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/app-shell-01/components/app-sidebar.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/app-shell-01/components/mobile-bars.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/app-shell-01/components/page-actions.tsx",
           "type": "registry:component"
         }
       ]
@@ -13419,6 +13709,10 @@
         {
           "path": "registry/healing/blocks/metric-card-01/components/metric-card.tsx",
           "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/metric-card-01/components/card-menu.tsx",
+          "type": "registry:component"
         }
       ]
     },
@@ -13451,6 +13745,10 @@
         },
         {
           "path": "registry/healing/blocks/metric-card-01/components/metric-card.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/metric-card-01/components/card-menu.tsx",
           "type": "registry:component"
         }
       ]
@@ -13485,6 +13783,10 @@
         {
           "path": "registry/healing/blocks/metric-card-01/components/metric-card.tsx",
           "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/metric-card-01/components/card-menu.tsx",
+          "type": "registry:component"
         }
       ]
     },
@@ -13518,6 +13820,10 @@
         {
           "path": "registry/healing/blocks/metric-card-01/components/metric-card.tsx",
           "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/metric-card-01/components/card-menu.tsx",
+          "type": "registry:component"
         }
       ]
     },
@@ -13549,6 +13855,10 @@
         },
         {
           "path": "registry/healing/blocks/metric-card-01/components/metric-card.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/metric-card-01/components/card-menu.tsx",
           "type": "registry:component"
         }
       ]
@@ -13582,6 +13892,10 @@
         },
         {
           "path": "registry/healing/blocks/metric-card-01/components/metric-card.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/metric-card-01/components/card-menu.tsx",
           "type": "registry:component"
         }
       ]
@@ -13617,6 +13931,10 @@
         {
           "path": "registry/healing/blocks/metric-card-01/components/metric-card.tsx",
           "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/metric-card-01/components/card-menu.tsx",
+          "type": "registry:component"
         }
       ]
     },
@@ -13649,6 +13967,10 @@
         },
         {
           "path": "registry/healing/blocks/metric-card-01/components/metric-card.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/metric-card-01/components/card-menu.tsx",
           "type": "registry:component"
         }
       ]
@@ -13685,6 +14007,14 @@
           "type": "registry:component"
         },
         {
+          "path": "registry/healing/blocks/metric-card-01/components/metric-card.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/metric-card-01/components/card-menu.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "registry/healing/blocks/metric-card-02/components/sparkline-cards.tsx",
           "type": "registry:component"
         },
@@ -13711,10 +14041,6 @@
         {
           "path": "registry/healing/blocks/metric-card-08/components/metric-tiles.tsx",
           "type": "registry:component"
-        },
-        {
-          "path": "registry/healing/blocks/metric-card-01/components/metric-card.tsx",
-          "type": "registry:component"
         }
       ]
     },
@@ -13740,11 +14066,11 @@
           "target": "app/activity-feed-01/page.tsx"
         },
         {
-          "path": "registry/healing/blocks/activity-feed-01/components/activity-feed.tsx",
+          "path": "registry/healing/blocks/activity-feed-01/components/team-activity.tsx",
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/activity-feed-01/components/team-activity.tsx",
+          "path": "registry/healing/blocks/activity-feed-01/components/activity-feed.tsx",
           "type": "registry:component"
         }
       ]
@@ -13770,11 +14096,11 @@
           "target": "app/activity-feed-02/page.tsx"
         },
         {
-          "path": "registry/healing/blocks/activity-feed-01/components/activity-feed.tsx",
+          "path": "registry/healing/blocks/activity-feed-02/components/activity-by-day.tsx",
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/activity-feed-02/components/activity-by-day.tsx",
+          "path": "registry/healing/blocks/activity-feed-01/components/activity-feed.tsx",
           "type": "registry:component"
         }
       ]
@@ -13800,11 +14126,11 @@
           "target": "app/activity-feed-03/page.tsx"
         },
         {
-          "path": "registry/healing/blocks/activity-feed-01/components/activity-feed.tsx",
+          "path": "registry/healing/blocks/activity-feed-03/components/recent-activity-card.tsx",
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/activity-feed-03/components/recent-activity-card.tsx",
+          "path": "registry/healing/blocks/activity-feed-01/components/activity-feed.tsx",
           "type": "registry:component"
         }
       ]
@@ -13844,6 +14170,10 @@
         },
         {
           "path": "registry/healing/blocks/filter-bar-01/components/order-search-bar.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/filter-bar-01/components/date-ranges.ts",
           "type": "registry:component"
         },
         {
@@ -14119,6 +14449,10 @@
           "type": "registry:component"
         },
         {
+          "path": "registry/healing/blocks/filter-bar-01/components/date-ranges.ts",
+          "type": "registry:component"
+        },
+        {
           "path": "registry/healing/blocks/filter-bar-01/components/filter-drawer.tsx",
           "type": "registry:component"
         },
@@ -14143,6 +14477,10 @@
           "type": "registry:component"
         },
         {
+          "path": "registry/healing/blocks/filter-bar-01/components/filter-shortcuts.ts",
+          "type": "registry:component"
+        },
+        {
           "path": "registry/healing/blocks/filter-bar-01/components/orders.ts",
           "type": "registry:component"
         },
@@ -14151,7 +14489,15 @@
           "type": "registry:component"
         },
         {
+          "path": "registry/healing/blocks/filter-bar-01/components/search-toggle.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "registry/healing/blocks/filter-bar-01/components/search-field.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/filter-bar-01/components/select-filter.tsx",
           "type": "registry:component"
         }
       ]
@@ -14191,6 +14537,10 @@
         },
         {
           "path": "registry/healing/blocks/filter-bar-06/components/order-dates-bar.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/filter-bar-01/components/date-ranges.ts",
           "type": "registry:component"
         },
         {
@@ -14343,6 +14693,10 @@
         },
         {
           "path": "registry/healing/blocks/filter-bar-08/components/order-tabs-dates-bar.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/filter-bar-01/components/date-ranges.ts",
           "type": "registry:component"
         },
         {

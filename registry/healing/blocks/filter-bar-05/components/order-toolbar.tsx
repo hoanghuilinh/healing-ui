@@ -1,48 +1,38 @@
 "use client"
 
 import * as React from "react"
-import { MagnifierIcon, ShopIcon } from "@healing-icons/react"
+import { ShopIcon } from "@healing-icons/react"
 
-import { FilterDrawer } from "@/registry/healing/blocks/filter-bar-01/components/filter-drawer"
 import {
-  addRule,
-  type FilterRule,
-} from "@/registry/healing/blocks/filter-bar-01/components/filter-rules"
+  lastDays,
+  sameRange,
+  TODAY,
+} from "@/registry/healing/blocks/filter-bar-01/components/date-ranges"
+import { FilterDrawer } from "@/registry/healing/blocks/filter-bar-01/components/filter-drawer"
+import type { FilterRule } from "@/registry/healing/blocks/filter-bar-01/components/filter-rules"
+import { filterShortcuts } from "@/registry/healing/blocks/filter-bar-01/components/filter-shortcuts"
 import { MultiSelectFilter } from "@/registry/healing/blocks/filter-bar-01/components/multi-select-filter"
 import {
   CHANNELS,
   COUNTRIES,
   findOrders,
-  lastDays,
   ORDER_FIELDS,
-  sameRange,
   STATUSES,
-  TODAY,
 } from "@/registry/healing/blocks/filter-bar-01/components/orders"
 import {
   OrderCount,
   OrdersTable,
 } from "@/registry/healing/blocks/filter-bar-01/components/orders-table"
-import { SearchField } from "@/registry/healing/blocks/filter-bar-01/components/search-field"
+import { SearchToggle } from "@/registry/healing/blocks/filter-bar-01/components/search-toggle"
+import { SelectFilter } from "@/registry/healing/blocks/filter-bar-01/components/select-filter"
 import { Button } from "@/registry/healing/ui/button"
 import type { DateRange } from "@/registry/healing/ui/calendar"
 import { DatePicker } from "@/registry/healing/ui/date-picker"
 import { Field, FieldLabel } from "@/registry/healing/ui/field"
-import { IconButton } from "@/registry/healing/ui/icon-button"
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/registry/healing/ui/select"
 
 // Thanh lọc đủ công cụ (Figma Filter bar type dropdowns-and-date-picker): ba ô chọn có nhãn và Clear bên trái; khoảng ngày, ngăn lọc,
-// tìm kiếm bên phải. Ba ô chọn chỉ là lối tắt của các điều kiện "is any of": mọi bộ lọc nằm chung trong rules, nên màn hẹp (chỉ còn
-// ngày, ngăn lọc, tìm kiếm) vẫn thấy và sửa được chúng trong ngăn lọc.
+// tìm kiếm bên phải. Màn hẹp chỉ còn ngày, ngăn lọc, tìm kiếm; ngăn lọc khi đó giữ cả điều kiện của ba ô chọn (xem filter-shortcuts.ts).
 
-const ANY = "is any of"
-const SHORTCUTS = ["channel", "status", "country"]
 const RANGES = [7, 30, 90].map((days) => ({
   label: `Last ${days} days`,
   range: () => lastDays(days),
@@ -50,9 +40,7 @@ const RANGES = [7, 30, 90].map((days) => ({
 const DEFAULT_DATES = lastDays(30)
 
 export function OrderToolbar() {
-  const searchButtonRef = React.useRef<HTMLButtonElement>(null)
   const countRef = React.useRef<HTMLParagraphElement>(null)
-  const [searching, setSearching] = React.useState(false)
   const [search, setSearch] = React.useState("")
   const [dates, setDates] = React.useState<DateRange>(DEFAULT_DATES)
   const [rules, setRules] = React.useState<readonly FilterRule[]>([])
@@ -60,29 +48,14 @@ export function OrderToolbar() {
   const active =
     search !== "" || rules.length > 0 || !sameRange(dates, DEFAULT_DATES)
 
-  const shortcut = (field: string) =>
-    rules.find((r) => r.field === field && r.operator === ANY)
-  const shown = SHORTCUTS.flatMap((field) => shortcut(field) ?? [])
-  const rest = rules.filter((r) => !shown.includes(r))
-
-  function setShortcut(field: string, values: readonly string[]) {
-    const others = rules.filter((r) => r !== shortcut(field))
-    setRules(
-      values.length > 0
-        ? addRule(others, { field, operator: ANY, values })
-        : others
-    )
-  }
-
-  function closeSearch() {
-    setSearch("")
-    setSearching(false)
-    requestAnimationFrame(() => searchButtonRef.current?.focus())
-  }
+  const shortcuts = filterShortcuts(rules, setRules, [
+    "channel",
+    "status",
+    "country",
+  ])
 
   function clear() {
     setSearch("")
-    setSearching(false)
     setDates(DEFAULT_DATES)
     setRules([])
   }
@@ -102,52 +75,29 @@ export function OrderToolbar() {
       >
         <Field className="w-40 max-tablet:hidden">
           <FieldLabel>Channel</FieldLabel>
-          <Select
-            size="sm"
-            items={[
-              { value: "", label: "All channels" },
-              ...CHANNELS.map((c) => ({ value: c, label: c })),
-            ]}
-            value={shortcut("channel")?.values[0] ?? ""}
-            onValueChange={(value) =>
-              setShortcut("channel", value ? [value] : [])
-            }
-          >
-            <SelectTrigger>
-              <ShopIcon
-                aria-hidden="true"
-                className="size-4 shrink-0 text-fg-quaternary"
-              />
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="">All channels</SelectItem>
-              {CHANNELS.map((channel) => (
-                <SelectItem key={channel} value={channel}>
-                  {channel}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
+          <SelectFilter
+            icon={<ShopIcon />}
+            options={CHANNELS}
+            placeholder="All channels"
+            {...shortcuts.of("channel")}
+          />
         </Field>
         <Field className="w-40 max-tablet:hidden">
           <FieldLabel>Status</FieldLabel>
           <MultiSelectFilter
             options={STATUSES}
-            value={shortcut("status")?.values ?? []}
-            onValueChange={(values) => setShortcut("status", values)}
             placeholder="All statuses"
             searchPlaceholder="Search statuses"
+            {...shortcuts.of("status")}
           />
         </Field>
         <Field className="w-40 max-tablet:hidden">
           <FieldLabel>Country</FieldLabel>
           <MultiSelectFilter
             options={COUNTRIES}
-            value={shortcut("country")?.values ?? []}
-            onValueChange={(values) => setShortcut("country", values)}
             placeholder="All countries"
             searchPlaceholder="Search countries"
+            {...shortcuts.of("country")}
           />
         </Field>
         <Button
@@ -181,10 +131,7 @@ export function OrderToolbar() {
           />
           <FilterDrawer
             fields={ORDER_FIELDS}
-            rules={rest}
-            onRulesChange={(next) =>
-              setRules(next.reduce((all, r) => addRule(all, r), shown))
-            }
+            {...shortcuts.rest}
             className="max-tablet:hidden"
           />
           <FilterDrawer
@@ -194,32 +141,12 @@ export function OrderToolbar() {
             onRulesChange={setRules}
             className="tablet:hidden"
           />
-          {searching ? (
-            <SearchField
-              autoFocus
-              value={search}
-              onValueChange={setSearch}
-              onBlur={() => {
-                if (search === "") setSearching(false)
-              }}
-              onKeyDown={(event) => {
-                if (event.key !== "Escape") return
-                event.preventDefault()
-                closeSearch()
-              }}
-              className="max-tablet:order-1 tablet:w-60"
-            />
-          ) : (
-            <IconButton
-              ref={searchButtonRef}
-              size="sm"
-              hierarchy="secondary"
-              icon={<MagnifierIcon />}
-              accessibleLabel="Search orders"
-              aria-expanded={false}
-              onClick={() => setSearching(true)}
-            />
-          )}
+          <SearchToggle
+            label="Search orders"
+            value={search}
+            onValueChange={setSearch}
+            className="max-tablet:order-1 tablet:w-60"
+          />
         </div>
       </div>
       <OrdersTable orders={orders} onClear={clearResults} />

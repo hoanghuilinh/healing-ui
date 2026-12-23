@@ -1,8 +1,7 @@
-"use client"
-
 import * as React from "react"
 import { BellIcon, CircleQuestionIcon, MagnifierIcon } from "@healing-icons/react"
 
+import { cn } from "@/registry/healing/lib/utils"
 import { Avatar, AvatarFallback } from "@/registry/healing/ui/avatar"
 import {
   Breadcrumb,
@@ -17,37 +16,38 @@ import { InputGroup, InputGroupAddon, InputGroupInput } from "@/registry/healing
 import { Kbd } from "@/registry/healing/ui/kbd"
 import { SidebarTrigger } from "@/registry/healing/ui/sidebar"
 
-// App header của block app-shell-01 (Figma App header 19135:9225): cao 64; trái breadcrumb; phải ô tìm sm 280, nút Help,
-// Notifications (chấm đỏ), avatar 32; các phần cách nhau 12, nhóm nút cách 4. Dưới 768: nút mở thanh bên thay breadcrumb,
-// ẩn ô tìm (mở bằng nút Search).
+// App header của khung ứng dụng (Figma App header 19135:9225): cao 64; trái breadcrumb; phải ô tìm sm 280, nút Help,
+// Notifications (chấm đỏ), avatar 32; các phần cách nhau 12, nhóm nút cách 4. Dưới 1024: thêm nút mở thanh bên ở đầu hàng.
+// Dưới 768: thay bằng MobileAppBar.
 
-const TRAIL = ["Home", "Projects", "Healing UI"]
+type AppHeaderProps = {
+  /** Các cấp cha trong breadcrumb. */
+  trail: readonly string[]
+  /** Trang hiện tại. */
+  page: string
+  className?: string
+}
 
-/** trail: các cấp cha trong breadcrumb; page: trang hiện tại. */
-export function AppHeader({ trail = TRAIL, page = "Settings" }: { trail?: string[]; page?: string }) {
+export function AppHeader({ trail, page, className }: AppHeaderProps) {
   return (
-    <header className="flex h-16 shrink-0 items-center gap-xl">
-      <div className="flex min-w-0 flex-1 items-center gap-md">
-        <span className="tablet:hidden">
-          <SidebarTrigger />
-        </span>
-        <Breadcrumb className="hidden min-w-0 tablet:flex">
-          <BreadcrumbList>
-            {trail.map((t) => (
-              <React.Fragment key={t}>
-                <BreadcrumbItem>
-                  <BreadcrumbLink href={`#${t.toLowerCase().replace(/\s+/g, "-")}`}>{t}</BreadcrumbLink>
-                </BreadcrumbItem>
-                <BreadcrumbSeparator />
-              </React.Fragment>
-            ))}
-            <BreadcrumbItem>
-              <BreadcrumbPage>{page}</BreadcrumbPage>
-            </BreadcrumbItem>
-          </BreadcrumbList>
-        </Breadcrumb>
-      </div>
-      <InputGroup size="sm" className="hidden w-70 desktop:flex">
+    <header className={cn("flex h-16 shrink-0 items-center gap-xl", className)}>
+      <SidebarTrigger accessibleLabel="Open menu" className="-ml-sm desktop:hidden" />
+      <Breadcrumb className="min-w-0 flex-1">
+        <BreadcrumbList>
+          {trail.map((t) => (
+            <React.Fragment key={t}>
+              <BreadcrumbItem>
+                <BreadcrumbLink href={`#${t.toLowerCase().replace(/\s+/g, "-")}`}>{t}</BreadcrumbLink>
+              </BreadcrumbItem>
+              <BreadcrumbSeparator />
+            </React.Fragment>
+          ))}
+          <BreadcrumbItem>
+            <BreadcrumbPage>{page}</BreadcrumbPage>
+          </BreadcrumbItem>
+        </BreadcrumbList>
+      </Breadcrumb>
+      <InputGroup size="sm" className="w-70">
         <InputGroupAddon>
           <MagnifierIcon />
         </InputGroupAddon>
@@ -59,9 +59,6 @@ export function AppHeader({ trail = TRAIL, page = "Settings" }: { trail?: string
         </InputGroupAddon>
       </InputGroup>
       <div className="flex items-center gap-xs">
-        <span className="desktop:hidden">
-          <IconButton hierarchy="tertiary" size="sm" icon={<MagnifierIcon />} accessibleLabel="Search" />
-        </span>
         <IconButton hierarchy="tertiary" size="sm" icon={<CircleQuestionIcon />} accessibleLabel="Help" />
         <IconButton hierarchy="tertiary" size="sm" icon={<BellIcon />} dot accessibleLabel="Notifications, new" />
         <Avatar size="md" className="ml-xs">

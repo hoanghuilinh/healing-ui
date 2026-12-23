@@ -1,0 +1,109 @@
+import * as React from "react"
+
+import { AppHeader } from "@/registry/healing/blocks/app-shell-01/components/app-header"
+import { AppSidebar } from "@/registry/healing/blocks/app-shell-01/components/app-sidebar"
+import {
+  MobileAppBar,
+  MobileTabBar,
+  type AppTab,
+} from "@/registry/healing/blocks/app-shell-01/components/mobile-bars"
+import {
+  PageActions,
+  type PageAction,
+} from "@/registry/healing/blocks/app-shell-01/components/page-actions"
+import { PageHeader } from "@/registry/healing/ui/page-header"
+import { SidebarInset, SidebarProvider } from "@/registry/healing/ui/sidebar"
+import { SkipLink } from "@/registry/healing/ui/skip-link"
+
+// Khung chung của các trang ứng dụng: app-shell-01, settings-01, dashboard-01 đến 03 (Figma App shell 19136:1355, style flush).
+// Từ 768: App header 64, Page header; vùng nội dung đệm 20, đầu trang cách 12, các khối cách 24; thanh bên 280 từ 1024, hẹp hơn là ngăn
+// kéo mở từ App header. Dưới 768 như bản mobile của Figma: nền xám, App bar, nội dung đệm 16 cách 12, Tab bar dính đáy.
+
+type AppShellProps = {
+  /** Mục đang mở trong thanh bên. */
+  current: string
+  /** Mục đang chọn của Tab bar. */
+  tab: AppTab
+  /** Các cấp cha trong breadcrumb. */
+  trail?: readonly string[]
+  /** Tên trang: cuối breadcrumb, tiêu đề App bar; là tiêu đề Page header khi không có heading. */
+  page: string
+  heading?: string
+  description?: string
+  /** Dòng phụ trên điện thoại, thay description; App bar thành tiêu đề lớn. */
+  subtitle?: string
+  avatar?: React.ReactNode
+  /** Kẻ dưới Page header. */
+  divider?: boolean
+  actions?: readonly PageAction[]
+  /** Dưới Page header, ví dụ Filter bar. */
+  toolbar?: React.ReactNode
+  children: React.ReactNode
+}
+
+export function AppShell({
+  current,
+  tab,
+  trail = ["Home"],
+  page,
+  heading = page,
+  description,
+  subtitle,
+  avatar,
+  divider = false,
+  actions = [],
+  toolbar,
+  children,
+}: AppShellProps) {
+  return (
+    <>
+      <SkipLink href="#content">Skip to content</SkipLink>
+      <SidebarProvider drawerBelow="desktop">
+        <AppSidebar current={current} />
+        <SidebarInset className="max-tablet:bg-secondary">
+          <AppHeader
+            trail={trail}
+            page={page}
+            className="px-3xl max-tablet:hidden"
+          />
+          <MobileAppBar
+            title={page}
+            subtitle={subtitle}
+            actions={actions}
+            className="tablet:hidden"
+          />
+          {/* scroll-mb: phần tử nhận focus bằng phím không nằm khuất sau Tab bar. */}
+          <main
+            id="content"
+            className="flex flex-1 flex-col gap-xl p-2xl outline-none tablet:gap-4xl tablet:px-3xl tablet:pt-xl tablet:pb-3xl max-tablet:[&_:focus-visible]:scroll-mb-20"
+          >
+            <div className="flex flex-col gap-xl max-tablet:contents">
+              <PageHeader
+                avatar={avatar}
+                title={heading}
+                description={description}
+                divider={divider}
+                actions={
+                  actions.length > 0 ? <PageActions actions={actions} /> : null
+                }
+                className="max-tablet:hidden"
+              />
+              {description && !subtitle ? (
+                <p className="text-sm text-tertiary tablet:hidden">
+                  {description}
+                </p>
+              ) : null}
+              {toolbar}
+            </div>
+            {children}
+          </main>
+          {/* Màn thấp (xoay ngang, phóng to 400%): Tab bar nằm cuối trang, không chiếm chỗ của nội dung. */}
+          <MobileTabBar
+            current={tab}
+            className="z-20 tablet:hidden [@media(min-height:480px)]:sticky [@media(min-height:480px)]:bottom-0"
+          />
+        </SidebarInset>
+      </SidebarProvider>
+    </>
+  )
+}

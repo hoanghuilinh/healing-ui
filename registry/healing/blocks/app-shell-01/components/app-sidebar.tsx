@@ -4,6 +4,7 @@ import * as React from "react"
 import {
   ArrowUpRightIcon,
   AsteriskIcon,
+  ChartColumnIcon,
   ChartPieIcon,
   CheckListIcon,
   ChevronDownIcon,
@@ -11,7 +12,6 @@ import {
   CircleQuestionIcon,
   FolderIcon,
   GearIcon,
-  GridIcon,
   HouseIcon,
   LifeRingIcon,
   MagnifierIcon,
@@ -48,15 +48,16 @@ import {
 type NavItem = { title: string; icon: React.ReactNode; badge?: number; items: string[] }
 
 const NAV: NavItem[] = [
-  { title: "Home", icon: <HouseIcon />, items: ["Overview", "Notifications"] },
-  { title: "Dashboard", icon: <GridIcon />, items: ["Analytics", "Revenue"] },
+  { title: "Home", icon: <HouseIcon />, items: ["Activity", "Notifications"] },
+  { title: "Dashboard", icon: <ChartColumnIcon />, items: ["Overview", "Revenue"] },
   { title: "Projects", icon: <FolderIcon />, items: ["Healing UI", "Website", "Mobile app"] },
   { title: "Tasks", icon: <CheckListIcon />, badge: 8, items: ["My tasks", "Assigned"] },
-  { title: "Reporting", icon: <ChartPieIcon />, items: ["Reports", "Exports"] },
+  { title: "Reporting", icon: <ChartPieIcon />, items: ["Analytics", "Exports"] },
   { title: "Users", icon: <UsersIcon />, items: ["Members", "Teams"] },
 ]
 
-export function AppSidebar({ current = "Healing UI" }: { current?: string }) {
+/** current: tên mục con đang mở (nhóm chứa nó mở sẵn), hoặc "Settings". */
+export function AppSidebar({ current }: { current: string }) {
   const [showCard, setShowCard] = React.useState(true)
   return (
     <Sidebar aria-label="Main" collapsible="none">

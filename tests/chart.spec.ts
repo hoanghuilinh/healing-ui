@@ -345,6 +345,8 @@ test("chart card: đổi kỳ, tải lại, giữ chiều cao, đọc trạng th
   const before = (await orders.boundingBox())!.height
   await orders.getByRole("button", { name: "Try again" }).click()
   await expect(orders).toHaveAttribute("aria-busy", "true")
+  // Nút vừa bấm đã mất: focus ở lại trong thẻ.
+  await expect(orders.locator('[data-slot="chart-card-content"]')).toBeFocused()
   await expect(status).toContainText("Loading chart")
   expect((await orders.boundingBox())!.height).toBe(before)
   await expect(orders.locator('[data-slot="bar-chart"]')).toBeVisible()

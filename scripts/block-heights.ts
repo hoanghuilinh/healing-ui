@@ -25,8 +25,8 @@ await Promise.all(
       await page.goto(`http://localhost:${port}/view/${name}`)
       await page.evaluate(() => document.fonts.ready.then(() => undefined))
       const height = await page
-        .locator("#main")
-        .evaluate((main) => Math.ceil(main.getBoundingClientRect().height))
+        .locator("#block")
+        .evaluate((block) => Math.ceil(block.getBoundingClientRect().height))
       if (height < 900) heights.set(name, height)
     }
   })

@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 
-import { BLOCKS } from "@/lib/blocks"
+import { BLOCKS, isFullPage } from "@/lib/blocks"
 import Settings01 from "@/registry/healing/blocks/settings-01/page"
 import Cta01 from "@/registry/healing/blocks/cta-01/page"
 import Cta02 from "@/registry/healing/blocks/cta-02/page"
@@ -371,6 +371,8 @@ import NotFound13 from "@/registry/healing/blocks/not-found-13/page"
 import NotFound14 from "@/registry/healing/blocks/not-found-14/page"
 import AppShell01 from "@/registry/healing/blocks/app-shell-01/page"
 import Dashboard01 from "@/registry/healing/blocks/dashboard-01/page"
+import Dashboard02 from "@/registry/healing/blocks/dashboard-02/page"
+import Dashboard03 from "@/registry/healing/blocks/dashboard-03/page"
 import EmailVerification01 from "@/registry/healing/blocks/email-verification-01/page"
 import EmailTemplate01 from "@/registry/healing/blocks/email-template-01/page"
 import EmailTemplate02 from "@/registry/healing/blocks/email-template-02/page"
@@ -841,6 +843,8 @@ const BLOCK_PAGES: Record<string, React.ComponentType> = {
   "app-shell-01": AppShell01,
   "settings-01": Settings01,
   "dashboard-01": Dashboard01,
+  "dashboard-02": Dashboard02,
+  "dashboard-03": Dashboard03,
 }
 
 export const dynamicParams = false
@@ -862,6 +866,18 @@ export default async function BlockViewPage({
 }: PageProps<"/view/[name]">) {
   const { name } = await params
   const Block = BLOCK_PAGES[name]
-  if (!Block) notFound()
-  return <Block />
+  const block = BLOCKS.find((b) => b.name === name)
+  if (!Block || !block) notFound()
+  // Khung xem trên trang /blocks và script blocks:heights đo chiều cao của khung bọc này.
+  return (
+    <div id="block">
+      {isFullPage(block) ? (
+        <Block />
+      ) : (
+        <main>
+          <Block />
+        </main>
+      )}
+    </div>
+  )
 }

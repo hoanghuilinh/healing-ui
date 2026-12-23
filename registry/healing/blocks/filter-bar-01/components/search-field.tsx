@@ -21,6 +21,7 @@ type SearchFieldProps = {
   /** Bật phím tắt ⌘K và hiện gợi ý phím từ 768 px. */
   shortcut?: boolean
   autoFocus?: boolean
+  onFocus?: React.FocusEventHandler<HTMLInputElement>
   onBlur?: React.FocusEventHandler<HTMLInputElement>
   onKeyDown?: React.KeyboardEventHandler<HTMLInputElement>
   className?: string

@@ -119,7 +119,7 @@ export function FilterDrawer({
                     No filters yet
                   </h3>
                   <p className="text-sm text-tertiary">
-                    Add one to narrow down the list.
+                    Add one to narrow down the results.
                   </p>
                 </div>
                 {addButton}

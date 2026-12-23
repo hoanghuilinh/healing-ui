@@ -4,8 +4,8 @@ import { EmailSocialLogin } from "@/registry/healing/blocks/log-in-04/components
 // mobile đệm 48 trên, lề 16.
 export default function Page() {
   return (
-    <div className="flex min-h-svh flex-col items-center bg-primary px-2xl pt-7xl pb-7xl tablet:px-3xl tablet:pt-10xl">
+    <main className="flex min-h-svh flex-col items-center bg-primary px-2xl pt-7xl pb-7xl tablet:px-3xl tablet:pt-10xl">
       <EmailSocialLogin />
-    </div>
+    </main>
   )
 }

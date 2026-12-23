@@ -3,8 +3,8 @@ import { NotFoundSplit } from "@/registry/healing/blocks/not-found-08/components
 // Trang 404 (Figma 404 section type split-image-02): desktop chia đôi cao bằng màn hình, mobile đệm trên dưới 64. Cài vào app/not-found.tsx.
 export default function NotFound() {
   return (
-    <div className="min-h-svh overflow-hidden bg-primary">
+    <main className="min-h-svh overflow-hidden bg-primary">
       <NotFoundSplit variant="photo" />
-    </div>
+    </main>
   )
 }

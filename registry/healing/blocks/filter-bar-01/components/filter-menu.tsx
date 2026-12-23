@@ -66,7 +66,7 @@ export function FilterMenu({
             <div className="flex flex-col gap-xs">
               <PopoverTitle>No filters yet</PopoverTitle>
               <PopoverDescription>
-                Add one to narrow down the list.
+                Add one to narrow down the results.
               </PopoverDescription>
             </div>
             <Button

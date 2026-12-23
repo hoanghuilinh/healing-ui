@@ -1,25 +1,11 @@
-import {
-  ChartLineIcon,
-  DotsVerticalIcon,
-  DownloadIcon,
-  TrashIcon,
-} from "@healing-icons/react"
-
+import { CardMenu } from "@/registry/healing/blocks/metric-card-01/components/card-menu"
 import { cn } from "@/registry/healing/lib/utils"
-import { ButtonUtility } from "@/registry/healing/ui/button-utility"
 import {
   Card,
   CardContent,
   CardCornerAction,
   type CardProps,
 } from "@/registry/healing/ui/card"
-import {
-  Menu,
-  MenuContent,
-  MenuItem,
-  MenuSeparator,
-  MenuTrigger,
-} from "@/registry/healing/ui/menu"
 import { Skeleton, SkeletonText } from "@/registry/healing/ui/skeleton"
 
 // Khung thẻ số liệu dùng chung cho metric-card-01 đến 09 và các dashboard (Figma Metric card 19005:4107): Card outline md, Metric ở
@@ -55,40 +41,15 @@ export function MetricCard({
     >
       {menu ? (
         <CardCornerAction>
-          <Menu>
-            <MenuTrigger
-              render={
-                <ButtonUtility
-                  size="3xs"
-                  hierarchy="tertiary"
-                  icon={<DotsVerticalIcon />}
-                  accessibleLabel={`${name} options`}
-                />
-              }
-            />
-            <MenuContent align="end">
-              <MenuItem>
-                <ChartLineIcon aria-hidden />
-                View report
-              </MenuItem>
-              <MenuItem>
-                <DownloadIcon aria-hidden />
-                Download CSV
-              </MenuItem>
-              <MenuSeparator />
-              <MenuItem tone="danger">
-                <TrashIcon aria-hidden />
-                Remove card
-              </MenuItem>
-            </MenuContent>
-          </Menu>
+          <CardMenu name={name} />
         </CardCornerAction>
       ) : null}
       <CardContent
         className={cn(
           "flex-1",
           // Nhãn dài dừng trước nút ba chấm.
-          menu && "[&>[data-slot=metric]:first-child]:pe-3xl"
+          menu &&
+            "[&>[data-slot=metric]:first-child_[data-slot=metric-label]]:pe-3xl"
         )}
       >
         {loading ? (

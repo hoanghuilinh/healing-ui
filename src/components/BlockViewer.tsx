@@ -27,12 +27,12 @@ const FRAME_MAX = 900
 
 /** Khung cao theo block: thấp nhất 320 (đủ chỗ mở một menu), cao nhất 900 rồi cuộn bên trong. */
 function fitFrame(frame: HTMLIFrameElement) {
-  const main = frame.contentDocument?.getElementById("main")
-  if (!main) return
+  const block = frame.contentDocument?.getElementById("block")
+  if (!block) return
   const before = frame.getBoundingClientRect()
   // Luôn đo lúc khung cao 900: block cao bằng màn hình (min-h-dvh) báo đúng 900 thay vì co dần theo khung.
   frame.style.height = `${FRAME_MAX}px`
-  const height = Math.min(FRAME_MAX, Math.max(FRAME_MIN, Math.ceil(main.getBoundingClientRect().height)))
+  const height = Math.min(FRAME_MAX, Math.max(FRAME_MIN, Math.ceil(block.getBoundingClientRect().height)))
   frame.style.height = `${height}px`
   // Khung nằm phía trên màn hình đổi cao thì trang phải đứng yên; Safari chưa tự giữ chỗ (overflow-anchor).
   if (before.bottom < 0 && !CSS.supports("overflow-anchor", "auto")) window.scrollBy(0, height - before.height)
@@ -44,11 +44,11 @@ function useFittedFrame() {
   const observer = React.useRef<ResizeObserver>(null)
   const watch = React.useCallback(() => {
     const frame = ref.current
-    const main = frame?.contentDocument?.getElementById("main")
+    const block = frame?.contentDocument?.getElementById("block")
     observer.current?.disconnect()
-    if (!frame || !main) return
+    if (!frame || !block) return
     observer.current = new ResizeObserver(() => fitFrame(frame))
-    observer.current.observe(main)
+    observer.current.observe(block)
   }, [])
   React.useEffect(() => {
     // Iframe có thể tải xong trước khi React gắn onLoad.

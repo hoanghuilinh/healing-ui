@@ -52,6 +52,8 @@ type ChartCardProps = Omit<React.ComponentProps<"section">, "title"> & {
   note?: React.ReactNode
   /** Nguồn dữ liệu, giờ cập nhật. */
   footer?: React.ReactNode
+  /** Chiều cao tối thiểu của vùng nội dung, px. Mặc định 294 (dưới 768 là 254); đặt nhỏ hơn cho nội dung thấp như Bar list, phễu ngang. */
+  contentMinHeight?: number
   /** Lấy từ trạng thái truy vấn: đang tải, lỗi, rỗng, lọc không ra kết quả. */
   state?: ChartCardState
   /** Nút Try again khi state="error". */
@@ -97,6 +99,7 @@ function ChartCard({
   delta,
   note,
   footer,
+  contentMinHeight,
   state = "default",
   onRetry,
   onClearFilters,
@@ -107,11 +110,17 @@ function ChartCard({
   ...props
 }: ChartCardProps) {
   const id = React.useId()
+  const contentRef = React.useRef<HTMLDivElement>(null)
   const names = chartText({ labels }).labels
   const good = delta?.positive ?? delta?.direction === "up"
   const DeltaIcon = delta?.direction === "down" ? ArrowDownIcon : ArrowUpIcon
   const info =
     state === "default" || state === "loading" ? null : MESSAGE[state]
+  /** Nút vừa bấm mất đi khi state đổi: đưa focus về vùng nội dung trước, không để rơi về đầu trang. */
+  function act(run: () => void) {
+    contentRef.current?.focus({ preventScroll: true })
+    run()
+  }
   return (
     <section
       data-slot="chart-card"
@@ -169,8 +178,11 @@ function ChartCard({
           </div>
         )}
         <div
+          ref={contentRef}
           data-slot="chart-card-content"
-          className="flex min-h-[254px] flex-1 flex-col tablet:min-h-[294px]"
+          tabIndex={-1}
+          className="flex min-h-[254px] flex-1 flex-col outline-none tablet:min-h-[294px]"
+          style={{ minHeight: contentMinHeight }}
         >
           {/* Có sẵn từ đầu nên trình đọc màn hình đọc được lúc state đổi; biểu đồ nằm ngoài để không đọc cả bảng số. */}
           <div
@@ -214,7 +226,11 @@ function ChartCard({
                 </EmptyStateHeader>
                 {state === "error" && onRetry && (
                   <EmptyStateContent className="w-auto">
-                    <Button size="sm" hierarchy="secondary" onClick={onRetry}>
+                    <Button
+                      size="sm"
+                      hierarchy="secondary"
+                      onClick={() => act(onRetry)}
+                    >
                       {names.retry}
                     </Button>
                   </EmptyStateContent>
@@ -224,7 +240,7 @@ function ChartCard({
                     <Button
                       size="sm"
                       hierarchy="tertiary"
-                      onClick={onClearFilters}
+                      onClick={() => act(onClearFilters)}
                     >
                       {names.clearFilters}
                     </Button>

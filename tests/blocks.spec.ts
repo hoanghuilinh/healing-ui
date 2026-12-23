@@ -349,34 +349,6 @@ test("block not-found-02: Badge 404, ba link gợi ý có mô tả, mục cách 
   await expect(page.getByRole("link", { name: "Documentation" })).toBeVisible()
 })
 
-test("block app-shell-01: thanh bên 280, header 64, ô tìm 280; mobile mở thanh bên bằng nút", async ({
-  page,
-}) => {
-  await page.setViewportSize({ width: 1440, height: 960 })
-  await page.goto("/view/app-shell-01")
-  const nav = page.getByRole("navigation", { name: "Main" })
-  expect(Math.round((await nav.boundingBox())!.width)).toBe(280)
-  await expect(
-    nav.getByRole("link", { name: "Healing UI", exact: true }).last()
-  ).toHaveAttribute("aria-current", "page")
-  const header = page.locator("header").first()
-  expect(Math.round((await header.boundingBox())!.height)).toBe(64)
-  expect(
-    Math.round(
-      (await header
-        .getByRole("searchbox", { name: "Search" })
-        .locator("..")
-        .boundingBox())!.width
-    )
-  ).toBe(280)
-  await page.getByRole("button", { name: "Dismiss" }).first().click()
-  await expect(page.getByRole("heading", { name: "Used space" })).toHaveCount(0)
-  await page.setViewportSize({ width: 393, height: 812 })
-  await expect(nav).toBeHidden()
-  await page.locator("header").first().getByRole("button").first().click()
-  await expect(page.getByRole("navigation", { name: "Main" })).toBeVisible()
-})
-
 test("block settings-01: tab Notifications mở sẵn, mô tả Switch cùng cỡ nhãn, mobile đổi tab bằng Select", async ({
   page,
 }) => {
@@ -404,46 +376,6 @@ test("block settings-01: tab Notifications mở sẵn, mô tả Switch cùng c�
   await expect(
     page.getByText("Manage your plan, payment method and invoices.")
   ).toBeVisible()
-})
-
-test("block dashboard-01: bốn thẻ số liệu, chọn tất cả hoá đơn, phân trang", async ({
-  page,
-}) => {
-  await page.setViewportSize({ width: 1440, height: 960 })
-  await page.goto("/view/dashboard-01")
-  await expect(
-    page.getByRole("list", { name: "Key metrics" }).getByRole("listitem")
-  ).toHaveCount(4)
-  expect(
-    Math.round(
-      (await page
-        .getByRole("list", { name: "Key metrics" })
-        .getByRole("listitem")
-        .first()
-        .boundingBox())!.height
-    )
-  ).toBe(140)
-  const table = page.getByRole("table", { name: "Recent invoices" })
-  await expect(table.getByRole("row")).toHaveCount(9)
-  expect(
-    Math.round(
-      (await table.getByRole("columnheader", { name: "Date" }).boundingBox())!
-        .x - (await table.boundingBox())!.x
-    )
-  ).toBe(176)
-  await table.getByRole("checkbox", { name: "Select invoice #3065" }).check()
-  await expect(
-    table.getByRole("checkbox", { name: "Select all invoices" })
-  ).toHaveAttribute("aria-checked", "mixed")
-  await table.getByRole("checkbox", { name: "Select all invoices" }).click()
-  await expect(
-    table.getByRole("checkbox", { name: "Select invoice #3059" })
-  ).toBeChecked()
-  await page.getByRole("button", { name: "Page 2" }).click()
-  await expect(page.getByRole("button", { name: "Page 2" })).toHaveAttribute(
-    "aria-current",
-    "page"
-  )
 })
 
 test("block settings-01: tab Profile có ảnh, họ tên hai cột, Select ngôn ngữ, giới thiệu", async ({

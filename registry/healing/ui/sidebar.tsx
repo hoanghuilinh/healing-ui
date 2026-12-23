@@ -14,7 +14,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/registry/healing/ui/t
 // breakpoint mobile là ngăn kéo), Nav item (1152:89220), Nav sub item (18951:4074), Nav section header (18951:4054).
 // Khung shadcn Sidebar (bản Base UI), rút gọn. Bảng ánh xạ: docs/mapping/sidebar.md, Claude tự duyệt theo A13.
 
-const MOBILE_QUERY = "(max-width: 767px)"
+const DRAWER_QUERY = { tablet: "(max-width: 767px)", desktop: "(max-width: 1023px)" }
 const SHORTCUT = "b"
 
 type SidebarState = "expanded" | "collapsed"
@@ -25,7 +25,9 @@ type SidebarContextValue = {
   setOpen: (open: boolean) => void
   openMobile: boolean
   setOpenMobile: (open: boolean) => void
+  /** Màn hẹp hơn drawerBelow: thanh bên là ngăn kéo. */
   isMobile: boolean
+  drawerBelow: "tablet" | "desktop"
   toggleSidebar: () => void
   sidebarId: string
   shortcut: boolean
@@ -40,15 +42,15 @@ function useSidebar() {
   return ctx
 }
 
-function useIsMobile() {
+function useIsMobile(query: string) {
   const [mobile, setMobile] = React.useState(false)
   React.useEffect(() => {
-    const mq = window.matchMedia(MOBILE_QUERY)
+    const mq = window.matchMedia(query)
     const update = () => setMobile(mq.matches)
     update()
     mq.addEventListener("change", update)
     return () => mq.removeEventListener("change", update)
-  }, [])
+  }, [query])
   return mobile
 }
 
@@ -60,6 +62,8 @@ type SidebarProviderProps = React.ComponentProps<"div"> & {
   onOpenChange?: (open: boolean) => void
   /** Phím tắt Ctrl hoặc ⌘ + B. Tắt khi trang có nhiều SidebarProvider. Mặc định true. */
   keyboardShortcut?: boolean
+  /** Màn hẹp hơn mốc này thì thanh bên thành ngăn kéo: tablet là 768 (mặc định), desktop là 1024, khi nội dung cần trọn bề ngang máy tính bảng. */
+  drawerBelow?: "tablet" | "desktop"
 }
 
 /**
@@ -71,12 +75,13 @@ function SidebarProvider({
   open: openProp,
   onOpenChange,
   keyboardShortcut = true,
+  drawerBelow = "tablet",
   className,
   style,
   children,
   ...props
 }: SidebarProviderProps) {
-  const isMobile = useIsMobile()
+  const isMobile = useIsMobile(DRAWER_QUERY[drawerBelow])
   const [openMobile, setOpenMobile] = React.useState(false)
   const [openState, setOpenState] = React.useState(defaultOpen)
   const open = openProp ?? openState
@@ -115,11 +120,12 @@ function SidebarProvider({
       openMobile,
       setOpenMobile,
       isMobile,
+      drawerBelow,
       toggleSidebar,
       sidebarId,
       shortcut: keyboardShortcut,
     }),
-    [open, setOpen, openMobile, isMobile, toggleSidebar, sidebarId, keyboardShortcut]
+    [open, setOpen, openMobile, isMobile, drawerBelow, toggleSidebar, sidebarId, keyboardShortcut]
   )
 
   return (
@@ -149,7 +155,7 @@ type SidebarProps = React.ComponentProps<"div"> & {
 }
 
 /**
- * Thanh điều hướng dọc. Desktop: cột rộng 280, thu gọn 68. Dưới 768 px: ngăn kéo trái mở bằng SidebarTrigger.
+ * Thanh điều hướng dọc. Desktop: cột rộng 280, thu gọn 68. Dưới 768 px (hoặc 1024, xem drawerBelow): ngăn kéo trái mở bằng SidebarTrigger.
  */
 function Sidebar({
   variant = "flush",
@@ -159,7 +165,7 @@ function Sidebar({
   "aria-label": ariaLabel = "Chính",
   ...props
 }: SidebarProps) {
-  const { state, isMobile, openMobile, setOpenMobile, sidebarId } = useSidebar()
+  const { state, isMobile, drawerBelow, openMobile, setOpenMobile, sidebarId } = useSidebar()
   const collapsed = collapsible === "icon" && state === "collapsed"
 
   if (isMobile) {
@@ -187,7 +193,8 @@ function Sidebar({
       data-state={collapsed ? "collapsed" : "expanded"}
       data-variant={variant}
       className={cn(
-        "sticky top-0 hidden max-h-svh shrink-0 self-stretch tablet:flex",
+        "sticky top-0 hidden max-h-svh shrink-0 self-stretch",
+        drawerBelow === "desktop" ? "desktop:flex" : "tablet:flex",
         "w-(--sidebar-width) transition-[width] duration-200 ease-out motion-reduce:transition-none",
         collapsed && "w-(--sidebar-width-icon)",
         variant === "floating" && "p-xs",

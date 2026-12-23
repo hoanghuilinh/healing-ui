@@ -29,7 +29,7 @@ export default function Page() {
           </Link>
         </p>
       </header>
-      <div className="flex w-full justify-center px-2xl pt-7xl tablet:px-3xl tablet:pt-10xl">
+      <main className="flex w-full justify-center px-2xl pt-7xl tablet:px-3xl tablet:pt-10xl">
         <AuthForm
           logoClassName="tablet:hidden"
           tabsType="track"
@@ -43,7 +43,7 @@ export default function Page() {
             Continue with SAML SSO
           </Link>
         </AuthForm>
-      </div>
+      </main>
     </div>
   )
 }
