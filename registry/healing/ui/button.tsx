@@ -15,6 +15,9 @@ import {
 
 const LABELS = { loading: "Loading..." }
 
+/** Chữ của nút: đệm 2 px mỗi bên (Figma: labelWrapper). Nút bị ép hẹp hơn chữ thì chữ có dấu ba chấm, icon vẫn đủ. */
+const LABEL = "min-w-0 overflow-x-clip px-xxs text-ellipsis"
+
 type ButtonSize = NonNullable<ButtonVariantProps["size"]>
 type ButtonHierarchy = NonNullable<ButtonVariantProps["hierarchy"]>
 /** Bốn hierarchy có tone="danger" trong Figma. */
@@ -81,7 +84,7 @@ function Button({
           <SpinnerGraphic size="inline" data-slot="button-icon" />
           <span
             id={labelId}
-            className={cn("px-xxs", !showLoadingText && "sr-only")}
+            className={showLoadingText ? LABEL : "sr-only"}
           >
             {loadingLabel ?? labels.loading}
           </span>
@@ -97,7 +100,7 @@ function Button({
               {iconLeading}
             </span>
           ) : null}
-          <span className="px-xxs">{children}</span>
+          <span className={LABEL}>{children}</span>
           {iconTrailing ? (
             <span
               data-slot="button-icon"

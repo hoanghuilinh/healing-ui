@@ -29,7 +29,10 @@ import {
 import { Textarea } from "@/registry/healing/ui/textarea"
 
 // Ô trả lời của nhân viên hỗ trợ (Figma Message action 9206:602532, type advanced): chọn tên người gửi, câu trả lời mẫu, đính kèm.
-// Enter xuống dòng, ⌘ Enter hoặc Ctrl Enter gửi. Khung hẹp thì Shortcuts, Attach chỉ còn icon.
+// Enter xuống dòng, ⌘ Enter hoặc Ctrl Enter gửi. Khung hẹp thì Shortcuts, Attach chỉ còn icon, hẹp nữa thì người gửi chỉ còn avatar.
+
+/** Khung hẹp: ẩn cả phần chữ của nút (vẫn là tên đọc), icon nằm giữa nút. */
+const ICON_ONLY = "@max-lg:[&>span:last-child]:sr-only"
 
 export type Reply = {
   from: string
@@ -139,7 +142,7 @@ export function TicketReply({
           ))}
         </Attachments>
       ) : null}
-      <div className="flex items-center gap-xs">
+      <div className="flex items-center gap-xs @max-lg:gap-xxs">
         <Menu>
           <MenuTrigger
             render={
@@ -154,12 +157,12 @@ export function TicketReply({
                   />
                 }
                 iconTrailing={<ChevronDownIcon />}
-                className="min-w-0"
+                className="me-auto min-w-0 shrink"
               />
             }
           >
             <span className="sr-only">Reply as </span>
-            <span className="truncate">{sender}</span>
+            <span className="@max-xs:sr-only">{sender}</span>
           </MenuTrigger>
           <MenuContent align="start">
             <MenuRadioGroup value={sender} onValueChange={setSender}>
@@ -172,7 +175,6 @@ export function TicketReply({
             </MenuRadioGroup>
           </MenuContent>
         </Menu>
-        <span className="flex-1" />
         <Menu>
           <MenuTrigger
             render={
@@ -180,10 +182,11 @@ export function TicketReply({
                 size="sm"
                 hierarchy="tertiary"
                 iconLeading={<BoltIcon />}
+                className={ICON_ONLY}
               />
             }
           >
-            <span className="@max-lg:sr-only">Shortcuts</span>
+            Shortcuts
           </MenuTrigger>
           <MenuContent align="end" className="w-80" finalFocus={inputRef}>
             <MenuGroup>
@@ -217,10 +220,16 @@ export function TicketReply({
           hierarchy="tertiary"
           iconLeading={<Paperclip2Icon />}
           onClick={() => fileRef.current?.click()}
+          className={ICON_ONLY}
         >
-          <span className="@max-lg:sr-only">Attach</span>
+          Attach
         </Button>
-        <Button size="sm" disabled={!ready} onClick={send} className="ms-xs">
+        <Button
+          size="sm"
+          disabled={!ready}
+          onClick={send}
+          className="@lg:ms-xs"
+        >
           Send
         </Button>
       </div>

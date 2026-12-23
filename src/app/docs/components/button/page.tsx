@@ -103,6 +103,10 @@ export default function ButtonPage() {
                   hiển thị.
                 </li>
                 <li>active chỉ là phản hồi khi nhấn; nút bật tắt dùng Toggle.</li>
+                <li>
+                  Nút hẹp hơn chữ (w-full trong khung hẹp, hoặc className=&quot;min-w-0 shrink&quot; trong một hàng)
+                  thì chữ có dấu ba chấm, icon vẫn đủ, tên đọc vẫn là cả câu. Nhãn nên ngắn, một đến ba chữ.
+                </li>
         </>
       }
       examples={
