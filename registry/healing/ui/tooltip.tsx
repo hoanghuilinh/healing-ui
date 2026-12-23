@@ -7,7 +7,7 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/registry/healing/lib/utils"
 import { Kbd } from "@/registry/healing/ui/kbd"
 
-// Tooltip theo Figma Tooltip 1052:489 (docs/mapping/tooltip.md, Claude tự duyệt theo CLAUDE.md A13 ngày 16/12/2026).
+// Tooltip theo Figma Tooltip 1052:489 (docs/mapping/tooltip.md).
 // Khung shadcn (Base UI Tooltip): Provider, Root, Trigger, Content (Portal + Positioner + Popup + Arrow).
 // Thêm theo Figma: variant (style neutral · stroke · overlay), arrow (boolean, cạnh theo side), description, shortcut.
 

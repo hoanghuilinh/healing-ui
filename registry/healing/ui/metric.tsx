@@ -12,8 +12,8 @@ import {
 import { LabelText } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 
-// Metric theo Figma Metric 19005:2682 và Metric trend 1563:260319 (docs/mapping/metric.md, Claude tự duyệt
-// theo CLAUDE.md A13 ngày 17/12/2026). Một số liệu đứng riêng, không khung: nhãn, giá trị, đơn vị, xu hướng,
+// Metric theo Figma Metric 19005:2682 và Metric trend 1563:260319 (docs/mapping/metric.md).
+// Một số liệu đứng riêng, không khung: nhãn, giá trị, đơn vị, xu hướng,
 // icon. Metric card, Metric item là Blocks (Card + Metric). Không có hành vi: không cần "use client".
 
 type Trend = "positive" | "negative" | "neutral"

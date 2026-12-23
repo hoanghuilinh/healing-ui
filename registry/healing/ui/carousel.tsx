@@ -14,13 +14,13 @@ import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 
 // Carousel theo Figma Carousel 17010:24574, Carousel image 1253:237, Pagination dot group 1111:38
-// (docs/mapping/carousel.md, Claude tự duyệt theo CLAUDE.md A13 ngày 17/12/2026).
+// (docs/mapping/carousel.md).
 // Khung shadcn (Carousel, CarouselContent, CarouselItem, CarouselPrevious, CarouselNext) nhưng không dùng Embla:
-// cuộn ngang bằng CSS scroll-snap (vuốt, cuộn bằng bàn di có sẵn), không thêm thư viện (A3).
+// cuộn ngang bằng CSS scroll-snap (vuốt, cuộn bằng bàn di có sẵn), không thêm thư viện.
 // Thêm theo Figma: CarouselIndicators (chấm hoặc vạch, có khung nổi trên ảnh), size md · lg.
 // A11y theo W3C APG Carousel: region aria-roledescription="carousel", slide là group aria-roledescription="slide"
 // tên "1 of 5"; nút Trước, Sau và chấm là nút có tên; ← → (dọc: ↑ ↓) khi focus trong carousel.
-// Thêm 17/12/2026: orientation="vertical" (như shadcn) và autoPlay theo APG Auto-rotating carousel: có nút
+// orientation="vertical" (như shadcn) và autoPlay theo APG Auto-rotating carousel: có nút
 // CarouselPlayPause, dừng khi rê chuột hoặc focus vào trong, aria-live="off" khi đang chạy, không tự chạy khi
 // người dùng bật giảm chuyển động (WCAG 2.2.2).
 

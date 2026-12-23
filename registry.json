@@ -602,7 +602,11 @@
       "title": "Number input",
       "description": "Ô nhập số có nút tăng giảm (Base UI NumberField): controls horizontal, vertical; size xs đến lg như Input; min, max, step, định dạng tiền tệ, phần trăm.",
       "dependencies": ["@base-ui/react", "@healing-icons/react"],
-      "registryDependencies": ["@healing/utils", "@healing/tokens"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/labels"
+      ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/number-input",
       "files": [
         {
@@ -13766,6 +13770,7 @@
         "@healing/button",
         "@healing/field",
         "@healing/featured-icon",
+        "@healing/file-type-icon",
         "@healing/input-group",
         "@healing/link",
         "@healing/payment-method-icon"
@@ -13795,6 +13800,7 @@
         "@healing/button",
         "@healing/field",
         "@healing/featured-icon",
+        "@healing/file-type-icon",
         "@healing/input-group",
         "@healing/link",
         "@healing/payment-method-icon"
@@ -13824,6 +13830,7 @@
         "@healing/button",
         "@healing/field",
         "@healing/featured-icon",
+        "@healing/file-type-icon",
         "@healing/input-group",
         "@healing/link",
         "@healing/payment-method-icon"
@@ -13853,6 +13860,7 @@
         "@healing/button",
         "@healing/field",
         "@healing/featured-icon",
+        "@healing/file-type-icon",
         "@healing/input-group",
         "@healing/link",
         "@healing/payment-method-icon"
@@ -13882,6 +13890,7 @@
         "@healing/button",
         "@healing/field",
         "@healing/featured-icon",
+        "@healing/file-type-icon",
         "@healing/input-group",
         "@healing/link",
         "@healing/payment-method-icon"
@@ -13911,6 +13920,7 @@
         "@healing/button",
         "@healing/field",
         "@healing/featured-icon",
+        "@healing/file-type-icon",
         "@healing/input-group",
         "@healing/link",
         "@healing/payment-method-icon"
@@ -13940,6 +13950,7 @@
         "@healing/button",
         "@healing/field",
         "@healing/featured-icon",
+        "@healing/file-type-icon",
         "@healing/input-group",
         "@healing/link",
         "@healing/payment-method-icon"

@@ -177,7 +177,6 @@ function FileQueue() {
           name="My Podcast - Episode 1.mp3"
           size="20 MB of 20 MB"
           status="complete"
-          statusText="Complete"
           onRemove={() => remove("one")}
         />
       ) : null}
@@ -188,7 +187,6 @@ function FileQueue() {
           size="16 MB of 20 MB"
           status="uploading"
           progress={80}
-          statusText="Uploading..."
           onRemove={() => remove("two")}
         />
       ) : null}

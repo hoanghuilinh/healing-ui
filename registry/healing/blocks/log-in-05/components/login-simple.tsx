@@ -211,7 +211,6 @@ export function LoginSimple({
                   name="password"
                   size="lg"
                   placeholder="••••••••"
-                  toggleLabel="Show password"
                   required
                 />
               </Field>

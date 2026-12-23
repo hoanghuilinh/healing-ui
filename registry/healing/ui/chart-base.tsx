@@ -1,10 +1,10 @@
 import * as React from "react"
 
-import { useLabels, useLocale } from "@/registry/healing/lib/labels"
+import { LabelText, useLabels, useLocale } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 
-// Phần chung của mọi biểu đồ: màu, chú thích, khung tooltip, bảng số liệu, mốc trục, chữ và cách viết số (docs/mapping/chart.md, Claude tự
-// duyệt theo A13 ngày 23/12/2026). Không cần Recharts và không có "use client": biểu đồ dựng bằng HTML, SVG lấy thẳng từ đây
+// Phần chung của mọi biểu đồ: màu, chú thích, khung tooltip, bảng số liệu, mốc trục, chữ và cách viết số (docs/mapping/chart.md).
+// Không cần Recharts và không có "use client": biểu đồ dựng bằng HTML, SVG lấy thẳng từ đây
 // nên vẽ được trong Server Component (useChartText là hook duy nhất, chỉ gọi trong biểu đồ chạy ở trình duyệt).
 // chart.tsx xuất lại đủ các tên này cho biểu đồ Recharts.
 
@@ -431,8 +431,16 @@ function ChartLegendList({
 /** Chú thích của thang màu: Less, các bậc màu, More. Trang trí, số liệu nằm ở bảng và tooltip. */
 function ChartScaleLegend({
   colors = CHART_SEQUENTIAL,
-  low = "Less",
-  high = "More",
+  low = (
+    <LabelText component="chart" name="less">
+      {CHART_LABELS.less}
+    </LabelText>
+  ),
+  high = (
+    <LabelText component="chart" name="more">
+      {CHART_LABELS.more}
+    </LabelText>
+  ),
   noData,
   className,
   ...props

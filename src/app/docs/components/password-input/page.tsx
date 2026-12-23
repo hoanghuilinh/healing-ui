@@ -17,17 +17,18 @@ const PROPS = [
   ["size", "xs · sm · md · lg: cao 32, 36, 40, 44 như Input", "md"],
   ["icon", "icon đầu ô (khoá)", ""],
   ["visible, onVisibleChange", "hiện chữ (điều khiển từ ngoài)", "false"],
-  ["toggleLabel", "tên nút mắt, giữ nguyên khi bật tắt", "\"Hiện mật khẩu\""],
+  ["toggleLabel", "tên nút mắt, giữ nguyên khi bật tắt", "\"Show password\""],
   ["autoComplete", "current-password (đăng nhập) · new-password (tạo mới)", "current-password"],
+  ["groupClassName", "class của khung ngoài (InputGroup); className là của ô nhập", ""],
   ["value, onValueChange, aria-invalid...", "mọi prop của InputGroupInput", ""],
 ] as const
 
 const PROPS_STRENGTH = [
   ["strength", "0 (chưa nhập) đến 4 (mạnh): số vạch sáng", ""],
-  ["rules", "danh sách { label, met }; bỏ trống thì không hiện", ""],
-  ["label", "chữ trước mức độ", "\"Độ mạnh mật khẩu:\""],
-  ["levelText", "chữ 5 mức", "Chưa nhập, Yếu, Trung bình, Khá, Mạnh"],
-  ["metText, notMetText", "chữ đọc thêm cho máy đọc sau mỗi điều kiện", "đạt, chưa đạt"],
+  ["rules", "danh sách { label, met, name? }; name là điều kiện có sẵn (length, uppercase, number, special) thì chữ đổi theo LabelsProvider; bỏ trống thì không hiện", ""],
+  ["label", "chữ trước mức độ", "\"Password strength:\""],
+  ["levelText", "chữ 5 mức", "Not set, Weak, Fair, Good, Strong"],
+  ["metText, notMetText", "chữ đọc thêm cho máy đọc sau mỗi điều kiện", "met, not met"],
 ] as const
 
 const PROPS_HELPERS = [
@@ -74,11 +75,11 @@ export default function PasswordInputPage() {
       composition={COMPOSITION}
       accessibility={
         <>
-          <li>Nút mắt là Icon button có aria-pressed, tên giữ nguyên (&quot;Hiện mật khẩu&quot;).</li>
+          <li>Nút mắt là Icon button có aria-pressed, tên giữ nguyên (&quot;Show password&quot;).</li>
           <li>Không chặn dán mật khẩu (WCAG 3.3.8); autoComplete current-password hoặc new-password để trình quản lý mật khẩu điền.</li>
           <li>Vạch đo là trang trí (aria-hidden); chữ mức độ và điều kiện nối vào ô bằng aria-describedby.</li>
           <li>Mức độ báo qua vùng aria-live polite sau khi ngừng gõ khoảng 1 giây, không đọc mỗi lần gõ.</li>
-          <li>Điều kiện đạt hay chưa đọc bằng chữ (&quot;đạt&quot;, &quot;chưa đạt&quot; ẩn cho máy đọc), không chỉ bằng icon và màu.</li>
+          <li>Điều kiện đạt hay chưa đọc bằng chữ (&quot;met&quot;, &quot;not met&quot; ẩn cho máy đọc), không chỉ bằng icon và màu.</li>
         </>
       }
       comparison={<ComparisonList current="password-input" items={COMPARE} />}
@@ -92,7 +93,7 @@ export default function PasswordInputPage() {
             <PasswordSignInDemo />
           </Section>
 
-          <Section level={3} id="strength" title="Các mức" note="strength 0 đến 4: Chưa nhập, Yếu, Trung bình, Khá, Mạnh; số vạch sáng là tín hiệu không chỉ màu.">
+          <Section level={3} id="strength" title="Các mức" note="strength 0 đến 4: Not set, Weak, Fair, Good, Strong; số vạch sáng là tín hiệu không chỉ màu.">
             <div className="grid max-w-80 gap-3xl">
               {LEVELS.map((level) => (
                 <PasswordStrength key={level} strength={level} />
@@ -103,7 +104,7 @@ export default function PasswordInputPage() {
           <Section level={3} id="size" title="Size" note="Như Input: xs, sm, md, lg.">
             <div className="flex max-w-80 flex-col gap-xl">
               {SIZES.map((size) => (
-                <PasswordInput key={size} size={size} aria-label={`Mật khẩu, cỡ ${size}`} defaultValue="healing-ui" />
+                <PasswordInput key={size} size={size} aria-label={`Password, size ${size}`} defaultValue="healing-ui" />
               ))}
             </div>
           </Section>

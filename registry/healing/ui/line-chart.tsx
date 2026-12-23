@@ -26,7 +26,7 @@ import {
   niceAxis,
 } from "@/registry/healing/ui/chart-base"
 
-// Line chart theo Figma 17050:7631 (docs/mapping/chart.md, Claude tự duyệt theo A13 ngày 22/12/2026).
+// Line chart theo Figma 17050:7631 (docs/mapping/chart.md).
 
 type LineChartProps = CartesianChartProps & {
   curve?: Curve

@@ -33,11 +33,11 @@ import { Tabs, TabsList, TabsTrigger } from "@/registry/healing/ui/tabs"
 // giữa trang (tiêu đề Text xl Semibold, mobile lg), nhóm cách 64 (mobile 32).
 // card-04 (careers-08): đầu trang trái, ô lọc "Location:" bên phải; mỗi nhóm có vạch trên, cách 48, cột chữ 320 và danh sách 768
 // cách 64; ảnh 1240 x 720 cuối section (mobile 240). Mobile bỏ vạch.
-// Ảnh là ô nền (bg-tertiary), thay bằng ảnh thật. Cờ quốc gia chưa có component (Flag còn Planned): Badge dùng GlobeIcon.
+// Ảnh là ô nền (bg-tertiary), thay bằng ảnh thật. Figma đặt cờ quốc gia trong Badge; code dùng GlobeIcon.
 // Bộ lọc chạy thật: Tabs, Select đổi danh sách hiện ra.
 // Figma: mô tả có dấu gạch ngang dài (code dùng dấu hai chấm); "Backend Beveloper" (code sửa "Backend Developer"); lương lúc
 // "80k" lúc "$80k" (code dùng "$80k - $100k"); tab "Software Engineering" khác phòng ban "Software Development" (code dùng
-// "Software Development"); xem FB-134.
+// "Software Development").
 
 export type CareersCardsType = "card-01" | "card-02" | "card-03" | "card-04"
 

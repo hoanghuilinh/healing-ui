@@ -13,7 +13,7 @@ import { SocialLogo } from "@/registry/healing/ui/social-button"
 // Block footer-14 (Figma Footer 1517:334473, type large-12): dải nền bg-secondary_alt đệm 48 (mobile 40): "Get notified when we
 // launch" Display sm Semibold, mô tả Text xl (mobile md) text-tertiary cách 16 (mobile 8), ô đăng ký rộng 400 phải.
 // Phần dưới như footer-08: logo, mô tả, huy hiệu "Join 2,000+ companies", 5 cột liên kết; hàng bản quyền và 5 mạng xã hội.
-// Figma desktop để mạng xã hội sát bản quyền (thiếu space-between, FB-109): code đặt mạng xã hội bên phải như các type khác.
+// Figma desktop để mạng xã hội sát bản quyền (thiếu space-between): code đặt mạng xã hội bên phải như các type khác.
 // theme brand: dải cùng nền bg-brand-section, kẻ dưới border-brand-alt; chữ on-brand; ẩn huy hiệu như Figma; ô nhập giữ nền trắng.
 
 type FooterColumn = { title: string; links: { label: string; href: string }[] }

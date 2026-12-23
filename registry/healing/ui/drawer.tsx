@@ -10,7 +10,7 @@ import { Button } from "@/registry/healing/ui/button"
 import { ButtonUtility } from "@/registry/healing/ui/button-utility"
 import { CloseButton } from "@/registry/healing/ui/close-button"
 
-// Figma: Drawer 17022:6965, Drawer header 13951:5846, Drawer footer 13951:5884 (docs/mapping/drawer.md, Claude tự duyệt theo A13).
+// Figma: Drawer 17022:6965, Drawer header 13951:5846, Drawer footer 13951:5884 (docs/mapping/drawer.md).
 // Hành vi: Base UI Drawer (Dialog có vuốt để đóng): khoá focus, Esc đóng, bấm nền đóng, trả focus về nút mở.
 // Hình: default dính cạnh, viền trong border-secondary_alt, shadow-xl; floating cách mép 8, bo 16.
 

@@ -151,7 +151,7 @@ export default function ToggleGroupPage() {
       figmaDiff={
         <>
           <li>type single · multiple là prop multiple (false · true).</li>
-          <li>Figma ghi single là radiogroup, mỗi nút role radio; code theo Base UI: role group, nút aria-pressed ở cả hai kiểu (như shadcn, WAI-ARIA toolbar). Đề xuất sửa mô tả Figma (FIGMA_FEEDBACK 65).</li>
+          <li>multiple và một lựa chọn cùng vai trò: role group, nút aria-pressed (như shadcn, WAI-ARIA toolbar). Cần luôn có một lựa chọn thì dùng Segmented control.</li>
           <li>orientation vertical, loopFocus là thêm của code.</li>
         </>
       }

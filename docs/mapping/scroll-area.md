@@ -19,7 +19,7 @@
 
 ## Khác (có lý do)
 
-- Thanh kéo utility-neutral-500 (hover 600) để đạt 3:1 theo [A11y] của chính set; Figma vẽ màu viền chưa đạt (FB-70).
+- Thanh kéo utility-neutral-500 (hover 600) để đạt 3:1 theo [A11y] của chính set; Figma đã đổi theo (FB-70, CS-330).
 - Base UI đặt rãnh absolute đè lên mép vùng cuộn; code chừa padding bằng bề dày rãnh khi có tràn để nội dung không bị đè.
 - orientation là prop của ScrollArea (vertical, horizontal, both) thay vì tự thêm ScrollBar như shadcn: ít phần phải nhớ.
 
@@ -27,4 +27,4 @@
 
 Claude tự duyệt theo A13. Trang so Figma và code (2 hàng, 6 rãnh): https://claude.ai/artifact/GReYsoVeP3pNt1GgNNMc8k
 - Sửa: rãnh đệm 8 hai đầu; viền trái vẽ phía trong (inset shadow) nên thanh kéo 4 px nằm đúng giữa rãnh. Vị trí, cỡ khớp từng px.
-- Lệch giữ: màu thanh kéo utility-neutral-500 (FB-70, tương phản 3:1).
+- Màu thanh kéo khớp từ CS-330 (FB-70).

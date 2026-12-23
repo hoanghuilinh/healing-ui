@@ -21,7 +21,7 @@ const LABELS = {
   toggle: "Show password",
   strength: "Password strength:",
   /** Chữ cho từng mức 0 đến 4. */
-  levels: ["Not entered", "Weak", "Fair", "Good", "Strong"] as readonly [string, string, string, string, string],
+  levels: ["Not set", "Weak", "Fair", "Good", "Strong"] as readonly [string, string, string, string, string],
   met: "met",
   notMet: "not met",
   /** Bốn điều kiện của getPasswordRules. */

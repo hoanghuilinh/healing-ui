@@ -63,7 +63,7 @@ import { TrashIcon } from "@healing-icons/react"
   Delete project
 </Button>`
 
-// Mục So sánh: theo dòng "Không dùng khi" trong description Figma và trang so sánh Button (Linh duyệt 13/12/2026).
+// Mục So sánh: theo dòng "Không dùng khi" trong description Figma và trang so sánh Button.
 const COMPARE: readonly ComparisonItem[] = [
   ["button", "thực hiện một hành động (lưu, gửi, tạo, mở)."],
   ["icon-button", "nút chỉ có icon, kể cả nút đóng lớp phủ (icon x); bắt buộc có tên đọc."],

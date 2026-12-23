@@ -18,8 +18,8 @@ import { SocialLogo } from "@/registry/healing/ui/social-button"
 // Thân bài (Figma Rich text, cột 672 giữa khung, đệm dưới 96, mobile 64): đoạn mở đầu Text xl (mobile md), vạch ngăn, tiêu đề mục,
 // ảnh vuông, trích dẫn căn giữa có avatar, khung nổi bật. Cuối bài: vạch border-secondary, đệm trên 24; hàng tag và nút Copy
 // link, chia sẻ X, Facebook, LinkedIn hai đầu (mobile xếp dọc cách 24).
-// Lệch Figma có lý do: dòng trên tiêu đề mobile Figma ghi "Published <ngày>", desktop ghi chủ đề; code giữ chủ đề cho cả hai
-// (FB-94). Ảnh là ô nền bg-tertiary.
+// Lệch Figma có lý do: dòng trên tiêu đề mobile Figma ghi "Published <ngày>", desktop ghi chủ đề; code giữ chủ đề cho cả hai.
+// Ảnh là ô nền bg-tertiary.
 
 type Author = { name: string; role: string; initials: string }
 

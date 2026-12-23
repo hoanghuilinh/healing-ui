@@ -27,10 +27,10 @@ import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 
 // Color picker theo Figma Color picker 12423:52680 (type solid-color), Color swatch, .Color swatch handle
-// (docs/mapping/color-picker.md, Claude tự duyệt theo CLAUDE.md A13 ngày 17/12/2026).
-// shadcn chưa có. Tự dựng, không thêm thư viện màu (A3): vùng màu (bão hoà × độ sáng), thanh hue, thanh độ trong,
+// (docs/mapping/color-picker.md).
+// shadcn chưa có. Tự dựng, không thêm thư viện màu: vùng màu (bão hoà × độ sáng), thanh hue, thanh độ trong,
 // ô mã HEX, nút hút màu (khi trình duyệt có EyeDropper), hàng màu đã lưu.
-// Định dạng ô nhập (Figma .Color inputs, thêm 17/12/2026): ô chọn HEX · RGB · HSL (thẻ select gốc, chạy tốt trong
+// Định dạng ô nhập (Figma .Color inputs): ô chọn HEX · RGB · HSL (thẻ select gốc, chạy tốt trong
 // popover của Color input), RGB, HSL là 3 ô số; giá trị phát ra vẫn luôn là mã hex.
 // Giá trị: chuỗi "#RRGGBB" (có độ trong thì "#RRGGBBAA"), chữ hoa.
 // A11y (Figma): vùng màu là slider 2 chiều có aria-valuetext "Saturation 60%, Brightness 80%" (← → bão hoà, ↑ ↓ độ sáng);

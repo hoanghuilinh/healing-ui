@@ -762,6 +762,13 @@ function EventCalendarRoot({
     )
   }
 
+  // Ô ngày rộng 64: "Tháng 10" của tiếng Việt xuống dòng, nên lấy dạng viết cùng ngày ("thg 10") khi tên tháng dài.
+  const monthTag = (d: Date) => {
+    const name = fmt.monthShort.format(d)
+    if (name.length <= 5) return name
+    const parts = fmt.date.formatToParts(d)
+    return parts.find((p) => p.type === "month")?.value ?? name
+  }
   const dateIcon = (d: Date, className?: string) => (
     <span
       aria-hidden
@@ -771,7 +778,7 @@ function EventCalendarRoot({
       )}
     >
       <span className="bg-secondary px-md pt-xs pb-xxs text-xs font-semibold text-quaternary uppercase">
-        {fmt.monthShort.format(d)}
+        {monthTag(d)}
       </span>
       <span className="px-md pt-xxs pb-xs text-lg font-bold text-brand-secondary">
         {d.getDate()}
@@ -810,7 +817,7 @@ function EventCalendarRoot({
             <div className="flex min-w-0 flex-wrap items-center gap-x-md gap-y-xxs">
               <h2
                 id={titleId}
-                className="text-lg font-semibold whitespace-nowrap text-primary"
+                className="text-lg font-semibold whitespace-nowrap text-primary first-letter:uppercase"
               >
                 {title}
               </h2>
@@ -825,7 +832,9 @@ function EventCalendarRoot({
                 </Badge>
               ) : null}
             </div>
-            <p className="truncate text-sm text-tertiary">{supporting}</p>
+            <p className="truncate text-sm text-tertiary first-letter:uppercase">
+              {supporting}
+            </p>
           </div>
         </div>
         <div className="flex items-center gap-xl desktop:order-none">
@@ -870,14 +879,14 @@ function EventCalendarRoot({
             <SegmentedControlItem
               key={v}
               value={v}
-              className="max-desktop:min-w-0"
+              className="max-desktop:min-w-min"
             >
               {labels[v]}
             </SegmentedControlItem>
           ))}
         </SegmentedControl>
         {onAddEvent || onSearch ? (
-          <div className="order-last flex w-full items-center gap-xl desktop:order-none desktop:w-auto">
+          <div className="order-last flex w-full items-center gap-xl desktop:order-none desktop:ms-auto desktop:w-auto">
             {onAddEvent ? (
               <Button size="sm" iconLeading={<PlusIcon />} onClick={onAddEvent}>
                 {labels.add}

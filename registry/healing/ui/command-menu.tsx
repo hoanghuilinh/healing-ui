@@ -119,7 +119,7 @@ type CommandMenuItemProps = AutocompletePrimitive.Item.Props & {
   shortcut?: React.ReactNode
 }
 
-/** Một lệnh: cách mép 8, cách nhau 4 (Figma đệm 2 trên dưới); bo 8, đệm 8 và 10, Text sm Medium; mọi dòng cao 36 (Kbd 24 thu lề âm 2; Figma dòng có phím tắt cao 40, FB-78). Mục đang trỏ nền bg-primary-hover. Bấm hoặc Enter chạy onClick. */
+/** Một lệnh: cách mép 8, cách nhau 4 (Figma đệm 2 trên dưới); bo 8, đệm 8 và 10, Text sm Medium; mọi dòng cao 36 (Kbd 24 thu lề âm 2; Figma dòng có phím tắt cao 40). Mục đang trỏ nền bg-primary-hover. Bấm hoặc Enter chạy onClick. */
 function CommandMenuItem({ className, icon, description, stacked, shortcut, children, ...props }: CommandMenuItemProps) {
   return (
     <AutocompletePrimitive.Item

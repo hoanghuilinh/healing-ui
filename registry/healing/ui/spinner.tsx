@@ -3,7 +3,7 @@ import * as React from "react"
 import { LabelText } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 
-// Spinner theo Figma 1192:610 (docs/mapping/spinner.md, Linh duyệt trang so sánh 13/12/2026).
+// Spinner theo Figma 1192:610 (docs/mapping/spinner.md).
 // Hình vẽ lại đúng hai Ellipse của Figma (rãnh và cung), không lấy từ bộ icon: đây là hình của component.
 // Kích thước, nét: vòng ngoài vừa khít khung (bán kính = (khung - nét) / 2, nét căn giữa như Figma).
 
@@ -36,7 +36,7 @@ const ARC: Record<Exclude<SpinnerVariant, "dot-circle">, number> = {
   "line-spinner": 60,
 }
 
-/** dot-circle (Figma, đọc 17/12/2026): vòng chấm là nét đứt 0,1, đầu tròn, khoảng 8 px ở md; [bán kính, nét] theo size. */
+/** dot-circle (Figma): vòng chấm là nét đứt 0,1, đầu tròn, khoảng 8 px ở md; [bán kính, nét] theo size. */
 const DOTS: Record<Exclude<SpinnerSize, "inline">, readonly [number, number]> = {
   sm: [14, 4],
   md: [21, 6],
@@ -116,7 +116,7 @@ function SpinnerGraphic({
         })()
       ) : (
         <>
-          {/* line-spinner không có rãnh (Figma còn lớp rãnh bg-primary, đã ẩn ở CS-044). */}
+          {/* line-spinner không có rãnh (lớp rãnh trong Figma đang ẩn). */}
           {variant === "line-simple" && (
             <circle
               cx={c}

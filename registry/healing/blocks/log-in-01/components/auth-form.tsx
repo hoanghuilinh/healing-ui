@@ -144,7 +144,6 @@ export function AuthForm({
                   name="password"
                   size="lg"
                   placeholder="••••••••"
-                  toggleLabel="Show password"
                   required
                 />
               </Field>
@@ -208,7 +207,6 @@ export function AuthForm({
                   size="lg"
                   placeholder="Create a password"
                   autoComplete="new-password"
-                  toggleLabel="Show password"
                   aria-describedby={`${id}-rules`}
                   value={newPassword}
                   onChange={(e) => setNewPassword(e.target.value)}
@@ -216,10 +214,7 @@ export function AuthForm({
                 />
                 {passwordRules === "length" ? (
                   <RequirementList id={`${id}-rules`} size="md">
-                    <RequirementItem
-                      status={longEnough ? "met" : "pending"}
-                      statusLabel={longEnough ? "met" : "not met"}
-                    >
+                    <RequirementItem status={longEnough ? "met" : "pending"}>
                       Must be at least 8 characters.
                     </RequirementItem>
                   </RequirementList>
@@ -231,10 +226,7 @@ export function AuthForm({
                   size="md"
                   className="gap-xl"
                 >
-                  <RequirementItem
-                    status={longEnough ? "met" : "pending"}
-                    statusLabel={longEnough ? "met" : "not met"}
-                  >
+                  <RequirementItem status={longEnough ? "met" : "pending"}>
                     Must be at least 8 characters.
                   </RequirementItem>
                 </RequirementList>

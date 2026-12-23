@@ -26,7 +26,7 @@ import { Link } from "@/registry/healing/ui/link"
 // (secondary, quay lại trang trước) và Go home cách chữ 48 (mobile 32), desktop cạnh nhau, mobile xếp dọc tràn rộng, nút chính trên.
 // variant icon (simple-03): Featured icon xl (mobile lg) cách tiêu đề 24 (mobile 16), sau lưng là lưới nền 768 ô 48 (mobile 480 ô
 // 32) màu border-secondary mờ dần ra ngoài, tâm lưới ở tâm icon. Figma mobile có thêm 3 Feature text mà desktop không có và cột chữ
-// mobile chỉ rộng 48 (FB-118): code theo desktop.
+// mobile chỉ rộng 48: code theo desktop.
 // variant cards (simple-04): subheading 404 error trên tiêu đề (cách 12); dưới nút cách 96 (mobile 64) là 3 thẻ nền bg-secondary
 // đệm 24 (mobile 20), icon 24 màu brand, cách 48 (mobile 32) là tên, mô tả (cách 8, mobile 4) và Link "Learn more" (cách 20,
 // mobile 16); desktop 3 cột cách 32, mobile xếp dọc cách 16.
@@ -34,7 +34,7 @@ import { Link } from "@/registry/healing/ui/link"
 // (Input lg cao 48 và nút xl secondary Search cách 16; mobile xếp dọc, cao 44) cách chữ 48 (mobile 32), nút cách ô tìm 48 (32).
 // variant list (simple-06): Badge modern có chấm cách tiêu đề 16, lưới nền như variant icon (tâm ở Badge); dưới nút cách 64
 // (mobile 32) là danh sách link rộng 512 có đường kẻ: mỗi dòng đệm dọc 20, Featured icon lg (mobile md, nằm trên), tên Text lg,
-// mô tả Text md, mũi tên 24 bên phải. Figma mobile thêm ô tìm mà desktop không có (FB-118): code theo desktop.
+// mô tả Text md, mũi tên 24 bên phải. Figma mobile thêm ô tìm mà desktop không có: code theo desktop.
 
 export type NotFoundCenterVariant = "icon" | "cards" | "search" | "list"
 

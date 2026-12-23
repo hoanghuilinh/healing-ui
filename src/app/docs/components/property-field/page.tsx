@@ -90,7 +90,7 @@ export default function PropertyFieldPage() {
       shadcnMap={PROPERTY_FIELD_SHADCN_MAP}
       shadcnDiff={
         <>
-          <li>shadcn không có. Tên theo Figma; bảng mapping lúc kiểm kê gộp vào Blocks Inline edit, nhưng có cấu trúc và API riêng (cột nhãn, ô giá trị là nút mở picker) nên thành component (A1b).</li>
+          <li>shadcn không có. Tên theo Figma; là component chứ không phải block vì có cấu trúc và API riêng (cột nhãn, ô giá trị là nút mở picker).</li>
         </>
       }
       figmaDiff={

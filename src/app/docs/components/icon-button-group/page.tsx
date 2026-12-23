@@ -216,7 +216,7 @@ export default function IconButtonGroupPage() {
                   Mục nhận hierarchy từ nhóm, không có size, tone riêng. Tối đa 3
                   mục: ghi trong docs, code không chặn.
                 </li>
-                <li>Tooltip chưa gắn sẵn: sẽ thêm khi có component Tooltip.</li>
+                <li>Mỗi mục có sẵn tooltip hiện accessibleLabel, như Icon button.</li>
         </>
       }
     />

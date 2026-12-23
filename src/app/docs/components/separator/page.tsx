@@ -142,7 +142,7 @@ export default function SeparatorPage() {
       shadcnMap={SEPARATOR_SHADCN_MAP}
       figmaDiff={
         <>
-          <li>Divider (set riêng trong Figma) là Separator có children; Figma giữ hai set tới khi Linh cho xoá Divider.</li>
+          <li>Divider (set riêng trong Figma) là Separator có children.</li>
           <li>Không có prop type của Divider: children quyết định (chữ, tiêu đề, Button, Icon button, Button group, Segmented control).</li>
           <li>Không có style dual-line: ghép bằng hai Separator quanh nội dung. background-fill là variant=&quot;band&quot;; solid-text-divider là band với align=&quot;start&quot;.</li>
           <li>Cỡ mẫu Figma (rộng 320, cao 20) không thành code: ngang w-full, dọc self-stretch.</li>

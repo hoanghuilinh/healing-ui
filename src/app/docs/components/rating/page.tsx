@@ -17,8 +17,8 @@ const RATING_PROPS = [
   ["tone", "default (sao fg-rating) · neutral (sao fg-primary)", "default"],
   ["showValue", "hiện điểm dạng chữ", "true"],
   ["count", "số lượt đánh giá, hiện \"(128)\"", ""],
-  ["label", "câu đọc thay mặc định \"Được đánh giá 4,5 trên 5, 128 lượt\"", ""],
-  ["locale", "định dạng số (Intl.NumberFormat)", "vi-VN"],
+  ["label", "câu đọc thay mặc định \"Rated 4.5 out of 5, 128 reviews\"", ""],
+  ["locale", "định dạng số (Intl.NumberFormat)", "theo LabelsProvider, rồi en-US"],
 ] as const
 
 const INPUT_PROPS = [
@@ -86,7 +86,7 @@ export default function RatingPage() {
       composition={COMPOSITION}
       accessibility={
         <>
-          <li>Rating: role=&quot;img&quot; với aria-label là câu đầy đủ (&quot;Được đánh giá 4,3 trên 5, 2.184 lượt&quot;); sao ẩn với trình đọc.</li>
+          <li>Rating: role=&quot;img&quot; với aria-label là câu đầy đủ (&quot;Rated 4.3 out of 5, 2,184 reviews&quot;); sao ẩn với trình đọc.</li>
           <li>RatingInput: role=&quot;radiogroup&quot;, mỗi sao là radio tên &quot;1 sao&quot;…; mũi tên đổi giá trị, Tab vào nhóm một lần; vòng focus quanh cả nhóm.</li>
           <li>Giá trị không chỉ báo bằng màu: sao đặc và rỗng khác nhau; invalid có aria-invalid, viền sao đỏ và dòng lỗi có chữ.</li>
           <li>Vùng bấm mỗi sao: md 24 px, lg 28 px (WCAG 2.5.8). sm 20 px chỉ dùng trong bảng dày trên desktop.</li>
@@ -107,25 +107,25 @@ export default function RatingPage() {
             <div className="flex flex-wrap items-center gap-3xl">
               <Rating value={4.5} type="compact" count={128} />
               <Rating value={4.5} type="compact" count={128} size="md" />
-              <Rating value={5} tone="neutral" size="md" showValue={false} label="Được đánh giá 5 trên 5" />
+              <Rating value={5} tone="neutral" size="md" showValue={false} label="Rated 5 out of 5" />
               <Rating value={4.5} type="compact" tone="neutral" />
             </div>
           </Section>
 
           <Section level={3} id="input" title="RatingInput" note="Figma Rating input: sao cách 4 px, vùng bấm mỗi sao là sao + 2 px mỗi bên; rê chuột xem trước mức; disabled mờ 50%; invalid viền sao rỗng border-error.">
             <div className="flex flex-col gap-lg">
-              <RatingInput aria-label="Chấm sản phẩm (md)" defaultValue={3} />
-              <RatingInput aria-label="Chấm sản phẩm (lg)" defaultValue={4} size="lg" />
-              <RatingInput aria-label="Chấm sản phẩm (đã khoá)" defaultValue={2} disabled />
-              <RatingInput aria-label="Chấm sản phẩm (lỗi)" invalid />
+              <RatingInput aria-label="Rate this product (md)" defaultValue={3} />
+              <RatingInput aria-label="Rate this product (lg)" defaultValue={4} size="lg" />
+              <RatingInput aria-label="Rate this product (disabled)" defaultValue={2} disabled />
+              <RatingInput aria-label="Rate this product (invalid)" invalid />
             </div>
           </Section>
 
           <Section level={3} id="scale" title="RatingScale" note="Figma Rating scale: ô viền border-primary bo 6 (xs), chữ Text Semibold text-secondary; chọn như Button primary (bg-brand-solid, viền gradient, bóng skeuomorphic); ô số cách 4 px, ô mặt cảm xúc cách 8 px; chữ hai đầu text-tertiary.">
             <div className="flex flex-col gap-3xl">
-              <RatingScale aria-label="Bạn có giới thiệu Healing UI cho đồng nghiệp?" labelStart="Không bao giờ" labelEnd="Chắc chắn có" defaultValue="8" />
-              <RatingScale aria-label="Mức độ đồng ý (sm)" size="sm" options={{ from: 1, to: 7 }} labelStart="Hoàn toàn không đồng ý" labelEnd="Hoàn toàn đồng ý" />
-              <RatingScale aria-label="Trải nghiệm hôm nay thế nào?" size="md" options="faces" showCaptions defaultValue="4" />
+              <RatingScale aria-label="How likely are you to recommend Healing UI to a colleague?" labelStart="Not at all likely" labelEnd="Extremely likely" defaultValue="8" />
+              <RatingScale aria-label="Agreement (sm)" size="sm" options={{ from: 1, to: 7 }} labelStart="Strongly disagree" labelEnd="Strongly agree" />
+              <RatingScale aria-label="How was your experience today?" size="md" options="faces" showCaptions defaultValue="4" />
             </div>
           </Section>
 
@@ -145,7 +145,7 @@ export default function RatingPage() {
       shadcnMap={RATING_SHADCN_MAP}
       shadcnDiff={
         <>
-          <li>shadcn không có Rating. API theo Ant Rate, MUI Rating nhưng tách hiển thị (Rating, role img) và nhập (RatingInput, role radiogroup) vì khác vai trò ARIA (luật A1b).</li>
+          <li>shadcn không có Rating. API theo Ant Rate, MUI Rating nhưng tách hiển thị (Rating, role img) và nhập (RatingInput, role radiogroup) vì khác vai trò ARIA.</li>
         </>
       }
       figmaDiff={

@@ -9,7 +9,7 @@ import { Badge } from "@/registry/healing/ui/badge"
 // nền alpha-white-30, viền trong alpha-white-30 (ring inset, Figma viền nằm trong), bo 16, đệm 24, làm mờ nền 24; chữ trắng căn giữa: số Display xl Semibold 60 (mobile 48),
 // nhãn Text lg Semibold cách 12, mô tả Text md cách 4.
 // Ảnh là ô nền bg-primary-solid (tối, để chữ trắng đủ tương phản như trên ảnh mẫu); thay bằng ảnh thật khi dùng.
-// Figma mobile có mô tả đầu dài hơn desktop; code dùng một nội dung (FB-96). Figma chỉ có theme default.
+// Figma mobile có mô tả đầu dài hơn desktop; code dùng một nội dung. Figma chỉ có theme default.
 
 type Metric = { value: string; label: string; description: string }
 

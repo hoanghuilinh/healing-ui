@@ -8,7 +8,7 @@ import { Button } from "@/registry/healing/ui/button"
 import { Field, FieldContent, FieldDescription, FieldError, FieldLabel } from "@/registry/healing/ui/field"
 import { List, ListItem, ListItemContent, ListItemDescription, ListItemMedia, ListItemTitle } from "@/registry/healing/ui/list"
 import { SectionHeader } from "@/registry/healing/ui/page-header"
-import { PasswordInput, PasswordStrength, getPasswordStrength, type PasswordRule } from "@/registry/healing/ui/password-input"
+import { PasswordInput, PasswordStrength, getPasswordRules, getPasswordStrength } from "@/registry/healing/ui/password-input"
 import { Switch } from "@/registry/healing/ui/switch"
 
 // Nội dung tab Security của block settings-01 (Figma Settings page type security): đổi mật khẩu (mật khẩu hiện tại, mới có
@@ -21,24 +21,12 @@ const SESSIONS = [
   { icon: <LaptopIcon />, title: "Windows PC · Sydney, Australia", detail: "Edge · Nov 2, 2026" },
 ]
 
-// Điều kiện như getPasswordRules nhưng chữ tiếng Anh cho block.
-function passwordRules(value: string): PasswordRule[] {
-  return [
-    { label: "At least 8 characters", met: value.length >= 8 },
-    { label: "One uppercase letter", met: /\p{Lu}/u.test(value) },
-    { label: "One number", met: /\d/.test(value) },
-    { label: "One special character", met: /[^\p{L}\d\s]/u.test(value) },
-  ]
-}
-
-const LEVELS = ["Not set", "Weak", "Fair", "Good", "Strong"] as const
-
 export function SecuritySettings() {
   const id = React.useId()
   const [next, setNext] = React.useState("")
   const [confirm, setConfirm] = React.useState("")
   const [sessions, setSessions] = React.useState(SESSIONS)
-  const rules = passwordRules(next)
+  const rules = getPasswordRules(next)
   const mismatch = confirm.length > 0 && confirm !== next
   const onSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     // Đổi mật khẩu, lưu cài đặt bảo mật của sản phẩm ở đây.
@@ -65,31 +53,22 @@ export function SecuritySettings() {
       <Row id="password" title="Password" description="Use at least 8 characters with a number and a symbol.">
         <Field>
           <FieldLabel>Current password</FieldLabel>
-          <PasswordInput name="currentPassword" autoComplete="current-password" toggleLabel="Show password" />
+          <PasswordInput name="currentPassword" autoComplete="current-password" />
         </Field>
         <Field>
           <FieldLabel>New password</FieldLabel>
           <PasswordInput
             name="newPassword"
             autoComplete="new-password"
-            toggleLabel="Show password"
             value={next}
             onChange={(event) => setNext(event.target.value)}
             aria-describedby={`${id}-strength`}
           />
         </Field>
-        <PasswordStrength
-          id={`${id}-strength`}
-          strength={getPasswordStrength(next, rules)}
-          rules={rules}
-          label="Password strength:"
-          levelText={LEVELS}
-          metText="met"
-          notMetText="not met"
-        />
+        <PasswordStrength id={`${id}-strength`} strength={getPasswordStrength(next, rules)} rules={rules} />
         <Field invalid={mismatch}>
           <FieldLabel>Confirm new password</FieldLabel>
-          <PasswordInput name="confirmPassword" autoComplete="new-password" toggleLabel="Show password" value={confirm} onChange={(event) => setConfirm(event.target.value)} />
+          <PasswordInput name="confirmPassword" autoComplete="new-password" value={confirm} onChange={(event) => setConfirm(event.target.value)} />
           <FieldError match={mismatch}>Passwords don’t match.</FieldError>
         </Field>
       </Row>

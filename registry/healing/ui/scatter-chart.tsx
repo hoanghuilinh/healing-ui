@@ -12,7 +12,7 @@ import {
 } from "@/registry/healing/ui/chart-base"
 import { ChartMarks } from "@/registry/healing/ui/chart-marks"
 
-// Scatter chart theo Figma 17064:3378 (docs/mapping/chart.md, Claude tự duyệt theo A13 ngày 23/12/2026).
+// Scatter chart theo Figma 17064:3378 (docs/mapping/chart.md).
 // Điểm là HTML đặt theo phần trăm nên điểm luôn tròn, chữ không co; không cần Recharts, chạy được trong Server Component.
 // Số đo khung giống các biểu đồ có trục khác (cartesian-frame).
 

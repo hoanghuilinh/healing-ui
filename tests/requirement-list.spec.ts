@@ -14,7 +14,7 @@ test("Requirement list: số đo Figma, đổi trạng thái khi gõ, failed sau
     })
   expect(await geo(sm)).toEqual({ h: 16, gap: 4, icon: 16, iconGap: 4 })
   expect(await geo(md)).toEqual({ h: 20, gap: 6, icon: 16, iconGap: 6 })
-  await expect(sm.locator("li").first()).toContainText("đã đạt")
+  await expect(sm.locator("li").first()).toContainText("met")
 
   const input = page.locator("input[autocomplete=new-password]")
   const rules = page.locator("#" + (await input.getAttribute("aria-describedby")))

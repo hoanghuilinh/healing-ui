@@ -40,7 +40,7 @@ function LabelsProvider({ locale, labels, children }: LabelsProviderProps) {
 
 /**
  * Chữ có sẵn của một component. defaults: chữ tiếng Anh khai báo trong component; own: prop labels của nó (nếu có).
- * Tên component trùng tên file, để bộ chữ và pnpm check:rules tìm được.
+ * Tên component trùng tên file, để bộ chữ tìm được.
  */
 function useLabels<T extends object>(
   component: string,

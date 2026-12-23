@@ -8,10 +8,10 @@ test("meter: role, aria-valuetext có vùng, khung 202 / 266 / 332", async ({ pa
   await page.waitForLoadState("networkidle")
   const zones = page.locator("section[aria-labelledby=zones]").getByRole("meter")
   await expect(zones).toHaveCount(3)
-  await expect(zones.nth(0)).toHaveAttribute("aria-valuetext", /Kém$/)
-  await expect(zones.nth(1)).toHaveAttribute("aria-valuetext", /Trung bình$/)
-  await expect(zones.nth(2)).toHaveAttribute("aria-valuetext", "82%, Tốt")
-  await expect(zones.nth(2)).toHaveAccessibleName("Sức khoẻ")
+  await expect(zones.nth(0)).toHaveAttribute("aria-valuetext", /Poor$/)
+  await expect(zones.nth(1)).toHaveAttribute("aria-valuetext", /Fair$/)
+  await expect(zones.nth(2)).toHaveAttribute("aria-valuetext", "82%, Good")
+  await expect(zones.nth(2)).toHaveAccessibleName("Health")
   const sizes = page.locator("section[aria-labelledby=size]").getByRole("meter")
   const w = await sizes.evaluateAll((els) => els.map((e) => [e.getBoundingClientRect().width, e.getBoundingClientRect().height]))
   expect(w).toEqual([
@@ -22,7 +22,7 @@ test("meter: role, aria-valuetext có vùng, khung 202 / 266 / 332", async ({ pa
   const sw = await sizes.evaluateAll((els) => els.map((e) => e.querySelector("path")?.getAttribute("stroke-width")))
   expect(sw).toEqual(["12", "16", "20"])
   const custom = page.locator("section[aria-labelledby=custom]").getByRole("meter").first()
-  await expect(custom).toHaveAttribute("aria-valuetext", "720, Tốt")
+  await expect(custom).toHaveAttribute("aria-valuetext", "720, Good")
   await expect(custom).toHaveAttribute("aria-valuemax", "850")
 })
 

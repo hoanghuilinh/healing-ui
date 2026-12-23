@@ -111,8 +111,8 @@ export default function StatusBadgePage() {
                 </li>
                 <li>
                   Figma không có text property cho chữ (một property dùng chung giá
-                  trị mặc định cho cả 18 biến thể, sẽ làm mất tên từng trạng thái;
-                  FB-33): trong Figma đổi chữ bằng cách sửa thẳng lớp chữ của
+                  trị mặc định cho cả 18 biến thể, sẽ làm mất tên từng trạng
+                  thái): trong Figma đổi chữ bằng cách sửa thẳng lớp chữ của
                   instance. Code dùng <code>children</code>.
                 </li>
         </>

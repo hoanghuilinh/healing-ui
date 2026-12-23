@@ -39,7 +39,7 @@ const PROPS_DROPDOWN = [
   ["value", "giá trị đã chọn: hiện Semibold màu brand, chip chuyển trạng thái chọn", ""],
   ["count", "số giá trị đã chọn (Badge strong brand sm), khi chọn nhiều", ""],
   ["selected", "ép trạng thái chọn khi không có value, count", "theo value, count"],
-  ["onClear, clearLabel", "có hàm và đang chọn: nút xoá thay mũi tên; tên đọc nút xoá", "\"Xoá bộ lọc\""],
+  ["onClear, clearLabel", "có hàm và đang chọn: nút xoá thay mũi tên; tên đọc nút xoá", "\"Clear filter\""],
   ["size, icon, disabled", "như Chip", "xs"],
   ["wrapperClassName", "lớp của khung bọc chip và nút xoá", ""],
 ] as const

@@ -17,8 +17,8 @@ import { useLabels, useLocale } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 import { RIM, RIM_GRADIENT } from "@/registry/healing/ui/button-variants"
 
-// Rating theo Figma Rating 16521:35559 và Rating input 17170:2761 (docs/mapping/rating.md, Claude tự duyệt
-// theo CLAUDE.md A13 ngày 17/12/2026). Rating chỉ hiển thị (role img, giá trị lẻ); RatingInput cho người
+// Rating theo Figma Rating 16521:35559 và Rating input 17170:2761 (docs/mapping/rating.md).
+// Rating chỉ hiển thị (role img, giá trị lẻ); RatingInput cho người
 // dùng chấm (Base UI RadioGroup: role radiogroup, mỗi sao là radio, mũi tên đổi giá trị). Rating field
 // là Field + RatingInput (ví dụ trong docs). RatingScale (Figma Rating scale 17170:1086, .Rating scale item
 // 17169:1026): thang chọn một mức (NPS 0 đến 10, Likert, mặt cảm xúc), cũng là Base UI RadioGroup.

@@ -8,7 +8,7 @@ import { SocialLogo } from "@/registry/healing/ui/social-button"
 // Block footer-09 (Figma Footer 1517:334473, type large-07): đệm trên 64 dưới 48 (mobile 48, 48), hai khối cách 64 (mobile 48).
 // Trái: logo, cách 32 (mobile 24) là mô tả Text md text-tertiary rộng 320, cách 32 là hàng 6 liên kết; phải: cột "Get the app"
 // rộng 135 (hai nút tải app như footer-07; mobile thành khối riêng dưới liên kết, hai nút một hàng).
-// Hàng dưới kẻ trên, đệm trên 32: bản quyền trái, 5 mạng xã hội phải (mobile mạng xã hội trên, cách 24); bỏ AngelList, Layers (FB-107).
+// Hàng dưới kẻ trên, đệm trên 32: bản quyền trái, 5 mạng xã hội phải (mobile mạng xã hội trên, cách 24); bỏ AngelList, Layers.
 // theme brand: nền bg-brand-section, chữ on-brand, kẻ border-brand-alt (vẽ bằng bóng inset như nét trong của Figma).
 
 type FooterLink = { label: string; href: string }

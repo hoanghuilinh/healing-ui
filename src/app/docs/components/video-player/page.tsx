@@ -10,11 +10,11 @@ export const metadata: Metadata = { title: "Video player" }
 
 const PROPS = [
   ["label", "tên nhóm điều khiển (bắt buộc), ví dụ tiêu đề video", ""],
-  ["size", "sm 320 (phát, âm lượng, toàn màn hình) · md 560 (thêm thời gian, thanh tiến độ) · lg 720 (thêm thanh âm lượng, tốc độ, AirPlay); 16:9, co theo khung cha", "md"],
+  ["size", "sm 320 (phát, âm lượng, toàn màn hình) · md 560 (thêm thời gian, thanh tiến độ) · lg 720 (thêm thanh âm lượng, tốc độ, AirPlay); 16:9, co theo khung cha; khung hẹp thì ẩn thanh âm lượng, rồi giờ còn lại", "md"],
   ["showOverlayAction", "nút phát 64 giữa khung khi đang dừng", "true"],
   ["showActionsBar", "thanh điều khiển dưới; đang phát thì ẩn tới khi rê chuột hoặc focus", "true"],
   ["children", "thẻ track (captions, subtitles): có thì hiện nút CC", ""],
-  ["labels", "tên đọc các nút (play, pause, mute, seek, speed, fullscreen…) cho bản dịch", "tiếng Anh"],
+  ["labels", "tên đọc các nút (play, pause, mute, seek, speed, fullscreen…) cho riêng video này", "theo LabelsProvider, rồi tiếng Anh"],
   ["src, poster, preload, muted…", "thuộc tính của thẻ video (trừ controls)", ""],
 ] as const
 const PARTS = [

@@ -9,7 +9,7 @@ import {
 // Block press-01 (Figma Press mentions section 1345:564): đệm trên dưới 96 (mobile 64), khung 1280 lề 20 (mobile 16).
 // Câu dẫn Text md Medium giữa, cách dải logo 32. Logo cao 32, desktop xếp giữa cách ngang 32, xuống dòng cách 24;
 // mobile xếp dọc giữa cách 16.
-// Figma dùng Press logo là logo báo thật (nhãn hiệu); code dùng logo công ty mẫu của social-proof-01 (FB-130), một màu như Press logo:
+// Figma dùng Press logo là logo báo thật (nhãn hiệu); code dùng logo công ty mẫu của social-proof-01, một màu như Press logo:
 // theme default fg-secondary; theme brand nền bg-brand-section, câu dẫn text-tertiary-on-brand, logo fg-white mờ 84%.
 
 type PressMentionsSectionProps = React.ComponentProps<"section"> & {

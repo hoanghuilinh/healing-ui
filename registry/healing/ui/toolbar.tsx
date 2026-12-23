@@ -11,7 +11,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/registry/healing/ui/t
 // Figma: Rich text editor toolbar (9291:557668: khe 2, nút Rich text editor icon 32 bo radius-sm, đường chia 12),
 // Rich text editor floating toolbar (9291:557669: thẻ bo radius-xl, bg-primary, viền border-secondary, shadow-lg, đệm 6).
 // Base UI Toolbar (APG Toolbar: một điểm Tab, phím mũi tên đi giữa các nút). shadcn không có.
-// Bảng ánh xạ: docs/mapping/toolbar.md, Claude tự duyệt theo A13.
+// Bảng ánh xạ: docs/mapping/toolbar.md.
 
 type ToolbarVariant = "plain" | "floating"
 

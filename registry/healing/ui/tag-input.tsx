@@ -8,11 +8,11 @@ import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 import { Tag, type TagSize } from "@/registry/healing/ui/tag"
 
-// Tag input theo Figma Tag input 16820:2661, layout single-line (docs/mapping/tag-input.md, Claude tự duyệt
-// theo CLAUDE.md A13 ngày 17/12/2026). Ô nhập nhiều giá trị tự do thành thẻ: Enter hoặc dấu phẩy để thêm,
+// Tag input theo Figma Tag input 16820:2661, layout single-line (docs/mapping/tag-input.md).
+// Ô nhập nhiều giá trị tự do thành thẻ: Enter hoặc dấu phẩy để thêm,
 // dán danh sách, Backspace ở ô trống xoá thẻ cuối, mũi tên trái phải đi qua nút xoá của các thẻ; thêm, xoá
 // báo bằng aria-live. Chọn từ danh sách cố định thì dùng Combobox multiple.
-// layout multi-line (thêm 17/12/2026): ô cao tối thiểu 112, 128 (size sm, md), đệm 12, thẻ chảy từ trên xuống,
+// layout multi-line: ô cao tối thiểu 112, 128 (size sm, md), đệm 12, thẻ chảy từ trên xuống,
 // trailing ở góc trên phải, kéo giãn theo chiều dọc (góc kéo của trình duyệt); bộ đếm đặt bằng FieldDescription aside.
 
 const LABELS = {

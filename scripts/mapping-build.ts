@@ -2,8 +2,11 @@
 // Bảng mapping quyết tên (CLAUDE.md A1): sidebar, trang Components và search đọc file sinh ra này.
 // Chạy: pnpm mapping:build. CI chạy lại và dừng nếu file sinh ra lệch bảng.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs"
+import { TEMPLATE_SECTIONS } from "../src/lib/template-sections.ts"
+import { PACKS, readDefaults, readPack } from "./lib/labels.ts"
 
 const SECTIONS_OUT = "src/lib/generated/doc-sections.ts"
+const LABELS_OUT = "src/lib/generated/labels.ts"
 
 const SRC = "docs/mapping/component-mapping.md"
 const OUT = "src/lib/generated/components.ts"
@@ -255,10 +258,8 @@ console.log(
 )
 
 // Tiêu đề mục trong trang component, cho search (gõ "accessibility" ra mục Accessibility của từng trang).
-// Mục cố định lấy từ TEMPLATE_SECTIONS trong ComponentDoc.tsx; mục demo lấy từ <Section id="…" title="…">.
-const tpl = readFileSync("src/components/ComponentDoc.tsx", "utf8")
-const tplBlock = tpl.slice(tpl.indexOf("TEMPLATE_SECTIONS = {"), tpl.indexOf("} as const", tpl.indexOf("TEMPLATE_SECTIONS = {")))
-const TEMPLATE = [...tplBlock.matchAll(/^\s+"?([a-z-]+)"?: "([^"]+)",/gm)].map((m) => ({ id: m[1], title: m[2] }))
+// Mục cố định lấy từ TEMPLATE_SECTIONS; mục demo lấy từ <Section id="…" title="…">.
+const TEMPLATE = Object.entries(TEMPLATE_SECTIONS).map(([id, title]) => ({ id, title }))
 const OPTIONAL: Record<string, string> = {
   composition: "composition",
   comparison: "comparison",
@@ -291,3 +292,26 @@ export const DOC_SECTIONS: readonly DocSection[] = ${JSON.stringify(sections, nu
 `
 )
 console.log(`mapping-build: ${sections.length} mục trong trang -> ${SECTIONS_OUT}`)
+
+// Bảng chữ có sẵn của từng component (mục "Chữ có sẵn" ở trang component, trang Language): đọc thẳng từ code nên không lệch.
+const vi = readPack(".", PACKS.vi)
+const ja = readPack(".", PACKS.ja)
+const labels: Record<string, string[][]> = {}
+for (const [key, { text }] of [...readDefaults(".")].sort(([a], [b]) => a.split(".")[0].localeCompare(b.split(".")[0], "en"))) {
+  const [component, ...name] = key.split(".")
+  ;(labels[component] ??= []).push([name.join("."), text, vi.get(key)?.text ?? "", ja.get(key)?.text ?? ""])
+}
+writeFileSync(
+  LABELS_OUT,
+  `// File sinh ra bởi scripts/mapping-build.ts từ LABELS trong registry/healing/ui và labels-vi.ts, labels-ja.ts. Không sửa tay.
+
+/** Khoá, tiếng Anh (mặc định), tiếng Việt, tiếng Nhật. {tên}: giá trị ghép vào lúc chạy. */
+export type LabelRow = readonly [key: string, en: string, vi: string, ja: string]
+
+export const COMPONENT_LABELS: Readonly<Record<string, readonly LabelRow[]>> = {
+${Object.entries(labels)
+  .map(([component, rows]) => `  ${JSON.stringify(component)}: [\n${rows.map((r) => `    ${JSON.stringify(r)},\n`).join("")}  ],\n`)
+  .join("")}}
+`
+)
+console.log(`mapping-build: ${Object.values(labels).flat().length} chữ của ${Object.keys(labels).length} component -> ${LABELS_OUT}`)

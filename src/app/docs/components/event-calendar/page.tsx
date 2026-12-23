@@ -42,7 +42,11 @@ const ROOT = [
   ["onAddEvent", "có thì hiện nút Add event", ""],
   ["onSearch", "có thì hiện nút tìm", ""],
   ["today", "ngày coi là hôm nay (demo, test)", "new Date()"],
-  ["locale", "định dạng tên tháng, thứ, giờ (Intl)", "en-US"],
+  [
+    "locale",
+    "định dạng tên tháng, thứ, giờ (Intl)",
+    "theo LabelsProvider, rồi en-US",
+  ],
   [
     "now",
     "giờ của vạch giờ hiện tại ở week, day (demo, test)",

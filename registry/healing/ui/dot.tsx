@@ -3,7 +3,7 @@ import { cva, type VariantProps } from "class-variance-authority"
 
 import { cn } from "@/registry/healing/lib/utils"
 
-// Một Dot cho cả hai component Figma (docs/mapping/dot.md, phương án A, Linh duyệt 12/12/2026):
+// Một Dot cho cả hai component Figma (docs/mapping/dot.md):
 // Dot công khai (17189:48207: size, color, showRing) và .Dot base (1046:12310: style solid, outline, highlighted).
 // Chấm vẽ trên ::before; khung (8, 10, 12 như .Dot) do component cha thêm bằng padding, ví dụ className="p-px".
 const dotVariants = cva(

@@ -12,7 +12,7 @@ const GROUPS = DOCS_NAV.filter((group) =>
   ["Components", "Charts", "AI Elements"].includes(group.title)
 )
 
-// Cùng cụm, cùng thứ tự với sidebar (lấy từ bảng mapping, pnpm mapping:build). Component chưa có trang ghi "Coming soon".
+// Cùng cụm, cùng thứ tự với sidebar (sinh bằng pnpm mapping:build). Component chưa có trang ghi "Coming soon".
 export default function ComponentsPage() {
   return (
     <div className="flex flex-col gap-6xl py-7xl">

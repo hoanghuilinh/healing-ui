@@ -231,6 +231,19 @@ Kinh nghiệm rút ra khi làm Healing UI (Figma sang code), để phiên sau kh
 - **Import được chưa phải là dùng được (22/12/2026).** Smoke chỉ import 41 component chưa có mẫu, build vẫn xanh trong khi `RichTextEditor`, `Calendar`, `DatePicker`, biểu đồ làm hỏng `next build` ở dự án Next mới (Cache Components bật sẵn, cấm `Math.random()`, `new Date()` lúc dựng trang tĩnh). Component mới phải có mẫu render trong `SAMPLES` cùng PR. Tìm thủ phạm bằng `next build --debug-prerender`.
 - **Test tooltip khi vừa đổi nút (22/12/2026).** Tooltip cũ còn mờ dần nên có hai `role=tooltip` cùng lúc, máy CI chậm mới lộ: tìm bằng `[role="tooltip"][data-open]`.
 
+## 23/12/2026: một ngôn ngữ mặc định, đọc mã như người dùng
+
+- **Đọc JSON đã build như người cài.** `public/r/<tên>.json` cho thấy 213 dòng ghi chú nội bộ ("Claude tự duyệt…", "FB-62") đi theo component về dự án người dùng, và 14 câu như vậy trên trang docs công khai. Không test nào hỏi tới. Nay `check:rules` chặn.
+- **Xem bằng ngôn ngữ thứ hai, thứ ba.** Tiếng Anh, tiếng Việt, tiếng Nhật dài ngắn khác nhau nên lộ lỗi bố cục mà một thứ tiếng che mất: chữ lấn lề Segmented control, tháng dài bị cắt, nút Video player chồng nhau.
+- **`flex-1` trong khung `w-fit` chia đều tổng bề rộng**, nên mục có chữ dài nhất vẫn tràn vào lề. Muốn mọi mục rộng bằng mục dài nhất: `inline-grid grid-flow-col auto-cols-[1fr]`.
+- **Đo bề rộng bằng dữ liệu dài nhất** ("September 2026", số bảy chữ số), không bằng mẫu trong Figma.
+- **Đổi giá trị mặc định thì lấy danh sách mặc định cũ từ main**, rồi tìm từng giá trị trong docs, demo, mapping, test. Prop bỏ mặc định mà quên `?? labels.x` thì rơi về mặc định của component con: nút X của Notification mất chữ "notification", test cũ bắt được.
+- **Thư viện nền cũng tự viết chữ.** Base UI ghi sẵn "Increase", "Decrease", "Number field", "start range", "end range". Tìm bằng cách so HTML của hai bản ngôn ngữ: chữ nào giống nhau mà không có trong nội dung mẫu là chữ chưa dịch.
+- **`Math.sin`, `Math.cos` cho số lẻ khác nhau giữa Node và trình duyệt**: làm tròn trước khi đưa vào thuộc tính SVG hoặc style, không thì hydrate lệch.
+- **Chứng minh test mới bằng cách đặt lại mã cũ một lần**: cả ba test bố cục đỏ đúng chỗ rồi mới giữ.
+- **File mà test hoặc script Node nạp không được kéo theo `next/link`** (kể cả gián tiếp): tách hằng số ra file riêng (`src/lib/template-sections.ts`).
+- **Một tiến trình cho cả loạt tệp.** Vòng lặp gọi `npx prettier` 300 lần mất vài phút và ghi đè lên tệp đang sửa; gọi API của prettier trong một script mất 12 giây.
+
 ## 23/12/2026: block ứng dụng, soát Figma cả set
 
 - **Nhìn cả set, không chỉ biến thể đang sửa.** Ba lỗi cũ chỉ lộ khi chụp cả set: icon lg của Featured icon lệch 3 px, Sidebar kiểu flush vẽ như floating, nhãn menu không khớp icon. Sửa xong một biến thể thì chụp cả set rồi mới ghi nhật ký.

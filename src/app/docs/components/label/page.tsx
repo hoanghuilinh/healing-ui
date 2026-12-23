@@ -206,7 +206,7 @@ export default function LabelPage() {
           <li>Không có prop invalid: dấu * đổi màu khi Label nằm trong Field đang lỗi (data-invalid).</li>
           <li>Không có prop state: khoá đọc từ control đứng trước hoặc Field bị khoá.</li>
           <li>Không có prop wrap: nhãn chiếm hết hàng khi khung cha cho nó giãn (className=&quot;flex-1&quot;).</li>
-          <li>showHelpIcon, showLink không có: Help icon và Link đặt cạnh Label (làm cùng Field, Tooltip, Link).</li>
+          <li>showHelpIcon, showLink không có: Help icon và Link đặt cạnh Label (xem Tooltip, mục Help icon).</li>
           <li>Tên: Figma .Label (base nội bộ), code phát hành Label.</li>
         </>
       }

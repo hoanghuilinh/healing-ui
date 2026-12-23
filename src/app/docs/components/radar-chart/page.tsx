@@ -8,7 +8,7 @@ import {
 import { ComparisonList } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
-import { chartCompare, LABEL_ROW, TEXT_ROWS } from "@/lib/chart-docs"
+import { chartCompare, LABEL_ROW, SERVER_TEXT_ROWS } from "@/lib/chart-docs"
 import { CHART_PREBUILT_SHADCN_MAP } from "@/lib/shadcn-map"
 
 export const metadata: Metadata = { title: "Radar chart" }
@@ -21,7 +21,7 @@ const PROPS = [
     "",
   ],
   ["config", "mỗi khoá một đối tượng, tối đa 3 (bắt buộc)", ""],
-  ...TEXT_ROWS,
+  ...SERVER_TEXT_ROWS,
   ["max", "giá trị ở vòng ngoài cùng", "số tròn trên số lớn nhất"],
   [
     "showLegend · legendPosition",

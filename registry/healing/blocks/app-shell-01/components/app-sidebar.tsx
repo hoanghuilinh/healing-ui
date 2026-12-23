@@ -66,7 +66,7 @@ export function AppSidebar({ current }: { current: string }) {
     accountRef.current?.focus()
   }
   return (
-    <Sidebar aria-label="Main" collapsible="none">
+    <Sidebar collapsible="none">
       <SidebarHeader>
         <a href="#home" className="flex items-center gap-sm rounded-sm outline-none focus-visible:shadow-focus-ring">
           {/* Logo sản phẩm: thay khối này bằng logo thật (Figma Logo md). */}

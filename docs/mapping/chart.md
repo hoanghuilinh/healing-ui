@@ -61,7 +61,7 @@ Recharts chỉ dùng ở area, line, bar, combo, donut, histogram, waterfall, bo
 | showPattern | `pattern` | Sọc 45° ở chuỗi thứ hai, tư |
 | breakpoint desktop, mobile | theo bề rộng khung (480) | Cao 262 và 222 (vùng vẽ 240, 200); hẹp thì trục X chỉ đầu và cuối |
 | (không có) | `label` | Bắt buộc: tên đọc của biểu đồ và tên của bảng số liệu ẩn |
-| (không có) | `locale`, `labels` | Cách viết số, ngày và mọi chữ có sẵn; bộ chữ tiếng Việt, tiếng Nhật ở `chart-labels` |
+| (không có) | `locale`, `labels` | Cách viết số, ngày và mọi chữ có sẵn. Biểu đồ client theo LabelsProvider (nhóm `chart`); biểu đồ chạy được ở server thì truyền thẳng, bộ chữ tiếng Việt, tiếng Nhật ở `chart-labels` |
 
 ## Màu
 

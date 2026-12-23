@@ -44,6 +44,11 @@ const PROPS = [
     "number: số đếm; trên 99 ghi 99+; có count thì không hiện dot",
     "không có",
   ],
+  [
+    "tooltip",
+    "true: hiện accessibleLabel khi rê chuột, focus · chuỗi: hiện chữ đó · false: tắt, khi đã bọc Tooltip riêng",
+    "true",
+  ],
   ["loading", "boolean: spinner thay icon, chặn bấm, vẫn giữ focus", "false"],
   ["disabled", "boolean", "false"],
 ] as const
@@ -80,7 +85,7 @@ export default function IconButtonPage() {
                   với trình đọc màn hình: ghi nghĩa vào tên (Notifications, 3 unread).
                 </li>
                 <li>
-                  Nên kèm Tooltip cùng chữ với accessibleLabel cho người dùng chuột.
+                  Tooltip cùng chữ với accessibleLabel có sẵn cho người dùng chuột và bàn phím.
                 </li>
                 <li>
                   Nút bật tắt (ghim, tắt tiếng): thêm aria-pressed, tên giữ nguyên.
@@ -281,10 +286,11 @@ export default function IconButtonPage() {
                   nhau).
                 </li>
                 <li>
-                  Số dài (99+) giãn sang phải và bị cắt ở mép nút, giữ như Figma
-                  (FB-37, đã chấp nhận).
+                  Số dài (99+) giãn sang phải và bị cắt ở mép nút, giữ như Figma.
                 </li>
-                <li>Tooltip chưa gắn sẵn: sẽ thêm khi có component Tooltip.</li>
+                <li>
+                  Tooltip gắn sẵn, hiện accessibleLabel; tắt bằng <code className="font-mono">tooltip={"{false}"}</code> khi đã bọc Tooltip riêng.
+                </li>
         </>
       }
     />

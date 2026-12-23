@@ -24,7 +24,7 @@ type TeamMember = {
 
 const ALL_SOCIALS = { x: "#", linkedin: "#", dribbble: "#" }
 
-// Tiểu sử mẫu dùng tên công ty hư cấu (Figma ghi tên công ty thật, FB-99).
+// Tiểu sử mẫu dùng tên công ty hư cấu (Figma ghi tên công ty thật).
 const MEMBERS: TeamMember[] = [
   {
     name: "Alisa Hester",

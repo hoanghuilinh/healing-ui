@@ -9,7 +9,7 @@ import {
 } from "@/registry/healing/ui/chart-base"
 import { ChartMarks } from "@/registry/healing/ui/chart-marks"
 
-// Treemap theo Figma 17072:2906 (docs/mapping/chart.md, Claude tự duyệt theo A13 ngày 23/12/2026).
+// Treemap theo Figma 17072:2906 (docs/mapping/chart.md).
 // Chia ô bằng thuật toán squarified (Bruls, Huizing, van Wijk 2000), vị trí tính bằng phần trăm nên kéo giãn được mà
 // chữ giữ nguyên cỡ. Không cần Recharts, chạy được trong Server Component.
 

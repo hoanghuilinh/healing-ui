@@ -28,7 +28,7 @@ import {
 import { FeaturedIcon } from "@/registry/healing/ui/featured-icon"
 import { Skeleton } from "@/registry/healing/ui/skeleton"
 
-// Chart card theo Figma 17062:3959 (docs/mapping/chart.md, Claude tự duyệt theo A13 ngày 22/12/2026).
+// Chart card theo Figma 17062:3959 (docs/mapping/chart.md).
 // Khung thẻ cho một biểu đồ: tiêu đề, chọn kỳ, menu, số KPI, vùng nội dung cùng chiều cao ở mọi state.
 
 type ChartCardState = "default" | "loading" | "empty" | "error" | "no-results"

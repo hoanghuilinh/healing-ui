@@ -11,7 +11,7 @@ import { ButtonUtility } from "@/registry/healing/ui/button-utility"
 import { CloseButton } from "@/registry/healing/ui/close-button"
 
 // Dialog theo Figma Dialog 15547:11590, Base dialog 18924:12587, Dialog header 13966:13708, Dialog footer 13966:13772
-// (docs/mapping/dialog.md, Claude tự duyệt theo A13, 16/12/2026). Khung shadcn (Base UI Dialog).
+// (docs/mapping/dialog.md). Khung shadcn (Base UI Dialog).
 // Hình Figma: lớp phủ bg-overlay mờ 70% (lớp con opacity 70 trong Figma), blur 8; khung kính alpha-white-50 blur 20, padding 4, bo 20; bên trong bo 16, nền bg-primary.
 // Header, footer có đường kẻ border-secondary, padding 16 × 20; nút X là Close button 3xs cách góc 16.
 

@@ -3,9 +3,10 @@
 import type { LabelPack } from "@/registry/healing/lib/labels"
 import { CHART_LABELS_VI } from "@/registry/healing/ui/chart-labels"
 
-// Bộ chữ tiếng Việt cho LabelsProvider (Claude tự duyệt theo A13, 23/12/2026). Khoá trùng LABELS ở đầu mỗi component: pnpm check:rules
-// báo khi thiếu, thừa hoặc sai kiểu. Có "use client" để đưa được cả hàm ghép chữ từ app/layout.tsx (Server Component) sang trình duyệt;
-// muốn sửa vài chữ thì lồng thêm một LabelsProvider, đừng trải ({ ...LABELS_VI }) trong Server Component.
+// Bộ chữ tiếng Việt cho LabelsProvider. Khoá trùng LABELS ở đầu mỗi component.
+// Sửa thẳng tại đây khi muốn đổi giọng cho cả sản phẩm. Chỉ đổi ở một vùng thì lồng thêm một LabelsProvider.
+// Có "use client" để đưa được cả hàm ghép chữ từ app/layout.tsx (Server Component) sang trình duyệt, nên đừng trải
+// ({ ...LABELS_VI }) trong Server Component: ở đó nó là tham chiếu, trải ra sẽ rỗng.
 
 const remove = (name?: string) => (name ? `Xoá ${name}` : "Xoá")
 
@@ -216,6 +217,7 @@ const LABELS_VI = {
   "inline-field": {
     decrease: "Giảm",
     increase: "Tăng",
+    numberField: "Ô số",
     colorPicker: "Bảng chọn màu",
   },
   "input-otp": {
@@ -252,6 +254,7 @@ const LABELS_VI = {
   },
   meter: { poor: "Kém", fair: "Trung bình", good: "Tốt" },
   metric: { up: "Tăng", down: "Giảm", flat: "Không đổi" },
+  "number-input": { decrease: "Giảm", increase: "Tăng", field: "Ô số" },
   pagination: {
     nav: "Phân trang",
     more: "Các trang khác",
@@ -295,7 +298,7 @@ const LABELS_VI = {
   },
   rating: {
     rated: (value: string, max: number) => `Đánh giá ${value} trên ${max}`,
-    reviews: (_count: number, text: string) => `${text} đánh giá`,
+    reviews: (_count: number, text: string) => `${text} lượt đánh giá`,
     star: (value: number) => `${value} sao`,
     terrible: "Rất tệ",
     bad: "Tệ",
@@ -367,6 +370,10 @@ const LABELS_VI = {
     signIn: (network: string) => `Đăng nhập bằng ${network}`,
     group: "Cách đăng nhập",
   },
+  slider: {
+    rangeStart: (value: string) => `${value}, đầu khoảng`,
+    rangeEnd: (value: string) => `${value}, cuối khoảng`,
+  },
   spinner: { loading: "Đang tải" },
   "status-badge": {
     "to-do": "Cần làm",
@@ -392,7 +399,7 @@ const LABELS_VI = {
   tag: { remove },
   "tag-input": {
     list: "Các thẻ đã thêm",
-    remove,
+    remove: (tag: string) => `Xoá ${tag}`,
     removeInvalid: (tag: string) => `Xoá ${tag}, giá trị không hợp lệ`,
     added: (tag: string) => `Đã thêm ${tag}`,
     removed: (tag: string) => `Đã xoá ${tag}`,

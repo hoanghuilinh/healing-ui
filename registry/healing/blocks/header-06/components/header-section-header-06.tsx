@@ -25,7 +25,7 @@ import { Tabs, TabsList, TabsTrigger } from "@/registry/healing/ui/tabs"
 // alignment space-between (desktop): subheading trên cùng; dưới là hai cột cách 32: trái tiêu đề và actions (cách 32), phải mô tả
 // rộng 448 lệch xuống 12. Từ mobile tới tablet: như left.
 // actions: none; buttons (Chat to sales, Get started xl; mobile xếp dọc tràn rộng, nút chính trên); tabs (Tabs track lg, mobile tràn
-// rộng; theme brand dùng pill-brand cao 40 như Figma, chữ tab chưa chọn đổi sang on-brand: FB-117); email-capture (Input lg cao 48
+// rộng; theme brand dùng pill-brand cao 40 như Figma, chữ tab chưa chọn đổi sang on-brand); email-capture (Input lg cao 48
 // có dòng gợi ý và nút xl, rộng 448, mobile xếp dọc); search-bar (Input group lg rộng 320, mobile tràn rộng cao 44, form role search).
 // theme brand: nền bg-brand-section, chữ on-brand.
 

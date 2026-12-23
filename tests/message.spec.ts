@@ -22,7 +22,7 @@ test("Message: số đo Figma, góc vuông phía người gửi, trạng thái, 
 
   const sent = log.getByRole("article", { name: "Bạn" })
   expect(await sent.locator("[data-slot=message-body]").evaluate((el) => getComputedStyle(el).borderTopRightRadius)).toBe("0px")
-  await expect(sent.getByRole("img", { name: "Đã xem" })).toBeVisible()
+  await expect(sent.getByRole("img", { name: "Read" })).toBeVisible()
   await expect(sent.locator("blockquote")).toContainText("Màn hình thanh toán")
   // Khung trích nền ngược với khung tin: tin gửi (bg-primary) thì trích bg-secondary.
   const bgs = await sent.evaluate((el) => [
@@ -39,7 +39,7 @@ test("Message: số đo Figma, góc vuông phía người gửi, trạng thái, 
   await expect(anchor).toHaveCSS("opacity", "1")
   expect(await anchor.locator("[data-slot=message-actions]").evaluate((el) => el.getBoundingClientRect().height)).toBe(32)
 
-  await expect(log.getByRole("status", { name: "Đang soạn tin" })).toBeVisible()
+  await expect(log.getByRole("status", { name: "Typing" })).toBeVisible()
 })
 
 test("Message: kiểu khung theo type (file, audio, image, link)", async ({ page }) => {
@@ -60,7 +60,7 @@ test("Message: kiểu khung theo type (file, audio, image, link)", async ({ page
   expect((await style("link-minimal")).pad).toBe("12px")
   expect(await page.locator("[data-slot=message-file] > span").first().evaluate((el) => el.getBoundingClientRect().width)).toBe(40)
 
-  const play = page.getByRole("button", { name: "Phát tin thoại" })
+  const play = page.getByRole("button", { name: "Play voice message" })
   expect(await play.evaluate((el) => el.getBoundingClientRect().width)).toBe(32)
   await play.click()
   await expect(play).toHaveAttribute("aria-pressed", "true")

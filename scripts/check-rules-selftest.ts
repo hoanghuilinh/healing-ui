@@ -45,6 +45,18 @@ const CASES: Case[] = [
     expect: ["_selftest.tsx:1  [Breakpoint sm:, md:, lg:, xl: không tồn tại (dùng tablet:, desktop:)]"],
   },
   {
+    name: "grep-rules: ghi chú nội bộ trong mã phát hành (tên người trong nội dung mẫu không tính)",
+    file: "registry/healing/ui/dot.tsx",
+    prepend: '// Viền đậm hơn (FB-12, Linh duyệt).\nexport const _selftest = "Hoàng Linh duyệt đơn"\n',
+    expect: ["registry/healing/ui/dot.tsx:1  [Ghi chú nội bộ (chuyển sang docs/mapping)]"],
+  },
+  {
+    name: "docs-props: prop và giá trị mới chưa có trong bảng API",
+    file: "registry/healing/ui/dot.tsx",
+    prepend: 'export type { _SelftestProps }\ntype _SelftestProps = {\n  /** Thử. */\n  _selftest?: "_mot" | "_hai"\n}\n',
+    expect: ['bảng API thiếu prop "_selftest" (_SelftestProps', "bảng API thiếu giá trị của _selftest: _mot, _hai"],
+  },
+  {
     name: "registry-files: file phát hành chưa có trong registry.json",
     file: "registry/healing/lib/_selftest.ts",
     content: "export {}\n",

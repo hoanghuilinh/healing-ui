@@ -9,7 +9,7 @@ import {
 import { ChartMarks } from "@/registry/healing/ui/chart-marks"
 import { VIETNAM_LAND } from "@/registry/healing/ui/vietnam-map-data"
 
-// Vietnam map chart theo Figma 17076:2905 region=vietnam (docs/mapping/chart.md, Claude tự duyệt theo A13 ngày 23/12/2026).
+// Vietnam map chart theo Figma 17076:2905 region=vietnam (docs/mapping/chart.md).
 // Quần đảo Hoàng Sa và Trường Sa luôn hiện, không có prop để tắt.
 // Hình là SVG giữ tỉ lệ, bong bóng và chữ là HTML nên cỡ không đổi theo khung.
 

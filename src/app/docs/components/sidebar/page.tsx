@@ -18,7 +18,7 @@ const PROVIDER_PROPS = [
 const SIDEBAR_PROPS = [
   ["variant", "flush (dính cạnh, viền phải) · floating (thẻ lùi 4, bo 12, viền, bóng xs)", "flush"],
   ["collapsible", "icon (thu gọn còn rail 68, Figma slim) · none", "icon"],
-  ["aria-label", "tên vùng điều hướng (thẻ nav)", "Chính"],
+  ["aria-label", "tên vùng điều hướng (thẻ nav)", "\"Main\""],
 ] as const
 
 const GROUP_LABEL_PROPS = [["action", "nút cuối dòng (Figma showAction), ví dụ SidebarMenuAction", ""]] as const
@@ -45,7 +45,7 @@ const RAIL_PROPS = [
 ] as const
 
 const TRIGGER_PROPS = [
-  ["accessibleLabel", "mặc định Thu gọn thanh bên · Mở rộng thanh bên · Mở menu (mobile)", ""],
+  ["accessibleLabel", "tên nút theo trạng thái: thu gọn, mở rộng, mở menu (mobile)", "Collapse sidebar, Expand sidebar, Open menu"],
   ["icon", "mặc định layout-sidebar", ""],
 ] as const
 
@@ -55,7 +55,7 @@ const CODE = `import {
 } from "@/components/ui/sidebar"
 
 <SidebarProvider>
-  <Sidebar aria-label="Chính">
+  <Sidebar>
     <SidebarHeader><Logo /></SidebarHeader>
     <SidebarContent>
       <SidebarMenu>
@@ -165,7 +165,7 @@ export default function SidebarPage() {
       }
       figmaDiff={
         <>
-          <li>Nút phụ (slot action) 24 thay vì 20 và nằm cạnh mục thay vì trong mục: vùng bấm 24, không chồng (FB-75).</li>
+          <li>Nút phụ (slot action) 24 thay vì 20 và nằm cạnh mục thay vì trong mục: vùng bấm 24, không chồng.</li>
           <li>Nav item surface gray, gray-lighter và chat chưa làm; dot, showIconTrailing: đặt icon, Dot trong children.</li>
           <li>type dual-tier, workspace (rail và cột phụ) và .Nav featured card, .Nav account card là Blocks, dựng từ Sidebar.</li>
           <li>Nav item (vertical), Nav item dropdown (menu mobile của Header navigation) không thuộc component này.</li>

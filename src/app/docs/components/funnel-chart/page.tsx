@@ -8,7 +8,7 @@ import {
 import { ComparisonList } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
-import { chartCompare, LABEL_ROW, TEXT_ROWS } from "@/lib/chart-docs"
+import { chartCompare, LABEL_ROW, SERVER_TEXT_ROWS } from "@/lib/chart-docs"
 
 export const metadata: Metadata = { title: "Funnel chart" }
 
@@ -19,7 +19,7 @@ const PROPS = [
     "mỗi bước: label, value, color; đúng thứ tự, cùng đơn vị (bắt buộc)",
     "",
   ],
-  ...TEXT_ROWS,
+  ...SERVER_TEXT_ROWS,
   ["layout", "vertical · horizontal", "vertical"],
   ["showConversion", "tỉ lệ so với bước ngay trước", "true"],
   ["showTooltip", "tooltip, có thêm tỉ lệ so với bước đầu", "true"],

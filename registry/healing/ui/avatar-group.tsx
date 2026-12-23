@@ -8,10 +8,10 @@ import { cn } from "@/registry/healing/lib/utils"
 import { Avatar, AvatarFallback, AvatarGroupContext } from "@/registry/healing/ui/avatar"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/registry/healing/ui/tooltip"
 
-// Avatar group theo Figma 18277:57803 và Compact avatar group 14237:11729 (docs/mapping/avatar-group.md,
-// Claude tự duyệt theo A13, 17/12/2026). Hai set gộp thành một component: variant default (chồng, ô +N
+// Avatar group theo Figma 18277:57803 và Compact avatar group 14237:11729 (docs/mapping/avatar-group.md).
+// Hai set gộp thành một component: variant default (chồng, ô +N
 // là avatar chữ, nút thêm) và compact (khung pill, số đếm là chữ). size đặt theo cỡ Avatar bên trong
-// (sm 24, md 32, lg 40) cho cả hai variant; Figma Avatar group gọi xs, sm, md (FIGMA_FEEDBACK 69).
+// (sm 24, md 32, lg 40) cho cả hai variant; Figma Avatar group gọi là xs, sm, md.
 // Như shadcn: div role="group" có aria-label, phần con đặt thẳng theo thứ tự (avatar, số đếm, nút thêm).
 
 const LABELS = { add: "Add people" }

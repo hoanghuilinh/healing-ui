@@ -2,7 +2,7 @@ import * as React from "react"
 
 import { cn } from "@/registry/healing/lib/utils"
 
-// Spark chart theo Figma 17053:2788 (docs/mapping/chart.md, Claude tự duyệt theo A13 ngày 22/12/2026).
+// Spark chart theo Figma 17053:2788 (docs/mapping/chart.md).
 // Vẽ bằng SVG, không dùng Recharts và không cần "use client": hàng trăm hàng bảng vẫn nhẹ, chạy được trong Server Component.
 
 type SparkTrend = "positive" | "negative" | "neutral" | "default"

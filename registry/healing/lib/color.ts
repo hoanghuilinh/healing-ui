@@ -1,5 +1,5 @@
-// Hàm màu dùng chung cho Color picker và Color input (Claude tự duyệt theo A13, 17/12/2026).
-// Mã hex nằm ở file .ts này: luật A7 cấm mã hex trong .tsx (giao diện phải dùng token); đây là dữ liệu màu người dùng chọn.
+// Hàm màu dùng chung cho Color picker và Color input.
+// Mã hex nằm riêng ở đây vì là dữ liệu màu người dùng chọn; giao diện luôn dùng token.
 
 export type Hsva = { h: number; s: number; v: number; a: number }
 

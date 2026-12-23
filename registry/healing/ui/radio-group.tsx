@@ -9,8 +9,8 @@ import { cva } from "class-variance-authority"
 import { cn } from "@/registry/healing/lib/utils"
 import { choiceGroupVariants, Field, FieldItemSize } from "@/registry/healing/ui/field"
 
-// Radio group theo Figma Radio group 17010:4043 và Radio 16736:120066 (docs/mapping/radio-group.md, Claude tự
-// duyệt theo CLAUDE.md A13 ngày 16/12/2026). Cùng khuôn với CheckboxGroup: Field.Root bọc Fieldset vẽ thành
+// Radio group theo Figma Radio group 17010:4043 và Radio 16736:120066 (docs/mapping/radio-group.md).
+// Cùng khuôn với CheckboxGroup: Field.Root bọc Fieldset vẽ thành
 // Base UI RadioGroup (role radiogroup, mũi tên đổi lựa chọn); mỗi lựa chọn là FieldItem chứa RadioGroupItem
 // và FieldLabel. Nhãn nhóm FieldLegend, gợi ý, lỗi FieldDescription, FieldError đặt cuối.
 

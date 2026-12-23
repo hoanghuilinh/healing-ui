@@ -34,16 +34,21 @@ const PROPS = [
   ["language", "js, jsx, ts, tsx, json được tô màu; khác chữ trơn", ""],
   ["variant", "horizontal (số dòng bên trái) · vertical (khung nền nhạt bọc thẻ mã)", "horizontal"],
   ["showLineNumbers", "cột số dòng, aria-hidden", "true ở horizontal"],
-  ["collapsible, collapsedHeight", "che mờ phần dưới và nút Xem thêm; cao khi thu gọn (px)", "false, 320"],
+  ["collapsible, collapsedHeight", "che mờ phần dưới và nút Show more; cao khi thu gọn (px)", "false, 320"],
   ["copyButton", "nút chép ở góc", "true"],
   ["actions", "nút thêm cạnh nút chép (Icon button 2xs tertiary)", ""],
-  ["expandLabel, collapseLabel", "chữ nút mở rộng, thu gọn", "\"Xem thêm\", \"Thu gọn\""],
+  ["expandLabel, collapseLabel", "chữ nút mở rộng, thu gọn", "\"Show more\", \"Show less\""],
+  ["size", "md · sm (chữ 12, đệm 12, bo 8, không số dòng): kết quả lệnh, lỗi đặt trong Trace, Tool", "md"],
+  ["wrap", "xuống dòng thay vì cuộn ngang: nhật ký, thông báo lỗi", "false"],
+  ["maxHeight", "cao tối đa (px), dài hơn thì cuộn trong khung", ""],
+  ["tone", "default · error (chữ text-error-primary)", "default"],
+  ["bare", "bỏ khung ngoài khi đã có khung chứa (CodeBlockTabs dùng)", "false"],
 ] as const
 
 const PROPS_TABS = [
   ["items", "[{ value, label, code, language }]: mỗi tab một đoạn mã", ""],
   ["defaultValue", "tab mở đầu", "tab đầu"],
-  ["aria-label", "tên dải tab", "\"Ngôn ngữ\""],
+  ["aria-label", "tên dải tab", "\"Language\""],
   ["collapsible, collapsedHeight", "như CodeBlock", ""],
   ["expandLabel, collapseLabel", "như CodeBlock", ""],
 ] as const
@@ -56,7 +61,7 @@ const COMPOSITION = `CodeBlock (div; variant, collapsible)
 ├── số dòng (aria-hidden)
 ├── pre (tabIndex 0) > code
 ├── actions + CodeBlockCopyButton
-└── nút Xem thêm (aria-expanded)
+└── nút Show more (aria-expanded)
 
 CodeBlockTabs (Base UI Tabs; items)
 ├── tablist + CodeBlockCopyButton (mã của tab đang chọn)
@@ -77,7 +82,7 @@ export default function CodeBlockPage() {
       description={
         <p>
           Khối mã nguồn có nút chép. Hai kiểu: horizontal có cột số dòng, vertical có khung nền nhạt; thêm tab (npm, pnpm,
-          từng tệp) bằng CodeBlockTabs. Mã dài thu gọn được, che mờ phần dưới và nút Xem thêm.
+          từng tệp) bằng CodeBlockTabs. Mã dài thu gọn được, che mờ phần dưới và nút Show more.
         </p>
       }
       usage={CODE}
@@ -86,9 +91,9 @@ export default function CodeBlockPage() {
         <>
           <li>Mã nằm trong pre và code; pre có tabIndex 0 để cuộn ngang bằng phím khi mã dài.</li>
           <li>Số dòng aria-hidden: trình đọc màn hình chỉ đọc mã.</li>
-          <li>Nút chép tên &quot;Chép mã&quot;, bấm xong đổi tên &quot;Đã chép&quot; và báo qua role status.</li>
+          <li>Nút chép tên &quot;Copy code&quot;, bấm xong đổi tên &quot;Copied&quot; và báo qua role status.</li>
           <li>Tab là tablist của Base UI: mũi tên trái phải đổi tab; nút chép ở đầu khung chép mã của tab đang chọn.</li>
-          <li>Nút Xem thêm có aria-expanded và aria-controls trỏ tới khối mã.</li>
+          <li>Nút Show more có aria-expanded và aria-controls trỏ tới khối mã.</li>
         </>
       }
       comparison={<ComparisonList current="code-block" items={COMPARE} />}
@@ -106,7 +111,7 @@ export default function CodeBlockPage() {
             <CodeBlockTabs items={INSTALL} aria-label="Lệnh cài Code block" />
           </Section>
 
-          <Section level={3} id="collapsible" title="Thu gọn" note="collapsible: cao 320 px, che mờ chữ 160 px cuối, nút Xem thêm (Button sm secondary) nằm đè lên phần che mờ, cách đáy 32.">
+          <Section level={3} id="collapsible" title="Thu gọn" note="collapsible: cao 320 px, che mờ chữ 160 px cuối, nút Show more (Button sm secondary) nằm đè lên phần che mờ, cách đáy 32.">
             <CodeBlock code={LONG} language="ts" variant="vertical" collapsible />
           </Section>
 
@@ -121,7 +126,7 @@ export default function CodeBlockPage() {
       ]}
       shadcnDiff={
         <>
-          <li>shadcn có Code Block trong AI Elements, tô màu bằng shiki. Healing tô nhẹ cho họ JavaScript, không thêm thư viện (thêm shiki cần Linh duyệt).</li>
+          <li>shadcn có Code Block trong AI Elements, tô màu bằng shiki. Healing tô nhẹ cho họ JavaScript, không thêm thư viện.</li>
           <li>Nút chép tự có (copyButton); shadcn thêm CodeBlockCopyButton làm children.</li>
           <li>Thêm variant vertical, collapsible và CodeBlockTabs theo Figma.</li>
           <li>Nút chép và actions nằm nổi ở góc trên phải (Figma), mã chạy hết bề rộng.</li>
@@ -130,9 +135,8 @@ export default function CodeBlockPage() {
       shadcnMap={CODE_BLOCK_SHADCN_MAP}
       figmaDiff={
         <>
-          <li>Tên Code snippet thành Code block theo bảng mapping (shadcn, Atlassian cùng gọi Code block).</li>
-          <li>Nút phóng to (arrows-expand) không làm sẵn: thêm qua actions khi cần; Xem thêm đã mở hết mã.</li>
-          <li>Chữ nút Show more thành &quot;Xem thêm&quot; (đổi bằng expandLabel).</li>
+          <li>Tên Code snippet thành Code block (shadcn, Atlassian cùng gọi Code block).</li>
+          <li>Nút phóng to (arrows-expand) không làm sẵn: thêm qua actions khi cần; Show more đã mở hết mã.</li>
         </>
       }
     />

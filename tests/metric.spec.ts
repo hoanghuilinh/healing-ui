@@ -13,7 +13,7 @@ test("metric: size, xu hướng đọc được, icon start", async ({ page }) =
   expect(await fontSize("md")).toBe("24px")
   expect(await fontSize("xl")).toBe("36px")
   await expect(values.first()).toHaveText("105.700")
-  await expect(page.locator("[data-slot=metric-trend][data-trend=negative]").first()).toContainText("Giảm")
+  await expect(page.locator("[data-slot=metric-trend][data-trend=negative]").first()).toContainText("Down")
   const start = page.locator("[data-slot=metric]").filter({ hasText: "Đơn hàng" }).first()
   const icon = await start.locator("[data-slot=featured-icon]").boundingBox()
   const label = await start.locator("[data-slot=metric-label]").boundingBox()
@@ -30,12 +30,12 @@ test("metric trend: số đo theo Figma (outline cao 24, viền trong, đệm 6 
   expect(pad).toEqual(["6px", "8px", "0px"])
 })
 
-test("metric trend: giảm là tốt thì xanh nhưng vẫn mũi tên xuống, đọc Giảm", async ({ page }) => {
+test("metric trend: giảm là tốt thì xanh nhưng vẫn mũi tên xuống, đọc Down", async ({ page }) => {
   await page.goto(PAGE)
   const trend = page.locator('section[aria-labelledby="direction"] [data-slot=metric-trend]')
   await expect(trend.nth(0)).toHaveAttribute("data-direction", "down")
-  await expect(trend.nth(0)).toContainText("Giảm 2,1%")
-  await expect(trend.nth(1)).toContainText("Tăng 18%")
+  await expect(trend.nth(0)).toContainText("Down 2,1%")
+  await expect(trend.nth(1)).toContainText("Up 18%")
   const colors = await trend.evaluateAll((all) => all.map((el) => getComputedStyle(el.firstElementChild!).color))
   const reference = page.locator('section[aria-labelledby="trend"] [data-slot=metric-trend]')
   const [good, bad] = await reference.evaluateAll((all) => all.slice(0, 2).map((el) => getComputedStyle(el.firstElementChild!).color))

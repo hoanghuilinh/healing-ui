@@ -22,7 +22,7 @@
 ## Khác (có lý do)
 
 - A11y của Figma ghi role spinbutton; Base UI dùng ô textbox có aria-roledescription "Number field" (đọc đúng số đã định dạng như 150.000 ₫), phím mũi tên, Page Up, Down, Home, End vẫn như spinbutton. Giữ theo Base UI (code quyết hành vi).
-- Nút − và + mặc định tên Decrease, Increase (Base UI); đổi bằng decrementLabel, incrementLabel cho giao diện tiếng Việt.
+- Nút − và + mặc định tên Decrease, Increase; đổi bằng `decrementLabel`, `incrementLabel` hoặc LabelsProvider (nhóm `number-input`, cả câu tả vai trò của ô). `locale` theo LabelsProvider, rồi en-US.
 - Mũi tên dùng chevron-up, chevron-down thường cỡ 12 (14 ở lg) vì gói icon chưa có bản small (FB-62).
 
 ## Lên Stable (17/12/2026)

@@ -81,7 +81,7 @@ export default function EditableHeadingPage() {
       shadcnMap={EDITABLE_HEADING_SHADCN_MAP}
       shadcnDiff={
         <>
-          <li>shadcn không có. Tên theo Figma; bảng mapping lúc kiểm kê gộp vào Blocks Inline edit, nhưng có API riêng (lưu, huỷ, level) nên thành component (A1b).</li>
+          <li>shadcn không có. Tên theo Figma; là component chứ không phải block vì có API riêng (lưu, huỷ, level).</li>
         </>
       }
       figmaDiff={

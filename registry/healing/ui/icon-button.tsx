@@ -57,7 +57,7 @@ const ICON_COLOR: Partial<Record<IconButtonHierarchy, string>> = {
 const ICON_DANGER =
   "[&_[data-slot=button-icon]]:text-fg-error-secondary hover:[&_[data-slot=button-icon]]:text-fg-error-primary active:[&_[data-slot=button-icon]]:text-fg-error-primary"
 
-// Khung vuông: rộng bằng chiều cao, padding đều. Figma bật Clip content: Count badge số dài bị cắt (FB-37, chấp nhận).
+// Khung vuông: rộng bằng chiều cao, padding đều. Count badge số dài (99+) bị cắt ở mép nút như Figma (Clip content).
 const SQUARE: Record<IconButtonSize, string> = {
   "2xs": "w-(--control-height-2xs) p-(--button-padding-icon-2xs)",
   xs: "w-(--control-height-xs) p-(--button-padding-icon-xs)",

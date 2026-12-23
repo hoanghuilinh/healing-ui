@@ -8,8 +8,8 @@ import { cn } from "@/registry/healing/lib/utils"
 import { CheckboxSizeContext } from "@/registry/healing/ui/checkbox"
 import { choiceGroupVariants, Field, FieldItemSize } from "@/registry/healing/ui/field"
 
-// Checkbox group theo Figma Checkbox group 17010:1050 (docs/mapping/checkbox-group.md, Linh duyệt trang so sánh
-// 13 mục 16/12/2026). Như Base UI (handbook Forms): Field.Root bọc Fieldset vẽ thành CheckboxGroup; mỗi lựa chọn
+// Checkbox group theo Figma Checkbox group 17010:1050 (docs/mapping/checkbox-group.md).
+// Như Base UI (handbook Forms): Field.Root bọc Fieldset vẽ thành CheckboxGroup; mỗi lựa chọn
 // là FieldItem (Field.Item) chứa Checkbox và FieldLabel. Nhãn nhóm FieldLegend, gợi ý và lỗi FieldDescription,
 // FieldError đặt cuối. invalid, disabled của nhóm Base UI tự áp cho mọi ô.
 

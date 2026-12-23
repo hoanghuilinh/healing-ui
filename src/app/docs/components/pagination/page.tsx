@@ -25,13 +25,14 @@ const STEP_PROPS = [
   ["href, onClick", "liên kết hoặc hành động", "không có"],
   ["disabled", "khoá ở trang đầu (Previous, First) hoặc trang cuối (Next, Last)", "false"],
   ["children, label", "chữ hiện (Previous, Next); tên đọc của nút icon (Previous page…)", "theo nút"],
+  ["icon, showIcon", "đổi icon (mặc định mũi tên); showIcon={false}: chỉ chữ (Figma card-minimal)", "mũi tên, true"],
 ] as const
 const PART_PROPS = [
   ["PaginationContent variant", "default: ul các ô số, khe 2 · group: ô liền trong khung viền bo 8, cao 36 (Figma card-button-group)", "default"],
   ["PaginationItem", "li một ô", "không có"],
   ["PaginationEllipsis", "dấu … aria-hidden, đọc là More pages", "không có"],
   ["PaginationFirst, PaginationLast", "Icon button về trang đầu, tới trang cuối (Figma showFirstLast)", "không có"],
-  ["PaginationDetails", "chữ vị trí Page 1 of 10 hoặc phạm vi 1–50 of 100; aria-live polite", "không có"],
+  ["PaginationDetails", "chữ vị trí Page 1 of 10 (kind page) hoặc phạm vi 1–50 of 100 (kind range); aria-live polite", "không có"],
 ] as const
 
 const CODE = `import {

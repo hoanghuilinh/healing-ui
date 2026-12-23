@@ -31,7 +31,7 @@ import {
   type ChartConfig,
 } from "@/registry/healing/ui/chart-base"
 
-// Histogram theo Figma 17070:3379 (docs/mapping/chart.md, Claude tự duyệt theo A13 ngày 23/12/2026).
+// Histogram theo Figma 17070:3379 (docs/mapping/chart.md).
 
 type HistogramBin = {
   /** Cận dưới, tính cả số này. */

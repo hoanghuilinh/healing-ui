@@ -25,9 +25,9 @@ test("code block: horizontal, vertical, tô màu, chép", async ({ page, context
     await comment.evaluate((el) => getComputedStyle(el).color)
   )
 
-  await block.getByRole("button", { name: "Chép mã" }).click()
-  await expect(block.getByRole("button", { name: "Đã chép" })).toBeVisible()
-  await expect(block.getByRole("status")).toHaveText("Đã chép vào bộ nhớ tạm")
+  await block.getByRole("button", { name: "Copy code" }).click()
+  await expect(block.getByRole("button", { name: "Copied" })).toBeVisible()
+  await expect(block.getByRole("status")).toHaveText("Copied to clipboard")
   expect(await page.evaluate(() => navigator.clipboard.readText())).toContain('label: "Healing UI"')
 })
 
@@ -41,12 +41,12 @@ test("code block: tab và thu gọn", async ({ page }) => {
   await expect(tabs.getByRole("tab", { name: "npm", exact: true })).toHaveAttribute("aria-selected", "true")
   await expect(openPanel(page.locator("[data-slot=code-block-tabs]"))).toContainText("npx shadcn@latest add @healing/code-block")
 
-  const more = page.getByRole("button", { name: "Xem thêm" })
+  const more = page.getByRole("button", { name: "Show more" })
   await expect(more).toHaveAttribute("aria-expanded", "false")
   const content = page.locator("[data-slot=code-block]:has(button[aria-expanded]) [data-slot=code-block-content]")
   expect((await content.boundingBox())!.height).toBe(320)
   await more.click()
-  await expect(page.getByRole("button", { name: "Thu gọn" })).toHaveAttribute("aria-expanded", "true")
+  await expect(page.getByRole("button", { name: "Show less" })).toHaveAttribute("aria-expanded", "true")
   expect((await content.boundingBox())!.height).toBeGreaterThan(400)
 })
 

@@ -15,22 +15,22 @@ const PROPS = [
   ["valueText", "chữ giá trị thay cho số tự định dạng, ví dụ \"720 điểm\"", "phần trăm"],
   ["type", "zones (vùng ngưỡng nhiều màu) · single (một màu chart-1 trên rãnh)", "zones"],
   ["size", "xs 160 · md 240 · xl 320", "xs"],
-  ["zones", "[{ to, tone: error · warning · success · brand · gray, label }]", "Kém 40, Trung bình 70, Tốt 100"],
+  ["zones", "[{ to, tone: error · warning · success · brand · gray, label }]", "Poor 40, Fair 70, Good 100"],
   ["target", "vạch mục tiêu 2 px (Figma showTarget)", ""],
   ["showMarker", "vạch chỉ giá trị 4 px viền bg-primary", "true"],
   ["showZoneLabels", "tên vùng quanh cung (zones) · nhãn min, max ở hai đầu (single)", "true"],
-  ["format, locale", "định dạng số (Intl.NumberFormat)", ""],
+  ["format, locale", "định dạng số (Intl.NumberFormat)", "locale theo LabelsProvider, rồi en-US"],
 ] as const
 
 const CODE = `import { Meter } from "@/components/ui/meter"
 
-<Meter label="Sức khoẻ hệ thống" value={82} />
+<Meter label="System health" value={82} />
 <Meter
-  label="Điểm tín dụng" value={720} min={300} max={850} valueText="720"
+  label="Credit score" value={720} min={300} max={850} valueText="720"
   zones={[
-    { to: 580, tone: "error", label: "Thấp" },
-    { to: 670, tone: "warning", label: "Khá" },
-    { to: 850, tone: "success", label: "Tốt" },
+    { to: 580, tone: "error", label: "Poor" },
+    { to: 670, tone: "warning", label: "Fair" },
+    { to: 850, tone: "success", label: "Good" },
   ]}
 />`
 
@@ -62,7 +62,7 @@ export default function MeterPage() {
       accessibility={
         <>
           <li>role=&quot;meter&quot; có aria-valuenow, aria-valuemin, aria-valuemax; tên lấy từ label (aria-labelledby).</li>
-          <li>aria-valuetext đọc giá trị kèm tên vùng (ví dụ &quot;82%, Tốt&quot;); hình SVG ẩn với trình đọc.</li>
+          <li>aria-valuetext đọc giá trị kèm tên vùng (ví dụ &quot;82%, Good&quot;); hình SVG ẩn với trình đọc.</li>
           <li>Tên vùng quanh cung giúp đọc được không cần màu (WCAG 1.4.1).</li>
         </>
       }
@@ -71,52 +71,52 @@ export default function MeterPage() {
         <>
           <Section level={3} id="zones" title="Vùng ngưỡng" note="Figma type zones: 0 đến 40 fg-error-primary, 40 đến 70 fg-warning-primary, 70 đến 100 fg-success-primary, khe 4 px; vạch giá trị 4 px fg-primary viền bg-primary; tên vùng Text xs Medium text-tertiary.">
             <div className="flex flex-wrap items-end gap-4xl">
-              <Meter label="Sức khoẻ" value={28} />
-              <Meter label="Sức khoẻ" value={55} />
-              <Meter label="Sức khoẻ" value={82} />
+              <Meter label="Health" value={28} />
+              <Meter label="Health" value={55} />
+              <Meter label="Health" value={82} />
             </div>
           </Section>
 
           <Section level={3} id="size" title="Size" note="xs 160 (nét 12, giá trị Text xl), md 240 (nét 16, Display xs), xl 320 (nét 20, Display sm).">
             <div className="flex flex-wrap items-end gap-4xl">
-              <Meter label="Dung lượng" value={64} size="xs" />
-              <Meter label="Dung lượng" value={64} size="md" />
-              <Meter label="Dung lượng" value={64} size="xl" />
+              <Meter label="Storage" value={64} size="xs" />
+              <Meter label="Storage" value={64} size="md" />
+              <Meter label="Storage" value={64} size="xl" />
             </div>
           </Section>
 
           <Section level={3} id="single" title="Single và mục tiêu" note="Figma type single: một màu chart-1 trên rãnh bg-tertiary, nhãn 0% và 100% ở hai đầu; target là vạch 2 px fg-primary (Figma showTarget).">
             <div className="flex flex-wrap items-end gap-4xl">
-              <Meter label="Giờ tính phí" value={72} type="single" target={85} />
-              <Meter label="Giờ tính phí" value={72} type="single" target={85} size="md" />
+              <Meter label="Billable hours" value={72} type="single" target={85} />
+              <Meter label="Billable hours" value={72} type="single" target={85} size="md" />
             </div>
           </Section>
 
           <Section level={3} id="custom" title="Thang và vùng riêng" note="min, max, zones tuỳ ý; valueText thay số tự định dạng. Thang ngược (thấp là tốt) thì đổi tone các vùng.">
             <div className="flex flex-wrap items-end gap-4xl">
               <Meter
-                label="Điểm tín dụng"
+                label="Credit score"
                 value={720}
                 min={300}
                 max={850}
                 valueText="720"
                 size="md"
                 zones={[
-                  { to: 580, tone: "error", label: "Thấp" },
-                  { to: 670, tone: "warning", label: "Khá" },
-                  { to: 850, tone: "success", label: "Tốt" },
+                  { to: 580, tone: "error", label: "Poor" },
+                  { to: 670, tone: "warning", label: "Fair" },
+                  { to: 850, tone: "success", label: "Good" },
                 ]}
               />
               <Meter
-                label="Độ trễ"
+                label="Latency"
                 value={180}
                 max={500}
                 valueText="180 ms"
                 size="md"
                 zones={[
-                  { to: 200, tone: "success", label: "Nhanh" },
-                  { to: 350, tone: "warning", label: "Chậm" },
-                  { to: 500, tone: "error", label: "Rất chậm" },
+                  { to: 200, tone: "success", label: "Fast" },
+                  { to: 350, tone: "warning", label: "Slow" },
+                  { to: 500, tone: "error", label: "Very slow" },
                 ]}
               />
             </div>

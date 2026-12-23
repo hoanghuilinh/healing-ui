@@ -6,7 +6,7 @@ import { MockupDesktopDashboard } from "./desktop-dashboard"
 
 // Khung laptop (Figma "Macbook Pro mockup" trong Features section icons-and-image-01): Figma là ảnh bitmap 768 x 449 có màn
 // hình 621 x 388 ở (76, 14). Code vẽ lại bằng khối: nắp viền đen bo 22, camera, màn hình hiện dashboard mẫu 1200 x 800 thu
-// nhỏ (621 / 1200), đế xám có khấc mở nắp và bóng dưới. Bỏ chữ thương hiệu trên đế (FB-113). Dựng ở cỡ gốc rồi thu nhỏ bằng
+// nhỏ (621 / 1200), đế xám có khấc mở nắp và bóng dưới. Bỏ chữ thương hiệu trên đế. Dựng ở cỡ gốc rồi thu nhỏ bằng
 // transform: đặt bề rộng (w-...) cùng biến --mockup-scale = bề rộng / 768 cho từng breakpoint. Chỉ là hình minh hoạ nên aria-hidden.
 
 type LaptopMockupProps = React.ComponentProps<"div"> & {

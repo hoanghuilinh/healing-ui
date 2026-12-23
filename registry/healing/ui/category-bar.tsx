@@ -11,7 +11,7 @@ import {
 } from "@/registry/healing/ui/chart-base"
 import { ChartMarks } from "@/registry/healing/ui/chart-marks"
 
-// Category bar theo Figma 17055:85 (docs/mapping/chart.md, Claude tự duyệt theo A13 ngày 23/12/2026). Tremor có CategoryBar cùng
+// Category bar theo Figma 17055:85 (docs/mapping/chart.md). Tremor có CategoryBar cùng
 // vai trò; ở đây data và config giống Donut chart để mỗi đoạn có tên.
 
 type CategoryBarProps = Omit<React.ComponentProps<"figure">, "children"> &

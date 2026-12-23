@@ -9,9 +9,9 @@ import { cn } from "@/registry/healing/lib/utils"
 // Đệm trên dưới 96 (mobile 64), hai khối cách 64 (mobile 48), khung 1280 lề 20 (mobile 16). Desktop: cột tab rộng 320 cách bản đồ 64,
 // bản đồ cao 456; mobile tab trên, bản đồ cao 240 dưới. Tab (Feature tab horizontal): viền trái 4 (đang chọn border-brand, còn lại
 // border-tertiary), đệm 16 trên dưới, 24 bên trái; tên Text lg Semibold, địa chỉ Text md hai dòng cách 4.
-// Figma: cột tab co còn 133 nên chữ chồng lên nhau, và mỗi tab có link "View store" lồng trong tab (FB-106); code giữ cột 320,
+// Figma: cột tab co còn 133 nên chữ chồng lên nhau, và mỗi tab có link "View store" lồng trong tab; code giữ cột 320,
 // bỏ link trong tab (phần tử tương tác không được nằm trong tab). Tab theo mẫu APG; bản đồ là tabpanel đổi nhãn theo cửa hàng.
-// Bản đồ: ô role="img" có nhãn (FB-105). Figma chỉ có theme default.
+// Bản đồ: ô role="img" có nhãn. Figma chỉ có theme default.
 
 type Store = { city: string; street: string; locality: string }
 

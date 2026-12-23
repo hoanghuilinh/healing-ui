@@ -169,7 +169,7 @@ export default function MenuPage() {
         <>
           <li>type của Menu (button-simple, icon-simple, account-…) là nút mở tự chọn qua MenuTrigger render; account-card, integrations là Blocks.</li>
           <li>state hover, focused, active, open, disabled theo tương tác và prop disabled.</li>
-          <li>Phần cuối Switch, Checkbox, Radio (showTrailing) trong code là MenuCheckboxItem (dấu check) và MenuRadioItem (chấm); Switch chờ component Switch.</li>
+          <li>Phần cuối Switch, Checkbox, Radio (showTrailing) trong code là MenuCheckboxItem (dấu check) và MenuRadioItem (chấm); dòng có công tắc cũng dùng MenuCheckboxItem vì cùng vai trò bật tắt.</li>
           <li>Menu header: header và avatar-group là MenuHeader (có avatar hay không); subheading là MenuLabel; search (ô lọc trong menu) dùng Combobox thay Menu, vì ô gõ trong role=menu xung đột phím gõ nhảy dòng.</li>
         </>
       }

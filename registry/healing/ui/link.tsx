@@ -8,7 +8,7 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 
-// Link theo Figma Link 15668:268 (docs/mapping/link.md, Claude tự duyệt theo CLAUDE.md A13 ngày 16/12/2026).
+// Link theo Figma Link 15668:268 (docs/mapping/link.md).
 // Luôn gạch chân (không dựa vào màu). Có href là thẻ a; không có href là button type="button" giữ hình Link
 // (Figma isButton). render để dùng với Next Link.
 

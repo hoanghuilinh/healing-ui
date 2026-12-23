@@ -7,7 +7,7 @@ import { cva } from "class-variance-authority"
 import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 
-// Kbd theo Figma Kbd 16465:4201 (docs/mapping/kbd.md, Linh duyệt trang so sánh 10 mục 14/12/2026).
+// Kbd theo Figma Kbd 16465:4201 (docs/mapping/kbd.md).
 // Chỉ để nhìn: không bấm, không chọn. Ký hiệu phím có tên đọc ẩn (thẻ kbd không có vai trò nên không dùng aria-label).
 
 const kbdVariants = cva(

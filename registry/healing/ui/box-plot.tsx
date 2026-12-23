@@ -24,7 +24,7 @@ import {
   type ChartTooltipRow,
 } from "@/registry/healing/ui/chart-base"
 
-// Box plot theo Figma 17070:3706 (docs/mapping/chart.md, Claude tự duyệt theo A13 ngày 23/12/2026).
+// Box plot theo Figma 17070:3706 (docs/mapping/chart.md).
 
 /** Năm số thống kê của một nhóm, tính sẵn ở máy chủ khi dữ liệu lớn. */
 type BoxSummary = {

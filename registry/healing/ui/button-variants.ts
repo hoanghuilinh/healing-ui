@@ -91,7 +91,7 @@ const buttonVariants = cva(
           "before:bg-(image:--gradient-overlay-border) before:p-px",
           RIM_GRADIENT,
         ],
-        // Figma Tactile button 18407:1298 (gộp thành hierarchy theo bảng mapping): viên thuốc, thân gradient 3 điểm,
+        // Figma Tactile button 18407:1298 (gộp thành hierarchy): viên thuốc, thân gradient 3 điểm,
         // đốm sáng toả từ trên (hover to hơn, active mờ đi), gờ viền gradient 1 px (đáy 2 px, nhấn còn 1 px),
         // bóng Tactile/* (quầng sáng màu, bóng tiếp xúc, vệt sáng trên, bóng tối dưới). Màu lấy từ biến --tactile-*
         // theo data-tactile-tone (Button, Icon button tự đặt từ tone).

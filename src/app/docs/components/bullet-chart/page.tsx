@@ -8,7 +8,7 @@ import { ChartStateNote } from "@/components/ChartDocNotes"
 import { ComparisonList } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
-import { chartCompare, TEXT_ROWS } from "@/lib/chart-docs"
+import { chartCompare, SERVER_TEXT_ROWS } from "@/lib/chart-docs"
 
 export const metadata: Metadata = { title: "Bullet chart" }
 
@@ -25,7 +25,7 @@ const PROPS = [
     "true",
   ],
   ["valueText", "chữ bên phải, nên kèm mục tiêu", "giá trị"],
-  ...TEXT_ROWS,
+  ...SERVER_TEXT_ROWS,
 ] as const
 
 const CODE = `import { BulletChart } from "@/components/ui/bullet-chart"

@@ -30,8 +30,9 @@ export function ShadcnMap({
           </tr>
         </thead>
         <tbody>
+          {/* Nhiều dòng cùng ghi "(không có)" ở cột shadcn: khoá phải kèm cột Healing UI. */}
           {rows.map(([from, to, note]) => (
-            <tr key={from} className="border-b border-secondary align-top">
+            <tr key={`${from} ${to}`} className="border-b border-secondary align-top">
               <td className="py-sm pr-xl font-mono text-secondary max-tablet:min-w-40">{from}</td>
               <td className="py-sm pr-xl font-mono text-primary max-tablet:min-w-40">{to}</td>
               <td className="py-sm text-secondary max-tablet:min-w-60">{note ?? ""}</td>

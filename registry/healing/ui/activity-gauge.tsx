@@ -11,7 +11,7 @@ import {
 } from "@/registry/healing/ui/chart-base"
 import { ChartMarks } from "@/registry/healing/ui/chart-marks"
 
-// Activity gauge theo Figma 1078:155 (docs/mapping/chart.md, Claude tự duyệt theo A13 ngày 23/12/2026). Prop đặt giống Donut chart.
+// Activity gauge theo Figma 1078:155 (docs/mapping/chart.md). Prop đặt giống Donut chart.
 // Vẽ bằng SVG, chạy được trong Server Component. Một chỉ số thì dùng Progress circle.
 
 type GaugeSize = "xs" | "sm" | "md" | "lg"

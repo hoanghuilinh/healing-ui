@@ -24,7 +24,7 @@ import {
 
 export const metadata: Metadata = { title: "List" }
 
-const PROPS_LIST = [["size", "sm (dòng 40, chữ sm, icon 16) · md (dòng 48, chữ md, icon 20)", "sm"]] as const
+const PROPS_LIST = [["size", "sm (dòng 40, chữ sm, icon 16) · md (dòng 48, chữ md, icon 20) · cell (dòng 44 kiểu iOS Settings, đặt trong ListGroup)", "sm"]] as const
 const PROPS_ITEM = [
   ["render", "thẻ của dòng: <a href /> (mở trang) hoặc <button /> (hành động); không có là div không bấm", "div"],
   ["selected", "mục đang chọn: nền bg-selected, tiêu đề đậm màu brand, aria-current", "false"],
@@ -33,6 +33,7 @@ const PROPS_ITEM = [
   ["leadingActions, trailingActions", "1 đến 3 ListSwipeAction lộ ra khi vuốt phải, trái (Figma Cell swipe actions); phá huỷ đặt cuối", ""],
 ] as const
 const PROPS_PARTS = [
+  ["ListGroup", "nhóm size cell có khung: title (tên danh sách, trên khung), footer (chú thích dưới khung)", ""],
   ["ListSwipeAction", "nút vuốt rộng 72: icon, label, tone gray · brand · danger", ""],
   ["ListItemMedia", "phần đầu: icon, Avatar, Featured icon, Checkbox, Radio", ""],
   ["ListItemContent", "cột chữ, giãn hết chỗ còn lại", ""],

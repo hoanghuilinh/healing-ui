@@ -23,7 +23,7 @@ import {
 // - 03: hai nửa 720, chữ trái có badge-modern, khối 720 x 720 bên phải.
 // - 04: chữ căn giữa có pill-color, khối 1216 x 304 bên dưới (đệm 96).
 // Dưới 1024: chữ căn trái, đệm 64, lề 16, khối 361 x 342 rộng đầy (tối đa 560). Figma ghi supporting text bắt đầu bằng dấu
-// gạch ngang dài: code bỏ dấu này (FB-126).
+// gạch ngang dài: code bỏ dấu này.
 
 export type HeroGeometricType =
   "geometric-shapes-01" | "geometric-shapes-03" | "geometric-shapes-04"

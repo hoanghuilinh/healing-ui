@@ -7,7 +7,7 @@ import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 
 // Input OTP theo Figma Verification code input 1106:66757 và .Mega input field base 1106:66560
-// (docs/mapping/input-otp.md, Claude tự duyệt theo A13, 17/12/2026). Base UI OTPField: nhóm role group có tên
+// (docs/mapping/input-otp.md). Base UI OTPField: nhóm role group có tên
 // theo nhãn, mỗi ô một ký tự, gõ tự sang ô kế, Backspace lùi, dán cả mã tự chia ô, autocomplete one-time-code.
 // Tên phần con như shadcn (InputOTP, InputOTPGroup, InputOTPSlot, InputOTPSeparator); không truyền children thì
 // tự vẽ đủ ô theo length, length 6 có gạch giữa hai nhóm 3 như Figma.

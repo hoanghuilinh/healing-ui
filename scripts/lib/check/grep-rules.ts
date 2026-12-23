@@ -64,6 +64,15 @@ export const RULES: Rule[] = [
     pattern: /lucide-react/,
   },
   {
+    // Mã nguồn cài về dự án người dùng, trang docs ai cũng đọc được: mã góp ý, tên người duyệt, số luật chỉ người trong repo hiểu.
+    // Lý do quyết định ghi ở docs/mapping/<tên>.md (23/12/2026: 194 dòng loại này từng đi theo component về dự án người dùng).
+    name: "Ghi chú nội bộ (chuyển sang docs/mapping)",
+    roots: ["registry/healing", "registry.json", "src/app/docs"],
+    ext: /\.(tsx?|css|json)$/,
+    pattern:
+      /\b(FB|CS)-\d|\bCLAUDE\.md|\bHANDOFF|FIGMA_FEEDBACK|\bClaude (tự duyệt|đề xuất|quyết)|(?<!Hoàng )\bLinh (duyệt|quyết|chọn|chốt)|[Cc]hờ Linh|check:rules|\(A\d+[a-z]?\)|luật A\d|[Bb]ảng mapping/,
+  },
+  {
     name: "Dấu gạch ngang dài",
     roots: [
       "registry",

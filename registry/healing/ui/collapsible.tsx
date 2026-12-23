@@ -5,8 +5,8 @@ import { Collapsible as CollapsiblePrimitive } from "@base-ui/react/collapsible"
 
 import { cn } from "@/registry/healing/lib/utils"
 
-// Collapsible (APG Disclosure), docs/mapping/collapsible.md (Claude tự duyệt theo A13). Figma không có set riêng
-// (bảng mapping: nền cho Accordion, Sidebar, Tree view). Tên phần con giữ như shadcn.
+// Collapsible (APG Disclosure), docs/mapping/collapsible.md. Figma không có set riêng:
+// là nền cho Accordion, Sidebar, Tree view. Tên phần con giữ như shadcn.
 // Trigger không có style: truyền render={<Button />} hoặc tự style; mũi tên xoay theo data-panel-open.
 
 function Collapsible(props: React.ComponentProps<typeof CollapsiblePrimitive.Root>) {

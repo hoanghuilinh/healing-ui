@@ -7,8 +7,8 @@ import { cva } from "class-variance-authority"
 
 import { cn } from "@/registry/healing/lib/utils"
 
-// Select theo Figma Select 3281:377673 và .Select menu item 3281:380429 (docs/mapping/select.md,
-// Claude tự duyệt theo CLAUDE.md A13 ngày 16/12/2026). Khung shadcn (Base UI Select): Root, Trigger, Value,
+// Select theo Figma Select 3281:377673 và .Select menu item 3281:380429 (docs/mapping/select.md).
+// Khung shadcn (Base UI Select): Root, Trigger, Value,
 // Content (Portal + Positioner + Popup + List), Item, Group, Label, Separator.
 // Khác shadcn: size đặt ở Select (ô và menu cùng cỡ); menu mở dưới ô (không đè lên ô), rộng bằng ô.
 

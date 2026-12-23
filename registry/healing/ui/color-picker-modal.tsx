@@ -11,8 +11,8 @@ import {
 } from "@/registry/healing/ui/color-picker"
 import { DialogOverlay } from "@/registry/healing/ui/dialog"
 
-// Color picker modal theo Figma 12427:142023 (docs/mapping/color-picker.md, Claude tự duyệt theo CLAUDE.md A13
-// ngày 22/12/2026): ColorPicker variant palette trong hộp thoại, giữa màn hình, cách mép 16 ở mobile.
+// Color picker modal theo Figma 12427:142023 (docs/mapping/color-picker.md):
+// ColorPicker variant palette trong hộp thoại, giữa màn hình, cách mép 16 ở mobile.
 // A11y (Figma): role=dialog, aria-modal; mở thì focus vào ô màu đang chọn, Esc đóng và trả focus về nút mở;
 // nút Close chỉ hiện khi focus bằng bàn phím (Figma không có nút đóng).
 

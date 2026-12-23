@@ -3,9 +3,9 @@ import * as React from "react"
 import { cn } from "@/registry/healing/lib/utils"
 
 // Thẻ biểu đồ trang trí của Hero color-card (Figma Card "Users over time" có Line chart, và Card tròn có Activity gauge).
-// Vẽ tĩnh bằng HTML và SVG, không dùng thư viện biểu đồ (thư viện chart đang chờ Linh duyệt). Số liệu là mẫu, đọc gần đúng
-// từ Figma. Thẻ tròn Figma dùng nền alpha-white-90 cố định; code dùng bg-primary 90% để chữ đọc được ở dark mode (như FB-101).
-// Chỉ là hình minh hoạ nên aria-hidden.
+// Chỉ là hình minh hoạ nên vẽ tĩnh bằng HTML và SVG, không cần thư viện biểu đồ. Số liệu là mẫu, đọc gần đúng
+// từ Figma. Thẻ tròn Figma dùng nền alpha-white-90 cố định; code dùng bg-primary 90% để chữ đọc được ở dark mode.
+// Cả thẻ aria-hidden.
 
 const MONTHS = [
   "Jan",

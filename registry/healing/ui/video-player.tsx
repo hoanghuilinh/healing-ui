@@ -19,8 +19,8 @@ import { cn } from "@/registry/healing/lib/utils"
 import { Slider } from "@/registry/healing/ui/slider"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/registry/healing/ui/tooltip"
 
-// Figma: Video player 9264:576771, Video action 13400:687, .Video action button, .Video actions bar (docs/mapping/video-player.md,
-// Claude tự duyệt theo A13). Hành vi: thẻ video gốc, điều khiển tự dựng (không thêm thư viện); Space hoặc K phát, dừng; M tắt tiếng;
+// Figma: Video player 9264:576771, Video action 13400:687, .Video action button, .Video actions bar (docs/mapping/video-player.md).
+// Hành vi: thẻ video gốc, điều khiển tự dựng (không thêm thư viện); Space hoặc K phát, dừng; M tắt tiếng;
 // F toàn màn hình; mũi tên trái, phải tua 5 giây khi focus ở thanh tiến độ.
 
 type VideoPlayerSize = "sm" | "md" | "lg"
@@ -32,10 +32,11 @@ const WIDTH: Record<VideoPlayerSize, string> = {
 }
 
 // Thanh điều khiển: lề theo size (Figma .Video actions bar), nền chuyển từ trong suốt sang đen 30%.
+// Khung hẹp (điện thoại): md dưới 448, lg dưới 512 bớt lề để thanh tiến độ còn chỗ.
 const BAR: Record<VideoPlayerSize, string> = {
   sm: "gap-xxs px-xs pt-4xl pb-xs",
-  md: "gap-xxs px-3xl pt-6xl pb-2xl",
-  lg: "gap-xs px-5xl pt-7xl pb-4xl",
+  md: "gap-xxs px-3xl pt-6xl pb-2xl @max-md:px-xl @max-md:pb-xl",
+  lg: "gap-xs px-5xl pt-7xl pb-4xl @max-lg:gap-xxs @max-lg:px-xl @max-lg:pt-6xl @max-lg:pb-xl",
 }
 
 const SPEEDS = [1, 1.25, 1.5, 2, 0.5] as const
@@ -85,7 +86,7 @@ type VideoPlayerProps = Omit<React.ComponentProps<"video">, "controls" | "childr
   className?: string
   /** Tên của trình phát (nhóm điều khiển), ví dụ tiêu đề video. */
   label: string
-  /** sm 320 · md 560 · lg 720 (16:9, co theo khung cha). Mặc định md. sm chỉ có phát và âm lượng; lg thêm thanh âm lượng, tốc độ. */
+  /** sm 320 · md 560 · lg 720 (16:9, co theo khung cha). Mặc định md. sm chỉ có phát và âm lượng; lg thêm thanh âm lượng (khung từ 512 px), tốc độ. */
   size?: VideoPlayerSize
   /** Nút phát giữa khung khi đang dừng (Figma showOverlayAction). Mặc định true. */
   showOverlayAction?: boolean
@@ -260,95 +261,97 @@ function VideoPlayer({
       ) : null}
 
       {showActionsBar ? (
-        <div
-          data-slot="video-actions-bar"
-          className={cn(
-            "absolute inset-x-0 bottom-0 flex items-center bg-linear-to-b from-transparent to-black/30",
-            "transition-opacity duration-200 motion-reduce:transition-none",
-            // Đang phát: ẩn khi không rê chuột, hiện lại khi rê hoặc focus vào trong (Figma A11y: điều khiển hiện khi focus).
-            playing && "opacity-0 group-hover/video:opacity-100 group-focus-within/video:opacity-100",
-            BAR[size]
-          )}
-        >
-          <VideoActionButton label={playing ? labels.pause : labels.play} shortcut="Space" onClick={toggle}>
-            {playing ? <MediaPauseIcon aria-hidden /> : <MediaPlayIcon aria-hidden />}
-          </VideoActionButton>
-          {size === "lg" ? (
-            <div data-slot="video-volume" className="flex shrink-0 items-center rounded-sm pr-md">
+        <div className="@container absolute inset-x-0 bottom-0">
+          <div
+            data-slot="video-actions-bar"
+            className={cn(
+              "flex items-center bg-linear-to-b from-transparent to-black/30",
+              "transition-opacity duration-200 motion-reduce:transition-none",
+              // Đang phát: ẩn khi không rê chuột, hiện lại khi rê hoặc focus vào trong (Figma A11y: điều khiển hiện khi focus).
+              playing && "opacity-0 group-hover/video:opacity-100 group-focus-within/video:opacity-100",
+              BAR[size]
+            )}
+          >
+            <VideoActionButton label={playing ? labels.pause : labels.play} shortcut="Space" onClick={toggle}>
+              {playing ? <MediaPauseIcon aria-hidden /> : <MediaPlayIcon aria-hidden />}
+            </VideoActionButton>
+            {size === "lg" ? (
+              <div data-slot="video-volume" className="flex shrink-0 items-center rounded-sm pr-md @max-lg:pr-0">
+                <VideoActionButton label={muted ? labels.unmute : labels.mute} shortcut="M" onClick={toggleMute}>
+                  {React.cloneElement(volumeIcon, { "aria-hidden": true })}
+                </VideoActionButton>
+                <Slider
+                  tone="overlay"
+                  aria-label={labels.volume}
+                  className="w-11 @max-lg:hidden"
+                  min={0}
+                  max={1}
+                  step={0.05}
+                  value={muted ? 0 : volume}
+                  getValueText={(_, v) => `${Math.round(v * 100)}%`}
+                  onValueChange={(v) => {
+                    const el = videoRef.current
+                    if (!el) return
+                    el.volume = v as number
+                    el.muted = (v as number) === 0
+                  }}
+                />
+              </div>
+            ) : (
               <VideoActionButton label={muted ? labels.unmute : labels.mute} shortcut="M" onClick={toggleMute}>
                 {React.cloneElement(volumeIcon, { "aria-hidden": true })}
               </VideoActionButton>
-              <Slider
-                tone="overlay"
-                aria-label={labels.volume}
-                className="w-11"
-                min={0}
-                max={1}
-                step={0.05}
-                value={muted ? 0 : volume}
-                getValueText={(_, v) => `${Math.round(v * 100)}%`}
-                onValueChange={(v) => {
-                  const el = videoRef.current
-                  if (!el) return
-                  el.volume = v as number
-                  el.muted = (v as number) === 0
-                }}
-              />
-            </div>
-          ) : (
-            <VideoActionButton label={muted ? labels.unmute : labels.mute} shortcut="M" onClick={toggleMute}>
-              {React.cloneElement(volumeIcon, { "aria-hidden": true })}
+            )}
+            {size === "sm" ? (
+              <span className="flex-1" />
+            ) : (
+              <div data-slot="video-progress" className={cn("flex min-w-0 flex-1 items-center gap-md", size === "lg" ? "px-md @max-lg:px-xs" : "px-xs")}>
+                <span data-slot="video-time" className="shrink-0 text-xs font-semibold tabular-nums">
+                  {formatTime(time)}
+                </span>
+                <Slider
+                  tone="overlay"
+                  aria-label={labels.seek}
+                  className="min-w-0 flex-1"
+                  min={0}
+                  max={duration || 1}
+                  step={1}
+                  largeStep={5}
+                  value={Math.min(time, duration || 0)}
+                  getValueText={() => `${formatTime(time)} / ${formatTime(duration)}`}
+                  onValueChange={(v) => {
+                    const el = videoRef.current
+                    if (el) el.currentTime = v as number
+                    setTime(v as number)
+                  }}
+                />
+                <span data-slot="video-remaining" className="shrink-0 text-xs font-semibold tabular-nums @max-xs:hidden">
+                  -{formatTime(remaining)}
+                </span>
+              </div>
+            )}
+            {size === "lg" ? (
+              <VideoActionButton label={`${labels.speed} ${speed}×`} onClick={cycleSpeed}>
+                <span aria-hidden>{speed}×</span>
+              </VideoActionButton>
+            ) : null}
+            {hasCaptions && size !== "sm" ? (
+              <VideoActionButton label={captions ? labels.captionsOff : labels.captionsOn} shortcut="C" aria-pressed={captions} onClick={toggleCaptions}>
+                {captions ? <ClosedCaptionsIcon aria-hidden /> : <ClosedCaptionsOutlineIcon aria-hidden />}
+              </VideoActionButton>
+            ) : null}
+            {airplay && size === "lg" ? (
+              <VideoActionButton
+                label={labels.airplay}
+                onClick={() => (videoRef.current as HTMLVideoElement & { webkitShowPlaybackTargetPicker?: () => void })?.webkitShowPlaybackTargetPicker?.()}
+              >
+                <AirplayIcon aria-hidden />
+              </VideoActionButton>
+            ) : null}
+            <VideoActionButton label={fullscreen ? labels.exitFullscreen : labels.fullscreen} shortcut="F" onClick={toggleFullscreen}>
+              {fullscreen ? <ArrowsReduceDiagonalIcon aria-hidden /> : <ArrowsExpandDiagonalIcon aria-hidden />}
             </VideoActionButton>
-          )}
-          {size === "sm" ? (
-            <span className="flex-1" />
-          ) : (
-            <div data-slot="video-progress" className={cn("flex min-w-0 flex-1 items-center gap-md", size === "lg" ? "px-md" : "px-xs")}>
-              <span data-slot="video-time" className="shrink-0 text-xs font-semibold tabular-nums">
-                {formatTime(time)}
-              </span>
-              <Slider
-                tone="overlay"
-                aria-label={labels.seek}
-                className="min-w-0 flex-1"
-                min={0}
-                max={duration || 1}
-                step={1}
-                largeStep={5}
-                value={Math.min(time, duration || 0)}
-                getValueText={() => `${formatTime(time)} / ${formatTime(duration)}`}
-                onValueChange={(v) => {
-                  const el = videoRef.current
-                  if (el) el.currentTime = v as number
-                  setTime(v as number)
-                }}
-              />
-              <span data-slot="video-remaining" className="shrink-0 text-xs font-semibold tabular-nums">
-                -{formatTime(remaining)}
-              </span>
-            </div>
-          )}
-          {size === "lg" ? (
-            <VideoActionButton label={`${labels.speed} ${speed}×`} onClick={cycleSpeed}>
-              <span aria-hidden>{speed}×</span>
-            </VideoActionButton>
-          ) : null}
-          {hasCaptions && size !== "sm" ? (
-            <VideoActionButton label={captions ? labels.captionsOff : labels.captionsOn} shortcut="C" aria-pressed={captions} onClick={toggleCaptions}>
-              {captions ? <ClosedCaptionsIcon aria-hidden /> : <ClosedCaptionsOutlineIcon aria-hidden />}
-            </VideoActionButton>
-          ) : null}
-          {airplay && size === "lg" ? (
-            <VideoActionButton
-              label={labels.airplay}
-              onClick={() => (videoRef.current as HTMLVideoElement & { webkitShowPlaybackTargetPicker?: () => void })?.webkitShowPlaybackTargetPicker?.()}
-            >
-              <AirplayIcon aria-hidden />
-            </VideoActionButton>
-          ) : null}
-          <VideoActionButton label={fullscreen ? labels.exitFullscreen : labels.fullscreen} shortcut="F" onClick={toggleFullscreen}>
-            {fullscreen ? <ArrowsReduceDiagonalIcon aria-hidden /> : <ArrowsExpandDiagonalIcon aria-hidden />}
-          </VideoActionButton>
+          </div>
         </div>
       ) : null}
     </div>

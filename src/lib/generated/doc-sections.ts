@@ -5326,6 +5326,12 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Trạng thái dòng tệp"
   },
   {
+    "page": "File upload",
+    "href": "/docs/components/file-upload",
+    "id": "file-type",
+    "title": "Icon loại tệp"
+  },
+  {
     "page": "Funnel chart",
     "href": "/docs/components/funnel-chart",
     "id": "installation",
@@ -9422,6 +9428,12 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "href": "/docs/components/select",
     "id": "dot",
     "title": "Chấm trạng thái"
+  },
+  {
+    "page": "Select",
+    "href": "/docs/components/select",
+    "id": "avatar",
+    "title": "Avatar"
   },
   {
     "page": "Select",

@@ -39,7 +39,7 @@ import {
 // fullWidth (Full-width header navigation, navbar-11 đến 20): panel neo vào cả header, rộng bằng màn hình, sát đáy thanh,
 // không bo góc, không viền, bóng lg (floating: panel tự vẽ thẻ 1240 bo 16 cách thanh 12). Mobile: panel nằm thẳng trong danh
 // sách (không bọc thẻ viền).
-// Logo: logomark tạm (khối brand có AsteriskIcon) và chữ, như footer-01, tới khi có component Logo.
+// Logo: logomark tạm (khối brand có AsteriskIcon) và chữ, như footer-01: thay bằng logo thật của sản phẩm.
 
 type NavLeaf = {
   title: string

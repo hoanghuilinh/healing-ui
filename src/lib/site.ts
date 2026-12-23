@@ -47,6 +47,7 @@ export const DOCS_NAV: readonly NavGroup[] = [
       { href: "/docs", label: "Introduction" },
       { href: "/docs/installation", label: "Installation" },
       { href: "/docs/theming", label: "Theming" },
+      { href: "/docs/language", label: "Language" },
     ],
   },
   {

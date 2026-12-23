@@ -23,7 +23,7 @@ import {
   type ChartTooltipRow,
 } from "@/registry/healing/ui/chart-base"
 
-// Candlestick chart theo Figma 17073:3229 (docs/mapping/chart.md, Claude tự duyệt theo A13 ngày 23/12/2026).
+// Candlestick chart theo Figma 17073:3229 (docs/mapping/chart.md).
 
 type Candle = {
   /** Nhãn của phiên trên trục X, ví dụ "Nov 1". */

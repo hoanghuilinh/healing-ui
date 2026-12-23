@@ -1,7 +1,7 @@
-// Chữ có sẵn của mọi biểu đồ bằng tiếng Việt, tiếng Nhật (Claude tự duyệt theo A13, 23/12/2026).
+// Chữ có sẵn của mọi biểu đồ bằng tiếng Việt, tiếng Nhật.
 // LABELS_VI, LABELS_JA đã gồm sẵn: biểu đồ chạy ở trình duyệt tự theo LabelsProvider. Biểu đồ dựng bằng HTML, SVG chạy được ở
 // Server Component nên không đọc được LabelsProvider, truyền thẳng: <BarList locale="vi-VN" labels={CHART_LABELS_VI} />.
-// Đổi một chữ: labels={{ ...CHART_LABELS_VI, total: "Doanh thu" }}. Khoá trùng CHART_LABELS trong chart-base.tsx (pnpm check:rules kiểm).
+// Đổi một chữ: labels={{ ...CHART_LABELS_VI, total: "Doanh thu" }}. Khoá trùng CHART_LABELS trong chart-base.tsx.
 
 const CHART_LABELS_VI = {
   category: "Danh mục",

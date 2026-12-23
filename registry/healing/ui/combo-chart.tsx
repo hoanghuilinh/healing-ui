@@ -23,7 +23,7 @@ import {
   type ChartSwatch,
 } from "@/registry/healing/ui/chart-base"
 
-// Combo chart theo Figma 17050:9987 (docs/mapping/chart.md, Claude tự duyệt theo A13 ngày 22/12/2026).
+// Combo chart theo Figma 17050:9987 (docs/mapping/chart.md).
 
 type ComboChartProps = Omit<CartesianChartProps, "yAxisLabel"> & {
   /** Khoá các chuỗi vẽ bằng đường; còn lại là cột. */

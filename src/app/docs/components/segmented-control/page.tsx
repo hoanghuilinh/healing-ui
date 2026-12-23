@@ -84,7 +84,7 @@ export default function SegmentedControlPage() {
       comparison={<ComparisonList current="segmented-control" items={COMPARE} />}
       examples={
         <>
-          <Section level={3} id="basic" title="Cơ bản" note="Mục ôm chữ, tối thiểu 80 px. Có nhãn phía trên: Label id + aria-labelledby, cách 6.">
+          <Section level={3} id="basic" title="Cơ bản" note="Mọi mục rộng bằng nhau theo mục có chữ dài nhất, tối thiểu 80 px. Có nhãn phía trên: Label id + aria-labelledby, cách 6.">
             <div className="flex flex-col gap-sm">
               <Label id="period-label">Kỳ báo cáo</Label>
               <SegmentedControl size="md" defaultValue="week" aria-labelledby="period-label">

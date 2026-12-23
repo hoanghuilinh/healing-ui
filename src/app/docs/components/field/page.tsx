@@ -33,6 +33,10 @@ const PROPS = [
   ["name, validate, validationMode", "như Base UI Field: kiểm tra giá trị, hiện lỗi khi nào", "không có"],
 ] as const
 
+const LEGEND_PROPS = [
+  ["variant", "legend (tiêu đề nhóm Text md Semibold) · label (như nhãn Label, Text sm Medium)", "legend"],
+] as const
+
 const DESC_PROPS = [
   ["tone", "default · warning · success; khác default thì luôn có icon", "default"],
   ["icon", "boolean: icon circle-info trước chữ (tone default)", "false"],
@@ -239,6 +243,7 @@ export default function FieldPage() {
         { name: "Field", rows: PROPS },
         { name: "FieldDescription", rows: DESC_PROPS },
         { name: "FieldError", rows: ERROR_PROPS },
+        { name: "FieldLegend", rows: LEGEND_PROPS },
       ]}
       shadcnDiff={
         <>

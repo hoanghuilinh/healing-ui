@@ -19,7 +19,7 @@ const PROPS = [
   ["formats", "định dạng trong ô chọn: hex · rgb · hsl; một định dạng thì không có ô chọn. Giá trị phát ra vẫn là mã hex", "[\"hex\", \"rgb\", \"hsl\"]"],
   ["defaultFormat", "định dạng hiện lúc đầu", "phần tử đầu của formats"],
   ["variant", "default (có vùng màu, Figma solid-color) · minimal (thanh hue, độ trong, ô HEX; rộng 312, Figma minimal-picker) · palette (lưới 17 sắc × 11 bậc, rộng 380, Figma palette-picker)", "default"],
-  ["labels", "tên vùng màu, hue, độ trong, ô HEX, nút hút màu, tiêu đề Saved", "tiếng Anh"],
+  ["labels", "tên vùng màu, hue, độ trong, ô HEX, nút hút màu, tiêu đề Saved", "theo LabelsProvider, rồi tiếng Anh"],
 ] as const
 
 const PROPS_POPOVER = [

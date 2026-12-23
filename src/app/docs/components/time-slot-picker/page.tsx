@@ -29,7 +29,7 @@ const ROOT = [
   ["columns", "số cột ngày ở desktop", "5"],
   ["size", "xs 32 · 2xs 28, như Time slot", "xs"],
   ["today", "ngày coi là hôm nay (demo, test)", "new Date()"],
-  ["locale", "định dạng thứ, giờ (Intl)", "en-US"],
+  ["locale", "định dạng thứ, giờ (Intl)", "theo LabelsProvider, rồi en-US"],
   ["weekStartsOn", "1 Thứ hai · 0 Chủ nhật, cho dải tuần mobile", "1"],
 ] as const
 

@@ -223,7 +223,7 @@ export default function AlertDialogPage() {
           <li>type của Figma nằm ở AlertDialogHeader; alignment ở AlertDialogContent (header và chân cùng đổi).</li>
           <li>showActions: có hay không AlertDialogFooter.</li>
           <li>Dưới 768 px chân luôn xếp dọc rộng hết như Dialog (trừ mobile-inline).</li>
-          <li>Mobile dialog (set riêng) là alignment mobile-stacked, mobile-inline của Alert dialog (bảng mapping mục Trùng; role alertdialog như Figma A11y). showContent: đặt nội dung giữa header và chân.</li>
+          <li>Mobile dialog (set riêng) là alignment mobile-stacked, mobile-inline của Alert dialog (role alertdialog như Figma A11y). showContent: đặt nội dung giữa header và chân.</li>
         </>
       }
     />

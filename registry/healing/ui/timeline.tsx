@@ -6,7 +6,7 @@ import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 
 // Timeline theo Figma Timeline 17018:2422, Timeline item 17018:2257 và .Timeline marker 19076:1849
-// (docs/mapping/timeline.md, Claude tự duyệt theo CLAUDE.md A13 ngày 17/12/2026). ol có thứ tự, mỗi mốc là li;
+// (docs/mapping/timeline.md). ol có thứ tự, mỗi mốc là li;
 // điểm đánh dấu, đường nối trang trí (aria-hidden); trạng thái có chữ (aria-current, chữ ẩn). Activity feed là
 // Blocks dựng từ Timeline. Context size, orientation cần client.
 

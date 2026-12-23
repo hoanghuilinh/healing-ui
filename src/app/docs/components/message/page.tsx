@@ -27,7 +27,7 @@ const PROPS = [
   ["name", "tên người gửi (bắt buộc): Text sm Medium, text-secondary; là tên của article", ""],
   ["time, dateTime", "giờ gửi, Text xs text-tertiary, trong thẻ time", ""],
   ["sent", "tin mình gửi: không avatar, khung nền bg-primary, góc trên phải vuông", "false"],
-  ["status", "unread · read · failed: icon cạnh giờ, chỉ tin gửi, có tên đọc (Đã gửi, Đã xem, Gửi lỗi)", ""],
+  ["status", "unread · read · failed: icon cạnh giờ, chỉ tin gửi, có tên đọc (Sent, Read, Not delivered)", ""],
   ["avatar", "Avatar md 32 bên trái, chỉ tin nhận", ""],
   ["type", "message · file · audio · video · image · link-minimal · link-preview: kiểu khung theo Figma (file, audio nền bg-primary đệm 12; video, image không khung; link đệm 12)", "message"],
   ["typing", "đang soạn (Figma type writing): khung ba chấm, ẩn giờ và nội dung", "false"],
@@ -119,9 +119,9 @@ export default function MessagePage() {
       accessibility={
         <>
           <li>Đặt các tin trong vùng role=&quot;log&quot; (aria-live polite). Mỗi tin là article có tên lấy từ name; giờ nằm trong thẻ time.</li>
-          <li>Trạng thái gửi là icon có tên (Đã gửi, Đã xem, Gửi lỗi), không chỉ bằng màu.</li>
+          <li>Trạng thái gửi là icon có tên (Sent, Read, Not delivered), không chỉ bằng màu.</li>
           <li>MessageActions hiện cả khi focus vào bên trong tin (Tab), không chỉ khi rê chuột; mỗi nút có tên.</li>
-          <li>Đang soạn (typing) là role=&quot;status&quot; tên &quot;Đang soạn tin&quot;; ba chấm ngừng nháy khi bật giảm chuyển động.</li>
+          <li>Đang soạn (typing) là role=&quot;status&quot; tên &quot;Typing&quot;; ba chấm ngừng nháy khi bật giảm chuyển động.</li>
         </>
       }
       comparison={<ComparisonList current="message" items={COMPARE} />}
@@ -216,9 +216,9 @@ export default function MessagePage() {
       }
       figmaDiff={
         <>
-          <li>Bảng mapping cũ ghi các phần con MessageAvatar, MessageContent, MessageHeader, MessageFooter; gộp thành prop (avatar, name, time, status, reactions, actions) vì phần nào cũng chỉ có một chỗ đặt.</li>
+          <li>avatar, name, time, status, reactions, actions là prop, không tách phần con (MessageAvatar, MessageHeader…), vì phần nào cũng chỉ có một chỗ đặt.</li>
           <li>Đủ 9 type: message-reply là MessageReply trong children, writing là typing; các type còn lại là prop type kèm phần con tương ứng (MessageFile, MessageAudio, MessageImage, MessageVideo, MessageLinkCard, MessageLinkPreview, MessageLink).</li>
-          <li>MessageVideo chỉ là khung; trình phát dùng thẻ video có controls và phụ đề (Figma Video player chưa có trong code).</li>
+          <li>MessageVideo chỉ là khung; đặt thẻ video có controls và phụ đề, hoặc VideoPlayer, vào trong.</li>
           <li>Sóng âm của MessageAudio là trang trí cố định, không vẽ từ tệp âm thanh.</li>
           <li>actionsPanel là trạng thái thật (rê chuột, focus), không phải prop; Figma ẩn hàng cảm xúc khi hiện cụm thao tác, code đè cụm lên.</li>
           <li>Icon thao tác theo tên trong mô tả Figma (thêm cảm xúc, trả lời, sao chép, thêm); hình mẫu trong Figma là icon khác.</li>

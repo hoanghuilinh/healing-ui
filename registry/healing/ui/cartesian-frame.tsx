@@ -38,7 +38,7 @@ import {
 } from "@/registry/healing/ui/chart-base"
 
 // Khung chung của biểu đồ có trục X danh mục dựng bằng Recharts: area, line, bar, combo, histogram, waterfall, box plot,
-// candlestick (docs/mapping/chart.md, Claude tự duyệt theo A13 ngày 22/12/2026, tách tệp 23/12/2026).
+// candlestick (docs/mapping/chart.md).
 // Số đo Figma: vùng vẽ 240, lưới lùi 8 trên và dưới, trục X 22, trục Y 48 + 8; hẹp hơn 480 thì cao 200, trục X chỉ đầu và cuối.
 
 type Datum = Record<string, unknown>

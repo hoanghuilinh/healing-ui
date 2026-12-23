@@ -6,11 +6,11 @@ import { CheckIcon, ChevronRightIcon } from "@healing-icons/react"
 
 import { cn } from "@/registry/healing/lib/utils"
 
-// Menu theo Figma Menu 18279:2654, Menu item 11546:537565, Menu header 3281:382878 (docs/mapping/menu.md,
-// Claude tự duyệt theo CLAUDE.md A13 ngày 16/12/2026). Khung shadcn Dropdown Menu (Base UI Menu): Root, Trigger,
+// Menu theo Figma Menu 18279:2654, Menu item 11546:537565, Menu header 3281:382878 (docs/mapping/menu.md).
+// Khung shadcn Dropdown Menu (Base UI Menu): Root, Trigger,
 // Content (Portal + Positioner + Popup), Item, CheckboxItem, RadioGroup, RadioItem, Group, Label, Separator,
 // Shortcut, Sub, SubTrigger, SubContent.
-// Khác shadcn: tên Menu (APG, bảng mapping); size sm · md đặt ở Menu; tone danger thay variant destructive;
+// Khác shadcn: tên Menu (theo APG); size sm · md đặt ở Menu; tone danger thay variant destructive;
 // dấu check, chấm của CheckboxItem, RadioItem ở cuối dòng (Figma phần cuối), không lùi đầu dòng (bỏ inset).
 
 type MenuSize = "sm" | "md" | "mobile"

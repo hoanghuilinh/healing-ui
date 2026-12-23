@@ -31,12 +31,6 @@ import { Step, Steps } from "@/registry/healing/ui/steps"
 export type SignUpProgressVariant =
   "sidebar-01" | "sidebar-02" | "simple-01" | "simple-02" | "simple-03"
 
-const STATUS_TEXT = {
-  complete: "Completed",
-  incomplete: "Not started",
-  error: "Error",
-}
-
 function Logomark() {
   return (
     <span
@@ -69,7 +63,6 @@ function PasswordForm({ rules }: { rules: boolean }) {
             size="lg"
             placeholder="Create a password"
             autoComplete="new-password"
-            toggleLabel="Show password"
             aria-describedby={rules ? `${id}-rules` : undefined}
             value={password}
             onChange={(e) => setPassword(e.target.value)}
@@ -77,17 +70,14 @@ function PasswordForm({ rules }: { rules: boolean }) {
           />
           {rules ? (
             <RequirementList id={`${id}-rules`} size="md">
-              <RequirementItem
-                status={longEnough ? "met" : "pending"}
-                statusLabel={longEnough ? "met" : "not met"}
-              >
+              <RequirementItem status={longEnough ? "met" : "pending"}>
                 Must be at least 8 characters.
               </RequirementItem>
             </RequirementList>
           ) : null}
         </Field>
         <Field size="md">
-          {/* Figma ghi "Password" ở cả hai ô; code đặt "Confirm password" để hai ô có tên khác nhau (FB-122). */}
+          {/* Figma ghi "Password" ở cả hai ô; code đặt "Confirm password" để hai ô có tên khác nhau. */}
           <FieldLabel htmlFor={`${id}-confirm`}>Confirm password</FieldLabel>
           <PasswordInput
             id={`${id}-confirm`}
@@ -95,7 +85,6 @@ function PasswordForm({ rules }: { rules: boolean }) {
             size="lg"
             placeholder="Confirm password"
             autoComplete="new-password"
-            toggleLabel="Show password"
             required
           />
         </Field>
@@ -243,7 +232,6 @@ function Sidebar({ onBrand }: { onBrand: boolean }) {
           layout="vertical"
           indicator="number"
           current={1}
-          statusText={STATUS_TEXT}
           aria-label="Sign up steps"
           className={cn("mt-8xl", ON_BRAND_STEPS)}
         >
@@ -260,7 +248,6 @@ function Sidebar({ onBrand }: { onBrand: boolean }) {
           layout="vertical"
           indicator="icon"
           current={2}
-          statusText={STATUS_TEXT}
           aria-label="Sign up steps"
           className="mt-8xl"
         >
@@ -294,7 +281,6 @@ function BottomSteps({
         layout="minimal"
         indicator="dot"
         current={2}
-        statusText={STATUS_TEXT}
         aria-label="Sign up steps"
       >
         <Step title="Your details" />
@@ -310,7 +296,6 @@ function BottomSteps({
         layout="horizontal"
         indicator="icon"
         current={1}
-        statusText={STATUS_TEXT}
         aria-label="Sign up steps"
       >
         <Step title="Title" description="Description" icon={<UserIcon />} />
@@ -329,12 +314,7 @@ function BottomSteps({
     )
   }
   return (
-    <Steps
-      layout="line"
-      current={1}
-      statusText={STATUS_TEXT}
-      aria-label="Sign up steps"
-    >
+    <Steps layout="line" current={1} aria-label="Sign up steps">
       <Step title="Title" description="Description" />
       <Step title="Choose a password" description="Choose a secure password" />
       <Step title="Title" description="Description" />

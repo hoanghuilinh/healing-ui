@@ -10,7 +10,7 @@ import { cn } from "@/registry/healing/lib/utils"
 
 // Breadcrumb theo Figma Breadcrumb 18272:392 (type text · text-with-line · button · account-dropdowns, breakpoint) và
 // Breadcrumb item 18272:898 (type, kind page · ellipsis, separator chevron · slash · none), .Breadcrumb button base
-// (current, icon, state). docs/mapping/breadcrumb.md, Claude tự duyệt theo CLAUDE.md A13 ngày 17/12/2026.
+// (current, icon, state). docs/mapping/breadcrumb.md.
 // Khung shadcn: Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbPage, BreadcrumbSeparator,
 // BreadcrumbEllipsis. Thêm BreadcrumbBack (Figma breakpoint=mobile: một liên kết về trang cha).
 

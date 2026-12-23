@@ -8,14 +8,14 @@ import {
 import { ComparisonList } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
-import { chartCompare, LABEL_ROW, TEXT_ROWS } from "@/lib/chart-docs"
+import { chartCompare, LABEL_ROW, SERVER_TEXT_ROWS } from "@/lib/chart-docs"
 
 export const metadata: Metadata = { title: "Treemap" }
 
 const PROPS = [
   LABEL_ROW,
   ["data", "mỗi mục: name, value, color (bắt buộc)", ""],
-  ...TEXT_ROWS,
+  ...SERVER_TEXT_ROWS,
   ["colorScale", "categorical · sequential", "categorical"],
   ["aspect", "rộng trên cao dùng để chia ô cho gần vuông", "5 / 3"],
   ["showTooltip", "tooltip", "true"],

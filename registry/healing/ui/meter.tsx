@@ -7,7 +7,7 @@ import { useLabels, useLocale } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 
 // Figma: Meter (17072:2931), đồng hồ bán nguyệt có vùng ngưỡng. type zones · single; size xs · md · xl;
-// showTarget, showMarker, showZoneLabels. Bảng ánh xạ: docs/mapping/meter.md, Claude tự duyệt theo A13.
+// showTarget, showMarker, showZoneLabels. Bảng ánh xạ: docs/mapping/meter.md.
 // Base UI Meter cho role="meter" và aria-value*; cung vẽ bằng SVG (Figma ghi "SVG arc").
 
 const LABELS = { poor: "Poor", fair: "Fair", good: "Good" }
@@ -113,7 +113,12 @@ function Meter({
   // Góc: min ở bên trái (180°), max ở bên phải (0°).
   const point = (f: number, radius: number) => {
     const a = Math.PI * (1 - f)
-    return [cx + radius * Math.cos(a), cy - radius * Math.sin(a)] as const
+    // Làm tròn: Math.cos, Math.sin của máy chủ và trình duyệt lệch nhau ở số lẻ cuối, React báo HTML không khớp.
+    const round = (n: number) => Math.round(n * 100) / 100
+    return [
+      round(cx + radius * Math.cos(a)),
+      round(cy - radius * Math.sin(a)),
+    ] as const
   }
   const arc = (f0: number, f1: number) => {
     const [x0, y0] = point(f0, g.r)

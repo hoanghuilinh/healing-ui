@@ -25,7 +25,7 @@ import {
   type ChartTooltipRow,
 } from "@/registry/healing/ui/chart-base"
 
-// Waterfall chart theo Figma 17070:3062 (docs/mapping/chart.md, Claude tự duyệt theo A13 ngày 23/12/2026).
+// Waterfall chart theo Figma 17070:3062 (docs/mapping/chart.md).
 
 type WaterfallDatum = {
   label: string

@@ -13,7 +13,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/registry/healing/ui/t
 
 // Figma: Sidebar (18273:24635, type simple · sections-dividers · sections-subheadings · slim; style flush · floating;
 // breakpoint mobile là ngăn kéo), Nav item (1152:89220), Nav sub item (18951:4074), Nav section header (18951:4054).
-// Khung shadcn Sidebar (bản Base UI), rút gọn. Bảng ánh xạ: docs/mapping/sidebar.md, Claude tự duyệt theo A13.
+// Khung shadcn Sidebar (bản Base UI), rút gọn. Bảng ánh xạ: docs/mapping/sidebar.md.
 
 const DRAWER_QUERY = { tablet: "(max-width: 767px)", desktop: "(max-width: 1023px)" }
 const SHORTCUT = "b"
@@ -475,7 +475,7 @@ function SidebarMenuBadge({ className, ...props }: React.ComponentProps<"span">)
 
 /**
  * Nút phụ cuối mục (Figma showAction, slot action): ButtonUtility 3xs (24) tertiary, đặt cạnh nút mục trong
- * SidebarMenuItem (không đè lên mục: vùng bấm 24, không chồng nhau, WCAG 2.5.8). Figma 4xs 20 (FB-75).
+ * SidebarMenuItem (không đè lên mục: vùng bấm 24, không chồng nhau, WCAG 2.5.8). Figma 4xs 20.
  */
 function SidebarMenuAction({ className, ...props }: Omit<ButtonUtilityProps, "size" | "hierarchy">) {
   return (

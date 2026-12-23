@@ -29,9 +29,9 @@ test("kbd: ký hiệu có tên đọc ẩn, ký hiệu hiện ra aria-hidden, kh
   await expect(shift.locator('[aria-hidden="true"]')).toHaveText("⇧")
   await expect(shift.locator(".sr-only")).toHaveText(/Shift/)
   expect(await page.locator("[data-slot=kbd][aria-label]").count()).toBe(0)
-  await expect(page.locator("main")).toContainText("Mũi tên lên")
+  await expect(page.locator("main")).toContainText("Up arrow")
   // Mũi tên là icon HL 12 px (size sm), không phải ký tự.
-  const up = sec.locator("[data-slot=kbd]", { hasText: "Mũi tên lên" })
+  const up = sec.locator("[data-slot=kbd]", { hasText: "Up arrow" })
   expect(await up.locator("svg").evaluate((e) => e.getBoundingClientRect().width)).toBe(12)
   expect(await up.textContent()).not.toContain("↑")
 })

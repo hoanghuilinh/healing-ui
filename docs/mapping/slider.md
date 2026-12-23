@@ -22,7 +22,7 @@
 | label | (không) | `valueLabel` none · bottom · top-floating | Tránh nhầm với nhãn trường (Field). |
 | showTicks | (không) | `ticks` | Thêm cách đặt số vạch. |
 | isDisabled | `disabled` | `disabled` | |
-| Handle start, Handle end | Thumb | thumb tự sinh theo value | `thumbLabels` đặt tên từng núm. |
+| Handle start, Handle end | Thumb | thumb tự sinh theo value | `thumbLabels` đặt tên từng núm; không có thì đọc kèm "range start", "range end" (nhóm chữ `slider`, thay chữ tiếng Anh có sẵn của Base UI). |
 
 ## Khác (có lý do)
 

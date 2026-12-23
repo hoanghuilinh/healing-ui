@@ -3,13 +3,13 @@ import * as React from "react"
 import { cn } from "@/registry/healing/lib/utils"
 
 // Card theo Figma Card 16463:944 (style 6 × size 4 × selected × state) và Card header 1211:169,
-// docs/mapping/card.md (Claude tự duyệt theo A13). Prop style của Figma đổi tên variant (style là prop của React).
+// docs/mapping/card.md. Prop style của Figma đổi tên variant (style là prop của React).
 // size đặt ở Card, phần con lấy padding qua biến CSS: --card-pad (thân), header và footer dọc ít hơn 4.
 
 type CardVariant = "outline" | "elevated" | "filled" | "plain" | "tinted" | "brand"
 type CardSize = "xs" | "sm" | "md" | "lg"
 
-/** Padding 12, 16, 20, 24; bo radius-lg, xl, 2xl, 3xl (Figma 01/12/2026). */
+/** Padding 12, 16, 20, 24; bo radius-lg, xl, 2xl, 3xl (Figma). */
 const SIZE: Record<CardSize, string> = {
   xs: "rounded-lg [--card-pad:12px] [--card-gap:8px]",
   sm: "rounded-xl [--card-pad:16px] [--card-gap:12px]",

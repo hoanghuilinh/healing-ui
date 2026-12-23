@@ -40,7 +40,7 @@ import {
   niceAxis,
 } from "@/registry/healing/ui/chart-base"
 
-// Bar chart theo Figma 17050:9018 (docs/mapping/chart.md, Claude tự duyệt theo A13 ngày 22/12/2026).
+// Bar chart theo Figma 17050:9018 (docs/mapping/chart.md).
 
 /** Mốc của trục tỉ lệ 0 đến 100%. */
 const PERCENT_TICKS = [0, 0.25, 0.5, 0.75, 1]

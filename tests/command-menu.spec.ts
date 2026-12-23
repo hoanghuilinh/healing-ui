@@ -40,7 +40,7 @@ test("command menu: hộp thoại", async ({ page }) => {
   await page.waitForLoadState("networkidle")
   const open = page.getByRole("button", { name: "Mở bảng lệnh" })
   await open.click()
-  const dialog = page.getByRole("dialog", { name: "Bảng lệnh" })
+  const dialog = page.getByRole("dialog", { name: "Commands" })
   await expect(dialog).toBeVisible()
   expect(await dialog.evaluate((el) => (el as HTMLElement).offsetWidth)).toBe(640)
   const input = dialog.getByRole("combobox", { name: "Tìm lệnh" })

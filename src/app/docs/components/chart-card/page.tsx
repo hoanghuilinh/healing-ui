@@ -27,8 +27,8 @@ const PROPS = [
   ["footer", "nguồn dữ liệu, giờ cập nhật", ""],
   [
     "labels",
-    "đổi chữ có sẵn; dùng chung bộ chữ với các biểu đồ (gói chart-labels)",
-    "tiếng Anh",
+    "đổi chữ có sẵn chỉ cho thẻ này; dùng chung nhóm chữ chart với các biểu đồ",
+    "theo LabelsProvider, rồi tiếng Anh",
   ],
 ] as const
 

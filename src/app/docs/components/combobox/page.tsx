@@ -199,11 +199,11 @@ export default function ComboboxPage() {
       figmaDiff={
         <>
           <li>Nhãn, gợi ý (showLabel, showHint) là Field, FieldLabel, FieldDescription bên ngoài như Input.</li>
-          <li>Figma multiple một dòng; code cho chip xuống dòng khi nhiều để không mất giá trị (đề xuất thêm vào Figma).</li>
+          <li>Figma multiple một dòng; code cho chip xuống dòng khi nhiều để không mất giá trị.</li>
           <li>Set Multi-select là Combobox multiple dùng ComboboxTrigger: value, supportingText (&ldquo;+2&rdquo;) là ComboboxValue max; emptyTitle, emptyDescription, Clear search là EmptyState xs đặt trong ComboboxEmpty.</li>
           <li>Figma ghi Space chọn dòng; ở code focus nằm trong ô tìm nên Space gõ dấu cách, Enter chọn (như APG).</li>
           <li>showCreate ghép bằng một ComboboxItem có icon plus (demo Tạo giá trị mới), không thành prop.</li>
-          <li>Thêm ComboboxEmpty, nhóm, nút X, nút mũi tên (Figma chưa có), đề xuất bổ sung.</li>
+          <li>Thêm ComboboxEmpty, nhóm, nút X, nút mũi tên (Figma chưa có).</li>
           <li>Thanh cuộn (showScrollBar) là thanh cuộn mảnh của trình duyệt.</li>
         </>
       }

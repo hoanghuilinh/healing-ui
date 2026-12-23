@@ -29,7 +29,7 @@
 ## Khác (có lý do)
 
 - Không theo shadcn vì shadcn không có; tách khỏi Toggle group (aria-pressed, nhiều giá trị) và Tabs (chuyển khung nội dung) theo luật A1b (khác vai trò ARIA).
-- Mục mặc định flex-1 với min 80: rãnh ôm nội dung thì mục ôm chữ; rãnh w-full thì chia đều (Figma đặt Fill cho cả hai).
+- Mọi mục rộng bằng nhau (Figma đặt Fill): rãnh ôm nội dung thì mục nào cũng rộng bằng mục dài nhất, tối thiểu 80; rãnh `w-full` thì chia đều. Mục chỉ có icon giữ cỡ vuông.
 - overlay hover, selected dùng token đầy đủ (Figma thêm opacity 0.7, 0.8 trên fill); lệch rất nhỏ.
 
 ## Lên Stable (17/12/2026)

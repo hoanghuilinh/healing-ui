@@ -13,8 +13,7 @@ import { Button } from "@/registry/healing/ui/button"
 // Danh sách hỏi đáp rộng 768, mục cách 32; từ mục thứ hai có viền trên và đệm trên 24 (Figma FAQ item divider=true;
 // viền vẽ bằng bóng inset để không cộng 1 px chiều cao, như nét viền bên trong của Figma).
 // Mục: câu hỏi Text md Semibold, trả lời Text md cách 4, link sm; icon 24 bên phải (cộng khi đóng, trừ khi mở), cách 16.
-// Dùng Base UI Accordion (nút bấm có aria-expanded, panel gắn với nút) vì Accordion của thư viện chỉ có kiểu chevron;
-// FAQ item trong bảng mapping chưa tách component nên giữ trong block.
+// Dùng Base UI Accordion (nút bấm có aria-expanded, panel gắn với nút) vì Accordion của thư viện chỉ có kiểu chevron.
 // Thẻ liên hệ: nền bg-secondary bo 16, đệm 32 32 40 (mobile 32 20), các phần cách 32 (mobile 24), avatar 48 56 48 chồng 16, chữ cách 8, nút xl.
 // theme brand: nền bg-brand-section, thẻ bg-brand-section-subtle, chữ on-brand, viền border-brand-alt.
 

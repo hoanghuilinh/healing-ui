@@ -7,7 +7,7 @@ import { cn } from "@/registry/healing/lib/utils"
 // Đệm trên dưới 96 (mobile 64), hai khối cách 64 (mobile 48), khung 1280 lề 20 (mobile 16). Desktop: cột địa điểm rộng 300, bản đồ
 // 512x336, các cột cách 64; địa điểm (.Contact text text-only) cách 48, chữ giữa: tên Text lg Semibold, địa chỉ Text md hai dòng
 // cách 4. Mobile (và tablet, như Figma ghi chú bản desktop tràn ở 768): 6 địa điểm xếp dọc cách 24, căn trái, rồi bản đồ cao 240.
-// Bản đồ: ô role="img" có nhãn (FB-105). Figma chỉ có theme default.
+// Bản đồ: ô role="img" có nhãn. Figma chỉ có theme default.
 
 type Location = { city: string; street: string; locality: string }
 

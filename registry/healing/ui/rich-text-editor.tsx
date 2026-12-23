@@ -66,7 +66,7 @@ import {
 } from "@/registry/healing/ui/toolbar"
 
 // Rich text editor theo Figma 9292:559325, thanh công cụ 9291:557668, thanh nổi 9291:557669
-// (docs/mapping/rich-text-editor.md, Claude tự duyệt theo A13, 22/12/2026). Lõi Tiptap 3 (Linh duyệt thư viện 22/12/2026).
+// (docs/mapping/rich-text-editor.md). Lõi Tiptap 3.
 // Trong Field: tự nối nhãn, gợi ý, lỗi như Input. Giá trị là chuỗi HTML.
 
 const LABELS = {

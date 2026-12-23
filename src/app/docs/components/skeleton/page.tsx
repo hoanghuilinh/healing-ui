@@ -171,7 +171,7 @@ export default function SkeletonPage() {
       figmaDiff={
         <>
           <li>Skeleton text là phần con SkeletonText cùng file; lines nhận mọi số (Figma 1 đến 4).</li>
-          <li>Skeleton pattern (thẻ, danh sách ghép sẵn) không thành component: là Blocks (bảng mapping).</li>
+          <li>Skeleton pattern (thẻ, danh sách ghép sẵn) không thành component: tự ghép từ Skeleton.</li>
           <li>Rộng mẫu của line, pill, rectangle là mặc định; bố cục thật ghi đè bằng className.</li>
         </>
       }

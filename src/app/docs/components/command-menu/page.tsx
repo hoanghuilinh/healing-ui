@@ -40,7 +40,7 @@ const PROPS_ITEM = [
 const PROPS_DIALOG = [
   ["open, onOpenChange", "điều khiển mở, đóng (cho phím tắt ⌘K)", ""],
   ["trigger", "nút mở (Button)", ""],
-  ["label", "tên hộp thoại", "\"Bảng lệnh\""],
+  ["label", "tên hộp thoại", "\"Commands\""],
 ] as const
 
 const CODE = `import {
@@ -110,7 +110,7 @@ export default function CommandMenuPage() {
           <li>Ô tìm là combobox điều khiển listbox; mục đang trỏ báo qua aria-activedescendant, focus vẫn ở ô để gõ tiếp.</li>
           <li>↑ ↓ di chuyển, Home End về đầu cuối, Enter chạy lệnh; trong hộp thoại Esc đóng và trả focus về nút mở.</li>
           <li>Nhóm có role group, tên theo tiêu đề. Hết kết quả: CommandMenuEmpty là role status nên trình đọc màn hình báo.</li>
-          <li>Hộp thoại có tên (mặc định &quot;Bảng lệnh&quot;). Phím tắt mở do trang tự bắt; tránh trùng phím của trình duyệt.</li>
+          <li>Hộp thoại có tên (mặc định &quot;Commands&quot;). Phím tắt mở do trang tự bắt; tránh trùng phím của trình duyệt.</li>
           <li>Icon và phím tắt trong mục chỉ trang trí; tên lệnh là chữ của mục.</li>
         </>
       }

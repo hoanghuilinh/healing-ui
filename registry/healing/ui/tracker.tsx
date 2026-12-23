@@ -8,7 +8,7 @@ import {
 } from "@/registry/healing/ui/chart-base"
 import { ChartMarks } from "@/registry/healing/ui/chart-marks"
 
-// Tracker theo Figma 17056:893 (docs/mapping/chart.md, Claude tự duyệt theo A13 ngày 23/12/2026). Tremor có Tracker cùng vai trò;
+// Tracker theo Figma 17056:893 (docs/mapping/chart.md). Tremor có Tracker cùng vai trò;
 // ở đây mỗi ô có status theo nghĩa thay cho tên màu.
 
 type TrackerStatus = "success" | "warning" | "error" | "neutral"

@@ -13,8 +13,8 @@ test("steps: cấu trúc, trạng thái, cỡ", async ({ page }) => {
   const items = list.getByRole("listitem")
   await expect(items).toHaveCount(4)
   await expect(items.nth(1)).toHaveAttribute("aria-current", "step")
-  await expect(items.nth(0)).toContainText("Đã xong")
-  await expect(items.nth(2)).toContainText("Chưa bắt đầu")
+  await expect(items.nth(0)).toContainText("completed")
+  await expect(items.nth(2)).toContainText("not started")
   const icon = (await items.nth(0).locator("[data-slot=step-indicator]").boundingBox())!
   expect(icon.width).toBe(24)
   // Ngang: hai bước cùng hàng.
@@ -28,7 +28,7 @@ test("steps: cấu trúc, trạng thái, cỡ", async ({ page }) => {
 
   const error = page.getByRole("list", { name: "Thanh toán" }).getByRole("listitem").nth(1)
   await expect(error).toHaveAttribute("data-status", "error")
-  await expect(error).toContainText("Có lỗi")
+  await expect(error).toContainText("error")
 })
 
 test("steps: horizontal xếp dọc trên điện thoại", async ({ page }) => {

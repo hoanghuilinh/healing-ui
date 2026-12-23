@@ -8,7 +8,7 @@ import { MarksChartNotes, ChartStateNote } from "@/components/ChartDocNotes"
 import { ComparisonList } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
-import { chartCompare, LABEL_ROW, TEXT_ROWS } from "@/lib/chart-docs"
+import { chartCompare, LABEL_ROW, SERVER_TEXT_ROWS } from "@/lib/chart-docs"
 
 export const metadata: Metadata = { title: "Category bar" }
 
@@ -24,7 +24,7 @@ const PROPS = [
   ],
   ["showLegend", "tên các đoạn dưới thanh", "false"],
   ["showTooltip", "tooltip", "true"],
-  ...TEXT_ROWS,
+  ...SERVER_TEXT_ROWS,
 ] as const
 
 const CODE = `import { CategoryBar } from "@/components/ui/category-bar"

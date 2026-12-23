@@ -18,7 +18,7 @@ import {
   WORLD_WIDTH,
 } from "@/registry/healing/ui/world-map-data"
 
-// World map chart theo Figma 17076:2905 region=world (docs/mapping/chart.md, Claude tự duyệt theo A13 ngày 23/12/2026).
+// World map chart theo Figma 17076:2905 region=world (docs/mapping/chart.md).
 // Đường viền nằm sẵn trong world-map-data nên không cần d3 hay react-simple-maps; chạy được trong Server Component.
 
 type WorldMapDatum = {

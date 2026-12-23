@@ -1,16 +1,12 @@
 "use client"
 
 import * as React from "react"
-import {
-  CircleCheckIcon,
-  EnvelopeIcon,
-  FileIcon,
-  LayersIcon,
-} from "@healing-icons/react"
+import { CircleCheckIcon, EnvelopeIcon, LayersIcon } from "@healing-icons/react"
 
 import { cn } from "@/registry/healing/lib/utils"
 import { Button } from "@/registry/healing/ui/button"
 import { Field, FieldLabel } from "@/registry/healing/ui/field"
+import { FileTypeIcon } from "@/registry/healing/ui/file-type-icon"
 import { FeaturedIcon } from "@/registry/healing/ui/featured-icon"
 import {
   InputGroup,
@@ -30,8 +26,8 @@ import { PaymentMethodIcon } from "@/registry/healing/ui/payment-method-icon"
 // upgrade-plan: ba dòng lợi ích (icon tròn có dấu tích màu success, tên, mô tả Text md), hai nút.
 // payment-method: thẻ phương thức thanh toán: logo 46 x 32, tên, hạn, email nhận hoá đơn; nút Edit (mobile là link).
 // receipt: tệp hoá đơn (icon tệp 40, tên, dung lượng) và hai nút; mobile bỏ khung thẻ, nút xuống dưới.
-// Đệm mobile Figma khác nhau theo type (16, 20, 24): code theo đúng từng type để khớp chiều cao; xem FB-135.
-// Ảnh là ô nền (bg-tertiary). Icon tệp dùng FileIcon vì File type icon còn Planned (Chờ Linh).
+// Đệm mobile Figma khác nhau theo type (16, 20, 24): code theo đúng từng type để khớp chiều cao.
+// Ảnh là ô nền (bg-tertiary).
 
 export type InlineCtaType =
   | "image"
@@ -277,10 +273,7 @@ function Body({ type }: { type: InlineCtaType }) {
       return (
         <div className="flex flex-col gap-3xl tablet:flex-row tablet:items-center tablet:justify-between tablet:gap-2xl tablet:rounded-lg tablet:p-2xl tablet:inset-ring-1 tablet:inset-ring-(--color-border-secondary)">
           <div className="flex min-w-0 items-center gap-xl">
-            <FileIcon
-              aria-hidden
-              className="size-10 shrink-0 text-fg-quaternary"
-            />
+            <FileTypeIcon format="pdf" />
             <div className="flex flex-col text-sm">
               <p className="font-medium text-secondary">Invoice-2026-11.pdf</p>
               <p className="text-tertiary">120 KB</p>

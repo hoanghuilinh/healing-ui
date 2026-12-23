@@ -8,7 +8,7 @@ import { cn } from "@/registry/healing/lib/utils"
 // số Display xl Semibold 60, nhãn Text lg Semibold cách 12.
 // Mobile (Figma): đầu, số liệu xếp dọc cách 32 (số 48), rồi ảnh cao 280 ở cuối; các khối cách 48.
 // Figma desktop có tiêu đề khác ("Build great products, faster than ever") và không có mô tả; code dùng một nội dung cho mọi
-// breakpoint (FB-96), cao desktop vẫn khớp vì cột chữ nằm giữa ảnh 560.
+// breakpoint, cao desktop vẫn khớp vì cột chữ nằm giữa ảnh 560.
 // Ảnh là ô nền bg-tertiary; thay bằng <img> khi có ảnh thật. theme brand: nền bg-brand-section, chữ on-brand, ô ảnh bg-brand-section-subtle.
 
 type Metric = { value: string; label: string }

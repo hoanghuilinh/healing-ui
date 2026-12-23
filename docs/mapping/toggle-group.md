@@ -16,7 +16,7 @@ Khung auto layout ngang, không padding, khe 4 (spacing-xs), không nền, khôn
 | 2 | Size | sm · default · lg | xs · sm · md · lg | `size` ở nhóm, truyền xuống qua context; item vẫn ghi đè được. |
 | 3 | type | `multiple` (Base UI) | single · multiple | Prop `multiple` như Base UI, shadcn. |
 | 4 | Kiểu | variant default · outline, spacing | một kiểu, khe 4 | Không có variant, spacing. |
-| 5 | A11y | role group, aria-pressed | single: radiogroup, radio | Theo Base UI (code quyết hành vi): role group, aria-pressed. Ghi FB-65 sửa mô tả Figma. |
+| 5 | A11y | role group, aria-pressed | single: radiogroup, radio | Theo Base UI (code quyết hành vi): role group, aria-pressed. Mô tả Figma đã sửa theo (FB-65, CS-056). |
 | 6 | Item | Toggle trong context | instance Toggle | ToggleGroupItem là Toggle (icon + accessibleLabel, tooltip, hoặc chữ) với `value` bắt buộc. |
 | 7 | Hướng | orientation | chỉ ngang | `orientation` vertical xếp dọc, mũi tên lên xuống. |
 

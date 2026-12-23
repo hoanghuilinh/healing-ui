@@ -80,7 +80,7 @@ export default function MetricPage() {
       accessibility={
         <>
           <li>Giá trị không phải heading; đọc liền theo thứ tự nhãn, giá trị, xu hướng.</li>
-          <li>MetricTrend có chữ ẩn &quot;Tăng&quot;, &quot;Giảm&quot;, &quot;Không đổi&quot; trước mức đổi; mũi tên aria-hidden; màu chỉ bổ trợ. Số giảm là tin tốt thì đặt trend=&quot;positive&quot; direction=&quot;down&quot;: vẫn đọc &quot;Giảm&quot;.</li>
+          <li>MetricTrend có chữ ẩn &quot;Up&quot;, &quot;Down&quot;, &quot;No change&quot; trước mức đổi; mũi tên aria-hidden; màu chỉ bổ trợ. Số giảm là tin tốt thì đặt trend=&quot;positive&quot; direction=&quot;down&quot;: vẫn đọc &quot;Down&quot;.</li>
           <li>Icon trang trí ẩn với trình đọc; Help icon và action cần tên (accessibleLabel).</li>
         </>
       }
@@ -228,7 +228,7 @@ export default function MetricPage() {
         <>
           <li>Các bật tắt showIcon, showTrend, showSwatch, showLabelIcon, showCount, showHint, showAction, showExtra là prop có nội dung (có thì hiện). Count badge và Help icon gộp vào labelAside.</li>
           <li>Metric card, Metric item là Blocks (Card + Metric), không thành component.</li>
-          <li>MetricTrend có chữ ẩn &quot;Tăng&quot;, &quot;Giảm&quot; cho trình đọc (Figma [A11y] ghi đọc &quot;Up 12%&quot;).</li>
+          <li>MetricTrend có chữ ẩn &quot;Up&quot;, &quot;Down&quot; cho trình đọc, như dòng [A11y] trong Figma (&quot;Up 12%&quot;).</li>
         </>
       }
     />

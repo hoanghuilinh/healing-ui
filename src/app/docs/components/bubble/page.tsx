@@ -34,9 +34,9 @@ const REACTION_PROPS = [
   ["onClick", "thả hoặc bỏ cảm xúc", ""],
 ] as const
 const PICKER_PROPS = [
-  ["aria-label", "tên thanh (role toolbar)", "\"Chọn cảm xúc\""],
+  ["aria-label", "tên thanh (role toolbar)", "\"Pick a reaction\""],
   ["onAddReaction", "có thì hiện nút + cuối thanh (Icon button md tertiary) để mở bảng emoji đầy đủ", ""],
-  ["addLabel", "tên nút +", "\"Thêm cảm xúc\""],
+  ["addLabel", "tên nút +", "\"Add a reaction\""],
   ["BubbleReactionPickerItem: accessibleLabel", "tên cảm xúc (bắt buộc)", ""],
   ["BubbleReactionPickerItem: selected", "mình đã thả: nền bg-brand-primary; aria-pressed", "false"],
 ] as const
@@ -95,7 +95,7 @@ export default function BubblePage() {
         <>
           <li>Danh sách tin đặt trong vùng có role=&quot;log&quot; (aria-live polite) để trình đọc báo tin mới; mỗi tin nên có tên người gửi ẩn (sr-only) nếu giao diện không hiện tên.</li>
           <li>BubbleGroup có name hoặc aria-label thì là role=&quot;group&quot; có tên; dòng trạng thái đọc bằng chữ (&quot;Đã xem&quot;), avatar người xem chỉ bổ sung.</li>
-          <li>Đang soạn (typing) là role=&quot;status&quot; tên &quot;Đang soạn tin&quot;; ba chấm là trang trí, ngừng nháy khi bật giảm chuyển động.</li>
+          <li>Đang soạn (typing) là role=&quot;status&quot; tên &quot;Typing&quot;; ba chấm là trang trí, ngừng nháy khi bật giảm chuyển động.</li>
           <li>BubbleReaction là nút có aria-pressed; tên gồm cảm xúc và số người (ví dụ &quot;Thích, 2&quot;).</li>
           <li>BubbleReactionPicker là role=&quot;toolbar&quot;: Tab vào một lần, ← → đi giữa các cảm xúc, Enter hoặc Space để thả; mỗi ô có tên và aria-pressed.</li>
           <li>Màu không là tín hiệu duy nhất: tin mình và tin người khác còn khác bên canh.</li>
@@ -200,7 +200,7 @@ export default function BubblePage() {
           <li>Slot content (tệp đính kèm phía trên chữ) là children của Bubble; slot reactions là prop reactions.</li>
           <li>Reaction button là BubbleReaction, Reaction picker là BubbleReactionPicker (phần con của Bubble).</li>
           <li>Reaction picker: nút + hiện khi có onAddReaction (Figma showAddButton); vị trí nổi (Popover, Menu) do nơi dùng quyết.</li>
-          <li>Ví dụ dùng icon thay emoji (CLAUDE.md A3); nội dung người dùng gửi có thể là emoji.</li>
+          <li>Ví dụ dùng icon thay emoji; nội dung người dùng gửi có thể là emoji.</li>
           <li>position tự tính trong BubbleGroup; vẫn đặt tay được.</li>
           <li>Message group là BubbleGroup (cùng vai trò, thêm name, avatar, status); không tách component riêng.</li>
         </>

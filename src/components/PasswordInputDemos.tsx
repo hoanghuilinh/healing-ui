@@ -18,7 +18,7 @@ export function PasswordNewDemo({ initial = "" }: { initial?: string }) {
   const id = React.useId()
   return (
     <Field className="max-w-80">
-      <FieldLabel>Mật khẩu mới</FieldLabel>
+      <FieldLabel>New password</FieldLabel>
       <PasswordInput
         icon={<LockIcon />}
         autoComplete="new-password"
@@ -35,9 +35,9 @@ export function PasswordNewDemo({ initial = "" }: { initial?: string }) {
 export function PasswordSignInDemo() {
   return (
     <Field className="max-w-80">
-      <FieldLabel>Mật khẩu</FieldLabel>
+      <FieldLabel>Password</FieldLabel>
       <PasswordInput defaultValue="healing-ui" />
-      <FieldDescription>Không chặn dán mật khẩu từ trình quản lý mật khẩu.</FieldDescription>
+      <FieldDescription>Pasting from a password manager works.</FieldDescription>
     </Field>
   )
 }

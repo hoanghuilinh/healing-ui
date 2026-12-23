@@ -2,8 +2,10 @@
 // Chạy sau `pnpm build` (cần public/r/*.json). Dùng: node --experimental-strip-types scripts/registry-smoke.ts
 // Giữ thư mục thử để xem: SMOKE_KEEP=1. Mỗi component ui có một dòng render trong SAMPLES; component mới
 // chưa có mẫu vẫn được import (build bắt lỗi import, type), và script nhắc thêm mẫu.
+// Trang /vi dựng lại đúng các mẫu đó dưới LabelsProvider đặt ở layout (Server Component), rồi đọc HTML xem đã đổi chữ.
 import { spawn } from "node:child_process"
 import {
+  mkdirSync,
   mkdtempSync,
   readFileSync,
   rmSync,
@@ -422,6 +424,8 @@ const items: Item[] = JSON.parse(
 const ui = items.filter((i) => i.type === "registry:ui")
 // Block (registry:block): cài thêm; file trang đặt theo target (app/<route>/page.tsx) nên next build của dự án thử build luôn.
 const blocks = items.filter((i) => i.type === "registry:block")
+// Bộ chữ dịch: không component nào kéo theo, người dùng tự cài khi cần.
+const packs = ["labels-vi", "labels-ja"]
 
 if (!existsSync(join(PUBLIC_R, "button.json"))) {
   console.error("registry-smoke: thiếu public/r: chạy pnpm build trước")
@@ -509,7 +513,7 @@ try {
   await run("pnpm", ["install"], app)
   await run(
     join(ROOT, "node_modules", ".bin", "shadcn"),
-    ["add", ...[...ui, ...blocks].map((i) => `@healing/${i.name}`), "-y", "-c", app],
+    ["add", ...[...ui, ...blocks].map((i) => i.name).concat(packs).map((name) => `@healing/${name}`), "-y", "-c", app],
     app
   )
 
@@ -531,7 +535,33 @@ try {
     join(app, "app", "page.tsx"),
     `${lines.join("\n")}\n\n${extra.join("\n")}\n\nexport default function Page() {\n  return (\n    <main>\n${body.join("\n")}\n    </main>\n  )\n}\n`
   )
+  mkdirSync(join(app, "app", "vi"))
+  writeFileSync(
+    join(app, "app", "vi", "layout.tsx"),
+    `import type { ReactNode } from "react"
+
+import { LabelsProvider } from "@/lib/labels"
+import { LABELS_VI } from "@/lib/labels-vi"
+
+export default function Layout({ children }: { children: ReactNode }) {
+  return (
+    <LabelsProvider locale="vi-VN" labels={LABELS_VI}>
+      {children}
+    </LabelsProvider>
+  )
+}
+`
+  )
+  writeFileSync(join(app, "app", "vi", "page.tsx"), 'export { default } from "../page"\n')
   await run("pnpm", ["build"], app)
+  // Status badge "in-progress" dựng ở server: tiếng Anh khi không có LabelsProvider, tiếng Việt ở /vi.
+  for (const [file, text] of [
+    ["index.html", "In progress"],
+    ["vi.html", "Đang làm"],
+  ]) {
+    const html = readFileSync(join(app, ".next", "server", "app", file), "utf8")
+    if (!html.includes(text)) throw new Error(`${file} không có chữ "${text}": LabelsProvider không tới được component ở server`)
+  }
   // Khung trục của area, line, bar…: chỉ dùng bên trong các biểu đồ đó, đã dựng cùng chúng.
   const remind = missing.filter((name) => name !== "cartesian-frame")
   if (remind.length)
@@ -539,7 +569,7 @@ try {
       `registry-smoke: chưa có mẫu render cho ${remind.join(", ")} (thêm vào SAMPLES)`
     )
   console.log(
-    `registry-smoke: đạt, cài và build ${[...ui, ...blocks].map((i) => i.name).join(", ")}`
+    `registry-smoke: đạt, cài và build ${[...ui, ...blocks].map((i) => i.name).concat(packs).join(", ")}`
   )
   ok = true
 } finally {

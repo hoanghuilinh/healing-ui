@@ -122,7 +122,7 @@ export default function HoverCardPage() {
       }
       figmaDiff={
         <>
-          <li>Figma không có set Hover card: khung dùng hình Popover. Đề xuất Figma thêm set khi có thiết kế thẻ hồ sơ.</li>
+          <li>Figma không có set Hover card: khung dùng hình Popover.</li>
         </>
       }
     />

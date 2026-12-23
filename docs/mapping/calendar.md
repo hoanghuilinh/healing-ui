@@ -13,8 +13,8 @@ Claude tự duyệt theo A13 (21/12/2026). Nguồn: Figma .Date picker calendar 
 | `weekStartsOn` | Mo đầu tuần | `weekStartsOn` mặc định 1 (Thứ hai) | shadcn mặc định Chủ nhật |
 | `showOutsideDays` | ngày tháng khác hiện mờ 50% (state disabled) | Luôn hiện, mờ, không bấm được | |
 | `buttonVariant` | | (không có) | Nút tháng cố định Button utility tertiary |
-| (không có) | size sm (ô 32) · md (ô 40) | `size` mặc định md | |
-| `locale` (date-fns) | | `locale` chuỗi Intl, mặc định en-US | Không cần date-fns |
+| (không có) | size sm (ô 32) · md (ô 40) | `size` mặc định md | sm: nút tháng, năm đệm 6, cách 2 để "September 2026" vừa 224 px (Figma đệm 8, cách 8: tràn 10 px, FB-163) |
+| `locale` (date-fns) | | `locale` chuỗi Intl; mặc định theo LabelsProvider, rồi en-US | Không cần date-fns. Thứ, tháng, thứ tự năm tháng theo ngôn ngữ (ja, zh: năm trước) |
 | (không có) | hôm nay: nền bg-secondary, viền border-brand | `today` (mặc định ngày máy) | Prop để demo, test cố định ngày |
 | (không có) | showActiveDot (chấm sự kiện) | `hasEvent: (date) => boolean` | Chấm 5; tên ngày đọc thêm "has events" |
 | (không có) | header interactive · static | `header` mặc định interactive | static: chỉ tên tháng, md semibold |

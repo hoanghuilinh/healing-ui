@@ -19,7 +19,7 @@ import { Link } from "@/registry/healing/ui/link"
 import { Progress } from "@/registry/healing/ui/progress"
 
 // Figma: Toast (13766:2045), 5 intent × 4 style × 3 size. Bảng ánh xạ: docs/mapping/toast.md.
-// Hàng đợi, vị trí, vuốt, dừng khi rê chuột hoặc focus, phím Alt+T: sonner (A3). Giao diện: ToastView dựng theo Figma.
+// Hàng đợi, vị trí, vuốt, dừng khi rê chuột hoặc focus, phím Alt+T: sonner. Giao diện: ToastView dựng theo Figma.
 
 type ToastIntent = "neutral" | "information" | "error" | "warning" | "success"
 type ToastVariant = "filled" | "dark" | "light" | "stroke"
@@ -290,7 +290,7 @@ type NotificationViewProps = Omit<React.ComponentProps<"div">, "title"> & {
   time?: React.ReactNode
   /** 0 đến 100: thanh tiến độ md có nhãn dưới (type progress-indicator). */
   progress?: number
-  /** Nhãn đọc của thanh tiến độ. Mặc định "Tiến độ". */
+  /** Nhãn đọc của thanh tiến độ. Mặc định "Progress". */
   progressLabel?: string
   /** Chữ dưới thanh, canh phải (Figma "60% uploaded..."). Mặc định số phần trăm. */
   progressText?: React.ReactNode
@@ -383,7 +383,7 @@ function NotificationView({
         ) : null}
       </div>
       {onClose ? (
-        <CloseButton size="sm" accessibleLabel={closeLabel} onClick={onClose} className="absolute top-md right-md" />
+        <CloseButton size="sm" accessibleLabel={closeLabel ?? labels.close} onClick={onClose} className="absolute top-md right-md" />
       ) : null}
     </div>
   )

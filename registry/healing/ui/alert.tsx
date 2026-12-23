@@ -15,7 +15,7 @@ import { cn } from "@/registry/healing/lib/utils"
 import { CloseButton } from "@/registry/healing/ui/close-button"
 import { FeaturedIcon, type FeaturedIconColor } from "@/registry/healing/ui/featured-icon"
 
-// Alert theo Figma Alert 1130:81134 (docs/mapping/alert.md, Claude tự duyệt theo A13, 16/12/2026).
+// Alert theo Figma Alert 1130:81134 (docs/mapping/alert.md).
 // floating: khung bo 12, padding 16, icon cách chữ 12; dưới 768 px icon và nút X một hàng, chữ xuống dưới.
 // full-width: dải sát mép, không bo, nội dung giữa rộng tối đa 1280, padding 12 / 20; tiêu đề và mô tả cùng dòng.
 // Figma: full-width stroke icon cách chữ 16 (lighter 8).
@@ -169,7 +169,7 @@ function Alert({
               size === "md" ? "py-xl" : "py-sm",
               "pr-5xl pl-2xl tablet:items-center tablet:justify-center tablet:px-5xl",
               size === "sm" ? "items-center" : "items-start",
-              // light: Link gray (text-tertiary) trên nền *-secondary ở chế độ tối dưới 4.5:1 (FB-73): Link trong dải dùng text-secondary.
+              // light: Link gray (text-tertiary) trên nền *-secondary ở chế độ tối dưới 4.5:1: Link trong dải dùng text-secondary.
               variant === "light" && "[&_[data-slot=alert-actions]_a]:text-secondary",
               b.bg,
               className

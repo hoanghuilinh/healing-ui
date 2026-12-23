@@ -6,8 +6,8 @@ import { cn } from "@/registry/healing/lib/utils"
 // (nền chuyển màu 900 sang 700), transparent (kính mờ: nền đen 10%, lớp trắng mờ dần, blur nền 12), transparent-gradient (kính
 // mờ thêm đốm 4 màu nhoè ở góc trên trái), và 5 theme có dải tối neutral-800 (bản của block Hero): gray-strip, gradient-strip,
 // salmon-strip (dải nửa dưới), gray-strip-vertical, gradient-strip-vertical (dải trái rộng 228). Phần màu của theme strip:
-// gray neutral-100, gradient xanh sang hồng, salmon hồng nhạt (Figma để mã màu không gắn biến nên code dùng biến gần nhất,
-// FB-125). Chữ trên dải tối và trên nền đậm màu trắng; tên thương hiệu và biểu tượng không chạm trên phần màu nhạt màu tối.
+// gray neutral-100, gradient xanh sang hồng, salmon hồng nhạt (Figma để mã màu không gắn biến nên code dùng biến gần nhất).
+// Chữ trên dải tối và trên nền đậm màu trắng; tên thương hiệu và biểu tượng không chạm trên phần màu nhạt màu tối.
 // Logo hãng thẻ của Figma (logo thương hiệu thật) thay bằng hình chip trung tính. Chỉ là hình minh hoạ, đặt trong khung aria-hidden.
 
 export type CreditCardTheme =

@@ -1,4 +1,4 @@
-// Logo công ty mẫu cho dải social proof (Figma Company logo 7531:71186, style default, xuất SVG 18/12/2026), khung cao 48.
+// Logo công ty mẫu cho dải social proof (Figma Company logo 7531:71186, style default), khung cao 48.
 // Chữ logo dùng currentColor (màu chữ của nơi đặt logo); logomark giữ màu primitive của Figma qua biến token,
 // không viết mã hex. Bản darkMode của Figma là một màu trắng: block tự ép mọi nét về currentColor ở dark mode và theme brand.
 // Đây là logo hư cấu để dựng mẫu; thay bằng logo thật của khách hàng khi dùng.

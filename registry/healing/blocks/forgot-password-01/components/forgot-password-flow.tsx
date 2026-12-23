@@ -142,7 +142,6 @@ export function ForgotPasswordFlow({ className, ...props }: React.ComponentProps
                 name="password"
                 size="lg"
                 autoComplete="new-password"
-                toggleLabel="Show password"
                 aria-describedby={`${id}-rules`}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
@@ -156,7 +155,6 @@ export function ForgotPasswordFlow({ className, ...props }: React.ComponentProps
                 name="confirm"
                 size="lg"
                 autoComplete="new-password"
-                toggleLabel="Show password"
                 value={confirm}
                 onChange={(e) => setConfirm(e.target.value)}
                 required
@@ -164,10 +162,10 @@ export function ForgotPasswordFlow({ className, ...props }: React.ComponentProps
               {mismatch ? <FieldError>Passwords don’t match.</FieldError> : null}
             </Field>
             <RequirementList id={`${id}-rules`} size="md" className="gap-xl">
-              <RequirementItem status={ruleStatus(longEnough)} statusLabel={longEnough ? "met" : "not met"}>
+              <RequirementItem status={ruleStatus(longEnough)}>
                 Must be at least 8 characters
               </RequirementItem>
-              <RequirementItem status={ruleStatus(special)} statusLabel={special ? "met" : "not met"}>
+              <RequirementItem status={ruleStatus(special)}>
                 Must contain one special character
               </RequirementItem>
             </RequirementList>

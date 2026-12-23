@@ -7,7 +7,7 @@ import { cva } from "class-variance-authority"
 import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 
-// Avatar theo Figma 14237:8818 (docs/mapping/avatar.md, Claude tự duyệt theo A13, 16/12/2026).
+// Avatar theo Figma 14237:8818 (docs/mapping/avatar.md).
 // Ba set status (bottom, top, icon) gộp thành AvatarBadge như shadcn; Avatar empty icon là AvatarFallback
 // không có chữ; Avatar profile photo là size 4xl, 5xl, 6xl.
 // Số đo theo size đặt bằng biến CSS trên gốc để phần con dùng chung:

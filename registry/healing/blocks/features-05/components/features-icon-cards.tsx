@@ -15,7 +15,7 @@ import { Link } from "@/registry/healing/ui/link"
 
 // Block features-05 (Figma Features section 1344:104, type icon-cards-01): chữ đầu căn trái như features-03; 4 thẻ nền
 // bg-secondary (góc vuông như Figma) đệm 24 (mobile 20): Featured icon lg brand solid, cách 64 (mobile 48) là tên, mô tả và Link
-// "Learn more" cách 16. Desktop 4 cột cách 24 (tablet 2 cột), mobile xếp dọc cách 24. Figma mobile bỏ Link trong thẻ (FB-111):
+// "Learn more" cách 16. Desktop 4 cột cách 24 (tablet 2 cột), mobile xếp dọc cách 24. Figma mobile bỏ Link trong thẻ:
 // code giữ Link để nhất quán nên mobile cao hơn 40 mỗi thẻ. Figma chỉ có theme default.
 
 type Feature = {

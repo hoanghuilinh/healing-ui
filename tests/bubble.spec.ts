@@ -29,13 +29,13 @@ test("Bubble: góc theo vị trí, cảm xúc bật tắt, đang soạn", async 
   await reaction.click()
   await expect(reaction).toHaveAttribute("aria-pressed", before === "true" ? "false" : "true")
 
-  await expect(page.getByRole("status", { name: "Đang soạn tin" }).first()).toBeVisible()
+  await expect(page.getByRole("status", { name: "Typing" }).first()).toBeVisible()
 })
 
 test("BubbleReactionPicker: toolbar, phím mũi tên, kích thước Figma", async ({ page }) => {
   await page.goto("/docs/components/bubble")
   await page.waitForLoadState("networkidle")
-  const bar = page.getByRole("toolbar", { name: "Chọn cảm xúc" })
+  const bar = page.getByRole("toolbar", { name: "Pick a reaction" })
   const box = await bar.boundingBox()
   expect(box).toMatchObject({ width: 300, height: 48 })
   const items = bar.locator("[data-slot=bubble-reaction-picker-item]")
@@ -46,7 +46,7 @@ test("BubbleReactionPicker: toolbar, phím mũi tên, kích thước Figma", asy
   await expect(items.nth(1)).toBeFocused()
   await page.keyboard.press("Enter")
   await expect(items.nth(1)).toHaveAttribute("aria-pressed", "false")
-  await expect(bar.getByRole("button", { name: "Thêm cảm xúc" })).toBeVisible()
+  await expect(bar.getByRole("button", { name: "Add a reaction" })).toBeVisible()
 })
 
 test("BubbleGroup: tên, avatar đáy chuỗi, trạng thái (Figma Message group)", async ({ page }) => {

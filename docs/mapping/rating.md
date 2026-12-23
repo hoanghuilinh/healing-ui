@@ -12,7 +12,7 @@ Claude tự duyệt theo A13 (17/12/2026). Nguồn: Figma Rating 16521:35559, Ra
 | value (text) + padding lớp Stars | `value` (số) | Khác có lý do: code tô theo phần trăm, Figma đặt padding tay |
 | showValue | `showValue` | Giống |
 | showCount + count (text) | `count` (số) | Có count thì hiện |
-| [A11y] role img, aria-label câu đầy đủ | `label` (mặc định "Được đánh giá 4,3 trên 5, 2.184 lượt") | Giống |
+| [A11y] role img, aria-label câu đầy đủ | `label` (mặc định "Rated 4.3 out of 5, 2,184 reviews") | Giống |
 
 ## Rating input
 
@@ -44,4 +44,4 @@ Không thành component: Field + FieldLabel + RatingInput + chữ diễn giải 
 Claude tự duyệt theo A13. Trang so Figma và code: Rating https://claude.ai/artifact/AGQv5L2cdMcvxv7PUaE4Ti; Rating input https://claude.ai/artifact/Cs3TB83LQRKKXy3KkzsPXc; Rating scale https://claude.ai/artifact/GaNep3JSyg3z3rwDJsZQGi
 - Sửa: sao rỗng có viền 1 px fg-quaternary như Figma (Rating và RatingInput; invalid đổi màu viền sang border-error, bỏ lớp sao outline chồng); lớp rỗng của Rating cắt bỏ phần đã tô.
 - Sửa (RatingScale): ô mặt cảm xúc cách 8 px; mặt thứ 5 dùng face-grin như Figma.
-- Giữ có chủ đích: số 4,5 theo locale vi-VN (Figma 4.5); viền code nằm giữa mép sao (Figma phía trong), lệch dưới 1 px.
+- Số theo `locale` (mặc định en-US như Figma: 4.5; vi-VN: 4,5). Giữ có chủ đích: viền code nằm giữa mép sao (Figma phía trong), lệch dưới 1 px.

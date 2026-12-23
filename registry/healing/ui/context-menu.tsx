@@ -22,8 +22,8 @@ import {
   type MenuSize,
 } from "@/registry/healing/ui/menu"
 
-// Context menu theo Figma Context menu 11547:540792 (docs/mapping/context-menu.md, Claude tự duyệt theo CLAUDE.md A13
-// ngày 16/12/2026). Hình giống Menu (cùng Menu item, khung, size); khác cách mở: chuột phải, nhấn giữ trên màn cảm ứng,
+// Context menu theo Figma Context menu 11547:540792 (docs/mapping/context-menu.md).
+// Hình giống Menu (cùng Menu item, khung, size); khác cách mở: chuột phải, nhấn giữ trên màn cảm ứng,
 // phím Shift+F10 hoặc phím Menu. Base UI ContextMenu dùng chung phần con với Menu, nên các phần con là bí danh của Menu.
 // Khác shadcn: size sm · md đặt ở ContextMenu; tone danger thay variant destructive (như Menu).
 

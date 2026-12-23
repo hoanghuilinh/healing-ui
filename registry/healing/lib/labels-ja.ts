@@ -3,7 +3,7 @@
 import type { LabelPack } from "@/registry/healing/lib/labels"
 import { CHART_LABELS_JA } from "@/registry/healing/ui/chart-labels"
 
-// Bộ chữ tiếng Nhật cho LabelsProvider (Claude tự duyệt theo A13, 23/12/2026). Cách dùng và cách sửa vài chữ: xem labels-vi.ts.
+// Bộ chữ tiếng Nhật cho LabelsProvider. Cách dùng và cách sửa vài chữ: xem labels-vi.ts.
 
 const remove = (name?: string) => (name ? `${name}を削除` : "削除")
 
@@ -214,6 +214,7 @@ const LABELS_JA = {
   "inline-field": {
     decrease: "減らす",
     increase: "増やす",
+    numberField: "数値入力欄",
     colorPicker: "カラーピッカー",
   },
   "input-otp": {
@@ -250,6 +251,11 @@ const LABELS_JA = {
   },
   meter: { poor: "低い", fair: "普通", good: "良好" },
   metric: { up: "増加", down: "減少", flat: "変化なし" },
+  "number-input": {
+    decrease: "減らす",
+    increase: "増やす",
+    field: "数値入力欄",
+  },
   pagination: {
     nav: "ページ送り",
     more: "省略されたページ",
@@ -364,6 +370,10 @@ const LABELS_JA = {
     signIn: (network: string) => `${network}でログイン`,
     group: "ログイン方法",
   },
+  slider: {
+    rangeStart: (value: string) => `${value}（範囲の開始）`,
+    rangeEnd: (value: string) => `${value}（範囲の終了）`,
+  },
   spinner: { loading: "読み込み中" },
   "status-badge": {
     "to-do": "未着手",
@@ -390,7 +400,7 @@ const LABELS_JA = {
   tag: { remove },
   "tag-input": {
     list: "追加したタグ",
-    remove,
+    remove: (tag: string) => `${tag}を削除`,
     removeInvalid: (tag: string) => `${tag}を削除、無効な値`,
     added: (tag: string) => `${tag}を追加しました`,
     removed: (tag: string) => `${tag}を削除しました`,

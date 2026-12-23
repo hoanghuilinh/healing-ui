@@ -211,7 +211,7 @@ function DayPlannerRoot({
     >
       <div className="flex h-8 items-center">
         {title ?? (
-          <h2 className="text-md font-semibold text-primary">
+          <h2 className="text-md font-semibold text-primary first-letter:uppercase">
             {fmt.month.format(date)}
           </h2>
         )}

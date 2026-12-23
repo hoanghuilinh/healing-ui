@@ -12,7 +12,7 @@ import { Badge } from "@/registry/healing/ui/badge"
 // (mobile 48). Tab (Feature tab vertical): viền trên 4 (đang chọn border-brand, còn lại border-tertiary), đệm trên 20, chữ giữa:
 // tên Text lg Semibold, địa chỉ Text md hai dòng cách 4. Desktop 3 tab chia đều, mobile xếp dọc cách 40.
 // Tab theo mẫu APG (tablist, aria-selected, aria-controls); bản đồ là tabpanel đổi nhãn theo cửa hàng.
-// Bản đồ: Figma dùng ảnh chụp có logo nhà cung cấp (FB-105); code là ô role="img" có nhãn. Figma chỉ có theme default.
+// Bản đồ: Figma dùng ảnh chụp có logo nhà cung cấp; code là ô role="img" có nhãn. Figma chỉ có theme default.
 
 type Store = { city: string; street: string; locality: string }
 

@@ -4,7 +4,7 @@ import { PreviewCard as PreviewCardPrimitive } from "@base-ui/react/preview-card
 
 import { cn } from "@/registry/healing/lib/utils"
 
-// Không có set Figma (bảng mapping): khung dùng chung hình Popover (bo radius-xl, viền border-secondary, bg-primary,
+// Không có set Figma: khung dùng chung hình Popover (bo radius-xl, viền border-secondary, bg-primary,
 // shadow-lg, đệm 16, rộng 320). Khung shadcn Hover Card (Base UI Preview Card). Bảng ánh xạ: docs/mapping/hover-card.md.
 
 /** Thẻ xem trước khi rê chuột hoặc focus vào liên kết (hồ sơ, trang). Chỉ để xem: không đặt thao tác bắt buộc bên trong. */

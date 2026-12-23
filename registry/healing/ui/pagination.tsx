@@ -13,7 +13,7 @@ import { Link } from "@/registry/healing/ui/link"
 
 // Pagination theo Figma Pagination 1115:68622 (type page-*, card-*; shape; breakpoint; size), Pagination compact 18798:1694
 // (numbers · range, size 2xs · xs · sm, showFirstLast) và Pagination item 18798:1320 (size, style, shape, current, state).
-// docs/mapping/pagination.md, Claude tự duyệt theo CLAUDE.md A13 ngày 17/12/2026.
+// docs/mapping/pagination.md.
 // Khung shadcn: Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationPrevious, PaginationNext,
 // PaginationEllipsis. Thêm PaginationFirst, PaginationLast, PaginationDetails; các type của Figma là cách ghép (docs).
 

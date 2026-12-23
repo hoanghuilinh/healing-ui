@@ -5,8 +5,8 @@ import * as React from "react"
 import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 
-// Skip link theo Figma Skip link 16777:108 (docs/mapping/skip-link.md, Claude tự duyệt theo CLAUDE.md A13
-// ngày 16/12/2026). WCAG 2.4.1: phần tử đầu tiên của trang; ẩn tới khi nhận focus bằng phím, rồi hiện ở góc
+// Skip link theo Figma Skip link 16777:108 (docs/mapping/skip-link.md).
+// WCAG 2.4.1: phần tử đầu tiên của trang; ẩn tới khi nhận focus bằng phím, rồi hiện ở góc
 // trên trái, nằm trên mọi lớp. Bấm thì chuyển focus vào vùng nội dung chính.
 
 const LABELS = { main: "Skip to main content" }

@@ -9,7 +9,7 @@ import { cn } from "@/registry/healing/lib/utils"
 import { selectTriggerVariants } from "@/registry/healing/ui/select"
 
 // Time picker theo Figma Time picker 17010:24086 và .Time picker menu 17010:22117
-// (docs/mapping/time-picker.md, Claude tự duyệt theo CLAUDE.md A13 ngày 17/12/2026).
+// (docs/mapping/time-picker.md).
 // shadcn chưa có; ô dùng chung hình với Select (selectTriggerVariants), menu là Base UI Popover chứa các cột
 // listbox Giờ, Phút (và Buổi khi 12h). Giá trị luôn là chuỗi "HH:mm" 24 giờ như <input type="time">.
 // Bàn phím (Figma A11y): ↑ ↓ đổi giá trị ngay, Home End, Tab sang cột kế, Enter xác nhận và đóng, Esc đóng và

@@ -182,7 +182,7 @@ export default function ButtonGroupPage() {
       figmaDiff={
         <>
           <li>icon (false, stepper, leading, only) không phải prop của nhóm: đặt icon, ButtonGroupText vào từng mục.</li>
-          <li>current thành pressed (aria-pressed), chỉ cho công cụ bật tắt; chọn một dùng Segmented control (bảng mapping mục Trùng).</li>
+          <li>current thành pressed (aria-pressed), chỉ cho công cụ bật tắt; chọn một dùng Segmented control.</li>
           <li>iconPosition=dot: đặt Dot làm con, khoảng cách tự lên 8.</li>
         </>
       }

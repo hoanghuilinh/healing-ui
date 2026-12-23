@@ -44,7 +44,7 @@ test("avatar: badge status có tên đọc, badge icon có label, vị trí theo
   await page.goto(PAGE)
   await page.waitForLoadState("networkidle")
   const status = page.locator('section[aria-labelledby="status"]')
-  for (const name of ["Đang online", "Offline", "Bận", "Vắng mặt", "Có thông báo mới"]) {
+  for (const name of ["Online", "Offline", "Busy", "Away", "New notification"]) {
     await expect(status.getByRole("img", { name, exact: true }).first()).toBeVisible()
   }
   await expect(page.locator('section[aria-labelledby="badge-icon"]').getByRole("img", { name: "Đã xác minh" })).toBeVisible()

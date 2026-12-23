@@ -12,7 +12,7 @@ import { InputGroup, InputGroupAddon, InputGroupInput } from "@/registry/healing
 import { selectTriggerVariants } from "@/registry/healing/ui/select"
 
 // Combobox theo Figma Combobox 16826:15221 (multiple, size, invalid, state; showShortcut, showDescription) và
-// .Select menu item 3281:380429 (docs/mapping/combobox.md, Claude tự duyệt theo CLAUDE.md A13 ngày 17/12/2026).
+// .Select menu item 3281:380429 (docs/mapping/combobox.md).
 // Khung shadcn (Base UI Combobox): Root, Input (trong InputGroup), Content (Portal + Positioner + Popup), List, Item,
 // Empty, Group, Label, Separator, Chips, Chip, ChipsInput, Value. Khác shadcn: size đặt ở Combobox (ô, chip, menu cùng cỡ);
 // ô có icon kính lúp đầu và phím tắt cuối như Figma, mũi tên xuống tắt mặc định; menu tự neo vào cả khung chip.

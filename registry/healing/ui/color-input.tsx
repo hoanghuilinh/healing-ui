@@ -9,8 +9,8 @@ import { cn } from "@/registry/healing/lib/utils"
 import { ColorPicker, ColorSwatch, type ColorPickerProps } from "@/registry/healing/ui/color-picker"
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@/registry/healing/ui/input-group"
 
-// Color input theo Figma Color input 18559:306955 (docs/mapping/color-input.md, Claude tự duyệt theo CLAUDE.md A13
-// ngày 17/12/2026). Ô Input group: đầu ô là nút ô màu mở Color picker (popover), sau là ô gõ mã hex.
+// Color input theo Figma Color input 18559:306955 (docs/mapping/color-input.md).
+// Ô Input group: đầu ô là nút ô màu mở Color picker (popover), sau là ô gõ mã hex.
 // Gõ mã sai: aria-invalid khi rời ô, giữ màu cũ. Figma: size xs · sm · md · lg cùng thang Input; read-only không mở picker.
 
 const LABELS = { open: "Open color picker", dialog: "Color picker" }

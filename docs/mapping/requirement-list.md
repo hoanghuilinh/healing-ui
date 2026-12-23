@@ -19,4 +19,4 @@
 | slot items | children | |
 | .Requirement item | `RequirementItem` | li |
 | `status` pending · met · failed | `status` | |
-| (không có) | `statusLabel` | Chữ đọc kèm trạng thái, mặc định tiếng Việt |
+| (không có) | `statusLabel` | Chữ đọc kèm trạng thái, mặc định not met yet, met, not met |

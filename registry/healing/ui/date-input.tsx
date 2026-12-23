@@ -122,6 +122,7 @@ function DateTextField({
   locale,
   className,
   onBlur,
+  onKeyDown,
   ...props
 }: DateTextFieldProps) {
   const labels = useLabels("date-input", LABELS)
@@ -136,6 +137,15 @@ function DateTextField({
       setText(formatDateText(value, locale))
   }
   const { order, separator } = datePattern(locale)
+  /** Gõ xong (rời ô, Enter): "2026/3/5" viết đủ thành "2026/03/05"; chữ chưa thành ngày thì báo lỗi định dạng. */
+  const settle = () => {
+    if (text === "" || text.length === 10) return
+    const d = parseDateText(text, locale)
+    onInvalidChange(!d)
+    if (!d) return
+    setText(formatDateText(d, locale))
+    onCommit(d)
+  }
   return (
     <InputGroupInput
       type="text"
@@ -158,9 +168,12 @@ function DateTextField({
         } else onInvalidChange(false)
       }}
       onBlur={(e) => {
-        // Rời ô khi chưa gõ đủ: báo lỗi định dạng.
-        if (text !== "" && !parseDateText(text, locale)) onInvalidChange(true)
+        settle()
         onBlur?.(e)
+      }}
+      onKeyDown={(e) => {
+        if (e.key === "Enter") settle()
+        onKeyDown?.(e)
       }}
       className={className}
       {...props}

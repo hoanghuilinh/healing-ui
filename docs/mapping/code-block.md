@@ -17,7 +17,7 @@
 | Code block (type horizontal, vertical) | `CodeBlock` | `CodeBlock variant` | |
 | (số dòng horizontal) | `showLineNumbers` | `showLineNumbers` (mặc định theo variant) | |
 | showActions | `CodeBlockCopyButton` (children) | `copyButton` (mặc định true), `actions` | Figma mặc định bật. |
-| showMaskContent | (không) | `collapsible`, `collapsedHeight` | Nút Xem thêm có aria-expanded. |
+| showMaskContent | (không) | `collapsible`, `collapsedHeight` | Nút Show more có aria-expanded. |
 | type=vertical-with-tabs, showHeaderCopyButton | (không) | `CodeBlockTabs items` | Base UI Tabs, activateOnFocus. |
 | .Code block tabs | (không) | tab trong `CodeBlockTabs` | |
 | Button utility (copy) | `CodeBlockCopyButton` | `CodeBlockCopyButton` (Icon button 2xs) | |
@@ -25,11 +25,11 @@
 ## Khác (có lý do)
 
 - Tô màu không dùng shiki: thêm thư viện cần Linh duyệt (A13). Tô nhẹ bằng một biểu thức cho họ JavaScript; ngôn ngữ khác chữ trơn.
-- Nút phóng to (arrows-expand) không làm sẵn: hành vi chưa rõ trong Figma; Xem thêm đã mở hết mã, ai cần thì thêm qua `actions`.
-- Chữ "Show more" thành "Xem thêm" (đổi bằng `expandLabel`).
+- Nút phóng to (arrows-expand) không làm sẵn: hành vi chưa rõ trong Figma; Show more đã mở hết mã, ai cần thì thêm qua `actions`.
+- Chữ "Show more", "Show less" đổi bằng `expandLabel`, `collapseLabel` hoặc LabelsProvider.
 
 ## Lên Stable (17/12/2026)
 
 Claude tự duyệt theo A13. Trang so Figma và code (3 kiểu, rộng 720): https://claude.ai/artifact/RJ1hH5Dqth71FgmqrW16Qk
-- Sửa: nút chép, actions nổi góc phải (cách mép 12 horizontal, 8 trong thẻ vertical), mã chạy hết bề rộng; mã cách cột số dòng 20; thu gọn: chỉ chữ mờ dần (lớp phủ màu nền), nút Xem thêm đè lên phần che mờ cách đáy 32; thẻ mã vertical viền phía ngoài và bóng lg, khung bóng xs; CodeBlockTabs thêm expandLabel, collapseLabel.
+- Sửa: nút chép, actions nổi góc phải (cách mép 12 horizontal, 8 trong thẻ vertical), mã chạy hết bề rộng; mã cách cột số dòng 20; thu gọn: chỉ chữ mờ dần (lớp phủ màu nền), nút Show more đè lên phần che mờ cách đáy 32; thẻ mã vertical viền phía ngoài và bóng lg, khung bóng xs; CodeBlockTabs thêm expandLabel, collapseLabel.
 - Giữ: màu tô cú pháp theo luật chung (Figma vẽ tay, không nhất quán giữa hai ví dụ); khung horizontal ôm theo mã (Figma cố định 478); tab chỉ một nút chép ở đầu khung; bo khung tab đều 20 (Figma trên 12 dưới 20).

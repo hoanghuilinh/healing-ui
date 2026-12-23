@@ -2,7 +2,7 @@ import * as React from "react"
 
 import { cn } from "@/registry/healing/lib/utils"
 
-// Delta bar theo Figma 17066:125 (docs/mapping/chart.md, Claude tự duyệt theo A13 ngày 23/12/2026). Tên prop theo Tremor DeltaBar.
+// Delta bar theo Figma 17066:125 (docs/mapping/chart.md). Tên prop theo Tremor DeltaBar.
 
 type DeltaBarProps = Omit<React.ComponentProps<"div">, "children"> & {
   /** Chênh lệch có dấu: dương sang phải, âm sang trái. */

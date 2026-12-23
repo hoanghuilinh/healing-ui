@@ -20,7 +20,7 @@ import { SocialLogo } from "@/registry/healing/ui/social-button"
 // không có mũi tên; đệm trên dưới 64.
 // Thân (đệm dưới 96, mobile 64): desktop cụm 1024 giữa khung: thanh bên 240 dính khi cuộn (vạch, mục lục trỏ tới các h2, vạch, nút chép
 // link và chia sẻ) cách thân bài 672 là 64. Cuối bài: vạch border-secondary, đệm trên 24, hàng tag; dưới desktop thêm nút chia sẻ cách 24.
-// Lệch Figma có lý do: tiêu đề Figma rộng 768 tràn sang ảnh, code giữ trong cột chữ (FB-94); khung nổi bật cuối bài đặt tên "Conclusion"
+// Lệch Figma có lý do: tiêu đề Figma rộng 768 tràn sang ảnh, code giữ trong cột chữ; khung nổi bật cuối bài đặt tên "Conclusion"
 // để khớp mục cuối của mục lục. Ảnh là ô nền bg-tertiary.
 
 type Author = { name: string; role: string; initials: string }

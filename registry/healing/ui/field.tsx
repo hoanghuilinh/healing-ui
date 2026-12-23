@@ -14,8 +14,8 @@ import { cva } from "class-variance-authority"
 import { cn } from "@/registry/healing/lib/utils"
 import { Label, type LabelProps } from "@/registry/healing/ui/label"
 
-// Field theo Figma Field 16465:7362 và base .Hint text 17185:2753 (docs/mapping/field.md,
-// Linh duyệt trang so sánh Field và Input group 14/12/2026). Bọc Base UI Field: tự nối nhãn,
+// Field theo Figma Field 16465:7362 và base .Hint text 17185:2753 (docs/mapping/field.md).
+// Bọc Base UI Field: tự nối nhãn,
 // mô tả, lỗi với control; .Hint text thành FieldDescription (gợi ý) và FieldError (lỗi).
 
 type HintSize = "sm" | "md" | "lg" | "xl"

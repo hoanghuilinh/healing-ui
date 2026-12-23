@@ -8,7 +8,7 @@ import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 import { buttonVariants } from "@/registry/healing/ui/button-variants"
 
-// Close button theo Figma 2763:420129 (docs/mapping/close-button.md, Claude tự duyệt theo A13, 16/12/2026).
+// Close button theo Figma 2763:420129 (docs/mapping/close-button.md).
 // Nút X đóng Dialog, Drawer, Toast, Alert, Popover. Màu, viền, focus dùng chung buttonVariants (base là tertiary,
 // overlay và overlay-light như Button); khung riêng vì thang size dài hơn Icon button (5xs 16 đến xl 48) và icon xl là 24.
 

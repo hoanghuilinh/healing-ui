@@ -15,7 +15,7 @@ import {
 // Thân bài (Figma Rich text, cột 672 giữa khung, đệm dưới 96, mobile 64): đoạn mở đầu, tiêu đề mục lg và md, danh sách số. Không có
 // phần cuối bài.
 // Lệch Figma có lý do: Figma ghi hai tab "Monthly billing / Annual billing" (chép từ mẫu bảng giá), không hợp trang chính sách;
-// code đổi thành "Full policy / Summary" và cho tab đổi nội dung thật (FB-94).
+// code đổi thành "Full policy / Summary" và cho tab đổi nội dung thật.
 // Figma mobile đệm dưới thân bài 96, code giữ 64 như các type khác.
 
 // Thân bài theo Figma Rich text (các Content item). Tablet trở lên dùng số đo desktop.

@@ -7,7 +7,7 @@ import { Select as SelectPrimitive } from "@base-ui/react/select"
 import { ChevronDownIcon, MinusIcon, PlusIcon } from "@healing-icons/react"
 
 import { DEFAULT_COLOR, normalizeHex } from "@/registry/healing/lib/color"
-import { useLabels } from "@/registry/healing/lib/labels"
+import { useLabels, useLocale } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 import { ButtonUtility } from "@/registry/healing/ui/button-utility"
 import { ColorPicker, ColorSwatch, type ColorPickerProps } from "@/registry/healing/ui/color-picker"
@@ -16,7 +16,7 @@ import { ColorPicker, ColorSwatch, type ColorPickerProps } from "@/registry/heal
 // Ô một dòng cho panel thuộc tính: nhãn trong ô bên trái (label thật), giá trị bên phải căn phải.
 // Khung vẽ viền bằng inset-ring như Input; focus-within thì viền brand 2 và vòng focus (Figma state=focused).
 
-const LABELS = { decrease: "Decrease", increase: "Increase", colorPicker: "Color picker" }
+const LABELS = { decrease: "Decrease", increase: "Increase", numberField: "Number field", colorPicker: "Color picker" }
 
 type InlineFieldSize = "xs" | "sm" | "md"
 
@@ -123,25 +123,34 @@ function InlineFieldNumber({
   decrementLabel,
   incrementLabel,
   disabled: disabledProp,
+  locale,
   ...props
 }: InlineFieldNumberProps) {
   const labels = useLabels("inline-field", LABELS)
+  const sharedLocale = useLocale()
   const { controlId, disabled, size } = useInlineField()
   return (
     <NumberFieldPrimitive.Root
       id={controlId}
       data-slot="inline-field-number"
       disabled={disabled || disabledProp}
+      locale={locale ?? sharedLocale}
       className={cn("flex min-w-0 flex-1 items-center justify-end", GAP[size], className)}
       {...props}
     >
-      <NumberFieldPrimitive.Input placeholder={placeholder} className={cn(VALUE_TEXT, "w-full flex-1 tabular-nums")} />
+      <NumberFieldPrimitive.Input
+        placeholder={placeholder}
+        aria-roledescription={labels.numberField}
+        className={cn(VALUE_TEXT, "w-full flex-1 tabular-nums")}
+      />
       <NumberFieldPrimitive.Decrement
         data-slot="inline-field-decrement"
+        aria-label={decrementLabel ?? labels.decrease}
         render={<ButtonUtility size="4xs" hierarchy="tertiary" icon={<MinusIcon />} accessibleLabel={decrementLabel ?? labels.decrease} tooltip={false} />}
       />
       <NumberFieldPrimitive.Increment
         data-slot="inline-field-increment"
+        aria-label={incrementLabel ?? labels.increase}
         render={<ButtonUtility size="4xs" hierarchy="tertiary" icon={<PlusIcon />} accessibleLabel={incrementLabel ?? labels.increase} tooltip={false} />}
       />
     </NumberFieldPrimitive.Root>
