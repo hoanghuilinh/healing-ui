@@ -42,6 +42,8 @@ type ColorPickerPopoverProps = Pick<
   align?: "start" | "center" | "end"
   id?: string
   className?: string
+  /** Nút mở. */
+  ref?: React.Ref<HTMLButtonElement>
 }
 
 const TRIGGER: Record<ColorPickerPopoverTrigger, string> = {
@@ -79,6 +81,7 @@ function ColorPickerPopover({
   align,
   id,
   className,
+  ref,
   ...pickerProps
 }: ColorPickerPopoverProps) {
   const label = useLabels("color-picker-popover", LABELS, labelProp === undefined ? undefined : { color: labelProp }).color
@@ -93,6 +96,7 @@ function ColorPickerPopover({
 
   const button = (
     <PopoverPrimitive.Trigger
+      ref={ref}
       id={triggerId}
       data-slot="color-picker-popover-trigger"
       data-trigger={trigger}

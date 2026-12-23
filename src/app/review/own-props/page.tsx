@@ -1,0 +1,451 @@
+"use client"
+
+import * as React from "react"
+
+import { AudioWaveform } from "@/registry/healing/ui/audio-player"
+import { Calendar } from "@/registry/healing/ui/calendar"
+import { ChartMarks } from "@/registry/healing/ui/chart-marks"
+import { CodeBlockTabs } from "@/registry/healing/ui/code-block"
+import { ColorInput } from "@/registry/healing/ui/color-input"
+import { ColorPickerPopover } from "@/registry/healing/ui/color-picker-popover"
+import { DateInput } from "@/registry/healing/ui/date-input"
+import { DatePicker } from "@/registry/healing/ui/date-picker"
+import { EditableHeading } from "@/registry/healing/ui/editable-heading"
+import {
+  Field,
+  FieldDescription,
+  FieldError,
+  FieldLabel,
+} from "@/registry/healing/ui/field"
+import { FileUploadDropzone } from "@/registry/healing/ui/file-upload"
+import {
+  InlineField,
+  InlineFieldColor,
+} from "@/registry/healing/ui/inline-field"
+import { Input } from "@/registry/healing/ui/input"
+import { Meter } from "@/registry/healing/ui/meter"
+import {
+  PromptInput,
+  PromptInputFooter,
+  PromptInputSubmit,
+  PromptInputTextarea,
+} from "@/registry/healing/ui/prompt-input"
+import {
+  Questionnaire,
+  QuestionnaireActions,
+  QuestionnaireChoice,
+  QuestionnaireChoices,
+  QuestionnaireItem,
+  QuestionnaireNext,
+  QuestionnaireTitle,
+} from "@/registry/healing/ui/questionnaire"
+import { RatingInput } from "@/registry/healing/ui/rating"
+import {
+  ResizableHandle,
+  ResizablePanel,
+  ResizablePanelGroup,
+} from "@/registry/healing/ui/resizable"
+import { RichTextEditor } from "@/registry/healing/ui/rich-text-editor"
+import { SearchBar } from "@/registry/healing/ui/search-bar"
+import { SocialButton } from "@/registry/healing/ui/social-button"
+import {
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsSelect,
+  TabsTrigger,
+} from "@/registry/healing/ui/tabs"
+import { TagInput } from "@/registry/healing/ui/tag-input"
+import { TimePicker } from "@/registry/healing/ui/time-picker"
+import { TreeView, TreeViewItem } from "@/registry/healing/ui/tree-view"
+import { VideoPlayer } from "@/registry/healing/ui/video-player"
+import {
+  WheelPicker,
+  WheelPickerColumn,
+} from "@/registry/healing/ui/wheel-picker"
+
+// Trang thử của tests/own-props.spec.ts: mỗi component nhận ref, sự kiện, style mà bên trong nó cũng dùng, như khi nơi dùng
+// đặt vào sản phẩm. window.lab.refs: phần tử mà ref đang trỏ; lab.calls: số lần sự kiện của nơi dùng được gọi;
+// lab.stop: tên sự kiện mà nơi dùng gọi preventDefault().
+
+type Lab = {
+  refs: Record<string, HTMLElement | null>
+  calls: Record<string, number>
+  stop: string
+  /** Đổi tên từ ngoài trong lúc ô tiêu đề đang gõ dở. */
+  rename?: (title: string) => void
+}
+
+const lab: Lab = { refs: {}, calls: {}, stop: "" }
+
+/** Ref dạng hàm có trả hàm dọn (React 19); giữ nguyên một hàm cho mỗi tên để không gắn lại mỗi lần vẽ. */
+const cache = new Map<string, React.RefCallback<HTMLElement>>()
+function ref(name: string) {
+  const known = cache.get(name)
+  if (known) return known
+  const attach = (el: HTMLElement | null) => {
+    lab.refs[name] = el
+    return () => {
+      lab.refs[name] = null
+    }
+  }
+  cache.set(name, attach)
+  return attach
+}
+
+/** Mọi sự kiện trong danh sách, mỗi cái đếm vào lab.calls["tên.onX"]. */
+function on(name: string, ...events: string[]) {
+  return Object.fromEntries(
+    events.map((event) => [
+      event,
+      (e: React.SyntheticEvent) => {
+        const key = `${name}.${event}`
+        lab.calls[key] = (lab.calls[key] ?? 0) + 1
+        if (lab.stop === key) e.preventDefault()
+      },
+    ])
+  )
+}
+
+const count = (name: string) => () => {
+  lab.calls[name] = (lab.calls[name] ?? 0) + 1
+}
+
+function Case({ name, children }: { name: string; children: React.ReactNode }) {
+  return (
+    <section
+      data-case={name}
+      className="flex w-100 flex-col items-start gap-md rounded-lg bg-primary p-xl inset-ring inset-ring-(--color-border-secondary)"
+    >
+      <h2 className="text-sm font-medium text-secondary">{name}</h2>
+      {children}
+    </section>
+  )
+}
+
+const PEAKS = Array.from({ length: 80 }, (_, i) => ((i * 7) % 20) / 20 + 0.1)
+const INSTALL = [
+  { value: "npm", label: "npm", code: "npm install one" },
+  { value: "bun", label: "bun", code: "bun add one" },
+]
+const INSTALL_TWO = [
+  { value: "npm", label: "npm", code: "npm install two" },
+  { value: "bun", label: "bun", code: "bun add two" },
+  { value: "yarn", label: "yarn", code: "yarn add two" },
+]
+
+function TabsCase() {
+  const [scroll, setScroll] = React.useState(false)
+  return (
+    <Case name="tabs">
+      <button type="button" onClick={() => setScroll((v) => !v)}>
+        Toggle scroll buttons
+      </button>
+      <Tabs ref={ref("tabs")} defaultValue="t1" className="w-full">
+        <TabsList ref={ref("tabs-list")} scrollButtons={scroll}>
+          {Array.from({ length: 9 }, (_, i) => (
+            <TabsTrigger key={i} value={`t${i + 1}`}>
+              Section {i + 1}
+            </TabsTrigger>
+          ))}
+        </TabsList>
+        <TabsSelect
+          aria-label="Sections"
+          items={Array.from({ length: 9 }, (_, i) => ({
+            value: `t${i + 1}`,
+            label: `Section ${i + 1}`,
+          }))}
+        />
+        {Array.from({ length: 9 }, (_, i) => (
+          <TabsContent key={i} value={`t${i + 1}`}>
+            Panel {i + 1}
+          </TabsContent>
+        ))}
+      </Tabs>
+    </Case>
+  )
+}
+
+function TagInputCase() {
+  const [multi, setMulti] = React.useState(false)
+  return (
+    <Case name="tag-input">
+      <button type="button" onClick={() => setMulti((v) => !v)}>
+        Toggle layout
+      </button>
+      <TagInput
+        ref={ref("tag-input")}
+        aria-label="Labels"
+        defaultValue={["Design", "Research"]}
+        layout={multi ? "multi-line" : "single-line"}
+      />
+    </Case>
+  )
+}
+
+function CodeTabsCase() {
+  const [manager, setManager] = React.useState("npm")
+  return (
+    <Case name="code-tabs">
+      <CodeBlockTabs
+        aria-label="One"
+        className="w-full"
+        items={INSTALL}
+        value={manager}
+        onValueChange={setManager}
+      />
+      <CodeBlockTabs
+        aria-label="Two"
+        className="w-full"
+        items={INSTALL_TWO}
+        value={manager}
+        onValueChange={setManager}
+      />
+    </Case>
+  )
+}
+
+function WheelCase() {
+  const [value, setValue] = React.useState("5")
+  return (
+    <Case name="wheel-picker">
+      <WheelPicker aria-label="Number">
+        <WheelPickerColumn
+          ref={ref("wheel")}
+          aria-label="Value"
+          options={Array.from({ length: 20 }, (_, i) => String(i + 1))}
+          value={value}
+          onValueChange={setValue}
+          {...on(
+            "wheel",
+            "onKeyDown",
+            "onWheel",
+            "onPointerDown",
+            "onPointerMove",
+            "onPointerUp"
+          )}
+        />
+      </WheelPicker>
+    </Case>
+  )
+}
+
+function HeadingCase() {
+  const [title, setTitle] = React.useState("Plan")
+  React.useEffect(() => {
+    lab.rename = setTitle
+  }, [])
+  return (
+    <Case name="editable-heading">
+      <EditableHeading
+        aria-label="Title"
+        value={title}
+        onValueChange={(next) => {
+          setTitle(next)
+          count("heading.save")()
+        }}
+        {...on("heading", "onFocus", "onBlur")}
+      />
+    </Case>
+  )
+}
+
+export default function OwnPropsPage() {
+  React.useEffect(() => {
+    ;(window as Window & { lab?: Lab }).lab = lab
+  }, [])
+  return (
+    <main className="flex flex-wrap items-start gap-xl p-xl">
+      <Case name="waveform">
+        <AudioWaveform ref={ref("waveform")} peaks={PEAKS} className="w-60" />
+        <AudioWaveform peaks={PEAKS} className="w-60" />
+      </Case>
+
+      <Case name="calendar">
+        <Calendar
+          ref={ref("calendar")}
+          defaultMonth={new Date(2026, 9, 1)}
+          today={new Date(2026, 9, 8)}
+        />
+      </Case>
+
+      <Case name="chart-marks">
+        <ChartMarks
+          ref={ref("marks")}
+          label="Marks"
+          marks={[
+            { id: "a", heading: "First mark" },
+            { id: "b", heading: "Second mark" },
+          ]}
+          {...on(
+            "marks",
+            "onPointerMove",
+            "onPointerDown",
+            "onPointerLeave",
+            "onFocus",
+            "onBlur",
+            "onKeyDown"
+          )}
+        >
+          <div className="flex gap-xs">
+            <span data-mark="a" className="size-10 bg-brand-solid" />
+            <span data-mark="b" className="size-10 bg-brand-solid" />
+          </div>
+        </ChartMarks>
+      </Case>
+
+      <Case name="field-error">
+        <Field invalid>
+          <FieldLabel>Email</FieldLabel>
+          <Input defaultValue="linh" />
+          <FieldDescription>We never share it.</FieldDescription>
+          <FieldError ref={ref("field-error")}>Enter a full email.</FieldError>
+        </Field>
+      </Case>
+
+      <Case name="prompt-input">
+        <PromptInput
+          ref={ref("prompt")}
+          className="w-full"
+          onSubmit={count("prompt.submit")}
+        >
+          <PromptInputTextarea aria-label="Ask" />
+          <PromptInputFooter>
+            <PromptInputSubmit {...on("send", "onClick")} />
+          </PromptInputFooter>
+        </PromptInput>
+        <PromptInput
+          className="w-full"
+          defaultValue="Next question"
+          onSubmit={count("streaming.submit")}
+        >
+          <PromptInputTextarea aria-label="Ask again" />
+          <PromptInputFooter>
+            <PromptInputSubmit
+              status="streaming"
+              onStop={count("stop.onStop")}
+              {...on("stop", "onClick")}
+            />
+          </PromptInputFooter>
+        </PromptInput>
+      </Case>
+
+      <Case name="questionnaire">
+        <Questionnaire
+          ref={ref("questionnaire")}
+          items={[{ name: "goal" }, { name: "team" }]}
+        >
+          <QuestionnaireItem name="goal">
+            <QuestionnaireTitle>What is the goal?</QuestionnaireTitle>
+            <QuestionnaireChoices>
+              <QuestionnaireChoice value="book">Book</QuestionnaireChoice>
+              <QuestionnaireChoice value="sell">Sell</QuestionnaireChoice>
+            </QuestionnaireChoices>
+          </QuestionnaireItem>
+          <QuestionnaireItem name="team">
+            <QuestionnaireTitle>Who is on the team?</QuestionnaireTitle>
+            <QuestionnaireChoices>
+              <QuestionnaireChoice value="solo">Just me</QuestionnaireChoice>
+            </QuestionnaireChoices>
+          </QuestionnaireItem>
+          <QuestionnaireActions>
+            <QuestionnaireNext />
+          </QuestionnaireActions>
+        </Questionnaire>
+      </Case>
+
+      <Case name="resizable">
+        <ResizablePanelGroup ref={ref("resizable")} className="h-24 w-90">
+          <ResizablePanel defaultSize={50} minSize={20}>
+            Left
+          </ResizablePanel>
+          <ResizableHandle aria-label="Resize left" />
+          <ResizablePanel>Right</ResizablePanel>
+        </ResizablePanelGroup>
+      </Case>
+
+      <Case name="search-bar">
+        <SearchBar ref={ref("search")} aria-label="Search" />
+      </Case>
+
+      <TabsCase />
+      <TagInputCase />
+
+      <Case name="tree-view">
+        <TreeView
+          ref={ref("tree")}
+          aria-label="Files"
+          defaultExpanded={["src"]}
+        >
+          <TreeViewItem value="src" label="src">
+            <TreeViewItem value="app" label="app.tsx" />
+          </TreeViewItem>
+          <TreeViewItem value="readme" label="README.md" />
+        </TreeView>
+      </Case>
+
+      <Case name="video-player">
+        <VideoPlayer
+          ref={ref("video")}
+          label="Demo"
+          size="md"
+          {...on(
+            "video",
+            "onClick",
+            "onPlay",
+            "onPause",
+            "onEnded",
+            "onTimeUpdate",
+            "onLoadedMetadata",
+            "onDurationChange",
+            "onVolumeChange"
+          )}
+        />
+      </Case>
+
+      <WheelCase />
+
+      <Case name="rating">
+        <RatingInput
+          aria-label="Score"
+          defaultValue={1}
+          {...on("rating", "onMouseLeave")}
+        />
+      </Case>
+
+      <HeadingCase />
+
+      <Case name="file-upload">
+        <FileUploadDropzone
+          className="w-full"
+          {...on("drop", "onDragEnter", "onDragOver", "onDragLeave")}
+        />
+      </Case>
+
+      <Case name="style">
+        <Meter label="Health" value={78} className="w-full" />
+        <SocialButton social="google" style={{ marginTop: 8 }} />
+        <SocialButton social="facebook" style={{ marginTop: 8 }} />
+      </Case>
+
+      <Case name="form-refs">
+        <DateInput ref={ref("date-input")} aria-label="Date" />
+        <DateInput ref={ref("date-range")} mode="range" aria-label="Dates" />
+        <DatePicker ref={ref("date-picker")} aria-label="Due date" />
+        <TimePicker ref={ref("time-picker")} aria-label="Time" />
+        <ColorInput ref={ref("color-input")} aria-label="Brand color" />
+        <ColorPickerPopover ref={ref("color-popover")} label="Theme" />
+        <InlineField label="Fill">
+          <InlineFieldColor ref={ref("inline-color")} />
+        </InlineField>
+        <RichTextEditor
+          ref={ref("editor")}
+          aria-label="Notes"
+          className="w-full"
+        />
+      </Case>
+
+      <CodeTabsCase />
+    </main>
+  )
+}

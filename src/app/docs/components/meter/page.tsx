@@ -20,6 +20,7 @@ const PROPS = [
   ["showMarker", "vạch chỉ giá trị 4 px viền bg-primary", "true"],
   ["showZoneLabels", "tên vùng quanh cung (zones) · nhãn min, max ở hai đầu (single)", "true"],
   ["format, locale", "định dạng số (Intl.NumberFormat)", "locale theo LabelsProvider, rồi en-US"],
+  ["className", "đổi bề rộng (w-40, w-full…): chiều cao và chữ quanh cung co theo tỉ lệ", ""],
 ] as const
 
 const CODE = `import { Meter } from "@/components/ui/meter"

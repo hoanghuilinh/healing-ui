@@ -109,6 +109,7 @@ function PromptInput({
   className,
   fieldClassName,
   children,
+  ref,
   ...props
 }: PromptInputProps) {
   const labels = useLabels("prompt-input", LABELS)
@@ -116,6 +117,7 @@ function PromptInput({
   const [inner, setInner] = React.useState(defaultValue)
   const value = valueProp ?? inner
   const formRef = React.useRef<HTMLFormElement>(null)
+  React.useImperativeHandle(ref, () => formRef.current!, [])
   const setValue = React.useCallback(
     (v: string) => {
       if (valueProp === undefined) setInner(v)
@@ -292,6 +294,7 @@ function PromptInputSubmit({
   accessibleLabel,
   stopLabel,
   disabled,
+  onClick,
   ...props
 }: PromptInputSubmitProps) {
   const labels = useLabels("prompt-input", LABELS)
@@ -304,6 +307,7 @@ function PromptInputSubmit({
         icon={<MediaStopOutlineIcon />}
         accessibleLabel={stopLabel ?? labels.stop}
         onClick={(e) => {
+          onClick?.(e)
           // Dừng xong là nút này thành nút gửi ngay trong lần bấm đó; không chặn thì trình duyệt gửi luôn chữ đang gõ dở.
           e.preventDefault()
           onStop?.()
@@ -320,6 +324,7 @@ function PromptInputSubmit({
       icon={<ArrowUpIcon />}
       accessibleLabel={accessibleLabel ?? labels.send}
       disabled={disabled || listening || !value.trim()}
+      onClick={onClick}
       {...props}
     />
   )

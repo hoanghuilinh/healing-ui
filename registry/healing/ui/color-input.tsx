@@ -39,6 +39,8 @@ type ColorInputProps = {
   name?: string
   placeholder?: string
   className?: string
+  /** Ô gõ mã màu, để form đưa focus về khi báo lỗi. */
+  ref?: React.Ref<HTMLInputElement>
   "aria-label"?: string
   "aria-labelledby"?: string
   "aria-describedby"?: string
@@ -65,6 +67,7 @@ function ColorInput({
   name,
   placeholder = BLACK,
   className,
+  ref,
   ...aria
 }: ColorInputProps) {
   const labels = useLabels("color-input", LABELS)
@@ -141,6 +144,7 @@ function ColorInput({
         </PopoverPrimitive.Root>
       </InputGroupAddon>
       <InputGroupInput
+        ref={ref}
         id={id}
         name={name}
         value={draft ?? value}

@@ -78,12 +78,14 @@ function TreeView({
   className,
   onKeyDown,
   onFocus,
+  ref,
   ...props
 }: TreeViewProps) {
   const [expanded, expandedList, setExpanded] = useControlledSet(expandedProp, defaultExpanded, onExpandedChange)
   const [selected, selectedList, setSelected] = useControlledSet(selectedProp, defaultSelected, onSelectedChange)
   const [focused, setFocused] = React.useState<string | null>(null)
-  const ref = React.useRef<HTMLUListElement>(null)
+  const own = React.useRef<HTMLUListElement>(null)
+  React.useImperativeHandle(ref, () => own.current!, [])
   const typeahead = React.useRef({ text: "", at: 0 })
 
   const toggle = React.useCallback(
@@ -93,7 +95,7 @@ function TreeView({
       if (next === isOpen) return
       // Thu nhánh đang chứa điểm Tab: điểm Tab về nhánh đó, không mất khỏi cây.
       if (!next && focused) {
-        const node = ref.current?.querySelector<HTMLElement>(`[role=treeitem][data-value="${CSS.escape(value)}"]`)
+        const node = own.current?.querySelector<HTMLElement>(`[role=treeitem][data-value="${CSS.escape(value)}"]`)
         if (node?.querySelector(`[role=treeitem][data-value="${CSS.escape(focused)}"]`)) setFocused(value)
       }
       setExpanded(next ? [...expandedList, value] : expandedList.filter((v) => v !== value))
@@ -110,7 +112,7 @@ function TreeView({
     [selectionMode, selected, selectedList, setSelected]
   )
 
-  const items = () => Array.from(ref.current?.querySelectorAll<HTMLElement>("[role=treeitem]") ?? [])
+  const items = () => Array.from(own.current?.querySelectorAll<HTMLElement>("[role=treeitem]") ?? [])
 
   function move(target: HTMLElement | undefined) {
     if (!target?.dataset.value) return
@@ -178,7 +180,7 @@ function TreeView({
     <TreeCtx.Provider value={ctx}>
       <LevelCtx.Provider value={1}>
         <ul
-          ref={ref}
+          ref={own}
           role="tree"
           data-slot="tree-view"
           aria-multiselectable={selectionMode === "multiple" || undefined}

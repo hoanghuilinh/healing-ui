@@ -64,9 +64,18 @@ function ChartMarks({
   tooltip = "panel",
   className,
   children,
+  onPointerMove,
+  onPointerDown,
+  onPointerLeave,
+  onPointerCancel,
+  onFocus,
+  onBlur,
+  onKeyDown,
+  ref,
   ...props
 }: ChartMarksProps) {
   const root = React.useRef<HTMLDivElement>(null)
+  React.useImperativeHandle(ref, () => root.current!, [])
   const [active, setActive] = React.useState<Active | null>(null)
   const mark = active && marks.find((item) => item.id === active.id)
   const by = active?.by
@@ -168,18 +177,35 @@ function ChartMarks({
       role="application"
       aria-label={label}
       tabIndex={0}
-      onPointerMove={(event) => event.pointerType !== "touch" && point(event)}
-      onPointerDown={point}
-      onPointerLeave={(event) =>
-        event.pointerType !== "touch" && by !== "key" && setActive(null)
-      }
-      onPointerCancel={() => setActive(null)}
+      onPointerMove={(event) => {
+        onPointerMove?.(event)
+        if (event.pointerType !== "touch") point(event)
+      }}
+      onPointerDown={(event) => {
+        onPointerDown?.(event)
+        point(event)
+      }}
+      onPointerLeave={(event) => {
+        onPointerLeave?.(event)
+        if (event.pointerType !== "touch" && by !== "key") setActive(null)
+      }}
+      onPointerCancel={(event) => {
+        onPointerCancel?.(event)
+        setActive(null)
+      }}
       onFocus={(event) => {
+        onFocus?.(event)
         if (event.currentTarget.matches(":focus-visible"))
           show(mark ?? marks.find((item) => shown(root.current, item)))
       }}
-      onBlur={() => setActive(null)}
-      onKeyDown={move}
+      onBlur={(event) => {
+        onBlur?.(event)
+        setActive(null)
+      }}
+      onKeyDown={(event) => {
+        onKeyDown?.(event)
+        if (!event.defaultPrevented) move(event)
+      }}
       className={cn(
         "relative rounded-sm outline-none focus-visible:shadow-focus-ring",
         // Hình SVG tự vẽ viền riêng: outline của chúng là khung chữ nhật.

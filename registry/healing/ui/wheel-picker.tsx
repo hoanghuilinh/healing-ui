@@ -80,6 +80,12 @@ function WheelPickerColumn({
   align = "left",
   disabled = false,
   className,
+  onKeyDown,
+  onPointerDown,
+  onPointerMove,
+  onPointerUp,
+  onPointerCancel,
+  ref,
   ...props
 }: WheelPickerColumnProps) {
   const options = React.useMemo(() => rawOptions.map(norm), [rawOptions])
@@ -87,7 +93,8 @@ function WheelPickerColumn({
   const value = valueProp ?? inner
   const index = Math.max(0, options.findIndex((o) => o.value === value))
   const drag = React.useRef<{ y: number; start: number } | null>(null)
-  const wheelAcc = React.useRef(0)
+  const own = React.useRef<HTMLDivElement>(null)
+  React.useImperativeHandle(ref, () => own.current!, [])
 
   const select = (i: number) => {
     const next = options[Math.min(options.length - 1, Math.max(0, i))]
@@ -96,12 +103,35 @@ function WheelPickerColumn({
     onValueChange?.(next.value)
   }
 
+  const step = React.useRef<(by: number) => void>(null)
+  React.useEffect(() => {
+    step.current = (by) => select(index + by)
+  })
+  // Nghe cuộn bằng sự kiện gốc: React nghe kiểu passive nên không giữ được trang đứng yên, bánh xe trôi khỏi con trỏ.
+  React.useEffect(() => {
+    const el = own.current
+    if (!el) return
+    let rest = 0
+    const onWheel = (e: WheelEvent) => {
+      if (e.ctrlKey || !e.deltaY) return
+      e.preventDefault()
+      rest += e.deltaY
+      if (Math.abs(rest) < ROW) return
+      // Mỗi lần nhiều nhất một hàng: một nấc chuột là một giá trị, trackpad vẫn trôi liền mạch.
+      step.current?.(Math.sign(rest))
+      rest %= ROW
+    }
+    el.addEventListener("wheel", onWheel, { passive: false })
+    return () => el.removeEventListener("wheel", onWheel)
+  }, [])
+
   const labels: (string | null)[] = []
   for (let k = -VISIBLE; k <= VISIBLE; k++) labels.push(options[index + k]?.label ?? null)
   const longest = options.reduce((a, o) => (o.label.length > a.length ? o.label : a), "")
 
   return (
     <div
+      ref={own}
       role="spinbutton"
       tabIndex={disabled ? -1 : 0}
       aria-valuenow={index}
@@ -117,30 +147,32 @@ function WheelPickerColumn({
         className
       )}
       onKeyDown={(e) => {
-        const step: Record<string, number> = { ArrowUp: -1, ArrowDown: 1, PageUp: -5, PageDown: 5 }
-        if (e.key in step) select(index + step[e.key])
+        onKeyDown?.(e)
+        if (e.defaultPrevented) return
+        const by: Record<string, number> = { ArrowUp: -1, ArrowDown: 1, PageUp: -5, PageDown: 5 }
+        if (e.key in by) select(index + by[e.key])
         else if (e.key === "Home") select(0)
         else if (e.key === "End") select(options.length - 1)
         else return
         e.preventDefault()
       }}
-      onWheel={(e) => {
-        wheelAcc.current += e.deltaY
-        const n = Math.trunc(wheelAcc.current / ROW)
-        if (n !== 0) {
-          wheelAcc.current -= n * ROW
-          select(index + n)
-        }
-      }}
       onPointerDown={(e) => {
+        onPointerDown?.(e)
+        if (e.defaultPrevented || e.button !== 0) return
         drag.current = { y: e.clientY, start: index }
         e.currentTarget.setPointerCapture(e.pointerId)
       }}
       onPointerMove={(e) => {
+        onPointerMove?.(e)
         if (!drag.current) return
         select(drag.current.start + Math.round((drag.current.y - e.clientY) / ROW))
       }}
+      onPointerCancel={(e) => {
+        onPointerCancel?.(e)
+        drag.current = null
+      }}
       onPointerUp={(e) => {
+        onPointerUp?.(e)
         const d = drag.current
         drag.current = null
         // Bấm (không kéo) vào hàng lân cận: chọn hàng đó.

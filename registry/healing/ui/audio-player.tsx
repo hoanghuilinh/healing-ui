@@ -73,12 +73,14 @@ function AudioWaveform({
   peaks,
   progress = 1,
   className,
+  ref,
   ...props
 }: AudioWaveformProps) {
-  const ref = React.useRef<HTMLDivElement>(null)
+  const own = React.useRef<HTMLDivElement>(null)
+  React.useImperativeHandle(ref, () => own.current!, [])
   const [count, setCount] = React.useState(48)
   React.useEffect(() => {
-    const el = ref.current
+    const el = own.current
     if (!el) return
     const measure = () =>
       setCount(Math.max(1, Math.floor((el.clientWidth + 2) / PITCH)))
@@ -93,7 +95,7 @@ function AudioWaveform({
   )
   return (
     <div
-      ref={ref}
+      ref={own}
       data-slot="audio-waveform"
       aria-hidden
       className={cn(

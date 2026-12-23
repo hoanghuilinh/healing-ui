@@ -268,11 +268,13 @@ export function BlogFeaturedTabs({
   posts = POSTS,
   categories = CATEGORIES,
   className,
+  ref,
   ...props
 }: BlogFeaturedTabsProps) {
   const [query, setQuery] = React.useState("")
   const [expanded, setExpanded] = React.useState(false)
   const rootRef = React.useRef<HTMLDivElement>(null)
+  React.useImperativeHandle(ref, () => rootRef.current!, [])
   const [featured, ...rest] = posts
 
   const visible = (category: string) => {

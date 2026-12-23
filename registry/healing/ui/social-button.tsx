@@ -93,6 +93,7 @@ function SocialButton({
   iconOnly = false,
   children,
   className,
+  style,
   ...props
 }: SocialButtonProps) {
   const labels = useLabels("social-button", LABELS)
@@ -109,8 +110,8 @@ function SocialButton({
       className={cn(BASE, iconOnly ? SIZE[size].icon : SIZE[size].text, solid ? SOLID : WHITE, className)}
       style={
         solid
-          ? ({ "--social-bg": brand.bg, "--social-bg-hover": brand.bgHover, "--social-text": brand.text } as unknown as React.CSSProperties)
-          : undefined
+          ? ({ "--social-bg": brand.bg, "--social-bg-hover": brand.bgHover, "--social-text": brand.text, ...style } as unknown as React.CSSProperties)
+          : style
       }
       {...props}
     >

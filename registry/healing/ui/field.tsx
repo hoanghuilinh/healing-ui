@@ -239,24 +239,14 @@ function HintAside({ className, children }: { className?: string; children: Reac
  */
 function FieldError({ className, size, icon = true, match, aside, children, ...props }: FieldErrorProps) {
   const ctx = React.useContext(FieldContext)
-  const { setErrorCount } = ctx
-  // Base UI chỉ gắn phần tử khi lỗi hiện: ref báo cho Field để FieldDescription nhường chỗ.
-  const shownRef = React.useCallback(
-    (el: HTMLDivElement | null) => {
-      if (!el) return
-      setErrorCount((n) => n + 1)
-      return () => setErrorCount((n) => n - 1)
-    },
-    [setErrorCount]
-  )
   return (
     <FieldPrimitive.Error
-      ref={shownRef}
       data-slot="field-error"
       match={match ?? (ctx.invalid ? true : undefined)}
       className={cn(hintVariants({ size: size ?? ctx.size }), "text-error-primary", className)}
       {...props}
     >
+      <ErrorShown />
       {(children != null || icon) && (
         <>
           {icon && <HintIcon icon={CircleWarningIcon} className="text-fg-error-secondary" />}
@@ -266,6 +256,16 @@ function FieldError({ className, size, icon = true, match, aside, children, ...p
       {aside != null && <HintAside>{aside}</HintAside>}
     </FieldPrimitive.Error>
   )
+}
+
+/** Báo cho Field là dòng lỗi đang hiện, để FieldDescription nhường chỗ. Base UI chỉ dựng nội dung này khi có lỗi. */
+function ErrorShown() {
+  const { setErrorCount } = React.useContext(FieldContext)
+  React.useLayoutEffect(() => {
+    setErrorCount((n) => n + 1)
+    return () => setErrorCount((n) => n - 1)
+  }, [setErrorCount])
+  return null
 }
 
 /** Thông báo của trình duyệt khi không có children (Base UI mặc định hiện validationMessage). */

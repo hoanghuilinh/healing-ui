@@ -22,8 +22,8 @@ function runCheck(): { code: number; out: string } {
   }
 }
 
-/** content: tạo file mới rồi xoá; prepend: chèn vào đầu một file có sẵn rồi hoàn lại. */
-type Case = { name: string; file: string; content?: string; prepend?: string; expect: string[] }
+/** content: tạo file mới rồi xoá; prepend: chèn vào đầu một file có sẵn rồi hoàn lại. reject: dòng không được báo (báo nhầm). */
+type Case = { name: string; file: string; content?: string; prepend?: string; expect: string[]; reject?: string[] }
 
 const CASES: Case[] = [
   {
@@ -87,6 +87,26 @@ const CASES: Case[] = [
     expect: ['nhóm chữ "dots" phải trùng tên file: "dot"', "labels-vi.ts  [labels]  thiếu dot._selftest", "labels-ja.ts  [labels]  thiếu dot._selftest"],
   },
   {
+    name: "own-props: component mất ref, sự kiện của mình, hoặc nuốt sự kiện của nơi dùng",
+    file: "registry/healing/ui/_selftest.tsx",
+    content: `import * as React from "react"
+type A = Omit<React.ComponentProps<"div">, "id"> & { size?: "sm" }
+export function A({ size, ...props }: A) {
+  const own = React.useRef<HTMLDivElement>(null)
+  return <div ref={own} id={size} onBlur={() => own.current?.focus()} {...props} />
+}
+export function B({ onBlur, ...props }: A) {
+  return <div onBlur={onBlur} {...props} onFocus={() => {}} />
+}
+`,
+    expect: [
+      "_selftest.tsx:5  [own-props]  ref trên <div>: nơi dùng truyền ref thì ref của component bị mất",
+      "_selftest.tsx:5  [own-props]  onBlur trên <div>: nơi dùng truyền onBlur thì onBlur của component bị mất",
+      "_selftest.tsx:8  [own-props]  onFocus trên <div>: nơi dùng truyền onFocus thì onFocus của nơi dùng bị mất",
+    ],
+    reject: ["[own-props]  id trên", "_selftest.tsx:8  [own-props]  onBlur"],
+  },
+  {
     name: "registry-names: hai block có file trùng tên khác nội dung",
     file: "registry/healing/blocks/features-36/components/credit-card.tsx",
     prepend: "// _selftest\n",
@@ -130,6 +150,7 @@ for (const c of CASES) {
     console.log(`${c.name}: exit ${r.code}`)
     if (r.code === 0) fail("check:rules không báo lỗi")
     for (const e of c.expect) if (!r.out.includes(e)) fail(`thiếu dòng chứa "${e}"`)
+    for (const e of c.reject ?? []) if (r.out.includes(e)) fail(`báo nhầm dòng chứa "${e}"`)
   } finally {
     if (before !== null) writeFileSync(path, before)
     else rmSync(path, { force: true })

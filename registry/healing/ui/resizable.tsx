@@ -48,8 +48,9 @@ function initialSizes(panels: PanelInfo[]) {
 }
 
 /** Nhóm các vùng đổi kích thước được. Con trực tiếp: ResizablePanel xen ResizableHandle. */
-function ResizablePanelGroup({ direction = "horizontal", onLayout, className, children, ...props }: ResizablePanelGroupProps) {
+function ResizablePanelGroup({ direction = "horizontal", onLayout, className, children, ref, ...props }: ResizablePanelGroupProps) {
   const groupRef = React.useRef<HTMLDivElement>(null)
+  React.useImperativeHandle(ref, () => groupRef.current!, [])
   const registry = React.useRef(new Map<string, PanelInfo>())
   const [panels, setPanels] = React.useState<PanelInfo[]>([])
   const [sizes, setSizes] = React.useState<number[]>([])

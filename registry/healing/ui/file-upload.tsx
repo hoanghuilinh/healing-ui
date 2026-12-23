@@ -72,6 +72,9 @@ function FileUploadDropzone({
   icon,
   disabled,
   onClick,
+  onDragEnter,
+  onDragOver,
+  onDragLeave,
   ...props
 }: FileUploadDropzoneProps) {
   const labels = useLabels("file-upload", LABELS)
@@ -108,14 +111,17 @@ function FileUploadDropzone({
           if (!e.defaultPrevented) inputRef.current?.click()
         }}
         onDragEnter={(e) => {
+          onDragEnter?.(e)
           e.preventDefault()
           if (!disabled) setDragover(true)
         }}
         onDragOver={(e) => {
+          onDragOver?.(e)
           e.preventDefault()
           if (!disabled) e.dataTransfer.dropEffect = "copy"
         }}
         onDragLeave={(e) => {
+          onDragLeave?.(e)
           if (!e.currentTarget.contains(e.relatedTarget as Node)) setDragover(false)
         }}
         onDrop={(e) => {

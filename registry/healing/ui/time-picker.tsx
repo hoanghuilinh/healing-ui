@@ -62,6 +62,8 @@ type TimePickerProps = {
   id?: string
   name?: string
   className?: string
+  /** Ô mở danh sách, để form đưa focus về khi báo lỗi. */
+  ref?: React.Ref<HTMLButtonElement>
   "aria-label"?: string
   "aria-labelledby"?: string
   "aria-describedby"?: string
@@ -203,6 +205,7 @@ function TimePicker({
   id,
   name,
   className,
+  ref,
   ...aria
 }: TimePickerProps) {
   const labels = useLabels("time-picker", DEFAULT_LABELS, labelsProp)
@@ -255,6 +258,7 @@ function TimePicker({
   return (
     <PopoverPrimitive.Root open={open} onOpenChange={(next) => setOpen(next)}>
       <PopoverPrimitive.Trigger
+        ref={ref}
         id={id}
         disabled={disabled}
         data-slot="time-picker"

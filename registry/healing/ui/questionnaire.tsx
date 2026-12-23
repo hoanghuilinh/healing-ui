@@ -100,9 +100,11 @@ function Questionnaire({
   children,
   onSubmit,
   onKeyDown,
+  ref,
   ...props
 }: QuestionnaireProps) {
   const formRef = React.useRef<HTMLFormElement>(null)
+  React.useImperativeHandle(ref, () => formRef.current!, [])
   const [indexState, setIndexState] = React.useState(defaultIndex)
   const index = Math.min(indexProp ?? indexState, items.length - 1)
   const [answers, setAnswers] = React.useState<Record<string, Answer>>(() =>
@@ -295,7 +297,8 @@ function QuestionnaireItem({
   )
 }
 
-type QuestionnaireTitleProps = React.ComponentProps<"h3"> & {
+// id của câu hỏi, giải thích, lỗi do component đặt: nhóm đáp án trỏ tới chúng bằng aria-labelledby, aria-describedby.
+type QuestionnaireTitleProps = Omit<React.ComponentProps<"h3">, "id"> & {
   /** Cấp tiêu đề theo trang. Mặc định 3. */
   level?: 2 | 3 | 4
 }
@@ -326,7 +329,7 @@ function QuestionnaireTitle({
 function QuestionnaireDescription({
   className,
   ...props
-}: React.ComponentProps<"p">) {
+}: Omit<React.ComponentProps<"p">, "id">) {
   const { descriptionId } = useRequired(ItemContext, "QuestionnaireDescription")
   return (
     <p
@@ -466,7 +469,7 @@ function QuestionnaireError({
   className,
   children,
   ...props
-}: React.ComponentProps<"p">) {
+}: Omit<React.ComponentProps<"p">, "id">) {
   const labels = useLabels("questionnaire", LABELS)
   const { invalid } = useRequired(RootContext, "QuestionnaireError")
   const { errorId } = useRequired(ItemContext, "QuestionnaireError")

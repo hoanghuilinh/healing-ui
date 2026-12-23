@@ -213,6 +213,7 @@ function CalendarRoot(props: CalendarProps) {
     fromYear,
     toYear,
     className,
+    ref,
     ...rest
   } = props
   const labels = useLabels("calendar", LABELS)
@@ -240,6 +241,7 @@ function CalendarRoot(props: CalendarProps) {
   // Ô giữ focus (roving tabindex): ngày chọn, hôm nay trong tháng, hoặc ngày 1.
   const [focusDate, setFocusDate] = React.useState<Date | null>(null)
   const gridRef = React.useRef<HTMLDivElement>(null)
+  React.useImperativeHandle(ref, () => gridRef.current!, [])
   const wantFocus = React.useRef(false)
   const visible = (d: Date) => {
     const diff = monthDiff(month, d)

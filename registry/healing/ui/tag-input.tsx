@@ -92,6 +92,7 @@ function TagInput({
   onKeyDown,
   onPaste,
   onBlur,
+  ref,
   ...props
 }: TagInputProps) {
   const labels = useLabels("tag-input", LABELS)
@@ -104,6 +105,9 @@ function TagInput({
   const listRef = React.useRef<HTMLUListElement>(null)
   const b = BOX[size]
   const multi = layout === "multi-line"
+  // Đổi layout thì ô nhập dựng lại thành phần tử mới: trỏ lại ref của nơi dùng.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  React.useImperativeHandle(ref, () => inputRef.current!, [multi])
 
   function commit(next: string[]) {
     if (value === undefined) setInner(next)

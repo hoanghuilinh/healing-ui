@@ -34,6 +34,7 @@ const PROPS = [
   ["disabled, readOnly, required", "như Input; readOnly nền bg-secondary", ""],
   ["startLabel, endLabel", "range: tên đọc hai ô", '"Start date", "End date"'],
   ["aria-label, aria-labelledby", "single: tên ô; range: tên nhóm", ""],
+  ["ref", "ô gõ ngày (range: ô đầu), để form đưa focus về khi báo lỗi", ""],
 ] as const
 
 const CODE = `import { DateInput } from "@/components/ui/date-input"

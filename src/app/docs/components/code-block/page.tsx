@@ -48,6 +48,7 @@ const PROPS = [
 const PROPS_TABS = [
   ["items", "[{ value, label, code, language }]: mỗi tab một đoạn mã", ""],
   ["defaultValue", "tab mở đầu", "tab đầu"],
+  ["value, onValueChange", "điều khiển tab từ ngoài: nhiều khối mã trên trang cùng đổi theo trình quản lý gói đã chọn", ""],
   ["aria-label", "tên dải tab", "\"Language\""],
   ["collapsible, collapsedHeight", "như CodeBlock", ""],
   ["expandLabel, collapseLabel", "như CodeBlock", ""],
