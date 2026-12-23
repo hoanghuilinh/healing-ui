@@ -14,6 +14,9 @@ import spec from "../../../../scripts/review/tour.json"
 const DESC = "Description text goes here. It can wrap onto more lines when the content needs more room."
 type RowSpec = { id: string; variants: { placement: string }[]; props?: { showImage?: boolean; showClose?: boolean } }
 
+/** Tên để tìm bong bóng của từng hàng, không phải class của Tailwind. */
+const tourClass = (id: string) => "review-" + id
+
 function Row({ row }: { row: RowSpec }) {
   const side = row.variants[0].placement as TourSide
   const image = row.props?.showImage !== false
@@ -21,7 +24,7 @@ function Row({ row }: { row: RowSpec }) {
   React.useEffect(() => {
     let ro: ResizeObserver | undefined
     const timer = window.setInterval(() => {
-      const el = document.querySelector<HTMLElement>(`.review-${row.id}`)
+      const el = document.querySelector<HTMLElement>(`.${tourClass(row.id)}`)
       if (!el) return
       window.clearInterval(timer)
       // Khung tự đưa focus vào nút Next khi mở: bỏ focus để ảnh không có vòng focus.
@@ -60,7 +63,7 @@ function Row({ row }: { row: RowSpec }) {
     <div id={row.id} data-review-row className="relative bg-primary" style={{ width: W, height: H }}>
       <span id={`anchor-${row.id}`} className="absolute size-0" style={pos} />
       <Tour
-        className={`review-${row.id}`}
+        className={tourClass(row.id)}
         steps={steps}
         open
         step={1}

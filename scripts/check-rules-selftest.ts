@@ -51,6 +51,25 @@ const CASES: Case[] = [
     expect: ["registry/healing/ui/dot.tsx:1  [Ghi chú nội bộ (chuyển sang docs/mapping)]"],
   },
   {
+    name: "classes: tên không sinh CSS, tên ghép chuỗi, biến không khai báo, outline thiếu kiểu nét (giá trị so sánh, khoá tra bảng không tính)",
+    file: "registry/healing/ui/_selftest.tsx",
+    content: `import { cn } from "@/registry/healing/lib/utils"
+const ON = "has-[input:focus]"
+const PAD: Record<string, string> = { sm: "p-sm", md: "p-md" }
+export const A = ({ size }: { size?: string }) => (
+  <i className={cn("flex bg-white p-md", \`\${ON}:shadow-sm\`, size === "md" && "gap-md", PAD[size ?? "sm"])} />
+)
+export const B = () => <i className="border-(--color-khong-co) outline-none focus-visible:outline-2" />
+`,
+    expect: [
+      "_selftest.tsx:5  [classes]  class không sinh CSS: bg-white",
+      "_selftest.tsx:5  [classes]  tên class ghép chuỗi, viết đủ tên: ${…}:shadow-sm",
+      "_selftest.tsx:7  [classes]  biến không khai báo: --color-khong-co",
+      "_selftest.tsx:7  [classes]  thêm focus-visible:outline-solid cạnh focus-visible:outline-2",
+    ],
+    reject: ["class không sinh CSS: md", "class không sinh CSS: sm"],
+  },
+  {
     name: "docs-props: prop và giá trị mới chưa có trong bảng API",
     file: "registry/healing/ui/dot.tsx",
     prepend: 'export type { _SelftestProps }\ntype _SelftestProps = {\n  /** Thử. */\n  _selftest?: "_mot" | "_hai"\n}\n',

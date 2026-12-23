@@ -289,7 +289,8 @@ function DropdownChip({
       className={cn(
         chipVariants({ size: s, type: "white" }),
         "cursor-default gap-0 px-0 font-medium has-data-popup-open:bg-tertiary data-pressed:has-data-popup-open:bg-brand-secondary",
-        "has-[[data-slot=dropdown-chip-trigger]:focus-visible]:shadow-focus-ring-shadow-xs",
+        // Nút mở là con đầu; không tìm theo data-slot vì MenuTrigger, PopoverTrigger đổi data-slot của nó.
+        "has-[>:first-child:focus-visible]:shadow-focus-ring-shadow-xs",
         wrapperClassName
       )}
     >

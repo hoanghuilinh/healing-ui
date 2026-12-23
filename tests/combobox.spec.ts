@@ -219,3 +219,42 @@ test("combobox trigger: chọn một thì đóng ngay; render Button giữ hình
   await stops.getByRole("option", { name: "Huế" }).click()
   await expect(add).toHaveText("Huế")
 })
+
+test("combobox chọn một: Escape giữ giá trị và đóng được Dialog; xoá hết chữ mới bỏ chọn", async ({ page }) => {
+  await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
+  const open = page.getByRole("button", { name: "Chia sẻ dự án" })
+  const dialog = page.getByRole("dialog", { name: "Chia sẻ dự án" })
+  const input = dialog.getByRole("combobox", { name: "Dự án", exact: true })
+
+  // Chưa mở danh sách: một lần Escape đóng hộp thoại.
+  await open.click()
+  await input.focus()
+  await expect(input).toHaveAttribute("aria-expanded", "false")
+  await input.press("Escape")
+  await expect(dialog).toBeHidden()
+
+  // Đang gõ dở: Escape đóng danh sách, trả lại giá trị cũ; lần sau mới đóng hộp thoại.
+  await open.click()
+  await input.fill("Trang")
+  await expect(input).toHaveAttribute("aria-expanded", "true")
+  await input.press("Escape")
+  await expect(input).toHaveAttribute("aria-expanded", "false")
+  await expect(input).toHaveValue("Healing UI")
+  await expect(dialog).toBeVisible()
+  await input.press("Escape")
+  await expect(dialog).toBeHidden()
+
+  // Ngoài hộp thoại: giá trị còn sau nhiều lần Escape, xoá hết chữ thì bỏ chọn.
+  const city = section(page, "basic").getByRole("combobox", { name: "Thành phố" })
+  await city.fill("Hu")
+  await page.getByRole("option", { name: "Huế" }).click()
+  await expect(city).toHaveAttribute("aria-expanded", "false")
+  await city.press("Escape")
+  await city.press("Escape")
+  await expect(city).toHaveValue("Huế")
+  await city.fill("")
+  await city.press("Escape")
+  await city.blur()
+  await expect(city).toHaveValue("")
+})

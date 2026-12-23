@@ -316,10 +316,10 @@ const PILL: Partial<Record<TabsType, string>> = {
 }
 // Vòng focus của mọi kiểu trừ track (track có sẵn đệm 4 nên vòng luôn vừa rãnh). Theo Figma vòng nằm ngoài tab;
 // khi hàng tab là khung cuộn thì vẽ phía trong, vì khung cuộn cắt phần tràn ra ngoài.
-const FOCUS = { out: "focus-visible:shadow-focus-ring", in: "focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--color-focus-ring)" }
+const FOCUS = { out: "focus-visible:shadow-focus-ring", in: "focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--color-focus-ring) focus-visible:outline-solid" }
 const FOCUS_FILLED = {
   out: "focus-visible:*:data-[slot=tabs-trigger-content]:shadow-focus-ring",
-  in: "focus-visible:*:data-[slot=tabs-trigger-content]:outline-2 focus-visible:*:data-[slot=tabs-trigger-content]:-outline-offset-2 focus-visible:*:data-[slot=tabs-trigger-content]:outline-(--color-focus-ring)",
+  in: "focus-visible:*:data-[slot=tabs-trigger-content]:outline-2 focus-visible:*:data-[slot=tabs-trigger-content]:-outline-offset-2 focus-visible:*:data-[slot=tabs-trigger-content]:outline-(--color-focus-ring) focus-visible:*:data-[slot=tabs-trigger-content]:outline-solid",
 }
 // Figma disabled: cả tab mờ 50%, màu giữ như chưa chọn; rê chuột không đổi.
 const DISABLED_HOVER = "data-disabled:hover:bg-transparent data-disabled:hover:text-quaternary data-disabled:hover:[&_svg]:text-fg-quaternary"

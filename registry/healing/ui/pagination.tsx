@@ -8,6 +8,7 @@ import { ArrowLeftIcon, ArrowRightIcon, DoubleChevronLeftIcon, DoubleChevronRigh
 import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 import { Button } from "@/registry/healing/ui/button"
+import { RIM, RIM_GRADIENT } from "@/registry/healing/ui/button-variants"
 import { IconButton } from "@/registry/healing/ui/icon-button"
 import { Link } from "@/registry/healing/ui/link"
 
@@ -102,12 +103,18 @@ const ITEM_SIZE: Record<PaginationSize, string> = {
   xs: "h-8 min-w-8 text-sm",
   sm: "h-9 min-w-9 text-sm",
 }
+// Ô trang hiện tại.
 const CURRENT: Record<PaginationItemStyle, string> = {
-  subtle: "aria-[current=page]:bg-quaternary aria-[current=page]:text-primary aria-[current=page]:hover:bg-quaternary aria-[current=page]:hover:text-primary",
-  brand:
-    "aria-[current=page]:bg-brand-solid aria-[current=page]:text-on-brand-solid aria-[current=page]:shadow-xs aria-[current=page]:hover:bg-brand-solid-hover",
-  neutral:
-    "aria-[current=page]:bg-inverse-solid aria-[current=page]:text-primary-on-inverse aria-[current=page]:hover:bg-inverse-solid-hover",
+  subtle: "bg-quaternary text-primary hover:bg-quaternary hover:text-primary",
+  // Nền brand như Button primary: viền gradient vẽ bằng ::before, bóng skeuomorphic.
+  brand: cn(
+    "relative isolate bg-brand-solid text-on-brand-solid hover:bg-brand-solid-hover hover:text-on-brand-solid",
+    "shadow-xs-skeuomorphic focus-visible:shadow-focus-ring-shadow-xs-skeuomorphic",
+    "before:bg-(image:--gradient-skeuomorphic-border) before:p-xxs",
+    RIM,
+    RIM_GRADIENT
+  ),
+  neutral: "bg-inverse-solid text-primary-on-inverse hover:bg-inverse-solid-hover hover:text-primary-on-inverse",
 }
 
 type PaginationLinkProps = useRender.ComponentProps<"a"> & {
@@ -139,11 +146,10 @@ function PaginationLink({ isActive = false, className, render, ...props }: Pagin
           "inline-flex cursor-pointer items-center justify-center px-xs font-medium text-quaternary tabular-nums outline-none select-none",
           "transition-colors duration-100 motion-reduce:transition-none",
           "hover:bg-primary-hover hover:text-secondary focus-visible:shadow-focus-ring",
-          "aria-[current=page]:font-semibold",
           "aria-disabled:pointer-events-none aria-disabled:text-disabled",
           shape === "circle" ? "rounded-full" : "rounded-(--button-radius-md)",
           ITEM_SIZE[size],
-          CURRENT[itemStyle],
+          isActive && ["font-semibold", CURRENT[itemStyle]],
           className
         ),
       },

@@ -197,53 +197,56 @@ const FEATURED = {
 
 function FeaturedArticle({ post }: { post: typeof FEATURED }) {
   return (
-    <article className="group/post relative hidden aspect-[1240/734] overflow-hidden rounded-2xl bg-overlay tablet:block">
-      <div className="absolute inset-x-0 bottom-0 bg-linear-to-b from-transparent to-(--color-alpha-black-40) pt-10xl">
-        <div className="flex flex-col gap-4xl p-5xl text-white">
-          <div className="flex flex-col gap-md">
-            <h2 className="flex items-start justify-between gap-2xl text-display-xs font-semibold">
-              <a
-                href={post.href}
-                className="rounded-xs outline-none after:absolute after:inset-0 after:z-1 after:rounded-2xl after:content-[''] focus-visible:after:shadow-focus-ring"
-              >
-                {post.title}
-              </a>
-              <ArrowUpRightIcon aria-hidden="true" className="mt-xs size-6 shrink-0 text-fg-white" />
-            </h2>
-            <p className="text-md">{post.excerpt}</p>
-          </div>
-          <div className="flex flex-wrap items-start justify-between gap-4xl">
-            <dl className="flex gap-5xl">
-              <div className="flex flex-col gap-md">
-                <dt className="text-sm">Written by</dt>
-                <dd className="flex items-center gap-md">
-                  <Avatar size="lg">
-                    <AvatarFallback>{post.initials}</AvatarFallback>
-                  </Avatar>
-                  <span className="text-sm font-semibold">{post.author}</span>
-                </dd>
-              </div>
-              <div className="flex flex-col gap-md">
-                <dt className="text-sm">Published on</dt>
-                <dd className="flex h-10 items-center text-md font-semibold">
-                  <time dateTime={post.dateTime}>{post.date}</time>
-                </dd>
-              </div>
-            </dl>
+    <article className="group/post relative hidden aspect-[1240/734] rounded-2xl bg-overlay tablet:block">
+      {/* Lớp phủ trùm cả thẻ: link kéo dài (after) và viền focus ôm trọn thẻ, không chỉ phần chữ. */}
+      <div className="absolute inset-0 flex flex-col justify-end">
+        <div className="rounded-b-2xl bg-linear-to-b from-transparent to-(--color-alpha-black-40) pt-10xl">
+          <div className="flex flex-col gap-4xl p-5xl text-white">
             <div className="flex flex-col gap-md">
-              <p className="text-sm">File under</p>
-              <ul className="flex h-10 flex-wrap items-center gap-md">
-                {post.tags.map((t) => (
-                  <li key={t.href}>
-                    <a
-                      href={t.href}
-                      className="relative z-10 inline-flex rounded-full px-md py-xxs text-xs font-medium text-fg-white outline-none inset-ring inset-ring-(--color-fg-white) focus-visible:shadow-focus-ring"
-                    >
-                      {t.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
+              <h2 className="flex items-start justify-between gap-2xl text-display-xs font-semibold">
+                <a
+                  href={post.href}
+                  className="rounded-xs outline-none after:absolute after:inset-0 after:z-1 after:rounded-2xl after:content-[''] focus-visible:after:shadow-focus-ring"
+                >
+                  {post.title}
+                </a>
+                <ArrowUpRightIcon aria-hidden="true" className="mt-xs size-6 shrink-0 text-fg-white" />
+              </h2>
+              <p className="text-md">{post.excerpt}</p>
+            </div>
+            <div className="flex flex-wrap items-start justify-between gap-4xl">
+              <dl className="flex gap-5xl">
+                <div className="flex flex-col gap-md">
+                  <dt className="text-sm">Written by</dt>
+                  <dd className="flex items-center gap-md">
+                    <Avatar size="lg">
+                      <AvatarFallback>{post.initials}</AvatarFallback>
+                    </Avatar>
+                    <span className="text-sm font-semibold">{post.author}</span>
+                  </dd>
+                </div>
+                <div className="flex flex-col gap-md">
+                  <dt className="text-sm">Published on</dt>
+                  <dd className="flex h-10 items-center text-md font-semibold">
+                    <time dateTime={post.dateTime}>{post.date}</time>
+                  </dd>
+                </div>
+              </dl>
+              <div className="flex flex-col gap-md">
+                <p className="text-sm">File under</p>
+                <ul className="flex h-10 flex-wrap items-center gap-md">
+                  {post.tags.map((t) => (
+                    <li key={t.href}>
+                      <a
+                        href={t.href}
+                        className="relative z-10 inline-flex rounded-full px-md py-xxs text-xs font-medium text-fg-white outline-none inset-ring inset-ring-(--color-fg-white) focus-visible:shadow-focus-ring"
+                      >
+                        {t.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
           </div>
         </div>

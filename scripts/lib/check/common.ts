@@ -8,7 +8,7 @@ export type Report = (line: string) => void
 export type Check = {
   /** Tên module, trùng tên file trong scripts/lib/check (không có .ts). */
   name: string
-  run: (root: string, report: Report) => void
+  run: (root: string, report: Report) => void | Promise<void>
 }
 
 const SKIP = new Set(["node_modules", ".next", ".git", "archive"])

@@ -2,6 +2,7 @@
 // Mỗi loại kiểm tra là một module trong scripts/lib/check/ (trừ common.ts); file này chỉ gọi lần lượt và cộng số lỗi.
 import { readdirSync } from "node:fs"
 import { join } from "node:path"
+import { check as classes } from "./lib/check/classes.ts"
 import type { Check } from "./lib/check/common.ts"
 import { check as docsProps } from "./lib/check/docs-props.ts"
 import { check as grepRules } from "./lib/check/grep-rules.ts"
@@ -13,7 +14,7 @@ import { check as registryNames } from "./lib/check/registry-names.ts"
 import { check as reviewSpecs } from "./lib/check/review-specs.ts"
 
 const ROOT = process.cwd()
-const CHECKS: Check[] = [docsProps, grepRules, labels, ownProps, registryDeps, registryFiles, registryNames, reviewSpecs]
+const CHECKS: Check[] = [classes, docsProps, grepRules, labels, ownProps, registryDeps, registryFiles, registryNames, reviewSpecs]
 
 let failures = 0
 const report = (line: string) => {
@@ -30,7 +31,7 @@ for (const name of onDisk) {
   if (!called.has(name)) report(`scripts/lib/check/${name}.ts  [check-rules]  module chưa được gọi trong CHECKS`)
 }
 
-for (const c of CHECKS) c.run(ROOT, report)
+for (const c of CHECKS) await c.run(ROOT, report)
 
 if (failures > 0) {
   console.error(`\ncheck-rules: ${failures} lỗi`)

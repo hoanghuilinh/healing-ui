@@ -93,7 +93,7 @@ function Handle({ color, style }: { color: string; style: React.CSSProperties })
     <span
       aria-hidden
       data-slot="color-picker-handle"
-      className="pointer-events-none absolute size-5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white p-xxs shadow-md"
+      className="pointer-events-none absolute size-5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-(--color-white) p-xxs shadow-md"
       style={style}
     >
       <span className="block size-full rounded-full" style={{ backgroundColor: color }} />
@@ -317,7 +317,7 @@ function PaletteGrid({
                     x === 0 && last.y && "rounded-es-lg",
                     last.x && last.y && "rounded-ee-lg",
                     // Ô chọn: vòng trắng 2 (Figma), thêm viền tối 1 ngoài để thấy trên ô sáng.
-                    selected && "z-1 inset-ring-2 inset-ring-(--color-white) outline-1 outline-(--color-alpha-black-50)",
+                    selected && "z-1 inset-ring-2 inset-ring-(--color-white) outline-1 outline-(--color-alpha-black-50) outline-solid",
                     "hover:z-1 focus-visible:z-2 focus-visible:rounded-xs focus-visible:shadow-focus-ring"
                   )}
                   style={{ backgroundColor: color }}

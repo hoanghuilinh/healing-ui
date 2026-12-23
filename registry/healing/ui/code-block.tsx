@@ -386,7 +386,8 @@ function CodeBlockTabs({
               key={item.value}
               value={item.value}
               data-slot="code-block-tabs-trigger"
-              className="shrink-0 cursor-pointer rounded-sm px-md py-xs text-sm font-semibold text-quaternary outline-none hover:text-primary focus-visible:shadow-focus-ring data-active:text-primary"
+              // Vòng focus vẽ phía trong: hàng tab là khung cuộn, cắt phần tràn ra ngoài.
+              className="shrink-0 cursor-pointer rounded-sm px-md py-xs text-sm font-semibold text-quaternary outline-none hover:text-primary focus-visible:inset-ring-2 focus-visible:inset-ring-(--color-focus-ring) data-active:text-primary"
             >
               {item.label}
             </TabsPrimitive.Tab>

@@ -1035,7 +1035,7 @@ function EditorRoot({
               className={cn(
                 "h-full",
                 "[&_.is-editor-empty:first-child]:before:pointer-events-none [&_.is-editor-empty:first-child]:before:float-start [&_.is-editor-empty:first-child]:before:h-0 [&_.is-editor-empty:first-child]:before:text-placeholder [&_.is-editor-empty:first-child]:before:content-[attr(data-placeholder)]",
-                "[&_.ProseMirror-selectednode]:outline-2 [&_.ProseMirror-selectednode]:outline-(--color-border-brand)"
+                "[&_.ProseMirror-selectednode]:outline-2 [&_.ProseMirror-selectednode]:outline-(--color-border-brand) [&_.ProseMirror-selectednode]:outline-solid"
               )}
             />
           ) : null}

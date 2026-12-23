@@ -49,7 +49,7 @@ type HeatmapProps = SharedProps & {
 
 /** Hit area phủ khe 2 px giữa các ô để tooltip không chớp khi rê qua. */
 const CELL =
-  "relative rounded-xxs forced-color-adjust-none before:absolute before:-inset-px data-active:outline-2 data-active:outline-(--color-fg-primary) data-active:z-1"
+  "relative rounded-xxs forced-color-adjust-none before:absolute before:-inset-px data-active:outline-2 data-active:outline-(--color-fg-primary) data-active:outline-solid data-active:z-1"
 const LABEL = "text-xs text-quaternary"
 const NO_DATA = "var(--color-bg-tertiary)"
 

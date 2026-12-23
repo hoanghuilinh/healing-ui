@@ -46,20 +46,24 @@ function usePromptInput() {
 }
 
 // Viền vẽ phía trong (inset-ring) như stroke INSIDE của Figma; focus: viền border-brand 2 px kèm vòng focus.
-const FOCUS = "has-[[data-slot=prompt-input-textarea]:focus-visible]"
+// Tên class phải viết đủ: Tailwind đọc chữ trong tệp, ghép bằng ${…} thì không sinh CSS.
+const FOCUS = "has-[textarea:focus-visible]:inset-ring-2 has-[textarea:focus-visible]:inset-ring-(--color-border-brand)"
 const VARIANT: Record<PromptInputVariant, string> = {
   outline: cn(
     "bg-primary shadow-xs inset-ring inset-ring-(--color-border-primary) hover:inset-ring-(--color-border-primary-hover)",
-    `${FOCUS}:shadow-focus-ring-shadow-xs ${FOCUS}:inset-ring-2 ${FOCUS}:inset-ring-(--color-border-brand)`
+    "has-[textarea:focus-visible]:shadow-focus-ring-shadow-xs",
+    FOCUS
   ),
-  gray: cn("bg-secondary shadow-xs", `${FOCUS}:shadow-focus-ring ${FOCUS}:inset-ring-2 ${FOCUS}:inset-ring-(--color-border-brand)`),
+  gray: cn("bg-secondary shadow-xs has-[textarea:focus-visible]:shadow-focus-ring", FOCUS),
   elevated: cn(
     "bg-primary shadow-md inset-ring inset-ring-(--color-border-image) hover:shadow-lg",
-    `${FOCUS}:shadow-focus-ring-shadow-sm ${FOCUS}:inset-ring-2 ${FOCUS}:inset-ring-(--color-border-brand)`
+    "has-[textarea:focus-visible]:shadow-focus-ring-shadow-sm",
+    FOCUS
   ),
   glass: cn(
     "bg-alpha-white-80 shadow-lg backdrop-blur-lg inset-ring inset-ring-(--color-border-secondary)",
-    `${FOCUS}:shadow-[var(--shadow-focus-ring),var(--shadow-lg)] ${FOCUS}:inset-ring-2 ${FOCUS}:inset-ring-(--color-border-brand)`
+    "has-[textarea:focus-visible]:shadow-[var(--shadow-focus-ring),var(--shadow-lg)]",
+    FOCUS
   ),
 }
 // inline: bo 32 nên một dòng là tròn hẳn; gõ nhiều dòng thì góc vẫn gọn và nút nằm ở đáy.

@@ -292,7 +292,7 @@ function TreeViewItem({ value, label, icon, trailing, disabled, children, classN
             className={cn(
               "inline-flex size-4 shrink-0 items-center justify-center rounded-xs",
               selected
-                ? "bg-brand-control text-fg-on-brand shadow-xs-skeuomorphic"
+                ? "bg-brand-control text-fg-on-brand-control shadow-xs-skeuomorphic"
                 : "bg-primary inset-ring inset-ring-(--color-border-control)"
             )}
           >

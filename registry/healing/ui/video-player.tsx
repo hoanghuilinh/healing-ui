@@ -227,7 +227,7 @@ function VideoPlayer({
       aria-label={label}
       onKeyDown={onKeyDown}
       className={cn(
-        "group/video relative aspect-video w-full overflow-hidden rounded-xl bg-black text-fg-white",
+        "group/video relative aspect-video w-full overflow-hidden rounded-xl bg-(--color-black) text-fg-white",
         // Viền mảnh vẽ đè (Figma stroke hairline alpha-black-10).
         "after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:border-(length:--border-width-hairline) after:border-(--color-alpha-black-10)",
         "[&:fullscreen]:max-w-[none] [&:fullscreen]:rounded-none",
@@ -298,7 +298,7 @@ function VideoPlayer({
           <div
             data-slot="video-actions-bar"
             className={cn(
-              "flex items-center bg-linear-to-b from-transparent to-black/30",
+              "flex items-center bg-linear-to-b from-transparent to-[color-mix(in_srgb,var(--color-black)_30%,transparent)]",
               "transition-opacity duration-200 motion-reduce:transition-none",
               // Đang phát: ẩn khi không rê chuột, hiện lại khi rê hoặc focus vào trong (Figma A11y: điều khiển hiện khi focus).
               playing && "opacity-0 group-hover/video:opacity-100 group-focus-within/video:opacity-100",

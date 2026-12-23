@@ -114,7 +114,7 @@ function Link({
     } else {
       own.href = href
       own.target = target
-      own.rel = newTab ? cn("noopener noreferrer", rel) : rel
+      own.rel = newTab ? ["noopener noreferrer", rel].filter(Boolean).join(" ") : rel
     }
   } else {
     own.type = "button"

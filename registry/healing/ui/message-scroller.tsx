@@ -328,7 +328,8 @@ function MessageScrollerViewport({
       tabIndex={0}
       className={cn(
         "size-full min-h-0 min-w-0 [scrollbar-gutter:stable] overflow-y-auto overscroll-contain rounded-[inherit] outline-none",
-        "focus-visible:shadow-focus-ring",
+        // Vòng focus vẽ phía trong, đè lên tin: khung ngoài cắt phần tràn ra.
+        "focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--color-focus-ring) focus-visible:outline-solid",
         // Đang ở cuối thì component tự giữ vị trí; để trình duyệt giữ thêm thì mỗi dòng mới giật một khung hình.
         atEnd && "[overflow-anchor:none]",
         className

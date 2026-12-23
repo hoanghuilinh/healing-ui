@@ -8,6 +8,7 @@ import { cn } from "@/registry/healing/lib/utils"
 
 // Figma: Button group (18277:38156), Button group item (1046:9312). Bảng ánh xạ: docs/mapping/button-group.md.
 // Khung nhóm lo viền ngoài, bo góc, bóng; mỗi mục vẽ đường chia bên phải (bên dưới khi dọc), mục cuối bỏ.
+// Khung không cắt phần tràn (khác Figma) để vòng focus của mục hiện đủ; mục đầu, cuối tự bo theo khung.
 
 type ButtonGroupSize = "sm" | "md"
 type ButtonGroupOrientation = "horizontal" | "vertical"
@@ -44,7 +45,7 @@ function ButtonGroup({
         data-orientation={orientation}
         className={cn(
           // Viền vẽ phía trong như Figma (stroke inside): ::after phủ trên các mục, không cộng thêm cao, rộng.
-          "relative isolate inline-flex w-fit items-stretch overflow-hidden rounded-md shadow-xs-skeuomorphic",
+          "relative isolate inline-flex w-fit items-stretch rounded-md shadow-xs-skeuomorphic",
           "after:pointer-events-none after:absolute after:inset-0 after:z-20 after:rounded-[inherit] after:border after:border-primary",
           orientation === "vertical" && "flex-col",
           className
@@ -62,6 +63,10 @@ const DIVIDER: Record<ButtonGroupOrientation, string> = {
     "not-last:after:absolute not-last:after:inset-y-0 not-last:after:right-0 not-last:after:w-px not-last:after:bg-(--color-border-primary)",
   vertical:
     "not-last:after:absolute not-last:after:inset-x-0 not-last:after:bottom-0 not-last:after:h-px not-last:after:bg-(--color-border-primary)",
+}
+const CORNER: Record<ButtonGroupOrientation, string> = {
+  horizontal: "first:rounded-s-[inherit] last:rounded-e-[inherit]",
+  vertical: "first:rounded-t-[inherit] last:rounded-b-[inherit]",
 }
 // Cao, padding theo size; chỉ icon: rộng 40 (sm), 44 (md) như Figma.
 const ITEM_SIZE: Record<ButtonGroupSize, string> = {
@@ -110,6 +115,7 @@ function ButtonGroupItem({
           "[&_svg]:size-5 [&_svg]:shrink-0 [&_svg]:text-fg-quaternary hover:[&_svg]:text-fg-quaternary-hover data-[icon-only]:[&_svg]:text-fg-tertiary",
           ITEM_SIZE[size],
           DIVIDER[orientation],
+          CORNER[orientation],
           className
         ),
         children: (
@@ -147,6 +153,7 @@ function ButtonGroupText({ className, render, ...props }: ButtonGroupTextProps) 
           size === "md" ? "min-w-11" : "min-w-10",
           ITEM_SIZE[size],
           DIVIDER[orientation],
+          CORNER[orientation],
           className
         ),
       },

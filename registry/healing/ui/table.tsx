@@ -75,7 +75,7 @@ function Table({
         >
           <div
             data-slot="table-scroll"
-            className="w-full overflow-x-auto rounded-[inherit] outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--color-focus-ring)"
+            className="w-full overflow-x-auto rounded-[inherit] outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--color-focus-ring) focus-visible:outline-solid"
             tabIndex={0}
             role="region"
             aria-label={label ?? labels.table}

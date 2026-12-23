@@ -209,7 +209,7 @@ function ChartMarks({
       className={cn(
         "relative rounded-sm outline-none focus-visible:shadow-focus-ring",
         // Hình SVG tự vẽ viền riêng: outline của chúng là khung chữ nhật.
-        "[&_:is(span,div)[data-mark][data-active=key]]:outline-2 [&_:is(span,div)[data-mark][data-active=key]]:outline-offset-1 [&_:is(span,div)[data-mark][data-active=key]]:outline-(--color-fg-primary)",
+        "[&_:is(span,div)[data-mark][data-active=key]]:outline-2 [&_:is(span,div)[data-mark][data-active=key]]:outline-offset-1 [&_:is(span,div)[data-mark][data-active=key]]:outline-(--color-fg-primary) [&_:is(span,div)[data-mark][data-active=key]]:outline-solid",
         className
       )}
       {...props}
