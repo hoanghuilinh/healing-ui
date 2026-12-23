@@ -96,6 +96,27 @@ test("date picker: khoảng ngày, preset, ô từ đến", async ({ page }) => 
   await expect(trigger).toHaveText("Oct 19, 2026 – Nov 2, 2026")
 })
 
+test("date picker: showPresetName, nút mở hiện tên khoảng; chọn ngày lẻ thì hiện hai ngày", async ({
+  page,
+}) => {
+  await page.goto("/docs/components/date-picker")
+  await page.waitForLoadState("networkidle")
+  const root = page.locator("section[aria-labelledby=presets]")
+  const trigger = root.locator("[data-slot=date-picker-trigger]")
+  await expect(trigger).toHaveText("Last 30 days")
+  await trigger.click()
+  const panel = page.getByRole("dialog", { name: "Choose dates" })
+  await panel.getByRole("button", { name: "Last 7 days" }).click()
+  await expect(trigger).toHaveText("Last 30 days")
+  await panel.getByRole("button", { name: "Apply" }).click()
+  await expect(trigger).toHaveText("Last 7 days")
+  await trigger.click()
+  await panel.getByRole("textbox", { name: "Start date" }).fill("10/20/2026")
+  await page.keyboard.press("Tab")
+  await panel.getByRole("button", { name: "Apply" }).click()
+  await expect(trigger).toHaveText("Oct 20, 2026 – Oct 30, 2026")
+})
+
 test("date picker: mobile một tháng, preset là Select", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 900 })
   await page.goto(URL)

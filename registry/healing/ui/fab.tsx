@@ -1,10 +1,10 @@
 "use client"
 
 import * as React from "react"
-import { Button as ButtonPrimitive } from "@base-ui/react/button"
 import { cva, type VariantProps } from "class-variance-authority"
 
 import { cn } from "@/registry/healing/lib/utils"
+import { ButtonRoot, type ButtonRootProps } from "@/registry/healing/ui/button-root"
 import { RIM, RIM_GRADIENT } from "@/registry/healing/ui/button-variants"
 
 // Figma FAB (16516:718). Bảng ánh xạ: docs/mapping/fab.md.
@@ -51,7 +51,7 @@ const fabVariants = cva(
   }
 )
 
-type FabProps = Omit<ButtonPrimitive.Props, "className" | "children"> &
+type FabProps = Omit<ButtonRootProps, "className" | "children"> &
   Omit<VariantProps<typeof fabVariants>, "extended"> & {
     className?: string
     /** Icon (bắt buộc), trang trí: aria-hidden. */
@@ -67,7 +67,7 @@ type FabProps = Omit<ButtonPrimitive.Props, "className" | "children"> &
 function Fab({ icon, size, kind, children, className, ...props }: FabProps) {
   const extended = children != null && children !== false
   return (
-    <ButtonPrimitive
+    <ButtonRoot
       data-slot="fab"
       data-kind={kind ?? "brand"}
       data-size={size ?? "sm"}
@@ -77,7 +77,7 @@ function Fab({ icon, size, kind, children, className, ...props }: FabProps) {
     >
       {React.cloneElement(icon as React.ReactElement<{ "aria-hidden"?: boolean }>, { "aria-hidden": true })}
       {extended && children}
-    </ButtonPrimitive>
+    </ButtonRoot>
   )
 }
 

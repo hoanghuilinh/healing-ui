@@ -1,6 +1,7 @@
+import { readFileSync } from "node:fs"
 import { expect, test, type Page } from "@playwright/test"
 
-import { BLOCK_GROUPS, BLOCKS } from "../src/lib/blocks"
+import { BLOCK_GROUPS, BLOCK_VIEW_PAGES, BLOCKS } from "../src/lib/blocks"
 import { openPanel } from "./open-panel"
 
 // Blocks: mục lục /blocks, trang nhóm /blocks/<nhóm> (khung xem: đổi bề ngang, tab Mã) và block log-in-01 ở trang riêng /view/log-in-01.
@@ -28,6 +29,42 @@ test("blocks: mục lục dẫn tới mọi nhóm, trang nhóm có đủ block v
     .last()
     .click()
   await expect(page).not.toHaveURL(/\/blocks\/hero$/)
+})
+
+// Block cả trang (đăng nhập, lỗi 404, khung ứng dụng) tự có main; block một phần trang thì trang xem bọc main. Thêm block mà quên
+// khai báo đúng loại (isFullPage) là trang xem có hai main hoặc không có main nào.
+test("blocks: mỗi trang xem block có đúng một main", async ({ request }) => {
+  test.slow()
+  const wrong: string[] = []
+  for (let i = 0; i < BLOCK_VIEW_PAGES.length; i += 20) {
+    await Promise.all(
+      BLOCK_VIEW_PAGES.slice(i, i + 20).map(async (path) => {
+        const html = await (await request.get(path)).text()
+        const body = html.replace(/<script[\s\S]*?<\/script>/g, "")
+        const mains = body.match(/<main\b/g)?.length ?? 0
+        if (mains !== 1) wrong.push(`${path}: ${mains} main`)
+      })
+    )
+  }
+  expect(wrong).toEqual([])
+})
+
+test("blocks: link cũ /blocks#tên và link trong registry đều dẫn tới đúng block", async ({
+  page,
+}) => {
+  await page.goto("/blocks#hero-05")
+  await expect(page).toHaveURL(/\/blocks\/hero#hero-05$/)
+  await expect(page.locator("[data-block=hero-05]")).toBeInViewport()
+
+  const { items } = JSON.parse(readFileSync("registry.json", "utf8")) as {
+    items: { name: string; type: string; docs?: string }[]
+  }
+  const wrong = items.filter(
+    ({ name, type, docs }) =>
+      type === "registry:block" &&
+      !docs?.endsWith(`/blocks/${name.replace(/-\d+$/, "")}#${name}`)
+  )
+  expect(wrong.map(({ name }) => name)).toEqual([])
 })
 
 test("blocks: khung xem đổi bề ngang iframe, tab Mã hiện mã từng file", async ({
@@ -58,6 +95,31 @@ test("blocks: khung xem đổi bề ngang iframe, tab Mã hiện mã từng file
   await expect(
     viewer.getByText("shadcn@latest add @healing/log-in-01")
   ).toBeVisible()
+})
+
+test("blocks: khung xem cao theo block thấp, block cả màn hình giữ 900", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 900 })
+  const frame = (name: string) =>
+    page.locator(`[data-block=${name}]`).locator("iframe")
+  const height = async (name: string) =>
+    Math.round((await frame(name).boundingBox())!.height)
+  await page.goto("/blocks/metric-card")
+  // Hàng thẻ cao 264 kể cả lề: khung thấp nhất 320, đủ chỗ mở một menu.
+  await expect.poll(() => height("metric-card-01")).toBe(320)
+  // Cỡ Mobile: bốn thẻ xếp dọc nên khung tự cao lên, dài quá 900 thì cuộn bên trong.
+  await page
+    .locator("[data-block=metric-card-01]")
+    .getByRole("button", { name: "Mobile" })
+    .click()
+  await expect.poll(() => height("metric-card-01")).toBe(900)
+
+  await page.goto("/blocks/log-in")
+  await expect
+    .poll(async () => (await frame("log-in-01").contentFrame().getByRole("main").count()))
+    .toBe(1)
+  await expect.poll(() => height("log-in-01")).toBe(900)
 })
 
 test("block log-in-01: số đo Figma, đổi tab Sign up, Log in", async ({
@@ -305,34 +367,6 @@ test("block not-found-02: Badge 404, ba link gợi ý có mô tả, mục cách 
   await expect(page.getByRole("link", { name: "Documentation" })).toBeVisible()
 })
 
-test("block app-shell-01: thanh bên 280, header 64, ô tìm 280; mobile mở thanh bên bằng nút", async ({
-  page,
-}) => {
-  await page.setViewportSize({ width: 1440, height: 960 })
-  await page.goto("/view/app-shell-01")
-  const nav = page.getByRole("navigation", { name: "Main" })
-  expect(Math.round((await nav.boundingBox())!.width)).toBe(280)
-  await expect(
-    nav.getByRole("link", { name: "Healing UI", exact: true }).last()
-  ).toHaveAttribute("aria-current", "page")
-  const header = page.locator("header").first()
-  expect(Math.round((await header.boundingBox())!.height)).toBe(64)
-  expect(
-    Math.round(
-      (await header
-        .getByRole("searchbox", { name: "Search" })
-        .locator("..")
-        .boundingBox())!.width
-    )
-  ).toBe(280)
-  await page.getByRole("button", { name: "Dismiss" }).first().click()
-  await expect(page.getByRole("heading", { name: "Used space" })).toHaveCount(0)
-  await page.setViewportSize({ width: 393, height: 812 })
-  await expect(nav).toBeHidden()
-  await page.locator("header").first().getByRole("button").first().click()
-  await expect(page.getByRole("navigation", { name: "Main" })).toBeVisible()
-})
-
 test("block settings-01: tab Notifications mở sẵn, mô tả Switch cùng cỡ nhãn, mobile đổi tab bằng Select", async ({
   page,
 }) => {
@@ -360,46 +394,6 @@ test("block settings-01: tab Notifications mở sẵn, mô tả Switch cùng c�
   await expect(
     page.getByText("Manage your plan, payment method and invoices.")
   ).toBeVisible()
-})
-
-test("block dashboard-01: bốn thẻ số liệu, chọn tất cả hoá đơn, phân trang", async ({
-  page,
-}) => {
-  await page.setViewportSize({ width: 1440, height: 960 })
-  await page.goto("/view/dashboard-01")
-  await expect(
-    page.getByRole("list", { name: "Key metrics" }).getByRole("listitem")
-  ).toHaveCount(4)
-  expect(
-    Math.round(
-      (await page
-        .getByRole("list", { name: "Key metrics" })
-        .getByRole("listitem")
-        .first()
-        .boundingBox())!.height
-    )
-  ).toBe(140)
-  const table = page.getByRole("table", { name: "Recent invoices" })
-  await expect(table.getByRole("row")).toHaveCount(9)
-  expect(
-    Math.round(
-      (await table.getByRole("columnheader", { name: "Date" }).boundingBox())!
-        .x - (await table.boundingBox())!.x
-    )
-  ).toBe(176)
-  await table.getByRole("checkbox", { name: "Select invoice #3065" }).check()
-  await expect(
-    table.getByRole("checkbox", { name: "Select all invoices" })
-  ).toHaveAttribute("aria-checked", "mixed")
-  await table.getByRole("checkbox", { name: "Select all invoices" }).click()
-  await expect(
-    table.getByRole("checkbox", { name: "Select invoice #3059" })
-  ).toBeChecked()
-  await page.getByRole("button", { name: "Page 2" }).click()
-  await expect(page.getByRole("button", { name: "Page 2" })).toHaveAttribute(
-    "aria-current",
-    "page"
-  )
 })
 
 test("block settings-01: tab Profile có ảnh, họ tên hai cột, Select ngôn ngữ, giới thiệu", async ({
@@ -5744,4 +5738,27 @@ test("block pricing-20: bảng so sánh có thanh trượt người dùng, số 
     await page.getByRole("tab", { name: "Annual billing" }).click()
     await expect(table.getByText("$16/mth")).toBeVisible({ timeout: 1000 })
   }).toPass()
+})
+
+test("block blog: bấm trúng ảnh tác giả trong thẻ vẫn mở bài viết", async ({
+  page,
+}) => {
+  for (const name of ["blog-01", "blog-03", "blog-13", "blog-20"]) {
+    await page.goto(`/view/${name}`)
+    const avatars = page.locator("article [data-slot=avatar]:visible")
+    await expect(avatars.first()).toBeVisible()
+    // Liên kết của bài phủ cả thẻ: điểm giữa ảnh tác giả phải trúng liên kết đó.
+    const covered = await avatars.evaluateAll((nodes) =>
+      nodes.map((node) => {
+        node.scrollIntoView({ block: "center" })
+        const box = node.getBoundingClientRect()
+        const hit = document.elementFromPoint(
+          box.x + box.width / 2,
+          box.y + box.height / 2
+        )
+        return hit?.closest("a") ? "link" : "avatar"
+      })
+    )
+    expect(new Set(covered), name).toEqual(new Set(["link"]))
+  }
 })

@@ -26,7 +26,7 @@ export function LineComparison() {
         index="month"
         config={{ revenue: { label: "This year" } }}
         comparison={{ key: "previous", label: "Last year" }}
-        valueFormatter={(value) => `$${value}k`}
+        valueFormatter={(value) => (value ? `$${value}k` : "$0")}
         label="Revenue is above last year in every month"
       />
     </ChartCard>

@@ -5,6 +5,7 @@ import { FileIcon, XmarkIcon } from "@healing-icons/react"
 
 import { cn } from "@/registry/healing/lib/utils"
 import { ButtonUtility } from "@/registry/healing/ui/button-utility"
+import { FileTypeIcon } from "@/registry/healing/ui/file-type-icon"
 
 // Figma: Prompt attachment (18365:906). Bảng ánh xạ: docs/mapping/attachment.md.
 // Tệp đã đính kèm trước khi gửi lời nhắc (Prompt input) hoặc trong bong bóng đã gửi (không có nút gỡ).
@@ -29,8 +30,12 @@ type AttachmentProps = Omit<React.ComponentProps<"li">, "children"> & {
   size?: React.ReactNode
   /** Ảnh thu nhỏ (type image). */
   src?: string
-  /** Icon loại tệp 40 (type file). Mặc định ô xám có icon tệp. */
+  /** Icon loại tệp 40 (type file). Mặc định theo đuôi trong tên tệp (FileTypeIcon), tên không có đuôi thì ô xám có icon tệp. */
   icon?: React.ReactNode
+  /** Địa chỉ tệp đã gửi: bấm cả thẻ (hoặc ảnh) để mở. Đi kèm target, download của thẻ a. */
+  href?: string
+  target?: React.HTMLAttributeAnchorTarget
+  download?: boolean | string
   /** Có thì hiện nút gỡ (Figma showRemove). Tệp đã gửi thì bỏ. */
   onRemove?: () => void
   /** Tên nút gỡ, mặc định "Remove " + tên tệp. */
@@ -38,17 +43,40 @@ type AttachmentProps = Omit<React.ComponentProps<"li">, "children"> & {
 }
 
 /** Một tệp đính kèm: thẻ file (viền, bo 12, đệm 8) hoặc ảnh 56 có nút gỡ nổi góc trên phải. */
-function Attachment({ type = "file", name, size, src, icon, onRemove, removeLabel, className, ...props }: AttachmentProps) {
+function Attachment({
+  type = "file",
+  name,
+  size,
+  src,
+  icon,
+  href,
+  target,
+  download,
+  onRemove,
+  removeLabel,
+  className,
+  ...props
+}: AttachmentProps) {
   const label = removeLabel ?? `Remove ${name}`
+  // Liên kết phủ cả thẻ, nút gỡ (nếu có) nằm trên.
+  const link = href !== undefined && {
+    href,
+    target,
+    download,
+    rel: target === "_blank" ? "noreferrer" : undefined,
+  }
   if (type === "image") {
     return (
       <li data-slot="attachment" data-type="image" className={cn("relative size-14 shrink-0", className)} {...props}>
         {/* eslint-disable-next-line @next/next/no-img-element -- ảnh người dùng vừa chọn (blob URL), không qua next/image */}
         <img
           src={src}
-          alt={name}
+          alt={link ? "" : name}
           className="size-14 rounded-xl object-cover outline outline-1 -outline-offset-1 outline-(--color-border-image)"
         />
+        {link ? (
+          <a {...link} aria-label={name} className="absolute inset-0 rounded-xl outline-none focus-visible:shadow-focus-ring" />
+        ) : null}
         {onRemove ? (
           <ButtonUtility
             size="4xs"
@@ -67,21 +95,31 @@ function Attachment({ type = "file", name, size, src, icon, onRemove, removeLabe
       data-slot="attachment"
       data-type="file"
       className={cn(
-        "flex max-w-[280px] min-w-0 items-center gap-md rounded-xl bg-primary p-md inset-ring inset-ring-(--color-border-secondary)",
+        "relative flex max-w-[280px] min-w-0 items-center gap-md rounded-xl bg-primary p-md inset-ring inset-ring-(--color-border-secondary)",
+        link && "transition-colors duration-100 has-[a:hover]:bg-primary-hover has-[a:focus-visible]:shadow-focus-ring motion-reduce:transition-none",
         className,
       )}
       {...props}
     >
       <span data-slot="attachment-icon" className="flex size-10 shrink-0 items-center justify-center">
-        {icon ?? (
-          <span className="flex size-10 items-center justify-center rounded-md bg-tertiary text-fg-quaternary [&_svg]:size-5">
-            <FileIcon aria-hidden />
-          </span>
-        )}
+        {icon ??
+          (/\.\w+$/.test(name) ? (
+            <FileTypeIcon format={name} />
+          ) : (
+            <span className="flex size-10 items-center justify-center rounded-md bg-tertiary text-fg-quaternary [&_svg]:size-5">
+              <FileIcon aria-hidden />
+            </span>
+          ))}
       </span>
       <span className="flex min-w-0 flex-1 flex-col">
         <span data-slot="attachment-name" className="truncate text-sm font-medium text-primary">
-          {name}
+          {link ? (
+            <a {...link} className="outline-none after:absolute after:inset-0 after:z-1 after:rounded-xl">
+              {name}
+            </a>
+          ) : (
+            name
+          )}
         </span>
         {size != null ? (
           <span data-slot="attachment-size" className="text-xs text-tertiary">
@@ -90,7 +128,14 @@ function Attachment({ type = "file", name, size, src, icon, onRemove, removeLabe
         ) : null}
       </span>
       {onRemove ? (
-        <ButtonUtility size="3xs" hierarchy="tertiary" icon={<XmarkIcon />} accessibleLabel={label} onClick={onRemove} />
+        <ButtonUtility
+          size="3xs"
+          hierarchy="tertiary"
+          icon={<XmarkIcon />}
+          accessibleLabel={label}
+          onClick={onRemove}
+          className="z-2"
+        />
       ) : null}
     </li>
   )

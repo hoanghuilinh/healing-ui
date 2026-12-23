@@ -128,7 +128,7 @@ function PaginationLink({ isActive = false, className, render, ...props }: Pagin
           "hover:bg-primary-hover hover:text-secondary focus-visible:shadow-focus-ring",
           "aria-[current=page]:font-semibold",
           "aria-disabled:pointer-events-none aria-disabled:text-disabled",
-          shape === "circle" ? "rounded-full" : "rounded-md",
+          shape === "circle" ? "rounded-full" : "rounded-(--button-radius-md)",
           ITEM_SIZE[size],
           CURRENT[itemStyle],
           className

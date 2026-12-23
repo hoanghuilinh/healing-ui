@@ -9,16 +9,19 @@ import { cn } from "@/registry/healing/lib/utils"
 // Khung shadcn Empty: Empty, EmptyHeader, EmptyMedia, EmptyTitle, EmptyDescription, EmptyContent; tên theo bảng mapping
 // (Empty state). Khác shadcn: size, align theo Figma; khoảng cách đo từ Figma; hàng nút xếp dọc trên mobile.
 
-type EmptyStateSize = "sm" | "md" | "lg"
+type EmptyStateSize = "xs" | "sm" | "md" | "lg"
 type EmptyStateAlign = "center" | "left"
 
 const EmptyStateContext = React.createContext<{ size: EmptyStateSize; align: EmptyStateAlign }>({ size: "sm", align: "center" })
 
-// Khối ngoài: phần đầu cách hàng nút 24 (sm) hoặc 32 (md, lg).
-const ROOT: Record<EmptyStateSize, string> = { sm: "gap-4xl", md: "gap-5xl", lg: "gap-5xl" }
+// Khối ngoài: phần đầu cách hàng nút 12 (xs), 24 (sm) hoặc 32 (md, lg).
+const ROOT: Record<EmptyStateSize, string> = { xs: "gap-xl", sm: "gap-4xl", md: "gap-5xl", lg: "gap-5xl" }
 
 type EmptyStateProps = React.ComponentProps<"div"> & {
-  /** sm (mặc định) · md · lg: chữ tiêu đề 16, 18, 20; khoảng cách lớn dần; nút dùng Button cùng size. */
+  /**
+   * xs (trong menu, popover: tiêu đề Text sm, Featured icon sm; Figma Multi-select no-results) · sm (mặc định) · md · lg:
+   * chữ tiêu đề 14, 16, 18, 20; khoảng cách lớn dần; nút dùng Button cùng size.
+   */
   size?: EmptyStateSize
   /** center (mặc định) · left (trong thẻ, bảng, panel dashboard). */
   align?: EmptyStateAlign
@@ -54,7 +57,7 @@ function EmptyStateHeader({ className, ...props }: React.ComponentProps<"div">) 
       className={cn(
         "flex w-full max-w-88 flex-col",
         align === "center" ? "items-center" : "items-start",
-        size === "sm" ? "gap-xs" : "gap-md",
+        size === "xs" ? "gap-xxs" : size === "sm" ? "gap-xs" : "gap-md",
         className
       )}
       {...props}
@@ -64,27 +67,28 @@ function EmptyStateHeader({ className, ...props }: React.ComponentProps<"div">) 
 
 /**
  * Hình đầu: Featured icon (Figma icon=featured-icon: lg ở sm, md; xl ở lg; gray modern, lỗi thì error soft), ảnh minh hoạ, nhóm avatar.
- * Cách chữ 16 (sm) hoặc 20 (md, lg). Trang trí: aria-hidden.
+ * Cách chữ 12 (xs), 16 (sm) hoặc 20 (md, lg). Trang trí: aria-hidden.
  */
 function EmptyStateMedia({ className, ...props }: React.ComponentProps<"div">) {
+  const { size } = React.useContext(EmptyStateContext)
   return (
     <div
       data-slot="empty-state-media"
       aria-hidden="true"
-      className={cn("mb-xl flex shrink-0 items-center justify-center", className)}
+      className={cn("flex shrink-0 items-center justify-center", size === "xs" ? "mb-lg" : "mb-xl", className)}
       {...props}
     />
   )
 }
 
-const TITLE: Record<EmptyStateSize, string> = { sm: "text-md", md: "text-lg", lg: "text-xl" }
+const TITLE: Record<EmptyStateSize, string> = { xs: "text-sm", sm: "text-md", md: "text-lg", lg: "text-xl" }
 
 type EmptyStateTitleProps = React.ComponentProps<"h3"> & {
   /** Thẻ tiêu đề theo cấp của trang (mặc định h3). */
   as?: "h2" | "h3" | "h4" | "p"
 }
 
-/** Tiêu đề: Semibold text-primary, 16 · 18 · 20. */
+/** Tiêu đề: Semibold text-primary, 14 · 16 · 18 · 20. */
 function EmptyStateTitle({ as: Tag = "h3", className, ...props }: EmptyStateTitleProps) {
   const { size } = React.useContext(EmptyStateContext)
   return (
@@ -96,7 +100,7 @@ function EmptyStateTitle({ as: Tag = "h3", className, ...props }: EmptyStateTitl
   )
 }
 
-/** Mô tả: text-tertiary, 14 (sm, md) hoặc 16 (lg); link bên trong gạch chân. */
+/** Mô tả: text-tertiary, 14 (xs, sm, md) hoặc 16 (lg); link bên trong gạch chân. */
 function EmptyStateDescription({ className, ...props }: React.ComponentProps<"p">) {
   const { size } = React.useContext(EmptyStateContext)
   return (
@@ -114,16 +118,20 @@ function EmptyStateDescription({ className, ...props }: React.ComponentProps<"p"
 
 /**
  * Hàng nút (.Empty state actions): nút phụ trước, nút chính sau, khe 12. Dưới 768 px xếp dọc, trải ngang, nút chính trên
- * (Figma layout vertical trên mobile). Nút dùng Button cùng size với EmptyState.
+ * (Figma layout vertical trên mobile). Nút dùng Button cùng size với EmptyState. Size xs nằm trong menu, popover hẹp nên
+ * luôn là một hàng, không trải ngang.
  */
 function EmptyStateContent({ className, ...props }: React.ComponentProps<"div">) {
-  const { align } = React.useContext(EmptyStateContext)
+  const { size, align } = React.useContext(EmptyStateContext)
   return (
     <div
       data-slot="empty-state-content"
       className={cn(
-        "flex w-full flex-col-reverse gap-xl tablet:w-auto tablet:flex-row tablet:items-center",
-        align === "center" && "tablet:justify-center",
+        "flex gap-xl",
+        size === "xs"
+          ? "flex-row flex-wrap items-center"
+          : "w-full flex-col-reverse tablet:w-auto tablet:flex-row tablet:items-center [&>[data-slot=link]]:self-center",
+        align === "center" ? (size === "xs" ? "justify-center" : "tablet:justify-center") : "[&>[data-slot=link]]:self-start",
         className
       )}
       {...props}

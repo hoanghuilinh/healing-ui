@@ -2,9 +2,22 @@
 
 import { usePathname } from "next/navigation"
 
-// Trang xem block (/view/<tên>) hiện nguyên trang của block, không có Skip link và thanh trên của site.
+/** Trang xem block (/view/<tên>) hiện nguyên trang của block, không có phần nào của site. */
+function useBlockView() {
+  return usePathname()?.startsWith("/view/") ?? false
+}
+
+/** Skip link và thanh trên của site. */
 export function SiteChrome({ children }: { children: React.ReactNode }) {
-  const pathname = usePathname()
-  if (pathname?.startsWith("/view/")) return null
-  return <>{children}</>
+  return useBlockView() ? null : <>{children}</>
+}
+
+/** Vùng main của site. Trang xem block tự lo main của nó: block cả trang đã có sẵn, bọc thêm thì thành hai main lồng nhau. */
+export function SiteMain({ children }: { children: React.ReactNode }) {
+  if (useBlockView()) return <>{children}</>
+  return (
+    <main id="main" className="outline-none">
+      {children}
+    </main>
+  )
 }

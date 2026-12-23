@@ -230,3 +230,15 @@ Kinh nghiệm rút ra khi làm Healing UI (Figma sang code), để phiên sau kh
 - Một file có hơn 1.000 test (`a11y.spec.ts`) mặc định chỉ chạy trên một worker, bước test trên CI mất 30 phút. Từ 23/12/2026 project `behavior` đặt `fullyParallel: true` trong `playwright.config.ts`: mọi test tự mở trang riêng nên chạy song song được, không phải khai báo từng file. Không viết test dựa vào test đứng trước trong cùng file. Đọc màu ngay sau khi bấm sẽ gặp lúc transition chưa chạy: dùng `expect(...).toHaveCSS` hoặc `not.toHaveCSS` để chờ, không đọc `getComputedStyle` một lần.
 - **Import được chưa phải là dùng được (22/12/2026).** Smoke chỉ import 41 component chưa có mẫu, build vẫn xanh trong khi `RichTextEditor`, `Calendar`, `DatePicker`, biểu đồ làm hỏng `next build` ở dự án Next mới (Cache Components bật sẵn, cấm `Math.random()`, `new Date()` lúc dựng trang tĩnh). Component mới phải có mẫu render trong `SAMPLES` cùng PR. Tìm thủ phạm bằng `next build --debug-prerender`.
 - **Test tooltip khi vừa đổi nút (22/12/2026).** Tooltip cũ còn mờ dần nên có hai `role=tooltip` cùng lúc, máy CI chậm mới lộ: tìm bằng `[role="tooltip"][data-open]`.
+
+## 23/12/2026: block ứng dụng, soát Figma cả set
+
+- **Nhìn cả set, không chỉ biến thể đang sửa.** Ba lỗi cũ chỉ lộ khi chụp cả set: icon lg của Featured icon lệch 3 px, Sidebar kiểu flush vẽ như floating, nhãn menu không khớp icon. Sửa xong một biến thể thì chụp cả set rồi mới ghi nhật ký.
+- **Token đặt tên theo component chỉ dùng cho component đó.** Thẻ, ngăn kéo, lịch gắn `Button/radius-*` nên bật mode Ultra rounded là tròn hết; ngược lại Close button, Social button trong code dùng `rounded-md` nên không tròn theo. Chọn token theo vai trò, không theo con số giống nhau. Test cho mode: `tests/button.spec.ts`.
+- **`setProperties`: tìm khoá theo tên property, không lấy property TEXT đầu tiên.** Badge có `accessibleLabel` đứng trước `label`, nên chữ rơi vào tên đọc. Đọc lại cả chữ hiện ra lẫn property sau khi ghi.
+- **`findAll` không đi vào nội dung slot của instance** (SLOT `items`, `footerItems`): tự duyệt `children`.
+- **Một component có quá nhiều instance (Count badge) thì `setBoundVariable` một lớp cũng quá 25 giây**, cả lệnh bị huỷ. Làm từng set, đo thời gian; đổi không khác hình thì bỏ qua và ghi lại.
+- **Đổi chữ mẫu thì tìm chữ cũ trong `tests/`.** Dòng `toHaveCount(0)` với tên cũ sẽ luôn xanh. Trước khi kiểm "đã biến mất" phải kiểm "đang hiện" trên cùng một locator.
+- **Máy cloud khởi động lại thì `next dev` có thể phục vụ bản biên dịch cũ** (sửa file mà trang không đổi). Kiểm HTML bằng `curl`; nếu cũ, dừng server, dời `.next/dev` đi rồi chạy lại.
+- **Test hết giờ thì đo từng bước trước khi nới thời gian.** axe hộp tìm quá 30 giây trên CI không phải do máy chậm: gõ "a" vẽ ra 2.093 dòng. Sửa ở sản phẩm (vẽ 30 mục, báo số còn lại) thì người dùng cũng nhanh hơn. Nội dung tăng dần theo thời gian (mục trong trang, block) thì danh sách phải có trần.
+- **`aria-labelledby` ghép từ tên hiển thị là bẫy**: tên có dấu cách thành nhiều id, nhóm mất tên mà axe không báo. Dùng số thứ tự hoặc `useId`; test tìm bằng `getByRole("group", { name })`.

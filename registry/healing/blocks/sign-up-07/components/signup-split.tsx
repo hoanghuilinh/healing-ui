@@ -42,7 +42,7 @@ function Logomark() {
   )
 }
 
-type SignUpSplitProps = React.ComponentProps<"div"> & {
+type SignUpSplitProps = React.ComponentProps<"main"> & {
   variant?: SignUpSplitVariant
   /** Ảnh thật cho split-image; mặc định là ô nền bg-tertiary. */
   image?: React.ReactNode
@@ -59,7 +59,7 @@ export function SignUpSplit({
   const footer = variant !== "quote-image-01" && variant !== "quote-image-02"
 
   return (
-    <div className={cn("flex min-h-svh bg-primary", className)} {...props}>
+    <main className={cn("flex min-h-svh bg-primary", className)} {...props}>
       <div
         className={cn(
           "relative flex flex-1 flex-col items-center px-2xl pt-7xl pb-7xl desktop:flex-none desktop:justify-center desktop:px-3xl desktop:py-0",
@@ -156,6 +156,6 @@ export function SignUpSplit({
           </div>
         </div>
       ) : null}
-    </div>
+    </main>
   )
 }

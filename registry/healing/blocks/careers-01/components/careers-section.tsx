@@ -221,7 +221,7 @@ export function CareersSection({
               >
                 <a
                   href={job.href}
-                  className="rounded-xs outline-none after:absolute after:inset-0 after:content-[''] focus-visible:after:shadow-focus-ring"
+                  className="rounded-xs outline-none after:absolute after:inset-0 after:z-1 after:content-[''] focus-visible:after:shadow-focus-ring"
                 >
                   {job.title}
                 </a>

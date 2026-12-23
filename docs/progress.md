@@ -4,10 +4,11 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 
 ## Đang chạy
 
-- PR #447 `claude/charts-mo-rong`: cụm Charts, 17 loại biểu đồ mới, mỗi loại một trang; tách nền biểu đồ; trang /charts 33 mẫu; Figma CS-333.
+- `claude/blocks-ung-dung`: block ứng dụng còn lại theo Figma (Metric card, Activity feed, Dashboard đủ ba kiểu, Filter bar, menu lọc, ngăn lọc, Promo banner, Section label, Section footer); nền cho chúng: Combobox có ô bấm, Empty state xs, Metric direction.
 
 ## Chuỗi đã xong
 
+- 23/12/2026: #447 cụm Charts: 17 loại biểu đồ mới (gồm bản đồ), mỗi loại một trang; trang /charts 33 mẫu; Figma CS-333.
 - 23/12/2026: #446 không trang nào cuộn ngang hay cắt chữ từ 320 đến 1280, ảnh so phủ mọi trang component, CI chạy song song (33 phút xuống dưới 14 phút).
 - 22/12/2026: #445 15 component cuối lên Stable, Date picker chọn giờ, chấm sự kiện ở Calendar và Event calendar, đóng góp ý Figma mức thấp (CS-330).
 - 22/12/2026: #444 Blocks tách trang theo nhóm, trang Charts, Typeset, Create; sửa lỗi build với Cache Components.

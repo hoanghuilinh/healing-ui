@@ -23,6 +23,18 @@ export type Block = {
   files: readonly string[]
 }
 
+/**
+ * Block là cả một trang (đăng nhập, trang lỗi, khung ứng dụng) thì gốc của nó là <main>. Khối là một phần của trang thì không, vì trang
+ * chứa nó mới có main.
+ */
+export function isFullPage(block: Pick<Block, "name" | "category">) {
+  return (
+    block.category === "authentication" ||
+    block.category === "error-pages" ||
+    /^(app-shell|settings|dashboard)-/.test(block.name)
+  )
+}
+
 export const BLOCKS: readonly Block[] = [
   {
     name: "log-in-01",
@@ -745,13 +757,16 @@ export const BLOCKS: readonly Block[] = [
     name: "app-shell-01",
     title: "App shell 01",
     description:
-      "Khung ứng dụng: thanh bên (logo, ô tìm, menu có nhóm con, thẻ dung lượng, thẻ tài khoản), App header (breadcrumb, tìm, thông báo, avatar), Page header, nội dung. Mobile: thanh bên thành ngăn kéo.",
+      "Khung ứng dụng: thanh bên (logo, ô tìm, menu có nhóm con, thẻ dung lượng, thẻ tài khoản), App header (breadcrumb, tìm, thông báo, avatar), Page header, nội dung. Điện thoại: App bar, Tab bar dính đáy; thanh bên thành ngăn kéo.",
     category: "application",
     figma: "19136:1355",
     files: [
       "registry/healing/blocks/app-shell-01/page.tsx",
-      "registry/healing/blocks/app-shell-01/components/app-sidebar.tsx",
+      "registry/healing/blocks/app-shell-01/components/app-shell.tsx",
       "registry/healing/blocks/app-shell-01/components/app-header.tsx",
+      "registry/healing/blocks/app-shell-01/components/app-sidebar.tsx",
+      "registry/healing/blocks/app-shell-01/components/mobile-bars.tsx",
+      "registry/healing/blocks/app-shell-01/components/page-actions.tsx",
     ],
   },
   {
@@ -763,29 +778,93 @@ export const BLOCKS: readonly Block[] = [
     figma: "17152:5001",
     files: [
       "registry/healing/blocks/settings-01/page.tsx",
+      "registry/healing/blocks/app-shell-01/components/app-shell.tsx",
+      "registry/healing/blocks/app-shell-01/components/app-header.tsx",
+      "registry/healing/blocks/app-shell-01/components/app-sidebar.tsx",
+      "registry/healing/blocks/app-shell-01/components/mobile-bars.tsx",
+      "registry/healing/blocks/app-shell-01/components/page-actions.tsx",
+      "registry/healing/blocks/settings-01/components/profile-settings.tsx",
+      "registry/healing/blocks/settings-01/components/settings-row.tsx",
       "registry/healing/blocks/settings-01/components/billing-settings.tsx",
       "registry/healing/blocks/settings-01/components/integration-settings.tsx",
       "registry/healing/blocks/settings-01/components/notification-settings.tsx",
-      "registry/healing/blocks/settings-01/components/profile-settings.tsx",
       "registry/healing/blocks/settings-01/components/security-settings.tsx",
-      "registry/healing/blocks/settings-01/components/settings-row.tsx",
-      "registry/healing/blocks/app-shell-01/components/app-sidebar.tsx",
-      "registry/healing/blocks/app-shell-01/components/app-header.tsx",
     ],
   },
   {
     name: "dashboard-01",
     title: "Dashboard 01",
     description:
-      "Bảng điều khiển trong khung app-shell-01: Page header có avatar, bốn thẻ số liệu (Metric), bảng hoá đơn chọn được hàng, có phân trang. Chưa có hàng biểu đồ.",
+      "Trang tổng quan: bốn thẻ số liệu, doanh thu theo kênh đổi được kỳ 12 tháng, 30 ngày, 7 ngày, đơn hàng theo kênh, bảng hoá đơn chọn hàng, sắp xếp, phân trang. Điện thoại: ô số liệu hai cột, hoá đơn thành danh sách.",
     category: "application",
-    figma: "17152:5002",
+    figma: "17139:25",
     files: [
       "registry/healing/blocks/dashboard-01/page.tsx",
-      "registry/healing/blocks/dashboard-01/components/metric-cards.tsx",
-      "registry/healing/blocks/dashboard-01/components/recent-invoices.tsx",
-      "registry/healing/blocks/app-shell-01/components/app-sidebar.tsx",
+      "registry/healing/blocks/app-shell-01/components/app-shell.tsx",
       "registry/healing/blocks/app-shell-01/components/app-header.tsx",
+      "registry/healing/blocks/app-shell-01/components/app-sidebar.tsx",
+      "registry/healing/blocks/app-shell-01/components/mobile-bars.tsx",
+      "registry/healing/blocks/app-shell-01/components/page-actions.tsx",
+      "registry/healing/blocks/dashboard-01/components/channel-chart.tsx",
+      "registry/healing/blocks/metric-card-01/components/card-menu.tsx",
+      "registry/healing/blocks/dashboard-01/components/chart-row.tsx",
+      "registry/healing/blocks/dashboard-01/components/metric-cards.tsx",
+      "registry/healing/blocks/metric-card-01/components/metric-card.tsx",
+      "registry/healing/blocks/dashboard-01/components/recent-invoices.tsx",
+      "registry/healing/blocks/dashboard-01/components/invoices.ts",
+      "registry/healing/blocks/dashboard-01/components/revenue-chart.tsx",
+      "registry/healing/blocks/dashboard-01/components/period-chart-card.tsx",
+      "registry/healing/blocks/dashboard-01/components/revenue.ts",
+    ],
+  },
+  {
+    name: "dashboard-02",
+    title: "Dashboard 02",
+    description:
+      "Trang phân tích lượt truy cập: thanh lọc theo kênh, thiết bị, nước, khoảng ngày, trang; mọi thẻ số liệu, biểu đồ cột chồng, phễu chuyển đổi và danh sách trang đổi theo bộ lọc.",
+    category: "application",
+    figma: "17162:2981",
+    files: [
+      "registry/healing/blocks/dashboard-02/page.tsx",
+      "registry/healing/blocks/app-shell-01/components/app-shell.tsx",
+      "registry/healing/blocks/app-shell-01/components/app-header.tsx",
+      "registry/healing/blocks/app-shell-01/components/app-sidebar.tsx",
+      "registry/healing/blocks/app-shell-01/components/mobile-bars.tsx",
+      "registry/healing/blocks/app-shell-01/components/page-actions.tsx",
+      "registry/healing/blocks/dashboard-01/components/chart-row.tsx",
+      "registry/healing/blocks/dashboard-01/components/metric-cards.tsx",
+      "registry/healing/blocks/metric-card-01/components/metric-card.tsx",
+      "registry/healing/blocks/metric-card-01/components/card-menu.tsx",
+      "registry/healing/blocks/dashboard-01/components/period-chart-card.tsx",
+      "registry/healing/blocks/dashboard-02/components/analytics-toolbar.tsx",
+      "registry/healing/blocks/dashboard-02/components/traffic.ts",
+      "registry/healing/blocks/filter-bar-01/components/date-ranges.ts",
+      "registry/healing/blocks/filter-bar-01/components/filter-rules.ts",
+      "registry/healing/blocks/filter-bar-01/components/filter-drawer.tsx",
+      "registry/healing/blocks/filter-bar-01/components/filter-rule-fields.tsx",
+      "registry/healing/blocks/filter-bar-01/components/multi-select-filter.tsx",
+      "registry/healing/blocks/filter-bar-01/components/filter-trigger.tsx",
+      "registry/healing/blocks/filter-bar-01/components/use-filter-draft.ts",
+      "registry/healing/blocks/filter-bar-01/components/filter-shortcuts.ts",
+      "registry/healing/blocks/filter-bar-01/components/search-toggle.tsx",
+      "registry/healing/blocks/filter-bar-01/components/search-field.tsx",
+      "registry/healing/blocks/filter-bar-01/components/select-filter.tsx",
+    ],
+  },
+  {
+    name: "dashboard-03",
+    title: "Dashboard 03",
+    description:
+      "Trang tổng quan khi chưa có dữ liệu: Empty state với một việc cần làm (kết nối nguồn dữ liệu hoặc nhập CSV), khung và menu giữ nguyên.",
+    category: "application",
+    figma: "19136:10636",
+    files: [
+      "registry/healing/blocks/dashboard-03/page.tsx",
+      "registry/healing/blocks/app-shell-01/components/app-shell.tsx",
+      "registry/healing/blocks/app-shell-01/components/app-header.tsx",
+      "registry/healing/blocks/app-shell-01/components/app-sidebar.tsx",
+      "registry/healing/blocks/app-shell-01/components/mobile-bars.tsx",
+      "registry/healing/blocks/app-shell-01/components/page-actions.tsx",
     ],
   },
   {
@@ -3021,6 +3100,377 @@ export const BLOCKS: readonly Block[] = [
     ],
   },
   {
+    name: "metric-card-01",
+    title: "Metric card 01",
+    description:
+      "Hàng thẻ số liệu cơ bản: icon, nhãn, giá trị, xu hướng so với tháng trước, menu ba chấm; bốn cột, hẹp dần còn hai và một.",
+    category: "application",
+    figma: "19005:2788",
+    files: [
+      "registry/healing/blocks/metric-card-01/page.tsx",
+      "registry/healing/blocks/metric-card-01/components/kpi-cards.tsx",
+      "registry/healing/blocks/metric-card-01/components/metric-card.tsx",
+      "registry/healing/blocks/metric-card-01/components/card-menu.tsx",
+    ],
+  },
+  {
+    name: "metric-card-02",
+    title: "Metric card 02",
+    description:
+      "Thẻ số liệu có vùng xu hướng tám tháng trải hết bề ngang (Spark chart), điểm cuối là số đang hiện.",
+    category: "application",
+    figma: "19005:2849",
+    files: [
+      "registry/healing/blocks/metric-card-02/page.tsx",
+      "registry/healing/blocks/metric-card-02/components/sparkline-cards.tsx",
+      "registry/healing/blocks/metric-card-01/components/metric-card.tsx",
+      "registry/healing/blocks/metric-card-01/components/card-menu.tsx",
+    ],
+  },
+  {
+    name: "metric-card-03",
+    title: "Metric card 03",
+    description:
+      "Thẻ số liệu có cột theo tháng, tháng này tô đậm; số giảm mới là tốt (Refunds) vẫn tô xanh với mũi tên xuống.",
+    category: "application",
+    figma: "19005:2910",
+    files: [
+      "registry/healing/blocks/metric-card-03/page.tsx",
+      "registry/healing/blocks/metric-card-03/components/spark-bar-cards.tsx",
+      "registry/healing/blocks/metric-card-01/components/metric-card.tsx",
+      "registry/healing/blocks/metric-card-01/components/card-menu.tsx",
+    ],
+  },
+  {
+    name: "metric-card-04",
+    title: "Metric card 04",
+    description:
+      "Thẻ số liệu so với mục tiêu tháng: thanh tiến độ có nhãn mục tiêu và phần trăm.",
+    category: "application",
+    figma: "19005:2975",
+    files: [
+      "registry/healing/blocks/metric-card-04/page.tsx",
+      "registry/healing/blocks/metric-card-04/components/goal-cards.tsx",
+      "registry/healing/blocks/metric-card-01/components/metric-card.tsx",
+      "registry/healing/blocks/metric-card-01/components/card-menu.tsx",
+    ],
+  },
+  {
+    name: "metric-card-05",
+    title: "Metric card 05",
+    description:
+      "Một thẻ so ba số liệu cùng loại: tiêu đề chung, ba cột chia đều; khung hẹp thì xếp dọc.",
+    category: "application",
+    figma: "19005:3037",
+    files: [
+      "registry/healing/blocks/metric-card-05/page.tsx",
+      "registry/healing/blocks/metric-card-05/components/comparison-card.tsx",
+      "registry/healing/blocks/metric-card-01/components/metric-card.tsx",
+      "registry/healing/blocks/metric-card-01/components/card-menu.tsx",
+    ],
+  },
+  {
+    name: "metric-card-06",
+    title: "Metric card 06",
+    description:
+      "Thẻ số liệu chia theo nhóm: thanh tỉ lệ (Category bar) và từng nhóm có chấm màu, giá trị, phần trăm.",
+    category: "application",
+    figma: "19005:3148",
+    files: [
+      "registry/healing/blocks/metric-card-06/page.tsx",
+      "registry/healing/blocks/metric-card-06/components/category-cards.tsx",
+      "registry/healing/blocks/metric-card-01/components/metric-card.tsx",
+      "registry/healing/blocks/metric-card-01/components/card-menu.tsx",
+    ],
+  },
+  {
+    name: "metric-card-07",
+    title: "Metric card 07",
+    description:
+      "Một số liệu chính nền brand nhạt có xu hướng và nút sang báo cáo, bốn số liệu phụ xếp cạnh thành lưới.",
+    category: "application",
+    figma: "19005:3260",
+    files: [
+      "registry/healing/blocks/metric-card-07/page.tsx",
+      "registry/healing/blocks/metric-card-07/components/hero-metrics.tsx",
+      "registry/healing/blocks/metric-card-01/components/metric-card.tsx",
+      "registry/healing/blocks/metric-card-01/components/card-menu.tsx",
+    ],
+  },
+  {
+    name: "metric-card-08",
+    title: "Metric card 08",
+    description:
+      "Ô số liệu gọn cho điện thoại, hai cột; cả ô là một liên kết sang trang chi tiết.",
+    category: "application",
+    figma: "19005:3348",
+    files: [
+      "registry/healing/blocks/metric-card-08/page.tsx",
+      "registry/healing/blocks/metric-card-08/components/metric-tiles.tsx",
+      "registry/healing/blocks/metric-card-01/components/metric-card.tsx",
+      "registry/healing/blocks/metric-card-01/components/card-menu.tsx",
+    ],
+  },
+  {
+    name: "metric-card-09",
+    title: "Metric card 09",
+    description:
+      "Trạng thái đang tải của cả tám kiểu thẻ: khung xương cao đúng bằng thẻ có số liệu nên trang không nhảy khi tải xong.",
+    category: "application",
+    figma: "19005:3801",
+    files: [
+      "registry/healing/blocks/metric-card-09/page.tsx",
+      "registry/healing/blocks/metric-card-01/components/kpi-cards.tsx",
+      "registry/healing/blocks/metric-card-01/components/metric-card.tsx",
+      "registry/healing/blocks/metric-card-01/components/card-menu.tsx",
+      "registry/healing/blocks/metric-card-02/components/sparkline-cards.tsx",
+      "registry/healing/blocks/metric-card-03/components/spark-bar-cards.tsx",
+      "registry/healing/blocks/metric-card-04/components/goal-cards.tsx",
+      "registry/healing/blocks/metric-card-05/components/comparison-card.tsx",
+      "registry/healing/blocks/metric-card-06/components/category-cards.tsx",
+      "registry/healing/blocks/metric-card-07/components/hero-metrics.tsx",
+      "registry/healing/blocks/metric-card-08/components/metric-tiles.tsx",
+    ],
+  },
+  {
+    name: "activity-feed-01",
+    title: "Activity feed 01",
+    description:
+      "Dòng hoạt động của nhóm, mới nhất trước, kẻ ngang giữa các mục: ai làm gì, lúc nào, kèm tệp, tin nhắn hoặc nhãn; mục chưa xem có chấm xanh.",
+    category: "application",
+    figma: "1254:128621",
+    files: [
+      "registry/healing/blocks/activity-feed-01/page.tsx",
+      "registry/healing/blocks/activity-feed-01/components/team-activity.tsx",
+      "registry/healing/blocks/activity-feed-01/components/activity-feed.tsx",
+    ],
+  },
+  {
+    name: "activity-feed-02",
+    title: "Activity feed 02",
+    description:
+      "Lịch sử dự án nhóm theo ngày (Today, Yesterday), chấm nối dọc từ ảnh người này sang người kế.",
+    category: "application",
+    figma: "1254:129961",
+    files: [
+      "registry/healing/blocks/activity-feed-02/page.tsx",
+      "registry/healing/blocks/activity-feed-02/components/activity-by-day.tsx",
+      "registry/healing/blocks/activity-feed-01/components/activity-feed.tsx",
+    ],
+  },
+  {
+    name: "activity-feed-03",
+    title: "Activity feed 03",
+    description:
+      "Thẻ hoạt động gần đây cỡ nhỏ cho cột bên của trang tổng quan: năm mục mới nhất và link View all.",
+    category: "application",
+    figma: "3251:453107",
+    files: [
+      "registry/healing/blocks/activity-feed-03/page.tsx",
+      "registry/healing/blocks/activity-feed-03/components/recent-activity-card.tsx",
+      "registry/healing/blocks/activity-feed-01/components/activity-feed.tsx",
+    ],
+  },
+  {
+    name: "filter-bar-01",
+    title: "Filter bar 01",
+    description:
+      "Thanh lọc đơn giản trên bảng đơn hàng: ô tìm có phím tắt ⌘K, khoảng ngày và menu Filters nhiều điều kiện; màn hẹp menu thành ngăn lọc.",
+    category: "application",
+    figma: "12232:377438",
+    files: [
+      "registry/healing/blocks/filter-bar-01/page.tsx",
+      "registry/healing/blocks/filter-bar-01/components/order-search-bar.tsx",
+      "registry/healing/blocks/filter-bar-01/components/date-ranges.ts",
+      "registry/healing/blocks/filter-bar-01/components/filter-drawer.tsx",
+      "registry/healing/blocks/filter-bar-01/components/filter-rule-fields.tsx",
+      "registry/healing/blocks/filter-bar-01/components/filter-rules.ts",
+      "registry/healing/blocks/filter-bar-01/components/multi-select-filter.tsx",
+      "registry/healing/blocks/filter-bar-01/components/filter-trigger.tsx",
+      "registry/healing/blocks/filter-bar-01/components/use-filter-draft.ts",
+      "registry/healing/blocks/filter-bar-01/components/filter-menu.tsx",
+      "registry/healing/blocks/filter-bar-01/components/orders.ts",
+      "registry/healing/blocks/filter-bar-01/components/orders-table.tsx",
+      "registry/healing/blocks/filter-bar-01/components/search-field.tsx",
+    ],
+  },
+  {
+    name: "filter-bar-02",
+    title: "Filter bar 02",
+    description:
+      "Ô tìm và hai ô chọn nhiều có nhãn (Status, Channel), nút Clear bỏ mọi bộ lọc; màn hẹp xếp hai hàng.",
+    category: "application",
+    figma: "12232:376161",
+    files: [
+      "registry/healing/blocks/filter-bar-02/page.tsx",
+      "registry/healing/blocks/filter-bar-02/components/order-dropdowns-bar.tsx",
+      "registry/healing/blocks/filter-bar-01/components/multi-select-filter.tsx",
+      "registry/healing/blocks/filter-bar-01/components/orders.ts",
+      "registry/healing/blocks/filter-bar-01/components/filter-rules.ts",
+      "registry/healing/blocks/filter-bar-01/components/orders-table.tsx",
+      "registry/healing/blocks/filter-bar-01/components/search-field.tsx",
+    ],
+  },
+  {
+    name: "filter-bar-03",
+    title: "Filter bar 03",
+    description:
+      "Thanh lọc nâng cao lúc mới mở: một điều kiện còn trống ngay trên thanh, điền đủ là lọc; nút đầu thêm điều kiện.",
+    category: "application",
+    figma: "12232:376163",
+    files: [
+      "registry/healing/blocks/filter-bar-03/page.tsx",
+      "registry/healing/blocks/filter-bar-03/components/advanced-filter-bar.tsx",
+      "registry/healing/blocks/filter-bar-01/components/filter-drawer.tsx",
+      "registry/healing/blocks/filter-bar-01/components/filter-rule-fields.tsx",
+      "registry/healing/blocks/filter-bar-01/components/filter-rules.ts",
+      "registry/healing/blocks/filter-bar-01/components/multi-select-filter.tsx",
+      "registry/healing/blocks/filter-bar-01/components/filter-trigger.tsx",
+      "registry/healing/blocks/filter-bar-01/components/use-filter-draft.ts",
+      "registry/healing/blocks/filter-bar-01/components/orders.ts",
+      "registry/healing/blocks/filter-bar-01/components/orders-table.tsx",
+    ],
+  },
+  {
+    name: "filter-bar-04",
+    title: "Filter bar 04",
+    description:
+      "Thanh lọc nâng cao với ba điều kiện có sẵn, dài thì xuống dòng; màn hẹp gom vào một nút Filters có số.",
+    category: "application",
+    figma: "12232:376164",
+    files: [
+      "registry/healing/blocks/filter-bar-04/page.tsx",
+      "registry/healing/blocks/filter-bar-01/components/filter-rules.ts",
+      "registry/healing/blocks/filter-bar-03/components/advanced-filter-bar.tsx",
+      "registry/healing/blocks/filter-bar-01/components/filter-drawer.tsx",
+      "registry/healing/blocks/filter-bar-01/components/filter-rule-fields.tsx",
+      "registry/healing/blocks/filter-bar-01/components/multi-select-filter.tsx",
+      "registry/healing/blocks/filter-bar-01/components/filter-trigger.tsx",
+      "registry/healing/blocks/filter-bar-01/components/use-filter-draft.ts",
+      "registry/healing/blocks/filter-bar-01/components/orders.ts",
+      "registry/healing/blocks/filter-bar-01/components/orders-table.tsx",
+    ],
+  },
+  {
+    name: "filter-bar-05",
+    title: "Filter bar 05",
+    description:
+      "Ba ô chọn có nhãn, Clear, khoảng ngày ghi theo tên (Last 30 days), ngăn lọc và nút kính lúp mở ô tìm.",
+    category: "application",
+    figma: "12232:376162",
+    files: [
+      "registry/healing/blocks/filter-bar-05/page.tsx",
+      "registry/healing/blocks/filter-bar-05/components/order-toolbar.tsx",
+      "registry/healing/blocks/filter-bar-01/components/date-ranges.ts",
+      "registry/healing/blocks/filter-bar-01/components/filter-drawer.tsx",
+      "registry/healing/blocks/filter-bar-01/components/filter-rule-fields.tsx",
+      "registry/healing/blocks/filter-bar-01/components/filter-rules.ts",
+      "registry/healing/blocks/filter-bar-01/components/multi-select-filter.tsx",
+      "registry/healing/blocks/filter-bar-01/components/filter-trigger.tsx",
+      "registry/healing/blocks/filter-bar-01/components/use-filter-draft.ts",
+      "registry/healing/blocks/filter-bar-01/components/filter-shortcuts.ts",
+      "registry/healing/blocks/filter-bar-01/components/orders.ts",
+      "registry/healing/blocks/filter-bar-01/components/orders-table.tsx",
+      "registry/healing/blocks/filter-bar-01/components/search-toggle.tsx",
+      "registry/healing/blocks/filter-bar-01/components/search-field.tsx",
+      "registry/healing/blocks/filter-bar-01/components/select-filter.tsx",
+    ],
+  },
+  {
+    name: "filter-bar-06",
+    title: "Filter bar 06",
+    description:
+      "Lọc theo ngày: Today, 7, 30, 90 ngày và khoảng tự chọn cùng một giá trị; ô tìm và menu Filters bên phải.",
+    category: "application",
+    figma: "12232:377609",
+    files: [
+      "registry/healing/blocks/filter-bar-06/page.tsx",
+      "registry/healing/blocks/filter-bar-06/components/order-dates-bar.tsx",
+      "registry/healing/blocks/filter-bar-01/components/date-ranges.ts",
+      "registry/healing/blocks/filter-bar-01/components/filter-drawer.tsx",
+      "registry/healing/blocks/filter-bar-01/components/filter-rule-fields.tsx",
+      "registry/healing/blocks/filter-bar-01/components/filter-rules.ts",
+      "registry/healing/blocks/filter-bar-01/components/multi-select-filter.tsx",
+      "registry/healing/blocks/filter-bar-01/components/filter-trigger.tsx",
+      "registry/healing/blocks/filter-bar-01/components/use-filter-draft.ts",
+      "registry/healing/blocks/filter-bar-01/components/filter-menu.tsx",
+      "registry/healing/blocks/filter-bar-01/components/orders.ts",
+      "registry/healing/blocks/filter-bar-01/components/orders-table.tsx",
+      "registry/healing/blocks/filter-bar-01/components/search-field.tsx",
+    ],
+  },
+  {
+    name: "filter-bar-07",
+    title: "Filter bar 07",
+    description:
+      "Tab chế độ xem (All, Paid, Pending), ô tìm và ngăn lọc; đổi tab giữ nguyên chữ tìm và bộ lọc.",
+    category: "application",
+    figma: "12263:408634",
+    files: [
+      "registry/healing/blocks/filter-bar-07/page.tsx",
+      "registry/healing/blocks/filter-bar-07/components/order-tabs-search-bar.tsx",
+      "registry/healing/blocks/filter-bar-01/components/filter-drawer.tsx",
+      "registry/healing/blocks/filter-bar-01/components/filter-rule-fields.tsx",
+      "registry/healing/blocks/filter-bar-01/components/filter-rules.ts",
+      "registry/healing/blocks/filter-bar-01/components/multi-select-filter.tsx",
+      "registry/healing/blocks/filter-bar-01/components/filter-trigger.tsx",
+      "registry/healing/blocks/filter-bar-01/components/use-filter-draft.ts",
+      "registry/healing/blocks/filter-bar-01/components/orders.ts",
+      "registry/healing/blocks/filter-bar-01/components/orders-table.tsx",
+      "registry/healing/blocks/filter-bar-01/components/search-field.tsx",
+    ],
+  },
+  {
+    name: "filter-bar-08",
+    title: "Filter bar 08",
+    description:
+      "Tab chế độ xem (All, Paid, Pending, Refunded), khoảng ngày và ngăn lọc.",
+    category: "application",
+    figma: "12263:584484",
+    files: [
+      "registry/healing/blocks/filter-bar-08/page.tsx",
+      "registry/healing/blocks/filter-bar-08/components/order-tabs-dates-bar.tsx",
+      "registry/healing/blocks/filter-bar-01/components/date-ranges.ts",
+      "registry/healing/blocks/filter-bar-01/components/filter-drawer.tsx",
+      "registry/healing/blocks/filter-bar-01/components/filter-rule-fields.tsx",
+      "registry/healing/blocks/filter-bar-01/components/filter-rules.ts",
+      "registry/healing/blocks/filter-bar-01/components/multi-select-filter.tsx",
+      "registry/healing/blocks/filter-bar-01/components/filter-trigger.tsx",
+      "registry/healing/blocks/filter-bar-01/components/use-filter-draft.ts",
+      "registry/healing/blocks/filter-bar-01/components/orders.ts",
+      "registry/healing/blocks/filter-bar-01/components/orders-table.tsx",
+    ],
+  },
+  {
+    name: "form-section-01",
+    title: "Form section 01",
+    description:
+      "Biểu mẫu dài chia nhóm: nhãn nhóm bên trái có dấu bắt buộc, Help icon và link, các trường bên phải; hàng nút cuối có nhóm nút, link, Cancel và Save changes.",
+    category: "application",
+    figma: "3275:372565",
+    files: [
+      "registry/healing/blocks/form-section-01/page.tsx",
+      "registry/healing/blocks/form-section-01/components/event-form.tsx",
+      "registry/healing/blocks/form-section-01/components/form-row.tsx",
+      "registry/healing/blocks/form-section-01/components/section-label.tsx",
+      "registry/healing/blocks/form-section-01/components/section-footer.tsx",
+    ],
+  },
+  {
+    name: "form-section-02",
+    title: "Form section 02",
+    description:
+      "Biểu mẫu ngắn trong thẻ: mời đồng nghiệp theo từng dòng email và quyền, thêm bớt dòng, lời nhắn; hàng nút cuối thẻ báo số lời mời đã gửi.",
+    category: "application",
+    figma: "3275:372530",
+    files: [
+      "registry/healing/blocks/form-section-02/page.tsx",
+      "registry/healing/blocks/form-section-02/components/invite-form.tsx",
+      "registry/healing/blocks/form-section-01/components/section-footer.tsx",
+      "registry/healing/blocks/form-section-01/components/section-label.tsx",
+    ],
+  },
+  {
     name: "content-01",
     title: "Content 01",
     description:
@@ -4544,6 +4994,56 @@ export const BLOCKS: readonly Block[] = [
       "registry/healing/blocks/newsletter-12/components/newsletter-screen-card.tsx",
       "registry/healing/blocks/newsletter-12/components/screen-mockup.tsx",
       "registry/healing/blocks/newsletter-12/components/desktop-dashboard.tsx",
+    ],
+  },
+  {
+    name: "promo-banner-01",
+    title: "Promo banner 01",
+    description:
+      "Khối quảng bá có ô đăng ký nhận tin: dải tràn ngang ở mép trên trang hoặc thẻ nổi trong trang, hai theme default và brand; gửi xong hiện lời xác nhận tại chỗ.",
+    category: "marketing",
+    figma: "1130:89330",
+    files: [
+      "registry/healing/blocks/promo-banner-01/page.tsx",
+      "registry/healing/blocks/promo-banner-01/components/promo-banner.tsx",
+      "registry/healing/blocks/promo-banner-01/components/subscribe-form.tsx",
+    ],
+  },
+  {
+    name: "promo-banner-02",
+    title: "Promo banner 02",
+    description:
+      "Khối quảng bá có một hoặc hai nút: tin tức với nút đọc thêm, hỏi cookie với Decline và Allow; dải tràn ngang hoặc thẻ nổi, hai theme.",
+    category: "marketing",
+    figma: "1130:89333",
+    files: [
+      "registry/healing/blocks/promo-banner-02/page.tsx",
+      "registry/healing/blocks/promo-banner-01/components/promo-banner.tsx",
+    ],
+  },
+  {
+    name: "promo-banner-03",
+    title: "Promo banner 03",
+    description:
+      "Khối quảng bá mỏng chỉ có chữ, cao 48, cho thông báo ngắn ở mép trên trang; dải tràn ngang hoặc thẻ nổi, hai theme.",
+    category: "marketing",
+    figma: "1624:424211",
+    files: [
+      "registry/healing/blocks/promo-banner-03/page.tsx",
+      "registry/healing/blocks/promo-banner-01/components/promo-banner.tsx",
+    ],
+  },
+  {
+    name: "promo-banner-04",
+    title: "Promo banner 04",
+    description:
+      "Khối quảng bá đếm ngược tới hạn thật: giờ, phút, giây (hơn một ngày thì thêm ngày), trình đọc chỉ nghe các mốc lớn, hết giờ hiện dòng báo đã kết thúc.",
+    category: "marketing",
+    figma: "11973:557943",
+    files: [
+      "registry/healing/blocks/promo-banner-04/page.tsx",
+      "registry/healing/blocks/promo-banner-01/components/promo-banner.tsx",
+      "registry/healing/blocks/promo-banner-04/components/countdown.tsx",
     ],
   },
   {

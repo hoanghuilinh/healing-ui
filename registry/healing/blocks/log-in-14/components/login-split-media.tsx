@@ -181,9 +181,9 @@ export function LoginSplitMedia({
   variant = "carousel",
   className,
   ...props
-}: React.ComponentProps<"div"> & { variant?: LoginSplitMediaVariant }) {
+}: React.ComponentProps<"main"> & { variant?: LoginSplitMediaVariant }) {
   return (
-    <div className={cn("flex min-h-svh bg-primary", className)} {...props}>
+    <main className={cn("flex min-h-svh bg-primary", className)} {...props}>
       <div
         className={cn(
           "relative flex flex-1 flex-col items-center px-2xl pt-7xl pb-7xl desktop:flex-none desktop:justify-center desktop:px-3xl desktop:pt-0 desktop:pb-[96px]",
@@ -235,6 +235,6 @@ export function LoginSplitMedia({
           <QuoteMockup />
         </div>
       ) : null}
-    </div>
+    </main>
   )
 }

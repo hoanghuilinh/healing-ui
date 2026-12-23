@@ -120,3 +120,14 @@ test("select compact Stable: đã chọn thì icon fg-primary, mở thì chevron
   await expect(page.getByRole("listbox")).toBeVisible()
   expect(await lang.locator("[data-slot=select-icon]").evaluate((el) => getComputedStyle(el).rotate)).toBe("180deg")
 })
+
+test("select: chữ dài hơn ô kết thúc bằng dấu ba chấm, không cắt ngang chữ", async ({ page }) => {
+  await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
+  // text-overflow chỉ vẽ "…" cho khối chữ, không cho hàng flex.
+  const value = page.getByRole("combobox", { name: "Trái cây" }).locator("[data-slot=select-value]")
+  await expect(value).toHaveCSS("display", "block")
+  await expect(value).toHaveCSS("text-overflow", "ellipsis")
+  await value.evaluate((el) => (el.textContent = "Một lựa chọn có tên rất dài không vừa bề ngang của ô chọn này ".repeat(4)))
+  expect(await value.evaluate((el) => el.scrollWidth > el.clientWidth)).toBe(true)
+})

@@ -54,7 +54,7 @@ export function AttachmentPromptDemo() {
   )
 }
 
-/** Hai type, có nút gỡ (Figma showRemove mặc định bật) và tệp đã gửi không có nút gỡ. */
+/** Hai type, có nút gỡ (Figma showRemove mặc định bật) và tệp đã gửi: không nút gỡ, bấm để mở. */
 export function AttachmentTypesDemo() {
   const [removed, setRemoved] = React.useState<string[]>([])
   const remove = (id: string) => () => setRemoved((r) => [...r, id])
@@ -67,8 +67,14 @@ export function AttachmentTypesDemo() {
         )}
       </Attachments>
       <Attachments aria-label="Tệp đã gửi">
-        <Attachment name="Hop-dong.docx" size="240 KB" />
-        <Attachment type="image" name="Ảnh sản phẩm" src="/examples/sample-video-poster.jpg" />
+        <Attachment name="Hop-dong.docx" size="240 KB" href="#Hop-dong.docx" />
+        <Attachment
+          type="image"
+          name="Ảnh sản phẩm"
+          src="/examples/sample-video-poster.jpg"
+          href="/examples/sample-video-poster.jpg"
+          target="_blank"
+        />
       </Attachments>
     </div>
   )

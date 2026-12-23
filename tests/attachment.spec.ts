@@ -33,3 +33,18 @@ test("attachment: gỡ tệp, focus về ô nhập", async ({ page }) => {
   // Tệp đã gửi không có nút gỡ.
   await expect(section(page, "type").getByRole("list", { name: "Tệp đã gửi" }).getByRole("button")).toHaveCount(0)
 })
+
+test("attachment: icon theo đuôi tệp; tệp đã gửi có href thì cả thẻ là liên kết", async ({ page }) => {
+  await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
+  const sample = section(page, "type").getByRole("list", { name: "Tệp mẫu" })
+  await expect(sample.locator("[data-slot=file-type-icon]")).toContainText("PDF")
+  const sent = section(page, "type").getByRole("list", { name: "Tệp đã gửi" })
+  await expect(sent.getByRole("link", { name: "Ảnh sản phẩm" })).toHaveAttribute("rel", "noreferrer")
+  // Bấm vào icon (ngoài chữ) vẫn mở tệp.
+  const icon = sent.locator("[data-slot=attachment-icon]")
+  await icon.scrollIntoViewIfNeeded()
+  const box = (await icon.boundingBox())!
+  await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2)
+  await expect(page).toHaveURL(/#Hop-dong\.docx$/)
+})

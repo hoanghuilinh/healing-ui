@@ -69,3 +69,7 @@ Compact select (SelectTrigger variant="compact") Stable, Claude tự duyệt the
 ## Select menu (17/12/2026)
 
 Select menu 14500:40322 là khung menu đang mở (slot content, thanh cuộn) dùng trong Inline select, Compact select; code là `SelectContent`. Figma bo radius-md lệch menu của Select state=open: CS-123 gắn radius-lg, FB-86. Stable cùng Select, Claude tự duyệt theo A13.
+
+## Sửa sau Stable (23/12/2026)
+
+- `SelectValue` là khối chữ khi chỉ có chữ nên chữ dài hiện "…"; có icon, ảnh thì vẫn là hàng khe 8. Trước đây luôn là hàng flex nên `text-overflow` không có tác dụng, chữ bị cắt ngang.

@@ -172,6 +172,8 @@ type DatePickerRangeProps = DatePickerBaseProps & {
   onValueChange?: (value: DateRange) => void
   /** Khoảng ngày định sẵn: desktop là cột bên trái, dưới 1024 là Select dưới hai ô ngày. false: ẩn; mảng: thay danh sách mặc định. */
   presets?: boolean | Preset[]
+  /** Giá trị trùng một khoảng định sẵn thì nút mở hiện tên khoảng ("Last 30 days") thay cho hai ngày. Mặc định false. */
+  showPresetName?: boolean
 }
 
 type DatePickerProps = DatePickerSingleProps | DatePickerRangeProps
@@ -288,10 +290,12 @@ function DatePickerRoot(props: DatePickerProps) {
         : DEFAULT_PRESETS
       : null
   const dr = (draft ?? {}) as DateRange
-  const activePreset = presets?.find((p) => {
-    const pr = p.range(today)
-    return sameDay(pr.from, dr.from) && sameDay(pr.to, dr.to)
-  })
+  const presetOf = (v: DateRange) =>
+    presets?.find((p) => {
+      const pr = p.range(today)
+      return sameDay(pr.from, v.from) && sameDay(pr.to, v.to)
+    })
+  const activePreset = presetOf(dr)
   const applyPreset = (p: Preset) => {
     const pr = p.range(today)
     setDraft(pr)
@@ -331,8 +335,15 @@ function DatePickerRoot(props: DatePickerProps) {
       {...aria}
     />
   )
+  const presetName =
+    range && (props as DatePickerRangeProps).showPresetName
+      ? presetOf(r)?.label
+      : undefined
   const triggerText =
-    label ?? placeholder ?? (range ? "Select dates" : "Select date")
+    presetName ??
+    label ??
+    placeholder ??
+    (range ? "Select dates" : "Select date")
   const dialogLabel = range ? "Choose dates" : "Choose date"
 
   const timeSelect = times ? (

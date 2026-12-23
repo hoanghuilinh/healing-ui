@@ -12,7 +12,7 @@ Claude tự duyệt theo A13 (17/12/2026). Nguồn: Figma Sidebar (18273:24635),
 | `type` sections-subheadings | `SidebarGroup` + `SidebarGroupLabel` |
 | `type` slim, `showCollapse` | `collapsible="icon"` (mặc định), `SidebarTrigger`; thu gọn còn 68 |
 | `open` (dual-tier, slim: cột phụ) | chưa làm (dual-tier, workspace là Blocks) |
-| `breakpoint` mobile, `open` | dưới 768 px tự thành Drawer trái; `SidebarTrigger` mở |
+| `breakpoint` mobile, `open` | dưới 768 px tự thành Drawer trái; `SidebarTrigger` mở. `SidebarProvider drawerBelow="desktop"`: dưới 1024 px |
 | slot items, footerItems | `SidebarContent`, `SidebarFooter` |
 | .Nav featured card, .Nav account card | Blocks (đặt trong SidebarFooter) |
 | Nav item `current` | `SidebarMenuButton isActive` (aria-current trên liên kết) |

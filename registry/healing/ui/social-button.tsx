@@ -1,9 +1,9 @@
 "use client"
 
 import * as React from "react"
-import { Button as ButtonPrimitive } from "@base-ui/react/button"
 
 import { cn } from "@/registry/healing/lib/utils"
+import { ButtonRoot, type ButtonRootProps } from "@/registry/healing/ui/button-root"
 import { RIM, RIM_GRADIENT } from "@/registry/healing/ui/button-variants"
 import {
   SOCIAL_BRAND,
@@ -19,7 +19,7 @@ type SocialButtonTheme = "brand" | "color" | "gray"
 type SocialButtonSize = "md" | "lg"
 
 const BASE = cn(
-  "relative isolate inline-flex shrink-0 cursor-pointer items-center justify-center rounded-md text-sm font-semibold whitespace-nowrap select-none",
+  "relative isolate inline-flex shrink-0 cursor-pointer items-center justify-center rounded-(--button-radius-md) text-sm font-semibold whitespace-nowrap select-none",
   "transition-[background-color,color,box-shadow] duration-100 outline-none motion-reduce:transition-none",
   "data-disabled:pointer-events-none data-disabled:opacity-50",
   RIM
@@ -66,7 +66,7 @@ function SocialLogo({ social, variant = "color", className, ...props }: SocialLo
   )
 }
 
-type SocialButtonProps = Omit<ButtonPrimitive.Props, "className" | "children"> & {
+type SocialButtonProps = Omit<ButtonRootProps, "className" | "children"> & {
   className?: string
   /** Mạng xã hội. */
   social: SocialNetwork
@@ -94,7 +94,7 @@ function SocialButton({
   const label = children ?? `Sign in with ${SOCIAL_NAME[social]}`
   const logoVariant = theme === "gray" ? "mono" : theme === "color" ? "color" : brand.logo
   return (
-    <ButtonPrimitive
+    <ButtonRoot
       data-slot="social-button"
       data-social={social}
       data-theme={theme}
@@ -114,7 +114,7 @@ function SocialButton({
         style={solid && brand.logoColor ? { color: brand.logoColor } : undefined}
       />
       {!iconOnly && label}
-    </ButtonPrimitive>
+    </ButtonRoot>
   )
 }
 

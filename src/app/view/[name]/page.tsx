@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 
-import { BLOCKS } from "@/lib/blocks"
+import { BLOCKS, isFullPage } from "@/lib/blocks"
 import Settings01 from "@/registry/healing/blocks/settings-01/page"
 import Cta01 from "@/registry/healing/blocks/cta-01/page"
 import Cta02 from "@/registry/healing/blocks/cta-02/page"
@@ -39,6 +39,10 @@ import NewsletterScreen from "@/registry/healing/blocks/newsletter-09/page"
 import NewsletterScreenIphone from "@/registry/healing/blocks/newsletter-10/page"
 import NewsletterScreenCentered from "@/registry/healing/blocks/newsletter-11/page"
 import NewsletterScreenCard from "@/registry/healing/blocks/newsletter-12/page"
+import PromoBanner01 from "@/registry/healing/blocks/promo-banner-01/page"
+import PromoBanner02 from "@/registry/healing/blocks/promo-banner-02/page"
+import PromoBanner03 from "@/registry/healing/blocks/promo-banner-03/page"
+import PromoBanner04 from "@/registry/healing/blocks/promo-banner-04/page"
 import Metrics01 from "@/registry/healing/blocks/metrics-01/page"
 import MetricsCentered from "@/registry/healing/blocks/metrics-02/page"
 import MetricsMinimal from "@/registry/healing/blocks/metrics-03/page"
@@ -258,6 +262,28 @@ import InlineCta05 from "@/registry/healing/blocks/inline-cta-05/page"
 import InlineCta06 from "@/registry/healing/blocks/inline-cta-06/page"
 import InlineCta07 from "@/registry/healing/blocks/inline-cta-07/page"
 import BulkActionBar01 from "@/registry/healing/blocks/bulk-action-bar-01/page"
+import MetricCard01 from "@/registry/healing/blocks/metric-card-01/page"
+import MetricCard02 from "@/registry/healing/blocks/metric-card-02/page"
+import MetricCard03 from "@/registry/healing/blocks/metric-card-03/page"
+import MetricCard04 from "@/registry/healing/blocks/metric-card-04/page"
+import MetricCard05 from "@/registry/healing/blocks/metric-card-05/page"
+import MetricCard06 from "@/registry/healing/blocks/metric-card-06/page"
+import MetricCard07 from "@/registry/healing/blocks/metric-card-07/page"
+import MetricCard08 from "@/registry/healing/blocks/metric-card-08/page"
+import MetricCard09 from "@/registry/healing/blocks/metric-card-09/page"
+import ActivityFeed01 from "@/registry/healing/blocks/activity-feed-01/page"
+import ActivityFeed02 from "@/registry/healing/blocks/activity-feed-02/page"
+import ActivityFeed03 from "@/registry/healing/blocks/activity-feed-03/page"
+import FilterBar01 from "@/registry/healing/blocks/filter-bar-01/page"
+import FilterBar02 from "@/registry/healing/blocks/filter-bar-02/page"
+import FilterBar03 from "@/registry/healing/blocks/filter-bar-03/page"
+import FilterBar04 from "@/registry/healing/blocks/filter-bar-04/page"
+import FilterBar05 from "@/registry/healing/blocks/filter-bar-05/page"
+import FilterBar06 from "@/registry/healing/blocks/filter-bar-06/page"
+import FilterBar07 from "@/registry/healing/blocks/filter-bar-07/page"
+import FilterBar08 from "@/registry/healing/blocks/filter-bar-08/page"
+import FormSection01 from "@/registry/healing/blocks/form-section-01/page"
+import FormSection02 from "@/registry/healing/blocks/form-section-02/page"
 import Content01 from "@/registry/healing/blocks/content-01/page"
 import Content02 from "@/registry/healing/blocks/content-02/page"
 import Content03 from "@/registry/healing/blocks/content-03/page"
@@ -351,6 +377,8 @@ import NotFound13 from "@/registry/healing/blocks/not-found-13/page"
 import NotFound14 from "@/registry/healing/blocks/not-found-14/page"
 import AppShell01 from "@/registry/healing/blocks/app-shell-01/page"
 import Dashboard01 from "@/registry/healing/blocks/dashboard-01/page"
+import Dashboard02 from "@/registry/healing/blocks/dashboard-02/page"
+import Dashboard03 from "@/registry/healing/blocks/dashboard-03/page"
 import EmailVerification01 from "@/registry/healing/blocks/email-verification-01/page"
 import EmailTemplate01 from "@/registry/healing/blocks/email-template-01/page"
 import EmailTemplate02 from "@/registry/healing/blocks/email-template-02/page"
@@ -488,6 +516,10 @@ const BLOCK_PAGES: Record<string, React.ComponentType> = {
   "newsletter-10": NewsletterScreenIphone,
   "newsletter-11": NewsletterScreenCentered,
   "newsletter-12": NewsletterScreenCard,
+  "promo-banner-01": PromoBanner01,
+  "promo-banner-02": PromoBanner02,
+  "promo-banner-03": PromoBanner03,
+  "promo-banner-04": PromoBanner04,
   "metrics-01": Metrics01,
   "metrics-02": MetricsCentered,
   "metrics-03": MetricsMinimal,
@@ -707,6 +739,28 @@ const BLOCK_PAGES: Record<string, React.ComponentType> = {
   "inline-cta-06": InlineCta06,
   "inline-cta-07": InlineCta07,
   "bulk-action-bar-01": BulkActionBar01,
+  "metric-card-01": MetricCard01,
+  "metric-card-02": MetricCard02,
+  "metric-card-03": MetricCard03,
+  "metric-card-04": MetricCard04,
+  "metric-card-05": MetricCard05,
+  "metric-card-06": MetricCard06,
+  "metric-card-07": MetricCard07,
+  "metric-card-08": MetricCard08,
+  "metric-card-09": MetricCard09,
+  "activity-feed-01": ActivityFeed01,
+  "activity-feed-02": ActivityFeed02,
+  "activity-feed-03": ActivityFeed03,
+  "filter-bar-01": FilterBar01,
+  "filter-bar-02": FilterBar02,
+  "filter-bar-03": FilterBar03,
+  "filter-bar-04": FilterBar04,
+  "filter-bar-05": FilterBar05,
+  "filter-bar-06": FilterBar06,
+  "filter-bar-07": FilterBar07,
+  "filter-bar-08": FilterBar08,
+  "form-section-01": FormSection01,
+  "form-section-02": FormSection02,
   "content-01": Content01,
   "content-02": Content02,
   "content-03": Content03,
@@ -801,6 +855,8 @@ const BLOCK_PAGES: Record<string, React.ComponentType> = {
   "app-shell-01": AppShell01,
   "settings-01": Settings01,
   "dashboard-01": Dashboard01,
+  "dashboard-02": Dashboard02,
+  "dashboard-03": Dashboard03,
 }
 
 export const dynamicParams = false
@@ -822,6 +878,18 @@ export default async function BlockViewPage({
 }: PageProps<"/view/[name]">) {
   const { name } = await params
   const Block = BLOCK_PAGES[name]
-  if (!Block) notFound()
-  return <Block />
+  const block = BLOCKS.find((b) => b.name === name)
+  if (!Block || !block) notFound()
+  // Khung xem trên trang /blocks và script blocks:heights đo chiều cao của khung bọc này.
+  return (
+    <div id="block">
+      {isFullPage(block) ? (
+        <Block />
+      ) : (
+        <main>
+          <Block />
+        </main>
+      )}
+    </div>
+  )
 }

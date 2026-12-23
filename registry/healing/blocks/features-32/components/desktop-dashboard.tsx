@@ -165,7 +165,7 @@ export function MockupDesktopDashboard() {
           </li>
         </ul>
       </aside>
-      <main className="flex min-w-0 flex-1 flex-col gap-4xl px-5xl py-4xl">
+      <div className="flex min-w-0 flex-1 flex-col gap-4xl px-5xl py-4xl">
         <div className="flex items-center justify-between">
           <p className="text-xl font-semibold">My dashboard</p>
           <div className="flex gap-xl">
@@ -291,7 +291,7 @@ export function MockupDesktopDashboard() {
             ))}
           </div>
         </div>
-      </main>
+      </div>
     </div>
   )
 }

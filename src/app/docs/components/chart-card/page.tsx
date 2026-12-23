@@ -19,6 +19,11 @@ const PROPS = [
   ["state", "default · loading · empty · error · no-results", "default"],
   ["onRetry · onClearFilters", "nút của state error · no-results", ""],
   ["message", "đổi tiêu đề, mô tả của state đang hiện", ""],
+  [
+    "contentMinHeight",
+    "chiều cao tối thiểu của vùng nội dung, px; đặt nhỏ hơn cho nội dung thấp như Bar list, phễu ngang",
+    "294, dưới 768 là 254",
+  ],
   ["footer", "nguồn dữ liệu, giờ cập nhật", ""],
   [
     "labels",
@@ -71,6 +76,10 @@ export default function ChartCardPage() {
           <li>
             Trạng thái nằm trong vùng role status nên được đọc khi đổi (đang
             tải, lỗi); biểu đồ nằm ngoài vùng này.
+          </li>
+          <li>
+            Bấm Try again hay Clear filters thì focus chuyển về vùng nội dung
+            của thẻ, không rơi về đầu trang khi nút biến mất.
           </li>
         </>
       }

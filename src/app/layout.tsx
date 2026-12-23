@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import { Geist_Mono, Inter } from "next/font/google"
 
 import "./globals.css"
-import { SiteChrome } from "@/components/SiteChrome"
+import { SiteChrome, SiteMain } from "@/components/SiteChrome"
 import { SiteHeader } from "@/components/SiteHeader"
 import { ThemeProvider } from "@/components/ThemeProvider"
 import { SkipLink } from "@/registry/healing/ui/skip-link"
@@ -45,7 +45,7 @@ export default function RootLayout({
             <SkipLink>Bỏ qua tới nội dung chính</SkipLink>
             <SiteHeader />
           </SiteChrome>
-          <main id="main" className="outline-none">{children}</main>
+          <SiteMain>{children}</SiteMain>
         </ThemeProvider>
       </body>
     </html>

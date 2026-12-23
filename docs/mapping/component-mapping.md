@@ -61,8 +61,8 @@ Viết tắt nguồn tên: **APG** (W3C ARIA Authoring Practices), **sc** (shadc
 | (không có) | Icon button group | | Icon button group 18970:439 | `IconButtonGroup`, `IconButtonGroupItem` | hierarchy 5, orientation | gộp | Đã Aligned; về cấu trúc là Button group với mục Icon button. Đề xuất giữ API riêng (viên bo tròn) nhưng docs đặt trong trang Button group | Figma | Icon button | Đã có |
 | (không có) | Link | Text link | Link 15662:25 trang Link, `Link` 15668:268 (36) | `Link` | size 3, hierarchy 3 | khớp | APG Link; sc không có component riêng | APG Link, M3, ADS | không |Đã có |
 | (không có) | Skip link | Skip to content | Skip link 16777:108 | `SkipLink` | state 2 | khớp | WCAG 2.4.1; nhỏ | WCAG | Link |Đã có |
-| (không có) | Bulk action bar | Action bar, Selection bar | Bulk action bar 13834:2304 | | không | Blocks | Ghép Button, Toolbar | Figma | Button | Sau |
-| (không có) | Inline CTA | | Inline CTA 1255:131915 | | type 7 | Blocks | Pattern marketing | Figma | Button, Card | Sau |
+| (không có) | Bulk action bar | Action bar, Selection bar | Bulk action bar 13834:2304 | | không | Blocks | Ghép Button, Toolbar: block bulk-action-bar-01 | Figma | Button | Đã có |
+| (không có) | Inline CTA | | Inline CTA 1255:131915 | | type 7 | Blocks | Pattern marketing: block inline-cta-01 đến 07 | Figma | Button, Card | Đã có |
 
 ## 3. Forms
 
@@ -156,14 +156,14 @@ Viết tắt nguồn tên: **APG** (W3C ARIA Authoring Practices), **sc** (shadc
 | Kbd | Kbd | Keyboard key, Shortcut | Kbd 16465:4201 | `Kbd`, `KbdGroup` | size 2 | khớp | | sc, HTML | không | Đã có |
 | Code Block | Code block | Code snippet | Code snippet 1234:243 (type 3) | `CodeBlock`, `CodeBlockHeader`, `CodeBlockTitle`, `CodeBlockActions`, `CodeBlockCopyButton`, `CodeBlockContent`, `CodeBlockLine`, `CodeBlockFooter` | type 3 | đổi tên | sc, ADS cùng gọi Code block | sc, ADS | Tabs, Icon button | Đã có |
 | (không có) | Meter | Gauge | Meter 17072:2931 | `Meter` | size 3, type 2 | tách | APG Meter (role meter) khác Progress (progressbar): giá trị đo, không phải tiến độ. BUI có Meter. Code: hình bán nguyệt theo Figma, zones là prop (17/12/2026, Claude tự duyệt theo A13); Activity gauge ở mục 17 | APG Meter, BUI | không | Đã có |
-| (không có) | Metric | Stat, Statistic, KPI | Metric 19005:2682, Metric item 1560:266217, Metric trend 1563:260319, Metric card 19005:4107 | `Metric`, `MetricTrend` | size 5 | khớp | Metric card, Metric item là Blocks (Card + Metric). Code 17/12/2026 (Claude tự duyệt theo A13): các bật tắt Figma thành prop có nội dung | Tremor, Ant Statistic | Badge | Đã có |
-| (không có) | Timeline | Activity feed | Timeline 17018:2422, Timeline item, Activity feed 1254:128631 | `Timeline`, `TimelineItem` | orientation 2, status 4 | khớp | Activity feed là Blocks dựng từ Timeline (trùng vai trò). Code 17/12/2026 (Claude tự duyệt theo A13): thêm `TimelineMarker` | Ant Timeline | Avatar | Đã có |
+| (không có) | Metric | Stat, Statistic, KPI | Metric 19005:2682, Metric item 1560:266217, Metric trend 1563:260319, Metric card 19005:4107 | `Metric`, `MetricTrend` | size 5 | khớp | Metric card là block metric-card-01 đến 09 (Card + Metric); Metric item là mẫu cũ cùng vai trò, không dựng riêng. Code 17/12/2026 (Claude tự duyệt theo A13): các bật tắt Figma thành prop có nội dung | Tremor, Ant Statistic | Badge | Đã có |
+| (không có) | Timeline | Activity feed | Timeline 17018:2422, Timeline item, Activity feed 1254:128631 | `Timeline`, `TimelineItem` | orientation 2, status 4 | khớp | Activity feed là block activity-feed-01 đến 03 (danh sách có ảnh đại diện, tệp, tin nhắn), khác Timeline ở chỗ không có mốc trạng thái. Code 17/12/2026 (Claude tự duyệt theo A13): thêm `TimelineMarker` | Ant Timeline | Avatar | Đã có |
 | Message | Message | | Message 1242:996 | `Message`, `MessageReply`, `MessageActions`, `MessageAction`, `MessageFile`, `MessageAudio`, `MessageImage`, `MessageVideo`, `MessageLinkCard`, `MessageLinkPreview`, `MessageLink` | type 9, sent | Đã có | Chat dạng dòng; avatar, tên, giờ, trạng thái, cảm xúc là prop ([bảng](message.md)) | sc | Avatar, Bubble | Sau |
 | Bubble | Bubble | Message bubble | Message bubble 18388:4346, Message group 18390:4214, Reaction button 1244:298, Reaction picker 18387:3930 | `Bubble`, `BubbleGroup`, `BubbleReactions`, `BubbleReaction`, `BubbleReactionPicker`, `BubbleReactionPickerItem` | type 3, position 4 | Đã có | Tên sc; reaction là `BubbleReactions`; không có `BubbleContent` vì nội dung là children; Message group là `BubbleGroup` (name, avatar, status) ([bảng](bubble.md)) | sc | Toggle | Sau |
 | Message Scroller | Message scroller | | không có | `MessageScroller` và phần con | | thiếu | Hành vi cuộn chat; không cần Figma. Code 21/12/2026 (Claude tự duyệt theo A13): tự dựng phần cốt lõi, không thêm gói @shadcn/react | sc | Scroll area | Đã có |
 | Marker | Marker | System message | không có (Message type có "system"?) | `Marker`, `MarkerIcon`, `MarkerContent` | | thiếu | Dòng trạng thái giữa hội thoại. Code 21/12/2026 (Claude tự duyệt theo A13): như shadcn, màu theo token | sc | Separator | Đã có |
 | (không có) | Message call, Message media grid, Message action, Conversation item | | 18388:4079, 18388:4099, 9206:602532, 18390:4738 | | | Blocks | Pattern chat | Figma | Message, List | Sau |
-| (không có) | Filter bar, Filter dropdown menu, Filter drawer, Filter switch | | trang Filter (5 set) | | | Blocks | Ghép Chip, Menu, Drawer, Switch | Figma | Chip, Menu, Drawer | Sau |
+| (không có) | Filter bar, Filter dropdown menu, Filter drawer, Filter switch | | trang Filter (5 set) | | | Blocks | Ghép Combobox, Date picker, Tabs, Popover, Drawer: block filter-bar-01 đến 08 (menu và ngăn lọc là phần dùng chung trong filter-bar-01). Filter switch ngừng dùng ở Figma: Segmented control | Figma | Chip, Menu, Drawer | Đã có |
 
 ## 6. Feedback
 
@@ -171,7 +171,7 @@ Viết tắt nguồn tên: **APG** (W3C ARIA Authoring Practices), **sc** (shadc
 |---|---|---|---|---|---|---|---|---|---|---|
 | Alert | Alert | Callout, Inline message | Alert 1130:81134 (intent 5, layout 2) | `Alert`, `AlertTitle`, `AlertDescription`, `AlertAction` | intent 5, style 2, layout 2 | khớp | APG Alert | APG, sc | Featured icon, Button | Đã có |
 | (không có) | Alert (banner) | System banner, Banner | System banner 13776:57442 (100) | `Alert layout="banner"` | variant filled, dark, light, lighter, stroke; size sm, md | trùng | Cùng vai trò Alert: gộp thành `layout="banner"` (17/12/2026, Claude tự duyệt theo A13) | M3 Banner, ADS Banner | Alert | Đã có |
-| (không có) | Promo banner | Announcement bar | Promo banner 1130:89371 | | type 4 | Blocks | Marketing | Figma | Button | Sau |
+| (không có) | Promo banner | Announcement bar | Promo banner 1130:89371 | | type 4 | Blocks | Marketing: block promo-banner-01 đến 04 | Figma | Button | Đã có |
 | Toast | Toast | Sonner, Snackbar, Notification | Toast 13766:2045 (60), Notification 1135:618, Snackbar 17018:7843 (mobile) | `Toaster`, `toast()`, `toast.notification()`, `NotificationView`, `toast.snackbar()`, `SnackbarView` | intent 5, style 4, size 3 | gộp | Notification (có ảnh, nút) và Snackbar cùng vai trò toast (role status): variant | sc (Sonner), M3 Snackbar | Button | Đã có |
 | Progress | Progress | Progress bar, Progress circle | Progress bar 1085:57382 (60), Progress circle 1084:2717 (55) | `Progress` (label, labelPosition) | shape (bar, circle), size, tone 5 | đổi tên, gộp | APG progressbar, sc Progress; bar và circle chỉ khác hình: variant | APG, sc, M3 (linear, circular) | không | Đã có |
 | Spinner | Spinner | Loading indicator, Loader | Loading indicator 1192:610 (style 3), Button loading icon 8993:429278 | `Spinner` | style 3, size 4 | đổi tên | sc, ADS, Polaris cùng gọi Spinner | sc, ADS | không | Đã có (Aligned) |
@@ -206,7 +206,7 @@ Viết tắt nguồn tên: **APG** (W3C ARIA Authoring Practices), **sc** (shadc
 | Scroll Area | Scroll area | Scrollbar | Scrollbar 13845:91743 | `ScrollArea`, `ScrollBar` | style 2, size 3 | đổi tên | Figma chỉ có thanh cuộn (phần con); component là vùng cuộn như sc, BUI | sc, BUI | không | Đã có |
 | Resizable | Resizable | Split pane, Splitter | Resizable handle 17018:4717 | `ResizablePanelGroup`, `ResizablePanel`, `ResizableHandle` | orientation 2 | khớp | Figma có phần con handle. Code 17/12/2026 (Claude tự duyệt theo A13): tự dựng theo APG, không thêm react-resizable-panels | sc, APG Window splitter | không | Đã có |
 | (không có) | Page header | Section header, Page heading, Page title | Page header 1239:122640 (12), Section header 1214:38 (12) | `PageHeader`, `SectionHeader` | size 2 (Section header) | gộp | Đầu trang (h1) và đầu khối (h2) cùng khung, khác cỡ chữ: một file hai export. Code 18/12/2026 (Claude tự duyệt theo A13); banner để Blocks | Figma, Atlassian Page header | Button, Breadcrumb, Tabs | Đã có |
-| (không có) | Section label, Section footer | | 5013:376534, 3275:372571 | | | Blocks | Ghép tiêu đề, nút | Figma | Button | Sau |
+| (không có) | Section label, Section footer | | 5013:376534, 3275:372571 | | | Blocks | Ghép tiêu đề, nút: hai phần dùng chung của block form-section-01, 02 | Figma | Button | Đã có |
 | (không có) | Toolbar | | (Text editor toolbar, Bulk action bar) | `Toolbar`, `ToolbarButton`, `ToolbarGroup`, `ToolbarSeparator`, `ToolbarLink` | variant plain, floating | thiếu | APG Toolbar (phím mũi tên); cần cho Text editor, Bulk action bar. sc không có, BUI có. Code 17/12/2026 (Claude tự duyệt theo A13): nút theo Rich text editor icon, floating theo floating toolbar | APG, BUI | Toggle, Button | Đã có |
 
 ## 9. Media
@@ -242,7 +242,7 @@ Viết tắt nguồn tên: **APG** (W3C ARIA Authoring Practices), **sc** (shadc
 | Nhóm Figma | Số set | Đề xuất | Lý do |
 |---|---|---|---|
 | 4 · Marketing blocks (Website header, Hero, Feature, Pricing, Testimonial, Social proof, Metrics, Team, Careers, Blog, Content, FAQ, CTA, Newsletter CTA, Contact, Footer) | 42 | Blocks: Marketing | Ghép nhiều component |
-| 5 · App pages (Authentication, Error page, Email template, App shell, Dashboard page, Settings page) | 10 | Blocks: Application | Như sc Blocks (login, dashboard, sidebar). Bắt đầu 18/12/2026 (Claude tự duyệt theo A13): log-in-01 (Log in page type simple), rồi Sign up, Forgot password, Email verification, log-in-02 đến 04, not-found-01 (404 section simple-01, nhóm Error pages); cách làm ở `docs/blocks-plan.md` |
+| 5 · App pages (Authentication, Error page, Email template, App shell, Dashboard page, Settings page) | 10 | Blocks: Application | Như sc Blocks (login, dashboard, sidebar). Bắt đầu 18/12/2026 (Claude tự duyệt theo A13): log-in-01 (Log in page type simple), rồi Sign up, Forgot password, Email verification, log-in-02 đến 04, not-found-01 (404 section simple-01, nhóm Error pages); app-shell-01, settings-01, dashboard-01 đến 03 xong 23/12/2026; cách làm ở `docs/blocks-plan.md` |
 | Các dòng `Blocks` ở bảng trên | khoảng 40 | Blocks theo chức năng | Ghép |
 
 ## 13. Thừa (không sang code)

@@ -37,3 +37,4 @@ Claude tự duyệt theo A13. Trang so Figma và code (16 hàng: Pagination item
 - Sửa: First, Last dùng chevron đôi; hover ô hiện tại brand, neutral đậm hơn (bg-brand-solid_hover, bg-inverse-solid_hover); Link Previous, Next có gạch chân như Figma; demo card-default ô số xs.
 - card-advanced, card-minimal: ghép Input, Select, Separator có sẵn (demo), không thành prop.
 - Giữ có lý do: chữ số tabular-nums (bản gọn rộng hơn Figma khoảng 5 px mỗi chữ phạm vi), để độ rộng không nhảy khi đổi trang.
+- Bo góc ô số (23/12/2026): token của nút (`--button-radius-md`), nên mode ultra-rounded đổi được như Button; kiểu nhóm liền giữ góc của khung (`rounded-md`) như Button group.

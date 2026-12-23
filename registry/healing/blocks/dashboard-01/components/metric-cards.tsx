@@ -1,54 +1,65 @@
-import { DotsVerticalIcon } from "@healing-icons/react"
-
-import { ButtonUtility } from "@/registry/healing/ui/button-utility"
-import { Card, CardContent, CardCornerAction } from "@/registry/healing/ui/card"
+import { MetricCard } from "@/registry/healing/blocks/metric-card-01/components/metric-card"
 import { Metric, MetricTrend } from "@/registry/healing/ui/metric"
 
-// Hàng thẻ số liệu của block dashboard-01 (Figma Metric card type kpi = Card outline md + Metric lg + MetricTrend soft;
-// nút ba chấm ở góc). Bốn thẻ cách 20, số cột theo bề rộng vùng nội dung (thanh bên mở hay thu gọn đều đúng): từ 896 bốn cột,
-// từ 448 hai cột, hẹp hơn một cột.
+// Hàng thẻ số liệu (Figma Metric card type kpi). Số cột theo bề rộng vùng nội dung, thanh bên mở hay thu gọn đều đúng: từ 896 bốn
+// cột, hẹp hơn hai cột. Dưới 448 (điện thoại) thành ô 2 × 2 của type tile: đệm 12, số cỡ sm, câu so sánh chỉ còn cho trình đọc màn hình.
 
-const METRICS = [
-  { label: "Revenue", value: "$48,210", change: "12%", trend: "positive" },
-  { label: "Orders", value: "1,284", change: "6%", trend: "positive" },
-  { label: "Customers", value: "3,902", change: "4%", trend: "positive" },
-  { label: "Conversion", value: "3.2%", change: "0.4%", trend: "negative" },
-] as const
+export type DashboardMetric = {
+  label: string
+  value: string
+  /** Để trống khi không có kỳ trước để so. */
+  change?: string
+  /** negative: tệ hơn kỳ trước. */
+  trend?: "positive" | "negative"
+  /** Mặc định theo trend; đặt "down" khi giảm là tốt (tỉ lệ thoát). */
+  direction?: "up" | "down"
+}
 
-export function MetricCards() {
+type MetricCardsProps = {
+  metrics: readonly DashboardMetric[]
+  comparison?: string
+}
+
+export function MetricCards({
+  metrics,
+  comparison = "vs last month",
+}: MetricCardsProps) {
   return (
     <div className="@container">
       <ul
         aria-label="Key metrics"
-        className="grid gap-3xl @md:grid-cols-2 @4xl:grid-cols-4"
+        className="grid grid-cols-2 gap-lg @md:gap-3xl @4xl:grid-cols-4"
       >
-        {METRICS.map((m) => (
+        {metrics.map((m) => (
           <li key={m.label}>
-            <Card size="md" className="h-full">
-              <CardCornerAction>
-                <ButtonUtility
-                  size="3xs"
-                  hierarchy="tertiary"
-                  icon={<DotsVerticalIcon />}
-                  accessibleLabel={`${m.label} options`}
-                />
-              </CardCornerAction>
-              <CardContent>
-                <Metric
-                  size="lg"
-                  label={m.label}
-                  value={m.value}
-                  trend={
+            <MetricCard
+              name={m.label}
+              className="@max-md:rounded-lg @max-md:[--card-pad:12px]"
+            >
+              <Metric
+                size="lg"
+                label={m.label}
+                value={m.value}
+                trend={
+                  m.change ? (
                     <MetricTrend
                       type="soft"
-                      trend={m.trend}
                       value={m.change}
-                      comparison="vs last month"
+                      trend={m.trend}
+                      direction={m.direction}
+                      comparison={
+                        <span className="@max-md:sr-only">{comparison}</span>
+                      }
                     />
-                  }
-                />
-              </CardContent>
-            </Card>
+                  ) : (
+                    <span className="text-sm leading-6 text-tertiary">
+                      No data
+                    </span>
+                  )
+                }
+                className="@max-md:[&_[data-slot=metric-label]]:text-sm @max-md:[&_[data-slot=metric-value]]:text-xl"
+              />
+            </MetricCard>
           </li>
         ))}
       </ul>

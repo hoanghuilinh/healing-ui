@@ -23,7 +23,12 @@
 | invalid | `aria-invalid` | `aria-invalid` hoặc Field invalid | Icon cảnh báo tự hiện. |
 | state open | `ComboboxContent` | `ComboboxContent` (sideOffset 6) | |
 | (không) | `ComboboxEmpty`, nhóm | `ComboboxEmpty`, `ComboboxGroup`, `ComboboxLabel`, `ComboboxCollection`, `ComboboxSeparator` | FB-68. |
-| Multi-select | (không) | dùng `Combobox multiple` | Gộp set chờ Linh. |
+| Multi-select 12206:577041 | `ComboboxTrigger`, `ComboboxInput` trong `ComboboxContent` | `ComboboxTrigger` + `ComboboxValue placeholder max` | Cùng component, cách mở khác. Gộp set chờ Linh. |
+| Multi-select value, supportingText | `ComboboxValue` | `ComboboxValue max` | "+2" chỉ để nhìn, trình đọc nghe đủ nhãn. |
+| .Multi-select menu item | `ComboboxItem` | `ComboboxItem indicator="checkbox"` | Ô tick 16, lg 20; nhãn Medium; không tô nền dòng đã chọn. |
+| Menu header (Search) | `ComboboxInput` trong bảng | `ComboboxInput` trong `ComboboxContent` | Cao 44, lg 48; tự bỏ khung riêng. |
+| Menu footer (Cancel, Apply) | (không) | `ComboboxFooter` | Cao 56 (xs, sm), 60 (md, lg). |
+| state no-results, emptyTitle, emptyDescription | `ComboboxEmpty` | `ComboboxEmpty` + `EmptyState size="xs"` | |
 
 ## Khác (có lý do)
 
@@ -38,3 +43,11 @@ Claude tự duyệt theo A13. Trang so Figma và code 5 hàng: https://claude.ai
 - Sửa: khoảng icon kính lúp và chữ 8 như Figma (trước 12: `data-slot="combobox-input"` làm luật `pl-md` của InputGroup không bắt); icon cỡ sm 16 như Figma (trước 20).
 - Thêm: `ComboboxChips shortcut` (Figma multiple có Shortcut wrapper), ẩn khi đang gõ.
 - Lệch giữ lại: Figma sm placeholder và sm filled lệch nhau 4 px vị trí chữ (code theo filled); Kbd ⌘K rộng hơn 2 px; thanh cuộn của hệ điều hành thay thumb vẽ.
+
+## Thêm ô bấm (23/12/2026)
+
+Thanh lọc (Figma Filter bar) dùng Multi-select: ô bấm như Select, bảng có ô tìm, ô tick, Cancel và Apply. Code trước chỉ có ô gõ, nên thêm `ComboboxTrigger` (có trong shadcn), `ComboboxFooter`, `ComboboxItem indicator`, `ComboboxValue max`. Đo từ Figma, khớp ở cả 4 cỡ: bảng cao tối đa 372, 372, 408, 472; ô tìm 44, 44, 44, 48; chân bảng 56, 56, 60, 60; cách ô bấm 4 (ô gõ vẫn 6).
+
+- Khác Figma có lý do: Figma ghi Space chọn dòng; focus nằm trong ô tìm nên Space gõ dấu cách, Enter chọn hoặc bỏ dòng đang trỏ.
+- Trỏ dòng bằng phím hiện thêm viền trong 2 px focus-ring (Figma `.Multi-select menu item` và `.Select menu item` state=focused); trước chỉ đổi nền, rất khó thấy. Áp dụng cho mọi Combobox.
+- Áp dụng và Huỷ là việc của nơi dùng: giữ một bản nháp, mở bảng thì chép giá trị đang dùng, chỉ Áp dụng mới ghi lại (mẫu "Ô bấm, ô tìm trong bảng").

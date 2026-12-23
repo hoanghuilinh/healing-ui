@@ -24,7 +24,7 @@
 | `showIconTrailing` + `iconTrailing` | BOOLEAN + INSTANCE_SWAP | `iconTrailing?: ReactNode` | Như trên |
 | `showLoadingText` | BOOLEAN | `showLoadingText?: boolean` (mặc định `true`) | `false`: chỉ còn spinner, tên đọc là `loadingLabel` |
 | `loadingLabel` | TEXT | `loadingLabel?: string` (mặc định "Loading...") | Dùng làm chữ khi loading và tên truy cập |
-| (không có) | | `buttonVariants` | Link có hình nút: `<a className={buttonVariants({…})}>`. Base UI cấm render `<a>` qua `Button` (thẻ `a` có ngữ nghĩa riêng). `buttonVariants` ở file riêng không "use client" để trang server gọi được |
+| (không có) | | `render`, `buttonVariants` | Link có hình nút: `<Button render={<a href="…" />}>` hoặc `<Link>` của Next. `Button` của Base UI chỉ nhận thẻ `button` (thẻ `a` là báo lỗi console), nên `button-root.tsx` thấy thẻ có `href` thì dựng link thật, không gắn `type`, `role="button"`; `disabled` thành `aria-disabled` và bỏ thao tác bấm. Icon button, Social button, FAB dùng chung. `buttonVariants` ở file riêng không "use client" để trang server gắn thẳng lên thẻ `a` |
 
 Không có prop `fullWidth`: dùng `className="w-full"` (description: chỉ từ md trở lên).
 

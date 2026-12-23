@@ -26,3 +26,5 @@
 | `type` column · wrap | `type` | wrap là lưới auto-fill tối thiểu 96 |
 | .Calendar column header, Heading | `label` | đầu cột lịch chưa có code (Event calendar) |
 | Time slot picker | ví dụ docs | nhiều nhóm dùng chung một state |
+
+Bo góc (23/12/2026): token của nút (`--button-radius-md`, Figma `Button/radius-md`), nên mode ultra-rounded đổi được như Button.

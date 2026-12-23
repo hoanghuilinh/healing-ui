@@ -412,7 +412,8 @@ const MONEY_CONFIG = {
   out: { label: "Money out", color: "var(--color-chart-negative)" },
 } satisfies ChartConfig
 
-const money = (value: number) => `${value < 0 ? "−" : ""}$${Math.abs(value)}k`
+const money = (value: number) =>
+  value ? `${value < 0 ? "−" : ""}$${Math.abs(value)}k` : "$0"
 
 export function ChartComposeDemo() {
   return (

@@ -16,36 +16,34 @@ import { cn } from "@/registry/healing/lib/utils"
 // icon. Metric card, Metric item là Blocks (Card + Metric). Không có hành vi: không cần "use client".
 
 type Trend = "positive" | "negative" | "neutral"
+type Direction = "up" | "down" | "flat"
 type Surface = "default" | "on-brand"
 
-const TREND_WORD: Record<Trend, string> = {
-  positive: "Tăng",
-  negative: "Giảm",
-  neutral: "Không đổi",
+const DIRECTION: Record<Trend, Direction> = {
+  positive: "up",
+  negative: "down",
+  neutral: "flat",
+}
+const DIRECTION_WORD: Record<Direction, string> = {
+  up: "Tăng",
+  down: "Giảm",
+  flat: "Không đổi",
 }
 
 // Icon theo type và hướng (Figma): arrow mũi tên thẳng, trend mũi tên xu hướng, outline, soft mũi tên chéo, thẳng.
 const TREND_ICON = {
-  arrow: {
-    positive: ArrowUpIcon,
-    negative: ArrowDownIcon,
-    neutral: ArrowRightIcon,
-  },
+  arrow: { up: ArrowUpIcon, down: ArrowDownIcon, flat: ArrowRightIcon },
   trend: {
-    positive: ArrowTrendUpIcon,
-    negative: ArrowTrendDownIcon,
-    neutral: ArrowRightIcon,
+    up: ArrowTrendUpIcon,
+    down: ArrowTrendDownIcon,
+    flat: ArrowRightIcon,
   },
   outline: {
-    positive: ArrowUpRightIcon,
-    negative: ArrowDownRightIcon,
-    neutral: ArrowRightIcon,
+    up: ArrowUpRightIcon,
+    down: ArrowDownRightIcon,
+    flat: ArrowRightIcon,
   },
-  soft: {
-    positive: ArrowUpIcon,
-    negative: ArrowDownIcon,
-    neutral: ArrowRightIcon,
-  },
+  soft: { up: ArrowUpIcon, down: ArrowDownIcon, flat: ArrowRightIcon },
 } as const
 
 // Màu: chữ và icon theo hướng (arrow, trend, soft); outline chữ xám, icon màu secondary.
@@ -68,8 +66,13 @@ const SOFT_BG: Record<Trend, string> = {
 type MetricTrendProps = Omit<React.ComponentProps<"span">, "children"> & {
   /** Mức đổi, ví dụ "12%". */
   value: React.ReactNode
-  /** positive (mặc định) · negative · neutral. Hướng mũi tên và chữ đọc mang nghĩa, màu chỉ bổ trợ. */
+  /** positive (mặc định) · negative · neutral: tốt, xấu hay không đổi. Hướng mũi tên và chữ đọc mang nghĩa, màu chỉ bổ trợ. */
   trend?: Trend
+  /**
+   * up · down · flat. Mặc định theo trend (positive lên, negative xuống). Đặt riêng khi giảm là tốt hoặc tăng là xấu:
+   * tỉ lệ thoát giảm thì trend="positive" direction="down".
+   */
+  direction?: Direction
   /** arrow (mặc định) · trend · outline (khung viền, chữ xám) · soft (viên thuốc nền nhạt). */
   type?: keyof typeof TREND_ICON
   /** Câu so sánh, ví dụ "so với tháng trước" (Figma showComparison). */
@@ -82,19 +85,21 @@ type MetricTrendProps = Omit<React.ComponentProps<"span">, "children"> & {
 function MetricTrend({
   value,
   trend = "positive",
+  direction = DIRECTION[trend],
   type = "arrow",
   comparison,
   surface = "default",
   className,
   ...props
 }: MetricTrendProps) {
-  const Icon = TREND_ICON[type][trend]
+  const Icon = TREND_ICON[type][direction]
   const onBrand = surface === "on-brand"
   const boxed = type === "outline" || type === "soft"
   return (
     <span
       data-slot="metric-trend"
       data-trend={trend}
+      data-direction={direction}
       className={cn(
         "inline-flex items-center gap-md text-sm font-medium",
         className
@@ -128,7 +133,7 @@ function MetricTrend({
             !onBrand && (type === "outline" ? TREND_FG[trend] : undefined)
           )}
         />
-        <span className="sr-only">{TREND_WORD[trend]} </span>
+        <span className="sr-only">{DIRECTION_WORD[direction]} </span>
         {/* Chữ số thường như Figma (100% rộng 37); tabular làm ô rộng hơn. */}
         <span>{value}</span>
       </span>
@@ -158,10 +163,10 @@ const LABEL = {
   lg: "text-md",
   xl: "text-md",
 } as const
-// Khoảng cách icon với thân 8, 8, 10, 12, 12; trong thân 4, 4, 6, 6, 8 (Figma).
+// Khoảng cách icon với thân 8, 10, 10, 12, 12; trong thân 4, 4, 6, 6, 8 (Figma).
 const ROOT_GAP = {
   xs: "gap-md",
-  sm: "gap-md",
+  sm: "gap-lg",
   md: "gap-lg",
   lg: "gap-xl",
   xl: "gap-xl",

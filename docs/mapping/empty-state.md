@@ -28,3 +28,8 @@
 ## Lên Stable (17/12/2026)
 
 Trang so Figma và code (icon=featured-icon: center, left × default, error × sm, md, lg): https://claude.ai/artifact/GGUP6tjDz1eFammKwZG8gV. Khớp, không đổi code. Lệch còn lại: khử răng cưa chữ. icon pattern, illustration, spot-illustration, folder-icon, file-type-icon dùng Asset hình (bảng mapping nhóm Assets, làm sau) đặt trong EmptyStateMedia, không chặn Stable. Claude tự duyệt theo A13.
+
+## Thêm cỡ xs (23/12/2026)
+
+Dùng trong menu, popover: Figma Multi-select state=no-results (Featured icon sm, tiêu đề Text sm Semibold, mô tả Text sm, khe 12, 2, 12) và Filter dropdown menu state=empty (canh trái, không icon, Button xs). Set Empty state trong Figma chưa có size xs.
+Ở xs hàng nút luôn nằm ngang, không trải hết khung (menu và popover hẹp như nhau ở mọi màn hình). Các cỡ khác: Button trải ngang trên điện thoại, Link đứng giữa theo `align`.

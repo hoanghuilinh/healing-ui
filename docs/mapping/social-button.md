@@ -32,3 +32,4 @@
 ## Khác có lý do
 
 - Logo GitHub, Apple, X bản màu là đen cố định trong Figma; code dùng fg-primary để vẫn thấy trong chế độ tối (cùng màu ở chế độ sáng).
+- Bo góc (23/12/2026): token của nút (`--button-radius-md`, Figma `Button/radius-md`), nên mode ultra-rounded đổi được như Button.

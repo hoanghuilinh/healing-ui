@@ -12,7 +12,7 @@ Cập nhật bảng khi Figma thêm, xoá, đổi tên component (chạy lại i
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
-| 7 | Featured icon | [1102:5338](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1102-5338) | registry/healing/ui/featured-icon.tsx | Xong ([bảng](mapping/featured-icon.md)) | Xong (CS-060: dòng Code) | Xong | Stable | type emoji chưa làm (A3 cấm emoji làm icon, chờ Linh); trang so 5W4EJgefw7gicSr6uvLreZ |
+| 7 | Featured icon | [1102:5338](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1102-5338) | registry/healing/ui/featured-icon.tsx | Xong ([bảng](mapping/featured-icon.md)) | Xong (CS-060: dòng Code; CS-334: icon lg về giữa khung) | Xong | Stable | type emoji chưa làm (A3 cấm emoji làm icon, chờ Linh); trang so 5W4EJgefw7gicSr6uvLreZ |
 | Không | Flag | [16200:83061](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=16200-83061) | Không | Chưa | Chưa | Chưa | Planned |  |
 | Không | Social icon | [1457:244804](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1457-244804) | registry/healing/ui/social-button.tsx | Xong ([bảng](mapping/social-button.md)) | Xong (CS-147: dòng Code) | Xong | Stable | `SocialLogo` (7 hãng có trong Social button; các platform khác chưa có) |
 | Không | Payment method icon | [1142:83268](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1142-83268) | registry/healing/ui/payment-method-icon.tsx | Có ([bảng](mapping/payment-method-icon.md)) | Có | Có | Stable | Chỉ hình trung tính; logo hãng qua children |
@@ -97,8 +97,8 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 |---|---|---|---|---|---|---|---|---|
 | 5 | Select | [3281:377673](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=3281-377673) | registry/healing/ui/select.tsx | Xong ([bảng](mapping/select.md)) | Xong (CS-054: dòng Code; chờ FB-61, FB-62) | Xong | Stable | size ở Select (ô và menu cùng cỡ); type là nội dung tự do (icon, Dot; avatar, cờ, integration chờ component); nhãn, gợi ý là Field; thêm SelectGroup, SelectLabel, SelectSeparator; mũi tên chevron-down (gói icon chưa có chevron-down-small); thanh cuộn của trình duyệt |
 | 5 | Native select | không có | registry/healing/ui/native-select.tsx | Xong ([bảng](mapping/native-select.md)) | Không cần (Figma không có set, dùng khung Select) | Xong | Stable | Thẻ select của trình duyệt, khung như Select |
-| 5 | Multi-select | [12206:577041](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=12206-577041) | registry/healing/ui/combobox.tsx | Xong ([bảng](mapping/combobox.md)) | Chưa | Xong | Stable | Trùng Combobox multiple; gộp set chờ Linh; CS-075 |
-| 5 | Combobox | [16826:15221](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=16826-15221) | registry/healing/ui/combobox.tsx | Xong ([bảng](mapping/combobox.md)) | Chưa | Xong | Stable | Phần con theo shadcn; chip xuống dòng; CS-075; trang so https://claude.ai/artifact/FNVc4VNqrMwd9wnZTKMJPC |
+| 5 | Multi-select | [12206:577041](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=12206-577041) | registry/healing/ui/combobox.tsx | Xong ([bảng](mapping/combobox.md)) | Xong (dòng Code) | Xong | Stable | Trùng Combobox multiple; gộp set chờ Linh; CS-075 |
+| 5 | Combobox | [16826:15221](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=16826-15221) | registry/healing/ui/combobox.tsx | Xong ([bảng](mapping/combobox.md)) | Xong (dòng Code) | Xong | Stable | Phần con theo shadcn; chip xuống dòng; CS-075; trang so https://claude.ai/artifact/FNVc4VNqrMwd9wnZTKMJPC |
 | 5 | Inline select | [14485:92421](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=14485-92421) | registry/healing/ui/select.tsx (`SelectTrigger variant="inline"`) | Xong ([bảng](mapping/select.md)) | Xong (CS-094: dòng Code) | Xong | Stable | size sm, md; type country chờ bộ cờ; trang so https://claude.ai/artifact/FxMMcpM8ZKpWmLDmZwYXUA |
 | 5 | Select menu | [14500:40322](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=14500-40322) | registry/healing/ui/select.tsx (SelectContent) | Xong ([bảng](mapping/select.md)) | Xong (CS-123: bo radius-lg, dòng Code) | Xong | Stable | Khung menu đang mở của Select, dùng trong Inline select, Compact select; khớp menu Select state=open sau CS-123 (trang so Select https://claude.ai/artifact/2ENnTyfEHH8vvnBmP9QRKx) |
 | 5 | Compact select | [14485:92143](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=14485-92143) | registry/healing/ui/select.tsx (`SelectTrigger variant="compact"`) | Xong ([bảng](mapping/select.md)) | Xong (CS-094: dòng Code) | Xong | Stable | size xs, sm, md; type icon, basic; country chờ bộ cờ; trang so https://claude.ai/artifact/NAcBYCYooeFo4ZsidWk7bN |
@@ -234,8 +234,8 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
-| 7 | Tag | [3307:417515](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=3307-417515) | registry/healing/ui/tag.tsx | Xong ([bảng](mapping/tag.md)) | Chưa | Xong | Stable | icon tách thành icon, avatar, dot; CS-074; trang so https://claude.ai/artifact/Cx12zgi4iie4mo3XwLMXM3 |
-| 7 | Tag group | [18599:28802](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18599-28802) | registry/healing/ui/tag.tsx | Xong ([bảng](mapping/tag.md)) | Chưa | Xong | Stable | Phần con TagGroup |
+| 7 | Tag | [3307:417515](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=3307-417515) | registry/healing/ui/tag.tsx | Xong ([bảng](mapping/tag.md)) | Xong (dòng Code) | Xong | Stable | icon tách thành icon, avatar, dot; CS-074; trang so https://claude.ai/artifact/Cx12zgi4iie4mo3XwLMXM3 |
+| 7 | Tag group | [18599:28802](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18599-28802) | registry/healing/ui/tag.tsx | Xong ([bảng](mapping/tag.md)) | Xong (dòng Code) | Xong | Stable | Phần con TagGroup |
 
 ### Trang Chip ([15581:89088](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=15581-89088))
 
@@ -252,7 +252,7 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
-| 7 | Sidebar | [18273:24635](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18273-24635) | registry/healing/ui/sidebar.tsx | Xong ([bảng](mapping/sidebar.md)) | Xong (CS-099: dòng Code) | Xong | Stable | Đổi tên từ Sidebar navigation (CS-033). Code: simple, sections-dividers, sections-subheadings, slim (collapsible icon), flush, floating, mobile (Drawer); dual-tier, workspace là Blocks; trang so https://claude.ai/artifact/De73qz9rXSJMBRAUkxZgFg |
+| 7 | Sidebar | [18273:24635](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18273-24635) | registry/healing/ui/sidebar.tsx | Xong ([bảng](mapping/sidebar.md)) | Xong (CS-099: dòng Code; CS-334, CS-335: nhãn mẫu, kiểu flush, bo góc) | Xong | Stable | Đổi tên từ Sidebar navigation (CS-033). Code: simple, sections-dividers, sections-subheadings, slim (collapsible icon), flush, floating, mobile (Drawer); dual-tier, workspace là Blocks; trang so https://claude.ai/artifact/De73qz9rXSJMBRAUkxZgFg |
 | 7 | Navigation menu | [18266:7342](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18266-7342) | registry/healing/ui/navigation-menu.tsx | Xong ([bảng](mapping/navigation-menu.md)) | Xong (CS-098: dòng Code) | Xong | Stable | Figma: Header navigation. Phần menu liên kết là NavigationMenu; cả thanh (logo, tài khoản, menu mobile) là Blocks; trang so https://claude.ai/artifact/99kyrv3WCt5JesxaCN5qwq |
 | 7 | Nav item | [1152:89220](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1152-89220) | registry/healing/ui/sidebar.tsx | Xong ([bảng](mapping/sidebar.md)) | Xong (CS-099: dòng Code) | Xong | Stable | SidebarMenuButton (isActive, size, tooltip khi thu gọn), SidebarMenuBadge, SidebarMenuAction; surface gray, chat chưa làm |
 | 7 | Nav sub item | [18951:4074](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18951-4074) | registry/healing/ui/sidebar.tsx | Xong ([bảng](mapping/sidebar.md)) | Xong (CS-099: dòng Code) | Xong | Stable | SidebarMenuSub, SidebarMenuSubItem, SidebarMenuSubButton |
@@ -267,23 +267,23 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 |---|---|---|---|---|---|---|---|---|
 | 6 | Tabs | [1118:69893](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1118-69893) | registry/healing/ui/tabs.tsx | Xong ([bảng](mapping/tabs.md)) | Xong (CS-119: dòng Code) | Xong | Stable | Đổi tên từ Tab list (CS-031); type, size ở TabsList; mobile là TabsSelect, nút cuộn là scrollButtons; trang so 7nzPJdqsTNxd4dSB8X36zv |
 | 6 | Tabs (vertical) | [1397:9880](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1397-9880) | registry/healing/ui/tabs.tsx | Xong ([bảng](mapping/tabs.md)) | Xong (dòng Code có sẵn) | Xong | Stable | orientation="vertical" ở Tabs (FIGMA_FEEDBACK #12); Đổi tên từ Tab list (vertical) (CS-031); CS-119 sửa bề ngang line-filled; trang so WMNMBFUxxh1fhyF49sAbM9 |
-| 6 | Tab | [43:2412](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=43-2412) | registry/healing/ui/tabs.tsx | Xong ([bảng](mapping/tabs.md)) | Chưa | Xong | Stable | TabsTrigger; Đổi tên từ Tab item (CS-032); trang so https://claude.ai/artifact/Cx8acWpP3RTJ8hVFVQqnwi |
-| 6 | Tab divider | [18257:18433](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18257-18433) | registry/healing/ui/tabs.tsx | Xong ([bảng](mapping/tabs.md)) | Chưa | Xong | Stable | TabsSeparator; trang so https://claude.ai/artifact/X82wTBWL8bs7TAHrkMf451 |
+| 6 | Tab | [43:2412](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=43-2412) | registry/healing/ui/tabs.tsx | Xong ([bảng](mapping/tabs.md)) | Xong (dòng Code) | Xong | Stable | TabsTrigger; Đổi tên từ Tab item (CS-032); trang so https://claude.ai/artifact/Cx8acWpP3RTJ8hVFVQqnwi |
+| 6 | Tab divider | [18257:18433](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18257-18433) | registry/healing/ui/tabs.tsx | Xong ([bảng](mapping/tabs.md)) | Xong (dòng Code) | Xong | Stable | TabsSeparator; trang so https://claude.ai/artifact/X82wTBWL8bs7TAHrkMf451 |
 
 ### Trang Breadcrumb ([43:3087](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=43-3087))
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
-| 6 | Breadcrumb | [18272:392](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18272-392) | registry/healing/ui/breadcrumb.tsx | Xong ([bảng](mapping/breadcrumb.md)) | Chưa | Xong | Stable | Đổi tên từ Breadcrumbs (CS-031); account-dropdowns là BreadcrumbDropdown; CS-077; FB-76; trang so https://claude.ai/artifact/NU56S4vG7oFAa4FSM88iBy |
-| 6 | Breadcrumb item | [18272:898](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18272-898) | registry/healing/ui/breadcrumb.tsx | Xong ([bảng](mapping/breadcrumb.md)) | Chưa | Xong | Stable | Tách thành BreadcrumbItem, BreadcrumbSeparator, BreadcrumbEllipsis, BreadcrumbDropdown; CS-077 |
+| 6 | Breadcrumb | [18272:392](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18272-392) | registry/healing/ui/breadcrumb.tsx | Xong ([bảng](mapping/breadcrumb.md)) | Xong (dòng Code) | Xong | Stable | Đổi tên từ Breadcrumbs (CS-031); account-dropdowns là BreadcrumbDropdown; CS-077; FB-76; trang so https://claude.ai/artifact/NU56S4vG7oFAa4FSM88iBy |
+| 6 | Breadcrumb item | [18272:898](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18272-898) | registry/healing/ui/breadcrumb.tsx | Xong ([bảng](mapping/breadcrumb.md)) | Xong (dòng Code) | Xong | Stable | Tách thành BreadcrumbItem, BreadcrumbSeparator, BreadcrumbEllipsis, BreadcrumbDropdown; CS-077 |
 
 ### Trang Pagination ([225:7288](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=225-7288))
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
-| 6 | Pagination | [1115:68622](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1115-68622) | registry/healing/ui/pagination.tsx | Xong ([bảng](mapping/pagination.md)) | Chưa | Xong | Stable | type là cách ghép phần con; card-button-group là PaginationContent variant group; CS-078; trang so https://claude.ai/artifact/TQDazR2wc2PuAc8PMhm5h8 |
-| 6 | Pagination compact | [18798:1694](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18798-1694) | registry/healing/ui/pagination.tsx | Xong ([bảng](mapping/pagination.md)) | Chưa | Xong | Stable | Ghép Pagination size 2xs, First, Last, Details kind range; CS-078 |
-| 6 | Pagination item | [18798:1320](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18798-1320) | registry/healing/ui/pagination.tsx | Xong ([bảng](mapping/pagination.md)) | Chưa | Xong | Stable | PaginationLink (size, itemStyle, shape ở Pagination); CS-078 |
+| 6 | Pagination | [1115:68622](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1115-68622) | registry/healing/ui/pagination.tsx | Xong ([bảng](mapping/pagination.md)) | Xong (dòng Code) | Xong | Stable | type là cách ghép phần con; card-button-group là PaginationContent variant group; CS-078; trang so https://claude.ai/artifact/TQDazR2wc2PuAc8PMhm5h8 |
+| 6 | Pagination compact | [18798:1694](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18798-1694) | registry/healing/ui/pagination.tsx | Xong ([bảng](mapping/pagination.md)) | Xong (dòng Code) | Xong | Stable | Ghép Pagination size 2xs, First, Last, Details kind range; CS-078 |
+| 6 | Pagination item | [18798:1320](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18798-1320) | registry/healing/ui/pagination.tsx | Xong ([bảng](mapping/pagination.md)) | Xong (dòng Code) | Xong | Stable | PaginationLink (size, itemStyle, shape ở Pagination); CS-078 |
 | 6 | Pagination dot group | [1111:38](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1111-38) | registry/healing/ui/carousel.tsx | Xong ([bảng](mapping/carousel.md)) | Xong (CS-111: dòng Code) | Xong | Stable | Là CarouselIndicators (gộp theo bảng mapping) |
 | 6 | Pagination dot indicator | [1111:1](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1111-1) | registry/healing/ui/carousel.tsx | Xong ([bảng](mapping/carousel.md)) | Xong (CS-111: dòng Code) | Xong | Stable | Là CarouselIndicators (gộp theo bảng mapping) |
 
@@ -395,16 +395,16 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
-| 7 | Metric card | [19005:4107](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=19005-4107) | registry/healing/ui/metric-card.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Metric card | [19005:4107](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=19005-4107) | registry/healing/blocks/metric-card-01 đến 09 (block) | Có | Xong (CS-334: dòng Code) | Có | Aligned | type kpi, sparkline, spark-bars, goal, comparison, category, hero, tile là metric-card-01 đến 08; state=loading là metric-card-09 (đủ tám kiểu); ghép Card, Metric với Spark chart, Progress, Category bar |
 | 7 | Metric | [19005:2682](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=19005-2682) | registry/healing/ui/metric.tsx | Xong ([bảng](mapping/metric.md)) | Xong (CS-104: dòng Code) | Xong | Stable | `Metric` (size, iconPlacement, surface; phần phụ là prop). Figma CS-104; trang so https://claude.ai/artifact/AeDPKKvsV6D3rti6pngrAe |
-| 7 | Metric item | [1560:266217](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1560-266217) | registry/healing/ui/metric-item.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Metric item | [1560:266217](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1560-266217) | Không (thay bằng Metric card) | Không | Có | Không | Aligned | Mẫu cũ cùng vai trò với Metric card (thẻ số liệu có menu, xu hướng): không dựng riêng; dùng Metric hoặc metric-card-01 |
 | 7 | Metric trend | [1563:260319](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1563-260319) | registry/healing/ui/metric.tsx | Xong ([bảng](mapping/metric.md)) | Xong (CS-104: dòng Code) | Xong | Stable | `MetricTrend` (type, trend, comparison, surface). Figma CS-104; trang so https://claude.ai/artifact/QiE7uRV9SC7D6uQ3cBFKNf |
 
 ### Trang Activity feed ([253:14231](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=253-14231))
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
-| 7 | Activity feed | [1254:128631](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1254-128631) | registry/healing/ui/activity-feed.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Activity feed | [1254:128631](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1254-128631) | registry/healing/blocks/activity-feed-01 đến 03 (block) | Có | Xong (CS-334: dòng Code) | Có | Aligned | separator line, connector, none là activity-feed-01, 02, 03 (02 nhóm theo ngày, 03 cỡ sm trong thẻ); danh sách ol, nhóm ngày là h3, giờ là thẻ time; tệp là Attachment bấm mở được |
 | 7 | Timeline | [17018:2422](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17018-2422) | registry/healing/ui/timeline.tsx | Xong ([bảng](mapping/timeline.md)) | Xong (CS-105: dòng Code) | Xong | Stable | `Timeline` (orientation, size). Figma CS-105; trang so https://claude.ai/artifact/W6p4Xg78HUjbgZT2AorXnL |
 | 7 | Timeline item | [17018:2257](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17018-2257) | registry/healing/ui/timeline.tsx | Xong ([bảng](mapping/timeline.md)) | Xong (CS-105: dòng Code) | Xong | Stable | `TimelineItem` (status, marker, badge, start, duration); `TimelineMarker` cho .Timeline marker. Figma CS-105; trang so https://claude.ai/artifact/W6p4Xg78HUjbgZT2AorXnL |
 
@@ -437,11 +437,11 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
-| 7 | Filter bar | [12232:376165](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=12232-376165) | registry/healing/ui/filter-bar.tsx | Chưa | Chưa | Chưa | Planned |  |
-| 7 | Filter dropdown menu | [12232:366410](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=12232-366410) | registry/healing/ui/filter-dropdown-menu.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Filter bar | [12232:376165](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=12232-376165) | registry/healing/blocks/filter-bar-01 đến 08 (block) | Có | Xong (CS-334: dòng Code) | Có | Aligned | simple, dropdowns, advanced-inactive-filter, advanced-active-filters, dropdowns-and-date-picker, date-filters, tabs-and-search, tabs-and-date-picker là filter-bar-01 đến 08, cùng một bảng đơn hàng mẫu lọc thật; điện thoại giữ ô chọn ngày cạnh số kết quả (Figma bỏ ở simple và tabs-and-date-picker, FB-150) |
+| 7 | Filter dropdown menu | [12232:366410](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=12232-366410) | registry/healing/blocks/filter-bar-01/components/filter-menu.tsx (block) | Có | Xong (CS-334: dòng Code) | Có | Aligned | menu điều kiện của filter-bar-01, 06; sửa trên bản nháp, Apply mới ghi |
 | 7 | Filter chip | [13788:9426](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=13788-9426) | registry/healing/ui/chip.tsx (`DropdownChip`) | Xong ([bảng](mapping/chip.md)) | Xong (CS-096: dòng Code) | Xong | Stable | Trùng Dropdown chip |
-| 7 | Filter drawer | [12232:375462](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=12232-375462) | registry/healing/ui/filter-drawer.tsx | Chưa | Chưa | Chưa | Planned |  |
-| 7 | Filter switch | [13788:9527](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=13788-9527) | registry/healing/ui/filter-switch.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Filter drawer | [12232:375462](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=12232-375462) | registry/healing/blocks/filter-bar-01/components/filter-drawer.tsx (block) | Có | Xong (CS-334: dòng Code) | Có | Aligned | ngăn điều kiện của filter-bar-05, 07, 08 và mọi thanh lọc trên điện thoại; bo, đầu ngăn theo Drawer |
+| 7 | Filter switch | [13788:9527](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=13788-9527) | Không | Không | Có | Không | Aligned | Set đã ngừng dùng ở Figma (Deprecated): dùng Segmented control hoặc Tabs |
 
 ### Trang Kbd ([16465:4172](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=16465-4172))
 
@@ -462,7 +462,7 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
-| 7 | Promo banner | [1130:89371](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1130-89371) | registry/healing/ui/promo-banner.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Promo banner | [1130:89371](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1130-89371) | registry/healing/blocks/promo-banner-01 đến 04 (block) | Có | Xong (CS-334: dòng Code) | Có | Aligned | type text-field, action, slim, countdown là promo-banner-01 đến 04; theme và layout là prop của PromoBanner; nút đóng nằm cuối thứ tự focus; đếm ngược chỉ đọc các mốc lớn |
 
 ### Trang Toast ([13765:1600](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=13765-1600))
 
@@ -499,7 +499,7 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
-| 6 | Empty state | [1182:317](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1182-317) | registry/healing/ui/empty-state.tsx | Xong ([bảng](mapping/empty-state.md)) | Chưa | Xong | Stable | icon là nội dung EmptyStateMedia; pattern, ảnh minh hoạ là Asset (bảng mapping: Sau); CS-076; trang so GGUP6tjDz1eFammKwZG8gV |
+| 6 | Empty state | [1182:317](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1182-317) | registry/healing/ui/empty-state.tsx | Xong ([bảng](mapping/empty-state.md)) | Xong (dòng Code) | Xong | Stable | icon là nội dung EmptyStateMedia; pattern, ảnh minh hoạ là Asset (bảng mapping: Sau); CS-076; trang so GGUP6tjDz1eFammKwZG8gV |
 | Không | Illustration | [1182:1085](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1182-1085) | Không | Chưa | Chưa | Chưa | Planned |  |
 | Không | Spot illustration | [13685:6920](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=13685-6920) | Không | Chưa | Chưa | Chưa | Planned |  |
 
@@ -509,11 +509,11 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
-| 4 | Dialog | [15547:11590](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=15547-11590) | registry/healing/ui/dialog.tsx | Xong ([bảng](mapping/dialog.md)) | Chưa | Xong | Stable | Đổi tên từ Modal (CS-031); trang so CNcpuDM3m1fQaznQdQ8FAt |
-| 4 | Base dialog | [18924:12587](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18924-12587) | registry/healing/ui/dialog.tsx | Xong ([bảng](mapping/dialog.md)) | Chưa | Xong | Stable | Đổi tên từ Base modal (CS-032) |
-| 4 | Dialog header | [13966:13708](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=13966-13708) | registry/healing/ui/dialog.tsx | Xong ([bảng](mapping/dialog.md)) | Chưa | Xong | Stable | Đổi tên từ Modal header (CS-032) |
-| 4 | Dialog footer | [13966:13772](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=13966-13772) | registry/healing/ui/dialog.tsx | Xong ([bảng](mapping/dialog.md)) | Chưa | Xong | Stable | Đổi tên từ Modal footer (CS-032) |
-| 4 | Alert dialog | [13966:13808](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=13966-13808) | registry/healing/ui/alert-dialog.tsx | Xong ([bảng](mapping/alert-dialog.md)) | Chưa | Xong | Stable | Đổi tên từ Status modal (CS-031); type ở AlertDialogHeader, alignment ở AlertDialogContent; trang so H9nctRDbJa2Pn3WAV25c42 |
+| 4 | Dialog | [15547:11590](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=15547-11590) | registry/healing/ui/dialog.tsx | Xong ([bảng](mapping/dialog.md)) | Xong (dòng Code) | Xong | Stable | Đổi tên từ Modal (CS-031); trang so CNcpuDM3m1fQaznQdQ8FAt |
+| 4 | Base dialog | [18924:12587](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18924-12587) | registry/healing/ui/dialog.tsx | Xong ([bảng](mapping/dialog.md)) | Xong (dòng Code) | Xong | Stable | Đổi tên từ Base modal (CS-032) |
+| 4 | Dialog header | [13966:13708](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=13966-13708) | registry/healing/ui/dialog.tsx | Xong ([bảng](mapping/dialog.md)) | Xong (dòng Code) | Xong | Stable | Đổi tên từ Modal header (CS-032) |
+| 4 | Dialog footer | [13966:13772](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=13966-13772) | registry/healing/ui/dialog.tsx | Xong ([bảng](mapping/dialog.md)) | Xong (dòng Code) | Xong | Stable | Đổi tên từ Modal footer (CS-032) |
+| 4 | Alert dialog | [13966:13808](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=13966-13808) | registry/healing/ui/alert-dialog.tsx | Xong ([bảng](mapping/alert-dialog.md)) | Xong (dòng Code) | Xong | Stable | Đổi tên từ Status modal (CS-031); type ở AlertDialogHeader, alignment ở AlertDialogContent; trang so H9nctRDbJa2Pn3WAV25c42 |
 
 ### Trang Drawer ([13951:2120](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=13951-2120))
 
@@ -609,13 +609,13 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
 | 7 | Section header | [1214:38](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1214-38) | registry/healing/ui/page-header.tsx (SectionHeader) | Xong ([bảng](mapping/page-header.md)) | Xong (CS-162: dòng Code) | Xong | Stable | size sm, md; type là phần actions |
-| 7 | Section label | [5013:376534](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=5013-376534) | registry/healing/ui/section-label.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Section label | [5013:376534](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=5013-376534) | registry/healing/blocks/form-section-01/components/section-label.tsx (block) | Có | Xong (CS-334: dòng Code) | Có | Aligned | size sm ở form-section-01 (nhãn 280 bên trái), size md và link nằm ngang ở form-section-02; Help icon mở Popover (chạm được); dấu * cùng màu với Label (Figma là màu brand, FB-151) |
 
 ### Trang Section footer ([3275:371793](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=3275-371793))
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
-| 7 | Section footer | [3275:372571](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=3275-372571) | registry/healing/ui/section-footer.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Section footer | [3275:372571](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=3275-372571) | registry/healing/blocks/form-section-01/components/section-footer.tsx (block) | Có | Xong (CS-334: dòng Code) | Có | Aligned | type section ở form-section-01, type card ở form-section-02; điện thoại nút chính lên đầu, phím Tab đi theo thứ tự nhìn thấy (reading-flow); thêm chỗ báo kết quả lưu (role status) |
 
 ### Trang Separator ([780:0](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=780-0)) (page đổi tên từ Divider, CS-034)
 
@@ -901,20 +901,20 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
-| 8 | App shell | [19136:1355](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=19136-1355) | registry/healing/blocks/app-shell-01 (block) | Có | Có | Có | Aligned | style flush, top bar, desktop là block app-shell-01; mobile dùng ngăn kéo thanh bên và header web (Figma mobile dùng App bar, Tab bar: làm ở block sau) |  |
-| 8 | App header | [19135:9225](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=19135-9225) | registry/healing/blocks/app-shell-01/components/app-header.tsx (block) | Có | Có | Có | Aligned | phần của block app-shell-01 (breadcrumb, ô tìm, Help, Notifications, avatar) |  |
+| 8 | App shell | [19136:1355](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=19136-1355) | registry/healing/blocks/app-shell-01 (block) | Có | Xong (CS-334: dòng Code) | Có | Aligned | style flush, top bar; điện thoại có App bar, Tab bar dính đáy như Figma; 768 đến 1023 thanh bên là ngăn kéo mở từ App header (Figma ghi Sidebar slim); style floating chưa dựng |
+| 8 | App header | [19135:9225](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=19135-9225) | registry/healing/blocks/app-shell-01/components/app-header.tsx (block) | Có | Xong (CS-334: dòng Code) | Có | Aligned | phần của block app-shell-01 (breadcrumb, ô tìm, Help, Notifications, avatar; nút mở thanh bên dưới 1024) |
 
 ### Trang Dashboard page ([17133:470](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17133-470))
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
-| 8 | Dashboard page | [17152:5002](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17152-5002) | registry/healing/blocks/dashboard-01 (block) | Có | Có | Một phần | Planned | type overview là block dashboard-01, chưa có hàng biểu đồ (Revenue, Sales by channel: chờ Linh duyệt thư viện biểu đồ); analytics cần biểu đồ; empty làm dần |  |
+| 8 | Dashboard page | [17152:5002](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17152-5002) | registry/healing/blocks/dashboard-01 đến 03 (block) | Có | Xong (CS-334: dòng Code) | Có | Aligned | overview, analytics, empty là dashboard-01, 02, 03, có bản điện thoại; số trong thẻ, biểu đồ, bảng tính từ một nguồn nên luôn khớp; bản điện thoại giữ thanh lọc và phễu mà Figma bỏ (FB-150) |
 
 ### Trang Settings page ([17133:471](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17133-471))
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
-| 8 | Settings page | [17152:5001](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17152-5001) | registry/healing/blocks/settings-01 (block) | Có | Có | Có | Aligned | type profile, notifications, integrations, billing và security là năm tab của block settings-01 (khung app-shell-01, Tabs dọc, dưới 768 TabsSelect, hàng SettingsRow chung) |  |
+| 8 | Settings page | [17152:5001](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17152-5001) | registry/healing/blocks/settings-01 (block) | Có | Có | Có | Aligned | type profile, notifications, integrations, billing và security là năm tab của block settings-01 (khung app-shell-01, Tabs dọc, dưới 768 TabsSelect và App bar, Tab bar như Figma, hàng SettingsRow chung) |  |
 
 ## 6 · Assets
 

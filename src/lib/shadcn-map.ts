@@ -1059,6 +1059,11 @@ export const COMBOBOX_SHADCN_MAP: readonly ShadcnMapRow[] = [
     "Figma showDescription",
   ],
   [
+    '<ComboboxTrigger render={<Button variant="outline" />}><ComboboxValue /></ComboboxTrigger>',
+    '<ComboboxTrigger><ComboboxValue placeholder="…" max={1} /></ComboboxTrigger>',
+    "Có sẵn hình ô Select; render={<Button />} vẫn dùng được như shadcn",
+  ],
+  [
     "<ComboboxChip>",
     '<ComboboxChip avatar={…} removeLabel="…">',
     "Chip giống Tag (Figma Tag icon=avatar)",

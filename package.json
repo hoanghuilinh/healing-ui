@@ -19,6 +19,7 @@
     "figma:scan": "node --experimental-strip-types scripts/figma-scan.ts",
     "figma:links": "node --experimental-strip-types scripts/figma-links.ts",
     "mapping:build": "node --experimental-strip-types scripts/mapping-build.ts",
+    "blocks:heights": "node --experimental-strip-types scripts/block-heights.ts",
     "check:rules": "node --experimental-strip-types scripts/check-rules.ts",
     "check:rules:selftest": "node --experimental-strip-types scripts/check-rules-selftest.ts",
     "git:resolve-handoff": "node --experimental-strip-types scripts/git/resolve-handoff.ts",

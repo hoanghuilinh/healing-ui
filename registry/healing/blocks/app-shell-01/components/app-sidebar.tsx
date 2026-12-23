@@ -2,19 +2,19 @@
 
 import * as React from "react"
 import {
-  ArrowUpRightIcon,
   AsteriskIcon,
+  ChartColumnIcon,
   ChartPieIcon,
-  CheckListIcon,
+  CheckboxCheckedIcon,
   ChevronDownIcon,
   ChevronExpandYIcon,
-  CircleQuestionIcon,
-  FolderIcon,
   GearIcon,
-  GridIcon,
-  HouseIcon,
-  LifeRingIcon,
+  GridLayoutRowsIcon,
+  House2Icon,
   MagnifierIcon,
+  MsgsIcon,
+  RectLayoutGridIcon,
+  ShareUpRightIcon,
   UsersIcon,
 } from "@healing-icons/react"
 
@@ -42,22 +42,29 @@ import {
 } from "@/registry/healing/ui/sidebar"
 
 // Thanh bên của block app-shell-01 (Figma App shell 19136:1355, Sidebar type simple flush): đầu thanh logo và ô tìm sm;
-// sáu mục có nhóm con mở bằng Collapsible; chân thanh Support, Settings, Help, thẻ nổi bật (.Nav featured card) và thẻ tài
-// khoản (.Nav account card). Thay NAV, tên, email bằng dữ liệu của sản phẩm.
+// sáu mục có nhóm con mở bằng Collapsible; chân thanh Settings, Support, Documentation, thẻ nổi bật (.Nav featured card) và
+// thẻ tài khoản (.Nav account card). Thay NAV, tên, email bằng dữ liệu của sản phẩm.
 
 type NavItem = { title: string; icon: React.ReactNode; badge?: number; items: string[] }
 
 const NAV: NavItem[] = [
-  { title: "Home", icon: <HouseIcon />, items: ["Overview", "Notifications"] },
-  { title: "Dashboard", icon: <GridIcon />, items: ["Analytics", "Revenue"] },
-  { title: "Projects", icon: <FolderIcon />, items: ["Healing UI", "Website", "Mobile app"] },
-  { title: "Tasks", icon: <CheckListIcon />, badge: 8, items: ["My tasks", "Assigned"] },
-  { title: "Reporting", icon: <ChartPieIcon />, items: ["Reports", "Exports"] },
+  { title: "Home", icon: <House2Icon />, items: ["Activity", "Notifications"] },
+  { title: "Dashboard", icon: <ChartColumnIcon />, items: ["Overview", "Revenue"] },
+  { title: "Projects", icon: <GridLayoutRowsIcon />, items: ["Healing UI", "Website", "Mobile app"] },
+  { title: "Tasks", icon: <CheckboxCheckedIcon />, badge: 8, items: ["My tasks", "Assigned"] },
+  { title: "Reports", icon: <ChartPieIcon />, items: ["Analytics", "Exports"] },
   { title: "Users", icon: <UsersIcon />, items: ["Members", "Teams"] },
 ]
 
-export function AppSidebar({ current = "Healing UI" }: { current?: string }) {
+/** current: tên mục con đang mở (nhóm chứa nó mở sẵn), hoặc "Settings". */
+export function AppSidebar({ current }: { current: string }) {
   const [showCard, setShowCard] = React.useState(true)
+  const accountRef = React.useRef<HTMLButtonElement>(null)
+  // Đóng thẻ thì nút vừa bấm biến mất: chuyển focus sang nút kế tiếp để người dùng bàn phím không bị về đầu trang.
+  const dismissCard = () => {
+    setShowCard(false)
+    accountRef.current?.focus()
+  }
   return (
     <Sidebar aria-label="Main" collapsible="none">
       <SidebarHeader>
@@ -115,25 +122,25 @@ export function AppSidebar({ current = "Healing UI" }: { current?: string }) {
       <SidebarFooter>
         <SidebarMenu>
           <SidebarMenuItem>
-            <SidebarMenuButton render={<a href="#support" />}>
-              <LifeRingIcon />
-              <span>Support</span>
-            </SidebarMenuButton>
-          </SidebarMenuItem>
-          <SidebarMenuItem>
             <SidebarMenuButton render={<a href="#settings" />} isActive={current === "Settings"}>
               <GearIcon />
               <span>Settings</span>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+          <SidebarMenuItem>
+            <SidebarMenuButton render={<a href="#support" />}>
+              <MsgsIcon />
+              <span>Support</span>
               <Badge type="modern" size="sm" color="success" dot className="ml-auto">
                 Online
               </Badge>
             </SidebarMenuButton>
           </SidebarMenuItem>
           <SidebarMenuItem>
-            <SidebarMenuButton render={<a href="#help" target="_blank" rel="noreferrer" />}>
-              <CircleQuestionIcon />
-              <span>Help</span>
-              <ArrowUpRightIcon className="ml-auto size-4!" />
+            <SidebarMenuButton render={<a href="#documentation" target="_blank" rel="noreferrer" />}>
+              <RectLayoutGridIcon />
+              <span>Documentation</span>
+              <ShareUpRightIcon className="ml-auto size-4!" />
               <span className="sr-only">(opens in a new tab)</span>
             </SidebarMenuButton>
           </SidebarMenuItem>
@@ -141,16 +148,16 @@ export function AppSidebar({ current = "Healing UI" }: { current?: string }) {
 
         {showCard ? (
           <section aria-labelledby="sidebar-card-title" className="relative flex flex-col gap-2xl rounded-xl bg-secondary p-2xl">
-            <CloseButton size="sm" accessibleLabel="Dismiss" className="absolute top-md right-md" onClick={() => setShowCard(false)} />
+            <CloseButton size="sm" accessibleLabel="Dismiss" className="absolute top-md right-md" onClick={dismissCard} />
             <div className="flex flex-col gap-xs pr-4xl">
               <h2 id="sidebar-card-title" className="text-sm font-semibold text-primary">
-                Used space
+                Storage almost full
               </h2>
-              <p className="text-sm text-tertiary">Your team has used 80% of your available space. Need more?</p>
+              <p className="text-sm text-tertiary">You have used 80% of your 10 GB plan.</p>
             </div>
-            <Progress value={80} size="md" aria-label="Used space" />
+            <Progress value={80} size="md" aria-label="Storage used" />
             <div className="flex gap-xl">
-              <Link href="#dismiss" size="sm" hierarchy="gray" onClick={(e) => (e.preventDefault(), setShowCard(false))}>
+              <Link href="#dismiss" size="sm" hierarchy="gray" onClick={(e) => (e.preventDefault(), dismissCard())}>
                 Dismiss
               </Link>
               <Link href="#upgrade" size="sm">
@@ -160,17 +167,23 @@ export function AppSidebar({ current = "Healing UI" }: { current?: string }) {
           </section>
         ) : null}
 
-        <div className="flex items-center gap-2xl rounded-xl bg-primary_alt p-xl inset-ring inset-ring-(--color-border-secondary)">
-          <div className="flex min-w-0 flex-1 items-center gap-md">
-            <Avatar size="lg">
-              <AvatarFallback>OR</AvatarFallback>
-            </Avatar>
-            <div className="flex min-w-0 flex-col text-sm">
-              <span className="truncate font-semibold text-primary">Olivia Rhye</span>
-              <span className="truncate text-tertiary">olivia@example.com</span>
-            </div>
+        {/* Nút đổi tài khoản ở góc trên bên phải (Figma: absolute, cách 8) để dòng email có trọn bề ngang. */}
+        <div className="relative flex items-center gap-md rounded-xl bg-primary_alt p-xl inset-ring inset-ring-(--color-border-secondary)">
+          <Avatar size="lg">
+            <AvatarFallback>OR</AvatarFallback>
+          </Avatar>
+          <div className="flex min-w-0 flex-1 flex-col text-sm">
+            <span className="truncate pr-4xl font-semibold text-primary">Olivia Rhye</span>
+            <span className="truncate text-tertiary">olivia@example.com</span>
           </div>
-          <ButtonUtility size="2xs" hierarchy="tertiary" icon={<ChevronExpandYIcon />} accessibleLabel="Switch account" />
+          <ButtonUtility
+            ref={accountRef}
+            size="2xs"
+            hierarchy="tertiary"
+            icon={<ChevronExpandYIcon />}
+            accessibleLabel="Switch account"
+            className="absolute top-md right-md"
+          />
         </div>
       </SidebarFooter>
     </Sidebar>

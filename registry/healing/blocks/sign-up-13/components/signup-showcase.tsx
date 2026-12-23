@@ -329,7 +329,7 @@ export function SignUpShowcase({
   image,
   className,
   ...props
-}: React.ComponentProps<"div"> & {
+}: React.ComponentProps<"main"> & {
   variant?: SignUpShowcaseVariant
   image?: React.ReactNode
 }) {
@@ -339,7 +339,7 @@ export function SignUpShowcase({
 
   if (variant === "quote-carousel") {
     return (
-      <div className={cn("flex min-h-svh bg-primary", className)} {...props}>
+      <main className={cn("flex min-h-svh bg-primary", className)} {...props}>
         <div className="relative hidden w-1/2 items-center justify-center bg-secondary px-3xl desktop:flex">
           <Logo />
           <QuoteCarousel />
@@ -348,13 +348,13 @@ export function SignUpShowcase({
         <div className={cn(SHELL, "desktop:w-1/2 desktop:px-5xl")}>
           <FormColumn />
         </div>
-      </div>
+      </main>
     )
   }
 
   if (variant === "image-background") {
     return (
-      <div className={cn("flex min-h-svh bg-primary", className)} {...props}>
+      <main className={cn("flex min-h-svh bg-primary", className)} {...props}>
         <div className="relative hidden w-[64.4444%] items-center justify-center overflow-hidden bg-primary-solid px-3xl desktop:flex">
           {photo}
           <div className="absolute inset-0 bg-brand-section opacity-80" />
@@ -376,13 +376,13 @@ export function SignUpShowcase({
         <div className={cn(SHELL, "desktop:flex-1 desktop:px-5xl")}>
           <FormColumn logoDesktop />
         </div>
-      </div>
+      </main>
     )
   }
 
   if (variant === "app-mockup") {
     return (
-      <div className={cn("flex min-h-svh bg-primary", className)} {...props}>
+      <main className={cn("flex min-h-svh bg-primary", className)} {...props}>
         <div className={cn(SHELL, "desktop:w-1/2")}>
           <Logo />
           <FormColumn />
@@ -393,12 +393,12 @@ export function SignUpShowcase({
             <MockupDashboard />
           </IphoneMockup>
         </div>
-      </div>
+      </main>
     )
   }
 
   return (
-    <div className={cn("flex min-h-svh bg-primary", className)} {...props}>
+    <main className={cn("flex min-h-svh bg-primary", className)} {...props}>
       <div className={cn(SHELL, "desktop:w-1/2")}>
         <Logo />
         <FormColumn description={false} tight />
@@ -425,6 +425,6 @@ export function SignUpShowcase({
           <Reviews tone="white" />
         </div>
       </div>
-    </div>
+    </main>
   )
 }

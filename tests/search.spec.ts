@@ -38,6 +38,7 @@ test("searchDocs: alias, bỏ dấu, thứ tự", () => {
 
 test("Ctrl+K mở hộp tìm, mũi tên và Enter mở trang", async ({ page }) => {
   await page.goto("/docs")
+  await page.waitForLoadState("networkidle")
   await page.keyboard.press("Control+k")
   const box = page.getByRole("combobox", { name: "Tên component hoặc tên khác" })
   await expect(box).toBeFocused()
@@ -76,6 +77,7 @@ for (const theme of THEMES) {
   test(`axe: hộp tìm đang mở (${theme})`, async ({ page }) => {
     await page.emulateMedia({ colorScheme: theme })
     await page.goto("/docs")
+    await page.waitForLoadState("networkidle")
     await page.keyboard.press("Control+k")
     await page.getByRole("combobox").fill("a")
     const results = await new AxeBuilder({ page })
@@ -84,6 +86,22 @@ for (const theme of THEMES) {
     expect(results.violations).toEqual([])
   })
 }
+
+// Gõ một chữ khớp gần 2.000 mục: vẽ hết thì mỗi phím bấm đều khựng (và axe quá 30 giây trên CI).
+test("hộp tìm: mục trong trang chỉ vẽ 30 dòng, báo số còn lại; gõ rõ hơn thì hết báo", async ({ page }) => {
+  await page.goto("/docs")
+  await page.waitForLoadState("networkidle")
+  await page.keyboard.press("Control+k")
+  const box = page.getByRole("combobox", { name: "Tên component hoặc tên khác" })
+  await box.fill("a")
+  const sections = page.getByRole("group", { name: "Mục trong trang" }).getByRole("option")
+  await expect(sections).toHaveCount(30)
+  const more = page.getByRole("dialog").getByRole("status")
+  await expect(more).toHaveText(/^Còn [\d.]+ mục trong trang/)
+  await box.fill("button access")
+  await expect(page.getByRole("option", { name: "Accessibility Button", exact: true })).toBeVisible()
+  await expect(more).toHaveText("")
+})
 
 // Nút chép trên khối code (CodeBlock): chép đúng nội dung, đổi tên đọc, báo aria-live.
 test("CodeBlock: nút Chép code", async ({ page, context }) => {
