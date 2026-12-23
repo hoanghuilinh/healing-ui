@@ -22,7 +22,7 @@ const ROOT_PROPS = [
   ["orientation", "horizontal · vertical (dọc: đặt chiều cao cho CarouselContent, phím ↑ ↓)", "horizontal"],
   ["autoPlay", "true (5 giây) · số mili giây: tự chuyển, hết thì về đầu; dừng khi rê chuột, focus; không chạy khi giảm chuyển động", "false"],
   ["loop", "hết slide thì quay về đầu", "false"],
-  ["labels", "tên nút Trước, Sau, tên slide (\"1 of 5\"), tên chấm, nút tự chạy (play, pause)", "tiếng Anh"],
+  ["labels", "tên nút Trước, Sau, tên slide (\"1 of 5\"), tên chấm, nút tự chạy (play, pause)", "theo LabelsProvider, rồi tiếng Anh"],
   ["onSelect, setApi", "nghe vị trí đang xem; nhận API scrollTo, scrollPrevious, scrollNext", ""],
 ] as const
 
@@ -206,9 +206,9 @@ export default function CarouselPage() {
       figmaDiff={
         <>
           <li>Carousel image (set cũ) là Carousel có <code>CarouselIndicators framed</code>; không làm component riêng.</li>
-          <li>Pagination dot group, Pagination dot indicator là CarouselIndicators (gộp, theo bảng mapping).</li>
+          <li>Pagination dot group, Pagination dot indicator gộp thành CarouselIndicators.</li>
           <li>Figma chưa có trạng thái nút ở đầu, cuối: code làm mờ 50%.</li>
-          <li>Mỗi chấm là nút 24 × 24 (WCAG 2.5.8, như ghi chú A11y của Figma), nên chấm md cách nhau 18 px thay vì 12. Đề xuất Figma đổi gap hoặc thêm vùng bấm.</li>
+          <li>Mỗi chấm là nút 24 × 24 (WCAG 2.5.8, như ghi chú A11y của Figma), nên chấm md cách nhau 18 px thay vì 12.</li>
           <li>Vùng hiển thị nhận focus (Tab) để cuộn bằng phím trên Safari; Figma chưa có trạng thái focus của vùng này.</li>
           <li>Figma chưa có bản dọc và nút tự chạy (CarouselPlayPause): code dùng lại hình nút mũi tên, icon Media pause, Media play.</li>
         </>

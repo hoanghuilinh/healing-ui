@@ -19,12 +19,12 @@ import {
 } from "@/registry/healing/ui/cartesian-frame"
 import {
   chartColor,
-  chartText,
+  useChartText,
   niceAxis,
   type ChartTooltipRow,
 } from "@/registry/healing/ui/chart-base"
 
-// Box plot theo Figma 17070:3706 (docs/mapping/chart.md, Claude tự duyệt theo A13 ngày 23/12/2026).
+// Box plot theo Figma 17070:3706 (docs/mapping/chart.md).
 
 /** Năm số thống kê của một nhóm, tính sẵn ở máy chủ khi dữ liệu lớn. */
 type BoxSummary = {
@@ -169,7 +169,7 @@ type BoxPlotProps = Omit<
 /** Biểu đồ hộp: so phân phối giữa các nhóm bằng trung vị, tứ phân vị, râu và điểm ngoại lai. */
 function BoxPlot(props: BoxPlotProps) {
   const { data, index, config, label, xAxisLabel, highlight } = props
-  const text = chartText(props)
+  const text = useChartText(props)
   const { valueFormatter = text.number } = props
   const names = text.labels
   const series = useSeries(config)
@@ -238,6 +238,7 @@ function BoxPlot(props: BoxPlotProps) {
   const chart: CartesianChartProps = { ...props, data: plotted, index: "name" }
   const layers = cartesianLayers({
     chart,
+    text,
     ticks: niceAxis(
       plotted.flatMap((row) => row.range ?? []),
       { zero: false }

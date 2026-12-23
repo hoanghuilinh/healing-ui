@@ -5,7 +5,7 @@ import { RIM, RIM_GRADIENT } from "@/registry/healing/ui/button-variants"
 
 // Figma: Featured icon (1102:5338). Bảng ánh xạ: docs/mapping/featured-icon.md.
 // Khung tròn chứa icon nổi bật: đầu Dialog, Alert, Empty state, mục tính năng.
-// type emoji của Figma chưa làm (CLAUDE.md A3 cấm emoji làm icon; chờ Linh).
+// Không có type emoji của Figma: thư viện không dùng emoji làm icon.
 
 type FeaturedIconSize = "xs" | "sm" | "md" | "lg" | "xl" | "2xl"
 type FeaturedIconType = "soft" | "solid" | "modern" | "modern-neue" | "gradient" | "halo" | "outline"

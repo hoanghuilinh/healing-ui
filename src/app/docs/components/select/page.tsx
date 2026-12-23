@@ -6,6 +6,7 @@ import { Section } from "@/components/DocSection"
 import { SELECT_SHADCN_MAP } from "@/lib/shadcn-map"
 
 import {
+  AvatarExample,
   BasicExample,
   DescriptionExample,
   DotExample,
@@ -123,6 +124,9 @@ export default function SelectPage() {
           <Section level={3} id="dot" title="Chấm trạng thái" note="Figma type dot-leading: Dot md trước chữ.">
             <DotExample />
           </Section>
+          <Section level={3} id="avatar" title="Avatar" note="Figma type avatar-leading: Avatar xs trước tên, chữ phụ là email.">
+            <AvatarExample />
+          </Section>
           <Section level={3} id="groups" title="Nhóm, icon trong ô, dòng khoá" note="SelectGroup, SelectLabel, SelectSeparator; icon đặt trước SelectValue; dòng disabled mờ 50%.">
             <GroupsExample />
           </Section>
@@ -156,10 +160,10 @@ export default function SelectPage() {
       figmaDiff={
         <>
           <li>Nhãn, gợi ý (showLabel, showHint) là Field, FieldLabel, FieldDescription bên ngoài như Input.</li>
-          <li>type là nội dung đặt trước chữ: icon, Dot làm được ngay; avatar, cờ, integration chờ các component đó.</li>
+          <li>type là nội dung đặt trước chữ trong SelectItem: icon, Dot, Avatar, hình cờ hay logo tự chọn.</li>
           <li>state hover, focused, open, disabled, read-only theo tương tác và prop; invalid theo Field.</li>
           <li>Thanh cuộn (showScrollBar) là thanh cuộn mảnh của trình duyệt, không vẽ riêng.</li>
-          <li>Thêm SelectGroup, SelectLabel, SelectSeparator (Figma chưa có), đề xuất thêm vào .Select menu item.</li>
+          <li>Thêm SelectGroup, SelectLabel, SelectSeparator (Figma chưa có).</li>
         </>
       }
     />

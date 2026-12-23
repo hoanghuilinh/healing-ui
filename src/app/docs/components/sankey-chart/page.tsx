@@ -5,7 +5,7 @@ import { SankeyChartDemo } from "@/components/ChartShapeDemos"
 import { ComparisonList } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
-import { chartCompare, LABEL_ROW, TEXT_ROWS } from "@/lib/chart-docs"
+import { chartCompare, LABEL_ROW, SERVER_TEXT_ROWS } from "@/lib/chart-docs"
 
 export const metadata: Metadata = { title: "Sankey chart" }
 
@@ -17,7 +17,7 @@ const PROPS = [
     "",
   ],
   ["links", "mỗi dải: source, target, value; không có vòng lặp (bắt buộc)", ""],
-  ...TEXT_ROWS,
+  ...SERVER_TEXT_ROWS,
   ["sortOrder", "descending (nút lớn nằm trên) · none", "descending"],
   ["showLabels · showValues", "tên · số cạnh nút", "true"],
   ["showTooltip", "tooltip", "true"],

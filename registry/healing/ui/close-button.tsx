@@ -4,12 +4,18 @@ import * as React from "react"
 import { Button as ButtonPrimitive } from "@base-ui/react/button"
 import { XmarkIcon } from "@healing-icons/react"
 
+import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 import { buttonVariants } from "@/registry/healing/ui/button-variants"
 
-// Close button theo Figma 2763:420129 (docs/mapping/close-button.md, Claude tự duyệt theo A13, 16/12/2026).
+// Close button theo Figma 2763:420129 (docs/mapping/close-button.md).
 // Nút X đóng Dialog, Drawer, Toast, Alert, Popover. Màu, viền, focus dùng chung buttonVariants (base là tertiary,
 // overlay và overlay-light như Button); khung riêng vì thang size dài hơn Icon button (5xs 16 đến xl 48) và icon xl là 24.
+
+const LABELS = {
+  close: "Close",
+  remove: (name?: string) => (name ? `Remove ${name}` : "Remove"),
+}
 
 type CloseButtonSize = "5xs" | "4xs" | "3xs" | "2xs" | "xs" | "sm" | "md" | "lg" | "xl"
 type CloseButtonVariant = "base" | "dark-background" | "overlay" | "overlay-light"
@@ -49,17 +55,30 @@ type CloseButtonProps = Omit<ButtonPrimitive.Props, "children"> & {
   size?: CloseButtonSize
   /** base (nền sáng) · dark-background (nền đậm) · overlay (trên ảnh) · overlay-light (trên ảnh sáng). */
   variant?: CloseButtonVariant
-  /** Tên đọc của nút, thành aria-label. Mặc định "Close". */
+  /** close (mặc định): đóng, đọc là "Close" · remove: gỡ một mục khỏi danh sách, đọc là "Remove" kèm target. */
+  action?: "close" | "remove"
+  /** Tên mục bị gỡ (action="remove"), ví dụ "Design": đọc là "Remove Design". */
+  target?: string
+  /** Tên đọc của nút, thay cho tên lấy theo action. */
   accessibleLabel?: string
 }
 
-function CloseButton({ className, size = "md", variant = "base", accessibleLabel = "Close", ...props }: CloseButtonProps) {
+function CloseButton({
+  className,
+  size = "md",
+  variant = "base",
+  action = "close",
+  target,
+  accessibleLabel,
+  ...props
+}: CloseButtonProps) {
+  const labels = useLabels("close-button", LABELS)
   return (
     <ButtonPrimitive
       data-slot="close-button"
       data-size={size}
       data-variant={variant}
-      aria-label={accessibleLabel}
+      aria-label={accessibleLabel ?? (action === "remove" ? labels.remove(target) : labels.close)}
       className={cn(VARIANT[variant], SIZE[size], className)}
       {...props}
     >

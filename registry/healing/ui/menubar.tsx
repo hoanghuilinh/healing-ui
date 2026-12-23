@@ -25,7 +25,7 @@ import {
 // Figma: Menubar (17018:4362, size sm 40 · md 48: khung bo radius-md, bg-primary, viền border-secondary, đệm 4, khe 2)
 // và Menubar item (17018:4339: sm 32 Text sm, md 40 Text md; Medium text-secondary; hover bg-primary_hover;
 // open bg-active text-primary). Menu mở ra dùng lại Menu. Khung shadcn Menubar (bản Base UI).
-// Bảng ánh xạ: docs/mapping/menubar.md, Claude tự duyệt theo A13.
+// Bảng ánh xạ: docs/mapping/menubar.md.
 
 type MenubarSize = "sm" | "md"
 

@@ -3,7 +3,7 @@ import { join } from "node:path"
 
 import { expect, test } from "@playwright/test"
 
-import { TEMPLATE_SECTIONS } from "../src/components/ComponentDoc"
+import { TEMPLATE_SECTIONS } from "../src/lib/template-sections"
 import { openPanel } from "./open-panel"
 
 // Mọi trang component dựng bằng template ComponentDoc (CLAUDE.md A12):

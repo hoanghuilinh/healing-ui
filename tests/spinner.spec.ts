@@ -10,7 +10,7 @@ test("spinner: role status, tên mặc định Loading, có nhãn thì tên lấ
   await page.waitForLoadState("networkidle")
   const plain = page.locator('section[aria-labelledby="variant"] [data-slot="spinner"]').first()
   await expect(plain).toHaveAttribute("role", "status")
-  await expect(plain).toHaveAttribute("aria-label", "Loading")
+  await expect(plain).toHaveAccessibleName("Loading")
   const labelled = page.locator('section[aria-labelledby="label"] [data-slot="spinner"]').first()
   await expect(labelled).not.toHaveAttribute("aria-label", /.*/)
   await expect(labelled).toHaveAccessibleName(/Loading/)

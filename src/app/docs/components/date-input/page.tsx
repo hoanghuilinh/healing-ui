@@ -23,6 +23,11 @@ const PROPS = [
     "Date, hoặc { from, to } khi range; báo khi gõ đủ ngày hợp lệ hoặc xoá trắng",
     "",
   ],
+  [
+    "locale",
+    "thứ tự và dấu khi gõ: en-US 12/23/2026 · vi-VN 23/12/2026 · ja-JP 2026/12/23",
+    "theo LabelsProvider, rồi en-US",
+  ],
   ["size", "xs 32 · sm 36 · md 40 · lg 44 (như Input)", "xs"],
   ["showIcon", "icon lịch đầu ô (Figma showIconLeading)", "false"],
   ["invalid", "ép trạng thái lỗi; lỗi định dạng ô tự bật", "false"],

@@ -73,7 +73,9 @@ function SegmentedControl({ className, size = "xs", type = "default", ...props }
         data-size={size}
         data-type={type}
         className={cn(
-          "inline-flex w-fit items-center gap-xxs rounded-(--segmented-control-radius) border p-xxs",
+          // Lưới 1fr: mọi mục rộng bằng mục dài nhất, chữ dài không lấn vào padding (flex-1 chia đều theo tổng nên lấn).
+          "inline-grid w-fit auto-cols-[1fr] grid-flow-col items-center gap-xxs rounded-(--segmented-control-radius) border p-xxs",
+          "has-data-icon-only:auto-cols-auto has-data-icon-only:justify-start",
           TRACK[type],
           className
         )}
@@ -89,7 +91,7 @@ type SegmentedControlItemProps = Omit<RadioPrimitive.Root.Props, "className"> & 
   iconOnly?: boolean
 }
 
-/** Một lựa chọn: chữ, có thể có icon trước chữ hoặc Count badge sau chữ. Rộng tối thiểu 80, ôm chữ. */
+/** Một lựa chọn: chữ, có thể có icon trước chữ hoặc Count badge sau chữ. Rộng tối thiểu 80, bằng mục có chữ dài nhất. */
 function SegmentedControlItem({ className, iconOnly, children, ...props }: SegmentedControlItemProps) {
   const { size, type } = React.useContext(Ctx)
   return (
@@ -97,9 +99,9 @@ function SegmentedControlItem({ className, iconOnly, children, ...props }: Segme
       data-slot="segmented-control-item"
       data-icon-only={iconOnly ? "" : undefined}
       className={cn(
-        "relative inline-flex min-w-20 flex-1 cursor-pointer items-center justify-center gap-xs rounded-(--segmented-control-radius-item) font-medium whitespace-nowrap outline-none transition-colors select-none",
+        "relative inline-flex min-w-20 cursor-pointer items-center justify-center gap-xs rounded-(--segmented-control-radius-item) font-medium whitespace-nowrap outline-none transition-colors select-none",
         "data-checked:font-semibold data-disabled:cursor-not-allowed data-disabled:hover:bg-transparent",
-        "data-[icon-only]:min-w-0 data-[icon-only]:flex-none data-[icon-only]:px-0 [&_svg]:shrink-0",
+        "data-[icon-only]:min-w-0 data-[icon-only]:px-0 [&_svg]:shrink-0",
         ITEM_SIZE[size],
         ITEM_TYPE[type],
         className

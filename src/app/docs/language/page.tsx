@@ -1,0 +1,210 @@
+import type { Metadata } from "next"
+import Link from "next/link"
+
+import { CodeBlock, PropsTable, Section } from "@/components/DocSection"
+import { LabelsExplorer } from "@/components/LabelsExplorer"
+import { LanguageDemo } from "@/components/LanguageDemo"
+import { PackageCommand } from "@/components/PackageCommand"
+import { LabelsProvider } from "@/registry/healing/lib/labels"
+import { LABELS_VI } from "@/registry/healing/lib/labels-vi"
+import { FileUploadDropzone } from "@/registry/healing/ui/file-upload"
+import { STATUS_BADGE_STATUSES, StatusBadge } from "@/registry/healing/ui/status-badge"
+
+export const metadata: Metadata = { title: "Language" }
+
+const LAYOUT = `// app/layout.tsx
+import { LabelsProvider } from "@/lib/labels"
+import { LABELS_VI } from "@/lib/labels-vi"
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="vi">
+      <body>
+        <LabelsProvider locale="vi-VN" labels={LABELS_VI}>
+          {children}
+        </LabelsProvider>
+      </body>
+    </html>
+  )
+}`
+
+const FEW = `// Khoá ngoài là tên component, khoá trong là tên chữ (bảng ở cuối trang).
+<LabelsProvider labels={{ "file-upload": { action: "Chọn hợp đồng" } }}>
+  <ContractForm />
+</LabelsProvider>`
+
+const LOCALE = `// Chữ giữ tiếng Anh, số và ngày viết kiểu Việt Nam: 1.234.567,5 và 23/12/2026
+<LabelsProvider locale="vi-VN">{children}</LabelsProvider>`
+
+const ROUTES = `// app/[lang]/layout.tsx
+const LANGUAGES = {
+  en: { locale: "en-US", labels: undefined },
+  vi: { locale: "vi-VN", labels: LABELS_VI },
+  ja: { locale: "ja-JP", labels: LABELS_JA },
+}
+
+export default async function Layout({ params, children }: LayoutProps<"/[lang]">) {
+  const { lang } = await params
+  const { locale, labels } = LANGUAGES[lang as keyof typeof LANGUAGES] ?? LANGUAGES.en
+  return (
+    <html lang={lang}>
+      <body>
+        <LabelsProvider locale={locale} labels={labels}>
+          {children}
+        </LabelsProvider>
+      </body>
+    </html>
+  )
+}`
+
+const PACK = `// lib/labels-fr.ts: chép lib/labels-vi.ts rồi dịch. Chữ chưa dịch thì hiện tiếng Anh.
+"use client"
+
+import type { LabelPack } from "@/lib/labels"
+
+export const LABELS_FR = {
+  alert: { close: "Fermer l'alerte" },
+  "date-picker": {
+    apply: "Appliquer",
+    cancel: "Annuler",
+    // Chữ ghép giá trị là một hàm: số nhiều, thứ tự từ do bạn quyết định.
+    days: (count: number) => (count > 1 ? \`\${count} jours\` : \`\${count} jour\`),
+  },
+} satisfies LabelPack`
+
+const OWN = `"use client"
+
+import { useLabels, useLocale } from "@/lib/labels"
+
+const LABELS = {
+  title: "Your cart",
+  items: (count: number) => (count === 1 ? "1 item" : \`\${count} items\`),
+}
+
+export function CartSummary({ count, total }: { count: number; total: number }) {
+  const labels = useLabels("cart-summary", LABELS)
+  const locale = useLocale()
+  return (
+    <section aria-label={labels.title}>
+      {labels.items(count)}, {new Intl.NumberFormat(locale).format(total)}
+    </section>
+  )
+}
+
+// Dịch: <LabelsProvider labels={{ "cart-summary": { title: "Giỏ hàng", items: (n: number) => \`\${n} món\` } }}>`
+
+const SERVER_CHART = `import { BarList } from "@/components/ui/bar-list"
+import { CHART_LABELS_VI } from "@/components/ui/chart-labels"
+
+<BarList locale="vi-VN" labels={CHART_LABELS_VI} data={data} />`
+
+const ORDER = [
+  ["1. Prop của component", 'action="Chọn ảnh", label="…", labels={{ … }}: thắng mọi nơi khác, chỉ cho một chỗ dùng.'],
+  ["2. LabelsProvider gần nhất", "Đổi cho một vùng. Chữ không ghi thì lấy tiếp ở LabelsProvider bên ngoài."],
+  ["3. Tiếng Anh trong component", "Luôn có, nên thiếu bản dịch không làm trống tên nút."],
+] as const
+
+const PROVIDER = [
+  ["labels", "LABELS_VI · LABELS_JA · bộ chữ tự viết; ghép với LabelsProvider bên ngoài theo từng chữ", "tiếng Anh"],
+  ["locale", "mã ngôn ngữ BCP 47 cho số, ngày, giờ: vi-VN, ja-JP, en-GB", "bên ngoài, rồi en-US"],
+] as const
+
+const HOOKS = [
+  ["useLabels(component, defaults, own?)", "hook: chữ của một component theo thứ tự ưu tiên ở trên; own là prop labels của component", "object"],
+  ["useLocale(own?)", "hook: mã ngôn ngữ đang dùng", "en-US"],
+  ["LabelText", "component: một chữ trong Server Component, nơi không gọi được hook; component, name, args, children là chữ tiếng Anh", "chữ"],
+] as const
+
+const LINK = "text-brand-secondary underline underline-offset-2"
+
+export default function LanguagePage() {
+  return (
+    <div className="flex flex-col gap-6xl py-7xl">
+      <header className="flex max-w-prose flex-col gap-md">
+        <h1 className="text-display-sm font-semibold">Language</h1>
+        <p className="text-md text-tertiary">
+          Chữ có sẵn trong component (tên nút chỉ có icon, câu cho trình đọc màn hình, trạng thái trống, thông báo lỗi) mặc định là tiếng Anh. Đổi cả ứng dụng sang tiếng Việt, tiếng Nhật hoặc ngôn ngữ khác ở một nơi, kèm cách viết số, ngày, giờ.
+        </p>
+      </header>
+
+      <Section
+        id="try"
+        title="Thử ngay"
+        note="Chọn ngôn ngữ: chữ, tên đọc, số, ngày và thứ tự năm tháng của mọi component trong khung cùng đổi."
+      >
+        <LanguageDemo />
+      </Section>
+
+      <Section id="setup" title="Cài đặt" note="Component cài qua shadcn đã kèm lib/labels.tsx. Thêm bộ chữ cần dùng (tiếng Nhật: @healing/labels-ja), rồi bọc ứng dụng trong LabelsProvider.">
+        <PackageCommand command="shadcn@latest add @healing/labels-vi" />
+        <CodeBlock code={LAYOUT} />
+        <ul className="flex list-disc flex-col gap-xs pl-xl text-sm text-secondary">
+          <li>Đặt lang trên thẻ html cùng ngôn ngữ, để trình đọc màn hình phát âm đúng.</li>
+          <li>Bộ chữ là file trong dự án của bạn: câu nào không hợp giọng sản phẩm thì sửa thẳng.</li>
+          <li>Layout vẫn là Server Component. Component dựng ở server cũng đổi theo, ví dụ Status badge:</li>
+        </ul>
+        <LabelsProvider labels={LABELS_VI}>
+          <div className="flex flex-wrap gap-md">
+            {STATUS_BADGE_STATUSES.map((status) => (
+              <StatusBadge key={status} status={status} />
+            ))}
+          </div>
+        </LabelsProvider>
+      </Section>
+
+      <Section id="priority" title="Thứ tự ưu tiên">
+        <PropsTable caption="Thứ tự lấy chữ" rows={ORDER.map(([name, what]) => [name, what, ""] as const)} heads={["Chữ lấy từ", "Tác dụng"]} />
+        <LabelsProvider locale="vi-VN" labels={LABELS_VI}>
+          <FileUploadDropzone size="sm" action="Chọn ảnh" hint="Prop action, chữ sau theo LabelsProvider" />
+          <FileUploadDropzone size="sm" hint="LabelsProvider tiếng Việt" />
+        </LabelsProvider>
+        <FileUploadDropzone size="sm" hint="Không có LabelsProvider" />
+      </Section>
+
+      <Section id="few" title="Đổi vài chữ" note="Lồng thêm một LabelsProvider và chỉ ghi chữ muốn đổi.">
+        <CodeBlock code={FEW} />
+        <p className="text-sm text-tertiary">
+          Trong Server Component, ghi thẳng chữ như trên. Đừng trải bộ chữ ({"{ ...LABELS_VI }"}): bộ chữ là file &ldquo;use client&rdquo; nên trải ra ở server sẽ rỗng.
+        </p>
+      </Section>
+
+      <Section id="locale" title="Chỉ đổi cách viết số, ngày">
+        <CodeBlock code={LOCALE} />
+      </Section>
+
+      <Section id="routes" title="Nhiều ngôn ngữ trong một ứng dụng" note="Chọn bộ chữ theo đường dẫn, cookie hoặc thư viện dịch đang dùng (next-intl, i18next): chỉ cần biết ngôn ngữ hiện tại.">
+        <CodeBlock code={ROUTES} />
+      </Section>
+
+      <Section id="pack" title="Viết bộ chữ cho ngôn ngữ khác">
+        <CodeBlock code={PACK} />
+      </Section>
+
+      <Section id="own" title="Dùng trong component của bạn" note="Component tự viết cũng nhận chữ từ LabelsProvider: đặt tên nhóm riêng, chữ tiếng Anh để ngay trong file.">
+        <CodeBlock code={OWN} />
+      </Section>
+
+      <Section id="server-charts" title="Biểu đồ dựng ở server" note="Bar list, Category bar, Bullet, Heatmap, Treemap, Funnel, Sankey, Scatter, Radar, Activity gauge, Tracker và bản đồ chạy được trong Server Component nên không đọc được LabelsProvider. Truyền thẳng locale và labels.">
+        <CodeBlock code={SERVER_CHART} />
+        <p className="text-sm text-tertiary">
+          Biểu đồ dùng Recharts (Area, Bar, Line, Combo, Donut, Histogram, Waterfall, Box plot, Candlestick) tự theo LabelsProvider. Xem thêm ở trang{" "}
+          <Link href="/docs/components/chart" className={LINK}>
+            Chart
+          </Link>
+          .
+        </p>
+      </Section>
+
+      <Section id="strings" title="Bảng chữ" note="Mọi chữ có sẵn, đọc thẳng từ code. {tên} là giá trị ghép vào lúc chạy. Trang của từng component cũng có bảng này ở mục API Reference.">
+        <LabelsExplorer />
+      </Section>
+
+      <Section id="api" title="API">
+        <h3 className="font-mono text-md font-semibold">LabelsProvider</h3>
+        <PropsTable caption="Props của LabelsProvider" rows={PROVIDER} />
+        <h3 className="font-mono text-md font-semibold">lib/labels</h3>
+        <PropsTable caption="Hook và component của lib/labels" rows={HOOKS} />
+      </Section>
+    </div>
+  )
+}

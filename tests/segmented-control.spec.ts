@@ -46,3 +46,29 @@ test("segmented control: mũi tên đổi lựa chọn, bỏ qua mục tắt, ch
   expect(Math.max(...widths) - Math.min(...widths)).toBeLessThanOrEqual(1)
   expect(widths[0]).toBeGreaterThan(150)
 })
+
+test("segmented control: mọi mục rộng bằng mục dài nhất, chữ không lấn vào lề", async ({ page }) => {
+  for (const path of [PAGE, "/docs/language"]) {
+    await page.goto(path)
+    await page.waitForLoadState("networkidle")
+    const groups = page.locator("main [data-slot=segmented-control]:not(:has([data-icon-only]))")
+    expect(await groups.count()).toBeGreaterThan(0)
+    const bad = await groups.evaluateAll((els) =>
+      els.flatMap((g) => {
+        const items = [...g.querySelectorAll<HTMLElement>("[data-slot=segmented-control-item]")]
+        const widths = items.map((i) => i.getBoundingClientRect().width)
+        const uneven = Math.max(...widths) - Math.min(...widths) > 1 ? [`rộng lệch: ${widths.join(", ")}`] : []
+        const tight = items.flatMap((i) => {
+          const range = document.createRange()
+          range.selectNodeContents(i)
+          const text = range.getBoundingClientRect()
+          const box = i.getBoundingClientRect()
+          const pad = parseFloat(getComputedStyle(i).paddingLeft)
+          return text.left < box.left + pad - 1 || text.right > box.right - pad + 1 ? [`chữ lấn lề: ${i.textContent}`] : []
+        })
+        return [...uneven, ...tight]
+      })
+    )
+    expect(bad, path).toEqual([])
+  }
+})

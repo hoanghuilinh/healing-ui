@@ -14,11 +14,11 @@ import {
   type ChartConfig,
 } from "@/registry/healing/ui/chart"
 import {
-  chartText,
+  useChartText,
   type ChartTextProps,
 } from "@/registry/healing/ui/chart-base"
 
-// Donut chart theo Figma 1084:114 (docs/mapping/chart.md, Claude tự duyệt theo A13 ngày 22/12/2026).
+// Donut chart theo Figma 1084:114 (docs/mapping/chart.md).
 // Đường kính 120, 160, 200, 240, 280; lỗ 75%; khe trắng 2 giữa các lát.
 
 type DonutSize = "2xs" | "xs" | "sm" | "md" | "lg"
@@ -83,7 +83,7 @@ function DonutChart({
   className,
   ...props
 }: DonutChartProps) {
-  const text = chartText({ locale, labels })
+  const text = useChartText({ locale, labels })
   const names = text.labels
   const format = valueFormatter ?? text.number
   const total = data.reduce((sum, item) => sum + item.value, 0)
@@ -202,8 +202,9 @@ function DonutChart({
                 aria-hidden
                 className="pointer-events-none absolute -translate-1/2 rounded-full bg-primary px-sm py-xxs text-xs font-medium text-primary shadow-xs"
                 style={{
-                  left: radius + r * Math.sin(angle),
-                  top: radius - r * Math.cos(angle),
+                  // Làm tròn để máy chủ và trình duyệt ra cùng một số.
+                  left: Math.round((radius + r * Math.sin(angle)) * 100) / 100,
+                  top: Math.round((radius - r * Math.cos(angle)) * 100) / 100,
                 }}
               >
                 {share(item.value)}

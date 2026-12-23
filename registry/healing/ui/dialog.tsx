@@ -5,14 +5,17 @@ import { Dialog as DialogPrimitive } from "@base-ui/react/dialog"
 
 import { ChevronLeftIcon } from "@healing-icons/react"
 
+import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 import { ButtonUtility } from "@/registry/healing/ui/button-utility"
 import { CloseButton } from "@/registry/healing/ui/close-button"
 
 // Dialog theo Figma Dialog 15547:11590, Base dialog 18924:12587, Dialog header 13966:13708, Dialog footer 13966:13772
-// (docs/mapping/dialog.md, Claude tự duyệt theo A13, 16/12/2026). Khung shadcn (Base UI Dialog).
+// (docs/mapping/dialog.md). Khung shadcn (Base UI Dialog).
 // Hình Figma: lớp phủ bg-overlay mờ 70% (lớp con opacity 70 trong Figma), blur 8; khung kính alpha-white-50 blur 20, padding 4, bo 20; bên trong bo 16, nền bg-primary.
 // Header, footer có đường kẻ border-secondary, padding 16 × 20; nút X là Close button 3xs cách góc 16.
+
+const LABELS = { back: "Back" }
 
 type DialogSize = "sm" | "md" | "lg" | "xl"
 
@@ -34,7 +37,7 @@ type DialogCloseProps = DialogPrimitive.Close.Props & {
 }
 
 /** Đóng hộp thoại. Không có children và render: CloseButton 3xs. Có render (Button Huỷ ở chân): đóng bằng nút đó. */
-function DialogClose({ className, children, render, accessibleLabel = "Close", ...props }: DialogCloseProps) {
+function DialogClose({ className, children, render, accessibleLabel, ...props }: DialogCloseProps) {
   if (children != null || render != null) {
     return <DialogPrimitive.Close data-slot="dialog-close" className={className} render={render} {...props}>{children}</DialogPrimitive.Close>
   }
@@ -83,7 +86,7 @@ function DialogContent({
   children,
   size = "md",
   showCloseButton = true,
-  closeLabel = "Close",
+  closeLabel,
   ...props
 }: DialogContentProps) {
   return (
@@ -136,10 +139,11 @@ function DialogHeader({
   divider = true,
   icon,
   onBack,
-  backLabel = "Back",
+  backLabel,
   children,
   ...props
 }: DialogHeaderProps) {
+  const labels = useLabels("dialog", LABELS)
   const back =
     onBack != null ? (
       <ButtonUtility
@@ -147,7 +151,7 @@ function DialogHeader({
         size="3xs"
         hierarchy="tertiary"
         icon={<ChevronLeftIcon />}
-        accessibleLabel={backLabel}
+        accessibleLabel={backLabel ?? labels.back}
         onClick={onBack}
         className={cn(alignment === "center" ? "absolute top-2xl left-2xl" : alignment === "left" && "mb-lg")}
       />

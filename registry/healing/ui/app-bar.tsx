@@ -2,7 +2,7 @@ import * as React from "react"
 
 import { cn } from "@/registry/healing/lib/utils"
 
-// Figma: Navigation bar (14391:111, iOS) và Top app bar (16516:663, Android) gộp thành một component (luật A1b: cùng vai trò
+// Figma: Navigation bar (14391:111, iOS) và Top app bar (16516:663, Android) gộp thành một component (cùng vai trò
 // thanh đầu màn hình, chỉ khác hình thức). Bảng ánh xạ: docs/mapping/app-bar.md. Status bar của Figma là khung máy, không vẽ.
 
 type AppBarPlatform = "ios" | "android"

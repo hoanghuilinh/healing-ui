@@ -7,12 +7,15 @@ import { ToggleGroup as ToggleGroupPrimitive } from "@base-ui/react/toggle-group
 import { CheckIcon, ChevronDownIcon } from "@healing-icons/react"
 import { cva } from "class-variance-authority"
 
+import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 import { Badge } from "@/registry/healing/ui/badge"
 import { CloseButton } from "@/registry/healing/ui/close-button"
 
 // Figma: Chip (13696:6812), Chip group (18142:3093). Bảng ánh xạ: docs/mapping/chip.md.
 // Chip là nút bật tắt (Base UI Toggle, aria-pressed) để lọc hoặc chọn nhanh. Chọn: dấu check, chữ 600, viền hoặc nền brand.
+
+const LABELS = { clear: "Clear filter" }
 
 type ChipSize = "3xs" | "xs" | "sm" | "md"
 type ChipType = "gray" | "white" | "solid" | "overlay" | "overlay-light"
@@ -249,7 +252,7 @@ type DropdownChipProps = Omit<ButtonPrimitive.Props, "className" | "type" | "val
   icon?: React.ReactNode
   /** Có hàm và đang chọn: hiện nút xoá thay mũi tên. Bỏ khi tiêu chí luôn phải có giá trị (Sắp xếp: Mới nhất). */
   onClear?: () => void
-  /** Tên đọc của nút xoá. Mặc định "Xoá bộ lọc". */
+  /** Tên đọc của nút xoá. Mặc định "Clear filter". */
   clearLabel?: string
 }
 
@@ -267,10 +270,11 @@ function DropdownChip({
   count,
   icon,
   onClear,
-  clearLabel = "Xoá bộ lọc",
+  clearLabel,
   disabled,
   ...props
 }: DropdownChipProps) {
+  const labels = useLabels("chip", LABELS)
   const group = React.useContext(ChipGroupContext)
   const s = size ?? group.size ?? "xs"
   const on = selected ?? (value != null || (count != null && count > 0))
@@ -329,7 +333,7 @@ function DropdownChip({
         <CloseButton
           data-slot="dropdown-chip-clear"
           size="3xs"
-          accessibleLabel={clearLabel}
+          accessibleLabel={clearLabel ?? labels.clear}
           onClick={onClear}
           disabled={disabled}
           className={cn("shrink-0 rounded-full [&_svg]:size-3!", pad.clear)}

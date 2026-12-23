@@ -5,16 +5,19 @@ import { Popover as PopoverPrimitive } from "@base-ui/react/popover"
 import { ChevronDownIcon } from "@healing-icons/react"
 
 import { DEFAULT_COLOR, normalizeHex } from "@/registry/healing/lib/color"
+import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 import { ColorPicker, ColorSwatch, type ColorPickerProps } from "@/registry/healing/ui/color-picker"
 
-// Color picker dropdown theo Figma Color picker dropdown 12424:15898 (docs/mapping/color-picker.md,
-// Claude tự duyệt theo CLAUDE.md A13 ngày 18/12/2026). Là khung chứa của ColorPicker: nút mở + popover.
+// Color picker dropdown theo Figma Color picker dropdown 12424:15898 (docs/mapping/color-picker.md).
+// Là khung chứa của ColorPicker: nút mở + popover.
 // Figma type: swatch-sm (20), swatch-md (28), swatch-button (nút 36 có chữ), swatch-button-link (chữ dạng link),
 // select (ô 36 có nhãn ở trên, như Select sm, chỉ có mã màu). Figma type hex-input là ColorInput (file riêng, đã có).
 // A11y (Figma): nút mở có aria-haspopup=dialog, aria-expanded; tên gồm nhãn và màu hiện tại (ví dụ "Theme color" kèm mã màu).
 // Khác Figma: không có nút X ở góc bảng (Figma đặt trên hàng tab Solid, Gradient, Image mà code chưa có tab);
 // đóng bằng Esc, bấm ra ngoài hoặc bấm lại nút mở; focus trả về nút mở.
+
+const LABELS = { color: "Color" }
 
 type ColorPickerPopoverTrigger = "swatch-sm" | "swatch-md" | "button" | "link" | "select"
 
@@ -67,7 +70,7 @@ function ColorPickerPopover({
   defaultValue = DEFAULT_COLOR,
   onValueChange,
   trigger = "swatch-sm",
-  label = "Color",
+  label: labelProp,
   valueLabel,
   open,
   defaultOpen,
@@ -78,6 +81,7 @@ function ColorPickerPopover({
   className,
   ...pickerProps
 }: ColorPickerPopoverProps) {
+  const label = useLabels("color-picker-popover", LABELS, labelProp === undefined ? undefined : { color: labelProp }).color
   const [state, setState] = React.useState(defaultValue)
   const value = normalizeHex(valueProp ?? state) ?? DEFAULT_COLOR
   const shown = valueLabel ? valueLabel(value) : value

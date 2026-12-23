@@ -6,7 +6,7 @@ import { cva, type VariantProps } from "class-variance-authority"
 
 import { cn } from "@/registry/healing/lib/utils"
 
-// Input theo Figma Input 1090:57817, type default (docs/mapping/input.md, Linh duyệt trang so sánh 14/12/2026).
+// Input theo Figma Input 1090:57817, type default (docs/mapping/input.md).
 // Chỉ một thẻ <input>: nhãn, chữ gợi ý, lỗi đặt ngoài (Label, Field); icon, tiền tố, nút là Input group.
 // Viền 1px vẽ bằng inset-ring (không đổi kích thước khi focus lên 2px).
 

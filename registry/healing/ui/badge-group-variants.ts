@@ -54,7 +54,7 @@ export const BADGE_GROUP_TYPE: Record<BadgeGroupType, string> = {
     "rounded-lg bg-primary text-secondary shadow-xs inset-ring-(--color-border-primary) hover:bg-secondary focus-visible:shadow-focus-ring-shadow-xs",
 }
 
-/** Padding, cỡ chữ đọc từ biến Figma. Trailing modern bắt đầu bằng chấm nên lề trái nhỏ hơn ở md (FB-28). */
+/** Padding, cỡ chữ đọc từ biến Figma. Trailing modern bắt đầu bằng chấm nên lề trái nhỏ hơn ở md. */
 export const BADGE_GROUP_PAD: Record<
   BadgeGroupPosition,
   Record<BadgeGroupType, Record<BadgeGroupSize, string>>

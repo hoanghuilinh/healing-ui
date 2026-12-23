@@ -57,7 +57,7 @@ export default function ScrollAreaPage() {
         <>
           <li>Khi nội dung tràn, vùng cuộn nhận focus (tabindex 0): mũi tên, Page Up, Page Down, Home, End cuộn nội dung. Vòng focus focus-ring.</li>
           <li>Đặt aria-label khi vùng cuộn là một khối riêng (&quot;Các phiên bản&quot;): trình đọc báo region có tên.</li>
-          <li>Thanh kéo utility-neutral-500 trên rãnh đạt tương phản 3:1 (WCAG 1.4.11); Figma đang vẽ border-secondary chưa đạt (FB-70).</li>
+          <li>Thanh kéo utility-neutral-500 trên rãnh đạt tương phản 3:1 (WCAG 1.4.11).</li>
           <li>Chỉ dùng khi cần thanh cuộn cùng kiểu; trang dài thì để trình duyệt cuộn cả trang.</li>
         </>
       }
@@ -128,7 +128,6 @@ export default function ScrollAreaPage() {
         <>
           <li>Figma chỉ có thanh cuộn (set Scroll area là rãnh); code là vùng cuộn như shadcn, Base UI, thanh cuộn là phần con.</li>
           <li>style (default, lighter) là variant vì style trùng thuộc tính HTML.</li>
-          <li>Thanh kéo utility-neutral-500 thay cho border-secondary, border-primary của Figma (FB-70).</li>
         </>
       }
     />

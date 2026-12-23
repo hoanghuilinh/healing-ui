@@ -10,7 +10,7 @@ import { Link } from "@/registry/healing/ui/link"
 // bản đồ cao 426; mobile xếp dọc, bản đồ cao 240. Kênh desktop (.Contact text featured-icon-left): Featured icon lg brand soft bên trái
 // cách 16, chữ lùi 10 cho thẳng giữa icon, tên Text lg Semibold, mô tả Text md cách 4, link md cách 20; các kênh cách 48.
 // Mobile (featured-icon-top-left): Featured icon md trên, các phần cách 16, các kênh cách 40.
-// Bản đồ: Figma dùng ảnh chụp bản đồ có logo nhà cung cấp (FB-105); code là ô role="img" có nhãn, để thay bằng bản đồ nhúng thật.
+// Bản đồ: Figma dùng ảnh chụp bản đồ có logo nhà cung cấp; code là ô role="img" có nhãn, để thay bằng bản đồ nhúng thật.
 // theme brand: nền bg-brand-section, icon brand solid, chữ on-brand, link white.
 
 type Channel = {

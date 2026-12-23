@@ -8,7 +8,7 @@ const PAGE = "/docs/components/file-upload"
 test("file upload: vùng thả, chọn tệp", async ({ page }) => {
   await page.goto(PAGE)
   await page.waitForLoadState("networkidle")
-  const drop = page.getByRole("button", { name: /Tệp đính kèm Bấm để tải lên/ })
+  const drop = page.getByRole("button", { name: /Attachments Click to upload/ })
   await expect(drop).toBeVisible()
   expect((await drop.boundingBox())!.height).toBe(124)
   expect(await drop.evaluate((el) => getComputedStyle(el).outlineStyle)).toBe("dashed")
@@ -19,10 +19,10 @@ test("file upload: vùng thả, chọn tệp", async ({ page }) => {
   await drop.click()
   const fc = await chooser
   await fc.setFiles([{ name: "ghi-chu.txt", mimeType: "text/plain", buffer: Buffer.from("xin chào") }])
-  const list = page.getByRole("list", { name: "Tệp đã chọn" }).first()
+  const list = page.getByRole("list", { name: "Selected files" }).first()
   const row = list.getByRole("listitem").filter({ hasText: "ghi-chu.txt" })
   await expect(row).toBeVisible()
-  await expect(row.getByRole("button", { name: "Huỷ tải ghi-chu.txt" }).or(row.getByRole("button", { name: "Xoá ghi-chu.txt" }))).toBeVisible()
+  await expect(row.getByRole("button", { name: "Cancel upload of ghi-chu.txt" }).or(row.getByRole("button", { name: "Remove ghi-chu.txt" }))).toBeVisible()
 
   await expect(page.locator("[data-invalid][data-slot=file-upload-dropzone]")).toHaveCount(1)
   await expect(page.locator("[data-slot=file-upload-dropzone]:disabled")).toHaveCount(1)
@@ -31,15 +31,15 @@ test("file upload: vùng thả, chọn tệp", async ({ page }) => {
 test("file upload: dòng tệp, lỗi, thử lại, xoá", async ({ page }) => {
   await page.goto(PAGE)
   await page.waitForLoadState("networkidle")
-  const list = page.getByRole("list", { name: "Tệp đã chọn" }).first()
-  const err = list.getByRole("listitem").filter({ hasText: "hop-dong.docx" })
-  await expect(err.getByRole("alert")).toContainText("Lỗi tải lên")
-  await err.getByRole("button", { name: "Thử lại" }).click()
-  await expect(err.getByRole("progressbar", { name: "Tiến độ tải hop-dong.docx" })).toBeVisible()
-  await err.getByRole("button", { name: "Huỷ tải hop-dong.docx" }).click()
-  await expect(list.getByRole("listitem").filter({ hasText: "hop-dong.docx" })).toHaveCount(0)
+  const list = page.getByRole("list", { name: "Selected files" }).first()
+  const err = list.getByRole("listitem").filter({ hasText: "contract.docx" })
+  await expect(err.getByRole("alert")).toContainText("Upload failed")
+  await err.getByRole("button", { name: "Try again" }).click()
+  await expect(err.getByRole("progressbar", { name: "Uploading contract.docx" })).toBeVisible()
+  await err.getByRole("button", { name: "Cancel upload of contract.docx" }).click()
+  await expect(list.getByRole("listitem").filter({ hasText: "contract.docx" })).toHaveCount(0)
 
-  const statusList = page.getByRole("list", { name: "Ví dụ trạng thái" })
+  const statusList = page.getByRole("list", { name: "File statuses" })
   const errRow = statusList.getByRole("listitem").nth(2)
   expect(await errRow.evaluate((el) => getComputedStyle(el, "::after").boxShadow)).toContain("inset")
 })
@@ -47,7 +47,7 @@ test("file upload: dòng tệp, lỗi, thử lại, xoá", async ({ page }) => {
 test("file upload: số đo dòng tệp theo Figma", async ({ page }) => {
   await page.goto(PAGE)
   await page.waitForLoadState("networkidle")
-  const statusList = page.getByRole("list", { name: "Ví dụ trạng thái" })
+  const statusList = page.getByRole("list", { name: "File statuses" })
   const row = statusList.locator("[data-slot=file-upload-item][data-status=uploading]").first()
   // Icon cách chữ 8px (Figma Content gap 8); thanh tiến độ md cao 8; nhãn % cao 20.
   expect(await row.evaluate((el) => getComputedStyle(el).columnGap)).toBe("8px")

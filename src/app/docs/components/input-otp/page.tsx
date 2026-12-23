@@ -138,7 +138,7 @@ export default function InputOTPPage() {
       shadcnMap={INPUT_OTP_SHADCN_MAP}
       figmaDiff={
         <>
-          <li>Tên Verification code input thành Input OTP theo bảng mapping (shadcn, Ant cùng gọi OTP).</li>
+          <li>Tên Verification code input thành Input OTP (shadcn, Ant cùng gọi OTP).</li>
           <li>digits 4, 6 là length (số bất kỳ); gạch giữa nhóm tự có khi length 6.</li>
           <li>Nhãn và gợi ý (showLabel, showHint) đặt ngoài bằng Field; state của từng ô (placeholder, filled, focused, typing, disabled) do trình duyệt.</li>
         </>

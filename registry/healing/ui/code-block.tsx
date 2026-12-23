@@ -4,9 +4,19 @@ import * as React from "react"
 import { Tabs as TabsPrimitive } from "@base-ui/react/tabs"
 import { CheckIcon, CopyIcon } from "@healing-icons/react"
 
+import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 import { Button } from "@/registry/healing/ui/button"
 import { IconButton } from "@/registry/healing/ui/icon-button"
+
+const LABELS = {
+  copy: "Copy code",
+  copied: "Copied",
+  copiedStatus: "Copied to clipboard",
+  expand: "Show more",
+  collapse: "Show less",
+  tabs: "Language",
+}
 
 // Tô cú pháp nhẹ, không thêm thư viện: chỉ cho họ JavaScript (js, jsx, ts, tsx, json); ngôn ngữ khác để chữ trơn.
 // Màu theo Figma: chú thích utility-green-700, từ khoá utility-pink-600, tên utility-blue-600, còn lại text-primary.
@@ -65,8 +75,9 @@ type CodeBlockCopyButtonProps = {
 
 const CodeBlockContext = React.createContext<string>("")
 
-/** Nút chép mã (Button utility 28 px của Figma): bấm xong thành dấu tích 2 giây, báo "Đã chép" qua role status. */
+/** Nút chép mã (Button utility 28 px của Figma): bấm xong thành dấu tích 2 giây, báo "Copied to clipboard" qua role status. */
 function CodeBlockCopyButton({ code, className }: CodeBlockCopyButtonProps) {
+  const labels = useLabels("code-block", LABELS)
   const fromBlock = React.useContext(CodeBlockContext)
   const text = code ?? fromBlock
   const [copied, setCopied] = React.useState(false)
@@ -92,11 +103,11 @@ function CodeBlockCopyButton({ code, className }: CodeBlockCopyButtonProps) {
         hierarchy="tertiary"
         className={className}
         icon={copied ? <CheckIcon /> : <CopyIcon />}
-        accessibleLabel={copied ? "Đã chép" : "Chép mã"}
+        accessibleLabel={copied ? labels.copied : labels.copy}
         onClick={copy}
       />
       <span role="status" className="sr-only">
-        {copied ? "Đã chép vào bộ nhớ tạm" : ""}
+        {copied ? labels.copiedStatus : ""}
       </span>
     </>
   )
@@ -113,7 +124,7 @@ type CodeBlockProps = Omit<React.ComponentProps<"div">, "children"> & {
   variant?: CodeBlockVariant
   /** Cột số dòng (aria-hidden). Mặc định bật ở horizontal, tắt ở vertical. */
   showLineNumbers?: boolean
-  /** Thu gọn mã dài: che mờ phần dưới, nút "Xem thêm" mở hết (showMaskContent của Figma). */
+  /** Thu gọn mã dài: che mờ phần dưới, nút "Show more" mở hết (showMaskContent của Figma). */
   collapsible?: boolean
   /** Chiều cao khi thu gọn, px. */
   collapsedHeight?: number
@@ -121,7 +132,7 @@ type CodeBlockProps = Omit<React.ComponentProps<"div">, "children"> & {
   copyButton?: boolean
   /** Nút thêm cạnh nút chép (Icon button size 2xs, tertiary). */
   actions?: React.ReactNode
-  /** Nhãn nút mở rộng và thu gọn. */
+  /** Nhãn nút mở rộng và thu gọn. Mặc định "Show more", "Show less". */
   expandLabel?: string
   collapseLabel?: string
   /** md (mặc định): như Figma · sm: khung gọn cho kết quả lệnh, lỗi trong Trace: chữ 12, đệm 12, bo 8, không số dòng. */
@@ -149,8 +160,8 @@ function CodeBlock({
   collapsedHeight = 320,
   copyButton = true,
   actions,
-  expandLabel = "Xem thêm",
-  collapseLabel = "Thu gọn",
+  expandLabel,
+  collapseLabel,
   size = "md",
   wrap = false,
   maxHeight,
@@ -159,6 +170,7 @@ function CodeBlock({
   className,
   ...props
 }: CodeBlockProps) {
+  const labels = useLabels("code-block", LABELS)
   const id = React.useId()
   const [expanded, setExpanded] = React.useState(false)
   const text = code.replace(/\n$/, "")
@@ -289,7 +301,9 @@ function CodeBlock({
               aria-controls={id}
               onClick={() => setExpanded((v) => !v)}
             >
-              {expanded ? collapseLabel : expandLabel}
+              {expanded
+                ? (collapseLabel ?? labels.collapse)
+                : (expandLabel ?? labels.expand)}
             </Button>
           </div>
         )}
@@ -309,7 +323,7 @@ type CodeBlockTabsProps = Omit<React.ComponentProps<"div">, "defaultValue"> & {
   /** Mỗi tab một đoạn mã (npm, pnpm, yarn; hoặc từng tệp). */
   items: readonly CodeBlockTabItem[]
   defaultValue?: string
-  /** Tên của dải tab cho trình đọc màn hình. */
+  /** Tên của dải tab cho trình đọc màn hình. Mặc định "Language". */
   "aria-label"?: string
   collapsible?: boolean
   collapsedHeight?: number
@@ -326,13 +340,14 @@ function CodeBlockTabs({
   items,
   defaultValue,
   className,
-  "aria-label": label = "Ngôn ngữ",
+  "aria-label": label,
   collapsible,
   collapsedHeight,
   expandLabel,
   collapseLabel,
   ...props
 }: CodeBlockTabsProps) {
+  const labels = useLabels("code-block", LABELS)
   const [value, setValue] = React.useState(defaultValue ?? items[0]?.value)
   const current = items.find((item) => item.value === value) ?? items[0]
 
@@ -353,7 +368,7 @@ function CodeBlockTabs({
       >
         <TabsPrimitive.List
           activateOnFocus
-          aria-label={label}
+          aria-label={label ?? labels.tabs}
           className="flex min-w-0 flex-1 overflow-x-auto"
         >
           {items.map((item) => (

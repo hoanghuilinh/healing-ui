@@ -4,14 +4,17 @@ import * as React from "react"
 import { Drawer as DrawerPrimitive } from "@base-ui/react/drawer"
 import { ChevronLeftIcon } from "@healing-icons/react"
 
+import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 import { Button } from "@/registry/healing/ui/button"
 import { ButtonUtility } from "@/registry/healing/ui/button-utility"
 import { CloseButton } from "@/registry/healing/ui/close-button"
 
-// Figma: Drawer 17022:6965, Drawer header 13951:5846, Drawer footer 13951:5884 (docs/mapping/drawer.md, Claude tự duyệt theo A13).
+// Figma: Drawer 17022:6965, Drawer header 13951:5846, Drawer footer 13951:5884 (docs/mapping/drawer.md).
 // Hành vi: Base UI Drawer (Dialog có vuốt để đóng): khoá focus, Esc đóng, bấm nền đóng, trả focus về nút mở.
 // Hình: default dính cạnh, viền trong border-secondary_alt, shadow-xl; floating cách mép 8, bo 16.
+
+const LABELS = { back: "Back", cancel: "Cancel" }
 
 type DrawerSide = "right" | "left" | "bottom" | "top"
 type DrawerSize = "sm" | "md" | "lg"
@@ -48,7 +51,7 @@ type DrawerCloseProps = DrawerPrimitive.Close.Props & {
 }
 
 /** Đóng ngăn kéo. Không có children và render: Close button 3xs. Có render (Button Huỷ ở chân): đóng bằng nút đó. */
-function DrawerClose({ className, children, render, accessibleLabel = "Close", ...props }: DrawerCloseProps) {
+function DrawerClose({ className, children, render, accessibleLabel, ...props }: DrawerCloseProps) {
   if (children != null || render != null) {
     return (
       <DrawerPrimitive.Close data-slot="drawer-close" className={className} render={render} {...props}>
@@ -132,7 +135,7 @@ function DrawerContent({
   size = "md",
   type = "default",
   showCloseButton = true,
-  closeLabel = "Close",
+  closeLabel,
   detent = "fit",
   grabber = true,
   initialFocus,
@@ -236,11 +239,12 @@ function DrawerHeader({
   divider = true,
   icon,
   onBack,
-  backLabel = "Back",
+  backLabel,
   actions,
   children,
   ...props
 }: DrawerHeaderProps) {
+  const labels = useLabels("drawer", LABELS)
   const sheet = React.useContext(TypeContext) === "sheet"
   return (
     <div
@@ -264,7 +268,7 @@ function DrawerHeader({
             size="3xs"
             hierarchy="tertiary"
             icon={<ChevronLeftIcon />}
-            accessibleLabel={backLabel}
+            accessibleLabel={backLabel ?? labels.back}
             onClick={onBack}
           />
         </span>
@@ -467,14 +471,15 @@ function DrawerActionItem({ className, tone = "default", ...props }: DrawerActio
 }
 
 /** Nút Huỷ tách rời dưới thẻ (Figma Cancel button: Button xl secondary, rộng hết). Mặc định chữ "Cancel". */
-function DrawerCancel({ className, children = "Cancel", ...props }: DrawerPrimitive.Close.Props) {
+function DrawerCancel({ className, children, ...props }: DrawerPrimitive.Close.Props) {
+  const labels = useLabels("drawer", LABELS)
   return (
     <DrawerPrimitive.Close
       data-slot="drawer-cancel"
       render={<Button size="xl" hierarchy="secondary" className={cn("w-full", className)} />}
       {...props}
     >
-      {children}
+      {children ?? labels.cancel}
     </DrawerPrimitive.Close>
   )
 }
@@ -494,7 +499,7 @@ type DrawerPanelProps = Omit<React.ComponentProps<"aside">, "title"> & {
  * Figma Drawer type=inline: khung bên cạnh nội dung trang (bảng chi tiết, bộ lọc), không phủ nền, không khoá focus.
  * Là aside có tên theo DrawerTitle (không phải hộp thoại); dùng chung DrawerHeader, DrawerBody, DrawerFooter.
  */
-function DrawerPanel({ className, size = "md", side = "right", onClose, closeLabel = "Close", children, ...props }: DrawerPanelProps) {
+function DrawerPanel({ className, size = "md", side = "right", onClose, closeLabel, children, ...props }: DrawerPanelProps) {
   const titleId = React.useId()
   const descriptionId = React.useId()
   const ctx = React.useMemo(() => ({ titleId, descriptionId }), [titleId, descriptionId])

@@ -18,7 +18,7 @@ const PROPS_LIST = [
 
 const PROPS_ITEM = [
   ["label", "nhãn (dt)", ""],
-  ["children", "giá trị (dd); trống thì hiện \"Chưa đặt\"", "\"Chưa đặt\""],
+  ["children", "giá trị (dd); trống thì hiện \"Not set\"", "\"Not set\""],
   ["emphasis", "dòng tổng: Semibold text-primary, kẻ border-primary; tối đa một, đặt cuối", "false"],
   ["action", "nút cuối hàng (ButtonUtility tertiary 4xs cho list sm, 3xs cho md: chép, mở liên kết)", ""],
 ] as const
@@ -67,9 +67,9 @@ export default function DescriptionListPage() {
         <>
           <li>HTML dl: nhãn là dt, giá trị là dd, mỗi cặp bọc trong div. Trình đọc báo cặp nhãn và giá trị; grid giữ thứ tự đọc trái sang phải, trên xuống dưới.</li>
           <li>Nhãn text-tertiary đạt tương phản 4,5:1. Đường kẻ chỉ trang trí.</li>
-          <li>Giá trị trống hiện &quot;Chưa đặt&quot;, không để trống hay dấu gạch.</li>
+          <li>Giá trị trống hiện &quot;Not set&quot;, không để trống hay dấu gạch.</li>
           <li>Dòng tổng (emphasis) vẫn là dt, dd in đậm, không dùng thẻ heading.</li>
-          <li>Nút hành động có tên nêu đối tượng (&quot;Chép mã đơn&quot;); chép xong báo &quot;Đã chép&quot; qua aria-live.</li>
+          <li>Nút hành động có tên nêu đối tượng (&quot;Copy order ID&quot;); chép xong báo &quot;Copied&quot; qua aria-live.</li>
         </>
       }
       comparison={<ComparisonList current="description-list" items={COMPARE} />}
@@ -123,7 +123,7 @@ export default function DescriptionListPage() {
             </DescriptionList>
           </Section>
 
-          <Section level={3} id="action" title="Nút hành động và giá trị trống" note="action: ButtonUtility tertiary 4xs ở cuối hàng, khung cao bằng một dòng chữ (hàng vẫn cao 40). Giá trị trống hiện &quot;Chưa đặt&quot;.">
+          <Section level={3} id="action" title="Nút hành động và giá trị trống" note="action: ButtonUtility tertiary 4xs ở cuối hàng, khung cao bằng một dòng chữ (hàng vẫn cao 40). Giá trị trống hiện &quot;Not set&quot;.">
             <ActionExample />
           </Section>
         </>

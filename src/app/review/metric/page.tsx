@@ -8,7 +8,7 @@ import { Metric, MetricTrend } from "@/registry/healing/ui/metric"
 import spec from "../../../../scripts/review/metric.json"
 
 // Hàng mẫu cùng thứ tự với khung tạm trong Figma: cả hai đọc scripts/review/metric.json. Khung rộng 280 như Figma.
-// Figma dùng Featured icon modern gray có emoji (code chưa có emoji, xem Chờ Linh): icon ẩn trong Figma là chart-line, code dùng ChartLineIcon.
+// Figma dùng Featured icon modern gray có emoji (code không có emoji): icon ẩn trong Figma là chart-line, code dùng ChartLineIcon.
 type Size = "xs" | "sm" | "md" | "lg" | "xl"
 type Placement = "top" | "start" | "end" | "bottom"
 

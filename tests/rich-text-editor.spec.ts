@@ -88,7 +88,9 @@ test("rich text editor: liên kết chỉ nhận địa chỉ an toàn", async (
   await expect(input).toBeFocused()
   await input.fill("javascript:alert(1)")
   await page.getByRole("button", { name: "Apply" }).click()
-  await expect(page.getByText("Enter a valid URL.")).toBeVisible()
+  await expect(
+    page.getByRole("dialog", { name: "Link" }).getByText("Enter a valid URL.")
+  ).toBeVisible()
   await input.fill("example.com/search")
   await input.press("Enter")
   await expect(box.locator("li a").first()).toHaveAttribute(

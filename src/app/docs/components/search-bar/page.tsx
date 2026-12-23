@@ -77,7 +77,7 @@ export default function SearchBarPage() {
         <>
           <li>state là active và focus thật; placeholder, filled là ô rỗng hoặc có chữ.</li>
           <li>Mic chỉ hiện khi có onVoiceInput (không có thì nút không làm gì).</li>
-          <li>Bảng mapping lúc kiểm kê định gộp vào Input type=search; tách vì khác API (Cancel, mũi tên, mic, nút xoá).</li>
+          <li>Là component riêng, không phải Input type=search, vì khác API (Cancel, mũi tên, mic, nút xoá).</li>
         </>
       }
     />

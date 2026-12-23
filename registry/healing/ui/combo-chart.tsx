@@ -18,12 +18,12 @@ import {
 } from "@/registry/healing/ui/cartesian-frame"
 import {
   chartColor,
-  chartText,
+  useChartText,
   niceAxis,
   type ChartSwatch,
 } from "@/registry/healing/ui/chart-base"
 
-// Combo chart theo Figma 17050:9987 (docs/mapping/chart.md, Claude tự duyệt theo A13 ngày 22/12/2026).
+// Combo chart theo Figma 17050:9987 (docs/mapping/chart.md).
 
 type ComboChartProps = Omit<CartesianChartProps, "yAxisLabel"> & {
   /** Khoá các chuỗi vẽ bằng đường; còn lại là cột. */
@@ -57,10 +57,11 @@ function ComboChart(props: ComboChartProps) {
     lineValueFormatter,
     ...chart
   } = props
+  const text = useChartText(chart)
   const {
     data,
     config,
-    valueFormatter = chartText(chart).number,
+    valueFormatter = text.number,
     referenceLine,
     highlight,
     animate = false,
@@ -88,6 +89,7 @@ function ComboChart(props: ComboChartProps) {
   })
   const layers = cartesianLayers({
     chart,
+    text,
     ticks,
     swatch,
     bars: true,

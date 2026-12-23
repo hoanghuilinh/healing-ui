@@ -29,7 +29,11 @@ const ROOT = [
   ],
   ["label", "tiêu đề cột tên", '"Tasks"'],
   ["today", "ngày của đường hôm nay", "ngày máy"],
-  ["locale · weekStartsOn", "như Event calendar", "en-US · 1"],
+  [
+    "locale · weekStartsOn",
+    "như Event calendar",
+    "theo LabelsProvider, rồi en-US · 1",
+  ],
 ] as const
 
 const TASK = [

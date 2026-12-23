@@ -71,7 +71,7 @@ export default function TimelinePage() {
         <>
           <li>ol (thứ tự có nghĩa), mỗi mốc là li; thời gian dùng thẻ time có dateTime.</li>
           <li>Điểm đánh dấu và đường nối là trang trí (aria-hidden).</li>
-          <li>Trạng thái có chữ: mốc current có aria-current=&quot;step&quot;; chữ ẩn &quot;Đã xong&quot;, &quot;Hiện tại&quot;, &quot;Chưa tới&quot; khi không có badge.</li>
+          <li>Trạng thái có chữ: mốc current có aria-current=&quot;step&quot;; chữ ẩn &quot;completed&quot;, &quot;current&quot;, &quot;upcoming&quot; khi không có badge.</li>
         </>
       }
       comparison={<ComparisonList current="timeline" items={COMPARE} />}

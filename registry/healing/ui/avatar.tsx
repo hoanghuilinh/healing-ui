@@ -4,9 +4,10 @@ import * as React from "react"
 import { Avatar as AvatarPrimitive } from "@base-ui/react/avatar"
 import { cva } from "class-variance-authority"
 
+import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 
-// Avatar theo Figma 14237:8818 (docs/mapping/avatar.md, Claude tự duyệt theo A13, 16/12/2026).
+// Avatar theo Figma 14237:8818 (docs/mapping/avatar.md).
 // Ba set status (bottom, top, icon) gộp thành AvatarBadge như shadcn; Avatar empty icon là AvatarFallback
 // không có chữ; Avatar profile photo là size 4xl, 5xl, 6xl.
 // Số đo theo size đặt bằng biến CSS trên gốc để phần con dùng chung:
@@ -161,12 +162,13 @@ const STATUS_DOT: Record<AvatarStatus, string> = {
   notification: "bg-utility-red-500",
 }
 
-const STATUS_LABEL: Record<AvatarStatus, string> = {
-  online: "Đang online",
+/** Tên đọc của chấm trạng thái. */
+const LABELS: Record<AvatarStatus, string> = {
+  online: "Online",
   offline: "Offline",
-  busy: "Bận",
-  away: "Vắng mặt",
-  notification: "Có thông báo mới",
+  busy: "Busy",
+  away: "Away",
+  notification: "New notification",
 }
 
 type AvatarBadgeProps = React.ComponentProps<"span"> & {
@@ -178,14 +180,15 @@ type AvatarBadgeProps = React.ComponentProps<"span"> & {
   color?: AvatarBadgeColor
   /**
    * Tên đọc cho trình đọc màn hình. Có label thì badge là role="img"; không có thì ẩn khỏi trình đọc.
-   * Với status, mặc định là tên trạng thái tiếng Việt; truyền "" để ẩn.
+   * Với status, mặc định là tên trạng thái ("Online", "Busy"); truyền "" để ẩn.
    */
   label?: string
 }
 
 function AvatarBadge({ className, status, position = "bottom", color = "blue", label, children, ...props }: AvatarBadgeProps) {
   const { shape } = React.useContext(AvatarContext)
-  const name = label ?? (status ? STATUS_LABEL[status] : undefined)
+  const labels = useLabels("avatar", LABELS)
+  const name = label ?? (status ? labels[status] : undefined)
   const a11y = name ? { role: "img", "aria-label": name } : { "aria-hidden": true as const }
   const isDot = status !== undefined
   return (

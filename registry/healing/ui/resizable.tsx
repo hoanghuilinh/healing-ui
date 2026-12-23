@@ -4,8 +4,8 @@ import * as React from "react"
 
 import { cn } from "@/registry/healing/lib/utils"
 
-// Resizable theo Figma Resizable handle 17018:4717 (docs/mapping/resizable.md, Claude tự duyệt theo CLAUDE.md
-// A13 ngày 17/12/2026). Tự dựng theo W3C APG Window splitter (không thêm thư viện): tay nắm role separator,
+// Resizable theo Figma Resizable handle 17018:4717 (docs/mapping/resizable.md).
+// Tự dựng theo W3C APG Window splitter (không thêm thư viện): tay nắm role separator,
 // aria-valuenow là phần trăm của vùng trước, phím mũi tên, Home, End, Enter; kéo chuột hoặc chạm.
 // Panel và Handle phải là con trực tiếp của ResizablePanelGroup (nhóm lấy thứ tự theo DOM).
 
@@ -29,7 +29,7 @@ const Ctx = React.createContext<GroupCtx | null>(null)
 
 function useGroup() {
   const ctx = React.useContext(Ctx)
-  if (!ctx) throw new Error("ResizablePanel, ResizableHandle phải nằm trong ResizablePanelGroup")
+  if (!ctx) throw new Error("ResizablePanel and ResizableHandle must be used inside <ResizablePanelGroup>.")
   return ctx
 }
 

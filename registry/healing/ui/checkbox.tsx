@@ -7,8 +7,8 @@ import { cva } from "class-variance-authority"
 
 import { cn } from "@/registry/healing/lib/utils"
 
-// Checkbox theo Figma Checkbox 1097:63652 và .Checkbox base 1097:63886 (docs/mapping/checkbox.md,
-// Linh duyệt trang so sánh 16 mục 14/12/2026). Chỉ là ô vuông: nhãn, mô tả, lỗi dùng Field ngang
+// Checkbox theo Figma Checkbox 1097:63652 và .Checkbox base 1097:63886 (docs/mapping/checkbox.md).
+// Chỉ là ô vuông: nhãn, mô tả, lỗi dùng Field ngang
 // (Figma text=true, controlPosition). Hành vi, ARIA của Base UI Checkbox (span role checkbox + input ẩn).
 
 const checkboxVariants = cva(

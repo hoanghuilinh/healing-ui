@@ -2,6 +2,7 @@
 
 import * as React from "react"
 
+import { useLabels, useLocale } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 import { TimeSlot, TimeSlotGroup } from "@/registry/healing/ui/time-slot"
 
@@ -45,10 +46,19 @@ const addDays = (d: Date, n: number) =>
 const dayKey = (d: Date) => d.toDateString()
 const slotKey = (d: Date) => String(d.getTime())
 
+const LABELS = {
+  morning: "Morning",
+  afternoon: "Afternoon",
+  evening: "Evening",
+  /** Tên đọc của ngày còn giờ trống trong dải tuần. */
+  withSlots: (date: string) => `${date}, slots available`,
+  empty: "No times available",
+}
+
 const PERIODS = [
-  { label: "Morning", from: 0, to: 12 },
-  { label: "Afternoon", from: 12, to: 17 },
-  { label: "Evening", from: 17, to: 24 },
+  { name: "morning", from: 0, to: 12 },
+  { name: "afternoon", from: 12, to: 17 },
+  { name: "evening", from: 17, to: 24 },
 ] as const
 
 function useWide() {
@@ -73,11 +83,13 @@ function TimeSlotPickerRoot({
   onDayChange,
   columns = 5,
   today: todayProp,
-  locale = "en-US",
+  locale: localeProp,
   weekStartsOn = 1,
   size = "xs",
   className,
 }: TimeSlotPickerProps) {
+  const labels = useLabels("time-slot-picker", LABELS)
+  const locale = useLocale(localeProp)
   const wide = useWide()
   const today = React.useMemo(
     () => startOfDay(todayProp ?? new Date()),
@@ -247,8 +259,9 @@ function TimeSlotPickerRoot({
                 )}
               />
               <span className="sr-only">
-                {fmt.full.format(d)}
-                {open ? ", slots available" : ""}
+                {open
+                  ? labels.withSlots(fmt.full.format(d))
+                  : fmt.full.format(d)}
               </span>
             </button>
           )
@@ -260,11 +273,11 @@ function TimeSlotPickerRoot({
             (s) => s.start.getHours() >= p.from && s.start.getHours() < p.to
           )
           return list.length
-            ? group(p.label, list, { type: "wrap", label: p.label })
+            ? group(p.name, list, { type: "wrap", label: labels[p.name] })
             : null
         })
       ) : (
-        <p className="text-sm text-tertiary">No times available</p>
+        <p className="text-sm text-tertiary">{labels.empty}</p>
       )}
     </div>
   )

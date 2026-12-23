@@ -28,16 +28,17 @@ import {
   ChartLegendList,
   ChartTooltipFrame,
   chartColor,
-  chartText,
+  useChartText,
   type ChartConfig,
   type ChartLegendItem,
   type ChartSwatch,
+  type ChartText,
   type ChartTextProps,
   type ChartTooltipRow,
 } from "@/registry/healing/ui/chart-base"
 
 // Khung chung của biểu đồ có trục X danh mục dựng bằng Recharts: area, line, bar, combo, histogram, waterfall, box plot,
-// candlestick (docs/mapping/chart.md, Claude tự duyệt theo A13 ngày 22/12/2026, tách tệp 23/12/2026).
+// candlestick (docs/mapping/chart.md).
 // Số đo Figma: vùng vẽ 240, lưới lùi 8 trên và dưới, trục X 22, trục Y 48 + 8; hẹp hơn 480 thì cao 200, trục X chỉ đầu và cuối.
 
 type Datum = Record<string, unknown>
@@ -433,7 +434,7 @@ type Comparison = {
 }
 const comparisonOf = (
   comparison: Comparison | undefined,
-  text: ReturnType<typeof chartText>
+  text: ChartText
 ): ExtraSeries | undefined =>
   comparison && {
     key: comparison.key,
@@ -504,7 +505,7 @@ function CartesianFrame({
   const figureProps = Object.fromEntries(
     Object.entries(chart).filter(([key]) => !OWN.has(key))
   )
-  const text = chartText(chart)
+  const text = useChartText(chart)
   const format = valueFormatter ?? text.number
   const columns = [...series.keys, ...(extra ? [extra.key] : [])]
   const items: readonly ChartLegendItem[] = legendItems ?? [
@@ -618,6 +619,7 @@ function DatumTooltip({
 /** Các lớp dùng chung của biểu đồ dọc: lưới, hai trục, tooltip (vẽ sau), đường mục tiêu, mốc sự kiện (vẽ trước). */
 function cartesianLayers({
   chart,
+  text,
   swatch,
   bars,
   ticks,
@@ -628,6 +630,8 @@ function cartesianLayers({
   tick,
 }: {
   chart: CartesianChartProps
+  /** Chữ và cách viết số của biểu đồ, lấy từ useChartText. */
+  text: ChartText
   swatch: (key: string) => ChartSwatch
   bars: boolean
   ticks: number[]
@@ -639,7 +643,6 @@ function cartesianLayers({
   /** Nhãn trục X riêng: nhận đủ mọi mốc rồi tự chọn mốc nào hiện. */
   tick?: React.ReactElement<SVGElement>
 }) {
-  const text = chartText(chart)
   const {
     index,
     config,

@@ -21,7 +21,7 @@ const PROPS = [
   ["invalid, disabled", "lỗi cả ô; khoá", "false"],
   ["trailing", "phần cuối ô: Inline select, Button utility", ""],
   ["placeholder", "chữ gợi ý khi chưa có thẻ", ""],
-  ["announce", "{ added, removed }: câu báo cho trình đọc", "Đã thêm X, Đã xoá X"],
+  ["announce", "{ added, removed }: câu báo cho trình đọc", "X added, X removed"],
 ] as const
 
 const CODE = `import { TagInput } from "@/components/ui/tag-input"
@@ -33,11 +33,11 @@ const CODE = `import { TagInput } from "@/components/ui/tag-input"
 
 const COMPOSITION = `TagInput
 ├── ô (inset-ring như Input)
-│   ├── ul thẻ (variant inner): li > Tag (nút xoá "Xoá X")
+│   ├── ul thẻ (variant inner): li > Tag (nút xoá "Remove X")
 │   ├── input (chữ gõ)
 │   └── trailing
 ├── ul thẻ (variant outer)
-└── vùng aria-live (Đã thêm X, Đã xoá X)`
+└── vùng aria-live (X added, X removed)`
 
 const COMPARE: readonly ComparisonItem[] = [
   ["tag-input", "gõ và thêm nhiều giá trị tự do (email, nhãn), kể cả dán danh sách."],
@@ -61,8 +61,8 @@ export default function TagInputPage() {
       composition={COMPOSITION}
       accessibility={
         <>
-          <li>Ô nhập là textbox nối với nhãn qua Field; các thẻ là danh sách (ul) có tên &quot;Các giá trị đã nhập&quot;.</li>
-          <li>Mỗi thẻ có nút xoá tên &quot;Xoá X&quot;; thẻ sai thêm &quot;giá trị không hợp lệ&quot; và icon cảnh báo.</li>
+          <li>Ô nhập là textbox nối với nhãn qua Field; các thẻ là danh sách (ul) có tên &quot;Added tags&quot;.</li>
+          <li>Mỗi thẻ có nút xoá tên &quot;Remove X&quot;; thẻ sai thêm &quot;invalid value&quot; và icon cảnh báo.</li>
           <li>Phím: Enter, dấu phẩy thêm; Backspace ở ô trống xoá thẻ cuối; ← ở đầu ô đi vào nút xoá của thẻ, ← → đi qua các thẻ, → ở thẻ cuối về ô.</li>
           <li>Thêm, xoá báo bằng aria-live polite. Lỗi: aria-invalid trên ô và dòng lỗi nêu số thẻ sai.</li>
         </>
@@ -110,7 +110,7 @@ export default function TagInputPage() {
       shadcnMap={TAG_INPUT_SHADCN_MAP}
       shadcnDiff={
         <>
-          <li>shadcn không có Tag input. Tên theo bảng mapping (Mantine TagsInput); Combobox multiple của shadcn dành cho chọn từ danh sách.</li>
+          <li>shadcn không có Tag input. Tên theo Mantine TagsInput; Combobox multiple của shadcn dành cho chọn từ danh sách.</li>
         </>
       }
       figmaDiff={

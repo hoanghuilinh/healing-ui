@@ -5,10 +5,13 @@ import { Autocomplete as AutocompletePrimitive } from "@base-ui/react/autocomple
 import { Dialog as DialogPrimitive } from "@base-ui/react/dialog"
 import { MagnifierIcon } from "@healing-icons/react"
 
+import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 
 // Bảng lệnh (Cmd+K) dựng trên Base UI Autocomplete ở chế độ inline (danh sách luôn hiện, không popup riêng):
 // ô nhập là combobox điều khiển listbox, mục đang trỏ qua aria-activedescendant. Không dùng thư viện cmdk.
+
+const LABELS = { results: "Results", dialog: "Commands" }
 
 // Root có hai overload (mục phẳng hoặc theo nhóm); gói thành một chữ ký để truyền items kiểu hợp.
 const AutocompleteRoot = AutocompletePrimitive.Root as <Item>(props: AutocompletePrimitive.Root.Props<Item>) => React.ReactElement
@@ -63,12 +66,13 @@ function CommandMenuInput({ className, shortcut, ...props }: CommandMenuInputPro
 
 /** Vùng danh sách cuộn được (cao tối đa 424 như Figma type users, hoặc 60% màn hình). Children là hàm (nhóm hoặc mục) => phần tử. */
 function CommandMenuList({ className, ...props }: AutocompletePrimitive.List.Props) {
+  const labels = useLabels("command-menu", LABELS)
   return (
     <AutocompletePrimitive.List
       data-slot="command-menu-list"
       // Danh sách cuộn được nhưng mục không nhận focus (focus ở ô tìm): tabIndex -1 để cuộn bằng chuột vẫn hợp lệ với axe.
       tabIndex={-1}
-      aria-label="Kết quả"
+      aria-label={labels.results}
       className={cn("flex max-h-[min(60dvh,26.5rem)] flex-col overflow-y-auto overscroll-contain scroll-py-md empty:hidden", className)}
       {...props}
     />
@@ -115,7 +119,7 @@ type CommandMenuItemProps = AutocompletePrimitive.Item.Props & {
   shortcut?: React.ReactNode
 }
 
-/** Một lệnh: cách mép 8, cách nhau 4 (Figma đệm 2 trên dưới); bo 8, đệm 8 và 10, Text sm Medium; mọi dòng cao 36 (Kbd 24 thu lề âm 2; Figma dòng có phím tắt cao 40, FB-78). Mục đang trỏ nền bg-primary-hover. Bấm hoặc Enter chạy onClick. */
+/** Một lệnh: cách mép 8, cách nhau 4 (Figma đệm 2 trên dưới); bo 8, đệm 8 và 10, Text sm Medium; mọi dòng cao 36 (Kbd 24 thu lề âm 2; Figma dòng có phím tắt cao 40). Mục đang trỏ nền bg-primary-hover. Bấm hoặc Enter chạy onClick. */
 function CommandMenuItem({ className, icon, description, stacked, shortcut, children, ...props }: CommandMenuItemProps) {
   return (
     <AutocompletePrimitive.Item
@@ -175,7 +179,7 @@ function CommandMenuFooter({ className, ...props }: React.ComponentProps<"div">)
 
 type CommandMenuDialogProps = Omit<DialogPrimitive.Root.Props, "children"> & {
   children?: React.ReactNode
-  /** Tên hộp thoại cho trình đọc màn hình (Figma: Commands). */
+  /** Tên hộp thoại cho trình đọc màn hình (Figma: Commands). Mặc định "Commands". */
   label?: string
   /** Nút mở (render của Dialog.Trigger), ví dụ <Button>. */
   trigger?: React.ReactElement
@@ -186,7 +190,8 @@ type CommandMenuDialogProps = Omit<DialogPrimitive.Root.Props, "children"> & {
  * Bảng lệnh trong hộp thoại: lớp phủ như Dialog, bảng rộng 640 cách đỉnh 15% màn hình. Esc đóng và trả focus về
  * chỗ mở. Phím tắt mở bảng (⌘K, Ctrl K) do trang tự bắt: xem ví dụ trong docs.
  */
-function CommandMenuDialog({ label = "Bảng lệnh", trigger, className, children, ...props }: CommandMenuDialogProps) {
+function CommandMenuDialog({ label, trigger, className, children, ...props }: CommandMenuDialogProps) {
+  const labels = useLabels("command-menu", LABELS)
   return (
     <DialogPrimitive.Root {...props}>
       {trigger && <DialogPrimitive.Trigger render={trigger} />}
@@ -198,7 +203,7 @@ function CommandMenuDialog({ label = "Bảng lệnh", trigger, className, childr
         <DialogPrimitive.Viewport className="fixed inset-0 z-50 flex items-start justify-center px-xl pt-[15dvh]">
           <DialogPrimitive.Popup
             data-slot="command-menu-dialog"
-            aria-label={label}
+            aria-label={label ?? labels.dialog}
             className={cn(
               "w-full max-w-160 rounded-xl shadow-xl outline-none",
               "transition-[opacity,scale] duration-150 motion-reduce:transition-none data-starting-style:scale-95 data-starting-style:opacity-0 data-ending-style:scale-95 data-ending-style:opacity-0",

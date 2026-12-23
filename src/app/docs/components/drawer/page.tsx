@@ -44,8 +44,8 @@ const PROPS_PARTS = [
   ["DrawerFooter", "layout stretch (nút chia đều, mặc định) · end (canh phải)", "stretch"],
   ["DrawerFooterLeading", "phần trái chân: Checkbox, Switch, chấm bước, Link, icon và chữ gợi ý (dùng với layout end)", ""],
   ["DrawerPanel", "Figma type=inline: aside trong trang, không lớp phủ; size, side right · left, onClose, closeLabel", "md, right"],
-  ["DrawerClose", "không children: nút X; render={<Button />}: nút Huỷ", ""],
-  ["DrawerActionGroup", "type action-sheet: thẻ bg-secondary bo 16; title (tên hộp thoại), description; menu, phím mũi tên chuyển mục", ""],
+  ["DrawerClose", "không children: nút X (accessibleLabel là tên đọc); render={<Button />}: nút Huỷ", ""],
+  ["DrawerActionGroup", "type action-sheet: thẻ bg-secondary bo 16; title (tên hộp thoại; không có thì đặt aria-label), description; menu, phím mũi tên chuyển mục", ""],
   ["DrawerActionItem", "một hành động (menuitem), bấm là đóng; tone default · danger", "default"],
   ["DrawerCancel", "nút Huỷ tách rời: Button xl secondary rộng hết", "Cancel"],
 ] as const
@@ -203,7 +203,7 @@ export default function DrawerPage() {
           <li>Drawer header showBack, showNumber, showButton, type left-icon là prop onBack, DrawerTitle badge, actions, icon (không phải variant).</li>
           <li>Drawer footer checkbox, toggle, stepper, link-button, information là DrawerFooterLeading với nội dung tuỳ ý (layout end).</li>
           <li>type inline là DrawerPanel riêng: khác vai trò ARIA (aside trong trang, không phải dialog).</li>
-          <li>Bottom sheet, Action sheet (set mobile riêng) là type sheet, action-sheet của Drawer (bảng mapping mục Trùng). Bottom sheet showProgress, showSearch, showTabs: đặt Progress, Search bar, Segmented control vào DrawerBody; header type centered, featured, large-title, media chưa làm.</li>
+          <li>Bottom sheet, Action sheet (set mobile riêng) là type sheet, action-sheet của Drawer. Bottom sheet showProgress, showSearch, showTabs: đặt Progress, Search bar, Segmented control vào DrawerBody; header type centered, featured, large-title, media chưa làm.</li>
         </>
       }
     />

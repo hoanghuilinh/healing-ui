@@ -3,11 +3,14 @@
 import * as React from "react"
 import { Meter as MeterPrimitive } from "@base-ui/react/meter"
 
+import { useLabels, useLocale } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 
 // Figma: Meter (17072:2931), đồng hồ bán nguyệt có vùng ngưỡng. type zones · single; size xs · md · xl;
-// showTarget, showMarker, showZoneLabels. Bảng ánh xạ: docs/mapping/meter.md, Claude tự duyệt theo A13.
+// showTarget, showMarker, showZoneLabels. Bảng ánh xạ: docs/mapping/meter.md.
 // Base UI Meter cho role="meter" và aria-value*; cung vẽ bằng SVG (Figma ghi "SVG arc").
+
+const LABELS = { poor: "Poor", fair: "Fair", good: "Good" }
 
 type MeterSize = "xs" | "md" | "xl"
 type MeterType = "zones" | "single"
@@ -53,24 +56,18 @@ const TONE: Record<MeterTone, string> = {
   gray: "stroke-(--color-fg-quaternary)",
 }
 
-const DEFAULT_ZONES: readonly MeterZone[] = [
-  { to: 40, tone: "error", label: "Kém" },
-  { to: 70, tone: "warning", label: "Trung bình" },
-  { to: 100, tone: "success", label: "Tốt" },
-]
-
 const GAP = 4 // khe giữa các vùng (px theo đường giữa nét)
 
-type MeterProps = Omit<MeterPrimitive.Root.Props, "children"> & {
+type MeterProps = Omit<MeterPrimitive.Root.Props, "children" | "locale"> & {
   /** Tên chỉ số (Figma label), hiện trên giá trị; cũng là tên đọc. */
   label: React.ReactNode
-  /** Chữ giá trị thay cho số tự định dạng (Figma value), ví dụ "720 điểm". */
+  /** Chữ giá trị thay cho số tự định dạng (Figma value), ví dụ "720 points". */
   valueText?: string
   /** zones: các vùng ngưỡng nhiều màu (mặc định) · single: một màu chart-1 trên rãnh bg-tertiary. */
   type?: MeterType
   /** xs 160 · md 240 · xl 320. Mặc định xs. */
   size?: MeterSize
-  /** Các vùng của type zones. Mặc định Kém 0 đến 40, Trung bình 40 đến 70, Tốt 70 đến 100. */
+  /** Các vùng của type zones. Mặc định Poor 0 đến 40, Fair 40 đến 70, Good 70 đến 100. */
   zones?: readonly MeterZone[]
   /** Vạch mục tiêu (Figma showTarget), cùng thang với value. */
   target?: number
@@ -78,6 +75,8 @@ type MeterProps = Omit<MeterPrimitive.Root.Props, "children"> & {
   showMarker?: boolean
   /** Tên vùng quanh cung (zones) hoặc nhãn min, max ở hai đầu (single). Mặc định true. */
   showZoneLabels?: boolean
+  /** Cách viết số. Mặc định theo LabelsProvider, không có thì "en-US". */
+  locale?: string
 }
 
 /** Đồng hồ đo một giá trị so với vùng ngưỡng hoặc mục tiêu (role="meter"). Không dùng cho tiến độ: dùng Progress. */
@@ -86,7 +85,7 @@ function Meter({
   valueText,
   type = "zones",
   size = "xs",
-  zones = DEFAULT_ZONES,
+  zones: zonesProp,
   target,
   showMarker = true,
   showZoneLabels = true,
@@ -94,10 +93,18 @@ function Meter({
   min = 0,
   max = 100,
   format,
+  locale: localeProp,
   className,
   getAriaValueText,
   ...props
 }: MeterProps) {
+  const labels = useLabels("meter", LABELS)
+  const locale = useLocale(localeProp)
+  const zones: readonly MeterZone[] = zonesProp ?? [
+    { to: 40, tone: "error", label: labels.poor },
+    { to: 70, tone: "warning", label: labels.fair },
+    { to: 100, tone: "success", label: labels.good },
+  ]
   const g = GEO[size]
   const cx = g.w / 2
   const cy = g.h - g.sw / 2
@@ -106,7 +113,12 @@ function Meter({
   // Góc: min ở bên trái (180°), max ở bên phải (0°).
   const point = (f: number, radius: number) => {
     const a = Math.PI * (1 - f)
-    return [cx + radius * Math.cos(a), cy - radius * Math.sin(a)] as const
+    // Làm tròn: Math.cos, Math.sin của máy chủ và trình duyệt lệch nhau ở số lẻ cuối, React báo HTML không khớp.
+    const round = (n: number) => Math.round(n * 100) / 100
+    return [
+      round(cx + radius * Math.cos(a)),
+      round(cy - radius * Math.sin(a)),
+    ] as const
   }
   const arc = (f0: number, f1: number) => {
     const [x0, y0] = point(f0, g.r)
@@ -141,8 +153,8 @@ function Meter({
   // Nhãn hai đầu (single): theo format nếu có, không thì phần trăm như giá trị mặc định của Base UI.
   const scale = (n: number) =>
     format
-      ? new Intl.NumberFormat(undefined, format).format(n)
-      : new Intl.NumberFormat(undefined, { style: "percent" }).format(frac(n))
+      ? new Intl.NumberFormat(locale, format).format(n)
+      : new Intl.NumberFormat(locale, { style: "percent" }).format(frac(n))
 
   return (
     <MeterPrimitive.Root
@@ -153,6 +165,7 @@ function Meter({
       min={min}
       max={max}
       format={format}
+      locale={locale}
       getAriaValueText={
         getAriaValueText ??
         ((formatted) => {

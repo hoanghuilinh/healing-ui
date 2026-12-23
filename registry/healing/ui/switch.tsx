@@ -6,8 +6,8 @@ import { cva } from "class-variance-authority"
 
 import { cn } from "@/registry/healing/lib/utils"
 
-// Switch theo Figma Switch 1102:4208 và .Switch base 122:3294 (docs/mapping/switch.md, Claude tự duyệt theo
-// CLAUDE.md A13 ngày 16/12/2026). Chỉ là công tắc: nhãn, mô tả, lỗi dùng Field ngang như Checkbox
+// Switch theo Figma Switch 1102:4208 và .Switch base 122:3294 (docs/mapping/switch.md).
+// Chỉ là công tắc: nhãn, mô tả, lỗi dùng Field ngang như Checkbox
 // (Figma text=true, controlPosition). Hành vi, ARIA của Base UI Switch (role switch, aria-checked, input ẩn).
 // Figma type default · ultra · glossy là prop variant (type trùng thuộc tính type của thẻ button).
 
@@ -36,7 +36,7 @@ const switchVariants = cva(
   {
     variants: {
       variant: {
-        // Viền rãnh border-primary (dưới 3:1 khi tắt, Linh quyết 08/11/2026).
+        // Viền rãnh border-primary: dưới 3:1 khi tắt, chọn hình nhẹ như Figma; cần chặt hơn thì dùng ultra.
         default: "inset-ring inset-ring-(--color-border-primary) hover:inset-ring-(--color-border-primary-hover)",
         // AA nghiêm hơn: viền border-control và ký hiệu I/O trong rãnh.
         ultra: "inset-ring inset-ring-(--color-border-control) hover:inset-ring-(--color-border-control-hover)",

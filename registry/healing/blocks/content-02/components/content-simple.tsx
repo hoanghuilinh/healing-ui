@@ -10,7 +10,7 @@ import { Avatar, AvatarFallback } from "@/registry/healing/ui/avatar"
 // - simple-04: chỉ hai cột đoạn văn.
 // - simple-05: trích dẫn căn giữa rộng 672 (Content item quote-center xl): câu Display xs Medium (mobile 20), ảnh đại diện, tên, vai trò.
 // Dưới desktop hai cột nối liền thành một dòng chữ (Figma mobile gộp hai đoạn văn vào một khối; riêng simple-02 Figma mobile bỏ
-// đoạn trái, code giữ đủ nội dung, FB-128).
+// đoạn trái, code giữ đủ nội dung).
 
 export type ContentSimpleType =
   "simple-02" | "simple-03" | "simple-04" | "simple-05"

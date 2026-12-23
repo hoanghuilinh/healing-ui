@@ -9,14 +9,14 @@ import {
 import { ComparisonList } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
-import { chartCompare, LABEL_ROW, TEXT_ROWS } from "@/lib/chart-docs"
+import { chartCompare, LABEL_ROW, SERVER_TEXT_ROWS } from "@/lib/chart-docs"
 
 export const metadata: Metadata = { title: "Heatmap" }
 
 const PROPS = [
   LABEL_ROW,
   ["valueLabel", "tên của con số trong tooltip và bảng", "labels.value"],
-  ...TEXT_ROWS,
+  ...SERVER_TEXT_ROWS,
   ["domain", "khoảng [thấp, cao] của thang màu", "0 đến số lớn nhất"],
   [
     "showLegend",

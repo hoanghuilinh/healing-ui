@@ -18,7 +18,7 @@ import {
 } from "@/registry/healing/ui/chart-base"
 
 // Chart: khung chung của biểu đồ Recharts, theo API shadcn Chart (Recharts 3) và Figma Chart legend 17046:2652,
-// Legend item 17045:2553, Chart marker 8100:193259 (docs/mapping/chart.md, Claude tự duyệt theo A13 ngày 22/12/2026).
+// Legend item 17045:2553, Chart marker 8100:193259 (docs/mapping/chart.md).
 // Khác shadcn: màu mặc định chart-1 đến chart-8 theo thứ tự config; màu đặt bằng biến CSS trên khung, không chèn thẻ <style>;
 // thêm ChartLegendList (chú thích HTML, bấm được) và ChartDataTable (bảng dữ liệu cho trình đọc màn hình), nằm ở chart-base.
 
@@ -26,7 +26,8 @@ const ChartContext = React.createContext<{ config: ChartConfig } | null>(null)
 
 function useChart() {
   const context = React.useContext(ChartContext)
-  if (!context) throw new Error("useChart phải nằm trong <ChartContainer>")
+  if (!context)
+    throw new Error("useChart must be used inside <ChartContainer>.")
   return context
 }
 

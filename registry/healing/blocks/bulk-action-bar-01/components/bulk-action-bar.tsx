@@ -30,7 +30,7 @@ import {
 // đáy vùng nội dung (Toolbar variant floating, bo 16, đệm 8, các phần cách 8, cao 48 như Figma).
 // Thanh: ô "đã chọn" (Badge đếm, chữ, dấu x; bấm để bỏ chọn), vạch chia, các nút có icon trước (Download, Share, Move, Archive,
 // Delete). Nút dùng ToolbarButton (tertiary, đi bằng phím mũi tên theo APG Toolbar) thay Button secondary của Figma, như đã chốt ở
-// trang Toolbar (CS-101). Tên nút nói rõ số lượng (Delete 3 files). Số mục đã chọn đọc qua vùng aria-live; thanh hiện ra không
+// trang Toolbar. Tên nút nói rõ số lượng (Delete 3 files). Số mục đã chọn đọc qua vùng aria-live; thanh hiện ra không
 // cướp focus; Esc trong bảng hoặc thanh bỏ chọn.
 
 type FileRow = { id: string; name: string; size: string; updated: string }

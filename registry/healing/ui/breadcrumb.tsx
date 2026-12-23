@@ -5,13 +5,16 @@ import { mergeProps } from "@base-ui/react/merge-props"
 import { useRender } from "@base-ui/react/use-render"
 import { ChevronExpandYIcon, ChevronLeftIcon, ChevronRightIcon, DotsIcon } from "@healing-icons/react"
 
+import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 
 // Breadcrumb theo Figma Breadcrumb 18272:392 (type text · text-with-line · button · account-dropdowns, breakpoint) và
 // Breadcrumb item 18272:898 (type, kind page · ellipsis, separator chevron · slash · none), .Breadcrumb button base
-// (current, icon, state). docs/mapping/breadcrumb.md, Claude tự duyệt theo CLAUDE.md A13 ngày 17/12/2026.
+// (current, icon, state). docs/mapping/breadcrumb.md.
 // Khung shadcn: Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbPage, BreadcrumbSeparator,
 // BreadcrumbEllipsis. Thêm BreadcrumbBack (Figma breakpoint=mobile: một liên kết về trang cha).
+
+const LABELS = { nav: "Breadcrumb", more: "Show hidden pages" }
 
 type BreadcrumbType = "text" | "text-with-line" | "button"
 type BreadcrumbSeparatorKind = "chevron" | "slash"
@@ -30,11 +33,12 @@ type BreadcrumbProps = React.ComponentProps<"nav"> & {
 
 /** Đường dẫn phân cấp: nav có tên "Breadcrumb". Trang nằm sâu từ 3 cấp; trên mobile dùng BreadcrumbBack. */
 function Breadcrumb({ type = "text", separator = "chevron", className, ...props }: BreadcrumbProps) {
+  const labels = useLabels("breadcrumb", LABELS)
   const ctx = React.useMemo(() => ({ type, separator }), [type, separator])
   return (
     <BreadcrumbContext.Provider value={ctx}>
       <nav
-        aria-label="Breadcrumb"
+        aria-label={labels.nav}
         data-slot="breadcrumb"
         data-type={type}
         className={cn(type === "text-with-line" &&
@@ -137,7 +141,7 @@ function BreadcrumbSeparator({ kind, children, className, ...props }: Breadcrumb
 }
 
 type BreadcrumbEllipsisProps = React.ComponentProps<"button"> & {
-  /** Tên đọc của nút. */
+  /** Tên đọc của nút. Mặc định "Show hidden pages". */
   label?: string
 }
 
@@ -145,13 +149,14 @@ type BreadcrumbEllipsisProps = React.ComponentProps<"button"> & {
  * Các cấp giữa bị ẩn khi đường dẫn dài hơn 5 cấp (giữ mục đầu và 2 mục cuối). Là nút: gắn vào MenuTrigger để mở Menu các cấp ẩn.
  * Cỡ 20 (text) hoặc 28 (button), icon dots 16.
  */
-function BreadcrumbEllipsis({ label = "Show hidden pages", className, ...props }: BreadcrumbEllipsisProps) {
+function BreadcrumbEllipsis({ label, className, ...props }: BreadcrumbEllipsisProps) {
+  const labels = useLabels("breadcrumb", LABELS)
   const { type } = React.useContext(BreadcrumbContext)
   return (
     <button
       type="button"
       data-slot="breadcrumb-ellipsis"
-      aria-label={label}
+      aria-label={label ?? labels.more}
       className={cn(
         "relative inline-flex shrink-0 cursor-pointer items-center justify-center rounded-sm text-fg-quaternary outline-none",
         "hover:bg-primary-hover hover:text-fg-quaternary-hover focus-visible:shadow-focus-ring data-popup-open:bg-primary-hover",

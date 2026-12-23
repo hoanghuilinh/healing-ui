@@ -45,6 +45,18 @@ const CASES: Case[] = [
     expect: ["_selftest.tsx:1  [Breakpoint sm:, md:, lg:, xl: không tồn tại (dùng tablet:, desktop:)]"],
   },
   {
+    name: "grep-rules: ghi chú nội bộ trong mã phát hành (tên người trong nội dung mẫu không tính)",
+    file: "registry/healing/ui/dot.tsx",
+    prepend: '// Viền đậm hơn (FB-12, Linh duyệt).\nexport const _selftest = "Hoàng Linh duyệt đơn"\n',
+    expect: ["registry/healing/ui/dot.tsx:1  [Ghi chú nội bộ (chuyển sang docs/mapping)]"],
+  },
+  {
+    name: "docs-props: prop và giá trị mới chưa có trong bảng API",
+    file: "registry/healing/ui/dot.tsx",
+    prepend: 'export type { _SelftestProps }\ntype _SelftestProps = {\n  /** Thử. */\n  _selftest?: "_mot" | "_hai"\n}\n',
+    expect: ['bảng API thiếu prop "_selftest" (_SelftestProps', "bảng API thiếu giá trị của _selftest: _mot, _hai"],
+  },
+  {
     name: "registry-files: file phát hành chưa có trong registry.json",
     file: "registry/healing/lib/_selftest.ts",
     content: "export {}\n",
@@ -55,6 +67,24 @@ const CASES: Case[] = [
     file: "registry/healing/ui/button.tsx",
     prepend: 'import "_selftest-pkg"\n',
     expect: ['registry.json button  [registry-deps]  thiếu "dependencies": _selftest-pkg'],
+  },
+  {
+    name: "registry-deps: file import mục khác chưa khai báo trong registryDependencies",
+    file: "registry/healing/ui/dot.tsx",
+    prepend: 'import "@/registry/healing/ui/kbd"\n',
+    expect: ['registry.json dot  [registry-deps]  thiếu "registryDependencies": kbd'],
+  },
+  {
+    name: "labels: chữ tiếng Việt trong component",
+    file: "registry/healing/ui/dot.tsx",
+    prepend: 'export const _selftest = "Đang tải"\n',
+    expect: ['registry/healing/ui/dot.tsx:1  [labels]  chữ tiếng Việt trong component: "Đang tải"'],
+  },
+  {
+    name: "labels: nhóm chữ sai tên file, bộ chữ thiếu khoá",
+    file: "registry/healing/ui/dot.tsx",
+    prepend: 'const LABELS = { _selftest: "x" }\nexport const _t = () => useLabels("dots", LABELS)\n',
+    expect: ['nhóm chữ "dots" phải trùng tên file: "dot"', "labels-vi.ts  [labels]  thiếu dot._selftest", "labels-ja.ts  [labels]  thiếu dot._selftest"],
   },
   {
     name: "registry-names: hai block có file trùng tên khác nội dung",

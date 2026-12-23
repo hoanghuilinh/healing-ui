@@ -3,6 +3,7 @@
 import * as React from "react"
 import { ClockIcon } from "@healing-icons/react"
 
+import { useLabels, useLocale } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 
 // Figma Day planner 19064:3355 (breakpoint desktop 448, mobile 361), .Schedule event card, .Schedule hour label,
@@ -10,6 +11,15 @@ import { cn } from "@/registry/healing/lib/utils"
 // Thẻ đặt theo giờ bắt đầu, 64 px mỗi giờ (Figma). Thẻ cao theo nội dung: khi hai thẻ gần giờ nhau, thẻ sau tự đẩy xuống
 // cách thẻ trước 8 để không chồng (đo sau khi vẽ, cập nhật khi đổi cỡ).
 // Bố cục thẻ theo bề ngang thẻ (container query): từ 320 giờ nằm cùng hàng người tham dự, hẹp hơn thì xuống dòng.
+
+const LABELS = {
+  week: "Week",
+  /** Tên đọc của ngày có sự kiện. */
+  withEvents: (date: string) => `${date}, has events`,
+  currentTime: (time: string) => `Current time, ${time}`,
+  empty: "No events",
+  list: (date: string) => `Events on ${date}`,
+}
 
 type PlannerColor =
   | "gray"
@@ -105,10 +115,12 @@ function DayPlannerRoot({
   endHour,
   today: todayProp,
   now: nowProp,
-  locale = "en-US",
+  locale: localeProp,
   weekStartsOn = 1,
   className,
 }: DayPlannerProps) {
+  const labels = useLabels("day-planner", LABELS)
+  const locale = useLocale(localeProp)
   const today = React.useMemo(
     () => startOfDay(todayProp ?? new Date()),
     [todayProp]
@@ -199,14 +211,14 @@ function DayPlannerRoot({
     >
       <div className="flex h-8 items-center">
         {title ?? (
-          <h2 className="text-md font-semibold text-primary">
+          <h2 className="text-md font-semibold text-primary first-letter:uppercase">
             {fmt.month.format(date)}
           </h2>
         )}
       </div>
       <div
         role="group"
-        aria-label="Week"
+        aria-label={labels.week}
         className="grid grid-cols-7 pb-md shadow-[inset_0_-1px_0_var(--color-border-secondary)]"
       >
         {week.map((d, i) => {
@@ -246,8 +258,9 @@ function DayPlannerRoot({
                 )}
               />
               <span className="sr-only">
-                {fmt.full.format(d)}
-                {has ? ", has events" : ""}
+                {has
+                  ? labels.withEvents(fmt.full.format(d))
+                  : fmt.full.format(d)}
               </span>
             </button>
           )
@@ -271,15 +284,17 @@ function DayPlannerRoot({
         <div className="relative min-w-0 flex-1">
           {currentHour !== undefined ? (
             <p className="sr-only">
-              Current time, {fmt.hour.format(new Date(2000, 0, 1, currentHour))}
+              {labels.currentTime(
+                fmt.hour.format(new Date(2000, 0, 1, currentHour))
+              )}
             </p>
           ) : null}
           {list.length ? null : (
-            <p className="pt-xs text-sm text-tertiary">No events</p>
+            <p className="pt-xs text-sm text-tertiary">{labels.empty}</p>
           )}
           <ol
             ref={listRef}
-            aria-label={`Events on ${fmt.full.format(date)}`}
+            aria-label={labels.list(fmt.full.format(date))}
             className="relative"
           >
             {list.map((e) => (
@@ -342,7 +357,9 @@ function DayPlannerRoot({
 // "Hôm nay" đọc giờ máy, Next (Cache Components) không cho đọc khi dựng trang tĩnh nếu không có Suspense: bọc sẵn ở đây.
 function DayPlanner(props: DayPlannerProps) {
   return (
-    <React.Suspense fallback={<div aria-hidden="true" className={"min-h-98 w-full"} />}>
+    <React.Suspense
+      fallback={<div aria-hidden="true" className={"min-h-98 w-full"} />}
+    >
       <DayPlannerRoot {...props} />
     </React.Suspense>
   )

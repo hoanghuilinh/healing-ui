@@ -2,7 +2,7 @@ import * as React from "react"
 
 import { cn } from "@/registry/healing/lib/utils"
 
-// File type icon theo Figma 4916:411695 (docs/mapping/file-type-icon.md, Claude tự duyệt theo CLAUDE.md A13 ngày 22/12/2026).
+// File type icon theo Figma 4916:411695 (docs/mapping/file-type-icon.md).
 // Một component vẽ bằng SVG và chữ thay cho 60 hình: đuôi tệp quyết nhãn và màu.
 // A11y (Figma): đứng cạnh tên tệp thì là hình trang trí (mặc định aria-hidden); đứng một mình thì truyền aria-label.
 

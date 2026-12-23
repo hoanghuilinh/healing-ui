@@ -14,7 +14,7 @@ import { Badge } from "@/registry/healing/ui/badge"
 import { Button } from "@/registry/healing/ui/button"
 import { Card, CardDescription, CardTitle } from "@/registry/healing/ui/card"
 import {
-  chartText,
+  useChartText,
   type ChartTextProps,
 } from "@/registry/healing/ui/chart-base"
 import {
@@ -28,7 +28,7 @@ import {
 import { FeaturedIcon } from "@/registry/healing/ui/featured-icon"
 import { Skeleton } from "@/registry/healing/ui/skeleton"
 
-// Chart card theo Figma 17062:3959 (docs/mapping/chart.md, Claude tự duyệt theo A13 ngày 22/12/2026).
+// Chart card theo Figma 17062:3959 (docs/mapping/chart.md).
 // Khung thẻ cho một biểu đồ: tiêu đề, chọn kỳ, menu, số KPI, vùng nội dung cùng chiều cao ở mọi state.
 
 type ChartCardState = "default" | "loading" | "empty" | "error" | "no-results"
@@ -111,7 +111,7 @@ function ChartCard({
 }: ChartCardProps) {
   const id = React.useId()
   const contentRef = React.useRef<HTMLDivElement>(null)
-  const names = chartText({ labels }).labels
+  const names = useChartText({ labels }).labels
   const good = delta?.positive ?? delta?.direction === "up"
   const DeltaIcon = delta?.direction === "down" ? ArrowDownIcon : ArrowUpIcon
   const info =

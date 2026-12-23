@@ -1,10 +1,12 @@
 import * as React from "react"
 
+import { LabelText, useLabels, useLocale } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 
-// Phần chung của mọi biểu đồ: màu, chú thích, khung tooltip, bảng số liệu, mốc trục, chữ và cách viết số (docs/mapping/chart.md, Claude tự
-// duyệt theo A13 ngày 23/12/2026). Không cần Recharts, không có hook và không có "use client": biểu đồ dựng bằng HTML,
-// SVG lấy thẳng từ đây nên vẽ được trong Server Component. chart.tsx xuất lại đủ các tên này cho biểu đồ Recharts.
+// Phần chung của mọi biểu đồ: màu, chú thích, khung tooltip, bảng số liệu, mốc trục, chữ và cách viết số (docs/mapping/chart.md).
+// Không cần Recharts và không có "use client": biểu đồ dựng bằng HTML, SVG lấy thẳng từ đây
+// nên vẽ được trong Server Component (useChartText là hook duy nhất, chỉ gọi trong biểu đồ chạy ở trình duyệt).
+// chart.tsx xuất lại đủ các tên này cho biểu đồ Recharts.
 
 /** Mỗi khoá là một chuỗi dữ liệu. Thứ tự khoá quyết định màu mặc định, nên giữ nguyên khi lọc bớt chuỗi. */
 type ChartConfig = Record<
@@ -161,7 +163,7 @@ const CHART_LABELS = {
 type ChartLabels = Record<keyof typeof CHART_LABELS, string>
 
 type ChartTextProps = {
-  /** Ngôn ngữ của số, phần trăm, ngày có sẵn. Mặc định en-US. */
+  /** Ngôn ngữ của số, phần trăm, ngày có sẵn. Mặc định theo LabelsProvider (biểu đồ chạy ở trình duyệt), không có thì en-US. */
   locale?: string
   /** Đổi chữ có sẵn (tiếng Anh) ở chú thích, tooltip và bảng. Một bộ dùng chung được cho mọi biểu đồ. */
   labels?: Partial<ChartLabels>
@@ -183,6 +185,16 @@ function chartText({ locale = "en-US", labels }: ChartTextProps) {
         maximumFractionDigits: digits,
       }),
   }
+}
+
+type ChartText = ReturnType<typeof chartText>
+
+/** Như chartText cho biểu đồ "use client": locale, chữ không truyền thì lấy từ LabelsProvider (nhóm "chart"). */
+function useChartText({ locale, labels }: ChartTextProps) {
+  return chartText({
+    locale: useLocale(locale),
+    labels: useLabels("chart", CHART_LABELS, labels),
+  })
 }
 
 /** Số có dấu: +1,800 và −1,500 (dấu trừ U+2212 rộng bằng dấu cộng). */
@@ -419,8 +431,16 @@ function ChartLegendList({
 /** Chú thích của thang màu: Less, các bậc màu, More. Trang trí, số liệu nằm ở bảng và tooltip. */
 function ChartScaleLegend({
   colors = CHART_SEQUENTIAL,
-  low = "Less",
-  high = "More",
+  low = (
+    <LabelText component="chart" name="less">
+      {CHART_LABELS.less}
+    </LabelText>
+  ),
+  high = (
+    <LabelText component="chart" name="more">
+      {CHART_LABELS.more}
+    </LabelText>
+  ),
   noData,
   className,
   ...props
@@ -525,6 +545,7 @@ export {
   chartSigned,
   chartText,
   niceAxis,
+  useChartText,
 }
 export type {
   ChartConfig,
@@ -533,6 +554,7 @@ export type {
   ChartLegendItem,
   ChartLegendListProps,
   ChartSwatch,
+  ChartText,
   ChartTextProps,
   ChartTooltipFrameProps,
   ChartTooltipRow,

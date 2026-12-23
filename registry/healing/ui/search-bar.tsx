@@ -4,10 +4,19 @@ import * as React from "react"
 import { ArrowLeftIcon, MagnifierIcon, MicrophoneIcon } from "@healing-icons/react"
 import { CircleXmarkIcon } from "@healing-icons/react/fill"
 
+import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 
 // Figma Search bar (16521:36047). Bảng ánh xạ: docs/mapping/search-bar.md.
 // Ô tìm kiếm đầu màn hình mobile: iOS (cao 36, bo 10, nút chữ Cancel khi đang gõ) và Android (cao 56, bo tròn, mũi tên quay lại khi đang gõ).
+
+const LABELS = {
+  search: "Search",
+  cancel: "Cancel",
+  back: "Back",
+  clear: "Clear search",
+  voice: "Voice input",
+}
 
 type SearchBarPlatform = "ios" | "android"
 
@@ -51,11 +60,11 @@ function SearchBar({
   onValueChange,
   onCancel,
   onVoiceInput,
-  placeholder = "Search",
-  cancelLabel = "Cancel",
-  backLabel = "Back",
-  clearLabel = "Clear search",
-  voiceLabel = "Voice input",
+  placeholder: placeholderProp,
+  cancelLabel,
+  backLabel,
+  clearLabel,
+  voiceLabel,
   searchLabel,
   className,
   inputClassName,
@@ -66,6 +75,8 @@ function SearchBar({
   onKeyDown,
   ...props
 }: SearchBarProps) {
+  const labels = useLabels("search-bar", LABELS)
+  const placeholder = placeholderProp ?? labels.search
   const [inner, setInner] = React.useState(defaultValue)
   const value = valueProp ?? inner
   const [innerActive, setInnerActive] = React.useState(false)
@@ -103,7 +114,7 @@ function SearchBar({
     >
       <div data-slot="search-bar-field" className={cn("flex min-w-0 flex-1 items-center bg-tertiary text-fg-quaternary", FIELD[platform])}>
         {platform === "android" && active ? (
-          <button type="button" aria-label={backLabel} className={cn(ICON_BUTTON, "text-fg-secondary")} onClick={cancel}>
+          <button type="button" aria-label={backLabel ?? labels.back} className={cn(ICON_BUTTON, "text-fg-secondary")} onClick={cancel}>
             <ArrowLeftIcon data-slot="search-bar-icon" aria-hidden />
           </button>
         ) : (
@@ -140,7 +151,7 @@ function SearchBar({
           value ? (
             <button
               type="button"
-              aria-label={clearLabel}
+              aria-label={clearLabel ?? labels.clear}
               className={cn(ICON_BUTTON, platform === "ios" ? "[&_svg]:size-4!" : "[&_svg]:size-5!")}
               onMouseDown={(e) => e.preventDefault()}
               onClick={() => {
@@ -152,7 +163,7 @@ function SearchBar({
             </button>
           ) : null
         ) : onVoiceInput ? (
-          <button type="button" aria-label={voiceLabel} className={ICON_BUTTON} onClick={onVoiceInput}>
+          <button type="button" aria-label={voiceLabel ?? labels.voice} className={ICON_BUTTON} onClick={onVoiceInput}>
             <MicrophoneIcon data-slot="search-bar-icon" aria-hidden />
           </button>
         ) : null}
@@ -164,7 +175,7 @@ function SearchBar({
           className="shrink-0 cursor-pointer rounded-xs text-md font-medium text-brand-secondary outline-none hover:text-brand-secondary-hover focus-visible:shadow-focus-ring"
           onClick={cancel}
         >
-          {cancelLabel}
+          {cancelLabel ?? labels.cancel}
         </button>
       ) : null}
     </div>

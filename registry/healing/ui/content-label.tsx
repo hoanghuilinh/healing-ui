@@ -83,7 +83,9 @@ function ContentLabel({
         <CloseButton
           size="3xs"
           variant="base"
-          accessibleLabel={removeLabel ?? (typeof title === "string" ? `Remove ${title}` : "Remove")}
+          action="remove"
+          target={typeof title === "string" ? title : undefined}
+          accessibleLabel={removeLabel}
           onClick={onRemove}
           className="shrink-0"
         />

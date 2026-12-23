@@ -3,12 +3,18 @@
 import * as React from "react"
 import { ChevronDownIcon } from "@healing-icons/react"
 
+import { useLabels, useLocale } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 
 // Figma Gantt chart 19085:3999 (breakpoint desktop 1120, mobile 358), .Gantt row label 19084:3463, .Gantt bar 19084:3450,
 // .Calendar time marker orientation=vertical. Bảng ánh xạ: docs/mapping/gantt-chart.md.
 // Bảng (role=table): hàng đầu là cột tuần, mỗi việc một hàng (rowheader tên, cell chứa thanh đặt theo ngày). Nhóm việc
 // (có children) có nút thu gọn (aria-expanded) và thanh summary từ ngày đầu tới ngày cuối của việc con.
+
+const LABELS = {
+  tasks: "Tasks",
+  today: (date: string) => `Today, ${date}`,
+}
 
 type GanttColor =
   | "gray"
@@ -142,12 +148,14 @@ function GanttChart({
   expanded: expandedProp,
   defaultExpanded,
   onExpandedChange,
-  label = "Tasks",
+  label,
   today: todayProp,
-  locale = "en-US",
+  locale: localeProp,
   weekStartsOn = 1,
   className,
 }: GanttChartProps) {
+  const labels = useLabels("gantt-chart", LABELS)
+  const locale = useLocale(localeProp)
   const id = React.useId()
   const todayTime = useToday()
   const today =
@@ -232,7 +240,7 @@ function GanttChart({
     >
       {todayFrac !== null && today ? (
         <span id={`${id}-today`} className="sr-only">
-          Today, {fmt.week.format(today)}
+          {labels.today(fmt.week.format(today))}
         </span>
       ) : null}
       <div
@@ -246,7 +254,7 @@ function GanttChart({
             role="columnheader"
             className="sticky left-0 z-20 flex h-10 items-center truncate bg-secondary px-xl text-xs font-medium text-tertiary shadow-[inset_0_-1px_0_var(--color-border-secondary)]"
           >
-            {label}
+            {label ?? labels.tasks}
           </div>
           {columns.map((c) => (
             <div

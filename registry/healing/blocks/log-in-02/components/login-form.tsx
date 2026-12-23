@@ -85,7 +85,6 @@ export function LoginForm({
             name="password"
             size="lg"
             placeholder="••••••••"
-            toggleLabel="Show password"
             required
           />
         </Field>

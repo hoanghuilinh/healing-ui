@@ -7,7 +7,7 @@ import { Button } from "@/registry/healing/ui/button"
 // Block footer-07 (Figma Footer 1517:334473, type large-03): đệm trên 64 dưới 48 (mobile 48, 48), hai khối cách 64 (mobile 48).
 // Desktop: 5 cột liên kết (rộng 183, cách 32) và cột "Get the app" cách 64; mobile cột app lên đầu (hai nút một hàng
 // cách 16), 5 cột liên kết thành hàng 3 rồi hàng 2. Hai nút iOS app, Android app là
-// Button secondary sm trung tính, không dùng huy hiệu thương hiệu (FB-108).
+// Button secondary sm trung tính, không dùng huy hiệu thương hiệu.
 // Hàng dưới kẻ trên border-secondary, đệm trên 32: logo trái, bản quyền phải; mobile xếp dọc cách 24.
 // theme brand: nền bg-brand-section, chữ on-brand, kẻ border-brand-alt (vẽ bằng bóng inset như nét trong của Figma).
 

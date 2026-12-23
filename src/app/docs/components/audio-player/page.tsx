@@ -26,6 +26,7 @@ const PROPS = [
   ["showSpeed", "nút tốc độ 1×, 1.25×, 1.5×, 2×, 0.5×", "true"],
   ["showMute", "nút tắt tiếng", "false"],
   ["actions", "nút thêm ở cuối", ""],
+  ["children", "thẻ track (phụ đề) nếu có", ""],
   ["labels", "tên đọc các nút, chữ vị trí", "tiếng Anh"],
 ] as const
 

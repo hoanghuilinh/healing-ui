@@ -21,11 +21,11 @@ import {
 } from "@/registry/healing/ui/cartesian-frame"
 import {
   chartColor,
-  chartText,
+  useChartText,
   niceAxis,
 } from "@/registry/healing/ui/chart-base"
 
-// Area chart theo Figma 17050:7392 (docs/mapping/chart.md, Claude tự duyệt theo A13 ngày 22/12/2026).
+// Area chart theo Figma 17050:7392 (docs/mapping/chart.md).
 
 /** Mốc của trục tỉ lệ 0 đến 100%. */
 const PERCENT_TICKS = [0, 0.25, 0.5, 0.75, 1]
@@ -61,8 +61,8 @@ function AreaChart(props: AreaChartProps) {
   } = chart
   const id = React.useId().replace(/:/g, "")
   const series = useSeries(config)
-  const extra =
-    type === "default" ? comparisonOf(comparison, chartText(chart)) : undefined
+  const text = useChartText(chart)
+  const extra = type === "default" ? comparisonOf(comparison, text) : undefined
   const swatch = () => "line" as const
   const ticks =
     type === "percent"
@@ -74,6 +74,7 @@ function AreaChart(props: AreaChartProps) {
         ])
   const layers = cartesianLayers({
     chart,
+    text,
     ticks,
     swatch,
     bars: false,

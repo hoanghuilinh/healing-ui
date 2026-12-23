@@ -6,7 +6,7 @@ import {
   type ChartTextProps,
 } from "@/registry/healing/ui/chart-base"
 
-// Bullet chart theo Figma 17066:92 (docs/mapping/chart.md, Claude tự duyệt theo A13 ngày 23/12/2026).
+// Bullet chart theo Figma 17066:92 (docs/mapping/chart.md).
 // role="meter" đọc giá trị và mục tiêu; không có hook nên chạy được trong Server Component, kể cả trong hàng bảng.
 
 type BulletChartProps = Omit<React.ComponentProps<"div">, "children"> &

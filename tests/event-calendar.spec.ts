@@ -21,7 +21,9 @@ test("event calendar: lưới tháng desktop", async ({ page }) => {
   // Cả ngày (Ava's birthday) đứng đầu, không có giờ.
   await expect(chips.first()).toHaveText(/^Ava's birthday/)
 
-  await cell.getByText("+3 more").click()
+  await cell
+    .getByRole("button", { name: "+3 more events on Thursday, October 8" })
+    .click()
   const pop = page.getByRole("dialog")
   await expect(pop.locator('[data-slot="event-calendar-event"]')).toHaveCount(6)
   await expect(

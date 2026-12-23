@@ -4,11 +4,14 @@ import * as React from "react"
 import { Radio as RadioPrimitive } from "@base-ui/react/radio"
 import { RadioGroup as RadioGroupPrimitive } from "@base-ui/react/radio-group"
 
+import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 import { RIM, RIM_GRADIENT } from "@/registry/healing/ui/button-variants"
 
 // Figma Time slot (19059:58) và .Time slot group (19061:1446), bảng ánh xạ docs/mapping/time-slot.md.
 // Ô giờ đặt hẹn: nhóm là radiogroup, ô là radio; giờ đã kín vẫn hiện (disabled) và đọc "unavailable".
+
+const LABELS = { unavailable: "unavailable" }
 
 type TimeSlotSize = "2xs" | "xs"
 
@@ -69,7 +72,8 @@ type TimeSlotProps = Omit<RadioPrimitive.Root.Props, "className"> & {
 }
 
 /** Một ô giờ. value là giờ (ví dụ "09:00"); children là chữ hiện (9:00 AM). */
-function TimeSlot({ className, children, disabled, unavailableLabel = "unavailable", ...props }: TimeSlotProps) {
+function TimeSlot({ className, children, disabled, unavailableLabel, ...props }: TimeSlotProps) {
+  const labels = useLabels("time-slot", LABELS)
   const size = React.useContext(SizeContext)
   return (
     <RadioPrimitive.Root
@@ -80,7 +84,7 @@ function TimeSlot({ className, children, disabled, unavailableLabel = "unavailab
       {...props}
     >
       {children}
-      {disabled && <span className="sr-only">({unavailableLabel})</span>}
+      {disabled && <span className="sr-only">({unavailableLabel ?? labels.unavailable})</span>}
     </RadioPrimitive.Root>
   )
 }

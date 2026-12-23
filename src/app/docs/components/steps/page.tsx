@@ -26,10 +26,10 @@ const PROPS = [
   ["indicator", "dot · number · icon (featured icon, truyền icon ở Step)", "dot"],
   ["size", "sm (icon 24, Text sm) · md (icon 32, Text md)", "sm"],
   ["current", "chỉ số bước hiện tại (0 là đầu): trước là complete, sau là incomplete", ""],
-  ["aria-label", "tên danh sách", "\"Tiến trình\""],
+  ["aria-label", "tên danh sách", "\"Progress\""],
   ["connected", "layout minimal: false bỏ đường nối, icon cách 12 (md 16), canh giữa, có dòng tiến độ (Figma minimal-icons)", "true"],
-  ["progressLabel", "dòng tiến độ của minimal không nối: (n, total) => ReactNode", "\"Bước n trên total\""],
-  ["statusText", "chữ ẩn theo trạng thái: { complete, incomplete, error }", "\"Đã xong\", \"Chưa bắt đầu\", \"Có lỗi\""],
+  ["progressLabel", "dòng tiến độ của minimal không nối: (n, total) => ReactNode", "\"Step n of total\""],
+  ["statusText", "chữ ẩn theo trạng thái: { complete, incomplete, error }", "\"completed\", \"not started\", \"error\""],
 ] as const
 
 const PROPS_STEP = [
@@ -82,8 +82,8 @@ export default function StepsPage() {
       composition={COMPOSITION}
       accessibility={
         <>
-          <li>Danh sách có thứ tự (ol) có tên (aria-label, mặc định &quot;Tiến trình&quot;).</li>
-          <li>Bước hiện tại aria-current=&quot;step&quot;; bước khác có chữ ẩn &quot;Đã xong&quot;, &quot;Chưa bắt đầu&quot; hoặc &quot;Có lỗi&quot;: màu và dấu tích không là tín hiệu duy nhất.</li>
+          <li>Danh sách có thứ tự (ol) có tên (aria-label, mặc định &quot;Progress&quot;).</li>
+          <li>Bước hiện tại aria-current=&quot;step&quot;; bước khác có chữ ẩn &quot;completed&quot;, &quot;not started&quot; hoặc &quot;error&quot;: màu và dấu tích không là tín hiệu duy nhất.</li>
           <li>Chỉ báo và đường nối aria-hidden; layout minimal giữ tiêu đề cho trình đọc màn hình.</li>
           <li>Bước không bấm được nên không nằm trong vòng Tab; cần quay lại bước trước thì đặt Link hoặc Button trong title.</li>
         </>
@@ -171,7 +171,7 @@ export default function StepsPage() {
         <>
           <li>layout của Figma đổi tên: icons-centered thành horizontal, icons-with-text thành vertical, text-with-line thành line, align-left thành inline, minimal-icons-connected thành minimal.</li>
           <li>type (icon, number, featured-icon, check) thành indicator (dot, number, icon); breakpoint tự theo màn hình.</li>
-          <li>Bước hiện tại kiểu number-left: Figma để tiêu đề text-secondary, code dùng text-brand-secondary như mọi kiểu khác (FB-71).</li>
+          <li>Bước hiện tại kiểu number-left: Figma để tiêu đề text-secondary, code dùng text-brand-secondary như mọi kiểu khác.</li>
           <li>minimal-icons (không nối) là layout minimal với connected=false, kèm chữ Bước n trên N (progressLabel).</li>
           <li>align-left (inline): đường nối dài 144 như Figma, khung hẹp hơn thì mọi đường nối ngắn lại đều nhau (tối thiểu 16).</li>
         </>

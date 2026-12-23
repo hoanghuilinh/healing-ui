@@ -12,7 +12,8 @@ const SIZES = ["5xs", "4xs", "3xs", "2xs", "xs", "sm", "md", "lg", "xl"] as cons
 const PROPS = [
   ["size", "5xs · 4xs · 3xs · 2xs · xs · sm · md · lg · xl: 16, 20, 24, 28, 32, 36, 40, 44, 48 px; icon 12, 16, 20, 24", "md"],
   ["variant", "base (nền sáng) · dark-background (nền đậm) · overlay (trên ảnh) · overlay-light (trên ảnh sáng)", "base"],
-  ["accessibleLabel", "tên đọc của nút (aria-label)", "\"Close\""],
+  ["action, target", "close (đọc \"Close\") · remove kèm tên mục ở target (đọc \"Remove Design\"): gỡ một mục khỏi danh sách; chữ đổi theo LabelsProvider", "close"],
+  ["accessibleLabel", "ghi thẳng tên đọc (aria-label), thắng action và target", "\"Close\""],
   ["disabled", "boolean: khoá, mờ 50%", "false"],
   ["render", "đổi thẻ gốc; dùng ngược lại: <DialogClose render={<CloseButton />} />", "button"],
 ] as const
@@ -47,7 +48,7 @@ export default function CloseButtonPage() {
       composition={COMPOSITION}
       accessibility={
         <>
-          <li>Thẻ button có aria-label, mặc định &quot;Close&quot;. Đóng một thứ cụ thể thì ghi rõ: &quot;Đóng thông báo&quot;.</li>
+          <li>Thẻ button có aria-label, mặc định &quot;Close&quot;. Đóng một thứ cụ thể thì ghi rõ bằng accessibleLabel: &quot;Close alert&quot;. Gỡ một mục thì dùng action=&quot;remove&quot; kèm target: &quot;Remove Design&quot;.</li>
           <li>Bàn phím: Tab tới, Enter hoặc Space bấm. Viền focus chỉ hiện khi dùng phím; nền đậm và trên ảnh dùng viền focus sáng.</li>
           <li>5xs (16) và 4xs (20) nhỏ hơn vùng bấm 24 px: chỉ dùng khi cách phần tử bấm khác từ 8 px (16) hoặc 4 px (20); trên mobile dùng từ 3xs.</li>
           <li>Trong Dialog, Popover: Esc cũng đóng, nút X không phải cách duy nhất.</li>
@@ -101,7 +102,7 @@ export default function CloseButtonPage() {
         <>
           <li>style thành prop variant (style trùng prop style của React).</li>
           <li>state hover, focused, disabled theo tương tác và prop disabled; focus chỉ hiện khi dùng phím.</li>
-          <li>Không gộp vào Icon button như bảng mapping đề xuất: thang size dài hơn (5xs đến xl) và icon xl 24 khác Icon button (20).</li>
+          <li>Không gộp vào Icon button: thang size dài hơn (5xs đến xl) và icon xl 24 khác Icon button (20).</li>
         </>
       }
     />

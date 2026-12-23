@@ -27,7 +27,7 @@ import {
 // Semibold brand cách tiêu đề 8; tiêu đề Text lg Semibold và mũi tên, tóm tắt Text md (cách 4); hàng tag Badge md outline-pill
 // nhiều màu cách 24 (tag là chữ tĩnh, thẻ bấm được qua link ở tiêu đề).
 // Lưới 3 cột cách 32, hàng cách 48 (tablet 2, mobile 1 cột, 6 bài). Ảnh là ô nền bg-tertiary. Phân trang như blog-02.
-// Khác Figma: mobile Figma đệm trên đầu trang 128 (các type khác 64); code dùng 64 (FIGMA_FEEDBACK #92).
+// Khác Figma: mobile Figma đệm trên đầu trang 128 (các type khác 64); code dùng 64.
 
 type Tag = { label: string; color: BadgeColor }
 

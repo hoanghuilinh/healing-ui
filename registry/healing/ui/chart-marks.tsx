@@ -9,7 +9,7 @@ import {
   type ChartTooltipRow,
 } from "@/registry/healing/ui/chart-base"
 
-// Phần tương tác của biểu đồ dựng bằng HTML, SVG (docs/mapping/chart.md, Claude tự duyệt theo A13 ngày 23/12/2026):
+// Phần tương tác của biểu đồ dựng bằng HTML, SVG (docs/mapping/chart.md):
 // tooltip theo con trỏ hoặc theo hình, một điểm dừng Tab rồi phím mũi tên qua từng hình, đọc số liệu cho trình đọc màn hình.
 // Hình chỉ cần thuộc tính data-mark="mã". Nội dung tooltip là dữ liệu thuần (không phải hàm), nên biểu đồ bọc ngoài
 // vẫn là Server Component. Hình đang trỏ có data-active (pointer | key), khung có data-marking.

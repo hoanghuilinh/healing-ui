@@ -21,8 +21,8 @@ Bảng mapping trước ghi "gộp vào Input". Tách thành trang Password inpu
 | Password strength | (không) | `PasswordStrength` | |
 | strength (5) | (không) | `strength` 0 đến 4 | empty là 0. |
 | showChecklist | (không) | có hoặc không truyền `rules` | |
-| label | (không) | `label` | Mặc định "Độ mạnh mật khẩu:". |
-| chữ mức độ | (không) | `levelText` | Chưa nhập, Yếu, Trung bình, Khá, Mạnh. |
+| label | (không) | `label` | Mặc định "Password strength:". |
+| chữ mức độ | (không) | `levelText` | Not set, Weak, Fair, Good, Strong. |
 | 4 điều kiện | (không) | `getPasswordRules(value)` | 8 ký tự, chữ hoa, chữ số, ký tự đặc biệt. |
 
 ## Khác (có lý do)

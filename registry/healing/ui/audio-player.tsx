@@ -8,11 +8,12 @@ import {
   VolumeXmarkIcon,
 } from "@healing-icons/react/fill"
 
+import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 import { IconButton } from "@/registry/healing/ui/icon-button"
 import { Slider } from "@/registry/healing/ui/slider"
 
-// Audio player (docs/mapping/audio-player.md, Claude tự duyệt theo CLAUDE.md A13 ngày 22/12/2026).
+// Audio player (docs/mapping/audio-player.md).
 // Figma chỉ có Audio waveform 15448:12426 (dạng sóng cao 32, vạch 2 cách 2, màu fg-brand-primary_alt); phần còn lại dựng
 // từ component có sẵn theo mô tả của set đó: thẻ audio gốc, nút phát, thanh tua có aria-valuetext "0:42 of 1:30".
 // Dạng sóng vẽ từ peaks thật; không có peaks thì là Slider, không vẽ sóng giả.
@@ -189,7 +190,7 @@ function AudioPlayer({
   ref,
   ...props
 }: AudioPlayerProps) {
-  const labels = { ...LABELS, ...labelsProp }
+  const labels = useLabels("audio-player", LABELS, labelsProp)
   const audioRef = React.useRef<HTMLAudioElement>(null)
   React.useImperativeHandle(ref, () => audioRef.current!, [])
   const [playing, setPlaying] = React.useState(false)

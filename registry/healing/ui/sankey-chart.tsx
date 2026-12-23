@@ -9,7 +9,7 @@ import {
 } from "@/registry/healing/ui/chart-base"
 import { ChartMarks } from "@/registry/healing/ui/chart-marks"
 
-// Sankey chart theo Figma 17074:2873 (docs/mapping/chart.md, Claude tự duyệt theo A13 ngày 23/12/2026).
+// Sankey chart theo Figma 17074:2873 (docs/mapping/chart.md).
 // Mọi cột cùng một thang nên so được độ dày giữa các cột. Dải là SVG kéo giãn, nút và chữ là HTML nên không méo;
 // không cần Recharts hay d3-sankey, chạy được trong Server Component.
 

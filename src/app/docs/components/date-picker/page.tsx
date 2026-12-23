@@ -53,7 +53,11 @@ const PROPS = [
   ["isDateDisabled", "hàm (date) => boolean: ngày không chọn được", ""],
   ["disabled", "khoá nút mở", "false"],
   ["open, defaultOpen, onOpenChange", "điều khiển lịch nổi", ""],
-  ["locale", "chuỗi Intl cho chữ trên nút và lịch", '"en-US"'],
+  [
+    "locale",
+    "chuỗi Intl cho chữ trên nút và lịch",
+    "theo LabelsProvider, rồi en-US",
+  ],
   ["today", "ngày coi là hôm nay (demo, test)", "ngày máy"],
 ] as const
 

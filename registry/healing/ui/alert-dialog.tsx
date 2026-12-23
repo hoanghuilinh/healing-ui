@@ -9,7 +9,7 @@ import { Button } from "@/registry/healing/ui/button"
 import { DialogContent, DialogDescription, DialogFooter, DialogTitle, type DialogContentProps } from "@/registry/healing/ui/dialog"
 import { FeaturedIcon, type FeaturedIconColor } from "@/registry/healing/ui/featured-icon"
 
-// Alert dialog theo Figma Alert dialog 13966:13808 (docs/mapping/alert-dialog.md, Claude tự duyệt theo A13, 16/12/2026).
+// Alert dialog theo Figma Alert dialog 13966:13808 (docs/mapping/alert-dialog.md).
 // Base UI AlertDialog: role="alertdialog", bấm ngoài không đóng. Khung, tiêu đề, mô tả, chân dùng chung Dialog.
 // Figma: nội dung padding 20, icon Featured icon md soft cách chữ 16; horizontal icon bên trái, nút canh phải;
 // vertical căn giữa, nút xếp dọc rộng hết. Không có nút X.

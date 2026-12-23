@@ -19,13 +19,13 @@ import {
 } from "@/registry/healing/ui/cartesian-frame"
 import {
   chartSigned,
-  chartText,
+  useChartText,
   niceAxis,
   type ChartConfig,
   type ChartTooltipRow,
 } from "@/registry/healing/ui/chart-base"
 
-// Waterfall chart theo Figma 17070:3062 (docs/mapping/chart.md, Claude tự duyệt theo A13 ngày 23/12/2026).
+// Waterfall chart theo Figma 17070:3062 (docs/mapping/chart.md).
 
 type WaterfallDatum = {
   label: string
@@ -167,7 +167,7 @@ function WaterfallChart(props: WaterfallChartProps) {
     showLegend = true,
     ...rest
   } = props
-  const text = chartText(rest)
+  const text = useChartText(rest)
   const { label, valueFormatter = text.number, xAxisLabel } = rest
   const names = text.labels
   const [good, bad] = [
@@ -222,6 +222,7 @@ function WaterfallChart(props: WaterfallChartProps) {
       : []
   const layers = cartesianLayers({
     chart,
+    text,
     ticks,
     swatch,
     bars: true,

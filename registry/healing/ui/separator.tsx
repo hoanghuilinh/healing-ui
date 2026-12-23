@@ -3,8 +3,8 @@ import { Separator as SeparatorPrimitive } from "@base-ui/react/separator"
 
 import { cn } from "@/registry/healing/lib/utils"
 
-// Separator theo Figma Separator 19170:207, gộp Divider 1252:126874 (docs/mapping/separator.md,
-// Linh duyệt trang so sánh 14/12/2026, phương án A). Không children: đường trơn (Base UI Separator).
+// Separator theo Figma Separator 19170:207, gộp Divider 1252:126874 (docs/mapping/separator.md).
+// Không children: đường trơn (Base UI Separator).
 // Có children: đường, nội dung, đường (Divider single-line) hoặc dải nền (Divider background-fill).
 
 type SeparatorTone = "default" | "subtle" | "strong" | "brand"

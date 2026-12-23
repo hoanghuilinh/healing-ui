@@ -2,10 +2,11 @@
 
 import * as React from "react"
 
+import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 
 // Timeline theo Figma Timeline 17018:2422, Timeline item 17018:2257 và .Timeline marker 19076:1849
-// (docs/mapping/timeline.md, Claude tự duyệt theo CLAUDE.md A13 ngày 17/12/2026). ol có thứ tự, mỗi mốc là li;
+// (docs/mapping/timeline.md). ol có thứ tự, mỗi mốc là li;
 // điểm đánh dấu, đường nối trang trí (aria-hidden); trạng thái có chữ (aria-current, chữ ẩn). Activity feed là
 // Blocks dựng từ Timeline. Context size, orientation cần client.
 
@@ -119,7 +120,7 @@ const STATUS_MARKER: Record<Status, React.ReactNode> = {
   incomplete: <TimelineMarker type="incomplete" />,
 }
 // Chữ ẩn cho trạng thái (màu không mang nghĩa một mình).
-const STATUS_TEXT: Partial<Record<Status, string>> = { complete: "Đã xong", current: "Hiện tại", incomplete: "Chưa tới" }
+const LABELS = { complete: "completed", current: "current", incomplete: "upcoming" }
 
 const TEXT = {
   sm: { title: "text-sm", time: "text-xs", desc: "text-sm", pad: "pt-xxs" },
@@ -138,7 +139,7 @@ type TimelineItemProps = Omit<React.ComponentProps<"li">, "title"> & {
   status?: Status
   /** Thay điểm đánh dấu mặc định theo status, ví dụ TimelineMarker type icon. */
   marker?: React.ReactNode
-  /** Badge cạnh tiêu đề, thường "Hiện tại" ở mốc current (Figma showBadge). */
+  /** Badge cạnh tiêu đề, thường "Current" ở mốc current (Figma showBadge). */
   badge?: React.ReactNode
   /** Cột giờ bên trái kiểu lịch trình (chỉ vertical, Figma showTimeColumn): giờ bắt đầu và thời lượng. */
   start?: React.ReactNode
@@ -165,7 +166,8 @@ function TimelineItem({
   const { size, orientation } = React.useContext(TimelineCtx)
   const t = TEXT[size]
   const vertical = orientation === "vertical"
-  const statusText = STATUS_TEXT[status]
+  const labels = useLabels("timeline", LABELS)
+  const statusText = status === "default" ? undefined : labels[status]
 
   return (
     <li

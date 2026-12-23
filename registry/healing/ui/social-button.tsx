@@ -2,6 +2,7 @@
 
 import * as React from "react"
 
+import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 import { ButtonRoot, type ButtonRootProps } from "@/registry/healing/ui/button-root"
 import { RIM, RIM_GRADIENT } from "@/registry/healing/ui/button-variants"
@@ -66,6 +67,11 @@ function SocialLogo({ social, variant = "color", className, ...props }: SocialLo
   )
 }
 
+const LABELS = {
+  signIn: (network: string) => `Sign in with ${network}`,
+  group: "Sign in options",
+}
+
 type SocialButtonProps = Omit<ButtonRootProps, "className" | "children"> & {
   className?: string
   /** Mạng xã hội. */
@@ -89,9 +95,10 @@ function SocialButton({
   className,
   ...props
 }: SocialButtonProps) {
+  const labels = useLabels("social-button", LABELS)
   const brand = SOCIAL_BRAND[social]
   const solid = theme === "brand" && brand.bg != null
-  const label = children ?? `Sign in with ${SOCIAL_NAME[social]}`
+  const label = children ?? labels.signIn(SOCIAL_NAME[social])
   const logoVariant = theme === "gray" ? "mono" : theme === "color" ? "color" : brand.logo
   return (
     <ButtonRoot
@@ -127,10 +134,11 @@ type SocialButtonGroupProps = React.ComponentProps<"div"> & {
 
 /** Nhóm nút đăng nhập (Figma Social button group): role group, tên mặc định "Sign in options". */
 function SocialButtonGroup({ layout = "buttons", size = "md", className, ...props }: SocialButtonGroupProps) {
+  const labels = useLabels("social-button", LABELS)
   return (
     <div
       role="group"
-      aria-label={props["aria-labelledby"] ? undefined : "Sign in options"}
+      aria-label={props["aria-labelledby"] ? undefined : labels.group}
       data-slot="social-button-group"
       data-layout={layout}
       className={cn(

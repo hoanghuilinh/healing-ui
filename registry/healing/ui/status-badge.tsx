@@ -2,44 +2,48 @@ import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
 import { BanIcon, CircleXmarkIcon } from "@healing-icons/react"
 
+import { LabelText } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 
 // Figma: Status badge (18532:4451), icon tiến độ .Status badge icon (18532:4360).
 // Bảng ánh xạ: docs/mapping/status-badge.md. Màu theo Badge soft: nền utility 100, chữ 700, icon 500.
+const LABELS = {
+  "to-do": "To do",
+  "in-progress": "In progress",
+  "in-review": "In review",
+  done: "Done",
+  blocked: "Blocked",
+  cancelled: "Cancelled",
+}
+
 const STATUS = {
   "to-do": {
-    label: "To do",
     tone: "bg-utility-neutral-100 text-utility-neutral-700",
     icon: "text-utility-neutral-500",
     progress: 0,
   },
   "in-progress": {
-    label: "In progress",
     tone: "bg-utility-blue-100 text-utility-blue-700",
     icon: "text-utility-blue-500",
     progress: 25,
   },
   "in-review": {
-    label: "In review",
     tone: "bg-utility-yellow-100 text-utility-yellow-700",
     icon: "text-utility-yellow-500",
     progress: 50,
   },
   done: {
-    label: "Done",
     tone: "bg-utility-green-100 text-utility-green-700",
     icon: "text-utility-green-500",
     progress: 100,
   },
   blocked: {
-    label: "Blocked",
     tone: "bg-utility-red-100 text-utility-red-700",
     icon: "text-utility-red-500",
     progress: null,
   },
   // Chữ nhạt hơn một bậc (600): việc đã huỷ.
   cancelled: {
-    label: "Cancelled",
     tone: "bg-utility-neutral-100 text-utility-neutral-600",
     icon: "text-utility-neutral-500",
     progress: null,
@@ -110,7 +114,7 @@ type StatusBadgeProps = React.ComponentProps<"span"> &
   VariantProps<typeof statusBadgeVariants> & {
     /** Mặc định `to-do`. */
     status?: Status
-    /** Chữ thay tên trạng thái mặc định (dịch, ví dụ "Đang làm"). Bỏ trống: tên tiếng Anh như Figma. */
+    /** Chữ thay tên trạng thái. Bỏ trống: tên tiếng Anh như Figma, hoặc theo LabelsProvider. */
     children?: React.ReactNode
   }
 
@@ -150,7 +154,11 @@ function StatusBadge({
           <CircleXmarkIcon />
         )}
       </span>
-      {children ?? s.label}
+      {children ?? (
+        <LabelText component="status-badge" name={status}>
+          {LABELS[status]}
+        </LabelText>
+      )}
     </span>
   )
 }

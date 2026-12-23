@@ -102,17 +102,38 @@ export const LABEL_ROW: Row = [
   "",
 ]
 
-/** Ngôn ngữ: mọi biểu đồ có số hoặc chữ sẵn. */
+const FORMATTER_ROW: Row = [
+  "valueFormatter",
+  "đổi số thành chữ ở mọi nơi trong biểu đồ, ví dụ thêm đơn vị",
+  "1,234",
+]
+
+/** Ngôn ngữ của biểu đồ client: theo LabelsProvider. */
 export const TEXT_ROWS: readonly Row[] = [
+  FORMATTER_ROW,
   [
-    "valueFormatter",
-    "đổi số thành chữ ở mọi nơi trong biểu đồ, ví dụ thêm đơn vị",
-    "1,234",
+    "locale",
+    "ngôn ngữ của số, phần trăm, ngày có sẵn",
+    "theo LabelsProvider, rồi en-US",
   ],
-  ["locale", "ngôn ngữ của số, phần trăm, ngày có sẵn", '"en-US"'],
   [
     "labels",
-    "đổi chữ có sẵn; bộ tiếng Việt, tiếng Nhật ở gói chart-labels",
+    "đổi chữ có sẵn chỉ cho biểu đồ này",
+    "theo LabelsProvider, rồi tiếng Anh",
+  ],
+]
+
+/** Ngôn ngữ của biểu đồ chạy được trong Server Component: không đọc được LabelsProvider nên truyền thẳng. */
+export const SERVER_TEXT_ROWS: readonly Row[] = [
+  FORMATTER_ROW,
+  [
+    "locale",
+    "ngôn ngữ của số, phần trăm, ngày có sẵn; chạy ở server nên truyền thẳng, không theo LabelsProvider",
+    '"en-US"',
+  ],
+  [
+    "labels",
+    "đổi chữ có sẵn; bộ tiếng Việt, tiếng Nhật: CHART_LABELS_VI, CHART_LABELS_JA ở chart-labels",
     "tiếng Anh",
   ],
 ]

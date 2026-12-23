@@ -4,6 +4,16 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 23/12/2026
 
+- **Chữ có sẵn trong component, đổi mặc định**: mọi chữ component tự viết (nút, tên đọc cho trình đọc màn hình, "Loading", "No results"…) giờ mặc định là tiếng Anh. Trước đây 32 component để sẵn tiếng Việt, số còn lại tiếng Anh, nên một trang có thể lẫn hai thứ tiếng. Sản phẩm tiếng Việt: cài `labels-vi` rồi bọc ứng dụng một lần, không phải truyền từng prop. Chữ đã truyền bằng prop vẫn như cũ.
+- **Thư viện**: `labels` (`LabelsProvider`, `useLabels`, `useLocale`, `LabelText`), `labels-vi`, `labels-ja`: đổi chữ, cách viết số, ngày, giờ của cả ứng dụng ở một nơi, dùng thẳng trong `app/layout.tsx`. Thứ tự: prop, `LabelsProvider` gần nhất, tiếng Anh. Hướng dẫn và bảng toàn bộ chữ: trang [Language](https://healing-ui.vercel.app/docs/language).
+- **Number input**, **Slider**: dịch được cả chữ mà Base UI tự viết bằng tiếng Anh (nút tăng, giảm; "Number field"; đầu, cuối khoảng). Slider hai núm không có `thumbLabels` thì cả hai núm lấy tên chung (trước đây không có tên).
+- **Date input**: thứ tự ngày, tháng, năm và dấu ngăn theo `locale` (23/12/2026, 2026/12/23; trước đây luôn là MM/DD/YYYY). Gõ thiếu số 0 ("3/5/2026") thì tự viết đủ khi rời ô hoặc bấm Enter.
+- **Calendar**, **Date picker**: chữ viết tắt của thứ và thứ tự tháng, năm theo `locale` (tiếng Nhật: năm trước tháng); đầu lịch cỡ sm không còn cắt tên tháng dài.
+- **Segmented control**: mọi mục rộng bằng nhau theo mục dài nhất (như Figma), chữ dài không còn lấn vào lề.
+- **Video player**: khung hẹp (điện thoại, cột bên) thanh điều khiển xuống hai hàng, không còn chồng nút.
+- **Blocks**: không còn ghi lại chữ có sẵn của component, nên đổi ngôn ngữ bằng `LabelsProvider` là block đổi theo. `inline-cta-07` dùng File type icon.
+- **Mã nguồn**: bỏ các ghi chú nội bộ của dự án (mã góp ý, tên người duyệt) khỏi 189 tệp cài về dự án của bạn. Không đổi hành vi.
+- **Docs**: bảng API đủ mọi prop và mọi giá trị (thêm `size`, `wrap`, `maxHeight`, `tone` của Code block; `tooltip` của Icon button; `size="cell"`, `ListGroup` của List…), có phép kiểm tự động để không sót.
 - **Blocks**: 28 block ứng dụng mới, dựng theo set Figma còn lại:
   - `metric-card-01` đến `09`: thẻ số liệu cơ bản, có đường nhỏ, cột nhỏ, mục tiêu, so sánh, chia nhóm, số chính, ô gọn cho điện thoại, và khung đang tải.
   - `activity-feed-01` đến `03`: dòng hoạt động kẻ ngang, nhóm theo ngày có chấm nối, thẻ gọn cho cột bên.

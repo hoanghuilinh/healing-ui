@@ -18,10 +18,10 @@ const PROPS = [
   ["thumbStyle", "ring (viền 2) · dot (chấm giữa)", "ring"],
   ["valueLabel", "none · bottom (chữ dưới núm) · top-floating (bong bóng trên núm)", "none"],
   ["ticks", "true: 5 vạch 0, 25, 50, 75, 100%; số: số vạch", "false"],
-  ["thumbLabels", "tên từng núm khi có hai núm", ""],
-  ["getValueText", "chữ đọc cho giá trị (aria-valuetext)", "số đã định dạng"],
+  ["thumbLabels", "tên từng núm khi có hai núm", "aria-label hoặc nhãn Field cho cả hai"],
+  ["getValueText", "chữ đọc cho giá trị (aria-valuetext)", "số đã định dạng; hai núm chưa có tên riêng thì kèm range start, range end"],
   ["formatValueLabel", "chữ hiện của nhãn giá trị (valueLabel bottom, top-floating)", "số đã định dạng"],
-  ["format, locale", "Intl.NumberFormat cho số hiển thị và đọc", ""],
+  ["format, locale", "Intl.NumberFormat cho số hiển thị và đọc", "locale theo LabelsProvider, rồi en-US"],
   ["disabled, name, orientation", "như Base UI Slider", ""],
 ] as const
 

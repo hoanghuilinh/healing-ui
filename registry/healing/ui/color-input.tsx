@@ -4,13 +4,16 @@ import * as React from "react"
 import { Popover as PopoverPrimitive } from "@base-ui/react/popover"
 
 import { BLACK, DEFAULT_COLOR, normalizeHex } from "@/registry/healing/lib/color"
+import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 import { ColorPicker, ColorSwatch, type ColorPickerProps } from "@/registry/healing/ui/color-picker"
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@/registry/healing/ui/input-group"
 
-// Color input theo Figma Color input 18559:306955 (docs/mapping/color-input.md, Claude tự duyệt theo CLAUDE.md A13
-// ngày 17/12/2026). Ô Input group: đầu ô là nút ô màu mở Color picker (popover), sau là ô gõ mã hex.
+// Color input theo Figma Color input 18559:306955 (docs/mapping/color-input.md).
+// Ô Input group: đầu ô là nút ô màu mở Color picker (popover), sau là ô gõ mã hex.
 // Gõ mã sai: aria-invalid khi rời ô, giữ màu cũ. Figma: size xs · sm · md · lg cùng thang Input; read-only không mở picker.
+
+const LABELS = { open: "Open color picker", dialog: "Color picker" }
 
 type ColorInputSize = "xs" | "sm" | "md" | "lg"
 
@@ -56,7 +59,7 @@ function ColorInput({
   onValidityChange,
   disabled = false,
   readOnly = false,
-  pickerLabel = "Open color picker",
+  pickerLabel,
   pickerLabels,
   id,
   name,
@@ -64,6 +67,7 @@ function ColorInput({
   className,
   ...aria
 }: ColorInputProps) {
+  const labels = useLabels("color-input", LABELS)
   const [inner, setInner] = React.useState(() => normalizeHex(defaultValue) ?? BLACK)
   const value = valueProp !== undefined ? (normalizeHex(valueProp) ?? valueProp) : inner
   const [draft, setDraft] = React.useState<string | null>(null)
@@ -100,7 +104,7 @@ function ColorInput({
           <PopoverPrimitive.Trigger
             data-slot="color-input-trigger"
             disabled={disabled}
-            aria-label={pickerLabel}
+            aria-label={pickerLabel ?? labels.open}
             aria-haspopup="dialog"
             // Figma: ô màu cách mép 12 (xs 8), chữ cách ô màu 8. Addon có nút nên đệm 4; nút 24 bọc ô 20 (thừa 2 mỗi bên)
             // nên nút lề trái 6 (xs 2) và ô nhập đệm trái 6 thay vì 8; không dùng lề âm để ô nhập không đè vùng bấm 24.
@@ -114,7 +118,7 @@ function ColorInput({
                 data-slot="color-input-content"
                 // Sự kiện trong portal vẫn nổi lên cây React: chặn để InputGroupAddon không đẩy focus về ô nhập.
                 onClick={(e) => e.stopPropagation()}
-                aria-label={pickerLabels?.area ?? "Color picker"}
+                aria-label={pickerLabels?.area ?? labels.dialog}
                 className={cn(
                   "origin-(--transform-origin) outline-none transition-[opacity,scale] duration-100 motion-reduce:transition-none",
                   "data-starting-style:scale-95 data-starting-style:opacity-0 data-ending-style:scale-95 data-ending-style:opacity-0"

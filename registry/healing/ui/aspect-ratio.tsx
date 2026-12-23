@@ -2,7 +2,7 @@ import * as React from "react"
 
 import { cn } from "@/registry/healing/lib/utils"
 
-// Aspect ratio theo Figma 15237:8467 (docs/mapping/aspect-ratio.md, Claude tự duyệt theo A13, 17/12/2026).
+// Aspect ratio theo Figma 15237:8467 (docs/mapping/aspect-ratio.md).
 // Như shadcn: khung giữ tỉ lệ bằng CSS aspect-ratio, nội dung (img, video, iframe) phủ kín.
 // Figma bo góc 12 (radius-xl), viền ảnh border-image phía ngoài và cắt phần tràn; rounded="none" (bỏ bo, bỏ viền) khi khung nằm sát mép thẻ.
 

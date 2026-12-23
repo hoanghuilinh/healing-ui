@@ -5,6 +5,7 @@ import { mergeProps } from "@base-ui/react/merge-props"
 import { useRender } from "@base-ui/react/use-render"
 import { ArrowLeftIcon, ArrowRightIcon, DoubleChevronLeftIcon, DoubleChevronRightIcon } from "@healing-icons/react"
 
+import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 import { Button } from "@/registry/healing/ui/button"
 import { IconButton } from "@/registry/healing/ui/icon-button"
@@ -12,9 +13,20 @@ import { Link } from "@/registry/healing/ui/link"
 
 // Pagination theo Figma Pagination 1115:68622 (type page-*, card-*; shape; breakpoint; size), Pagination compact 18798:1694
 // (numbers · range, size 2xs · xs · sm, showFirstLast) và Pagination item 18798:1320 (size, style, shape, current, state).
-// docs/mapping/pagination.md, Claude tự duyệt theo CLAUDE.md A13 ngày 17/12/2026.
+// docs/mapping/pagination.md.
 // Khung shadcn: Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationPrevious, PaginationNext,
 // PaginationEllipsis. Thêm PaginationFirst, PaginationLast, PaginationDetails; các type của Figma là cách ghép (docs).
+
+const LABELS = {
+  nav: "Pagination",
+  more: "More pages",
+  previous: "Previous",
+  next: "Next",
+  previousPage: "Previous page",
+  nextPage: "Next page",
+  firstPage: "First page",
+  lastPage: "Last page",
+}
 
 type PaginationSize = "2xs" | "xs" | "sm"
 type PaginationItemStyle = "subtle" | "brand" | "neutral"
@@ -36,10 +48,11 @@ type PaginationProps = React.ComponentProps<"nav"> & {
 
 /** Phân trang: nav có tên "Pagination". Ghép thành thanh cuối trang, chân thẻ, bảng, hoặc bản gọn (xem docs). */
 function Pagination({ size = "xs", itemStyle = "subtle", shape = "square", className, ...props }: PaginationProps) {
+  const labels = useLabels("pagination", LABELS)
   const ctx = React.useMemo(() => ({ size, itemStyle, shape }), [size, itemStyle, shape])
   return (
     <PaginationContext.Provider value={ctx}>
-      <nav aria-label="Pagination" data-slot="pagination" className={cn("flex items-center gap-xl", className)} {...props} />
+      <nav aria-label={labels.nav} data-slot="pagination" className={cn("flex items-center gap-xl", className)} {...props} />
     </PaginationContext.Provider>
   )
 }
@@ -141,6 +154,7 @@ function PaginationLink({ isActive = false, className, render, ...props }: Pagin
 
 /** Dấu … thay các trang bị lược: chữ thường, aria-hidden; trình đọc nghe "More pages". */
 function PaginationEllipsis({ className, ...props }: React.ComponentProps<"span">) {
+  const labels = useLabels("pagination", LABELS)
   const { size } = React.useContext(PaginationContext)
   const group = React.useContext(GroupContext)
   return (
@@ -154,7 +168,7 @@ function PaginationEllipsis({ className, ...props }: React.ComponentProps<"span"
       {...props}
     >
       <span aria-hidden="true">…</span>
-      <span className="sr-only">More pages</span>
+      <span className="sr-only">{labels.more}</span>
     </span>
   )
 }
@@ -282,29 +296,33 @@ function Step({
 
 /** Về trang trước. Ở trang đầu đặt disabled. */
 function PaginationPrevious(props: PaginationStepProps) {
+  const labels = useLabels("pagination", LABELS)
   return (
-    <Step dir="prev" slot="pagination-previous" defaultIcon={<ArrowLeftIcon />} defaultText="Previous" defaultLabel="Previous page" {...props} />
+    <Step dir="prev" slot="pagination-previous" defaultIcon={<ArrowLeftIcon />} defaultText={labels.previous} defaultLabel={labels.previousPage} {...props} />
   )
 }
 
 /** Sang trang sau. Ở trang cuối đặt disabled. */
 function PaginationNext(props: PaginationStepProps) {
-  return <Step dir="next" slot="pagination-next" defaultIcon={<ArrowRightIcon />} defaultText="Next" defaultLabel="Next page" {...props} />
+  const labels = useLabels("pagination", LABELS)
+  return <Step dir="next" slot="pagination-next" defaultIcon={<ArrowRightIcon />} defaultText={labels.next} defaultLabel={labels.nextPage} {...props} />
 }
 
 type PaginationEdgeProps = Omit<PaginationStepProps, "variant" | "children">
 
 /** Về trang đầu (Figma showFirstLast): Icon button, icon chevron đôi. */
 function PaginationFirst(props: PaginationEdgeProps) {
+  const labels = useLabels("pagination", LABELS)
   return (
-    <Step dir="prev" variant="icon" slot="pagination-first" defaultIcon={<DoubleChevronLeftIcon />} defaultText="" defaultLabel="First page" {...props} />
+    <Step dir="prev" variant="icon" slot="pagination-first" defaultIcon={<DoubleChevronLeftIcon />} defaultText="" defaultLabel={labels.firstPage} {...props} />
   )
 }
 
 /** Tới trang cuối (Figma showFirstLast): Icon button. */
 function PaginationLast(props: PaginationEdgeProps) {
+  const labels = useLabels("pagination", LABELS)
   return (
-    <Step dir="next" variant="icon" slot="pagination-last" defaultIcon={<DoubleChevronRightIcon />} defaultText="" defaultLabel="Last page" {...props} />
+    <Step dir="next" variant="icon" slot="pagination-last" defaultIcon={<DoubleChevronRightIcon />} defaultText="" defaultLabel={labels.lastPage} {...props} />
   )
 }
 

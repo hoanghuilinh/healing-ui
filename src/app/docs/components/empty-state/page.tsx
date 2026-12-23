@@ -28,7 +28,7 @@ const ROOT_PROPS = [
 const PART_PROPS = [
   ["EmptyStateHeader", "phần đầu: media, tiêu đề, mô tả; chữ rộng tối đa 352", "không có"],
   ["EmptyStateMedia", "hình đầu (Featured icon sm ở size xs, lg ở sm và md, xl ở lg); aria-hidden", "không có"],
-  ["EmptyStateTitle", "tiêu đề Semibold; as đổi thẻ theo cấp trang", "h3"],
+  ["EmptyStateTitle", "tiêu đề Semibold; as h2 · h3 · h4 · p đổi thẻ theo cấp trang", "h3"],
   ["EmptyStateDescription", "mô tả text-tertiary; link bên trong gạch chân", "không có"],
   ["EmptyStateContent", "hàng nút: nút phụ trước, nút chính sau, khe 12; dưới 768 px xếp dọc, nút chính trên", "không có"],
 ] as const
@@ -234,7 +234,7 @@ export default function EmptyStatePage() {
       ]}
       shadcnDiff={
         <>
-          <li>Tên Empty state (bảng mapping): &ldquo;Empty&rdquo; là tính từ, khó tìm; Atlassian, Polaris, Carbon gọi Empty state.</li>
+          <li>Tên Empty state: &ldquo;Empty&rdquo; là tính từ, khó tìm; Atlassian, Polaris, Carbon gọi Empty state.</li>
           <li>Thêm size xs, sm, md, lg và align center, left theo Figma; shadcn chỉ có một cỡ canh giữa.</li>
           <li>EmptyStateMedia không có variant: đặt Featured icon (hoặc ảnh, nhóm avatar) bên trong.</li>
           <li>EmptyStateContent là hàng nút, xếp dọc trên mobile (nút chính trên) theo Figma.</li>
@@ -244,7 +244,7 @@ export default function EmptyStatePage() {
       figmaDiff={
         <>
           <li>icon (featured-icon, users-row, folder-icon, illustration…) là nội dung đặt vào EmptyStateMedia; tone=error là Featured icon color error.</li>
-          <li>Chưa làm: pattern (lưới, vòng đồng tâm), spot-illustration, folder-icon, file-type-icon (chờ bộ ảnh minh hoạ trong code).</li>
+          <li>file-type-icon là FileTypeIcon đặt vào EmptyStateMedia. Chưa làm: pattern (lưới, vòng đồng tâm), spot-illustration, folder-icon (chờ bộ ảnh minh hoạ trong code).</li>
           <li>showMedia, showActions: có hay không có phần con tương ứng.</li>
           <li>size xs lấy từ Multi-select state=no-results và Filter dropdown menu state=empty; set Empty state trong Figma chưa có cỡ này.</li>
         </>

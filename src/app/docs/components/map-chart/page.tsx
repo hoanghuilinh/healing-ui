@@ -9,14 +9,14 @@ import {
   WorldMapChartChangeDemo,
   WorldMapChartDemo,
 } from "@/components/MapChartDemos"
-import { chartCompare, LABEL_ROW, TEXT_ROWS } from "@/lib/chart-docs"
+import { chartCompare, LABEL_ROW, SERVER_TEXT_ROWS } from "@/lib/chart-docs"
 
 export const metadata: Metadata = { title: "Map chart" }
 
 const PROPS = [
   LABEL_ROW,
   ["valueLabel", "tên của con số trong tooltip và bảng", "labels.value"],
-  ...TEXT_ROWS,
+  ...SERVER_TEXT_ROWS,
   ["showLegend", "thang màu, hoặc cỡ bong bóng nhỏ và lớn", "true"],
   ["showTooltip", "tooltip", "true"],
 ] as const

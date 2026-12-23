@@ -173,7 +173,7 @@ export default function ToolbarPage() {
       figmaDiff={
         <>
           <li>Figma không có set Toolbar riêng: khung lấy từ Rich text editor toolbar (plain) và floating toolbar (floating).</li>
-          <li>Rich text editor toolbar type advanced (dropdown kiểu chữ, cỡ chữ) làm cùng Rich text editor; dropdown đặt bằng Select trong Toolbar.</li>
+          <li>Rich text editor toolbar type advanced (dropdown kiểu chữ) có sẵn trong Rich text editor; tự ghép thì đặt Select trong Toolbar.</li>
           <li>Bulk action bar là Blocks dựng từ Toolbar floating (Figma dùng Button secondary trong thanh; code dùng ToolbarButton tertiary để đi bằng phím mũi tên).</li>
         </>
       }

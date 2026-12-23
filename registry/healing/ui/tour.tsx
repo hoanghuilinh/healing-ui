@@ -3,16 +3,17 @@
 import * as React from "react"
 import { Popover as PopoverPrimitive } from "@base-ui/react/popover"
 
+import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 import { Button } from "@/registry/healing/ui/button"
 import { CloseButton } from "@/registry/healing/ui/close-button"
 
-// Tour theo Figma Tour 17018:4968 (docs/mapping/tour.md, Claude tự duyệt theo CLAUDE.md A13 ngày 17/12/2026).
+// Tour theo Figma Tour 17018:4968 (docs/mapping/tour.md).
 // shadcn chưa có Tour; Ant Design gọi Tour, Atlassian gọi Spotlight/Onboarding, Material gọi Coachmark.
 // Dựng trên Base UI Popover: khung không modal, neo vào phần tử đích của từng bước (Positioner anchor).
 // Hành vi: mở thì focus vào nút Next; Esc hoặc Skip kết thúc và trả focus về phần tử đích; không tự chuyển bước;
 // bấm ra ngoài không đóng (người dùng có thể đang thao tác thử trên phần tử đích).
-// spotlight (thêm 17/12/2026, như Ant Design Tour mask, Atlassian Spotlight): lớp phủ tối bg-overlay/70 khoét sáng
+// spotlight (như Ant Design Tour mask, Atlassian Spotlight): lớp phủ tối bg-overlay/70 khoét sáng
 // quanh phần tử đích, chỉ để nhìn (aria-hidden, không chặn chuột) nên vẫn bấm thử được trên trang.
 
 type TourSide = "top" | "bottom" | "left" | "right"
@@ -148,7 +149,7 @@ function Tour({
   spotlightPadding = 4,
   className,
 }: TourProps) {
-  const labels = { ...DEFAULT_LABELS, ...labelsProp }
+  const labels = useLabels("tour", DEFAULT_LABELS, labelsProp)
   const [open, setOpen] = useControlled(openProp, defaultOpen, onOpenChange)
   const [rawStep, setStep] = useControlled(stepProp, defaultStep, onStepChange)
   const total = steps.length

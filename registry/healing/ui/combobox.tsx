@@ -4,6 +4,7 @@ import * as React from "react"
 import { Combobox as ComboboxPrimitive } from "@base-ui/react/combobox"
 import { CheckIcon, ChevronDownIcon, CircleWarningIcon, MagnifierIcon, XmarkIcon } from "@healing-icons/react"
 
+import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 import { checkboxVariants } from "@/registry/healing/ui/checkbox"
 import { Kbd } from "@/registry/healing/ui/kbd"
@@ -11,12 +12,18 @@ import { InputGroup, InputGroupAddon, InputGroupInput } from "@/registry/healing
 import { selectTriggerVariants } from "@/registry/healing/ui/select"
 
 // Combobox theo Figma Combobox 16826:15221 (multiple, size, invalid, state; showShortcut, showDescription) và
-// .Select menu item 3281:380429 (docs/mapping/combobox.md, Claude tự duyệt theo CLAUDE.md A13 ngày 17/12/2026).
+// .Select menu item 3281:380429 (docs/mapping/combobox.md).
 // Khung shadcn (Base UI Combobox): Root, Input (trong InputGroup), Content (Portal + Positioner + Popup), List, Item,
 // Empty, Group, Label, Separator, Chips, Chip, ChipsInput, Value. Khác shadcn: size đặt ở Combobox (ô, chip, menu cùng cỡ);
 // ô có icon kính lúp đầu và phím tắt cuối như Figma, mũi tên xuống tắt mặc định; menu tự neo vào cả khung chip.
 // Figma Multi-select 12206:577041 là cùng component: ComboboxTrigger (ô bấm như Select), ComboboxInput đặt trong
 // ComboboxContent (ô tìm đầu bảng), ComboboxItem indicator="checkbox", ComboboxFooter (Cancel, Apply).
+
+const LABELS = {
+  clear: "Clear",
+  open: "Open list",
+  remove: (name?: string) => (name ? `Remove ${name}` : "Remove"),
+}
 
 type ComboboxSize = "xs" | "sm" | "md" | "lg"
 const ComboboxSizeContext = React.createContext<ComboboxSize>("md")
@@ -231,11 +238,12 @@ function ComboboxInput({
   shortcut,
   showTrigger = false,
   showClear = false,
-  clearLabel = "Clear",
-  triggerLabel = "Open list",
+  clearLabel,
+  triggerLabel,
   disabled,
   ...props
 }: ComboboxInputProps) {
+  const labels = useLabels("combobox", LABELS)
   const size = React.useContext(ComboboxSizeContext)
   const inPopup = React.useContext(ComboboxPopupContext)
   const leading = icon === undefined ? <MagnifierIcon aria-hidden /> : icon
@@ -292,12 +300,12 @@ function ComboboxInput({
             </span>
           ) : null}
           {showClear ? (
-            <ComboboxPrimitive.Clear data-slot="combobox-clear" aria-label={clearLabel} className={ICON_BUTTON}>
+            <ComboboxPrimitive.Clear data-slot="combobox-clear" aria-label={clearLabel ?? labels.clear} className={ICON_BUTTON}>
               <XmarkIcon aria-hidden />
             </ComboboxPrimitive.Clear>
           ) : null}
           {showTrigger ? (
-            <ComboboxPrimitive.Trigger data-slot="combobox-trigger" aria-label={triggerLabel} className={ICON_BUTTON}>
+            <ComboboxPrimitive.Trigger data-slot="combobox-trigger" aria-label={triggerLabel ?? labels.open} className={ICON_BUTTON}>
               <ChevronDownIcon aria-hidden />
             </ComboboxPrimitive.Trigger>
           ) : null}
@@ -391,6 +399,7 @@ type ComboboxChipProps = ComboboxPrimitive.Chip.Props & {
 
 /** Một giá trị đã chọn. Backspace ở ô trống xoá chip cuối; mũi tên trái phải đi qua các chip. */
 function ComboboxChip({ className, children, avatar, showRemove = true, removeLabel, ...props }: ComboboxChipProps) {
+  const labels = useLabels("combobox", LABELS)
   const size = React.useContext(ComboboxSizeContext)
   const s = CHIP[size]
   const text = typeof children === "string" ? children : undefined
@@ -419,7 +428,7 @@ function ComboboxChip({ className, children, avatar, showRemove = true, removeLa
       {showRemove ? (
         <ComboboxPrimitive.ChipRemove
           data-slot="combobox-chip-remove"
-          aria-label={removeLabel ?? (text ? `Remove ${text}` : "Remove")}
+          aria-label={removeLabel ?? labels.remove(text)}
           className={cn(
             "relative flex shrink-0 cursor-pointer items-center justify-center p-xxs text-fg-quaternary outline-none",
             "hover:bg-primary-hover hover:text-fg-quaternary-hover before:absolute before:-inset-1",

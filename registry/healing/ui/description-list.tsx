@@ -2,12 +2,15 @@
 
 import * as React from "react"
 
+import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 
-// Description list theo Figma 17013:295 và Description list item 17013:204 (docs/mapping/description-list.md,
-// Claude tự duyệt theo A13, 17/12/2026). HTML dl: mỗi mục là div chứa dt (nhãn) và dd (giá trị, nút hành động).
+// Description list theo Figma 17013:295 và Description list item 17013:204 (docs/mapping/description-list.md).
+// HTML dl: mỗi mục là div chứa dt (nhãn) và dd (giá trị, nút hành động).
 // layout horizontal (nhãn cột 160, 200), vertical (nhãn trên giá trị), justified (giá trị căn phải),
 // grid (2 cột, mục vertical, không kẻ). Đường kẻ giữa các mục đặt ở danh sách (Figma: showDivider từng mục).
+
+const LABELS = { empty: "Not set" }
 
 type DescriptionListLayout = "horizontal" | "vertical" | "justified" | "grid"
 type DescriptionListSize = "sm" | "md"
@@ -55,7 +58,7 @@ const LABEL_MAX: Record<DescriptionListSize, string> = { sm: "max-w-50", md: "ma
 type DescriptionListItemProps = Omit<React.ComponentProps<"div">, "children"> & {
   /** Nhãn (dt). */
   label: React.ReactNode
-  /** Giá trị (dd). Trống thì ghi "Chưa đặt" thay vì bỏ trống hoặc dấu gạch (A11y Figma). */
+  /** Giá trị (dd). Trống thì ghi "Not set" thay vì bỏ trống hoặc dấu gạch (A11y Figma). */
   children?: React.ReactNode
   /** Dòng tổng, kết luận: nhãn và giá trị Semibold text-primary, đường kẻ border-primary. Tối đa một, đặt cuối. */
   emphasis?: boolean
@@ -64,6 +67,7 @@ type DescriptionListItemProps = Omit<React.ComponentProps<"div">, "children"> & 
 }
 
 function DescriptionListItem({ className, label, children, emphasis = false, action, ...props }: DescriptionListItemProps) {
+  const labels = useLabels("description-list", LABELS)
   const { layout, size, divider } = React.useContext(DescriptionListContext)
   const vertical = layout === "vertical" || layout === "grid"
   const text = size === "sm" ? "text-sm" : "text-md"
@@ -101,7 +105,7 @@ function DescriptionListItem({ className, label, children, emphasis = false, act
           layout === "justified" && "justify-end text-right"
         )}
       >
-        <span className="min-w-0 flex-1 break-words">{children ?? "Chưa đặt"}</span>
+        <span className="min-w-0 flex-1 break-words">{children ?? labels.empty}</span>
         {action ? (
           // Khung nút cao bằng một dòng chữ (20, 24) và nằm cuối hàng như Figma: giá trị giãn hết phần còn lại.
           <span

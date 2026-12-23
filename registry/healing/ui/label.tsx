@@ -3,8 +3,8 @@ import { cva } from "class-variance-authority"
 
 import { cn } from "@/registry/healing/lib/utils"
 
-// Label theo Figma .Label 17224:2793 (docs/mapping/label.md, Linh duyệt trang so sánh 13/12/2026).
-// Thẻ <label> thuần như shadcn; Field (sau này) dùng chung kiểu chữ, màu này cho FieldLabel.
+// Label theo Figma .Label 17224:2793 (docs/mapping/label.md).
+// Thẻ <label> thuần như shadcn; Field dùng chung kiểu chữ, màu này cho FieldLabel.
 // Lỗi, khoá đọc từ chỗ đặt (không có prop): Field có data-invalid, data-disabled; control đứng trước mang disabled.
 
 const labelVariants = cva(

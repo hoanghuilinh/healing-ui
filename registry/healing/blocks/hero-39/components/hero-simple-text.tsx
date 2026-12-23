@@ -10,7 +10,7 @@ import { BackgroundPattern } from "@/registry/healing/blocks/hero-07/components/
 // - 01: nền bg-secondary, họa tiết grid-md.
 // - 02: nền bg-brand-section, chữ on-brand, nét gạch chân zigzag fg-brand-secondary dưới chữ "experiences", họa tiết grid-dot.
 // Ảnh là ô nền bg-tertiary (ảnh mẫu của Figma không đưa vào registry); thay bằng <img> khi có ảnh thật. Figma ghi mô tả bắt
-// đầu bằng dấu gạch ngang dài: code bỏ dấu này (FB-126).
+// đầu bằng dấu gạch ngang dài: code bỏ dấu này.
 
 export type HeroSimpleTextType = "simple-text-01" | "simple-text-02"
 

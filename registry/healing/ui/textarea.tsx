@@ -6,7 +6,7 @@ import { cva } from "class-variance-authority"
 
 import { cn } from "@/registry/healing/lib/utils"
 
-// Textarea theo Figma Textarea 1238:278 (docs/mapping/textarea.md, Linh duyệt trang so sánh 16/12/2026).
+// Textarea theo Figma Textarea 1238:278 (docs/mapping/textarea.md).
 // Chỉ một thẻ <textarea>: nhãn, gợi ý, lỗi, bộ đếm đặt bằng Field. Dựng trên Base UI Input (Field.Control)
 // nên trong Field tự nối nhãn, mô tả, lỗi. Viền, focus, lỗi, khoá, chỉ đọc giữ giống Input (input.tsx).
 // Cao tối thiểu theo Figma (112, 128, 144) rồi cao dần theo chữ (field-sizing-content); kéo dọc được.

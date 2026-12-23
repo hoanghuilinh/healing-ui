@@ -3,7 +3,7 @@ import * as React from "react"
 import { cn } from "@/registry/healing/lib/utils"
 
 // Skeleton theo Figma Skeleton 15674:50 (shape × size) và Skeleton text 18851:201 (lines × size),
-// docs/mapping/skeleton.md (Claude tự duyệt theo A13). Khối trang trí: aria-hidden; vùng chứa đặt aria-busy.
+// docs/mapping/skeleton.md. Khối trang trí: aria-hidden; vùng chứa đặt aria-busy.
 // Nhấp nháy bằng animate-pulse (2 giây một nhịp, dưới 3 lần mỗi giây); giảm chuyển động thì đứng yên.
 
 type SkeletonShape = "line" | "circle" | "rectangle" | "square" | "pill"
@@ -77,6 +77,8 @@ function SkeletonText({ lines = 1, size = "xs", className, ...props }: SkeletonT
       {Array.from({ length: Math.max(1, lines) }, (_, i) => (
         <span key={i} className={cn("flex items-center", s.line)}>
           <span
+            data-slot="skeleton"
+            data-shape="line"
             className={cn(
               BASE,
               "rounded-full",

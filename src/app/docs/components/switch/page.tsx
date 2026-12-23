@@ -75,7 +75,7 @@ export default function SwitchPage() {
           <li>Base UI Switch: role=&quot;switch&quot; với aria-checked; trình đọc màn hình đọc &quot;Thông báo email, switch, on&quot;. Thẻ input ẩn gửi giá trị theo form.</li>
           <li>Bàn phím: Tab tới, Space hoặc Enter bật, tắt. Viền focus chỉ hiện khi dùng phím.</li>
           <li>Tên: FieldLabel trong Field (bấm nhãn cũng bật, tắt); không có nhãn nhìn thấy thì đặt aria-label.</li>
-          <li>Tương phản: default, glossy khi tắt có viền rãnh dưới 3:1 (Linh quyết 08/11/2026, ưu tiên hình nhẹ). Cần đạt WCAG 1.4.11 chặt hơn thì dùng variant ultra (viền border-control, ký hiệu I/O không dựa vào màu).</li>
+          <li>Tương phản: default, glossy khi tắt có viền rãnh dưới 3:1 (chọn hình nhẹ như Figma). Cần đạt WCAG 1.4.11 chặt hơn thì dùng variant ultra (viền border-control, ký hiệu I/O không dựa vào màu).</li>
           <li>Vùng bấm: cỡ sm cao 20 có vùng bấm vô hình 24 px; trên di động dùng md trở lên.</li>
           <li>Icon trong núm và ký hiệu I/O là trang trí (aria-hidden); tên thiết lập nằm ở nhãn.</li>
         </>
@@ -203,8 +203,7 @@ export default function SwitchPage() {
           <li>type là prop variant (type trùng thuộc tính type của nút).</li>
           <li>text, controlPosition, showDescription, showHint là cách ghép Field: Switch trước hoặc sau FieldContent, FieldDescription, FieldError.</li>
           <li>state hover, focused, disabled theo tương tác và prop disabled; focus chỉ hiện khi dùng phím.</li>
-          <li>Núm cỡ lg trong Figma không có bóng (sm, md có shadow-sm); code để shadow-sm cả ba cỡ (FIGMA_FEEDBACK 64).</li>
-          <li>Màu icon trong núm chưa gắn biến trong Figma; code dùng fg-quaternary (tắt), fg-brand-primary (bật) (FIGMA_FEEDBACK 64).</li>
+          <li>Màu icon trong núm chưa gắn biến trong Figma; code dùng fg-quaternary (tắt), fg-brand-primary (bật).</li>
         </>
       }
     />

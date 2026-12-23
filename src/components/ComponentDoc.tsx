@@ -1,10 +1,14 @@
+import Link from "next/link"
 import type { ReactNode } from "react"
 
 import { CodeBlock, PropsTable, Section } from "@/components/DocSection"
+import { LabelsTable } from "@/components/LabelsTable"
 import { PackageCommand } from "@/components/PackageCommand"
 import { ShadcnMap } from "@/components/ShadcnMap"
 import type { ShadcnMapRow } from "@/lib/shadcn-map"
 import { COMPONENTS } from "@/lib/generated/components"
+import { COMPONENT_LABELS } from "@/lib/generated/labels"
+import { TEMPLATE_SECTIONS } from "@/lib/template-sections"
 import { Badge } from "@/registry/healing/ui/badge"
 
 // Template trang component (CLAUDE.md A12), thứ tự cố định: mô tả tổng quan, Installation, Usage,
@@ -22,20 +26,13 @@ export type ApiPart = {
   heads?: readonly [string, string]
 }
 
-/** Id và tiêu đề các mục cố định của template; scripts/mapping-build.ts đọc để search tìm được tiêu đề mục. */
-export const TEMPLATE_SECTIONS = {
-  installation: "Installation",
-  usage: "Usage",
-  composition: "Composition",
-  accessibility: "Accessibility",
-  comparison: "So sánh",
-  examples: "Examples",
-  "api-reference": "API Reference",
-  "shadcn-diff": "Khác shadcn",
-  "figma-diff": "Khác Figma",
-} as const
-
 const STATUS_COLOR = { Planned: "gray", Aligned: "blue", Stable: "success" } as const
+
+/** Trang gồm nhiều file component: nhóm chữ của từng file. Các trang khác: nhóm trùng slug. */
+const LABEL_GROUPS: Record<string, readonly string[]> = {
+  "color-picker": ["color-picker", "color-picker-popover", "color-picker-modal"],
+  "input-group": ["color-input"],
+}
 
 const LIST = "flex list-disc flex-col gap-xs pl-xl text-sm text-secondary"
 
@@ -98,6 +95,7 @@ export function ComponentDoc({
     ...(shadcnDiff ? (["shadcn-diff"] as const) : []),
     ...(figmaDiff ? (["figma-diff"] as const) : []),
   ]
+  const labelGroups = (LABEL_GROUPS[slug] ?? [slug]).filter((group) => COMPONENT_LABELS[group])
   const figma = figmaNodeId && `https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=${figmaNodeId}`
 
   return (
@@ -188,6 +186,28 @@ export function ComponentDoc({
               <PropsTable caption={part.heads ? part.name : `Props của ${part.name}`} rows={part.rows} heads={part.heads} />
             </div>
           ))}
+          {labelGroups.length > 0 && (
+            <div className="flex flex-col gap-md">
+              <h3 className="text-md font-semibold">Chữ có sẵn</h3>
+              <p className="text-sm text-tertiary">
+                Đổi ngôn ngữ hoặc từng chữ bằng{" "}
+                <Link href="/docs/language" className="text-brand-secondary underline underline-offset-2">
+                  LabelsProvider
+                </Link>
+                , nhóm{" "}
+                {labelGroups.map((group, i) => (
+                  <span key={group}>
+                    {i > 0 && ", "}
+                    <code className="font-mono text-primary">{group}</code>
+                  </span>
+                ))}
+                . Chữ trong ngoặc nhọn là giá trị ghép vào lúc chạy.
+              </p>
+              {labelGroups.map((group) => (
+                <LabelsTable key={group} component={group} />
+              ))}
+            </div>
+          )}
         </Section>
 
         {shadcnDiff && (

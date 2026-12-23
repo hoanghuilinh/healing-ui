@@ -12,7 +12,7 @@ import {
 } from "@/registry/healing/ui/chart-base"
 import { ChartMarks } from "@/registry/healing/ui/chart-marks"
 
-// Radar chart theo Figma 1084:7362, khung .Radar chart base (docs/mapping/chart.md, Claude tự duyệt theo A13 ngày 23/12/2026).
+// Radar chart theo Figma 1084:7362, khung .Radar chart base (docs/mapping/chart.md).
 // data, index, config giống Line, Bar chart. Hình là SVG, chữ là HTML nên không co theo khung; chạy được trong Server Component.
 
 type RadarChartProps = Omit<React.ComponentProps<"figure">, "children"> &

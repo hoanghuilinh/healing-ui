@@ -2,6 +2,7 @@
 
 import * as React from "react"
 
+import { useLabels, useLocale } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 
 // Figma Resource schedule 19062:2215 (scale hours, days; breakpoint desktop 1320, mobile 361), .Schedule resource,
@@ -84,6 +85,12 @@ const CHIP: Record<ScheduleColor, string> = {
   teal: "bg-utility-teal-50 text-utility-teal-700 inset-ring-utility-teal-200 hover:bg-utility-teal-100 aria-pressed:bg-utility-teal-700 aria-pressed:text-utility-teal-50",
 }
 
+const LABELS = {
+  resources: "Resources",
+  /** Tên đọc của hàng không có sự kiện. */
+  empty: (name: string) => `${name}, no events`,
+}
+
 const startOfDay = (d: Date) =>
   new Date(d.getFullYear(), d.getMonth(), d.getDate())
 const addDays = (d: Date, n: number) =>
@@ -109,15 +116,17 @@ function ResourceSchedule({
   date,
   startHour = 9,
   endHour = 17,
-  resourceLabel = "Resources",
+  resourceLabel,
   selectedEventId,
   onEventSelect,
   now: nowProp,
   today: todayProp,
-  locale = "en-US",
+  locale: localeProp,
   weekStartsOn = 1,
   className,
 }: ResourceScheduleProps) {
+  const labels = useLabels("resource-schedule", LABELS)
+  const locale = useLocale(localeProp)
   const minute = useMinute()
   const now =
     nowProp ?? (minute === null ? undefined : new Date(minute * 60_000))
@@ -219,7 +228,7 @@ function ResourceSchedule({
             role="columnheader"
             className="sticky left-0 z-20 flex h-10 items-center truncate bg-secondary px-xl text-xs font-medium text-tertiary shadow-[inset_0_-1px_0_var(--color-border-secondary)]"
           >
-            {resourceLabel}
+            {resourceLabel ?? labels.resources}
           </div>
           {columns.map((c) => (
             <div
@@ -274,7 +283,7 @@ function ResourceSchedule({
               <div
                 role="cell"
                 aria-colspan={n}
-                aria-label={list.length ? undefined : `${r.name}, no events`}
+                aria-label={list.length ? undefined : labels.empty(r.name)}
                 className={cn(
                   "relative grid h-16",
                   !last &&

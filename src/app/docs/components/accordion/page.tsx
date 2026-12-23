@@ -181,7 +181,7 @@ export default function AccordionPage() {
         <>
           <li>Figma có hai set (Accordion, Accordion item); code một file với phần con, type và size đặt ở Accordion.</li>
           <li>state hover, focused, disabled là trạng thái thật của trình duyệt, không thành prop.</li>
-          <li>Mũi tên dùng chevron-down (bộ icon chưa có chevron-down-small, FB-62) xoay khi mở.</li>
+          <li>Mũi tên dùng chevron-down (bộ icon chưa có chevron-down-small) xoay khi mở.</li>
         </>
       }
     />

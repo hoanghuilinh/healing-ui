@@ -18,7 +18,7 @@
 | Figma | Code | Ghi chú |
 |---|---|---|
 | Bubble | `Bubble` | |
-| `type` text · media · typing | `type?:` như Figma, mặc định text | typing có role status, tên "Đang soạn tin" |
+| `type` text · media · typing | `type?:` như Figma, mặc định text | typing có role status, tên "Typing" |
 | `sent` | `sent?: boolean` | Trong `BubbleGroup` lấy theo nhóm |
 | `position` single · first · middle · last | `position?:` như Figma | `BubbleGroup` tự tính theo thứ tự con |
 | Message group 18390:4214 | `BubbleGroup` | `sent`; showName là `name`, showAvatar là `avatar`, showStatus và showReadReceipts là `status` (chữ kèm AvatarGroup compact). Khe 4 giữa tên, chuỗi, trạng thái; avatar cách 8; tên và trạng thái thụt 32 khi có avatar |

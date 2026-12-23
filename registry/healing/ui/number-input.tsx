@@ -4,14 +4,17 @@ import * as React from "react"
 import { NumberField as NumberFieldPrimitive } from "@base-ui/react/number-field"
 import { ChevronDownIcon, ChevronUpIcon, MinusIcon, PlusIcon } from "@healing-icons/react"
 
+import { useLabels, useLocale } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 
-// Number input theo Figma 16821:36515 (docs/mapping/number-input.md, Claude tự duyệt theo A13, 17/12/2026).
+// Number input theo Figma 16821:36515 (docs/mapping/number-input.md).
 // Base UI NumberField: ô textbox (aria-roledescription "Number field"), mũi tên lên xuống, Page Up/Down, Home/End; nút tăng giảm tự khoá ở min, max
-// và có tên Increase, Decrease, tabindex -1 (ô số đã nhận phím).
+// và có tên Increase, Decrease, tabindex -1 (ô số đã nhận phím). Base UI ghi sẵn ba chữ này bằng tiếng Anh nên phải truyền đè.
 // controls horizontal: nút − và + hai bên (Icon button tertiary cùng size), số căn giữa.
 // controls vertical: hai mũi tên chồng nhau bên phải, ngăn bằng viền border-control.
 // Khung như Input: bg-primary, viền border-control, shadow-xs, bo 8; focus viền 2 border-brand và focus ring.
+
+const LABELS = { decrease: "Decrease", increase: "Increase", field: "Number field" }
 
 type NumberInputSize = "xs" | "sm" | "md" | "lg"
 type NumberInputControls = "horizontal" | "vertical"
@@ -59,6 +62,8 @@ const BUTTON = [
 
 type NumberInputProps = Omit<NumberFieldPrimitive.Root.Props, "className" | "render"> & {
   className?: string
+  /** Cách viết số. Mặc định theo LabelsProvider, không có thì "en-US". */
+  locale?: NumberFieldPrimitive.Root.Props["locale"]
   /** xs · sm · md · lg: cao 32, 36, 40, 44 như Input. Mặc định md. */
   size?: NumberInputSize
   /** horizontal: nút − và + hai bên (mặc định). vertical: mũi tên lên xuống bên phải. */
@@ -69,7 +74,7 @@ type NumberInputProps = Omit<NumberFieldPrimitive.Root.Props, "className" | "ren
   placeholder?: string
   /** Thuộc tính của thẻ input (aria-label, aria-describedby...). */
   inputProps?: NumberFieldPrimitive.Input.Props
-  /** Tên nút giảm, tăng (mặc định Decrease, Increase của Base UI; đổi khi giao diện tiếng Việt). */
+  /** Tên nút giảm, tăng. Mặc định Decrease, Increase, hoặc theo LabelsProvider. */
   decrementLabel?: string
   incrementLabel?: string
 }
@@ -83,14 +88,18 @@ function NumberInput({
   inputProps,
   decrementLabel,
   incrementLabel,
+  locale,
   ...props
 }: NumberInputProps) {
+  const labels = useLabels("number-input", LABELS)
+  const sharedLocale = useLocale()
   const horizontal = controls === "horizontal"
   const input = (
     <NumberFieldPrimitive.Input
       data-slot="number-input-control"
       placeholder={placeholder}
       aria-invalid={invalid || undefined}
+      aria-roledescription={labels.field}
       {...inputProps}
       className={cn(
         "w-full min-w-0 flex-1 bg-transparent outline-none placeholder:text-placeholder disabled:cursor-not-allowed",
@@ -101,7 +110,7 @@ function NumberInput({
     />
   )
   return (
-    <NumberFieldPrimitive.Root data-slot="number-input" data-size={size} data-controls={controls} {...props}>
+    <NumberFieldPrimitive.Root data-slot="number-input" data-size={size} data-controls={controls} locale={locale ?? sharedLocale} {...props}>
       <NumberFieldPrimitive.Group
         data-slot="number-input-group"
         data-invalid={invalid || undefined}
@@ -111,7 +120,7 @@ function NumberInput({
           <>
             <NumberFieldPrimitive.Decrement
               data-slot="number-input-decrement"
-              {...(decrementLabel ? { "aria-label": decrementLabel } : {})}
+              aria-label={decrementLabel ?? labels.decrease}
               className={cn(BUTTON, SIDE_BUTTON[size], "rounded-s-md")}
             >
               <MinusIcon aria-hidden="true" />
@@ -119,7 +128,7 @@ function NumberInput({
             {input}
             <NumberFieldPrimitive.Increment
               data-slot="number-input-increment"
-              {...(incrementLabel ? { "aria-label": incrementLabel } : {})}
+              aria-label={incrementLabel ?? labels.increase}
               className={cn(BUTTON, SIDE_BUTTON[size], "rounded-e-md")}
             >
               <PlusIcon aria-hidden="true" />
@@ -137,7 +146,7 @@ function NumberInput({
             >
               <NumberFieldPrimitive.Increment
                 data-slot="number-input-increment"
-                {...(incrementLabel ? { "aria-label": incrementLabel } : {})}
+                aria-label={incrementLabel ?? labels.increase}
                 className={cn(BUTTON, "flex-1 rounded-se-md")}
               >
                 <ChevronUpIcon aria-hidden="true" />
@@ -145,7 +154,7 @@ function NumberInput({
               <span aria-hidden="true" className="h-px bg-(--color-border-control) group-hover/number-input:bg-(--color-border-control-hover)" />
               <NumberFieldPrimitive.Decrement
                 data-slot="number-input-decrement"
-                {...(decrementLabel ? { "aria-label": decrementLabel } : {})}
+                aria-label={decrementLabel ?? labels.decrease}
                 className={cn(BUTTON, "flex-1 rounded-ee-md")}
               >
                 <ChevronDownIcon aria-hidden="true" />

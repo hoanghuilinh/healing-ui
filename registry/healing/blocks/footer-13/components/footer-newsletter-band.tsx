@@ -12,7 +12,7 @@ import { SocialLogo } from "@/registry/healing/ui/social-button"
 
 // Block footer-13 (Figma Footer 1517:334473, type large-06): dải bản tin nền bg-secondary_alt đệm 48 (mobile 40): "Join our
 // newsletter" Text xl Semibold (mobile lg), mô tả Text md text-tertiary, ô đăng ký rộng 400 phải (mobile xếp dọc, nút tràn rộng).
-// Phần dưới như footer-06: logo, mô tả, huy hiệu đánh giá, 5 cột liên kết; hàng bản quyền và 5 mạng xã hội (bỏ AngelList, Layers: FB-107).
+// Phần dưới như footer-06: logo, mô tả, huy hiệu đánh giá, 5 cột liên kết; hàng bản quyền và 5 mạng xã hội (bỏ AngelList, Layers).
 // theme brand: dải bản tin cùng nền bg-brand-section, kẻ dưới border-brand-alt; chữ on-brand; ô nhập giữ nền trắng.
 
 type FooterColumn = { title: string; links: { label: string; href: string }[] }

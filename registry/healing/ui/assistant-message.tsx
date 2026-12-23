@@ -4,12 +4,27 @@ import * as React from "react"
 import { ChevronLeftIcon, ChevronRightIcon, CircleWarningIcon } from "@healing-icons/react"
 import { Sparkle2Icon } from "@healing-icons/react/fill"
 
+import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 import { Button } from "@/registry/healing/ui/button"
 import { ButtonUtility, type ButtonUtilityProps } from "@/registry/healing/ui/button-utility"
 
 // Figma Assistant message (18368:1931), .Message branch (18367:1781). Bảng ánh xạ: docs/mapping/assistant-message.md.
 // Một lượt hội thoại với trợ lý AI: user là bong bóng canh phải, assistant là chữ trần rộng hết cột.
+
+const LABELS = {
+  you: "You said",
+  assistant: "Assistant said",
+  sending: "Sending…",
+  thinking: "Thinking…",
+  error: "Something went wrong.",
+  retry: "Retry",
+  actions: "Message actions",
+  versions: "Response versions",
+  previous: "Previous response",
+  next: "Next response",
+  version: (current: number, count: number) => `Response ${current} of ${count}`,
+}
 
 type AssistantMessageFrom = "user" | "assistant"
 type AssistantMessageStatus = "default" | "pending" | "error"
@@ -55,15 +70,16 @@ function AssistantMessage({
   children,
   actions,
   branch,
-  sendingText = "Sending…",
-  thinkingText = "Thinking…",
-  errorText = "Something went wrong.",
+  sendingText,
+  thinkingText,
+  errorText,
   onRetry,
-  retryLabel = "Retry",
+  retryLabel,
   label,
   className,
   ...props
 }: AssistantMessageProps) {
+  const labels = useLabels("assistant-message", LABELS)
   const user = from === "user"
   const thinking = !user && status === "pending"
   const toolbar = status === "default" && (branch || actions)
@@ -72,7 +88,7 @@ function AssistantMessage({
       data-slot="assistant-message"
       data-from={from}
       data-status={status}
-      aria-label={label ?? (user ? "You said" : "Assistant said")}
+      aria-label={label ?? (user ? labels.you : labels.assistant)}
       aria-busy={thinking || undefined}
       className={cn("flex w-full flex-col gap-md", user ? "items-end" : "items-start", className)}
       {...props}
@@ -80,7 +96,7 @@ function AssistantMessage({
       {thinking ? (
         <div className="flex items-center gap-md text-md text-tertiary">
           <Sparkle2Icon aria-hidden className="size-5 shrink-0 text-fg-brand-secondary" />
-          {thinkingText}
+          {thinkingText ?? labels.thinking}
         </div>
       ) : (
         <div
@@ -93,14 +109,14 @@ function AssistantMessage({
           {children}
         </div>
       )}
-      {user && status === "pending" ? <p className="text-xs text-tertiary">{sendingText}</p> : null}
+      {user && status === "pending" ? <p className="text-xs text-tertiary">{sendingText ?? labels.sending}</p> : null}
       {status === "error" ? (
         <div role="alert" className={cn("flex items-center", user ? "gap-xs" : "gap-md")}>
           <CircleWarningIcon aria-hidden className={cn("shrink-0 text-fg-error-secondary", user ? "size-4" : "size-5")} />
-          <span className={cn("text-error-primary", user ? "text-xs" : "text-sm")}>{errorText}</span>
+          <span className={cn("text-error-primary", user ? "text-xs" : "text-sm")}>{errorText ?? labels.error}</span>
           {onRetry ? (
             <Button size="2xs" hierarchy="secondary" onClick={onRetry}>
-              {retryLabel}
+              {retryLabel ?? labels.retry}
             </Button>
           ) : null}
         </div>
@@ -117,10 +133,11 @@ function AssistantMessage({
 
 /** Hàng hành động: role toolbar, các nút cách 2. Figma slot actions. */
 function AssistantMessageActions({ className, ...props }: React.ComponentProps<"div">) {
+  const labels = useLabels("assistant-message", LABELS)
   return (
     <div
       role="toolbar"
-      aria-label={props["aria-labelledby"] ? undefined : (props["aria-label"] ?? "Message actions")}
+      aria-label={props["aria-labelledby"] ? undefined : (props["aria-label"] ?? labels.actions)}
       data-slot="assistant-message-actions"
       className={cn("flex items-center gap-xxs", className)}
       {...props}
@@ -151,30 +168,31 @@ function AssistantMessageBranch({
   count,
   onPrevious,
   onNext,
-  previousLabel = "Previous response",
-  nextLabel = "Next response",
-  formatLabel = (c, n) => `Response ${c} of ${n}`,
+  previousLabel,
+  nextLabel,
+  formatLabel,
   className,
   ...props
 }: AssistantMessageBranchProps) {
+  const labels = useLabels("assistant-message", LABELS)
   return (
     <div
       role="group"
-      aria-label={props["aria-label"] ?? "Response versions"}
+      aria-label={props["aria-label"] ?? labels.versions}
       data-slot="assistant-message-branch"
       className={cn("flex items-center gap-xxs", className)}
       {...props}
     >
-      <ButtonUtility size="xs" hierarchy="tertiary" icon={<ChevronLeftIcon />} accessibleLabel={previousLabel} disabled={current <= 1} onClick={onPrevious} />
+      <ButtonUtility size="xs" hierarchy="tertiary" icon={<ChevronLeftIcon />} accessibleLabel={previousLabel ?? labels.previous} disabled={current <= 1} onClick={onPrevious} />
       <span className="text-sm text-tertiary tabular-nums">
         <span aria-hidden>
           {current}/{count}
         </span>
         <span className="sr-only" aria-live="polite">
-          {formatLabel(current, count)}
+          {(formatLabel ?? labels.version)(current, count)}
         </span>
       </span>
-      <ButtonUtility size="xs" hierarchy="tertiary" icon={<ChevronRightIcon />} accessibleLabel={nextLabel} disabled={current >= count} onClick={onNext} />
+      <ButtonUtility size="xs" hierarchy="tertiary" icon={<ChevronRightIcon />} accessibleLabel={nextLabel ?? labels.next} disabled={current >= count} onClick={onNext} />
     </div>
   )
 }

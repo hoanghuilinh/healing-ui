@@ -4,12 +4,15 @@ import * as React from "react"
 import { CircleWarningIcon } from "@healing-icons/react"
 import { Upload4Icon } from "@healing-icons/react/fill"
 
+import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 import { Avatar, AvatarFallback, AvatarImage, type AvatarShape } from "@/registry/healing/ui/avatar"
 import { Button } from "@/registry/healing/ui/button"
 
 // Figma Image upload (13781:94629), bảng ánh xạ docs/mapping/image-upload.md.
 // Ảnh xem trước (Avatar 3xl 64) bên trái, khối chữ và nút Upload, Remove bên phải. Khác File upload: một ảnh, không dropzone.
+
+const LABELS = { upload: "Upload", remove: "Remove", uploading: "Uploading..." }
 
 type ImageUploadProps = Omit<React.ComponentProps<"div">, "title" | "onChange"> & {
   /** vertical (mặc định): ảnh căn đầu khối chữ · horizontal: ảnh căn giữa dọc. */
@@ -51,13 +54,14 @@ function ImageUpload({
   onFileSelect,
   onRemove,
   accept = "image/*",
-  uploadLabel = "Upload",
-  removeLabel = "Remove",
-  uploadingLabel = "Uploading...",
+  uploadLabel,
+  removeLabel,
+  uploadingLabel,
   disabled,
   className,
   ...props
 }: ImageUploadProps) {
+  const labels = useLabels("image-upload", LABELS)
   const inputRef = React.useRef<HTMLInputElement>(null)
   const id = React.useId()
   const titleId = `${id}-title`
@@ -94,21 +98,21 @@ function ImageUpload({
             hierarchy="secondary"
             iconLeading={<Upload4Icon />}
             loading={uploading}
-            loadingLabel={uploadingLabel}
+            loadingLabel={uploadingLabel ?? labels.uploading}
             disabled={disabled}
             aria-describedby={error != null ? errorId : undefined}
             onClick={() => inputRef.current?.click()}
           >
-            {uploadLabel}
+            {uploadLabel ?? labels.upload}
           </Button>
           {src && onRemove && !uploading && (
             <Button size="sm" hierarchy="tertiary" tone="danger" disabled={disabled} onClick={onRemove}>
-              {removeLabel}
+              {removeLabel ?? labels.remove}
             </Button>
           )}
         </div>
         <span aria-live="polite" className="sr-only">
-          {uploading ? uploadingLabel : ""}
+          {uploading ? (uploadingLabel ?? labels.uploading) : ""}
         </span>
         <input
           ref={inputRef}

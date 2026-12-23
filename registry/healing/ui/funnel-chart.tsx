@@ -8,7 +8,7 @@ import {
 } from "@/registry/healing/ui/chart-base"
 import { ChartMarks } from "@/registry/healing/ui/chart-marks"
 
-// Funnel chart theo Figma 17065:3240 (docs/mapping/chart.md, Claude tự duyệt theo A13 ngày 23/12/2026).
+// Funnel chart theo Figma 17065:3240 (docs/mapping/chart.md).
 // Cột và hàng dựng bằng HTML: chữ xuống dòng được, chạy trong Server Component.
 
 type FunnelStep = {

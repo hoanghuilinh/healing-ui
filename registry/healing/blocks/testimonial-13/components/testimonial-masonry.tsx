@@ -12,7 +12,7 @@ import { COMPANY_LOGOS, type CompanyLogo } from "./company-logos-testimonial-13"
 // Dưới desktop: một cột 4 thẻ đầu cách 20. Đáy khung mờ dần 200 (Figma Gradient mask, CSS mask-image).
 // Thẻ bo 12 viền trong border-secondary nền bg-primary-alt, đệm 32 (mobile 24), hai khối cách 48 (mobile 32): logo cao 32 cách
 // trích dẫn Text md 12; người: Avatar xl tròn cách 12, tên Text md Semibold kèm tích xanh 16, chức danh Text md.
-// Figma dùng gạch ngang dài trong trích dẫn đầu và gõ "Mangolia"; code đổi thành dấu phẩy và "Magnolia" (FB-97).
+// Figma dùng gạch ngang dài trong trích dẫn đầu và gõ "Mangolia"; code đổi thành dấu phẩy và "Magnolia".
 // Avatar dùng chữ viết tắt thay ảnh; logo là logo hư cấu (company-logos.ts), thay bằng logo thật khi dùng.
 // theme brand: nền bg-brand-section, thẻ bg-brand-section-subtle không viền, chữ và logo on-brand.
 

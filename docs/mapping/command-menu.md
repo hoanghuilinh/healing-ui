@@ -28,7 +28,7 @@
 ## Khác (có lý do)
 
 - Mục cao 36 cho mọi dòng: Kbd 24 thu lề âm 2 để dòng có phím tắt không cao hơn dòng không có (Figma 36 và 40 lẫn nhau).
-- Danh sách có tên "Kết quả" và tabIndex -1: axe đòi listbox có tên và vùng cuộn được phải nhận focus; focus vẫn ở ô tìm.
+- Danh sách có tên "Results" và tabIndex -1: axe đòi listbox có tên và vùng cuộn được phải nhận focus; focus vẫn ở ô tìm.
 - Lọc không phân biệt dấu (Base UI dùng Intl.Collator): gõ "thanh" ra cả "thành viên" và "Thanh toán".
 - Phím tắt mở bảng do trang tự bắt (⌘K đã dành cho Search của docs, ví dụ dùng ⌘⇧K).
 

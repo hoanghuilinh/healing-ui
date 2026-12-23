@@ -34,7 +34,11 @@ const PROPS = [
     "interactive",
   ],
   ["weekStartsOn", "1 Thứ hai · 0 Chủ nhật", "1"],
-  ["locale", "chuỗi Intl cho tên tháng, thứ, tên đọc của ô", '"en-US"'],
+  [
+    "locale",
+    "chuỗi Intl cho tên tháng, thứ, thứ tự năm tháng, tên đọc của ô",
+    "theo LabelsProvider, rồi en-US",
+  ],
   ["today", "ngày coi là hôm nay (demo, test)", "ngày máy"],
   ["fromYear, toYear", "khoảng năm của ô chọn năm", "hôm nay -100, +10"],
 ] as const
@@ -163,7 +167,10 @@ export default function CalendarPage() {
             Figma desktop mở lưới tháng, năm (.Date picker period grid) từ Month
             year selector; code mở listbox (Select) như dòng A11y của Figma.
           </li>
-          <li>Chưa làm chấm sự kiện (showActiveDot): để cho Event calendar.</li>
+          <li>
+            showActiveDot (chấm sự kiện, bật tay từng ô) là hasEvent: hàm trả
+            lời theo từng ngày.
+          </li>
         </>
       }
     />

@@ -12,7 +12,7 @@ import {
 } from "@/registry/healing/ui/chart-base"
 import { ChartMarks } from "@/registry/healing/ui/chart-marks"
 
-// Heatmap theo Figma 17065:3162 (docs/mapping/chart.md, Claude tự duyệt theo A13 ngày 23/12/2026).
+// Heatmap theo Figma 17065:3162 (docs/mapping/chart.md).
 // Figma một set, type matrix | calendar; code tách hai component vì dữ liệu khác hình: Heatmap (hàng × cột) và
 // CalendarHeatmap (từng ngày theo tuần). Vẽ bằng lưới CSS, không cần Recharts.
 

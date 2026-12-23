@@ -2,8 +2,8 @@ import * as React from "react"
 
 import { cn } from "@/registry/healing/lib/utils"
 
-// Payment method icon theo Figma 1142:83268 (docs/mapping/payment-method-icon.md, Claude tự duyệt theo CLAUDE.md A13
-// ngày 22/12/2026). Chỉ có hình thẻ trung tính (paymentMethod card, card-dark): logo hãng là nhãn hiệu của họ, dự án
+// Payment method icon theo Figma 1142:83268 (docs/mapping/payment-method-icon.md).
+// Chỉ có hình thẻ trung tính (paymentMethod card, card-dark): logo hãng là nhãn hiệu của họ, dự án
 // tự gắn bản được phép dùng qua children.
 // A11y (Figma): cạnh chữ cùng nghĩa thì là hình trang trí (mặc định aria-hidden); đứng một mình thì truyền aria-label.
 

@@ -15,7 +15,7 @@ const LIST_PROPS = [
 ] as const
 const ITEM_PROPS = [
   ["status", "pending (icon gạch, text-tertiary) · met (icon tích tròn, text-success-primary) · failed (icon x, text-error-primary)", "pending"],
-  ["statusLabel", "chữ đọc kèm trạng thái (ẩn), mặc định chưa đạt, đã đạt, không đạt", ""],
+  ["statusLabel", "chữ đọc kèm trạng thái (ẩn), theo status", "not met yet, met, not met"],
   ["children", "nội dung điều kiện, tự xuống dòng", ""],
 ] as const
 
@@ -88,7 +88,7 @@ export default function RequirementListPage() {
       shadcnMap={REQUIREMENT_LIST_SHADCN_MAP}
       shadcnDiff={
         <>
-          <li>shadcn không có. Tên theo Figma; bảng mapping lúc kiểm kê để ở Blocks, nhưng danh sách có vai trò riêng (ul, aria-live, trạng thái đọc bằng chữ) nên thành component (A1b).</li>
+          <li>shadcn không có. Tên theo Figma; là component chứ không phải block vì có vai trò riêng (ul, aria-live, trạng thái đọc bằng chữ).</li>
         </>
       }
       figmaDiff={

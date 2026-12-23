@@ -16,6 +16,7 @@ const PROPS = [
   ["min, max", "giới hạn; tới giới hạn thì nút tăng hoặc giảm tự khoá", ""],
   ["step, largeStep", "bước của mũi tên và nút; bước lớn của Page Up, Page Down", "1, 10"],
   ["format", "Intl.NumberFormatOptions: tiền tệ, phần trăm, số thập phân", ""],
+  ["locale", "cách viết và đọc số khi gõ: en-US 1,234.5 · vi-VN 1.234,5", "theo LabelsProvider, rồi en-US"],
   ["size", "xs · sm · md · lg: cao 32, 36, 40, 44 như Input", "md"],
   ["controls", "horizontal (nút − và + hai bên, số căn giữa) · vertical (mũi tên bên phải)", "horizontal"],
   ["invalid", "viền lỗi, aria-invalid; trong Field invalid thì tự có", "false"],
@@ -139,7 +140,7 @@ export default function NumberInputPage() {
           <li>Nhãn và gợi ý (showLabel, showHint) đặt ngoài bằng Field, như Input.</li>
           <li>A11y của Figma ghi role spinbutton; Base UI dùng textbox có aria-roledescription &quot;Number field&quot; (đọc đúng số đã định dạng), phím giống spinbutton.</li>
           <li>state hover, focused do trình duyệt; read-only là readOnly.</li>
-          <li>Mũi tên dùng chevron-up, chevron-down cỡ 12 (14 ở lg) vì gói icon chưa có chevron-up-small, chevron-down-small (FB-62).</li>
+          <li>Mũi tên dùng chevron-up, chevron-down cỡ 12 (14 ở lg) vì gói icon chưa có chevron-up-small, chevron-down-small.</li>
         </>
       }
     />

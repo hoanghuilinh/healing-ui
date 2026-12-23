@@ -3,6 +3,7 @@
 import * as React from "react"
 import { Slider as SliderPrimitive } from "@base-ui/react/slider"
 
+import { useLocale } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 
 // Slider field theo Figma Slider field (18752:600): ô nhập có thanh tô theo giá trị, nhãn trái, số phải.
@@ -44,6 +45,7 @@ type SliderFieldProps = Omit<
   tone?: SliderFieldTone
   /** Định dạng số hiện bên phải và đọc cho trình đọc, ví dụ { style: "unit", unit: "percent" }. */
   format?: Intl.NumberFormatOptions
+  /** Cách viết số. Mặc định theo LabelsProvider, không có thì "en-US". */
   locale?: Intl.LocalesArgument
 }
 
@@ -64,11 +66,13 @@ function SliderField({
   max = 100,
   step = 1,
   format,
-  locale,
+  locale: localeProp,
   disabled,
   className,
   ...props
 }: SliderFieldProps) {
+  const sharedLocale = useLocale()
+  const locale = localeProp ?? sharedLocale
   const [inner, setInner] = React.useState(defaultValue ?? min)
   const value = valueProp ?? inner
   const [editing, setEditing] = React.useState(false)

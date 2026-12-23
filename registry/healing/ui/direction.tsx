@@ -7,7 +7,7 @@ import {
   type TextDirection,
 } from "@base-ui/react/direction-provider"
 
-// Không có hình Figma (bảng mapping: hành vi). Như shadcn Direction (bản Base UI): báo hướng chữ cho mọi component
+// Không có hình Figma, chỉ có hành vi. Như shadcn Direction (bản Base UI): báo hướng chữ cho mọi component
 // Base UI bên trong (phím mũi tên của Slider, Tabs, Menu, Radio group đảo chiều, Popover lật bên). Hướng hiển thị
 // vẫn do thuộc tính dir của HTML quyết định: đặt dir trên <html> hoặc thẻ bọc, cùng giá trị với provider.
 

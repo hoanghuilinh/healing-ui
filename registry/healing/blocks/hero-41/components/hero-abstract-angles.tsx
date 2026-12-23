@@ -18,7 +18,7 @@ import { AngledEdge } from "@/registry/healing/blocks/hero-41/components/angled-
 //   cùng một trình phát nên hai block chỉ khác trạng thái ban đầu của ảnh Figma.
 // - 03: màn hình phẳng 1024 x 682 (ScreenPlain), mobile 342 x 228.
 // - 04: laptop 1024 (LaptopMockup), cắt còn 416 sát đáy, mobile 342.
-// Tiêu đề desktop ngắt dòng sau "teams." như Figma (U+2028). Figma badge còn chữ mẫu "Label": code ghi "What’s new?" như FB-125 (FB-127).
+// Tiêu đề desktop ngắt dòng sau "teams." như Figma (U+2028). Figma badge còn chữ mẫu "Label": code ghi "What’s new?".
 
 export type HeroAbstractAnglesType =
   | "abstract-angles-01"

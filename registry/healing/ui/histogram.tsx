@@ -26,12 +26,12 @@ import {
   type CartesianChartProps,
 } from "@/registry/healing/ui/cartesian-frame"
 import {
-  chartText,
+  useChartText,
   niceAxis,
   type ChartConfig,
 } from "@/registry/healing/ui/chart-base"
 
-// Histogram theo Figma 17070:3379 (docs/mapping/chart.md, Claude tự duyệt theo A13 ngày 23/12/2026).
+// Histogram theo Figma 17070:3379 (docs/mapping/chart.md).
 
 type HistogramBin = {
   /** Cận dưới, tính cả số này. */
@@ -252,7 +252,7 @@ function Histogram(props: HistogramProps) {
     color = "var(--color-chart-1)",
     ...rest
   } = props
-  const text = chartText(rest)
+  const text = useChartText(rest)
   const names = text.labels
   const countLabel = givenCountLabel ?? names.count
   const valueFormatter = givenFormatter ?? text.number
@@ -292,6 +292,7 @@ function Histogram(props: HistogramProps) {
   ].map(valueFormatter)
   const layers = cartesianLayers({
     chart,
+    text,
     ticks: niceAxis(bins.map((bin) => bin.count)),
     swatch,
     bars: true,

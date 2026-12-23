@@ -50,11 +50,11 @@ test("description list: cấu trúc, số đo, layout", async ({ page }) => {
   expect((await m.locator("[data-slot=description-list-item]").first().boundingBox())!.height).toBe(48)
   expect((await m.locator("dt").first().boundingBox())!.width).toBe(200)
 
-  // Nút hành động: hàng vẫn 40; giá trị trống hiện "Chưa đặt".
+  // Nút hành động: hàng vẫn 40; giá trị trống hiện "Not set".
   const a = lists.nth(5)
   expect((await a.locator("[data-slot=description-list-item]").first().boundingBox())!.height).toBe(40)
-  await expect(a.getByRole("button", { name: "Chép mã đơn" })).toBeVisible()
-  await expect(a.locator("dd").last()).toHaveText("Chưa đặt")
+  await expect(a.getByRole("button", { name: "Copy order ID" })).toBeVisible()
+  await expect(a.locator("dd").last()).toHaveText("Not set")
 })
 
 test("description list: grid một cột trên mobile", async ({ page }) => {

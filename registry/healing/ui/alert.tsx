@@ -10,15 +10,18 @@ import {
   TriangleWarningIcon as TriangleWarningFillIcon,
 } from "@healing-icons/react/fill"
 
+import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 import { CloseButton } from "@/registry/healing/ui/close-button"
 import { FeaturedIcon, type FeaturedIconColor } from "@/registry/healing/ui/featured-icon"
 
-// Alert theo Figma Alert 1130:81134 (docs/mapping/alert.md, Claude tự duyệt theo A13, 16/12/2026).
+// Alert theo Figma Alert 1130:81134 (docs/mapping/alert.md).
 // floating: khung bo 12, padding 16, icon cách chữ 12; dưới 768 px icon và nút X một hàng, chữ xuống dưới.
 // full-width: dải sát mép, không bo, nội dung giữa rộng tối đa 1280, padding 12 / 20; tiêu đề và mô tả cùng dòng.
 // Figma: full-width stroke icon cách chữ 16 (lighter 8).
 // stroke: nền bg-primary_alt, viền border-primary, shadow-xs, Featured icon outline md; lighter: nền nhạt theo intent, icon fill 20.
+
+const LABELS = { close: "Close alert" }
 
 type AlertIntent = "neutral" | "information" | "error" | "warning" | "success"
 type AlertVariant = "stroke" | "lighter" | "light" | "filled" | "dark"
@@ -138,12 +141,14 @@ function Alert({
   size = "md",
   icon,
   onClose,
-  closeLabel = "Close alert",
+  closeLabel: closeLabelProp,
   role,
   className,
   children,
   ...props
 }: AlertProps) {
+  const labels = useLabels("alert", LABELS)
+  const closeLabel = closeLabelProp ?? labels.close
   const t = INTENT[intent]
   if (layout === "banner") {
     const b = BANNER[variant][intent]
@@ -164,7 +169,7 @@ function Alert({
               size === "md" ? "py-xl" : "py-sm",
               "pr-5xl pl-2xl tablet:items-center tablet:justify-center tablet:px-5xl",
               size === "sm" ? "items-center" : "items-start",
-              // light: Link gray (text-tertiary) trên nền *-secondary ở chế độ tối dưới 4.5:1 (FB-73): Link trong dải dùng text-secondary.
+              // light: Link gray (text-tertiary) trên nền *-secondary ở chế độ tối dưới 4.5:1: Link trong dải dùng text-secondary.
               variant === "light" && "[&_[data-slot=alert-actions]_a]:text-secondary",
               b.bg,
               className

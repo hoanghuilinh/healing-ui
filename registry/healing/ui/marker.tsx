@@ -5,7 +5,7 @@ import { cva, type VariantProps } from "class-variance-authority"
 
 import { cn } from "@/registry/healing/lib/utils"
 
-// Không có hình Figma (bảng mapping). Như shadcn Marker: dòng trạng thái, ghi chú hệ thống, dòng có kẻ dưới, hoặc
+// Không có hình Figma. Như shadcn Marker: dòng trạng thái, ghi chú hệ thống, dòng có kẻ dưới, hoặc
 // nhãn ngăn (ngày) giữa hội thoại. Màu, cỡ theo token Healing: chữ Text sm text-tertiary, icon 16 fg-quaternary,
 // đường ngăn border-secondary (như Separator có chữ).
 

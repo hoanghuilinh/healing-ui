@@ -3,6 +3,7 @@
 import * as React from "react"
 import { Dialog as DialogPrimitive } from "@base-ui/react/dialog"
 
+import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 import {
   ColorPicker,
@@ -10,16 +11,19 @@ import {
 } from "@/registry/healing/ui/color-picker"
 import { DialogOverlay } from "@/registry/healing/ui/dialog"
 
-// Color picker modal theo Figma 12427:142023 (docs/mapping/color-picker.md, Claude tự duyệt theo CLAUDE.md A13
-// ngày 22/12/2026): ColorPicker variant palette trong hộp thoại, giữa màn hình, cách mép 16 ở mobile.
+// Color picker modal theo Figma 12427:142023 (docs/mapping/color-picker.md):
+// ColorPicker variant palette trong hộp thoại, giữa màn hình, cách mép 16 ở mobile.
 // A11y (Figma): role=dialog, aria-modal; mở thì focus vào ô màu đang chọn, Esc đóng và trả focus về nút mở;
 // nút Close chỉ hiện khi focus bằng bàn phím (Figma không có nút đóng).
+
+const LABELS = { title: "Choose a color", close: "Close" }
 
 type ColorPickerModalProps = Omit<ColorPickerProps, "bare" | "title"> & {
   /** Nút mở, ví dụ <Button>. Không có thì điều khiển bằng open. */
   trigger?: React.ReactElement
   /** Tên hộp thoại (trình đọc màn hình). Mặc định "Choose a color". */
   title?: string
+  /** Chữ nút đóng (chỉ hiện khi focus bằng bàn phím). Mặc định "Close". */
   closeLabel?: string
   open?: boolean
   defaultOpen?: boolean
@@ -29,8 +33,8 @@ type ColorPickerModalProps = Omit<ColorPickerProps, "bare" | "title"> & {
 /** Hộp thoại chọn màu đầy đủ (Figma Color picker modal). */
 function ColorPickerModal({
   trigger,
-  title = "Choose a color",
-  closeLabel = "Close",
+  title,
+  closeLabel,
   open,
   defaultOpen,
   onOpenChange,
@@ -38,6 +42,7 @@ function ColorPickerModal({
   className,
   ...pickerProps
 }: ColorPickerModalProps) {
+  const labels = useLabels("color-picker-modal", LABELS)
   const popupRef = React.useRef<HTMLDivElement>(null)
   return (
     <DialogPrimitive.Root
@@ -68,11 +73,11 @@ function ColorPickerModal({
           )}
         >
           <DialogPrimitive.Title className="sr-only">
-            {title}
+            {title ?? labels.title}
           </DialogPrimitive.Title>
           <ColorPicker variant={variant} {...pickerProps} />
           <DialogPrimitive.Close className="absolute top-md right-md z-3 rounded-md bg-primary px-lg py-sm text-sm font-semibold text-secondary shadow-md outline-none not-focus-visible:sr-only focus-visible:shadow-focus-ring">
-            {closeLabel}
+            {closeLabel ?? labels.close}
           </DialogPrimitive.Close>
         </DialogPrimitive.Popup>
       </DialogPrimitive.Portal>

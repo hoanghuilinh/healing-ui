@@ -9,7 +9,7 @@ test("timeline: cấu trúc và trạng thái", async ({ page }) => {
   const list = page.locator("ol[data-slot=timeline]").first()
   await expect(list.locator("> li")).toHaveCount(4)
   await expect(list.locator("> li[aria-current=step]")).toContainText("Đang giao")
-  await expect(list.locator("> li").first()).toContainText("(Đã xong)")
+  await expect(list.locator("> li").first()).toContainText("(completed)")
   await expect(list.locator("> li").first().locator("time")).toHaveAttribute("datetime", "2026-12-17T09:12")
   // Mốc cuối ẩn đường nối, mốc khác có.
   await expect(list.locator("> li").last().locator("[data-slot=timeline-connector]")).toBeHidden()

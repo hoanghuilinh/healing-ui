@@ -175,7 +175,7 @@ export const BADGE_ICON: Record<BadgeColor, { light: string; strong: string }> =
   }
 export const BADGE_ICON_SOLID = "text-fg-primary-on-inverse"
 
-/** Nút xoá surface default: icon 700; hover nền 200 (FB-24, CS-020), icon 800. */
+/** Nút xoá surface default: icon 700; hover nền 200, icon 800. */
 export const BADGE_CLOSE: Record<BadgeColor, string> = {
   gray: "text-utility-neutral-700 hover:bg-utility-neutral-200 hover:text-utility-neutral-800",
   brand:
@@ -214,8 +214,8 @@ export const BADGE_CLOSE_SOLID: Record<BadgeColor, string> = {
   orange: "text-fg-primary-on-inverse hover:bg-utility-orange-800",
 }
 
-// Padding trái, phải và gap đọc từ biến gắn trong Figma (12/12/2026), theo size, dáng (pill / bo góc) và nội dung phụ.
-// Phía có nội dung phụ (icon, chấm) hẹp một bậc, phía chữ giữ nguyên (FB-25, Figma CS-029 sửa các ô lệch quy luật).
+// Padding trái, phải và gap đọc từ biến gắn trong Figma, theo size, dáng (pill / bo góc) và nội dung phụ.
+// Phía có nội dung phụ (icon, chấm) hẹp một bậc, phía chữ giữ nguyên.
 type Pad = Record<BadgeSize, Record<BadgeSlot, string>>
 export const BADGE_PAD: Record<"pill" | "rounded", Pad> = {
   pill: {

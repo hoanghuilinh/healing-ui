@@ -3,6 +3,7 @@
 import * as React from "react"
 import { ArrowDownIcon, GlobeIcon, UserIcon } from "@healing-icons/react"
 
+import { Avatar, AvatarFallback } from "@/registry/healing/ui/avatar"
 import { Dot } from "@/registry/healing/ui/dot"
 import { Field, FieldDescription, FieldError, FieldLabel } from "@/registry/healing/ui/field"
 import {
@@ -131,6 +132,52 @@ export function DotExample() {
             <SelectItem key={s.value} value={s.value}>
               <Dot size="md" color={s.color} aria-hidden="true" />
               {s.label}
+            </SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
+    </Field>
+  )
+}
+
+const ASSIGNEES = [
+  { value: "an", name: "Nguyễn An", initials: "NA", email: "an@example.com" },
+  { value: "binh", name: "Trần Bình", initials: "TB", email: "binh@example.com" },
+  { value: "chi", name: "Lê Chi", initials: "LC", email: "chi@example.com" },
+]
+
+/** Tên đứng ngay cạnh nên ảnh đại diện chỉ để trang trí (aria-hidden). */
+function PersonAvatar({ initials }: { initials: string }) {
+  return (
+    <Avatar size="xs" aria-hidden="true">
+      <AvatarFallback>{initials}</AvatarFallback>
+    </Avatar>
+  )
+}
+
+export function AvatarExample() {
+  return (
+    <Field className="max-w-80">
+      <FieldLabel>Người phụ trách</FieldLabel>
+      <Select items={ASSIGNEES.map((p) => ({ value: p.value, label: p.name }))} defaultValue="an">
+        <SelectTrigger>
+          <SelectValue>
+            {(value: string) => {
+              const p = ASSIGNEES.find((x) => x.value === value)
+              return p ? (
+                <>
+                  <PersonAvatar initials={p.initials} />
+                  {p.name}
+                </>
+              ) : null
+            }}
+          </SelectValue>
+        </SelectTrigger>
+        <SelectContent>
+          {ASSIGNEES.map((p) => (
+            <SelectItem key={p.value} value={p.value} description={p.email}>
+              <PersonAvatar initials={p.initials} />
+              {p.name}
             </SelectItem>
           ))}
         </SelectContent>

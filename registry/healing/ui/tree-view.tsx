@@ -5,8 +5,8 @@ import { CheckIcon, ChevronRightIcon } from "@healing-icons/react"
 
 import { cn } from "@/registry/healing/lib/utils"
 
-// Tree view theo Figma Tree view 12451:566966 và .Tree view item 12450:557173 (docs/mapping/tree-view.md,
-// Claude tự duyệt theo CLAUDE.md A13 ngày 17/12/2026). Base UI chưa có Tree: tự dựng theo APG Tree view.
+// Tree view theo Figma Tree view 12451:566966 và .Tree view item 12450:557173 (docs/mapping/tree-view.md).
+// Base UI chưa có Tree: tự dựng theo APG Tree view.
 // role tree, treeitem (aria-expanded, aria-selected, aria-level), group; roving tabindex; phím ↑ ↓ → ← Home End,
 // Enter, Space, gõ chữ. Nhánh đóng không render con, nên "mục đang thấy" lấy theo thứ tự DOM.
 
@@ -30,7 +30,7 @@ const LevelCtx = React.createContext(1)
 
 function useTree() {
   const ctx = React.useContext(TreeCtx)
-  if (!ctx) throw new Error("TreeViewItem phải nằm trong TreeView")
+  if (!ctx) throw new Error("TreeViewItem must be used inside <TreeView>.")
   return ctx
 }
 

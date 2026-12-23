@@ -27,7 +27,7 @@ import { VideoPlayer } from "@/registry/healing/ui/video-player"
 // 528x400 cắt mép có hai khung iPhone 244 (features-40, dựng 314 thu nhỏ) ở (60, 64) và (224, 32), chữ Text lg căn giữa.
 // Mobile: laptop và ô điện thoại thu nhỏ theo bề rộng 263 (màn 375 trừ đệm 32 và 24 hai bên).
 // Figma có dấu gạch ngang dài trong chữ mẫu (giữa "fun" và "welcome", trước "The team", giữa "email" và "we’ll"): code dùng dấu
-// phẩy và bỏ dấu (FB-132).
+// phẩy và bỏ dấu.
 
 export type EmailTemplateType =
   | "simple-welcome-01"
@@ -51,7 +51,7 @@ const INSTAGRAM = [
 const LINK =
   "rounded-xs underline underline-offset-2 outline-none focus-visible:shadow-focus-ring"
 
-/** Logo tạm (logomark brand có AsteriskIcon và chữ) như navbar-01, tới khi có component Logo. */
+/** Logo tạm (logomark brand có AsteriskIcon và chữ) như navbar-01: thay bằng logo thật của sản phẩm. */
 function EmailLogo({ small = false }: { small?: boolean }) {
   return (
     <a

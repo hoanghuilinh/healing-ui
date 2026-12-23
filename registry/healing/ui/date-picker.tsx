@@ -4,6 +4,7 @@ import * as React from "react"
 import { Dialog as DialogPrimitive } from "@base-ui/react/dialog"
 import { CalendarIcon, ClockIcon } from "@healing-icons/react"
 
+import { useLabels, useLocale } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 import { Button } from "@/registry/healing/ui/button"
 import { Calendar, type DateRange } from "@/registry/healing/ui/calendar"
@@ -53,50 +54,90 @@ type TimeOption = string | { value: string; disabled?: boolean }
 
 type Preset = { label: string; range: (today: Date) => DateRange }
 
+const LABELS = {
+  selectDate: "Select date",
+  selectDates: "Select dates",
+  chooseDate: "Choose date",
+  chooseDates: "Choose dates",
+  cancel: "Cancel",
+  apply: "Apply",
+  date: "Date",
+  start: "Start date",
+  end: "End date",
+  time: "Time",
+  selectTime: "Select time",
+  availableTimes: "Available times",
+  noDates: "No dates selected",
+  /** Số ngày của khoảng đang chọn. */
+  days: (count: number) => (count === 1 ? "1 day" : `${count} days`),
+  ranges: "Date ranges",
+  selectRange: "Select range",
+  today: "Today",
+  yesterday: "Yesterday",
+  thisWeek: "This week",
+  lastWeek: "Last week",
+  thisMonth: "This month",
+  lastMonth: "Last month",
+  thisYear: "This year",
+  lastYear: "Last year",
+}
+type PresetKey = Extract<
+  keyof typeof LABELS,
+  "today" | "yesterday" | `${"this" | "last"}${"Week" | "Month" | "Year"}`
+>
+
 const addDays = (d: Date, n: number) =>
   new Date(d.getFullYear(), d.getMonth(), d.getDate() + n)
 const startOfWeek = (d: Date) => addDays(d, -((d.getDay() + 6) % 7))
 
-const DEFAULT_PRESETS: Preset[] = [
-  { label: "Today", range: (t) => ({ from: t, to: t }) },
+/** Danh sách mặc định; tên đổi theo LabelsProvider, kể cả khi dùng lại trong presets. */
+const DEFAULT_PRESETS: (Preset & { key: PresetKey })[] = [
+  { key: "today", label: LABELS.today, range: (t) => ({ from: t, to: t }) },
   {
-    label: "Yesterday",
+    key: "yesterday",
+    label: LABELS.yesterday,
     range: (t) => ({ from: addDays(t, -1), to: addDays(t, -1) }),
   },
   {
-    label: "This week",
+    key: "thisWeek",
+    label: LABELS.thisWeek,
     range: (t) => ({ from: startOfWeek(t), to: addDays(startOfWeek(t), 6) }),
   },
   {
-    label: "Last week",
+    key: "lastWeek",
+    label: LABELS.lastWeek,
     range: (t) => ({
       from: addDays(startOfWeek(t), -7),
       to: addDays(startOfWeek(t), -1),
     }),
   },
   {
-    label: "This month",
+    key: "thisMonth",
+    label: LABELS.thisMonth,
     range: (t) => ({
       from: new Date(t.getFullYear(), t.getMonth(), 1),
       to: new Date(t.getFullYear(), t.getMonth() + 1, 0),
     }),
   },
   {
-    label: "Last month",
+    key: "lastMonth",
+    label: LABELS.lastMonth,
     range: (t) => ({
       from: new Date(t.getFullYear(), t.getMonth() - 1, 1),
       to: new Date(t.getFullYear(), t.getMonth(), 0),
     }),
   },
   {
-    label: "This year",
+    key: "thisYear",
+    label: LABELS.thisYear,
     range: (t) => ({
       from: new Date(t.getFullYear(), 0, 1),
       to: new Date(t.getFullYear(), 11, 31),
     }),
   },
   {
-    label: "Last year",
+    key: "lastYear",
+    label: LABELS.lastYear,
     range: (t) => ({
       from: new Date(t.getFullYear() - 1, 0, 1),
       to: new Date(t.getFullYear() - 1, 11, 31),
@@ -143,6 +184,7 @@ type DatePickerBaseProps = {
   /** Khoá cả nút mở. */
   disabled?: boolean
   today?: Date
+  /** Ngôn ngữ của lịch, chữ trên nút và ô gõ ngày. Mặc định theo LabelsProvider, rồi en-US. */
   locale?: string
   open?: boolean
   defaultOpen?: boolean
@@ -188,12 +230,14 @@ function DatePickerRoot(props: DatePickerProps) {
     hasEvent,
     disabled,
     today: todayProp,
-    locale = "en-US",
+    locale: localeProp,
     open: openProp,
     defaultOpen = false,
     onOpenChange,
     className,
   } = props
+  const labels = useLabels("date-picker", LABELS)
+  const locale = useLocale(localeProp)
   const aria = {
     "aria-label": props["aria-label"],
     "aria-labelledby": props["aria-labelledby"],
@@ -296,6 +340,10 @@ function DatePickerRoot(props: DatePickerProps) {
       return sameDay(pr.from, v.from) && sameDay(pr.to, v.to)
     })
   const activePreset = presetOf(dr)
+  const presetLabel = (p: Preset) => {
+    const own = DEFAULT_PRESETS.find((d) => d === p)
+    return own ? labels[own.key] : p.label
+  }
   const applyPreset = (p: Preset) => {
     const pr = p.range(today)
     setDraft(pr)
@@ -310,7 +358,7 @@ function DatePickerRoot(props: DatePickerProps) {
         onClick={() => setOpen(false)}
         className={range || (times && tablet) ? undefined : "flex-1"}
       >
-        Cancel
+        {labels.cancel}
       </Button>
       <Button
         size="sm"
@@ -318,7 +366,7 @@ function DatePickerRoot(props: DatePickerProps) {
         onClick={apply}
         className={range || (times && tablet) ? undefined : "flex-1"}
       >
-        Apply
+        {labels.apply}
       </Button>
     </>
   )
@@ -335,16 +383,14 @@ function DatePickerRoot(props: DatePickerProps) {
       {...aria}
     />
   )
-  const presetName =
+  const named =
     range && (props as DatePickerRangeProps).showPresetName
-      ? presetOf(r)?.label
+      ? presetOf(r)
       : undefined
+  const selectText = range ? labels.selectDates : labels.selectDate
   const triggerText =
-    presetName ??
-    label ??
-    placeholder ??
-    (range ? "Select dates" : "Select date")
-  const dialogLabel = range ? "Choose dates" : "Choose date"
+    (named && presetLabel(named)) ?? label ?? placeholder ?? selectText
+  const dialogLabel = range ? labels.chooseDates : labels.chooseDate
 
   const timeSelect = times ? (
     <Select
@@ -356,9 +402,9 @@ function DatePickerRoot(props: DatePickerProps) {
       value={time ?? null}
       onValueChange={(v) => setTime(v as string)}
     >
-      <SelectTrigger aria-label="Time" className="w-70">
+      <SelectTrigger aria-label={labels.time} className="w-70">
         <ClockIcon aria-hidden="true" className="size-4 text-fg-quaternary" />
-        <SelectValue placeholder="Select time" />
+        <SelectValue placeholder={labels.selectTime} />
       </SelectTrigger>
       <SelectContent>
         {timeOptions.map((t) => (
@@ -386,7 +432,7 @@ function DatePickerRoot(props: DatePickerProps) {
         </DrawerTrigger>
         <DrawerContent type="sheet" data-slot="date-picker-content">
           <DrawerHeader divider={false}>
-            <DrawerTitle>{range ? "Select dates" : "Select date"}</DrawerTitle>
+            <DrawerTitle>{selectText}</DrawerTitle>
           </DrawerHeader>
           <DrawerBody className="items-center gap-2xl">
             {range ? (
@@ -422,8 +468,8 @@ function DatePickerRoot(props: DatePickerProps) {
                 className="mr-auto text-sm font-medium text-secondary"
               >
                 {dr.from
-                  ? `${short.format(dr.from)}${dr.to ? ` – ${short.format(dr.to)}, ${days} ${days === 1 ? "day" : "days"}` : ""}`
-                  : "No dates selected"}
+                  ? `${short.format(dr.from)}${dr.to ? ` – ${short.format(dr.to)}, ${labels.days(days)}` : ""}`
+                  : labels.noDates}
               </p>
               <Button
                 size="lg"
@@ -433,7 +479,7 @@ function DatePickerRoot(props: DatePickerProps) {
                   setOpen(false)
                 }}
               >
-                Apply
+                {labels.apply}
               </Button>
             </DrawerFooter>
           ) : (
@@ -443,10 +489,10 @@ function DatePickerRoot(props: DatePickerProps) {
                 hierarchy="secondary"
                 onClick={() => setOpen(false)}
               >
-                Cancel
+                {labels.cancel}
               </Button>
               <Button size="lg" disabled={incomplete} onClick={apply}>
-                Apply
+                {labels.apply}
               </Button>
             </DrawerFooter>
           )}
@@ -459,7 +505,8 @@ function DatePickerRoot(props: DatePickerProps) {
     <>
       <DateInput
         size="sm"
-        aria-label="Date"
+        locale={locale}
+        aria-label={labels.date}
         value={draft as Date | undefined}
         onValueChange={(d) => {
           pickDate(d)
@@ -475,7 +522,7 @@ function DatePickerRoot(props: DatePickerProps) {
           setMonth(today)
         }}
       >
-        Today
+        {labels.today}
       </Button>
     </>
   )
@@ -502,10 +549,10 @@ function DatePickerRoot(props: DatePickerProps) {
                 id={timesId}
                 className="px-2xl pt-6.5 pb-2xl text-center text-sm font-semibold text-secondary"
               >
-                Available times
+                {labels.availableTimes}
               </h3>
               <ScrollArea
-                aria-label="Available times"
+                aria-label={labels.availableTimes}
                 className="flex-1 mask-b-from-[calc(100%-4rem)] [&_[data-slot=scroll-area-scrollbar]]:bg-transparent [&_[data-slot=scroll-area-scrollbar]]:shadow-none"
               >
                 <TimeSlotGroup
@@ -545,7 +592,7 @@ function DatePickerRoot(props: DatePickerProps) {
       <div className="flex">
         {presets && wide ? (
           <ul
-            aria-label="Date ranges"
+            aria-label={labels.ranges}
             className="flex w-38 shrink-0 flex-col gap-xxs border-r border-secondary p-xl"
           >
             {presets.map((p) => {
@@ -562,7 +609,7 @@ function DatePickerRoot(props: DatePickerProps) {
                       on && "bg-secondary text-secondary-hover"
                     )}
                   >
-                    {p.label}
+                    {presetLabel(p)}
                   </button>
                 </li>
               )
@@ -616,7 +663,8 @@ function DatePickerRoot(props: DatePickerProps) {
                 <div className="flex items-center gap-md *:data-date-input:flex-1 desktop:*:data-date-input:w-50 desktop:*:data-date-input:flex-none">
                   <DateInput
                     size="sm"
-                    aria-label="Start date"
+                    locale={locale}
+                    aria-label={labels.start}
                     value={dr.from}
                     onValueChange={(d) => {
                       setDraft({
@@ -631,7 +679,8 @@ function DatePickerRoot(props: DatePickerProps) {
                   </span>
                   <DateInput
                     size="sm"
-                    aria-label="End date"
+                    locale={locale}
+                    aria-label={labels.end}
                     value={dr.to}
                     onValueChange={(d) =>
                       setDraft(
@@ -647,7 +696,7 @@ function DatePickerRoot(props: DatePickerProps) {
                     size="sm"
                     items={presets.map((p) => ({
                       value: p.label,
-                      label: p.label,
+                      label: presetLabel(p),
                     }))}
                     value={activePreset?.label ?? null}
                     onValueChange={(v) => {
@@ -655,13 +704,13 @@ function DatePickerRoot(props: DatePickerProps) {
                       if (p) applyPreset(p)
                     }}
                   >
-                    <SelectTrigger aria-label="Date ranges">
-                      <SelectValue placeholder="Select range" />
+                    <SelectTrigger aria-label={labels.ranges}>
+                      <SelectValue placeholder={labels.selectRange} />
                     </SelectTrigger>
                     <SelectContent>
                       {presets.map((p) => (
                         <SelectItem key={p.label} value={p.label}>
-                          {p.label}
+                          {presetLabel(p)}
                         </SelectItem>
                       ))}
                     </SelectContent>
@@ -725,6 +774,7 @@ function DatePickerRoot(props: DatePickerProps) {
 
 // "Hôm nay" đọc giờ máy, Next (Cache Components) không cho đọc khi dựng trang tĩnh nếu không có Suspense: bọc sẵn ở đây.
 function DatePicker(props: DatePickerProps) {
+  const labels = useLabels("date-picker", LABELS)
   return (
     <React.Suspense
       fallback={
@@ -736,7 +786,7 @@ function DatePicker(props: DatePickerProps) {
           className={props.className}
         >
           {props.placeholder ??
-            (props.mode === "range" ? "Select dates" : "Select date")}
+            (props.mode === "range" ? labels.selectDates : labels.selectDate)}
         </Button>
       }
     >

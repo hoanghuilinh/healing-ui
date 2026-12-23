@@ -32,7 +32,7 @@ const PROPS_COUNT = [
 ] as const
 
 const PROPS_ADD = [
-  ["accessibleLabel", "tên nút (chỉ có icon), hiện cả ở tooltip", "\"Thêm người\""],
+  ["accessibleLabel", "tên nút (chỉ có icon), hiện cả ở tooltip", "\"Add people\""],
   ["tooltip", "hiện tooltip khi rê chuột, focus", "true"],
   ["onClick, disabled", "như button", ""],
 ] as const
@@ -91,7 +91,7 @@ export default function AvatarGroupPage() {
           <li>AvatarGroup là role=&quot;group&quot;: luôn đặt aria-label nói đây là nhóm gì (&quot;Thành viên dự án&quot;). Cần trình đọc báo số người thì nói trong aria-label (&quot;Thành viên dự án, 10 người&quot;).</li>
           <li>Mỗi AvatarImage có alt là tên người; avatar chỉ có chữ viết tắt thì thêm role=&quot;img&quot; và aria-label tên đầy đủ trên Avatar.</li>
           <li>AvatarGroupCount: &quot;+5&quot; đọc là &quot;cộng 5&quot;; truyền label (&quot;và 5 người khác&quot;) để rõ nghĩa. Cần xem đủ danh sách thì bọc số đếm trong Popover hoặc Menu.</li>
-          <li>AvatarGroupAdd là button có tên (&quot;Thêm người&quot;) và tooltip; vòng focus focus-ring, disabled mờ 50%.</li>
+          <li>AvatarGroupAdd là button có tên (&quot;Add people&quot;) và tooltip; vòng focus focus-ring, disabled mờ 50%.</li>
         </>
       }
       comparison={<ComparisonList current="avatar-group" items={COMPARE} />}
@@ -137,7 +137,7 @@ export default function AvatarGroupPage() {
           <Section level={3} id="add-disabled" title="Nút thêm bị khoá" note="Hết chỗ hoặc không có quyền mời: disabled, mờ 50%.">
             <AvatarGroup size="sm" aria-label="Nhóm đã đủ người">
               <People count={3} />
-              <AvatarGroupAdd disabled accessibleLabel="Thêm người (nhóm đã đủ)" />
+              <AvatarGroupAdd disabled accessibleLabel="Add people (group is full)" />
             </AvatarGroup>
           </Section>
         </>
@@ -158,7 +158,7 @@ export default function AvatarGroupPage() {
         <>
           <li>Hai set Avatar group và Compact avatar group gộp thành một component, chọn bằng variant.</li>
           <li>A11y của Figma gợi ý danh sách ul; code dùng role=&quot;group&quot; có tên như shadcn, vì phần con đặt thẳng (Avatar, AvatarGroupCount, AvatarGroupAdd) nên không bọc li được an toàn.</li>
-          <li>size theo cỡ Avatar bên trong (sm, md, lg) cho cả hai; Figma Avatar group gọi xs, sm, md (FIGMA_FEEDBACK 69).</li>
+          <li>size theo cỡ Avatar bên trong (sm, md, lg) cho cả hai; Figma Avatar group gọi là xs, sm, md.</li>
           <li>showAddMoreButton là có hay không AvatarGroupAdd; slot avatars là children; value của compact là AvatarGroupCount.</li>
           <li>state hover, focused, disabled của nút thêm do trình duyệt; tooltip lúc hover là Tooltip của code.</li>
         </>

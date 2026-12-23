@@ -36,11 +36,11 @@ import {
 import { ChartTooltip, ChartTooltipContent } from "@/registry/healing/ui/chart"
 import {
   chartColor,
-  chartText,
+  useChartText,
   niceAxis,
 } from "@/registry/healing/ui/chart-base"
 
-// Bar chart theo Figma 17050:9018 (docs/mapping/chart.md, Claude tự duyệt theo A13 ngày 22/12/2026).
+// Bar chart theo Figma 17050:9018 (docs/mapping/chart.md).
 
 /** Mốc của trục tỉ lệ 0 đến 100%. */
 const PERCENT_TICKS = [0, 0.25, 0.5, 0.75, 1]
@@ -167,7 +167,7 @@ function BarChart(props: BarChartProps) {
     pattern = false,
     ...chart
   } = props
-  const text = chartText(chart)
+  const text = useChartText(chart)
   const {
     data,
     index,
@@ -198,6 +198,7 @@ function BarChart(props: BarChartProps) {
       ])
   const layers = cartesianLayers({
     chart,
+    text,
     ticks,
     swatch,
     bars: true,

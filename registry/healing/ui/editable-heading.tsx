@@ -3,6 +3,7 @@
 import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
 
+import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 
 // Figma Editable heading (18559:306234): chữ thường, bấm vào thành ô nhập; đệm 4 dọc 8 ngang, bo radius-md.
@@ -25,6 +26,8 @@ const editableHeadingVariants = cva(
     defaultVariants: { size: "h1" },
   },
 )
+
+const LABELS = { placeholder: "Untitled" }
 
 type EditableHeadingProps = Omit<
   React.ComponentProps<"textarea">,
@@ -49,12 +52,13 @@ function EditableHeading({
   onCancel,
   size,
   level,
-  placeholder = "Untitled",
+  placeholder,
   className,
   onKeyDown,
   onBlur,
   ...props
 }: EditableHeadingProps) {
+  const labels = useLabels("editable-heading", LABELS)
   const controlled = value !== undefined
   const [inner, setInner] = React.useState(defaultValue)
   const saved = controlled ? value : inner
@@ -87,7 +91,7 @@ function EditableHeading({
       data-size={size ?? "h1"}
       rows={1}
       spellCheck
-      placeholder={placeholder}
+      placeholder={placeholder ?? labels.placeholder}
       value={draft}
       onFocus={() => {
         editing.current = true

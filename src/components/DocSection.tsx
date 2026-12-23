@@ -86,8 +86,8 @@ export function PropsTable({
           </tr>
         </thead>
         <tbody>
-          {rows.map(([name, values, def]) => (
-            <tr key={name} className="border-b border-secondary align-top">
+          {rows.map(([name, values, def], i) => (
+            <tr key={`${i}-${name}`} className="border-b border-secondary align-top">
               <td className="py-sm pr-xl font-mono text-primary">{name}</td>
               <td className="py-sm pr-xl text-secondary max-tablet:min-w-60">{values}</td>
               {!heads && (

@@ -5,6 +5,7 @@ import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
 import { FileUploadDemo } from "@/components/FileUploadDemos"
 import { FILE_UPLOAD_SHADCN_MAP } from "@/lib/shadcn-map"
+import { FileTypeIcon } from "@/registry/healing/ui/file-type-icon"
 import { FileUploadDropzone, FileUploadItem, FileUploadList } from "@/registry/healing/ui/file-upload"
 
 export const metadata: Metadata = { title: "File upload" }
@@ -13,7 +14,7 @@ const PROPS_DROPZONE = [
   ["size", "sm (một hàng cao 64, khung hẹp) · md (cao 124, canh giữa)", "md"],
   ["accept, multiple", "kiểu tệp nhận, chọn nhiều (như input file)", ""],
   ["onFilesChange", "nhận mảng File đã chọn hoặc thả vào", ""],
-  ["action, dragText", "chữ hành động (màu brand) và chữ sau", "\"Bấm để tải lên\", \"hoặc kéo thả\""],
+  ["action, dragText", "chữ hành động (màu brand) và chữ sau", "\"Click to upload\", \"or drag and drop\""],
   ["hint", "gợi ý định dạng, dung lượng", ""],
   ["invalid", "viền lỗi; nối chữ lỗi bằng aria-describedby", "false"],
   ["icon", "icon trong featured icon", "cloud-upload"],
@@ -27,22 +28,22 @@ const PROPS_ITEM = [
   ["progress", "0 đến 100 khi uploading", "0"],
   ["type", "bar (thanh tiến độ) · fill (nền dòng tô theo tiến độ, chữ phần trăm)", "bar"],
   ["icon", "icon loại tệp hoặc ảnh thu nhỏ (alt rỗng)", "icon file"],
-  ["statusText", "chữ trạng thái, ví dụ nguyên nhân lỗi", "Đang tải..., Đã xong, Lỗi tải lên"],
+  ["statusText", "chữ trạng thái, ví dụ nguyên nhân lỗi", "Uploading..., Complete, Upload failed"],
   ["onRemove", "nút X (huỷ khi đang tải) hoặc thùng rác (xoá); tên kèm tên tệp", ""],
-  ["onRetry", "dòng lỗi có nút Thử lại", ""],
-  ["retryLabel", "chữ nút thử lại", "Thử lại"],
+  ["onRetry", "dòng lỗi có nút Try again", ""],
+  ["retryLabel", "chữ nút thử lại", "\"Try again\""],
 ] as const
 
-const PROPS_HELPERS = [["formatFileSize(bytes)", "đổi byte thành chữ gọn: 200 KB, 1,2 MB", ""]] as const
+const PROPS_HELPERS = [["formatFileSize(bytes, locale?)", "đổi byte thành chữ gọn: 200 KB, 1.2 MB (vi-VN: 1,2 MB)", "en-US"]] as const
 
 const CODE = `import {
   FileUploadDropzone, FileUploadItem, FileUploadList, formatFileSize,
 } from "@/components/ui/file-upload"
 
-<FileUploadDropzone multiple hint="PDF, PNG; tối đa 5 MB" onFilesChange={(files) => upload(files)} />
-<FileUploadList aria-label="Tệp đã chọn">
+<FileUploadDropzone multiple hint="PDF or PNG, up to 5 MB" onFilesChange={(files) => upload(files)} />
+<FileUploadList aria-label="Selected files">
   <FileUploadItem
-    name="bao-cao.pdf"
+    name="report.pdf"
     size={formatFileSize(204800)}
     status="uploading"
     progress={40}
@@ -52,7 +53,7 @@ const CODE = `import {
 
 const COMPOSITION = `FileUploadDropzone (nút mở hộp chọn tệp, nhận kéo thả; size, hint, invalid)
 FileUploadList (ul)
-└── FileUploadItem (li: tên, dung lượng, trạng thái, tiến độ, nút huỷ hoặc xoá, Thử lại)`
+└── FileUploadItem (li: tên, dung lượng, trạng thái, tiến độ, nút huỷ hoặc xoá, nút Try again)`
 
 const COMPARE: readonly ComparisonItem[] = [
   ["file-upload", "đính kèm tài liệu, ảnh, media; một hoặc nhiều tệp, có tiến độ."],
@@ -79,13 +80,13 @@ export default function FileUploadPage() {
           <li>Vùng thả là button mở hộp chọn tệp; kéo thả chỉ là cách phụ nên ai dùng phím cũng tải được.</li>
           <li>Tên nút gồm chữ hành động và gợi ý; nhãn ngoài nối bằng aria-labelledby. Lỗi: chữ lỗi nối bằng aria-describedby (button không nhận aria-invalid).</li>
           <li>Tiến độ là progressbar có tên kèm tên tệp. Lỗi đọc ngay (role alert) và có chữ, không chỉ màu.</li>
-          <li>Nút trên dòng tệp có tên kèm tên tệp: &quot;Huỷ tải bao-cao.pdf&quot;, &quot;Xoá bao-cao.pdf&quot;.</li>
+          <li>Nút trên dòng tệp có tên kèm tên tệp: &quot;Cancel upload of report.pdf&quot;, &quot;Remove report.pdf&quot;.</li>
         </>
       }
       comparison={<ComparisonList current="file-upload" items={COMPARE} />}
       examples={
         <>
-          <Section level={3} id="queue" title="Nhiều tệp, có tiến độ" note="Chọn hoặc thả tệp để thử: tiến độ giả lập, tệp quá 5 MB báo lỗi, dòng lỗi có Thử lại. Dòng mẫu đứng ở 40% để xem trạng thái đang tải.">
+          <Section level={3} id="queue" title="Nhiều tệp, có tiến độ" note="Chọn hoặc thả tệp để thử: tiến độ giả lập, tệp quá 5 MB báo lỗi, dòng lỗi có nút Try again. Dòng mẫu đứng ở 40% để xem trạng thái đang tải.">
             <FileUploadDemo />
           </Section>
 
@@ -95,23 +96,41 @@ export default function FileUploadPage() {
 
           <Section level={3} id="size" title="Size" note="sm: một hàng cao 64 cho khung hẹp (chat, bảng, sidebar); md: cao 124, canh giữa.">
             <div className="flex max-w-128 flex-col gap-xl">
-              <FileUploadDropzone size="sm" hint="PNG, JPG; tối đa 2 MB" />
-              <FileUploadDropzone hint="PNG, JPG; tối đa 2 MB" />
+              <FileUploadDropzone size="sm" hint="PNG or JPG, up to 2 MB" />
+              <FileUploadDropzone hint="PNG or JPG, up to 2 MB" />
             </div>
           </Section>
 
           <Section level={3} id="states" title="Lỗi và khoá" note="invalid: viền border-error; disabled: nền bg-secondary, chữ mờ.">
             <div className="flex max-w-128 flex-col gap-xl">
-              <FileUploadDropzone size="sm" invalid hint="Cần ít nhất một tệp" />
-              <FileUploadDropzone size="sm" disabled hint="Đã đủ 10 tệp" />
+              <FileUploadDropzone size="sm" invalid hint="At least one file is required" />
+              <FileUploadDropzone size="sm" disabled hint="10 of 10 files added" />
             </div>
           </Section>
 
           <Section level={3} id="status" title="Trạng thái dòng tệp" note="Đang tải (thanh tiến độ), đã xong, lỗi (viền đỏ 2).">
-            <FileUploadList aria-label="Ví dụ trạng thái" className="max-w-128">
-              <FileUploadItem name="ke-hoach.pdf" size="80 KB / 200 KB" status="uploading" progress={40} />
-              <FileUploadItem name="ke-hoach.pdf" size="200 KB" status="complete" />
-              <FileUploadItem name="ke-hoach.pdf" size="200 KB" status="error" statusText="Mất kết nối" />
+            <FileUploadList aria-label="File statuses" className="max-w-128">
+              <FileUploadItem name="project-plan.pdf" size="80 KB / 200 KB" status="uploading" progress={40} />
+              <FileUploadItem name="project-plan.pdf" size="200 KB" status="complete" />
+              <FileUploadItem name="project-plan.pdf" size="200 KB" status="error" statusText="Connection lost" />
+            </FileUploadList>
+          </Section>
+
+          <Section level={3} id="file-type" title="Icon loại tệp" note="Figma iconType file-type: FileTypeIcon trong prop icon, nhãn và màu theo đuôi tệp.">
+            <FileUploadList aria-label="Files by type" className="max-w-128">
+              {[
+                ["quarterly-report.pdf", "1.2 MB"],
+                ["budget-2026.xlsx", "340 KB"],
+                ["team-photo.jpg", "4.8 MB"],
+              ].map(([name, size]) => (
+                <FileUploadItem
+                  key={name}
+                  name={name}
+                  size={size}
+                  status="complete"
+                  icon={<FileTypeIcon format={name} />}
+                />
+              ))}
             </FileUploadList>
           </Section>
         </>
@@ -130,7 +149,7 @@ export default function FileUploadPage() {
       figmaDiff={
         <>
           <li>File upload (khung có nhãn, gợi ý) là Field + FileUploadDropzone + FileUploadList; showLabel, showHint là FieldLabel, FieldDescription.</li>
-          <li>status in-progress là uploading; iconType file-type, thumbnail là prop icon (code chưa có bộ icon loại tệp).</li>
+          <li>status in-progress là uploading; iconType file-type là FileTypeIcon trong prop icon, thumbnail là ảnh (alt rỗng) trong prop icon.</li>
           <li>breakpoint desktop, mobile: vùng thả rộng theo khung chứa.</li>
           <li>Image upload (ảnh đại diện, ảnh bìa) là component riêng ImageUpload.</li>
         </>

@@ -8,6 +8,7 @@ import {
   ChevronRightIcon,
 } from "@healing-icons/react"
 
+import { useLabels, useLocale } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 import { ButtonUtility } from "@/registry/healing/ui/button-utility"
 import { Select, SelectContent, SelectItem } from "@/registry/healing/ui/select"
@@ -22,6 +23,15 @@ import { Select, SelectContent, SelectItem } from "@/registry/healing/ui/select"
 // Ô: mặc định chữ text-secondary; hover nền bg-primary_hover, chữ Medium; hôm nay nền bg-secondary, viền border-brand 1;
 // chọn (ngày, hai đầu khoảng) nền brand, viền gradient như Button primary; trong khoảng: dải bg-secondary nối liền (Figma
 // connector), bo tròn ở đầu, cuối hàng. Ngày ngoài tháng mờ 50%, không bấm được (Figma state=disabled).
+
+const LABELS = {
+  previous: "Previous month",
+  next: "Next month",
+  month: "Month",
+  year: "Year",
+  /** Tên đọc của ngày có sự kiện. */
+  withEvents: (date: string) => `${date}, has events`,
+}
 
 type DateRange = { from?: Date; to?: Date }
 
@@ -47,7 +57,7 @@ type CalendarBaseProps = Omit<
   header?: "interactive" | "static"
   /** Hôm nay (để demo, test); mặc định ngày máy. */
   today?: Date
-  /** Ngôn ngữ tên tháng, thứ (Intl); mặc định en-US. */
+  /** Ngôn ngữ tên tháng, thứ (Intl); mặc định theo LabelsProvider, rồi en-US. */
   locale?: string
   /** Khoảng năm của ô chọn năm; mặc định hôm nay trừ 100 tới cộng 10. */
   fromYear?: number
@@ -133,11 +143,13 @@ const SELECTED = [
 ]
 
 function PeriodSelect({
+  size,
   label,
   value,
   options,
   onChange,
 }: {
+  size: "sm" | "md"
   label: string
   value: number
   options: { value: number; label: string }[]
@@ -157,14 +169,18 @@ function PeriodSelect({
         data-slot="calendar-period"
         aria-label={`${label}: ${current}`}
         className={cn(
-          "group/period inline-flex h-8 cursor-pointer items-center gap-xs rounded-(--button-radius-sm) px-md py-sm text-sm font-semibold text-secondary outline-none select-none",
+          "group/period inline-flex h-8 min-w-0 cursor-pointer items-center gap-xs rounded-(--button-radius-sm) py-sm text-sm font-semibold text-secondary outline-none select-none",
+          // Lịch 224 px: "September 2026" không vừa với đệm 8 của Figma, nên đệm 6.
+          size === "md" ? "px-md" : "px-sm",
           "transition-colors duration-100 hover:bg-primary-hover focus-visible:shadow-focus-ring data-popup-open:bg-primary-hover motion-reduce:transition-none"
         )}
       >
-        <SelectPrimitive.Value>{() => current}</SelectPrimitive.Value>
+        <SelectPrimitive.Value className="truncate">
+          {() => current}
+        </SelectPrimitive.Value>
         <ChevronDownIcon
           aria-hidden="true"
-          className="size-4 text-fg-quaternary transition-transform duration-100 group-data-popup-open/period:rotate-180 motion-reduce:transition-none"
+          className="size-3.5 shrink-0 text-fg-quaternary transition-transform duration-100 group-data-popup-open/period:rotate-180 motion-reduce:transition-none"
         />
       </SelectPrimitive.Trigger>
       <SelectContent className="max-h-72">
@@ -193,12 +209,14 @@ function CalendarRoot(props: CalendarProps) {
     header = "interactive",
     weekStartsOn = 1,
     today: todayProp,
-    locale = "en-US",
+    locale: localeProp,
     fromYear,
     toYear,
     className,
     ...rest
   } = props
+  const labels = useLabels("calendar", LABELS)
+  const locale = useLocale(localeProp)
   const id = React.useId()
   const today = React.useMemo(
     () => startOfDay(todayProp ?? new Date()),
@@ -294,13 +312,19 @@ function CalendarRoot(props: CalendarProps) {
     return Array.from({ length: 12 }, (_, i) => f.format(new Date(2026, i, 1)))
   }, [locale])
   const weekdays = React.useMemo(() => {
-    const short = new Intl.DateTimeFormat(locale, { weekday: "short" })
-    const long = new Intl.DateTimeFormat(locale, { weekday: "long" })
-    // 5/1/2026 là Chủ nhật: cộng weekStartsOn để ra ngày đầu tuần.
-    return Array.from({ length: 7 }, (_, i) => {
-      const d = new Date(2026, 0, 4 + weekStartsOn + i)
-      return { short: short.format(d).slice(0, 2), long: long.format(d) }
-    })
+    // 4/1/2026 là Chủ nhật: cộng weekStartsOn để ra ngày đầu tuần.
+    const days = Array.from(
+      { length: 7 },
+      (_, i) => new Date(2026, 0, 4 + weekStartsOn + i)
+    )
+    const names = (weekday: "short" | "narrow" | "long") => {
+      const f = new Intl.DateTimeFormat(locale, { weekday })
+      return days.map((d) => f.format(d))
+    }
+    // Hai chữ như Figma (Mo, Tu). Cắt hai chữ mà trùng nhau thì lấy dạng hẹp: "Th 2", "Th 3" của tiếng Việt thành T2, T3.
+    const two = names("short").map((name) => name.slice(0, 2))
+    const short = new Set(two).size === 7 ? two : names("narrow")
+    return names("long").map((long, i) => ({ short: short[i], long }))
   }, [locale, weekStartsOn])
   const fullDate = React.useMemo(
     () =>
@@ -316,14 +340,20 @@ function CalendarRoot(props: CalendarProps) {
     () => new Intl.DateTimeFormat(locale, { month: "long", year: "numeric" }),
     [locale]
   )
+  // Tiếng Nhật, tiếng Trung viết năm trước tháng: hai ô chọn cũng theo thứ tự đó.
+  const yearFirst = React.useMemo(() => {
+    const types = titleFormat.formatToParts(today).map((p) => p.type)
+    return types.indexOf("year") < types.indexOf("month")
+  }, [titleFormat, today])
   const years = React.useMemo(() => {
     const from = fromYear ?? today.getFullYear() - 100
     const to = toYear ?? today.getFullYear() + 10
+    const f = new Intl.DateTimeFormat(locale, { year: "numeric" })
     return Array.from({ length: to - from + 1 }, (_, i) => ({
       value: from + i,
-      label: String(from + i),
+      label: f.format(new Date(from + i, 0, 1)),
     }))
-  }, [fromYear, toYear, today])
+  }, [fromYear, toYear, today, locale])
   const monthOptions = monthNames.map((label, value) => ({ value, label }))
 
   const rangeEnd = range.from && range.to && !sameDay(range.from, range.to)
@@ -341,6 +371,28 @@ function CalendarRoot(props: CalendarProps) {
         const titleId = `${id}-title-${index}`
         const first = index === 0
         const last = index === numberOfMonths - 1
+        const periods = [
+          <PeriodSelect
+            key="month"
+            size={size}
+            label={labels.month}
+            value={m.getMonth()}
+            options={monthOptions}
+            onChange={(v) =>
+              setMonth(addMonths(new Date(m.getFullYear(), v, 1), -index))
+            }
+          />,
+          <PeriodSelect
+            key="year"
+            size={size}
+            label={labels.year}
+            value={m.getFullYear()}
+            options={years}
+            onChange={(v) =>
+              setMonth(addMonths(new Date(v, m.getMonth(), 1), -index))
+            }
+          />,
+        ]
         return (
           <div
             key={index}
@@ -355,7 +407,10 @@ function CalendarRoot(props: CalendarProps) {
                 aria-hidden="true"
                 className="flex h-8 items-center justify-center text-md font-semibold text-primary"
               >
-                {titleFormat.format(m)}
+                {/* Nhiều ngôn ngữ viết tháng bằng chữ thường ("tháng 10 năm 2026"): làm tiêu đề thì viết hoa chữ đầu. */}
+                <span className="block first-letter:uppercase">
+                  {titleFormat.format(m)}
+                </span>
               </div>
             ) : (
               <div className="flex items-center justify-between">
@@ -365,7 +420,7 @@ function CalendarRoot(props: CalendarProps) {
                     size={size === "md" ? "xs" : "3xs"}
                     hierarchy="tertiary"
                     icon={<ChevronLeftIcon />}
-                    accessibleLabel="Previous month"
+                    accessibleLabel={labels.previous}
                     onClick={() => setMonth(addMonths(month, -1))}
                   />
                 ) : (
@@ -374,32 +429,20 @@ function CalendarRoot(props: CalendarProps) {
                     className={size === "md" ? "size-8" : "size-6"}
                   />
                 )}
-                <div className="flex items-center gap-md">
-                  <PeriodSelect
-                    label="Month"
-                    value={m.getMonth()}
-                    options={monthOptions}
-                    onChange={(v) =>
-                      setMonth(
-                        addMonths(new Date(m.getFullYear(), v, 1), -index)
-                      )
-                    }
-                  />
-                  <PeriodSelect
-                    label="Year"
-                    value={m.getFullYear()}
-                    options={years}
-                    onChange={(v) =>
-                      setMonth(addMonths(new Date(v, m.getMonth(), 1), -index))
-                    }
-                  />
+                <div
+                  className={cn(
+                    "flex min-w-0 items-center",
+                    size === "md" ? "gap-md" : "gap-xxs"
+                  )}
+                >
+                  {yearFirst ? periods.reverse() : periods}
                 </div>
                 {last ? (
                   <ButtonUtility
                     size={size === "md" ? "xs" : "3xs"}
                     hierarchy="tertiary"
                     icon={<ChevronRightIcon />}
-                    accessibleLabel="Next month"
+                    accessibleLabel={labels.next}
                     onClick={() => setMonth(addMonths(month, 1))}
                   />
                 ) : (
@@ -504,7 +547,7 @@ function CalendarRoot(props: CalendarProps) {
                             tabIndex={sameDay(date, tabDate) ? 0 : -1}
                             aria-label={
                               event
-                                ? `${fullDate.format(date)}, has events`
+                                ? labels.withEvents(fullDate.format(date))
                                 : fullDate.format(date)
                             }
                             aria-current={isToday ? "date" : undefined}

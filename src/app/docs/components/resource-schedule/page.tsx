@@ -34,7 +34,7 @@ const ROOT = [
   [
     "today · locale · weekStartsOn",
     "như Event calendar",
-    "new Date() · en-US · 1",
+    "new Date() · theo LabelsProvider, rồi en-US · 1",
   ],
 ] as const
 

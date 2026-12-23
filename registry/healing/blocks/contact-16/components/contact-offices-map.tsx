@@ -6,7 +6,7 @@ import { FeaturedIcon } from "@/registry/healing/ui/featured-icon"
 
 // Block contact-16 (Figma Contact section 1438:267698, type icons-and-map-02): như contact-15 nhưng văn phòng có Featured icon lg
 // brand solid (mobile md; chữ lùi 10, mobile 6, cho thẳng giữa icon) và bản đồ cao 516 (mobile 240) thay ảnh.
-// Bản đồ: Figma dùng ảnh chụp bản đồ có logo nhà cung cấp (FB-105); code là ô role="img" có nhãn, để thay bằng bản đồ nhúng thật.
+// Bản đồ: Figma dùng ảnh chụp bản đồ có logo nhà cung cấp; code là ô role="img" có nhãn, để thay bằng bản đồ nhúng thật.
 // theme brand: dải nền bg-brand-section, chữ on-brand.
 
 type Office = { city: string; street: string; locality: string }

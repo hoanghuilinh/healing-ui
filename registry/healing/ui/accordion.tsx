@@ -6,8 +6,8 @@ import { ChevronDownIcon } from "@healing-icons/react"
 
 import { cn } from "@/registry/healing/lib/utils"
 
-// Accordion theo Figma Accordion 18842:532 (nhóm) và Accordion item 15669:185 (mục), docs/mapping/accordion.md
-// (Claude tự duyệt theo A13). type, size đặt ở Accordion và truyền xuống mục qua context như Figma ("type, size
+// Accordion theo Figma Accordion 18842:532 (nhóm) và Accordion item 15669:185 (mục), docs/mapping/accordion.md.
+// type, size đặt ở Accordion và truyền xuống mục qua context như Figma ("type, size
 // của mục phải trùng nhóm"). Nội dung trượt chiều cao như Collapsible.
 
 type AccordionType = "divider" | "card" | "filled"

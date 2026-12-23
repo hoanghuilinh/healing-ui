@@ -3,7 +3,16 @@
 import * as React from "react"
 import { AlertWarningIcon, CheckIcon } from "@healing-icons/react"
 
+import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
+
+const LABELS = {
+  nav: "Progress",
+  complete: "completed",
+  incomplete: "not started",
+  error: "error",
+  step: (current: number, total: number) => `Step ${current} of ${total}`,
+}
 
 type StepsLayout = "horizontal" | "vertical" | "line" | "inline" | "minimal"
 type StepsIndicator = "dot" | "number" | "icon"
@@ -23,11 +32,7 @@ const StepsContext = React.createContext<StepsContextValue>({
   indicator: "dot",
   size: "sm",
   connected: true,
-  statusText: {
-    complete: "Đã xong",
-    incomplete: "Chưa bắt đầu",
-    error: "Có lỗi",
-  },
+  statusText: LABELS,
 })
 
 // Vị trí bước do Steps gắn vào (cloneElement); không phải prop công khai.
@@ -49,10 +54,10 @@ type StepsProps = Omit<React.ComponentProps<"ol">, "children"> & {
   current?: number
   /**
    * Chỉ layout minimal: true (mặc định, Figma minimal-icons-connected) nối các icon bằng đường kẻ, giãn hết chiều ngang;
-   * false (Figma minimal-icons) bỏ đường nối, icon cách 12 (md 16), canh giữa, có dòng "Bước n trên tổng" phía trước.
+   * false (Figma minimal-icons) bỏ đường nối, icon cách 12 (md 16), canh giữa, có dòng "Step n of tổng" phía trước.
    */
   connected?: boolean
-  /** Dòng tiến độ của minimal không nối. Mặc định (n, total) => `Bước ${n} trên ${total}`. */
+  /** Dòng tiến độ của minimal không nối. Mặc định (n, total) => `Step ${n} of ${total}`. */
   progressLabel?: (current: number, total: number) => React.ReactNode
   /** Chữ ẩn cho trình đọc màn hình theo trạng thái. */
   statusText?: Partial<StepsContextValue["statusText"]>
@@ -61,7 +66,7 @@ type StepsProps = Omit<React.ComponentProps<"ol">, "children"> & {
 
 /**
  * Các bước của một quy trình (đăng ký, thanh toán, onboarding). Danh sách có thứ tự (ol); bước hiện tại aria-current="step";
- * bước khác có chữ ẩn "Đã xong", "Chưa bắt đầu" hoặc "Có lỗi". Đặt aria-label (mặc định "Tiến trình").
+ * bước khác có chữ ẩn "completed", "not started" hoặc "error". Đặt aria-label (mặc định "Progress").
  */
 function Steps({
   layout = "horizontal",
@@ -69,14 +74,15 @@ function Steps({
   size = "sm",
   current,
   connected = true,
-  progressLabel = (n, total) => `Bước ${n} trên ${total}`,
+  progressLabel,
   statusText,
   className,
   style,
   children,
-  "aria-label": ariaLabel = "Tiến trình",
+  "aria-label": ariaLabel,
   ...props
 }: StepsProps) {
+  const labels = useLabels("steps", LABELS)
   const items = React.Children.toArray(children).filter(
     React.isValidElement
   ) as React.ReactElement<StepProps & { __position?: StepPosition }>[]
@@ -88,13 +94,12 @@ function Steps({
       size,
       connected: layout !== "minimal" || connected,
       statusText: {
-        complete: "Đã xong",
-        incomplete: "Chưa bắt đầu",
-        error: "Có lỗi",
-        ...statusText,
+        complete: statusText?.complete ?? labels.complete,
+        incomplete: statusText?.incomplete ?? labels.incomplete,
+        error: statusText?.error ?? labels.error,
       },
     }),
-    [layout, indicator, size, connected, statusText]
+    [layout, indicator, size, connected, statusText, labels]
   )
   const compact = layout === "minimal" && !connected
   const gap = size === "md" ? "gap-2xl" : "gap-xl"
@@ -104,7 +109,7 @@ function Steps({
       data-slot="steps"
       data-layout={layout}
       data-size={size}
-      aria-label={ariaLabel}
+      aria-label={ariaLabel ?? labels.nav}
       className={cn(
         "flex w-full min-w-0",
         // Figma icons-centered: khung bước rộng 1008 canh giữa (4 bước 252); đổi bằng className (ví dụ bỏ giới hạn rộng).
@@ -158,7 +163,7 @@ function Steps({
             data-slot="steps-progress"
             className="shrink-0 text-sm font-medium text-secondary"
           >
-            {progressLabel(Math.min((current ?? 0) + 1, total), total)}
+            {(progressLabel ?? labels.step)(Math.min((current ?? 0) + 1, total), total)}
           </span>
           {list}
         </div>

@@ -17,7 +17,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/registry/healing/ui/t
 // utility-brand-100, Text sm Semibold) cách nhau 40, kẻ dưới nhóm; dòng cao 64, xen kẽ nền bg-secondary, tên Text sm Medium kèm
 // nút help (tooltip), ô giá trị canh giữa: tích đặc fg-success-primary 24, gạch fg-quaternary 20 hoặc Text sm text-tertiary.
 // Chân bảng: hai nút (đệm 40 24 32). Dưới desktop: từng gói xếp dọc (đầu gói lề 16, bảng tràn rộng dòng cao 56, nhóm cách 32,
-// chân gói hai nút như Business, Enterprise trong Figma; Basic Figma chỉ một nút, FIGMA_FEEDBACK #90), mỗi gói cách 64.
+// chân gói hai nút như Business, Enterprise trong Figma; Basic trong Figma chỉ có một nút), mỗi gói cách 64.
 
 type Billing = "monthly" | "annual"
 type Value = boolean | string

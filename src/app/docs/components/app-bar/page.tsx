@@ -163,7 +163,7 @@ export default function AppBarPage() {
       shadcnDiff={<li>shadcn không có. Riêng Healing theo Figma (HIG Navigation bar, M3 Top app bar).</li>}
       figmaDiff={
         <>
-          <li>Navigation bar (iOS) và Top app bar (Android) gộp thành AppBar platform (luật A1b: cùng vai trò, khác hình thức).</li>
+          <li>Navigation bar (iOS) và Top app bar (Android) gộp thành AppBar platform (cùng vai trò, khác hình thức).</li>
           <li>style title-2-line là default có subtitle; style no-function (chỉ Status bar) không cần: Status bar là khung máy, không vẽ.</li>
           <li>hasModal (thanh trên thẻ modal) chưa làm: đặt AppBar trong Drawer type sheet thay cho kiểu này.</li>
           <li>Top app bar scrolled=true là material secondary. .Title showChevron (tiêu đề mở menu), showBadge, overline: đặt vào title bằng ReactNode.</li>

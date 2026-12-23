@@ -72,7 +72,7 @@ export default function FabPage() {
         <>
           <li>Figma extended là boolean; code tự bật khi có children.</li>
           <li>Figma label, accessibleLabel: children và aria-label. state là CSS (hover, focus-visible, disabled).</li>
-          <li>Bảng mapping lúc kiểm kê định gộp vào Icon button (hierarchy fab); code tách component riêng vì cỡ, bo góc, bóng và chữ extended đều khác Button, gộp sẽ làm API Button rối.</li>
+          <li>Là component riêng, không phải hierarchy của Icon button: cỡ, bo góc, bóng và chữ extended đều khác, gộp sẽ làm API Button rối.</li>
         </>
       }
     />

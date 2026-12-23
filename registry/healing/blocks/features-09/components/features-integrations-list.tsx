@@ -17,7 +17,7 @@ import { Link } from "@/registry/healing/ui/link"
 // outline-pill brand lg, mobile md, cách 16 là tiêu đề, mô tả cách 20, mobile 16), cách 64 (mobile 48) là 6 mục căn giữa:
 // ô ứng dụng 64 (mobile 52) đệm 4 (mobile 2), cách 16 là tên, mô tả và Link md "View integration" cách 16. Desktop 3 cột
 // cách 32, hàng cách 64; tablet 2 cột; mobile xếp dọc cách 40.
-// Nội dung mẫu không mang thương hiệu thật (FB-112): Figma dùng logo công ty hư cấu, code dùng icon và tên chung.
+// Nội dung mẫu không mang thương hiệu thật: Figma dùng logo công ty hư cấu, code dùng icon và tên chung.
 // Figma chỉ có theme default.
 
 type Integration = {

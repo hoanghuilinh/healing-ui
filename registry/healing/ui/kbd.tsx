@@ -4,9 +4,10 @@ import * as React from "react"
 import { ArrowDownIcon, ArrowLeftIcon, ArrowRightIcon, ArrowUpIcon } from "@healing-icons/react"
 import { cva } from "class-variance-authority"
 
+import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 
-// Kbd theo Figma Kbd 16465:4201 (docs/mapping/kbd.md, Linh duyệt trang so sánh 10 mục 14/12/2026).
+// Kbd theo Figma Kbd 16465:4201 (docs/mapping/kbd.md).
 // Chỉ để nhìn: không bấm, không chọn. Ký hiệu phím có tên đọc ẩn (thẻ kbd không có vai trò nên không dùng aria-label).
 
 const kbdVariants = cva(
@@ -29,7 +30,7 @@ type KbdSize = "sm" | "md"
 const KbdSizeContext = React.createContext<KbdSize | undefined>(undefined)
 
 /** Tên đọc cho ký hiệu phím thường gặp; ký hiệu hiện ra thì ẩn với trình đọc. */
-const KEY_NAMES: Record<string, string> = {
+const LABELS: Record<string, string> = {
   "⌘": "Command",
   "⌥": "Option",
   "⇧": "Shift",
@@ -40,10 +41,10 @@ const KEY_NAMES: Record<string, string> = {
   "⌦": "Delete",
   "⇥": "Tab",
   "⎋": "Escape",
-  "↑": "Mũi tên lên",
-  "↓": "Mũi tên xuống",
-  "←": "Mũi tên trái",
-  "→": "Mũi tên phải",
+  "↑": "Up arrow",
+  "↓": "Down arrow",
+  "←": "Left arrow",
+  "→": "Right arrow",
 }
 
 /** Mũi tên vẽ bằng icon HL (ký tự ↑↓←→ mỗi font vẽ một kiểu); cỡ 12 px (sm), 14 px (md). */
@@ -54,20 +55,20 @@ const KEY_ICONS: Record<string, typeof ArrowUpIcon> = {
   "→": ArrowRightIcon,
 }
 
-function withKeyNames(node: React.ReactNode): React.ReactNode {
+function withKeyNames(node: React.ReactNode, names: Record<string, string>): React.ReactNode {
   return React.Children.map(node, (child) => {
     if (typeof child !== "string") return child
     const parts = child.split(/([⌘⌥⇧⌃↵⏎⌫⌦⇥⎋↑↓←→])/u).filter(Boolean)
-    if (parts.length === 1 && !KEY_NAMES[parts[0]]) return child
+    if (parts.length === 1 && !names[parts[0]]) return child
     return parts.map((p, i) =>
-      KEY_NAMES[p] ? (
+      names[p] ? (
         <React.Fragment key={i}>
           {KEY_ICONS[p] ? (
             React.createElement(KEY_ICONS[p], { "aria-hidden": true })
           ) : (
             <span aria-hidden="true">{p}</span>
           )}
-          <span className="sr-only">{`${KEY_NAMES[p]} `}</span>
+          <span className="sr-only">{`${names[p]} `}</span>
         </React.Fragment>
       ) : (
         p
@@ -94,13 +95,14 @@ type KbdProps = React.ComponentProps<"kbd"> & {
 
 /** Một phím hoặc ký hiệu phím. Ký hiệu ⌘ ⌥ ⇧ ⌃ ↵ ⌫ và mũi tên tự có tên đọc; mũi tên hiện bằng icon HL. */
 function Kbd({ className, size, mod, children, ...props }: KbdProps) {
+  const labels = useLabels("kbd", LABELS)
   const groupSize = React.useContext(KbdSizeContext)
   const s = size ?? groupSize ?? "sm"
   const apple = useIsApple()
   return (
     <kbd data-slot="kbd" data-size={s} className={cn(kbdVariants({ size: s }), className)} {...props}>
-      {mod && (apple ? withKeyNames("⌘") : children != null ? "Ctrl " : "Ctrl")}
-      {withKeyNames(children)}
+      {mod && (apple ? withKeyNames("⌘", labels) : children != null ? "Ctrl " : "Ctrl")}
+      {withKeyNames(children, labels)}
     </kbd>
   )
 }

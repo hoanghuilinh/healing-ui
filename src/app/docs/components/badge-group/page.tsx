@@ -21,7 +21,7 @@ const PROPS = [
   ["color", "gray · brand · error · warning · success", "gray"],
   ["size", "md · lg: cao 28, 32 px", "md"],
   ["showIcon", "boolean: mũi tên chỉ hướng", "true"],
-  ["href", "string: có là thẻ a, không có là thẻ button", "không có"],
+  ["href, target, rel", "string: có là thẻ a, không có là thẻ button", "không có"],
   ["render", "ReactElement: thay thẻ, ví dụ Next Link", "không có"],
 ] as const
 
@@ -154,12 +154,11 @@ export default function BadgeGroupPage() {
                   nút; Figma không phân biệt.
                 </li>
                 <li>
-                  badge-modern color gray: chấm gray (Linh chọn, FB-26); Figma đang
-                  sửa 10 biến thể còn chấm success.
+                  badge-modern color gray: chấm gray như mọi màu khác.
                 </li>
                 <li>
                   Trailing: mũi tên là icon của Badge bên trong; showIcon tắt icon đó
-                  (Figma tắt bằng iconTrailing của Badge lồng, FB-29).
+                  (Figma tắt bằng iconTrailing của Badge lồng).
                 </li>
         </>
       }

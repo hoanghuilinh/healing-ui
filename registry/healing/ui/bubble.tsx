@@ -4,11 +4,18 @@ import * as React from "react"
 import { Toolbar as ToolbarPrimitive } from "@base-ui/react/toolbar"
 import { PlusIcon } from "@healing-icons/react"
 
+import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 import { IconButton } from "@/registry/healing/ui/icon-button"
 
 // Figma: Bubble 18388:4346 (type 3 × sent 2 × position 4), Reaction button 1244:298, Reaction picker 18387:3930. Bảng ánh xạ: docs/mapping/bubble.md.
 // Bong bóng tin nhắn kiểu Messenger: không có tên, giờ phía trên; ghép nhiều bong bóng liên tiếp bằng BubbleGroup.
+
+const LABELS = {
+  typing: "Typing",
+  pick: "Pick a reaction",
+  add: "Add a reaction",
+}
 
 type BubbleType = "text" | "media" | "typing"
 type BubblePosition = "single" | "first" | "middle" | "last"
@@ -37,6 +44,7 @@ type BubbleProps = Omit<React.ComponentProps<"div">, "children"> & {
 
 /** Một bong bóng tin nhắn. Bo radius-3xl (20); rộng tối đa 304 trên mobile, 480 từ md. */
 function Bubble({ type = "text", sent: sentProp, position = "single", time, reactions, className, children, ...props }: BubbleProps) {
+  const labels = useLabels("bubble", LABELS)
   const group = React.useContext(BubbleGroupContext)
   const sent = sentProp ?? group?.sent ?? false
   const side = sent ? "sent" : "received"
@@ -53,7 +61,7 @@ function Bubble({ type = "text", sent: sentProp, position = "single", time, reac
         <div
           data-slot="bubble-body"
           role="status"
-          aria-label="Đang soạn tin"
+          aria-label={labels.typing}
           className="flex items-center gap-xs rounded-3xl bg-secondary px-xl py-2xl"
         >
           {[0, 1, 2].map((i) => (
@@ -194,27 +202,28 @@ function BubbleReaction({ selected = false, count, accessibleLabel, className, c
 }
 
 type BubbleReactionPickerProps = Omit<ToolbarPrimitive.Root.Props, "orientation"> & {
-  /** Tên của thanh (role toolbar), mặc định "Chọn cảm xúc". */
+  /** Tên của thanh (role toolbar), mặc định "Pick a reaction". */
   "aria-label"?: string
   /** Có hàm này thì hiện nút + cuối thanh (Figma showAddButton) để mở bảng emoji đầy đủ. */
   onAddReaction?: () => void
-  /** Tên nút +, mặc định "Thêm cảm xúc". */
+  /** Tên nút +, mặc định "Add a reaction". */
   addLabel?: string
 }
 
 /** Thanh chọn cảm xúc nổi trên tin nhắn (Figma Reaction picker): viên bo full cao 48, đệm 4, khe 2, nền bg-primary, viền border-secondary, shadow-lg. Tab vào một lần, ← → đi giữa các cảm xúc. */
 function BubbleReactionPicker({
-  "aria-label": ariaLabel = "Chọn cảm xúc",
+  "aria-label": ariaLabel,
   onAddReaction,
-  addLabel = "Thêm cảm xúc",
+  addLabel,
   className,
   children,
   ...props
 }: BubbleReactionPickerProps) {
+  const labels = useLabels("bubble", LABELS)
   return (
     <ToolbarPrimitive.Root
       data-slot="bubble-reaction-picker"
-      aria-label={ariaLabel}
+      aria-label={ariaLabel ?? labels.pick}
       className={cn(
         "inline-flex h-12 w-fit items-center gap-xxs rounded-full bg-primary p-xs shadow-lg inset-ring inset-ring-(--color-border-secondary)",
         className
@@ -224,7 +233,7 @@ function BubbleReactionPicker({
       {children}
       {onAddReaction ? (
         <ToolbarPrimitive.Button
-          render={<IconButton icon={<PlusIcon />} accessibleLabel={addLabel} hierarchy="tertiary" tooltip={false} className="rounded-full" />}
+          render={<IconButton icon={<PlusIcon />} accessibleLabel={addLabel ?? labels.add} hierarchy="tertiary" tooltip={false} className="rounded-full" />}
           onClick={onAddReaction}
         />
       ) : null}

@@ -95,7 +95,7 @@ export default function TourPage() {
       figmaDiff={
         <>
           <li>Figma bật tắt các phần bằng property boolean (showHeader, showFooter, showImage); code bật ảnh khi bước có image, ẩn Skip ở bước cuối vì Done đã kết thúc.</li>
-          <li>Figma chưa có lớp phủ làm tối trang (spotlight): code làm theo token lớp phủ của Dialog (bg-overlay 70%), khung sáng bo radius-lg; đề xuất Figma thêm property spotlight.</li>
+          <li>Figma chưa có lớp phủ làm tối trang (spotlight): code làm theo token lớp phủ của Dialog (bg-overlay 70%), khung sáng bo radius-lg.</li>
         </>
       }
     />

@@ -5,9 +5,9 @@ import * as React from "react"
 import { cn } from "@/registry/healing/lib/utils"
 
 // Empty state theo Figma Empty state 1182:317 (icon, size, align, tone; showMedia, showActions) và .Empty state actions
-// (docs/mapping/empty-state.md, Claude tự duyệt theo CLAUDE.md A13 ngày 17/12/2026).
-// Khung shadcn Empty: Empty, EmptyHeader, EmptyMedia, EmptyTitle, EmptyDescription, EmptyContent; tên theo bảng mapping
-// (Empty state). Khác shadcn: size, align theo Figma; khoảng cách đo từ Figma; hàng nút xếp dọc trên mobile.
+// (docs/mapping/empty-state.md).
+// Khung shadcn Empty: Empty, EmptyHeader, EmptyMedia, EmptyTitle, EmptyDescription, EmptyContent; tên Empty state
+// như Atlassian, Polaris, Carbon. Khác shadcn: size, align theo Figma; khoảng cách đo từ Figma; hàng nút xếp dọc trên mobile.
 
 type EmptyStateSize = "xs" | "sm" | "md" | "lg"
 type EmptyStateAlign = "center" | "left"

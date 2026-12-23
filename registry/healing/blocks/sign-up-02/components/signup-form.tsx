@@ -116,17 +116,13 @@ export function SignUpForm({
             size="lg"
             placeholder="Create a password"
             autoComplete="new-password"
-            toggleLabel="Show password"
             aria-describedby={`${id}-rules`}
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             required
           />
           <RequirementList id={`${id}-rules`} size="md">
-            <RequirementItem
-              status={longEnough ? "met" : "pending"}
-              statusLabel={longEnough ? "met" : "not met"}
-            >
+            <RequirementItem status={longEnough ? "met" : "pending"}>
               Must be at least 8 characters.
             </RequirementItem>
           </RequirementList>

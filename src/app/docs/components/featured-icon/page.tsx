@@ -143,7 +143,7 @@ export default function FeaturedIconPage() {
       figmaDiff={
         <>
           <li>Cỡ mặc định md (Figma mặc định xs vì kéo từ Assets ra là cỡ nhỏ nhất); Figma ghi thường dùng md.</li>
-          <li>type emoji chưa làm: quy tắc dự án cấm emoji làm icon (chờ Linh quyết).</li>
+          <li>Không có type emoji: thư viện không dùng emoji làm icon.</li>
           <li>halo: bóng Figma dùng biến Shadow/4 chưa xuất sang code; code dùng màu icon 4% cho cả bảy lớp.</li>
           <li>Slot icon thành children.</li>
         </>

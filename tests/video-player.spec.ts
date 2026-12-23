@@ -62,3 +62,30 @@ test("video player: phát, dừng, phím Space và M, tua, phụ đề", async (
   await expect(player.getByRole("button", { name: "Turn off captions" })).toHaveAttribute("aria-pressed", "true")
   expect(await video.evaluate((v: HTMLVideoElement) => v.textTracks[0].mode)).toBe("showing")
 })
+
+test("video player: thanh điều khiển vừa khung ở điện thoại", async ({ page }) => {
+  for (const width of [393, 320]) {
+    await page.setViewportSize({ width, height: 900 })
+    await page.goto(PAGE)
+    await page.waitForLoadState("networkidle")
+    const bars = page.locator("[data-slot=video-actions-bar]")
+    await expect(bars).toHaveCount(3)
+    const out = await bars.evaluateAll((els) =>
+      els.flatMap((bar) => {
+        const box = bar.getBoundingClientRect()
+        const controls = [...bar.querySelectorAll<HTMLElement>("button, [data-slot=slider], [data-slot=video-time]")].filter((e) => e.checkVisibility())
+        const rects = controls.map((e) => e.getBoundingClientRect()).sort((a, b) => a.left - b.left)
+        return [
+          ...(bar.scrollWidth > bar.clientWidth ? [`thanh tràn ${bar.scrollWidth - bar.clientWidth}`] : []),
+          ...rects.filter((r) => r.left < box.left - 1 || r.right > box.right + 1).map((r) => `ra ngoài khung ${Math.round(r.left)} đến ${Math.round(r.right)}`),
+          ...rects.slice(1).flatMap((r, i) => (r.left < rects[i].right - 1 ? [`đè nhau ở ${Math.round(r.left)}`] : [])),
+        ]
+      })
+    )
+    expect(out, `rộng ${width}`).toEqual([])
+    // Ở khung hẹp vẫn phát, tắt tiếng, tua và mở toàn màn hình được.
+    const player = page.locator("[data-slot=video-player]").last()
+    for (const name of ["Play", "Mute", "Full screen"]) await expect(player.getByRole("button", { name }).last()).toBeVisible()
+    await expect(player.getByRole("slider", { name: "Seek" })).toHaveCount(1)
+  }
+})

@@ -24,7 +24,7 @@ type TeamMember = {
 
 const ALL_SOCIALS = { x: "#", linkedin: "#", dribbble: "#" }
 
-// Tiểu sử mẫu dùng tên công ty hư cấu (Figma ghi tên công ty thật, FB-99).
+// Tiểu sử mẫu dùng tên công ty hư cấu (Figma ghi tên công ty thật).
 // area: ô trên lưới desktop 3 cột (hàng cao 360 cách 24); thẻ lớn chiếm 2 cột, 2 hàng và hiện giới thiệu, thẻ nhỏ ẩn giới thiệu.
 const MEMBERS: (TeamMember & { area: string; large?: boolean })[] = [
   {

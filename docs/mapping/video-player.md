@@ -4,7 +4,7 @@ Figma: Video player 9264:576771 (size 3, playing 2), Video action 13400:687 (nú
 
 | Figma | Code | Ghi chú |
 |---|---|---|
-| size sm · md · lg (320, 560, 720; 16:9) | `size` | co theo khung cha (max-w), aspect-video |
+| size sm · md · lg (320, 560, 720; 16:9) | `size` | co theo khung cha (max-w), aspect-video; khung hẹp hơn 512 (lg), 448 (md) thì thanh dùng lề 12 và ẩn thanh âm lượng (nút tắt tiếng còn), hẹp hơn 320 thì ẩn giờ còn lại |
 | playing | (trạng thái) | tự theo video: nút Pause, ẩn nút giữa, thanh điều khiển ẩn khi không rê chuột hoặc focus |
 | showOverlayAction | `showOverlayAction` | phủ đen 10%, nút 64 tròn nền trắng 30% mờ nền, hover 40%, icon 20 |
 | showActionsBar | `showActionsBar` | nền chuyển trong suốt sang đen 30%; lề sm 24/4/4/4, md 40/20/16/20, lg 48/32/24/32; khe 2 (sm, md), 4 (lg) |

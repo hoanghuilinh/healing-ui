@@ -7,7 +7,7 @@ import {
   type ChartTextProps,
 } from "@/registry/healing/ui/chart-base"
 
-// Bar list theo Figma 17056:315, hàng 17056:448 (docs/mapping/chart.md, Claude tự duyệt theo A13 ngày 23/12/2026).
+// Bar list theo Figma 17056:315, hàng 17056:448 (docs/mapping/chart.md).
 // Tên prop theo Tremor BarList. Là danh sách thật (ul, li), không có hook nên chạy được trong Server Component.
 
 type BarListItem = {

@@ -17,13 +17,13 @@ import {
 } from "@/registry/healing/ui/cartesian-frame"
 import {
   chartSigned,
-  chartText,
+  useChartText,
   niceAxis,
   type ChartConfig,
   type ChartTooltipRow,
 } from "@/registry/healing/ui/chart-base"
 
-// Candlestick chart theo Figma 17073:3229 (docs/mapping/chart.md, Claude tự duyệt theo A13 ngày 23/12/2026).
+// Candlestick chart theo Figma 17073:3229 (docs/mapping/chart.md).
 
 type Candle = {
   /** Nhãn của phiên trên trục X, ví dụ "Nov 1". */
@@ -109,7 +109,7 @@ function CandlestickChart(props: CandlestickChartProps) {
     showLegend = true,
     ...rest
   } = props
-  const text = chartText(rest)
+  const text = useChartText(rest)
   const { label, valueFormatter = text.number, xAxisLabel } = rest
   const names = text.labels
   const config: ChartConfig = {
@@ -153,6 +153,7 @@ function CandlestickChart(props: CandlestickChartProps) {
       : []
   const layers = cartesianLayers({
     chart,
+    text,
     ticks: niceAxis(
       [
         ...data.flatMap((candle) => [candle.low, candle.high]),

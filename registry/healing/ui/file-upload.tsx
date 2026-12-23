@@ -11,6 +11,7 @@ import {
   XmarkIcon,
 } from "@healing-icons/react"
 
+import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 import { Button } from "@/registry/healing/ui/button"
 import { IconButton } from "@/registry/healing/ui/icon-button"
@@ -18,6 +19,18 @@ import { Progress } from "@/registry/healing/ui/progress"
 
 // Figma: File upload (1175:101149), .File upload base (1175:100312), File upload item (1175:100366).
 // Bảng ánh xạ: docs/mapping/file-upload.md. Vùng thả là nút mở hộp chọn tệp; kéo thả là cách phụ.
+
+const LABELS = {
+  action: "Click to upload",
+  drag: "or drag and drop",
+  uploading: "Uploading...",
+  complete: "Complete",
+  error: "Upload failed",
+  retry: "Try again",
+  progress: (name: string) => `Uploading ${name}`,
+  cancel: (name: string) => `Cancel upload of ${name}`,
+  remove: (name: string) => `Remove ${name}`,
+}
 
 type FileUploadSize = "sm" | "md"
 
@@ -30,9 +43,9 @@ type FileUploadDropzoneProps = Omit<React.ComponentProps<"button">, "onDrop" | "
   multiple?: boolean
   /** Nhận tệp đã chọn hoặc thả vào. */
   onFilesChange?: (files: File[]) => void
-  /** Chữ hành động (màu brand). Mặc định "Bấm để tải lên". */
+  /** Chữ hành động (màu brand). Mặc định "Click to upload". */
   action?: React.ReactNode
-  /** Chữ sau hành động. Mặc định "hoặc kéo thả". */
+  /** Chữ sau hành động. Mặc định "or drag and drop". */
   dragText?: React.ReactNode
   /** Gợi ý định dạng, dung lượng (Text xs). */
   hint?: React.ReactNode
@@ -52,8 +65,8 @@ function FileUploadDropzone({
   accept,
   multiple,
   onFilesChange,
-  action = "Bấm để tải lên",
-  dragText = "hoặc kéo thả",
+  action,
+  dragText,
   hint,
   invalid,
   icon,
@@ -61,6 +74,7 @@ function FileUploadDropzone({
   onClick,
   ...props
 }: FileUploadDropzoneProps) {
+  const labels = useLabels("file-upload", LABELS)
   const inputRef = React.useRef<HTMLInputElement>(null)
   const [dragover, setDragover] = React.useState(false)
   const take = (list: FileList | null) => {
@@ -124,9 +138,9 @@ function FileUploadDropzone({
         <span className={cn("flex min-w-0 flex-col gap-xs", size === "md" && "items-center")}>
           <span className="text-sm text-tertiary group-disabled/dropzone:text-disabled">
             <span className="font-semibold text-brand-secondary group-hover/dropzone:text-brand-secondary-hover group-disabled/dropzone:text-disabled">
-              {action}
+              {action ?? labels.action}
             </span>{" "}
-            {dragText}
+            {dragText ?? labels.drag}
           </span>
           {hint && <span className="text-xs text-tertiary group-disabled/dropzone:text-disabled">{hint}</span>}
         </span>
@@ -168,20 +182,14 @@ type FileUploadItemProps = Omit<React.ComponentProps<"li">, "children"> & {
   type?: "bar" | "fill"
   /** Icon đầu dòng (icon loại tệp hoặc ảnh thu nhỏ alt rỗng). Mặc định icon file 20. */
   icon?: React.ReactNode
-  /** Chữ trạng thái. Mặc định "Đang tải...", "Đã xong", "Lỗi tải lên". */
+  /** Chữ trạng thái. Mặc định "Uploading...", "Complete", "Upload failed". */
   statusText?: React.ReactNode
   /** Bấm X khi đang tải (huỷ) hoặc thùng rác khi xong, lỗi (xoá). Không truyền thì không có nút. */
   onRemove?: () => void
-  /** Có hàm thì dòng lỗi có nút Thử lại. */
+  /** Có hàm thì dòng lỗi có nút thử lại. */
   onRetry?: () => void
-  /** Chữ nút thử lại. Mặc định "Thử lại". */
+  /** Chữ nút thử lại. Mặc định "Try again". */
   retryLabel?: React.ReactNode
-}
-
-const STATUS_TEXT: Record<FileUploadStatus, string> = {
-  uploading: "Đang tải...",
-  complete: "Đã xong",
-  error: "Lỗi tải lên",
 }
 
 /**
@@ -199,11 +207,12 @@ function FileUploadItem({
   statusText,
   onRemove,
   onRetry,
-  retryLabel = "Thử lại",
+  retryLabel,
   ...props
 }: FileUploadItemProps) {
   const value = Math.min(100, Math.max(0, progress))
-  const text = statusText ?? STATUS_TEXT[status]
+  const labels = useLabels("file-upload", LABELS)
+  const text = statusText ?? labels[status]
   const StatusIcon = status === "uploading" ? CloudUploadIcon : status === "complete" ? CircleCheckIcon : CircleXmarkIcon
   return (
     <li
@@ -254,12 +263,12 @@ function FileUploadItem({
           </span>
         </span>
         {type === "bar" && status === "uploading" && (
-          <Progress value={value} size="md" labelPosition="right" aria-label={`Tiến độ tải ${name}`} />
+          <Progress value={value} size="md" labelPosition="right" aria-label={labels.progress(name)} />
         )}
         {status === "error" && onRetry && (
           <span className="flex">
             <Button size="2xs" hierarchy="tertiary" tone="danger" iconLeading={<RefreshIcon />} onClick={onRetry}>
-              {retryLabel}
+              {retryLabel ?? labels.retry}
             </Button>
           </span>
         )}
@@ -270,7 +279,7 @@ function FileUploadItem({
           hierarchy="tertiary"
           className="ms-xs"
           icon={status === "uploading" ? <XmarkIcon /> : <TrashIcon />}
-          accessibleLabel={status === "uploading" ? `Huỷ tải ${name}` : `Xoá ${name}`}
+          accessibleLabel={status === "uploading" ? labels.cancel(name) : labels.remove(name)}
           onClick={onRemove}
         />
       )}
@@ -278,8 +287,8 @@ function FileUploadItem({
   )
 }
 
-/** Đổi số byte thành chữ gọn: 200 KB, 1,2 MB. */
-function formatFileSize(bytes: number, locale = "vi-VN") {
+/** Đổi số byte thành chữ gọn: 200 KB, 1.2 MB ("vi-VN": 1,2 MB). */
+function formatFileSize(bytes: number, locale = "en-US") {
   const units = ["B", "KB", "MB", "GB"]
   let i = 0
   let n = bytes

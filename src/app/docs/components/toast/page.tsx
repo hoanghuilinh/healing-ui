@@ -21,6 +21,11 @@ const PROPS_TOAST = [
   ["duration", "mili giây; mặc định 5000, có hành động thì không tự ẩn", "5000"],
   ["id, onDismiss, onAutoClose", "như sonner; toast() trả về id, đóng bằng toast.dismiss(id)", ""],
 ] as const
+const PROPS_VIEW = [
+  ["mọi prop hình của hàm tương ứng", "title hoặc message, intent, variant, size, icon, action…", ""],
+  ["onClose", "có hàm là hiện nút X (toast() thì dùng closable)", ""],
+  ["closeLabel", "tên đọc nút X", "\"Close notification\""],
+] as const
 const PROPS_SNACKBAR = [
   ["message (tham số 1)", "thông điệp Text sm, tối đa hai dòng", ""],
   ["action", "một hành động chữ (Undo, Retry): { label, onClick | href }", ""],
@@ -35,6 +40,7 @@ const PROPS_NOTIFICATION = [
   ["icon", "đổi glyph trong icon nổi bật", "theo intent"],
   ["avatar, time", "Avatar 40 thay icon; time cạnh tiêu đề (text-quaternary)", ""],
   ["progress, progressLabel", "0 đến 100: thanh tiến độ md có nhãn dưới; gọi lại với cùng id để cập nhật", ""],
+  ["progressText", "chữ dưới thanh, canh phải (Figma \"60% uploaded...\")", "số phần trăm"],
   ["action, secondaryAction", "Link brand và Link gray (phụ đứng trước); bấm xong tự đóng", ""],
   ["closable, duration, id", "như toast(); có hành động hoặc tiến độ thì không tự ẩn", "true, 5000"],
 ] as const
@@ -182,8 +188,9 @@ export default function ToastPage() {
       }
       api={[
         { name: "toast(title, options)", rows: PROPS_TOAST },
-        { name: "toast.notification(title, options), NotificationView", rows: PROPS_NOTIFICATION },
-        { name: "toast.snackbar(message, options), SnackbarView", rows: PROPS_SNACKBAR },
+        { name: "toast.notification(title, options)", rows: PROPS_NOTIFICATION },
+        { name: "toast.snackbar(message, options)", rows: PROPS_SNACKBAR },
+        { name: "ToastView, NotificationView, SnackbarView (vẽ tĩnh trong trang)", rows: PROPS_VIEW },
         { name: "Toaster", rows: PROPS_TOASTER },
       ]}
       shadcnDiff={

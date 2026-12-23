@@ -22,11 +22,11 @@ import {
 } from "@/registry/healing/ui/cartesian-frame"
 import {
   chartColor,
-  chartText,
+  useChartText,
   niceAxis,
 } from "@/registry/healing/ui/chart-base"
 
-// Line chart theo Figma 17050:7631 (docs/mapping/chart.md, Claude tự duyệt theo A13 ngày 22/12/2026).
+// Line chart theo Figma 17050:7631 (docs/mapping/chart.md).
 
 type LineChartProps = CartesianChartProps & {
   curve?: Curve
@@ -53,7 +53,7 @@ function LineChart(props: LineChartProps) {
     label,
   } = chart
   const series = useSeries(config)
-  const text = chartText(chart)
+  const text = useChartText(chart)
   const extra = comparisonOf(comparison, text)
   const swatch = () => "line" as const
   const band = forecast?.band
@@ -67,6 +67,7 @@ function LineChart(props: LineChartProps) {
   ])
   const layers = cartesianLayers({
     chart,
+    text,
     ticks,
     swatch,
     bars: false,

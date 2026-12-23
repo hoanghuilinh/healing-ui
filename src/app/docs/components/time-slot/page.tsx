@@ -96,12 +96,12 @@ export default function TimeSlotPage() {
       shadcnMap={TIME_SLOT_SHADCN_MAP}
       shadcnDiff={
         <>
-          <li>shadcn không có. Tên theo Figma; bảng mapping lúc kiểm kê để Blocks (trang Schedule), nhưng ô giờ có vai trò riêng (radio) và dùng lại ở nhiều nơi nên thành component (A1b). Time slot picker là ví dụ ghép.</li>
+          <li>shadcn không có. Tên theo Figma; là component chứ không phải block vì ô giờ có vai trò riêng (radio) và dùng lại ở nhiều nơi. Time slot picker là ví dụ ghép.</li>
         </>
       }
       figmaDiff={
         <>
-          <li>.Time slot group là TimeSlotGroup; đầu cột .Calendar column header chưa có code (thuộc Event calendar), ví dụ dùng chữ thường qua label.</li>
+          <li>.Time slot group là TimeSlotGroup; đầu cột .Calendar column header nằm trong Time slot picker, ở đây ví dụ dùng chữ thường qua label.</li>
           <li>selected, state hover, focused là trạng thái thật (radio checked, :hover, :focus-visible).</li>
         </>
       }

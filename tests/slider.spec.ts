@@ -46,8 +46,8 @@ test("slider: tên, phím, bấm rãnh", async ({ page }) => {
   await expect(vol).toHaveAttribute("aria-valuenow", "0")
 
   const range = section(page, "range")
-  await expect(range.getByRole("slider", { name: "Giá thấp nhất" })).toHaveAttribute("aria-valuetext", /^25%/)
-  await expect(range.getByRole("slider", { name: "Giá cao nhất" })).toHaveAttribute("aria-valuetext", /^75%/)
+  await expect(range.getByRole("slider", { name: "Giá thấp nhất" })).toHaveAttribute("aria-valuetext", "25%")
+  await expect(range.getByRole("slider", { name: "Giá cao nhất" })).toHaveAttribute("aria-valuetext", "75%")
   await expect(range.locator("[data-slot=slider-value]")).toHaveText(["25%", "75%"])
 
   // Bấm vào rãnh ở 80% thì giá trị nhảy tới gần 80.

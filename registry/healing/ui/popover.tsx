@@ -6,7 +6,7 @@ import { Popover as PopoverPrimitive } from "@base-ui/react/popover"
 import { cn } from "@/registry/healing/lib/utils"
 import { CloseButton } from "@/registry/healing/ui/close-button"
 
-// Popover theo Figma Popover 15676:183 (docs/mapping/popover.md, Claude tự duyệt theo CLAUDE.md A13 ngày 16/12/2026).
+// Popover theo Figma Popover 15676:183 (docs/mapping/popover.md).
 // Khung shadcn (Base UI Popover): Root, Trigger, Content (Portal + Positioner + Popup), Title, Description.
 // Thêm theo Figma: PopoverHeader (tiêu đề + nút đóng cùng hàng), PopoverClose, PopoverFooter, prop arrow.
 
@@ -110,7 +110,7 @@ type PopoverCloseProps = PopoverPrimitive.Close.Props & {
  * Đóng khung. Không có children và không có render: CloseButton 3xs (24 px, style base) như Figma.
  * Có render (ví dụ Button Cancel ở chân): đóng bằng nút đó.
  */
-function PopoverClose({ className, children, render, accessibleLabel = "Close", ...props }: PopoverCloseProps) {
+function PopoverClose({ className, children, render, accessibleLabel, ...props }: PopoverCloseProps) {
   if (children != null || render != null) {
     return <PopoverPrimitive.Close data-slot="popover-close" className={className} render={render} {...props}>{children}</PopoverPrimitive.Close>
   }

@@ -13,7 +13,7 @@ import { SocialLogo } from "@/registry/healing/ui/social-button"
 // chức danh Text md màu brand, giới thiệu Text md cách 8; logo mạng xã hội 20 xám cách 16, cách phần chữ 16.
 // Logo LinkedIn chưa có trong social-logos.ts (Social button chưa có LinkedIn) nên vẽ tại đây bằng đường SVG xuất từ Figma
 // Social icon platform=linkedin grayscale=true, một màu currentColor.
-// Tiểu sử mẫu dùng tên công ty hư cấu (Figma ghi tên công ty thật, FB-99).
+// Tiểu sử mẫu dùng tên công ty hư cấu (Figma ghi tên công ty thật).
 
 type Social = "x" | "linkedin" | "dribbble"
 

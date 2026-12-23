@@ -10,8 +10,7 @@ import { Button, type ButtonProps, type ButtonSize } from "@/registry/healing/ui
 import { IconButton, type IconButtonProps } from "@/registry/healing/ui/icon-button"
 import { textareaVariants, type TextareaProps } from "@/registry/healing/ui/textarea"
 
-// Input group theo 8 type có phần đi kèm của Figma Input 1090:57817 (docs/mapping/input-group.md,
-// Linh duyệt mục 10 đến 16 trang so sánh Field và Input group 14/12/2026).
+// Input group theo 8 type có phần đi kèm của Figma Input 1090:57817 (docs/mapping/input-group.md).
 // Như shadcn: InputGroup vẽ viền, bóng, vòng focus; ô bên trong bỏ viền. Viền vẽ ở lớp ::after
 // nằm trên các phần con, để nút dính cạnh (segment) có nền vẫn không che viền ngoài.
 
