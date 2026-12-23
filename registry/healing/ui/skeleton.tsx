@@ -77,6 +77,8 @@ function SkeletonText({ lines = 1, size = "xs", className, ...props }: SkeletonT
       {Array.from({ length: Math.max(1, lines) }, (_, i) => (
         <span key={i} className={cn("flex items-center", s.line)}>
           <span
+            data-slot="skeleton"
+            data-shape="line"
             className={cn(
               BASE,
               "rounded-full",

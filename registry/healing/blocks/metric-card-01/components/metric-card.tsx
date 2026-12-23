@@ -28,6 +28,7 @@ export function MetricCard({
   loading = false,
   skeleton = "h-17",
   size = "md",
+  variant,
   className,
   children,
   ...props
@@ -35,8 +36,14 @@ export function MetricCard({
   return (
     <Card
       size={size}
+      variant={variant}
       aria-busy={loading || undefined}
-      className={cn("h-full", className)}
+      className={cn(
+        "h-full",
+        // Trên nền tô màu, khối xương xám chìm mất: dùng cùng họ màu, đậm hơn một bậc.
+        variant === "tinted" && "**:data-[slot=skeleton]:bg-brand-secondary",
+        className
+      )}
       {...props}
     >
       {menu ? (
