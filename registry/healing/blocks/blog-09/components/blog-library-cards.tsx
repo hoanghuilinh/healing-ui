@@ -24,7 +24,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/registry/healing/ui/
 // Block blog-09 (Figma Blog page header 1398:3259, type simple-05): thư viện bài viết thẻ lớn hai cột.
 // Đầu trang như blog-06 (space-between, ô đăng ký email) nhưng nền bg-secondary. Phần bài: đệm trên dưới 96 (mobile 64).
 // Hàng lọc: Tabs pill-gray lg; mobile thay bằng Select lg rộng đầy (Figma Tabs breakpoint mobile là ô chọn). Khối cách 48.
-// Thẻ bài (Figma Blog post card simple-04, như blog-04): ảnh tỉ lệ 3:2 (mobile cao 240) có dải alpha-white-30 mờ nền, tiêu đề,
+// Thẻ bài (Figma Blog post card simple-04, như blog-04): ảnh tỉ lệ 3:2 (mobile cao 240) có dải kính tối ở đáy, tiêu đề,
 // tóm tắt, Link "Read post". Lưới 2 cột cách 32 từ tablet, hàng cách 48; mobile 6 bài như Figma.
 // Ảnh là ô nền bg-overlay tối để chữ trắng đủ tương phản khi chưa có ảnh thật. Phân trang minimal-center như blog-04.
 
@@ -132,13 +132,13 @@ function BlogPostCard({ post }: { post: BlogPost }) {
   return (
     <article className="flex w-full flex-col gap-2xl">
       <div className="relative h-[240px] w-full overflow-hidden bg-overlay tablet:aspect-[3/2] tablet:h-auto">
-        <div className="absolute inset-x-0 bottom-0 bg-linear-to-b from-transparent to-(--color-alpha-black-40)">
-          <div className="flex items-start justify-between gap-4xl bg-alpha-white-30 p-3xl text-sm text-white backdrop-blur-xl">
-            <div className="flex flex-col">
+        <div data-theme="dark" className="absolute inset-x-0 bottom-0 bg-(image:--gradient-overlay-shade)">
+          <div className="flex items-start justify-between gap-4xl bg-overlay-control p-3xl text-sm text-white shadow-[inset_0_1px_0_var(--color-border-overlay-card)] backdrop-blur-lg">
+            <div className="flex max-w-2/3 shrink-0 flex-col">
               <p className="font-semibold">{post.author}</p>
               <time dateTime={post.dateTime}>{post.date}</time>
             </div>
-            <p className="font-semibold">{post.category}</p>
+            <p className="text-right font-semibold">{post.category}</p>
           </div>
         </div>
       </div>

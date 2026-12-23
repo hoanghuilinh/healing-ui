@@ -401,7 +401,14 @@ files["effects.css"] =
 
 // ---------- Paint style gradient (AI Guide spec 1 mục 8): tokens/styles/gradients.json ----------
 // Figma Gradient/<tên> có dòng Code --gradient-<tên>. Màu gắn biến thì khai báo trong SEMANTIC_SCOPE.
-type GradientToken = { name: string; code: string; angle: number; stops: { color: string; position: number }[] }
+// max (tuỳ chọn) của một điểm màu: khoảng cách xa nhất tính từ mép bắt đầu. Paint style của Figma chỉ có phần trăm;
+// trong code, khung cao hơn thì đoạn chuyển vẫn ngắn như max nên chữ dài không rơi vào vùng chưa đủ tối (overlay-scrim).
+type GradientToken = {
+  name: string
+  code: string
+  angle: number
+  stops: { color: string; position: number; max?: string }[]
+}
 const GRADIENTS_FILE = "tokens/styles/gradients.json"
 const gradients: GradientToken[] = []
 if (existsSync(GRADIENTS_FILE)) {
@@ -426,10 +433,12 @@ const gradientColor = (c: string) => {
   const a = m[4] === undefined ? 1 : +(parseInt(m[4], 16) / 255).toFixed(2)
   return a === 1 ? `rgb(${r} ${g} ${b})` : `rgb(${r} ${g} ${b} / ${a})`
 }
-const gradientCss = (g: GradientToken) =>
-  `linear-gradient(${g.angle}deg, ${g.stops
-    .map((s) => `${gradientColor(s.color)} ${+(s.position * 100).toFixed(2)}%`)
-    .join(", ")})`
+const gradientStop = (s: GradientToken["stops"][number]) => {
+  const at = `${+(s.position * 100).toFixed(2)}%`
+  if (s.max !== undefined && !/^\d+px$/.test(s.max)) throw new Error(`max của điểm màu gradient phải là px: ${s.max}`)
+  return `${gradientColor(s.color)} ${s.max ? `min(${at}, ${s.max})` : at}`
+}
+const gradientCss = (g: GradientToken) => `linear-gradient(${g.angle}deg, ${g.stops.map(gradientStop).join(", ")})`
 for (const g of gradients) {
   if (!/^--gradient-[a-z0-9-]+$/.test(g.code)) throw new Error(`${g.name}: tên Code sai dạng ${g.code}`)
   if (effectSeen.has(g.code) || bySyntax.has(g.code)) throw new Error(`${g.name}: tên Code trùng ${g.code}`)
@@ -456,7 +465,11 @@ if (gradients.length) {
     JSON.stringify(
       gradients.map((g) => ({
         figma: g.name,
-        group: g.name.split("/").length > 2 ? g.name.split("/")[1] : "Chung",
+        group: g.name.startsWith("Gradient/overlay-")
+          ? "Overlay"
+          : g.name.split("/").length > 2
+            ? g.name.split("/")[1]
+            : "Chung",
         cssVar: g.code,
         css: gradientCss(g),
       })),

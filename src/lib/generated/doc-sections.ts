@@ -2112,6 +2112,12 @@ export const DOC_SECTIONS: readonly DocSection[] = [
   {
     "page": "Carousel",
     "href": "/docs/components/carousel",
+    "id": "on-brand",
+    "title": "Trên nền brand"
+  },
+  {
+    "page": "Carousel",
+    "href": "/docs/components/carousel",
     "id": "vertical",
     "title": "Dọc"
   },

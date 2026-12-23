@@ -63,6 +63,32 @@ test("video player: phát, dừng, phím Space và M, tua, phụ đề", async (
   expect(await video.evaluate((v: HTMLVideoElement) => v.textTracks[0].mode)).toBe("showing")
 })
 
+test("video player: núm tua và núm âm lượng nằm gọn trong rãnh ở hai đầu, không chạm chữ số thời gian", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 })
+  await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
+  const player = page.locator("[data-slot=video-player]").last()
+  const video = player.locator("video")
+  await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.readyState)).toBeGreaterThan(0)
+  /** Núm lọt ra ngoài rãnh bao nhiêu px ở mỗi bên. */
+  const outside = (name: string) =>
+    player.getByRole("slider", { name }).evaluate((input) => {
+      const root = input.closest("[data-slot=slider]")!
+      const thumb = root.querySelector("[data-slot=slider-thumb]")!.getBoundingClientRect()
+      const track = root.querySelector("[data-slot=slider-track]")!.getBoundingClientRect()
+      return Math.max(0, Math.round(track.left - thumb.left), Math.round(thumb.right - track.right))
+    })
+  for (const name of ["Seek", "Volume"]) {
+    const slider = player.getByRole("slider", { name })
+    for (const key of ["Home", "End"]) {
+      await slider.focus()
+      await page.keyboard.press(key)
+      await expect(slider).toHaveAttribute("aria-valuenow", (await slider.getAttribute(key === "Home" ? "min" : "max"))!)
+      expect(await outside(name), `${name} ${key}`).toBe(0)
+    }
+  }
+})
+
 test("video player: thanh điều khiển vừa khung ở điện thoại", async ({ page }) => {
   for (const width of [393, 320]) {
     await page.setViewportSize({ width, height: 900 })

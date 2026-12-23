@@ -142,13 +142,16 @@ function BlogPostCard({ post }: { post: BlogPost }) {
   return (
     <article className="flex w-full flex-col gap-2xl">
       <div className="relative aspect-[3/2] w-full overflow-hidden bg-overlay">
-        <div className="absolute inset-x-0 bottom-0 bg-linear-to-b from-transparent to-(--color-alpha-black-40)">
-          <div className="flex items-start justify-between gap-4xl bg-alpha-white-30 p-2xl text-sm text-white backdrop-blur-xl tablet:p-3xl">
-            <div className="flex flex-col">
+        <div
+          data-theme="dark"
+          className="absolute inset-x-0 bottom-0 bg-(image:--gradient-overlay-shade)"
+        >
+          <div className="flex items-start justify-between gap-4xl bg-overlay-control p-2xl text-sm text-white shadow-[inset_0_1px_0_var(--color-border-overlay-card)] backdrop-blur-lg tablet:p-3xl">
+            <div className="flex max-w-2/3 shrink-0 flex-col">
               <p className="font-semibold">{post.author}</p>
               <time dateTime={post.dateTime}>{post.date}</time>
             </div>
-            <p className="font-semibold">{post.category}</p>
+            <p className="text-right font-semibold">{post.category}</p>
           </div>
         </div>
       </div>

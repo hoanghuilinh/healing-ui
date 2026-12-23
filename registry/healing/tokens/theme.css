@@ -409,6 +409,7 @@
   --border-color-brand-control-inner: var(--color-border-brand-control-inner);
   --border-color-overlay: var(--color-border-overlay);
   --border-color-overlay-subtle: var(--color-border-overlay-subtle);
+  --border-color-overlay-card: var(--color-border-overlay-card);
   --border-color-brand-subtle: var(--color-border-brand-subtle);
   --background-color-primary: var(--color-bg-primary);
   --background-color-primary-alt: var(--color-bg-primary-alt);
@@ -463,6 +464,9 @@
   --background-color-error-primary-pressed: var(--color-bg-error-primary-pressed);
   --background-color-overlay-control-pressed: var(--color-bg-overlay-control-pressed);
   --background-color-overlay-control-light-pressed: var(--color-bg-overlay-control-light-pressed);
+  --background-color-overlay-ghost-hover: var(--color-bg-overlay-ghost-hover);
+  --background-color-overlay-track: var(--color-bg-overlay-track);
+  --background-color-overlay-veil: var(--color-bg-overlay-veil);
   --background-color-primary-fade-end: var(--color-bg-primary-fade-end);
   --background-color-brand-control-pressed: var(--color-bg-brand-control-pressed);
 }

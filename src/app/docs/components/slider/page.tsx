@@ -126,7 +126,7 @@ export default function SliderPage() {
             </div>
           </Section>
 
-          <Section level={3} id="overlay" title="Overlay" note="tone overlay: rãnh trắng 30%, núm trắng; chỉ đặt trên ảnh hoặc video nền tối.">
+          <Section level={3} id="overlay" title="Overlay" note="tone overlay: rãnh trắng 30%, núm trắng, không đổi theo giao diện sáng, tối; chỉ đặt trên ảnh hoặc video nền tối.">
             <div className="w-full max-w-(--width-sm) rounded-xl bg-(--color-bg-primary-solid) p-3xl">
               <Slider tone="overlay" defaultValue={35} aria-label="Tua video" />
             </div>

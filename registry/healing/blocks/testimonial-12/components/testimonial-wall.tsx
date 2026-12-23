@@ -9,7 +9,8 @@ import { Rating } from "@/registry/healing/ui/rating"
 // (mobile 16), đầu và lưới cách 64. Đầu căn giữa rộng 768: tiêu đề Display md Semibold cách mô tả Text xl (mobile lg) 20 (mobile 16).
 // Lưới 3 cột cách 24 (mobile 1 cột cách 20). Thẻ bo 12 nền bg-secondary, đệm 32 (mobile 24), hai khối cách 32: Rating md cách trích
 // dẫn Text md Medium 16; người: Avatar xl rounded cách 12, tên Text md Semibold kèm tích xanh 16, tên tài khoản Text md.
-// Avatar dùng chữ viết tắt thay ảnh. theme brand: nền bg-brand-section, thẻ bg-brand-section-subtle, chữ on-brand.
+// Avatar dùng chữ viết tắt thay ảnh. theme brand: nền bg-brand-section, thẻ bg-brand-section-subtle, chữ on-brand,
+// sao ghim giao diện tối (vàng sáng, đủ 3:1 trên nền đậm).
 
 type Review = { quote: string; name: string; handle: string; initials: string }
 
@@ -121,6 +122,7 @@ export function TestimonialWall({
               >
                 <div className="flex flex-col gap-2xl">
                   <Rating
+                    data-theme={brand ? "dark" : undefined}
                     value={5}
                     size="md"
                     showValue={false}
@@ -147,9 +149,10 @@ export function TestimonialWall({
                       )}
                     >
                       {r.name}
+                      {/* Đốm trắng sau icon: dấu tích (phần khoét) luôn trắng như Figma, không chìm vào thẻ màu. */}
                       <BadgeCheckIcon
                         title="Verified"
-                        className="size-4 shrink-0 text-utility-blue-500"
+                        className="size-4 shrink-0 bg-[radial-gradient(circle_closest-side,var(--color-white)_60%,transparent_62%)] text-utility-blue-500"
                       />
                     </span>
                     <span

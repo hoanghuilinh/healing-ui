@@ -13,11 +13,11 @@ import { Rating } from "@/registry/healing/ui/rating"
 // "Our customers" (secondary) và "Create account" (primary); mobile xếp dọc full rộng, nút primary lên trước. Cách 64 (mobile 48).
 // Dải ảnh cuộn ngang: thẻ ảnh 360x480 (mobile 288x384) cách 32 (mobile 24), bắt đầu thẳng lề nội dung và tràn ra mép phải màn hình.
 // Dưới dải, cách 32, hai nút mũi tên tròn 56 cách 32 (mobile 48 cách 16) cuộn một thẻ.
-// Khung tên ở đáy ảnh (Figma .Quote image bottom panel size sm): lớp chuyển tối, đệm trên 96 (mobile 64); thẻ nền đen 60% viền trong trắng
-// 30% mờ nền 24, chữ trắng: sao, tên Display xs (mobile Text xl) cách 16, chức danh Text md Semibold, đơn vị Text sm Medium cách 2.
+// Khung tên ở đáy ảnh (Figma .Quote image bottom panel size sm): lớp chuyển tối, đệm trên 96 (mobile 64); thẻ kính tối (nền đen 60%, viền
+// trong trắng 30%, mờ nền 24), chữ trắng: sao, tên Display xs (mobile Text xl) cách 16, chức danh Text md Semibold, đơn vị Text sm Medium cách 2.
 // floating: lề 16 (mobile 12), thẻ bo 16 đệm 20 cách 8 (mobile bo 12, đệm 24 và 16, cách 6). full: thẻ đệm 24 cách 8 (mobile 16, đáy 20, cách 6).
-// Trích dẫn (Figma bản hover, Text xl Semibold, cách 24 phía trên thẻ tên): luôn có cho trình đọc màn hình, hiện ra khi rê chuột hoặc focus
-// vào thẻ (thẻ focus được bằng Tab nên vùng cuộn dùng được bằng phím). Ảnh là ô nền tối bg-primary-solid; thay bằng ảnh thật khi dùng.
+// Trích dẫn (Figma bản hover quote=true, Text xl Semibold, nằm trong thẻ kính, cách phần tên 24): luôn có cho trình đọc màn hình; rê chuột
+// hoặc focus vào thẻ thì thẻ kính cao lên trong 200 ms để hiện (thẻ focus được bằng Tab nên vùng cuộn dùng được bằng phím). Ảnh là ô nền tối bg-primary-solid; thay bằng ảnh thật khi dùng.
 
 type Testimonial = {
   quote: string
@@ -120,40 +120,45 @@ export function TestimonialGlassCards({
               tabIndex={0}
               className="group relative h-[384px] w-[288px] shrink-0 snap-start overflow-hidden bg-primary-solid outline-none focus-visible:shadow-focus-ring tablet:h-[480px] tablet:w-[360px]"
             >
-              <figure
+              <div
+                data-theme="dark"
                 className={cn(
-                  "absolute inset-x-0 bottom-0 flex flex-col gap-4xl bg-linear-to-b from-transparent to-(--color-alpha-black-40) pt-8xl text-white tablet:pt-10xl",
+                  "absolute inset-x-0 bottom-0 bg-(image:--gradient-overlay-shade) pt-8xl tablet:pt-10xl",
                   floating && "px-xl pb-xl tablet:px-2xl tablet:pb-2xl"
                 )}
               >
-                <blockquote className="sr-only text-xl font-semibold group-focus-within:not-sr-only group-hover:not-sr-only">
-                  <p>{t.quote}</p>
-                </blockquote>
-                <figcaption
+                <figure
                   className={cn(
-                    "flex flex-col gap-sm bg-(--color-alpha-black-60)/60 ring-1 ring-alpha-white-30 backdrop-blur-xl ring-inset tablet:gap-md",
+                    "bg-overlay-control text-white ring-1 ring-(--color-border-overlay-card) backdrop-blur-lg ring-inset",
                     floating
                       ? "rounded-xl px-2xl py-4xl tablet:rounded-2xl tablet:p-3xl"
                       : "px-2xl pt-2xl pb-3xl tablet:p-4xl"
                   )}
                 >
-                  <span className="flex flex-col gap-2xl">
-                    <Rating
-                      value={5}
-                      size="md"
-                      showValue={false}
-                      label="Rated 5 out of 5"
-                    />
-                    <span className="text-xl font-semibold tablet:text-display-xs">
-                      {t.name}
+                  <div className="grid grid-rows-[0fr] transition-[grid-template-rows] duration-200 ease-enter group-focus-within:grid-rows-[1fr] group-hover:grid-rows-[1fr] motion-reduce:transition-none">
+                    <blockquote className="overflow-hidden text-xl font-semibold">
+                      <p className="pb-4xl">{t.quote}</p>
+                    </blockquote>
+                  </div>
+                  <figcaption className="flex flex-col gap-sm tablet:gap-md">
+                    <span className="flex flex-col gap-2xl">
+                      <Rating
+                        value={5}
+                        size="md"
+                        showValue={false}
+                        label="Rated 5 out of 5"
+                      />
+                      <span className="text-xl font-semibold tablet:text-display-xs">
+                        {t.name}
+                      </span>
                     </span>
-                  </span>
-                  <span className="flex flex-col gap-xxs">
-                    <span className="text-md font-semibold">{t.role}</span>
-                    <span className="text-sm font-medium">{t.team}</span>
-                  </span>
-                </figcaption>
-              </figure>
+                    <span className="flex flex-col gap-xxs">
+                      <span className="text-md font-semibold">{t.role}</span>
+                      <span className="text-sm font-medium">{t.team}</span>
+                    </span>
+                  </figcaption>
+                </figure>
+              </div>
             </li>
           ))}
         </ul>

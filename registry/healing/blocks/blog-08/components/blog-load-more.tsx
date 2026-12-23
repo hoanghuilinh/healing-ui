@@ -13,7 +13,7 @@ import { Link } from "@/registry/healing/ui/link"
 // Đầu trang nền bg-brand-section, chữ on-brand, chữ giữa, đệm trên dưới 96 (mobile 64); ô đăng ký email (Input lg cao 48, gợi ý
 // surface on-brand, nút xl "Subscribe") rộng 448 cách chữ 48 (mobile 32, xếp dọc).
 // Phần bài: đệm trên dưới 96 (mobile 64), lưới 3 cột cách 32, hàng cách 48 (tablet 2, mobile 1 cột, 6 bài); thẻ Blog post
-// card simple-04 như blog-04 (dải alpha-white-30 mờ nền trên ảnh, Link "Read post"). Nút Button secondary xl "Load more" có
+// card simple-04 như blog-04 (dải kính tối ở đáy ảnh, Link "Read post"). Nút Button secondary xl "Load more" có
 // mũi tên xuống, giữa, cách lưới 64 (mobile 48): bấm thì hiện thêm bài (mobile hiện cả các bài đang ẩn), báo qua role status, focus chuyển tới bài mới đầu tiên.
 // Ảnh là ô nền bg-overlay tối để chữ trắng đủ tương phản khi chưa có ảnh thật.
 
@@ -161,13 +161,13 @@ function BlogPostCard({ post }: { post: BlogPost }) {
   return (
     <article className="flex w-full flex-col gap-2xl">
       <div className="relative h-[240px] w-full overflow-hidden bg-overlay tablet:aspect-[3/2] tablet:h-auto">
-        <div className="absolute inset-x-0 bottom-0 bg-linear-to-b from-transparent to-(--color-alpha-black-40)">
-          <div className="flex items-start justify-between gap-4xl bg-alpha-white-30 p-3xl text-sm text-white backdrop-blur-xl">
-            <div className="flex flex-col">
+        <div data-theme="dark" className="absolute inset-x-0 bottom-0 bg-(image:--gradient-overlay-shade)">
+          <div className="flex items-start justify-between gap-4xl bg-overlay-control p-3xl text-sm text-white shadow-[inset_0_1px_0_var(--color-border-overlay-card)] backdrop-blur-lg">
+            <div className="flex max-w-2/3 shrink-0 flex-col">
               <p className="font-semibold">{post.author}</p>
               <time dateTime={post.dateTime}>{post.date}</time>
             </div>
-            <p className="font-semibold">{post.category}</p>
+            <p className="text-right font-semibold">{post.category}</p>
           </div>
         </div>
       </div>

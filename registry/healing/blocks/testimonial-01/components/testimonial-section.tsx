@@ -13,7 +13,7 @@ import { Rating } from "@/registry/healing/ui/rating"
 // Dùng Carousel (APG: region, mỗi trích dẫn là slide "1 of 3", chấm là nút) thay cho chấm tĩnh trong Figma; vùng cuộn bỏ nền
 // bg-tertiary mặc định (dành cho ảnh) để chữ nằm thẳng trên nền section.
 // Các trích dẫn nên dài gần bằng nhau: vùng cuộn cao theo trích dẫn dài nhất.
-// theme brand: nền bg-brand-section, chữ on-brand.
+// theme brand: nền bg-brand-section, chữ on-brand, sao ghim giao diện tối (vàng sáng, đủ 3:1 trên nền đậm).
 
 type Testimonial = { quote: string; name: string; role: string; initials: string }
 
@@ -64,13 +64,13 @@ export function TestimonialSection({ theme = "default", testimonials = TESTIMONI
                       <span className={cn("text-lg font-semibold", brand ? "text-primary-on-brand" : "text-primary")}>{t.name}</span>
                       <span className={cn("text-md", brand ? "text-tertiary-on-brand" : "text-tertiary")}>{t.role}</span>
                     </span>
-                    <Rating value={5} size="md" showValue={false} label="Rated 5 out of 5" />
+                    <Rating data-theme={brand ? "dark" : undefined} value={5} size="md" showValue={false} label="Rated 5 out of 5" />
                   </figcaption>
                 </figure>
               </CarouselItem>
             ))}
           </CarouselContent>
-          <CarouselIndicators />
+          <CarouselIndicators surface={brand ? "on-brand" : "default"} />
         </Carousel>
       </div>
     </section>

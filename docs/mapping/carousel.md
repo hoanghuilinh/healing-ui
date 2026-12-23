@@ -10,6 +10,7 @@ Claude tự duyệt theo A13 (17/12/2026). Nguồn: Figma Carousel 17010:24574, 
 | `CarouselPrevious`, `CarouselNext` | .Carousel arrow md 36 · lg 44, alpha-white-90, mờ nền, fg-secondary, cách mép 16 | Giống Figma | Nằm trong vùng hiển thị (shadcn đặt ra ngoài); ở đầu, cuối dùng aria-disabled, mờ 50% |
 | (không có) | controls arrows · dots · both | ghép phần con | Không cần prop |
 | (không có) | Pagination dot group: style dot · line, framed, size; gap 12 | `CarouselIndicators` `variant`, `framed` | Chấm đang xem fg-brand-primary-alt, dài gấp đôi; còn lại bg-quaternary |
+| (không có) | Pagination dot group đặt trên section brand: chấm đang xem Colors/Base/white, còn lại bg-overlay-control-light | `CarouselIndicators surface="on-brand"` | Thêm 23/12/2026: chấm brand trên bg-brand-section chỉ đạt 1,68:1 (WCAG 1.4.11 cần 3:1). Hai màu này không đổi theo giao diện |
 | (không có) | Carousel image | `CarouselIndicators framed` | Không làm component riêng |
 | [A11y] | region carousel, slide "1 of 5", nút có tên, không tự chạy, vuốt có nút | Giống; chấm là nút có aria-current (APG slide picker), ← → trong vùng, aria-live khi bấm | |
 

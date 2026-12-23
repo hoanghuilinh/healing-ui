@@ -12,7 +12,7 @@ import { Rating } from "@/registry/healing/ui/rating"
 // Lưới thẻ ảnh 3 cột cách 32, thẻ cao 480 (desktop 392 rộng); mobile 1 cột cách 24, thẻ cao 400, chỉ hiện 3 thẻ và nút secondary xl
 // "Load more" căn giữa cách 32 (tablet 2 cột, cũng 3 thẻ và nút). Bấm Load more thì hiện hết, focus chuyển sang thẻ đầu tiên vừa hiện.
 // Khung tên nổi ở đáy ảnh (Figma .Quote image bottom panel size sm floating): như testimonial-14 kiểu floating.
-// Trích dẫn luôn có cho trình đọc màn hình, hiện ra khi rê chuột hoặc focus vào thẻ. Ảnh là ô nền tối bg-primary-solid; thay bằng ảnh thật.
+// Trích dẫn nằm trong thẻ kính, luôn có cho trình đọc màn hình, hiện ra khi rê chuột hoặc focus vào thẻ. Ảnh là ô nền tối bg-primary-solid; thay bằng ảnh thật.
 
 type Testimonial = {
   quote: string
@@ -110,28 +110,35 @@ export function TestimonialGlassGrid({
                   !expanded && i >= INITIAL && "max-desktop:hidden"
                 )}
               >
-                <figure className="absolute inset-x-0 bottom-0 flex flex-col gap-4xl bg-linear-to-b from-transparent to-(--color-alpha-black-40) px-xl pt-8xl pb-xl text-white tablet:px-2xl tablet:pt-10xl tablet:pb-2xl">
-                  <blockquote className="sr-only text-xl font-semibold group-focus-within:not-sr-only group-hover:not-sr-only">
-                    <p>{t.quote}</p>
-                  </blockquote>
-                  <figcaption className="flex flex-col gap-sm rounded-xl bg-(--color-alpha-black-60)/60 px-2xl py-4xl ring-1 ring-alpha-white-30 backdrop-blur-xl ring-inset tablet:gap-md tablet:rounded-2xl tablet:p-3xl">
-                    <span className="flex flex-col gap-2xl">
-                      <Rating
-                        value={5}
-                        size="md"
-                        showValue={false}
-                        label="Rated 5 out of 5"
-                      />
-                      <span className="text-xl font-semibold tablet:text-display-xs">
-                        {t.name}
+                <div
+                  data-theme="dark"
+                  className="absolute inset-x-0 bottom-0 bg-(image:--gradient-overlay-shade) px-xl pt-8xl pb-xl tablet:px-2xl tablet:pt-10xl tablet:pb-2xl"
+                >
+                  <figure className="rounded-xl bg-overlay-control px-2xl py-4xl text-white ring-1 ring-(--color-border-overlay-card) backdrop-blur-lg ring-inset tablet:rounded-2xl tablet:p-3xl">
+                    <div className="grid grid-rows-[0fr] transition-[grid-template-rows] duration-200 ease-enter group-focus-within:grid-rows-[1fr] group-hover:grid-rows-[1fr] motion-reduce:transition-none">
+                      <blockquote className="overflow-hidden text-xl font-semibold">
+                        <p className="pb-4xl">{t.quote}</p>
+                      </blockquote>
+                    </div>
+                    <figcaption className="flex flex-col gap-sm tablet:gap-md">
+                      <span className="flex flex-col gap-2xl">
+                        <Rating
+                          value={5}
+                          size="md"
+                          showValue={false}
+                          label="Rated 5 out of 5"
+                        />
+                        <span className="text-xl font-semibold tablet:text-display-xs">
+                          {t.name}
+                        </span>
                       </span>
-                    </span>
-                    <span className="flex flex-col gap-xxs">
-                      <span className="text-md font-semibold">{t.role}</span>
-                      <span className="text-sm font-medium">{t.team}</span>
-                    </span>
-                  </figcaption>
-                </figure>
+                      <span className="flex flex-col gap-xxs">
+                        <span className="text-md font-semibold">{t.role}</span>
+                        <span className="text-sm font-medium">{t.team}</span>
+                      </span>
+                    </figcaption>
+                  </figure>
+                </div>
               </li>
             ))}
           </ul>

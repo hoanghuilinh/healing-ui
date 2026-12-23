@@ -879,6 +879,31 @@
           }
         }
       },
+      "border-overlay-card": {
+        "$type": "color",
+        "$value": {
+          "$alias": "{primitives.Colors.Base.white}",
+          "alpha": 0.3
+        },
+        "$extensions": {
+          "com.figma": {
+            "codeSyntax": "--color-border-overlay-card",
+            "scopes": [
+              "STROKE_COLOR"
+            ],
+            "modes": {
+              "Light": {
+                "$alias": "{primitives.Colors.Base.white}",
+                "alpha": 0.3
+              },
+              "Dark": {
+                "$alias": "{primitives.Colors.Base.white}",
+                "alpha": 0.3
+              }
+            }
+          }
+        }
+      },
       "border-brand_subtle": {
         "$type": "color",
         "$value": "{brand.Scale.300}",
@@ -2359,6 +2384,84 @@
               "Dark": {
                 "$alias": "{primitives.Colors.Base.white}",
                 "alpha": 0.8
+              }
+            }
+          }
+        }
+      },
+      "bg-overlay-ghost_hover": {
+        "$type": "color",
+        "$value": {
+          "$alias": "{primitives.Colors.Base.white}",
+          "alpha": 0.2
+        },
+        "$extensions": {
+          "com.figma": {
+            "codeSyntax": "--color-bg-overlay-ghost-hover",
+            "scopes": [
+              "FRAME_FILL",
+              "SHAPE_FILL"
+            ],
+            "modes": {
+              "Light": {
+                "$alias": "{primitives.Colors.Base.white}",
+                "alpha": 0.2
+              },
+              "Dark": {
+                "$alias": "{primitives.Colors.Base.white}",
+                "alpha": 0.2
+              }
+            }
+          }
+        }
+      },
+      "bg-overlay-track": {
+        "$type": "color",
+        "$value": {
+          "$alias": "{primitives.Colors.Base.white}",
+          "alpha": 0.3
+        },
+        "$extensions": {
+          "com.figma": {
+            "codeSyntax": "--color-bg-overlay-track",
+            "scopes": [
+              "FRAME_FILL",
+              "SHAPE_FILL"
+            ],
+            "modes": {
+              "Light": {
+                "$alias": "{primitives.Colors.Base.white}",
+                "alpha": 0.3
+              },
+              "Dark": {
+                "$alias": "{primitives.Colors.Base.white}",
+                "alpha": 0.3
+              }
+            }
+          }
+        }
+      },
+      "bg-overlay-veil": {
+        "$type": "color",
+        "$value": {
+          "$alias": "{primitives.Colors.Base.black}",
+          "alpha": 0.1
+        },
+        "$extensions": {
+          "com.figma": {
+            "codeSyntax": "--color-bg-overlay-veil",
+            "scopes": [
+              "FRAME_FILL",
+              "SHAPE_FILL"
+            ],
+            "modes": {
+              "Light": {
+                "$alias": "{primitives.Colors.Base.black}",
+                "alpha": 0.1
+              },
+              "Dark": {
+                "$alias": "{primitives.Colors.Base.black}",
+                "alpha": 0.1
               }
             }
           }

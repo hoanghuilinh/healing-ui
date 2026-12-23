@@ -203,8 +203,11 @@ export function TeamGlassCarousel({
                 aria-hidden="true"
                 className="absolute inset-0 bg-primary-solid"
               />
-              <div className="absolute inset-x-0 bottom-0 bg-linear-to-b from-transparent to-(--color-alpha-black-40) pt-8xl tablet:pt-10xl">
-                <div className="flex flex-col gap-2xl bg-(--color-alpha-black-60)/60 px-3xl pt-3xl pb-4xl text-white ring-1 ring-alpha-white-30 backdrop-blur-xl ring-inset">
+              <div
+                data-theme="dark"
+                className="absolute inset-x-0 bottom-0 bg-(image:--gradient-overlay-shade) pt-8xl tablet:pt-10xl"
+              >
+                <div className="flex flex-col gap-2xl bg-overlay-control px-3xl pt-3xl pb-4xl text-white ring-1 ring-(--color-border-overlay-card) backdrop-blur-lg ring-inset">
                   <div className="flex flex-col gap-md">
                     <h3 className="text-xl font-semibold">
                       <a

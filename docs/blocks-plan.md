@@ -13,6 +13,13 @@ Bắt đầu 18/12/2026, Claude tự duyệt theo CLAUDE.md A13. Cấu trúc nh�
 - Chức năng Figma bỏ ở bản điện thoại (thanh lọc, chọn ngày) vẫn phải tới được ở màn hẹp (WCAG 1.4.10): gom vào ngăn kéo hoặc xuống hàng dưới, không ẩn hẳn.
 - Kiểm tra: axe tự chạy cho `/blocks` và mọi `/view/<tên>` (tests/pages.ts); test số đo chính theo Figma; ảnh so Figma và code.
 - Chữ trong block giữ tiếng Anh như Figma (nội dung mẫu, người dùng đổi).
+- Chữ, icon trên ảnh hoặc video (chọn token theo bảng ở trang `/docs/colors`):
+  - Ô ảnh mẫu có chữ trắng đè lên là `bg-primary-solid` hoặc `bg-overlay`; ô không có gì đè lên là `bg-tertiary`. Test thay hai loại đầu bằng ảnh trắng rồi đo.
+  - Chữ đặt thẳng trên ảnh nằm trên `bg-(image:--gradient-overlay-scrim)` với `pt-12xl`; chữ trong thẻ kính nằm trên `bg-overlay-control`, sau thẻ là `bg-(image:--gradient-overlay-shade)`.
+  - Gốc của vùng phủ tối có `data-theme="dark"`, để component bên trong (sao, nút, nhãn) dùng dáng cho nền tối ở cả hai giao diện. Chữ vẫn cần class màu riêng (`text-white`), vì màu chữ kế thừa từ ngoài vào.
+  - Không dùng `alpha-white-*`, `alpha-black-*` trên ảnh: hai nhóm này đảo màu ở giao diện tối.
+- Trên `bg-brand-section`: `Rating` ghim `data-theme="dark"` (sao vàng sáng), `CarouselIndicators surface="on-brand"`, `Label` và `HintText` `surface="on-brand"`.
+- Figma chỉ vẽ desktop và mobile: xem thêm ở 768 (hàng nhiều thẻ dễ bị ép) và 320.
 
 ## Thứ tự (theo nhóm Figma 5 · App pages trước, rồi 4 · Marketing)
 

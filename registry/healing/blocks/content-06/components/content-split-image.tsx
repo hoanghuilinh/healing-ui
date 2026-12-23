@@ -81,8 +81,11 @@ function Actions({
 function ImageWithName() {
   return (
     <figure className="relative flex h-[560px] flex-col justify-end overflow-hidden bg-primary-solid desktop:h-[640px] desktop:w-[588px] desktop:shrink-0">
-      <figcaption className="bg-linear-to-b from-transparent to-(--color-alpha-black-40) pt-8xl desktop:pt-10xl">
-        <div className="flex flex-col gap-md border-t border-alpha-white-30 bg-(--color-alpha-black-60) px-3xl pt-4xl pb-5xl text-white backdrop-blur-xl desktop:p-4xl">
+      <figcaption
+        data-theme="dark"
+        className="bg-(image:--gradient-overlay-shade) pt-8xl desktop:pt-10xl"
+      >
+        <div className="flex flex-col gap-md border-t border-overlay-card bg-overlay-control px-3xl pt-4xl pb-5xl text-white backdrop-blur-lg desktop:p-4xl">
           <span className="text-xl font-semibold desktop:text-display-xs">
             Lulu Meyers
           </span>

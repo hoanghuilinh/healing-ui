@@ -457,13 +457,26 @@ type CarouselIndicatorsProps = React.ComponentProps<"div"> & {
   variant?: "dot" | "line"
   /** Khung nổi trên ảnh (nền alpha-white-90, mờ nền), đặt ở đáy vùng hiển thị (Figma framed, Carousel image). */
   framed?: boolean
+  /** on-brand: trên nền bg-brand-section, chấm đang xem màu trắng, chấm khác trắng 60%. */
+  surface?: "default" | "on-brand"
+}
+
+const MARK = {
+  default: {
+    current: "bg-fg-brand-primary-alt",
+    rest: "bg-(--color-bg-quaternary) group-hover/dot:bg-(--color-fg-quaternary)",
+  },
+  "on-brand": {
+    current: "bg-(--color-white)",
+    rest: "bg-overlay-control-light group-hover/dot:bg-overlay-control-light-hover",
+  },
 }
 
 /**
  * Chấm chuyển slide (Figma Pagination dot group): mỗi chấm là nút "Go to slide 2", chấm đang xem aria-current.
  * Mỗi nút rộng ít nhất 24 × 24 (WCAG 2.5.8), chấm nằm giữa; nên chấm md cách nhau 18 px thay vì 12 như Figma.
  */
-function CarouselIndicators({ variant = "dot", framed = false, className, ...props }: CarouselIndicatorsProps) {
+function CarouselIndicators({ variant = "dot", framed = false, surface = "default", className, ...props }: CarouselIndicatorsProps) {
   const { count, selected, scrollTo, labels, size } = useCarousel()
   if (count < 2) return null
   return (
@@ -499,9 +512,7 @@ function CarouselIndicators({ variant = "dot", framed = false, className, ...pro
               data-slot="carousel-indicator-mark"
               className={cn(
                 "block rounded-full transition-[width,background-color] duration-200 motion-reduce:transition-none",
-                current
-                  ? "bg-fg-brand-primary-alt"
-                  : "bg-(--color-bg-quaternary) group-hover/dot:bg-(--color-fg-quaternary)",
+                MARK[surface][current ? "current" : "rest"],
                 size === "lg" ? "h-2" : "h-1.5",
                 variant === "line" ? "w-10" : size === "lg" ? (current ? "w-4" : "w-2") : current ? "w-3" : "w-1.5"
               )}

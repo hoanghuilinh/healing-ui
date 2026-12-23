@@ -105,3 +105,34 @@ test("carousel image Stable: mũi tên md 36 · lg 44 cách mép 16, khung chấ
     expect(Math.round(box.y + box.height - dots.y - dots.height)).toBe(16)
   }
 })
+
+test("carousel: chấm trên nền brand (surface on-brand) đạt 3:1 với nền ở hai giao diện", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" })
+  await page.goto("/view/testimonial-01")
+  const section = page.getByRole("region", { name: "Customer testimonials" }).filter({ has: page.locator("[data-slot=carousel]") }).last()
+  const marks = section.locator("[data-slot=carousel-indicator-mark]")
+  await expect(marks).toHaveCount(3)
+  for (const dark of [false, true]) {
+    await page.evaluate((dark) => document.documentElement.classList.toggle("dark", dark), dark)
+    const ratios = await section.evaluate((root) => {
+      const ctx = new OffscreenCanvas(1, 1).getContext("2d")!
+      const channel = (v: number) => (v / 255 <= 0.04045 ? v / 255 / 12.92 : ((v / 255 + 0.055) / 1.055) ** 2.4)
+      /** Độ sáng của các màu vẽ chồng lên nhau, lớp dưới trước. */
+      const light = (...colors: string[]) => {
+        ctx.clearRect(0, 0, 1, 1)
+        for (const color of colors) {
+          ctx.fillStyle = color
+          ctx.fillRect(0, 0, 1, 1)
+        }
+        const [r, g, b] = ctx.getImageData(0, 0, 1, 1).data
+        return 0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b)
+      }
+      const back = getComputedStyle(root).backgroundColor
+      return [...root.querySelectorAll("[data-slot=carousel-indicator-mark]")].map((mark) => {
+        const [a, b] = [light(back), light(back, getComputedStyle(mark).backgroundColor)]
+        return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05)
+      })
+    })
+    for (const ratio of ratios) expect(ratio).toBeGreaterThanOrEqual(3)
+  }
+})

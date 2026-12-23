@@ -12,6 +12,7 @@ import { SocialLogo } from "@/registry/healing/ui/social-button"
 // cách 32). Khối dưới kẻ trên border-secondary, đệm 48 (mobile 40): bản quyền trái, 5 mạng xã hội phải cách 16 (mobile mạng xã
 // hội trên, cách 24).
 // theme brand: nền bg-brand-section, mô tả text-tertiary-on-brand, vòng nguyệt quế fg-white, chữ huy hiệu on-brand, kẻ border-brand-alt (vẽ bằng bóng inset như nét trong của Figma).
+// Trên nền brand, sao ghim giao diện tối (vàng sáng, đủ 3:1 trên nền đậm).
 
 type FooterColumn = { title: string; links: { label: string; href: string }[] }
 
@@ -176,6 +177,7 @@ function RatingsBadge({ brand }: { brand: boolean }) {
       <div className="-mx-[3px] flex w-[91px] flex-col items-center gap-[3px] text-center">
         <span
           role="img"
+          data-theme={brand ? "dark" : undefined}
           aria-label="Rated 5 out of 5"
           className="flex gap-[1px] text-fg-rating"
         >

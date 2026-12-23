@@ -4,10 +4,11 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 
 ## Đang chạy
 
-- `claude/component-refs`: độ bền component. `ref`, sự kiện, `style` của nơi dùng không làm hỏng component (luật `own-props`); viền focus thấy đủ ở mọi component, block (test chụp ảnh); class không sinh CSS thì CI báo; ô nhập trong ngăn kéo không bị bàn phím ảo che; Combobox không mất giá trị vì Esc; Base UI 1.10.
+- `claude/photo-overlay`: chữ, icon, nút đặt trên ảnh và video luôn đủ tương phản, không đổi theo giao diện sáng, tối (Figma CS-339 và code); nhóm token overlay đủ cho mọi việc; test đo điểm ảnh trên ảnh trắng; trang Color trong Figma viết lại theo biến thật.
 
 ## Chuỗi đã xong
 
+- 23/12/2026: #451 độ bền component: `ref`, sự kiện, `style` của nơi dùng không làm hỏng component (luật `own-props`); viền focus thấy đủ ở mọi component, block; class không sinh CSS thì CI báo; ô nhập trong ngăn kéo không bị bàn phím ảo che; Combobox không mất giá trị vì Esc; Base UI 1.10; Figma CS-338.
 - 23/12/2026: #450 5 block trò chuyện (chat-01 hộp thư, chat-02 khung hỗ trợ, chat-03 trả lời yêu cầu, assistant-01, 02 trợ lý AI); sửa Message scroller, Prompt input, Assistant message, Button, Input group, Bubble; Carousel `startIndex`; Figma CS-337.
 - 23/12/2026: #449 chữ có sẵn trong 70 component về một ngôn ngữ mặc định (tiếng Anh), đổi cả ứng dụng ở một nơi bằng `LabelsProvider`; bộ chữ tiếng Việt, tiếng Nhật; trang `/docs/language`; `check:rules` chặn chữ viết thẳng và bộ dịch thiếu chữ.
 - 23/12/2026: #448 28 block ứng dụng: Metric card, Activity feed, Filter bar, Dashboard ba kiểu, Promo banner, Form section; Combobox chọn nhiều có nút Áp dụng; hộp tìm trên site gọn hơn; Figma CS-334, CS-335.

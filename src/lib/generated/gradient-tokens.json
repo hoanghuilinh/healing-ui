@@ -133,8 +133,20 @@
   },
   {
     "figma": "Gradient/overlay-border",
-    "group": "Chung",
+    "group": "Overlay",
     "cssVar": "--gradient-overlay-border",
     "css": "linear-gradient(180deg, var(--color-border-overlay) 0%, var(--color-border-overlay-subtle) 50%, var(--color-border-overlay) 100%)"
+  },
+  {
+    "figma": "Gradient/overlay-scrim",
+    "group": "Overlay",
+    "cssVar": "--gradient-overlay-scrim",
+    "css": "linear-gradient(180deg, var(--color-alpha-black-0) 0%, rgb(0 0 0 / 0.2) min(25%, 80px), var(--color-bg-overlay-control) min(50%, 160px), var(--color-bg-overlay-control-pressed) 100%)"
+  },
+  {
+    "figma": "Gradient/overlay-shade",
+    "group": "Overlay",
+    "cssVar": "--gradient-overlay-shade",
+    "css": "linear-gradient(180deg, rgb(0 0 0 / 0) 0%, rgb(0 0 0 / 0.4) 100%)"
   }
 ]

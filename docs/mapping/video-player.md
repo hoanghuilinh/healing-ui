@@ -6,9 +6,9 @@ Figma: Video player 9264:576771 (size 3, playing 2), Video action 13400:687 (nú
 |---|---|---|
 | size sm · md · lg (320, 560, 720; 16:9) | `size` | co theo khung cha (max-w), aspect-video; khung hẹp hơn 512 (lg), 448 (md) thì thanh dùng lề 12 và ẩn thanh âm lượng (nút tắt tiếng còn), hẹp hơn 320 thì ẩn giờ còn lại |
 | playing | (trạng thái) | tự theo video: nút Pause, ẩn nút giữa, thanh điều khiển ẩn khi không rê chuột hoặc focus |
-| showOverlayAction | `showOverlayAction` | phủ đen 10%, nút 64 tròn nền trắng 30% mờ nền, hover 40%, icon 20 |
-| showActionsBar | `showActionsBar` | nền chuyển trong suốt sang đen 30%; lề sm 24/4/4/4, md 40/20/16/20, lg 48/32/24/32; khe 2 (sm, md), 4 (lg) |
-| .Video action button | `VideoActionButton` | 32, icon 16 trắng, hover nền trắng 20% mờ nền, focus vòng inverse, tooltip có phím tắt |
+| showOverlayAction | `showOverlayAction` | phủ bg-overlay-veil (đen 10%), nút 64 tròn như Button overlay (bg-overlay-control đen 60%, hover 70%, mờ nền), icon 20 |
+| showActionsBar | `showActionsBar` | nền Gradient/overlay-scrim (chỗ chữ, icon nằm trên nền đen từ 60%); lề sm 24/4/4/4, md 40/20/16/20, lg 48/32/24/32; khe 2 (sm, md), 4 (lg) |
+| .Video action button | `VideoActionButton` | 32, icon 16 trắng, hover nền bg-overlay-ghost-hover (trắng 20%), focus vòng inverse, tooltip overlay có phím tắt |
 | .Video volume slider | Slider tone overlay rộng 44 (lg) | md, sm chỉ nút tắt tiếng |
 | Video progress | thời gian, Slider tone overlay, thời gian còn lại | Text xs Semibold trắng; lề lg 8, md 4; sm không có |
 | playback-speed, airplay | nút tốc độ (1×, 1.25×, 1.5×, 2×, 0.5×), AirPlay | chỉ lg; AirPlay chỉ hiện khi trình duyệt hỗ trợ (Safari) |
@@ -20,7 +20,8 @@ Figma: Video player 9264:576771 (size 3, playing 2), Video action 13400:687 (nú
 - Ảnh xem trước khi kéo thanh tiến độ (Figma playing=true) chưa làm: cần ảnh thumbnail theo giây từ máy chủ.
 - Buffering progress (Figma) chưa vẽ.
 - Nút tua, skip, expand, collapse của .Video action button không đặt sẵn: ghép VideoActionButton khi cần.
-- alpha-white của Figma đảo sang đen ở chế độ tối (theo token); trình phát giữ theo token như Figma.
+- Mọi màu trên hình dùng nhóm overlay, không đổi theo giao diện (Figma và code, 23/12/2026). Trước đó trình phát dùng alpha-white, đảo sang đen ở giao diện tối nên nút, rãnh và chữ chìm vào hình.
+- Núm thanh tiến độ và âm lượng nằm gọn trong rãnh ở hai đầu (Base UI `thumbAlignment="edge-client-only"`), không chạm chữ số thời gian; Figma vẽ núm ở giữa thanh nên chưa thấy chỗ này.
 
 ## Kiểm
 

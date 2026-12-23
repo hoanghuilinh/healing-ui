@@ -40,10 +40,10 @@ const VARIANT: Record<CloseButtonVariant, string> = {
     buttonVariants({ hierarchy: "tertiary" }),
     "text-fg-quaternary hover:text-fg-quaternary-hover active:text-fg-quaternary-hover"
   ),
-  // Trên nền đậm: trong suốt, icon trắng mờ 70%; hover nền alpha-white-20, viền gradient overlay, icon rõ hẳn.
+  // Trên nền đậm: trong suốt, icon trắng mờ 70%; hover nền overlay-ghost (không đổi theo giao diện), viền gradient overlay, icon rõ hẳn.
   "dark-background": cn(
     buttonVariants({ hierarchy: "overlay-ghost" }),
-    "hover:bg-alpha-white-20 hover:backdrop-blur-none focus-visible:bg-alpha-white-20 focus-visible:backdrop-blur-none active:bg-alpha-white-20 active:backdrop-blur-none",
+    "hover:bg-overlay-ghost-hover hover:backdrop-blur-none focus-visible:bg-overlay-ghost-hover focus-visible:backdrop-blur-none active:bg-overlay-ghost-hover active:backdrop-blur-none",
     "text-fg-white [&_svg]:opacity-70 hover:[&_svg]:opacity-100 focus-visible:[&_svg]:opacity-100"
   ),
   overlay: buttonVariants({ hierarchy: "overlay" }),

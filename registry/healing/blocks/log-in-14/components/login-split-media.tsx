@@ -66,7 +66,7 @@ const SLIDES = [
 ]
 
 const CHEVRON =
-  "inline-flex size-9 shrink-0 items-center justify-center rounded-full text-fg-white outline-none hover:bg-(--color-alpha-white-10) focus-visible:shadow-focus-ring [&>svg]:size-5"
+  "inline-flex size-9 shrink-0 items-center justify-center rounded-full text-fg-white outline-none hover:bg-overlay-ghost-hover focus-visible:shadow-focus-ring [&>svg]:size-5"
 
 /** split-carousel: biểu đồ 432 x 300 (thẻ Users over time và vòng Active users), tiêu đề on-brand, mũi tên 36 và 6 chấm (chấm đang chọn dài 16). */
 export function BrandCarousel() {
@@ -127,7 +127,7 @@ export function BrandCarousel() {
                 "h-2 rounded-full outline-none focus-visible:shadow-focus-ring",
                 i === index
                   ? "w-4 bg-(--color-white)"
-                  : "w-2 bg-(--color-alpha-white-50) hover:bg-(--color-alpha-white-70)"
+                  : "w-2 bg-overlay-control-light hover:bg-overlay-control-light-hover"
               )}
             />
           ))}

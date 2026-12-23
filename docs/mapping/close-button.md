@@ -21,7 +21,7 @@ Nguồn: shadcn bản Base UI không có component riêng (Dialog, Sheet đặt 
 | xl | 48 | spacing-xl 12 | radius-xl 12 | 24 |
 
 - base: trong suốt, icon fg-quaternary; hover nền bg-primary_hover, icon fg-quaternary_hover; focused nền bg-primary, focus-ring.
-- dark-background: trong suốt, icon fg-white mờ 70%; hover nền alpha-white-20, viền gradient border-overlay, icon rõ; focused focus-ring-inverse.
+- dark-background: trong suốt, icon fg-white mờ 70%; hover nền bg-overlay-ghost_hover (trắng 20% ở cả hai giao diện; trước 23/12/2026 là alpha-white-20), viền gradient border-overlay, icon rõ; focused focus-ring-inverse.
 - overlay: nền bg-overlay-control (hover _hover), viền gradient, blur; icon fg-white. overlay-light: nền bg-overlay-control-light, icon fg-black.
 - disabled: mờ 50%.
 
@@ -31,7 +31,7 @@ Nguồn: shadcn bản Base UI không có component riêng (Dialog, Sheet đặt 
 |---|---|---|---|---|
 | 1 | Tên | (không có) | Close button | `CloseButton`. Bảng mapping đề xuất là Icon button đặt sẵn icon; không gộp vì thang size 5xs đến xl và icon xl 24 khác Icon button (2xs đến xl, icon xl 20). Bảng mapping đổi trạng thái thành khớp. |
 | 2 | Size | icon-sm | 9 cỡ | `size` 9 cỡ, mặc định md (Figma: "thường dùng md"). |
-| 3 | Style | ghost | style 4 | `variant` (style trùng prop style của React): base dùng buttonVariants tertiary, overlay và overlay-light như Button, dark-background là overlay-ghost với nền alpha-white-20. |
+| 3 | Style | ghost | style 4 | `variant` (style trùng prop style của React): base dùng buttonVariants tertiary, overlay và overlay-light như Button, dark-background là overlay-ghost với nền hover bg-overlay-ghost-hover. |
 | 4 | Tên đọc | chữ ẩn "Close" | accessibleLabel | `accessibleLabel` mặc định "Close" thành aria-label như Icon button. |
 | 5 | Tooltip | không có | không có | Không có (khác Icon button): icon X ai cũng hiểu. |
 | 6 | Dùng trong lớp nổi | DialogClose render | | `<DialogClose render={<CloseButton />} />`; PopoverClose tự dùng CloseButton 3xs. |

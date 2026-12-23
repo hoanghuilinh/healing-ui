@@ -41,6 +41,7 @@ const PLAY_PROPS = [["(không có prop riêng)", "tên đổi theo trạng thái
 const INDICATOR_PROPS = [
   ["variant", "dot · line (Figma style)", "dot"],
   ["framed", "khung nổi trên ảnh, ở đáy vùng hiển thị (Figma framed, Carousel image)", "false"],
+  ["surface", "default · on-brand (nền bg-brand-section: chấm đang xem trắng, chấm khác trắng 60%)", "default"],
 ] as const
 
 const CODE = `import {
@@ -62,7 +63,7 @@ const COMPOSITION = `Carousel (aria-label, size, orientation, autoPlay, loop) �
 │   └── CarouselItem                     ← group "slide", "1 of 5"
 ├── CarouselPlayPause                    ← nút tự chạy (khi autoPlay), đặt đầu tiên
 ├── CarouselPrevious · CarouselNext      ← nút tròn nổi hai bên (dọc: trên, dưới)
-└── CarouselIndicators (variant, framed) ← chấm chuyển slide`
+└── CarouselIndicators (variant, framed, surface) ← chấm chuyển slide`
 
 const COMPARE: readonly ComparisonItem[] = [
   ["carousel", "trưng bày 3 đến 8 nội dung cùng loại theo chiều ngang khi chỗ hạn chế."],
@@ -76,6 +77,12 @@ const SLIDES = [
   ["Yoga phục hồi", "bg-warning-primary text-warning-primary"],
   ["Ngủ sâu", "bg-error-primary text-error-primary"],
   ["Hít thở 4-7-8", "bg-secondary text-secondary"],
+] as const
+
+const QUOTES = [
+  ["Sau hai tuần, mình ngủ sâu hơn và dậy không còn mệt.", "Mai Anh"],
+  ["Mười phút mỗi sáng là đủ để mình bắt đầu ngày mới nhẹ nhàng.", "Quốc Bảo"],
+  ["Bài thở ngắn, làm được ngay ở văn phòng.", "Thu Hà"],
 ] as const
 
 function Slide({ title, tone, tall = true, fill = false }: { title: string; tone: string; tall?: boolean; fill?: boolean }) {
@@ -157,6 +164,26 @@ export default function CarouselPage() {
             </Carousel>
           </Section>
 
+          <Section level={3} id="on-brand" title="Trên nền brand" note="surface=&quot;on-brand&quot; cho chấm đặt trên bg-brand-section: chấm đang xem trắng, chấm khác trắng 60%, giống nhau ở giao diện sáng và tối.">
+            <div className="w-full max-w-160 rounded-2xl bg-brand-section p-4xl">
+              <Carousel size="lg" aria-label="Cảm nhận của học viên" className="[&_[data-slot=carousel-content]]:bg-transparent">
+                <CarouselContent>
+                  {QUOTES.map(([quote, name]) => (
+                    <CarouselItem key={name}>
+                      <figure className="flex flex-col gap-md text-center">
+                        <blockquote className="text-lg font-medium text-primary-on-brand">
+                          <p>{quote}</p>
+                        </blockquote>
+                        <figcaption className="text-sm text-tertiary-on-brand">{name}</figcaption>
+                      </figure>
+                    </CarouselItem>
+                  ))}
+                </CarouselContent>
+                <CarouselIndicators surface="on-brand" />
+              </Carousel>
+            </div>
+          </Section>
+
           <Section level={3} id="vertical" title="Dọc" note="orientation=&quot;vertical&quot;: đặt chiều cao cho CarouselContent; nút tròn nằm trên, dưới; phím ↑ ↓.">
             <Carousel aria-label="Tin nổi bật" orientation="vertical" className="max-w-120">
               <CarouselContent className="h-60">
@@ -207,7 +234,7 @@ export default function CarouselPage() {
       figmaDiff={
         <>
           <li>Carousel image (set cũ) là Carousel có <code>CarouselIndicators framed</code>; không làm component riêng.</li>
-          <li>Pagination dot group, Pagination dot indicator gộp thành CarouselIndicators.</li>
+          <li>Pagination dot group, Pagination dot indicator gộp thành CarouselIndicators. Trên nền brand, Figma đổi màu chấm ngay trên bản đặt vào section; code có prop surface.</li>
           <li>Figma chưa có trạng thái nút ở đầu, cuối: code làm mờ 50%.</li>
           <li>Mỗi chấm là nút 24 × 24 (WCAG 2.5.8, như ghi chú A11y của Figma), nên chấm md cách nhau 18 px thay vì 12.</li>
           <li>Vùng hiển thị nhận focus (Tab) để cuộn bằng phím trên Safari; Figma chưa có trạng thái focus của vùng này.</li>

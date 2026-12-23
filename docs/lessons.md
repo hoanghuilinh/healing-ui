@@ -295,3 +295,18 @@ Kinh nghiệm rút ra khi làm Healing UI (Figma sang code), để phiên sau kh
 - **Sửa xong một chỗ trong Figma thì mở đúng chỗ đó ở code mà so.** Sửa bảng giá trong Figma mới thấy icon nhóm ở pricing-03, pricing-20 sai hình; sửa nút quay lại của Breadcrumb mới thấy khe trong code là 6, Figma là 4.
 - **Biến thể nhân bản trong Figma mất liên kết tới thuộc tính** (`componentPropertyReferences`): gắn lại rồi thử bằng một instance tạm. Set cao thêm thì kéo cả section chứa nó, nếu không phần mới nằm ngoài khung.
 - **Viền focus trong khung bo góc phải bo theo khung** (`rounded-[inherit]` cho ô sát góc), nếu không góc bo cắt mất một mẩu viền; phép đo điểm ảnh vẫn qua vì chỉ thiếu ít.
+
+## 23/12/2026: màu trên ảnh, đo bằng ảnh trắng
+
+- **Ảnh không đổi theo giao diện, nên màu đặt trên ảnh cũng không được đổi.** Token đảo màu (`alpha-white-30` thành đen 30% ở giao diện tối) trên ảnh thì lớp phủ biến mất đúng ở giao diện ít người xem lại. Trên ảnh chỉ dùng nhóm overlay.
+- **Ô ảnh mẫu tối che lỗi của ảnh thật.** Trên ô xám đậm chữ trắng nào cũng đọc được; thay bằng ảnh trắng mới thấy dải kính trắng 30% chỉ đạt 1,45:1. axe không tính được tương phản trên ảnh và gradient, nên phải chụp rồi đo điểm ảnh.
+- **`data-theme="dark"` đặt được trên một vùng nhỏ**: component bên trong đổi sang dáng nền tối ngay cả khi trang đang sáng. Màu chữ kế thừa từ ngoài vào nên chữ vẫn cần class màu riêng.
+- **Icon có phần khoét (dấu tích trong huy hiệu) lấy màu nền phía sau.** Đặt lên thẻ màu thì dấu tích chìm theo: vẽ một đốm trắng ngay sau icon.
+- **`buttonVariants()` không truyền `size` thì cộng thêm cỡ mặc định**; muốn lấy mỗi dáng thì `size: null`.
+- **Hàng thẻ `flex-1` bị ép ở 768 px**: Figma chỉ vẽ desktop và mobile, nên mở thêm 768 và 320 rồi nhìn.
+- **Trang tài liệu gõ tay sẽ cũ và dạy sai.** Trang Color trong Figma ghi alpha không đổi theo giao diện, nên các lớp phủ mới được dựng bằng alpha. So bảng tài liệu với biến thật bằng script (103 dòng lệch, 23 token thiếu), không đọc bằng mắt.
+- **Figma, tìm nơi dùng**: component thì `await variant.getInstancesAsync()`, style thì `await style.getStyleConsumersAsync()`; nhanh hơn quét trang. Bản có component gốc không thuộc trang nào là component đã xoá, bỏ qua.
+- **Figma, ghim chế độ**: `node.setExplicitVariableModeForCollection(collection, modeId)` dùng được cả trong instance, nhưng frame bên trong có thể mang ghim ngược lại từ trước. Kiểm `resolvedVariableModes` của chính phần tử cần đổi, không kiểm ở gốc.
+- **Figma, paint gắn biến có độ trong suốt**: đặt thêm `opacity` của mình thì component gốc hiện, bản đặt ra ngoài không theo. Tạo biến đã có sẵn độ trong suốt.
+- **Figma, chữ rỗng rộng 0** vẫn rộng 0 sau khi điền chữ, kể cả khi đặt `FILL` (mỗi dòng một chữ cái). Đặt `FIXED`, `resize()` theo khung cha rồi mới `FILL`; điền chữ xong phải xem ảnh.
+- **Figma, tấm phủ thêm vào khung ảnh bo góc** thì khung đó phải bật `clipsContent`, nếu không tấm phủ lòi ra ở góc.
