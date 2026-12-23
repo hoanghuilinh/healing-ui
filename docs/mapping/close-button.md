@@ -35,3 +35,5 @@ Nguồn: shadcn bản Base UI không có component riêng (Dialog, Sheet đặt 
 | 4 | Tên đọc | chữ ẩn "Close" | accessibleLabel | `accessibleLabel` mặc định "Close" thành aria-label như Icon button. |
 | 5 | Tooltip | không có | không có | Không có (khác Icon button): icon X ai cũng hiểu. |
 | 6 | Dùng trong lớp nổi | DialogClose render | | `<DialogClose render={<CloseButton />} />`; PopoverClose tự dùng CloseButton 3xs. |
+
+Bo góc (23/12/2026): token của nút (`--button-radius-*`, Figma `Button/radius-*`), nên mode ultra-rounded đổi được như Button.

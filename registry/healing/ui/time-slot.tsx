@@ -45,7 +45,7 @@ function TimeSlotGroup({ type = "wrap", size = "xs", label, className, ...props 
 }
 
 const SLOT_CLASS = [
-  "relative inline-flex w-full min-w-24 items-center justify-center rounded-md text-sm font-medium whitespace-nowrap outline-none",
+  "relative inline-flex w-full min-w-24 items-center justify-center rounded-(--button-radius-md) text-sm font-medium whitespace-nowrap outline-none",
   "transition-colors duration-100 motion-reduce:transition-none",
   RIM,
   RIM_GRADIENT,

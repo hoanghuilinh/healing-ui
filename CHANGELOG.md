@@ -15,6 +15,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 - **Blocks**: block cả trang (đăng nhập, đăng ký, trang lỗi, khung ứng dụng) có sẵn thẻ `main`; hình minh hoạ trong các block không còn dùng thẻ `main` (trước đây một trang có thể có hai).
 - **Trang Blocks**: khung xem cao đúng theo nội dung block; link cũ `/blocks#<tên>` tự dẫn tới trang nhóm mới.
 - **Button**, **Icon button**, **Social button**, **FAB**: `render={<a href="…" />}` (hoặc `Link` của Next) ra link thật: vai trò link, bấm giữa mở tab mới, hết lỗi `nativeButton` trong console. Có thêm mục `button-root`, tự cài kèm.
+- **Close button**, **Social button**, **Pagination**, **Time slot**: ở mode `data-radius="ultra-rounded"` cũng thành viên thuốc như Button (trước đây vẫn vuông). Mode mặc định không đổi hình.
 - **Attachment**: thêm `href`, `target`, `download` (bấm cả thẻ để mở tệp). Icon mặc định theo đuôi tệp; truyền `icon` thì như cũ. Thêm phụ thuộc `@healing/file-type-icon`.
 - **Date picker**: thêm `showPresetName`: chọn đúng một khoảng định sẵn thì nút hiện tên khoảng ("Last 30 days"). Mặc định không đổi.
 - **Chart card**: thêm `contentMinHeight` cho nội dung thấp. Bấm "Try again", "Clear filters" thì focus ở lại trong thẻ (trước đây rơi về đầu trang).

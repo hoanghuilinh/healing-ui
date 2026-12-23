@@ -15,16 +15,17 @@ type CloseButtonSize = "5xs" | "4xs" | "3xs" | "2xs" | "xs" | "sm" | "md" | "lg"
 type CloseButtonVariant = "base" | "dark-background" | "overlay" | "overlay-light"
 
 // Cạnh, padding, bo góc, icon theo Figma: 16 20 24 28 32 36 40 44 48; icon 12 (5xs, 4xs), 16 (3xs đến xs), 20 (sm đến lg), 24 (xl).
+// Bo góc dùng token của nút (--button-radius-*) để mode ultra-rounded đổi được như Button.
 const SIZE: Record<CloseButtonSize, string> = {
-  "5xs": "size-4 p-xxs rounded-xs [&_svg]:size-3",
-  "4xs": "size-5 p-xs rounded-xs [&_svg]:size-3",
-  "3xs": "size-6 p-xs rounded-sm [&_svg]:size-4",
-  "2xs": "size-7 p-sm rounded-sm [&_svg]:size-4",
-  xs: "size-8 p-md rounded-md [&_svg]:size-4",
-  sm: "size-9 p-md rounded-md [&_svg]:size-5",
-  md: "size-10 p-lg rounded-lg [&_svg]:size-5",
-  lg: "size-11 p-xl rounded-xl [&_svg]:size-5",
-  xl: "size-12 p-xl rounded-xl [&_svg]:size-6",
+  "5xs": "size-4 p-xxs rounded-(--button-radius-xs) [&_svg]:size-3",
+  "4xs": "size-5 p-xs rounded-(--button-radius-xs) [&_svg]:size-3",
+  "3xs": "size-6 p-xs rounded-(--button-radius-sm) [&_svg]:size-4",
+  "2xs": "size-7 p-sm rounded-(--button-radius-sm) [&_svg]:size-4",
+  xs: "size-8 p-md rounded-(--button-radius-md) [&_svg]:size-4",
+  sm: "size-9 p-md rounded-(--button-radius-md) [&_svg]:size-5",
+  md: "size-10 p-lg rounded-(--button-radius-lg) [&_svg]:size-5",
+  lg: "size-11 p-xl rounded-(--button-radius-xl) [&_svg]:size-5",
+  xl: "size-12 p-xl rounded-(--button-radius-xl) [&_svg]:size-6",
 }
 
 const VARIANT: Record<CloseButtonVariant, string> = {

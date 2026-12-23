@@ -19,7 +19,7 @@ type SocialButtonTheme = "brand" | "color" | "gray"
 type SocialButtonSize = "md" | "lg"
 
 const BASE = cn(
-  "relative isolate inline-flex shrink-0 cursor-pointer items-center justify-center rounded-md text-sm font-semibold whitespace-nowrap select-none",
+  "relative isolate inline-flex shrink-0 cursor-pointer items-center justify-center rounded-(--button-radius-md) text-sm font-semibold whitespace-nowrap select-none",
   "transition-[background-color,color,box-shadow] duration-100 outline-none motion-reduce:transition-none",
   "data-disabled:pointer-events-none data-disabled:opacity-50",
   RIM

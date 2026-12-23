@@ -7,7 +7,7 @@ import {
   CircleQuestionIcon,
   DotsVerticalIcon,
   GearIcon,
-  HouseIcon,
+  House2Icon,
   LayoutSidebarIcon,
   MagnifierIcon,
 } from "@healing-icons/react"
@@ -113,7 +113,7 @@ export function MobileAppBar({
 }
 
 const TABS = [
-  { label: "Home", icon: <HouseIcon /> },
+  { label: "Home", icon: <House2Icon /> },
   { label: "Dashboard", icon: <ChartColumnIcon /> },
   { label: "Reports", icon: <ChartPieIcon /> },
   { label: "Settings", icon: <GearIcon /> },

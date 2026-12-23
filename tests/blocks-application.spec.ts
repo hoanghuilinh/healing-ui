@@ -587,8 +587,13 @@ test("block app-shell-01: thanh bên 280 từ 1024, hẹp hơn là ngăn kéo m�
     header.getByRole("searchbox", { name: "Search" }).locator("..")
   ).toHaveCSS("width", "280px")
   await expect(tabBar(page)).toBeHidden()
+  const card = nav.getByRole("heading", { name: "Storage almost full" })
+  await expect(card).toBeVisible()
   await nav.getByRole("button", { name: "Dismiss" }).click()
-  await expect(page.getByRole("heading", { name: "Used space" })).toHaveCount(0)
+  await expect(card).toHaveCount(0)
+  await expect(
+    nav.getByRole("button", { name: "Switch account" })
+  ).toBeFocused()
 
   await page.setViewportSize({ width: 1000, height: 900 })
   await expect(nav).toBeHidden()
