@@ -122,8 +122,9 @@ function AccordionContent({ className, children, ...props }: AccordionContentPro
   return (
     <AccordionPrimitive.Panel
       data-slot="accordion-content"
-      // Cắt bằng clip-path nới ra 4 px, không phải overflow-hidden: viền focus của link, nút sát mép không bị cắt.
-      className="flow-root h-(--accordion-panel-height) [clip-path:inset(-4px)] transition-[height] duration-200 ease-out motion-reduce:transition-none data-ending-style:h-0 data-starting-style:h-0"
+      // Chỉ cắt trong lúc trượt (clip-path nới ra 4 px). Đứng yên thì không cắt: viền focus của link, nút sát mép còn nguyên, chữ vẫn sắc.
+      // allow-discrete chỉ dành cho clip-path; cho cả height thì lúc đóng khung nhảy thẳng từ auto về 0.
+      className="flow-root h-(--accordion-panel-height) transition-[height,clip-path] duration-200 [transition-behavior:normal,allow-discrete] ease-[var(--easing-enter),step-end] motion-reduce:transition-none data-ending-style:h-0 data-ending-style:ease-[var(--easing-enter),step-start] data-ending-style:[clip-path:inset(-4px)] data-starting-style:h-0 data-starting-style:[clip-path:inset(-4px)]"
       {...props}
     >
       {/* Khoảng cách tới tiêu đề nằm trong panel để khi đóng không còn khoảng trống. Lùi phải theo chevron. */}

@@ -22,15 +22,15 @@ type CollapsibleContentProps = Omit<React.ComponentProps<typeof CollapsiblePrimi
 }
 
 /**
- * Mở, đóng trượt chiều cao 200 ms; giảm chuyển động thì không trượt. Cắt nội dung bằng clip-path nới ra 4 px chứ không
- * phải overflow-hidden, để viền focus của mục sát mép không bị cắt.
+ * Mở, đóng trượt chiều cao 200 ms; giảm chuyển động thì không trượt. Chỉ cắt nội dung trong lúc trượt (clip-path nới ra
+ * 4 px); đứng yên thì không cắt, để viền focus của mục sát mép còn nguyên và chữ vẫn sắc.
  */
 function CollapsibleContent({ className, ...props }: CollapsibleContentProps) {
   return (
     <CollapsiblePrimitive.Panel
       data-slot="collapsible-content"
       className={cn(
-        "flow-root h-(--collapsible-panel-height) [clip-path:inset(-4px)] transition-[height] duration-200 ease-out motion-reduce:transition-none data-ending-style:h-0 data-starting-style:h-0",
+        "flow-root h-(--collapsible-panel-height) transition-[height,clip-path] duration-200 [transition-behavior:normal,allow-discrete] ease-[var(--easing-enter),step-end] motion-reduce:transition-none data-ending-style:h-0 data-ending-style:ease-[var(--easing-enter),step-start] data-ending-style:[clip-path:inset(-4px)] data-starting-style:h-0 data-starting-style:[clip-path:inset(-4px)]",
         className
       )}
       {...props}

@@ -47,3 +47,62 @@ test("accordion: đo theo Figma", async ({ page }) => {
   const [box, pad] = await Promise.all([body.boundingBox(), body.evaluate((e) => parseFloat(getComputedStyle(e).paddingLeft))])
   expect(Math.round(box!.x + pad)).toBe(Math.round(title!.x))
 })
+
+// Khung xếp chỉ cắt nội dung trong lúc trượt. Đứng yên thì không cắt: viền focus của mục sát mép còn nguyên, chữ vẫn sắc như chữ quanh nó.
+// Dừng transition ở giữa chừng rồi đo, không dựa vào đồng hồ. Đóng mà không trượt (nhảy thẳng về 0) thì không có số ở giữa.
+const slide = (button: import("@playwright/test").Locator) =>
+  button.evaluate(async (el: HTMLElement) => {
+    const id = el.getAttribute("aria-controls")
+    el.click()
+    for (let i = 0; i < 60; i++) {
+      await new Promise(requestAnimationFrame)
+      const panel = document.getElementById(el.getAttribute("aria-controls") ?? id ?? "")
+      const run = (panel?.getAnimations() ?? []) as CSSTransition[]
+      if (!panel || !run.some((a) => a.transitionProperty === "height")) continue
+      for (const a of run) {
+        a.pause()
+        a.currentTime = 60
+      }
+      const at = { part: panel.getBoundingClientRect().height / panel.scrollHeight, clip: getComputedStyle(panel).clipPath }
+      for (const a of run) a.finish()
+      return at
+    }
+    return null
+  })
+
+for (const [path, scope] of [
+  ["/docs/components/accordion", 'section[aria-labelledby="type"] [data-type=divider]'],
+  ["/docs/components/collapsible", "[data-slot=collapsible]"],
+  ["/view/faq-01", "main, #block"],
+  ["/view/faq-02", "main, #block"],
+  ["/view/faq-03", "main, #block"],
+  ["/view/faq-04", "main, #block"],
+]) {
+  test(`khung xếp trượt chiều cao, chỉ cắt trong lúc trượt: ${path}`, async ({ page }) => {
+    await page.goto(path)
+    await page.waitForLoadState("networkidle")
+    const root = page.locator(scope).first()
+    const closed = root.locator("button[aria-expanded=false]").first()
+    await closed.evaluate((el) => el.setAttribute("data-test", "xep"))
+    const button = root.locator("button[data-test=xep]")
+    const middle = { part: expect.any(Number), clip: "inset(-4px)" }
+
+    const open = await slide(button)
+    expect(open, "lúc mở").toEqual(middle)
+    expect(open!.part).toBeGreaterThan(0.1)
+    expect(open!.part).toBeLessThan(0.9)
+    await expect(button).toHaveAttribute("aria-expanded", "true")
+    const panel = page.locator(`[id="${await button.getAttribute("aria-controls")}"]`)
+    await expect(panel).toBeVisible()
+    await expect(panel).toHaveCSS("clip-path", "none")
+    // Đợi khung đứng yên hẳn: lúc này chiều cao là auto, chỗ dễ làm mất chuyển động đóng nhất.
+    await expect.poll(() => panel.evaluate((el) => el.getAnimations().length)).toBe(0)
+
+    const close = await slide(button)
+    expect(close, "lúc đóng").toEqual(middle)
+    expect(close!.part).toBeGreaterThan(0.1)
+    expect(close!.part).toBeLessThan(0.9)
+    await expect(button).toHaveAttribute("aria-expanded", "false")
+    await expect(panel).toBeHidden()
+  })
+}

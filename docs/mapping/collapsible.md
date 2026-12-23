@@ -21,4 +21,4 @@ Claude tự duyệt theo A13. Figma không có set riêng nên không có trang 
 
 ## Viền focus (23/12/2026)
 
-Cắt nội dung bằng `clip-path: inset(-4px)` như Accordion. Nơi dùng cần cắt sát mép (nội dung có nền tràn góc bo) thì thêm `overflow-hidden` qua `className`.
+Chỉ cắt nội dung trong lúc trượt, như Accordion (xem [accordion.md](accordion.md)). Nơi dùng cần cắt sát mép (nội dung có nền tràn góc bo) thì thêm `overflow-hidden` qua `className`.
