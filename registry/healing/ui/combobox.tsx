@@ -285,17 +285,12 @@ function ComboboxInput({
           {leading}
         </InputGroupAddon>
       ) : null}
-      <ComboboxPrimitive.Input
-        data-slot="combobox-input"
-        disabled={disabled}
-        // data-slot riêng làm luật pl-md của InputGroup không bắt: tự đặt khoảng icon và chữ 8 như Figma.
-        render={<InputGroupInput className={leading != null ? "pl-md" : undefined} />}
-        {...props}
-      />
+      {/* Giữ data-slot input-group-control của InputGroupInput: khung dựa vào đó để vẽ viền focus, viền lỗi, khoảng cách icon. */}
+      <ComboboxPrimitive.Input disabled={disabled} render={<InputGroupInput />} {...props} />
       {shortcut != null || showClear || showTrigger ? (
         <InputGroupAddon align="inline-end" className="gap-xs">
           {shortcut != null ? (
-            <span aria-hidden className="flex group-has-[[data-slot=combobox-input]:focus]/input-group:hidden">
+            <span aria-hidden className="flex group-has-[[data-slot=input-group-control]:focus]/input-group:hidden">
               {React.isValidElement(shortcut) ? shortcut : <Kbd>{shortcut}</Kbd>}
             </span>
           ) : null}

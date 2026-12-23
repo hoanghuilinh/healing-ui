@@ -34,7 +34,7 @@
     "tokens:build": "node --experimental-strip-types scripts/tokens-build.ts && node --experimental-strip-types scripts/cn-check.ts"
   },
   "dependencies": {
-    "@base-ui/react": "^1.9.0",
+    "@base-ui/react": "^1.10.0",
     "@floating-ui/dom": "^1.8.1",
     "@healing-icons/react": "^1.0.4",
     "@tiptap/extension-image": "^3.35.3",

@@ -18,7 +18,7 @@ test("combobox: cỡ ô, lọc, chọn bằng phím, menu dưới ô", async ({ 
     .locator("[data-slot=combobox-input-group]")
     .evaluateAll((els) =>
       els.map((e) => [
-        getComputedStyle(e.querySelector("[data-slot=combobox-input]")!).paddingLeft,
+        getComputedStyle(e.querySelector("[data-slot=input-group-control]")!).paddingLeft,
         Math.round(e.querySelector("svg")!.getBoundingClientRect().width),
       ])
     )
