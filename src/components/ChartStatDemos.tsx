@@ -54,7 +54,7 @@ export function WaterfallChartCostDemo() {
       isIncreasePositive={false}
       showConnectors={false}
       showDataLabels
-      valueFormatter={(value) => `$${value}k`}
+      valueFormatter={(value) => (value ? `$${value}k` : "$0")}
       data={[
         { label: "Last year", value: 82, total: true },
         { label: "Hiring", value: 18 },

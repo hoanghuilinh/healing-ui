@@ -4,6 +4,21 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 23/12/2026
 
+- **Blocks**: 28 block ứng dụng mới, dựng theo set Figma còn lại:
+  - `metric-card-01` đến `09`: thẻ số liệu cơ bản, có đường nhỏ, cột nhỏ, mục tiêu, so sánh, chia nhóm, số chính, ô gọn cho điện thoại, và khung đang tải.
+  - `activity-feed-01` đến `03`: dòng hoạt động kẻ ngang, nhóm theo ngày có chấm nối, thẻ gọn cho cột bên.
+  - `filter-bar-01` đến `08`: tám kiểu thanh lọc trên cùng một bảng đơn hàng lọc thật; menu lọc và ngăn lọc sửa trên bản nháp, bấm Apply mới ghi.
+  - `dashboard-02` (phân tích, một bộ lọc cho cả trang), `dashboard-03` (lần đầu dùng, chưa có dữ liệu).
+  - `promo-banner-01` đến `04`: đăng ký nhận tin, có nút, dải mỏng, đếm ngược tới hạn thật.
+  - `form-section-01`, `02`: biểu mẫu dài chia nhóm, biểu mẫu ngắn trong thẻ.
+- **Blocks**: `dashboard-01` có đủ hàng biểu đồ và 100 hoá đơn lật trang, sắp xếp thật; `app-shell-01`, `settings-01` trên điện thoại có App bar, Tab bar như Figma, dưới 1024 px thanh bên là ngăn kéo.
+- **Blocks**: block cả trang (đăng nhập, đăng ký, trang lỗi, khung ứng dụng) có sẵn thẻ `main`; hình minh hoạ trong các block không còn dùng thẻ `main` (trước đây một trang có thể có hai).
+- **Trang Blocks**: khung xem cao đúng theo nội dung block; link cũ `/blocks#<tên>` tự dẫn tới trang nhóm mới.
+- **Button**, **Icon button**, **Social button**, **FAB**: `render={<a href="…" />}` (hoặc `Link` của Next) ra link thật: vai trò link, bấm giữa mở tab mới, hết lỗi `nativeButton` trong console. Có thêm mục `button-root`, tự cài kèm.
+- **Attachment**: thêm `href`, `target`, `download` (bấm cả thẻ để mở tệp). Icon mặc định theo đuôi tệp; truyền `icon` thì như cũ. Thêm phụ thuộc `@healing/file-type-icon`.
+- **Date picker**: thêm `showPresetName`: chọn đúng một khoảng định sẵn thì nút hiện tên khoảng ("Last 30 days"). Mặc định không đổi.
+- **Chart card**: thêm `contentMinHeight` cho nội dung thấp. Bấm "Try again", "Clear filters" thì focus ở lại trong thẻ (trước đây rơi về đầu trang).
+- **Sidebar**: `SidebarProvider` thêm `drawerBelow="desktop"`: thanh bên thành ngăn kéo từ dưới 1024 px. Mặc định vẫn là 768.
 - **Combobox**: thêm `ComboboxTrigger` (ô bấm như Select, ô tìm nằm trong bảng, theo Figma Multi-select), `ComboboxFooter` (hàng Huỷ, Áp dụng), `ComboboxItem indicator="checkbox"`, `ComboboxValue max` ("Việt Nam +2", trình đọc nghe đủ tên). Trỏ dòng bằng phím có viền focus 2 px (trước chỉ đổi nền). Thêm phụ thuộc `@healing/checkbox`, `@healing/select`.
 - **Empty state**: thêm `size="xs"` cho menu, popover. Link trong hàng nút canh giữa trên điện thoại (trước đây dính mép trái).
 - **Metric**: `MetricTrend` thêm `direction` cho chỉ số giảm mới là tốt (tỉ lệ thoát ↓ màu xanh). `size="sm"` cách nhãn và giá trị 10 như Figma (trước 8).

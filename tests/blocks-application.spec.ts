@@ -1,7 +1,8 @@
 import { expect, test, type Locator, type Page } from "@playwright/test"
 
-// Block ứng dụng dựng từ set Figma: Metric card (19005:4107), Activity feed (1254:128631), Filter bar (12232:376165), App shell
-// (19136:1355), Dashboard page (17152:5002). Trang nhóm, khung xem và link nằm ở blocks.spec.ts.
+// Block ứng dụng dựng từ set Figma: Metric card (19005:4107), Activity feed (1254:128631), Filter bar (12232:376165), Section
+// label (5013:376534), Section footer (3275:372571), App shell (19136:1355), Dashboard page (17152:5002). Trang nhóm, khung xem và
+// link nằm ở blocks.spec.ts.
 
 const cardHeights = (page: Page) =>
   page
@@ -422,6 +423,154 @@ const tabBar = (page: Page) =>
 /** Dòng đếm khách của trang Analytics. */
 const found = (page: Page) =>
   page.getByRole("search", { name: "Traffic" }).getByRole("status")
+
+const slotBox = (page: Page, slot: string) =>
+  page
+    .locator(`[data-slot=${slot}]`)
+    .first()
+    .evaluate((element) => {
+      const { width, height } = element.getBoundingClientRect()
+      return [Math.round(width), Math.round(height)]
+    })
+
+test("block form-section: nhãn nhóm và hàng nút cuối đúng cỡ Figma ở máy tính và điện thoại", async ({
+  page,
+}) => {
+  await openView(page, "form-section-01", 1440)
+  expect(await slotBox(page, "section-label")).toEqual([280, 40])
+  expect(await slotBox(page, "section-footer")).toEqual([1216, 57])
+  await openView(page, "form-section-02", 1440)
+  expect((await slotBox(page, "section-label"))[1]).toBe(48)
+  expect(await slotBox(page, "section-footer")).toEqual([726, 69])
+
+  // Điện thoại: nút chính trên cùng, rộng đầy, rồi nút phụ, nhóm nút, link. Thẻ này không có nhóm nút (36 và khoảng cách 12).
+  await openView(page, "form-section-01", 393)
+  expect(await slotBox(page, "section-footer")).toEqual([361, 177])
+  await openView(page, "form-section-02", 393)
+  expect(await slotBox(page, "section-footer")).toEqual([359, 185 - 48])
+})
+
+test("block form-section-01: phím Tab ở hàng nút cuối đi theo thứ tự nhìn thấy", async ({
+  page,
+}) => {
+  const order = async (from: string) => {
+    await page.getByRole("button", { name: from }).focus()
+    const names: string[] = []
+    for (let i = 0; i < 6; i++) {
+      names.push(
+        await page.evaluate(() => document.activeElement!.textContent!)
+      )
+      await page.keyboard.press("Tab")
+    }
+    return names
+  }
+  await openView(page, "form-section-01", 1440)
+  expect(await order("Preview")).toEqual([
+    "Preview",
+    "Duplicate",
+    "Archive",
+    "Learn more about events",
+    "Cancel",
+    "Save changes",
+  ])
+  await openView(page, "form-section-01", 393)
+  expect(await order("Save changes")).toEqual([
+    "Save changes",
+    "Cancel",
+    "Preview",
+    "Duplicate",
+    "Archive",
+    "Learn more about events",
+  ])
+})
+
+test("block form-section-01: Help icon đọc được bằng bàn phím và rê chuột; nhóm trường lấy tên từ nhãn nhóm", async ({
+  page,
+}) => {
+  await openView(page, "form-section-01", 1440)
+  const details = page.getByRole("group", { name: "Event details" })
+  await expect(details.getByRole("textbox")).toHaveCount(2)
+  await expect(
+    page.getByRole("radiogroup", { name: "Visibility" })
+  ).toHaveAttribute("aria-required", "true")
+
+  const help = details.getByRole("button", { name: "Help: Event details" })
+  const popover = page.getByRole("dialog", { name: "Event details" })
+  await help.focus()
+  await page.keyboard.press("Enter")
+  await expect(popover).toHaveAccessibleDescription(
+    "The name is also used in the email subject and in calendar invites."
+  )
+  await page.keyboard.press("Escape")
+  await expect(popover).toHaveCount(0)
+  await expect(help).toBeFocused()
+  await help.hover()
+  await expect(popover).toBeVisible()
+})
+
+test("block form-section-01: lưu báo kết quả, sửa tiếp thì lời báo mất, Cancel trả mọi trường về giá trị đã lưu", async ({
+  page,
+}) => {
+  await openView(page, "form-section-01", 1440)
+  const name = page.getByRole("textbox", { name: "Event name" })
+  const starts = page.getByRole("button", { name: /^Starts/ })
+  const status = page.getByRole("status")
+  await name.fill("")
+  await page.getByRole("button", { name: "Save changes" }).click()
+  await expect(name).toBeFocused()
+  await expect(status).toBeEmpty()
+  await name.fill("Design systems night")
+  await page.getByRole("button", { name: "Save changes" }).click()
+  await expect(status).toHaveText("Changes saved.")
+
+  await page.getByRole("radio", { name: "Private" }).click()
+  await expect(status).toBeEmpty()
+  await starts.click()
+  await page.getByRole("option", { name: "07", exact: true }).click()
+  await page.keyboard.press("Escape")
+  await expect(starts).toContainText("07:30 PM")
+  await page.getByRole("button", { name: "Cancel" }).click()
+  await expect(name).toHaveValue("Healing UI meetup")
+  await expect(starts).toContainText("06:30 PM")
+  await expect(page.getByRole("radio", { name: "Public" })).toBeChecked()
+  await expect(status).toHaveText("Changes discarded.")
+})
+
+test("block form-section-02: thêm, bớt dòng giữ chữ và chuyển focus đúng chỗ; gửi xong báo số lời mời", async ({
+  page,
+}) => {
+  await openView(page, "form-section-02", 1440)
+  const emails = page.getByRole("textbox", { name: /^Email/ })
+  const add = page.getByRole("button", { name: "Add another" })
+  const send = page.getByRole("button", { name: "Send invites" })
+  await expect(emails).toHaveCount(2)
+  await expect(emails.first()).not.toBeFocused()
+
+  await emails.nth(0).fill("ana@example.com")
+  await emails.nth(1).fill("ben@example.com")
+  await add.click()
+  await expect(emails.nth(2)).toBeFocused()
+  await page.keyboard.type("chi@example.com")
+  await page.getByRole("button", { name: "Remove email 1" }).click()
+  await expect(add).toBeFocused()
+  await expect(emails.nth(0)).toHaveValue("ben@example.com")
+  await expect(emails.nth(1)).toHaveValue("chi@example.com")
+
+  await page.getByRole("combobox", { name: "Role 2" }).click()
+  await page.getByRole("option", { name: "Viewer" }).click()
+  await send.click()
+  await expect(page.getByRole("status")).toHaveText("2 invites sent.")
+  await expect(send).toBeFocused()
+  await expect(emails.nth(0)).toHaveValue("")
+  await expect(page.getByRole("combobox", { name: "Role 2" })).toContainText(
+    "Editor"
+  )
+
+  await page.getByRole("button", { name: "Remove email 2" }).click()
+  await expect(
+    page.getByRole("button", { name: "Remove email 1" })
+  ).toBeDisabled()
+})
 
 test("block app-shell-01: thanh bên 280 từ 1024, hẹp hơn là ngăn kéo mở từ App header", async ({
   page,

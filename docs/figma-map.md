@@ -395,16 +395,16 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
-| 7 | Metric card | [19005:4107](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=19005-4107) | registry/healing/ui/metric-card.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Metric card | [19005:4107](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=19005-4107) | registry/healing/blocks/metric-card-01 đến 09 (block) | Có | Xong (CS-334: dòng Code) | Có | Aligned | type kpi, sparkline, spark-bars, goal, comparison, category, hero, tile là metric-card-01 đến 08; state=loading là metric-card-09 (đủ tám kiểu); ghép Card, Metric với Spark chart, Progress, Category bar |
 | 7 | Metric | [19005:2682](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=19005-2682) | registry/healing/ui/metric.tsx | Xong ([bảng](mapping/metric.md)) | Xong (CS-104: dòng Code) | Xong | Stable | `Metric` (size, iconPlacement, surface; phần phụ là prop). Figma CS-104; trang so https://claude.ai/artifact/AeDPKKvsV6D3rti6pngrAe |
-| 7 | Metric item | [1560:266217](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1560-266217) | registry/healing/ui/metric-item.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Metric item | [1560:266217](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1560-266217) | Không (thay bằng Metric card) | Không | Có | Không | Aligned | Mẫu cũ cùng vai trò với Metric card (thẻ số liệu có menu, xu hướng): không dựng riêng; dùng Metric hoặc metric-card-01 |
 | 7 | Metric trend | [1563:260319](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1563-260319) | registry/healing/ui/metric.tsx | Xong ([bảng](mapping/metric.md)) | Xong (CS-104: dòng Code) | Xong | Stable | `MetricTrend` (type, trend, comparison, surface). Figma CS-104; trang so https://claude.ai/artifact/QiE7uRV9SC7D6uQ3cBFKNf |
 
 ### Trang Activity feed ([253:14231](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=253-14231))
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
-| 7 | Activity feed | [1254:128631](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1254-128631) | registry/healing/ui/activity-feed.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Activity feed | [1254:128631](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1254-128631) | registry/healing/blocks/activity-feed-01 đến 03 (block) | Có | Xong (CS-334: dòng Code) | Có | Aligned | separator line, connector, none là activity-feed-01, 02, 03 (02 nhóm theo ngày, 03 cỡ sm trong thẻ); danh sách ol, nhóm ngày là h3, giờ là thẻ time; tệp là Attachment bấm mở được |
 | 7 | Timeline | [17018:2422](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17018-2422) | registry/healing/ui/timeline.tsx | Xong ([bảng](mapping/timeline.md)) | Xong (CS-105: dòng Code) | Xong | Stable | `Timeline` (orientation, size). Figma CS-105; trang so https://claude.ai/artifact/W6p4Xg78HUjbgZT2AorXnL |
 | 7 | Timeline item | [17018:2257](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17018-2257) | registry/healing/ui/timeline.tsx | Xong ([bảng](mapping/timeline.md)) | Xong (CS-105: dòng Code) | Xong | Stable | `TimelineItem` (status, marker, badge, start, duration); `TimelineMarker` cho .Timeline marker. Figma CS-105; trang so https://claude.ai/artifact/W6p4Xg78HUjbgZT2AorXnL |
 
@@ -437,11 +437,11 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
-| 7 | Filter bar | [12232:376165](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=12232-376165) | registry/healing/ui/filter-bar.tsx | Chưa | Chưa | Chưa | Planned |  |
-| 7 | Filter dropdown menu | [12232:366410](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=12232-366410) | registry/healing/ui/filter-dropdown-menu.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Filter bar | [12232:376165](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=12232-376165) | registry/healing/blocks/filter-bar-01 đến 08 (block) | Có | Xong (CS-334: dòng Code) | Có | Aligned | simple, dropdowns, advanced-inactive-filter, advanced-active-filters, dropdowns-and-date-picker, date-filters, tabs-and-search, tabs-and-date-picker là filter-bar-01 đến 08, cùng một bảng đơn hàng mẫu lọc thật; điện thoại giữ ô chọn ngày cạnh số kết quả (Figma bỏ ở simple và tabs-and-date-picker, FB-150) |
+| 7 | Filter dropdown menu | [12232:366410](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=12232-366410) | registry/healing/blocks/filter-bar-01/components/filter-menu.tsx (block) | Có | Xong (CS-334: dòng Code) | Có | Aligned | menu điều kiện của filter-bar-01, 06; sửa trên bản nháp, Apply mới ghi |
 | 7 | Filter chip | [13788:9426](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=13788-9426) | registry/healing/ui/chip.tsx (`DropdownChip`) | Xong ([bảng](mapping/chip.md)) | Xong (CS-096: dòng Code) | Xong | Stable | Trùng Dropdown chip |
-| 7 | Filter drawer | [12232:375462](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=12232-375462) | registry/healing/ui/filter-drawer.tsx | Chưa | Chưa | Chưa | Planned |  |
-| 7 | Filter switch | [13788:9527](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=13788-9527) | registry/healing/ui/filter-switch.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Filter drawer | [12232:375462](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=12232-375462) | registry/healing/blocks/filter-bar-01/components/filter-drawer.tsx (block) | Có | Xong (CS-334: dòng Code) | Có | Aligned | ngăn điều kiện của filter-bar-05, 07, 08 và mọi thanh lọc trên điện thoại; bo, đầu ngăn theo Drawer |
+| 7 | Filter switch | [13788:9527](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=13788-9527) | Không | Không | Có | Không | Aligned | Set đã ngừng dùng ở Figma (Deprecated): dùng Segmented control hoặc Tabs |
 
 ### Trang Kbd ([16465:4172](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=16465-4172))
 
@@ -462,7 +462,7 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
-| 7 | Promo banner | [1130:89371](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1130-89371) | registry/healing/ui/promo-banner.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Promo banner | [1130:89371](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1130-89371) | registry/healing/blocks/promo-banner-01 đến 04 (block) | Có | Xong (CS-334: dòng Code) | Có | Aligned | type text-field, action, slim, countdown là promo-banner-01 đến 04; theme và layout là prop của PromoBanner; nút đóng nằm cuối thứ tự focus; đếm ngược chỉ đọc các mốc lớn |
 
 ### Trang Toast ([13765:1600](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=13765-1600))
 
@@ -609,13 +609,13 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
 | 7 | Section header | [1214:38](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1214-38) | registry/healing/ui/page-header.tsx (SectionHeader) | Xong ([bảng](mapping/page-header.md)) | Xong (CS-162: dòng Code) | Xong | Stable | size sm, md; type là phần actions |
-| 7 | Section label | [5013:376534](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=5013-376534) | registry/healing/ui/section-label.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Section label | [5013:376534](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=5013-376534) | registry/healing/blocks/form-section-01/components/section-label.tsx (block) | Có | Xong (CS-334: dòng Code) | Có | Aligned | size sm ở form-section-01 (nhãn 280 bên trái), size md và link nằm ngang ở form-section-02; Help icon mở Popover (chạm được); dấu * cùng màu với Label (Figma là màu brand, FB-151) |
 
 ### Trang Section footer ([3275:371793](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=3275-371793))
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
-| 7 | Section footer | [3275:372571](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=3275-372571) | registry/healing/ui/section-footer.tsx | Chưa | Chưa | Chưa | Planned |  |
+| 7 | Section footer | [3275:372571](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=3275-372571) | registry/healing/blocks/form-section-01/components/section-footer.tsx (block) | Có | Xong (CS-334: dòng Code) | Có | Aligned | type section ở form-section-01, type card ở form-section-02; điện thoại nút chính lên đầu, phím Tab đi theo thứ tự nhìn thấy (reading-flow); thêm chỗ báo kết quả lưu (role status) |
 
 ### Trang Separator ([780:0](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=780-0)) (page đổi tên từ Divider, CS-034)
 
@@ -901,20 +901,20 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
-| 8 | App shell | [19136:1355](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=19136-1355) | registry/healing/blocks/app-shell-01 (block) | Có | Có | Có | Aligned | style flush, top bar, desktop là block app-shell-01; mobile dùng ngăn kéo thanh bên và header web (Figma mobile dùng App bar, Tab bar: làm ở block sau) |  |
-| 8 | App header | [19135:9225](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=19135-9225) | registry/healing/blocks/app-shell-01/components/app-header.tsx (block) | Có | Có | Có | Aligned | phần của block app-shell-01 (breadcrumb, ô tìm, Help, Notifications, avatar) |  |
+| 8 | App shell | [19136:1355](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=19136-1355) | registry/healing/blocks/app-shell-01 (block) | Có | Xong (CS-334: dòng Code) | Có | Aligned | style flush, top bar; điện thoại có App bar, Tab bar dính đáy như Figma; 768 đến 1023 thanh bên là ngăn kéo mở từ App header (Figma ghi Sidebar slim); style floating chưa dựng |
+| 8 | App header | [19135:9225](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=19135-9225) | registry/healing/blocks/app-shell-01/components/app-header.tsx (block) | Có | Xong (CS-334: dòng Code) | Có | Aligned | phần của block app-shell-01 (breadcrumb, ô tìm, Help, Notifications, avatar; nút mở thanh bên dưới 1024) |
 
 ### Trang Dashboard page ([17133:470](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17133-470))
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
-| 8 | Dashboard page | [17152:5002](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17152-5002) | registry/healing/blocks/dashboard-01 (block) | Có | Có | Một phần | Planned | type overview là block dashboard-01, chưa có hàng biểu đồ (Revenue, Sales by channel: chờ Linh duyệt thư viện biểu đồ); analytics cần biểu đồ; empty làm dần |  |
+| 8 | Dashboard page | [17152:5002](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17152-5002) | registry/healing/blocks/dashboard-01 đến 03 (block) | Có | Xong (CS-334: dòng Code) | Có | Aligned | overview, analytics, empty là dashboard-01, 02, 03, có bản điện thoại; số trong thẻ, biểu đồ, bảng tính từ một nguồn nên luôn khớp; bản điện thoại giữ thanh lọc và phễu mà Figma bỏ (FB-150) |
 
 ### Trang Settings page ([17133:471](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17133-471))
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
-| 8 | Settings page | [17152:5001](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17152-5001) | registry/healing/blocks/settings-01 (block) | Có | Có | Có | Aligned | type profile, notifications, integrations, billing và security là năm tab của block settings-01 (khung app-shell-01, Tabs dọc, dưới 768 TabsSelect, hàng SettingsRow chung) |  |
+| 8 | Settings page | [17152:5001](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17152-5001) | registry/healing/blocks/settings-01 (block) | Có | Có | Có | Aligned | type profile, notifications, integrations, billing và security là năm tab của block settings-01 (khung app-shell-01, Tabs dọc, dưới 768 TabsSelect và App bar, Tab bar như Figma, hàng SettingsRow chung) |  |
 
 ## 6 · Assets
 

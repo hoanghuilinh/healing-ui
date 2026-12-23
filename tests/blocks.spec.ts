@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs"
 import { expect, test, type Page } from "@playwright/test"
 
-import { BLOCK_GROUPS, BLOCKS } from "../src/lib/blocks"
+import { BLOCK_GROUPS, BLOCK_VIEW_PAGES, BLOCKS } from "../src/lib/blocks"
 import { openPanel } from "./open-panel"
 
 // Blocks: mục lục /blocks, trang nhóm /blocks/<nhóm> (khung xem: đổi bề ngang, tab Mã) và block log-in-01 ở trang riêng /view/log-in-01.
@@ -29,6 +29,24 @@ test("blocks: mục lục dẫn tới mọi nhóm, trang nhóm có đủ block v
     .last()
     .click()
   await expect(page).not.toHaveURL(/\/blocks\/hero$/)
+})
+
+// Block cả trang (đăng nhập, lỗi 404, khung ứng dụng) tự có main; block một phần trang thì trang xem bọc main. Thêm block mà quên
+// khai báo đúng loại (isFullPage) là trang xem có hai main hoặc không có main nào.
+test("blocks: mỗi trang xem block có đúng một main", async ({ request }) => {
+  test.slow()
+  const wrong: string[] = []
+  for (let i = 0; i < BLOCK_VIEW_PAGES.length; i += 20) {
+    await Promise.all(
+      BLOCK_VIEW_PAGES.slice(i, i + 20).map(async (path) => {
+        const html = await (await request.get(path)).text()
+        const body = html.replace(/<script[\s\S]*?<\/script>/g, "")
+        const mains = body.match(/<main\b/g)?.length ?? 0
+        if (mains !== 1) wrong.push(`${path}: ${mains} main`)
+      })
+    )
+  }
+  expect(wrong).toEqual([])
 })
 
 test("blocks: link cũ /blocks#tên và link trong registry đều dẫn tới đúng block", async ({

@@ -3442,6 +3442,35 @@ export const BLOCKS: readonly Block[] = [
     ],
   },
   {
+    name: "form-section-01",
+    title: "Form section 01",
+    description:
+      "Biểu mẫu dài chia nhóm: nhãn nhóm bên trái có dấu bắt buộc, Help icon và link, các trường bên phải; hàng nút cuối có nhóm nút, link, Cancel và Save changes.",
+    category: "application",
+    figma: "3275:372565",
+    files: [
+      "registry/healing/blocks/form-section-01/page.tsx",
+      "registry/healing/blocks/form-section-01/components/event-form.tsx",
+      "registry/healing/blocks/form-section-01/components/form-row.tsx",
+      "registry/healing/blocks/form-section-01/components/section-label.tsx",
+      "registry/healing/blocks/form-section-01/components/section-footer.tsx",
+    ],
+  },
+  {
+    name: "form-section-02",
+    title: "Form section 02",
+    description:
+      "Biểu mẫu ngắn trong thẻ: mời đồng nghiệp theo từng dòng email và quyền, thêm bớt dòng, lời nhắn; hàng nút cuối thẻ báo số lời mời đã gửi.",
+    category: "application",
+    figma: "3275:372530",
+    files: [
+      "registry/healing/blocks/form-section-02/page.tsx",
+      "registry/healing/blocks/form-section-02/components/invite-form.tsx",
+      "registry/healing/blocks/form-section-01/components/section-footer.tsx",
+      "registry/healing/blocks/form-section-01/components/section-label.tsx",
+    ],
+  },
+  {
     name: "content-01",
     title: "Content 01",
     description:
@@ -4965,6 +4994,56 @@ export const BLOCKS: readonly Block[] = [
       "registry/healing/blocks/newsletter-12/components/newsletter-screen-card.tsx",
       "registry/healing/blocks/newsletter-12/components/screen-mockup.tsx",
       "registry/healing/blocks/newsletter-12/components/desktop-dashboard.tsx",
+    ],
+  },
+  {
+    name: "promo-banner-01",
+    title: "Promo banner 01",
+    description:
+      "Khối quảng bá có ô đăng ký nhận tin: dải tràn ngang ở mép trên trang hoặc thẻ nổi trong trang, hai theme default và brand; gửi xong hiện lời xác nhận tại chỗ.",
+    category: "marketing",
+    figma: "1130:89330",
+    files: [
+      "registry/healing/blocks/promo-banner-01/page.tsx",
+      "registry/healing/blocks/promo-banner-01/components/promo-banner.tsx",
+      "registry/healing/blocks/promo-banner-01/components/subscribe-form.tsx",
+    ],
+  },
+  {
+    name: "promo-banner-02",
+    title: "Promo banner 02",
+    description:
+      "Khối quảng bá có một hoặc hai nút: tin tức với nút đọc thêm, hỏi cookie với Decline và Allow; dải tràn ngang hoặc thẻ nổi, hai theme.",
+    category: "marketing",
+    figma: "1130:89333",
+    files: [
+      "registry/healing/blocks/promo-banner-02/page.tsx",
+      "registry/healing/blocks/promo-banner-01/components/promo-banner.tsx",
+    ],
+  },
+  {
+    name: "promo-banner-03",
+    title: "Promo banner 03",
+    description:
+      "Khối quảng bá mỏng chỉ có chữ, cao 48, cho thông báo ngắn ở mép trên trang; dải tràn ngang hoặc thẻ nổi, hai theme.",
+    category: "marketing",
+    figma: "1624:424211",
+    files: [
+      "registry/healing/blocks/promo-banner-03/page.tsx",
+      "registry/healing/blocks/promo-banner-01/components/promo-banner.tsx",
+    ],
+  },
+  {
+    name: "promo-banner-04",
+    title: "Promo banner 04",
+    description:
+      "Khối quảng bá đếm ngược tới hạn thật: giờ, phút, giây (hơn một ngày thì thêm ngày), trình đọc chỉ nghe các mốc lớn, hết giờ hiện dòng báo đã kết thúc.",
+    category: "marketing",
+    figma: "11973:557943",
+    files: [
+      "registry/healing/blocks/promo-banner-04/page.tsx",
+      "registry/healing/blocks/promo-banner-01/components/promo-banner.tsx",
+      "registry/healing/blocks/promo-banner-04/components/countdown.tsx",
     ],
   },
   {

@@ -39,6 +39,10 @@ import NewsletterScreen from "@/registry/healing/blocks/newsletter-09/page"
 import NewsletterScreenIphone from "@/registry/healing/blocks/newsletter-10/page"
 import NewsletterScreenCentered from "@/registry/healing/blocks/newsletter-11/page"
 import NewsletterScreenCard from "@/registry/healing/blocks/newsletter-12/page"
+import PromoBanner01 from "@/registry/healing/blocks/promo-banner-01/page"
+import PromoBanner02 from "@/registry/healing/blocks/promo-banner-02/page"
+import PromoBanner03 from "@/registry/healing/blocks/promo-banner-03/page"
+import PromoBanner04 from "@/registry/healing/blocks/promo-banner-04/page"
 import Metrics01 from "@/registry/healing/blocks/metrics-01/page"
 import MetricsCentered from "@/registry/healing/blocks/metrics-02/page"
 import MetricsMinimal from "@/registry/healing/blocks/metrics-03/page"
@@ -278,6 +282,8 @@ import FilterBar05 from "@/registry/healing/blocks/filter-bar-05/page"
 import FilterBar06 from "@/registry/healing/blocks/filter-bar-06/page"
 import FilterBar07 from "@/registry/healing/blocks/filter-bar-07/page"
 import FilterBar08 from "@/registry/healing/blocks/filter-bar-08/page"
+import FormSection01 from "@/registry/healing/blocks/form-section-01/page"
+import FormSection02 from "@/registry/healing/blocks/form-section-02/page"
 import Content01 from "@/registry/healing/blocks/content-01/page"
 import Content02 from "@/registry/healing/blocks/content-02/page"
 import Content03 from "@/registry/healing/blocks/content-03/page"
@@ -510,6 +516,10 @@ const BLOCK_PAGES: Record<string, React.ComponentType> = {
   "newsletter-10": NewsletterScreenIphone,
   "newsletter-11": NewsletterScreenCentered,
   "newsletter-12": NewsletterScreenCard,
+  "promo-banner-01": PromoBanner01,
+  "promo-banner-02": PromoBanner02,
+  "promo-banner-03": PromoBanner03,
+  "promo-banner-04": PromoBanner04,
   "metrics-01": Metrics01,
   "metrics-02": MetricsCentered,
   "metrics-03": MetricsMinimal,
@@ -749,6 +759,8 @@ const BLOCK_PAGES: Record<string, React.ComponentType> = {
   "filter-bar-06": FilterBar06,
   "filter-bar-07": FilterBar07,
   "filter-bar-08": FilterBar08,
+  "form-section-01": FormSection01,
+  "form-section-02": FormSection02,
   "content-01": Content01,
   "content-02": Content02,
   "content-03": Content03,

@@ -6462,6 +6462,116 @@
       ]
     },
     {
+      "name": "promo-banner-01",
+      "type": "registry:block",
+      "title": "Promo banner 01",
+      "description": "Khối quảng bá có ô đăng ký nhận tin: dải tràn ngang ở mép trên trang hoặc thẻ nổi trong trang, hai theme default và brand; gửi xong hiện lời xác nhận tại chỗ.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/close-button",
+        "@healing/featured-icon",
+        "@healing/field",
+        "@healing/input"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/promo-banner#promo-banner-01",
+      "files": [
+        {
+          "path": "registry/healing/blocks/promo-banner-01/page.tsx",
+          "type": "registry:page",
+          "target": "app/promo-banner-01/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/promo-banner-01/components/promo-banner.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/promo-banner-01/components/subscribe-form.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "promo-banner-02",
+      "type": "registry:block",
+      "title": "Promo banner 02",
+      "description": "Khối quảng bá có một hoặc hai nút: tin tức với nút đọc thêm, hỏi cookie với Decline và Allow; dải tràn ngang hoặc thẻ nổi, hai theme.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/close-button",
+        "@healing/featured-icon"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/promo-banner#promo-banner-02",
+      "files": [
+        {
+          "path": "registry/healing/blocks/promo-banner-02/page.tsx",
+          "type": "registry:page",
+          "target": "app/promo-banner-02/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/promo-banner-01/components/promo-banner.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "promo-banner-03",
+      "type": "registry:block",
+      "title": "Promo banner 03",
+      "description": "Khối quảng bá mỏng chỉ có chữ, cao 48, cho thông báo ngắn ở mép trên trang; dải tràn ngang hoặc thẻ nổi, hai theme.",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/close-button",
+        "@healing/featured-icon"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/promo-banner#promo-banner-03",
+      "files": [
+        {
+          "path": "registry/healing/blocks/promo-banner-03/page.tsx",
+          "type": "registry:page",
+          "target": "app/promo-banner-03/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/promo-banner-01/components/promo-banner.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "promo-banner-04",
+      "type": "registry:block",
+      "title": "Promo banner 04",
+      "description": "Khối quảng bá đếm ngược tới hạn thật: giờ, phút, giây (hơn một ngày thì thêm ngày), trình đọc chỉ nghe các mốc lớn, hết giờ hiện dòng báo đã kết thúc.",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/close-button",
+        "@healing/featured-icon"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/promo-banner#promo-banner-04",
+      "files": [
+        {
+          "path": "registry/healing/blocks/promo-banner-04/page.tsx",
+          "type": "registry:page",
+          "target": "app/promo-banner-04/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/promo-banner-01/components/promo-banner.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/promo-banner-04/components/countdown.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "metrics-01",
       "type": "registry:block",
       "title": "Metrics 01",
@@ -14729,6 +14839,96 @@
         },
         {
           "path": "registry/healing/blocks/filter-bar-01/components/orders-table.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "form-section-01",
+      "type": "registry:block",
+      "title": "Form section 01",
+      "description": "Biểu mẫu dài chia nhóm: nhãn nhóm bên trái có dấu bắt buộc, Help icon và link, các trường bên phải; hàng nút cuối có nhóm nút, link, Cancel và Save changes.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/button-group",
+        "@healing/button-utility",
+        "@healing/choice-card",
+        "@healing/date-input",
+        "@healing/field",
+        "@healing/input",
+        "@healing/label",
+        "@healing/link",
+        "@healing/page-header",
+        "@healing/popover",
+        "@healing/radio-group",
+        "@healing/textarea",
+        "@healing/time-picker"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/form-section#form-section-01",
+      "files": [
+        {
+          "path": "registry/healing/blocks/form-section-01/page.tsx",
+          "type": "registry:page",
+          "target": "app/form-section-01/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/form-section-01/components/event-form.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/form-section-01/components/form-row.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/form-section-01/components/section-label.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/form-section-01/components/section-footer.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "form-section-02",
+      "type": "registry:block",
+      "title": "Form section 02",
+      "description": "Biểu mẫu ngắn trong thẻ: mời đồng nghiệp theo từng dòng email và quyền, thêm bớt dòng, lời nhắn; hàng nút cuối thẻ báo số lời mời đã gửi.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/button-utility",
+        "@healing/card",
+        "@healing/field",
+        "@healing/icon-button",
+        "@healing/input",
+        "@healing/link",
+        "@healing/popover",
+        "@healing/select",
+        "@healing/textarea"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/form-section#form-section-02",
+      "files": [
+        {
+          "path": "registry/healing/blocks/form-section-02/page.tsx",
+          "type": "registry:page",
+          "target": "app/form-section-02/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/form-section-02/components/invite-form.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/form-section-01/components/section-footer.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/form-section-01/components/section-label.tsx",
           "type": "registry:component"
         }
       ]

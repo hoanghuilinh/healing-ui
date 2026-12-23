@@ -23,7 +23,7 @@ export function WaterfallCash() {
           { label: "Tax", value: -60 },
           { label: "December", total: true },
         ]}
-        valueFormatter={(value) => `$${value}k`}
+        valueFormatter={(value) => (value ? `$${value}k` : "$0")}
         label="Cash flow this quarter. The balance grows from $480k to $505k"
       />
     </ChartCard>
