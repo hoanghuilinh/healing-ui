@@ -7,6 +7,7 @@ import { Select as SelectPrimitive } from "@base-ui/react/select"
 import { ChevronDownIcon, MinusIcon, PlusIcon } from "@healing-icons/react"
 
 import { DEFAULT_COLOR, normalizeHex } from "@/registry/healing/lib/color"
+import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 import { ButtonUtility } from "@/registry/healing/ui/button-utility"
 import { ColorPicker, ColorSwatch, type ColorPickerProps } from "@/registry/healing/ui/color-picker"
@@ -15,6 +16,8 @@ import { ColorPicker, ColorSwatch, type ColorPickerProps } from "@/registry/heal
 // Ô một dòng cho panel thuộc tính: nhãn trong ô bên trái (label thật), giá trị bên phải căn phải.
 // Khung vẽ viền bằng inset-ring như Input; focus-within thì viền brand 2 và vòng focus (Figma state=focused).
 
+const LABELS = { decrease: "Decrease", increase: "Increase", colorPicker: "Color picker" }
+
 type InlineFieldSize = "xs" | "sm" | "md"
 
 type InlineFieldContextValue = { size: InlineFieldSize; labelId: string; controlId: string; disabled: boolean }
@@ -22,7 +25,7 @@ const InlineFieldContext = React.createContext<InlineFieldContextValue | null>(n
 
 function useInlineField() {
   const ctx = React.useContext(InlineFieldContext)
-  if (!ctx) throw new Error("Phần con của InlineField phải nằm trong InlineField.")
+  if (!ctx) throw new Error("InlineField parts must be used inside <InlineField>.")
   return ctx
 }
 
@@ -117,11 +120,12 @@ type InlineFieldNumberProps = Omit<NumberFieldPrimitive.Root.Props, "id" | "clas
 function InlineFieldNumber({
   className,
   placeholder,
-  decrementLabel = "Decrease",
-  incrementLabel = "Increase",
+  decrementLabel,
+  incrementLabel,
   disabled: disabledProp,
   ...props
 }: InlineFieldNumberProps) {
+  const labels = useLabels("inline-field", LABELS)
   const { controlId, disabled, size } = useInlineField()
   return (
     <NumberFieldPrimitive.Root
@@ -134,11 +138,11 @@ function InlineFieldNumber({
       <NumberFieldPrimitive.Input placeholder={placeholder} className={cn(VALUE_TEXT, "w-full flex-1 tabular-nums")} />
       <NumberFieldPrimitive.Decrement
         data-slot="inline-field-decrement"
-        render={<ButtonUtility size="4xs" hierarchy="tertiary" icon={<MinusIcon />} accessibleLabel={decrementLabel} tooltip={false} />}
+        render={<ButtonUtility size="4xs" hierarchy="tertiary" icon={<MinusIcon />} accessibleLabel={decrementLabel ?? labels.decrease} tooltip={false} />}
       />
       <NumberFieldPrimitive.Increment
         data-slot="inline-field-increment"
-        render={<ButtonUtility size="4xs" hierarchy="tertiary" icon={<PlusIcon />} accessibleLabel={incrementLabel} tooltip={false} />}
+        render={<ButtonUtility size="4xs" hierarchy="tertiary" icon={<PlusIcon />} accessibleLabel={incrementLabel ?? labels.increase} tooltip={false} />}
       />
     </NumberFieldPrimitive.Root>
   )
@@ -179,6 +183,7 @@ type InlineFieldColorProps = {
 
 /** type=color: ô màu 16 và mã hex; bấm mở Color picker. */
 function InlineFieldColor({ value: valueProp, defaultValue = DEFAULT_COLOR, onValueChange, alpha = false, swatches, pickerLabels, className }: InlineFieldColorProps) {
+  const labels = useLabels("inline-field", LABELS)
   const { controlId, labelId, disabled } = useInlineField()
   const hexId = React.useId()
   const [inner, setInner] = React.useState(() => normalizeHex(defaultValue) ?? defaultValue)
@@ -206,7 +211,7 @@ function InlineFieldColor({ value: valueProp, defaultValue = DEFAULT_COLOR, onVa
         <PopoverPrimitive.Positioner side="bottom" align="end" sideOffset={8} collisionPadding={8} className="isolate z-50">
           <PopoverPrimitive.Popup
             data-slot="inline-field-color-content"
-            aria-label={pickerLabels?.area ?? "Color picker"}
+            aria-label={pickerLabels?.area ?? labels.colorPicker}
             className={cn(
               "origin-(--transform-origin) outline-none transition-[opacity,scale] duration-100 motion-reduce:transition-none",
               "data-starting-style:scale-95 data-starting-style:opacity-0 data-ending-style:scale-95 data-ending-style:opacity-0",

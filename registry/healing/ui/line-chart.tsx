@@ -22,7 +22,7 @@ import {
 } from "@/registry/healing/ui/cartesian-frame"
 import {
   chartColor,
-  chartText,
+  useChartText,
   niceAxis,
 } from "@/registry/healing/ui/chart-base"
 
@@ -53,7 +53,7 @@ function LineChart(props: LineChartProps) {
     label,
   } = chart
   const series = useSeries(config)
-  const text = chartText(chart)
+  const text = useChartText(chart)
   const extra = comparisonOf(comparison, text)
   const swatch = () => "line" as const
   const band = forecast?.band
@@ -67,6 +67,7 @@ function LineChart(props: LineChartProps) {
   ])
   const layers = cartesianLayers({
     chart,
+    text,
     ticks,
     swatch,
     bars: false,

@@ -23,6 +23,7 @@ import {
   PALETTE,
   PALETTE_STEPS,
 } from "@/registry/healing/lib/color"
+import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 
 // Color picker theo Figma Color picker 12423:52680 (type solid-color), Color swatch, .Color swatch handle
@@ -140,6 +141,8 @@ type ColorPickerLabels = {
   area: string
   /** Tên lưới màu của variant palette. */
   palette: string
+  /** Tên một ô của lưới màu, ví dụ (hue, step, hex) => `${hue} ${step} ${hex}`. */
+  paletteCell: (hue: string, step: string, hex: string) => string
   areaText: (saturation: string, brightness: string) => string
   hue: string
   alpha: string
@@ -152,9 +155,10 @@ type ColorPickerLabels = {
   saved: string
 }
 
-const DEFAULT_LABELS: ColorPickerLabels = {
+const LABELS: ColorPickerLabels = {
   area: "Color",
   palette: "Color palette",
+  paletteCell: (hue, step, hex) => `${hue} ${step} ${hex}`,
   areaText: (s, b) => `Saturation ${s}, Brightness ${b}`,
   hue: "Hue",
   alpha: "Opacity",
@@ -242,7 +246,17 @@ function ChannelInput({
  * Lưới màu (Figma type palette-picker): grid một điểm Tab, mũi tên đi từng ô, Home End đầu cuối hàng.
  * Ô 20 sát nhau nhỏ hơn 24 của WCAG 2.5.8: đạt nhờ ngoại lệ Equivalent, ô mã màu ngay dưới chọn được mọi màu.
  */
-function PaletteGrid({ value, label, onPick }: { value: string; label: string; onPick: (hex: string) => void }) {
+function PaletteGrid({
+  value,
+  label,
+  cellLabel,
+  onPick,
+}: {
+  value: string
+  label: string
+  cellLabel: ColorPickerLabels["paletteCell"]
+  onPick: (hex: string) => void
+}) {
   const ref = React.useRef<HTMLDivElement>(null)
   const found = PALETTE.flatMap((hue, x) => hue.colors.map((c, y) => ({ c, x, y }))).find(({ c }) => c === value)
   const [focused, setFocused] = React.useState<{ x: number; y: number } | null>(null)
@@ -293,7 +307,7 @@ function PaletteGrid({ value, label, onPick }: { value: string; label: string; o
                   type="button"
                   data-cell={`${x}-${y}`}
                   tabIndex={active.x === x && active.y === y ? 0 : -1}
-                  aria-label={`${hue.name} ${step} ${color}`}
+                  aria-label={cellLabel(hue.name, String(step), color)}
                   onFocus={() => setFocused({ x, y })}
                   onClick={() => onPick(color)}
                   className={cn(
@@ -344,7 +358,7 @@ function ColorPicker({
   // minimal: chỉ ô HEX (Figma minimal-picker không có ô chọn định dạng).
   const format = minimal ? "hex" : formatState
   const formatOptions = minimal ? [] : formats
-  const labels = { ...DEFAULT_LABELS, ...labelsProp }
+  const labels = useLabels("color-picker", LABELS, labelsProp)
   const [hsva, setHsva] = React.useState(() => hexToHsva(valueProp ?? defaultValue))
 
   // Giá trị từ ngoài đổi (không phải do chính picker phát ra): cập nhật HSV, giữ hue khi màu xám.
@@ -428,6 +442,7 @@ function ColorPicker({
         <PaletteGrid
           value={opaque}
           label={labels.palette}
+          cellLabel={labels.paletteCell}
           onPick={(color) => update({ ...hexToHsva(color), a: hsva.a })}
         />
       ) : null}

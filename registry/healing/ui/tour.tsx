@@ -3,6 +3,7 @@
 import * as React from "react"
 import { Popover as PopoverPrimitive } from "@base-ui/react/popover"
 
+import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 import { Button } from "@/registry/healing/ui/button"
 import { CloseButton } from "@/registry/healing/ui/close-button"
@@ -148,7 +149,7 @@ function Tour({
   spotlightPadding = 4,
   className,
 }: TourProps) {
-  const labels = { ...DEFAULT_LABELS, ...labelsProp }
+  const labels = useLabels("tour", DEFAULT_LABELS, labelsProp)
   const [open, setOpen] = useControlled(openProp, defaultOpen, onOpenChange)
   const [rawStep, setStep] = useControlled(stepProp, defaultStep, onStepChange)
   const total = steps.length

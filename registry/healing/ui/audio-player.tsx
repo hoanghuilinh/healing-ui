@@ -8,6 +8,7 @@ import {
   VolumeXmarkIcon,
 } from "@healing-icons/react/fill"
 
+import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 import { IconButton } from "@/registry/healing/ui/icon-button"
 import { Slider } from "@/registry/healing/ui/slider"
@@ -189,7 +190,7 @@ function AudioPlayer({
   ref,
   ...props
 }: AudioPlayerProps) {
-  const labels = { ...LABELS, ...labelsProp }
+  const labels = useLabels("audio-player", LABELS, labelsProp)
   const audioRef = React.useRef<HTMLAudioElement>(null)
   React.useImperativeHandle(ref, () => audioRef.current!, [])
   const [playing, setPlaying] = React.useState(false)

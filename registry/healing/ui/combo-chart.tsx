@@ -18,7 +18,7 @@ import {
 } from "@/registry/healing/ui/cartesian-frame"
 import {
   chartColor,
-  chartText,
+  useChartText,
   niceAxis,
   type ChartSwatch,
 } from "@/registry/healing/ui/chart-base"
@@ -57,10 +57,11 @@ function ComboChart(props: ComboChartProps) {
     lineValueFormatter,
     ...chart
   } = props
+  const text = useChartText(chart)
   const {
     data,
     config,
-    valueFormatter = chartText(chart).number,
+    valueFormatter = text.number,
     referenceLine,
     highlight,
     animate = false,
@@ -88,6 +89,7 @@ function ComboChart(props: ComboChartProps) {
   })
   const layers = cartesianLayers({
     chart,
+    text,
     ticks,
     swatch,
     bars: true,

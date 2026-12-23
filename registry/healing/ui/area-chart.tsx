@@ -21,7 +21,7 @@ import {
 } from "@/registry/healing/ui/cartesian-frame"
 import {
   chartColor,
-  chartText,
+  useChartText,
   niceAxis,
 } from "@/registry/healing/ui/chart-base"
 
@@ -61,8 +61,8 @@ function AreaChart(props: AreaChartProps) {
   } = chart
   const id = React.useId().replace(/:/g, "")
   const series = useSeries(config)
-  const extra =
-    type === "default" ? comparisonOf(comparison, chartText(chart)) : undefined
+  const text = useChartText(chart)
+  const extra = type === "default" ? comparisonOf(comparison, text) : undefined
   const swatch = () => "line" as const
   const ticks =
     type === "percent"
@@ -74,6 +74,7 @@ function AreaChart(props: AreaChartProps) {
         ])
   const layers = cartesianLayers({
     chart,
+    text,
     ticks,
     swatch,
     bars: false,

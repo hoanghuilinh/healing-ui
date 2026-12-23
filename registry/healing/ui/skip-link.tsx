@@ -2,11 +2,14 @@
 
 import * as React from "react"
 
+import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 
 // Skip link theo Figma Skip link 16777:108 (docs/mapping/skip-link.md, Claude tự duyệt theo CLAUDE.md A13
 // ngày 16/12/2026). WCAG 2.4.1: phần tử đầu tiên của trang; ẩn tới khi nhận focus bằng phím, rồi hiện ở góc
 // trên trái, nằm trên mọi lớp. Bấm thì chuyển focus vào vùng nội dung chính.
+
+const LABELS = { main: "Skip to main content" }
 
 type SkipLinkProps = Omit<React.ComponentProps<"a">, "href"> & {
   /** Đích, mặc định "#main" (phần tử <main id="main">). */
@@ -14,7 +17,8 @@ type SkipLinkProps = Omit<React.ComponentProps<"a">, "href"> & {
 }
 
 /** Liên kết bỏ qua điều hướng. Đặt đầu body, trước header. Chữ mặc định "Skip to main content". */
-function SkipLink({ className, href = "#main", children = "Skip to main content", onClick, ...props }: SkipLinkProps) {
+function SkipLink({ className, href = "#main", children, onClick, ...props }: SkipLinkProps) {
+  const labels = useLabels("skip-link", LABELS)
   const handleClick = (event: React.MouseEvent<HTMLAnchorElement>) => {
     onClick?.(event)
     if (event.defaultPrevented) return
@@ -41,7 +45,7 @@ function SkipLink({ className, href = "#main", children = "Skip to main content"
       )}
       {...props}
     >
-      {children}
+      {children ?? labels.main}
     </a>
   )
 }

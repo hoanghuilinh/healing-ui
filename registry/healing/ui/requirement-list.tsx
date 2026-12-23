@@ -3,20 +3,23 @@
 import * as React from "react"
 import { CircleCheckIcon, MinusIcon, XmarkIcon } from "@healing-icons/react"
 
+import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 
 // Figma: Requirement list 18559:306159 (size 2, slot items), .Requirement item 18559:306156 (size 2 × status 3).
 // Bảng ánh xạ: docs/mapping/requirement-list.md.
+
+const LABELS = { pending: "not met yet", met: "met", failed: "not met" }
 
 type RequirementSize = "sm" | "md"
 type RequirementStatus = "pending" | "met" | "failed"
 
 const SizeContext = React.createContext<RequirementSize>("sm")
 
-const STATUS: Record<RequirementStatus, { icon: React.ReactNode; icolor: string; text: string; label: string }> = {
-  pending: { icon: <MinusIcon />, icolor: "text-fg-quaternary", text: "text-tertiary", label: "chưa đạt" },
-  met: { icon: <CircleCheckIcon />, icolor: "text-fg-success-primary", text: "text-success-primary", label: "đã đạt" },
-  failed: { icon: <XmarkIcon />, icolor: "text-fg-error-secondary", text: "text-error-primary", label: "không đạt" },
+const STATUS: Record<RequirementStatus, { icon: React.ReactNode; icolor: string; text: string }> = {
+  pending: { icon: <MinusIcon />, icolor: "text-fg-quaternary", text: "text-tertiary" },
+  met: { icon: <CircleCheckIcon />, icolor: "text-fg-success-primary", text: "text-success-primary" },
+  failed: { icon: <XmarkIcon />, icolor: "text-fg-error-secondary", text: "text-error-primary" },
 }
 
 type RequirementListProps = React.ComponentProps<"ul"> & {
@@ -45,12 +48,13 @@ function RequirementList({ size = "sm", className, ...props }: RequirementListPr
 type RequirementItemProps = React.ComponentProps<"li"> & {
   /** pending (mặc định, chưa xét), met (đạt), failed (sai, chỉ hiện sau khi rời ô hoặc gửi). */
   status?: RequirementStatus
-  /** Chữ đọc kèm trạng thái cho trình đọc màn hình (mặc định "chưa đạt", "đã đạt", "không đạt"). */
+  /** Chữ đọc kèm trạng thái cho trình đọc màn hình (mặc định "not met yet", "met", "not met"). */
   statusLabel?: string
 }
 
 /** Một điều kiện: icon 16 theo trạng thái (hình khác nhau, không chỉ màu) và chữ tự xuống dòng. */
 function RequirementItem({ status = "pending", statusLabel, className, children, ...props }: RequirementItemProps) {
+  const labels = useLabels("requirement-list", LABELS)
   const size = React.useContext(SizeContext)
   const s = STATUS[status]
   return (
@@ -65,7 +69,7 @@ function RequirementItem({ status = "pending", statusLabel, className, children,
       </span>
       <span className="min-w-0">
         {children}
-        <span className="sr-only">, {statusLabel ?? s.label}</span>
+        <span className="sr-only">, {statusLabel ?? labels[status]}</span>
       </span>
     </li>
   )

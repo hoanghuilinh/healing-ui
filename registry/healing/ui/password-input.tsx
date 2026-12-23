@@ -3,6 +3,7 @@
 import * as React from "react"
 import { CheckIcon, EyeIcon, EyeSlashIcon, XmarkIcon } from "@healing-icons/react"
 
+import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 import {
   InputGroup,
@@ -16,12 +17,26 @@ import {
 // Figma: Password strength (17018:7826). Bảng ánh xạ: docs/mapping/password-input.md.
 // Ô mật khẩu là Input group có nút mắt (aria-pressed); thước đo độ mạnh đặt dưới ô, nối vào ô bằng aria-describedby.
 
+const LABELS = {
+  toggle: "Show password",
+  strength: "Password strength:",
+  /** Chữ cho từng mức 0 đến 4. */
+  levels: ["Not entered", "Weak", "Fair", "Good", "Strong"] as readonly [string, string, string, string, string],
+  met: "met",
+  notMet: "not met",
+  /** Bốn điều kiện của getPasswordRules. */
+  length: "At least 8 characters",
+  uppercase: "One uppercase letter",
+  number: "One number",
+  special: "One special character",
+}
+
 type PasswordInputProps = Omit<InputGroupInputProps, "type"> & {
   /** xs · sm · md (mặc định) · lg như Input. */
   size?: InputGroupSize
   /** Icon đầu ô (ví dụ khoá). */
   icon?: React.ReactNode
-  /** Tên nút mắt (giữ nguyên khi bật tắt, trạng thái đọc qua aria-pressed). Mặc định "Hiện mật khẩu". */
+  /** Tên nút mắt (giữ nguyên khi bật tắt, trạng thái đọc qua aria-pressed). Mặc định "Show password". */
   toggleLabel?: string
   /** Hiện mật khẩu (điều khiển từ ngoài). */
   visible?: boolean
@@ -37,7 +52,7 @@ type PasswordInputProps = Omit<InputGroupInputProps, "type"> & {
 function PasswordInput({
   size = "md",
   icon,
-  toggleLabel = "Hiện mật khẩu",
+  toggleLabel,
   visible: visibleProp,
   onVisibleChange,
   groupClassName,
@@ -45,6 +60,7 @@ function PasswordInput({
   disabled,
   ...props
 }: PasswordInputProps) {
+  const labels = useLabels("password-input", LABELS)
   const [visibleState, setVisibleState] = React.useState(false)
   const visible = visibleProp ?? visibleState
   const toggle = () => {
@@ -70,7 +86,7 @@ function PasswordInput({
       <InputGroupAddon align="inline-end">
         <InputGroupButton
           icon={visible ? <EyeSlashIcon /> : <EyeIcon />}
-          accessibleLabel={toggleLabel}
+          accessibleLabel={toggleLabel ?? labels.toggle}
           aria-pressed={visible}
           onClick={toggle}
         />
@@ -79,8 +95,12 @@ function PasswordInput({
   )
 }
 
+type PasswordRuleName = "length" | "uppercase" | "number" | "special"
+
 type PasswordRule = {
-  /** Chữ của điều kiện, ví dụ "Ít nhất 8 ký tự". */
+  /** Điều kiện có sẵn của getPasswordRules: chữ lấy theo LabelsProvider. Điều kiện tự viết thì bỏ trống. */
+  name?: PasswordRuleName
+  /** Chữ của điều kiện, ví dụ "At least 8 characters". */
   label: React.ReactNode
   /** Đạt hay chưa. */
   met: boolean
@@ -88,16 +108,15 @@ type PasswordRule = {
 
 type PasswordStrengthLevel = 0 | 1 | 2 | 3 | 4
 
-const LEVEL_TEXT = ["Chưa nhập", "Yếu", "Trung bình", "Khá", "Mạnh"] as const
 const LEVEL_COLOR = ["", "bg-error-solid", "bg-warning-solid", "bg-success-solid", "bg-success-solid"] as const
 
 /** Bốn điều kiện mặc định như Figma: 8 ký tự, chữ hoa, số, ký tự đặc biệt. */
 function getPasswordRules(value: string): PasswordRule[] {
   return [
-    { label: "Ít nhất 8 ký tự", met: value.length >= 8 },
-    { label: "Một chữ hoa", met: /\p{Lu}/u.test(value) },
-    { label: "Một chữ số", met: /\d/.test(value) },
-    { label: "Một ký tự đặc biệt", met: /[^\p{L}\d\s]/u.test(value) },
+    { name: "length", label: LABELS.length, met: value.length >= 8 },
+    { name: "uppercase", label: LABELS.uppercase, met: /\p{Lu}/u.test(value) },
+    { name: "number", label: LABELS.number, met: /\d/.test(value) },
+    { name: "special", label: LABELS.special, met: /[^\p{L}\d\s]/u.test(value) },
   ]
 }
 
@@ -112,11 +131,11 @@ type PasswordStrengthProps = Omit<React.ComponentProps<"div">, "children"> & {
   strength: PasswordStrengthLevel
   /** Danh sách điều kiện; bỏ trống thì không hiện (Figma showChecklist). */
   rules?: PasswordRule[]
-  /** Chữ trước mức độ. Mặc định "Độ mạnh mật khẩu:". */
+  /** Chữ trước mức độ. Mặc định "Password strength:". */
   label?: React.ReactNode
-  /** Chữ cho từng mức 0 đến 4. */
+  /** Chữ cho từng mức 0 đến 4. Mặc định Not entered, Weak, Fair, Good, Strong. */
   levelText?: readonly [React.ReactNode, React.ReactNode, React.ReactNode, React.ReactNode, React.ReactNode]
-  /** Chữ đọc thêm cho máy đọc sau mỗi điều kiện. */
+  /** Chữ đọc thêm cho máy đọc sau mỗi điều kiện. Mặc định "met", "not met". */
   metText?: string
   notMetText?: string
 }
@@ -129,12 +148,15 @@ function PasswordStrength({
   className,
   strength,
   rules,
-  label = "Độ mạnh mật khẩu:",
-  levelText = LEVEL_TEXT,
-  metText = "đạt",
-  notMetText = "chưa đạt",
+  label: labelProp,
+  levelText: levelTextProp,
+  metText,
+  notMetText,
   ...props
 }: PasswordStrengthProps) {
+  const labels = useLabels("password-input", LABELS)
+  const label = labelProp ?? labels.strength
+  const levelText = levelTextProp ?? labels.levels
   // Chữ cho vùng aria-live cập nhật chậm để không đọc mỗi lần gõ.
   const [announced, setAnnounced] = React.useState(strength)
   React.useEffect(() => {
@@ -172,8 +194,8 @@ function PasswordStrength({
                 <XmarkIcon aria-hidden="true" className="size-4 shrink-0 text-fg-quaternary" />
               )}
               <span>
-                {rule.label}
-                <span className="sr-only">, {rule.met ? metText : notMetText}</span>
+                {rule.name && rule.label === LABELS[rule.name] ? labels[rule.name] : rule.label}
+                <span className="sr-only">, {rule.met ? (metText ?? labels.met) : (notMetText ?? labels.notMet)}</span>
               </span>
             </li>
           ))}
@@ -184,4 +206,4 @@ function PasswordStrength({
 }
 
 export { PasswordInput, PasswordStrength, getPasswordRules, getPasswordStrength }
-export type { PasswordInputProps, PasswordRule, PasswordStrengthLevel, PasswordStrengthProps }
+export type { PasswordInputProps, PasswordRule, PasswordRuleName, PasswordStrengthLevel, PasswordStrengthProps }

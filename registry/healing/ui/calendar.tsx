@@ -8,6 +8,7 @@ import {
   ChevronRightIcon,
 } from "@healing-icons/react"
 
+import { useLabels, useLocale } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 import { ButtonUtility } from "@/registry/healing/ui/button-utility"
 import { Select, SelectContent, SelectItem } from "@/registry/healing/ui/select"
@@ -22,6 +23,15 @@ import { Select, SelectContent, SelectItem } from "@/registry/healing/ui/select"
 // Ô: mặc định chữ text-secondary; hover nền bg-primary_hover, chữ Medium; hôm nay nền bg-secondary, viền border-brand 1;
 // chọn (ngày, hai đầu khoảng) nền brand, viền gradient như Button primary; trong khoảng: dải bg-secondary nối liền (Figma
 // connector), bo tròn ở đầu, cuối hàng. Ngày ngoài tháng mờ 50%, không bấm được (Figma state=disabled).
+
+const LABELS = {
+  previous: "Previous month",
+  next: "Next month",
+  month: "Month",
+  year: "Year",
+  /** Tên đọc của ngày có sự kiện. */
+  withEvents: (date: string) => `${date}, has events`,
+}
 
 type DateRange = { from?: Date; to?: Date }
 
@@ -47,7 +57,7 @@ type CalendarBaseProps = Omit<
   header?: "interactive" | "static"
   /** Hôm nay (để demo, test); mặc định ngày máy. */
   today?: Date
-  /** Ngôn ngữ tên tháng, thứ (Intl); mặc định en-US. */
+  /** Ngôn ngữ tên tháng, thứ (Intl); mặc định theo LabelsProvider, rồi en-US. */
   locale?: string
   /** Khoảng năm của ô chọn năm; mặc định hôm nay trừ 100 tới cộng 10. */
   fromYear?: number
@@ -193,12 +203,14 @@ function CalendarRoot(props: CalendarProps) {
     header = "interactive",
     weekStartsOn = 1,
     today: todayProp,
-    locale = "en-US",
+    locale: localeProp,
     fromYear,
     toYear,
     className,
     ...rest
   } = props
+  const labels = useLabels("calendar", LABELS)
+  const locale = useLocale(localeProp)
   const id = React.useId()
   const today = React.useMemo(
     () => startOfDay(todayProp ?? new Date()),
@@ -365,7 +377,7 @@ function CalendarRoot(props: CalendarProps) {
                     size={size === "md" ? "xs" : "3xs"}
                     hierarchy="tertiary"
                     icon={<ChevronLeftIcon />}
-                    accessibleLabel="Previous month"
+                    accessibleLabel={labels.previous}
                     onClick={() => setMonth(addMonths(month, -1))}
                   />
                 ) : (
@@ -376,7 +388,7 @@ function CalendarRoot(props: CalendarProps) {
                 )}
                 <div className="flex items-center gap-md">
                   <PeriodSelect
-                    label="Month"
+                    label={labels.month}
                     value={m.getMonth()}
                     options={monthOptions}
                     onChange={(v) =>
@@ -386,7 +398,7 @@ function CalendarRoot(props: CalendarProps) {
                     }
                   />
                   <PeriodSelect
-                    label="Year"
+                    label={labels.year}
                     value={m.getFullYear()}
                     options={years}
                     onChange={(v) =>
@@ -399,7 +411,7 @@ function CalendarRoot(props: CalendarProps) {
                     size={size === "md" ? "xs" : "3xs"}
                     hierarchy="tertiary"
                     icon={<ChevronRightIcon />}
-                    accessibleLabel="Next month"
+                    accessibleLabel={labels.next}
                     onClick={() => setMonth(addMonths(month, 1))}
                   />
                 ) : (
@@ -504,7 +516,7 @@ function CalendarRoot(props: CalendarProps) {
                             tabIndex={sameDay(date, tabDate) ? 0 : -1}
                             aria-label={
                               event
-                                ? `${fullDate.format(date)}, has events`
+                                ? labels.withEvents(fullDate.format(date))
                                 : fullDate.format(date)
                             }
                             aria-current={isToday ? "date" : undefined}

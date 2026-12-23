@@ -1,9 +1,9 @@
-import type { ChartLabels } from "@/registry/healing/ui/chart-base"
-
 // Chữ có sẵn của mọi biểu đồ bằng tiếng Việt, tiếng Nhật (Claude tự duyệt theo A13, 23/12/2026).
-// Dùng cùng locale: <BarChart locale="vi-VN" labels={CHART_LABELS_VI} />. Đổi một chữ: labels={{ ...CHART_LABELS_VI, total: "Doanh thu" }}.
+// LABELS_VI, LABELS_JA đã gồm sẵn: biểu đồ chạy ở trình duyệt tự theo LabelsProvider. Biểu đồ dựng bằng HTML, SVG chạy được ở
+// Server Component nên không đọc được LabelsProvider, truyền thẳng: <BarList locale="vi-VN" labels={CHART_LABELS_VI} />.
+// Đổi một chữ: labels={{ ...CHART_LABELS_VI, total: "Doanh thu" }}. Khoá trùng CHART_LABELS trong chart-base.tsx (pnpm check:rules kiểm).
 
-const CHART_LABELS_VI: ChartLabels = {
+const CHART_LABELS_VI = {
   category: "Danh mục",
   name: "Tên",
   group: "Nhóm",
@@ -74,7 +74,7 @@ const CHART_LABELS_VI: ChartLabels = {
   clearFilters: "Xoá bộ lọc",
 }
 
-const CHART_LABELS_JA: ChartLabels = {
+const CHART_LABELS_JA = {
   category: "カテゴリ",
   name: "名前",
   group: "グループ",

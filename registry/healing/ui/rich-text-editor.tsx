@@ -35,6 +35,7 @@ import {
 import { BubbleMenu } from "@tiptap/react/menus"
 import StarterKit from "@tiptap/starter-kit"
 
+import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 import { Button } from "@/registry/healing/ui/button"
 import { Field, FieldError, FieldLabel } from "@/registry/healing/ui/field"
@@ -67,6 +68,45 @@ import {
 // Rich text editor theo Figma 9292:559325, thanh công cụ 9291:557668, thanh nổi 9291:557669
 // (docs/mapping/rich-text-editor.md, Claude tự duyệt theo A13, 22/12/2026). Lõi Tiptap 3 (Linh duyệt thư viện 22/12/2026).
 // Trong Field: tự nối nhãn, gợi ý, lỗi như Input. Giá trị là chuỗi HTML.
+
+const LABELS = {
+  formatting: "Formatting",
+  textStyle: "Text style",
+  paragraph: "Paragraph",
+  heading: (level: number) => `Heading ${level}`,
+  bold: "Bold",
+  italic: "Italic",
+  underline: "Underline",
+  strike: "Strikethrough",
+  alignLeft: "Align left",
+  alignCenter: "Align center",
+  alignRight: "Align right",
+  bulletList: "Bulleted list",
+  orderedList: "Numbered list",
+  quote: "Quote",
+  undo: "Undo",
+  redo: "Redo",
+  textColor: "Text color",
+  /** Tên đọc của nút màu: kèm màu đang dùng. */
+  textColorValue: (color: string) => `Text color, ${color}`,
+  colorDefault: "Default",
+  colorGray: "Gray",
+  colorBrand: "Brand",
+  colorRed: "Red",
+  colorOrange: "Orange",
+  colorGreen: "Green",
+  colorCustom: "Custom",
+  link: "Link",
+  insertLink: "Insert link",
+  editLink: "Edit link",
+  removeLink: "Remove link",
+  linkUrl: "Link URL",
+  invalidUrl: "Enter a valid URL.",
+  apply: "Apply",
+  insertImage: "Insert image",
+  uploadingImage: "Uploading image",
+  imageError: "Couldn’t upload image",
+}
 
 type RichTextEditorSize = "sm" | "md"
 type RichTextEditorTool =
@@ -151,42 +191,37 @@ const RICH_TEXT_CONTENT = [
   "[&_img]:h-auto [&_img]:max-w-full [&_img]:rounded-md [&_hr]:my-2xl [&_hr]:border-(--color-border-secondary)",
 ].join(" ")
 
-const TEXT_STYLES = [
-  { value: "paragraph", label: "Paragraph" },
-  { value: "1", label: "Heading 1" },
-  { value: "2", label: "Heading 2" },
-  { value: "3", label: "Heading 3" },
-]
+const HEADING_LEVELS = [1, 2, 3] as const
 
 // Màu là biến của hệ thống nên đổi theo sáng, tối và luôn đủ tương phản.
 const TEXT_COLORS = [
-  { value: "", label: "Default", dot: "bg-fg-primary" },
+  { value: "", name: "colorDefault", dot: "bg-fg-primary" },
   {
     value: "var(--color-text-tertiary)",
-    label: "Gray",
+    name: "colorGray",
     dot: "bg-(--color-text-tertiary)",
   },
   {
     value: "var(--color-text-brand-secondary)",
-    label: "Brand",
+    name: "colorBrand",
     dot: "bg-(--color-text-brand-secondary)",
   },
   {
     value: "var(--color-text-error-primary)",
-    label: "Red",
+    name: "colorRed",
     dot: "bg-(--color-text-error-primary)",
   },
   {
     value: "var(--color-text-warning-primary)",
-    label: "Orange",
+    name: "colorOrange",
     dot: "bg-(--color-text-warning-primary)",
   },
   {
     value: "var(--color-text-success-primary)",
-    label: "Green",
+    name: "colorGreen",
     dot: "bg-(--color-text-success-primary)",
   },
-]
+] as const
 
 type EditorContextValue = {
   editor: Editor | null
@@ -199,7 +234,7 @@ const EditorContext = React.createContext<EditorContextValue | null>(null)
 function useRichTextEditor() {
   const context = React.useContext(EditorContext)
   if (!context)
-    throw new Error("useRichTextEditor phải nằm trong RichTextEditor")
+    throw new Error("useRichTextEditor must be used inside <RichTextEditor>.")
   return context
 }
 
@@ -215,7 +250,18 @@ function useTool<T>(select: (editor: Editor) => T, fallback: T): T {
 }
 
 type ToggleTool = {
-  label: string
+  /** Khoá chữ trong LABELS. */
+  label:
+    | "bold"
+    | "italic"
+    | "underline"
+    | "strike"
+    | "alignLeft"
+    | "alignCenter"
+    | "alignRight"
+    | "bulletList"
+    | "orderedList"
+    | "quote"
   icon: React.ReactNode
   keys?: string
   active: (editor: Editor) => boolean
@@ -224,7 +270,7 @@ type ToggleTool = {
 
 const align = (
   value: "left" | "center" | "right",
-  label: string,
+  label: ToggleTool["label"],
   icon: React.ReactNode,
   key: string
 ): ToggleTool => ({
@@ -241,52 +287,52 @@ const align = (
 
 const TOGGLES = {
   bold: {
-    label: "Bold",
+    label: "bold",
     icon: <TextBoldIcon />,
     keys: "Control+B Meta+B",
     active: (editor) => editor.isActive("bold"),
     run: (editor) => editor.chain().focus().toggleBold().run(),
   },
   italic: {
-    label: "Italic",
+    label: "italic",
     icon: <TextItalicIcon />,
     keys: "Control+I Meta+I",
     active: (editor) => editor.isActive("italic"),
     run: (editor) => editor.chain().focus().toggleItalic().run(),
   },
   underline: {
-    label: "Underline",
+    label: "underline",
     icon: <TextUnderlineIcon />,
     keys: "Control+U Meta+U",
     active: (editor) => editor.isActive("underline"),
     run: (editor) => editor.chain().focus().toggleUnderline().run(),
   },
   strike: {
-    label: "Strikethrough",
+    label: "strike",
     icon: <TextStrikethroughIcon />,
     keys: "Control+Shift+S Meta+Shift+S",
     active: (editor) => editor.isActive("strike"),
     run: (editor) => editor.chain().focus().toggleStrike().run(),
   },
-  "align-left": align("left", "Align left", <TextAlignLeftIcon />, "L"),
-  "align-center": align("center", "Align center", <TextAlignCenterIcon />, "E"),
-  "align-right": align("right", "Align right", <TextAlignRightIcon />, "R"),
+  "align-left": align("left", "alignLeft", <TextAlignLeftIcon />, "L"),
+  "align-center": align("center", "alignCenter", <TextAlignCenterIcon />, "E"),
+  "align-right": align("right", "alignRight", <TextAlignRightIcon />, "R"),
   "bullet-list": {
-    label: "Bulleted list",
+    label: "bulletList",
     icon: <UnorderedListIcon />,
     keys: "Control+Shift+8 Meta+Shift+8",
     active: (editor) => editor.isActive("bulletList"),
     run: (editor) => editor.chain().focus().toggleBulletList().run(),
   },
   "ordered-list": {
-    label: "Numbered list",
+    label: "orderedList",
     icon: <OrderedListIcon />,
     keys: "Control+Shift+7 Meta+Shift+7",
     active: (editor) => editor.isActive("orderedList"),
     run: (editor) => editor.chain().focus().toggleOrderedList().run(),
   },
   blockquote: {
-    label: "Quote",
+    label: "quote",
     icon: <QuoteIcon />,
     keys: "Control+Shift+B Meta+Shift+B",
     active: (editor) => editor.isActive("blockquote"),
@@ -295,12 +341,13 @@ const TOGGLES = {
 } satisfies Partial<Record<RichTextEditorTool, ToggleTool>>
 
 function ToggleButton({ tool }: { tool: ToggleTool }) {
+  const labels = useLabels("rich-text-editor", LABELS)
   const { editor, disabled } = useRichTextEditor()
   const active = useTool(tool.active, false)
   return (
     <ToolbarButton
       icon={tool.icon}
-      accessibleLabel={tool.label}
+      accessibleLabel={labels[tool.label]}
       aria-keyshortcuts={tool.keys}
       pressed={active}
       disabled={disabled}
@@ -310,12 +357,13 @@ function ToggleButton({ tool }: { tool: ToggleTool }) {
 }
 
 function HistoryButton({ type }: { type: "undo" | "redo" }) {
+  const labels = useLabels("rich-text-editor", LABELS)
   const { editor, disabled } = useRichTextEditor()
   const can = useTool((current) => current.can()[type](), false)
   return (
     <ToolbarButton
       icon={type === "undo" ? <UndoIcon /> : <RedoIcon />}
-      accessibleLabel={type === "undo" ? "Undo" : "Redo"}
+      accessibleLabel={labels[type]}
       aria-keyshortcuts={
         type === "undo" ? "Control+Z Meta+Z" : "Control+Shift+Z Meta+Shift+Z"
       }
@@ -335,9 +383,17 @@ function returnFocus(editor: Editor | null) {
 }
 
 function TextStyleSelect() {
+  const labels = useLabels("rich-text-editor", LABELS)
   const { editor, disabled } = useRichTextEditor()
+  const styles = [
+    { value: "paragraph", label: labels.paragraph },
+    ...HEADING_LEVELS.map((level) => ({
+      value: String(level),
+      label: labels.heading(level),
+    })),
+  ]
   const value = useTool((current) => {
-    const level = [1, 2, 3].find((l) =>
+    const level = HEADING_LEVELS.find((l) =>
       current.isActive("heading", { level: l })
     )
     return level ? String(level) : "paragraph"
@@ -347,7 +403,7 @@ function TextStyleSelect() {
     <FieldPrimitive.Root className="contents">
       <Select
         size="sm"
-        items={TEXT_STYLES}
+        items={styles}
         value={value}
         disabled={disabled}
         onValueChange={(next) => {
@@ -359,7 +415,7 @@ function TextStyleSelect() {
         <ToolbarPrimitive.Button
           disabled={disabled}
           render={
-            <SelectTrigger aria-label="Text style" className="me-xl w-38">
+            <SelectTrigger aria-label={labels.textStyle} className="me-xl w-38">
               <TextIcon
                 aria-hidden="true"
                 className="size-4 text-fg-quaternary"
@@ -369,7 +425,7 @@ function TextStyleSelect() {
           }
         />
         <SelectContent finalFocus={() => returnFocus(editor)}>
-          {TEXT_STYLES.map((style) => (
+          {styles.map((style) => (
             <SelectItem key={style.value} value={style.value}>
               {style.label}
             </SelectItem>
@@ -381,6 +437,7 @@ function TextStyleSelect() {
 }
 
 function ColorMenu() {
+  const labels = useLabels("rich-text-editor", LABELS)
   const { editor, disabled } = useRichTextEditor()
   const value = useTool(
     (current) => String(current.getAttributes("textStyle").color ?? ""),
@@ -391,8 +448,10 @@ function ColorMenu() {
     <Menu>
       <ToolbarButton
         disabled={disabled}
-        accessibleLabel={`Text color, ${current?.label ?? "Custom"}`}
-        tooltip="Text color"
+        accessibleLabel={labels.textColorValue(
+          labels[current?.name ?? "colorCustom"]
+        )}
+        tooltip={labels.textColor}
         icon={
           <span className="flex size-5 items-center justify-center">
             <span
@@ -415,12 +474,12 @@ function ColorMenu() {
           }}
         >
           {TEXT_COLORS.map((color) => (
-            <MenuRadioItem key={color.label} value={color.value} closeOnClick>
+            <MenuRadioItem key={color.name} value={color.value} closeOnClick>
               <span
                 aria-hidden="true"
                 className={cn("size-4 shrink-0 rounded-full", color.dot)}
               />
-              {color.label}
+              {labels[color.name]}
             </MenuRadioItem>
           ))}
         </MenuRadioGroup>
@@ -444,6 +503,7 @@ function toUrl(input: string) {
 }
 
 function LinkButton() {
+  const labels = useLabels("rich-text-editor", LABELS)
   const { editor, disabled } = useRichTextEditor()
   const active = useTool((current) => current.isActive("link"), false)
   const [open, setOpen] = React.useState(false)
@@ -485,19 +545,19 @@ function LinkButton() {
       <ToolbarButton
         disabled={disabled}
         icon={<LinkIcon />}
-        accessibleLabel={active ? "Edit link" : "Insert link"}
+        accessibleLabel={active ? labels.editLink : labels.insertLink}
         data-pressed={active ? "" : undefined}
         render={<PopoverTrigger />}
       />
       <PopoverContent
         align="start"
-        aria-label="Link"
+        aria-label={labels.link}
         initialFocus={inputRef}
         finalFocus={() => returnFocus(editor)}
       >
         {/* Không dùng form: editor có thể nằm trong form của trang. */}
         <Field invalid={invalid}>
-          <FieldLabel>Link URL</FieldLabel>
+          <FieldLabel>{labels.linkUrl}</FieldLabel>
           <Input
             ref={inputRef}
             size="sm"
@@ -514,7 +574,7 @@ function LinkButton() {
               apply()
             }}
           />
-          <FieldError match={invalid}>Enter a valid URL.</FieldError>
+          <FieldError match={invalid}>{labels.invalidUrl}</FieldError>
         </Field>
         <div className="flex justify-end gap-md">
           {active ? (
@@ -532,11 +592,11 @@ function LinkButton() {
                 setOpen(false)
               }}
             >
-              Remove link
+              {labels.removeLink}
             </Button>
           ) : null}
           <Button type="button" size="xs" onClick={apply}>
-            Apply
+            {labels.apply}
           </Button>
         </div>
       </PopoverContent>
@@ -545,6 +605,7 @@ function LinkButton() {
 }
 
 function ImageButton() {
+  const labels = useLabels("rich-text-editor", LABELS)
   const { editor, disabled, onImageUpload } = useRichTextEditor()
   const inputRef = React.useRef<HTMLInputElement>(null)
   const [state, setState] = React.useState<"idle" | "uploading" | "error">(
@@ -555,7 +616,7 @@ function ImageButton() {
     <>
       <ToolbarButton
         icon={<ImageIcon />}
-        accessibleLabel="Insert image"
+        accessibleLabel={labels.insertImage}
         disabled={disabled || state === "uploading"}
         onClick={() => inputRef.current?.click()}
       />
@@ -584,9 +645,9 @@ function ImageButton() {
       />
       <span role="status" className="sr-only">
         {state === "uploading"
-          ? "Uploading image"
+          ? labels.uploadingImage
           : state === "error"
-            ? "Couldn’t upload image"
+            ? labels.imageError
             : ""}
       </span>
     </>
@@ -746,6 +807,7 @@ function EditorRoot({
   controlRef?: React.Ref<HTMLElement>
   fieldDisabled: boolean
 }) {
+  const labels = useLabels("rich-text-editor", LABELS)
   const disabled = disabledProp || fieldDisabled
   const { id, "aria-labelledby": labelId, "aria-describedby": hintId } = control
   const invalid = Boolean(ariaInvalid ?? control["aria-invalid"])
@@ -914,7 +976,7 @@ function EditorRoot({
         {toolbar === "fixed" ? (
           <Toolbar
             ref={toolbarRef}
-            aria-label="Formatting"
+            aria-label={labels.formatting}
             className="w-full flex-wrap"
             onKeyDown={onToolbarKeyDown}
           >
@@ -941,7 +1003,7 @@ function EditorRoot({
               key={attached ? "attached" : "detached"}
               ref={toolbarRef}
               variant="floating"
-              aria-label="Formatting"
+              aria-label={labels.formatting}
               className="max-w-full flex-wrap"
               onKeyDown={onToolbarKeyDown}
             >

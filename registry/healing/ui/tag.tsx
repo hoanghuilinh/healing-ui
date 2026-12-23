@@ -3,10 +3,15 @@
 import * as React from "react"
 import { CircleWarningIcon, XmarkIcon } from "@healing-icons/react"
 
+import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 
 // Figma: Tag 3307:417515 (size, icon, action, invalid, state), .Tag close X, .Tag count, Tag group 18599:28802.
 // Bảng ánh xạ: docs/mapping/tag.md. Tag là giá trị đã nhập hoặc đã áp, gỡ được; khác Badge (chỉ đọc) và Chip (bật tắt).
+
+const LABELS = {
+  remove: (name?: string) => (name ? `Remove ${name}` : "Remove"),
+}
 
 type TagSize = "sm" | "md" | "lg"
 
@@ -62,6 +67,7 @@ function Tag({
   className,
   ...props
 }: TagProps) {
+  const labels = useLabels("tag", LABELS)
   const s = SIZE[size]
   const text = typeof children === "string" ? children : undefined
   const hasAction = onRemove != null || count != null
@@ -129,7 +135,7 @@ function Tag({
           ref={removeRef}
           type="button"
           data-slot="tag-remove"
-          aria-label={removeLabel ?? (text ? `Remove ${text}` : "Remove")}
+          aria-label={removeLabel ?? labels.remove(text)}
           disabled={disabled}
           onClick={onRemove}
           onKeyDown={(e) => {

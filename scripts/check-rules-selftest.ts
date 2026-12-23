@@ -57,6 +57,24 @@ const CASES: Case[] = [
     expect: ['registry.json button  [registry-deps]  thiếu "dependencies": _selftest-pkg'],
   },
   {
+    name: "registry-deps: file import mục khác chưa khai báo trong registryDependencies",
+    file: "registry/healing/ui/dot.tsx",
+    prepend: 'import "@/registry/healing/ui/kbd"\n',
+    expect: ['registry.json dot  [registry-deps]  thiếu "registryDependencies": kbd'],
+  },
+  {
+    name: "labels: chữ tiếng Việt trong component",
+    file: "registry/healing/ui/dot.tsx",
+    prepend: 'export const _selftest = "Đang tải"\n',
+    expect: ['registry/healing/ui/dot.tsx:1  [labels]  chữ tiếng Việt trong component: "Đang tải"'],
+  },
+  {
+    name: "labels: nhóm chữ sai tên file, bộ chữ thiếu khoá",
+    file: "registry/healing/ui/dot.tsx",
+    prepend: 'const LABELS = { _selftest: "x" }\nexport const _t = () => useLabels("dots", LABELS)\n',
+    expect: ['nhóm chữ "dots" phải trùng tên file: "dot"', "labels-vi.ts  [labels]  thiếu dot._selftest", "labels-ja.ts  [labels]  thiếu dot._selftest"],
+  },
+  {
     name: "registry-names: hai block có file trùng tên khác nội dung",
     file: "registry/healing/blocks/features-36/components/credit-card.tsx",
     prepend: "// _selftest\n",

@@ -110,7 +110,7 @@ type PopoverCloseProps = PopoverPrimitive.Close.Props & {
  * Đóng khung. Không có children và không có render: CloseButton 3xs (24 px, style base) như Figma.
  * Có render (ví dụ Button Cancel ở chân): đóng bằng nút đó.
  */
-function PopoverClose({ className, children, render, accessibleLabel = "Close", ...props }: PopoverCloseProps) {
+function PopoverClose({ className, children, render, accessibleLabel, ...props }: PopoverCloseProps) {
   if (children != null || render != null) {
     return <PopoverPrimitive.Close data-slot="popover-close" className={className} render={render} {...props}>{children}</PopoverPrimitive.Close>
   }

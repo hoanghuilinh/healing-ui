@@ -4,6 +4,7 @@ import * as React from "react"
 import { Popover as PopoverPrimitive } from "@base-ui/react/popover"
 import { ChevronDownIcon, CircleWarningIcon, ClockIcon } from "@healing-icons/react"
 
+import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 import { selectTriggerVariants } from "@/registry/healing/ui/select"
 
@@ -24,6 +25,7 @@ type TimePickerLabels = {
   period: string
   am: string
   pm: string
+  placeholder: string
 }
 
 const DEFAULT_LABELS: TimePickerLabels = {
@@ -33,6 +35,7 @@ const DEFAULT_LABELS: TimePickerLabels = {
   period: "Period",
   am: "AM",
   pm: "PM",
+  placeholder: "Select time",
 }
 
 type TimePickerProps = {
@@ -188,7 +191,7 @@ function TimePicker({
   format = "12h",
   minuteStep = 5,
   size = "md",
-  placeholder = "Select time",
+  placeholder,
   icon,
   invalid = false,
   disabled = false,
@@ -202,7 +205,7 @@ function TimePicker({
   className,
   ...aria
 }: TimePickerProps) {
-  const labels = { ...DEFAULT_LABELS, ...labelsProp }
+  const labels = useLabels("time-picker", DEFAULT_LABELS, labelsProp)
   const baseId = React.useId()
   const [inner, setInner] = React.useState(defaultValue)
   const value = valueProp !== undefined ? valueProp : inner
@@ -288,7 +291,7 @@ function TimePicker({
           data-placeholder={display ? undefined : ""}
           className="min-w-0 flex-1 truncate tabular-nums data-placeholder:text-placeholder"
         >
-          {display || placeholder}
+          {display || (placeholder ?? labels.placeholder)}
         </span>
         <CircleWarningIcon
           aria-hidden

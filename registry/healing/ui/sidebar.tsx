@@ -5,6 +5,7 @@ import { mergeProps } from "@base-ui/react/merge-props"
 import { useRender } from "@base-ui/react/use-render"
 import { LayoutSidebarIcon } from "@healing-icons/react"
 
+import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 import { ButtonUtility, type ButtonUtilityProps } from "@/registry/healing/ui/button-utility"
 import { Drawer, DrawerContent, DrawerTitle } from "@/registry/healing/ui/drawer"
@@ -16,6 +17,13 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/registry/healing/ui/t
 
 const DRAWER_QUERY = { tablet: "(max-width: 767px)", desktop: "(max-width: 1023px)" }
 const SHORTCUT = "b"
+
+const LABELS = {
+  nav: "Main",
+  open: "Open menu",
+  collapse: "Collapse sidebar",
+  expand: "Expand sidebar",
+}
 
 type SidebarState = "expanded" | "collapsed"
 
@@ -38,7 +46,7 @@ const SidebarContext = React.createContext<SidebarContextValue | null>(null)
 /** Trạng thái thanh bên: mở rộng hay thu gọn (desktop), ngăn kéo mở hay đóng (mobile). Dùng trong SidebarProvider. */
 function useSidebar() {
   const ctx = React.useContext(SidebarContext)
-  if (!ctx) throw new Error("useSidebar phải dùng trong SidebarProvider")
+  if (!ctx) throw new Error("useSidebar must be used inside <SidebarProvider>.")
   return ctx
 }
 
@@ -150,7 +158,7 @@ type SidebarProps = React.ComponentProps<"div"> & {
   variant?: SidebarVariant
   /** icon: thu gọn còn rail 68 chỉ có icon (Figma slim) · none: luôn mở rộng. Mặc định icon. */
   collapsible?: SidebarCollapsible
-  /** Tên vùng điều hướng (thẻ nav). Mặc định "Chính". */
+  /** Tên vùng điều hướng (thẻ nav). Mặc định "Main". */
   "aria-label"?: string
 }
 
@@ -162,9 +170,11 @@ function Sidebar({
   collapsible = "icon",
   className,
   children,
-  "aria-label": ariaLabel = "Chính",
+  "aria-label": ariaLabelProp,
   ...props
 }: SidebarProps) {
+  const labels = useLabels("sidebar", LABELS)
+  const ariaLabel = ariaLabelProp ?? labels.nav
   const { state, isMobile, drawerBelow, openMobile, setOpenMobile, sidebarId } = useSidebar()
   const collapsed = collapsible === "icon" && state === "collapsed"
 
@@ -539,15 +549,16 @@ function SidebarMenuSubButton({ className, isActive = false, size = "md", render
 
 type SidebarTriggerProps = Omit<ButtonUtilityProps, "icon" | "accessibleLabel"> & {
   icon?: React.ReactNode
-  /** Tên đọc. Mặc định "Thu gọn thanh bên" hoặc "Mở rộng thanh bên" theo trạng thái; mobile "Mở menu". */
+  /** Tên đọc. Mặc định "Collapse sidebar" hoặc "Expand sidebar" theo trạng thái; mobile "Open menu". */
   accessibleLabel?: string
 }
 
 /** Nút thu gọn, mở rộng (Figma Collapse button 28): aria-expanded, aria-controls trỏ tới nav. Mobile: mở ngăn kéo. */
 function SidebarTrigger({ icon, accessibleLabel, onClick, ...props }: SidebarTriggerProps) {
+  const labels = useLabels("sidebar", LABELS)
   const { toggleSidebar, open, openMobile, isMobile, sidebarId, shortcut } = useSidebar()
   const expanded = isMobile ? openMobile : open
-  const label = accessibleLabel ?? (isMobile ? "Mở menu" : open ? "Thu gọn thanh bên" : "Mở rộng thanh bên")
+  const label = accessibleLabel ?? (isMobile ? labels.open : open ? labels.collapse : labels.expand)
   return (
     <ButtonUtility
       data-slot="sidebar-trigger"

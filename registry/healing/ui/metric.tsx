@@ -9,6 +9,7 @@ import {
   ArrowUpRightIcon,
 } from "@healing-icons/react"
 
+import { LabelText } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 
 // Metric theo Figma Metric 19005:2682 và Metric trend 1563:260319 (docs/mapping/metric.md, Claude tự duyệt
@@ -24,10 +25,10 @@ const DIRECTION: Record<Trend, Direction> = {
   negative: "down",
   neutral: "flat",
 }
-const DIRECTION_WORD: Record<Direction, string> = {
-  up: "Tăng",
-  down: "Giảm",
-  flat: "Không đổi",
+const LABELS: Record<Direction, string> = {
+  up: "Up",
+  down: "Down",
+  flat: "No change",
 }
 
 // Icon theo type và hướng (Figma): arrow mũi tên thẳng, trend mũi tên xu hướng, outline, soft mũi tên chéo, thẳng.
@@ -75,13 +76,13 @@ type MetricTrendProps = Omit<React.ComponentProps<"span">, "children"> & {
   direction?: Direction
   /** arrow (mặc định) · trend · outline (khung viền, chữ xám) · soft (viên thuốc nền nhạt). */
   type?: keyof typeof TREND_ICON
-  /** Câu so sánh, ví dụ "so với tháng trước" (Figma showComparison). */
+  /** Câu so sánh, ví dụ "vs last month" (Figma showComparison). */
   comparison?: React.ReactNode
   /** on-brand: trên nền bg-brand-section. */
   surface?: Surface
 }
 
-/** Chỉ báo tăng, giảm của một số liệu: mũi tên + mức đổi (+ câu so sánh). Đọc "Tăng 12% so với tháng trước". */
+/** Chỉ báo tăng, giảm của một số liệu: mũi tên + mức đổi (+ câu so sánh). Đọc "Up 12% vs last month". */
 function MetricTrend({
   value,
   trend = "positive",
@@ -133,7 +134,11 @@ function MetricTrend({
             !onBrand && (type === "outline" ? TREND_FG[trend] : undefined)
           )}
         />
-        <span className="sr-only">{DIRECTION_WORD[direction]} </span>
+        <span className="sr-only">
+          <LabelText component="metric" name={direction}>
+            {LABELS[direction]}
+          </LabelText>{" "}
+        </span>
         {/* Chữ số thường như Figma (100% rộng 37); tabular làm ô rộng hơn. */}
         <span>{value}</span>
       </span>

@@ -1,6 +1,7 @@
 import * as React from "react"
 import { XmarkIcon } from "@healing-icons/react"
 
+import { LabelText } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 import { Dot } from "@/registry/healing/ui/dot"
 import {
@@ -21,6 +22,10 @@ import {
 // Figma: Badge (1046:3819). Bảng ánh xạ và quyết định: docs/mapping/badge.md.
 // Figma có trục icon (false, dot, x-close, ...); code bỏ trục này: truyền nội dung nào hiện nội dung đó,
 // mỗi lần một thứ (TypeScript chặn truyền hai thứ cùng lúc).
+
+const LABELS = {
+  remove: (name?: string) => (name ? `Remove ${name}` : "Remove"),
+}
 
 type NoExtras = {
   dot?: never
@@ -117,6 +122,10 @@ function Badge({
                 ? "x-close"
                 : "none"
 
+  const text =
+    typeof children === "string" || typeof children === "number"
+      ? String(children)
+      : undefined
   const pill = type === "outline-pill"
   const sizes = BADGE_SIZE[size]
 
@@ -188,15 +197,10 @@ function Badge({
         <button
           type="button"
           data-slot="badge-remove"
-          aria-label={
-            removeLabel ??
-            (typeof children === "string" || typeof children === "number"
-              ? `Remove ${children}`
-              : "Remove")
-          }
+          aria-label={removeLabel}
           onClick={onRemove}
           className={cn(
-            "inline-flex size-4 shrink-0 cursor-pointer items-center justify-center p-xxs outline-none",
+            "relative inline-flex size-4 shrink-0 cursor-pointer items-center justify-center p-xxs outline-none",
             "transition-colors duration-100 focus-visible:shadow-focus-ring motion-reduce:transition-none [&_svg]:size-3",
             pill ? "rounded-full" : "rounded-xxs",
             type === "solid"
@@ -205,6 +209,18 @@ function Badge({
           )}
         >
           <XmarkIcon aria-hidden="true" />
+          {/* Tên là chữ ẩn chứ không phải aria-label: Badge chạy ở Server Component, LabelText đổi chữ ở client. */}
+          {removeLabel === undefined && (
+            <span className="sr-only">
+              <LabelText
+                component="badge"
+                name="remove"
+                args={text ? [text] : []}
+              >
+                {LABELS.remove(text)}
+              </LabelText>
+            </span>
+          )}
         </button>
       ) : null}
     </span>

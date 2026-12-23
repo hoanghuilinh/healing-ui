@@ -17,7 +17,7 @@ import {
 } from "@/registry/healing/ui/cartesian-frame"
 import {
   chartSigned,
-  chartText,
+  useChartText,
   niceAxis,
   type ChartConfig,
   type ChartTooltipRow,
@@ -109,7 +109,7 @@ function CandlestickChart(props: CandlestickChartProps) {
     showLegend = true,
     ...rest
   } = props
-  const text = chartText(rest)
+  const text = useChartText(rest)
   const { label, valueFormatter = text.number, xAxisLabel } = rest
   const names = text.labels
   const config: ChartConfig = {
@@ -153,6 +153,7 @@ function CandlestickChart(props: CandlestickChartProps) {
       : []
   const layers = cartesianLayers({
     chart,
+    text,
     ticks: niceAxis(
       [
         ...data.flatMap((candle) => [candle.low, candle.high]),

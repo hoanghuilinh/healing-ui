@@ -3,6 +3,7 @@
 import * as React from "react"
 import { PlusIcon } from "@healing-icons/react"
 
+import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 import { Avatar, AvatarFallback, AvatarGroupContext } from "@/registry/healing/ui/avatar"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/registry/healing/ui/tooltip"
@@ -12,6 +13,8 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/registry/healing/ui/t
 // là avatar chữ, nút thêm) và compact (khung pill, số đếm là chữ). size đặt theo cỡ Avatar bên trong
 // (sm 24, md 32, lg 40) cho cả hai variant; Figma Avatar group gọi xs, sm, md (FIGMA_FEEDBACK 69).
 // Như shadcn: div role="group" có aria-label, phần con đặt thẳng theo thứ tự (avatar, số đếm, nút thêm).
+
+const LABELS = { add: "Add people" }
 
 type AvatarGroupSize = "sm" | "md" | "lg"
 type AvatarGroupVariant = "default" | "compact"
@@ -116,7 +119,7 @@ const ADD_SIZE: Record<AvatarGroupSize, string> = {
 }
 
 type AvatarGroupAddProps = Omit<React.ComponentProps<"button">, "children"> & {
-  /** Tên của nút (chỉ có icon). Mặc định "Thêm người". */
+  /** Tên của nút (chỉ có icon). Mặc định "Add people". */
   accessibleLabel?: string
   /** Tooltip hiện accessibleLabel khi rê chuột, focus (mặc định true). false: tắt. */
   tooltip?: boolean
@@ -124,17 +127,19 @@ type AvatarGroupAddProps = Omit<React.ComponentProps<"button">, "children"> & {
 
 function AvatarGroupAdd({
   className,
-  accessibleLabel = "Thêm người",
+  accessibleLabel,
   tooltip = true,
   type = "button",
   ...props
 }: AvatarGroupAddProps) {
   const { size } = React.useContext(GroupContext)
+  const labels = useLabels("avatar-group", LABELS)
+  const name = accessibleLabel ?? labels.add
   const button = (
     <button
       data-slot="avatar-group-add"
       type={type}
-      aria-label={accessibleLabel}
+      aria-label={name}
       className={cn(
         "ms-md inline-flex shrink-0 cursor-pointer items-center justify-center rounded-full border border-dashed border-primary bg-primary text-fg-quaternary outline-none transition-colors",
         "hover:bg-primary-hover hover:text-fg-quaternary-hover focus-visible:shadow-focus-ring",
@@ -151,7 +156,7 @@ function AvatarGroupAdd({
   return (
     <Tooltip>
       <TooltipTrigger render={button} />
-      <TooltipContent>{accessibleLabel}</TooltipContent>
+      <TooltipContent>{name}</TooltipContent>
     </Tooltip>
   )
 }

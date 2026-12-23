@@ -3,6 +3,7 @@
 import * as React from "react"
 import { FileIcon, XmarkIcon } from "@healing-icons/react"
 
+import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 import { ButtonUtility } from "@/registry/healing/ui/button-utility"
 import { FileTypeIcon } from "@/registry/healing/ui/file-type-icon"
@@ -11,14 +12,20 @@ import { FileTypeIcon } from "@/registry/healing/ui/file-type-icon"
 // Tệp đã đính kèm trước khi gửi lời nhắc (Prompt input) hoặc trong bong bóng đã gửi (không có nút gỡ).
 // Danh sách tải lên có tiến độ dùng FileUpload (FileUploadItem), không dùng Attachment.
 
+const LABELS = {
+  list: "Attachments",
+  remove: (name: string) => `Remove ${name}`,
+}
+
 type AttachmentsProps = React.ComponentProps<"ul"> & {
   /** Tên danh sách. Mặc định "Attachments". */
   "aria-label"?: string
 }
 
 /** Danh sách tệp đính kèm: hàng ngang, xuống dòng khi hết chỗ, khe 8. */
-function Attachments({ className, "aria-label": label = "Attachments", ...props }: AttachmentsProps) {
-  return <ul data-slot="attachments" aria-label={label} className={cn("flex flex-wrap gap-md", className)} {...props} />
+function Attachments({ className, "aria-label": label, ...props }: AttachmentsProps) {
+  const labels = useLabels("attachment", LABELS)
+  return <ul data-slot="attachments" aria-label={label ?? labels.list} className={cn("flex flex-wrap gap-md", className)} {...props} />
 }
 
 type AttachmentProps = Omit<React.ComponentProps<"li">, "children"> & {
@@ -57,7 +64,8 @@ function Attachment({
   className,
   ...props
 }: AttachmentProps) {
-  const label = removeLabel ?? `Remove ${name}`
+  const labels = useLabels("attachment", LABELS)
+  const label = removeLabel ?? labels.remove(name)
   // Liên kết phủ cả thẻ, nút gỡ (nếu có) nằm trên.
   const link = href !== undefined && {
     href,

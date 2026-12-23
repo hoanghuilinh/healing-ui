@@ -4,6 +4,7 @@ import * as React from "react"
 import { Tabs as TabsPrimitive } from "@base-ui/react/tabs"
 import { ChevronLeftIcon, ChevronRightIcon } from "@healing-icons/react"
 
+import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 import { ButtonUtility } from "@/registry/healing/ui/button-utility"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/registry/healing/ui/select"
@@ -102,6 +103,8 @@ const LIST: Record<TabsType, Record<TabsOrientation, string>> = {
   },
 }
 
+const LABELS = { tabs: "Tabs", scrollLeft: "Scroll left", scrollRight: "Scroll right" }
+
 type TabsListProps = Omit<TabsPrimitive.List.Props, "className"> & {
   className?: string
   /**
@@ -129,10 +132,11 @@ function TabsList({
   size = "sm",
   fullWidth,
   scrollButtons,
-  scrollLabels = ["Scroll left", "Scroll right"],
+  scrollLabels,
   children,
   ...props
 }: TabsListProps) {
+  const labels = useLabels("tabs", LABELS)
   const orientation = React.useContext(OrientationCtx)
   const selected = React.useContext(ValueCtx)?.value
   const horizontal = orientation === "horizontal"
@@ -212,7 +216,7 @@ function TabsList({
           hierarchy="tertiary"
           tabIndex={-1}
           icon={dir < 0 ? <ChevronLeftIcon /> : <ChevronRightIcon />}
-          accessibleLabel={dir < 0 ? scrollLabels[0] : scrollLabels[1]}
+          accessibleLabel={dir < 0 ? (scrollLabels?.[0] ?? labels.scrollLeft) : (scrollLabels?.[1] ?? labels.scrollRight)}
           disabled={dir < 0 ? edge.start : edge.end}
           onClick={() => by(dir)}
         />
@@ -243,7 +247,8 @@ type TabsSelectProps = {
  * Figma breakpoint mobile: dưới 768 px hàng tab đổi thành Select. Đặt ngay trong Tabs, cạnh TabsList;
  * từ 768 px ô ẩn, hàng tab hiện. Đổi ô là đổi tab (cùng giá trị với Tabs).
  */
-function TabsSelect({ items, size = "md", className, "aria-label": ariaLabel = "Tabs" }: TabsSelectProps) {
+function TabsSelect({ items, size = "md", className, "aria-label": ariaLabel }: TabsSelectProps) {
+  const labels = useLabels("tabs", LABELS)
   const ctx = React.useContext(ValueCtx)
   const sel = items.map((i) => ({ value: i.value, label: i.label }))
   return (
@@ -254,7 +259,7 @@ function TabsSelect({ items, size = "md", className, "aria-label": ariaLabel = "
         value={(ctx?.value as string | undefined) ?? null}
         onValueChange={(v) => ctx?.select(v)}
       >
-        <SelectTrigger aria-label={ariaLabel}>
+        <SelectTrigger aria-label={ariaLabel ?? labels.tabs}>
           <SelectValue />
         </SelectTrigger>
         <SelectContent>

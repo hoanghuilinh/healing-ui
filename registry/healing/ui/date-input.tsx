@@ -3,6 +3,7 @@
 import * as React from "react"
 import { CalendarIcon } from "@healing-icons/react"
 
+import { useLabels, useLocale } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 import type { DateRange } from "@/registry/healing/ui/calendar"
 import {
@@ -16,6 +17,16 @@ import {
 // Figma vẽ MM / DD / YYYY như ba đoạn, nhưng dòng A11y của set chốt một textbox (input type=text inputmode=numeric)
 // có định dạng gợi ý: code là ô gõ một dòng, tự chèn dấu "/" khi gõ số; đủ 10 ký tự và đúng ngày thì báo giá trị,
 // sai thì aria-invalid. range: hai ô (Start date, End date) trong một khung, nối bằng gạch ngắn như Figma.
+// Thứ tự ngày, tháng, năm theo locale: en-US MM/DD/YYYY (Figma), vi-VN DD/MM/YYYY, ja-JP YYYY/MM/DD.
+
+const LABELS = {
+  start: "Start date",
+  end: "End date",
+  /** Chữ gợi ý của từng phần, ghép theo thứ tự của ngôn ngữ. */
+  day: "DD",
+  month: "MM",
+  year: "YYYY",
+}
 
 type DateInputSize = "xs" | "sm" | "md" | "lg"
 
@@ -23,33 +34,67 @@ function pad(n: number) {
   return String(n).padStart(2, "0")
 }
 
-/** Date -> "MM/DD/YYYY". */
-function formatDateText(d?: Date) {
-  return d
-    ? `${pad(d.getMonth() + 1)}/${pad(d.getDate())}/${d.getFullYear()}`
-    : ""
+type DatePart = "day" | "month" | "year"
+
+/** Thứ tự ngày, tháng, năm và dấu ngăn mà ngôn ngữ đó dùng. */
+function datePattern(locale: string) {
+  const parts = new Intl.DateTimeFormat(locale, {
+    calendar: "gregory",
+    numberingSystem: "latn",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).formatToParts(new Date(2026, 11, 23))
+  const order = parts
+    .map((p) => p.type)
+    .filter((t): t is DatePart => t === "day" || t === "month" || t === "year")
+  const literal = parts.find((p) => p.type === "literal")?.value.trim()
+  return { order, separator: literal ? literal[0] : "/" }
 }
 
-/** "MM/DD/YYYY" -> Date, sai định dạng hoặc ngày không có (02/30) thì null. */
-function parseDateText(s: string): Date | null {
-  const m = /^\s*(\d{1,2})\/(\d{1,2})\/(\d{4})\s*$/.exec(s)
-  if (!m) return null
-  const month = Number(m[1]) - 1
-  const d = new Date(Number(m[3]), month, Number(m[2]))
-  return d.getMonth() === month && d.getDate() === Number(m[2]) ? d : null
+/** Date thành chữ theo locale: "12/23/2026" (en-US), "23/12/2026" (vi-VN), "2026/12/23" (ja-JP). */
+function formatDateText(d?: Date, locale = "en-US") {
+  if (!d) return ""
+  const { order, separator } = datePattern(locale)
+  const text = {
+    day: pad(d.getDate()),
+    month: pad(d.getMonth() + 1),
+    year: String(d.getFullYear()),
+  }
+  return order.map((p) => text[p]).join(separator)
 }
 
-/** Giữ số, tự chèn "/" sau tháng và ngày (gõ 10082026 thành 10/08/2026). */
-function maskDateText(raw: string, prev: string) {
-  // Đang xoá dấu "/" thì để nguyên cho người dùng xoá tiếp.
+/** Chữ theo locale thành Date; sai định dạng hoặc ngày không có (30 tháng 2) thì null. */
+function parseDateText(s: string, locale = "en-US"): Date | null {
+  const found = s.trim().split(/\D+/)
+  if (found.length !== 3) return null
+  const part = Object.fromEntries(
+    datePattern(locale).order.map((p, i) => [p, found[i]])
+  ) as Record<DatePart, string>
+  if (part.year.length !== 4 || part.month.length > 2 || part.day.length > 2)
+    return null
+  const month = Number(part.month) - 1
+  const d = new Date(Number(part.year), month, Number(part.day))
+  return d.getMonth() === month && d.getDate() === Number(part.day) ? d : null
+}
+
+/** Giữ số, tự chèn dấu ngăn khi đủ một phần (gõ 10082026 thành 10/08/2026); gõ 1/ thì thành 01/. */
+function maskDateText(raw: string, prev: string, locale: string) {
+  // Đang xoá dấu ngăn thì để nguyên cho người dùng xoá tiếp.
   if (raw.length < prev.length) return raw
-  const digits = raw.replace(/\D/g, "").slice(0, 8)
-  let out = digits.slice(0, 2)
-  if (digits.length > 2 || (digits.length === 2 && raw.endsWith("/")))
-    out += "/" + digits.slice(2, 4)
-  else if (digits.length === 2) out += "/"
-  if (digits.length > 4) out += "/" + digits.slice(4)
-  else if (digits.length === 4) out += "/"
+  const { order, separator } = datePattern(locale)
+  const typedSeparator = raw.length === prev.length + 1 && /\D$/.test(raw)
+  let rest = raw.replace(/\D/g, "").slice(0, 8)
+  let out = ""
+  for (const [i, p] of order.entries()) {
+    const size = p === "year" ? 4 : 2
+    let part = rest.slice(0, size)
+    rest = rest.slice(size)
+    if (typedSeparator && size === 2 && part.length === 1) part = `0${part}`
+    out += part
+    if (part.length < size || i === order.length - 1) break
+    out += separator
+  }
   return out
 }
 
@@ -61,6 +106,7 @@ type DateTextFieldProps = {
   onCommit: (d: Date | undefined) => void
   onInvalidChange: (invalid: boolean) => void
   invalid: boolean
+  locale: string
   className?: string
 } & Omit<
   React.ComponentProps<typeof InputGroupInput>,
@@ -73,41 +119,47 @@ function DateTextField({
   onCommit,
   onInvalidChange,
   invalid,
+  locale,
   className,
   onBlur,
   ...props
 }: DateTextFieldProps) {
-  const [text, setText] = React.useState(formatDateText(value))
-  const [prev, setPrev] = React.useState(value)
-  if (!sameDay(prev, value)) {
-    setPrev(value)
-    if (!sameDay(parseDateText(text) ?? undefined, value))
-      setText(formatDateText(value))
+  const labels = useLabels("date-input", LABELS)
+  const [text, setText] = React.useState(formatDateText(value, locale))
+  const [prev, setPrev] = React.useState({ value, locale })
+  if (!sameDay(prev.value, value) || prev.locale !== locale) {
+    setPrev({ value, locale })
+    if (
+      prev.locale !== locale ||
+      !sameDay(parseDateText(text, locale) ?? undefined, value)
+    )
+      setText(formatDateText(value, locale))
   }
+  const { order, separator } = datePattern(locale)
   return (
     <InputGroupInput
       type="text"
       inputMode="numeric"
       autoComplete="off"
-      placeholder="MM/DD/YYYY"
+      placeholder={order.map((p) => labels[p]).join(separator)}
       maxLength={10}
       value={text}
       aria-invalid={invalid || undefined}
       onChange={(e) => {
-        const next = maskDateText(e.target.value, text)
+        const next = maskDateText(e.target.value, text, locale)
         setText(next)
         if (next === "") {
           onInvalidChange(false)
           onCommit(undefined)
         } else if (next.length === 10) {
-          const d = parseDateText(next)
+          const d = parseDateText(next, locale)
           onInvalidChange(!d)
           if (d) onCommit(d)
         } else onInvalidChange(false)
       }}
       onBlur={(e) => {
         // Rời ô khi chưa gõ đủ: báo lỗi định dạng.
-        if (text !== "" && !parseDateText(text)) onInvalidChange(true)
+        if (text !== "" && !parseDateText(text, locale)) onInvalidChange(true)
         onBlur?.(e)
       }}
       className={className}
@@ -126,6 +178,8 @@ type DateInputBaseProps = {
   disabled?: boolean
   readOnly?: boolean
   required?: boolean
+  /** Thứ tự ngày, tháng, năm và dấu ngăn: "vi-VN" là DD/MM/YYYY. Mặc định theo LabelsProvider, rồi en-US. */
+  locale?: string
   className?: string
   "aria-describedby"?: string
 }
@@ -156,7 +210,7 @@ type DateInputRangeProps = DateInputBaseProps & {
 
 type DateInputProps = DateInputSingleProps | DateInputRangeProps
 
-/** Ô gõ ngày MM/DD/YYYY, một ngày hoặc khoảng ngày. */
+/** Ô gõ ngày (MM/DD/YYYY, hoặc theo locale), một ngày hoặc khoảng ngày. */
 function DateInput(props: DateInputProps) {
   const {
     size = "xs",
@@ -167,6 +221,8 @@ function DateInput(props: DateInputProps) {
     required,
     className,
   } = props
+  const labels = useLabels("date-input", LABELS)
+  const locale = useLocale(props.locale)
   const range = props.mode === "range"
   const [inner, setInner] = React.useState<Date | DateRange | undefined>(
     props.defaultValue
@@ -186,6 +242,7 @@ function DateInput(props: DateInputProps) {
   // range: ngày cuối trước ngày đầu cũng là lỗi.
   const order = !!(r?.from && r?.to && r.to < r.from)
   const shared = {
+    locale,
     disabled,
     readOnly,
     required,
@@ -212,7 +269,7 @@ function DateInput(props: DateInputProps) {
           <DateTextField
             {...shared}
             aria-label={
-              (props as DateInputRangeProps).startLabel ?? "Start date"
+              (props as DateInputRangeProps).startLabel ?? labels.start
             }
             value={r?.from}
             invalid={!!invalidProp || badStart || order}
@@ -225,7 +282,7 @@ function DateInput(props: DateInputProps) {
           </InputGroupText>
           <DateTextField
             {...shared}
-            aria-label={(props as DateInputRangeProps).endLabel ?? "End date"}
+            aria-label={(props as DateInputRangeProps).endLabel ?? labels.end}
             value={r?.to}
             invalid={!!invalidProp || badEnd || order}
             onInvalidChange={setBadEnd}

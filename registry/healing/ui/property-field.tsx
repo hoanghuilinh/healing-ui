@@ -3,16 +3,19 @@
 import * as React from "react"
 import { ChevronDownIcon } from "@healing-icons/react"
 
+import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 
 // Figma Property field (18561:8443) và .Property value (18561:8442), bảng ánh xạ docs/mapping/property-field.md.
 // Một dòng thuộc tính của bản ghi: cột nhãn 128 (icon 20, nhãn, nút thêm), ô giá trị bấm để sửa tại chỗ.
 
+const LABELS = { empty: "Empty" }
+
 const PropertyFieldContext = React.createContext<{ label: React.ReactNode; labelId: string } | null>(null)
 
 function usePropertyField() {
   const ctx = React.useContext(PropertyFieldContext)
-  if (!ctx) throw new Error("PropertyFieldValue, PropertyFieldInput phải nằm trong PropertyField.")
+  if (!ctx) throw new Error("PropertyFieldValue and PropertyFieldInput must be used inside <PropertyField>.")
   return ctx
 }
 
@@ -70,7 +73,8 @@ type PropertyFieldValueProps = Omit<React.ComponentProps<"button">, "type"> & {
  * Ô giá trị là nút mở picker: đặt làm render của MenuTrigger, PopoverTrigger.
  * Tên nút gồm nhãn và giá trị (ví dụ "Status In progress"); trống đọc chữ placeholder.
  */
-function PropertyFieldValue({ type = "text", placeholder = "Empty", className, children, ...props }: PropertyFieldValueProps) {
+function PropertyFieldValue({ type = "text", placeholder, className, children, ...props }: PropertyFieldValueProps) {
+  const labels = useLabels("property-field", LABELS)
   const { label } = usePropertyField()
   const empty = children == null || children === "" || (Array.isArray(children) && children.length === 0)
   return (
@@ -85,7 +89,7 @@ function PropertyFieldValue({ type = "text", placeholder = "Empty", className, c
       {/* Không dùng aria-labelledby: chữ tắt trong avatar là trang trí nên sẽ bị báo thiếu trong tên nút (WCAG 2.5.3). */}
       <span className="sr-only">{label} </span>
       <span className={cn("flex min-w-0 flex-1 flex-wrap items-center gap-xs", empty && "text-placeholder")}>
-        {empty ? placeholder : children}
+        {empty ? (placeholder ?? labels.empty) : children}
       </span>
       {type === "select" && (
         <ChevronDownIcon
@@ -98,13 +102,14 @@ function PropertyFieldValue({ type = "text", placeholder = "Empty", className, c
 }
 
 /** Ô giá trị gõ chữ tại chỗ (type text, date dạng chữ): trông như PropertyFieldValue, focus bằng chuột cũng hiện viền. */
-function PropertyFieldInput({ className, placeholder = "Empty", ...props }: React.ComponentProps<"input">) {
+function PropertyFieldInput({ className, placeholder, ...props }: React.ComponentProps<"input">) {
+  const labels = useLabels("property-field", LABELS)
   const { labelId } = usePropertyField()
   return (
     <input
       data-slot="property-field-input"
       aria-labelledby={labelId}
-      placeholder={placeholder}
+      placeholder={placeholder ?? labels.empty}
       autoComplete="off"
       className={cn(
         VALUE_CLASS,

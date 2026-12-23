@@ -29,7 +29,7 @@ const Ctx = React.createContext<GroupCtx | null>(null)
 
 function useGroup() {
   const ctx = React.useContext(Ctx)
-  if (!ctx) throw new Error("ResizablePanel, ResizableHandle phải nằm trong ResizablePanelGroup")
+  if (!ctx) throw new Error("ResizablePanel and ResizableHandle must be used inside <ResizablePanelGroup>.")
   return ctx
 }
 

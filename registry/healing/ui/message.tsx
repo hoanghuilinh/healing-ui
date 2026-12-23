@@ -9,6 +9,7 @@ import {
 } from "@healing-icons/react"
 import { MediaPauseIcon, MediaPlayIcon } from "@healing-icons/react/fill"
 
+import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 
 // Figma: Message 1242:996 (type 9 × sent 2 × actionsPanel 2), .Message action panel, .Message action button, .Message status icon.
@@ -25,22 +26,20 @@ type MessageType =
   | "link-minimal"
   | "link-preview"
 
-const STATUS: Record<
-  MessageStatus,
-  { icon: React.ReactNode; label: string; color: string }
-> = {
-  unread: { icon: <CheckIcon />, label: "Đã gửi", color: "text-fg-quaternary" },
-  read: {
-    icon: <CheckDoubleIcon />,
-    label: "Đã xem",
-    color: "text-fg-brand-secondary",
-  },
-  failed: {
-    icon: <CircleWarningIcon />,
-    label: "Gửi lỗi",
-    color: "text-fg-error-primary",
-  },
+const LABELS = {
+  unread: "Sent",
+  read: "Read",
+  failed: "Not delivered",
+  typing: "Typing",
+  playVoice: "Play voice message",
 }
+
+const STATUS: Record<MessageStatus, { icon: React.ReactNode; color: string }> =
+  {
+    unread: { icon: <CheckIcon />, color: "text-fg-quaternary" },
+    read: { icon: <CheckDoubleIcon />, color: "text-fg-brand-secondary" },
+    failed: { icon: <CircleWarningIcon />, color: "text-fg-error-primary" },
+  }
 
 type MessageProps = Omit<React.ComponentProps<"article">, "children"> & {
   /** Tin mình gửi: không avatar, khung nền bg-primary, góc trên phải vuông. */
@@ -86,6 +85,7 @@ function Message({
   children,
   ...props
 }: MessageProps) {
+  const labels = useLabels("message", LABELS)
   const nameId = React.useId()
   const st = sent && status ? STATUS[status] : null
   return (
@@ -122,7 +122,7 @@ function Message({
               {st ? (
                 <span
                   role="img"
-                  aria-label={st.label}
+                  aria-label={status ? labels[status] : undefined}
                   className={cn("flex [&_svg]:size-4", st.color)}
                 >
                   {st.icon}
@@ -136,7 +136,7 @@ function Message({
             <div
               data-slot="message-body"
               role="status"
-              aria-label="Đang soạn tin"
+              aria-label={labels.typing}
               className="flex items-center gap-xs rounded-md rounded-tl-none bg-secondary p-lg inset-ring inset-ring-(--color-border-secondary)"
             >
               {[
@@ -319,7 +319,7 @@ type MessageAudioProps = Omit<React.ComponentProps<"div">, "children"> & {
   playing?: boolean
   /** Bấm nút phát, tạm dừng. */
   onPlayingChange?: (playing: boolean) => void
-  /** Tên nút, mặc định "Phát tin thoại". */
+  /** Tên nút, mặc định "Play voice message". */
   playLabel?: string
 }
 
@@ -328,10 +328,11 @@ function MessageAudio({
   duration,
   playing = false,
   onPlayingChange,
-  playLabel = "Phát tin thoại",
+  playLabel,
   className,
   ...props
 }: MessageAudioProps) {
+  const labels = useLabels("message", LABELS)
   return (
     <div
       data-slot="message-audio"
@@ -340,7 +341,7 @@ function MessageAudio({
     >
       <button
         type="button"
-        aria-label={playLabel}
+        aria-label={playLabel ?? labels.playVoice}
         aria-pressed={playing}
         onClick={() => onPlayingChange?.(!playing)}
         className="inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-fg-brand-primary-alt text-fg-white outline-none focus-visible:shadow-focus-ring [&_svg]:size-4"

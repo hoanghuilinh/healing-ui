@@ -3,6 +3,7 @@
 import * as React from "react"
 import { flushSync } from "react-dom"
 
+import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 import { Button, type ButtonProps } from "@/registry/healing/ui/button"
 import { Checkbox } from "@/registry/healing/ui/checkbox"
@@ -15,6 +16,16 @@ import { RadioGroup, RadioGroupItem } from "@/registry/healing/ui/radio-group"
 
 // Không có hình Figma (docs/mapping/questionnaire.md). Phần con như shadcn Questionnaire, dựng bằng Choice card, Radio group,
 // Checkbox group sẵn có nên không cần gói @shadcn/react.
+
+const LABELS = {
+  progress: (current: number, count: number) =>
+    `Question ${current} of ${count}`,
+  required: "Answer this question to continue.",
+  previous: "Previous",
+  skip: "Skip",
+  next: "Next",
+  submit: "Submit",
+}
 
 type QuestionnaireQuestion = {
   name: string
@@ -54,7 +65,7 @@ const ItemContext = React.createContext<{
 
 function useRequired<T>(context: React.Context<T | null>, part: string): T {
   const value = React.useContext(context)
-  if (!value) throw new Error(`${part} phải nằm đúng chỗ trong Questionnaire`)
+  if (!value) throw new Error(`${part} must be used inside <Questionnaire>.`)
   return value
 }
 
@@ -231,10 +242,11 @@ type QuestionnaireProgressProps = Omit<
 
 /** Đang ở câu thứ mấy. */
 function QuestionnaireProgress({
-  formatLabel = (current, count) => `Question ${current} of ${count}`,
+  formatLabel,
   className,
   ...props
 }: QuestionnaireProgressProps) {
+  const labels = useLabels("questionnaire", LABELS)
   const { index, items } = useRequired(RootContext, "QuestionnaireProgress")
   return (
     <p
@@ -245,7 +257,7 @@ function QuestionnaireProgress({
       )}
       {...props}
     >
-      {formatLabel(index + 1, items.length)}
+      {(formatLabel ?? labels.progress)(index + 1, items.length)}
     </p>
   )
 }
@@ -452,9 +464,10 @@ function QuestionnaireInput({ label, ...props }: QuestionnaireInputProps) {
 /** Lỗi khi câu bắt buộc chưa trả lời. */
 function QuestionnaireError({
   className,
-  children = "Answer this question to continue.",
+  children,
   ...props
 }: React.ComponentProps<"p">) {
+  const labels = useLabels("questionnaire", LABELS)
   const { invalid } = useRequired(RootContext, "QuestionnaireError")
   const { errorId } = useRequired(ItemContext, "QuestionnaireError")
   if (!invalid) return null
@@ -466,7 +479,7 @@ function QuestionnaireError({
       className={cn("text-sm text-error-primary", className)}
       {...props}
     >
-      {children}
+      {children ?? labels.required}
     </p>
   )
 }
@@ -497,11 +510,8 @@ type ActionProps = {
 }
 
 /** Về câu trước; ẩn ở câu đầu. */
-function QuestionnairePrevious({
-  children = "Previous",
-  className,
-  ...props
-}: ActionProps) {
+function QuestionnairePrevious({ children, className, ...props }: ActionProps) {
+  const labels = useLabels("questionnaire", LABELS)
   const { index, go } = useRequired(RootContext, "QuestionnairePrevious")
   if (index === 0) return null
   return (
@@ -513,17 +523,14 @@ function QuestionnairePrevious({
       type="button"
       onClick={() => go(index - 1)}
     >
-      {children}
+      {children ?? labels.previous}
     </Button>
   )
 }
 
 /** Bỏ qua câu này; chỉ hiện ở câu không bắt buộc. */
-function QuestionnaireSkip({
-  children = "Skip",
-  className,
-  ...props
-}: ActionProps) {
+function QuestionnaireSkip({ children, className, ...props }: ActionProps) {
+  const labels = useLabels("questionnaire", LABELS)
   const { items, index, skip } = useRequired(RootContext, "QuestionnaireSkip")
   if (items[index].required) return null
   return (
@@ -535,17 +542,14 @@ function QuestionnaireSkip({
       type="button"
       onClick={skip}
     >
-      {children}
+      {children ?? labels.skip}
     </Button>
   )
 }
 
 /** Sang câu sau; ẩn ở câu cuối. */
-function QuestionnaireNext({
-  children = "Next",
-  className,
-  ...props
-}: ActionProps) {
+function QuestionnaireNext({ children, className, ...props }: ActionProps) {
+  const labels = useLabels("questionnaire", LABELS)
   const { items, index } = useRequired(RootContext, "QuestionnaireNext")
   if (index === items.length - 1) return null
   return (
@@ -555,17 +559,14 @@ function QuestionnaireNext({
       {...props}
       type="submit"
     >
-      {children}
+      {children ?? labels.next}
     </Button>
   )
 }
 
 /** Gửi; chỉ hiện ở câu cuối. */
-function QuestionnaireSubmit({
-  children = "Submit",
-  className,
-  ...props
-}: ActionProps) {
+function QuestionnaireSubmit({ children, className, ...props }: ActionProps) {
+  const labels = useLabels("questionnaire", LABELS)
   const { items, index } = useRequired(RootContext, "QuestionnaireSubmit")
   if (index !== items.length - 1) return null
   return (
@@ -575,7 +576,7 @@ function QuestionnaireSubmit({
       {...props}
       type="submit"
     >
-      {children}
+      {children ?? labels.submit}
     </Button>
   )
 }

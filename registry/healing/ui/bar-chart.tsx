@@ -36,7 +36,7 @@ import {
 import { ChartTooltip, ChartTooltipContent } from "@/registry/healing/ui/chart"
 import {
   chartColor,
-  chartText,
+  useChartText,
   niceAxis,
 } from "@/registry/healing/ui/chart-base"
 
@@ -167,7 +167,7 @@ function BarChart(props: BarChartProps) {
     pattern = false,
     ...chart
   } = props
-  const text = chartText(chart)
+  const text = useChartText(chart)
   const {
     data,
     index,
@@ -198,6 +198,7 @@ function BarChart(props: BarChartProps) {
       ])
   const layers = cartesianLayers({
     chart,
+    text,
     ticks,
     swatch,
     bars: true,

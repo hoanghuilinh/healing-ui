@@ -26,7 +26,8 @@ const ChartContext = React.createContext<{ config: ChartConfig } | null>(null)
 
 function useChart() {
   const context = React.useContext(ChartContext)
-  if (!context) throw new Error("useChart phải nằm trong <ChartContainer>")
+  if (!context)
+    throw new Error("useChart must be used inside <ChartContainer>.")
   return context
 }
 

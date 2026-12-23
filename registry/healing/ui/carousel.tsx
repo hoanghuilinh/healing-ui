@@ -10,6 +10,7 @@ import {
   MediaPlayIcon,
 } from "@healing-icons/react"
 
+import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 
 // Carousel theo Figma Carousel 17010:24574, Carousel image 1253:237, Pagination dot group 1111:38
@@ -38,7 +39,7 @@ type CarouselLabels = {
   pause: string
 }
 
-const DEFAULT_LABELS: CarouselLabels = {
+const LABELS: CarouselLabels = {
   previous: "Previous slide",
   next: "Next slide",
   slide: (current, total) => `${current} of ${total}`,
@@ -74,7 +75,7 @@ const CarouselContext = React.createContext<CarouselContextValue | null>(null)
 
 function useCarousel() {
   const ctx = React.useContext(CarouselContext)
-  if (!ctx) throw new Error("useCarousel phải nằm trong <Carousel>")
+  if (!ctx) throw new Error("useCarousel must be used inside <Carousel>.")
   return ctx
 }
 
@@ -132,7 +133,7 @@ function Carousel({
   ...props
 }: CarouselProps) {
   const vertical = orientation === "vertical"
-  const labels = React.useMemo(() => ({ ...DEFAULT_LABELS, ...labelsProp }), [labelsProp])
+  const labels = useLabels("carousel", LABELS, labelsProp)
   const viewportRef = React.useRef<HTMLDivElement>(null)
   const [state, setState] = React.useState({ selected: 0, count: 0, atStart: true, atEnd: true })
   const [announce, setAnnounce] = React.useState("")

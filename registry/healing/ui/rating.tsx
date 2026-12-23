@@ -13,6 +13,7 @@ import {
 } from "@healing-icons/react"
 import { cva } from "class-variance-authority"
 
+import { useLabels, useLocale } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 import { RIM, RIM_GRADIENT } from "@/registry/healing/ui/button-variants"
 
@@ -21,6 +22,18 @@ import { RIM, RIM_GRADIENT } from "@/registry/healing/ui/button-variants"
 // dùng chấm (Base UI RadioGroup: role radiogroup, mỗi sao là radio, mũi tên đổi giá trị). Rating field
 // là Field + RatingInput (ví dụ trong docs). RatingScale (Figma Rating scale 17170:1086, .Rating scale item
 // 17169:1026): thang chọn một mức (NPS 0 đến 10, Likert, mặt cảm xúc), cũng là Base UI RadioGroup.
+
+const LABELS = {
+  rated: (value: string, max: number) => `Rated ${value} out of ${max}`,
+  reviews: (count: number, text: string) => `${text} ${count === 1 ? "review" : "reviews"}`,
+  star: (value: number) => `${value} ${value === 1 ? "star" : "stars"}`,
+  /** Chữ của 5 mặt cảm xúc, từ tệ tới tốt. */
+  terrible: "Terrible",
+  bad: "Bad",
+  okay: "Okay",
+  good: "Good",
+  amazing: "Amazing",
+}
 
 type Size = "sm" | "md" | "lg"
 
@@ -36,7 +49,7 @@ const STROKE = "[&_path]:[stroke-width:1] [&_path]:[vector-effect:non-scaling-st
 const EMPTY = cn("text-(--color-bg-quaternary)", STROKE)
 const TONE = { default: "text-fg-rating", neutral: "text-fg-primary" } as const
 
-function formatValue(value: number, locale = "vi-VN") {
+function formatValue(value: number, locale: string) {
   return new Intl.NumberFormat(locale, { maximumFractionDigits: 1, minimumFractionDigits: Number.isInteger(value) ? 0 : 1 }).format(value)
 }
 
@@ -55,9 +68,9 @@ type RatingProps = Omit<React.ComponentProps<"div">, "children"> & {
   showValue?: boolean
   /** Số lượt đánh giá; có thì hiện "(128)" màu text-tertiary. */
   count?: number
-  /** Định dạng số (Intl.NumberFormat). Mặc định vi-VN (cố định để server và trình duyệt khớp). */
+  /** Định dạng số (Intl.NumberFormat). Mặc định theo LabelsProvider, không có thì "en-US". */
   locale?: string
-  /** Câu đọc thay cho mặc định "Được đánh giá 4,5 trên 5, 128 lượt". */
+  /** Câu đọc thay cho mặc định "Rated 4.5 out of 5, 128 reviews". */
   label?: string
 }
 
@@ -70,15 +83,18 @@ function Rating({
   tone = "default",
   showValue = true,
   count,
-  locale,
+  locale: localeProp,
   label,
   className,
   ...props
 }: RatingProps) {
+  const labels = useLabels("rating", LABELS)
+  const locale = useLocale(localeProp)
   const v = Math.min(Math.max(value, 0), max)
   const text = formatValue(v, locale)
-  const countText = count === undefined ? undefined : new Intl.NumberFormat(locale ?? "vi-VN").format(count)
-  const name = label ?? `Được đánh giá ${text} trên ${max}${countText ? `, ${countText} lượt` : ""}`
+  const countText = count === undefined ? undefined : new Intl.NumberFormat(locale).format(count)
+  const rated = labels.rated(text, max)
+  const name = label ?? (count === undefined || countText === undefined ? rated : `${rated}, ${labels.reviews(count, countText)}`)
   const star = (cls: string, key?: number) => <StarIcon key={key} aria-hidden className={cn("shrink-0", STAR[size], cls)} />
 
   return (
@@ -144,7 +160,7 @@ type RatingInputProps = Omit<RadioGroupPrimitive.Props, "className" | "value" | 
   size?: Size
   /** Lỗi: sao rỗng viền border-error, aria-invalid. */
   invalid?: boolean
-  /** Tên từng sao. Mặc định "1 sao"… */
+  /** Tên từng sao. Mặc định "1 star", "2 stars"… */
   getItemLabel?: (value: number) => string
 }
 
@@ -158,10 +174,11 @@ function RatingInput({
   invalid,
   disabled,
   readOnly,
-  getItemLabel = (n) => `${n} sao`,
+  getItemLabel,
   className,
   ...props
 }: RatingInputProps) {
+  const labels = useLabels("rating", LABELS)
   const [inner, setInner] = React.useState(defaultValue)
   const current = value ?? inner
   const [hover, setHover] = React.useState<number | null>(null)
@@ -191,7 +208,7 @@ function RatingInput({
           <RadioPrimitive.Root
             key={n}
             value={String(n)}
-            aria-label={getItemLabel(n)}
+            aria-label={(getItemLabel ?? labels.star)(n)}
             aria-invalid={invalid || undefined}
             onMouseEnter={interactive ? () => setHover(n) : undefined}
             className={cn(
@@ -233,14 +250,21 @@ type ScaleOption = {
   caption?: string
 }
 
+type FaceLabels = Pick<typeof LABELS, "terrible" | "bad" | "okay" | "good" | "amazing">
+
 /** 5 mặt cảm xúc từ @healing-icons (Figma type emoji), giá trị 1 đến 5. */
-const FACE_OPTIONS: ScaleOption[] = [
-  { value: "1", label: <FaceAngryIcon />, caption: "Rất tệ" },
-  { value: "2", label: <FaceDisappointedIcon />, caption: "Tệ" },
-  { value: "3", label: <FaceNeutralIcon />, caption: "Bình thường" },
-  { value: "4", label: <FaceSmileIcon />, caption: "Tốt" },
-  { value: "5", label: <FaceGrinIcon />, caption: "Tuyệt vời" },
-]
+function faceOptions(labels: FaceLabels): ScaleOption[] {
+  return [
+    { value: "1", label: <FaceAngryIcon />, caption: labels.terrible },
+    { value: "2", label: <FaceDisappointedIcon />, caption: labels.bad },
+    { value: "3", label: <FaceNeutralIcon />, caption: labels.okay },
+    { value: "4", label: <FaceSmileIcon />, caption: labels.good },
+    { value: "5", label: <FaceGrinIcon />, caption: labels.amazing },
+  ]
+}
+
+/** Năm mặt cảm xúc với chữ tiếng Anh. options="faces" (hoặc truyền đúng hằng này) thì chữ theo LabelsProvider. */
+const FACE_OPTIONS: ScaleOption[] = faceOptions(LABELS)
 
 /** Thang số liên tiếp, ví dụ numberOptions(0, 10) cho NPS. */
 function numberOptions(from: number, to: number): ScaleOption[] {
@@ -272,20 +296,23 @@ function RatingScale({
   className,
   ...props
 }: RatingScaleProps) {
+  const labels = useLabels("rating", LABELS)
   const s = SCALE[size]
   const id = React.useId()
-  const options = Array.isArray(optionsProp)
-    ? optionsProp
-    : optionsProp === "faces"
-      ? FACE_OPTIONS
-      : numberOptions(optionsProp.from, optionsProp.to)
+  const faces = optionsProp === "faces" || optionsProp === FACE_OPTIONS
+  const options =
+    optionsProp === "faces" || optionsProp === FACE_OPTIONS
+      ? faceOptions(labels)
+      : Array.isArray(optionsProp)
+        ? optionsProp
+        : numberOptions(optionsProp.from, optionsProp.to)
   const hasLabels = labelStart !== undefined || labelEnd !== undefined
   return (
     <div data-slot="rating-scale" className={cn("inline-flex max-w-full flex-col", s.gap, className)}>
       <RadioGroupPrimitive
         aria-describedby={hasLabels ? `${id}-labels` : undefined}
         aria-invalid={invalid || undefined}
-        className={cn("flex flex-wrap", optionsProp === "faces" ? "gap-md" : "gap-xs")}
+        className={cn("flex flex-wrap", faces ? "gap-md" : "gap-xs")}
         {...props}
       >
         {options.map((o) => (

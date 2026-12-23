@@ -3,6 +3,7 @@
 import * as React from "react"
 import { OTPField as OTPFieldPrimitive } from "@base-ui/react/otp-field"
 
+import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 
 // Input OTP theo Figma Verification code input 1106:66757 và .Mega input field base 1106:66560
@@ -10,6 +11,10 @@ import { cn } from "@/registry/healing/lib/utils"
 // theo nhãn, mỗi ô một ký tự, gõ tự sang ô kế, Backspace lùi, dán cả mã tự chia ô, autocomplete one-time-code.
 // Tên phần con như shadcn (InputOTP, InputOTPGroup, InputOTPSlot, InputOTPSeparator); không truyền children thì
 // tự vẽ đủ ô theo length, length 6 có gạch giữa hai nhóm 3 như Figma.
+
+const LABELS = {
+  slot: (n: number, total: number) => `Character ${n} of ${total}`,
+}
 
 type InputOTPSize = "sm" | "md" | "lg"
 
@@ -23,7 +28,7 @@ const InputOTPContext = React.createContext<InputOTPContextValue>({
   size: "md",
   length: 6,
   invalid: false,
-  slotLabel: (n, total) => `Character ${n} of ${total}`,
+  slotLabel: LABELS.slot,
 })
 
 // Ô vuông 46, 80, 96; bo 10, 12, 12; chữ Display sm, lg, xl Medium; khe 8, 12, 12.
@@ -51,10 +56,12 @@ function InputOTP({
   size = "md",
   length,
   invalid,
-  slotLabel = (n, total) => `Character ${n} of ${total}`,
+  slotLabel: slotLabelProp,
   children,
   ...props
 }: InputOTPProps) {
+  const labels = useLabels("input-otp", LABELS)
+  const slotLabel = slotLabelProp ?? labels.slot
   const value = React.useMemo(() => ({ size, length, invalid: !!invalid, slotLabel }), [size, length, invalid, slotLabel])
   const auto =
     children === undefined ? (

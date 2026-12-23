@@ -4,6 +4,7 @@ import * as React from "react"
 import { Input as InputPrimitive } from "@base-ui/react/input"
 import { CircleWarningIcon } from "@healing-icons/react"
 
+import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 import { Tag, type TagSize } from "@/registry/healing/ui/tag"
 
@@ -13,6 +14,14 @@ import { Tag, type TagSize } from "@/registry/healing/ui/tag"
 // báo bằng aria-live. Chọn từ danh sách cố định thì dùng Combobox multiple.
 // layout multi-line (thêm 17/12/2026): ô cao tối thiểu 112, 128 (size sm, md), đệm 12, thẻ chảy từ trên xuống,
 // trailing ở góc trên phải, kéo giãn theo chiều dọc (góc kéo của trình duyệt); bộ đếm đặt bằng FieldDescription aside.
+
+const LABELS = {
+  list: "Added tags",
+  remove: (tag: string) => `Remove ${tag}`,
+  removeInvalid: (tag: string) => `Remove ${tag}, invalid value`,
+  added: (tag: string) => `${tag} added`,
+  removed: (tag: string) => `${tag} removed`,
+}
 
 type Size = "xs" | "sm" | "md" | "lg"
 
@@ -59,7 +68,7 @@ type TagInputProps = Omit<InputPrimitive.Props, "className" | "size" | "value" |
   invalid?: boolean
   /** Phần cuối ô (Figma trailing): Inline select quyền, Button utility. */
   trailing?: React.ReactNode
-  /** Câu báo cho trình đọc. Mặc định "Đã thêm X", "Đã xoá X". */
+  /** Câu báo cho trình đọc. Mặc định "X added", "X removed". */
   announce?: { added: (tag: string) => string; removed: (tag: string) => string }
 }
 
@@ -78,13 +87,15 @@ function TagInput({
   disabled,
   trailing,
   placeholder,
-  announce = { added: (t) => `Đã thêm ${t}`, removed: (t) => `Đã xoá ${t}` },
+  announce: announceProp,
   className,
   onKeyDown,
   onPaste,
   onBlur,
   ...props
 }: TagInputProps) {
+  const labels = useLabels("tag-input", LABELS)
+  const announce = announceProp ?? labels
   const [inner, setInner] = React.useState(defaultValue)
   const tags = value ?? inner
   const [text, setText] = React.useState("")
@@ -162,7 +173,7 @@ function TagInput({
     <ul
       ref={listRef}
       data-slot="tag-input-list"
-      aria-label="Các giá trị đã nhập"
+      aria-label={labels.list}
       className={cn("contents", variant === "outer" && cn("flex flex-wrap", multi ? "gap-sm" : b.outerGap))}
       onKeyDown={handleListKeyDown}
     >
@@ -172,7 +183,7 @@ function TagInput({
             size={b.tag}
             invalid={validate ? !validate(t) : false}
             disabled={disabled}
-            removeLabel={validate && !validate(t) ? `Xoá ${t}, giá trị không hợp lệ` : `Xoá ${t}`}
+            removeLabel={validate && !validate(t) ? labels.removeInvalid(t) : labels.remove(t)}
             onRemove={() => {
               remove(i)
               inputRef.current?.focus()

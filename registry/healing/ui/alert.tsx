@@ -10,6 +10,7 @@ import {
   TriangleWarningIcon as TriangleWarningFillIcon,
 } from "@healing-icons/react/fill"
 
+import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 import { CloseButton } from "@/registry/healing/ui/close-button"
 import { FeaturedIcon, type FeaturedIconColor } from "@/registry/healing/ui/featured-icon"
@@ -19,6 +20,8 @@ import { FeaturedIcon, type FeaturedIconColor } from "@/registry/healing/ui/feat
 // full-width: dải sát mép, không bo, nội dung giữa rộng tối đa 1280, padding 12 / 20; tiêu đề và mô tả cùng dòng.
 // Figma: full-width stroke icon cách chữ 16 (lighter 8).
 // stroke: nền bg-primary_alt, viền border-primary, shadow-xs, Featured icon outline md; lighter: nền nhạt theo intent, icon fill 20.
+
+const LABELS = { close: "Close alert" }
 
 type AlertIntent = "neutral" | "information" | "error" | "warning" | "success"
 type AlertVariant = "stroke" | "lighter" | "light" | "filled" | "dark"
@@ -138,12 +141,14 @@ function Alert({
   size = "md",
   icon,
   onClose,
-  closeLabel = "Close alert",
+  closeLabel: closeLabelProp,
   role,
   className,
   children,
   ...props
 }: AlertProps) {
+  const labels = useLabels("alert", LABELS)
+  const closeLabel = closeLabelProp ?? labels.close
   const t = INTENT[intent]
   if (layout === "banner") {
     const b = BANNER[variant][intent]

@@ -19,7 +19,7 @@ import {
 } from "@/registry/healing/ui/cartesian-frame"
 import {
   chartSigned,
-  chartText,
+  useChartText,
   niceAxis,
   type ChartConfig,
   type ChartTooltipRow,
@@ -167,7 +167,7 @@ function WaterfallChart(props: WaterfallChartProps) {
     showLegend = true,
     ...rest
   } = props
-  const text = chartText(rest)
+  const text = useChartText(rest)
   const { label, valueFormatter = text.number, xAxisLabel } = rest
   const names = text.labels
   const [good, bad] = [
@@ -222,6 +222,7 @@ function WaterfallChart(props: WaterfallChartProps) {
       : []
   const layers = cartesianLayers({
     chart,
+    text,
     ticks,
     swatch,
     bars: true,

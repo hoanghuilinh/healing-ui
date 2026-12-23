@@ -3,6 +3,7 @@
 import * as React from "react"
 import { Slider as SliderPrimitive } from "@base-ui/react/slider"
 
+import { useLocale } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 
 // Figma: Slider (1086:534), núm .Control handle (3287:442783). Bảng ánh xạ: docs/mapping/slider.md.
@@ -86,12 +87,15 @@ function Slider({
   value,
   defaultValue,
   format,
-  locale,
+  locale: localeProp,
   className,
   "aria-label": ariaLabel,
   "aria-labelledby": ariaLabelledBy,
   ...props
 }: SliderProps) {
+  // Không truyền thì theo LabelsProvider: để trống, server và trình duyệt viết số mỗi nơi một kiểu.
+  const sharedLocale = useLocale()
+  const locale = localeProp ?? sharedLocale
   const s = SIZE[size]
   const t = TONE[tone]
   const initial = value ?? defaultValue ?? 0

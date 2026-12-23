@@ -3,6 +3,7 @@
 import * as React from "react"
 import { ArrowDownIcon } from "@healing-icons/react"
 
+import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 import { IconButton } from "@/registry/healing/ui/icon-button"
 
@@ -15,6 +16,12 @@ import { IconButton } from "@/registry/healing/ui/icon-button"
 // - MessageScrollerButton: về cuối (hoặc đầu), ẩn khi đã ở đó;
 // - useMessageScroller: scrollToEnd, scrollToStart, scrollToItem(messageId).
 // Chưa làm: giữ chỗ khi chèn tin cũ lên đầu (trình duyệt đã có overflow-anchor), theo dõi tin đã xem.
+
+const LABELS = {
+  viewport: "Conversation",
+  toEnd: "Scroll to end",
+  toStart: "Scroll to start",
+}
 
 const EDGE = 2
 
@@ -40,7 +47,8 @@ const ApiCtx = React.createContext<ScrollerApi | null>(null)
 
 function useRequired<T>(ctx: React.Context<T | null>, part: string): T {
   const v = React.useContext(ctx)
-  if (!v) throw new Error(`${part} phải nằm trong MessageScrollerProvider`)
+  if (!v)
+    throw new Error(`${part} must be used inside <MessageScrollerProvider>.`)
   return v
 }
 
@@ -243,9 +251,10 @@ function MessageScrollerViewport({
   onTouchMove,
   onKeyDown,
   onPointerDown,
-  "aria-label": ariaLabel = "Conversation",
+  "aria-label": ariaLabel,
   ...props
 }: MessageScrollerViewportProps) {
+  const labels = useLabels("message-scroller", LABELS)
   const { setViewport } = useRequired(ElementCtx, "MessageScrollerViewport")
   const api = useRequired(ApiCtx, "MessageScrollerViewport")
   const userIntent = () => requestAnimationFrame(() => api.release())
@@ -254,7 +263,7 @@ function MessageScrollerViewport({
       ref={setViewport}
       data-slot="message-scroller-viewport"
       role="region"
-      aria-label={ariaLabel}
+      aria-label={ariaLabel ?? labels.viewport}
       tabIndex={0}
       className={cn(
         "size-full min-h-0 min-w-0 [scrollbar-gutter:stable] overflow-y-auto overscroll-contain rounded-[inherit] outline-none",
@@ -365,6 +374,7 @@ function MessageScrollerButton({
   accessibleLabel,
   className,
 }: MessageScrollerButtonProps) {
+  const labels = useLabels("message-scroller", LABELS)
   const { atEnd, atStart } = useRequired(StateCtx, "MessageScrollerButton")
   const api = useRequired(ApiCtx, "MessageScrollerButton")
   const active = direction === "end" ? !atEnd : !atStart
@@ -378,8 +388,7 @@ function MessageScrollerButton({
         />
       }
       accessibleLabel={
-        accessibleLabel ??
-        (direction === "end" ? "Scroll to end" : "Scroll to start")
+        accessibleLabel ?? (direction === "end" ? labels.toEnd : labels.toStart)
       }
       data-slot="message-scroller-button"
       data-direction={direction}

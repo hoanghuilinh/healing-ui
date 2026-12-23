@@ -14,6 +14,7 @@ import {
 } from "@healing-icons/react/fill"
 import { ClosedCaptionsIcon as ClosedCaptionsOutlineIcon } from "@healing-icons/react"
 
+import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 import { Slider } from "@/registry/healing/ui/slider"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/registry/healing/ui/tooltip"
@@ -126,7 +127,7 @@ function VideoPlayer({
   muted: mutedProp,
   ...props
 }: VideoPlayerProps) {
-  const labels = { ...LABELS, ...labelsProp }
+  const labels = useLabels("video-player", LABELS, labelsProp)
   const rootRef = React.useRef<HTMLDivElement>(null)
   const videoRef = React.useRef<HTMLVideoElement>(null)
   const [playing, setPlaying] = React.useState(false)

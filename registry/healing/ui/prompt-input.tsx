@@ -4,6 +4,7 @@ import * as React from "react"
 import { ArrowUpIcon, MediaStopIcon as MediaStopOutlineIcon, MicrophoneIcon, PaperclipIcon } from "@healing-icons/react"
 import { MediaStopIcon } from "@healing-icons/react/fill"
 
+import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 import { IconButton, type IconButtonProps } from "@/registry/healing/ui/icon-button"
 
@@ -25,11 +26,22 @@ type PromptInputContextValue = {
   formRef: React.RefObject<HTMLFormElement | null>
 }
 
+const LABELS = {
+  listening: "Listening…",
+  placeholder: "Ask anything…",
+  message: "Message",
+  attach: "Attach file",
+  voice: "Voice input",
+  stopVoice: "Stop voice input",
+  send: "Send message",
+  stop: "Stop generating",
+}
+
 const PromptInputContext = React.createContext<PromptInputContextValue | null>(null)
 
 function usePromptInput() {
   const ctx = React.useContext(PromptInputContext)
-  if (!ctx) throw new Error("PromptInput*: đặt bên trong <PromptInput>")
+  if (!ctx) throw new Error("PromptInput parts must be used inside <PromptInput>.")
   return ctx
 }
 
@@ -91,13 +103,15 @@ function PromptInput({
   clearOnSubmit = true,
   disabled = false,
   listening = false,
-  statusText = "Listening…",
+  statusText: statusTextProp,
   hint,
   className,
   fieldClassName,
   children,
   ...props
 }: PromptInputProps) {
+  const labels = useLabels("prompt-input", LABELS)
+  const statusText = statusTextProp ?? labels.listening
   const [inner, setInner] = React.useState(defaultValue)
   const value = valueProp ?? inner
   const formRef = React.useRef<HTMLFormElement>(null)
@@ -161,14 +175,15 @@ function PromptInput({
 type PromptInputTextareaProps = Omit<React.ComponentProps<"textarea">, "value" | "defaultValue">
 
 /** Vùng chữ tự giãn: Enter gửi, Shift+Enter xuống dòng. stacked tối thiểu 2 dòng, inline 1 dòng. */
-function PromptInputTextarea({ className, placeholder = "Ask anything…", onKeyDown, onChange, ...props }: PromptInputTextareaProps) {
+function PromptInputTextarea({ className, placeholder, onKeyDown, onChange, ...props }: PromptInputTextareaProps) {
+  const labels = useLabels("prompt-input", LABELS)
   const { layout, size, value, setValue, disabled, listening, statusText, formRef } = usePromptInput()
   return (
     <textarea
       data-slot="prompt-input-textarea"
-      aria-label={props["aria-labelledby"] ? undefined : (props["aria-label"] ?? "Message")}
+      aria-label={props["aria-labelledby"] ? undefined : (props["aria-label"] ?? labels.message)}
       rows={layout === "stacked" ? 2 : 1}
-      placeholder={listening ? statusText : placeholder}
+      placeholder={listening ? statusText : (placeholder ?? labels.placeholder)}
       value={listening ? "" : value}
       readOnly={listening}
       disabled={disabled}
@@ -240,8 +255,9 @@ type PromptInputAttachButtonProps = Omit<PromptInputButtonProps, "icon" | "acces
 }
 
 /** Nút đính kèm mặc định của slot tools (paperclip, "Attach file"). */
-function PromptInputAttachButton({ accessibleLabel = "Attach file", ...props }: PromptInputAttachButtonProps) {
-  return <PromptInputButton icon={<PaperclipIcon />} accessibleLabel={accessibleLabel} {...props} />
+function PromptInputAttachButton({ accessibleLabel, ...props }: PromptInputAttachButtonProps) {
+  const labels = useLabels("prompt-input", LABELS)
+  return <PromptInputButton icon={<PaperclipIcon />} accessibleLabel={accessibleLabel ?? labels.attach} {...props} />
 }
 
 type PromptInputDictationProps = Omit<PromptInputButtonProps, "icon" | "accessibleLabel" | "hierarchy"> & {
@@ -250,12 +266,13 @@ type PromptInputDictationProps = Omit<PromptInputButtonProps, "icon" | "accessib
 }
 
 /** Nút giọng nói (Figma Dictate): khi PromptInput listening thì thành nút dừng secondary. */
-function PromptInputDictation({ accessibleLabel = "Voice input", stopLabel = "Stop voice input", ...props }: PromptInputDictationProps) {
+function PromptInputDictation({ accessibleLabel, stopLabel, ...props }: PromptInputDictationProps) {
+  const labels = useLabels("prompt-input", LABELS)
   const { listening } = usePromptInput()
   return listening ? (
-    <PromptInputButton hierarchy="secondary" icon={<MediaStopIcon />} accessibleLabel={stopLabel} {...props} />
+    <PromptInputButton hierarchy="secondary" icon={<MediaStopIcon />} accessibleLabel={stopLabel ?? labels.stopVoice} {...props} />
   ) : (
-    <PromptInputButton icon={<MicrophoneIcon />} accessibleLabel={accessibleLabel} {...props} />
+    <PromptInputButton icon={<MicrophoneIcon />} accessibleLabel={accessibleLabel ?? labels.voice} {...props} />
   )
 }
 
@@ -271,11 +288,12 @@ type PromptInputSubmitProps = Omit<PromptInputButtonProps, "icon" | "accessibleL
 function PromptInputSubmit({
   status = "ready",
   onStop,
-  accessibleLabel = "Send message",
-  stopLabel = "Stop generating",
+  accessibleLabel,
+  stopLabel,
   disabled,
   ...props
 }: PromptInputSubmitProps) {
+  const labels = useLabels("prompt-input", LABELS)
   const { value, listening } = usePromptInput()
   if (status === "streaming") {
     return (
@@ -283,7 +301,7 @@ function PromptInputSubmit({
         hierarchy="primary"
         type="button"
         icon={<MediaStopOutlineIcon />}
-        accessibleLabel={stopLabel}
+        accessibleLabel={stopLabel ?? labels.stop}
         onClick={onStop}
         disabled={disabled}
         {...props}
@@ -295,7 +313,7 @@ function PromptInputSubmit({
       hierarchy="primary"
       type="submit"
       icon={<ArrowUpIcon />}
-      accessibleLabel={accessibleLabel}
+      accessibleLabel={accessibleLabel ?? labels.send}
       disabled={disabled || listening || !value.trim()}
       {...props}
     />

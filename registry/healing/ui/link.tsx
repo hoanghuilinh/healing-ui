@@ -5,11 +5,14 @@ import { useRender } from "@base-ui/react/use-render"
 import { mergeProps } from "@base-ui/react/merge-props"
 import { cva, type VariantProps } from "class-variance-authority"
 
+import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 
 // Link theo Figma Link 15668:268 (docs/mapping/link.md, Claude tự duyệt theo CLAUDE.md A13 ngày 16/12/2026).
 // Luôn gạch chân (không dựa vào màu). Có href là thẻ a; không có href là button type="button" giữ hình Link
 // (Figma isButton). render để dùng với Next Link.
+
+const LABELS = { newTab: "(opens in a new tab)" }
 
 const linkVariants = cva(
   [
@@ -70,7 +73,7 @@ function Link({
   iconLeading,
   iconTrailing,
   disabled,
-  newTabLabel = "(opens in a new tab)",
+  newTabLabel: newTabLabelProp,
   href,
   target,
   rel,
@@ -78,6 +81,8 @@ function Link({
   children,
   ...props
 }: LinkProps) {
+  const labels = useLabels("link", LABELS)
+  const newTabLabel = newTabLabelProp ?? labels.newTab
   const isAnchor = href != null || render != null
   const newTab = target === "_blank"
   const own: Record<string, unknown> = {

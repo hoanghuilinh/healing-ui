@@ -7,9 +7,12 @@ import {
   ChevronExpandYIcon,
 } from "@healing-icons/react"
 
+import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 import { CheckboxSizeContext } from "@/registry/healing/ui/checkbox"
 import { RadioSizeContext } from "@/registry/healing/ui/radio-group"
+
+const LABELS = { table: "Table" }
 
 type TableSize = "xs" | "sm" | "md"
 type TableRowStyle = "divider" | "striped"
@@ -53,6 +56,7 @@ function Table({
   containerClassName,
   ...props
 }: TableProps) {
+  const labels = useLabels("table", LABELS)
   const label = props["aria-label"]
   return (
     <TableContext.Provider value={{ size }}>
@@ -74,7 +78,7 @@ function Table({
             className="w-full overflow-x-auto rounded-[inherit] outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--color-focus-ring)"
             tabIndex={0}
             role="region"
-            aria-label={label ?? "Bảng"}
+            aria-label={label ?? labels.table}
           >
             <table
               data-slot="table"

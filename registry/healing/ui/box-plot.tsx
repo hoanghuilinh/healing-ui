@@ -19,7 +19,7 @@ import {
 } from "@/registry/healing/ui/cartesian-frame"
 import {
   chartColor,
-  chartText,
+  useChartText,
   niceAxis,
   type ChartTooltipRow,
 } from "@/registry/healing/ui/chart-base"
@@ -169,7 +169,7 @@ type BoxPlotProps = Omit<
 /** Biểu đồ hộp: so phân phối giữa các nhóm bằng trung vị, tứ phân vị, râu và điểm ngoại lai. */
 function BoxPlot(props: BoxPlotProps) {
   const { data, index, config, label, xAxisLabel, highlight } = props
-  const text = chartText(props)
+  const text = useChartText(props)
   const { valueFormatter = text.number } = props
   const names = text.labels
   const series = useSeries(config)
@@ -238,6 +238,7 @@ function BoxPlot(props: BoxPlotProps) {
   const chart: CartesianChartProps = { ...props, data: plotted, index: "name" }
   const layers = cartesianLayers({
     chart,
+    text,
     ticks: niceAxis(
       plotted.flatMap((row) => row.range ?? []),
       { zero: false }

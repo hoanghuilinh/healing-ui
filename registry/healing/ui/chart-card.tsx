@@ -14,7 +14,7 @@ import { Badge } from "@/registry/healing/ui/badge"
 import { Button } from "@/registry/healing/ui/button"
 import { Card, CardDescription, CardTitle } from "@/registry/healing/ui/card"
 import {
-  chartText,
+  useChartText,
   type ChartTextProps,
 } from "@/registry/healing/ui/chart-base"
 import {
@@ -111,7 +111,7 @@ function ChartCard({
 }: ChartCardProps) {
   const id = React.useId()
   const contentRef = React.useRef<HTMLDivElement>(null)
-  const names = chartText({ labels }).labels
+  const names = useChartText({ labels }).labels
   const good = delta?.positive ?? delta?.direction === "up"
   const DeltaIcon = delta?.direction === "down" ? ArrowDownIcon : ArrowUpIcon
   const info =

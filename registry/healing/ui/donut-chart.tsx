@@ -14,7 +14,7 @@ import {
   type ChartConfig,
 } from "@/registry/healing/ui/chart"
 import {
-  chartText,
+  useChartText,
   type ChartTextProps,
 } from "@/registry/healing/ui/chart-base"
 
@@ -83,7 +83,7 @@ function DonutChart({
   className,
   ...props
 }: DonutChartProps) {
-  const text = chartText({ locale, labels })
+  const text = useChartText({ locale, labels })
   const names = text.labels
   const format = valueFormatter ?? text.number
   const total = data.reduce((sum, item) => sum + item.value, 0)

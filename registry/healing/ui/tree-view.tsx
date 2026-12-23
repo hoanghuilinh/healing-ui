@@ -30,7 +30,7 @@ const LevelCtx = React.createContext(1)
 
 function useTree() {
   const ctx = React.useContext(TreeCtx)
-  if (!ctx) throw new Error("TreeViewItem phải nằm trong TreeView")
+  if (!ctx) throw new Error("TreeViewItem must be used inside <TreeView>.")
   return ctx
 }
 

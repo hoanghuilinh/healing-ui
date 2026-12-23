@@ -2,6 +2,7 @@
 
 import * as React from "react"
 
+import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 import { ButtonRoot, type ButtonRootProps } from "@/registry/healing/ui/button-root"
 import { SpinnerGraphic } from "@/registry/healing/ui/spinner"
@@ -11,6 +12,8 @@ import {
   type ButtonVariantProps,
   type TactileTone,
 } from "@/registry/healing/ui/button-variants"
+
+const LABELS = { loading: "Loading..." }
 
 type ButtonSize = NonNullable<ButtonVariantProps["size"]>
 type ButtonHierarchy = NonNullable<ButtonVariantProps["hierarchy"]>
@@ -48,7 +51,7 @@ function Button({
   iconLeading,
   iconTrailing,
   loading = false,
-  loadingLabel = "Loading...",
+  loadingLabel,
   showLoadingText = true,
   disabled,
   focusableWhenDisabled,
@@ -57,6 +60,7 @@ function Button({
   "aria-labelledby": ariaLabelledBy,
   ...props
 }: ButtonProps) {
+  const labels = useLabels("button", LABELS)
   const labelId = React.useId()
 
   return (
@@ -79,7 +83,7 @@ function Button({
             id={labelId}
             className={cn("px-xxs", !showLoadingText && "sr-only")}
           >
-            {loadingLabel}
+            {loadingLabel ?? labels.loading}
           </span>
         </>
       ) : (

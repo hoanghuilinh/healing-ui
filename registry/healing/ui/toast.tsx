@@ -11,6 +11,7 @@ import {
 import { CircleCheckIcon, CircleInfoIcon, CircleWarningIcon, CloudUploadIcon, CubeIcon, XmarkIcon } from "@healing-icons/react"
 import { Toaster as Sonner, toast as sonnerToast, type ExternalToast, type ToasterProps as SonnerProps } from "sonner"
 
+import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 import { CloseButton } from "@/registry/healing/ui/close-button"
 import { FeaturedIcon } from "@/registry/healing/ui/featured-icon"
@@ -128,6 +129,8 @@ function ActionLink({ action, size, onDark, soft }: { action: ToastAction; size:
   )
 }
 
+const LABELS = { close: "Close notification", progress: "Progress", region: "Notifications" }
+
 /** Hình một toast theo Figma. Gọi bằng toast(); dùng trực tiếp chỉ khi cần vẽ tĩnh (tài liệu, ảnh mẫu). */
 function ToastView({
   title,
@@ -139,10 +142,11 @@ function ToastView({
   action,
   secondaryAction,
   onClose,
-  closeLabel = "Close notification",
+  closeLabel,
   className,
   ...props
 }: ToastViewProps) {
+  const labels = useLabels("toast", LABELS)
   const l = look(intent, variant)
   const s = SIZE[size]
   const iconNode = icon === false ? null : (icon ?? ICON[intent])
@@ -150,7 +154,7 @@ function ToastView({
     <CloseButton
       size="3xs"
       variant={l.onDark ? "dark-background" : "base"}
-      accessibleLabel={closeLabel}
+      accessibleLabel={closeLabel ?? labels.close}
       onClick={onClose}
       // Nền nhạt (light): Figma đổi icon X sang fg-primary cho rõ trên nền màu.
       className={cn("shrink-0", variant === "light" && "text-fg-primary hover:text-fg-primary active:text-fg-primary")}
@@ -312,15 +316,16 @@ function NotificationView({
   avatar,
   time,
   progress,
-  progressLabel = "Tiến độ",
+  progressLabel,
   progressText,
   action,
   secondaryAction,
   onClose,
-  closeLabel = "Close notification",
+  closeLabel,
   className,
   ...props
 }: NotificationViewProps) {
+  const labels = useLabels("toast", LABELS)
   const hasProgress = progress != null
   const iconIntent: NotificationIntent | undefined = intent ?? (hasProgress && !avatar ? "gray" : undefined)
   const outline = iconIntent != null && iconIntent !== "gray" && !avatar
@@ -356,7 +361,7 @@ function NotificationView({
         </div>
         {hasProgress ? (
           <div data-slot="notification-progress" className="flex flex-col gap-md">
-            <Progress value={progress} size="md" aria-label={progressLabel} />
+            <Progress value={progress} size="md" aria-label={progressLabel ?? labels.progress} />
             <span aria-hidden className="self-end text-sm font-medium text-secondary tabular-nums">
               {progressText ?? `${Math.round(progress)}%`}
             </span>
@@ -445,7 +450,8 @@ const SNACKBAR_BUTTON =
  * Hình Snackbar theo Figma (Material 3, bản mobile của Toast): rộng 361, cao tối thiểu 48 (hai dòng 68), nền bg-inverse-solid,
  * bo 4, shadow-lg, đệm trái 16, phải 4. Gọi bằng toast.snackbar(); dùng trực tiếp khi cần vẽ tĩnh.
  */
-function SnackbarView({ message, action, onClose, closeLabel = "Close notification", className, ...props }: SnackbarViewProps) {
+function SnackbarView({ message, action, onClose, closeLabel, className, ...props }: SnackbarViewProps) {
+  const labels = useLabels("toast", LABELS)
   return (
     <div
       data-slot="snackbar"
@@ -470,7 +476,7 @@ function SnackbarView({ message, action, onClose, closeLabel = "Close notificati
         )
       ) : null}
       {onClose ? (
-        <button type="button" aria-label={closeLabel} onClick={onClose} className={cn(SNACKBAR_BUTTON, "w-12")}>
+        <button type="button" aria-label={closeLabel ?? labels.close} onClick={onClose} className={cn(SNACKBAR_BUTTON, "w-12")}>
           <XmarkIcon aria-hidden className="size-5" />
         </button>
       ) : null}
@@ -513,12 +519,13 @@ type ToasterProps = Omit<SonnerProps, "toastOptions" | "richColors" | "closeButt
 
 /** Đặt một lần ở layout gốc. Mặc định góc dưới phải, rộng 390, cách nhau 8, tối đa 3 toast hiện cùng lúc. */
 function Toaster({ position = "bottom-right", gap = 8, visibleToasts = 3, style, ...props }: ToasterProps) {
+  const labels = useLabels("toast", LABELS)
   return (
     <Sonner
       position={position}
       gap={gap}
       visibleToasts={visibleToasts}
-      containerAriaLabel="Notifications"
+      containerAriaLabel={labels.region}
       toastOptions={{ unstyled: true, className: "w-full" }}
       style={{ "--width": "390px", ...style } as React.CSSProperties}
       {...props}

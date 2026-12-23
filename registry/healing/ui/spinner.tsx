@@ -1,10 +1,13 @@
 import * as React from "react"
 
+import { LabelText } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 
 // Spinner theo Figma 1192:610 (docs/mapping/spinner.md, Linh duyệt trang so sánh 13/12/2026).
 // Hình vẽ lại đúng hai Ellipse của Figma (rãnh và cung), không lấy từ bộ icon: đây là hình của component.
 // Kích thước, nét: vòng ngoài vừa khít khung (bán kính = (khung - nét) / 2, nét căn giữa như Figma).
+
+const LABELS = { loading: "Loading" }
 
 type SpinnerVariant = "line-simple" | "line-spinner" | "dot-circle"
 type SpinnerSize = "inline" | "sm" | "md" | "lg" | "xl"
@@ -156,7 +159,7 @@ type SpinnerProps = Omit<React.ComponentProps<"span">, "children"> & {
 }
 
 /**
- * Chỉ báo đang tải khi chưa biết thời gian chờ. A11y: role="status"; tên đọc là nhãn hoặc aria-label (mặc định "Loading").
+ * Chỉ báo đang tải khi chưa biết thời gian chờ. A11y: role="status"; tên đọc là nhãn, aria-label, hoặc chữ ẩn "Loading" (đổi ngôn ngữ bằng LabelsProvider).
  * Nút đang xử lý: dùng prop loading của Button, không tự đặt Spinner vào nút.
  */
 function Spinner({
@@ -164,11 +167,11 @@ function Spinner({
   size = "sm",
   children,
   className,
-  "aria-label": ariaLabel = "Loading",
+  "aria-label": ariaLabel,
   ...props
 }: SpinnerProps) {
   const hasLabel = children != null && children !== false && size !== "inline"
-  // role status không lấy tên từ nội dung, nên nối tên vào nhãn hiển thị.
+  // role status không lấy tên từ nội dung, nên nối tên vào nhãn hiển thị hoặc chữ ẩn.
   const labelId = React.useId()
 
   return (
@@ -176,11 +179,10 @@ function Spinner({
       data-slot="spinner"
       role="status"
       aria-label={hasLabel ? undefined : ariaLabel}
-      aria-labelledby={hasLabel ? labelId : undefined}
+      aria-labelledby={hasLabel || ariaLabel == null ? labelId : undefined}
       className={cn(
-        size === "inline"
-          ? "inline-flex align-[-0.125em]"
-          : "inline-flex flex-col items-center",
+        "relative inline-flex",
+        size === "inline" ? "align-[-0.125em]" : "flex-col items-center",
         size !== "inline" && hasLabel && LABEL[size],
         className
       )}
@@ -194,6 +196,13 @@ function Spinner({
           className="max-w-80 text-center font-medium text-secondary"
         >
           {children}
+        </span>
+      )}
+      {!hasLabel && ariaLabel == null && (
+        <span id={labelId} className="sr-only">
+          <LabelText component="spinner" name="loading">
+            {LABELS.loading}
+          </LabelText>
         </span>
       )}
     </span>
