@@ -176,6 +176,7 @@ function RatingInput({
   readOnly,
   getItemLabel,
   className,
+  onMouseLeave,
   ...props
 }: RatingInputProps) {
   const labels = useLabels("rating", LABELS)
@@ -198,7 +199,10 @@ function RatingInput({
       readOnly={readOnly}
       aria-invalid={invalid || undefined}
       className={cn(ratingInputVariants({ size }), className)}
-      onMouseLeave={() => setHover(null)}
+      onMouseLeave={(e) => {
+        onMouseLeave?.(e)
+        setHover(null)
+      }}
       {...props}
     >
       {Array.from({ length: max }, (_, i) => {

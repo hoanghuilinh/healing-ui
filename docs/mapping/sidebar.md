@@ -20,7 +20,7 @@ Claude tự duyệt theo A13 (17/12/2026). Nguồn: Figma Sidebar (18273:24635),
 | Nav item `iconOnly` | tự khi thu gọn: 36 × 36, tooltip bên phải |
 | Nav item `showBadge` | `SidebarMenuBadge` |
 | Nav item `showIconTrailing` (chevron) | icon trong children (ví dụ ChevronDownIcon xoay khi Collapsible mở) |
-| Nav item `showAction`, slot action | `SidebarMenuAction` (3xs 24, cạnh mục; Figma 4xs 20, FB-75) |
+| Nav item `showAction`, slot action | `SidebarMenuAction` (3xs 24, cạnh mục; Figma cũng 24 từ CS-338, FB-75) |
 | Nav item `showDot`, `surface`, `chat` | chưa làm: Dot đặt trong children |
 | Nav sub item `current`, `size`, `showBadge` | `SidebarMenuSubButton isActive`, `size`, badge trong children |
 | Nav section header `label`, `showAction` | `SidebarGroupLabel` children, `action` |
@@ -67,3 +67,8 @@ Style icon-active trong Figma trước đây không đổi gì khi hover; CS-145
 ## Nav item dropdown (17/12/2026)
 
 [Nav item dropdown 1152:90366](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1152-90366) (open, current, state) là một Nav item làm nút mở và danh sách Nav item bên dưới, dùng trong menu mobile của Header navigation (Blocks). Code ghép: `Collapsible` chứa `SidebarMenuButton` làm `CollapsibleTrigger` (aria-expanded, aria-controls có sẵn), `CollapsibleContent` là `SidebarMenu` các `SidebarMenuButton` (như ví dụ nhóm con ở trang Sidebar). Không tách component vì không có hành vi riêng. Figma CS-146.
+
+## Viền focus (23/12/2026)
+
+- Vùng cuộn nới 4 px trên, dưới (vị trí mục không đổi) để vòng của mục đầu, mục cuối không bị cắt.
+- Mục, mục con đang focus nổi lên trên nền của mục kế (trang hiện tại, hover).

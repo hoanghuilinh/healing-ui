@@ -21,3 +21,4 @@ Figma không có hình; kiểm bằng test hành vi (mở ở cuối, đi theo s
 - Neo hàng: hàng mới dùng `content-visibility` nên khung hình đầu chỉ có chiều cao tạm 160 px. Chờ hai khung hình rồi mới đo, và nhắm lại sau khi khoảng đệm đổi; trước đây từ tin thứ ba neo lệch và nút về cuối hiện thừa.
 - Tắt chuyển động (prefers-reduced-motion): mọi lần cuộn đều nhảy thẳng.
 - Viewport, Content, Item nhận `ref` của nơi dùng.
+- Vòng focus của vùng cuộn vẽ phía trong, đè lên tin: khung ngoài cắt phần tràn ra nên trước đây không thấy gì.

@@ -75,6 +75,7 @@ const COLOR_INPUT_PROPS = [
   ["invalid, onValidityChange", "lỗi từ ngoài; báo khi mã gõ sai hoặc đúng lại (rời ô, Enter)", ""],
   ["disabled, readOnly", "tắt; chỉ đọc (không mở picker)", "false"],
   ["pickerLabel, pickerLabels", "tên nút ô màu (\"Open color picker\"), tên các phần trong picker", ""],
+  ["ref", "ô gõ mã màu, để form đưa focus về khi báo lỗi", ""],
 ] as const
 
 const CODE = `import { MagnifierIcon } from "@healing-icons/react"

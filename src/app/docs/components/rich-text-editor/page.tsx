@@ -36,6 +36,7 @@ const PROPS = [
   ["resizable", "kéo giãn chiều cao", "true"],
   ["contentClassName", "lớp khung soạn, thường để đổi chiều cao", ""],
   ["autoFocus", "vào ô soạn khi mở", "false"],
+  ["ref", "ô soạn (contenteditable), để form đưa focus về khi báo lỗi; null tới khi trình soạn chạy xong", ""],
 ] as const
 
 const CODE = `import { Field, FieldDescription, FieldLabel } from "@/components/ui/field"

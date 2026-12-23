@@ -3,7 +3,6 @@
 import * as React from "react"
 import {
   BoltIcon,
-  CheckIcon,
   CircleQuestionIcon,
   Layers2Icon,
   Layers3Icon,
@@ -30,8 +29,8 @@ import {
 // Block pricing-20 (Figma Pricing page header 1393:7528, type large-table-02): Header section canh trái kèm Tabs đổi giá,
 // thanh trượt số người dùng (Slider md, nhãn dưới "12 users"), rồi bảng so sánh 4 cột 310 (khung 1280 lề 20). Đầu cột gói
 // canh giữa: Featured icon md gray modern, tên Text xl Semibold brand, giá Display lg 48/60, ghi chú Text md; một nút xl
-// (đệm 24 24 40, khe 32). Nhóm tính năng cách 40, nhóm đầu không tiêu đề; tiêu đề nhóm có icon tích ở mỗi cột gói (trang
-// trí). Dòng cao 64 xen kẽ nền bg-secondary. Cột gói nổi bật (Business) có viền brand 2, bo 16, bao cả chân (đệm 32 24).
+// (đệm 24 24 40, khe 32). Nhóm tính năng cách 40, nhóm đầu không tiêu đề; tiêu đề nhóm trải cả hàng.
+// Dòng cao 64 xen kẽ nền bg-secondary. Cột gói nổi bật (Business) có viền brand 2, bo 16, bao cả chân (đệm 32 24).
 // Dưới desktop: từng gói xếp dọc canh trái (giá Display lg, mobile 36/44), bảng tràn rộng dòng cao 56, nhóm cách 32, mỗi gói cách 64.
 // Khác Figma mobile: Figma bỏ Tabs ở Header section mobile; code giữ để đổi giá được trên điện thoại.
 
@@ -135,17 +134,6 @@ function Hint({ feature }: { feature: Feature }) {
   )
 }
 
-function GroupMark() {
-  return (
-    <span
-      aria-hidden
-      className="flex size-6 items-center justify-center rounded-full bg-utility-brand-100 text-utility-brand-600"
-    >
-      <CheckIcon className="size-4" />
-    </span>
-  )
-}
-
 function DesktopTable({
   plans,
   groups,
@@ -193,15 +181,11 @@ function DesktopTable({
               <tr>
                 <th
                   scope="rowgroup"
+                  colSpan={cols}
                   className="h-20 px-4xl pt-6xl pb-2xl text-start align-bottom"
                 >
                   <GroupTitle>{group.title}</GroupTitle>
                 </th>
-                {plans.map((plan) => (
-                  <td key={plan.id} className="px-4xl pb-2xl align-bottom">
-                    <GroupMark />
-                  </td>
-                ))}
               </tr>
             ) : null}
             {group.features.map((f, i) => (

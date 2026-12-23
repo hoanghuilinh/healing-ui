@@ -17,9 +17,9 @@ const BASE = [
   "[&>ul]:list-disc [&>ul]:ps-3xl [&>ol]:list-decimal [&>ol]:ps-3xl [&>:is(ul,ol)>li+li]:mt-md [&>:is(ul,ol)_li::marker]:text-tertiary",
   "[&>:is(ul,ol)_:is(ul,ol)]:mt-md [&>:is(ul,ol)_:is(ul,ol)]:ps-3xl [&>:is(ul,ol)_ul]:list-disc [&>:is(ul,ol)_ol]:list-decimal",
   // Liên kết như component Link
-  "[&>:is(p,ul,ol,blockquote,table,figure)_a]:rounded-xs [&>:is(p,ul,ol,blockquote,table,figure)_a]:text-brand-secondary [&>:is(p,ul,ol,blockquote,table,figure)_a]:underline [&>:is(p,ul,ol,blockquote,table,figure)_a]:outline-none [&>:is(p,ul,ol,blockquote,table,figure)_a:hover]:text-brand-secondary-hover [&>:is(p,ul,ol,blockquote,table,figure)_a:focus-visible]:shadow-focus-ring",
+  "[&>:is(p,ul,ol,blockquote,table,figure)_a]:rounded-xs [&>:is(p,ul,ol,blockquote,table,figure)_a]:box-decoration-clone [&>:is(p,ul,ol,blockquote,table,figure)_a]:text-brand-secondary [&>:is(p,ul,ol,blockquote,table,figure)_a]:underline [&>:is(p,ul,ol,blockquote,table,figure)_a]:outline-none [&>:is(p,ul,ol,blockquote,table,figure)_a:hover]:text-brand-secondary-hover [&>:is(p,ul,ol,blockquote,table,figure)_a:focus-visible]:shadow-focus-ring",
   // Trích dẫn (Figma: vạch trái 2, chữ nghiêng Medium)
-  "[&>blockquote]:border-s-2 [&>blockquote]:border-(--color-fg-brand-primary_alt) [&>blockquote]:ps-3xl [&>blockquote]:font-medium [&>blockquote]:text-primary [&>blockquote]:italic [&>blockquote>p+p]:mt-md",
+  "[&>blockquote]:border-s-2 [&>blockquote]:border-(--color-fg-brand-primary-alt) [&>blockquote]:ps-3xl [&>blockquote]:font-medium [&>blockquote]:text-primary [&>blockquote]:italic [&>blockquote>p+p]:mt-md",
   // Mã
   "[&>:is(p,ul,ol,blockquote,table)_code]:rounded-xs [&>:is(p,ul,ol,blockquote,table)_code]:bg-tertiary [&>:is(p,ul,ol,blockquote,table)_code]:px-xs [&>:is(p,ul,ol,blockquote,table)_code]:font-mono [&>:is(p,ul,ol,blockquote,table)_code]:text-[0.875em] [&>:is(p,ul,ol,blockquote,table)_code]:text-secondary",
   "[&>pre]:overflow-x-auto [&>pre]:rounded-xl [&>pre]:bg-secondary [&>pre]:p-2xl [&>pre]:font-mono [&>pre]:text-sm [&>pre]:text-secondary [&>pre]:outline-none [&>pre:focus-visible]:shadow-focus-ring",

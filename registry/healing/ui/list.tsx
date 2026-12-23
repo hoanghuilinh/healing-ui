@@ -185,10 +185,14 @@ function ListItem({
         className: cn(
           "group/list-item flex w-full items-center rounded-md text-left outline-none",
           ROW[size],
-          interactive && "cursor-pointer focus-visible:shadow-focus-ring",
+          // Dòng đang focus nổi lên trên dòng kế: nền của dòng dưới (đang chọn, hover) không che cạnh dưới của viền.
+          interactive && "cursor-pointer focus-visible:relative focus-visible:z-10 focus-visible:shadow-focus-ring",
           interactive && !selected && !disabled && "hover:bg-primary-hover active:bg-(--color-bg-primary-pressed)",
-          // Cell: đang chạm nền bg-primary_pressed (Figma state active), không hover.
-          size === "cell" && interactive && "hover:bg-transparent focus-visible:shadow-none focus-visible:inset-ring-2 focus-visible:inset-ring-(--color-focus-ring)",
+          // Cell: đang chạm nền bg-primary_pressed (Figma state active), không hover. Khung cắt viền ngoài nên vẽ viền trong:
+          // bỏ đường kẻ dưới, bo theo góc khung ở dòng đầu, dòng cuối để vòng khép kín.
+          size === "cell" &&
+            interactive &&
+            "hover:bg-transparent focus-visible:shadow-none focus-visible:inset-ring-2 focus-visible:inset-ring-(--color-focus-ring) focus-visible:after:hidden [li:first-child>&]:focus-visible:rounded-t-xl [li:last-child>&]:focus-visible:rounded-b-xl",
           selected && "bg-(--color-bg-selected)",
           disabled && "pointer-events-none",
           // Dòng vuốt được: nền đặc che các nút phía sau, trượt theo ngón tay, không chặn cuộn dọc.
@@ -272,7 +276,7 @@ function ListSwipeAction({ icon, label, tone = "gray", className, type = "button
       data-slot="list-swipe-action"
       data-tone={tone}
       className={cn(
-        "flex h-full w-18 flex-col items-center justify-center gap-xxs text-xs font-medium outline-none focus-visible:inset-ring-2 focus-visible:inset-ring-(--color-focus-ring-inverse) [&_svg]:size-[18px]",
+        "flex h-full w-18 flex-col items-center justify-center gap-xxs text-xs font-medium outline-none focus-visible:inset-ring-2 focus-visible:inset-ring-current [&_svg]:size-[18px]",
         SWIPE_TONE[tone],
         className,
       )}

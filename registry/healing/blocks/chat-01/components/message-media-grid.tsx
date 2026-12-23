@@ -50,6 +50,19 @@ const FRAME: Record<number, string> = {
   4: "aspect-square grid-cols-2 grid-rows-2",
 }
 
+// Ô nằm ở góc bo theo góc bong bóng, để vòng focus của ô đó không bị cắt mất một mẩu.
+const CORNERS: Record<number, string[]> = {
+  1: ["rounded-[inherit]"],
+  2: ["rounded-s-[inherit]", "rounded-e-[inherit]"],
+  3: ["rounded-s-[inherit]", "rounded-se-[inherit]", "rounded-ee-[inherit]"],
+  4: [
+    "rounded-ss-[inherit]",
+    "rounded-se-[inherit]",
+    "rounded-es-[inherit]",
+    "rounded-ee-[inherit]",
+  ],
+}
+
 type MessageMediaGridProps = {
   items: readonly MediaItem[]
   /** Bấm một ô: mở trình xem ở ảnh đó. */
@@ -66,7 +79,10 @@ export function MessageMediaGrid({ items, onOpen }: MessageMediaGridProps) {
       data-slot="message-media-grid"
       role="group"
       aria-label={`${items.length} ${unit}${items.length === 1 ? "" : "s"}`}
-      className={cn("grid w-60 max-w-full gap-xxs", FRAME[shown.length])}
+      className={cn(
+        "grid w-60 max-w-full gap-xxs rounded-[inherit]",
+        FRAME[shown.length]
+      )}
     >
       {shown.map((item, index) => {
         const more = hidden > 0 && index === shown.length - 1
@@ -85,8 +101,9 @@ export function MessageMediaGrid({ items, onOpen }: MessageMediaGridProps) {
             onClick={() => onOpen(index)}
             className={cn(
               "relative min-h-0 min-w-0 cursor-pointer overflow-hidden outline-none",
-              // Bong bóng cắt góc nên vòng focus vẽ bên trong ô.
-              "after:pointer-events-none after:absolute after:inset-0 focus-visible:after:inset-ring-2 focus-visible:after:inset-ring-(--color-focus-ring)",
+              // Bong bóng cắt góc nên vòng focus vẽ bên trong ô; vòng hai màu (brand rồi nền) để ảnh nào cũng thấy.
+              "after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] focus-visible:after:shadow-[inset_0_0_0_4px_var(--color-bg-primary)] focus-visible:after:inset-ring-2 focus-visible:after:inset-ring-(--color-focus-ring)",
+              CORNERS[shown.length][index],
               more && "[&_svg]:hidden"
             )}
           >

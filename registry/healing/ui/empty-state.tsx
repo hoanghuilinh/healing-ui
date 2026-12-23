@@ -107,7 +107,7 @@ function EmptyStateDescription({ className, ...props }: React.ComponentProps<"p"
     <p
       data-slot="empty-state-description"
       className={cn(
-        "text-pretty text-tertiary [&_a]:underline [&_a]:underline-offset-4 [&_a:hover]:text-secondary",
+        "text-pretty text-tertiary [&_a]:rounded-xs [&_a]:box-decoration-clone [&_a]:underline [&_a]:underline-offset-4 [&_a]:outline-none [&_a:focus-visible]:shadow-focus-ring [&_a:hover]:text-secondary",
         size === "lg" ? "text-md" : "text-sm",
         className
       )}

@@ -28,6 +28,7 @@
 
 ## Khác (có lý do)
 
+- Khung của Figma cắt nội dung; code không cắt, vì cắt thì mất viền focus của mục và số đếm ở góc nút. Mục đầu, mục cuối tự bo theo khung nên nhìn như Figma.
 - Không có ButtonGroupSeparator: Figma vẽ đường chia trong từng mục, thêm Separator sẽ thành hai đường.
 - Chọn một trong nhiều (Day, Week, Month) dùng Segmented control (bảng mapping mục Trùng), không dùng pressed.
 - ButtonGroupItem nhận `render` để làm trigger cho Menu, Popover (nút tách).

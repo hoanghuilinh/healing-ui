@@ -101,7 +101,7 @@ export function FaqSection({
                   </span>
                 </Accordion.Trigger>
               </Accordion.Header>
-              <Accordion.Panel className="h-(--accordion-panel-height) overflow-hidden transition-[height] duration-200 ease-out motion-reduce:transition-none data-ending-style:h-0 data-starting-style:h-0">
+              <Accordion.Panel className="flow-root h-(--accordion-panel-height) transition-[height,clip-path] duration-200 [transition-behavior:normal,allow-discrete] ease-[var(--easing-enter),step-end] motion-reduce:transition-none data-ending-style:h-0 data-ending-style:ease-[var(--easing-enter),step-start] data-ending-style:[clip-path:inset(-4px)] data-starting-style:h-0 data-starting-style:[clip-path:inset(-4px)]">
                 {/* Lùi phải theo icon (24 + 16) như Figma: chữ trả lời không chạy dưới icon. */}
                 <div className="flex flex-col items-start gap-xs pe-6xl pt-xs">
                   <p className={cn("text-md", brand ? "text-tertiary-on-brand" : "text-tertiary")}>{item.answer}</p>

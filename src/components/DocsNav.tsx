@@ -7,7 +7,8 @@ import { usePathname } from "next/navigation"
 import { DOCS_NAV } from "@/lib/site"
 import { cn } from "@/registry/healing/lib/utils"
 
-const ROW = "flex items-center justify-between gap-sm rounded-md px-md py-xs text-sm"
+// Viền focus nằm trong dòng: mục lục là vùng cuộn, viền ngoài sẽ bị cắt ở mép trái.
+const ROW = "flex items-center justify-between gap-sm rounded-md px-md py-xs text-sm focus-visible:-outline-offset-2"
 
 // Sidebar docs: Get Started, Foundations, Components (A-Z từ bảng mapping), Charts, AI Elements.
 // Component chưa có trang: hiện tên mờ kèm nhãn "Coming soon", không phải link (không viết docs tạm, A10).

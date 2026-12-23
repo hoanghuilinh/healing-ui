@@ -48,6 +48,22 @@ test("label: control khoá thì nhãn đổi màu text-disabled", async ({ page 
   expect(off).toBe(disabled)
 })
 
+test("label: bấm nhãn thì Checkbox, Switch đứng cạnh đổi trạng thái và mang tên đó", async ({ page }) => {
+  await page.goto("/docs/components/label")
+  await page.waitForLoadState("networkidle")
+  const option = page.locator('section[aria-labelledby="option"]')
+  const checkbox = option.getByRole("checkbox", { name: "Remember me", exact: true })
+  await option.getByText("Remember me", { exact: true }).click()
+  await expect(checkbox).toBeChecked()
+  const notify = option.getByRole("switch", { name: "Email notifications", exact: true })
+  await option.getByText("Email notifications", { exact: true }).click()
+  await expect(notify).toBeChecked()
+  // Mục khoá: bấm nhãn không đổi gì.
+  const sync = option.getByRole("checkbox", { name: /Sync contacts/ })
+  await option.getByText("Sync contacts").click({ force: true })
+  await expect(sync).not.toBeChecked()
+})
+
 test("label: trong khung data-invalid dấu * đổi sang text-error-primary", async ({ page }) => {
   await page.goto("/docs/components/label")
   await page.waitForLoadState("networkidle")

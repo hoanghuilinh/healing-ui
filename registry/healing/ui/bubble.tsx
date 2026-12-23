@@ -258,7 +258,7 @@ function BubbleReactionPickerItem({ selected = false, accessibleLabel, className
       aria-pressed={selected}
       aria-label={accessibleLabel}
       className={cn(
-        "inline-flex size-10 shrink-0 items-center justify-center rounded-full p-md text-2xl leading-none outline-none [&_svg]:size-6",
+        "inline-flex size-10 shrink-0 items-center justify-center rounded-full p-md text-xl leading-none outline-none [&_svg]:size-6",
         "text-fg-secondary transition-colors duration-100 motion-reduce:transition-none focus-visible:shadow-focus-ring",
         selected ? "bg-brand-primary text-fg-brand-primary" : "hover:bg-primary-hover",
         className

@@ -25,6 +25,7 @@ const SELECT_PROPS = [["placeholder", "chữ khi chưa chọn; đặt trong Sele
 const COLOR_PROPS = [
   ["value, defaultValue, onValueChange", "mã hex 6 số (8 số khi alpha), chữ hoa có dấu thăng", "DEFAULT_COLOR (brand)"],
   ["alpha, swatches, pickerLabels", "truyền xuống Color picker", ""],
+  ["ref", "nút mở Color picker", ""],
 ] as const
 
 const CODE = `import { InlineField, InlineFieldNumber } from "@/components/ui/inline-field"

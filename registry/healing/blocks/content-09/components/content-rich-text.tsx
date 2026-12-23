@@ -99,7 +99,7 @@ function Source({ by }: { by: string }) {
       Image courtesy of {by} via{" "}
       <a
         href="#image-source"
-        className="rounded-xs underline outline-none focus-visible:shadow-focus-ring"
+        className="rounded-xs box-decoration-clone underline outline-none focus-visible:shadow-focus-ring"
       >
         Pexels
       </a>

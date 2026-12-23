@@ -70,12 +70,15 @@ function Table({
             // Viền vẽ ở lớp ::after trên cùng: nền hàng (chọn, sọc, chân bảng) không che viền khung.
             framed &&
               "overflow-hidden rounded-xl bg-primary shadow-xs after:pointer-events-none after:absolute after:inset-0 after:rounded-xl after:inset-ring after:inset-ring-(--color-border-secondary)",
+            // Viền focus của vùng cuộn cũng vẽ ở lớp trên cùng, nếu không viền khung 1 px đè mất nửa ngoài.
+            framed &&
+              "has-[>[data-slot=table-scroll]:focus-visible]:after:inset-ring-2 has-[>[data-slot=table-scroll]:focus-visible]:after:inset-ring-(--color-focus-ring)",
             containerClassName
           )}
         >
           <div
             data-slot="table-scroll"
-            className="w-full overflow-x-auto rounded-[inherit] outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--color-focus-ring)"
+            className="w-full overflow-x-auto rounded-[inherit] outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--color-focus-ring) focus-visible:outline-solid"
             tabIndex={0}
             role="region"
             aria-label={label ?? labels.table}

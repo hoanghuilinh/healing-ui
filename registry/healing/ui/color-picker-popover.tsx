@@ -42,12 +42,14 @@ type ColorPickerPopoverProps = Pick<
   align?: "start" | "center" | "end"
   id?: string
   className?: string
+  /** Nút mở. */
+  ref?: React.Ref<HTMLButtonElement>
 }
 
 const TRIGGER: Record<ColorPickerPopoverTrigger, string> = {
   // Ô màu trần: vòng mở fg-primary 2 cách ô 2 (Figma Color swatch selected), focus vòng focus-ring ngoài cùng.
-  "swatch-sm": "rounded-full data-popup-open:outline-2 data-popup-open:outline-offset-2 data-popup-open:outline-(--color-fg-primary)",
-  "swatch-md": "rounded-full data-popup-open:outline-2 data-popup-open:outline-offset-2 data-popup-open:outline-(--color-fg-primary)",
+  "swatch-sm": "rounded-full data-popup-open:outline-2 data-popup-open:outline-offset-2 data-popup-open:outline-(--color-fg-primary) data-popup-open:outline-solid",
+  "swatch-md": "rounded-full data-popup-open:outline-2 data-popup-open:outline-offset-2 data-popup-open:outline-(--color-fg-primary) data-popup-open:outline-solid",
   // Như Button secondary sm: cao 36, đệm 8 · 12, khe 4, chữ sm Semibold text-secondary, viền trong border-primary.
   button: cn(
     "h-9 gap-xs rounded-md bg-primary py-md pr-xl pl-xl text-sm font-semibold text-secondary shadow-xs-skeuomorphic inset-ring inset-ring-(--color-border-primary)",
@@ -79,6 +81,7 @@ function ColorPickerPopover({
   align,
   id,
   className,
+  ref,
   ...pickerProps
 }: ColorPickerPopoverProps) {
   const label = useLabels("color-picker-popover", LABELS, labelProp === undefined ? undefined : { color: labelProp }).color
@@ -93,6 +96,7 @@ function ColorPickerPopover({
 
   const button = (
     <PopoverPrimitive.Trigger
+      ref={ref}
       id={triggerId}
       data-slot="color-picker-popover-trigger"
       data-trigger={trigger}

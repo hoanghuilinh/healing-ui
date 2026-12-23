@@ -147,10 +147,12 @@ export function SiteHeader({
   align = "start",
   fullWidth = false,
   className,
+  ref,
   ...props
 }: SiteHeaderProps) {
   const [open, setOpen] = React.useState(false)
   const headerRef = React.useRef<HTMLElement>(null)
+  React.useImperativeHandle(ref, () => headerRef.current!, [])
   const menuId = React.useId()
   const buttonRef = React.useRef<HTMLButtonElement>(null)
 

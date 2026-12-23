@@ -73,6 +73,7 @@ function SearchBar({
   onFocus,
   onBlur,
   onKeyDown,
+  ref,
   ...props
 }: SearchBarProps) {
   const labels = useLabels("search-bar", LABELS)
@@ -87,6 +88,7 @@ function SearchBar({
   }
   const rootRef = React.useRef<HTMLDivElement>(null)
   const inputRef = React.useRef<HTMLInputElement>(null)
+  React.useImperativeHandle(ref, () => inputRef.current!, [])
 
   const setValue = (v: string) => {
     if (valueProp === undefined) setInner(v)

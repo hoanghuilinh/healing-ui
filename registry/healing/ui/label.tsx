@@ -10,8 +10,9 @@ import { cn } from "@/registry/healing/lib/utils"
 const labelVariants = cva(
   [
     "inline-flex items-center font-medium",
-    // Khoá: control đứng ngay trước (peer) hoặc Field bị khoá. Figma: chữ text-disabled, không mờ cả khối.
-    "peer-disabled:cursor-not-allowed in-data-disabled:cursor-not-allowed",
+    // Khoá: control đứng trước (Checkbox, Radio, Switch có sẵn class peer; thẻ của trình duyệt thì tự thêm) hoặc Field bị
+    // khoá. Figma: chữ text-disabled, không mờ cả khối.
+    "peer-disabled:cursor-not-allowed peer-data-disabled:cursor-not-allowed in-data-disabled:cursor-not-allowed",
   ],
   {
     variants: {
@@ -22,7 +23,7 @@ const labelVariants = cva(
       },
       surface: {
         default:
-          "text-secondary peer-disabled:text-disabled in-data-disabled:text-disabled",
+          "text-secondary peer-disabled:text-disabled peer-data-disabled:text-disabled in-data-disabled:text-disabled",
         // Nền bg-brand-section (hero, CTA). Figma: chỉ khi không lỗi, không khoá.
         "on-brand": "text-secondary-on-brand",
       },
@@ -33,7 +34,7 @@ const labelVariants = cva(
 
 const SUBTEXT = {
   default:
-    "text-tertiary in-data-disabled:text-disabled [.peer:disabled~*_&]:text-disabled",
+    "text-tertiary in-data-disabled:text-disabled [.peer:disabled~*_&]:text-disabled [.peer[data-disabled]~*_&]:text-disabled",
   "on-brand": "text-tertiary-on-brand",
 } as const
 

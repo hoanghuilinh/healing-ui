@@ -4,6 +4,25 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 23/12/2026
 
+- **`ref`, sự kiện của bạn không còn làm hỏng component**: trước đây truyền `ref`, hoặc một sự kiện mà bên trong component cũng dùng, là phần có sẵn ngừng chạy (Calendar mất focus khi qua tháng, Tabs mất nút cuộn, Prompt input không gửi bằng Enter, biểu đồ không có tooltip…). Nay cả hai cùng chạy ở Audio waveform, Calendar, biểu đồ, Editable heading, File upload, Prompt input, Questionnaire, Rating, Resizable, Search bar, Tabs, Tag input, Tree view, Video player, Wheel picker. Gọi `event.preventDefault()` trong sự kiện bấm, phím của bạn thì phần có sẵn không chạy.
+- **`ref` cho ô trong form**: Date input, Date picker, Time picker, Color input, Color picker popover, Inline field color, Rich text editor nhận `ref`, trỏ tới chỗ nhận focus (để thư viện form đưa người dùng tới ô bị lỗi).
+- **Đi bằng bàn phím là thấy rõ đang ở đâu**: viền focus trước đây mất hẳn, bị khung cắt, hoặc bị nền của mục bên cạnh che một phần ở Accordion, Button group, Chip dạng menu, Code block, Collapsible, Event calendar, List, Message scroller, Prompt input, Scroll area, Sidebar, Table, Tabs cuộn ngang, và nút bị khoá mà vẫn nhận focus. Nay viền luôn kín bốn cạnh; link gãy dòng có viền trọn từng dòng. Các block blog, chat, faq, features, hero, team, testimonial cũng vậy. Trên nền đậm, viền phía trong theo màu chữ nên đủ tương phản.
+- **Drawer**: trên điện thoại, ô đang gõ và hàng nút dưới luôn nằm trên bàn phím (ngăn kéo thường, `floating`, `sheet`); chạm ô Combobox trong ngăn kéo thì danh sách mở ngay lần đầu. Không phải đổi code.
+- **Combobox**: Esc khi danh sách đã đóng không còn xoá giá trị, kể cả mọi lựa chọn của kiểu `multiple` (mặc định của Base UI). Bỏ chọn bằng nút X, xoá hết chữ, hoặc Backspace. Trong Dialog, Esc lần đầu đóng danh sách, lần sau đóng hộp thoại. API không đổi.
+- **Field error**: không truyền chữ thì luôn có thông báo của trình duyệt, của `validate`, hoặc của `errors` trong Base UI `Form` (lỗi máy chủ trả về). Trước đây tắt icon, hoặc lỗi đến từ `Form`, thì dòng lỗi trống.
+- **Wheel picker**: lăn chuột trên cột không còn cuộn cả trang theo; chuột phải không đổi giá trị.
+- **Video player**: đang dừng thì bấm vào đâu trên hình cũng phát (trước đây chỉ nút tròn ở giữa).
+- **Meter**: đổi bề rộng bằng `className` (`w-40`, `w-full`…), chiều cao và chữ quanh cung co theo.
+- **Code block tabs**: thêm `value`, `onValueChange`, để nhiều khối lệnh cùng đổi theo một lựa chọn (npm, pnpm, bun).
+- **Social button**: truyền `style` không còn mất màu của hãng.
+- **Label** đứng cạnh Checkbox, Radio, Switch bị khoá thì chữ tự đổi sang màu khoá (trước đây chỉ đúng với thẻ `input` của trình duyệt).
+- **Button group**: khung không còn cắt phần nằm ngoài (viền focus, số đếm ở góc nút). `ButtonGroupItem`, `ButtonGroupText` tự bo góc ngoài; phần tử bạn tự viết ở đầu, cuối nhóm thì tự bo.
+- **Chi tiết trước đây không hiện**, vì class không sinh ra CSS, nay đúng Figma: viền sáng của trang đang chọn ở Pagination `brand`, đệm khi đã có thẻ ở Tag input, núm trắng của Color picker, nền đen và lớp mờ của Video player, dấu tick của Tree view, vạch trích dẫn màu brand của Typeset và 11 bài blog mẫu, emoji 20 px trong bảng thả cảm xúc, viền ô đang trỏ của Heatmap.
+- **Base UI 1.10**: mọi component đã thử với bản 1.10.0. Dự án dùng 1.9 vẫn chạy; nên nâng để có bản sửa bàn phím ảo cho iOS 27 và Android của Base UI.
+- **Blocks**: form đăng nhập, đăng ký nhận `onSubmit`, hoặc `action` (Server Action).
+- **Blocks**: `blog-03`, `blog-12`: bấm vào đâu trên thẻ bài nổi bật cũng mở bài.
+- **Blocks**: `pricing-03`, `pricing-20`: icon đầu mỗi nhóm tính năng đúng Figma (tích đặc trong ô bo góc); `pricing-20` bỏ các icon lẻ ở cột gói.
+- **Breadcrumb**: liên kết quay lại trên điện thoại có khe 4 giữa icon và chữ như Figma (trước đây 6).
 - **Blocks**: 5 block trò chuyện mới, dựng theo set Figma:
   - `chat-01`: hộp thư có tìm, lọc tin chưa đọc, ảnh và trình xem ảnh, cuộc gọi, tệp, ô soạn đính kèm được; điện thoại xem lần lượt danh sách rồi hội thoại.
   - `chat-02`: khung hỗ trợ khách mở từ nút nổi, không chặn trang, báo số tin mới khi khung đang đóng.

@@ -61,7 +61,6 @@ type ComboboxProps<Value, Multiple extends boolean | undefined = false> = Combob
 /** Ô gõ để lọc danh sách gợi ý rồi chọn một (hoặc nhiều với `multiple`). Truyền `items` để Base UI tự lọc. */
 function Combobox<Value, Multiple extends boolean | undefined = false>({
   size = "md",
-  onValueChange,
   onItemHighlighted,
   ...props
 }: ComboboxProps<Value, Multiple>) {
@@ -77,23 +76,11 @@ function Combobox<Value, Multiple extends boolean | undefined = false>({
     }),
     [hasTrigger, keyboard, items, itemToStringLabel]
   )
-  const handleValueChange: typeof onValueChange = (value, details) => {
-    // Base UI xoá mọi lựa chọn khi bấm Esc lúc danh sách đã đóng. Chọn nhiều: giữ lựa chọn, chỉ xoá chữ còn trong ô.
-    if (props.multiple && details.reason === "escape-key") {
-      details.cancel()
-      // Ô không còn chữ để xoá thì trả Esc cho Dialog, Drawer bên ngoài.
-      const target = details.event.target
-      if (!(target instanceof HTMLInputElement && target.value)) details.allowPropagation()
-      return
-    }
-    onValueChange?.(value, details)
-  }
   return (
     <ComboboxSizeContext.Provider value={size}>
       <ComboboxRootContext.Provider value={context}>
         <ComboboxPrimitive.Root
           {...props}
-          onValueChange={handleValueChange}
           onItemHighlighted={(value, details) => {
             setKeyboard(details.reason === "keyboard")
             onItemHighlighted?.(value, details)
@@ -102,6 +89,17 @@ function Combobox<Value, Multiple extends boolean | undefined = false>({
       </ComboboxRootContext.Provider>
     </ComboboxSizeContext.Provider>
   )
+}
+
+/**
+ * Base UI xoá giá trị (mọi lựa chọn khi `multiple`) lúc bấm Esc mà danh sách đã đóng, và chặn phím đó nên Dialog bên ngoài
+ * không đóng. Ở đây Esc chỉ đóng danh sách; đã đóng thì giữ giá trị và để Esc đi ra ngoài.
+ */
+function keepValueOnEscape(onKeyDown: ComboboxPrimitive.Input.Props["onKeyDown"]): ComboboxPrimitive.Input.Props["onKeyDown"] {
+  return (event) => {
+    if (event.key === "Escape" && !event.currentTarget.hasAttribute("data-popup-open")) event.preventBaseUIHandler()
+    onKeyDown?.(event)
+  }
 }
 
 type ComboboxValueProps = ComboboxPrimitive.Value.Props & {
@@ -229,7 +227,7 @@ function namePopup(node: HTMLElement | null) {
 
 /**
  * Ô gõ: InputGroup cùng viền, focus, lỗi như Input. Lỗi: aria-invalid hoặc Field cha lỗi (icon cảnh báo tự hiện).
- * Gõ để lọc, mũi tên xuống mở danh sách, Enter chọn, Esc đóng (lần nữa xoá giá trị; chọn nhiều thì giữ lựa chọn).
+ * Gõ để lọc, mũi tên xuống mở danh sách, Enter chọn, Esc đóng danh sách và không xoá giá trị.
  * Đặt trong ComboboxContent (đi cùng ComboboxTrigger): thành ô tìm đầu bảng, không khung riêng; tên mặc định là placeholder.
  */
 function ComboboxInput({
@@ -241,6 +239,7 @@ function ComboboxInput({
   clearLabel,
   triggerLabel,
   disabled,
+  onKeyDown,
   ...props
 }: ComboboxInputProps) {
   const labels = useLabels("combobox", LABELS)
@@ -264,6 +263,7 @@ function ComboboxInput({
           disabled={disabled}
           aria-label={props["aria-labelledby"] ? undefined : props.placeholder}
           className="h-full w-full min-w-0 flex-1 bg-transparent text-primary outline-none placeholder:text-placeholder disabled:cursor-not-allowed"
+          onKeyDown={onKeyDown}
           {...props}
         />
         {shortcut != null ? (
@@ -285,17 +285,12 @@ function ComboboxInput({
           {leading}
         </InputGroupAddon>
       ) : null}
-      <ComboboxPrimitive.Input
-        data-slot="combobox-input"
-        disabled={disabled}
-        // data-slot riêng làm luật pl-md của InputGroup không bắt: tự đặt khoảng icon và chữ 8 như Figma.
-        render={<InputGroupInput className={leading != null ? "pl-md" : undefined} />}
-        {...props}
-      />
+      {/* Giữ data-slot input-group-control của InputGroupInput: khung dựa vào đó để vẽ viền focus, viền lỗi, khoảng cách icon. */}
+      <ComboboxPrimitive.Input disabled={disabled} render={<InputGroupInput />} onKeyDown={keepValueOnEscape(onKeyDown)} {...props} />
       {shortcut != null || showClear || showTrigger ? (
         <InputGroupAddon align="inline-end" className="gap-xs">
           {shortcut != null ? (
-            <span aria-hidden className="flex group-has-[[data-slot=combobox-input]:focus]/input-group:hidden">
+            <span aria-hidden className="flex group-has-[[data-slot=input-group-control]:focus]/input-group:hidden">
               {React.isValidElement(shortcut) ? shortcut : <Kbd>{shortcut}</Kbd>}
             </span>
           ) : null}
@@ -443,7 +438,7 @@ function ComboboxChip({ className, children, avatar, showRemove = true, removeLa
 }
 
 /** Ô gõ trong ComboboxChips, chiếm phần còn lại của dòng (tối thiểu 64). */
-function ComboboxChipsInput({ className, ...props }: Omit<ComboboxPrimitive.Input.Props, "size">) {
+function ComboboxChipsInput({ className, onKeyDown, ...props }: Omit<ComboboxPrimitive.Input.Props, "size">) {
   const size = React.useContext(ComboboxSizeContext)
   return (
     <ComboboxPrimitive.Input
@@ -453,6 +448,7 @@ function ComboboxChipsInput({ className, ...props }: Omit<ComboboxPrimitive.Inpu
         size === "xs" || size === "sm" ? "h-5 text-sm" : "text-md",
         className
       )}
+      onKeyDown={keepValueOnEscape(onKeyDown)}
       {...props}
     />
   )

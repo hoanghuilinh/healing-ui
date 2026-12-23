@@ -190,6 +190,8 @@ type DatePickerBaseProps = {
   defaultOpen?: boolean
   onOpenChange?: (open: boolean) => void
   className?: string
+  /** Nút mở, để form đưa focus về khi báo lỗi. */
+  ref?: React.Ref<HTMLButtonElement>
   "aria-label"?: string
   "aria-labelledby"?: string
   "aria-describedby"?: string
@@ -235,6 +237,7 @@ function DatePickerRoot(props: DatePickerProps) {
     defaultOpen = false,
     onOpenChange,
     className,
+    ref,
   } = props
   const labels = useLabels("date-picker", LABELS)
   const locale = useLocale(localeProp)
@@ -373,6 +376,7 @@ function DatePickerRoot(props: DatePickerProps) {
 
   const triggerButton = (
     <Button
+      ref={ref}
       size={size}
       hierarchy="secondary"
       iconLeading={<CalendarIcon />}

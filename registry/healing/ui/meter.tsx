@@ -27,14 +27,31 @@ type MeterZone = {
 // Số đo Figma: cung rộng 160, 240, 320 (đường giữa nét bán kính 74, 112, 150), nét 12, 16, 20; khung 202, 266, 332.
 const GEO: Record<
   MeterSize,
-  { w: number; h: number; r: number; sw: number; label: string; value: string }
+  {
+    w: number
+    h: number
+    r: number
+    sw: number
+    box: string
+    label: string
+    value: string
+  }
 > = {
-  xs: { w: 202, h: 108, r: 74, sw: 12, label: "text-xs", value: "text-xl" },
+  xs: {
+    w: 202,
+    h: 108,
+    r: 74,
+    sw: 12,
+    box: "aspect-202/108 w-50.5",
+    label: "text-xs",
+    value: "text-xl",
+  },
   md: {
     w: 266,
     h: 150,
     r: 112,
     sw: 16,
+    box: "aspect-266/150 w-66.5",
     label: "text-sm",
     value: "text-display-xs",
   },
@@ -43,6 +60,7 @@ const GEO: Record<
     h: 192,
     r: 150,
     sw: 20,
+    box: "aspect-332/192 w-83",
     label: "text-sm",
     value: "text-display-sm",
   },
@@ -175,9 +193,12 @@ function Meter({
             : text
         })
       }
-      // Khung hẹp hơn thì cả đồng hồ thu nhỏ theo tỉ lệ (svg theo viewBox), không tràn.
-      className={cn("relative inline-block max-w-full shrink-0", className)}
-      style={{ width: g.w, aspectRatio: `${g.w} / ${g.h}` }}
+      // Khung hẹp hơn thì cả đồng hồ thu nhỏ theo tỉ lệ (svg theo viewBox), không tràn. Đổi bề rộng bằng className.
+      className={cn(
+        "relative inline-block max-w-full shrink-0",
+        g.box,
+        className
+      )}
       {...props}
     >
       <svg

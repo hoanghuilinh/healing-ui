@@ -237,7 +237,7 @@ function EmailCapture() {
         <Input id={`${id}-email`} name="email" type="email" size="lg" className="py-xl" placeholder="Enter your email" autoComplete="email" required />
         <FieldDescription>
           We care about your data in our{" "}
-          <a href="#privacy" className="rounded-xs underline underline-offset-2 outline-none focus-visible:shadow-focus-ring">
+          <a href="#privacy" className="rounded-xs box-decoration-clone underline underline-offset-2 outline-none focus-visible:shadow-focus-ring">
             privacy policy
           </a>
           .
@@ -268,11 +268,13 @@ export function BlogFeaturedTabs({
   posts = POSTS,
   categories = CATEGORIES,
   className,
+  ref,
   ...props
 }: BlogFeaturedTabsProps) {
   const [query, setQuery] = React.useState("")
   const [expanded, setExpanded] = React.useState(false)
   const rootRef = React.useRef<HTMLDivElement>(null)
+  React.useImperativeHandle(ref, () => rootRef.current!, [])
   const [featured, ...rest] = posts
 
   const visible = (category: string) => {
@@ -311,8 +313,8 @@ export function BlogFeaturedTabs({
           {featured ? <FeaturedCard post={featured} /> : null}
           <Tabs defaultValue={ALL} className="flex flex-col gap-7xl">
             <div className="flex flex-col gap-5xl tablet:flex-row tablet:items-center">
-              <div className="-mx-2xl hidden min-w-0 overflow-x-auto px-2xl tablet:mx-0 tablet:block tablet:flex-1 tablet:px-0">
-                <TabsList type="pill-brand" size="lg" aria-label="Categories" className="w-max min-w-max">
+              <div className="hidden min-w-0 tablet:block tablet:flex-1">
+                <TabsList type="pill-brand" size="lg" aria-label="Categories" className="w-fit">
                   <TabsTrigger value={ALL}>View all</TabsTrigger>
                   {categories.map((c) => (
                     <TabsTrigger key={c} value={c}>

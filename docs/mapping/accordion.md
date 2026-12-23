@@ -27,3 +27,7 @@
 ## Lên Stable (17/12/2026)
 
 Trang so Figma và code (3 type × 3 size): https://claude.ai/artifact/TNT5GfbJiWcDZvPbWiGRgX. Khớp, không đổi code. Lệch còn lại: chevron Figma là chevron-up-small, gói icon chưa có bản small (FB-62). Claude tự duyệt theo A13.
+
+## Viền focus (23/12/2026)
+
+Panel chỉ cắt nội dung trong lúc trượt, bằng `clip-path: inset(-4px)` thay cho `overflow-hidden`: vòng focus của link, nút sát mép panel không mất cạnh. Đứng yên thì `clip-path: none`, vì khung có `clip-path` làm trình duyệt vẽ chữ bên trong bằng nét xám, khác chữ quanh nó trên màn hình thường (thấy ở ảnh CI). Việc bật tắt này nhờ `transition-behavior: allow-discrete`, chỉ đặt cho `clip-path`: đặt cho cả `height` thì lúc đóng khung nhảy thẳng từ `auto` về 0. Test: `tests/accordion.spec.ts` (Accordion, Collapsible, bốn block faq). Safari chưa hỗ trợ `overflow-clip-margin` nên không dùng cách đó.

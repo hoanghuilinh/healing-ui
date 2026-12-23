@@ -54,6 +54,7 @@ function EditableHeading({
   level,
   placeholder,
   className,
+  onFocus,
   onKeyDown,
   onBlur,
   ...props
@@ -93,8 +94,9 @@ function EditableHeading({
       spellCheck
       placeholder={placeholder ?? labels.placeholder}
       value={draft}
-      onFocus={() => {
+      onFocus={(e) => {
         editing.current = true
+        onFocus?.(e)
       }}
       onChange={(e) => setDraft(e.target.value.replace(/[\r\n]+/g, " "))}
       onKeyDown={(e) => {

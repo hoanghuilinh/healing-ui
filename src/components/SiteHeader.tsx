@@ -24,7 +24,7 @@ const SEARCH_EXTRA: SearchItem[] = [
 // Thanh trên cùng theo cấu trúc A12: tên site, Docs, Components, Blocks, Charts, Typeset, Create, Search (Cmd+K).
 export function SiteHeader() {
   return (
-    <header className="border-b border-secondary">
+    <header data-site="" className="border-b border-secondary">
       <div
         className={cn(
           CONTAINER,
@@ -38,7 +38,7 @@ export function SiteHeader() {
         </Link>
         <nav
           aria-label="Chính"
-          className="order-last w-full overflow-x-auto text-sm desktop:order-none desktop:w-auto"
+          className="order-last -m-xs w-full overflow-x-auto p-xs text-sm desktop:order-none desktop:w-auto"
         >
           <ul className="flex items-center gap-xl">
             {TOP_NAV.map((i) => (

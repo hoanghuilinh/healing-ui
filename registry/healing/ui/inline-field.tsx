@@ -188,10 +188,12 @@ type InlineFieldColorProps = {
   swatches?: ColorPickerProps["swatches"]
   pickerLabels?: ColorPickerProps["labels"]
   className?: string
+  /** Nút mở Color picker. */
+  ref?: React.Ref<HTMLButtonElement>
 }
 
 /** type=color: ô màu 16 và mã hex; bấm mở Color picker. */
-function InlineFieldColor({ value: valueProp, defaultValue = DEFAULT_COLOR, onValueChange, alpha = false, swatches, pickerLabels, className }: InlineFieldColorProps) {
+function InlineFieldColor({ value: valueProp, defaultValue = DEFAULT_COLOR, onValueChange, alpha = false, swatches, pickerLabels, className, ref }: InlineFieldColorProps) {
   const labels = useLabels("inline-field", LABELS)
   const { controlId, labelId, disabled } = useInlineField()
   const hexId = React.useId()
@@ -200,6 +202,7 @@ function InlineFieldColor({ value: valueProp, defaultValue = DEFAULT_COLOR, onVa
   return (
     <PopoverPrimitive.Root>
       <PopoverPrimitive.Trigger
+        ref={ref}
         id={controlId}
         data-slot="inline-field-color"
         disabled={disabled}

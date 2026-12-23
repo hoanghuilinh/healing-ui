@@ -196,7 +196,7 @@ export function FeaturesTabsSide({
               key={feature.title}
               value={i}
               aria-label={feature.title}
-              className="outline-none focus-visible:shadow-focus-ring desktop:flex-1"
+              className="relative outline-none after:pointer-events-none after:absolute after:inset-0 after:z-10 focus-visible:after:shadow-focus-ring desktop:flex-1"
             >
               <div aria-hidden="true">
                 {feature.media ?? media ?? <DefaultMedia variant={variant} />}

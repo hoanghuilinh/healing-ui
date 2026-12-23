@@ -147,7 +147,7 @@ export function FaqSplitCards({
                   </span>
                 </Accordion.Trigger>
               </Accordion.Header>
-              <Accordion.Panel className="h-(--accordion-panel-height) overflow-hidden transition-[height] duration-200 ease-out data-ending-style:h-0 data-starting-style:h-0 motion-reduce:transition-none">
+              <Accordion.Panel className="flow-root h-(--accordion-panel-height) transition-[height,clip-path] [transition-behavior:normal,allow-discrete] duration-200 ease-[var(--easing-enter),step-end] data-ending-style:h-0 data-ending-style:ease-[var(--easing-enter),step-start] data-ending-style:[clip-path:inset(-4px)] data-starting-style:h-0 data-starting-style:[clip-path:inset(-4px)] motion-reduce:transition-none">
                 {/* Thụt trái theo icon (24 + 16) như Figma. */}
                 <div className="flex flex-col items-start gap-xs ps-6xl pt-xs">
                   <p

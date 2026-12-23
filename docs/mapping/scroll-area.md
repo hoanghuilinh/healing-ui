@@ -28,3 +28,7 @@
 Claude tự duyệt theo A13. Trang so Figma và code (2 hàng, 6 rãnh): https://claude.ai/artifact/GReYsoVeP3pNt1GgNNMc8k
 - Sửa: rãnh đệm 8 hai đầu; viền trái vẽ phía trong (inset shadow) nên thanh kéo 4 px nằm đúng giữa rãnh. Vị trí, cỡ khớp từng px.
 - Màu thanh kéo khớp từ CS-330 (FB-70).
+
+## Viền focus (23/12/2026)
+
+Khung cắt phần tràn nên vòng ngoài của Figma mất hẳn: vẽ vòng trong 2 px ở lớp `::after` của khung, đè lên cả rãnh cuộn.

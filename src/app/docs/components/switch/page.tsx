@@ -203,7 +203,6 @@ export default function SwitchPage() {
           <li>type là prop variant (type trùng thuộc tính type của nút).</li>
           <li>text, controlPosition, showDescription, showHint là cách ghép Field: Switch trước hoặc sau FieldContent, FieldDescription, FieldError.</li>
           <li>state hover, focused, disabled theo tương tác và prop disabled; focus chỉ hiện khi dùng phím.</li>
-          <li>Màu icon trong núm chưa gắn biến trong Figma; code dùng fg-quaternary (tắt), fg-brand-primary (bật).</li>
         </>
       }
     />

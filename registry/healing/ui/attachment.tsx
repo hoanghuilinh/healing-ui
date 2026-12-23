@@ -80,7 +80,7 @@ function Attachment({
         <img
           src={src}
           alt={link ? "" : name}
-          className="size-14 rounded-xl object-cover outline outline-1 -outline-offset-1 outline-(--color-border-image)"
+          className="size-14 rounded-xl object-cover outline-1 -outline-offset-1 outline-(--color-border-image) outline-solid"
         />
         {link ? (
           <a {...link} aria-label={name} className="absolute inset-0 rounded-xl outline-none focus-visible:shadow-focus-ring" />

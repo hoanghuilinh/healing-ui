@@ -706,6 +706,8 @@ type RichTextEditorProps = Omit<
   /** Lớp của khung soạn, thường để đổi chiều cao. */
   contentClassName?: string
   autoFocus?: boolean
+  /** Ô soạn (contenteditable), để form đưa focus về khi báo lỗi. null tới khi Tiptap chạy xong ở trình duyệt. */
+  ref?: React.Ref<HTMLElement>
 }
 
 const FRAME = [
@@ -799,6 +801,7 @@ function EditorRoot({
   className,
   contentClassName,
   autoFocus = false,
+  ref,
   "aria-label": ariaLabel,
   "aria-invalid": ariaInvalid,
   ...props
@@ -916,6 +919,10 @@ function EditorRoot({
     editor.commands.setContent(value, { emitUpdate: false })
   }, [editor, value])
 
+  React.useImperativeHandle(ref, () => editor?.view.dom as HTMLElement, [
+    editor,
+  ])
+
   // Nối ref cho Field (focus khi lỗi) và bấm nhãn thì vào ô soạn (contenteditable không tự nhận như input).
   React.useEffect(() => {
     if (!editor) return
@@ -1028,7 +1035,7 @@ function EditorRoot({
               className={cn(
                 "h-full",
                 "[&_.is-editor-empty:first-child]:before:pointer-events-none [&_.is-editor-empty:first-child]:before:float-start [&_.is-editor-empty:first-child]:before:h-0 [&_.is-editor-empty:first-child]:before:text-placeholder [&_.is-editor-empty:first-child]:before:content-[attr(data-placeholder)]",
-                "[&_.ProseMirror-selectednode]:outline-2 [&_.ProseMirror-selectednode]:outline-(--color-border-brand)"
+                "[&_.ProseMirror-selectednode]:outline-2 [&_.ProseMirror-selectednode]:outline-(--color-border-brand) [&_.ProseMirror-selectednode]:outline-solid"
               )}
             />
           ) : null}

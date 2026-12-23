@@ -204,7 +204,7 @@ function ArticleQuote({
             : "gap-4xl py-md tablet:gap-5xl",
           !center &&
             bar &&
-            "border-l-2 border-(--color-fg-brand-primary_alt) pl-2xl tablet:pl-3xl"
+            "border-l-2 border-(--color-fg-brand-primary-alt) pl-2xl tablet:pl-3xl"
         )}
       >
         <blockquote className="text-display-xs font-medium text-primary italic">
@@ -303,7 +303,7 @@ const ARTICLE = (
           Image courtesy of Vlada Karpovich via{" "}
           <a
             href="#image-source"
-            className="rounded-xs underline outline-none focus-visible:shadow-focus-ring"
+            className="rounded-xs box-decoration-clone underline outline-none focus-visible:shadow-focus-ring"
           >
             Pexels
           </a>
@@ -392,7 +392,7 @@ const ARTICLE = (
           Image courtesy of Jasmin Chew via{" "}
           <a
             href="#image-source"
-            className="rounded-xs underline outline-none focus-visible:shadow-focus-ring"
+            className="rounded-xs box-decoration-clone underline outline-none focus-visible:shadow-focus-ring"
           >
             Pexels
           </a>

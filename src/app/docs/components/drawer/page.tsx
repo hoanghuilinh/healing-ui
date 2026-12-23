@@ -137,6 +137,10 @@ export default function DrawerPage() {
           <li>Nút X là Close button tên &quot;Close&quot; (đổi bằng closeLabel), vùng chạm 24.</li>
           <li>Vuốt để đóng chỉ là cách thêm: luôn có nút X hoặc nút Huỷ (WCAG 2.5.1).</li>
           <li>Chân: nút phụ trước, nút chính sau theo thứ tự Tab; một nút primary.</li>
+          <li>
+            Bàn phím ảo của điện thoại hiện lên thì khung tự co: ô đang gõ và chân luôn nằm trên bàn phím, không
+            phải viết thêm gì.
+          </li>
         </>
       }
       comparison={<ComparisonList current="drawer" items={COMPARE} />}

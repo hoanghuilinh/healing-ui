@@ -66,3 +66,12 @@ Claude tự duyệt theo A13. Figma Bottom sheet 18103:549, Bottom sheet with ov
 - Hành vi: Action sheet mở thì focus mục đầu, mũi tên lên xuống, Home, End chuyển mục, Esc đóng (Figma A11y).
 - Chưa làm: header Bottom sheet type centered, featured, large-title, media; mục danh sách sheet type list (Mobile dropdown menu item ngoài Action sheet).
 - Kiểm: test đo tay nắm, bo, header, chân 77, mục 44, focus, phím; ảnh chụp 393x852 so bằng mắt với Figma: khớp.
+
+## Bàn phím ảo trên điện thoại (23/12/2026)
+
+- Drawer bọc sẵn `Drawer.VirtualKeyboardProvider` của Base UI: bàn phím hiện lên thì khung co lại, ô đang gõ được cuộn vào chỗ thấy được, chân (nút Lưu, Huỷ) nằm ngay trên bàn phím. Áp dụng cho ngăn kéo thường, floating, sheet; action sheet không có ô nhập.
+- Khung nhường chỗ bằng đệm, không trượt theo hoạt ảnh: Base UI đo vị trí ô ngay sau khi biết chiều cao bàn phím, đệm đổi từ từ thì đo sai.
+- Màn thấp (điện thoại nằm ngang) luôn giữ 256 px cho nội dung: chân khi đó nằm sau bàn phím nhưng ô đang gõ vẫn thấy đủ.
+- Trên màn hình chạm Base UI chặn hành vi mặc định của lần chạm vào ô chữ rồi tự focus, nên Combobox (mở bằng `mousedown`) không mở; Drawer phát lại `mousedown` để chạm một lần là mở.
+- Dialog chưa có phần này (Base UI chỉ cung cấp cho Drawer): form dài trên điện thoại nên dùng Drawer.
+- Chỗ tham khảo: trang thử `src/app/review/drawer-keyboard`, test `tests/drawer-keyboard.spec.ts` (bàn phím giả bằng `visualViewport`).

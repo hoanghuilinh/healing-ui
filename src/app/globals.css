@@ -13,4 +13,12 @@
   body {
     @apply bg-background font-body text-foreground;
   }
+  /*
+   * Link chữ, hộp mã, bảng cuộn của trang tài liệu không có kiểu focus riêng: viền đặc 2 px như component, thay cho viền mờ
+   * 50% ở trên. Chừa phần tử có data-slot và trang xem block (không có data-site): component thiếu kiểu focus phải lộ ra,
+   * trang không được che lỗi đó.
+   */
+  [data-site] :focus-visible:not([data-slot]) {
+    @apply rounded-xs outline-2 outline-offset-2 outline-ring outline-solid;
+  }
 }

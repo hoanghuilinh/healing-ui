@@ -163,7 +163,7 @@ export default function SelectPage() {
           <li>type là nội dung đặt trước chữ trong SelectItem: icon, Dot, Avatar, hình cờ hay logo tự chọn.</li>
           <li>state hover, focused, open, disabled, read-only theo tương tác và prop; invalid theo Field.</li>
           <li>Thanh cuộn (showScrollBar) là thanh cuộn mảnh của trình duyệt, không vẽ riêng.</li>
-          <li>Thêm SelectGroup, SelectLabel, SelectSeparator (Figma chưa có).</li>
+          <li>type group-label, separator của dòng menu là SelectLabel trong SelectGroup và SelectSeparator.</li>
         </>
       }
     />

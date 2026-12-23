@@ -16,7 +16,7 @@ import { choiceGroupVariants, Field, FieldItemSize } from "@/registry/healing/ui
 
 const radioGroupItemVariants = cva(
   [
-    "group/radio relative inline-flex shrink-0 cursor-pointer items-center justify-center rounded-full outline-none",
+    "group/radio peer relative inline-flex shrink-0 cursor-pointer items-center justify-center rounded-full outline-none",
     "bg-primary inset-ring inset-ring-(--color-border-control) hover:inset-ring-(--color-border-control-hover)",
     "transition-[background-color,box-shadow] duration-100 motion-reduce:transition-none",
     // Vùng bấm rộng hơn vòng (WCAG 2.5.8): vô hình, không đổi hình.

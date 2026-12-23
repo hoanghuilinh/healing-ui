@@ -5720,6 +5720,10 @@ test("block pricing-20: bảng so sánh có thanh trượt người dùng, số 
     334
   )
   await expect(table.getByRole("row")).toHaveCount(1 + 6 + 1 + 8 + 1 + 4 + 1)
+  // Tiêu đề nhóm trải cả hàng, các cột gói không còn icon lẻ.
+  const groups = table.locator('th[scope="rowgroup"]')
+  await expect(groups).toHaveCount(2)
+  await expect(groups.first()).toHaveAttribute("colspan", "4")
 
   const slider = page.getByRole("slider", { name: "Number of users" })
   await expect(slider).toHaveAttribute("aria-valuetext", "12 users")

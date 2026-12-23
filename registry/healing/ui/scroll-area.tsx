@@ -49,7 +49,13 @@ function ScrollArea({
     <ScrollAreaContext.Provider value={value}>
       <ScrollAreaPrimitive.Root
         data-slot="scroll-area"
-        className={cn("group/scroll-area relative flex min-h-0 overflow-hidden", className)}
+        className={cn(
+          "group/scroll-area relative flex min-h-0 overflow-hidden",
+          // Vòng focus của vùng cuộn: vẽ ở khung, phía trong, đè lên cả rãnh (khung cắt phần tràn ra ngoài).
+          "after:pointer-events-none after:absolute after:inset-0 after:z-1 after:rounded-[inherit]",
+          "has-[>[data-slot=scroll-area-viewport]:focus-visible]:after:inset-ring-2 has-[>[data-slot=scroll-area-viewport]:focus-visible]:after:inset-ring-(--color-focus-ring)",
+          className
+        )}
         {...props}
       >
         <ScrollAreaPrimitive.Viewport
@@ -57,7 +63,7 @@ function ScrollArea({
           aria-label={ariaLabel}
           role={ariaLabel ? "region" : undefined}
           className={cn(
-            "size-full overscroll-contain rounded-[inherit] outline-none focus-visible:shadow-focus-ring",
+            "size-full overscroll-contain rounded-[inherit] outline-none",
             // Rãnh đè lên mép vùng cuộn (Base UI đặt absolute): chừa chỗ để nội dung không nằm dưới rãnh.
             orientation !== "horizontal" && GUTTER[size].v,
             orientation !== "vertical" && GUTTER[size].h

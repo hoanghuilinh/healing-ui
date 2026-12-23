@@ -21,6 +21,7 @@ const PROPS = [
   ["name", "gửi form: input ẩn giá trị \"HH:mm\"", ""],
   ["labels", "tên menu, cột Hours, Minutes, Period, chữ AM, PM", "theo LabelsProvider, rồi tiếng Anh"],
   ["aria-labelledby, aria-describedby", "nối nhãn, mô tả của Field; tên đọc tự ghép thêm giá trị", ""],
+  ["ref", "ô mở menu, để form đưa focus về khi báo lỗi", ""],
 ] as const
 
 const CODE = `import { TimePicker } from "@/components/ui/time-picker"

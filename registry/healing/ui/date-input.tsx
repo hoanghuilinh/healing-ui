@@ -194,6 +194,8 @@ type DateInputBaseProps = {
   /** Thứ tự ngày, tháng, năm và dấu ngăn: "vi-VN" là DD/MM/YYYY. Mặc định theo LabelsProvider, rồi en-US. */
   locale?: string
   className?: string
+  /** Ô gõ ngày (khoảng ngày: ô đầu), để form đưa focus về khi báo lỗi. */
+  ref?: React.Ref<HTMLInputElement>
   "aria-describedby"?: string
 }
 
@@ -233,6 +235,7 @@ function DateInput(props: DateInputProps) {
     readOnly,
     required,
     className,
+    ref,
   } = props
   const labels = useLabels("date-input", LABELS)
   const locale = useLocale(props.locale)
@@ -281,6 +284,7 @@ function DateInput(props: DateInputProps) {
         <>
           <DateTextField
             {...shared}
+            ref={ref}
             aria-label={
               (props as DateInputRangeProps).startLabel ?? labels.start
             }
@@ -306,6 +310,7 @@ function DateInput(props: DateInputProps) {
       ) : (
         <DateTextField
           {...shared}
+          ref={ref}
           id={(props as DateInputSingleProps).id}
           name={(props as DateInputSingleProps).name}
           aria-label={props["aria-label"]}

@@ -117,7 +117,7 @@ function ArticleQuote({
 }) {
   return (
     <figure className="py-6xl tablet:py-7xl">
-      <div className="flex flex-col gap-4xl border-l-2 border-(--color-fg-brand-primary_alt) py-md pl-2xl tablet:gap-5xl tablet:pl-3xl">
+      <div className="flex flex-col gap-4xl border-l-2 border-(--color-fg-brand-primary-alt) py-md pl-2xl tablet:gap-5xl tablet:pl-3xl">
         <blockquote className="text-display-xs font-medium text-primary italic">
           {children}
         </blockquote>
@@ -170,7 +170,7 @@ const ARTICLE = (
           Image courtesy of Fauxels via{" "}
           <a
             href="#image-source"
-            className="rounded-xs underline outline-none focus-visible:shadow-focus-ring"
+            className="rounded-xs box-decoration-clone underline outline-none focus-visible:shadow-focus-ring"
           >
             Pexels
           </a>
@@ -259,7 +259,7 @@ const ARTICLE = (
           Image courtesy of Michael Burrows via{" "}
           <a
             href="#image-source"
-            className="rounded-xs underline outline-none focus-visible:shadow-focus-ring"
+            className="rounded-xs box-decoration-clone underline outline-none focus-visible:shadow-focus-ring"
           >
             Pexels
           </a>

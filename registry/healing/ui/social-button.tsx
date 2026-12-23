@@ -32,7 +32,7 @@ const SIZE: Record<SocialButtonSize, { text: string; icon: string; logo: string 
 // Nút trắng (theme color, gray; brand của Google, GitHub): như Button secondary.
 const WHITE = cn(
   "bg-primary text-secondary before:border before:border-primary hover:bg-primary-hover hover:text-secondary-hover",
-  "shadow-xs-skeuomorphic focus-visible:shadow-focus-ring-shadow-xs-skeuomorphic data-disabled:shadow-xs"
+  "shadow-xs-skeuomorphic focus-visible:shadow-focus-ring-shadow-xs-skeuomorphic data-disabled:not-focus-visible:shadow-xs"
 )
 // Nút màu hãng: nền từ biến --social-*, viền gradient border-overlay 1 px.
 const SOLID = cn(
@@ -93,6 +93,7 @@ function SocialButton({
   iconOnly = false,
   children,
   className,
+  style,
   ...props
 }: SocialButtonProps) {
   const labels = useLabels("social-button", LABELS)
@@ -109,8 +110,8 @@ function SocialButton({
       className={cn(BASE, iconOnly ? SIZE[size].icon : SIZE[size].text, solid ? SOLID : WHITE, className)}
       style={
         solid
-          ? ({ "--social-bg": brand.bg, "--social-bg-hover": brand.bgHover, "--social-text": brand.text } as unknown as React.CSSProperties)
-          : undefined
+          ? ({ "--social-bg": brand.bg, "--social-bg-hover": brand.bgHover, "--social-text": brand.text, ...style } as unknown as React.CSSProperties)
+          : style
       }
       {...props}
     >

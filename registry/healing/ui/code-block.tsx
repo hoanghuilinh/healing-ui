@@ -323,6 +323,9 @@ type CodeBlockTabsProps = Omit<React.ComponentProps<"div">, "defaultValue"> & {
   /** Mỗi tab một đoạn mã (npm, pnpm, yarn; hoặc từng tệp). */
   items: readonly CodeBlockTabItem[]
   defaultValue?: string
+  /** Tab đang mở, điều khiển từ ngoài: nhiều khối mã trên trang cùng đổi theo trình quản lý gói đã chọn. */
+  value?: string
+  onValueChange?: (value: string) => void
   /** Tên của dải tab cho trình đọc màn hình. Mặc định "Language". */
   "aria-label"?: string
   collapsible?: boolean
@@ -339,6 +342,8 @@ type CodeBlockTabsProps = Omit<React.ComponentProps<"div">, "defaultValue"> & {
 function CodeBlockTabs({
   items,
   defaultValue,
+  value: valueProp,
+  onValueChange,
   className,
   "aria-label": label,
   collapsible,
@@ -348,13 +353,18 @@ function CodeBlockTabs({
   ...props
 }: CodeBlockTabsProps) {
   const labels = useLabels("code-block", LABELS)
-  const [value, setValue] = React.useState(defaultValue ?? items[0]?.value)
+  const [inner, setInner] = React.useState(defaultValue)
+  const value = valueProp ?? inner
+  // Khối này không có tab đang chọn ở nơi khác (ví dụ thiếu bun) thì mở tab đầu.
   const current = items.find((item) => item.value === value) ?? items[0]
 
   return (
     <TabsPrimitive.Root
-      value={value}
-      onValueChange={(next) => setValue(next as string)}
+      value={current?.value}
+      onValueChange={(next) => {
+        setInner(next as string)
+        onValueChange?.(next as string)
+      }}
       data-slot="code-block-tabs"
       className={cn(
         "relative flex min-w-0 flex-col overflow-hidden rounded-3xl bg-secondary-alt shadow-xs inset-ring inset-ring-(--color-border-secondary)",
@@ -376,7 +386,8 @@ function CodeBlockTabs({
               key={item.value}
               value={item.value}
               data-slot="code-block-tabs-trigger"
-              className="shrink-0 cursor-pointer rounded-sm px-md py-xs text-sm font-semibold text-quaternary outline-none hover:text-primary focus-visible:shadow-focus-ring data-active:text-primary"
+              // Vòng focus vẽ phía trong: hàng tab là khung cuộn, cắt phần tràn ra ngoài.
+              className="shrink-0 cursor-pointer rounded-sm px-md py-xs text-sm font-semibold text-quaternary outline-none hover:text-primary focus-visible:inset-ring-2 focus-visible:inset-ring-(--color-focus-ring) data-active:text-primary"
             >
               {item.label}
             </TabsPrimitive.Tab>

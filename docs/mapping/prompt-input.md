@@ -39,3 +39,7 @@
 - Toolbar của AI Elements gọi là `PromptInputFooter` theo tên Figma (Footer).
 - Bật tắt nút (showDictation...) là thả component vào, như cách ghép của AI Elements.
 - Tệp đính kèm là component `Attachment` (docs/mapping/attachment.md), đặt trước ô nhập.
+
+## Sửa 23/12/2026
+
+- Vòng focus theo từng `variant` của Figma có trong code từ đầu nhưng không hiện: tên class ghép bằng `${…}` nên Tailwind không sinh CSS. Nay viết đủ tên; luật `classes` của check:rules chặn lỗi này.

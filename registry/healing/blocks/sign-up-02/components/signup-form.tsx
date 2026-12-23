@@ -60,15 +60,14 @@ export function SignUpHeader({
   )
 }
 
-const onSubmit = (event: React.FormEvent<HTMLFormElement>) => {
-  // Nối API đăng ký của sản phẩm ở đây.
-  event.preventDefault()
-}
-
-/** Form đăng ký: tên, email, mật khẩu kèm điều kiện 8 ký tự (cách 20); nút Get started và Google, GitHub (cách 16); các khối cách 24. */
+/**
+ * Form đăng ký: tên, email, mật khẩu kèm điều kiện 8 ký tự (cách 20); nút Get started và Google, GitHub (cách 16); các khối
+ * cách 24. Nối API đăng ký qua onSubmit, hoặc action (Server Action).
+ */
 export function SignUpForm({
   required = false,
   className,
+  onSubmit,
   ...props
 }: React.ComponentProps<"form"> & { required?: boolean }) {
   const id = React.useId()
@@ -76,7 +75,11 @@ export function SignUpForm({
   const longEnough = password.length >= 8
   return (
     <form
-      onSubmit={onSubmit}
+      onSubmit={(event) => {
+        onSubmit?.(event)
+        // Không có action thì đừng để trình duyệt tải lại trang.
+        if (!props.action) event.preventDefault()
+      }}
       className={cn("flex flex-col gap-4xl", className)}
       {...props}
     >
@@ -149,7 +152,13 @@ export function SignUpForm({
 function EmailOnlyForm() {
   const id = React.useId()
   return (
-    <form onSubmit={onSubmit} className="flex flex-col gap-2xl">
+    <form
+      onSubmit={(event) => {
+        // Nối API đăng ký của sản phẩm ở đây.
+        event.preventDefault()
+      }}
+      className="flex flex-col gap-2xl"
+    >
       <Field size="md">
         <FieldLabel htmlFor={`${id}-email`} required>
           Email

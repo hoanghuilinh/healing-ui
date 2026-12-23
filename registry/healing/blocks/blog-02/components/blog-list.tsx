@@ -205,7 +205,7 @@ function SubscribeCard() {
           <Input id={`${id}-email`} name="email" type="email" size="lg" placeholder="Enter your email" autoComplete="email" required />
           <FieldDescription>
             Read about our{" "}
-            <a href="#privacy" className="rounded-xs underline underline-offset-2 outline-none focus-visible:shadow-focus-ring">
+            <a href="#privacy" className="rounded-xs box-decoration-clone underline underline-offset-2 outline-none focus-visible:shadow-focus-ring">
               privacy policy
             </a>
             .
@@ -283,16 +283,14 @@ export function BlogList({
       <section aria-label="Posts" className="pb-8xl tablet:pb-10xl">
         <Tabs defaultValue={ALL} className="mx-auto flex max-w-[1280px] flex-col gap-7xl px-2xl tablet:gap-8xl tablet:px-3xl">
           <div className="flex flex-col gap-5xl tablet:flex-row tablet:items-center tablet:justify-between">
-            <div className="-mx-2xl overflow-x-auto px-2xl tablet:mx-0 tablet:px-0">
-              <TabsList type="track-compact" size="lg" aria-label="Categories" className="w-max min-w-max">
-                <TabsTrigger value={ALL}>View all</TabsTrigger>
-                {categories.map((c) => (
-                  <TabsTrigger key={c} value={c}>
-                    {c}
-                  </TabsTrigger>
-                ))}
-              </TabsList>
-            </div>
+            <TabsList type="track-compact" size="lg" aria-label="Categories" className="w-fit min-w-0 shrink">
+              <TabsTrigger value={ALL}>View all</TabsTrigger>
+              {categories.map((c) => (
+                <TabsTrigger key={c} value={c}>
+                  {c}
+                </TabsTrigger>
+              ))}
+            </TabsList>
             <Select size="lg" items={SORTS} value={sort} onValueChange={(value) => value && setSort(value)}>
               <SelectTrigger aria-label="Sort posts" className="w-full shrink-0 tablet:w-[168px]">
                 <SelectValue />

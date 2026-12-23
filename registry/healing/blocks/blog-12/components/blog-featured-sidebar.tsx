@@ -146,30 +146,33 @@ const MOBILE_POSTS = 5
 
 function FeaturedArticle({ post }: { post: BlogPost }) {
   return (
-    <article className="group/post relative hidden aspect-[1240/734] overflow-hidden bg-overlay tablet:block">
+    <article className="group/post relative hidden aspect-[1240/734] bg-overlay tablet:block">
       <div aria-hidden="true" className="absolute top-0 left-0 size-20 bg-(--color-bg-primary-solid)">
         <div className="size-full bg-primary [clip-path:polygon(0_0,100%_0,0_100%)]" />
       </div>
-      <div className="absolute inset-x-0 bottom-0 bg-linear-to-b from-transparent to-(--color-alpha-black-40) pt-10xl">
-        <div className="flex items-start gap-4xl p-5xl text-white">
-          <div className="flex min-w-0 flex-1 flex-col gap-md">
-            <h2 className="text-display-xs font-semibold">
-              <a
-                href={post.href}
-                className="rounded-xs outline-none after:absolute after:inset-0 after:z-1 after:content-[''] focus-visible:after:shadow-focus-ring"
-              >
-                {post.title}
-              </a>
-            </h2>
-            <p className="text-md">{post.excerpt}</p>
-          </div>
-          <div className="flex shrink-0 items-center gap-md">
-            <Avatar size="lg">
-              <AvatarFallback>{post.initials}</AvatarFallback>
-            </Avatar>
-            <div className="flex flex-col text-sm">
-              <p className="font-semibold">{post.author}</p>
-              <time dateTime={post.dateTime}>{post.date}</time>
+      {/* Lớp phủ trùm cả thẻ: link kéo dài (after) và viền focus ôm trọn thẻ, không chỉ phần chữ. */}
+      <div className="absolute inset-0 flex flex-col justify-end">
+        <div className="bg-linear-to-b from-transparent to-(--color-alpha-black-40) pt-10xl">
+          <div className="flex items-start gap-4xl p-5xl text-white">
+            <div className="flex min-w-0 flex-1 flex-col gap-md">
+              <h2 className="text-display-xs font-semibold">
+                <a
+                  href={post.href}
+                  className="rounded-xs outline-none after:absolute after:inset-0 after:z-1 after:content-[''] focus-visible:after:shadow-focus-ring"
+                >
+                  {post.title}
+                </a>
+              </h2>
+              <p className="text-md">{post.excerpt}</p>
+            </div>
+            <div className="flex shrink-0 items-center gap-md">
+              <Avatar size="lg">
+                <AvatarFallback>{post.initials}</AvatarFallback>
+              </Avatar>
+              <div className="flex flex-col text-sm">
+                <p className="font-semibold">{post.author}</p>
+                <time dateTime={post.dateTime}>{post.date}</time>
+              </div>
             </div>
           </div>
         </div>

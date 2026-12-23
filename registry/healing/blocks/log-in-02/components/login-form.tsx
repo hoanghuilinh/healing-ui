@@ -49,19 +49,23 @@ export function LoginHeader({
   )
 }
 
-/** Form đăng nhập: email, mật khẩu (cách 20); hàng Remember · Forgot password; nút lg và Google, GitHub (cách 16). Các khối cách 24. */
+/**
+ * Form đăng nhập: email, mật khẩu (cách 20); hàng Remember · Forgot password; nút lg và Google, GitHub (cách 16). Các khối
+ * cách 24. Nối API đăng nhập qua onSubmit, hoặc action (Server Action).
+ */
 export function LoginForm({
   className,
+  onSubmit,
   ...props
 }: React.ComponentProps<"form">) {
   const id = React.useId()
-  const onSubmit = (event: React.FormEvent<HTMLFormElement>) => {
-    // Nối API đăng nhập của sản phẩm ở đây.
-    event.preventDefault()
-  }
   return (
     <form
-      onSubmit={onSubmit}
+      onSubmit={(event) => {
+        onSubmit?.(event)
+        // Không có action thì đừng để trình duyệt tải lại trang.
+        if (!props.action) event.preventDefault()
+      }}
       className={cn("flex flex-col gap-4xl", className)}
       {...props}
     >

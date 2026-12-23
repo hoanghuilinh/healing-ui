@@ -126,11 +126,21 @@ function VideoPlayer({
   children,
   labels: labelsProp,
   muted: mutedProp,
+  onClick,
+  onPlay,
+  onPause,
+  onEnded,
+  onTimeUpdate,
+  onLoadedMetadata,
+  onDurationChange,
+  onVolumeChange,
+  ref,
   ...props
 }: VideoPlayerProps) {
   const labels = useLabels("video-player", LABELS, labelsProp)
   const rootRef = React.useRef<HTMLDivElement>(null)
   const videoRef = React.useRef<HTMLVideoElement>(null)
+  React.useImperativeHandle(ref, () => videoRef.current!, [])
   const [playing, setPlaying] = React.useState(false)
   const [time, setTime] = React.useState(0)
   const [duration, setDuration] = React.useState(0)
@@ -217,7 +227,7 @@ function VideoPlayer({
       aria-label={label}
       onKeyDown={onKeyDown}
       className={cn(
-        "group/video relative aspect-video w-full overflow-hidden rounded-xl bg-black text-fg-white",
+        "group/video relative aspect-video w-full overflow-hidden rounded-xl bg-(--color-black) text-fg-white",
         // Viền mảnh vẽ đè (Figma stroke hairline alpha-black-10).
         "after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:border-(length:--border-width-hairline) after:border-(--color-alpha-black-10)",
         "[&:fullscreen]:max-w-[none] [&:fullscreen]:rounded-none",
@@ -230,16 +240,38 @@ function VideoPlayer({
         playsInline
         muted={mutedProp}
         className="size-full object-cover"
-        onClick={toggle}
-        onPlay={() => setPlaying(true)}
-        onPause={() => setPlaying(false)}
-        onEnded={() => setPlaying(false)}
-        onTimeUpdate={(e) => setTime(e.currentTarget.currentTime)}
-        onLoadedMetadata={(e) => setDuration(e.currentTarget.duration)}
-        onDurationChange={(e) => setDuration(e.currentTarget.duration)}
+        onClick={(e) => {
+          onClick?.(e)
+          if (!e.defaultPrevented) toggle()
+        }}
+        onPlay={(e) => {
+          setPlaying(true)
+          onPlay?.(e)
+        }}
+        onPause={(e) => {
+          setPlaying(false)
+          onPause?.(e)
+        }}
+        onEnded={(e) => {
+          setPlaying(false)
+          onEnded?.(e)
+        }}
+        onTimeUpdate={(e) => {
+          setTime(e.currentTarget.currentTime)
+          onTimeUpdate?.(e)
+        }}
+        onLoadedMetadata={(e) => {
+          setDuration(e.currentTarget.duration)
+          onLoadedMetadata?.(e)
+        }}
+        onDurationChange={(e) => {
+          setDuration(e.currentTarget.duration)
+          onDurationChange?.(e)
+        }}
         onVolumeChange={(e) => {
           setVolume(e.currentTarget.volume)
           setMuted(e.currentTarget.muted)
+          onVolumeChange?.(e)
         }}
         {...props}
       >
@@ -248,12 +280,13 @@ function VideoPlayer({
 
       {showOverlayAction && !playing ? (
         // Figma .Video overlay action: phủ đen 10%, nút tròn 64 nền trắng 30% mờ nền, hover 40%.
-        <div data-slot="video-overlay" className="absolute inset-0 flex items-center justify-center bg-(--color-alpha-black-10)">
+        // Lớp phủ không nhận chuột: bấm vào đâu trên hình cũng là bấm vào video, như lúc đang phát.
+        <div data-slot="video-overlay" className="pointer-events-none absolute inset-0 flex items-center justify-center bg-(--color-alpha-black-10)">
           <button
             type="button"
             aria-label={labels.play}
             onClick={toggle}
-            className="inline-flex size-16 cursor-pointer items-center justify-center rounded-full bg-(--color-alpha-white-30) text-fg-white outline-none backdrop-blur-md hover:bg-(--color-alpha-white-40) focus-visible:shadow-focus-ring-inverse [&>svg]:size-5"
+            className="pointer-events-auto inline-flex size-16 cursor-pointer items-center justify-center rounded-full bg-(--color-alpha-white-30) text-fg-white outline-none backdrop-blur-md hover:bg-(--color-alpha-white-40) focus-visible:shadow-focus-ring-inverse [&>svg]:size-5"
           >
             <MediaPlayIcon aria-hidden />
           </button>
@@ -265,7 +298,7 @@ function VideoPlayer({
           <div
             data-slot="video-actions-bar"
             className={cn(
-              "flex items-center bg-linear-to-b from-transparent to-black/30",
+              "flex items-center bg-linear-to-b from-transparent to-[color-mix(in_srgb,var(--color-black)_30%,transparent)]",
               "transition-opacity duration-200 motion-reduce:transition-none",
               // Đang phát: ẩn khi không rê chuột, hiện lại khi rê hoặc focus vào trong (Figma A11y: điều khiển hiện khi focus).
               playing && "opacity-0 group-hover/video:opacity-100 group-focus-within/video:opacity-100",

@@ -28,12 +28,12 @@ type Size = "xs" | "sm" | "md" | "lg"
 // Ô cao tối thiểu 32, 36, 40, 44 (như Input). Figma single-line: thẻ 20 (xs, sm), 24 (md, lg); chữ gõ cao như thẻ;
 // thẻ và chữ cách 6. Đệm ô trống: xs 6 · 8, sm 6 · 12, md 8 · 12, lg 10 · 12; có thẻ thì đệm trái nhỏ lại
 // (xs 6, sm và md 8, lg 10) và xs đệm dọc 4.
-const HAS_TAGS = "has-[[data-slot=tag-input-list]]"
+// Tên class phải viết đủ: Tailwind đọc chữ trong tệp, ghép bằng ${…} thì không sinh CSS.
 const BOX: Record<Size, { box: string; tag: TagSize; outerGap: string; text: string; control: string }> = {
-  xs: { box: `min-h-8 gap-sm px-md py-sm ${HAS_TAGS}:py-xs ${HAS_TAGS}:pl-sm`, tag: "sm", outerGap: "gap-sm", text: "text-sm", control: "h-5" },
-  sm: { box: `min-h-9 gap-sm px-xl py-sm ${HAS_TAGS}:pl-md`, tag: "sm", outerGap: "gap-sm", text: "text-sm", control: "h-5" },
-  md: { box: `min-h-10 gap-sm px-xl py-md ${HAS_TAGS}:pl-md`, tag: "md", outerGap: "gap-md", text: "text-md", control: "h-6" },
-  lg: { box: `min-h-11 gap-sm px-xl py-lg ${HAS_TAGS}:pl-lg`, tag: "md", outerGap: "gap-md", text: "text-md", control: "h-6" },
+  xs: { box: "min-h-8 gap-sm px-md py-sm has-[[data-slot=tag-input-list]]:py-xs has-[[data-slot=tag-input-list]]:pl-sm", tag: "sm", outerGap: "gap-sm", text: "text-sm", control: "h-5" },
+  sm: { box: "min-h-9 gap-sm px-xl py-sm has-[[data-slot=tag-input-list]]:pl-md", tag: "sm", outerGap: "gap-sm", text: "text-sm", control: "h-5" },
+  md: { box: "min-h-10 gap-sm px-xl py-md has-[[data-slot=tag-input-list]]:pl-md", tag: "md", outerGap: "gap-md", text: "text-md", control: "h-6" },
+  lg: { box: "min-h-11 gap-sm px-xl py-lg has-[[data-slot=tag-input-list]]:pl-lg", tag: "md", outerGap: "gap-md", text: "text-md", control: "h-6" },
 }
 
 // Figma layout=multi-line chỉ có size sm, md: xs dùng như sm, lg như md.
@@ -92,6 +92,7 @@ function TagInput({
   onKeyDown,
   onPaste,
   onBlur,
+  ref,
   ...props
 }: TagInputProps) {
   const labels = useLabels("tag-input", LABELS)
@@ -104,6 +105,9 @@ function TagInput({
   const listRef = React.useRef<HTMLUListElement>(null)
   const b = BOX[size]
   const multi = layout === "multi-line"
+  // Đổi layout thì ô nhập dựng lại thành phần tử mới: trỏ lại ref của nơi dùng.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  React.useImperativeHandle(ref, () => inputRef.current!, [multi])
 
   function commit(next: string[]) {
     if (value === undefined) setInner(next)

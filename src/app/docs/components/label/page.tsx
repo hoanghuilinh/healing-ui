@@ -5,17 +5,17 @@ import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
 import { LABEL_SHADCN_MAP } from "@/lib/shadcn-map"
 import { Badge } from "@/registry/healing/ui/badge"
+import { Checkbox } from "@/registry/healing/ui/checkbox"
 import { Field, FieldError, FieldLabel } from "@/registry/healing/ui/field"
 import { Input } from "@/registry/healing/ui/input"
 import { Label } from "@/registry/healing/ui/label"
+import { Switch } from "@/registry/healing/ui/switch"
 
 export const metadata: Metadata = { title: "Label" }
 
 const SIZES = ["sm", "md", "lg"] as const
 
-// Ô nhập dùng Input thật; checkbox, switch còn là thẻ input của trình duyệt tới khi Checkbox, Switch xong.
 const INPUT = "max-w-80"
-const CHECK = "peer size-4 shrink-0 accent-(--color-bg-brand-solid)"
 
 const PROPS = [
   ["size", "sm · md · lg: chữ Text sm, md, lg Medium (cao 20, 24, 28)", "sm"],
@@ -138,11 +138,11 @@ export default function LabelPage() {
           >
             <div className="flex max-w-96 flex-col gap-lg">
               <div className="flex items-center gap-md">
-                <input id="opt-remember" type="checkbox" className={CHECK} />
+                <Checkbox id="opt-remember" />
                 <Label htmlFor="opt-remember">Remember me</Label>
               </div>
               <div className="flex items-center gap-md">
-                <input id="opt-disabled" type="checkbox" disabled className={CHECK} />
+                <Checkbox id="opt-disabled" disabled />
                 <Label htmlFor="opt-disabled" subtext="(Coming soon)">
                   Sync contacts
                 </Label>
@@ -151,7 +151,7 @@ export default function LabelPage() {
                 <Label htmlFor="opt-notify" className="flex-1">
                   Email notifications
                 </Label>
-                <input id="opt-notify" type="checkbox" role="switch" className={CHECK} />
+                <Switch id="opt-notify" />
               </div>
             </div>
           </Section>

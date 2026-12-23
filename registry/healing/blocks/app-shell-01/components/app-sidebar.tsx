@@ -168,7 +168,7 @@ export function AppSidebar({ current }: { current: string }) {
         ) : null}
 
         {/* Nút đổi tài khoản ở góc trên bên phải (Figma: absolute, cách 8) để dòng email có trọn bề ngang. */}
-        <div className="relative flex items-center gap-md rounded-xl bg-primary_alt p-xl inset-ring inset-ring-(--color-border-secondary)">
+        <div className="relative flex items-center gap-md rounded-xl bg-primary-alt p-xl inset-ring inset-ring-(--color-border-secondary)">
           <Avatar size="lg">
             <AvatarFallback>OR</AvatarFallback>
           </Avatar>

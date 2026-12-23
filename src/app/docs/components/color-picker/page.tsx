@@ -31,6 +31,7 @@ const PROPS_POPOVER = [
   ["align", "cạnh canh popover với nút", "end (select: start)"],
   ["disabled", "khoá nút mở", "false"],
   ["alpha, swatches, swatchesAction, labels, formats, defaultFormat, variant", "chuyển cho ColorPicker bên trong", ""],
+  ["ref", "nút mở", ""],
 ] as const
 
 const PROPS_MODAL = [

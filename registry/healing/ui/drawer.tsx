@@ -96,7 +96,7 @@ const PLACE: Record<DrawerSide, { viewport: string; popup: string; hidden: strin
   },
   top: {
     viewport: "items-start",
-    popup: "max-h-[calc(100dvh-24px)] w-full",
+    popup: "max-h-[calc(100dvh-24px-var(--drawer-lift))] w-full",
     hidden: "data-starting-style:-translate-y-[calc(100%+8px)] data-ending-style:-translate-y-[calc(100%+8px)]",
     swipe: "translate-y-[var(--drawer-swipe-movement-y,0px)]",
   },
@@ -108,6 +108,21 @@ const EDGE: Record<DrawerSide, string> = {
   left: "border-r",
   bottom: "border-t rounded-t-2xl",
   top: "border-b rounded-b-2xl",
+}
+
+// Bàn phím ảo của điện thoại: --drawer-keyboard-inset là phần màn hình bị che (Base UI đo, đặt trên khung Viewport).
+// Khung ngăn đứng yên, chừa đáy đúng phần đó: thân co lại, chân (nút Lưu, ô soạn tin) nằm ngay trên bàn phím.
+// Màn thấp (điện thoại nằm ngang) luôn giữ 16rem cho nội dung: chân nằm sau bàn phím, ô đang gõ vẫn thấy đủ.
+// Không thêm transition cho khoảng chừa: Base UI đo ngay sau khi đặt biến để cuộn tới ô đang gõ.
+const KEYBOARD_LIFT = "[--drawer-lift:min(var(--drawer-keyboard-inset,0px),max(0px,100dvh-16rem))]"
+
+/**
+ * Chạm vào ô nhập: Base UI tự đặt focus (để trang không bị đẩy) rồi chỉ bắn lại `click`, chuỗi sự kiện chuột mất.
+ * Combobox mở danh sách bằng `mousedown`, nên bắn bù ngay trước `click` đó.
+ */
+function replayMouseDown({ target, nativeEvent, clientX, clientY }: React.MouseEvent) {
+  if (nativeEvent.isTrusted || !(target instanceof HTMLInputElement) || target.role !== "combobox") return
+  target.dispatchEvent(new MouseEvent("mousedown", { bubbles: true, cancelable: true, clientX, clientY }))
 }
 
 type DrawerContentProps = DrawerPrimitive.Popup.Props & {
@@ -152,65 +167,71 @@ function DrawerContent({
     []
   )
   return (
-    <DrawerPrimitive.Portal data-slot="drawer-portal">
-      <DrawerPrimitive.Backdrop
-        data-slot="drawer-overlay"
-        className={cn(
-          "fixed inset-0 z-50 bg-overlay/70 backdrop-blur-md opacity-[calc(1-var(--drawer-swipe-progress,0))]",
-          "transition-opacity duration-300 ease-out motion-reduce:transition-none data-swiping:duration-0 data-starting-style:opacity-0 data-ending-style:opacity-0",
-        )}
-      />
-      <DrawerPrimitive.Viewport
-        data-slot="drawer-viewport"
-        className={cn("fixed inset-0 z-50 flex", p.viewport, type === "floating" && "p-md", actionSheet && "justify-center")}
-      >
-        <DrawerPrimitive.Popup
-          data-slot="drawer-content"
-          data-side={side}
-          data-type={type}
-          data-size={size}
-          initialFocus={initialFocus ?? (actionSheet ? focusFirstAction : undefined)}
+    <DrawerPrimitive.VirtualKeyboardProvider>
+      <DrawerPrimitive.Portal data-slot="drawer-portal">
+        <DrawerPrimitive.Backdrop
+          data-slot="drawer-overlay"
           className={cn(
-            "relative flex flex-col text-sm text-primary outline-none",
-            !actionSheet && "overflow-hidden border-(--color-border-secondary-alt) bg-primary shadow-xl",
-            "transition-transform duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none data-swiping:duration-0 data-swiping:select-none",
-            p.popup,
-            p.swipe,
-            p.hidden,
-            horizontal && !sheet && !actionSheet && WIDTH[size],
-            type === "floating" && "rounded-2xl border",
-            type === "default" && EDGE[side],
-            // Sheet: bo trên 20, không viền; chừa vùng an toàn đáy (thanh home của iOS).
-            sheet && "rounded-t-3xl pb-[env(safe-area-inset-bottom)]",
-            sheet && detent === "large" && "h-[calc(100dvh-69px)]",
-            // Action sheet: thẻ và nút Huỷ cách nhau 8, cách mép 8; rộng tối đa 480 trên màn lớn.
-            actionSheet && "max-w-[480px] gap-md px-md pb-[max(var(--spacing-md),env(safe-area-inset-bottom))]",
-            className,
+            "fixed inset-0 z-50 bg-overlay/70 backdrop-blur-md opacity-[calc(1-var(--drawer-swipe-progress,0))]",
+            "transition-opacity duration-300 ease-out motion-reduce:transition-none data-swiping:duration-0 data-starting-style:opacity-0 data-ending-style:opacity-0",
           )}
-          {...props}
+        />
+        <DrawerPrimitive.Viewport
+          data-slot="drawer-viewport"
+          className={cn("fixed inset-0 z-50 flex", p.viewport, type === "floating" && "p-md", actionSheet && "justify-center")}
+          onClickCapture={replayMouseDown}
         >
-          <TypeContext.Provider value={type}>
-            {sheet && grabber ? (
-              <div data-slot="drawer-grabber" aria-hidden className="flex shrink-0 justify-center pt-md">
-                <span className="h-[5px] w-9 rounded-full bg-fg-quaternary" />
-              </div>
+          <DrawerPrimitive.Popup
+            data-slot="drawer-content"
+            data-side={side}
+            data-type={type}
+            data-size={size}
+            initialFocus={initialFocus ?? (actionSheet ? focusFirstAction : undefined)}
+            className={cn(
+              "relative flex flex-col text-sm text-primary outline-none",
+              !actionSheet && "overflow-hidden border-(--color-border-secondary-alt) bg-primary shadow-xl",
+              "transition-transform duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none data-swiping:duration-0 data-swiping:select-none",
+              KEYBOARD_LIFT,
+              // Ngăn dính cạnh trên thì thấp lại (max-h) thay vì chừa đáy.
+              side !== "top" && (type === "floating" ? "pb-[max(0px,var(--drawer-lift)-var(--spacing-md))]" : "pb-(--drawer-lift)"),
+              p.popup,
+              p.swipe,
+              p.hidden,
+              horizontal && !sheet && !actionSheet && WIDTH[size],
+              type === "floating" && "rounded-2xl border",
+              type === "default" && EDGE[side],
+              // Sheet: bo trên 20, không viền; chừa vùng an toàn đáy (thanh home của iOS).
+              sheet && "rounded-t-3xl pb-[max(env(safe-area-inset-bottom),var(--drawer-lift))]",
+              sheet && detent === "large" && "h-[calc(100dvh-69px)]",
+              // Action sheet: thẻ và nút Huỷ cách nhau 8, cách mép 8; rộng tối đa 480 trên màn lớn.
+              actionSheet && "max-w-[480px] gap-md px-md pb-[max(var(--drawer-lift)+var(--spacing-md),env(safe-area-inset-bottom))]",
+              className,
+            )}
+            {...props}
+          >
+            <TypeContext.Provider value={type}>
+              {sheet && grabber ? (
+                <div data-slot="drawer-grabber" aria-hidden className="flex shrink-0 justify-center pt-md">
+                  <span className="h-[5px] w-9 rounded-full bg-fg-quaternary" />
+                </div>
+              ) : null}
+              {children}
+            </TypeContext.Provider>
+            {showCloseButton && !actionSheet ? (
+              <DrawerClose
+                accessibleLabel={closeLabel}
+                className={cn(
+                  "absolute",
+                  sheet
+                    ? cn("right-2xl", grabber ? "top-[calc(var(--spacing-md)+5px+var(--spacing-2xl))]" : "top-2xl")
+                    : "top-[calc(var(--spacing-3xl)+2px)] right-3xl"
+                )}
+              />
             ) : null}
-            {children}
-          </TypeContext.Provider>
-          {showCloseButton && !actionSheet ? (
-            <DrawerClose
-              accessibleLabel={closeLabel}
-              className={cn(
-                "absolute",
-                sheet
-                  ? cn("right-2xl", grabber ? "top-[calc(var(--spacing-md)+5px+var(--spacing-2xl))]" : "top-2xl")
-                  : "top-[calc(var(--spacing-3xl)+2px)] right-3xl"
-              )}
-            />
-          ) : null}
-        </DrawerPrimitive.Popup>
-      </DrawerPrimitive.Viewport>
-    </DrawerPrimitive.Portal>
+          </DrawerPrimitive.Popup>
+        </DrawerPrimitive.Viewport>
+      </DrawerPrimitive.Portal>
+    </DrawerPrimitive.VirtualKeyboardProvider>
   )
 }
 

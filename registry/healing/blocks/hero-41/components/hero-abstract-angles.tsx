@@ -119,7 +119,8 @@ export function HeroAbstractAngles({
               anywhere.
             </p>
           </div>
-          <div className="flex w-full flex-col-reverse gap-xl tablet:w-auto tablet:flex-row">
+          {/* z-10: viền focus của nút nằm trên phần cạnh xiên ngay dưới. */}
+          <div className="relative z-10 flex w-full flex-col-reverse gap-xl tablet:w-auto tablet:flex-row">
             <Button
               size="xl"
               hierarchy="secondary"

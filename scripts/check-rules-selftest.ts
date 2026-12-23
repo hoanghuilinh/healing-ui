@@ -22,8 +22,8 @@ function runCheck(): { code: number; out: string } {
   }
 }
 
-/** content: tạo file mới rồi xoá; prepend: chèn vào đầu một file có sẵn rồi hoàn lại. */
-type Case = { name: string; file: string; content?: string; prepend?: string; expect: string[] }
+/** content: tạo file mới rồi xoá; prepend: chèn vào đầu một file có sẵn rồi hoàn lại. reject: dòng không được báo (báo nhầm). */
+type Case = { name: string; file: string; content?: string; prepend?: string; expect: string[]; reject?: string[] }
 
 const CASES: Case[] = [
   {
@@ -49,6 +49,25 @@ const CASES: Case[] = [
     file: "registry/healing/ui/dot.tsx",
     prepend: '// Viền đậm hơn (FB-12, Linh duyệt).\nexport const _selftest = "Hoàng Linh duyệt đơn"\n',
     expect: ["registry/healing/ui/dot.tsx:1  [Ghi chú nội bộ (chuyển sang docs/mapping)]"],
+  },
+  {
+    name: "classes: tên không sinh CSS, tên ghép chuỗi, biến không khai báo, outline thiếu kiểu nét (giá trị so sánh, khoá tra bảng không tính)",
+    file: "registry/healing/ui/_selftest.tsx",
+    content: `import { cn } from "@/registry/healing/lib/utils"
+const ON = "has-[input:focus]"
+const PAD: Record<string, string> = { sm: "p-sm", md: "p-md" }
+export const A = ({ size }: { size?: string }) => (
+  <i className={cn("flex bg-white p-md", \`\${ON}:shadow-sm\`, size === "md" && "gap-md", PAD[size ?? "sm"])} />
+)
+export const B = () => <i className="border-(--color-khong-co) outline-none focus-visible:outline-2" />
+`,
+    expect: [
+      "_selftest.tsx:5  [classes]  class không sinh CSS: bg-white",
+      "_selftest.tsx:5  [classes]  tên class ghép chuỗi, viết đủ tên: ${…}:shadow-sm",
+      "_selftest.tsx:7  [classes]  biến không khai báo: --color-khong-co",
+      "_selftest.tsx:7  [classes]  thêm focus-visible:outline-solid cạnh focus-visible:outline-2",
+    ],
+    reject: ["class không sinh CSS: md", "class không sinh CSS: sm"],
   },
   {
     name: "docs-props: prop và giá trị mới chưa có trong bảng API",
@@ -85,6 +104,26 @@ const CASES: Case[] = [
     file: "registry/healing/ui/dot.tsx",
     prepend: 'const LABELS = { _selftest: "x" }\nexport const _t = () => useLabels("dots", LABELS)\n',
     expect: ['nhóm chữ "dots" phải trùng tên file: "dot"', "labels-vi.ts  [labels]  thiếu dot._selftest", "labels-ja.ts  [labels]  thiếu dot._selftest"],
+  },
+  {
+    name: "own-props: component mất ref, sự kiện của mình, hoặc nuốt sự kiện của nơi dùng",
+    file: "registry/healing/ui/_selftest.tsx",
+    content: `import * as React from "react"
+type A = Omit<React.ComponentProps<"div">, "id"> & { size?: "sm" }
+export function A({ size, ...props }: A) {
+  const own = React.useRef<HTMLDivElement>(null)
+  return <div ref={own} id={size} onBlur={() => own.current?.focus()} {...props} />
+}
+export function B({ onBlur, ...props }: A) {
+  return <div onBlur={onBlur} {...props} onFocus={() => {}} />
+}
+`,
+    expect: [
+      "_selftest.tsx:5  [own-props]  ref trên <div>: nơi dùng truyền ref thì ref của component bị mất",
+      "_selftest.tsx:5  [own-props]  onBlur trên <div>: nơi dùng truyền onBlur thì onBlur của component bị mất",
+      "_selftest.tsx:8  [own-props]  onFocus trên <div>: nơi dùng truyền onFocus thì onFocus của nơi dùng bị mất",
+    ],
+    reject: ["[own-props]  id trên", "_selftest.tsx:8  [own-props]  onBlur"],
   },
   {
     name: "registry-names: hai block có file trùng tên khác nội dung",
@@ -130,6 +169,7 @@ for (const c of CASES) {
     console.log(`${c.name}: exit ${r.code}`)
     if (r.code === 0) fail("check:rules không báo lỗi")
     for (const e of c.expect) if (!r.out.includes(e)) fail(`thiếu dòng chứa "${e}"`)
+    for (const e of c.reject ?? []) if (r.out.includes(e)) fail(`báo nhầm dòng chứa "${e}"`)
   } finally {
     if (before !== null) writeFileSync(path, before)
     else rmSync(path, { force: true })

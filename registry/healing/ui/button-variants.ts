@@ -50,12 +50,12 @@ const buttonVariants = cva(
         secondary: [
           "bg-primary text-secondary before:border before:border-primary",
           "hover:bg-primary-hover hover:text-secondary-hover active:bg-primary-pressed active:text-secondary-hover",
-          "shadow-xs-skeuomorphic focus-visible:shadow-focus-ring-shadow-xs-skeuomorphic data-disabled:not-data-loading:shadow-xs",
+          "shadow-xs-skeuomorphic focus-visible:shadow-focus-ring-shadow-xs-skeuomorphic data-disabled:not-data-loading:not-focus-visible:shadow-xs",
         ],
         "secondary-brand": [
           "bg-brand-primary text-brand-secondary before:border before:border-brand-subtle",
           "hover:bg-brand-secondary hover:text-brand-secondary-hover active:bg-brand-primary-pressed active:text-brand-primary",
-          "shadow-xs-skeuomorphic focus-visible:shadow-focus-ring-shadow-xs-skeuomorphic data-disabled:not-data-loading:shadow-xs",
+          "shadow-xs-skeuomorphic focus-visible:shadow-focus-ring-shadow-xs-skeuomorphic data-disabled:not-data-loading:not-focus-visible:shadow-xs",
         ],
         "secondary-subtle": [
           "bg-tertiary text-secondary hover:bg-tertiary-hover hover:text-secondary-hover",

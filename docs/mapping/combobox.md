@@ -51,3 +51,8 @@ Thanh lọc (Figma Filter bar) dùng Multi-select: ô bấm như Select, bảng 
 - Khác Figma có lý do: Figma ghi Space chọn dòng; focus nằm trong ô tìm nên Space gõ dấu cách, Enter chọn hoặc bỏ dòng đang trỏ.
 - Trỏ dòng bằng phím hiện thêm viền trong 2 px focus-ring (Figma `.Multi-select menu item` và `.Select menu item` state=focused); trước chỉ đổi nền, rất khó thấy. Áp dụng cho mọi Combobox.
 - Áp dụng và Huỷ là việc của nơi dùng: giữ một bản nháp, mở bảng thì chép giá trị đang dùng, chỉ Áp dụng mới ghi lại (mẫu "Ô bấm, ô tìm trong bảng").
+
+## Phím Esc và nối với Input group (23/12/2026)
+
+- Base UI xoá chữ và mọi giá trị đã chọn khi bấm Esc lúc danh sách đang đóng, và giữ phím không cho Dialog đóng. Healing bỏ phần đó: Esc chỉ đóng danh sách; danh sách đã đóng thì phím đi tiếp ra ngoài. Bỏ chọn bằng nút X, xoá hết chữ, hoặc Backspace trên chip. Lý do: Esc là phím "thoát", không phải "xoá" (APG cho phép xoá nhưng mất cả nhóm lựa chọn vì một phím là quá đắt).
+- Ô gõ giữ `data-slot="input-group-control"` để khung Input group vẽ viền focus, lỗi, khoá như mọi ô khác (thay cho cách sửa ngày 17/12).

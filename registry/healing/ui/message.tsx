@@ -487,7 +487,7 @@ function MessageLink({ className, ...props }: React.ComponentProps<"a">) {
     <a
       data-slot="message-link"
       className={cn(
-        "text-md break-all text-brand-secondary underline-offset-2 outline-none hover:underline focus-visible:rounded-xs focus-visible:shadow-focus-ring",
+        "box-decoration-clone text-md break-all text-brand-secondary underline-offset-2 outline-none hover:underline focus-visible:rounded-xs focus-visible:shadow-focus-ring",
         className
       )}
       {...props}

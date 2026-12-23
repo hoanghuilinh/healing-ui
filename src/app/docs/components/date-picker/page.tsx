@@ -53,6 +53,7 @@ const PROPS = [
   ["isDateDisabled", "hàm (date) => boolean: ngày không chọn được", ""],
   ["disabled", "khoá nút mở", "false"],
   ["open, defaultOpen, onOpenChange", "điều khiển lịch nổi", ""],
+  ["ref", "nút mở, để form đưa focus về khi báo lỗi", ""],
   [
     "locale",
     "chuỗi Intl cho chữ trên nút và lịch",

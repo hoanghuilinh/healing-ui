@@ -40,11 +40,12 @@ const ValueCtx = React.createContext<{ value: unknown; select: (v: unknown) => v
 type TabsProps = Omit<TabsPrimitive.Root.Props, "className"> & { className?: string }
 
 /** Vùng gồm danh sách tab và các panel. value, defaultValue, onValueChange; orientation vertical cho tab dọc. */
-function Tabs({ className, orientation = "horizontal", onValueChange, ...props }: TabsProps) {
+function Tabs({ className, orientation = "horizontal", onValueChange, ref, ...props }: TabsProps) {
   // Ghi lại tab đang chọn (kể cả lựa chọn tự động lúc đầu) cho TabsSelect hiển thị.
   const [inner, setInner] = React.useState<unknown>(props.value ?? props.defaultValue ?? null)
   const value = props.value !== undefined ? props.value : inner
   const rootRef = React.useRef<HTMLDivElement>(null)
+  React.useImperativeHandle(ref, () => rootRef.current!, [])
   // TabsSelect đổi tab bằng cách bấm đúng TabsTrigger: Base UI vẫn giữ trạng thái (có điều khiển hay không).
   const select = React.useCallback((v: unknown) => {
     const tab = Array.from(rootRef.current?.querySelectorAll<HTMLElement>("[data-slot=tabs-trigger]") ?? []).find(
@@ -134,6 +135,7 @@ function TabsList({
   scrollButtons,
   scrollLabels,
   children,
+  ref,
   ...props
 }: TabsListProps) {
   const labels = useLabels("tabs", LABELS)
@@ -141,7 +143,10 @@ function TabsList({
   const selected = React.useContext(ValueCtx)?.value
   const horizontal = orientation === "horizontal"
   const scroll = scrollButtons && horizontal
-  const ref = React.useRef<HTMLDivElement>(null)
+  const own = React.useRef<HTMLDivElement>(null)
+  // Bật, tắt nút cuộn thì hàng tab dựng lại thành phần tử mới: trỏ lại ref của nơi dùng.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  React.useImperativeHandle(ref, () => own.current!, [scroll])
   // overflow null: chưa đo (HTML từ máy chủ). Khi đó vẫn cho cuộn, để trang không tràn trước khi JavaScript chạy.
   const [edge, setEdge] = React.useState<{ overflow: boolean | null; start: boolean; end: boolean }>({
     overflow: null,
@@ -151,7 +156,7 @@ function TabsList({
   const scrolls = horizontal && edge.overflow !== false
   const value = React.useMemo(() => ({ type, size, orientation, scrolls }), [type, size, orientation, scrolls])
   React.useEffect(() => {
-    const el = ref.current
+    const el = own.current
     if (!horizontal || !el) return
     const update = () => {
       const max = el.scrollWidth - el.clientWidth
@@ -171,7 +176,7 @@ function TabsList({
   }, [horizontal, children])
   // Tab đang chọn khuất ngoài khung (mở trang ở tab cuối trên điện thoại, thu hẹp cửa sổ): cuộn hàng tới đó, không cuộn trang.
   React.useEffect(() => {
-    const el = ref.current
+    const el = own.current
     const tab = el?.querySelector<HTMLElement>("[data-slot=tabs-trigger][data-active]")
     if (!horizontal || !el || !tab || el.scrollWidth <= el.clientWidth) return
     const start = tab.offsetLeft - 4
@@ -179,11 +184,11 @@ function TabsList({
     if (el.scrollLeft > start) el.scrollLeft = start
     else if (el.scrollLeft < end) el.scrollLeft = end
   }, [horizontal, selected, scrolls])
-  const by = (dir: -1 | 1) => ref.current?.scrollBy({ left: dir * ref.current.clientWidth * 0.8 })
+  const by = (dir: -1 | 1) => own.current?.scrollBy({ left: dir * own.current.clientWidth * 0.8 })
   const lineFamily = isLine(type) || isFilled(type)
   const list = (
     <TabsPrimitive.List
-      ref={ref}
+      ref={own}
       data-slot="tabs-list"
       data-type={type}
       data-size={size}
@@ -311,10 +316,10 @@ const PILL: Partial<Record<TabsType, string>> = {
 }
 // Vòng focus của mọi kiểu trừ track (track có sẵn đệm 4 nên vòng luôn vừa rãnh). Theo Figma vòng nằm ngoài tab;
 // khi hàng tab là khung cuộn thì vẽ phía trong, vì khung cuộn cắt phần tràn ra ngoài.
-const FOCUS = { out: "focus-visible:shadow-focus-ring", in: "focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--color-focus-ring)" }
+const FOCUS = { out: "focus-visible:shadow-focus-ring", in: "focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--color-focus-ring) focus-visible:outline-solid" }
 const FOCUS_FILLED = {
   out: "focus-visible:*:data-[slot=tabs-trigger-content]:shadow-focus-ring",
-  in: "focus-visible:*:data-[slot=tabs-trigger-content]:outline-2 focus-visible:*:data-[slot=tabs-trigger-content]:-outline-offset-2 focus-visible:*:data-[slot=tabs-trigger-content]:outline-(--color-focus-ring)",
+  in: "focus-visible:*:data-[slot=tabs-trigger-content]:outline-2 focus-visible:*:data-[slot=tabs-trigger-content]:-outline-offset-2 focus-visible:*:data-[slot=tabs-trigger-content]:outline-(--color-focus-ring) focus-visible:*:data-[slot=tabs-trigger-content]:outline-solid",
 }
 // Figma disabled: cả tab mờ 50%, màu giữ như chưa chọn; rê chuột không đổi.
 const DISABLED_HOVER = "data-disabled:hover:bg-transparent data-disabled:hover:text-quaternary data-disabled:hover:[&_svg]:text-fg-quaternary"
