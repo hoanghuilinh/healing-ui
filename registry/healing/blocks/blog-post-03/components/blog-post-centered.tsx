@@ -360,7 +360,7 @@ const ARTICLE = (
           Image courtesy of Scott Webb via{" "}
           <a
             href="#image-source"
-            className="rounded-xs underline outline-none focus-visible:shadow-focus-ring"
+            className="rounded-xs box-decoration-clone underline outline-none focus-visible:shadow-focus-ring"
           >
             Pexels
           </a>
@@ -441,7 +441,7 @@ const ARTICLE = (
           Image courtesy of Leon via{" "}
           <a
             href="#image-source"
-            className="rounded-xs underline outline-none focus-visible:shadow-focus-ring"
+            className="rounded-xs box-decoration-clone underline outline-none focus-visible:shadow-focus-ring"
           >
             Unsplash
           </a>

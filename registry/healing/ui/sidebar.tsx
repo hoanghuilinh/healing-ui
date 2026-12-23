@@ -242,13 +242,16 @@ function SidebarHeader({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
-/** Phần cuộn chứa các nhóm mục (Figma Navigation: đệm ngang 16; thu gọn 12). */
+/**
+ * Phần cuộn chứa các nhóm mục (Figma Navigation: đệm ngang 16; thu gọn 12). Vùng cuộn nới thêm 4 px trên, dưới để viền
+ * focus của mục đầu, mục cuối không bị cắt; vị trí các mục không đổi.
+ */
 function SidebarContent({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="sidebar-content"
       className={cn(
-        "flex min-h-0 flex-1 flex-col gap-xl overflow-x-hidden overflow-y-auto px-2xl group-data-collapsed/sidebar:items-center group-data-collapsed/sidebar:px-xl",
+        "-mt-xs flex min-h-0 flex-1 flex-col gap-xl overflow-x-hidden overflow-y-auto px-2xl py-xs group-data-collapsed/sidebar:items-center group-data-collapsed/sidebar:px-xl",
         className
       )}
       {...props}
@@ -334,7 +337,8 @@ type SidebarMenuButtonProps = useRender.ComponentProps<"button"> & {
 
 const MENU_BUTTON = cn(
   "group/menu-button flex w-full min-w-0 items-center gap-md overflow-hidden rounded-md px-md text-left text-sm font-medium text-secondary outline-none transition-colors",
-  "hover:bg-primary-hover hover:text-secondary-hover focus-visible:shadow-focus-ring",
+  // Nổi lên khi focus: nền của mục kế dưới (trang hiện tại, hover) không che cạnh dưới của viền.
+  "hover:bg-primary-hover hover:text-secondary-hover focus-visible:relative focus-visible:z-10 focus-visible:shadow-focus-ring",
   "disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50",
   "data-active:bg-secondary data-active:font-semibold data-active:text-primary data-active:hover:bg-secondary-hover",
   "[&>svg]:size-5 [&>svg]:shrink-0 [&>svg]:text-fg-quaternary hover:[&>svg]:text-fg-quaternary-hover data-active:[&>svg]:text-fg-secondary data-active:hover:[&>svg]:text-fg-secondary",
@@ -522,7 +526,7 @@ function SidebarMenuSubButton({ className, isActive = false, size = "md", render
         ...({ "data-slot": "sidebar-menu-sub-button", "data-size": size } as object),
         ...(isActive ? ({ "data-active": "", "aria-current": "page" } as object) : {}),
         className: cn(
-          "group/sub relative flex w-full items-center pl-[28px] text-sm font-medium text-secondary outline-none",
+          "group/sub relative flex w-full items-center pl-[28px] text-sm font-medium text-secondary outline-none focus-visible:z-10",
           "before:absolute before:inset-y-0 before:left-[18px] before:w-px before:bg-(--color-border-secondary)",
           "data-active:font-semibold data-active:text-primary data-active:before:left-[17px] data-active:before:w-0.5 data-active:before:bg-(--color-fg-brand-primary)",
           "aria-disabled:pointer-events-none aria-disabled:opacity-50",

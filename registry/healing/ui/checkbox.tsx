@@ -13,7 +13,7 @@ import { cn } from "@/registry/healing/lib/utils"
 
 const checkboxVariants = cva(
   [
-    "group/checkbox relative inline-flex shrink-0 cursor-pointer items-center justify-center outline-none",
+    "group/checkbox peer relative inline-flex shrink-0 cursor-pointer items-center justify-center outline-none",
     "bg-primary inset-ring inset-ring-(--color-border-control) hover:inset-ring-(--color-border-control-hover)",
     "transition-[background-color,box-shadow] duration-100 motion-reduce:transition-none",
     // Vùng bấm rộng hơn ô (WCAG 2.5.8): vô hình, không đổi hình.

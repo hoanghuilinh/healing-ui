@@ -256,7 +256,7 @@ export function BlogSectionCarousel({
       <div className="flex flex-col gap-7xl">
         <Carousel
           aria-label="Blog posts"
-          className="gap-y-5xl [--inset:max(16px,calc((100%_-_1280px)/2_+_16px))] tablet:[--inset:max(20px,calc((100%_-_1280px)/2_+_20px))] [&_[data-slot=carousel-content]]:scroll-pl-(--inset) [&_[data-slot=carousel-content]]:rounded-none [&_[data-slot=carousel-content]]:bg-transparent"
+          className="gap-y-5xl [--inset:max(16px,calc((100%_-_1280px)/2_+_16px))] tablet:[--inset:max(20px,calc((100%_-_1280px)/2_+_20px))] [&_[data-slot=carousel-content]]:-my-xs [&_[data-slot=carousel-content]]:scroll-pl-(--inset) [&_[data-slot=carousel-content]]:rounded-none [&_[data-slot=carousel-content]]:bg-transparent [&_[data-slot=carousel-content]]:py-xs"
         >
           <CarouselContent className="gap-3xl px-(--inset) tablet:gap-5xl">
             {posts.map((p) => (

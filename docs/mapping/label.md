@@ -20,7 +20,7 @@
 | `Subtext` + text | BOOLEAN + TEXT | `subtext?: ReactNode` | Chữ thường, `text-tertiary` |
 | `Badge` | BOOLEAN + INSTANCE | `badge?: ReactNode` | Đặt sau nhãn và chữ phụ. Duyệt ghi "Badge là children cuối"; code làm prop để dấu `*` luôn sát chữ |
 | `Help icon` | BOOLEAN | (không có) | Help icon và tooltip đặt ngoài label (FB-55), để trình đọc không gộp tên |
-| `State` disabled | VARIANT | tự đổi qua `peer-disabled` hoặc khung `data-disabled` | `text-disabled` |
+| `State` disabled | VARIANT | tự đổi qua control đứng trước (`peer-disabled`, `peer-data-disabled`) hoặc khung `data-disabled` | `text-disabled` |
 | `Surface` on-brand | VARIANT | `surface?:` default · on-brand | `text-secondary-on-brand`, chữ phụ `text-tertiary-on-brand` |
 
 ## Giải phẫu
@@ -32,7 +32,7 @@
 | lg | Text lg | spacing-sm | spacing-xxs |
 
 - `*`: `text-error-required`; trong khung `data-invalid` đổi sang `text-error-primary`.
-- Nhãn của lựa chọn (checkbox, switch): control đứng trước với class `peer` để nhãn tự đổi màu khi khoá.
+- Nhãn của lựa chọn: Checkbox, Radio, Switch đứng trước Label đã có sẵn class `peer` nên nhãn tự đổi màu khi khoá (như shadcn); thẻ `input` của trình duyệt thì tự thêm class `peer`.
 
 ## Khác shadcn
 

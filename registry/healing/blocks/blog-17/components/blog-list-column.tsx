@@ -189,7 +189,7 @@ function EmailCapture() {
         <Input id={`${id}-email`} name="email" type="email" size="lg" className="py-xl" placeholder="Enter your email" autoComplete="email" required />
         <FieldDescription>
           We care about your data in our{" "}
-          <a href="#privacy" className="rounded-xs underline underline-offset-2 outline-none focus-visible:shadow-focus-ring">
+          <a href="#privacy" className="rounded-xs box-decoration-clone underline underline-offset-2 outline-none focus-visible:shadow-focus-ring">
             privacy policy
           </a>
           .

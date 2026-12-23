@@ -17,7 +17,7 @@ type SwitchVariant = "default" | "ultra" | "glossy"
 // Rãnh: bo tròn, padding 2. Tắt nền bg-tertiary; bật nền brand-control, bóng skeuomorphic, bỏ viền.
 const switchVariants = cva(
   [
-    "group/switch relative inline-flex shrink-0 cursor-pointer items-center rounded-full p-xxs outline-none",
+    "group/switch peer relative inline-flex shrink-0 cursor-pointer items-center rounded-full p-xxs outline-none",
     "bg-tertiary hover:bg-tertiary-hover",
     "transition-[background-color,box-shadow] duration-150 motion-reduce:transition-none",
     // Vùng bấm tối thiểu 24 px (WCAG 2.5.8) cho cỡ sm cao 20: vô hình, không đổi hình.

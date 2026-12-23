@@ -25,7 +25,7 @@ export function CalendarRangeDemo() {
     to: new Date(2026, 9, 14),
   })
   return (
-    <div className="flex flex-col gap-xl overflow-x-auto">
+    <div className="-m-xs flex flex-col gap-xl overflow-x-auto p-xs">
       <Calendar
         mode="range"
         numberOfMonths={2}

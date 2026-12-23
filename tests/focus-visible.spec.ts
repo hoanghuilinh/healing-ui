@@ -4,8 +4,16 @@ import { PAGES } from "./pages"
 
 // WCAG 2.4.7: phần tử đang focus bằng bàn phím phải nhìn ra được. axe không kiểm việc này, và nhìn class cũng không đủ:
 // viền có thể bị khung overflow-hidden cắt, bị outline-none tắt nét, bị một state khác đè. Nên chụp vùng quanh phần tử
-// trước và sau khi focus rồi đếm điểm ảnh đổi, so với chu vi của nó (vòng dày 2 px khép kín cho khoảng 2).
-const MIN_RATIO = 0.8
+// trước và sau khi focus rồi đếm điểm ảnh đổi, so với chu vi của nó: vòng dày 2 px khép kín cho khoảng 2 (phần tử nhỏ, góc
+// bo lớn thì khoảng 1,6), vòng mất một cạnh thì xuống dưới 1,5.
+const MIN_RATIO = 1.5
+/** Dấu hiệu focus không phải vòng khép kín, tính bằng data-slot. */
+const LOWER_RATIO: Record<string, number> = {
+  // Một vạch đậm 2 px giữa vùng kéo rộng 24 px.
+  "resizable-handle": 0.8,
+  // Tab đang chọn kiểu gạch chân: cạnh dưới đã là gạch cùng màu với viền nên không tính là đổi.
+  "tabs-trigger": 1.2,
+}
 /** Mỗi trang chỉ cần thử vài phần tử giống hệt nhau (cùng data-slot, cùng class). */
 const PER_KIND = 2
 /**
@@ -22,15 +30,17 @@ const DOCS = PAGES.filter((p) =>
 )
 const VIEWS = PAGES.filter((p) => p.startsWith("/view/"))
 
-type Box = { x: number; y: number; w: number; h: number }
+type Rect = { x: number; y: number; w: number; h: number }
+/** parts: link gãy dòng có một mảnh trên mỗi dòng, viền ôm từng mảnh chứ không ôm khung chung. */
+type Box = Rect & { parts?: Rect[] }
 
 const FOCUSABLE =
   "a[href], button, input:not([type=hidden]), select, textarea, summary, [tabindex], [contenteditable=true]"
 
-/** Gom phần tử nhận focus vào window.__targets, trả về số lượng. */
-async function collect(page: Page, perKind: number) {
+/** Gom phần tử nhận focus vào window.__targets, trả về số lượng. wholePage: cả thanh trên, mục lục, mã mẫu của trang docs. */
+async function collect(page: Page, perKind: number, wholePage = false) {
   return page.evaluate(
-    ({ selector, perKind, ownSign }) => {
+    ({ selector, perKind, ownSign, wholePage }) => {
       // Mục tài liệu (cài đặt, mã mẫu, bảng API) là giao diện của trang docs, không phải ví dụ component.
       const DOC = [
         "installation",
@@ -40,9 +50,10 @@ async function collect(page: Page, perKind: number) {
         "api-reference",
         "shadcn-diff",
       ]
-      const root =
-        document.querySelector("#block") ?? document.querySelector("main")!
-      const inDocs = location.pathname.startsWith("/docs/")
+      const root = wholePage
+        ? document.body
+        : (document.querySelector("#block") ?? document.querySelector("main")!)
+      const inDocs = !wholePage && location.pathname.startsWith("/docs/")
       const seen = new Map<string, number>()
       const shown = [...root.querySelectorAll<HTMLElement>(selector)].filter(
         (el) => {
@@ -54,7 +65,9 @@ async function collect(page: Page, perKind: number) {
           }
           if (
             el.matches(":disabled, [aria-hidden=true]") ||
-            el.closest("[inert], pre")
+            el.closest("[inert], pre") ||
+            // Link trong vùng soạn thảo: con trỏ gõ đi qua, Tab không dừng ở đó.
+            el.parentElement?.closest("[contenteditable=true]")
           )
             return false
           if (ownSign.includes(el.dataset.slot ?? "")) return false
@@ -87,7 +100,7 @@ async function collect(page: Page, perKind: number) {
       ;(window as unknown as { __targets: HTMLElement[] }).__targets = targets
       return targets.length
     },
-    { selector: FOCUSABLE, perKind, ownSign: OWN_SIGN }
+    { selector: FOCUSABLE, perKind, ownSign: OWN_SIGN, wholePage }
   )
 }
 
@@ -102,11 +115,10 @@ async function place(page: Page, i: number) {
       inline: "nearest",
       behavior: "instant",
     })
-    const box = (e: Element) => {
-      const r = e.getBoundingClientRect()
-      return { x: r.x, y: r.y, w: r.width, h: r.height }
-    }
-    const boxes = [box(el)]
+    const rect = (r: DOMRect) => ({ x: r.x, y: r.y, w: r.width, h: r.height })
+    const box = (e: Element): Box => rect(e.getBoundingClientRect())
+    const parts = [...el.getClientRects()].map(rect)
+    const boxes = [parts.length > 1 ? { ...box(el), parts } : box(el)]
     // Link phủ cả thẻ (::after tuyệt đối): viền ôm khung định vị gần nhất, dù khung đó cao hơn màn hình.
     const after = getComputedStyle(el, "::after")
     if (
@@ -135,6 +147,7 @@ async function place(page: Page, i: number) {
       .slice(0, 40)
     return {
       boxes,
+      slot: el.dataset.slot ?? "",
       label: `${section ? `#${section} ` : ""}${el.dataset.slot ?? el.tagName.toLowerCase()} "${name}"`,
     }
   }, i)
@@ -144,7 +157,15 @@ const focusTarget = (page: Page, i: number) =>
   page.evaluate((i) => {
     const el = (window as unknown as { __targets: HTMLElement[] }).__targets[i]
     el.focus({ preventScroll: true })
-    return document.activeElement === el && el.matches(":focus-visible")
+    if (document.activeElement !== el || !el.matches(":focus-visible"))
+      return null
+    // Còn viền mặc định của trình duyệt là component chưa có kiểu focus riêng: dự án cài về sẽ thấy viền mờ của shadcn.
+    // Ô range ẩn của Slider thì nút kéo vẽ viền thay.
+    return {
+      ownStyle:
+        getComputedStyle(el).outlineStyle !== "auto" ||
+        el.matches("[type=range]"),
+    }
   }, i)
 
 /** Số điểm ảnh khác nhau trong từng khung (hai ảnh cùng cỡ, chụp từ góc clip). */
@@ -203,22 +224,26 @@ async function changed(
   )
 }
 
-/** Chu vi phần khung nằm trong màn hình 1280 × 900 (panel, thẻ cao hơn màn hình thì cạnh dưới không tính). */
-function visiblePerimeter({ x, y, w, h }: Box) {
+/**
+ * Chu vi phần nhìn thấy được trong màn hình 1280 × 900: cạnh nằm ngoài, hoặc sát mép tới mức viền (rộng 4 px ra ngoài) lọt ra
+ * khỏi màn hình thì không tính.
+ */
+function visiblePerimeter({ x, y, w, h, parts }: Box): number {
+  if (parts) return parts.reduce((sum, p) => sum + visiblePerimeter(p), 0)
   const width = Math.max(0, Math.min(x + w, 1280) - Math.max(x, 0))
   const height = Math.max(0, Math.min(y + h, 900) - Math.max(y, 0))
   const sides = [
-    y >= 0 && width,
-    y + h <= 900 && width,
-    x >= 0 && height,
-    x + w <= 1280 && height,
+    y >= 4 && width,
+    y + h <= 896 && width,
+    x >= 4 && height,
+    x + w <= 1276 && height,
   ]
   return sides.reduce<number>((sum, side) => sum + Number(side), 0)
 }
 
-async function weakFocus(page: Page, perKind: number) {
+async function weakFocus(page: Page, perKind: number, wholePage = false) {
   const weak: string[] = []
-  const total = await collect(page, perKind)
+  const total = await collect(page, perKind, wholePage)
   for (let i = 0; i < total; i++) {
     const target = await place(page, i)
     if (!target) continue
@@ -246,14 +271,18 @@ async function weakFocus(page: Page, perKind: number) {
       })
     const before = await shot()
     // Phần tử không giữ focus (nhường cho mục bên trong) hoặc không vẽ viền khi focus bằng lệnh thì bỏ qua.
-    if (!(await focusTarget(page, i))) continue
+    const focused = await focusTarget(page, i)
+    if (!focused) continue
+    if (!focused.ownStyle)
+      weak.push(`${target.label}: không có kiểu focus riêng`)
     const counts = await changed(page, before, await shot(), clip, target.boxes)
     const ratio = Math.max(
       ...counts.map(
         (n, k) => n / Math.max(1, visiblePerimeter(target.boxes[k]))
       )
     )
-    if (ratio < MIN_RATIO) weak.push(`${target.label}: ${ratio.toFixed(2)}`)
+    if (ratio < (LOWER_RATIO[target.slot] ?? MIN_RATIO))
+      weak.push(`${target.label}: ${ratio.toFixed(2)}`)
   }
   return weak
 }
@@ -271,6 +300,14 @@ async function open(page: Page, path: string) {
   // Một phím bất kỳ để trình duyệt coi người dùng đang đi bằng bàn phím (:focus-visible).
   await page.keyboard.press("Tab")
 }
+
+// Thanh trên, mục lục, hộp mã, bảng, link chữ của trang docs dùng viền chung khai ở globals.css: thử một trang là đủ.
+test("thấy phần tử đang focus: giao diện của trang tài liệu", async ({
+  page,
+}) => {
+  await open(page, "/docs/components/label")
+  expect(await weakFocus(page, 1, true)).toEqual([])
+})
 
 for (const path of DOCS)
   test(`thấy phần tử đang focus: ${path}`, async ({ page }) => {

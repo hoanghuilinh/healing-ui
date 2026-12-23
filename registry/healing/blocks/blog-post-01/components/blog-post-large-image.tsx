@@ -170,7 +170,7 @@ const ARTICLE = (
           Image courtesy of Fauxels via{" "}
           <a
             href="#image-source"
-            className="rounded-xs underline outline-none focus-visible:shadow-focus-ring"
+            className="rounded-xs box-decoration-clone underline outline-none focus-visible:shadow-focus-ring"
           >
             Pexels
           </a>
@@ -259,7 +259,7 @@ const ARTICLE = (
           Image courtesy of Michael Burrows via{" "}
           <a
             href="#image-source"
-            className="rounded-xs underline outline-none focus-visible:shadow-focus-ring"
+            className="rounded-xs box-decoration-clone underline outline-none focus-visible:shadow-focus-ring"
           >
             Pexels
           </a>

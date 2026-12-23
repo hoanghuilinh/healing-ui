@@ -117,7 +117,7 @@ export function ActivityLink({
   return (
     <a
       className={cn(
-        "rounded-xs font-medium text-brand-secondary outline-none hover:text-brand-secondary-hover hover:underline focus-visible:shadow-focus-ring",
+        "rounded-xs box-decoration-clone font-medium text-brand-secondary outline-none hover:text-brand-secondary-hover hover:underline focus-visible:shadow-focus-ring",
         className
       )}
       {...props}

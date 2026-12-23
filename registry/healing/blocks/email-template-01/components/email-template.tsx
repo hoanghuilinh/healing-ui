@@ -49,7 +49,7 @@ const INSTAGRAM = [
 ]
 
 const LINK =
-  "rounded-xs underline underline-offset-2 outline-none focus-visible:shadow-focus-ring"
+  "rounded-xs box-decoration-clone underline underline-offset-2 outline-none focus-visible:shadow-focus-ring"
 
 /** Logo tạm (logomark brand có AsteriskIcon và chữ) như navbar-01: thay bằng logo thật của sản phẩm. */
 function EmailLogo({ small = false }: { small?: boolean }) {

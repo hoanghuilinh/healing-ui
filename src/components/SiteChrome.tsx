@@ -16,7 +16,7 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
 export function SiteMain({ children }: { children: React.ReactNode }) {
   if (useBlockView()) return <>{children}</>
   return (
-    <main id="main" className="outline-none">
+    <main id="main" data-site="" className="outline-none">
       {children}
     </main>
   )

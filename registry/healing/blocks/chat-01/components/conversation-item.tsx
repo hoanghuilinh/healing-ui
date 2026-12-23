@@ -62,7 +62,8 @@ export function ConversationItem({
       aria-current={selected ? "page" : undefined}
       className={cn(
         "flex min-h-16 items-center gap-xl rounded-xl px-xl py-md transition-colors duration-100 outline-none motion-reduce:transition-none",
-        "hover:bg-primary-hover focus-visible:shadow-focus-ring",
+        // Nổi lên khi focus để nền của dòng kế dưới không che cạnh dưới của viền.
+        "hover:bg-primary-hover focus-visible:relative focus-visible:z-10 focus-visible:shadow-focus-ring",
         // Trên điện thoại danh sách và hội thoại không hiện cùng lúc nên không tô dòng đang mở.
         selected && "tablet:bg-active",
         className

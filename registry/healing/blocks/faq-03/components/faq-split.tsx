@@ -138,7 +138,7 @@ export function FaqSplit({
                   </span>
                 </Accordion.Trigger>
               </Accordion.Header>
-              <Accordion.Panel className="h-(--accordion-panel-height) overflow-hidden transition-[height] duration-200 ease-out data-ending-style:h-0 data-starting-style:h-0 motion-reduce:transition-none">
+              <Accordion.Panel className="flow-root h-(--accordion-panel-height) transition-[height] duration-200 ease-out [clip-path:inset(-4px)] data-ending-style:h-0 data-starting-style:h-0 motion-reduce:transition-none">
                 {/* Lùi phải theo icon (24 + 16) như Figma: chữ trả lời không chạy dưới icon. */}
                 <div className="flex flex-col items-start gap-xs pe-6xl pt-xs">
                   <p

@@ -205,7 +205,7 @@ function SubscribeCard() {
           <Input id={`${id}-email`} name="email" type="email" size="lg" placeholder="Enter your email" autoComplete="email" required />
           <FieldDescription>
             Read about our{" "}
-            <a href="#privacy" className="rounded-xs underline underline-offset-2 outline-none focus-visible:shadow-focus-ring">
+            <a href="#privacy" className="rounded-xs box-decoration-clone underline underline-offset-2 outline-none focus-visible:shadow-focus-ring">
               privacy policy
             </a>
             .

@@ -670,72 +670,79 @@ function EventCalendarRoot({
                 ))}
               </div>
             ) : null}
-            <div
-              ref={scrollRef}
-              tabIndex={0}
-              role="region"
-              aria-label={labels.timeGrid}
-              className="relative min-h-0 flex-1 [scrollbar-gutter:stable] overflow-y-auto outline-none focus-visible:inset-ring-2 focus-visible:inset-ring-(--color-focus-ring)"
-            >
+            {/* Viền focus vẽ ở lớp trên cùng của khung bọc: nền cột giờ, sự kiện không che mất cạnh nào. */}
+            <div className="relative flex min-h-0 flex-1 flex-col after:pointer-events-none after:absolute after:inset-0 after:z-20 has-[>:focus-visible]:after:inset-ring-2 has-[>:focus-visible]:after:inset-ring-(--color-focus-ring)">
               <div
-                className="relative grid pt-md"
-                style={{ gridTemplateColumns: columns }}
+                ref={scrollRef}
+                tabIndex={0}
+                role="region"
+                aria-label={labels.timeGrid}
+                className="relative min-h-0 flex-1 [scrollbar-gutter:stable] overflow-y-auto outline-none"
               >
                 <div
-                  aria-hidden
-                  className="border-r border-secondary bg-secondary"
+                  className="relative grid pt-md"
+                  style={{ gridTemplateColumns: columns }}
                 >
-                  {HOURS.map((h) => (
-                    <div key={h} className="relative" style={{ height: HOUR }}>
-                      {h > 0 ? (
-                        <span className="absolute -top-2 right-md text-xs font-medium whitespace-nowrap text-quaternary">
-                          {fmt.hour.format(new Date(2000, 0, 1, h))}
-                        </span>
-                      ) : null}
+                  <div
+                    aria-hidden
+                    className="border-r border-secondary bg-secondary"
+                  >
+                    {HOURS.map((h) => (
+                      <div
+                        key={h}
+                        className="relative"
+                        style={{ height: HOUR }}
+                      >
+                        {h > 0 ? (
+                          <span className="absolute -top-2 right-md text-xs font-medium whitespace-nowrap text-quaternary">
+                            {fmt.hour.format(new Date(2000, 0, 1, h))}
+                          </span>
+                        ) : null}
+                      </div>
+                    ))}
+                  </div>
+                  {gridDays.map((d, i) => (
+                    <div
+                      key={dayKey(d)}
+                      className={cn(
+                        "relative bg-[repeating-linear-gradient(to_bottom,transparent_0,transparent_47px,var(--color-border-secondary)_47px,var(--color-border-secondary)_48px)]",
+                        i < cols - 1 && "border-r border-secondary"
+                      )}
+                      style={{ height: HOUR * 24 }}
+                    >
+                      {layoutDay(
+                        (byDay.get(dayKey(d)) ?? []).filter((e) => !e.allDay)
+                      ).map(timedEvent)}
                     </div>
                   ))}
-                </div>
-                {gridDays.map((d, i) => (
-                  <div
-                    key={dayKey(d)}
-                    className={cn(
-                      "relative bg-[repeating-linear-gradient(to_bottom,transparent_0,transparent_47px,var(--color-border-secondary)_47px,var(--color-border-secondary)_48px)]",
-                      i < cols - 1 && "border-r border-secondary"
-                    )}
-                    style={{ height: HOUR * 24 }}
-                  >
-                    {layoutDay(
-                      (byDay.get(dayKey(d)) ?? []).filter((e) => !e.allDay)
-                    ).map(timedEvent)}
-                  </div>
-                ))}
-                {showNow ? (
-                  <div
-                    data-slot="event-calendar-now"
-                    aria-hidden
-                    className="pointer-events-none absolute inset-x-0 z-10 grid items-center"
-                    style={{
-                      top: (nowMin * HOUR) / 60 + 8 - 8,
-                      height: 16,
-                      gridTemplateColumns: columns,
-                    }}
-                  >
-                    <span className="pr-md text-right text-xs font-medium text-brand-tertiary-alt">
-                      {fmt.time.format(now!)}
-                    </span>
-                    <span
-                      className="relative h-2"
+                  {showNow ? (
+                    <div
+                      data-slot="event-calendar-now"
+                      aria-hidden
+                      className="pointer-events-none absolute inset-x-0 z-10 grid items-center"
                       style={{
-                        gridColumn: wide
-                          ? `2 / span ${cols}`
-                          : `${nowCol + 2} / span 1`,
+                        top: (nowMin * HOUR) / 60 + 8 - 8,
+                        height: 16,
+                        gridTemplateColumns: columns,
                       }}
                     >
-                      <span className="absolute top-0 left-0 size-2 -translate-x-1/2 rounded-full bg-fg-brand-primary-alt" />
-                      <span className="absolute inset-x-0 top-[3.5px] h-px bg-fg-brand-primary-alt" />
-                    </span>
-                  </div>
-                ) : null}
+                      <span className="pr-md text-right text-xs font-medium text-brand-tertiary-alt">
+                        {fmt.time.format(now!)}
+                      </span>
+                      <span
+                        className="relative h-2"
+                        style={{
+                          gridColumn: wide
+                            ? `2 / span ${cols}`
+                            : `${nowCol + 2} / span 1`,
+                        }}
+                      >
+                        <span className="absolute top-0 left-0 size-2 -translate-x-1/2 rounded-full bg-fg-brand-primary-alt" />
+                        <span className="absolute inset-x-0 top-[3.5px] h-px bg-fg-brand-primary-alt" />
+                      </span>
+                    </div>
+                  ) : null}
+                </div>
               </div>
             </div>
           </div>
