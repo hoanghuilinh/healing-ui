@@ -1,8 +1,13 @@
 import type { Metadata } from "next"
 
+import { BookmarkIcon } from "@healing-icons/react"
+import Link from "next/link"
+
 import { ThemeScope } from "@/components/ThemeScope"
 import colorTokens from "@/lib/generated/color-tokens.json"
 import contrast from "@/lib/generated/contrast.json"
+import { IconButton } from "@/registry/healing/ui/icon-button"
+import { Rating } from "@/registry/healing/ui/rating"
 
 export const metadata: Metadata = { title: "Colors" }
 
@@ -24,14 +29,25 @@ const MAIN_GROUPS = [
   "Chart",
   "Alpha",
 ]
+
+// Màu trong suốt (hex 8 số) đặt trên ô ca rô để thấy độ trong, như bảng màu của Figma.
+const CHECKER =
+  "repeating-conic-gradient(var(--color-white) 0 25%, var(--color-neutral-400) 0 50%) 0 0 / 12px 12px"
+
 function Swatch({ token }: { token: ColorToken }) {
   const ratio = worstByFg.get(token.name)
+  const color = `var(${token.cssVar})`
+  const clear = token.light.length > 7 || token.dark.length > 7
   return (
     <li className="flex items-center gap-lg">
       <span
         aria-hidden
         className="size-10 shrink-0 rounded-md border border-secondary"
-        style={{ backgroundColor: `var(${token.cssVar})` }}
+        style={
+          clear
+            ? { background: `linear-gradient(${color}, ${color}), ${CHECKER}` }
+            : { backgroundColor: color }
+        }
       />
       <div className="flex min-w-0 flex-col">
         <code className="truncate font-mono text-xs text-primary">
@@ -94,6 +110,115 @@ function NestedDemo() {
   )
 }
 
+// Ảnh không đổi theo giao diện nên màu đặt trên ảnh cũng không được đổi: chọn theo việc cần làm.
+const ON_PHOTO = [
+  [
+    "Nền nút, thẻ kính tối (chữ, icon trắng)",
+    "bg-overlay-control",
+    "thêm -hover, -pressed",
+  ],
+  [
+    "Nền nút kính sáng (icon đen)",
+    "bg-overlay-control-light",
+    "thêm -hover, -pressed",
+  ],
+  ["Nút trong suốt khi trỏ vào", "bg-overlay-ghost-hover", ""],
+  ["Rãnh thanh trượt, thanh tua", "bg-overlay-track", ""],
+  ["Phủ nhẹ cả ảnh, video", "bg-overlay-veil", ""],
+  ["Viền thẻ kính", "border-overlay-card", ""],
+  [
+    "Chữ trắng đặt thẳng trên ảnh",
+    "bg-(image:--gradient-overlay-scrim)",
+    "đệm trên pt-12xl",
+  ],
+  [
+    "Component nằm trong vùng phủ tối (sao, nút, nhãn)",
+    'data-theme="dark"',
+    "đặt trên vùng phủ",
+  ],
+] as const
+
+function PhotoCard({ theme }: { theme: "light" | "dark" }) {
+  return (
+    <div
+      data-theme={theme}
+      className="flex flex-1 flex-col gap-md rounded-lg border border-secondary bg-primary p-xl"
+    >
+      <div className="relative h-60 overflow-hidden rounded-md bg-[url(/examples/landscape.svg)] bg-cover bg-center">
+        <IconButton
+          hierarchy="overlay"
+          size="sm"
+          icon={<BookmarkIcon />}
+          accessibleLabel="Lưu ảnh"
+          className="absolute top-lg right-lg"
+        />
+        <div
+          data-theme="dark"
+          className="absolute inset-x-lg bottom-lg flex flex-col gap-xs rounded-lg bg-overlay-control p-xl text-white ring-1 ring-(--color-border-overlay-card) backdrop-blur-lg ring-inset"
+        >
+          <p className="text-md font-semibold">Đồi xanh buổi sớm</p>
+          <Rating value={5} />
+        </div>
+      </div>
+      <p className="text-sm text-secondary">
+        {theme === "light" ? "Giao diện sáng" : "Giao diện tối"}
+      </p>
+    </div>
+  )
+}
+
+function OnPhoto() {
+  return (
+    <section className="flex flex-col gap-xl" aria-labelledby="on-photo">
+      <h2 id="on-photo" className="text-lg font-semibold">
+        Màu trên ảnh, video
+      </h2>
+      <p className="max-w-(--paragraph-max-width) text-sm text-tertiary">
+        Ảnh không đổi theo giao diện, nên màu đặt trên ảnh cũng không đổi: dùng
+        nhóm overlay. Hai nhóm alpha-white, alpha-black đảo màu ở giao diện tối,
+        chỉ dùng trên nền của hệ thống. Ba gradient cho ảnh xem ở{" "}
+        <Link
+          href="/docs/gradients"
+          className="text-brand-secondary underline underline-offset-2"
+        >
+          trang Gradients
+        </Link>
+        .
+      </p>
+      <div className="flex flex-col gap-xl tablet:flex-row">
+        <PhotoCard theme="light" />
+        <PhotoCard theme="dark" />
+      </div>
+      <div tabIndex={0} className="relative overflow-x-auto">
+        <table className="w-full table-fixed text-left text-sm">
+          <caption className="sr-only">Chọn màu trên ảnh, video</caption>
+          <thead className="text-tertiary">
+            <tr className="border-b border-secondary">
+              <th scope="col" className="py-sm pr-xl font-medium">
+                Việc cần làm
+              </th>
+              <th scope="col" className="py-sm font-medium">
+                Dùng
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {ON_PHOTO.map(([job, use, more]) => (
+              <tr key={use} className="border-b border-secondary align-top">
+                <td className="py-sm pr-xl text-secondary">{job}</td>
+                <td className="py-sm [overflow-wrap:anywhere] text-tertiary">
+                  <code className="font-mono text-primary">{use}</code>
+                  {more && `, ${more}`}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  )
+}
+
 export default function ColorsPage() {
   const utility = colorTokens.filter((t) => t.group.startsWith("Utility "))
   return (
@@ -120,6 +245,8 @@ export default function ColorsPage() {
         </p>
         <NestedDemo />
       </section>
+
+      <OnPhoto />
 
       <ThemeScope>
         <div className="flex flex-col gap-6xl">

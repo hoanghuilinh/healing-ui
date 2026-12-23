@@ -11,7 +11,7 @@ import { Rating } from "@/registry/healing/ui/rating"
 // cao 560. Cột chữ: Rating md cách trích dẫn 32 (mobile 24), trích dẫn Display lg Medium (48, mobile Display md 30) cách hàng tên 48
 // (mobile 32); hàng tên: tên Text lg Semibold, công ty Text md cách 4, bên phải (mobile bên dưới, cách 24) hai nút mũi tên tròn 56
 // cách 32 (mobile 48 cách 16). Ảnh có khung tên trải hết bề ngang ở đáy (Figma .Quote image bottom panel full-width): lớp chuyển tối
-// 0 đến 40%, đệm trên 96 (mobile 64), thẻ vuông góc nền đen 36% viền trong trắng 30% mờ nền 24, đệm 24 (mobile 16 16 20), chữ trắng.
+// 0 đến 40%, đệm trên 96 (mobile 64), thẻ vuông góc nền đen 60% viền trong trắng 30% mờ nền 24, đệm 24 (mobile 16 16 20), chữ trắng.
 // Carousel tự dựng (APG carousel: vùng aria-roledescription, nút Previous, Next, thông báo slide qua aria-live): các slide xếp chồng
 // cùng một ô nên khối cao theo slide dài nhất; slide ẩn có inert.
 // Ảnh là ô nền tối bg-primary-solid; thay bằng ảnh thật khi dùng.
@@ -172,8 +172,11 @@ export function TestimonialImagePanel({
             items={testimonials}
             index={index}
             render={(t) => (
-              <div className="bg-linear-to-b from-transparent to-(--color-alpha-black-40) pt-8xl tablet:pt-10xl">
-                <div className="flex flex-col gap-sm bg-(--color-alpha-black-60)/60 px-2xl pt-2xl pb-3xl text-white ring-1 ring-alpha-white-30 backdrop-blur-xl ring-inset tablet:gap-md tablet:p-4xl">
+              <div
+                data-theme="dark"
+                className="bg-(image:--gradient-overlay-shade) pt-8xl tablet:pt-10xl"
+              >
+                <div className="flex flex-col gap-sm bg-overlay-control px-2xl pt-2xl pb-3xl text-white ring-1 ring-(--color-border-overlay-card) backdrop-blur-lg ring-inset tablet:gap-md tablet:p-4xl">
                   <div className="flex flex-col-reverse gap-2xl tablet:flex-row tablet:items-center tablet:justify-between">
                     <p className="text-xl font-semibold tablet:text-display-xs">
                       {t.name}

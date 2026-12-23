@@ -11,7 +11,6 @@ import {
   CurrencyDollarIcon,
   Flag6Icon,
   FolderIcon,
-  MediaPlayIcon,
   MessageSmileIcon,
   MsgIcon,
   MsgsIcon,
@@ -19,6 +18,7 @@ import {
   SquareCodeIcon,
   UsersIcon,
 } from "@healing-icons/react"
+import { MediaPlayIcon } from "@healing-icons/react/fill"
 
 import { cn } from "@/registry/healing/lib/utils"
 import {
@@ -312,7 +312,7 @@ function VideoThumb({ className }: { className?: string }) {
         className
       )}
     >
-      <span className="flex size-10 items-center justify-center rounded-full bg-(--color-alpha-white-30) text-fg-white backdrop-blur-sm">
+      <span className="flex size-10 items-center justify-center rounded-full bg-overlay-control text-fg-white backdrop-blur-sm">
         <MediaPlayIcon className="size-5" />
       </span>
     </div>

@@ -119,7 +119,7 @@ export function MessageMediaGrid({ items, onOpen }: MessageMediaGridProps) {
             {more ? (
               <span
                 aria-hidden
-                className="absolute inset-0 flex items-center justify-center bg-overlay/70 text-xl font-semibold text-white"
+                className="absolute inset-0 flex items-center justify-center bg-overlay-control text-xl font-semibold text-white"
               >
                 +{hidden}
               </span>

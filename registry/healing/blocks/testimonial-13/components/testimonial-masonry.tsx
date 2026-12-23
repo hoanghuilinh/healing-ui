@@ -216,9 +216,10 @@ export function TestimonialMasonry({
                         )}
                       >
                         {r.name}
+                        {/* Đốm trắng sau icon: dấu tích (phần khoét) luôn trắng như Figma, không chìm vào thẻ màu. */}
                         <BadgeCheckIcon
                           title="Verified"
-                          className="size-4 shrink-0 text-utility-blue-500"
+                          className="size-4 shrink-0 bg-[radial-gradient(circle_closest-side,var(--color-white)_60%,transparent_62%)] text-utility-blue-500"
                         />
                       </span>
                       <span

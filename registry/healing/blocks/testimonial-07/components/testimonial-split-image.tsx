@@ -12,7 +12,7 @@ import { Rating } from "@/registry/healing/ui/rating"
 // Chữ: trích dẫn Display lg Medium (48, mobile Display md 30) cách hàng tên 40 (mobile 32); hàng tên: tên Text lg Semibold, công ty
 // Text md cách 4, bên phải hai nút mũi tên tròn 56 cách 32 (mobile 48 cách 16; Figma .Testimonial carousel arrow button-arrow).
 // Ảnh có khung tên nổi ở đáy (Figma .Quote image bottom panel floating): lớp chuyển tối 0 đến 40%, đệm trên 96 (mobile 64), thẻ
-// bo 16 (mobile 12) nền đen 36% viền trong trắng 30% mờ nền 24, chữ trắng: tên Display xs (mobile Text xl, sao ở trên) và sao,
+// bo 16 (mobile 12) nền đen 60% viền trong trắng 30% mờ nền 24, chữ trắng: tên Display xs (mobile Text xl, sao ở trên) và sao,
 // chức danh Text md Semibold, đơn vị Text sm Medium.
 // Carousel tự dựng (APG carousel: vùng aria-roledescription, nút Previous, Next, thông báo slide qua aria-live): các slide xếp chồng
 // cùng một ô nên khối cao theo slide dài nhất; slide ẩn có inert. Ảnh là ô nền tối bg-primary-solid; thay bằng ảnh thật khi dùng.
@@ -172,8 +172,11 @@ export function TestimonialSplitImage({
             items={testimonials}
             index={index}
             render={(t) => (
-              <div className="bg-linear-to-b from-transparent to-(--color-alpha-black-40) px-xl pt-8xl pb-xl tablet:px-3xl tablet:pt-10xl tablet:pb-3xl">
-                <div className="flex flex-col gap-sm rounded-xl bg-(--color-alpha-black-60)/60 px-2xl py-4xl text-white ring-1 ring-alpha-white-30 backdrop-blur-xl ring-inset tablet:gap-md tablet:rounded-2xl tablet:p-3xl">
+              <div
+                data-theme="dark"
+                className="bg-(image:--gradient-overlay-shade) px-xl pt-8xl pb-xl tablet:px-3xl tablet:pt-10xl tablet:pb-3xl"
+              >
+                <div className="flex flex-col gap-sm rounded-xl bg-overlay-control px-2xl py-4xl text-white ring-1 ring-(--color-border-overlay-card) backdrop-blur-lg ring-inset tablet:gap-md tablet:rounded-2xl tablet:p-3xl">
                   <div className="flex flex-col-reverse gap-2xl tablet:flex-row tablet:items-center tablet:justify-between">
                     <p className="text-xl font-semibold tablet:text-display-xs">
                       {t.name}

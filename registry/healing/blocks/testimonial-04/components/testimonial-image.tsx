@@ -8,7 +8,7 @@ import { Rating } from "@/registry/healing/ui/rating"
 // Mobile: ảnh 200 ở trên, cách 40 là khối chữ. Khối chữ: Rating md (5 sao) cách trích dẫn 24 (mobile 16), trích dẫn Display md
 // Medium (36, mobile Display sm 24) cách tên 32, tên Text lg Semibold, chức danh Text md cách 4.
 // Figma để gạch ngang dài trước tên; code bỏ (luật chữ của dự án). Ảnh là ô nền bg-tertiary; thay bằng ảnh thật khi dùng.
-// theme brand: nền bg-brand-section, chữ on-brand, ô ảnh bg-brand-section-subtle.
+// theme brand: nền bg-brand-section, chữ on-brand, ô ảnh bg-brand-section-subtle, sao ghim giao diện tối (vàng sáng, đủ 3:1 trên nền đậm).
 
 type TestimonialImageProps = Omit<
   React.ComponentProps<"section">,
@@ -52,6 +52,7 @@ export function TestimonialImage({
         <figure className="flex max-w-[768px] flex-col gap-5xl desktop:w-[768px]">
           <div className="flex flex-col gap-2xl desktop:gap-4xl">
             <Rating
+              data-theme={brand ? "dark" : undefined}
               value={5}
               size="md"
               showValue={false}

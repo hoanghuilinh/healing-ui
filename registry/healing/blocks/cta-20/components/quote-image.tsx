@@ -45,7 +45,7 @@ export const TESTIMONIALS: Testimonial[] = [
 ]
 
 const ARROW =
-  "inline-flex size-12 shrink-0 items-center justify-center rounded-full text-fg-white ring-1 ring-alpha-white-50 outline-none ring-inset hover:bg-(--color-alpha-white-10) focus-visible:shadow-focus-ring tablet:size-14 [&>svg]:size-5 tablet:[&>svg]:size-6"
+  "inline-flex size-12 shrink-0 items-center justify-center rounded-full text-fg-white ring-1 ring-(--color-border-overlay-card) outline-none ring-inset hover:bg-overlay-ghost-hover focus-visible:shadow-focus-ring-inverse tablet:size-14 [&>svg]:size-5 tablet:[&>svg]:size-6"
 
 type QuoteImageProps = React.ComponentProps<"div"> & {
   variant?: "floating" | "flush"
@@ -75,17 +75,18 @@ export function QuoteImage({
       {...props}
     >
       <div
+        data-theme="dark"
         className={cn(
-          "bg-linear-to-b from-transparent to-(--color-alpha-black-40) pt-8xl tablet:pt-10xl",
+          "bg-(image:--gradient-overlay-shade) pt-8xl tablet:pt-10xl",
           floating && "px-2xl pb-2xl tablet:px-5xl tablet:pb-5xl"
         )}
       >
         <div
           className={cn(
-            "relative bg-(--color-alpha-black-60) text-white backdrop-blur-xl",
+            "relative bg-overlay-control text-white backdrop-blur-lg",
             floating
-              ? "rounded-xl px-2xl py-4xl ring-1 ring-alpha-white-30 ring-inset tablet:rounded-2xl tablet:px-3xl"
-              : "border-t border-alpha-white-30 px-3xl pt-4xl pb-5xl tablet:p-5xl"
+              ? "rounded-xl px-2xl py-4xl ring-1 ring-(--color-border-overlay-card) ring-inset tablet:rounded-2xl tablet:px-3xl"
+              : "border-t border-overlay-card px-3xl pt-4xl pb-5xl tablet:p-5xl"
           )}
         >
           <div className="grid">

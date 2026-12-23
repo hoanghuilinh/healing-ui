@@ -26,8 +26,8 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/registry/healing/ui/
 // (Input lg cao 48 kèm gợi ý, nút xl "Get started") rộng 448 cách chữ 48 (mobile 32); mobile xếp dọc, cách 16, nút rộng đầy.
 // Phần bài: đệm trên dưới 96 (mobile 64), các khối cách 64 (mobile 48). Từ tablet thanh bên rộng 280 cách lưới 64: ô tìm
 // Input lg, rồi "Blog categories" (Text sm Semibold brand) cách Tabs dọc pill-gray lg 20; mobile chỉ còn Tabs dọc rộng đầy.
-// Thẻ bài (Figma Blog post card simple-04): ảnh tỉ lệ 3:2 (mobile cao 240), dải dưới cao 80 nền alpha-white-30 mờ nền 24
-// (trên nền chuyển tới alpha-black-40), đệm 20, chữ trắng Text sm: tác giả Semibold và ngày bên trái, chủ đề bên phải; dưới ảnh
+// Thẻ bài (Figma Blog post card simple-04): ảnh tỉ lệ 3:2 (mobile cao 240), dải kính tối cao 80 ở đáy ảnh (nền đen 60%, viền trên
+// trắng 30%, mờ nền 24, sau là gradient overlay-shade), đệm 20, chữ trắng Text sm: tác giả Semibold và ngày bên trái, chủ đề bên phải; dưới ảnh
 // cách 16: tiêu đề Text lg Semibold, tóm tắt Text md (cách 4), Link md "Read post" có mũi tên (cách 20).
 // Lưới 2 cột cách 32, hàng cách 48 (tablet 1 cột vì thanh bên chiếm chỗ; mobile 6 bài như Figma).
 // Ảnh là ô nền bg-overlay tối để chữ trắng đủ tương phản khi chưa có ảnh thật.
@@ -137,13 +137,13 @@ function BlogPostCard({ post }: { post: BlogPost }) {
   return (
     <article className="flex w-full flex-col gap-2xl">
       <div className="relative h-[240px] w-full overflow-hidden bg-overlay tablet:aspect-[3/2] tablet:h-auto">
-        <div className="absolute inset-x-0 bottom-0 bg-linear-to-b from-transparent to-(--color-alpha-black-40)">
-          <div className="flex items-start justify-between gap-4xl bg-alpha-white-30 p-3xl text-sm text-white backdrop-blur-xl">
-            <div className="flex flex-col">
+        <div data-theme="dark" className="absolute inset-x-0 bottom-0 bg-(image:--gradient-overlay-shade)">
+          <div className="flex items-start justify-between gap-4xl bg-overlay-control p-3xl text-sm text-white shadow-[inset_0_1px_0_var(--color-border-overlay-card)] backdrop-blur-lg">
+            <div className="flex max-w-2/3 shrink-0 flex-col">
               <p className="font-semibold">{post.author}</p>
               <time dateTime={post.dateTime}>{post.date}</time>
             </div>
-            <p className="font-semibold">{post.category}</p>
+            <p className="text-right font-semibold">{post.category}</p>
           </div>
         </div>
       </div>

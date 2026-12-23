@@ -16,6 +16,7 @@ import { ClosedCaptionsIcon as ClosedCaptionsOutlineIcon } from "@healing-icons/
 
 import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
+import { buttonVariants } from "@/registry/healing/ui/button-variants"
 import { Slider } from "@/registry/healing/ui/slider"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/registry/healing/ui/tooltip"
 
@@ -31,7 +32,8 @@ const WIDTH: Record<VideoPlayerSize, string> = {
   lg: "max-w-[720px]",
 }
 
-// Thanh điều khiển: lề theo size (Figma .Video actions bar), nền chuyển từ trong suốt sang đen 30%.
+// Thanh điều khiển: lề theo size (Figma .Video actions bar), nền gradient overlay-scrim: chữ và nút nằm ở nửa dưới,
+// chỗ lớp phủ đã đen ít nhất 60%, nên vẫn đọc được khi video có cảnh trắng.
 // Khung hẹp (điện thoại): md dưới 448, lg dưới 512 bớt lề để thanh tiến độ còn chỗ.
 const BAR: Record<VideoPlayerSize, string> = {
   sm: "gap-xxs px-xs pt-4xl pb-xs",
@@ -56,7 +58,7 @@ type VideoActionButtonProps = React.ComponentProps<"button"> & {
   shortcut?: string
 }
 
-/** Nút 32 trên video (Figma .Video action button): icon 16 trắng, hover nền trắng 20% mờ nền, focus vòng inverse, tooltip trên. */
+/** Nút 32 trên video (Figma .Video action button): icon 16 trắng, hover nền overlay-ghost, focus vòng inverse, tooltip kính tối ở trên. */
 function VideoActionButton({ label, shortcut, className, children, ...props }: VideoActionButtonProps) {
   return (
     <Tooltip>
@@ -68,7 +70,7 @@ function VideoActionButton({ label, shortcut, className, children, ...props }: V
             aria-keyshortcuts={shortcut === "Space" ? "Space k" : shortcut?.toLowerCase()}
             className={cn(
               "inline-flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-sm p-md text-xs font-semibold text-fg-white outline-none",
-              "hover:bg-(--color-alpha-white-20) hover:backdrop-blur-sm focus-visible:shadow-focus-ring-inverse [&>svg]:size-4",
+              "hover:bg-overlay-ghost-hover hover:backdrop-blur-sm focus-visible:shadow-focus-ring-inverse [&>svg]:size-4",
               className
             )}
             {...props}
@@ -77,7 +79,9 @@ function VideoActionButton({ label, shortcut, className, children, ...props }: V
       >
         {children}
       </TooltipTrigger>
-      <TooltipContent shortcut={shortcut}>{label}</TooltipContent>
+      <TooltipContent variant="overlay" shortcut={shortcut}>
+        {label}
+      </TooltipContent>
     </Tooltip>
   )
 }
@@ -279,14 +283,14 @@ function VideoPlayer({
       </video>
 
       {showOverlayAction && !playing ? (
-        // Figma .Video overlay action: phủ đen 10%, nút tròn 64 nền trắng 30% mờ nền, hover 40%.
+        // Figma .Video overlay action: phủ overlay-veil (đen 10%), nút tròn 64 kiểu overlay như Button.
         // Lớp phủ không nhận chuột: bấm vào đâu trên hình cũng là bấm vào video, như lúc đang phát.
-        <div data-slot="video-overlay" className="pointer-events-none absolute inset-0 flex items-center justify-center bg-(--color-alpha-black-10)">
+        <div data-slot="video-overlay" className="pointer-events-none absolute inset-0 flex items-center justify-center bg-overlay-veil">
           <button
             type="button"
             aria-label={labels.play}
             onClick={toggle}
-            className="pointer-events-auto inline-flex size-16 cursor-pointer items-center justify-center rounded-full bg-(--color-alpha-white-30) text-fg-white outline-none backdrop-blur-md hover:bg-(--color-alpha-white-40) focus-visible:shadow-focus-ring-inverse [&>svg]:size-5"
+            className={cn(buttonVariants({ hierarchy: "overlay", size: null }), "pointer-events-auto size-16 rounded-full [&>svg]:size-5")}
           >
             <MediaPlayIcon aria-hidden />
           </button>
@@ -298,7 +302,7 @@ function VideoPlayer({
           <div
             data-slot="video-actions-bar"
             className={cn(
-              "flex items-center bg-linear-to-b from-transparent to-[color-mix(in_srgb,var(--color-black)_30%,transparent)]",
+              "flex items-center bg-(image:--gradient-overlay-scrim)",
               "transition-opacity duration-200 motion-reduce:transition-none",
               // Đang phát: ẩn khi không rê chuột, hiện lại khi rê hoặc focus vào trong (Figma A11y: điều khiển hiện khi focus).
               playing && "opacity-0 group-hover/video:opacity-100 group-focus-within/video:opacity-100",
@@ -315,6 +319,7 @@ function VideoPlayer({
                 </VideoActionButton>
                 <Slider
                   tone="overlay"
+                  thumbAlignment="edge-client-only"
                   aria-label={labels.volume}
                   className="w-11 @max-lg:hidden"
                   min={0}
@@ -342,8 +347,10 @@ function VideoPlayer({
                 <span data-slot="video-time" className="shrink-0 text-xs font-semibold tabular-nums">
                   {formatTime(time)}
                 </span>
+                {/* Núm nằm gọn trong rãnh ở hai đầu, nên lúc 00:00 núm không chạm vào chữ số. */}
                 <Slider
                   tone="overlay"
+                  thumbAlignment="edge-client-only"
                   aria-label={labels.seek}
                   className="min-w-0 flex-1"
                   min={0}

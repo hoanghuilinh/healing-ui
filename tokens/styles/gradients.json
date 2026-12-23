@@ -473,6 +473,56 @@
           "angle": 180
         }
       }
+    },
+    "overlay-scrim": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "{color.Component colors.Alpha.alpha-black-0}",
+          "position": 0
+        },
+        {
+          "color": "#00000033",
+          "position": 0.25,
+          "max": "80px"
+        },
+        {
+          "color": "{color.Colors.Background.bg-overlay-control}",
+          "position": 0.5,
+          "max": "160px"
+        },
+        {
+          "color": "{color.Colors.Background.bg-overlay-control_pressed}",
+          "position": 1
+        }
+      ],
+      "$extensions": {
+        "com.figma": {
+          "code": "--gradient-overlay-scrim",
+          "type": "linear",
+          "angle": 180
+        }
+      }
+    },
+    "overlay-shade": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "#00000000",
+          "position": 0
+        },
+        {
+          "color": "#00000066",
+          "position": 1
+        }
+      ],
+      "$extensions": {
+        "com.figma": {
+          "code": "--gradient-overlay-shade",
+          "type": "linear",
+          "angle": 180
+        }
+      }
     }
   }
 }

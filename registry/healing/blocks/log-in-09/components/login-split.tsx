@@ -83,9 +83,9 @@ function QuotePanel() {
 }
 
 const ARROW =
-  "inline-flex size-14 shrink-0 items-center justify-center rounded-full text-fg-white ring-1 ring-alpha-white-50 outline-none ring-inset hover:bg-(--color-alpha-white-10) focus-visible:shadow-focus-ring [&>svg]:size-6"
+  "inline-flex size-14 shrink-0 items-center justify-center rounded-full text-fg-white ring-1 ring-(--color-border-overlay-card) outline-none ring-inset hover:bg-overlay-ghost-hover focus-visible:shadow-focus-ring-inverse [&>svg]:size-6"
 
-/** split-quote-image-01: ảnh bo trái 80, chữ trắng trực tiếp trên ảnh (lề 56), carousel ba trích dẫn. */
+/** split-quote-image-01: ảnh bo trái 80, chữ trắng trên gradient overlay-scrim ở đáy ảnh (lề 64), carousel ba trích dẫn. */
 function QuoteOverImage({ image }: { image?: React.ReactNode }) {
   const [index, setIndex] = React.useState(0)
   const count = TESTIMONIALS.length
@@ -102,7 +102,10 @@ function QuoteOverImage({ image }: { image?: React.ReactNode }) {
           {image}
         </div>
       ) : null}
-      <div className="relative bg-linear-to-b from-transparent to-(--color-alpha-black-40) px-[56px] pt-10xl pb-[56px] text-white">
+      <div
+        data-theme="dark"
+        className="relative bg-(image:--gradient-overlay-scrim) px-8xl pt-12xl pb-8xl text-white"
+      >
         <div className="grid">
           {TESTIMONIALS.map((t, i) => (
             <div
@@ -126,7 +129,7 @@ function QuoteOverImage({ image }: { image?: React.ReactNode }) {
             </div>
           ))}
         </div>
-        <div className="absolute right-[56px] bottom-[56px] flex gap-5xl">
+        <div className="absolute right-8xl bottom-8xl flex gap-5xl">
           <button
             type="button"
             aria-label="Previous testimonial"

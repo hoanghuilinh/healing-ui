@@ -1905,6 +1905,32 @@ test("block blog-17: số đo Figma, cột bài 768 giữa trang, thẻ ngang", 
   await expect(cards).toHaveCount(6)
 })
 
+// Dải kính trên ảnh có hai cột; tên chuyên mục dài ("Software Development") từng ép tên tác giả và ngày gãy đôi ở điện thoại hẹp.
+test("dải thông tin trên ảnh bài blog ở 320 px: tác giả, ngày luôn một dòng", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 800 })
+  for (const name of ["blog-04", "blog-08", "blog-09", "blog-18", "blog-23"]) {
+    await page.goto(`/view/${name}`)
+    const dates = page
+      .locator("#block [data-theme=dark] time")
+      .filter({ visible: true })
+    await expect(dates.first()).toBeVisible()
+    const lines = await dates.evaluateAll((els) =>
+      els.flatMap((time) =>
+        [time, time.previousElementSibling!].map((el) =>
+          Math.round(
+            el.getBoundingClientRect().height /
+              parseFloat(getComputedStyle(el).lineHeight)
+          )
+        )
+      )
+    )
+    expect(lines.length, name).toBeGreaterThanOrEqual(8)
+    expect(new Set(lines), name).toEqual(new Set([1]))
+  }
+})
+
 test("block blog-18: số đo Figma, lưới hai cột, nút View all posts căn phải", async ({
   page,
 }) => {
@@ -2758,7 +2784,7 @@ test("block testimonial-13: cao khớp Figma; desktop 3 cột so le 9 thẻ, mob
   ).toBe(4)
 })
 
-test("block testimonial-14: cao khớp Figma; hai kiểu khung tên; trích dẫn hiện khi focus; mũi tên cuộn một thẻ", async ({
+test("block testimonial-14: cao khớp Figma; hai kiểu thẻ kính; trích dẫn mở trong thẻ khi focus; mũi tên cuộn một thẻ", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
@@ -2769,24 +2795,27 @@ test("block testimonial-14: cao khớp Figma; hai kiểu khung tên; trích dẫ
   // Dải ảnh bắt đầu thẳng lề nội dung (x 100) và tràn ra mép phải.
   const card = root.locator("li").first()
   expect(Math.round((await card.boundingBox())!.x)).toBe(100)
-  // floating: thẻ tên bo 16, cách mép ảnh 16; full: không bo, sát mép.
-  const cap = (r: typeof root) => r.locator("figcaption").first()
-  expect(
-    await cap(root).evaluate((e) => getComputedStyle(e).borderRadius)
-  ).toBe("16px")
-  expect(
-    await cap(roots.nth(1)).evaluate((e) => getComputedStyle(e).borderRadius)
-  ).toBe("0px")
-  const capBox = (await cap(root).boundingBox())!
+  // floating: thẻ kính bo 16, cách mép ảnh 16; full: không bo, sát mép.
+  const glass = (r: typeof root) => r.locator("figure").first()
+  await expect(glass(root)).toHaveCSS("border-radius", "16px")
+  await expect(glass(roots.nth(1))).toHaveCSS("border-radius", "0px")
+  const glassBox = (await glass(root).boundingBox())!
   const cardBox = (await card.boundingBox())!
-  expect(Math.round(cardBox.x + cardBox.width - capBox.x - capBox.width)).toBe(
-    16
-  )
-  // Trích dẫn ẩn bằng sr-only, hiện khi focus thẻ.
-  const quote = card.locator("blockquote")
-  expect(Math.round((await quote.boundingBox())!.width)).toBeLessThanOrEqual(1)
+  expect(
+    Math.round(cardBox.x + cardBox.width - glassBox.x - glassBox.width)
+  ).toBe(16)
+  // Trích dẫn nằm trong thẻ kính: lúc đầu cao 0 nhưng trình đọc màn hình vẫn đọc được, focus vào thẻ thì mở ra trọn vẹn.
+  const quote = card.getByRole("blockquote")
+  await expect(quote).toHaveCount(1)
+  const quoteHeight = async () => (await quote.boundingBox())!.height
+  expect(await quoteHeight()).toBe(0)
   await card.focus()
-  expect(Math.round((await quote.boundingBox())!.width)).toBeGreaterThan(100)
+  await expect
+    .poll(() => quote.evaluate((e) => e.clientHeight - e.scrollHeight))
+    .toBe(0)
+  expect(await quoteHeight()).toBeGreaterThan(60)
+  // Mở ra vẫn nằm gọn trong ảnh.
+  expect((await glass(root).boundingBox())!.y).toBeGreaterThan(cardBox.y)
   const track = root.locator("ul")
   await root.getByRole("button", { name: "Next testimonials" }).click()
   await expect
@@ -2809,6 +2838,14 @@ test("block testimonial-15: cao khớp Figma; desktop 6 thẻ 3 cột, mobile 3 
     cards.evaluateAll((els) => els.filter((e) => e.checkVisibility()).length)
   expect(await visible()).toBe(6)
   expect(Math.round((await cards.first().boundingBox())!.width)).toBe(392)
+  // Rê chuột vào thẻ thì trích dẫn mở trọn vẹn trong thẻ kính.
+  const quote = cards.first().getByRole("blockquote")
+  expect((await quote.boundingBox())!.height).toBe(0)
+  await cards.first().hover()
+  await expect
+    .poll(() => quote.evaluate((e) => e.clientHeight - e.scrollHeight))
+    .toBe(0)
+  expect((await quote.boundingBox())!.height).toBeGreaterThan(60)
   await expect(root.getByRole("button", { name: "Load more" })).toBeHidden()
   await page.setViewportSize({ width: 393, height: 900 })
   await page.reload()

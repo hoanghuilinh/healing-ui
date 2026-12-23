@@ -8,8 +8,8 @@ import { Link } from "@/registry/healing/ui/link"
 // Block blog-18 (Figma Blog section 1398:5920, type simple-left-aligned-02): section blog lưới hai cột thẻ lớn.
 // Đệm trên dưới 96 (mobile 64), khung 1280 lề 20 (mobile 16), các khối cách 64 (mobile 48). Đầu section chữ trái tối đa 768:
 // tiêu đề Display md Semibold (mobile 30), mô tả Text xl (mobile lg) cách 20 (mobile 16).
-// Lưới 2 cột thẻ simple-04 cách 32, hàng cách 48 (mobile 1 cột): ảnh 3:2 (mobile cao 240) có dải dưới nền alpha-white-30 mờ
-// nền 24 trên nền chuyển tới alpha-black-40, chữ trắng Text sm (tác giả Semibold và ngày bên trái, chủ đề bên phải); dưới ảnh
+// Lưới 2 cột thẻ simple-04 cách 32, hàng cách 48 (mobile 1 cột): ảnh 3:2 (mobile cao 240) có dải kính tối ở đáy (nền đen 60%,
+// viền trên trắng 30%, mờ nền 24), chữ trắng Text sm (tác giả Semibold và ngày bên trái, chủ đề bên phải); dưới ảnh
 // cách 16: tiêu đề Text lg Semibold, tóm tắt Text md (cách 4), Link md "Read post" có mũi tên (cách 20).
 // Nút Button primary xl "View all posts" căn phải, cách lưới 80 (mobile 48, rộng đầy).
 // Ảnh là ô nền bg-overlay tối để chữ trắng đủ tương phản khi chưa có ảnh thật.
@@ -72,13 +72,13 @@ function BlogPostCard({ post }: { post: BlogPost }) {
   return (
     <article className="flex w-full flex-col gap-2xl">
       <div className="relative h-[240px] w-full overflow-hidden bg-overlay tablet:aspect-[3/2] tablet:h-auto">
-        <div className="absolute inset-x-0 bottom-0 bg-linear-to-b from-transparent to-(--color-alpha-black-40)">
-          <div className="flex items-start justify-between gap-4xl bg-alpha-white-30 p-3xl text-sm text-white backdrop-blur-xl">
-            <div className="flex flex-col">
+        <div data-theme="dark" className="absolute inset-x-0 bottom-0 bg-(image:--gradient-overlay-shade)">
+          <div className="flex items-start justify-between gap-4xl bg-overlay-control p-3xl text-sm text-white shadow-[inset_0_1px_0_var(--color-border-overlay-card)] backdrop-blur-lg">
+            <div className="flex max-w-2/3 shrink-0 flex-col">
               <p className="font-semibold">{post.author}</p>
               <time dateTime={post.dateTime}>{post.date}</time>
             </div>
-            <p className="font-semibold">{post.category}</p>
+            <p className="text-right font-semibold">{post.category}</p>
           </div>
         </div>
       </div>

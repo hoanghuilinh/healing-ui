@@ -46,14 +46,14 @@ const TONE: Record<SliderTone, { track: string; indicator: string; tick: string;
     dotThumb: "border border-secondary bg-primary hover:border-primary",
     dot: "bg-(--color-bg-inverse-solid)",
   },
-  // overlay: trắng trên ảnh, video; chỉ đặt trên nền tối.
+  // overlay: trắng trên ảnh, video; chỉ đặt trên nền tối. Màu cố định, không đổi theo giao diện sáng, tối vì ảnh không đổi.
   overlay: {
-    track: "bg-(--color-alpha-white-30)",
+    track: "bg-overlay-track",
     indicator: "bg-(--color-fg-white)",
     tick: "bg-(--color-fg-white)",
     ring: "border-2 border-(--color-fg-white) bg-(--color-fg-white)",
     dotThumb: "border border-(--color-fg-white) bg-(--color-fg-white)",
-    dot: "bg-(--color-bg-inverse-solid)",
+    dot: "bg-(--color-fg-black)",
   },
 }
 

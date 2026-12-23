@@ -118,7 +118,13 @@ function FormColumn({
 /** Ba ngôi sao lấp lánh 80 (sao lớn trắng, hai sao nhỏ màu rating). */
 function Sparkles() {
   return (
-    <svg aria-hidden="true" viewBox="0 0 80 80" className="size-20" fill="none">
+    <svg
+      aria-hidden="true"
+      data-theme="dark"
+      viewBox="0 0 80 80"
+      className="size-20"
+      fill="none"
+    >
       <path
         d="M0 40C25.4 40 40 25.4 40 0C40 25.4 54.6 40 80 40C54.6 40 40 54.6 40 80C40 54.6 25.4 40 0 40Z"
         fill="var(--color-white)"
@@ -133,7 +139,7 @@ function Sparkles() {
 
 const PEOPLE = ["O", "P", "L", "D"]
 
-/** Hàng đánh giá: nhóm ảnh đại diện 40 và 5 sao, 5.0, from 200+ reviews (cách 16). */
+/** Hàng đánh giá: nhóm ảnh đại diện 40 và 5 sao, 5.0, from 200+ reviews (cách 16). Nền luôn đậm nên sao ghim giao diện tối. */
 function Reviews({ tone }: { tone: "on-brand" | "white" }) {
   return (
     <div className="flex items-center gap-2xl">
@@ -147,6 +153,7 @@ function Reviews({ tone }: { tone: "on-brand" | "white" }) {
       <div className="flex flex-col gap-xs">
         <div className="flex items-center gap-md">
           <Rating
+            data-theme="dark"
             value={5}
             size="md"
             showValue={false}
@@ -357,7 +364,7 @@ export function SignUpShowcase({
       <main className={cn("flex min-h-svh bg-primary", className)} {...props}>
         <div className="relative hidden w-[64.4444%] items-center justify-center overflow-hidden bg-primary-solid px-3xl desktop:flex">
           {photo}
-          <div className="absolute inset-0 bg-brand-section opacity-80" />
+          <div className="absolute inset-0 bg-brand-section opacity-90" />
           <div className="relative flex max-w-[640px] flex-col gap-7xl">
             <Sparkles />
             <div className="flex flex-col gap-4xl">
@@ -409,9 +416,12 @@ export function SignUpShowcase({
         {photo}
         <div
           aria-hidden
-          className="absolute inset-0 [background-image:linear-gradient(var(--color-alpha-white-20)_1px,transparent_1px),linear-gradient(90deg,var(--color-alpha-white-20)_1px,transparent_1px)] [mask-image:radial-gradient(circle_at_50%_30%,black,transparent_70%)] [background-size:80px_80px] opacity-40"
+          className="absolute inset-0 [background-image:linear-gradient(var(--color-border-overlay)_1px,transparent_1px),linear-gradient(90deg,var(--color-border-overlay)_1px,transparent_1px)] [mask-image:radial-gradient(circle_at_50%_30%,black,transparent_70%)] [background-size:80px_80px] opacity-50"
         />
-        <div className="relative flex flex-col gap-5xl bg-linear-to-b from-transparent to-(--color-alpha-black-40) px-8xl py-10xl">
+        <div
+          data-theme="dark"
+          className="relative flex flex-col gap-5xl bg-(image:--gradient-overlay-scrim) px-8xl pt-12xl pb-10xl"
+        >
           <Sparkles />
           <div className="flex flex-col gap-3xl">
             <p className="text-display-xl font-semibold text-white">

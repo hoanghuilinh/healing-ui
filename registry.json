@@ -5565,6 +5565,7 @@
         "@healing/utils",
         "@healing/tokens",
         "@healing/labels",
+        "@healing/button",
         "@healing/slider",
         "@healing/tooltip"
       ],
@@ -10240,6 +10241,7 @@
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
+        "@healing/button",
         "@healing/carousel",
         "@healing/rating"
       ],

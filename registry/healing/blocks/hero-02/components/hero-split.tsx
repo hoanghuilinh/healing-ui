@@ -1,13 +1,15 @@
 "use client"
 
 import * as React from "react"
-import { CirclePlayIcon, MediaPlayIcon } from "@healing-icons/react"
+import { CirclePlayIcon } from "@healing-icons/react"
+import { MediaPlayIcon } from "@healing-icons/react/fill"
 
 import { cn } from "@/registry/healing/lib/utils"
 import { Avatar, AvatarFallback } from "@/registry/healing/ui/avatar"
 import { AvatarGroup } from "@/registry/healing/ui/avatar-group"
 import { BadgeGroup } from "@/registry/healing/ui/badge-group"
 import { Button } from "@/registry/healing/ui/button"
+import { buttonVariants } from "@/registry/healing/ui/button-variants"
 import {
   Field,
   FieldDescription,
@@ -346,9 +348,12 @@ export function HeroSplit({
               <a
                 href="#video"
                 aria-label="Play video"
-                className="absolute top-1/2 left-1/2 flex size-16 -translate-1/2 items-center justify-center rounded-full bg-(--color-alpha-white-30) text-fg-white backdrop-blur-md outline-none hover:bg-(--color-alpha-white-50) focus-visible:shadow-focus-ring"
+                className={cn(
+                  buttonVariants({ hierarchy: "overlay", size: null }),
+                  "absolute top-1/2 left-1/2 size-16 -translate-1/2 rounded-full [&>svg]:size-5"
+                )}
               >
-                <MediaPlayIcon aria-hidden className="size-6" />
+                <MediaPlayIcon aria-hidden />
               </a>
               <HandDrawnArrow className="absolute top-[354px] -left-[131px] hidden w-[305px] desktop:block" />
             </>

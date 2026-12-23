@@ -62,6 +62,7 @@
   --color-border-brand-control-inner: var(--color-brand-500);
   --color-border-overlay: color-mix(in srgb, var(--color-white) 16%, transparent);
   --color-border-overlay-subtle: color-mix(in srgb, var(--color-white) 4%, transparent);
+  --color-border-overlay-card: color-mix(in srgb, var(--color-white) 30%, transparent);
   --color-border-brand-subtle: light-dark(var(--color-brand-300), var(--color-brand-500));
   --color-fg-primary: light-dark(var(--color-neutral-900), var(--color-white));
   --color-fg-secondary: light-dark(var(--color-neutral-700), var(--color-neutral-300));
@@ -145,6 +146,9 @@
   --color-bg-error-primary-pressed: light-dark(var(--color-red-200), var(--color-red-900));
   --color-bg-overlay-control-pressed: color-mix(in srgb, var(--color-black) 80%, transparent);
   --color-bg-overlay-control-light-pressed: color-mix(in srgb, var(--color-white) 80%, transparent);
+  --color-bg-overlay-ghost-hover: color-mix(in srgb, var(--color-white) 20%, transparent);
+  --color-bg-overlay-track: color-mix(in srgb, var(--color-white) 30%, transparent);
+  --color-bg-overlay-veil: color-mix(in srgb, var(--color-black) 10%, transparent);
   --color-bg-primary-fade-end: light-dark(color-mix(in srgb, var(--color-white) 0%, transparent), color-mix(in srgb, var(--color-neutral-950) 0%, transparent));
   --color-bg-brand-control-pressed: light-dark(var(--color-brand-control-pressed), var(--color-brand-control-pressed-dark));
   --color-focus-ring: light-dark(var(--color-brand-text), var(--color-brand-500));

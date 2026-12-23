@@ -14,6 +14,7 @@ import { SocialLogo } from "@/registry/healing/ui/social-button"
 // newsletter" Text xl Semibold (mobile lg), mô tả Text md text-tertiary, ô đăng ký rộng 400 phải (mobile xếp dọc, nút tràn rộng).
 // Phần dưới như footer-06: logo, mô tả, huy hiệu đánh giá, 5 cột liên kết; hàng bản quyền và 5 mạng xã hội (bỏ AngelList, Layers).
 // theme brand: dải bản tin cùng nền bg-brand-section, kẻ dưới border-brand-alt; chữ on-brand; ô nhập giữ nền trắng.
+// Trên nền brand, sao ghim giao diện tối (vàng sáng, đủ 3:1 trên nền đậm).
 
 type FooterColumn = { title: string; links: { label: string; href: string }[] }
 
@@ -178,6 +179,7 @@ function RatingsBadge({ brand }: { brand: boolean }) {
       <div className="-mx-[3px] flex w-[91px] flex-col items-center gap-[3px] text-center">
         <span
           role="img"
+          data-theme={brand ? "dark" : undefined}
           aria-label="Rated 5 out of 5"
           className="flex gap-[1px] text-fg-rating"
         >

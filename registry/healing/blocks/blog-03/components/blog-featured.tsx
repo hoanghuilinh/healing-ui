@@ -20,7 +20,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/registry/healing/ui/
 
 // Block blog-03 (Figma Blog page header 1398:3259, type featured-post-01): trang blog có bài nổi bật.
 // Đầu trang chữ trái, đệm trên dưới 96 (mobile 64); tiêu đề Display lg, mô tả Text xl (mobile lg), khung 1280 lề 20 (mobile 16).
-// Bài nổi bật (từ tablet): ảnh bo 16 tỉ lệ 1240:734; dải dưới phủ nền chuyển từ trong suốt tới alpha-black-40, đệm trên 96;
+// Bài nổi bật (từ tablet): ảnh bo 16 tỉ lệ 1240:734; dải dưới phủ gradient overlay-scrim, đệm trên 160 để chữ nằm ở phần đã tối;
 // khối chữ đệm 32, chữ trắng (text-white): tiêu đề Display xs Semibold và mũi tên 24, mô tả Text md; hàng dưới cách 24:
 // "Written by" (Avatar lg và tên Text sm Semibold), "Published on" (ngày Text md Semibold) cách 32, bên phải "File under" và
 // các tag viền trắng (Badge sm outline-pill, chữ fg-white). Mobile bài nổi bật là thẻ bài thường (Blog post card simple-01).
@@ -200,7 +200,7 @@ function FeaturedArticle({ post }: { post: typeof FEATURED }) {
     <article className="group/post relative hidden aspect-[1240/734] rounded-2xl bg-overlay tablet:block">
       {/* Lớp phủ trùm cả thẻ: link kéo dài (after) và viền focus ôm trọn thẻ, không chỉ phần chữ. */}
       <div className="absolute inset-0 flex flex-col justify-end">
-        <div className="rounded-b-2xl bg-linear-to-b from-transparent to-(--color-alpha-black-40) pt-10xl">
+        <div data-theme="dark" className="rounded-b-2xl bg-(image:--gradient-overlay-scrim) pt-12xl">
           <div className="flex flex-col gap-4xl p-5xl text-white">
             <div className="flex flex-col gap-md">
               <h2 className="flex items-start justify-between gap-2xl text-display-xs font-semibold">

@@ -5,7 +5,7 @@
 ## Đo từ Figma
 
 - sm: rãnh 4, núm 16, cao 16 (nhãn dưới: 48). md: rãnh 8, núm 24, cao 24 (nhãn dưới: 56). Rộng Fill.
-- Rãnh bg-tertiary (overlay: alpha-white-30). Đoạn tô fg-brand-primary, neutral bg-inverse-solid, overlay fg-white.
+- Rãnh bg-tertiary (overlay: bg-overlay-track, trắng 30% ở cả hai giao diện; trước 23/12/2026 là alpha-white-30, đảo màu ở giao diện tối). Đoạn tô fg-brand-primary, neutral bg-inverse-solid, overlay fg-white.
 - Núm ring: nền slider-handle-bg, viền 2 slider-handle-border (neutral: bg-primary, viền fg-primary; overlay: trắng), shadow-md. Núm dot: viền 1 border-secondary (hover border-primary, shadow-lg), chấm giữa 6 (sm) hoặc 10 (md) bg-brand-control (neutral, overlay: bg-inverse-solid).
 - focused: focus-ring-shadow-sm. active: shadow-lg. disabled: núm mờ 50%, đoạn tô mờ.
 - Nhãn bottom: Text md Medium text-primary, cách núm 8. top-floating: bong bóng bg-primary_alt viền border-secondary_alt bo 8, padding 6 8, Text xs Semibold text-secondary, shadow-lg, cách núm 10.

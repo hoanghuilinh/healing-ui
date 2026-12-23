@@ -1,7 +1,8 @@
 import * as React from "react"
-import { MediaPlayIcon } from "@healing-icons/react"
+import { MediaPlayIcon } from "@healing-icons/react/fill"
 
 import { cn } from "@/registry/healing/lib/utils"
+import { buttonVariants } from "@/registry/healing/ui/button-variants"
 import {
   Carousel,
   CarouselContent,
@@ -16,9 +17,10 @@ import { Rating } from "@/registry/healing/ui/rating"
 // Medium (36, mobile Display sm 24) căn trái; tên Text lg Semibold, chức danh Text md cách 4; chấm chuyển lg cách 32.
 // Vùng chữ cao theo trích dẫn dài nhất: giữ các trích dẫn dài gần bằng nhau (3 dòng ở desktop) để thẻ cao đúng 448.
 // Chấm chuyển là Carousel thật (mỗi trích dẫn một slide, APG carousel); ảnh đứng yên. Figma để gạch ngang dài trước tên; code bỏ.
-// Ảnh là ô nền tối bg-primary-solid có nút phát video giữa ảnh (Figma .Video overlay action: nút tròn 64 nền trắng 30% mờ nền,
+// Ảnh là ô nền tối bg-primary-solid có nút phát video giữa ảnh (Figma .Video overlay action: nút tròn 64 kiểu overlay,
 // giống Video player); nút là liên kết tới video (videoHref). Thay ô nền bằng ảnh thật khi dùng.
-// theme default: thẻ bg-secondary; theme brand: thẻ bg-brand-section, chữ on-brand (nền section vẫn bg-primary như Figma).
+// theme default: thẻ bg-secondary; theme brand: thẻ bg-brand-section, chữ on-brand (nền section vẫn bg-primary như Figma),
+// sao ghim giao diện tối (vàng sáng, đủ 3:1 trên nền đậm).
 
 type Testimonial = { quote: string; name: string; role: string }
 
@@ -88,6 +90,7 @@ export function TestimonialCardVideo({
                     <figure className="flex flex-col gap-5xl">
                       <div className="flex flex-col gap-2xl desktop:gap-4xl">
                         <Rating
+                          data-theme={brand ? "dark" : undefined}
                           value={5}
                           size="md"
                           showValue={false}
@@ -124,14 +127,20 @@ export function TestimonialCardVideo({
                   </CarouselItem>
                 ))}
               </CarouselContent>
-              <CarouselIndicators className="-ms-sm justify-self-start" />
+              <CarouselIndicators
+                surface={brand ? "on-brand" : "default"}
+                className="-ms-sm justify-self-start"
+              />
             </Carousel>
           </div>
           <div className="relative flex h-[280px] shrink-0 items-center justify-center bg-primary-solid desktop:h-[448px] desktop:w-[480px]">
             <a
               href={videoHref}
               aria-label="Watch video"
-              className="inline-flex size-16 items-center justify-center rounded-full bg-alpha-white-30 text-fg-white backdrop-blur-md outline-none hover:bg-alpha-white-40 focus-visible:shadow-focus-ring-inverse [&>svg]:size-5"
+              className={cn(
+                buttonVariants({ hierarchy: "overlay", size: null }),
+                "size-16 rounded-full [&>svg]:size-5"
+              )}
             >
               <MediaPlayIcon aria-hidden />
             </a>

@@ -417,6 +417,14 @@
   },
   {
     "group": "Border",
+    "name": "border-overlay-card",
+    "className": "border-overlay-card",
+    "cssVar": "--color-border-overlay-card",
+    "light": "#ffffff4d",
+    "dark": "#ffffff4d"
+  },
+  {
+    "group": "Border",
     "name": "border-brand-subtle",
     "className": "border-brand-subtle",
     "cssVar": "--color-border-brand-subtle",
@@ -1078,6 +1086,30 @@
     "cssVar": "--color-bg-overlay-control-light-pressed",
     "light": "#ffffffcc",
     "dark": "#ffffffcc"
+  },
+  {
+    "group": "Background",
+    "name": "bg-overlay-ghost-hover",
+    "className": "bg-overlay-ghost-hover",
+    "cssVar": "--color-bg-overlay-ghost-hover",
+    "light": "#ffffff33",
+    "dark": "#ffffff33"
+  },
+  {
+    "group": "Background",
+    "name": "bg-overlay-track",
+    "className": "bg-overlay-track",
+    "cssVar": "--color-bg-overlay-track",
+    "light": "#ffffff4d",
+    "dark": "#ffffff4d"
+  },
+  {
+    "group": "Background",
+    "name": "bg-overlay-veil",
+    "className": "bg-overlay-veil",
+    "cssVar": "--color-bg-overlay-veil",
+    "light": "#0000001a",
+    "dark": "#0000001a"
   },
   {
     "group": "Background",
