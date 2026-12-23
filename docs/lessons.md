@@ -275,3 +275,18 @@ Kinh nghiệm rút ra khi làm Healing UI (Figma sang code), để phiên sau kh
 - **Bắt đầu kéo thì kiểm `event.button`**: chuột phải, chuột giữa cũng phát `pointerdown`.
 - **Lớp phủ trang trí trên vùng bấm được phải `pointer-events-none`**, chỉ nút trong lớp phủ nhận chuột. Video đang dừng từng không phát khi bấm vào hình vì lớp phủ tối hứng cú bấm.
 - **Muốn thêm icon cạnh chữ do Base UI chọn** (lỗi của trình duyệt, `validate`, `Form errors`) thì dùng `render={(props, state) => …}` và lấy `props.children`; tự đọc lại từ `Field.Validity` thì sót lỗi của Form.
+- **`outline-none` tắt cả nét của `outline-2`.** Tailwind v4: `outline-none` đặt `--tw-outline-style: none`, nên `focus-visible:outline-2` trên cùng phần tử không vẽ gì. Phải thêm `focus-visible:outline-solid`.
+- **Tailwind đọc chữ, không chạy code**: tên class ghép bằng `${BIẾN}:shadow-…` không sinh CSS và không báo lỗi. Theme bỏ bảng màu mặc định nên `bg-black`, `text-2xl` cũng im lặng như vậy. Luật `classes` của `check:rules` chặn.
+- **`MenuTrigger`, `PopoverTrigger` với `render` thay `data-slot` của phần tử bên trong**, nên khung cha tìm con theo `data-slot` là hụt. Tìm theo vị trí (`>:first-child`) hoặc theo thẻ.
+- **Viền focus vẽ ngoài bị mất theo năm cách**: khung `overflow-hidden` cắt; vùng cuộn cắt; nền của mục kế che cạnh dưới; viền khung ở `::after` đè lên; state khác (`data-disabled:shadow-*`) đặt lại `box-shadow`. Đọc class không thấy, phải chụp ảnh trước và sau khi focus rồi so.
+- **Vùng trượt chiều cao thì cắt bằng `clip-path: inset(-4px)` cùng `flow-root`**, không bằng `overflow-hidden`: bố cục y như cũ mà viền focus sát mép còn nguyên. `overflow-clip-margin` chưa có ở Safari.
+- **Viền trong trên nền đậm dùng `current`** (màu chữ), không dùng `focus-ring-inverse`: màu đó là xám đậm ở theme sáng, tương phản trên nền đậm chỉ 1,3.
+- **Thẻ có link phủ cả thẻ (`after:inset-0`)**: thẻ không được `overflow-hidden`, link không được nằm trong phần tử con có vị trí riêng, nếu không vùng bấm và viền chỉ phủ phần con đó.
+- **`TabsList` tự cuộn**: bọc thêm một khung `overflow-x-auto` là khung đó cắt viền focus của tab.
+- **Link chữ gãy dòng thì viền hở ở chỗ gãy**: thêm `box-decoration-clone`.
+- **Phép đo nào cũng có sai của nó, nên phải nhìn ảnh những chỗ bị báo.** Bản đầu của test focus báo nhầm link phủ thẻ, panel cao hơn màn hình, link gãy dòng; ngưỡng thấp thì lại bỏ sót viền mất một cạnh. Sửa phép đo xong mới nâng ngưỡng.
+- **Trang tài liệu không được che lỗi của component.** Viền focus chung của trang phải chừa phần tử có `data-slot`; nếu không, component quên kiểu focus nhìn ở docs vẫn đẹp còn dự án cài về thì không.
+- **Ghi chú "tới khi component X xong" phải tìm lại khi X xong.** Trang Label dùng thẻ `input` thô suốt từ ngày đầu, nên không ai thấy nhãn cạnh Checkbox bị khoá không đổi màu.
+- **`padding` dành cho bàn phím ảo không được có transition**: Base UI đo ngay sau khi đặt biến, đệm còn đang trượt thì cuộn sai chỗ.
+- **`locator.screenshot()` trên phần tử cao hơn màn hình làm mất `forced-colors`**: đặt viewport cao rồi chụp `page.screenshot({ clip })`.
+- **Đặt mã cũ vào để chứng minh test thì chạy hai lần**: lần đầu ngay sau khi đổi tệp, `next dev` có thể còn trả CSS cũ.

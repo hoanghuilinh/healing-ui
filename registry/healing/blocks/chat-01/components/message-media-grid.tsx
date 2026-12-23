@@ -85,8 +85,8 @@ export function MessageMediaGrid({ items, onOpen }: MessageMediaGridProps) {
             onClick={() => onOpen(index)}
             className={cn(
               "relative min-h-0 min-w-0 cursor-pointer overflow-hidden outline-none",
-              // Bong bóng cắt góc nên vòng focus vẽ bên trong ô.
-              "after:pointer-events-none after:absolute after:inset-0 focus-visible:after:inset-ring-2 focus-visible:after:inset-ring-(--color-focus-ring)",
+              // Bong bóng cắt góc nên vòng focus vẽ bên trong ô; vòng hai màu (brand rồi nền) để ảnh nào cũng thấy.
+              "after:pointer-events-none after:absolute after:inset-0 focus-visible:after:shadow-[inset_0_0_0_4px_var(--color-bg-primary)] focus-visible:after:inset-ring-2 focus-visible:after:inset-ring-(--color-focus-ring)",
               more && "[&_svg]:hidden"
             )}
           >

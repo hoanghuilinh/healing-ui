@@ -79,19 +79,29 @@ test("field error: không truyền chữ thì hiện thông báo của trình du
   ).toHaveAccessibleDescription("This name is taken.")
 })
 
-test("log in: form nhận onSubmit hoặc action, không tải lại trang", async ({
+test("log in, sign up: form nhận onSubmit hoặc action, không tải lại trang", async ({
   page,
 }) => {
-  for (const [form, call] of [
-    ["Handler", "login.onSubmit"],
-    ["Action", "login.action"],
-  ]) {
-    const root = page.getByRole("form", { name: form })
-    await root.getByRole("textbox", { name: "Email" }).fill("linh@example.com")
-    await root.getByLabel("Password", { exact: true }).fill("secret-password")
-    await root.getByRole("button", { name: "Sign in", exact: true }).click()
-    await expect.poll(() => called(page, call), call).toBe(1)
-  }
+  for (const [block, submit] of [
+    ["login", "Sign in"],
+    ["signup", "Get started"],
+  ])
+    for (const [form, prop] of [
+      ["Handler", "onSubmit"],
+      ["Action", "action"],
+    ]) {
+      const root = at(page, block).getByRole("form", { name: form })
+      if (block === "signup")
+        await root.getByRole("textbox", { name: "Name" }).fill("Linh Hoang")
+      await root
+        .getByRole("textbox", { name: "Email" })
+        .fill("linh@example.com")
+      await root.getByLabel("Password", { exact: true }).fill("secret-password")
+      await root.getByRole("button", { name: submit, exact: true }).click()
+      await expect
+        .poll(() => called(page, `${block}.${prop}`), `${block} ${prop}`)
+        .toBe(1)
+    }
   expect(new URL(page.url()).search).toBe("")
 })
 

@@ -63,3 +63,7 @@ Claude tự duyệt theo A13. Figma Cell swipe actions 17019:197, nút .Swipe ac
 | (không có) | `prefers-reduced-motion` | Tắt hiệu ứng trượt khi thả |
 
 Đề xuất Figma (chưa sửa): thêm ghi chú hành vi bàn phím vào description Cell swipe actions (đã ghi ở dòng Code).
+
+## Viền focus (23/12/2026)
+
+Dòng đang focus nổi lên trên (`relative z-10`): nền của dòng kế dưới không che cạnh dưới của vòng. Dòng kiểu cell nằm trong khung bo góc nên vòng vẽ phía trong, bo theo khung ở dòng đầu, dòng cuối. Nút vuốt nền đậm: vòng trong theo màu chữ.

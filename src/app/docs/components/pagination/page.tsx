@@ -139,7 +139,6 @@ export default function PaginationPage() {
           <li>Mười type của Pagination (page-*, card-*) và hai type của Pagination compact là cách ghép phần con (demo), không thành prop.</li>
           <li>breakpoint mobile ghép bằng class tablet: (nút icon và PaginationDetails).</li>
           <li>card-advanced ghép Input, Select, Separator có sẵn (demo); card-button-group là PaginationContent variant=&quot;group&quot; (Figma .Pagination button group base).</li>
-          <li>Style brand chưa có viền gradient skeuomorphic.</li>
         </>
       }
     />

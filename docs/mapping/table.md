@@ -40,3 +40,7 @@ Table cell, Table header cell Stable (đã so khi Table lên Stable, dòng bản
 ## Table cell lead action (17/12/2026)
 
 Table cell lead action 9400:570197 (checkbox, toggle, radio) là control đặt trong TableCell, không phải component riêng. Table đặt cỡ md 20 cho Checkbox (đã có) và Radio (thêm, qua RadioSizeContext); Switch giữ sm 36 × 20 như Figma. Ví dụ radio chọn một hàng (RadioGroup bọc cả bảng) và Switch bật tắt tại chỗ; test đo cỡ. Figma CS-129. Claude tự duyệt theo A13.
+
+## Viền focus (23/12/2026)
+
+Vùng cuộn ngang có vòng trong 2 px. Bảng có khung thì vẽ ở lớp `::after` của khung (cùng lớp với viền), nếu không viền khung 1 px đè mất nửa ngoài của vòng.

@@ -33,3 +33,7 @@
 Claude tự duyệt theo A13. Trang so Figma và code (3 kiểu, rộng 720): https://claude.ai/artifact/RJ1hH5Dqth71FgmqrW16Qk
 - Sửa: nút chép, actions nổi góc phải (cách mép 12 horizontal, 8 trong thẻ vertical), mã chạy hết bề rộng; mã cách cột số dòng 20; thu gọn: chỉ chữ mờ dần (lớp phủ màu nền), nút Show more đè lên phần che mờ cách đáy 32; thẻ mã vertical viền phía ngoài và bóng lg, khung bóng xs; CodeBlockTabs thêm expandLabel, collapseLabel.
 - Giữ: màu tô cú pháp theo luật chung (Figma vẽ tay, không nhất quán giữa hai ví dụ); khung horizontal ôm theo mã (Figma cố định 478); tab chỉ một nút chép ở đầu khung; bo khung tab đều 20 (Figma trên 12 dưới 20).
+
+## Viền focus (23/12/2026)
+
+Tab của `CodeBlockTabs` nằm trong hàng cuộn nên vòng focus vẽ phía trong. Thêm `value`, `onValueChange` để nhiều khối trên trang cùng đổi theo một lựa chọn; khối không có mục đó (thiếu bun chẳng hạn) thì mở tab đầu.

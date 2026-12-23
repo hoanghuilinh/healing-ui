@@ -22,3 +22,7 @@ Claude tự duyệt theo A13 (17/12/2026). Nguồn: Figma Tag input 16820:2661; 
 Claude tự duyệt theo A13. Trang so Figma và code: https://claude.ai/artifact/WecMwkrzX8cCsCmJ1cuq42
 - Sửa: thẻ 20 ở xs, sm và 24 ở md, lg (trước 20, 24, 28, 28), cả kiểu outer; chữ gõ cao như thẻ; thẻ và chữ cách 6; đệm ngang 8 (xs), 12 (sm, md, lg), có thẻ thì đệm trái 6, 8, 8, 10; outer thẻ cách 6 (xs, sm), 8 (md, lg); icon cảnh báo cuối ô khi lỗi.
 - Giữ có chủ đích: đã có thẻ thì ẩn chữ gợi ý (Figma vẫn hiện).
+
+## Sửa 23/12/2026
+
+Đệm khi đã có thẻ (xs 4/6, sm và md trái 8, lg trái 10) nay mới có tác dụng: tên class trước đây ghép bằng `${…}` nên Tailwind không sinh CSS.

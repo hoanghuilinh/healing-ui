@@ -26,7 +26,7 @@
 ## Khác (có lý do)
 
 - Không có prop `type`: 12 type khác nhau ở cách sắp các phần, ghép bằng phần con giữ API nhỏ và linh hoạt (như shadcn).
-- Chưa làm: viền gradient skeuomorphic của style brand. card-advanced, card-button-group đã có (xem dưới).
+- Viền gradient skeuomorphic của style brand vẽ bằng `::before` (class bóng Tailwind không sinh được viền gradient). card-advanced, card-button-group đã có (xem dưới).
 - Pagination dot group, dot indicator (carousel) để cho Carousel.
 
 ## Lên Stable (17/12/2026)

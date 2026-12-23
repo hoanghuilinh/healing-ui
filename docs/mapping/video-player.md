@@ -26,3 +26,8 @@ Figma: Video player 9264:576771 (size 3, playing 2), Video action 13400:687 (nú
 
 - Test: khung 320, 560, 720; bo 12; nút giữa 64; nút 32; lề thanh theo size; phát, dừng bằng nút, Space, K; M tắt tiếng; PageUp tua 5 giây, aria-valuetext; phụ đề bật, tắt. axe sáng, tối 0 lỗi.
 - Ảnh chụp lg, sm so bằng mắt với Figma: khớp vị trí, cỡ nút, chữ thời gian (ảnh nền khác vì video mẫu khác).
+
+## Sửa 23/12/2026
+
+- Đang dừng thì bấm vào đâu trên hình cũng phát, không chỉ nút tròn ở giữa.
+- Nền đen và lớp mờ của thanh điều khiển nay mới hiện (theme bỏ bảng màu mặc định của Tailwind nên `bg-black` không sinh CSS; đổi sang token).

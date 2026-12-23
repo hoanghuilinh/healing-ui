@@ -4,6 +4,7 @@ import * as React from "react"
 import { Form } from "@base-ui/react/form"
 
 import { LoginForm } from "@/registry/healing/blocks/log-in-02/components/login-form"
+import { SignUpForm } from "@/registry/healing/blocks/sign-up-02/components/signup-form"
 import { AudioWaveform } from "@/registry/healing/ui/audio-player"
 import { Calendar } from "@/registry/healing/ui/calendar"
 import { ChartMarks } from "@/registry/healing/ui/chart-marks"
@@ -332,6 +333,19 @@ export default function OwnPropsPage() {
           aria-label="Action"
           className="w-full"
           action={count("login.action")}
+        />
+      </Case>
+
+      <Case name="signup">
+        <SignUpForm
+          aria-label="Handler"
+          className="w-full"
+          {...on("signup", "onSubmit")}
+        />
+        <SignUpForm
+          aria-label="Action"
+          className="w-full"
+          action={count("signup.action")}
         />
       </Case>
 

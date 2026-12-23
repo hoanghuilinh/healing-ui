@@ -18,3 +18,7 @@ Figma không có set (bảng mapping: "không cần hình riêng"; nền cho Acc
 ## Lên Stable (17/12/2026)
 
 Claude tự duyệt theo A13. Figma không có set riêng nên không có trang so hình; lên Stable dựa trên test hành vi: aria-expanded, aria-controls trỏ tới nội dung, Enter mở đóng, disabled, trượt chiều cao 200 ms (giảm chuyển động thì không trượt). Hình của Accordion, Sidebar, Tree view được so ở trang của từng component.
+
+## Viền focus (23/12/2026)
+
+Cắt nội dung bằng `clip-path: inset(-4px)` như Accordion. Nơi dùng cần cắt sát mép (nội dung có nền tràn góc bo) thì thêm `overflow-hidden` qua `className`.

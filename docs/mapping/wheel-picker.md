@@ -27,3 +27,8 @@
 - Hàng lân cận lấy từ `options` (Figma là chữ minh hoạ sửa tay). Không vòng lặp: đầu, cuối danh sách để trống hàng lân cận như cột AM/PM của Figma.
 - Cột giữ bề ngang theo chữ dài nhất để không nhảy khi đổi giá trị.
 - Tương tác tự dựng (không thư viện): phím APG, cuộn chuột, vuốt dọc, bấm hàng lân cận.
+
+## Sửa 23/12/2026
+
+- Lăn chuột trên cột không cuộn trang theo: nghe sự kiện gốc với `passive: false` (React gắn `wheel` kiểu passive). Mỗi nấc chuột đổi một giá trị; giữ Ctrl để phóng to trang thì cột đứng yên.
+- Chỉ chuột trái kéo và chọn được.

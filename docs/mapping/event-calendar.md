@@ -18,3 +18,7 @@ Claude tự duyệt theo A13 (21/12/2026). Figma: Event calendar 8022:24550 (typ
 ## Lên Stable (22/12/2026)
 
 So ảnh 4 view (day, week, month, agenda): khớp. Khung hẹp thì đầu trang xuống dòng, giờ trong chip tháng ẩn.
+
+## Viền focus (23/12/2026)
+
+Vùng cuộn của lưới giờ có vòng trong 2 px, vẽ ở lớp trên cùng của khung bọc: cột giờ và sự kiện không che cạnh nào.

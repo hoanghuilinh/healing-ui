@@ -4,7 +4,7 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 
 ## Đang chạy
 
-- `claude/component-refs`: độ bền component. `ref`, sự kiện, `style` của nơi dùng không làm hỏng component (luật `own-props`); ô nhập trong ngăn kéo không bị bàn phím ảo che.
+- `claude/component-refs`: độ bền component. `ref`, sự kiện, `style` của nơi dùng không làm hỏng component (luật `own-props`); viền focus thấy đủ ở mọi component, block (test chụp ảnh); class không sinh CSS thì CI báo; ô nhập trong ngăn kéo không bị bàn phím ảo che; Combobox không mất giá trị vì Esc; Base UI 1.10.
 
 ## Chuỗi đã xong
 

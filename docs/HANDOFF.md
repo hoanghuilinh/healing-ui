@@ -169,6 +169,14 @@ Linh chuyển sang tài khoản Claude khác vì tài khoản cũ hết token. M
     - Component nào tự dùng ref thì trả ref của nơi dùng bằng `React.useImperativeHandle`; component nào tự nghe sự kiện thì chạy cả hai, sự kiện bấm và phím chặn được bằng `preventDefault()`.
     - Ô trong form (Date input, Date picker, Time picker, Color input, Color picker popover, Inline field color, Rich text editor) nhận `ref` trỏ tới chỗ nhận focus.
     - `check:rules` thêm module `own-props`: `ref`, `style`, `id`, `on*` đặt trước `{...props}` là lỗi. Trang thử `/review/own-props`, test `tests/own-props.spec.ts` (mã cũ làm đỏ mọi test).
+    - Viền focus: vẽ ngoài như Figma ở mọi chỗ còn chỗ; trong vùng cuộn hoặc khung cắt thì vẽ trong (2 px, màu `--color-focus-ring`), trên nền đậm thì theo màu chữ. Khung có viền hoặc lớp phủ riêng thì vẽ ở lớp `::after` trên cùng. Vùng thu gọn cắt bằng `clip-path: inset(-4px)` (Safari chưa có `overflow-clip-margin`). Hàng nằm sát nhau thì hàng đang focus nổi lên (`z-10`). Button group không cắt nội dung như Figma.
+    - `tests/focus-visible.spec.ts` chụp trước và sau khi focus trên mọi trang component, mọi block: viền phải kín (điểm ảnh đổi chia chu vi từ 1,5), component phải có kiểu focus riêng. Ngoại lệ ghi trong tệp test kèm lý do.
+    - `check:rules` thêm module `classes`: tên class trong registry phải sinh ra CSS (bắt được class ghép bằng `${…}`, màu Tailwind đã bỏ, biến không khai).
+    - Trang tài liệu có viền focus chung ở `globals.css` cho link chữ, hộp mã, bảng cuộn, nhưng chừa phần tử có `data-slot`, để component thiếu kiểu focus vẫn lộ ra.
+    - Drawer bọc sẵn `VirtualKeyboardProvider` của Base UI; Dialog chưa có (Base UI chỉ có cho Drawer).
+    - Combobox: Esc không bao giờ xoá giá trị (khác mặc định Base UI).
+    - Base UI lên 1.10.0 cùng PR này vì dự án cài mới nhận bản mới nhất.
+    - Label đổi màu theo Checkbox, Radio, Switch bị khoá đứng trước nó (class `peer` có sẵn như shadcn).
     - Lỗi khác tìm ra khi đi thử: Wheel picker cuộn cả trang và đổi giá trị bằng chuột phải, Video player đang dừng không phát khi bấm vào hình, Field error trống khi tắt icon hoặc khi lỗi đến từ `Form`, Meter không đổi được bề rộng.
 524. Block trò chuyện (23/12/2026, Claude tự duyệt theo A13): chat-01 hộp thư, chat-02 khung hỗ trợ, chat-03 trả lời yêu cầu, assistant-01 trợ lý cả trang, assistant-02 trợ lý cạnh trang. Quyết định:
     - Message call, Message media grid, Message action, Conversation item không thành component riêng: là phần con của block, copy về sửa được. Message action là ô soạn tin (không phải thanh nút của tin nhắn), mô tả Figma đã viết lại (CS-337, FB-164).
@@ -451,7 +459,7 @@ Linh chuyển sang tài khoản Claude khác vì tài khoản cũ hết token. M
 Cập nhật 13/12/2026 (phiên 8): đổi hướng sang thư viện độc lập, kế hoạch 5 giai đoạn (CLAUDE.md v02).
 
 - **Giai đoạn 0 xong:** [hoanghuilinh/healing-ui#1](https://github.com/hoanghuilinh/healing-ui/pull/1) đã merge; Vercel đã nối, production deploy chạy (Linh xác nhận bằng ảnh). CI GitHub Actions xanh.
-  - Next 16.4.6 (shadcn CLI 4.24.1, `-t next -b base`, style `base-nova`), React 19.3, Base UI 1.9, Tailwind 4, `cn` (gói `cn` của shadcn), `@healing-icons/react` 1.0.4, next-themes; không có Lucide.
+  - Next 16.4.6 (shadcn CLI 4.24.1, `-t next -b base`, style `base-nova`), React 19.3, Base UI 1.10 (nâng 23/12/2026), Tailwind 4, `cn` (gói `cn` của shadcn), `@healing-icons/react` 1.0.4, next-themes; không có Lucide.
   - Docs site `/`, `/docs`, nút đổi theme. Font tạm là font hệ thống; `globals.css` vẫn là màu mặc định shadcn (Giai đoạn 1 thay).
   - Môi trường cloud riêng `healing-ui` (cho phép `ui.shadcn.com`).
 - **Figma:** trang mới 📘 Code sync (19399:25) theo dõi hai chiều code và Figma (Nhật ký CS-001 đến CS-007, Việc đang mở, Hộp thư Figma → Code, Đồng bộ, Trạng thái code). Phiên bản "Code sync 11/12/2026: sau đợt chuẩn bị xuất token" lưu trước khi thêm trang. Spec 0, spec 6 mục 34, Changelog đã cập nhật.
