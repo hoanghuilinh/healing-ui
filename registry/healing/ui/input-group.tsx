@@ -243,9 +243,10 @@ function InputGroupText({ className, ...props }: React.ComponentProps<"span">) {
 // Nút nằm trong ô nhỏ hơn ô một bậc (cân giữa, cách mép 2 đến 4 px); nút dính cạnh bằng ô.
 const INLINE_SIZE: Record<InputGroupSize, ButtonSize> = { xs: "2xs", sm: "2xs", md: "xs", lg: "sm" }
 
-// Dính cạnh phải (Figma trailing-button): bỏ bóng, bo theo nhóm, chỉ còn vạch ngăn bên trái.
+// Dính cạnh phải (Figma trailing-button): bỏ bóng, bo theo nhóm, chỉ còn vạch ngăn bên trái. Nút này không bị ép hẹp nên
+// bỏ vùng cắt của nhãn: có vùng cắt thì trình duyệt vẽ chữ bằng khử răng cưa xám, mờ hơn chữ trong ô.
 const SEGMENT =
-  "order-last h-auto self-stretch rounded-l-none rounded-r-[inherit] shadow-none before:border-y-0 before:border-r-0 before:border-l before:border-(--color-border-control) focus-visible:z-20"
+  "order-last h-auto self-stretch rounded-l-none rounded-r-[inherit] shadow-none before:border-y-0 before:border-r-0 before:border-l before:border-(--color-border-control) focus-visible:z-20 [&>span]:overflow-visible"
 
 type InputGroupButtonVariant = {
   /** inline (mặc định): nút nằm trong ô, đặt trong InputGroupAddon. segment: dính cạnh phải, con trực tiếp của InputGroup. */
