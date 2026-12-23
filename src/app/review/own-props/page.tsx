@@ -1,7 +1,9 @@
 "use client"
 
 import * as React from "react"
+import { Form } from "@base-ui/react/form"
 
+import { LoginForm } from "@/registry/healing/blocks/log-in-02/components/login-form"
 import { AudioWaveform } from "@/registry/healing/ui/audio-player"
 import { Calendar } from "@/registry/healing/ui/calendar"
 import { ChartMarks } from "@/registry/healing/ui/chart-marks"
@@ -301,6 +303,36 @@ export default function OwnPropsPage() {
           <FieldDescription>We never share it.</FieldDescription>
           <FieldError ref={ref("field-error")}>Enter a full email.</FieldError>
         </Field>
+        <Field validationMode="onBlur">
+          <FieldLabel>Website</FieldLabel>
+          <Input type="url" />
+          <FieldError icon={false} data-testid="browser-error" />
+        </Field>
+        <Form errors={{ username: "This name is taken." }}>
+          <Field name="username">
+            <FieldLabel>Username</FieldLabel>
+            <Input />
+            <FieldError
+              data-testid="server-error"
+              render={(props, state) => (
+                <p {...props} data-valid-state={String(state.valid)} />
+              )}
+            />
+          </Field>
+        </Form>
+      </Case>
+
+      <Case name="login">
+        <LoginForm
+          aria-label="Handler"
+          className="w-full"
+          {...on("login", "onSubmit")}
+        />
+        <LoginForm
+          aria-label="Action"
+          className="w-full"
+          action={count("login.action")}
+        />
       </Case>
 
       <Case name="prompt-input">

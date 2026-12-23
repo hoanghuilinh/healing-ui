@@ -4,6 +4,15 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 23/12/2026
 
+- **`ref`, sự kiện của bạn không còn làm hỏng component**: trước đây truyền `ref`, hoặc một sự kiện mà bên trong component cũng dùng, là phần có sẵn ngừng chạy (Calendar mất focus khi qua tháng, Tabs mất nút cuộn, Prompt input không gửi bằng Enter, biểu đồ không có tooltip…). Nay cả hai cùng chạy ở Audio waveform, Calendar, biểu đồ, Editable heading, File upload, Prompt input, Questionnaire, Rating, Resizable, Search bar, Tabs, Tag input, Tree view, Video player, Wheel picker. Gọi `event.preventDefault()` trong sự kiện bấm, phím của bạn thì phần có sẵn không chạy.
+- **`ref` cho ô trong form**: Date input, Date picker, Time picker, Color input, Color picker popover, Inline field color, Rich text editor nhận `ref`, trỏ tới chỗ nhận focus (để thư viện form đưa người dùng tới ô bị lỗi).
+- **Field error**: không truyền chữ thì luôn có thông báo của trình duyệt, của `validate`, hoặc của `errors` trong Base UI `Form` (lỗi máy chủ trả về). Trước đây tắt icon, hoặc lỗi đến từ `Form`, thì dòng lỗi trống.
+- **Wheel picker**: lăn chuột trên cột không còn cuộn cả trang theo; chuột phải không đổi giá trị.
+- **Video player**: đang dừng thì bấm vào đâu trên hình cũng phát (trước đây chỉ nút tròn ở giữa).
+- **Meter**: đổi bề rộng bằng `className` (`w-40`, `w-full`…), chiều cao và chữ quanh cung co theo.
+- **Code block tabs**: thêm `value`, `onValueChange`, để nhiều khối lệnh cùng đổi theo một lựa chọn (npm, pnpm, bun).
+- **Social button**: truyền `style` không còn mất màu của hãng.
+- **Blocks**: form đăng nhập, đăng ký nhận `onSubmit`, hoặc `action` (Server Action).
 - **Blocks**: 5 block trò chuyện mới, dựng theo set Figma:
   - `chat-01`: hộp thư có tìm, lọc tin chưa đọc, ảnh và trình xem ảnh, cuộc gọi, tệp, ô soạn đính kèm được; điện thoại xem lần lượt danh sách rồi hội thoại.
   - `chat-02`: khung hỗ trợ khách mở từ nút nổi, không chặn trang, báo số tin mới khi khung đang đóng.

@@ -55,6 +55,46 @@ test("own props: Audio waveform vẫn đo bề ngang, Field vẫn ẩn gợi ý 
   await expect(page.getByText("We never share it.")).toHaveCount(0)
 })
 
+test("field error: không truyền chữ thì hiện thông báo của trình duyệt hoặc của máy chủ", async ({
+  page,
+}) => {
+  const website = page.getByRole("textbox", { name: "Website" })
+  await website.fill("healing")
+  await website.blur()
+  const browser = page.getByTestId("browser-error")
+  await expect(browser).not.toHaveText("")
+  await expect(browser.locator("svg")).toHaveCount(0)
+  await website.fill("https://example.com")
+  await website.blur()
+  await expect(browser).toHaveCount(0)
+
+  // Lỗi của Form (máy chủ trả về) theo name; render nhận trạng thái như Base UI.
+  const server = page.getByTestId("server-error")
+  await expect(server).toHaveText("This name is taken.")
+  await expect(server.locator("svg")).toHaveCount(1)
+  await expect(server).toHaveAttribute("data-valid-state", "false")
+  expect(await server.evaluate((el) => el.tagName)).toBe("P")
+  await expect(
+    page.getByRole("textbox", { name: "Username" })
+  ).toHaveAccessibleDescription("This name is taken.")
+})
+
+test("log in: form nhận onSubmit hoặc action, không tải lại trang", async ({
+  page,
+}) => {
+  for (const [form, call] of [
+    ["Handler", "login.onSubmit"],
+    ["Action", "login.action"],
+  ]) {
+    const root = page.getByRole("form", { name: form })
+    await root.getByRole("textbox", { name: "Email" }).fill("linh@example.com")
+    await root.getByLabel("Password", { exact: true }).fill("secret-password")
+    await root.getByRole("button", { name: "Sign in", exact: true }).click()
+    await expect.poll(() => called(page, call), call).toBe(1)
+  }
+  expect(new URL(page.url()).search).toBe("")
+})
+
 test("own props: Calendar qua tháng vẫn giữ focus, Tree view vẫn đi bằng mũi tên", async ({
   page,
 }) => {

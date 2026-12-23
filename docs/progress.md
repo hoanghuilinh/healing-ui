@@ -4,10 +4,11 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 
 ## Đang chạy
 
-- `claude/block-chat`: 5 block trò chuyện (chat-01 hộp thư, chat-02 khung hỗ trợ, chat-03 trả lời yêu cầu, assistant-01, 02 trợ lý AI) dựng theo set Figma; sửa Message scroller (neo tin, giật khi chữ chạy), Prompt input (nút Stop, ô nhiều dòng), Assistant message (`streaming`), Carousel `startIndex`.
+- `claude/component-refs`: độ bền component. `ref`, sự kiện, `style` của nơi dùng không làm hỏng component (luật `own-props`); ô nhập trong ngăn kéo không bị bàn phím ảo che.
 
 ## Chuỗi đã xong
 
+- 23/12/2026: #450 5 block trò chuyện (chat-01 hộp thư, chat-02 khung hỗ trợ, chat-03 trả lời yêu cầu, assistant-01, 02 trợ lý AI); sửa Message scroller, Prompt input, Assistant message, Button, Input group, Bubble; Carousel `startIndex`; Figma CS-337.
 - 23/12/2026: #449 chữ có sẵn trong 70 component về một ngôn ngữ mặc định (tiếng Anh), đổi cả ứng dụng ở một nơi bằng `LabelsProvider`; bộ chữ tiếng Việt, tiếng Nhật; trang `/docs/language`; `check:rules` chặn chữ viết thẳng và bộ dịch thiếu chữ.
 - 23/12/2026: #448 28 block ứng dụng: Metric card, Activity feed, Filter bar, Dashboard ba kiểu, Promo banner, Form section; Combobox chọn nhiều có nút Áp dụng; hộp tìm trên site gọn hơn; Figma CS-334, CS-335.
 - 23/12/2026: #447 cụm Charts: 17 loại biểu đồ mới (gồm bản đồ), mỗi loại một trang; trang /charts 33 mẫu; Figma CS-333.

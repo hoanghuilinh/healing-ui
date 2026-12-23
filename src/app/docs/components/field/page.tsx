@@ -50,7 +50,7 @@ const ERROR_PROPS = [
   ["match", 'true · tên lỗi trình duyệt ("valueMissing", "typeMismatch"...): hiện khi nào', "khi Field lỗi"],
   ["icon", "boolean: icon circle-warning trước chữ", "true"],
   ["size", "sm · md · lg · xl; mặc định theo Field", "theo Field"],
-  ["children", "chữ lỗi; bỏ trống thì hiện thông báo của trình duyệt", "thông báo trình duyệt"],
+  ["children", "chữ lỗi; bỏ trống thì hiện thông báo của trình duyệt, của validate, hoặc của errors trong Form (Base UI) theo name của Field", "thông báo trình duyệt"],
   ["aside", "ReactNode: phần canh phải cùng hàng, như FieldDescription; bộ đếm ký tự vẫn hiện (màu lỗi) khi dòng lỗi thay gợi ý", "không có"],
 ] as const
 

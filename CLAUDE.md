@@ -88,7 +88,8 @@ FIGMA_FEEDBACK.md
 - Alias import: `@/registry`, `@/components`, `@/lib`.
 - Chữ component tự viết (nút, tên đọc, trạng thái): tiếng Anh, khai báo trong `const LABELS` ở đầu file, đọc bằng `useLabels("<tên file>", LABELS)`; số, ngày, giờ theo `useLocale()`. Bản dịch ở `registry/healing/lib/labels-vi.ts`, `labels-ja.ts`. Block không ghi lại chữ có sẵn của component. Hướng dẫn: trang `/docs/language`.
 - Mã trong `registry/healing` và chữ trên trang docs là cho người ngoài đọc: không ghi mã góp ý (FB, CS), tên người duyệt, số luật. Lý do quyết định ghi ở `docs/mapping/<tên>.md`.
-- Thêm prop hay giá trị mới thì thêm vào bảng API của trang docs. Ba điều này `check:rules` kiểm.
+- Thêm prop hay giá trị mới thì thêm vào bảng API của trang docs.
+- Thứ component tự đặt mà nơi dùng cũng truyền được (`ref`, `onX`, `style`, `id`) thì tách khỏi `props` rồi nối cả hai: ref bằng `React.useImperativeHandle`, sự kiện bấm và phím gọi của nơi dùng trước rồi xem `defaultPrevented`. Bốn điều này `check:rules` kiểm.
 - Nhánh git: `claude/<chủ-đề>`.
 
 ## A5. Lệnh

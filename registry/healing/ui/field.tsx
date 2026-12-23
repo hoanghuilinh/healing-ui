@@ -3,6 +3,7 @@
 import * as React from "react"
 import { Field as FieldPrimitive } from "@base-ui/react/field"
 import { Fieldset as FieldsetPrimitive } from "@base-ui/react/fieldset"
+import { useRender } from "@base-ui/react/use-render"
 import {
   CircleCheckIcon,
   CircleInfoIcon,
@@ -235,9 +236,9 @@ function HintAside({ className, children }: { className?: string; children: Reac
 /**
  * Dòng lỗi (Figma .Hint text invalid=true). Hiện khi Field có invalid, khi ô không qua kiểm tra
  * của trình duyệt hoặc validate, hoặc theo match (ví dụ match="valueMissing"). Không có children thì
- * hiện thông báo lỗi của trình duyệt.
+ * hiện thông báo của trình duyệt, của validate, hoặc của errors trong Form (Base UI) theo name của Field.
  */
-function FieldError({ className, size, icon = true, match, aside, children, ...props }: FieldErrorProps) {
+function FieldError({ className, size, icon = true, match, aside, children, render, ...props }: FieldErrorProps) {
   const ctx = React.useContext(FieldContext)
   return (
     <FieldPrimitive.Error
@@ -245,32 +246,43 @@ function FieldError({ className, size, icon = true, match, aside, children, ...p
       match={match ?? (ctx.invalid ? true : undefined)}
       className={cn(hintVariants({ size: size ?? ctx.size }), "text-error-primary", className)}
       {...props}
-    >
-      <ErrorShown />
-      {(children != null || icon) && (
-        <>
-          {icon && <HintIcon icon={CircleWarningIcon} className="text-fg-error-secondary" />}
-          {children != null ? <span>{children}</span> : <ErrorText />}
-        </>
+      render={({ children: message, ...line }, state) => (
+        <ErrorLine
+          {...line}
+          render={typeof render === "function" ? (div) => render(div, state) : render}
+          icon={icon}
+          aside={aside}
+        >
+          {children ?? message}
+        </ErrorLine>
       )}
-      {aside != null && <HintAside>{aside}</HintAside>}
-    </FieldPrimitive.Error>
+    />
   )
 }
 
-/** Báo cho Field là dòng lỗi đang hiện, để FieldDescription nhường chỗ. Base UI chỉ dựng nội dung này khi có lỗi. */
-function ErrorShown() {
+type ErrorLineProps = useRender.ComponentProps<"div"> & Pick<FieldErrorProps, "icon" | "aside">
+
+/** Base UI chỉ dựng dòng này khi lỗi đang hiện: báo cho Field để FieldDescription nhường chỗ. */
+function ErrorLine({ render, icon, aside, children, ...props }: ErrorLineProps) {
   const { setErrorCount } = React.useContext(FieldContext)
   React.useLayoutEffect(() => {
     setErrorCount((n) => n + 1)
     return () => setErrorCount((n) => n - 1)
   }, [setErrorCount])
-  return null
-}
-
-/** Thông báo của trình duyệt khi không có children (Base UI mặc định hiện validationMessage). */
-function ErrorText() {
-  return <FieldPrimitive.Validity>{(v) => <span>{v.error}</span>}</FieldPrimitive.Validity>
+  return useRender({
+    defaultTagName: "div",
+    render,
+    props: {
+      ...props,
+      children: (
+        <>
+          {icon && <HintIcon icon={CircleWarningIcon} className="text-fg-error-secondary" />}
+          <span>{children}</span>
+          {aside != null && <HintAside>{aside}</HintAside>}
+        </>
+      ),
+    },
+  })
 }
 
 /** Khối nhãn và gợi ý đặt cạnh Checkbox, Switch trong Field horizontal. */
