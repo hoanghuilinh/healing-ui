@@ -31,7 +31,7 @@ const ARROW = [
 ]
 
 type PopoverContentProps = PopoverPrimitive.Popup.Props &
-  Pick<PopoverPrimitive.Positioner.Props, "align" | "alignOffset" | "side" | "sideOffset"> & {
+  Pick<PopoverPrimitive.Positioner.Props, "align" | "alignOffset" | "side" | "sideOffset" | "positionMethod"> & {
     /** Mũi tên chỉ về nút mở (Figma arrow). Cạnh nào do side quyết định. Mặc định false. */
     arrow?: boolean
   }
@@ -43,6 +43,7 @@ function PopoverContent({
   alignOffset = 0,
   side = "bottom",
   sideOffset,
+  positionMethod,
   arrow = false,
   children,
   ...props
@@ -54,6 +55,7 @@ function PopoverContent({
         alignOffset={alignOffset}
         side={side}
         sideOffset={sideOffset ?? (arrow ? 12 : 8)}
+        positionMethod={positionMethod}
         className="isolate z-50"
       >
         <PopoverPrimitive.Popup

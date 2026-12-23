@@ -18,7 +18,7 @@
 |---|---|---|
 | Assistant message | `AssistantMessage` (article) | |
 | `role` | `from` | tránh thuộc tính `role` của HTML; như AI Elements |
-| `status` | `status` | |
+| `status` | `status` | code thêm `streaming` (chữ đang chạy tới: `aria-busy`, chưa hiện hàng hành động); Figma chỉ có default, pending, error |
 | `message`, slot content | `children` | |
 | slot actions, `showActions` | `actions` (`AssistantMessageActions`) | |
 | `showBranch`, .Message branch | `branch` (`AssistantMessageBranch`) | |
@@ -29,4 +29,5 @@
 ## Khác có lý do
 
 - Tên: AI Elements gọi Message; Healing đã có Message (chat người với người) nên giữ Assistant message.
+- Icon Thích, Không thích là 20 như Button utility xs cùng hàng (Figma 16, vì Toggle xs dùng icon 16): hai cỡ icon cạnh nhau trông lệch.
 - Branch chỉ là thanh chuyển (current, count), không ôm nội dung các phiên bản như AI Elements: đơn giản, nơi dùng tự giữ danh sách.

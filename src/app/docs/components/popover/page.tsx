@@ -32,6 +32,7 @@ const CONTENT_PROPS = [
   ["side", "top · right · bottom · left: cạnh mở ra so với nút; tự lật khi thiếu chỗ", "bottom"],
   ["align", "start · center · end", "center"],
   ["sideOffset, alignOffset", "khoảng cách tới nút (px)", "8 (có arrow: 12), 0"],
+  ["positionMethod", "absolute · fixed: đặt fixed khi nút mở đứng yên theo màn hình (nút nổi), khung không rung lúc cuộn trang", "absolute"],
   ["arrow", "mũi tên chỉ về nút (Figma arrow); cạnh theo side", "false"],
   ["initialFocus, finalFocus", "phần tử nhận focus khi mở, khi đóng (Base UI)", "phần tử đầu tiên, nút mở"],
 ] as const

@@ -73,7 +73,7 @@ export function ChatDemo() {
         <MessageScroller className="min-h-0 flex-1">
           <MessageScrollerViewport aria-label="Conversation about plans">
             <MessageScrollerContent className="gap-4xl py-md">
-              {turns.map((turn) => (
+              {turns.map((turn, i) => (
                 <MessageScrollerItem
                   key={turn.id}
                   messageId={turn.id}
@@ -81,7 +81,13 @@ export function ChatDemo() {
                 >
                   <AssistantMessage
                     from={turn.from}
-                    status={turn.text ? "default" : "pending"}
+                    status={
+                      !turn.text
+                        ? "pending"
+                        : streaming && i === turns.length - 1
+                          ? "streaming"
+                          : "default"
+                    }
                   >
                     {turn.text ? <p>{turn.text}</p> : undefined}
                   </AssistantMessage>

@@ -85,7 +85,7 @@ function Bubble({ type = "text", sent: sentProp, position = "single", time, reac
         >
           {children}
           {time != null ? (
-            <span data-slot="bubble-time" className={cn("self-stretch text-right text-xs", sent ? "text-primary-on-brand" : "text-tertiary")}>
+            <span data-slot="bubble-time" className={cn("self-stretch text-right text-xs", sent && type === "text" ? "text-primary-on-brand" : "text-tertiary")}>
               {time}
             </span>
           ) : null}

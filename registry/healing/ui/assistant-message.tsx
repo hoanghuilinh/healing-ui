@@ -27,7 +27,7 @@ const LABELS = {
 }
 
 type AssistantMessageFrom = "user" | "assistant"
-type AssistantMessageStatus = "default" | "pending" | "error"
+type AssistantMessageStatus = "default" | "pending" | "streaming" | "error"
 
 /** Khung hội thoại: role log, báo lượt mới (aria-live polite, chỉ phần thêm vào). */
 function AssistantConversation({ className, ...props }: React.ComponentProps<"div">) {
@@ -46,11 +46,14 @@ function AssistantConversation({ className, ...props }: React.ComponentProps<"di
 type AssistantMessageProps = Omit<React.ComponentProps<"article">, "children"> & {
   /** user: lời nhắc (bong bóng canh phải) · assistant: câu trả lời (chữ trần). Figma role. */
   from: AssistantMessageFrom
-  /** default · pending (user: đang gửi; assistant: đang nghĩ, chưa có chữ) · error (chữ lỗi và nút Retry). */
+  /**
+   * default · pending (user: đang gửi; assistant: đang nghĩ, chưa có chữ) · streaming (assistant: chữ đang chạy tới, chưa hiện
+   * hàng hành động) · error (chữ lỗi và nút Retry).
+   */
   status?: AssistantMessageStatus
   /** Nội dung: chữ và phần tuỳ ý (Code block, danh sách, ảnh). Figma message, slot content. */
   children?: React.ReactNode
-  /** Hàng hành động (AssistantMessageActions). Ẩn khi pending, error. */
+  /** Hàng hành động (AssistantMessageActions). Chỉ hiện ở default. */
   actions?: React.ReactNode
   /** Chuyển phiên bản trả lời (AssistantMessageBranch), đứng trước hàng hành động. */
   branch?: React.ReactNode
@@ -82,6 +85,8 @@ function AssistantMessage({
   const labels = useLabels("assistant-message", LABELS)
   const user = from === "user"
   const thinking = !user && status === "pending"
+  // Trình đọc màn hình chờ hết câu, không đọc từng chữ.
+  const busy = thinking || status === "streaming"
   const toolbar = status === "default" && (branch || actions)
   return (
     <article
@@ -89,7 +94,7 @@ function AssistantMessage({
       data-from={from}
       data-status={status}
       aria-label={label ?? (user ? labels.you : labels.assistant)}
-      aria-busy={thinking || undefined}
+      aria-busy={busy || undefined}
       className={cn("flex w-full flex-col gap-md", user ? "items-end" : "items-start", className)}
       {...props}
     >
@@ -139,7 +144,8 @@ function AssistantMessageActions({ className, ...props }: React.ComponentProps<"
       role="toolbar"
       aria-label={props["aria-labelledby"] ? undefined : (props["aria-label"] ?? labels.actions)}
       data-slot="assistant-message-actions"
-      className={cn("flex items-center gap-xxs", className)}
+      // Toggle xs có icon 16, Button utility xs có icon 20: cùng một hàng thì cùng cỡ 20.
+      className={cn("flex items-center gap-xxs [&_[data-slot=toggle]_svg]:size-5", className)}
       {...props}
     />
   )

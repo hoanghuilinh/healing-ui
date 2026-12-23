@@ -1,16 +1,26 @@
 // Đo chiều cao từng block ở bề ngang khung xem desktop, ghi block thấp hơn 900 vào src/lib/generated/block-heights.json.
 // Trang /blocks/<nhóm> đặt sẵn chiều cao này nên khung không co lại trước mắt người xem; số đo cũ vài px không sao,
 // BlockViewer tự chỉnh theo nội dung sau khi tải. Thêm block hoặc đổi bố cục thì chạy lại.
-// Dùng khi site đang chạy: pnpm blocks:heights [cổng, mặc định 3000]
-import { writeFileSync } from "node:fs"
+// Dùng khi site đang chạy: pnpm blocks:heights [cổng, mặc định 3000] [tên block hoặc tên nhóm…]
+// Có tên thì chỉ đo các block đó, số của block khác giữ nguyên.
+import { readFileSync, writeFileSync } from "node:fs"
 import { chromium } from "@playwright/test"
 
 import { BLOCKS } from "../src/lib/blocks.ts"
 
 const OUT = "src/lib/generated/block-heights.json"
-const port = process.argv[2] ?? "3000"
-const queue = BLOCKS.map((block) => block.name)
-const heights = new Map<string, number>()
+const [port = "3000", ...only] = process.argv.slice(2)
+const queue = BLOCKS.map((block) => block.name).filter(
+  (name) =>
+    only.length === 0 ||
+    only.includes(name) ||
+    only.includes(name.replace(/-\d+$/, ""))
+)
+const heights = new Map<string, number>(
+  only.length > 0
+    ? Object.entries(JSON.parse(readFileSync(OUT, "utf8")))
+    : undefined
+)
 
 const browser = await chromium.launch({
   executablePath: process.env.PW_CHROMIUM_PATH || undefined,
@@ -28,6 +38,7 @@ await Promise.all(
         .locator("#block")
         .evaluate((block) => Math.ceil(block.getBoundingClientRect().height))
       if (height < 900) heights.set(name, height)
+      else heights.delete(name)
     }
   })
 )

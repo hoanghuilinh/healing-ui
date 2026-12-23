@@ -29,6 +29,28 @@ test("button render là thẻ có href: link thật, không gắn thuộc tính 
   await expect(page).toHaveURL(/#hierarchy$/)
 })
 
+test("button hẹp hơn chữ: chữ có dấu ba chấm, icon và chữ không lòi ra ngoài nút", async ({ page }) => {
+  await page.goto("/docs/components/button")
+  await page.waitForLoadState("networkidle")
+  const button = page.locator('section[aria-labelledby="hierarchy"]').getByRole("button", { name: "New project" }).first()
+  const label = button.locator("> span:not([data-slot])")
+  const measure = () =>
+    label.evaluate((el) => {
+      const frame = el.parentElement!.getBoundingClientRect()
+      const icon = el.parentElement!.querySelector("[data-slot=button-icon]")!.getBoundingClientRect()
+      return {
+        cut: el.scrollWidth > el.clientWidth,
+        dots: getComputedStyle(el).textOverflow,
+        icon: icon.left >= frame.left && icon.width === 20,
+        label: el.getBoundingClientRect().right <= frame.right,
+      }
+    })
+  expect(await measure()).toEqual({ cut: false, dots: "ellipsis", icon: true, label: true })
+  await button.evaluate((el) => (el.style.width = "96px"))
+  expect(await measure()).toEqual({ cut: true, dots: "ellipsis", icon: true, label: true })
+  await expect(button).toHaveAccessibleName("New project")
+})
+
 // Mode bo tròn (Figma 4.2 Radius, Ultra rounded): mọi loại nút cùng đổi, không riêng Button; ô trong nhóm liền giữ góc của khung.
 for (const [slug, slot] of [
   ["button", "button"],

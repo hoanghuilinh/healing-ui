@@ -15140,6 +15140,329 @@
       ]
     },
     {
+      "name": "chat-01",
+      "type": "registry:block",
+      "title": "Chat 01",
+      "description": "Hộp thư: danh sách trò chuyện có tìm và lọc tin chưa đọc, hội thoại có ảnh, cuộc gọi, tệp, ô soạn tin đính kèm được; điện thoại xem lần lượt danh sách rồi hội thoại.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/attachment",
+        "@healing/avatar",
+        "@healing/bubble",
+        "@healing/button",
+        "@healing/button-utility",
+        "@healing/carousel",
+        "@healing/chip",
+        "@healing/count-badge",
+        "@healing/dialog",
+        "@healing/empty-state",
+        "@healing/featured-icon",
+        "@healing/icon-button",
+        "@healing/input-group",
+        "@healing/kbd",
+        "@healing/link",
+        "@healing/marker",
+        "@healing/menu",
+        "@healing/message-scroller",
+        "@healing/popover"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/chat#chat-01",
+      "files": [
+        {
+          "path": "registry/healing/blocks/chat-01/page.tsx",
+          "type": "registry:page",
+          "target": "app/chat-01/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/chat-01/components/chat-inbox.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/chat-01/components/chat-thread.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/chat-01/components/conversations.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/chat-01/components/names.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/chat-01/components/media-viewer.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/chat-01/components/message-media-grid.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/chat-01/components/message-call.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/chat-01/components/person-avatar.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/chat-01/components/stickers.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/chat-01/components/conversation-list.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/chat-01/components/conversation-item.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/filter-bar-01/components/search-field.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/chat-01/components/message-composer.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/chat-01/components/picked-files.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/chat-01/components/use-inbox.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "chat-02",
+      "type": "registry:block",
+      "title": "Chat 02",
+      "description": "Khung hỗ trợ khách: nút nổi góc dưới phải mở khung chat không chặn trang, câu hỏi gợi ý, trả lời có hiệu ứng đang gõ, số tin mới hiện trên nút khi khung đang đóng.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/avatar",
+        "@healing/avatar-group",
+        "@healing/bubble",
+        "@healing/chip",
+        "@healing/count-badge",
+        "@healing/fab",
+        "@healing/icon-button",
+        "@healing/input",
+        "@healing/message-scroller",
+        "@healing/popover"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/chat#chat-02",
+      "files": [
+        {
+          "path": "registry/healing/blocks/chat-02/page.tsx",
+          "type": "registry:page",
+          "target": "app/chat-02/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/chat-02/components/support-widget.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/chat-02/components/use-support-chat.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "chat-03",
+      "type": "registry:block",
+      "title": "Chat 03",
+      "description": "Trả lời yêu cầu hỗ trợ: tin dạng dòng, thả tim, trích tin để trả lời, sao chép; ô trả lời chọn tên người gửi, câu trả lời mẫu, đính kèm; đánh dấu đã xong.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/attachment",
+        "@healing/avatar",
+        "@healing/badge",
+        "@healing/bubble",
+        "@healing/button",
+        "@healing/close-button",
+        "@healing/menu",
+        "@healing/message",
+        "@healing/textarea"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/chat#chat-03",
+      "files": [
+        {
+          "path": "registry/healing/blocks/chat-03/page.tsx",
+          "type": "registry:page",
+          "target": "app/chat-03/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/chat-03/components/ticket-conversation.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/chat-01/components/names.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/chat-01/components/person-avatar.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/chat-03/components/ticket.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/chat-03/components/ticket-reply.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/chat-01/components/picked-files.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "assistant-01",
+      "type": "registry:block",
+      "title": "Assistant 01",
+      "description": "Trợ lý AI cả trang: lời chào canh giữa, ô lời nhắc và gợi ý; gửi câu đầu tiên thì thành hội thoại chạy chữ, dừng được, trả lời lại, sao chép, đánh giá, đính kèm tệp.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/assistant-message",
+        "@healing/attachment",
+        "@healing/button",
+        "@healing/chip",
+        "@healing/message-scroller",
+        "@healing/prompt-input",
+        "@healing/toggle"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/assistant#assistant-01",
+      "files": [
+        {
+          "path": "registry/healing/blocks/assistant-01/page.tsx",
+          "type": "registry:page",
+          "target": "app/assistant-01/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/assistant-01/components/assistant-chat.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/assistant-01/components/assistant-greeting.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/assistant-01/components/assistant-prompt.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/assistant-01/components/has-hover.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/chat-01/components/picked-files.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/assistant-01/components/assistant-turns.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/assistant-01/components/use-assistant.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/assistant-01/components/stream-answer.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "assistant-02",
+      "type": "registry:block",
+      "title": "Assistant 02",
+      "description": "Trợ lý AI cạnh trang: bảng bên phải mở, đóng được, gợi ý theo trang đang mở, hội thoại còn nguyên khi đóng; điện thoại và máy tính bảng thì thành ngăn kéo.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/assistant-message",
+        "@healing/attachment",
+        "@healing/breadcrumb",
+        "@healing/button",
+        "@healing/button-utility",
+        "@healing/chip",
+        "@healing/drawer",
+        "@healing/message-scroller",
+        "@healing/prompt-input",
+        "@healing/toggle",
+        "@healing/typeset"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/assistant#assistant-02",
+      "files": [
+        {
+          "path": "registry/healing/blocks/assistant-02/page.tsx",
+          "type": "registry:page",
+          "target": "app/assistant-02/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/assistant-02/components/assistant-layout.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/assistant-01/components/has-hover.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/assistant-01/components/use-assistant.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/assistant-01/components/stream-answer.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/chat-01/components/picked-files.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/assistant-02/components/assistant-panel.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/assistant-01/components/assistant-greeting.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/assistant-01/components/assistant-prompt.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/assistant-01/components/assistant-turns.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/assistant-02/components/launch.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/assistant-02/components/page-answers.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/assistant-02/components/launch-plan.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "content-01",
       "type": "registry:block",
       "title": "Content 01",
