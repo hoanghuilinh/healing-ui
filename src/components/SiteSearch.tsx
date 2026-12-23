@@ -19,6 +19,9 @@ import { Kbd } from "@/registry/healing/ui/kbd"
 // Mẫu APG "combobox có listbox": focus nằm ở ô nhập, mũi tên đổi mục đang chọn (aria-activedescendant), Enter mở trang.
 // Nhãn phím tắt theo hệ điều hành (Kbd mod): máy Apple ghi ⌘K, còn lại Ctrl K.
 
+// Mục trong trang chỉ vẽ chừng này: gõ "a" khớp khoảng 1.900 mục, vẽ hết thì mỗi phím bấm đều khựng.
+const MAX_SECTIONS = 30
+
 /** extra: mục ngoài mục lục docs (trang Charts, nhóm Blocks), truyền từ server để không kéo dữ liệu block vào client. */
 export function SiteSearch({ extra = [] }: { extra?: readonly SearchItem[] }) {
   const router = useRouter()
@@ -29,7 +32,13 @@ export function SiteSearch({ extra = [] }: { extra?: readonly SearchItem[] }) {
   const listRef = useRef<HTMLDivElement>(null)
   const id = useId()
 
-  const hits = useMemo(() => searchDocs(query, [...SEARCH_ITEMS, ...extra]), [query, extra])
+  // Trang luôn hiện đủ; mục trong trang (searchDocs xếp cuối) chỉ lấy phần đầu, phần còn lại báo bằng số.
+  const { hits, hidden } = useMemo(() => {
+    const all = searchDocs(query, [...SEARCH_ITEMS, ...extra])
+    const first = all.findIndex((h) => h.page)
+    const end = first < 0 ? all.length : Math.min(all.length, first + MAX_SECTIONS)
+    return { hits: all.slice(0, end), hidden: all.length - end }
+  }, [query, extra])
   const groups = useMemo(() => {
     const m = new Map<string, SearchHit[]>()
     for (const h of hits) m.set(h.group, [...(m.get(h.group) ?? []), h])
@@ -153,10 +162,11 @@ export function SiteSearch({ extra = [] }: { extra?: readonly SearchItem[] }) {
                 Không thấy “{query}”.
               </p>
             )}
-            {groups.map(([group, items]) => (
-              <div key={group} role="group" aria-labelledby={`${id}-${group}`}>
+            {/* id theo số thứ tự: tên nhóm có dấu cách thì aria-labelledby hiểu thành nhiều id. */}
+            {groups.map(([group, items], index) => (
+              <div key={group} role="group" aria-labelledby={`${id}-group-${index}`}>
                 <div
-                  id={`${id}-${group}`}
+                  id={`${id}-group-${index}`}
                   role="presentation"
                   className="px-md pt-md pb-xs text-xs font-semibold text-tertiary"
                 >
@@ -183,19 +193,20 @@ export function SiteSearch({ extra = [] }: { extra?: readonly SearchItem[] }) {
                       )}
                     >
                       <span>
-                        {h.label}
+                        {/* Dấu cách thật giữa tên và chữ phụ để trình đọc không đọc dính "AccessibilityButton". */}
+                        {h.label}{" "}
                         {h.page && (
-                          <span className="ml-sm text-xs text-tertiary">
+                          <span className="ml-xxs text-xs text-tertiary">
                             {h.page}
                           </span>
                         )}
                         {h.matchedKeyword && (
-                          <span className="ml-sm text-xs text-tertiary">
+                          <span className="ml-xxs text-xs text-tertiary">
                             Dùng khi: {h.matchedKeyword}
                           </span>
                         )}
                         {h.matchedAlias && (
-                          <span className="ml-sm text-xs text-tertiary">
+                          <span className="ml-xxs text-xs text-tertiary">
                             Tên khác: {h.matchedAlias}
                           </span>
                         )}
@@ -207,6 +218,12 @@ export function SiteSearch({ extra = [] }: { extra?: readonly SearchItem[] }) {
               </div>
             ))}
           </div>
+          <p
+            role="status"
+            className="border-t border-secondary px-lg py-md text-xs text-tertiary empty:sr-only"
+          >
+            {hidden > 0 && `Còn ${hidden.toLocaleString("vi-VN")} mục trong trang, gõ thêm chữ để thu hẹp.`}
+          </p>
         </Dialog.Popup>
       </Dialog.Portal>
     </Dialog.Root>

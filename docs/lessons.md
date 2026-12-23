@@ -240,3 +240,5 @@ Kinh nghiệm rút ra khi làm Healing UI (Figma sang code), để phiên sau kh
 - **Một component có quá nhiều instance (Count badge) thì `setBoundVariable` một lớp cũng quá 25 giây**, cả lệnh bị huỷ. Làm từng set, đo thời gian; đổi không khác hình thì bỏ qua và ghi lại.
 - **Đổi chữ mẫu thì tìm chữ cũ trong `tests/`.** Dòng `toHaveCount(0)` với tên cũ sẽ luôn xanh. Trước khi kiểm "đã biến mất" phải kiểm "đang hiện" trên cùng một locator.
 - **Máy cloud khởi động lại thì `next dev` có thể phục vụ bản biên dịch cũ** (sửa file mà trang không đổi). Kiểm HTML bằng `curl`; nếu cũ, dừng server, dời `.next/dev` đi rồi chạy lại.
+- **Test hết giờ thì đo từng bước trước khi nới thời gian.** axe hộp tìm quá 30 giây trên CI không phải do máy chậm: gõ "a" vẽ ra 2.093 dòng. Sửa ở sản phẩm (vẽ 30 mục, báo số còn lại) thì người dùng cũng nhanh hơn. Nội dung tăng dần theo thời gian (mục trong trang, block) thì danh sách phải có trần.
+- **`aria-labelledby` ghép từ tên hiển thị là bẫy**: tên có dấu cách thành nhiều id, nhóm mất tên mà axe không báo. Dùng số thứ tự hoặc `useId`; test tìm bằng `getByRole("group", { name })`.
