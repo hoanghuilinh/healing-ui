@@ -24,7 +24,7 @@ Menu: cách ô 4, rộng 320 (bằng ô), cao tối đa 224 (xs, sm), 256 (md), 
 | 6 | type | không có | 7 loại phần đầu | Nội dung tự do: icon, Dot đặt trước chữ trong SelectItem; SelectValue nhận hàm để hiện giống vậy trong ô. Avatar xs đặt trước tên (aria-hidden, tên đã có bằng chữ); cờ, logo integration là hình tự chọn. type badge ở Figma hiện như default. |
 | 7 | Chữ phụ | không có | showDescription, description | `SelectItem description`; trong ô dùng hàm của SelectValue. |
 | 8 | Dòng | check bên phải, nền accent khi trỏ | selected nền hover + check brand; focused viền trong 2 px | Theo Figma: highlighted và selected nền bg-primary_hover; dùng phím (focus-visible) thêm viền trong 2 px focus-ring; check 16 fg-brand-primary. |
-| 9 | Nhóm | Group, Label, Separator | không có | Giữ của shadcn: SelectLabel Text xs Semibold text-tertiary, SelectSeparator 1 px border-secondary. Đề xuất thêm vào Figma (FIGMA_FEEDBACK). |
+| 9 | Nhóm | Group, Label, Separator | .Select menu item type=group-label, separator (thêm 23/12/2026, CS-338) | Giữ của shadcn: SelectLabel Text xs Semibold text-tertiary, SelectSeparator 1 px border-secondary. Figma vẽ theo code. |
 | 10 | Chỉ đọc | | read-only: nền xám, không bóng | Base UI readOnly: menu mở xem được, không đổi được. |
 | 11 | Thanh cuộn | trình duyệt | showScrollBar, thanh vẽ riêng | Thanh cuộn mảnh của trình duyệt (scrollbar-width thin); không vẽ riêng vì khác hệ điều hành. |
 

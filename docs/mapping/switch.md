@@ -19,7 +19,7 @@ Có chữ: sm cách 8, md, lg cách 12; nhãn và mô tả cùng cỡ Text sm, m
 | 1 | Tên | Switch | Switch (đổi từ Toggle 06/11/2026) | Giữ Switch (APG, shadcn). |
 | 2 | Size | sm · default | sm · md · lg, mặc định sm | `size` sm · md · lg, mặc định sm như Figma (giống Checkbox). |
 | 3 | type | không có | default · ultra · glossy | Prop `variant` (type trùng thuộc tính type của thẻ button mà Base UI render). |
-| 4 | Icon trong núm | không có | showIcon + icon (chỉ default) | Prop `icon` (chỉ variant default), 12 px (sm, md), 16 px (lg). Màu: Figma chưa gắn biến; code fg-quaternary (tắt), fg-brand-primary (bật), fg-error-primary (lỗi bật). FB-64. |
+| 4 | Icon trong núm | không có | showIcon + icon (chỉ default) | Prop `icon` (chỉ variant default), 12 px (sm, md), 16 px (lg). Màu: fg-quaternary (tắt), fg-brand-primary (bật), fg-error-primary (lỗi bật); Figma gắn đúng ba biến này từ CS-338 (FB-64). |
 | 5 | Nhãn, mô tả, lỗi | Field ngang | text, controlPosition, showDescription, showHint | Field orientation horizontal như Checkbox: Switch trước (leading) hoặc sau FieldContent (trailing). Field thêm khoảng 12 cho Switch md, lg. |
 | 6 | Lỗi | viền | invalid: tắt viền đỏ, bật nền đỏ | Theo Figma, aria-invalid hoặc Field invalid. |
 | 7 | Focus | ring | focused | Chỉ khi dùng phím (focus-visible), như Checkbox. |

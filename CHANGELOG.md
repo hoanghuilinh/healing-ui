@@ -21,6 +21,8 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 - **Base UI 1.10**: mọi component đã thử với bản 1.10.0. Dự án dùng 1.9 vẫn chạy; nên nâng để có bản sửa bàn phím ảo cho iOS 27 và Android của Base UI.
 - **Blocks**: form đăng nhập, đăng ký nhận `onSubmit`, hoặc `action` (Server Action).
 - **Blocks**: `blog-03`, `blog-12`: bấm vào đâu trên thẻ bài nổi bật cũng mở bài.
+- **Blocks**: `pricing-03`, `pricing-20`: icon đầu mỗi nhóm tính năng đúng Figma (tích đặc trong ô bo góc); `pricing-20` bỏ các icon lẻ ở cột gói.
+- **Breadcrumb**: liên kết quay lại trên điện thoại có khe 4 giữa icon và chữ như Figma (trước đây 6).
 - **Blocks**: 5 block trò chuyện mới, dựng theo set Figma:
   - `chat-01`: hộp thư có tìm, lọc tin chưa đọc, ảnh và trình xem ảnh, cuộc gọi, tệp, ô soạn đính kèm được; điện thoại xem lần lượt danh sách rồi hội thoại.
   - `chat-02`: khung hỗ trợ khách mở từ nút nổi, không chặn trang, báo số tin mới khi khung đang đóng.

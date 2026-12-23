@@ -8,7 +8,7 @@
 - Khe giữa mục và dấu phân cách 8 (text) hoặc 4 (button). Dấu chevron-right hoặc slash 16, fg-quaternary.
 - type button: mục cao 28, padding 4/8 (chỉ icon 4), bo 6; hover bg-primary_hover; trang hiện tại bg-quaternary. Focus bo 4 (text).
 - Ba chấm: Button utility tertiary 4xs (20, text) hoặc 2xs (28, button), icon dots 16.
-- text-with-line: padding 8 trên dưới, kẻ 1 trên và dưới. Mobile: chevron-left 16 + tên trang cha, khe 6.
+- text-with-line: padding 8 trên dưới, kẻ 1 trên và dưới. Mobile: chevron-left 16 + tên trang cha, khe 4 (đo lại 23/12/2026; code trước để 6).
 
 ## Ánh xạ
 
@@ -33,4 +33,4 @@ Claude tự duyệt theo A13. Trang so Figma và code 4 hàng (mỗi type, deskt
 
 - Thêm: `BreadcrumbDropdown` (Figma type=account-dropdowns, Menu type=account-breadcrumb): nút Avatar sm rounded, tên Semibold, chevron-expand-y 12, khe 6, cao 24; gắn vào MenuTrigger. Avatar để aria-hidden để tên nút đúng bằng chữ (axe label-content-name-mismatch).
 - Sửa: text-with-line kẻ vẽ phía trong (box-shadow inset), cao 36 như Figma (trước 38); BreadcrumbBack là flex nên cao 20 (trước 24 do dòng chữ của nav); BreadcrumbBack theo type button có padding, bo 6, nền khi rê chuột.
-- Lệch giữ lại (FB-76): Figma desktop text-with-line có padding trái 8 còn mobile không; mobile button tách icon và chữ thành hai nút.
+- Lệch FB-76 đã hết: Figma bỏ padding trái 8 của text-with-line desktop (CS-330), bản mobile button là một nút có icon 16 (CS-338).

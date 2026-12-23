@@ -95,7 +95,7 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
-| 5 | Select | [3281:377673](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=3281-377673) | registry/healing/ui/select.tsx | Xong ([bảng](mapping/select.md)) | Xong (CS-054: dòng Code; chờ FB-61, FB-62) | Xong | Stable | size ở Select (ô và menu cùng cỡ); type là nội dung tự do (icon, Dot; avatar, cờ, integration chờ component); nhãn, gợi ý là Field; thêm SelectGroup, SelectLabel, SelectSeparator; mũi tên chevron-down (gói icon chưa có chevron-down-small); thanh cuộn của trình duyệt |
+| 5 | Select | [3281:377673](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=3281-377673) | registry/healing/ui/select.tsx | Xong ([bảng](mapping/select.md)) | Xong (CS-054: dòng Code; CS-338: tên nhóm, vạch ngăn; chờ FB-62) | Xong | Stable | size ở Select (ô và menu cùng cỡ); type là nội dung tự do (icon, Dot; avatar, cờ, integration chờ component); nhãn, gợi ý là Field; thêm SelectGroup, SelectLabel, SelectSeparator; mũi tên chevron-down (gói icon chưa có chevron-down-small); thanh cuộn của trình duyệt |
 | 5 | Native select | không có | registry/healing/ui/native-select.tsx | Xong ([bảng](mapping/native-select.md)) | Không cần (Figma không có set, dùng khung Select) | Xong | Stable | Thẻ select của trình duyệt, khung như Select |
 | 5 | Multi-select | [12206:577041](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=12206-577041) | registry/healing/ui/combobox.tsx | Xong ([bảng](mapping/combobox.md)) | Xong (dòng Code) | Xong | Stable | Trùng Combobox multiple; gộp set chờ Linh; CS-075 |
 | 5 | Combobox | [16826:15221](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=16826-15221) | registry/healing/ui/combobox.tsx | Xong ([bảng](mapping/combobox.md)) | Xong (dòng Code) | Xong | Stable | Phần con theo shadcn; chip xuống dòng; CS-075; trang so https://claude.ai/artifact/FNVc4VNqrMwd9wnZTKMJPC |
@@ -146,7 +146,7 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
-| 3 | Switch | [1102:4208](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1102-4208) | registry/healing/ui/switch.tsx | Xong ([bảng](mapping/switch.md)) | Xong (CS-056: dòng Code; chờ FB-64) | Xong | Stable | type là prop variant; text, controlPosition là Field ngang; icon trong núm |
+| 3 | Switch | [1102:4208](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1102-4208) | registry/healing/ui/switch.tsx | Xong ([bảng](mapping/switch.md)) | Xong (CS-056: dòng Code; CS-338: màu icon trong núm) | Xong | Stable | type là prop variant; text, controlPosition là Field ngang; icon trong núm |
 | 3 | Switch card | [17128:16341](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17128-16341) | registry/healing/ui/choice-card.tsx | Xong ([bảng](mapping/choice-card.md)) | Xong (CS-092: dòng Code) | Xong | Stable | ChoiceCard control={<Switch />} controlPosition="end"; trang so https://claude.ai/artifact/7Lz92mEr1Q15odxPBXrdR9 |
 
 ### Trang Slider ([1086:1423](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1086-1423))

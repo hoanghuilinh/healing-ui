@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { CheckIcon, CircleQuestionIcon, MinusIcon } from "@healing-icons/react"
+import { CircleQuestionIcon, MinusIcon } from "@healing-icons/react"
 import { CircleCheckIcon as CircleCheckFillIcon } from "@healing-icons/react/fill"
 
 import { cn } from "@/registry/healing/lib/utils"
@@ -13,11 +13,11 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/registry/healing/ui/t
 // Block pricing-03 (Figma Pricing page header 1356:194746, type large-table-01): đầu như pricing-02 (canh giữa, Tabs track lg
 // đổi giá Monthly/Annual). Desktop là bảng 4 cột 310 (khung 1280 lề 20): hàng tên gói (Text xl Semibold, Badge outline-pill md
 // brand, cao 46, kẻ dưới), hàng giá (Display lg 48/60 + "per month" Text md Medium, mô tả Text sm, hai nút xl Get started và
-// Chat to sales cách 12; đệm 32 24 48). Mỗi nhóm tính năng (Pricing table cell header column-header: icon tích nền
-// utility-brand-100, Text sm Semibold) cách nhau 40, kẻ dưới nhóm; dòng cao 64, xen kẽ nền bg-secondary, tên Text sm Medium kèm
-// nút help (tooltip), ô giá trị canh giữa: tích đặc fg-success-primary 24, gạch fg-quaternary 20 hoặc Text sm text-tertiary.
-// Chân bảng: hai nút (đệm 40 24 32). Dưới desktop: từng gói xếp dọc (đầu gói lề 16, bảng tràn rộng dòng cao 56, nhóm cách 32,
-// chân gói hai nút như Business, Enterprise trong Figma; Basic trong Figma chỉ có một nút), mỗi gói cách 64.
+// Chat to sales cách 12; đệm 32 24 48). Mỗi nhóm tính năng (Pricing table cell header column-header: tích đặc 16 trong ô 24
+// bo 4 nền utility-brand-100, Text sm Semibold) cách nhau 40, kẻ dưới nhóm; dòng cao 64, xen kẽ nền bg-secondary, tên Text sm
+// Medium kèm nút help (tooltip), ô giá trị canh giữa: tích đặc fg-success-primary 24, gạch fg-quaternary 20 hoặc Text sm
+// text-tertiary. Chân bảng: hai nút (đệm 40 24 32). Dưới desktop: từng gói xếp dọc (đầu gói lề 16, một nút Get started; bảng
+// tràn rộng dòng cao 56, nhóm cách 32; chân gói hai nút), mỗi gói cách 64.
 
 type Billing = "monthly" | "annual"
 type Value = boolean | string
@@ -125,8 +125,8 @@ export function Cell({ value }: { value: Value }) {
 export function GroupTitle({ children }: { children: React.ReactNode }) {
   return (
     <span className="flex items-center gap-xs text-sm font-semibold text-primary">
-      <span aria-hidden className="flex size-6 shrink-0 items-center justify-center rounded-full bg-utility-brand-100 text-utility-brand-600">
-        <CheckIcon className="size-4" />
+      <span aria-hidden className="flex size-6 shrink-0 items-center justify-center rounded-xs bg-utility-brand-100 text-utility-brand-600">
+        <CircleCheckFillIcon className="size-4" />
       </span>
       {children}
     </span>

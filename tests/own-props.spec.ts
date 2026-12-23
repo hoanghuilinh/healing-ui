@@ -39,6 +39,8 @@ test.beforeEach(async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 })
   await page.goto("/review/own-props")
   await page.waitForLoadState("networkidle")
+  // Máy bận thì React gắn sự kiện muộn hơn lúc mạng yên.
+  await page.waitForFunction(() => "lab" in window)
 })
 
 test("own props: Audio waveform vẫn đo bề ngang, Field vẫn ẩn gợi ý khi có lỗi", async ({
@@ -365,7 +367,8 @@ test("own props: ref của ô trong form trỏ tới chỗ nhận focus", async 
   expect(await focused("date-input")).toBe("input-group-control")
   expect(await focused("date-range")).toBe("input-group-control")
   expect(await held(page, "date-range", "aria-label")).toBe("Start date")
-  expect(await focused("date-picker")).toBe("date-picker-trigger")
+  // Ô chọn ngày nằm trong Suspense nên React gắn sau phần còn lại của trang.
+  await expect.poll(() => focused("date-picker")).toBe("date-picker-trigger")
   expect(await focused("time-picker")).toBe("time-picker")
   expect(await focused("color-input")).toBe("input-group-control")
   expect(await focused("color-popover")).toBe("color-picker-popover-trigger")

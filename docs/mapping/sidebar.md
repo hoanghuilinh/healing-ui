@@ -20,7 +20,7 @@ Claude tự duyệt theo A13 (17/12/2026). Nguồn: Figma Sidebar (18273:24635),
 | Nav item `iconOnly` | tự khi thu gọn: 36 × 36, tooltip bên phải |
 | Nav item `showBadge` | `SidebarMenuBadge` |
 | Nav item `showIconTrailing` (chevron) | icon trong children (ví dụ ChevronDownIcon xoay khi Collapsible mở) |
-| Nav item `showAction`, slot action | `SidebarMenuAction` (3xs 24, cạnh mục; Figma 4xs 20, FB-75) |
+| Nav item `showAction`, slot action | `SidebarMenuAction` (3xs 24, cạnh mục; Figma cũng 24 từ CS-338, FB-75) |
 | Nav item `showDot`, `surface`, `chat` | chưa làm: Dot đặt trong children |
 | Nav sub item `current`, `size`, `showBadge` | `SidebarMenuSubButton isActive`, `size`, badge trong children |
 | Nav section header `label`, `showAction` | `SidebarGroupLabel` children, `action` |

@@ -220,7 +220,7 @@ function BreadcrumbBack({ className, render, children, ...props }: BreadcrumbBac
         className: cn(
           LINK_BASE,
           // flex (không inline-flex): nằm riêng trong nav, không bị dòng chữ 24 của nav kéo cao thành 24.
-          "flex w-fit gap-sm text-sm text-quaternary hover:text-tertiary-hover [&_svg]:text-fg-quaternary",
+          "flex w-fit text-sm text-quaternary hover:text-tertiary-hover [&_svg]:text-fg-quaternary",
           type === "button" && "h-7 rounded-sm px-md py-xs hover:bg-primary-hover",
           className
         ),

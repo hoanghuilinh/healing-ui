@@ -290,3 +290,7 @@ Kinh nghiệm rút ra khi làm Healing UI (Figma sang code), để phiên sau kh
 - **`padding` dành cho bàn phím ảo không được có transition**: Base UI đo ngay sau khi đặt biến, đệm còn đang trượt thì cuộn sai chỗ.
 - **`locator.screenshot()` trên phần tử cao hơn màn hình làm mất `forced-colors`**: đặt viewport cao rồi chụp `page.screenshot({ clip })`.
 - **Đặt mã cũ vào để chứng minh test thì chạy hai lần**: lần đầu ngay sau khi đổi tệp, `next dev` có thể còn trả CSS cũ.
+- **Component nằm trong `React.Suspense` gắn vào trang muộn hơn phần còn lại** (Date picker, Calendar, biểu đồ, Day planner, Event calendar, Time slot picker). Test đọc ref hoặc bấm ngay sau `networkidle` có lúc trượt: dùng `expect.poll`, hoặc chờ một dấu hiệu cho thấy effect đã chạy.
+- **Sửa xong một chỗ trong Figma thì mở đúng chỗ đó ở code mà so.** Sửa bảng giá trong Figma mới thấy icon nhóm ở pricing-03, pricing-20 sai hình; sửa nút quay lại của Breadcrumb mới thấy khe trong code là 6, Figma là 4.
+- **Biến thể nhân bản trong Figma mất liên kết tới thuộc tính** (`componentPropertyReferences`): gắn lại rồi thử bằng một instance tạm. Set cao thêm thì kéo cả section chứa nó, nếu không phần mới nằm ngoài khung.
+- **Viền focus trong khung bo góc phải bo theo khung** (`rounded-[inherit]` cho ô sát góc), nếu không góc bo cắt mất một mẩu viền; phép đo điểm ảnh vẫn qua vì chỉ thiếu ít.

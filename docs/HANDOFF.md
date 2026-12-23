@@ -178,6 +178,7 @@ Linh chuyển sang tài khoản Claude khác vì tài khoản cũ hết token. M
     - Base UI lên 1.10.0 cùng PR này vì dự án cài mới nhận bản mới nhất.
     - Label đổi màu theo Checkbox, Radio, Switch bị khoá đứng trước nó (class `peer` có sẵn như shadcn).
     - Lỗi khác tìm ra khi đi thử: Wheel picker cuộn cả trang và đổi giá trị bằng chuột phải, Video player đang dừng không phát khi bấm vào hình, Field error trống khi tắt icon hoặc khi lỗi đến từ `Form`, Meter không đổi được bề rộng.
+    - Figma CS-338 đóng bảy góp ý nhỏ còn treo (FB-61, 64, 75, 76, 78, 90, 91): dòng tên nhóm và vạch ngăn trong menu của Select, một nút quay lại ở Breadcrumb trên điện thoại, phím tắt của Command menu theo Kbd, màu icon trong núm Switch, bảng giá không còn icon lẻ. Code khớp theo: icon nhóm của pricing-03, pricing-20; khe 4 ở BreadcrumbBack.
 524. Block trò chuyện (23/12/2026, Claude tự duyệt theo A13): chat-01 hộp thư, chat-02 khung hỗ trợ, chat-03 trả lời yêu cầu, assistant-01 trợ lý cả trang, assistant-02 trợ lý cạnh trang. Quyết định:
     - Message call, Message media grid, Message action, Conversation item không thành component riêng: là phần con của block, copy về sửa được. Message action là ô soạn tin (không phải thanh nút của tin nhắn), mô tả Figma đã viết lại (CS-337, FB-164).
     - Câu trả lời mẫu của trợ lý chạy ở máy (`stream-answer.ts`), nơi thay bằng API thật ghi ngay trong tệp. Tin đang chạy chữ có `aria-busy`, xong mới đọc một câu ở vùng `role="status"` ngoài hội thoại.
