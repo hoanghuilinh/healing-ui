@@ -173,15 +173,18 @@ function Spinner({
   const hasLabel = children != null && children !== false && size !== "inline"
   // role status không lấy tên từ nội dung, nên nối tên vào nhãn hiển thị hoặc chữ ẩn.
   const labelId = React.useId()
+  const hasHiddenName = !hasLabel && ariaLabel == null
 
   return (
     <span
       data-slot="spinner"
       role="status"
       aria-label={hasLabel ? undefined : ariaLabel}
-      aria-labelledby={hasLabel || ariaLabel == null ? labelId : undefined}
+      aria-labelledby={hasLabel || hasHiddenName ? labelId : undefined}
       className={cn(
-        "relative inline-flex",
+        "inline-flex",
+        // Giữ chữ ẩn (absolute) trong khung của vòng.
+        hasHiddenName && "relative",
         size === "inline" ? "align-[-0.125em]" : "flex-col items-center",
         size !== "inline" && hasLabel && LABEL[size],
         className
@@ -198,7 +201,7 @@ function Spinner({
           {children}
         </span>
       )}
-      {!hasLabel && ariaLabel == null && (
+      {hasHiddenName && (
         <span id={labelId} className="sr-only">
           <LabelText component="spinner" name="loading">
             {LABELS.loading}
