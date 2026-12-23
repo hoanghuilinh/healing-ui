@@ -305,8 +305,8 @@ export function BlogFeatured({
           </div>
           <Tabs defaultValue={ALL} className="flex flex-col gap-7xl tablet:gap-8xl">
             <div className="flex flex-col gap-5xl tablet:flex-row tablet:items-center tablet:gap-5xl">
-              <div className="-mx-2xl min-w-0 overflow-x-auto px-2xl tablet:mx-0 tablet:flex-1 tablet:px-0">
-                <TabsList type="line" size="lg" aria-label="Categories" className="w-full min-w-max">
+              <div className="min-w-0 tablet:flex-1">
+                <TabsList type="line" size="lg" aria-label="Categories">
                   <TabsTrigger value={ALL}>View all</TabsTrigger>
                   {categories.map((c) => (
                     <TabsTrigger key={c} value={c}>
