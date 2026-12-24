@@ -415,6 +415,10 @@ const SAMPLES: Record<string, { name: string; jsx: string }> = {
   chart: { name: "ChartLegendList", jsx: '<ChartLegendList items={[{ key: "a", label: "A", color: "var(--color-chart-1)" }]} />' },
   "gantt-chart": { name: "GanttChart", jsx: '<GanttChart tasks={[{ id: "a", name: "Thiết kế", start: new Date(2026, 0, 5, 9), end: new Date(2026, 0, 12) }]} />' },
   "color-picker-modal": { name: "ColorPickerModal", jsx: "<ColorPickerModal />" },
+  "fill-view": { name: "FillView", jsx: '<FillView fill={{ type: "solid", color: "#2970FF" }} />' },
+  "gradient-picker": { name: "GradientPicker", jsx: "<GradientPicker />" },
+  "image-fill-picker": { name: "ImageFillPicker", jsx: "<ImageFillPicker />" },
+  "fill-picker": { name: "FillPicker, FillPickerPopover", jsx: '<><FillPicker /><FillPickerPopover trigger="button" label="Nền" /></>' },
 }
 
 // Tên biến cho import namespace: camelCase + "Module" để không trùng từ khoá JS (switch, default...).

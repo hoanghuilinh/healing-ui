@@ -144,9 +144,17 @@ export default function DrawerPage() {
       accessibility={
         <>
           <li>role=&quot;dialog&quot; aria-modal, nối aria-labelledby tới DrawerTitle (h2) và aria-describedby tới DrawerDescription.</li>
-          <li>Mở: focus vào phần tử bấm được đầu tiên; Tab vòng trong ngăn; Esc hoặc bấm lớp phủ để đóng; đóng xong focus về nút mở.</li>
+          <li>
+            Mở: focus vào chính ngăn (trình đọc màn hình đọc tên ngăn, điện thoại không tự bật bàn phím), ngăn có danh sách chọn một
+            thì vào mục đang chọn; muốn vào thẳng một ô thì truyền initialFocus. Tab vòng trong ngăn; Esc hoặc bấm lớp phủ để đóng;
+            đóng xong focus về nút mở.
+          </li>
           <li>Nút X là Close button tên &quot;Close&quot; (đổi bằng closeLabel), vùng chạm 24.</li>
           <li>Vuốt để đóng chỉ là cách thêm: luôn có nút X hoặc nút Huỷ (WCAG 2.5.1).</li>
+          <li>
+            Slider, bộ chọn màu, dòng vuốt được, vách đổi cỡ đặt trong ngăn vẫn kéo bình thường, ngăn không chạy theo. Phần tử kéo được
+            tự viết thì thêm data-base-ui-swipe-ignore (chỉ kéo ngang: giá trị &quot;x&quot;).
+          </li>
           <li>Chân: nút phụ trước, nút chính sau theo thứ tự Tab; một nút primary.</li>
           <li>
             Danh sách trong sheet là menu, tên lấy từ DrawerTitle. Mục chọn một có role menuitemradio và aria-checked; đổi bước thì focus

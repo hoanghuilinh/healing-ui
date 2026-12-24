@@ -270,7 +270,7 @@ test("color-picker modal: focus ô đang chọn, Esc trả focus, vừa mobile",
   await page.setViewportSize({ width: 375, height: 700 })
   await page.goto("/docs/components/color-picker")
   await page.waitForLoadState("networkidle")
-  const open = page.getByRole("button", { name: "Choose color" })
+  const open = page.getByRole("button", { name: "Choose color", exact: true })
   await open.click()
   const dialog = page.getByRole("dialog", { name: "Choose a color" })
   await expect(dialog.getByRole("button", { name: /^Indigo 600 / })).toBeFocused()

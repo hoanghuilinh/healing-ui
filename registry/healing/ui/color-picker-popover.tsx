@@ -7,33 +7,24 @@ import { ChevronDownIcon } from "@healing-icons/react"
 import { DEFAULT_COLOR, normalizeHex } from "@/registry/healing/lib/color"
 import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
-import { ColorPicker, ColorSwatch, type ColorPickerProps } from "@/registry/healing/ui/color-picker"
+import { ColorPicker, ColorSwatch, PICKER_FIT_SCREEN, type ColorPickerProps } from "@/registry/healing/ui/color-picker"
 
 // Color picker dropdown theo Figma Color picker dropdown 12424:15898 (docs/mapping/color-picker.md).
 // Là khung chứa của ColorPicker: nút mở + popover.
 // Figma type: swatch-sm (20), swatch-md (28), swatch-button (nút 36 có chữ), swatch-button-link (chữ dạng link),
 // select (ô 36 có nhãn ở trên, như Select sm, chỉ có mã màu). Figma type hex-input là ColorInput (file riêng, đã có).
 // A11y (Figma): nút mở có aria-haspopup=dialog, aria-expanded; tên gồm nhãn và màu hiện tại (ví dụ "Theme color" kèm mã màu).
-// Khác Figma: không có nút X ở góc bảng (Figma đặt trên hàng tab Solid, Gradient, Image mà code chưa có tab);
-// đóng bằng Esc, bấm ra ngoài hoặc bấm lại nút mở; focus trả về nút mở.
+// Bảng chỉ chọn một màu nên không có nút X; đóng bằng Esc, bấm ra ngoài hoặc bấm lại nút mở, focus trả về nút mở.
+// Bảng có ba tab Solid, Gradient, Image kèm nút X là FillPickerPopover (fill-picker.tsx), dùng chung khung PickerPopover.
 
 const LABELS = { color: "Color" }
 
 type ColorPickerPopoverTrigger = "swatch-sm" | "swatch-md" | "button" | "link" | "select"
 
-type ColorPickerPopoverProps = Pick<
-  ColorPickerProps,
-  "alpha" | "swatches" | "swatchesAction" | "labels" | "formats" | "defaultFormat" | "variant"
-> & {
-  value?: string
-  defaultValue?: string
-  onValueChange?: (value: string) => void
+/** Phần chung của mọi bảng chọn dạng thả xuống: nút mở và popover. */
+type PickerPopoverProps = {
   /** Kiểu nút mở (Figma type). Mặc định swatch-sm. */
   trigger?: ColorPickerPopoverTrigger
-  /** Nhãn: chữ trên nút (button, link), nhãn trên ô (select), phần đầu tên đọc của mọi kiểu. Mặc định "Color". */
-  label?: string
-  /** Chữ hiện thay mã màu trong ô select và tên đọc, ví dụ "Blue". Mặc định là mã hex. */
-  valueLabel?: (hex: string) => string
   open?: boolean
   defaultOpen?: boolean
   onOpenChange?: (open: boolean) => void
@@ -45,6 +36,20 @@ type ColorPickerPopoverProps = Pick<
   /** Nút mở. */
   ref?: React.Ref<HTMLButtonElement>
 }
+
+type ColorPickerPopoverProps = PickerPopoverProps &
+  Pick<
+    ColorPickerProps,
+    "alpha" | "swatches" | "swatchesTitle" | "swatchesAction" | "labels" | "formats" | "defaultFormat" | "variant"
+  > & {
+    value?: string
+    defaultValue?: string
+    onValueChange?: (value: string) => void
+    /** Nhãn: chữ trên nút (button, link), nhãn trên ô (select), phần đầu tên đọc của mọi kiểu. Mặc định "Color". */
+    label?: string
+    /** Chữ hiện thay mã màu trong ô select và tên đọc, ví dụ "Blue". Mặc định là mã hex. */
+    valueLabel?: (hex: string) => string
+  }
 
 const TRIGGER: Record<ColorPickerPopoverTrigger, string> = {
   // Ô màu trần: vòng mở fg-primary 2 cách ô 2 (Figma Color swatch selected), focus vòng focus-ring ngoài cùng.
@@ -66,28 +71,36 @@ const TRIGGER: Record<ColorPickerPopoverTrigger, string> = {
   ),
 }
 
-/** Nút mở bảng chọn màu dạng thả xuống (Figma Color picker dropdown). */
-function ColorPickerPopover({
-  value: valueProp,
-  defaultValue = DEFAULT_COLOR,
-  onValueChange,
+/** Nút mở kèm popover chứa một bảng chọn; children nhận hàm đóng popover. */
+function PickerPopover({
   trigger = "swatch-sm",
-  label: labelProp,
-  valueLabel,
-  open,
-  defaultOpen,
+  label,
+  shown,
+  swatch,
+  open: openProp,
+  defaultOpen = false,
   onOpenChange,
   disabled = false,
   align,
   id,
   className,
   ref,
-  ...pickerProps
-}: ColorPickerPopoverProps) {
-  const label = useLabels("color-picker-popover", LABELS, labelProp === undefined ? undefined : { color: labelProp }).color
-  const [state, setState] = React.useState(defaultValue)
-  const value = normalizeHex(valueProp ?? state) ?? DEFAULT_COLOR
-  const shown = valueLabel ? valueLabel(value) : value
+  children,
+}: PickerPopoverProps & {
+  label: string
+  /** Chữ của giá trị hiện tại: trong ô select và cuối tên đọc. */
+  shown: string
+  /** Giá trị background của ô màu. */
+  swatch: string
+  children: (close: () => void) => React.ReactNode
+}) {
+  const [openState, setOpenState] = React.useState(defaultOpen)
+  const open = (openProp ?? openState) && !disabled
+  const setOpen = (next: boolean) => {
+    if (disabled) return
+    setOpenState(next)
+    onOpenChange?.(next)
+  }
   const autoId = React.useId()
   const triggerId = id ?? autoId
   const labelId = `${triggerId}-label`
@@ -113,11 +126,11 @@ function ColorPickerPopover({
       )}
     >
       {trigger === "swatch-sm" || trigger === "swatch-md" ? (
-        <ColorSwatch color={value} className={trigger === "swatch-md" ? "size-7" : undefined} />
+        <ColorSwatch color={swatch} className={trigger === "swatch-md" ? "size-7" : undefined} />
       ) : (
         <>
           {/* Figma select: chỉ có mã màu, không chấm màu. */}
-          {isSelect ? null : <ColorSwatch color={value} className="size-4" />}
+          {isSelect ? null : <ColorSwatch color={swatch} className="size-4" />}
           {trigger === "button" ? (
             <span className="px-xxs">{label}</span>
           ) : trigger === "link" ? (
@@ -138,7 +151,7 @@ function ColorPickerPopover({
   )
 
   return (
-    <PopoverPrimitive.Root open={open} defaultOpen={defaultOpen} onOpenChange={(next) => onOpenChange?.(next && !disabled)}>
+    <PopoverPrimitive.Root open={open} onOpenChange={setOpen}>
       {isSelect ? (
         <div data-slot="color-picker-popover" className={cn("flex w-full max-w-80 flex-col gap-sm", className)}>
           {/* Nhãn như Label sm (Figma Label: sm Medium text-secondary); bấm nhãn thì focus nút. */}
@@ -166,14 +179,7 @@ function ColorPickerPopover({
               "data-starting-style:scale-95 data-starting-style:opacity-0 data-ending-style:scale-95 data-ending-style:opacity-0"
             )}
           >
-            <ColorPicker
-              value={value}
-              onValueChange={(next) => {
-                if (valueProp === undefined) setState(next)
-                onValueChange?.(next)
-              }}
-              {...pickerProps}
-            />
+            {children(() => setOpen(false))}
           </PopoverPrimitive.Popup>
         </PopoverPrimitive.Positioner>
       </PopoverPrimitive.Portal>
@@ -181,5 +187,48 @@ function ColorPickerPopover({
   )
 }
 
-export { ColorPickerPopover }
-export type { ColorPickerPopoverProps, ColorPickerPopoverTrigger }
+/** Nút mở bảng chọn màu dạng thả xuống (Figma Color picker dropdown). */
+function ColorPickerPopover({
+  value: valueProp,
+  defaultValue = DEFAULT_COLOR,
+  onValueChange,
+  label: labelProp,
+  valueLabel,
+  trigger,
+  open,
+  defaultOpen,
+  onOpenChange,
+  disabled,
+  align,
+  id,
+  className,
+  ref,
+  ...pickerProps
+}: ColorPickerPopoverProps) {
+  const label = useLabels("color-picker-popover", LABELS, labelProp === undefined ? undefined : { color: labelProp }).color
+  const [state, setState] = React.useState(defaultValue)
+  const value = normalizeHex(valueProp ?? state) ?? DEFAULT_COLOR
+  return (
+    <PickerPopover
+      {...{ trigger, open, defaultOpen, onOpenChange, disabled, align, id, className, ref }}
+      label={label}
+      shown={valueLabel ? valueLabel(value) : value}
+      swatch={value}
+    >
+      {() => (
+        <ColorPicker
+          value={value}
+          onValueChange={(next) => {
+            if (valueProp === undefined) setState(next)
+            onValueChange?.(next)
+          }}
+          className={PICKER_FIT_SCREEN}
+          {...pickerProps}
+        />
+      )}
+    </PickerPopover>
+  )
+}
+
+export { ColorPickerPopover, PickerPopover }
+export type { ColorPickerPopoverProps, ColorPickerPopoverTrigger, PickerPopoverProps }

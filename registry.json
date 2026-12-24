@@ -169,6 +169,31 @@
       ]
     },
     {
+      "name": "color",
+      "type": "registry:lib",
+      "title": "Color",
+      "description": "Đổi qua lại giữa mã hex, RGB, HSL, HSV và bảng 17 sắc × 11 bậc của hệ thống. Color picker, Color input, Fill picker dùng.",
+      "files": [
+        {
+          "path": "registry/healing/lib/color.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "fill",
+      "type": "registry:lib",
+      "title": "Fill",
+      "description": "Kiểu tô dạng dữ liệu lưu được thành JSON (một màu, gradient, ảnh) và hàm đổi ra CSS: fillToCss, gradientToCss. Fill picker, Fill view dùng.",
+      "registryDependencies": ["@healing/color"],
+      "files": [
+        {
+          "path": "registry/healing/lib/fill.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "label",
       "type": "registry:ui",
       "title": "Label",
@@ -2092,22 +2117,19 @@
       "name": "color-picker",
       "type": "registry:ui",
       "title": "Color picker",
-      "description": "Bảng chọn màu tự dựng (không thêm thư viện): vùng màu là slider 2 chiều, thanh hue, độ trong, ô HEX và %, nút hút màu (EyeDropper), màu đã lưu là radio group; ColorSwatch.",
+      "description": "Bảng chọn màu tự dựng (không thêm thư viện): vùng màu là slider 2 chiều, thanh hue, độ trong, ô HEX, RGB, HSL và %, nút hút màu (EyeDropper), màu đã lưu là radio group; các kiểu gọn: palette, minimal, swatches, swatches-sm, preview, hue, alpha; ColorSwatch, ColorSwatchRow.",
       "dependencies": ["@base-ui/react", "@healing-icons/react"],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
-        "@healing/labels"
+        "@healing/labels",
+        "@healing/color"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/color-picker",
       "files": [
         {
           "path": "registry/healing/ui/color-picker.tsx",
           "type": "registry:ui"
-        },
-        {
-          "path": "registry/healing/lib/color.ts",
-          "type": "registry:lib"
         }
       ]
     },
@@ -2121,6 +2143,7 @@
         "@healing/utils",
         "@healing/tokens",
         "@healing/labels",
+        "@healing/color",
         "@healing/color-picker",
         "@healing/input-group"
       ],
@@ -5550,12 +5573,108 @@
         "@healing/utils",
         "@healing/tokens",
         "@healing/labels",
+        "@healing/color",
         "@healing/color-picker"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/color-picker#dropdown",
       "files": [
         {
           "path": "registry/healing/ui/color-picker-popover.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "fill-view",
+      "type": "registry:ui",
+      "title": "Fill view",
+      "description": "Vẽ một kiểu tô (một màu, gradient, ảnh có xoay và chỉnh màu) làm nền; dùng được trong Server Component.",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/fill"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/color-picker#fill",
+      "files": [
+        {
+          "path": "registry/healing/ui/fill-view.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "gradient-picker",
+      "type": "registry:ui",
+      "title": "Gradient picker",
+      "description": "Bảng chỉnh gradient theo Figma Color picker type gradient-stops: linear, radial, conic; tay nắm đổi hướng và tâm, thanh thêm, kéo, xoá điểm màu, ô gõ số tương đương, gradient đã lưu.",
+      "dependencies": ["@base-ui/react", "@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/labels",
+        "@healing/color",
+        "@healing/fill",
+        "@healing/button-utility",
+        "@healing/color-picker",
+        "@healing/link",
+        "@healing/select"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/color-picker#gradient",
+      "files": [
+        {
+          "path": "registry/healing/ui/gradient-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "image-fill-picker",
+      "type": "registry:ui",
+      "title": "Image fill picker",
+      "description": "Bảng chọn ảnh nền theo Figma Color picker type image-upload: chọn hoặc thả tệp, cách đặt ảnh, xoay 90 độ, bảy mức chỉnh màu không sửa tệp gốc; hàm upload để lưu lên máy chủ.",
+      "dependencies": ["@base-ui/react", "@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/labels",
+        "@healing/fill",
+        "@healing/button",
+        "@healing/button-utility",
+        "@healing/color-picker",
+        "@healing/fill-view",
+        "@healing/link",
+        "@healing/select"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/color-picker#image",
+      "files": [
+        {
+          "path": "registry/healing/ui/image-fill-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "fill-picker",
+      "type": "registry:ui",
+      "title": "Fill picker",
+      "description": "Bảng chọn kiểu tô theo Figma Color picker có ba tab Solid, Gradient, Image: FillPicker, và FillPickerPopover dạng thả xuống.",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/labels",
+        "@healing/color",
+        "@healing/fill",
+        "@healing/close-button",
+        "@healing/color-picker",
+        "@healing/color-picker-popover",
+        "@healing/gradient-picker",
+        "@healing/image-fill-picker",
+        "@healing/tabs"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/color-picker#fill",
+      "files": [
+        {
+          "path": "registry/healing/ui/fill-picker.tsx",
           "type": "registry:ui"
         }
       ]
@@ -5925,6 +6044,7 @@
         "@healing/utils",
         "@healing/tokens",
         "@healing/labels",
+        "@healing/color",
         "@healing/button-utility",
         "@healing/color-picker",
         "@healing/select"

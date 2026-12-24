@@ -278,6 +278,8 @@ function ResizableHandle({ withHandle = true, step = 5, className, onKeyDown, on
       tabIndex={0}
       data-slot="resizable-handle"
       data-handle-id={handleId}
+      // Trong Drawer: kéo ở đây là đổi cỡ, không phải kéo ngăn.
+      data-base-ui-swipe-ignore=""
       data-dragging={dragging || undefined}
       aria-orientation={horizontal ? "vertical" : "horizontal"}
       aria-valuenow={panel ? Math.round(size) : undefined}

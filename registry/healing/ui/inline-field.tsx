@@ -10,7 +10,7 @@ import { DEFAULT_COLOR, normalizeHex } from "@/registry/healing/lib/color"
 import { useLabels, useLocale } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 import { ButtonUtility } from "@/registry/healing/ui/button-utility"
-import { ColorPicker, ColorSwatch, type ColorPickerProps } from "@/registry/healing/ui/color-picker"
+import { ColorPicker, ColorSwatch, PICKER_FIT_SCREEN, type ColorPickerProps } from "@/registry/healing/ui/color-picker"
 
 // Figma Inline field (18559:307692), bảng ánh xạ docs/mapping/inline-field.md.
 // Ô một dòng cho panel thuộc tính: nhãn trong ô bên trái (label thật), giá trị bên phải căn phải.
@@ -238,6 +238,7 @@ function InlineFieldColor({ value: valueProp, defaultValue = DEFAULT_COLOR, onVa
               alpha={alpha}
               swatches={swatches}
               labels={pickerLabels}
+              className={PICKER_FIT_SCREEN}
             />
           </PopoverPrimitive.Popup>
         </PopoverPrimitive.Positioner>

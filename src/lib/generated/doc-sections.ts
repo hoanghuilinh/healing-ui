@@ -3376,6 +3376,42 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Minimal"
   },
   {
+    "page": "Color picker",
+    "href": "/docs/components/color-picker",
+    "id": "fill",
+    "title": "Màu, gradient hoặc ảnh"
+  },
+  {
+    "page": "Color picker",
+    "href": "/docs/components/color-picker",
+    "id": "fill-dropdown",
+    "title": "Dropdown có tab"
+  },
+  {
+    "page": "Color picker",
+    "href": "/docs/components/color-picker",
+    "id": "gradient",
+    "title": "Gradient"
+  },
+  {
+    "page": "Color picker",
+    "href": "/docs/components/color-picker",
+    "id": "image",
+    "title": "Ảnh"
+  },
+  {
+    "page": "Color picker",
+    "href": "/docs/components/color-picker",
+    "id": "compact",
+    "title": "Kiểu nhỏ"
+  },
+  {
+    "page": "Color picker",
+    "href": "/docs/components/color-picker",
+    "id": "swatch-sets",
+    "title": "Bộ màu chủ đề"
+  },
+  {
     "page": "Color swatch group",
     "href": "/docs/components/color-swatch-group",
     "id": "installation",

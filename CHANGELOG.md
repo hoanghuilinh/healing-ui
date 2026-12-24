@@ -36,6 +36,15 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 - **Meter**: `shape="bar"` là thanh ngang cho dung lượng, hạn mức: đổi màu và nêu tên vùng theo `zones`, có vạch `target`. Progress dùng cho việc đang chạy, Meter cho lượng đã dùng trên một giới hạn; hai component có vai trò khác nhau với trình đọc màn hình. Các block có thanh dung lượng (`app-shell-01`, `data-table-03`) đã chuyển sang Meter.
 - **App bar**: `modal` cho màn hình đầy đủ mở dạng tấm trượt; `titleAs` nhận cả component, ví dụ `DrawerTitle` để tiêu đề của thanh là tên của tấm trượt. Search bar đặt trong `accessory` thẳng hàng với tiêu đề (trước đây thụt vào hai lần).
 - **Dialog**, **Drawer**, **Resizable**: nội dung dài toàn chữ (điều khoản, bài viết) cuộn được bằng phím trên mọi trình duyệt, trước đây trên Safari phải dùng chuột. Mở bằng phím thì đọc và cuộn được ngay. Gantt chart không có nhóm và Resource schedule trống cũng cuộn ngang được bằng phím. Có thêm mục registry `scroll-focus`, tự cài cùng các component này.
+- **Color picker**: đủ mọi kiểu của Figma, không thêm thư viện.
+  - `GradientPicker` (mới): chuyển màu thẳng, tròn, quay; kéo tay nắm để đổi hướng và tâm, bấm vào thanh để thêm điểm màu; mọi thao tác kéo đều có phím và ô gõ số tương đương.
+  - `ImageFillPicker` (mới): chọn hoặc thả ảnh, cách đặt ảnh, xoay 90 độ, bảy mức chỉnh màu. Tệp gốc không bị sửa. Truyền `upload` để lưu ảnh lên máy chủ của bạn.
+  - `FillPicker`, `FillPickerPopover` (mới): ba tab Solid, Gradient, Image cho cùng một giá trị; `FillView` vẽ nền theo giá trị đó, dùng được trong Server Component. Giá trị lưu được thành JSON; hàm `fillToCss` đổi ra CSS.
+  - `ColorPicker variant` thêm `swatches`, `swatches-sm`, `preview`, `hue`, `alpha`; thêm `ColorSwatchRow` cho hàng màu có sẵn.
+  - Màn điện thoại hẹp hoặc thấp: bảng thả xuống co lại và cuộn bên trong, không còn lệch ra ngoài màn.
+  - Tab vào ô số rồi gõ thì số mới thay số cũ. Nền ô caro sau màu trong suốt giống nhau ở giao diện sáng và tối.
+  - Mục registry `color` và `fill` tách riêng, tự cài cùng.
+- **Slider**, **Slider field**, **Resizable**, **List** có thao tác vuốt, **Scroll area** đặt trong **Drawer**: kéo bằng ngón tay thì chỉ thanh trượt chạy. Trước đây cả ngăn kéo chạy theo và núm dừng giữa chừng.
 - **Blocks**: thêm `forgot-password-02` (Figma Forgot password page, sidebar-version): luồng quên mật khẩu 4 bước có cột tiến trình bên trái, chấm phân trang dưới form; cột, chấm và form luôn cùng một bước. Dưới 1024 px chỉ còn form và chấm.
 - **Color input** chỉ đọc: ô màu không còn là nút bấm mà không mở gì; chữ vẫn chọn và chép được.
 - **Màu khi trỏ chuột**, ở mọi component:

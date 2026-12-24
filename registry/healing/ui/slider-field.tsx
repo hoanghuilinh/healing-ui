@@ -123,6 +123,8 @@ function SliderField({
     >
       <SliderPrimitive.Control
         data-slot="slider-field-control"
+        // Trong Drawer: vuốt ở đây là kéo núm, không phải kéo ngăn. Thiếu dòng này thì núm dừng giữa chừng.
+        data-base-ui-swipe-ignore=""
         className={cn(
           "relative isolate flex w-full touch-none items-center gap-md overflow-hidden rounded-md bg-primary shadow-xs select-none",
           "cursor-ew-resize data-disabled:cursor-not-allowed",

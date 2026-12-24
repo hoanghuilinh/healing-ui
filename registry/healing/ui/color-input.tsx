@@ -6,7 +6,7 @@ import { Popover as PopoverPrimitive } from "@base-ui/react/popover"
 import { BLACK, DEFAULT_COLOR, normalizeHex } from "@/registry/healing/lib/color"
 import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
-import { ColorPicker, ColorSwatch, type ColorPickerProps } from "@/registry/healing/ui/color-picker"
+import { ColorPicker, ColorSwatch, PICKER_FIT_SCREEN, type ColorPickerProps } from "@/registry/healing/ui/color-picker"
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@/registry/healing/ui/input-group"
 
 // Color input theo Figma Color input 18559:306955 (docs/mapping/color-input.md).
@@ -137,6 +137,7 @@ function ColorInput({
                   alpha={alpha}
                   swatches={swatches}
                   labels={pickerLabels}
+                  className={PICKER_FIT_SCREEN}
                 />
               </PopoverPrimitive.Popup>
             </PopoverPrimitive.Positioner>

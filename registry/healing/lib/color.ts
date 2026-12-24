@@ -8,9 +8,8 @@ export const DEFAULT_COLOR = "#2970FF"
 export const BLACK = "#000000"
 /** Nền vùng màu: trắng sang trong suốt (ngang), đen sang trong suốt (dọc), đặt trên màu hue. */
 export const AREA_GRADIENT = "linear-gradient(to top, #000, transparent), linear-gradient(to right, #fff, transparent)"
-/** Thanh hue 0 đến 360°. */
-export const HUE_GRADIENT = "linear-gradient(to right, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00)"
-
+/** Thanh hue 0 đến 360°, chừa mỗi đầu 10 px (nửa tay nắm) để màu dưới tay nắm đúng bằng giá trị. */
+export const HUE_GRADIENT = "linear-gradient(to right, #f00 10px, #ff0, #0f0, #0ff, #00f, #f0f, #f00 calc(100% - 10px))"
 
 export const clamp = (n: number, min = 0, max = 1) => Math.min(Math.max(n, min), max)
 
@@ -51,6 +50,16 @@ export function hsvaToHex({ h, s, v, a }: Hsva, withAlpha = true): string {
   const to = (x: number) => Math.round(clamp(x) * 255).toString(16).padStart(2, "0")
   const alpha = withAlpha && a < 1 ? to(a) : ""
   return `#${to(f(5))}${to(f(3))}${to(f(1))}${alpha}`.toUpperCase()
+}
+
+/** Chữ đen hay trắng dễ đọc hơn trên một màu (độ sáng tương đối của WCAG); màu trong suốt tính như đặt trên nền trắng. */
+export function inkOn(hex: string): "black" | "white" {
+  const color = hexToHsva(hex)
+  const [r, g, b] = hsvaToRgb(color).map((c) => {
+    const x = (c * color.a) / 255 + 1 - color.a
+    return x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4
+  })
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.179 ? "black" : "white"
 }
 
 export type ColorFormat = "hex" | "rgb" | "hsl"
