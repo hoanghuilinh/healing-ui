@@ -2482,7 +2482,8 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     ],
     "keywords": [
       "cây thư mục",
-      "danh sách lồng nhau"
+      "danh sách lồng nhau",
+      "kéo thả sắp xếp"
     ],
     "category": "Navigation",
     "group": "components",

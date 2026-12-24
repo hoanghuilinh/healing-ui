@@ -26,7 +26,8 @@ import {
   VIETNAM_PROVINCES,
 } from "@/registry/healing/ui/vietnam-province-data"
 
-// Vietnam province map chart: tô màu theo 34 tỉnh, thành (docs/mapping/chart.md). Figma chưa vẽ, cách dùng như World map chart.
+// Vietnam province map chart theo Figma Map chart 17076:2905 region=vietnam-province: tô màu theo 34 tỉnh, thành
+// (docs/mapping/chart.md). Cách dùng như World map chart.
 // Quần đảo Hoàng Sa thuộc Đà Nẵng, quần đảo Trường Sa thuộc Khánh Hòa: cùng màu, cùng tooltip với tỉnh, luôn hiện.
 
 type VietnamProvinceDatum = {

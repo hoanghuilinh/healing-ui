@@ -387,3 +387,37 @@ Kinh nghiệm rút ra khi làm Healing UI (Figma sang code), để phiên sau kh
 - **Đọc mã thư viện trước khi nói nó làm gì.** Base UI Meter ghi phần trăm của khoảng (8 trên 10 là 80%), không phải của 100.
 - **Nút bấm được mà không làm gì là lỗi, dù test ghi "không mở" vẫn xanh.** Color input chỉ đọc để lại nút "Open color picker" vẫn Tab tới, vẫn bấm được. Trạng thái chỉ đọc thì tắt nút, giữ chữ đọc và chép được.
 - **`tests/a11y-open.spec.ts` mở từng khung nổi rồi mới quét axe**: thêm trang có khung nổi thì thêm tên vào danh sách ở đầu tệp.
+
+## 25/12/2026: công cụ kéo thả, bản đồ, đồng bộ hai chiều với Figma
+
+- **Thứ kéo được phải thử bên trong một khung cũng kéo được.** Slider, Resizable, Tree view nằm trong Drawer từng kéo cả ngăn đi.
+- **Chạm rồi cuộn thì trình duyệt gửi `pointercancel`, không gửi `pointerup`.** Quên xử lý là mục kẹt ở trạng thái đang kéo.
+- **Nút vừa bấm vừa kéo: test bấm phải có rung tay 2 px**, không thì cú bấm thật bị tính là kéo.
+- **Menu mở từ một dòng không được che chính dòng đó** trên điện thoại; dời mục xong (kéo, phím hay menu) thì cuộn nó vào khung.
+- **Hàm gọi muộn (tải ảnh xong, hết giờ) phải đọc prop mới nhất**, không giữ bản lúc bắt đầu.
+- **Hút về mốc chỉ dành cho tay kéo.** Bàn phím, trình đọc màn hình đặt số nào ra đúng số đó.
+- **Con trỏ ra ngoài khung mà bị kẹp toạ độ thì góc đứng yên ở góc khung**: tính góc bằng toạ độ thật.
+- **`preventDefault()` ở pointerdown làm lần focus bằng script sau đó hiện vòng focus cho cả người dùng chuột.**
+- **Chrome không có giao diện thì không chạy phím tắt của trình duyệt**: test phím tắt bằng `defaultPrevented`.
+- **Màu mang nghĩa mà dùng token biến mất ở chế độ tương phản cao là sai token.**
+- **Xem HTML của máy chủ khi tắt JavaScript.** Ba block xác thực trắng trang tới khi JavaScript chạy (`useSearchParams` dưới `Suspense` không có `fallback`), hai trong số đó đã nằm trên web nhiều ngày mà không test nào báo.
+- **Bố cục theo phần trăm cần chiều cao xác định**, và giới hạn không thoả hết được thì vẫn phải còn chỗ để kéo.
+- **Khoá lưu trữ đổi lúc đang chạy là một bố cục khác**: đọc bản của khoá mới, không mang số cũ sang.
+- **"Trình duyệt tự lo" phải thử từng chỗ.** `overflow-anchor` chỉ giữ tin đang đọc ở giữa danh sách, không giữ ở đầu, và không có trên iPhone trước iOS 27. Nó còn che mất phần code thiếu khi test bằng Chrome.
+- **Lăn chuột không dừng được cú cuộn êm do chính trang gọi**: phải tự nghe và dừng.
+- **Đo sau khi vẽ xong.** Phần tử ngoài màn có chiều cao tạm, nháy một khung hình thì phải đếm bằng `MutationObserver`.
+- **Viết một ví dụ thật tìm ra lỗi mà trang thử nhân tạo không thấy**: hai lỗi của Message scroller lộ ra như vậy.
+- **Test đọc ngay sau thao tác thì xanh ở máy mình, đỏ ở CI chậm hơn.** Chờ đúng điều cần có: giá trị đã lưu, menu đã đóng, focus đã về.
+- **Đổi cấu trúc một mảnh nhỏ dùng chung (ô màu) làm vỡ test ở trang khác.** Chạy cả test của trang có dùng nó, và chạy `tests/blocks.spec.ts` khi thêm block cả trang.
+- **Hai đại lượng khác đơn vị thì hai hàng, không vẽ hai thang đo lên một khung.**
+- **Bản đồ tô màu dùng tỉ lệ, không dùng tổng số**: tô tổng số thì nơi đông dân luôn đậm nhất.
+- **Kiểm bản đồ bằng toạ độ đã biết của từng đảo và diện tích từng tỉnh**, kể cả khi dữ liệu lấy từ nguồn chính thức. Đường ngăn vẽ giữa hai vùng nuốt mất đảo nhỏ: vẽ viền ra ngoài.
+- **Đọc giấy phép của dữ liệu trước khi dùng**: CC BY buộc ghi nguồn ở nơi người xem thấy được.
+- **Số liệu mẫu đã xếp sẵn thứ tự che mất lỗi quên sắp xếp.**
+- **Một cỡ mặc định viết bằng hai class theo bề rộng thì một class của nơi dùng không thay được**: để vào biến CSS.
+- **Hai đường làm cùng một việc che lỗi cho nhau** khi phá code thử test: phá từng đường một.
+- **Figma: gắn biến vào một lớp màu thì độ trong suốt trở về của biến.** Gắn xong mới đặt độ trong, rồi chụp lại nhìn.
+- **Figma: hình vẽ dài (bản đồ) đưa vào bằng tệp SVG**, mỗi `id` thành một layer có tên; không gõ lại số.
+- **So hai chiều.** Soát Figma lộ ra một lớp thừa trong code: gờ trắng trên nền trắng của Sidebar.
+- **Phần tử rỗng nằm trong hàng flex vẫn ăn một khe** (`Toaster` trong hàng nút): đặt ra ngoài hàng.
+- **Viết "code đang làm vậy" thì đo code trước.** Hai câu trong bảng góp ý Figma phải sửa lại vì ghi theo trí nhớ.

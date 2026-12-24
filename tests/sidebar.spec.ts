@@ -179,8 +179,10 @@ test("sidebar nền gray-lighter: trang hiện tại là thẻ nổi, focus thì
   // Bỏ các lớp bóng trong suốt mà Tailwind luôn ghép vào.
   const layers = (el: Locator) =>
     el.evaluate((node) => getComputedStyle(node).boxShadow.split(/,(?![^(]*\))/).map((s) => s.trim()).filter((s) => !s.startsWith("rgba(0, 0, 0, 0)")))
-  expect(await layers(home)).toHaveLength(7)
-  expect((await layers(home))[0]).toBe("rgb(255, 255, 255) 0px 1px 0px 0px inset")
+  // Sáu lớp như Figma: gờ tối dưới, bốn bóng đổ, viền mảnh.
+  const edge = async () => `${await token(page, "--color-border-secondary")} 0px 0px 0px 1px`
+  expect(await layers(home)).toHaveLength(6)
+  expect((await layers(home)).at(-1)).toBe(await edge())
 
   await home.focus()
   await page.keyboard.press("Tab")
@@ -193,8 +195,8 @@ test("sidebar nền gray-lighter: trang hiện tại là thẻ nổi, focus thì
   await page.keyboard.press("Tab")
   await page.emulateMedia({ colorScheme: "dark" })
   // Viền mảnh lấy border-secondary của giao diện tối.
-  await expect.poll(async () => (await layers(home)).at(-1)).toBe("rgb(38, 38, 38) 0px 0px 0px 1px")
-  expect(await token(page, "--color-border-secondary")).toBe("rgb(38, 38, 38)")
+  await expect.poll(edge).toBe("rgb(38, 38, 38) 0px 0px 0px 1px")
+  await expect.poll(async () => (await layers(home)).at(-1)).toBe(await edge())
   expect((await layers(home)).join(" ")).not.toContain("rgb(255, 255, 255)")
 })
 

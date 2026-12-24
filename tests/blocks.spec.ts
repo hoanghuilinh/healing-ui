@@ -32,8 +32,11 @@ test("blocks: mục lục dẫn tới mọi nhóm, trang nhóm có đủ block v
 })
 
 // Block cả trang (đăng nhập, lỗi 404, khung ứng dụng) tự có main; block một phần trang thì trang xem bọc main. Thêm block mà quên
-// khai báo đúng loại (isFullPage) là trang xem có hai main hoặc không có main nào.
-test("blocks: mỗi trang xem block có đúng một main", async ({ request }) => {
+// khai báo đúng loại (isFullPage) là trang xem có hai main hoặc không có main nào. Đọc HTML của máy chủ, chưa chạy JavaScript: main
+// phải có sẵn nội dung, không thì người dùng mạng chậm nhìn trang trắng (ví dụ block đọc ?step= bằng useSearchParams).
+test("blocks: mỗi trang xem block có đúng một main, có nội dung ngay trong HTML của máy chủ", async ({
+  request,
+}) => {
   test.slow()
   const wrong: string[] = []
   for (let i = 0; i < BLOCK_VIEW_PAGES.length; i += 20) {
@@ -43,6 +46,12 @@ test("blocks: mỗi trang xem block có đúng một main", async ({ request }) 
         const body = html.replace(/<script[\s\S]*?<\/script>/g, "")
         const mains = body.match(/<main\b/g)?.length ?? 0
         if (mains !== 1) wrong.push(`${path}: ${mains} main`)
+        const inside = body.match(/<main\b[\s\S]*?<\/main>/)?.[0] ?? ""
+        const text = inside.replace(/<[^>]*>/g, "").trim()
+        // Khung hỗ trợ (chat-02) lúc đóng chỉ có một nút tròn mang tên bằng aria-label.
+        if (!text && !/<button\b[^>]*aria-label=/.test(inside)) {
+          wrong.push(`${path}: main trống`)
+        }
       })
     )
   }
@@ -250,6 +259,32 @@ test("block forgot-password-02: cột tiến trình, chấm và form đi cùng m
   expect(await y(dots.locator("..").locator("[aria-hidden]").first())).toBe(
     812 - 48 - 8
   )
+})
+
+test("block nhiều bước: ?step= mở đúng bước, số lạ thì mở bước 1, không lỗi ghép HTML của máy chủ", async ({
+  page,
+}) => {
+  const errors: string[] = []
+  page.on("console", (message) => {
+    if (message.type() === "error") errors.push(message.text())
+  })
+  page.on("pageerror", (error) => errors.push(error.message))
+  const h1 = page.getByRole("heading", { level: 1 })
+  const flows = [
+    ["forgot-password-01", "Forgot password?", "Set new password"],
+    ["forgot-password-02", "Forgot password?", "Set new password"],
+    ["email-verification-01", "Check your email", "Email verified"],
+  ] as const
+  for (const [name, first, third] of flows) {
+    for (const step of ["2.5", "9", "03", "x"]) {
+      await page.goto(`/view/${name}?step=${step}`)
+      await page.waitForLoadState("networkidle")
+      await expect(h1, `${name} ?step=${step}`).toHaveText(first)
+    }
+    await page.goto(`/view/${name}?step=3`)
+    await expect(h1, `${name} ?step=3`).toHaveText(third)
+  }
+  expect(errors).toEqual([])
 })
 
 test("block email-verification-01: 3 bước, Input OTP 4 ô, lỗi khi thiếu số", async ({

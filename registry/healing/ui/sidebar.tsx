@@ -177,10 +177,10 @@ const FLAT_BUTTON: Record<SidebarSurface, string> = {
   "gray-lighter": "hover:bg-secondary-hover active:bg-tertiary-hover",
 }
 
-// Thẻ nổi của trang hiện tại trên nền xám nhạt (Figma surface gray-lighter): gờ sáng trên, gờ tối dưới, bốn lớp bóng mờ
-// 1 đến 3%, viền 1 px đen 8%. Nền tối thì bỏ gờ sáng (thành một vệt trắng) và viền lấy border-secondary, vì đen 8% không thấy.
+// Thẻ nổi của trang hiện tại trên nền xám nhạt (Figma surface gray-lighter): gờ tối dưới, bốn lớp bóng mờ 1 đến 3%, viền 1 px
+// border-secondary để thấy được ở cả hai giao diện.
 const RAISED =
-  "[--sidebar-raised:inset_0_1px_0_light-dark(var(--color-white),transparent),inset_0_-1px_0_color-mix(in_srgb,var(--color-black)_3%,transparent),0_1px_2px_-0.5px_color-mix(in_srgb,var(--color-black)_3%,transparent),0_3px_3px_-1px_color-mix(in_srgb,var(--color-black)_3%,transparent),0_8px_5px_-2px_color-mix(in_srgb,var(--color-black)_2%,transparent),0_14px_5px_-3px_color-mix(in_srgb,var(--color-black)_1%,transparent),0_0_0_1px_light-dark(color-mix(in_srgb,var(--color-black)_8%,transparent),var(--color-border-secondary))]"
+  "[--sidebar-raised:inset_0_-1px_0_color-mix(in_srgb,var(--color-black)_3%,transparent),0_1px_2px_-0.5px_color-mix(in_srgb,var(--color-black)_3%,transparent),0_3px_3px_-1px_color-mix(in_srgb,var(--color-black)_3%,transparent),0_8px_5px_-2px_color-mix(in_srgb,var(--color-black)_2%,transparent),0_14px_5px_-3px_color-mix(in_srgb,var(--color-black)_1%,transparent),0_0_0_1px_var(--color-border-secondary)]"
 
 type SidebarProps = React.ComponentProps<"div"> & {
   /** flush: dính cạnh, viền phải (mặc định) · floating: thẻ lùi 4 ở trái, trên, dưới, bo 12, viền, bóng xs (nền trang bg-secondary). */

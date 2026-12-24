@@ -57,7 +57,7 @@ Claude tự duyệt theo A13. Trang so Figma và code: Nav item và khung Sideba
 | Figma | Code | Ghi chú |
 |---|---|---|
 | style full-active | `variant="full"` | ô đệm 8 bo 8, icon 20; hover bg-primary_hover; current bg-tertiary |
-| style icon-active | `variant="icon"` | khung icon 40 bo 8, icon 24; current khung bg-primary-alt, 7 lớp bóng như mục đang chọn của surface gray-lighter |
+| style icon-active | `variant="icon"` | khung icon 40 bo 8, icon 24; current khung bg-primary-alt, 6 lớp bóng như mục đang chọn của surface gray-lighter |
 | surface white, gray-lighter | (nền của rail) | không là prop: full đặt trên nền trắng, icon trên nền xám |
 | current | `isActive` | chữ Semibold text-primary; liên kết thì aria-current |
 | showText | `hideLabel` | false trong Figma là hideLabel; nhãn vẫn là tên đọc |
@@ -82,10 +82,10 @@ Claude tự duyệt theo A13. Figma đặt `surface` ở từng Nav item; code �
 |---|---|---|---|---|
 | white | bg-primary | bg-primary-hover | bg-secondary | bg-secondary-hover |
 | gray | bg-secondary | bg-secondary-hover | bg-tertiary | giữ nguyên |
-| gray-lighter | bg-secondary-alt | bg-secondary-hover | bg-primary-alt, 7 lớp bóng (vệt sáng trên, tối dưới, 4 bóng đổ, viền 1 px) | giữ nguyên |
+| gray-lighter | bg-secondary-alt | bg-secondary-hover | bg-primary-alt, 6 lớp bóng (gờ tối dưới, 4 bóng đổ, viền 1 px border-secondary) | giữ nguyên |
 
 - gray: màu trỏ và màu trang hiện tại bằng nhau như Figma; phân biệt bằng chữ Semibold và `aria-current`.
-- gray-lighter ở giao diện tối: Figma có mục đang chọn trùng màu nền thanh và một vệt trắng ở mép trên. Code lấy nền bg-primary-alt và viền border-secondary, bỏ vệt trắng.
+- gray-lighter ở giao diện tối: Figma từng có mục đang chọn trùng màu nền thanh và một vệt trắng ở mép trên; CS-343 đổi sang nền bg-primary-alt, viền border-secondary như code, bỏ vệt trắng. Khung icon của rail khi trỏ là bg-secondary-hover ở cả hai bên.
 - Mục con, nút phụ (`SidebarMenuAction`), nút thu gọn (`SidebarTrigger`) đặt trong thanh cũng theo surface: màu trỏ của nền trắng trùng nền xám thì không thấy gì.
 - `Dot size="md"` với `className="p-px"` là ô 10, hình 8 như Figma; đặc là chưa đọc, `variant="outline"` là đã đọc. Chấm ẩn với trình đọc, nên số tin chưa đọc có chữ ẩn trong tên mục.
 - Ngăn kéo trên điện thoại rộng 296 (Figma mobile open), không quá 85% màn hình, đổi bằng `--sidebar-width-mobile`. Trước đó không đặt bề rộng nên co theo nội dung.

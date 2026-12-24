@@ -68,6 +68,6 @@ Claude tự duyệt theo A13. Một trang tài liệu cho cả set Figma 12423:5
 - Điểm mới lấy đúng màu đang có ở chỗ đó, trộn theo độ trong như trình duyệt, nên thêm điểm không làm gradient đổi hình.
 - Ảnh: `upload` trả về địa chỉ ảnh; không truyền thì dùng địa chỉ tạm của trình duyệt. Ảnh tải xong sau khi người dùng đã sang tab khác thì chỉ được nhớ, không đổi kiểu tô đang chọn. Kéo thả tự kiểm `accept` vì hộp chọn tệp lọc còn kéo thả thì không.
 - Mức chỉnh ảnh đi từ giữa ra hai bên; chuột và ngón tay được hút về 0 khi tới gần giữa, phím và trình đọc màn hình thì không (đi từng nấc sẽ kẹt ở 0).
-- Nền ô caro là trắng và đen 10% ở mọi giao diện như Figma: màu trong suốt nhìn như nhau dù trang sáng hay tối. Lớp phủ dưới chữ "or drag and drop" dùng `bg-overlay-control` (không đổi theo giao diện); Figma đang dùng alpha-black-40, ở giao diện tối thành trắng 40% nên chữ trắng mất hẳn (góp ý trong FIGMA_FEEDBACK).
+- Nền ô caro là trắng và đen 10% ở mọi giao diện như Figma: màu trong suốt nhìn như nhau dù trang sáng hay tối. Lớp phủ dưới chữ "or drag and drop" dùng `bg-overlay-control` (không đổi theo giao diện). Figma trước đây dùng alpha-black-40, ở giao diện tối thành trắng 40% nên chữ trắng mất hẳn; đã sửa ở CS-343, cùng viền tay nắm fg-quaternary.
 - Trong popover: màn hẹp hoặc thấp hơn bảng thì bảng co lại và cuộn bên trong. Bảng màu của một điểm nằm bên cạnh bảng gradient ở màn rộng, nằm đè lên ở điện thoại để hiện trọn.
 - Trong Drawer: mọi vùng kéo có `data-base-ui-swipe-ignore`, không thì vuốt là kéo cả ngăn.

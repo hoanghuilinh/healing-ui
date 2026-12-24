@@ -51,10 +51,11 @@ test("create: màu nút xem trước đúng với ô màu đã chọn", async ({
       .locator("[data-slot]")
       .first()
       .evaluate((el) => {
+        // Dưới màu của ô là nền ca rô trắng (để thấy được màu trong suốt): màu thật là lớp trên cùng.
         const colors = [el, ...el.querySelectorAll("*")].map(
           (n) => getComputedStyle(n).backgroundColor
         )
-        return colors.find((c) => c !== "rgba(0, 0, 0, 0)")
+        return colors.findLast((c) => c !== "rgba(0, 0, 0, 0)")
       })
     await expect(
       page.locator("[data-create-preview] [data-slot=checkbox][data-checked]")

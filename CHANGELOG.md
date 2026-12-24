@@ -2,7 +2,7 @@
 
 Thay đổi của component phát hành qua registry `@healing` (cài bằng `npx shadcn add @healing/<tên>`). Component Stable: mọi thay đổi sau đều ghi ở đây (docs/components-plan.md F3).
 
-## 24/12/2026
+## 25/12/2026
 
 - **Time picker**: gõ giờ thẳng vào ô (930, 9h30, 9:30 pm, 21:30), không bắt buộc mở menu. Menu vẫn mở khi bấm ô, và đi theo chữ đang gõ. Gõ không ra giờ thì có câu lỗi trong `FieldError` và form không gửi. Khi cập nhật, cần để ý:
   - `onValueChange` có thể nhận `null` (xoá trắng ô, hoặc chữ không phải giờ).
@@ -84,6 +84,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 - **Chart**, **Scatter chart** và mọi biểu đồ nhận `chartClassName`: một class chiều cao như `h-80` có tác dụng ở mọi bề rộng. Trước đây khung rộng từ 480 px vẫn cao 262.
 - **Slider**, **Slider field**, **Resizable**, **List** có thao tác vuốt, **Scroll area** đặt trong **Drawer**: kéo bằng ngón tay thì chỉ thanh trượt chạy. Trước đây cả ngăn kéo chạy theo và núm dừng giữa chừng.
 - **Blocks**: thêm `forgot-password-02` (Figma Forgot password page, sidebar-version): luồng quên mật khẩu 4 bước có cột tiến trình bên trái, chấm phân trang dưới form; cột, chấm và form luôn cùng một bước. Dưới 1024 px chỉ còn form và chấm.
+- **Blocks**: `forgot-password-01` và `email-verification-01` hiện bước đầu ngay trong HTML của máy chủ; trước đây trang trắng tới khi JavaScript chạy. Hai block này không còn cần `next/navigation` và `Suspense`, nên chép sang dự án không dùng Next vẫn chạy.
 - **Color input** chỉ đọc: ô màu không còn là nút bấm mà không mở gì; chữ vẫn chọn và chép được.
 - **Màu khi trỏ chuột**, ở mọi component:
   - Mục đang chọn vẫn là đang chọn khi trỏ vào. Trước đây tab, mục của Segmented control và Sidebar đổi sang màu của mục thường; trên ảnh tối, chữ của mục đang chọn gần như mất.
@@ -92,6 +93,9 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
   - Bộ token có thêm class `hover-off` để làm điều này cho component của bạn, cách dùng ở trang [Colors](https://healing-ui.vercel.app/docs/colors).
 - **Field**: gõ sai rồi bấm ngay nút Gửi, dòng lỗi vừa hiện không còn đẩy nút đi giữa lúc đang bấm. Trước đây cú bấm trượt ra ngoài, phải bấm lần hai. Có sẵn cho mọi form dùng `validationMode="onBlur"`.
 - **Blocks**: `form-section-01` có câu lỗi cho ngày và giờ gõ sai.
+
+## 24/12/2026
+
 - **Blocks**: 5 block bảng dữ liệu mới, dựng theo set Table của Figma, mọi thao tác chạy thật và dùng được trên điện thoại:
   - `data-table-01`: thành viên. Tìm, lọc theo điều kiện, sắp xếp, chọn nhiều hàng (giữ Shift để chọn cả khoảng, chọn qua nhiều trang), mời và sửa trong hộp thoại, xoá có hoàn tác, ẩn cột, xuất CSV.
   - `data-table-02`: hoá đơn. Ô chọn sắp xếp, trạng thái, khách hàng và khoảng ngày nằm ngay trên bảng.

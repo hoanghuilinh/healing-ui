@@ -421,7 +421,7 @@ Người mới thường tìm theo việc cần làm, không theo tên component
 | Attachment | attachment chip, file chip, prompt attachment, tệp đính kèm, đính kèm file |
 | Page header | page title, page heading, tiêu đề trang, đầu khối |
 | Tab bar | bottom navigation, thanh tab đáy, iOS, Android |
-| Tree view | cây thư mục, danh sách lồng nhau |
+| Tree view | cây thư mục, danh sách lồng nhau, kéo thả sắp xếp |
 | Video player | phát video, xem video, play video |
 
 ## 17. Charts (cụm riêng trên sidebar)

@@ -219,9 +219,11 @@ test("mọi vùng đều đặt px: cùng lớn thêm để lấp khung; vùng m
     menu.getByRole("menuitem", { name: "Collapse right panel" })
   ).toBeDisabled()
   await page.keyboard.press("Escape")
+  await expect(menu).toHaveCount(0)
+  await expect(between).toBeFocused()
   // Enter mở vùng đang thu gọn, không thu gọn nốt vùng kia, dù nó ở phía nào.
   await between.press("Enter")
-  expect(await sizes(page, "hai px")).toEqual([361, 461])
+  await expect.poll(() => sizes(page, "hai px")).toEqual([361, 461])
   await between.press("Space")
   await menu.getByRole("menuitem", { name: "Collapse right panel" }).click()
   await expect.poll(() => sizes(page, "hai px")).toEqual([822, 0])
@@ -452,6 +454,12 @@ test.describe("bố cục được nhớ", () => {
         { list: { size: "300px", collapsed: false }, detail: { size: 63.504 } },
       ])
     await drag(page, "nhớ 2", 82)
+    // Thả tay rồi mới lưu, ở nhịp vẽ sau đó: đợi lưu xong mới tải lại trang.
+    await expect
+      .poll(() =>
+        page.evaluate(() => localStorage.getItem("resizable:review-plain"))
+      )
+      .not.toBeNull()
     await page.reload()
     await page.waitForLoadState("networkidle")
     expect(await sizes(page, "nhớ")).toEqual([300, 522])
@@ -722,10 +730,13 @@ test("vùng khoá (collapsed không kèm onCollapsedChange): tay nắm không m�
   const items = page.getByRole("menuitem")
   await expect(items).toHaveText(["Move left", "Move right", "Reset size"])
   for (const item of await items.all()) await expect(item).toBeDisabled()
+  // Menu đóng xong mới trả focus về tay nắm: bấm phím sớm hơn là phím rơi vào tay nắm cũ.
   await page.keyboard.press("Escape")
+  await expect(items).toHaveCount(0)
+  await expect(bar).toBeFocused()
   // Vùng chỉ đóng sẵn thì mở được.
   await handle(page, "khoá 2").press("Enter")
-  expect(await sizes(page, "khoá")).toEqual([0, 638, 160])
+  await expect.poll(() => sizes(page, "khoá")).toEqual([0, 638, 160])
 })
 
 test("nhóm nằm trong chỗ thu nhỏ một nửa: tay nắm vẫn đi theo con trỏ", async ({

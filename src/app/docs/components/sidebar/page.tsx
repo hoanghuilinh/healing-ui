@@ -183,8 +183,6 @@ export default function SidebarPage() {
         <>
           <li>Nút phụ (slot action) 24 thay vì 20 và nằm cạnh mục thay vì trong mục: vùng bấm 24, không chồng.</li>
           <li>Nav item surface là prop surface của Sidebar, đặt một lần cho cả thanh thay vì từng mục. showDot, chat, showIconTrailing: đặt Dot, icon trong children.</li>
-          <li>surface gray-lighter ở giao diện tối: trang hiện tại nền bg-primary-alt, viền border-secondary. Trong Figma mục này gần trùng nền thanh và có vệt trắng ở mép trên.</li>
-          <li>Khung icon của rail (variant icon) khi trỏ lấy bg-secondary-hover; Figma bg-primary_hover trùng màu rail nên không thấy đổi.</li>
           <li>type dual-tier, workspace (rail và cột phụ) và .Nav featured card, .Nav account card là Blocks, dựng từ Sidebar.</li>
           <li>Nav item (vertical), Nav item dropdown (menu mobile của Header navigation) không thuộc component này.</li>
           <li>Thu gọn: Figma slim chỉ có icon, logomark; code ẩn chữ bằng CSS nên logo cần tự đổi theo useSidebar().state.</li>

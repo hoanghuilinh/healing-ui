@@ -1,7 +1,6 @@
 "use client"
 
 import * as React from "react"
-import { useSearchParams } from "next/navigation"
 import { ArrowLeftIcon, EnvelopeIcon, FlagCheckeredIcon, KeyIcon, LockIcon } from "@healing-icons/react"
 
 import { cn } from "@/registry/healing/lib/utils"
@@ -17,9 +16,11 @@ import { RequirementItem, RequirementList } from "@/registry/healing/ui/requirem
 // đầu trang Featured icon lg gray modern, tiêu đề, mô tả cách nhau 24 và 12; form ô lg cách 20; nút lg; link gray "Back to log in".
 // Bước 3 (đặt mật khẩu mới) thường mở từ link trong email: trang đọc ?step=3 (thay bằng route và token thật của sản phẩm).
 
-export type ForgotPasswordStep = 1 | 2 | 3 | 4
+const STEPS = [1, 2, 3, 4] as const
 
-export const FORGOT_PASSWORD_STEPS = 4
+export type ForgotPasswordStep = (typeof STEPS)[number]
+
+export const FORGOT_PASSWORD_STEPS = STEPS.length
 
 const HEAD: Record<ForgotPasswordStep, { icon: React.ReactNode; title: string }> = {
   1: { icon: <KeyIcon />, title: "Forgot password?" },
@@ -30,12 +31,21 @@ const HEAD: Record<ForgotPasswordStep, { icon: React.ReactNode; title: string }>
 
 const SPECIAL = /[^A-Za-z0-9]/
 
-/** Bước đang mở, bắt đầu từ ?step= (link trong email mở thẳng bước 3). */
+const stepInUrl = () => {
+  const step = new URLSearchParams(window.location.search).get("step")
+  return STEPS.find((item) => String(item) === step) ?? 1
+}
+
+const noSubscribe = () => () => {}
+
+/**
+ * Bước đang mở. HTML của máy chủ luôn là bước 1, nên trang có nội dung trước khi JavaScript chạy; ?step= (link trong email
+ * mở thẳng bước 3) đọc ngay sau đó.
+ */
 export function useForgotPasswordStep() {
-  const initial = Number(useSearchParams().get("step"))
-  return React.useState<ForgotPasswordStep>(
-    initial >= 1 && initial <= FORGOT_PASSWORD_STEPS ? (initial as ForgotPasswordStep) : 1
-  )
+  const initial = React.useSyncExternalStore(noSubscribe, stepInUrl, () => 1 as const)
+  const [step, setStep] = React.useState<ForgotPasswordStep>()
+  return [step ?? initial, setStep] as const
 }
 
 type ForgotPasswordFlowProps = React.ComponentProps<"div"> & {

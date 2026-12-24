@@ -4,7 +4,7 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 
 ## Đang chạy
 
-- `claude/figma-parity`: phần component còn thiếu so với Figma: nhóm ngày giờ (Calendar chọn nhiều ngày, Date picker trên điện thoại, gõ giờ thẳng vào ô, Date input kèm giờ), khung nổi và danh sách, công cụ.
+- `claude/figma-parity` (#455): phần component còn thiếu so với Figma: nhóm ngày giờ, khung nổi và danh sách, công cụ (Color picker, Tree view, Video player, Resizable, Message scroller), bản đồ 34 tỉnh, thành, block forgot-password-02; Figma CS-343. Chờ CI rồi merge.
 
 ## Chuỗi đã xong
 

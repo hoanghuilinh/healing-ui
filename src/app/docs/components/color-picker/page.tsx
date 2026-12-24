@@ -227,7 +227,7 @@ export default function ColorPickerPage() {
         <>
           <li>Set Figma có 12 type; trong code là ColorPicker (một màu, 8 kiểu), GradientPicker, ImageFillPicker, và FillPicker khi có hàng tab. brand-swatches, gray-swatches không phải kiểu riêng: ghép từ ColorSwatchRow, bên phải tiêu đề ghi tên màu đang chọn thay cho nguồn màu.</li>
           <li>Gradient: thêm ô góc theo độ (Figma chỉ có tay nắm), quá bốn điểm màu thì danh sách cuộn. Kiểu Angular trong CSS là conic.</li>
-          <li>Ảnh: chưa có ảnh thì cách đặt, xoay và các mức bị khoá (Figma vẽ như bật); có ảnh thì nút Replace ở góc khung và Reset khi đã chỉnh (Figma chưa vẽ trạng thái này). Lớp phủ và viền tay nắm đậm hơn Figma để đủ tương phản.</li>
+          <li>Ảnh: chưa có ảnh thì cách đặt, xoay và các mức bị khoá (Figma vẽ như bật); có ảnh thì nút Replace ở góc khung và Reset khi đã chỉnh (Figma chưa vẽ trạng thái này).</li>
           <li>Ô định dạng của .Color inputs là thẻ select gốc (không phải Select của Healing): chạy gọn trong popover của Color input, trên điện thoại mở bảng chọn của hệ điều hành.</li>
           <li>Color picker dropdown có hàng tab là FillPickerPopover, có nút X như Figma. ColorPickerPopover chỉ chọn một màu nên không có tab và nút X (đặt vào sẽ đè vùng màu): đóng bằng Esc, bấm ra ngoài hoặc bấm lại nút mở. Kiểu hex-input dùng Color input.</li>
           <li>Color picker modal: thêm nút Close chỉ hiện khi đi tới bằng bàn phím (Figma không có nút đóng).</li>

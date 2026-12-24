@@ -69,7 +69,7 @@ Avatar label group 82:2793 là Blocks (bảng mapping): trang Avatar có mục A
 Đọc lại 14350:66486, 14237:11641, 14237:11625 bằng Figma API (đường vẽ, biến màu, hiệu ứng).
 
 - `AvatarFallback placeholder="person" · "company" · "image"` (mặc định person) thay cho cách truyền icon tay. Ba hình vẽ lại đúng đường của Figma trong khung 40: công ty là hai toà nhà 19 rộng, cửa sổ 4 bo 0.5, cắt ở đáy; ảnh là khung tranh 20 đặt giữa. Cửa sổ là lỗ thật (evenodd) nên nền màu nào cũng đúng.
-- Màu: Figma tô company-placeholder, image-placeholder bằng fg-white vì các khung cũ đặt chúng trên nền utility màu; đặt vào Avatar mới (nền utility-neutral-200) thì gần như không thấy (1,3:1). Code dùng fg-tertiary cho cả ba, như avatar-placeholder. Ghi góp ý cho Figma.
+- Màu: Figma tô company-placeholder, image-placeholder bằng fg-white vì các khung cũ đặt chúng trên nền utility màu; đặt vào Avatar mới (nền utility-neutral-200) thì gần như không thấy (1,3:1). Code dùng fg-tertiary cho cả ba, như avatar-placeholder; Figma đổi theo ở CS-343.
 - `AvatarBadge status="verified"`: con dấu răng cưa đúng Figma (dấu 23, viền ngoài 2 màu bg-primary, dấu tích trắng 10, khung status 32), có tên đọc sẵn "Verified" (đổi được qua LabelsProvider). Trước đây là vòng tròn xanh chứa icon badge-check: hình con dấu nằm trong hình tròn, nhìn thừa một lớp. Cách cũ (children) vẫn chạy.
 - `AvatarBadge image`: type company của Figma, khung trắng 20, logo 17.14 phủ kín hình tròn. Khung trắng ở cả nền tối, như Figma, để logo nền trong suốt vẫn rõ. Tên công ty ghi ở `label`.
 - away: phần khuyết cắt bằng mask thay cho một hình tròn đè lên, nên mép không còn vệt màu mảnh.

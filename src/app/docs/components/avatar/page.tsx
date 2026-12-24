@@ -286,7 +286,6 @@ export default function AvatarPage() {
           <li>content image, initials, placeholder không là prop: do có AvatarImage, có chữ hay không quyết định.</li>
           <li>Avatar profile photo là size 4xl, 5xl, 6xl (không có component riêng).</li>
           <li>Chấm trạng thái vẽ phẳng: bỏ lớp phản chiếu (Reflection) và bóng 3% của Figma, vì ở chấm 3 đến 12 px hai lớp đó chỉ làm màu trạng thái nhạt đi.</li>
-          <li>company-placeholder và image-placeholder trong Figma tô trắng để đặt trên nền màu; code tô cả ba hình bằng fg-tertiary cho đủ tương phản trên nền neutral 200.</li>
         </>
       }
     />
