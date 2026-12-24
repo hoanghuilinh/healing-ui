@@ -28,6 +28,7 @@ const PAGES = [
   "input-group",
   "menu",
   "menubar",
+  "message-scroller",
   "model-selector",
   "page-header",
   "pagination",

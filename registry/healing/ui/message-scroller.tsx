@@ -5,17 +5,19 @@ import { ArrowDownIcon } from "@healing-icons/react"
 
 import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
+import { Button } from "@/registry/healing/ui/button"
 import { IconButton } from "@/registry/healing/ui/icon-button"
 
 // Không có hình Figma: đây là hành vi cuộn của khung chat. API theo shadcn Message Scroller, tự dựng nên không cần gói
 // @shadcn/react. Phần cốt lõi:
-// - mở ở cuối hội thoại (initialScroll "end") hoặc đầu;
-// - autoScroll: đang ở mép cuối thì đi theo nội dung đang dài ra (stream); người đọc cuộn lên, chọn chữ, bấm phím thì dừng;
+// - mở ở cuối hội thoại, ở đầu, ở lượt cuối hay ở một tin chỉ định (initialScroll);
+// - autoScroll: đang ở mép cuối thì đi theo nội dung đang dài ra (stream); người đọc cuộn lên hay bôi đen chữ thì dừng;
 // - scrollAnchor: hàng mới có scrollAnchor (thường tin của người dùng) được đưa lên gần đỉnh, chừa scrollPreviousItemPeek
 //   của hàng trước để giữ ngữ cảnh; phần trống bên dưới là khoảng đệm tự co khi câu trả lời dài ra;
+// - tải thêm tin cũ lên đầu thì hàng đang đọc đứng yên;
 // - MessageScrollerButton: về cuối (hoặc đầu), ẩn khi đã ở đó;
-// - useMessageScroller: scrollToEnd, scrollToStart, scrollToItem(messageId).
-// Giữ chỗ khi chèn tin cũ lên đầu là việc của trình duyệt (overflow-anchor). Theo dõi tin đã xem thì tự gắn IntersectionObserver.
+// - useMessageScroller: scrollToEnd, scrollToStart, scrollToItem(messageId);
+// - useMessageScrollerVisibility: đang đọc tới lượt nào, những tin nào đang thấy trên màn.
 
 const LABELS = {
   viewport: "Conversation",
@@ -23,6 +25,7 @@ const LABELS = {
   toStart: "Scroll to start",
 }
 
+// Cách mép chừng này vẫn tính là ở mép: vị trí cuộn bị làm tròn khi phóng to trang.
 const EDGE = 2
 
 /** Cuộn êm; người dùng tắt chuyển động thì nhảy thẳng tới nơi. */
@@ -31,51 +34,545 @@ const smooth = (): ScrollBehavior =>
     ? "instant"
     : "smooth"
 
-// Ba context tách nhau: giá trị để vẽ (StateCtx), nơi gắn phần tử (ElementCtx, setter của useState), hàm điều khiển
-// (ApiCtx, chỉ gọi trong sự kiện, effect). Tách để không đọc ref trong lúc vẽ (luật React Compiler).
-type ScrollerState = { atEnd: boolean; atStart: boolean; slack: number }
-type ScrollerElements = {
-  setViewport: (el: HTMLDivElement | null) => void
-  setContent: (el: HTMLDivElement | null) => void
-}
-type ScrollerApi = {
-  registerAnchor: (el: HTMLElement) => void
-  scrollToEnd: (behavior?: ScrollBehavior) => void
-  scrollToStart: (behavior?: ScrollBehavior) => void
-  scrollToItem: (messageId: string, behavior?: ScrollBehavior) => void
-  measure: () => void
-  /** Người đọc tự cuộn: thôi nhắm hàng, chỉ đi theo tin mới khi đang ở cuối. */
-  release: () => void
+type ScrollEdges = {
+  atEnd: boolean
+  atStart: boolean
+  /** Đang cuộn theo lệnh tới đầu nào. */
+  heading: "end" | "start" | null
 }
 
-const StateCtx = React.createContext<ScrollerState | null>(null)
-const ElementCtx = React.createContext<ScrollerElements | null>(null)
-const ApiCtx = React.createContext<ScrollerApi | null>(null)
+type MessageScrollerVisibility = {
+  /** messageId của lượt đang đọc: hàng scrollAnchor gần nhất ở phía trên. null khi chưa có lượt nào. */
+  currentAnchorId: string | null
+  /** messageId của các hàng đang thấy trên màn, theo thứ tự trong hội thoại. */
+  visibleMessageIds: string[]
+}
 
-function useRequired<T>(ctx: React.Context<T | null>, part: string): T {
-  const v = React.useContext(ctx)
-  if (!v)
+type ScrollToItemOptions = {
+  /** Mặc định cuộn êm; người dùng tắt chuyển động thì nhảy thẳng. */
+  behavior?: ScrollBehavior
+  /** start: gần đỉnh, chừa scrollPreviousItemPeek (mặc định) · center: giữa khung. */
+  align?: "start" | "center"
+}
+
+type Settings = {
+  initialScroll: "end" | "start" | "last-anchor" | { messageId: string }
+  autoScroll: boolean
+  peek: number
+}
+
+/** Nơi đang cuộn tới. Tới một hàng rồi thì khung giữ hàng đó ở đúng chỗ, cho tới khi người đọc tự cuộn. */
+type Goal = {
+  to: HTMLElement | "end" | "start"
+  /** turn: chỗ của lượt vừa gửi. */
+  align: "start" | "center" | "turn"
+  behavior: ScrollBehavior
+  /** waiting: hàng mới gắn vào, qua khung hình đầu mới có chiều cao thật · moving: đang cuộn · held: đã tới. */
+  state: "waiting" | "moving" | "held"
+}
+
+const EDGES: ScrollEdges = { atEnd: true, atStart: true, heading: null }
+const NOWHERE: MessageScrollerVisibility = {
+  currentAnchorId: null,
+  visibleMessageIds: [],
+}
+
+/** Một giá trị nhiều nơi cùng đọc; chỉ báo khi đổi thật, nên cuộn không làm vẽ lại hội thoại. */
+function createStore<T>(first: T, same: (a: T, b: T) => boolean) {
+  let value = first
+  const listeners = new Set<() => void>()
+  return {
+    get: () => value,
+    set(next: T) {
+      if (same(value, next)) return
+      value = next
+      listeners.forEach((listener) => listener())
+    },
+    subscribe(listener: () => void) {
+      listeners.add(listener)
+      return () => void listeners.delete(listener)
+    },
+    used: () => listeners.size > 0,
+  }
+}
+
+const isTurn = (row: HTMLElement) => row.hasAttribute("data-scroll-anchor")
+
+/** Bộ điều khiển của một hội thoại. Không vẽ gì: đọc, ghi thẳng vị trí cuộn và báo hai kho edges, reading. */
+function createScroller(settings: Settings) {
+  const edges = createStore(
+    EDGES,
+    (a, b) =>
+      a.atEnd === b.atEnd && a.atStart === b.atStart && a.heading === b.heading
+  )
+  const reading = createStore(
+    NOWHERE,
+    (a, b) =>
+      a.currentAnchorId === b.currentAnchorId &&
+      a.visibleMessageIds.join("\n") === b.visibleMessageIds.join("\n")
+  )
+  let view: HTMLElement | null = null
+  let list: HTMLElement | null = null
+  let spacer: HTMLElement | null = null
+  let rows: HTMLElement[] = []
+  let opened = false
+  let following = false
+  let goal: Goal | null = null
+  // Lượt vừa gửi: khoảng đệm dưới cùng đủ để hàng này lên được gần đỉnh.
+  let turn: HTMLElement | null = null
+  // Lần đo gần nhất: các hàng đang thấy, chỗ của chúng trong hội thoại, vị trí cuộn, vị trí của đáy, chiều cao khung.
+  let places: { row: HTMLElement; top: number }[] = []
+  let placedAt = 0
+  let bottom = 0
+  let lastTop = 0
+  let height = 0
+  let mutation: MutationObserver | undefined
+  let disconnect = () => {}
+
+  const isRow = (row: HTMLElement) => row.parentElement === list
+  /** Mép trên của hàng trong vùng cuộn. */
+  const topOfRow = (row: HTMLElement) => list!.offsetTop + row.offsetTop
+  const max = () => view!.scrollHeight - view!.clientHeight
+  const atBottom = () => max() - view!.scrollTop <= EDGE
+
+  /** Đang đi theo mép cuối. */
+  const tracking = () => following && settings.autoScroll
+  /** Đang giữ chuột (sắp bôi đen chữ, kéo thanh cuộn) thì chờ thả: chữ không chạy khỏi con trỏ. */
+  const holding = () => tracking() && view!.matches(":active")
+
+  /** Tới ngay, kể cả khi nơi dùng đặt scroll-behavior: smooth lên khung. */
+  const put = (top: number) => {
+    view!.scrollTo({ top, behavior: "instant" })
+    lastTop = view!.scrollTop
+  }
+
+  /** Chỗ của lượt vừa gửi: gần đỉnh. Câu hỏi dài (dán cả trang chữ) thì chỉ chiếm nửa trên, luôn thấy câu trả lời. */
+  const turnTop = (row: HTMLElement) =>
+    Math.max(
+      0,
+      topOfRow(row) - settings.peek,
+      topOfRow(row) + row.offsetHeight - view!.clientHeight / 2
+    )
+
+  function topOf({ to, align }: Goal) {
+    if (to === "end") return max()
+    if (to === "start") return 0
+    if (align === "turn") return Math.min(turnTop(to), max())
+    const room = view!.clientHeight - to.offsetHeight
+    const above = align === "center" && room > 0 ? room / 2 : settings.peek
+    return Math.min(Math.max(0, topOfRow(to) - above), max())
+  }
+
+  const arrived = () =>
+    !goal ||
+    (goal.state !== "waiting" && Math.abs(view!.scrollTop - topOf(goal)) <= 1)
+
+  /** Hàng cuối cùng bắt đầu ở y hoặc phía trên. Hàng xếp từ trên xuống nên tìm nhị phân: vài nghìn tin vẫn nhẹ. */
+  function rowAt(y: number) {
+    let low = 0
+    let high = rows.length
+    while (low < high) {
+      const mid = (low + high) >> 1
+      if (topOfRow(rows[mid]) <= y) low = mid + 1
+      else high = mid
+    }
+    return low - 1
+  }
+
+  /** Lượt gần nhất từ y trở lên. */
+  function turnAt(y: number) {
+    for (let i = rowAt(y); i >= 0; i--)
+      if (isTurn(rows[i]) && rows[i].dataset.messageId) return rows[i]
+  }
+
+  function visible() {
+    const top = view!.scrollTop
+    const from = Math.max(0, rowAt(top))
+    const to = rowAt(top + view!.clientHeight - 1)
+    return rows
+      .slice(from, to + 1)
+      .filter((row) => topOfRow(row) + row.offsetHeight > top + 1)
+  }
+
+  function read(seen: HTMLElement[]): MessageScrollerVisibility {
+    const top = view!.scrollTop
+    // Vạch đọc nằm dưới đỉnh một chút; gần cuối thì hạ dần xuống đáy, để lượt cuối dù ngắn cũng có lúc là lượt đang đọc.
+    const line = Math.max(settings.peek, view!.clientHeight - (max() - top))
+    // Vừa nhảy tới một hàng thì lượt của hàng đó là lượt đang đọc, dù nằm ở đâu trên màn.
+    const current =
+      (goal && typeof goal.to !== "string" && turnAt(topOfRow(goal.to))) ||
+      turnAt(top + line + 1) ||
+      seen.find((row) => isTurn(row) && row.dataset.messageId)
+    return {
+      currentAnchorId: current?.dataset.messageId ?? null,
+      visibleMessageIds: seen.flatMap((row) => row.dataset.messageId ?? []),
+    }
+  }
+
+  /** Đọc lại vị trí: hai mép, các hàng đang thấy. */
+  function measure() {
+    if (!view?.clientHeight) return
+    const there = arrived()
+    edges.set({
+      atStart: view.scrollTop <= EDGE,
+      // Đang cuộn tới một nơi, hay chờ thả chuột để đi theo tiếp, thì chưa đổi: nút về cuối không nháy.
+      atEnd: there && !holding() ? atBottom() : edges.get().atEnd,
+      heading: goal && typeof goal.to === "string" ? goal.to : null,
+    })
+    bottom = max()
+    const seen = visible()
+    note(seen)
+    if (reading.used()) reading.set(read(seen))
+    if (there && goal?.state === "moving") reach()
+  }
+
+  /** Đứng yên một nhịp mới tính là tới: hàng vừa lộ ra còn có thể đổi chiều cao. */
+  function reach() {
+    const current = goal!
+    window.setTimeout(() => {
+      if (goal !== current || !arrived()) return
+      goal =
+        typeof current.to === "string" ? null : { ...current, state: "held" }
+      measure()
+    }, 100)
+  }
+
+  /** Bị chen ngang (tìm trong trang, chuyển focus) thì không bao giờ tới: lâu quá là thôi. */
+  function expire() {
+    const current = goal
+    window.setTimeout(() => {
+      if (goal !== current) return
+      goal = null
+      measure()
+    }, 1500)
+  }
+
+  /** Ghi lại chỗ của các hàng đang đọc. Chưa ai cuộn thì vẫn là những hàng cũ: tin vừa chen vào còn đổi chiều cao. */
+  function note(seen: HTMLElement[]) {
+    const still =
+      !goal && !tracking() && Math.abs(view!.scrollTop - placedAt) <= 1
+    const held = still ? places.map(({ row }) => row).filter(isRow) : []
+    // Hàng không có messageId (nút tải tin cũ, dòng đang tải) nằm trên cùng thì không lấy làm mốc.
+    const named = seen.filter((row) => row.dataset.messageId)
+    places =
+      [held, named, seen]
+        .find((marks) => marks.length)
+        ?.map((row) => ({ row, top: topOfRow(row) })) ?? []
+    placedAt = view!.scrollTop
+  }
+
+  /** Cuộn tiếp tới nơi đang nhắm, hoặc đi theo mép cuối. */
+  function settle() {
+    if (!view?.clientHeight) return
+    if (goal) {
+      if (goal.state === "held") put(topOf(goal))
+      else if (goal.state === "moving" && !arrived())
+        view.scrollTo({ top: topOf(goal), behavior: goal.behavior })
+      lastTop = view.scrollTop
+    } else if (tracking() && !holding()) put(max())
+    measure()
+  }
+
+  /**
+   * Phía trên dài ra (tải tin cũ, ảnh hiện ra) thì hàng đang đọc vẫn đứng yên. Chrome, Firefox và Safari 27 tự giữ, trừ
+   * lúc đang ở mép trên; trình duyệt đã dời chỗ cuộn rồi thì thôi, nên không giành chỗ với người đang cuộn.
+   */
+  function keep() {
+    if (goal || tracking()) return
+    const place = places.find(({ row }) => isRow(row))
+    if (!place) return
+    const grown = topOfRow(place.row) - place.top
+    const moved = view!.scrollTop - placedAt
+    if (Math.abs(moved) >= Math.abs(moved - grown)) return
+    put(view!.scrollTop + grown)
+    placedAt = lastTop
+  }
+
+  function go(
+    to: Goal["to"],
+    options: { align?: Goal["align"]; behavior?: ScrollBehavior } = {}
+  ) {
+    const { align = "start", behavior = smooth() } = options
+    following = to === "end"
+    goal = { to, align, behavior, state: "moving" }
+    expire()
+    settle()
+  }
+
+  const rowOf = (messageId: string) =>
+    rows.find((row) => row.dataset.messageId === messageId)
+
+  /** Đặt vị trí mở của hội thoại. up: chỗ người đọc đã cuộn tới trước khi trang chạy xong, tính từ đáy lên. */
+  function open(up = 0) {
+    if (!view?.clientHeight) return
+    height = view.clientHeight
+    if (!rows.length) {
+      measure()
+      return
+    }
+    opened = true
+    turn = null
+    goal = null
+    spacer!.style.height = "0px"
+    const at = settings.initialScroll
+    const turns = rows.filter(isTurn)
+    const row =
+      typeof at === "object"
+        ? rowOf(at.messageId)
+        : at === "last-anchor"
+          ? turns.at(-1)
+          : undefined
+    if (row)
+      go(row, {
+        align: at === "last-anchor" ? "turn" : "start",
+        behavior: "instant",
+      })
+    else if (at === "start" || up > EDGE) {
+      following = false
+      put(at === "start" ? -up : max() - up)
+      settle()
+    } else if (turns.length === 1 && max() <= EDGE) {
+      // Vừa gửi câu hỏi đầu tiên: đứng yên để đọc câu trả lời từ đầu, như mọi lượt sau.
+      following = false
+      settle()
+    } else go("end", { behavior: "instant" })
+  }
+
+  /** Nội dung hoặc khung đổi cỡ. */
+  function update() {
+    if (!view?.clientHeight || !list || !spacer) return
+    if (!opened) {
+      open()
+      return
+    }
+    // Ô soạn cao lên, bàn phím ảo hiện ra: đang thấy đoạn cuối thì vẫn thấy.
+    const stay =
+      view.clientHeight !== height &&
+      edges.get().atEnd &&
+      (!goal || goal.state === "held")
+    height = view.clientHeight
+    // Khoảng đệm nằm dưới cùng nên chỗ bắt đầu của nó là chỗ hết nội dung, tính cả đệm đặt trên vùng cuộn.
+    const under = parseFloat(getComputedStyle(view).paddingBottom) || 0
+    const content = spacer.offsetTop + under
+    const room =
+      turn && isRow(turn)
+        ? Math.max(0, Math.ceil(turnTop(turn) + height - content))
+        : 0
+    if (room !== spacer.offsetHeight) {
+      // Câu trả lời vừa ngắn lại (trả lời lại từ đầu) kéo chỗ cuộn lên theo: trả về chỗ cũ khi khoảng đệm đã đủ.
+      const cut = atBottom() && view.scrollTop < lastTop
+      spacer.style.height = `${room}px`
+      if (cut) put(lastTop)
+    }
+    keep()
+    if (stay) {
+      goal = null
+      put(max())
+    }
+    settle()
+  }
+
+  /** Thêm, bớt hàng: mở hội thoại, giữ chỗ khi tin cũ chen lên trên, đưa lượt mới lên gần đỉnh. */
+  function changed() {
+    if (!view || !list) return
+    const before = new Set(rows)
+    rows = Array.from(list.children) as HTMLElement[]
+    const last = rows.findLastIndex((row) => before.has(row))
+    if (!opened || last < 0) {
+      opened = false
+      open()
+      return
+    }
+    if (goal && typeof goal.to !== "string" && !isRow(goal.to)) goal = null
+    const mark = places.find(({ row }) => isRow(row))
+    const from = mark ? rows.indexOf(mark.row) : last
+    const isNew = (row: HTMLElement) => !before.has(row)
+    // Một lượt mới ở dưới chỗ đang đọc. Nhiều lượt cùng lúc là tải thêm một trang tin, không phải vừa gửi.
+    const turns = rows.slice(from).filter((row) => isNew(row) && isTurn(row))
+    if (turns.length === 1) arrive(turns[0])
+    else keep()
+    if (rows.slice(0, from).some(isNew)) hush()
+    settle()
+  }
+
+  function arrive(row: HTMLElement) {
+    following = false
+    turn = row
+    const next: Goal = {
+      to: row,
+      align: "turn",
+      behavior: smooth(),
+      state: "waiting",
+    }
+    goal = next
+    requestAnimationFrame(() =>
+      requestAnimationFrame(() => {
+        if (goal !== next) return
+        next.state = "moving"
+        expire()
+        update()
+      })
+    )
+  }
+
+  /** Tin cũ vừa tải thêm không phải tin mới: trình đọc màn hình không đọc lên. */
+  function hush() {
+    const el = list!
+    const live = el.getAttribute("aria-live")
+    if (live === "off") return
+    el.setAttribute("aria-live", "off")
+    window.setTimeout(() => {
+      if (live === null) el.removeAttribute("aria-live")
+      else el.setAttribute("aria-live", live)
+    }, 500)
+  }
+
+  /** Bôi đen chữ là đang đọc kỹ chỗ đó: thôi đi theo, cho tới khi về cuối lại. */
+  function selected() {
+    const selection = document.getSelection()
+    if (
+      !selection?.isCollapsed &&
+      view?.contains(selection?.anchorNode ?? null)
+    )
+      following = false
+  }
+
+  function connect() {
+    disconnect()
+    disconnect = () => {}
+    if (!view || !list) return
+    // Trước khi trang chạy, khung xếp ngược (flex-col-reverse) để mở sẵn ở tin cuối: vị trí cuộn là số âm tính từ đáy.
+    const up = -view.scrollTop
+    view.removeAttribute("data-opening")
+    const resize = new ResizeObserver(update)
+    resize.observe(view)
+    resize.observe(list)
+    mutation = new MutationObserver(changed)
+    mutation.observe(list, { childList: true })
+    document.addEventListener("selectionchange", selected)
+    disconnect = () => {
+      resize.disconnect()
+      mutation?.disconnect()
+      document.removeEventListener("selectionchange", selected)
+    }
+    if (opened) changed()
+    else {
+      rows = Array.from(list.children) as HTMLElement[]
+      open(up)
+    }
+  }
+
+  /** Hàng vừa thêm trong cùng một lệnh (flushSync rồi cuộn): nhận trước, rồi mới cuộn theo lệnh. */
+  function flush() {
+    if (mutation?.takeRecords().length) changed()
+  }
+
+  return {
+    edges,
+    reading,
+    /** Khung do máy chủ gửi: end mở sẵn ở tin cuối; row thì chờ trang chạy mới biết chỗ. */
+    opening:
+      settings.initialScroll === "start"
+        ? undefined
+        : settings.initialScroll === "end"
+          ? "end"
+          : "row",
+    set(next: Settings) {
+      settings = next
+    },
+    setView(el: HTMLElement, room: HTMLElement) {
+      view = el
+      spacer = room
+      connect()
+      return () => {
+        view = null
+        spacer = null
+        connect()
+      }
+    },
+    setList(el: HTMLElement) {
+      list = el
+      connect()
+      return () => {
+        list = null
+        connect()
+      }
+    },
+    /** Người đọc lăn chuột, chạm, bấm phím giữa lúc đang cuộn tới một nơi thì dừng ngay: Chrome cứ chạy nốt cú cuộn êm. */
+    release() {
+      if (!view || !goal || goal.state === "held") return
+      goal = null
+      put(view.scrollTop)
+      following = atBottom()
+      measure()
+    },
+    scrolled() {
+      if (!view) return
+      const top = view.scrollTop
+      if (goal && goal.state !== "held") lastTop = top
+      else if (Math.abs(top - lastTop) > 1) {
+        goal = null
+        // Tới cuối là đi theo tin mới, cuộn lên là thôi; lăn chuột, vuốt, phím, kéo thanh cuộn, tìm trong trang đều như nhau.
+        // Chữ chạy nhanh thì lúc nhận sự kiện đáy đã xuống thêm một dòng: so với đáy của lần đo trước.
+        const end = Math.min(bottom, max())
+        following = top >= end - EDGE || (following && top > lastTop)
+        lastTop = top
+      }
+      measure()
+    },
+    /** Thả chuột: nội dung dài ra trong lúc giữ thì đi theo tiếp. */
+    lifted() {
+      requestAnimationFrame(settle)
+    },
+    scrollToEnd(behavior?: ScrollBehavior) {
+      flush()
+      if (view) go("end", { behavior })
+    },
+    scrollToStart(behavior?: ScrollBehavior) {
+      flush()
+      if (view) go("start", { behavior })
+    },
+    scrollToItem(
+      messageId: string,
+      options?: ScrollBehavior | ScrollToItemOptions
+    ) {
+      flush()
+      const row = rowOf(messageId)
+      if (!view || !row) return false
+      go(row, typeof options === "string" ? { behavior: options } : options)
+      return true
+    },
+    subscribeReading(listener: () => void) {
+      const stop = reading.subscribe(listener)
+      measure()
+      return stop
+    },
+    focus() {
+      view?.focus({ preventScroll: true })
+    },
+  }
+}
+
+type Scroller = ReturnType<typeof createScroller>
+
+const ScrollerCtx = React.createContext<Scroller | null>(null)
+
+function useScroller(part: string) {
+  const scroller = React.useContext(ScrollerCtx)
+  if (!scroller)
     throw new Error(`${part} must be used inside <MessageScrollerProvider>.`)
-  return v
+  return scroller
 }
 
-/** Báo phần tử cho provider, đồng thời trả ref cho nơi dùng. */
-function useElement(
-  set: (el: HTMLDivElement | null) => void,
-  ref: React.Ref<HTMLDivElement> | undefined
-) {
-  const own = React.useRef<HTMLDivElement>(null)
-  React.useImperativeHandle(ref, () => own.current!, [])
-  React.useLayoutEffect(() => {
-    set(own.current)
-    return () => set(null)
-  }, [set])
-  return own
-}
+const useEdges = ({ edges }: Scroller) =>
+  React.useSyncExternalStore(edges.subscribe, edges.get, () => EDGES)
 
 type MessageScrollerProviderProps = {
-  /** Vị trí khi mở: end (tin mới nhất, mặc định) · start. */
-  initialScroll?: "end" | "start"
+  /**
+   * Vị trí khi mở: end (tin mới nhất, mặc định) · start (đầu hội thoại) · last-anchor (lượt cuối, đọc câu trả lời từ đầu) ·
+   * { messageId } (một tin: liên kết tới tin, tin chưa đọc đầu tiên).
+   */
+  initialScroll?: "end" | "start" | "last-anchor" | { messageId: string }
   /** Đi theo nội dung dài ra khi người đọc đang ở mép cuối. Mặc định true. */
   autoScroll?: boolean
   /** Số px của hàng trước còn thấy phía trên hàng neo mới. Mặc định 64. */
@@ -87,202 +584,22 @@ type MessageScrollerProviderProps = {
 function MessageScrollerProvider({
   initialScroll = "end",
   autoScroll = true,
-  scrollPreviousItemPeek = 64,
+  scrollPreviousItemPeek: peek = 64,
   children,
 }: MessageScrollerProviderProps) {
-  const [viewportEl, setViewport] = React.useState<HTMLDivElement | null>(null)
-  const [contentEl, setContent] = React.useState<HTMLDivElement | null>(null)
-  const viewportRef = React.useRef<HTMLDivElement | null>(null)
-  const contentRef = React.useRef<HTMLDivElement | null>(null)
-  React.useLayoutEffect(() => {
-    viewportRef.current = viewportEl
-    contentRef.current = contentEl
-  }, [viewportEl, contentEl])
-  const following = React.useRef(initialScroll === "end")
-  const anchor = React.useRef<HTMLElement | null>(null)
-  // Hàng đang cuộn tới (null: tới nơi rồi, hoặc người đọc đã tự cuộn). Hàng chưa từng hiện chỉ có chiều cao tạm
-  // (content-visibility) nên đích còn đổi trên đường đi; ready là lúc bắt đầu cuộn được.
-  const aim = React.useRef<{
-    el: HTMLElement
-    behavior: ScrollBehavior
-    ready: boolean
-  } | null>(null)
-  const mounted = React.useRef(false)
-  const [atEnd, setAtEnd] = React.useState(true)
-  const [atStart, setAtStart] = React.useState(true)
-  const [slack, setSlack] = React.useState(0)
-
-  const topOf = React.useCallback(
-    (el: HTMLElement) => Math.max(0, el.offsetTop - scrollPreviousItemPeek),
-    [scrollPreviousItemPeek]
+  const [scroller] = React.useState(() =>
+    createScroller({ initialScroll, autoScroll, peek })
   )
-
-  const measure = React.useCallback(() => {
-    const vp = viewportRef.current
-    if (!vp) return
-    const end = () => vp.scrollHeight - vp.clientHeight
-    const target = aim.current
-    // Hàng sát cuối không lên gần đỉnh được: cuộn hết cỡ là tới nơi.
-    const there = () =>
-      !target ||
-      (target.ready &&
-        Math.abs(vp.scrollTop - Math.min(topOf(target.el), end())) <= EDGE)
-    setAtStart(vp.scrollTop <= EDGE)
-    // Đang cuộn tới một hàng thì chờ tới nơi, để nút về cuối không nháy.
-    if (!there()) return
-    setAtEnd(end() - vp.scrollTop <= EDGE)
-    if (!target) return
-    // Hàng vừa lộ ra còn có thể đổi chiều cao: đứng yên một nhịp mới thôi nhắm.
-    window.setTimeout(() => {
-      if (aim.current === target && there()) aim.current = null
-    }, 100)
-  }, [topOf])
-
-  /** Đi theo nội dung hoặc cuộn tiếp tới hàng đang nhắm, rồi đo lại hai mép. */
-  const sync = React.useCallback(() => {
-    const vp = viewportRef.current
-    if (!vp) return
-    if (autoScroll && following.current) vp.scrollTop = vp.scrollHeight
-    if (aim.current?.ready) {
-      const { el, behavior } = aim.current
-      vp.scrollTo({ top: topOf(el), behavior })
-    }
-    measure()
-  }, [autoScroll, measure, topOf])
-
-  // Khoảng đệm dưới cùng: đủ để hàng neo lên được gần đỉnh; nội dung dài ra thì co lại. Đo từ hàng neo tới khoảng đệm, không
-  // lấy scrollHeight vì hội thoại ngắn vẫn cao bằng khung.
-  const computeSlack = React.useCallback(() => {
-    const vp = viewportRef.current
-    const content = contentRef.current
-    const el = anchor.current
-    if (!vp || !content || !el?.isConnected) return 0
-    const spacer = content.lastElementChild as HTMLElement
-    const below =
-      spacer.offsetTop -
-      el.offsetTop +
-      parseFloat(getComputedStyle(content).paddingBottom)
-    return Math.max(
-      0,
-      Math.round(vp.clientHeight - below - scrollPreviousItemPeek)
-    )
-  }, [scrollPreviousItemPeek])
-
-  const update = React.useCallback(() => {
-    const spacer = contentRef.current?.lastElementChild as HTMLElement | null
-    if (!spacer) return
-    const next = computeSlack()
-    // Khoảng đệm sắp đổi thì đợi vẽ xong (effect dưới đây), cuộn trước là lệch một dòng rồi giật lại.
-    if (next === spacer.offsetHeight) sync()
-    else setSlack(next)
-  }, [computeSlack, sync])
-
-  React.useLayoutEffect(sync, [slack, sync])
-
-  const scrollToEnd = React.useCallback(
-    (behavior: ScrollBehavior = smooth()) => {
-      const vp = viewportRef.current
-      if (!vp) return
-      following.current = true
-      aim.current = null
-      vp.scrollTo({ top: vp.scrollHeight, behavior })
-    },
-    []
-  )
-
-  const scrollToStart = React.useCallback(
-    (behavior: ScrollBehavior = smooth()) => {
-      following.current = false
-      aim.current = null
-      viewportRef.current?.scrollTo({ top: 0, behavior })
-    },
-    []
-  )
-
-  const scrollToItem = React.useCallback(
-    (messageId: string, behavior: ScrollBehavior = smooth()) => {
-      const el = viewportRef.current?.querySelector<HTMLElement>(
-        `[data-message-id="${CSS.escape(messageId)}"]`
-      )
-      if (!el) return
-      following.current = false
-      aim.current = { el, behavior, ready: true }
-      sync()
-    },
-    [sync]
-  )
-
-  const registerAnchor = React.useCallback(
-    (el: HTMLElement) => {
-      // Hàng neo có sẵn lúc mở không kéo màn hình: chỉ neo hàng thêm sau.
-      if (!mounted.current) return
-      anchor.current = el
-      following.current = false
-      aim.current = { el, behavior: smooth(), ready: false }
-      // Qua khung hình đầu thì hàng mới có chiều cao thật.
-      requestAnimationFrame(() =>
-        requestAnimationFrame(() => {
-          if (aim.current?.el !== el) return
-          aim.current.ready = true
-          update()
-        })
-      )
-    },
-    [update]
-  )
-
-  const release = React.useCallback(() => {
-    const vp = viewportRef.current
-    if (!vp) return
-    aim.current = null
-    following.current = vp.scrollHeight - vp.scrollTop - vp.clientHeight <= EDGE
-  }, [])
-
-  // Lần đầu có vùng cuộn: đặt vị trí mở (một lần).
-  React.useLayoutEffect(() => {
-    const vp = viewportRef.current
-    if (!vp || mounted.current) return
-    vp.scrollTop = initialScroll === "end" ? vp.scrollHeight : 0
-    measure()
-    mounted.current = true
-    // Chỉ chạy lúc mở.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [viewportEl])
-
-  React.useEffect(() => {
-    if (!contentEl || !viewportEl) return
-    const ro = new ResizeObserver(() => update())
-    ro.observe(contentEl)
-    ro.observe(viewportEl)
-    return () => ro.disconnect()
-  }, [update, contentEl, viewportEl])
-
-  const state = React.useMemo(
-    () => ({ atEnd, atStart, slack }),
-    [atEnd, atStart, slack]
-  )
-  const elements = React.useMemo(() => ({ setViewport, setContent }), [])
-  const api = React.useMemo(
-    () => ({
-      registerAnchor,
-      scrollToEnd,
-      scrollToStart,
-      scrollToItem,
-      measure,
-      release,
-    }),
-    [registerAnchor, scrollToEnd, scrollToStart, scrollToItem, measure, release]
-  )
+  React.useLayoutEffect(() => scroller.set({ initialScroll, autoScroll, peek }))
   return (
-    <ElementCtx.Provider value={elements}>
-      <ApiCtx.Provider value={api}>
-        <StateCtx.Provider value={state}>{children}</StateCtx.Provider>
-      </ApiCtx.Provider>
-    </ElementCtx.Provider>
+    <ScrollerCtx.Provider value={scroller}>{children}</ScrollerCtx.Provider>
   )
 }
 
-/** Khung có kiểu: lấp đầy cha (đặt trong vùng có chiều cao), chứa Viewport và nút cuộn. */
+/**
+ * Khung có kiểu: lấp đầy cha (đặt trong vùng có chiều cao), chứa Viewport và nút cuộn. Cha bo góc mà khung nằm sát góc thì
+ * thêm rounded-[inherit] (hoặc góc tương ứng), không thì vòng focus bị cắt ở góc.
+ */
 function MessageScroller({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
@@ -301,74 +618,88 @@ type MessageScrollerViewportProps = React.ComponentProps<"div"> & {
   "aria-label"?: string
 }
 
-/** Vùng cuộn: nhận focus để cuộn bằng phím; cuộn lên, chọn chữ, bấm phím thì thôi đi theo tin mới. */
+/** Vùng cuộn: nhận focus để cuộn bằng phím; cuộn lên hay bôi đen chữ thì thôi đi theo tin mới. */
 function MessageScrollerViewport({
   ref,
   className,
   onScroll,
   onWheel,
-  onTouchMove,
   onKeyDown,
   onPointerDown,
+  onPointerUp,
   "aria-label": ariaLabel,
+  children,
   ...props
 }: MessageScrollerViewportProps) {
   const labels = useLabels("message-scroller", LABELS)
-  const { setViewport } = useRequired(ElementCtx, "MessageScrollerViewport")
-  const { atEnd } = useRequired(StateCtx, "MessageScrollerViewport")
-  const api = useRequired(ApiCtx, "MessageScrollerViewport")
-  const own = useElement(setViewport, ref)
-  const userIntent = () => requestAnimationFrame(() => api.release())
+  const scroller = useScroller("MessageScrollerViewport")
+  const { atEnd } = useEdges(scroller)
+  const own = React.useRef<HTMLDivElement>(null)
+  const spacer = React.useRef<HTMLDivElement>(null)
+  React.useImperativeHandle(ref, () => own.current!, [])
+  React.useLayoutEffect(
+    () => scroller.setView(own.current!, spacer.current!),
+    [scroller]
+  )
   return (
     <div
       ref={own}
       data-slot="message-scroller-viewport"
+      data-opening={scroller.opening}
       role="region"
       aria-label={ariaLabel ?? labels.viewport}
       tabIndex={0}
       className={cn(
-        "size-full min-h-0 min-w-0 [scrollbar-gutter:stable] overflow-y-auto overscroll-contain rounded-[inherit] outline-none",
-        // Vòng focus vẽ phía trong, đè lên tin: khung ngoài cắt phần tràn ra.
+        "relative isolate size-full min-h-0 min-w-0 [scrollbar-gutter:stable] overflow-y-auto overscroll-contain rounded-[inherit] outline-none",
+        // Vòng focus vẽ phía trong vì khung ngoài cắt phần tràn ra. Danh sách tin nằm lớp dưới (-z-1) nên không che vòng này.
         "focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--color-focus-ring) focus-visible:outline-solid",
         // Đang ở cuối thì component tự giữ vị trí; để trình duyệt giữ thêm thì mỗi dòng mới giật một khung hình.
         atEnd && "[overflow-anchor:none]",
+        // HTML của máy chủ: xếp ngược thì trình duyệt tự mở ở đáy, không phải chờ JavaScript rồi mới nhảy xuống.
+        "data-[opening=end]:flex data-[opening=end]:flex-col-reverse",
+        // Mở ở một tin giữa chừng thì phải chờ trang chạy mới biết chỗ: ẩn tới lúc đó, chờ lâu quá 3 giây thì vẫn hiện.
+        // transition-none: bỏ data-opening đi là hiện ngay, trình duyệt không chạy nốt 3 giây.
+        "transition-none data-[opening=row]:transition-[visibility] data-[opening=row]:delay-[3s] data-[opening=row]:duration-0 [@media(scripting:enabled)]:data-[opening=row]:starting:invisible",
         className
       )}
       onScroll={(e) => {
-        api.measure()
+        scroller.scrolled()
         onScroll?.(e)
       }}
       onWheel={(e) => {
-        userIntent()
+        scroller.release()
         onWheel?.(e)
       }}
-      onTouchMove={(e) => {
-        userIntent()
-        onTouchMove?.(e)
-      }}
       onKeyDown={(e) => {
-        userIntent()
+        scroller.release()
         onKeyDown?.(e)
       }}
       onPointerDown={(e) => {
-        userIntent()
+        scroller.release()
         onPointerDown?.(e)
       }}
+      onPointerUp={(e) => {
+        scroller.lifted()
+        onPointerUp?.(e)
+      }}
       {...props}
-    />
+    >
+      {children}
+      <div ref={spacer} aria-hidden data-slot="message-scroller-slack" />
+    </div>
   )
 }
 
-/** Danh sách hàng (role="log": trình đọc màn hình đọc hàng mới thêm, lịch sự). Khoảng đệm cuối để neo hàng mới. */
+/** Danh sách hàng (role="log": trình đọc màn hình đọc hàng mới thêm, lịch sự). */
 function MessageScrollerContent({
   ref,
   className,
-  children,
   ...props
 }: React.ComponentProps<"div">) {
-  const { setContent } = useRequired(ElementCtx, "MessageScrollerContent")
-  const { slack } = useRequired(StateCtx, "MessageScrollerContent")
-  const own = useElement(setContent, ref)
+  const scroller = useScroller("MessageScrollerContent")
+  const own = React.useRef<HTMLDivElement>(null)
+  React.useImperativeHandle(ref, () => own.current!, [])
+  React.useLayoutEffect(() => scroller.setList(own.current!), [scroller])
   return (
     <div
       ref={own}
@@ -376,22 +707,19 @@ function MessageScrollerContent({
       role="log"
       aria-live="polite"
       aria-relevant="additions"
-      className={cn("flex h-max min-h-full flex-col gap-5xl", className)}
+      className={cn(
+        "relative -z-1 flex h-max min-h-full shrink-0 flex-col gap-5xl",
+        // Trước khi trang chạy, khung là flex: danh sách canh giữa bằng mx-auto vẫn rộng như lúc sau.
+        "in-data-[opening=end]:w-full",
+        className
+      )}
       {...props}
-    >
-      {children}
-      <div
-        aria-hidden
-        data-slot="message-scroller-slack"
-        className="shrink-0"
-        style={{ height: slack }}
-      />
-    </div>
+    />
   )
 }
 
 type MessageScrollerItemProps = React.ComponentProps<"div"> & {
-  /** Mã của hàng, để useMessageScroller().scrollToItem nhảy tới. */
+  /** Mã của hàng, không đổi giữa các lần vẽ: để scrollToItem nhảy tới, để biết hàng nào đang hiện và giữ chỗ khi tải tin cũ. */
   messageId?: string
   /** Hàng mở đầu một lượt (thường tin của người dùng): khi thêm mới thì đưa lên gần đỉnh. */
   scrollAnchor?: boolean
@@ -399,28 +727,21 @@ type MessageScrollerItemProps = React.ComponentProps<"div"> & {
 
 /** Một hàng của hội thoại (tin nhắn, Marker, dòng đang soạn). Bọc mọi con trực tiếp của Content. */
 function MessageScrollerItem({
-  ref,
   className,
   messageId,
   scrollAnchor = false,
   ...props
 }: MessageScrollerItemProps) {
-  const api = useRequired(ApiCtx, "MessageScrollerItem")
-  const own = React.useRef<HTMLDivElement>(null)
-  React.useImperativeHandle(ref, () => own.current!, [])
-  React.useLayoutEffect(() => {
-    if (scrollAnchor && own.current) api.registerAnchor(own.current)
-    // Chỉ khi hàng mới gắn vào.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
   return (
     <div
-      ref={own}
       data-slot="message-scroller-item"
       data-message-id={messageId}
       data-scroll-anchor={scrollAnchor || undefined}
       className={cn(
-        "min-w-0 shrink-0 [contain-intrinsic-size:auto_10rem] [content-visibility:auto]",
+        "min-w-0 shrink-0 [overflow-clip-margin:1rem]",
+        // Hàng ở xa không phải vẽ. Cách này cắt phần tràn ra ngoài hàng (vòng focus, bóng), overflow-clip-margin chừa lại
+        // 16 px. Safari chưa có overflow-clip-margin nên vẽ đủ mọi hàng.
+        "supports-[overflow-clip-margin:1rem]:[contain-intrinsic-size:auto_10rem] supports-[overflow-clip-margin:1rem]:[content-visibility:auto]",
         className
       )}
       {...props}
@@ -431,67 +752,108 @@ function MessageScrollerItem({
 type MessageScrollerButtonProps = {
   /** end (về tin mới nhất, mặc định) · start (về đầu). */
   direction?: "end" | "start"
-  /** Tên đọc. Mặc định "Scroll to end" hoặc "Scroll to start". */
+  /** Chữ trên nút, ví dụ "3 tin mới": nút tròn thành nút có icon và chữ. */
+  children?: React.ReactNode
+  /** Tên đọc của nút tròn. Mặc định "Scroll to end" hoặc "Scroll to start". */
   accessibleLabel?: string
   className?: string
 }
 
-/** Nút tròn nổi giữa đáy (hoặc đỉnh): hiện khi còn nội dung theo hướng đó, bấm thì cuộn tới và đi theo tin mới. */
+/** Nút nổi giữa đáy (hoặc đỉnh): hiện khi còn nội dung theo hướng đó, bấm thì cuộn tới và đi theo tin mới. */
 function MessageScrollerButton({
   direction = "end",
+  children,
   accessibleLabel,
   className,
 }: MessageScrollerButtonProps) {
   const labels = useLabels("message-scroller", LABELS)
-  const { atEnd, atStart } = useRequired(StateCtx, "MessageScrollerButton")
-  const api = useRequired(ApiCtx, "MessageScrollerButton")
+  const scroller = useScroller("MessageScrollerButton")
+  const { atEnd, atStart, heading } = useEdges(scroller)
   const active = direction === "end" ? !atEnd : !atStart
+  // Bấm rồi thì trên đường cuộn đã thấy hết tin mới, nơi dùng bỏ chữ đi: giữ chữ cũ cho tới khi nút mờ hẳn, không co lại
+  // giữa chừng.
+  const frozen = !active || heading === direction
+  const [text, setText] = React.useState(children)
+  if (!frozen && text !== children) setText(children)
+  const label = frozen ? text : children
+  const own = React.useRef<HTMLButtonElement>(null)
+  const focused = React.useRef(false)
+  const labelled = Boolean(label)
+  // Có chữ hay không là hai nút khác nhau: focus theo sang nút mới. Nút ẩn đi thì focus về vùng cuộn.
+  React.useLayoutEffect(() => {
+    if (!focused.current) return
+    if (active) own.current?.focus({ preventScroll: true })
+    else scroller.focus()
+  }, [active, labelled, scroller])
+  const icon = (
+    <ArrowDownIcon
+      className={direction === "start" ? "rotate-180" : undefined}
+    />
+  )
+  const shared = {
+    ref: own,
+    size: "sm",
+    hierarchy: "secondary",
+    "data-slot": "message-scroller-button",
+    "data-direction": direction,
+    "data-active": active,
+    tabIndex: active ? undefined : -1,
+    "aria-hidden": active ? undefined : true,
+    onFocus: () => {
+      focused.current = true
+    },
+    onBlur: () => {
+      focused.current = false
+    },
+    onClick: () =>
+      direction === "end" ? scroller.scrollToEnd() : scroller.scrollToStart(),
+    className: cn(
+      "absolute left-1/2 z-10 -translate-x-1/2 rounded-full shadow-md transition-[translate,scale,opacity] duration-200 motion-reduce:transition-none",
+      direction === "end" ? "bottom-2xl" : "top-2xl",
+      active
+        ? "translate-y-0 scale-100 opacity-100"
+        : cn(
+            "pointer-events-none scale-95 opacity-0",
+            direction === "end" ? "translate-y-full" : "-translate-y-full"
+          ),
+      className
+    ),
+  } as const
+  if (labelled)
+    return (
+      <Button {...shared} iconLeading={icon} aria-label={accessibleLabel}>
+        {label}
+      </Button>
+    )
   return (
     <IconButton
-      size="sm"
-      hierarchy="secondary"
-      icon={
-        <ArrowDownIcon
-          className={direction === "start" ? "rotate-180" : undefined}
-        />
-      }
+      {...shared}
+      icon={icon}
       accessibleLabel={
         accessibleLabel ?? (direction === "end" ? labels.toEnd : labels.toStart)
       }
-      data-slot="message-scroller-button"
-      data-direction={direction}
-      data-active={active}
-      tabIndex={active ? undefined : -1}
-      aria-hidden={active ? undefined : true}
-      onClick={() =>
-        direction === "end" ? api.scrollToEnd() : api.scrollToStart()
-      }
-      className={cn(
-        "absolute left-1/2 z-10 -translate-x-1/2 rounded-full shadow-md transition-[translate,scale,opacity] duration-200 motion-reduce:transition-none",
-        direction === "end" ? "bottom-2xl" : "top-2xl",
-        active
-          ? "translate-y-0 scale-100 opacity-100"
-          : cn(
-              "pointer-events-none scale-95 opacity-0",
-              direction === "end" ? "translate-y-full" : "-translate-y-full"
-            ),
-        className
-      )}
     />
   )
 }
 
-/** Điều khiển cuộn từ ngoài: scrollToEnd, scrollToStart, scrollToItem(messageId); atEnd, atStart. */
+/** Điều khiển cuộn từ ngoài: scrollToEnd, scrollToStart, scrollToItem(messageId, { align, behavior }); atEnd, atStart. */
 function useMessageScroller() {
-  const { atEnd, atStart } = useRequired(StateCtx, "useMessageScroller")
-  const api = useRequired(ApiCtx, "useMessageScroller")
-  return {
-    scrollToEnd: api.scrollToEnd,
-    scrollToStart: api.scrollToStart,
-    scrollToItem: api.scrollToItem,
-    atEnd,
-    atStart,
-  }
+  const scroller = useScroller("useMessageScroller")
+  const { atEnd, atStart } = useEdges(scroller)
+  const { scrollToEnd, scrollToStart, scrollToItem } = scroller
+  return { scrollToEnd, scrollToStart, scrollToItem, atEnd, atStart }
+}
+
+/** Người đọc đang ở đâu: lượt đang đọc và các hàng đang thấy. Chỉ vẽ lại nơi dùng, và chỉ khi kết quả đổi. */
+function useMessageScrollerVisibility(): MessageScrollerVisibility {
+  const { reading, subscribeReading } = useScroller(
+    "useMessageScrollerVisibility"
+  )
+  return React.useSyncExternalStore(
+    subscribeReading,
+    reading.get,
+    () => NOWHERE
+  )
 }
 
 export {
@@ -502,9 +864,11 @@ export {
   MessageScrollerItem,
   MessageScrollerButton,
   useMessageScroller,
+  useMessageScrollerVisibility,
 }
 export type {
   MessageScrollerProviderProps,
   MessageScrollerItemProps,
   MessageScrollerButtonProps,
+  MessageScrollerVisibility,
 }

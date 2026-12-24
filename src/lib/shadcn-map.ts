@@ -1892,21 +1892,38 @@ export const MESSAGE_SCROLLER_SHADCN_MAP: readonly ShadcnMapRow[] = [
   [
     "<MessageScrollerProvider autoScroll>",
     "<MessageScrollerProvider autoScroll>",
-    "Giống; autoScroll mặc định true",
+    "Giống; mặc định bật, shadcn mặc định tắt",
+  ],
+  [
+    'defaultScrollPosition="end | start | last-anchor"',
+    "initialScroll",
+    "Cùng ba giá trị, thêm { messageId }",
   ],
   ["scrollPreviousItemPeek", "scrollPreviousItemPeek", "Giống, mặc định 64"],
+  ["preserveScrollOnPrepend", "(luôn bật)", "Không cần messageId"],
+  ["scrollEdgeThreshold · scrollMargin", "(không có)", "Mép tính trong 2 px"],
   ["<MessageScrollerItem scrollAnchor messageId>", "Giống", "Giống"],
   [
     '<MessageScrollerButton direction="end">',
     "Giống",
-    "Icon button secondary tròn",
+    "Icon button secondary tròn; children là chữ trên nút",
   ],
   [
-    "useMessageScroller()",
-    "useMessageScroller()",
-    "scrollToEnd, scrollToStart, scrollToItem, atEnd, atStart",
+    "scrollToMessage(id, { align })",
+    "scrollToItem(id, { align })",
+    "align start, center; trả về có tìm thấy hay không",
   ],
-  ["useMessageScrollerVisibility", "(chưa có)", "Chưa làm theo dõi tin đã xem"],
+  ["scrollToEnd, scrollToStart", "Giống", "Giống"],
+  [
+    "useMessageScrollerScrollable()",
+    "atStart, atEnd của useMessageScroller()",
+    "Cùng thông tin",
+  ],
+  [
+    "useMessageScrollerVisibility()",
+    "Giống",
+    "currentAnchorId, visibleMessageIds",
+  ],
 ]
 
 export const EVENT_CALENDAR_SHADCN_MAP: readonly ShadcnMapRow[] = [
