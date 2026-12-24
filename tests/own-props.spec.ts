@@ -369,7 +369,7 @@ test("own props: ref của ô trong form trỏ tới chỗ nhận focus", async 
   expect(await held(page, "date-range", "aria-label")).toBe("Start date")
   // Ô chọn ngày nằm trong Suspense nên React gắn sau phần còn lại của trang.
   await expect.poll(() => focused("date-picker")).toBe("date-picker-trigger")
-  expect(await focused("time-picker")).toBe("time-picker")
+  expect(await focused("time-picker")).toBe("combobox")
   expect(await focused("color-input")).toBe("input-group-control")
   expect(await focused("color-popover")).toBe("color-picker-popover-trigger")
   expect(await focused("inline-color")).toBe("inline-field-color")

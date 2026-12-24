@@ -41,6 +41,42 @@ const FieldContext = React.createContext<FieldCtx>({
   setErrorCount: () => {},
 })
 
+// Bấm ra ngoài khi đang gõ: ô mất focus ngay lúc nhấn chuột, câu lỗi hiện ra (hoặc mất đi) trước lúc nhả, đẩy nút bên dưới đi chỗ
+// khác và cú bấm trượt khỏi nút, phải bấm lại lần nữa. Nên trường giữ nguyên chiều cao tới khi nhả chuột, phần tràn thì cắt đi.
+const HELD = "data-held:*:shrink-0 data-held:[clip-path:inset(-8px_-8px_0)]"
+
+function holdHeight({ button, target }: MouseEvent) {
+  const field = document.activeElement?.closest<HTMLElement>("[data-slot=field]")
+  if (!field || button !== 0 || field.contains(target as Node)) return
+  const { height } = field.style
+  field.style.height = getComputedStyle(field).height
+  field.dataset.held = ""
+  const press = new AbortController()
+  const release = () => {
+    press.abort()
+    // Đợi sự kiện click của chính cú bấm này xong.
+    setTimeout(() => {
+      field.style.height = height
+      delete field.dataset.held
+    })
+  }
+  for (const type of ["mouseup", "dragend", "contextmenu"])
+    document.addEventListener(type, release, { capture: true, signal: press.signal })
+  // Có lúc trang không biết đã nhả chuột (danh sách của hệ điều hành đang mở): không giữ mãi.
+  const timer = setTimeout(release, 1000)
+  press.signal.addEventListener("abort", () => clearTimeout(timer))
+}
+
+let fields = 0
+
+/** Cả trang chỉ cần một chỗ nghe cú bấm, dù có bao nhiêu trường. */
+function watchPresses() {
+  if (++fields === 1) document.addEventListener("mousedown", holdHeight, true)
+  return () => {
+    if (--fields === 0) document.removeEventListener("mousedown", holdHeight, true)
+  }
+}
+
 const fieldVariants = cva("group/field flex w-full gap-sm data-disabled:cursor-not-allowed", {
   variants: {
     orientation: {
@@ -78,13 +114,14 @@ type FieldProps = Omit<FieldPrimitive.Root.Props, "className"> & {
 function Field({ className, orientation = "vertical", size = "md", invalid, ...props }: FieldProps) {
   const [errorCount, setErrorCount] = React.useState(0)
   const ctx = React.useMemo(() => ({ inRoot: true, invalid, size, errorCount, setErrorCount }), [invalid, size, errorCount])
+  React.useEffect(watchPresses, [])
   return (
     <FieldContext.Provider value={ctx}>
       <FieldPrimitive.Root
         data-slot="field"
         data-orientation={orientation}
         invalid={invalid}
-        className={cn(fieldVariants({ orientation }), className)}
+        className={cn(fieldVariants({ orientation }), HELD, className)}
         {...props}
       />
     </FieldContext.Provider>

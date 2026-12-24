@@ -4050,6 +4050,12 @@ export const DOC_SECTIONS: readonly DocSection[] = [
   {
     "page": "Date input",
     "href": "/docs/components/date-input",
+    "id": "time",
+    "title": "Kèm giờ, nút trợ giúp"
+  },
+  {
+    "page": "Date input",
+    "href": "/docs/components/date-input",
     "id": "sizes",
     "title": "Cỡ"
   },

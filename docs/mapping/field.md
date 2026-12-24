@@ -51,3 +51,7 @@ Trang so Figma và code 2 hàng (không gợi ý, có gợi ý; mỗi hàng inva
 .Hint text (FieldDescription, FieldError) Stable, Claude tự duyệt theo A13. Trang so 5 kiểu × 4 cỡ: https://claude.ai/artifact/3cWYLiDC8TGJQN1e2w89vr
 - Sửa: icon cỡ lg, xl 20 như Figma (trước 16).
 - Giữ: icon warning, success tô màu cùng tông chữ; Figma để xám (FB-84 đề xuất sửa Figma).
+
+## Cú bấm không trượt khỏi nút (24/12/2026)
+
+Claude tự duyệt theo A13. Kiểm tra lúc rời ô (`validationMode="onBlur"`): nhấn chuột vào nút Gửi là ô mất focus, dòng lỗi hiện ra trước lúc nhả chuột và đẩy nút xuống, trình duyệt không tính là đã bấm nút. Field giữ nguyên chiều cao (`data-held`) từ lúc nhấn tới lúc nhả chuột, chỉ khi cú bấm nằm ngoài trường đang focus. Nơi dùng không phải làm gì.

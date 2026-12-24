@@ -910,7 +910,7 @@ export const TIME_PICKER_SHADCN_MAP: readonly ShadcnMapRow[] = [
   [
     "(không có)",
     "Thêm",
-    'TimePicker: ô như Select, menu cột giờ, phút, AM/PM (Base UI Popover); giá trị "HH:mm"',
+    'TimePicker: ô gõ được, cùng hình Select, menu cột giờ, phút, AM/PM (Base UI Popover); giá trị "HH:mm"',
   ],
 ]
 
@@ -1795,6 +1795,11 @@ export const DATE_INPUT_SHADCN_MAP: readonly ShadcnMapRow[] = [
     "Ô chữ MM/DD/YYYY thay ô ngày của trình duyệt: giao diện như Figma",
   ],
   ["(không có)", '<DateInput mode="range" />', "Hai ô từ, đến trong một khung"],
+  [
+    '<Input type="time" /> đặt cạnh ô ngày',
+    "<DateInput showTime />",
+    "Ngày và giờ trong một khung, giá trị là một Date",
+  ],
 ]
 
 export const DIRECTION_SHADCN_MAP: readonly ShadcnMapRow[] = [

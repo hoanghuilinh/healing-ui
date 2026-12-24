@@ -4,6 +4,17 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 24/12/2026
 
+- **Time picker**: gõ giờ thẳng vào ô (930, 9h30, 9:30 pm, 21:30), không bắt buộc mở menu. Menu vẫn mở khi bấm ô, và đi theo chữ đang gõ. Gõ không ra giờ thì có câu lỗi trong `FieldError` và form không gửi. Khi cập nhật, cần để ý:
+  - `onValueChange` có thể nhận `null` (xoá trắng ô, hoặc chữ không phải giờ).
+  - `ref` nay trỏ tới ô gõ (`HTMLInputElement`), trước đây là nút. Test tìm ô bằng vai trò `combobox` thay cho `button`.
+  - `format` mặc định theo ngôn ngữ của `LabelsProvider`: tiếng Anh 12 giờ như cũ, tiếng Việt và tiếng Nhật 24 giờ. Muốn giữ 12 giờ thì đặt `format="12h"`.
+  - Tiếng Nhật, Trung, Hàn ở kiểu 12 giờ viết buổi trước giờ (午後 09:30).
+- **Date input**: thêm `showTime` (ngày kèm giờ trong một ô, giá trị là một `Date`), `children` cho nút trợ giúp cuối ô, `startName` và `endName` cho khoảng ngày, `autoComplete` (ngày sinh: `bday`). Dán hoặc để trình duyệt điền ngày viết kiểu khác ("2026-03-05", "3/5/2026") đều đọc được. Khi cập nhật, cần để ý:
+  - `name` nay gửi ngày dạng "2026-10-08" như `input type="date"`, trước đây gửi chữ đang hiện ("10/08/2026").
+  - Gõ sai thì form không gửi và `FieldError` có sẵn câu nêu cách gõ đúng.
+  - Đặt `value` về `undefined` thì ô trống theo (trước đây ô giữ ngày cũ).
+- **Field**: gõ sai rồi bấm ngay nút Gửi, dòng lỗi vừa hiện không còn đẩy nút đi giữa lúc đang bấm. Trước đây cú bấm trượt ra ngoài, phải bấm lần hai. Có sẵn cho mọi form dùng `validationMode="onBlur"`.
+- **Blocks**: `form-section-01` có câu lỗi cho ngày và giờ gõ sai.
 - **Blocks**: 5 block bảng dữ liệu mới, dựng theo set Table của Figma, mọi thao tác chạy thật và dùng được trên điện thoại:
   - `data-table-01`: thành viên. Tìm, lọc theo điều kiện, sắp xếp, chọn nhiều hàng (giữ Shift để chọn cả khoảng, chọn qua nhiều trang), mời và sửa trong hộp thoại, xoá có hoàn tác, ẩn cột, xuất CSV.
   - `data-table-02`: hoá đơn. Ô chọn sắp xếp, trạng thái, khách hàng và khoảng ngày nằm ngay trên bảng.

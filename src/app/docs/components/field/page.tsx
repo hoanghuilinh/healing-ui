@@ -91,6 +91,7 @@ export default function FieldPage() {
           <li>Khi dòng lỗi hiện, dòng gợi ý được gỡ khỏi trang (như Figma), nên trình đọc chỉ đọc lỗi; cần giữ cả hai thì đặt keepDescription.</li>
           <li>tone warning, success luôn có icon để không chỉ dựa vào màu (WCAG 1.4.1).</li>
           <li>Nhóm lựa chọn dùng FieldSet và FieldLegend: trình đọc màn hình đọc tên nhóm trước từng lựa chọn.</li>
+          <li>Gõ sai rồi bấm ngay nút bên dưới: dòng lỗi vừa hiện không đẩy nút đi trong lúc đang bấm, nên không phải bấm lần hai.</li>
         </>
       }
       comparison={<ComparisonList current="field" items={COMPARE} />}

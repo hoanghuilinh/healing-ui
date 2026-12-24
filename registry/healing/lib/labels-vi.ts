@@ -124,9 +124,15 @@ const LABELS_VI = {
   "date-input": {
     start: "Ngày bắt đầu",
     end: "Ngày kết thúc",
+    time: "Giờ",
+    am: "SA",
+    pm: "CH",
     day: "DD",
     month: "MM",
     year: "YYYY",
+    invalidDate: (format: string) => `Nhập ngày dạng ${format}`,
+    invalidTime: (example: string) => `Nhập giờ dạng ${example}`,
+    endBeforeStart: "Ngày kết thúc phải từ ngày bắt đầu trở đi",
   },
   "date-picker": {
     selectDate: "Chọn ngày",
@@ -419,6 +425,7 @@ const LABELS_VI = {
     am: "SA",
     pm: "CH",
     placeholder: "Chọn giờ",
+    invalid: (example: string) => `Nhập giờ dạng ${example}`,
   },
   "time-slot": { unavailable: "không còn trống" },
   "time-slot-picker": {

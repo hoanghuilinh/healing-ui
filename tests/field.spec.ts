@@ -97,3 +97,43 @@ test("field ngang: nhãn dài xuống dòng thì Checkbox, Radio, Switch vẫn n
     }
   }
 })
+
+test("field: gõ sai rồi bấm ngay nút bên dưới, câu lỗi vừa hiện không làm trượt cú bấm", async ({ page }) => {
+  await page.goto("/review/date-time")
+  await page.waitForLoadState("networkidle")
+  const form = page.getByRole("region", { name: "Native form", exact: true })
+  const start = form.getByRole("textbox", { name: "Start date" })
+  const end = form.getByRole("textbox", { name: "End date" })
+  const book = form.getByRole("button", { name: "Book" })
+  const held = page.locator("[data-slot=field][data-held]")
+  const top = async () => (await book.boundingBox())!.y
+  await form.getByRole("combobox", { name: "Pickup time" }).fill("9:30")
+  await form.getByRole("textbox", { name: "Meeting" }).fill("10/08/2026")
+  await form.getByRole("textbox", { name: "Time" }).fill("9:30")
+  await start.fill("10/14/2026")
+  await end.fill("10/20/2026")
+
+  // Bấm trong chính trường đang gõ: trường vẫn được đổi chiều cao (kéo Textarea cao lên).
+  const inside = (await start.boundingBox())!
+  await page.mouse.move(inside.x + 20, inside.y + 10)
+  await page.mouse.down()
+  await expect(held).toHaveCount(0)
+  await page.mouse.up()
+
+  await end.fill("10/08/2026")
+  const before = await top()
+  const box = (await book.boundingBox())!
+  // Sát mép trên của nút: câu lỗi cao 26 px, đẩy nút xuống là trượt.
+  await page.mouse.move(box.x + box.width / 2, box.y + 6)
+  await page.mouse.down()
+  await expect(held).toHaveCount(1)
+  // Người dùng giữ chuột khoảng 100 ms: câu lỗi đã có trong trang mà nút vẫn đứng yên.
+  await expect(form.locator("[data-slot=field-error]")).toHaveCount(1)
+  expect(await top()).toBe(before)
+  await page.mouse.up()
+  // Form nhận được cú bấm: đưa focus về ô sai.
+  await expect(end).toBeFocused()
+  await expect(held).toHaveCount(0)
+  await expect(form.getByText("End date can't be before the start date")).toBeVisible()
+  expect(await top()).toBeGreaterThan(before)
+})

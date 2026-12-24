@@ -11,9 +11,8 @@ import {
 } from "@/registry/healing/ui/button-group"
 import { ChoiceCard } from "@/registry/healing/ui/choice-card"
 import { DateInput } from "@/registry/healing/ui/date-input"
-import { Field, FieldLabel } from "@/registry/healing/ui/field"
+import { Field, FieldError, FieldLabel } from "@/registry/healing/ui/field"
 import { Input } from "@/registry/healing/ui/input"
-import { Label } from "@/registry/healing/ui/label"
 import { Link } from "@/registry/healing/ui/link"
 import { SectionHeader } from "@/registry/healing/ui/page-header"
 import { RadioGroup, RadioGroupItem } from "@/registry/healing/ui/radio-group"
@@ -49,32 +48,8 @@ const VISIBILITY = [
   },
 ]
 
-function TimeField({
-  label,
-  name,
-  defaultValue,
-}: {
-  label: string
-  name: string
-  defaultValue: string
-}) {
-  const id = React.useId()
-  return (
-    <div className="flex min-w-0 flex-col gap-sm">
-      <Label id={id} htmlFor={`${id}-time`}>
-        {label}
-      </Label>
-      <TimePicker
-        id={`${id}-time`}
-        aria-labelledby={id}
-        name={name}
-        defaultValue={defaultValue}
-      />
-    </div>
-  )
-}
-
-function EventFields() {
+/** onEdit: chọn giờ trong menu không phát sự kiện change của form, nên báo riêng. */
+function EventFields({ onEdit }: { onEdit: () => void }) {
   return (
     <>
       <FormRow
@@ -112,7 +87,7 @@ function EventFields() {
         }
       >
         <div className="grid gap-2xl @2xl:grid-cols-[2fr_1fr_1fr]">
-          <Field>
+          <Field validationMode="onBlur">
             <FieldLabel required>Date</FieldLabel>
             <DateInput
               size="md"
@@ -120,14 +95,28 @@ function EventFields() {
               defaultValue={EVENT.date}
               required
             />
+            <FieldError />
           </Field>
           <div className="grid grid-cols-[repeat(auto-fit,minmax(10rem,1fr))] gap-2xl @2xl:contents">
-            <TimeField
-              label="Starts"
-              name="starts"
-              defaultValue={EVENT.starts}
-            />
-            <TimeField label="Ends" name="ends" defaultValue={EVENT.ends} />
+            <Field validationMode="onBlur">
+              <FieldLabel required>Starts</FieldLabel>
+              <TimePicker
+                name="starts"
+                defaultValue={EVENT.starts}
+                onValueChange={onEdit}
+                required
+              />
+              <FieldError />
+            </Field>
+            <Field validationMode="onBlur">
+              <FieldLabel>Ends</FieldLabel>
+              <TimePicker
+                name="ends"
+                defaultValue={EVENT.ends}
+                onValueChange={onEdit}
+              />
+              <FieldError />
+            </Field>
           </div>
         </div>
       </FormRow>
@@ -162,10 +151,11 @@ function EventFields() {
 export function EventForm() {
   const [version, setVersion] = React.useState(0)
   const [status, setStatus] = React.useState("")
+  const edited = () => setStatus("")
   return (
     <form
       className="@container flex flex-col gap-4xl"
-      onChange={() => setStatus("")}
+      onChange={edited}
       onSubmit={(event) => {
         event.preventDefault()
         setStatus("Changes saved.")
@@ -176,7 +166,7 @@ export function EventForm() {
         title="Edit event"
         description="Guests get an email when the date or time changes."
       />
-      <EventFields key={version} />
+      <EventFields key={version} onEdit={edited} />
       <SectionFooter
         status={status}
         actions={

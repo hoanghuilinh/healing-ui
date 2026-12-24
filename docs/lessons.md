@@ -343,3 +343,14 @@ Kinh nghiệm rút ra khi làm Healing UI (Figma sang code), để phiên sau kh
 - **axe đỏ lúc máy bận có thể là lỗi thật.** Thanh mức dùng của `data-table-03` không có tên trong HTML từ máy chủ, vài trăm mili giây sau hydrate mới có. Component chỉ để xem (Progress, Meter) phải đủ tên ngay từ đầu; thử bằng `javaScriptEnabled: false`.
 - **Figma, thanh tiến độ phải khớp con số bên cạnh**: chiều dài là đệm phải của khung trong, instance hẹp hơn bản gốc thì sai. Đo lại sau khi đặt.
 - **Figma, component lồng nhau có thể mất icon đã thay** (hiện ô caro): dữ liệu không báo, chỉ ảnh mới thấy.
+
+## 24/12/2026: ô ngày, ô giờ
+
+- **Câu lỗi hiện lúc rời ô làm trượt cú bấm.** Nhấn chuột vào nút Gửi là ô mất focus, dòng lỗi mọc ra trước lúc nhả, nút tụt xuống và trình duyệt không tính là bấm. Mắt người chỉ thấy "bấm mà không ăn". Test bấm bằng máy nhanh hơn người vẫn bắt được. Sửa ở Field cho mọi form, không vá từng trang.
+- **Hai ô trong một Field: Base UI chỉ xét ô được gắn sau cùng**, còn nhãn nối với ô đầu. Ô sau phải mang cả lỗi của ô đầu, và chuyển qua lại giữa hai ô thì chưa xét vội.
+- **`setCustomValidity` phải đặt xong trong chính sự kiện blur hoặc change**, vì Field đọc nó ở cùng sự kiện. Đặt trong hiệu ứng là trễ một nhịp.
+- **Giá trị gửi form và chữ đang hiện là hai thứ.** Chữ đổi theo ngôn ngữ (03/05 là tháng 3 hay tháng 5), máy chủ không đọc chắc được: gửi dạng ISO bằng input ẩn.
+- **Nơi dùng xoá `value` về `undefined` là đang điều khiển component**, không phải ngừng điều khiển: phải xoá theo, không quay về giá trị bên trong.
+- **Bấm nhãn gửi thêm một click sang ô, kèm toạ độ của nhãn.** Ô mở menu khi bấm thì so toạ độ với khung để không mở nhầm.
+- **`new Date(26, 0, 1)` là năm 1926**: đọc năm từ chữ gõ xong thì so lại `getFullYear()`.
+- **Phá code để thử test, chỗ nào vẫn xanh thì xem lại test trước.** Kiểm "Dialog còn mở" ngay sau phím Esc luôn đúng, vì Dialog chưa kịp đóng.

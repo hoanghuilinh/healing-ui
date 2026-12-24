@@ -196,9 +196,15 @@ export const COMPONENT_LABELS: Readonly<Record<string, readonly LabelRow[]>> = {
   "date-input": [
     ["start","Start date","Ngày bắt đầu","開始日"],
     ["end","End date","Ngày kết thúc","終了日"],
+    ["time","Time","Giờ","時刻"],
+    ["am","AM","SA","午前"],
+    ["pm","PM","CH","午後"],
     ["day","DD","DD","日"],
     ["month","MM","MM","月"],
     ["year","YYYY","YYYY","年"],
+    ["invalidDate","Enter a date as {format}","Nhập ngày dạng {format}","{format}の形式で入力してください"],
+    ["invalidTime","Enter a time like {example}","Nhập giờ dạng {example}","{example}の形式で入力してください"],
+    ["endBeforeStart","End date can't be before the start date","Ngày kết thúc phải từ ngày bắt đầu trở đi","終了日は開始日以降にしてください"],
   ],
   "date-picker": [
     ["selectDate","Select date","Chọn ngày","日付を選択"],
@@ -520,6 +526,7 @@ export const COMPONENT_LABELS: Readonly<Record<string, readonly LabelRow[]>> = {
     ["am","AM","SA","午前"],
     ["pm","PM","CH","午後"],
     ["placeholder","Select time","Chọn giờ","時刻を選択"],
+    ["invalid","Enter a time like {example}","Nhập giờ dạng {example}","{example}の形式で入力してください"],
   ],
   "time-slot": [
     ["unavailable","unavailable","không còn trống","予約不可"],

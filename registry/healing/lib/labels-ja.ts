@@ -121,9 +121,15 @@ const LABELS_JA = {
   "date-input": {
     start: "開始日",
     end: "終了日",
+    time: "時刻",
+    am: "午前",
+    pm: "午後",
     day: "日",
     month: "月",
     year: "年",
+    invalidDate: (format: string) => `${format}の形式で入力してください`,
+    invalidTime: (example: string) => `${example}の形式で入力してください`,
+    endBeforeStart: "終了日は開始日以降にしてください",
   },
   "date-picker": {
     selectDate: "日付を選択",
@@ -418,6 +424,7 @@ const LABELS_JA = {
     am: "午前",
     pm: "午後",
     placeholder: "時刻を選択",
+    invalid: (example: string) => `${example}の形式で入力してください`,
   },
   "time-slot": { unavailable: "予約不可" },
   "time-slot-picker": {

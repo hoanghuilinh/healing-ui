@@ -145,6 +145,18 @@
       ]
     },
     {
+      "name": "time",
+      "type": "registry:lib",
+      "title": "Time",
+      "description": "Đọc giờ gõ tay (930, 9h30, 9:30 pm) và viết giờ kiểu 12h, 24h theo ngôn ngữ. Giá trị là chuỗi \"HH:mm\" 24 giờ. Time picker và Date input dùng.",
+      "files": [
+        {
+          "path": "registry/healing/lib/time.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "label",
       "type": "registry:ui",
       "title": "Label",
@@ -1183,13 +1195,14 @@
       "name": "time-picker",
       "type": "registry:ui",
       "title": "Time picker",
-      "description": "Ô chọn giờ cùng hình Select, menu cột Hours, Minutes, Period (Base UI Popover, mỗi cột là listbox): value \"HH:mm\", format 12h · 24h, minuteStep, size xs · sm · md, invalid, readOnly.",
+      "description": "Ô chọn giờ: gõ thẳng (930, 9h30, 9:30 pm) hoặc chọn ở menu cột Hours, Minutes, Period (Base UI Popover, mỗi cột là listbox). value \"HH:mm\", format 12h · 24h, minuteStep, size xs · sm · md, tự báo câu lỗi khi gõ sai.",
       "dependencies": ["@base-ui/react", "@healing-icons/react"],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
         "@healing/labels",
-        "@healing/select"
+        "@healing/time",
+        "@healing/input-group"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/time-picker",
       "files": [
@@ -2008,11 +2021,12 @@
       "name": "date-input",
       "type": "registry:ui",
       "title": "Date input",
-      "description": "Ô gõ ngày MM/DD/YYYY tự chèn dấu /, một ngày hoặc khoảng ngày (hai ô trong một khung), báo lỗi định dạng bằng aria-invalid.",
+      "description": "Ô gõ ngày MM/DD/YYYY tự chèn dấu /: một ngày, một ngày kèm giờ, hoặc khoảng ngày (hai ô trong một khung). Gửi form dạng 2026-10-08, tự báo câu lỗi khi gõ sai.",
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
         "@healing/labels",
+        "@healing/time",
         "@healing/calendar",
         "@healing/input-group"
       ],
@@ -15803,7 +15817,6 @@
         "@healing/date-input",
         "@healing/field",
         "@healing/input",
-        "@healing/label",
         "@healing/link",
         "@healing/page-header",
         "@healing/popover",
