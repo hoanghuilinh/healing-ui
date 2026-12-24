@@ -264,9 +264,8 @@ function TreeViewItem({ value, label, icon, trailing, disabled, children, classN
         className={cn(
           "flex cursor-pointer items-center gap-md rounded-sm px-md text-sm transition-colors duration-100 motion-reduce:transition-none",
           ROW[tree.size],
-          "hover:bg-primary-hover",
-          selected && tree.mode === "single" && "bg-secondary hover:bg-secondary forced-highlight",
-          disabled && "cursor-not-allowed opacity-50"
+          disabled ? "cursor-not-allowed opacity-50" : "hover:bg-primary-hover",
+          selected && tree.mode === "single" && "bg-secondary hover:bg-secondary forced-highlight"
         )}
       >
         {/* Đường nối các cấp: mỗi cấp một cột 16 px có vạch giữa. */}

@@ -131,7 +131,7 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 | 3 | Checkbox | [1097:63652](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1097-63652) | registry/healing/ui/checkbox.tsx | Xong ([bảng](mapping/checkbox.md)) | Xong (CS-050: dòng Code) | Xong | Stable | Chỉ là ô; text=true là Field ngang, controlPosition trailing là thứ tự con. Không có prop state. Nhóm: FieldSet (CheckboxGroup làm sau, P1) |
 | 3 | Checkbox group | [17010:1050](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17010-1050) | registry/healing/ui/checkbox-group.tsx | Xong ([bảng](mapping/checkbox-group.md)) | Xong (CS-051: dòng Code) | Xong | Stable | Mỗi lựa chọn là FieldItem (Field.Item); invalid, disabled ở nhóm áp cho mọi ô; orientation responsive, ô Chọn tất cả (allValues, parent) |
 | 3 | Checkbox card group | [16799:810](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=16799-810) | registry/healing/ui/checkbox-group.tsx | Xong ([bảng](mapping/choice-card.md)) | Xong (CS-092: dòng Code) | Xong | Stable | CheckboxGroup có sẵn chứa ChoiceCard |
-| 3 | Checkbox card | [16799:809](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=16799-809) | registry/healing/ui/choice-card.tsx | Xong ([bảng](mapping/choice-card.md)) | Xong (CS-092: dòng Code) | Xong | Stable | ChoiceCard control={<Checkbox />}; type là prop icon; icon-card chưa làm |
+| 3 | Checkbox card | [16799:809](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=16799-809) | registry/healing/ui/choice-card.tsx | Xong ([bảng](mapping/choice-card.md)) | Xong (CS-092: dòng Code) | Xong | Stable | ChoiceCard control={<Checkbox />}; type là prop icon; icon-card là layout="stacked" |
 
 ### Trang Radio group ([122:3484](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=122-3484)) (page đổi tên từ Radio, CS-034)
 
@@ -140,7 +140,7 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 | 3 | Radio | [16736:120066](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=16736-120066) | registry/healing/ui/radio-group.tsx (`RadioGroupItem`) | Xong ([bảng](mapping/radio-group.md)) | Xong (CS-052: dòng Code) | Xong | Stable | Chỉ là vòng tròn; text=true là FieldItem với FieldLabel, FieldContent |
 | 3 | Radio group | [17010:4043](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17010-4043) | registry/healing/ui/radio-group.tsx | Xong ([bảng](mapping/radio-group.md)) | Xong (CS-052: dòng Code) | Xong | Stable | Cùng khuôn Checkbox group; invalid, disabled ở nhóm áp cho mọi mục; thêm responsive |
 | 3 | Radio card group | [1142:87213](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1142-87213) | registry/healing/ui/radio-group.tsx | Xong ([bảng](mapping/choice-card.md)) | Xong (CS-092: dòng Code) | Xong | Stable | RadioGroup có sẵn chứa ChoiceCard |
-| 3 | Choice card | [124:2838](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=124-2838) | registry/healing/ui/choice-card.tsx | Xong ([bảng](mapping/choice-card.md)) | Xong (CS-092: dòng Code) | Xong | Stable | Figma: Radio card. ChoiceCard control={<RadioGroupItem />}; icon-card là layout="stacked" (CS-180), media chưa làm; trang so https://claude.ai/artifact/TSDbzsX6HKSp2hUq2dKZAt |
+| 3 | Choice card | [124:2838](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=124-2838) | registry/healing/ui/choice-card.tsx | Xong ([bảng](mapping/choice-card.md)) | Xong (CS-092: dòng Code) | Xong | Stable | Figma: Radio card. ChoiceCard control={<RadioGroupItem />}; icon-card là layout="stacked" (CS-180), media là prop media (24/12/2026); trang so https://claude.ai/artifact/TSDbzsX6HKSp2hUq2dKZAt |
 
 ### Trang Switch ([1102:4631](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1102-4631))
 
@@ -252,9 +252,9 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
-| 7 | Sidebar | [18273:24635](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18273-24635) | registry/healing/ui/sidebar.tsx | Xong ([bảng](mapping/sidebar.md)) | Xong (CS-099: dòng Code; CS-334, CS-335: nhãn mẫu, kiểu flush, bo góc) | Xong | Stable | Đổi tên từ Sidebar navigation (CS-033). Code: simple, sections-dividers, sections-subheadings, slim (collapsible icon), flush, floating, mobile (Drawer); dual-tier, workspace là Blocks; trang so https://claude.ai/artifact/De73qz9rXSJMBRAUkxZgFg |
+| 7 | Sidebar | [18273:24635](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18273-24635) | registry/healing/ui/sidebar.tsx | Xong ([bảng](mapping/sidebar.md)) | Xong (CS-099: dòng Code; CS-334, CS-335: nhãn mẫu, kiểu flush, bo góc) | Xong | Stable | Đổi tên từ Sidebar navigation (CS-033). Code: simple, sections-dividers, sections-subheadings, slim (collapsible icon), flush, floating, surface (white, gray, gray-lighter), mobile (Drawer 296); dual-tier, workspace là Blocks; trang so https://claude.ai/artifact/De73qz9rXSJMBRAUkxZgFg |
 | 7 | Navigation menu | [18266:7342](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18266-7342) | registry/healing/ui/navigation-menu.tsx | Xong ([bảng](mapping/navigation-menu.md)) | Xong (CS-098: dòng Code) | Xong | Stable | Figma: Header navigation. Phần menu liên kết là NavigationMenu; cả thanh (logo, tài khoản, menu mobile) là Blocks; trang so https://claude.ai/artifact/99kyrv3WCt5JesxaCN5qwq |
-| 7 | Nav item | [1152:89220](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1152-89220) | registry/healing/ui/sidebar.tsx | Xong ([bảng](mapping/sidebar.md)) | Xong (CS-099: dòng Code) | Xong | Stable | SidebarMenuButton (isActive, size, tooltip khi thu gọn), SidebarMenuBadge, SidebarMenuAction; surface gray, chat chưa làm |
+| 7 | Nav item | [1152:89220](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1152-89220) | registry/healing/ui/sidebar.tsx | Xong ([bảng](mapping/sidebar.md)) | Xong (CS-099: dòng Code) | Xong | Stable | SidebarMenuButton (isActive, size, tooltip khi thu gọn), SidebarMenuBadge, SidebarMenuAction; surface là prop của Sidebar; showDot, chat: Dot trong children |
 | 7 | Nav sub item | [18951:4074](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18951-4074) | registry/healing/ui/sidebar.tsx | Xong ([bảng](mapping/sidebar.md)) | Xong (CS-099: dòng Code) | Xong | Stable | SidebarMenuSub, SidebarMenuSubItem, SidebarMenuSubButton |
 | 7 | Nav section header | [18951:4054](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18951-4054) | registry/healing/ui/sidebar.tsx | Xong ([bảng](mapping/sidebar.md)) | Xong (CS-099: dòng Code) | Xong | Stable | SidebarGroupLabel (action) |
 | 7 | Nav item (vertical) | [14402:182579](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=14402-182579) | registry/healing/ui/sidebar.tsx | Xong ([bảng](mapping/sidebar.md)) | Xong (CS-145: dòng Code) | Xong | Stable | `SidebarRailButton` (variant full, icon; isActive, icon, hideLabel) |
@@ -469,7 +469,7 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
 | 4 | Toast | [13766:2045](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=13766-2045) | registry/healing/ui/toast.tsx | Xong ([bảng](mapping/toast.md)) | Xong (CS-072) | Xong | Stable | style là variant trong code; sonner lo hàng đợi; trang so https://claude.ai/artifact/JdP8YQNJ3swqWjREFCxj32 |
-| 4 | Notification | [1135:618](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1135-618) | registry/healing/ui/toast.tsx (NotificationView, toast.notification) | Xong ([bảng](mapping/toast.md)) | Xong (CS-128: dòng Code) | Xong | Stable | Gộp vào Toast; 8 type desktop khớp, mobile cùng bố cục; type image chưa làm; trang so https://claude.ai/artifact/HA6aJ3zmYdxThDfm3zDbAE |
+| 4 | Notification | [1135:618](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1135-618) | registry/healing/ui/toast.tsx (NotificationView, toast.notification) | Xong ([bảng](mapping/toast.md)) | Xong (CS-128: dòng Code) | Xong | Stable | Gộp vào Toast; 8 type desktop khớp, mobile cùng bố cục; type image đổi bố cục theo bề rộng thẻ (24/12/2026); trang so https://claude.ai/artifact/HA6aJ3zmYdxThDfm3zDbAE |
 
 ### Trang Progress ([1154:89940](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1154-89940))
 
@@ -499,7 +499,7 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
-| 6 | Empty state | [1182:317](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1182-317) | registry/healing/ui/empty-state.tsx | Xong ([bảng](mapping/empty-state.md)) | Xong (dòng Code) | Xong | Stable | icon là nội dung EmptyStateMedia; pattern, ảnh minh hoạ là Asset (bảng mapping: Sau); CS-076; trang so GGUP6tjDz1eFammKwZG8gV |
+| 6 | Empty state | [1182:317](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1182-317) | registry/healing/ui/empty-state.tsx | Xong ([bảng](mapping/empty-state.md)) | Xong (dòng Code) | Xong | Stable | icon là nội dung EmptyStateMedia; pattern là EmptyStatePattern (24/12/2026), tranh minh hoạ là Asset; CS-076; trang so GGUP6tjDz1eFammKwZG8gV |
 | Không | Illustration | [1182:1085](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1182-1085) | Không | Chưa | Chưa | Chưa | Planned |  |
 | Không | Spot illustration | [13685:6920](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=13685-6920) | Không | Chưa | Chưa | Chưa | Planned |  |
 
@@ -707,7 +707,7 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 |---|---|---|---|---|---|---|---|---|
 | 8 | Action sheet | [16508:83](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=16508-83) | registry/healing/ui/drawer.tsx | Có | Có | Có | Stable | Drawer type action-sheet (DrawerActionGroup, DrawerActionItem, DrawerCancel); CS-154 |
 | 8 | Bottom sheet with overlay | [15550:13536](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=15550-13536) | registry/healing/ui/drawer.tsx | Có | Có | Có | Stable | Khung trình bày; code là Drawer type sheet; CS-154 |
-| 8 | Bottom sheet | [18103:549](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18103-549) | registry/healing/ui/drawer.tsx | Có | Có | Có | Stable | Drawer side bottom, type sheet (detent, grabber); header centered, featured, large-title, media chưa làm; CS-154 |
+| 8 | Bottom sheet | [18103:549](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18103-549) | registry/healing/ui/drawer.tsx | Có | Có | Có | Stable | Drawer side bottom, type sheet (detent, grabber); header type centered, featured, large-title, media là DrawerHeader type (24/12/2026); CS-154 |
 
 ### Trang Snackbar ([17017:25](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17017-25))
 
@@ -727,7 +727,7 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
 | 8 | Mobile context menu | [18266:338](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18266-338) | registry/healing/ui/context-menu.tsx | Có | Có | Có | Stable | ContextMenu size mobile; thẻ xem trước chưa làm; CS-157 |
-| 8 | Mobile dropdown menu item | [15575:83749](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=15575-83749) | registry/healing/ui/menu.tsx | Có | Có | Có | Stable | MenuItem size mobile (Menu, ContextMenu); CS-157 |
+| 8 | Mobile dropdown menu item | [15575:83749](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=15575-83749) | registry/healing/ui/menu.tsx | Có | Có | Có | Stable | MenuItem size mobile (Menu, ContextMenu); trong sheet là DrawerActionItem (24/12/2026); CS-157 |
 
 ### Trang Cell ([15662:43](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=15662-43))
 

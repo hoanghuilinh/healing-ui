@@ -46,8 +46,8 @@ const selectTriggerVariants = cva(
     "aria-invalid:inset-ring-(--color-border-error) aria-invalid:hover:inset-ring-(--color-border-error-hover)",
     "aria-invalid:focus-visible:inset-ring-(--color-border-error) aria-invalid:focus-visible:shadow-focus-ring-error-shadow-xs",
     "aria-invalid:data-popup-open:inset-ring-(--color-border-error)",
-    "data-disabled:cursor-not-allowed data-disabled:opacity-50",
-    "data-readonly:cursor-default data-readonly:bg-secondary data-readonly:shadow-none data-readonly:hover:inset-ring-(--color-border-control)",
+    "data-disabled:cursor-not-allowed data-disabled:opacity-50 data-disabled:hover-off",
+    "data-readonly:cursor-default data-readonly:bg-secondary data-readonly:shadow-none data-readonly:hover-off",
     "data-readonly:focus-visible:shadow-focus-ring",
     // Phần đứng trước giá trị (icon 20, chấm, avatar): icon không đặt size thì 20 px.
     "[&_[data-slot=select-value]_svg:not([class*='size-'])]:size-5",
@@ -72,7 +72,7 @@ const INLINE_BASE = [
   "inline-flex w-auto min-w-0 cursor-pointer items-center gap-xxs text-left text-primary outline-none select-none",
   "focus-visible:bg-primary focus-visible:shadow-focus-ring",
   "hover:[&_[data-slot=select-icon]]:text-fg-quaternary-hover data-popup-open:[&_[data-slot=select-icon]]:rotate-180",
-  "data-disabled:cursor-not-allowed data-disabled:opacity-50 data-disabled:[&_[data-slot=select-value]]:text-placeholder",
+  "data-disabled:cursor-not-allowed data-disabled:opacity-50 data-disabled:hover-off data-disabled:[&_[data-slot=select-value]]:text-placeholder",
   "[&_[data-slot=select-value]]:flex-none [&_[data-slot=select-value]_svg]:text-fg-quaternary [&>svg]:shrink-0 [&>svg]:text-fg-quaternary",
 ]
 const INLINE_SIZE: Record<SelectSize, string> = {
@@ -93,7 +93,7 @@ const COMPACT_BASE = [
   "hover:bg-primary-hover hover:inset-ring-(--color-border-control-hover)",
   "focus-visible:shadow-focus-ring data-popup-open:shadow-focus-ring",
   "data-invalid:inset-ring-(--color-border-error) aria-invalid:inset-ring-(--color-border-error)",
-  "data-disabled:cursor-not-allowed data-disabled:opacity-50 data-disabled:hover:bg-primary",
+  "data-disabled:cursor-not-allowed data-disabled:opacity-50 data-disabled:hover-off data-disabled:hover:bg-primary",
   "hover:[&_[data-slot=select-icon]]:text-fg-quaternary-hover [&_[data-slot=select-icon]_svg]:size-5",
   "[&_[data-slot=select-value]]:flex-none [&_[data-slot=select-value]_svg:not([class*='size-'])]:size-5",
   "[&>svg]:shrink-0 [&>svg]:text-fg-quaternary [&>svg:not([class*='size-'])]:size-5 not-data-placeholder:[&>svg]:text-fg-primary",
@@ -252,7 +252,9 @@ function SelectItem({ className, children, description, ...props }: SelectItemPr
       data-slot="select-item"
       className={cn(
         "relative flex w-full cursor-pointer items-center gap-md rounded-sm text-primary outline-none select-none",
-        "data-highlighted:bg-primary-hover data-selected:bg-primary-hover",
+        // Base UI đặt data-selected="" nên phải viết data-[selected]: (biến thể data-selected: của shadcn chỉ khớp "true").
+        // Nền viết qua biến: tương phản cao chỉ mục đang trỏ có viền, mục đang chọn đã có dấu check.
+        "data-highlighted:bg-primary-hover data-[selected]:bg-(--color-bg-primary-hover)",
         "focus-visible:inset-ring-2 focus-visible:inset-ring-(--color-focus-ring)",
         "data-disabled:cursor-not-allowed data-disabled:opacity-50",
         "[&_svg:not([class*='size-'])]:size-5 [&_svg]:shrink-0",

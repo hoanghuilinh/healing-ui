@@ -3,7 +3,14 @@ import type { Metadata } from "next"
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
-import { SidebarDemo, SidebarRailDemo, SidebarSectionsDemo, SidebarSlimDemo } from "@/components/SidebarDemos"
+import {
+  SidebarDemo,
+  SidebarDotDemo,
+  SidebarRailDemo,
+  SidebarSectionsDemo,
+  SidebarSlimDemo,
+  SidebarSurfaceDemo,
+} from "@/components/SidebarDemos"
 import { SIDEBAR_SHADCN_MAP } from "@/lib/shadcn-map"
 
 export const metadata: Metadata = { title: "Sidebar" }
@@ -16,29 +23,30 @@ const PROVIDER_PROPS = [
 ] as const
 
 const SIDEBAR_PROPS = [
-  ["variant", "flush (dính cạnh, viền phải) · floating (thẻ lùi 4, bo 12, viền, bóng xs)", "flush"],
+  ["variant", "flush (dính cạnh, viền phải) · floating (thẻ lùi 4 ở trái, trên, dưới; bo 12, viền, bóng xs)", "flush"],
   ["collapsible", "icon (thu gọn còn rail 68, Figma slim) · none", "icon"],
+  ["surface", "nền của thanh, mục bên trong tự đổi màu theo: white (bg-primary) · gray (bg-secondary, trang hiện tại sẫm hơn nền) · gray-lighter (bg-secondary-alt, trang hiện tại là thẻ nổi)", "white"],
   ["aria-label", "tên vùng điều hướng (thẻ nav)", "\"Main\""],
 ] as const
 
 const GROUP_LABEL_PROPS = [["action", "nút cuối dòng (Figma showAction), ví dụ SidebarMenuAction", ""]] as const
 
 const BUTTON_PROPS = [
-  ["isActive", "trang hiện tại: nền bg-secondary, Semibold; liên kết ra aria-current=\"page\"", "false"],
+  ["isActive", "trang hiện tại: nền theo surface của thanh (white là bg-secondary), Semibold; liên kết ra aria-current=\"page\"", "false"],
   ["size", "sm 32 · md 36", "md"],
   ["tooltip", "chữ tooltip khi thu gọn; mặc định lấy chữ của mục", ""],
   ["render", "đổi thẻ, ví dụ render={<a href=… />} hoặc Link của Next", "button"],
 ] as const
 
 const SUB_BUTTON_PROPS = [
-  ["isActive", "trang hiện tại: đường brand 2 px, nền bg-secondary, Semibold, aria-current", "false"],
+  ["isActive", "trang hiện tại: đường brand 2 px, nền như mục cha đang chọn, Semibold, aria-current", "false"],
   ["size", "sm 32 · md 36", "md"],
   ["href, render", "liên kết (mặc định thẻ a)", ""],
 ] as const
 
 const RAIL_PROPS = [
   ["icon", "icon trên nhãn: 20 (full), 24 trong khung 40 (icon)", ""],
-  ["variant", "full: cả ô đổi nền bg-tertiary · icon: chỉ khung icon nổi bg-primary, cho rail nền xám", "full"],
+  ["variant", "full: cả ô đổi nền bg-tertiary · icon: chỉ khung icon nổi lên thành thẻ, cho rail nền xám", "full"],
   ["isActive", "trang hiện tại: chữ Semibold text-primary, aria-current khi là liên kết", "false"],
   ["hideLabel", "ẩn nhãn khỏi màn hình, vẫn là tên đọc", "false"],
   ["render", "liên kết: render={<a href=\"…\" />}", ""],
@@ -75,7 +83,7 @@ const CODE = `import {
 </SidebarProvider>`
 
 const COMPOSITION = `SidebarProvider (defaultOpen, open)
-├── Sidebar (variant, collapsible)            ← thẻ nav; mobile là Drawer trái
+├── Sidebar (variant, collapsible, surface)   ← thẻ nav; mobile là Drawer trái
 │   ├── SidebarHeader                         ← logo, ô tìm
 │   ├── SidebarContent                        ← cuộn
 │   │   ├── SidebarGroup
@@ -83,7 +91,7 @@ const COMPOSITION = `SidebarProvider (defaultOpen, open)
 │   │   │   └── SidebarMenu
 │   │   │       └── SidebarMenuItem
 │   │   │           ├── SidebarMenuButton (isActive)   ← Nav item
-│   │   │           │   ├── icon, <span>nhãn</span>, SidebarMenuBadge
+│   │   │           │   ├── Dot (tuỳ chọn), icon, <span>nhãn</span>, SidebarMenuBadge
 │   │   │           ├── SidebarMenuAction              ← slot action
 │   │   │           └── SidebarMenuSub                 ← trong CollapsibleContent
 │   │   │               └── SidebarMenuSubItem
@@ -140,7 +148,15 @@ export default function SidebarPage() {
             <SidebarSlimDemo />
           </Section>
 
-          <Section level={3} id="rail" title="Rail dọc" note="Figma Nav item (vertical): icon trên, nhãn Text xs dưới, ô đệm 8 bo 8. variant full (nền trắng: trang hiện tại nền bg-tertiary) và icon (rail nền xám: khung icon 40 nổi bg-primary). Dùng cho rail dọc, tab bar; thanh bên đầy đủ dùng SidebarMenuButton.">
+          <Section level={3} id="surface" title="Nền xám" note="Figma Nav item surface. gray: thanh bg-secondary, mục đang trỏ và trang hiện tại bg-tertiary. gray-lighter: thanh bg-secondary-alt (giao diện tối trùng nền trang), trang hiện tại là thẻ nổi bg-primary-alt có viền mảnh. Đặt surface một chỗ ở Sidebar; mục, mục con, nút phụ, nút thu gọn và ngăn kéo trên điện thoại đổi theo. Ví dụ này đặt SidebarTrigger ngay trong đầu thanh: thu gọn thì nút thay chỗ logo.">
+            <SidebarSurfaceDemo />
+          </Section>
+
+          <Section level={3} id="dot" title="Chấm trạng thái" note="Figma showDot và chat: Dot md đặt trước icon, trong ô 10 (className=&quot;p-px&quot;). Chấm đặc là có tin mới, vòng rỗng (variant=&quot;outline&quot;) là đã đọc. Chấm chỉ để nhìn, nên số tin chưa đọc có thêm chữ ẩn trong tên mục.">
+            <SidebarDotDemo />
+          </Section>
+
+          <Section level={3} id="rail" title="Rail dọc" note="Figma Nav item (vertical): icon trên, nhãn Text xs dưới, ô đệm 8 bo 8. variant full (nền trắng: trang hiện tại nền bg-tertiary) và icon (rail nền xám bg-secondary-alt: khung icon 40 nổi lên thành thẻ). Dùng cho rail dọc, tab bar; thanh bên đầy đủ dùng SidebarMenuButton.">
             <SidebarRailDemo />
           </Section>
         </>
@@ -166,7 +182,9 @@ export default function SidebarPage() {
       figmaDiff={
         <>
           <li>Nút phụ (slot action) 24 thay vì 20 và nằm cạnh mục thay vì trong mục: vùng bấm 24, không chồng.</li>
-          <li>Nav item surface gray, gray-lighter và chat chưa làm; dot, showIconTrailing: đặt icon, Dot trong children.</li>
+          <li>Nav item surface là prop surface của Sidebar, đặt một lần cho cả thanh thay vì từng mục. showDot, chat, showIconTrailing: đặt Dot, icon trong children.</li>
+          <li>surface gray-lighter ở giao diện tối: trang hiện tại nền bg-primary-alt, viền border-secondary. Trong Figma mục này gần trùng nền thanh và có vệt trắng ở mép trên.</li>
+          <li>Khung icon của rail (variant icon) khi trỏ lấy bg-secondary-hover; Figma bg-primary_hover trùng màu rail nên không thấy đổi.</li>
           <li>type dual-tier, workspace (rail và cột phụ) và .Nav featured card, .Nav account card là Blocks, dựng từ Sidebar.</li>
           <li>Nav item (vertical), Nav item dropdown (menu mobile của Header navigation) không thuộc component này.</li>
           <li>Thu gọn: Figma slim chỉ có icon, logomark; code ẩn chữ bằng CSS nên logo cần tự đổi theo useSidebar().state.</li>

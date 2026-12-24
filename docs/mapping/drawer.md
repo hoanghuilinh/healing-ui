@@ -64,7 +64,7 @@ Claude tự duyệt theo A13. Figma Bottom sheet 18103:549, Bottom sheet with ov
 | Cancel button | `DrawerCancel` | Button xl secondary rộng hết |
 
 - Hành vi: Action sheet mở thì focus mục đầu, mũi tên lên xuống, Home, End chuyển mục, Esc đóng (Figma A11y).
-- Chưa làm: header Bottom sheet type centered, featured, large-title, media; mục danh sách sheet type list (Mobile dropdown menu item ngoài Action sheet).
+- Các kiểu phần đầu còn lại và sheet danh sách: làm ngày 24/12/2026, xem cuối trang.
 - Kiểm: test đo tay nắm, bo, header, chân 77, mục 44, focus, phím; ảnh chụp 393x852 so bằng mắt với Figma: khớp.
 
 ## Bàn phím ảo trên điện thoại (23/12/2026)
@@ -81,3 +81,17 @@ Claude tự duyệt theo A13. Figma Bottom sheet 18103:549, Bottom sheet with ov
 - Ngăn từng chạy nhanh gấp đôi ngón tay: Base UI ghi `transform` thẳng lên phần tử, class `translate-*` của Tailwind ghi vào thuộc tính `translate`, hai lần cộng dồn. Nay mọi vị trí của ngăn (mở, đóng, đang kéo) đều dùng `transform`.
 - Phần tử nằm thẳng trong `DrawerBody` không bị ép lùn khi màn thấp: thân cuộn được nên giữ nguyên chiều cao.
 - Test kéo bằng sự kiện chạm thật (CDP `Input.dispatchTouchEvent`), so quãng ngăn đi với quãng ngón tay.
+
+## Phần đầu và danh sách của sheet (24/12/2026)
+
+Claude tự duyệt theo A13. Figma Bottom sheet 18103:549 (header 18103:404) và Mobile dropdown menu item 15575:83749.
+
+| Figma | Code | Ghi chú |
+|---|---|---|
+| header type default, centered, featured, large-title, media | `DrawerHeader type` | `icon` cho featured, `media` cho media, `leading`, `actions` cho hai đầu |
+| Close button của từng type | khung tự vẽ | khung giữ nút X (đứng cuối thứ tự Tab), phần đầu chỉ báo cho khung biết X trông thế nào: thường, lớp phủ trên ảnh, hay không có |
+| large-title | cao bằng nhau khi có và không có Back | đổi bước trong cùng một sheet thì tiêu đề không nhảy |
+| type list | `DrawerActionGroup variant="plain"` + `DrawerActionItem description layout selected chevron` | mở sheet thì focus vào mục đang chọn; mục có chevron sang bước khác nên không đóng sheet |
+
+- Search bar, Progress, Segmented control đặt giữa DrawerHeader và DrawerBody: đứng yên khi danh sách cuộn.
+- Sheet có viền trên ở chế độ tương phản cao: trước đó sheet và trang phía sau cùng màu, không thấy mép.

@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { CopyIcon, DownloadIcon, PencilIcon, ShareRightIcon, TrashIcon } from "@healing-icons/react"
+import { CopyIcon, DotsIcon, DownloadIcon, PencilIcon, ShareRightIcon, TrashIcon } from "@healing-icons/react"
 
 import {
   ContextMenu,
@@ -10,6 +10,7 @@ import {
   ContextMenuGroup,
   ContextMenuItem,
   ContextMenuLabel,
+  ContextMenuPreview,
   ContextMenuRadioGroup,
   ContextMenuRadioItem,
   ContextMenuSeparator,
@@ -19,10 +20,12 @@ import {
   ContextMenuSubTrigger,
   ContextMenuTrigger,
 } from "@/registry/healing/ui/context-menu"
+import { IconButton } from "@/registry/healing/ui/icon-button"
+import { Menu, MenuContent, MenuTrigger } from "@/registry/healing/ui/menu"
 
 // Vùng mẫu: khung viền đứt, bấm chuột phải (hoặc focus rồi Shift+F10) để mở.
 const AREA =
-  "flex h-40 w-full max-w-96 items-center justify-center rounded-xl border border-dashed border-(--color-border-primary) text-sm text-tertiary outline-none focus-visible:inset-ring-2 focus-visible:inset-ring-(--color-focus-ring)"
+  "flex h-40 w-full max-w-96 items-center justify-center rounded-xl border border-dashed border-(--color-border-primary) text-sm text-tertiary"
 
 export function BasicExample() {
   return (
@@ -125,5 +128,78 @@ export function MobileExample() {
         </ContextMenuItem>
       </ContextMenuContent>
     </ContextMenu>
+  )
+}
+
+/** Các lệnh của một ảnh, dùng chung cho menu nhấn giữ và menu của nút ba chấm. */
+function PhotoActions() {
+  return (
+    <>
+      <ContextMenuItem>
+        Sao chép
+        <CopyIcon className="ml-auto" />
+      </ContextMenuItem>
+      <ContextMenuItem>
+        Chia sẻ
+        <ShareRightIcon className="ml-auto" />
+      </ContextMenuItem>
+      <ContextMenuItem>
+        Tải về
+        <DownloadIcon className="ml-auto" />
+      </ContextMenuItem>
+      <ContextMenuSeparator />
+      <ContextMenuItem tone="danger">
+        Xoá
+        <TrashIcon className="ml-auto" />
+      </ContextMenuItem>
+    </>
+  )
+}
+
+/** Thẻ xem trước (Figma showPreview) và nền kính (material glass); nút ba chấm mở cùng các lệnh cho người không nhấn giữ. */
+export function PreviewExample() {
+  return (
+    <div className="flex flex-wrap gap-2xl">
+      {(["solid", "glass"] as const).map((material) => (
+        <figure key={material} className="flex flex-col gap-sm">
+          <div className="relative">
+            <ContextMenu size="mobile">
+              <ContextMenuTrigger className="rounded-lg">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/examples/landscape.svg" alt="Đồi xanh dưới mặt trời" className="size-32 rounded-lg object-cover" draggable={false} />
+              </ContextMenuTrigger>
+              <ContextMenuContent
+                material={material}
+                preview={
+                  <ContextMenuPreview>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src="/examples/landscape.svg" alt="" />
+                  </ContextMenuPreview>
+                }
+              >
+                <PhotoActions />
+              </ContextMenuContent>
+            </ContextMenu>
+            <Menu size="mobile">
+              <MenuTrigger
+                render={
+                  <IconButton
+                    icon={<DotsIcon />}
+                    accessibleLabel={`Lệnh của ảnh ${material}`}
+                    hierarchy="overlay"
+                    size="2xs"
+                    className="absolute top-md right-md"
+                  />
+                }
+              />
+              <MenuContent>
+                <PhotoActions />
+              </MenuContent>
+            </Menu>
+          </div>
+          <figcaption className="text-sm text-tertiary">{material}</figcaption>
+        </figure>
+      ))}
+    </div>
   )
 }

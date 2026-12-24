@@ -66,7 +66,8 @@ function EmptyStateHeader({ className, ...props }: React.ComponentProps<"div">) 
 }
 
 /**
- * Hình đầu: Featured icon (Figma icon=featured-icon: lg ở sm, md; xl ở lg; gray modern, lỗi thì error soft), ảnh minh hoạ, nhóm avatar.
+ * Hình đầu: Featured icon (Figma icon=featured-icon: lg ở sm, md; xl ở lg; gray modern, lỗi thì error soft), EmptyStatePattern, ảnh
+ * minh hoạ, nhóm avatar.
  * Cách chữ 12 (xs), 16 (sm) hoặc 20 (md, lg). Trang trí: aria-hidden.
  */
 function EmptyStateMedia({ className, ...props }: React.ComponentProps<"div">) {
@@ -75,9 +76,43 @@ function EmptyStateMedia({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="empty-state-media"
       aria-hidden="true"
-      className={cn("flex shrink-0 items-center justify-center", size === "xs" ? "mb-lg" : "mb-xl", className)}
+      className={cn("flex max-w-full shrink-0 items-center justify-center", size === "xs" ? "mb-lg" : "mb-xl", className)}
       {...props}
     />
+  )
+}
+
+// Figma .Empty state pattern (18134:5174): khung vuông, vòng giữa, đĩa quanh icon. Vòng ngoài cách mép 4. xs không có trong
+// Figma (menu, popover quá hẹp cho hoa văn): dùng số đo của sm.
+const PATTERN: Record<EmptyStateSize, { box: string; frame: number; ring: number; disc: number }> = {
+  xs: { box: "size-40", frame: 160, ring: 109, disc: 70 },
+  sm: { box: "size-40", frame: 160, ring: 109, disc: 70 },
+  md: { box: "size-44", frame: 176, ring: 120, disc: 77 },
+  lg: { box: "size-52", frame: 208, ring: 141, disc: 92 },
+}
+
+/**
+ * Nền hoa văn quanh icon (Figma icon=pattern): bốn đường kẻ, vòng nét đứt, hai vòng đồng tâm; vuông 160 (sm), 176 (md),
+ * 208 (lg). Đặt trong EmptyStateMedia, bọc Featured icon; dùng cho cả trang hoặc panel lớn còn trống.
+ */
+function EmptyStatePattern({ className, children, ...props }: React.ComponentProps<"div">) {
+  const { size } = React.useContext(EmptyStateContext)
+  const { box, frame, ring, disc } = PATTERN[size]
+  const center = frame / 2
+  const outer = (frame - 9) / 2
+  const near = frame / 4 + 0.5
+  const far = (frame * 3) / 4 + 0.5
+  return (
+    <div data-slot="empty-state-pattern" className={cn("relative flex shrink-0 items-center justify-center", box, className)} {...props}>
+      <svg viewBox={`0 0 ${frame} ${frame}`} className="absolute inset-0 size-full fill-none stroke-(--color-border-secondary)">
+        <path opacity={0.6} d={`M${near} 0V${frame}M${far} 0V${frame}M0 ${near}H${frame}M0 ${far}H${frame}`} />
+        {/* pathLength là bội của 8 nên nét đứt 4 · 4 khép kín, không có chỗ nối lệch. */}
+        <circle cx={center} cy={center} r={outer} pathLength={Math.round((Math.PI * outer) / 4) * 8} strokeDasharray="4 4" />
+        <circle cx={center} cy={center} r={(ring - 1) / 2} />
+        <circle cx={center} cy={center} r={(disc - 1) / 2} className="fill-(--color-bg-primary) forced-colors:fill-[Canvas]" />
+      </svg>
+      <div className="relative flex">{children}</div>
+    </div>
   )
 }
 
@@ -139,5 +174,13 @@ function EmptyStateContent({ className, ...props }: React.ComponentProps<"div">)
   )
 }
 
-export { EmptyState, EmptyStateContent, EmptyStateDescription, EmptyStateHeader, EmptyStateMedia, EmptyStateTitle }
+export {
+  EmptyState,
+  EmptyStateContent,
+  EmptyStateDescription,
+  EmptyStateHeader,
+  EmptyStateMedia,
+  EmptyStatePattern,
+  EmptyStateTitle,
+}
 export type { EmptyStateAlign, EmptyStateProps, EmptyStateSize, EmptyStateTitleProps }

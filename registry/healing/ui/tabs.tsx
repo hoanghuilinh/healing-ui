@@ -303,16 +303,33 @@ const TRIGGER_BASE =
   "data-active:font-semibold data-disabled:cursor-not-allowed data-disabled:opacity-50 " +
   "[&_svg]:shrink-0 [&_svg]:text-fg-quaternary hover:[&_svg]:text-fg-quaternary-hover"
 
+// Chữ, icon của tab đang chọn. Biến thể data-active nằm trong :where nên không cộng độ ưu tiên: luật hover luôn thắng,
+// vì vậy màu khi trỏ vào tab đang chọn phải ghi riêng, không thì tab mất màu chọn.
+const ACTIVE_BRAND =
+  "data-active:text-brand-secondary data-active:hover:text-brand-secondary-hover data-active:[&_svg]:text-fg-brand-secondary-hover data-active:hover:[&_svg]:text-fg-brand-secondary-hover"
+const ACTIVE_GRAY = "data-active:text-secondary data-active:[&_svg]:text-fg-quaternary-hover"
+
 // Kiểu khung (pill, track): tab là khung bo.
 const PILL: Partial<Record<TabsType, string>> = {
-  "pill-brand":
-    "rounded-sm hover:forced-hover hover:bg-brand-primary-alt hover:text-brand-secondary data-active:forced-highlight data-active:bg-brand-primary-alt data-active:text-brand-secondary data-active:[&_svg]:text-fg-brand-secondary-hover",
-  "pill-gray":
-    "rounded-sm hover:bg-primary-hover hover:text-secondary data-active:bg-tertiary data-active:text-secondary data-active:forced-highlight",
-  track:
-    "rounded-sm hover:text-secondary data-active:forced-highlight data-active:bg-primary-alt data-active:text-secondary data-active:shadow-sm data-active:inset-ring data-active:inset-ring-(--color-border-secondary) focus-visible:shadow-focus-ring data-active:focus-visible:shadow-focus-ring-shadow-sm",
-  "track-compact":
-    "rounded-md hover:text-secondary data-active:forced-highlight data-active:bg-primary-alt data-active:text-secondary data-active:shadow-xs data-active:inset-ring data-active:inset-ring-(--color-border-primary)",
+  "pill-brand": cn(
+    "rounded-sm hover:forced-hover hover:bg-brand-primary-alt hover:text-brand-secondary hover:[&_svg]:text-fg-brand-secondary-hover",
+    "data-active:forced-highlight data-active:bg-brand-primary-alt",
+    ACTIVE_BRAND
+  ),
+  "pill-gray": cn(
+    "rounded-sm hover:bg-primary-hover hover:text-secondary data-active:forced-highlight data-active:bg-tertiary data-active:hover:bg-tertiary-hover",
+    ACTIVE_GRAY
+  ),
+  track: cn(
+    "rounded-sm hover:text-secondary data-active:forced-highlight data-active:bg-primary-alt data-active:hover:bg-primary-hover",
+    "data-active:shadow-sm data-active:inset-ring data-active:inset-ring-(--color-border-secondary) focus-visible:shadow-focus-ring data-active:focus-visible:shadow-focus-ring-shadow-sm",
+    ACTIVE_GRAY
+  ),
+  "track-compact": cn(
+    "rounded-md hover:text-secondary data-active:forced-highlight data-active:bg-primary-alt data-active:hover:bg-primary-hover",
+    "data-active:shadow-xs data-active:inset-ring data-active:inset-ring-(--color-border-primary)",
+    ACTIVE_GRAY
+  ),
 }
 // Vòng focus của mọi kiểu trừ track (track có sẵn đệm 4 nên vòng luôn vừa rãnh). Theo Figma vòng nằm ngoài tab;
 // khi hàng tab là khung cuộn thì vẽ phía trong, vì khung cuộn cắt phần tràn ra ngoài.
@@ -321,9 +338,6 @@ const FOCUS_FILLED = {
   out: "focus-visible:*:data-[slot=tabs-trigger-content]:shadow-focus-ring",
   in: "focus-visible:*:data-[slot=tabs-trigger-content]:outline-2 focus-visible:*:data-[slot=tabs-trigger-content]:-outline-offset-2 focus-visible:*:data-[slot=tabs-trigger-content]:outline-(--color-focus-ring) focus-visible:*:data-[slot=tabs-trigger-content]:outline-solid",
 }
-// Figma disabled: cả tab mờ 50%, màu giữ như chưa chọn; rê chuột không đổi.
-const DISABLED_HOVER = "data-disabled:hover:bg-transparent data-disabled:hover:text-quaternary data-disabled:hover:[&_svg]:text-fg-quaternary"
-
 // Họ line: gạch nằm đè lên đường kẻ của danh sách.
 const UNDERLINE: Record<TabsOrientation, string> = {
   horizontal: "border-b-2 border-transparent hover:border-primary",
@@ -331,6 +345,7 @@ const UNDERLINE: Record<TabsOrientation, string> = {
 }
 // Tương phản cao: trình duyệt vẽ cả viền trong suốt, nên tab thường phải có gạch trùng màu nền.
 const NO_LINE = "forced-colors:not-data-active:not-hover:border-[Canvas]"
+const NO_LINE_DISABLED = "forced-colors:not-data-active:border-[Canvas]"
 const UNDERLINE_ACTIVE: Record<"brand" | "gray", string> = {
   brand: cn("data-active:border-(--color-fg-brand-primary) data-active:hover:border-(--color-fg-brand-primary)", NO_LINE),
   gray: cn("data-active:border-(--color-fg-primary) data-active:hover:border-(--color-fg-primary)", NO_LINE),
@@ -338,20 +353,21 @@ const UNDERLINE_ACTIVE: Record<"brand" | "gray", string> = {
 // line-filled-*, line-outline: khung trong (data-slot=tabs-trigger-content) mang nền, viền.
 const FILLED: Partial<Record<TabsType, string>> = {
   "line-filled-brand": cn(
-    "hover:*:data-[slot=tabs-trigger-content]:bg-primary-hover data-active:*:data-[slot=tabs-trigger-content]:bg-brand-primary-alt data-active:*:data-[slot=tabs-trigger-content]:forced-highlight",
-    "data-active:text-brand-secondary data-active:[&_svg]:text-fg-brand-secondary-hover hover:text-secondary data-active:hover:*:data-[slot=tabs-trigger-content]:bg-brand-primary-alt",
+    "hover:text-secondary hover:*:data-[slot=tabs-trigger-content]:bg-primary-hover",
+    "data-active:*:data-[slot=tabs-trigger-content]:forced-highlight data-active:*:data-[slot=tabs-trigger-content]:bg-brand-primary-alt data-active:hover:*:data-[slot=tabs-trigger-content]:bg-brand-primary-alt",
+    ACTIVE_BRAND,
     UNDERLINE_ACTIVE.brand
   ),
   "line-filled-gray": cn(
-    "hover:*:data-[slot=tabs-trigger-content]:inset-ring hover:*:data-[slot=tabs-trigger-content]:inset-ring-(--color-border-secondary)",
-    "data-active:*:data-[slot=tabs-trigger-content]:forced-highlight data-active:*:data-[slot=tabs-trigger-content]:bg-secondary data-active:*:data-[slot=tabs-trigger-content]:inset-ring data-active:*:data-[slot=tabs-trigger-content]:inset-ring-(--color-border-secondary)",
-    "data-active:text-secondary hover:text-secondary data-active:[&_svg]:text-fg-quaternary-hover",
+    "hover:text-secondary hover:*:data-[slot=tabs-trigger-content]:inset-ring hover:*:data-[slot=tabs-trigger-content]:inset-ring-(--color-border-secondary)",
+    "data-active:*:data-[slot=tabs-trigger-content]:forced-highlight data-active:*:data-[slot=tabs-trigger-content]:bg-secondary data-active:hover:*:data-[slot=tabs-trigger-content]:bg-secondary-hover data-active:*:data-[slot=tabs-trigger-content]:inset-ring data-active:*:data-[slot=tabs-trigger-content]:inset-ring-(--color-border-secondary)",
+    ACTIVE_GRAY,
     UNDERLINE_ACTIVE.gray
   ),
   "line-outline": cn(
-    "hover:*:data-[slot=tabs-trigger-content]:bg-primary-hover",
+    "hover:text-secondary hover:*:data-[slot=tabs-trigger-content]:bg-primary-hover",
     "data-active:*:data-[slot=tabs-trigger-content]:forced-highlight data-active:*:data-[slot=tabs-trigger-content]:bg-primary data-active:*:data-[slot=tabs-trigger-content]:inset-ring data-active:*:data-[slot=tabs-trigger-content]:inset-ring-(--color-border-secondary)",
-    "data-active:text-secondary hover:text-secondary data-active:[&_svg]:text-fg-quaternary-hover",
+    ACTIVE_GRAY,
     UNDERLINE_ACTIVE.gray
   ),
 }
@@ -367,6 +383,13 @@ const FILLED_V_BOX: Record<TabsSize, string> = {
   md: "h-9 px-lg text-sm [&_svg]:size-4",
   lg: "h-10 px-lg text-md [&_svg]:size-5",
 }
+
+/** Tab bị khoá không đổi gì khi trỏ (Figma không có trạng thái đó): bỏ mọi class hover, đỡ phải viết luật đè lại từng kiểu. */
+const withoutHover = (cls: string) =>
+  cls
+    .split(" ")
+    .filter((c) => !c.includes("hover:"))
+    .join(" ")
 
 type TabsTriggerProps = Omit<TabsPrimitive.Tab.Props, "className"> & {
   className?: string
@@ -387,30 +410,32 @@ function TabsTrigger({ className, iconOnly, children, ...props }: TabsTriggerPro
     cls = cn(
       UNDERLINE[orientation],
       vertical ? LINE_V_BOX[size] : LINE_BOX[size],
-      "hover:text-secondary data-active:text-brand-secondary data-active:[&_svg]:text-fg-brand-secondary-hover",
+      "hover:text-secondary",
+      ACTIVE_BRAND,
       FOCUS[ring],
       UNDERLINE_ACTIVE.brand
     )
   } else if (filled) {
     cls = cn(UNDERLINE[orientation], FILLED_OUTER[orientation][size], FILLED[type], FOCUS_FILLED[ring])
   } else {
-    cls = cn(BOX[size], PILL[type], type !== "track" && FOCUS[ring], DISABLED_HOVER, vertical && "justify-start")
+    cls = cn(BOX[size], PILL[type], type !== "track" && FOCUS[ring], vertical && "justify-start")
   }
+  cls = cn(
+    TRIGGER_BASE,
+    !vertical && !filled && "justify-center",
+    cls,
+    // Chỉ icon (đặt sau cls để thắng đệm theo cỡ): tab vuông; Figma line chỉ icon rộng 36, đệm 10 hai bên.
+    iconOnly && !filled && !line && "aspect-square justify-center px-0",
+    iconOnly && line && !vertical && "px-lg"
+  )
+  if (props.disabled) cls = cn(withoutHover(cls), (line || filled) && NO_LINE_DISABLED)
 
   return (
     <TabsPrimitive.Tab
       data-slot="tabs-trigger"
       data-value={props.value === undefined ? undefined : String(props.value)}
       data-icon-only={iconOnly ? "" : undefined}
-      className={cn(
-        TRIGGER_BASE,
-        !vertical && !filled && "justify-center",
-        cls,
-        // Chỉ icon (đặt sau cls để thắng đệm theo cỡ): tab vuông; Figma line chỉ icon rộng 36, đệm 10 hai bên.
-        iconOnly && !filled && !line && "aspect-square justify-center px-0",
-        iconOnly && line && !vertical && "px-lg",
-        className
-      )}
+      className={cn(cls, className)}
       {...props}
     >
       {filled ? (

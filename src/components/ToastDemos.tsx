@@ -56,6 +56,20 @@ function ToastTriggers() {
       >
         Notification
       </Button>
+      <Button
+        hierarchy="secondary"
+        onClick={() =>
+          toast.notification("Đã xong ảnh bìa mới", {
+            // eslint-disable-next-line @next/next/no-img-element
+            image: <img src="/examples/landscape.svg" alt="" />,
+            description: "Ảnh dùng được cho trang chủ và thư mời.",
+            secondaryAction: { label: "Bỏ qua" },
+            action: { label: "Xem ảnh" },
+          })
+        }
+      >
+        Notification có ảnh
+      </Button>
       <Button hierarchy="secondary" onClick={() => toast.snackbar("Đã xoá 1 thư", { action: { label: "Undo", onClick: () => toast.snackbar("Đã khôi phục") } })}>
         Snackbar
       </Button>

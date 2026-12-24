@@ -460,6 +460,8 @@ test.describe("date picker sheet trên điện thoại", () => {
       .click()
     const sheet = page.getByRole("dialog", { name: "Select dates" })
     await settled(sheet)
+    // Tiêu điểm vào chính sheet: vào chip đầu thì hàng chip cuộn về đầu, chip đang chọn khuất mất.
+    await expect(sheet).toBeFocused()
     const chips = sheet.getByRole("group", { name: "Date ranges" })
     const lastYear = chips.getByRole("button", { name: "Last year" })
     await expect(lastYear).toHaveAttribute("aria-pressed", "true")

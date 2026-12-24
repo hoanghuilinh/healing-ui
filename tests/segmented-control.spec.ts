@@ -1,5 +1,7 @@
 import { expect, test } from "@playwright/test"
 
+import { background, textColor, token } from "./colors"
+
 // Segmented control (docs/mapping/segmented-control.md): đo theo Figma (thanh 32 đến 44, mục tối thiểu 80, padding 2),
 // role radiogroup, mũi tên đổi lựa chọn, mục tắt bị bỏ qua, chia đều khi w-full.
 
@@ -72,3 +74,27 @@ test("segmented control: mọi mục rộng bằng mục dài nhất, chữ khô
     expect(bad, path).toEqual([])
   }
 })
+
+// Figma Segmented control item (15671:161): chọn, rồi chọn và đang trỏ.
+const SELECTED = [
+  { type: "default", id: "basic", rest: "--color-bg-primary", hover: "--color-bg-primary-hover", text: "--color-text-secondary" },
+  { type: "overlay", id: "overlay", rest: "--color-bg-overlay-control-light-pressed", hover: "--color-bg-overlay-control-light-hover", text: "--color-black" },
+  { type: "overlay-light", id: "overlay", rest: "--color-bg-overlay-control-light-pressed", hover: "--color-bg-overlay-control-light-hover", text: "--color-black" },
+] as const
+
+for (const theme of ["light", "dark"] as const)
+  test(`segmented control (${theme}): trỏ vào mục đang chọn thì vẫn là thẻ sáng, chữ giữ màu`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme: theme })
+    await page.goto(PAGE)
+    await page.waitForLoadState("networkidle")
+    for (const { type, id, ...want } of SELECTED) {
+      const group = section(page, id).locator(`[data-slot=segmented-control][data-type=${type}]`)
+      const chosen = group.getByRole("radio", { checked: true })
+      const text = await token(page, want.text)
+      expect(await background(chosen), type).toBe(await token(page, want.rest))
+      expect(await textColor(chosen), type).toBe(text)
+      await chosen.hover()
+      expect(await background(chosen), `${type}, đang trỏ`).toBe(await token(page, want.hover))
+      expect(await textColor(chosen), `${type}, đang trỏ`).toBe(text)
+    }
+  })

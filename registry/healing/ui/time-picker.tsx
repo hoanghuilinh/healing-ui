@@ -222,11 +222,11 @@ function TimeColumn({
 }
 
 // Khung cùng số đo với Select: icon 16 (xs, sm) hoặc 20 (md), icon lỗi và mũi tên 16, lề phải 8, 10, 12.
-// Mở: viền brand 2 dù focus đang ở menu. Chỉ đọc: trỏ vào không đổi viền.
+// Mở: viền brand 2 dù focus đang ở menu.
 const FRAME = [
   "cursor-pointer data-popup-open:after:inset-ring-2 data-popup-open:after:inset-ring-(--color-border-brand)",
   "data-popup-open:has-[[aria-invalid=true]]:after:inset-ring-(--color-border-error) data-disabled:cursor-not-allowed",
-  "has-[[readonly]]:cursor-default has-[[readonly]]:hover:after:inset-ring-(--color-border-control)",
+  "has-[[readonly]]:cursor-default",
   "[&>[data-slot=input-group-addon]]:cursor-[inherit] [&>[data-slot=input-group-error-icon]_svg]:size-4",
 ]
 const END: Record<TimePickerSize, string> = {

@@ -58,8 +58,10 @@ function AccordionItem({ className, ...props }: AccordionItemProps) {
         s.item,
         type === "divider" && "border-b border-secondary",
         type !== "divider" && [s.x, s.radius, "has-focus-visible:shadow-focus-ring"],
-        type === "card" && "border border-secondary bg-primary has-[[data-slot=accordion-trigger]:hover]:bg-primary-hover",
-        type === "filled" && "bg-secondary forced-edge has-[[data-slot=accordion-trigger]:hover]:bg-(--color-bg-secondary-hover)",
+        type === "card" &&
+          "border border-secondary bg-primary has-[[data-slot=accordion-trigger]:not([data-disabled]):hover]:bg-primary-hover",
+        type === "filled" &&
+          "bg-secondary forced-edge has-[[data-slot=accordion-trigger]:not([data-disabled]):hover]:bg-(--color-bg-secondary-hover)",
         "data-disabled:opacity-50",
         className
       )}
@@ -91,6 +93,7 @@ function AccordionTrigger({ className, icon, headingLevel = 3, children, ...prop
           s.title,
           s.icon,
           "[&_svg]:shrink-0 [&_svg]:text-fg-quaternary hover:[&>[data-slot=accordion-chevron]]:text-fg-quaternary-hover",
+          "data-disabled:hover-off",
           // divider: vòng focus quanh hàng tiêu đề; card, filled: quanh cả thẻ (ở AccordionItem).
           type === "divider" && "rounded-xs focus-visible:shadow-focus-ring",
           className

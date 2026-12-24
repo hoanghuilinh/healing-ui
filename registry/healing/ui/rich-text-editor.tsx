@@ -716,7 +716,7 @@ const FRAME = [
   "has-[[contenteditable]:focus]:inset-ring-2 has-[[contenteditable]:focus]:inset-ring-(--color-border-brand) has-[[contenteditable]:focus]:shadow-focus-ring-shadow-xs",
   "in-data-invalid:inset-ring-(--color-border-error) in-data-invalid:hover:inset-ring-(--color-border-error-hover)",
   "in-data-invalid:has-[[contenteditable]:focus]:inset-ring-(--color-border-error) in-data-invalid:has-[[contenteditable]:focus]:shadow-focus-ring-error-shadow-xs",
-  "data-readonly:bg-secondary data-readonly:shadow-none",
+  "data-readonly:bg-secondary data-readonly:shadow-none data-readonly:hover-off",
 ].join(" ")
 
 type ControlProps = Pick<
@@ -1026,7 +1026,7 @@ function EditorRoot({
             FRAME,
             size === "md" ? "h-[424px] rounded-xl" : "h-[352px] rounded-md",
             resizable && editable && "min-h-28 resize-y",
-            disabled && "cursor-not-allowed",
+            disabled && "cursor-not-allowed hover-off",
             contentClassName
           )}
         >

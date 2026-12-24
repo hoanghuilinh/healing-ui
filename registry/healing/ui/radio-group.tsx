@@ -31,7 +31,8 @@ const radioGroupItemVariants = cva(
     "aria-invalid:data-checked:bg-error-solid aria-invalid:data-checked:hover:bg-error-solid-hover aria-invalid:data-checked:focus-visible:shadow-focus-ring-error-shadow-xs-skeuomorphic",
     "data-invalid:data-checked:bg-error-solid data-invalid:data-checked:hover:bg-error-solid-hover data-invalid:data-checked:focus-visible:shadow-focus-ring-error-shadow-xs-skeuomorphic",
     // Khoá: cả vòng mờ 50%; chưa chọn thì nền bg-tertiary. Nhãn không mờ (Figma).
-    "data-disabled:cursor-not-allowed data-disabled:opacity-50 data-disabled:data-unchecked:bg-tertiary",
+    "data-disabled:cursor-not-allowed data-disabled:opacity-50 data-disabled:hover-off data-disabled:data-unchecked:bg-tertiary",
+    "data-readonly:cursor-default data-readonly:hover-off",
     // Trong FieldItem có FieldContent (canh trên): lùi 2 px để giữa dòng nhãn đầu, như Checkbox.
     "group-has-[>[data-slot=field-content]]/field:mt-xxs",
   ],

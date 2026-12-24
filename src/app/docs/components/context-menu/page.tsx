@@ -5,7 +5,7 @@ import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
 import { CONTEXT_MENU_SHADCN_MAP } from "@/lib/shadcn-map"
 
-import { BasicExample, CheckboxRadioExample, MobileExample } from "./examples"
+import { BasicExample, CheckboxRadioExample, MobileExample, PreviewExample } from "./examples"
 
 export const metadata: Metadata = { title: "Context menu" }
 
@@ -16,12 +16,18 @@ const ROOT_PROPS = [
 ] as const
 const TRIGGER_PROPS = [
   ["render", "đổi thẻ vùng bấm, ví dụ render={<li />}", "div"],
-  ["tabIndex", "0: vùng nhận focus để mở bằng Shift+F10, phím Menu", "không có"],
+  ["tabIndex", "-1: chỉ nhận focus khi bấm chuột · 0: Tab tới được, mở bằng Shift+F10, phím Menu", "-1"],
 ] as const
 const CONTENT_PROPS = [
   ["side, align, sideOffset, alignOffset", "vị trí so với con trỏ", "bottom, start, 0, 0"],
   ["collisionPadding", "khoảng cách tối thiểu tới mép màn hình", "8"],
+  ["preview", "thẻ phía trên menu: ContextMenuPreview; có thẻ thì trang phía sau tối và mờ đi", "không có"],
+  ["material", "solid · glass (nền trong mờ, dùng khi phía sau là ảnh)", "solid"],
   ["className", "đổi rộng; mặc định theo nội dung, từ 216 tới 320 px", "không có"],
+] as const
+const PREVIEW_PROPS = [
+  ["children", "bản xem trước của thứ đang nhấn; ảnh hoặc video là phần tử duy nhất thì phủ kín thẻ", "không có"],
+  ["className", "đổi cỡ, ví dụ h-60; mặc định 250 × 160, màn thấp thì co tới 80 để nhường chỗ cho menu", "không có"],
 ] as const
 const PART_PROPS = [
   ["ContextMenuItem", "như MenuItem: tone (default · danger), description, onClick, disabled", "không có"],
@@ -46,7 +52,8 @@ const CODE = `import {
 
 const COMPOSITION = `ContextMenu (size, open, onOpenChange)
 ├── ContextMenuTrigger (vùng bấm chuột phải)
-└── ContextMenuContent
+└── ContextMenuContent (preview, material)
+    ├── ContextMenuPreview (trong prop preview)
     ├── ContextMenuItem (tone, description)
     │   └── ContextMenuShortcut
     ├── ContextMenuCheckboxItem (checked)
@@ -86,6 +93,7 @@ export default function ContextMenuPage() {
           <li>Mở bằng phím: đặt tabIndex 0 ở ContextMenuTrigger để vùng nhận focus, rồi Shift+F10 hoặc phím Menu (trình duyệt gửi sự kiện contextmenu).</li>
           <li>Chuột phải và nhấn giữ khó tìm với người mới, người dùng bàn phím: luôn có thêm nút ba chấm (Menu) cho cùng hành động.</li>
           <li>Đóng bằng Esc hoặc bấm ra ngoài; focus về vùng đã mở menu.</li>
+          <li>Thẻ xem trước chỉ để nhìn (aria-hidden): không đặt nút, link bên trong; thông tin cần đọc thì để ở phần tử đang nhấn.</li>
         </>
       }
       comparison={<ComparisonList current="context-menu" items={COMPARE} />}
@@ -97,8 +105,16 @@ export default function ContextMenuPage() {
           <Section level={3} id="checkbox-radio" title="Bật tắt, chọn một" note="size sm; ContextMenuCheckboxItem, ContextMenuRadioItem giữ menu mở khi bấm.">
             <CheckboxRadioExample />
           </Section>
-          <Section level={3} id="mobile" title="Mobile (iOS)" note="Figma Mobile context menu: size mobile, khung lề ngang 16, dòng 44 Text sm Semibold, icon 20 đặt cuối dòng (className ml-auto). Nhấn giữ là cử chỉ phụ: mọi lệnh cần có cách khác (nút More). Thẻ xem trước (showPreview) chưa làm.">
+          <Section level={3} id="mobile" title="Mobile (iOS)" note="Figma Mobile context menu: size mobile, khung lề ngang 16, dòng 44 Text sm Semibold, icon 20 đặt cuối dòng (className ml-auto). Nhấn giữ là cử chỉ phụ: mọi lệnh cần có cách khác (nút More).">
             <MobileExample />
+          </Section>
+          <Section
+            level={3}
+            id="preview"
+            title="Thẻ xem trước"
+            note="Nhấn giữ (hoặc chuột phải) vào ảnh: prop preview hiện thẻ 250 × 160 phía trên menu, trang phía sau tối và mờ đi. material glass là nền trong mờ, dùng khi phía sau là ảnh. Nút ba chấm trên ảnh mở cùng các lệnh cho người không nhấn giữ được."
+          >
+            <PreviewExample />
           </Section>
         </>
       }
@@ -106,6 +122,7 @@ export default function ContextMenuPage() {
         { name: "ContextMenu", rows: ROOT_PROPS },
         { name: "ContextMenuTrigger", rows: TRIGGER_PROPS },
         { name: "ContextMenuContent", rows: CONTENT_PROPS },
+        { name: "ContextMenuPreview", rows: PREVIEW_PROPS },
         { name: "Phần con (dùng chung với Menu)", rows: PART_PROPS },
       ]}
       shadcnDiff={
@@ -119,7 +136,9 @@ export default function ContextMenuPage() {
         <>
           <li>Figma vẽ con trỏ và menu cách con trỏ 10 px để trình bày; code mở menu sát điểm bấm (Base UI lệch vài px để dòng đầu nằm dưới con trỏ).</li>
           <li>type simple, advanced là nội dung mẫu (có icon hay không), không phải prop.</li>
-          <li>Mobile context menu (18266:338) là size mobile (dòng 44, icon 20); thẻ xem trước (showPreview) chưa làm.</li>
+          <li>Mobile context menu (18266:338) là size mobile (dòng 44, icon 20); showPreview là prop preview, slot preview là ContextMenuPreview.</li>
+          <li>Figma để lớp nền tối và mờ cho màn hình tự đặt; code tự thêm lớp này khi có preview (đen 50% như màn hình mẫu trong Figma, kèm làm mờ).</li>
+          <li>Cỡ mobile trong Figma không viền vì luôn nằm trên nền tối; code thêm viền mảnh để thấy được mép khi mở trên trang ở giao diện tối.</li>
         </>
       }
     />

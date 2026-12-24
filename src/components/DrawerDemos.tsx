@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { BellIcon } from "@healing-icons/react"
+import { BellIcon, CheckIcon, FolderIcon, SortVerticalIcon, ImageIcon } from "@healing-icons/react"
 import { CircleInfoIcon } from "@healing-icons/react/fill"
 
 import { cn } from "@/registry/healing/lib/utils"
@@ -25,10 +25,12 @@ import {
   DrawerTitle,
   DrawerTrigger,
 } from "@/registry/healing/ui/drawer"
+import { FeaturedIcon } from "@/registry/healing/ui/featured-icon"
 import { Field, FieldLabel } from "@/registry/healing/ui/field"
 import { Input } from "@/registry/healing/ui/input"
 import { Label } from "@/registry/healing/ui/label"
 import { Link } from "@/registry/healing/ui/link"
+import { SearchBar } from "@/registry/healing/ui/search-bar"
 
 const STEPS = [
   ["Thông tin dự án", "Tên và mô tả ngắn."],
@@ -165,6 +167,201 @@ export function DrawerSheetDemo({ detent = "fit", label }: { detent?: "fit" | "l
         </DrawerFooter>
       </DrawerContent>
     </Drawer>
+  )
+}
+
+const FOLDERS = [
+  ["Ảnh gia đình", 128],
+  ["Bản vẽ", 36],
+  ["Biên lai", 214],
+  ["Chuyến đi", 62],
+  ["Công thức nấu ăn", 19],
+  ["Ghi chú", 47],
+  ["Hợp đồng", 8],
+  ["Màn hình", 305],
+  ["Sách", 24],
+] as const
+
+/** Bốn bố cục phần đầu còn lại của Bottom sheet (Figma .Bottom sheet header type). */
+export function DrawerSheetHeadersDemo() {
+  const [query, setQuery] = React.useState("")
+  const [folder, setFolder] = React.useState<string>("Chuyến đi")
+  const found = FOLDERS.filter(([name]) => name.toLowerCase().includes(query.trim().toLowerCase()))
+  return (
+    <div className="flex flex-wrap gap-md">
+      <Drawer side="bottom">
+        <DrawerTrigger render={<Button hierarchy="secondary" />}>Tiêu đề giữa</DrawerTrigger>
+        <DrawerContent type="sheet">
+          <DrawerHeader
+            type="centered"
+            leading={<DrawerClose render={<Button size="sm" hierarchy="tertiary" />}>Huỷ</DrawerClose>}
+            actions={<DrawerClose render={<Button size="sm" hierarchy="tertiary" />}>Xong</DrawerClose>}
+          >
+            <DrawerTitle>Đổi tên album</DrawerTitle>
+            <DrawerDescription>Người xem thấy tên mới ngay</DrawerDescription>
+          </DrawerHeader>
+          <DrawerBody className="pb-3xl">
+            <Field>
+              <FieldLabel>Tên album</FieldLabel>
+              <Input defaultValue="Đà Lạt tháng 12" />
+            </Field>
+          </DrawerBody>
+        </DrawerContent>
+      </Drawer>
+
+      <Drawer side="bottom">
+        <DrawerTrigger render={<Button hierarchy="secondary" />}>Icon ở giữa</DrawerTrigger>
+        <DrawerContent type="sheet">
+          <DrawerHeader
+            type="featured"
+            icon={
+              <FeaturedIcon color="success">
+                <CheckIcon />
+              </FeaturedIcon>
+            }
+          >
+            <DrawerTitle>Đã gửi lời mời</DrawerTitle>
+            <DrawerDescription>Người nhận có 7 ngày để mở album từ email.</DrawerDescription>
+          </DrawerHeader>
+          <DrawerFooter>
+            <DrawerClose render={<Button size="lg" />}>Xong</DrawerClose>
+          </DrawerFooter>
+        </DrawerContent>
+      </Drawer>
+
+      <Drawer side="bottom" onOpenChange={(open) => open && setQuery("")}>
+        <DrawerTrigger render={<Button hierarchy="secondary" />}>Tiêu đề lớn</DrawerTrigger>
+        <DrawerContent type="sheet" detent="large">
+          <DrawerHeader type="large-title">
+            <DrawerTitle>Chuyển tới thư mục</DrawerTitle>
+            <DrawerDescription>Đang ở: {folder}</DrawerDescription>
+          </DrawerHeader>
+          <SearchBar value={query} onValueChange={setQuery} searchLabel="Tìm thư mục" />
+          <DrawerBody>
+            {found.length > 0 ? (
+              <DrawerActionGroup variant="plain">
+                {found.map(([name, count]) => (
+                  <DrawerActionItem key={name} selected={name === folder} description={`${count} mục`} onClick={() => setFolder(name)}>
+                    <FolderIcon />
+                    {name}
+                  </DrawerActionItem>
+                ))}
+              </DrawerActionGroup>
+            ) : (
+              <p className="py-3xl text-center text-sm text-tertiary">Không có thư mục nào tên như vậy.</p>
+            )}
+          </DrawerBody>
+        </DrawerContent>
+      </Drawer>
+
+      <Drawer side="bottom">
+        <DrawerTrigger render={<Button hierarchy="secondary" />}>Có ảnh</DrawerTrigger>
+        <DrawerContent type="sheet">
+          <DrawerHeader
+            type="media"
+            // eslint-disable-next-line @next/next/no-img-element
+            media={<img src="/examples/landscape.svg" alt="" />}
+          >
+            <DrawerTitle>Đà Lạt tháng 12</DrawerTitle>
+            <DrawerDescription>62 ảnh, 5 người cùng thêm</DrawerDescription>
+          </DrawerHeader>
+          <DrawerBody className="text-secondary">
+            Album mở tới hết tháng 1. Sau ngày đó người được mời vẫn xem được nhưng không thêm ảnh nữa.
+          </DrawerBody>
+          <DrawerFooter>
+            <DrawerClose render={<Button size="lg" />}>Mở album</DrawerClose>
+          </DrawerFooter>
+        </DrawerContent>
+      </Drawer>
+    </div>
+  )
+}
+
+const SORTS = [
+  ["new", "Mới nhất", "Ảnh vừa thêm nằm trên cùng"],
+  ["old", "Cũ nhất", "Ảnh thêm đầu tiên nằm trên cùng"],
+  ["name", "Theo tên", "A đến Z"],
+] as const
+const SIZES = [
+  ["small", "Nhỏ"],
+  ["medium", "Vừa"],
+  ["large", "Lớn"],
+] as const
+
+/** Sheet danh sách (Figma Bottom sheet type=list): chạm mục là chọn rồi đóng, không có chân; mục có mũi tên mở bước sau. */
+export function DrawerSheetListDemo() {
+  const [sort, setSort] = React.useState<string>("new")
+  const [size, setSize] = React.useState<string>("medium")
+  const [step, setStep] = React.useState<"menu" | "sort" | "size">("menu")
+  const [from, setFrom] = React.useState<"sort" | "size" | null>(null)
+  const sortName = SORTS.find(([value]) => value === sort)![1]
+  const sizeName = SIZES.find(([value]) => value === size)![1]
+  const back = () => {
+    setFrom(step === "menu" ? null : step)
+    setStep("menu")
+  }
+  const sortItems = SORTS.map(([value, label, description]) => (
+    <DrawerActionItem key={value} selected={value === sort} description={description} layout="stacked" onClick={() => setSort(value)}>
+      {label}
+    </DrawerActionItem>
+  ))
+  return (
+    <div className="flex flex-wrap items-center gap-md">
+      <Drawer side="bottom">
+        <DrawerTrigger render={<Button hierarchy="secondary" />}>Sắp xếp</DrawerTrigger>
+        <DrawerContent type="sheet">
+          <DrawerHeader>
+            <DrawerTitle>Sắp xếp ảnh</DrawerTitle>
+          </DrawerHeader>
+          <DrawerBody>
+            <DrawerActionGroup variant="plain">{sortItems}</DrawerActionGroup>
+          </DrawerBody>
+        </DrawerContent>
+      </Drawer>
+
+      <Drawer
+        side="bottom"
+        onOpenChange={(open) => {
+          if (!open) return
+          setStep("menu")
+          setFrom(null)
+        }}
+      >
+        <DrawerTrigger render={<Button hierarchy="secondary" />}>Cách hiển thị</DrawerTrigger>
+        <DrawerContent type="sheet">
+          <DrawerHeader onBack={step === "menu" ? undefined : back} backLabel="Quay lại">
+            <DrawerTitle>{step === "menu" ? "Cách hiển thị" : step === "sort" ? "Sắp xếp ảnh" : "Cỡ ảnh"}</DrawerTitle>
+          </DrawerHeader>
+          <DrawerBody>
+            {step === "menu" ? (
+              <DrawerActionGroup key="menu" variant="plain">
+                <DrawerActionItem chevron autoFocus={from === "sort"} description={sortName} onClick={() => setStep("sort")}>
+                  <SortVerticalIcon />
+                  Sắp xếp
+                </DrawerActionItem>
+                <DrawerActionItem chevron autoFocus={from === "size"} description={sizeName} onClick={() => setStep("size")}>
+                  <ImageIcon />
+                  Cỡ ảnh
+                </DrawerActionItem>
+              </DrawerActionGroup>
+            ) : (
+              <DrawerActionGroup key={step} variant="plain">
+                {step === "sort"
+                  ? sortItems
+                  : SIZES.map(([value, label]) => (
+                      <DrawerActionItem key={value} selected={value === size} onClick={() => setSize(value)}>
+                        {label}
+                      </DrawerActionItem>
+                    ))}
+              </DrawerActionGroup>
+            )}
+          </DrawerBody>
+        </DrawerContent>
+      </Drawer>
+      <p className="text-sm text-tertiary" aria-live="polite">
+        {sortName}, ảnh cỡ {sizeName.toLowerCase()}
+      </p>
+    </div>
   )
 }
 

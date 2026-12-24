@@ -23,9 +23,10 @@ const inputVariants = cva(
     "aria-invalid:focus:inset-ring-(--color-border-error) aria-invalid:focus:shadow-focus-ring-error-shadow-xs",
     "in-data-invalid:inset-ring-(--color-border-error) in-data-invalid:hover:inset-ring-(--color-border-error-hover)",
     "in-data-invalid:focus:inset-ring-(--color-border-error) in-data-invalid:focus:shadow-focus-ring-error-shadow-xs",
-    "disabled:cursor-not-allowed disabled:opacity-50",
+    // Khoá, chỉ đọc: trỏ vào không đổi viền (hover-off).
+    "disabled:cursor-not-allowed disabled:opacity-50 disabled:hover-off",
     // Chỉ đọc: thuộc tính readonly (variant read-only: khớp cả ô disabled nên không dùng).
-    "[&[readonly]]:bg-secondary [&[readonly]]:shadow-none [&[readonly]]:focus:shadow-focus-ring",
+    "[&[readonly]]:bg-secondary [&[readonly]]:shadow-none [&[readonly]]:hover-off [&[readonly]]:focus:shadow-focus-ring",
     "[&[readonly]]:aria-invalid:focus:shadow-focus-ring-error",
   ],
   {

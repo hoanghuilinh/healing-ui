@@ -92,6 +92,11 @@ const SIZE: Record<ToastSize, { box: string; icon: string; title: string; link: 
   lg: { box: "items-start gap-xl rounded-xl px-xl pt-xl pb-2xl", icon: "[&>svg]:size-5", title: "text-sm font-medium", link: "sm" },
 }
 
+// Thẻ nằm sau khi chồng toast đang thu gọn: cao bằng toast trên cùng, nội dung phủ bằng chính màu nền của thẻ, chỉ còn mép thẻ ló ra.
+// Không có phần này thì thông báo cao nằm sau toast thấp sẽ lòi chữ ra dưới toast trên cùng (sonner chỉ ẩn nội dung của toast mặc định của nó).
+const IN_STACK =
+  "relative h-full overflow-clip after:pointer-events-none after:absolute after:inset-px after:rounded-[inherit] after:bg-inherit after:opacity-0 after:transition-opacity after:duration-(--duration-slower) motion-reduce:after:transition-none in-[[data-front=false][data-expanded=false]]:min-h-0 in-[[data-front=false][data-expanded=false]]:after:opacity-100"
+
 type ToastViewProps = Omit<React.ComponentProps<"div">, "title"> & {
   title: React.ReactNode
   /** Mô tả, chỉ hiện ở size lg. */
@@ -222,14 +227,14 @@ type ToastOptions = Omit<ToastViewProps, "title" | "onClose" | keyof React.HTMLA
   }
 
 type ToastId = string | number
-type ShowOptions = Pick<ExternalToast, "id" | "duration" | "onDismiss" | "onAutoClose">
+type ShowOptions = Pick<ExternalToast, "id" | "duration" | "onDismiss" | "onAutoClose"> & { className?: string }
 
 // id nơi dùng đặt → toast đang hiện của id đó. Đóng rồi thì lần gọi sau là một toast mới: sonner gỡ toast theo id 200 ms sau khi đóng, nên hiện
 // lại đúng id ấy trong lúc chờ thì toast mới bị gỡ theo.
 const shown = new Map<ToastId, ToastId>()
 
 /** Đưa nội dung vào hàng đợi của sonner. close: cho nút X và các hành động trong toast. */
-function show(render: (close: () => void) => React.ReactElement, { id, duration, onDismiss, onAutoClose }: ShowOptions): ToastId {
+function show(render: (close: () => void) => React.ReactElement, { id, duration, onDismiss, onAutoClose, className }: ShowOptions): ToastId {
   const forget = (toastId: ToastId) => {
     if (id != null && shown.get(id) === toastId) shown.delete(id)
   }
@@ -246,7 +251,7 @@ function show(render: (close: () => void) => React.ReactElement, { id, duration,
         forget(toastId)
         sonnerToast.dismiss(toastId)
       }),
-    { id: id == null ? undefined : shown.get(id), duration, onDismiss: closed(onDismiss), onAutoClose: closed(onAutoClose) },
+    { id: id == null ? undefined : shown.get(id), duration, className, onDismiss: closed(onDismiss), onAutoClose: closed(onAutoClose) },
   )
   if (id == null) return toastId
   shown.set(id, toastId)
@@ -276,6 +281,7 @@ function toast(title: React.ReactNode, options: ToastOptions = {}) {
     (close) => (
       <ToastView
         title={title}
+        className={IN_STACK}
         {...view}
         action={thenClose(action, close)}
         secondaryAction={thenClose(secondaryAction, close)}
@@ -324,6 +330,11 @@ type NotificationViewProps = Omit<React.ComponentProps<"div">, "title"> & {
   icon?: React.ReactNode
   /** Avatar 40 thay icon (type avatar); kèm time cạnh tiêu đề. */
   avatar?: React.ReactNode
+  /**
+   * Ảnh thay icon, avatar (type image): thẻ img hoặc Image. Thẻ rộng từ 448: ảnh 160 phủ hết chiều cao bên trái, cả thẻ rộng tới 496;
+   * hẹp hơn (điện thoại): ảnh cao 160 nằm dưới chữ.
+   */
+  image?: React.ReactNode
   /** Thời gian cạnh tiêu đề (type avatar): Text sm text-quaternary. */
   time?: React.ReactNode
   /** 0 đến 100: thanh tiến độ md có nhãn dưới (type progress-indicator). */
@@ -342,7 +353,7 @@ type NotificationViewProps = Omit<React.ComponentProps<"div">, "title"> & {
 }
 
 /**
- * Hình một notification theo Figma: rộng 400, nền bg-primary_alt, viền trong border-secondary_alt, bo xl, shadow-lg, đệm 16.
+ * Hình một notification theo Figma: rộng 400 (có ảnh 496), nền bg-primary_alt, viền trong border-secondary_alt, bo xl, shadow-lg, đệm 16.
  * Icon outline cách chữ 8 (chữ lùi 2), icon modern, avatar, tiến độ cách 16. Chữ chừa 32 bên phải cho nút X.
  * Gọi bằng toast.notification(); dùng trực tiếp khi cần vẽ tĩnh hoặc đặt trong trung tâm thông báo.
  */
@@ -352,6 +363,7 @@ function NotificationView({
   intent,
   icon,
   avatar,
+  image,
   time,
   progress,
   progressLabel,
@@ -365,67 +377,103 @@ function NotificationView({
 }: NotificationViewProps) {
   const labels = useLabels("toast", LABELS)
   const hasProgress = progress != null
-  const iconIntent: NotificationIntent | undefined = intent ?? (hasProgress && !avatar ? "gray" : undefined)
+  const iconIntent: NotificationIntent | undefined = intent ?? (hasProgress && !avatar && image == null ? "gray" : undefined)
   const outline = iconIntent != null && iconIntent !== "gray" && !avatar
   const media = avatar ?? (iconIntent ? (
     <FeaturedIcon size="md" type={outline ? "outline" : "modern"} color={iconIntent}>
       {icon ?? (hasProgress ? <CloudUploadIcon /> : NOTIFICATION_ICON[iconIntent])}
     </FeaturedIcon>
   ) : null)
+  const text = (
+    <div className="flex flex-col gap-xs pr-5xl text-sm">
+      <p data-slot="notification-title" className="flex flex-wrap items-baseline gap-x-md">
+        <span className="line-clamp-2 font-semibold text-primary">{title}</span>
+        {time != null ? <span className="text-quaternary">{time}</span> : null}
+      </p>
+      {description != null ? (
+        <p data-slot="notification-description" className="text-secondary">
+          {description}
+        </p>
+      ) : null}
+    </div>
+  )
+  const bar = hasProgress ? (
+    <div data-slot="notification-progress" className="flex flex-col gap-md">
+      <Progress value={progress} size="md" aria-label={progressLabel ?? labels.progress} />
+      <span aria-hidden className="self-end text-sm font-medium text-secondary tabular-nums">
+        {progressText ?? `${Math.round(progress)}%`}
+      </span>
+    </div>
+  ) : null
+  const actions =
+    action || secondaryAction ? (
+      <div className="flex items-center gap-xl">
+        {secondaryAction ? (
+          <Link size="sm" hierarchy="gray" href={secondaryAction.href} onClick={secondaryAction.onClick}>
+            {secondaryAction.label}
+          </Link>
+        ) : null}
+        {action ? (
+          <Link size="sm" hierarchy="color" href={action.href} onClick={action.onClick}>
+            {action.label}
+          </Link>
+        ) : null}
+      </div>
+    ) : null
+  const hasRest = bar != null || actions != null
   return (
     <div
       data-slot="notification"
       data-intent={iconIntent}
+      data-image={image != null ? "" : undefined}
       role={iconIntent === "error" ? "alert" : undefined}
       className={cn(
-        "pointer-events-auto relative flex w-full max-w-100 rounded-xl bg-primary-alt p-2xl shadow-lg inset-ring inset-ring-(--color-border-secondary-alt)",
-        outline ? "gap-md" : "gap-2xl",
+        "pointer-events-auto relative w-full rounded-xl bg-primary-alt shadow-lg inset-ring inset-ring-(--color-border-secondary-alt)",
+        image != null ? "@container max-w-124" : ["flex max-w-100 p-2xl", outline ? "gap-md" : "gap-2xl"],
         className
       )}
       {...props}
     >
-      {media ? <span className="flex shrink-0">{media}</span> : null}
-      <div className={cn("flex min-w-0 flex-1 flex-col", hasProgress ? "gap-2xl" : "gap-xl", outline && "pt-xxs")}>
-        <div className="flex flex-col gap-xs pr-5xl text-sm">
-          <p data-slot="notification-title" className="flex flex-wrap items-baseline gap-x-md">
-            <span className="line-clamp-2 font-semibold text-primary">{title}</span>
-            {time != null ? <span className="text-quaternary">{time}</span> : null}
-          </p>
-          {description != null ? (
-            <p data-slot="notification-description" className="text-secondary">
-              {description}
-            </p>
+      {image != null ? (
+        // Xếp theo bề rộng của chính thẻ: hẹp thì chữ, ảnh, hành động từ trên xuống; từ 448 thì ảnh thành cột trái cao hết thẻ.
+        <div className="grid gap-2xl p-2xl @md:min-h-32 @md:grid-cols-[10rem_minmax(0,1fr)] @md:grid-rows-[1fr_auto] @md:gap-x-3xl @md:gap-y-0 @md:p-0 @md:pr-2xl">
+          <div className={cn("@md:col-start-2 @md:pt-2xl", hasRest ? "@md:pb-xl" : "@md:pb-2xl")}>{text}</div>
+          <div
+            data-slot="notification-image"
+            className="relative h-40 overflow-hidden rounded-sm bg-secondary after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:inset-ring after:inset-ring-(--color-border-image) @md:col-start-1 @md:row-span-2 @md:row-start-1 @md:h-auto @md:rounded-l-xl @md:rounded-r-none [&_img]:absolute [&_img]:size-full [&_img]:object-cover"
+          >
+            {image}
+          </div>
+          {hasRest ? (
+            <div className="flex flex-col gap-xl @md:col-start-2 @md:pb-2xl">
+              {bar}
+              {actions}
+            </div>
           ) : null}
         </div>
-        {hasProgress ? (
-          <div data-slot="notification-progress" className="flex flex-col gap-md">
-            <Progress value={progress} size="md" aria-label={progressLabel ?? labels.progress} />
-            <span aria-hidden className="self-end text-sm font-medium text-secondary tabular-nums">
-              {progressText ?? `${Math.round(progress)}%`}
-            </span>
+      ) : (
+        <>
+          {media ? <span className="flex shrink-0">{media}</span> : null}
+          <div className={cn("flex min-w-0 flex-1 flex-col", hasProgress ? "gap-2xl" : "gap-xl", outline && "pt-xxs")}>
+            {text}
+            {bar}
+            {actions}
           </div>
-        ) : null}
-        {action || secondaryAction ? (
-          <div className="flex items-center gap-xl">
-            {secondaryAction ? (
-              <Link size="sm" hierarchy="gray" href={secondaryAction.href} onClick={secondaryAction.onClick}>
-                {secondaryAction.label}
-              </Link>
-            ) : null}
-            {action ? (
-              <Link size="sm" hierarchy="color" href={action.href} onClick={action.onClick}>
-                {action.label}
-              </Link>
-            ) : null}
-          </div>
-        ) : null}
-      </div>
+        </>
+      )}
       {onClose ? (
         <CloseButton size="sm" accessibleLabel={closeLabel ?? labels.close} onClick={onClose} className="absolute top-md right-md" />
       ) : null}
     </div>
   )
 }
+
+// Thông báo có ảnh rộng 496, các toast khác rộng bằng danh sách (390); từ 600 trở xuống sonner cho mọi toast rộng bằng màn hình.
+const WIDE = "min-[601px]:w-124 min-[601px]:data-[x-position=center]:ml-[calc((100%-31rem)/2)]"
+// Nằm sau một toast hẹp hơn thì cắt phần thò ra. Chỉ cắt hình, không đổi bề rộng: đổi bề rộng làm chữ xếp lại và sonner đo sai chiều cao.
+// Lớp phủ phải trùm cả mép (ảnh chạm mép thẻ) nên tự vẽ lại viền của thẻ.
+const WIDE_IN_STACK =
+  "after:inset-0 after:inset-ring after:inset-ring-(--color-border-secondary-alt) min-[601px]:transition-[clip-path] min-[601px]:duration-(--duration-slower) min-[601px]:[clip-path:inset(-3rem_round_var(--radius-xl))] motion-reduce:transition-none min-[601px]:in-[[data-front=false][data-expanded=false]]:[clip-path:inset(var(--toast-cut)_round_var(--radius-xl))]"
 
 type NotificationOptions = Omit<NotificationViewProps, "title" | "onClose" | keyof React.HTMLAttributes<HTMLDivElement>> &
   Pick<ExternalToast, "id" | "duration" | "onDismiss" | "onAutoClose"> & {
@@ -444,13 +492,20 @@ function notification(title: React.ReactNode, options: NotificationOptions = {})
     (close) => (
       <NotificationView
         title={title}
+        className={cn(IN_STACK, view.image != null && WIDE_IN_STACK)}
         {...view}
         action={thenClose(action, close)}
         secondaryAction={thenClose(secondaryAction, close)}
         onClose={closable ? close : undefined}
       />
     ),
-    { id, duration: duration ?? (action || secondaryAction || view.progress != null ? Infinity : 5000), onDismiss, onAutoClose },
+    {
+      id,
+      duration: duration ?? (action || secondaryAction || view.progress != null ? Infinity : 5000),
+      onDismiss,
+      onAutoClose,
+      className: view.image != null ? WIDE : undefined,
+    },
   )
 }
 toast.notification = notification
@@ -518,12 +573,58 @@ function snackbar(message: React.ReactNode, options: SnackbarOptions = {}) {
   const { id, duration, onDismiss, onAutoClose, closable = false, action, closeLabel } = options
   return show(
     (close) => (
-      <SnackbarView message={message} closeLabel={closeLabel} action={thenClose(action, close)} onClose={closable ? close : undefined} />
+      <SnackbarView
+        message={message}
+        className={IN_STACK}
+        closeLabel={closeLabel}
+        action={thenClose(action, close)}
+        onClose={closable ? close : undefined}
+      />
     ),
     { id, duration: duration ?? (action ? 10000 : 5000), onDismiss, onAutoClose },
   )
 }
 toast.snackbar = snackbar
+
+/**
+ * Focus bằng phím vào một toast thì mở cả chồng và dừng đếm giờ như khi rê chuột. Sonner chỉ làm vậy với chuột và phím Alt+T, nên đi bằng Tab
+ * thì nút của toast nằm sau bị toast trên cùng che, và toast tự ẩn ngay lúc đang đứng trong nó. Esc: thu chồng lại, trả focus về chỗ cũ.
+ */
+function openWhileFocused(region: HTMLElement | null) {
+  if (!region) return
+  const listOf = (event: Event) => (event.target as Element).closest("[data-sonner-toaster]")
+  const onFocusIn = (event: FocusEvent) => {
+    const list = listOf(event)
+    if (list && list !== event.target && (event.target as Element).matches(":focus-visible")) {
+      list.dispatchEvent(new MouseEvent("mousemove", { bubbles: true }))
+    }
+  }
+  const onFocusOut = (event: FocusEvent) => {
+    const list = listOf(event)
+    const to = event.relatedTarget as Node | null
+    if (list && !list.contains(to) && !list.matches(":hover")) {
+      list.dispatchEvent(new MouseEvent("mouseout", { bubbles: true, relatedTarget: to ?? document.body }))
+    }
+  }
+  const onKeyDown = (event: KeyboardEvent) => {
+    if (event.key === "Escape" && listOf(event)) (event.target as HTMLElement).blur()
+  }
+  region.addEventListener("focusin", onFocusIn)
+  region.addEventListener("focusout", onFocusOut)
+  region.addEventListener("keydown", onKeyDown)
+  return () => {
+    region.removeEventListener("focusin", onFocusIn)
+    region.removeEventListener("focusout", onFocusOut)
+    region.removeEventListener("keydown", onKeyDown)
+  }
+}
+
+// Phần cắt của thông báo rộng khi nằm sau toast hẹp hơn (xem WIDE_IN_STACK), theo phía mà danh sách bám vào.
+const CUT = {
+  left: "0 calc(100% - var(--toast-front-width)) 0 0",
+  center: "0 calc(50% - var(--toast-front-width) / 2)",
+  right: "0 0 0 calc(100% - var(--toast-front-width))",
+}
 
 type ToasterProps = Omit<SonnerProps, "toastOptions" | "richColors" | "closeButton" | "icons" | "theme" | "invert">
 
@@ -547,16 +648,21 @@ function Toaster({
   const labels = useLabels("toast", LABELS)
   return (
     <Sonner
+      ref={openWhileFocused}
       position={position}
       gap={gap}
       visibleToasts={visibleToasts}
       offset={offset}
       mobileOffset={mobileOffset}
       // Thanh ở đáy hiện ra lúc toast đang mở thì toast trượt lên, không nhảy. CSS của sonner không nằm trong layer nên cần !important.
-      className={cn("transition-[bottom]! duration-(--duration-normal)! ease-standard! motion-reduce:transition-none!", className)}
+      className={cn(
+        "transition-[bottom]! duration-(--duration-normal)! ease-standard! motion-reduce:transition-none!",
+        "[--toast-front-width:var(--width)] has-[[data-front=true]_[data-image]]:[--toast-front-width:31rem]",
+        className
+      )}
       containerAriaLabel={labels.region}
-      toastOptions={{ unstyled: true, className: "w-full" }}
-      style={{ "--width": "390px", ...style } as React.CSSProperties}
+      toastOptions={{ unstyled: true, className: "w-full", classNames: { content: "h-full", title: "h-full" } }}
+      style={{ "--width": "390px", "--toast-cut": CUT[position.split("-")[1] as keyof typeof CUT], ...style } as React.CSSProperties}
       {...props}
     />
   )

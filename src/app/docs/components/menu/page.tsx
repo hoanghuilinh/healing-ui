@@ -14,6 +14,7 @@ import {
   IconTriggerExample,
   SizesExample,
   SubmenuExample,
+  SwitchExample,
 } from "./examples"
 
 export const metadata: Metadata = { title: "Menu" }
@@ -43,6 +44,7 @@ const ITEM_PROPS = [
 ] as const
 const CHECK_PROPS = [
   ["checked, defaultChecked, onCheckedChange", "MenuCheckboxItem: bật, tắt; dấu check brand ở cuối dòng", "false"],
+  ["indicator", "MenuCheckboxItem: check (dấu check khi bật, cho lựa chọn hiển thị) · switch (công tắc luôn thấy ở cuối dòng, cho thiết lập có hiệu lực ngay)", "check"],
   ["value, defaultValue, onValueChange", "MenuRadioGroup: giá trị đang chọn", "không có"],
   ["value", "MenuRadioItem: giá trị của dòng; đang chọn có chấm brand ở cuối dòng", "bắt buộc"],
 ] as const
@@ -75,7 +77,7 @@ const COMPOSITION = `Menu (size, open, onOpenChange)
 └── MenuContent (side, align)
     ├── MenuItem (tone, description)
     │   └── MenuShortcut
-    ├── MenuCheckboxItem (checked)
+    ├── MenuCheckboxItem (checked, indicator)
     ├── MenuRadioGroup (value)
     │   └── MenuRadioItem (value)
     ├── MenuGroup
@@ -115,6 +117,7 @@ export default function MenuPage() {
           <li>Bàn phím: Enter, Space, ↓ mở và vào dòng đầu; ↑ ↓ di chuyển, Home, End; gõ chữ nhảy tới dòng; Enter chọn; → mở menu con, ← đóng; Esc đóng và trả focus về nút.</li>
           <li>Nút chỉ có icon cần tên: IconButton accessibleLabel (ví dụ &quot;Thêm hành động&quot;).</li>
           <li>Dòng đang trỏ bằng phím có viền trong 2 px focus-ring ngoài nền hover. Dòng danger không chỉ khác màu: chữ ghi rõ hành động (Xoá) và đứng riêng sau vạch ngăn.</li>
+          <li>Công tắc trong dòng (indicator switch) chỉ để nhìn: cả dòng là một menuitemcheckbox, trình đọc màn hình đọc tên và đang bật hay tắt.</li>
           <li>Icon trong dòng là trang trí; MenuShortcut chỉ để nhìn, phím tắt thật xử lý ở trang (aria-keyshortcuts nếu có).</li>
         </>
       }
@@ -138,6 +141,9 @@ export default function MenuPage() {
           </Section>
           <Section level={3} id="checkbox-radio" title="Bật tắt, chọn một" note="MenuCheckboxItem có dấu check, MenuRadioItem có chấm brand ở cuối dòng; hai loại dòng này giữ menu mở khi bấm (closeOnClick mặc định false), MenuItem thì đóng.">
             <CheckboxRadioExample />
+          </Section>
+          <Section level={3} id="switch" title="Dòng có công tắc" note="MenuCheckboxItem indicator switch: công tắc 36 × 20 ở cuối dòng, canh giữa cả khi có mô tả; cho thiết lập có hiệu lực ngay. Bấm chỗ nào trong dòng cũng bật tắt, menu vẫn mở.">
+            <SwitchExample />
           </Section>
           <Section level={3} id="submenu" title="Menu con" note="MenuSubTrigger có chevron phải, giữ nền hover khi menu con mở (state open).">
             <SubmenuExample />
@@ -169,7 +175,7 @@ export default function MenuPage() {
         <>
           <li>type của Menu (button-simple, icon-simple, account-…) là nút mở tự chọn qua MenuTrigger render; account-card, integrations là Blocks.</li>
           <li>state hover, focused, active, open, disabled theo tương tác và prop disabled.</li>
-          <li>Phần cuối Switch, Checkbox, Radio (showTrailing) trong code là MenuCheckboxItem (dấu check) và MenuRadioItem (chấm); dòng có công tắc cũng dùng MenuCheckboxItem vì cùng vai trò bật tắt.</li>
+          <li>Phần cuối (showTrailing): Switch là MenuCheckboxItem indicator switch; Checkbox là MenuCheckboxItem (dấu check); Radio là MenuRadioItem (chấm); Badge đặt trong children.</li>
           <li>Menu header: header và avatar-group là MenuHeader (có avatar hay không); subheading là MenuLabel; search (ô lọc trong menu) dùng Combobox thay Menu, vì ô gõ trong role=menu xung đột phím gõ nhảy dòng.</li>
         </>
       }

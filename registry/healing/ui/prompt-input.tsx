@@ -48,15 +48,16 @@ function usePromptInput() {
 // Viền vẽ phía trong (inset-ring) như stroke INSIDE của Figma; focus: viền border-brand 2 px kèm vòng focus.
 // Tên class phải viết đủ: Tailwind đọc chữ trong tệp, ghép bằng ${…} thì không sinh CSS.
 const FOCUS = "has-[textarea:focus-visible]:inset-ring-2 has-[textarea:focus-visible]:inset-ring-(--color-border-brand)"
+// Đang nghe giọng nói thì ô chỉ đọc: trỏ vào không đổi viền, bóng.
 const VARIANT: Record<PromptInputVariant, string> = {
   outline: cn(
-    "bg-primary shadow-xs inset-ring inset-ring-(--color-border-primary) hover:inset-ring-(--color-border-primary-hover)",
+    "bg-primary shadow-xs inset-ring inset-ring-(--color-border-primary) hover:inset-ring-(--color-border-primary-hover) has-[textarea[readonly]]:hover-off",
     "has-[textarea:focus-visible]:shadow-focus-ring-shadow-xs",
     FOCUS
   ),
   gray: cn("bg-secondary shadow-xs forced-edge has-[textarea:focus-visible]:shadow-focus-ring", FOCUS),
   elevated: cn(
-    "bg-primary shadow-md inset-ring inset-ring-(--color-border-image) hover:shadow-lg",
+    "bg-primary shadow-md inset-ring inset-ring-(--color-border-image) hover:shadow-lg has-[textarea[readonly]]:hover:shadow-md",
     "has-[textarea:focus-visible]:shadow-focus-ring-shadow-sm",
     FOCUS
   ),

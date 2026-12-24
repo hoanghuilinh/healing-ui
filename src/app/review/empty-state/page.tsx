@@ -7,6 +7,7 @@ import {
   EmptyStateDescription,
   EmptyStateHeader,
   EmptyStateMedia,
+  EmptyStatePattern,
   EmptyStateTitle,
   type EmptyStateAlign,
   type EmptyStateSize,
@@ -17,6 +18,7 @@ import spec from "../../../../scripts/review/empty-state.json"
 
 // Hàng mẫu cùng thứ tự với khung tạm trong Figma: cả hai đọc scripts/review/empty-state.json.
 // Figma rộng 512, icon=featured-icon (magnifier), nút "Clear search" và "New project" (icon plus).
+// Hàng cuối: icon=pattern ở ba cỡ.
 export default function EmptyStateReview() {
   return (
     <main className="flex flex-col items-start gap-xl p-xl">
@@ -51,6 +53,25 @@ export default function EmptyStateReview() {
           })}
         </div>
       ))}
+      <div id="pattern" data-review-row className="inline-flex w-fit items-start gap-md bg-primary p-xl">
+        {(["sm", "md", "lg"] as const).map((size) => (
+          <div key={size} className="w-128">
+            <EmptyState size={size}>
+              <EmptyStateHeader>
+                <EmptyStateMedia>
+                  <EmptyStatePattern>
+                    <FeaturedIcon size={size === "lg" ? "xl" : "lg"} color="gray" type="modern">
+                      <MagnifierIcon />
+                    </FeaturedIcon>
+                  </EmptyStatePattern>
+                </EmptyStateMedia>
+                <EmptyStateTitle>Title</EmptyStateTitle>
+                <EmptyStateDescription>Description text goes here. It can wrap to a second line when needed.</EmptyStateDescription>
+              </EmptyStateHeader>
+            </EmptyState>
+          </div>
+        ))}
+      </div>
     </main>
   )
 }

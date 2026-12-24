@@ -34,9 +34,10 @@ const OUTLINED = [
   "data-pressed:hover:bg-brand-secondary data-pressed:active:bg-brand-secondary",
   "[&_[data-slot=chip-icon]]:text-fg-quaternary data-pressed:[&_[data-slot=chip-icon]]:text-fg-brand-primary",
   "data-disabled:bg-disabled-subtle data-disabled:inset-ring-(--color-border-disabled-subtle) data-disabled:text-disabled",
-  "data-disabled:[&_[data-slot=chip-icon]]:text-fg-disabled",
+  "data-disabled:hover:bg-disabled-subtle data-disabled:active:bg-disabled-subtle data-disabled:[&_[data-slot=chip-icon]]:text-fg-disabled",
   // Đã chọn mà khoá: Figma bỏ màu brand (nền, viền 1,5 và chữ disabled), giữ dấu check.
   "data-pressed:data-disabled:bg-disabled-subtle data-pressed:data-disabled:inset-ring-(--color-border-disabled-subtle) data-pressed:data-disabled:text-disabled",
+  "data-pressed:data-disabled:hover:bg-disabled-subtle data-pressed:data-disabled:active:bg-disabled-subtle",
   "data-pressed:data-disabled:[&_[data-slot=chip-icon]]:text-fg-disabled",
 ]
 
@@ -74,6 +75,7 @@ const chipVariants = cva(
           ...RIM_GRADIENT,
           "data-disabled:bg-disabled-subtle data-disabled:inset-ring data-disabled:inset-ring-(--color-border-disabled-subtle) data-disabled:text-disabled data-disabled:shadow-none data-disabled:before:hidden",
           "data-pressed:data-disabled:bg-disabled-subtle data-pressed:data-disabled:inset-ring-[1.5px] data-pressed:data-disabled:inset-ring-(--color-border-disabled-subtle) data-pressed:data-disabled:text-disabled data-pressed:data-disabled:shadow-none",
+          "data-disabled:hover:bg-disabled-subtle data-disabled:active:bg-disabled-subtle data-pressed:data-disabled:hover:bg-disabled-subtle data-pressed:data-disabled:active:bg-disabled-subtle",
           "data-pressed:data-disabled:[&_[data-slot=chip-icon]]:text-fg-disabled",
           "data-disabled:[&_[data-slot=chip-icon]]:text-fg-disabled",
         ],
@@ -81,13 +83,13 @@ const chipVariants = cva(
           "bg-overlay-control text-white backdrop-blur-lg hover:bg-overlay-control-hover active:bg-overlay-control-pressed",
           "focus-visible:shadow-focus-ring-inverse [&_[data-slot=chip-icon]]:text-fg-white",
           "data-pressed:bg-overlay-control-light data-pressed:text-black data-pressed:hover:bg-overlay-control-light-hover data-pressed:active:bg-overlay-control-light-pressed",
-          "data-pressed:[&_[data-slot=chip-icon]]:text-fg-black data-disabled:opacity-50",
+          "data-pressed:[&_[data-slot=chip-icon]]:text-fg-black data-disabled:opacity-50 data-disabled:hover-off",
         ],
         "overlay-light": [
           "bg-overlay-control-light text-black backdrop-blur-lg hover:bg-overlay-control-light-hover active:bg-overlay-control-light-pressed",
           "focus-visible:shadow-focus-ring-inverse [&_[data-slot=chip-icon]]:text-fg-black",
           "data-pressed:bg-overlay-control data-pressed:text-white data-pressed:hover:bg-overlay-control-hover data-pressed:active:bg-overlay-control-pressed",
-          "data-pressed:[&_[data-slot=chip-icon]]:text-fg-white data-disabled:opacity-50",
+          "data-pressed:[&_[data-slot=chip-icon]]:text-fg-white data-disabled:opacity-50 data-disabled:hover-off",
         ],
       },
     },

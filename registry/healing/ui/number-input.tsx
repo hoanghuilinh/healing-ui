@@ -27,9 +27,11 @@ const FRAME = [
   // Lỗi: invalid, aria-invalid trên ô, hoặc Field cha đang lỗi.
   "data-invalid:inset-ring-(--color-border-error) data-invalid:hover:inset-ring-(--color-border-error-hover)",
   "data-invalid:has-[input:focus]:inset-ring-(--color-border-error) data-invalid:has-[input:focus]:shadow-focus-ring-error-shadow-xs",
-  "in-data-invalid:inset-ring-(--color-border-error) in-data-invalid:has-[input:focus]:shadow-focus-ring-error-shadow-xs",
-  "data-disabled:cursor-not-allowed data-disabled:opacity-50",
-  "data-readonly:bg-secondary data-readonly:shadow-none",
+  "in-data-invalid:inset-ring-(--color-border-error) in-data-invalid:hover:inset-ring-(--color-border-error-hover)",
+  "in-data-invalid:has-[input:focus]:inset-ring-(--color-border-error) in-data-invalid:has-[input:focus]:shadow-focus-ring-error-shadow-xs",
+  // Khoá, chỉ đọc: trỏ vào không đổi viền, kể cả vạch ngăn của nút tăng giảm (hover-off).
+  "data-disabled:cursor-not-allowed data-disabled:opacity-50 data-disabled:hover-off",
+  "data-readonly:bg-secondary data-readonly:shadow-none data-readonly:hover-off",
 ]
 
 // Cao 32, 36, 40, 44 như Input; chữ sm (xs, sm), md (md, lg).
@@ -56,7 +58,7 @@ const STACK: Record<NumberInputSize, string> = {
 const BUTTON = [
   "flex cursor-pointer items-center justify-center text-fg-quaternary outline-none transition-colors",
   "hover:bg-primary-hover hover:text-fg-quaternary-hover",
-  "data-disabled:cursor-not-allowed data-disabled:text-fg-disabled data-disabled:hover:bg-transparent",
+  "data-disabled:cursor-not-allowed data-disabled:text-fg-disabled data-disabled:hover:bg-transparent data-disabled:hover:text-fg-disabled",
   "group-data-readonly/number-input:pointer-events-none group-data-readonly/number-input:text-fg-disabled",
 ]
 

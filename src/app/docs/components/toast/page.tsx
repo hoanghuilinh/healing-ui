@@ -40,6 +40,7 @@ const PROPS_NOTIFICATION = [
   ["intent", "brand · success · warning · error (icon nổi bật outline, cách chữ 8) · gray (modern, cách 16); bỏ trống là không icon", "không có"],
   ["icon", "đổi glyph trong icon nổi bật", "theo intent"],
   ["avatar, time", "Avatar 40 thay icon; time cạnh tiêu đề (text-quaternary)", ""],
+  ["image", "ảnh thay icon, avatar: thẻ img hoặc Image, tự phủ kín khung. Thẻ rộng từ 448: ảnh 160 cao hết thẻ ở bên trái, thẻ rộng tới 496; hẹp hơn: ảnh cao 160 nằm dưới chữ", ""],
   ["progress, progressLabel", "0 đến 100: thanh tiến độ md có nhãn dưới; gọi lại với cùng id để cập nhật", ""],
   ["progressText", "chữ dưới thanh, canh phải (Figma \"60% uploaded...\")", "số phần trăm"],
   ["action, secondaryAction", "Link brand và Link gray (phụ đứng trước); bấm xong tự đóng", ""],
@@ -100,6 +101,7 @@ export default function ToastPage() {
         <>
           <li>Toaster là vùng aria-live polite (sonner), không cướp focus; Alt+T đưa focus vào vùng thông báo. Đóng toast bằng phím thì focus về đúng chỗ đang làm trước đó.</li>
           <li>intent error thêm role=&quot;alert&quot; để đọc ngay.</li>
+          <li>Tab vào một toast thì cả chồng mở ra nên nút không bị toast khác che; Esc thu lại và trả focus về chỗ cũ.</li>
           <li>Tự ẩn sau 5 giây, dừng khi rê chuột hoặc focus. Toast có hành động không tự ẩn (WCAG 2.2.1); hành động quan trọng phải có đường khác trong trang.</li>
           <li>Hành động là Link dạng nút; nút X là Close button tên &quot;Close notification&quot; (đổi bằng closeLabel).</li>
           <li>Màu không là tín hiệu duy nhất: mỗi intent có icon riêng và chữ nói rõ chuyện gì.</li>
@@ -180,6 +182,28 @@ export default function ToastPage() {
               <StaticNotification title="Đã lưu bản nháp" description="Bản nháp tự lưu mỗi 30 giây." />
             </div>
           </Section>
+          <Section level={3} id="notification-image" title="Notification có ảnh" note="image: ảnh 160 ở bên trái, thẻ rộng 496. Trong khung hẹp hơn 448 (điện thoại, cột thông báo) ảnh xuống dưới chữ, cao 160. alt để trống khi ảnh chỉ minh hoạ cho chữ bên cạnh.">
+            <div data-slot="notification-image-examples" className="flex w-full flex-col gap-xl">
+              <StaticNotification
+                // eslint-disable-next-line @next/next/no-img-element
+                image={<img src="/examples/landscape.svg" alt="" />}
+                title="Đã xong ảnh bìa mới"
+                description="Ảnh dùng được cho trang chủ và thư mời. Tải về trước thứ Sáu."
+                secondaryAction={{ label: "Bỏ qua" }}
+                action={{ label: "Xem ảnh" }}
+              />
+              <div className="w-full max-w-[377px]">
+                <StaticNotification
+                  // eslint-disable-next-line @next/next/no-img-element
+                  image={<img src="/examples/landscape.svg" alt="" />}
+                  title="Đã xong ảnh bìa mới"
+                  description="Ảnh dùng được cho trang chủ và thư mời. Tải về trước thứ Sáu."
+                  secondaryAction={{ label: "Bỏ qua" }}
+                  action={{ label: "Xem ảnh" }}
+                />
+              </div>
+            </div>
+          </Section>
           <Section level={3} id="snackbar" title="Snackbar" note="toast.snackbar(): bản mobile (Material 3) ở đáy màn hình: nền bg-inverse-solid, bo 4, cao 48 (hai dòng 68), một hành động chữ đậm, nút X tuỳ chọn. Dùng SnackbarView để vẽ tĩnh.">
             <div className="flex w-full flex-col gap-xl">
               <StaticSnackbar message="Message" actionLabel="Action" />
@@ -208,7 +232,7 @@ export default function ToastPage() {
         <>
           <li>Property style của Figma thành variant.</li>
           <li>showIcon, showActions, showSecondaryAction, showClose, showDescription là có hay không icon, action, secondaryAction, closable, description.</li>
-          <li>Notification (1135:618) là toast.notification() và NotificationView; type theo intent, avatar, progress. breakpoint mobile là cùng bố cục co theo bề rộng. type image (ảnh bên trái, rộng 496) chưa làm.</li>
+          <li>Notification (1135:618) là toast.notification() và NotificationView; type theo intent, avatar, image, progress. breakpoint mobile là cùng bố cục co theo bề rộng; riêng loại có ảnh đổi sang xếp dọc khi thẻ hẹp hơn 448.</li>
           <li>Snackbar (17018:7843, mobile) là toast.snackbar() và SnackbarView.</li>
         </>
       }

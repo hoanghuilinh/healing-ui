@@ -339,7 +339,9 @@ function RatingScale({
                 "data-checked:before:bg-(image:--gradient-skeuomorphic-border) data-checked:before:p-xxs",
                 RIM_GRADIENT,
                 "aria-invalid:inset-ring-(--color-border-error)",
-                "data-disabled:cursor-not-allowed data-disabled:opacity-50"
+                // Khoá, chỉ đọc: trỏ vào không đổi nền.
+                "data-disabled:cursor-not-allowed data-disabled:opacity-50 data-disabled:hover:bg-primary data-disabled:data-checked:hover:bg-brand-solid",
+                "data-readonly:cursor-default data-readonly:hover:bg-primary data-readonly:data-checked:hover:bg-brand-solid"
               )}
               aria-invalid={invalid || undefined}
             >

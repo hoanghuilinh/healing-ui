@@ -24,9 +24,14 @@ type ChoiceCardProps = Omit<React.ComponentProps<typeof FieldItem>, "children" |
   description?: React.ReactNode
   /** Phần đầu thẻ: Featured icon md, Avatar md, icon thẻ thanh toán. */
   icon?: React.ReactNode
+  /**
+   * Hình minh hoạ phía trên, rộng hết thẻ, cao 160 (sm 120): chọn giao diện, bố cục, mẫu. img, video phủ kín khung; hình vẽ
+   * bằng phần tử khác thì canh giữa. Chỉ cho layout inline.
+   */
+  media?: React.ReactNode
   /** sm: chữ Text sm, control 16 · md: chữ Text md, control 20 (thường dùng). Mặc định md. */
   size?: ChoiceCardSize
-  /** start: control bên trái (mặc định khi không có icon) · end: bên phải (mặc định khi có icon; Switch luôn nên end). */
+  /** start: control bên trái (mặc định khi không có icon, media) · end: bên phải (mặc định khi có icon, media; Switch luôn nên end). */
   controlPosition?: "start" | "end"
   /**
    * inline (mặc định): icon, chữ, control một hàng · stacked (Figma Radio card type icon-card): đầu thẻ icon, tiêu đề
@@ -49,6 +54,7 @@ function ChoiceCard({
   badge,
   description,
   icon,
+  media,
   size = "md",
   controlPosition,
   layout = "inline",
@@ -56,7 +62,8 @@ function ChoiceCard({
   ...props
 }: ChoiceCardProps) {
   const { inRoot } = React.useContext(FieldContext)
-  const position = controlPosition ?? (icon ? "end" : "start")
+  const hasMedia = media != null && layout === "inline"
+  const position = controlPosition ?? (icon || hasMedia ? "end" : "start")
   const ctrl = (
     <span
       data-slot="choice-card-control"
@@ -133,23 +140,9 @@ function ChoiceCard({
     )
     return inRoot ? stacked : <Field className="w-auto">{stacked}</Field>
   }
-  const card = (
-    <FieldItem
-      data-slot="choice-card"
-      data-size={size}
-      size={size}
-      className={cn(
-        "group/choice-card relative isolate items-start rounded-xl bg-primary p-2xl transition-[box-shadow,background-color] duration-100 motion-reduce:transition-none",
-        "inset-ring inset-ring-(--color-border-secondary)",
-        "has-data-checked:inset-ring-2 has-data-checked:inset-ring-(--color-border-brand)",
-        "has-focus-visible:shadow-focus-ring",
-        "data-disabled:bg-disabled-subtle data-disabled:inset-ring-(--color-border-disabled-subtle)",
-        "has-data-disabled:bg-disabled-subtle has-data-disabled:inset-ring-(--color-border-disabled-subtle)",
-        size === "md" ? "gap-xl" : "gap-md",
-        className
-      )}
-      {...props}
-    >
+  const gap = size === "md" ? "gap-xl" : "gap-md"
+  const row = (
+    <>
       {position === "start" && ctrl}
       {icon && (
         <span data-slot="choice-card-icon" className="flex shrink-0">
@@ -162,6 +155,42 @@ function ChoiceCard({
         {extra}
       </FieldContent>
       {position === "end" && ctrl}
+    </>
+  )
+  const card = (
+    <FieldItem
+      data-slot="choice-card"
+      data-size={size}
+      size={size}
+      className={cn(
+        "group/choice-card relative isolate items-start rounded-xl bg-primary p-2xl transition-[box-shadow,background-color] duration-100 motion-reduce:transition-none",
+        "inset-ring inset-ring-(--color-border-secondary)",
+        "has-data-checked:inset-ring-2 has-data-checked:inset-ring-(--color-border-brand)",
+        "has-focus-visible:shadow-focus-ring",
+        "data-disabled:bg-disabled-subtle data-disabled:inset-ring-(--color-border-disabled-subtle)",
+        "has-data-disabled:bg-disabled-subtle has-data-disabled:inset-ring-(--color-border-disabled-subtle)",
+        hasMedia ? "flex-col items-stretch gap-xl" : gap,
+        className
+      )}
+      {...props}
+    >
+      {hasMedia ? (
+        <>
+          <div
+            data-slot="choice-card-media"
+            className={cn(
+              "flex shrink-0 items-center justify-center overflow-hidden rounded-xs bg-secondary forced-edge [&>img]:size-full [&>img]:object-cover [&>video]:size-full [&>video]:object-cover",
+              size === "md" ? "h-40" : "h-30"
+            )}
+          >
+            {media}
+          </div>
+          {/* Figma: chữ và control cách 4 khi control ở cuối dòng. */}
+          <div className={cn("flex items-start", position === "end" && !icon ? "gap-xs" : gap)}>{row}</div>
+        </>
+      ) : (
+        row
+      )}
     </FieldItem>
   )
   // Đứng riêng (thường là Switch card, ngoài CheckboxGroup, RadioGroup): Field.Item cần Field.Root bao ngoài.

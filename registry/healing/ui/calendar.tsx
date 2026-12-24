@@ -163,7 +163,7 @@ const BAND_END = cn(
 )
 
 const SELECTED = [
-  "font-medium text-on-brand-solid bg-brand-solid hover:bg-brand-solid-hover hover:text-on-brand-solid forced-highlight",
+  "font-medium text-on-brand-solid bg-brand-solid forced-highlight",
   "shadow-xs-skeuomorphic focus-visible:shadow-focus-ring-shadow-xs-skeuomorphic",
   "before:pointer-events-none before:absolute before:inset-0 before:rounded-[inherit] before:p-xxs before:content-['']",
   "before:bg-(image:--gradient-skeuomorphic-border)",
@@ -652,15 +652,20 @@ function CalendarRoot(props: CalendarProps) {
                             onFocus={() => setFocusDate(date)}
                             className={cn(
                               CELL[size],
-                              "relative isolate flex cursor-pointer items-center justify-center rounded-full text-secondary outline-none",
-                              "transition-colors duration-100 hover:bg-primary-hover hover:font-medium hover:text-secondary-hover focus-visible:shadow-focus-ring motion-reduce:transition-none",
+                              "relative isolate flex items-center justify-center rounded-full text-secondary outline-none",
+                              "transition-colors duration-100 focus-visible:shadow-focus-ring motion-reduce:transition-none",
+                              // Ngày khoá đứng yên khi trỏ, kể cả ngày khoá đang được chọn.
+                              off
+                                ? "cursor-not-allowed opacity-50"
+                                : "cursor-pointer hover:bg-primary-hover hover:font-medium hover:text-secondary-hover",
                               isToday &&
                                 !isSelected &&
                                 "bg-secondary font-medium inset-ring-1 inset-ring-(--color-border-brand)",
                               inRange && "font-medium hover:bg-transparent",
                               isSelected && SELECTED,
-                              off &&
-                                "cursor-not-allowed opacity-50 hover:bg-transparent hover:font-normal"
+                              isSelected &&
+                                !off &&
+                                "hover:bg-brand-solid-hover hover:text-on-brand-solid"
                             )}
                           >
                             {date.getDate()}

@@ -31,7 +31,7 @@ const switchVariants = cva(
     "aria-invalid:data-checked:bg-error-solid aria-invalid:data-checked:hover:bg-error-solid-hover aria-invalid:data-checked:focus-visible:shadow-focus-ring-error-shadow-xs-skeuomorphic",
     "data-invalid:data-checked:bg-error-solid data-invalid:data-checked:hover:bg-error-solid-hover data-invalid:data-checked:focus-visible:shadow-focus-ring-error-shadow-xs-skeuomorphic",
     // Khoá: cả công tắc mờ 50%; nhãn không mờ (Figma).
-    "data-disabled:cursor-not-allowed data-disabled:opacity-50",
+    "data-disabled:cursor-not-allowed data-disabled:opacity-50 data-disabled:hover-off data-readonly:cursor-default data-readonly:hover-off",
   ],
   {
     variants: {

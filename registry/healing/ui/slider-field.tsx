@@ -27,7 +27,7 @@ const TONE: Record<SliderFieldTone, string> = {
   neutral:
     "bg-tertiary group-hover/slider-field:bg-tertiary-hover group-data-dragging/slider-field:bg-tertiary-pressed",
   brand:
-    "bg-brand-primary group-hover/slider-field:bg-brand-secondary group-data-dragging/slider-field:bg-brand-primary-pressed",
+    "bg-brand-primary group-hover/slider-field:bg-brand-secondary group-data-disabled/slider-field:group-hover/slider-field:bg-brand-primary group-data-dragging/slider-field:bg-brand-primary-pressed",
 }
 
 type SliderFieldProps = Omit<
@@ -118,7 +118,7 @@ function SliderField({
       format={format}
       locale={locale}
       disabled={disabled}
-      className={cn("group/slider-field w-full data-disabled:opacity-50", className)}
+      className={cn("group/slider-field w-full data-disabled:opacity-50 data-disabled:hover-off", className)}
       {...props}
     >
       <SliderPrimitive.Control
