@@ -75,6 +75,12 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 - **Tooltip**: `TooltipContent container` chọn nơi gắn tooltip, cần khi một phần trang đang ở toàn màn hình.
 - **Menu**: `MenuContent anchor` neo menu vào một chỗ khác nút mở nó.
 - **Candlestick chart**: `showVolume` thêm hàng khối lượng giao dịch dưới vùng giá, cùng trục X và tooltip. Số lấy từ `volume` của từng phiên, `volumeFormatter` đổi cách viết.
+- **Map chart**: tô màu theo 34 tỉnh, thành.
+  - `VietnamProvinceMapChart` (mới, mục registry `vietnam-province-map-chart`): mỗi tỉnh một màu theo số liệu. Khoá là mã tỉnh, thành, ví dụ "01" Hà Nội, "79" TP. Hồ Chí Minh; `scale="diverging"` cho số tăng giảm. Tooltip, phím mũi tên và bảng cho trình đọc màn hình như các bản đồ khác.
+  - `VIETNAM_PROVINCES` là danh sách mã và tên 34 tỉnh, thành, dùng được cho cả ô chọn tỉnh.
+  - `VietnamMapChart`: đường viền mới từ dữ liệu của cơ quan bản đồ Việt Nam, có các đảo nhỏ đứng riêng như Lý Sơn, Phú Quý; bong bóng tròn đều; chú thích thẳng mép bản đồ. `chartClassName` để phóng to, ví dụ `max-w-120`.
+  - Khi cập nhật, cần để ý: dữ liệu ranh giới của hai bản đồ này theo giấy phép CC BY 3.0 IGO nên phải ghi nguồn gần bản đồ, ví dụ ở `footer` của Chart card: "Ranh giới: COD-AB Việt Nam (FAO, OCHA), CC BY 3.0 IGO".
+  - Chú thích thang màu ở khung hẹp xuống dòng theo nhóm, cả ở Heatmap và World map chart. Trước đây chữ cuối thang rơi xuống dòng một mình.
 - **Chart**, **Scatter chart** và mọi biểu đồ nhận `chartClassName`: một class chiều cao như `h-80` có tác dụng ở mọi bề rộng. Trước đây khung rộng từ 480 px vẫn cao 262.
 - **Slider**, **Slider field**, **Resizable**, **List** có thao tác vuốt, **Scroll area** đặt trong **Drawer**: kéo bằng ngón tay thì chỉ thanh trượt chạy. Trước đây cả ngăn kéo chạy theo và núm dừng giữa chừng.
 - **Blocks**: thêm `forgot-password-02` (Figma Forgot password page, sidebar-version): luồng quên mật khẩu 4 bước có cột tiến trình bên trái, chấm phân trang dưới form; cột, chấm và form luôn cùng một bước. Dưới 1024 px chỉ còn form và chấm.

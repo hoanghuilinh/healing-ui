@@ -71,7 +71,8 @@ export const CHART_GUIDE = [
     id: "place",
     title: "Địa lý",
     charts: {
-      "map-chart": "số liệu theo nước, hoặc theo địa điểm ở Việt Nam.",
+      "map-chart":
+        "số liệu theo nước, theo tỉnh, thành hoặc theo địa điểm ở Việt Nam.",
     },
   },
 ] as const satisfies readonly {

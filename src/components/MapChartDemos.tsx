@@ -1,5 +1,6 @@
 import { CHART_LABELS_VI } from "@/registry/healing/ui/chart-labels"
 import { VietnamMapChart } from "@/registry/healing/ui/vietnam-map-chart"
+import { VietnamProvinceMapChart } from "@/registry/healing/ui/vietnam-province-map-chart"
 import { WorldMapChart } from "@/registry/healing/ui/world-map-chart"
 
 // Demo Map chart. Chạy ở Server Component: dữ liệu bản đồ không nằm trong mã gửi xuống trình duyệt.
@@ -76,6 +77,54 @@ export function WorldMapChartChangeDemo() {
       }
       labels={{ ...CHART_LABELS_VI, less: "Giảm", more: "Tăng" }}
       label="Khách so với năm trước theo nước. Việt Nam tăng nhiều nhất, 34%"
+    />
+  )
+}
+
+// Số liệu mẫu: số đơn trên 1.000 dân, tỉnh đông dân và tỉnh ít dân so được với nhau. Hai tỉnh chưa có số liệu.
+const ORDER_RATES = [
+  { code: "79", value: 46 },
+  { code: "01", value: 43 },
+  { code: "48", value: 38 },
+  { code: "75", value: 35 },
+  { code: "31", value: 33 },
+  { code: "24", value: 31 },
+  { code: "92", value: 29 },
+  { code: "56", value: 28 },
+  { code: "80", value: 26 },
+  { code: "22", value: 25 },
+  { code: "46", value: 24 },
+  { code: "33", value: 22 },
+  { code: "68", value: 21 },
+  { code: "25", value: 20 },
+  { code: "37", value: 19 },
+  { code: "19", value: 18 },
+  { code: "86", value: 17 },
+  { code: "82", value: 17 },
+  { code: "91", value: 16 },
+  { code: "38", value: 15 },
+  { code: "66", value: 14 },
+  { code: "52", value: 13 },
+  { code: "40", value: 13 },
+  { code: "51", value: 12 },
+  { code: "96", value: 11 },
+  { code: "42", value: 11 },
+  { code: "44", value: 10 },
+  { code: "15", value: 9 },
+  { code: "20", value: 8 },
+  { code: "08", value: 7 },
+  { code: "14", value: 5 },
+  { code: "04", value: 4 },
+]
+
+export function VietnamProvinceMapChartDemo() {
+  return (
+    <VietnamProvinceMapChart
+      data={ORDER_RATES}
+      locale="vi-VN"
+      labels={CHART_LABELS_VI}
+      valueLabel="Đơn trên 1.000 dân"
+      label="Đơn hàng trên 1.000 dân theo tỉnh, thành. TP. Hồ Chí Minh 46, Hà Nội 43, Đà Nẵng 38"
     />
   )
 }

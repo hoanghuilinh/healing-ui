@@ -1956,6 +1956,48 @@
       ]
     },
     {
+      "name": "vietnam-map-base",
+      "type": "registry:ui",
+      "title": "Vietnam map base",
+      "description": "Phần dùng chung của hai bản đồ Việt Nam: đường viền cả nước, quần đảo Hoàng Sa và Trường Sa.",
+      "registryDependencies": ["@healing/utils", "@healing/tokens"],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/map-chart",
+      "files": [
+        {
+          "path": "registry/healing/ui/vietnam-map-base.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/healing/ui/vietnam-map-data.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "vietnam-province-map-chart",
+      "type": "registry:ui",
+      "title": "Vietnam province map chart",
+      "description": "Bản đồ Việt Nam tô màu theo số liệu 34 tỉnh, thành, kèm danh sách mã và tên tỉnh.",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/chart-base",
+        "@healing/chart-marks",
+        "@healing/vietnam-map-base"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/map-chart",
+      "files": [
+        {
+          "path": "registry/healing/ui/vietnam-province-map-chart.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/healing/ui/vietnam-province-data.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "vietnam-map-chart",
       "type": "registry:ui",
       "title": "Vietnam map chart",
@@ -1964,16 +2006,13 @@
         "@healing/utils",
         "@healing/tokens",
         "@healing/chart-base",
-        "@healing/chart-marks"
+        "@healing/chart-marks",
+        "@healing/vietnam-map-base"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/map-chart",
       "files": [
         {
           "path": "registry/healing/ui/vietnam-map-chart.tsx",
-          "type": "registry:ui"
-        },
-        {
-          "path": "registry/healing/ui/vietnam-map-data.ts",
           "type": "registry:ui"
         }
       ]

@@ -467,13 +467,13 @@ function ChartScaleLegend({
       data-slot="chart-scale-legend"
       aria-hidden
       className={cn(
-        "flex items-center gap-sm text-xs text-quaternary",
+        "flex items-center gap-x-2xl gap-y-xs text-xs text-quaternary",
         className
       )}
       {...props}
     >
       {noData && (
-        <span className="me-md flex items-center gap-sm">
+        <span className="flex items-center gap-sm">
           {swatch(
             noData.color,
             "forced-colors:border forced-colors:border-[GrayText]"
@@ -481,9 +481,12 @@ function ChartScaleLegend({
           {noData.label}
         </span>
       )}
-      <span>{low}</span>
-      {colors.map((color) => swatch(color))}
-      <span>{high}</span>
+      {/* Một nhóm: khung hẹp xuống dòng thì thang màu không tách khỏi hai chữ đầu, cuối. */}
+      <span className="flex items-center gap-sm">
+        <span>{low}</span>
+        {colors.map((color) => swatch(color))}
+        <span>{high}</span>
+      </span>
     </div>
   )
 }

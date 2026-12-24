@@ -7,6 +7,14 @@ import {
   type ChartTextProps,
 } from "@/registry/healing/ui/chart-base"
 import { ChartMarks } from "@/registry/healing/ui/chart-marks"
+import {
+  VIETNAM_FRAME,
+  VIETNAM_HEIGHT,
+  VIETNAM_WIDTH,
+  VietnamIslandNames,
+  VietnamIslets,
+  vietnamPlace,
+} from "@/registry/healing/ui/vietnam-map-base"
 import { VIETNAM_LAND } from "@/registry/healing/ui/vietnam-map-data"
 
 // Vietnam map chart theo Figma 17076:2905 region=vietnam (docs/mapping/chart.md).
@@ -38,10 +46,10 @@ type VietnamMapChartProps = Omit<React.ComponentProps<"figure">, "children"> &
     showLabels?: boolean
     showLegend?: boolean
     showTooltip?: boolean
+    /** Class của bản đồ và chú thích, ví dụ max-w-120 để bản đồ lớn hơn 360 px. */
+    chartClassName?: string
   }
 
-const WIDTH = 360
-const HEIGHT = 480
 /** Đường kính bong bóng lớn nhất, nhỏ nhất. */
 const LARGEST = 36
 const SMALLEST = 8
@@ -54,22 +62,6 @@ const project = (lng: number, lat: number) => ({
   x: 99.2 + DEGREE * (lng - 105.8542),
   y: 112 - DEGREE * (mercator(lat) - mercator(21.0278)),
 })
-const place = ({ x, y }: { x: number; y: number }) => ({
-  left: `${Number(((x / WIDTH) * 100).toFixed(2))}%`,
-  top: `${Number(((y / HEIGHT) * 100).toFixed(2))}%`,
-})
-
-/** Bốn đảo tượng trưng quanh tâm quần đảo: x, y, bán kính ngang. */
-const ISLETS = [
-  [-3, -3, 3],
-  [4, 2, 2],
-  [-7, 3, 2],
-  [1, -7, 2],
-] as const
-const ARCHIPELAGOS = [
-  { name: "hoangSa", x: 248.8, y: 228.4, label: "bottom-full mb-md" },
-  { name: "truongSa", x: 297.4, y: 390.9, label: "top-full mt-md" },
-] as const
 
 const SIDE = {
   right: "start-full ms-xs top-1/2 -translate-y-1/2",
@@ -90,6 +82,7 @@ function VietnamMapChart({
   showLabels = true,
   showLegend = true,
   showTooltip = true,
+  chartClassName,
   className,
   ...props
 }: VietnamMapChartProps) {
@@ -103,13 +96,11 @@ function VietnamMapChart({
     .map((point, i) => ({
       ...point,
       id: String(i),
-      size:
-        max > 0
-          ? Math.max(
-              SMALLEST,
-              Math.sqrt(Math.max(0, point.value) / max) * LARGEST
-            )
-          : SMALLEST,
+      // Đường kính nguyên: số lẻ thì trình duyệt làm tròn rộng, cao khác nhau, bong bóng bị méo.
+      size: Math.max(
+        SMALLEST,
+        Math.round(Math.sqrt(Math.max(0, point.value) / (max || 1)) * LARGEST)
+      ),
     }))
   const bubble = (size: number) => ({
     width: size,
@@ -123,102 +114,85 @@ function VietnamMapChart({
       className={cn("flex w-full min-w-0 flex-col gap-md", className)}
       {...props}
     >
-      <ChartMarks
-        label={label}
-        marks={
-          showTooltip
-            ? points.map((point) => ({
-                id: point.id,
-                heading: point.name,
-                rows: [
-                  {
-                    label: amount,
-                    value: format(point.value),
-                    color,
-                    swatch: "dot" as const,
-                  },
-                ],
-              }))
-            : []
-        }
-        className="@container mx-auto aspect-[360/480] w-full max-w-90 text-xs leading-4"
+      <div
+        className={cn(
+          "mx-auto flex w-full max-w-90 flex-col gap-md",
+          chartClassName
+        )}
       >
-        <svg
-          viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
-          className="size-full fill-(--color-bg-quaternary) stroke-(--color-border-primary) stroke-[0.5] forced-colors:fill-[Canvas] forced-colors:stroke-[CanvasText]"
+        <ChartMarks
+          label={label}
+          marks={
+            showTooltip
+              ? points.map((point) => ({
+                  id: point.id,
+                  heading: point.name,
+                  rows: [
+                    {
+                      label: amount,
+                      value: format(point.value),
+                      color,
+                      swatch: "dot" as const,
+                    },
+                  ],
+                }))
+              : []
+          }
+          className={VIETNAM_FRAME}
         >
-          <path transform="scale(0.1)" strokeWidth={5} d={VIETNAM_LAND} />
-          {ARCHIPELAGOS.map((group) =>
-            ISLETS.map(([x, y, r]) => (
-              <ellipse
-                key={`${group.name}${x}`}
-                cx={group.x + x}
-                cy={group.y + y}
-                rx={r}
-                ry={r === 3 ? 2.5 : r}
-              />
-            ))
-          )}
-        </svg>
-        {ARCHIPELAGOS.map((group) => (
-          <span
-            key={group.name}
-            className="absolute size-0 text-tertiary"
-            style={place(group)}
+          <svg
+            viewBox={`0 0 ${VIETNAM_WIDTH} ${VIETNAM_HEIGHT}`}
+            className="size-full fill-(--color-bg-quaternary) stroke-(--color-border-primary) stroke-[0.5] forced-colors:fill-[Canvas] forced-colors:stroke-[CanvasText]"
           >
+            <path transform="scale(0.1)" strokeWidth={5} d={VIETNAM_LAND} />
+            <VietnamIslets name="hoangSa" />
+            <VietnamIslets name="truongSa" />
+          </svg>
+          <VietnamIslandNames labels={text.labels} />
+          {points.map((point) => (
             <span
-              className={cn(
-                "absolute left-1/2 w-max -translate-x-1/2 text-center text-balance @max-[330px]:max-w-16",
-                group.label
-              )}
+              key={point.id}
+              className="absolute -translate-1/2"
+              style={vietnamPlace(project(point.lng, point.lat))}
             >
-              {text.labels[group.name]}
+              <span
+                data-mark={point.id}
+                className="block rounded-full ring-1 ring-(--color-bg-primary) forced-color-adjust-none data-active:ring-2"
+                style={bubble(point.size)}
+              />
+              {showLabels && (
+                <span
+                  data-with={point.id}
+                  className={cn(
+                    "pointer-events-none absolute font-medium whitespace-nowrap text-secondary data-active:text-primary",
+                    SIDE[point.labelSide ?? "right"]
+                  )}
+                >
+                  {point.name}
+                </span>
+              )}
             </span>
-          </span>
-        ))}
-        {points.map((point) => (
-          <span
-            key={point.id}
-            className="absolute -translate-1/2"
-            style={place(project(point.lng, point.lat))}
+          ))}
+        </ChartMarks>
+        {showLegend && (
+          <div
+            data-slot="chart-size-legend"
+            aria-hidden
+            className="flex items-center justify-end gap-sm text-xs text-quaternary"
           >
             <span
-              data-mark={point.id}
-              className="block rounded-full ring-1 ring-(--color-bg-primary) forced-color-adjust-none data-active:ring-2"
-              style={bubble(point.size)}
+              className="rounded-full forced-color-adjust-none"
+              style={bubble(10)}
             />
-            {showLabels && (
-              <span
-                data-with={point.id}
-                className={cn(
-                  "pointer-events-none absolute font-medium whitespace-nowrap text-secondary data-active:text-primary",
-                  SIDE[point.labelSide ?? "right"]
-                )}
-              >
-                {point.name}
-              </span>
-            )}
-          </span>
-        ))}
-      </ChartMarks>
-      {showLegend && (
-        <div
-          data-slot="chart-size-legend"
-          aria-hidden
-          className="mx-auto flex w-full max-w-90 items-center justify-end gap-sm text-xs text-quaternary"
-        >
-          <span
-            className="rounded-full forced-color-adjust-none"
-            style={bubble(10)}
-          />
-          {text.labels.small}
-          <span
-            className="ms-xs rounded-full forced-color-adjust-none"
-            style={bubble(24)}
-          />
-          {text.labels.large}
-        </div>
-      )}
+            {text.labels.small}
+            <span
+              className="ms-xs rounded-full forced-color-adjust-none"
+              style={bubble(24)}
+            />
+            {text.labels.large}
+          </div>
+        )}
+      </div>
       <ChartDataTable
         caption={label}
         columns={[text.labels.region, amount]}

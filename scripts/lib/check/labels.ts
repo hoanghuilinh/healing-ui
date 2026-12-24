@@ -7,6 +7,8 @@ import type { Check, Report } from "./common.ts"
 
 /** Tên riêng giữ tiếng Việt ở mọi ngôn ngữ. */
 const PROPER_NAMES = /Quần đảo (Hoàng|Trường) Sa/
+/** Tệp dữ liệu chỉ có tên riêng (tên tỉnh, thành). */
+const NAME_FILES = new Set(["registry/healing/ui/vietnam-province-data.ts"])
 const VIETNAMESE = /[ăâđêôơưĂÂĐÊÔƠƯ\u0300\u0301\u0303\u0309\u0323]/
 
 function checkVietnamese(source: ts.SourceFile, file: string, report: Report) {
@@ -21,7 +23,7 @@ function checkVietnamese(source: ts.SourceFile, file: string, report: Report) {
 export const check: Check = {
   name: "labels",
   run(root, report) {
-    for (const file of sources(root)) checkVietnamese(parse(root, file), file, report)
+    for (const file of sources(root)) if (!NAME_FILES.has(file)) checkVietnamese(parse(root, file), file, report)
     const defaults = readDefaults(root, report)
     for (const file of Object.values(PACKS)) {
       const pack = readPack(root, file)

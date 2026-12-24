@@ -1378,6 +1378,7 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "aliases": [
       "World map chart",
       "Vietnam map chart",
+      "Vietnam province map chart",
       "Choropleth map",
       "Bubble map"
     ],

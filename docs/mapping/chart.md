@@ -11,6 +11,7 @@ Claude tự duyệt theo A13 (22/12/2026, mở rộng 23/12/2026); Linh duyệt 
 | `chart-marks` | Tooltip, phím mũi tên cho biểu đồ dựng bằng HTML, SVG | Không |
 | `chart` | API shadcn Chart để tự ghép với Recharts; xuất lại các tên của `chart-base` | Có |
 | `cartesian-frame` | Trục, lưới, tooltip, đường mục tiêu của biểu đồ có trục X danh mục | Có |
+| `vietnam-map-base` | Khung, đường viền cả nước, hai quần đảo và tên của chúng cho hai bản đồ Việt Nam | Không, chạy ở Server Component |
 
 Recharts chỉ dùng ở area, line, bar, combo, donut, histogram, waterfall, box plot, candlestick. 15 loại còn lại là HTML, SVG thuần: không tải thư viện vẽ, dựng được trong Server Component.
 
@@ -36,6 +37,7 @@ Recharts chỉ dùng ở area, line, bar, combo, donut, histogram, waterfall, bo
 | Sankey chart 17074:2873 | `SankeyChart` | Mọi cột một tỉ lệ; nút lớn lên trên (`sortOrder`) |
 | Map chart 17076:2905, world | `WorldMapChart` | Mã nước ISO 3166-1 hai chữ; sequential, diverging |
 | Map chart 17076:2905, vietnam | `VietnamMapChart` | Bong bóng theo kinh độ, vĩ độ; luôn có Hoàng Sa, Trường Sa |
+| Map chart 17076:2905, vietnam-province | `VietnamProvinceMapChart` | Tô màu 34 tỉnh, thành theo mã; sequential, diverging; luôn có Hoàng Sa, Trường Sa; `VIETNAM_PROVINCES` là danh sách mã và tên |
 | Radar chart 1084:7362 | `RadarChart` | Tối đa 3 chuỗi, vùng tô 20%; tên tiêu chí xuống dòng khi hẹp |
 | Activity gauge 1078:155 | `ActivityGauge` | 160, 200, 240, 280; mỗi vòng một `max` |
 | Bar list 17056:315, Bar list row 17056:448 | `BarList` | Hàng là phần tử của `data`; có `href` là link, có `onValueChange` thì cả hàng là nút |
@@ -78,7 +80,14 @@ Thang chart-seq đảo chiều ở chế độ tối (số lớn sáng hơn), n�
 - Bàn phím: cả biểu đồ là một điểm dừng Tab, phím mũi tên đi qua từng điểm hoặc từng hình. Biểu đồ nhiều ô (heatmap, tracker, bản đồ) không thành hàng trăm điểm dừng. Esc đóng tooltip cả khi chỉ rê chuột (WCAG 1.4.13); biểu đồ nằm trong Dialog thì Esc lần sau mới đóng Dialog.
 - Mọi biểu đồ kèm bảng số liệu cho trình đọc màn hình, trừ loại tự đọc được bằng chữ: Bar list (danh sách), Bullet chart (role meter), Delta bar và Spark chart (đứng cạnh con số).
 - Số âm, số có dấu dùng "−" (U+2212), rộng bằng "+" nên cột số thẳng hàng.
-- Bản đồ thế giới lấy đường viền từ Natural Earth 1:110m (phạm vi công cộng), theo ranh giới thực tế nên không dùng để nói về chủ quyền; sản phẩm ở Việt Nam dùng `VietnamMapChart`. Chưa tô màu theo 34 tỉnh, thành: cần dữ liệu ranh giới chính thức sau sáp nhập 2025.
+- Bản đồ thế giới lấy đường viền từ Natural Earth 1:110m (phạm vi công cộng), theo ranh giới thực tế nên không dùng để nói về chủ quyền; sản phẩm ở Việt Nam dùng `VietnamMapChart`.
+- Bản đồ 34 tỉnh, thành (25/12/2026) là component riêng, dữ liệu riêng (23 KB): app chỉ tải bản đồ mình dùng. Khoá là mã đơn vị hành chính (Quyết định 19/2025/QĐ-TTg), không phải tên, vì tên có nhiều cách viết; nhận cả số (1 là "01"). Mã không có trong danh mục (mã tỉnh cũ) không vẽ được nhưng vẫn nằm trong bảng số liệu ẩn, để thấy là còn sót.
+- Ranh giới hai bản đồ Việt Nam lấy từ [COD-AB Việt Nam](https://data.humdata.org/dataset/cod-ab-vnm) (Cục Đo đạc, Bản đồ và Thông tin địa lý Việt Nam; FAO và OCHA phát hành, CC BY 3.0 IGO). Đã loại: Natural Earth (Lai Châu nhỏ hơn thật 35%, Côn Đảo nằm trong Sóc Trăng), GADM (giấy phép không cho dùng thương mại), geoBoundaries (số liệu 2008), OpenStreetMap (ODbL lan sang dữ liệu của app). Giấy phép buộc ghi nguồn, nên mẫu nào có bản đồ cũng có dòng ghi nguồn ở chân thẻ.
+- `scripts/vietnam-map-build.mjs` sinh hai tệp dữ liệu: giản lược 0,1 px² nên cả nước 7,7 KB; đảo nhỏ đứng riêng (Lý Sơn, Phú Quý, Bạch Long Vĩ…) vẽ thành chấm để không mất; quần đảo Thổ Chu trong nguồn lệch 28 km về phía tây nên đặt lại theo điểm A1 của đường cơ sở. `tests/vietnam-map.spec.ts` kiểm 63 tỉnh, thành cũ và 15 đảo rơi đúng tỉnh, thành mới.
+- Hoàng Sa thuộc Đà Nẵng, Trường Sa thuộc Khánh Hòa: cùng màu, cùng tooltip, cùng sáng khi trỏ hoặc đi bằng phím, vùng trỏ rộng hơn hình. Tên hai quần đảo luôn hiện, không có prop để tắt.
+- Tỉnh không có số liệu có màu riêng, vẫn trỏ được để biết tên, đứng cuối thứ tự phím và ghi "No data" trong bảng: số 0 và thiếu số là hai chuyện khác nhau.
+- Tô màu theo vùng cần tỉ lệ (trên 1.000 dân, phần trăm), không phải tổng: tổng chỉ vẽ lại dân số. Mẫu trong tài liệu dùng tỉ lệ; tổng thì dùng bong bóng.
+- Đường kính bong bóng làm tròn về px nguyên: đường kính lẻ bị trình duyệt làm tròn khác nhau theo hai chiều, bong bóng thành bầu dục.
 - Khối lượng của Candlestick (25/12/2026): bật bằng `showVolume`, vì Figma không vẽ. Hàng riêng cao 72 px dưới vùng giá, cùng trục X và tooltip, có thang đo riêng: giá và khối lượng khác đơn vị nên không vẽ chồng hai thang lên nhau. Vùng giá giữ nguyên chiều cao. Màu trung tính vì khối lượng không có chiều. Phiên thiếu số liệu ghi "No data", không ghi 0.
 - Chiều cao mặc định nằm ở biến `--chart-height` (25/12/2026): nơi dùng đặt một class như `h-80` là thay được ở mọi bề rộng khung. Trước đây viết thành hai class, nên khung rộng vẫn cao 262.
 - Không làm: biểu đồ 3D, đồng hồ kim, biểu đồ bong bóng xếp khối. Đồng hồ một chỉ số là [Meter](meter.md), kế hoạch theo thời gian là Gantt chart.

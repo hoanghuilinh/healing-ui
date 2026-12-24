@@ -7044,8 +7044,14 @@ export const DOC_SECTIONS: readonly DocSection[] = [
   {
     "page": "Map chart",
     "href": "/docs/components/map-chart",
+    "id": "provinces",
+    "title": "Việt Nam, 34 tỉnh, thành"
+  },
+  {
+    "page": "Map chart",
+    "href": "/docs/components/map-chart",
     "id": "vietnam",
-    "title": "Việt Nam"
+    "title": "Việt Nam, theo địa điểm"
   },
   {
     "page": "Marker",

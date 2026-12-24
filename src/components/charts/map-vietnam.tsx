@@ -21,7 +21,11 @@ const SIDE = {
 
 export function MapVietnam() {
   return (
-    <ChartCard title="Khách hàng theo thành phố" description="Tháng 12">
+    <ChartCard
+      title="Khách hàng theo thành phố"
+      description="Tháng 12"
+      footer="Ranh giới: COD-AB Việt Nam (FAO, OCHA), CC BY 3.0 IGO"
+    >
       <VietnamMapChart
         data={CITIES.map((city) => ({
           ...city,
