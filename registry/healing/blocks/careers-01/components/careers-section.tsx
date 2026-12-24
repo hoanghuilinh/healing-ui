@@ -207,8 +207,8 @@ export function CareersSection({
           className={cn(
             "group/job relative flex flex-col gap-3xl pt-4xl",
             brand
-              ? "shadow-[inset_0_1px_0_var(--color-border-brand-alt)]"
-              : "shadow-[inset_0_1px_0_var(--color-border-secondary)]"
+              ? "shadow-[inset_0_1px_0_var(--color-border-brand-alt)] forced-colors:border-t"
+              : "shadow-[inset_0_1px_0_var(--color-border-secondary)] forced-colors:border-t"
           )}
         >
           <div className="flex flex-col gap-md">

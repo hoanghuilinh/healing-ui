@@ -396,7 +396,7 @@ function SubscribeCard() {
   const id = React.useId()
   const [done, setDone] = React.useState(false)
   return (
-    <div className="flex w-full flex-col gap-4xl rounded-2xl bg-secondary p-4xl tablet:p-5xl">
+    <div className="flex w-full flex-col gap-4xl rounded-2xl bg-secondary p-4xl forced-edge tablet:p-5xl">
       <FeaturedIcon type="modern" color="gray" size="xl">
         <PaperPlaneIcon />
       </FeaturedIcon>

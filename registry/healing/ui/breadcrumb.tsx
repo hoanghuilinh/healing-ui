@@ -43,7 +43,7 @@ function Breadcrumb({ type = "text", separator = "chevron", className, ...props 
         data-type={type}
         className={cn(type === "text-with-line" &&
             // Kẻ vẽ phía trong như stroke inside của Figma: cao 36 = 8 + 20 + 8, viền không cộng thêm.
-            "py-md shadow-[inset_0_1px_0_var(--color-border-secondary),inset_0_-1px_0_var(--color-border-secondary)]", className)}
+            "py-md shadow-[inset_0_1px_0_var(--color-border-secondary),inset_0_-1px_0_var(--color-border-secondary)] forced-colors:border-y", className)}
         {...props}
       />
     </BreadcrumbContext.Provider>
@@ -110,7 +110,7 @@ function BreadcrumbPage({ className, ...props }: React.ComponentProps<"span">) {
         LINK_BASE,
         itemClass(type),
         "font-semibold text-primary [&_svg]:text-fg-primary",
-        type === "button" && "bg-quaternary",
+        type === "button" && "bg-quaternary forced-edge",
         className
       )}
       {...props}

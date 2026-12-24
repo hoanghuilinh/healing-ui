@@ -87,7 +87,7 @@ export function FaqSection({
               value={index}
               className={cn(index > 0 && [
                   "pt-4xl",
-                  brand ? "shadow-[inset_0_1px_0_var(--color-border-brand-alt)]" : "shadow-[inset_0_1px_0_var(--color-border-secondary)]",
+                  brand ? "shadow-[inset_0_1px_0_var(--color-border-brand-alt)] forced-colors:border-t" : "shadow-[inset_0_1px_0_var(--color-border-secondary)] forced-colors:border-t",
                 ])}
             >
               <Accordion.Header render={<h3 />} className="flex">

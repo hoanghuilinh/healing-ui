@@ -25,7 +25,7 @@ function WheelPicker({ className, children, ...props }: React.ComponentProps<"di
       className={cn("relative flex w-full justify-center px-xl py-md select-none", className)}
       {...props}
     >
-      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-1/2 h-8 -translate-y-1/2 rounded-md bg-tertiary" />
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-1/2 h-8 -translate-y-1/2 rounded-md bg-tertiary forced-edge" />
       <div className="relative flex gap-lg">{children}</div>
     </div>
   )
@@ -49,7 +49,7 @@ function Rows({ align, labels, selected }: { align: WheelPickerAlign; labels: (s
         className={cn(
           "flex h-8 w-full flex-col justify-center whitespace-nowrap text-primary",
           ALIGN[align],
-          d === 0 ? "text-lg font-medium" : cn("text-md before:content-[attr(data-label)]", d === 1 ? "opacity-60" : "opacity-30")
+          d === 0 ? "text-lg font-medium" : cn("text-md before:content-[attr(data-label)] forced-colors:opacity-100", d === 1 ? "opacity-60" : "opacity-30")
         )}
       >
         {d === 0 ? label : null}

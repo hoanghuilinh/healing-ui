@@ -44,7 +44,7 @@ export function CodeBlock({ code }: { code: string }) {
     <div className="relative">
       <pre
         tabIndex={0}
-        className="overflow-x-auto rounded-lg bg-secondary p-xl pr-5xl font-mono text-sm text-secondary"
+        className="overflow-x-auto rounded-lg bg-secondary p-xl pr-5xl font-mono text-sm text-secondary forced-edge"
       >
         <code>{code}</code>
       </pre>
@@ -60,11 +60,14 @@ export function PropsTable({
   caption,
   rows,
   heads,
+  prose = false,
 }: {
   caption: string
-  rows: readonly (readonly [string, string, string])[]
+  rows: readonly (readonly [string, React.ReactNode, string])[]
   /** Hai cột tự đặt tên thay cho Prop, Giá trị, Mặc định. */
   heads?: readonly [string, string]
+  /** Cột đầu là chữ thường, không phải tên trong code. */
+  prose?: boolean
 }) {
   return (
     <div tabIndex={0} className="relative overflow-x-auto">
@@ -88,8 +91,8 @@ export function PropsTable({
         <tbody>
           {rows.map(([name, values, def], i) => (
             <tr key={`${i}-${name}`} className="border-b border-secondary align-top">
-              <td className="py-sm pr-xl font-mono text-primary">{name}</td>
-              <td className="py-sm pr-xl text-secondary max-tablet:min-w-60">{values}</td>
+              <td className={prose ? "py-sm pr-xl font-medium text-primary" : "py-sm pr-xl font-mono text-primary"}>{name}</td>
+              <td className={heads ? "py-sm pr-xl text-secondary" : "py-sm pr-xl text-secondary max-tablet:min-w-60"}>{values}</td>
               {!heads && (
                 <td className="py-sm font-mono text-secondary max-tablet:min-w-32">{def}</td>
               )}

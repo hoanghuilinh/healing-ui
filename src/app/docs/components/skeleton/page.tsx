@@ -120,7 +120,7 @@ export default function SkeletonPage() {
                 </div>
               </div>
               <div className="max-w-full overflow-x-auto">
-                <div aria-busy="true" aria-label="Đang tải bảng" role="group" data-pattern="table-row" className="flex w-180 items-center gap-3xl p-2xl shadow-[inset_0_-1px_0_var(--color-border-secondary)]">
+                <div aria-busy="true" aria-label="Đang tải bảng" role="group" data-pattern="table-row" className="flex w-180 items-center gap-3xl p-2xl shadow-[inset_0_-1px_0_var(--color-border-secondary)] forced-colors:border-b">
                   <div className="flex w-48 items-center gap-xl">
                     <Skeleton shape="circle" size="md" />
                     <div className="flex w-35 flex-col">

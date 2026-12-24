@@ -207,9 +207,15 @@ function VietnamMapChart({
           aria-hidden
           className="mx-auto flex w-full max-w-90 items-center justify-end gap-sm text-xs text-quaternary"
         >
-          <span className="rounded-full" style={bubble(10)} />
+          <span
+            className="rounded-full forced-color-adjust-none"
+            style={bubble(10)}
+          />
           {text.labels.small}
-          <span className="ms-xs rounded-full" style={bubble(24)} />
+          <span
+            className="ms-xs rounded-full forced-color-adjust-none"
+            style={bubble(24)}
+          />
           {text.labels.large}
         </div>
       )}

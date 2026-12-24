@@ -1,0 +1,699 @@
+/* Sinh bởi pnpm tokens:build từ tokens/*.json (Figma [HL] Design System). Không sửa tay. */
+/* Chế độ tương phản cao (Windows Contrast Themes): token thành màu hệ thống, viền và vòng focus vẽ bằng outline */
+
+/* 1. Token thành màu hệ thống. color-scheme theo bảng màu người dùng chọn, không theo giao diện của trang. */
+@media (forced-colors: active) {
+  :root, .dark, [data-theme] {
+    color-scheme: light dark;
+  }
+
+  :root, [data-theme], [data-brand], [data-neutral] {
+    --color-text-disabled: GrayText;
+    --color-border-primary: CanvasText;
+    --color-border-secondary: CanvasText;
+    --color-border-secondary-alt: CanvasText;
+    --color-border-tertiary: CanvasText;
+    --color-border-white: Canvas;
+    --color-border-brand: Highlight;
+    --color-border-brand-alt: Highlight;
+    --color-border-error: CanvasText;
+    --color-border-error-subtle: CanvasText;
+    --color-border-warning: CanvasText;
+    --color-border-warning-subtle: CanvasText;
+    --color-border-success: CanvasText;
+    --color-border-success-subtle: CanvasText;
+    --color-border-image: CanvasText;
+    --color-border-disabled: GrayText;
+    --color-border-disabled-subtle: GrayText;
+    --color-border-info: CanvasText;
+    --color-border-info-subtle: CanvasText;
+    --color-border-primary-hover: Highlight;
+    --color-border-control: CanvasText;
+    --color-border-control-hover: Highlight;
+    --color-border-error-hover: Highlight;
+    --color-border-brand-control-inner: CanvasText;
+    --color-border-overlay: CanvasText;
+    --color-border-overlay-subtle: CanvasText;
+    --color-border-overlay-card: CanvasText;
+    --color-border-brand-subtle: CanvasText;
+    --color-fg-primary: CanvasText;
+    --color-fg-secondary: CanvasText;
+    --color-fg-secondary-hover: CanvasText;
+    --color-fg-tertiary: CanvasText;
+    --color-fg-tertiary-hover: CanvasText;
+    --color-fg-quaternary: CanvasText;
+    --color-fg-quaternary-hover: CanvasText;
+    --color-fg-white: CanvasText;
+    --color-fg-brand-primary: Highlight;
+    --color-fg-brand-primary-alt: Highlight;
+    --color-fg-brand-secondary: Highlight;
+    --color-fg-brand-secondary-alt: Highlight;
+    --color-fg-brand-secondary-hover: Highlight;
+    --color-fg-error-primary: CanvasText;
+    --color-fg-error-secondary: CanvasText;
+    --color-fg-warning-primary: CanvasText;
+    --color-fg-warning-secondary: CanvasText;
+    --color-fg-success-primary: CanvasText;
+    --color-fg-success-secondary: CanvasText;
+    --color-fg-disabled: GrayText;
+    --color-fg-disabled-subtle: GrayText;
+    --color-fg-info-primary: CanvasText;
+    --color-fg-info-secondary: CanvasText;
+    --color-fg-primary-on-inverse: CanvasText;
+    --color-fg-on-brand-solid: CanvasText;
+    --color-fg-black: CanvasText;
+    --color-fg-rating: CanvasText;
+    --color-fg-on-brand-control: CanvasText;
+    --color-fg-control-thumb-off: CanvasText;
+    --color-bg-primary: Canvas;
+    --color-bg-primary-alt: Canvas;
+    --color-bg-primary-hover: Canvas;
+    --color-bg-primary-solid: Canvas;
+    --color-bg-secondary: Canvas;
+    --color-bg-secondary-alt: Canvas;
+    --color-bg-secondary-hover: Canvas;
+    --color-bg-secondary-solid: Canvas;
+    --color-bg-tertiary: Canvas;
+    --color-bg-tertiary-hover: Canvas;
+    --color-bg-quaternary: Canvas;
+    --color-bg-overlay: Canvas;
+    --color-bg-brand-primary: Canvas;
+    --color-bg-brand-primary-alt: Canvas;
+    --color-bg-brand-secondary: Canvas;
+    --color-bg-brand-solid: Canvas;
+    --color-bg-brand-solid-hover: Canvas;
+    --color-bg-brand-section: Canvas;
+    --color-bg-brand-section-subtle: Canvas;
+    --color-bg-error-primary: Canvas;
+    --color-bg-error-secondary: Canvas;
+    --color-bg-error-solid: Canvas;
+    --color-bg-error-solid-hover: Canvas;
+    --color-bg-warning-primary: Canvas;
+    --color-bg-warning-secondary: Canvas;
+    --color-bg-warning-solid: Canvas;
+    --color-bg-success-primary: Canvas;
+    --color-bg-success-secondary: Canvas;
+    --color-bg-success-solid: Canvas;
+    --color-bg-disabled: Canvas;
+    --color-bg-disabled-subtle: Canvas;
+    --color-bg-active: Canvas;
+    --color-bg-selected: Canvas;
+    --color-bg-info-primary: Canvas;
+    --color-bg-info-secondary: Canvas;
+    --color-bg-info-solid: Canvas;
+    --color-bg-inverse-solid: Canvas;
+    --color-bg-inverse-solid-hover: Canvas;
+    --color-bg-brand-control: Canvas;
+    --color-bg-brand-control-hover: Canvas;
+    --color-bg-overlay-control: Canvas;
+    --color-bg-overlay-control-hover: Canvas;
+    --color-bg-overlay-control-light: Canvas;
+    --color-bg-overlay-control-light-hover: Canvas;
+    --color-bg-brand-solid-pressed: Canvas;
+    --color-bg-inverse-solid-pressed: Canvas;
+    --color-bg-error-solid-pressed: Canvas;
+    --color-bg-primary-pressed: Canvas;
+    --color-bg-tertiary-pressed: Canvas;
+    --color-bg-brand-primary-pressed: Canvas;
+    --color-bg-error-primary-pressed: Canvas;
+    --color-bg-overlay-control-pressed: Canvas;
+    --color-bg-overlay-control-light-pressed: Canvas;
+    --color-bg-overlay-ghost-hover: Canvas;
+    --color-bg-overlay-track: Canvas;
+    --color-bg-overlay-veil: transparent;
+    --color-bg-primary-fade-end: transparent;
+    --color-bg-brand-control-pressed: Canvas;
+    --color-focus-ring: Highlight;
+    --color-focus-ring-error: Highlight;
+    --color-focus-ring-inverse: Highlight;
+    --color-shadow-dark-skeuomorphic-inner-border: CanvasText;
+    --color-alpha-white-50: Canvas;
+    --color-alpha-white-60: Canvas;
+    --color-alpha-white-70: Canvas;
+    --color-alpha-white-80: Canvas;
+    --color-alpha-white-90: Canvas;
+    --color-app-store-badge-border: CanvasText;
+    --color-avatar-styles-bg-neutral: Canvas;
+    --color-screen-mockup-border: CanvasText;
+    --color-slider-handle-bg: Canvas;
+    --color-slider-handle-border: CanvasText;
+    --color-toggle-border: CanvasText;
+    --color-toggle-slim-border-pressed: CanvasText;
+    --color-toggle-slim-border-pressed-hover: CanvasText;
+    --color-toggle-slim-border-error: CanvasText;
+    --color-toggle-slim-border-error-hover: CanvasText;
+    --color-check-icon-fg-brand: CanvasText;
+    --color-check-icon-fg-gray: CanvasText;
+    --color-check-icon-fg-success: CanvasText;
+  }
+
+  svg {
+    --color-text-primary: CanvasText;
+    --color-text-primary-on-brand: CanvasText;
+    --color-text-secondary: CanvasText;
+    --color-text-secondary-hover: CanvasText;
+    --color-text-secondary-on-brand: CanvasText;
+    --color-text-tertiary: CanvasText;
+    --color-text-tertiary-hover: CanvasText;
+    --color-text-tertiary-on-brand: CanvasText;
+    --color-text-quaternary: CanvasText;
+    --color-text-quaternary-on-brand: CanvasText;
+    --color-text-white: CanvasText;
+    --color-text-placeholder: CanvasText;
+    --color-text-brand-primary: CanvasText;
+    --color-text-brand-secondary: CanvasText;
+    --color-text-brand-secondary-hover: CanvasText;
+    --color-text-brand-tertiary: CanvasText;
+    --color-text-brand-tertiary-alt: CanvasText;
+    --color-text-error-primary: CanvasText;
+    --color-text-error-primary-hover: CanvasText;
+    --color-text-warning-primary: CanvasText;
+    --color-text-success-primary: CanvasText;
+    --color-text-error-required: CanvasText;
+    --color-text-info-primary: CanvasText;
+    --color-text-on-brand-solid: CanvasText;
+    --color-text-black: CanvasText;
+    --color-text-primary-on-inverse: CanvasText;
+    --color-border-primary: color-mix(in srgb, CanvasText 25%, Canvas);
+    --color-border-secondary: color-mix(in srgb, CanvasText 25%, Canvas);
+    --color-border-secondary-alt: color-mix(in srgb, CanvasText 25%, Canvas);
+    --color-border-tertiary: color-mix(in srgb, CanvasText 25%, Canvas);
+    --color-border-primary-hover: color-mix(in srgb, CanvasText 25%, Canvas);
+    --color-bg-secondary: color-mix(in srgb, CanvasText 12%, Canvas);
+    --color-bg-secondary-alt: color-mix(in srgb, CanvasText 12%, Canvas);
+    --color-bg-tertiary: color-mix(in srgb, CanvasText 12%, Canvas);
+    --color-bg-quaternary: color-mix(in srgb, CanvasText 12%, Canvas);
+  }
+}
+
+/* 2. Nét vẽ bằng bóng có thêm outline cùng chỗ.
+   --forced-edge: độ dày viền; --forced-out: phần viền nằm ngoài khung (ring); --forced-ring: 1 khi có vòng focus;
+   --forced-filled: 1 khi phần tử tô Highlight; --forced-hover: 1 khi đang rê chuột. Đã có viền mà focus thì viền dày
+   thêm 2 px; không có viền, hoặc đang tô Highlight, thì vòng cách khung 2 px như giao diện thường. Mảng tô Highlight
+   tự nó đã là khung nên chỉ kẻ viền khi rê chuột. */
+@layer base {
+  @media (forced-colors: active) {
+    *, ::before, ::after {
+      --forced-edge: 0px;
+      --forced-out: 0px;
+      --forced-ring: 0;
+      --forced-filled: 0;
+      --forced-hover: 0;
+      --forced-inner-color: initial;
+      --forced-ring-color: initial;
+      --forced-edge-color: initial;
+      --forced-line-width: calc(var(--forced-edge) * (1 - var(--forced-filled) * max(var(--forced-ring), 1 - var(--forced-hover))));
+      --forced-gap: max(0px, 2px - 4 * var(--forced-line-width));
+      --forced-width: calc(var(--forced-line-width) + var(--forced-ring) * 2px);
+      --forced-shrink: calc(var(--forced-filled) * var(--forced-hover) * (1 - var(--forced-ring)) * 2px);
+      --forced-offset: calc(var(--forced-out) - var(--forced-line-width) + var(--forced-ring) * var(--forced-gap) - var(--forced-shrink));
+      --forced-color: var(--forced-inner-color, var(--forced-ring-color, var(--forced-line, var(--forced-edge-color, currentcolor))));
+    }
+
+    /* Mục đang trỏ hoặc đang đứng bằng phím mũi tên trong menu, danh sách chọn. */
+    [data-highlighted]:is([role^="menuitem"], [role="option"]) {
+      outline: 2px solid Highlight !important;
+      outline-offset: -2px !important;
+    }
+  }
+}
+
+@utility inset-ring {
+  @media (forced-colors: active) {
+    --forced-edge: 1px;
+    --forced-edge-color: var(--tw-inset-ring-color, currentcolor);
+    outline: var(--forced-width) solid var(--forced-color) !important;
+    outline-offset: var(--forced-offset) !important;
+  }
+}
+
+@utility inset-ring-* {
+  @media (forced-colors: active) {
+    --forced-edge: calc(--value(integer) * 1px);
+    --forced-edge: --value([length]);
+    --forced-edge-color: var(--tw-inset-ring-color, currentcolor);
+    outline: var(--forced-width) solid var(--forced-color) !important;
+    outline-offset: var(--forced-offset) !important;
+  }
+}
+
+@utility ring {
+  @media (forced-colors: active) {
+    --forced-edge: 1px;
+    --forced-out: 1px;
+    --forced-edge-color: var(--tw-ring-color, currentcolor);
+    outline: var(--forced-width) solid var(--forced-color) !important;
+    outline-offset: var(--forced-offset) !important;
+  }
+}
+
+@utility ring-* {
+  @media (forced-colors: active) {
+    --forced-edge: calc(--value(integer) * 1px);
+    --forced-edge: --value([length]);
+    --forced-out: calc(--value(integer) * 1px);
+    --forced-out: --value([length]);
+    --forced-edge-color: var(--tw-ring-color, currentcolor);
+    outline: var(--forced-width) solid var(--forced-color) !important;
+    outline-offset: var(--forced-offset) !important;
+  }
+}
+
+@utility ring-inset {
+  @media (forced-colors: active) {
+    --forced-out: 0px !important;
+  }
+}
+
+@utility shadow-focus-ring {
+  @media (forced-colors: active) {
+    --forced-ring: 1;
+    --forced-ring-color: var(--forced-focus, Highlight);
+    outline: var(--forced-width) solid var(--forced-color) !important;
+    outline-offset: var(--forced-offset) !important;
+  }
+}
+
+@utility shadow-focus-ring-shadow-xs {
+  @media (forced-colors: active) {
+    --forced-ring: 1;
+    --forced-ring-color: var(--forced-focus, Highlight);
+    outline: var(--forced-width) solid var(--forced-color) !important;
+    outline-offset: var(--forced-offset) !important;
+  }
+}
+
+@utility shadow-focus-ring-shadow-xs-skeuomorphic {
+  @media (forced-colors: active) {
+    --forced-ring: 1;
+    --forced-ring-color: var(--forced-focus, Highlight);
+    outline: var(--forced-width) solid var(--forced-color) !important;
+    outline-offset: var(--forced-offset) !important;
+  }
+}
+
+@utility shadow-focus-ring-shadow-sm {
+  @media (forced-colors: active) {
+    --forced-ring: 1;
+    --forced-ring-color: var(--forced-focus, Highlight);
+    outline: var(--forced-width) solid var(--forced-color) !important;
+    outline-offset: var(--forced-offset) !important;
+  }
+}
+
+@utility shadow-focus-ring-error {
+  @media (forced-colors: active) {
+    --forced-ring: 1;
+    --forced-ring-color: var(--forced-focus, Highlight);
+    outline: var(--forced-width) solid var(--forced-color) !important;
+    outline-offset: var(--forced-offset) !important;
+  }
+}
+
+@utility shadow-focus-ring-error-shadow-xs {
+  @media (forced-colors: active) {
+    --forced-ring: 1;
+    --forced-ring-color: var(--forced-focus, Highlight);
+    outline: var(--forced-width) solid var(--forced-color) !important;
+    outline-offset: var(--forced-offset) !important;
+  }
+}
+
+@utility shadow-focus-ring-error-shadow-xs-skeuomorphic {
+  @media (forced-colors: active) {
+    --forced-ring: 1;
+    --forced-ring-color: var(--forced-focus, Highlight);
+    outline: var(--forced-width) solid var(--forced-color) !important;
+    outline-offset: var(--forced-offset) !important;
+  }
+}
+
+@utility shadow-focus-ring-inverse {
+  @media (forced-colors: active) {
+    --forced-ring: 1;
+    --forced-ring-color: var(--forced-focus, Highlight);
+    outline: var(--forced-width) solid var(--forced-color) !important;
+    outline-offset: var(--forced-offset) !important;
+  }
+}
+
+@utility shadow-focus-ring-inverse-shadow-xs {
+  @media (forced-colors: active) {
+    --forced-ring: 1;
+    --forced-ring-color: var(--forced-focus, Highlight);
+    outline: var(--forced-width) solid var(--forced-color) !important;
+    outline-offset: var(--forced-offset) !important;
+  }
+}
+
+@utility shadow-focus-ring-inverse-shadow-xs-skeuomorphic {
+  @media (forced-colors: active) {
+    --forced-ring: 1;
+    --forced-ring-color: var(--forced-focus, Highlight);
+    outline: var(--forced-width) solid var(--forced-color) !important;
+    outline-offset: var(--forced-offset) !important;
+  }
+}
+
+@utility shadow-focus-ring-neutral-shadow-xs-skeuomorphic {
+  @media (forced-colors: active) {
+    --forced-ring: 1;
+    --forced-ring-color: var(--forced-focus, Highlight);
+    outline: var(--forced-width) solid var(--forced-color) !important;
+    outline-offset: var(--forced-offset) !important;
+  }
+}
+
+/* Vòng focus vẽ sẵn bằng outline (trong khung cuộn): cùng công thức, để viền của trạng thái khác không đè mất. */
+@utility outline-2 {
+  @media (forced-colors: active) {
+    &:focus-visible, :focus-visible > & {
+      --forced-ring: 1;
+      --forced-ring-color: var(--forced-focus, Highlight);
+      outline: var(--forced-width) solid var(--forced-color) !important;
+      outline-offset: var(--forced-offset) !important;
+    }
+  }
+}
+
+@utility -outline-offset-2 {
+  @media (forced-colors: active) {
+    --forced-inner-color: var(--forced-text, Highlight);
+    --forced-offset: calc(-1 * var(--forced-width));
+  }
+}
+
+/* Vòng focus viết bằng shadow riêng của component (ghép với bóng khác). */
+@utility forced-focus-ring {
+  @media (forced-colors: active) {
+    --forced-ring: 1;
+    --forced-ring-color: var(--forced-focus, Highlight);
+    outline: var(--forced-width) solid var(--forced-color) !important;
+    outline-offset: var(--forced-offset) !important;
+  }
+}
+
+/* Rãnh mảnh (Progress, Slider): viền nằm ngoài để không che phần đã tô. */
+@utility forced-track {
+  @media (forced-colors: active) {
+    --forced-edge: 1px;
+    --forced-out: 1px;
+    outline: var(--forced-width) solid var(--forced-color) !important;
+    outline-offset: var(--forced-offset) !important;
+  }
+}
+
+/* Khung chỉ có nền: nền thành Canvas nên kẻ viền trong 1 px để còn thấy khung. */
+@utility forced-edge {
+  @media (forced-colors: active) {
+    --forced-edge: 1px;
+    outline: var(--forced-width) solid var(--forced-color) !important;
+    outline-offset: var(--forced-offset) !important;
+  }
+}
+
+@utility bg-primary-solid {
+  @media (forced-colors: active) {
+    --forced-edge: 1px;
+    outline: var(--forced-width) solid var(--forced-color) !important;
+    outline-offset: var(--forced-offset) !important;
+  }
+}
+
+@utility bg-secondary-solid {
+  @media (forced-colors: active) {
+    --forced-edge: 1px;
+    outline: var(--forced-width) solid var(--forced-color) !important;
+    outline-offset: var(--forced-offset) !important;
+  }
+}
+
+@utility bg-brand-solid {
+  @media (forced-colors: active) {
+    --forced-edge: 1px;
+    outline: var(--forced-width) solid var(--forced-color) !important;
+    outline-offset: var(--forced-offset) !important;
+  }
+}
+
+@utility bg-error-solid {
+  @media (forced-colors: active) {
+    --forced-edge: 1px;
+    outline: var(--forced-width) solid var(--forced-color) !important;
+    outline-offset: var(--forced-offset) !important;
+  }
+}
+
+@utility bg-warning-solid {
+  @media (forced-colors: active) {
+    --forced-edge: 1px;
+    outline: var(--forced-width) solid var(--forced-color) !important;
+    outline-offset: var(--forced-offset) !important;
+  }
+}
+
+@utility bg-success-solid {
+  @media (forced-colors: active) {
+    --forced-edge: 1px;
+    outline: var(--forced-width) solid var(--forced-color) !important;
+    outline-offset: var(--forced-offset) !important;
+  }
+}
+
+@utility bg-info-solid {
+  @media (forced-colors: active) {
+    --forced-edge: 1px;
+    outline: var(--forced-width) solid var(--forced-color) !important;
+    outline-offset: var(--forced-offset) !important;
+  }
+}
+
+@utility bg-inverse-solid {
+  @media (forced-colors: active) {
+    --forced-edge: 1px;
+    outline: var(--forced-width) solid var(--forced-color) !important;
+    outline-offset: var(--forced-offset) !important;
+  }
+}
+
+@utility bg-overlay-control {
+  @media (forced-colors: active) {
+    --forced-edge: 1px;
+    outline: var(--forced-width) solid var(--forced-color) !important;
+    outline-offset: var(--forced-offset) !important;
+  }
+}
+
+@utility bg-overlay-control-light {
+  @media (forced-colors: active) {
+    --forced-edge: 1px;
+    outline: var(--forced-width) solid var(--forced-color) !important;
+    outline-offset: var(--forced-offset) !important;
+  }
+}
+
+/* Nền đổi khi rê chuột, khi bảng nổi đang mở: viền Highlight. Phần tử đang tô Highlight thì viền lùi vào trong 2 px.
+   Màu nền khi rê chuột không có đuôi -hover thì thêm hover:forced-hover. */
+@utility forced-hover {
+  @media (forced-colors: active) {
+    --forced-edge: 1px;
+    --forced-edge-color: Highlight;
+    --forced-hover: 1;
+    outline: var(--forced-width) solid var(--forced-color) !important;
+    outline-offset: var(--forced-offset) !important;
+  }
+}
+
+@utility bg-primary-hover {
+  @media (forced-colors: active) {
+    --forced-edge: 1px;
+    --forced-edge-color: Highlight;
+    --forced-hover: 1;
+    outline: var(--forced-width) solid var(--forced-color) !important;
+    outline-offset: var(--forced-offset) !important;
+  }
+}
+
+@utility bg-secondary-hover {
+  @media (forced-colors: active) {
+    --forced-edge: 1px;
+    --forced-edge-color: Highlight;
+    --forced-hover: 1;
+    outline: var(--forced-width) solid var(--forced-color) !important;
+    outline-offset: var(--forced-offset) !important;
+  }
+}
+
+@utility bg-tertiary-hover {
+  @media (forced-colors: active) {
+    --forced-edge: 1px;
+    --forced-edge-color: Highlight;
+    --forced-hover: 1;
+    outline: var(--forced-width) solid var(--forced-color) !important;
+    outline-offset: var(--forced-offset) !important;
+  }
+}
+
+@utility bg-brand-solid-hover {
+  @media (forced-colors: active) {
+    --forced-edge: 1px;
+    --forced-edge-color: Highlight;
+    --forced-hover: 1;
+    outline: var(--forced-width) solid var(--forced-color) !important;
+    outline-offset: var(--forced-offset) !important;
+  }
+}
+
+@utility bg-error-solid-hover {
+  @media (forced-colors: active) {
+    --forced-edge: 1px;
+    --forced-edge-color: Highlight;
+    --forced-hover: 1;
+    outline: var(--forced-width) solid var(--forced-color) !important;
+    outline-offset: var(--forced-offset) !important;
+  }
+}
+
+@utility bg-inverse-solid-hover {
+  @media (forced-colors: active) {
+    --forced-edge: 1px;
+    --forced-edge-color: Highlight;
+    --forced-hover: 1;
+    outline: var(--forced-width) solid var(--forced-color) !important;
+    outline-offset: var(--forced-offset) !important;
+  }
+}
+
+@utility bg-overlay-control-hover {
+  @media (forced-colors: active) {
+    --forced-edge: 1px;
+    --forced-edge-color: Highlight;
+    --forced-hover: 1;
+    outline: var(--forced-width) solid var(--forced-color) !important;
+    outline-offset: var(--forced-offset) !important;
+  }
+}
+
+@utility bg-overlay-control-light-hover {
+  @media (forced-colors: active) {
+    --forced-edge: 1px;
+    --forced-edge-color: Highlight;
+    --forced-hover: 1;
+    outline: var(--forced-width) solid var(--forced-color) !important;
+    outline-offset: var(--forced-offset) !important;
+  }
+}
+
+@utility bg-overlay-ghost-hover {
+  @media (forced-colors: active) {
+    --forced-edge: 1px;
+    --forced-edge-color: Highlight;
+    --forced-hover: 1;
+    outline: var(--forced-width) solid var(--forced-color) !important;
+    outline-offset: var(--forced-offset) !important;
+  }
+}
+
+/* 3. Đã chọn: nền Highlight, mọi thứ bên trong theo HighlightText. Phải tắt forced-color-adjust, nếu không trình
+   duyệt lót nền Canvas dưới từng dòng chữ; vì vậy cũng phải tự bỏ gradient. */
+@utility forced-highlight {
+  @media (forced-colors: active) {
+    --forced-filled: 1;
+    --forced-self: Canvas;
+    --forced-text: var(--forced-on, HighlightText);
+    --forced-line: var(--forced-text);
+    forced-color-adjust: none;
+    background-color: var(--forced-fill, Highlight) !important;
+    color: var(--forced-on, HighlightText) !important;
+    box-shadow: none !important;
+
+    &, &::before, &::after {
+      background-image: none !important;
+    }
+    :where(& *) {
+      --forced-focus: var(--forced-text);
+      color: inherit !important;
+      background-color: transparent !important;
+      border-color: currentcolor !important;
+    }
+  }
+}
+
+/* Nút chính: cùng nền Highlight. Khi bị khoá thì không tô nữa, chỉ còn viền và chữ GrayText như mọi nút khác, để nút
+   không bấm được không nổi hơn nút bấm được; đang tải thì vẫn tô. */
+@utility forced-action {
+  @media (forced-colors: active) {
+    &:is([data-loading], :not(:disabled, [data-disabled], [aria-disabled="true"])) {
+      --forced-filled: 1;
+      --forced-self: Canvas;
+      --forced-text: var(--forced-on, HighlightText);
+      --forced-line: var(--forced-text);
+      forced-color-adjust: none;
+      background-color: var(--forced-fill, Highlight) !important;
+      color: var(--forced-on, HighlightText) !important;
+      box-shadow: none !important;
+
+      &, &::before, &::after {
+        background-image: none !important;
+      }
+      :where(& *) {
+        --forced-focus: var(--forced-text);
+        color: inherit !important;
+        background-color: transparent !important;
+        border-color: currentcolor !important;
+      }
+    }
+  }
+}
+
+/* 4. Phần bị khoá, hoặc khung bọc sát một ô bị khoá: GrayText, không mờ. Ô đã chọn mà bị khoá thì tô GrayText. */
+@utility opacity-50 {
+  @media (forced-colors: active) {
+    &:is(:disabled, [data-disabled], [aria-disabled="true"], :has(> :disabled), :is(:disabled, [data-disabled], [aria-disabled="true"]) *) {
+      --forced-fill: GrayText;
+      --forced-on: Canvas;
+      --forced-text: var(--forced-self, GrayText);
+      --forced-line: GrayText;
+      opacity: 1 !important;
+      color: var(--forced-self, GrayText) !important;
+
+      :where(& *) {
+        color: inherit !important;
+      }
+      &, &::before, &::after, :where(& *) {
+        border-color: GrayText !important;
+      }
+    }
+  }
+}
+
+/* 5. Chấm, núm vẽ bằng nền: theo màu chữ của nơi chứa (HighlightText trong ô đã chọn, GrayText khi khoá). */
+@utility bg-current {
+  @media (forced-colors: active) {
+    background-color: var(--forced-text, CanvasText) !important;
+  }
+}
+
+@utility bg-fg-white {
+  @media (forced-colors: active) {
+    background-color: var(--forced-text, CanvasText) !important;
+  }
+}
+
+@utility bg-fg-on-brand-solid {
+  @media (forced-colors: active) {
+    background-color: var(--forced-text, CanvasText) !important;
+  }
+}
+
+@utility bg-fg-on-brand-control {
+  @media (forced-colors: active) {
+    background-color: var(--forced-text, CanvasText) !important;
+  }
+}
+
+@utility bg-fg-control-thumb-off {
+  @media (forced-colors: active) {
+    background-color: var(--forced-text, CanvasText) !important;
+  }
+}

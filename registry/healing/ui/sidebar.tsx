@@ -340,7 +340,7 @@ const MENU_BUTTON = cn(
   // Nổi lên khi focus: nền của mục kế dưới (trang hiện tại, hover) không che cạnh dưới của viền.
   "hover:bg-primary-hover hover:text-secondary-hover focus-visible:relative focus-visible:z-10 focus-visible:shadow-focus-ring",
   "disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50",
-  "data-active:bg-secondary data-active:font-semibold data-active:text-primary data-active:hover:bg-secondary-hover",
+  "data-active:bg-secondary data-active:font-semibold data-active:text-primary data-active:hover:bg-secondary-hover data-active:forced-highlight",
   "[&>svg]:size-5 [&>svg]:shrink-0 [&>svg]:text-fg-quaternary hover:[&>svg]:text-fg-quaternary-hover data-active:[&>svg]:text-fg-secondary data-active:hover:[&>svg]:text-fg-secondary",
   "[&>span:last-child]:truncate",
   "group-data-collapsed/sidebar:size-9 group-data-collapsed/sidebar:justify-center group-data-collapsed/sidebar:p-0",
@@ -394,7 +394,7 @@ const RAIL_BUTTON = cn(
 )
 const RAIL_VARIANT = {
   /** Figma style full-active: cả ô đổi nền, icon 20. */
-  full: "w-full rounded-md p-md hover:bg-primary-hover focus-visible:shadow-focus-ring data-active:bg-tertiary [&_svg]:size-5",
+  full: "w-full rounded-md p-md hover:bg-primary-hover focus-visible:shadow-focus-ring data-active:bg-tertiary data-active:forced-highlight [&_svg]:size-5",
   /** Figma style icon-active: chỉ khung icon 40 đổi nền (bg-primary nổi), icon 24; hợp thanh nền xám. */
   icon: "w-full [&_svg]:size-6",
 } as const
@@ -444,7 +444,7 @@ function SidebarRailButton({
               <span
                 data-slot="sidebar-rail-icon"
                 className={cn(
-                  "flex size-10 items-center justify-center rounded-md transition-colors group-hover/rail-button:bg-primary-hover group-data-active/rail-button:bg-primary",
+                  "flex size-10 items-center justify-center rounded-md transition-colors group-hover/rail-button:bg-primary-hover group-data-active/rail-button:bg-primary group-data-active/rail-button:forced-highlight",
                   RAIL_ICON_ACTIVE_SHADOW,
                   "group-focus-visible/rail-button:shadow-focus-ring"
                 )}
@@ -538,7 +538,7 @@ function SidebarMenuSubButton({ className, isActive = false, size = "md", render
             data-slot="sidebar-menu-sub-button-content"
             className={cn(
               "flex size-full min-w-0 items-center gap-xl rounded-md px-md transition-colors",
-              "group-hover/sub:bg-primary-hover group-hover/sub:text-secondary-hover group-data-active/sub:bg-secondary group-data-active/sub:text-primary",
+              "group-hover/sub:bg-primary-hover group-hover/sub:text-secondary-hover group-data-active/sub:bg-secondary group-data-active/sub:text-primary group-data-active/sub:forced-highlight",
               "group-focus-visible/sub:shadow-focus-ring [&>span:first-child]:truncate"
             )}
           >

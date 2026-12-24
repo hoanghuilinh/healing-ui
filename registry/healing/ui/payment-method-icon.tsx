@@ -33,8 +33,8 @@ function PaymentMethodIcon({
       aria-label={ariaLabel}
       aria-hidden={ariaLabel ? undefined : true}
       className={cn(
-        // Nền trắng ở cả sáng và tối để logo giữ đúng màu.
-        "inline-flex shrink-0 items-center justify-center rounded-xs bg-fg-white inset-ring inset-ring-(--color-border-secondary)",
+        // Nền trắng ở cả sáng, tối và tương phản cao để logo giữ đúng màu.
+        "inline-flex shrink-0 items-center justify-center rounded-xs bg-(--color-white) inset-ring inset-ring-(--color-border-secondary) forced-color-adjust-none",
         size === "sm" ? "h-6 w-8.5 p-xs" : "h-8 w-11.5 p-sm",
         children &&
           "[&>:is(img,svg)]:max-h-full [&>:is(img,svg)]:max-w-full [&>img]:object-contain",

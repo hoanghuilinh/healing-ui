@@ -62,7 +62,7 @@ function Bubble({ type = "text", sent: sentProp, position = "single", time, reac
           data-slot="bubble-body"
           role="status"
           aria-label={labels.typing}
-          className="flex items-center gap-xs rounded-3xl bg-secondary px-xl py-2xl"
+          className="flex items-center gap-xs rounded-3xl bg-secondary forced-edge px-xl py-2xl"
         >
           {[0, 1, 2].map((i) => (
             <span
@@ -79,7 +79,7 @@ function Bubble({ type = "text", sent: sentProp, position = "single", time, reac
           className={cn(
             "flex min-w-0 flex-col gap-xs overflow-hidden rounded-3xl",
             type === "text" && "px-xl py-md text-md wrap-break-word",
-            type === "text" && (sent ? "bg-brand-solid text-on-brand-solid" : "bg-secondary text-primary"),
+            type === "text" && (sent ? "bg-brand-solid text-on-brand-solid" : "bg-secondary text-primary forced-edge"),
             CORNER[side][position]
           )}
         >
@@ -187,7 +187,7 @@ function BubbleReaction({ selected = false, count, accessibleLabel, className, c
         "inline-flex h-6 items-center gap-xs rounded-full px-md text-sm font-medium tabular-nums outline-none [&_svg]:size-4",
         "inset-ring transition-colors duration-100 motion-reduce:transition-none focus-visible:shadow-focus-ring",
         selected
-          ? "bg-brand-primary text-brand-secondary inset-ring-(--color-border-brand) hover:text-brand-secondary-hover"
+          ? "bg-brand-primary text-brand-secondary inset-ring-(--color-border-brand) hover:text-brand-secondary-hover forced-highlight"
           : "bg-secondary text-secondary inset-ring-(--color-border-secondary) hover:bg-secondary-hover",
         className
       )}
@@ -260,7 +260,7 @@ function BubbleReactionPickerItem({ selected = false, accessibleLabel, className
       className={cn(
         "inline-flex size-10 shrink-0 items-center justify-center rounded-full p-md text-xl leading-none outline-none [&_svg]:size-6",
         "text-fg-secondary transition-colors duration-100 motion-reduce:transition-none focus-visible:shadow-focus-ring",
-        selected ? "bg-brand-primary text-fg-brand-primary" : "hover:bg-primary-hover",
+        selected ? "bg-brand-primary text-fg-brand-primary forced-highlight" : "hover:bg-primary-hover",
         className
       )}
       {...props}

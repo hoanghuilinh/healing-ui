@@ -128,14 +128,20 @@ const CELL = {
 }
 
 // Nền nối khoảng (Figma connector): ô giữa khoảng phủ đầy; đầu khoảng phủ nửa phải, cuối khoảng nửa trái.
-const BAND_FULL = "bg-secondary"
-const BAND_START =
-  "bg-[linear-gradient(to_right,transparent_50%,var(--color-bg-secondary)_50%)]"
-const BAND_END =
-  "bg-[linear-gradient(to_left,transparent_50%,var(--color-bg-secondary)_50%)]"
+// Tương phản cao: không còn nền nhạt nên dải là hai nét Highlight chạy trên và dưới từ ngày đầu đến ngày cuối.
+const BAND_LINES = "forced-colors:border-y forced-colors:border-[Highlight]"
+const BAND_FULL = cn("bg-secondary", BAND_LINES)
+const BAND_START = cn(
+  "bg-[linear-gradient(to_right,transparent_50%,var(--color-bg-secondary)_50%)]",
+  BAND_LINES
+)
+const BAND_END = cn(
+  "bg-[linear-gradient(to_left,transparent_50%,var(--color-bg-secondary)_50%)]",
+  BAND_LINES
+)
 
 const SELECTED = [
-  "font-medium text-on-brand-solid bg-brand-solid hover:bg-brand-solid-hover hover:text-on-brand-solid",
+  "font-medium text-on-brand-solid bg-brand-solid hover:bg-brand-solid-hover hover:text-on-brand-solid forced-highlight",
   "shadow-xs-skeuomorphic focus-visible:shadow-focus-ring-shadow-xs-skeuomorphic",
   "before:pointer-events-none before:absolute before:inset-0 before:rounded-[inherit] before:p-xxs before:content-['']",
   "before:bg-(image:--gradient-skeuomorphic-border)",
@@ -498,7 +504,7 @@ function CalendarRoot(props: CalendarProps) {
                               data-label={date.getDate()}
                               className={cn(
                                 CELL[size],
-                                "flex items-center justify-center text-secondary opacity-50 before:content-[attr(data-label)]"
+                                "flex items-center justify-center text-secondary opacity-50 before:content-[attr(data-label)] forced-colors:text-[GrayText] forced-colors:opacity-100"
                               )}
                             />
                           </td>

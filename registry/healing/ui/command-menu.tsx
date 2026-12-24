@@ -48,7 +48,7 @@ function CommandMenuInput({ className, shortcut, ...props }: CommandMenuInputPro
   return (
     <AutocompletePrimitive.InputGroup
       data-slot="command-menu-input-group"
-      className="flex items-center gap-md p-2xl shadow-[inset_0_-1px_0_var(--color-border-secondary)]"
+      className="flex items-center gap-md p-2xl shadow-[inset_0_-1px_0_var(--color-border-secondary)] forced-colors:border-b"
     >
       <MagnifierIcon aria-hidden="true" className="size-5 shrink-0 text-fg-quaternary" />
       <AutocompletePrimitive.Input
@@ -89,7 +89,7 @@ function CommandMenuGroup({ className, heading, children, ...props }: CommandMen
   return (
     <AutocompletePrimitive.Group
       data-slot="command-menu-group"
-      className={cn("flex flex-col py-md shadow-[inset_0_1px_0_var(--color-border-secondary)] first:shadow-none", className)}
+      className={cn("flex flex-col py-md shadow-[inset_0_1px_0_var(--color-border-secondary)] not-first:forced-colors:border-t first:shadow-none", className)}
       {...props}
     >
       {heading && (
@@ -205,7 +205,7 @@ function CommandMenuDialog({ label, trigger, className, children, ...props }: Co
             data-slot="command-menu-dialog"
             aria-label={label ?? labels.dialog}
             className={cn(
-              "w-full max-w-160 rounded-xl shadow-xl outline-none",
+              "w-full max-w-160 rounded-xl shadow-xl outline-none forced-colors:border",
               "transition-[opacity,scale] duration-150 motion-reduce:transition-none data-starting-style:scale-95 data-starting-style:opacity-0 data-ending-style:scale-95 data-ending-style:opacity-0",
               className
             )}

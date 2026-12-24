@@ -59,7 +59,7 @@ function TraceIcon({ className, ...props }: React.ComponentProps<"span">) {
       data-slot="trace-icon"
       aria-hidden="true"
       className={cn(
-        "flex size-4 shrink-0 items-center justify-center in-data-[status=pending]:opacity-60 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4",
+        "flex size-4 shrink-0 items-center justify-center in-data-[status=pending]:opacity-60 forced-colors:in-data-[status=pending]:opacity-100 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4",
         className
       )}
       {...props}

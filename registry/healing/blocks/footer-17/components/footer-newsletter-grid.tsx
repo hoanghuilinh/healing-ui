@@ -136,7 +136,7 @@ function SocialProofBadge() {
   return (
     <a
       href="#customers"
-      className="flex w-fit items-center gap-xl rounded-full max-tablet:max-w-full bg-primary-alt py-sm pr-md pl-sm shadow-[inset_0_0_0_1px_var(--color-border-secondary-alt)] outline-none focus-visible:shadow-focus-ring"
+      className="flex w-fit items-center gap-xl rounded-full max-tablet:max-w-full bg-primary-alt py-sm pr-md pl-sm shadow-[inset_0_0_0_1px_var(--color-border-secondary-alt)] forced-colors:border outline-none focus-visible:shadow-focus-ring"
     >
       <AvatarGroup size="sm" aria-hidden>
         {PEOPLE.map((p) => (
@@ -215,8 +215,8 @@ export function FooterNewsletterGrid({
           className={cn(
             "flex flex-col gap-5xl desktop:flex-row desktop:justify-between desktop:pb-8xl",
             brand
-              ? "desktop:shadow-[inset_0_-1px_0_var(--color-border-brand-alt)]"
-              : "desktop:shadow-[inset_0_-1px_0_var(--color-border-secondary)]"
+              ? "desktop:shadow-[inset_0_-1px_0_var(--color-border-brand-alt)] forced-colors:desktop:border-b"
+              : "desktop:shadow-[inset_0_-1px_0_var(--color-border-secondary)] forced-colors:desktop:border-b"
           )}
         >
           <div className="flex flex-col gap-4xl desktop:w-[768px]">
@@ -288,8 +288,8 @@ export function FooterNewsletterGrid({
           className={cn(
             "flex flex-col gap-4xl pt-5xl desktop:flex-row desktop:items-center desktop:justify-between",
             brand
-              ? "shadow-[inset_0_1px_0_var(--color-border-brand-alt)]"
-              : "shadow-[inset_0_1px_0_var(--color-border-secondary)]"
+              ? "shadow-[inset_0_1px_0_var(--color-border-brand-alt)] forced-colors:border-t"
+              : "shadow-[inset_0_1px_0_var(--color-border-secondary)] forced-colors:border-t"
           )}
         >
           <FooterLogo brand={brand} />

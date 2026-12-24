@@ -88,7 +88,7 @@ export function SocialProofCards({
                   <div
                     key={badge.name}
                     className={cn(
-                      "flex h-28 w-[200px] shrink-0 items-center justify-center rounded-xl px-4xl tablet:h-42 tablet:w-auto tablet:px-5xl",
+                      "flex h-28 w-[200px] shrink-0 items-center justify-center rounded-xl px-4xl forced-edge tablet:h-42 tablet:w-auto tablet:px-5xl",
                       brand ? "bg-brand-section-subtle" : "bg-secondary",
                       index === 7 && "max-tablet:hidden"
                     )}

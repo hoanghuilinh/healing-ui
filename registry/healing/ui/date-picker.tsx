@@ -587,7 +587,7 @@ function DatePickerRoot(props: DatePickerProps) {
             </div>
           </div>
         </div>
-        <div className="flex items-center justify-between gap-xl p-2xl shadow-[inset_0_1px_0_var(--color-border-secondary)]">
+        <div className="flex items-center justify-between gap-xl p-2xl shadow-[inset_0_1px_0_var(--color-border-secondary)] forced-colors:border-t">
           <div className="flex items-center gap-xl">{dateField("w-32")}</div>
           <div className="flex items-center gap-xl">{footerButtons}</div>
         </div>
@@ -610,7 +610,7 @@ function DatePickerRoot(props: DatePickerProps) {
                     className={cn(
                       "flex h-9 w-full cursor-pointer items-center rounded-md px-xl text-left text-sm font-medium text-secondary outline-none",
                       "transition-colors duration-100 hover:bg-primary-hover focus-visible:shadow-focus-ring motion-reduce:transition-none",
-                      on && "bg-secondary text-secondary-hover"
+                      on && "forced-highlight bg-secondary text-secondary-hover"
                     )}
                   >
                     {presetLabel(p)}
@@ -633,7 +633,7 @@ function DatePickerRoot(props: DatePickerProps) {
               hasEvent={hasEvent}
               today={today}
               locale={locale}
-              className="gap-0 *:data-[slot=calendar-month]:box-content *:data-[slot=calendar-month]:px-4xl *:data-[slot=calendar-month]:py-3xl [&>[data-slot=calendar-month]+[data-slot=calendar-month]]:shadow-[inset_1px_0_0_var(--color-border-secondary)]"
+              className="gap-0 *:data-[slot=calendar-month]:box-content *:data-[slot=calendar-month]:px-4xl *:data-[slot=calendar-month]:py-3xl [&>[data-slot=calendar-month]+[data-slot=calendar-month]]:shadow-[inset_1px_0_0_var(--color-border-secondary)] forced-colors:[&>[data-slot=calendar-month]+[data-slot=calendar-month]]:border-l"
             />
           ) : (
             <div className="flex flex-col gap-2xl px-4xl py-3xl">
@@ -657,7 +657,7 @@ function DatePickerRoot(props: DatePickerProps) {
           )}
           <div
             className={cn(
-              "flex w-0 min-w-full items-center gap-xl p-2xl shadow-[inset_0_1px_0_var(--color-border-secondary)]",
+              "flex w-0 min-w-full items-center gap-xl p-2xl shadow-[inset_0_1px_0_var(--color-border-secondary)] forced-colors:border-t",
               range &&
                 "flex-col items-stretch desktop:flex-row desktop:items-center desktop:justify-between"
             )}

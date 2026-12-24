@@ -21,9 +21,9 @@ const SIZE: Record<CardSize, string> = {
 const VARIANT: Record<CardVariant, { base: string; hover: string }> = {
   outline: { base: "border border-secondary bg-primary [--card-bw:1px]", hover: "hover:border-(--color-border-primary-hover)" },
   elevated: { base: "border border-secondary bg-primary shadow-sm [--card-bw:1px]", hover: "hover:shadow-md" },
-  filled: { base: "bg-secondary", hover: "hover:bg-(--color-bg-secondary-hover)" },
-  plain: { base: "bg-primary", hover: "hover:shadow-sm" },
-  tinted: { base: "bg-brand-primary", hover: "hover:bg-(--color-bg-brand-secondary)" },
+  filled: { base: "bg-secondary forced-edge", hover: "hover:bg-(--color-bg-secondary-hover)" },
+  plain: { base: "bg-primary forced-edge", hover: "hover:shadow-sm" },
+  tinted: { base: "bg-brand-primary forced-edge", hover: "hover:bg-(--color-bg-brand-secondary)" },
   brand: {
     base: "bg-brand-solid text-(--color-text-on-brand-solid) [--card-fg:var(--color-text-on-brand-solid)] [&_svg]:text-(--color-fg-on-brand-solid) [&_[data-slot=card-footer]]:border-(--color-bg-brand-solid-hover) [&_[data-slot=card-header]]:border-(--color-bg-brand-solid-hover)",
     hover: "",
@@ -54,7 +54,7 @@ function Card({ variant = "outline", size = "md", selected = false, interactive 
         "relative flex flex-col overflow-hidden text-primary",
         SIZE[size],
         v.base,
-        interactive && [v.hover, variant === "elevated" ? "has-focus-visible:shadow-focus-ring-shadow-sm" : "has-focus-visible:shadow-focus-ring"],
+        interactive && [v.hover, "hover:forced-hover", variant === "elevated" ? "has-focus-visible:shadow-focus-ring-shadow-sm" : "has-focus-visible:shadow-focus-ring"],
         // Figma: viền chọn 2 px vẽ đè (stroke không chiếm chỗ), thẻ không đổi cỡ khi chọn.
         isSelected &&
           "border-0 [--card-bw:0px] after:pointer-events-none after:absolute after:inset-0 after:z-20 after:rounded-[inherit] after:border-2 after:border-(--color-border-brand)",

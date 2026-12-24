@@ -236,7 +236,8 @@ function FileUploadItem({
       {type === "fill" && status === "uploading" && (
         <span
           aria-hidden="true"
-          className="absolute inset-y-0 start-0 -z-10 bg-secondary transition-[width] duration-200 motion-reduce:transition-none"
+          // Tương phản cao: nền không hiện, vạch dọc 2 px chỉ chỗ đã tải tới.
+          className="absolute inset-y-0 start-0 -z-10 bg-secondary transition-[width] duration-200 motion-reduce:transition-none forced-colors:border-e-2 forced-colors:border-[Highlight]"
           style={{ width: `${value}%` }}
         />
       )}

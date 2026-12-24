@@ -65,7 +65,7 @@ function BadgeGroup({
         size={sizes.badge}
         color={color}
         dot
-        className="[&_[data-slot=badge-dot]]:before:ring-3"
+        className="[&_[data-slot=badge-dot]]:before:ring-3 forced-colors:[&_[data-slot=badge-dot]]:before:ring-0"
       >
         {label}
       </Badge>
@@ -136,7 +136,7 @@ function BadgeGroup({
       {
         "data-slot": "badge-group",
         className: cn(
-          "inline-flex w-fit max-w-full items-center gap-md font-medium whitespace-nowrap inset-ring transition-colors duration-100 outline-none motion-reduce:transition-none",
+          "inline-flex w-fit max-w-full items-center gap-md font-medium whitespace-nowrap inset-ring transition-colors duration-100 outline-none hover:forced-hover motion-reduce:transition-none",
           sizes.box,
           PAD[badge][type][size],
           TYPE[type],

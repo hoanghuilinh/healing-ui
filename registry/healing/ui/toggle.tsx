@@ -17,7 +17,7 @@ type ToggleSize = "xs" | "sm" | "md" | "lg"
 const ToggleSizeContext = React.createContext<ToggleSize | undefined>(undefined)
 
 const PRESSED = [
-  "data-pressed:bg-active data-pressed:text-primary data-pressed:hover:bg-secondary-hover data-pressed:hover:text-primary",
+  "data-pressed:bg-active data-pressed:text-primary data-pressed:hover:bg-secondary-hover data-pressed:hover:text-primary data-pressed:forced-highlight",
   "data-pressed:focus-visible:bg-active data-pressed:active:bg-secondary-hover",
   "[&_[data-slot=toggle-icon]]:text-fg-quaternary hover:[&_[data-slot=toggle-icon]]:text-fg-quaternary-hover",
   "data-pressed:[&_[data-slot=toggle-icon]]:text-fg-secondary data-pressed:hover:[&_[data-slot=toggle-icon]]:text-fg-secondary",

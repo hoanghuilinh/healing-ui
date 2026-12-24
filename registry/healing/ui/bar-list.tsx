@@ -95,17 +95,18 @@ function BarList({
               className={cn(
                 "relative isolate col-span-2 grid h-8 grid-cols-subgrid items-center",
                 clickable &&
-                  "before:absolute before:-inset-x-xs before:inset-y-0 before:-z-1 before:rounded-sm before:transition-colors before:duration-100 hover:before:bg-tertiary motion-reduce:before:transition-none"
+                  "before:absolute before:-inset-x-xs before:inset-y-0 before:-z-1 before:rounded-sm before:transition-colors before:duration-100 hover:before:bg-tertiary hover:before:forced-hover motion-reduce:before:transition-none"
               )}
             >
               {/* Thanh và tên cùng nằm một ô lưới, không đặt relative: vùng bấm của tên phủ được cả hàng. */}
               <span
                 aria-hidden
                 className={cn(
-                  "col-start-1 row-start-1 h-full rounded-xs forced-colors:bg-[Highlight]",
+                  // Tương phản cao: thanh là khung viền, vì trình duyệt lót nền dưới chữ nằm trên thanh.
+                  "col-start-1 row-start-1 h-full rounded-xs forced-colors:border-[Highlight]",
                   item.highlighted
-                    ? "bg-utility-brand-200"
-                    : "bg-brand-secondary"
+                    ? "bg-utility-brand-200 forced-colors:border-3"
+                    : "bg-brand-secondary forced-colors:border"
                 )}
                 // Có giá trị thì thanh luôn thấy được, dù chỉ 2 px.
                 style={{

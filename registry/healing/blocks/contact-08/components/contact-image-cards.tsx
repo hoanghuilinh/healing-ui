@@ -89,7 +89,7 @@ export function ContactImageCards({
           {cards.map((card) => (
             <li
               key={card.title}
-              className="flex flex-col items-start gap-7xl bg-secondary p-4xl tablet:gap-8xl desktop:min-h-[290px]"
+              className="flex flex-col items-start gap-7xl bg-secondary p-4xl forced-edge tablet:gap-8xl desktop:min-h-[290px]"
             >
               <FeaturedIcon size="lg" color="brand" type="solid">
                 {card.icon}

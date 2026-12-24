@@ -258,7 +258,7 @@ function ArticleFeature({
 }) {
   return (
     <aside className="py-5xl tablet:py-7xl">
-      <div className="rounded-2xl bg-secondary px-3xl py-4xl tablet:p-5xl">
+      <div className="rounded-2xl bg-secondary px-3xl py-4xl forced-edge tablet:p-5xl">
         <ArticleHeading id={id} size="sm">
           {title}
         </ArticleHeading>

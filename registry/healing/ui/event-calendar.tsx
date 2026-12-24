@@ -440,16 +440,16 @@ function EventCalendarRoot({
         onClick={() => onEventSelect?.(e)}
         className={cn(
           "group/event flex h-6 w-full min-w-0 cursor-pointer items-center gap-xs rounded-sm px-md text-xs inset-ring outline-none",
-          "transition-colors duration-100 focus-visible:shadow-focus-ring motion-reduce:transition-none",
+          "transition-colors duration-100 hover:forced-hover focus-visible:shadow-focus-ring aria-pressed:forced-highlight motion-reduce:transition-none",
           CHIP[color],
-          outside && "opacity-50"
+          outside && "opacity-50 forced-colors:opacity-100"
         )}
       >
         {e.dot ? (
           <span
             aria-hidden
             className={cn(
-              "size-1.5 shrink-0 rounded-full group-aria-pressed/event:bg-current",
+              "size-1.5 shrink-0 rounded-full forced-color-adjust-none group-aria-pressed/event:bg-current",
               DOT[color]
             )}
           />
@@ -478,7 +478,7 @@ function EventCalendarRoot({
           onClick={() => onEventSelect?.(e)}
           className={cn(
             "flex w-full cursor-pointer items-center gap-xl rounded-md bg-primary px-xl py-md text-left outline-none",
-            "transition-colors duration-100 hover:bg-primary-hover focus-visible:shadow-focus-ring aria-pressed:bg-secondary motion-reduce:transition-none"
+            "transition-colors duration-100 hover:bg-primary-hover focus-visible:shadow-focus-ring aria-pressed:forced-highlight aria-pressed:bg-secondary motion-reduce:transition-none"
           )}
         >
           <span className="flex w-18 shrink-0 flex-col gap-xxs text-xs font-medium">
@@ -537,7 +537,7 @@ function EventCalendarRoot({
         }}
         className={cn(
           "group/event absolute flex min-w-0 cursor-pointer flex-col items-stretch gap-xxs overflow-hidden rounded-sm px-md py-sm text-left text-xs inset-ring outline-none",
-          "transition-colors duration-100 focus-visible:z-10 focus-visible:shadow-focus-ring motion-reduce:transition-none",
+          "transition-colors duration-100 hover:forced-hover focus-visible:z-10 focus-visible:shadow-focus-ring aria-pressed:forced-highlight motion-reduce:transition-none",
           CHIP[color]
         )}
       >
@@ -549,7 +549,7 @@ function EventCalendarRoot({
             <span
               aria-hidden
               className={cn(
-                "size-1.5 shrink-0 rounded-full group-aria-pressed/event:bg-current",
+                "size-1.5 shrink-0 rounded-full forced-color-adjust-none group-aria-pressed/event:bg-current",
                 DOT[color]
               )}
             />
@@ -586,7 +586,7 @@ function EventCalendarRoot({
           <div className="flex min-h-0 min-w-0 flex-1 flex-col">
             {view === "day" && wide ? null : (
               <div
-                className="grid shrink-0 [scrollbar-gutter:stable] overflow-y-hidden shadow-[inset_0_-1px_0_var(--color-border-secondary)]"
+                className="grid shrink-0 [scrollbar-gutter:stable] overflow-y-hidden shadow-[inset_0_-1px_0_var(--color-border-secondary)] forced-colors:border-b"
                 style={{
                   gridTemplateColumns:
                     view === "day" ? "repeat(7, minmax(0, 1fr))" : columns,
@@ -611,7 +611,7 @@ function EventCalendarRoot({
                         className={cn(
                           "flex size-6 items-center justify-center rounded-full text-xs font-semibold text-secondary",
                           (selected || (view !== "day" && isToday)) &&
-                            "bg-brand-solid text-on-brand-solid"
+                            "forced-highlight bg-brand-solid text-on-brand-solid"
                         )}
                       >
                         {d.getDate()}
@@ -651,7 +651,7 @@ function EventCalendarRoot({
             )}
             {hasAllDay ? (
               <div
-                className="grid shrink-0 [scrollbar-gutter:stable] overflow-y-hidden shadow-[inset_0_-1px_0_var(--color-border-secondary)]"
+                className="grid shrink-0 [scrollbar-gutter:stable] overflow-y-hidden shadow-[inset_0_-1px_0_var(--color-border-secondary)] forced-colors:border-b"
                 style={{ gridTemplateColumns: columns }}
               >
                 <div className="flex items-start justify-center border-r border-secondary bg-secondary py-md text-xs font-medium text-quaternary">
@@ -706,6 +706,8 @@ function EventCalendarRoot({
                       key={dayKey(d)}
                       className={cn(
                         "relative bg-[repeating-linear-gradient(to_bottom,transparent_0,transparent_47px,var(--color-border-secondary)_47px,var(--color-border-secondary)_48px)]",
+                        // Tương phản cao bỏ gradient: giữ lại đường giờ, còn sự kiện bên trong vẫn đổi màu như thường.
+                        "forced-color-adjust-none *:forced-color-adjust-auto",
                         i < cols - 1 && "border-r border-secondary"
                       )}
                       style={{ height: HOUR * 24 }}
@@ -749,7 +751,7 @@ function EventCalendarRoot({
           {view === "day" && wide ? (
             <aside
               aria-label={labels.details}
-              className="flex w-82 shrink-0 flex-col gap-2xl overflow-y-auto px-2xl py-xl shadow-[inset_1px_0_0_var(--color-border-secondary)]"
+              className="flex w-82 shrink-0 flex-col gap-2xl overflow-y-auto px-2xl py-xl shadow-[inset_1px_0_0_var(--color-border-secondary)] forced-colors:border-l"
             >
               <Calendar
                 key={date.getFullYear() * 12 + date.getMonth()}
@@ -812,12 +814,12 @@ function EventCalendarRoot({
       data-view={view}
       aria-labelledby={titleId}
       className={cn(
-        "flex h-full min-h-0 flex-col overflow-hidden rounded-xl bg-primary inset-ring inset-ring-(--color-border-secondary)",
+        "flex h-full min-h-0 flex-col overflow-hidden rounded-xl bg-primary inset-ring inset-ring-(--color-border-secondary) forced-colors:border",
         className
       )}
     >
       {/* Header (Figma .Calendar header): desktop cao 96, đệm 20 24; mobile xếp ba hàng. */}
-      <header className="flex shrink-0 flex-wrap items-center gap-xl p-2xl shadow-[inset_0_-1px_0_var(--color-border-secondary)] desktop:gap-2xl desktop:px-4xl desktop:py-3xl">
+      <header className="flex shrink-0 flex-wrap items-center gap-xl p-2xl shadow-[inset_0_-1px_0_var(--color-border-secondary)] desktop:gap-2xl desktop:px-4xl desktop:py-3xl forced-colors:border-b">
         <div className="flex min-w-0 flex-1 items-center gap-xl desktop:min-w-75">
           {dateIcon(today, "hidden desktop:flex")}
           <div className="flex min-w-0 flex-col gap-xxs">
@@ -917,7 +919,7 @@ function EventCalendarRoot({
         <div className="flex min-h-0 flex-1 flex-col overflow-y-auto">
           <table
             aria-labelledby={titleId}
-            className="grid min-h-0 flex-1 grid-cols-7 desktop:auto-rows-fr desktop:grid-rows-[auto]"
+            className="grid min-h-0 flex-1 grid-cols-7 desktop:auto-rows-[minmax(--spacing(39),1fr)] desktop:grid-rows-[auto]"
           >
             <thead className="contents">
               <tr className="contents">
@@ -979,9 +981,9 @@ function EventCalendarRoot({
                             isToday && "font-semibold text-brand-secondary",
                             // Mobile: ngày đang chọn tô nền brand (Figma type selected). Desktop: chỉ hôm nay tô nền.
                             selected &&
-                              "max-desktop:bg-brand-solid max-desktop:text-on-brand-solid max-desktop:hover:bg-brand-solid-hover",
+                              "max-desktop:forced-highlight max-desktop:bg-brand-solid max-desktop:text-on-brand-solid max-desktop:hover:bg-brand-solid-hover",
                             isToday &&
-                              "desktop:bg-brand-solid desktop:text-on-brand-solid desktop:hover:bg-brand-solid-hover"
+                              "desktop:forced-highlight desktop:bg-brand-solid desktop:text-on-brand-solid desktop:hover:bg-brand-solid-hover"
                           )}
                         >
                           {d.getDate()}
@@ -1019,14 +1021,14 @@ function EventCalendarRoot({
                             aria-hidden
                             className={cn(
                               "flex flex-wrap items-center gap-xs desktop:hidden",
-                              outside && "opacity-50"
+                              outside && "opacity-50 forced-colors:opacity-100"
                             )}
                           >
                             {list.slice(0, MAX_CHIPS).map((e) => (
                               <span
                                 key={e.id}
                                 className={cn(
-                                  "size-2 rounded-full",
+                                  "size-2 rounded-full forced-color-adjust-none",
                                   DOT[e.color ?? "gray"]
                                 )}
                               />
@@ -1046,7 +1048,7 @@ function EventCalendarRoot({
             </tbody>
           </table>
           {/* Mobile: sự kiện của ngày đang chọn (Figma slot Events, .Calendar agenda item mobile). */}
-          <div className="flex flex-col gap-md px-2xl py-3xl shadow-[inset_0_1px_0_var(--color-border-secondary)] desktop:hidden">
+          <div className="flex flex-col gap-md px-2xl py-3xl shadow-[inset_0_1px_0_var(--color-border-secondary)] desktop:hidden forced-colors:border-t">
             <h3 className="text-sm font-semibold text-primary">
               {fmt.dayHeading.format(date)}
             </h3>

@@ -96,7 +96,7 @@ export default function NativeSelectPage() {
                 </NativeSelectOption>
                 <Cities />
               </NativeSelect>
-              <FieldDescription>Nơi anh nhận hàng.</FieldDescription>
+              <FieldDescription>Nơi bạn nhận hàng.</FieldDescription>
             </Field>
           </Section>
 

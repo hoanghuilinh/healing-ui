@@ -370,7 +370,7 @@ function CarouselItem({ className, "aria-label": ariaLabel, ...props }: React.Co
 
 const ARROW = [
   "z-10 col-start-1 row-start-1 inline-flex items-center justify-center self-center rounded-full p-md",
-  "bg-alpha-white-90 text-fg-secondary backdrop-blur-md transition-opacity outline-none",
+  "bg-alpha-white-90 text-fg-secondary backdrop-blur-md transition-opacity outline-none forced-edge",
   "hover:text-fg-secondary-hover focus-visible:shadow-focus-ring aria-disabled:cursor-default aria-disabled:opacity-50",
   "group-data-[size=md]/carousel:size-9 group-data-[size=lg]/carousel:size-11",
   "[&_svg]:shrink-0 group-data-[size=md]/carousel:[&_svg]:size-5 group-data-[size=lg]/carousel:[&_svg]:size-6",
@@ -464,10 +464,10 @@ type CarouselIndicatorsProps = React.ComponentProps<"div"> & {
 const MARK = {
   default: {
     current: "bg-fg-brand-primary-alt",
-    rest: "bg-(--color-bg-quaternary) group-hover/dot:bg-(--color-fg-quaternary)",
+    rest: "bg-(--color-bg-quaternary) forced-edge group-hover/dot:bg-(--color-fg-quaternary)",
   },
   "on-brand": {
-    current: "bg-(--color-white)",
+    current: "bg-(--color-white) forced-colors:bg-[Highlight]",
     rest: "bg-overlay-control-light group-hover/dot:bg-overlay-control-light-hover",
   },
 }
@@ -486,7 +486,7 @@ function CarouselIndicators({ variant = "dot", framed = false, surface = "defaul
       className={cn(
         "flex items-center justify-self-center",
         framed
-          ? "z-10 col-start-1 row-start-1 mb-2xl self-end rounded-full bg-alpha-white-90 backdrop-blur-md"
+          ? "z-10 col-start-1 row-start-1 mb-2xl self-end rounded-full bg-alpha-white-90 forced-edge backdrop-blur-md"
           : "row-start-2",
         framed && (size === "lg" ? "px-sm py-xs" : "px-xs"),
         // Nút chấm cao 24 (WCAG 2.5.8) nhưng chấm chỉ 6 (lg 8): lề âm để chấm cách ảnh đúng 16 như Figma, hàng chấm cao bằng chấm.

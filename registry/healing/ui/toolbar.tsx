@@ -66,7 +66,7 @@ function ToolbarSeparator({ className, ...props }: ToolbarPrimitive.Separator.Pr
 }
 
 const PRESSED = [
-  "data-pressed:bg-active data-pressed:text-primary data-pressed:hover:bg-secondary-hover",
+  "data-pressed:bg-active data-pressed:text-primary data-pressed:hover:bg-secondary-hover data-pressed:forced-highlight",
   "[&_[data-slot=toolbar-icon]]:text-fg-quaternary hover:[&_[data-slot=toolbar-icon]]:text-fg-quaternary-hover",
   "data-pressed:[&_[data-slot=toolbar-icon]]:text-fg-secondary",
 ].join(" ")

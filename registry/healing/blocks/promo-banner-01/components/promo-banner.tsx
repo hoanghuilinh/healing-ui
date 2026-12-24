@@ -105,7 +105,7 @@ export function PromoBanner({
           : "bg-secondary text-secondary",
         floating
           ? "rounded-xl shadow-lg inset-ring-1"
-          : "shadow-[inset_0_-1px_0_var(--banner-line)]",
+          : "shadow-[inset_0_-1px_0_var(--banner-line)] forced-colors:border-b",
         floating &&
           (brand
             ? "inset-ring-(--color-border-brand-alt)"

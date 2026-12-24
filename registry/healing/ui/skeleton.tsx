@@ -10,7 +10,7 @@ type SkeletonShape = "line" | "circle" | "rectangle" | "square" | "pill"
 type SkeletonSize = "sm" | "md" | "lg"
 type SkeletonTextSize = "xs" | "sm" | "md" | "lg" | "xl"
 
-const BASE = "block shrink-0 bg-tertiary motion-safe:animate-pulse"
+const BASE = "block shrink-0 bg-tertiary motion-safe:animate-pulse forced-edge"
 
 /** Cỡ đo từ Figma. line, pill, rectangle là rộng mặc định: ghi đè bằng className (w-full, w-40). */
 const SHAPE_SIZE: Record<SkeletonShape, Record<SkeletonSize, string>> = {

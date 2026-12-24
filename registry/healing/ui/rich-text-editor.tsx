@@ -187,7 +187,7 @@ const RICH_TEXT_CONTENT = [
   "[&_ul]:list-disc [&_ul]:ps-3xl [&_ol]:list-decimal [&_ol]:ps-3xl [&_li+li]:mt-xs [&_li::marker]:text-tertiary",
   "[&_blockquote]:border-s-2 [&_blockquote]:border-(--color-border-primary) [&_blockquote]:ps-xl [&_blockquote]:text-tertiary",
   "[&_a]:text-brand-secondary [&_a]:underline [&_a]:underline-offset-2",
-  "[&_code]:rounded-xs [&_code]:bg-tertiary [&_code]:px-xs [&_code]:font-mono [&_pre]:overflow-x-auto [&_pre]:rounded-md [&_pre]:bg-secondary [&_pre]:p-xl [&_pre_code]:bg-transparent [&_pre_code]:p-0",
+  "[&_code]:rounded-xs [&_code]:bg-tertiary [&_code]:px-xs [&_code]:font-mono [&_pre]:overflow-x-auto [&_pre]:rounded-md [&_pre]:bg-secondary forced-colors:[&_pre]:border [&_pre]:p-xl [&_pre_code]:bg-transparent [&_pre_code]:p-0",
   "[&_img]:h-auto [&_img]:max-w-full [&_img]:rounded-md [&_hr]:my-2xl [&_hr]:border-(--color-border-secondary)",
 ].join(" ")
 
@@ -456,7 +456,7 @@ function ColorMenu() {
           <span className="flex size-5 items-center justify-center">
             <span
               className={cn(
-                "size-4 rounded-full",
+                "size-4 rounded-full forced-color-adjust-none",
                 current?.dot ?? "bg-fg-primary"
               )}
             />
@@ -971,6 +971,7 @@ function EditorRoot({
         data-size={size}
         data-toolbar={toolbar}
         data-invalid={invalid ? "" : undefined}
+        data-disabled={disabled ? "" : undefined}
         className={cn(
           "relative flex w-full min-w-0 flex-col",
           size === "md" ? "gap-xl" : "gap-md",

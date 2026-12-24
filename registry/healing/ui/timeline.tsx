@@ -95,7 +95,7 @@ function TimelineMarker({ type = "dot", color = "gray", className, children, ...
       className={cn(
         "inline-flex shrink-0 items-center justify-center",
         m.box,
-        type === "icon" && cn("rounded-full", ICON_BG[color], m.icon),
+        type === "icon" && cn("rounded-full forced-edge", ICON_BG[color], m.icon),
         type === "avatar" && "overflow-hidden rounded-full",
         className
       )}

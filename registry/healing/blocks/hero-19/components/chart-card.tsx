@@ -67,7 +67,7 @@ export function ChartCard({ className }: { className?: string }) {
             ))}
           </div>
           <div className="relative flex-1">
-            <div className="absolute inset-0 flex flex-col justify-between">
+            <div className="absolute inset-0 flex flex-col justify-between forced-colors:opacity-25">
               {TICKS.map((t) => (
                 <span key={t} className="border-t border-secondary" />
               ))}
@@ -121,7 +121,7 @@ export function GaugeCard({ className }: { className?: string }) {
       aria-hidden="true"
       data-slot="gauge-card"
       className={cn(
-        "rounded-full bg-(--color-bg-primary)/90 p-2xl shadow-xl backdrop-blur-md select-none",
+        "rounded-full bg-(--color-bg-primary)/90 p-2xl shadow-xl forced-edge backdrop-blur-md select-none forced-colors:bg-[Canvas]",
         className
       )}
     >

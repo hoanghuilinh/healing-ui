@@ -57,8 +57,8 @@ export function MetricsSection({
               className={cn(
                 "flex items-end justify-between gap-2xl pt-2xl tablet:flex-col tablet:items-start tablet:justify-start tablet:pt-0 tablet:pl-4xl",
                 brand
-                  ? "shadow-[inset_0_2px_0_var(--color-border-brand)] tablet:shadow-[inset_2px_0_0_var(--color-border-brand)]"
-                  : "shadow-[inset_0_2px_0_var(--color-fg-brand-primary-alt)] tablet:shadow-[inset_2px_0_0_var(--color-fg-brand-primary-alt)]"
+                  ? "shadow-[inset_0_2px_0_var(--color-border-brand)] forced-colors:border-t-2 forced-colors:border-[Highlight] tablet:shadow-[inset_2px_0_0_var(--color-border-brand)] forced-colors:tablet:border-t-0 forced-colors:tablet:border-l-2"
+                  : "shadow-[inset_0_2px_0_var(--color-fg-brand-primary-alt)] forced-colors:border-t-2 forced-colors:border-[Highlight] tablet:shadow-[inset_2px_0_0_var(--color-fg-brand-primary-alt)] forced-colors:tablet:border-t-0 forced-colors:tablet:border-l-2"
               )}
             >
               {/* Nhãn đứng trước số trong mã để trình đọc màn hình đọc "Projects completed, 400+"; số vẫn hiện bên trên. */}

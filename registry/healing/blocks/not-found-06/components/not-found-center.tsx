@@ -309,7 +309,7 @@ export function NotFoundCenter({
           {resources.map((item) => (
             <li
               key={item.href}
-              className="flex flex-col items-start gap-5xl bg-secondary p-3xl tablet:gap-7xl tablet:p-4xl"
+              className="flex flex-col items-start gap-5xl bg-secondary p-3xl forced-edge tablet:gap-7xl tablet:p-4xl"
             >
               <span className="text-fg-brand-primary [&_svg]:size-4xl">
                 {item.icon}

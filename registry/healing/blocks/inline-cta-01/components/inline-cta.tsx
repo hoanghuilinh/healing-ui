@@ -195,7 +195,7 @@ function Body({ type }: { type: InlineCtaType }) {
     case "change-plan":
       return (
         <div className={cn("flex flex-col", INNER)}>
-          <div className="flex items-center gap-xl py-xl pr-3xl pl-2xl shadow-[inset_0_-1px_0_var(--color-border-secondary)]">
+          <div className="flex items-center gap-xl py-xl pr-3xl pl-2xl shadow-[inset_0_-1px_0_var(--color-border-secondary)] forced-colors:border-b">
             <FeaturedIcon size="sm" type="soft" color="brand">
               <LayersIcon />
             </FeaturedIcon>

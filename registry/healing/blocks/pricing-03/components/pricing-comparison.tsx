@@ -162,7 +162,7 @@ function PlanActions({ plan, sales = true }: { plan: Plan; sales?: boolean }) {
   )
 }
 
-const RULE = "shadow-[inset_0_-1px_0_var(--color-border-secondary)]"
+const RULE = "shadow-[inset_0_-1px_0_var(--color-border-secondary)] forced-colors:border-b"
 
 function DesktopTable({ plans, groups, billing }: { plans: Plan[]; groups: FeatureGroup[]; billing: Billing }) {
   return (
@@ -197,7 +197,7 @@ function DesktopTable({ plans, groups, billing }: { plans: Plan[]; groups: Featu
         </tr>
       </thead>
       {groups.map((group, gi) => (
-        <tbody key={group.title} className={cn("[&>tr:last-child>*]:shadow-[inset_0_-1px_0_var(--color-border-secondary)]")}>
+        <tbody key={group.title} className={cn("[&>tr:last-child>*]:shadow-[inset_0_-1px_0_var(--color-border-secondary)] forced-colors:[&>tr:last-child>*]:border-b")}>
           <tr>
             <th scope="rowgroup" colSpan={plans.length + 1} className={cn("h-10 px-4xl pb-2xl text-start align-bottom", gi > 0 && "h-20 pt-6xl")}>
               <GroupTitle>{group.title}</GroupTitle>

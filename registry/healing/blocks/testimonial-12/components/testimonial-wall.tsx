@@ -116,7 +116,7 @@ export function TestimonialWall({
             <li key={r.name}>
               <figure
                 className={cn(
-                  "flex h-full flex-col gap-5xl rounded-xl p-4xl tablet:p-5xl",
+                  "flex h-full flex-col gap-5xl rounded-xl p-4xl forced-edge tablet:p-5xl",
                   brand ? "bg-brand-section-subtle" : "bg-secondary"
                 )}
               >

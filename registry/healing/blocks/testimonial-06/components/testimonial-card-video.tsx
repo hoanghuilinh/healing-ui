@@ -73,7 +73,7 @@ export function TestimonialCardVideo({
       <div className="mx-auto w-full max-w-[1280px] px-2xl tablet:px-3xl">
         <div
           className={cn(
-            "flex flex-col overflow-hidden rounded-2xl desktop:flex-row desktop:items-center desktop:rounded-4xl",
+            "flex flex-col overflow-hidden rounded-2xl desktop:flex-row desktop:items-center desktop:rounded-4xl forced-colors:border",
             brand ? "bg-brand-section" : "bg-secondary"
           )}
         >
@@ -133,7 +133,7 @@ export function TestimonialCardVideo({
               />
             </Carousel>
           </div>
-          <div className="relative flex h-[280px] shrink-0 items-center justify-center bg-primary-solid desktop:h-[448px] desktop:w-[480px]">
+          <div className="relative flex h-[280px] shrink-0 items-center justify-center bg-primary-solid desktop:h-[448px] desktop:w-[480px] forced-colors:border-t forced-colors:outline-none! desktop:forced-colors:border-s desktop:forced-colors:border-t-0">
             <a
               href={videoHref}
               aria-label="Watch video"

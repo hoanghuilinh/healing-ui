@@ -108,7 +108,7 @@ export function FaqCards({
               key={item.question}
               value={index}
               className={cn(
-                "rounded-2xl p-3xl tablet:p-4xl",
+                "rounded-2xl p-3xl tablet:p-4xl data-open:forced-edge",
                 brand
                   ? "data-open:bg-brand-section-subtle"
                   : "data-open:bg-secondary"

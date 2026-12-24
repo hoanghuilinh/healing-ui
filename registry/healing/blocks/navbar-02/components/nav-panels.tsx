@@ -298,8 +298,8 @@ function TwoColWithFooter({ mobile }: { mobile: boolean }) {
         className={cn(
           "flex bg-secondary",
           mobile
-            ? "flex-col gap-2xl px-3xl py-3xl"
-            : "items-center justify-between gap-7xl rounded-lg px-4xl py-2xl"
+            ? "flex-col gap-2xl px-3xl py-3xl forced-colors:border-t"
+            : "items-center justify-between gap-7xl rounded-lg px-4xl py-2xl forced-edge"
         )}
       >
         <Link href="#signup">Sign up for free</Link>
@@ -356,7 +356,9 @@ function FeaturedPosts({ mobile }: { mobile: boolean }) {
       <div
         className={cn(
           "flex min-w-0 flex-1 flex-col gap-2xl bg-secondary",
-          mobile ? "px-md pt-md pb-3xl" : "px-3xl pt-3xl pb-4xl"
+          mobile
+            ? "px-md pt-md pb-3xl forced-colors:border-t"
+            : "px-3xl pt-3xl pb-4xl forced-colors:border-s"
         )}
       >
         <div className="flex flex-col gap-md">
@@ -534,7 +536,7 @@ function LinksWithFooter({ mobile }: { mobile: boolean }) {
       </div>
       <div
         className={cn(
-          "flex gap-xl bg-secondary px-4xl py-2xl",
+          "flex gap-xl bg-secondary px-4xl py-2xl forced-colors:border-t",
           mobile ? "flex-col" : "items-center justify-between"
         )}
       >
@@ -561,7 +563,7 @@ function SimpleWithFooter({ mobile }: { mobile: boolean }) {
           mobile={mobile}
         />
       </div>
-      <div className="flex justify-center bg-secondary p-3xl">
+      <div className="flex justify-center bg-secondary p-3xl forced-colors:border-t">
         <Link href="#resources">All resources</Link>
       </div>
     </div>
@@ -577,7 +579,12 @@ function FeaturedCard({ mobile }: { mobile: boolean }) {
         <Section items={[BLOGS, STORIES, VIDEOS, DOCS]} mobile={mobile} />
       </div>
       {dismissed ? null : (
-        <div className="flex-1 bg-secondary px-md pt-md pb-xl">
+        <div
+          className={cn(
+            "flex-1 bg-secondary px-md pt-md pb-xl",
+            mobile ? "forced-colors:border-t" : "forced-colors:border-s"
+          )}
+        >
           <div className="flex flex-col gap-2xl rounded-md p-xl">
             <ImageSlot
               className={mobile ? "aspect-[3/2] w-full" : "h-[160px] w-[240px]"}

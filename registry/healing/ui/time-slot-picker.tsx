@@ -180,8 +180,8 @@ function TimeSlotPickerRoot({
     <span
       className={cn(
         "flex size-6 items-center justify-center rounded-full text-xs font-semibold text-secondary",
-        d.getTime() === today.getTime() && "bg-secondary",
-        selected && "bg-brand-solid text-on-brand-solid"
+        d.getTime() === today.getTime() && "bg-secondary forced-edge",
+        selected && "bg-brand-solid text-on-brand-solid forced-highlight"
       )}
     >
       {d.getDate()}
@@ -202,7 +202,7 @@ function TimeSlotPickerRoot({
           group(dayKey(d), byDay.get(dayKey(d))!, {
             type: "column",
             label: (
-              <span className="flex h-10 items-center justify-center gap-xs p-md shadow-[inset_0_-1px_0_var(--color-border-secondary)]">
+              <span className="flex h-10 items-center justify-center gap-xs p-md shadow-[inset_0_-1px_0_var(--color-border-secondary)] forced-colors:border-b">
                 <span
                   aria-hidden
                   className="text-xs font-medium text-quaternary"
@@ -243,7 +243,7 @@ function TimeSlotPickerRoot({
               onClick={() => setDay(d)}
               className={cn(
                 "flex min-w-0 cursor-pointer flex-col items-center gap-sm p-md outline-none",
-                "shadow-[inset_0_-1px_0_var(--color-border-secondary)] hover:bg-primary-hover focus-visible:shadow-focus-ring",
+                "shadow-[inset_0_-1px_0_var(--color-border-secondary)] forced-colors:border-b hover:bg-primary-hover focus-visible:shadow-focus-ring",
                 i < 6 && "border-r border-secondary"
               )}
             >

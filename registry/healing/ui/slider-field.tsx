@@ -139,7 +139,7 @@ function SliderField({
           // Base UI gắn style position:relative lên Track, nên cần absolute! để thanh tô phủ cả ô và không chiếm chỗ trong flex.
           className="absolute! inset-0 -z-10 group-data-editing/slider-field:hidden"
         >
-          <SliderPrimitive.Indicator data-slot="slider-field-indicator" className={cn("h-full!", TONE[tone])} />
+          <SliderPrimitive.Indicator data-slot="slider-field-indicator" className={cn("h-full! forced-colors:border-e-2 forced-colors:border-[Highlight]", TONE[tone])} />
           <SliderPrimitive.Thumb
             data-slot="slider-field-thumb"
             aria-labelledby={labelId}

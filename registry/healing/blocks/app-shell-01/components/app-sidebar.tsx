@@ -147,7 +147,7 @@ export function AppSidebar({ current }: { current: string }) {
         </SidebarMenu>
 
         {showCard ? (
-          <section aria-labelledby="sidebar-card-title" className="relative flex flex-col gap-2xl rounded-xl bg-secondary p-2xl">
+          <section aria-labelledby="sidebar-card-title" className="relative flex flex-col gap-2xl rounded-xl bg-secondary p-2xl forced-edge">
             <CloseButton size="sm" accessibleLabel="Dismiss" className="absolute top-md right-md" onClick={dismissCard} />
             <div className="flex flex-col gap-xs pr-4xl">
               <h2 id="sidebar-card-title" className="text-sm font-semibold text-primary">

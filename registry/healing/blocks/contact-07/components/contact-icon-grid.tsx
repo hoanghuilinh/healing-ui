@@ -85,7 +85,7 @@ export function ContactIconGrid({
           {cards.map((card) => (
             <li
               key={card.title}
-              className="flex flex-col items-start gap-5xl bg-secondary p-4xl tablet:gap-7xl"
+              className="flex flex-col items-start gap-5xl bg-secondary p-4xl forced-edge tablet:gap-7xl"
             >
               <span
                 aria-hidden

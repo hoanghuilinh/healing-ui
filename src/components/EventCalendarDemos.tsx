@@ -279,7 +279,7 @@ export function EventCalendarDayDemo() {
 export function EventCalendarMonthDemo() {
   const [selected, setSelected] = React.useState<string | undefined>("e7")
   return (
-    <div className="h-228 w-full max-desktop:h-auto">
+    <div className="w-full">
       <EventCalendar
         events={EVENTS}
         today={TODAY}
@@ -287,7 +287,6 @@ export function EventCalendarMonthDemo() {
         onEventSelect={(e) => setSelected(e.id)}
         onAddEvent={() => {}}
         onSearch={() => {}}
-        className="h-full"
       />
     </div>
   )
@@ -308,13 +307,12 @@ export function EventCalendarAgendaDemo() {
 
 export function EventCalendarSundayDemo() {
   return (
-    <div className="h-200 w-full max-desktop:h-auto">
+    <div className="w-full">
       <EventCalendar
         events={EVENTS}
         today={TODAY}
         weekStartsOn={0}
         views={["month"]}
-        className="h-full"
       />
     </div>
   )

@@ -257,7 +257,7 @@ function PrimaryCard({
 }) {
   const note = billing === "annual" ? "Billed annually." : "Billed monthly."
   return (
-    <li className="flex flex-col bg-brand-primary-alt">
+    <li className="flex flex-col bg-brand-primary-alt forced-edge">
       {icon ? (
         <div className="flex flex-col items-center gap-md px-4xl pt-4xl text-center tablet:px-5xl tablet:pt-5xl">
           <div className="flex flex-col items-center gap-2xl">
@@ -346,7 +346,10 @@ export function PricingPageCards({
   if (type === "simple-accent-line") {
     cards = (
       <div className="desktop:overflow-hidden desktop:shadow-lg desktop:ring-1 desktop:ring-(--color-border-secondary-alt)">
-        <div aria-hidden className="h-2 bg-brand-solid max-desktop:hidden" />
+        <div
+          aria-hidden
+          className="h-2 forced-highlight bg-brand-solid max-desktop:hidden"
+        />
         <ul className="grid gap-2xl desktop:grid-cols-3 desktop:gap-0 desktop:divide-x desktop:divide-(--color-border-secondary) desktop:bg-primary">
           {PLANS.map((plan) => (
             <BadgeCard

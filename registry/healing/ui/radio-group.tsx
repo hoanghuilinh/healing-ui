@@ -22,7 +22,7 @@ const radioGroupItemVariants = cva(
     // Vùng bấm rộng hơn vòng (WCAG 2.5.8): vô hình, không đổi hình.
     "after:absolute after:-inset-x-xl after:-inset-y-md after:content-['']",
     // Đã chọn: nền brand-control, bóng skeuomorphic, bỏ viền (Figma .Radio base checked=true).
-    "data-checked:bg-brand-control data-checked:inset-ring-0 data-checked:shadow-xs-skeuomorphic data-checked:hover:bg-brand-control-hover",
+    "data-checked:bg-brand-control data-checked:inset-ring-0 data-checked:shadow-xs-skeuomorphic data-checked:hover:bg-brand-control-hover data-checked:forced-highlight",
     // Focus chỉ khi dùng phím, như Checkbox.
     "focus-visible:shadow-focus-ring data-checked:focus-visible:shadow-focus-ring-shadow-xs-skeuomorphic",
     // Lỗi: aria-invalid trên vòng hoặc Field cha đang lỗi (Base UI đặt data-invalid).

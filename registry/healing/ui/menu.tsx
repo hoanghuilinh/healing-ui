@@ -233,7 +233,7 @@ function MenuAccountItem({ avatar, name, email, className, ...props }: MenuAccou
         aria-hidden="true"
         className={cn(
           "mt-xxs flex size-4 shrink-0 items-center justify-center rounded-full bg-primary inset-ring inset-ring-(--color-border-control)",
-          "group-data-checked/menu-item:bg-brand-control group-data-checked/menu-item:shadow-xs-skeuomorphic group-data-checked/menu-item:inset-ring-0"
+          "group-data-checked/menu-item:bg-brand-control group-data-checked/menu-item:shadow-xs-skeuomorphic group-data-checked/menu-item:inset-ring-0 group-data-checked/menu-item:forced-highlight"
         )}
       >
         <span className="hidden size-1.5 rounded-full bg-fg-on-brand-control group-data-checked/menu-item:block" />
@@ -277,7 +277,7 @@ function MenuHeader({ className, title, description, avatar, ...props }: MenuHea
     <div
       data-slot="menu-header"
       className={cn(
-        "-mt-sm mb-sm flex min-w-0 items-center gap-md text-sm shadow-[inset_0_-1px_0_var(--color-border-secondary)]",
+        "-mt-sm mb-sm flex min-w-0 items-center gap-md text-sm shadow-[inset_0_-1px_0_var(--color-border-secondary)] forced-colors:border-b",
         avatar ? "p-xl" : "px-2xl py-xl",
         className
       )}

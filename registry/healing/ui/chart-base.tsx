@@ -410,7 +410,7 @@ function ChartLegendList({
                 onClick={() => onToggle(item.key)}
                 className={cn(
                   LEGEND_ITEM,
-                  "cursor-pointer transition-colors duration-100 outline-none hover:bg-tertiary focus-visible:shadow-focus-ring motion-reduce:transition-none",
+                  "cursor-pointer transition-colors duration-100 outline-none hover:bg-tertiary hover:forced-hover focus-visible:shadow-focus-ring motion-reduce:transition-none",
                   off && "[&>*]:opacity-40"
                 )}
               >
@@ -451,10 +451,13 @@ function ChartScaleLegend({
   /** Chữ và màu của phần không có số liệu, ví dụ nước không có trong data. */
   noData?: { label: React.ReactNode; color: string }
 }) {
-  const swatch = (color: string) => (
+  const swatch = (color: string, edge?: string) => (
     <span
       key={color}
-      className="size-3 shrink-0 rounded-xxs forced-color-adjust-none"
+      className={cn(
+        "size-3 shrink-0 rounded-xxs forced-color-adjust-none",
+        edge
+      )}
       style={{ background: color }}
     />
   )
@@ -470,12 +473,15 @@ function ChartScaleLegend({
     >
       {noData && (
         <span className="me-md flex items-center gap-sm">
-          {swatch(noData.color)}
+          {swatch(
+            noData.color,
+            "forced-colors:border forced-colors:border-[GrayText]"
+          )}
           {noData.label}
         </span>
       )}
       <span>{low}</span>
-      {colors.map(swatch)}
+      {colors.map((color) => swatch(color))}
       <span>{high}</span>
     </div>
   )

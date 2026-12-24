@@ -6,7 +6,7 @@ import { cn } from "@/registry/healing/lib/utils"
 // Figma: Count badge (18532:4469). Bảng ánh xạ: docs/mapping/count-badge.md.
 // Rộng tự giãn theo chữ, tối thiểu bằng chiều cao: 1 chữ số là hình tròn, "99+" giãn ngang.
 const countBadgeVariants = cva(
-  "inline-flex shrink-0 items-center justify-center rounded-full font-medium whitespace-nowrap",
+  "inline-flex shrink-0 items-center justify-center rounded-full font-medium whitespace-nowrap forced-edge",
   {
     variants: {
       size: {
@@ -18,7 +18,7 @@ const countBadgeVariants = cva(
       type: { solid: "", soft: "" },
       ring: {
         // showRing: viền tách 2 px màu nền, nằm ngoài, không đổi kích thước (đặt chồng lên icon, avatar).
-        true: "ring-2 ring-(--color-bg-primary)",
+        true: "ring-2 ring-(--color-bg-primary) forced-colors:border",
         false: "",
       },
     },

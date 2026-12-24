@@ -16,7 +16,7 @@ export default function Page() {
           description="Welcome back! Please enter your details."
           className="px-2xl tablet:px-0"
         />
-        <div className="bg-primary px-2xl pt-5xl pb-6xl tablet:rounded-2xl tablet:p-5xl tablet:shadow-sm">
+        <div className="bg-primary px-2xl pt-5xl pb-6xl tablet:rounded-2xl tablet:p-5xl tablet:shadow-sm tablet:forced-edge">
           <LoginForm />
         </div>
         <SignUpPrompt className="px-2xl tablet:px-0" />

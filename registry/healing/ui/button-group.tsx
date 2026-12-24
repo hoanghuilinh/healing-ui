@@ -110,7 +110,7 @@ function ButtonGroupItem({
           "relative inline-flex shrink-0 cursor-pointer items-center justify-center bg-primary text-sm font-semibold text-secondary outline-none transition-colors",
           "hover:bg-primary-hover hover:text-secondary-hover",
           "focus-visible:z-10 focus-visible:shadow-focus-ring",
-          "aria-pressed:bg-primary-hover aria-pressed:text-secondary-hover aria-pressed:inset-ring-[1.5px] aria-pressed:inset-ring-(--color-border-control)",
+          "aria-pressed:bg-primary-hover aria-pressed:text-secondary-hover aria-pressed:inset-ring-[1.5px] aria-pressed:inset-ring-(--color-border-control) aria-pressed:forced-highlight",
           "disabled:cursor-not-allowed disabled:hover:bg-primary disabled:*:opacity-50",
           "[&_svg]:size-5 [&_svg]:shrink-0 [&_svg]:text-fg-quaternary hover:[&_svg]:text-fg-quaternary-hover data-[icon-only]:[&_svg]:text-fg-tertiary",
           ITEM_SIZE[size],

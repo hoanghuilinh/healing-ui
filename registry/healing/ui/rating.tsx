@@ -46,7 +46,8 @@ const TEXT = { sm: "text-sm", md: "text-sm", lg: "text-md" } as const
 // Sao tô: fg-rating (tone default) hoặc fg-primary (neutral); sao rỗng nền bg-quaternary, viền 1 px
 // fg-quaternary (Figma star empty; lỗi: viền border-error). Viền là stroke của chính sao, không phình theo cỡ.
 const STROKE = "[&_path]:[stroke-width:1] [&_path]:[vector-effect:non-scaling-stroke] [&_path]:[stroke-linejoin:round]"
-const EMPTY = cn("text-(--color-bg-quaternary)", STROKE)
+// Tương phản cao: sao rỗng chỉ còn viền, để khi bị khoá (mọi thứ GrayText) vẫn đọc được điểm.
+const EMPTY = cn("text-(--color-bg-quaternary) forced-colors:[&_path]:fill-[Canvas]", STROKE)
 const TONE = { default: "text-fg-rating", neutral: "text-fg-primary" } as const
 
 function formatValue(value: number, locale: string) {
@@ -227,7 +228,7 @@ function RatingInput({
                 "transition-colors duration-100 motion-reduce:transition-none",
                 filled
                   ? "text-fg-rating"
-                  : cn(EMPTY, invalid ? "stroke-(--color-border-error)" : "stroke-(--color-fg-quaternary)")
+                  : cn(EMPTY, invalid ? "stroke-(--color-border-error)" : "stroke-(--color-fg-quaternary)", "forced-colors:group-data-disabled/star:stroke-[GrayText]")
               )}
             />
           </RadioPrimitive.Root>
@@ -333,7 +334,7 @@ function RatingScale({
                 "bg-primary text-secondary inset-ring inset-ring-(--color-border-primary) hover:bg-primary-hover",
                 "focus-visible:shadow-focus-ring",
                 // Chọn: như Button primary (nền brand-solid, viền gradient 2 px, bóng skeuomorphic).
-                "data-checked:bg-brand-solid data-checked:text-on-brand-solid data-checked:inset-ring-0 data-checked:hover:bg-brand-solid-hover",
+                "data-checked:bg-brand-solid data-checked:text-on-brand-solid data-checked:inset-ring-0 data-checked:hover:bg-brand-solid-hover data-checked:forced-highlight",
                 "data-checked:shadow-xs-skeuomorphic data-checked:focus-visible:shadow-focus-ring-shadow-xs-skeuomorphic",
                 "data-checked:before:bg-(image:--gradient-skeuomorphic-border) data-checked:before:p-xxs",
                 RIM_GRADIENT,

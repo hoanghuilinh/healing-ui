@@ -52,10 +52,11 @@ function ColorSwatchItem({
       className={cn(
         "group/swatch flex size-6 items-center justify-center rounded-full outline-none",
         "data-checked:[&>[data-slot=color-swatch]]:shadow-[0_0_0_2px_var(--color-bg-primary),0_0_0_4px_var(--color-fg-primary)]",
+        "forced-colors:data-checked:[&>[data-slot=color-swatch]]:outline-2 forced-colors:data-checked:[&>[data-slot=color-swatch]]:outline-solid forced-colors:data-checked:[&>[data-slot=color-swatch]]:outline-offset-2 forced-colors:data-checked:[&>[data-slot=color-swatch]]:outline-[Highlight]",
         "not-data-checked:hover:[&>[data-slot=color-swatch]]:shadow-[0_0_0_4px_var(--color-alpha-black-10)]",
         "hover:[&>[data-slot=color-swatch]]:after:inset-ring-(--color-alpha-black-20)",
         "not-data-checked:focus-visible:[&>[data-slot=color-swatch]]:shadow-focus-ring",
-        "data-checked:focus-visible:shadow-[0_0_0_2px_var(--color-bg-primary),0_0_0_4px_var(--color-focus-ring)]",
+        "data-checked:focus-visible:shadow-[0_0_0_2px_var(--color-bg-primary),0_0_0_4px_var(--color-focus-ring)] data-checked:focus-visible:forced-focus-ring",
         className
       )}
       {...props}
@@ -76,6 +77,8 @@ function ColorSwatch({ color, className, ...props }: React.ComponentProps<"span"
       data-slot="color-swatch"
       aria-hidden
       className={cn(
+        // Tương phản cao: giữ nguyên màu của ô (màu là nội dung), chỉ đổi viền sang màu hệ thống.
+        "forced-color-adjust-none forced-colors:after:inset-ring-[CanvasText]",
         "relative inline-block size-5 shrink-0 overflow-hidden rounded-full bg-[repeating-conic-gradient(var(--color-bg-quaternary)_0_25%,var(--color-white)_0_50%)] bg-size-[8px_8px]",
         "after:absolute after:inset-0 after:rounded-full after:inset-ring after:inset-ring-(--color-alpha-black-10) after:content-['']",
         className
@@ -93,7 +96,7 @@ function Handle({ color, style }: { color: string; style: React.CSSProperties })
     <span
       aria-hidden
       data-slot="color-picker-handle"
-      className="pointer-events-none absolute size-5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-(--color-white) p-xxs shadow-md"
+      className="pointer-events-none absolute size-5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-(--color-white) p-xxs shadow-md forced-colors:outline-1 forced-colors:outline-solid forced-colors:outline-[CanvasText]"
       style={style}
     >
       <span className="block size-full rounded-full" style={{ backgroundColor: color }} />
@@ -311,7 +314,7 @@ function PaletteGrid({
                   onFocus={() => setFocused({ x, y })}
                   onClick={() => onPick(color)}
                   className={cn(
-                    "relative aspect-square w-full cursor-pointer outline-none",
+                    "relative aspect-square w-full cursor-pointer outline-none forced-color-adjust-none",
                     x === 0 && y === 0 && "rounded-ss-lg",
                     last.x && y === 0 && "rounded-se-lg",
                     x === 0 && last.y && "rounded-es-lg",
@@ -470,7 +473,7 @@ function ColorPicker({
             e.preventDefault()
             update(keys[e.key])
           }}
-          className={cn("relative aspect-square w-full cursor-crosshair touch-none rounded-lg", FOCUS)}
+          className={cn("relative aspect-square w-full cursor-crosshair touch-none rounded-lg forced-color-adjust-none", FOCUS)}
           style={{
             backgroundColor: `hsl(${hsva.h} 100% 50%)`,
             backgroundImage: AREA_GRADIENT,
@@ -515,7 +518,7 @@ function ColorPicker({
             data-slot="color-picker-hue"
             onPointerDown={hue.onPointerDown}
             onKeyDown={(e) => stepKeys(e, Math.round(hsva.h), 360, (n) => update({ h: n }))}
-            className={cn("relative h-3 cursor-pointer touch-none rounded-full", FOCUS)}
+            className={cn("relative h-3 cursor-pointer touch-none rounded-full forced-color-adjust-none", FOCUS)}
             style={{ backgroundImage: HUE_GRADIENT }}
           >
             <span aria-hidden className="pointer-events-none absolute inset-0 rounded-full inset-ring inset-ring-(--color-alpha-black-10)" />
@@ -535,7 +538,7 @@ function ColorPicker({
               onPointerDown={alphaDrag.onPointerDown}
               onKeyDown={(e) => stepKeys(e, Math.round(hsva.a * 100), 100, (n) => update({ a: n / 100 }))}
               className={cn(
-                "relative h-3 cursor-pointer touch-none rounded-full bg-[repeating-conic-gradient(var(--color-bg-quaternary)_0_25%,var(--color-white)_0_50%)] bg-size-[8px_8px]",
+                "relative h-3 cursor-pointer touch-none rounded-full forced-color-adjust-none bg-[repeating-conic-gradient(var(--color-bg-quaternary)_0_25%,var(--color-white)_0_50%)] bg-size-[8px_8px]",
                 FOCUS
               )}
             >

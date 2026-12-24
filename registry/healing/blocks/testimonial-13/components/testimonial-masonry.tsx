@@ -174,7 +174,7 @@ export function TestimonialMasonry({
                 <figure
                   key={r.name}
                   className={cn(
-                    "flex flex-col gap-5xl rounded-xl p-4xl tablet:p-5xl desktop:gap-7xl",
+                    "flex flex-col gap-5xl rounded-xl p-4xl forced-edge tablet:p-5xl desktop:gap-7xl",
                     brand
                       ? "bg-brand-section-subtle"
                       : "bg-primary-alt inset-ring inset-ring-(--color-border-secondary)",

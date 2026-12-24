@@ -65,7 +65,10 @@ function ChartContainer({
             "h-[222px] w-full min-w-0 text-xs @[480px]:h-[262px]",
             "[&_.recharts-cartesian-grid_line]:stroke-(--color-border-secondary)",
             "[&_.recharts-polar-grid_:is(line,path,circle)]:stroke-(--color-border-secondary)",
-            "[&_.recharts-cartesian-axis-tick_text]:fill-(--color-text-quaternary)",
+            // Chữ trục và nhãn của Recharts có hai màu xám mặc định ghi thẳng vào style (102 và 128): chỉ thay hai màu đó,
+            // màu đặt qua tick={{ fill }}, label={{ fill }} vẫn giữ.
+            "[&_.recharts-text[style*='rgb(102,_102,_102)']]:fill-(--color-text-quaternary)!",
+            "[&_.recharts-text[style*='rgb(128,_128,_128)']]:fill-(--color-text-tertiary)!",
             "[&_.recharts-layer]:outline-none [&_.recharts-sector]:outline-none",
             // Trước khi đo được khung, Recharts vẽ theo initialDimension: thu hình cho vừa, trang hẹp không cuộn ngang.
             "[&_.recharts-wrapper]:max-w-[100cqw]",

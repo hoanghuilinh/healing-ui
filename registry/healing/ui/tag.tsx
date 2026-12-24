@@ -122,7 +122,7 @@ function Tag({
         <span
           data-slot="tag-count"
           className={cn(
-            "flex shrink-0 items-center justify-center bg-tertiary text-xs font-medium",
+            "flex shrink-0 forced-edge items-center justify-center bg-tertiary text-xs font-medium",
             disabled ? "text-disabled" : "text-secondary",
             s.action,
           )}

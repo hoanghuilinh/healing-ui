@@ -107,7 +107,7 @@ function Bar({
   const track = (
     <ProgressPrimitive.Track
       data-slot="progress-track"
-      className={cn("relative w-full min-w-0 flex-1 rounded-full bg-tertiary", size === "md" ? "h-2" : "h-1")}
+      className={cn("relative w-full min-w-0 flex-1 rounded-full bg-tertiary forced-track", size === "md" ? "h-2" : "h-1")}
     >
       <ProgressPrimitive.Indicator
         data-slot="progress-indicator"

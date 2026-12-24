@@ -170,7 +170,7 @@ function Badge({
       role={iconOnly ? "img" : undefined}
       aria-label={iconOnly ? accessibleLabel : undefined}
       className={cn(
-        "inline-flex shrink-0 items-center font-medium whitespace-nowrap",
+        "inline-flex shrink-0 items-center font-medium whitespace-nowrap forced-edge",
         iconOnly ? cn(sizes.only, "justify-center") : sizes.box,
         BADGE_PAD[pill ? "pill" : "rounded"][size][slot],
         pill || slot === "avatar" ? "rounded-full" : sizes.radius,
@@ -201,7 +201,7 @@ function Badge({
           onClick={onRemove}
           className={cn(
             "relative inline-flex size-4 shrink-0 cursor-pointer items-center justify-center p-xxs outline-none",
-            "transition-colors duration-100 focus-visible:shadow-focus-ring motion-reduce:transition-none [&_svg]:size-3",
+            "transition-colors duration-100 hover:forced-hover focus-visible:shadow-focus-ring motion-reduce:transition-none [&_svg]:size-3",
             pill ? "rounded-full" : "rounded-xxs",
             type === "solid"
               ? BADGE_CLOSE_SOLID[color]

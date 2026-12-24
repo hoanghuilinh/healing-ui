@@ -106,7 +106,7 @@ function DialogContent({
       >
         <div
           data-slot="dialog-container"
-          className="relative flex max-h-[calc(100dvh-2rem)] flex-col overflow-hidden rounded-2xl bg-primary text-sm text-primary"
+          className="relative flex max-h-[calc(100dvh-2rem)] flex-col overflow-hidden rounded-2xl bg-primary text-sm text-primary forced-colors:border"
         >
           {children}
           {showCloseButton ? <DialogClose accessibleLabel={closeLabel} className="absolute top-2xl right-2xl" /> : null}

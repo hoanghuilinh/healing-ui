@@ -100,7 +100,7 @@ function SegmentedControlItem({ className, iconOnly, children, ...props }: Segme
       data-icon-only={iconOnly ? "" : undefined}
       className={cn(
         "relative inline-flex min-w-20 cursor-pointer items-center justify-center gap-xs rounded-(--segmented-control-radius-item) font-medium whitespace-nowrap outline-none transition-colors select-none",
-        "data-checked:font-semibold data-disabled:cursor-not-allowed data-disabled:hover:bg-transparent",
+        "data-checked:font-semibold data-checked:forced-highlight data-disabled:cursor-not-allowed data-disabled:hover:bg-transparent",
         "data-[icon-only]:min-w-0 data-[icon-only]:px-0 [&_svg]:shrink-0",
         ITEM_SIZE[size],
         ITEM_TYPE[type],

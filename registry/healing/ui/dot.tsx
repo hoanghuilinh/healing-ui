@@ -34,7 +34,8 @@ const dotVariants = cva(
         solid: "before:bg-current",
         outline:
           "before:bg-primary before:inset-ring before:inset-ring-(--color-border-secondary)",
-        highlighted: "before:bg-current",
+        // Tương phản cao: quầng cùng màu chấm nên bỏ, còn lại như solid.
+        highlighted: "before:bg-current forced-colors:before:ring-0",
       },
       ring: {
         // showRing: viền tách 2 px màu nền, khi chấm chồng lên icon, avatar.

@@ -40,6 +40,11 @@
           "target": "styles/healing/effects.css"
         },
         {
+          "path": "registry/healing/tokens/forced-colors.css",
+          "type": "registry:file",
+          "target": "styles/healing/forced-colors.css"
+        },
+        {
           "path": "registry/healing/tokens/gradients.css",
           "type": "registry:file",
           "target": "styles/healing/gradients.css"

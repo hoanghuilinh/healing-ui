@@ -116,7 +116,7 @@ export function ContactSidebarSimpleForm({
     >
       <aside
         aria-label="Contact details"
-        className="flex flex-col justify-between gap-5xl bg-secondary px-2xl py-8xl tablet:px-3xl desktop:w-[416px] desktop:shrink-0 desktop:p-7xl"
+        className="flex flex-col justify-between gap-5xl bg-secondary px-2xl py-8xl forced-edge tablet:px-3xl desktop:w-[416px] desktop:shrink-0 desktop:p-7xl"
       >
         <div className="flex flex-col gap-5xl">
           <div className="flex flex-col gap-2xl">

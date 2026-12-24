@@ -68,7 +68,7 @@ export function PricingOffsetCards({
       {plans.map((plan) => (
         <li
           key={plan.name}
-          className="relative flex flex-col rounded-2xl bg-secondary"
+          className="relative flex flex-col rounded-2xl bg-secondary forced-edge"
         >
           <FeaturedIcon
             size="lg"

@@ -51,7 +51,7 @@ const CASES: Case[] = [
     expect: ["registry/healing/ui/dot.tsx:1  [Ghi chú nội bộ (chuyển sang docs/mapping)]"],
   },
   {
-    name: "classes: tên không sinh CSS, tên ghép chuỗi, biến không khai báo, outline thiếu kiểu nét (giá trị so sánh, khoá tra bảng không tính)",
+    name: "classes: tên không sinh CSS, tên ghép chuỗi, biến không khai báo, outline thiếu kiểu nét, đường kẻ thiếu viền tương phản cao (giá trị so sánh, khoá tra bảng không tính)",
     file: "registry/healing/ui/_selftest.tsx",
     content: `import { cn } from "@/registry/healing/lib/utils"
 const ON = "has-[input:focus]"
@@ -60,14 +60,17 @@ export const A = ({ size }: { size?: string }) => (
   <i className={cn("flex bg-white p-md", \`\${ON}:shadow-sm\`, size === "md" && "gap-md", PAD[size ?? "sm"])} />
 )
 export const B = () => <i className="border-(--color-khong-co) outline-none focus-visible:outline-2" />
+export const C = () => <i className="shadow-[inset_0_-1px_0_var(--color-border-secondary)]" />
+export const D = () => <i className="shadow-[inset_0_1px_0_var(--color-border-secondary)] forced-colors:border-t" />
 `,
     expect: [
       "_selftest.tsx:5  [classes]  class không sinh CSS: bg-white",
       "_selftest.tsx:5  [classes]  tên class ghép chuỗi, viết đủ tên: ${…}:shadow-sm",
       "_selftest.tsx:7  [classes]  biến không khai báo: --color-khong-co",
       "_selftest.tsx:7  [classes]  thêm focus-visible:outline-solid cạnh focus-visible:outline-2",
+      "_selftest.tsx:8  [classes]  thêm forced-colors:border-… cạnh shadow-[inset_0_-1px_0_",
     ],
-    reject: ["class không sinh CSS: md", "class không sinh CSS: sm"],
+    reject: ["_selftest.tsx:9", "class không sinh CSS: md", "class không sinh CSS: sm"],
   },
   {
     name: "docs-props: prop và giá trị mới chưa có trong bảng API",

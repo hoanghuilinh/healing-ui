@@ -168,6 +168,7 @@ Figma lưu px. Đề xuất: cỡ chữ và cao dòng đổi sang `rem` (tôn tr
 Khác với bản kế hoạch ở mục 3, 4 (đã thử bằng build thật):
 
 - **Sáng, tối bằng `light-dark()`**, không tách khối `[data-theme="dark"]`. Mỗi màu 3. Color là `light-dark(<Light>, <Dark>)`; `.dark` và `[data-theme]` chỉ đặt `color-scheme`. Lý do: khối Dark riêng sẽ bị khối khai báo lại trên `[data-brand]` con đè (section brand Orange trong trang tối hoá sáng). Cách này lồng bao nhiêu cấp cũng đúng; test `tests/tokens.spec.ts` kiểm lồng 3 cấp brand, neutral, tối khớp giá trị Figma. Trình duyệt hỗ trợ từ 2024 (Chrome 123, Safari 17.5, Firefox 120).
+- **Tương phản cao (24/12/2026):** `forced-colors.css` nhập sau cùng, sinh từ `scripts/lib/forced-colors.ts`: bảng `RULES` đổi từng họ token thành màu hệ thống, các `@utility` trùng tên class có sẵn (Tailwind giữ cả hai) thêm phần vẽ cho `forced-colors: active`. Token mới tự vào bảng theo tên; tên lạ cần luật riêng thì thêm một dòng ở `RULES`.
 - File: `color.css` (thay `theme.css` + `modes.css` ở mục 3), `dimension.css` (4.1, 4.3, 4.4, 4.5), `radius.css`, `breakpoint.css`, `typography.css`; `theme.css` chỉ còn lớp Tailwind.
 - **Lớp Tailwind dùng `@theme reference`**: Tailwind biết tên để sinh class nhưng không khai báo lại biến (biến đã ở các file trên). Màu sinh class: Colors (Text, Border, Foreground, Background, Chart, Focus rings), Utility, Alpha. Không sinh class: Primitives, Brand, Neutral, Shadow, nhóm Component colors còn lại (FB-3), 4.6, 4.7.
 - ~~Tên class vẫn dạng dài~~: đã đổi sang tên ngắn (mục 10).

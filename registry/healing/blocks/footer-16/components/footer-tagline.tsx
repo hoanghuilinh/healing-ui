@@ -180,8 +180,8 @@ export function FooterTagline({
           className={cn(
             "flex flex-col gap-5xl pt-5xl desktop:flex-row desktop:items-end desktop:justify-between",
             brand
-              ? "shadow-[inset_0_1px_0_var(--color-border-brand-alt)]"
-              : "shadow-[inset_0_1px_0_var(--color-border-secondary)]"
+              ? "shadow-[inset_0_1px_0_var(--color-border-brand-alt)] forced-colors:border-t"
+              : "shadow-[inset_0_1px_0_var(--color-border-secondary)] forced-colors:border-t"
           )}
         >
           <div className="flex flex-col gap-xs desktop:w-[768px]">

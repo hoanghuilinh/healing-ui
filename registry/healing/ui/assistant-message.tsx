@@ -108,7 +108,7 @@ function AssistantMessage({
           data-slot="assistant-message-body"
           className={cn(
             "flex min-w-0 flex-col gap-md text-md text-primary",
-            user ? "max-w-[min(100%,560px)] rounded-4xl bg-secondary px-2xl py-xl break-words whitespace-pre-wrap" : "w-full"
+            user ? "max-w-[min(100%,560px)] rounded-4xl bg-secondary forced-edge px-2xl py-xl break-words whitespace-pre-wrap" : "w-full"
           )}
         >
           {children}

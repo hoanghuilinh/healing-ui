@@ -233,7 +233,7 @@ function GanttChart({
     <div
       data-slot="gantt-chart"
       className={cn(
-        "overflow-x-auto rounded-xl bg-primary inset-ring inset-ring-(--color-border-secondary)",
+        "overflow-x-auto rounded-xl bg-primary inset-ring inset-ring-(--color-border-secondary) forced-colors:border",
         "[--gantt-col:--spacing(20)] [--gantt-label:--spacing(29.5)] desktop:[--gantt-col:--spacing(27.5)] desktop:[--gantt-label:--spacing(60)]",
         className
       )}
@@ -252,7 +252,7 @@ function GanttChart({
         <div role="row" className="contents">
           <div
             role="columnheader"
-            className="sticky left-0 z-20 flex h-10 items-center truncate bg-secondary px-xl text-xs font-medium text-tertiary shadow-[inset_0_-1px_0_var(--color-border-secondary)]"
+            className="sticky left-0 z-20 flex h-10 items-center truncate bg-secondary px-xl text-xs font-medium text-tertiary shadow-[inset_0_-1px_0_var(--color-border-secondary)] forced-colors:border-b"
           >
             {label ?? labels.tasks}
           </div>
@@ -260,7 +260,7 @@ function GanttChart({
             <div
               key={c.getTime()}
               role="columnheader"
-              className="flex h-10 items-center border-l border-secondary bg-secondary px-md text-xs font-medium whitespace-nowrap text-tertiary shadow-[inset_0_-1px_0_var(--color-border-secondary)]"
+              className="flex h-10 items-center border-l border-secondary bg-secondary px-md text-xs font-medium whitespace-nowrap text-tertiary shadow-[inset_0_-1px_0_var(--color-border-secondary)] forced-colors:border-b"
             >
               {fmt.week.format(c)}
             </div>
@@ -274,7 +274,8 @@ function GanttChart({
           const b = span ? pct(addDays(span.end, 1)) : 0
           const color = t.color ?? "gray"
           const line =
-            !last && "shadow-[inset_0_-1px_0_var(--color-border-secondary)]"
+            !last &&
+            "shadow-[inset_0_-1px_0_var(--color-border-secondary)] forced-colors:border-b"
           return (
             <div key={t.id} role="row" data-level={level} className="contents">
               <div
@@ -335,7 +336,7 @@ function GanttChart({
                     data-slot="gantt-bar"
                     data-type="summary"
                     className={cn(
-                      "absolute top-1/2 h-1.5 -translate-y-1/2 rounded-full",
+                      "absolute top-1/2 h-1.5 -translate-y-1/2 rounded-full forced-color-adjust-none",
                       TASK[color][1]
                     )}
                     style={{
@@ -361,7 +362,7 @@ function GanttChart({
                     >
                       <span
                         className={cn(
-                          "size-2.5 rotate-45 rounded-[2px]",
+                          "size-2.5 rotate-45 rounded-[2px] forced-color-adjust-none",
                           TASK[color][1]
                         )}
                       />
@@ -386,7 +387,7 @@ function GanttChart({
                     <span
                       aria-hidden
                       className={cn(
-                        "h-full w-0.75 shrink-0 rounded-l-md",
+                        "h-full w-0.75 shrink-0 rounded-l-md forced-color-adjust-none",
                         TASK[color][1]
                       )}
                     />

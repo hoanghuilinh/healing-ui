@@ -293,8 +293,8 @@ function QuoteCarousel() {
               className={cn(
                 "h-2 rounded-full outline-none focus-visible:shadow-focus-ring",
                 i === index
-                  ? "w-4 bg-brand-solid"
-                  : "w-2 bg-quaternary hover:bg-(--color-border-primary)"
+                  ? "w-4 bg-brand-solid forced-highlight"
+                  : "w-2 bg-quaternary forced-edge hover:bg-(--color-border-primary)"
               )}
             />
           ))}

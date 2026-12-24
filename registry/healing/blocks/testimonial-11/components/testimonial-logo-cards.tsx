@@ -115,7 +115,7 @@ export function TestimonialLogoCards({
             <li key={r.name}>
               <figure
                 className={cn(
-                  "grid h-full grid-cols-[1fr_auto] content-start rounded-xl p-4xl tablet:min-h-64 tablet:grid-rows-[1fr_auto] tablet:content-stretch tablet:gap-x-xl tablet:p-5xl",
+                  "grid h-full grid-cols-[1fr_auto] content-start rounded-xl p-4xl forced-edge tablet:min-h-64 tablet:grid-rows-[1fr_auto] tablet:content-stretch tablet:gap-x-xl tablet:p-5xl",
                   brand
                     ? "bg-brand-section-subtle"
                     : "bg-primary-alt inset-ring inset-ring-(--color-border-secondary)"

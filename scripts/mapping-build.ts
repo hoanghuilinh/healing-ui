@@ -1,7 +1,7 @@
 // Sinh src/lib/generated/components.ts từ bảng mapping (docs/mapping/component-mapping.md).
 // Bảng mapping quyết tên (CLAUDE.md A1): sidebar, trang Components và search đọc file sinh ra này.
 // Chạy: pnpm mapping:build. CI chạy lại và dừng nếu file sinh ra lệch bảng.
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs"
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs"
 import { TEMPLATE_SECTIONS } from "../src/lib/template-sections.ts"
 import { PACKS, readDefaults, readPack } from "./lib/labels.ts"
 
@@ -257,7 +257,7 @@ console.log(
   `mapping-build: ${withPage.length} mục (${withPage.filter((e) => e.hasPage).length} có trang) -> ${OUT}`
 )
 
-// Tiêu đề mục trong trang component, cho search (gõ "accessibility" ra mục Accessibility của từng trang).
+// Tiêu đề mục trong trang docs, cho search (gõ "accessibility" ra mục Accessibility của từng trang component).
 // Mục cố định lấy từ TEMPLATE_SECTIONS; mục demo lấy từ <Section id="…" title="…">.
 const TEMPLATE = Object.entries(TEMPLATE_SECTIONS).map(([id, title]) => ({ id, title }))
 const OPTIONAL: Record<string, string> = {
@@ -268,6 +268,22 @@ const OPTIONAL: Record<string, string> = {
 }
 type DocSection = { page: string; href: string; id: string; title: string }
 const sections: DocSection[] = []
+/** Thêm các mục viết bằng <Section id="…" title="…"> của một trang. */
+const addSections = (src: string, page: string, href: string) => {
+  for (const m of src.matchAll(/<Section\b([^>]*?)>/gs)) {
+    const id = m[1].match(/\bid="([^"]+)"/)?.[1]
+    const title = m[1].match(/\btitle="([^"]+)"/)?.[1]
+    if (id && title) sections.push({ page, href, id, title })
+  }
+}
+// Trang mở đầu và Foundations (Theming, Language, Accessibility…), tên trang lấy ở metadata.
+for (const slug of readdirSync("src/app/docs").sort()) {
+  const file = `src/app/docs/${slug}/page.tsx`
+  if (slug === "components" || !existsSync(file)) continue
+  const src = readFileSync(file, "utf8")
+  const page = src.match(/metadata: Metadata = \{\s*title: "([^"]+)"/)?.[1]
+  if (page) addSections(src, page, `/docs/${slug}`)
+}
 for (const e of withPage.filter((x) => x.hasPage)) {
   const src = readFileSync(`src/app/docs/components/${e.slug}/page.tsx`, "utf8")
   const href = `/docs/components/${e.slug}`
@@ -276,15 +292,11 @@ for (const e of withPage.filter((x) => x.hasPage)) {
     if (prop && !new RegExp(`^\\s+${prop}=`, "m").test(src)) continue
     sections.push({ page: e.name, href, id: t.id, title: t.title })
   }
-  for (const m of src.matchAll(/<Section\b([^>]*?)>/gs)) {
-    const id = m[1].match(/\bid="([^"]+)"/)?.[1]
-    const title = m[1].match(/\btitle="([^"]+)"/)?.[1]
-    if (id && title) sections.push({ page: e.name, href, id, title })
-  }
+  addSections(src, e.name, href)
 }
 writeFileSync(
   SECTIONS_OUT,
-  `// File sinh ra bởi scripts/mapping-build.ts từ các trang src/app/docs/components/*/page.tsx. Không sửa tay.
+  `// File sinh ra bởi scripts/mapping-build.ts từ các trang src/app/docs/**/page.tsx. Không sửa tay.
 
 export type DocSection = { page: string; href: string; id: string; title: string }
 

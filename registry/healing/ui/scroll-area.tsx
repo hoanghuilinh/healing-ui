@@ -99,11 +99,11 @@ function ScrollBar({ className, orientation = "vertical", ...props }: ScrollArea
         variant === "default" ? "bg-primary" : "bg-secondary",
         vertical
           ? [
-              "h-full justify-center py-md shadow-[inset_1px_0_0_var(--color-border-secondary)]",
+              "h-full justify-center py-md shadow-[inset_1px_0_0_var(--color-border-secondary)] forced-colors:border-s",
               "rtl:shadow-[inset_-1px_0_0_var(--color-border-secondary)]",
               TRACK[size].v,
             ]
-          : ["w-full flex-col justify-center px-md shadow-[inset_0_1px_0_var(--color-border-secondary)]", TRACK[size].h],
+          : ["w-full flex-col justify-center px-md shadow-[inset_0_1px_0_var(--color-border-secondary)] forced-colors:border-t", TRACK[size].h],
         className
       )}
       {...props}
@@ -111,7 +111,7 @@ function ScrollBar({ className, orientation = "vertical", ...props }: ScrollArea
       <ScrollAreaPrimitive.Thumb
         data-slot="scroll-area-thumb"
         className={cn(
-          "relative shrink-0 rounded-full bg-utility-neutral-500 transition-colors hover:bg-utility-neutral-600",
+          "relative shrink-0 rounded-full bg-utility-neutral-500 transition-colors hover:bg-utility-neutral-600 forced-colors:bg-[CanvasText] forced-colors:hover:bg-[Highlight]",
           // Vùng bấm thanh kéo phủ cả bề dày rãnh.
           "before:absolute before:top-1/2 before:left-1/2 before:size-full before:min-h-6 before:min-w-6 before:-translate-1/2 before:content-['']",
           vertical ? "w-1" : "h-1"

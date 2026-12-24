@@ -78,7 +78,9 @@ export function QuoteImage({
         data-theme="dark"
         className={cn(
           "bg-(image:--gradient-overlay-shade) pt-8xl tablet:pt-10xl",
-          floating && "px-2xl pb-2xl tablet:px-5xl tablet:pb-5xl"
+          floating
+            ? "px-2xl pb-2xl tablet:px-5xl tablet:pb-5xl"
+            : "rounded-b-[inherit]"
         )}
       >
         <div
@@ -86,7 +88,7 @@ export function QuoteImage({
             "relative bg-overlay-control text-white backdrop-blur-lg",
             floating
               ? "rounded-xl px-2xl py-4xl ring-1 ring-(--color-border-overlay-card) ring-inset tablet:rounded-2xl tablet:px-3xl"
-              : "border-t border-overlay-card px-3xl pt-4xl pb-5xl tablet:p-5xl"
+              : "rounded-b-[inherit] border-t border-overlay-card px-3xl pt-4xl pb-5xl tablet:p-5xl"
           )}
         >
           <div className="grid">

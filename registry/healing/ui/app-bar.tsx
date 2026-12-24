@@ -46,10 +46,10 @@ const MATERIAL: Record<AppBarMaterial, string> = {
   secondary: "bg-secondary",
   glass: "bg-alpha-white-80 backdrop-blur-lg",
   // Dải bg-primary giữ đặc tới 60% rồi trong suốt dần (thanh Liquid Glass iOS 26).
-  fade: "bg-linear-to-b from-(--color-bg-primary) from-60% to-(--color-bg-primary-fade-end) backdrop-blur-lg",
+  fade: "bg-linear-to-b from-(--color-bg-primary) from-60% to-(--color-bg-primary-fade-end) backdrop-blur-lg forced-colors:bg-[Canvas]",
   // Trên ảnh, video: phủ đen 60% tới 80% rồi trong suốt; chữ trắng.
   overlay:
-    "bg-linear-to-b from-(--color-bg-overlay-control) from-80% to-(--color-alpha-black-0) text-(--color-text-white) [&_[data-slot=app-bar-subtitle]]:text-(--color-text-white)",
+    "bg-linear-to-b from-(--color-bg-overlay-control) from-80% to-(--color-alpha-black-0) forced-colors:bg-[Canvas] text-(--color-text-white) [&_[data-slot=app-bar-subtitle]]:text-(--color-text-white)",
 }
 
 /**

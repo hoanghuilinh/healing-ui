@@ -8,6 +8,7 @@
 // - Radius, font: [data-radius], [data-font]. Breakpoint: media query, mobile trước.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs"
 import { dirname, join } from "node:path"
+import { forcedColorsCss } from "./lib/forced-colors.ts"
 import {
   loadTokens,
   resolveColor,
@@ -625,6 +626,14 @@ files["aliases.css"] =
   SHADCN.map(([s, h]) => `  --color-${s}: var(--color-${h});`).join("\n") +
   `\n  --radius: var(--radius-lg);\n}\n`
 
+// Chế độ tương phản cao: nạp cuối cùng để đè lên giá trị sáng, tối của color.css.
+files["forced-colors.css"] =
+  header("Chế độ tương phản cao (Windows Contrast Themes): token thành màu hệ thống, viền và vòng focus vẽ bằng outline") +
+  forcedColorsCss(
+    tokensOf("color").map((t) => t.codeSyntax!.replace("--color-", "")),
+    shadowEffects.map((e) => e.code.slice(2)).filter((n) => n.startsWith("shadow-focus-ring"))
+  )
+
 files["tokens.css"] =
   header("File duy nhất app import (sau tailwindcss)") +
   [
@@ -642,6 +651,7 @@ files["tokens.css"] =
     ...(gradients.length ? ["gradients"] : []),
     "theme",
     "aliases",
+    "forced-colors",
   ]
     .map((f) => `@import "./${f}.css";`)
     .join("\n") +
