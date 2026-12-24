@@ -38,6 +38,7 @@ const PAGES = [
   "table-cell-editor",
   "time-picker",
   "tooltip",
+  "tree-view",
 ]
 
 const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]

@@ -44,6 +44,12 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
   - Màn điện thoại hẹp hoặc thấp: bảng thả xuống co lại và cuộn bên trong, không còn lệch ra ngoài màn.
   - Tab vào ô số rồi gõ thì số mới thay số cũ. Nền ô caro sau màu trong suốt giống nhau ở giao diện sáng và tối.
   - Mục registry `color` và `fill` tách riêng, tự cài cùng.
+- **Tree view**: cho người dùng chuyển chỗ các mục, và chọn nhiều đúng nghĩa của cây.
+  - `onMove` bật chuyển chỗ bằng ba cách: kéo tay kéo, giữ Alt rồi bấm phím mũi tên, bấm tay kéo để mở menu. Chạy cả trên màn hình chạm, không thêm thư viện. Cây chỉ báo chỗ mới; bạn đổi dữ liệu, thường bằng `moveTreeItem` (mục registry `tree`, tự cài cùng). `canMove` cấm một chỗ đặt, `movable={false}` giữ một mục đứng yên.
+  - `selectionMode="multiple"`: ô của nhánh theo các mục bên trong, mới chọn một phần thì hiện dấu gạch. Khi cập nhật, cần để ý: chọn nhánh là chọn mọi mục bên trong và `selected` có cả tên nhánh; bấm hàng của nhánh chỉ mở, thu, bấm ô chọn mới chọn; trạng thái nằm ở `aria-checked` thay cho `aria-selected`. Muốn mỗi mục một ô riêng như trước thì đặt `cascade={false}`.
+  - Bấm mũi tên ở đầu nhánh chỉ mở, thu, không chọn mục. Nút, link đặt trong `trailing` làm việc của nó, không chọn mục.
+  - Đường nối liền nét và bẻ cong vào mục cuối của nhánh.
+- **Menu**: `MenuContent anchor` neo menu vào một chỗ khác nút mở nó.
 - **Slider**, **Slider field**, **Resizable**, **List** có thao tác vuốt, **Scroll area** đặt trong **Drawer**: kéo bằng ngón tay thì chỉ thanh trượt chạy. Trước đây cả ngăn kéo chạy theo và núm dừng giữa chừng.
 - **Blocks**: thêm `forgot-password-02` (Figma Forgot password page, sidebar-version): luồng quên mật khẩu 4 bước có cột tiến trình bên trái, chấm phân trang dưới form; cột, chấm và form luôn cùng một bước. Dưới 1024 px chỉ còn form và chấm.
 - **Color input** chỉ đọc: ô màu không còn là nút bấm mà không mở gì; chữ vẫn chọn và chép được.

@@ -510,6 +510,16 @@ const LABELS_VI = {
     close: "Đóng hướng dẫn",
     step: (current: number, total: number) => `${current} trên ${total}`,
   },
+  "tree-view": {
+    move: (name: string) => `Chuyển chỗ ${name}`,
+    up: "Chuyển lên",
+    down: "Chuyển xuống",
+    into: (name?: string) => `Đưa vào ${name ?? "mục phía trên"}`,
+    out: (name?: string) => (name ? `Đưa ra khỏi ${name}` : "Đưa ra ngoài"),
+    moved: (name: string, position: number, count: number, parent?: string) =>
+      `Đã chuyển ${name} tới vị trí ${position} trên ${count}${parent ? ` trong ${parent}` : ""}`,
+    blocked: (name: string) => `Không chuyển được ${name} tới đó`,
+  },
   "video-player": {
     play: "Phát",
     pause: "Tạm dừng",

@@ -77,6 +77,15 @@ const ITEMS: Item[] = [
     (d) => d.locator("[data-slot=image-fill-picker-slider]").first(),
     (d) => range(d, "Exposure"),
   ],
+  [
+    "Mục của cây",
+    (d) => d.locator("[data-slot=tree-view-handle]").first(),
+    (d) =>
+      d
+        .page()
+        .locator("[data-slot=tree-view-preview]")
+        .evaluate((el) => (el as HTMLElement).style.translate),
+  ],
 ]
 
 for (const side of ["Từ dưới", "Từ phải"]) {

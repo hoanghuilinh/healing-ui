@@ -1,3 +1,5 @@
+"use client"
+
 import { PinTack2Icon, TrashIcon } from "@healing-icons/react"
 
 import { Button } from "@/registry/healing/ui/button"
@@ -26,9 +28,12 @@ import {
 } from "@/registry/healing/ui/resizable"
 import { Slider } from "@/registry/healing/ui/slider"
 import { SliderField } from "@/registry/healing/ui/slider-field"
+import { TreeView, TreeViewItem } from "@/registry/healing/ui/tree-view"
 
 // Trang thử của tests/drawer-drag.spec.ts: mọi thứ kéo được bằng ngón tay, đặt trong ngăn kéo cũng kéo được để đóng.
 // Kéo thanh trượt mà ngăn chạy theo, hoặc núm dừng giữa chừng, là lỗi. Component kéo được mới thì thêm vào đây.
+
+const ignore = () => {}
 
 function Draggables() {
   return (
@@ -61,6 +66,11 @@ function Draggables() {
         className="w-full shrink-0"
         defaultValue={{ src: "/examples/landscape.svg" }}
       />
+      <TreeView aria-label="Mục lục" onMove={ignore} className="shrink-0">
+        <TreeViewItem value="1" label="Bắt đầu" />
+        <TreeViewItem value="2" label="Chính sách" />
+        <TreeViewItem value="3" label="Câu hỏi thường gặp" />
+      </TreeView>
     </DrawerBody>
   )
 }

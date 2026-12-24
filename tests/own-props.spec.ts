@@ -122,8 +122,28 @@ test("own props: Calendar qua tháng vẫn giữ focus, Tree view vẫn đi bằ
   const items = at(page, "tree-view").getByRole("treeitem")
   await items.first().focus()
   await page.keyboard.press("ArrowDown")
-  await expect(page.getByRole("treeitem", { name: "app.tsx" })).toBeFocused()
+  const app = page.getByRole("treeitem", { name: "app.tsx" })
+  await expect(app).toBeFocused()
   expect(await held(page, "tree", "role")).toBe("tree")
+
+  // Sự kiện của nơi dùng vẫn được gọi, chặn được phím; id và style của mục không làm mất bậc thụt lề.
+  await expect(app).toHaveAttribute("id", "own-item")
+  await expect(app).toHaveCSS("margin-top", "4px")
+  await expect(app.locator("[data-slot=tree-view-row]")).toHaveCSS(
+    "padding-left",
+    "32px"
+  )
+  expect(await called(page, "tree.onKeyDown")).toBe(1)
+  expect(await called(page, "tree.onFocus")).toBe(2)
+  expect(await called(page, "tree.onBlur")).toBe(1)
+  expect(await called(page, "item.onFocus")).toBe(1)
+  await stop(page, "tree.onKeyDown")
+  await page.keyboard.press("ArrowUp")
+  await expect(app).toBeFocused()
+  await stop(page, "item.onClick")
+  await app.click()
+  expect(await called(page, "item.onClick")).toBe(1)
+  await expect(app).toHaveAttribute("aria-selected", "false")
 })
 
 test("own props: biểu đồ nhận chuột, phím; nơi dùng chặn được phím", async ({

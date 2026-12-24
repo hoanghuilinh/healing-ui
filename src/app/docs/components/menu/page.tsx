@@ -32,6 +32,7 @@ const TRIGGER_PROPS = [
 const CONTENT_PROPS = [
   ["side, align", "cạnh và canh so với nút", "bottom, start"],
   ["sideOffset, alignOffset", "khoảng cách tới nút (px)", "8, 0"],
+  ["anchor", "neo menu vào chỗ khác: phần tử, ref, hoặc { getBoundingClientRect } cho một điểm đứng yên khi nút mở dời đi", "nút mở"],
   ["className", "đổi rộng; mặc định theo nội dung, từ 216 tới 320 px", "không có"],
 ] as const
 const ITEM_PROPS = [

@@ -194,6 +194,31 @@
       ]
     },
     {
+      "name": "tree",
+      "type": "registry:lib",
+      "title": "Tree",
+      "description": "Dữ liệu cây dạng { value, children }: moveTreeItem đưa một mục tới trước, sau hoặc vào trong một mục khác; treeTicks và tickTreeItem tính ô chọn của nhánh theo các mục bên trong. Tree view dùng.",
+      "files": [
+        {
+          "path": "registry/healing/lib/tree.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "tree-drag",
+      "type": "registry:lib",
+      "title": "Tree drag",
+      "description": "Phần kéo thả bên trong của Tree view: tìm chỗ đặt theo con trỏ, tự cuộn, tự mở nhánh, huỷ bằng Escape. Không cần thư viện kéo thả.",
+      "registryDependencies": ["@healing/tree"],
+      "files": [
+        {
+          "path": "registry/healing/lib/tree-drag.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "label",
       "type": "registry:ui",
       "title": "Label",
@@ -1144,9 +1169,17 @@
       "name": "tree-view",
       "type": "registry:ui",
       "title": "Tree view",
-      "description": "Cây phân cấp theo W3C APG: TreeView (role tree; size, selectionMode single, multiple, none; expanded, selected) và TreeViewItem lồng nhau (treeitem; icon, trailing, disabled). Đủ phím, roving tabindex.",
-      "dependencies": ["@healing-icons/react"],
-      "registryDependencies": ["@healing/utils", "@healing/tokens"],
+      "description": "Cây phân cấp theo W3C APG: TreeView (role tree; size, selectionMode single, multiple, none; expanded, selected) và TreeViewItem lồng nhau (treeitem; icon, trailing, disabled). Chọn nhiều có ô chọn của nhánh theo các mục bên trong. onMove cho chuyển chỗ bằng ba cách: kéo, Alt cùng phím mũi tên, menu của tay kéo. Đủ phím, roving tabindex.",
+      "dependencies": ["@base-ui/react", "@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/labels",
+        "@healing/tree",
+        "@healing/tree-drag",
+        "@healing/kbd",
+        "@healing/menu"
+      ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/tree-view",
       "files": [
         {

@@ -475,9 +475,16 @@ export default function OwnPropsPage() {
           ref={ref("tree")}
           aria-label="Files"
           defaultExpanded={["src"]}
+          {...on("tree", "onKeyDown", "onFocus", "onBlur")}
         >
           <TreeViewItem value="src" label="src">
-            <TreeViewItem value="app" label="app.tsx" />
+            <TreeViewItem
+              value="app"
+              label="app.tsx"
+              id="own-item"
+              style={{ color: "inherit", marginTop: 4 }}
+              {...on("item", "onClick", "onFocus")}
+            />
           </TreeViewItem>
           <TreeViewItem value="readme" label="README.md" />
         </TreeView>

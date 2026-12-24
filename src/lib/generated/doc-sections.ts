@@ -12706,6 +12706,12 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Chọn nhiều"
   },
   {
+    "page": "Tree view",
+    "href": "/docs/components/tree-view",
+    "id": "reorder",
+    "title": "Chuyển chỗ"
+  },
+  {
     "page": "Treemap",
     "href": "/docs/components/treemap",
     "id": "installation",

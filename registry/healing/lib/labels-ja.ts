@@ -500,6 +500,16 @@ const LABELS_JA = {
     close: "ツアーを閉じる",
     step: (current: number, total: number) => `${current} / ${total}`,
   },
+  "tree-view": {
+    move: (name: string) => `${name}を移動`,
+    up: "上へ移動",
+    down: "下へ移動",
+    into: (name?: string) => `${name ?? "上の項目"}の中へ移動`,
+    out: (name?: string) => (name ? `${name}の外へ移動` : "外へ移動"),
+    moved: (name: string, position: number, count: number, parent?: string) =>
+      `${name}を${parent ? `${parent}内の` : ""}${count}件中${position}番目に移動しました`,
+    blocked: (name: string) => `${name}はそこへ移動できません`,
+  },
   "video-player": {
     play: "再生",
     pause: "一時停止",

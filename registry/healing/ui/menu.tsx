@@ -38,7 +38,10 @@ function MenuTrigger(props: MenuPrimitive.Trigger.Props) {
 }
 
 type MenuContentProps = MenuPrimitive.Popup.Props &
-  Pick<MenuPrimitive.Positioner.Props, "side" | "align" | "sideOffset" | "alignOffset" | "collisionPadding">
+  Pick<MenuPrimitive.Positioner.Props, "side" | "align" | "sideOffset" | "alignOffset" | "collisionPadding"> & {
+    /** Neo menu vào chỗ khác thay cho nút mở: một phần tử, ref, hoặc một điểm tính bằng getBoundingClientRect. */
+    anchor?: MenuPrimitive.Positioner.Props["anchor"]
+  }
 
 // Khung menu (Figma Menu slot): bo radius-xl 12, viền border-secondary_alt, shadow-lg, padding dọc 6 (dòng tự lùi ngang 6);
 // rộng 216 tới 320, cao tối đa 320 rồi cuộn.
@@ -65,6 +68,7 @@ function MenuContent({
   sideOffset = 8,
   alignOffset = 0,
   collisionPadding = 8,
+  anchor,
   className,
   ...props
 }: MenuContentProps) {
@@ -72,6 +76,7 @@ function MenuContent({
   return (
     <MenuPrimitive.Portal>
       <MenuPrimitive.Positioner
+        anchor={anchor}
         side={side}
         align={align}
         sideOffset={sideOffset}

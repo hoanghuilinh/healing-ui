@@ -612,6 +612,15 @@ export const COMPONENT_LABELS: Readonly<Record<string, readonly LabelRow[]>> = {
     ["close","Close tour","Đóng hướng dẫn","ツアーを閉じる"],
     ["step","{current} of {total}","{current} trên {total}","{current} / {total}"],
   ],
+  "tree-view": [
+    ["move","Move {name}","Chuyển chỗ {name}","{name}を移動"],
+    ["up","Move up","Chuyển lên","上へ移動"],
+    ["down","Move down","Chuyển xuống","下へ移動"],
+    ["into","Move into {name}","Đưa vào mục phía trên","上の項目の中へ移動"],
+    ["out","Move out of {name}","Đưa ra khỏi {name}","{name}の外へ移動"],
+    ["moved","{name} moved to {position} of {count} in {parent}","Đã chuyển {name} tới vị trí {position} trên {count} trong {parent}","{name}を{parent}内の{count}件中{position}番目に移動しました"],
+    ["blocked","{name} can’t move there","Không chuyển được {name} tới đó","{name}はそこへ移動できません"],
+  ],
   "video-player": [
     ["play","Play","Phát","再生"],
     ["pause","Pause","Tạm dừng","一時停止"],
