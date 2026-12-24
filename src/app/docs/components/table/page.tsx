@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import Link from "next/link"
 
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
@@ -19,6 +20,8 @@ import {
 
 export const metadata: Metadata = { title: "Table" }
 
+const LINK = "text-brand-secondary underline underline-offset-2"
+
 const INVOICES = [
   ["HD-001", "Đã thanh toán", "Thẻ", "2.500.000"],
   ["HD-002", "Chờ thanh toán", "Chuyển khoản", "1.200.000"],
@@ -30,9 +33,9 @@ const SIZES: readonly TableSize[] = ["xs", "sm", "md"]
 
 const PROPS = [
   ["size", "xs (bảng gọn) · sm · md: cao ô 48, 64, 72; tiêu đề 32, 40, 44", "md"],
-  ["rowStyle", "divider (kẻ dưới hàng, tiêu đề nền bg-secondary) · striped (hàng lẻ nền bg-secondary)", "divider"],
+  ["rowStyle", "divider (kẻ dưới hàng, tiêu đề nền bg-secondary) · striped (hàng lẻ nền bg-secondary, hàng đang chọn vẫn nền bg-selected)", "divider"],
   ["framed", "khung thẻ bo 12, viền, đổ bóng; false chỉ còn vùng cuộn ngang", "true"],
-  ["aria-label", "tên bảng (thay caption khi không hiện chú thích); cũng là tên vùng cuộn", ""],
+  ["aria-label, aria-labelledby", "tên bảng khi không có chú thích: viết thẳng, hoặc id của tiêu đề đã có trên trang; vùng cuộn mang cùng tên", ""],
   ["containerClassName", "class của khung bọc", ""],
 ] as const
 
@@ -42,6 +45,8 @@ const PROPS_HEAD = [
   ["icon", "icon 16 trước tên cột", ""],
   ["className=\"text-right\"", "cột số: canh phải, mũi tên sang trái", ""],
 ] as const
+
+const PROPS_CELL = [["rowHeader", "ô tên của hàng: thẻ th scope=row, hình không đổi", "false"]] as const
 
 const PROPS_ROW = [["selected", "hàng đang chọn: nền bg-selected, aria-selected", "false"]] as const
 
@@ -59,7 +64,7 @@ const CODE = `import {
   </TableHeader>
   <TableBody>
     <TableRow>
-      <TableCell className="font-medium">HD-001</TableCell>
+      <TableCell rowHeader className="font-medium">HD-001</TableCell>
       <TableCell className="text-right tabular-nums">2.500.000</TableCell>
     </TableRow>
   </TableBody>
@@ -72,11 +77,12 @@ const COMPOSITION = `Table (khung cuộn ngang + table; size, rowStyle, framed)
 │       └── TableHead (th scope=col; sort, icon)
 ├── TableBody (tbody)
 │   └── TableRow (selected)
-│       └── TableCell (td)
+│       └── TableCell (td; rowHeader: th scope=row)
 └── TableFooter (tfoot)`
 
 const COMPARE: readonly ComparisonItem[] = [
   ["table", "dữ liệu nhiều cột để so sánh, sắp xếp, chọn hàng."],
+  ["table-cell-editor", "sửa ngay tại ô, đi bằng phím mũi tên như bảng tính."],
   ["description-list", "cặp nhãn và giá trị của một đối tượng."],
   ["list", "ít cột trên điện thoại, mỗi hàng một đối tượng có hành động."],
 ]
@@ -95,7 +101,7 @@ function Invoices({ size, striped = false, label }: { size?: TableSize; striped?
       <TableBody>
         {INVOICES.map(([id, status, method, amount]) => (
           <TableRow key={id}>
-            <TableCell className="font-medium">{id}</TableCell>
+            <TableCell rowHeader className="font-medium">{id}</TableCell>
             <TableCell className="text-tertiary">{status}</TableCell>
             <TableCell className="text-tertiary">{method}</TableCell>
             <TableCell className="text-right tabular-nums">{amount}</TableCell>
@@ -115,18 +121,26 @@ export default function TablePage() {
       description={
         <p>
           Bảng tĩnh dùng thẻ table thật: tiêu đề cột, hàng, ô, chú thích, chân bảng. Ba cỡ hàng, kẻ dòng hoặc sọc, chọn hàng và
-          cột sắp xếp. Bảng có lọc, phân trang, sửa tại ô ghép thành Data table (Blocks).
+          cột sắp xếp. Bảng có tìm, lọc, phân trang ghép sẵn ở{" "}
+          <Link href="/blocks/data-table" className={LINK}>
+            block Data table
+          </Link>
+          ; sửa ngay tại ô dùng{" "}
+          <Link href="/docs/components/table-cell-editor" className={LINK}>
+            Table cell editor
+          </Link>
+          .
         </p>
       }
       usage={CODE}
       composition={COMPOSITION}
       accessibility={
         <>
-          <li>Thẻ table, th scope=col: trình đọc màn hình đọc tên cột khi đi qua từng ô.</li>
-          <li>Tên bảng: TableCaption hoặc aria-label. Khung cuộn ngang có tabIndex và cùng tên để cuộn bằng phím.</li>
+          <li>Thẻ table, th scope=col: trình đọc màn hình đọc tên cột khi đi qua từng ô. Ô tên của hàng đặt rowHeader (th scope=row) để đi dọc một cột vẫn nghe tên hàng.</li>
+          <li>Tên bảng: TableCaption, aria-labelledby (tiêu đề đã có trên trang) hoặc aria-label. Khung cuộn ngang có tabIndex và cùng tên để cuộn bằng phím.</li>
           <li>Cột sắp xếp: aria-sort trên th, tên cột là nút; mũi tên aria-hidden.</li>
           <li>Hàng chọn: aria-selected và checkbox có tên gắn với hàng (&quot;Chọn Lê Chi&quot;); checkbox tiêu đề tên &quot;Chọn tất cả&quot;, trạng thái lưng chừng khi chọn một phần.</li>
-          <li>Sọc (striped) chỉ trang trí.</li>
+          <li>Sọc (striped) chỉ trang trí, không che màu của hàng đang chọn hay đang rê chuột.</li>
         </>
       }
       comparison={<ComparisonList current="table" items={COMPARE} />}
@@ -145,7 +159,7 @@ export default function TablePage() {
               <TableBody>
                 {INVOICES.map(([id, status, , amount]) => (
                   <TableRow key={id}>
-                    <TableCell className="font-medium">{id}</TableCell>
+                    <TableCell rowHeader className="font-medium">{id}</TableCell>
                     <TableCell className="text-tertiary">{status}</TableCell>
                     <TableCell className="text-right tabular-nums">{amount}</TableCell>
                   </TableRow>
@@ -185,6 +199,7 @@ export default function TablePage() {
         { name: "Table", rows: PROPS },
         { name: "TableHead", rows: PROPS_HEAD },
         { name: "TableRow", rows: PROPS_ROW },
+        { name: "TableCell", rows: PROPS_CELL },
       ]}
       shadcnDiff={
         <>
@@ -199,7 +214,7 @@ export default function TablePage() {
         <>
           <li>Figma dựng bảng theo cột (khung Column); code theo hàng như HTML. Kết quả nhìn giống nhau.</li>
           <li>25 type của Table cell là nội dung đặt trong TableCell (Badge, Avatar, Progress, nút...), không phải prop.</li>
-          <li>Card header, Filters bar, Pagination và Table cell editor thuộc Data table (Blocks).</li>
+          <li>Đầu bảng, thanh lọc, phân trang (showHeader, showFilterBar, showPagination) nằm ở block Data table; ô sửa là component riêng, Table cell editor.</li>
         </>
       }
     />

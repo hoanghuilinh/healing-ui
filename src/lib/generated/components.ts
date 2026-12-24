@@ -2176,6 +2176,25 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "hasPage": true
   },
   {
+    "name": "Table cell editor",
+    "slug": "table-cell-editor",
+    "aliases": [
+      "Editable cell",
+      "Editable table"
+    ],
+    "keywords": [
+      "sửa tại ô",
+      "sửa trong bảng",
+      "bảng tính",
+      "data grid",
+      "inline cell edit",
+      "spreadsheet"
+    ],
+    "category": "Data display",
+    "group": "components",
+    "hasPage": true
+  },
+  {
     "name": "Tabs",
     "slug": "tabs",
     "aliases": [

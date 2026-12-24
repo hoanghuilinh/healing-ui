@@ -200,8 +200,9 @@ function PromptInputTextarea({ className, placeholder, onKeyDown, onChange, ...p
       }}
       onKeyDown={(e) => {
         onKeyDown?.(e)
-        if (e.defaultPrevented) return
-        if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
+        // Phím của bộ gõ tiếng Nhật, tiếng Trung: Enter lúc này là chốt chữ, chưa gửi (Safari báo bằng keyCode 229).
+        if (e.defaultPrevented || e.nativeEvent.isComposing || e.keyCode === 229) return
+        if (e.key === "Enter" && !e.shiftKey) {
           e.preventDefault()
           formRef.current?.requestSubmit()
         }

@@ -42,6 +42,10 @@ test("slider field: Enter mở ô gõ, Enter lưu (làm tròn, giới hạn than
   await page.keyboard.press("Enter")
   await expect(slider).toHaveAttribute("aria-valuenow", "43")
   await expect(field.locator("[data-slot=slider-field-value]")).toContainText("43")
+  // Ô gõ biến mất thì focus về thanh kéo, đi tiếp bằng phím được ngay.
+  await expect(slider).toBeFocused()
+  await page.keyboard.press("ArrowRight")
+  await expect(slider).toHaveAttribute("aria-valuenow", "44")
   await field.locator("[data-slot=slider-field-value]").click()
   await field.getByRole("textbox").fill("500")
   await page.keyboard.press("Enter")
@@ -50,4 +54,5 @@ test("slider field: Enter mở ô gõ, Enter lưu (làm tròn, giới hạn than
   await field.getByRole("textbox").fill("5")
   await page.keyboard.press("Escape")
   await expect(slider).toHaveAttribute("aria-valuenow", "100")
+  await expect(slider).toBeFocused()
 })

@@ -121,7 +121,7 @@ export function MessageComposer({
         onKeyDown={(event) => {
           // Đang ghép dấu (Telex, tiếng Nhật) thì Enter là chốt chữ, chưa phải gửi.
           if (event.key !== "Enter" || event.shiftKey) return
-          if (event.nativeEvent.isComposing) return
+          if (event.nativeEvent.isComposing || event.keyCode === 229) return
           event.preventDefault()
           send()
         }}

@@ -59,7 +59,7 @@ export default function ProgressPage() {
       accessibility={
         <>
           <li>role=&quot;progressbar&quot; với aria-valuenow, aria-valuemin 0, aria-valuemax 100, aria-valuetext &quot;60%&quot;.</li>
-          <li>Tên đọc: label (aria-labelledby), hoặc aria-label khi không có nhãn hiện.</li>
+          <li>Tên đọc: label (đọc cả khi labelPosition không hiện nhãn), hoặc aria-label. Có sẵn trong HTML từ máy chủ, không chờ trang chạy JavaScript.</li>
           <li>Màu không là tín hiệu duy nhất: tone warning, error kèm chữ (ví dụ &quot;Vượt hạn mức&quot;). Báo xong hoặc lỗi qua vùng aria-live riêng.</li>
           <li>Số phần trăm hiển thị là aria-hidden vì đã có aria-valuetext.</li>
         </>

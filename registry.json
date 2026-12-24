@@ -717,7 +717,7 @@
       "name": "table",
       "type": "registry:ui",
       "title": "Table",
-      "description": "Bảng tĩnh dùng thẻ table: Table (size xs, sm, md; rowStyle divider, striped; framed; khung cuộn ngang có tên), TableHeader, TableBody, TableFooter, TableRow (selected), TableHead (sort, onSort, icon), TableCell, TableCaption.",
+      "description": "Bảng tĩnh dùng thẻ table: Table (size xs, sm, md; rowStyle divider, striped; framed; khung cuộn ngang có tên), TableHeader, TableBody, TableFooter, TableRow (selected), TableHead (sort, onSort, icon), TableCell (rowHeader cho ô tên của hàng), TableCaption.",
       "dependencies": ["@healing-icons/react"],
       "registryDependencies": [
         "@healing/utils",
@@ -730,6 +730,27 @@
       "files": [
         {
           "path": "registry/healing/ui/table.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "table-cell-editor",
+      "type": "registry:ui",
+      "title": "Table cell editor",
+      "description": "Bảng sửa ngay tại ô: TableGrid (Table đi được bằng phím mũi tên, role grid, một điểm dừng Tab), TableCellInput (ô chữ: variant ring, shadow; validate, format, description, leading, readOnly; Enter lưu, Esc huỷ, chép dán được), TableCellEditor (ô có Select, Combobox, Popover bên trong), TableCellTrigger (nút phủ kín ô).",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/labels",
+        "@healing/table",
+        "@healing/tooltip"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/table-cell-editor",
+      "files": [
+        {
+          "path": "registry/healing/ui/table-cell-editor.tsx",
           "type": "registry:ui"
         }
       ]
@@ -2412,7 +2433,15 @@
           "type": "registry:component"
         },
         {
+          "path": "registry/healing/blocks/dashboard-01/components/invoice-status-badge.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "registry/healing/blocks/dashboard-01/components/invoices.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/data-table-01/components/page-links.ts",
           "type": "registry:component"
         },
         {
@@ -13998,6 +14027,708 @@
         },
         {
           "path": "registry/healing/blocks/bulk-action-bar-01/components/bulk-action-bar.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/bulk-action-bar-01/components/selection-bar.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "data-table-01",
+      "type": "registry:block",
+      "title": "Data table 01",
+      "description": "Bảng dữ liệu thành viên: ô tìm có phím tắt, khoảng ngày, menu Filters; sắp theo cột, chọn nhiều hàng với thanh thao tác nổi, hộp thoại mời và sửa, xoá có hoàn tác, xuất CSV, ẩn cột, số hàng mỗi trang.",
+      "dependencies": ["@base-ui/react", "@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/avatar",
+        "@healing/badge",
+        "@healing/button",
+        "@healing/button-utility",
+        "@healing/calendar",
+        "@healing/card",
+        "@healing/checkbox",
+        "@healing/checkbox-group",
+        "@healing/close-button",
+        "@healing/combobox",
+        "@healing/date-picker",
+        "@healing/dialog",
+        "@healing/drawer",
+        "@healing/empty-state",
+        "@healing/featured-icon",
+        "@healing/field",
+        "@healing/input",
+        "@healing/input-group",
+        "@healing/kbd",
+        "@healing/menu",
+        "@healing/pagination",
+        "@healing/popover",
+        "@healing/select",
+        "@healing/separator",
+        "@healing/skeleton",
+        "@healing/table",
+        "@healing/toast",
+        "@healing/toolbar",
+        "@healing/tooltip"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/data-table#data-table-01",
+      "files": [
+        {
+          "path": "registry/healing/blocks/data-table-01/page.tsx",
+          "type": "registry:page",
+          "target": "app/data-table-01/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/data-table-01/components/members-table.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/bulk-action-bar-01/components/selection-bar.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/data-table-01/components/data-table.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/data-table-01/components/use-data-table.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/data-table-01/components/export-csv.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/data-table-01/components/lead-cell.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/data-table-01/components/member-dialog.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/data-table-01/components/members.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/filter-bar-01/components/filter-rules.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/data-table-01/components/table-card.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/data-table-01/components/table-empty.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/data-table-01/components/table-filters.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/data-table-01/components/table-menu.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/data-table-01/components/table-pagination.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/data-table-01/components/page-links.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/data-table-01/components/use-refresh.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/data-table-01/components/use-undoable-delete.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/filter-bar-01/components/date-ranges.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/filter-bar-01/components/filter-drawer.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/filter-bar-01/components/filter-rule-fields.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/filter-bar-01/components/multi-select-filter.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/filter-bar-01/components/filter-trigger.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/filter-bar-01/components/use-filter-draft.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/filter-bar-01/components/filter-menu.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/filter-bar-01/components/search-field.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "data-table-02",
+      "type": "registry:block",
+      "title": "Data table 02",
+      "description": "Bảng dữ liệu hoá đơn, hàng xen kẽ nền xám: ô chọn Sort by, Status, Customer có nhãn, khoảng ngày, ngăn lọc, nút tìm mở thành ô; nút Edit, Delete ở từng hàng, chọn nhiều hàng để xuất hoặc xoá, xoá có hoàn tác.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/avatar",
+        "@healing/badge",
+        "@healing/button",
+        "@healing/button-utility",
+        "@healing/calendar",
+        "@healing/card",
+        "@healing/checkbox",
+        "@healing/close-button",
+        "@healing/combobox",
+        "@healing/date-picker",
+        "@healing/drawer",
+        "@healing/empty-state",
+        "@healing/featured-icon",
+        "@healing/field",
+        "@healing/icon-button",
+        "@healing/input",
+        "@healing/input-group",
+        "@healing/kbd",
+        "@healing/menu",
+        "@healing/pagination",
+        "@healing/select",
+        "@healing/separator",
+        "@healing/skeleton",
+        "@healing/table",
+        "@healing/toast",
+        "@healing/toolbar"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/data-table#data-table-02",
+      "files": [
+        {
+          "path": "registry/healing/blocks/data-table-02/page.tsx",
+          "type": "registry:page",
+          "target": "app/data-table-02/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/data-table-02/components/invoices-table.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/bulk-action-bar-01/components/selection-bar.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/dashboard-01/components/invoice-status-badge.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/dashboard-01/components/invoices.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/data-table-01/components/data-table.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/data-table-01/components/use-data-table.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/data-table-01/components/export-csv.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/data-table-01/components/lead-cell.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/data-table-01/components/table-card.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/data-table-01/components/table-empty.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/data-table-01/components/table-filters.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/filter-bar-01/components/filter-rules.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/data-table-01/components/table-menu.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/data-table-01/components/table-pagination.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/data-table-01/components/page-links.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/data-table-01/components/use-refresh.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/data-table-01/components/use-undoable-delete.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/data-table-02/components/sort-select.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/data-table-02/components/table-toolbar.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/filter-bar-01/components/date-ranges.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/filter-bar-01/components/filter-drawer.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/filter-bar-01/components/filter-rule-fields.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/filter-bar-01/components/multi-select-filter.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/filter-bar-01/components/filter-trigger.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/filter-bar-01/components/use-filter-draft.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/filter-bar-01/components/filter-shortcuts.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/filter-bar-01/components/search-toggle.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/filter-bar-01/components/search-field.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/filter-bar-01/components/select-filter.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "data-table-03",
+      "type": "registry:block",
+      "title": "Data table 03",
+      "description": "Bảng dữ liệu công ty: nút Today, ô chọn khoảng có sẵn, khoảng ngày tự chọn, ô tìm có phím tắt, menu Filters; cột nào cũng sắp xếp được, nhãn trạng thái, nhóm avatar, thanh mức dùng; menu ba chấm ở từng hàng, xoá có hoàn tác, phân trang đầy đủ.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/avatar",
+        "@healing/avatar-group",
+        "@healing/badge",
+        "@healing/button",
+        "@healing/button-utility",
+        "@healing/calendar",
+        "@healing/card",
+        "@healing/checkbox",
+        "@healing/close-button",
+        "@healing/combobox",
+        "@healing/date-picker",
+        "@healing/drawer",
+        "@healing/empty-state",
+        "@healing/featured-icon",
+        "@healing/input",
+        "@healing/input-group",
+        "@healing/kbd",
+        "@healing/menu",
+        "@healing/pagination",
+        "@healing/popover",
+        "@healing/progress",
+        "@healing/select",
+        "@healing/separator",
+        "@healing/skeleton",
+        "@healing/table",
+        "@healing/toast"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/data-table#data-table-03",
+      "files": [
+        {
+          "path": "registry/healing/blocks/data-table-03/page.tsx",
+          "type": "registry:page",
+          "target": "app/data-table-03/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/data-table-03/components/companies-table.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/data-table-01/components/data-table.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/data-table-01/components/use-data-table.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/data-table-01/components/export-csv.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/data-table-01/components/lead-cell.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/data-table-01/components/table-card.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/data-table-01/components/table-empty.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/data-table-01/components/table-filters.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/filter-bar-01/components/filter-rules.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/data-table-01/components/table-menu.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/data-table-01/components/table-pagination.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/data-table-01/components/page-links.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/data-table-01/components/use-refresh.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/data-table-01/components/use-undoable-delete.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/data-table-03/components/companies.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/data-table-01/components/members.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/data-table-03/components/companies-bar.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/filter-bar-01/components/date-ranges.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/filter-bar-01/components/filter-drawer.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/filter-bar-01/components/filter-rule-fields.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/filter-bar-01/components/multi-select-filter.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/filter-bar-01/components/filter-trigger.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/filter-bar-01/components/use-filter-draft.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/filter-bar-01/components/filter-menu.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/filter-bar-01/components/search-field.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/data-table-03/components/row-menu.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "data-table-04",
+      "type": "registry:block",
+      "title": "Data table 04",
+      "description": "Bảng dữ liệu tệp, hàng xen kẽ nền xám: icon theo đuôi tệp, nút Upload mở hộp chọn tệp của máy, ô chọn Sort by, Type, Owner có nhãn, khoảng ngày, ngăn lọc, nút tìm; menu ba chấm ở từng hàng, chọn nhiều hàng để chép link hoặc xoá, xoá có hoàn tác.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/avatar",
+        "@healing/badge",
+        "@healing/button",
+        "@healing/button-utility",
+        "@healing/calendar",
+        "@healing/card",
+        "@healing/checkbox",
+        "@healing/close-button",
+        "@healing/combobox",
+        "@healing/date-picker",
+        "@healing/drawer",
+        "@healing/empty-state",
+        "@healing/featured-icon",
+        "@healing/field",
+        "@healing/file-type-icon",
+        "@healing/file-upload",
+        "@healing/icon-button",
+        "@healing/input",
+        "@healing/input-group",
+        "@healing/kbd",
+        "@healing/menu",
+        "@healing/pagination",
+        "@healing/select",
+        "@healing/separator",
+        "@healing/skeleton",
+        "@healing/table",
+        "@healing/toast",
+        "@healing/toolbar"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/data-table#data-table-04",
+      "files": [
+        {
+          "path": "registry/healing/blocks/data-table-04/page.tsx",
+          "type": "registry:page",
+          "target": "app/data-table-04/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/data-table-04/components/files-table.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/bulk-action-bar-01/components/selection-bar.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/data-table-01/components/data-table.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/data-table-01/components/use-data-table.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/data-table-01/components/lead-cell.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/data-table-01/components/table-card.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/data-table-01/components/table-empty.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/data-table-01/components/table-filters.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/filter-bar-01/components/filter-rules.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/data-table-01/components/table-menu.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/data-table-01/components/table-pagination.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/data-table-01/components/page-links.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/data-table-01/components/use-refresh.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/data-table-01/components/use-undoable-delete.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/data-table-02/components/sort-select.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/data-table-02/components/table-toolbar.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/filter-bar-01/components/date-ranges.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/filter-bar-01/components/filter-drawer.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/filter-bar-01/components/filter-rule-fields.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/filter-bar-01/components/multi-select-filter.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/filter-bar-01/components/filter-trigger.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/filter-bar-01/components/use-filter-draft.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/filter-bar-01/components/filter-shortcuts.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/filter-bar-01/components/search-toggle.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/filter-bar-01/components/search-field.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/data-table-03/components/row-menu.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/data-table-04/components/files.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/data-table-04/components/upload-button.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/filter-bar-01/components/select-filter.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "data-table-05",
+      "type": "registry:block",
+      "title": "Data table 05",
+      "description": "Bảng dữ liệu sửa ngay tại ô, đi bằng phím như bảng tính: tên và giá gõ thẳng (có kiểm tra giá), nhóm hàng chọn trong danh sách, nhãn chọn nhiều, tồn kho trong hộp nhỏ; thêm, nhân bản, xoá hàng, Undo và Redo từng lần sửa (Ctrl hoặc ⌘ + Z), xuất CSV.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/avatar",
+        "@healing/badge",
+        "@healing/badge-duo",
+        "@healing/button",
+        "@healing/button-utility",
+        "@healing/card",
+        "@healing/combobox",
+        "@healing/empty-state",
+        "@healing/inline-field",
+        "@healing/kbd",
+        "@healing/menu",
+        "@healing/popover",
+        "@healing/select",
+        "@healing/skeleton",
+        "@healing/table",
+        "@healing/table-cell-editor",
+        "@healing/toast",
+        "@healing/tooltip"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/data-table#data-table-05",
+      "files": [
+        {
+          "path": "registry/healing/blocks/data-table-05/page.tsx",
+          "type": "registry:page",
+          "target": "app/data-table-05/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/data-table-05/components/products-table.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/data-table-01/components/export-csv.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/data-table-01/components/lead-cell.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/data-table-01/components/table-card.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/data-table-01/components/table-empty.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/data-table-03/components/row-menu.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/data-table-05/components/history-bar.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/data-table-05/components/product-cells.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/data-table-05/components/products.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/data-table-05/components/use-history.ts",
           "type": "registry:component"
         }
       ]

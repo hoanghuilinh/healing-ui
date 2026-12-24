@@ -29,11 +29,17 @@ Chạy qua MCP `use_figma` trên file [HL] Design System (`RCHSdihNFoRAU45jXRv6J
 
 ## Quét gộp (A9 bước 1): `pnpm figma:scan`
 
-1. `pnpm -s figma:scan` in dòng `DOC_PATHS` (mọi trang có thật, lấy từ `src/app`) rồi nội dung `scan-all.js`; dán nguyên vào `use_figma` (chỉ đọc, khoảng 30 giây).
-2. Đạt khi `ok: true`: description không mã hoá lặp, mọi biến có Code syntax (trừ 2 biến BOOLEAN), không trùng, không link `healing-ui.vercel.app/docs/...` trỏ trang không có (`oldLinks`). Chạy từ nhánh có trang đã đổi đường dẫn thì link cũ trên site thật cũng bị báo: sửa Figma sau khi nhánh đó merge.
-4. Chép mảng `links` của kết quả (cùng `scannedAt`) vào `docs/figma-doc-links.json`; CI chạy `pnpm figma:links` trên bản chụp này (link hỏng: CI dừng; link cũ còn redirect: cảnh báo).
-5. Chép mảng `keywords` vào `sets` của `docs/figma-keywords.json` (cùng `scannedAt`); `pnpm mapping:build` so với mục 16 bảng mapping: lệch thì dừng, trừ component ghi trong `pending` (chờ đợt CS, chỉ cảnh báo). Sửa xong thì xoá khỏi `pending`; lệnh báo nếu quên.
-3. Chạy đầu phiên có đụng Figma và ngay sau mỗi đợt sửa description (CS-039: lỗi lọt qua 8 đợt vì không quét).
+1. `pnpm -s figma:scan` in nội dung `scan-all.js`; dán nguyên vào `use_figma` (chỉ đọc, khoảng 30 giây). Chạy đầu phiên có đụng Figma và ngay sau mỗi đợt sửa description (CS-039: lỗi lọt qua 8 đợt vì không quét).
+2. Đạt khi `ok: true`: description không mã hoá lặp, mọi biến có Code syntax (trừ 2 biến BOOLEAN), không trùng.
+3. Lưu kết quả ra một tệp JSON rồi `pnpm figma:scan <tệp>`: ghi `docs/figma-doc-links.json` và `docs/figma-keywords.json`, giữ thứ tự cũ để diff chỉ hiện phần đổi. Không chép tay.
+4. `pnpm figma:links` kiểm từng link: trang có thật, và mục sau dấu # có thật (từng block, từng Section trong trang docs). Hỏng thì CI dừng; link cũ còn redirect thì cảnh báo. Chạy từ nhánh vừa đổi đường dẫn thì link đang đúng trên site thật cũng bị báo: sửa Figma sau khi nhánh đó merge.
+5. `pnpm mapping:build` so từ khoá với mục 16 bảng mapping: lệch thì dừng, trừ component ghi trong `pending` (chờ đợt CS, chỉ cảnh báo). Sửa xong thì xoá khỏi `pending`; lệnh báo nếu quên.
+
+## Quét màu kẹt
+
+1. Chạy `scan-colors.js` theo từng nhóm trang (đổi `FROM`, `TO`; chỉ đọc). Đạt khi `pages` rỗng.
+2. Có mục nào thì gắn lại: `figma.variables.setBoundVariableForPaint({ ...paint, color: <giá trị của biến> }, "color", biến)` rồi gán lại cả mảng `fills`, `strokes`. Sửa ở component gốc, instance tự theo.
+3. Lý do: lớp gắn biến bằng script có thể giữ màu lúc gắn (trắng, đen), Figma vẽ theo màu đó dù bảng thuộc tính vẫn ghi đúng tên biến (CS-341: nút Secondary viền đen, Card mất khung). Chạy sau mỗi đợt gắn biến bằng script.
 
 ## Quét description bị mã hoá lặp
 

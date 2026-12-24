@@ -138,6 +138,9 @@ function SearchBar({
           onKeyDown={(e) => {
             if (e.key === "Escape" && value) {
               e.preventDefault()
+              // Esc lần đầu chỉ xoá chữ, không đóng hộp thoại đang chứa ô tìm: hộp thoại nghe phím ở cả React lẫn document.
+              e.stopPropagation()
+              e.nativeEvent.stopImmediatePropagation()
               setValue("")
             }
             onKeyDown?.(e)

@@ -221,39 +221,68 @@ type ToastOptions = Omit<ToastViewProps, "title" | "onClose" | keyof React.HTMLA
     closable?: boolean
   }
 
+type ToastId = string | number
+type ShowOptions = Pick<ExternalToast, "id" | "duration" | "onDismiss" | "onAutoClose">
+
+// id nơi dùng đặt → toast đang hiện của id đó. Đóng rồi thì lần gọi sau là một toast mới: sonner gỡ toast theo id 200 ms sau khi đóng, nên hiện
+// lại đúng id ấy trong lúc chờ thì toast mới bị gỡ theo.
+const shown = new Map<ToastId, ToastId>()
+
+/** Đưa nội dung vào hàng đợi của sonner. close: cho nút X và các hành động trong toast. */
+function show(render: (close: () => void) => React.ReactElement, { id, duration, onDismiss, onAutoClose }: ShowOptions): ToastId {
+  const forget = (toastId: ToastId) => {
+    if (id != null && shown.get(id) === toastId) shown.delete(id)
+  }
+  const closed = (callback: ShowOptions["onDismiss"]): ShowOptions["onDismiss"] => (item) => {
+    forget(item.id)
+    callback?.(id == null ? item : { ...item, id })
+  }
+  const toastId = sonnerToast.custom(
+    (toastId) =>
+      render(() => {
+        // Focus đang ở trong toast thì rời ra trước để sonner trả về chỗ cũ; toast khác còn hiện thì tự sonner không trả, focus rơi về body.
+        const active = document.activeElement
+        if (active instanceof HTMLElement && active.closest("[data-sonner-toaster]")) active.blur()
+        forget(toastId)
+        sonnerToast.dismiss(toastId)
+      }),
+    { id: id == null ? undefined : shown.get(id), duration, onDismiss: closed(onDismiss), onAutoClose: closed(onAutoClose) },
+  )
+  if (id == null) return toastId
+  shown.set(id, toastId)
+  return id
+}
+
+/** Bấm hành động xong thì đóng toast. */
+function thenClose(action: ToastAction | undefined, close: () => void): ToastAction | undefined {
+  return (
+    action && {
+      ...action,
+      onClick: (event) => {
+        action.onClick?.(event)
+        close()
+      },
+    }
+  )
+}
+
 /**
  * Hiện một toast. Mặc định tự ẩn sau 5 giây (dừng khi rê chuột hoặc focus);
  * có hành động thì không tự ẩn (WCAG 2.2.1), trừ khi đặt duration. Trả về id để toast.dismiss(id).
  */
 function toast(title: React.ReactNode, options: ToastOptions = {}) {
-  const { id, duration, onDismiss, onAutoClose, closable = true, ...view } = options
-  return sonnerToast.custom(
-    (toastId) => {
-      // Bấm hành động xong thì đóng toast.
-      const wrap = (a?: ToastAction): ToastAction | undefined =>
-        a && {
-          ...a,
-          onClick: (event) => {
-            a.onClick?.(event)
-            sonnerToast.dismiss(toastId)
-          },
-        }
-      return (
-        <ToastView
-          title={title}
-          {...view}
-          action={wrap(view.action)}
-          secondaryAction={wrap(view.secondaryAction)}
-          onClose={closable ? () => sonnerToast.dismiss(toastId) : undefined}
-        />
-      )
-    },
-    {
-      id,
-      duration: duration ?? (view.action || view.secondaryAction ? Infinity : 5000),
-      onDismiss,
-      onAutoClose,
-    },
+  const { id, duration, onDismiss, onAutoClose, closable = true, action, secondaryAction, ...view } = options
+  return show(
+    (close) => (
+      <ToastView
+        title={title}
+        {...view}
+        action={thenClose(action, close)}
+        secondaryAction={thenClose(secondaryAction, close)}
+        onClose={closable ? close : undefined}
+      />
+    ),
+    { id, duration: duration ?? (action || secondaryAction ? Infinity : 5000), onDismiss, onAutoClose },
   )
 }
 
@@ -262,7 +291,16 @@ toast.info = ((title, options) => toast(title, { ...options, intent: "informatio
 toast.success = ((title, options) => toast(title, { ...options, intent: "success" })) as IntentShortcut
 toast.warning = ((title, options) => toast(title, { ...options, intent: "warning" })) as IntentShortcut
 toast.error = ((title, options) => toast(title, { ...options, intent: "error" })) as IntentShortcut
-toast.dismiss = sonnerToast.dismiss
+/** Đóng toast có id này; không truyền id là đóng hết. */
+toast.dismiss = (id?: ToastId) => {
+  if (id == null) {
+    shown.clear()
+    return sonnerToast.dismiss()
+  }
+  const toastId = shown.get(id) ?? id
+  shown.delete(id)
+  return sonnerToast.dismiss(toastId)
+}
 
 // Notification (Figma 1135:618): thẻ thông báo nổi lớn hơn toast, có icon nổi bật, avatar hoặc tiến độ, hai hành động.
 type NotificationIntent = "brand" | "gray" | "success" | "warning" | "error"
@@ -401,33 +439,18 @@ type NotificationOptions = Omit<NotificationViewProps, "title" | "onClose" | key
  * Gọi lại với cùng id để cập nhật (ví dụ tiến độ tải lên).
  */
 function notification(title: React.ReactNode, options: NotificationOptions = {}) {
-  const { id, duration, onDismiss, onAutoClose, closable = true, ...view } = options
-  return sonnerToast.custom(
-    (toastId) => {
-      const wrap = (a?: ToastAction): ToastAction | undefined =>
-        a && {
-          ...a,
-          onClick: (event) => {
-            a.onClick?.(event)
-            sonnerToast.dismiss(toastId)
-          },
-        }
-      return (
-        <NotificationView
-          title={title}
-          {...view}
-          action={wrap(view.action)}
-          secondaryAction={wrap(view.secondaryAction)}
-          onClose={closable ? () => sonnerToast.dismiss(toastId) : undefined}
-        />
-      )
-    },
-    {
-      id,
-      duration: duration ?? (view.action || view.secondaryAction || view.progress != null ? Infinity : 5000),
-      onDismiss,
-      onAutoClose,
-    },
+  const { id, duration, onDismiss, onAutoClose, closable = true, action, secondaryAction, ...view } = options
+  return show(
+    (close) => (
+      <NotificationView
+        title={title}
+        {...view}
+        action={thenClose(action, close)}
+        secondaryAction={thenClose(secondaryAction, close)}
+        onClose={closable ? close : undefined}
+      />
+    ),
+    { id, duration: duration ?? (action || secondaryAction || view.progress != null ? Infinity : 5000), onDismiss, onAutoClose },
   )
 }
 toast.notification = notification
@@ -493,38 +516,44 @@ type SnackbarOptions = Pick<SnackbarViewProps, "action" | "closeLabel"> &
 /** Hiện một Snackbar qua cùng Toaster. Có hành động thì giữ ít nhất 10 giây (WCAG 2.2.1), không thì 5 giây. */
 function snackbar(message: React.ReactNode, options: SnackbarOptions = {}) {
   const { id, duration, onDismiss, onAutoClose, closable = false, action, closeLabel } = options
-  return sonnerToast.custom(
-    (toastId) => (
-      <SnackbarView
-        message={message}
-        closeLabel={closeLabel}
-        action={
-          action && {
-            ...action,
-            onClick: (event) => {
-              action.onClick?.(event)
-              sonnerToast.dismiss(toastId)
-            },
-          }
-        }
-        onClose={closable ? () => sonnerToast.dismiss(toastId) : undefined}
-      />
+  return show(
+    (close) => (
+      <SnackbarView message={message} closeLabel={closeLabel} action={thenClose(action, close)} onClose={closable ? close : undefined} />
     ),
-    { id, duration: duration ?? (action ? 10000 : 5000), onDismiss, onAutoClose }
+    { id, duration: duration ?? (action ? 10000 : 5000), onDismiss, onAutoClose },
   )
 }
 toast.snackbar = snackbar
 
 type ToasterProps = Omit<SonnerProps, "toastOptions" | "richColors" | "closeButton" | "icons" | "theme" | "invert">
 
+// Cách đáy 24, màn hẹp 16 như sonner, tính từ mép trên của thứ đang chiếm đáy màn hình: vùng an toàn của iPhone, hoặc thanh cố định
+// (Tab bar, thanh chọn hàng) khi trang đặt --toast-inset-bottom trên :root bằng chiều cao của thanh.
+const INSET_BOTTOM = "max(env(safe-area-inset-bottom, 0px), var(--toast-inset-bottom, 0px))"
+const OFFSET = { bottom: `calc(24px + ${INSET_BOTTOM})` }
+const MOBILE_OFFSET = { bottom: `calc(16px + ${INSET_BOTTOM})` }
+
 /** Đặt một lần ở layout gốc. Mặc định góc dưới phải, rộng 390, cách nhau 8, tối đa 3 toast hiện cùng lúc. */
-function Toaster({ position = "bottom-right", gap = 8, visibleToasts = 3, style, ...props }: ToasterProps) {
+function Toaster({
+  position = "bottom-right",
+  gap = 8,
+  visibleToasts = 3,
+  offset = OFFSET,
+  mobileOffset = MOBILE_OFFSET,
+  className,
+  style,
+  ...props
+}: ToasterProps) {
   const labels = useLabels("toast", LABELS)
   return (
     <Sonner
       position={position}
       gap={gap}
       visibleToasts={visibleToasts}
+      offset={offset}
+      mobileOffset={mobileOffset}
+      // Thanh ở đáy hiện ra lúc toast đang mở thì toast trượt lên, không nhảy. CSS của sonner không nằm trong layer nên cần !important.
+      className={cn("transition-[bottom]! duration-(--duration-normal)! ease-standard! motion-reduce:transition-none!", className)}
       containerAriaLabel={labels.region}
       toastOptions={{ unstyled: true, className: "w-full" }}
       style={{ "--width": "390px", ...style } as React.CSSProperties}

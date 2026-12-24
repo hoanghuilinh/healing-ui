@@ -101,12 +101,16 @@ function EditableHeading({
       onChange={(e) => setDraft(e.target.value.replace(/[\r\n]+/g, " "))}
       onKeyDown={(e) => {
         onKeyDown?.(e)
-        if (e.defaultPrevented || e.nativeEvent.isComposing) return
+        // Phím của bộ gõ tiếng Nhật, tiếng Trung: Enter lúc này là chốt chữ (Safari báo bằng keyCode 229).
+        if (e.defaultPrevented || e.nativeEvent.isComposing || e.keyCode === 229) return
         if (e.key === "Enter") {
           e.preventDefault()
           e.currentTarget.blur()
         } else if (e.key === "Escape") {
           e.preventDefault()
+          // Esc chỉ huỷ sửa, không đóng hộp thoại đang chứa tiêu đề: hộp thoại nghe phím ở cả React lẫn document.
+          e.stopPropagation()
+          e.nativeEvent.stopImmediatePropagation()
           cancelled.current = true
           setDraft(saved)
           onCancel?.()

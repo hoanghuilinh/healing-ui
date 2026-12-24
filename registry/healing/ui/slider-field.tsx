@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import { flushSync } from "react-dom"
 import { Slider as SliderPrimitive } from "@base-ui/react/slider"
 
 import { useLocale } from "@/registry/healing/lib/labels"
@@ -78,6 +79,7 @@ function SliderField({
   const [editing, setEditing] = React.useState(false)
   const [draft, setDraft] = React.useState("")
   const labelId = React.useId()
+  const thumbRef = React.useRef<HTMLInputElement>(null)
   const formatter = React.useMemo(() => new Intl.NumberFormat(locale, format), [locale, format])
 
   const commit = (v: number) => {
@@ -142,6 +144,7 @@ function SliderField({
           <SliderPrimitive.Indicator data-slot="slider-field-indicator" className={cn("h-full! forced-colors:border-e-2 forced-colors:border-[Highlight]", TONE[tone])} />
           <SliderPrimitive.Thumb
             data-slot="slider-field-thumb"
+            inputRef={thumbRef}
             aria-labelledby={labelId}
             className="h-full w-px opacity-0"
             onKeyDown={(e) => {
@@ -166,8 +169,16 @@ function SliderField({
             onFocus={(e) => e.target.select()}
             onBlur={() => finishEditing(true)}
             onKeyDown={(e) => {
-              if (e.key === "Enter") finishEditing(true)
-              if (e.key === "Escape") finishEditing(false)
+              if (e.key !== "Enter" && e.key !== "Escape") return
+              e.preventDefault()
+              if (e.key === "Escape") {
+                // Esc chỉ huỷ sửa, không đóng hộp thoại đang chứa ô này: hộp thoại nghe phím ở cả React lẫn document.
+                e.stopPropagation()
+                e.nativeEvent.stopImmediatePropagation()
+              }
+              // Thanh kéo hiện lại rồi mới nhận focus được: focus về thanh kéo, không rơi về đầu trang.
+              flushSync(() => finishEditing(e.key === "Enter"))
+              thumbRef.current?.focus()
             }}
             onPointerDown={(e) => e.stopPropagation()}
             className="w-16 min-w-0 bg-transparent text-right font-medium text-primary tabular-nums outline-none"

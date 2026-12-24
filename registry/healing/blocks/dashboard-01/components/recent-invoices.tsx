@@ -1,21 +1,16 @@
 "use client"
 
 import * as React from "react"
-import {
-  ArrowRotateAnticlockwiseIcon,
-  CheckIcon,
-  ChevronRightIcon,
-  XmarkIcon,
-} from "@healing-icons/react"
+import { ChevronRightIcon } from "@healing-icons/react"
 
+import { InvoiceStatusBadge } from "@/registry/healing/blocks/dashboard-01/components/invoice-status-badge"
 import {
   INVOICES,
   type Invoice,
-  type InvoiceStatus,
 } from "@/registry/healing/blocks/dashboard-01/components/invoices"
+import { pageLinks } from "@/registry/healing/blocks/data-table-01/components/page-links"
 import { cn } from "@/registry/healing/lib/utils"
 import { Avatar, AvatarFallback } from "@/registry/healing/ui/avatar"
-import { Badge } from "@/registry/healing/ui/badge"
 import { Button } from "@/registry/healing/ui/button"
 import { Checkbox } from "@/registry/healing/ui/checkbox"
 import {
@@ -49,15 +44,6 @@ import {
 // Hoá đơn gần đây. Từ 768 là bảng (Figma Table example=sales trong Dashboard page): khung bo 12 viền và bóng xs; đầu bảng đệm 20 24;
 // cột Invoice có ô chọn hàng và sắp xếp, Date, Status (Badge outline-pill có icon), Customer (Avatar lg, email), Amount canh phải, nút
 // View; chân là Pagination kiểu thẻ. Dưới 768 là nhóm Cell năm hoá đơn mới nhất, bấm để mở.
-
-const STATUS: Record<
-  InvoiceStatus,
-  { color: "success" | "gray" | "error"; icon: React.ReactNode }
-> = {
-  Paid: { color: "success", icon: <CheckIcon /> },
-  Refunded: { color: "gray", icon: <ArrowRotateAnticlockwiseIcon /> },
-  Cancelled: { color: "error", icon: <XmarkIcon /> },
-}
 
 const PAGE_SIZE = 10
 const PAGES = Math.ceil(INVOICES.length / PAGE_SIZE)
@@ -170,19 +156,14 @@ function InvoiceTable({ className }: { className?: string }) {
                     onCheckedChange={(value) => toggle([invoice.id], value)}
                   />
                 </TableCell>
-                <TableCell className="font-medium">#{invoice.id}</TableCell>
+                <TableCell rowHeader className="font-medium">
+                  #{invoice.id}
+                </TableCell>
                 <TableCell className="text-tertiary">
                   {fullDay.format(invoice.date)}
                 </TableCell>
                 <TableCell>
-                  <Badge
-                    type="outline-pill"
-                    size="sm"
-                    color={STATUS[invoice.status].color}
-                    iconLeading={STATUS[invoice.status].icon}
-                  >
-                    {invoice.status}
-                  </Badge>
+                  <InvoiceStatusBadge status={invoice.status} />
                 </TableCell>
                 <TableCell>
                   <span className="flex items-center gap-md @[800px]:gap-xl">
@@ -225,7 +206,7 @@ function InvoiceTable({ className }: { className?: string }) {
           onClick={() => setPage(page - 1)}
         />
         <PaginationContent>
-          {pageLinks(page).map((p, i) => (
+          {pageLinks(page, PAGES).map((p, i) => (
             <PaginationItem key={p ?? `gap-${i}`}>
               {p == null ? (
                 <PaginationEllipsis />
@@ -250,13 +231,6 @@ function InvoiceTable({ className }: { className?: string }) {
       </Pagination>
     </section>
   )
-}
-
-/** Bảy ô: ba số đầu, ba số cuối; ở giữa thì trang hiện tại nằm giữa hai dấu lược. null là dấu lược. */
-function pageLinks(page: number): (number | null)[] {
-  return page <= 3 || page >= PAGES - 2
-    ? [1, 2, 3, null, PAGES - 2, PAGES - 1, PAGES]
-    : [1, null, page - 1, page, page + 1, null, PAGES]
 }
 
 function initials(name: string) {

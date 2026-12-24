@@ -392,6 +392,11 @@ const LABELS_JA = {
       `${total}ステップ中${current}ステップ目`,
   },
   table: { table: "表" },
+  "table-cell-editor": {
+    edit: (column: string, row: string) =>
+      `${row && `${row}の`}${column || "セル"}を編集`,
+    empty: "空欄",
+  },
   tabs: {
     tabs: "タブ",
     scrollLeft: "左へスクロール",

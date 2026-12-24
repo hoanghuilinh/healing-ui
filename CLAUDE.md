@@ -110,8 +110,8 @@ pnpm test:a11y         # mọi file test trừ visual, shots (project "behavior"
 pnpm test:shots        # chụp 375px và 1280px, sáng và tối vào screenshots/ (CI tải lên artifact)
 pnpm test:visual       # so ảnh mọi trang component (phần Examples, bản sáng; 17 trang nền tảng so từng mục, thêm tối, hover, focus) và trang token với ảnh gốc (chỉ trên CI) + test cấu trúc viền; lệch thì CI đỏ
 pnpm test:visual:from-ci <PR> # đổi giao diện có chủ đích: lấy ảnh CI vừa chụp làm ảnh gốc, xem rồi commit
-pnpm figma:scan        # in đoạn quét Figma (description, Code syntax, link docs cũ) để dán vào MCP use_figma; phải ok: true (A9)
-pnpm figma:links       # kiểm link docs trong Figma (bản chụp docs/figma-doc-links.json): link hỏng thì CI dừng, link cũ còn redirect thì cảnh báo
+pnpm figma:scan        # in đoạn quét Figma (description, Code syntax, link, từ khoá) để dán vào MCP use_figma; phải ok: true (A9). pnpm figma:scan <tệp kết quả> ghi hai bản chụp docs/figma-doc-links.json, docs/figma-keywords.json
+pnpm figma:links       # kiểm link docs, block trong Figma (bản chụp docs/figma-doc-links.json), cả mục sau dấu #: link hỏng thì CI dừng, link cũ còn redirect thì cảnh báo
 pnpm mapping:build     # bảng mapping -> src/lib/generated/components.ts (sidebar, trang Components, search); CI dừng nếu lệch, nếu component có set Figma mà chưa có từ khoá (mục 16), từ khoá trùng tên, tên khác của component khác, hoặc lệch dòng "Từ khoá:" trong Figma (bản chụp docs/figma-keywords.json; lệch chờ đợt CS ghi ở pending thì chỉ cảnh báo)
 pnpm registry:build    # shadcn build -> public/r/*.json (pnpm build chạy sẵn); check:rules dừng nếu registry.json thiếu file
 pnpm registry:smoke    # sau build: cài mọi component @healing vào dự án Next trống rồi build (CI chạy)
@@ -176,7 +176,7 @@ Thêm: `pnpm lint`, `pnpm typecheck`, `pnpm tokens:contrast`, `pnpm test:a11y`, 
 
 Linh sửa Figma thường xuyên (biến, component, token). Đầu mỗi phiên có đụng token hoặc component:
 
-1. `pnpm -s figma:scan` rồi dán kết quả vào `use_figma` (quét Code syntax, description mã hoá lặp, link docs cũ): phải `ok: true`. Chạy lại ngay sau mỗi đợt sửa description. Lưu `links` của kết quả vào `docs/figma-doc-links.json` (CI kiểm bằng `pnpm figma:links`) và `keywords` vào mảng `sets` của `docs/figma-keywords.json` (CI kiểm bằng `pnpm mapping:build`; xoá khỏi `pending` mục đã sửa).
+1. `pnpm -s figma:scan` rồi dán kết quả vào `use_figma` (quét Code syntax, description mã hoá lặp, link, từ khoá): phải `ok: true`. Chạy lại ngay sau mỗi đợt sửa description. Lưu kết quả ra tệp rồi `pnpm figma:scan <tệp>` (ghi hai bản chụp, không chép tay), chạy `pnpm figma:links` và `pnpm mapping:build` (CI cũng chạy hai lệnh này; xoá khỏi `pending` mục từ khoá đã sửa).
 2. Xuất lại Variables thành `tokens/*.json` (`scripts/figma/README.md`), xem `git diff`: biến thêm, xoá, đổi tên, đổi giá trị. Đổi tên hoặc xoá biến đang dùng trong code thì báo Linh trước khi sửa code.
 3. So trang 📘 Components với `docs/figma-map.md`: component mới thêm dòng Planned; component đã Aligned, Stable mà đổi property thì đưa về bước 2 của A11 (đối chiếu Figma).
 4. Đọc Hộp thư Figma → Code ở trang 📘 Code sync (Linh ghi việc cần làm ngay).

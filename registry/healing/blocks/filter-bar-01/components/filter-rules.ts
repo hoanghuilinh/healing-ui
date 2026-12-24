@@ -47,28 +47,31 @@ export function countRules(rules: readonly FilterRule[]) {
   return rules.filter(isComplete).length
 }
 
-/** Dòng dữ liệu khớp mọi điều kiện đã điền đủ. */
+/** Dòng dữ liệu khớp mọi điều kiện đã điền đủ. Cột nhiều giá trị (các nhóm, các nhãn) khớp khi có một giá trị khớp. */
 export function matchesRules(
   row: Record<string, unknown>,
   rules: readonly FilterRule[]
 ) {
   return rules.filter(isComplete).every(({ field, operator, values }) => {
-    const actual = String(row[field as string])
+    const cell = [row[field as string]].flat().map(String)
     const value = values[0].trim()
     const amount = Number(value.replace(/,/g, ""))
+    const contains = (text: string) =>
+      text.toLowerCase().includes(value.toLowerCase())
+    const chosen = (text: string) => values.includes(text)
     switch (operator) {
       case "contains":
-        return actual.toLowerCase().includes(value.toLowerCase())
+        return cell.some(contains)
       case "excludes":
-        return !actual.toLowerCase().includes(value.toLowerCase())
+        return !cell.some(contains)
       case "at least":
-        return Number(actual) >= amount
+        return Number(cell[0]) >= amount
       case "at most":
-        return Number(actual) <= amount
+        return Number(cell[0]) <= amount
       case "is none of":
-        return !values.includes(actual)
+        return !cell.some(chosen)
       default:
-        return values.includes(actual)
+        return cell.some(chosen)
     }
   })
 }

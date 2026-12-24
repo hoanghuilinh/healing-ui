@@ -49,6 +49,9 @@ export function SearchToggle({
       onKeyDown={(event) => {
         if (event.key !== "Escape") return
         event.preventDefault()
+        // Esc chỉ thu ô tìm, không đóng hộp thoại đang chứa thanh lọc.
+        event.stopPropagation()
+        event.nativeEvent.stopImmediatePropagation()
         onValueChange("")
         setFocused(false)
         requestAnimationFrame(() => buttonRef.current?.focus())

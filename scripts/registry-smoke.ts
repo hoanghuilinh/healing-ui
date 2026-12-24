@@ -102,6 +102,10 @@ const SAMPLES: Record<string, { name: string; jsx: string }> = {
     name: "Table, TableBody, TableCell, TableHead, TableHeader, TableRow",
     jsx: '<Table aria-label="Mẫu"><TableHeader><TableRow><TableHead>Tên</TableHead></TableRow></TableHeader><TableBody><TableRow><TableCell>An</TableCell></TableRow></TableBody></Table>',
   },
+  "table-cell-editor": {
+    name: "TableCellInput, TableGrid",
+    jsx: '<TableGrid aria-label="Mẫu sửa"><tbody><tr><TableCellInput rowHeader value="" /></tr></tbody></TableGrid>',
+  },
   "command-menu": {
     name: "CommandMenu, CommandMenuInput",
     jsx: '<CommandMenu items={[]}><CommandMenuInput aria-label="Tìm lệnh" /></CommandMenu>',

@@ -493,6 +493,10 @@ export const COMPONENT_LABELS: Readonly<Record<string, readonly LabelRow[]>> = {
   "table": [
     ["table","Table","Bảng","表"],
   ],
+  "table-cell-editor": [
+    ["edit","{[column ? `Edit ${column}` : \"Edit cell\", row && `row ${row}`]\n      .filter(Boolean)\n      .join(\", \")}","{[column ? `Sửa ${column}` : \"Sửa ô\", row && `hàng ${row}`]\n        .filter(Boolean)\n        .join(\", \")}","{row}のセルを編集"],
+    ["empty","Empty","Trống","空欄"],
+  ],
   "tabs": [
     ["tabs","Tabs","Các tab","タブ"],
     ["scrollLeft","Scroll left","Cuộn sang trái","左へスクロール"],

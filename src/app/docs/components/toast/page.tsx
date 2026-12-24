@@ -19,7 +19,8 @@ const PROPS_TOAST = [
   ["action, secondaryAction", "{ label, onClick, href }; secondaryAction chỉ ở lg; bấm xong tự đóng", ""],
   ["closable", "hiện nút X", "true"],
   ["duration", "mili giây; mặc định 5000, có hành động thì không tự ẩn", "5000"],
-  ["id, onDismiss, onAutoClose", "như sonner; toast() trả về id, đóng bằng toast.dismiss(id)", ""],
+  ["id", "gọi lại cùng id thì thay toast đang hiện, đã đóng thì hiện toast mới; đóng bằng toast.dismiss(id), không truyền id là đóng hết", "tự sinh"],
+  ["onDismiss, onAutoClose", "như sonner: gọi khi người dùng đóng, khi tự ẩn", ""],
 ] as const
 const PROPS_VIEW = [
   ["mọi prop hình của hàm tương ứng", "title hoặc message, intent, variant, size, icon, action…", ""],
@@ -46,7 +47,8 @@ const PROPS_NOTIFICATION = [
 ] as const
 const PROPS_TOASTER = [
   ["position", "top-left · top-center · top-right · bottom-left · bottom-center · bottom-right", "bottom-right"],
-  ["gap, visibleToasts, offset, hotkey", "như sonner", "8, 3"],
+  ["gap, visibleToasts, hotkey", "như sonner", "8, 3, Alt+T"],
+  ["offset, mobileOffset", "cách mép màn hình như sonner; mặc định tính từ mép trên của vùng an toàn trên iPhone hoặc của thanh ở đáy (--toast-inset-bottom)", "24, 16"],
 ] as const
 
 const CODE = `import { toast, Toaster } from "@/components/ui/toast"
@@ -96,11 +98,12 @@ export default function ToastPage() {
       composition={COMPOSITION}
       accessibility={
         <>
-          <li>Toaster là vùng aria-live polite (sonner), không cướp focus; Alt+T đưa focus vào vùng thông báo.</li>
+          <li>Toaster là vùng aria-live polite (sonner), không cướp focus; Alt+T đưa focus vào vùng thông báo. Đóng toast bằng phím thì focus về đúng chỗ đang làm trước đó.</li>
           <li>intent error thêm role=&quot;alert&quot; để đọc ngay.</li>
           <li>Tự ẩn sau 5 giây, dừng khi rê chuột hoặc focus. Toast có hành động không tự ẩn (WCAG 2.2.1); hành động quan trọng phải có đường khác trong trang.</li>
           <li>Hành động là Link dạng nút; nút X là Close button tên &quot;Close notification&quot; (đổi bằng closeLabel).</li>
           <li>Màu không là tín hiệu duy nhất: mỗi intent có icon riêng và chữ nói rõ chuyện gì.</li>
+          <li>Trang có thanh cố định ở đáy (Tab bar, thanh chọn nhiều hàng): đặt biến CSS --toast-inset-bottom trên :root bằng chiều cao của thanh, toast sẽ nằm phía trên, không che nút.</li>
         </>
       }
       comparison={<ComparisonList current="toast" items={COMPARE} />}

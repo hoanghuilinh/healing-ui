@@ -391,6 +391,13 @@ const LABELS_VI = {
     step: (current: number, total: number) => `Bước ${current} trên ${total}`,
   },
   table: { table: "Bảng" },
+  "table-cell-editor": {
+    edit: (column: string, row: string) =>
+      [column ? `Sửa ${column}` : "Sửa ô", row && `hàng ${row}`]
+        .filter(Boolean)
+        .join(", "),
+    empty: "Trống",
+  },
   tabs: {
     tabs: "Các tab",
     scrollLeft: "Cuộn sang trái",
