@@ -144,6 +144,7 @@ const CHART_LABELS = {
   close: "Close",
   up: "Up",
   down: "Down",
+  volume: "Volume",
   // Tracker
   operational: "Operational",
   degraded: "Degraded",

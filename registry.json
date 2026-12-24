@@ -1419,11 +1419,12 @@
       "name": "message-scroller",
       "type": "registry:ui",
       "title": "Message scroller",
-      "description": "Khung cuộn hội thoại chat: mở ở tin mới nhất, đi theo câu trả lời đang stream, neo lượt mới gần đỉnh, nút về cuối, scrollToItem; tự dựng không thêm thư viện.",
+      "description": "Khung cuộn hội thoại chat: mở ở tin mới nhất hoặc ở một tin chỉ định, đi theo câu trả lời đang stream, neo lượt mới gần đỉnh, giữ chỗ khi tải tin cũ, nút về cuối, biết đang đọc tới lượt nào; tự dựng không thêm thư viện.",
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
         "@healing/labels",
+        "@healing/button",
         "@healing/icon-button"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/message-scroller",
@@ -1782,9 +1783,10 @@
       "name": "candlestick-chart",
       "type": "registry:ui",
       "title": "Candlestick chart",
-      "description": "Giá mở, cao, thấp, đóng theo phiên; nến tăng rỗng, nến giảm đặc.",
+      "description": "Giá mở, cao, thấp, đóng theo phiên; nến tăng rỗng, nến giảm đặc; thêm được hàng khối lượng giao dịch.",
       "dependencies": ["recharts"],
       "registryDependencies": [
+        "@healing/utils",
         "@healing/tokens",
         "@healing/cartesian-frame",
         "@healing/chart-base"

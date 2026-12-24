@@ -204,7 +204,7 @@ function ScatterChart({
                 : []
             }
             className={cn(
-              "h-[222px] w-full text-xs leading-4 text-quaternary [--bubble:0.7] @[480px]:h-[262px] @[480px]:[--bubble:1]",
+              "h-(--chart-height) w-full text-xs leading-4 text-quaternary [--bubble:0.7] [--chart-height:222px] @[480px]:[--bubble:1] @[480px]:[--chart-height:262px]",
               chartClassName
             )}
           >

@@ -113,8 +113,7 @@ function DonutChart({
         <div aria-hidden className="size-full">
           <ChartContainer
             config={config}
-            className="h-full @[480px]:h-full [&]:h-(--donut)"
-            style={{ "--donut": `${s.px}px` } as React.CSSProperties}
+            style={{ "--chart-height": `${s.px}px` } as React.CSSProperties}
             initialDimension={{ width: s.px, height: s.px }}
           >
             <RechartsPieChart

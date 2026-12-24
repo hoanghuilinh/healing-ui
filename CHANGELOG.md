@@ -63,9 +63,19 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
   - Bấm, chạm hoặc nhấn Space ở tay nắm để mở menu: dời từng bước, thu gọn, về cỡ ban đầu. Bấm đúp cũng về cỡ ban đầu.
   - Cỡ các vùng đúng ngay trong HTML của máy chủ, trước đây nhảy một cái lúc mở trang. Vùng thu gọn về 0 được ẩn hẳn, Tab không còn vào nút nằm bên trong.
   - Khi cập nhật, cần để ý: thẻ của vùng không còn thuộc tính `data-size`; đọc cỡ ở `aria-valuenow` của tay nắm hoặc bằng `onLayout`.
+- **Message scroller**: biết người đọc đang ở đâu, và không kéo họ khỏi chỗ đang đọc.
+  - `useMessageScrollerVisibility()` (mới) cho biết lượt đang đọc và các tin đang thấy, để làm mục lục câu hỏi hoặc đếm tin chưa đọc.
+  - `initialScroll` nhận thêm `last-anchor` (mở ở lượt hỏi đáp cuối) và `{ messageId }` (mở ở một tin). `scrollToItem` nhận `align` và trả về có tìm thấy tin hay không.
+  - `MessageScrollerButton` nhận chữ, ví dụ "3 new messages".
+  - Tải tin cũ hoặc ảnh ở tin phía trên hiện ra: tin đang đọc đứng yên, kể cả khi đang ở đầu hội thoại (trước đây bị đẩy đi) và khi trình duyệt không tự giữ chỗ (Safari trước bản 27).
+  - Kéo thanh cuộn, tìm trong trang hoặc bôi đen chữ lúc câu trả lời đang chạy thì khung không kéo về cuối nữa. Lăn chuột giữa lúc đang cuộn êm thì dừng ngay tại đó.
+  - Hội thoại hiện sẵn ở tin mới nhất ngay từ HTML của máy chủ, trước đây nhảy xuống sau khi trang chạy.
+  - Nút hoặc liên kết nằm sát mép một tin: vòng focus hiện đủ bốn cạnh, trước đây bị cắt.
 - **Message**: `MessageVideo` nhận `VideoPlayer`, tự bo góc và rộng theo khung.
 - **Tooltip**: `TooltipContent container` chọn nơi gắn tooltip, cần khi một phần trang đang ở toàn màn hình.
 - **Menu**: `MenuContent anchor` neo menu vào một chỗ khác nút mở nó.
+- **Candlestick chart**: `showVolume` thêm hàng khối lượng giao dịch dưới vùng giá, cùng trục X và tooltip. Số lấy từ `volume` của từng phiên, `volumeFormatter` đổi cách viết.
+- **Chart**, **Scatter chart** và mọi biểu đồ nhận `chartClassName`: một class chiều cao như `h-80` có tác dụng ở mọi bề rộng. Trước đây khung rộng từ 480 px vẫn cao 262.
 - **Slider**, **Slider field**, **Resizable**, **List** có thao tác vuốt, **Scroll area** đặt trong **Drawer**: kéo bằng ngón tay thì chỉ thanh trượt chạy. Trước đây cả ngăn kéo chạy theo và núm dừng giữa chừng.
 - **Blocks**: thêm `forgot-password-02` (Figma Forgot password page, sidebar-version): luồng quên mật khẩu 4 bước có cột tiến trình bên trái, chấm phân trang dưới form; cột, chấm và form luôn cùng một bước. Dưới 1024 px chỉ còn form và chấm.
 - **Color input** chỉ đọc: ô màu không còn là nút bấm mà không mở gì; chữ vẫn chọn và chép được.

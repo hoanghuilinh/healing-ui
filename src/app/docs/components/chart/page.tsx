@@ -21,7 +21,11 @@ const CONTAINER = [
     "",
   ],
   ["children", "một biểu đồ của Recharts, màu là var(--color-<khoá>)", ""],
-  ["className", "lớp của vùng vẽ, đổi chiều cao ở đây", "cao 262, hẹp 222"],
+  [
+    "className",
+    "lớp của vùng vẽ, đổi chiều cao ở đây, ví dụ h-80",
+    "cao 262, khung dưới 480 px cao 222",
+  ],
   ["initialDimension", "cỡ vẽ trước khi đo được khung (SSR)", "640 × 262"],
 ] as const
 

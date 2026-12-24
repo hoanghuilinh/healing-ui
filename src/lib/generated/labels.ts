@@ -132,6 +132,7 @@ export const COMPONENT_LABELS: Readonly<Record<string, readonly LabelRow[]>> = {
     ["close","Close","Đóng cửa","終値"],
     ["up","Up","Tăng","上昇"],
     ["down","Down","Giảm","下落"],
+    ["volume","Volume","Khối lượng","出来高"],
     ["operational","Operational","Hoạt động","正常"],
     ["degraded","Degraded","Chậm","低下"],
     ["outage","Outage","Gián đoạn","停止"],

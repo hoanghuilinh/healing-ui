@@ -40,7 +40,9 @@ type ChartContainerProps = React.ComponentProps<"div"> & {
   initialDimension?: { width: number; height: number }
 }
 
-/** Khung co giãn: cao theo className (mặc định 262, dưới 480 còn 222). Đặt var(--color-<khoá>) cho từng chuỗi. */
+/**
+ * Khung co giãn: cao 262, dưới 480 còn 222; đổi bằng một class chiều cao, ví dụ h-80. Đặt var(--color-<khoá>) cho từng chuỗi.
+ */
 function ChartContainer({
   config,
   className,
@@ -62,7 +64,8 @@ function ChartContainer({
         <div
           data-slot="chart-container"
           className={cn(
-            "h-[222px] w-full min-w-0 text-xs @[480px]:h-[262px]",
+            // Chiều cao mặc định nằm trong biến nên một class h-… của nơi dùng thay được ở mọi bề rộng.
+            "h-(--chart-height) w-full min-w-0 text-xs [--chart-height:222px] @[480px]:[--chart-height:262px]",
             "[&_.recharts-cartesian-grid_line]:stroke-(--color-border-secondary)",
             "[&_.recharts-polar-grid_:is(line,path,circle)]:stroke-(--color-border-secondary)",
             // Chữ trục và nhãn của Recharts có hai màu xám mặc định ghi thẳng vào style (102 và 128): chỉ thay hai màu đó,

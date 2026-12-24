@@ -2118,6 +2118,12 @@ export const DOC_SECTIONS: readonly DocSection[] = [
   {
     "page": "Candlestick chart",
     "href": "/docs/components/candlestick-chart",
+    "id": "volume",
+    "title": "Khối lượng giao dịch"
+  },
+  {
+    "page": "Candlestick chart",
+    "href": "/docs/components/candlestick-chart",
     "id": "marks",
     "title": "Giá mục tiêu và mốc"
   },
@@ -7412,6 +7418,18 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "href": "/docs/components/message-scroller",
     "id": "streaming",
     "title": "Stream câu trả lời"
+  },
+  {
+    "page": "Message scroller",
+    "href": "/docs/components/message-scroller",
+    "id": "questions",
+    "title": "Nhảy giữa các câu hỏi"
+  },
+  {
+    "page": "Message scroller",
+    "href": "/docs/components/message-scroller",
+    "id": "unread",
+    "title": "Tin chưa đọc và tin cũ hơn"
   },
   {
     "page": "Meter",

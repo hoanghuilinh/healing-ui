@@ -144,7 +144,11 @@ export const AXIS_ROWS: readonly Row[] = [
   ["showTooltip", "tooltip khi trỏ, chạm hoặc dùng phím mũi tên", "true"],
   ["xAxisLabel · yAxisLabel", "tên trục", ""],
   ["yAxisWidth", "bề rộng cột nhãn trục Y, tăng khi số dài", "56"],
-  ["chartClassName", "lớp của vùng vẽ, thường để đổi chiều cao", ""],
+  [
+    "chartClassName",
+    "lớp của vùng vẽ, thường để đổi chiều cao, ví dụ h-80",
+    "cao 262, khung dưới 480 px cao 222",
+  ],
 ]
 
 /** Biểu đồ nhiều chuỗi theo danh mục: Area, Line, Bar, Combo. */
