@@ -75,30 +75,32 @@ const WIDTH: Record<DrawerSize, string> = {
   lg: "w-(--width-xl)",
 }
 
+// Dời ngăn bằng transform, không dùng translate-* (Tailwind ghi vào thuộc tính translate): khi kéo, Base UI ghi transform thẳng
+// lên phần tử, hai thuộc tính cộng dồn thì ngăn đi nhanh gấp đôi ngón tay.
 const PLACE: Record<DrawerSide, { viewport: string; popup: string; hidden: string; swipe: string }> = {
   right: {
     viewport: "justify-end",
     popup: "h-full max-w-[calc(100vw-24px)]",
-    hidden: "data-starting-style:translate-x-[calc(100%+8px)] data-ending-style:translate-x-[calc(100%+8px)]",
-    swipe: "translate-x-[var(--drawer-swipe-movement-x,0px)]",
+    hidden: "data-starting-style:[transform:translateX(calc(100%+8px))] data-ending-style:[transform:translateX(calc(100%+8px))]",
+    swipe: "[transform:translateX(var(--drawer-swipe-movement-x,0px))]",
   },
   left: {
     viewport: "justify-start",
     popup: "h-full max-w-[calc(100vw-24px)]",
-    hidden: "data-starting-style:-translate-x-[calc(100%+8px)] data-ending-style:-translate-x-[calc(100%+8px)]",
-    swipe: "translate-x-[var(--drawer-swipe-movement-x,0px)]",
+    hidden: "data-starting-style:[transform:translateX(calc(-100%-8px))] data-ending-style:[transform:translateX(calc(-100%-8px))]",
+    swipe: "[transform:translateX(var(--drawer-swipe-movement-x,0px))]",
   },
   bottom: {
     viewport: "items-end",
     popup: "max-h-[calc(100dvh-24px)] w-full",
-    hidden: "data-starting-style:translate-y-[calc(100%+8px)] data-ending-style:translate-y-[calc(100%+8px)]",
-    swipe: "translate-y-[var(--drawer-swipe-movement-y,0px)]",
+    hidden: "data-starting-style:[transform:translateY(calc(100%+8px))] data-ending-style:[transform:translateY(calc(100%+8px))]",
+    swipe: "[transform:translateY(var(--drawer-swipe-movement-y,0px))]",
   },
   top: {
     viewport: "items-start",
     popup: "max-h-[calc(100dvh-24px-var(--drawer-lift))] w-full",
-    hidden: "data-starting-style:-translate-y-[calc(100%+8px)] data-ending-style:-translate-y-[calc(100%+8px)]",
-    swipe: "translate-y-[var(--drawer-swipe-movement-y,0px)]",
+    hidden: "data-starting-style:[transform:translateY(calc(-100%-8px))] data-ending-style:[transform:translateY(calc(-100%-8px))]",
+    swipe: "[transform:translateY(var(--drawer-swipe-movement-y,0px))]",
   },
 }
 
@@ -363,7 +365,8 @@ function DrawerBody({ className, ...props }: DrawerPrimitive.Content.Props) {
   const panel = React.useContext(PanelContext)
   const sheet = React.useContext(TypeContext) === "sheet"
   const cls = cn(
-    "flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain",
+    // Thân cuộn được nên phần tử bên trong không co lại khi thiếu chỗ (ô nhập, nút lùn đi trên màn thấp).
+    "flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain *:shrink-0",
     // Sheet (Figma slot content): lề ngang 16, dọc 8, khe 12.
     sheet ? "gap-xl px-2xl py-md" : "gap-4xl p-2xl tablet:p-4xl",
     className

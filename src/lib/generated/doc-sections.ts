@@ -2028,6 +2028,12 @@ export const DOC_SECTIONS: readonly DocSection[] = [
   {
     "page": "Calendar",
     "href": "/docs/components/calendar",
+    "id": "multiple",
+    "title": "Nhiều ngày"
+  },
+  {
+    "page": "Calendar",
+    "href": "/docs/components/calendar",
     "id": "range",
     "title": "Khoảng ngày, hai tháng"
   },

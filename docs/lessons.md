@@ -354,3 +354,8 @@ Kinh nghiệm rút ra khi làm Healing UI (Figma sang code), để phiên sau kh
 - **Bấm nhãn gửi thêm một click sang ô, kèm toạ độ của nhãn.** Ô mở menu khi bấm thì so toạ độ với khung để không mở nhầm.
 - **`new Date(26, 0, 1)` là năm 1926**: đọc năm từ chữ gõ xong thì so lại `getFullYear()`.
 - **Phá code để thử test, chỗ nào vẫn xanh thì xem lại test trước.** Kiểm "Dialog còn mở" ngay sau phím Esc luôn đúng, vì Dialog chưa kịp đóng.
+- **Tailwind 4: class `translate-x-*` ghi thuộc tính `translate`, không ghi `transform`.** Thư viện ghi `transform` thẳng lên phần tử thì hai cái cộng dồn: ngăn kéo từng chạy nhanh gấp đôi ngón tay. Phần tử do thư viện kéo thì viết `[transform:translateX(…)]`.
+- **Kéo, vuốt phải thử bằng sự kiện chạm thật và so quãng đường** (CDP `Input.dispatchTouchEvent`): bấm chuột, ảnh tĩnh đều không thấy lỗi trên.
+- **Cột flex cuộn được vẫn ép lùn phần tử con** khi màn thấp, thay vì cuộn. Thân cuộn cần `*:shrink-0`. Soát ngăn kéo ở màn thấp (320 × 568), không chỉ màn cao.
+- **Danh sách tháng dài trên iPhone: vẽ sẵn chiều cao của cả danh sách**, chỉ dựng vài tháng quanh chỗ đang xem. Nối thêm rồi sửa `scrollTop` làm hỏng đà cuộn.
+- **`Date` có giờ thì phép trừ ngày sai** (và sai thêm ở ngày đổi giờ mùa hè): đếm ngày bằng `Date.UTC(năm, tháng, ngày)`.

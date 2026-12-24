@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 
 import {
   CalendarEventsDemo,
+  CalendarMultipleDemo,
   CalendarRangeDemo,
   CalendarSingleDemo,
   CalendarSmallDemo,
@@ -17,14 +18,31 @@ import { CALENDAR_SHADCN_MAP } from "@/lib/shadcn-map"
 export const metadata: Metadata = { title: "Calendar" }
 
 const PROPS = [
-  ["mode", "single (một ngày) · range (khoảng ngày)", "single"],
-  ["selected, onSelect", "ngày đã chọn (Date) hoặc khoảng { from, to }", ""],
+  [
+    "mode",
+    "single (một ngày) · multiple (nhiều ngày rời) · range (khoảng ngày)",
+    "single",
+  ],
+  [
+    "selected, onSelect",
+    "ngày đã chọn: Date, Date[] xếp theo ngày (multiple) hoặc { from, to } (range)",
+    "",
+  ],
+  [
+    "max",
+    "multiple: số ngày chọn được nhiều nhất; đủ rồi thì các ngày khác khoá tới khi bỏ bớt một ngày",
+    "không giới hạn",
+  ],
   [
     "month, defaultMonth, onMonthChange",
     "tháng đang hiện (điều khiển hoặc không)",
     "tháng của ngày chọn, hoặc hôm nay",
   ],
-  ["numberOfMonths", "1 · 2: số tháng đứng cạnh nhau", "1"],
+  [
+    "numberOfMonths",
+    "số tháng đứng cạnh nhau; xếp dọc trong khung cuộn thì thêm header static và className flex-col",
+    "1",
+  ],
   ["size", "md: ô 40, rộng 280 · sm: ô 32, rộng 224", "md"],
   ["disabled", "hàm (date) => boolean: ngày không chọn được", ""],
   ["hasEvent", "hàm (date) => boolean: ngày có chấm sự kiện", ""],
@@ -33,6 +51,11 @@ const PROPS = [
     "interactive: nút tháng và ô chọn tháng, năm · static: chỉ tên tháng",
     "interactive",
   ],
+  [
+    "onPeriodClick",
+    'hàm (period: "month" | "year"): bấm tháng hoặc năm trên đầu lịch thì mở bộ chọn của bạn (Wheel picker trên điện thoại) thay danh sách có sẵn',
+    "",
+  ],
   ["weekStartsOn", "1 Thứ hai · 0 Chủ nhật", "1"],
   [
     "locale",
@@ -40,7 +63,11 @@ const PROPS = [
     "theo LabelsProvider, rồi en-US",
   ],
   ["today", "ngày coi là hôm nay (demo, test)", "ngày máy"],
-  ["fromYear, toYear", "khoảng năm của ô chọn năm", "hôm nay -100, +10"],
+  [
+    "fromYear, toYear",
+    "khoảng năm xem và chọn được; tới hai đầu thì nút Previous month, Next month khoá",
+    "hôm nay -100, +10",
+  ],
 ] as const
 
 const CODE = `import { Calendar } from "@/components/ui/calendar"
@@ -57,7 +84,7 @@ const COMPOSITION = `Calendar (mode, size, numberOfMonths)
 const COMPARE: readonly ComparisonItem[] = [
   [
     "calendar",
-    "lưới chọn ngày luôn hiện trên trang hoặc trong một khung đã mở (panel, menu).",
+    "lưới chọn ngày luôn hiện trên trang hoặc trong một khung đã mở (panel, menu). Chọn nhiều ngày rời trong khung nổi: đặt Calendar vào Popover.",
   ],
   [
     "date-picker",
@@ -77,10 +104,10 @@ export default function CalendarPage() {
       figmaNodeId="19019:23156"
       description={
         <p>
-          Lưới chọn ngày theo tháng: một ngày hoặc một khoảng ngày, một hoặc hai
-          tháng cạnh nhau. Đầu lịch có nút tháng trước, tháng sau và ô chọn
-          tháng, năm. Đây là phần lõi của Date picker; tự dựng, không thêm thư
-          viện lịch.
+          Lưới chọn ngày theo tháng: một ngày, nhiều ngày rời hoặc một khoảng
+          ngày; một, hai hay nhiều tháng. Đầu lịch có nút tháng trước, tháng sau
+          và ô chọn tháng, năm. Đây là phần lõi của Date picker; tự dựng, không
+          thêm thư viện lịch.
         </p>
       }
       usage={CODE}
@@ -99,8 +126,13 @@ export default function CalendarPage() {
           </li>
           <li>
             Mỗi nút ngày có tên đầy đủ (Thursday, October 8, 2026); ngày chọn và
-            ngày trong khoảng có aria-selected, hôm nay có
+            ngày trong khoảng đọc thêm selected, ô có aria-selected; hôm nay có
             aria-current=&quot;date&quot;, ngày khoá có aria-disabled.
+          </li>
+          <li>
+            Chọn nhiều ngày hoặc khoảng ngày thì lưới có aria-multiselectable.
+            Nút tháng khoá ở đầu, cuối khoảng năm vẫn giữ focus, bàn phím không
+            bị đẩy về đầu trang.
           </li>
           <li>
             Ngày chọn có nền brand, hôm nay có viền brand: không chỉ khác màu
@@ -118,6 +150,14 @@ export default function CalendarPage() {
             note="Ngày mẫu như Figma: tháng 10/2026, chọn 8, hôm nay 30."
           >
             <CalendarSingleDemo />
+          </Section>
+          <Section
+            level={3}
+            id="multiple"
+            title="Nhiều ngày"
+            note="mode multiple: bấm lại ngày đang chọn để bỏ. max 5: đủ 5 ngày thì các ngày khác khoá."
+          >
+            <CalendarMultipleDemo />
           </Section>
           <Section
             level={3}
@@ -158,14 +198,22 @@ export default function CalendarPage() {
             disabled là hàm thay matcher; tuần mặc định bắt đầu Thứ hai như
             Figma; đầu lịch luôn có ô chọn tháng, năm.
           </li>
-          <li>Chưa có mode multiple.</li>
+          <li>
+            mode multiple, đủ max: khoá các ngày còn lại (react-day-picker bỏ
+            hết ngày đã chọn, chỉ giữ ngày vừa bấm).
+          </li>
         </>
       }
       figmaDiff={
         <>
           <li>
             Figma desktop mở lưới tháng, năm (.Date picker period grid) từ Month
-            year selector; code mở listbox (Select) như dòng A11y của Figma.
+            year selector; code mở listbox (Select) như dòng A11y của Figma,
+            hoặc bộ chọn của bạn qua onPeriodClick.
+          </li>
+          <li>
+            Figma chưa vẽ chọn nhiều ngày rời: code dùng hình ngày chọn của
+            single cho từng ngày.
           </li>
           <li>
             showActiveDot (chấm sự kiện, bật tay từng ô) là hasEvent: hàm trả

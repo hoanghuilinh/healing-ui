@@ -14,8 +14,23 @@ Claude tự duyệt theo A13 (21/12/2026). Nguồn: Figma Date picker dropdown 1
 | (không có) | size xs · sm · md | `size` mặc định xs như Figma | |
 | (không có) | Date input sm trong chân | Input sm, MM/DD/YYYY | Date input theo đoạn sau |
 | PopoverContent align start | menu căn mép phải nút | `align="end"` | |
-| (không có) | modal 1547:269867 · sheet 19029:15585 | `presentation` dropdown · modal · sheet | Cùng nội dung, khung Popover, hộp thoại (nền mờ), Bottom sheet. Sheet range: một tháng có nút chuyển thay vì nhiều tháng cuộn dọc; chưa có month-year (Wheel picker) |
+| (không có) | modal 1547:269867 · sheet 19029:15585 | `presentation` dropdown · modal · sheet | Khung Popover, hộp thoại (nền mờ), Bottom sheet |
+| (không có) | sheet type single, month-year | `presentation="sheet"` | month-year là bước Select month của sheet single (bấm tháng hoặc năm trên đầu lịch), không phải mode riêng |
+| (không có) | sheet type range (cao 720, tháng xếp dọc, chân tóm tắt hai dòng) | `mode="range" presentation="sheet"` | Cuộn được cả khoảng năm; `presets` là hàng Chip trên lịch (Figma chưa vẽ), chỉ hiện khi truyền |
+| `startMonth` · `endMonth` | | `fromYear` · `toYear` | Cũng là khoảng cuộn của sheet |
+| (không có) | | `name` · `startName` · `endName` | Gửi form ngày dạng ISO, như Date input |
 
 ## Lên Stable (22/12/2026)
 
 So ảnh single, dual-dates, available-times ở desktop và mobile: khớp cỡ 328, 808, 528. Bổ sung `times`, `hasEvent`.
+
+## Sheet như Figma, gửi form (24/12/2026)
+
+Claude tự duyệt theo A13. Đo trên Figma: single 506 + 34 vùng an toàn, month-year 346 + 34, range 720 (đã gồm vùng an toàn); tháng 280 × 344 cách 20; chân 77, nút lg.
+
+- Range vẽ 7 tháng quanh chỗ đang xem, phần còn lại là khoảng trống đúng chiều cao. Không nối thêm tháng rồi sửa vị trí cuộn: iPhone đang trôi theo đà sẽ khựng lại. Đo từng khung hình khi hất tay: không trống, không giật lùi.
+- Chân range: dòng trên là khoảng ngày, dòng dưới là số ngày; mới có ngày đầu thì nhắc "Select end date". Khoảng không nằm trong năm nay thì ghi cả năm. Apply cần ít nhất ngày đầu.
+- Bước Select month: focus vào đúng cột vừa bấm (tháng hoặc năm), Cancel, Apply đưa focus về nút đó; chiều cao ngăn đổi êm 300 ms, giảm chuyển động thì đổi ngay. Tiếng Nhật, Trung, Hàn: năm đứng trước.
+- Ngày bị khoá (`isDateDisabled`, ngoài khoảng năm) gõ tay hay bấm Today cũng không Apply được; ngày có sẵn trong giá trị thì giữ được.
+- Đặt `value` về `undefined` thì nút mở trống theo (trước đây còn ngày cũ).
+- Số ngày tính theo lịch, không theo giờ: khoảng có giờ, hay đi qua ngày đổi giờ mùa hè, vẫn đúng.

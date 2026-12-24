@@ -4,11 +4,13 @@ Claude tự duyệt theo A13 (21/12/2026). Nguồn: Figma .Date picker calendar 
 
 | shadcn | Figma | Code | Ghi chú |
 |---|---|---|---|
-| `mode="single"` · `"range"` · `"multiple"` | ngày chọn, hai đầu khoảng (type selected), ngày trong khoảng (type active, connector) | `mode` single (mặc định), range | Chưa làm multiple (Figma chưa có hình) |
-| `selected`, `onSelect` | | Giống; range là `{ from, to }` | Bấm lần hai trước ngày đầu thì đảo |
+| `mode="single"` · `"multiple"` · `"range"` | ngày chọn, hai đầu khoảng (type selected), ngày trong khoảng (type active, connector) | `mode` single (mặc định), multiple, range | Figma chưa vẽ multiple: mỗi ngày dùng hình ngày chọn của single |
+| `selected`, `onSelect` | | Giống; multiple là `Date[]` xếp theo ngày, range là `{ from, to }` | Range: bấm lần hai trước ngày đầu thì đảo |
+| `max` | | `max` (chỉ multiple) | Đủ thì khoá ngày khác; react-day-picker bỏ hết lựa chọn cũ, dễ mất công chọn |
 | `month`, `defaultMonth`, `onMonthChange` | header interactive | Giống | |
-| `numberOfMonths` | dual-dates: hai lịch cạnh nhau, lịch trái không có nút tới, lịch phải không có nút lùi | `numberOfMonths` 1 · 2 | Chỗ nút ẩn giữ trống để tiêu đề căn giữa |
-| `captionLayout="dropdown"` | Month year selector (hai nút, mở lưới hoặc listbox) | Luôn có: hai Select (listbox) tháng, năm | Figma desktop mở lưới tháng, năm (.Date picker period grid); code dùng listbox như dòng A11y của Figma |
+| `numberOfMonths` | dual-dates: hai lịch cạnh nhau, lịch trái không có nút tới, lịch phải không có nút lùi; sheet range: các tháng xếp dọc | `numberOfMonths`, số bất kỳ | Chỗ nút ẩn giữ trống để tiêu đề căn giữa. Xếp dọc: `header="static"`, `className="flex-col gap-3xl"` |
+| `captionLayout="dropdown"` | Month year selector (hai nút, mở lưới hoặc listbox) | Luôn có: hai Select (listbox) tháng, năm; `onPeriodClick` thì là nút, nơi dùng mở bộ chọn của mình | Figma desktop mở lưới tháng, năm (.Date picker period grid); code dùng listbox như dòng A11y của Figma |
+| `startMonth` · `endMonth` | | `fromYear` · `toYear` | Giới hạn thật: nút tháng khoá ở hai đầu (vẫn giữ focus), phím không đi quá |
 | `disabled` (matcher) | state disabled (chữ mờ) | `disabled: (date) => boolean` | aria-disabled, vẫn nhận focus để đi bằng phím |
 | `weekStartsOn` | Mo đầu tuần | `weekStartsOn` mặc định 1 (Thứ hai) | shadcn mặc định Chủ nhật |
 | `showOutsideDays` | ngày tháng khác hiện mờ 50% (state disabled) | Luôn hiện, mờ, không bấm được | |
@@ -23,3 +25,13 @@ Claude tự duyệt theo A13 (21/12/2026). Nguồn: Figma .Date picker calendar 
 ## Lên Stable (22/12/2026)
 
 So ảnh 4 biến thể .Date picker calendar: khớp. Bổ sung hai phần trước đây thiếu: chấm sự kiện (`hasEvent`), `header="static"`.
+
+## Nhiều ngày, nhiều tháng, khoảng năm (24/12/2026)
+
+Claude tự duyệt theo A13.
+
+- `mode="multiple"`: bấm lại ngày đang chọn để bỏ; `onSelect` trả danh sách đã xếp. Không làm "Date picker nhiều ngày" hay `mode="month"`: cần trong khung nổi thì đặt Calendar vào Popover, chưa có màn hình nào của Figma dùng.
+- Tên đọc của ngày chọn, ngày trong khoảng thêm ", selected": focus nằm trên nút, còn `aria-selected` nằm trên ô, không phải trình đọc nào cũng đọc.
+- `fromYear`, `toYear` trước đây chỉ thu danh sách năm, nút tháng và phím vẫn đi ra ngoài: nay là giới hạn thật. Tháng đang hiện nằm ngoài khoảng (giá trị cũ) thì khoảng nới tới năm đó, lịch không trống.
+- Từ ba tháng tĩnh trở lên coi là danh sách cuộn: mỗi tháng giữ nguyên phần tử khi nơi dùng đổi `month` (focus không mất), không đọc tên tháng mỗi lần cuộn.
+- Giá trị kèm giờ không làm lệch dải khoảng ngày: mọi phép so chỉ theo ngày.

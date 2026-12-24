@@ -1763,7 +1763,16 @@ export const CALENDAR_SHADCN_MAP: readonly ShadcnMapRow[] = [
     "disabled={(d) => d < today}",
     "Hàm thay matcher của react-day-picker",
   ],
-  ['mode="multiple"', "(chưa có)", "Figma chưa có hình chọn nhiều ngày rời"],
+  [
+    '<Calendar mode="multiple" max={5} />',
+    '<Calendar mode="multiple" max={5} />',
+    "Đủ max thì khoá các ngày khác, không bỏ ngày đã chọn",
+  ],
+  [
+    "startMonth · endMonth",
+    "fromYear · toYear",
+    "Khoảng năm xem và chọn được",
+  ],
   ["(không có)", 'size="sm"', "Ô 32 cho lịch nhỏ trong panel (Figma size sm)"],
   ["(không có)", "hasEvent · header", "Chấm sự kiện, header tĩnh"],
 ]
@@ -1777,7 +1786,7 @@ export const DATE_PICKER_SHADCN_MAP: readonly ShadcnMapRow[] = [
   [
     '<Calendar mode="range" numberOfMonths={2} />',
     '<DatePicker mode="range" />',
-    "Hai tháng trên desktop, một tháng dưới 768",
+    "Hai tháng trên desktop, một tháng dưới 1024",
   ],
   [
     "onSelect (đổi ngay)",
@@ -1786,6 +1795,12 @@ export const DATE_PICKER_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ],
   ["(không có)", "presets", "Cột khoảng định sẵn như Figma"],
   ["(không có)", "times", "Chọn thêm giờ còn trống (Figma available-times)"],
+  [
+    "Drawer + Calendar tự ghép",
+    'presentation="sheet"',
+    "Bottom sheet: bước Select month, range cuộn nhiều tháng",
+  ],
+  ["(không có)", "name · startName · endName", "Gửi form ngày dạng ISO"],
 ]
 
 export const DATE_INPUT_SHADCN_MAP: readonly ShadcnMapRow[] = [

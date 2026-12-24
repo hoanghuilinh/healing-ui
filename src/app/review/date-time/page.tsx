@@ -10,6 +10,7 @@ import { LABELS_VI } from "@/registry/healing/lib/labels-vi"
 import { Button } from "@/registry/healing/ui/button"
 import type { DateRange } from "@/registry/healing/ui/calendar"
 import { DateInput } from "@/registry/healing/ui/date-input"
+import { DatePicker } from "@/registry/healing/ui/date-picker"
 import {
   Dialog,
   DialogBody,
@@ -25,8 +26,8 @@ import {
 } from "@/registry/healing/ui/input-group"
 import { TimePicker } from "@/registry/healing/ui/time-picker"
 
-// Trang thử của tests/date-input.spec.ts và tests/time-picker.spec.ts: ô ngày, ô giờ trong form, trong Dialog, khi nơi dùng đổi
-// giá trị, và ở tiếng Việt, tiếng Nhật.
+// Trang thử của tests/date-input.spec.ts, tests/time-picker.spec.ts và tests/date-picker.spec.ts: ô ngày, ô giờ, nút chọn ngày
+// trong form, trong Dialog, khi nơi dùng đổi giá trị, và ở tiếng Việt, tiếng Nhật.
 
 function Case({ name, children }: React.PropsWithChildren<{ name: string }>) {
   return (
@@ -189,6 +190,76 @@ function InDialog() {
   )
 }
 
+const TODAY = new Date(2026, 9, 30)
+const weekend = (d: Date) => d.getDay() === 0 || d.getDay() === 6
+
+function PickerForm() {
+  const [sent, setSent] = React.useState("")
+  return (
+    <form
+      className="flex flex-wrap items-center gap-xl"
+      onSubmit={(e) => {
+        e.preventDefault()
+        setSent(entries(e.currentTarget))
+      }}
+    >
+      <DatePicker
+        name="due"
+        today={TODAY}
+        defaultValue={new Date(2026, 9, 8)}
+        isDateDisabled={weekend}
+        fromYear={2026}
+        toYear={2027}
+      />
+      <DatePicker
+        name="call"
+        today={TODAY}
+        times={["09:00", "10:30"]}
+        defaultValue={new Date(2026, 9, 8, 10, 30)}
+      />
+      <DatePicker
+        mode="range"
+        startName="check-in"
+        endName="check-out"
+        today={TODAY}
+        isDateDisabled={weekend}
+        defaultValue={{
+          from: new Date(2026, 9, 3, 15),
+          to: new Date(2026, 9, 14, 11),
+        }}
+      />
+      <DatePicker name="off" today={TODAY} defaultValue={TODAY} disabled />
+      <Button type="submit">Send</Button>
+      <output>{sent}</output>
+    </form>
+  )
+}
+
+function ControlledPickers() {
+  const [day, setDay] = React.useState<Date>()
+  const [stay, setStay] = React.useState<DateRange>()
+  return (
+    <div className="flex flex-wrap gap-xl">
+      <DatePicker today={TODAY} value={day} onValueChange={setDay} />
+      <DatePicker
+        mode="range"
+        today={TODAY}
+        value={stay}
+        onValueChange={setStay}
+      />
+      <Button
+        hierarchy="secondary"
+        onClick={() => {
+          setDay(undefined)
+          setStay(undefined)
+        }}
+      >
+        Clear dates
+      </Button>
+    </div>
+  )
+}
+
 export default function Page() {
   return (
     <main className="mx-auto flex max-w-144 flex-col gap-4xl p-4xl">
@@ -205,16 +276,72 @@ export default function Page() {
       <Case name="Dialog">
         <InDialog />
       </Case>
+      <Case name="Date picker form">
+        <PickerForm />
+      </Case>
+      <Case name="Date picker controlled">
+        <ControlledPickers />
+      </Case>
+      <Case name="Date picker sheet">
+        <div className="flex flex-wrap gap-xl">
+          <DatePicker
+            presentation="sheet"
+            today={TODAY}
+            placeholder="Date and time"
+            times={["09:00", "10:30"]}
+            fromYear={2025}
+            toYear={2027}
+          />
+          <DatePicker
+            presentation="sheet"
+            mode="range"
+            today={TODAY}
+            isDateDisabled={weekend}
+            hasEvent={(d) => d.getDate() === 1}
+            fromYear={2026}
+            toYear={2026}
+            placeholder="One year"
+          />
+          <DatePicker
+            presentation="sheet"
+            mode="range"
+            presets
+            today={TODAY}
+            defaultValue={{
+              from: new Date(2025, 0, 1),
+              to: new Date(2025, 11, 31, 23),
+            }}
+          />
+        </div>
+      </Case>
       <Case name="Vietnamese">
         <LabelsProvider locale="vi-VN" labels={LABELS_VI}>
           <TimePicker aria-label="Giờ hẹn" />
           <DateInput aria-label="Ngày hẹn" showTime />
+          <div className="flex flex-wrap gap-xl">
+            <DatePicker presentation="sheet" today={TODAY} />
+            <DatePicker
+              presentation="sheet"
+              mode="range"
+              presets
+              today={TODAY}
+            />
+          </div>
         </LabelsProvider>
       </Case>
       <Case name="Japanese">
         <LabelsProvider locale="ja-JP" labels={LABELS_JA}>
           <TimePicker aria-label="予約時刻" format="12h" />
           <DateInput aria-label="予約日" showTime />
+          <div className="flex flex-wrap gap-xl">
+            <DatePicker presentation="sheet" today={TODAY} />
+            <DatePicker
+              presentation="sheet"
+              mode="range"
+              presets
+              today={TODAY}
+            />
+          </div>
         </LabelsProvider>
       </Case>
     </main>

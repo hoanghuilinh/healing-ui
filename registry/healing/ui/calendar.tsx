@@ -31,6 +31,8 @@ const LABELS = {
   year: "Year",
   /** Tên đọc của ngày có sự kiện. */
   withEvents: (date: string) => `${date}, has events`,
+  /** Tên đọc của ngày đang chọn (focus nằm trên nút trong ô nên aria-selected của ô không phải lúc nào cũng được đọc). */
+  selected: (date: string) => `${date}, selected`,
 }
 
 type DateRange = { from?: Date; to?: Date }
@@ -45,8 +47,11 @@ type CalendarBaseProps = Omit<
   month?: Date
   defaultMonth?: Date
   onMonthChange?: (month: Date) => void
-  /** Số tháng đứng cạnh nhau (khoảng ngày trên desktop thường là 2). */
-  numberOfMonths?: 1 | 2
+  /**
+   * Số tháng: 1 (mặc định), 2 đứng cạnh nhau (khoảng ngày trên desktop), hoặc nhiều hơn. Xếp dọc trong khung cuộn:
+   * header="static" và className="flex-col gap-3xl".
+   */
+  numberOfMonths?: number
   /** Ngày không chọn được. */
   disabled?: (date: Date) => boolean
   /** Ngày đầu tuần: 1 Thứ hai (mặc định, như Figma) · 0 Chủ nhật. */
@@ -55,11 +60,16 @@ type CalendarBaseProps = Omit<
   hasEvent?: (date: Date) => boolean
   /** interactive (mặc định): nút tháng trước, tháng sau và ô chọn tháng, năm · static: chỉ tên tháng (nơi khác điều khiển tháng). */
   header?: "interactive" | "static"
+  /**
+   * Bấm nút tháng hoặc năm trên đầu lịch: mở bộ chọn của bạn (ví dụ Wheel picker trên điện thoại) thay cho danh sách
+   * có sẵn.
+   */
+  onPeriodClick?: (period: "month" | "year") => void
   /** Hôm nay (để demo, test); mặc định ngày máy. */
   today?: Date
   /** Ngôn ngữ tên tháng, thứ (Intl); mặc định theo LabelsProvider, rồi en-US. */
   locale?: string
-  /** Khoảng năm của ô chọn năm; mặc định hôm nay trừ 100 tới cộng 10. */
+  /** Khoảng năm xem và chọn được; mặc định hôm nay trừ 100 tới cộng 10. */
   fromYear?: number
   toYear?: number
 }
@@ -68,15 +78,27 @@ type CalendarSingleProps = CalendarBaseProps & {
   mode?: "single"
   selected?: Date
   onSelect?: (date: Date) => void
+  max?: never
+}
+
+type CalendarMultipleProps = CalendarBaseProps & {
+  mode: "multiple"
+  selected?: Date[]
+  /** Danh sách mới, xếp theo ngày; bấm ngày đang chọn là bỏ ngày đó. */
+  onSelect?: (dates: Date[]) => void
+  /** Số ngày chọn được nhiều nhất. Đủ rồi thì các ngày khác khoá, bỏ bớt một ngày để chọn ngày khác. */
+  max?: number
 }
 
 type CalendarRangeProps = CalendarBaseProps & {
   mode: "range"
   selected?: DateRange
   onSelect?: (range: DateRange) => void
+  max?: never
 }
 
-type CalendarProps = CalendarSingleProps | CalendarRangeProps
+type CalendarProps =
+  CalendarSingleProps | CalendarMultipleProps | CalendarRangeProps
 
 function startOfDay(d: Date) {
   return new Date(d.getFullYear(), d.getMonth(), d.getDate())
@@ -149,19 +171,49 @@ const SELECTED = [
 ]
 
 function PeriodSelect({
+  period,
   size,
   label,
   value,
   options,
   onChange,
+  onClick,
 }: {
+  period: "month" | "year"
   size: "sm" | "md"
   label: string
   value: number
   options: { value: number; label: string }[]
   onChange: (value: number) => void
+  /** Có hàm: chỉ là nút, nơi dùng mở bộ chọn của mình. */
+  onClick?: (period: "month" | "year") => void
 }) {
   const current = options.find((o) => o.value === value)?.label ?? ""
+  const button = {
+    "data-slot": "calendar-period",
+    "data-period": period,
+    "aria-label": `${label}: ${current}`,
+    className: cn(
+      "group/period inline-flex h-8 min-w-0 cursor-pointer items-center gap-xs rounded-(--button-radius-sm) py-sm text-sm font-semibold text-secondary outline-none select-none",
+      // Lịch 224 px: "September 2026" không vừa với đệm 8 của Figma, nên đệm 6.
+      size === "md" ? "px-md" : "px-sm",
+      "transition-colors duration-100 hover:bg-primary-hover focus-visible:shadow-focus-ring data-popup-open:bg-primary-hover motion-reduce:transition-none"
+    ),
+  }
+  const chevron = (
+    <ChevronDownIcon
+      aria-hidden="true"
+      className="size-3.5 shrink-0 text-fg-quaternary transition-transform duration-100 group-data-popup-open/period:rotate-180 motion-reduce:transition-none"
+    />
+  )
+  if (onClick) {
+    return (
+      <button type="button" onClick={() => onClick(period)} {...button}>
+        <span className="truncate">{current}</span>
+        {chevron}
+      </button>
+    )
+  }
   return (
     <Select
       size="sm"
@@ -171,23 +223,11 @@ function PeriodSelect({
         if (v !== null && v !== undefined) onChange(Number(v))
       }}
     >
-      <SelectPrimitive.Trigger
-        data-slot="calendar-period"
-        aria-label={`${label}: ${current}`}
-        className={cn(
-          "group/period inline-flex h-8 min-w-0 cursor-pointer items-center gap-xs rounded-(--button-radius-sm) py-sm text-sm font-semibold text-secondary outline-none select-none",
-          // Lịch 224 px: "September 2026" không vừa với đệm 8 của Figma, nên đệm 6.
-          size === "md" ? "px-md" : "px-sm",
-          "transition-colors duration-100 hover:bg-primary-hover focus-visible:shadow-focus-ring data-popup-open:bg-primary-hover motion-reduce:transition-none"
-        )}
-      >
+      <SelectPrimitive.Trigger {...button}>
         <SelectPrimitive.Value className="truncate">
           {() => current}
         </SelectPrimitive.Value>
-        <ChevronDownIcon
-          aria-hidden="true"
-          className="size-3.5 shrink-0 text-fg-quaternary transition-transform duration-100 group-data-popup-open/period:rotate-180 motion-reduce:transition-none"
-        />
+        {chevron}
       </SelectPrimitive.Trigger>
       <SelectContent className="max-h-72">
         {options.map((o) => (
@@ -202,9 +242,11 @@ function PeriodSelect({
 
 function CalendarRoot(props: CalendarProps) {
   const {
-    mode = "single",
+    // Không đặt mặc định ở đây: TypeScript dựa vào mode để biết selected, onSelect thuộc kiểu nào.
+    mode,
     selected,
     onSelect,
+    max,
     size = "md",
     month: monthProp,
     defaultMonth,
@@ -213,6 +255,7 @@ function CalendarRoot(props: CalendarProps) {
     disabled,
     hasEvent,
     header = "interactive",
+    onPeriodClick,
     weekStartsOn = 1,
     today: todayProp,
     locale: localeProp,
@@ -229,17 +272,41 @@ function CalendarRoot(props: CalendarProps) {
     () => startOfDay(todayProp ?? new Date()),
     [todayProp]
   )
-  const single = mode === "single" ? (selected as Date | undefined) : undefined
-  const range =
-    mode === "range" ? ((selected as DateRange | undefined) ?? {}) : {}
-  const anchor = single ?? range.from ?? today
+  // Chỉ so theo ngày: nơi dùng có thể truyền ngày kèm giờ.
+  const day = (d?: Date) => d && startOfDay(d)
+  const range: DateRange =
+    mode === "range" ? { from: day(selected?.from), to: day(selected?.to) } : {}
+  // Các ngày có nền brand: ngày đang chọn, hoặc hai đầu khoảng.
+  const picked = (
+    mode === "range"
+      ? [range.from, range.to]
+      : mode === "multiple"
+        ? (selected ?? []).map(startOfDay)
+        : [day(selected)]
+  ).filter((d) => d !== undefined)
+  const anchor = picked[0] ?? today
+  const isPicked = (d: Date) => picked.some((p) => sameDay(p, d))
+  const full = max !== undefined && picked.length >= max
 
   const [monthState, setMonthState] = React.useState(() =>
     startOfMonth(defaultMonth ?? anchor)
   )
   const month = monthProp ? startOfMonth(monthProp) : monthState
+  const lastMonth = addMonths(month, numberOfMonths - 1)
+  // Tháng đang hiện nằm ngoài khoảng năm (giá trị cũ, nơi dùng tự đặt month) thì nới khoảng tới năm đó.
+  const firstYear = Math.min(
+    fromYear ?? today.getFullYear() - 100,
+    month.getFullYear()
+  )
+  const lastYear = Math.max(
+    toYear ?? today.getFullYear() + 10,
+    lastMonth.getFullYear()
+  )
+  const start = new Date(firstYear, 0, 1)
+  const end = new Date(lastYear, 11, 1)
   const setMonth = (m: Date) => {
-    const next = startOfMonth(m)
+    const latest = addMonths(end, 1 - numberOfMonths)
+    const next = m < start ? start : startOfMonth(m > latest ? latest : m)
     if (!monthProp) setMonthState(next)
     onMonthChange?.(next)
   }
@@ -256,7 +323,7 @@ function CalendarRoot(props: CalendarProps) {
   const tabDate =
     focusDate && visible(focusDate)
       ? focusDate
-      : ([single, range.from, today].find((d) => d && visible(d)) ?? month)
+      : ([...picked, today].find(visible) ?? month)
 
   React.useEffect(() => {
     if (!wantFocus.current) return
@@ -267,9 +334,11 @@ function CalendarRoot(props: CalendarProps) {
       ?.focus()
   })
 
-  const isDisabled = (d: Date) => disabled?.(d) ?? false
+  const isDisabled = (d: Date) =>
+    (disabled?.(d) ?? false) || (full && !isPicked(d))
 
   function moveFocus(next: Date) {
+    if (next < start || monthDiff(next, end) < 0) return
     setFocusDate(next)
     if (!visible(next))
       setMonth(
@@ -304,15 +373,19 @@ function CalendarRoot(props: CalendarProps) {
 
   function choose(date: Date) {
     setFocusDate(date)
-    if (mode === "single") {
-      ;(onSelect as CalendarSingleProps["onSelect"])?.(date)
-      return
-    }
-    const cb = onSelect as CalendarRangeProps["onSelect"]
-    const { from, to } = range
-    if (!from || to) cb?.({ from: date, to: undefined })
-    else if (date < from) cb?.({ from: date, to: from })
-    else cb?.({ from, to: date })
+    if (mode === "multiple") {
+      const others = picked.filter((d) => !sameDay(d, date))
+      onSelect?.(
+        others.length < picked.length
+          ? others
+          : [...others, date].sort((a, b) => a.getTime() - b.getTime())
+      )
+    } else if (mode === "range") {
+      const { from, to } = range
+      if (!from || to) onSelect?.({ from: date, to: undefined })
+      else if (date < from) onSelect?.({ from: date, to: from })
+      else onSelect?.({ from, to: date })
+    } else onSelect?.(date)
   }
 
   const monthNames = React.useMemo(() => {
@@ -354,17 +427,18 @@ function CalendarRoot(props: CalendarProps) {
     return types.indexOf("year") < types.indexOf("month")
   }, [titleFormat, today])
   const years = React.useMemo(() => {
-    const from = fromYear ?? today.getFullYear() - 100
-    const to = toYear ?? today.getFullYear() + 10
     const f = new Intl.DateTimeFormat(locale, { year: "numeric" })
-    return Array.from({ length: to - from + 1 }, (_, i) => ({
-      value: from + i,
-      label: f.format(new Date(from + i, 0, 1)),
+    return Array.from({ length: lastYear - firstYear + 1 }, (_, i) => ({
+      value: firstYear + i,
+      label: f.format(new Date(firstYear + i, 0, 1)),
     }))
-  }, [fromYear, toYear, today, locale])
+  }, [firstYear, lastYear, locale])
   const monthOptions = monthNames.map((label, value) => ({ value, label }))
 
   const rangeEnd = range.from && range.to && !sameDay(range.from, range.to)
+  // Từ ba tháng tĩnh trở lên là danh sách cuộn, nơi dùng đổi month để vẽ tiếp: mỗi tháng giữ nguyên phần tử của nó (focus
+  // không mất) và không đọc tên tháng mỗi lần đổi. Còn lại đổi tháng ngay tại chỗ: nút tháng sau giữ focus.
+  const list = header === "static" && numberOfMonths > 2
 
   return (
     <div
@@ -376,12 +450,15 @@ function CalendarRoot(props: CalendarProps) {
     >
       {Array.from({ length: numberOfMonths }, (_, index) => {
         const m = addMonths(month, index)
-        const titleId = `${id}-title-${index}`
+        const key = list ? `${m.getFullYear()}-${m.getMonth() + 1}` : index
+        const titleId = `${id}-title-${key}`
         const first = index === 0
         const last = index === numberOfMonths - 1
         const periods = [
           <PeriodSelect
             key="month"
+            period="month"
+            onClick={onPeriodClick}
             size={size}
             label={labels.month}
             value={m.getMonth()}
@@ -392,6 +469,8 @@ function CalendarRoot(props: CalendarProps) {
           />,
           <PeriodSelect
             key="year"
+            period="year"
+            onClick={onPeriodClick}
             size={size}
             label={labels.year}
             value={m.getFullYear()}
@@ -403,7 +482,7 @@ function CalendarRoot(props: CalendarProps) {
         ]
         return (
           <div
-            key={index}
+            key={key}
             data-slot="calendar-month"
             className={cn(
               "flex flex-col gap-md",
@@ -429,6 +508,8 @@ function CalendarRoot(props: CalendarProps) {
                     hierarchy="tertiary"
                     icon={<ChevronLeftIcon />}
                     accessibleLabel={labels.previous}
+                    disabled={monthDiff(start, month) <= 0}
+                    focusableWhenDisabled
                     onClick={() => setMonth(addMonths(month, -1))}
                   />
                 ) : (
@@ -451,6 +532,8 @@ function CalendarRoot(props: CalendarProps) {
                     hierarchy="tertiary"
                     icon={<ChevronRightIcon />}
                     accessibleLabel={labels.next}
+                    disabled={monthDiff(lastMonth, end) <= 0}
+                    focusableWhenDisabled
                     onClick={() => setMonth(addMonths(month, 1))}
                   />
                 ) : (
@@ -461,12 +544,19 @@ function CalendarRoot(props: CalendarProps) {
                 )}
               </div>
             )}
-            <div id={titleId} aria-live="polite" className="sr-only">
+            <div
+              id={titleId}
+              aria-live={list ? undefined : "polite"}
+              className="sr-only"
+            >
               {titleFormat.format(m)}
             </div>
             <table
               role="grid"
               aria-labelledby={titleId}
+              aria-multiselectable={
+                mode === "multiple" || mode === "range" || undefined
+              }
               className="-my-xs border-separate border-spacing-x-0 border-spacing-y-xs"
             >
               <thead>
@@ -504,18 +594,14 @@ function CalendarRoot(props: CalendarProps) {
                               data-label={date.getDate()}
                               className={cn(
                                 CELL[size],
-                                "flex items-center justify-center text-secondary opacity-50 before:content-[attr(data-label)] forced-colors:text-[GrayText] forced-colors:opacity-100"
+                                "flex items-center justify-center opacity-50 text-secondary before:content-[attr(data-label)] forced-colors:text-[GrayText] forced-colors:opacity-100"
                               )}
                             />
                           </td>
                         )
                       }
-                      const isSelected =
-                        mode === "single"
-                          ? sameDay(date, single)
-                          : sameDay(date, range.from) || sameDay(date, range.to)
+                      const isSelected = isPicked(date)
                       const inRange =
-                        mode === "range" &&
                         !!range.from &&
                         !!range.to &&
                         date > range.from &&
@@ -523,6 +609,9 @@ function CalendarRoot(props: CalendarProps) {
                       const isToday = sameDay(date, today)
                       const off = isDisabled(date)
                       const event = !!hasEvent?.(date)
+                      let name = fullDate.format(date)
+                      if (event) name = labels.withEvents(name)
+                      if (isSelected || inRange) name = labels.selected(name)
                       const lastOfMonth =
                         date.getDate() ===
                         new Date(m.getFullYear(), m.getMonth() + 1, 0).getDate()
@@ -553,11 +642,7 @@ function CalendarRoot(props: CalendarProps) {
                             data-selected={isSelected || undefined}
                             data-range-middle={inRange || undefined}
                             tabIndex={sameDay(date, tabDate) ? 0 : -1}
-                            aria-label={
-                              event
-                                ? labels.withEvents(fullDate.format(date))
-                                : fullDate.format(date)
-                            }
+                            aria-label={name}
                             aria-current={isToday ? "date" : undefined}
                             aria-disabled={off || undefined}
                             onClick={() => {

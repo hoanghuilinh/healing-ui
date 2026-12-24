@@ -13,6 +13,17 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
   - `name` nay gửi ngày dạng "2026-10-08" như `input type="date"`, trước đây gửi chữ đang hiện ("10/08/2026").
   - Gõ sai thì form không gửi và `FieldError` có sẵn câu nêu cách gõ đúng.
   - Đặt `value` về `undefined` thì ô trống theo (trước đây ô giữ ngày cũ).
+- **Date picker**: `presentation="sheet"` làm lại cho điện thoại. Chọn một ngày: bấm tháng hoặc năm thì cuộn chọn bằng bánh xe. Khoảng ngày: các tháng nằm liền nhau, cuộn được cả khoảng năm, chân ghi khoảng ngày và số ngày; truyền `presets` thì có hàng chip chọn nhanh. Thêm:
+  - `name`, `startName`, `endName` để gửi form (ngày dạng "2026-10-08", có `times` thì "2026-10-08T10:30").
+  - `fromYear`, `toYear`: khoảng năm xem và chọn được.
+  - Ngày bị khoá bằng `isDateDisabled` thì gõ tay hay bấm Today cũng không áp dụng được (trước đây được).
+  - Đặt `value` về `undefined` thì nút trống theo (trước đây còn ngày cũ).
+- **Calendar**: thêm `mode="multiple"` (chọn nhiều ngày rời, `max` giới hạn số ngày), `numberOfMonths` nhận số bất kỳ, `onPeriodClick` để mở bộ chọn tháng năm của bạn. Khi cập nhật, cần để ý:
+  - `fromYear`, `toYear` nay là giới hạn thật: tới hai đầu thì nút tháng khoá, phím không đi quá (trước đây chỉ rút gọn danh sách năm).
+  - Tên đọc của ngày đang chọn thêm ", selected". Test tìm ngày bằng tên chính xác thì cần thêm phần này.
+- **Wheel picker**: cột đi theo tay từng điểm ảnh, hất tay thì trôi tiếp rồi dừng đúng hàng, chạm vào là giữ lại; bấm hoặc vuốt ở khoảng trống hai bên cũng được. Bật giảm chuyển động thì đổi ngay, không trượt.
+- **Drawer**: kéo bằng ngón tay thì ngăn đi đúng bằng ngón tay (trước đây nhanh gấp đôi). Ô nhập, nút nằm thẳng trong `DrawerBody` không còn bị ép lùn trên màn thấp. Nếu bạn tự thêm class `translate-*` cho `DrawerContent`, đổi sang `[transform:…]`.
+- **Chip group** `layout="scroll"`: chip đang chọn luôn được cuộn vào khung.
 - **Field**: gõ sai rồi bấm ngay nút Gửi, dòng lỗi vừa hiện không còn đẩy nút đi giữa lúc đang bấm. Trước đây cú bấm trượt ra ngoài, phải bấm lần hai. Có sẵn cho mọi form dùng `validationMode="onBlur"`.
 - **Blocks**: `form-section-01` có câu lỗi cho ngày và giờ gõ sai.
 - **Blocks**: 5 block bảng dữ liệu mới, dựng theo set Table của Figma, mọi thao tác chạy thật và dùng được trên điện thoại:

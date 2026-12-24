@@ -1216,7 +1216,7 @@
       "name": "calendar",
       "type": "registry:ui",
       "title": "Calendar",
-      "description": "Lưới chọn ngày theo tháng (một ngày hoặc khoảng ngày, một hoặc hai tháng), phím theo APG; tự dựng, không thêm thư viện lịch.",
+      "description": "Lưới chọn ngày theo tháng (một ngày, nhiều ngày rời hoặc khoảng ngày; một hay nhiều tháng), phím theo APG; tự dựng, không thêm thư viện lịch.",
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -2043,20 +2043,22 @@
       "name": "date-picker",
       "type": "registry:ui",
       "title": "Date picker",
-      "description": "Nút mở lịch nổi chọn một ngày hoặc khoảng ngày: Popover + Calendar, ô gõ ngày, Today, cột khoảng định sẵn, Cancel và Apply.",
+      "description": "Nút mở lịch nổi chọn một ngày hoặc khoảng ngày: Popover + Calendar, ô gõ ngày, Today, cột khoảng định sẵn, Cancel và Apply. presentation sheet cho điện thoại: chọn tháng năm bằng bánh xe, khoảng ngày cuộn nhiều tháng.",
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
         "@healing/labels",
         "@healing/button",
         "@healing/calendar",
+        "@healing/chip",
         "@healing/date-input",
         "@healing/dialog",
         "@healing/drawer",
         "@healing/popover",
         "@healing/scroll-area",
         "@healing/select",
-        "@healing/time-slot"
+        "@healing/time-slot",
+        "@healing/wheel-picker"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/date-picker",
       "files": [

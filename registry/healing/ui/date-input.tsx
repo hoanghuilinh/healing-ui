@@ -137,7 +137,7 @@ const sameDay = (a?: Date, b?: Date) =>
 const timeOf = (d: Date) => toTime(d.getHours(), d.getMinutes())
 
 /** "2026-10-08" hoặc "2026-10-08T10:30", như input type=date và datetime-local gửi đi. */
-const isoText = (d?: Date, withTime = false) =>
+const isoDateText = (d?: Date, withTime = false) =>
   d
     ? `${pad(d.getFullYear(), 4)}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}${withTime ? `T${timeOf(d)}` : ""}`
     : ""
@@ -487,12 +487,12 @@ function DateInput(props: DateInputProps) {
         </>
       ) : null}
       {children}
-      {hidden(single?.name, isoText(date, showTime))}
-      {hidden(range?.startName, isoText(span?.from))}
-      {hidden(range?.endName, isoText(span?.to))}
+      {hidden(single?.name, isoDateText(date, showTime))}
+      {hidden(range?.startName, isoDateText(span?.from))}
+      {hidden(range?.endName, isoDateText(span?.to))}
     </InputGroup>
   )
 }
 
-export { DateInput, formatDateText, parseDateText }
+export { DateInput, formatDateText, isoDateText, parseDateText }
 export type { DateInputProps }

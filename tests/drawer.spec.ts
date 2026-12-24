@@ -1,5 +1,7 @@
 import { expect, test } from "@playwright/test"
 
+import { settled } from "./settled"
+
 // Drawer (docs/mapping/drawer.md): rộng theo size, dính cạnh phải, header cao 92; dialog có tên; Esc đóng, focus về nút mở.
 
 const PAGE = "/docs/components/drawer"
@@ -124,4 +126,56 @@ test("bottom sheet: tay nắm 36x5, bo trên 20, header lề 16, chân 77; actio
   await page.keyboard.press("Enter")
   await expect(as).toHaveCount(0)
   await expect(page.getByText("Đã chọn: Delete project")).toBeVisible()
+})
+
+test.describe("drawer: kéo bằng ngón tay", () => {
+  test.use({ hasTouch: true, isMobile: true, viewport: { width: 393, height: 852 } })
+
+  // Base UI ghi transform thẳng lên ngăn khi kéo: dời ngăn bằng thuộc tính khác (translate) là hai lần cộng dồn, ngăn chạy
+  // nhanh gấp đôi ngón tay.
+  for (const [label, dx, dy] of [
+    ["Từ trái", -1, 0],
+    ["Từ dưới", 0, 1],
+    ["Từ trên", 0, -1],
+  ] as const) {
+    test(`${label}: ngăn đi đúng bằng ngón tay; kéo ít thì về chỗ, kéo xa thì đóng`, async ({ page }) => {
+      await page.goto(PAGE)
+      await page.waitForLoadState("networkidle")
+      await section(page, "side").getByRole("button", { name: label }).tap()
+      const dlg = page.getByRole("dialog", { name: "Sửa hồ sơ" })
+      await settled(dlg)
+      const rest = (await dlg.boundingBox())!
+      const header = (await dlg.locator("[data-slot=drawer-header]").boundingBox())!
+      const from = { x: header.x + header.width / 2, y: header.y + header.height / 2 }
+      const cdp = await page.context().newCDPSession(page)
+      const touch = (type: string, by?: number) =>
+        cdp.send("Input.dispatchTouchEvent", {
+          type: type as "touchStart",
+          touchPoints: by === undefined ? [] : [{ x: from.x + dx * by, y: from.y + dy * by }],
+        })
+      const moved = async () => {
+        const box = (await dlg.boundingBox())!
+        return Math.round((box.x - rest.x) * dx + (box.y - rest.y) * dy)
+      }
+      // Kéo chậm từng 10 px. Bỏ đoạn đầu: Base UI chờ vài px để biết là kéo hay chạm.
+      const drag = async (to: number) => {
+        await touch("touchStart", 0)
+        for (let by = 10; by <= 40; by += 10) await touch("touchMove", by)
+        await page.waitForTimeout(50)
+        const start = await moved()
+        expect(start).toBeGreaterThan(0)
+        for (let by = 50; by <= to; by += 10) await touch("touchMove", by)
+        await expect.poll(moved).toBe(start + to - 40)
+        // Dừng tay trước khi buông: không có đà.
+        await page.waitForTimeout(200)
+        await touch("touchMove", to)
+        await touch("touchEnd")
+      }
+      await drag(60)
+      await expect.poll(moved).toBe(0)
+      await expect(dlg).toBeVisible()
+      await drag(300)
+      await expect(dlg).toHaveCount(0)
+    })
+  }
 })

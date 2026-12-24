@@ -1,35 +1,43 @@
-import { expect, test } from "@playwright/test"
+import { expect, test, type Page } from "@playwright/test"
+import { settled } from "./settled"
 
-// Calendar: cỡ theo Figma (.Date picker calendar md 280 × 344, sm 224 × 288), phím theo APG, chọn ngày, khoảng ngày.
+// Calendar: cỡ theo Figma (.Date picker calendar md 280 × 344, sm 224 × 288), phím theo APG, chọn một ngày, nhiều ngày, khoảng ngày.
+
+/** Lịch trong một mục của trang docs. */
+const calendar = (page: Page, section: string) =>
+  page.locator(`section[aria-labelledby="${section}"] [data-slot=calendar]`)
+
 test.beforeEach(async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 })
   await page.goto("/docs/components/calendar")
 })
 
 test("calendar: cỡ md, sm và hai tháng; một ô nhận Tab", async ({ page }) => {
-  const cals = page.locator("[data-slot=calendar]")
-  const size = async (i: number) => {
-    const b = (await cals.nth(i).boundingBox())!
+  const size = async (section: string) => {
+    const b = (await calendar(page, section).boundingBox())!
     return [Math.round(b.width), Math.round(b.height)]
   }
-  expect(await size(0)).toEqual([280, 344])
-  expect(await size(1)).toEqual([584, 344])
-  expect(await size(2)).toEqual([224, 288])
+  expect(await size("single")).toEqual([280, 344])
+  expect(await size("range")).toEqual([584, 344])
+  expect(await size("small")).toEqual([224, 288])
+  const cal = calendar(page, "single")
+  await expect(cal.locator('button[data-day][tabindex="0"]')).toHaveCount(1)
+  // Ngày đang chọn có tên đọc riêng: focus nằm trên nút, aria-selected nằm trên ô.
   await expect(
-    cals.first().locator('button[data-day][tabindex="0"]')
-  ).toHaveCount(1)
-  await expect(
-    cals.first().getByRole("button", { name: "Thursday, October 8, 2026" })
+    cal.getByRole("button", {
+      name: "Thursday, October 8, 2026, selected",
+      exact: true,
+    })
   ).toHaveAttribute("tabindex", "0")
   await expect(
-    cals.first().getByRole("button", { name: "Friday, October 30, 2026" })
+    cal.getByRole("button", { name: "Friday, October 30, 2026", exact: true })
   ).toHaveAttribute("aria-current", "date")
 })
 
 test("calendar: mũi tên, PageDown, Shift+PageUp đổi ngày và tháng; Enter chọn", async ({
   page,
 }) => {
-  const cal = page.locator("[data-slot=calendar]").first()
+  const cal = calendar(page, "single")
   await cal.getByRole("button", { name: "Thursday, October 8, 2026" }).focus()
   await page.keyboard.press("ArrowRight")
   await expect(
@@ -59,7 +67,7 @@ test("calendar: mũi tên, PageDown, Shift+PageUp đổi ngày và tháng; Enter
 test("calendar: ô chọn tháng, năm; nút tháng trước, tháng sau", async ({
   page,
 }) => {
-  const cal = page.locator("[data-slot=calendar]").first()
+  const cal = calendar(page, "single")
   await cal.getByRole("combobox", { name: "Month: October" }).click()
   await page.getByRole("option", { name: "March" }).click()
   await expect(cal.locator("[aria-live]").first()).toHaveText("March 2026")
@@ -73,7 +81,7 @@ test("calendar: ô chọn tháng, năm; nút tháng trước, tháng sau", async
 test("calendar: khoảng ngày nối dải, bấm lần hai trước ngày đầu thì đảo; ngày khoá không chọn được", async ({
   page,
 }) => {
-  const range = page.locator("[data-slot=calendar]").nth(1)
+  const range = calendar(page, "range")
   await expect(range.locator("[data-range-middle]")).toHaveCount(5)
   await range
     .getByRole("button", { name: "Tuesday, November 10, 2026" })
@@ -82,7 +90,7 @@ test("calendar: khoảng ngày nối dải, bấm lần hai trước ngày đầ
   await range.getByRole("button", { name: "Monday, November 2, 2026" }).click()
   await expect(page.getByText("Từ 2/11/2026 đến 10/11/2026")).toBeVisible()
   await expect(range.locator("[data-range-middle]")).toHaveCount(7)
-  const small = page.locator("[data-slot=calendar]").nth(2)
+  const small = calendar(page, "small")
   const sat = small.getByRole("button", { name: "Saturday, October 31, 2026" })
   await expect(sat).toHaveAttribute("aria-disabled", "true")
   await sat.click({ force: true })
@@ -93,11 +101,111 @@ test("calendar: chấm sự kiện có tên đọc, header tĩnh không có nút
   page,
 }) => {
   await page.goto("/docs/components/calendar")
-  const demo = page.locator('[data-slot="calendar"]').last()
+  const demo = calendar(page, "events")
   await expect(demo.locator('[data-slot="calendar-event-dot"]')).toHaveCount(3)
   await expect(
     demo.getByRole("button", { name: "Thursday, October 1, 2026, has events" })
   ).toBeVisible()
   await expect(demo.getByRole("button", { name: "Next month" })).toHaveCount(0)
   await expect(demo.getByRole("grid", { name: "October 2026" })).toBeVisible()
+})
+
+test("calendar multiple: bấm để chọn, bấm lại để bỏ, danh sách xếp theo ngày; đủ max thì khoá ngày khác", async ({
+  page,
+}) => {
+  const root = page.locator("section[aria-labelledby=multiple]")
+  const cal = calendar(page, "multiple")
+  const day = (d: number) =>
+    cal.getByRole("button", { name: new RegExp(`October ${d}, 2026`) })
+  await expect(cal.getByRole("grid")).toHaveAttribute(
+    "aria-multiselectable",
+    "true"
+  )
+  await expect(cal.locator("[data-selected]")).toHaveCount(3)
+  await expect(cal.locator('[aria-selected="true"]')).toHaveCount(3)
+
+  await day(2).click()
+  await expect(
+    root.getByText("Đã chọn 4 trên 5 ngày: 2/10, 6/10, 8/10, 20/10")
+  ).toBeVisible()
+  await expect(day(2)).toHaveAccessibleName("Friday, October 2, 2026, selected")
+  await expect(day(1)).not.toHaveAttribute("aria-disabled")
+
+  await day(30).click()
+  await expect(cal.locator("[data-selected]")).toHaveCount(5)
+  await expect(day(1)).toHaveAttribute("aria-disabled", "true")
+  await expect(day(30)).not.toHaveAttribute("aria-disabled")
+  await day(1).click({ force: true })
+  await expect(day(1)).not.toHaveAttribute("data-selected")
+
+  // Bỏ một ngày thì chọn được ngày khác.
+  await day(8).focus()
+  await page.keyboard.press("Enter")
+  await expect(
+    root.getByText("Đã chọn 4 trên 5 ngày: 2/10, 6/10, 20/10, 30/10")
+  ).toBeVisible()
+  await expect(day(8)).toBeFocused()
+  await day(1).click()
+  await expect(day(1)).toHaveAttribute("data-selected", "true")
+})
+
+test("calendar: giờ trong giá trị không làm lệch khoảng; mọi ngày trong khoảng đọc là selected", async ({
+  page,
+}) => {
+  await page.goto("/review/date-time")
+  await page.waitForLoadState("networkidle")
+  // Khoảng 3/10 15:00 đến 14/10 11:00.
+  await page
+    .getByRole("region", { name: "Date picker form" })
+    .getByRole("button", { name: /^Oct 3, 2026/ })
+    .click()
+  const dialog = page.getByRole("dialog", { name: "Choose dates" })
+  await settled(dialog)
+  await expect(dialog.locator("[data-selected]")).toHaveCount(2)
+  await expect(dialog.locator("[data-range-middle]")).toHaveCount(10)
+  await expect(dialog.getByRole("button", { name: /, selected$/ })).toHaveCount(
+    12
+  )
+})
+
+test("calendar: fromYear, toYear là giới hạn: tới hai đầu thì nút tháng khoá mà không mất focus, phím không đi quá", async ({
+  page,
+}) => {
+  await page.goto("/review/date-time")
+  await page.waitForLoadState("networkidle")
+  // Năm 2026 đến 2027.
+  await page
+    .getByRole("region", { name: "Date picker form" })
+    .getByRole("button", { name: "Oct 8, 2026", exact: true })
+    .click()
+  const dialog = page.getByRole("dialog", { name: "Choose date" })
+  await settled(dialog)
+  const title = dialog.locator("[aria-live]").first()
+  await dialog.getByRole("combobox", { name: "Year: 2026" }).click()
+  await expect(page.getByRole("option")).toHaveText(["2026", "2027"])
+  await page.keyboard.press("Escape")
+  await dialog.getByRole("combobox", { name: "Month: October" }).click()
+  await page.getByRole("option", { name: "February" }).click()
+  const previous = dialog.getByRole("button", { name: "Previous month" })
+  await expect(previous).toBeEnabled()
+  await previous.focus()
+  await page.keyboard.press("Enter")
+  await expect(title).toHaveText("January 2026")
+  await expect(previous).toBeDisabled()
+  await expect(previous).toBeFocused()
+
+  // Bước tiếp theo rơi ra ngoài khoảng năm thì đứng yên tại chỗ.
+  const day = dialog.getByRole("button", { name: "Saturday, January 3, 2026" })
+  await day.focus()
+  for (const key of ["ArrowUp", "PageUp", "Shift+PageUp"]) {
+    await page.keyboard.press(key)
+    await expect(day).toBeFocused()
+  }
+  await page.keyboard.press("Shift+PageDown")
+  await expect(title).toHaveText("January 2027")
+  await dialog.getByRole("combobox", { name: "Month: January" }).click()
+  await page.getByRole("option", { name: "December" }).click()
+  await expect(
+    dialog.getByRole("button", { name: "Next month" })
+  ).toBeDisabled()
 })

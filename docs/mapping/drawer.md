@@ -75,3 +75,9 @@ Claude tự duyệt theo A13. Figma Bottom sheet 18103:549, Bottom sheet with ov
 - Trên màn hình chạm Base UI chặn hành vi mặc định của lần chạm vào ô chữ rồi tự focus, nên Combobox (mở bằng `mousedown`) không mở; Drawer phát lại `mousedown` để chạm một lần là mở.
 - Dialog chưa có phần này (Base UI chỉ cung cấp cho Drawer): form dài trên điện thoại nên dùng Drawer.
 - Chỗ tham khảo: trang thử `src/app/review/drawer-keyboard`, test `tests/drawer-keyboard.spec.ts` (bàn phím giả bằng `visualViewport`).
+
+## Kéo bằng ngón tay (24/12/2026)
+
+- Ngăn từng chạy nhanh gấp đôi ngón tay: Base UI ghi `transform` thẳng lên phần tử, class `translate-*` của Tailwind ghi vào thuộc tính `translate`, hai lần cộng dồn. Nay mọi vị trí của ngăn (mở, đóng, đang kéo) đều dùng `transform`.
+- Phần tử nằm thẳng trong `DrawerBody` không bị ép lùn khi màn thấp: thân cuộn được nên giữ nguyên chiều cao.
+- Test kéo bằng sự kiện chạm thật (CDP `Input.dispatchTouchEvent`), so quãng ngăn đi với quãng ngón tay.

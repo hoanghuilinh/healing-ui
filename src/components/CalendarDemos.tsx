@@ -19,6 +19,30 @@ export function CalendarSingleDemo() {
   )
 }
 
+export function CalendarMultipleDemo() {
+  const [days, setDays] = React.useState<Date[]>([
+    new Date(2026, 9, 6),
+    new Date(2026, 9, 8),
+    new Date(2026, 9, 20),
+  ])
+  return (
+    <div className="flex w-70 flex-col gap-xl">
+      <Calendar
+        mode="multiple"
+        max={5}
+        selected={days}
+        onSelect={setDays}
+        today={TODAY}
+      />
+      <p className="text-sm text-tertiary" aria-live="polite">
+        Đã chọn {days.length} trên 5 ngày
+        {days.length ? ": " : null}
+        {days.map((d) => `${d.getDate()}/${d.getMonth() + 1}`).join(", ")}
+      </p>
+    </div>
+  )
+}
+
 export function CalendarRangeDemo() {
   const [range, setRange] = React.useState<DateRange>({
     from: new Date(2026, 9, 8),

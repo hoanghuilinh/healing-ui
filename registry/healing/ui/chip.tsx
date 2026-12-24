@@ -166,22 +166,48 @@ type ChipGroupProps = Omit<ToggleGroupPrimitive.Props, "className"> & {
   type?: ChipType
 }
 
+/** Hàng cuộn ngang: chip nằm khuất dù chỉ một phần, hoặc sát mép, thì đưa vào giữa hàng. */
+function reveal(row: HTMLElement, chip: Element | null, behavior: ScrollBehavior) {
+  if (!chip) return
+  const r = row.getBoundingClientRect()
+  const c = chip.getBoundingClientRect()
+  const pad = parseFloat(getComputedStyle(row).paddingLeft)
+  if (c.left < r.left + pad || c.right > r.right - pad)
+    row.scrollBy({ left: c.left + c.width / 2 - r.left - r.width / 2, behavior })
+}
+
 /**
  * Nhóm chip (thanh lọc, danh mục), khe 8. multiple: chọn nhiều; mặc định chọn một. Cần aria-label.
  * Mũi tên trái phải di chuyển giữa các chip, Tab vào và ra khỏi nhóm một lần.
  */
-function ChipGroup({ className, layout = "wrap", size, type, ...props }: ChipGroupProps) {
+function ChipGroup({ className, layout = "wrap", size, type, onClick, ref, ...props }: ChipGroupProps) {
   const ctx = React.useMemo(() => ({ size, type }), [size, type])
+  const own = React.useRef<HTMLDivElement>(null)
+  React.useImperativeHandle(ref, () => own.current!, [])
+  const scroll = layout === "scroll"
+  // Mở ra là thấy chip đang chọn.
+  React.useLayoutEffect(() => {
+    if (scroll) reveal(own.current!, own.current!.querySelector("[data-pressed]"), "instant")
+  }, [scroll])
   return (
     <ChipGroupContext.Provider value={ctx}>
       <ToggleGroupPrimitive
+        ref={own}
         data-slot="chip-group"
         data-layout={layout}
+        onClick={(e) => {
+          onClick?.(e)
+          const chip = (e.target as Element).closest("[data-slot=chip]")
+          if (!scroll || !chip) return
+          const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+          // Chờ vẽ xong: chip vừa chọn có thêm dấu check nên rộng hơn.
+          requestAnimationFrame(() => own.current && reveal(own.current, chip, still ? "instant" : "smooth"))
+        }}
         className={cn(
           "flex gap-md",
           layout === "wrap"
             ? "flex-wrap"
-            : "-mx-2xl overflow-x-auto overscroll-x-contain px-2xl py-xs [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
+            : "-mx-2xl scroll-px-2xl overflow-x-auto overscroll-x-contain px-2xl py-xs [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
           className
         )}
         {...props}
