@@ -5834,7 +5834,7 @@
       "name": "video-player",
       "type": "registry:ui",
       "title": "Video player",
-      "description": "Trình phát video theo Figma: VideoPlayer (size sm, md, lg; nút phát giữa, thanh điều khiển, phụ đề, toàn màn hình), VideoActionButton.",
+      "description": "Trình phát video theo Figma: VideoPlayer (size sm, md, lg; nút phát giữa, thanh điều khiển, thumbnails: ảnh xem trước khi tua, phụ đề, toàn màn hình), VideoActionButton.",
       "dependencies": ["@healing-icons/react"],
       "registryDependencies": [
         "@healing/utils",

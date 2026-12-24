@@ -638,7 +638,7 @@ Trang không có component (foundations hoặc trang dựng sẵn): Color ([1023
 
 | Đợt | Component | Node Figma | File code | API spec | Figma | Code | Trạng thái | Lệch so với Figma |
 |---|---|---|---|---|---|---|---|---|
-| 8 | Video player | [9264:576771](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=9264-576771) | registry/healing/ui/video-player.tsx | Có ([bảng](mapping/video-player.md)) | Có (CS-339: lớp phủ không đổi theo giao diện) | Có | Stable | VideoPlayer; CS-155 |
+| 8 | Video player | [9264:576771](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=9264-576771) | registry/healing/ui/video-player.tsx | Có ([bảng](mapping/video-player.md)) | Có (CS-339: lớp phủ không đổi theo giao diện; CS-343: dòng Code) | Có | Stable | VideoPlayer (ảnh xem trước khi tua: thumbnails); CS-155 |
 | 8 | Video action | [13400:687](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=13400-687) | registry/healing/ui/video-player.tsx | Có ([bảng](mapping/video-player.md)) | Có | Có | Stable | Nút phát giữa của VideoPlayer; .Video action button là VideoActionButton; CS-155 |
 
 ### Trang Master-Layout ([19614:3157](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=19614-3157))

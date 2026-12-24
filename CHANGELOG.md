@@ -49,6 +49,14 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
   - `selectionMode="multiple"`: ô của nhánh theo các mục bên trong, mới chọn một phần thì hiện dấu gạch. Khi cập nhật, cần để ý: chọn nhánh là chọn mọi mục bên trong và `selected` có cả tên nhánh; bấm hàng của nhánh chỉ mở, thu, bấm ô chọn mới chọn; trạng thái nằm ở `aria-checked` thay cho `aria-selected`. Muốn mỗi mục một ô riêng như trước thì đặt `cascade={false}`.
   - Bấm mũi tên ở đầu nhánh chỉ mở, thu, không chọn mục. Nút, link đặt trong `trailing` làm việc của nó, không chọn mục.
   - Đường nối liền nét và bẻ cong vào mục cuối của nhánh.
+- **Video player**: trỏ hoặc kéo trên thanh tiến độ thì hiện ảnh và giờ của chỗ đó.
+  - `thumbnails` (mới) nhận địa chỉ tệp WebVTT hoặc hàm trả về ảnh theo giây; ảnh ghép dùng được với `#xywh=x,y,rộng,cao`. Tệp chỉ tải khi cần. Không truyền thì chỉ hiện giờ.
+  - Hình theo đúng con trỏ khi kéo, trước đây nhảy từng giây. Có thêm đoạn đã tải sẵn trên thanh.
+  - Phím tắt chạy ở bất kỳ đâu trong trình phát, trước đây chỉ có tác dụng ở vài chỗ: Space hoặc K, M, F, thêm C (phụ đề), ← → (tua 5 giây).
+  - Đang phát thì thanh điều khiển ẩn sau 3 giây không động tới. Trên điện thoại, chạm lần đầu chỉ gọi thanh hiện lại; trước đây có thể bấm trúng nút đang ẩn.
+  - Phụ đề không còn bị thanh điều khiển che. Toàn màn hình thấy trọn hình (trước đây bị cắt khi màn không phải 16:9), có tooltip, và mở được trên iPhone.
+- **Message**: `MessageVideo` nhận `VideoPlayer`, tự bo góc và rộng theo khung.
+- **Tooltip**: `TooltipContent container` chọn nơi gắn tooltip, cần khi một phần trang đang ở toàn màn hình.
 - **Menu**: `MenuContent anchor` neo menu vào một chỗ khác nút mở nó.
 - **Slider**, **Slider field**, **Resizable**, **List** có thao tác vuốt, **Scroll area** đặt trong **Drawer**: kéo bằng ngón tay thì chỉ thanh trượt chạy. Trước đây cả ngăn kéo chạy theo và núm dừng giữa chừng.
 - **Blocks**: thêm `forgot-password-02` (Figma Forgot password page, sidebar-version): luồng quên mật khẩu 4 bước có cột tiến trình bên trái, chấm phân trang dưới form; cột, chấm và form luôn cùng một bước. Dưới 1024 px chỉ còn form và chấm.

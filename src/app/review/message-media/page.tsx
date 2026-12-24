@@ -14,6 +14,7 @@ import {
   MessageVideo,
   type MessageType,
 } from "@/registry/healing/ui/message"
+import { VideoPlayer } from "@/registry/healing/ui/video-player"
 
 import spec from "../../../../scripts/review/message-media.json"
 
@@ -44,8 +45,7 @@ function Body({ type }: { type: string }) {
     case "video":
       return (
         <MessageVideo>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/examples/landscape.svg" alt="" className="size-full object-cover" />
+          <VideoPlayer size="sm" label="Video" poster="/examples/landscape.svg" />
         </MessageVideo>
       )
     case "link-minimal":

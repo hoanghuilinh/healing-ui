@@ -20,7 +20,7 @@
 - file: icon File type 40 cách 12; tên Text sm Medium text-secondary, dung lượng Text sm text-tertiary.
 - audio: nút tròn 32 nền fg-brand-primary_alt, sóng âm vạch 1 px fg-brand-primary_alt, thời lượng Text xs text-tertiary, khe 8.
 - image: ảnh 4:3 bo 6 viền border-image, dưới là tên và dung lượng Text sm, khe 4.
-- video: Video player sm bo 8, viền alpha-black-10.
+- video: Video player size=sm, playing=false (316 × 178), bo 8, viền alpha-black-10.
 - link-minimal: thẻ con nền bg-primary viền border-secondary bo 8, đệm 8 12 8 8, icon link 16, tiêu đề, mô tả; đường dẫn Text md text-brand-secondary.
 - link-preview: ảnh Open graph 292 × 153 bo 6, đường dẫn.
 
@@ -34,7 +34,7 @@
 | `type` message-reply | `MessageReply` trong children | blockquote |
 | `type` writing | `typing` | role status |
 | `type` file · audio | `type` + `MessageFile` (icon, fileName, fileSize), `MessageAudio` (duration, playing) | Khung nền bg-primary, đệm 12 ở cả tin nhận |
-| `type` video · image | `type` + `MessageVideo`, `MessageImage` (fileName, fileSize) | Không khung; ảnh 4:3 bo 6, video 16:9 bo 8 |
+| `type` video · image | `type` + `MessageVideo`, `MessageImage` (fileName, fileSize) | Không khung; ảnh 4:3 bo 6, video 16:9 bo 8. `MessageVideo` chứa `VideoPlayer size="sm"` như Figma, hoặc thẻ video có controls (25/12/2026) |
 | `type` link-minimal · link-preview | `type` + `MessageLinkCard` (title, description), `MessageLinkPreview`, `MessageLink` | Khung đệm 12 |
 | `actionsPanel` | `actions` (MessageActions) | Hiện khi rê chuột, focus-within; trạng thái thật |
 | senderName, time | `name`, `time`, `dateTime` | |

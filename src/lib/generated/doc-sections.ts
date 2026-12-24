@@ -12832,6 +12832,12 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Size"
   },
   {
+    "page": "Video player",
+    "href": "/docs/components/video-player",
+    "id": "thumbnails",
+    "title": "Ảnh xem trước khi tua"
+  },
+  {
     "page": "Waterfall chart",
     "href": "/docs/components/waterfall-chart",
     "id": "installation",

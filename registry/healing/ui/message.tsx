@@ -411,13 +411,18 @@ function MessageImage({
   )
 }
 
-/** Video gửi kèm (Figma type video): khung bo 8, viền alpha-black-10; con là thẻ video có controls. Đặt trong Message type="video". */
+/**
+ * Video gửi kèm (Figma type video): khung 16:9 bo 8, viền alpha-black-10; con là VideoPlayer size sm như Figma, hoặc thẻ video
+ * có controls. Đặt trong Message type="video".
+ */
 function MessageVideo({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="message-video"
       className={cn(
-        "relative aspect-video w-full overflow-hidden rounded-md bg-secondary after:pointer-events-none after:absolute after:inset-0 after:rounded-md after:inset-ring after:inset-ring-(--color-alpha-black-10) [&_video]:size-full [&_video]:object-cover",
+        "relative aspect-video w-full overflow-hidden rounded-md bg-secondary after:pointer-events-none after:absolute after:inset-0 after:rounded-md after:inset-ring after:inset-ring-(--color-alpha-black-10) [&>video]:size-full [&>video]:object-cover",
+        // VideoPlayer tự có viền: chỉ cần rộng đầy khung và bo theo khung. Không cắt, để thấy viền focus của nó.
+        "*:max-w-full *:rounded-[inherit] has-[>[data-slot=video-player]]:overflow-visible has-[>[data-slot=video-player]]:after:hidden",
         className
       )}
       {...props}

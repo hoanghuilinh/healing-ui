@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import { ArrowTurnLeftIcon, CopyIcon, DotsIcon, FacePlusIcon, FileContentIcon, HeartIcon, ThumbsUpIcon } from "@healing-icons/react"
 
 import { AudioDemo } from "@/components/MessageDemos"
+import { VideoDemo } from "@/components/VideoPlayerDemos"
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
@@ -41,7 +42,7 @@ const PART_PROPS = [
   ["MessageFile: icon, fileName, fileSize", "tệp đính kèm: icon 40 cách 12, tên Text sm Medium, dung lượng", ""],
   ["MessageAudio: duration, playing, onPlayingChange, playLabel", "tin thoại: nút phát 32 (aria-pressed), sóng âm trang trí, thời lượng", ""],
   ["MessageImage: children, fileName, fileSize", "ảnh 4:3 bo 6 (figure), tên và dung lượng dưới ảnh", ""],
-  ["MessageVideo", "khung 16:9 bo 8 cho thẻ video có controls và phụ đề", ""],
+  ["MessageVideo", "khung 16:9 bo 8 cho VideoPlayer size sm, hoặc thẻ video có controls và phụ đề", ""],
   ["MessageLinkCard: title, description", "thẻ tóm tắt liên kết: icon link, tiêu đề, mô tả", ""],
   ["MessageLinkPreview", "ảnh xem trước 1.91:1 (Open graph)", ""],
   ["MessageLink", "đường dẫn Text md text-brand-secondary", ""],
@@ -179,9 +180,7 @@ export default function MessagePage() {
               </Message>
               <Message type="video" sent name="Bạn" time="10:13" status="read">
                 <MessageVideo>
-                  <video controls preload="none" poster="/examples/landscape.svg" aria-label="Video phong cảnh">
-                    <track kind="captions" src="/examples/captions.vtt" srcLang="vi" label="Tiếng Việt" default />
-                  </video>
+                  <VideoDemo size="sm" label="Một ngày trên đồi" />
                 </MessageVideo>
               </Message>
             </div>
@@ -218,7 +217,7 @@ export default function MessagePage() {
         <>
           <li>avatar, name, time, status, reactions, actions là prop, không tách phần con (MessageAvatar, MessageHeader…), vì phần nào cũng chỉ có một chỗ đặt.</li>
           <li>Đủ 9 type: message-reply là MessageReply trong children, writing là typing; các type còn lại là prop type kèm phần con tương ứng (MessageFile, MessageAudio, MessageImage, MessageVideo, MessageLinkCard, MessageLinkPreview, MessageLink).</li>
-          <li>MessageVideo chỉ là khung; đặt thẻ video có controls và phụ đề, hoặc VideoPlayer, vào trong.</li>
+          <li>MessageVideo chỉ là khung; đặt VideoPlayer size sm (như Figma), hoặc thẻ video có controls và phụ đề, vào trong.</li>
           <li>Sóng âm của MessageAudio là trang trí cố định, không vẽ từ tệp âm thanh.</li>
           <li>actionsPanel là trạng thái thật (rê chuột, focus), không phải prop; Figma ẩn hàng cảm xúc khi hiện cụm thao tác, code đè cụm lên.</li>
           <li>Icon thao tác theo tên trong mô tả Figma (thêm cảm xúc, trả lời, sao chép, thêm); hình mẫu trong Figma là icon khác.</li>

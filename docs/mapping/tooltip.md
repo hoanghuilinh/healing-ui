@@ -36,6 +36,7 @@ Một dòng: padding spacing-xl 12 / spacing-md 8, cao 32, rộng theo chữ, ch
 | `label` | children của `TooltipContent` |
 | `supportingText`, `description` | `TooltipContent description` |
 | `showShortcut`, `shortcut` | `TooltipContent shortcut` |
+| (không có) | `TooltipContent container` (25/12/2026): nơi gắn khung, mặc định body. Video player dùng để tooltip hiện được khi đang toàn màn hình |
 
 ## Help icon (Figma 1054:13)
 

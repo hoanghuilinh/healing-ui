@@ -1,117 +1,875 @@
-import { expect, test } from "@playwright/test"
+import { expect, test, type Locator, type Page } from "@playwright/test"
 
-// Video player (docs/mapping/video-player.md): số đo theo Figma; phát, dừng bằng nút và phím; tắt tiếng; tua; phụ đề.
+// Video player (docs/mapping/video-player.md): số đo theo Figma; phát, dừng, phím tắt; ảnh và giờ khi trỏ, kéo trên thanh
+// tiến độ; đoạn đã tải; thanh điều khiển tự ẩn; toàn màn hình; phụ đề không bị thanh điều khiển che.
 
-const PAGE = "/docs/components/video-player"
+const DOCS = "/docs/components/video-player"
+const CASES = "/review/video-player"
+const SAMPLE = "Một ngày trên đồi"
 
-test("video player: khung theo size, bo 12, nút phát 64, nút 32, lề thanh điều khiển", async ({ page }) => {
-  await page.setViewportSize({ width: 1280, height: 900 })
-  await page.goto(PAGE)
+const section = (page: Page, id: string) =>
+  page.locator(`section[aria-labelledby="${id}"]`)
+const part = (own: Locator, slot: string) =>
+  own.locator(`[data-slot=video-${slot}]`)
+const button = (own: Locator, name: string) =>
+  own.getByRole("button", { name, exact: true })
+/** Nút phát giữa khung. */
+const bigPlay = (own: Locator) => part(own, "overlay").getByRole("button")
+
+/** Mở trang, đưa trình phát mang tên đó vào giữa màn hình và chờ đọc xong độ dài. */
+async function open(page: Page, path: string, name: string) {
+  await page.goto(path)
   await page.waitForLoadState("networkidle")
-  const players = page.locator("[data-slot=video-player]")
-  const geo = await players.evaluateAll((els) => els.map((e) => [Math.round(e.getBoundingClientRect().width), Math.round(e.getBoundingClientRect().height)]))
-  expect(geo).toEqual([[320, 180], [560, 315], [720, 405]])
+  const own = page.getByRole("group", { name, exact: true })
+  await own.evaluate((el) =>
+    el.scrollIntoView({ block: "center", behavior: "instant" })
+  )
+  await ready(own)
+  return own
+}
+
+const ready = (own: Locator) =>
+  expect
+    .poll(() =>
+      own
+        .locator("video")
+        .evaluate((video: HTMLVideoElement) => video.readyState)
+    )
+    .toBeGreaterThan(0)
+
+const now = (own: Locator) =>
+  own.locator("video").evaluate((video: HTMLVideoElement) => video.currentTime)
+const playing = (own: Locator) =>
+  own.locator("video").evaluate((video: HTMLVideoElement) => !video.paused)
+const muted = (own: Locator) =>
+  own.locator("video").evaluate((video: HTMLVideoElement) => video.muted)
+const captions = (own: Locator) =>
+  own
+    .locator("video")
+    .evaluate((video: HTMLVideoElement) => video.textTracks[0]?.mode)
+const seekTo = (own: Locator, seconds: number) =>
+  own.locator("video").evaluate((video: HTMLVideoElement, seconds) => {
+    video.currentTime = seconds
+  }, seconds)
+
+/** Điểm trên thanh tiến độ ứng với từng giây: núm 16 px nằm gọn trong rãnh nên hai đầu chừa 8. */
+async function track(own: Locator) {
+  const box = (await part(own, "seek").boundingBox())!
+  const length = await own
+    .locator("video")
+    .evaluate((video: HTMLVideoElement) => video.duration)
+  return {
+    box,
+    y: box.y + box.height / 2,
+    x: (seconds: number) => box.x + 8 + ((box.width - 16) * seconds) / length,
+  }
+}
+
+/** Tâm núm tua, tính từ mép trái màn hình. */
+async function thumb(own: Locator) {
+  const box = (await part(own, "seek")
+    .locator("[data-slot=slider-thumb]")
+    .boundingBox())!
+  return box.x + box.width / 2
+}
+
+/** Ô thứ mấy của ảnh ghép 4 × 3 đang nằm vừa khít khung xem trước; -1 là chưa có ảnh hoặc lệch ô. */
+const tile = (own: Locator) =>
+  part(own, "preview-image").evaluate((frame) => {
+    const image = frame.querySelector("img")!
+    if (!image.naturalWidth) return -1
+    const a = frame.getBoundingClientRect()
+    const b = image.getBoundingClientRect()
+    const cell = { width: b.width / 4, height: b.height / 3 }
+    const column = (a.left - b.left) / cell.width
+    const row = (a.top - b.top) / cell.height
+    const off = [
+      cell.width / a.width - 1,
+      cell.height / a.height - 1,
+      column - Math.round(column),
+      row - Math.round(row),
+    ]
+    return off.some((value) => Math.abs(value) > 0.01)
+      ? -1
+      : Math.round(row) * 4 + Math.round(column)
+  })
+
+test("khung theo size, bo 12, nút phát 64, nút 32, lề thanh điều khiển", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 900 })
+  await page.goto(DOCS)
+  await page.waitForLoadState("networkidle")
+  const players = section(page, "size").locator("[data-slot=video-player]")
+  const geo = await players.evaluateAll((els) =>
+    els.map((el) => {
+      const { width, height } = el.getBoundingClientRect()
+      return [Math.round(width), Math.round(height)]
+    })
+  )
+  expect(geo).toEqual([
+    [320, 180],
+    [560, 315],
+    [720, 405],
+  ])
   await expect(players.first()).toHaveCSS("border-top-left-radius", "12px")
-  const overlay = players.nth(1).getByRole("button", { name: "Play" }).first()
-  expect(await overlay.evaluate((e) => e.getBoundingClientRect().width)).toBe(64)
-  const bars = page.locator("[data-slot=video-actions-bar]")
-  const pad = await bars.evaluateAll((els) => els.map((e) => { const s = getComputedStyle(e); return [s.paddingTop, s.paddingLeft, s.paddingBottom] }))
-  expect(pad).toEqual([["24px", "4px", "4px"], ["40px", "20px", "16px"], ["48px", "32px", "24px"]])
-  const btn = bars.nth(2).getByRole("button", { name: "Full screen" })
-  expect(await btn.evaluate((e) => e.getBoundingClientRect().width)).toBe(32)
+  expect((await bigPlay(players.nth(1)).boundingBox())!.width).toBe(64)
+  const bars = section(page, "size").locator("[data-slot=video-actions-bar]")
+  const pad = await bars.evaluateAll((els) =>
+    els.map((el) => {
+      const style = getComputedStyle(el)
+      return [style.paddingTop, style.paddingLeft, style.paddingBottom]
+    })
+  )
+  expect(pad).toEqual([
+    ["24px", "4px", "4px"],
+    ["40px", "20px", "16px"],
+    ["48px", "32px", "24px"],
+  ])
+  const full = bars.nth(2).getByRole("button", { name: "Full screen" })
+  expect((await full.boundingBox())!.width).toBe(32)
   // sm không có thanh tiến độ; lg có thanh âm lượng 44 và nút tốc độ.
   await expect(bars.nth(0).getByRole("slider")).toHaveCount(0)
-  await expect(bars.nth(2).getByRole("slider", { name: "Volume" })).toHaveCount(1)
-  await expect(bars.nth(2).getByRole("button", { name: /Playback speed 1×/ })).toBeVisible()
+  await expect(bars.nth(2).getByRole("slider", { name: "Volume" })).toHaveCount(
+    1
+  )
+  await expect(
+    bars.nth(2).getByRole("button", { name: /Playback speed 1×/ })
+  ).toBeVisible()
 })
 
-test("video player: phát, dừng, phím Space và M, tua, phụ đề", async ({ page }) => {
-  await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
-  const player = page.locator("[data-slot=video-player]").nth(1)
-  const video = player.locator("video")
-  await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.readyState)).toBeGreaterThan(0)
-  await expect(player.locator("[data-slot=video-remaining]")).toHaveText("-00:12")
-
-  await player.locator("[data-slot=video-overlay]").getByRole("button", { name: "Play" }).click()
-  await expect(player.locator("[data-slot=video-overlay]")).toHaveCount(0)
-  await expect.poll(() => video.evaluate((v: HTMLVideoElement) => !v.paused)).toBe(true)
-  const pause = player.getByRole("button", { name: "Pause" })
-  await pause.focus()
-  await pause.press("Enter")
-  await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.paused)).toBe(true)
-
-  // Phím trên khung (không phải trên nút): Space phát, M tắt tiếng.
-  await player.evaluate((e) => (e as HTMLElement).setAttribute("tabindex", "-1"))
-  await player.focus()
-  await page.keyboard.press("m")
-  await expect(player.getByRole("button", { name: "Unmute" })).toBeVisible()
+test("phát bằng nút giữa: chuột thì phím tắt chạy ngay, bàn phím thì sang nút Pause", async ({
+  page,
+}) => {
+  const own = await open(page, DOCS, SAMPLE)
+  await bigPlay(own).click()
+  await expect(part(own, "overlay")).toHaveCount(0)
+  await expect.poll(() => playing(own)).toBe(true)
+  // Nút vừa bấm đã mất: focus về khung, không hiện viền.
+  await expect(own).toBeFocused()
+  expect(await own.evaluate((el) => el.matches(":focus-visible"))).toBe(false)
   await page.keyboard.press(" ")
-  await expect.poll(() => video.evaluate((v: HTMLVideoElement) => !v.paused)).toBe(true)
-  await page.keyboard.press("k")
-  await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.paused)).toBe(true)
+  await expect.poll(() => playing(own)).toBe(false)
 
-  const seek = player.getByRole("slider", { name: "Seek" })
-  await seek.focus()
-  await page.keyboard.press("PageUp")
-  await expect.poll(() => video.evaluate((v: HTMLVideoElement) => Math.round(v.currentTime))).toBeGreaterThanOrEqual(5)
-  await expect(seek).toHaveAttribute("aria-valuetext", /^00:0[5-9] \/ 00:12$/)
-
-  const cc = player.getByRole("button", { name: "Turn on captions" })
-  await cc.click()
-  await expect(player.getByRole("button", { name: "Turn off captions" })).toHaveAttribute("aria-pressed", "true")
-  expect(await video.evaluate((v: HTMLVideoElement) => v.textTracks[0].mode)).toBe("showing")
+  await bigPlay(own).press("Enter")
+  await expect.poll(() => playing(own)).toBe(true)
+  await expect(button(own, "Pause")).toBeFocused()
+  expect(
+    await button(own, "Pause").evaluate((el) => el.matches(":focus-visible"))
+  ).toBe(true)
+  await page.keyboard.press("Enter")
+  await expect.poll(() => playing(own)).toBe(false)
 })
 
-test("video player: núm tua và núm âm lượng nằm gọn trong rãnh ở hai đầu, không chạm chữ số thời gian", async ({ page }) => {
+test("phím tắt chạy sau khi bấm vào hình: phát, tua 5 giây, tắt tiếng, phụ đề", async ({
+  page,
+}) => {
+  const own = await open(page, DOCS, SAMPLE)
+  await own.locator("video").click({ position: { x: 40, y: 40 } })
+  await expect.poll(() => playing(own)).toBe(true)
+  await page.keyboard.press("k")
+  await expect.poll(() => playing(own)).toBe(false)
+
+  await seekTo(own, 3)
+  await expect(part(own, "time")).toHaveText("00:03")
+  await page.keyboard.press("ArrowRight")
+  await expect.poll(() => now(own)).toBeCloseTo(8, 1)
+  await page.keyboard.press("ArrowRight")
+  await expect.poll(() => now(own)).toBeCloseTo(12, 1)
+  await page.keyboard.press("ArrowLeft")
+  await page.keyboard.press("ArrowLeft")
+  await page.keyboard.press("ArrowLeft")
+  await expect.poll(() => now(own)).toBe(0)
+
+  await page.keyboard.press("m")
+  await expect(button(own, "Unmute")).toBeVisible()
+  await page.keyboard.press("c")
+  await expect(button(own, "Turn off captions")).toHaveAttribute(
+    "aria-pressed",
+    "true"
+  )
+  expect(await captions(own)).toBe("showing")
+  await page.keyboard.press("c")
+  await expect(button(own, "Turn on captions")).toBeVisible()
+  expect(await captions(own)).toBe("disabled")
+})
+
+test("phím tắt chạy cả khi đang ở nút hay thanh trượt, trừ phím của chính nó", async ({
+  page,
+}) => {
+  const own = await open(page, DOCS, SAMPLE)
+  await button(own, "Mute").focus()
+  await page.keyboard.press("k")
+  await expect.poll(() => playing(own)).toBe(true)
+  await page.keyboard.press("k")
+  await expect.poll(() => playing(own)).toBe(false)
+  // Space trên nút là bấm nút đó, không phải phát.
+  await page.keyboard.press(" ")
+  await expect.poll(() => muted(own)).toBe(true)
+  expect(await playing(own)).toBe(false)
+  // Mũi tên trên nút không tua: để trang cuộn như thường.
+  const before = await now(own)
+  await page.keyboard.press("ArrowRight")
+  await page.waitForTimeout(100)
+  expect(await now(own)).toBe(before)
+
+  const seek = own.getByRole("slider", { name: "Seek" })
+  await seekTo(own, 2)
+  await expect(part(own, "time")).toHaveText("00:02")
+  await seek.focus()
+  await page.keyboard.press("ArrowRight")
+  await expect.poll(() => now(own)).toBe(3)
+  await expect(seek).toHaveAttribute("aria-valuetext", "00:03 / 00:12")
+  await page.keyboard.press("PageUp")
+  await expect.poll(() => now(own)).toBe(8)
+  await page.keyboard.press("m")
+  await expect.poll(() => muted(own)).toBe(false)
+  await page.keyboard.press(" ")
+  await expect.poll(() => playing(own)).toBe(true)
+})
+
+test("không giành phím của trình duyệt, giữ phím không bật tắt liên tục", async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    const taken: boolean[] = []
+    ;(window as unknown as { taken: boolean[] }).taken = taken
+    window.addEventListener("keydown", (e) => taken.push(e.defaultPrevented))
+  })
+  const last = () =>
+    page.evaluate(() =>
+      (window as unknown as { taken: boolean[] }).taken.at(-1)
+    )
+  const own = await open(page, CASES, "Hẹp")
+  await own.locator("video").click({ position: { x: 20, y: 20 } })
+  await expect.poll(() => playing(own)).toBe(true)
+  for (const key of ["Control+f", "Meta+m", "Shift+k", "Alt+ArrowLeft"]) {
+    await page.keyboard.press(key)
+    expect(await last(), key).toBe(false)
+  }
+  // Video này không có phụ đề: C không làm gì nên cũng không giữ phím.
+  await page.keyboard.press("c")
+  expect(await last(), "c").toBe(false)
+  await page.keyboard.press("ArrowDown")
+  expect(await last(), "ArrowDown").toBe(false)
+  expect(await playing(own)).toBe(true)
+  expect(await muted(own)).toBe(false)
+  expect(await page.evaluate(() => document.fullscreenElement)).toBeNull()
+
+  // Bốn lần (một lần bấm, ba lần lặp): bật tắt theo từng lần thì cuối cùng lại có tiếng.
+  for (let i = 0; i < 4; i++) await page.keyboard.down("m")
+  await page.keyboard.up("m")
+  expect(await last(), "m").toBe(true)
+  await expect.poll(() => muted(own)).toBe(true)
+  await page.waitForTimeout(100)
+  expect(await muted(own)).toBe(true)
+})
+
+test("trỏ vào thanh tiến độ: hiện ảnh và giờ của chỗ đó, chưa tua", async ({
+  page,
+}) => {
+  const files: string[] = []
+  page.on("request", (r) => files.push(new URL(r.url()).pathname))
+  const own = await open(page, DOCS, SAMPLE)
+  const list = "/examples/sample-video-thumbnails.vtt"
+  await own.hover({ position: { x: 40, y: 40 } })
+  await page.waitForTimeout(200)
+  expect(files, "chưa trỏ vào thanh thì chưa tải ảnh").not.toContain(list)
+
+  const seek = await track(own)
+  for (const [seconds, time] of [
+    [1.5, "00:01"],
+    [6.4, "00:06"],
+    [10.8, "00:10"],
+  ] as const) {
+    await page.mouse.move(seek.x(seconds), seek.y)
+    await expect(part(own, "preview-time")).toHaveText(`${time}00:12`)
+    await expect.poll(() => tile(own), time).toBe(Math.floor(seconds))
+    // Ảnh 128 × 72 và vạch dọc đứng giữa con trỏ.
+    const image = (await part(own, "preview-image").boundingBox())!
+    expect([image.width, image.height]).toEqual([128, 72])
+    expect(image.x + 64).toBeCloseTo(seek.x(seconds), 0)
+    const line = (await part(own, "preview-line").boundingBox())!
+    expect(line.x + line.width / 2).toBeCloseTo(seek.x(seconds), 0)
+    expect([line.width, line.height]).toEqual([1, 32])
+  }
+  expect(files).toContain(list)
+  expect(await now(own)).toBe(0)
+  await expect(part(own, "preview")).toHaveAttribute("aria-hidden", "true")
+
+  await page.mouse.move(seek.x(6), seek.box.y - 80)
+  await expect(part(own, "preview")).toHaveCount(0)
+})
+
+test("ảnh xem trước tính bằng hàm; cỡ lớn 160 × 90; thiếu ảnh, ảnh hỏng hay khung hẹp thì còn giờ", async ({
+  page,
+}) => {
+  const hover = async (name: string, seconds: number) => {
+    const own = await open(page, CASES, name)
+    const seek = await track(own)
+    await page.mouse.move(seek.x(seconds), seek.y)
+    await expect(part(own, "preview-time")).toHaveText(
+      `00:${String(Math.floor(seconds)).padStart(2, "0")}00:12`
+    )
+    return own
+  }
+  const large = await hover("Lớn", 7.3)
+  await expect.poll(() => tile(large)).toBe(7)
+  const box = (await part(large, "preview-image").boundingBox())!
+  expect([box.width, box.height]).toEqual([160, 90])
+
+  const each = await hover("Từng ảnh", 5.9)
+  await expect(part(each, "preview-image").locator("img")).toHaveAttribute(
+    "src",
+    "/examples/sample-video-poster.jpg"
+  )
+  await expect(part(await hover("Từng ảnh", 6.1), "preview-image")).toHaveCount(
+    0
+  )
+  await expect(part(await hover("Ảnh hỏng", 4.5), "preview-image")).toHaveCount(
+    0
+  )
+  await expect(
+    part(await hover("Không có ảnh", 4.5), "preview-image")
+  ).toHaveCount(0)
+  await expect(part(await hover("Hẹp", 4.5), "preview-image")).toHaveCount(0)
+})
+
+test("khung xem trước không ra ngoài khung hình, vạch vẫn đứng ở con trỏ", async ({
+  page,
+}) => {
+  // Trang nhúng không cho mở toàn màn hình: hết nút bên phải, thanh tiến độ kéo ra sát mép.
+  await page.addInitScript(() => {
+    Object.defineProperty(document, "fullscreenEnabled", { get: () => false })
+    Element.prototype.requestFullscreen = async function () {
+      document.title = "đã xin mở toàn màn hình"
+    }
+  })
+  const own = await open(page, CASES, "Hẹp")
+  await expect(button(own, "Full screen")).toHaveCount(0)
+  const frame = (await own.boundingBox())!
+  const seek = await track(own)
+  await page.mouse.move(seek.box.x + seek.box.width - 1, seek.y)
+  await expect(part(own, "preview-time")).toHaveText("00:1200:12")
+  const time = (await part(own, "preview-time").boundingBox())!
+  const right = frame.x + frame.width
+  expect(right - (time.x + time.width)).toBeGreaterThanOrEqual(8)
+  expect(right - (time.x + time.width)).toBeLessThan(12)
+  const line = (await part(own, "preview-line").boundingBox())!
+  expect(line.x).toBeCloseTo(seek.box.x + seek.box.width - 8.5, 0)
+  // Không có nút thì phím F cũng không giữ lại.
+  await own.locator("video").click({ position: { x: 20, y: 20 } })
+  await page.keyboard.press("f")
+  await expect(page).not.toHaveTitle("đã xin mở toàn màn hình")
+})
+
+test("nhấn và kéo trên thanh tiến độ: hình theo đúng con trỏ, kéo ra ngoài vẫn theo", async ({
+  page,
+}) => {
+  const own = await open(page, DOCS, SAMPLE)
+  const seek = await track(own)
+  // Vùng nhấn cao 32 như hàng nút, dù rãnh chỉ 4.
+  await page.mouse.move(seek.x(3.4), seek.y + 14)
+  await page.mouse.down()
+  await expect.poll(() => now(own)).toBeCloseTo(3.4, 1)
+  expect(await thumb(own)).toBeCloseTo(seek.x(3.4), 0)
+  await expect(part(own, "time")).toHaveText("00:03")
+  await expect(part(own, "remaining")).toHaveText("-00:09")
+
+  await page.mouse.move(seek.x(7.62), seek.y - 120, { steps: 6 })
+  await expect.poll(() => now(own)).toBeCloseTo(7.62, 1)
+  expect(await thumb(own)).toBeCloseTo(seek.x(7.62), 0)
+  await expect(part(own, "preview-time")).toHaveText("00:0700:12")
+  await page.mouse.up()
+  await expect(part(own, "preview")).toHaveCount(0)
+  expect(await now(own)).toBeCloseTo(7.62, 1)
+  // Kéo thanh không phải bấm vào hình.
+  expect(await playing(own)).toBe(false)
+})
+
+test("giữ yên trên thanh tiến độ lúc đang phát: núm đứng ở con trỏ, thả ra thì phát từ chỗ đó", async ({
+  page,
+}) => {
+  const own = await open(page, DOCS, SAMPLE)
+  await bigPlay(own).click()
+  await expect.poll(() => now(own)).toBeGreaterThan(0)
+  const seek = await track(own)
+  await page.mouse.move(seek.x(2.2), seek.y)
+  await page.mouse.down()
+  // Video vẫn chạy tiếp, nhưng núm không trôi khỏi con trỏ.
+  await expect.poll(() => now(own)).toBeGreaterThan(3.5)
+  expect(await thumb(own)).toBeCloseTo(seek.x(2.2), 0)
+  await expect(part(own, "time")).toHaveText("00:02")
+  await page.mouse.up()
+  await expect.poll(() => now(own), { intervals: [20] }).toBeLessThan(3)
+  await expect.poll(() => thumb(own)).toBeGreaterThan(seek.x(2.6))
+})
+
+test("đoạn đã tải: chỉ vẽ đoạn chứa chỗ đang xem, và chỉ khi đã xem", async ({
+  page,
+}) => {
+  const own = await open(page, DOCS, SAMPLE)
+  /** Giả một kết nối chậm: các đoạn đã tải, tính bằng giây. */
+  const load = (ranges: [number, number][]) =>
+    own.locator("video").evaluate((video, ranges) => {
+      Object.defineProperty(video, "buffered", {
+        configurable: true,
+        get: () => ({
+          length: ranges.length,
+          start: (i: number) => ranges[i][0],
+          end: (i: number) => ranges[i][1],
+        }),
+      })
+      video.dispatchEvent(new Event("progress"))
+    }, ranges)
+  await load([
+    [0, 5],
+    [8, 10],
+  ])
+  await expect(part(own, "buffered")).toHaveCount(0)
+  const seek = await track(own)
+  const end = async () => {
+    const box = (await part(own, "buffered").boundingBox())!
+    expect(box.height).toBe(4)
+    return box.x + box.width
+  }
+  await seekTo(own, 2)
+  await expect.poll(end).toBeCloseTo(seek.x(5), 0)
+  await seekTo(own, 9)
+  await expect.poll(end).toBeCloseTo(seek.x(10), 0)
+  await load([[0, 11.8]])
+  await expect.poll(end).toBeCloseTo(seek.box.x + seek.box.width, 0)
+})
+
+test("đang phát mà 3 giây không động tới thì thanh điều khiển ẩn, động tới lại hiện", async ({
+  page,
+}) => {
+  await page.clock.install()
+  const own = await open(page, DOCS, SAMPLE)
+  const bar = part(own, "actions-bar")
+  const shown = async () => {
+    await expect(bar).toHaveCSS("opacity", "1")
+    await expect(bar).toHaveCSS("pointer-events", "auto")
+  }
+  const hidden = async () => {
+    await expect(bar).toHaveCSS("opacity", "0")
+    await expect(bar).toHaveCSS("pointer-events", "none")
+  }
+  const box = (await own.boundingBox())!
+  const at = (x: number, y: number) => page.mouse.move(box.x + x, box.y + y)
+  await at(60, 60)
+  await page.mouse.down()
+  await page.mouse.up()
+  await expect.poll(() => playing(own)).toBe(true)
+  await shown()
+  await page.clock.fastForward(2500)
+  await shown()
+  await page.clock.fastForward(1000)
+  await hidden()
+
+  // Chuột đứng yên trên thanh: còn đang chọn nút, chưa ẩn.
+  await at(100, 60)
+  await shown()
+  const mute = (await button(own, "Mute").boundingBox())!
+  await page.mouse.click(mute.x + 16, mute.y + 16)
+  await expect(button(own, "Unmute")).toBeVisible()
+  await page.clock.fastForward(5000)
+  await shown()
+  // Bấm nút bằng chuột rồi đưa chuột về hình: vẫn ẩn, dù focus còn ở nút.
+  await at(120, 60)
+  await page.clock.fastForward(3500)
+  await expect(button(own, "Unmute")).toBeFocused()
+  await hidden()
+
+  // Rời khỏi khung thì ẩn ngay, không chờ 3 giây.
+  await at(100, 60)
+  await shown()
+  await at(100, -40)
+  await expect(bar).toHaveCSS("opacity", "0", { timeout: 1500 })
+
+  // Dùng bàn phím tới nút nào thì thanh luôn hiện.
+  await page.keyboard.press("Tab")
+  await shown()
+  await page.clock.fastForward(5000)
+  await shown()
+  // Dừng thì hiện cho tới khi phát tiếp.
+  await page.keyboard.press("k")
+  await expect.poll(() => playing(own)).toBe(false)
+  await page.clock.fastForward(5000)
+  await shown()
+})
+
+test("không có thanh điều khiển: phát bằng phím thì khung nhận focus, viền focus ẩn khi đang xem", async ({
+  page,
+}) => {
+  await page.clock.install()
+  const own = await open(page, CASES, "Không thanh")
+  await bigPlay(own).press("Enter")
+  await expect.poll(() => playing(own)).toBe(true)
+  await expect(own).toBeFocused()
+  await expect(own).not.toHaveCSS("box-shadow", "none")
+  await page.clock.fastForward(3500)
+  await expect(own).toHaveCSS("box-shadow", "none")
+  await page.keyboard.press("k")
+  await expect.poll(() => playing(own)).toBe(false)
+  await expect(own).not.toHaveCSS("box-shadow", "none")
+})
+
+test("toàn màn hình: thấy trọn hình, tooltip hiện được, F để thoát", async ({
+  page,
+}) => {
+  await page.clock.install()
+  await page.setViewportSize({ width: 1000, height: 800 })
+  const own = await open(page, CASES, "Lớn")
+  const video = own.locator("video")
+  await expect(video).toHaveCSS("object-fit", "cover")
+  await own.locator("video").click({ position: { x: 40, y: 40 } })
+  await page.keyboard.press("f")
+  await expect
+    .poll(() => own.evaluate((el) => document.fullscreenElement === el))
+    .toBe(true)
+  await expect(video).toHaveCSS("object-fit", "contain")
+  await expect(own).toHaveCSS("border-top-left-radius", "0px")
+  // Con trỏ chuột ẩn cùng thanh điều khiển.
+  await expect(own).not.toHaveCSS("cursor", "none")
+  await page.clock.fastForward(3500)
+  await expect(own).toHaveCSS("cursor", "none")
+  // Ở toàn màn hình, thứ nằm ngoài khung không hiện: tooltip phải mở trong khung.
+  await button(own, "Exit full screen").hover()
+  await expect(own.locator("[data-slot=tooltip-content]")).toContainText(
+    "Exit full screen"
+  )
+  await page.keyboard.press("f")
+  await expect
+    .poll(() => page.evaluate(() => document.fullscreenElement))
+    .toBeNull()
+  await expect(button(own, "Full screen")).toHaveCount(1)
+  await expect(video).toHaveCSS("object-fit", "cover")
+})
+
+test("iPhone: mở toàn màn hình bằng trình phát của máy; máy không cho chỉnh âm lượng thì không có thanh âm lượng", async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(document, "fullscreenEnabled", {
+      get: () => undefined,
+    })
+    Object.defineProperty(Element.prototype, "requestFullscreen", {
+      value: undefined,
+    })
+    Object.defineProperty(HTMLVideoElement.prototype, "webkitEnterFullscreen", {
+      configurable: true,
+      value(this: HTMLElement) {
+        this.dataset.entered = "true"
+      },
+    })
+    Object.defineProperty(HTMLMediaElement.prototype, "volume", {
+      get: () => 1,
+      set() {},
+    })
+  })
+  const own = await open(page, CASES, "Lớn")
+  await expect(own.getByRole("slider", { name: "Seek" })).toHaveCount(1)
+  await expect(own.getByRole("slider", { name: "Volume" })).toHaveCount(0)
+  await expect(button(own, "Mute")).toBeVisible()
+  await button(own, "Full screen").click()
+  await expect(own.locator("video")).toHaveAttribute("data-entered", "true")
+})
+
+test("tốc độ: bấm thì đổi, đổi ở chỗ khác thì nút theo", async ({ page }) => {
+  const own = await open(page, CASES, "Lớn")
+  const speed = own.getByRole("button", { name: /Playback speed/ })
+  await speed.click()
+  await expect(speed).toHaveAccessibleName("Playback speed 1.25×")
+  await own.locator("video").evaluate((video: HTMLVideoElement) => {
+    video.playbackRate = 2
+  })
+  await expect(speed).toHaveAccessibleName("Playback speed 2×")
+  await speed.click()
+  await expect(speed).toHaveAccessibleName("Playback speed 0.5×")
+})
+
+test("đổi video giữa lúc phát thì về trạng thái dừng; phát trực tiếp thì không tua được", async ({
+  page,
+}) => {
+  const own = await open(page, DOCS, SAMPLE)
+  const video = own.locator("video")
+  await bigPlay(own).click()
+  await expect(part(own, "overlay")).toHaveCount(0)
+  await video.evaluate((el: HTMLVideoElement) => el.load())
+  await expect(bigPlay(own)).toBeVisible()
+  await ready(own)
+
+  const seek = own.getByRole("slider", { name: "Seek" })
+  await expect(seek).toBeEnabled()
+  await video.evaluate((el) => {
+    Object.defineProperty(el, "duration", { get: () => Infinity })
+    el.dispatchEvent(new Event("durationchange"))
+  })
+  await expect(seek).toBeDisabled()
+  await expect(part(own, "remaining")).toHaveText("-00:00")
+  const box = (await part(own, "seek").boundingBox())!
+  await page.mouse.move(box.x + 60, box.y + box.height / 2)
+  await page.waitForTimeout(100)
+  await expect(part(own, "preview")).toHaveCount(0)
+})
+
+test("phụ đề nằm trên hàng nút khi thanh điều khiển hiện, về sát đáy khi thanh ẩn", async ({
+  page,
+}) => {
+  for (const [path, name] of [
+    [CASES, "Nhỏ"],
+    [DOCS, "Video mẫu, cỡ md"],
+    [DOCS, "Video mẫu, cỡ lg"],
+  ]) {
+    const own = await open(page, path, name)
+    await seekTo(own, 2)
+    const box = (await own.boundingBox())!
+    // Phần giữa khung: có phụ đề, không có nút CC.
+    const clip = {
+      x: box.x + box.width * 0.3,
+      y: box.y + box.height / 2 + 40,
+      width: box.width * 0.4,
+      height: box.height / 2 - 40,
+    }
+    const show = (mode: TextTrackMode) =>
+      own.locator("video").evaluate((video: HTMLVideoElement, mode) => {
+        video.textTracks[0].mode = mode
+      }, mode)
+    /** Hàng dưới cùng có phụ đề, tính từ mép trên của khung. */
+    const bottom = async () => {
+      await page.waitForTimeout(300)
+      const on = await page.screenshot({ clip })
+      await show("hidden")
+      await page.waitForTimeout(100)
+      const off = await page.screenshot({ clip })
+      await show("showing")
+      await page.waitForTimeout(100)
+      const row = await page.evaluate(
+        async ([a, b]) => {
+          const read = async (png: string) => {
+            const bytes = Uint8Array.from(atob(png), (c) => c.charCodeAt(0))
+            const bitmap = await createImageBitmap(new Blob([bytes]))
+            const { width, height } = bitmap
+            const canvas = new OffscreenCanvas(width, height)
+            const context = canvas.getContext("2d")!
+            context.drawImage(bitmap, 0, 0)
+            return context.getImageData(0, 0, width, height)
+          }
+          const [on, off] = [await read(a), await read(b)]
+          let last = -1
+          on.data.forEach((value, i) => {
+            if (Math.abs(value - off.data[i]) > 24)
+              last = Math.floor(i / 4 / on.width)
+          })
+          return last
+        },
+        [on.toString("base64"), off.toString("base64")]
+      )
+      expect(row, `${name}: có phụ đề trong ảnh`).toBeGreaterThan(0)
+      return clip.y - box.y + row
+    }
+    await show("showing")
+    await expect
+      .poll(() =>
+        own
+          .locator("video")
+          .evaluate(
+            (video: HTMLVideoElement) => video.textTracks[0].activeCues?.length
+          )
+      )
+      .toBe(1)
+    const buttons = (await button(own, "Mute").boundingBox())!.y - box.y
+    const raised = await bottom()
+    expect(raised, `${name}: thanh hiện`).toBeLessThanOrEqual(buttons)
+    // Coi như đang phát, hình đứng yên để so được: thanh ẩn khi chuột ở ngoài.
+    await page.mouse.move(0, 0)
+    await own.locator("video").dispatchEvent("play")
+    await expect(part(own, "actions-bar")).toHaveCSS("opacity", "0")
+    expect(await bottom(), `${name}: thanh ẩn`).toBeGreaterThan(buttons)
+  }
+})
+
+test("núm tua và núm âm lượng nằm gọn trong rãnh ở hai đầu, không chạm chữ số thời gian", async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 1280, height: 900 })
-  await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
-  const player = page.locator("[data-slot=video-player]").last()
-  const video = player.locator("video")
-  await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.readyState)).toBeGreaterThan(0)
+  const own = await open(page, DOCS, "Video mẫu, cỡ lg")
   /** Núm lọt ra ngoài rãnh bao nhiêu px ở mỗi bên. */
   const outside = (name: string) =>
-    player.getByRole("slider", { name }).evaluate((input) => {
+    own.getByRole("slider", { name }).evaluate((input) => {
       const root = input.closest("[data-slot=slider]")!
-      const thumb = root.querySelector("[data-slot=slider-thumb]")!.getBoundingClientRect()
-      const track = root.querySelector("[data-slot=slider-track]")!.getBoundingClientRect()
-      return Math.max(0, Math.round(track.left - thumb.left), Math.round(thumb.right - track.right))
+      const thumb = root
+        .querySelector("[data-slot=slider-thumb]")!
+        .getBoundingClientRect()
+      const track = root
+        .querySelector("[data-slot=slider-track]")!
+        .getBoundingClientRect()
+      return Math.max(
+        0,
+        Math.round(track.left - thumb.left),
+        Math.round(thumb.right - track.right)
+      )
     })
   for (const name of ["Seek", "Volume"]) {
-    const slider = player.getByRole("slider", { name })
+    const slider = own.getByRole("slider", { name })
     for (const key of ["Home", "End"]) {
       await slider.focus()
       await page.keyboard.press(key)
-      await expect(slider).toHaveAttribute("aria-valuenow", (await slider.getAttribute(key === "Home" ? "min" : "max"))!)
+      await expect(slider).toHaveAttribute(
+        "aria-valuenow",
+        (await slider.getAttribute(key === "Home" ? "min" : "max"))!
+      )
       expect(await outside(name), `${name} ${key}`).toBe(0)
     }
   }
 })
 
-test("video player: thanh điều khiển vừa khung ở điện thoại", async ({ page }) => {
+test("thanh điều khiển vừa khung ở điện thoại", async ({ page }) => {
   for (const width of [393, 320]) {
     await page.setViewportSize({ width, height: 900 })
-    await page.goto(PAGE)
+    await page.goto(DOCS)
     await page.waitForLoadState("networkidle")
     const bars = page.locator("[data-slot=video-actions-bar]")
-    await expect(bars).toHaveCount(3)
+    await expect(bars).toHaveCount(4)
     const out = await bars.evaluateAll((els) =>
       els.flatMap((bar) => {
         const box = bar.getBoundingClientRect()
-        const controls = [...bar.querySelectorAll<HTMLElement>("button, [data-slot=slider], [data-slot=video-time]")].filter((e) => e.checkVisibility())
-        const rects = controls.map((e) => e.getBoundingClientRect()).sort((a, b) => a.left - b.left)
+        const controls = [
+          ...bar.querySelectorAll<HTMLElement>(
+            "button, [data-slot=slider], [data-slot=video-time]"
+          ),
+        ].filter((el) => el.checkVisibility())
+        const rects = controls
+          .map((el) => el.getBoundingClientRect())
+          .sort((a, b) => a.left - b.left)
         return [
-          ...(bar.scrollWidth > bar.clientWidth ? [`thanh tràn ${bar.scrollWidth - bar.clientWidth}`] : []),
-          ...rects.filter((r) => r.left < box.left - 1 || r.right > box.right + 1).map((r) => `ra ngoài khung ${Math.round(r.left)} đến ${Math.round(r.right)}`),
-          ...rects.slice(1).flatMap((r, i) => (r.left < rects[i].right - 1 ? [`đè nhau ở ${Math.round(r.left)}`] : [])),
+          ...(bar.scrollWidth > bar.clientWidth
+            ? [`thanh tràn ${bar.scrollWidth - bar.clientWidth}`]
+            : []),
+          ...rects
+            .filter((r) => r.left < box.left - 1 || r.right > box.right + 1)
+            .map(
+              (r) =>
+                `ra ngoài khung ${Math.round(r.left)} đến ${Math.round(r.right)}`
+            ),
+          ...rects
+            .slice(1)
+            .flatMap((r, i) =>
+              r.left < rects[i].right - 1
+                ? [`đè nhau ở ${Math.round(r.left)}`]
+                : []
+            ),
         ]
       })
     )
     expect(out, `rộng ${width}`).toEqual([])
     // Ở khung hẹp vẫn phát, tắt tiếng, tua và mở toàn màn hình được.
-    const player = page.locator("[data-slot=video-player]").last()
-    for (const name of ["Play", "Mute", "Full screen"]) await expect(player.getByRole("button", { name }).last()).toBeVisible()
-    await expect(player.getByRole("slider", { name: "Seek" })).toHaveCount(1)
+    const own = page.getByRole("group", { name: "Video mẫu, cỡ lg" })
+    for (const name of ["Play", "Mute", "Full screen"])
+      await expect(button(own, name).last()).toBeVisible()
+    await expect(own.getByRole("slider", { name: "Seek" })).toHaveCount(1)
   }
+})
+
+test.describe("trên điện thoại", () => {
+  test.use({
+    viewport: { width: 390, height: 800 },
+    hasTouch: true,
+    isMobile: true,
+  })
+
+  test("kéo thanh tiến độ bằng ngón tay: ảnh chỉ hiện khi đang chạm, trang không cuộn", async ({
+    page,
+  }) => {
+    const own = await open(page, DOCS, SAMPLE)
+    const seek = await track(own)
+    const cdp = await page.context().newCDPSession(page)
+    const touch = (type: string, points: { x: number; y: number }[]) =>
+      cdp.send("Input.dispatchTouchEvent", {
+        type: type as "touchStart",
+        touchPoints: points,
+      })
+    const scrolled = await page.evaluate(() => window.scrollY)
+    await touch("touchStart", [{ x: seek.x(1.3), y: seek.y }])
+    await expect(part(own, "preview-time")).toHaveText("00:0100:12")
+    for (let step = 1; step <= 10; step++) {
+      await touch("touchMove", [
+        { x: seek.x(1.3 + step * 0.52), y: seek.y - step * 6 },
+      ])
+      await page.waitForTimeout(16)
+    }
+    await expect.poll(() => now(own)).toBeCloseTo(6.5, 1)
+    await expect.poll(() => tile(own)).toBe(6)
+    expect(await thumb(own)).toBeCloseTo(seek.x(6.5), 0)
+    await touch("touchEnd", [])
+    await expect(part(own, "preview")).toHaveCount(0)
+    expect(await now(own)).toBeCloseTo(6.5, 1)
+    expect(await page.evaluate(() => window.scrollY)).toBe(scrolled)
+  })
+
+  test("chạm vào nút rồi vuốt để cuộn trang: thanh vẫn tự ẩn", async ({
+    page,
+  }) => {
+    await page.clock.install()
+    const own = await open(page, DOCS, SAMPLE)
+    const bar = part(own, "actions-bar")
+    await bigPlay(own).tap()
+    await expect.poll(() => playing(own)).toBe(true)
+    const mute = (await button(own, "Mute").boundingBox())!
+    const cdp = await page.context().newCDPSession(page)
+    const from = await page.evaluate(() => window.scrollY)
+    for (const [type, dy] of [
+      ["touchStart", 0],
+      ["touchMove", -20],
+      ["touchMove", -60],
+      ["touchMove", -100],
+      ["touchEnd", 0],
+    ] as const) {
+      await cdp.send("Input.dispatchTouchEvent", {
+        type,
+        touchPoints:
+          type === "touchEnd" ? [] : [{ x: mute.x + 16, y: mute.y + 16 + dy }],
+      })
+      await page.waitForTimeout(30)
+    }
+    await expect
+      .poll(() => page.evaluate(() => window.scrollY))
+      .toBeGreaterThan(from)
+    expect(await muted(own)).toBe(false)
+    await expect(bar).toHaveCSS("opacity", "1")
+    await page.clock.fastForward(3500)
+    await expect(bar).toHaveCSS("opacity", "0")
+  })
+
+  test("chạm lúc thanh đang ẩn: chỉ hiện thanh, không bấm trúng nút không thấy", async ({
+    page,
+  }) => {
+    await page.clock.install()
+    const own = await open(page, DOCS, SAMPLE)
+    const bar = part(own, "actions-bar")
+    await bigPlay(own).tap()
+    await expect.poll(() => playing(own)).toBe(true)
+    await expect(bar).toHaveCSS("opacity", "1")
+    await page.clock.fastForward(3500)
+    await expect(bar).toHaveCSS("opacity", "0")
+
+    const mute = (await button(own, "Mute").boundingBox())!
+    await page.touchscreen.tap(mute.x + 16, mute.y + 16)
+    await expect(bar).toHaveCSS("opacity", "1")
+    expect(await muted(own)).toBe(false)
+    expect(await playing(own)).toBe(true)
+    // Đang thấy nút thì chạm là bấm; xong lại tự ẩn.
+    await page.touchscreen.tap(mute.x + 16, mute.y + 16)
+    await expect.poll(() => muted(own)).toBe(true)
+    await page.clock.fastForward(3500)
+    await expect(bar).toHaveCSS("opacity", "0")
+
+    const box = (await own.boundingBox())!
+    await page.touchscreen.tap(box.x + 50, box.y + 50)
+    await expect(bar).toHaveCSS("opacity", "1")
+    expect(await playing(own)).toBe(true)
+    await page.touchscreen.tap(box.x + 50, box.y + 50)
+    await expect.poll(() => playing(own)).toBe(false)
+  })
 })

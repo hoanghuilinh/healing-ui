@@ -504,7 +504,9 @@ export default function OwnPropsPage() {
             "onTimeUpdate",
             "onLoadedMetadata",
             "onDurationChange",
-            "onVolumeChange"
+            "onVolumeChange",
+            "onRateChange",
+            "onEmptied"
           )}
         />
       </Case>

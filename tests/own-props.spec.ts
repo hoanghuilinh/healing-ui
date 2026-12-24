@@ -278,8 +278,18 @@ test("own props: Video player đổi trạng thái và gọi sự kiện của n
     el.muted = true
   })
   await expect(root.getByRole("button", { name: "Unmute" })).toBeVisible()
-  for (const event of ["onPlay", "onPause"])
-    expect(await called(page, `video.${event}`), event).toBe(1)
+  await fire("ratechange")
+  await fire("play")
+  await expect(root.getByRole("button", { name: "Pause" })).toHaveCount(1)
+  await fire("emptied")
+  await expect(root.getByRole("button", { name: "Pause" })).toHaveCount(0)
+  expect(await called(page, "video.onRateChange")).toBeGreaterThan(0)
+  expect(await called(page, "video.onEmptied")).toBeGreaterThan(0)
+  for (const [event, times] of [
+    ["onPlay", 2],
+    ["onPause", 1],
+  ] as const)
+    expect(await called(page, `video.${event}`), event).toBe(times)
   expect(await called(page, "video.onVolumeChange")).toBeGreaterThan(0)
   expect(await held(page, "video", "data-slot")).toBe(
     await video.getAttribute("data-slot")
