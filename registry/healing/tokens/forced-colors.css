@@ -27,10 +27,10 @@
     --color-border-disabled-subtle: GrayText;
     --color-border-info: CanvasText;
     --color-border-info-subtle: CanvasText;
-    --color-border-primary-hover: CanvasText;
+    --color-border-primary-hover: Highlight;
     --color-border-control: CanvasText;
-    --color-border-control-hover: CanvasText;
-    --color-border-error-hover: CanvasText;
+    --color-border-control-hover: Highlight;
+    --color-border-error-hover: Highlight;
     --color-border-brand-control-inner: CanvasText;
     --color-border-overlay: CanvasText;
     --color-border-overlay-subtle: CanvasText;
@@ -492,7 +492,18 @@
   }
 }
 
-/* Nền đổi khi rê chuột, khi bảng nổi đang mở: viền Highlight. Phần tử đang tô Highlight thì viền lùi vào trong 2 px. */
+/* Nền đổi khi rê chuột, khi bảng nổi đang mở: viền Highlight. Phần tử đang tô Highlight thì viền lùi vào trong 2 px.
+   Màu nền khi rê chuột không có đuôi -hover thì thêm hover:forced-hover. */
+@utility forced-hover {
+  @media (forced-colors: active) {
+    --forced-edge: 1px;
+    --forced-edge-color: Highlight;
+    --forced-hover: 1;
+    outline: var(--forced-width) solid var(--forced-color) !important;
+    outline-offset: var(--forced-offset) !important;
+  }
+}
+
 @utility bg-primary-hover {
   @media (forced-colors: active) {
     --forced-edge: 1px;

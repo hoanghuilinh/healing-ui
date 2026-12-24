@@ -92,6 +92,7 @@ FIGMA_FEEDBACK.md
 - Thứ component tự đặt mà nơi dùng cũng truyền được (`ref`, `onX`, `style`, `id`) thì tách khỏi `props` rồi nối cả hai: ref bằng `React.useImperativeHandle`, sự kiện bấm và phím gọi của nơi dùng trước rồi xem `defaultPrevented`. Bốn điều này `check:rules` kiểm.
 - Tên class viết đủ, không ghép bằng `${…}` (Tailwind đọc chữ, không chạy code); `check:rules` báo class không sinh ra CSS.
 - Phần tử bấm được có viền focus riêng, thấy đủ bốn cạnh: vẽ ngoài `focus-visible:shadow-focus-ring`; trong vùng cuộn hoặc khung cắt thì vẽ trong; trên nền đậm viền trong theo màu chữ. `tests/focus-visible.spec.ts` chụp trước và sau khi focus để kiểm, cách làm ở `docs/lessons.md`.
+- Chế độ tương phản cao của Windows bỏ bóng đổ và thay màu nền: khung chỉ có nền thêm `forced-edge`, mục đang chọn `forced-highlight`, nút chính `forced-action`, nền khi rê không có đuôi `-hover` thêm `hover:forced-hover`, đường kẻ vẽ bằng bóng thêm `forced-colors:border-<cạnh>`. Bảng class ở trang `/docs/accessibility`, cơ chế ở `scripts/lib/forced-colors.ts`; `tests/forced-colors.spec.ts` chụp hai chế độ để so.
 - Thứ đặt trên ảnh, video dùng nhóm token overlay (`bg-overlay-*`, `border-overlay-*`, `--gradient-overlay-*`), không dùng `alpha-*` (đảo màu ở giao diện tối); gốc vùng phủ tối ghim `data-theme="dark"`. Bảng chọn ở trang `/docs/colors`; `tests/photo-contrast.spec.ts` đo chữ, icon trên ảnh trắng.
 - Nhánh git: `claude/<chủ-đề>`.
 

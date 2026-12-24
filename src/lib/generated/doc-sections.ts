@@ -1,8 +1,170 @@
-// File sinh ra bởi scripts/mapping-build.ts từ các trang src/app/docs/components/*/page.tsx. Không sửa tay.
+// File sinh ra bởi scripts/mapping-build.ts từ các trang src/app/docs/**/page.tsx. Không sửa tay.
 
 export type DocSection = { page: string; href: string; id: string; title: string }
 
 export const DOC_SECTIONS: readonly DocSection[] = [
+  {
+    "page": "Accessibility",
+    "href": "/docs/accessibility",
+    "id": "built-in",
+    "title": "Có sẵn trong component"
+  },
+  {
+    "page": "Accessibility",
+    "href": "/docs/accessibility",
+    "id": "yours",
+    "title": "Phần của bạn"
+  },
+  {
+    "page": "Accessibility",
+    "href": "/docs/accessibility",
+    "id": "high-contrast",
+    "title": "Tương phản cao (Windows high contrast)"
+  },
+  {
+    "page": "Accessibility",
+    "href": "/docs/accessibility",
+    "id": "before-release",
+    "title": "Kiểm tra trước khi phát hành"
+  },
+  {
+    "page": "Language",
+    "href": "/docs/language",
+    "id": "try",
+    "title": "Thử ngay"
+  },
+  {
+    "page": "Language",
+    "href": "/docs/language",
+    "id": "setup",
+    "title": "Cài đặt"
+  },
+  {
+    "page": "Language",
+    "href": "/docs/language",
+    "id": "priority",
+    "title": "Thứ tự ưu tiên"
+  },
+  {
+    "page": "Language",
+    "href": "/docs/language",
+    "id": "few",
+    "title": "Đổi vài chữ"
+  },
+  {
+    "page": "Language",
+    "href": "/docs/language",
+    "id": "locale",
+    "title": "Chỉ đổi cách viết số, ngày"
+  },
+  {
+    "page": "Language",
+    "href": "/docs/language",
+    "id": "routes",
+    "title": "Nhiều ngôn ngữ trong một ứng dụng"
+  },
+  {
+    "page": "Language",
+    "href": "/docs/language",
+    "id": "pack",
+    "title": "Viết bộ chữ cho ngôn ngữ khác"
+  },
+  {
+    "page": "Language",
+    "href": "/docs/language",
+    "id": "own",
+    "title": "Dùng trong component của bạn"
+  },
+  {
+    "page": "Language",
+    "href": "/docs/language",
+    "id": "server-charts",
+    "title": "Biểu đồ dựng ở server"
+  },
+  {
+    "page": "Language",
+    "href": "/docs/language",
+    "id": "strings",
+    "title": "Bảng chữ"
+  },
+  {
+    "page": "Language",
+    "href": "/docs/language",
+    "id": "api",
+    "title": "API"
+  },
+  {
+    "page": "Radius",
+    "href": "/docs/radius",
+    "id": "scale",
+    "title": "Thang radius"
+  },
+  {
+    "page": "Radius",
+    "href": "/docs/radius",
+    "id": "component",
+    "title": "Radius của component"
+  },
+  {
+    "page": "Radius",
+    "href": "/docs/radius",
+    "id": "avatar",
+    "title": "Avatar"
+  },
+  {
+    "page": "Spacing",
+    "href": "/docs/spacing",
+    "id": "spacing",
+    "title": "Spacing"
+  },
+  {
+    "page": "Spacing",
+    "href": "/docs/spacing",
+    "id": "control-height",
+    "title": "Control height"
+  },
+  {
+    "page": "Spacing",
+    "href": "/docs/spacing",
+    "id": "icon-size",
+    "title": "Icon size"
+  },
+  {
+    "page": "Spacing",
+    "href": "/docs/spacing",
+    "id": "width",
+    "title": "Width"
+  },
+  {
+    "page": "Theming",
+    "href": "/docs/theming",
+    "id": "axes",
+    "title": "Các trục chủ đề"
+  },
+  {
+    "page": "Theming",
+    "href": "/docs/theming",
+    "id": "try",
+    "title": "Thử ngay"
+  },
+  {
+    "page": "Theming",
+    "href": "/docs/theming",
+    "id": "scope",
+    "title": "Cả trang hoặc một vùng"
+  },
+  {
+    "page": "Theming",
+    "href": "/docs/theming",
+    "id": "dark-mode",
+    "title": "Sáng tối"
+  },
+  {
+    "page": "Theming",
+    "href": "/docs/theming",
+    "id": "override",
+    "title": "Ghi đè một token"
+  },
   {
     "page": "Accordion",
     "href": "/docs/components/accordion",

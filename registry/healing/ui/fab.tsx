@@ -15,7 +15,7 @@ const fabVariants = cva(
     "transition-[background-color,color,box-shadow,opacity] duration-100 outline-none motion-reduce:transition-none",
     "shadow-[var(--shadow-lg),var(--shadow-xs-skeuomorphic)] focus-visible:shadow-focus-ring-shadow-xs-skeuomorphic",
     "data-disabled:pointer-events-none data-disabled:opacity-50",
-    "[&_svg]:shrink-0 forced-edge",
+    "[&_svg]:shrink-0 forced-edge hover:forced-hover forced-colors:before:hidden",
     RIM,
   ],
   {

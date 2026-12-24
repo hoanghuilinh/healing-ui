@@ -153,7 +153,7 @@ export default function LanguagePage() {
       </Section>
 
       <Section id="priority" title="Thứ tự ưu tiên">
-        <PropsTable caption="Thứ tự lấy chữ" rows={ORDER.map(([name, what]) => [name, what, ""] as const)} heads={["Chữ lấy từ", "Tác dụng"]} />
+        <PropsTable caption="Thứ tự lấy chữ" rows={ORDER.map(([name, what]) => [name, what, ""] as const)} heads={["Chữ lấy từ", "Tác dụng"]} prose />
         <LabelsProvider locale="vi-VN" labels={LABELS_VI}>
           <FileUploadDropzone size="sm" action="Chọn ảnh" hint="Prop action, chữ sau theo LabelsProvider" />
           <FileUploadDropzone size="sm" hint="LabelsProvider tiếng Việt" />

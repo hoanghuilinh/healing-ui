@@ -306,7 +306,7 @@ const TRIGGER_BASE =
 // Kiểu khung (pill, track): tab là khung bo.
 const PILL: Partial<Record<TabsType, string>> = {
   "pill-brand":
-    "rounded-sm hover:bg-brand-primary-alt hover:text-brand-secondary data-active:forced-highlight data-active:bg-brand-primary-alt data-active:text-brand-secondary data-active:[&_svg]:text-fg-brand-secondary-hover",
+    "rounded-sm hover:forced-hover hover:bg-brand-primary-alt hover:text-brand-secondary data-active:forced-highlight data-active:bg-brand-primary-alt data-active:text-brand-secondary data-active:[&_svg]:text-fg-brand-secondary-hover",
   "pill-gray":
     "rounded-sm hover:bg-primary-hover hover:text-secondary data-active:bg-tertiary data-active:text-secondary data-active:forced-highlight",
   track:

@@ -52,6 +52,7 @@ const SLOT_CLASS = [
   "transition-colors duration-100 motion-reduce:transition-none",
   RIM,
   RIM_GRADIENT,
+  "forced-edge forced-colors:before:hidden",
   // Chưa chọn: nền trắng, viền border-primary 1 phía trong.
   "bg-primary text-secondary before:border before:border-(--color-border-primary)",
   "not-data-disabled:hover:bg-primary-hover not-data-disabled:hover:text-secondary-hover not-data-disabled:hover:before:border-(--color-border-primary-hover)",

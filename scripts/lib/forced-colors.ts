@@ -23,6 +23,7 @@ const RULES: [RegExp, string | null][] = [
   [/^border-white$/, "Canvas"],
   [/^border-disabled/, "GrayText"],
   [/^border-brand(-alt)?$/, "Highlight"],
+  [/^border-.+-hover$/, "Highlight"],
   [/(^|-)border(-|$)/, "CanvasText"],
   // Nền kính (trắng 50% trở lên): nội dung cuộn phía sau sẽ lẫn vào chữ, nên tô đặc.
   [/^alpha-white-[5-9]0$/, "Canvas"],
@@ -142,8 +143,9 @@ ${utility("forced-focus-ring", ["--forced-ring: 1;", "--forced-ring-color: var(-
 ${utility("forced-track", ["--forced-edge: 1px;", "--forced-out: 1px;", ...OUTLINE])}
 /* Khung chỉ có nền: nền thành Canvas nên kẻ viền trong 1 px để còn thấy khung. */
 ${["forced-edge", ...solids].map((n) => utility(n, ["--forced-edge: 1px;", ...OUTLINE])).join("\n")}
-/* Nền đổi khi rê chuột, khi bảng nổi đang mở: viền Highlight. Phần tử đang tô Highlight thì viền lùi vào trong 2 px. */
-${hovers.map((n) => utility(n, ["--forced-edge: 1px;", "--forced-edge-color: Highlight;", "--forced-hover: 1;", ...OUTLINE])).join("\n")}
+/* Nền đổi khi rê chuột, khi bảng nổi đang mở: viền Highlight. Phần tử đang tô Highlight thì viền lùi vào trong 2 px.
+   Màu nền khi rê chuột không có đuôi -hover thì thêm hover:forced-hover. */
+${["forced-hover", ...hovers].map((n) => utility(n, ["--forced-edge: 1px;", "--forced-edge-color: Highlight;", "--forced-hover: 1;", ...OUTLINE])).join("\n")}
 /* 3. Đã chọn: nền Highlight, mọi thứ bên trong theo HighlightText. Phải tắt forced-color-adjust, nếu không trình
    duyệt lót nền Canvas dưới từng dòng chữ; vì vậy cũng phải tự bỏ gradient. */
 ${utility("forced-highlight", HIGHLIGHT)}

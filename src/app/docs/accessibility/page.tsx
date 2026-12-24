@@ -1,0 +1,213 @@
+import type { Metadata } from "next"
+import Link from "next/link"
+
+import { CodeBlock, PropsTable, Section } from "@/components/DocSection"
+import { HighContrastDemo } from "@/components/HighContrastDemo"
+
+export const metadata: Metadata = { title: "Accessibility" }
+
+const C = ({ children }: { children: string }) => (
+  <code className="font-mono text-primary">{children}</code>
+)
+
+const BUILT_IN = [
+  [
+    "Bàn phím",
+    "Phím theo mẫu WAI-ARIA. Bảng phím nằm ở mục Accessibility trên trang của từng component.",
+  ],
+  [
+    "Vòng focus",
+    "Phần tử đang focus luôn thấy rõ, không bị khung cuộn cắt hay phần tử bên cạnh che.",
+  ],
+  [
+    "Trình đọc màn hình",
+    "Tên, vai trò, trạng thái của từng phần. Câu đọc đổi theo ngôn ngữ của ứng dụng.",
+  ],
+  [
+    "Tương phản",
+    "Chữ từ 4,5:1, icon mang nghĩa từ 3:1, ở giao diện sáng, tối, mọi màu brand và neutral.",
+  ],
+  ["Vùng bấm", "Đủ 24 px, hoặc cách nút bên cạnh đủ xa (WCAG 2.5.8)."],
+  [
+    "Phóng to, màn hình hẹp",
+    "Dùng được ở bề rộng 320 px (tương đương phóng to 400% trên màn hình 1280 px), không phải cuộn ngang cả trang.",
+  ],
+  [
+    "Giảm chuyển động",
+    "Người dùng bật giảm chuyển động thì component đổi trạng thái ngay, không trượt, không phóng.",
+  ],
+  [
+    "Tương phản cao",
+    "Khung, mục đang chọn, vòng focus vẫn đủ khi Windows thay hết màu của trang.",
+  ],
+] as const
+
+const CLASSES: [string, React.ReactNode][] = [
+  [
+    "forced-edge",
+    "Khung chỉ thấy được nhờ màu nền hoặc bóng đổ, ví dụ thẻ nền xám. Thêm viền 1 px.",
+  ],
+  [
+    "forced-highlight",
+    <>
+      Mục đang chọn: tô màu chọn của hệ thống, chữ và icon bên trong tự đổi
+      theo. Viết kèm trạng thái: <C>aria-pressed:forced-highlight</C>,{" "}
+      <C>data-checked:forced-highlight</C>.
+    </>,
+  ],
+  [
+    "forced-action",
+    "Nút chính: tô như trên. Khi bị khoá thì bỏ nền, còn viền và chữ xám.",
+  ],
+  [
+    "forced-hover",
+    <>
+      Nền khi rê chuột là màu không có đuôi <C>-hover</C>. Viết{" "}
+      <C>hover:forced-hover</C> thì viền đổi màu thay cho nền.
+    </>,
+  ],
+  [
+    "forced-track",
+    "Rãnh mảnh của thanh tiến trình, thanh trượt: viền nằm ngoài để không che phần đã tô.",
+  ],
+  [
+    "forced-focus-ring",
+    <>
+      Vòng focus bạn tự viết bằng box-shadow:{" "}
+      <C>focus-visible:forced-focus-ring</C>.
+    </>,
+  ],
+  [
+    "forced-colors:border",
+    <>
+      Đường kẻ vẽ bằng bóng inset: thêm viền thật ở đúng cạnh đó, ví dụ{" "}
+      <C>forced-colors:border-b</C>.
+    </>,
+  ],
+  [
+    "forced-color-adjust-none",
+    "Màu mang nghĩa như ô chọn màu, cột biểu đồ: giữ nguyên màu. Luôn kèm chữ.",
+  ],
+]
+
+const OPTION = `<button
+  type="button"
+  aria-pressed={selected}
+  className="rounded-lg bg-secondary p-xl outline-none forced-edge
+    hover:bg-secondary-hover focus-visible:shadow-focus-ring
+    aria-pressed:bg-brand-primary aria-pressed:forced-highlight"
+>
+  {name}
+  {selected && <CheckIcon className="size-5 text-fg-brand-primary" />}
+</button>`
+
+const LINK = "text-brand-secondary underline underline-offset-2"
+const LIST = "flex flex-col gap-xs pl-xl text-sm text-secondary"
+
+export default function AccessibilityPage() {
+  return (
+    <div className="flex flex-col gap-6xl py-7xl">
+      <header className="flex max-w-prose flex-col gap-md">
+        <h1 className="text-display-sm font-semibold">Accessibility</h1>
+        <p className="text-md text-tertiary">
+          Component dựng theo WCAG 2.2 mức AA. Trang này ghi phần nào đã có sẵn,
+          phần nào bạn cần làm, và cách giữ giao diện rõ ở chế độ tương phản cao
+          của Windows.
+        </p>
+      </header>
+
+      <Section
+        id="built-in"
+        title="Có sẵn trong component"
+        note="Mỗi lần đổi code, máy kiểm lại trên mọi trang docs: axe, vòng focus, năm bề rộng màn hình, tương phản cao."
+      >
+        <PropsTable
+          caption="Việc component đã lo"
+          rows={BUILT_IN.map(([name, what]) => [name, what, ""] as const)}
+          heads={["Việc", "Có sẵn"]}
+          prose
+        />
+        <p className="text-sm text-tertiary">
+          Đổi câu đọc sang tiếng Việt, tiếng Nhật: trang{" "}
+          <Link href="/docs/language" className={LINK}>
+            Language
+          </Link>
+          .
+        </p>
+      </Section>
+
+      <Section
+        id="yours"
+        title="Phần của bạn"
+        note="Component không biết nội dung của bạn, nên vài việc chỉ bạn làm được."
+      >
+        <ul className={`${LIST} list-disc`}>
+          <li>
+            Đặt tên: <C>accessibleLabel</C> cho nút chỉ có icon, <C>alt</C> cho
+            ảnh mang nội dung, <C>Label</C> cho ô nhập. Placeholder không thay
+            được nhãn.
+          </li>
+          <li>
+            Chọn cấp tiêu đề cho Card, Chart card (<C>level</C>), Accordion (
+            <C>headingLevel</C>) theo đúng thứ tự h1, h2, h3 của trang.
+          </li>
+          <li>Báo trạng thái bằng chữ hoặc icon, không chỉ bằng màu.</li>
+          <li>
+            Ghi <C>lang</C> trên thẻ html và đặt tiêu đề riêng cho từng trang.
+          </li>
+          <li>
+            Xoá hoặc ẩn phần tử đang focus thì đưa focus tới chỗ kế tiếp, đừng
+            để người dùng bàn phím rơi về đầu trang.
+          </li>
+        </ul>
+      </Section>
+
+      <Section
+        id="high-contrast"
+        title="Tương phản cao (Windows high contrast)"
+        note="Người dùng bật Contrast themes thì Windows thay mọi màu chữ, nền, viền bằng vài màu họ đã chọn, bỏ bóng đổ và gradient."
+      >
+        <p className="text-sm text-secondary">
+          Component cài từ @healing không cần làm gì thêm. Component bạn tự viết
+          bằng token cũng tự đúng phần lớn: <C>inset-ring</C>, <C>ring</C>,{" "}
+          <C>shadow-focus-ring</C>, <C>bg-*-hover</C> và <C>opacity-50</C> của
+          phần tử bị khoá đã có bản cho chế độ này. Khung hoặc trạng thái chỉ
+          khác nhau ở màu nền thì thêm một class:
+        </p>
+        <PropsTable
+          caption="Class cho chế độ tương phản cao"
+          rows={CLASSES.map(([name, what]) => [name, what, ""] as const)}
+          heads={["Class", "Dùng khi"]}
+        />
+        <HighContrastDemo />
+        <CodeBlock code={OPTION} />
+        <h3 className="text-md font-semibold">Cách thử</h3>
+        <ul className={`${LIST} list-disc`}>
+          <li>
+            Chrome, Edge: mở DevTools, tab Rendering, chọn forced-colors:
+            active.
+          </li>
+          <li>Windows: Alt trái + Shift trái + Print Screen.</li>
+          <li>
+            Playwright: <C>{'page.emulateMedia({ forcedColors: "active" })'}</C>
+            .
+          </li>
+        </ul>
+      </Section>
+
+      <Section
+        id="before-release"
+        title="Kiểm tra trước khi phát hành"
+        note="Máy chỉ tìm được một phần lỗi. Năm việc sau làm bằng tay, ở từng luồng chính."
+      >
+        <ol className={`${LIST} list-decimal`}>
+          <li>Cất chuột, đi hết trang bằng Tab, Enter, Esc và phím mũi tên.</li>
+          <li>Phóng to trình duyệt 400%.</li>
+          <li>Bật giảm chuyển động, xem lại các bước vừa đi.</li>
+          <li>Bật tương phản cao, xem lại lần nữa.</li>
+          <li>Nghe trang bằng VoiceOver (macOS, iOS), NVDA hoặc TalkBack.</li>
+        </ol>
+      </Section>
+    </div>
+  )
+}

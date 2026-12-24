@@ -410,7 +410,7 @@ function ChartLegendList({
                 onClick={() => onToggle(item.key)}
                 className={cn(
                   LEGEND_ITEM,
-                  "cursor-pointer transition-colors duration-100 outline-none hover:bg-tertiary focus-visible:shadow-focus-ring motion-reduce:transition-none",
+                  "cursor-pointer transition-colors duration-100 outline-none hover:bg-tertiary hover:forced-hover focus-visible:shadow-focus-ring motion-reduce:transition-none",
                   off && "[&>*]:opacity-40"
                 )}
               >

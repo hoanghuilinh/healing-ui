@@ -310,3 +310,18 @@ Kinh nghiệm rút ra khi làm Healing UI (Figma sang code), để phiên sau kh
 - **Figma, paint gắn biến có độ trong suốt**: đặt thêm `opacity` của mình thì component gốc hiện, bản đặt ra ngoài không theo. Tạo biến đã có sẵn độ trong suốt.
 - **Figma, chữ rỗng rộng 0** vẫn rộng 0 sau khi điền chữ, kể cả khi đặt `FILL` (mỗi dòng một chữ cái). Đặt `FIXED`, `resize()` theo khung cha rồi mới `FILL`; điền chữ xong phải xem ảnh.
 - **Figma, tấm phủ thêm vào khung ảnh bo góc** thì khung đó phải bật `clipsContent`, nếu không tấm phủ lòi ra ở góc.
+
+## 24/12/2026: chế độ tương phản cao (forced-colors)
+
+- **Trình duyệt lót nền Canvas dưới từng dòng chữ.** Tô `Highlight` mà không tắt `forced-color-adjust` thì chữ nằm trên một vệt trắng. Tắt rồi thì màu gốc của mọi phần tử con quay lại, kể cả gradient: phải tự đặt `color: inherit`, nền trong suốt, bỏ `background-image`.
+- **`background: currentColor` bị đổi thành Canvas**, nên chấm và gạch vẽ bằng nền biến mất; viền, outline dùng `currentColor` thì vẫn theo màu chữ.
+- **Màu chữ, viền trong svg không bị đổi**: biểu đồ giữ màu gốc, chữ trong svg phải tự đặt CanvasText.
+- **`@utility` trùng tên class có sẵn của Tailwind không thay class đó mà cộng thêm.** Nhờ vậy một tệp tokens sửa được mọi chỗ đang dùng `inset-ring`, `ring`, `opacity-50`, kể cả code của nơi dùng.
+- **Viền trong bằng outline bị con có nền riêng che** (`sticky`, `absolute`, vùng cuộn). Khung như vậy cần `border` thật; panel vuông trong khung bo góc thì mọi lớp ở giữa phải `rounded-[inherit]`.
+- **tailwind-merge gộp cả `forced-colors:border`**: viết sau `forced-colors:border-l-3` là mất cạnh trái. Viền bốn cạnh viết trước, cạnh riêng viết sau.
+- **Bảng màu tối của Windows lộ lỗi khác bảng màu sáng**: xem cả hai.
+- **Trang đóng không cho thấy khung nổi**: phải mở từng menu, hộp thoại, ngăn kéo rồi mới xem. Trạng thái rê chuột cũng vậy, quét bằng máy: chụp trước và sau khi rê ở hai chế độ, chỗ nào chế độ thường đổi mà tương phản cao không đổi là chỗ thiếu.
+- **Phép đo bỏ qua phần tử biến mất là phép đo giấu lỗi.** Test focus từng lặng lẽ bỏ qua khung nội dung tab của Code block vì nó bị gỡ khi đổi tab. Không tìm thấy thứ cần đo thì phải báo, không được coi là đạt.
+- **Thư viện viết màu thẳng vào `style` thì class của mình không có tác dụng** (nhãn của Recharts): nhìn màu thật bằng `getComputedStyle`, đừng tin class.
+- **Một chế độ hiển thị khác là cách soát lại giao diện thường.** Ba lỗi của giao diện thường chỉ thấy khi xem ảnh tương phản cao.
+- **Docs khuyên gì thì ví dụ phải làm đúng thế**: ví dụ chọn gói ban đầu chỉ khác nhau bằng màu nền, ngay dưới dòng "không báo trạng thái chỉ bằng màu".

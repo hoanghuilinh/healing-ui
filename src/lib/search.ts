@@ -36,7 +36,7 @@ export const SEARCH_ITEMS: readonly SearchItem[] = DOCS_NAV.flatMap((g) =>
 
 export const SECTIONS_GROUP = "Mục trong trang"
 
-/** Tiêu đề mục trong trang component (sinh bởi pnpm mapping:build); chỉ tìm khi đã gõ chữ. */
+/** Tiêu đề mục trong trang docs (sinh bởi pnpm mapping:build); chỉ tìm khi đã gõ chữ. */
 export const SECTION_ITEMS: readonly SearchItem[] = DOC_SECTIONS.map((d) => ({
   label: d.title,
   href: `${d.href}#${d.id}`,

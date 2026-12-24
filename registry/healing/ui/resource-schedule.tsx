@@ -320,7 +320,7 @@ function ResourceSchedule({
                       }}
                       className={cn(
                         "absolute inset-y-1.5 flex min-w-0 cursor-pointer flex-col items-start justify-center gap-xxs overflow-hidden rounded-sm px-md text-left text-xs inset-ring outline-none",
-                        "transition-colors duration-100 focus-visible:z-10 focus-visible:shadow-focus-ring aria-pressed:forced-highlight motion-reduce:transition-none",
+                        "transition-colors duration-100 hover:forced-hover focus-visible:z-10 focus-visible:shadow-focus-ring aria-pressed:forced-highlight motion-reduce:transition-none",
                         CHIP[e.color ?? "brand"]
                       )}
                     >

@@ -93,7 +93,7 @@ export default function CodeBlockPage() {
           <li>Mã nằm trong pre và code; pre có tabIndex 0 để cuộn ngang bằng phím khi mã dài.</li>
           <li>Số dòng aria-hidden: trình đọc màn hình chỉ đọc mã.</li>
           <li>Nút chép tên &quot;Copy code&quot;, bấm xong đổi tên &quot;Copied&quot; và báo qua role status.</li>
-          <li>Tab là tablist của Base UI: mũi tên trái phải đổi tab; nút chép ở đầu khung chép mã của tab đang chọn.</li>
+          <li>Tab là tablist của Base UI: mũi tên trái phải đổi tab, phím Tab đi thẳng vào vùng mã; nút chép ở đầu khung chép mã của tab đang chọn.</li>
           <li>Nút Show more có aria-expanded và aria-controls trỏ tới khối mã.</li>
         </>
       }

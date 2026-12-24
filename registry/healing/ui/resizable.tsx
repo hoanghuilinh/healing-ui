@@ -290,7 +290,7 @@ function ResizableHandle({ withHandle = true, step = 5, className, onKeyDown, on
           "absolute bg-(--color-border-secondary) transition-colors duration-100 motion-reduce:transition-none",
           // Figma: đường 1 px nằm ở px 12..13 của vùng 24 (không dịch nửa px cho khỏi nhoè); 2 px thì 11..13.
           horizontal ? "inset-y-0 left-1/2 w-px" : "inset-x-0 top-1/2 h-px",
-          "group-hover/handle:bg-(--color-border-primary)",
+          "group-hover/handle:bg-(--color-border-primary) forced-colors:group-hover/handle:bg-[Highlight]",
           // Focus và đang kéo: đường 2 px border-brand.
           horizontal
             ? "group-focus-visible/handle:w-0.5 group-focus-visible/handle:-translate-x-1/2 group-data-dragging/handle:w-0.5 group-data-dragging/handle:-translate-x-1/2"

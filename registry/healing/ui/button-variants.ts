@@ -19,8 +19,9 @@ const buttonVariants = cva(
     "transition-[background-color,color,box-shadow,opacity] duration-100 outline-none motion-reduce:transition-none",
     "data-disabled:pointer-events-none data-disabled:not-data-loading:opacity-50",
     "[&_svg]:shrink-0",
-    // Tương phản cao: nút nào cũng có viền; nút chính (primary, tactile) tô màu Highlight.
-    "forced-edge",
+    // Tương phản cao: nút nào cũng có viền (thay cho lớp viền ::before), rê chuột thì viền đổi màu Highlight; nút chính
+    // (primary, tactile) tô màu Highlight.
+    "forced-edge hover:forced-hover forced-colors:before:hidden",
     RIM,
   ],
   {

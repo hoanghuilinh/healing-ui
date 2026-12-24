@@ -1,10 +1,11 @@
 // Class viết ra phải sinh CSS. Tailwind bỏ qua trong im lặng tên nó không biết nên không ai thấy lỗi, chỉ thấy thiếu nét
 // (23/12/2026: ô Prompt input không có viền focus, nền trình phát video trong suốt, tay nắm chọn màu mất viền trắng).
-// Bốn loại lỗi:
+// Năm loại lỗi:
 //   1. Tên không có: bg-white (theme đã bỏ màu có sẵn của Tailwind), bg-primary_alt, text-2xl.
 //   2. Tên ghép chuỗi: `${FOCUS}:shadow-sm`. Tailwind đọc chữ trong tệp, không chạy code: viết đủ tên.
 //   3. Biến không khai báo: border-(--color-khong-co), var(--khong-co).
 //   4. outline-2 thiếu outline-solid cùng tiền tố: outline-none ở cùng phần tử giữ kiểu nét "none" nên không vẽ gì.
+//   5. Đường kẻ vẽ bằng bóng trong (shadow-[inset_0_-1px_0_…]) thiếu viền cho tương phản cao: Windows bỏ mọi bóng.
 import { readFileSync } from "node:fs"
 import { createRequire } from "node:module"
 import { join, relative } from "node:path"
@@ -16,6 +17,8 @@ const THEME = "src/app/globals.css"
 /** Tên dùng để đánh dấu, không cần CSS. */
 const MARKER = /^((group|peer)(\/[\w-]+)?|dark|recharts-[\w-]+|ProseMirror[\w-]*)$/
 const CLASS_CALL = /^(cn|cva|cx|clsx|twMerge)$/
+/** Bóng trong không nhoè, màu viền hoặc màu icon: đường kẻ. rtl: đi kèm đường kẻ chính, viền logic đã lo cả hai chiều. */
+const HAIRLINE = /^(?!rtl:).*shadow-\[inset_-?[\d.]+(px)?_-?[\d.]+(px)?_0_var\(--color-(border|fg)/
 /** Biến do Base UI đặt lúc chạy. */
 const BASE_UI_VAR =
   /^--(accordion-panel|collapsible-panel|popup|positioner)-(width|height)$|^--(anchor|available)-(width|height)$|^--transform-origin$|^--drawer-(swipe|keyboard)-[\w-]+$|^--(scroll-area|toast|tabs|active-tab|slider|nested)[\w-]*$/
@@ -93,6 +96,9 @@ export const check: Check = {
         // Hằng số ngoài className: coi là class khi ít nhất nửa số chữ là class thật và có một class dạng a-b, a:b.
         if (!sure && (wrong.length > names.length / 2 || !names.some((n) => /[-:]/.test(n) && valid(n)))) return
         for (const n of wrong) report(`${at(node)}  [classes]  class không sinh CSS: ${n}`)
+        const line = names.find((n) => HAIRLINE.test(n))
+        if (line && !names.some((n) => /forced-(colors:.*border|edge|highlight)/.test(n)))
+          report(`${at(node)}  [classes]  thêm forced-colors:border-… cạnh ${line}, thiếu thì đường kẻ mất trong tương phản cao`)
         // Nét đứt, nét chấm đã đặt kiểu riêng (outline-dashed…): không cần outline-solid.
         if (/outline-(dashed|dotted|double)/.test(text)) return
         for (const n of names) {

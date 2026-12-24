@@ -387,7 +387,7 @@ function CodeBlockTabs({
               value={item.value}
               data-slot="code-block-tabs-trigger"
               // Vòng focus vẽ phía trong: hàng tab là khung cuộn, cắt phần tràn ra ngoài.
-              className="shrink-0 cursor-pointer rounded-sm px-md py-xs text-sm font-semibold text-quaternary outline-none hover:text-primary focus-visible:inset-ring-2 focus-visible:inset-ring-(--color-focus-ring) data-active:text-primary forced-colors:data-active:underline forced-colors:data-active:decoration-2 forced-colors:data-active:underline-offset-4"
+              className="shrink-0 cursor-pointer rounded-sm px-md py-xs text-sm font-semibold text-quaternary outline-none hover:text-primary focus-visible:inset-ring-2 focus-visible:inset-ring-(--color-focus-ring) data-active:text-primary forced-colors:data-active:underline forced-colors:data-active:decoration-[Highlight] forced-colors:data-active:decoration-2 forced-colors:data-active:underline-offset-4"
             >
               {item.label}
             </TabsPrimitive.Tab>
@@ -401,6 +401,8 @@ function CodeBlockTabs({
         <TabsPrimitive.Panel
           key={item.value}
           value={item.value}
+          // Phím Tab đi thẳng vào vùng mã bên trong (khung cuộn, có vòng focus riêng), không dừng thêm ở panel.
+          tabIndex={-1}
           className="p-md outline-none"
         >
           <CodeBlock

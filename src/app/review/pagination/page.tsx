@@ -108,8 +108,8 @@ function PageInput() {
   return <Input size="sm" aria-label="Page number" defaultValue="1" className="w-9 px-0 text-center" />
 }
 
-const PAGE = "w-[1216px] shadow-[inset_0_1px_0_var(--color-border-secondary)] pt-3xl"
-const CARD = "w-[1216px] shadow-[inset_0_1px_0_var(--color-border-secondary)] pt-xl pr-4xl pb-2xl pl-4xl"
+const PAGE = "w-[1216px] shadow-[inset_0_1px_0_var(--color-border-secondary)] forced-colors:border-t pt-3xl"
+const CARD = "w-[1216px] shadow-[inset_0_1px_0_var(--color-border-secondary)] forced-colors:border-t pt-xl pr-4xl pb-2xl pl-4xl"
 
 function Desktop({ type }: { type: string }) {
   const details = <PaginationDetails>Page 1 of 10</PaginationDetails>
@@ -254,7 +254,7 @@ function Mobile({ type }: { type: string }) {
   return (
     <Pagination
       className={cn(
-        "justify-between shadow-[inset_0_1px_0_var(--color-border-secondary)]",
+        "justify-between shadow-[inset_0_1px_0_var(--color-border-secondary)] forced-colors:border-t",
         type === "card-default" ? "w-[393px] px-2xl py-xl" : "w-[361px] pt-2xl"
       )}
     >

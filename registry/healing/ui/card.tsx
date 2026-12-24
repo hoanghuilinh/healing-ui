@@ -54,7 +54,7 @@ function Card({ variant = "outline", size = "md", selected = false, interactive 
         "relative flex flex-col overflow-hidden text-primary",
         SIZE[size],
         v.base,
-        interactive && [v.hover, variant === "elevated" ? "has-focus-visible:shadow-focus-ring-shadow-sm" : "has-focus-visible:shadow-focus-ring"],
+        interactive && [v.hover, "hover:forced-hover", variant === "elevated" ? "has-focus-visible:shadow-focus-ring-shadow-sm" : "has-focus-visible:shadow-focus-ring"],
         // Figma: viền chọn 2 px vẽ đè (stroke không chiếm chỗ), thẻ không đổi cỡ khi chọn.
         isSelected &&
           "border-0 [--card-bw:0px] after:pointer-events-none after:absolute after:inset-0 after:z-20 after:rounded-[inherit] after:border-2 after:border-(--color-border-brand)",

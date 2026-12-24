@@ -440,7 +440,7 @@ function EventCalendarRoot({
         onClick={() => onEventSelect?.(e)}
         className={cn(
           "group/event flex h-6 w-full min-w-0 cursor-pointer items-center gap-xs rounded-sm px-md text-xs inset-ring outline-none",
-          "transition-colors duration-100 focus-visible:shadow-focus-ring aria-pressed:forced-highlight motion-reduce:transition-none",
+          "transition-colors duration-100 hover:forced-hover focus-visible:shadow-focus-ring aria-pressed:forced-highlight motion-reduce:transition-none",
           CHIP[color],
           outside && "opacity-50 forced-colors:opacity-100"
         )}
@@ -537,7 +537,7 @@ function EventCalendarRoot({
         }}
         className={cn(
           "group/event absolute flex min-w-0 cursor-pointer flex-col items-stretch gap-xxs overflow-hidden rounded-sm px-md py-sm text-left text-xs inset-ring outline-none",
-          "transition-colors duration-100 focus-visible:z-10 focus-visible:shadow-focus-ring aria-pressed:forced-highlight motion-reduce:transition-none",
+          "transition-colors duration-100 hover:forced-hover focus-visible:z-10 focus-visible:shadow-focus-ring aria-pressed:forced-highlight motion-reduce:transition-none",
           CHIP[color]
         )}
       >

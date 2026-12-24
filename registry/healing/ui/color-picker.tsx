@@ -52,7 +52,7 @@ function ColorSwatchItem({
       className={cn(
         "group/swatch flex size-6 items-center justify-center rounded-full outline-none",
         "data-checked:[&>[data-slot=color-swatch]]:shadow-[0_0_0_2px_var(--color-bg-primary),0_0_0_4px_var(--color-fg-primary)]",
-        "forced-colors:data-checked:[&>[data-slot=color-swatch]]:outline-2 forced-colors:data-checked:[&>[data-slot=color-swatch]]:outline-solid forced-colors:data-checked:[&>[data-slot=color-swatch]]:outline-offset-2 forced-colors:data-checked:[&>[data-slot=color-swatch]]:outline-[CanvasText]",
+        "forced-colors:data-checked:[&>[data-slot=color-swatch]]:outline-2 forced-colors:data-checked:[&>[data-slot=color-swatch]]:outline-solid forced-colors:data-checked:[&>[data-slot=color-swatch]]:outline-offset-2 forced-colors:data-checked:[&>[data-slot=color-swatch]]:outline-[Highlight]",
         "not-data-checked:hover:[&>[data-slot=color-swatch]]:shadow-[0_0_0_4px_var(--color-alpha-black-10)]",
         "hover:[&>[data-slot=color-swatch]]:after:inset-ring-(--color-alpha-black-20)",
         "not-data-checked:focus-visible:[&>[data-slot=color-swatch]]:shadow-focus-ring",

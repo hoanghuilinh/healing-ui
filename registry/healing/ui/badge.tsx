@@ -201,7 +201,7 @@ function Badge({
           onClick={onRemove}
           className={cn(
             "relative inline-flex size-4 shrink-0 cursor-pointer items-center justify-center p-xxs outline-none",
-            "transition-colors duration-100 focus-visible:shadow-focus-ring motion-reduce:transition-none [&_svg]:size-3",
+            "transition-colors duration-100 hover:forced-hover focus-visible:shadow-focus-ring motion-reduce:transition-none [&_svg]:size-3",
             pill ? "rounded-full" : "rounded-xxs",
             type === "solid"
               ? BADGE_CLOSE_SOLID[color]

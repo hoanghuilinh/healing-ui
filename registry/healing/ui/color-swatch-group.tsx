@@ -85,9 +85,10 @@ function ColorSwatchGroupItem({ color, name, className, ...props }: ColorSwatchG
       className={cn(
         "group/swatch flex shrink-0 items-center justify-center rounded-full outline-none",
         "data-checked:shadow-[0_0_0_2px_var(--color-bg-primary),0_0_0_4px_var(--color-fg-primary)]",
-        // Tương phản cao không vẽ bóng: vòng chọn là outline 2 px; đang focus thì dày 4 px, màu Highlight.
-        "forced-colors:data-checked:outline-2 forced-colors:data-checked:outline-offset-2 forced-colors:data-checked:outline-solid forced-colors:data-checked:outline-[CanvasText]",
-        "forced-colors:data-checked:focus-visible:outline-4 forced-colors:data-checked:focus-visible:outline-solid forced-colors:data-checked:focus-visible:outline-[Highlight]",
+        // Tương phản cao không vẽ bóng: vòng chọn là outline Highlight 2 px, đang focus thì dày 4 px. Viết [2px] vì outline-2
+        // khi focus nhường cho vòng focus chung (forced-colors.css), dày đúng bằng vòng chọn nên không thấy khác.
+        "forced-colors:data-checked:outline-[2px] forced-colors:data-checked:outline-offset-2 forced-colors:data-checked:outline-solid forced-colors:data-checked:outline-[Highlight]",
+        "forced-colors:data-checked:focus-visible:outline-4 forced-colors:data-checked:focus-visible:outline-solid",
         "not-data-checked:not-data-disabled:hover:shadow-[0_0_0_4px_var(--color-alpha-black-10)]",
         "not-data-checked:focus-visible:shadow-focus-ring",
         "data-checked:focus-visible:shadow-[0_0_0_2px_var(--color-bg-primary),0_0_0_4px_var(--color-fg-primary),0_0_0_6px_var(--color-focus-ring)]",

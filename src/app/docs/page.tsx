@@ -60,6 +60,12 @@ export default function IntroductionPage() {
             : {ready} trên {COMPONENTS.length} component đã có trang; phần còn
             lại ghi &quot;Coming soon&quot;.
           </li>
+          <li>
+            <Link href="/docs/accessibility" className={LINK}>
+              Accessibility
+            </Link>
+            : phần component đã lo sẵn, phần bạn cần làm.
+          </li>
         </ul>
       </section>
     </article>

@@ -2,6 +2,14 @@
 
 Thay đổi của component phát hành qua registry `@healing` (cài bằng `npx shadcn add @healing/<tên>`). Component Stable: mọi thay đổi sau đều ghi ở đây (docs/components-plan.md F3).
 
+## 24/12/2026
+
+- **Chế độ tương phản cao của Windows (Contrast themes)**: mọi component, block giữ đủ khung, đường kẻ, mục đang chọn, vòng focus và viền đổi màu khi rê chuột. Trước đây Windows bỏ bóng đổ và thay màu nền nên nút, ô nhập, thẻ mất khung, không biết mục nào đang chọn, không thấy đang đứng ở đâu bằng bàn phím. Không phải đổi code: cập nhật `@healing/tokens` rồi cập nhật component đang dùng.
+- **Class cho component bạn tự viết** ở chế độ này: `forced-edge`, `forced-highlight`, `forced-action`, `forced-hover`, `forced-track`, `forced-focus-ring`. Dùng class nào khi nào: trang [Accessibility](https://healing-ui.vercel.app/docs/accessibility), trang mới, ghi cả phần component đã lo sẵn và phần bạn cần làm.
+- **Code block** có tab: phím Tab đi từ hàng tab thẳng vào vùng mã, không còn dừng thêm ở một chỗ không thấy viền focus.
+- **Event calendar** dạng tháng: các tuần cao bằng nhau và không đè lên nhau khi khung thấp.
+- **Biểu đồ**: chữ ghi trên đường mục tiêu và vùng dự báo (Line, Area, Bar, Combo, Candlestick) đủ tương phản ở giao diện sáng và tối.
+
 ## 23/12/2026
 
 - **Chữ, icon, nút đặt trên ảnh và video luôn đọc được**, kể cả trên ảnh sáng, và giống nhau ở giao diện sáng, tối. Trước đây các lớp phủ dùng màu đảo theo giao diện: ở giao diện tối nút, thanh tua, dải kính chìm vào hình; trên ảnh sáng chữ trắng gần như mất. Đổi ở Video player, Slider `tone="overlay"`, Close button `dark-background` và các block có chữ trên ảnh (blog, content, cta, hero, log-in, metrics, navbar, sign-up, team, testimonial, chat-01).
