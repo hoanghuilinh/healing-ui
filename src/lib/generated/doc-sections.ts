@@ -9118,6 +9118,18 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Ba vùng, không núm"
   },
   {
+    "page": "Resizable",
+    "href": "/docs/components/resizable",
+    "id": "sidebar",
+    "title": "Thanh bên theo px, có nút ẩn hiện"
+  },
+  {
+    "page": "Resizable",
+    "href": "/docs/components/resizable",
+    "id": "saved",
+    "title": "Nhớ bố cục, nhóm lồng nhau"
+  },
+  {
     "page": "Resource schedule",
     "href": "/docs/components/resource-schedule",
     "id": "installation",

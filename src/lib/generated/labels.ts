@@ -469,6 +469,15 @@ export const COMPONENT_LABELS: Readonly<Record<string, readonly LabelRow[]>> = {
     ["met","met","đạt","達成"],
     ["failed","not met","không đạt","条件を満たしていません"],
   ],
+  "resizable": [
+    ["left","Move left","Dời sang trái","左へ移動"],
+    ["right","Move right","Dời sang phải","右へ移動"],
+    ["up","Move up","Dời lên","上へ移動"],
+    ["down","Move down","Dời xuống","下へ移動"],
+    ["collapse","Collapse {side} panel","Thu gọn vùng {SIDES[side]}","{SIDES[side]}のパネルを折りたたむ"],
+    ["expand","Expand {side} panel","Mở vùng {SIDES[side]}","{SIDES[side]}のパネルを開く"],
+    ["reset","Reset size","Về cỡ ban đầu","元のサイズに戻す"],
+  ],
   "resource-schedule": [
     ["resources","Resources","Nguồn lực","リソース"],
     ["empty","{name}, no events","{name}, không có sự kiện","{name}、予定なし"],

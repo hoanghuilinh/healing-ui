@@ -27,6 +27,13 @@ const HUES: Record<string, string> = {
   Yellow: "黄色",
 }
 
+const SIDES: Record<string, string> = {
+  left: "左",
+  right: "右",
+  top: "上",
+  bottom: "下",
+}
+
 const LABELS_JA = {
   alert: { close: "お知らせを閉じる" },
   "assistant-message": {
@@ -376,6 +383,15 @@ const LABELS_JA = {
   "resource-schedule": {
     resources: "リソース",
     empty: (name: string) => `${name}、予定なし`,
+  },
+  resizable: {
+    left: "左へ移動",
+    right: "右へ移動",
+    up: "上へ移動",
+    down: "下へ移動",
+    collapse: (side: string) => `${SIDES[side]}のパネルを折りたたむ`,
+    expand: (side: string) => `${SIDES[side]}のパネルを開く`,
+    reset: "元のサイズに戻す",
   },
   "rich-text-editor": {
     formatting: "書式",

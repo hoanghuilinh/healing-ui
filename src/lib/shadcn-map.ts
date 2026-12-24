@@ -869,19 +869,29 @@ export const TAG_INPUT_SHADCN_MAP: readonly ShadcnMapRow[] = [
 
 export const RESIZABLE_SHADCN_MAP: readonly ShadcnMapRow[] = [
   [
-    "<ResizablePanelGroup direction>",
-    "Giống",
-    "Tự dựng (không dùng react-resizable-panels); onLayout giữ tên",
+    "<ResizablePanelGroup orientation>",
+    "Khác có lý do",
+    "direction (Figma dùng orientation cho hướng của đường chia); tự dựng, không dùng react-resizable-panels",
+  ],
+  [
+    "<ResizablePanelGroup defaultLayout onLayoutChanged>",
+    "Khác có lý do",
+    "defaultLayout, onLayoutCommitted giữ cả đơn vị và trạng thái đóng mở; autoSaveId tự nhớ trong trình duyệt",
   ],
   [
     "<ResizablePanel defaultSize minSize maxSize collapsible>",
-    "Giống",
-    "Phần trăm; chưa có đơn vị px",
+    "Khác có lý do",
+    'Số là phần trăm (shadcn hiện tại: px); px viết "240px"',
+  ],
+  [
+    "panelRef.current.collapse()",
+    "Khác có lý do",
+    "Prop collapsed, onCollapsedChange",
   ],
   [
     "<ResizableHandle withHandle />",
     "Khác có lý do",
-    "withHandle mặc định true theo Figma showGrip (đường mảnh chưa đạt 3:1)",
+    "withHandle mặc định true theo Figma showGrip (đường mảnh chưa đạt 3:1); bấm vào tay nắm mở menu đổi cỡ",
   ],
 ]
 

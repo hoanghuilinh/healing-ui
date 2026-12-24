@@ -194,6 +194,18 @@
       ]
     },
     {
+      "name": "resizable-layout",
+      "type": "registry:lib",
+      "title": "Resizable layout",
+      "description": "Phần tính cỡ của Resizable: phần trăm, px, chỗ còn lại, giới hạn, thu gọn; parseLayout đọc bố cục đã lưu trong cookie. Không cần thư viện.",
+      "files": [
+        {
+          "path": "registry/healing/lib/resizable-layout.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "tree",
       "type": "registry:lib",
       "title": "Tree",
@@ -1212,11 +1224,15 @@
       "name": "resizable",
       "type": "registry:ui",
       "title": "Resizable",
-      "description": "Các vùng đổi kích thước được theo W3C APG Window splitter (không thêm thư viện): ResizablePanelGroup (direction), ResizablePanel (defaultSize, minSize, maxSize, collapsible), ResizableHandle (role separator, kéo, phím).",
+      "description": "Các vùng đổi kích thước được theo W3C APG Window splitter (không thêm thư viện): ResizablePanelGroup (direction, autoSaveId nhớ bố cục), ResizablePanel (cỡ theo phần trăm hoặc px, thu gọn được), ResizableHandle (kéo, phím, hoặc bấm để mở menu đổi cỡ).",
+      "dependencies": ["@healing-icons/react"],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
-        "@healing/scroll-focus"
+        "@healing/labels",
+        "@healing/resizable-layout",
+        "@healing/scroll-focus",
+        "@healing/menu"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/resizable",
       "files": [

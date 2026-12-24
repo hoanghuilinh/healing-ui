@@ -55,6 +55,14 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
   - Phím tắt chạy ở bất kỳ đâu trong trình phát, trước đây chỉ có tác dụng ở vài chỗ: Space hoặc K, M, F, thêm C (phụ đề), ← → (tua 5 giây).
   - Đang phát thì thanh điều khiển ẩn sau 3 giây không động tới. Trên điện thoại, chạm lần đầu chỉ gọi thanh hiện lại; trước đây có thể bấm trúng nút đang ẩn.
   - Phụ đề không còn bị thanh điều khiển che. Toàn màn hình thấy trọn hình (trước đây bị cắt khi màn không phải 16:9), có tooltip, và mở được trên iPhone.
+- **Resizable**: nhớ bố cục, đặt cỡ theo px, và đổi cỡ được mà không cần kéo. Không thêm thư viện.
+  - `autoSaveId` nhớ cỡ và trạng thái đóng mở trong trình duyệt. Muốn đúng ngay từ lần hiện đầu tiên thì lưu cookie bằng `onLayoutCommitted`, đọc lại bằng `parseLayout` (mục registry `resizable-layout`, tự cài cùng) rồi đưa vào `defaultLayout`.
+  - `defaultSize`, `minSize`, `maxSize`, `collapsedSize`, `step` nhận thêm "240px": thanh bên giữ nguyên bề rộng khi cửa sổ đổi cỡ. Số vẫn là phần trăm như trước.
+  - `collapsed` và `onCollapsedChange` để một nút trên trang cũng đóng mở được vùng; `defaultCollapsed` để đóng sẵn.
+  - Vùng `collapsible` thu gọn được cả bằng cách kéo quá nửa cỡ nhỏ nhất, hoặc nhấn thêm mũi tên khi đã nhỏ nhất; vùng đứng sau tay nắm cũng được (trước đây chỉ vùng đứng trước, chỉ bằng Enter).
+  - Bấm, chạm hoặc nhấn Space ở tay nắm để mở menu: dời từng bước, thu gọn, về cỡ ban đầu. Bấm đúp cũng về cỡ ban đầu.
+  - Cỡ các vùng đúng ngay trong HTML của máy chủ, trước đây nhảy một cái lúc mở trang. Vùng thu gọn về 0 được ẩn hẳn, Tab không còn vào nút nằm bên trong.
+  - Khi cập nhật, cần để ý: thẻ của vùng không còn thuộc tính `data-size`; đọc cỡ ở `aria-valuenow` của tay nắm hoặc bằng `onLayout`.
 - **Message**: `MessageVideo` nhận `VideoPlayer`, tự bo góc và rộng theo khung.
 - **Tooltip**: `TooltipContent container` chọn nơi gắn tooltip, cần khi một phần trang đang ở toàn màn hình.
 - **Menu**: `MenuContent anchor` neo menu vào một chỗ khác nút mở nó.

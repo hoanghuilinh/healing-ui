@@ -30,6 +30,13 @@ const HUES: Record<string, string> = {
   Yellow: "Vàng",
 }
 
+const SIDES: Record<string, string> = {
+  left: "bên trái",
+  right: "bên phải",
+  top: "phía trên",
+  bottom: "phía dưới",
+}
+
 const LABELS_VI = {
   alert: { close: "Đóng thông báo" },
   "assistant-message": {
@@ -377,6 +384,15 @@ const LABELS_VI = {
   "resource-schedule": {
     resources: "Nguồn lực",
     empty: (name: string) => `${name}, không có sự kiện`,
+  },
+  resizable: {
+    left: "Dời sang trái",
+    right: "Dời sang phải",
+    up: "Dời lên",
+    down: "Dời xuống",
+    collapse: (side: string) => `Thu gọn vùng ${SIDES[side]}`,
+    expand: (side: string) => `Mở vùng ${SIDES[side]}`,
+    reset: "Về cỡ ban đầu",
   },
   "rich-text-editor": {
     formatting: "Định dạng",
