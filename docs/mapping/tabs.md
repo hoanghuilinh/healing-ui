@@ -51,3 +51,8 @@ Tab (TabsTrigger) Stable, Claude tự duyệt theo A13. Trang so 8 kiểu × (ch
 
 Tab divider (TabsSeparator) Stable, Claude tự duyệt theo A13. Trang so 3 cỡ, lệch 0 điểm ảnh: https://claude.ai/artifact/X82wTBWL8bs7TAHrkMf451
 - Sửa: vạch border-secondary (trước border-primary), khung rộng 9 (lề 4 hai bên) như Figma.
+
+## Màu khi trỏ chuột (24/12/2026, Claude tự duyệt theo A13)
+
+- Tab đang chọn giữ màu đã chọn khi trỏ vào, như biến thể current + hover của Figma. Trước đó class `hover:` thắng `data-active:` (dạng ngắn của shadcn không thêm độ ưu tiên) nên tab đang chọn mất nền chọn.
+- Tab bị khoá không đổi màu khi trỏ vào, kể cả tab vừa chọn vừa khoá: `TabsTrigger` bỏ mọi class `hover:` khi `disabled` (hàm `withoutHover`), nơi dùng vẫn ghi đè được màu hover của tab thường.

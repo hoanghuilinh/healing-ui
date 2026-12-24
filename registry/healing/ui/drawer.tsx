@@ -6,6 +6,7 @@ import { Drawer as DrawerPrimitive } from "@base-ui/react/drawer"
 import { CheckIcon, ChevronLeftIcon, ChevronRightIcon } from "@healing-icons/react"
 
 import { useLabels } from "@/registry/healing/lib/labels"
+import { useScrollFocus } from "@/registry/healing/lib/scroll-focus"
 import { cn } from "@/registry/healing/lib/utils"
 import { Button } from "@/registry/healing/ui/button"
 import { ButtonUtility } from "@/registry/healing/ui/button-utility"
@@ -29,9 +30,15 @@ const SideContext = React.createContext<DrawerSide>("right")
 // Kiểu ngăn để phần con đổi số đo (Figma Bottom sheet: header lề 16, tiêu đề Text md).
 const TypeContext = React.createContext<DrawerType>("default")
 // DrawerPanel (Figma type=inline): khung tĩnh trong trang, không phải hộp thoại. Phần con đổi sang thẻ thường (h2, p, div).
-const PanelContext = React.createContext<{ titleId: string; descriptionId: string } | null>(null)
-// id của DrawerTitle trong khung ngăn: danh sách hành động không có tiêu đề riêng thì lấy tên từ đây.
-const TitleIdContext = React.createContext<string | undefined>(undefined)
+const PanelContext = React.createContext(false)
+// id của DrawerTitle: DrawerPanel, danh sách hành động không có tiêu đề riêng lấy tên từ đây. DrawerTitle được đặt id khác thì báo lại.
+const TitleIdContext = React.createContext<{ id: string; set: (id: string | undefined) => void } | null>(null)
+
+function useTitleId() {
+  const auto = React.useId()
+  const [own, set] = React.useState<string>()
+  return React.useMemo(() => ({ id: own ?? auto, set }), [own, auto])
+}
 
 type DrawerHeaderType = "default" | "centered" | "featured" | "large-title" | "media"
 // DrawerTitle đổi cỡ chữ theo kiểu phần đầu (large-title: Display xs).
@@ -185,7 +192,7 @@ function DrawerContent({
   const horizontal = side === "left" || side === "right"
   const sheet = type === "sheet"
   const actionSheet = type === "action-sheet"
-  const titleId = React.useId()
+  const titleId = useTitleId()
   const viewport = React.useRef<HTMLDivElement>(null)
   // Sheet có danh sách: mở thì focus mục đang chọn. Action sheet: mục đầu (Figma A11y), như menu. Còn lại là khung ngăn.
   const focusAction = React.useCallback(() => {
@@ -487,9 +494,14 @@ type DrawerTitleProps = DrawerPrimitive.Title.Props & {
 }
 
 /** Tiêu đề là h2 (Figma: Text lg Medium), Drawer nối aria-labelledby. */
-function DrawerTitle({ className, badge, ...props }: DrawerTitleProps) {
+function DrawerTitle({ className, badge, id, ...props }: DrawerTitleProps) {
   const panel = React.useContext(PanelContext)
   const titleId = React.useContext(TitleIdContext)
+  const setTitleId = titleId?.set
+  React.useLayoutEffect(() => {
+    setTitleId?.(id)
+    return () => setTitleId?.(undefined)
+  }, [id, setTitleId])
   const sheet = React.useContext(TypeContext) === "sheet"
   const large = React.useContext(HeaderTypeContext) === "large-title"
   const cls = cn(
@@ -499,9 +511,9 @@ function DrawerTitle({ className, badge, ...props }: DrawerTitleProps) {
     className
   )
   const title = panel ? (
-    <h2 data-slot="drawer-title" id={panel.titleId} className={cls} {...(props as React.ComponentProps<"h2">)} />
+    <h2 data-slot="drawer-title" id={id ?? titleId?.id} className={cls} {...(props as React.ComponentProps<"h2">)} />
   ) : (
-    <DrawerPrimitive.Title data-slot="drawer-title" id={titleId} className={cls} {...props} />
+    <DrawerPrimitive.Title data-slot="drawer-title" id={id ?? titleId?.id} className={cls} {...props} />
   )
   if (badge == null) return title
   return (
@@ -515,7 +527,7 @@ function DrawerTitle({ className, badge, ...props }: DrawerTitleProps) {
 function DrawerDescription({ className, ...props }: DrawerPrimitive.Description.Props) {
   const panel = React.useContext(PanelContext)
   const cls = cn("text-sm text-tertiary", className)
-  if (panel) return <p data-slot="drawer-description" id={panel.descriptionId} className={cls} {...(props as React.ComponentProps<"p">)} />
+  if (panel) return <p data-slot="drawer-description" className={cls} {...(props as React.ComponentProps<"p">)} />
   return <DrawerPrimitive.Description data-slot="drawer-description" className={cls} {...props} />
 }
 
@@ -523,18 +535,23 @@ function DrawerDescription({ className, ...props }: DrawerPrimitive.Description.
  * Nội dung giữa (Figma slot content): lề 24 (16 dưới 768 px), các khối cách 24, cuộn khi dài.
  * Chọn được chữ bằng chuột mà không kéo đóng ngăn (Base UI Drawer.Content).
  */
-function DrawerBody({ className, ...props }: DrawerPrimitive.Content.Props) {
+function DrawerBody({ className, ref, ...props }: DrawerPrimitive.Content.Props) {
+  const own = React.useRef<HTMLDivElement>(null)
+  React.useImperativeHandle(ref, () => own.current!, [])
+  const tabIndex = useScrollFocus(own)
   const panel = React.useContext(PanelContext)
   const sheet = React.useContext(TypeContext) === "sheet"
   const cls = cn(
     // Thân cuộn được nên phần tử bên trong không co lại khi thiếu chỗ (ô nhập, nút lùn đi trên màn thấp).
     "flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain *:shrink-0",
+    // Chỉ có chữ thì chính nó nhận focus để cuộn bằng phím: viền vẽ trong vì khung cắt phần ngoài.
+    "outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--color-focus-ring) focus-visible:outline-solid",
     // Sheet (Figma slot content): lề ngang 16, dọc 8, khe 12.
     sheet ? "gap-xl px-2xl py-md" : "gap-4xl p-2xl tablet:p-4xl",
     className
   )
-  if (panel) return <div data-slot="drawer-body" className={cls} {...(props as React.ComponentProps<"div">)} />
-  return <DrawerPrimitive.Content data-slot="drawer-body" className={cls} {...props} />
+  if (panel) return <div ref={own} data-slot="drawer-body" tabIndex={tabIndex} className={cls} {...(props as React.ComponentProps<"div">)} />
+  return <DrawerPrimitive.Content ref={own} data-slot="drawer-body" tabIndex={tabIndex} className={cls} {...props} />
 }
 
 type DrawerFooterProps = React.ComponentProps<"div"> & {
@@ -609,7 +626,7 @@ function DrawerActionGroup({
   "aria-label": ariaLabel,
   ...props
 }: DrawerActionGroupProps) {
-  const inherited = React.useContext(TitleIdContext)
+  const inherited = React.useContext(TitleIdContext)?.id
   const titleId = React.useId()
   const menu = React.useRef<HTMLDivElement>(null)
   // Đổi bước trong sheet đang mở: mục vừa bấm biến mất nên focus rơi ra ngoài. Danh sách vừa hiện, hoặc vừa mất mục đang
@@ -788,16 +805,14 @@ type DrawerPanelProps = Omit<React.ComponentProps<"aside">, "title"> & {
  * Là aside có tên theo DrawerTitle (không phải hộp thoại); dùng chung DrawerHeader, DrawerBody, DrawerFooter.
  */
 function DrawerPanel({ className, size = "md", side = "right", onClose, closeLabel, children, ...props }: DrawerPanelProps) {
-  const titleId = React.useId()
-  const descriptionId = React.useId()
-  const ctx = React.useMemo(() => ({ titleId, descriptionId }), [titleId, descriptionId])
+  const titleId = useTitleId()
   const [closeLook, closeContext] = useCloseLook(onClose != null)
   return (
-    <PanelContext.Provider value={ctx}>
+    <PanelContext.Provider value>
       <aside
         data-slot="drawer-panel"
         data-size={size}
-        aria-labelledby={titleId}
+        aria-labelledby={titleId.id}
         className={cn(
           "relative flex h-full max-w-full flex-col border-(--color-border-secondary-alt) bg-primary text-sm text-primary",
           side === "right" ? "border-l" : "border-r",
@@ -806,7 +821,9 @@ function DrawerPanel({ className, size = "md", side = "right", onClose, closeLab
         )}
         {...props}
       >
-        <CloseLookContext.Provider value={closeContext}>{children}</CloseLookContext.Provider>
+        <TitleIdContext.Provider value={titleId}>
+          <CloseLookContext.Provider value={closeContext}>{children}</CloseLookContext.Provider>
+        </TitleIdContext.Provider>
         {onClose && closeLook !== "none" ? (
           <CloseButton
             size={closeLook === "overlay" ? "2xs" : "3xs"}

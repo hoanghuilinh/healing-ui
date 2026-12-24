@@ -56,3 +56,8 @@ Thanh lọc (Figma Filter bar) dùng Multi-select: ô bấm như Select, bảng 
 
 - Base UI xoá chữ và mọi giá trị đã chọn khi bấm Esc lúc danh sách đang đóng, và giữ phím không cho Dialog đóng. Healing bỏ phần đó: Esc chỉ đóng danh sách; danh sách đã đóng thì phím đi tiếp ra ngoài. Bỏ chọn bằng nút X, xoá hết chữ, hoặc Backspace trên chip. Lý do: Esc là phím "thoát", không phải "xoá" (APG cho phép xoá nhưng mất cả nhóm lựa chọn vì một phím là quá đắt).
 - Ô gõ giữ `data-slot="input-group-control"` để khung Input group vẽ viền focus, lỗi, khoá như mọi ô khác (thay cho cách sửa ngày 17/12).
+
+## Màu khi trỏ chuột (24/12/2026, Claude tự duyệt theo A13)
+
+- Dòng đang chọn luôn có nền bg-primary_hover (Figma `.Select menu item` selected=true), viết `data-[selected]:`: cùng nguyên nhân với Select.
+- Ô bị khoá, chỉ đọc không đổi màu khi trỏ (`hover-off`).

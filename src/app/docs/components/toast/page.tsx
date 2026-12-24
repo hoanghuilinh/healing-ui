@@ -49,6 +49,7 @@ const PROPS_NOTIFICATION = [
 const PROPS_TOASTER = [
   ["position", "top-left · top-center · top-right · bottom-left · bottom-center · bottom-right", "bottom-right"],
   ["gap, visibleToasts, hotkey", "như sonner", "8, 3, Alt+T"],
+  ["ref", "vùng thông báo (thẻ section)", ""],
   ["offset, mobileOffset", "cách mép màn hình như sonner; mặc định tính từ mép trên của vùng an toàn trên iPhone hoặc của thanh ở đáy (--toast-inset-bottom)", "24, 16"],
 ] as const
 

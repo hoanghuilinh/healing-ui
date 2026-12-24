@@ -281,3 +281,19 @@ test.describe("drawer: kéo bằng ngón tay", () => {
     })
   }
 })
+
+test("drawer: thân chỉ có chữ thì nhận focus để cuộn bằng phím khi thiếu chỗ, đủ chỗ thì thôi", async ({ page }) => {
+  await page.setViewportSize({ width: 393, height: 400 })
+  await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
+  await page.getByRole("button", { name: "Có ảnh", exact: true }).click()
+  const sheet = page.getByRole("dialog", { name: "Đà Lạt tháng 12" })
+  await settled(sheet)
+  const body = sheet.locator("[data-slot=drawer-body]")
+  expect(await body.evaluate((el) => el.scrollHeight - el.clientHeight)).toBeGreaterThan(1)
+  await expect(body).toHaveAttribute("tabindex", "0")
+  // Xoay máy, màn cao lên: hết cuộn nên bớt một điểm Tab.
+  await page.setViewportSize({ width: 393, height: 852 })
+  await expect.poll(() => body.evaluate((el) => el.scrollHeight - el.clientHeight)).toBe(0)
+  await expect(body).not.toHaveAttribute("tabindex")
+})

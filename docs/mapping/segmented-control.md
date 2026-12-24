@@ -35,3 +35,8 @@
 ## Lên Stable (17/12/2026)
 
 Trang so Figma và code (3 type × 4 size): https://claude.ai/artifact/6qUbQoTxXFeXPpwBSSJnxz. Khớp, không đổi code; overlay-light trên nền trắng gần như không thấy (lớp trong mờ), xem thêm trên nền ảnh ở trang docs. Claude tự duyệt theo A13.
+
+## Màu khi trỏ chuột (24/12/2026, Claude tự duyệt theo A13)
+
+- Mục đang chọn giữ nền, màu chữ đã chọn khi trỏ vào (Figma selected + hover). Lỗi cũ nặng nhất ở type overlay: mục đang chọn thành chữ đen trên nền tối.
+- Mục bị khoá không đổi màu khi trỏ vào.

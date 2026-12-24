@@ -17,3 +17,7 @@ Claude tự duyệt theo A13 (21/12/2026). Figma: Resource schedule 19062:2215 (
 ## Lên Stable (22/12/2026)
 
 So ảnh view ngày, tuần, desktop và mobile: khớp.
+
+## Cuộn ngang bằng phím (24/12/2026, Claude tự duyệt theo A13)
+
+- Lịch trống (không có sự kiện nào để focus) mà rộng hơn khung thì khung tự nhận focus để cuộn bằng ← → (`useScrollFocus`, chung với Dialog, Drawer, Resizable).

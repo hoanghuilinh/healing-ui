@@ -65,7 +65,7 @@ test("context: tên nút có phần trăm, bấm mở chi tiết, Esc trả focu
   const popup = page.getByRole("dialog", { name: "Context" })
   await expect(popup).toContainText("99.5k of 128k")
   await expect(
-    popup.getByRole("progressbar", { name: "Context used" })
+    popup.getByRole("meter", { name: "Context used" })
   ).toHaveAttribute("aria-valuenow", "78")
   await page.keyboard.press("Escape")
   await expect(popup).toHaveCount(0)

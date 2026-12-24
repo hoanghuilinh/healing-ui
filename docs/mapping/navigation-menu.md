@@ -21,7 +21,7 @@ Header navigation của Figma là cả thanh đầu trang (logo, mục, tìm ki�
 | type simple | một cột `NavigationMenuLink` |
 | type simple-2-col, featured-posts, featured-card, ...-with-footer | nội dung tự do trong `NavigationMenuContent` |
 | Nav menu item `title`, `description`, `icon`, `showIcon`, `showDescription` | `NavigationMenuLink` children, `description`, `icon` (trong Content) |
-| Nav menu item `showBadge`, `showActions`, `iconType=featured` | chưa làm: đặt Badge vào children; Featured icon vào `icon` |
+| Nav menu item `showBadge`, `showActions`, `iconType=featured` | không là prop: đặt Badge vào children, Featured icon vào `icon` |
 | Nav menu item `breakpoint=mobile`, Header navigation `mobileOpen` | Blocks (Drawer chứa danh sách) |
 
 ## Số đo

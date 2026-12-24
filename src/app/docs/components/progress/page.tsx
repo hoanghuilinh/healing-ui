@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import Link from "next/link"
 
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
@@ -7,6 +8,8 @@ import { PROGRESS_SHADCN_MAP } from "@/lib/shadcn-map"
 import { Progress, type ProgressLabelPosition, type ProgressTone } from "@/registry/healing/ui/progress"
 
 export const metadata: Metadata = { title: "Progress" }
+
+const LINK = "text-brand-secondary underline underline-offset-2"
 
 const PROPS = [
   ["value", "0 đến 100 (null: chưa xác định)", ""],
@@ -20,14 +23,15 @@ const PROPS = [
 const CODE = `import { Progress } from "@/components/ui/progress"
 
 <Progress value={60} label="Đang tải lên" labelPosition="top" />
-<Progress shape="circle" size="xs" value={40} label="Dung lượng đã dùng" />`
+<Progress shape="circle" size="xs" value={40} label="Hồ sơ đã điền" />`
 
 const COMPOSITION = `Progress (role progressbar)
 ├── nhãn (label) và phần trăm theo labelPosition
 └── rãnh và đoạn tô (bar) hoặc vòng (circle, half-circle)`
 
 const COMPARE: readonly ComparisonItem[] = [
-  ["progress", "tiến độ xác định, chỉ hiển thị (tải lên, hạn mức, checklist)."],
+  ["progress", "tiến độ xác định của một việc, chỉ hiển thị (tải lên, checklist, mục tiêu tháng)."],
+  ["meter", "số đo lên xuống được trong một thang (dung lượng, hạn mức, ngân sách, điểm số); shape bar cùng hình với thanh ở đây."],
   ["spinner", "đang chạy mà chưa biết bao lâu."],
   ["slider", "người dùng kéo để chỉnh giá trị."],
 ]
@@ -35,9 +39,9 @@ const COMPARE: readonly ComparisonItem[] = [
 const TONES: readonly [ProgressTone, number, string][] = [
   ["brand", 60, "Đang tải lên"],
   ["neutral", 45, "Đã xem"],
-  ["success", 35, "Hạn mức đã dùng"],
-  ["warning", 78, "Ngân sách đã dùng"],
-  ["error", 96, "Vượt hạn mức"],
+  ["success", 35, "Đang đúng kế hoạch"],
+  ["warning", 78, "Chậm hơn kế hoạch"],
+  ["error", 96, "Tải lên bị dừng"],
 ]
 
 const POSITIONS: readonly ProgressLabelPosition[] = ["none", "right", "top", "bottom", "top-floating", "bottom-floating"]
@@ -50,8 +54,12 @@ export default function ProgressPage() {
       figmaNodeId="1085-57382"
       description={
         <p>
-          Tiến độ xác định của một việc đang chạy hoặc mức dùng hạn mức, ngân sách. Dạng thanh cho chỗ rộng và nhiều hàng so sánh; dạng vòng cho
-          chỗ hẹp, có số lớn ở giữa.
+          Tiến độ xác định của một việc đang chạy hoặc một mục tiêu. Dạng thanh cho chỗ rộng và nhiều hàng so sánh; dạng vòng cho
+          chỗ hẹp, có số lớn ở giữa. Dung lượng, hạn mức, ngân sách là số đo: dùng{" "}
+          <Link href="/docs/components/meter#bar" className={LINK}>
+            Meter
+          </Link>
+          .
         </p>
       }
       usage={CODE}
@@ -60,14 +68,15 @@ export default function ProgressPage() {
         <>
           <li>role=&quot;progressbar&quot; với aria-valuenow, aria-valuemin 0, aria-valuemax 100, aria-valuetext &quot;60%&quot;.</li>
           <li>Tên đọc: label (đọc cả khi labelPosition không hiện nhãn), hoặc aria-label. Có sẵn trong HTML từ máy chủ, không chờ trang chạy JavaScript.</li>
-          <li>Màu không là tín hiệu duy nhất: tone warning, error kèm chữ (ví dụ &quot;Vượt hạn mức&quot;). Báo xong hoặc lỗi qua vùng aria-live riêng.</li>
+          <li>Màu không là tín hiệu duy nhất: tone warning, error kèm chữ (ví dụ &quot;Tải lên bị dừng&quot;). Báo xong hoặc lỗi qua vùng aria-live riêng.</li>
+          <li>progressbar là việc đi tới 100%. Số đo lên xuống được là meter: thanh ngang và nửa vòng dùng Meter; vẽ bằng vòng tròn thì đặt role=&quot;meter&quot; trên Progress.</li>
           <li>Số phần trăm hiển thị là aria-hidden vì đã có aria-valuetext.</li>
         </>
       }
       comparison={<ComparisonList current="progress" items={COMPARE} />}
       examples={
         <>
-          <Section level={3} id="tone" title="Tone" note="Hạn mức, ngân sách: dưới 70% success, 70 đến 90% warning, trên 90% error; tiến độ tác vụ dùng brand.">
+          <Section level={3} id="tone" title="Tone" note="Tiến độ tác vụ dùng brand; success, warning, error khi cần nói việc đang đúng kế hoạch, chậm, hay bị dừng. Luôn kèm chữ.">
             <div className="flex w-full max-w-(--width-sm) flex-col gap-xl">
               {TONES.map(([tone, value, label]) => (
                 <Progress key={tone} tone={tone} value={value} label={label} labelPosition="right" />
@@ -95,10 +104,10 @@ export default function ProgressPage() {
 
           <Section level={3} id="circle" title="Vòng" note="shape=&quot;circle&quot;: 3xs (vòng 20 cùng hàng chữ), 2xs (64, nhãn dưới), xs đến lg (160 đến 280, nhãn và số lớn ở giữa).">
             <div className="flex w-full flex-col gap-3xl">
-              <Progress shape="circle" size="3xs" value={40} label="Dung lượng đã dùng" />
+              <Progress shape="circle" size="3xs" value={40} label="Hồ sơ đã điền" />
               <div className="flex flex-wrap items-end gap-3xl">
-                <Progress shape="circle" size="2xs" value={40} label="Dung lượng" />
-                <Progress shape="circle" size="xs" value={40} label="Dung lượng" />
+                <Progress shape="circle" size="2xs" value={40} label="Dung lượng" role="meter" />
+                <Progress shape="circle" size="xs" value={40} label="Dung lượng" role="meter" />
                 <Progress shape="circle" size="sm" value={40} tone="success" label="Đã hoàn thành" />
               </div>
             </div>
@@ -106,8 +115,8 @@ export default function ProgressPage() {
 
           <Section level={3} id="half-circle" title="Nửa vòng" note="shape=&quot;half-circle&quot; (không có ở 3xs). Số và nhãn nằm dưới cung.">
             <div className="flex flex-wrap items-end gap-3xl">
-              <Progress shape="half-circle" size="xs" value={40} label="Dung lượng" />
-              <Progress shape="half-circle" size="sm" value={72} tone="warning" label="Ngân sách" />
+              <Progress shape="half-circle" size="xs" value={40} label="Đã hoàn thành" />
+              <Progress shape="half-circle" size="sm" value={72} tone="warning" label="Mục tiêu tháng" />
             </div>
           </Section>
         </>
@@ -124,6 +133,7 @@ export default function ProgressPage() {
           <li>Progress và Progress (circle) là một component: shape bar, circle, half-circle.</li>
           <li>Prop label của Figma (vị trí) thành labelPosition; chữ nhãn là label.</li>
           <li>showLabel (circle) là có hay không label.</li>
+          <li>Set Progress của Figma vẽ cả tiến độ lẫn hạn mức; code tách theo nghĩa: hạn mức, dung lượng là Meter shape bar, cùng hình.</li>
         </>
       }
     />

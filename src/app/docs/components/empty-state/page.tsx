@@ -139,7 +139,7 @@ function PeopleRow() {
     </Avatar>
   ))
   return (
-    <div className="flex w-full items-center justify-center gap-xl overflow-hidden mask-x-from-60% *:shrink-0">
+    <div className="flex w-full items-center justify-center gap-xl overflow-hidden mask-x-from-60% *:shrink-0 forced-colors:mask-none">
       {people.slice(0, 3)}
       <FeaturedIcon size="lg" color="gray" type="modern-neue">
         <UserPlusIcon />

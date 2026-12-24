@@ -17,9 +17,11 @@ import { RequirementItem, RequirementList } from "@/registry/healing/ui/requirem
 // đầu trang Featured icon lg gray modern, tiêu đề, mô tả cách nhau 24 và 12; form ô lg cách 20; nút lg; link gray "Back to log in".
 // Bước 3 (đặt mật khẩu mới) thường mở từ link trong email: trang đọc ?step=3 (thay bằng route và token thật của sản phẩm).
 
-type Step = 1 | 2 | 3 | 4
+export type ForgotPasswordStep = 1 | 2 | 3 | 4
 
-const HEAD: Record<Step, { icon: React.ReactNode; title: string }> = {
+export const FORGOT_PASSWORD_STEPS = 4
+
+const HEAD: Record<ForgotPasswordStep, { icon: React.ReactNode; title: string }> = {
   1: { icon: <KeyIcon />, title: "Forgot password?" },
   2: { icon: <EnvelopeIcon />, title: "Check your email" },
   3: { icon: <LockIcon />, title: "Set new password" },
@@ -28,10 +30,23 @@ const HEAD: Record<Step, { icon: React.ReactNode; title: string }> = {
 
 const SPECIAL = /[^A-Za-z0-9]/
 
-export function ForgotPasswordFlow({ className, ...props }: React.ComponentProps<"div">) {
-  const params = useSearchParams()
-  const initial = Number(params.get("step"))
-  const [step, setStep] = React.useState<Step>(initial >= 1 && initial <= 4 ? (initial as Step) : 1)
+/** Bước đang mở, bắt đầu từ ?step= (link trong email mở thẳng bước 3). */
+export function useForgotPasswordStep() {
+  const initial = Number(useSearchParams().get("step"))
+  return React.useState<ForgotPasswordStep>(
+    initial >= 1 && initial <= FORGOT_PASSWORD_STEPS ? (initial as ForgotPasswordStep) : 1
+  )
+}
+
+type ForgotPasswordFlowProps = React.ComponentProps<"div"> & {
+  /** Bước do trang giữ (useForgotPasswordStep), khi trang vẽ thêm tiến trình. Không truyền thì luồng tự giữ. */
+  step?: ForgotPasswordStep
+  onStepChange?: (step: ForgotPasswordStep) => void
+}
+
+export function ForgotPasswordFlow({ step: stepProp, onStepChange, className, ...props }: ForgotPasswordFlowProps) {
+  const [own, setOwn] = useForgotPasswordStep()
+  const step = stepProp ?? own
   const [email, setEmail] = React.useState("")
   const [password, setPassword] = React.useState("")
   const [confirm, setConfirm] = React.useState("")
@@ -41,8 +56,9 @@ export function ForgotPasswordFlow({ className, ...props }: React.ComponentProps
   const headingRef = React.useRef<HTMLHeadingElement>(null)
 
   // Sang bước mới: đưa focus về tiêu đề để trình đọc màn hình đọc màn mới.
-  const go = (next: Step) => {
-    setStep(next)
+  const go = (next: ForgotPasswordStep) => {
+    setOwn(next)
+    onStepChange?.(next)
     requestAnimationFrame(() => headingRef.current?.focus())
   }
 

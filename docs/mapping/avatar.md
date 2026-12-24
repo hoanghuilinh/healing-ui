@@ -42,8 +42,8 @@ Nguồn: shadcn bản Base UI (`avatar.tsx`: `Avatar` size sm · default · lg, 
 | 6 | Badge | span tự tô, bottom-right | status bottom 5, status top 6 | `AvatarBadge` `status` online · offline · busy · away · notification; không status thì icon (children) với `color` blue · violet · green · gray · red; `position` bottom · top. |
 | 7 | A11y badge | không có | | Status là role="img" có tên sẵn (Online, Offline, Busy, Away, New notification); icon cần `label`, không có thì aria-hidden. Busy, away, offline khác hình, không chỉ khác màu. |
 | 8 | Profile photo | không có | sm 72 · md 96 · lg 160 | size 4xl, 5xl, 6xl. |
-| 9 | Group | AvatarGroup, AvatarGroupCount | Avatar group (P2) | Làm sau theo bảng mapping. |
-| 10 | Chưa làm | | Reflection, company, company-placeholder, image-placeholder, Avatar status icon count | Reflection là trang trí gradient, bỏ để chấm gọn khi nhỏ; company dùng `AvatarBadge` với ảnh tự đặt; placeholder khác dùng `AvatarFallback` với icon. Ghi lại khi lên Stable. |
+| 9 | Group | AvatarGroup, AvatarGroupCount | Avatar group | Component riêng, tệp `avatar-group.tsx` ([bảng](avatar-group.md)). |
+| 10 | Khác Figma có chủ ý | | Reflection, bóng 3%, Avatar status icon count | Reflection là trang trí gradient, bỏ để chấm gọn khi nhỏ; số đếm dùng `CountBadge`. company, company-placeholder, image-placeholder, verified: xem mục 24/12/2026. |
 
 ## Lên Stable (17/12/2026)
 
@@ -63,3 +63,15 @@ Avatar empty icon (AvatarFallback trống) Stable, Claude tự duyệt theo A13.
 ## Avatar label group (17/12/2026)
 
 Avatar label group 82:2793 là Blocks (bảng mapping): trang Avatar có mục Avatar kèm tên, 3 cỡ theo Figma (sm avatar 32, tên Text sm Semibold, dòng phụ xs; md 40, sm, sm; lg 48, md, md; cách 8; tên text-primary, dòng phụ text-tertiary). Test đo cao 36, 40, 48. Figma CS-130. Claude tự duyệt theo A13.
+
+## Hình giữ chỗ công ty và ảnh, con dấu đã xác minh, logo công ty (24/12/2026, Claude tự duyệt theo A13)
+
+Đọc lại 14350:66486, 14237:11641, 14237:11625 bằng Figma API (đường vẽ, biến màu, hiệu ứng).
+
+- `AvatarFallback placeholder="person" · "company" · "image"` (mặc định person) thay cho cách truyền icon tay. Ba hình vẽ lại đúng đường của Figma trong khung 40: công ty là hai toà nhà 19 rộng, cửa sổ 4 bo 0.5, cắt ở đáy; ảnh là khung tranh 20 đặt giữa. Cửa sổ là lỗ thật (evenodd) nên nền màu nào cũng đúng.
+- Màu: Figma tô company-placeholder, image-placeholder bằng fg-white vì các khung cũ đặt chúng trên nền utility màu; đặt vào Avatar mới (nền utility-neutral-200) thì gần như không thấy (1,3:1). Code dùng fg-tertiary cho cả ba, như avatar-placeholder. Ghi góp ý cho Figma.
+- `AvatarBadge status="verified"`: con dấu răng cưa đúng Figma (dấu 23, viền ngoài 2 màu bg-primary, dấu tích trắng 10, khung status 32), có tên đọc sẵn "Verified" (đổi được qua LabelsProvider). Trước đây là vòng tròn xanh chứa icon badge-check: hình con dấu nằm trong hình tròn, nhìn thừa một lớp. Cách cũ (children) vẫn chạy.
+- `AvatarBadge image`: type company của Figma, khung trắng 20, logo 17.14 phủ kín hình tròn. Khung trắng ở cả nền tối, như Figma, để logo nền trong suốt vẫn rõ. Tên công ty ghi ở `label`.
+- away: phần khuyết cắt bằng mask thay cho một hình tròn đè lên, nên mép không còn vệt màu mảnh.
+- Giữ như cũ: không vẽ Reflection và bóng shadow-xs 3% (chấm 3 đến 12 px, hai lớp đó chỉ làm màu trạng thái nhạt đi).
+- Test: ba hình khác nhau và ẩn với trình đọc, cỡ và viền con dấu ở sáng và tối, logo phủ kín kể cả ảnh nhỏ không vuông (7 phép phá đều bị bắt).

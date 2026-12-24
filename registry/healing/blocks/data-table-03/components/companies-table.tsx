@@ -51,7 +51,7 @@ import {
 import { Badge, type BadgeColor } from "@/registry/healing/ui/badge"
 import { Button } from "@/registry/healing/ui/button"
 import { MenuItem, MenuSeparator } from "@/registry/healing/ui/menu"
-import { Progress } from "@/registry/healing/ui/progress"
+import { Meter } from "@/registry/healing/ui/meter"
 import { SkeletonText } from "@/registry/healing/ui/skeleton"
 
 // Bảng công ty (Figma Table example=companies, rowStyle=divider): cột nào cũng sắp xếp được, trạng thái, nhóm người dùng, mức dùng số chỗ;
@@ -136,8 +136,8 @@ const COLUMNS: readonly DataTableColumn<Company>[] = [
     header: "License use",
     sortBy: (company) => company.usage,
     cell: (company) => (
-      <Progress
-        size="md"
+      <Meter
+        shape="bar"
         value={company.usage}
         label={`${company.name} license use`}
         labelPosition="right"

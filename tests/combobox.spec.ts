@@ -283,3 +283,18 @@ test("combobox: gợi ý đang chọn giữ nền khi phím mũi tên đã sang 
   const rest = list.locator("[role=option][aria-selected=false]:not([data-highlighted])").first()
   expect(await background(rest)).toBe("rgba(0, 0, 0, 0)")
 })
+
+test("combobox: danh sách đang mở mà bấm Tab, Shift Tab thì đóng, focus không rơi vào phần trang đang bị ẩn", async ({ page }) => {
+  await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
+  const input = section(page, "basic").getByRole("combobox", { name: "Thành phố" })
+  for (const key of ["Tab", "Shift+Tab"]) {
+    await input.focus()
+    await page.keyboard.press("ArrowDown")
+    await expect(page.getByRole("listbox")).toBeVisible()
+    await expect(page.locator("[aria-hidden=true][data-base-ui-inert]").first()).toBeAttached()
+    await page.keyboard.press(key)
+    expect(await page.evaluate(() => document.activeElement!.closest("[aria-hidden=true]") === null)).toBe(true)
+    await expect(page.getByRole("listbox")).toHaveCount(0)
+  }
+})

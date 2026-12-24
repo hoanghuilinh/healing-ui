@@ -116,6 +116,10 @@ export default function GanttChartPage() {
             Đường hôm nay là trang trí; bảng có aria-describedby tới chữ ẩn
             &quot;Today, Sep 30&quot;.
           </li>
+          <li>
+            Bảng rộng hơn khung thì cuộn ngang bằng ← →: focus ở nút của nhóm,
+            hoặc ở chính khung khi bảng không có nhóm nào.
+          </li>
         </>
       }
       comparison={<ComparisonList current="gantt-chart" items={COMPARE} />}

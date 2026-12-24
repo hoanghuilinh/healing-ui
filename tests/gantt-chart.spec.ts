@@ -62,3 +62,32 @@ test("gantt chart: điều khiển nhóm và mobile", async ({ page }) => {
   }).toPass()
   await expect(table.getByRole("row")).toHaveCount(10)
 })
+
+test("gantt chart, resource schedule: bên trong không có nút thì khung nhận focus để cuộn bằng phím", async ({
+  page,
+}) => {
+  await page.goto("/review/own-props")
+  await page.waitForLoadState("networkidle")
+  const frames = page.locator('[data-case="scroll"] > [data-slot]')
+  await expect(frames).toHaveCount(2)
+  for (const name of ["gantt-chart", "resource-schedule"]) {
+    const frame = page.locator(`[data-case="scroll"] > [data-slot="${name}"]`)
+    await expect(frame).toHaveAttribute("tabindex", "0")
+    await frame.press("ArrowRight")
+    await expect(frame).toHaveCSS("outline-style", "solid")
+    await expect
+      .poll(() => frame.evaluate((el) => el.scrollLeft))
+      .toBeGreaterThan(0)
+  }
+  // Có nút bên trong (nhóm thu gọn, sự kiện): Tab tới nút là đủ, không thêm điểm dừng.
+  await page.setViewportSize({ width: 375, height: 800 })
+  for (const name of ["gantt-chart", "resource-schedule"]) {
+    await page.goto(`/docs/components/${name}`)
+    await page.waitForLoadState("networkidle")
+    const frame = page.locator(`[data-slot="${name}"]`).nth(1)
+    expect(
+      await frame.evaluate((el) => el.scrollWidth - el.clientWidth)
+    ).toBeGreaterThan(1)
+    await expect(frame).not.toHaveAttribute("tabindex")
+  }
+})

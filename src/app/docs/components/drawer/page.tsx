@@ -153,6 +153,7 @@ export default function DrawerPage() {
             chuyển sang mục đang chọn của danh sách mới.
           </li>
           <li>Ảnh ở phần đầu (type media): trang trí thì alt rỗng, có nội dung thì viết alt.</li>
+          <li>DrawerBody chỉ có chữ mà phải cuộn thì tự nhận focus để cuộn bằng phím, như Dialog.</li>
           <li>
             Bàn phím ảo của điện thoại hiện lên thì khung tự co: ô đang gõ và chân luôn nằm trên bàn phím, không
             phải viết thêm gì.

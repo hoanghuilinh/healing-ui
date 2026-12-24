@@ -103,10 +103,10 @@ function ColorInput({
   return (
     <InputGroup size={size} disabled={disabled} data-slot="color-input" className={className}>
       <InputGroupAddon align="inline-start">
-        <PopoverPrimitive.Root open={open} onOpenChange={(next) => setOpen(next && !readOnly && !disabled)}>
+        <PopoverPrimitive.Root open={open && !disabled && !readOnly} onOpenChange={setOpen}>
           <PopoverPrimitive.Trigger
             data-slot="color-input-trigger"
-            disabled={disabled}
+            disabled={disabled || readOnly}
             aria-label={pickerLabel ?? labels.open}
             aria-haspopup="dialog"
             // Figma: ô màu cách mép 12 (xs 8), chữ cách ô màu 8. Addon có nút nên đệm 4; nút 24 bọc ô 20 (thừa 2 mỗi bên)

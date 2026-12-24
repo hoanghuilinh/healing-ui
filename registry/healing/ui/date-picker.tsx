@@ -894,7 +894,7 @@ function DatePickerRoot(props: DatePickerProps) {
               </h3>
               <ScrollArea
                 aria-label={labels.availableTimes}
-                className="flex-1 mask-b-from-[calc(100%-4rem)] [&_[data-slot=scroll-area-scrollbar]]:bg-transparent [&_[data-slot=scroll-area-scrollbar]]:shadow-none"
+                className="flex-1 mask-b-from-[calc(100%-4rem)] forced-colors:mask-none [&_[data-slot=scroll-area-scrollbar]]:bg-transparent [&_[data-slot=scroll-area-scrollbar]]:shadow-none"
               >
                 <TimeSlotGroup
                   type="column"

@@ -7,6 +7,7 @@ export const token = (page: Page, name: string) =>
   page.evaluate((n) => {
     const probe = document.createElement("div")
     probe.style.background = `var(${n})`
+    probe.style.forcedColorAdjust = "none" // tương phản cao: lấy màu của token, không phải màu hệ thống thay vào
     document.body.append(probe)
     const color = getComputedStyle(probe).backgroundColor
     probe.remove()

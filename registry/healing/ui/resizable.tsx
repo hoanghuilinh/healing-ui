@@ -2,6 +2,7 @@
 
 import * as React from "react"
 
+import { useScrollFocus } from "@/registry/healing/lib/scroll-focus"
 import { cn } from "@/registry/healing/lib/utils"
 
 // Resizable theo Figma Resizable handle 17018:4717 (docs/mapping/resizable.md).
@@ -167,9 +168,13 @@ function ResizablePanel({
   collapsedSize = 0,
   className,
   style,
+  ref,
   ...props
 }: ResizablePanelProps) {
   const group = useGroup()
+  const own = React.useRef<HTMLDivElement>(null)
+  React.useImperativeHandle(ref, () => own.current!, [])
+  const tabIndex = useScrollFocus(own)
   const autoId = React.useId()
   const id = idProp ?? autoId
   const { registry } = group
@@ -184,10 +189,15 @@ function ResizablePanel({
   const size = index >= 0 ? group.sizes[index] : defaultSize
   return (
     <div
+      ref={own}
       id={id}
       data-slot="resizable-panel"
       data-size={size === undefined ? undefined : Math.round(size)}
-      className={cn("min-h-0 min-w-0 overflow-auto", className)}
+      tabIndex={tabIndex}
+      className={cn(
+        "min-h-0 min-w-0 overflow-auto outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--color-focus-ring) focus-visible:outline-solid",
+        className
+      )}
       style={{ flex: size === undefined ? "1 1 0px" : `${size} 1 0px`, ...style }}
       {...props}
     />

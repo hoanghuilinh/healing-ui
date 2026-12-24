@@ -299,6 +299,11 @@ export const DIALOG_SHADCN_MAP: readonly ShadcnMapRow[] = [
     '<DialogHeader alignment="center" icon={<Avatar />}>',
     "Header căn giữa, icon như Figma",
   ],
+  [
+    "(không có)",
+    "<DialogContent aside={<DialogAside>…</DialogAside>}>",
+    "Phần bên cạnh nội dung; hộp hẹp thì lên trên",
+  ],
 ]
 
 export const BUTTON_GROUP_SHADCN_MAP: readonly ShadcnMapRow[] = [
@@ -393,14 +398,14 @@ export const AVATAR_SHADCN_MAP: readonly ShadcnMapRow[] = [
     "Trạng thái có sẵn màu, hình và tên đọc",
   ],
   [
-    "<AvatarBadge><CheckIcon /></AvatarBadge>",
-    '<AvatarBadge position="top" label="Đã xác minh"><BadgeCheckIcon /></AvatarBadge>',
-    "Badge icon góc trên như Figma status top",
+    "<AvatarBadge><PinIcon /></AvatarBadge>",
+    '<AvatarBadge position="top" color="violet" label="Đã ghim"><PinTack2Icon /></AvatarBadge>',
+    "Badge icon góc trên như Figma status top; đã xác minh dùng status verified, logo công ty dùng image",
   ],
   [
     "<AvatarFallback>CN</AvatarFallback>",
     "<AvatarFallback>CN</AvatarFallback>",
-    "Giống; bỏ trống chữ thì hiện hình người",
+    "Giống; bỏ trống chữ thì hiện hình giữ chỗ (placeholder person, company, image)",
   ],
 ]
 
@@ -769,6 +774,11 @@ export const SIDEBAR_SHADCN_MAP: readonly ShadcnMapRow[] = [
     "(không có)",
     "Figma không có",
   ],
+  [
+    "--sidebar, --sidebar-accent (biến màu)",
+    '<Sidebar surface="gray">',
+    "Ba nền theo Figma; mục bên trong tự đổi màu theo",
+  ],
 ]
 
 export const SLIDER_FIELD_SHADCN_MAP: readonly ShadcnMapRow[] = [
@@ -784,6 +794,11 @@ export const METER_SHADCN_MAP: readonly ShadcnMapRow[] = [
     "<Progress value={82} /> (dùng tạm cho giá trị đo)",
     '<Meter label="Sức khoẻ" value={82} />',
     "shadcn không có Meter; role meter khác progressbar",
+  ],
+  [
+    "<Progress value={80} /> (dung lượng, hạn mức)",
+    '<Meter shape="bar" label="Dung lượng" value={8} max={10} valueText="8 GB of 10 GB" />',
+    "Cùng hình với thanh Progress, đọc đúng là số đo; có vùng ngưỡng và vạch mục tiêu",
   ],
 ]
 
@@ -1048,6 +1063,11 @@ export const EMPTY_STATE_SHADCN_MAP: readonly ShadcnMapRow[] = [
     "<EmptyStateContent>",
     "Hàng nút; xếp dọc trên mobile, nút chính trên",
   ],
+  [
+    "(không có)",
+    "<EmptyStateMedia><EmptyStatePattern /><FeaturedIcon /></EmptyStateMedia>",
+    "Nền hoa văn sau icon theo Figma",
+  ],
 ]
 
 export const COMBOBOX_SHADCN_MAP: readonly ShadcnMapRow[] = [
@@ -1129,6 +1149,11 @@ export const DRAWER_SHADCN_MAP: readonly ShadcnMapRow[] = [
     '<DrawerContent size="lg" type="floating">',
     "size, type theo Figma",
   ],
+  [
+    "(không có)",
+    '<DrawerContent type="sheet"><DrawerHeader type="centered" />',
+    "Tấm trượt trên điện thoại, 5 kiểu phần đầu theo Figma",
+  ],
 ]
 
 export const TOAST_SHADCN_MAP: readonly ShadcnMapRow[] = [
@@ -1151,6 +1176,11 @@ export const TOAST_SHADCN_MAP: readonly ShadcnMapRow[] = [
     'toast("…", { description })',
     'toast("…", { size: "lg", description, secondaryAction })',
     "Mô tả và hành động phụ ở size lg",
+  ],
+  [
+    "toast.custom(…)",
+    'toast.notification("…", { image, description, action })',
+    "Thẻ thông báo dựng sẵn: icon, avatar, ảnh, tiến độ",
   ],
 ]
 
@@ -1437,6 +1467,11 @@ export const CONTEXT_MENU_SHADCN_MAP: readonly ShadcnMapRow[] = [
     "bí danh của MenuItem, MenuCheckboxItem…",
     "Base UI dùng chung phần con; style một chỗ",
   ],
+  [
+    "(không có)",
+    "<ContextMenuContent preview={<ContextMenuPreview>…</ContextMenuPreview>}>",
+    "Thẻ xem trước khi nhấn giữ trên điện thoại",
+  ],
 ]
 
 export const MENU_SHADCN_MAP: readonly ShadcnMapRow[] = [
@@ -1465,6 +1500,11 @@ export const MENU_SHADCN_MAP: readonly ShadcnMapRow[] = [
     "<DropdownMenuSub>, SubTrigger, SubContent",
     "<MenuSub>, MenuSubTrigger, MenuSubContent",
     "Như shadcn, bỏ chữ Dropdown",
+  ],
+  [
+    "<DropdownMenuCheckboxItem>",
+    '<MenuCheckboxItem indicator="switch">',
+    "Dấu check (mặc định) hoặc công tắc cho thiết lập có hiệu lực ngay",
   ],
 ]
 
@@ -1723,6 +1763,11 @@ export const APP_BAR_SHADCN_MAP: readonly ShadcnMapRow[] = [
     "(không có)",
     "<AppBar platform variant material title subtitle leading trailing accessory divider />",
     "thanh đầu màn hình di động theo Figma Navigation bar, Top app bar",
+  ],
+  [
+    "<DrawerHeader><DrawerTitle>…</DrawerTitle></DrawerHeader> (tự dựng)",
+    '<AppBar modal titleAs={DrawerTitle} title="…" leading trailing />',
+    "Màn mở đè kiểu iOS trong Drawer type sheet; tiêu đề của thanh là tên của hộp thoại",
   ],
 ]
 

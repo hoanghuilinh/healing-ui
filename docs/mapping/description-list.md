@@ -22,7 +22,7 @@
 ## Khác (có lý do)
 
 - showDivider từng mục thành một prop của danh sách: luật "mục đầu tắt, còn lại bật" của Figma làm bằng CSS, dev không phải đặt từng mục.
-- Button utility chưa có trong code (bảng mapping ghi trùng vai trò Icon button nhỏ); action dùng IconButton xs, lề âm để hàng giữ 40, 48.
+- action dùng `ButtonUtility` hierarchy tertiary: 4xs cho list sm, 3xs cho md; khung cao bằng một dòng chữ nên hàng giữ 40, 48.
 - vertical: nút nằm trong dd cạnh giá trị, vì dl chỉ cho dt, dd trong mỗi mục.
 - grid: một cột dưới 768 px, hai cột từ 768 px (Figma mục rộng cố định 228).
 

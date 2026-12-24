@@ -600,6 +600,10 @@ test("block app-shell-01: thanh bên 280 từ 1024, hẹp hơn là ngăn kéo m�
   await expect(tabBar(page)).toBeHidden()
   const card = nav.getByRole("heading", { name: "Storage almost full" })
   await expect(card).toBeVisible()
+  // Dung lượng đã dùng là một lượng đo được (meter), không phải tiến độ của một việc đang chạy.
+  await expect(
+    nav.getByRole("meter", { name: "Storage used" })
+  ).toHaveAttribute("aria-valuetext", "8 GB of 10 GB")
   await nav.getByRole("button", { name: "Dismiss" }).click()
   await expect(card).toHaveCount(0)
   await expect(

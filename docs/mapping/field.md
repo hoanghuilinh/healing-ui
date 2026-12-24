@@ -2,7 +2,7 @@
 
 Đọc set [Field 16465:7362](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=16465-7362) (2 biến thể `invalid`, slot `control`, 2 chỗ dùng) và base [.Hint text 17185:2753](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17185-2753) (20 biến thể, 1.618 chỗ dùng) ngày 14/12/2026.
 
-**Trạng thái: Aligned** (Linh duyệt trang so sánh Field và Input group 14/12/2026, 16 mục; code `registry/healing/ui/field.tsx`, docs `/docs/components/field`, test `tests/field.spec.ts`). Input group (mục 10 đến 16) làm sau.
+**Trạng thái: Aligned** (Linh duyệt trang so sánh Field và Input group 14/12/2026, 16 mục; code `registry/healing/ui/field.tsx`, docs `/docs/components/field`, test `tests/field.spec.ts`). Input group (mục 10 đến 16): [bảng riêng](input-group.md).
 
 ## API
 

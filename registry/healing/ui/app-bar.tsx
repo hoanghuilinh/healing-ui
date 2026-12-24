@@ -25,7 +25,8 @@ type AppBarProps = Omit<React.ComponentProps<"header">, "title"> & {
   material?: AppBarMaterial
   /** Tiêu đề màn: thẻ h1 (đổi bằng `titleAs` khi trang đã có h1). */
   title: React.ReactNode
-  titleAs?: "h1" | "h2" | "div"
+  /** h1 (mặc định) · h2 · div, hoặc một component nhận className: trong Drawer truyền DrawerTitle để tiêu đề đặt tên cho hộp thoại. */
+  titleAs?: React.ElementType<{ className?: string; children?: React.ReactNode }>
   /** Phụ đề (iOS default thành title-2-line, large-title có dòng phụ). */
   subtitle?: React.ReactNode
   /** Nút trái: Quay lại, menu, Avatar. iOS dùng IconButton size lg (44), Android size md (40). */
@@ -38,6 +39,11 @@ type AppBarProps = Omit<React.ComponentProps<"header">, "title"> & {
   accessory?: React.ReactNode
   /** Đường kẻ dưới border-secondary (Figma showDivider); bật khi đã cuộn. */
   divider?: boolean
+  /**
+   * Thanh ở đầu thẻ modal (Figma hasModal): đặt trong Drawer type sheet, detent large. Đệm quanh hàng nút rộng hơn, và là thẻ
+   * div: header đứng ngoài main là vùng đầu của cả trang (banner), không phải của hộp thoại.
+   */
+  modal?: boolean
 }
 
 const MATERIAL: Record<AppBarMaterial, string> = {
@@ -55,7 +61,7 @@ const MATERIAL: Record<AppBarMaterial, string> = {
 /**
  * Thanh đầu màn hình di động: nút trái, tiêu đề, nút phải; tuỳ chọn tiêu đề lớn, phụ đề, phần dưới (accessory).
  * iOS: tiêu đề luôn căn giữa màn (mỗi cột nút tối thiểu 96); tiêu đề dài cắt một dòng, vẫn đọc đủ tên.
- * A11y: header; tiêu đề là h1 của màn; nút chỉ có icon cần accessibleLabel.
+ * A11y: header (modal: div); tiêu đề là h1 của màn; nút chỉ có icon cần accessibleLabel.
  */
 function AppBar({
   platform = "ios",
@@ -69,9 +75,11 @@ function AppBar({
   titleActions,
   accessory,
   divider = false,
+  modal = false,
   className,
   ...props
 }: AppBarProps) {
+  const Bar = (modal ? "div" : "header") as "header"
   const ios = platform === "ios"
   const v = variant ?? (ios ? "default" : "small")
   const m = material ?? (ios ? "none" : "solid")
@@ -92,7 +100,7 @@ function AppBar({
   let body: React.ReactNode
   if (ios && v === "large-title") {
     body = (
-      <div className="flex flex-col gap-sm px-2xl pb-2xl">
+      <div className={cn("flex flex-col gap-sm px-2xl pb-2xl", modal && "pt-2xl")}>
         <div className="flex h-11 items-center justify-between gap-md">
           <div className="flex items-center gap-md">{leading}</div>
           <div className="flex items-center justify-end gap-md">{trailing}</div>
@@ -108,7 +116,7 @@ function AppBar({
     )
   } else if (ios && v === "inline-large") {
     body = (
-      <div className="flex min-h-14 items-center gap-md px-2xl py-sm">
+      <div className={cn("flex min-h-14 items-center gap-md px-2xl py-sm", modal && "py-xl")}>
         {leading}
         <div className="flex min-w-0 flex-1 flex-col">{titleText("text-display-xs font-bold")}</div>
         <div className="flex shrink-0 items-center justify-end gap-md">{trailing}</div>
@@ -117,7 +125,7 @@ function AppBar({
   } else if (ios) {
     // default, title-2-line: hai cột nút tối thiểu 96 để tiêu đề nằm giữa màn.
     body = (
-      <div className="flex min-h-14 items-center gap-md px-2xl py-sm">
+      <div className={cn("flex min-h-14 items-center gap-md px-2xl py-sm", modal && "py-xl")}>
         <div className="flex min-w-24 items-center gap-md">{leading}</div>
         <div className="flex min-w-0 flex-1 flex-col items-center text-center">
           {titleText(subtitle != null ? "text-sm font-semibold" : "text-md font-semibold")}
@@ -154,7 +162,7 @@ function AppBar({
   }
 
   return (
-    <header
+    <Bar
       data-slot="app-bar"
       data-platform={platform}
       data-variant={v}
@@ -168,7 +176,7 @@ function AppBar({
           {accessory}
         </div>
       ) : null}
-    </header>
+    </Bar>
   )
 }
 

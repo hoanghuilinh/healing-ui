@@ -626,7 +626,10 @@ const CUT = {
   right: "0 0 0 calc(100% - var(--toast-front-width))",
 }
 
-type ToasterProps = Omit<SonnerProps, "toastOptions" | "richColors" | "closeButton" | "icons" | "theme" | "invert">
+type ToasterProps = Omit<SonnerProps, "toastOptions" | "richColors" | "closeButton" | "icons" | "theme" | "invert"> & {
+  /** Vùng thông báo (thẻ section). */
+  ref?: React.Ref<HTMLElement>
+}
 
 // Cách đáy 24, màn hẹp 16 như sonner, tính từ mép trên của thứ đang chiếm đáy màn hình: vùng an toàn của iPhone, hoặc thanh cố định
 // (Tab bar, thanh chọn hàng) khi trang đặt --toast-inset-bottom trên :root bằng chiều cao của thanh.
@@ -643,12 +646,16 @@ function Toaster({
   mobileOffset = MOBILE_OFFSET,
   className,
   style,
+  ref,
   ...props
 }: ToasterProps) {
   const labels = useLabels("toast", LABELS)
+  const region = React.useRef<HTMLElement>(null)
+  React.useImperativeHandle(ref, () => region.current!, [])
+  React.useEffect(() => openWhileFocused(region.current), [])
   return (
     <Sonner
-      ref={openWhileFocused}
+      ref={region}
       position={position}
       gap={gap}
       visibleToasts={visibleToasts}

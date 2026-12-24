@@ -4,6 +4,7 @@ import * as React from "react"
 import { ChevronDownIcon } from "@healing-icons/react"
 
 import { useLabels, useLocale } from "@/registry/healing/lib/labels"
+import { useScrollFocus } from "@/registry/healing/lib/scroll-focus"
 import { cn } from "@/registry/healing/lib/utils"
 
 // Figma Gantt chart 19085:3999 (breakpoint desktop 1120, mobile 358), .Gantt row label 19084:3463, .Gantt bar 19084:3450,
@@ -155,6 +156,8 @@ function GanttChart({
   className,
 }: GanttChartProps) {
   const labels = useLabels("gantt-chart", LABELS)
+  const frame = React.useRef<HTMLDivElement>(null)
+  const tabIndex = useScrollFocus(frame)
   const locale = useLocale(localeProp)
   const id = React.useId()
   const todayTime = useToday()
@@ -231,9 +234,11 @@ function GanttChart({
 
   return (
     <div
+      ref={frame}
       data-slot="gantt-chart"
+      tabIndex={tabIndex}
       className={cn(
-        "overflow-x-auto rounded-xl bg-primary inset-ring inset-ring-(--color-border-secondary) forced-colors:border",
+        "overflow-x-auto rounded-xl bg-primary inset-ring inset-ring-(--color-border-secondary) outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--color-focus-ring) focus-visible:outline-solid forced-colors:border",
         "[--gantt-col:--spacing(20)] [--gantt-label:--spacing(29.5)] desktop:[--gantt-col:--spacing(27.5)] desktop:[--gantt-label:--spacing(60)]",
         className
       )}

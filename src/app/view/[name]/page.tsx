@@ -401,6 +401,7 @@ import EmailTemplate03 from "@/registry/healing/blocks/email-template-03/page"
 import EmailTemplate04 from "@/registry/healing/blocks/email-template-04/page"
 import EmailTemplate05 from "@/registry/healing/blocks/email-template-05/page"
 import ForgotPassword01 from "@/registry/healing/blocks/forgot-password-01/page"
+import ForgotPassword02 from "@/registry/healing/blocks/forgot-password-02/page"
 import LogIn01 from "@/registry/healing/blocks/log-in-01/page"
 import LogIn02 from "@/registry/healing/blocks/log-in-02/page"
 import LogIn03 from "@/registry/healing/blocks/log-in-03/page"
@@ -479,6 +480,7 @@ const BLOCK_PAGES: Record<string, React.ComponentType> = {
   "sign-up-20": SignUp20,
   "sign-up-21": SignUp21,
   "forgot-password-01": ForgotPassword01,
+  "forgot-password-02": ForgotPassword02,
   "email-verification-01": EmailVerification01,
   "email-template-01": EmailTemplate01,
   "email-template-02": EmailTemplate02,

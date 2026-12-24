@@ -140,7 +140,7 @@ export default function ChoiceCardPage() {
           <li>Nhãn phủ cả thẻ nên bấm chỗ nào cũng chọn; vòng focus bao cả thẻ khi focus bằng phím.</li>
           <li>Chọn một (RadioGroup): Tab vào mục đang chọn, mũi tên chọn. Chọn nhiều, Switch: mỗi thẻ một điểm Tab, Space bật tắt.</li>
           <li>Nhóm cần tên: FieldLegend hoặc aria-label. Lỗi báo ở mức nhóm (FieldError), không chỉ bằng màu.</li>
-          <li>Không đặt nút, liên kết trong thẻ (nằm trong vùng nhãn).</li>
+          <li>Nút, liên kết đặt ở children: bấm chúng không chọn thẻ. Không đặt trong title, subtext, description vì đó là nhãn và mô tả của control.</li>
         </>
       }
       comparison={<ComparisonList current="choice-card" items={COMPARE} />}

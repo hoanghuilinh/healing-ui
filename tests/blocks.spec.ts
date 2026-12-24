@@ -207,6 +207,51 @@ test("block forgot-password-01: 4 bước, điều kiện mật khẩu, focus v�
   await expect(page.getByRole("link", { name: "Back to log in" })).toBeVisible()
 })
 
+test("block forgot-password-02: cột tiến trình, chấm và form đi cùng một bước; dưới 1024 còn chấm ở đáy", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 960 })
+  await page.goto("/view/forgot-password-02")
+  await page.waitForLoadState("networkidle")
+  const steps = page.getByRole("list", { name: "Password reset steps" })
+  const dots = page.getByText(/^Step \d of \d$/)
+  const y = async (target: typeof steps) =>
+    Math.round((await target.boundingBox())!.y)
+
+  // Vị trí theo Figma 5055:372573: cột trái 384, Steps ở 128, icon 160, ô nhập 358, link 502, chấm 554.
+  const rail = page.getByRole("complementary", {
+    name: "Password reset progress",
+  })
+  expect((await rail.boundingBox())!.width).toBe(384)
+  expect(await y(steps)).toBe(128)
+  expect(await y(page.locator("main [data-slot=featured-icon]"))).toBe(160)
+  expect(await y(page.getByRole("textbox", { name: "Email" }))).toBe(358)
+  expect(await y(page.getByRole("link", { name: "Back to log in" }))).toBe(502)
+  expect(await y(dots.locator("..").locator("[aria-hidden]").first())).toBe(554)
+
+  await expect(steps.locator('[aria-current="step"]')).toContainText(
+    "Your email"
+  )
+  await expect(dots).toHaveText("Step 1 of 4")
+  await page.getByRole("textbox", { name: "Email" }).fill("linh@example.com")
+  await page.getByRole("button", { name: "Reset password" }).click()
+  await expect(page.getByRole("heading", { level: 1 })).toBeFocused()
+  await expect(steps.locator('[aria-current="step"]')).toContainText(
+    "Check your inbox"
+  )
+  await expect(dots).toHaveText("Step 2 of 4")
+
+  await page.setViewportSize({ width: 393, height: 812 })
+  await page.goto("/view/forgot-password-02?step=3")
+  await page.waitForLoadState("networkidle")
+  await expect(rail).toBeHidden()
+  await expect(dots).toHaveText("Step 3 of 4")
+  // Đáy trang đệm 48, chấm cao 8.
+  expect(await y(dots.locator("..").locator("[aria-hidden]").first())).toBe(
+    812 - 48 - 8
+  )
+})
+
 test("block email-verification-01: 3 bước, Input OTP 4 ô, lỗi khi thiếu số", async ({
   page,
 }) => {

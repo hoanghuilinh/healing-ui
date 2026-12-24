@@ -65,6 +65,7 @@ export default function ResizablePage() {
           <li>Tay nắm role=&quot;separator&quot;, tabindex 0, aria-orientation, aria-valuenow (phần trăm vùng trước), aria-valuemin, aria-valuemax, aria-controls trỏ vùng trước.</li>
           <li>Phím: ← → (↑ ↓ khi xếp dọc) đổi theo bước 5%; Home, End về nhỏ nhất, lớn nhất; Enter thu gọn hoặc khôi phục (WCAG 2.5.7 có cách thay kéo).</li>
           <li>Vùng bấm 24 px; núm 3 chấm giúp nhận ra tay nắm vì đường mảnh chưa đạt 3:1.</li>
+          <li>Vùng nhỏ hơn nội dung và bên trong chỉ có chữ thì tự nhận focus để cuộn bằng phím.</li>
         </>
       }
       comparison={<ComparisonList current="resizable" items={COMPARE} />}

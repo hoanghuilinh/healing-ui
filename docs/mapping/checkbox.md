@@ -22,7 +22,7 @@
 | 12 | Canh dòng nhãn đầu | Trong Field có FieldContent, ô lùi 2 px (nhãn cùng cỡ luôn cao hơn ô 4 px) ở cả 3 size; test đo vị trí. |
 | 13 | Mô tả, lỗi | `FieldDescription`, `FieldError` trong `FieldContent`. Theo Figma text=true: mô tả cùng cỡ nhãn (Field size md, lg, xl cho ô sm, md, lg); ô md, lg cách chữ 12 px (spacing-xl), sm 8 px. |
 | 14 | Props hành vi | Giữ tên Base UI: checked, defaultChecked, onCheckedChange, indeterminate, disabled, readOnly, required, name, value, uncheckedValue. Không có prop `state`. |
-| 15 | Nhóm | Ví dụ nhóm bằng FieldSet + FieldLegend, ví dụ "Chọn tất cả" có indeterminate. `CheckboxGroup` làm sau (P1). |
+| 15 | Nhóm | Ví dụ nhóm bằng FieldSet + FieldLegend, ví dụ "Chọn tất cả" có indeterminate. `CheckboxGroup` là component riêng ([bảng](checkbox-group.md)). |
 | 16 | Trang Field | Ví dụ "Ngang và nhóm" dùng Checkbox thật; ảnh so lấy lại từ CI. |
 
 ## Bảng prop

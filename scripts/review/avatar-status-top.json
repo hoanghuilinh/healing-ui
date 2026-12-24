@@ -5,7 +5,7 @@
   {
    "id": "icons",
    "label": "verified, pin, favorite, add, remove, notification (khung 32)",
-   "note": "Khớp pin, favorite, add, remove, notification: vòng 28, nền 24, icon 16; notification vòng 16 chấm 12. Lệch đã ghi ở trang so Avatar: verified của Figma là con dấu răng cưa, code là vòng xanh chứa icon badge-check (AvatarBadge icon dùng chung một khung tròn).",
+   "note": "Khớp cả sáu: verified là con dấu răng cưa 23 viền 2 (AvatarBadge status verified); pin, favorite, add, remove vòng 28, nền 24, icon 16; notification vòng 16 chấm 12. Code không vẽ bóng 3% của Figma.",
    "variants": [
     {
      "type": "verified"

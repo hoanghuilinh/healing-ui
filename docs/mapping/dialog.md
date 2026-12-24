@@ -60,3 +60,8 @@ Claude tự duyệt theo A13. Figma Base dialog 18924:12587 `showAside`: cột 2
 | (điện thoại) | xếp trên nội dung | theo bề rộng của hộp thoại (dưới 512), không theo màn hình: điện thoại nằm ngang 667 × 375 vẫn đủ chỗ cho hai cột, xếp dọc thì mất nút |
 
 - Cỡ nên dùng: lg, xl. Nội dung trong cột phụ phải đọc được cả khi xếp dọc: ví dụ các bước dọc rút thành một dòng "Bước 2 trên 3".
+
+## Cuộn bằng phím (24/12/2026, Claude tự duyệt theo A13)
+
+- Thân hộp thoại (và cột phụ) đang cuộn được mà bên trong chỉ có chữ thì tự nhận focus (`tabIndex` 0), nên mở "Điều khoản" bằng phím là cuộn được ngay bằng mũi tên, Space, Page Down. Có ô nhập, nút, link bên trong thì không thêm điểm Tab nào. Trước đây trên Safari chỉ cuộn được bằng chuột (Chrome, Firefox tự làm việc này).
+- Phần đo nằm ở `registry/healing/lib/scroll-focus.ts` (`useScrollFocus`, mục registry `scroll-focus`), Drawer, Resizable, Gantt chart, Resource schedule dùng chung.

@@ -95,3 +95,8 @@ Claude tự duyệt theo A13. Figma Bottom sheet 18103:549 (header 18103:404) v�
 
 - Search bar, Progress, Segmented control đặt giữa DrawerHeader và DrawerBody: đứng yên khi danh sách cuộn.
 - Sheet có viền trên ở chế độ tương phản cao: trước đó sheet và trang phía sau cùng màu, không thấy mép.
+
+## Cuộn bằng phím, id của tiêu đề (24/12/2026, Claude tự duyệt theo A13)
+
+- `DrawerBody` chỉ có chữ mà đang phải cuộn thì tự nhận focus để cuộn bằng phím, như Dialog (`useScrollFocus`).
+- `DrawerTitle` được đặt `id` riêng thì khung `DrawerPanel` và danh sách hành động trong sheet lấy tên theo id đó (trước đây mất tên).

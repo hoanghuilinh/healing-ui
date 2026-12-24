@@ -359,3 +359,31 @@ Kinh nghiệm rút ra khi làm Healing UI (Figma sang code), để phiên sau kh
 - **Cột flex cuộn được vẫn ép lùn phần tử con** khi màn thấp, thay vì cuộn. Thân cuộn cần `*:shrink-0`. Soát ngăn kéo ở màn thấp (320 × 568), không chỉ màn cao.
 - **Danh sách tháng dài trên iPhone: vẽ sẵn chiều cao của cả danh sách**, chỉ dựng vài tháng quanh chỗ đang xem. Nối thêm rồi sửa `scrollTop` làm hỏng đà cuộn.
 - **`Date` có giờ thì phép trừ ngày sai** (và sai thêm ở ngày đổi giờ mùa hè): đếm ngày bằng `Date.UTC(năm, tháng, ngày)`.
+
+## 24/12/2026: khung nổi, danh sách, trạng thái trỏ chuột
+
+- **Class sinh ra CSS mà vẫn không bao giờ áp dụng.** `data-selected:` của shadcn chỉ khớp giá trị `true`, Base UI ghi giá trị rỗng, nên nền của dòng đang chọn trong Select chưa từng hiện. Kiểm bằng cách mở ra nhìn, không chỉ đọc class.
+- **Ghép "đang chọn" với "đang trỏ".** Chín variant ngắn của shadcn (`data-active:`, `data-checked:`…) không thêm độ ưu tiên nên thua `hover:`: mục đang chọn thành mục thường khi trỏ vào. Viết riêng `data-active:hover:…`. Ảnh tĩnh không thấy lỗi này.
+- **Trỏ cả vào thứ bị khoá, chỉ đọc, đang lỗi, đang focus.** Đặt lại màu bằng quy tắc mạnh hơn thì xoá luôn viền focus; đổi biến màu (`hover-off`) thì không. Mục nền trong suốt: bỏ hẳn class hover là chắc nhất.
+- **Màu hover phải so với nền nó nằm lên.** Rail nền neutral-50 có icon hover neutral-50: có đổi class mà mắt không thấy, Figma cũng vậy.
+- **Đọc màu ngay sau khi trỏ là đọc màu cũ**, vì chuyển màu chưa chạy. Chờ phần tử đứng yên rồi mới đọc (`background(el)`, `textColor(el)` trong `tests/colors.ts`).
+- **Dev server giữ HTML có tên class cũ sau khi sửa class.** Đo màu hoặc phá code để thử test thì khởi động lại server, không thì xanh giả.
+- **Phá code để thử test: đổi sang một màu thật sự khác ở giao diện đang thử**; hai token khác tên có thể cùng giá trị. Công cụ phải báo khi không có test nào chạy.
+- **Bố cục trong khung nổi theo bề rộng của chính khung (container query), không theo màn hình.** Điện thoại nằm ngang 667 × 375 vẫn đủ hai cột.
+- **Khung không viền của Figma vẽ trên nền phủ tối sẽ chìm** khi trang ở giao diện tối hoặc không có lớp phủ: luôn có viền.
+- **Nền kính lấy màu của thứ phía sau**: đo chữ trên cả nền đen và nền trắng.
+- **Biến CSS đặt ở phần tử bọc không tới được khung nổi** (portal nằm cuối body): truyền qua context rồi đặt vào `style` của khung.
+- **Đừng tìm khung nổi bằng `data-slot`**, nơi dùng đổi tên được (Date picker đổi): tìm theo `role` hoặc ref.
+- **Thư viện không tự giấu nội dung riêng của mình.** Sonner xếp chồng toast nhưng chữ của toast cao thò ra dưới toast thấp: xếp thử các toast khác cỡ rồi nhìn.
+- **"Dừng khi focus" phải thử bằng phím Tab**, không chỉ bằng chuột: sonner chỉ dừng đếm khi rê chuột.
+- **Canh giữa trong khung đang trượt bề rộng thì nội dung chạy theo.** Cho phần bên trong bề rộng cuối cùng ngay từ khung hình đầu. Đo từng khung hình bằng `requestAnimationFrame`.
+- **Phần khuyết vẽ bằng một hình đè lên để lại viền màu mảnh**: cắt bằng `mask`. Vòng tròn nét đứt cần `pathLength` là bội số của chu kỳ nét.
+- **Lượng đã dùng trên một giới hạn là `meter`, việc đang chạy là `progressbar`.** Trông giống nhau, trình đọc màn hình đọc khác nhau.
+- **Phần tử có lề riêng đặt vào khung cũng có lề là lề cộng đôi** (Search bar trong App bar): để nó tự bỏ lề ở chỗ đó.
+- **`<header>` trong hộp thoại thành banner của cả trang** vì khung nổi nằm ngoài `main`: dùng `div`.
+- **Hàm đo màu cũng bị chế độ tương phản cao đổi màu**: phần tử thử phải tắt `forced-color-adjust`, không thì so màu hệ thống với màu hệ thống.
+- **Lớp mờ dần (mask) làm nhạt cả viền** ở chế độ tương phản cao: thêm `forced-colors:mask-none`.
+- **Vùng cuộn chỉ có chữ phải nhận focus.** Chrome tự cho nên thử trên Chrome không thấy thiếu; axe báo khi mở hộp thoại ra. Quét axe trên từng khung nổi đang mở, không chỉ trên trang.
+- **Đọc mã thư viện trước khi nói nó làm gì.** Base UI Meter ghi phần trăm của khoảng (8 trên 10 là 80%), không phải của 100.
+- **Nút bấm được mà không làm gì là lỗi, dù test ghi "không mở" vẫn xanh.** Color input chỉ đọc để lại nút "Open color picker" vẫn Tab tới, vẫn bấm được. Trạng thái chỉ đọc thì tắt nút, giữ chữ đọc và chép được.
+- **`tests/a11y-open.spec.ts` mở từng khung nổi rồi mới quét axe**: thêm trang có khung nổi thì thêm tên vào danh sách ở đầu tệp.

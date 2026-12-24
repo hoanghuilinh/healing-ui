@@ -152,6 +152,7 @@ export default function DialogPage() {
           <li>Mở: focus vào phần tử bấm được đầu tiên (đổi bằng initialFocus); Tab, Shift Tab chỉ đi trong hộp thoại. Đóng: focus trả về nút mở.</li>
           <li>Esc, nút X, bấm lớp phủ đều đóng; form đang nhập dở thì đặt disablePointerDismissal để bấm ra ngoài không mất dữ liệu.</li>
           <li>Cuộn trang phía sau bị khoá khi mở; nội dung dài cuộn trong DialogBody, header và footer đứng yên.</li>
+          <li>DialogBody chỉ có chữ (điều khoản, bài viết) mà phải cuộn thì tự nhận focus: mũi tên, Space, Page Down cuộn được ngay. Có ô nhập, nút hoặc link bên trong thì không thêm điểm dừng Tab nào.</li>
           <li>Nút phá huỷ ghi rõ hành động (Xoá dự án), không ghi &quot;Xác nhận&quot;; hỏi xác nhận xoá dùng Alert dialog.</li>
         </>
       }

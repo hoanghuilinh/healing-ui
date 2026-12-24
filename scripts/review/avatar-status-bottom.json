@@ -4,8 +4,8 @@
  "rows": [
   {
    "id": "dots",
-   "label": "online, offline, busy, away (khung 32)",
-   "note": "Khớp (lệch 5 điểm ảnh khử răng cưa): vòng bg-primary 20, chấm 12; offline vòng utility-neutral-500 dày 2; busy vạch trắng; away khuyết trăng. Không có type company: code chưa có logo công ty (truyền children vào AvatarBadge nếu cần).",
+   "label": "online, offline, busy, away, company (khung 32)",
+   "note": "Khớp (lệch 5 điểm ảnh khử răng cưa): vòng bg-primary 20, chấm 12; offline vòng utility-neutral-500 dày 2; busy vạch trắng; away khuyết trăng; company là khung trắng 20 chứa logo 17.14 (AvatarBadge image, logo mẫu khác Figma).",
    "variants": [
     {
      "type": "online"
@@ -18,6 +18,9 @@
     },
     {
      "type": "away"
+    },
+    {
+     "type": "company"
     }
    ]
   }

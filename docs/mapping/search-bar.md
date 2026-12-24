@@ -28,3 +28,8 @@
 
 - Bảng mapping lúc kiểm kê ghi gộp vào Input `type="search"`. Code tách `SearchBar` vì khác API: nút Cancel, mũi tên quay lại, mic, nút xoá và trạng thái đang gõ; Input vẫn dùng cho ô tìm trong form, web (A1b).
 - Mic chỉ hiện khi có `onVoiceInput`, tránh nút không làm gì.
+
+## Trong App bar (24/12/2026, Claude tự duyệt theo A13)
+
+- Đặt vào `accessory` của App bar thì Search bar bỏ đệm 16/8 và nền riêng: khe accessory đã có lề 16 (Figma Navigation bar: đệm 0 16 8 16), hai lề cộng lại làm ô tìm lệch vào 32 so với tiêu đề. Trong Figma thả Search bar vào khe này thì đặt lại đệm của nó về 0.
+- `searchLabel` là tên của vùng tìm (role search); tên của ô gõ là `aria-label`, không có thì là `placeholder`.

@@ -544,6 +544,18 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Android"
   },
   {
+    "page": "App bar",
+    "href": "/docs/components/app-bar",
+    "id": "accessory",
+    "title": "Phần dưới tiêu đề"
+  },
+  {
+    "page": "App bar",
+    "href": "/docs/components/app-bar",
+    "id": "modal",
+    "title": "Trong thẻ modal"
+  },
+  {
     "page": "Area chart",
     "href": "/docs/components/area-chart",
     "id": "installation",
@@ -961,7 +973,7 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "page": "Avatar",
     "href": "/docs/components/avatar",
     "id": "content",
-    "title": "Ảnh, chữ viết tắt, hình người"
+    "title": "Ảnh, chữ viết tắt, hình giữ chỗ"
   },
   {
     "page": "Avatar",
@@ -3036,6 +3048,12 @@ export const DOC_SECTIONS: readonly DocSection[] = [
   {
     "page": "Choice card",
     "href": "/docs/components/choice-card",
+    "id": "media",
+    "title": "Có hình minh hoạ"
+  },
+  {
+    "page": "Choice card",
+    "href": "/docs/components/choice-card",
     "id": "stacked",
     "title": "Thẻ gói giá (stacked)"
   },
@@ -3928,6 +3946,12 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Mobile (iOS)"
   },
   {
+    "page": "Context menu",
+    "href": "/docs/components/context-menu",
+    "id": "preview",
+    "title": "Thẻ xem trước"
+  },
+  {
     "page": "Count badge",
     "href": "/docs/components/count-badge",
     "id": "installation",
@@ -4476,6 +4500,12 @@ export const DOC_SECTIONS: readonly DocSection[] = [
   {
     "page": "Dialog",
     "href": "/docs/components/dialog",
+    "id": "aside",
+    "title": "Cột phụ"
+  },
+  {
+    "page": "Dialog",
+    "href": "/docs/components/dialog",
     "id": "footer-leading",
     "title": "Footer có phần trái"
   },
@@ -4782,6 +4812,18 @@ export const DOC_SECTIONS: readonly DocSection[] = [
   {
     "page": "Drawer",
     "href": "/docs/components/drawer",
+    "id": "sheet-header",
+    "title": "Kiểu phần đầu của sheet"
+  },
+  {
+    "page": "Drawer",
+    "href": "/docs/components/drawer",
+    "id": "sheet-list",
+    "title": "Sheet danh sách"
+  },
+  {
+    "page": "Drawer",
+    "href": "/docs/components/drawer",
     "id": "action-sheet",
     "title": "Action sheet"
   },
@@ -4928,6 +4970,18 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "href": "/docs/components/empty-state",
     "id": "size",
     "title": "Cỡ"
+  },
+  {
+    "page": "Empty state",
+    "href": "/docs/components/empty-state",
+    "id": "pattern",
+    "title": "Nền hoa văn"
+  },
+  {
+    "page": "Empty state",
+    "href": "/docs/components/empty-state",
+    "id": "media",
+    "title": "Hình đầu khác"
   },
   {
     "page": "Empty state",
@@ -7110,6 +7164,12 @@ export const DOC_SECTIONS: readonly DocSection[] = [
   {
     "page": "Menu",
     "href": "/docs/components/menu",
+    "id": "switch",
+    "title": "Dòng có công tắc"
+  },
+  {
+    "page": "Menu",
+    "href": "/docs/components/menu",
     "id": "submenu",
     "title": "Menu con"
   },
@@ -7388,6 +7448,12 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "href": "/docs/components/meter",
     "id": "single",
     "title": "Single và mục tiêu"
+  },
+  {
+    "page": "Meter",
+    "href": "/docs/components/meter",
+    "id": "bar",
+    "title": "Thanh ngang"
   },
   {
     "page": "Meter",
@@ -9792,6 +9858,18 @@ export const DOC_SECTIONS: readonly DocSection[] = [
   {
     "page": "Sidebar",
     "href": "/docs/components/sidebar",
+    "id": "surface",
+    "title": "Nền xám"
+  },
+  {
+    "page": "Sidebar",
+    "href": "/docs/components/sidebar",
+    "id": "dot",
+    "title": "Chấm trạng thái"
+  },
+  {
+    "page": "Sidebar",
+    "href": "/docs/components/sidebar",
     "id": "rail",
     "title": "Rail dọc"
   },
@@ -11900,6 +11978,12 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "href": "/docs/components/toast",
     "id": "notification",
     "title": "Notification"
+  },
+  {
+    "page": "Toast",
+    "href": "/docs/components/toast",
+    "id": "notification-image",
+    "title": "Notification có ảnh"
   },
   {
     "page": "Toast",

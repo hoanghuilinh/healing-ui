@@ -30,3 +30,7 @@
 Claude tự duyệt theo A13. Trang so Figma và code (16 hàng, 64 mẫu): https://claude.ai/artifact/AL4Lj5nb5reL5UnVeLLD4r
 - Sửa: cột mũi tên (controls vertical) giữ viền border-control khi lỗi và khi focus như Figma (trước tô đỏ khi lỗi); hover thì viền cột và đường ngăn đổi border-control_hover cùng khung.
 - Lệch giữ: khe trắng trong vòng focus Chrome vẽ hơi xanh 1 px (cùng token với Input); đường ngăn hai mũi tên Figma nhạt hơn do vector nét giữa rơi nửa pixel; placeholder khi khoá nhạt hơn một chút.
+
+## Màu khi trỏ chuột (24/12/2026, Claude tự duyệt theo A13)
+
+- Ô lỗi nằm trong Field lỗi giữ viền đỏ khi trỏ vào (trước đổi sang xám); ô bị khoá, chỉ đọc không đổi màu, kể cả nút tăng giảm và đường ngăn.

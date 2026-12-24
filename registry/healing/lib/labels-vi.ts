@@ -62,6 +62,7 @@ const LABELS_VI = {
     busy: "Bận",
     away: "Vắng mặt",
     notification: "Thông báo mới",
+    verified: "Đã xác minh",
   },
   "avatar-group": { add: "Thêm người" },
   badge: { remove },

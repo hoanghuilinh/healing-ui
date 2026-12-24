@@ -59,6 +59,7 @@ const LABELS_JA = {
     busy: "取り込み中",
     away: "離席中",
     notification: "新しい通知",
+    verified: "認証済み",
   },
   "avatar-group": { add: "メンバーを追加" },
   badge: { remove },

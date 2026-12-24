@@ -22,7 +22,7 @@ import { ChartCard } from "@/registry/healing/ui/chart-card"
 import { Checkbox } from "@/registry/healing/ui/checkbox"
 import { Field, FieldItem, FieldLabel } from "@/registry/healing/ui/field"
 import { Input } from "@/registry/healing/ui/input"
-import { Progress } from "@/registry/healing/ui/progress"
+import { Meter } from "@/registry/healing/ui/meter"
 import { Switch } from "@/registry/healing/ui/switch"
 
 const DATA = [
@@ -138,7 +138,15 @@ export function ThemePreview() {
         <CardContent className="flex flex-col gap-3xl">
           <div className="flex flex-col gap-md">
             <p className="text-sm text-secondary">Đã dùng 6,8 trong 10 GB</p>
-            <Progress value={68} aria-label="Dung lượng đã dùng" />
+            <Meter
+              shape="bar"
+              size="sm"
+              labelPosition="none"
+              label="Dung lượng đã dùng"
+              value={6.8}
+              max={10}
+              valueText="6,8 trong 10 GB"
+            />
           </div>
           <Field>
             <FieldItem>

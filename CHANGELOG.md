@@ -22,8 +22,27 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
   - `fromYear`, `toYear` nay là giới hạn thật: tới hai đầu thì nút tháng khoá, phím không đi quá (trước đây chỉ rút gọn danh sách năm).
   - Tên đọc của ngày đang chọn thêm ", selected". Test tìm ngày bằng tên chính xác thì cần thêm phần này.
 - **Wheel picker**: cột đi theo tay từng điểm ảnh, hất tay thì trôi tiếp rồi dừng đúng hàng, chạm vào là giữ lại; bấm hoặc vuốt ở khoảng trống hai bên cũng được. Bật giảm chuyển động thì đổi ngay, không trượt.
+- **Drawer**: tấm trượt trên điện thoại có đủ kiểu phần đầu. `DrawerHeader type`: `default`, `centered`, `featured` (icon lớn), `large-title`, `media` (ảnh), kèm `icon`, `onBack`, `leading`, `actions`. Danh sách chọn trong tấm trượt: `DrawerActionItem` thêm `description`, `selected`, `chevron`; `DrawerActionGroup variant="plain"`. Mở ra thì focus vào dòng đang chọn.
 - **Drawer**: kéo bằng ngón tay thì ngăn đi đúng bằng ngón tay (trước đây nhanh gấp đôi). Ô nhập, nút nằm thẳng trong `DrawerBody` không còn bị ép lùn trên màn thấp. Nếu bạn tự thêm class `translate-*` cho `DrawerContent`, đổi sang `[transform:…]`.
 - **Chip group** `layout="scroll"`: chip đang chọn luôn được cuộn vào khung.
+- **Dialog**: `aside` cùng `DialogAside` đặt ảnh hoặc danh sách bước bên cạnh nội dung. Hộp thoại hẹp thì phần này tự lên trên.
+- **Context menu** trên điện thoại: `preview` hiện thẻ xem trước nội dung khi nhấn giữ, nền sau mờ đi; `material="glass"` cho menu kính. Menu trên điện thoại nay có viền ở giao diện tối (trước đây chìm vào nền).
+- **Menu**: `MenuCheckboxItem indicator="switch"` cho dòng bật, tắt một thiết lập có hiệu lực ngay.
+- **Toast**: `toast.notification` nhận `image`. Các thông báo xếp chồng có chiều cao khác nhau không còn lộ chữ của thông báo phía sau. Đi bằng bàn phím vào vùng thông báo thì cả chồng mở ra và dừng đếm giờ; trước đây thông báo tự biến mất khi đang đọc bằng phím.
+- **Choice card**: `media` đặt hình lên đầu thẻ (chọn giao diện, chọn màu, chọn mẫu), dùng được với Radio, Checkbox và Switch.
+- **Empty state**: `EmptyStatePattern` là nền hoa văn sau icon, ảnh hoặc nhóm avatar.
+- **Sidebar**: `surface` đổi nền cả thanh (`white`, `gray`, `gray-lighter`), các mục bên trong tự đổi màu theo. Khi thu gọn, icon và logo nằm đúng giữa rail và không nhảy trong lúc trượt. Ngăn kéo trên điện thoại rộng 296. Kiểu `floating` chỉ còn lề ở trên, trái, dưới, nên thẻ rộng thêm 4.
+- **Avatar**: `AvatarFallback placeholder` có hình giữ chỗ cho người, công ty, ảnh. `AvatarBadge` thêm `status="verified"` (dấu đã xác minh) và `image` (logo công ty trên góc ảnh). Chấm `away` không còn viền nâu quanh phần khuyết.
+- **Meter**: `shape="bar"` là thanh ngang cho dung lượng, hạn mức: đổi màu và nêu tên vùng theo `zones`, có vạch `target`. Progress dùng cho việc đang chạy, Meter cho lượng đã dùng trên một giới hạn; hai component có vai trò khác nhau với trình đọc màn hình. Các block có thanh dung lượng (`app-shell-01`, `data-table-03`) đã chuyển sang Meter.
+- **App bar**: `modal` cho màn hình đầy đủ mở dạng tấm trượt; `titleAs` nhận cả component, ví dụ `DrawerTitle` để tiêu đề của thanh là tên của tấm trượt. Search bar đặt trong `accessory` thẳng hàng với tiêu đề (trước đây thụt vào hai lần).
+- **Dialog**, **Drawer**, **Resizable**: nội dung dài toàn chữ (điều khoản, bài viết) cuộn được bằng phím trên mọi trình duyệt, trước đây trên Safari phải dùng chuột. Mở bằng phím thì đọc và cuộn được ngay. Gantt chart không có nhóm và Resource schedule trống cũng cuộn ngang được bằng phím. Có thêm mục registry `scroll-focus`, tự cài cùng các component này.
+- **Blocks**: thêm `forgot-password-02` (Figma Forgot password page, sidebar-version): luồng quên mật khẩu 4 bước có cột tiến trình bên trái, chấm phân trang dưới form; cột, chấm và form luôn cùng một bước. Dưới 1024 px chỉ còn form và chấm.
+- **Color input** chỉ đọc: ô màu không còn là nút bấm mà không mở gì; chữ vẫn chọn và chép được.
+- **Màu khi trỏ chuột**, ở mọi component:
+  - Mục đang chọn vẫn là đang chọn khi trỏ vào. Trước đây tab, mục của Segmented control và Sidebar đổi sang màu của mục thường; trên ảnh tối, chữ của mục đang chọn gần như mất.
+  - Dòng đang chọn trong Select và Combobox luôn có nền.
+  - Ô, nút, thẻ bị khoá hoặc chỉ đọc không còn đổi màu. Ô đang lỗi giữ viền đỏ, ô đang focus giữ viền focus.
+  - Bộ token có thêm class `hover-off` để làm điều này cho component của bạn, cách dùng ở trang [Colors](https://healing-ui.vercel.app/docs/colors).
 - **Field**: gõ sai rồi bấm ngay nút Gửi, dòng lỗi vừa hiện không còn đẩy nút đi giữa lúc đang bấm. Trước đây cú bấm trượt ra ngoài, phải bấm lần hai. Có sẵn cho mọi form dùng `validationMode="onBlur"`.
 - **Blocks**: `form-section-01` có câu lỗi cho ngày và giờ gõ sai.
 - **Blocks**: 5 block bảng dữ liệu mới, dựng theo set Table của Figma, mọi thao tác chạy thật và dùng được trên điện thoại:

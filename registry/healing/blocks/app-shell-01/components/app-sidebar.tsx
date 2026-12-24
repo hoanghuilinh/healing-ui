@@ -26,7 +26,7 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/registry/
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@/registry/healing/ui/input-group"
 import { Kbd } from "@/registry/healing/ui/kbd"
 import { Link } from "@/registry/healing/ui/link"
-import { Progress } from "@/registry/healing/ui/progress"
+import { Meter } from "@/registry/healing/ui/meter"
 import {
   Sidebar,
   SidebarContent,
@@ -155,7 +155,7 @@ export function AppSidebar({ current }: { current: string }) {
               </h2>
               <p className="text-sm text-tertiary">You have used 80% of your 10 GB plan.</p>
             </div>
-            <Progress value={80} size="md" aria-label="Storage used" />
+            <Meter shape="bar" labelPosition="none" label="Storage used" value={8} max={10} valueText="8 GB of 10 GB" />
             <div className="flex gap-xl">
               <Link href="#dismiss" size="sm" hierarchy="gray" onClick={(e) => (e.preventDefault(), dismissCard())}>
                 Dismiss

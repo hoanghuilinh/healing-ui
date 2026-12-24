@@ -391,3 +391,36 @@ test("code block tabs: nhiều khối cùng đổi theo lựa chọn chung", asy
   ).toHaveAttribute("aria-selected", "true")
   await expect(blocks.first().getByText("npm install one")).toBeVisible()
 })
+
+test("own props: DrawerTitle có id riêng vẫn đặt tên cho khung và danh sách trong sheet", async ({
+  page,
+}) => {
+  await page.goto("/review/own-props")
+  await page.waitForLoadState("networkidle")
+  await expect(
+    page.getByRole("complementary", { name: "Details" })
+  ).toBeVisible()
+  await expect(page.locator("#own-panel-title")).toHaveText("Details")
+  await at(page, "drawer-title")
+    .getByRole("button", { name: "Open sheet" })
+    .click()
+  await expect(page.getByRole("dialog", { name: "Sort by" })).toBeVisible()
+  await expect(page.locator("#own-sheet-title")).toHaveText("Sort by")
+  await expect(page.getByRole("menu", { name: "Sort by" })).toBeVisible()
+})
+
+test("own props: Toaster có ref của nơi dùng vẫn mở chồng khi focus bằng phím", async ({
+  page,
+}) => {
+  await page.goto("/review/own-props")
+  await page.waitForLoadState("networkidle")
+  await at(page, "toaster")
+    .getByRole("button", { name: "Show toasts" })
+    .press("Enter")
+  const list = page.locator("[data-sonner-toaster][data-x-position=left]")
+  await expect(list.locator("li")).toHaveCount(2)
+  await expect(list.locator("li[data-expanded=true]")).toHaveCount(0)
+  await list.getByRole("button", { name: "Undo Second" }).focus()
+  await expect(list.locator("li[data-expanded=true]")).toHaveCount(2)
+  expect(await held(page, "toaster", "aria-label")).toContain("Notifications")
+})

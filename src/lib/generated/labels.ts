@@ -39,6 +39,7 @@ export const COMPONENT_LABELS: Readonly<Record<string, readonly LabelRow[]>> = {
     ["busy","Busy","Bận","取り込み中"],
     ["away","Away","Vắng mặt","離席中"],
     ["notification","New notification","Thông báo mới","新しい通知"],
+    ["verified","Verified","Đã xác minh","認証済み"],
   ],
   "avatar-group": [
     ["add","Add people","Thêm người","メンバーを追加"],

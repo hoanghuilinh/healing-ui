@@ -294,6 +294,10 @@ test("block data-table-03: Today, khoảng có sẵn và lịch cùng một giá
   page,
 }) => {
   await open(page, "data-table-03")
+  const company = await names(page).first().locator("a").textContent()
+  await expect(
+    page.getByRole("meter", { name: `${company} license use` })
+  ).toHaveAttribute("aria-valuetext", /^\d+%$/)
   const since = page.getByRole("combobox", { name: "Customer since" })
   await button(page, "Today").click()
   await expect(since).toHaveText("Today")

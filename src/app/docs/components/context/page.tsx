@@ -15,18 +15,18 @@ const COMPOSITION = `Popover
 ├── PopoverTrigger · Button (vòng Progress, chữ phần trăm)
 └── PopoverContent
     ├── PopoverTitle, đã dùng trên tổng
-    ├── Progress
+    ├── Meter shape="bar"
     └── DescriptionList`
 
 const COMPARE: readonly ComparisonItem[] = [
   ["hover-card", "chỉ xem trước liên kết, không dùng được trên màn hình chạm."],
-  ["progress", "một thanh tiến độ hiện sẵn, không cần chi tiết."],
+  ["meter", "một thanh số đo hiện sẵn, không cần chi tiết."],
 ]
 
 const ROWS = [
-  ["dưới 75%", 'Progress tone="brand"', ""],
-  ["từ 75%", 'tone="warning" và câu khuyên', ""],
-  ["từ 95%", 'tone="error" và câu khuyên', ""],
+  ["dưới 75%", "vòng và thanh màu brand", ""],
+  ["từ 75%", "màu warning và câu khuyên", ""],
+  ["từ 95%", "màu error và câu khuyên", ""],
 ] as const
 
 export default function Page() {
@@ -34,7 +34,7 @@ export default function Page() {
     <ComponentDoc
       slug="context"
       status="Stable"
-      parts={["popover", "progress", "description-list", "button"]}
+      parts={["popover", "progress", "meter", "description-list", "button"]}
       description={
         <p>
           Cho biết trợ lý đã dùng bao nhiêu phần cửa sổ ngữ cảnh. Nút hiện phần
@@ -49,6 +49,11 @@ export default function Page() {
             Phần trăm luôn hiện bằng chữ trên nút; vòng nhỏ chỉ trang trí.
           </li>
           <li>Mở bằng bấm, chạm hoặc phím; Esc đóng và trả focus về nút.</li>
+          <li>
+            Thanh trong khung chi tiết là số đo (role meter), không phải tiến
+            độ: trình đọc nói phần trăm kèm tên mức, ví dụ &quot;78%, Running
+            low&quot;.
+          </li>
           <li>Màu cảnh báo từ 75% luôn kèm câu khuyên việc nên làm.</li>
         </>
       }

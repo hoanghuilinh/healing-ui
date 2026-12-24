@@ -236,7 +236,7 @@ export function DrawerSheetHeadersDemo() {
             <DrawerTitle>Chuyển tới thư mục</DrawerTitle>
             <DrawerDescription>Đang ở: {folder}</DrawerDescription>
           </DrawerHeader>
-          <SearchBar value={query} onValueChange={setQuery} searchLabel="Tìm thư mục" />
+          <SearchBar value={query} onValueChange={setQuery} placeholder="Tìm thư mục" />
           <DrawerBody>
             {found.length > 0 ? (
               <DrawerActionGroup variant="plain">

@@ -13,7 +13,12 @@ export default function AvatarStatusBottomReview() {
         <div key={r.id} id={r.id} data-review-row className="inline-flex w-fit items-center gap-md bg-primary p-xl">
           {r.variants.map((v) => (
             <span key={v.type} className="relative block size-8 [--avatar-status:32px]">
-              <AvatarBadge status={v.type as Status} className="top-1/2 left-1/2" />
+              {v.type === "company" ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <AvatarBadge image={<img src="/examples/logo.svg" alt="" />} className="top-1/2 left-1/2" />
+              ) : (
+                <AvatarBadge status={v.type as Status} className="top-1/2 left-1/2" />
+              )}
             </span>
           ))}
         </div>
