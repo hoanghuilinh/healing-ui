@@ -71,8 +71,10 @@ function createGridFocus(table: HTMLTableElement) {
   let column = 0
   // Điểm dừng vừa tới bằng phím Tab từ một ô đang sửa: bấm Tab tiếp vẫn đi trong bảng.
   let tabbed: Element | undefined
-  // Phần tử đang có focus: bị xoá cùng hàng của nó thì focus sang hàng thế chỗ, không rơi về đầu trang.
+  // Điểm dừng đang dùng: bị xoá cùng hàng của nó thì focus sang hàng thế chỗ, không rơi về đầu trang.
   let focused: Element | undefined
+  // Nơi focus vừa ở: một điểm dừng, hoặc thứ nằm trong danh sách, menu, hộp mở ra từ ô.
+  let last: Element | undefined
 
   const visible = (el: Element) => el.getClientRects().length > 0
   const widgetsIn = (cell: Cell) =>
@@ -123,11 +125,21 @@ function createGridFocus(table: HTMLTableElement) {
     if (document.activeElement === document.body) stop?.focus()
   }
 
-  const enter = (target: HTMLElement) => {
+  /** from: nơi vừa mất focus. */
+  const enter = (target: HTMLElement, from: EventTarget | null) => {
+    // Hộp của ô đóng lại thì gỡ khỏi trang trước rồi focus mới về ô.
+    const inside = from === last || last?.isConnected === false
+    last = target
+    // Trong danh sách, menu, hộp mở ra từ ô (sự kiện tới đây theo cây React): vẫn tính là đang ở ô đó.
+    if (!table.contains(target)) {
+      focused = current()
+      return
+    }
     const cell = target.closest<Cell>("td, th")
-    if (!cell || !table.contains(cell)) return
+    if (!cell) return
     if (target !== cell) widgets.add(target)
-    if (target !== tabbed) tabbed = undefined
+    // Từ ngoài bảng vào, hoặc tới bằng cách khác: Tab lại ra khỏi bảng như thường.
+    if (!inside || target !== tabbed) tabbed = undefined
     focused = target
     const before = current()
     active = { cell, index: Math.max(0, stopsIn(cell).indexOf(target)) }
@@ -138,12 +150,9 @@ function createGridFocus(table: HTMLTableElement) {
     if (stop) setTab(stop, true)
   }
 
-  const leave = (event: React.FocusEvent) => {
-    // React không báo blur của phần tử nó đang xoá, nên tới đây là người dùng rời đi thật.
+  /** React không báo blur của phần tử nó đang xoá, nên tới đây là người dùng rời đi thật. Sang chỗ khác của bảng thì enter chạy ngay sau. */
+  const leave = () => {
     focused = undefined
-    // Ô chọn đang mở danh sách: focus sang danh sách rồi trở lại, chưa phải rời bảng.
-    if (event.target.getAttribute("aria-expanded") === "true") return
-    if (!table.contains(event.relatedTarget)) tabbed = undefined
   }
 
   /** Phím di chuyển. Trả về true khi phím thuộc về bảng, kể cả lúc đã ở mép. */
@@ -267,7 +276,7 @@ function TableGrid({
     const focus = (grid.current ??= createGridFocus(table))
     focus.sync()
     if (table.contains(document.activeElement))
-      focus.enter(document.activeElement as HTMLElement)
+      focus.enter(document.activeElement as HTMLElement, null)
     const observer = new MutationObserver(focus.sync)
     observer.observe(table, {
       childList: true,
@@ -309,12 +318,11 @@ function TableGrid({
         }}
         onFocus={(event) => {
           onFocus?.(event)
-          if (own.current?.contains(event.target))
-            grid.current?.enter(event.target)
+          grid.current?.enter(event.target, event.relatedTarget)
         }}
         onBlur={(event) => {
           onBlur?.(event)
-          grid.current?.leave(event)
+          grid.current?.leave()
         }}
         {...props}
       />
@@ -537,8 +545,12 @@ function TableCellInput({
   const shown =
     value === "" ? (
       <span className="font-normal text-placeholder">
-        {placeholder ?? <span className="sr-only">{labels.empty}</span>}
-        {"\u00a0"}
+        {placeholder ?? (
+          <>
+            <span className="sr-only">{labels.empty}</span>
+            {"\u00a0"}
+          </>
+        )}
       </span>
     ) : (
       (format?.(value) ?? value)

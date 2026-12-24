@@ -62,6 +62,8 @@ function Progress({
   ...props
 }: ProgressProps) {
   const v = value == null ? null : Math.min(100, Math.max(0, value))
+  // id tự đặt để tên đọc có sẵn trong HTML từ máy chủ: Base UI chỉ nối nhãn khi trang đã chạy JavaScript.
+  const labelId = React.useId()
   return (
     <ProgressPrimitive.Root
       data-slot="progress"
@@ -69,13 +71,14 @@ function Progress({
       data-tone={tone}
       value={v}
       getAriaValueText={(_, val) => (val == null ? "" : pct(val))}
+      aria-labelledby={label ? labelId : undefined}
       className={cn(shape === "bar" ? "w-full" : "w-fit", className)}
       {...props}
     >
       {shape === "bar" ? (
-        <Bar value={v} size={(size as ProgressBarSize) ?? "sm"} tone={tone} label={label} position={labelPosition} />
+        <Bar value={v} size={(size as ProgressBarSize) ?? "sm"} tone={tone} label={label} labelId={labelId} position={labelPosition} />
       ) : (
-        <Circle value={v} size={(size as ProgressCircleSize) ?? "3xs"} tone={tone} label={label} half={shape === "half-circle"} />
+        <Circle value={v} size={(size as ProgressCircleSize) ?? "3xs"} tone={tone} label={label} labelId={labelId} half={shape === "half-circle"} />
       )}
     </ProgressPrimitive.Root>
   )
@@ -89,12 +92,14 @@ function Bar({
   size,
   tone,
   label,
+  labelId,
   position,
 }: {
   value: number | null
   size: ProgressBarSize
   tone: ProgressTone
   label: React.ReactNode
+  labelId: string
   position: ProgressLabelPosition
 }) {
   const text = size === "md" ? "text-sm" : "text-xs"
@@ -129,7 +134,7 @@ function Bar({
     </ProgressPrimitive.Track>
   )
   const labelEl = label ? (
-    <ProgressPrimitive.Label data-slot="progress-label" className={cn("min-w-0 flex-1 font-medium text-primary", text)}>
+    <ProgressPrimitive.Label id={labelId} data-slot="progress-label" className={cn("min-w-0 flex-1 font-medium text-primary", text)}>
       {label}
     </ProgressPrimitive.Label>
   ) : null
@@ -183,12 +188,14 @@ function Circle({
   size,
   tone,
   label,
+  labelId,
   half,
 }: {
   value: number | null
   size: ProgressCircleSize
   tone: ProgressTone
   label: React.ReactNode
+  labelId: string
   half: boolean
 }) {
   // 3xs chỉ có circle (Figma Q82).
@@ -233,7 +240,7 @@ function Circle({
     </svg>
   )
   const labelEl = label ? (
-    <ProgressPrimitive.Label data-slot="progress-label" className={cn("font-medium text-tertiary", c.label)}>
+    <ProgressPrimitive.Label id={labelId} data-slot="progress-label" className={cn("font-medium text-tertiary", c.label)}>
       {label}
     </ProgressPrimitive.Label>
   ) : null

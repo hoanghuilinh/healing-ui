@@ -35,3 +35,14 @@ test("meter: vạch giá trị đủ cỡ, viền trắng phía ngoài (Figma)",
   const paint = await marker.evaluate((el) => getComputedStyle(el).paintOrder)
   expect(paint).toContain("stroke")
 })
+
+test.describe("trước khi trang chạy JavaScript", () => {
+  test.use({ javaScriptEnabled: false })
+
+  test("meter: tên đọc có sẵn trong HTML từ máy chủ", async ({ page }) => {
+    await page.goto(PAGE)
+    const meters = await page.getByRole("meter").all()
+    expect(meters.length).toBeGreaterThan(5)
+    for (const meter of meters) await expect(meter).toHaveAccessibleName(/\S/)
+  })
+})

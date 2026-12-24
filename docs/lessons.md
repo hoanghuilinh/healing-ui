@@ -325,3 +325,21 @@ Kinh nghiệm rút ra khi làm Healing UI (Figma sang code), để phiên sau kh
 - **Thư viện viết màu thẳng vào `style` thì class của mình không có tác dụng** (nhãn của Recharts): nhìn màu thật bằng `getComputedStyle`, đừng tin class.
 - **Một chế độ hiển thị khác là cách soát lại giao diện thường.** Ba lỗi của giao diện thường chỉ thấy khi xem ảnh tương phản cao.
 - **Docs khuyên gì thì ví dụ phải làm đúng thế**: ví dụ chọn gói ban đầu chỉ khác nhau bằng màu nền, ngay dưới dòng "không báo trạng thái chỉ bằng màu".
+
+## 24/12/2026: bảng dữ liệu, sửa tại ô
+
+- **Đi hết từng thao tác bằng tay rồi mới viết test.** Mỗi block một kịch bản: bấm, gõ, xoá, hoàn tác, lọc tới trống, ở 1280, 768, 375, 320. Ảnh tĩnh đẹp cả năm bảng mà kịch bản vẫn lộ hơn 20 lỗi, phần lớn là focus rơi về đầu trang.
+- **Một bước trong kịch bản mất focus thì các bước sau không chứng minh được gì**: sửa bước đó rồi chạy lại từ đầu.
+- **Nút tự biến mất sau khi bấm phải trả focus.** Xoá hàng, bỏ lọc, bỏ chọn, Undo, Clear: mỗi nút cần một chỗ đến. Nhớ nút theo ô và thứ tự trong ô, không theo thứ tự trong hàng, vì mỗi hàng có số nút khác nhau.
+- **Mục menu của Base UI lấy lại focus một lần ngay sau `onClick` của nó.** Đưa focus đi chỗ khác trong `onClick` thì phải để trong `queueMicrotask`.
+- **Sự kiện focus từ khung nổi (portal) nổi lên theo cây React và có thể tới hai lần.** Hàm nhận phải cho cùng kết quả khi gọi hai lần; muốn biết phần tử có thật nằm trong bảng thì hỏi `contains()`.
+- **Hiệu ứng chạy hai lần** (StrictMode, trang ẩn rồi hiện lại): trạng thái suy ra từ DOM để trong ref, không dựng lại mỗi lần hiệu ứng chạy.
+- **Base UI Dialog nghe Esc hai lần** (React trên khung và `keydown` trên `document`): muốn Esc chỉ huỷ việc đang làm thì gọi cả `stopPropagation()` và `nativeEvent.stopImmediatePropagation()`. Kiểm "hộp thoại còn mở" thì chờ quá thời gian animation đóng.
+- **Thư viện gỡ phần tử theo id sau một khoảng chờ thì id dùng lại sẽ bị gỡ theo** (sonner, 200 ms). Lỗi chỉ lộ khi thao tác nhanh; test chạy nhanh hơn người nên bắt được. Đừng chữa bằng cách cho test chờ.
+- **Đo bề rộng bằng nội dung rộng nhất**: ô chọn "10" vừa mà "50" bị cắt; bảng vừa ở trang 1 mà tràn ở trang 4. Đo mọi trang, ở 768 và 1024, không chỉ 1280.
+- **Ghép trạng thái khi soát**: sọc và đang chọn, sọc và rê chuột, thông báo và thanh nổi cùng lúc. Từng trạng thái riêng đều đúng.
+- **Lọc theo ngày thì phải có nút bỏ** ở mọi bề rộng: Date picker không tự xoá được khoảng đã chọn.
+- **Danh sách trống cũng khớp với phép kiểm lỏng.** "N of 48" và vòng lặp qua từng hàng vẫn đạt khi lọc ra 0 hàng: ghi đúng con số. Phát hiện nhờ cố ý làm hỏng code từng chỗ rồi xem test có báo.
+- **axe đỏ lúc máy bận có thể là lỗi thật.** Thanh mức dùng của `data-table-03` không có tên trong HTML từ máy chủ, vài trăm mili giây sau hydrate mới có. Component chỉ để xem (Progress, Meter) phải đủ tên ngay từ đầu; thử bằng `javaScriptEnabled: false`.
+- **Figma, thanh tiến độ phải khớp con số bên cạnh**: chiều dài là đệm phải của khung trong, instance hẹp hơn bản gốc thì sai. Đo lại sau khi đặt.
+- **Figma, component lồng nhau có thể mất icon đã thay** (hiện ô caro): dữ liệu không báo, chỉ ảnh mới thấy.

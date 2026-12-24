@@ -33,9 +33,9 @@ const SIZES: readonly TableSize[] = ["xs", "sm", "md"]
 
 const PROPS = [
   ["size", "xs (bảng gọn) · sm · md: cao ô 48, 64, 72; tiêu đề 32, 40, 44", "md"],
-  ["rowStyle", "divider (kẻ dưới hàng, tiêu đề nền bg-secondary) · striped (hàng lẻ nền bg-secondary)", "divider"],
+  ["rowStyle", "divider (kẻ dưới hàng, tiêu đề nền bg-secondary) · striped (hàng lẻ nền bg-secondary, hàng đang chọn vẫn nền bg-selected)", "divider"],
   ["framed", "khung thẻ bo 12, viền, đổ bóng; false chỉ còn vùng cuộn ngang", "true"],
-  ["aria-label", "tên bảng (thay caption khi không hiện chú thích); cũng là tên vùng cuộn", ""],
+  ["aria-label, aria-labelledby", "tên bảng khi không có chú thích: viết thẳng, hoặc id của tiêu đề đã có trên trang; vùng cuộn mang cùng tên", ""],
   ["containerClassName", "class của khung bọc", ""],
 ] as const
 
@@ -137,10 +137,10 @@ export default function TablePage() {
       accessibility={
         <>
           <li>Thẻ table, th scope=col: trình đọc màn hình đọc tên cột khi đi qua từng ô. Ô tên của hàng đặt rowHeader (th scope=row) để đi dọc một cột vẫn nghe tên hàng.</li>
-          <li>Tên bảng: TableCaption hoặc aria-label. Khung cuộn ngang có tabIndex và cùng tên để cuộn bằng phím.</li>
+          <li>Tên bảng: TableCaption, aria-labelledby (tiêu đề đã có trên trang) hoặc aria-label. Khung cuộn ngang có tabIndex và cùng tên để cuộn bằng phím.</li>
           <li>Cột sắp xếp: aria-sort trên th, tên cột là nút; mũi tên aria-hidden.</li>
           <li>Hàng chọn: aria-selected và checkbox có tên gắn với hàng (&quot;Chọn Lê Chi&quot;); checkbox tiêu đề tên &quot;Chọn tất cả&quot;, trạng thái lưng chừng khi chọn một phần.</li>
-          <li>Sọc (striped) chỉ trang trí.</li>
+          <li>Sọc (striped) chỉ trang trí, không che màu của hàng đang chọn hay đang rê chuột.</li>
         </>
       }
       comparison={<ComparisonList current="table" items={COMPARE} />}

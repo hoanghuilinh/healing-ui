@@ -55,6 +55,30 @@ test("toast: hiện, đọc, đóng", async ({ page }) => {
   await expect(err).toHaveCount(0)
 })
 
+test("toast: đóng một toast khi còn toast khác thì focus về nút đã bấm; trang có thanh ở đáy thì toast nằm phía trên thanh", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 })
+  await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
+  const region = page.getByRole("region", { name: /Notifications/ })
+  const trigger = page.getByRole("button", { name: "Lỗi có hành động" })
+  await trigger.focus()
+  await page.keyboard.press("Enter")
+  await page.keyboard.press("Enter")
+  const errors = region.getByRole("alert")
+  await expect(errors).toHaveCount(2)
+  await page.keyboard.press("Alt+t")
+  const close = errors.first().getByRole("button", { name: "Close notification" })
+  await close.focus()
+  await page.keyboard.press("Enter")
+  await expect(errors).toHaveCount(1)
+  await expect(trigger).toBeFocused()
+
+  const list = page.locator("[data-sonner-toaster]")
+  await expect(list).toHaveCSS("bottom", "24px")
+  await page.evaluate(() => document.documentElement.style.setProperty("--toast-inset-bottom", "72px"))
+  await expect(list).toHaveCSS("bottom", "96px")
+})
+
 test("notification: rộng 400, nút X cách góc 8, icon outline cách chữ 8, avatar cách 16; lỗi là role alert", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 })
   await page.goto("/docs/components/toast")

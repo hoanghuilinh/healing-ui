@@ -38,9 +38,10 @@
 - **Gõ thẳng vào ô thì thay giá trị cũ;** phím đầu của bộ gõ (Process, Dead) mở ô và chọn hết chữ cũ để bộ gõ thay. Enter lúc bộ gõ đang chốt chữ chưa phải lệnh lưu.
 - **Chưa hợp lệ thì không lưu, không mất chữ:** ô ở lại chế độ sửa, viền đỏ, câu lỗi trong bong bóng (role alert, nối bằng aria-describedby). Rời ô bằng chuột cũng vậy.
 - **Esc chỉ huỷ sửa.** Hộp thoại của Base UI nghe Esc ở cả React lẫn document nên phải chặn cả hai.
-- **Xoá hàng đang đứng:** focus sang hàng thế chỗ, không rơi về đầu trang.
+- **Xoá hàng đang đứng:** focus sang hàng thế chỗ, không rơi về đầu trang. Menu mở từ ô (portal) vẫn tính là ở trong ô: xoá hàng bằng menu của chính nó, hay chọn xong trong danh sách rồi Tab tiếp, đều đi từ ô đó.
 - **Checkbox chọn hàng ở cột riêng:** Figma đặt trong ô sửa; tách ra thì tiêu đề có "Chọn tất cả" và trình đọc nghe đúng tên cột. Tổng rộng như nhau.
 - Không thêm TanStack Table: TableGrid chỉ là thẻ table nên ghép được với thư viện đó khi cần.
+- Ví dụ đủ thao tác (thêm, nhân bản, xoá, hoàn tác, xuất tệp) là block `data-table-05`.
 
 ## So ảnh
 

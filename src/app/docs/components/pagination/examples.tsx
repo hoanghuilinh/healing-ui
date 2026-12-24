@@ -166,7 +166,7 @@ export function AdvancedExample() {
         <div className="flex items-center gap-md">
           <span id="rows-label">Rows per page</span>
           <Select size="sm" items={ROWS} defaultValue="10">
-            <SelectTrigger aria-labelledby="rows-label" className="w-16">
+            <SelectTrigger aria-labelledby="rows-label" className="w-17">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>

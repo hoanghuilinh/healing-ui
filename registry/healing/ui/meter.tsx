@@ -120,6 +120,8 @@ function Meter({
   getAriaValueText,
   ...props
 }: MeterProps) {
+  // id tự đặt để tên đọc có sẵn trong HTML từ máy chủ: Base UI chỉ nối nhãn khi trang đã chạy JavaScript.
+  const labelId = React.useId()
   const labels = useLabels("meter", LABELS)
   const locale = useLocale(localeProp)
   const zones: readonly MeterZone[] = zonesProp ?? [
@@ -183,6 +185,7 @@ function Meter({
       data-slot="meter"
       data-size={size}
       data-type={type}
+      aria-labelledby={labelId}
       value={value}
       min={min}
       max={max}
@@ -306,6 +309,7 @@ function Meter({
       </svg>
       <div className="absolute inset-x-0 bottom-0 flex flex-col items-center">
         <MeterPrimitive.Label
+          id={labelId}
           data-slot="meter-label"
           className={cn("font-medium text-tertiary", g.label)}
         >

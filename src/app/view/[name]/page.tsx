@@ -262,6 +262,11 @@ import InlineCta05 from "@/registry/healing/blocks/inline-cta-05/page"
 import InlineCta06 from "@/registry/healing/blocks/inline-cta-06/page"
 import InlineCta07 from "@/registry/healing/blocks/inline-cta-07/page"
 import BulkActionBar01 from "@/registry/healing/blocks/bulk-action-bar-01/page"
+import DataTable01 from "@/registry/healing/blocks/data-table-01/page"
+import DataTable02 from "@/registry/healing/blocks/data-table-02/page"
+import DataTable03 from "@/registry/healing/blocks/data-table-03/page"
+import DataTable04 from "@/registry/healing/blocks/data-table-04/page"
+import DataTable05 from "@/registry/healing/blocks/data-table-05/page"
 import MetricCard01 from "@/registry/healing/blocks/metric-card-01/page"
 import MetricCard02 from "@/registry/healing/blocks/metric-card-02/page"
 import MetricCard03 from "@/registry/healing/blocks/metric-card-03/page"
@@ -744,6 +749,11 @@ const BLOCK_PAGES: Record<string, React.ComponentType> = {
   "inline-cta-06": InlineCta06,
   "inline-cta-07": InlineCta07,
   "bulk-action-bar-01": BulkActionBar01,
+  "data-table-01": DataTable01,
+  "data-table-02": DataTable02,
+  "data-table-03": DataTable03,
+  "data-table-04": DataTable04,
+  "data-table-05": DataTable05,
   "metric-card-01": MetricCard01,
   "metric-card-02": MetricCard02,
   "metric-card-03": MetricCard03,

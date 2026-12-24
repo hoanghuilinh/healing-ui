@@ -1122,13 +1122,15 @@ test("block bulk-action-bar-01: chọn dòng hiện thanh 48, không cướp foc
   // Esc bỏ chọn, thanh ẩn.
   await page.keyboard.press("Escape")
   await expect(bar).toHaveCount(0)
-  // Xoá: dòng đã chọn biến mất.
+  // Xoá: dòng đã chọn biến mất, thanh ẩn theo; focus về ô chọn đầu bảng, không rơi về đầu trang.
   await first.click()
   await bar.getByRole("button", { name: "Delete 1 file" }).click()
   await expect(
     page.getByRole("checkbox", { name: "Select Q4 report.xlsx" })
   ).toHaveCount(0)
   await expect(page.locator("tbody tr")).toHaveCount(5)
+  await expect(bar).toHaveCount(0)
+  await expect(page.locator("thead [role=checkbox]")).toBeFocused()
 })
 
 test("block careers-01: số đo Figma, 2 cột desktop, mobile 1 cột, brand không có Badge", async ({

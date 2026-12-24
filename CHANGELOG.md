@@ -4,6 +4,16 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 24/12/2026
 
+- **Blocks**: 5 block bảng dữ liệu mới, dựng theo set Table của Figma, mọi thao tác chạy thật và dùng được trên điện thoại:
+  - `data-table-01`: thành viên. Tìm, lọc theo điều kiện, sắp xếp, chọn nhiều hàng (giữ Shift để chọn cả khoảng, chọn qua nhiều trang), mời và sửa trong hộp thoại, xoá có hoàn tác, ẩn cột, xuất CSV.
+  - `data-table-02`: hoá đơn. Ô chọn sắp xếp, trạng thái, khách hàng và khoảng ngày nằm ngay trên bảng.
+  - `data-table-03`: công ty. Khoảng thời gian có sẵn, thao tác từng hàng trong menu, thanh mức dùng.
+  - `data-table-04`: tệp. Tải tệp lên, chép link, xoá nhiều tệp một lượt.
+  - `data-table-05`: bảng giá sửa ngay tại ô. Hoàn tác và làm lại bằng Ctrl (⌘) + Z, nhân bản, xoá, xuất CSV.
+- **Table**: kiểu `striped` nay thấy rõ hàng đang chọn và hàng đang rê chuột (trước đây nền sọc che mất). Badge đứng một mình trong ô, và tên cột canh phải có nút sắp xếp, thẳng hàng với các ô bên cạnh. Đặt tên bảng bằng `aria-labelledby` thì vùng cuộn mang cùng tên.
+- **Toast**: đóng thông báo bằng bàn phím khi còn thông báo khác thì focus về đúng chỗ đang làm (trước đây rơi về đầu trang). Trang có thanh cố định ở đáy đặt biến `--toast-inset-bottom` để thông báo nằm phía trên thanh; trên iPhone tự chừa vùng an toàn. Gọi lại cùng `id` ngay sau khi đóng thì thông báo mới vẫn hiện (trước đây mất theo thông báo cũ).
+- **Progress**, **Meter**: tên cho trình đọc màn hình có ngay trong HTML từ máy chủ, không phải chờ trang chạy JavaScript.
+- **Blocks**: `bulk-action-bar-01` tách phần thanh thành `SelectionBar`, `SelectionAction` để dùng cho bảng của bạn; xoá xong, bỏ chọn xong thì focus về bảng. Bộ lọc của `filter-bar-01` lọc được cột có nhiều giá trị (các nhóm, các nhãn).
 - **Table cell editor** (mới): sửa ngay tại ô của bảng. `TableGrid` thay cho `Table` khi muốn đi giữa các ô bằng phím mũi tên như bảng tính; `TableCellInput` cho ô chữ (hai kiểu `ring`, `shadow`; Enter hoặc bấm ra ngoài thì lưu, Esc huỷ, gõ thẳng để thay, chép dán, báo lỗi ngay tại ô); `TableCellEditor` cho ô có Select, Combobox, Popover bên trong. Cách dùng: trang [Table cell editor](https://healing-ui.vercel.app/docs/components/table-cell-editor).
 - **Table**: `TableCell` thêm `rowHeader` cho ô tên của hàng, để người dùng trình đọc màn hình nghe được đang ở hàng nào; hình không đổi. Cỡ `sm` có ô hai dòng chữ nay cao đúng 64 (trước đây 72). `role="grid"` thì khung cuộn không còn là một điểm dừng Tab thừa.
 - **Bộ gõ tiếng Nhật, Trung, Hàn trên Safari**: Enter để chốt chữ không còn gửi tin hay lưu luôn (Prompt input, Tag input, Questionnaire, Editable heading, block `chat-01`).

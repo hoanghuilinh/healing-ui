@@ -1,5 +1,5 @@
 {
-  "scannedAt": "2026-12-22T21:35:00.000Z",
+  "scannedAt": "2026-12-24T07:07:34.178Z",
   "note": "Dòng \"Từ khoá:\" của từng set Figma, lấy từ kết quả pnpm figma:scan (khoá keywords). pnpm mapping:build so với mục 16 của docs/mapping/component-mapping.md. pending: lệch đã biết, chờ đợt CS ghi kèm (cảnh báo, không dừng); xoá khỏi pending sau đợt CS và quét lại. skip: component không có set riêng để gắn từ khoá.",
   "pending": {},
   "skip": {
@@ -1316,48 +1316,6 @@
       ]
     },
     {
-      "id": "18388:4346",
-      "name": "Bubble",
-      "keywords": [
-        "chat bubble",
-        "message bubble",
-        "iMessage bubble",
-        "tapback",
-        "chat bubble group",
-        "message cluster",
-        "conversation thread"
-      ]
-    },
-    {
-      "id": "18559:306234",
-      "name": "Editable heading",
-      "keywords": [
-        "inline edit title",
-        "heading field",
-        "editable title"
-      ]
-    },
-    {
-      "id": "18559:307692",
-      "name": "Inline field",
-      "keywords": [
-        "inline input",
-        "property input",
-        "inspector field",
-        "compact field"
-      ]
-    },
-    {
-      "id": "18561:8443",
-      "name": "Property field",
-      "keywords": [
-        "property row",
-        "record field",
-        "detail field",
-        "attribute"
-      ]
-    },
-    {
       "id": "19059:58",
       "name": "Time slot",
       "keywords": [
@@ -1696,6 +1654,50 @@
         "chênh lệch",
         "so với kỳ trước",
         "lệch so với mục tiêu"
+      ]
+    },
+    {
+      "id": "18388:4079",
+      "name": "Message call",
+      "keywords": [
+        "call card",
+        "call log",
+        "missed call",
+        "cuộc gọi nhỡ",
+        "thẻ cuộc gọi"
+      ]
+    },
+    {
+      "id": "18388:4099",
+      "name": "Message media grid",
+      "keywords": [
+        "photo grid",
+        "image group",
+        "album",
+        "lưới ảnh",
+        "ảnh trong chat"
+      ]
+    },
+    {
+      "id": "9206:602532",
+      "name": "Message action",
+      "keywords": [
+        "message composer",
+        "reply box",
+        "chat input",
+        "comment box",
+        "ô soạn tin",
+        "ô trả lời",
+        "khung nhập chat"
+      ]
+    },
+    {
+      "id": "12206:577041",
+      "name": "Multi-select",
+      "keywords": [
+        "chọn nhiều",
+        "chọn nhiều giá trị",
+        "bộ lọc nhiều lựa chọn"
       ]
     }
   ]

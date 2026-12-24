@@ -54,6 +54,40 @@ test("table: chọn hàng và sắp xếp", async ({ page }) => {
   await expect(table.locator("tbody tr").first()).toContainText("Trần Bình")
 })
 
+test("table: vùng cuộn cùng tên với bảng; hàng chọn thắng nền sọc, rê chuột thì đậm thêm; tiêu đề cột canh phải ngang hàng các cột khác", async ({ page }) => {
+  await page.goto("/view/data-table-02")
+  await page.waitForLoadState("networkidle")
+  // Bảng lấy tên từ tiêu đề của thẻ (aria-labelledby) thì vùng cuộn cũng vậy.
+  await expect(page.getByRole("region", { name: "Invoices", exact: true })).toHaveAttribute("tabindex", "0")
+  const color = (token: string) =>
+    page.evaluate((name) => {
+      const probe = document.body.appendChild(document.createElement("i"))
+      probe.style.color = `var(${name})`
+      const value = getComputedStyle(probe).color
+      probe.remove()
+      return value
+    }, token)
+  const rows = page.locator("tbody tr")
+  await expect(rows.nth(0)).toHaveCSS("background-color", await color("--color-bg-secondary"))
+  await rows.nth(0).hover()
+  await expect(rows.nth(0)).toHaveCSS("background-color", await color("--color-bg-secondary-hover"))
+  for (const n of [0, 1]) {
+    await rows.nth(n).getByRole("checkbox").click()
+    await expect(rows.nth(n)).toHaveCSS("background-color", await color("--color-bg-selected"))
+  }
+
+  const top = (name: string) =>
+    page
+      .getByRole("columnheader", { name, exact: true })
+      .getByRole("button")
+      .evaluate((el) => {
+        const text = document.createRange()
+        text.selectNodeContents([...el.childNodes].find((node) => node.textContent)!)
+        return text.getBoundingClientRect().top
+      })
+  expect(await top("Amount")).toBe(await top("Invoice"))
+})
+
 test("table: số đo theo Figma (checkbox 20 cách chữ 12, kẻ dưới phía trong, nền tiêu đề divider)", async ({ page }) => {
   await page.goto("/review/table")
   await page.waitForLoadState("networkidle")

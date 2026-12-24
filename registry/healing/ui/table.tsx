@@ -45,7 +45,7 @@ type TableProps = React.ComponentProps<"table"> & {
 }
 
 /**
- * Bảng tĩnh dùng thẻ table thật. Khung cuộn ngang khi hẹp (vùng cuộn có tabIndex và tên theo caption hoặc aria-label).
+ * Bảng tĩnh dùng thẻ table thật. Khung cuộn ngang khi hẹp (vùng cuộn có tabIndex, cùng tên với bảng: aria-label hoặc aria-labelledby).
  * Bảng sửa tại ô, đi bằng phím mũi tên: TableGrid (table-cell-editor).
  */
 function Table({
@@ -57,7 +57,7 @@ function Table({
   ...props
 }: TableProps) {
   const labels = useLabels("table", LABELS)
-  const label = props["aria-label"]
+  const labelledBy = props["aria-labelledby"]
   // Bảng role grid có focus trong từng ô nên tự cuộn theo, vùng cuộn không cần là một điểm dừng riêng.
   const grid = props.role === "grid" || props.role === "treegrid"
   return (
@@ -83,7 +83,8 @@ function Table({
             className="w-full overflow-x-auto rounded-[inherit] outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--color-focus-ring) focus-visible:outline-solid"
             tabIndex={grid ? undefined : 0}
             role={grid ? undefined : "region"}
-            aria-label={grid ? undefined : (label ?? labels.table)}
+            aria-labelledby={grid ? undefined : labelledBy}
+            aria-label={grid || labelledBy ? undefined : (props["aria-label"] ?? labels.table)}
           >
             <table
               data-slot="table"
@@ -91,8 +92,9 @@ function Table({
               data-row-style={rowStyle}
               className={cn(
                 "w-full caption-bottom border-separate border-spacing-0 text-sm",
+                // Hàng đang chọn giữ nền bg-selected; rê chuột lên hàng đã tô thì đậm thêm một nấc để vẫn thấy.
                 rowStyle === "striped" &&
-                  "[&_tbody_tr:nth-child(odd)]:bg-secondary",
+                  "[&_tbody_tr:nth-child(odd):not([data-selected])]:bg-secondary [&_tbody_tr:nth-child(odd):not([data-selected]):hover]:bg-(--color-bg-secondary-hover)",
                 // Figma: kiểu divider tô hàng tiêu đề bg-secondary; striped để tiêu đề nền trắng (hàng lẻ đã tô).
                 rowStyle === "divider" && "[&_thead_th]:bg-secondary",
                 // Hàng cuối không kẻ dưới để không chồng viền khung.
@@ -204,7 +206,8 @@ function TableHead({
         <button
           type="button"
           onClick={onSort}
-          className="group/sort inline-flex cursor-pointer items-center gap-xs rounded-xs outline-none hover:text-tertiary focus-visible:shadow-focus-ring [th.text-right_&]:flex-row-reverse"
+          // align-top: ở cột canh phải (row-reverse) chân chữ tính theo icon, tên cột sẽ cao hơn các cột khác 2 px.
+          className="group/sort inline-flex cursor-pointer items-center gap-xs rounded-xs align-top outline-none hover:text-tertiary focus-visible:shadow-focus-ring [th.text-right_&]:flex-row-reverse"
         >
           {content}
           <SortIcon aria-hidden="true" className="size-4 shrink-0" />
@@ -236,6 +239,8 @@ function TableCell({ className, rowHeader = false, ...props }: TableCellProps) {
         CELL_HEIGHT[size],
         "px-2xl align-middle whitespace-nowrap text-primary shadow-[inset_0_-1px_0_var(--color-border-secondary)] forced-colors:border-b",
         "[&:has([role=checkbox])]:w-0 [&:has([role=checkbox])]:pe-0 [&:has([role=checkbox])]:leading-[0] [td:has([role=checkbox])+&]:ps-xl",
+        // Badge đứng một mình canh theo chân chữ thì lệch xuống 1 px so với chữ ở các ô khác.
+        "[&>[data-slot=badge]]:align-top",
         className
       )}
       {...props}

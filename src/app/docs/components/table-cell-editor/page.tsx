@@ -155,7 +155,8 @@ export default function TableCellEditorPage() {
           </li>
           <li>
             Ô có Select, Combobox, Popover: mũi tên vẫn đi giữa các ô; mở bằng
-            Enter, Space, Alt + ↓.
+            Enter, Space, Alt + ↓. Chọn xong thì focus về ô, Tab đi tiếp sang ô
+            kế.
           </li>
           <li>
             Ô nhập tự có tên từ tiêu đề cột và tên hàng (&quot;Edit Đơn giá, row
@@ -165,7 +166,10 @@ export default function TableCellEditorPage() {
             Câu lỗi là role alert, gắn với ô nhập bằng aria-describedby. Esc khi
             đang sửa chỉ huỷ sửa, không đóng hộp thoại chứa bảng.
           </li>
-          <li>Xoá hàng đang đứng thì focus sang hàng thế chỗ.</li>
+          <li>
+            Xoá hàng đang đứng, kể cả từ menu mở trong ô, thì focus sang hàng
+            thế chỗ.
+          </li>
         </>
       }
       comparison={

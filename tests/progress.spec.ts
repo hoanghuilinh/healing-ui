@@ -42,3 +42,16 @@ test("progress: vòng theo size", async ({ page }) => {
   expect(sizes).toEqual([20, 64, 160, 200])
   await expect(page.getByRole("progressbar", { name: "Dung lượng đã dùng" })).toHaveAttribute("aria-valuetext", "40%")
 })
+
+test.describe("trước khi trang chạy JavaScript", () => {
+  test.use({ javaScriptEnabled: false })
+
+  test("progress: tên đọc có sẵn trong HTML từ máy chủ, kể cả khi nhãn không hiện", async ({ page }) => {
+    await page.goto(PAGE)
+    await expect(page.getByRole("progressbar", { name: "Đang tải lên, cỡ md" })).toHaveCount(1) // labelPosition right: nhãn chỉ để đọc
+    await expect(page.getByRole("progressbar", { name: "Dung lượng đã dùng" })).toHaveCount(1) // vòng
+    const bars = await page.getByRole("progressbar").all()
+    expect(bars.length).toBeGreaterThan(10)
+    for (const bar of bars) await expect(bar).toHaveAccessibleName(/\S/)
+  })
+})
