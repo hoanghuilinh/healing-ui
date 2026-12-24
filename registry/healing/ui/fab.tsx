@@ -15,7 +15,7 @@ const fabVariants = cva(
     "transition-[background-color,color,box-shadow,opacity] duration-100 outline-none motion-reduce:transition-none",
     "shadow-[var(--shadow-lg),var(--shadow-xs-skeuomorphic)] focus-visible:shadow-focus-ring-shadow-xs-skeuomorphic",
     "data-disabled:pointer-events-none data-disabled:opacity-50",
-    "[&_svg]:shrink-0",
+    "[&_svg]:shrink-0 forced-edge",
     RIM,
   ],
   {
@@ -27,7 +27,7 @@ const fabVariants = cva(
       },
       kind: {
         brand: [
-          "bg-brand-solid text-on-brand-solid hover:bg-brand-solid-hover [&_svg]:text-fg-on-brand-solid",
+          "bg-brand-solid text-on-brand-solid hover:bg-brand-solid-hover forced-action [&_svg]:text-fg-on-brand-solid",
           "before:bg-(image:--gradient-skeuomorphic-border) before:p-xxs",
           RIM_GRADIENT,
         ],

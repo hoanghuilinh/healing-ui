@@ -29,11 +29,11 @@ type BulletChartProps = Omit<React.ComponentProps<"div">, "children"> &
     valueFormatter?: (value: number) => string
   }
 
-// Ba bậc xám khác nhau ở cả hai chế độ sáng, tối.
+// Ba bậc xám khác nhau ở cả hai chế độ sáng, tối; tương phản cao thì pha từ hai màu hệ thống.
 const RANGE = [
-  "bg-(--color-fg-disabled-subtle)",
-  "bg-(--color-bg-quaternary)",
-  "bg-(--color-bg-tertiary)",
+  "bg-(--color-fg-disabled-subtle) forced-colors:bg-[color-mix(in_srgb,CanvasText_45%,Canvas)]",
+  "bg-(--color-bg-quaternary) forced-colors:bg-[color-mix(in_srgb,CanvasText_28%,Canvas)]",
+  "bg-(--color-bg-tertiary) forced-colors:bg-[color-mix(in_srgb,CanvasText_14%,Canvas)]",
 ]
 
 /** Một chỉ số so với mục tiêu và các vùng đánh giá, gọn trong một hàng. */
@@ -88,7 +88,7 @@ function BulletChart({
       <div className="py-xs">
         <div
           className={cn(
-            "relative w-full forced-color-adjust-none",
+            "relative w-full forced-track forced-color-adjust-none",
             size === "sm" ? "h-3" : "h-5",
             !zones.length && "bg-tertiary"
           )}

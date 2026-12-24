@@ -67,11 +67,15 @@ const GEO: Record<
 }
 
 const TONE: Record<MeterTone, string> = {
-  error: "stroke-(--color-fg-error-primary)",
-  warning: "stroke-(--color-fg-warning-primary)",
-  success: "stroke-(--color-fg-success-primary)",
+  // Tương phản cao: màu là dữ liệu nên giữ, không đổi hết thành màu chữ.
+  error:
+    "stroke-(--color-fg-error-primary) forced-colors:stroke-(--color-chart-negative)",
+  warning:
+    "stroke-(--color-fg-warning-primary) forced-colors:stroke-(--color-utility-yellow-500)",
+  success:
+    "stroke-(--color-fg-success-primary) forced-colors:stroke-(--color-chart-positive)",
   brand: "stroke-(--color-chart-1)",
-  gray: "stroke-(--color-fg-quaternary)",
+  gray: "stroke-(--color-fg-quaternary) forced-colors:stroke-(--color-chart-neutral)",
 }
 
 const GAP = 4 // khe giữa các vùng (px theo đường giữa nét)

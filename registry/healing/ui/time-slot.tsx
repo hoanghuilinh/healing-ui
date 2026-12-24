@@ -57,7 +57,7 @@ const SLOT_CLASS = [
   "not-data-disabled:hover:bg-primary-hover not-data-disabled:hover:text-secondary-hover not-data-disabled:hover:before:border-(--color-border-primary-hover)",
   "focus-visible:shadow-focus-ring",
   // Đang chọn: nền brand, viền gradient 2 và bóng skeuomorphic như Button primary.
-  "data-checked:bg-brand-solid data-checked:text-on-brand-solid data-checked:shadow-xs-skeuomorphic",
+  "data-checked:bg-brand-solid data-checked:text-on-brand-solid data-checked:shadow-xs-skeuomorphic data-checked:forced-highlight",
   "data-checked:before:border-0 data-checked:before:bg-(image:--gradient-skeuomorphic-border) data-checked:before:p-xxs",
   "data-checked:not-data-disabled:hover:bg-brand-solid-hover data-checked:not-data-disabled:hover:text-on-brand-solid data-checked:focus-visible:shadow-focus-ring-shadow-xs-skeuomorphic",
   // Đã kín: chữ text-disabled, viền border-disabled_subtle; đang chọn mà kín thì nền bg-disabled.

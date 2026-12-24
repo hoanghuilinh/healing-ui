@@ -128,7 +128,7 @@ export function TestimonialCaseStudies({
                 data-theme="light"
                 data-slot="testimonial-case-study"
                 className={cn(
-                  "flex h-[472px] w-[304px] shrink-0 snap-start flex-col justify-end gap-4xl p-4xl text-on-brand-solid tablet:h-[504px] tablet:w-[384px] tablet:p-3xl",
+                  "flex h-[472px] w-[304px] shrink-0 snap-start flex-col justify-end gap-4xl p-4xl text-on-brand-solid forced-edge tablet:h-[504px] tablet:w-[384px] tablet:p-3xl",
                   c.tone
                 )}
               >

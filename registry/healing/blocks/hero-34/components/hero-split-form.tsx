@@ -244,17 +244,17 @@ export function HeroSplitForm({
             "relative px-2xl pt-7xl pb-8xl tablet:px-3xl desktop:shrink-0 desktop:p-0",
             one
               ? "bg-secondary-alt desktop:bg-transparent"
-              : "shadow-[inset_0_1px_0_var(--color-border-secondary)] desktop:shadow-none"
+              : "shadow-[inset_0_1px_0_var(--color-border-secondary)] desktop:shadow-none forced-colors:border-t desktop:forced-colors:border-t-0"
           )}
         >
           {one ? (
-            <div className="desktop:relative desktop:w-[440px] desktop:rounded-2xl desktop:bg-secondary desktop:px-6xl desktop:py-5xl">
+            <div className="desktop:relative desktop:w-[440px] desktop:rounded-2xl desktop:bg-secondary desktop:px-6xl desktop:py-5xl desktop:forced-edge">
               <HandDrawnArrow className="absolute top-[305px] left-[-336px] hidden w-[360px] desktop:block" />
               <SignUpCard headingId={formHeadingId} />
             </div>
           ) : (
             <div className="desktop:w-[512px] desktop:rounded-[64px] desktop:bg-tertiary desktop:p-6xl">
-              <div className="desktop:rounded-2xl desktop:bg-primary desktop:p-5xl">
+              <div className="desktop:rounded-2xl desktop:bg-primary desktop:p-5xl desktop:forced-edge">
                 <SignUpCard headingId={formHeadingId} roomy />
               </div>
             </div>

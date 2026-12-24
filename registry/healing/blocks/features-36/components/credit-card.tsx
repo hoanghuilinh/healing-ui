@@ -43,6 +43,8 @@ export function CreditCard({
       className={cn(
         "relative h-[190px] w-[316px] overflow-hidden rounded-2xl text-fg-white ring-1 ring-(--color-white)/30 ring-inset",
         THEMES[theme],
+        // Tương phản cao: thẻ kính chồng lên nhau phải đặc, nếu không chữ của thẻ sau hiện lẫn vào.
+        "forced-colors:bg-[Canvas] forced-colors:backdrop-blur-none",
         className
       )}
       {...props}

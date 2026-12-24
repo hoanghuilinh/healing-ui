@@ -451,10 +451,13 @@ function ChartScaleLegend({
   /** Chữ và màu của phần không có số liệu, ví dụ nước không có trong data. */
   noData?: { label: React.ReactNode; color: string }
 }) {
-  const swatch = (color: string) => (
+  const swatch = (color: string, edge?: string) => (
     <span
       key={color}
-      className="size-3 shrink-0 rounded-xxs forced-color-adjust-none"
+      className={cn(
+        "size-3 shrink-0 rounded-xxs forced-color-adjust-none",
+        edge
+      )}
       style={{ background: color }}
     />
   )
@@ -470,12 +473,15 @@ function ChartScaleLegend({
     >
       {noData && (
         <span className="me-md flex items-center gap-sm">
-          {swatch(noData.color)}
+          {swatch(
+            noData.color,
+            "forced-colors:border forced-colors:border-[GrayText]"
+          )}
           {noData.label}
         </span>
       )}
       <span>{low}</span>
-      {colors.map(swatch)}
+      {colors.map((color) => swatch(color))}
       <span>{high}</span>
     </div>
   )

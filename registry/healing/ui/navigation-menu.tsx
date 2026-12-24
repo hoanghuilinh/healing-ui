@@ -33,7 +33,7 @@ const navigationMenuTriggerStyle = cva(
         app: [
           "h-8 gap-xs rounded-sm px-md py-sm font-medium text-secondary",
           "hover:bg-primary-hover hover:text-secondary-hover data-popup-open:bg-primary-hover",
-          "data-active:bg-secondary data-active:font-semibold data-active:text-secondary-hover data-active:hover:bg-secondary-hover",
+          "data-active:forced-highlight data-active:bg-secondary data-active:font-semibold data-active:text-secondary-hover data-active:hover:bg-secondary-hover",
           "[&_[data-slot=navigation-menu-chevron]]:size-4 [&_svg]:size-5 [&_svg]:text-fg-quaternary data-active:[&_svg]:text-fg-quaternary-hover",
         ],
         website: [

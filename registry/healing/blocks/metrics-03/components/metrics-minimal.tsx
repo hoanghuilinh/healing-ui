@@ -46,8 +46,8 @@ export function MetricsMinimal({
             "grid gap-5xl tablet:grid-cols-2 tablet:gap-2xl tablet:py-8xl desktop:grid-cols-4",
             // Vạch trên dưới vẽ bằng bóng inset (nét bên trong như Figma), không cộng 2 px vào chiều cao.
             brand
-              ? "tablet:shadow-[inset_0_1px_0_var(--color-border-brand),inset_0_-1px_0_var(--color-border-brand)]"
-              : "tablet:shadow-[inset_0_1px_0_var(--color-border-secondary),inset_0_-1px_0_var(--color-border-secondary)]"
+              ? "tablet:shadow-[inset_0_1px_0_var(--color-border-brand),inset_0_-1px_0_var(--color-border-brand)] forced-colors:tablet:border-y forced-colors:tablet:border-[Highlight]"
+              : "tablet:shadow-[inset_0_1px_0_var(--color-border-secondary),inset_0_-1px_0_var(--color-border-secondary)] forced-colors:tablet:border-y"
           )}
         >
           {metrics.map((metric) => (

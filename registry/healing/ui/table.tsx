@@ -140,6 +140,7 @@ function TableRow({ className, selected, ...props }: TableRowProps) {
       aria-selected={selected}
       className={cn(
         "transition-colors data-selected:bg-selected [tbody_&]:hover:bg-secondary [tbody_&]:data-selected:hover:bg-selected",
+        "forced-colors:data-selected:outline-2 forced-colors:data-selected:-outline-offset-2 forced-colors:data-selected:outline-[Highlight] forced-colors:data-selected:outline-solid",
         className
       )}
       {...props}
@@ -190,7 +191,7 @@ function TableHead({
       aria-sort={sort}
       className={cn(
         HEAD_HEIGHT[size],
-        "px-2xl text-left align-middle text-xs font-semibold whitespace-nowrap text-quaternary shadow-[inset_0_-1px_0_var(--color-border-secondary)]",
+        "px-2xl text-left align-middle text-xs font-semibold whitespace-nowrap text-quaternary shadow-[inset_0_-1px_0_var(--color-border-secondary)] forced-colors:border-b",
         // Ô checkbox co hẹp, ô kế sau cách checkbox 12 như Figma (lead action cách chữ 12).
         "[&:has([role=checkbox])]:w-0 [&:has([role=checkbox])]:pe-0 [&:has([role=checkbox])]:leading-[0] [th:has([role=checkbox])+&]:ps-xl",
         className
@@ -223,7 +224,7 @@ function TableCell({ className, ...props }: React.ComponentProps<"td">) {
       data-slot="table-cell"
       className={cn(
         CELL_HEIGHT[size],
-        "px-2xl align-middle whitespace-nowrap text-primary shadow-[inset_0_-1px_0_var(--color-border-secondary)]",
+        "px-2xl align-middle whitespace-nowrap text-primary shadow-[inset_0_-1px_0_var(--color-border-secondary)] forced-colors:border-b",
         "[&:has([role=checkbox])]:w-0 [&:has([role=checkbox])]:pe-0 [&:has([role=checkbox])]:leading-[0] [td:has([role=checkbox])+&]:ps-xl",
         className
       )}

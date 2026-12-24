@@ -146,7 +146,7 @@ function BlogPostCard({ post }: { post: BlogPost }) {
           data-theme="dark"
           className="absolute inset-x-0 bottom-0 bg-(image:--gradient-overlay-shade)"
         >
-          <div className="flex items-start justify-between gap-4xl bg-overlay-control p-2xl text-sm text-white shadow-[inset_0_1px_0_var(--color-border-overlay-card)] backdrop-blur-lg tablet:p-3xl">
+          <div className="flex items-start justify-between gap-4xl bg-overlay-control p-2xl text-sm text-white shadow-[inset_0_1px_0_var(--color-border-overlay-card)] backdrop-blur-lg tablet:p-3xl forced-colors:border-t">
             <div className="flex max-w-2/3 shrink-0 flex-col">
               <p className="font-semibold">{post.author}</p>
               <time dateTime={post.dateTime}>{post.date}</time>

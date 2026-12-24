@@ -13,7 +13,7 @@ import { Step, Steps } from "@/registry/healing/ui/steps"
 export const metadata: Metadata = { title: "Steps" }
 
 const ITEMS = [
-  ["Thông tin của anh", "Tên và email"],
+  ["Thông tin của bạn", "Tên và email"],
   ["Thông tin công ty", "Vài dòng về công ty"],
   ["Mời đồng đội", "Cùng làm việc với nhóm"],
   ["Kết nối mạng xã hội", "Chia sẻ bài lên tài khoản"],
@@ -42,7 +42,7 @@ const PROPS_STEP = [
 const CODE = `import { Step, Steps } from "@/components/ui/steps"
 
 <Steps current={1} aria-label="Đăng ký">
-  <Step title="Thông tin của anh" description="Tên và email" />
+  <Step title="Thông tin của bạn" description="Tên và email" />
   <Step title="Thông tin công ty" description="Vài dòng về công ty" />
   <Step title="Mời đồng đội" description="Cùng làm việc với nhóm" />
 </Steps>`
@@ -111,7 +111,7 @@ export default function StepsPage() {
 
           <Section level={3} id="vertical" title="Vertical" note="icons-with-text: icon trái, đường nối dọc. children của bước hiện tại là nội dung form.">
             <Steps layout="vertical" current={1} aria-label="Đăng ký, dọc" className="max-w-100">
-              <Step title="Thông tin của anh" description="Tên và email" />
+              <Step title="Thông tin của bạn" description="Tên và email" />
               <Step title="Thông tin công ty" description="Vài dòng về công ty">
                 <div className="flex flex-col gap-xl">
                   <Field>

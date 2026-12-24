@@ -35,7 +35,7 @@ function List({ size = "sm", className, ...props }: ListProps) {
         role="list"
         aria-labelledby={group.labelledBy}
         aria-describedby={group.describedBy}
-        className={cn("flex w-full flex-col", size === "cell" && "overflow-hidden rounded-xl bg-primary", className)}
+        className={cn("flex w-full flex-col", size === "cell" && "overflow-hidden rounded-xl bg-primary forced-colors:border", className)}
         {...props}
       />
     </ListContext.Provider>
@@ -193,7 +193,7 @@ function ListItem({
           size === "cell" &&
             interactive &&
             "hover:bg-transparent focus-visible:shadow-none focus-visible:inset-ring-2 focus-visible:inset-ring-(--color-focus-ring) focus-visible:after:hidden [li:first-child>&]:focus-visible:rounded-t-xl [li:last-child>&]:focus-visible:rounded-b-xl",
-          selected && "bg-(--color-bg-selected)",
+          selected && "bg-(--color-bg-selected) forced-highlight",
           disabled && "pointer-events-none",
           // Dòng vuốt được: nền đặc che các nút phía sau, trượt theo ngón tay, không chặn cuộn dọc.
           swipeable && "relative z-10 touch-pan-y bg-primary select-none hover:bg-primary",

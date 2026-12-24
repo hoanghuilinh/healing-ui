@@ -213,7 +213,7 @@ function ResourceSchedule({
     <div
       data-slot="resource-schedule"
       className={cn(
-        "overflow-x-auto rounded-xl bg-primary inset-ring inset-ring-(--color-border-secondary)",
+        "overflow-x-auto rounded-xl bg-primary inset-ring inset-ring-(--color-border-secondary) forced-colors:border",
         "[--rs-col:--spacing(18)] [--rs-label:--spacing(16)] desktop:[--rs-col:--spacing(24)] desktop:[--rs-label:--spacing(50)]",
         className
       )}
@@ -226,7 +226,7 @@ function ResourceSchedule({
         <div role="row" className="contents">
           <div
             role="columnheader"
-            className="sticky left-0 z-20 flex h-10 items-center truncate bg-secondary px-xl text-xs font-medium text-tertiary shadow-[inset_0_-1px_0_var(--color-border-secondary)]"
+            className="sticky left-0 z-20 flex h-10 items-center truncate bg-secondary px-xl text-xs font-medium text-tertiary shadow-[inset_0_-1px_0_var(--color-border-secondary)] forced-colors:border-b"
           >
             {resourceLabel ?? labels.resources}
           </div>
@@ -236,7 +236,7 @@ function ResourceSchedule({
               role="columnheader"
               aria-current={isTodayCol(c) ? "date" : undefined}
               className={cn(
-                "flex h-10 items-center border-l border-secondary bg-secondary px-md text-xs font-medium whitespace-nowrap text-tertiary shadow-[inset_0_-1px_0_var(--color-border-secondary)]",
+                "flex h-10 items-center border-l border-secondary bg-secondary px-md text-xs font-medium whitespace-nowrap text-tertiary shadow-[inset_0_-1px_0_var(--color-border-secondary)] forced-colors:border-b",
                 isTodayCol(c) && "font-semibold text-brand-secondary"
               )}
             >
@@ -262,7 +262,7 @@ function ResourceSchedule({
                   "sticky left-0 z-20 flex h-16 min-w-0 items-center gap-md bg-primary px-xl",
                   "max-desktop:flex-col max-desktop:justify-center max-desktop:gap-xs max-desktop:px-xs",
                   !last &&
-                    "shadow-[inset_0_-1px_0_var(--color-border-secondary)]"
+                    "shadow-[inset_0_-1px_0_var(--color-border-secondary)] forced-colors:border-b"
                 )}
               >
                 {r.avatar ? <span className="shrink-0">{r.avatar}</span> : null}
@@ -287,7 +287,7 @@ function ResourceSchedule({
                 className={cn(
                   "relative grid h-16",
                   !last &&
-                    "shadow-[inset_0_-1px_0_var(--color-border-secondary)]"
+                    "shadow-[inset_0_-1px_0_var(--color-border-secondary)] forced-colors:border-b"
                 )}
                 style={{
                   gridColumn: `2 / span ${n}`,
@@ -320,7 +320,7 @@ function ResourceSchedule({
                       }}
                       className={cn(
                         "absolute inset-y-1.5 flex min-w-0 cursor-pointer flex-col items-start justify-center gap-xxs overflow-hidden rounded-sm px-md text-left text-xs inset-ring outline-none",
-                        "transition-colors duration-100 focus-visible:z-10 focus-visible:shadow-focus-ring motion-reduce:transition-none",
+                        "transition-colors duration-100 focus-visible:z-10 focus-visible:shadow-focus-ring aria-pressed:forced-highlight motion-reduce:transition-none",
                         CHIP[e.color ?? "brand"]
                       )}
                     >

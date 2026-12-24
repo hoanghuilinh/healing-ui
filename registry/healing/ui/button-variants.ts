@@ -9,9 +9,9 @@ const RIM =
 // Dùng longhand: shorthand `mask` đặt lại mask-composite về add, làm gradient phủ cả nút.
 const RIM_GRADIENT =
   "before:[mask-image:linear-gradient(black,black),linear-gradient(black,black)] before:[mask-clip:content-box,border-box] before:[mask-composite:exclude]"
-// Icon trên nền đậm mờ 0,6 (hover, active 0,7) ở mọi state, theo Figma.
+// Icon trên nền đậm mờ 0,6 (hover, active 0,7) ở mọi state, theo Figma. Tương phản cao: vẽ đủ nét.
 const SOLID_ICON =
-  "[&_[data-slot=button-icon]]:opacity-60 hover:[&_[data-slot=button-icon]]:opacity-70 active:[&_[data-slot=button-icon]]:opacity-70"
+  "[&_[data-slot=button-icon]]:opacity-60 hover:[&_[data-slot=button-icon]]:opacity-70 active:[&_[data-slot=button-icon]]:opacity-70 forced-colors:[&_[data-slot=button-icon]]:opacity-100!"
 
 const buttonVariants = cva(
   [
@@ -19,6 +19,8 @@ const buttonVariants = cva(
     "transition-[background-color,color,box-shadow,opacity] duration-100 outline-none motion-reduce:transition-none",
     "data-disabled:pointer-events-none data-disabled:not-data-loading:opacity-50",
     "[&_svg]:shrink-0",
+    // Tương phản cao: nút nào cũng có viền; nút chính (primary, tactile) tô màu Highlight.
+    "forced-edge",
     RIM,
   ],
   {
@@ -34,14 +36,14 @@ const buttonVariants = cva(
       },
       hierarchy: {
         primary: [
-          "bg-brand-solid text-on-brand-solid hover:bg-brand-solid-hover active:bg-brand-solid-pressed",
+          "bg-brand-solid text-on-brand-solid hover:bg-brand-solid-hover active:bg-brand-solid-pressed forced-action",
           "shadow-xs-skeuomorphic focus-visible:shadow-focus-ring-shadow-xs-skeuomorphic",
           "before:bg-(image:--gradient-skeuomorphic-border) before:p-xxs",
           RIM_GRADIENT,
           SOLID_ICON,
         ],
         "primary-neutral": [
-          "bg-inverse-solid text-primary-on-inverse hover:bg-inverse-solid-hover active:bg-inverse-solid-pressed",
+          "bg-inverse-solid text-primary-on-inverse hover:bg-inverse-solid-hover active:bg-inverse-solid-pressed forced-action",
           "shadow-xs-skeuomorphic focus-visible:shadow-focus-ring-shadow-xs-skeuomorphic",
           "before:bg-(image:--gradient-skeuomorphic-border) before:p-xxs",
           RIM_GRADIENT,
@@ -77,7 +79,7 @@ const buttonVariants = cva(
         glass: [
           "bg-alpha-white-80 text-secondary backdrop-blur-lg before:border before:border-image",
           "hover:bg-alpha-white-90 hover:text-secondary-hover active:bg-alpha-white-70 active:text-secondary-hover",
-          "shadow-lg focus-visible:shadow-[var(--shadow-focus-ring),var(--shadow-lg)]",
+          "shadow-lg focus-visible:forced-focus-ring focus-visible:shadow-[var(--shadow-focus-ring),var(--shadow-lg)]",
         ],
         overlay: [
           "bg-overlay-control text-white backdrop-blur-lg hover:bg-overlay-control-hover active:bg-overlay-control-pressed",
@@ -96,20 +98,20 @@ const buttonVariants = cva(
         // bóng Tactile/* (quầng sáng màu, bóng tiếp xúc, vệt sáng trên, bóng tối dưới). Màu lấy từ biến --tactile-*
         // theo data-tactile-tone (Button, Icon button tự đặt từ tone).
         tactile: [
-          "rounded-full text-(--tactile-content)",
+          "rounded-full text-(--tactile-content) forced-action",
           // Icon mờ 60% như Figma (iconLeading, iconTrailing, icon opacity 0.6); spinner khi loading giữ nguyên.
-          "not-data-loading:[&_[data-slot=button-icon]]:opacity-60",
+          "not-data-loading:[&_[data-slot=button-icon]]:opacity-60 forced-colors:[&_[data-slot=button-icon]]:opacity-100!",
           "[--tactile-spot:60%] [--tactile-spot-w:85%] [--tactile-spot-h:50%] hover:[--tactile-spot:100%] hover:[--tactile-spot-w:119%] hover:[--tactile-spot-h:81%] active:[--tactile-spot:30%] active:[--tactile-spot-w:85%] active:[--tactile-spot-h:50%]",
           "bg-[radial-gradient(ellipse_var(--tactile-spot-w)_var(--tactile-spot-h)_at_50%_10%,color-mix(in_srgb,var(--tactile-highlight)_var(--tactile-spot),transparent),transparent),linear-gradient(var(--tactile-body-top),var(--tactile-body-mid),var(--tactile-body-bottom))]",
           "before:bg-[linear-gradient(var(--tactile-rim-top),var(--tactile-rim-bottom))] before:px-px before:pt-px before:pb-0.5 active:before:pb-px",
           RIM_GRADIENT,
           "shadow-[0_6px_12px_-2px_var(--tactile-glow),0_1px_2px_var(--tactile-shade),inset_0_1.5px_1px_var(--tactile-highlight),inset_0_-2px_3px_var(--tactile-shade)]",
           "hover:shadow-[0_8px_16px_-2px_var(--tactile-glow),0_1px_2px_var(--tactile-shade),inset_0_1.5px_1px_var(--tactile-highlight),inset_0_-2px_3px_var(--tactile-shade)]",
-          "focus-visible:shadow-[0_0_0_2px_var(--color-bg-primary),0_0_0_4px_var(--color-focus-ring),0_1px_2px_var(--tactile-shade),inset_0_1.5px_1px_var(--tactile-highlight),inset_0_-2px_3px_var(--tactile-shade)]",
+          "focus-visible:forced-focus-ring focus-visible:shadow-[0_0_0_2px_var(--color-bg-primary),0_0_0_4px_var(--color-focus-ring),0_1px_2px_var(--tactile-shade),inset_0_1.5px_1px_var(--tactile-highlight),inset_0_-2px_3px_var(--tactile-shade)]",
           "active:shadow-[0_0_1px_var(--tactile-shade),inset_0_2px_3px_var(--tactile-shade),inset_0_-1px_1px_var(--tactile-highlight)]",
         ],
         "overlay-ghost": [
-          "bg-transparent text-white hover:bg-overlay-control active:bg-overlay-control-hover",
+          "bg-transparent text-white hover:bg-overlay-control active:bg-overlay-control-hover forced-colors:bg-[Canvas]",
           "hover:backdrop-blur-lg focus-visible:bg-overlay-control focus-visible:shadow-focus-ring-inverse focus-visible:backdrop-blur-lg active:backdrop-blur-lg",
           "before:bg-(image:--gradient-overlay-border) before:p-px before:opacity-0 hover:before:opacity-100 focus-visible:before:opacity-100 active:before:opacity-100",
           RIM_GRADIENT,

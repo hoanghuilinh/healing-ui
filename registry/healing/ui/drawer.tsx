@@ -277,7 +277,7 @@ function DrawerHeader({
         "has-[[data-slot=drawer-description]]:items-start has-[[data-slot=drawer-description]]:gap-2xl has-[[data-slot=drawer-description]]:pr-15",
         // Sheet (Figma .Bottom sheet header): lề 16, chừa phải 52 cho nút X 24, không kẻ dưới mặc định.
         sheet && "items-start p-2xl pr-13 has-[[data-slot=drawer-description]]:pr-13",
-        divider && !sheet && "shadow-[inset_0_-1px_0_var(--color-border-secondary)]",
+        divider && !sheet && "shadow-[inset_0_-1px_0_var(--color-border-secondary)] forced-colors:border-b",
         className
       )}
       {...props}
@@ -386,7 +386,7 @@ function DrawerFooter({ className, layout = "stretch", ...props }: DrawerFooterP
       data-layout={layout}
       className={cn(
         // Kẻ trên vẽ phía trong: cao 80 như Figma.
-        "flex shrink-0 gap-2xl p-3xl shadow-[inset_0_1px_0_var(--color-border-secondary)]",
+        "flex shrink-0 gap-2xl p-3xl shadow-[inset_0_1px_0_var(--color-border-secondary)] forced-colors:border-t",
         layout === "stretch" ? "*:flex-1" : "justify-end",
         // Sheet (Figma Mobile footer): kẻ 1 rồi lề 16, nút cách 12; cao 77 với nút lg.
         sheet && "gap-xl p-2xl pt-[calc(var(--spacing-2xl)+1px)]",
@@ -438,9 +438,9 @@ function DrawerActionGroup({ className, title, description, children, "aria-labe
     items[(go + items.length) % items.length]?.focus()
   }
   return (
-    <div data-slot="drawer-action-group" className={cn("flex flex-col rounded-2xl bg-secondary", className)} {...props}>
+    <div data-slot="drawer-action-group" className={cn("flex flex-col rounded-2xl bg-secondary forced-edge", className)} {...props}>
       {title != null || description != null ? (
-        <div className="flex flex-col items-center gap-xxs px-2xl py-xl text-center shadow-[inset_0_-1px_0_var(--color-border-secondary)]">
+        <div className="flex flex-col items-center gap-xxs px-2xl py-xl text-center shadow-[inset_0_-1px_0_var(--color-border-secondary)] forced-colors:border-b">
           {title != null ? (
             <DrawerPrimitive.Title data-slot="drawer-action-title" className="text-sm font-medium text-tertiary">
               {title}

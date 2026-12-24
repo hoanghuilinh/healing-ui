@@ -119,8 +119,8 @@ export function FooterCta({
           className={cn(
             "flex flex-col gap-2xl pt-5xl desktop:flex-row desktop:items-center desktop:justify-between",
             brand
-              ? "shadow-[inset_0_1px_0_var(--color-border-brand-alt)]"
-              : "shadow-[inset_0_1px_0_var(--color-border-secondary)]"
+              ? "shadow-[inset_0_1px_0_var(--color-border-brand-alt)] forced-colors:border-t"
+              : "shadow-[inset_0_1px_0_var(--color-border-secondary)] forced-colors:border-t"
           )}
         >
           <LegalLinks brand={brand} className="desktop:order-2" />

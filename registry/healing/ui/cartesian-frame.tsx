@@ -252,7 +252,7 @@ function ActiveCategoryLabel() {
       className="pointer-events-none overflow-visible"
     >
       <div className="flex justify-center">
-        <span className="rounded-full bg-quaternary px-sm py-xxs text-xs whitespace-nowrap text-primary">
+        <span className="rounded-full bg-quaternary px-sm py-xxs text-xs whitespace-nowrap text-primary forced-edge">
           {active.label}
         </span>
       </div>
@@ -728,10 +728,9 @@ function cartesianLayers({
             value: referenceLine.label ?? text.labels.target,
             position: "insideBottomLeft",
             offset: 2,
-            className: cn(
-              HALO,
-              "fill-(--color-text-tertiary) text-xs font-medium"
-            ),
+            // Recharts ghi fill thẳng vào style của chữ: class fill-* không đè được.
+            fill: "var(--color-text-tertiary)",
+            className: cn(HALO, "text-xs font-medium"),
           }}
         />
       ),

@@ -19,8 +19,8 @@ const checkboxVariants = cva(
     // Vùng bấm rộng hơn ô (WCAG 2.5.8): vô hình, không đổi hình.
     "after:absolute after:-inset-x-xl after:-inset-y-md after:content-['']",
     // Đã chọn hoặc chọn một phần: nền brand-control, bóng skeuomorphic, bỏ viền.
-    "data-checked:bg-brand-control data-checked:inset-ring-0 data-checked:shadow-xs-skeuomorphic data-checked:hover:bg-brand-control-hover",
-    "data-indeterminate:bg-brand-control data-indeterminate:inset-ring-0 data-indeterminate:shadow-xs-skeuomorphic data-indeterminate:hover:bg-brand-control-hover",
+    "data-checked:bg-brand-control data-checked:inset-ring-0 data-checked:shadow-xs-skeuomorphic data-checked:hover:bg-brand-control-hover data-checked:forced-highlight",
+    "data-indeterminate:bg-brand-control data-indeterminate:inset-ring-0 data-indeterminate:shadow-xs-skeuomorphic data-indeterminate:hover:bg-brand-control-hover data-indeterminate:forced-highlight",
     // Focus chỉ khi dùng phím (khác Input: bấm chuột đã thấy kết quả).
     "focus-visible:shadow-focus-ring data-checked:focus-visible:shadow-focus-ring-shadow-xs-skeuomorphic data-indeterminate:focus-visible:shadow-focus-ring-shadow-xs-skeuomorphic",
     // Lỗi: aria-invalid trên ô hoặc Field cha đang lỗi (Base UI đặt data-invalid).

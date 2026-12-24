@@ -211,9 +211,9 @@ function StepIndicator({
           "flex shrink-0 items-center justify-center rounded-full",
           md ? "size-12 [&_svg]:size-6" : "size-10 [&_svg]:size-5",
           status === "current"
-            ? "bg-utility-brand-100 text-utility-brand-600"
+            ? "bg-utility-brand-100 text-utility-brand-600 forced-highlight"
             : status === "error"
-              ? "bg-utility-red-100 text-utility-red-600"
+              ? "bg-utility-red-100 text-utility-red-600 forced-edge"
               : "bg-primary inset-ring inset-ring-(--color-border-primary)",
           status === "complete" && "text-fg-secondary",
           status === "incomplete" && "text-fg-quaternary"
@@ -239,9 +239,9 @@ function StepIndicator({
                 "bg-primary inset-ring-(--color-border-primary)",
                 md ? "inset-ring-2" : "inset-ring-[1.5px]"
               )),
-        status === "complete" && "bg-brand-solid text-fg-on-brand-solid",
+        status === "complete" && "bg-brand-solid text-fg-on-brand-solid forced-highlight",
         status === "current" &&
-          "bg-brand-solid text-fg-on-brand-solid shadow-focus-ring",
+          "bg-brand-solid text-fg-on-brand-solid shadow-focus-ring forced-highlight",
         status === "error" && "bg-error-solid text-fg-white"
       )}
     >
@@ -353,7 +353,8 @@ function Step({
     return li(
       cn(
         "flex-1 border-t-4", size === "md" ? "pt-xl" : "pt-md",
-        status === "incomplete" && "border-t-(--color-bg-quaternary)",
+        // Tương phản cao: vạch rỗng (hai nét mảnh) cho bước chưa tới, vạch đặc cho bước đã qua.
+        status === "incomplete" && "border-t-(--color-bg-quaternary) forced-colors:border-double forced-colors:border-t-[CanvasText]",
         reached && "border-t-(--color-fg-brand-primary-alt)",
         status === "error" && "border-t-(--color-border-error)"
       ),

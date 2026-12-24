@@ -169,7 +169,7 @@ function ToastView({
       data-size={size}
       // Vùng của Toaster đã là aria-live polite; lỗi cần đọc ngay nên role alert.
       role={intent === "error" ? "alert" : undefined}
-      className={cn("pointer-events-auto flex w-full shadow-xl", l.box, s.box, className)}
+      className={cn("pointer-events-auto flex w-full shadow-xl forced-edge", l.box, s.box, className)}
       {...props}
     >
       {iconNode ? (

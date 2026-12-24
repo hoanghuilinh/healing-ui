@@ -88,7 +88,7 @@ export function MetricsBrandImageCards({
             <li
               key={metric.label}
               data-theme="light"
-              className="flex flex-1 flex-col-reverse gap-xl rounded-2xl bg-alpha-white-80 p-4xl text-center ring-1 ring-alpha-white-60 backdrop-blur-lg ring-inset"
+              className="flex flex-1 flex-col-reverse gap-xl rounded-2xl bg-alpha-white-80 p-4xl text-center ring-1 ring-alpha-white-60 backdrop-blur-lg ring-inset forced-colors:ring-[CanvasText]"
             >
               {/* Nhãn đứng trước số trong mã để trình đọc màn hình đọc nhãn trước số; số vẫn hiện bên trên. */}
               <div className="flex flex-col gap-xs">

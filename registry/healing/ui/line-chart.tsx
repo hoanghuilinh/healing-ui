@@ -99,7 +99,8 @@ function LineChart(props: LineChartProps) {
               value: forecast.label ?? text.labels.forecast,
               position: "insideTopLeft",
               offset: 6,
-              className: "fill-(--color-text-tertiary) text-xs font-medium",
+              fill: "var(--color-text-tertiary)",
+              className: "text-xs font-medium",
             }}
           />
         )}

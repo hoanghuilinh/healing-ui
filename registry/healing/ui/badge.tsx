@@ -170,7 +170,7 @@ function Badge({
       role={iconOnly ? "img" : undefined}
       aria-label={iconOnly ? accessibleLabel : undefined}
       className={cn(
-        "inline-flex shrink-0 items-center font-medium whitespace-nowrap",
+        "inline-flex shrink-0 items-center font-medium whitespace-nowrap forced-edge",
         iconOnly ? cn(sizes.only, "justify-center") : sizes.box,
         BADGE_PAD[pill ? "pill" : "rounded"][size][slot],
         pill || slot === "avatar" ? "rounded-full" : sizes.radius,

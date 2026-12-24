@@ -116,10 +116,10 @@ type TabBarItemProps = useRender.ComponentProps<"a"> & {
 
 const SELECTED_TEXT = { neutral: "text-primary", brand: "text-(--color-text-brand-secondary)" }
 const SELECTED_ICON = { neutral: "text-fg-primary", brand: "text-fg-brand-primary" }
-const FILLED_BG = { neutral: "bg-tertiary", brand: "bg-brand-primary" }
+const FILLED_BG = { neutral: "bg-tertiary forced-highlight", brand: "bg-brand-primary forced-highlight" }
 const SOLID = {
-  neutral: "bg-inverse-solid text-(--color-text-primary-on-inverse) [&_[data-slot=tab-bar-icon]]:text-(--color-text-primary-on-inverse)",
-  brand: "bg-brand-solid text-(--color-text-on-brand-solid) [&_[data-slot=tab-bar-icon]]:text-(--color-text-on-brand-solid)",
+  neutral: "bg-inverse-solid forced-highlight text-(--color-text-primary-on-inverse) [&_[data-slot=tab-bar-icon]]:text-(--color-text-primary-on-inverse)",
+  brand: "bg-brand-solid forced-highlight text-(--color-text-on-brand-solid) [&_[data-slot=tab-bar-icon]]:text-(--color-text-on-brand-solid)",
 }
 
 /** Mục của TabBar: liên kết có icon 24 và nhãn; đổi thẻ bằng `render` (ví dụ Link của Next). */
@@ -189,7 +189,11 @@ function TabBarItem({
             children: (
               <>
                 {iconBox}
-                <span data-slot="tab-bar-label" className="max-w-full truncate leading-4">
+                <span
+                  data-slot="tab-bar-label"
+                  // plain chỉ đổi màu và độ đậm khi chọn: tương phản cao mất màu nên thêm gạch chân.
+                  className={cn("max-w-full truncate leading-4", selected && style === "plain" && "forced-colors:underline")}
+                >
                   {label}
                 </span>
                 {extra.length ? <span className="sr-only">{` ${extra.join(", ")}`}</span> : null}

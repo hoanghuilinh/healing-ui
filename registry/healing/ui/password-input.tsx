@@ -171,8 +171,8 @@ function PasswordStrength({
           <span
             key={i}
             className={cn(
-              "h-1 flex-1 rounded-full bg-quaternary transition-colors duration-200 motion-reduce:transition-none",
-              i <= strength && LEVEL_COLOR[strength]
+              "h-1 flex-1 rounded-full bg-quaternary transition-colors duration-200 motion-reduce:transition-none forced-track",
+              i <= strength && cn(LEVEL_COLOR[strength], "forced-colors:bg-[Highlight]")
             )}
           />
         ))}

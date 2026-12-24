@@ -205,8 +205,8 @@ function MessageReply({
     <blockquote
       data-slot="message-reply"
       className={cn(
-        "w-full rounded-md bg-primary px-xl py-md text-sm text-tertiary group-data-sent/message:bg-secondary",
-        "shadow-[inset_3px_0_0_var(--color-border-brand),inset_0_0_0_1px_var(--color-border-secondary)]",
+        "w-full rounded-md bg-primary px-xl py-md text-sm text-tertiary forced-edge group-data-sent/message:bg-secondary",
+        "shadow-[inset_3px_0_0_var(--color-border-brand),inset_0_0_0_1px_var(--color-border-secondary)] forced-colors:border forced-colors:border-l-3 forced-colors:border-l-[Highlight]",
         className
       )}
       {...props}
@@ -222,7 +222,7 @@ function MessageActions({ className, ...props }: React.ComponentProps<"div">) {
       data-theme="dark"
       role="toolbar"
       className={cn(
-        "flex items-center gap-sm rounded-md bg-primary-alt px-md py-sm shadow-xl",
+        "flex items-center gap-sm rounded-md bg-primary-alt px-md py-sm shadow-xl forced-edge",
         className
       )}
       {...props}
@@ -344,7 +344,7 @@ function MessageAudio({
         aria-label={playLabel ?? labels.playVoice}
         aria-pressed={playing}
         onClick={() => onPlayingChange?.(!playing)}
-        className="inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-fg-brand-primary-alt text-fg-white outline-none focus-visible:shadow-focus-ring [&_svg]:size-4"
+        className="inline-flex size-8 shrink-0 items-center justify-center rounded-full forced-action bg-fg-brand-primary-alt text-fg-white outline-none focus-visible:shadow-focus-ring [&_svg]:size-4"
       >
         {playing ? (
           <MediaPauseIcon aria-hidden />

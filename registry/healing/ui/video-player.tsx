@@ -34,11 +34,12 @@ const WIDTH: Record<VideoPlayerSize, string> = {
 
 // Thanh điều khiển: lề theo size (Figma .Video actions bar), nền gradient overlay-scrim: chữ và nút nằm ở nửa dưới,
 // chỗ lớp phủ đã đen ít nhất 60%, nên vẫn đọc được khi video có cảnh trắng.
+// Tương phản cao: nền Canvas đặc nên lề trên bằng lề dưới, không che video.
 // Khung hẹp (điện thoại): md dưới 448, lg dưới 512 bớt lề để thanh tiến độ còn chỗ.
 const BAR: Record<VideoPlayerSize, string> = {
-  sm: "gap-xxs px-xs pt-4xl pb-xs",
-  md: "gap-xxs px-3xl pt-6xl pb-2xl @max-md:px-xl @max-md:pb-xl",
-  lg: "gap-xs px-5xl pt-7xl pb-4xl @max-lg:gap-xxs @max-lg:px-xl @max-lg:pt-6xl @max-lg:pb-xl",
+  sm: "gap-xxs px-xs pt-4xl pb-xs forced-colors:pt-xs",
+  md: "gap-xxs px-3xl pt-6xl pb-2xl @max-md:px-xl @max-md:pb-xl forced-colors:pt-2xl forced-colors:@max-md:pt-xl",
+  lg: "gap-xs px-5xl pt-7xl pb-4xl @max-lg:gap-xxs @max-lg:px-xl @max-lg:pt-6xl @max-lg:pb-xl forced-colors:pt-4xl forced-colors:@max-lg:pt-xl",
 }
 
 const SPEEDS = [1, 1.25, 1.5, 2, 0.5] as const
@@ -302,7 +303,7 @@ function VideoPlayer({
           <div
             data-slot="video-actions-bar"
             className={cn(
-              "flex items-center bg-(image:--gradient-overlay-scrim)",
+              "flex items-center bg-(image:--gradient-overlay-scrim) forced-colors:bg-[Canvas]",
               "transition-opacity duration-200 motion-reduce:transition-none",
               // Đang phát: ẩn khi không rê chuột, hiện lại khi rê hoặc focus vào trong (Figma A11y: điều khiển hiện khi focus).
               playing && "opacity-0 group-hover/video:opacity-100 group-focus-within/video:opacity-100",

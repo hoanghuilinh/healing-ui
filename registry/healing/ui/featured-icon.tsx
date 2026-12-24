@@ -222,9 +222,9 @@ function FeaturedIcon({
 
   let body: React.ReactNode = children
   let frame = ""
-  if (type === "soft") frame = c.soft
+  if (type === "soft") frame = cn(c.soft, "forced-edge")
   else if (type === "solid")
-    frame = cn(c.solid, "shadow-xs-skeuomorphic", RIM, RIM_GRADIENT, "before:bg-(image:--gradient-skeuomorphic-border) before:p-xxs")
+    frame = cn(c.solid, "forced-edge shadow-xs-skeuomorphic", RIM, RIM_GRADIENT, "before:bg-(image:--gradient-skeuomorphic-border) before:p-xxs")
   else if (type === "modern") frame = cn("border border-primary bg-primary shadow-xs-skeuomorphic", c.fg)
   else if (type === "modern-neue") {
     frame = cn("border border-primary bg-primary-alt", c.fg)
@@ -254,7 +254,7 @@ function FeaturedIcon({
     body = (
       <span
         className={cn(
-          "inline-flex items-center justify-center rounded-full bg-primary",
+          "inline-flex forced-edge items-center justify-center rounded-full bg-primary",
           c.fg,
           HALO_SHADOW,
           DISC[size],

@@ -198,7 +198,7 @@ export function SiteHeader({
               collisionPadding: 0,
               popupClassName: floating
                 ? "rounded-none border-0 bg-transparent shadow-none"
-                : "rounded-none border-0 shadow-lg",
+                : "rounded-none border-0 shadow-lg forced-colors:border-b",
             })}
             aria-label="Main"
             className="hidden desktop:flex"
@@ -275,11 +275,11 @@ export function SiteHeader({
       <div
         id={menuId}
         hidden={!open}
-        className="absolute inset-x-0 top-full max-h-[calc(100dvh-4rem)] overflow-y-auto bg-primary shadow-lg desktop:hidden"
+        className="absolute inset-x-0 top-full max-h-[calc(100dvh-4rem)] overflow-y-auto bg-primary shadow-lg desktop:hidden forced-colors:border-b"
       >
         <nav
           aria-label="Main"
-          className="py-3xl shadow-[inset_0_-1px_0_var(--color-border-secondary)]"
+          className="py-3xl shadow-[inset_0_-1px_0_var(--color-border-secondary)] forced-colors:border-b"
         >
           <ul className="flex flex-col gap-xxs">
             {nav.map((entry) => (

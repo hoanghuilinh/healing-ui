@@ -54,7 +54,7 @@ type Status = keyof typeof STATUS
 const STATUS_BADGE_STATUSES = Object.keys(STATUS) as Status[]
 
 const statusBadgeVariants = cva(
-  "inline-flex shrink-0 items-center rounded-full font-medium whitespace-nowrap",
+  "inline-flex shrink-0 items-center rounded-full font-medium whitespace-nowrap forced-edge",
   {
     variants: {
       size: {
@@ -70,8 +70,8 @@ const statusBadgeVariants = cva(
 // Quạt tiến độ ở giữa vòng, bắt đầu từ 12 giờ, chiều kim đồng hồ (như Progress trong Figma).
 const SECTOR: Record<number, string> = {
   0: "",
-  25: "bg-[conic-gradient(currentColor_25%,transparent_0)]",
-  50: "bg-[conic-gradient(currentColor_50%,transparent_0)]",
+  25: "bg-[conic-gradient(currentColor_25%,transparent_0)] forced-color-adjust-none forced-colors:text-[CanvasText]",
+  50: "bg-[conic-gradient(currentColor_50%,transparent_0)] forced-color-adjust-none forced-colors:text-[CanvasText]",
   100: "bg-current",
 }
 

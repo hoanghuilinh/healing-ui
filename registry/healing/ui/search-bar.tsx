@@ -114,7 +114,7 @@ function SearchBar({
         if (!rootRef.current?.contains(e.relatedTarget as Node | null)) setActive(false)
       }}
     >
-      <div data-slot="search-bar-field" className={cn("flex min-w-0 flex-1 items-center bg-tertiary text-fg-quaternary", FIELD[platform])}>
+      <div data-slot="search-bar-field" className={cn("flex min-w-0 flex-1 items-center bg-tertiary text-fg-quaternary forced-edge", FIELD[platform])}>
         {platform === "android" && active ? (
           <button type="button" aria-label={backLabel ?? labels.back} className={cn(ICON_BUTTON, "text-fg-secondary")} onClick={cancel}>
             <ArrowLeftIcon data-slot="search-bar-icon" aria-hidden />

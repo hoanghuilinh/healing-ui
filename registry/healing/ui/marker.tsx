@@ -22,7 +22,7 @@ const markerVariants = cva(
       variant: {
         default: "",
         // Dòng có kẻ dưới, giữ canh trái như default.
-        border: "pb-md shadow-[inset_0_-1px_0_var(--color-border-secondary)]",
+        border: "pb-md shadow-[inset_0_-1px_0_var(--color-border-secondary)] forced-colors:border-b",
         // Nhãn giữa hai đường (ngày, mốc): đường trang trí bằng pseudo-element, chữ đọc như nội dung thường.
         separator:
           "before:h-px before:min-w-0 before:flex-1 before:bg-(--color-border-secondary) after:h-px after:min-w-0 after:flex-1 after:bg-(--color-border-secondary)",

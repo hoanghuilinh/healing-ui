@@ -261,7 +261,7 @@ function SankeyChart({
                 {padded && (
                   <span
                     className={cn(
-                      "pointer-events-none absolute top-1/2 flex w-max max-w-17 -translate-y-1/2 flex-col text-xs leading-3.5 @[480px]:max-w-22",
+                      "pointer-events-none absolute top-1/2 flex w-max max-w-17 -translate-y-1/2 flex-col text-xs leading-3.5 forced-color-adjust-auto @[480px]:max-w-22",
                       first ? "right-full pr-md text-right" : "left-full",
                       !first && (node.column === last ? "pl-md" : "pl-sm")
                     )}

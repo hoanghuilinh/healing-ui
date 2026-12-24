@@ -151,7 +151,7 @@ export function SignUpSplit({
       ) : null}
       {variant === "carousel" ? (
         <div className="hidden flex-1 py-2xl pr-2xl desktop:flex">
-          <div className="flex flex-1 items-center rounded-[20px] bg-brand-section">
+          <div className="flex flex-1 items-center rounded-[20px] bg-brand-section forced-edge">
             <BrandCarousel />
           </div>
         </div>

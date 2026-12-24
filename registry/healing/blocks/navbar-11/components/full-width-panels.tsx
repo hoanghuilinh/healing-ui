@@ -469,7 +469,7 @@ function Tutorials({
     <div
       className={cn(
         "flex flex-col gap-xl bg-secondary",
-        mobile ? "px-xs py-3xl" : className
+        mobile ? "px-xs py-3xl forced-colors:border-t" : className
       )}
     >
       <div
@@ -522,13 +522,15 @@ function GetStartedFooter({ floating = false }: { floating?: boolean }) {
   if (floating) {
     return (
       <div className="px-md pb-md">
-        <div className="rounded-md bg-secondary px-4xl py-3xl">{row}</div>
+        <div className="rounded-md bg-secondary px-4xl py-3xl forced-edge">
+          {row}
+        </div>
       </div>
     )
   }
   return (
     <div className="px-md pb-md">
-      <div className="rounded-xl bg-secondary">
+      <div className="rounded-xl bg-secondary forced-edge">
         <Container className="py-3xl">{row}</Container>
       </div>
     </div>
@@ -577,7 +579,7 @@ function TwoColWithSidebar({ mobile }: { mobile: boolean }) {
       <Tutorials
         mobile={false}
         allLink
-        className="w-[560px] shrink-0 self-start rounded-2xl ps-4xl pe-5xl pt-4xl pb-4xl"
+        className="w-[560px] shrink-0 self-start rounded-2xl ps-4xl pe-5xl pt-4xl pb-4xl forced-edge"
       />
     </Container>
   )
@@ -594,7 +596,9 @@ function TwoColWithLinks({ mobile }: { mobile: boolean }) {
     <div
       className={cn(
         "flex flex-col gap-xl bg-secondary",
-        mobile ? "px-2xl py-3xl" : "w-[202px] shrink-0 ps-4xl pe-5xl pt-4xl"
+        mobile
+          ? "px-2xl py-3xl forced-colors:border-t"
+          : "w-[202px] shrink-0 ps-4xl pe-5xl pt-4xl forced-colors:border-s"
       )}
     >
       <SectionHeading>Get started</SectionHeading>
@@ -719,7 +723,7 @@ function BlogPostsWithFooter({ mobile }: { mobile: boolean }) {
           className="grid-cols-3 pt-3xl pb-4xl"
         />
       </Container>
-      <div className="bg-secondary">
+      <div className="bg-secondary forced-colors:border-t">
         <Container className="flex items-center justify-between py-3xl">
           <PostsActions />
         </Container>
@@ -739,7 +743,7 @@ function FloatingBlogPostsWithFooter({ mobile }: { mobile: boolean }) {
         className="grid-cols-3 px-3xl pt-3xl pb-4xl"
       />
       <div className="px-md pb-md">
-        <div className="flex items-center justify-between rounded-md bg-secondary p-2xl">
+        <div className="flex items-center justify-between rounded-md bg-secondary p-2xl forced-edge">
           <PostsActions />
         </div>
       </div>
@@ -755,7 +759,9 @@ function FeatureCard({ mobile }: { mobile: boolean }) {
     <div
       className={cn(
         "bg-secondary p-md",
-        mobile ? "px-xs py-md" : "w-[280px] shrink-0 self-start rounded-2xl"
+        mobile
+          ? "px-xs py-md forced-colors:border-t"
+          : "w-[280px] shrink-0 self-start rounded-2xl forced-edge"
       )}
     >
       <div className="flex flex-col gap-2xl rounded-md p-xl text-sm">
@@ -886,7 +892,7 @@ function FloatingTwoColWithSidebar({ mobile }: { mobile: boolean }) {
         mobile={false}
         className="w-[736px] shrink-0 px-4xl pt-3xl pb-4xl"
       />
-      <div className="flex w-[504px] shrink-0 flex-col gap-xl bg-secondary px-4xl pt-3xl pb-4xl">
+      <div className="flex w-[504px] shrink-0 flex-col gap-xl bg-secondary px-4xl pt-3xl pb-4xl forced-colors:border-s">
         <Tutorials mobile={false} className="flex-1 bg-transparent" />
         <div className="flex items-center justify-between">
           <PostsActions />

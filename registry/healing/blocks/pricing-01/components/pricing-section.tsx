@@ -125,7 +125,7 @@ export function PricingIconCards({
               </li>
             ))}
           </ul>
-          <div className="bg-secondary px-4xl pt-4xl pb-5xl shadow-[inset_0_1px_0_var(--color-border-secondary)] tablet:p-5xl">
+          <div className="bg-secondary px-4xl pt-4xl pb-5xl shadow-[inset_0_1px_0_var(--color-border-secondary)] tablet:p-5xl forced-colors:border-t">
             <Button
               size="xl"
               className="w-full"

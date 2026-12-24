@@ -22,7 +22,7 @@ type SocialButtonSize = "md" | "lg"
 const BASE = cn(
   "relative isolate inline-flex shrink-0 cursor-pointer items-center justify-center rounded-(--button-radius-md) text-sm font-semibold whitespace-nowrap select-none",
   "transition-[background-color,color,box-shadow] duration-100 outline-none motion-reduce:transition-none",
-  "data-disabled:pointer-events-none data-disabled:opacity-50",
+  "data-disabled:pointer-events-none data-disabled:opacity-50 forced-edge",
   RIM
 )
 const SIZE: Record<SocialButtonSize, { text: string; icon: string; logo: string }> = {
@@ -37,6 +37,8 @@ const WHITE = cn(
 // Nút màu hãng: nền từ biến --social-*, viền gradient border-overlay 1 px.
 const SOLID = cn(
   "bg-(--social-bg) text-(--social-text) hover:bg-(--social-bg-hover) focus-visible:shadow-focus-ring",
+  // Tương phản cao: như mọi nút phụ, nền Canvas và chữ, logo theo màu hệ thống.
+  "forced-colors:bg-[Canvas] forced-colors:[&_[data-slot=social-logo]]:text-inherit!",
   "before:bg-(image:--gradient-overlay-border) before:p-px",
   RIM_GRADIENT
 )

@@ -371,3 +371,47 @@ test("biểu đồ có trục: khung hẹp", async ({ page }) => {
     "Islands",
   ])
 })
+
+// Recharts ghi màu xám mặc định (#666, #808080) thẳng vào style của chữ nên class không đè được, và axe không đo
+// chữ trong svg: đo màu thật của mọi chữ với nền trang.
+for (const theme of ["light", "dark"] as const)
+  test(`chữ trong biểu đồ đủ tương phản (${theme})`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme: theme })
+    for (const slug of ["chart", "area-chart", "line-chart", "bar-chart"]) {
+      await open(page, slug)
+      const texts = await page.locator("main svg text").evaluateAll((nodes) => {
+        const canvas = new OffscreenCanvas(1, 1).getContext("2d", {
+          willReadFrequently: true,
+        })!
+        const luminance = (color: string) => {
+          canvas.fillStyle = color
+          canvas.fillRect(0, 0, 1, 1)
+          const [r, g, b] = [...canvas.getImageData(0, 0, 1, 1).data].map(
+            (v) => {
+              const c = v / 255
+              return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4
+            }
+          )
+          return 0.2126 * r + 0.7152 * g + 0.0722 * b
+        }
+        const surface = luminance(
+          getComputedStyle(document.body).backgroundColor
+        )
+        return nodes
+          .filter((node) => node.textContent && node.getClientRects().length)
+          .map((node) => {
+            const text = luminance(getComputedStyle(node).fill)
+            const [low, high] = [text, surface].sort((a, b) => a - b)
+            return {
+              text: node.textContent,
+              ratio: (high + 0.05) / (low + 0.05),
+            }
+          })
+      })
+      expect(texts.length, slug).toBeGreaterThan(10)
+      expect(
+        texts.filter(({ ratio }) => ratio < 4.5),
+        slug
+      ).toEqual([])
+    }
+  })

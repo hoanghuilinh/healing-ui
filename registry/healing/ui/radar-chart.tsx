@@ -136,7 +136,11 @@ function RadarChart({
             className="absolute top-8 left-1/2 size-[calc(2*var(--r))] -translate-x-1/2 overflow-visible forced-color-adjust-none"
           >
             {showGridLines && (
-              <g fill="none" stroke="var(--color-utility-neutral-100)">
+              <g
+                fill="none"
+                stroke="var(--color-utility-neutral-100)"
+                className="forced-colors:stroke-(--color-border-secondary)"
+              >
                 {RINGS.map((ring) => (
                   <polygon key={ring} points={polygon(() => ring)} {...line} />
                 ))}

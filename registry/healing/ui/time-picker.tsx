@@ -170,7 +170,7 @@ function TimeColumn({ id, label, options, selected, onSelect, onConfirm }: Colum
             className={cn(
               "flex h-9 shrink-0 cursor-pointer items-center justify-center rounded-xs text-sm tabular-nums select-none",
               isSelected
-                ? "bg-brand-solid font-semibold text-on-brand-solid"
+                ? "bg-brand-solid font-semibold text-on-brand-solid forced-highlight"
                 : "font-medium text-secondary hover:bg-primary-hover"
             )}
           >

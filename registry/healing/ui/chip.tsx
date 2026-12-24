@@ -44,7 +44,7 @@ const chipVariants = cva(
   [
     "group/chip relative isolate inline-flex shrink-0 cursor-pointer items-center rounded-full font-medium whitespace-nowrap select-none outline-none",
     "transition-[background-color,color,box-shadow] duration-100 motion-reduce:transition-none",
-    "data-pressed:font-semibold data-disabled:cursor-not-allowed",
+    "data-pressed:font-semibold data-pressed:forced-highlight data-disabled:cursor-not-allowed",
     "[&_svg]:shrink-0",
   ],
   {

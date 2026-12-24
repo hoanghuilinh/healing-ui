@@ -97,7 +97,7 @@ export function CategoryCards({ loading = false }: { loading?: boolean }) {
                     >
                       <span
                         aria-hidden
-                        className="ms-md size-2 shrink-0 rounded-full"
+                        className="ms-md size-2 shrink-0 rounded-full forced-color-adjust-none"
                         style={{ background: COLORS[i] }}
                       />
                       <span className="min-w-0 flex-1 truncate text-xs text-tertiary">

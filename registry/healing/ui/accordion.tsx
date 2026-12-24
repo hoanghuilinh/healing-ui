@@ -59,7 +59,7 @@ function AccordionItem({ className, ...props }: AccordionItemProps) {
         type === "divider" && "border-b border-secondary",
         type !== "divider" && [s.x, s.radius, "has-focus-visible:shadow-focus-ring"],
         type === "card" && "border border-secondary bg-primary has-[[data-slot=accordion-trigger]:hover]:bg-primary-hover",
-        type === "filled" && "bg-secondary has-[[data-slot=accordion-trigger]:hover]:bg-(--color-bg-secondary-hover)",
+        type === "filled" && "bg-secondary forced-edge has-[[data-slot=accordion-trigger]:hover]:bg-(--color-bg-secondary-hover)",
         "data-disabled:opacity-50",
         className
       )}

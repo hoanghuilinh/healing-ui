@@ -68,7 +68,7 @@ export function SiteFooter({
         <div
           className={cn(
             "flex flex-col gap-4xl pt-5xl tablet:flex-row tablet:items-center tablet:justify-between",
-            brand ? "shadow-[inset_0_1px_0_var(--color-border-brand-alt)]" : "shadow-[inset_0_1px_0_var(--color-border-secondary)]"
+            brand ? "shadow-[inset_0_1px_0_var(--color-border-brand-alt)] forced-colors:border-t" : "shadow-[inset_0_1px_0_var(--color-border-secondary)] forced-colors:border-t"
           )}
         >
           {/* Logo sản phẩm: thay khối này bằng logo thật (Figma .Footer logo, cao 28). */}

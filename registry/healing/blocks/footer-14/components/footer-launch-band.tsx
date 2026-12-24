@@ -172,7 +172,7 @@ function SocialProofBadge() {
   return (
     <a
       href="#customers"
-      className="flex w-fit items-center gap-xl rounded-full max-tablet:max-w-full bg-primary-alt py-sm pr-md pl-sm shadow-[inset_0_0_0_1px_var(--color-border-secondary-alt)] outline-none focus-visible:shadow-focus-ring"
+      className="flex w-fit items-center gap-xl rounded-full max-tablet:max-w-full bg-primary-alt py-sm pr-md pl-sm shadow-[inset_0_0_0_1px_var(--color-border-secondary-alt)] forced-colors:border outline-none focus-visible:shadow-focus-ring"
     >
       <AvatarGroup size="sm" aria-hidden>
         {PEOPLE.map((p) => (
@@ -244,7 +244,7 @@ export function FooterLaunchBand({
         className={cn(
           "py-6xl desktop:py-7xl",
           brand
-            ? "shadow-[inset_0_-1px_0_var(--color-border-brand-alt)]"
+            ? "shadow-[inset_0_-1px_0_var(--color-border-brand-alt)] forced-colors:border-b"
             : "bg-secondary-alt"
         )}
       >
@@ -339,8 +339,8 @@ export function FooterLaunchBand({
           className={cn(
             "flex flex-col gap-4xl pt-5xl desktop:flex-row desktop:items-center desktop:justify-between",
             brand
-              ? "shadow-[inset_0_1px_0_var(--color-border-brand-alt)]"
-              : "shadow-[inset_0_1px_0_var(--color-border-secondary)]"
+              ? "shadow-[inset_0_1px_0_var(--color-border-brand-alt)] forced-colors:border-t"
+              : "shadow-[inset_0_1px_0_var(--color-border-secondary)] forced-colors:border-t"
           )}
         >
           <SocialLinks brand={brand} className="desktop:order-2" />

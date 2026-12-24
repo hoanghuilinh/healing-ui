@@ -195,7 +195,7 @@ export function TeamCards({
           {members.map((m) => (
             <li
               key={m.name}
-              className="flex flex-col items-center gap-3xl bg-secondary p-4xl text-center"
+              className="flex flex-col items-center gap-3xl bg-secondary p-4xl text-center forced-edge"
             >
               <Avatar size="3xl" shape="rounded" className="size-24">
                 <AvatarFallback>{m.initials}</AvatarFallback>

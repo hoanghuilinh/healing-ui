@@ -268,7 +268,7 @@ export function FooterNewsletterBand({
         className={cn(
           "py-6xl desktop:py-7xl",
           brand
-            ? "shadow-[inset_0_-1px_0_var(--color-border-brand-alt)]"
+            ? "shadow-[inset_0_-1px_0_var(--color-border-brand-alt)] forced-colors:border-b"
             : "bg-secondary-alt"
         )}
       >
@@ -363,8 +363,8 @@ export function FooterNewsletterBand({
           className={cn(
             "flex flex-col gap-4xl pt-5xl desktop:flex-row desktop:items-center desktop:justify-between",
             brand
-              ? "shadow-[inset_0_1px_0_var(--color-border-brand-alt)]"
-              : "shadow-[inset_0_1px_0_var(--color-border-secondary)]"
+              ? "shadow-[inset_0_1px_0_var(--color-border-brand-alt)] forced-colors:border-t"
+              : "shadow-[inset_0_1px_0_var(--color-border-secondary)] forced-colors:border-t"
           )}
         >
           <SocialLinks brand={brand} className="desktop:order-2" />

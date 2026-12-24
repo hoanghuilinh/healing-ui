@@ -22,7 +22,7 @@ const BASE = [
   "[&>blockquote]:border-s-2 [&>blockquote]:border-(--color-fg-brand-primary-alt) [&>blockquote]:ps-3xl [&>blockquote]:font-medium [&>blockquote]:text-primary [&>blockquote]:italic [&>blockquote>p+p]:mt-md",
   // Mã
   "[&>:is(p,ul,ol,blockquote,table)_code]:rounded-xs [&>:is(p,ul,ol,blockquote,table)_code]:bg-tertiary [&>:is(p,ul,ol,blockquote,table)_code]:px-xs [&>:is(p,ul,ol,blockquote,table)_code]:font-mono [&>:is(p,ul,ol,blockquote,table)_code]:text-[0.875em] [&>:is(p,ul,ol,blockquote,table)_code]:text-secondary",
-  "[&>pre]:overflow-x-auto [&>pre]:rounded-xl [&>pre]:bg-secondary [&>pre]:p-2xl [&>pre]:font-mono [&>pre]:text-sm [&>pre]:text-secondary [&>pre]:outline-none [&>pre:focus-visible]:shadow-focus-ring",
+  "[&>pre]:overflow-x-auto [&>pre]:rounded-xl [&>pre]:bg-secondary forced-colors:[&>pre]:border [&>pre]:p-2xl [&>pre]:font-mono [&>pre]:text-sm [&>pre]:text-secondary [&>pre]:outline-none [&>pre:focus-visible]:shadow-focus-ring",
   // Ảnh, chú thích, đường kẻ
   "[&>img]:h-auto [&>img]:max-w-full [&>img]:rounded-xl [&>figure>img]:h-auto [&>figure>img]:w-full [&>figure>img]:rounded-xl [&>figure>figcaption]:mt-xl [&>figure>figcaption]:text-sm",
   "[&>hr]:border-t [&>hr]:border-secondary",

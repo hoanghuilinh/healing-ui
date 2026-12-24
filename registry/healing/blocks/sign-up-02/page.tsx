@@ -15,7 +15,7 @@ export default function Page() {
           description="Start your 30-day free trial."
           className="px-2xl tablet:px-0"
         />
-        <div className="bg-primary px-2xl py-5xl tablet:rounded-2xl tablet:px-6xl tablet:shadow-sm">
+        <div className="bg-primary px-2xl py-5xl tablet:rounded-2xl tablet:px-6xl tablet:shadow-sm tablet:forced-edge">
           <SignUpForm />
         </div>
         <LogInPrompt className="px-2xl tablet:px-0" />

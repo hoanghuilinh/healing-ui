@@ -389,7 +389,7 @@ function AudioPlayer({
           onClick={cycleSpeed}
           className={cn(
             "inline-flex h-7 min-w-11 shrink-0 cursor-pointer items-center justify-center rounded-md px-sm text-xs font-semibold text-tertiary tabular-nums outline-none",
-            "bg-secondary hover:bg-secondary-hover hover:text-tertiary-hover focus-visible:shadow-focus-ring"
+            "bg-secondary forced-edge hover:bg-secondary-hover hover:text-tertiary-hover focus-visible:shadow-focus-ring"
           )}
         >
           {speed}×

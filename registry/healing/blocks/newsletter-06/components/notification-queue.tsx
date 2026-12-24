@@ -48,7 +48,7 @@ export function NotificationQueue({
       {ITEMS.map((it) => (
         <li
           key={it.who}
-          className="flex items-center gap-xl rounded-md bg-(--color-bg-primary)/90 p-2xl ring-1 ring-(--color-border-secondary) backdrop-blur-lg ring-inset"
+          className="flex items-center gap-xl rounded-md bg-(--color-bg-primary)/90 p-2xl ring-1 ring-(--color-border-secondary) backdrop-blur-lg ring-inset forced-colors:bg-[Canvas]"
         >
           <Avatar size="lg" className="shrink-0">
             <AvatarFallback>{it.initials}</AvatarFallback>

@@ -118,7 +118,7 @@ function MetricTrend({
           // Viền vẽ phía trong (stroke inside) như Figma: không cộng thêm cao, rộng.
           type === "outline" &&
             "rounded-md bg-primary shadow-xs inset-ring inset-ring-(--color-border-primary)",
-          type === "soft" && cn("rounded-full", SOFT_BG[trend]),
+          type === "soft" && cn("rounded-full forced-edge", SOFT_BG[trend]),
           onBrand
             ? "text-primary-on-brand"
             : type === "outline"
@@ -257,7 +257,7 @@ function Metric({
             {swatch && (
               <span
                 aria-hidden
-                className="size-2 shrink-0 rounded-full"
+                className="size-2 shrink-0 rounded-full forced-color-adjust-none"
                 style={{ background: swatch }}
               />
             )}

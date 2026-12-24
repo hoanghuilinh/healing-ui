@@ -33,7 +33,7 @@ function DeltaBar({
       aria-label={label}
       aria-hidden={label ? undefined : true}
       className={cn(
-        "relative my-xs h-2 w-full min-w-0 rounded-full bg-tertiary forced-color-adjust-none",
+        "relative my-xs h-2 w-full min-w-0 rounded-full bg-tertiary forced-track forced-color-adjust-none",
         className
       )}
       {...props}

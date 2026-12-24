@@ -31,7 +31,7 @@ function Initials({
 
 function Room({ icon: Icon }: { icon: typeof OfficeIcon }) {
   return (
-    <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-secondary text-fg-quaternary">
+    <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-secondary text-fg-quaternary forced-edge">
       <Icon className="size-4" aria-hidden />
     </span>
   )

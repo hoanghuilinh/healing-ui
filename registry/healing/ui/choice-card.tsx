@@ -109,7 +109,7 @@ function ChoiceCard({
         {/* Đầu thẻ: đệm 12, phải 20; kẻ dưới vẽ phía trong (1 border-secondary, 2 border-brand khi chọn) như stroke Figma. */}
         <div
           data-slot="choice-card-header"
-          className="flex items-center gap-xs py-xl ps-xl pe-3xl shadow-[inset_0_-1px_0_var(--color-border-secondary)] group-has-data-checked/choice-card:shadow-[inset_0_-2px_0_var(--color-border-brand)]"
+          className="flex items-center gap-xs py-xl ps-xl pe-3xl shadow-[inset_0_-1px_0_var(--color-border-secondary)] forced-colors:border-b group-has-data-checked/choice-card:shadow-[inset_0_-2px_0_var(--color-border-brand)] forced-colors:group-has-data-checked/choice-card:border-b-2 forced-colors:group-has-data-checked/choice-card:border-[Highlight]"
         >
           <div className="flex min-w-0 flex-1 items-center gap-xl">
             {icon && (

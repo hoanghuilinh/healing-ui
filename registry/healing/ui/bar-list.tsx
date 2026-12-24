@@ -102,10 +102,11 @@ function BarList({
               <span
                 aria-hidden
                 className={cn(
-                  "col-start-1 row-start-1 h-full rounded-xs forced-colors:bg-[Highlight]",
+                  // Tương phản cao: thanh là khung viền, vì trình duyệt lót nền dưới chữ nằm trên thanh.
+                  "col-start-1 row-start-1 h-full rounded-xs forced-colors:border-[Highlight]",
                   item.highlighted
-                    ? "bg-utility-brand-200"
-                    : "bg-brand-secondary"
+                    ? "bg-utility-brand-200 forced-colors:border-3"
+                    : "bg-brand-secondary forced-colors:border"
                 )}
                 // Có giá trị thì thanh luôn thấy được, dù chỉ 2 px.
                 style={{

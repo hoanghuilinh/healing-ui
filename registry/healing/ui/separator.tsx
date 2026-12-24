@@ -82,7 +82,7 @@ function Separator({
       data-tone={tone}
       className={cn(
         "flex w-full items-center gap-md text-sm font-medium text-tertiary",
-        variant === "band" && "bg-secondary",
+        variant === "band" && "bg-secondary forced-edge",
         // band giữa: Divider background-fill (bo 8, đệm dọc 8). band đầu hàng: solid-text-divider
         // (vuông góc, đệm 20 và 6, chữ Text xs Medium viết hoa).
         variant === "band" &&

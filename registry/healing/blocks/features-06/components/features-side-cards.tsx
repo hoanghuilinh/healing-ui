@@ -126,7 +126,7 @@ export function FeaturesSideCards({
           {features.map((feature) => (
             <li
               key={feature.title}
-              className="flex flex-col gap-7xl bg-secondary p-3xl tablet:gap-8xl tablet:p-4xl"
+              className="flex flex-col gap-7xl bg-secondary p-3xl forced-edge tablet:gap-8xl tablet:p-4xl"
             >
               <FeaturedIcon size="lg" color="brand" type="solid">
                 {feature.icon}

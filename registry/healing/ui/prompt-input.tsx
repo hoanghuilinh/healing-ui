@@ -54,7 +54,7 @@ const VARIANT: Record<PromptInputVariant, string> = {
     "has-[textarea:focus-visible]:shadow-focus-ring-shadow-xs",
     FOCUS
   ),
-  gray: cn("bg-secondary shadow-xs has-[textarea:focus-visible]:shadow-focus-ring", FOCUS),
+  gray: cn("bg-secondary shadow-xs forced-edge has-[textarea:focus-visible]:shadow-focus-ring", FOCUS),
   elevated: cn(
     "bg-primary shadow-md inset-ring inset-ring-(--color-border-image) hover:shadow-lg",
     "has-[textarea:focus-visible]:shadow-focus-ring-shadow-sm",

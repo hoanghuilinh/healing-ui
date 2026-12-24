@@ -76,7 +76,7 @@ export default function InputOTPPage() {
             <Field>
               <FieldLabel>Mã xác thực</FieldLabel>
               <InputOTP length={6} size="sm" />
-              <FieldDescription>Nhập mã 6 số vừa gửi tới số điện thoại của anh.</FieldDescription>
+              <FieldDescription>Nhập mã 6 số vừa gửi tới số điện thoại của bạn.</FieldDescription>
             </Field>
           </Section>
 

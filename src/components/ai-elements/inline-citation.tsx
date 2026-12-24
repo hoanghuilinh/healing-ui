@@ -36,7 +36,7 @@ function InlineCitation({ number, title, site, url, quote }: Citation) {
         target="_blank"
         rel="noreferrer"
         aria-label={`Source ${number}: ${title} (opens in a new tab)`}
-        className="relative mx-xxs rounded-sm bg-tertiary px-sm py-xxs text-xs font-medium text-secondary tabular-nums outline-none after:absolute after:-inset-1 hover:bg-quaternary focus-visible:shadow-focus-ring"
+        className="relative mx-xxs rounded-sm bg-tertiary px-sm py-xxs text-xs font-medium text-secondary tabular-nums forced-edge outline-none after:absolute after:-inset-1 hover:bg-quaternary focus-visible:shadow-focus-ring"
       >
         {number}
       </HoverCardTrigger>

@@ -101,7 +101,7 @@ export function PricingDualActionCards({
           key={plan.name}
           className="flex flex-col overflow-hidden rounded-2xl bg-primary shadow-lg ring-1 ring-(--color-border-secondary-alt)"
         >
-          <div className="flex flex-col gap-5xl px-4xl pt-4xl pb-5xl shadow-[inset_0_-1px_0_var(--color-border-secondary)] tablet:p-5xl">
+          <div className="flex flex-col gap-5xl px-4xl pt-4xl pb-5xl shadow-[inset_0_-1px_0_var(--color-border-secondary)] tablet:p-5xl forced-colors:border-b">
             <div className="flex flex-col gap-2xl">
               <div className="flex items-center justify-between gap-2xl">
                 <h3 className="text-lg font-semibold text-tertiary">

@@ -22,7 +22,7 @@ const switchVariants = cva(
     "transition-[background-color,box-shadow] duration-150 motion-reduce:transition-none",
     // Vùng bấm tối thiểu 24 px (WCAG 2.5.8) cho cỡ sm cao 20: vô hình, không đổi hình.
     "after:absolute after:-inset-xxs after:content-['']",
-    "data-checked:bg-brand-control data-checked:shadow-xs-skeuomorphic data-checked:inset-ring-0 data-checked:hover:bg-brand-control-hover",
+    "data-checked:bg-brand-control data-checked:shadow-xs-skeuomorphic data-checked:inset-ring-0 data-checked:hover:bg-brand-control-hover data-checked:forced-highlight",
     // Focus chỉ khi dùng phím.
     "focus-visible:shadow-focus-ring data-checked:focus-visible:shadow-focus-ring-shadow-xs-skeuomorphic",
     // Lỗi (aria-invalid hoặc Field cha lỗi): tắt viền border-error; bật nền error-solid.
@@ -165,7 +165,7 @@ function Switch({ className, size = "sm", variant = "default", icon, ...props }:
           <span
             aria-hidden="true"
             className={cn(
-              "block rounded-full bg-quaternary group-data-checked/switch:bg-brand-control group-data-checked/switch:inset-ring group-data-checked/switch:inset-ring-(--color-border-brand)",
+              "block rounded-full bg-quaternary forced-colors:group-data-checked/switch:bg-[Highlight]! group-data-checked/switch:bg-brand-control group-data-checked/switch:inset-ring group-data-checked/switch:inset-ring-(--color-border-brand)",
               "group-aria-invalid/switch:group-data-checked/switch:bg-error-solid group-aria-invalid/switch:group-data-checked/switch:inset-ring-(--color-border-error)",
               "group-data-invalid/switch:group-data-checked/switch:bg-error-solid group-data-invalid/switch:group-data-checked/switch:inset-ring-(--color-border-error)",
               GLOSSY_DOT[size]
@@ -175,7 +175,8 @@ function Switch({ className, size = "sm", variant = "default", icon, ...props }:
         {variant === "default" && icon ? (
           <span
             aria-hidden="true"
-            className="flex text-fg-quaternary group-data-checked/switch:text-fg-brand-primary group-aria-invalid/switch:group-data-checked/switch:text-fg-error-primary group-data-invalid/switch:group-data-checked/switch:text-fg-error-primary"
+            // Tương phản cao: núm là màu chữ nên icon lấy màu nền của rãnh.
+            className="flex text-fg-quaternary forced-colors:text-[Canvas]! forced-colors:group-data-checked/switch:text-[Highlight]! group-data-checked/switch:text-fg-brand-primary group-aria-invalid/switch:group-data-checked/switch:text-fg-error-primary group-data-invalid/switch:group-data-checked/switch:text-fg-error-primary"
           >
             {icon}
           </span>

@@ -34,7 +34,7 @@ type FileTypeIconColor =
 
 // Chữ trắng 9 đến 10 px trên nền màu: bậc 700 cho cam, xanh lá, vàng để đủ tương phản 4,5:1 (Figma solid dùng 600).
 const COLOR: Record<FileTypeIconColor, string> = {
-  brand: "text-(--color-bg-brand-solid)",
+  brand: "text-(--color-bg-brand-solid) forced-colors:text-(--color-blue-600)",
   red: "text-(--color-red-600)",
   orange: "text-(--color-orange-700)",
   yellow: "text-(--color-yellow-700)",
@@ -204,7 +204,8 @@ function FileTypeIcon({
       aria-label={ariaLabel}
       aria-hidden={ariaLabel ? undefined : true}
       className={cn(
-        "relative inline-block shrink-0 select-none",
+        // Tương phản cao: giữ màu theo loại tệp, viền trang theo màu hệ thống.
+        "relative inline-block shrink-0 forced-color-adjust-none select-none",
         size === "sm" ? "size-8" : "size-10",
         COLOR[tone],
         className
@@ -273,7 +274,7 @@ function FileTypeIcon({
             "absolute font-bold whitespace-nowrap",
             outlined
               ? cn(
-                  "bg-current",
+                  "bg-[currentColor]",
                   size === "sm"
                     ? "top-3.5 left-px rounded-[2px] px-[2.4px] py-[1.6px] text-[8px]/[10px]"
                     : "top-4.5 left-px rounded-[2px] px-[3px] py-xxs text-[10px]/[12px]"

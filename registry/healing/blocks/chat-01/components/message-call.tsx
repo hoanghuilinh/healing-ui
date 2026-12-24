@@ -54,7 +54,7 @@ export function MessageCall({
       data-slot="message-call"
       role="group"
       aria-label={`${title} ${incoming ? "from" : "to"} ${name}, ${detail}`}
-      className="flex w-60 max-w-full flex-col gap-md rounded-2xl bg-secondary p-md"
+      className="flex w-60 max-w-full flex-col gap-md rounded-2xl bg-secondary p-md forced-edge"
     >
       <div className="flex items-center gap-xl p-xs">
         <FeaturedIcon

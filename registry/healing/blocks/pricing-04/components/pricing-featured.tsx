@@ -86,7 +86,7 @@ export function PricingFeatured({
                   </li>
                 ))}
               </ul>
-              <div className="bg-secondary px-4xl pt-4xl pb-5xl shadow-[inset_0_1px_0_var(--color-border-secondary)] tablet:p-5xl">
+              <div className="bg-secondary px-4xl pt-4xl pb-5xl shadow-[inset_0_1px_0_var(--color-border-secondary)] forced-colors:border-t tablet:p-5xl">
                 <Button size="xl" className="w-full" render={<a href={plan.href} />}>
                   Get started<span className="sr-only"> with the {plan.name.toLowerCase()}</span>
                 </Button>

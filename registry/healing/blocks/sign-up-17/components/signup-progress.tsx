@@ -164,7 +164,9 @@ function PageDots({ style }: { style: "dot" | "line" }) {
             className={cn(
               "h-2 rounded-full",
               style === "dot" ? (i === 2 ? "w-4" : "w-2") : "w-10",
-              i === 2 ? "bg-brand-solid" : "bg-quaternary"
+              i === 2
+                ? "forced-highlight bg-brand-solid"
+                : "bg-quaternary forced-edge"
             )}
           />
         ))}

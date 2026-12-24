@@ -166,6 +166,7 @@ function Alert({
             className={cn(
               "relative flex w-full gap-xl text-sm font-medium",
               onDark ? "text-white" : "text-primary",
+              variant !== "stroke" && "forced-edge",
               size === "md" ? "py-xl" : "py-sm",
               "pr-5xl pl-2xl tablet:items-center tablet:justify-center tablet:px-5xl",
               size === "sm" ? "items-center" : "items-start",
@@ -249,7 +250,7 @@ function Alert({
         role={role === "none" ? undefined : (role ?? (intent === "error" || intent === "warning" ? "alert" : "status"))}
         className={cn(
           "text-sm",
-          stroke ? (full ? "bg-primary" : "border border-primary bg-primary-alt shadow-xs") : t.bg,
+          stroke ? (full ? "bg-primary" : "border border-primary bg-primary-alt shadow-xs") : cn(t.bg, "forced-edge"),
           // Figma vẽ viền phía trong (cao 108, 64, 60): full-width kẻ đường 1 px bằng ::after, floating stroke bớt 1 px đệm bù viền.
           full
             ? cn(

@@ -90,7 +90,7 @@ export function TicketReply({
   return (
     <div className="@container flex flex-col gap-md">
       {quote ? (
-        <div className="flex items-center gap-md rounded-md bg-secondary py-xs ps-xl pe-xs shadow-[inset_3px_0_0_var(--color-border-brand)]">
+        <div className="flex items-center gap-md rounded-md bg-secondary py-xs ps-xl pe-xs shadow-[inset_3px_0_0_var(--color-border-brand)] forced-colors:border-l-3 forced-colors:border-[Highlight]">
           <p className="min-w-0 flex-1 truncate text-sm text-tertiary">
             <span className="font-medium text-secondary">
               Replying to {quote.from}

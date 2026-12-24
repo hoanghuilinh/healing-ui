@@ -44,7 +44,7 @@ const VARIANT: Record<CloseButtonVariant, string> = {
   "dark-background": cn(
     buttonVariants({ hierarchy: "overlay-ghost" }),
     "hover:bg-overlay-ghost-hover hover:backdrop-blur-none focus-visible:bg-overlay-ghost-hover focus-visible:backdrop-blur-none active:bg-overlay-ghost-hover active:backdrop-blur-none",
-    "text-fg-white [&_svg]:opacity-70 hover:[&_svg]:opacity-100 focus-visible:[&_svg]:opacity-100"
+    "text-fg-white [&_svg]:opacity-70 hover:[&_svg]:opacity-100 focus-visible:[&_svg]:opacity-100 forced-colors:[&_svg]:opacity-100"
   ),
   overlay: buttonVariants({ hierarchy: "overlay" }),
   "overlay-light": buttonVariants({ hierarchy: "overlay-light" }),

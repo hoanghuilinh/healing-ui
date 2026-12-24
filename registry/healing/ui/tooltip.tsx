@@ -52,7 +52,8 @@ type TooltipVariant = NonNullable<VariantProps<typeof tooltipContentVariants>["v
 
 // Mũi tên: tam giác 12 × 6 px (Figma lớp Arrow), đỉnh chỉ vào trigger. Vẽ cho popup nằm trên trigger rồi xoay theo side.
 const ARROW = [
-  "absolute h-1.5 w-3 text-(--tooltip-arrow)",
+  // Tương phản cao: mũi tên tô đặc theo màu viền khung.
+  "absolute h-1.5 w-3 text-(--tooltip-arrow) forced-colors:text-[CanvasText]",
   "data-[side=top]:-bottom-1.5",
   "data-[side=bottom]:-top-1.5 data-[side=bottom]:rotate-180",
   "data-[side=left]:-right-[9px] data-[side=left]:-rotate-90",

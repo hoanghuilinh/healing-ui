@@ -265,7 +265,7 @@ function TreeViewItem({ value, label, icon, trailing, disabled, children, classN
           "flex cursor-pointer items-center gap-md rounded-sm px-md text-sm transition-colors duration-100 motion-reduce:transition-none",
           ROW[tree.size],
           "hover:bg-primary-hover",
-          selected && tree.mode === "single" && "bg-secondary hover:bg-secondary",
+          selected && tree.mode === "single" && "bg-secondary hover:bg-secondary forced-highlight",
           disabled && "cursor-not-allowed opacity-50"
         )}
       >
@@ -292,7 +292,7 @@ function TreeViewItem({ value, label, icon, trailing, disabled, children, classN
             className={cn(
               "inline-flex size-4 shrink-0 items-center justify-center rounded-xs",
               selected
-                ? "bg-brand-control text-fg-on-brand-control shadow-xs-skeuomorphic"
+                ? "bg-brand-control text-fg-on-brand-control shadow-xs-skeuomorphic forced-highlight"
                 : "bg-primary inset-ring inset-ring-(--color-border-control)"
             )}
           >

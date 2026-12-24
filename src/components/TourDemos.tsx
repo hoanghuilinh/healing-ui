@@ -79,7 +79,7 @@ export function TourSideDemo() {
         ))}
       </div>
       <div className="flex w-full justify-center py-5xl">
-        <span id="tour-side-target" className="rounded-md bg-brand-primary px-xl py-md text-sm font-medium text-brand-secondary">
+        <span id="tour-side-target" className="rounded-md bg-brand-primary px-xl py-md text-sm font-medium text-brand-secondary forced-edge">
           Phần tử đích
         </span>
       </div>

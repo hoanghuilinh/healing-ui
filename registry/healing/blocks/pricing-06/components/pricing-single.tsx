@@ -110,7 +110,7 @@ export function PricingSingle({
             ))}
           </ul>
           <div className="flex flex-col overflow-hidden rounded-2xl bg-primary shadow-lg ring-1 ring-(--color-border-secondary-alt) desktop:min-w-0 desktop:flex-1">
-            <div className="flex flex-col-reverse gap-2xl px-4xl pt-4xl pb-5xl shadow-[inset_0_-1px_0_var(--color-border-secondary)] tablet:flex-row tablet:flex-wrap tablet:justify-between tablet:gap-x-5xl tablet:px-5xl tablet:pt-5xl tablet:pb-4xl">
+            <div className="flex flex-col-reverse gap-2xl px-4xl pt-4xl pb-5xl shadow-[inset_0_-1px_0_var(--color-border-secondary)] forced-colors:border-b tablet:flex-row tablet:flex-wrap tablet:justify-between tablet:gap-x-5xl tablet:px-5xl tablet:pt-5xl tablet:pb-4xl">
               <div className="flex flex-col gap-xs">
                 <div className="flex items-center gap-md">
                   <h3 className="text-xl font-semibold text-primary">{plan.name}</h3>
@@ -128,7 +128,7 @@ export function PricingSingle({
                 <span className="text-md font-medium text-tertiary">{plan.period}</span>
               </p>
             </div>
-            <div className="flex flex-col gap-4xl px-4xl py-5xl shadow-[inset_0_-1px_0_var(--color-border-secondary)] tablet:px-5xl tablet:pb-6xl">
+            <div className="flex flex-col gap-4xl px-4xl py-5xl shadow-[inset_0_-1px_0_var(--color-border-secondary)] forced-colors:border-b tablet:px-5xl tablet:pb-6xl">
               <div className="flex flex-col gap-xs text-md">
                 <h4 className="font-semibold text-primary">FEATURES</h4>
                 <p className="text-tertiary">{plan.intro}</p>

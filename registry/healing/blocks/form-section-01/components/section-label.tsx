@@ -83,7 +83,7 @@ export function SectionLabel({
                     accessibleLabel={`Help: ${title}`}
                     tooltip={false}
                     // Vùng bấm 24 (WCAG 2.5.8), hình vẫn 20.
-                    className="after:absolute after:-inset-xxs after:content-['']"
+                    className="after:absolute after:-inset-xxs after:content-[''] forced-colors:ms-xs"
                   />
                 }
               />

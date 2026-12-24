@@ -90,7 +90,7 @@ function PaginationContent({ variant = "default", className, ...props }: Paginat
 
 // Ô trong khung group: cao 36, kẻ phải 1 (vẽ phía trong), nền bg-primary, hover bg-primary-hover; focus nổi lên trên các ô bên cạnh.
 const GROUP_CELL =
-  "relative h-9 bg-primary shadow-[inset_-1px_0_0_var(--color-border-primary)] outline-none hover:bg-primary-hover focus-visible:z-10 focus-visible:shadow-focus-ring"
+  "relative h-9 bg-primary shadow-[inset_-1px_0_0_var(--color-border-primary)] forced-colors:border-r outline-none hover:bg-primary-hover focus-visible:z-10 focus-visible:shadow-focus-ring"
 
 /** Một ô trong danh sách (li). */
 function PaginationItem(props: React.ComponentProps<"li">) {
@@ -105,16 +105,16 @@ const ITEM_SIZE: Record<PaginationSize, string> = {
 }
 // Ô trang hiện tại.
 const CURRENT: Record<PaginationItemStyle, string> = {
-  subtle: "bg-quaternary text-primary hover:bg-quaternary hover:text-primary",
+  subtle: "bg-quaternary text-primary hover:bg-quaternary hover:text-primary forced-highlight",
   // Nền brand như Button primary: viền gradient vẽ bằng ::before, bóng skeuomorphic.
   brand: cn(
-    "relative isolate bg-brand-solid text-on-brand-solid hover:bg-brand-solid-hover hover:text-on-brand-solid",
+    "relative isolate bg-brand-solid text-on-brand-solid hover:bg-brand-solid-hover hover:text-on-brand-solid forced-highlight",
     "shadow-xs-skeuomorphic focus-visible:shadow-focus-ring-shadow-xs-skeuomorphic",
     "before:bg-(image:--gradient-skeuomorphic-border) before:p-xxs",
     RIM,
     RIM_GRADIENT
   ),
-  neutral: "bg-inverse-solid text-primary-on-inverse hover:bg-inverse-solid-hover hover:text-primary-on-inverse",
+  neutral: "bg-inverse-solid text-primary-on-inverse hover:bg-inverse-solid-hover hover:text-primary-on-inverse forced-highlight",
 }
 
 type PaginationLinkProps = useRender.ComponentProps<"a"> & {
@@ -138,7 +138,7 @@ function PaginationLink({ isActive = false, className, render, ...props }: Pagin
               GROUP_CELL,
               "inline-flex min-w-9 cursor-pointer items-center justify-center px-md text-sm font-medium text-quaternary tabular-nums select-none",
               "transition-colors duration-100 motion-reduce:transition-none hover:text-secondary-hover",
-              "aria-[current=page]:bg-quaternary aria-[current=page]:font-semibold aria-[current=page]:text-primary",
+              "aria-[current=page]:bg-quaternary aria-[current=page]:font-semibold aria-[current=page]:text-primary aria-[current=page]:forced-highlight",
               "aria-disabled:pointer-events-none aria-disabled:text-disabled",
               className
             )

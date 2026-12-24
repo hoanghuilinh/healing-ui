@@ -183,8 +183,8 @@ export function FooterCtaApp({
           className={cn(
             "flex flex-col items-center gap-5xl pb-5xl text-center desktop:gap-7xl desktop:pb-8xl",
             brand
-              ? "shadow-[inset_0_-1px_0_var(--color-border-brand-alt)]"
-              : "shadow-[inset_0_-1px_0_var(--color-border-secondary)]"
+              ? "shadow-[inset_0_-1px_0_var(--color-border-brand-alt)] forced-colors:border-b"
+              : "shadow-[inset_0_-1px_0_var(--color-border-secondary)] forced-colors:border-b"
           )}
         >
           <div className="flex flex-col gap-md desktop:w-[768px] desktop:gap-2xl">
@@ -261,8 +261,8 @@ export function FooterCtaApp({
           className={cn(
             "flex flex-col gap-4xl pt-5xl desktop:flex-row desktop:items-center desktop:justify-between",
             brand
-              ? "shadow-[inset_0_1px_0_var(--color-border-brand-alt)]"
-              : "shadow-[inset_0_1px_0_var(--color-border-secondary)]"
+              ? "shadow-[inset_0_1px_0_var(--color-border-brand-alt)] forced-colors:border-t"
+              : "shadow-[inset_0_1px_0_var(--color-border-secondary)] forced-colors:border-t"
           )}
         >
           <SocialLinks brand={brand} className="desktop:order-2" />

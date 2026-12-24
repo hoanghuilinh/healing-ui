@@ -31,29 +31,29 @@ const SIZE: Record<SliderSize, { control: string; track: string; thumb: string; 
 
 const TONE: Record<SliderTone, { track: string; indicator: string; tick: string; ring: string; dotThumb: string; dot: string }> = {
   brand: {
-    track: "bg-tertiary",
+    track: "bg-tertiary forced-track",
     indicator: "bg-(--color-fg-brand-primary)",
     tick: "bg-(--color-fg-quaternary)",
     ring: "border-2 border-(--color-slider-handle-border) bg-(--color-slider-handle-bg)",
     dotThumb: "border border-secondary bg-(--color-slider-handle-bg) hover:border-primary",
-    dot: "bg-(--color-bg-brand-control)",
+    dot: "bg-(--color-bg-brand-control) forced-colors:bg-[Highlight]",
   },
   neutral: {
-    track: "bg-tertiary",
-    indicator: "bg-(--color-bg-inverse-solid)",
+    track: "bg-tertiary forced-track",
+    indicator: "bg-(--color-bg-inverse-solid) forced-colors:bg-[CanvasText]",
     tick: "bg-(--color-fg-quaternary)",
     ring: "border-2 border-(--color-fg-primary) bg-primary",
     dotThumb: "border border-secondary bg-primary hover:border-primary",
-    dot: "bg-(--color-bg-inverse-solid)",
+    dot: "bg-(--color-bg-inverse-solid) forced-colors:bg-[CanvasText]",
   },
   // overlay: trắng trên ảnh, video; chỉ đặt trên nền tối. Màu cố định, không đổi theo giao diện sáng, tối vì ảnh không đổi.
   overlay: {
-    track: "bg-overlay-track",
+    track: "bg-overlay-track forced-track",
     indicator: "bg-(--color-fg-white)",
     tick: "bg-(--color-fg-white)",
     ring: "border-2 border-(--color-fg-white) bg-(--color-fg-white)",
     dotThumb: "border border-(--color-fg-white) bg-(--color-fg-white)",
-    dot: "bg-(--color-fg-black)",
+    dot: "bg-(--color-fg-black) forced-colors:bg-[Canvas]",
   },
 }
 
@@ -121,7 +121,8 @@ function Slider({
       format={format}
       locale={locale}
       className={cn(
-        "group/slider w-full",
+        // Tương phản cao: khoá thì rãnh, núm, đoạn tô đều GrayText.
+        "group/slider w-full forced-colors:data-disabled:[--forced-line:GrayText]",
         valueLabel === "bottom" && "pb-8",
         valueLabel === "top-floating" && "pt-10",
         className,
@@ -148,7 +149,7 @@ function Slider({
           ) : null}
           <SliderPrimitive.Indicator
             data-slot="slider-indicator"
-            className={cn("rounded-full group-data-disabled/slider:opacity-50", t.indicator)}
+            className={cn("rounded-full group-data-disabled/slider:opacity-50 forced-colors:group-data-disabled/slider:bg-[GrayText]", t.indicator)}
           />
           {Array.from({ length: thumbCount }, (_, i) => (
             <SliderPrimitive.Thumb
@@ -163,7 +164,7 @@ function Slider({
                 "cursor-grab data-dragging:cursor-grabbing data-dragging:shadow-lg",
                 "has-focus-visible:shadow-focus-ring-shadow-sm",
                 // Figma isDisabled: chỉ đoạn tô mờ 50%, núm giữ nguyên màu.
-                "data-disabled:cursor-not-allowed",
+                "data-disabled:cursor-not-allowed forced-colors:data-disabled:border-[GrayText]",
                 // Vùng chạm tối thiểu 24 cho núm sm (WCAG 2.5.8).
                 "before:absolute before:-inset-1 before:rounded-full",
                 s.thumb,
@@ -178,7 +179,7 @@ function Slider({
                   <div {...thumbProps}>
                     {thumbProps.children}
                     {thumbStyle === "dot" ? (
-                      <span aria-hidden className={cn("rounded-full", s.dot, t.dot)} />
+                      <span aria-hidden className={cn("rounded-full forced-colors:group-data-disabled/slider:bg-[GrayText]", s.dot, t.dot)} />
                     ) : null}
                     {valueLabel === "bottom" ? (
                       <span

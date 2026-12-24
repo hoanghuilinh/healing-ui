@@ -52,6 +52,8 @@ const CELL =
   "relative rounded-xxs forced-color-adjust-none before:absolute before:-inset-px data-active:outline-2 data-active:outline-(--color-fg-primary) data-active:outline-solid data-active:z-1"
 const LABEL = "text-xs text-quaternary"
 const NO_DATA = "var(--color-bg-tertiary)"
+// Tương phản cao: nền này trùng nền trang nên ô thiếu số liệu có viền.
+const NO_DATA_EDGE = "forced-colors:border forced-colors:border-[GrayText]"
 
 /** Bản đồ nhiệt hàng × cột: ngày trong tuần × giờ, nhóm × tháng. */
 function Heatmap({
@@ -138,7 +140,11 @@ function Heatmap({
                 <span
                   key={cell.id}
                   data-mark={cell.id}
-                  className={cn(CELL, "h-7")}
+                  className={cn(
+                    CELL,
+                    "h-7",
+                    cell.value == null && NO_DATA_EDGE
+                  )}
                   style={{
                     background:
                       cell.value == null ? NO_DATA : color(cell.value),
@@ -317,7 +323,11 @@ function CalendarHeatmap({
                   <span
                     key={day.id}
                     data-mark={day.id}
-                    className={cn(CELL, "size-3 shrink-0")}
+                    className={cn(
+                      CELL,
+                      "size-3 shrink-0",
+                      day.value == null && NO_DATA_EDGE
+                    )}
                     style={{
                       background:
                         day.value == null ? NO_DATA : color(day.value),

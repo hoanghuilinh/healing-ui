@@ -219,7 +219,7 @@ function DayPlannerRoot({
       <div
         role="group"
         aria-label={labels.week}
-        className="grid grid-cols-7 pb-md shadow-[inset_0_-1px_0_var(--color-border-secondary)]"
+        className="grid grid-cols-7 pb-md shadow-[inset_0_-1px_0_var(--color-border-secondary)] forced-colors:border-b"
       >
         {week.map((d, i) => {
           const selected = dayKey(d) === dayKey(date)
@@ -235,7 +235,8 @@ function DayPlannerRoot({
               className={cn(
                 "flex min-w-0 cursor-pointer flex-col items-center gap-sm p-md outline-none",
                 "hover:bg-primary-hover focus-visible:shadow-focus-ring",
-                i < 6 && "shadow-[inset_-1px_0_0_var(--color-border-secondary)]"
+                i < 6 &&
+                  "shadow-[inset_-1px_0_0_var(--color-border-secondary)] forced-colors:border-r"
               )}
             >
               <span className="text-xs font-medium text-quaternary">
@@ -244,8 +245,9 @@ function DayPlannerRoot({
               <span
                 className={cn(
                   "flex size-6 items-center justify-center rounded-full text-xs font-semibold text-secondary",
-                  isToday && "bg-secondary",
-                  selected && "bg-brand-solid text-on-brand-solid"
+                  isToday && "bg-secondary forced-edge",
+                  selected &&
+                    "forced-highlight bg-brand-solid text-on-brand-solid"
                 )}
               >
                 {d.getDate()}
@@ -273,7 +275,8 @@ function DayPlannerRoot({
               <span
                 className={cn(
                   "rounded-full px-sm py-xxs text-xs font-medium whitespace-nowrap text-tertiary",
-                  h === currentHour && "bg-brand-primary text-brand-secondary"
+                  h === currentHour &&
+                    "forced-highlight bg-brand-primary text-brand-secondary"
                 )}
               >
                 {fmt.hour.format(new Date(2000, 0, 1, h))}
@@ -307,7 +310,7 @@ function DayPlannerRoot({
                 <span
                   aria-hidden
                   className={cn(
-                    "w-1 shrink-0 rounded-full",
+                    "w-1 shrink-0 rounded-full forced-color-adjust-none",
                     BAR[e.color ?? "brand"]
                   )}
                 />
@@ -339,7 +342,7 @@ function DayPlannerRoot({
                     </p>
                   </div>
                   {e.note ? (
-                    <p className="rounded-md bg-secondary px-lg py-md text-xs text-secondary">
+                    <p className="rounded-md bg-secondary px-lg py-md text-xs text-secondary forced-edge">
                       {e.note}
                     </p>
                   ) : null}

@@ -65,7 +65,7 @@ function BadgeGroup({
         size={sizes.badge}
         color={color}
         dot
-        className="[&_[data-slot=badge-dot]]:before:ring-3"
+        className="[&_[data-slot=badge-dot]]:before:ring-3 forced-colors:[&_[data-slot=badge-dot]]:before:ring-0"
       >
         {label}
       </Badge>

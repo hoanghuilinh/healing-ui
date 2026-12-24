@@ -36,10 +36,11 @@ type TrackerProps = Omit<React.ComponentProps<"div">, "children"> &
   }
 
 const COLOR: Record<TrackerStatus, string> = {
-  success: "bg-fg-success-primary",
-  warning: "bg-fg-warning-primary",
-  error: "bg-fg-error-primary",
-  neutral: "bg-quaternary",
+  // Tương phản cao: token fg-* thành màu chữ nên ba trạng thái sẽ giống nhau; ô giữ màu gốc, "không có dữ liệu" là ô rỗng.
+  success: "bg-fg-success-primary forced-colors:bg-utility-green-600",
+  warning: "bg-fg-warning-primary forced-colors:bg-utility-yellow-500",
+  error: "bg-fg-error-primary forced-colors:bg-utility-red-600",
+  neutral: "bg-quaternary forced-edge",
 }
 
 /** Khoá chữ mặc định trong bộ chữ chung. */

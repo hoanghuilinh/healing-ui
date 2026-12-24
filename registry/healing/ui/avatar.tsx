@@ -131,7 +131,7 @@ function AvatarFallback({ className, children, ...props }: AvatarPrimitive.Fallb
     <AvatarPrimitive.Fallback
       data-slot="avatar-fallback"
       className={cn(
-        "flex size-full items-center justify-center overflow-hidden rounded-(--avatar-radius) font-medium",
+        "flex size-full items-center justify-center overflow-hidden rounded-(--avatar-radius) font-medium forced-edge",
         FALLBACK_COLOR[empty ? "gray" : color],
         className
       )}
@@ -159,7 +159,7 @@ const STATUS_DOT: Record<AvatarStatus, string> = {
   offline: "bg-primary inset-ring-[calc(var(--avatar-status)*2/32)] inset-ring-utility-neutral-500",
   busy: "bg-fg-error-secondary",
   away: "bg-fg-warning-secondary",
-  notification: "bg-utility-red-500",
+  notification: "bg-utility-red-500 forced-colors:bg-[CanvasText]",
 }
 
 /** Tên đọc của chấm trạng thái. */
@@ -221,7 +221,7 @@ function AvatarBadge({ className, status, position = "bottom", color = "blue", l
             STATUS_DOT[status],
             // busy: vạch trắng 6x2 trên chấm 12; away: khuyết hình trăng (hình tròn 8 nền bg-primary ở góc trên trái).
             status === "busy" &&
-              "after:absolute after:top-[41.67%] after:left-1/4 after:h-[16.67%] after:w-1/2 after:rounded-full after:bg-fg-white after:content-['']",
+              "after:absolute after:top-[41.67%] after:left-1/4 after:h-[16.67%] after:w-1/2 after:rounded-full after:bg-fg-white after:content-[''] forced-colors:after:bg-[Canvas]!",
             status === "away" &&
               "after:absolute after:-top-[16.67%] after:-left-[16.67%] after:size-2/3 after:rounded-full after:bg-primary after:content-['']"
           )}
@@ -229,7 +229,7 @@ function AvatarBadge({ className, status, position = "bottom", color = "blue", l
       ) : (
         <span
           className={cn(
-            "flex size-full items-center justify-center rounded-full text-fg-white [&_svg]:size-[calc(var(--avatar-status)*16/32)]",
+            "flex size-full forced-edge items-center justify-center rounded-full text-fg-white [&_svg]:size-[calc(var(--avatar-status)*16/32)]",
             BADGE_COLOR[color]
           )}
         >

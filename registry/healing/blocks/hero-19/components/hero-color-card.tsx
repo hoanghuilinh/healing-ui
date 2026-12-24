@@ -184,7 +184,7 @@ export function HeroColorCard({
         ) : null}
         <div
           className={cn(
-            "relative overflow-hidden bg-brand-section px-2xl pt-8xl pb-10xl tablet:px-3xl desktop:rounded-4xl",
+            "relative overflow-hidden bg-brand-section px-2xl pt-8xl pb-10xl tablet:px-3xl desktop:rounded-4xl desktop:forced-colors:border",
             centered
               ? "desktop:px-5xl desktop:pt-10xl desktop:pb-[192px]"
               : "desktop:flex desktop:h-[640px] desktop:items-center desktop:px-5xl desktop:py-0",

@@ -176,7 +176,7 @@ export function ContactChannelsForm({
           </ul>
           <form
             className={cn(
-              "flex flex-col gap-5xl tablet:rounded-2xl tablet:px-5xl tablet:py-6xl desktop:w-[512px] desktop:shrink-0",
+              "flex flex-col gap-5xl tablet:rounded-2xl tablet:px-5xl tablet:py-6xl tablet:forced-edge desktop:w-[512px] desktop:shrink-0",
               brand
                 ? "-mx-2xl bg-primary px-2xl py-5xl tablet:mx-0"
                 : "tablet:bg-secondary"

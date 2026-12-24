@@ -65,7 +65,7 @@ export function ConversationItem({
         // Nổi lên khi focus để nền của dòng kế dưới không che cạnh dưới của viền.
         "hover:bg-primary-hover focus-visible:relative focus-visible:z-10 focus-visible:shadow-focus-ring",
         // Trên điện thoại danh sách và hội thoại không hiện cùng lúc nên không tô dòng đang mở.
-        selected && "tablet:bg-active",
+        selected && "tablet:forced-highlight tablet:bg-active",
         className
       )}
       {...props}
