@@ -4,6 +4,11 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 24/12/2026
 
+- **Table cell editor** (mới): sửa ngay tại ô của bảng. `TableGrid` thay cho `Table` khi muốn đi giữa các ô bằng phím mũi tên như bảng tính; `TableCellInput` cho ô chữ (hai kiểu `ring`, `shadow`; Enter hoặc bấm ra ngoài thì lưu, Esc huỷ, gõ thẳng để thay, chép dán, báo lỗi ngay tại ô); `TableCellEditor` cho ô có Select, Combobox, Popover bên trong. Cách dùng: trang [Table cell editor](https://healing-ui.vercel.app/docs/components/table-cell-editor).
+- **Table**: `TableCell` thêm `rowHeader` cho ô tên của hàng, để người dùng trình đọc màn hình nghe được đang ở hàng nào; hình không đổi. Cỡ `sm` có ô hai dòng chữ nay cao đúng 64 (trước đây 72). `role="grid"` thì khung cuộn không còn là một điểm dừng Tab thừa.
+- **Bộ gõ tiếng Nhật, Trung, Hàn trên Safari**: Enter để chốt chữ không còn gửi tin hay lưu luôn (Prompt input, Tag input, Questionnaire, Editable heading, block `chat-01`).
+- **Esc khi đang sửa trong Dialog, Drawer** chỉ huỷ phần đang sửa, không đóng cả hộp thoại (Editable heading, Slider field, Search bar, block `filter-bar-01`).
+- **Slider field**: gõ số xong, Enter hoặc Esc đưa focus về núm kéo để bấm mũi tên chỉnh tiếp (trước đây focus rơi mất).
 - **Chế độ tương phản cao của Windows (Contrast themes)**: mọi component, block giữ đủ khung, đường kẻ, mục đang chọn, vòng focus và viền đổi màu khi rê chuột. Trước đây Windows bỏ bóng đổ và thay màu nền nên nút, ô nhập, thẻ mất khung, không biết mục nào đang chọn, không thấy đang đứng ở đâu bằng bàn phím. Không phải đổi code: cập nhật `@healing/tokens` rồi cập nhật component đang dùng.
 - **Class cho component bạn tự viết** ở chế độ này: `forced-edge`, `forced-highlight`, `forced-action`, `forced-hover`, `forced-track`, `forced-focus-ring`. Dùng class nào khi nào: trang [Accessibility](https://healing-ui.vercel.app/docs/accessibility), trang mới, ghi cả phần component đã lo sẵn và phần bạn cần làm.
 - **Code block** có tab: phím Tab đi từ hàng tab thẳng vào vùng mã, không còn dừng thêm ở một chỗ không thấy viền focus.

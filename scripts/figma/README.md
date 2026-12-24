@@ -35,6 +35,12 @@ Chạy qua MCP `use_figma` trên file [HL] Design System (`RCHSdihNFoRAU45jXRv6J
 5. Chép mảng `keywords` vào `sets` của `docs/figma-keywords.json` (cùng `scannedAt`); `pnpm mapping:build` so với mục 16 bảng mapping: lệch thì dừng, trừ component ghi trong `pending` (chờ đợt CS, chỉ cảnh báo). Sửa xong thì xoá khỏi `pending`; lệnh báo nếu quên.
 3. Chạy đầu phiên có đụng Figma và ngay sau mỗi đợt sửa description (CS-039: lỗi lọt qua 8 đợt vì không quét).
 
+## Quét màu kẹt
+
+1. Chạy `scan-colors.js` theo từng nhóm trang (đổi `FROM`, `TO`; chỉ đọc). Đạt khi `pages` rỗng.
+2. Có mục nào thì gắn lại: `figma.variables.setBoundVariableForPaint({ ...paint, color: <giá trị của biến> }, "color", biến)` rồi gán lại cả mảng `fills`, `strokes`. Sửa ở component gốc, instance tự theo.
+3. Lý do: lớp gắn biến bằng script có thể giữ màu lúc gắn (trắng, đen), Figma vẽ theo màu đó dù bảng thuộc tính vẫn ghi đúng tên biến (CS-341: nút Secondary viền đen, Card mất khung). Chạy sau mỗi đợt gắn biến bằng script.
+
 ## Quét description bị mã hoá lặp
 
 1. Chạy nguyên `scan-descriptions.js` (chỉ đọc; quét mọi component, variant và style).

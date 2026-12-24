@@ -69,7 +69,7 @@ export function TableSelectableDemo() {
                   onCheckedChange={(v) => setSelected((s) => (v ? [...s, p.id] : s.filter((x) => x !== p.id)))}
                 />
               </TableCell>
-              <TableCell>
+              <TableCell rowHeader>
                 <div className="flex flex-col">
                   <span className="font-medium">{p.name}</span>
                   <span className="text-tertiary">{p.email}</span>
@@ -120,7 +120,7 @@ export function TableLeadActionDemo() {
               <TableCell>
                 <RadioGroupItem value={p.id} aria-label={`Chọn gói ${p.name}`} />
               </TableCell>
-              <TableCell className="font-medium">{p.name}</TableCell>
+              <TableCell rowHeader className="font-medium">{p.name}</TableCell>
               <TableCell className="text-tertiary">{p.seats}</TableCell>
               <TableCell className="text-right tabular-nums">{p.price}</TableCell>
               <TableCell>

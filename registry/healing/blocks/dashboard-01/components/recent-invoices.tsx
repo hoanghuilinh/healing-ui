@@ -170,7 +170,9 @@ function InvoiceTable({ className }: { className?: string }) {
                     onCheckedChange={(value) => toggle([invoice.id], value)}
                   />
                 </TableCell>
-                <TableCell className="font-medium">#{invoice.id}</TableCell>
+                <TableCell rowHeader className="font-medium">
+                  #{invoice.id}
+                </TableCell>
                 <TableCell className="text-tertiary">
                   {fullDay.format(invoice.date)}
                 </TableCell>

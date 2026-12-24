@@ -148,7 +148,8 @@ Viết tắt nguồn tên: **APG** (W3C ARIA Authoring Practices), **sc** (shadc
 | (không có) | Dot | Status dot, Indicator | Dot 17189:48207, .Dot 1046:12310 | `Dot` | | khớp | Đã Stable, riêng Healing (tách dòng 13/12/2026 để mỗi component có alias riêng) | Figma | Badge | Đã có |
 | (không có) | Count badge | Notification badge, Counter | Count badge 18532:4469 | `CountBadge` | | khớp | Đã Stable, riêng Healing (tách dòng 13/12/2026 để mỗi component có alias riêng) | Figma | Badge | Đã có |
 | (không có) | Status badge |  | Status badge 18532:4451 | `StatusBadge` | | khớp | Đã Stable, riêng Healing (tách dòng 13/12/2026 để mỗi component có alias riêng) | Figma | Badge | Đã có |
-| Table | Table | | Table 1227:110587 (example 4), Table cell 1222:107305 (225), Table header cell, Table cell editor, Table cell lead action | `Table`, `TableHeader`, `TableBody`, `TableRow`, `TableHead`, `TableCell`, `TableCaption`, `TableFooter` | size 3, rowStyle 2 | khớp | Bảng tĩnh như sc; Table cell editor (sửa tại ô) để Data table | sc, HTML | Checkbox | Đã có |
+| Table | Table | | Table 1227:110587 (example 4), Table cell 1222:107305 (225), Table header cell, Table cell lead action | `Table`, `TableHeader`, `TableBody`, `TableRow`, `TableHead`, `TableCell`, `TableCaption`, `TableFooter` | size 3, rowStyle 2 | khớp | Bảng tĩnh như sc; sửa tại ô là Table cell editor | sc, HTML | Checkbox | Đã có |
+| (không có) | Table cell editor | Editable cell, Editable table | Table cell editor 13806:22078 (75) | `TableGrid`, `TableCellInput`, `TableCellEditor`, `TableCellTrigger` | type 5, size 3 | tách | Bảng sửa ngay tại ô, đi bằng phím mũi tên theo mẫu Grid của APG; tách khỏi Table để bảng chỉ xem không phải tải phần này (24/12/2026, Claude tự duyệt theo A13, [bảng](table-cell-editor.md)) | Figma, APG Grid | Table, Tooltip | Đã có |
 | Data Table | Data table | Data grid | Table (example), Table cell editor | (ghép TanStack Table) | | Blocks | sc đặt Data Table là hướng dẫn ghép, không phải component | sc | Table, Checkbox, Menu, Pagination | Sau |
 | Item | List | Item, List item, Row | List item 15672:121 (32), Cell 15679:93 (mobile), Cell group, Cell swipe actions | `List`, `ListItem`, `ListItemMedia`, `ListItemContent`, `ListItemTitle`, `ListItemDescription`, `ListItemValue`, `ListItemActions` | lines 2, size 2 | đổi tên | sc gọi Item; M3, Ant, HIG đều gọi List: luật 2. "Item" quá chung chung khi tìm. Cell (iOS) gộp vào | M3 List, Ant List, HIG List | Avatar, Separator | Đã có |
 | (không có) | Content label | Content card, Media object | Content label 17187:320 | `ContentLabel` | size 2, container 2 | Đã có | Khối tĩnh (leading, tiêu đề, mô tả, trailing), khác List item bấm được nên tách (A1b); lúc kiểm kê gộp vào List ([bảng](content-label.md)) | Figma, sc Item | Featured icon, Badge, Close button | Sau |
@@ -404,6 +405,7 @@ Người mới thường tìm theo việc cần làm, không theo tên component
 | Steps | các bước, quy trình nhiều bước, wizard |
 | Switch | bật tắt, toggle setting |
 | Table | bảng dữ liệu, data table, danh sách cột |
+| Table cell editor | sửa tại ô, sửa trong bảng, bảng tính, data grid, inline cell edit, spreadsheet |
 | Tabs | thẻ chuyển, chuyển nội dung, tab bar, Horizontal tabs, Vertical tabs |
 | Tag | thẻ gỡ được, người nhận, kỹ năng, bộ lọc đã áp |
 | Tag input | nhập nhiều thẻ, nhập nhiều email, chips input, token field, multi-value input, invite field |

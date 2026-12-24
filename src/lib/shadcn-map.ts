@@ -608,6 +608,19 @@ export const TABLE_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ],
 ]
 
+export const TABLE_CELL_EDITOR_SHADCN_MAP: readonly ShadcnMapRow[] = [
+  [
+    "<TableCell><Input /></TableCell> (tự dựng)",
+    "<TableCellInput value={...} onValueChange={...} />",
+    "Chữ và ô nhập cùng một chỗ, chỉ gọi khi lưu; Enter, Esc, Tab, kiểm lỗi có sẵn",
+  ],
+  [
+    "<Table> (Data Table dùng TanStack Table)",
+    "<TableGrid>",
+    "Thêm role grid và đi bằng phím mũi tên; dữ liệu vẫn do nơi dùng giữ",
+  ],
+]
+
 export const COMMAND_MENU_SHADCN_MAP: readonly ShadcnMapRow[] = [
   [
     "<Command>",

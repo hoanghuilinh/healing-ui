@@ -13,6 +13,10 @@ test("table: cỡ, tiêu đề, khung cuộn", async ({ page }) => {
     const table = page.getByRole("table", { name: `Hoá đơn, cỡ ${size}` })
     expect((await table.getByRole("columnheader").first().boundingBox())!.height).toBe(head)
     expect((await table.getByRole("cell").first().boundingBox())!.height).toBe(cell)
+    // Ô hai dòng chữ (tên và dòng phụ) vẫn đúng chiều cao đó.
+    const name = table.getByRole("rowheader").first()
+    await name.evaluate((el) => el.append(document.createElement("br"), "Dòng phụ"))
+    expect((await name.boundingBox())!.height).toBe(cell)
   }
   await expect(page.getByRole("table", { name: "Hoá đơn", exact: true }).getByRole("columnheader").first()).toHaveAttribute(
     "scope",

@@ -179,7 +179,7 @@ export function BillingSettings() {
                         onCheckedChange={(v) => setSelected((cur) => (v ? [...cur, inv.id] : cur.filter((x) => x !== inv.id)))}
                       />
                     </TableCell>
-                    <TableCell className="font-medium whitespace-nowrap">{inv.id}</TableCell>
+                    <TableCell rowHeader className="font-medium whitespace-nowrap">{inv.id}</TableCell>
                     <TableCell className="whitespace-nowrap text-tertiary">{inv.date}</TableCell>
                     <TableCell>
                       <Badge type="outline-pill" size="sm" color={s.color} iconLeading={s.icon}>

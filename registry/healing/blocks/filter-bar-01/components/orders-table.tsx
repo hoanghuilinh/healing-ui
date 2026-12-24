@@ -140,7 +140,10 @@ export function OrdersTable({ orders, onClear }: OrdersTableProps) {
             <TableCell className="text-tertiary max-tablet:hidden">
               {day.format(order.date)}
             </TableCell>
-            <TableCell className="font-medium max-tablet:whitespace-normal">
+            <TableCell
+              rowHeader
+              className="font-medium max-tablet:whitespace-normal"
+            >
               {order.customer}
             </TableCell>
             <TableCell>

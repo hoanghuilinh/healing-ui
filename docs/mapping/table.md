@@ -19,7 +19,7 @@
 | Table cell (type) | `TableCell` | `TableCell` + nội dung | 25 type là Badge, Avatar, Progress, nút... đặt trong ô. |
 | Table cell lead action | (Checkbox trong ô) | `Checkbox` trong `TableCell` | |
 | showHeader, showFilterBar, showPagination | (không) | Data table (Blocks) | |
-| Table cell editor | (không) | Data table (Blocks) | role=grid khi sửa tại ô. |
+| Table cell editor | (không) | `TableGrid`, `TableCellInput`, `TableCellEditor` ([bảng](table-cell-editor.md)) | component riêng; role=grid khi sửa tại ô. |
 
 ## Khác (có lý do)
 
@@ -40,6 +40,12 @@ Table cell, Table header cell Stable (đã so khi Table lên Stable, dòng bản
 ## Table cell lead action (17/12/2026)
 
 Table cell lead action 9400:570197 (checkbox, toggle, radio) là control đặt trong TableCell, không phải component riêng. Table đặt cỡ md 20 cho Checkbox (đã có) và Radio (thêm, qua RadioSizeContext); Switch giữ sm 36 × 20 như Figma. Ví dụ radio chọn một hàng (RadioGroup bọc cả bảng) và Switch bật tắt tại chỗ; test đo cỡ. Figma CS-129. Claude tự duyệt theo A13.
+
+## Ô hai dòng, tên hàng (24/12/2026)
+
+- Cỡ sm: ô có hai dòng chữ cao 72, Figma 64. Đệm dọc 16 đổi thành 12 (64 trừ hai dòng Text sm 40); ô một dòng không đổi.
+- `TableCell rowHeader`: ô tên của hàng là th scope=row, đi dọc một cột vẫn nghe tên hàng. Hình không đổi (so từng điểm ảnh).
+- `role="grid"`: vùng cuộn thôi là một điểm dừng Tab (TableGrid tự cuộn theo ô đang đứng).
 
 ## Viền focus (23/12/2026)
 

@@ -42,6 +42,7 @@ const COMPARE: readonly ComparisonItem[] = [
   ["inline-field", "thuộc tính dày đặc dạng số trong panel thiết kế, nhãn trong ô."],
   ["description-list", "chỉ hiển thị, không sửa."],
   ["input", "form nhập mới có nhãn trên, gợi ý, lỗi."],
+  ["table-cell-editor", "nhiều bản ghi cùng loại xếp thành bảng, sửa ngay tại ô."],
 ]
 
 export default function PropertyFieldPage() {

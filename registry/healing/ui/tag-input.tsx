@@ -142,7 +142,8 @@ function TagInput({
 
   function handleKeyDown(e: Parameters<NonNullable<InputPrimitive.Props["onKeyDown"]>>[0]) {
     onKeyDown?.(e)
-    if (e.defaultPrevented || e.nativeEvent.isComposing) return
+    // Phím của bộ gõ tiếng Nhật, tiếng Trung: Enter lúc này là chốt chữ (Safari báo bằng keyCode 229).
+    if (e.defaultPrevented || e.nativeEvent.isComposing || e.keyCode === 229) return
     const el = e.currentTarget
     if (e.key === "Enter" || e.key === ",") {
       if (text.trim()) {

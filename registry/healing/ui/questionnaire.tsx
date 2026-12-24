@@ -195,7 +195,7 @@ function Questionnaire({
           const handled = event.defaultPrevented
           onKeyDown?.(event)
           if (!handled && event.defaultPrevented) return
-          if (event.nativeEvent.isComposing) return
+          if (event.nativeEvent.isComposing || event.keyCode === 229) return
           if (event.ctrlKey || event.metaKey || event.altKey) return
           const target = event.target as HTMLElement
           const typing = target.matches("input, textarea, [contenteditable]")

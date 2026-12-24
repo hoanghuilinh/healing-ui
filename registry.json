@@ -717,7 +717,7 @@
       "name": "table",
       "type": "registry:ui",
       "title": "Table",
-      "description": "Bảng tĩnh dùng thẻ table: Table (size xs, sm, md; rowStyle divider, striped; framed; khung cuộn ngang có tên), TableHeader, TableBody, TableFooter, TableRow (selected), TableHead (sort, onSort, icon), TableCell, TableCaption.",
+      "description": "Bảng tĩnh dùng thẻ table: Table (size xs, sm, md; rowStyle divider, striped; framed; khung cuộn ngang có tên), TableHeader, TableBody, TableFooter, TableRow (selected), TableHead (sort, onSort, icon), TableCell (rowHeader cho ô tên của hàng), TableCaption.",
       "dependencies": ["@healing-icons/react"],
       "registryDependencies": [
         "@healing/utils",
@@ -730,6 +730,27 @@
       "files": [
         {
           "path": "registry/healing/ui/table.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "table-cell-editor",
+      "type": "registry:ui",
+      "title": "Table cell editor",
+      "description": "Bảng sửa ngay tại ô: TableGrid (Table đi được bằng phím mũi tên, role grid, một điểm dừng Tab), TableCellInput (ô chữ: variant ring, shadow; validate, format, description, leading, readOnly; Enter lưu, Esc huỷ, chép dán được), TableCellEditor (ô có Select, Combobox, Popover bên trong), TableCellTrigger (nút phủ kín ô).",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/labels",
+        "@healing/table",
+        "@healing/tooltip"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/table-cell-editor",
+      "files": [
+        {
+          "path": "registry/healing/ui/table-cell-editor.tsx",
           "type": "registry:ui"
         }
       ]

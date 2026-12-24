@@ -10882,6 +10882,90 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Size"
   },
   {
+    "page": "Table cell editor",
+    "href": "/docs/components/table-cell-editor",
+    "id": "installation",
+    "title": "Installation"
+  },
+  {
+    "page": "Table cell editor",
+    "href": "/docs/components/table-cell-editor",
+    "id": "usage",
+    "title": "Usage"
+  },
+  {
+    "page": "Table cell editor",
+    "href": "/docs/components/table-cell-editor",
+    "id": "composition",
+    "title": "Composition"
+  },
+  {
+    "page": "Table cell editor",
+    "href": "/docs/components/table-cell-editor",
+    "id": "accessibility",
+    "title": "Accessibility"
+  },
+  {
+    "page": "Table cell editor",
+    "href": "/docs/components/table-cell-editor",
+    "id": "comparison",
+    "title": "So sánh"
+  },
+  {
+    "page": "Table cell editor",
+    "href": "/docs/components/table-cell-editor",
+    "id": "examples",
+    "title": "Examples"
+  },
+  {
+    "page": "Table cell editor",
+    "href": "/docs/components/table-cell-editor",
+    "id": "api-reference",
+    "title": "API Reference"
+  },
+  {
+    "page": "Table cell editor",
+    "href": "/docs/components/table-cell-editor",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Table cell editor",
+    "href": "/docs/components/table-cell-editor",
+    "id": "figma-diff",
+    "title": "Khác Figma"
+  },
+  {
+    "page": "Table cell editor",
+    "href": "/docs/components/table-cell-editor",
+    "id": "grid",
+    "title": "Bảng sửa đủ loại ô"
+  },
+  {
+    "page": "Table cell editor",
+    "href": "/docs/components/table-cell-editor",
+    "id": "variant",
+    "title": "Variant"
+  },
+  {
+    "page": "Table cell editor",
+    "href": "/docs/components/table-cell-editor",
+    "id": "badge-duo",
+    "title": "Sửa trong Popover"
+  },
+  {
+    "page": "Table cell editor",
+    "href": "/docs/components/table-cell-editor",
+    "id": "table",
+    "title": "Trong Table thường"
+  },
+  {
+    "page": "Table cell editor",
+    "href": "/docs/components/table-cell-editor",
+    "id": "size",
+    "title": "Size"
+  },
+  {
     "page": "Tabs",
     "href": "/docs/components/tabs",
     "id": "installation",

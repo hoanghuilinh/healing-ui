@@ -158,7 +158,9 @@ export function BulkActionBar() {
                     }
                   />
                 </TableCell>
-                <TableCell className="font-medium">{file.name}</TableCell>
+                <TableCell rowHeader className="font-medium">
+                  {file.name}
+                </TableCell>
                 <TableCell className="text-tertiary tabular-nums">
                   {file.size}
                 </TableCell>

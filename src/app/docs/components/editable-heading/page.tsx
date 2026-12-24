@@ -31,6 +31,7 @@ const COMPARE: readonly ComparisonItem[] = [
   ["editable-heading", "tên bản ghi người dùng tự đặt, sửa ngay trên trang, trông như chữ thường."],
   ["input", "trường trong form có nhãn và viền luôn hiện."],
   ["textarea", "nội dung nhiều đoạn, Enter xuống dòng."],
+  ["table-cell-editor", "sửa chữ ngay trong ô của bảng, đi giữa các ô bằng mũi tên."],
 ]
 
 export default function EditableHeadingPage() {

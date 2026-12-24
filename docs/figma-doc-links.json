@@ -179,6 +179,7 @@
     { "id": "1227:110587", "name": "Table", "path": "/docs/components/table" },
     { "id": "1222:107305", "name": "Table cell", "path": "/docs/components/table" },
     { "id": "1221:107933", "name": "Table header cell", "path": "/docs/components/table" },
+    { "id": "13806:22078", "name": "Table cell editor", "path": "/docs/components/table-cell-editor" },
     { "id": "3307:407570", "name": "Command menu", "path": "/docs/components/command-menu" },
     { "id": "13696:6812", "name": "Chip", "path": "/docs/components/chip" },
     { "id": "18142:3093", "name": "Chip group", "path": "/docs/components/chip" },
