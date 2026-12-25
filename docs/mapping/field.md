@@ -55,3 +55,37 @@ Trang so Figma và code 2 hàng (không gợi ý, có gợi ý; mỗi hàng inva
 ## Cú bấm không trượt khỏi nút (24/12/2026)
 
 Claude tự duyệt theo A13. Kiểm tra lúc rời ô (`validationMode="onBlur"`): nhấn chuột vào nút Gửi là ô mất focus, dòng lỗi hiện ra trước lúc nhả chuột và đẩy nút xuống, trình duyệt không tính là đã bấm nút. Field giữ nguyên chiều cao (`data-held`) từ lúc nhấn tới lúc nhả chuột, chỉ khi cú bấm nằm ngoài trường đang focus. Nơi dùng không phải làm gì.
+
+## Vẽ đúng ngay từ máy chủ (25/12/2026, Claude tự duyệt theo A13)
+
+- Field có cả gợi ý và lỗi: CSS ẩn gợi ý ngay trong HTML từ máy chủ. Trước đó hai dòng cùng hiện rồi một dòng biến mất.
+
+## 25/12/2026: mọi loại ô nhập nối đúng với Field
+
+Claude tự duyệt theo A13. Trước đó mọi control Base UI nằm trong một Field nhận chung một id, nên component có nhiều phần thì nhãn chỉ trỏ vào phần đầu: bấm nhãn Rating là chọn sao đầu tiên và mất điểm đang có, Select trong Input group trùng id với ô nhập, form nhận nhầm giá trị (đơn vị tiền thay cho số tiền, năm trên lịch thay cho ngày). Tìm ra nhờ trang thử có đủ 60 loại ô nhập trong Field, đọc qua cây trợ năng của trình duyệt và in ra đúng những gì Form nhận.
+
+`registry/healing/lib/field-scope.tsx` quyết phần nào nhận nhãn, gợi ý, lỗi và giá trị:
+
+| Loại | Phần nhận nhãn, gợi ý, lỗi | Form nhận | Bấm nhãn |
+|---|---|---|---|
+| Input, Textarea, Password, Number input, Color input, Search bar | ô gõ | giá trị của ô | focus ô |
+| Input group có Select, Tag input có Select | ô gõ; Select giữ tên riêng, gửi riêng | giá trị của ô gõ | focus ô gõ |
+| Tag input | ô gõ | các thẻ, cách nhau dấu phẩy | focus ô gõ |
+| Input OTP | nhóm | cả mã | focus ô đầu |
+| Date input, Time picker | ô gõ (khoảng ngày: nhóm) | ISO: `2026-10-08`, `2026-10-08T09:30`, `09:30`, khoảng `a/b` | focus ô đầu |
+| Date picker, Color picker popover, Fill picker popover | nút mở, tên đọc là nhãn rồi tới giá trị | ISO, mã màu, kiểu tô dạng JSON | focus nút, không mở |
+| Calendar, Time slot picker | nhóm | ISO (nhiều ngày cách nhau dấu phẩy) | focus ngày, giờ đang chọn |
+| Color picker, Gradient picker, Image fill picker, Fill picker | nhóm | mã màu, kiểu tô dạng JSON | focus phần đầu |
+| Radio group, Rating, Segmented control, Color swatch, Time slot, Checkbox group | nhóm | lựa chọn | focus lựa chọn đang có, không đổi |
+| Toggle group, Chip group | nhóm | các giá trị cách nhau dấu phẩy | focus nút đầu |
+| Slider một núm | núm | số | focus núm |
+| Slider hai núm, Slider field | nhóm, núm đọc thêm gợi ý | số, hoặc hai số | focus núm đầu |
+| Rich text editor | ô soạn | HTML | focus ô soạn |
+| Wheel picker, File upload, Image upload | nhóm, vùng thả, nút Upload | không gửi (`name` trên từng cột Wheel picker; tệp do nơi dùng giữ) | focus phần đầu (File upload: mở hộp chọn tệp) |
+
+- Phần có kiểu chọn riêng nằm trong một lựa chọn (ô chữ cạnh "Khác") không nhận gì của Field bên ngoài: bọc Field riêng thì có tên và giá trị riêng.
+- Field nằm trong Field hoặc FieldSet đang khoá cũng khoá theo. Khoá Field thì mọi phần bên trong khoá, kể cả nút phụ, và rời khỏi thứ tự Tab.
+- Khung bị khoá chỉ mờ một lần: quy tắc nằm ở class `opacity-50` của bộ token, phần khoá nằm trong khung khoá không mờ thêm (docs/ui-rules.md B2). Figma theo sau ở CS-346.
+- Đứng riêng, không có Field: `aria-label`, `aria-labelledby`, `aria-describedby` đặt lên component tới đúng phần người dùng chạm vào. `Label htmlFor` trỏ tới được ô gõ, Native select, Checkbox, Switch, nút của Date picker, Time picker, Color picker popover, File upload; không trỏ được tới nhóm (trình duyệt chỉ nối thẻ label với một ô), khi đó dùng Field hoặc `aria-labelledby`.
+- shadcn: mỗi control tự đặt `id`, `aria-describedby`, `aria-invalid` bằng tay. Healing giữ được cách đó; Field chỉ làm thay phần nối.
+- Test: `tests/field-controls.spec.ts` (tên, gợi ý, bấm nhãn, giá trị gửi, mở đóng cửa sổ chọn, khoá, lỗi, bắt buộc), `tests/ids.ts` quét id lặp và id không trỏ tới đâu trên mọi trang.

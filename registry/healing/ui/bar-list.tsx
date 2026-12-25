@@ -1,6 +1,7 @@
 import * as React from "react"
 import { ExternalLinkIcon } from "@healing-icons/react"
 
+import { SHARE_ROW } from "@/registry/healing/lib/inline-text"
 import { cn } from "@/registry/healing/lib/utils"
 import {
   chartText,
@@ -78,10 +79,10 @@ function BarList({
       {header && (
         <div
           aria-hidden
-          className="col-span-2 flex justify-between text-xs text-quaternary"
+          className="col-span-2 flex items-end justify-between gap-xl text-xs text-quaternary"
         >
-          <span>{header[0]}</span>
-          <span>{header[1]}</span>
+          <span className={SHARE_ROW}>{header[0]}</span>
+          <span className={cn(SHARE_ROW, "text-end")}>{header[1]}</span>
         </div>
       )}
       <ul aria-label={label} className="contents">

@@ -58,6 +58,29 @@ export const RULES: Rule[] = [
     pattern: /(?<![\w@-])(max-)?(sm|md|lg|xl|2xl):[a-z[*!_(-]/,
   },
   {
+    // layout.tsx đã bọc mọi trang trong <main id="main">: trang có hai main thì trình đọc màn hình nhảy nhầm chỗ, id trỏ sai.
+    name: "Thẻ main thứ hai (layout đã có main, dùng div)",
+    roots: ["src/app/review"],
+    ext: /\.tsx$/,
+    pattern: /<main\b/,
+  },
+  {
+    // Người dùng tắt chuyển động thì cuộn phải nhảy thẳng tới nơi. Mỗi tệp tự hỏi trình duyệt thì có nơi quên (4 block, 25/12/2026).
+    name: "Cuộn êm, giảm chuyển động tự viết (dùng smoothScroll, reducedMotion của lib/media-query)",
+    roots: ["registry/healing/ui", "registry/healing/blocks", "src"],
+    ext: /\.tsx?$/,
+    pattern: /\bbehavior: *"smooth"|matchMedia(\?\.)?\(["'`]\(prefers-reduced-motion/,
+  },
+  {
+    // Phần tử do Server Component tạo ra có lúc tới component client trong vỏ "lazy" (React tự bọc khi gói dữ liệu lớn): hỏi thẳng
+    // prop thì sai. Children.map, forEach, toArray đã mở vỏ nên chỉ hỏi trên biến child của chúng (25/12/2026: Button, FAB, Sidebar,
+    // Combobox, Choice card sai tuỳ lần build).
+    name: "Hỏi thẳng phần tử người dùng đưa vào (dùng toElement, withDefaults, isLinkElement của lib/element)",
+    roots: ["registry/healing/ui", "registry/healing/blocks"],
+    ext: /\.tsx?$/,
+    pattern: /\b(isValidElement|cloneElement)(<.*>)?\((?!child\b)/,
+  },
+  {
     name: "lucide-react (chỉ dùng @healing-icons/react)",
     roots: ["registry", "src", "package.json"],
     ext: /./,

@@ -86,7 +86,7 @@ function Row({ id, children }: { id: string; children: React.ReactNode }) {
 export default function CommandMenuReview() {
   const ids = spec.rows.map((r) => r.id)
   return (
-    <main className="flex flex-col items-start gap-xl p-xl">
+    <div className="flex flex-col items-start gap-xl p-xl">
       <Row id={ids[0]}>
         <CommandMenu items={GROUPS}>
           <CommandMenuInput aria-label="Search" placeholder="Search" shortcut={<Kbd size="md">⌘/</Kbd>} />
@@ -138,6 +138,6 @@ export default function CommandMenuReview() {
           </CommandMenuEmpty>
         </CommandMenu>
       </Row>
-    </main>
+    </div>
   )
 }

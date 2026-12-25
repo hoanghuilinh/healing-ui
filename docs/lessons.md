@@ -134,7 +134,7 @@ Kinh nghiệm rút ra khi làm Healing UI (Figma sang code), để phiên sau kh
 - **Quên `PW_CHROMIUM_PATH` thì Playwright báo thiếu chrome-headless-shell.** Đừng `playwright install`; đặt `PW_CHROMIUM_PATH=/opt/pw-browsers/chromium` cho mọi lệnh Playwright trong phiên.
 
 - **Thêm mục trang docs mà quên sinh lại doc-sections (16/12/2026).** PR #77 thêm mục Dropdown, Help icon vào trang Input group, CI dừng ở `mapping:build` vì `src/lib/generated/doc-sections.ts` (dữ liệu search) lệch. Nguyên nhân: chạy lint, typecheck, test lẻ thay vì `pnpm check`. Cách tránh: thêm hay đổi `Section` ở trang docs thì chạy `pnpm mapping:build`, hoặc chạy `pnpm check` trước khi đẩy.
-- **Field gắn cùng id cho mọi ô bên trong (16/12/2026).** Bọc Field quanh InputGroup có Select trong addon: Base UI Field đặt cùng id và aria-labelledby cho cả ô Select và ô nhập (id trùng, nhãn đọc sai ô). Nhóm có hai điều khiển thì dùng Label htmlFor trỏ ô nhập, ô Select có aria-label riêng.
+- **Field gắn cùng id cho mọi ô bên trong (16/12/2026).** Bọc Field quanh InputGroup có Select trong addon: Base UI Field đặt cùng id và aria-labelledby cho cả ô Select và ô nhập (id trùng, nhãn đọc sai ô). Nhóm có hai điều khiển thì dùng Label htmlFor trỏ ô nhập, ô Select có aria-label riêng. **Đã hết từ 25/12/2026:** component tự tách phần phụ (`lib/field-scope.tsx`), bọc Field được.
 
 ## GitHub, quyền, phiên cloud
 
@@ -421,3 +421,91 @@ Kinh nghiệm rút ra khi làm Healing UI (Figma sang code), để phiên sau kh
 - **So hai chiều.** Soát Figma lộ ra một lớp thừa trong code: gờ trắng trên nền trắng của Sidebar.
 - **Phần tử rỗng nằm trong hàng flex vẫn ăn một khe** (`Toaster` trong hàng nút): đặt ra ngoài hàng.
 - **Viết "code đang làm vậy" thì đo code trước.** Hai câu trong bảng góp ý Figma phải sửa lại vì ghi theo trí nhớ.
+- **Khoảng trống thừa thì sửa ở component**, đừng dời phần tử rỗng sang chỗ khác: dời ra khỏi hàng này thì nó lại ăn khe của khung kế tiếp (`Toaster`).
+- **Class không có trong theme làm phần tử trong suốt mà không báo lỗi** (`bg-white`): nhìn ảnh trên nhiều nền khác nhau.
+- **Vị trí ghi trong dữ liệu phải được giữ.** Nâng cả lớp phụ đề lên để tránh thanh điều khiển thì câu đặt ở mép trên bị đẩy khỏi hình.
+- **Phần trình duyệt tự vẽ (phụ đề) đo bằng cách so ảnh lúc có và lúc tắt**; không thấy khác gì thì test phải đỏ, không được coi là đạt.
+- **Đọc lại dòng "Chưa làm" trong bảng ánh xạ** khi đóng một đợt: `type=action` của Color swatch nằm đó từ 17/12 mà không ai quay lại.
+- **Figma: màu có độ trong đặt trong component thì ở instance hiện 100%** khi lớp màu gắn biến: dùng một lớp con riêng và đặt độ trong cho cả lớp.
+- **Figma: đặt lại icon về đúng icon mặc định của property làm mất màu đã đổi**; lớp con đầu tiên của SLOT có thể là nội dung mặc định đang ẩn. Tìm property theo tên, không lấy "property chữ đầu tiên".
+- **Figma: script leo lên cha để tìm "ô màu gần nhất" sẽ dừng ở khung chung và tô nhầm hàng.** Dùng id của từng hàng rồi nhìn ảnh.
+- **Figma: lệnh quá giờ có thể đã chạy xong**: đọc lại rồi mới chạy lần nữa.
+- **Quy tắc chữ áp dụng cả cho chữ mẫu trong Figma**, không chỉ mô tả và code.
+
+## 25/12/2026: chữ dài và khung hình đầu tiên
+
+- **Thử mỗi component với chữ dài hơn khung**, cả một câu lẫn một từ không ngắt được. Trang ví dụ chỉ có nhãn đẹp nên không bao giờ thấy lỗi; đo rồi nhìn ảnh.
+- **Thử cả thứ phải mở ra và thứ rộng.** Menu, hộp thoại hỏng 18 trên 44 mẫu, thêm 14 mẫu ở màn 320 px; biểu đồ, lịch, bảng hỏng 27 trên 78. Tên tháng tiếng Việt dài hơn tiếng Anh, lộ ra ở điện thoại.
+- **`overflow-wrap: break-word` không đổi bề rộng tối thiểu, `anywhere` thì đổi.** Đặt `anywhere` cho cả trang làm cột và nút co lại một chữ cái.
+- **Chữ trần trong hàng flex không co được và không có dấu ba chấm**: bọc lại bằng `InlineText`.
+- **Flex rút theo tỉ lệ kích thước nên nhãn ngắn cũng bị cắt.** Muốn chỉ mục dài hẹp lại thì chia phần như đổ nước (`SHARE_ROW`).
+- **Bề rộng tối thiểu mà vẫn phải nhường được** thì dùng một thanh cao 0 bên trong thay cho `min-width`.
+- **Dồn đệm vào phần tử con thì `className` của nơi dùng hết tác dụng.** Đệm nằm ở phần tử ngoài cùng.
+- **Breakpoint theo màn hình trong component thì sai khi đặt vào cột hẹp**: dùng container query. Phần tử thành `@container` phải có thêm `w-full`.
+- **Chọn bố cục bằng JavaScript thì HTML của máy chủ luôn sai với một nửa người dùng.** Chọn bằng CSS. Kiểm bằng cách chặn tệp script rồi so khung từng phần.
+- **Phần chỉ biết sau khi đo thì chừa chỗ sẵn**, và khi hiện ra không được làm đổi chiều cao của hàng (nút hút màu làm bảng màu cao thêm 24 px).
+- **CSS tự biết nội dung có tràn không**: hoạt ảnh theo vị trí cuộn chỉ chạy khi có chỗ để cuộn.
+- **Đo HTML của máy chủ phải chờ React ghép xong các phần gửi sau** (thẻ `template` có id `B:`), không thì tưởng cả khối hiện trễ.
+- **`scroll-smooth` trên hàng đi bằng phím mũi tên bị `focus()` cắt ngang**, mục đang focus nằm khuất. Đi hết hàng bằng phím rồi đo từng mục.
+- **Chữ giữa vùng đang thấy của khung cuộn ngang**: `sticky` ở 50% chỉ đúng khi hộp không chạm mép phải của khung cha, cần lề phải âm.
+- **`expect.poll(…).toEqual([])` xanh ngay lần đo đầu, khi trang chưa vẽ gì.** Chờ nội dung có mặt trước.
+- **Bộ đo bỏ qua vùng cuộn thì sót lỗi bên trong; không tính cuộn dọc thì báo nhầm chữ chưa cuộn tới.** Chữ vẽ bằng `::before` thì bộ đọc chữ không thấy.
+- **Test đã đỏ sẵn thì phá code thấy đỏ không chứng minh được gì.** Chạy bản nguyên trước.
+- **Trước khi ghi "khác shadcn" thì đọc mã của shadcn.** Combobox của shadcn cho xuống dòng, chỉ Select giữ một dòng.
+- **Ảnh so của CI vẽ chữ có màu ở rìa (LCD)**: máy này làm được y hệt bằng `channel: "chromium"` và một tệp cấu hình font, nên biết trước ảnh nào sẽ đổi.
+
+## 25/12/2026: nhãn, giá trị và khoá của mọi ô nhập
+
+- **Một trang có đủ mọi loại ô nhập trong Field, đọc qua cây trợ năng**, tìm ra trong một lần chạy những lỗi mà 168 trang component không cho thấy: 60 loại ô, nhiều loại nhãn trỏ sai phần.
+- **In ra đúng những gì Form nhận.** Nhìn màn hình thì đúng, nhưng form nhận đơn vị tiền thay cho số tiền, năm trên lịch thay cho ngày, giờ mà mất ngày.
+- **Mọi ô Base UI trong một Field nhận chung một id.** Bấm nhãn là bấm lựa chọn đầu tiên. Để component ngoài cùng đánh dấu "mọi thứ bên trong là phần phụ" một lần, không bọc từng ô bằng tay.
+- **Khoá hoặc báo lỗi cả trang bằng một nút** là thấy ngay phần nào bị bỏ quên. Thử phần bị khoá bằng cả chuột: ô chỉ đọc prop `disabled` của mình thì vẫn chạy khi Field khoá.
+- **Hai lớp cùng mờ 50% thì chữ còn 25%.** Sửa một chỗ trong token (`opacity-50`), không sửa từng component. Figma mờ hai lần thì sửa cả Figma.
+- **`inert` trên cả khung làm nó biến mất với trình đọc màn hình.** Đặt ở phần bên trong, để nhóm và giá trị đọc được.
+- **`aria-label` có thể rơi vào một `div` không có vai trò**: không báo lỗi gì, cũng không ai nghe thấy. TypeScript bỏ qua thuộc tính có dấu gạch nối. Đọc cây trợ năng.
+- **Nhãn đặt lên nút thì thay mất chữ của nút.** Nút chọn ngày phải nối nhãn với ngày bằng `aria-labelledby`.
+- **`aria-label` mặc định âm thầm đè lên Label đang thấy.** Muốn có tên dự phòng thì để `placeholder` làm việc đó.
+- **Tên mà Base UI chỉ biết sau khi hydrate thì không được dùng để quyết định vẽ gì.** Quyết theo context.
+- **Kiểm id ngay khi trang vừa tải thì báo nhầm**: nhãn nối xong chậm hơn tới một giây. Đo lặp lại tới khi ổn.
+- **Ghép vài component thành một form thật** lộ thêm hai lỗi: lịch lệch mép với ô, mở bằng phím thì focus đứng ở nút lùi tháng và tooltip che mất nút mở.
+- **Đo cả trạng thái lỗi trong Figma.** Icon lỗi 20 px thay vì 16 nằm đó từ đầu, không test nào đo.
+- **So chỗ của từng phần trước và sau một thay đổi lớn, trên mọi trang**: tìm được bốn chỗ lệch ngoài ý muốn mà test không thấy.
+- **Thêm phần tử đầu tiên vào một cột flex là đổi đường chân chữ của cả control**: hàng canh theo chân chữ bị lệch 10 px.
+- **Test bấm phím ngay sau khi mở menu trượt một lần trong vài trăm lần.** Đo với nhiều độ trễ để biết lỗi ở component hay ở test, rồi chờ đúng trạng thái (focus đã vào menu), không thêm thời gian chờ.
+- **Sửa xong gốc thì tìm các chỗ né lỗi cũ** (`grep` câu "không bọc Field vì"): sáu block còn tự nối tay.
+- **Trước khi ghi giá trị mặc định vào docs thì đọc code.** Hai câu viết theo trí nhớ đều sai.
+- **Xem trang docs ở cỡ điện thoại.** Mẫu chữ ở trang Typography bị cắt còn "A…", khối mã dài chạy dưới nút chép.
+- **Tìm thử bằng đúng chữ người Việt sẽ gõ.** Trang Colors, Typography không ra với "màu", "phông chữ".
+- **Script khởi động lại server chỉ tắt server của chính nó.** Tắt theo tên làm mất cả server mà test khác đang dùng.
+
+## 25/12/2026: khung nổi trên màn nhỏ, bàn phím ảo
+
+- **Bàn phím ảo không làm đổi `100dvh`, `100vh` hay `position: fixed`**, chỉ thu `visualViewport`. Khung giữa màn vì vậy bị che nửa dưới. Đặt khung theo khoảng còn thấy.
+- **Khoảng còn thấy quá thấp thì cho cả hộp thoại cuộn**, không cố giữ đầu và chân đứng yên: phần giữa chỉ còn một khe.
+- **Chỉ đặt lại chỗ khi kích thước khoảng còn thấy đổi hoặc focus chuyển.** Bám theo mọi lần người dùng kéo màn thì khung giật.
+- **Test 320 px đã có từ lâu nhưng chưa từng mở khung nổi nào**: Date picker mất cả cột Chủ nhật mà mọi test vẫn xanh. Quét trang thì quét cả thứ phải bấm mới hiện.
+- **Quét khung nổi theo cả hai chiều**: màn hẹp (320) và màn thấp (điện thoại xoay ngang, cao 390). Màn thấp lộ ra nút Apply nằm dưới mép màn.
+- **Kích thước cứng che lỗi của khung bên ngoài.** `left: 50%` không kèm bề rộng thì khung chỉ được nửa màn; lịch cứng 280 px làm không ai thấy. Cho một phần co được thì đo lại mọi khung chứa nó.
+- **Chân đứng yên kéo theo hai lỗi mới**: che phần tử đang focus (cần `scroll-padding`) và che viền vẽ bằng `inset` của khung (vẽ viền lên trên nội dung).
+- **Chân đứng yên cũng phải biết nhường chỗ**: chân ba hàng cao 164 px trên màn 256 px (phóng to 400%) che gần hết lịch. Đặt ngưỡng theo chỗ còn lại cho nội dung, không theo tên thiết bị.
+- **Test vẫn xanh vì trình duyệt tự làm hộ**: `focus()` tự cuộn ô vào giữa, `overflow: hidden` vẫn cuộn được bằng lệnh. Đặt ô ở sát mép và hỏi: ngón tay có làm được không.
+- **Phá code mà test vẫn xanh cũng có nghĩa là đoạn code đó thừa.** Một class của Dialog bị xoá vì lý do này.
+- **Phép đo báo đỏ chưa phải là lỗi, cho tới khi xem ảnh.** Image upload bị báo nhầm vì tên tệp mẫu vốn dài hơn ô.
+- **Thuộc tính `data-…` mới có thể trùng với thứ component khác đang đọc qua `in-data-…`** (Combobox đã dùng `data-keyboard`). `grep` trước khi đặt tên.
+- **Bốn block quên chế độ giảm chuyển động vì mỗi tệp tự hỏi trình duyệt.** Một hàm dùng chung, kèm luật kiểm để không ai tự viết lại.
+- **Quét nhiều trang thì dùng bản production**: server phát triển giữ mọi trang đã dựng trong bộ nhớ rồi bị tắt giữa chừng.
+- **Đường cắt (`clip-path`) trong ảnh vector xuất từ Figma có thể không cắt gì**: so từng điểm ảnh rồi bỏ.
+
+## 25/12/2026: so từng trang trước và sau
+
+- **So vị trí mọi phần tử của mọi trang trước và sau một đợt sửa lớn, và giải thích từng chỗ lệch.** Lần này lộ hai lỗi mà không test nào báo: tên miền trong Sources bị cắt dù còn chỗ, công tắc trong Choice card nhỏ đi một cỡ.
+- **Chỗ lệch không giải thích được thường là lỗi có từ trước.** Công tắc nhỏ đi vì React bọc phần tử của Server Component trong vỏ "lazy" khi gói dữ liệu quá 3.200 byte: thêm vài dòng chữ ở đầu trang là phần tử khác bị bọc.
+- **Lỗi tuỳ kích thước thì ép kích thước về mức xấu nhất rồi so.** Hạ ngưỡng 3.200 xuống 0 trong một bản build thử ở thư mục riêng (thay tệp bằng bản mới, không sửa tại chỗ vì `node_modules` của pnpm dùng chung tệp), rồi so DOM của 617 trang.
+- **Hai phần chữ chung một hàng: đừng giới hạn cứng "tối đa một nửa".** Bên kia ngắn thì phần này vẫn bị cắt. Dùng `SHARE_ROW` cho cả hai.
+- **So trước sau thì so đủ mọi bề rộng mà test đang quét.** Em so block ở 1360 và 390, bỏ 768: đúng bề rộng đó có một block tràn ngang, tới CI mới lộ.
+- **Class gốc có tiền tố (`data-[…]:`, `in-…:`) thì `className` của nơi dùng không thay được**: tailwind-merge không gộp, độ ưu tiên lại cao hơn. Chọn class trần bằng JavaScript theo giá trị đã biết. Đổi class trần thành class có tiền tố là đổi API.
+- **Một luật cho cả trang (`overflow-wrap`) biến lỗi 1 px không ai thấy thành từ bị bẻ đôi.** Thêm luật kiểu này thì tắt bật nó trên mọi trang rồi so số dòng của từng đoạn chữ.
+- **Xem từng ảnh so thay đổi, kể cả khi đoán trước là đúng ý.** "100 / %" nằm trong 40 ảnh "chỉ khác nét chữ", không test nào báo.
+- **"Không còn animation nào chạy" chưa phải là đã đứng yên.** Ngăn kéo có một nhịp trước khi bắt đầu trượt (`data-starting-style`): máy CI chậm đo đúng nhịp đó. `settled()` nay chờ hết nhịp này và đòi hai lần đo liền nhau giống nhau.
+- **"networkidle" không có nghĩa là React đã gắn xong.** Phần nằm trong `Suspense` gắn sau cùng. Test so "trước và sau khi JavaScript chạy" đo lúc đó thì so HTML của máy chủ với chính nó, luôn xanh. Chờ tới khi mọi phần có `__reactFiber` rồi mới đo.
+- **Đếm chỗ phá thử từ dữ liệu, không cộng dồn các đợt.** Cộng dồn ra 164, đếm lại chỉ có 152 chỗ khác nhau.

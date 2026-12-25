@@ -60,14 +60,11 @@ export function FileUploadDemo({ type = "bar" }: { type?: "bar" | "fill" }) {
       })),
     ])
 
-  const id = React.useId()
   return (
     <Field className="max-w-128">
-      <FieldLabel id={`${id}-label`}>Attachments{type === "fill" ? " (fill)" : ""}</FieldLabel>
+      <FieldLabel>Attachments{type === "fill" ? " (fill)" : ""}</FieldLabel>
       <FileUploadDropzone
         multiple
-        aria-labelledby={`${id}-label ${id}-drop`}
-        id={`${id}-drop`}
         hint="PDF, PNG or MP4, up to 5 MB each"
         onFilesChange={add}
       />

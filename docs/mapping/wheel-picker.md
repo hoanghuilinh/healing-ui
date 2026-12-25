@@ -42,3 +42,7 @@ Claude tự duyệt theo A13. Trước đây cột nhảy từng hàng; dùng tr
 - Bấm, lăn chuột, phím: giá trị đổi ngay, hình trượt 180 ms. Giảm chuyển động (`prefers-reduced-motion`): không trượt, không trôi.
 - Bấm hoặc vuốt ở khoảng trống hai bên tính cho cột gần nhất. Trong Drawer, vuốt bánh xe không kéo theo cả ngăn.
 - Đứng yên thì hình giống hệt trước (so từng điểm ảnh, sáng và tối).
+
+## Trong Field (25/12/2026, Claude tự duyệt theo A13)
+
+- Nhóm cột mang nhãn, gợi ý của Field; từng cột giữ tên riêng (Hour, Minute). `name` đặt trên từng `WheelPickerColumn`, vì nghĩa của các cột (giờ, phút, năm) do nơi dùng quyết.

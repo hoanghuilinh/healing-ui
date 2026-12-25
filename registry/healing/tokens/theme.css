@@ -550,3 +550,31 @@
   --color-bg-overlay-control-light-hover: var(--color-bg-overlay-control-light);
   --color-bg-overlay-control-light-pressed: var(--color-bg-overlay-control-light);
 }
+
+/* Vùng cuộn có thanh cuộn tự vẽ: chừa rãnh khi nội dung dài hơn khung. Dùng: scroll-gutter [--scroll-gutter-y:--spacing(3)]. */
+@keyframes scroll-gutter-x {
+  from, to {
+    padding-bottom: var(--scroll-gutter-x, 0px);
+  }
+}
+@keyframes scroll-gutter-y {
+  from, to {
+    padding-inline-end: var(--scroll-gutter-y, 0px);
+  }
+}
+@utility scroll-gutter {
+  @supports (animation-timeline: scroll()) {
+    animation: scroll-gutter-x 1ms linear both, scroll-gutter-y 1ms linear both;
+    animation-timeline: scroll(self x), scroll(self y);
+  }
+}
+
+/* Phần bị khoá nằm trong khung bị khoá đã mờ: không mờ thêm lần nữa. */
+@utility opacity-50 {
+  &:is(:disabled, [data-disabled], [aria-disabled="true"], :has(> :disabled)) {
+    opacity: var(--dim, 50%);
+    & > * {
+      --dim: 100%;
+    }
+  }
+}

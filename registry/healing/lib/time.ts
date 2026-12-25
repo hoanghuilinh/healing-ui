@@ -2,14 +2,29 @@ import * as React from "react"
 
 // Giờ trong ngày, dùng chung cho Time picker và Date input: đọc chữ người dùng gõ, viết ra kiểu 12 giờ hoặc 24 giờ.
 // Giá trị lưu luôn là chuỗi "HH:mm" 24 giờ như input type=time: gửi máy chủ, so sánh bằng < và > đều được.
+// Ngày gửi theo form cũng ở đây: Calendar, Date input, Date picker viết cùng một kiểu.
 
 export type TimeFormat = "12h" | "24h"
 type PeriodLabels = { am: string; pm: string }
 type Clock = { h: number; min: number }
 
-const pad = (n: number) => String(n).padStart(2, "0")
+const pad = (n: number, size = 2) => String(n).padStart(size, "0")
 
 export const toTime = (h: number, min: number) => `${pad(h)}:${pad(min)}`
+
+/** Ngày gửi theo form: "2026-10-08", kèm giờ thì "2026-10-08T10:30", như input type=date và datetime-local; chưa có thì rỗng. */
+export function isoDateText(d?: Date, withTime = false) {
+  if (!d) return ""
+  const day = `${pad(d.getFullYear(), 4)}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`
+  return withTime ? `${day}T${toTime(d.getHours(), d.getMinutes())}` : day
+}
+
+/** Khoảng ngày gửi theo form, viết như ISO 8601: "2026-10-08/2026-10-12"; mới có một đầu thì đầu kia để trống. */
+export function isoRangeText(range?: { from?: Date; to?: Date }) {
+  return range?.from || range?.to
+    ? `${isoDateText(range.from)}/${isoDateText(range.to)}`
+    : ""
+}
 
 /** "HH:mm" (có giây thì bỏ qua) thành giờ, phút; sai thì null. */
 export function parseTime(value: string | null | undefined): Clock | null {

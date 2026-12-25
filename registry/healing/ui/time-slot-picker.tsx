@@ -2,15 +2,18 @@
 
 import * as React from "react"
 
+import { FieldOwner, firstStop } from "@/registry/healing/lib/field-scope"
 import { useLabels, useLocale } from "@/registry/healing/lib/labels"
+import { isoDateText } from "@/registry/healing/lib/time"
 import { cn } from "@/registry/healing/lib/utils"
 import { TimeSlot, TimeSlotGroup } from "@/registry/healing/ui/time-slot"
 
 // Figma Time slot picker 19064:1979 (breakpoint desktop, mobile), dùng Time slot 19059:58, .Time slot group 19061:1446
 // và .Calendar column header. Bảng ánh xạ: docs/mapping/time-slot-picker.md.
-// Desktop (từ 1024): mỗi ngày một cột (.Time slot group type=column) rộng đều, khe 12.
+// Desktop (màn từ 1024 và khung từ 640): mỗi ngày một cột (.Time slot group type=column) rộng đều, khe 12.
 // Mobile: dải 7 ngày của tuần (chấm brand = còn giờ trống), dưới là các buổi Morning, Afternoon, Evening (type=wrap).
-// Một lựa chọn trên cả picker: mỗi nhóm là radiogroup riêng, value của nhóm khác để trống.
+// Hai bố cục đều có trong HTML, CSS ẩn bố cục không dùng: trang vẽ đúng ngay từ máy chủ, không nhảy khi JavaScript chạy xong.
+// Một lựa chọn trên cả picker: mỗi nhóm là radiogroup riêng, value của nhóm khác để trống. Với Field, cả picker là một ô.
 
 type TimeSlotPickerSlot = {
   start: Date
@@ -36,7 +39,16 @@ type TimeSlotPickerProps = {
   weekStartsOn?: 0 | 1
   /** Kích thước ô: xs 32 (mặc định, như Figma) · 2xs 28. */
   size?: "2xs" | "xs"
+  disabled?: boolean
+  /** Tên khi gửi form: "2026-10-09T09:30". Trong Field có name thì không cần. */
+  name?: string
+  /** Bắt buộc chọn giờ. Dùng trong Field: chưa chọn thì Form báo lỗi và đưa focus tới giờ đầu tiên còn trống. */
+  required?: boolean
   className?: string
+  /** Tên của cả picker. Trong Field thì lấy nhãn của Field. */
+  "aria-label"?: string
+  "aria-labelledby"?: string
+  "aria-describedby"?: string
 }
 
 const startOfDay = (d: Date) =>
@@ -61,18 +73,6 @@ const PERIODS = [
   { name: "evening", from: 17, to: 24 },
 ] as const
 
-function useWide() {
-  return React.useSyncExternalStore(
-    (cb) => {
-      const mq = window.matchMedia("(min-width: 1024px)")
-      mq.addEventListener("change", cb)
-      return () => mq.removeEventListener("change", cb)
-    },
-    () => window.matchMedia("(min-width: 1024px)").matches,
-    () => true
-  )
-}
-
 function TimeSlotPickerRoot({
   slots,
   value: valueProp,
@@ -86,11 +86,14 @@ function TimeSlotPickerRoot({
   locale: localeProp,
   weekStartsOn = 1,
   size = "xs",
+  disabled: disabledProp,
+  name,
+  required,
   className,
+  ...aria
 }: TimeSlotPickerProps) {
   const labels = useLabels("time-slot-picker", LABELS)
   const locale = useLocale(localeProp)
-  const wide = useWide()
   const today = React.useMemo(
     () => startOfDay(todayProp ?? new Date()),
     [todayProp]
@@ -156,6 +159,7 @@ function TimeSlotPickerRoot({
       <TimeSlotGroup
         key={key}
         size={size}
+        disabled={disabledProp}
         value={selected ? slotKey(selected.start) : null}
         onValueChange={(v) => {
           const d = findSlot(String(v))
@@ -188,46 +192,37 @@ function TimeSlotPickerRoot({
     </span>
   )
 
-  if (wide) {
-    const shown = days.slice(0, columns)
-    return (
-      <div
-        data-slot="time-slot-picker"
-        className={cn("grid gap-xl", className)}
-        style={{
-          gridTemplateColumns: `repeat(${Math.max(shown.length, 1)}, minmax(0, 1fr))`,
-        }}
-      >
-        {shown.map((d) =>
-          group(dayKey(d), byDay.get(dayKey(d))!, {
-            type: "column",
-            label: (
-              <span className="flex h-10 items-center justify-center gap-xs p-md shadow-[inset_0_-1px_0_var(--color-border-secondary)] forced-colors:border-b">
-                <span
-                  aria-hidden
-                  className="text-xs font-medium text-quaternary"
-                >
-                  {fmt.weekday.format(d)}
-                </span>
-                <span aria-hidden>{dateBadge(d)}</span>
-                <span className="sr-only">{fmt.full.format(d)}</span>
+  const shown = days.slice(0, columns)
+  const byColumn = (
+    <div
+      className="grid gap-xl max-desktop:hidden @max-[640px]/time-slots:hidden"
+      style={{
+        gridTemplateColumns: `repeat(${Math.max(shown.length, 1)}, minmax(0, 1fr))`,
+      }}
+    >
+      {shown.map((d) =>
+        group(dayKey(d), byDay.get(dayKey(d))!, {
+          type: "column",
+          label: (
+            <span className="flex h-10 items-center justify-center gap-xs p-md shadow-[inset_0_-1px_0_var(--color-border-secondary)] forced-colors:border-b">
+              <span aria-hidden className="text-xs font-medium text-quaternary">
+                {fmt.weekday.format(d)}
               </span>
-            ),
-          })
-        )}
-      </div>
-    )
-  }
+              <span aria-hidden>{dateBadge(d)}</span>
+              <span className="sr-only">{fmt.full.format(d)}</span>
+            </span>
+          ),
+        })
+      )}
+    </div>
+  )
 
   // Mobile: dải tuần chứa ngày đang xem.
   const weekStart = addDays(day, -((day.getDay() - weekStartsOn + 7) % 7))
   const week = Array.from({ length: 7 }, (_, i) => addDays(weekStart, i))
   const dayList = byDay.get(dayKey(day)) ?? []
-  return (
-    <div
-      data-slot="time-slot-picker"
-      className={cn("flex flex-col gap-2xl", className)}
-    >
+  const byWeek = (disabled: boolean) => (
+    <div className="flex flex-col gap-2xl desktop:@[640px]/time-slots:hidden">
       <div className="grid grid-cols-7">
         {week.map((d, i) => {
           const open = (byDay.get(dayKey(d)) ?? []).some((s) => !s.disabled)
@@ -236,6 +231,7 @@ function TimeSlotPickerRoot({
             <button
               key={dayKey(d)}
               type="button"
+              disabled={disabled}
               aria-pressed={selected}
               aria-current={
                 d.getTime() === today.getTime() ? "date" : undefined
@@ -244,6 +240,7 @@ function TimeSlotPickerRoot({
               className={cn(
                 "flex min-w-0 cursor-pointer flex-col items-center gap-sm p-md outline-none",
                 "shadow-[inset_0_-1px_0_var(--color-border-secondary)] forced-colors:border-b hover:bg-primary-hover focus-visible:shadow-focus-ring",
+                "disabled:cursor-not-allowed disabled:opacity-50 disabled:hover-off",
                 i < 6 && "border-r border-secondary"
               )}
             >
@@ -280,6 +277,40 @@ function TimeSlotPickerRoot({
         <p className="text-sm text-tertiary">{labels.empty}</p>
       )}
     </div>
+  )
+
+  return (
+    <FieldOwner
+      group
+      {...aria}
+      name={name}
+      value={isoDateText(value ?? undefined, true)}
+      required={required}
+      disabled={disabledProp}
+      focus={(box) =>
+        firstStop(box, "[role=radio][aria-checked=true]") ??
+        firstStop(box, "[role=radio]") ??
+        firstStop(box)
+      }
+    >
+      {({ disabled, attrs, input, frame }) => (
+        <div
+          data-slot="time-slot-picker"
+          role={
+            attrs["aria-label"] || attrs["aria-labelledby"]
+              ? "group"
+              : undefined
+          }
+          className={cn("@container/time-slots w-full", className)}
+          {...attrs}
+          {...frame}
+        >
+          {byColumn}
+          {byWeek(disabled)}
+          {input}
+        </div>
+      )}
+    </FieldOwner>
   )
 }
 

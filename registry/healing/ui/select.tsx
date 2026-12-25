@@ -5,6 +5,8 @@ import { Select as SelectPrimitive } from "@base-ui/react/select"
 import { CheckIcon, ChevronDownIcon, CircleWarningIcon } from "@healing-icons/react"
 import { cva } from "class-variance-authority"
 
+import { FieldSide } from "@/registry/healing/lib/field-scope"
+import { InlineText, ONE_LINE, splitLeading } from "@/registry/healing/lib/inline-text"
 import { cn } from "@/registry/healing/lib/utils"
 
 // Select theo Figma Select 3281:377673 và .Select menu item 3281:380429 (docs/mapping/select.md).
@@ -26,7 +28,10 @@ function Select<Value, Multiple extends boolean | undefined = false>({
 }: SelectProps<Value, Multiple>) {
   return (
     <SelectSizeContext.Provider value={size}>
-      <SelectPrimitive.Root {...props} />
+      {/* Trong InputGroupAddon (đơn vị cạnh số tiền): giữ tên, giá trị riêng, không lấy của ô nhập. */}
+      <FieldSide auto="entry">
+        <SelectPrimitive.Root {...props} />
+      </FieldSide>
     </SelectSizeContext.Provider>
   )
 }
@@ -159,7 +164,8 @@ function SelectTrigger({ className, children, variant = "default", ...props }: S
  * Giá trị đã chọn; chưa chọn thì hiện placeholder (text-placeholder). Truyền `items` ở Select để hiện nhãn thay cho value;
  * hoặc children là hàm (value) => nội dung, ví dụ icon trước nhãn.
  */
-function SelectValue({ className, ...props }: SelectPrimitive.Value.Props) {
+function SelectValue({ className, children, ...props }: SelectPrimitive.Value.Props) {
+  const oneLine = (content: React.ReactNode) => <InlineText className={ONE_LINE}>{content}</InlineText>
   return (
     <SelectPrimitive.Value
       data-slot="select-value"
@@ -169,7 +175,9 @@ function SelectValue({ className, ...props }: SelectPrimitive.Value.Props) {
         className
       )}
       {...props}
-    />
+    >
+      {typeof children === "function" ? (value) => oneLine(children(value)) : children != null ? oneLine(children) : children}
+    </SelectPrimitive.Value>
   )
 }
 
@@ -247,6 +255,7 @@ type SelectItemProps = SelectPrimitive.Item.Props & {
  */
 function SelectItem({ className, children, description, ...props }: SelectItemProps) {
   const size = React.useContext(SelectSizeContext)
+  const { leading, text } = splitLeading(children)
   return (
     <SelectPrimitive.Item
       data-slot="select-item"
@@ -263,12 +272,14 @@ function SelectItem({ className, children, description, ...props }: SelectItemPr
       )}
       {...props}
     >
-      <span className="flex min-w-0 flex-1 items-center gap-md">
-        <SelectPrimitive.ItemText data-slot="select-item-text" className="flex min-w-0 items-center gap-md truncate">
-          {children}
+      {leading}
+      {/* Nhãn dài xuống dòng (cắt bằng dấu ba chấm thì hai lựa chọn giống nhau ở đầu câu không phân biệt được); chữ phụ không vừa cùng hàng thì xuống dưới nhãn. */}
+      <span className="flex min-w-0 flex-1 flex-wrap items-center gap-x-md">
+        <SelectPrimitive.ItemText data-slot="select-item-text" className="flex max-w-full min-w-0 items-center gap-md">
+          <InlineText>{text}</InlineText>
         </SelectPrimitive.ItemText>
         {description != null ? (
-          <span data-slot="select-item-description" className="truncate text-tertiary">
+          <span data-slot="select-item-description" className="max-w-full min-w-0 text-tertiary">
             {description}
           </span>
         ) : null}

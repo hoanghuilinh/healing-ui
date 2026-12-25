@@ -3,6 +3,7 @@
 import * as React from "react"
 import { Toggle as TogglePrimitive } from "@base-ui/react/toggle"
 
+import { ONE_LINE } from "@/registry/healing/lib/inline-text"
 import { cn } from "@/registry/healing/lib/utils"
 import { buttonVariants } from "@/registry/healing/ui/button-variants"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/registry/healing/ui/tooltip"
@@ -90,7 +91,7 @@ function Toggle(props: ToggleProps) {
       className={cn(
         buttonVariants({ size, hierarchy: "tertiary" }),
         PRESSED,
-        iconOnly && SQUARE[size],
+        iconOnly ? SQUARE[size] : "max-w-full",
         className
       )}
       {...rest}
@@ -106,7 +107,7 @@ function Toggle(props: ToggleProps) {
               {iconLeading}
             </span>
           ) : null}
-          <span className="px-xxs">{children}</span>
+          <span className={cn(ONE_LINE, "px-xxs")}>{children}</span>
           {iconTrailing ? (
             <span data-slot="toggle-icon" className="inline-flex" aria-hidden="true">
               {iconTrailing}

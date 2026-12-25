@@ -10,7 +10,7 @@ import spec from "../../../../scripts/review/color-input.json"
 // Figma có nhãn (showLabel) trong set: code dùng Field + FieldLabel, rộng 320.
 export default function ColorInputReview() {
   return (
-    <main className="flex flex-col items-start gap-xl p-xl">
+    <div className="flex flex-col items-start gap-xl p-xl">
       {spec.rows.map((r) => {
         const v = r.variants[0]
         const invalid = v.invalid === "true"
@@ -30,6 +30,6 @@ export default function ColorInputReview() {
           </div>
         )
       })}
-    </main>
+    </div>
   )
 }

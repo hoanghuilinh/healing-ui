@@ -91,7 +91,7 @@ export default function ComboboxReview() {
     return () => window.clearTimeout(t)
   }, [])
   return (
-    <main className="flex flex-col items-start gap-xl p-xl pb-[480px]">
+    <div className="flex flex-col items-start gap-xl p-xl pb-[480px]">
       {spec.rows.map((r) => (
         <div
           key={r.id}
@@ -103,6 +103,6 @@ export default function ComboboxReview() {
           {r.variants.map((v, i) => (v.multiple === "true" ? <Multiple key={i} v={v} /> : <Single key={i} v={v} />))}
         </div>
       ))}
-    </main>
+    </div>
   )
 }

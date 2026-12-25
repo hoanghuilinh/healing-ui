@@ -48,7 +48,7 @@ const utility = (name: string, lines: string[]) =>
   `@utility ${name} {\n  @media (forced-colors: active) {\n${indent(lines, 4)}\n  }\n}\n`
 
 /** Mọi cách một phần tử tự báo là đang bị khoá. */
-const DISABLED = ':disabled, [data-disabled], [aria-disabled="true"]'
+export const DISABLED = ':disabled, [data-disabled], [aria-disabled="true"]'
 
 const OUTLINE = [
   "outline: var(--forced-width) solid var(--forced-color) !important;",

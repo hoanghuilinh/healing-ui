@@ -27,7 +27,8 @@ const GROUP_PROPS = [
   ["orientation", "horizontal · vertical: hướng xếp và phím mũi tên", "horizontal"],
   ["loopFocus", "boolean: mũi tên ở nút cuối quay về nút đầu", "true"],
   ["disabled", "boolean: khoá cả nhóm", "false"],
-  ["aria-label", "tên nhóm, ví dụ \"Căn lề\" (cần có)", "không có"],
+  ["name, required", "trong form: gửi các giá trị đang bật, cách nhau dấu phẩy; cần bật ít nhất một nút", "không có"],
+  ["aria-label", "tên nhóm, ví dụ \"Căn lề\"; cần có khi không nằm trong Field", "không có"],
 ] as const
 
 const ITEM_PROPS = [
@@ -72,7 +73,7 @@ export default function ToggleGroupPage() {
       composition={COMPOSITION}
       accessibility={
         <>
-          <li>Base UI ToggleGroup: role=&quot;group&quot;, mỗi nút là button với aria-pressed (cả single lẫn multiple). Đặt aria-label cho nhóm.</li>
+          <li>Base UI ToggleGroup: role=&quot;group&quot;, mỗi nút là button với aria-pressed (cả single lẫn multiple). Tên nhóm từ nhãn của Field hoặc aria-label.</li>
           <li>Bàn phím: Tab vào nhóm một lần (nút đang bật hoặc nút đầu), mũi tên trái phải (vertical: lên xuống) di chuyển, Space hoặc Enter bật, tắt.</li>
           <li>Single: bấm nút đang bật thì tắt luôn (nhóm có thể không còn nút nào bật). Cần luôn có một lựa chọn thì dùng Segmented control hoặc Radio group.</li>
           <li>Nút chỉ có icon cần accessibleLabel; tooltip hiện tên đó.</li>

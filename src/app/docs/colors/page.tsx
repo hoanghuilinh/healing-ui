@@ -3,6 +3,7 @@ import type { Metadata } from "next"
 import { BookmarkIcon } from "@healing-icons/react"
 import Link from "next/link"
 
+import { Section } from "@/components/DocSection"
 import { ThemeScope } from "@/components/ThemeScope"
 import colorTokens from "@/lib/generated/color-tokens.json"
 import contrast from "@/lib/generated/contrast.json"
@@ -19,16 +20,6 @@ for (const c of contrast) {
   const prev = worstByFg.get(c.fg)
   if (!prev || c.worst / c.min < prev.worst / prev.min) worstByFg.set(c.fg, c)
 }
-
-const MAIN_GROUPS = [
-  "Text",
-  "Foreground",
-  "Border",
-  "Background",
-  "Focus ring",
-  "Chart",
-  "Alpha",
-]
 
 // Màu trong suốt (hex 8 số) đặt trên ô ca rô để thấy độ trong, như bảng màu của Figma.
 const CHECKER =
@@ -68,21 +59,19 @@ function Swatch({ token }: { token: ColorToken }) {
   )
 }
 
-function Group({ title, tokens }: { title: string; tokens: ColorToken[] }) {
+/** title là tên nhóm trong Figma; "Utility" gồm mọi nhóm Utility Red, Utility Blue… */
+function Group({ id, title }: { id: string; title: string }) {
+  const tokens = colorTokens.filter(
+    (t) => t.group === title || t.group.startsWith(`${title} `)
+  )
   return (
-    <section className="flex flex-col gap-xl" aria-labelledby={`g-${title}`}>
-      <h2 id={`g-${title}`} className="text-lg font-semibold">
-        {title}{" "}
-        <span className="text-sm font-normal text-tertiary">
-          ({tokens.length})
-        </span>
-      </h2>
+    <Section id={id} title={title} count={tokens.length}>
       <ul className="grid grid-cols-1 gap-xl tablet:grid-cols-2 desktop:grid-cols-3">
         {tokens.map((t) => (
           <Swatch key={t.name} token={t} />
         ))}
       </ul>
-    </section>
+    </Section>
   )
 }
 
@@ -224,33 +213,34 @@ function UseTable({
 
 function OnPhoto() {
   return (
-    <section className="flex flex-col gap-xl" aria-labelledby="on-photo">
-      <h2 id="on-photo" className="text-lg font-semibold">
-        Màu trên ảnh, video
-      </h2>
-      <p className="max-w-(--paragraph-max-width) text-sm text-tertiary">
-        Ảnh không đổi theo giao diện, nên màu đặt trên ảnh cũng không đổi: dùng
-        nhóm overlay. Hai nhóm alpha-white, alpha-black đảo màu ở giao diện tối,
-        chỉ dùng trên nền của hệ thống. Ba gradient cho ảnh xem ở{" "}
-        <Link
-          href="/docs/gradients"
-          className="text-brand-secondary underline underline-offset-2"
-        >
-          trang Gradients
-        </Link>
-        .
-      </p>
+    <Section
+      id="on-photo"
+      title="Màu trên ảnh, video"
+      note={
+        <>
+          Ảnh không đổi theo giao diện, nên màu đặt trên ảnh cũng không đổi:
+          dùng nhóm overlay. Hai nhóm alpha-white, alpha-black đảo màu ở giao
+          diện tối, chỉ dùng trên nền của hệ thống. Ba gradient cho ảnh xem ở{" "}
+          <Link
+            href="/docs/gradients#overlay"
+            className="text-brand-secondary underline underline-offset-2"
+          >
+            trang Gradients
+          </Link>
+          .
+        </>
+      }
+    >
       <div className="flex flex-col gap-xl tablet:flex-row">
         <PhotoCard theme="light" />
         <PhotoCard theme="dark" />
       </div>
       <UseTable caption="Chọn màu trên ảnh, video" rows={ON_PHOTO} />
-    </section>
+    </Section>
   )
 }
 
 export default function ColorsPage() {
-  const utility = colorTokens.filter((t) => t.group.startsWith("Utility "))
   return (
     <div className="flex flex-col gap-6xl py-7xl">
       <header className="flex flex-col gap-md">
@@ -264,42 +254,34 @@ export default function ColorsPage() {
         </p>
       </header>
 
-      <section className="flex flex-col gap-xl" aria-labelledby="nest">
-        <h2 id="nest" className="text-lg font-semibold">
-          Đổi chủ đề trên một khung con
-        </h2>
-        <p className="max-w-(--paragraph-max-width) text-sm text-tertiary">
-          Giống đặt mode trên frame trong Figma: thuộc tính data-brand,
-          data-neutral, data-theme áp dụng cho mọi thứ bên trong, lồng nhiều cấp
-          vẫn đúng.
-        </p>
+      <Section
+        id="nested"
+        title="Đổi chủ đề trên một khung con"
+        note="Giống đặt mode trên frame trong Figma: thuộc tính data-brand, data-neutral, data-theme áp dụng cho mọi thứ bên trong, lồng nhiều cấp vẫn đúng."
+      >
         <NestedDemo />
-      </section>
+      </Section>
 
-      <section className="flex flex-col gap-xl" aria-labelledby="hover">
-        <h2 id="hover" className="text-lg font-semibold">
-          Màu khi trỏ chuột
-        </h2>
-        <p className="max-w-(--paragraph-max-width) text-sm text-tertiary">
-          Trỏ chuột chỉ đổi màu ở thứ bấm được. Class hover-off đi kèm bộ token,
-          giữ màu lúc thường cho viền ô, icon phụ và nền của ô đánh dấu, công
-          tắc.
-        </p>
+      <Section
+        id="hover"
+        title="Màu khi trỏ chuột"
+        note="Trỏ chuột chỉ đổi màu ở thứ bấm được. Class hover-off đi kèm bộ token, giữ màu lúc thường cho viền ô, icon phụ và nền của ô đánh dấu, công tắc."
+      >
         <UseTable caption="Chọn màu khi trỏ chuột" rows={HOVER} />
-      </section>
+      </Section>
 
       <OnPhoto />
 
       <ThemeScope>
         <div className="flex flex-col gap-6xl">
-          {MAIN_GROUPS.map((g) => (
-            <Group
-              key={g}
-              title={g}
-              tokens={colorTokens.filter((t) => t.group === g)}
-            />
-          ))}
-          <Group title="Utility" tokens={utility} />
+          <Group id="text" title="Text" />
+          <Group id="foreground" title="Foreground" />
+          <Group id="border" title="Border" />
+          <Group id="background" title="Background" />
+          <Group id="focus-ring" title="Focus ring" />
+          <Group id="chart" title="Chart" />
+          <Group id="alpha" title="Alpha" />
+          <Group id="utility" title="Utility" />
         </div>
       </ThemeScope>
     </div>

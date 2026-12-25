@@ -15,7 +15,7 @@ import spec from "../../../../scripts/review/table.json"
 // Mỗi biến thể là một bảng một hàng không khung (framed=false) rộng bằng ô Figma: text 320, number 120.
 export default function TableReview() {
   return (
-    <main className="flex flex-col items-start gap-xl p-xl">
+    <div className="flex flex-col items-start gap-xl p-xl">
       {spec.rows.map((r) => (
         <div
           key={r.id}
@@ -59,6 +59,6 @@ export default function TableReview() {
           ))}
         </div>
       ))}
-    </main>
+    </div>
   )
 }

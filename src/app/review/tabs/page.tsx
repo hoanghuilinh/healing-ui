@@ -8,7 +8,7 @@ const LABELS = ["Overview", "Activity", "Settings", "Billing"]
 
 export default function TabsReview() {
   return (
-    <main className="flex flex-col items-start gap-xl p-xl">
+    <div className="flex flex-col items-start gap-xl p-xl">
       {spec.rows.map((r) => (
         <div key={r.id} id={r.id} data-review-row className="inline-flex w-fit items-start gap-md bg-primary p-xl">
           {r.variants.map((v, i) => (
@@ -29,6 +29,22 @@ export default function TabsReview() {
           ))}
         </div>
       ))}
-    </main>
+      {/* Figma showScrollButtons: hàng tab dài hơn khung 420. */}
+      <div id="scroll" className="flex flex-col gap-3xl bg-primary p-xl">
+        {(["pill-brand", "line", "line-filled-brand", "track", "track-compact"] as const).map((type) =>
+          (["sm", "md", "lg"] as const).map((size) => (
+            <Tabs key={type + size} defaultValue="Overview" className="w-[420px]">
+              <TabsList type={type} size={size} scrollButtons aria-label={`Scroll ${type} ${size}`}>
+                {[...LABELS, "Members", "Integrations", "Notifications"].map((l) => (
+                  <TabsTrigger key={l} value={l}>
+                    {l}
+                  </TabsTrigger>
+                ))}
+              </TabsList>
+            </Tabs>
+          ))
+        )}
+      </div>
+    </div>
   )
 }

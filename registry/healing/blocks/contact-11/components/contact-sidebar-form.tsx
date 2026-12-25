@@ -17,7 +17,6 @@ import {
   InputGroupAddon,
   InputGroupInput,
 } from "@/registry/healing/ui/input-group"
-import { Label } from "@/registry/healing/ui/label"
 import { Link } from "@/registry/healing/ui/link"
 import {
   Select,
@@ -265,9 +264,8 @@ export function ContactSidebarForm({
                   required
                 />
               </Field>
-              {/* Không bọc Field: Field gắn cùng id cho mọi ô bên trong (Select và ô số), nên dùng Label htmlFor như contact-02. */}
-              <div className="flex flex-col gap-sm">
-                <Label htmlFor={`${id}-phone`}>Phone number</Label>
+              <Field>
+                <FieldLabel htmlFor={`${id}-phone`}>Phone number</FieldLabel>
                 <InputGroup size="lg">
                   <InputGroupAddon>
                     <Select
@@ -300,7 +298,7 @@ export function ContactSidebarForm({
                     placeholder={`${code} (555) 000-0000`}
                   />
                 </InputGroup>
-              </div>
+              </Field>
               <Field>
                 <FieldLabel htmlFor={`${id}-message`} required>
                   Message

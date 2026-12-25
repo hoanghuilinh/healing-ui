@@ -1,42 +1,15 @@
-import { expect, test, type Page } from "@playwright/test"
+import { expect, test } from "@playwright/test"
 
+import { brokenWords, cutControls, cutText } from "./cut-text"
+import { eachPopup, POPUP_PAGES } from "./open-popups"
 import { PAGES } from "./pages"
 
 // WCAG 1.4.10 Reflow: không trang nào phải cuộn ngang, từ điện thoại 320 px (cũng là màn 1280 phóng to 400%) tới 1280 px.
 // Phần tử tự cuộn trong khung của nó (bảng, khối code, hàng tab) thì được. 1024 là mốc hay vỡ nhất: bố cục desktop của
 // Figma vẽ ở 1440, bề rộng cột chép nguyên sang sẽ tràn. Mỗi trang mở một lần rồi đổi bề ngang.
 // Section có overflow-hidden thì trang không cuộn nhưng chữ bị cắt mất: kiểm thêm chữ nào lòi khỏi khung cắt.
+// Từ 375 px thì không từ nào bị bẻ đôi; ở 320 px bẻ địa chỉ email, tên tệp dài là đúng ý.
 const WIDTHS = [320, 375, 768, 1024, 1280]
-
-/** Số px trang tràn ngang và các chữ bị khung overflow-hidden cắt (chữ có dấu ba chấm, chữ trang trí không tính). */
-async function measure(page: Page) {
-  return page.evaluate(async () => {
-    // Hai khung hình: đủ để ResizeObserver, matchMedia chạy xong.
-    await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))
-    const cut: string[] = []
-    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT)
-    while (walker.nextNode()) {
-      const node = walker.currentNode as Text
-      const el = node.parentElement
-      if (!node.data.trim() || !el || el.closest("script, style, svg, pre, [inert], [aria-hidden=true], [hidden]")) continue
-      const range = document.createRange()
-      range.selectNodeContents(node)
-      const text = range.getBoundingClientRect()
-      if (text.width < 1 || !el.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true })) continue
-      for (let box: HTMLElement | null = el; box && box !== document.body; box = box.parentElement) {
-        const style = getComputedStyle(box)
-        if (style.overflowX === "visible") continue
-        const frame = box.getBoundingClientRect()
-        // Cuộn được, có dấu ba chấm, hoặc sr-only (1 px): chữ vẫn đọc được hoặc cố ý.
-        if (/auto|scroll/.test(style.overflowX) || style.textOverflow === "ellipsis" || frame.width <= 2 || frame.height <= 2) break
-        const out = Math.max(text.right - frame.right, frame.left - text.left)
-        if (out > 2) cut.push(`"${node.data.trim().slice(0, 40)}" bị cắt ${Math.round(out)} px`)
-        if (out > 2) break
-      }
-    }
-    return { extra: document.documentElement.scrollWidth - document.documentElement.clientWidth, cut }
-  })
-}
 
 for (const path of PAGES) {
   test(`không cuộn ngang, không cắt chữ: ${path}`, async ({ page }) => {
@@ -48,10 +21,28 @@ for (const path of PAGES) {
     const errors: string[] = []
     for (const width of WIDTHS) {
       await page.setViewportSize({ width, height: 900 })
-      const { extra, cut } = await measure(page)
+      const cut = await cutText(page)
+      const extra = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
       if (extra > 0) errors.push(`${width} px: tràn ${extra} px`)
       errors.push(...cut.map((c) => `${width} px: ${c}`))
+      if (width > 320) errors.push(...(await brokenWords(page)).map((w) => `${width} px: ${w}`))
     }
     expect(errors).toEqual([])
+  })
+}
+
+// Khung nổi không làm trang cuộn ngang, nên phần lòi ra ngoài hoặc bị khung cắt thì ngón tay không với tới được.
+// Màn hẹp thì Event calendar và Pagination đổi sang bản gọn, không còn menu nào để mở.
+for (const name of POPUP_PAGES.filter((name) => !["event-calendar", "pagination"].includes(name))) {
+  test(`khung nổi nằm trọn trong màn 320 px: ${name}`, async ({ page }) => {
+    test.slow()
+    await page.emulateMedia({ reducedMotion: "reduce" })
+    await page.setViewportSize({ width: 320, height: 900 })
+    await eachPopup(page, name, async (popup, label) => {
+      const box = (await popup.boundingBox())!
+      expect(box.x, label).toBeGreaterThanOrEqual(0)
+      expect(box.x + box.width, label).toBeLessThanOrEqual(320)
+      expect([...(await cutText(page, "[data-scan]")), ...(await cutControls(popup))], label).toEqual([])
+    })
   })
 }

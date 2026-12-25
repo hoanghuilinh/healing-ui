@@ -13,7 +13,7 @@ const STATE: Record<string, string> = { hover: "bg-primary-hover", focused: "sha
 
 export default function ReactionPickerReview() {
   return (
-    <main className="flex flex-col items-start gap-xl p-xl">
+    <div className="flex flex-col items-start gap-xl p-xl">
       {spec.rows.map((r) => (
         <div key={r.id} id={r.id} data-review-row className="inline-flex w-fit items-start gap-md bg-primary p-xl">
           {r.id === "picker" ? (
@@ -40,6 +40,6 @@ export default function ReactionPickerReview() {
           )}
         </div>
       ))}
-    </main>
+    </div>
   )
 }

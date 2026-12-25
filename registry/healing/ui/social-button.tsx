@@ -3,6 +3,7 @@
 import * as React from "react"
 
 import { useLabels } from "@/registry/healing/lib/labels"
+import { ONE_LINE } from "@/registry/healing/lib/inline-text"
 import { cn } from "@/registry/healing/lib/utils"
 import { ButtonRoot, type ButtonRootProps } from "@/registry/healing/ui/button-root"
 import { RIM, RIM_GRADIENT } from "@/registry/healing/ui/button-variants"
@@ -26,8 +27,8 @@ const BASE = cn(
   RIM
 )
 const SIZE: Record<SocialButtonSize, { text: string; icon: string; logo: string }> = {
-  md: { text: "h-10 gap-md px-xl", icon: "size-10", logo: "size-4" },
-  lg: { text: "h-11 gap-lg px-2xl text-md", icon: "size-11", logo: "size-5" },
+  md: { text: "h-10 max-w-full gap-md px-xl", icon: "size-10", logo: "size-4" },
+  lg: { text: "h-11 max-w-full gap-lg px-2xl text-md", icon: "size-11", logo: "size-5" },
 }
 // Nút trắng (theme color, gray; brand của Google, GitHub): như Button secondary.
 const WHITE = cn(
@@ -123,7 +124,7 @@ function SocialButton({
         className={cn(SIZE[size].logo, theme === "gray" && "text-fg-quaternary")}
         style={solid && brand.logoColor ? { color: brand.logoColor } : undefined}
       />
-      {!iconOnly && label}
+      {!iconOnly && <span className={ONE_LINE}>{label}</span>}
     </ButtonRoot>
   )
 }

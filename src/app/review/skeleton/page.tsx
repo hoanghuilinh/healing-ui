@@ -6,7 +6,7 @@ import spec from "../../../../scripts/review/skeleton.json"
 // Tắt nhấp nháy để ảnh chụp đứng yên (Figma vẽ ở độ đậm đầy đủ).
 export default function SkeletonReview() {
   return (
-    <main className="flex flex-col items-start gap-xl p-xl [&_*]:animate-none!">
+    <div className="flex flex-col items-start gap-xl p-xl [&_*]:animate-none!">
       {spec.rows.map((r) => (
         <div key={r.id} id={r.id} data-review-row className="inline-flex w-fit items-center gap-md bg-primary p-xl">
           {r.variants.map((v, i) => (
@@ -14,6 +14,6 @@ export default function SkeletonReview() {
           ))}
         </div>
       ))}
-    </main>
+    </div>
   )
 }

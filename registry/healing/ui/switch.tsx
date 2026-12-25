@@ -4,6 +4,7 @@ import * as React from "react"
 import { Switch as SwitchPrimitive } from "@base-ui/react/switch"
 import { cva } from "class-variance-authority"
 
+import { FieldSide } from "@/registry/healing/lib/field-scope"
 import { cn } from "@/registry/healing/lib/utils"
 
 // Switch theo Figma Switch 1102:4208 và .Switch base 122:3294 (docs/mapping/switch.md).
@@ -124,65 +125,67 @@ type SwitchProps = Omit<SwitchPrimitive.Root.Props, "className"> & {
  */
 function Switch({ className, size = "sm", variant = "default", icon, ...props }: SwitchProps) {
   return (
-    <SwitchPrimitive.Root
-      data-slot="switch"
-      data-size={size}
-      data-variant={variant}
-      className={cn(switchVariants({ variant, size }), className)}
-      {...props}
-    >
-      {variant === "ultra" ? (
-        <>
-          <span
-            aria-hidden="true"
-            className={cn("absolute inset-y-0 right-xxs flex items-center justify-center group-data-checked/switch:hidden", ULTRA_SLOT[size])}
-          >
-            <span
-              className={cn(
-                "rounded-full inset-ring inset-ring-(--color-border-control) group-hover/switch:inset-ring-(--color-border-control-hover)",
-                ULTRA_MARK[size]
-              )}
-            />
-          </span>
-          <span
-            aria-hidden="true"
-            className={cn("absolute inset-y-0 left-xxs hidden items-center justify-center group-data-checked/switch:flex", ULTRA_SLOT[size])}
-          >
-            <span
-              className={cn(
-                "w-px bg-fg-on-brand-control group-aria-invalid/switch:bg-fg-white group-data-invalid/switch:bg-fg-white",
-                ULTRA_BAR[size]
-              )}
-            />
-          </span>
-        </>
-      ) : null}
-      <SwitchPrimitive.Thumb
-        data-slot="switch-thumb"
-        className={cn(THUMB_BASE, THUMB[variant][size], THUMB_VARIANT[variant], ICON[size])}
+    <FieldSide auto="box">
+      <SwitchPrimitive.Root
+        data-slot="switch"
+        data-size={size}
+        data-variant={variant}
+        className={cn(switchVariants({ variant, size }), className)}
+        {...props}
       >
-        {variant === "glossy" ? (
-          <span
-            aria-hidden="true"
-            className={cn(
-              "block rounded-full bg-quaternary forced-colors:group-data-checked/switch:bg-[Highlight]! group-data-checked/switch:bg-brand-control group-data-checked/switch:inset-ring group-data-checked/switch:inset-ring-(--color-border-brand)",
-              "group-aria-invalid/switch:group-data-checked/switch:bg-error-solid group-aria-invalid/switch:group-data-checked/switch:inset-ring-(--color-border-error)",
-              "group-data-invalid/switch:group-data-checked/switch:bg-error-solid group-data-invalid/switch:group-data-checked/switch:inset-ring-(--color-border-error)",
-              GLOSSY_DOT[size]
-            )}
-          />
+        {variant === "ultra" ? (
+          <>
+            <span
+              aria-hidden="true"
+              className={cn("absolute inset-y-0 right-xxs flex items-center justify-center group-data-checked/switch:hidden", ULTRA_SLOT[size])}
+            >
+              <span
+                className={cn(
+                  "rounded-full inset-ring inset-ring-(--color-border-control) group-hover/switch:inset-ring-(--color-border-control-hover)",
+                  ULTRA_MARK[size]
+                )}
+              />
+            </span>
+            <span
+              aria-hidden="true"
+              className={cn("absolute inset-y-0 left-xxs hidden items-center justify-center group-data-checked/switch:flex", ULTRA_SLOT[size])}
+            >
+              <span
+                className={cn(
+                  "w-px bg-fg-on-brand-control group-aria-invalid/switch:bg-fg-white group-data-invalid/switch:bg-fg-white",
+                  ULTRA_BAR[size]
+                )}
+              />
+            </span>
+          </>
         ) : null}
-        {variant === "default" && icon ? (
-          <span
-            aria-hidden="true"
-            // Tương phản cao: núm là màu chữ nên icon lấy màu nền của rãnh.
-            className="flex text-fg-quaternary forced-colors:text-[Canvas]! forced-colors:group-data-checked/switch:text-[Highlight]! group-data-checked/switch:text-fg-brand-primary group-aria-invalid/switch:group-data-checked/switch:text-fg-error-primary group-data-invalid/switch:group-data-checked/switch:text-fg-error-primary"
-          >
-            {icon}
-          </span>
-        ) : null}
-      </SwitchPrimitive.Thumb>
-    </SwitchPrimitive.Root>
+        <SwitchPrimitive.Thumb
+          data-slot="switch-thumb"
+          className={cn(THUMB_BASE, THUMB[variant][size], THUMB_VARIANT[variant], ICON[size])}
+        >
+          {variant === "glossy" ? (
+            <span
+              aria-hidden="true"
+              className={cn(
+                "block rounded-full bg-quaternary forced-colors:group-data-checked/switch:bg-[Highlight]! group-data-checked/switch:bg-brand-control group-data-checked/switch:inset-ring group-data-checked/switch:inset-ring-(--color-border-brand)",
+                "group-aria-invalid/switch:group-data-checked/switch:bg-error-solid group-aria-invalid/switch:group-data-checked/switch:inset-ring-(--color-border-error)",
+                "group-data-invalid/switch:group-data-checked/switch:bg-error-solid group-data-invalid/switch:group-data-checked/switch:inset-ring-(--color-border-error)",
+                GLOSSY_DOT[size]
+              )}
+            />
+          ) : null}
+          {variant === "default" && icon ? (
+            <span
+              aria-hidden="true"
+              // Tương phản cao: núm là màu chữ nên icon lấy màu nền của rãnh.
+              className="flex text-fg-quaternary forced-colors:text-[Canvas]! forced-colors:group-data-checked/switch:text-[Highlight]! group-data-checked/switch:text-fg-brand-primary group-aria-invalid/switch:group-data-checked/switch:text-fg-error-primary group-data-invalid/switch:group-data-checked/switch:text-fg-error-primary"
+            >
+              {icon}
+            </span>
+          ) : null}
+        </SwitchPrimitive.Thumb>
+      </SwitchPrimitive.Root>
+    </FieldSide>
   )
 }
 

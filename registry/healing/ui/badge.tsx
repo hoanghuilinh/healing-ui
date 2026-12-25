@@ -1,6 +1,7 @@
 import * as React from "react"
 import { XmarkIcon } from "@healing-icons/react"
 
+import { ONE_LINE } from "@/registry/healing/lib/inline-text"
 import { LabelText } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 import { Dot } from "@/registry/healing/ui/dot"
@@ -170,7 +171,8 @@ function Badge({
       role={iconOnly ? "img" : undefined}
       aria-label={iconOnly ? accessibleLabel : undefined}
       className={cn(
-        "inline-flex shrink-0 items-center font-medium whitespace-nowrap forced-edge",
+        // Chữ dài hơn khung (tên nhãn do người dùng đặt): dừng ở mép khung, có dấu ba chấm.
+        "inline-flex max-w-full shrink-0 items-center font-medium whitespace-nowrap forced-edge",
         iconOnly ? cn(sizes.only, "justify-center") : sizes.box,
         BADGE_PAD[pill ? "pill" : "rounded"][size][slot],
         pill || slot === "avatar" ? "rounded-full" : sizes.radius,
@@ -191,7 +193,7 @@ function Badge({
       {slot === "icon-leading" || slot === "only" ? icon(iconLeading) : null}
       {slot === "country" ? media(flag, "badge-flag") : null}
       {slot === "avatar" ? media(avatar, "badge-avatar") : null}
-      {iconOnly ? null : <span>{children}</span>}
+      {iconOnly ? null : <span className={ONE_LINE}>{children}</span>}
       {slot === "icon-trailing" ? icon(iconTrailing) : null}
       {slot === "x-close" ? (
         <button

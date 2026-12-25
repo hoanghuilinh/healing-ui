@@ -19,3 +19,7 @@ Claude tự duyệt theo A13 (21/12/2026). Figma: Day planner 19064:3355 (breakp
 ## Lên Stable (22/12/2026)
 
 So ảnh desktop 448 và mobile 361: khớp. Đầu trang mặc định là chữ tháng, truyền `title` khi cần nút chọn tháng.
+
+## Vẽ đúng ngay từ máy chủ (25/12/2026, Claude tự duyệt theo A13)
+
+- Thẻ gần giờ tự đẩy nhau xuống bằng CSS (`anchor()`), nên HTML từ máy chủ đã đúng chỗ. JavaScript vẫn đo lại cho trình duyệt chưa có `anchor()` và để danh sách cao đủ thẻ cuối.

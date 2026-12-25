@@ -189,3 +189,74 @@ for (const theme of ["light", "dark"] as const)
       expect(await textColor(tab), `${item.type}, đang trỏ`).toBe(await color("brand" in item ? `${text}-hover` : text))
     }
   })
+
+test("tabs: nút cuộn không làm hàng cao thêm, nằm trong rãnh ở track; bấm một lần tới hết phần còn ngắn", async ({ page }) => {
+  await page.goto("/review/tabs")
+  await page.waitForLoadState("networkidle")
+  const rows = page.locator("#scroll [data-slot=tabs-scroll]")
+  await expect(rows).toHaveCount(15)
+  await expect(page.locator("#scroll").getByRole("button", { name: "Scroll right" })).toHaveCount(15)
+  // Theo Figma: cao của hàng, vị trí nút trái và tab đầu so với góc trên trái của hàng.
+  const FIGMA: Record<string, [number, number, number, number, number]> = {
+    "pill-brand/sm": [32, 0, 0, 36, 0],
+    "pill-brand/md": [36, 0, 2, 36, 0],
+    "pill-brand/lg": [40, 0, 4, 36, 0],
+    "line/sm": [32, 0, -2, 36, 0],
+    "line/md": [36, 0, -2, 36, 0],
+    "line/lg": [40, 0, 0, 36, 0],
+    "line-filled-brand/sm": [40, 0, 0, 36, 0],
+    "line-filled-brand/md": [44, 0, 2, 36, 0],
+    "line-filled-brand/lg": [48, 0, 4, 36, 0],
+    "track/sm": [40, 4, 4, 40, 4],
+    "track/md": [44, 4, 6, 40, 4],
+    "track/lg": [52, 6, 10, 42, 6],
+    "track-compact/sm": [32, 0, 0, 36, 0],
+    "track-compact/md": [36, 0, 2, 36, 0],
+    "track-compact/lg": [40, 0, 4, 36, 0],
+  }
+  const measured = await rows.evaluateAll((els) =>
+    Object.fromEntries(
+      els.map((el) => {
+        const f = el.getBoundingClientRect()
+        const list = el.querySelector<HTMLElement>("[data-slot=tabs-list]")!
+        const b = el.querySelector("button:not([role=tab])")!.getBoundingClientRect()
+        const t = el.querySelector("[role=tab]")!.getBoundingClientRect()
+        return [`${list.dataset.type}/${list.dataset.size}`, [f.height, b.x - f.x, b.y - f.y, t.x - f.x, t.y - f.y].map(Math.round)]
+      })
+    )
+  )
+  expect(measured).toEqual(FIGMA)
+  // Rãnh (nền, viền) ở khung ngoài, bao cả nút.
+  const track = rows.filter({ has: page.getByRole("tablist", { name: "Scroll track md" }) })
+  expect(await track.evaluate((e) => getComputedStyle(e).backgroundColor)).not.toBe("rgba(0, 0, 0, 0)")
+  expect(await track.getByRole("tablist").evaluate((e) => getComputedStyle(e).backgroundColor)).toBe("rgba(0, 0, 0, 0)")
+  // Khung cuộn cắt phần tràn ra ngoài, nên quanh tab phải còn 4 px cho bóng và vòng focus.
+  expect(
+    await track.getByRole("tab").first().evaluate((e) => e.getBoundingClientRect().y - e.closest("[role=tablist]")!.getBoundingClientRect().y)
+  ).toBe(4)
+  await track.getByRole("button", { name: "Scroll right" }).click()
+  await expect(track.getByRole("button", { name: "Scroll right" })).toBeDisabled()
+  await expect.poll(() => track.getByRole("tablist").evaluate((e) => Math.round(e.scrollWidth - e.clientWidth - e.scrollLeft))).toBe(0)
+})
+
+test("tabs: đi bằng phím mũi tên trong hàng cuộn, tab đang focus luôn nằm trọn trong khung", async ({ page }) => {
+  await page.goto("/review/tabs")
+  await page.waitForLoadState("networkidle")
+  for (const name of ["Scroll line md", "Scroll track md", "Scroll track-compact lg"]) {
+    const list = page.getByRole("tablist", { name })
+    await list.getByRole("tab").first().focus()
+    for (const key of [...Array(6).fill("ArrowRight"), ...Array(6).fill("ArrowLeft")]) {
+      await page.keyboard.press(key)
+      await expect
+        .poll(() =>
+          list.evaluate((el) => {
+            const f = el.getBoundingClientRect()
+            const r = document.activeElement!.getBoundingClientRect()
+            return Math.max(f.left - r.left, r.right - f.right) < 0.5
+          })
+        , { message: `${name}, ${key}`, timeout: 2000 })
+        .toBe(true)
+    }
+    await expect(list.getByRole("tab").first()).toBeFocused()
+  }
+})

@@ -26,3 +26,8 @@ Focus sau khi đóng popup (Text style, Text color, Link): về ô soạn, trừ
 ## Lên Stable (22/12/2026)
 
 So ảnh 4 biến thể: khớp. Ô chọn cỡ chữ của Figma gộp vào ô kiểu chữ.
+
+## Trong Field, khi khoá (25/12/2026, Claude tự duyệt theo A13)
+
+- Nhãn, gợi ý, lỗi của Field thuộc về ô soạn; nút trên thanh công cụ giữ tên riêng. Bấm nhãn đưa con trỏ vào ô soạn. `required` coi ô chỉ có dòng trống là chưa điền.
+- Khoá: khung mờ một lần, thanh công cụ rời khỏi thứ tự Tab, nội dung vẫn đọc được.

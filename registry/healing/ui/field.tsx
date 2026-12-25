@@ -12,6 +12,14 @@ import {
 } from "@healing-icons/react"
 import { cva } from "class-variance-authority"
 
+import {
+  FieldScopeContext,
+  FieldZone,
+  firstStop,
+  useFieldDisabled,
+  useFieldGroup,
+  type FieldScope,
+} from "@/registry/healing/lib/field-scope"
 import { cn } from "@/registry/healing/lib/utils"
 import { Label, type LabelProps } from "@/registry/healing/ui/label"
 
@@ -20,6 +28,9 @@ import { Label, type LabelProps } from "@/registry/healing/ui/label"
 // mô tả, lỗi với control; .Hint text thành FieldDescription (gợi ý) và FieldError (lỗi).
 
 type HintSize = "sm" | "md" | "lg" | "xl"
+
+/** Phần của Field mà nhóm lựa chọn bên trong đặt thay (RadioGroup name="plan" invalid trong Field). */
+type GroupState = { name?: string; invalid?: boolean; disabled?: boolean }
 
 type FieldCtx = {
   /** true khi nằm trong Field (Field.Root của Base UI); ChoiceCard đứng riêng tự bọc Field khi chưa có. */
@@ -33,13 +44,32 @@ type FieldCtx = {
   /** Số FieldError đang hiện: > 0 thì FieldDescription gỡ khỏi trang (không chỉ ẩn, để trình đọc không đọc). */
   errorCount: number
   setErrorCount: React.Dispatch<React.SetStateAction<number>>
+  /** Số nhóm (sao, đoạn, lựa chọn) đang là ô của Field hoặc FieldItem này: > 0 thì nhãn không trỏ tới một ô nào. */
+  groups: number
+  setGroupState: (state: GroupState) => void
 }
 
 const FieldContext = React.createContext<FieldCtx>({
   size: "md",
   errorCount: 0,
   setErrorCount: () => {},
+  groups: 0,
+  setGroupState: () => {},
 })
+
+/** FieldSet bên ngoài đang khoá. */
+const FieldSetContext = React.createContext(false)
+
+/** Chỗ đứng cho các component bên trong Field hoặc FieldItem, và số nhóm trong đó. */
+function useScope(kind: "field" | "item" | "choice", disabled: boolean) {
+  const [groups, setGroups] = React.useState(0)
+  const addGroup = React.useCallback(() => {
+    setGroups((n) => n + 1)
+    return () => setGroups((n) => n - 1)
+  }, [])
+  const scope = React.useMemo<FieldScope>(() => ({ kind, disabled, addGroup }), [kind, disabled, addGroup])
+  return { groups, scope }
+}
 
 // Bấm ra ngoài khi đang gõ: ô mất focus ngay lúc nhấn chuột, câu lỗi hiện ra (hoặc mất đi) trước lúc nhả, đẩy nút bên dưới đi chỗ
 // khác và cú bấm trượt khỏi nút, phải bấm lại lần nữa. Nên trường giữ nguyên chiều cao tới khi nhả chuột, phần tràn thì cắt đi.
@@ -83,7 +113,7 @@ const fieldVariants = cva("group/field flex w-full gap-sm data-disabled:cursor-n
       vertical: "flex-col",
       // Checkbox, Switch có nhãn bên cạnh: nhãn (hoặc FieldContent) giãn hết phần còn lại.
       horizontal: [
-        "flex-row items-center gap-md [&>[data-slot=field-label]]:flex-auto has-[>[data-slot=field-content]]:items-start",
+        "flex-row items-center gap-md [&>[data-slot=field-label]]:min-w-0 [&>[data-slot=field-label]]:flex-auto has-[>[data-slot=field-content]]:items-start",
         // Checkbox, Radio md, lg: ô cách chữ 12 px (Figma text=true, spacing-xl); sm giữ 8 px.
         "has-[>[data-slot=checkbox][data-size=md]]:gap-xl has-[>[data-slot=checkbox][data-size=lg]]:gap-xl",
         "has-[>[data-slot=radio-group-item][data-size=md]]:gap-xl has-[>[data-slot=radio-group-item][data-size=lg]]:gap-xl",
@@ -110,28 +140,89 @@ type FieldProps = Omit<FieldPrimitive.Root.Props, "className"> & {
   size?: HintSize
 }
 
-/** Khung một trường: nhãn, control, gợi ý, lỗi. invalid, disabled, name, validate như Base UI Field. */
-function Field({ className, orientation = "vertical", size = "md", invalid, ...props }: FieldProps) {
+/**
+ * Khung một trường: nhãn, control, gợi ý, lỗi. invalid, disabled, name, validate như Base UI Field; Field nằm trong một Field hoặc
+ * FieldSet đang khoá thì khoá theo.
+ */
+function Field({
+  className,
+  orientation = "vertical",
+  size = "md",
+  name: nameProp,
+  invalid: invalidProp,
+  disabled: disabledProp,
+  ...props
+}: FieldProps) {
   const [errorCount, setErrorCount] = React.useState(0)
-  const ctx = React.useMemo(() => ({ inRoot: true, invalid, size, errorCount, setErrorCount }), [invalid, size, errorCount])
+  const [group, setGroupState] = React.useState<GroupState>({})
+  const name = nameProp ?? group.name
+  const invalid = invalidProp ?? group.invalid
+  const inFieldSet = React.useContext(FieldSetContext)
+  const disabled = useFieldDisabled(disabledProp || group.disabled || inFieldSet)
+  const { groups, scope } = useScope("field", disabled)
+  const ctx = React.useMemo(
+    () => ({ inRoot: true, invalid, size, errorCount, setErrorCount, groups, setGroupState }),
+    [invalid, size, errorCount, groups]
+  )
   React.useEffect(watchPresses, [])
   return (
     <FieldContext.Provider value={ctx}>
-      <FieldPrimitive.Root
-        data-slot="field"
-        data-orientation={orientation}
-        invalid={invalid}
-        className={cn(fieldVariants({ orientation }), HELD, className)}
-        {...props}
-      />
+      <FieldScopeContext.Provider value={scope}>
+        <FieldPrimitive.Root
+          data-slot="field"
+          data-orientation={orientation}
+          name={name}
+          invalid={invalid}
+          disabled={disabled}
+          className={cn(fieldVariants({ orientation }), HELD, className)}
+          {...props}
+        />
+      </FieldScopeContext.Provider>
     </FieldContext.Provider>
   )
 }
 
+/**
+ * Bấm nhãn chỉ đưa focus tới ô, như <select> của trình duyệt. Thẻ label gửi luôn cú bấm sang ô nó trỏ tới, nên với nút mở danh sách,
+ * mở lịch thì phải chặn, không thì phần nổi bật ra. Nhóm (sao, đoạn, ngày) không có một ô để trỏ tới: tìm nhóm mang tên là nhãn này
+ * (ô có nhãn riêng như InlineField thì tìm trong cả trường) rồi đưa focus vào phần đầu tiên dừng được. Ô gõ, Checkbox, Switch:
+ * trình duyệt tự làm đúng.
+ */
+function focusFromLabel(event: React.MouseEvent<HTMLLabelElement>, isGroup: boolean) {
+  const label = event.currentTarget
+  if (event.defaultPrevented || (event.target as Element).closest("a, button, input, select, textarea")) return
+  const { control } = label
+  if (control && !control.matches("button[aria-haspopup]")) return
+  event.preventDefault()
+  const box =
+    control ??
+    document.querySelector<HTMLElement>(`[aria-labelledby~="${CSS.escape(label.id)}"]`) ??
+    (isGroup ? label.closest<HTMLElement>("[data-slot=field-item], [data-slot=field]") : null)
+  if (!box) return
+  const stop = box.tabIndex >= 0 ? box : firstStop(box)
+  stop?.focus({ focusVisible: true } as FocusOptions)
+}
+
 /** Nhãn của Field: Label của Healing (size, required, subtext, badge, surface), tự nối với control. */
-function FieldLabel({ size, ...props }: LabelProps) {
+function FieldLabel({ size, onClick, ...props }: LabelProps) {
   const ctx = React.useContext(FieldContext)
-  return <FieldPrimitive.Label data-slot="field-label" render={<Label size={size ?? ctx.labelSize} {...props} />} />
+  const link = ctx.groups > 0 && props.htmlFor === undefined ? { htmlFor: undefined } : undefined
+  return (
+    <FieldPrimitive.Label
+      data-slot="field-label"
+      render={
+        <Label
+          size={size ?? ctx.labelSize}
+          {...props}
+          {...link}
+          onClick={(event) => {
+            onClick?.(event)
+            focusFromLabel(event, ctx.groups > 0)
+          }}
+        />
+      }
+    />
+  )
 }
 
 // Chữ trong một mục của nhóm: nhãn theo cỡ nhóm, mô tả cùng cỡ nhãn (Figma Checkbox text=true).
@@ -150,17 +241,23 @@ type FieldItemProps = Omit<FieldPrimitive.Item.Props, "className"> & {
  * Một lựa chọn trong nhóm (CheckboxGroup): ô và nhãn xếp ngang như Field horizontal. Dùng Base UI Field.Item
  * nên invalid, disabled, name của nhóm (Field ngoài) áp cho cả mục; FieldLabel nối với ô trong mục.
  */
-function FieldItem({ className, size, ...props }: FieldItemProps) {
+function FieldItem({ className, size, disabled, ...props }: FieldItemProps) {
   const ctx = React.useContext(FieldContext)
+  const outer = React.useContext(FieldScopeContext)
+  // Trong RadioGroup, CheckboxGroup, mục là một lựa chọn: ô khác đặt cạnh nó không gửi giá trị thay cả nhóm.
+  const { groups, scope } = useScope(outer?.kind === "choices" ? "choice" : "item", !!disabled || !!outer?.disabled)
   const text = ITEM_TEXT[size ?? ctx.itemSize ?? "sm"]
-  const itemCtx = React.useMemo(() => ({ ...ctx, size: text.hint, labelSize: text.label }), [ctx, text])
+  const itemCtx = React.useMemo(() => ({ ...ctx, size: text.hint, labelSize: text.label, groups }), [ctx, text, groups])
   return (
     <FieldContext.Provider value={itemCtx}>
-      <FieldPrimitive.Item
-        data-slot="field-item"
-        className={cn(fieldVariants({ orientation: "horizontal" }), "w-auto", className)}
-        {...props}
-      />
+      <FieldScopeContext.Provider value={scope}>
+        <FieldPrimitive.Item
+          data-slot="field-item"
+          disabled={disabled}
+          className={cn(fieldVariants({ orientation: "horizontal" }), "w-auto max-w-full", className)}
+          {...props}
+        />
+      </FieldScopeContext.Provider>
     </FieldContext.Provider>
   )
 }
@@ -239,12 +336,14 @@ function FieldDescription({
       className={cn(
         hintVariants({ size: size ?? ctx.size }),
         onBrand ? "text-tertiary-on-brand" : t.text,
+        // HTML từ máy chủ có cả hai dòng (errorCount chỉ có sau khi JavaScript chạy): ẩn sẵn bằng CSS để trang không nhảy.
+        !keepDescription && "has-[~[data-slot=field-error]]:hidden [[data-slot=field-error]~&]:hidden",
         className
       )}
       {...props}
     >
       {showIcon && <HintIcon icon={t.Icon} className={onBrand ? "text-tertiary-on-brand" : t.icon} />}
-      <span>{children}</span>
+      <span className="min-w-0">{children}</span>
       {aside != null && (
         <HintAside className={ctx.invalid ? "text-error-primary" : undefined}>{aside}</HintAside>
       )}
@@ -314,7 +413,7 @@ function ErrorLine({ render, icon, aside, children, ...props }: ErrorLineProps) 
       children: (
         <>
           {icon && <HintIcon icon={CircleWarningIcon} className="text-fg-error-secondary" />}
-          <span>{children}</span>
+          <span className="min-w-0">{children}</span>
           {aside != null && <HintAside>{aside}</HintAside>}
         </>
       ),
@@ -324,7 +423,7 @@ function ErrorLine({ render, icon, aside, children, ...props }: ErrorLineProps) 
 
 /** Khối nhãn và gợi ý đặt cạnh Checkbox, Switch trong Field horizontal. */
 function FieldContent({ className, ...props }: React.ComponentProps<"div">) {
-  return <div data-slot="field-content" className={cn("flex flex-1 flex-col gap-xxs", className)} {...props} />
+  return <div data-slot="field-content" className={cn("flex min-w-0 flex-1 flex-col gap-xxs", className)} {...props} />
 }
 
 /** Xếp nhiều Field (cách nhau spacing-3xl, 20 px); là khung container cho orientation responsive. */
@@ -341,13 +440,17 @@ function FieldGroup({ className, ...props }: React.ComponentProps<"div">) {
 type FieldSetProps = Omit<FieldsetPrimitive.Root.Props, "className"> & { className?: string }
 
 /** Nhóm nhiều Field hoặc lựa chọn (thẻ fieldset); tên nhóm là FieldLegend. */
-function FieldSet({ className, ...props }: FieldSetProps) {
+function FieldSet({ className, disabled: disabledProp, ...props }: FieldSetProps) {
+  const disabled = React.useContext(FieldSetContext) || !!disabledProp
   return (
-    <FieldsetPrimitive.Root
-      data-slot="field-set"
-      className={cn("flex min-w-0 flex-col gap-2xl border-0 p-0", className)}
-      {...props}
-    />
+    <FieldSetContext.Provider value={disabled}>
+      <FieldsetPrimitive.Root
+        data-slot="field-set"
+        disabled={disabled}
+        className={cn("flex min-w-0 flex-col gap-2xl border-0 p-0", className)}
+        {...props}
+      />
+    </FieldSetContext.Provider>
   )
 }
 
@@ -399,15 +502,64 @@ const choiceGroupVariants = cva(
   }
 )
 
-/** Cỡ chữ mặc định của các FieldItem bên trong (nhóm lựa chọn đặt). */
-function FieldItemSize({ size, children }: { size: "sm" | "md"; children: React.ReactNode }) {
+/** Cỡ chữ mặc định của các FieldItem bên trong (nhóm lựa chọn đặt); hint: cỡ gợi ý, lỗi của nhóm. */
+function FieldItemSize({ size, hint, children }: { size: "sm" | "md"; hint?: HintSize; children: React.ReactNode }) {
   const ctx = React.useContext(FieldContext)
-  const value = React.useMemo(() => ({ ...ctx, itemSize: size }), [ctx, size])
+  const value = React.useMemo(() => ({ ...ctx, itemSize: size, size: hint ?? ctx.size }), [ctx, size, hint])
   return <FieldContext.Provider value={value}>{children}</FieldContext.Provider>
+}
+
+type FieldChoicesProps = GroupState & {
+  "data-slot": "checkbox-group" | "radio-group"
+  className?: string
+  orientation: "vertical" | "horizontal" | "responsive"
+  size: "sm" | "md"
+  children: React.ReactNode
+  /** Nhóm của Base UI, nhận thuộc tính của fieldset. */
+  render: (fieldset: Omit<React.ComponentProps<"div">, "defaultValue">) => React.ReactElement
+}
+
+/**
+ * Khung chung của CheckboxGroup và RadioGroup. Đứng một mình thì nhóm tự là một Field. Đặt thẳng trong một Field có sẵn thì nhóm là ô
+ * của Field đó: mang tên là nhãn, đọc kèm gợi ý, gửi giá trị theo name của Field.
+ */
+function FieldChoices({ name, invalid, disabled, className, orientation, size, children, render, ...props }: FieldChoicesProps) {
+  const joined = React.useContext(FieldScopeContext)?.kind === "field"
+  const { setGroupState } = React.useContext(FieldContext)
+  React.useLayoutEffect(() => {
+    if (!joined) return
+    setGroupState({ name, invalid, disabled })
+    return () => setGroupState({})
+  }, [joined, name, invalid, disabled, setGroupState])
+  useFieldGroup(joined)
+  const group = (
+    <FieldItemSize size={size} hint={size}>
+      <FieldsetPrimitive.Root
+        data-orientation={orientation}
+        data-size={size}
+        disabled={disabled}
+        className={cn(choiceGroupVariants({ orientation }), className)}
+        {...props}
+        // Không có FieldLegend thì fieldset để trống tên: bỏ hẳn, để nhóm lấy nhãn của Field.
+        render={({ "aria-labelledby": legendId, ...fieldset }) =>
+          render(legendId ? { ...fieldset, "aria-labelledby": legendId } : fieldset)
+        }
+      >
+        <FieldZone kind="choices">{children}</FieldZone>
+      </FieldsetPrimitive.Root>
+    </FieldItemSize>
+  )
+  if (joined) return group
+  return (
+    <Field name={name} invalid={invalid} disabled={disabled} className="w-auto gap-0">
+      {group}
+    </Field>
+  )
 }
 
 export {
   choiceGroupVariants,
+  FieldChoices,
   FieldItemSize,
   Field,
   FieldContext,

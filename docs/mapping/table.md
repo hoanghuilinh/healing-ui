@@ -56,3 +56,7 @@ Dựng block Data table mới thấy hai chỗ lệch: Badge đứng một mình
 ## Viền focus (23/12/2026)
 
 Vùng cuộn ngang có vòng trong 2 px. Bảng có khung thì vẽ ở lớp `::after` của khung (cùng lớp với viền), nếu không viền khung 1 px đè mất nửa ngoài của vòng.
+
+## Chú thích của bảng rộng (25/12/2026, Claude tự duyệt theo A13)
+
+- Bảng rộng hơn khung thì `TableCaption` nằm giữa phần đang thấy và đứng yên khi cuộn ngang; dài thì xuống dòng. `className="text-left"` thì đứng yên ở mép trái. Chỉ dùng CSS (`sticky`), không cần đo.

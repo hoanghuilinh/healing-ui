@@ -5,6 +5,7 @@ import { Radio as RadioPrimitive } from "@base-ui/react/radio"
 import { RadioGroup as RadioGroupPrimitive } from "@base-ui/react/radio-group"
 import { CircleWarningIcon } from "@healing-icons/react"
 
+import { FieldPart, FieldSide, useFieldGroup } from "@/registry/healing/lib/field-scope"
 import { cn } from "@/registry/healing/lib/utils"
 import { ColorSwatch } from "@/registry/healing/ui/color-picker"
 import { labelVariants } from "@/registry/healing/ui/label"
@@ -22,7 +23,7 @@ type ColorSwatchGroupProps = Omit<RadioGroupPrimitive.Props, "className" | "rend
   className?: string
   /** sm (ô 20, mặc định) · md (24) · lg (28). */
   size?: ColorSwatchGroupSize
-  /** Nhãn trên hàng ô (Figma showLabel); là tên của radiogroup. Không có nhãn thì đặt aria-label. */
+  /** Nhãn trên hàng ô (Figma showLabel); là tên của radiogroup. Không có nhãn thì đặt trong Field có FieldLabel, hoặc aria-label. */
   label?: React.ReactNode
   /** Dòng gợi ý dưới hàng ô (Figma showHint); khi invalid là dòng lỗi có icon. */
   hint?: React.ReactNode
@@ -32,6 +33,7 @@ type ColorSwatchGroupProps = Omit<RadioGroupPrimitive.Props, "className" | "rend
 function ColorSwatchGroup({ size = "sm", label, hint, invalid = false, className, children, ...props }: ColorSwatchGroupProps) {
   const labelId = React.useId()
   const hintId = React.useId()
+  useFieldGroup(label == null)
   return (
     <SizeContext.Provider value={size}>
       <div data-slot="color-swatch-group" data-size={size} data-invalid={invalid || undefined} className={cn("flex min-w-0 flex-col gap-xl", className)}>
@@ -40,15 +42,18 @@ function ColorSwatchGroup({ size = "sm", label, hint, invalid = false, className
             {label}
           </span>
         )}
-        <RadioGroupPrimitive
-          aria-labelledby={label != null ? labelId : undefined}
-          aria-describedby={hint != null ? hintId : undefined}
-          aria-invalid={invalid || undefined}
-          className="flex flex-wrap gap-md"
-          {...props}
-        >
-          {children}
-        </RadioGroupPrimitive>
+        <FieldSide auto="entry">
+          <RadioGroupPrimitive
+            // Chỉ đặt khi có: viết undefined là xoá mất nhãn của Field.
+            {...(label != null && { "aria-labelledby": labelId })}
+            {...(hint != null && { "aria-describedby": hintId })}
+            aria-invalid={invalid || undefined}
+            className="flex flex-wrap gap-md"
+            {...props}
+          >
+            {children}
+          </RadioGroupPrimitive>
+        </FieldSide>
         {hint != null && (
           <p id={hintId} className={cn("flex items-start gap-xs text-xs", invalid ? "text-error-primary" : "text-tertiary")}>
             {invalid && (
@@ -79,27 +84,29 @@ type ColorSwatchGroupItemProps = Omit<RadioPrimitive.Root.Props, "className" | "
 function ColorSwatchGroupItem({ color, name, className, ...props }: ColorSwatchGroupItemProps) {
   const size = React.useContext(SizeContext)
   return (
-    <RadioPrimitive.Root
-      data-slot="color-swatch-group-item"
-      aria-label={name}
-      className={cn(
-        "group/swatch flex shrink-0 items-center justify-center rounded-full outline-none",
-        "data-checked:shadow-[0_0_0_2px_var(--color-bg-primary),0_0_0_4px_var(--color-fg-primary)]",
-        // Tương phản cao không vẽ bóng: vòng chọn là outline Highlight 2 px, đang focus thì dày 4 px. Viết [2px] vì outline-2
-        // khi focus nhường cho vòng focus chung (forced-colors.css), dày đúng bằng vòng chọn nên không thấy khác.
-        "forced-colors:data-checked:outline-[2px] forced-colors:data-checked:outline-offset-2 forced-colors:data-checked:outline-solid forced-colors:data-checked:outline-[Highlight]",
-        "forced-colors:data-checked:focus-visible:outline-4 forced-colors:data-checked:focus-visible:outline-solid",
-        "not-data-checked:not-data-disabled:hover:shadow-[0_0_0_4px_var(--color-alpha-black-10)]",
-        "not-data-checked:focus-visible:shadow-focus-ring",
-        "data-checked:focus-visible:shadow-[0_0_0_2px_var(--color-bg-primary),0_0_0_4px_var(--color-fg-primary),0_0_0_6px_var(--color-focus-ring)]",
-        "data-disabled:cursor-not-allowed data-disabled:opacity-50",
-        SWATCH[size],
-        className,
-      )}
-      {...props}
-    >
-      <ColorSwatch color={color} className="size-full group-hover/swatch:after:inset-ring-(--color-alpha-black-20)" />
-    </RadioPrimitive.Root>
+    <FieldPart>
+      <RadioPrimitive.Root
+        data-slot="color-swatch-group-item"
+        aria-label={name}
+        className={cn(
+          "group/swatch flex shrink-0 items-center justify-center rounded-full outline-none",
+          "data-checked:shadow-[0_0_0_2px_var(--color-bg-primary),0_0_0_4px_var(--color-fg-primary)]",
+          // Tương phản cao không vẽ bóng: vòng chọn là outline Highlight 2 px, đang focus thì dày 4 px. Viết [2px] vì outline-2
+          // khi focus nhường cho vòng focus chung (forced-colors.css), dày đúng bằng vòng chọn nên không thấy khác.
+          "forced-colors:data-checked:outline-[2px] forced-colors:data-checked:outline-offset-2 forced-colors:data-checked:outline-solid forced-colors:data-checked:outline-[Highlight]",
+          "forced-colors:data-checked:focus-visible:outline-4 forced-colors:data-checked:focus-visible:outline-solid",
+          "not-data-checked:not-data-disabled:hover:shadow-[0_0_0_4px_var(--color-alpha-black-10)]",
+          "not-data-checked:focus-visible:shadow-focus-ring",
+          "data-checked:focus-visible:shadow-[0_0_0_2px_var(--color-bg-primary),0_0_0_4px_var(--color-fg-primary),0_0_0_6px_var(--color-focus-ring)]",
+          "data-disabled:cursor-not-allowed data-disabled:opacity-50",
+          SWATCH[size],
+          className,
+        )}
+        {...props}
+      >
+        <ColorSwatch color={color} className="size-full group-hover/swatch:after:inset-ring-(--color-alpha-black-20)" />
+      </RadioPrimitive.Root>
+    </FieldPart>
   )
 }
 

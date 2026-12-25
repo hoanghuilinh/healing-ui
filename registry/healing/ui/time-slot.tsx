@@ -4,6 +4,7 @@ import * as React from "react"
 import { Radio as RadioPrimitive } from "@base-ui/react/radio"
 import { RadioGroup as RadioGroupPrimitive } from "@base-ui/react/radio-group"
 
+import { FieldPart, FieldSide, useFieldGroup } from "@/registry/healing/lib/field-scope"
 import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 import { RIM, RIM_GRADIENT } from "@/registry/healing/ui/button-variants"
@@ -23,12 +24,13 @@ type TimeSlotGroupProps = Omit<RadioGroupPrimitive.Props, "className" | "render"
   type?: "column" | "wrap"
   /** 2xs 28 (danh sách dày) · xs 32 (mặc định, khớp Button xs). */
   size?: TimeSlotSize
-  /** Tiêu đề nhóm (buổi hoặc đầu cột ngày), cũng là tên của radiogroup. */
+  /** Tiêu đề nhóm (buổi hoặc đầu cột ngày), cũng là tên của radiogroup. Không có thì lấy nhãn của Field, hoặc đặt aria-label. */
   label?: React.ReactNode
 }
 
 function TimeSlotGroup({ type = "wrap", size = "xs", label, className, ...props }: TimeSlotGroupProps) {
   const labelId = React.useId()
+  useFieldGroup(label == null)
   return (
     <SizeContext.Provider value={size}>
       <div data-slot="time-slot-group" data-type={type} className={cn("flex min-w-0 flex-col gap-md", className)}>
@@ -37,11 +39,14 @@ function TimeSlotGroup({ type = "wrap", size = "xs", label, className, ...props 
             {label}
           </div>
         )}
-        <RadioGroupPrimitive
-          aria-labelledby={label != null ? labelId : undefined}
-          className={cn(type === "column" ? "flex flex-col gap-md" : "grid grid-cols-[repeat(auto-fill,minmax(6rem,1fr))] gap-md")}
-          {...props}
-        />
+        <FieldSide auto="entry">
+          <RadioGroupPrimitive
+            // Chỉ đặt khi có: viết undefined là xoá mất nhãn của Field.
+            {...(label != null && { "aria-labelledby": labelId })}
+            className={cn(type === "column" ? "flex flex-col gap-md" : "grid grid-cols-[repeat(auto-fill,minmax(6rem,1fr))] gap-md")}
+            {...props}
+          />
+        </FieldSide>
       </div>
     </SizeContext.Provider>
   )
@@ -77,16 +82,18 @@ function TimeSlot({ className, children, disabled, unavailableLabel, ...props }:
   const labels = useLabels("time-slot", LABELS)
   const size = React.useContext(SizeContext)
   return (
-    <RadioPrimitive.Root
-      data-slot="time-slot"
-      data-size={size}
-      disabled={disabled}
-      className={cn(SLOT_CLASS, size === "2xs" ? "h-7 px-md" : "h-8 px-lg", className)}
-      {...props}
-    >
-      {children}
-      {disabled && <span className="sr-only">({unavailableLabel ?? labels.unavailable})</span>}
-    </RadioPrimitive.Root>
+    <FieldPart>
+      <RadioPrimitive.Root
+        data-slot="time-slot"
+        data-size={size}
+        disabled={disabled}
+        className={cn(SLOT_CLASS, size === "2xs" ? "h-7 px-md" : "h-8 px-lg", className)}
+        {...props}
+      >
+        {children}
+        {disabled && <span className="sr-only">({unavailableLabel ?? labels.unavailable})</span>}
+      </RadioPrimitive.Root>
+    </FieldPart>
   )
 }
 

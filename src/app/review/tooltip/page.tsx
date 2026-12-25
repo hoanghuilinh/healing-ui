@@ -69,10 +69,10 @@ function Row({ r }: { r: RowSpec }) {
 
 export default function TooltipReview() {
   return (
-    <main className="flex flex-col items-start gap-xl p-xl">
+    <div className="flex flex-col items-start gap-xl p-xl">
       {spec.rows.map((r) => (
         <Row key={r.id} r={r as RowSpec} />
       ))}
-    </main>
+    </div>
   )
 }

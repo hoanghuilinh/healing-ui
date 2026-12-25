@@ -35,6 +35,7 @@ Sửa file này trước, rồi mới code. Tách từ `docs/archive/healing-ui-
 - Chép component ra bản thứ hai để có biến thể mới. Thêm variant vào `cva` trong file gốc.
 - Mọi ngoại lệ phải ghi vào file này kèm lý do.
 - Ngoại lệ (11/12/2026, Button): `data-disabled:opacity-50` cho cả nút disabled (WCAG không đòi tương phản cho phần tử disabled; theo Figma). Icon trên nút nền đậm `opacity-60` (hover, active 70) theo Figma: icon đi kèm chữ nên chỉ trang trí, chữ vẫn đạt 4.5:1.
+- Khoá thì mờ một lần (25/12/2026): khung khoá đã `opacity-50` thì phần khoá bên trong (nút, ô màu, Select) không mờ thêm. Quy tắc nằm trong tokens (`dimOnce` ở `scripts/tokens-build.ts`), viết `disabled:opacity-50` như thường ở cả khung lẫn phần con. `opacity-*` dùng cho việc khác (hiện dần, icon 60% trên nút đậm) không bị đụng tới.
 - Viền nút vẽ bằng lớp `::before` nằm trong nút (như stroke INSIDE của Figma), không dùng `border` (làm nút rộng thêm).
 
 ## B3. Ánh xạ Figma sang API component (đổi ở v03: theo Figma)
@@ -61,7 +62,11 @@ Figma là chuẩn cho tên component, property, giá trị (AI Guide spec 6 mụ
 - Mọi phần tử tương tác có focus ring nhìn thấy được, dùng token `focus-ring` (`--color-focus-ring`, alias shadcn `--ring`); trên nền đậm dùng `focus-ring-inverse`, lỗi dùng `focus-ring-error` (theo effect style `Focus rings/*` của Figma).
 - Vùng chạm tối thiểu 24x24px (khuyến nghị 44x44px trên cảm ứng).
 - Tiêu đề trong docs không nhảy cấp. Khung code, bảng cuộn được thì có `tabIndex={0}`.
-- Tôn trọng `prefers-reduced-motion`.
+- Tôn trọng `prefers-reduced-motion`. Trong JavaScript dùng `smoothScroll()`, `reducedMotion()`, `useReducedMotion()` của `lib/media-query`, không tự gọi `matchMedia` hay viết `behavior: "smooth"` (check:rules chặn).
+- Component nhập liệu nhiều phần dùng `lib/field-scope` (25/12/2026): `FieldOwner` cho component giữ giá trị (nút mở lịch, bảng màu), `FieldSide` cho ô gõ, `FieldPart` cho phần có tên riêng, `useFieldDisabled` để khoá theo Field và FieldSet. Component mới thêm một ô vào `src/app/review/field-controls/cases.tsx` và một dòng vào `tests/field-controls.spec.ts`: test tự kiểm tên, gợi ý, bấm nhãn, giá trị gửi, khoá, lỗi, bắt buộc.
+- `aria-label`, `aria-describedby` đặt lên component phải tới phần người dùng chạm vào, không nằm ở `div` bọc ngoài (TypeScript không báo).
+- Đọc phần tử người dùng đưa vào (`render`, `icon`, `control`) thì qua `lib/element` (25/12/2026): `toElement`, `withDefaults`, `isLinkElement`. Phần tử tạo ở Server Component có lúc nằm trong vỏ "lazy", gọi thẳng `isValidElement`, `cloneElement` là sai tuỳ lần build (check:rules chặn). `React.Children.map`, `forEach`, `toArray` đã tự mở vỏ.
+- Nút mà chữ trên nút là giá trị (ngày, màu): tên đọc gồm cả nhãn và giá trị. Thẻ label hoặc `aria-label` trên nút thay mất chữ của nút.
 - Câu hướng dẫn theo loại màn hình: `pointer-fine:` ("Hover…") và cảm ứng ("Tap…").
 - Bài học từ Healing Icons viết cho Radix; với Base UI phải kiểm lại bằng axe, không chép nguyên cách sửa:
   - Tabs: mọi tab phải có panel tương ứng để `aria-controls` đúng (Radix cần `forceMount`; Base UI kiểm tra prop tương đương).
@@ -87,3 +92,35 @@ Figma là chuẩn cho tên component, property, giá trị (AI Guide spec 6 mụ
 - Mỗi trang component có nhãn trạng thái: Planned / Aligned / Stable (xem F3) và mục "Tên khác".
 - Khung trang dùng chung hằng `CONTAINER` trong `src/lib/site.ts`.
 - Kiểm tra ở 375px: nhiều tab tràn ngang thì gộp bằng SegmentedControl; bảng props dùng `table-fixed` + `[overflow-wrap:anywhere]` thay vì cuộn ngang.
+
+## B8. Chữ dài, khung hẹp (25/12/2026, Claude tự duyệt theo A13)
+
+Mọi component có chữ phải chịu được một câu dài và một từ dài không ngắt được (địa chỉ email) trong khung 240 px. Component mới thì thêm một ô vào `/review/long-text` (component gọn), `/review/long-text/wide` (cần khung rộng) hoặc `/review/long-text/popups` (khung nổi); `tests/long-text.spec.ts` tự đo ở 1360 và 320 px.
+
+- Từ dài: `body` có `overflow-wrap: break-word` trong tokens. Nó không đổi bề rộng tối thiểu của ô flex, nên chữ trong hàng flex vẫn cần `min-w-0`.
+- Chữ trần đặt thẳng trong hàng flex không co được và không có dấu ba chấm: bọc bằng `InlineText` (`lib/inline-text`). Một dòng thì thêm `ONE_LINE`.
+- Nút, tab, nhãn, huy hiệu: một dòng, có dấu ba chấm, bản thân component có `max-w-full`. Nhiều mục chung một hàng dùng `SHARE_ROW`: chỉ mục dài hẹp lại.
+- Lựa chọn trong Select, Combobox, Menu: xuống dòng, không cắt; chữ phụ không vừa thì xuống dưới nhãn. Icon đứng ngoài khối chữ (`splitLeading`).
+- Hàng nút ở chân Card, Dialog, Drawer, Popover: `flex-wrap-reverse`, nút chính đặt cuối nên khi xếp hai hàng thì nằm trên. Có phần chữ đứng đầu thì `flex-wrap`.
+- Icon, chấm màu cạnh chữ xuống dòng: `items-start` và khung `h-lh` để nằm ở dòng đầu.
+- Khung nổi không rộng hơn màn hình: `max-w-[min(20rem,calc(100vw-2rem))]`.
+- Nút nổi trên vùng chữ cuộn có nền cùng màu vùng đó.
+- `line-clamp`: không đặt chung phần tử với padding dưới; canh giữa thì chừa padding hai bên cho dấu ba chấm.
+- Chữ ngắn mang giá trị (giờ, số): hiện đủ hoặc ẩn hẳn, không cắt nửa chừng.
+- Ô quanh chữ ngắn dùng `min-w-…`, không dùng `w-…`: ô hẹp hơn chữ 1 px là "100%" bị bẻ thành "100 / %". Số đang đổi mà không được làm bố cục rung thì chừa chỗ bằng chính chữ dài nhất (`before:invisible before:block before:h-0 before:content-['100%']`), không đoán số px. `tests/reflow.spec.ts` tìm từ bị bẻ đôi ở mọi trang, từ 375 px.
+
+Hai bố cục (rộng, hẹp) của component lớn:
+
+- Đặt cả hai vào HTML, CSS ẩn phần không dùng. Chọn bằng JavaScript thì HTML từ máy chủ luôn là bản desktop, điện thoại vẽ sai rồi nhảy. `tests/first-paint.spec.ts` kiểm việc này.
+- Điều kiện là bề rộng khung của component (container query), không chỉ bề rộng màn.
+- Thứ chỉ biết sau khi JavaScript chạy (số slide, số lỗi, chiều cao thẻ, nút chỉ có ở vài trình duyệt) phải có chỗ chừa sẵn hoặc cách tính bằng CSS. Vùng cuộn có thanh tự vẽ: class `scroll-gutter`.
+
+## B9. Khung nổi trên màn nhỏ, bàn phím ảo (25/12/2026, Claude tự duyệt theo A13)
+
+- Khung nổi phải nằm trọn trong màn 320 px (cũng là khi phóng to 400%), phần nào dài hơn thì cuộn được. `tests/reflow.spec.ts` mở mọi khung nổi của trang docs ở 320 px; trang mới có khung nổi thì thêm tên vào `POPUP_PAGES` (`tests/open-popups.ts`).
+- Khung thả xuống cao trên 400 px: `sticky` cùng `max-h-(--available-height)` và vùng cuộn bên trong. Có nút xác nhận thì chân đứng yên (`sticky bottom-0`), vùng cuộn khai `scroll-padding` bằng chiều cao chân.
+- Khung neo bằng `left-1/2` phải có bề rộng rõ ràng (`w-max` hoặc một số đo): để tự tính thì trình duyệt chỉ cho nó nửa bề ngang màn.
+- Bàn phím ảo không làm đổi `100dvh`, `100vh` hay `position: fixed`. Khung `fixed` có ô nhập phải nằm trong khoảng còn thấy: dùng `DialogViewport` (hoặc `useVisibleArea` ở `lib/visible-area`) với `VISIBLE_CENTER`, `VISIBLE_MAX_HEIGHT`; Drawer dùng phần có sẵn của Base UI.
+- Biến của bàn phím luôn có giá trị mặc định: `var(--visible-height, 100dvh)`. Không đặt transition lên `top`, `max-height`, `padding` tính theo bàn phím: ô đang gõ được đo ngay sau khi đổi.
+- Đầu và chân đứng yên chỉ khi còn đủ chỗ cho phần giữa. Khoảng thấy dưới 24rem, màn ngang dưới 20rem (`in-data-short:`) thì cả khối cuộn chung.
+- Khung mới có ô nhập: thêm một ca vào `/review/dialog-keyboard` và `tests/dialog-keyboard.spec.ts`. `tests/virtual-keyboard.ts` giả bàn phím ảo vì Chromium không có.

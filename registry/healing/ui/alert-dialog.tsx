@@ -121,9 +121,9 @@ function AlertDialogFooter({ className, ...props }: Omit<React.ComponentProps<"d
       divider={false}
       orientation={alignment === "vertical" || alignment === "mobile-stacked" ? "vertical" : "horizontal"}
       className={cn(
-        // Figma Mobile dialog: lề 16, trên 4, nút md cách 12; inline hai nút chia đôi ở mọi bề ngang.
+        // Figma Mobile dialog: lề 16, trên 4, nút md cách 12; inline hai nút chia đôi ở mọi bề ngang (chữ dài không vừa một nửa thì xếp dọc).
         alignment === "mobile-stacked" && "px-2xl pt-xs pb-2xl",
-        alignment === "mobile-inline" && "flex-row px-2xl pt-xs pb-2xl *:w-auto *:flex-1 tablet:*:w-auto",
+        alignment === "mobile-inline" && "flex-row flex-wrap-reverse px-2xl pt-xs pb-2xl *:w-auto *:flex-1 tablet:*:w-auto",
         className
       )}
       {...props}

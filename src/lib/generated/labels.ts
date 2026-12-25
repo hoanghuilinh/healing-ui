@@ -66,6 +66,7 @@ export const COMPONENT_LABELS: Readonly<Record<string, readonly LabelRow[]>> = {
     ["year","Year","Năm","年"],
     ["withEvents","{date}, has events","{date}, có sự kiện","{date}、予定あり"],
     ["selected","{date}, selected","{date}, đang chọn","{date}、選択中"],
+    ["selectEnd","Select end date","Chọn ngày kết thúc","終了日を選択"],
   ],
   "carousel": [
     ["previous","Previous slide","Trang chiếu trước","前のスライド"],
@@ -180,6 +181,7 @@ export const COMPONENT_LABELS: Readonly<Record<string, readonly LabelRow[]>> = {
     ["eyedropper","Pick color from screen","Lấy màu trên màn hình","画面から色を取得"],
     ["saved","Saved","Đã lưu","保存した色"],
     ["custom","Custom","Màu khác","その他の色"],
+    ["addSwatch","Add color","Thêm màu","色を追加"],
   ],
   "color-picker-modal": [
     ["title","Choose a color","Chọn màu","色を選択"],

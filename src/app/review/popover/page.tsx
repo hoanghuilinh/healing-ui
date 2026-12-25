@@ -65,7 +65,7 @@ function Row({ id, arrow, footer }: { id: string; arrow: boolean; footer: boolea
 
 export default function PopoverReview() {
   return (
-    <main className="flex flex-col items-start gap-xl p-xl">
+    <div className="flex flex-col items-start gap-xl p-xl">
       {spec.rows.map((r) => (
         <Row
           key={r.id}
@@ -74,6 +74,6 @@ export default function PopoverReview() {
           footer={(r as { props?: { showFooter?: boolean } }).props?.showFooter !== false}
         />
       ))}
-    </main>
+    </div>
   )
 }

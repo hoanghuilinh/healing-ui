@@ -281,3 +281,29 @@ test("date input: chữ gợi ý và câu lỗi theo ngôn ngữ", async ({ page
     expect(await problem(time)).toBe("")
   }
 })
+
+test("date input: khoảng ngày và ngày kèm giờ, gạch nối đứng ngay sau ngày đầu", async ({
+  page,
+}) => {
+  await page.goto(URL)
+  const pairs = page.locator("[data-date-input]", {
+    has: page.locator("[data-slot=input-group-text]"),
+  })
+  const filled = await pairs.evaluateAll((els) =>
+    els.flatMap((el) => {
+      const input = el.querySelector("input")!
+      if (!input.value) return []
+      const s = getComputedStyle(input)
+      const text = document.createElement("canvas").getContext("2d")!
+      text.font = s.font
+      // Chỗ trống trong ô, sau chữ.
+      return (
+        input.getBoundingClientRect().width -
+        parseFloat(s.paddingLeft) -
+        text.measureText(input.value).width
+      )
+    })
+  )
+  expect(filled.length).toBeGreaterThan(0)
+  for (const rest of filled) expect(rest).toBeLessThan(6)
+})

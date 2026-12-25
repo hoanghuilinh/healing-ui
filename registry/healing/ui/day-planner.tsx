@@ -3,6 +3,7 @@
 import * as React from "react"
 import { ClockIcon } from "@healing-icons/react"
 
+import { InlineText } from "@/registry/healing/lib/inline-text"
 import { useLabels, useLocale } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 
@@ -180,7 +181,9 @@ function DayPlannerRoot({
   const desiredTop = (d: Date) =>
     ((d.getHours() - from) * 60 + d.getMinutes()) * (HOUR / 60) + CARD_TOP
 
-  // Đẩy thẻ xuống khi chồng thẻ trước: đọc cỡ thật sau khi vẽ, gán top trực tiếp (React không quản top khi giá trị không đổi).
+  // Đẩy thẻ xuống khi chồng thẻ trước. HTML từ máy chủ: CSS tự canh theo đáy thẻ trước (anchor()).
+  // Sau đó JavaScript đọc cỡ thật, gán top trực tiếp: cho trình duyệt chưa có anchor() và để danh sách cao đủ thẻ cuối.
+  const anchorId = React.useId().replace(/\W/g, "")
   const listRef = React.useRef<HTMLOListElement>(null)
   const listKey = list.map((e) => `${e.id}:${e.start.getTime()}`).join("|")
   React.useLayoutEffect(() => {
@@ -209,12 +212,14 @@ function DayPlannerRoot({
       data-slot="day-planner"
       className={cn("flex min-w-0 flex-col gap-xl", className)}
     >
-      <div className="flex h-8 items-center">
-        {title ?? (
-          <h2 className="text-md font-semibold text-primary first-letter:uppercase">
-            {fmt.month.format(date)}
-          </h2>
-        )}
+      <div className="flex min-h-8 items-center">
+        <InlineText>
+          {title ?? (
+            <h2 className="text-md font-semibold text-primary first-letter:uppercase">
+              {fmt.month.format(date)}
+            </h2>
+          )}
+        </InlineText>
       </div>
       <div
         role="group"
@@ -300,12 +305,18 @@ function DayPlannerRoot({
             aria-label={labels.list(fmt.full.format(date))}
             className="relative"
           >
-            {list.map((e) => (
+            {list.map((e, i) => (
               <li
                 key={e.id}
                 data-top={desiredTop(e.start)}
-                style={{ top: desiredTop(e.start) }}
-                className="@container absolute inset-x-0 flex gap-lg rounded-xl bg-primary p-xl inset-ring inset-ring-(--color-border-secondary)"
+                style={
+                  {
+                    "--card-top": `${desiredTop(e.start)}px`,
+                    "--card-before": `--planner-${anchorId}-${i - 1}`,
+                    anchorName: `--planner-${anchorId}-${i}`,
+                  } as React.CSSProperties
+                }
+                className="@container absolute inset-x-0 top-(--card-top) flex gap-lg rounded-xl bg-primary p-xl inset-ring inset-ring-(--color-border-secondary) not-first:supports-[top:anchor(bottom)]:top-[max(var(--card-top),calc(anchor(var(--card-before)_bottom)+8px))]"
               >
                 <span
                   aria-hidden

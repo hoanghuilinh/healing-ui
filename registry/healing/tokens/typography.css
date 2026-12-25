@@ -260,3 +260,13 @@
   --font-weight-display-light: 300;
   --font-weight-display-light-italic: 300;
 }
+
+/*
+ * Từ dài không có dấu cách (email, đường dẫn, mã, tên tệp) xuống dòng thay vì tràn khỏi khung; chữ thường không đổi.
+ * break-word chứ không phải anywhere: anywhere tính lại bề rộng nhỏ nhất nên cột bảng bị ép còn vài ký tự.
+ */
+@layer base {
+  body {
+    overflow-wrap: break-word;
+  }
+}

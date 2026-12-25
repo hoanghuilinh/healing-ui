@@ -107,9 +107,9 @@ export default function EventCalendarPage() {
         <p>
           Lịch sự kiện: header với tháng, số tuần, điều hướng và chọn view; bốn
           view day, week (lưới giờ), month (chip sự kiện) và agenda (danh sách
-          nhóm theo ngày). Dưới 1024 week còn 3 ngày, ô tháng chỉ còn chấm màu.
-          Component chỉ hiển thị: tạo, sửa sự kiện do app xử lý qua onAddEvent,
-          onEventSelect.
+          nhóm theo ngày). Bố cục mobile (week còn 3 ngày, ô tháng chỉ còn chấm
+          màu) dùng khi màn dưới 1024 hoặc khung lịch hẹp hơn 640. Component chỉ
+          hiển thị: tạo, sửa sự kiện do app xử lý qua onAddEvent, onEventSelect.
         </p>
       }
       usage={CODE}
@@ -144,7 +144,7 @@ export default function EventCalendarPage() {
             level={3}
             id="month"
             title="Month"
-            note="Tối đa 3 chip mỗi ô, còn lại gom vào +N more. Thu hẹp dưới 1024 để xem bố cục mobile."
+            note="Tối đa 3 chip mỗi ô, còn lại gom vào +N more. Thu hẹp màn dưới 1024 để xem bố cục mobile."
           >
             <EventCalendarMonthDemo />
           </Section>
@@ -152,7 +152,7 @@ export default function EventCalendarPage() {
             level={3}
             id="week"
             title="Week"
-            note="Lưới giờ 96 mỗi giờ, hàng All day, vạch giờ hiện tại; sự kiện trùng giờ chia cột. Dưới 1024 hiện 3 ngày từ ngày đang xem."
+            note="Lưới giờ 96 mỗi giờ, hàng All day, vạch giờ hiện tại; sự kiện trùng giờ chia cột. Bố cục mobile hiện 3 ngày từ ngày đang xem."
           >
             <EventCalendarWeekDemo />
           </Section>
@@ -203,8 +203,13 @@ export default function EventCalendarPage() {
             (Figma .Calendar event details).
           </li>
           <li>
-            Tablet dùng bố cục mobile (Figma chỉ có desktop và mobile); ngưỡng
-            1024.
+            Tablet dùng bố cục mobile (Figma chỉ có desktop và mobile): màn dưới
+            1024. Lịch đặt trong cột hẹp hơn 640 trên màn rộng cũng vậy.
+          </li>
+          <li>
+            Tên sự kiện dài xuống dòng tới khi hết chiều cao ô (Figma vẽ một
+            dòng). Ô hẹp quá thì ẩn dòng giờ, nhãn giờ ở cột trái ẩn khi vạch
+            giờ hiện tại nằm sát nó.
           </li>
           <li>
             Màu chip lấy utility 50, 200, 700 theo color; chọn thì nền 700. Ô

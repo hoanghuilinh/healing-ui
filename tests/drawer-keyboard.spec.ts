@@ -1,45 +1,18 @@
-import { expect, test, type Locator, type Page } from "@playwright/test"
+import { expect, test, type Page } from "@playwright/test"
 
 import { settled } from "./settled"
+import {
+  expectVisible,
+  fakeKeyboard,
+  PHONE,
+  showKeyboard,
+} from "./virtual-keyboard"
 
 // Bàn phím ảo trong ngăn kéo (docs/mapping/drawer.md): ô đang gõ và chân ngăn nằm trong phần màn hình còn lại, trang phía sau
-// không trôi, đóng bàn phím thì ngăn về như cũ. Chromium không có bàn phím ảo nên giả bằng visualViewport như iOS, Android báo.
+// không trôi, đóng bàn phím thì ngăn về như cũ.
 
-declare global {
-  interface Window {
-    keyboard: (height: number) => void
-  }
-}
-
-const KEYBOARD = 336
-
-test.use({
-  viewport: { width: 390, height: 844 },
-  hasTouch: true,
-  isMobile: true,
-})
-
-test.beforeEach(async ({ page }) => {
-  await page.addInitScript(() => {
-    const viewport = Object.assign(new EventTarget(), {
-      width: window.innerWidth,
-      height: window.innerHeight,
-      offsetTop: 0,
-      offsetLeft: 0,
-      pageTop: 0,
-      pageLeft: 0,
-      scale: 1,
-    })
-    Object.defineProperty(window, "visualViewport", { value: viewport })
-    window.keyboard = (height) => {
-      viewport.height = window.innerHeight - height
-      viewport.dispatchEvent(new Event("resize"))
-    }
-  })
-})
-
-const showKeyboard = (page: Page, height = KEYBOARD) =>
-  page.evaluate((h) => window.keyboard(h), height)
+test.use(PHONE)
+test.beforeEach(({ page }) => fakeKeyboard(page))
 
 async function openDrawer(page: Page, name: string) {
   await page.goto("/review/drawer-keyboard")
@@ -48,26 +21,6 @@ async function openDrawer(page: Page, name: string) {
   const drawer = page.getByRole("dialog", { name })
   await settled(drawer)
   return drawer
-}
-
-/** Nằm trọn trên bàn phím và không bị đầu ngăn, chân ngăn đè lên. */
-async function expectVisible(target: Locator, keyboard = KEYBOARD) {
-  await expect
-    .poll(() =>
-      target.evaluate((element, height) => {
-        const box = element.getBoundingClientRect()
-        const at = (y: number) => {
-          const hit = document.elementFromPoint(box.x + box.width / 2, y)
-          return element === hit || element.contains(hit)
-        }
-        return (
-          box.bottom <= window.innerHeight - height &&
-          at(box.top + 2) &&
-          at(box.bottom - 2)
-        )
-      }, keyboard)
-    )
-    .toBe(true)
 }
 
 for (const name of [
@@ -151,7 +104,7 @@ test.describe("điện thoại nằm ngang", () => {
       const field = drawer.getByRole("textbox", { name: "Country" })
       await field.tap()
       await showKeyboard(page, 200)
-      await expectVisible(field, 200)
+      await expectVisible(field)
     })
   }
 })

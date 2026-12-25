@@ -11,6 +11,7 @@ import {
   type ImageFit,
   type ImageRotation,
 } from "@/registry/healing/lib/fill"
+import { FieldSide } from "@/registry/healing/lib/field-scope"
 import { useLabels, useLocale } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 import { Button } from "@/registry/healing/ui/button"
@@ -18,7 +19,8 @@ import { ButtonUtility } from "@/registry/healing/ui/button-utility"
 import {
   COLOR_CHECKER,
   DRAG_AREA,
-  groupRole,
+  type PickerFormProps,
+  PickerFrame,
 } from "@/registry/healing/ui/color-picker"
 import { FillView } from "@/registry/healing/ui/fill-view"
 import { Link } from "@/registry/healing/ui/link"
@@ -76,24 +78,27 @@ const LABELS: ImageFillPickerLabels = {
 type ImageFillPickerProps = Omit<
   React.ComponentProps<"div">,
   "defaultValue" | "onChange"
-> & {
-  /** null: chưa có ảnh. */
-  value?: ImageFill | null
-  defaultValue?: ImageFill | null
-  onValueChange?: (value: ImageFill) => void
-  /**
-   * Lưu tệp lên máy chủ rồi trả về địa chỉ ảnh; báo lỗi (reject) thì hiện câu thử lại. Không truyền thì dùng địa chỉ tạm
-   * của trình duyệt, chỉ sống tới khi đóng trang.
-   */
-  upload?: (file: File) => Promise<string>
-  /** Kiểu tệp nhận, như thuộc tính accept. Mặc định "image/*". */
-  accept?: string
-  /** Các mức chỉnh ảnh, theo thứ tự hiện. Mặc định cả bảy; mảng rỗng thì không có. */
-  adjustments?: readonly ImageAdjustment[]
-  labels?: Partial<ImageFillPickerLabels>
-  /** Bỏ khung (đặt trong Fill picker hoặc popover có khung riêng). Mặc định false. */
-  bare?: boolean
-}
+> &
+  PickerFormProps & {
+    /** Bắt buộc có ảnh. Dùng trong Field: chưa có thì Form báo lỗi và đưa focus tới nút chọn ảnh. */
+    required?: boolean
+    /** null: chưa có ảnh. */
+    value?: ImageFill | null
+    defaultValue?: ImageFill | null
+    onValueChange?: (value: ImageFill) => void
+    /**
+     * Lưu tệp lên máy chủ rồi trả về địa chỉ ảnh; báo lỗi (reject) thì hiện câu thử lại. Không truyền thì dùng địa chỉ tạm
+     * của trình duyệt, chỉ sống tới khi đóng trang.
+     */
+    upload?: (file: File) => Promise<string>
+    /** Kiểu tệp nhận, như thuộc tính accept. Mặc định "image/*". */
+    accept?: string
+    /** Các mức chỉnh ảnh, theo thứ tự hiện. Mặc định cả bảy; mảng rỗng thì không có. */
+    adjustments?: readonly ImageAdjustment[]
+    labels?: Partial<ImageFillPickerLabels>
+    /** Bỏ khung (đặt trong Fill picker hoặc popover có khung riêng). Mặc định false. */
+    bare?: boolean
+  }
 
 const FITS: readonly ImageFit[] = ["fill", "fit", "tile"]
 
@@ -189,9 +194,9 @@ function ImageFillPicker({
     value && change({ ...value, adjustments: { ...levels, [name]: level } })
 
   return (
-    <div
+    <PickerFrame
       data-slot="image-fill-picker"
-      role={groupRole(props)}
+      value={value ? JSON.stringify(value) : ""}
       className={cn(
         "flex w-80 max-w-full flex-col gap-2xl text-sm",
         !bare &&
@@ -369,7 +374,7 @@ function ImageFillPicker({
           </div>
         ) : null}
       </div>
-    </div>
+    </PickerFrame>
   )
 }
 
@@ -392,51 +397,53 @@ function LevelSlider({
   disabled: boolean
 }) {
   return (
-    <SliderPrimitive.Root
-      data-slot="image-fill-picker-slider"
-      min={-100}
-      max={100}
-      value={value}
-      disabled={disabled}
-      locale={locale}
-      format={{ signDisplay: "exceptZero" }}
-      thumbAlignment="edge"
-      onValueChange={(next, { reason }) => {
-        const pointer = reason === "drag" || reason === "track-press"
-        onValueChange(pointer && Math.abs(next) < 4 ? 0 : next)
-      }}
-      className="group/level data-disabled:opacity-50"
-    >
-      <SliderPrimitive.Control
-        {...DRAG_AREA}
-        className="flex h-5 w-full touch-none items-center select-none data-disabled:cursor-not-allowed"
+    <FieldSide>
+      <SliderPrimitive.Root
+        data-slot="image-fill-picker-slider"
+        min={-100}
+        max={100}
+        value={value}
+        disabled={disabled}
+        locale={locale}
+        format={{ signDisplay: "exceptZero" }}
+        thumbAlignment="edge"
+        onValueChange={(next, { reason }) => {
+          const pointer = reason === "drag" || reason === "track-press"
+          onValueChange(pointer && Math.abs(next) < 4 ? 0 : next)
+        }}
+        className="group/level data-disabled:opacity-50"
       >
-        <SliderPrimitive.Track className="relative h-3 w-full rounded-full border border-primary bg-tertiary">
-          <span
-            aria-hidden
-            className="absolute inset-y-0 bg-(--color-fg-brand-primary)"
-            style={{
-              // Tay nắm 16 nằm trong thanh nên quãng chạy ngắn hơn thanh 16; nửa quãng ứng với 100.
-              left: `calc(50% + (50% - 8px) * ${Math.min(value, 0) / 100})`,
-              width: `calc((50% - 8px) * ${Math.abs(value) / 100})`,
-            }}
-          />
-          <SliderPrimitive.Thumb
-            aria-labelledby={labelledBy}
-            className={cn(
-              "size-4 cursor-grab rounded-full border border-(--color-fg-quaternary) bg-(--color-white) shadow-md outline-none has-focus-visible:shadow-focus-ring-shadow-sm data-dragging:cursor-grabbing data-disabled:cursor-not-allowed",
-              // Vùng bấm 24.
-              "before:absolute before:-inset-1 before:rounded-full"
-            )}
-          >
-            <SliderPrimitive.Value
+        <SliderPrimitive.Control
+          {...DRAG_AREA}
+          className="flex h-5 w-full touch-none items-center select-none data-disabled:cursor-not-allowed"
+        >
+          <SliderPrimitive.Track className="relative h-3 w-full rounded-full border border-primary bg-tertiary">
+            <span
               aria-hidden
-              className="pointer-events-none absolute bottom-[calc(100%+6px)] left-1/2 z-1 hidden -translate-x-1/2 rounded-md bg-inverse-solid px-md py-xs text-xs font-semibold text-primary-on-inverse tabular-nums group-has-focus-visible/level:block group-data-dragging/level:block"
+              className="absolute inset-y-0 bg-(--color-fg-brand-primary)"
+              style={{
+                // Tay nắm 16 nằm trong thanh nên quãng chạy ngắn hơn thanh 16; nửa quãng ứng với 100.
+                left: `calc(50% + (50% - 8px) * ${Math.min(value, 0) / 100})`,
+                width: `calc((50% - 8px) * ${Math.abs(value) / 100})`,
+              }}
             />
-          </SliderPrimitive.Thumb>
-        </SliderPrimitive.Track>
-      </SliderPrimitive.Control>
-    </SliderPrimitive.Root>
+            <SliderPrimitive.Thumb
+              aria-labelledby={labelledBy}
+              className={cn(
+                "size-4 cursor-grab rounded-full border border-(--color-fg-quaternary) bg-(--color-white) shadow-md outline-none has-focus-visible:shadow-focus-ring-shadow-sm data-dragging:cursor-grabbing data-disabled:cursor-not-allowed",
+                // Vùng bấm 24.
+                "before:absolute before:-inset-1 before:rounded-full"
+              )}
+            >
+              <SliderPrimitive.Value
+                aria-hidden
+                className="pointer-events-none absolute bottom-[calc(100%+6px)] left-1/2 z-1 hidden -translate-x-1/2 rounded-md bg-inverse-solid px-md py-xs text-xs font-semibold text-primary-on-inverse tabular-nums group-has-focus-visible/level:block group-data-dragging/level:block"
+              />
+            </SliderPrimitive.Thumb>
+          </SliderPrimitive.Track>
+        </SliderPrimitive.Control>
+      </SliderPrimitive.Root>
+    </FieldSide>
   )
 }
 

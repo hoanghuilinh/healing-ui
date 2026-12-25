@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test"
+import { expect, test, type Locator } from "@playwright/test"
 
 import { background, token } from "./colors"
 
@@ -67,6 +67,23 @@ test("combobox: chọn nhiều, chip có tên nút X, Backspace", async ({ page 
   await expect(input).toHaveAttribute("aria-expanded", "false")
   await input.press("Backspace")
   await expect(chips).toHaveCount(1)
+})
+
+test("combobox: chọn nhiều, chip xuống dòng thì icon vẫn đứng giữa dòng đầu", async ({ page }) => {
+  await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
+  const sec = section(page, "multiple")
+  const chips = sec.locator("[data-slot=combobox-chip]")
+  const input = sec.getByRole("combobox", { name: "Người nhận" })
+  for (const name of ["Lê An", "Phạm Hoa"]) {
+    await input.fill(name)
+    await page.getByRole("option", { name }).click()
+  }
+  const box = async (el: Locator) => (await el.boundingBox())!
+  const first = await box(chips.first())
+  expect((await box(chips.last())).y).toBeGreaterThan(first.y + first.height)
+  const icon = await box(sec.locator("[data-align=inline-start] svg"))
+  expect(Math.abs(icon.y + icon.height / 2 - (first.y + first.height / 2))).toBeLessThanOrEqual(0.5)
 })
 
 test("combobox: chọn nhiều, Escape giữ lựa chọn, xoá chữ khi đóng; ô trống thì trả Escape ra ngoài", async ({ page }) => {

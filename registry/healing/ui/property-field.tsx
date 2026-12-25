@@ -3,6 +3,7 @@
 import * as React from "react"
 import { ChevronDownIcon } from "@healing-icons/react"
 
+import { InlineText } from "@/registry/healing/lib/inline-text"
 import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 
@@ -89,7 +90,7 @@ function PropertyFieldValue({ type = "text", placeholder, className, children, .
       {/* Không dùng aria-labelledby: chữ tắt trong avatar là trang trí nên sẽ bị báo thiếu trong tên nút (WCAG 2.5.3). */}
       <span className="sr-only">{label} </span>
       <span className={cn("flex min-w-0 flex-1 flex-wrap items-center gap-xs", empty && "text-placeholder")}>
-        {empty ? (placeholder ?? labels.empty) : children}
+        <InlineText>{empty ? (placeholder ?? labels.empty) : children}</InlineText>
       </span>
       {type === "select" && (
         <ChevronDownIcon

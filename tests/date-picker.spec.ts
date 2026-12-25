@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test"
+import { expect, test, type Locator, type Page } from "@playwright/test"
 import { settled } from "./settled"
 
 // Date picker: cỡ lịch nổi theo Figma (.Date picker menu single-date 328 × 504, dual-dates 808 × 452),
@@ -42,6 +42,108 @@ test("date picker: cỡ lịch nổi như Figma", async ({ page }) => {
   await expect(content).toHaveCSS("height", "452px")
 })
 
+test("date picker: nút ở giữa màn điện thoại thì cả bảng vẫn nằm trong màn", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 664 })
+  await openPage(page)
+  const content = page.locator('[data-slot="date-picker-content"]')
+  // Một ngày, khoảng ngày, ngày và giờ.
+  for (const [index, height] of [
+    [0, 504],
+    [1, 548],
+    [3, 552],
+  ]) {
+    const trigger = page.locator('[data-slot="date-picker-trigger"]').nth(index)
+    await trigger.evaluate((el) =>
+      el.scrollIntoView({ block: "center", behavior: "instant" })
+    )
+    await trigger.click()
+    await settled(content)
+    const box = (await content.boundingBox())!
+    expect(box.height).toBe(height)
+    expect(box.y).toBeGreaterThan(0)
+    expect(box.y + box.height).toBeLessThan(664)
+    await page.keyboard.press("Escape")
+    await expect(content).toHaveCount(0)
+  }
+})
+
+test("date picker: màn thấp thì lịch cuộn, chân bảng đứng yên và không che ngày đang focus", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 844, height: 390 })
+  await openPage(page)
+  const content = page.locator('[data-slot="date-picker-content"]')
+  // Thả xuống (một ngày, khoảng ngày), hộp thoại (một ngày, khoảng ngày).
+  for (const index of [0, 1, 4, 5]) {
+    await page.locator('[data-slot="date-picker-trigger"]').nth(index).click()
+    await settled(content)
+    const box = (await content.boundingBox())!
+    expect(box.y).toBeGreaterThan(0)
+    expect(box.y + box.height).toBeLessThan(390)
+
+    const apply = content.getByRole("button", { name: "Apply" })
+    const at = async () => (await apply.boundingBox())!.y
+    const before = await at()
+    expect(before).toBeLessThan(box.y + box.height)
+    // Đi hết cả tháng: ngày nào cũng nằm trên chân bảng.
+    await page.keyboard.press("PageDown")
+    for (let row = 0; row < 7; row++) {
+      await page.keyboard.press("ArrowDown")
+      const gap = await content.evaluate((el) => {
+        const day = document.activeElement as HTMLElement
+        const footer = el.querySelector(".sticky")!
+        return (
+          footer.getBoundingClientRect().top -
+          day.getBoundingClientRect().bottom
+        )
+      })
+      expect(gap, `khung ${index}, hàng ${row}`).toBeGreaterThanOrEqual(0)
+    }
+    expect(await at()).toBe(before)
+    await page.keyboard.press("Escape")
+    await expect(content).toHaveCount(0)
+  }
+})
+
+test("date picker: phóng to 400% thì chân bảng cuộn cùng lịch, không che mất lịch", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 256 })
+  await openPage(page)
+  const content = page.locator('[data-slot="date-picker-content"]')
+  // Khoảng ngày có preset: chân ba hàng cao 164. Thả xuống, rồi hộp thoại.
+  for (const index of [1, 5]) {
+    await page.locator('[data-slot="date-picker-trigger"]').nth(index).click()
+    await settled(content)
+    // Phần lịch đang thấy: từ mép trên khung tới chân bảng (hoặc hết khung khi chân nằm bên dưới).
+    const room = await content.evaluate((el) => {
+      const frame = el.getBoundingClientRect()
+      const footer = el.querySelector(".sticky")!.getBoundingClientRect()
+      return Math.min(footer.top, frame.bottom) - frame.top
+    })
+    expect(room).toBeGreaterThan(160)
+    await page.keyboard.press("PageDown")
+    for (let row = 0; row < 7; row++) {
+      await page.keyboard.press("ArrowDown")
+      const seen = await content.evaluate(() => {
+        const day = document.activeElement!
+        const { x, width, top, bottom } = day.getBoundingClientRect()
+        return [top + 3, bottom - 3].every((y) =>
+          day.contains(document.elementFromPoint(x + width / 2, y))
+        )
+      })
+      expect(seen, `khung ${index}, hàng ${row}`).toBe(true)
+    }
+    const apply = content.getByRole("button", { name: "Apply" })
+    await apply.scrollIntoViewIfNeeded()
+    await expect(apply).toBeInViewport({ ratio: 1 })
+    await page.keyboard.press("Escape")
+    await expect(content).toHaveCount(0)
+  }
+})
+
 test("date picker: chọn là nháp, Apply đổi, Cancel giữ", async ({ page }) => {
   await openPage(page)
   const trigger = page.locator('[data-slot="date-picker-trigger"]').first()
@@ -82,6 +184,73 @@ test("date picker: chọn là nháp, Apply đổi, Cancel giữ", async ({ page 
   await dialog.getByRole("button", { name: "Today" }).click()
   await dialog.getByRole("button", { name: "Apply" }).click()
   await expect(trigger).toHaveText("Oct 30, 2026")
+})
+
+test("date picker: mở bằng phím hay chuột đều đứng ngay ở ngày đang chọn, chưa chọn thì hôm nay", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 1000 })
+  await openPage(page)
+  const trigger = page.locator('[data-slot="date-picker-trigger"]').first()
+  const dialog = page.getByRole("dialog", { name: "Choose date" })
+  const day = (name: string) => dialog.getByRole("button", { name })
+
+  await trigger.focus()
+  await page.keyboard.press("Enter")
+  await expect(day("Friday, October 30, 2026")).toBeFocused()
+  await page.keyboard.press("ArrowLeft")
+  await page.keyboard.press("Enter")
+  await expect(day("Thursday, October 29, 2026")).toHaveAttribute(
+    "data-selected",
+    "true"
+  )
+  await dialog.getByRole("button", { name: "Apply" }).click()
+  await expect(trigger).toHaveText("Oct 29, 2026")
+
+  await trigger.click()
+  await expect(day("Thursday, October 29, 2026")).toBeFocused()
+  await page.keyboard.press("Escape")
+
+  // Khoảng ngày: cột preset đứng trước lịch, focus vẫn vào ngày đầu của khoảng. Hộp thoại cũng vậy.
+  await page.getByRole("button", { name: "Oct 8, 2026" }).first().click()
+  await expect(
+    page.getByRole("button", { name: "Thursday, October 8, 2026, selected" })
+  ).toBeFocused()
+  await page.keyboard.press("Escape")
+  await page.getByRole("button", { name: "Modal: one date" }).click()
+  await expect(day("Friday, October 30, 2026")).toBeFocused()
+})
+
+test("date picker: lịch canh mép phải nút như Figma, trong Field canh mép trái như ô nhập", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 1000 })
+  const edges = async (trigger: Locator) => {
+    // Đủ chỗ bên dưới: không thì lịch lật sang cạnh khác của nút.
+    await trigger.evaluate((el) =>
+      el.scrollIntoView({ block: "start", behavior: "instant" })
+    )
+    const content = page.locator('[data-slot="date-picker-content"]')
+    // Lịch vừa đóng còn mờ dần: đợi nó mất hẳn.
+    await expect(content).toHaveCount(0)
+    await trigger.click()
+    await settled(content)
+    const [button, panel] = [
+      (await trigger.boundingBox())!,
+      (await content.boundingBox())!,
+    ]
+    return {
+      left: Math.round(panel.x - button.x),
+      right: Math.round(panel.x + panel.width - button.x - button.width),
+    }
+  }
+  const toolbar = await lab(page, "Date picker edges")
+  const triggers = toolbar.locator('[data-slot="date-picker-trigger"]')
+  expect((await edges(triggers.nth(0))).right).toBe(0)
+  await page.keyboard.press("Escape")
+  expect((await edges(triggers.nth(1))).left).toBe(0)
+  await page.keyboard.press("Escape")
+  expect((await edges(triggers.nth(2))).right).toBe(0)
 })
 
 test("date picker: khoảng ngày, preset, ô từ đến", async ({ page }) => {
@@ -191,6 +360,11 @@ test("date picker modal: hộp thoại giữa màn hình, cỡ như menu", async
   await expect(range).toHaveCSS("width", "808px")
   await expect(range).toHaveCSS("height", "452px")
   await settled(range)
+  // Hai tháng đứng cạnh nhau.
+  const months = range.locator("[data-slot=calendar-month]")
+  expect((await months.nth(0).boundingBox())!.y).toBe(
+    (await months.nth(1).boundingBox())!.y
+  )
   await range.getByRole("button", { name: "This week" }).click()
   await range.getByRole("button", { name: "Apply" }).click()
   await expect(

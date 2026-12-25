@@ -4,7 +4,7 @@ Figma Navigation bar 14391:111 (iOS, 50 biến thể) và Top app bar 16516:663 
 
 | Figma | Code | Ghi chú |
 |---|---|---|
-| Navigation bar | `platform="ios"` | Thanh 56 (đệm 6 16, khe 8); cột nút tối thiểu 96 để tiêu đề giữa màn; nút IconButton lg 44 |
+| Navigation bar | `platform="ios"` | Thanh 56 (đệm 6 16, khe 8); hai bên nút chia đều phần còn lại nên tiêu đề giữa màn (Figma để mỗi cột tối thiểu 96; code không giữ số này vì tiêu đề dài bị cắt trong khi hai bên còn trống); nút IconButton lg 44 |
 | style default | `variant="default"` | Tiêu đề Text md Semibold |
 | style title-2-line | `variant="default"` + `subtitle` | Tiêu đề Text sm Semibold, phụ đề Text xs Medium |
 | style large-title | `variant="large-title"` | Hàng nút 44, khe 6, tiêu đề Display xs Bold, phụ đề Text sm Medium text-secondary, đệm dưới 16 |

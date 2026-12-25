@@ -9,7 +9,7 @@ type Tone = "brand" | "neutral" | "success" | "warning" | "error"
 
 export default function ProgressReview() {
   return (
-    <main className="flex flex-col items-start gap-xl p-xl">
+    <div className="flex flex-col items-start gap-xl p-xl">
       {spec.rows.map((r) => (
         <div key={r.id} id={r.id} data-review-row className="inline-flex w-fit items-center gap-md bg-primary p-xl">
           {r.variants.map((v, i) => (
@@ -25,6 +25,6 @@ export default function ProgressReview() {
           ))}
         </div>
       ))}
-    </main>
+    </div>
   )
 }

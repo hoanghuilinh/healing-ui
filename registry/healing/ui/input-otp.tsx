@@ -3,6 +3,7 @@
 import * as React from "react"
 import { OTPField as OTPFieldPrimitive } from "@base-ui/react/otp-field"
 
+import { FieldSide } from "@/registry/healing/lib/field-scope"
 import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 
@@ -91,15 +92,17 @@ function InputOTP({
     )
   return (
     <InputOTPContext.Provider value={value}>
-      <OTPFieldPrimitive.Root
-        data-slot="input-otp"
-        data-size={size}
-        length={length}
-        className={cn("group/input-otp flex max-w-full min-w-0 items-center", GAP[size], className)}
-        {...props}
-      >
-        {auto}
-      </OTPFieldPrimitive.Root>
+      <FieldSide auto="entry">
+        <OTPFieldPrimitive.Root
+          data-slot="input-otp"
+          data-size={size}
+          length={length}
+          className={cn("group/input-otp flex max-w-full min-w-0 items-center", GAP[size], className)}
+          {...props}
+        >
+          {auto}
+        </OTPFieldPrimitive.Root>
+      </FieldSide>
     </InputOTPContext.Provider>
   )
 }

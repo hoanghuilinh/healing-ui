@@ -70,7 +70,7 @@ function Body({ type }: { type: string }) {
 
 export default function MessageMediaReview() {
   return (
-    <main className="flex flex-col items-start gap-xl p-xl">
+    <div className="flex flex-col items-start gap-xl p-xl">
       {spec.rows.map((r) => (
         <div key={r.id} id={r.id} data-review-row className="inline-flex w-fit items-start gap-4xl bg-primary p-xl">
           {(r.variants as V[]).map((v, i) => {
@@ -85,6 +85,6 @@ export default function MessageMediaReview() {
           })}
         </div>
       ))}
-    </main>
+    </div>
   )
 }

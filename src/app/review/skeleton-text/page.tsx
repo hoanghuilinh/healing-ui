@@ -6,7 +6,7 @@ import spec from "../../../../scripts/review/skeleton-text.json"
 // Figma rộng 320; tắt nhấp nháy để ảnh chụp đứng yên.
 export default function SkeletonTextReview() {
   return (
-    <main className="flex flex-col items-start gap-xl p-xl [&_*]:animate-none!">
+    <div className="flex flex-col items-start gap-xl p-xl [&_*]:animate-none!">
       {spec.rows.map((r) => (
         <div key={r.id} id={r.id} data-review-row className="inline-flex w-fit items-center gap-md bg-primary p-xl">
           {r.variants.map((v, i) => (
@@ -14,6 +14,6 @@ export default function SkeletonTextReview() {
           ))}
         </div>
       ))}
-    </main>
+    </div>
   )
 }

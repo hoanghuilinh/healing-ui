@@ -15,7 +15,7 @@ import spec from "../../../../scripts/review/carousel-image.json"
 // Figma tô ảnh; khung tạm thay ảnh bằng nền bg-tertiary để so được, nên slide ở đây để trống.
 export default function CarouselImageReview() {
   return (
-    <main className="flex flex-col items-start gap-xl p-xl">
+    <div className="flex flex-col items-start gap-xl p-xl">
       {spec.rows.map((r) => {
         const { size } = r.variants[0] as { size: "md" | "lg" }
         return (
@@ -33,6 +33,6 @@ export default function CarouselImageReview() {
           </div>
         )
       })}
-    </main>
+    </div>
   )
 }

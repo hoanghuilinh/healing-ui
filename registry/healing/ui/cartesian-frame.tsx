@@ -6,6 +6,7 @@ import {
   DefaultZIndexes,
   Rectangle,
   ReferenceLine,
+  Text,
   useActiveTooltipLabel,
   useChartWidth,
   useIsTooltipActive,
@@ -24,10 +25,12 @@ import {
   ChartTooltipContent,
 } from "@/registry/healing/ui/chart"
 import {
+  ChartAxisLabel,
   ChartDataTable,
   ChartLegendList,
   ChartTooltipFrame,
   chartColor,
+  chartTextWidth,
   useChartText,
   type ChartConfig,
   type ChartLegendItem,
@@ -148,6 +151,7 @@ const axisDomain = (ticks: readonly number[]): [number, number] => [
   ticks[ticks.length - 1] ?? 1,
 ]
 
+type Anchor = "start" | "middle" | "end"
 type TickProps = {
   x?: number | string
   y?: number | string
@@ -155,22 +159,57 @@ type TickProps = {
   payload?: { value?: unknown }
 }
 
-/** Vị trí nhãn của điểm đang trỏ trên trục danh mục. */
-function useActiveLabelX() {
+/** Bề rộng ước tính của nhãn 12 px dài nhất: đủ để biết nhãn có vừa ô không. */
+const labelWidth = (labels: readonly string[]) =>
+  Math.max(0, ...labels.map(chartTextWidth))
+
+/** Viên thuốc nhãn của điểm đang trỏ: tâm nằm ở điểm đó, sát mép thì dời vào để không ra khỏi biểu đồ. */
+function useActiveLabel() {
   const label = useActiveTooltipLabel()
   const shown = useIsTooltipActive()
   const scale = useXAxisScale()
+  const chart = useChartWidth() ?? 0
   if (!shown || label == null) return null
-  const x = scale?.(label, { position: "middle" })
-  return x == null ? null : { x, label: rowText(label) }
+  const at = scale?.(label, { position: "middle" })
+  if (at == null) return null
+  const text = rowText(label)
+  const half = Math.min(chart, chartTextWidth(text) + 12) / 2
+  const x = Math.min(Math.max(at, half), chart - half)
+  return {
+    label: text,
+    x,
+    /** Chỗ trống mỗi bên của tâm. */
+    room: Math.min(x, chart - x),
+    /** Viên thuốc có đè lên nhãn rộng width, neo ở mốc x không. */
+    covers: (edge: number, width: number, anchor: Anchor) => {
+      const shift = anchor === "middle" ? 0 : anchor === "start" ? 0.5 : -0.5
+      return Math.abs(x - edge - shift * width) < half + width / 2
+    },
+  }
 }
 
 /** Mỗi nhãn cần ngần này bề rộng khi trục có nhiều mốc (Figma Candlestick: ô 58 thì cách một nhãn). */
 const LABEL_SPACE = 72
 
-/** Bề rộng của nhãn 12 px dài nhất, ước theo 7 px mỗi ký tự: đủ để biết nhãn có vừa ô không. */
-const labelWidth = (labels: readonly string[]) =>
-  Math.max(0, ...labels.map((label) => label.length)) * 7
+/** Chữ SVG xuống dòng, có dấu ba chấm: Recharts đo chữ ở ngoài biểu đồ nên cỡ chữ và màu phải ghi thẳng, class không tới. */
+const WRAP = {
+  lineHeight: "1.25em",
+  style: { fontSize: "0.75rem" },
+  fill: "var(--color-text-quaternary)",
+} as const
+
+/** Tên danh mục không vừa ô: hiện hai dòng rồi mới có dấu ba chấm. Nhiều mốc mà tên vẫn ngắn (ngày, tháng) thì chỉ bỏ bớt nhãn. */
+function useLongLabels(labels: readonly string[]) {
+  const plot = usePlotArea()
+  if (!plot || !labels.length) return false
+  const slot = plot.width / labels.length
+  const width = labelWidth(labels)
+  return (
+    width > LABEL_SPACE &&
+    width + 8 > slot &&
+    (slot >= LABEL_SPACE || width > plot.width / 3)
+  )
+}
 
 /** Nhãn trục danh mục nằm ngang; khung hẹp không đủ chỗ thì chỉ hiện đầu và cuối. Nhường chỗ cho nhãn đang trỏ. */
 function CategoryTick({
@@ -180,6 +219,7 @@ function CategoryTick({
   visibleTicksCount = 0,
   count = 0,
   even = false,
+  long = false,
 }: TickProps & {
   /** Recharts tự truyền: số nhãn còn lại sau khi bỏ nhãn đè nhau. */
   visibleTicksCount?: number
@@ -187,29 +227,75 @@ function CategoryTick({
   count?: number
   /** Trục có quá nhiều mốc: cách đều vài mốc mới hiện một nhãn. */
   even?: boolean
+  /** Tên dài hơn ô: xuống hai dòng rồi mới có dấu ba chấm. */
+  long?: boolean
 }) {
   const plot = usePlotArea()
   const compact = (useChartWidth() ?? 0) < COMPACT
-  const active = useActiveLabelX()
+  const active = useActiveLabel()
   if (!plot) return null
-  const step = even
-    ? Math.ceil(LABEL_SPACE / (plot.width / visibleTicksCount))
-    : 1
+  const slot = plot.width / visibleTicksCount
+  const step = even || long ? Math.ceil(LABEL_SPACE / slot) : 1
   const ends = compact && (step > 1 || visibleTicksCount < count)
   const first = index === 0
   const last = index === visibleTicksCount - 1
   if (ends ? !first && !last : index % step) return null
   const edge = ends ? (first ? plot.x : plot.x + plot.width) : Number(x)
-  if (active && Math.abs(active.x - edge) < (ends ? 48 : 24)) return null
+  const label = rowText(payload?.value)
+  const anchor: Anchor = ends ? (first ? "start" : "end") : "middle"
+  const room = long ? (ends ? plot.width / 2 : step * slot) - 8 : Infinity
+  if (active?.covers(edge, Math.min(room, chartTextWidth(label)), anchor))
+    return null
+  const place = {
+    className: TICK,
+    x: edge,
+    y: plot.y + plot.height + 26,
+    textAnchor: anchor,
+  }
+  if (!long) return <text {...place}>{label}</text>
   return (
-    <text
-      className={TICK}
-      x={edge}
-      y={plot.y + plot.height + 26}
-      textAnchor={ends ? (first ? "start" : "end") : "middle"}
+    <Text
+      {...WRAP}
+      {...place}
+      width={room}
+      maxLines={2}
+      // Dòng đầu đứng đúng chỗ của nhãn một dòng.
+      verticalAnchor="start"
+      capHeight="0em"
     >
-      {rowText(payload?.value)}
-    </text>
+      {label}
+    </Text>
+  )
+}
+
+/** Trục danh mục của biểu đồ dọc: chừa hai dòng khi tên dài. */
+function CategoryAxis({
+  index,
+  labels,
+  show,
+  tick,
+}: {
+  index: string
+  /** Tên của mọi danh mục, theo thứ tự. */
+  labels: readonly string[]
+  show: boolean
+  tick?: React.ReactElement<SVGElement>
+}) {
+  const long = useLongLabels(labels) && !tick
+  return (
+    <XAxis
+      dataKey={index}
+      scale="band"
+      height={show ? (long ? 45 : 30) : 8}
+      axisLine={false}
+      tickLine={false}
+      interval={tick || long ? 0 : "preserveStartEnd"}
+      tick={
+        show
+          ? (tick ?? <CategoryTick count={labels.length} long={long} />)
+          : false
+      }
+    />
   )
 }
 
@@ -241,18 +327,19 @@ function PlotLayer({ children }: { children: React.ReactNode }) {
 /** Nhãn trục X của điểm đang trỏ, dạng viên thuốc (Figma X label trong Tooltip). */
 function ActiveCategoryLabel() {
   const plot = usePlotArea()
-  const active = useActiveLabelX()
+  const active = useActiveLabel()
   if (!plot || !active) return null
   return (
     <foreignObject
-      x={active.x - 60}
+      data-slot="chart-active-label"
+      x={active.x - active.room}
       y={plot.y + plot.height + 12}
-      width={120}
+      width={active.room * 2}
       height={20}
       className="pointer-events-none overflow-visible"
     >
       <div className="flex justify-center">
-        <span className="rounded-full bg-quaternary px-sm py-xxs text-xs whitespace-nowrap text-primary forced-edge">
+        <span className="truncate rounded-full bg-quaternary px-sm py-xxs text-xs text-primary forced-edge">
           {active.label}
         </span>
       </div>
@@ -266,12 +353,33 @@ function SideTick({
   payload,
   side = "left",
   format,
+  wrap,
 }: TickProps & {
   side?: "left" | "right"
   format: (value: unknown) => string
+  /** Tên danh mục: rộng tối đa width, xuống dòng khi ô (vùng vẽ chia cho count) đủ cao, còn dài thì có dấu ba chấm. */
+  wrap?: { width: number; count: number }
 }) {
   const plot = usePlotArea()
   if (!plot) return null
+  if (wrap)
+    return (
+      <Text
+        {...WRAP}
+        className={TICK}
+        x={plot.x - 8}
+        y={Number(y)}
+        width={wrap.width}
+        maxLines={Math.min(
+          3,
+          Math.max(1, Math.floor(plot.height / wrap.count / 15))
+        )}
+        textAnchor="end"
+        verticalAnchor="middle"
+      >
+        {format(payload?.value)}
+      </Text>
+    )
   return (
     <text
       className={TICK}
@@ -285,7 +393,7 @@ function SideTick({
   )
 }
 
-/** Nhãn mốc sự kiện: chip nền bg-primary, viền border-secondary. */
+/** Nhãn mốc sự kiện: chip nền bg-primary, viền border-secondary. Bên phải vạch không đủ chỗ thì sang bên trái. */
 function AnnotationChip({
   viewBox,
   label,
@@ -293,17 +401,53 @@ function AnnotationChip({
   viewBox?: { x?: number; y?: number }
   label: string
 }) {
+  const plot = usePlotArea()
+  if (!plot) return null
+  const x = viewBox?.x ?? 0
+  const right = plot.x + plot.width - x - 4
+  const left = x - plot.x - 4
+  const flip = right < chartTextWidth(label) + 12 && left > right
+  const width = Math.max(0, flip ? left : right)
   return (
     <foreignObject
-      x={(viewBox?.x ?? 0) + 4}
+      data-slot="chart-annotation"
+      x={flip ? x - 4 - width : x + 4}
       y={(viewBox?.y ?? 0) - 8}
-      width={160}
+      width={width}
       height={24}
     >
-      <span className="inline-block rounded-xs border border-secondary bg-primary px-[5px] py-px text-xs font-medium whitespace-nowrap text-secondary">
-        {label}
-      </span>
+      <div className={cn("flex", flip && "justify-end")}>
+        <span className="truncate rounded-xs border border-secondary bg-primary px-[5px] py-px text-xs font-medium text-secondary">
+          {label}
+        </span>
+      </div>
     </foreignObject>
+  )
+}
+
+/** Tên của đường mục tiêu, trên đường ở mép trái vùng vẽ: tối đa hai dòng. */
+function ReferenceLabel({
+  viewBox,
+  label,
+}: {
+  viewBox?: { x?: number; y?: number; width?: number }
+  label: string
+}) {
+  return (
+    <ZIndexLayer zIndex={DefaultZIndexes.label}>
+      <Text
+        {...WRAP}
+        style={{ ...WRAP.style, fontWeight: 500 }}
+        fill="var(--color-text-tertiary)"
+        className={cn(HALO, "text-xs font-medium")}
+        x={(viewBox?.x ?? 0) + 2}
+        y={(viewBox?.y ?? 0) - 2}
+        width={Math.max(0, (viewBox?.width ?? 0) - 4)}
+        maxLines={2}
+      >
+        {label}
+      </Text>
+    </ZIndexLayer>
   )
 }
 
@@ -522,7 +666,6 @@ function CartesianFrame({
     })),
     ...(extra ? [{ ...extra, swatch: "dashed" as const, fixed: true }] : []),
   ]
-  const axisLabel = "text-sm font-medium text-secondary"
   return (
     <figure
       data-slot={slot}
@@ -539,16 +682,7 @@ function CartesianFrame({
         />
       )}
       <div className="flex min-w-0">
-        {yAxisLabel && (
-          <span
-            className={cn(
-              axisLabel,
-              "flex w-5 shrink-0 rotate-180 items-center justify-center [writing-mode:vertical-rl]"
-            )}
-          >
-            {yAxisLabel}
-          </span>
-        )}
+        {yAxisLabel && <ChartAxisLabel>{yAxisLabel}</ChartAxisLabel>}
         <div className="min-w-0 flex-1">
           <ChartContainer
             config={config}
@@ -558,20 +692,13 @@ function CartesianFrame({
             {children}
           </ChartContainer>
           {xAxisLabel && (
-            <span className={cn(axisLabel, "block text-center")}>
+            <span className="block text-center text-sm font-medium text-secondary">
               {xAxisLabel}
             </span>
           )}
         </div>
         {rightLabel && (
-          <span
-            className={cn(
-              axisLabel,
-              "flex w-5 shrink-0 items-center justify-center [writing-mode:vertical-rl]"
-            )}
-          >
-            {rightLabel}
-          </span>
+          <ChartAxisLabel side="right">{rightLabel}</ChartAxisLabel>
         )}
       </div>
       <ChartDataTable
@@ -677,19 +804,12 @@ function cartesianLayers({
       showGridLines && (
         <CartesianGrid key="grid" vertical={false} stroke={GRID} />
       ),
-      <XAxis
+      <CategoryAxis
         key="x"
-        dataKey={index}
-        scale="band"
-        height={showXAxis ? 30 : 8}
-        axisLine={false}
-        tickLine={false}
-        interval={tick ? 0 : "preserveStartEnd"}
-        tick={
-          showXAxis
-            ? (tick ?? <CategoryTick count={chart.data.length} />)
-            : false
-        }
+        index={index}
+        labels={chart.data.map((row) => rowText(row[index]))}
+        show={showXAxis}
+        tick={tick}
       />,
       <YAxis
         key="y"
@@ -737,14 +857,9 @@ function cartesianLayers({
           stroke="var(--color-fg-quaternary)"
           strokeDasharray="4 4"
           ifOverflow="visible"
-          label={{
-            value: referenceLine.label ?? text.labels.target,
-            position: "insideBottomLeft",
-            offset: 2,
-            // Recharts ghi fill thẳng vào style của chữ: class fill-* không đè được.
-            fill: "var(--color-text-tertiary)",
-            className: cn(HALO, "text-xs font-medium"),
-          }}
+          label={
+            <ReferenceLabel label={referenceLine.label ?? text.labels.target} />
+          }
         />
       ),
       annotation && (
@@ -783,7 +898,7 @@ export {
   rowText,
   SideTick,
   TICK,
-  useActiveLabelX,
+  useActiveLabel,
   usePlotScale,
   useSeries,
 }

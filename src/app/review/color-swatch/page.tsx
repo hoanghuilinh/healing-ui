@@ -2,7 +2,7 @@
 
 import { RadioGroup } from "@base-ui/react/radio-group"
 
-import { ColorSwatch, ColorSwatchItem } from "@/registry/healing/ui/color-picker"
+import { ColorSwatch, ColorSwatchAction, type ColorSwatchActionSize, ColorSwatchItem } from "@/registry/healing/ui/color-picker"
 
 import spec from "../../../../scripts/review/color-swatch.json"
 
@@ -13,18 +13,20 @@ const SIZE: Record<string, string> = { sm: "size-4", md: "size-5", lg: "size-6",
 
 export default function ColorSwatchReview() {
   return (
-    <main className="flex flex-col items-start gap-xl p-xl">
+    <div className="flex flex-col items-start gap-xl p-xl">
       {spec.rows.map((r) => (
         <div key={r.id} id={r.id} data-review-row className="inline-flex w-fit items-center gap-md bg-primary p-xl">
           {r.id === "size"
             ? r.variants.map((v) => <ColorSwatch key={v.size} color={COLOR} className={SIZE[v.size]} />)
-            : r.variants.map((v, i) => (
-                <RadioGroup key={i} aria-label="Màu" defaultValue={v.selected === "true" ? "a" : undefined} className="flex">
-                  <ColorSwatchItem value="a" color={COLOR} aria-label="Brand" className="-m-xxs" />
-                </RadioGroup>
-              ))}
+            : r.id === "action"
+              ? r.variants.map((v) => <ColorSwatchAction key={v.size} size={v.size as ColorSwatchActionSize} />)
+              : r.variants.map((v, i) => (
+                  <RadioGroup key={i} aria-label="Màu" defaultValue={v.selected === "true" ? "a" : undefined} className="flex">
+                    <ColorSwatchItem value="a" color={COLOR} aria-label="Brand" className="-m-xxs" />
+                  </RadioGroup>
+                ))}
         </div>
       ))}
-    </main>
+    </div>
   )
 }

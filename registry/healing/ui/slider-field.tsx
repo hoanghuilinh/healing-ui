@@ -4,6 +4,7 @@ import * as React from "react"
 import { flushSync } from "react-dom"
 import { Slider as SliderPrimitive } from "@base-ui/react/slider"
 
+import { FieldSide, useFieldDisabled } from "@/registry/healing/lib/field-scope"
 import { useLocale } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 
@@ -68,10 +69,11 @@ function SliderField({
   step = 1,
   format,
   locale: localeProp,
-  disabled,
+  disabled: disabledProp,
   className,
   ...props
 }: SliderFieldProps) {
+  const disabled = useFieldDisabled(disabledProp)
   const sharedLocale = useLocale()
   const locale = localeProp ?? sharedLocale
   const [inner, setInner] = React.useState(defaultValue ?? min)
@@ -103,101 +105,103 @@ function SliderField({
   }
 
   return (
-    <SliderPrimitive.Root
-      data-slot="slider-field"
-      data-size={size}
-      data-tone={tone}
-      data-editing={editing || undefined}
-      // Chữ mờ 50% khi tắt (WCAG miễn tương phản cho thành phần bị tắt); aria-disabled cho trình đọc và axe biết.
-      aria-disabled={disabled || undefined}
-      value={value}
-      onValueChange={(v) => commit(v as number)}
-      min={min}
-      max={max}
-      step={step}
-      format={format}
-      locale={locale}
-      disabled={disabled}
-      className={cn("group/slider-field w-full data-disabled:opacity-50 data-disabled:hover-off", className)}
-      {...props}
-    >
-      <SliderPrimitive.Control
-        data-slot="slider-field-control"
-        // Trong Drawer: vuốt ở đây là kéo núm, không phải kéo ngăn. Thiếu dòng này thì núm dừng giữa chừng.
-        data-base-ui-swipe-ignore=""
-        className={cn(
-          "relative isolate flex w-full touch-none items-center gap-md overflow-hidden rounded-md bg-primary shadow-xs select-none",
-          "cursor-ew-resize data-disabled:cursor-not-allowed",
-          // Viền vẽ ở lớp ::after nằm trên thanh tô (như khung Border của Figma).
-          "after:pointer-events-none after:absolute after:inset-0 after:z-10 after:rounded-[inherit] after:inset-ring after:inset-ring-(--color-border-control)",
-          "hover:after:inset-ring-(--color-border-control-hover) data-dragging:after:inset-ring-(--color-border-control-hover)",
-          "has-[input[type=range]:focus-visible]:shadow-focus-ring-shadow-xs",
-          // Đang gõ: viền brand 2 px và vòng focus (Figma state=typing), ẩn thanh tô.
-          "group-data-editing/slider-field:cursor-text group-data-editing/slider-field:shadow-focus-ring-shadow-xs",
-          "group-data-editing/slider-field:after:inset-ring-2 group-data-editing/slider-field:after:inset-ring-(--color-border-brand)",
-          SIZE[size]
-        )}
+    <FieldSide auto="entry">
+      <SliderPrimitive.Root
+        data-slot="slider-field"
+        data-size={size}
+        data-tone={tone}
+        data-editing={editing || undefined}
+        // Chữ mờ 50% khi tắt (WCAG miễn tương phản cho thành phần bị tắt); aria-disabled cho trình đọc và axe biết.
+        aria-disabled={disabled || undefined}
+        value={value}
+        onValueChange={(v) => commit(v as number)}
+        min={min}
+        max={max}
+        step={step}
+        format={format}
+        locale={locale}
+        disabled={disabled}
+        className={cn("group/slider-field w-full data-disabled:opacity-50 data-disabled:hover-off", className)}
+        {...props}
       >
-        <SliderPrimitive.Track
-          data-slot="slider-field-track"
-          // Base UI gắn style position:relative lên Track, nên cần absolute! để thanh tô phủ cả ô và không chiếm chỗ trong flex.
-          className="absolute! inset-0 -z-10 group-data-editing/slider-field:hidden"
+        <SliderPrimitive.Control
+          data-slot="slider-field-control"
+          // Trong Drawer: vuốt ở đây là kéo núm, không phải kéo ngăn. Thiếu dòng này thì núm dừng giữa chừng.
+          data-base-ui-swipe-ignore=""
+          className={cn(
+            "relative isolate flex w-full touch-none items-center gap-md overflow-hidden rounded-md bg-primary shadow-xs select-none",
+            "cursor-ew-resize data-disabled:cursor-not-allowed",
+            // Viền vẽ ở lớp ::after nằm trên thanh tô (như khung Border của Figma).
+            "after:pointer-events-none after:absolute after:inset-0 after:z-10 after:rounded-[inherit] after:inset-ring after:inset-ring-(--color-border-control)",
+            "hover:after:inset-ring-(--color-border-control-hover) data-dragging:after:inset-ring-(--color-border-control-hover)",
+            "has-[input[type=range]:focus-visible]:shadow-focus-ring-shadow-xs",
+            // Đang gõ: viền brand 2 px và vòng focus (Figma state=typing), ẩn thanh tô.
+            "group-data-editing/slider-field:cursor-text group-data-editing/slider-field:shadow-focus-ring-shadow-xs",
+            "group-data-editing/slider-field:after:inset-ring-2 group-data-editing/slider-field:after:inset-ring-(--color-border-brand)",
+            SIZE[size]
+          )}
         >
-          <SliderPrimitive.Indicator data-slot="slider-field-indicator" className={cn("h-full! forced-colors:border-e-2 forced-colors:border-[Highlight]", TONE[tone])} />
-          <SliderPrimitive.Thumb
-            data-slot="slider-field-thumb"
-            inputRef={thumbRef}
-            aria-labelledby={labelId}
-            className="h-full w-px opacity-0"
-            onKeyDown={(e) => {
-              if (e.key === "Enter") {
-                e.preventDefault()
-                startEditing()
-              }
-            }}
-          />
-        </SliderPrimitive.Track>
-        <span id={labelId} data-slot="slider-field-label" className="min-w-0 flex-1 truncate text-secondary">
-          {label}
-        </span>
-        {editing ? (
-          <input
-            data-slot="slider-field-input"
-            autoFocus
-            aria-labelledby={labelId}
-            inputMode="decimal"
-            value={draft}
-            onChange={(e) => setDraft(e.target.value)}
-            onFocus={(e) => e.target.select()}
-            onBlur={() => finishEditing(true)}
-            onKeyDown={(e) => {
-              if (e.key !== "Enter" && e.key !== "Escape") return
-              e.preventDefault()
-              if (e.key === "Escape") {
-                // Esc chỉ huỷ sửa, không đóng hộp thoại đang chứa ô này: hộp thoại nghe phím ở cả React lẫn document.
-                e.stopPropagation()
-                e.nativeEvent.stopImmediatePropagation()
-              }
-              // Thanh kéo hiện lại rồi mới nhận focus được: focus về thanh kéo, không rơi về đầu trang.
-              flushSync(() => finishEditing(e.key === "Enter"))
-              thumbRef.current?.focus()
-            }}
-            onPointerDown={(e) => e.stopPropagation()}
-            className="w-16 min-w-0 bg-transparent text-right font-medium text-primary tabular-nums outline-none"
-          />
-        ) : (
-          // Bấm vào số để gõ (Figma: bấm để gõ số chính xác); chặn pointerdown để giá trị không nhảy theo chỗ bấm.
-          <span
-            data-slot="slider-field-value"
-            onPointerDown={(e) => e.stopPropagation()}
-            onClick={startEditing}
-            className="shrink-0 cursor-text font-medium text-primary tabular-nums group-data-disabled/slider-field:cursor-not-allowed"
+          <SliderPrimitive.Track
+            data-slot="slider-field-track"
+            // Base UI gắn style position:relative lên Track, nên cần absolute! để thanh tô phủ cả ô và không chiếm chỗ trong flex.
+            className="absolute! inset-0 -z-10 group-data-editing/slider-field:hidden"
           >
-            {formatter.format(value)}
+            <SliderPrimitive.Indicator data-slot="slider-field-indicator" className={cn("h-full! forced-colors:border-e-2 forced-colors:border-[Highlight]", TONE[tone])} />
+            <SliderPrimitive.Thumb
+              data-slot="slider-field-thumb"
+              inputRef={thumbRef}
+              aria-labelledby={labelId}
+              className="h-full w-px opacity-0"
+              onKeyDown={(e) => {
+                if (e.key === "Enter") {
+                  e.preventDefault()
+                  startEditing()
+                }
+              }}
+            />
+          </SliderPrimitive.Track>
+          <span id={labelId} data-slot="slider-field-label" className="min-w-0 flex-1 truncate text-secondary">
+            {label}
           </span>
-        )}
-      </SliderPrimitive.Control>
-    </SliderPrimitive.Root>
+          {editing ? (
+            <input
+              data-slot="slider-field-input"
+              autoFocus
+              aria-labelledby={labelId}
+              inputMode="decimal"
+              value={draft}
+              onChange={(e) => setDraft(e.target.value)}
+              onFocus={(e) => e.target.select()}
+              onBlur={() => finishEditing(true)}
+              onKeyDown={(e) => {
+                if (e.key !== "Enter" && e.key !== "Escape") return
+                e.preventDefault()
+                if (e.key === "Escape") {
+                  // Esc chỉ huỷ sửa, không đóng hộp thoại đang chứa ô này: hộp thoại nghe phím ở cả React lẫn document.
+                  e.stopPropagation()
+                  e.nativeEvent.stopImmediatePropagation()
+                }
+                // Thanh kéo hiện lại rồi mới nhận focus được: focus về thanh kéo, không rơi về đầu trang.
+                flushSync(() => finishEditing(e.key === "Enter"))
+                thumbRef.current?.focus()
+              }}
+              onPointerDown={(e) => e.stopPropagation()}
+              className="w-16 min-w-0 bg-transparent text-right font-medium text-primary tabular-nums outline-none"
+            />
+          ) : (
+            // Bấm vào số để gõ (Figma: bấm để gõ số chính xác); chặn pointerdown để giá trị không nhảy theo chỗ bấm.
+            <span
+              data-slot="slider-field-value"
+              onPointerDown={(e) => e.stopPropagation()}
+              onClick={startEditing}
+              className="shrink-0 cursor-text font-medium text-primary tabular-nums group-data-disabled/slider-field:cursor-not-allowed"
+            >
+              {formatter.format(value)}
+            </span>
+          )}
+        </SliderPrimitive.Control>
+      </SliderPrimitive.Root>
+    </FieldSide>
   )
 }
 

@@ -17,7 +17,7 @@ import spec from "../../../../scripts/review/carousel.json"
 // 5 slide như Figma (5 chấm); loop để nút Trước không mờ ở slide đầu.
 export default function CarouselReview() {
   return (
-    <main className="flex flex-col items-start gap-xl p-xl">
+    <div className="flex flex-col items-start gap-xl p-xl">
       {spec.rows.map((r) => {
         const { size, controls } = r.variants[0] as { size: "md" | "lg"; controls: string }
         return (
@@ -41,6 +41,6 @@ export default function CarouselReview() {
           </div>
         )
       })}
-    </main>
+    </div>
   )
 }

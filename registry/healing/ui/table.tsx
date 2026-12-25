@@ -248,17 +248,27 @@ function TableCell({ className, rowHeader = false, ...props }: TableCellProps) {
   )
 }
 
-/** Chú thích bảng, nằm dưới bảng (caption-bottom): Text sm text-tertiary. */
+/** Chú thích bảng, nằm dưới bảng (caption-bottom): Text sm text-tertiary. Canh trái: `className="text-left"`. */
 function TableCaption({
   className,
+  children,
   ...props
 }: React.ComponentProps<"caption">) {
   return (
     <caption
       data-slot="table-caption"
-      className={cn("py-xl text-sm text-tertiary", className)}
+      className={cn(
+        "group/caption py-xl text-center text-sm text-tertiary",
+        className
+      )}
       {...props}
-    />
+    >
+      {/* Bảng rộng hơn khung: chú thích đứng yên trong phần đang thấy, không trôi theo bảng khi cuộn ngang. Canh giữa: neo mép
+          trái vào giữa khung cuộn rồi lùi nửa bề rộng; lề âm để không bị chặn ở mép phải của bảng. */}
+      <span className="sticky inset-x-md inline-block max-w-[calc(100cqi-4rem)] group-[.text-center]/caption:left-1/2 group-[.text-center]/caption:-mr-[100%] group-[.text-center]/caption:block group-[.text-center]/caption:w-fit group-[.text-center]/caption:-translate-x-1/2">
+        {children}
+      </span>
+    </caption>
   )
 }
 

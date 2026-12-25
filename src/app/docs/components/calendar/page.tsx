@@ -40,12 +40,26 @@ const PROPS = [
   ],
   [
     "numberOfMonths",
-    "số tháng đứng cạnh nhau; xếp dọc trong khung cuộn thì thêm header static và className flex-col",
+    "số tháng đứng cạnh nhau, không đủ chỗ thì xếp dọc; danh sách cuộn thì thêm header static và className flex-col",
     "1",
   ],
-  ["size", "md: ô 40, rộng 280 · sm: ô 32, rộng 224", "md"],
+  [
+    "size",
+    "md: ô 40, rộng 280 · sm: ô 32, rộng 224; khung hẹp hơn thì ô co lại",
+    "md",
+  ],
   ["disabled", "hàm (date) => boolean: ngày không chọn được", ""],
   ["hasEvent", "hàm (date) => boolean: ngày có chấm sự kiện", ""],
+  [
+    "name",
+    'tên khi gửi form: "2026-10-08"; nhiều ngày cách nhau dấu phẩy; khoảng "2026-10-08/2026-10-12"',
+    "",
+  ],
+  [
+    "required",
+    "trong Field: chưa chọn, hoặc khoảng mới có ngày đầu, thì báo lỗi",
+    "false",
+  ],
   [
     "header",
     "interactive: nút tháng và ô chọn tháng, năm · static: chỉ tên tháng",
@@ -163,7 +177,7 @@ export default function CalendarPage() {
             level={3}
             id="range"
             title="Khoảng ngày, hai tháng"
-            note="mode range, numberOfMonths 2: dải bg-secondary nối hai đầu khoảng; lịch trái không có nút tới, lịch phải không có nút lùi."
+            note="mode range, numberOfMonths 2: dải bg-secondary nối hai đầu khoảng; lịch trái không có nút tới, lịch phải không có nút lùi. Điện thoại: hai tháng xếp dọc."
           >
             <CalendarRangeDemo />
           </Section>

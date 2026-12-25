@@ -1,0 +1,114 @@
+import { expect, test, type Page } from "@playwright/test"
+
+import { measureCases, measureLongText } from "./long-text"
+import { settled } from "./settled"
+
+// Người dùng thật gõ tên dài, dịch giao diện sang tiếng Việt, phóng to chữ. Ba trang /review/long-text đặt mọi component có chữ
+// vào khung hẹp với hai loại chữ: một câu dài và một từ dài không ngắt được (địa chỉ email). Chữ dài thì phải xuống dòng hoặc có
+// dấu ba chấm; không được lòi khỏi khung, bị cắt ngang, đè lên chữ khác hay bóp nhãn bên cạnh.
+
+async function open(page: Page, path: string, width: number) {
+  await page.emulateMedia({ reducedMotion: "reduce" })
+  await page.setViewportSize({ width, height: 900 })
+  await page.goto(path)
+  await page.waitForLoadState("networkidle")
+  await page.evaluate(() => document.fonts.ready)
+}
+
+/** Biểu đồ đo khung rồi mới vẽ. Chưa vẽ thì chưa có chữ nào để sai, nên phải chờ đủ chữ và số chữ đứng yên. */
+async function drawn(page: Page, least: number) {
+  let before = -1
+  await expect
+    .poll(
+      async () => {
+        const now = await page.locator("svg text").count()
+        const still = now === before && now >= least
+        before = now
+        return still || now
+      },
+      { intervals: [400], timeout: 15_000 }
+    )
+    .toBe(true)
+}
+
+// Mỗi mục: đường dẫn, bề rộng màn, số ô mẫu và số chữ trong biểu đồ ít nhất phải có (đếm thiếu nghĩa là trang vỡ hoặc
+// chưa vẽ xong chứ không phải hết lỗi).
+const PAGES = [
+  ["/review/long-text", 1360, 190, 0],
+  ["/review/long-text", 320, 190, 0],
+  ["/review/long-text/wide", 1360, 80, 140],
+  ["/review/long-text/wide", 768, 80, 140],
+  ["/review/long-text/wide", 390, 80, 140],
+] as const
+
+for (const [path, width, least, texts] of PAGES) {
+  test(`chữ dài không vỡ component: ${path} ở ${width} px`, async ({
+    page,
+  }) => {
+    test.setTimeout(60_000)
+    await open(page, path, width)
+    await drawn(page, texts)
+    // Nhãn trục còn sắp lại sau lần vẽ đầu nên đo lại tới khi yên.
+    await expect
+      .poll(async () => (await measureCases(page)).errors, { timeout: 15_000 })
+      .toEqual([])
+    expect((await measureCases(page)).count).toBeGreaterThanOrEqual(least)
+  })
+}
+
+for (const width of [1360, 320])
+  for (const kind of ["sentence", "word"])
+    test(`chữ dài không vỡ khung nổi (${kind}) ở ${width} px`, async ({
+      page,
+    }) => {
+      test.setTimeout(120_000)
+      await open(page, "/review/long-text/popups", width)
+      const cases = page.locator(`[data-text=${kind}] [data-case]`)
+      const names = await cases.evaluateAll((els) =>
+        els.map((e) => [e.dataset.case!, e.dataset.how!])
+      )
+      expect(names.length).toBeGreaterThanOrEqual(20)
+      const popup = page.locator(
+        "[data-popup]:visible, [data-slot=tour]:visible"
+      )
+      const errors: string[] = []
+      for (const [name, how] of names) {
+        const trigger = page.locator(`[data-case="${name}"] [data-open]`)
+        if (how === "hover") {
+          await page.mouse.move(0, 0)
+          await trigger.hover()
+        } else
+          await trigger.click({ button: how === "context" ? "right" : "left" })
+        await expect(popup.first(), name).toBeVisible()
+        await settled(popup.first())
+        // Khung nổi còn đổi cỡ vài khung hình: đo lại tới khi yên, hết giờ thì giữ lỗi cuối.
+        let bad: string[] = []
+        await expect
+          .poll(
+            async () =>
+              (bad = (
+                await Promise.all(
+                  (await popup.all()).map((p) => p.evaluate(measureLongText))
+                )
+              ).flat()),
+            {
+              timeout: 3000,
+            }
+          )
+          .toEqual([])
+          .catch(() => undefined)
+        errors.push(...bad.map((e) => `${name}: ${e}`))
+        for (const p of await popup.all()) {
+          const box = await p.boundingBox()
+          if (box && (box.x < -0.5 || box.x + box.width > width + 0.5))
+            errors.push(`${name}: khung ra ngoài màn hình`)
+        }
+        // Menu con, tooltip: Escape đóng từng lớp, khung mở bằng trỏ chuột đóng khi chuột rời đi.
+        await expect(async () => {
+          await page.keyboard.press("Escape")
+          await page.mouse.move(0, 0)
+          await expect(popup).toHaveCount(0, { timeout: 500 })
+        }).toPass({ timeout: 5000 })
+      }
+      expect(errors).toEqual([])
+    })

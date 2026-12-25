@@ -502,6 +502,144 @@ test("biểu đồ có trục: khung hẹp", async ({ page }) => {
   ])
 })
 
+// Nhãn của cột đang trỏ là viên thuốc đè lên hàng nhãn trục X: phải đọc trọn, nằm trong biểu đồ, nhãn bị nó đè thì ẩn.
+for (const width of [1440, 375])
+  test(`biểu đồ có trục: nhãn của cột đang trỏ đọc trọn, không chồng lên nhãn khác (${width} px)`, async ({
+    page,
+  }) => {
+    test.setTimeout(60_000)
+    for (const slug of [
+      "line-chart",
+      "area-chart",
+      "bar-chart",
+      "candlestick-chart",
+    ]) {
+      await open(page, slug, width)
+      const root = chart(page, slug)
+      const seen = new Set<string>()
+      for (const x of [0.2, 0.35, 0.5, 0.7, 0.9, 0.985]) {
+        await hover(page, root, x)
+        await expect
+          .poll(
+            () =>
+              root.evaluate((el) => {
+                const pill = el.querySelector(
+                  "[data-slot=chart-active-label] span"
+                )!
+                const p = pill.getBoundingClientRect()
+                const f = el
+                  .querySelector("[data-slot=chart-container]")!
+                  .getBoundingClientRect()
+                return {
+                  cut: pill.scrollWidth > pill.clientWidth,
+                  out: p.left < f.left - 0.5 || p.right > f.right + 0.5,
+                  under: [
+                    ...el.querySelectorAll(".recharts-xAxis-tick-labels text"),
+                  ]
+                    .filter((t) => {
+                      const q = t.getBoundingClientRect()
+                      return q.right > p.left + 1 && q.left < p.right - 1
+                    })
+                    .map((t) => t.textContent),
+                }
+              }),
+            `${slug}, trỏ ở ${x}`
+          )
+          .toEqual({ cut: false, out: false, under: [] })
+        seen.add(
+          await root.locator("[data-slot=chart-active-label] span").innerText()
+        )
+      }
+      expect(seen.size, slug).toBeGreaterThan(3)
+    }
+  })
+
+// Thiếu chỗ thì bỏ bớt nhãn: tháng, ngày không bị cắt còn "J…", hai nhãn không chen nhau.
+test("biểu đồ có trục: nhãn trục X đọc trọn và cách nhau ở mọi bề rộng", async ({
+  page,
+}) => {
+  test.setTimeout(90_000)
+  for (const slug of [
+    "line-chart",
+    "bar-chart",
+    "combo-chart",
+    "candlestick-chart",
+    "waterfall-chart",
+  ]) {
+    await open(page, slug, 390)
+    for (const width of [390, 600, 768, 1280]) {
+      await page.setViewportSize({ width, height: 900 })
+      await expect
+        .poll(
+          () =>
+            page
+              .locator(
+                "section[aria-labelledby=examples] [data-slot=chart-container]"
+              )
+              .evaluateAll((charts) =>
+                charts.map((el) => {
+                  const labels = [
+                    ...el.querySelectorAll(".recharts-xAxis-tick-labels text"),
+                  ]
+                    .map((t) => ({
+                      text: t.textContent ?? "",
+                      box: t.getBoundingClientRect(),
+                    }))
+                    .filter((t) => t.box.width > 0)
+                    .sort((a, b) => a.box.left - b.box.left)
+                  const svg = el.querySelector(".recharts-surface")
+                  return {
+                    // Đổi cỡ màn thì biểu đồ vẽ lại sau một nhịp: chờ hình rộng bằng khung rồi mới đo nhãn.
+                    drawn:
+                      Math.abs(
+                        (svg?.getBoundingClientRect().width ?? 0) -
+                          el.clientWidth
+                      ) < 2 && labels.length > 1,
+                    cut: labels.filter((t) => t.text.includes("…")).length,
+                    tight: labels.filter(
+                      (t, i) =>
+                        i > 0 && t.box.left - labels[i - 1].box.right < 8
+                    ).length,
+                  }
+                })
+              )
+              .then((all) => [
+                all.length > 0,
+                ...all.filter((c) => !c.drawn || c.cut || c.tight),
+              ]),
+          `${slug} ở ${width} px`
+        )
+        .toEqual([true])
+    }
+  }
+})
+
+test("biểu đồ có trục: chú thích ở điểm cuối lật sang trái đường kẻ, vẫn đọc được", async ({
+  page,
+}) => {
+  await page.goto("/review/long-text/wide")
+  await page.waitForLoadState("networkidle")
+  for (const kind of ["sentence", "word"]) {
+    const root = page.locator(`[data-case="${kind}/area-chart"]`)
+    const chip = root.locator("[data-slot=chart-annotation] span")
+    // Trang thử có hàng trăm component, biểu đồ vẽ sau cùng: máy bận thì tới muộn.
+    await expect(chip).toBeVisible({ timeout: 15_000 })
+    const at = await chip.evaluate((el) => {
+      const c = el.getBoundingClientRect()
+      const plot = el
+        .closest("svg")!
+        .querySelector(".recharts-cartesian-grid")!
+        .getBoundingClientRect()
+      return {
+        inside: c.left >= plot.left - 1 && c.right <= plot.right + 1,
+        width: c.width,
+      }
+    })
+    expect(at.inside).toBe(true)
+    expect(at.width).toBeGreaterThan(200)
+  }
+})
+
 // Recharts ghi màu xám mặc định (#666, #808080) thẳng vào style của chữ nên class không đè được, và axe không đo
 // chữ trong svg: đo màu thật của mọi chữ với nền trang.
 for (const theme of ["light", "dark"] as const)
@@ -509,7 +647,12 @@ for (const theme of ["light", "dark"] as const)
     await page.emulateMedia({ colorScheme: theme })
     for (const slug of ["chart", "area-chart", "line-chart", "bar-chart"]) {
       await open(page, slug)
-      const texts = await page.locator("main svg text").evaluateAll((nodes) => {
+      const marks = page.locator("main svg text")
+      // Biểu đồ vẽ sau khi đo khung: máy bận thì chữ tới muộn hơn trang.
+      await expect
+        .poll(() => marks.count(), { message: slug })
+        .toBeGreaterThan(10)
+      const texts = await marks.evaluateAll((nodes) => {
         const canvas = new OffscreenCanvas(1, 1).getContext("2d", {
           willReadFrequently: true,
         })!

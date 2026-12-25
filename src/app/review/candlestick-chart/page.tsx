@@ -41,7 +41,7 @@ function Case({
 
 export default function Page() {
   return (
-    <main className="flex flex-col gap-4xl p-4xl">
+    <div className="flex flex-col gap-4xl p-4xl">
       <Case name="thiếu một phiên" data={DATA} showVolume />
       <Case name="không có số liệu" data={PRICES} showVolume />
       <Case name="không bật" data={DATA} />
@@ -77,6 +77,6 @@ export default function Page() {
       <LabelsProvider locale="vi-VN" labels={LABELS_VI}>
         <Case name="tiếng Việt" data={DATA} showVolume />
       </LabelsProvider>
-    </main>
+    </div>
   )
 }

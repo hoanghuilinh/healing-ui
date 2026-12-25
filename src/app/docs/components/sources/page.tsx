@@ -24,7 +24,11 @@ const COMPARE: readonly ComparisonItem[] = [
 
 const ROWS = [
   ["a", "bọc ngoài TraceLine; Trace tự thêm vòng focus và màu khi rê", ""],
-  ["TraceDescription", "tên trang, luôn hiện đủ; tên nguồn dài thì cắt", ""],
+  [
+    "TraceDescription",
+    "tên trang, rộng nhất nửa dòng; tên nguồn dài thì cắt",
+    "",
+  ],
 ] as const
 
 export default function Page() {

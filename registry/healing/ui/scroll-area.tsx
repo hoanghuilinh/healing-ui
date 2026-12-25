@@ -30,9 +30,9 @@ type ScrollAreaProps = ScrollAreaPrimitive.Root.Props & {
 }
 
 const GUTTER: Record<ScrollAreaSize, { v: string; h: string }> = {
-  sm: { v: "group-data-has-overflow-y/scroll-area:pe-3", h: "group-data-has-overflow-x/scroll-area:pb-3" },
-  md: { v: "group-data-has-overflow-y/scroll-area:pe-4", h: "group-data-has-overflow-x/scroll-area:pb-4" },
-  lg: { v: "group-data-has-overflow-y/scroll-area:pe-5", h: "group-data-has-overflow-x/scroll-area:pb-5" },
+  sm: { v: "[--scroll-gutter-y:--spacing(3)]", h: "[--scroll-gutter-x:--spacing(3)]" },
+  md: { v: "[--scroll-gutter-y:--spacing(4)]", h: "[--scroll-gutter-x:--spacing(4)]" },
+  lg: { v: "[--scroll-gutter-y:--spacing(5)]", h: "[--scroll-gutter-x:--spacing(5)]" },
 }
 
 function ScrollArea({
@@ -64,9 +64,11 @@ function ScrollArea({
           role={ariaLabel ? "region" : undefined}
           className={cn(
             "size-full overscroll-contain rounded-[inherit] outline-none",
-            // Rãnh đè lên mép vùng cuộn (Base UI đặt absolute): chừa chỗ để nội dung không nằm dưới rãnh.
-            orientation !== "horizontal" && GUTTER[size].v,
-            orientation !== "vertical" && GUTTER[size].h
+            // Rãnh đè lên mép vùng cuộn (Base UI đặt absolute): chừa chỗ để nội dung không nằm dưới rãnh. scroll-gutter (tokens)
+            // chừa ngay từ HTML của máy chủ; hai class sau cho trình duyệt chưa có animation-timeline.
+            "scroll-gutter",
+            orientation !== "horizontal" && [GUTTER[size].v, "group-data-has-overflow-y/scroll-area:pe-(--scroll-gutter-y)"],
+            orientation !== "vertical" && [GUTTER[size].h, "group-data-has-overflow-x/scroll-area:pb-(--scroll-gutter-x)"]
           )}
         >
           {children}

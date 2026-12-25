@@ -35,3 +35,15 @@ Claude tự duyệt theo A13.
 - `fromYear`, `toYear` trước đây chỉ thu danh sách năm, nút tháng và phím vẫn đi ra ngoài: nay là giới hạn thật. Tháng đang hiện nằm ngoài khoảng (giá trị cũ) thì khoảng nới tới năm đó, lịch không trống.
 - Từ ba tháng tĩnh trở lên coi là danh sách cuộn: mỗi tháng giữ nguyên phần tử khi nơi dùng đổi `month` (focus không mất), không đọc tên tháng mỗi lần cuộn.
 - Giá trị kèm giờ không làm lệch dải khoảng ngày: mọi phép so chỉ theo ngày.
+
+## Trong form (25/12/2026, Claude tự duyệt theo A13)
+
+- `name`: gửi "2026-10-08"; chọn nhiều thì cách nhau dấu phẩy; khoảng là "2026-10-08/2026-10-12".
+- `required` (trong Field): báo lỗi khi chưa chọn; khoảng mới có ngày đầu thì nhắc "Select end date".
+- Field khoá thì khoá cả ngày, nút tháng và ô chọn tháng năm.
+
+## Khung hẹp (25/12/2026, Claude tự duyệt theo A13)
+
+- Ô ngày rộng một phần bảy tháng (40 và 32 như Figma khi đủ chỗ), khung hẹp hơn thì co lại mà vẫn tròn. Trước đó ô cứng 40: Date picker trên màn 320 px bị cắt mất cột Chủ nhật và nút tháng sau, không cuộn tới được.
+- Nhiều tháng cạnh nhau không đủ chỗ thì xếp dọc, như shadcn.
+- `tests/reflow.spec.ts` mở mọi khung nổi của trang docs ở 320 px, báo khung ra ngoài màn và chữ bị cắt.

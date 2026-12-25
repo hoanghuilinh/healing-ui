@@ -5,6 +5,7 @@ import { NavigationMenu as NavigationMenuPrimitive } from "@base-ui/react/naviga
 import { ChevronDownIcon } from "@healing-icons/react"
 import { cva } from "class-variance-authority"
 
+import { InlineText, ONE_LINE } from "@/registry/healing/lib/inline-text"
 import { cn } from "@/registry/healing/lib/utils"
 
 // Figma: Nav button (1165:736) cho mục ngang trong ứng dụng; Dropdown header navigation button (9175:550142)
@@ -23,7 +24,7 @@ const InContentCtx = React.createContext(false)
  */
 const navigationMenuTriggerStyle = cva(
   [
-    "group/nav-trigger inline-flex w-max shrink-0 items-center justify-center text-sm whitespace-nowrap transition-colors outline-none",
+    "group/nav-trigger inline-flex w-max max-w-full shrink-0 items-center justify-center text-sm whitespace-nowrap transition-colors outline-none",
     "focus-visible:shadow-focus-ring disabled:pointer-events-none disabled:opacity-50",
     "[&_svg]:pointer-events-none [&_svg]:shrink-0",
   ],
@@ -75,7 +76,10 @@ function NavigationMenu({
       <NavigationMenuPrimitive.Root
         data-slot="navigation-menu"
         data-variant={variant}
-        className={cn("relative flex max-w-max items-center", className)}
+        className={cn(
+          "relative flex max-w-max min-w-0 items-center",
+          className
+        )}
         {...props}
       >
         {children}
@@ -117,7 +121,7 @@ function NavigationMenuList({
   return (
     <NavigationMenuPrimitive.List
       data-slot="navigation-menu-list"
-      className={cn("flex list-none items-center gap-xxs", className)}
+      className={cn("flex min-w-0 list-none items-center gap-xxs", className)}
       {...props}
     />
   )
@@ -130,22 +134,21 @@ function NavigationMenuItem({
   return (
     <NavigationMenuPrimitive.Item
       data-slot="navigation-menu-item"
-      className={cn("relative", className)}
+      className={cn("relative min-w-0", className)}
       {...props}
     />
   )
 }
 
 /** Chữ của mục ngang có đệm 2 mỗi bên (Figma Text padding); icon, phần tử khác giữ nguyên. */
-function wrapText(children: React.ReactNode) {
-  return React.Children.map(children, (child) =>
-    typeof child === "string" || typeof child === "number" ? (
-      <span data-slot="navigation-menu-label" className="px-xxs">
-        {child}
-      </span>
-    ) : (
-      child
-    )
+function ItemText({ children }: { children?: React.ReactNode }) {
+  return (
+    <InlineText
+      data-slot="navigation-menu-label"
+      className={cn(ONE_LINE, "px-xxs")}
+    >
+      {children}
+    </InlineText>
   )
 }
 
@@ -162,7 +165,7 @@ function NavigationMenuTrigger({
       className={cn(navigationMenuTriggerStyle({ variant }), className)}
       {...props}
     >
-      {wrapText(children)}
+      <ItemText>{children}</ItemText>
       <ChevronDownIcon
         data-slot="navigation-menu-chevron"
         aria-hidden
@@ -222,7 +225,7 @@ function NavigationMenuLink({
         {...props}
       >
         {icon}
-        {wrapText(children)}
+        <ItemText>{children}</ItemText>
       </NavigationMenuPrimitive.Link>
     )
   }

@@ -56,3 +56,19 @@ test("time slot picker: mobile dải tuần và buổi", async ({ page }) => {
   const box = await picker.boundingBox()
   expect(box!.width).toBeLessThanOrEqual(343)
 })
+
+test("time slot picker: đặt trong cột hẹp trên màn rộng thì dùng dải tuần", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1360, height: 900 })
+  await page.goto("/review/narrow-calendar")
+  await page.waitForLoadState("networkidle")
+  const picker = page.getByRole("group", { name: "Visit" })
+  await expect(picker.getByRole("radiogroup")).toHaveCount(3)
+  await expect(
+    picker.getByRole("radiogroup", { name: "Morning" })
+  ).toBeVisible()
+  await picker.getByRole("button", { name: /Friday, October 9/ }).click()
+  await picker.getByRole("radio", { name: "2:00 PM" }).click()
+  await expect(picker.getByRole("radio", { checked: true })).toHaveCount(1)
+})

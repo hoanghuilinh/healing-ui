@@ -19,7 +19,7 @@ import spec from "../../../../scripts/review/alert-dialog.json"
 // Component Figma là phần trắng 440 bên trong khung kính: mở sẵn mọi hộp thoại, đặt tĩnh, bỏ lớp phủ và khung kính để chụp.
 export default function AlertDialogReview() {
   return (
-    <main className="flex flex-col items-start gap-xl p-xl">
+    <div className="flex flex-col items-start gap-xl p-xl">
       <style>{`[data-slot=dialog-overlay]{display:none}`}</style>
       {spec.rows.map((r) => {
         const v = r.variants[0]
@@ -43,6 +43,6 @@ export default function AlertDialogReview() {
           </AlertDialog>
         )
       })}
-    </main>
+    </div>
   )
 }

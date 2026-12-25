@@ -21,6 +21,7 @@ const PROPS = [
   ["controls", "horizontal (nút − và + hai bên, số căn giữa) · vertical (mũi tên bên phải)", "horizontal"],
   ["invalid", "viền lỗi, aria-invalid; trong Field invalid thì tự có", "false"],
   ["disabled, readOnly, required, name", "như Base UI NumberField", ""],
+  ["aria-label, aria-labelledby, aria-describedby", "của ô số, khi không nằm trong Field", ""],
   ["placeholder, inputProps", "chữ gợi ý; thuộc tính khác của thẻ input", ""],
   ["decrementLabel, incrementLabel", "tên nút giảm, tăng", "\"Decrease\", \"Increase\""],
 ] as const

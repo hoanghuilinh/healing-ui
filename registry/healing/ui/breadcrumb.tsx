@@ -5,6 +5,7 @@ import { mergeProps } from "@base-ui/react/merge-props"
 import { useRender } from "@base-ui/react/use-render"
 import { ChevronExpandYIcon, ChevronLeftIcon, ChevronRightIcon, DotsIcon } from "@healing-icons/react"
 
+import { InlineText, ONE_LINE } from "@/registry/healing/lib/inline-text"
 import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 
@@ -77,8 +78,13 @@ function itemClass(type: BreadcrumbType) {
 
 type BreadcrumbLinkProps = useRender.ComponentProps<"a">
 
+// Tên trang dài: loại text xuống dòng, loại button (cao cố định) có dấu ba chấm.
+function itemText(type: BreadcrumbType, children: React.ReactNode) {
+  return <InlineText className={type === "button" ? ONE_LINE : undefined}>{children}</InlineText>
+}
+
 /** Liên kết tới trang cha. Đổi thẻ bằng render (ví dụ Link của Next). Mục chỉ có icon (Home) cần aria-label. */
-function BreadcrumbLink({ className, render, ...props }: BreadcrumbLinkProps) {
+function BreadcrumbLink({ className, render, children, ...props }: BreadcrumbLinkProps) {
   const { type } = React.useContext(BreadcrumbContext)
   return useRender({
     defaultTagName: "a",
@@ -93,6 +99,7 @@ function BreadcrumbLink({ className, render, ...props }: BreadcrumbLinkProps) {
           type === "button" && "hover:bg-primary-hover",
           className
         ),
+        children: itemText(type, children),
       },
       props
     ),
@@ -100,7 +107,7 @@ function BreadcrumbLink({ className, render, ...props }: BreadcrumbLinkProps) {
 }
 
 /** Trang hiện tại: không phải liên kết, aria-current="page"; Semibold text-primary (button: nền bg-quaternary). */
-function BreadcrumbPage({ className, ...props }: React.ComponentProps<"span">) {
+function BreadcrumbPage({ className, children, ...props }: React.ComponentProps<"span">) {
   const { type } = React.useContext(BreadcrumbContext)
   return (
     <span
@@ -114,7 +121,9 @@ function BreadcrumbPage({ className, ...props }: React.ComponentProps<"span">) {
         className
       )}
       {...props}
-    />
+    >
+      {itemText(type, children)}
+    </span>
   )
 }
 
@@ -193,7 +202,7 @@ function BreadcrumbDropdown({ className, render, children, ...props }: Breadcrum
         ),
         children: (
           <>
-            {children}
+            <InlineText className={ONE_LINE}>{children}</InlineText>
             <ChevronExpandYIcon aria-hidden />
           </>
         ),
@@ -220,14 +229,14 @@ function BreadcrumbBack({ className, render, children, ...props }: BreadcrumbBac
         className: cn(
           LINK_BASE,
           // flex (không inline-flex): nằm riêng trong nav, không bị dòng chữ 24 của nav kéo cao thành 24.
-          "flex w-fit text-sm text-quaternary hover:text-tertiary-hover [&_svg]:text-fg-quaternary",
+          "flex w-fit max-w-full text-sm text-quaternary hover:text-tertiary-hover [&_svg]:text-fg-quaternary",
           type === "button" && "h-7 rounded-sm px-md py-xs hover:bg-primary-hover",
           className
         ),
         children: (
           <>
             <ChevronLeftIcon aria-hidden />
-            {children}
+            {itemText(type, children)}
           </>
         ),
       },

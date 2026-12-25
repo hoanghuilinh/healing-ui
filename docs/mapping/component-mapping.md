@@ -141,7 +141,7 @@ Viết tắt nguồn tên: **APG** (W3C ARIA Authoring Practices), **sc** (shadc
 |---|---|---|---|---|---|---|---|---|---|---|
 | Avatar | Avatar | | Avatar 14237:8818 (220), Avatar status bottom, Avatar status top, Avatar status icon, Avatar empty icon, Avatar profile photo | `Avatar`, `AvatarImage`, `AvatarFallback`, `AvatarBadge` | content 3, size 11, shape 2, color 8 | gộp | Ba set status thành `AvatarBadge` (như sc); empty icon là `AvatarFallback`; profile photo là size lớn | sc, BUI | Dot |Đã có |
 | (Avatar: AvatarGroup) | Avatar group | | Avatar group 18277:57803, Compact avatar group 14237:11729 | `AvatarGroup`, `AvatarGroupCount`, `AvatarGroupAdd` | size 3, variant 2, stroke | gộp | sc đặt trong Avatar; Healing tách file (cài riêng, cần Tooltip); Compact là variant | sc | Avatar | Đã có |
-| (không có) | Avatar label | User, Avatar with text | Avatar label group 82:2793 | | size 3 | Blocks | Avatar + tên + phụ đề: ghép bằng List (Item) | sc Item | Avatar, List | Sau |
+| (không có) | Avatar label | User, Avatar with text | Avatar label group 82:2793 | | size 3 | Blocks | Avatar + tên + phụ đề: ghép bằng List (Item), mẫu ở trang Avatar | sc Item | Avatar, List | Đã có |
 | Badge | Badge | Tag, Label, Pill | Badge 1046:3819 (1.530) | `Badge` | type 6, color 12, size 3 | khớp | Đã Stable | sc | Dot | Đã có |
 | (không có) | Badge group | Announcement, Pill link | Badge group 1046:8088 | `BadgeGroup` | | khớp | Đã Stable, riêng Healing (tách dòng 13/12/2026 để mỗi component có alias riêng) | Figma | Badge | Đã có |
 | (không có) | Badge duo | Split badge, Shield | Badge duo 13866:11440 | `BadgeDuo` | | khớp | Đã Stable, riêng Healing (tách dòng 13/12/2026 để mỗi component có alias riêng) | Figma | Badge | Đã có |

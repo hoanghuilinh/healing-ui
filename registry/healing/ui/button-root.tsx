@@ -4,6 +4,8 @@ import * as React from "react"
 import { Button as ButtonPrimitive } from "@base-ui/react/button"
 import { useRender } from "@base-ui/react/use-render"
 
+import { isLinkElement } from "@/registry/healing/lib/element"
+
 // Thẻ gốc dùng chung của Button, Icon button, Social button, FAB: bình thường là Button của Base UI.
 // Khi render là thẻ có href (a, Link của Next) thì thành link thật: vai trò link, Enter mở, bấm giữa mở tab mới,
 // không có type hay disabled của thẻ button. Button của Base UI chỉ nhận thẻ button, đưa thẻ a vào là báo lỗi console.
@@ -13,15 +15,8 @@ type ButtonRootProps = Omit<ButtonPrimitive.Props, "className" | "style"> & {
   style?: React.CSSProperties
 }
 
-function isLink(render: ButtonRootProps["render"]) {
-  return (
-    React.isValidElement<{ href?: unknown }>(render) &&
-    (render.type === "a" || render.props.href !== undefined)
-  )
-}
-
 function ButtonRoot(props: ButtonRootProps) {
-  return isLink(props.render) ? (
+  return isLinkElement(props.render) ? (
     <LinkRoot {...props} />
   ) : (
     <ButtonPrimitive {...props} />

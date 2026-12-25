@@ -1,5 +1,6 @@
 import * as React from "react"
 
+import { ONE_LINE } from "@/registry/healing/lib/inline-text"
 import { LabelText, useLabels, useLocale } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 
@@ -237,6 +238,21 @@ function niceAxis(
   return [low, high]
 }
 
+/** Bề rộng ước tính (px) của chữ 12 px, nhỉnh hơn bề rộng thật vài px. Đủ để biết nhãn có vừa chỗ không. */
+const chartTextWidth = (text: string) =>
+  [...text].reduce(
+    (sum, char) =>
+      sum +
+      (char > "\u2e7f" || /[MWmw@%]/.test(char)
+        ? 12
+        : /[ .,:;'|!()[\]/ijlftrI]/.test(char)
+          ? 4.5
+          : /\p{Lu}/u.test(char)
+            ? 9
+            : 7.2),
+    0
+  )
+
 /** square: cột, vùng · line: đường · dot: điểm, lát · dashed: chuỗi so sánh · outline: cột rỗng (nến tăng). */
 type ChartSwatch = "square" | "line" | "dot" | "dashed" | "outline"
 
@@ -317,20 +333,22 @@ function ChartTooltipFrame({
       {rows.length > 0 && (
         <div className="flex flex-col gap-xs px-2xl py-md">
           {rows.map((row, index) => (
-            <div key={index} className="flex items-center gap-md">
+            <div key={index} className="flex items-start gap-md">
               {row.icon ? (
                 <span
                   aria-hidden
-                  className="shrink-0 text-fg-quaternary [&_svg]:size-4"
+                  className={cn(MARK_LINE, "text-fg-quaternary [&_svg]:size-4")}
                 >
                   {row.icon}
                 </span>
               ) : (
                 row.color && (
-                  <ChartSwatchMark type={row.swatch} color={row.color} />
+                  <span className={MARK_LINE}>
+                    <ChartSwatchMark type={row.swatch} color={row.color} />
+                  </span>
                 )
               )}
-              <span className="flex-1 text-secondary">{row.label}</span>
+              <span className="min-w-0 flex-1 text-secondary">{row.label}</span>
               <span className="ps-2xl font-medium text-primary tabular-nums">
                 {row.value}
               </span>
@@ -366,7 +384,13 @@ type ChartLegendListProps = Omit<
 }
 
 const LEGEND_ITEM =
-  "flex min-h-6 items-center gap-sm rounded-xs px-md py-xs text-start text-xs text-secondary"
+  "flex min-h-6 items-start gap-sm rounded-xs px-md py-xs text-start text-xs text-secondary"
+
+/** Ký hiệu màu luôn ở ngang dòng chữ đầu, kể cả khi nhãn xuống nhiều dòng. */
+const MARK_LINE = "flex h-lh shrink-0 items-center"
+
+/** Chú thích dọc đứng cạnh vòng: nhãn ngắn thì ôm chữ, nhãn dài xuống dòng, còn dưới 160 thì cả khối xuống dưới vòng. */
+const CHART_LEGEND_BESIDE = "max-w-max flex-[1_1_10rem]"
 
 /** Chú thích dạng HTML (Figma Chart legend): mỗi mục cao 24, cách nhau 2, tự xuống dòng. */
 function ChartLegendList({
@@ -381,7 +405,7 @@ function ChartLegendList({
     <ul
       data-slot="chart-legend"
       className={cn(
-        "flex gap-xxs",
+        "flex max-w-full min-w-0 gap-xxs",
         orientation === "vertical"
           ? "flex-col items-start"
           : "flex-wrap items-center",
@@ -393,8 +417,10 @@ function ChartLegendList({
         const off = hidden.includes(item.key)
         const body = (
           <>
-            <ChartSwatchMark type={item.swatch} color={item.color} />
-            <span>{item.label}</span>
+            <span className={MARK_LINE}>
+              <ChartSwatchMark type={item.swatch} color={item.color} />
+            </span>
+            <span className="min-w-0">{item.label}</span>
             {item.value != null && (
               <span className="font-medium text-primary tabular-nums">
                 {item.value}
@@ -403,7 +429,7 @@ function ChartLegendList({
           </>
         )
         return (
-          <li key={item.key}>
+          <li key={item.key} className="max-w-full">
             {onToggle && !item.fixed ? (
               <button
                 type="button"
@@ -491,6 +517,79 @@ function ChartScaleLegend({
   )
 }
 
+/** Tên trục dọc, chữ xoay theo trục. Dài hơn vùng vẽ thì có dấu ba chấm, không kéo cả biểu đồ cao thêm. */
+function ChartAxisLabel({
+  side = "left",
+  children,
+  className,
+  ...props
+}: React.ComponentProps<"span"> & { side?: "left" | "right" }) {
+  return (
+    <span
+      data-slot="chart-axis-label"
+      className={cn(
+        "relative w-5 shrink-0 text-sm font-medium text-secondary",
+        className
+      )}
+      {...props}
+    >
+      <span
+        className={cn(
+          "absolute inset-0 overflow-y-clip text-center text-ellipsis whitespace-nowrap [writing-mode:vertical-rl]",
+          side === "left" && "rotate-180"
+        )}
+      >
+        {children}
+      </span>
+    </span>
+  )
+}
+
+/** Nhãn và số ở giữa vòng: nằm gọn trong lòng vòng (width), nhãn dài xuống tối đa hai dòng. */
+function ChartCenter({
+  label,
+  value,
+  width,
+  labelClassName,
+  valueClassName,
+}: {
+  label?: React.ReactNode
+  value?: React.ReactNode
+  /** Bề rộng của lòng vòng ở ngang tầm chữ. */
+  width: number
+  labelClassName?: string
+  valueClassName?: string
+}) {
+  if (!label && !value) return null
+  return (
+    <div
+      data-slot="chart-center"
+      className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center"
+    >
+      {label && (
+        // Chừa đệm hai bên: dòng canh giữa đặt dấu ba chấm lấn ra ngoài vài px, không có đệm thì dấu bị cắt.
+        <span
+          className={cn(
+            "line-clamp-2 px-xs font-medium text-tertiary",
+            labelClassName
+          )}
+          style={{ maxWidth: width + 8 }}
+        >
+          {label}
+        </span>
+      )}
+      {value && (
+        <span
+          className={cn(ONE_LINE, "font-semibold text-primary", valueClassName)}
+          style={{ maxWidth: width }}
+        >
+          {value}
+        </span>
+      )}
+    </div>
+  )
+}
+
 type ChartDataTableProps = {
   caption: string
   columns: readonly React.ReactNode[]
@@ -542,7 +641,10 @@ function ChartDataTable({
 
 export {
   CHART_DIVERGING,
+  CHART_LEGEND_BESIDE,
   CHART_SEQUENTIAL,
+  ChartAxisLabel,
+  ChartCenter,
   ChartDataTable,
   ChartLegendList,
   ChartScaleLegend,
@@ -554,6 +656,7 @@ export {
   chartScale,
   chartSigned,
   chartText,
+  chartTextWidth,
   niceAxis,
   useChartText,
 }

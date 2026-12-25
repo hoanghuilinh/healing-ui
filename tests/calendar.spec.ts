@@ -34,6 +34,41 @@ test("calendar: cỡ md, sm và hai tháng; một ô nhận Tab", async ({ page 
   ).toHaveAttribute("aria-current", "date")
 })
 
+test("calendar: khung hẹp thì ô ngày co lại mà vẫn tròn; hai tháng không đủ chỗ thì xếp dọc", async ({
+  page,
+}) => {
+  const narrow = (section: string, width: number) =>
+    calendar(page, section).evaluate((el, width) => {
+      el.parentElement!.style.width = `${width}px`
+    }, width)
+  await narrow("single", 238)
+  const single = calendar(page, "single")
+  expect((await single.boundingBox())!.width).toBe(238)
+  const days = await single
+    .getByRole("button", { name: /October/ })
+    .evaluateAll((all) =>
+      all.map((day) => {
+        const box = day.getBoundingClientRect()
+        return Math.round(box.width) * 100 + Math.round(box.height)
+      })
+    )
+  // Mỗi ô rộng một phần bảy khung.
+  expect(days.length).toBe(31)
+  expect(new Set(days)).toEqual(new Set([3434]))
+
+  await narrow("range", 358)
+  const months = calendar(page, "range").locator("[data-slot=calendar-month]")
+  const [first, second] = await months.evaluateAll((all) =>
+    all.map((month) => {
+      const { x, top, bottom, width } = month.getBoundingClientRect()
+      return { x, top, bottom, width }
+    })
+  )
+  expect([first.width, second.width]).toEqual([280, 280])
+  expect(second.x).toBe(first.x)
+  expect(second.top).toBeGreaterThan(first.bottom)
+})
+
 test("calendar: mũi tên, PageDown, Shift+PageUp đổi ngày và tháng; Enter chọn", async ({
   page,
 }) => {

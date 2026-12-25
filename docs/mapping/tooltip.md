@@ -52,3 +52,7 @@ Claude tự duyệt theo A13 (17/12/2026). Help icon không thành component ri�
 | Nội dung dài, có link | `Popover` (Toggletip), mục Toggletip trang Tooltip |
 
 A11y: `accessibleLabel` = "Trợ giúp: " + nhãn; lời giải thích đặt thêm ở `aria-description` (Tooltip của Base UI không nối aria-describedby). Vùng bấm 20 mở rộng ra 24 bằng lớp `after` (WCAG 2.5.8).
+
+## Màn hẹp (25/12/2026, Claude tự duyệt theo A13)
+
+- Bề rộng tối đa 320 của Figma, và không quá màn hình trừ 32 px (WCAG 1.4.10 ở 320 px).

@@ -32,3 +32,9 @@ Claude tự duyệt theo A13. Trang so Figma và code (2 hàng, 6 rãnh): https:
 ## Viền focus (23/12/2026)
 
 Khung cắt phần tràn nên vòng ngoài của Figma mất hẳn: vẽ vòng trong 2 px ở lớp `::after` của khung, đè lên cả rãnh cuộn.
+
+## Vẽ đúng ngay từ máy chủ (25/12/2026, Claude tự duyệt theo A13)
+
+- Nội dung có dài hơn khung hay không thì JavaScript chỉ biết sau khi đo, lúc đó mới chừa rãnh: chữ hẹp lại 12 px, vùng cuộn ngang cao thêm 12 px và đẩy phần dưới đi. Nay rãnh có ngay trong HTML của máy chủ.
+- Cách làm: class `scroll-gutter` của bộ token là hoạt ảnh theo vị trí cuộn (`animation-timeline: scroll(self)`), hai đầu giống nhau. Hoạt ảnh kiểu này chỉ chạy khi có chỗ để cuộn, nên nội dung ngắn thì không có rãnh. Bề dày rãnh nằm ở `--scroll-gutter-x`, `--scroll-gutter-y`.
+- Trình duyệt chưa có `animation-timeline` (Safari trước 26, Firefox trước 159) dùng cách cũ: chừa sau khi đo.

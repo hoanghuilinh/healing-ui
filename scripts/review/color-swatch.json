@@ -92,9 +92,38 @@
      "state": "default"
     }
    ]
+  },
+  {
+   "id": "action",
+   "label": "Nút thêm màu (ColorSwatchAction): sm, md, lg, xl",
+   "note": "Dấu cộng to bằng ô màu cùng size (16, 20, 24, 28), vùng bấm tối thiểu 24.",
+   "variants": [
+    {
+     "type": "action",
+     "size": "sm",
+     "selected": "false",
+     "state": "default"
+    },
+    {
+     "type": "action",
+     "size": "md",
+     "selected": "false",
+     "state": "default"
+    },
+    {
+     "type": "action",
+     "size": "lg",
+     "selected": "false",
+     "state": "default"
+    },
+    {
+     "type": "action",
+     "size": "xl",
+     "selected": "false",
+     "state": "default"
+    }
+   ]
   }
  ],
- "questions": [
-  "Figma có type=action (ô dấu cộng để lưu màu mới); code chưa có, Color picker hiện lưu màu bằng nút riêng. Có cần làm ô này không?"
- ]
+ "questions": []
 }

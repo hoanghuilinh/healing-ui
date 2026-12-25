@@ -99,7 +99,7 @@ function CardTitle({ level = 3, className, ...props }: CardTitleProps) {
     <Heading
       data-slot="card-title"
       className={cn(
-        "text-md font-semibold text-(--card-fg,var(--color-text-primary))",
+        "min-w-0 text-md font-semibold text-(--card-fg,var(--color-text-primary))",
         "[&_a]:outline-none [&_a]:after:absolute [&_a]:after:inset-0 [&_a]:after:content-['']",
         className
       )}
@@ -171,13 +171,13 @@ function CardContent({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
-/** Nút cuối thẻ, căn phải, có đường kẻ trên. */
+/** Nút cuối thẻ, căn phải, có đường kẻ trên. Thẻ hẹp thì nút xuống dòng. */
 function CardFooter({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="card-footer"
       className={cn(
-        "relative z-10 mt-auto flex items-center justify-end gap-(--card-gap) border-t border-secondary px-(--card-pad) py-[calc(var(--card-pad)-4px)]",
+        "relative z-10 mt-auto flex flex-wrap items-center justify-end gap-(--card-gap) border-t border-secondary px-(--card-pad) py-[calc(var(--card-pad)-4px)]",
         className
       )}
       {...props}

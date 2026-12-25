@@ -1,7 +1,14 @@
 "use client"
 
 import * as React from "react"
+import { mergeProps } from "@base-ui/react/merge-props"
 
+import {
+  FieldOwner,
+  useFieldDisabled,
+} from "@/registry/healing/lib/field-scope"
+import { SHARE_ROW } from "@/registry/healing/lib/inline-text"
+import { reducedMotion } from "@/registry/healing/lib/media-query"
 import { cn } from "@/registry/healing/lib/utils"
 
 // Figma Wheel picker (14619:3196), Wheel picker column (14619:3135). Bảng ánh xạ: docs/mapping/wheel-picker.md.
@@ -19,9 +26,6 @@ const COAST = 750
 const NOTCH = 32
 /** Nhích dưới chừng này px vẫn tính là bấm. */
 const TAP = 4
-
-const reducedMotion = () =>
-  window.matchMedia("(prefers-reduced-motion: reduce)").matches
 
 type Drag = {
   /** Chỗ bắt đầu kéo, mép trên của cột, chiều cao một hàng (px). */
@@ -45,7 +49,8 @@ const norm = (o: WheelPickerOption) =>
   typeof o === "string" ? { value: o, label: o } : o
 
 /**
- * Khung: dải chọn bg-tertiary ở giữa, các cột cách 10, căn giữa. Đặt aria-label cho nhóm (ví dụ "Time").
+ * Khung: dải chọn bg-tertiary ở giữa, các cột cách 10, căn giữa. Đặt aria-label cho nhóm (ví dụ "Time"), trong Field thì nhãn và
+ * gợi ý của Field là của nhóm. Giá trị nằm ở từng cột: đặt name cho cột để gửi theo form.
  * Bấm hay kéo ở khoảng trống hai bên thì tính cho cột gần nhất: ngón tay không cần chạm đúng chữ.
  */
 function WheelPicker({
@@ -55,40 +60,52 @@ function WheelPicker({
   ...props
 }: React.ComponentProps<"div">) {
   return (
-    <div
-      role="group"
-      data-slot="wheel-picker"
-      // Trong Drawer: kéo bánh xe không kéo theo cả ngăn.
-      data-base-ui-swipe-ignore=""
-      className={cn(
-        "relative flex w-full touch-none justify-center px-xl py-md select-none",
-        className
-      )}
-      onPointerDown={(e) => {
-        onPointerDown?.(e)
-        const inColumn = (e.target as Element).closest(
-          "[data-slot=wheel-picker-column]"
-        )
-        if (e.defaultPrevented || inColumn) return
-        const away = (el: Element) => {
-          const { left, right } = el.getBoundingClientRect()
-          return Math.max(left - e.clientX, e.clientX - right)
-        }
-        const [nearest] = [
-          ...e.currentTarget.querySelectorAll(
-            "[data-slot=wheel-picker-column]:not([aria-disabled])"
-          ),
-        ].sort((a, b) => away(a) - away(b))
-        nearest?.dispatchEvent(new PointerEvent("pointerdown", e.nativeEvent))
-      }}
-      {...props}
+    <FieldOwner
+      group
+      aria-label={props["aria-label"]}
+      aria-labelledby={props["aria-labelledby"]}
+      aria-describedby={props["aria-describedby"]}
     >
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-1/2 h-8 -translate-y-1/2 rounded-md bg-tertiary forced-edge"
-      />
-      <div className="relative flex gap-lg">{children}</div>
-    </div>
+      {({ attrs, input, frame }) => (
+        <div
+          role="group"
+          data-slot="wheel-picker"
+          // Trong Drawer: kéo bánh xe không kéo theo cả ngăn.
+          data-base-ui-swipe-ignore=""
+          className={cn(
+            "relative flex w-full touch-none justify-center px-xl py-md select-none",
+            className
+          )}
+          onPointerDown={(e) => {
+            onPointerDown?.(e)
+            const inColumn = (e.target as Element).closest(
+              "[data-slot=wheel-picker-column]"
+            )
+            if (e.defaultPrevented || inColumn) return
+            const away = (el: Element) => {
+              const { left, right } = el.getBoundingClientRect()
+              return Math.max(left - e.clientX, e.clientX - right)
+            }
+            const [nearest] = [
+              ...e.currentTarget.querySelectorAll(
+                "[data-slot=wheel-picker-column]:not([aria-disabled])"
+              ),
+            ].sort((a, b) => away(a) - away(b))
+            nearest?.dispatchEvent(
+              new PointerEvent("pointerdown", e.nativeEvent)
+            )
+          }}
+          {...mergeProps<"div">(frame, props, attrs)}
+        >
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-x-0 top-1/2 h-8 -translate-y-1/2 rounded-md bg-tertiary forced-edge"
+          />
+          <div className="relative flex min-w-0 gap-lg">{children}</div>
+          {input}
+        </div>
+      )}
+    </FieldOwner>
   )
 }
 
@@ -117,6 +134,8 @@ type WheelPickerColumnProps = Omit<
   align?: WheelPickerAlign
   /** Tên đọc của cột (bắt buộc): Hour, Minute, Month… */
   "aria-label": string
+  /** Tên khi gửi form (FormData), giá trị là value của cột. */
+  name?: string
   disabled?: boolean
 }
 
@@ -127,7 +146,8 @@ function WheelPickerColumn({
   defaultValue,
   onValueChange,
   align = "left",
-  disabled = false,
+  name,
+  disabled: disabledProp = false,
   className,
   onKeyDown,
   onPointerDown,
@@ -137,6 +157,7 @@ function WheelPickerColumn({
   ref,
   ...props
 }: WheelPickerColumnProps) {
+  const disabled = useFieldDisabled(disabledProp)
   const options = React.useMemo(() => rawOptions.map(norm), [rawOptions])
   const [inner, setInner] = React.useState(defaultValue ?? options[0]?.value)
   const value = valueProp ?? inner
@@ -258,6 +279,8 @@ function WheelPickerColumn({
       className={cn(
         // -mx, px: viền focus cách chữ 4 px, bề ngang cột trên hàng vẫn đúng bằng chữ.
         "relative -mx-xs flex cursor-ns-resize touch-none flex-col rounded-md px-xs outline-none focus-visible:shadow-focus-ring",
+        // Giá trị dài hơn khung: chỉ cột dài co lại (có dấu ba chấm), cột ngắn giữ nguyên.
+        SHARE_ROW,
         disabled && "pointer-events-none opacity-50",
         className
       )}
@@ -341,14 +364,16 @@ function WheelPickerColumn({
                 { "--fade": fade(Math.abs(i - at)) } as React.CSSProperties
               }
               className={cn(
-                "flex h-8 w-full flex-col justify-center whitespace-nowrap text-primary opacity-(--fade) forced-colors:opacity-100",
+                "flex h-8 w-full min-w-0 flex-col justify-center whitespace-nowrap text-primary opacity-(--fade) forced-colors:opacity-100",
                 ALIGN[align],
                 i === near
                   ? "text-lg font-medium"
-                  : "text-md before:content-[attr(data-label)]"
+                  : "text-md before:max-w-full before:truncate before:content-[attr(data-label)]"
               )}
             >
-              {i === near ? options[i]?.label : null}
+              {i === near ? (
+                <span className="max-w-full truncate">{options[i]?.label}</span>
+              ) : null}
             </div>
           ))}
         </div>
@@ -360,6 +385,9 @@ function WheelPickerColumn({
       >
         {longest}
       </span>
+      {name ? (
+        <input type="hidden" name={name} value={value} disabled={disabled} />
+      ) : null}
     </div>
   )
 }

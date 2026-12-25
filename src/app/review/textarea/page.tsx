@@ -12,7 +12,7 @@ const VALUE = "Value text goes here. It can wrap to a second line when needed."
 
 export default function TextareaReview() {
   return (
-    <main className="flex flex-col items-start gap-xl p-xl">
+    <div className="flex flex-col items-start gap-xl p-xl">
       {spec.rows.map((r) => (
         <div key={r.id} id={r.id} data-review-row className="inline-flex w-fit items-center gap-md bg-primary p-xl">
           {(r.variants as Variant[]).map((v, i) => {
@@ -33,6 +33,6 @@ export default function TextareaReview() {
           })}
         </div>
       ))}
-    </main>
+    </div>
   )
 }

@@ -8,7 +8,7 @@ type Row = { id: string; variants: { size: string; status: string }[] }
 
 export default function StatusBadgeReview() {
   return (
-    <main className="flex flex-col items-start gap-xl p-xl">
+    <div className="flex flex-col items-start gap-xl p-xl">
       {(spec.rows as Row[]).map((r) => (
         <div
           key={r.id}
@@ -21,6 +21,6 @@ export default function StatusBadgeReview() {
           ))}
         </div>
       ))}
-    </main>
+    </div>
   )
 }

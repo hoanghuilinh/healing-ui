@@ -138,7 +138,6 @@ export default function ContextMenuPage() {
           <li>type simple, advanced là nội dung mẫu (có icon hay không), không phải prop.</li>
           <li>Mobile context menu (18266:338) là size mobile (dòng 44, icon 20); showPreview là prop preview, slot preview là ContextMenuPreview.</li>
           <li>Figma để lớp nền tối và mờ cho màn hình tự đặt; code tự thêm lớp này khi có preview (đen 50% như màn hình mẫu trong Figma, kèm làm mờ).</li>
-          <li>Cỡ mobile trong Figma không viền vì luôn nằm trên nền tối; code thêm viền mảnh để thấy được mép khi mở trên trang ở giao diện tối.</li>
         </>
       }
     />

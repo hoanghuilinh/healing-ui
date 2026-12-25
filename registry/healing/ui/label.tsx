@@ -9,7 +9,7 @@ import { cn } from "@/registry/healing/lib/utils"
 
 const labelVariants = cva(
   [
-    "inline-flex items-center font-medium",
+    "inline-flex max-w-full items-center font-medium",
     // Khoá: control đứng trước (Checkbox, Radio, Switch có sẵn class peer; thẻ của trình duyệt thì tự thêm) hoặc Field bị
     // khoá. Figma: chữ text-disabled, không mờ cả khối.
     "peer-disabled:cursor-not-allowed peer-data-disabled:cursor-not-allowed in-data-disabled:cursor-not-allowed",
@@ -90,20 +90,21 @@ function Label({
       className={cn(labelVariants({ size, surface }), className)}
       {...props}
     >
-      <span className="inline-flex items-center gap-xxs">
+      {/* Dấu * đi liền sau chữ cuối, kể cả khi nhãn dài xuống dòng. */}
+      <span className="min-w-0">
         <span>{children}</span>
         {required && (
           <span
             data-slot="label-required"
             aria-hidden="true"
-            className={REQUIRED[surface]}
+            className={cn("ms-xxs", REQUIRED[surface])}
           >
             *
           </span>
         )}
       </span>
       {subtext != null && subtext !== false && (
-        <span data-slot="label-subtext" className={cn("font-normal", SUBTEXT[surface])}>
+        <span data-slot="label-subtext" className={cn("max-w-full font-normal", SUBTEXT[surface])}>
           {subtext}
         </span>
       )}

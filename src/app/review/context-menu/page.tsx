@@ -109,7 +109,7 @@ export default function ContextMenuReview() {
     return () => window.clearTimeout(t)
   }, [])
   return (
-    <main className="flex gap-xl p-xl">
+    <div className="flex gap-xl p-xl">
       {spec.rows.map((r) => (
         <ContextMenu key={r.id} size="md">
           <ContextMenuTrigger className="h-[480px] w-[400px] bg-secondary" />
@@ -121,6 +121,6 @@ export default function ContextMenuReview() {
           </ContextMenuContent>
         </ContextMenu>
       ))}
-    </main>
+    </div>
   )
 }

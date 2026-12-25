@@ -15,7 +15,7 @@ const toCount = (s = "3") => (s.endsWith("+") ? Number(s.slice(0, -1)) + 1 : Num
 
 export default function CountBadgeReview() {
   return (
-    <main className="flex flex-col items-start gap-xl p-xl">
+    <div className="flex flex-col items-start gap-xl p-xl">
       {(spec.rows as Row[]).map((r) => (
         <div
           key={r.id}
@@ -34,6 +34,6 @@ export default function CountBadgeReview() {
           ))}
         </div>
       ))}
-    </main>
+    </div>
   )
 }

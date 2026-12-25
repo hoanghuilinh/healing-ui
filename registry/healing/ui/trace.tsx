@@ -3,6 +3,7 @@
 import * as React from "react"
 import { ChevronRightIcon } from "@healing-icons/react"
 
+import { SHARE_ROW } from "@/registry/healing/lib/inline-text"
 import { cn } from "@/registry/healing/lib/utils"
 import {
   Collapsible,
@@ -67,18 +68,18 @@ function TraceIcon({ className, ...props }: React.ComponentProps<"span">) {
   )
 }
 
-/** Tiêu đề một dòng, dài thì cắt bằng dấu ba chấm. */
+/** Tiêu đề một dòng: hết chỗ mới cắt bằng dấu ba chấm. */
 function TraceTitle({ className, ...props }: React.ComponentProps<"span">) {
   return (
     <span
       data-slot="trace-title"
-      className={cn("min-w-0 truncate", className)}
+      className={cn(SHARE_ROW, "truncate", className)}
       {...props}
     />
   )
 }
 
-/** Chữ phụ sau tiêu đề (thời gian, số lượng, số dòng đổi). Không cắt. */
+/** Chữ phụ sau tiêu đề (thời gian, số lượng, tên miền): tiêu đề dài thì vẫn đủ chữ, chỉ cắt khi cả hai cùng dài. */
 function TraceDescription({
   className,
   ...props
@@ -86,7 +87,11 @@ function TraceDescription({
   return (
     <span
       data-slot="trace-description"
-      className={cn("shrink-0 text-quaternary tabular-nums", className)}
+      className={cn(
+        SHARE_ROW,
+        "truncate text-quaternary tabular-nums",
+        className
+      )}
       {...props}
     />
   )

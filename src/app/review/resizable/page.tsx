@@ -27,10 +27,10 @@ function Row({ id, vertical, active }: { id: string; vertical: boolean; active: 
 
 export default function ResizableReview() {
   return (
-    <main className="flex flex-col items-start gap-xl p-xl">
+    <div className="flex flex-col items-start gap-xl p-xl">
       {spec.rows.map((r) => (
         <Row key={r.id} id={r.id} vertical={r.variants[0].orientation === "vertical"} active={r.variants[0].state === "active"} />
       ))}
-    </main>
+    </div>
   )
 }

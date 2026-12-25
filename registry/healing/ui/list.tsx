@@ -317,6 +317,8 @@ function ListItemContent({ className, ...props }: React.ComponentProps<"span">) 
       data-slot="list-item-content"
       className={cn(
         "flex min-w-0 flex-1 flex-col gap-xxs",
+        // Bên cạnh có giá trị dài: chữ của dòng giữ ít nhất nửa hàng, giá trị xuống dòng trong phần còn lại.
+        "has-[~[data-slot=list-item-value]]:min-w-1/2",
         size === "cell" && "py-lg has-[[data-slot=list-item-description]]:py-md",
         className,
       )}
@@ -358,7 +360,7 @@ function ListItemValue({ className, ...props }: React.ComponentProps<"span">) {
   return (
     <span
       data-slot="list-item-value"
-      className={cn("shrink-0 text-tertiary group-data-disabled/list-item:text-disabled", size === "sm" ? "text-sm" : "text-md", className)}
+      className={cn("min-w-0 text-end text-tertiary group-data-disabled/list-item:text-disabled", size === "sm" ? "text-sm" : "text-md", className)}
       {...props}
     />
   )

@@ -3,6 +3,7 @@
 import * as React from "react"
 import { ArrowLeftIcon, ArrowRightIcon } from "@healing-icons/react"
 
+import { smoothScroll } from "@/registry/healing/lib/media-query"
 import { cn } from "@/registry/healing/lib/utils"
 import { Button } from "@/registry/healing/ui/button"
 
@@ -100,7 +101,10 @@ export function TeamCarousel({
     const card = track?.querySelector("li")
     if (!track || !card) return
     const gap = parseFloat(getComputedStyle(track).columnGap) || 0
-    track.scrollBy({ left: dir * (card.offsetWidth + gap), behavior: "smooth" })
+    track.scrollBy({
+      left: dir * (card.offsetWidth + gap),
+      behavior: smoothScroll(),
+    })
   }
   return (
     <section

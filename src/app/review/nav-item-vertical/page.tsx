@@ -10,7 +10,7 @@ import spec from "../../../../scripts/review/nav-item-vertical.json"
 // Figma full-active rộng 99 (nhãn 83 cố định), icon-active rộng 74; nền hàng theo surface.
 export default function NavItemVerticalReview() {
   return (
-    <main className="flex flex-col items-start gap-xl p-xl">
+    <div className="flex flex-col items-start gap-xl p-xl">
       {spec.rows.map((r) => (
         <div key={r.id} id={r.id} data-review-row className="inline-flex w-fit items-start gap-md bg-primary p-xl">
           {r.variants.map((v) => (
@@ -26,6 +26,6 @@ export default function NavItemVerticalReview() {
           ))}
         </div>
       ))}
-    </main>
+    </div>
   )
 }

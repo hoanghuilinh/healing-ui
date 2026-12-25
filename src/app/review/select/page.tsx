@@ -83,7 +83,7 @@ export default function SelectReview() {
     return () => window.clearTimeout(t)
   }, [])
   return (
-    <main className="flex flex-col items-start gap-xl p-xl pb-[480px]">
+    <div className="flex flex-col items-start gap-xl p-xl pb-[480px]">
       {spec.rows.map((r) => (
         <div
           key={r.id}
@@ -97,6 +97,6 @@ export default function SelectReview() {
           ))}
         </div>
       ))}
-    </main>
+    </div>
   )
 }

@@ -8,7 +8,7 @@
 // - Radius, font: [data-radius], [data-font]. Breakpoint: media query, mobile trước.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs"
 import { dirname, join } from "node:path"
-import { forcedColorsCss } from "./lib/forced-colors.ts"
+import { DISABLED, forcedColorsCss } from "./lib/forced-colors.ts"
 import {
   loadTokens,
   resolveColor,
@@ -298,7 +298,18 @@ files["dimension.css"] =
           tokensOf("typography").map((t) => decl(t, value(t, t.modes[m])))
         )
       })
-      .join("\n")
+      .join("\n") +
+    `
+/*
+ * Từ dài không có dấu cách (email, đường dẫn, mã, tên tệp) xuống dòng thay vì tràn khỏi khung; chữ thường không đổi.
+ * break-word chứ không phải anywhere: anywhere tính lại bề rộng nhỏ nhất nên cột bảng bị ép còn vài ký tự.
+ */
+@layer base {
+  body {
+    overflow-wrap: break-word;
+  }
+}
+`
 }
 
 // 4.7 Button: token cấp component, không sinh class; khai báo lại như 3. Color vì trỏ vào màu semantic.
@@ -584,7 +595,55 @@ files["theme.css"] =
     .join("\n") +
   "\n}\n\n" +
   `@theme {\n  --breakpoint-*: initial;\n  --breakpoint-tablet: ${bp("--breakpoint-tablet")};\n  --breakpoint-desktop: ${bp("--breakpoint-desktop")};\n}\n\n` +
-  hoverOff()
+  hoverOff() +
+  scrollGutter() +
+  dimOnce()
+
+/**
+ * Khung bị khoá mờ 50%, nút, ô chọn bên trong cũng khoá nên tự mờ thêm lần nữa, còn 25%: nhạt hơn hẳn phần chung quanh, trong khi
+ * Figma làm mờ cả khung một lần. Khai báo @utility trùng tên class của Tailwind là cộng thêm luật cho class đó (như forced-colors.css),
+ * nên mọi component và code của nơi dùng đều đúng mà không phải viết gì. opacity-50 không phải vì bị khoá thì giữ nguyên.
+ */
+function dimOnce() {
+  return `
+/* Phần bị khoá nằm trong khung bị khoá đã mờ: không mờ thêm lần nữa. */
+@utility opacity-50 {
+  &:is(${DISABLED}, :has(> :disabled)) {
+    opacity: var(--dim, 50%);
+    & > * {
+      --dim: 100%;
+    }
+  }
+}
+`
+}
+
+/**
+ * Class scroll-gutter: chừa rãnh cho thanh cuộn tự vẽ (Scroll area) ngay từ khung hình đầu. Có cần rãnh hay không thì JavaScript
+ * chỉ biết sau khi đo, lúc đó nội dung mới hẹp lại và phần bên dưới bị đẩy đi. Dòng thời gian theo cuộn của CSS chỉ chạy khi nội
+ * dung dài hơn khung, nên hoạt ảnh hai đầu giống nhau dùng được như một câu hỏi "có tràn không".
+ */
+function scrollGutter() {
+  return `
+/* Vùng cuộn có thanh cuộn tự vẽ: chừa rãnh khi nội dung dài hơn khung. Dùng: scroll-gutter [--scroll-gutter-y:--spacing(3)]. */
+@keyframes scroll-gutter-x {
+  from, to {
+    padding-bottom: var(--scroll-gutter-x, 0px);
+  }
+}
+@keyframes scroll-gutter-y {
+  from, to {
+    padding-inline-end: var(--scroll-gutter-y, 0px);
+  }
+}
+@utility scroll-gutter {
+  @supports (animation-timeline: scroll()) {
+    animation: scroll-gutter-x 1ms linear both, scroll-gutter-y 1ms linear both;
+    animation-timeline: scroll(self x), scroll(self y);
+  }
+}
+`
+}
 
 /**
  * Class hover-off cho ô bị khoá hoặc chỉ đọc (data-disabled:hover-off): Figma không có trạng thái trỏ cho hai trạng thái đó.

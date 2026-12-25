@@ -5,6 +5,11 @@ import { useRender } from "@base-ui/react/use-render"
 import { mergeProps } from "@base-ui/react/merge-props"
 import { ArrowRightIcon } from "@healing-icons/react"
 
+import {
+  InlineText,
+  ONE_LINE,
+  SHARE_ROW,
+} from "@/registry/healing/lib/inline-text"
 import { cn } from "@/registry/healing/lib/utils"
 import { Badge } from "@/registry/healing/ui/badge"
 import { Dot } from "@/registry/healing/ui/dot"
@@ -65,7 +70,10 @@ function BadgeGroup({
         size={sizes.badge}
         color={color}
         dot
-        className="[&_[data-slot=badge-dot]]:before:ring-3 forced-colors:[&_[data-slot=badge-dot]]:before:ring-0"
+        className={cn(
+          SHARE_ROW,
+          "[&_[data-slot=badge-dot]]:before:ring-3 forced-colors:[&_[data-slot=badge-dot]]:before:ring-0"
+        )}
       >
         {label}
       </Badge>
@@ -74,6 +82,7 @@ function BadgeGroup({
         type="modern"
         size={sizes.badge}
         iconTrailing={showIcon ? <ArrowRightIcon /> : undefined}
+        className={SHARE_ROW}
       >
         {label}
       </Badge>
@@ -86,6 +95,7 @@ function BadgeGroup({
       iconTrailing={
         badge === "trailing" && showIcon ? <ArrowRightIcon /> : undefined
       }
+      className={SHARE_ROW}
     >
       {label}
     </Badge>
@@ -95,6 +105,7 @@ function BadgeGroup({
     <span
       data-slot="badge-group-message"
       className={cn(
+        SHARE_ROW,
         "flex items-center",
         modern ? "text-secondary" : PILL[color].message,
         badge === "leading" ? "gap-xs" : sizes.dotGap
@@ -108,7 +119,7 @@ function BadgeGroup({
           className="p-px"
         />
       ) : null}
-      {children}
+      <InlineText className={ONE_LINE}>{children}</InlineText>
       {badge === "leading" && showIcon ? (
         <ArrowRightIcon
           aria-hidden="true"

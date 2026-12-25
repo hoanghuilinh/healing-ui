@@ -88,7 +88,7 @@ function AccordionTrigger({ className, icon, headingLevel = 3, children, ...prop
         data-slot="accordion-trigger"
         data-has-icon={icon ? "" : undefined}
         className={cn(
-          "group/accordion-trigger flex flex-1 cursor-pointer items-start text-left font-semibold text-primary outline-none disabled:cursor-not-allowed",
+          "group/accordion-trigger flex min-w-0 flex-1 cursor-pointer items-start text-left font-semibold text-primary outline-none disabled:cursor-not-allowed",
           s.gap,
           s.title,
           s.icon,
@@ -105,7 +105,7 @@ function AccordionTrigger({ className, icon, headingLevel = 3, children, ...prop
             {icon}
           </span>
         )}
-        <span className="flex-1">{children}</span>
+        <span className="min-w-0 flex-1">{children}</span>
         <span aria-hidden data-slot="accordion-chevron" className="flex h-[1lh] items-center text-fg-quaternary">
           <ChevronDownIcon className="transition-transform duration-200 motion-reduce:transition-none group-data-panel-open/accordion-trigger:rotate-180" />
         </span>

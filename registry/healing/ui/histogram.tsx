@@ -20,12 +20,13 @@ import {
   noShape,
   PlotLayer,
   TICK,
-  useActiveLabelX,
+  useActiveLabel,
   usePlotScale,
   useSeries,
   type CartesianChartProps,
 } from "@/registry/healing/ui/cartesian-frame"
 import {
+  chartTextWidth,
   useChartText,
   niceAxis,
   type ChartConfig,
@@ -128,7 +129,7 @@ function EdgeTick({
   const count = edges.length - 1
   const scale = usePlotScale(count)
   const compact = (useChartWidth() ?? 0) < COMPACT
-  const active = useActiveLabelX()
+  const active = useActiveLabel()
   if (!scale) return null
   // Nhãn đầu, cuối canh vào trong khung nên lấn thêm nửa nhãn về phía nhãn kế bên.
   const space = labelWidth(edges) * 1.5 + 8
@@ -137,16 +138,18 @@ function EdgeTick({
   return [index, ...last].map((edge) => {
     if (edge % step) return null
     const x = scale.plot.x + edge * scale.slot
-    if (active && Math.abs(active.x - x) < 56) return null
+    const text = edges[edge] ?? ""
+    const anchor = edge === 0 ? "start" : edge === count ? "end" : "middle"
+    if (active?.covers(x, chartTextWidth(text), anchor)) return null
     return (
       <text
         key={edge}
         className={TICK}
         x={x}
         y={scale.plot.y + scale.plot.height + 26}
-        textAnchor={edge === 0 ? "start" : edge === count ? "end" : "middle"}
+        textAnchor={anchor}
       >
-        {edges[edge]}
+        {text}
       </text>
     )
   })

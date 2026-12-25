@@ -9,6 +9,7 @@ import {
   type Gradient,
   gradientFrom,
   type ImageFill,
+  stopsToCss,
 } from "@/registry/healing/lib/fill"
 import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
@@ -16,7 +17,8 @@ import { CloseButton } from "@/registry/healing/ui/close-button"
 import {
   ColorPicker,
   type ColorPickerProps,
-  groupRole,
+  type PickerFormProps,
+  PickerFrame,
   PICKER_FIT_SCREEN,
 } from "@/registry/healing/ui/color-picker"
 import {
@@ -64,36 +66,31 @@ const LABELS: FillPickerLabels = {
 
 const TYPES: readonly FillType[] = ["solid", "gradient", "image"]
 
+/** Thuộc tính mà Fill picker tự đặt cho bảng của từng tab. */
+type Owned = "value" | "defaultValue" | "onValueChange" | keyof PickerFormProps
+
 type FillPickerProps = Omit<
   React.ComponentProps<"div">,
   "defaultValue" | "onChange"
-> & {
-  value?: Fill
-  defaultValue?: Fill
-  onValueChange?: (value: Fill) => void
-  /** Các tab, theo thứ tự hiện. Mặc định cả ba: solid, gradient, image. */
-  types?: readonly FillType[]
-  /** Có hàm này thì góc trên có nút X (Figma), ví dụ để đóng popover. */
-  onClose?: () => void
-  /** Prop chuyển cho ColorPicker của tab Solid, ví dụ { swatches, formats }. */
-  solidProps?: Omit<
-    ColorPickerProps,
-    "value" | "defaultValue" | "onValueChange"
-  >
-  /** Prop chuyển cho GradientPicker của tab Gradient. Bảng màu của từng điểm dùng chung màu đã lưu của tab Solid. */
-  gradientProps?: Omit<
-    GradientPickerProps,
-    "value" | "defaultValue" | "onValueChange"
-  >
-  /** Prop chuyển cho ImageFillPicker của tab Image, ví dụ { upload }. */
-  imageProps?: Omit<
-    ImageFillPickerProps,
-    "value" | "defaultValue" | "onValueChange"
-  >
-  labels?: Partial<FillPickerLabels>
-  /** Bỏ khung (đặt trong Drawer hoặc popover có khung riêng). Mặc định false. */
-  bare?: boolean
-}
+> &
+  PickerFormProps & {
+    value?: Fill
+    defaultValue?: Fill
+    onValueChange?: (value: Fill) => void
+    /** Các tab, theo thứ tự hiện. Mặc định cả ba: solid, gradient, image. */
+    types?: readonly FillType[]
+    /** Có hàm này thì góc trên có nút X (Figma), ví dụ để đóng popover. */
+    onClose?: () => void
+    /** Prop chuyển cho ColorPicker của tab Solid, ví dụ { swatches, formats }. */
+    solidProps?: Omit<ColorPickerProps, Owned>
+    /** Prop chuyển cho GradientPicker của tab Gradient. Bảng màu của từng điểm dùng chung màu đã lưu của tab Solid. */
+    gradientProps?: Omit<GradientPickerProps, Owned>
+    /** Prop chuyển cho ImageFillPicker của tab Image, ví dụ { upload }. */
+    imageProps?: Omit<ImageFillPickerProps, Owned | "required">
+    labels?: Partial<FillPickerLabels>
+    /** Bỏ khung (đặt trong Drawer hoặc popover có khung riêng). Mặc định false. */
+    bare?: boolean
+  }
 
 /** Giá trị nhớ của từng tab; tab chưa dùng lần nào thì chưa có. */
 type Kept = { solid?: string; gradient?: Gradient; image?: ImageFill }
@@ -134,6 +131,8 @@ function FillPicker({
   const initial = valueProp ?? defaultValue
   const [picked, setTab] = React.useState<FillType>(initial.type)
   const [kept, setKept] = React.useState(() => keep(initial))
+  // Kiểu tô phát ra gần nhất: tab Image chưa có ảnh thì vẫn là của tab trước.
+  const [sent, setSent] = React.useState(initial)
   // Giá trị thuộc kiểu không có trong types thì mở ở tab đầu tiên.
   const tab = types.includes(picked) ? picked : (types[0] ?? "solid")
 
@@ -151,6 +150,7 @@ function FillPicker({
   const latest = useLatest({ tab, onValueChange })
   const change = (fill: Fill) => {
     setKept((before) => keep(fill, before))
+    setSent(fill)
     latest.current.onValueChange?.(fill)
   }
   const changeTab = (next: FillType) => {
@@ -159,10 +159,18 @@ function FillPicker({
     if (fill) change(fill)
   }
 
+  const fill = valueProp ?? sent
   return (
-    <div
+    <PickerFrame
       data-slot="fill-picker"
-      role={groupRole(props)}
+      value={JSON.stringify(fill)}
+      text={
+        fill.type === "solid"
+          ? fill.color
+          : fill.type === "gradient"
+            ? stopsToCss(fill.gradient.stops)
+            : labels.image
+      }
       className={cn(
         "relative flex w-80 max-w-full flex-col text-sm",
         !bare &&
@@ -228,7 +236,7 @@ function FillPicker({
           onClick={onClose}
         />
       ) : null}
-    </div>
+    </PickerFrame>
   )
 }
 
@@ -265,6 +273,7 @@ function FillPickerPopover({
   disabled,
   align,
   id,
+  name,
   className,
   ref,
   types,
@@ -286,9 +295,11 @@ function FillPickerPopover({
         disabled,
         align,
         id,
+        name,
         className,
         ref,
       }}
+      value={JSON.stringify(value)}
       label={label ?? labels.fill}
       shown={
         valueLabel?.(value) ??

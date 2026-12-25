@@ -32,6 +32,7 @@ const PROPS = [
   ["extensions", "extension Tiptap thêm (khai báo ngoài component)", ""],
   ["placeholder", "chữ mờ khi trống", ""],
   ["name", "tên trường khi gửi form", ""],
+  ["required", "trong Field: chỉ có dòng trống thì báo lỗi", "false"],
   ["disabled · readOnly", "khoá · chỉ đọc", "false"],
   ["resizable", "kéo giãn chiều cao", "true"],
   ["contentClassName", "lớp khung soạn, thường để đổi chiều cao", ""],

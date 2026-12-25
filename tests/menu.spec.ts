@@ -80,8 +80,11 @@ test("menu: → mở menu con bên phải, ← đóng và về dòng mở", asyn
   await page.waitForLoadState("networkidle")
   await page.getByRole("button", { name: "Tệp" }).click()
   const sub = page.getByRole("menuitem", { name: "Chia sẻ" })
-  await sub.hover()
-  await sub.focus()
+  // Menu vừa mở tự đưa focus vào khung của nó. Đi phím trước lúc đó thì phím rơi vào khung, menu con không mở.
+  await expect(page.getByRole("menu")).toBeFocused()
+  await page.keyboard.press("ArrowDown")
+  await page.keyboard.press("ArrowDown")
+  await expect(sub).toBeFocused()
   await page.keyboard.press("ArrowRight")
   const link = page.getByRole("menuitem", { name: "Sao chép link" })
   await expect(link).toBeFocused()

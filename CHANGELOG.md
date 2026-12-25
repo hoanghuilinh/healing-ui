@@ -4,6 +4,31 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 25/12/2026
 
+- **Chữ dài, bản dịch dài**, ở mọi component: nhãn dài hơn khung không còn tràn ra ngoài, đè lên phần bên cạnh hay bị cắt giữa chữ. Mỗi component đã thử với một câu dài và một từ không ngắt được, trong khung 240 px và trên màn 320 px. Cập nhật `@healing/tokens` rồi cập nhật component đang dùng.
+  - Nút, tab, nhãn, huy hiệu giữ một dòng và có dấu ba chấm. Nhiều mục chung một hàng thì chỉ mục dài hẹp lại, mục ngắn vẫn đọc đủ.
+  - Lựa chọn dài trong Select, Combobox, Menu xuống dòng: hai lựa chọn giống nhau ở đầu câu mà bị cắt thì không phân biệt được. Chữ phụ không vừa cùng hàng thì xuống dưới nhãn.
+  - Hàng nút ở chân Dialog, Drawer, Popover không đủ chỗ thì xếp hai hàng, nút chính nằm trên.
+  - Menu, Tooltip, Popover, Tour không còn rộng hơn màn hình ở 320 px (cũng là khi phóng to 400%).
+  - Biểu đồ: tên danh mục dài có hai dòng; chữ giữa vòng của Donut, Activity gauge nằm trọn trong vòng; nhãn của cột đang trỏ không còn đè lên nhãn bên cạnh hay bị cắt ở mép.
+  - Hàng flex bạn tự ghép: dùng `InlineText` và `ONE_LINE` (mục registry `inline-text`, tự cài cùng). Cách dùng ở trang [Accessibility](https://healing-ui.vercel.app/docs/accessibility#long-text).
+- **Field** nối đúng với mọi loại ô nhập: nhãn, gợi ý, câu lỗi, giá trị gửi form và trạng thái khoá tới đúng phần, kể cả ô có nhiều phần như lịch, sao chấm điểm, bảng màu, khung giờ, thẻ, nhóm nút, ô soạn thảo, vùng tải tệp. Không phải tự đặt `id` hay `aria-describedby`. Phần dùng chung là mục registry `field-scope`, tự cài cùng.
+  - Bấm nhãn đưa focus tới ô, không mở gì và không đổi giá trị. Trước đây bấm nhãn của Rating là chọn sao đầu tiên.
+  - `Form` nhận đúng giá trị của từng ô, viết một kiểu ở mọi ngôn ngữ: ngày "2026-10-08", giờ "09:30", khoảng ngày "2026-10-08/2026-10-12", màu "#2563EB". Bảng đủ các loại ô ở trang [Field](https://healing-ui.vercel.app/docs/components/field).
+  - Thêm `name` và `required` cho Calendar, Time slot picker, Toggle group, Chip group, Image fill picker; `name` cho Color picker, Gradient picker, Fill picker, `InlineFieldColor`, từng cột của Wheel picker; `required` cho Date picker, Rich text editor.
+  - Khoá Field hoặc FieldSet thì mọi phần bên trong khoá theo, kể cả nút phụ và Field con, và cả khung chỉ mờ một lần. Cần cập nhật `@healing/tokens` cùng lúc.
+  - Khi cập nhật, cần để ý: Date input, Time picker nằm trong Field có `name` nay gửi ngày giờ như trên, trước đây gửi chữ đang hiện. `name` của Tag input gửi các thẻ, trước đây gửi chữ đang gõ dở. Ô chữ đặt cạnh một lựa chọn (ô "Khác" trong Radio group) cần Field riêng thì mới gửi giá trị. Color picker popover `trigger="select"` trong Field dùng nhãn của Field, không vẽ nhãn riêng.
+- **Tên đặt thẳng lên component**: `aria-label`, `aria-labelledby`, `aria-describedby` trên Number input, Slider hai núm, Image upload tới đúng phần người dùng chạm vào. Trước đây các tên này nằm ở khung ngoài, trình đọc màn hình không đọc. Search bar lấy tên từ nhãn; trước đây `placeholder` đè lên nhãn.
+- **Dùng trong Server Component** (Next.js): Button, Icon button, Social button, FAB dạng link, mục của Sidebar, `control` của Choice card và `shortcut` của Combobox nay luôn đúng. React có lúc bọc phần tử bạn truyền vào trong một vỏ "lazy", tuỳ cỡ trang, nên cùng một mã có trang đúng trang sai: link bị đọc là nút, công tắc trong thẻ sai cỡ, mục đang mở thiếu `aria-current`, và FAB báo lỗi. Phần chung là mục registry `element`, tự cài cùng.
+- **Input group**: icon lỗi 16 px ở mọi cỡ như Figma (trước đây 20 ở `sm`, `md`, `lg`). **Combobox** chọn nhiều: kính lúp, phím tắt, icon lỗi đứng giữa hàng đầu khi thẻ xuống nhiều hàng.
+- **Blocks**: nút lùi, tới của `testimonial-14`, `testimonial-16`, `team-08`, `team-12` nhảy thẳng tới thẻ khi người dùng bật giảm chuyển động (trước đây vẫn trượt).
+- **Blocks**: thẻ của `testimonial-11` chọn bố cục theo bề rộng của chính thẻ. Trên máy tính bảng, hai cột hẹp nên logo nằm ở đầu thẻ; trước đây logo đứng cạnh tên và ép chữ thành bốn, năm dòng.
+- **Blocks**: ô số điện thoại của `contact-02`, `contact-09` đến `contact-12`, `hero-15` nằm trong Field như các ô khác, nên thêm gợi ý hay câu lỗi không phải tự nối.
+- **Event calendar**, **Time slot picker**: chọn bố cục theo bề rộng của chính khung, không chỉ theo màn hình, nên đặt trong cột hẹp trên màn rộng thì tự dùng bản gọn. Trên điện thoại hiện đúng bản gọn ngay từ đầu; trước đây vẽ bản máy tính rồi mới đổi. Tên sự kiện dài xuống dòng, giờ hiện đủ hoặc ẩn hẳn.
+- **Tabs**: đi bằng phím mũi tên trong một hàng dài, tab đang focus luôn hiện trọn (trước đây có thể khuất sau mép). `scrollButtons`: nút nằm trong rãnh ở kiểu `track`, không làm hàng cao thêm, và lần bấm cuối đi tới hết hàng. Tab dọc: đổi bề rộng `TabsList` bằng `className` (ví dụ `w-60`); trước đây class này không có tác dụng.
+- **Carousel**, **Field**, **Day planner**, **Scroll area**, **Color picker**: nội dung bên dưới không còn nhảy sau khi JavaScript chạy xong. Scroll area cần cập nhật `@healing/tokens` cùng lúc.
+- **Table**: bảng rộng hơn khung thì `TableCaption` nằm giữa phần đang thấy và đứng yên khi cuộn ngang; `className="text-left"` thì đứng ở mép trái.
+- **Code block**: dòng đầu dài không còn chạy dưới nút chép.
+- **Sidebar**: `SidebarMenuBadge` đặt cạnh `SidebarMenuButton` như shadcn cũng nằm đúng chỗ.
 - **Time picker**: gõ giờ thẳng vào ô (930, 9h30, 9:30 pm, 21:30), không bắt buộc mở menu. Menu vẫn mở khi bấm ô, và đi theo chữ đang gõ. Gõ không ra giờ thì có câu lỗi trong `FieldError` và form không gửi. Khi cập nhật, cần để ý:
   - `onValueChange` có thể nhận `null` (xoá trắng ô, hoặc chữ không phải giờ).
   - `ref` nay trỏ tới ô gõ (`HTMLInputElement`), trước đây là nút. Test tìm ô bằng vai trò `combobox` thay cho `button`.
@@ -18,6 +43,13 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
   - `fromYear`, `toYear`: khoảng năm xem và chọn được.
   - Ngày bị khoá bằng `isDateDisabled` thì gõ tay hay bấm Today cũng không áp dụng được (trước đây được).
   - Đặt `value` về `undefined` thì nút trống theo (trước đây còn ngày cũ).
+  - Mở bằng phím hay chuột thì đứng ngay ở ngày đang chọn, chưa chọn thì hôm nay. Trước đây đứng ở nút lùi tháng.
+  - `align` chọn mép canh của lịch. Trong Field, nút rộng hết cột, chữ nằm bên trái và lịch canh mép trái như các ô khác; ngoài Field vẫn canh mép phải của nút.
+  - Tên đọc của nút gồm nhãn và ngày đang chọn ("Due date Oct 8, 2026"); trước đây nhãn thay mất ngày. `id` để `Label htmlFor` trỏ tới.
+- **Calendar**, **Date picker**: ô ngày co theo khung. Trước đây trên màn 320 px (cũng là khi phóng to 400%), Date picker mất cột Chủ nhật và nút tháng sau. Hai tháng cạnh nhau mà không đủ chỗ thì xếp dọc.
+- **Date picker**, **Color picker**, Color input, `InlineFieldColor`: nút mở nằm giữa màn điện thoại, trên dưới đều không đủ chỗ thì khung nằm đè lên nút để hiện trọn. Trước đây lịch thò xuống dưới mép màn, phải cuộn trang mới thấy nút Apply; bảng màu thì bị ép còn hơn một nửa.
+  - Màn thấp (điện thoại xoay ngang): lịch cuộn bên trong, Cancel và Apply luôn thấy.
+  - **Popover**: `PopoverContent` nhận `sticky` để khung cao của bạn cũng làm được như vậy.
 - **Calendar**: thêm `mode="multiple"` (chọn nhiều ngày rời, `max` giới hạn số ngày), `numberOfMonths` nhận số bất kỳ, `onPeriodClick` để mở bộ chọn tháng năm của bạn. Khi cập nhật, cần để ý:
   - `fromYear`, `toYear` nay là giới hạn thật: tới hai đầu thì nút tháng khoá, phím không đi quá (trước đây chỉ rút gọn danh sách năm).
   - Tên đọc của ngày đang chọn thêm ", selected". Test tìm ngày bằng tên chính xác thì cần thêm phần này.
@@ -25,6 +57,10 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 - **Drawer**: tấm trượt trên điện thoại có đủ kiểu phần đầu. `DrawerHeader type`: `default`, `centered`, `featured` (icon lớn), `large-title`, `media` (ảnh phủ tới đỉnh tấm trượt, tay nắm nằm trên ảnh), kèm `icon`, `onBack`, `leading`, `actions`. Danh sách chọn trong tấm trượt: `DrawerActionItem` thêm `description`, `selected`, `chevron`; `DrawerActionGroup variant="plain"`. Mở ra thì focus vào dòng đang chọn.
 - **Drawer**: kéo bằng ngón tay thì ngăn đi đúng bằng ngón tay (trước đây nhanh gấp đôi). Ô nhập, nút nằm thẳng trong `DrawerBody` không còn bị ép lùn trên màn thấp. Nếu bạn tự thêm class `translate-*` cho `DrawerContent`, đổi sang `[transform:…]`.
 - **Chip group** `layout="scroll"`: chip đang chọn luôn được cuộn vào khung.
+- **Dialog**, **Alert dialog**, **Command menu**, Date picker và Color picker dạng hộp thoại: trên điện thoại, khung nằm trọn phía trên bàn phím ảo và ô đang gõ luôn thấy. Trước đây bàn phím che phần dưới, có khi che cả ô đang gõ. Phần đo là mục registry `visible-area`, tự cài cùng.
+  - Màn quá thấp (máy nhỏ đang mở bàn phím, phóng to 400%) thì tiêu đề và nút cuộn cùng nội dung, phần giữa không còn bị ép thành một khe.
+  - Hộp thoại không dùng `DialogBody` mà dài hơn màn hình thì tự cuộn; trước đây phần dưới bị cắt.
+  - Tự dựng khung bằng `Dialog.Popup` của Base UI: bọc trong `DialogViewport`.
 - **Dialog**: `aside` cùng `DialogAside` đặt ảnh hoặc danh sách bước bên cạnh nội dung. Hộp thoại hẹp thì phần này tự lên trên.
 - **Context menu** trên điện thoại: `preview` hiện thẻ xem trước nội dung khi nhấn giữ, nền sau mờ đi; `material="glass"` cho menu kính. Menu trên điện thoại nay có viền ở giao diện tối (trước đây chìm vào nền).
 - **Menu**: `MenuCheckboxItem indicator="switch"` cho dòng bật, tắt một thiết lập có hiệu lực ngay.
@@ -40,7 +76,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
   - `GradientPicker` (mới): chuyển màu thẳng, tròn, quay; kéo tay nắm để đổi hướng và tâm, bấm vào thanh để thêm điểm màu; mọi thao tác kéo đều có phím và ô gõ số tương đương.
   - `ImageFillPicker` (mới): chọn hoặc thả ảnh, cách đặt ảnh, xoay 90 độ, bảy mức chỉnh màu. Tệp gốc không bị sửa. Truyền `upload` để lưu ảnh lên máy chủ của bạn.
   - `FillPicker`, `FillPickerPopover` (mới): ba tab Solid, Gradient, Image cho cùng một giá trị; `FillView` vẽ nền theo giá trị đó, dùng được trong Server Component. Giá trị lưu được thành JSON; hàm `fillToCss` đổi ra CSS.
-  - `ColorPicker variant` thêm `swatches`, `swatches-sm`, `preview`, `hue`, `alpha`; thêm `ColorSwatchRow` cho hàng màu có sẵn.
+  - `ColorPicker variant` thêm `swatches`, `swatches-sm`, `preview`, `hue`, `alpha`; thêm `ColorSwatchRow` cho hàng màu có sẵn, `ColorSwatchAction` cho nút dấu cộng cuối hàng.
   - Màn điện thoại hẹp hoặc thấp: bảng thả xuống co lại và cuộn bên trong, không còn lệch ra ngoài màn.
   - Tab vào ô số rồi gõ thì số mới thay số cũ. Nền ô caro sau màu trong suốt giống nhau ở giao diện sáng và tối.
   - Mục registry `color` và `fill` tách riêng, tự cài cùng.
@@ -54,7 +90,9 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
   - Hình theo đúng con trỏ khi kéo, trước đây nhảy từng giây. Có thêm đoạn đã tải sẵn trên thanh.
   - Phím tắt chạy ở bất kỳ đâu trong trình phát, trước đây chỉ có tác dụng ở vài chỗ: Space hoặc K, M, F, thêm C (phụ đề), ← → (tua 5 giây).
   - Đang phát thì thanh điều khiển ẩn sau 3 giây không động tới. Trên điện thoại, chạm lần đầu chỉ gọi thanh hiện lại; trước đây có thể bấm trúng nút đang ẩn.
-  - Phụ đề không còn bị thanh điều khiển che. Toàn màn hình thấy trọn hình (trước đây bị cắt khi màn không phải 16:9), có tooltip, và mở được trên iPhone.
+  - Phụ đề không còn bị thanh điều khiển che, và cách mép dưới 3% khi thanh ẩn. Câu mà tệp phụ đề đặt ở nửa trên hình, hoặc viết dọc, thì giữ nguyên chỗ.
+  - Khung cỡ `sm`, `md` bo 8 theo Figma (trước đây 12); `lg` vẫn 12.
+  - Toàn màn hình thấy trọn hình (trước đây bị cắt khi màn không phải 16:9), có tooltip, và mở được trên iPhone.
 - **Resizable**: nhớ bố cục, đặt cỡ theo px, và đổi cỡ được mà không cần kéo. Không thêm thư viện.
   - `autoSaveId` nhớ cỡ và trạng thái đóng mở trong trình duyệt. Muốn đúng ngay từ lần hiện đầu tiên thì lưu cookie bằng `onLayoutCommitted`, đọc lại bằng `parseLayout` (mục registry `resizable-layout`, tự cài cùng) rồi đưa vào `defaultLayout`.
   - `defaultSize`, `minSize`, `maxSize`, `collapsedSize`, `step` nhận thêm "240px": thanh bên giữ nguyên bề rộng khi cửa sổ đổi cỡ. Số vẫn là phần trăm như trước.

@@ -19,7 +19,7 @@ const PROPS = [
   ["invalid", "lỗi từ form (viền, icon đỏ); gõ sai thì ô tự báo lỗi", "false"],
   ["disabled, readOnly, required", "tắt, chỉ đọc (không gõ, không mở menu), bắt buộc", "false"],
   ["open, defaultOpen, onOpenChange", "mở menu (điều khiển hoặc không)", "false"],
-  ["name", "gửi form: input ẩn giá trị \"HH:mm\". Đặt ở đây, không đặt ở Field (Field gửi chữ đang hiện, ví dụ \"09:30 AM\")", ""],
+  ["name", "gửi form giá trị \"HH:mm\"; đặt ở đây hay ở Field đều được", ""],
   ["labels", "tên menu, cột Hours, Minutes, Period, chữ AM, PM, câu lỗi invalid", "theo LabelsProvider, rồi tiếng Anh"],
   ["id, aria-label, aria-labelledby, aria-describedby", "nối với nhãn, mô tả bên ngoài; trong Field thì tự nối", ""],
   ["ref", "ô gõ, để form đưa focus về khi báo lỗi", ""],

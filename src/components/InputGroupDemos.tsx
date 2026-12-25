@@ -111,7 +111,7 @@ export function CounterDemo() {
 
 // Dropdown trong ô (Figma leading-dropdown, trailing-dropdown, phone-number; docs/mapping/input-group.md mục 14):
 // Select đặt trong InputGroupAddon, nhóm tự bỏ viền ô Select; Select cùng size với nhóm; ô Select cần aria-label.
-// Không bọc Field: Field gắn cùng id và nhãn cho mọi ô bên trong (cả Select); dùng Label htmlFor trỏ ô nhập.
+// Bọc Field cũng được: nhãn, giá trị của Field là của ô nhập, Select giữ tên riêng.
 const COUNTRIES = [
   { value: "VN", label: "VN", code: "+84" },
   { value: "US", label: "US", code: "+1" },

@@ -175,7 +175,8 @@ export default function TreeViewPage() {
       figmaDiff={
         <>
           <li>Cấp lồng là children (Figma bật showLevel2, 3, 4 bằng tay); không giới hạn 4 cấp.</li>
-          <li>Tay kéo (showDragHandle) hiện khi cây có onMove, bỏ ở từng mục bằng movable. Figma chưa vẽ vạch chỗ đặt, khung &quot;vào trong&quot;, thẻ đi theo con trỏ và menu của tay kéo: code dùng border-brand, bg-primary với shadow-lg, và Menu.</li>
+          <li>Tay kéo (showDragHandle) hiện khi cây có onMove, bỏ ở từng mục bằng movable. Vạch chỗ đặt, khung &quot;vào trong&quot; và thẻ đi theo con trỏ tự hiện khi kéo (Figma: .Tree view drop indicator, .Tree view drag preview).</li>
+          <li>Mục không có mục con tự giữ chỗ trống của mũi tên để icon thẳng cột (Figma: bật showChevronSpace ở từng mục).</li>
           <li>Màn hình chạm không có trỏ chuột nên tay kéo luôn hiện.</li>
           <li>Ô chọn bật theo selectionMode multiple cho cả cây (Figma bật từng mục). showCheck thành trailing tuỳ ý.</li>
           <li>Type advanced là selectionMode multiple; đường nối có ở cả hai type, tắt bằng guides.</li>

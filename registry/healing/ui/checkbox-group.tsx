@@ -2,19 +2,14 @@
 
 import * as React from "react"
 import { CheckboxGroup as CheckboxGroupPrimitive } from "@base-ui/react/checkbox-group"
-import { Fieldset as FieldsetPrimitive } from "@base-ui/react/fieldset"
 
-import { cn } from "@/registry/healing/lib/utils"
 import { CheckboxSizeContext } from "@/registry/healing/ui/checkbox"
-import { choiceGroupVariants, Field, FieldItemSize } from "@/registry/healing/ui/field"
+import { choiceGroupVariants, FieldChoices } from "@/registry/healing/ui/field"
 
 // Checkbox group theo Figma Checkbox group 17010:1050 (docs/mapping/checkbox-group.md).
-// Như Base UI (handbook Forms): Field.Root bọc Fieldset vẽ thành CheckboxGroup; mỗi lựa chọn
+// Như Base UI (handbook Forms): Fieldset vẽ thành CheckboxGroup (FieldChoices); mỗi lựa chọn
 // là FieldItem (Field.Item) chứa Checkbox và FieldLabel. Nhãn nhóm FieldLegend, gợi ý và lỗi FieldDescription,
-// FieldError đặt cuối. invalid, disabled của nhóm Base UI tự áp cho mọi ô.
-
-// Cỡ chữ gợi ý, lỗi của nhóm (Figma .Hint text): sm 12 px, md 14 px.
-const HINT = { sm: "sm", md: "md" } as const
+// FieldError đặt cuối; hoặc đặt cả nhóm trong Field. invalid, disabled của nhóm Base UI tự áp cho mọi ô.
 
 type CheckboxGroupProps = Omit<CheckboxGroupPrimitive.Props, "className" | "render"> & {
   className?: string
@@ -30,7 +25,8 @@ type CheckboxGroupProps = Omit<CheckboxGroupPrimitive.Props, "className" | "rend
 
 /**
  * Nhóm ô chọn nhiều, giữ giá trị mảng: value, defaultValue, onValueChange; allValues cho ô Chọn tất cả
- * (Checkbox parent). Con: FieldLegend, các FieldItem (Checkbox value + FieldLabel), FieldDescription, FieldError.
+ * (Checkbox parent). Con: FieldLegend, các FieldItem (Checkbox value + FieldLabel), FieldDescription, FieldError. Trong Field thì
+ * nhãn, gợi ý, lỗi, name của Field áp cho cả nhóm.
  */
 function CheckboxGroup({
   className,
@@ -43,22 +39,20 @@ function CheckboxGroup({
   ...props
 }: CheckboxGroupProps) {
   return (
-    <Field name={name} invalid={invalid} disabled={disabled} size={HINT[size]} className="w-auto gap-0">
-      <FieldItemSize size={size}>
-        <CheckboxSizeContext.Provider value={size}>
-          <FieldsetPrimitive.Root
-            data-slot="checkbox-group"
-            data-orientation={orientation}
-            data-size={size}
-            disabled={disabled}
-            className={cn(choiceGroupVariants({ orientation }), className)}
-            render={<CheckboxGroupPrimitive disabled={disabled} {...props} />}
-          >
-            {children}
-          </FieldsetPrimitive.Root>
-        </CheckboxSizeContext.Provider>
-      </FieldItemSize>
-    </Field>
+    <CheckboxSizeContext.Provider value={size}>
+      <FieldChoices
+        data-slot="checkbox-group"
+        name={name}
+        invalid={invalid}
+        disabled={disabled}
+        orientation={orientation}
+        size={size}
+        className={className}
+        render={(fieldset) => <CheckboxGroupPrimitive {...fieldset} disabled={disabled} {...props} />}
+      >
+        {children}
+      </FieldChoices>
+    </CheckboxSizeContext.Provider>
   )
 }
 

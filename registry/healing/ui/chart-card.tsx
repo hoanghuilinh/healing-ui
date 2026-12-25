@@ -174,7 +174,9 @@ function ChartCard({
                 {delta.value}
               </Badge>
             )}
-            {note && <span className="text-sm text-tertiary">{note}</span>}
+            {note && (
+              <span className="min-w-0 text-sm text-tertiary">{note}</span>
+            )}
           </div>
         )}
         <div

@@ -31,7 +31,7 @@ const ARROW = [
 ]
 
 type PopoverContentProps = PopoverPrimitive.Popup.Props &
-  Pick<PopoverPrimitive.Positioner.Props, "align" | "alignOffset" | "side" | "sideOffset" | "positionMethod"> & {
+  Pick<PopoverPrimitive.Positioner.Props, "align" | "alignOffset" | "side" | "sideOffset" | "positionMethod" | "sticky"> & {
     /** Mũi tên chỉ về nút mở (Figma arrow). Cạnh nào do side quyết định. Mặc định false. */
     arrow?: boolean
   }
@@ -44,6 +44,7 @@ function PopoverContent({
   side = "bottom",
   sideOffset,
   positionMethod,
+  sticky,
   arrow = false,
   children,
   ...props
@@ -56,6 +57,7 @@ function PopoverContent({
         side={side}
         sideOffset={sideOffset ?? (arrow ? 12 : 8)}
         positionMethod={positionMethod}
+        sticky={sticky}
         className="isolate z-50"
       >
         <PopoverPrimitive.Popup
@@ -78,7 +80,17 @@ function PopoverContent({
 
 /** Hàng đầu: PopoverTitle và (tuỳ chọn) PopoverClose, canh giữa theo chiều dọc. */
 function PopoverHeader({ className, ...props }: React.ComponentProps<"div">) {
-  return <div data-slot="popover-header" className={cn("flex items-center gap-md", className)} {...props} />
+  // Mô tả đặt trong header (thói quen từ shadcn) thì xuống hàng riêng dưới tiêu đề.
+  return (
+    <div
+      data-slot="popover-header"
+      className={cn(
+        "flex flex-wrap items-center gap-x-md gap-y-lg *:data-[slot=popover-description]:order-last *:data-[slot=popover-description]:min-w-0 *:data-[slot=popover-description]:basis-full",
+        className
+      )}
+      {...props}
+    />
+  )
 }
 
 /** Tiêu đề: Text sm Semibold text-primary; là tên của khung (aria-labelledby). */
@@ -119,15 +131,15 @@ function PopoverClose({ className, children, render, accessibleLabel, ...props }
   return (
     <PopoverPrimitive.Close
       data-slot="popover-close"
-      render={<CloseButton size="3xs" accessibleLabel={accessibleLabel} className={cn("shrink-0", className)} />}
+      render={<CloseButton size="3xs" accessibleLabel={accessibleLabel} className={cn("shrink-0 self-start", className)} />}
       {...props}
     />
   )
 }
 
-/** Chân: các nút canh phải, cách 8 px; nút chính đặt cuối (Figma footer, slot actions). */
+/** Chân: các nút canh phải, cách 8 px; nút chính đặt cuối (Figma footer, slot actions). Chữ dài không vừa một hàng thì nút chính lên trên. */
 function PopoverFooter({ className, ...props }: React.ComponentProps<"div">) {
-  return <div data-slot="popover-footer" className={cn("flex items-center justify-end gap-md", className)} {...props} />
+  return <div data-slot="popover-footer" className={cn("flex flex-wrap-reverse items-center justify-end gap-md", className)} {...props} />
 }
 
 export {

@@ -4,6 +4,7 @@ import * as React from "react"
 import { Input as InputPrimitive } from "@base-ui/react/input"
 import { cva, type VariantProps } from "class-variance-authority"
 
+import { FieldSide } from "@/registry/healing/lib/field-scope"
 import { cn } from "@/registry/healing/lib/utils"
 
 // Input theo Figma Input 1090:57817, type default (docs/mapping/input.md).
@@ -55,13 +56,15 @@ type InputProps = Omit<InputPrimitive.Props, "className" | "size"> &
  */
 function Input({ className, size, htmlSize, ...props }: InputProps) {
   return (
-    <InputPrimitive
-      data-slot="input"
-      data-size={size ?? "md"}
-      size={htmlSize}
-      className={cn(inputVariants({ size }), className)}
-      {...props}
-    />
+    <FieldSide auto="entry">
+      <InputPrimitive
+        data-slot="input"
+        data-size={size ?? "md"}
+        size={htmlSize}
+        className={cn(inputVariants({ size }), className)}
+        {...props}
+      />
+    </FieldSide>
   )
 }
 

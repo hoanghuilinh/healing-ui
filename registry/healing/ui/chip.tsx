@@ -2,12 +2,16 @@
 
 import * as React from "react"
 import { Button as ButtonPrimitive } from "@base-ui/react/button"
+import { mergeProps } from "@base-ui/react/merge-props"
 import { Toggle as TogglePrimitive } from "@base-ui/react/toggle"
 import { ToggleGroup as ToggleGroupPrimitive } from "@base-ui/react/toggle-group"
 import { CheckIcon, ChevronDownIcon } from "@healing-icons/react"
 import { cva } from "class-variance-authority"
 
+import { FieldOwner } from "@/registry/healing/lib/field-scope"
+import { SHARE_ROW } from "@/registry/healing/lib/inline-text"
 import { useLabels } from "@/registry/healing/lib/labels"
+import { smoothScroll } from "@/registry/healing/lib/media-query"
 import { cn } from "@/registry/healing/lib/utils"
 import { Badge } from "@/registry/healing/ui/badge"
 import { CloseButton } from "@/registry/healing/ui/close-button"
@@ -166,6 +170,10 @@ type ChipGroupProps = Omit<ToggleGroupPrimitive.Props, "className"> & {
   size?: ChipSize
   /** Type cho mọi Chip trong nhóm (không trộn type trong một nhóm). */
   type?: ChipType
+  /** Tên khi gửi form: giá trị của các chip đang chọn nối bằng dấu phẩy. Trong Field có name thì không cần. */
+  name?: string
+  /** Bắt buộc chọn ít nhất một chip. Dùng trong Field: chưa chọn thì Form báo lỗi và đưa focus về nhóm. */
+  required?: boolean
 }
 
 /** Hàng cuộn ngang: chip nằm khuất dù chỉ một phần, hoặc sát mép, thì đưa vào giữa hàng. */
@@ -179,13 +187,30 @@ function reveal(row: HTMLElement, chip: Element | null, behavior: ScrollBehavior
 }
 
 /**
- * Nhóm chip (thanh lọc, danh mục), khe 8. multiple: chọn nhiều; mặc định chọn một. Cần aria-label.
+ * Nhóm chip (thanh lọc, danh mục), khe 8. multiple: chọn nhiều; mặc định chọn một. Cần aria-label, hoặc đặt trong Field.
  * Mũi tên trái phải di chuyển giữa các chip, Tab vào và ra khỏi nhóm một lần.
  */
-function ChipGroup({ className, layout = "wrap", size, type, onClick, ref, ...props }: ChipGroupProps) {
+function ChipGroup({
+  className,
+  layout = "wrap",
+  size,
+  type,
+  value: valueProp,
+  defaultValue,
+  onValueChange,
+  name,
+  required,
+  disabled: disabledProp,
+  onClick,
+  ref,
+  children,
+  ...props
+}: ChipGroupProps) {
   const ctx = React.useMemo(() => ({ size, type }), [size, type])
   const own = React.useRef<HTMLDivElement>(null)
   React.useImperativeHandle(ref, () => own.current!, [])
+  const [inner, setInner] = React.useState(defaultValue ?? [])
+  const value = valueProp ?? inner
   const scroll = layout === "scroll"
   // Mở ra là thấy chip đang chọn.
   React.useLayoutEffect(() => {
@@ -193,27 +218,48 @@ function ChipGroup({ className, layout = "wrap", size, type, onClick, ref, ...pr
   }, [scroll])
   return (
     <ChipGroupContext.Provider value={ctx}>
-      <ToggleGroupPrimitive
-        ref={own}
-        data-slot="chip-group"
-        data-layout={layout}
-        onClick={(e) => {
-          onClick?.(e)
-          const chip = (e.target as Element).closest("[data-slot=chip]")
-          if (!scroll || !chip) return
-          const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches
-          // Chờ vẽ xong: chip vừa chọn có thêm dấu check nên rộng hơn.
-          requestAnimationFrame(() => own.current && reveal(own.current, chip, still ? "instant" : "smooth"))
-        }}
-        className={cn(
-          "flex gap-md",
-          layout === "wrap"
-            ? "flex-wrap"
-            : "-mx-2xl scroll-px-2xl overflow-x-auto overscroll-x-contain px-2xl py-xs [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
-          className
+      <FieldOwner
+        group
+        aria-label={props["aria-label"]}
+        aria-labelledby={props["aria-labelledby"]}
+        aria-describedby={props["aria-describedby"]}
+        name={name}
+        value={value.join(",")}
+        required={required}
+        disabled={disabledProp}
+      >
+        {({ disabled, attrs, input, frame }) => (
+          <ToggleGroupPrimitive
+            data-slot="chip-group"
+            data-layout={layout}
+            onClick={(e) => {
+              onClick?.(e)
+              const chip = (e.target as Element).closest("[data-slot=chip]")
+              if (!scroll || !chip) return
+              // Chờ vẽ xong: chip vừa chọn có thêm dấu check nên rộng hơn.
+              requestAnimationFrame(() => own.current && reveal(own.current, chip, smoothScroll()))
+            }}
+            className={cn(
+              "flex gap-md",
+              layout === "wrap"
+                ? "flex-wrap"
+                : "-mx-2xl scroll-px-2xl overflow-x-auto overscroll-x-contain px-2xl py-xs [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
+              className
+            )}
+            {...mergeProps<typeof ToggleGroupPrimitive>(frame, props, attrs)}
+            ref={own}
+            disabled={disabled}
+            value={value}
+            onValueChange={(next, details) => {
+              onValueChange?.(next, details)
+              if (!details.isCanceled) setInner(next)
+            }}
+          >
+            {children}
+            {input}
+          </ToggleGroupPrimitive>
         )}
-        {...props}
-      />
+      </FieldOwner>
     </ChipGroupContext.Provider>
   )
 }
@@ -339,9 +385,9 @@ function DropdownChip({
             {icon}
           </span>
         )}
-        <span className="min-w-0 truncate font-medium text-secondary group-data-disabled/chip:text-disabled">{label}</span>
+        <span className={cn(SHARE_ROW, "truncate font-medium text-secondary group-data-disabled/chip:text-disabled")}>{label}</span>
         {value != null && (
-          <span className="min-w-0 truncate font-semibold text-brand-secondary group-data-disabled/chip:text-disabled">
+          <span className={cn(SHARE_ROW, "truncate font-semibold text-brand-secondary group-data-disabled/chip:text-disabled")}>
             {value}
           </span>
         )}

@@ -4,6 +4,7 @@ import * as React from "react"
 import { Input as InputPrimitive } from "@base-ui/react/input"
 import { cva } from "class-variance-authority"
 
+import { FieldSide } from "@/registry/healing/lib/field-scope"
 import { cn } from "@/registry/healing/lib/utils"
 
 // Textarea theo Figma Textarea 1238:278 (docs/mapping/textarea.md).
@@ -65,14 +66,16 @@ type TextareaProps = Omit<React.ComponentProps<"textarea">, "className" | "onCha
  */
 function Textarea({ className, size = "sm", onValueChange, ...props }: TextareaProps) {
   return (
-    <InputPrimitive
-      data-slot="textarea"
-      data-size={size}
-      render={<textarea />}
-      onValueChange={onValueChange ? (v) => onValueChange(v) : undefined}
-      className={cn(textareaVariants({ size }), className)}
-      {...(props as Omit<InputPrimitive.Props, "className">)}
-    />
+    <FieldSide auto="entry">
+      <InputPrimitive
+        data-slot="textarea"
+        data-size={size}
+        render={<textarea />}
+        onValueChange={onValueChange ? (v) => onValueChange(v) : undefined}
+        className={cn(textareaVariants({ size }), className)}
+        {...(props as Omit<InputPrimitive.Props, "className">)}
+      />
+    </FieldSide>
   )
 }
 

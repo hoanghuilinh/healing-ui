@@ -19,6 +19,7 @@ const PROPS = [
   ["allowDuplicates", "cho thêm thẻ trùng", "false"],
   ["max", "số thẻ tối đa", ""],
   ["invalid, disabled", "lỗi cả ô; khoá", "false"],
+  ["name, required", "trong form: gửi các thẻ, cách nhau dấu phẩy; cần ít nhất một thẻ", ""],
   ["trailing", "phần cuối ô: Inline select, Button utility", ""],
   ["placeholder", "chữ gợi ý khi chưa có thẻ", ""],
   ["announce", "{ added, removed }: câu báo cho trình đọc", "X added, X removed"],

@@ -13,6 +13,7 @@ import {
 
 import { SEARCH_ITEMS, searchDocs, type SearchHit, type SearchItem } from "@/lib/search"
 import { cn } from "@/registry/healing/lib/utils"
+import { DialogViewport } from "@/registry/healing/ui/dialog"
 import { Kbd } from "@/registry/healing/ui/kbd"
 
 // Search Cmd+K (CLAUDE.md A12). Tìm theo tên, tên khác (alias) và từ khoá theo việc trong bảng mapping, kể cả component "Coming soon".
@@ -119,112 +120,116 @@ export function SiteSearch({ extra = [] }: { extra?: readonly SearchItem[] }) {
       </Dialog.Trigger>
       <Dialog.Portal>
         <Dialog.Backdrop className="fixed inset-0 z-50 bg-overlay/70 transition-opacity data-ending-style:opacity-0 data-starting-style:opacity-0" />
-        <Dialog.Popup
-          initialFocus={inputRef}
-          className={cn(
-            "fixed inset-x-md top-[10vh] z-50 mx-auto flex max-h-[70vh] flex-col overflow-hidden",
-            "rounded-xl border border-secondary bg-primary text-primary shadow-2xl desktop:w-[640px]",
-            "transition-[opacity,scale] data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0"
-          )}
-        >
-          <Dialog.Title className="sr-only">Tìm trong tài liệu</Dialog.Title>
-          <div className="flex items-center gap-md border-b border-secondary px-lg">
-            <MagnifierIcon aria-hidden className="size-5 shrink-0 text-tertiary" />
-            <input
-              ref={inputRef}
-              value={query}
-              onChange={(e) => {
-                setQuery(e.target.value)
-                setActive(0)
-              }}
-              onKeyDown={onInputKey}
-              role="combobox"
-              aria-expanded="true"
-              aria-controls={`${id}-list`}
-              aria-activedescendant={current ? optionId(current) : undefined}
-              aria-autocomplete="list"
-              aria-label="Tên component hoặc tên khác"
-              placeholder="Tên component hoặc việc cần làm (Modal, xác nhận xoá…)"
-              autoComplete="off"
-              spellCheck={false}
-              className="min-h-12 w-full bg-transparent text-md outline-none placeholder:text-placeholder"
-            />
-          </div>
-          <div
-            ref={listRef}
-            id={`${id}-list`}
-            role="listbox"
-            aria-label="Kết quả"
-            className="overflow-y-auto p-sm"
-          >
-            {groups.length === 0 && (
-              <p role="status" className="px-md py-xl text-center text-sm text-tertiary">
-                Không thấy “{query}”.
-              </p>
+        <DialogViewport>
+          <Dialog.Popup
+            initialFocus={inputRef}
+            className={cn(
+              "fixed inset-x-md top-[10vh] z-50 mx-auto flex max-h-[70vh] flex-col overflow-hidden",
+              // Điện thoại đang mở bàn phím: bảng dùng hết khoảng còn thấy.
+              "in-data-keyboard-open:top-[calc(var(--visible-top,0px)+0.5rem)] in-data-keyboard-open:max-h-[calc(var(--visible-height)-1rem)]",
+              "rounded-xl border border-secondary bg-primary text-primary shadow-2xl desktop:w-[640px]",
+              "transition-[opacity,scale] data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0"
             )}
-            {/* id theo số thứ tự: tên nhóm có dấu cách thì aria-labelledby hiểu thành nhiều id. */}
-            {groups.map(([group, items], index) => (
-              <div key={group} role="group" aria-labelledby={`${id}-group-${index}`}>
-                <div
-                  id={`${id}-group-${index}`}
-                  role="presentation"
-                  className="px-md pt-md pb-xs text-xs font-semibold text-tertiary"
-                >
-                  {group}
-                </div>
-                {items.map((h) => {
-                  const selected = h === current
-                  return (
-                    <div
-                      key={h.href ?? h.label}
-                      id={optionId(h)}
-                      role="option"
-                      aria-selected={selected}
-                      aria-disabled={!h.href || undefined}
-                      onMouseMove={() => {
-                        const i = selectable.indexOf(h)
-                        if (i >= 0 && i !== active) setActive(i)
-                      }}
-                      onClick={() => go(h)}
-                      className={cn(
-                        "flex items-center justify-between gap-md rounded-md px-md py-sm text-sm",
-                        h.href ? "cursor-pointer text-secondary" : "text-quaternary",
-                        selected && "bg-active text-primary"
-                      )}
-                    >
-                      <span>
-                        {/* Dấu cách thật giữa tên và chữ phụ để trình đọc không đọc dính "AccessibilityButton". */}
-                        {h.label}{" "}
-                        {h.page && (
-                          <span className="ml-xxs text-xs text-tertiary">
-                            {h.page}
-                          </span>
-                        )}
-                        {h.matchedKeyword && (
-                          <span className="ml-xxs text-xs text-tertiary">
-                            Dùng khi: {h.matchedKeyword}
-                          </span>
-                        )}
-                        {h.matchedAlias && (
-                          <span className="ml-xxs text-xs text-tertiary">
-                            Tên khác: {h.matchedAlias}
-                          </span>
-                        )}
-                      </span>
-                      {!h.href && <span className="text-xs">Coming soon</span>}
-                    </div>
-                  )
-                })}
-              </div>
-            ))}
-          </div>
-          <p
-            role="status"
-            className="border-t border-secondary px-lg py-md text-xs text-tertiary empty:sr-only"
           >
-            {hidden > 0 && `Còn ${hidden.toLocaleString("vi-VN")} mục trong trang, gõ thêm chữ để thu hẹp.`}
-          </p>
-        </Dialog.Popup>
+            <Dialog.Title className="sr-only">Tìm trong tài liệu</Dialog.Title>
+            <div className="flex items-center gap-md border-b border-secondary px-lg">
+              <MagnifierIcon aria-hidden className="size-5 shrink-0 text-tertiary" />
+              <input
+                ref={inputRef}
+                value={query}
+                onChange={(e) => {
+                  setQuery(e.target.value)
+                  setActive(0)
+                }}
+                onKeyDown={onInputKey}
+                role="combobox"
+                aria-expanded="true"
+                aria-controls={`${id}-list`}
+                aria-activedescendant={current ? optionId(current) : undefined}
+                aria-autocomplete="list"
+                aria-label="Tên component hoặc tên khác"
+                placeholder="Tên component hoặc việc cần làm (Modal, xác nhận xoá…)"
+                autoComplete="off"
+                spellCheck={false}
+                className="min-h-12 w-full bg-transparent text-md outline-none placeholder:text-placeholder"
+              />
+            </div>
+            <div
+              ref={listRef}
+              id={`${id}-list`}
+              role="listbox"
+              aria-label="Kết quả"
+              className="overflow-y-auto p-sm"
+            >
+              {groups.length === 0 && (
+                <p role="status" className="px-md py-xl text-center text-sm text-tertiary">
+                  Không thấy “{query}”.
+                </p>
+              )}
+              {/* id theo số thứ tự: tên nhóm có dấu cách thì aria-labelledby hiểu thành nhiều id. */}
+              {groups.map(([group, items], index) => (
+                <div key={group} role="group" aria-labelledby={`${id}-group-${index}`}>
+                  <div
+                    id={`${id}-group-${index}`}
+                    role="presentation"
+                    className="px-md pt-md pb-xs text-xs font-semibold text-tertiary"
+                  >
+                    {group}
+                  </div>
+                  {items.map((h) => {
+                    const selected = h === current
+                    return (
+                      <div
+                        key={h.href ?? h.label}
+                        id={optionId(h)}
+                        role="option"
+                        aria-selected={selected}
+                        aria-disabled={!h.href || undefined}
+                        onMouseMove={() => {
+                          const i = selectable.indexOf(h)
+                          if (i >= 0 && i !== active) setActive(i)
+                        }}
+                        onClick={() => go(h)}
+                        className={cn(
+                          "flex items-center justify-between gap-md rounded-md px-md py-sm text-sm",
+                          h.href ? "cursor-pointer text-secondary" : "text-quaternary",
+                          selected && "bg-active text-primary"
+                        )}
+                      >
+                        <span>
+                          {/* Dấu cách thật giữa tên và chữ phụ để trình đọc không đọc dính "AccessibilityButton". */}
+                          {h.label}{" "}
+                          {h.page && (
+                            <span className="ml-xxs text-xs text-tertiary">
+                              {h.page}
+                            </span>
+                          )}
+                          {h.matchedKeyword && (
+                            <span className="ml-xxs text-xs text-tertiary">
+                              Dùng khi: {h.matchedKeyword}
+                            </span>
+                          )}
+                          {h.matchedAlias && (
+                            <span className="ml-xxs text-xs text-tertiary">
+                              Tên khác: {h.matchedAlias}
+                            </span>
+                          )}
+                        </span>
+                        {!h.href && <span className="text-xs">Coming soon</span>}
+                      </div>
+                    )
+                  })}
+                </div>
+              ))}
+            </div>
+            <p
+              role="status"
+              className="border-t border-secondary px-lg py-md text-xs text-tertiary empty:sr-only"
+            >
+              {hidden > 0 && `Còn ${hidden.toLocaleString("vi-VN")} mục trong trang, gõ thêm chữ để thu hẹp.`}
+            </p>
+          </Dialog.Popup>
+        </DialogViewport>
       </Dialog.Portal>
     </Dialog.Root>
   )

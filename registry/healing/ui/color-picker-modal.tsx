@@ -6,10 +6,14 @@ import { Dialog as DialogPrimitive } from "@base-ui/react/dialog"
 import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 import {
+  VISIBLE_CENTER,
+  VISIBLE_MAX_HEIGHT,
+} from "@/registry/healing/lib/visible-area"
+import {
   ColorPicker,
   type ColorPickerProps,
 } from "@/registry/healing/ui/color-picker"
-import { DialogOverlay } from "@/registry/healing/ui/dialog"
+import { DialogOverlay, DialogViewport } from "@/registry/healing/ui/dialog"
 
 // Color picker modal theo Figma 12427:142023 (docs/mapping/color-picker.md):
 // ColorPicker variant palette trong hộp thoại, giữa màn hình, cách mép 16 ở mobile.
@@ -58,28 +62,32 @@ function ColorPickerModal({
       ) : null}
       <DialogPrimitive.Portal>
         <DialogOverlay />
-        <DialogPrimitive.Popup
-          ref={popupRef}
-          data-slot="color-picker-modal"
-          initialFocus={() =>
-            popupRef.current?.querySelector<HTMLElement>(
-              "[role=gridcell] [tabindex='0']"
-            ) ?? true
-          }
-          className={cn(
-            "fixed top-1/2 left-1/2 z-50 max-h-[calc(100dvh-2rem)] max-w-[calc(100vw-2rem)] -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-2xl shadow-xl outline-none",
-            "transition-[opacity,scale] duration-200 data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0 motion-reduce:transition-none",
-            className
-          )}
-        >
-          <DialogPrimitive.Title className="sr-only">
-            {title ?? labels.title}
-          </DialogPrimitive.Title>
-          <ColorPicker variant={variant} {...pickerProps} />
-          <DialogPrimitive.Close className="absolute top-md right-md z-3 rounded-md bg-primary px-lg py-sm text-sm font-semibold text-secondary shadow-md outline-none not-focus-visible:sr-only focus-visible:shadow-focus-ring">
-            {closeLabel ?? labels.close}
-          </DialogPrimitive.Close>
-        </DialogPrimitive.Popup>
+        <DialogViewport>
+          <DialogPrimitive.Popup
+            ref={popupRef}
+            data-slot="color-picker-modal"
+            initialFocus={() =>
+              popupRef.current?.querySelector<HTMLElement>(
+                "[role=gridcell] [tabindex='0']"
+              ) ?? true
+            }
+            className={cn(
+              "fixed left-1/2 z-50 max-w-[calc(100vw-2rem)] -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-2xl shadow-xl outline-none",
+              VISIBLE_CENTER,
+              VISIBLE_MAX_HEIGHT,
+              "transition-[opacity,scale] duration-200 data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0 motion-reduce:transition-none",
+              className
+            )}
+          >
+            <DialogPrimitive.Title className="sr-only">
+              {title ?? labels.title}
+            </DialogPrimitive.Title>
+            <ColorPicker variant={variant} {...pickerProps} />
+            <DialogPrimitive.Close className="absolute top-md right-md z-3 rounded-md bg-primary px-lg py-sm text-sm font-semibold text-secondary shadow-md outline-none not-focus-visible:sr-only focus-visible:shadow-focus-ring">
+              {closeLabel ?? labels.close}
+            </DialogPrimitive.Close>
+          </DialogPrimitive.Popup>
+        </DialogViewport>
       </DialogPrimitive.Portal>
     </DialogPrimitive.Root>
   )

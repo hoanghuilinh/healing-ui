@@ -2,6 +2,7 @@ import * as React from "react"
 
 import { cn } from "@/registry/healing/lib/utils"
 import {
+  ChartAxisLabel,
   ChartDataTable,
   ChartLegendList,
   chartColor,
@@ -57,8 +58,6 @@ type ScatterChartProps = Omit<React.ComponentProps<"figure">, "children"> &
     /** Lớp của vùng vẽ, thường để đổi chiều cao. */
     chartClassName?: string
   }
-
-const AXIS_LABEL = "text-sm font-medium text-secondary"
 
 /** Tương quan giữa hai chỉ số; thêm size để có chỉ số thứ ba. */
 function ScatterChart({
@@ -162,15 +161,7 @@ function ScatterChart({
       )}
       <div className="flex min-w-0">
         {showAxisLabels && (
-          <span
-            aria-hidden
-            className={cn(
-              AXIS_LABEL,
-              "flex w-5 shrink-0 rotate-180 items-center justify-center [writing-mode:vertical-rl]"
-            )}
-          >
-            {yAxisLabel}
-          </span>
+          <ChartAxisLabel aria-hidden>{yAxisLabel}</ChartAxisLabel>
         )}
         <div className="@container min-w-0 flex-1">
           <ChartMarks
@@ -282,7 +273,7 @@ function ScatterChart({
           {showAxisLabels && (
             <span
               aria-hidden
-              className={cn(AXIS_LABEL, "block text-center")}
+              className="block text-center text-sm font-medium text-secondary"
               style={{ paddingLeft: showYAxis ? yAxisWidth : 0 }}
             >
               {xAxisLabel}

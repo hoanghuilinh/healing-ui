@@ -12,7 +12,7 @@ Claude tự duyệt theo A13 (17/12/2026; ô chọn theo nhánh, đường nối
 | state hover, focused | CSS hover, focus-visible (viền trong 2 px) | Giống; mục đang chọn khi trỏ là bg-secondary-hover |
 | .Tree view connector (đường thẳng, khúc cong cuối) | `guides` | Giống: 1 px border-primary, liền nét, bẻ cong bo 8 vào mục cuối, dài 10 (sm), 12 (md) |
 | showLevel2, 3, 4 | cấp theo lồng nhau | Mỗi cấp lùi 24; không giới hạn 4 cấp |
-| showChevron | tự hiện khi có con | |
+| showChevron, showChevronSpace | tự hiện khi có con | Mục không có con giữ chỗ trống của mũi tên để icon thẳng cột (Figma bật showChevronSpace) |
 | showCheckbox, dấu gạch ở nhánh | `selectionMode="multiple"`, `cascade` | Bật cho cả cây. Ô của nhánh theo các mục bên trong: đủ là dấu check, một phần là dấu gạch |
 | showIcon + icon | `icon` | |
 | showCheck | `trailing` (tuỳ ý) | Khác có lý do: phần cuối hàng không chỉ là dấu check |
@@ -33,7 +33,7 @@ Claude tự duyệt theo A13.
 - Câu báo (role status) sau mỗi lần chuyển, mỗi lần không chuyển được. Thứ tự và cấp đọc từ DOM sau khi nơi dùng vẽ lại, nên dữ liệu đổi trễ vẫn báo đúng.
 - Mục có tay kéo gắn `aria-labelledby` vào nhãn của nó: tay kéo nằm trong mục nên nếu không, tên mục thành "Bắt đầu Move Bắt đầu". Với nhánh đang mở, luật thử nghiệm `label-content-name-mismatch` của axe báo nhầm vì nó tính cả chữ của các mục con; tests/a11y.spec.ts bỏ qua đúng trường hợp này.
 - Phím tắt chỉ ghi trong menu, không gắn `aria-keyshortcuts` vào từng mục: trình đọc màn hình sẽ đọc lại ở mọi mục.
-- Figma chưa vẽ vạch chỗ đặt, bản xem trước, tay kéo khi focus và khi kéo: code dùng border-brand 2 px, thẻ nền bg-primary bóng lg, focus ring chung (FIGMA_FEEDBACK).
+- Figma có `.Tree view drop indicator` 20875:2570 (vạch 2 px border-brand, khung "vào trong"), `.Tree view drag preview` 20875:2571 (thẻ nền bg-primary bóng lg) và khu ví dụ trên trang Tree view (25/12/2026, vẽ theo code). Tay kéo khi focus dùng focus ring chung.
 - Mỗi lần một mục; kéo nhiều mục đang chọn cùng lúc để dành cho sau.
 
 ## Ô chọn theo nhánh (24/12/2026)

@@ -10,8 +10,15 @@ import { Button } from "@/registry/healing/ui/button"
 import { Calendar } from "@/registry/healing/ui/calendar"
 import { ChartMarks } from "@/registry/healing/ui/chart-marks"
 import { CodeBlockTabs } from "@/registry/healing/ui/code-block"
+import { CheckboxGroup } from "@/registry/healing/ui/checkbox-group"
+import { Chip, ChipGroup } from "@/registry/healing/ui/chip"
 import { ColorInput } from "@/registry/healing/ui/color-input"
+import { ColorPicker } from "@/registry/healing/ui/color-picker"
 import { ColorPickerPopover } from "@/registry/healing/ui/color-picker-popover"
+import {
+  ColorSwatchGroup,
+  ColorSwatchGroupItem,
+} from "@/registry/healing/ui/color-swatch-group"
 import { DateInput } from "@/registry/healing/ui/date-input"
 import { DatePicker } from "@/registry/healing/ui/date-picker"
 import {
@@ -33,13 +40,23 @@ import {
   FieldLabel,
 } from "@/registry/healing/ui/field"
 import { FileUploadDropzone } from "@/registry/healing/ui/file-upload"
+import { FillPicker } from "@/registry/healing/ui/fill-picker"
 import { GanttChart } from "@/registry/healing/ui/gantt-chart"
+import { GradientPicker } from "@/registry/healing/ui/gradient-picker"
+import { ImageFillPicker } from "@/registry/healing/ui/image-fill-picker"
+import { ImageUpload } from "@/registry/healing/ui/image-upload"
 import {
   InlineField,
   InlineFieldColor,
 } from "@/registry/healing/ui/inline-field"
 import { Input } from "@/registry/healing/ui/input"
+import {
+  InputOTP,
+  InputOTPGroup,
+  InputOTPSlot,
+} from "@/registry/healing/ui/input-otp"
 import { Meter } from "@/registry/healing/ui/meter"
+import { NumberInput } from "@/registry/healing/ui/number-input"
 import {
   PromptInput,
   PromptInputFooter,
@@ -55,6 +72,7 @@ import {
   QuestionnaireNext,
   QuestionnaireTitle,
 } from "@/registry/healing/ui/questionnaire"
+import { RadioGroup, RadioGroupItem } from "@/registry/healing/ui/radio-group"
 import { RatingInput } from "@/registry/healing/ui/rating"
 import {
   ResizableHandle,
@@ -64,6 +82,12 @@ import {
 import { ResourceSchedule } from "@/registry/healing/ui/resource-schedule"
 import { RichTextEditor } from "@/registry/healing/ui/rich-text-editor"
 import { SearchBar } from "@/registry/healing/ui/search-bar"
+import {
+  SegmentedControl,
+  SegmentedControlItem,
+} from "@/registry/healing/ui/segmented-control"
+import { Slider } from "@/registry/healing/ui/slider"
+import { SliderField } from "@/registry/healing/ui/slider-field"
 import { SocialButton } from "@/registry/healing/ui/social-button"
 import {
   Tabs,
@@ -74,7 +98,12 @@ import {
 } from "@/registry/healing/ui/tabs"
 import { TagInput } from "@/registry/healing/ui/tag-input"
 import { TimePicker } from "@/registry/healing/ui/time-picker"
+import { TimeSlot, TimeSlotGroup } from "@/registry/healing/ui/time-slot"
 import { toast, Toaster } from "@/registry/healing/ui/toast"
+import {
+  ToggleGroup,
+  ToggleGroupItem,
+} from "@/registry/healing/ui/toggle-group"
 import { TreeView, TreeViewItem } from "@/registry/healing/ui/tree-view"
 import { VideoPlayer } from "@/registry/healing/ui/video-player"
 import {
@@ -273,7 +302,7 @@ export default function OwnPropsPage() {
     ;(window as Window & { lab?: Lab }).lab = lab
   }, [])
   return (
-    <main className="flex flex-wrap items-start gap-xl p-xl">
+    <div className="flex flex-wrap items-start gap-xl p-xl">
       <Case name="waveform">
         <AudioWaveform ref={ref("waveform")} peaks={PEAKS} className="w-60" />
         <AudioWaveform peaks={PEAKS} className="w-60" />
@@ -553,6 +582,47 @@ export default function OwnPropsPage() {
         />
       </Case>
 
+      <Case name="group-refs">
+        <ToggleGroup ref={ref("toggle-group")} aria-label="Align">
+          <ToggleGroupItem value="left">Left</ToggleGroupItem>
+        </ToggleGroup>
+        <ChipGroup ref={ref("chip-group")} aria-label="Topics">
+          <Chip value="news">News</Chip>
+        </ChipGroup>
+        <ColorPicker ref={ref("color-picker")} aria-label="Color" />
+        <GradientPicker ref={ref("gradient-picker")} aria-label="Gradient" />
+        <ImageFillPicker ref={ref("image-fill-picker")} aria-label="Photo" />
+        <FillPicker ref={ref("fill-picker")} aria-label="Background" />
+        <RadioGroup ref={ref("radio-group")} aria-label="Plan">
+          <RadioGroupItem value="a" aria-label="Plan A" />
+        </RadioGroup>
+        <CheckboxGroup ref={ref("checkbox-group")} aria-label="Options" />
+        <SegmentedControl ref={ref("segmented-control")} aria-label="Range">
+          <SegmentedControlItem value="day">Day</SegmentedControlItem>
+        </SegmentedControl>
+        <ColorSwatchGroup ref={ref("color-swatch-group")} aria-label="Theme">
+          <ColorSwatchGroupItem
+            value="blue"
+            name="Blue"
+            color="var(--color-utility-blue-600)"
+          />
+        </ColorSwatchGroup>
+        <TimeSlotGroup ref={ref("time-slot-group")} aria-label="Time">
+          <TimeSlot value="09:00">9:00 AM</TimeSlot>
+        </TimeSlotGroup>
+        <RatingInput ref={ref("rating-input")} aria-label="Score" />
+        <Slider ref={ref("slider")} aria-label="Volume" />
+        <SliderField ref={ref("slider-field")} label="Opacity" />
+        <NumberInput ref={ref("number-input")} aria-label="Guests" />
+        <InputOTP ref={ref("input-otp")} length={2} aria-label="Code">
+          <InputOTPGroup>
+            <InputOTPSlot index={0} />
+            <InputOTPSlot index={1} />
+          </InputOTPGroup>
+        </InputOTP>
+        <ImageUpload ref={ref("image-upload")} aria-label="Avatar" />
+      </Case>
+
       {/* Bảng cuộn ngang mà bên trong không có nút nào: khung phải nhận focus để cuộn bằng phím. */}
       <Case name="scroll">
         <GanttChart
@@ -579,6 +649,6 @@ export default function OwnPropsPage() {
       </Case>
 
       <CodeTabsCase />
-    </main>
+    </div>
   )
 }

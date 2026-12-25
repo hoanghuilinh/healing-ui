@@ -1,9 +1,10 @@
 "use client"
 
 import * as React from "react"
+import { mergeProps } from "@base-ui/react/merge-props"
 import { Radio } from "@base-ui/react/radio"
 import { RadioGroup } from "@base-ui/react/radio-group"
-import { ChevronDownIcon, EyeDropperIcon } from "@healing-icons/react"
+import { ChevronDownIcon, EyeDropperIcon, PlusIcon } from "@healing-icons/react"
 
 import {
   AREA_GRADIENT,
@@ -24,6 +25,11 @@ import {
   PALETTE_STEPS,
   rgbToHsva,
 } from "@/registry/healing/lib/color"
+import {
+  FieldOwner,
+  FieldPart,
+  FieldSide,
+} from "@/registry/healing/lib/field-scope"
 import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 
@@ -55,27 +61,80 @@ function ColorSwatchItem({
   className?: string
 }) {
   return (
-    <Radio.Root
-      data-slot="color-swatch-item"
+    <FieldPart>
+      <Radio.Root
+        data-slot="color-swatch-item"
+        className={cn(
+          "group/swatch flex size-6 items-center justify-center rounded-full outline-none",
+          "data-checked:[&>[data-slot=color-swatch]]:shadow-[0_0_0_2px_var(--color-bg-primary),0_0_0_4px_var(--color-fg-primary)]",
+          "forced-colors:data-checked:[&>[data-slot=color-swatch]]:outline-2 forced-colors:data-checked:[&>[data-slot=color-swatch]]:outline-offset-2 forced-colors:data-checked:[&>[data-slot=color-swatch]]:outline-[Highlight] forced-colors:data-checked:[&>[data-slot=color-swatch]]:outline-solid",
+          "not-data-checked:hover:[&>[data-slot=color-swatch]]:shadow-[0_0_0_4px_var(--color-alpha-black-10)]",
+          "hover:[&>[data-slot=color-swatch]]:after:inset-ring-(--color-alpha-black-20)",
+          "not-data-checked:focus-visible:[&>[data-slot=color-swatch]]:shadow-focus-ring",
+          size === "sm"
+            ? "data-checked:focus-visible:forced-focus-ring data-checked:focus-visible:[&>[data-slot=color-swatch]]:shadow-[0_0_0_2px_var(--color-bg-primary),0_0_0_4px_var(--color-fg-primary),0_0_0_6px_var(--color-focus-ring)]"
+            : "data-checked:focus-visible:shadow-[0_0_0_2px_var(--color-bg-primary),0_0_0_4px_var(--color-focus-ring)] data-checked:focus-visible:forced-focus-ring",
+          className
+        )}
+        {...props}
+      >
+        <ColorSwatch
+          color={color}
+          className={size === "sm" ? "size-4" : undefined}
+        />
+      </Radio.Root>
+    </FieldPart>
+  )
+}
+
+/** Vùng bấm 24 (xl 28) quanh dấu cộng, và cỡ của dấu cộng, bằng ô màu cùng size (Figma Color swatch). */
+const ACTION: Record<ColorSwatchActionSize, [hit: string, circle: string]> = {
+  sm: ["size-6", "size-4"],
+  md: ["size-6", "size-5"],
+  lg: ["size-6", "size-6"],
+  xl: ["size-7", "size-7"],
+}
+
+type ColorSwatchActionSize = "sm" | "md" | "lg" | "xl"
+
+/**
+ * Nút thêm màu, đứng cuối hàng ô màu (Figma Color swatch type action). Đặt cạnh nhóm radio, không đặt bên trong: nó chạy
+ * một hành động, không phải một màu để chọn. Trong ColorPicker variant preview thì truyền vào swatchesAction.
+ */
+function ColorSwatchAction({
+  size = "md",
+  className,
+  ...props
+}: Omit<React.ComponentProps<"button">, "children"> & {
+  /** Bằng ô màu đứng cạnh: sm 16 · md 20 · lg 24 · xl 28. */
+  size?: ColorSwatchActionSize
+}) {
+  const labels = useLabels("color-picker", LABELS)
+  const [hit, circle] = ACTION[size]
+  return (
+    <button
+      type="button"
+      data-slot="color-swatch-action"
+      aria-label={labels.addSwatch}
       className={cn(
-        "group/swatch flex size-6 items-center justify-center rounded-full outline-none",
-        "data-checked:[&>[data-slot=color-swatch]]:shadow-[0_0_0_2px_var(--color-bg-primary),0_0_0_4px_var(--color-fg-primary)]",
-        "forced-colors:data-checked:[&>[data-slot=color-swatch]]:outline-2 forced-colors:data-checked:[&>[data-slot=color-swatch]]:outline-offset-2 forced-colors:data-checked:[&>[data-slot=color-swatch]]:outline-[Highlight] forced-colors:data-checked:[&>[data-slot=color-swatch]]:outline-solid",
-        "not-data-checked:hover:[&>[data-slot=color-swatch]]:shadow-[0_0_0_4px_var(--color-alpha-black-10)]",
-        "hover:[&>[data-slot=color-swatch]]:after:inset-ring-(--color-alpha-black-20)",
-        "not-data-checked:focus-visible:[&>[data-slot=color-swatch]]:shadow-focus-ring",
-        size === "sm"
-          ? "data-checked:focus-visible:forced-focus-ring data-checked:focus-visible:[&>[data-slot=color-swatch]]:shadow-[0_0_0_2px_var(--color-bg-primary),0_0_0_4px_var(--color-fg-primary),0_0_0_6px_var(--color-focus-ring)]"
-          : "data-checked:focus-visible:shadow-[0_0_0_2px_var(--color-bg-primary),0_0_0_4px_var(--color-focus-ring)] data-checked:focus-visible:forced-focus-ring",
+        "group/action flex shrink-0 items-center justify-center rounded-full outline-none disabled:cursor-not-allowed disabled:opacity-50",
+        hit,
         className
       )}
       {...props}
     >
-      <ColorSwatch
-        color={color}
-        className={size === "sm" ? "size-4" : undefined}
-      />
-    </Radio.Root>
+      <span
+        aria-hidden
+        className={cn(
+          "flex items-center justify-center rounded-full text-fg-quaternary",
+          "group-focus-visible/action:bg-primary group-focus-visible/action:shadow-focus-ring",
+          "group-enabled/action:group-hover/action:bg-primary-hover group-enabled/action:group-hover/action:text-fg-quaternary-hover",
+          circle
+        )}
+      >
+        <PlusIcon className="size-full" />
+      </span>
+    </button>
   )
 }
 
@@ -154,15 +213,69 @@ const alongBar = (at: number) =>
 /** Đặt lên mọi vùng kéo: trong Drawer dạng sheet, vuốt ở đây là kéo màu chứ không kéo ngăn xuống. */
 const DRAG_AREA = { "data-base-ui-swipe-ignore": "" }
 
-/** Bảng nằm trong popover: màn hẹp hoặc thấp hơn bảng thì bảng co lại và cuộn bên trong, không tràn ra ngoài. */
+/**
+ * Bảng nằm trong popover, đi cùng `sticky` của Positioner: trên dưới nút đều thiếu chỗ thì khung nằm đè lên nút để bảng vẫn hiện
+ * trọn; màn hẹp hoặc thấp hơn cả bảng thì bảng co lại và cuộn bên trong, không tràn ra ngoài.
+ */
 const PICKER_FIT_SCREEN =
   "max-h-(--available-height) max-w-(--available-width) overflow-y-auto *:shrink-0"
 
-/** Có tên thì cả bảng là một nhóm có tên, để phân biệt khi trang có nhiều bảng chọn. */
-const groupRole = (props: {
-  "aria-label"?: string
-  "aria-labelledby"?: string
-}) => (props["aria-label"] || props["aria-labelledby"] ? "group" : undefined)
+/** Phần chung của mọi bảng chọn đặt ngay trên trang (màu, gradient, ảnh, kiểu tô). */
+type PickerFormProps = {
+  /** Tên khi gửi form. Trong Field có name thì không cần. */
+  name?: string
+  /** Khoá cả bảng. */
+  disabled?: boolean
+}
+
+/**
+ * Khung của một bảng chọn. Có tên (aria-label, hoặc nhãn của Field) thì là một nhóm có tên, để phân biệt khi trang có nhiều bảng.
+ * Đặt thẳng trong Field thì cả bảng là một ô của Field và gửi đi value. text là giá trị viết cho người đọc, dùng khi bảng bị khoá.
+ */
+function PickerFrame({
+  value,
+  text,
+  name,
+  required,
+  disabled: disabledProp,
+  className,
+  children,
+  ...props
+}: React.ComponentProps<"div"> &
+  PickerFormProps & { value: string; text?: string; required?: boolean }) {
+  return (
+    <FieldOwner
+      group
+      aria-label={props["aria-label"]}
+      aria-labelledby={props["aria-labelledby"]}
+      aria-describedby={props["aria-describedby"]}
+      name={name}
+      value={value}
+      required={required}
+      disabled={disabledProp}
+    >
+      {({ disabled, attrs, input, frame }) => (
+        <div
+          role={
+            disabled || attrs["aria-label"] || attrs["aria-labelledby"]
+              ? "group"
+              : undefined
+          }
+          aria-disabled={disabled || undefined}
+          className={cn(disabled && "cursor-not-allowed opacity-50", className)}
+          {...mergeProps<"div">(frame, props, attrs)}
+        >
+          {/* inert khoá mọi thứ bên trong, kể cả nút nơi dùng đặt vào. Trình đọc không vào được đó nữa nên đọc giá trị ở dòng dưới. */}
+          <div inert={disabled || undefined} className="contents">
+            {children}
+          </div>
+          {disabled && text ? <span className="sr-only">{text}</span> : null}
+          {input}
+        </div>
+      )}
+    </FieldOwner>
+  )
+}
 
 /** Theo con trỏ (chuột, bút, ngón tay) từ lúc nhấn tới lúc nhả, kể cả khi ra ngoài phần tử. Gọi trong onPointerDown. */
 function followPointer(
@@ -228,6 +341,8 @@ type ColorPickerLabels = {
   saved: string
   /** Chữ trước ô mã màu của variant swatches-sm. */
   custom: string
+  /** Tên nút dấu cộng (ColorSwatchAction). */
+  addSwatch: string
 }
 
 const LABELS: ColorPickerLabels = {
@@ -247,6 +362,7 @@ const LABELS: ColorPickerLabels = {
   eyedropper: "Pick color from screen",
   saved: "Saved",
   custom: "Custom",
+  addSwatch: "Add color",
 }
 
 type SavedSwatch = string | { color: string; name: string }
@@ -264,36 +380,37 @@ type ColorPickerVariant =
 type ColorPickerProps = Omit<
   React.ComponentProps<"div">,
   "defaultValue" | "onChange"
-> & {
-  value?: string
-  defaultValue?: string
-  /** Gọi khi màu đổi: "#RRGGBB" hoặc "#RRGGBBAA". */
-  onValueChange?: (value: string) => void
-  /** Thanh độ trong và ô %. Mặc định true (Figma Transparency slider); variant swatches-sm không có. */
-  alpha?: boolean
-  /** Hàng màu đã lưu (Figma Saved): mã hex hoặc { color, name }. */
-  swatches?: SavedSwatch[]
-  /** Tiêu đề của hàng màu đã lưu, thay chữ "Saved"; có nhiều bộ màu thì đặt một Select ở đây. */
-  swatchesTitle?: React.ReactNode
-  /** Nút cạnh tiêu đề Saved, ví dụ Link "Add"; ở variant preview nằm cuối hàng ô màu. */
-  swatchesAction?: React.ReactNode
-  labels?: Partial<ColorPickerLabels>
-  /** Bỏ khung (dùng trong popover có khung riêng). Mặc định false. */
-  bare?: boolean
-  /** Định dạng trong ô chọn (Figma .Color inputs). Một định dạng thì không có ô chọn. Mặc định hex, rgb, hsl. */
-  formats?: ColorFormat[]
-  /** Định dạng hiện lúc đầu. Mặc định phần tử đầu của formats. */
-  defaultFormat?: ColorFormat
-  /**
-   * default: có vùng màu (Figma type solid-color) · minimal: chỉ nút hút màu, thanh hue, độ trong và ô HEX có chấm màu,
-   * rộng 312, đệm 16 (Figma type minimal-picker), cho popover nhỏ, thanh công cụ · palette: lưới 17 sắc × 11 bậc thay
-   * vùng màu và thanh hue, rộng 380 (Figma type palette-picker), cho chọn nhanh trong bảng màu hệ thống ·
-   * swatches: chỉ màu đã lưu và ô mã, rộng 248 (Figma saved-swatches-md) · swatches-sm: như trên, ô màu 16, rộng 208
-   * (Figma saved-swatches-sm), cho thanh công cụ soạn thảo · preview: ô xem màu lớn có mã, màu đã lưu, ô mã, rộng 220
-   * (Figma color-swatch) · hue, alpha: một thanh gọn có số, rộng 312, cao 52 (Figma hue-slider, transparency-slider).
-   */
-  variant?: ColorPickerVariant
-}
+> &
+  PickerFormProps & {
+    value?: string
+    defaultValue?: string
+    /** Gọi khi màu đổi: "#RRGGBB" hoặc "#RRGGBBAA". */
+    onValueChange?: (value: string) => void
+    /** Thanh độ trong và ô %. Mặc định true (Figma Transparency slider); variant swatches-sm không có. */
+    alpha?: boolean
+    /** Hàng màu đã lưu (Figma Saved): mã hex hoặc { color, name }. */
+    swatches?: SavedSwatch[]
+    /** Tiêu đề của hàng màu đã lưu, thay chữ "Saved"; có nhiều bộ màu thì đặt một Select ở đây. */
+    swatchesTitle?: React.ReactNode
+    /** Nút cạnh tiêu đề Saved, ví dụ Link "Add"; ở variant preview nằm cuối hàng ô màu, thường là ColorSwatchAction. */
+    swatchesAction?: React.ReactNode
+    labels?: Partial<ColorPickerLabels>
+    /** Bỏ khung (dùng trong popover có khung riêng). Mặc định false. */
+    bare?: boolean
+    /** Định dạng trong ô chọn (Figma .Color inputs). Một định dạng thì không có ô chọn. Mặc định hex, rgb, hsl. */
+    formats?: ColorFormat[]
+    /** Định dạng hiện lúc đầu. Mặc định phần tử đầu của formats. */
+    defaultFormat?: ColorFormat
+    /**
+     * default: có vùng màu (Figma type solid-color) · minimal: chỉ nút hút màu, thanh hue, độ trong và ô HEX có chấm màu,
+     * rộng 312, đệm 16 (Figma type minimal-picker), cho popover nhỏ, thanh công cụ · palette: lưới 17 sắc × 11 bậc thay
+     * vùng màu và thanh hue, rộng 380 (Figma type palette-picker), cho chọn nhanh trong bảng màu hệ thống ·
+     * swatches: chỉ màu đã lưu và ô mã, rộng 248 (Figma saved-swatches-md) · swatches-sm: như trên, ô màu 16, rộng 208
+     * (Figma saved-swatches-sm), cho thanh công cụ soạn thảo · preview: ô xem màu lớn có mã, màu đã lưu, ô mã, rộng 220
+     * (Figma color-swatch) · hue, alpha: một thanh gọn có số, rộng 312, cao 52 (Figma hue-slider, transparency-slider).
+     */
+    variant?: ColorPickerVariant
+  }
 
 // Khung theo Figma: bề rộng, khe giữa các phần; bo góc và đệm bỏ khi bare.
 const FRAME: Record<ColorPickerVariant, { size: string; box: string }> = {
@@ -549,24 +666,26 @@ function ColorSwatchRow({
         </div>
       ) : null}
       <div className={cn("flex", children && ROW[size])}>
-        <RadioGroup
-          aria-label={title ? undefined : label}
-          aria-labelledby={title ? titleId : undefined}
-          value={value}
-          onValueChange={(next) => onValueChange(String(next))}
-          // Có nút đi sau các ô màu thì ô màu và nút xuống dòng chung một hàng.
-          className={children ? "contents" : ROW[size]}
-        >
-          {shown.map((item) => (
-            <ColorSwatchItem
-              key={item.value}
-              value={item.value}
-              color={item.color}
-              size={size}
-              aria-label={item.name}
-            />
-          ))}
-        </RadioGroup>
+        <FieldSide>
+          <RadioGroup
+            aria-label={title ? undefined : label}
+            aria-labelledby={title ? titleId : undefined}
+            value={value}
+            onValueChange={(next) => onValueChange(String(next))}
+            // Có nút đi sau các ô màu thì ô màu và nút xuống dòng chung một hàng.
+            className={children ? "contents" : ROW[size]}
+          >
+            {shown.map((item) => (
+              <ColorSwatchItem
+                key={item.value}
+                value={item.value}
+                color={item.color}
+                size={size}
+                aria-label={item.name}
+              />
+            ))}
+          </RadioGroup>
+        </FieldSide>
         {children}
       </div>
     </div>
@@ -968,10 +1087,10 @@ function ColorPicker({
             className="size-4"
           />
           {variant === "hue" ? hueBar : alphaBar}
-          {/* Rộng cố định: số đổi từ 9 sang 10 không làm thanh co lại giữa lúc kéo. */}
+          {/* Chừa sẵn chỗ của "100%" (chữ ẩn, đúng theo font đang dùng): số đổi không làm thanh co lại giữa lúc kéo. */}
           <span
             aria-hidden
-            className="w-9 shrink-0 text-right text-sm text-primary tabular-nums"
+            className="shrink-0 text-right text-sm text-primary tabular-nums before:invisible before:block before:h-0 before:content-['100%']"
           >
             {variant === "hue" ? `${Math.round(hsva.h)}°` : pct(hsva.a)}
           </span>
@@ -1050,7 +1169,8 @@ function ColorPicker({
         ) : (
           <>
             {variant === "default" ? area : null}
-            <div className="flex items-center gap-xl">
+            {/* Cao sẵn 36 bằng nút hút màu: chỉ biết trình duyệt có nút này sau khi JavaScript chạy, bảng màu không được cao thêm. */}
+            <div className="flex min-h-9 items-center gap-xl">
               {eyedropper}
               <div className="flex min-w-0 flex-1 flex-col gap-xl">
                 <div className="flex">{hueBar}</div>
@@ -1148,10 +1268,11 @@ function ColorPicker({
   }
 
   return (
-    <div
+    <PickerFrame
       data-slot="color-picker"
       data-variant={variant}
-      role={groupRole(props)}
+      value={hex}
+      text={hex}
       className={cn(
         "flex max-w-full flex-col text-sm",
         FRAME[variant].size,
@@ -1164,7 +1285,7 @@ function ColorPicker({
       {...props}
     >
       {content()}
-    </div>
+    </PickerFrame>
   )
 }
 
@@ -1176,11 +1297,12 @@ export {
   ColorNumberInput,
   ColorPicker,
   ColorSwatch,
+  ColorSwatchAction,
   ColorSwatchItem,
   ColorSwatchRow,
   DRAG_AREA,
   followPointer,
-  groupRole,
+  PickerFrame,
   HANDLE_INSET,
   PICKER_FIT_SCREEN,
 }
@@ -1188,5 +1310,7 @@ export type {
   ColorPickerLabels,
   ColorPickerProps,
   ColorPickerVariant,
+  ColorSwatchActionSize,
   SavedSwatch,
+  PickerFormProps,
 }

@@ -26,6 +26,7 @@ import {
 import {
   ColorPicker,
   type ColorPickerVariant,
+  ColorSwatchAction,
   ColorSwatchRow,
 } from "@/registry/healing/ui/color-picker"
 import {
@@ -164,10 +165,11 @@ export function ImageFillPickerDemo() {
   )
 }
 
-const COMPACT: readonly [ColorPickerVariant, string][] = [
-  ["swatches", "swatches, rộng 248"],
-  ["swatches-sm", "swatches-sm, rộng 208"],
-  ["preview", "preview, rộng 220"],
+/** Kiểu, chú thích, bỏ bớt mấy màu xám đầu cho vừa số hàng. */
+const COMPACT: readonly [ColorPickerVariant, string, number][] = [
+  ["swatches", "swatches, rộng 248", 0],
+  ["swatches-sm", "swatches-sm, rộng 208", 2],
+  ["preview", "preview, rộng 220", 4],
 ]
 
 /** Các kiểu nhỏ cho thanh công cụ và popover hẹp. */
@@ -175,34 +177,37 @@ export function ColorPickerCompactDemo() {
   const [value, setValue] = React.useState(BRAND_COLORS[6].color)
   const [saved, setSaved] = React.useState(TEXT_COLORS)
   const shared = { value, onValueChange: setValue }
+  const save = () =>
+    setSaved((before) => [
+      ...before,
+      { name: `Màu ${before.length + 1}`, color: value },
+    ])
+  // Kiểu có hàng tiêu đề thì nút lưu là chữ, kiểu preview thì là dấu cộng ở cuối hàng ô màu.
+  const actions: Partial<Record<ColorPickerVariant, React.ReactNode>> = {
+    swatches: (
+      <Link
+        size="xs"
+        hierarchy="gray"
+        iconLeading={<PlusIcon />}
+        aria-label="Add to saved"
+        onClick={save}
+      >
+        Add
+      </Link>
+    ),
+    preview: <ColorSwatchAction onClick={save} />,
+  }
   return (
     <div className="flex flex-col gap-4xl">
       <div className="flex flex-wrap items-start gap-4xl">
-        {COMPACT.map(([variant, caption]) => (
+        {COMPACT.map(([variant, caption, from]) => (
           <div key={variant} className="flex flex-col gap-lg">
             <p className="text-sm text-tertiary">{caption}</p>
             <ColorPicker
               {...shared}
               variant={variant}
-              swatches={variant === "swatches" ? saved : TEXT_COLORS.slice(2)}
-              swatchesAction={
-                variant === "swatches" ? (
-                  <Link
-                    size="xs"
-                    hierarchy="gray"
-                    iconLeading={<PlusIcon />}
-                    aria-label="Add to saved"
-                    onClick={() =>
-                      setSaved((before) => [
-                        ...before,
-                        { name: `Màu ${before.length + 1}`, color: value },
-                      ])
-                    }
-                  >
-                    Add
-                  </Link>
-                ) : undefined
-              }
+              swatches={saved.slice(from)}
+              swatchesAction={actions[variant]}
               aria-label={`Màu chữ, kiểu ${variant}`}
             />
           </div>

@@ -14,6 +14,8 @@ import {
   type ChartConfig,
 } from "@/registry/healing/ui/chart"
 import {
+  CHART_LEGEND_BESIDE,
+  ChartCenter,
   useChartText,
   type ChartTextProps,
 } from "@/registry/healing/ui/chart-base"
@@ -173,19 +175,15 @@ function DonutChart({
             </RechartsPieChart>
           </ChartContainer>
         </div>
-        {donut && (centerLabel || centerValue) && (
-          <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center">
-            {centerLabel && (
-              <span className={cn("font-medium text-tertiary", s.label)}>
-                {centerLabel}
-              </span>
-            )}
-            {centerValue && (
-              <span className={cn("font-semibold text-primary", s.value)}>
-                {centerValue}
-              </span>
-            )}
-          </div>
+        {donut && (
+          <ChartCenter
+            label={centerLabel}
+            value={centerValue}
+            // Lòng vòng rộng 75%, chữ lấy 86% của phần đó để không chạm vòng ở hàng trên và dưới tâm.
+            width={Math.round(s.px * 0.75 * 0.86)}
+            labelClassName={s.label}
+            valueClassName={s.value}
+          />
         )}
         {showDataLabels &&
           data.map((item, i) => {
@@ -214,7 +212,9 @@ function DonutChart({
       {showLegend && (
         <ChartLegendList
           orientation={legendPosition === "right" ? "vertical" : "horizontal"}
-          className={legendPosition === "bottom" ? "justify-center" : undefined}
+          className={
+            legendPosition === "bottom" ? "justify-center" : CHART_LEGEND_BESIDE
+          }
           style={
             legendPosition === "bottom"
               ? { maxWidth: Math.max(200, s.px + 40) }

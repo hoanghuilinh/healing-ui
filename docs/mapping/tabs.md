@@ -29,12 +29,13 @@
 | Tab divider | (không) | `TabsSeparator` | |
 | (panel) | `TabsContent` | `TabsContent` | |
 | breakpoint mobile | (không) | `TabsSelect` (items, size) | Dưới 768 px hàng tab ẩn, Select hiện; đổi ô là bấm đúng TabsTrigger nên Base UI vẫn giữ trạng thái. |
-| showScrollButtons | (không) | `scrollButtons` ở TabsList | Nút Button utility xs tertiary, chỉ hiện khi tràn, tắt ở hai đầu, không nhận Tab (bàn phím dùng mũi tên). |
+| showScrollButtons | (không) | `scrollButtons` ở TabsList | Nút Button utility xs tertiary, chỉ hiện khi tràn, tắt ở hai đầu, không nhận Tab (bàn phím dùng mũi tên). track, track-compact: nút nằm trong rãnh. |
 
 ## Khác (có lý do)
 
 - type, size đặt ở TabsList (Figma đặt ở set Tabs là hàng tab), không ở Tabs, vì Tabs còn bao panel.
 - Hàng ngang dài hơn khung luôn cuộn ngang trong hàng (không cần `scrollButtons`), tab đang chọn tự cuộn vào khung. Lúc đó vòng focus là viền 2 px vẽ phía trong tab (track vẫn dùng vòng ngoài vì rãnh có đệm 4); hàng vừa khung thì vòng ngoài như Figma. Trước 22/12/2026 hàng dài làm cả trang cuộn ngang ở điện thoại.
+- Nút cuộn ở phía đã hết: code tắt (disabled), Figma ghi là ẩn. Ẩn thì cả hàng tab xê dịch 36 px ngay dưới con trỏ đang bấm.
 - Mobile Select: dev đặt `TabsSelect` với danh sách tab (không tự sinh từ con, vì chữ tab có thể kèm icon, số đếm). Claude chốt theo A13.
 
 ## Lên Stable (17/12/2026)
@@ -56,3 +57,11 @@ Tab divider (TabsSeparator) Stable, Claude tự duyệt theo A13. Trang so 3 c�
 
 - Tab đang chọn giữ màu đã chọn khi trỏ vào, như biến thể current + hover của Figma. Trước đó class `hover:` thắng `data-active:` (dạng ngắn của shadcn không thêm độ ưu tiên) nên tab đang chọn mất nền chọn.
 - Tab bị khoá không đổi màu khi trỏ vào, kể cả tab vừa chọn vừa khoá: `TabsTrigger` bỏ mọi class `hover:` khi `disabled` (hàm `withoutHover`), nơi dùng vẫn ghi đè được màu hover của tab thường.
+
+## Hàng cuộn và tab dọc (25/12/2026, Claude tự duyệt theo A13)
+
+- Nút cuộn không làm hàng tab cao thêm 4 px: gạch của tab đang chọn nằm đúng trên đường kẻ, hàng không nhảy khi nút hiện ra. Nút canh giữa theo chữ của tab. Figma cũng dính lỗi này ở `line` cỡ sm, md, đã sửa (CS-345).
+- `track`, `track-compact` có nút cuộn: rãnh vẽ ở khung ngoài (`tabs-scroll`) để nút nằm trong rãnh như Figma, trước đó nút đứng ngoài rãnh. Hàng tab bên trong có đệm 4 bù bằng lề âm 4, vì khung cuộn cắt bóng và vòng focus của tab.
+- Đi bằng phím mũi tên: tab đang focus luôn nằm trọn trong khung. Trước đó khung có `scroll-behavior: smooth`: Base UI cuộn rồi mới focus, trình duyệt thấy tab đã lộ hơn 32 px nên huỷ chuyển động, tab vẫn khuất (đo được tới 114 px). Nay chỉ cuộn êm khi bấm nút cuộn và khi đổi tab.
+- Bấm nút cuộn mà phần còn lại ngắn hơn một khung thì cuộn tới hết, khỏi bấm thêm một lần để thấy vài px cuối.
+- Tab dọc trong khung hẹp nhường ít nhất một phần ba khung cho nội dung, chữ tab có dấu ba chấm.

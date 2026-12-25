@@ -6,7 +6,7 @@ import spec from "../../../../scripts/review/description-list.json"
 // Mỗi biến thể Figma rộng 480, 4 mục "Label", "Value"; chữ tiếng Anh như Figma.
 export default function DescriptionListReview() {
   return (
-    <main className="flex flex-col items-start gap-xl p-xl">
+    <div className="flex flex-col items-start gap-xl p-xl">
       {spec.rows.map((r) => (
         <div key={r.id} id={r.id} data-review-row className="inline-flex w-fit items-start gap-4xl bg-primary p-4xl">
           {r.variants.map((v, i) => (
@@ -25,6 +25,6 @@ export default function DescriptionListReview() {
           ))}
         </div>
       ))}
-    </main>
+    </div>
   )
 }

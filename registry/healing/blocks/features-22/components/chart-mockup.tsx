@@ -55,7 +55,7 @@ export function LineChartCard({
         {title}
       </p>
       <div className="flex h-[196px] desktop:h-[276px]">
-        <div className="flex w-[40px] shrink-0 flex-col pe-md pb-[22px]">
+        <div className="flex min-w-[40px] shrink-0 flex-col pe-md pb-[22px]">
           <div className="flex flex-1 flex-col justify-between text-end text-xs text-quaternary">
             {TICKS.map((tick) => (
               <span key={tick}>{tick}</span>

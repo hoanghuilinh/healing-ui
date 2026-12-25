@@ -11,7 +11,7 @@ import spec from "../../../../scripts/review/description-list-item.json"
 // Mỗi mục một danh sách riêng rộng 480 (Figma tắt showDivider). Nút hành động: Button utility tertiary 4xs (sm), 3xs (md), icon copy như Figma.
 export default function DescriptionListItemReview() {
   return (
-    <main className="flex flex-col items-start gap-xl p-xl">
+    <div className="flex flex-col items-start gap-xl p-xl">
       {spec.rows.map((r) => (
         <div key={r.id} id={r.id} data-review-row className="inline-flex w-fit items-start gap-4xl bg-primary p-4xl">
           {r.variants.map((v, i) => (
@@ -36,6 +36,6 @@ export default function DescriptionListItemReview() {
           ))}
         </div>
       ))}
-    </main>
+    </div>
   )
 }

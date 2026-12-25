@@ -88,7 +88,7 @@ export function ThemePreview() {
             </FieldItem>
           </Field>
         </CardContent>
-        <CardFooter className="flex flex-wrap gap-md">
+        <CardFooter className="gap-md">
           <Button>Tạo tài khoản</Button>
           <Button hierarchy="secondary">Đăng nhập</Button>
         </CardFooter>

@@ -181,6 +181,11 @@ function CodeBlock({
   const body =
     language && HIGHLIGHT_LANGUAGES.has(language) ? highlight(text) : text
 
+  // Số nút nổi trên góc thẻ (mỗi nút 28, khe 4); khung gọn có lề riêng nên không tính.
+  const floating = small
+    ? 0
+    : React.Children.toArray(actions).length + (copyButton ? 1 : 0)
+
   const actionBar = (actions || copyButton) && (
     // Figma: nút nằm nổi ở góc (absolute), cách mép 12 (horizontal) hoặc 8 (thẻ mã vertical); mã chạy hết bề rộng.
     <div
@@ -190,8 +195,11 @@ function CodeBlock({
         small
           ? "end-xs top-xs"
           : variant === "vertical"
-            ? "end-md top-md"
-            : "end-xl top-xl"
+            ? "end-md top-md bg-primary-alt before:from-(--color-bg-primary-alt)"
+            : "end-xl top-xl bg-primary before:from-(--color-bg-primary)",
+        // Dòng đầu dài chạy dưới nút: nền cùng màu thẻ che chữ, mép trái mờ dần.
+        !small &&
+          "before:pointer-events-none before:absolute before:inset-y-0 before:end-full before:w-4 before:bg-linear-to-l"
       )}
     >
       {actions}
@@ -241,7 +249,22 @@ function CodeBlock({
         )}
         style={{ maxHeight }}
       >
-        <code>{body}</code>
+        <code
+          className={cn(
+            floating > 0 && "block min-w-full",
+            floating > 0 && !wrap && "w-max"
+          )}
+        >
+          {/* Chừa chỗ cho nút ở cuối dòng đầu: cuộn hết sang phải (hoặc khi xuống dòng) vẫn đọc đủ chữ. */}
+          {floating > 0 && (
+            <span
+              aria-hidden="true"
+              className="float-end h-lh"
+              style={{ width: floating * 32 - 4 }}
+            />
+          )}
+          {body}
+        </code>
       </pre>
       {actionBar}
       {collapsed && (

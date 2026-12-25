@@ -44,14 +44,8 @@ export function DateInputRangeDemo() {
   })
   return (
     <Field validationMode="onBlur" size="sm" className="max-w-80">
-      <FieldLabel id="di-stay-label">Stay</FieldLabel>
-      <DateInput
-        mode="range"
-        showIcon
-        value={range}
-        onValueChange={setRange}
-        aria-labelledby="di-stay-label"
-      />
+      <FieldLabel>Stay</FieldLabel>
+      <DateInput mode="range" showIcon value={range} onValueChange={setRange} />
       <FieldDescription>
         Từ {range.from ? range.from.toLocaleDateString("vi-VN") : "…"} đến{" "}
         {range.to ? range.to.toLocaleDateString("vi-VN") : "…"}

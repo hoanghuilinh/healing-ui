@@ -32,3 +32,7 @@ Claude tự duyệt theo A13. Trang so Figma và code (6 biến thể size × co
 
 Carousel image (Carousel với CarouselIndicators framed) Stable, Claude tự duyệt theo A13. Trang so 2 hàng: https://claude.ai/artifact/CJLYXAkoydQZ7drV3yquDF
 - Không sửa code. Giữ theo set Carousel mới: mũi tên lg cách mép 16 (set cũ 20, FB-85 chờ Linh); chấm là nút 24 × 24.
+
+## Vẽ đúng ngay từ máy chủ (25/12/2026, Claude tự duyệt theo A13)
+
+- Hàng chấm giữ sẵn chỗ 24 px trước khi biết số slide, nên phần dưới không nhảy khi JavaScript chạy xong. Một slide thì không có hàng chấm.

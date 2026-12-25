@@ -10,7 +10,7 @@ const RULES = ["At least 8 characters", "One uppercase letter", "One number", "O
 
 export default function PasswordInputReview() {
   return (
-    <main className="flex flex-col items-start gap-xl p-xl">
+    <div className="flex flex-col items-start gap-xl p-xl">
       {spec.rows.map((r) => (
         <div key={r.id} id={r.id} data-review-row className="inline-flex w-fit items-start gap-4xl bg-primary p-4xl">
           {r.variants.map((v) => (
@@ -25,6 +25,6 @@ export default function PasswordInputReview() {
           ))}
         </div>
       ))}
-    </main>
+    </div>
   )
 }

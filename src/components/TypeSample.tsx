@@ -33,7 +33,10 @@ export function TypeSample({
         <code className="font-mono text-xs text-primary">{label}</code>
         <span className="text-xs text-tertiary">{size || " "}</span>
       </div>
-      <p ref={ref} className={cn("min-w-0 truncate text-primary", className)}>
+      <p
+        ref={ref}
+        className={cn("min-w-0 text-balance text-primary", className)}
+      >
         {text}
       </p>
     </li>

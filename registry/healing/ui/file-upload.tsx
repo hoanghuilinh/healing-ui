@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import { mergeProps } from "@base-ui/react/merge-props"
 import {
   RefreshIcon,
   CircleCheckIcon,
@@ -11,6 +12,7 @@ import {
   XmarkIcon,
 } from "@healing-icons/react"
 
+import { FieldOwner } from "@/registry/healing/lib/field-scope"
 import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 import { Button } from "@/registry/healing/ui/button"
@@ -49,15 +51,15 @@ type FileUploadDropzoneProps = Omit<React.ComponentProps<"button">, "onDrop" | "
   dragText?: React.ReactNode
   /** Gợi ý định dạng, dung lượng (Text xs). */
   hint?: React.ReactNode
-  /** Lỗi: viền border-error. Nối chữ lỗi vào nút bằng aria-describedby (button không nhận aria-invalid). */
+  /** Lỗi: viền border-error; trong Field đang lỗi thì tự có. Đứng riêng thì nối chữ lỗi vào nút bằng aria-describedby. */
   invalid?: boolean
   /** Icon trong featured icon. Mặc định cloud-upload. */
   icon?: React.ReactNode
 }
 
 /**
- * Vùng chọn tệp: nút mở hộp chọn tệp của hệ điều hành, thả tệp vào cũng được. Tên nút gồm chữ hành động và gợi ý;
- * đặt nhãn ngoài bằng aria-labelledby (Field) khi cần.
+ * Vùng chọn tệp: nút mở hộp chọn tệp của hệ điều hành, thả tệp vào cũng được. Tên nút gồm chữ hành động và gợi ý; trong Field
+ * thì nhãn đứng trước. Tệp là của nơi dùng giữ (onFilesChange): form không nhận gì từ vùng này.
  */
 function FileUploadDropzone({
   className,
@@ -70,7 +72,11 @@ function FileUploadDropzone({
   hint,
   invalid,
   icon,
-  disabled,
+  disabled: disabledProp,
+  id,
+  "aria-label": label,
+  "aria-labelledby": labelledBy,
+  "aria-describedby": describedBy,
   onClick,
   onDragEnter,
   onDragOver,
@@ -79,6 +85,7 @@ function FileUploadDropzone({
 }: FileUploadDropzoneProps) {
   const labels = useLabels("file-upload", LABELS)
   const inputRef = React.useRef<HTMLInputElement>(null)
+  const textId = React.useId()
   const [dragover, setDragover] = React.useState(false)
   const take = (list: FileList | null) => {
     if (!list || list.length === 0) return
@@ -86,85 +93,97 @@ function FileUploadDropzone({
     onFilesChange?.(multiple ? files : files.slice(0, 1))
   }
   return (
-    <>
-      <button
-        type="button"
-        data-slot="file-upload-dropzone"
-        data-size={size}
-        data-dragover={dragover || undefined}
-        data-invalid={invalid || undefined}
-        disabled={disabled}
-        className={cn(
-          "group/dropzone flex w-full cursor-pointer rounded-xl bg-primary text-start",
-          // Viền nét đứt vẽ bằng outline lệch vào trong 1 px: như stroke INSIDE của Figma, không đổi kích thước (124, 64).
-          "outline outline-dashed -outline-offset-1 outline-(--color-border-secondary)",
-          "transition-[background-color,outline-color,box-shadow] duration-100 motion-reduce:transition-none",
-          "hover:bg-primary-hover hover:outline-(--color-border-primary) focus-visible:shadow-focus-ring",
-          "data-dragover:bg-brand-primary data-dragover:outline-[1.5px] data-dragover:-outline-offset-[1.5px] data-dragover:outline-(--color-border-brand)",
-          "data-invalid:outline-(--color-border-error)",
-          "disabled:cursor-not-allowed disabled:bg-secondary disabled:outline-(--color-border-secondary)",
-          size === "md" ? "flex-col items-center gap-xl px-4xl py-2xl text-center" : "items-center gap-xl px-2xl py-xl",
-          className
-        )}
-        onClick={(e) => {
-          onClick?.(e)
-          if (!e.defaultPrevented) inputRef.current?.click()
-        }}
-        onDragEnter={(e) => {
-          onDragEnter?.(e)
-          e.preventDefault()
-          if (!disabled) setDragover(true)
-        }}
-        onDragOver={(e) => {
-          onDragOver?.(e)
-          e.preventDefault()
-          if (!disabled) e.dataTransfer.dropEffect = "copy"
-        }}
-        onDragLeave={(e) => {
-          onDragLeave?.(e)
-          if (!e.currentTarget.contains(e.relatedTarget as Node)) setDragover(false)
-        }}
-        onDrop={(e) => {
-          e.preventDefault()
-          setDragover(false)
-          if (!disabled) take(e.dataTransfer.files)
-        }}
-        {...props}
-      >
-        <span
-          aria-hidden="true"
-          className={cn(
-            "flex shrink-0 items-center justify-center rounded-full bg-primary text-fg-secondary shadow-xs-skeuomorphic inset-ring inset-ring-(--color-border-primary)",
-            "group-disabled/dropzone:text-fg-disabled",
-            size === "md" ? "size-10 [&_svg]:size-5" : "size-8 [&_svg]:size-4"
-          )}
-        >
-          {icon ?? <CloudUploadIcon />}
-        </span>
-        <span className={cn("flex min-w-0 flex-col gap-xs", size === "md" && "items-center")}>
-          <span className="text-sm text-tertiary group-disabled/dropzone:text-disabled">
-            <span className="font-semibold text-brand-secondary group-hover/dropzone:text-brand-secondary-hover group-disabled/dropzone:text-disabled">
-              {action ?? labels.action}
-            </span>{" "}
-            {dragText ?? labels.drag}
-          </span>
-          {hint && <span className="text-xs text-tertiary group-disabled/dropzone:text-disabled">{hint}</span>}
-        </span>
-      </button>
-      <input
-        ref={inputRef}
-        type="file"
-        hidden
-        tabIndex={-1}
-        accept={accept}
-        multiple={multiple}
-        disabled={disabled}
-        onChange={(e) => {
-          take(e.currentTarget.files)
-          e.currentTarget.value = ""
-        }}
-      />
-    </>
+    <FieldOwner
+      id={id}
+      aria-label={label}
+      aria-labelledby={labelledBy}
+      aria-describedby={describedBy}
+      disabled={disabledProp}
+    >
+      {({ disabled, invalid: fieldInvalid, trigger, input, frame }) => (
+        <>
+          <button
+            type="button"
+            data-slot="file-upload-dropzone"
+            data-size={size}
+            data-dragover={dragover || undefined}
+            data-invalid={invalid || fieldInvalid || undefined}
+            disabled={disabled}
+            className={cn(
+              "group/dropzone flex w-full cursor-pointer rounded-xl bg-primary text-start",
+              // Viền nét đứt vẽ bằng outline lệch vào trong 1 px: như stroke INSIDE của Figma, không đổi kích thước (124, 64).
+              "outline outline-dashed -outline-offset-1 outline-(--color-border-secondary)",
+              "transition-[background-color,outline-color,box-shadow] duration-100 motion-reduce:transition-none",
+              "hover:bg-primary-hover hover:outline-(--color-border-primary) focus-visible:shadow-focus-ring",
+              "data-dragover:bg-brand-primary data-dragover:outline-[1.5px] data-dragover:-outline-offset-[1.5px] data-dragover:outline-(--color-border-brand)",
+              "data-invalid:outline-(--color-border-error)",
+              "disabled:cursor-not-allowed disabled:bg-secondary disabled:outline-(--color-border-secondary)",
+              size === "md" ? "flex-col items-center gap-xl px-4xl py-2xl text-center" : "items-center gap-xl px-2xl py-xl",
+              className
+            )}
+            onClick={(e) => {
+              onClick?.(e)
+              if (!e.defaultPrevented) inputRef.current?.click()
+            }}
+            onDragEnter={(e) => {
+              onDragEnter?.(e)
+              e.preventDefault()
+              if (!disabled) setDragover(true)
+            }}
+            onDragOver={(e) => {
+              onDragOver?.(e)
+              e.preventDefault()
+              if (!disabled) e.dataTransfer.dropEffect = "copy"
+            }}
+            onDragLeave={(e) => {
+              onDragLeave?.(e)
+              if (!e.currentTarget.contains(e.relatedTarget as Node)) setDragover(false)
+            }}
+            onDrop={(e) => {
+              e.preventDefault()
+              setDragover(false)
+              if (!disabled) take(e.dataTransfer.files)
+            }}
+            // Nút không mang aria-invalid: câu lỗi của Field đã nằm trong aria-describedby.
+            {...mergeProps<"button">(frame, props, trigger(textId), { "aria-invalid": undefined })}
+          >
+            <span
+              aria-hidden="true"
+              className={cn(
+                "flex shrink-0 items-center justify-center rounded-full bg-primary text-fg-secondary shadow-xs-skeuomorphic inset-ring inset-ring-(--color-border-primary)",
+                "group-disabled/dropzone:text-fg-disabled",
+                size === "md" ? "size-10 [&_svg]:size-5" : "size-8 [&_svg]:size-4"
+              )}
+            >
+              {icon ?? <CloudUploadIcon />}
+            </span>
+            <span id={textId} className={cn("flex max-w-full min-w-0 flex-col gap-xs *:max-w-full", size === "md" && "items-center")}>
+              <span className="text-sm text-tertiary group-disabled/dropzone:text-disabled">
+                <span className="font-semibold text-brand-secondary group-hover/dropzone:text-brand-secondary-hover group-disabled/dropzone:text-disabled">
+                  {action ?? labels.action}
+                </span>{" "}
+                <span>{dragText ?? labels.drag}</span>
+              </span>
+              {hint && <span className="text-xs text-tertiary group-disabled/dropzone:text-disabled">{hint}</span>}
+            </span>
+          </button>
+          {input}
+          <input
+            ref={inputRef}
+            type="file"
+            hidden
+            tabIndex={-1}
+            accept={accept}
+            multiple={multiple}
+            disabled={disabled}
+            onChange={(e) => {
+              take(e.currentTarget.files)
+              e.currentTarget.value = ""
+            }}
+          />
+        </>
+      )}
+    </FieldOwner>
   )
 }
 
@@ -254,18 +273,19 @@ function FileUploadItem({
       <span className={cn("flex min-w-0 flex-1 flex-col", status === "error" ? "gap-sm" : "gap-xs")}>
         <span className="flex flex-col gap-xxs">
           <span className="truncate text-sm font-medium text-secondary">{name}</span>
-          <span className="flex flex-wrap items-center gap-md text-sm text-tertiary">
-            {size && <span>{size}</span>}
-            {size && <span aria-hidden="true" className="h-3 w-px bg-(--color-border-primary)" />}
+          {/* Vạch ngăn nằm bên trái trạng thái, ngoài mép khung khi trạng thái đứng đầu dòng: xuống dòng thì vạch tự mất. */}
+          <span className="flex flex-wrap items-center gap-x-[17px] overflow-x-clip text-sm text-tertiary">
+            {size && <span className="min-w-0">{size}</span>}
             <span
               role={status === "error" ? "alert" : undefined}
               className={cn(
-                "flex items-center gap-xs [&_svg]:size-4",
+                "relative flex min-w-0 items-start gap-xs [&_svg]:h-lh [&_svg]:w-4 [&_svg]:shrink-0",
+                "before:absolute before:-start-[9px] before:top-1 before:h-3 before:w-px before:bg-(--color-border-primary)",
                 status === "error" ? "font-medium text-error-primary" : status === "complete" ? "font-medium text-success-primary" : "text-tertiary"
               )}
             >
               <StatusIcon aria-hidden="true" />
-              {type === "fill" && status === "uploading" ? `${Math.round(value)}%` : text}
+              <span className="min-w-0">{type === "fill" && status === "uploading" ? `${Math.round(value)}%` : text}</span>
             </span>
           </span>
         </span>

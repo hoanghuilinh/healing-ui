@@ -61,3 +61,7 @@ Claude tự duyệt theo A13. Figma Menu item 11546:537565 `showTrailing` có Sw
 - `MenuCheckboxItem indicator="check" | "switch"` (Context menu dùng chung). check là lựa chọn hiển thị (Lưới, Thước), chỉ thấy dấu khi bật; switch là thiết lập có hiệu lực ngay (Thông báo, Chế độ tối), luôn thấy công tắc.
 - Cả dòng là một `menuitemcheckbox`: công tắc chỉ để nhìn (`aria-hidden`), không đặt component Switch vào trong vì hai điều khiển lồng nhau thì trình đọc màn hình đọc hai lần và phím Tab, Space tranh nhau. Vì vậy menu.tsx vẽ lại hình công tắc 36 × 20 bằng cùng token với Switch, test so từng thuộc tính với Switch thật để hai bên không lệch.
 - Công tắc canh giữa cả dòng như Figma (dòng có mô tả cao 48, công tắc cách trên 14); nhãn và mô tả dài xuống dòng trước công tắc, cách ít nhất 8.
+
+## Nhãn dài, màn hẹp (25/12/2026, Claude tự duyệt theo A13)
+
+- Menu không rộng hơn màn hình trừ 32 px: ở 320 px (hoặc phóng to 400%) khung 320 trước đây lòi ra ngoài. Nhãn dài xuống dòng cạnh icon, phím tắt giữ nguyên ở cuối dòng.

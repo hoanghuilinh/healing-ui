@@ -61,3 +61,11 @@ Thanh lọc (Figma Filter bar) dùng Multi-select: ô bấm như Select, bảng 
 
 - Dòng đang chọn luôn có nền bg-primary_hover (Figma `.Select menu item` selected=true), viết `data-[selected]:`: cùng nguyên nhân với Select.
 - Ô bị khoá, chỉ đọc không đổi màu khi trỏ (`hover-off`).
+
+## Chọn nhiều: hàng đầu (25/12/2026, Claude tự duyệt theo A13)
+
+- Kính lúp, phím tắt, icon lỗi canh giữa hàng đầu của ô như Figma, thẻ xuống mấy hàng cũng vậy (trước đó thấp hơn hoặc cao hơn 2 px, icon lỗi dính viền trên). Kính lúp 16 ở xs, sm; 20 ở md, lg.
+
+## Lựa chọn dài (25/12/2026, Claude tự duyệt theo A13)
+
+- Như [Select](select.md): lựa chọn dài xuống dòng, chữ phụ không vừa thì xuống dưới nhãn.

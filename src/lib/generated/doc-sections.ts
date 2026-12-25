@@ -18,6 +18,12 @@ export const DOC_SECTIONS: readonly DocSection[] = [
   {
     "page": "Accessibility",
     "href": "/docs/accessibility",
+    "id": "long-text",
+    "title": "Chữ dài, bản dịch"
+  },
+  {
+    "page": "Accessibility",
+    "href": "/docs/accessibility",
     "id": "high-contrast",
     "title": "Tương phản cao (Windows high contrast)"
   },
@@ -26,6 +32,126 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "href": "/docs/accessibility",
     "id": "before-release",
     "title": "Kiểm tra trước khi phát hành"
+  },
+  {
+    "page": "Colors",
+    "href": "/docs/colors",
+    "id": "on-photo",
+    "title": "Màu trên ảnh, video"
+  },
+  {
+    "page": "Colors",
+    "href": "/docs/colors",
+    "id": "nested",
+    "title": "Đổi chủ đề trên một khung con"
+  },
+  {
+    "page": "Colors",
+    "href": "/docs/colors",
+    "id": "hover",
+    "title": "Màu khi trỏ chuột"
+  },
+  {
+    "page": "Colors",
+    "href": "/docs/colors",
+    "id": "text",
+    "title": "Text"
+  },
+  {
+    "page": "Colors",
+    "href": "/docs/colors",
+    "id": "foreground",
+    "title": "Foreground"
+  },
+  {
+    "page": "Colors",
+    "href": "/docs/colors",
+    "id": "border",
+    "title": "Border"
+  },
+  {
+    "page": "Colors",
+    "href": "/docs/colors",
+    "id": "background",
+    "title": "Background"
+  },
+  {
+    "page": "Colors",
+    "href": "/docs/colors",
+    "id": "focus-ring",
+    "title": "Focus ring"
+  },
+  {
+    "page": "Colors",
+    "href": "/docs/colors",
+    "id": "chart",
+    "title": "Chart"
+  },
+  {
+    "page": "Colors",
+    "href": "/docs/colors",
+    "id": "alpha",
+    "title": "Alpha"
+  },
+  {
+    "page": "Colors",
+    "href": "/docs/colors",
+    "id": "utility",
+    "title": "Utility"
+  },
+  {
+    "page": "Gradients",
+    "href": "/docs/gradients",
+    "id": "brand",
+    "title": "Brand"
+  },
+  {
+    "page": "Gradients",
+    "href": "/docs/gradients",
+    "id": "neutral",
+    "title": "Neutral"
+  },
+  {
+    "page": "Gradients",
+    "href": "/docs/gradients",
+    "id": "overlay",
+    "title": "Overlay"
+  },
+  {
+    "page": "Gradients",
+    "href": "/docs/gradients",
+    "id": "shared",
+    "title": "Chung"
+  },
+  {
+    "page": "Installation",
+    "href": "/docs/installation",
+    "id": "init",
+    "title": "1. Khởi tạo shadcn (Base UI)"
+  },
+  {
+    "page": "Installation",
+    "href": "/docs/installation",
+    "id": "registry",
+    "title": "2. Khai báo registry @healing"
+  },
+  {
+    "page": "Installation",
+    "href": "/docs/installation",
+    "id": "tokens",
+    "title": "3. Cài token và nạp vào CSS"
+  },
+  {
+    "page": "Installation",
+    "href": "/docs/installation",
+    "id": "icons",
+    "title": "4. Cài bộ icon"
+  },
+  {
+    "page": "Installation",
+    "href": "/docs/installation",
+    "id": "add",
+    "title": "5. Thêm component"
   },
   {
     "page": "Language",
@@ -112,6 +238,30 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Avatar"
   },
   {
+    "page": "Shadows",
+    "href": "/docs/shadows",
+    "id": "demo",
+    "title": "Focus trên phần tử thật"
+  },
+  {
+    "page": "Shadows",
+    "href": "/docs/shadows",
+    "id": "shadow",
+    "title": "Shadow"
+  },
+  {
+    "page": "Shadows",
+    "href": "/docs/shadows",
+    "id": "focus-ring",
+    "title": "Focus ring"
+  },
+  {
+    "page": "Shadows",
+    "href": "/docs/shadows",
+    "id": "backdrop-blur",
+    "title": "Backdrop blur"
+  },
+  {
     "page": "Spacing",
     "href": "/docs/spacing",
     "id": "spacing",
@@ -164,6 +314,30 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "href": "/docs/theming",
     "id": "override",
     "title": "Ghi đè một token"
+  },
+  {
+    "page": "Typography",
+    "href": "/docs/typography",
+    "id": "display",
+    "title": "Display"
+  },
+  {
+    "page": "Typography",
+    "href": "/docs/typography",
+    "id": "text",
+    "title": "Text"
+  },
+  {
+    "page": "Typography",
+    "href": "/docs/typography",
+    "id": "weight",
+    "title": "Độ đậm"
+  },
+  {
+    "page": "Typography",
+    "href": "/docs/typography",
+    "id": "mono",
+    "title": "Mã"
   },
   {
     "page": "Accordion",
@@ -5378,6 +5552,12 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "href": "/docs/components/field",
     "id": "responsive",
     "title": "Tự xếp ngang"
+  },
+  {
+    "page": "Field",
+    "href": "/docs/components/field",
+    "id": "in-form",
+    "title": "Trong form"
   },
   {
     "page": "Field",

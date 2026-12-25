@@ -10,7 +10,7 @@ Claude tự duyệt theo A13 (21/12/2026). Figma: Event calendar 8022:24550 (typ
 | type day-view | `view="day"` | Desktop cột phải 328 (lịch nhỏ, slot `aside`); mobile dải 7 ngày |
 | .Calendar time marker | vạch giờ (`now`) | Desktop chữ giờ ở cột giờ; mobile chỉ ở cột hôm nay |
 | showAllDay | `allDay` của sự kiện | Hàng All day chỉ hiện khi có sự kiện cả ngày |
-| breakpoint desktop, mobile | Tự theo bề ngang | Dưới 1024 dùng bố cục mobile (chấm màu, danh sách ngày chọn) |
+| breakpoint desktop, mobile | Tự theo bề ngang | Màn dưới 1024, hoặc khung lịch hẹp hơn 640, dùng bố cục mobile (chấm màu, danh sách ngày chọn) |
 | .Calendar header | header | Date icon (desktop), tháng, badge Week N, ButtonGroup, SegmentedControl, Add event, tìm |
 | .Calendar event/Month view: color, showDot, selected | `color`, `dot`, `selectedEventId` | Chip utility 50/200/700; chọn nền 700 |
 | .Calendar agenda item | mục agenda | Cột giờ, thanh màu, tên, mô tả, `attendees` |
@@ -22,3 +22,11 @@ So ảnh 4 view (day, week, month, agenda): khớp. Khung hẹp thì đầu tran
 ## Viền focus (23/12/2026)
 
 Vùng cuộn của lưới giờ có vòng trong 2 px, vẽ ở lớp trên cùng của khung bọc: cột giờ và sự kiện không che cạnh nào.
+
+## Bố cục theo khung, chữ dài (25/12/2026, Claude tự duyệt theo A13)
+
+- Hai bố cục đều có trong HTML, CSS ẩn phần không dùng (`desktop:@[640px]/calendar`). Trước đó JavaScript chọn bố cục nên trang vẽ bản desktop trên điện thoại rồi mới nhảy sang bản mobile, và lịch đặt trong cột hẹp trên màn rộng vẫn dùng bản desktop.
+- Mốc khung là 640, không phải 720: màn 1024 có sidebar còn khoảng 696 px cho lịch, vẫn đủ bảy cột.
+- Đầu trang: tiêu đề và ngày không đủ một dòng thì hàng nút xuống dòng dưới. Nút tìm đứng cạnh nút Add event ở bố cục mobile như Figma.
+- Tên sự kiện xuống dòng tới hết chiều cao ô; ô rộng dưới 48 px giữ một dòng có dấu ba chấm. Dòng giờ hiện đủ hoặc ẩn hẳn, không cắt thành "9:…".
+- Nhãn giờ ở cột trái ẩn khi nhãn giờ hiện tại nằm sát nó, để hai dòng chữ không đè nhau.

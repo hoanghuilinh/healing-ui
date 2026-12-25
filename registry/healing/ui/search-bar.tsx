@@ -1,9 +1,11 @@
 "use client"
 
 import * as React from "react"
+import { Input as InputPrimitive } from "@base-ui/react/input"
 import { ArrowLeftIcon, MagnifierIcon, MicrophoneIcon } from "@healing-icons/react"
 import { CircleXmarkIcon } from "@healing-icons/react/fill"
 
+import { FieldSide, useFieldDisabled } from "@/registry/healing/lib/field-scope"
 import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 
@@ -26,7 +28,7 @@ const FIELD: Record<SearchBarPlatform, string> = {
 }
 // Nút icon không đệm: vùng bấm nới ra 8 px mỗi phía bằng ::after.
 const ICON_BUTTON =
-  "relative inline-flex shrink-0 cursor-pointer items-center justify-center rounded-full outline-none after:absolute after:-inset-md after:content-[''] focus-visible:shadow-focus-ring"
+  "relative inline-flex shrink-0 cursor-pointer items-center justify-center rounded-full outline-none after:absolute after:-inset-md after:content-[''] focus-visible:shadow-focus-ring disabled:cursor-not-allowed"
 
 type SearchBarProps = Omit<React.ComponentProps<"input">, "size" | "value" | "defaultValue" | "onChange" | "type"> & {
   /** ios (mặc định) · android. */
@@ -71,13 +73,14 @@ function SearchBar({
   active: activeProp,
   onActiveChange,
   onFocus,
-  onBlur,
   onKeyDown,
+  disabled: disabledProp,
   ref,
   ...props
 }: SearchBarProps) {
   const labels = useLabels("search-bar", LABELS)
   const placeholder = placeholderProp ?? labels.search
+  const disabled = useFieldDisabled(disabledProp)
   const [inner, setInner] = React.useState(defaultValue)
   const value = valueProp ?? inner
   const [innerActive, setInnerActive] = React.useState(false)
@@ -118,7 +121,7 @@ function SearchBar({
         if (!rootRef.current?.contains(e.relatedTarget as Node | null)) setActive(false)
       }}
     >
-      <div data-slot="search-bar-field" className={cn("flex min-w-0 flex-1 items-center bg-tertiary text-fg-quaternary forced-edge", FIELD[platform])}>
+      <div data-slot="search-bar-field" className={cn("flex min-w-0 flex-1 items-center bg-tertiary text-fg-quaternary forced-edge", disabled && "opacity-50", FIELD[platform])}>
         {platform === "android" && active ? (
           <button type="button" aria-label={backLabel ?? labels.back} className={cn(ICON_BUTTON, "text-fg-secondary")} onClick={cancel}>
             <ArrowLeftIcon data-slot="search-bar-icon" aria-hidden />
@@ -126,36 +129,38 @@ function SearchBar({
         ) : (
           <MagnifierIcon data-slot="search-bar-icon" aria-hidden className="shrink-0" />
         )}
-        <input
-          ref={inputRef}
-          type="search"
-          data-slot="search-bar-input"
-          aria-label={props["aria-label"] ?? (props["aria-labelledby"] ? undefined : placeholder)}
-          placeholder={placeholder}
-          value={value}
-          onChange={(e) => setValue(e.target.value)}
-          onFocus={(e) => {
-            setActive(true)
-            onFocus?.(e)
-          }}
-          onBlur={onBlur}
-          onKeyDown={(e) => {
-            if (e.key === "Escape" && value) {
-              e.preventDefault()
-              // Esc lần đầu chỉ xoá chữ, không đóng hộp thoại đang chứa ô tìm: hộp thoại nghe phím ở cả React lẫn document.
-              e.stopPropagation()
-              e.nativeEvent.stopImmediatePropagation()
-              setValue("")
-            }
-            onKeyDown?.(e)
-          }}
-          className={cn(
-            "h-6 w-full min-w-0 flex-1 bg-transparent text-md text-primary outline-none placeholder:text-tertiary",
-            "[&::-webkit-search-cancel-button]:appearance-none [&::-webkit-search-decoration]:appearance-none",
-            inputClassName
-          )}
-          {...props}
-        />
+        <FieldSide auto="entry">
+          <InputPrimitive
+            ref={inputRef}
+            type="search"
+            data-slot="search-bar-input"
+            // Không có nhãn nào (Field, Label, aria-label) thì trình duyệt lấy placeholder làm tên đọc.
+            placeholder={placeholder}
+            disabled={disabled}
+            value={value}
+            onChange={(e) => setValue(e.target.value)}
+            onFocus={(e) => {
+              setActive(true)
+              onFocus?.(e)
+            }}
+            onKeyDown={(e) => {
+              if (e.key === "Escape" && value) {
+                e.preventDefault()
+                // Esc lần đầu chỉ xoá chữ, không đóng hộp thoại đang chứa ô tìm: hộp thoại nghe phím ở cả React lẫn document.
+                e.stopPropagation()
+                e.nativeEvent.stopImmediatePropagation()
+                setValue("")
+              }
+              onKeyDown?.(e)
+            }}
+            className={cn(
+              "h-6 w-full min-w-0 flex-1 bg-transparent text-md text-primary outline-none placeholder:text-tertiary disabled:cursor-not-allowed",
+              "[&::-webkit-search-cancel-button]:appearance-none [&::-webkit-search-decoration]:appearance-none",
+              inputClassName
+            )}
+            {...props}
+          />
+        </FieldSide>
         {active ? (
           value ? (
             <button
@@ -172,7 +177,7 @@ function SearchBar({
             </button>
           ) : null
         ) : onVoiceInput ? (
-          <button type="button" aria-label={voiceLabel ?? labels.voice} className={ICON_BUTTON} onClick={onVoiceInput}>
+          <button type="button" disabled={disabled} aria-label={voiceLabel ?? labels.voice} className={ICON_BUTTON} onClick={onVoiceInput}>
             <MicrophoneIcon data-slot="search-bar-icon" aria-hidden />
           </button>
         ) : null}

@@ -22,6 +22,7 @@ import {
   wrapAngle,
 } from "@/registry/healing/lib/fill"
 import { useLabels } from "@/registry/healing/lib/labels"
+import { useMediaQuery } from "@/registry/healing/lib/media-query"
 import { cn } from "@/registry/healing/lib/utils"
 import { ButtonUtility } from "@/registry/healing/ui/button-utility"
 import {
@@ -36,9 +37,10 @@ import {
   ColorSwatchRow,
   DRAG_AREA,
   followPointer,
-  groupRole,
   HANDLE_INSET,
   PICKER_FIT_SCREEN,
+  type PickerFormProps,
+  PickerFrame,
 } from "@/registry/healing/ui/color-picker"
 import { Link } from "@/registry/healing/ui/link"
 import {
@@ -107,23 +109,24 @@ type SavedGradient = { gradient: Gradient; name: string }
 type GradientPickerProps = Omit<
   React.ComponentProps<"div">,
   "defaultValue" | "onChange"
-> & {
-  value?: Gradient
-  defaultValue?: Gradient
-  /** Gọi khi gradient đổi; các điểm màu luôn xếp theo vị trí. Đổi ra CSS bằng gradientToCss (lib/fill). */
-  onValueChange?: (value: Required<Gradient>) => void
-  /** Ô % độ trong của từng điểm. Mặc định true. */
-  alpha?: boolean
-  /** Hàng gradient đã lưu (Figma Saved): { gradient, name }. */
-  swatches?: SavedGradient[]
-  /** Nút cạnh tiêu đề Saved, ví dụ Link "Add". */
-  swatchesAction?: React.ReactNode
-  /** Màu đã lưu trong bảng chọn màu của từng điểm. */
-  colorSwatches?: ColorPickerProps["swatches"]
-  labels?: Partial<GradientPickerLabels>
-  /** Bỏ khung (đặt trong Fill picker hoặc popover có khung riêng). Mặc định false. */
-  bare?: boolean
-}
+> &
+  PickerFormProps & {
+    value?: Gradient
+    defaultValue?: Gradient
+    /** Gọi khi gradient đổi; các điểm màu luôn xếp theo vị trí. Đổi ra CSS bằng gradientToCss (lib/fill). */
+    onValueChange?: (value: Required<Gradient>) => void
+    /** Ô % độ trong của từng điểm. Mặc định true. */
+    alpha?: boolean
+    /** Hàng gradient đã lưu (Figma Saved): { gradient, name }. */
+    swatches?: SavedGradient[]
+    /** Nút cạnh tiêu đề Saved, ví dụ Link "Add". */
+    swatchesAction?: React.ReactNode
+    /** Màu đã lưu trong bảng chọn màu của từng điểm. */
+    colorSwatches?: ColorPickerProps["swatches"]
+    labels?: Partial<GradientPickerLabels>
+    /** Bỏ khung (đặt trong Fill picker hoặc popover có khung riêng). Mặc định false. */
+    bare?: boolean
+  }
 
 type Stop = GradientStop & { id: number }
 type State = {
@@ -378,10 +381,11 @@ function GradientPicker({
   })
 
   return (
-    <div
+    <PickerFrame
       ref={rootRef}
       data-slot="gradient-picker"
-      role={groupRole(rest)}
+      value={JSON.stringify(toGradient(state))}
+      text={stopsToCss(state.stops)}
       data-type={type}
       className={cn(
         "flex w-80 max-w-full flex-col gap-2xl text-sm",
@@ -705,7 +709,7 @@ function GradientPicker({
           }}
         />
       ) : null}
-    </div>
+    </PickerFrame>
   )
 }
 
@@ -724,13 +728,9 @@ function StopSwatch({
   onValueChange: (color: string) => void
 }) {
   // Điện thoại: hai bên không đủ chỗ, bảng màu nằm đè lên và hiện trọn; màn rộng: nằm bên cạnh để vẫn thấy gradient.
-  const [narrow, setNarrow] = React.useState(false)
+  const narrow = useMediaQuery("(max-width: 767px)")
   return (
-    <PopoverPrimitive.Root
-      onOpenChange={(open) => {
-        if (open) setNarrow(!window.matchMedia("(min-width: 768px)").matches)
-      }}
-    >
+    <PopoverPrimitive.Root>
       <PopoverPrimitive.Trigger
         data-slot="gradient-picker-stop-trigger"
         aria-label={label}

@@ -9,11 +9,15 @@ import { AvatarGroup } from "@/registry/healing/ui/avatar-group"
 import { BadgeGroup } from "@/registry/healing/ui/badge-group"
 import { Button } from "@/registry/healing/ui/button"
 import {
+  Field,
+  FieldDescription,
+  FieldLabel,
+} from "@/registry/healing/ui/field"
+import {
   InputGroup,
   InputGroupAddon,
   InputGroupInput,
 } from "@/registry/healing/ui/input-group"
-import { Label } from "@/registry/healing/ui/label"
 import { Rating } from "@/registry/healing/ui/rating"
 import {
   Select,
@@ -154,11 +158,10 @@ function PhoneCapture() {
           setDone(true)
         }}
       >
-        {/* Không bọc Field: Field gắn cùng id cho mọi ô bên trong (Select và ô số), nên dùng Label htmlFor như contact-10. */}
-        <div className="flex min-w-0 flex-1 flex-col gap-sm">
-          <Label htmlFor={`${id}-phone`} className="sr-only">
+        <Field className="min-w-0 flex-1">
+          <FieldLabel htmlFor={`${id}-phone`} className="sr-only">
             Phone number
-          </Label>
+          </FieldLabel>
           <InputGroup size="lg">
             <InputGroupAddon>
               <Select
@@ -190,11 +193,10 @@ function PhoneCapture() {
               className="desktop:py-xl"
               autoComplete="tel-national"
               placeholder={`${code} (555) 000-0000`}
-              aria-describedby={`${id}-hint`}
               required
             />
           </InputGroup>
-          <p id={`${id}-hint`} className="text-sm text-tertiary">
+          <FieldDescription>
             We care about your data in our{" "}
             <a
               href="#privacy"
@@ -203,8 +205,8 @@ function PhoneCapture() {
               privacy policy
             </a>
             .
-          </p>
-        </div>
+          </FieldDescription>
+        </Field>
         <Button type="submit" size="xl">
           Text me a link
         </Button>

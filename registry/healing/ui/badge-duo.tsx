@@ -1,6 +1,7 @@
 import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
 
+import { ONE_LINE, SHARE_ROW } from "@/registry/healing/lib/inline-text"
 import { cn } from "@/registry/healing/lib/utils"
 
 // Figma: Badge duo (13866:11440). Bảng ánh xạ: docs/mapping/badge-duo.md.
@@ -8,7 +9,7 @@ import { cn } from "@/registry/healing/lib/utils"
 // Viền Figma (stroke trong, 1 px) vẽ bằng outline lệch vào trong: nằm trên nền hai phần con, không đổi chiều cao 20.
 // gray dùng nền 100, viền 300 (ba màu kia 50, 200) để nhãn tách khỏi phần giá trị nền trắng.
 const badgeDuoVariants = cva(
-  "inline-flex w-fit shrink-0 overflow-hidden rounded-sm text-xs font-medium whitespace-nowrap outline -outline-offset-1",
+  "inline-flex w-fit max-w-full shrink-0 overflow-hidden rounded-sm text-xs font-medium whitespace-nowrap outline -outline-offset-1",
   {
     variants: {
       color: {
@@ -47,8 +48,18 @@ function BadgeDuo({ className, color, label, value, ...props }: BadgeDuoProps) {
       {...props}
     >
       {/* Viết hoa bằng CSS: chữ gốc giữ nguyên để trình đọc màn hình không đánh vần. */}
-      <span className={cn("px-md py-xxs uppercase", LABEL[c])}>{label}</span>
-      <span className="bg-primary px-md py-xxs font-mono text-utility-neutral-700">
+      <span
+        className={cn(SHARE_ROW, ONE_LINE, "px-md py-xxs uppercase", LABEL[c])}
+      >
+        {label}
+      </span>
+      <span
+        className={cn(
+          SHARE_ROW,
+          ONE_LINE,
+          "bg-primary px-md py-xxs font-mono text-utility-neutral-700"
+        )}
+      >
         {value}
       </span>
     </span>

@@ -87,6 +87,7 @@ const LABELS_VI = {
     year: "Năm",
     withEvents: (date: string) => `${date}, có sự kiện`,
     selected: (date: string) => `${date}, đang chọn`,
+    selectEnd: "Chọn ngày kết thúc",
   },
   carousel: {
     previous: "Trang chiếu trước",
@@ -126,6 +127,7 @@ const LABELS_VI = {
     eyedropper: "Lấy màu trên màn hình",
     saved: "Đã lưu",
     custom: "Màu khác",
+    addSwatch: "Thêm màu",
   },
   "color-picker-modal": { title: "Chọn màu", close: "Đóng" },
   "color-picker-popover": { color: "Màu" },

@@ -23,7 +23,8 @@ So ảnh 80 biến thể: khớp.
 
 Claude tự duyệt theo A13.
 - `showTime`: ô giờ đọc chữ gõ tay bằng `lib/time.ts` như Time picker. Mới có một nửa thì `value` là undefined; rời khung mới báo ô còn trống.
-- `name` gửi "2026-10-08" (kèm giờ "2026-10-08T10:30") bằng input ẩn, không gửi chữ đang hiện: chữ đổi theo ngôn ngữ, máy chủ không đọc chắc được. Khoảng ngày: `startName`, `endName`.
+- `name` gửi "2026-10-08" (kèm giờ "2026-10-08T10:30") bằng input ẩn, không gửi chữ đang hiện: chữ đổi theo ngôn ngữ, máy chủ không đọc chắc được. Khoảng ngày: `startName`, `endName`. Trong Field (Form của Base UI) đặt `name` ở Field hay ở ô đều gửi ISO, khoảng ngày là "2026-10-08/2026-10-12" (25/12/2026; trước đó `name` ở Field gửi chữ đang hiện).
 - Câu lỗi đặt bằng `setCustomValidity`. Field của Base UI chỉ xét ô được gắn sau cùng, nên ô thứ hai mang cả lỗi của ô đầu.
 - `value` về undefined thì ô xoá trắng (trước đây ô giữ ngày cũ khi nơi dùng bắt đầu bằng undefined).
 - Dán hoặc trình duyệt điền cả ngày: "3/5/2026", "2026-03-05" đều đọc được; chữ số toàn khổ của bộ gõ tiếng Nhật cũng vậy.
+- Có giờ hoặc chọn khoảng: hai ô là một nhóm, nhóm mang tên và gợi ý của Field, từng ô có tên riêng (Time, Start date, End date). Khoảng ngày không nhận `id` cho một ô: dùng Field hoặc `aria-label`.

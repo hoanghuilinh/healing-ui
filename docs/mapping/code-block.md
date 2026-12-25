@@ -37,3 +37,7 @@ Claude tự duyệt theo A13. Trang so Figma và code (3 kiểu, rộng 720): ht
 ## Viền focus (23/12/2026)
 
 Tab của `CodeBlockTabs` nằm trong hàng cuộn nên vòng focus vẽ phía trong. Thêm `value`, `onValueChange` để nhiều khối trên trang cùng đổi theo một lựa chọn; khối không có mục đó (thiếu bun chẳng hạn) thì mở tab đầu.
+
+## Dòng dài chạy dưới nút (25/12/2026, Claude tự duyệt theo A13)
+
+- Nút chép và `actions` nổi ở góc phải có nền cùng màu thẻ, mép trái mờ dần: dòng đầu dài không còn đè lên nút. Cuối dòng đầu chừa chỗ bằng bề rộng các nút, cuộn hết sang phải vẫn đọc đủ.

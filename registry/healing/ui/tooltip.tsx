@@ -27,7 +27,7 @@ function TooltipTrigger({ delay = 500, ...props }: TooltipPrimitive.Trigger.Prop
 
 const tooltipContentVariants = cva(
   [
-    "flex w-fit max-w-80 flex-col gap-xxs rounded-md px-xl py-md text-xs font-semibold outline-none",
+    "flex w-fit max-w-[min(20rem,calc(100vw-2rem))] flex-col gap-xxs rounded-md px-xl py-md text-xs font-semibold outline-none",
     "origin-(--transform-origin) transition-[opacity,scale] duration-100 motion-reduce:transition-none",
     "data-starting-style:scale-95 data-starting-style:opacity-0 data-ending-style:scale-95 data-ending-style:opacity-0",
     "data-instant:transition-none",

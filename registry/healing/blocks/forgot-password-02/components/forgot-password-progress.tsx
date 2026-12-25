@@ -19,8 +19,8 @@ import {
 import { Step, Steps } from "@/registry/healing/ui/steps"
 
 // Block Forgot password 02 (Figma Forgot password page 1269:1186, step sidebar-version): luồng của forgot-password-01, thêm cột
-// trái 384 có Steps dọc và các chấm phân trang cách link 32. Figma để chữ mẫu và 6 chấm; ở đây cột, chấm và form đi cùng nhau
-// qua đủ 4 bước của luồng. Dưới 1024 px bỏ cột trái, chấm nằm ở đáy như bản mobile Figma.
+// trái 384 có Steps dọc và các chấm phân trang cách link 32. Cột, chấm và form đi cùng nhau qua đủ 4 bước của luồng.
+// Dưới 1024 px bỏ cột trái, chấm nằm ở đáy như bản mobile Figma.
 
 export function ForgotPasswordProgress() {
   const [step, setStep] = useForgotPasswordStep()

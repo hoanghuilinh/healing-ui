@@ -8,7 +8,7 @@ type DotProps = React.ComponentProps<typeof Dot>
 
 export default function DotReview() {
   return (
-    <main className="flex flex-col items-start gap-xl p-xl">
+    <div className="flex flex-col items-start gap-xl p-xl">
       {(spec.rows as Row[]).map((r) => (
         <div
           key={r.id}
@@ -25,6 +25,6 @@ export default function DotReview() {
           ))}
         </div>
       ))}
-    </main>
+    </div>
   )
 }

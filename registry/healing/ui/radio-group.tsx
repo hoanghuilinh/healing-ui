@@ -1,18 +1,18 @@
 "use client"
 
 import * as React from "react"
-import { Fieldset as FieldsetPrimitive } from "@base-ui/react/fieldset"
 import { Radio as RadioPrimitive } from "@base-ui/react/radio"
 import { RadioGroup as RadioGroupPrimitive } from "@base-ui/react/radio-group"
 import { cva } from "class-variance-authority"
 
+import { FieldPart, FieldScopeContext } from "@/registry/healing/lib/field-scope"
 import { cn } from "@/registry/healing/lib/utils"
-import { choiceGroupVariants, Field, FieldItemSize } from "@/registry/healing/ui/field"
+import { FieldChoices } from "@/registry/healing/ui/field"
 
 // Radio group theo Figma Radio group 17010:4043 và Radio 16736:120066 (docs/mapping/radio-group.md).
-// Cùng khuôn với CheckboxGroup: Field.Root bọc Fieldset vẽ thành
+// Cùng khuôn với CheckboxGroup (FieldChoices): Fieldset vẽ thành
 // Base UI RadioGroup (role radiogroup, mũi tên đổi lựa chọn); mỗi lựa chọn là FieldItem chứa RadioGroupItem
-// và FieldLabel. Nhãn nhóm FieldLegend, gợi ý, lỗi FieldDescription, FieldError đặt cuối.
+// và FieldLabel. Nhãn nhóm FieldLegend, gợi ý, lỗi FieldDescription, FieldError đặt cuối; hoặc đặt cả nhóm trong Field.
 
 const radioGroupItemVariants = cva(
   [
@@ -52,9 +52,6 @@ const radioGroupItemVariants = cva(
 /** Cỡ mặc định cho các RadioGroupItem bên trong (RadioGroup đặt). Prop size của từng mục vẫn ưu tiên hơn. */
 const RadioSizeContext = React.createContext<"sm" | "md" | "lg" | undefined>(undefined)
 
-// Cỡ chữ gợi ý, lỗi của nhóm (Figma .Hint text): sm 12 px, md 14 px.
-const HINT = { sm: "sm", md: "md" } as const
-
 type RadioGroupProps = Omit<RadioGroupPrimitive.Props, "className" | "render"> & {
   className?: string
   /** vertical (mặc định) · horizontal · responsive (dọc dưới 768 px, ngang từ 768 px). */
@@ -67,7 +64,8 @@ type RadioGroupProps = Omit<RadioGroupPrimitive.Props, "className" | "render"> &
 
 /**
  * Nhóm chọn đúng một: value, defaultValue, onValueChange, name, required, disabled, readOnly như Base UI.
- * Con: FieldLegend, các FieldItem (RadioGroupItem value + FieldLabel), FieldDescription, FieldError.
+ * Con: FieldLegend, các FieldItem (RadioGroupItem value + FieldLabel), FieldDescription, FieldError. Trong Field thì nhãn, gợi ý,
+ * lỗi, name của Field áp cho cả nhóm.
  */
 function RadioGroup({
   className,
@@ -80,22 +78,20 @@ function RadioGroup({
   ...props
 }: RadioGroupProps) {
   return (
-    <Field name={name} invalid={invalid} disabled={disabled} size={HINT[size]} className="w-auto gap-0">
-      <FieldItemSize size={size}>
-        <RadioSizeContext.Provider value={size}>
-          <FieldsetPrimitive.Root
-            data-slot="radio-group"
-            data-orientation={orientation}
-            data-size={size}
-            disabled={disabled}
-            className={cn(choiceGroupVariants({ orientation }), className)}
-            render={<RadioGroupPrimitive disabled={disabled} {...props} />}
-          >
-            {children}
-          </FieldsetPrimitive.Root>
-        </RadioSizeContext.Provider>
-      </FieldItemSize>
-    </Field>
+    <RadioSizeContext.Provider value={size}>
+      <FieldChoices
+        data-slot="radio-group"
+        name={name}
+        invalid={invalid}
+        disabled={disabled}
+        orientation={orientation}
+        size={size}
+        className={className}
+        render={(fieldset) => <RadioGroupPrimitive {...fieldset} disabled={disabled} {...props} />}
+      >
+        {children}
+      </FieldChoices>
+    </RadioSizeContext.Provider>
   )
 }
 
@@ -109,7 +105,8 @@ type RadioGroupItemProps = Omit<RadioPrimitive.Root.Props, "className"> & {
 function RadioGroupItem({ className, size: sizeProp, ...props }: RadioGroupItemProps) {
   const groupSize = React.useContext(RadioSizeContext)
   const size = sizeProp ?? groupSize ?? "sm"
-  return (
+  const bare = React.useContext(FieldScopeContext)?.kind === "choices"
+  const radio = (
     <RadioPrimitive.Root
       data-slot="radio-group-item"
       data-size={size}
@@ -122,6 +119,8 @@ function RadioGroupItem({ className, size: sizeProp, ...props }: RadioGroupItemP
       />
     </RadioPrimitive.Root>
   )
+  // Đặt thẳng trong nhóm, không có FieldItem bao: vẫn phải có id và tên riêng.
+  return bare ? <FieldPart>{radio}</FieldPart> : radio
 }
 
 export { RadioGroup, RadioGroupItem, RadioSizeContext, radioGroupItemVariants }

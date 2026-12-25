@@ -5,6 +5,7 @@ import { mergeProps } from "@base-ui/react/merge-props"
 import { useRender } from "@base-ui/react/use-render"
 import { ArrowLeftIcon, ArrowRightIcon, DoubleChevronLeftIcon, DoubleChevronRightIcon } from "@healing-icons/react"
 
+import { ONE_LINE, SHARE_ROW } from "@/registry/healing/lib/inline-text"
 import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 import { Button } from "@/registry/healing/ui/button"
@@ -77,8 +78,12 @@ function PaginationContent({ variant = "default", className, ...props }: Paginat
         className={cn(
           "flex items-center",
           group
-            ? // Viền khung vẽ phía trong, đè lên nền các ô (Figma stroke inside); ô đầu, ô cuối bo theo khung.
-              "relative rounded-md after:pointer-events-none after:absolute after:inset-0 after:z-20 after:rounded-md after:inset-ring after:inset-ring-(--color-border-primary) [&>li:first-child>*]:rounded-l-md [&>li:last-child>*]:rounded-r-md"
+            ? [
+                // Viền khung vẽ phía trong, đè lên nền các ô (Figma stroke inside); ô đầu, ô cuối bo theo khung.
+                "relative max-w-full rounded-md after:pointer-events-none after:absolute after:inset-0 after:z-20 after:rounded-md after:inset-ring after:inset-ring-(--color-border-primary) [&>li:first-child>*]:rounded-l-md [&>li:last-child>*]:rounded-r-md",
+                // Khung hẹp (như SHARE_ROW): ô Previous, Next nào chữ dài thì hẹp lại, ô số giữ nguyên.
+                "[&>li:has(>[data-slot=pagination-previous],>[data-slot=pagination-next])]:max-w-max [&>li:has(>[data-slot=pagination-previous],>[data-slot=pagination-next])]:min-w-0 [&>li:has(>[data-slot=pagination-previous],>[data-slot=pagination-next])]:flex-1",
+              ]
             : "gap-xxs",
           className
         )}
@@ -225,8 +230,8 @@ function Step({
     // Figma .Pagination button group base type leading-icon, trailing-icon: padding 12, khe 4, icon 20, chữ sm Semibold.
     const cls = cn(
       GROUP_CELL,
-      "inline-flex cursor-pointer items-center gap-xs px-xl text-sm font-semibold text-secondary hover:text-secondary-hover",
-      "[&>svg]:size-5 [&>svg]:text-fg-quaternary",
+      "inline-flex max-w-full cursor-pointer items-center gap-xs px-xl text-sm font-semibold text-secondary hover:text-secondary-hover",
+      "[&>svg]:size-5 [&>svg]:shrink-0 [&>svg]:text-fg-quaternary",
       // Figma state=disabled: cả ô mờ 50%.
       "aria-disabled:pointer-events-none aria-disabled:opacity-50",
       className
@@ -235,7 +240,7 @@ function Step({
       <>
         {dir === "prev" ? icon : null}
         {/* Chữ có lề 2 mỗi bên như Button (Figma text padding). */}
-        <span className="px-xxs">{children ?? defaultText}</span>
+        <span className={cn(ONE_LINE, "px-xxs")}>{children ?? defaultText}</span>
         {dir === "next" ? icon : null}
       </>
     )
@@ -277,7 +282,7 @@ function Step({
         nativeButton={anchor == null}
         disabled={disabled}
         onClick={onClick}
-        className={className}
+        className={cn(SHARE_ROW, className)}
       >
         {children ?? defaultText}
       </Button>
@@ -293,7 +298,7 @@ function Step({
       onClick={onClick}
       iconLeading={dir === "prev" ? icon : undefined}
       iconTrailing={dir === "next" ? icon : undefined}
-      className={className}
+      className={cn(SHARE_ROW, className)}
     >
       {children ?? defaultText}
     </Link>
@@ -347,7 +352,8 @@ function PaginationDetails({ kind = "page", className, ...props }: PaginationDet
     <p
       data-slot="pagination-details"
       aria-live="polite"
-      className={cn("shrink-0 text-secondary whitespace-nowrap tabular-nums", size === "2xs" ? "text-xs" : "text-sm", kind === "page" && "font-medium", className)}
+      // Một dòng khi đủ chỗ; khung hẹp thì xuống dòng.
+      className={cn("max-w-full min-w-0 text-secondary tabular-nums", size === "2xs" ? "text-xs" : "text-sm", kind === "page" && "font-medium", className)}
       {...props}
     />
   )

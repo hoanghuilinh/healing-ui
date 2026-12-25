@@ -1,6 +1,7 @@
 import AxeBuilder from "@axe-core/playwright"
 import { expect, test } from "@playwright/test"
 
+import { idProblems } from "./ids"
 import { PAGES, THEMES } from "./pages"
 
 type Violations = Awaited<ReturnType<AxeBuilder["analyze"]>>["violations"]
@@ -46,6 +47,9 @@ for (const path of PAGES) {
         .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
         .analyze()
       expect(real(results.violations)).toEqual([])
+      // axe bỏ qua id lặp và id không trỏ tới đâu. Id không đổi theo mode, quét một lần là đủ.
+      if (theme === "light")
+        await expect.poll(() => idProblems(page)).toEqual([])
     })
   }
 }

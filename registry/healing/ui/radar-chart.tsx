@@ -1,11 +1,14 @@
 import * as React from "react"
 
+import { ONE_LINE } from "@/registry/healing/lib/inline-text"
 import { cn } from "@/registry/healing/lib/utils"
 import {
+  CHART_LEGEND_BESIDE,
   ChartDataTable,
   ChartLegendList,
   chartColor,
   chartText,
+  chartTextWidth,
   niceAxis,
   type ChartConfig,
   type ChartTextProps,
@@ -88,6 +91,20 @@ function RadarChart({
     left: `calc(50% + (var(--r) + ${offset}px) * ${p.x})`,
     top: `calc(32px + var(--r) + (var(--r) + ${offset}px) * ${p.y})`,
   })
+  // Tên trục ở đỉnh, đáy nằm một dòng; tên hai bên xuống tối đa hai dòng, tên thấp nhất thì cần thêm chỗ ở đáy
+  // (ngoài 32 đã chừa). wrap: bề rộng tối đa của tên, 68 khi khung hẹp và 120 khi rộng.
+  const upright = (i: number) => Math.abs(at(i, 1).x) < 0.01
+  const more = (wrap: number) =>
+    Math.max(
+      0,
+      ...data.map((row, i) => {
+        const { y } = at(i, 1)
+        const width = (chartTextWidth(String(row[index] ?? "")) * 14) / 12
+        return upright(i) || width <= wrap
+          ? 0
+          : Math.ceil((y - low) * 84 + 12 * y + (y + 1) * 20 - 32)
+      })
+    )
   const show = (row: Record<string, unknown>, key: string) => {
     const value = number(row, key)
     return value == null ? text.labels.noData : format(value)
@@ -128,8 +145,14 @@ function RadarChart({
                 }))
               : []
           }
-          className="h-[calc(var(--r)*var(--tall)+64px)] w-full text-sm [--r:min(160px,50cqw-76px)]"
-          style={{ "--tall": 1 + low } as React.CSSProperties}
+          className="h-[calc(var(--r)*var(--tall)+64px+var(--more-sm))] w-full text-sm [--r:min(160px,50cqw-76px)] @[480px]:h-[calc(var(--r)*var(--tall)+64px+var(--more-lg))]"
+          style={
+            {
+              "--tall": 1 + low,
+              "--more-sm": `${more(68)}px`,
+              "--more-lg": `${more(120)}px`,
+            } as React.CSSProperties
+          }
         >
           <svg
             viewBox="-1 -1 2 2"
@@ -187,7 +210,12 @@ function RadarChart({
               <React.Fragment key={i}>
                 <span
                   data-with={i}
-                  className="absolute w-max max-w-18 text-center font-medium text-tertiary @[480px]:max-w-30 data-active:text-primary"
+                  className={cn(
+                    "absolute w-max text-center font-medium text-tertiary data-active:text-primary",
+                    upright(i)
+                      ? cn(ONE_LINE, "max-w-[calc(var(--r)*1.4)]")
+                      : "line-clamp-2 max-w-17 @[480px]:max-w-30"
+                  )}
                   style={{
                     ...place(p, 12),
                     transform: `translate(${(p.x - 1) * 50}%, ${(p.y - 1) * 50}%)`,
@@ -224,7 +252,9 @@ function RadarChart({
       {(showLegend ?? keys.length > 1) && (
         <ChartLegendList
           orientation={legendPosition === "right" ? "vertical" : "horizontal"}
-          className={legendPosition === "bottom" ? "justify-center" : undefined}
+          className={
+            legendPosition === "bottom" ? "justify-center" : CHART_LEGEND_BESIDE
+          }
           items={keys.map((key) => ({
             key,
             label: config[key]?.label ?? key,

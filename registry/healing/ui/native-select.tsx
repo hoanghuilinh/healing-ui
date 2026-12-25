@@ -5,6 +5,7 @@ import { Field as FieldPrimitive } from "@base-ui/react/field"
 import { ChevronDownIcon } from "@healing-icons/react"
 import { cva, type VariantProps } from "class-variance-authority"
 
+import { FieldSide } from "@/registry/healing/lib/field-scope"
 import { cn } from "@/registry/healing/lib/utils"
 
 // Khung giống SelectTrigger (cùng cỡ, viền, focus, lỗi) nhưng là thẻ <select> của trình duyệt:
@@ -57,15 +58,17 @@ function NativeSelect({ className, size = "md", htmlSize, children, ...props }: 
       data-slot="native-select-wrapper"
       className={cn("group/native-select relative w-full has-[select:disabled]:opacity-50", className)}
     >
-      <FieldPrimitive.Control
-        render={<select size={htmlSize} />}
-        data-slot="native-select"
-        data-size={size}
-        className={cn(nativeSelectVariants({ size }), "disabled:opacity-100")}
-        {...(props as FieldPrimitive.Control.Props)}
-      >
-        {children}
-      </FieldPrimitive.Control>
+      <FieldSide auto="entry">
+        <FieldPrimitive.Control
+          render={<select size={htmlSize} />}
+          data-slot="native-select"
+          data-size={size}
+          className={cn(nativeSelectVariants({ size }), "disabled:opacity-100")}
+          {...(props as FieldPrimitive.Control.Props)}
+        >
+          {children}
+        </FieldPrimitive.Control>
+      </FieldSide>
       <ChevronDownIcon
         aria-hidden="true"
         data-slot="native-select-icon"

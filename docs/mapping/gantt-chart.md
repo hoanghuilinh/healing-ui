@@ -24,3 +24,7 @@ So ảnh desktop, mobile: khớp. Ví dụ dùng Avatar `color="blue"` cho giố
 ## Cuộn ngang bằng phím (24/12/2026, Claude tự duyệt theo A13)
 
 - Bảng rộng hơn khung mà không có nhóm thu gọn nào (không có nút bên trong) thì khung tự nhận focus để cuộn bằng ← → (`useScrollFocus`, chung với Dialog, Drawer, Resizable). Safari không tự làm việc này.
+
+## Chữ dài (25/12/2026, Claude tự duyệt theo A13)
+
+- Tên mốc nằm bên trái hình thoi khi mốc ở nửa sau và tên không vừa phần còn lại. Thanh ngắn dưới 44 px không vẽ tên: tên đủ nằm ở cột đầu.

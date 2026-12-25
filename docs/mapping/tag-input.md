@@ -26,3 +26,8 @@ Claude tự duyệt theo A13. Trang so Figma và code: https://claude.ai/artifac
 ## Sửa 23/12/2026
 
 Đệm khi đã có thẻ (xs 4/6, sm và md trái 8, lg trái 10) nay mới có tác dụng: tên class trước đây ghép bằng `${…}` nên Tailwind không sinh CSS.
+
+## Trong form (25/12/2026, Claude tự duyệt theo A13)
+
+- `name` gửi danh sách thẻ, cách nhau dấu phẩy (trước đó gửi chữ đang gõ dở). `required` là cần ít nhất một thẻ.
+- Select đứng trong ô (đơn vị tiền) giữ tên và giá trị riêng.

@@ -1,0 +1,433 @@
+"use client"
+
+import * as React from "react"
+import { Field as FieldPrimitive } from "@base-ui/react/field"
+
+// Field (Base UI) coi mọi ô nhập bên trong là một: cùng id, cùng tên đọc là nhãn của Field, ô gắn vào sau cùng là ô gửi giá trị. Đúng
+// khi Field có một ô. Component nhiều phần (sao chấm điểm, nhóm lựa chọn, ngày kèm giờ, lịch) thì phải nói rõ từng phần là gì:
+// - FieldPart: một lựa chọn trong nhóm, có id và tên riêng.
+// - FieldSide: ô phụ (chọn tháng trong lịch, chọn đơn vị cạnh số tiền), đứng ngoài Field.
+// - FieldOwner: cả component là một ô của Field: một giá trị, một nhãn, một dòng gợi ý hoặc lỗi. Ô có sẵn của Healing đặt bên trong
+//   (Select, Checkbox, nhóm lựa chọn...) tự hiểu mình là ô phụ; ô lấy thẳng từ Base UI thì bọc FieldSide.
+// Ngoài Field thì không phần nào đổi gì. Cả ba không thêm phần tử nào vào trang.
+
+type FieldScope = {
+  /**
+   * field: thẳng trong Field · item: trong FieldItem · choices: trong RadioGroup, CheckboxGroup · choice: FieldItem trong hai nhóm đó ·
+   * nested: trong InputGroupAddon hoặc trong một component nhiều phần · side: trong FieldSide.
+   */
+  kind: "field" | "item" | "choices" | "choice" | "nested" | "side"
+  disabled: boolean
+  /** Báo cho nhãn: ô của Field là một nhóm, bấm nhãn thì đưa focus vào nhóm chứ không chọn gì. Trả về hàm thôi báo. */
+  addGroup: () => () => void
+}
+
+/** Chỗ đứng trong Field gần nhất; null khi ở ngoài mọi Field. */
+const FieldScopeContext = React.createContext<FieldScope | null>(null)
+
+/** Vùng con của Field (các lựa chọn, phần đi kèm ô nhập): giữ mọi thứ của Field, chỉ đổi loại. */
+function FieldZone({
+  kind,
+  children,
+}: {
+  kind: "choices" | "nested"
+  children: React.ReactNode
+}) {
+  const scope = React.useContext(FieldScopeContext)
+  const zone = React.useMemo(() => scope && { ...scope, kind }, [scope, kind])
+  return (
+    <FieldScopeContext.Provider value={zone}>
+      {children}
+    </FieldScopeContext.Provider>
+  )
+}
+
+/** Khoá bởi chính component hoặc bởi Field, FieldSet bên ngoài: cho nút, chữ mà Base UI không tự khoá. */
+function useFieldDisabled(disabled?: boolean) {
+  const scope = React.useContext(FieldScopeContext)
+  return !!disabled || !!scope?.disabled
+}
+
+/** Component là một nhóm (không có một ô duy nhất để nhãn trỏ tới): gọi hook này để nhãn của Field biết. */
+function useFieldGroup(active: boolean | undefined = true) {
+  const scope = React.useContext(FieldScopeContext)
+  const addGroup =
+    scope?.kind === "field" || scope?.kind === "item"
+      ? scope.addGroup
+      : undefined
+  React.useLayoutEffect(
+    () => (active ? addGroup?.() : undefined),
+    [active, addGroup]
+  )
+}
+
+/** Một lựa chọn trong nhóm (một ngôi sao, một đoạn, một ô màu): id và tên riêng thay vì dùng chung của Field. */
+function FieldPart({ children }: { children: React.ReactNode }) {
+  const scope = React.useContext(FieldScopeContext)
+  if (!scope) return children
+  return (
+    <FieldPrimitive.Item
+      disabled={scope.disabled}
+      render={() => <>{children}</>}
+    />
+  )
+}
+
+/** Chỗ mà ô có sẵn của Healing không thể là ô của Field: trong InputGroupAddon, component nhiều phần, nhóm lựa chọn. */
+const APART: Record<"entry" | "box", FieldScope["kind"][]> = {
+  entry: ["nested", "choices", "choice"],
+  // Checkbox, Switch trong một FieldItem của nhóm thì chính là lựa chọn đó.
+  box: ["nested", "choices"],
+}
+
+/**
+ * Ô phụ đứng ngoài Field: không lấy id, tên của Field, không gửi giá trị thay ô chính. Gợi ý của Field vẫn được đọc kèm, Field khoá
+ * thì ô này cũng khoá. Mỗi ô phụ một FieldSide. auto là cho ô có sẵn tự bọc mình: chỉ tách ở những chỗ ghi trong APART.
+ */
+function FieldSide({
+  auto,
+  children,
+}: {
+  auto?: keyof typeof APART
+  children: React.ReactNode
+}) {
+  const scope = React.useContext(FieldScopeContext)
+  const disabled = !!scope?.disabled
+  const side = React.useMemo<FieldScope>(
+    () => ({ kind: "side", disabled, addGroup: () => () => {} }),
+    [disabled]
+  )
+  if (!scope || (auto && !APART[auto].includes(scope.kind))) return children
+  return (
+    <FieldPrimitive.Root
+      disabled={disabled}
+      render={() => (
+        <FieldScopeContext.Provider value={side}>
+          {children}
+        </FieldScopeContext.Provider>
+      )}
+    />
+  )
+}
+
+/** Phần đầu tiên trong khung dừng được bằng phím Tab và đang nhìn thấy: nơi đưa focus tới khi bấm nhãn của một nhóm. */
+function firstStop(box: Element | null, selector = "*") {
+  return [...(box?.querySelectorAll<HTMLElement>(selector) ?? [])].find(
+    (el) =>
+      el.tabIndex >= 0 &&
+      !el.matches(":disabled, [data-disabled]") &&
+      el.checkVisibility()
+  )
+}
+
+type FieldAttributes = Pick<
+  React.AllHTMLAttributes<Element>,
+  "id" | "aria-label" | "aria-labelledby" | "aria-describedby" | "aria-invalid"
+>
+
+/** Của nút mở: luôn có id, để tên ghép được với chữ trên nút. */
+type TriggerAttributes = FieldAttributes & { id: string }
+
+type FieldLink = {
+  /** true: component đang là ô của một Field. */
+  linked: boolean
+  /** Khoá bởi chính component hoặc bởi Field, FieldSet bên ngoài. */
+  disabled: boolean
+  /** Field đang có lỗi. */
+  invalid: boolean
+  /**
+   * id mà nhãn trỏ tới, nhãn, gợi ý, lỗi: cho nút mở. Với group là cho khung: không có id (ở ô ẩn), không có aria-invalid (nhóm không
+   * được mang; câu lỗi vẫn nằm trong aria-describedby). Ngoài Field thì là đúng những gì nơi dùng truyền vào.
+   */
+  attrs: FieldAttributes
+  /**
+   * Như attrs, cho nút mở mà chữ trên nút là giá trị (ngày, màu). Tên đọc gồm tên đặt từ ngoài (nhãn của Field, thẻ label trỏ tới
+   * nút, aria-label) rồi tới phần chữ mang id textId. Bỏ trống textId thì phần sau là chính nút, khi đó nút phải có aria-label.
+   */
+  trigger: (textId?: string) => TriggerAttributes
+  /** Như attrs, cho ô gõ chính: Input của Base UI đặt trong FieldSide. */
+  typed: FieldAttributes & { render?: React.ReactElement }
+  /** Ô ẩn mang giá trị, tên gửi form và câu lỗi, nơi form đưa focus tới khi còn lỗi: đặt thẳng trong khung, sau phần nhìn thấy. */
+  input: React.ReactNode
+  /** Đặt ở khung, và ở phần nổi nếu có: Field biết khi nào người dùng vào, ra khỏi cả component. */
+  frame: Pick<React.DOMAttributes<Element>, "onFocus" | "onBlur" | "onKeyDown">
+}
+
+/** id và các aria-* là của nơi dùng: Field thêm nhãn, gợi ý của mình vào rồi trả lại trong attrs, typed. */
+type FieldOwnerProps = FieldAttributes & {
+  /**
+   * Giá trị gửi theo form, dạng chữ; rỗng là chưa có. Bỏ trống: component không giữ giá trị (vùng chọn tệp, bánh xe), form không nhận
+   * gì từ nó, Field chỉ nối nhãn, gợi ý và lỗi.
+   */
+  value?: string
+  /** Chữ đang gõ dở hoặc gõ sai, chưa thành giá trị: Field nhận nó để bỏ câu lỗi cũ và kiểm lại khi người dùng gõ tiếp. */
+  draft?: string
+  name?: string
+  /** Bắt buộc có giá trị. Chỉ có tác dụng trong Field. */
+  required?: boolean
+  disabled?: boolean
+  /**
+   * Phần nhận focus khi form đưa người dùng về đây vì còn lỗi, và khi bấm nhãn nếu là group; hàm nhận khung chứa ô ẩn. Mặc định là
+   * phần mang id; với group là phần đầu tiên trong khung dừng được bằng phím Tab.
+   */
+  focus?: (box: Element | null) => HTMLElement | null | undefined
+  /** Không có ô gõ hay nút chính (lịch, nhóm nút): nhãn trỏ tới ô ẩn, ô ẩn chuyển focus theo hàm focus ở trên. */
+  group?: boolean
+  /** Câu lỗi của chính component (chữ gõ sai, ngày cuối trước ngày đầu); rỗng là không có lỗi. */
+  problem?: string
+  /** Ô ẩn (ngoài Field thì null): để đặt câu lỗi bằng setCustomValidity ngay trong sự kiện, trước khi Field đọc. */
+  inputRef?: React.RefObject<HTMLInputElement | null>
+  /** Giá trị có xuống dòng. */
+  multiline?: boolean
+  children: (link: FieldLink) => React.ReactElement
+}
+
+/** id của các thẻ label trỏ tới một nút: trình duyệt lấy chữ của nhãn làm tên nút, mất chữ trên nút tức là giá trị đang chọn. */
+function useNativeLabel(id: string) {
+  const [label, setLabel] = React.useState<string>()
+  React.useLayoutEffect(() => {
+    const button = document.getElementById(id)
+    if (!(button instanceof HTMLButtonElement) || !button.labels.length) return
+    const ids = Array.from(
+      button.labels,
+      (found, index) => (found.id ||= `${id}-label-${index}`)
+    )
+    // Nhãn nằm ở bất cứ đâu trên trang: chỉ biết được bằng cách đọc trang đã vẽ, server không biết.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setLabel(ids.join(" "))
+  }, [id])
+  return label
+}
+
+/** Tên của nút mở: tên đặt từ ngoài rồi tới chữ trên nút. Không có tên nào thì trình duyệt tự lấy chữ trên nút. */
+function triggerNames(id: string, names: FieldAttributes, label?: string) {
+  const from = names["aria-labelledby"] ?? label ?? (names["aria-label"] && id)
+  return (textId = id): TriggerAttributes => ({
+    ...names,
+    ...(from && { "aria-labelledby": `${from} ${textId}` }),
+    id,
+  })
+}
+
+/**
+ * Nối một component nhiều phần với Field như một ô duy nhất. Các ô nhập, ô chọn bên trong (cả ở phần nổi) đều đặt trong FieldSide.
+ * Đứng trong một lựa chọn của nhóm, trong InputGroupAddon, FieldSide hoặc ngoài Field thì component tự đứng riêng: chỉ viết input
+ * hidden khi có name.
+ */
+function FieldOwner({
+  id,
+  value,
+  draft = "",
+  name,
+  required,
+  disabled: disabledProp,
+  focus,
+  group,
+  problem,
+  inputRef,
+  multiline,
+  children,
+  ...aria
+}: FieldOwnerProps) {
+  const scope = React.useContext(FieldScopeContext)
+  const autoId = React.useId()
+  const triggerId = id ?? autoId
+  const nativeLabel = useNativeLabel(triggerId)
+  const own = React.useRef<HTMLInputElement>(null)
+  const ref = inputRef ?? own
+  // Chỉ giữ thuộc tính có giá trị: với Base UI, truyền undefined là xoá mất nhãn, gợi ý của Field.
+  const given: FieldAttributes = Object.fromEntries(
+    Object.entries({ id, ...aria }).filter(
+      ([, attribute]) => attribute !== undefined
+    )
+  )
+  const disabled = useFieldDisabled(disabledProp)
+  // Không có ô ẩn mang giá trị thì nhãn không có gì để trỏ tới: nó đưa focus vào nhóm như với RadioGroup.
+  useFieldGroup(group && value === undefined)
+  // Bên trong là một Field riêng, kể cả ở phần nổi: ô nào đặt vào đây cũng không gửi giá trị thay component. Ô có sẵn của Healing còn
+  // tự tách khỏi nhau (kind nested) để mỗi ô có id riêng.
+  const nested = React.useMemo<FieldScope | null>(
+    () => scope && { ...scope, kind: "nested", disabled },
+    [scope, disabled]
+  )
+  const draw = (link: FieldLink) =>
+    nested ? (
+      <FieldPrimitive.Root
+        disabled={disabled}
+        render={() => (
+          <FieldScopeContext.Provider value={nested}>
+            {children(link)}
+          </FieldScopeContext.Provider>
+        )}
+      />
+    ) : (
+      children(link)
+    )
+  if (scope?.kind !== "field" && scope?.kind !== "item")
+    return draw({
+      linked: false,
+      disabled,
+      invalid: false,
+      attrs: given,
+      trigger: triggerNames(triggerId, given, nativeLabel),
+      typed: id && scope ? { ...given, render: <input id={id} /> } : given,
+      input: name ? (
+        <input type="hidden" name={name} value={value} disabled={disabled} />
+      ) : null,
+      frame: {},
+    })
+  return (
+    <FieldPrimitive.Control
+      {...given}
+      ref={ref as React.Ref<HTMLElement>}
+      value={value === undefined ? undefined : value || draft}
+      name={name}
+      required={required}
+      disabled={disabled}
+      render={(control, state) => (
+        <Linked
+          control={control}
+          disabled={state.disabled}
+          elementRef={ref}
+          focus={focus}
+          group={group}
+          problem={problem}
+          multiline={multiline}
+        >
+          {draw}
+        </Linked>
+      )}
+    />
+  )
+}
+
+type LinkedProps = Pick<
+  FieldOwnerProps,
+  "focus" | "group" | "problem" | "multiline" | "children"
+> & {
+  control: React.ComponentProps<"input">
+  disabled: boolean
+  elementRef: React.RefObject<HTMLInputElement | null>
+}
+
+function Linked({
+  control,
+  disabled,
+  elementRef,
+  focus,
+  group,
+  problem,
+  multiline,
+  children,
+}: LinkedProps) {
+  const {
+    ref,
+    id,
+    name,
+    value,
+    required,
+    onChange,
+    onFocus,
+    onBlur,
+    onKeyDown,
+  } = control
+  const inside = React.useRef(false)
+  const leaving = React.useRef<ReturnType<typeof setTimeout>>(undefined)
+  React.useEffect(() => () => clearTimeout(leaving.current), [])
+  // Chạy trước phần xét lỗi của Field (thành phần cha), nên giá trị mới luôn đi cùng câu lỗi mới.
+  React.useLayoutEffect(() => {
+    if (problem !== undefined) elementRef.current?.setCustomValidity(problem)
+  })
+  const hasValue = value !== undefined
+  const Tag = (
+    hasValue ? (multiline ? "textarea" : "input") : "span"
+  ) as "input"
+  const names = {
+    "aria-label": control["aria-label"],
+    "aria-labelledby": control["aria-labelledby"],
+    "aria-describedby": control["aria-describedby"],
+    "aria-invalid": control["aria-invalid"],
+  }
+  // children là hàm vẽ: ref chỉ được gắn vào thẻ và đọc trong sự kiện, không đọc lúc vẽ.
+  // eslint-disable-next-line react-hooks/refs
+  return children({
+    linked: true,
+    disabled,
+    invalid: !!names["aria-invalid"],
+    attrs: group ? { ...names, "aria-invalid": undefined } : { id, ...names },
+    trigger: triggerNames(id!, names),
+    // Đặt id thẳng ở thẻ input: Input của Base UI chỉ nhận id sau khi JavaScript chạy, HTML từ máy chủ sẽ có nhãn trỏ vào chỗ trống.
+    typed: { ...names, render: <input id={id} /> },
+    input: (
+      <Tag
+        ref={ref}
+        {...(hasValue && {
+          id: group ? id : undefined,
+          name,
+          value,
+          required,
+          disabled,
+          onChange,
+          autoComplete: "off",
+        })}
+        // Form đưa focus vào đây khi còn lỗi, như ô ẩn của Select; bấm nhãn của một group cũng vậy: chuyển tiếp tới phần nhìn thấy.
+        onFocus={(event) => {
+          const box = event.currentTarget.parentElement
+          const target = focus
+            ? focus(box)
+            : group
+              ? firstStop(box)
+              : document.getElementById(id!)
+          target?.focus()
+          if (target instanceof HTMLInputElement) target.select()
+        }}
+        tabIndex={-1}
+        aria-hidden="true"
+        className="sr-only"
+      />
+    ),
+    frame: {
+      onFocus: (event) => {
+        clearTimeout(leaving.current)
+        if (inside.current) return
+        inside.current = true
+        onFocus?.(event as React.FocusEvent<HTMLInputElement>)
+      },
+      onBlur: (event) => {
+        // Đổi cửa sổ trình duyệt: phần tử vẫn đang focus, chưa phải là rời đi.
+        if (document.activeElement === event.target) return
+        clearTimeout(leaving.current)
+        const leave = () => {
+          inside.current = false
+          onBlur?.({
+            currentTarget: elementRef.current,
+          } as React.FocusEvent<HTMLInputElement>)
+        }
+        // Phần vừa rời có chữ sai thì Field xét ngay. Không thì đợi một nhịp: người dùng có thể chỉ sang phần khác của component, kể
+        // cả phần nổi, và onFocus của phần đó huỷ hẹn này.
+        if (elementRef.current?.validity.customError) leave()
+        else leaving.current = setTimeout(leave)
+      },
+      onKeyDown: ({ key, target, defaultPrevented }) => {
+        if (key === "Enter" && target instanceof HTMLInputElement)
+          onKeyDown?.({
+            key,
+            defaultPrevented,
+            currentTarget: elementRef.current,
+          } as React.KeyboardEvent<HTMLInputElement>)
+      },
+    },
+  })
+}
+
+export {
+  firstStop,
+  FieldOwner,
+  FieldPart,
+  FieldScopeContext,
+  FieldSide,
+  FieldZone,
+  useFieldDisabled,
+  useFieldGroup,
+}
+export type { FieldLink, FieldOwnerProps, FieldScope }

@@ -3,6 +3,7 @@
 import * as React from "react"
 import { ChevronDownIcon } from "@healing-icons/react"
 
+import { InlineText, ONE_LINE } from "@/registry/healing/lib/inline-text"
 import { useLabels, useLocale } from "@/registry/healing/lib/labels"
 import { useScrollFocus } from "@/registry/healing/lib/scroll-focus"
 import { cn } from "@/registry/healing/lib/utils"
@@ -257,9 +258,11 @@ function GanttChart({
         <div role="row" className="contents">
           <div
             role="columnheader"
-            className="sticky left-0 z-20 flex h-10 items-center truncate bg-secondary px-xl text-xs font-medium text-tertiary shadow-[inset_0_-1px_0_var(--color-border-secondary)] forced-colors:border-b"
+            className="sticky left-0 z-20 flex h-10 min-w-0 items-center bg-secondary px-xl text-xs font-medium text-tertiary shadow-[inset_0_-1px_0_var(--color-border-secondary)] forced-colors:border-b"
           >
-            {label ?? labels.tasks}
+            <InlineText className={ONE_LINE}>
+              {label ?? labels.tasks}
+            </InlineText>
           </div>
           {columns.map((c) => (
             <div
@@ -278,6 +281,10 @@ function GanttChart({
           const a = span ? pct(span.start) : 0
           const b = span ? pct(addDays(span.end, 1)) : 0
           const color = t.color ?? "gray"
+          // Mốc ở nửa sau mà tên không chắc vừa phần còn lại (tính theo cột hẹp nhất, 80 px): tên sang bên trái mốc.
+          const at = (a + b) / 2
+          const flip =
+            at > 50 && t.name.length * 7 + 24 > (1 - at / 100) * n * 80
           const line =
             !last &&
             "shadow-[inset_0_-1px_0_var(--color-border-secondary)] forced-colors:border-b"
@@ -356,10 +363,15 @@ function GanttChart({
                   <span
                     data-slot="gantt-bar"
                     data-type="milestone"
-                    className="absolute top-1/2 flex -translate-y-1/2 items-center gap-md text-xs font-semibold whitespace-nowrap text-primary"
-                    style={{
-                      left: `calc(${(a + b) / 2}% - 8px)`,
-                    }}
+                    className={cn(
+                      "absolute top-1/2 flex -translate-y-1/2 items-center gap-md text-xs font-semibold text-primary",
+                      flip && "flex-row-reverse"
+                    )}
+                    style={
+                      flip
+                        ? { left: 0, right: `calc(${100 - at}% - 8px)` }
+                        : { left: `calc(${at}% - 8px)`, right: 0 }
+                    }
                   >
                     <span
                       aria-hidden
@@ -372,7 +384,7 @@ function GanttChart({
                         )}
                       />
                     </span>
-                    {t.name}
+                    <span className={ONE_LINE}>{t.name}</span>
                     <span className="sr-only">, {range(span)}</span>
                   </span>
                 ) : null}
@@ -381,7 +393,7 @@ function GanttChart({
                     data-slot="gantt-bar"
                     data-type="task"
                     className={cn(
-                      "absolute top-1/2 flex h-7 min-w-0 -translate-y-1/2 items-center gap-md overflow-hidden rounded-md pr-md text-xs font-semibold inset-ring",
+                      "@container absolute top-1/2 flex h-7 min-w-0 -translate-y-1/2 items-center gap-md overflow-hidden rounded-md pr-md text-xs font-semibold inset-ring",
                       TASK[color][0]
                     )}
                     style={{
@@ -396,7 +408,8 @@ function GanttChart({
                         TASK[color][1]
                       )}
                     />
-                    <span className="truncate">
+                    {/* Thanh quá ngắn thì không vẽ tên: một, hai chữ cái không đọc ra gì, tên đủ nằm ở cột đầu. */}
+                    <span className="truncate opacity-0 @[44px]:opacity-100">
                       {t.name}
                       <span className="sr-only">, {range(span)}</span>
                     </span>

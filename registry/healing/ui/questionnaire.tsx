@@ -496,7 +496,8 @@ function QuestionnaireActions({
     <div
       data-slot="questionnaire-actions"
       className={cn(
-        "grid w-full grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-md",
+        // Chữ nút dài không vừa một hàng: nút đi tiếp lên hàng trên, lùi và bỏ qua ở hàng dưới.
+        "flex w-full flex-wrap-reverse items-center justify-end gap-md",
         className
       )}
       {...props}
@@ -521,7 +522,7 @@ function QuestionnairePrevious({ children, className, ...props }: ActionProps) {
     <Button
       size="sm"
       hierarchy="secondary"
-      className={cn("col-start-1 row-start-1 justify-self-start", className)}
+      className={cn("order-1 mr-auto", className)}
       {...props}
       type="button"
       onClick={() => go(index - 1)}
@@ -540,7 +541,7 @@ function QuestionnaireSkip({ children, className, ...props }: ActionProps) {
     <Button
       size="sm"
       hierarchy="tertiary"
-      className={cn("col-start-2 row-start-1", className)}
+      className={cn("order-2", className)}
       {...props}
       type="button"
       onClick={skip}
@@ -558,7 +559,7 @@ function QuestionnaireNext({ children, className, ...props }: ActionProps) {
   return (
     <Button
       size="sm"
-      className={cn("col-start-3 row-start-1", className)}
+      className={cn("order-3", className)}
       {...props}
       type="submit"
     >
@@ -575,7 +576,7 @@ function QuestionnaireSubmit({ children, className, ...props }: ActionProps) {
   return (
     <Button
       size="sm"
-      className={cn("col-start-3 row-start-1", className)}
+      className={cn("order-3", className)}
       {...props}
       type="submit"
     >

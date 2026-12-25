@@ -69,6 +69,13 @@ const CLOSE_PROPS = [
   ["accessibleLabel", "tên đọc khi là nút X", "\"Close\""],
 ] as const
 
+// Chỉ cần khi tự dựng khung; DialogContent đã có sẵn.
+const VIEWPORT_ROWS = [
+  ["children", "khung tự dựng bằng Dialog.Popup của Base UI; DialogContent đã có sẵn nên không cần bọc", "không có"],
+  ["--visible-top, --visible-height", "biến CSS cho khung bên trong: khoảng màn hình còn thấy khi bàn phím ảo mở; class dựng sẵn VISIBLE_CENTER, VISIBLE_MAX_HEIGHT ở @/lib/visible-area", "chỉ có khi bàn phím mở"],
+  ["data-keyboard-open, data-short", "bàn phím ảo đang mở; khoảng còn thấy thấp hơn 24rem, màn ngang thì 20rem. Dùng trong khung: in-data-keyboard-open:hidden", "không có"],
+] as const
+
 const CODE = `import {
   Dialog, DialogBody, DialogClose, DialogContent, DialogDescription,
   DialogFooter, DialogHeader, DialogTitle, DialogTrigger,
@@ -152,6 +159,8 @@ export default function DialogPage() {
           <li>Mở: focus vào phần tử bấm được đầu tiên (đổi bằng initialFocus); Tab, Shift Tab chỉ đi trong hộp thoại. Đóng: focus trả về nút mở.</li>
           <li>Esc, nút X, bấm lớp phủ đều đóng; form đang nhập dở thì đặt disablePointerDismissal để bấm ra ngoài không mất dữ liệu.</li>
           <li>Cuộn trang phía sau bị khoá khi mở; nội dung dài cuộn trong DialogBody, header và footer đứng yên.</li>
+          <li>Điện thoại mở bàn phím ảo: hộp thoại tự co lại, đứng trọn phía trên bàn phím, ô đang gõ được cuộn vào chỗ thấy. Đóng bàn phím thì về như cũ.</li>
+          <li>Màn quá thấp (máy nhỏ đang mở bàn phím, xoay ngang, phóng to 400%): header, footer cuộn cùng nội dung để phần giữa không bị ép còn một khe.</li>
           <li>DialogBody chỉ có chữ (điều khoản, bài viết) mà phải cuộn thì tự nhận focus: mũi tên, Space, Page Down cuộn được ngay. Có ô nhập, nút hoặc link bên trong thì không thêm điểm dừng Tab nào.</li>
           <li>Nút phá huỷ ghi rõ hành động (Xoá dự án), không ghi &quot;Xác nhận&quot;; hỏi xác nhận xoá dùng Alert dialog.</li>
         </>
@@ -332,11 +341,13 @@ export default function DialogPage() {
         { name: "DialogFooter", rows: FOOTER_PROPS },
         { name: "DialogFooterLeading", rows: [["children, className", "Checkbox, Switch, chữ gợi ý kèm icon, số bước, Link bên trái nút", "không có"]] },
         { name: "DialogClose", rows: CLOSE_PROPS },
+        { name: "DialogViewport", rows: VIEWPORT_ROWS },
       ]}
       shadcnDiff={
         <>
           <li>Thêm size sm, md, lg, xl theo Figma; shadcn một độ rộng 384, đổi bằng className.</li>
           <li>Thêm DialogBody: padding 20 như header, cuộn riêng (shadcn tự đặt div cuộn).</li>
+          <li>Thêm DialogViewport, có sẵn trong DialogContent: hộp thoại đứng trên bàn phím ảo của điện thoại (shadcn canh giữa cả màn hình, bàn phím che phần dưới).</li>
           <li>DialogHeader có alignment, icon, divider; DialogFooter có orientation, divider; màn hẹp nút xếp dọc rộng hết khung như shadcn.</li>
           <li>Nút X là CloseButton 3xs; DialogClose không có children là nút X.</li>
           <li>Bỏ showCloseButton của DialogFooter (nút Close chữ): đặt DialogClose render Button.</li>

@@ -12,7 +12,7 @@
 - focused: viền border-brand 2 px; outline focus-ring-shadow-xs, gray focus-ring, elevated focus-ring-shadow-sm, glass focus ring cộng shadow-lg.
 - Chữ Text md (lg Text lg); placeholder text-placeholder; value text-primary; listening statusText text-tertiary.
 - Nút: Attach Icon button tertiary (paperclip); Dictate tertiary (microphone), listening secondary (media-stop fill, "Stop voice input"); Send primary (arrow-up), disabled khi rỗng, hover, listening; loading thành Stop (media-stop).
-- disabled: mờ 50%. Hint: .Hint text dưới ô, khe 6.
+- disabled: cả khung mờ 50% một lần, nút bên trong không mờ thêm (CS-346). Hint: .Hint text dưới ô, khe 6.
 
 ## Ánh xạ
 

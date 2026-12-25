@@ -4,6 +4,7 @@ import * as React from "react"
 import { Popover as PopoverPrimitive } from "@base-ui/react/popover"
 
 import { BLACK, DEFAULT_COLOR, normalizeHex } from "@/registry/healing/lib/color"
+import { useFieldDisabled } from "@/registry/healing/lib/field-scope"
 import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 import { ColorPicker, ColorSwatch, PICKER_FIT_SCREEN, type ColorPickerProps } from "@/registry/healing/ui/color-picker"
@@ -59,7 +60,7 @@ function ColorInput({
   swatches,
   invalid = false,
   onValidityChange,
-  disabled = false,
+  disabled: disabledProp,
   readOnly = false,
   pickerLabel,
   pickerLabels,
@@ -71,6 +72,7 @@ function ColorInput({
   ...aria
 }: ColorInputProps) {
   const labels = useLabels("color-input", LABELS)
+  const disabled = useFieldDisabled(disabledProp)
   const [inner, setInner] = React.useState(() => normalizeHex(defaultValue) ?? BLACK)
   const value = valueProp !== undefined ? (normalizeHex(valueProp) ?? valueProp) : inner
   const [draft, setDraft] = React.useState<string | null>(null)
@@ -116,7 +118,7 @@ function ColorInput({
             <ColorSwatch color={normalizeHex(value) ?? "transparent"} className={SWATCH[size]} />
           </PopoverPrimitive.Trigger>
           <PopoverPrimitive.Portal>
-            <PopoverPrimitive.Positioner side="bottom" align="start" sideOffset={8} alignOffset={size === "xs" ? -6 : -10} collisionPadding={8} className="isolate z-50">
+            <PopoverPrimitive.Positioner side="bottom" align="start" sideOffset={8} alignOffset={size === "xs" ? -6 : -10} collisionPadding={8} sticky className="isolate z-50">
               <PopoverPrimitive.Popup
                 data-slot="color-input-content"
                 // Sự kiện trong portal vẫn nổi lên cây React: chặn để InputGroupAddon không đẩy focus về ô nhập.

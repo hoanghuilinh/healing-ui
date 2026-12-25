@@ -2,6 +2,8 @@ import * as React from "react"
 
 import { cn } from "@/registry/healing/lib/utils"
 import {
+  CHART_LEGEND_BESIDE,
+  ChartCenter,
   ChartDataTable,
   ChartLegendList,
   chartColor,
@@ -192,25 +194,23 @@ function ActivityGauge({
             })}
           </svg>
         </div>
-        {(centerLabel || centerValue) && (
-          <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center">
-            {centerLabel && (
-              <span className={cn("font-medium text-tertiary", s.label)}>
-                {centerLabel}
-              </span>
-            )}
-            {centerValue && (
-              <span className={cn("font-semibold text-primary", s.value)}>
-                {centerValue}
-              </span>
-            )}
-          </div>
-        )}
+        <ChartCenter
+          label={centerLabel}
+          value={centerValue}
+          // Lòng của vòng trong cùng, chữ lấy 86% để không chạm vòng ở hàng trên và dưới tâm.
+          width={Math.round(
+            ((rings.at(-1)?.radius ?? s.px / 2) * 2 - s.stroke) * 0.86
+          )}
+          labelClassName={s.label}
+          valueClassName={s.value}
+        />
       </ChartMarks>
       {showLegend && (
         <ChartLegendList
           orientation={legendPosition === "right" ? "vertical" : "horizontal"}
-          className={legendPosition === "bottom" ? "justify-center" : undefined}
+          className={
+            legendPosition === "bottom" ? "justify-center" : CHART_LEGEND_BESIDE
+          }
           items={rings.map((ring) => ({
             key: ring.key,
             label: ring.label,

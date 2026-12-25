@@ -4,6 +4,7 @@ import * as React from "react"
 import { mergeProps } from "@base-ui/react/merge-props"
 import { useRender } from "@base-ui/react/use-render"
 
+import { InlineText, ONE_LINE, SHARE_ROW } from "@/registry/healing/lib/inline-text"
 import { cn } from "@/registry/healing/lib/utils"
 
 // Figma: Button group (18277:38156), Button group item (1046:9312). Bảng ánh xạ: docs/mapping/button-group.md.
@@ -45,7 +46,7 @@ function ButtonGroup({
         data-orientation={orientation}
         className={cn(
           // Viền vẽ phía trong như Figma (stroke inside): ::after phủ trên các mục, không cộng thêm cao, rộng.
-          "relative isolate inline-flex w-fit items-stretch rounded-md shadow-xs-skeuomorphic",
+          "relative isolate inline-flex w-fit max-w-full items-stretch rounded-md shadow-xs-skeuomorphic",
           "after:pointer-events-none after:absolute after:inset-0 after:z-20 after:rounded-[inherit] after:border after:border-primary",
           orientation === "vertical" && "flex-col",
           className
@@ -107,7 +108,9 @@ function ButtonGroupItem({
         "aria-pressed": pressed,
         ...({ "data-slot": "button-group-item", "data-icon-only": iconOnly ? "" : undefined } as object),
         className: cn(
-          "relative inline-flex shrink-0 cursor-pointer items-center justify-center bg-primary text-sm font-semibold text-secondary outline-none transition-colors",
+          "relative inline-flex cursor-pointer items-center justify-center bg-primary text-sm font-semibold text-secondary outline-none transition-colors",
+          // Nhóm ngang rộng hơn khung thì mục có chữ dài hẹp lại (dấu ba chấm); mục chỉ có icon giữ nguyên.
+          iconOnly || orientation === "vertical" ? "shrink-0" : SHARE_ROW,
           "hover:bg-primary-hover hover:text-secondary-hover",
           "focus-visible:z-10 focus-visible:shadow-focus-ring",
           "aria-pressed:bg-primary-hover aria-pressed:text-secondary-hover aria-pressed:inset-ring-[1.5px] aria-pressed:inset-ring-(--color-border-control) aria-pressed:forced-highlight",
@@ -122,9 +125,9 @@ function ButtonGroupItem({
         children: (
           <span
             data-slot="button-group-item-content"
-            className="inline-flex items-center gap-sm has-data-[slot=dot]:gap-md"
+            className="inline-flex min-w-0 items-center gap-sm has-data-[slot=dot]:gap-md"
           >
-            {children}
+            <InlineText className={ONE_LINE}>{children}</InlineText>
           </span>
         ),
       },

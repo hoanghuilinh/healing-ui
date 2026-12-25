@@ -262,7 +262,7 @@ function ControlledPickers() {
 
 export default function Page() {
   return (
-    <main className="mx-auto flex max-w-144 flex-col gap-4xl p-4xl">
+    <div className="mx-auto flex max-w-144 flex-col gap-4xl p-4xl">
       <h1 className="text-xl font-semibold">Date and time fields</h1>
       <Case name="Native form">
         <NativeForm />
@@ -281,6 +281,19 @@ export default function Page() {
       </Case>
       <Case name="Date picker controlled">
         <ControlledPickers />
+      </Case>
+      <Case name="Date picker edges">
+        <div className="flex justify-end">
+          <DatePicker today={TODAY} />
+        </div>
+        <Field>
+          <FieldLabel>Due date</FieldLabel>
+          <DatePicker today={TODAY} />
+        </Field>
+        <Field>
+          <FieldLabel>Reminder</FieldLabel>
+          <DatePicker today={TODAY} align="end" />
+        </Field>
       </Case>
       <Case name="Date picker sheet">
         <div className="flex flex-wrap gap-xl">
@@ -344,6 +357,6 @@ export default function Page() {
           </div>
         </LabelsProvider>
       </Case>
-    </main>
+    </div>
   )
 }

@@ -16,7 +16,7 @@ const PROPS_DROPZONE = [
   ["onFilesChange", "nhận mảng File đã chọn hoặc thả vào", ""],
   ["action, dragText", "chữ hành động (màu brand) và chữ sau", "\"Click to upload\", \"or drag and drop\""],
   ["hint", "gợi ý định dạng, dung lượng", ""],
-  ["invalid", "viền lỗi; nối chữ lỗi bằng aria-describedby", "false"],
+  ["invalid", "viền lỗi; trong Field lỗi thì tự có", "false"],
   ["icon", "icon trong featured icon", "cloud-upload"],
   ["disabled", "khoá", "false"],
 ] as const
@@ -78,7 +78,7 @@ export default function FileUploadPage() {
       accessibility={
         <>
           <li>Vùng thả là button mở hộp chọn tệp; kéo thả chỉ là cách phụ nên ai dùng phím cũng tải được.</li>
-          <li>Tên nút gồm chữ hành động và gợi ý; nhãn ngoài nối bằng aria-labelledby. Lỗi: chữ lỗi nối bằng aria-describedby (button không nhận aria-invalid).</li>
+          <li>Trong Field, tên nút là nhãn rồi tới chữ hành động và gợi ý; gợi ý, lỗi của Field được đọc kèm. Bấm nhãn mở hộp chọn tệp như input file. Button không nhận aria-invalid, nên lỗi phải có chữ (FieldError).</li>
           <li>Tiến độ là progressbar có tên kèm tên tệp. Lỗi đọc ngay (role alert) và có chữ, không chỉ màu.</li>
           <li>Nút trên dòng tệp có tên kèm tên tệp: &quot;Cancel upload of report.pdf&quot;, &quot;Remove report.pdf&quot;.</li>
         </>

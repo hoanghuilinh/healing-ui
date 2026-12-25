@@ -230,7 +230,7 @@ const SEED = rows(100, 120)
 
 export default function Page() {
   return (
-    <main className="flex flex-col gap-4xl p-4xl">
+    <div className="flex flex-col gap-4xl p-4xl">
       <Thread name="mặc định" start={SEED} />
       <Thread name="nút tải" start={SEED} loader />
       <Thread name="không id" start={SEED} ids={false} />
@@ -257,6 +257,6 @@ export default function Page() {
       <Thread name="đếm tin" start={SEED} count />
       <Thread name="có đệm" start={SEED} viewClass="scroll-smooth py-4xl" />
       <Thread name="canh giữa" start={SEED} listClass="mx-auto max-w-80" />
-    </main>
+    </div>
   )
 }

@@ -14,7 +14,7 @@ const ZONES = [
 
 export default function MeterReview() {
   return (
-    <main className="flex flex-col items-start gap-xl p-xl">
+    <div className="flex flex-col items-start gap-xl p-xl">
       {spec.rows.map((r) => {
         const single = r.id.startsWith("single")
         const withTarget = "props" in r
@@ -36,6 +36,6 @@ export default function MeterReview() {
           </div>
         )
       })}
-    </main>
+    </div>
   )
 }

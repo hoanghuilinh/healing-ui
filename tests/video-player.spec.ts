@@ -94,7 +94,7 @@ const tile = (own: Locator) =>
       : Math.round(row) * 4 + Math.round(column)
   })
 
-test("khung theo size, bo 12, nút phát 64, nút 32, lề thanh điều khiển", async ({
+test("khung và bo góc theo size, nút phát 64, nút 32, lề thanh điều khiển", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1280, height: 900 })
@@ -104,15 +104,15 @@ test("khung theo size, bo 12, nút phát 64, nút 32, lề thanh điều khiển
   const geo = await players.evaluateAll((els) =>
     els.map((el) => {
       const { width, height } = el.getBoundingClientRect()
-      return [Math.round(width), Math.round(height)]
+      const radius = getComputedStyle(el).borderTopLeftRadius
+      return [Math.round(width), Math.round(height), radius]
     })
   )
   expect(geo).toEqual([
-    [320, 180],
-    [560, 315],
-    [720, 405],
+    [320, 180, "8px"],
+    [560, 315, "8px"],
+    [720, 405, "12px"],
   ])
-  await expect(players.first()).toHaveCSS("border-top-left-radius", "12px")
   expect((await bigPlay(players.nth(1)).boundingBox())!.width).toBe(64)
   const bars = section(page, "size").locator("[data-slot=video-actions-bar]")
   const pad = await bars.evaluateAll((els) =>
@@ -614,79 +614,191 @@ test("đổi video giữa lúc phát thì về trạng thái dừng; phát trự
   await expect(part(own, "preview")).toHaveCount(0)
 })
 
-test("phụ đề nằm trên hàng nút khi thanh điều khiển hiện, về sát đáy khi thanh ẩn", async ({
+const showCaptions = (own: Locator, mode: TextTrackMode) =>
+  own.locator("video").evaluate((video: HTMLVideoElement, mode) => {
+    video.textTracks[0].mode = mode
+  }, mode)
+
+const activeCues = (own: Locator) =>
+  own
+    .locator("video")
+    .evaluate(
+      (video: HTMLVideoElement) => video.textTracks[0].activeCues?.length ?? 0
+    )
+
+/**
+ * Hàng trên cùng và dưới cùng có phụ đề, tính từ mép trên của khung: so ảnh lúc có và lúc tắt phụ đề, vì phần trình
+ * duyệt vẽ không đo được bằng DOM. Chỉ nhìn cột giữa, nửa trên hoặc nửa dưới, để tránh nút phát giữa và nút CC.
+ */
+async function captionRows(page: Page, own: Locator, half: "top" | "bottom") {
+  const box = (await own.boundingBox())!
+  const clip = {
+    x: box.x + box.width * 0.3,
+    y: half === "top" ? box.y : box.y + box.height / 2 + 40,
+    width: box.width * 0.4,
+    height: box.height / 2 - 40,
+  }
+  await page.waitForTimeout(300)
+  const on = await page.screenshot({ clip })
+  await showCaptions(own, "hidden")
+  await page.waitForTimeout(100)
+  const off = await page.screenshot({ clip })
+  await showCaptions(own, "showing")
+  await page.waitForTimeout(100)
+  const rows = await page.evaluate(
+    async ([a, b]) => {
+      const read = async (png: string) => {
+        const bytes = Uint8Array.from(atob(png), (c) => c.charCodeAt(0))
+        const bitmap = await createImageBitmap(new Blob([bytes]))
+        const { width, height } = bitmap
+        const canvas = new OffscreenCanvas(width, height)
+        const context = canvas.getContext("2d")!
+        context.drawImage(bitmap, 0, 0)
+        return context.getImageData(0, 0, width, height)
+      }
+      const [on, off] = [await read(a), await read(b)]
+      let [first, last] = [-1, -1]
+      on.data.forEach((value, i) => {
+        if (Math.abs(value - off.data[i]) <= 24) return
+        const row = Math.floor(i / 4 / on.width)
+        if (first < 0) first = row
+        last = row
+      })
+      return [first, last]
+    },
+    [on.toString("base64"), off.toString("base64")]
+  )
+  // Không thấy phụ đề thì trả null, để phép so ở nơi gọi không lặng lẽ đạt.
+  if (rows[0] < 0) return null
+  const shift = clip.y - box.y
+  return { first: shift + rows[0], last: shift + rows[1] }
+}
+
+/** Coi như đang phát, hình đứng yên để so được: thanh ẩn khi chuột ở ngoài. */
+async function hideBar(page: Page, own: Locator) {
+  await page.mouse.move(0, 0)
+  await own.locator("video").dispatchEvent("play")
+  await expect(part(own, "actions-bar")).toHaveCSS("opacity", "0")
+}
+
+test("phụ đề nằm trên hàng nút khi thanh điều khiển hiện, cách mép dưới 3% khi thanh ẩn", async ({
   page,
 }) => {
   for (const [path, name] of [
     [CASES, "Nhỏ"],
     [DOCS, "Video mẫu, cỡ md"],
     [DOCS, "Video mẫu, cỡ lg"],
+    [CASES, "Không thanh"],
   ]) {
     const own = await open(page, path, name)
     await seekTo(own, 2)
+    await showCaptions(own, "showing")
+    await expect.poll(() => activeCues(own)).toBe(1)
     const box = (await own.boundingBox())!
-    // Phần giữa khung: có phụ đề, không có nút CC.
-    const clip = {
-      x: box.x + box.width * 0.3,
-      y: box.y + box.height / 2 + 40,
-      width: box.width * 0.4,
-      height: box.height / 2 - 40,
+    if (name !== "Không thanh") {
+      const buttons = (await button(own, "Mute").boundingBox())!.y - box.y
+      const raised = await captionRows(page, own, "bottom")
+      expect(raised, `${name}: thanh hiện`).not.toBeNull()
+      expect(raised!.last, `${name}: thanh hiện`).toBeLessThanOrEqual(buttons)
+      await hideBar(page, own)
     }
-    const show = (mode: TextTrackMode) =>
-      own.locator("video").evaluate((video: HTMLVideoElement, mode) => {
-        video.textTracks[0].mode = mode
-      }, mode)
-    /** Hàng dưới cùng có phụ đề, tính từ mép trên của khung. */
-    const bottom = async () => {
-      await page.waitForTimeout(300)
-      const on = await page.screenshot({ clip })
-      await show("hidden")
-      await page.waitForTimeout(100)
-      const off = await page.screenshot({ clip })
-      await show("showing")
-      await page.waitForTimeout(100)
-      const row = await page.evaluate(
-        async ([a, b]) => {
-          const read = async (png: string) => {
-            const bytes = Uint8Array.from(atob(png), (c) => c.charCodeAt(0))
-            const bitmap = await createImageBitmap(new Blob([bytes]))
-            const { width, height } = bitmap
-            const canvas = new OffscreenCanvas(width, height)
-            const context = canvas.getContext("2d")!
-            context.drawImage(bitmap, 0, 0)
-            return context.getImageData(0, 0, width, height)
-          }
-          const [on, off] = [await read(a), await read(b)]
-          let last = -1
-          on.data.forEach((value, i) => {
-            if (Math.abs(value - off.data[i]) > 24)
-              last = Math.floor(i / 4 / on.width)
-          })
-          return last
-        },
-        [on.toString("base64"), off.toString("base64")]
-      )
-      expect(row, `${name}: có phụ đề trong ảnh`).toBeGreaterThan(0)
-      return clip.y - box.y + row
-    }
-    await show("showing")
-    await expect
-      .poll(() =>
-        own
-          .locator("video")
-          .evaluate(
-            (video: HTMLVideoElement) => video.textTracks[0].activeCues?.length
-          )
-      )
-      .toBe(1)
-    const buttons = (await button(own, "Mute").boundingBox())!.y - box.y
-    const raised = await bottom()
-    expect(raised, `${name}: thanh hiện`).toBeLessThanOrEqual(buttons)
-    // Coi như đang phát, hình đứng yên để so được: thanh ẩn khi chuột ở ngoài.
-    await page.mouse.move(0, 0)
-    await own.locator("video").dispatchEvent("play")
-    await expect(part(own, "actions-bar")).toHaveCSS("opacity", "0")
-    expect(await bottom(), `${name}: thanh ẩn`).toBeGreaterThan(buttons)
+    const rest = await captionRows(page, own, "bottom")
+    expect(rest, `${name}: thanh ẩn`).not.toBeNull()
+    const gap = box.height - (rest!.last + 1)
+    expect(gap, `${name}: thanh ẩn`).toBeGreaterThan(box.height * 0.03 - 1.5)
+    expect(gap, `${name}: thanh ẩn`).toBeLessThan(box.height * 0.03 + 1.5)
+  }
+})
+
+/** Thay phụ đề của tệp bằng một câu, đặt ở chỗ cho trước. */
+async function onlyCue(
+  own: Locator,
+  text: string,
+  place: Partial<Pick<VTTCue, "line" | "snapToLines" | "vertical">>,
+  mode: TextTrackMode = "showing"
+) {
+  await showCaptions(own, mode)
+  // Tệp tải xong mới thêm được: lúc tải xong, danh sách trong tệp thay cho danh sách cũ.
+  await expect
+    .poll(() =>
+      own
+        .locator("video")
+        .evaluate(
+          (video: HTMLVideoElement) => video.textTracks[0].cues?.length ?? 0
+        )
+    )
+    .toBeGreaterThan(0)
+  await own.locator("video").evaluate(
+    (video: HTMLVideoElement, [text, place]) => {
+      const track = video.textTracks[0]
+      for (const cue of Array.from(track.cues!)) track.removeCue(cue)
+      track.addCue(Object.assign(new VTTCue(0, 60, text), place))
+    },
+    [text, place] as const
+  )
+  await seekTo(own, 2)
+  await expect.poll(() => activeCues(own)).toBe(1)
+}
+
+test("phụ đề ở nửa trên hoặc viết dọc đứng yên khi thanh điều khiển hiện, ẩn", async ({
+  page,
+}) => {
+  const own = await open(page, DOCS, "Video mẫu, cỡ md")
+  for (const [text, place, height] of [
+    ["Dòng đầu tiên", { line: 0 }, 12],
+    ["Cách mép trên 10%", { snapToLines: false, line: 10 }, 12],
+    ["Dòng thứ 17 từ dưới lên", { line: -17 }, 12],
+    [
+      "Phụ đề viết dọc gần hết hình",
+      { vertical: "rl", snapToLines: false, line: 50 },
+      60,
+    ],
+  ] as const) {
+    await own.locator("video").dispatchEvent("pause")
+    await expect(part(own, "actions-bar")).toHaveCSS("opacity", "1")
+    await onlyCue(own, text, place)
+    const shown = await captionRows(page, own, "top")
+    expect(shown, `${text}: thanh hiện`).not.toBeNull()
+    // Cả dòng chữ còn trong hình, không bị đẩy lên khỏi mép trên.
+    expect(shown!.last - shown!.first, text).toBeGreaterThan(height)
+    await hideBar(page, own)
+    expect(await captionRows(page, own, "top"), `${text}: thanh ẩn`).toEqual(
+      shown
+    )
+  }
+})
+
+test("bật phụ đề đúng lúc câu đặt ở trên đang chạy thì câu đó nằm trong hình", async ({
+  page,
+}) => {
+  const own = await open(page, DOCS, "Video mẫu, cỡ md")
+  // Phụ đề đang tắt mà trình duyệt vẫn đọc (hidden): bật lên thì câu không đổi, nên không có sự kiện đổi câu.
+  await onlyCue(own, "Dòng đầu tiên", { line: 0 }, "hidden")
+  await page.waitForTimeout(200)
+  await showCaptions(own, "showing")
+  const rows = await captionRows(page, own, "top")
+  expect(rows).not.toBeNull()
+  expect(rows!.last - rows!.first).toBeGreaterThan(12)
+})
+
+test("phụ đề ghi rõ chỗ ở nửa dưới vẫn được nâng lên trên hàng nút", async ({
+  page,
+}) => {
+  const own = await open(page, DOCS, "Video mẫu, cỡ md")
+  const box = (await own.boundingBox())!
+  const buttons = (await button(own, "Mute").boundingBox())!.y - box.y
+  for (const [text, place] of [
+    // Đi từ câu ở trên sang câu ở dưới: vị trí đọc lại theo từng câu.
+    ["Dòng đầu tiên", { line: 0 }],
+    ["Dòng cuối", { line: -1 }],
+    ["Dòng thứ 17", { line: 16 }],
+    ["Cách mép trên 90%", { snapToLines: false, line: 90 }],
+  ] as const) {
+    await onlyCue(own, text, place)
+    if (place.line === 0) continue
+    const raised = await captionRows(page, own, "bottom")
+    expect(raised, text).not.toBeNull()
+    expect(raised!.last, text).toBeLessThanOrEqual(buttons)
   }
 })
 

@@ -8,6 +8,7 @@ import { ChevronLeftIcon } from "@healing-icons/react"
 import { useLabels } from "@/registry/healing/lib/labels"
 import { useScrollFocus } from "@/registry/healing/lib/scroll-focus"
 import { cn } from "@/registry/healing/lib/utils"
+import { useVisibleArea, VISIBLE_CENTER, VISIBLE_MAX_HEIGHT } from "@/registry/healing/lib/visible-area"
 import { ButtonUtility } from "@/registry/healing/ui/button-utility"
 import { CloseButton } from "@/registry/healing/ui/close-button"
 
@@ -65,12 +66,33 @@ function DialogOverlay({ className, ...props }: DialogPrimitive.Backdrop.Props) 
   )
 }
 
+/**
+ * Bọc quanh khung hộp thoại, báo cho khung biết khoảng màn hình còn thấy khi bàn phím ảo của điện thoại mở (biến
+ * `--visible-top`, `--visible-height`, thuộc tính `data-keyboard-open`, `data-short`). Không vẽ gì. DialogContent có sẵn; chỉ cần khi tự
+ * dựng khung bằng DialogPrimitive.Popup.
+ */
+function DialogViewport({ className, ref, ...props }: React.ComponentProps<typeof DialogPrimitive.Viewport>) {
+  const own = React.useRef<HTMLDivElement>(null)
+  React.useImperativeHandle(ref, () => own.current!, [])
+  useVisibleArea(own)
+  return <DialogPrimitive.Viewport ref={own} data-slot="dialog-viewport" className={cn("contents", className)} {...props} />
+}
+
 // Rộng theo Figma: width-sm 384, width-md 448, width-xl 576, width-3xl 768; màn hẹp thì cách mép 16.
 const WIDTH: Record<DialogSize, string> = {
   sm: "w-(--width-sm)",
   md: "w-(--width-md)",
   lg: "w-(--width-xl)",
   xl: "w-(--width-3xl)",
+}
+
+// Cột phụ nằm trên nội dung mà bàn phím ảo mở hoặc màn thấp: không đủ chỗ cho cả hai, nên cả khối cuộn chung.
+const STACKED = {
+  layout:
+    "in-data-keyboard-open:@max-lg:overflow-y-auto in-data-keyboard-open:@max-lg:rounded-2xl in-data-short:@max-lg:overflow-y-auto in-data-short:@max-lg:rounded-2xl",
+  container:
+    "in-data-keyboard-open:@max-lg:flex-none in-data-keyboard-open:@max-lg:overflow-clip in-data-short:@max-lg:flex-none in-data-short:@max-lg:overflow-clip",
+  aside: "in-data-keyboard-open:@max-lg:max-h-[none] in-data-short:@max-lg:max-h-[none]",
 }
 
 type DialogContentProps = DialogPrimitive.Popup.Props & {
@@ -100,8 +122,9 @@ function DialogContent({
     <div
       data-slot="dialog-container"
       className={cn(
-        "relative flex flex-col overflow-hidden rounded-2xl bg-primary text-sm text-primary forced-colors:border",
-        aside != null ? "min-h-0 min-w-0 flex-1" : "max-h-[calc(100dvh-2rem)]"
+        // Không có DialogBody, hoặc DialogBody đang nhường chỗ cuộn (màn thấp): cả khung cuộn, không mất phần dưới.
+        "relative flex flex-col overflow-x-hidden overflow-y-auto rounded-2xl bg-primary text-sm text-primary forced-colors:border",
+        aside != null ? ["min-h-0 min-w-0 flex-1", STACKED.container] : VISIBLE_MAX_HEIGHT
       )}
     >
       {children}
@@ -111,29 +134,32 @@ function DialogContent({
   return (
     <DialogPortal>
       <DialogOverlay />
-      <DialogPrimitive.Popup
-        data-slot="dialog-content"
-        data-size={size}
-        className={cn(
-          "fixed top-1/2 left-1/2 z-50 max-w-[calc(100vw-2rem)] -translate-x-1/2 -translate-y-1/2 outline-none",
-          "rounded-3xl bg-alpha-white-50 p-xs backdrop-blur-xl",
-          "transition-[opacity,scale] duration-150 motion-reduce:transition-none data-starting-style:scale-95 data-starting-style:opacity-0 data-ending-style:scale-95 data-ending-style:opacity-0",
-          WIDTH[size],
-          aside != null && "@container",
-          className
-        )}
-        {...props}
-      >
-        {aside != null ? (
-          // Khung kính thành một hàng: cột phụ và phần chính cách nhau 4, cao bằng nhau.
-          <div data-slot="dialog-layout" className="flex max-h-[calc(100dvh-2rem)] gap-xs @max-lg:flex-col">
-            {aside}
-            {container}
-          </div>
-        ) : (
-          container
-        )}
-      </DialogPrimitive.Popup>
+      <DialogViewport>
+        <DialogPrimitive.Popup
+          data-slot="dialog-content"
+          data-size={size}
+          className={cn(
+            "fixed left-1/2 z-50 max-w-[calc(100vw-2rem)] -translate-x-1/2 -translate-y-1/2 outline-none",
+            VISIBLE_CENTER,
+            "rounded-3xl bg-alpha-white-50 p-xs backdrop-blur-xl",
+            "transition-[opacity,scale] duration-150 motion-reduce:transition-none data-starting-style:scale-95 data-starting-style:opacity-0 data-ending-style:scale-95 data-ending-style:opacity-0",
+            WIDTH[size],
+            aside != null && "@container",
+            className
+          )}
+          {...props}
+        >
+          {aside != null ? (
+            // Khung kính thành một hàng: cột phụ và phần chính cách nhau 4, cao bằng nhau.
+            <div data-slot="dialog-layout" className={cn("flex gap-xs @max-lg:flex-col", VISIBLE_MAX_HEIGHT, STACKED.layout)}>
+              {aside}
+              {container}
+            </div>
+          ) : (
+            container
+          )}
+        </DialogPrimitive.Popup>
+      </DialogViewport>
     </DialogPortal>
   )
 }
@@ -160,6 +186,7 @@ function DialogAside({ className, ref, ...props }: React.ComponentProps<"div">) 
         SCROLL_RING,
         "relative flex w-64 shrink-0 flex-col gap-xl overflow-y-auto rounded-2xl bg-secondary p-3xl text-sm text-primary forced-colors:border",
         "@max-lg:max-h-[40dvh] @max-lg:w-full @max-lg:has-[>img:only-child]:h-40 @max-lg:has-[>video:only-child]:h-40",
+        STACKED.aside,
         "[&>img:only-child]:absolute [&>img:only-child]:inset-0 [&>img:only-child]:size-full [&>img:only-child]:object-cover",
         "[&>video:only-child]:absolute [&>video:only-child]:inset-0 [&>video:only-child]:size-full [&>video:only-child]:object-cover",
         className
@@ -235,7 +262,7 @@ function DialogTitle({ className, ...props }: DialogPrimitive.Title.Props) {
   return (
     <DialogPrimitive.Title
       data-slot="dialog-title"
-      className={cn("text-md font-semibold text-primary", className)}
+      className={cn("max-w-full text-md font-semibold text-primary", className)}
       {...props}
     />
   )
@@ -245,13 +272,16 @@ function DialogDescription({ className, ...props }: DialogPrimitive.Description.
   return (
     <DialogPrimitive.Description
       data-slot="dialog-description"
-      className={cn("text-sm text-tertiary", className)}
+      className={cn("max-w-full text-sm text-tertiary", className)}
       {...props}
     />
   )
 }
 
-/** Nội dung giữa: padding 20 ngang như header, cuộn khi dài (header, footer đứng yên). */
+/**
+ * Nội dung giữa: padding 20 ngang như header, cuộn khi dài (header, footer đứng yên). Màn quá thấp (máy nhỏ đang mở bàn phím, phóng
+ * to 400%) thì cả hộp thoại cuộn chung.
+ */
 function DialogBody({ className, ref, ...props }: React.ComponentProps<"div">) {
   const own = React.useRef<HTMLDivElement>(null)
   React.useImperativeHandle(ref, () => own.current!, [])
@@ -261,7 +291,11 @@ function DialogBody({ className, ref, ...props }: React.ComponentProps<"div">) {
       ref={own}
       data-slot="dialog-body"
       tabIndex={tabIndex}
-      className={cn(SCROLL_RING, "min-h-0 flex-1 overflow-y-auto px-3xl py-2xl", className)}
+      className={cn(
+        SCROLL_RING,
+        "min-h-0 flex-1 overflow-y-auto px-3xl py-2xl in-data-short:flex-none in-data-short:overflow-visible",
+        className
+      )}
       {...props}
     />
   )
@@ -284,6 +318,10 @@ type DialogFooterProps = React.ComponentProps<"div"> & {
   /** Nền của variant mobile: solid bg-primary (mặc định) · glass kính mờ alpha-white-80, backdrop-blur-lg, shadow-lg. */
   material?: "solid" | "glass"
 }
+
+// Chữ nút dài, không đủ chỗ cho một hàng: xếp thành hai hàng, nút chính (đặt cuối) nằm trên như bản xếp dọc. Có phần trái thì
+// phần trái xuống dòng trước, còn dưới 160 mới lên hàng riêng phía trên các nút.
+const WRAP = "flex-wrap-reverse has-data-[slot=dialog-footer-leading]:flex-wrap"
 
 /**
  * Chân: 1 đến 3 Button md, nút chính đặt cuối; padding 16 × 20, nút cách 12. Dưới 768 px (tablet) tự xếp dọc rộng hết.
@@ -312,14 +350,22 @@ function DialogFooter({
               material === "glass" ? "bg-alpha-white-80 shadow-lg backdrop-blur-lg" : "bg-primary",
               // Phần trái (DialogFooterLeading) luôn bên trái hàng nút, hoặc nằm trên rộng hết (stretch).
               "*:data-[slot=dialog-footer-leading]:order-none",
-              orientation === "horizontal" && "flex-row items-center justify-end *:data-[slot=dialog-footer-leading]:mr-auto",
+              orientation === "horizontal" && [
+                WRAP,
+                "flex-row items-center justify-end *:data-[slot=dialog-footer-leading]:mr-auto",
+                "*:data-[slot=dialog-footer-leading]:max-w-max *:data-[slot=dialog-footer-leading]:min-w-0 *:data-[slot=dialog-footer-leading]:flex-[1_1_10rem]",
+              ],
               orientation === "vertical" && "flex-col-reverse *:w-full *:data-[slot=dialog-footer-leading]:order-last",
               orientation === "stretch" &&
                 "flex-row flex-wrap *:flex-1 *:data-[slot=dialog-footer-leading]:mr-0 *:data-[slot=dialog-footer-leading]:basis-full",
             ]
           : [
               "flex-col-reverse px-3xl py-2xl *:w-full",
-              orientation === "horizontal" && "tablet:flex-row tablet:justify-end tablet:*:w-auto",
+              orientation === "horizontal" && [
+                WRAP,
+                "tablet:flex-row tablet:justify-end tablet:*:w-auto",
+                "tablet:*:data-[slot=dialog-footer-leading]:max-w-max tablet:*:data-[slot=dialog-footer-leading]:min-w-0 tablet:*:data-[slot=dialog-footer-leading]:flex-[1_1_10rem]",
+              ],
             ],
         divider && "border-t border-secondary",
         className
@@ -348,6 +394,7 @@ export {
   DialogTrigger,
   DialogPortal,
   DialogOverlay,
+  DialogViewport,
   DialogContent,
   DialogAside,
   DialogHeader,

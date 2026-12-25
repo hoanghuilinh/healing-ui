@@ -23,7 +23,7 @@ const PROPS = [
   ["subtext", 'ReactNode: chữ phụ, ví dụ "(Optional)"; không dùng cùng required', "không có"],
   ["badge", "ReactNode: Badge sau nhãn, nên cùng size với Label", "không có"],
   ["surface", "default · on-brand (nền bg-brand-section)", "default"],
-  ["htmlFor", "string: id của control", "không có"],
+  ["htmlFor", "string: id của một ô (ô gõ, Checkbox, Switch, nút của Date picker, Time picker, File upload)", "không có"],
 ] as const
 
 const CODE = `import { Input } from "@/components/ui/input"
@@ -56,6 +56,10 @@ export default function LabelPage() {
       accessibility={
         <>
           <li>Thẻ label: nối control bằng htmlFor (hoặc bọc control bên trong); bấm nhãn là focus control.</li>
+          <li>
+            Trình duyệt chỉ nối label với một ô, không nối được với nhóm (Radio group, Rating, Slider, Calendar, Color
+            picker): đặt trong Field, hoặc cho Label một id rồi dùng aria-labelledby ở nhóm.
+          </li>
           <li>
             Dấu * là aria-hidden. Control phải mang required (hoặc aria-required); nên có chú thích &quot;*
             bắt buộc&quot; ở đầu form.

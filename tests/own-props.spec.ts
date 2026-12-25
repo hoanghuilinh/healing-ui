@@ -406,6 +406,32 @@ test("own props: ref của ô trong form trỏ tới chỗ nhận focus", async 
   await expect.poll(() => focused("editor")).toBe("textbox")
 })
 
+test("own props: ref của nhóm và bảng chọn trỏ tới khung ngoài, còn nguyên khi nối với Field", async ({
+  page,
+}) => {
+  const slots = [
+    "toggle-group",
+    "chip-group",
+    "color-picker",
+    "gradient-picker",
+    "image-fill-picker",
+    "fill-picker",
+    "radio-group",
+    "checkbox-group",
+    "segmented-control",
+    "rating-input",
+    "slider",
+    "slider-field",
+    "number-input",
+    "input-otp",
+    "image-upload",
+  ]
+  for (const slot of slots) expect(await held(page, slot)).toBe(slot)
+  // Hai nhóm có nhãn riêng ở trên: ref là phần chọn, không gồm nhãn.
+  for (const group of ["color-swatch-group", "time-slot-group"])
+    expect(await held(page, group, "role")).toBe("radiogroup")
+})
+
 test("code block tabs: nhiều khối cùng đổi theo lựa chọn chung", async ({
   page,
 }) => {

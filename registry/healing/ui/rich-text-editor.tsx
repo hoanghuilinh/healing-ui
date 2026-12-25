@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { Field as FieldPrimitive } from "@base-ui/react/field"
+import { mergeProps } from "@base-ui/react/merge-props"
 import { Toolbar as ToolbarPrimitive } from "@base-ui/react/toolbar"
 import {
   ImageIcon,
@@ -35,6 +35,11 @@ import {
 import { BubbleMenu } from "@tiptap/react/menus"
 import StarterKit from "@tiptap/starter-kit"
 
+import {
+  FieldOwner,
+  FieldScopeContext,
+  type FieldLink,
+} from "@/registry/healing/lib/field-scope"
 import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 import { Button } from "@/registry/healing/ui/button"
@@ -398,41 +403,38 @@ function TextStyleSelect() {
     )
     return level ? String(level) : "paragraph"
   }, "paragraph")
-  // Field riêng để ô chọn không nhận nhãn, lỗi của Field bao ngoài editor.
   return (
-    <FieldPrimitive.Root className="contents">
-      <Select
-        size="sm"
-        items={styles}
-        value={value}
+    <Select
+      size="sm"
+      items={styles}
+      value={value}
+      disabled={disabled}
+      onValueChange={(next) => {
+        const chain = editor?.chain().focus()
+        if (next === "paragraph") chain?.setParagraph().run()
+        else chain?.setHeading({ level: Number(next) as 1 | 2 | 3 }).run()
+      }}
+    >
+      <ToolbarPrimitive.Button
         disabled={disabled}
-        onValueChange={(next) => {
-          const chain = editor?.chain().focus()
-          if (next === "paragraph") chain?.setParagraph().run()
-          else chain?.setHeading({ level: Number(next) as 1 | 2 | 3 }).run()
-        }}
-      >
-        <ToolbarPrimitive.Button
-          disabled={disabled}
-          render={
-            <SelectTrigger aria-label={labels.textStyle} className="me-xl w-38">
-              <TextIcon
-                aria-hidden="true"
-                className="size-4 text-fg-quaternary"
-              />
-              <SelectValue className="flex-1 text-start" />
-            </SelectTrigger>
-          }
-        />
-        <SelectContent finalFocus={() => returnFocus(editor)}>
-          {styles.map((style) => (
-            <SelectItem key={style.value} value={style.value}>
-              {style.label}
-            </SelectItem>
-          ))}
-        </SelectContent>
-      </Select>
-    </FieldPrimitive.Root>
+        render={
+          <SelectTrigger aria-label={labels.textStyle} className="me-xl w-38">
+            <TextIcon
+              aria-hidden="true"
+              className="size-4 text-fg-quaternary"
+            />
+            <SelectValue className="flex-1 text-start" />
+          </SelectTrigger>
+        }
+      />
+      <SelectContent finalFocus={() => returnFocus(editor)}>
+        {styles.map((style) => (
+          <SelectItem key={style.value} value={style.value}>
+            {style.label}
+          </SelectItem>
+        ))}
+      </SelectContent>
+    </Select>
   )
 }
 
@@ -697,8 +699,10 @@ type RichTextEditorProps = Omit<
   onImageUpload?: (file: File) => Promise<string>
   /** Extension Tiptap thêm; giữ tham chiếu ổn định (khai báo ngoài component). */
   extensions?: Extensions
-  /** Tên trường khi gửi form (kèm input ẩn chứa HTML). */
+  /** Tên khi gửi form, giá trị là HTML; ô trống thì rỗng. Trong Field có name thì không cần. */
   name?: string
+  /** Bắt buộc có nội dung. Dùng trong Field: còn trống thì Form báo lỗi và đưa focus vào ô soạn. */
+  required?: boolean
   disabled?: boolean
   readOnly?: boolean
   /** Kéo giãn chiều cao ở góc. Mặc định true. */
@@ -719,44 +723,57 @@ const FRAME = [
   "data-readonly:bg-secondary data-readonly:shadow-none data-readonly:hover-off",
 ].join(" ")
 
-type ControlProps = Pick<
-  React.ComponentProps<"div">,
-  "id" | "aria-labelledby" | "aria-describedby" | "aria-invalid"
->
+const toHtml = (editor: Editor) => (editor.isEmpty ? "" : editor.getHTML())
 
 /** Ô soạn thảo có định dạng. Đặt trong Field để có nhãn, gợi ý, lỗi; đứng riêng thì cần aria-label. */
-function RichTextEditor(props: RichTextEditorProps) {
-  // Field.Control cho id, nhãn, mô tả; phần nhập thật là contenteditable của Tiptap.
+function RichTextEditor({
+  id,
+  name,
+  required,
+  disabled,
+  defaultValue = "",
+  "aria-label": label,
+  "aria-labelledby": labelledBy,
+  "aria-describedby": describedBy,
+  ...props
+}: RichTextEditorProps) {
+  const [editor, setEditor] = React.useState<Editor | null>(null)
+  // Viết cả bài ra HTML sau mỗi lần gõ chỉ khi có form cần: có name, hoặc trong Field.
+  const sent = !!React.useContext(FieldScopeContext) || !!name
+  const html = useEditorState({
+    editor,
+    selector: ({ editor: current }) =>
+      sent && current ? toHtml(current) : null,
+  })
   return (
-    <FieldPrimitive.Control
-      render={(control, state) => (
+    <FieldOwner
+      group
+      multiline
+      id={id}
+      aria-label={label}
+      aria-labelledby={labelledBy}
+      aria-describedby={describedBy}
+      name={name}
+      value={html ?? props.value ?? defaultValue}
+      required={required}
+      disabled={disabled}
+      focus={() => editor?.view.dom}
+    >
+      {(link) => (
         <EditorRoot
           {...props}
-          control={{
-            id: control.id,
-            "aria-labelledby": control["aria-labelledby"],
-            "aria-describedby": control["aria-describedby"],
-            "aria-invalid": control["aria-invalid"],
-          }}
-          controlRef={
-            (control as { ref?: React.Ref<HTMLElement> }).ref ?? undefined
-          }
-          fieldDisabled={state.disabled}
+          // Trong Field, id là của ô ẩn mà nhãn trỏ tới.
+          id={link.linked ? undefined : id}
+          defaultValue={defaultValue}
+          required={required}
+          link={link}
+          editor={editor}
+          setEditor={setEditor}
         />
       )}
-    />
+    </FieldOwner>
   )
 }
-
-function assignRef(
-  ref: React.Ref<HTMLElement> | undefined,
-  node: HTMLElement | null
-) {
-  if (typeof ref === "function") ref(node)
-  else if (ref) ref.current = node
-}
-
-const toHtml = (editor: Editor) => (editor.isEmpty ? "" : editor.getHTML())
 
 const noopSubscribe = () => () => {}
 /** false ở server và lúc hydrate, true ngay sau đó. */
@@ -781,10 +798,10 @@ function EditorHost({
 }
 
 function EditorRoot({
-  control,
-  controlRef,
-  fieldDisabled,
-  defaultValue = "",
+  link,
+  editor,
+  setEditor,
+  defaultValue,
   value,
   onValueChange,
   placeholder,
@@ -794,26 +811,28 @@ function EditorRoot({
   toolbarEnd,
   onImageUpload,
   extensions,
-  name,
-  disabled: disabledProp = false,
+  required,
   readOnly = false,
   resizable = true,
   className,
   contentClassName,
   autoFocus = false,
   ref,
-  "aria-label": ariaLabel,
   "aria-invalid": ariaInvalid,
   ...props
-}: RichTextEditorProps & {
-  control: ControlProps
-  controlRef?: React.Ref<HTMLElement>
-  fieldDisabled: boolean
+}: Omit<RichTextEditorProps, "name" | "disabled"> & {
+  link: FieldLink
+  editor: Editor | null
+  setEditor: (editor: Editor | null) => void
 }) {
   const labels = useLabels("rich-text-editor", LABELS)
-  const disabled = disabledProp || fieldDisabled
-  const { id, "aria-labelledby": labelId, "aria-describedby": hintId } = control
-  const invalid = Boolean(ariaInvalid ?? control["aria-invalid"])
+  const { disabled, attrs, input, frame } = link
+  const invalid = Boolean(ariaInvalid ?? link.invalid)
+  const {
+    "aria-label": label,
+    "aria-labelledby": labelId,
+    "aria-describedby": hintId,
+  } = attrs
   const editable = !disabled && !readOnly
   const rootRef = React.useRef<HTMLDivElement>(null)
   const toolbarRef = React.useRef<HTMLDivElement>(null)
@@ -834,13 +853,13 @@ function EditorRoot({
   // Tiptap giữ thuộc tính của editor theo object này; đổi thì setOptions.
   const attributes = React.useMemo(() => {
     const entries = {
-      id,
       role: "textbox",
       "aria-multiline": "true",
-      "aria-label": ariaLabel,
-      "aria-labelledby": ariaLabel ? undefined : labelId,
+      "aria-label": label,
+      "aria-labelledby": labelId,
       "aria-describedby": hintId,
       "aria-invalid": invalid ? "true" : undefined,
+      "aria-required": required ? "true" : undefined,
       "aria-disabled": disabled ? "true" : undefined,
       "aria-readonly": readOnly ? "true" : undefined,
       "aria-keyshortcuts": toolbar === "floating" ? "Alt+F10" : undefined,
@@ -857,19 +876,18 @@ function EditorRoot({
       )
     )
   }, [
-    ariaLabel,
     disabled,
     hintId,
-    id,
     invalid,
+    label,
     labelId,
     readOnly,
+    required,
     size,
     toolbar,
   ])
 
   const mounted = useMounted()
-  const [editor, setEditor] = React.useState<Editor | null>(null)
   const options: UseEditorOptions = {
     immediatelyRender: false,
     shouldRerenderOnTransaction: false,
@@ -923,25 +941,6 @@ function EditorRoot({
     editor,
   ])
 
-  // Nối ref cho Field (focus khi lỗi) và bấm nhãn thì vào ô soạn (contenteditable không tự nhận như input).
-  React.useEffect(() => {
-    if (!editor) return
-    assignRef(controlRef, editor.view.dom)
-    const label = labelId ? document.getElementById(labelId) : null
-    const focus = () => editor.commands.focus()
-    label?.addEventListener("click", focus)
-    return () => {
-      label?.removeEventListener("click", focus)
-      assignRef(controlRef, null)
-    }
-  }, [editor, controlRef, labelId])
-
-  const html = useEditorState({
-    editor,
-    selector: ({ editor: current }) =>
-      name && current ? toHtml(current) : null,
-  })
-
   const context = React.useMemo(
     () => ({ editor, disabled: !editable, onImageUpload }),
     [editor, editable, onImageUpload]
@@ -978,13 +977,18 @@ function EditorRoot({
           disabled && "opacity-50",
           className
         )}
-        {...props}
+        {...mergeProps<"div">(
+          { onFocus: frame.onFocus, onBlur: frame.onBlur },
+          props
+        )}
       >
         {mounted ? <EditorHost options={options} onEditor={setEditor} /> : null}
         {toolbar === "fixed" ? (
           <Toolbar
             ref={toolbarRef}
             aria-label={labels.formatting}
+            // Nút của Toolbar bị khoá vẫn là điểm dừng của Tab. Khoá cả ô thì không dừng ở đâu nữa, như mọi ô khác.
+            inert={disabled || undefined}
             className="w-full flex-wrap"
             onKeyDown={onToolbarKeyDown}
           >
@@ -1041,14 +1045,7 @@ function EditorRoot({
             />
           ) : null}
         </div>
-        {name ? (
-          <input
-            type="hidden"
-            name={name}
-            value={html ?? value ?? defaultValue}
-            disabled={disabled}
-          />
-        ) : null}
+        {input}
       </div>
     </EditorContext.Provider>
   )
