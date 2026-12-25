@@ -48,7 +48,9 @@ export function useFieldSizing(
     }
     fit.current = measure
     box.addEventListener("input", measure)
-    // Khung đổi bề rộng, hoặc vừa hiện ra: chữ xuống dòng khác đi. Font tải xong cũng vậy.
+    // Font tới sau thì chữ xuống dòng khác đi (chữ Việt nằm ở tệp font riêng, chỉ tải khi trang có chữ Việt).
+    document.fonts.addEventListener("loadingdone", measure)
+    // Khung đổi bề rộng, hoặc vừa hiện ra.
     const watch = new ResizeObserver(() => {
       if (box.clientWidth === width) return
       width = box.clientWidth
@@ -58,9 +60,9 @@ export function useFieldSizing(
       frame = requestAnimationFrame(() => watch.observe(box))
     })
     watch.observe(box)
-    void document.fonts.ready.then(measure)
     return () => {
       box.removeEventListener("input", measure)
+      document.fonts.removeEventListener("loadingdone", measure)
       cancelAnimationFrame(frame)
       watch.disconnect()
       if (box.style.height === height) box.style.height = ""

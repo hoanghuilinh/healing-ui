@@ -83,9 +83,34 @@ async function walk(page: Page) {
   const tall = await page.addStyleTag({
     content: "textarea { min-height: 300px }",
   })
+  await box(page, "Note").fill("Short!")
   await record("chiều cao tối thiểu tăng")
-  await tall.evaluate((el) => el.remove())
+  await tall.evaluate((el) => el.parentNode!.removeChild(el))
   await record("chiều cao tối thiểu về như cũ")
+
+  // Font tới sau: đưa một font rộng hơn vào dưới tên Inter.
+  await page.evaluate(async () => {
+    const file = [...document.styleSheets]
+      .flatMap((sheet) =>
+        [...sheet.cssRules].map((rule) => ({ rule, base: sheet.href }))
+      )
+      .flatMap(({ rule, base }) =>
+        rule instanceof CSSFontFaceRule &&
+        rule.style.getPropertyValue("font-family") === '"Geist Mono"' &&
+        rule.style.getPropertyValue("unicode-range").startsWith("U+0-FF")
+          ? new URL(
+              rule.style.getPropertyValue("src").match(/url\("(.+?)"\)/)![1]!,
+              base!
+            ).href
+          : []
+      )[0]!
+    const wide = new FontFace("Inter", `url("${file}")`, {
+      weight: "100 900",
+    })
+    document.fonts.add(wide)
+    await wide.load()
+  })
+  await record("font tới sau")
   return seen
 }
 
@@ -117,6 +142,7 @@ test("ô nhiều dòng cao như nhau ở trình duyệt có và chưa có field-
   expect(narrow["Empty note"]).toBeGreaterThan(start["Empty note"]!)
   expect(now["chiều cao tối thiểu tăng"]!["Reply"]).toBe(300)
   expect(now["chiều cao tối thiểu về như cũ"]).toEqual(narrow)
+  expect(now["font tới sau"]!["Heading"]).toBeGreaterThan(narrow["Heading"]!)
 })
 
 test("rows là số dòng tối thiểu, không thấp hơn mức của size", async ({
