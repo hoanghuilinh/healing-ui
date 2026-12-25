@@ -41,10 +41,39 @@ type Box = {
   moving: boolean
 }
 
+/**
+ * React gắn từng phần của trang vào lúc khác nhau, phần nằm trong Suspense gắn sau cùng, có khi sau cả "networkidle". Phần chưa
+ * gắn vẫn là HTML của máy chủ: đo lúc đó thì hai lần luôn giống nhau. Chờ mọi phần được gắn rồi thêm một nhịp cho effect chạy.
+ */
+async function hydrated(page: Page) {
+  await page.waitForFunction(() => {
+    const parts = document.querySelectorAll(
+      "section[aria-labelledby=examples] [data-slot]"
+    )
+    return (
+      parts.length > 0 &&
+      [...parts].every((el) =>
+        Object.keys(el).some((key) => key.startsWith("__reactFiber"))
+      )
+    )
+  })
+  await page.evaluate(
+    () =>
+      new Promise((done) =>
+        requestAnimationFrame(() =>
+          requestAnimationFrame(() => setTimeout(done, 100))
+        )
+      )
+  )
+}
+
 async function boxes(page: Page, path: string, scripts: boolean) {
   if (!scripts) await page.route(/\/_next\/static\/.*\.js/, (r) => r.abort())
   await page.goto(path, { waitUntil: "load" })
-  if (scripts) await page.waitForLoadState("networkidle")
+  if (scripts) {
+    await page.waitForLoadState("networkidle")
+    await hydrated(page)
+  }
   // React ghép các phần gửi sau vào trang bằng script nằm ngay trong HTML: chờ ghép xong mới đo.
   await page.waitForFunction(
     () => !document.querySelector("template[id^='B:']")

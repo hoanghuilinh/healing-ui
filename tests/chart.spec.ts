@@ -622,7 +622,8 @@ test("biểu đồ có trục: chú thích ở điểm cuối lật sang trái �
   for (const kind of ["sentence", "word"]) {
     const root = page.locator(`[data-case="${kind}/area-chart"]`)
     const chip = root.locator("[data-slot=chart-annotation] span")
-    await expect(chip).toBeVisible()
+    // Trang thử có hàng trăm component, biểu đồ vẽ sau cùng: máy bận thì tới muộn.
+    await expect(chip).toBeVisible({ timeout: 15_000 })
     const at = await chip.evaluate((el) => {
       const c = el.getBoundingClientRect()
       const plot = el

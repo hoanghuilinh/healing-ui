@@ -81,7 +81,7 @@ function SegmentedControl({ className, size = "xs", type = "default", ...props }
           className={cn(
             // Lưới 1fr: mọi mục rộng bằng mục dài nhất, chữ dài không lấn vào padding (flex-1 chia đều theo tổng nên lấn).
             // minmax(0, 1fr) và max-w-full: khung hẹp thì các mục cùng hẹp lại, chữ có dấu ba chấm.
-            "inline-grid w-fit max-w-full auto-cols-[minmax(0,1fr)] grid-flow-col items-center gap-xxs rounded-(--segmented-control-radius) border p-xxs",
+            "inline-grid w-fit max-w-full auto-cols-[1fr] grid-flow-col items-center gap-xxs rounded-(--segmented-control-radius) border p-xxs",
             "has-data-icon-only:auto-cols-auto has-data-icon-only:justify-start",
             TRACK[type],
             className

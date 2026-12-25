@@ -507,4 +507,5 @@ Kinh nghiệm rút ra khi làm Healing UI (Figma sang code), để phiên sau kh
 - **Một luật cho cả trang (`overflow-wrap`) biến lỗi 1 px không ai thấy thành từ bị bẻ đôi.** Thêm luật kiểu này thì tắt bật nó trên mọi trang rồi so số dòng của từng đoạn chữ.
 - **Xem từng ảnh so thay đổi, kể cả khi đoán trước là đúng ý.** "100 / %" nằm trong 40 ảnh "chỉ khác nét chữ", không test nào báo.
 - **"Không còn animation nào chạy" chưa phải là đã đứng yên.** Ngăn kéo có một nhịp trước khi bắt đầu trượt (`data-starting-style`): máy CI chậm đo đúng nhịp đó. `settled()` nay chờ hết nhịp này và đòi hai lần đo liền nhau giống nhau.
+- **"networkidle" không có nghĩa là React đã gắn xong.** Phần nằm trong `Suspense` gắn sau cùng. Test so "trước và sau khi JavaScript chạy" đo lúc đó thì so HTML của máy chủ với chính nó, luôn xanh. Chờ tới khi mọi phần có `__reactFiber` rồi mới đo.
 - **Đếm chỗ phá thử từ dữ liệu, không cộng dồn các đợt.** Cộng dồn ra 164, đếm lại chỉ có 152 chỗ khác nhau.
