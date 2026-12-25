@@ -117,3 +117,26 @@ test("questionnaire: đáp án cao tối thiểu 44, dữ liệu đi cùng form"
   expect(heights).toHaveLength(3)
   for (const h of heights) expect(h).toBeGreaterThanOrEqual(44)
 })
+
+test("questionnaire: câu hỏi tải về sau thì chưa có nút nào, tải xong đứng ở câu đầu mà không giành focus", async ({
+  page,
+}) => {
+  await page.goto("/review/questionnaire")
+  await page.waitForLoadState("networkidle")
+  const form = page.getByRole("form", { name: "Khảo sát" })
+  await expect(form).toBeAttached()
+  await expect(form.getByRole("button")).toHaveCount(0)
+  await expect(form).toHaveText("")
+
+  const load = page.getByRole("button", { name: "Tải câu hỏi" })
+  await load.click()
+  await expect(form.getByText("Question 1 of 2")).toBeVisible()
+  await expect(load).toBeFocused()
+
+  await form.getByRole("radio", { name: "Học", exact: true }).click()
+  await form.getByRole("button", { name: "Next" }).click()
+  await form.getByRole("button", { name: "Skip" }).click()
+  await expect(page.getByTestId("sent")).toHaveText(
+    '{"goal":["Học"],"team":[]}'
+  )
+})

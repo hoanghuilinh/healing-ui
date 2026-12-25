@@ -196,9 +196,10 @@ function ResizablePanelGroup({
     if (JSON.stringify(next) === JSON.stringify(was)) return
     live.current = next
     moved.current = true
-    setChanged((all) => ({ ...all, ...Object.fromEntries(from.panels.map(({ id }, i) => [id, next[i]])) }))
+    setChanged((all) => ({ ...all, ...Object.fromEntries(from.panels.map(({ id }, i) => [id, next[i]!])) }))
     from.panels.forEach(({ id }, i) => {
-      if (next[i].collapsed !== was[i]?.collapsed) specs[id]?.tell?.(next[i].collapsed)
+      const { collapsed } = next[i]!
+      if (collapsed !== was[i]?.collapsed) specs[id]?.tell?.(collapsed)
     })
   }
 
@@ -463,7 +464,7 @@ function ResizableHandle({
     if (!now.moved && Math.abs(distance) < SLOP) return
     if (!now.moved) hold(handleId)
     now.moved = true
-    change(now.at, dragged(now.at, index, now.at.px[index] + distance))
+    change(now.at, dragged(now.at, index, now.at.px[index]! + distance))
   }
 
   function openMenu(point?: { x: number; y: number }, keyboard = false) {
@@ -501,14 +502,14 @@ function ResizableHandle({
     else if (e.key === "End") change(from, pushed(from, index, "high"))
     else if (e.key === "Enter") {
       // Đang có vùng thu gọn thì mở nó ra, không thì thu gọn vùng trước, rồi tới vùng sau.
-      const folds = [index, index + 1].filter((k) => at.panels[k].foldable)
-      const k = folds.find((i) => at.nows[i].collapsed) ?? folds[0]
+      const folds = [index, index + 1].filter((k) => at.panels[k]!.foldable)
+      const k = folds.find((i) => at.nows[i]!.collapsed) ?? folds[0]
       if (k !== undefined) change(from, toggled(from, k))
       else {
         // Không vùng nào thu gọn được: về nhỏ nhất, bấm lần nữa thì trở lại.
         const smallest = pushed(from, index, "low")
         if (smallest !== from.nows) {
-          restore.current = from.px[index] / from.free
+          restore.current = from.px[index]! / from.free
           change(from, smallest)
         } else if (restore.current !== null) change(from, setTo(from, index, restore.current * from.free))
       }
@@ -518,7 +519,7 @@ function ResizableHandle({
   }
 
   const [low, high] = ready ? reach(at, index) : [0, 0]
-  const percent = (px: number) => (ready ? Math.round(percentOf(px, at.free)) : undefined)
+  const percent = (px = 0) => (ready ? Math.round(percentOf(px, at.free)) : undefined)
   const dragging = held === handleId
 
   return (
@@ -536,7 +537,7 @@ function ResizableHandle({
         aria-valuenow={percent(at.px[index])}
         aria-valuemin={percent(low)}
         aria-valuemax={percent(high)}
-        aria-controls={ready ? at.panels[index].id : undefined}
+        aria-controls={ready ? at.panels[index]!.id : undefined}
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
         // Tới sau cả lúc thả tay lẫn lúc trình duyệt ngắt giữa chừng.
@@ -662,8 +663,8 @@ function HandleMenu({
     </MenuItem>
   )
   const fold = (k: number, side: Side) => {
-    if (!at.panels[k].foldable) return null
-    const { collapsed } = at.nows[k]
+    if (!at.panels[k]!.foldable) return null
+    const { collapsed } = at.nows[k]!
     const Icon = SIDE_ICON[side][collapsed ? 1 : 0]
     return (
       <MenuItem disabled={toggled(at, k) === at.nows} onClick={() => run((from) => toggled(from, k))}>

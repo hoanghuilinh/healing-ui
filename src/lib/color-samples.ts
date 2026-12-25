@@ -60,7 +60,7 @@ export const TEXT_COLORS = [
 /** Bộ màu chủ đạo và bộ tông xám (Figma type=brand-swatches, gray-swatches). */
 export const BRAND_COLORS = PALETTE.map(({ name, colors }) => ({
   name,
-  color: colors[6],
+  color: colors[6]!,
 }))
 export const GRAY_COLORS = [
   { color: "#45556C", name: "Slate" },

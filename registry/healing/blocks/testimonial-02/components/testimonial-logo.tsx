@@ -25,7 +25,7 @@ type TestimonialLogoProps = Omit<
 
 export function TestimonialLogo({
   theme = "default",
-  logo = COMPANY_LOGOS[0],
+  logo = COMPANY_LOGOS[0]!,
   quote = "We’ve been using Healing UI to kick start every new project and can’t imagine working without it.",
   name = "Amélie Laurent",
   role = "Product Manager, Wildcrafted",

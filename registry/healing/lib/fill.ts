@@ -80,7 +80,7 @@ export function stopsToCss(
 ) {
   const sorted = sortStops(stops)
   // Gradient CSS cần ít nhất hai điểm: chỉ có một thì lặp lại để vẫn ra màu đó.
-  const all = sorted.length === 1 ? [sorted[0], sorted[0]] : sorted
+  const all = sorted.length === 1 ? [...sorted, ...sorted] : sorted
   return all.map((s) => `${s.color} ${place(s.position / 100)}`).join(", ")
 }
 
@@ -107,19 +107,20 @@ export function gradientColorAt(
   const sorted = sortStops(stops)
   const next = sorted.findIndex((s) => s.position >= position)
   if (next <= 0) return sorted.at(next)?.color ?? BLACK
-  const [a, b] = [sorted[next - 1], sorted[next]]
+  const [a, b] = [sorted[next - 1]!, sorted[next]!]
   const t = (position - a.position) / (b.position - a.position)
-  const [from, to] = [a, b].map((s) => {
+  const parse = (s: GradientStop) => {
     const hsva = hexToHsva(s.color)
     return { rgb: hsvaToRgb(hsva), alpha: hsva.a }
-  })
+  }
+  const [from, to] = [parse(a), parse(b)]
   const alpha = from.alpha + (to.alpha - from.alpha) * t
   const part = (n: number) =>
     Math.round(clamp(n, 0, 255))
       .toString(16)
       .padStart(2, "0")
   const rgb = from.rgb.map((c, i) => {
-    const mixed = c * from.alpha * (1 - t) + to.rgb[i] * to.alpha * t
+    const mixed = c * from.alpha * (1 - t) + to.rgb[i]! * to.alpha * t
     return part(alpha ? mixed / alpha : c)
   })
   return normalizeHex(`${rgb.join("")}${part(alpha * 255)}`) ?? BLACK
@@ -127,12 +128,12 @@ export function gradientColorAt(
 
 /** Giữa khoảng trống rộng nhất: chỗ đặt điểm mới khi bấm Add. */
 export function widestGap(stops: readonly GradientStop[]): number {
-  const at = [0, ...sortStops(stops).map((s) => s.position), 100]
   let best = { size: -1, middle: 50 }
-  for (let i = 1; i < at.length; i++) {
-    const size = at[i] - at[i - 1]
-    if (size > best.size)
-      best = { size, middle: Math.round((at[i] + at[i - 1]) / 2) }
+  let from = 0
+  for (const to of [...sortStops(stops).map((s) => s.position), 100]) {
+    const size = to - from
+    if (size > best.size) best = { size, middle: Math.round((from + to) / 2) }
+    from = to
   }
   return best.middle
 }

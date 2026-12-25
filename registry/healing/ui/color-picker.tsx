@@ -765,7 +765,7 @@ function PaletteGrid({
       {PALETTE_STEPS.map((step, y) => (
         <div key={step} role="row" className="flex">
           {PALETTE.map((hue, x) => {
-            const color = hue.colors[y]
+            const color = hue.colors[y]!
             const selected = color === value
             const last = {
               x: x === PALETTE.length - 1,
@@ -913,9 +913,10 @@ function ColorPicker({
       Home: 0,
       End: max,
     }
-    if (!(event.key in map)) return
+    const next = map[event.key]
+    if (next === undefined) return
     event.preventDefault()
-    set(clamp(map[event.key], 0, max))
+    set(clamp(next, 0, max))
   }
 
   const area = (
@@ -938,9 +939,10 @@ function ColorPicker({
           ArrowUp: { v: clamp(hsva.v + big) },
           ArrowDown: { v: clamp(hsva.v - big) },
         }
-        if (!(e.key in keys)) return
+        const next = keys[e.key]
+        if (!next) return
         e.preventDefault()
-        update(keys[e.key])
+        update(next)
       }}
       className={cn(
         "relative aspect-square w-full cursor-crosshair touch-none rounded-lg forced-color-adjust-none",
@@ -1241,9 +1243,9 @@ function ColorPicker({
                     (n, i, all) => (
                       <ColorNumberInput
                         key={`${format}-${i}`}
-                        label={labels.channels[format][i]}
+                        label={labels.channels[format][i]!}
                         value={n}
-                        max={CHANNEL_MAX[format][i]}
+                        max={CHANNEL_MAX[format][i]!}
                         onCommit={(next) => {
                           const values = [...all] as [number, number, number]
                           values[i] = next

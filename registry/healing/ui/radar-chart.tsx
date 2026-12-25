@@ -173,7 +173,7 @@ function RadarChart({
                 })}
               </g>
             )}
-            {keys.toReversed().map((key) => (
+            {[...keys].reverse().map((key) => (
               <polygon
                 key={key}
                 points={polygon((i) => share(data[i] ?? {}, key))}
@@ -223,7 +223,7 @@ function RadarChart({
                 >
                   {String(row[index] ?? "")}
                 </span>
-                {keys.toReversed().map((key) => (
+                {[...keys].reverse().map((key) => (
                   <span
                     key={key}
                     data-with={i}

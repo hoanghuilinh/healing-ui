@@ -143,7 +143,7 @@ function Carousel({
     const stops: number[] = []
     for (const el of items) {
       const left = Math.min(Math.max(offset(el) - first, 0), max)
-      if (!stops.length || left - stops[stops.length - 1] > 1) stops.push(left)
+      if (!stops.length || left - stops.at(-1)! > 1) stops.push(left)
     }
     return stops
   }, [vertical])
@@ -159,7 +159,7 @@ function Carousel({
     const x = vertical ? vp.scrollTop : vp.scrollLeft
     let selected = 0
     stops.forEach((s, i) => {
-      if (Math.abs(s - x) < Math.abs(stops[selected] - x)) selected = i
+      if (Math.abs(s - x) < Math.abs(stops[selected]! - x)) selected = i
     })
     const max = vertical ? vp.scrollHeight - vp.clientHeight : vp.scrollWidth - vp.clientWidth
     setState((prev) => {
@@ -179,7 +179,7 @@ function Carousel({
   React.useLayoutEffect(() => {
     const vp = viewportRef.current
     const stops = startIndex > 0 ? getStops() : []
-    if (vp && stops.length) vp[vertical ? "scrollTop" : "scrollLeft"] = stops[Math.min(startIndex, stops.length - 1)]
+    if (vp && stops.length) vp[vertical ? "scrollTop" : "scrollLeft"] = stops[Math.min(startIndex, stops.length - 1)]!
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 

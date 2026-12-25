@@ -6,14 +6,20 @@ import { PackageCommand } from "@/components/PackageCommand"
 import type { Block } from "@/lib/blocks"
 import heights from "@/lib/generated/block-heights.json"
 
+const FOLDER = "registry/healing/blocks"
+
 // Đọc mã các file của block lúc build (trang tĩnh) rồi đưa cho BlockViewer. Đường dẫn import giữ như registry
 // (@/registry/healing/...); shadcn CLI đổi theo components.json của dự án khi cài.
 export function BlockDisplay({ block }: { block: Block }) {
-  // Hiện đường dẫn trong block (page.tsx, components/…), kể cả file dùng chung từ block khác.
-  const files = block.files.map((path) => ({
-    path: path.replace(/^registry\/healing\/blocks\/[^/]+\//, ""),
-    code: readFileSync(join(process.cwd(), path), "utf8"),
-  }))
+  const files = block.files.map((file) => {
+    const path = file.slice(FOLDER.length + 1)
+    return {
+      // Hiện đường dẫn trong block (page.tsx, components/…), kể cả file dùng chung từ block khác.
+      path: path.replace(/^[^/]+\//, ""),
+      // Ghi rõ thư mục: đường dẫn ghép hoàn toàn từ biến làm Next gói cả repo vào máy chủ.
+      code: readFileSync(join(process.cwd(), FOLDER, path), "utf8"),
+    }
+  })
   return (
     <BlockViewer
       block={block}

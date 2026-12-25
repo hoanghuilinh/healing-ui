@@ -235,7 +235,7 @@ function DesktopTable({ plans, groups, billing }: { plans: Plan[]; groups: Featu
               </th>
               {plans.map((plan, pi) => (
                 <td key={plan.id} className="h-16 px-4xl text-center">
-                  <Cell value={f.values[pi]} />
+                  <Cell value={f.values[pi] ?? false} />
                 </td>
               ))}
             </tr>
@@ -290,7 +290,7 @@ function MobilePlans({ plans, groups, billing }: { plans: Plan[]; groups: Featur
                       <FeatureName feature={f} />
                     </th>
                     <td className="h-14 pe-2xl text-end tablet:pe-3xl">
-                      <Cell value={f.values[pi]} />
+                      <Cell value={f.values[pi] ?? false} />
                     </td>
                   </tr>
                 ))}

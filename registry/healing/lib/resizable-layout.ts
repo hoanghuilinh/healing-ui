@@ -97,9 +97,9 @@ export function sumUp(
   panels: readonly PanelSpec[],
   nows: readonly PanelNow[]
 ): PanelSum {
-  const open = panels.filter((_, i) => !nows[i].collapsed)
+  const open = panels.filter((_, i) => !nows[i]!.collapsed)
   const closed = add(
-    panels.filter((_, i) => nows[i].collapsed).map((panel) => panel.closed)
+    panels.filter((_, i) => nows[i]!.collapsed).map((panel) => panel.closed)
   )
   const sizes = nows.filter((now) => !now.collapsed).map((now) => now.size)
   const auto = sizes.filter((size) => size === undefined).length
@@ -188,7 +188,7 @@ export function declaredPx(
   free: number
 ) {
   const sum = sumUp(panels, nows)
-  const flex = panels.map((panel, i) => flexOf(panel, nows[i], sum))
+  const flex = panels.map((panel, i) => flexOf(panel, nows[i]!, sum))
   const rest = free - total(flex.map(([, basis]) => toPx(basis, free)))
   const grows = total(flex.map(([grow]) => grow)) || 1
   return flex.map(
@@ -207,7 +207,7 @@ export type Geometry = {
 
 function limits({ panels, nows, free }: Geometry, k: number) {
   const sum = sumUp(panels, nows)
-  const { min, max, closed } = panels[k]
+  const { min, max, closed } = panels[k]!
   return {
     min: isPx(min)
       ? clamp(partToPx(minPart(min, sum), free), 0, amount(min))
@@ -232,9 +232,9 @@ const withPair = (
 
 /** Vùng đang thu gọn mà tay nắm không mở được: hai vùng cạnh nó đứng yên. */
 const stuck = (at: Geometry, i: number) =>
-  [i, i + 1].some((k) => at.nows[k].collapsed && !at.panels[k].foldable)
+  [i, i + 1].some((k) => at.nows[k]!.collapsed && !at.panels[k]!.foldable)
 
-const pairOf = (at: Geometry, i: number) => at.px[i] + at.px[i + 1]
+const pairOf = (at: Geometry, i: number) => at.px[i]! + at.px[i + 1]!
 
 /** Tay nắm i đi được từ đâu tới đâu, tính bằng cỡ của vùng trước nó, khi cả hai vùng đang mở. */
 function travel(at: Geometry, i: number): [low: number, high: number] {
@@ -247,10 +247,10 @@ function travel(at: Geometry, i: number): [low: number, high: number] {
 
 /** Như travel, kể cả lúc thu gọn: aria-valuemin và aria-valuemax. */
 export function reach(at: Geometry, i: number): [low: number, high: number] {
-  if (stuck(at, i)) return [at.px[i], at.px[i]]
+  if (stuck(at, i)) return [at.px[i]!, at.px[i]!]
   const [low, high] = travel(at, i)
   const both = pairOf(at, i)
-  const [a, b] = [at.panels[i], at.panels[i + 1]]
+  const [a, b] = [at.panels[i]!, at.panels[i + 1]!]
   return [
     a.foldable ? Math.min(low, toPx(a.closed, at.free)) : low,
     b.foldable ? Math.max(high, both - toPx(b.closed, at.free)) : high,
@@ -265,16 +265,17 @@ function placed(at: Geometry, i: number, a: number): readonly PanelNow[] {
   // Hai vùng không đủ chỗ cho cả hai (mở ra lúc vùng kia đang hẹp): chỉ mở, CSS chia lại cả nhóm.
   if (both - low < limits(open, i + 1).min - 0.5) return open.nows
   const px = [...at.px]
-  px[i] = clamp(a, low, high)
-  const same = [i, i + 1].every((k) => !at.nows[k].collapsed)
-  if (same && Math.abs(px[i] - at.px[i]) < 0.5) return at.nows
-  if ([i, i + 1].some((k) => isPx(at.nows[k].size))) px[i] = Math.round(px[i])
-  px[i + 1] = both - px[i]
+  let first = clamp(a, low, high)
+  const same = [i, i + 1].every((k) => !at.nows[k]!.collapsed)
+  if (same && Math.abs(first - at.px[i]!) < 0.5) return at.nows
+  if ([i, i + 1].some((k) => isPx(at.nows[k]!.size))) first = Math.round(first)
+  px[i] = first
+  px[i + 1] = both - first
   return open.nows.map((now, k) => {
     if (now.collapsed) return now
     const size: ResizableSize = isPx(now.size)
-      ? `${Math.round(px[k])}px`
-      : round((px[k] / at.free) * 100)
+      ? `${Math.round(px[k]!)}px`
+      : round((px[k]! / at.free) * 100)
     return { ...now, size }
   })
 }
@@ -285,7 +286,7 @@ export function dragged(at: Geometry, i: number, a: number) {
   const open = withPair(at, i, false, false)
   const folds = (k: number, px: number) => {
     const { min, closed } = limits(open, k)
-    return at.panels[k].foldable && px < (min + closed) / 2
+    return at.panels[k]!.foldable && px < (min + closed) / 2
   }
   const [foldA, foldB] = [folds(i, a), folds(i + 1, pairOf(at, i) - a)]
   if (foldA || foldB) return withPair(at, i, foldA, foldB && !foldA).nows
@@ -296,17 +297,17 @@ export function dragged(at: Geometry, i: number, a: number) {
 export function nudged(at: Geometry, i: number, by: number) {
   if (stuck(at, i)) return at.nows
   const [wide, narrow] = by > 0 ? [i, i + 1] : [i + 1, i]
-  if (at.nows[wide].collapsed) return placed(at, i, by > 0 ? 0 : Infinity)
-  if (at.nows[narrow].collapsed) return at.nows
-  const smallest = at.px[narrow] < limits(at, narrow).min + 0.5
-  if (smallest && at.panels[narrow].foldable)
+  if (at.nows[wide]!.collapsed) return placed(at, i, by > 0 ? 0 : Infinity)
+  if (at.nows[narrow]!.collapsed) return at.nows
+  const smallest = at.px[narrow]! < limits(at, narrow).min + 0.5
+  if (smallest && at.panels[narrow]!.foldable)
     return withPair(at, i, narrow === i, narrow !== i).nows
-  return placed(at, i, at.px[i] + by)
+  return placed(at, i, at.px[i]! + by)
 }
 
 /** Home, End: vùng trước nhỏ nhất, lớn nhất. Không thu gọn, cũng không mở vùng đang thu gọn ở phía đó. */
 export function pushed(at: Geometry, i: number, to: "low" | "high") {
-  if (stuck(at, i) || at.nows[to === "low" ? i : i + 1].collapsed)
+  if (stuck(at, i) || at.nows[to === "low" ? i : i + 1]!.collapsed)
     return at.nows
   return placed(at, i, to === "low" ? 0 : Infinity)
 }
@@ -317,11 +318,11 @@ export const setTo = (at: Geometry, i: number, a: number) =>
 
 /** Đóng hoặc mở vùng k; vùng khác chia nhau chỗ của nó, mở lại là đúng cỡ cũ. Vùng đang mở cuối cùng thì không đóng. */
 export function toggled(at: Geometry, k: number): readonly PanelNow[] {
-  const { size, collapsed } = at.nows[k]
+  const { size, collapsed } = at.nows[k]!
   if (!collapsed && at.nows.every((now, i) => i === k || now.collapsed))
     return at.nows
   // Vùng không đặt cỡ: nhớ cỡ đang thấy để còn mở lại đúng thế.
-  const kept = size ?? round((at.px[k] / at.free) * 100)
+  const kept = size ?? round((at.px[k]! / at.free) * 100)
   return at.nows.map((now, i) =>
     i === k ? { size: kept, collapsed: !collapsed } : now
   )
@@ -334,8 +335,8 @@ export function atHome(at: Geometry, i: number) {
   // Không về đúng được cả hai thì ưu tiên vùng đặt px, rồi vùng đặt phần trăm.
   const rank = ({ size }: PanelSpec) =>
     size === undefined ? 0 : isPx(size) ? 2 : 1
-  const first = rank(at.panels[i]) >= rank(at.panels[i + 1])
-  return setTo(at, i, first ? home[i] : pairOf(at, i) - home[i + 1])
+  const first = rank(at.panels[i]!) >= rank(at.panels[i + 1]!)
+  return setTo(at, i, first ? home[i]! : pairOf(at, i) - home[i + 1]!)
 }
 
 const SIZE = /^\d+(\.\d+)?(px|%)$/

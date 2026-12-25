@@ -214,7 +214,7 @@ function VideoSeek({
         // Địa chỉ ảnh trong tệp tính theo chỗ đặt tệp, không theo trang.
         list: Array.from(track.track.cues ?? [], (cue) => ({
           start: cue.startTime,
-          address: new URL((cue as VTTCue).text.split("\n")[0].trim(), track.src).href,
+          address: new URL((cue as VTTCue).text.split("\n")[0]!.trim(), track.src).href,
         })),
       })
     if (track.track.cues?.length) read()
@@ -503,7 +503,7 @@ function VideoPlayer({
   }
   function cycleSpeed() {
     const v = videoRef.current
-    if (v) v.playbackRate = SPEEDS[(SPEEDS.indexOf(speed as (typeof SPEEDS)[number]) + 1) % SPEEDS.length]
+    if (v) v.playbackRate = SPEEDS[(SPEEDS.indexOf(speed as (typeof SPEEDS)[number]) + 1) % SPEEDS.length]!
   }
   function seek(seconds: number) {
     const v = videoRef.current

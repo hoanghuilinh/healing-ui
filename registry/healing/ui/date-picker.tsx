@@ -292,7 +292,7 @@ function MonthScroll({ at, fromYear, toYear, ...props }: MonthScrollProps) {
     const [a, b] = body.current!.querySelectorAll<HTMLElement>(
       "[data-slot=calendar-month]"
     )
-    setStep(b.offsetTop - a.offsetTop)
+    setStep(b!.offsetTop - a!.offsetTop)
     const index = (at.getFullYear() - fromYear) * 12 + at.getMonth()
     body.current!.scrollTop = index * step
   }, [at, fromYear, step])

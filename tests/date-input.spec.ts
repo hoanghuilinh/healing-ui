@@ -53,7 +53,7 @@ test("date input: gõ số tự chèn /, báo giá trị, lỗi định dạng",
   // Ngày sau hôm nay (30/10/2026): Field báo lỗi.
   await input.fill("12/01/2026")
   await expect(
-    page.getByText("Date of birth can't be in the future.")
+    page.getByText("Date of birth can't be in the future.", { exact: true })
   ).toBeVisible()
 })
 

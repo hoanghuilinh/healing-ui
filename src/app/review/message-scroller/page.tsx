@@ -74,7 +74,7 @@ function Jump({ label }: { label?: string }) {
 /** Nút về cuối đếm số tin còn nằm dưới màn: cuộn tới đâu số đổi tới đó, còn một tin thì bỏ chữ. */
 function Count({ ids }: { ids: readonly string[] }) {
   const { visibleMessageIds } = useMessageScrollerVisibility()
-  const seen = ids.findLastIndex((id) => visibleMessageIds.includes(id))
+  const seen = Math.max(...visibleMessageIds.map((id) => ids.indexOf(id)), -1)
   const below = ids.length - 1 - seen
   return (
     <MessageScrollerButton>

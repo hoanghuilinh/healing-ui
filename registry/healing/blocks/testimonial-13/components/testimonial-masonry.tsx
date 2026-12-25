@@ -32,7 +32,7 @@ const REVIEWS: Review[] = [
     name: "Nikolas Gibbons",
     role: "Product Designer, Powersurge",
     initials: "NG",
-    logo: L[0],
+    logo: L[0]!,
   },
   {
     quote:
@@ -40,7 +40,7 @@ const REVIEWS: Review[] = [
     name: "Marco Kelly",
     role: "UI Designer, Railspeed",
     initials: "MK",
-    logo: L[1],
+    logo: L[1]!,
   },
   {
     quote:
@@ -48,7 +48,7 @@ const REVIEWS: Review[] = [
     name: "Zaid Schwartz",
     role: "Founder, Wildcrafted",
     initials: "ZS",
-    logo: L[2],
+    logo: L[2]!,
   },
   {
     quote:
@@ -56,7 +56,7 @@ const REVIEWS: Review[] = [
     name: "Ammar Foley",
     role: "UX Designer, Goodwell",
     initials: "AF",
-    logo: L[3],
+    logo: L[3]!,
   },
   {
     quote:
@@ -64,7 +64,7 @@ const REVIEWS: Review[] = [
     name: "Florence Shaw",
     role: "Web Designer, Quixotic",
     initials: "FS",
-    logo: L[4],
+    logo: L[4]!,
   },
   {
     quote:
@@ -72,7 +72,7 @@ const REVIEWS: Review[] = [
     name: "Owen Garcia",
     role: "CTO, Solaris Energy",
     initials: "OG",
-    logo: L[5],
+    logo: L[5]!,
   },
   {
     quote:
@@ -80,7 +80,7 @@ const REVIEWS: Review[] = [
     name: "Mathilde Lewis",
     role: "Project Lead, Stack3d Lab",
     initials: "ML",
-    logo: L[6],
+    logo: L[6]!,
   },
   {
     quote:
@@ -88,7 +88,7 @@ const REVIEWS: Review[] = [
     name: "Stefan Sears",
     role: "UI/UX Designer, Magnolia",
     initials: "SS",
-    logo: L[7],
+    logo: L[7]!,
   },
   {
     quote:
@@ -96,7 +96,7 @@ const REVIEWS: Review[] = [
     name: "Harriet Rojas",
     role: "Product Designer, Ikigai Labs",
     initials: "HR",
-    logo: L[8],
+    logo: L[8]!,
   },
 ]
 

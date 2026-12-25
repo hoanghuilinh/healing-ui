@@ -8,7 +8,8 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
   - Đã cài theo hướng dẫn cũ thì chạy lại lệnh này. Hướng dẫn cũ để sót theme của shadcn, nên bo góc, font và nền trang khác với website.
   - `@healing/tokens` nay tự đủ: nền trang, màu chữ, các biến thể `data-open:`, `data-checked:`… và `dark:` nằm trong token, không cần `shadcn/tailwind.css`.
   - Mục registry mới: `base`, `font-inter`, `font-geist-mono` (font cho khối mã; create-next-app có sẵn).
-  - Dự án bật `noUnusedLocals` (mẫu của Vite) build được ngay; trước đây 15 tệp báo lỗi import thừa.
+  - Mã cài về biên dịch được ở dự án bật TypeScript chặt như mẫu của Vite, create-t3-app, React Router (`noUnusedLocals`, `noUncheckedIndexedAccess`, thư viện ES2022). Trước đây các dự án này báo lỗi ở 15 đến khoảng 100 tệp.
+- **Questionnaire**: `items` còn trống (câu hỏi đang tải) thì chưa hiện nút và số câu; trước đây cả trang báo lỗi.
 - **Sidebar**: thu gọn, mở rộng bằng Ctrl+B (⌘ B) thì focus đứng yên ở mục đang chọn. Trước đây focus rơi về đầu trang.
 - **Docs**:
   - Nút "Xem mã" ở mỗi ví dụ. Đoạn mã nào cũng đủ import, chép vào là chạy.

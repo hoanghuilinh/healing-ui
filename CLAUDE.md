@@ -102,7 +102,7 @@ FIGMA_FEEDBACK.md
 ```bash
 pnpm dev               # docs site
 pnpm lint
-pnpm typecheck         # next typegen && tsc --noEmit
+pnpm typecheck         # cả repo, rồi mã trong registry với cấu hình chặt của registry/tsconfig.json (Vite, create-t3-app, React Router)
 pnpm build
 pnpm tokens:build      # tokens/*.json -> registry/healing/tokens/tokens.css
 pnpm tokens:import     # file xuất từ Figma (scripts/figma/README.md) -> tokens/*.json

@@ -103,7 +103,7 @@ export function MessageMediaGrid({ items, onOpen }: MessageMediaGridProps) {
               "relative min-h-0 min-w-0 cursor-pointer overflow-hidden forced-edge outline-none",
               // Bong bóng cắt góc nên vòng focus vẽ bên trong ô; vòng hai màu (brand rồi nền) để ảnh nào cũng thấy.
               "after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] focus-visible:after:shadow-[inset_0_0_0_4px_var(--color-bg-primary)] focus-visible:after:inset-ring-2 focus-visible:after:inset-ring-(--color-focus-ring) forced-colors:focus-visible:after:border-4",
-              CORNERS[shown.length][index],
+              CORNERS[shown.length]?.[index],
               more && "[&_svg]:hidden"
             )}
           >

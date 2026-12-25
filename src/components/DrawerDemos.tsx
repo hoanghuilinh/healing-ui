@@ -42,13 +42,14 @@ const STEPS = [
 export function DrawerStepsDemo() {
   const [step, setStep] = React.useState(0)
   const last = step === STEPS.length - 1
+  const [title, about] = STEPS[step]!
   return (
     <Drawer onOpenChange={(open) => open && setStep(0)}>
       <DrawerTrigger render={<Button hierarchy="secondary" />}>Tạo dự án</DrawerTrigger>
       <DrawerContent>
         <DrawerHeader onBack={step > 0 ? () => setStep(step - 1) : undefined} backLabel="Bước trước">
-          <DrawerTitle>{STEPS[step][0]}</DrawerTitle>
-          <DrawerDescription>{STEPS[step][1]}</DrawerDescription>
+          <DrawerTitle>{title}</DrawerTitle>
+          <DrawerDescription>{about}</DrawerDescription>
         </DrawerHeader>
         <DrawerBody className="text-secondary">Nội dung bước {step + 1}.</DrawerBody>
         <DrawerFooter layout="end">

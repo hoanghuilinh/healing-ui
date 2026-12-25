@@ -323,7 +323,7 @@ for (const path of [
     const found = await page.evaluate(() =>
       [
         ...document.querySelectorAll<HTMLElement>(
-          'section[aria-labelledby="on-media"] [data-slot]'
+          'section[aria-labelledby="on-media"] [data-slot]:not([data-example-code] *)'
         ),
       ]
         .filter((el) =>

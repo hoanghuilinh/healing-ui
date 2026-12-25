@@ -157,7 +157,7 @@ export function FilesTable() {
     rows,
     columns: COLUMNS,
     getId: (file) => file.id,
-    defaultSort: SORTS[0],
+    defaultSort: SORTS[0]!,
   })
   const { selected } = table
   const total = files.length - deletedIds.size
@@ -189,16 +189,16 @@ export function FilesTable() {
     }))
     setFiles([...added, ...files])
     setFilters(NO_FILTERS)
-    table.setSort(SORTS[0])
+    table.setSort(SORTS[0]!)
     toast.success(
-      `${added.length === 1 ? added[0].name : count(added.length)} uploaded`
+      `${added.length === 1 ? added[0]!.name : count(added.length)} uploaded`
     )
   }
 
   function deleteFiles(list: readonly FileItem[]) {
     remove(
       list.map(({ id }) => id),
-      `${list.length === 1 ? list[0].name : count(list.length)} deleted`
+      `${list.length === 1 ? list[0]!.name : count(list.length)} deleted`
     )
   }
 

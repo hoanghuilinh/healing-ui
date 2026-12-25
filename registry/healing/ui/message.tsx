@@ -420,7 +420,7 @@ function MessageAudio({
           <span
             key={i}
             className="w-px shrink-0 rounded-full bg-current"
-            style={{ height: `${WAVE[i % WAVE.length] * 100}%` }}
+            style={{ height: `${WAVE[i % WAVE.length]! * 100}%` }}
           />
         ))}
       </span>

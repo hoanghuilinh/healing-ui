@@ -224,7 +224,7 @@ export function BlogFeaturedGrid({
       </header>
       <section aria-label="Posts" className={cn("relative pb-8xl tablet:pb-10xl", brand && "-mt-8xl tablet:-mt-10xl")}>
         <div className="mx-auto flex max-w-[1280px] flex-col gap-7xl px-2xl tablet:gap-8xl tablet:px-3xl">
-          <BlogPostCard post={featured} featured />
+          {featured ? <BlogPostCard post={featured} featured /> : null}
           <ul className="grid grid-cols-1 gap-y-7xl tablet:grid-cols-2 tablet:gap-x-5xl desktop:grid-cols-3">
             {rest.map((p) => (
               <li key={p.href} className="flex">

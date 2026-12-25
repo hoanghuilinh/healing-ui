@@ -141,11 +141,13 @@ export default function FileUploadPage() {
 
           <Section level={3} id="file-type" title="Icon loại tệp" note="Figma iconType file-type: FileTypeIcon trong prop icon, nhãn và màu theo đuôi tệp.">
             <FileUploadList aria-label="Files by type" className="max-w-128">
-              {[
-                ["quarterly-report.pdf", "1.2 MB"],
-                ["budget-2026.xlsx", "340 KB"],
-                ["team-photo.jpg", "4.8 MB"],
-              ].map(([name, size]) => (
+              {(
+                [
+                  ["quarterly-report.pdf", "1.2 MB"],
+                  ["budget-2026.xlsx", "340 KB"],
+                  ["team-photo.jpg", "4.8 MB"],
+                ] as const
+              ).map(([name, size]) => (
                 <FileUploadItem
                   key={name}
                   name={name}

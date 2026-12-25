@@ -10,10 +10,10 @@ test("collapsible: mở đóng, aria, disabled", async ({ page }) => {
   await page.waitForLoadState("networkidle")
   const trigger = page.getByRole("button", { name: "Điều khoản thanh toán" })
   await expect(trigger).toHaveAttribute("aria-expanded", "false")
-  await expect(page.getByText("Hoá đơn gửi ngày 1")).toBeHidden()
+  await expect(page.getByText(/^Hoá đơn gửi ngày 1/)).toBeHidden()
   await trigger.click()
   await expect(trigger).toHaveAttribute("aria-expanded", "true")
-  await expect(page.getByText("Hoá đơn gửi ngày 1")).toBeVisible()
+  await expect(page.getByText(/^Hoá đơn gửi ngày 1/)).toBeVisible()
   await trigger.press("Enter")
   await expect(trigger).toHaveAttribute("aria-expanded", "false")
 

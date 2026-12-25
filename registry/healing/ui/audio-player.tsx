@@ -52,7 +52,7 @@ async function getAudioPeaks(src: string | Blob, count = 200) {
   const peaks = Array.from({ length: count }, (_, i) => {
     let max = 0
     for (let k = i * size; k < Math.min((i + 1) * size, samples.length); k++) {
-      const v = Math.abs(samples[k])
+      const v = Math.abs(samples[k]!)
       if (v > max) max = v
     }
     return max
@@ -235,7 +235,7 @@ function AudioPlayer({
   }
   const cycleSpeed = () => {
     const at = SPEEDS.indexOf(speed as (typeof SPEEDS)[number])
-    const next = SPEEDS[(at + 1) % SPEEDS.length]
+    const next = SPEEDS[(at + 1) % SPEEDS.length]!
     if (audioRef.current) {
       audioRef.current.playbackRate = next
       // Đổi src thì trình duyệt lấy lại defaultPlaybackRate: đặt cả hai để tốc độ đã chọn còn nguyên.

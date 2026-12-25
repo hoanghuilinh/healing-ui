@@ -295,8 +295,9 @@ function WheelPickerColumn({
           Home: -last,
           End: last,
         }
-        if (!(e.key in by)) return
-        step(by[e.key])
+        const move = by[e.key]
+        if (move === undefined) return
+        step(move)
         e.preventDefault()
       }}
       onPointerDown={(e) => {

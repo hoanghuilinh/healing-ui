@@ -30,7 +30,7 @@ const REVIEWS: Review[] = [
     name: "Sienna Hewitt",
     role: "Project Manager, Warpspeed",
     initials: "SH",
-    logo: COMPANY_LOGOS[0],
+    logo: COMPANY_LOGOS[0]!,
   },
   {
     quote:
@@ -38,7 +38,7 @@ const REVIEWS: Review[] = [
     name: "Caitlyn King",
     role: "COO, OdeaoLabs",
     initials: "CK",
-    logo: COMPANY_LOGOS[1],
+    logo: COMPANY_LOGOS[1]!,
   },
   {
     quote:
@@ -46,7 +46,7 @@ const REVIEWS: Review[] = [
     name: "Olly Schroeder",
     role: "Designer, Nietzsche",
     initials: "OS",
-    logo: COMPANY_LOGOS[2],
+    logo: COMPANY_LOGOS[2]!,
   },
   {
     quote:
@@ -54,7 +54,7 @@ const REVIEWS: Review[] = [
     name: "Riley O’Moore",
     role: "Design Engineer, QuartzAI",
     initials: "RO",
-    logo: COMPANY_LOGOS[3],
+    logo: COMPANY_LOGOS[3]!,
   },
 ]
 

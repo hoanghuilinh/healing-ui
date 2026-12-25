@@ -33,7 +33,7 @@ export function useFilterDraft(
     add() {
       const next = addRule(draft)
       setDraft(next)
-      setAddedId(next[next.length - 1].id)
+      setAddedId(next.at(-1)?.id)
     },
     change(rule: FilterRule) {
       setDraft(draft.map((r) => (r.id === rule.id ? rule : r)))

@@ -58,7 +58,7 @@ export function inkOn(hex: string): "black" | "white" {
   const [r, g, b] = hsvaToRgb(color).map((c) => {
     const x = (c * color.a) / 255 + 1 - color.a
     return x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4
-  })
+  }) as [number, number, number]
   return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.179 ? "black" : "white"
 }
 

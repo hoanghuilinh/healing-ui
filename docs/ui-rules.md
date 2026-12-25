@@ -94,7 +94,7 @@ Figma là chuẩn cho tên component, property, giá trị (AI Guide spec 6 mụ
 - Khung trang dùng chung hằng `CONTAINER` trong `src/lib/site.ts`.
 - Kiểm tra ở 375px: nhiều tab tràn ngang thì gộp bằng SegmentedControl; bảng dùng `StackedTable` (`PropsTable`, `ShadcnMap`, `LabelsTable` đã dùng sẵn), màn hẹp thì mỗi hàng xếp dọc. Không để bảng cuộn ngang: cột cuối nằm khuất mà không có dấu hiệu gì.
 - Cách cài viết ở một nơi: trang Installation, lệnh lấy từ `INIT_COMMAND` (`src/lib/install.ts`). Đổi cách cài thì tự làm theo trang đó trên một dự án mới trước, và `scripts/registry-smoke.ts` đi đúng các bước ấy.
-- Đoạn code mẫu (`usage`, `<CodeBlock code>`) chép vào dự án là chạy được. `pnpm docs:samples` biên dịch từng đoạn với component trong registry (CI chạy mỗi PR); `--write` định dạng lại theo Prettier. Cách viết (26/12/2026, Claude tự duyệt theo A13):
+- Đoạn code mẫu (`usage`, `<CodeBlock code>`) chép vào dự án là chạy được. `pnpm docs:samples` biên dịch từng đoạn với component trong registry (CI chạy mỗi PR); `--write` định dạng lại theo Prettier. Cấu hình TypeScript lấy từ `registry/tsconfig.json` như mã trong registry: lấy phần tử mảng theo chỉ số thì xử lý trường hợp không có. Cách viết (26/12/2026, Claude tự duyệt theo A13):
   - Đủ import: gói ngoài trước (`react`, `next`, `@healing-icons/react`), rồi tới `@/…`. Tên nào có trong đoạn cũng được import hoặc khai báo trong đoạn, kể cả dữ liệu mẫu.
   - Có state hay ref thì viết trọn component, mở đầu bằng `"use client"`. Việc của riêng ứng dụng (gửi, xoá) viết `console.log("…")`.
   - Nhiều tệp trong một đoạn: `// handbook.tsx` ở đầu mỗi tệp.

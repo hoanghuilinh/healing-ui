@@ -25,6 +25,7 @@ export type Period = {
 
 type PeriodChartCardProps = {
   title: string
+  /** Ít nhất một kỳ; thẻ mở ở kỳ đầu. */
   periods: readonly Period[]
   format: (value: number) => string
   /** Lọc không còn dữ liệu: thẻ báo không có kết quả, kèm nút bỏ lọc. */
@@ -51,15 +52,17 @@ export function PeriodChartCard({
   onClearFilters,
   children,
 }: PeriodChartCardProps) {
-  const [label, setLabel] = React.useState(periods[0].label)
+  const find = (name?: string) =>
+    periods.find((p) => p.label === name) ?? periods[0]!
+  const [label, setLabel] = React.useState(() => find().label)
   /** Câu đọc sau khi đổi kỳ. Đổi bộ lọc thì thanh lọc đã đọc kết quả, thẻ không đọc thêm. */
   const [spoken, setSpoken] = React.useState("")
-  const period = periods.find((p) => p.label === label) ?? periods[0]
+  const period = find(label)
   const now = total(period.rows)
   const change = period.previous > 0 ? now / period.previous - 1 : 0
 
   function pick(next: string) {
-    const chosen = periods.find((p) => p.label === next) ?? periods[0]
+    const chosen = find(next)
     setLabel(chosen.label)
     setSpoken(`${title}, ${chosen.label}: ${format(total(chosen.rows))}`)
   }

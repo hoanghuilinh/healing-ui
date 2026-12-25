@@ -516,7 +516,8 @@ Kinh nghiệm rút ra khi làm Healing UI (Figma sang code), để phiên sau kh
 - **Website phải dùng đúng những gì người cài nhận được.** Thứ gì component cần thì nằm trong token hoặc trong registry; `globals.css` của website chỉ nạp chúng.
 - **Viết lệnh nào vào docs thì chạy lệnh đó trước.** `add …/base.json` trông hợp lý nhưng dừng ở "Unknown registry"; `init` thì chạy ở cả ba loại dự án. Trả lời các câu nó hỏi, rồi xem từng tệp nó ghi.
 - **Đọc mã của công cụ trước khi đoán.** Thứ tự ghi tệp, cách thêm font, cách gộp `@layer base` của shadcn CLI đều nằm trong repo của họ.
-- **Dự án khác bật TypeScript chặt hơn mình.** Mẫu Vite dừng build vì `import * as React` thừa trong 15 tệp. Mã phát hành phải qua được bộ cờ chặt nhất người ta hay dùng.
+- **Dự án khác bật TypeScript chặt hơn mình.** Mẫu Vite dừng build vì `import * as React` thừa trong 15 tệp; create-t3-app báo 249 lỗi chỉ số mảng; React Router chỉ có thư viện ES2022 nên thiếu `toSorted`, `findLastIndex`. Đọc tsconfig thật của từng mẫu dự án rồi đặt cấu hình chặt nhất cho riêng thư mục registry (`registry/tsconfig.json`).
+- **Lỗi chỉ số mảng của TypeScript là câu hỏi "nếu danh sách trống thì sao".** Trả lời từng chỗ, đừng thêm `!` hàng loạt: Questionnaire với `items={[]}` làm hỏng cả trang, và đó là lúc câu hỏi còn đang tải.
 - **Đoạn mã trong docs là mã, phải biên dịch.** 166 đoạn thiếu import hoặc gọi sai prop, đọc bằng mắt nhiều lần vẫn sót.
 - **Lấy mã ví dụ từ chính ví dụ đang chạy.** Bản chép tay cạnh ví dụ sẽ lệch dần; sinh lúc build và dừng khi không lấy được thì không lệch.
 - **Câu "shadcn không có" có hạn dùng.** Attachment, Bubble, Message, Code block đã có ở shadcn từ tháng 6 và 10. Mỗi lần đối chiếu thì so danh sách export của họ bằng script, không nhớ.

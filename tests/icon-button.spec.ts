@@ -17,7 +17,7 @@ test("icon-button: khung vuông, icon 16 hoặc 20 px theo size", async ({
 }) => {
   await page.goto("/docs/components/icon-button")
   const btns = page.locator(
-    'section[aria-labelledby="size"] [data-slot="icon-button"]'
+    'section[aria-labelledby="size"] [data-slot="icon-button"]:not([data-example-code] *)'
   )
   await expect(btns).toHaveCount(6)
   const got = await btns.evaluateAll((els) =>

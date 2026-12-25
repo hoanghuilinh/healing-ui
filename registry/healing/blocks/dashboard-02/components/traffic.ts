@@ -49,7 +49,7 @@ const CHANNELS: Record<Channel, { label: string; color: string }> = {
 }
 
 /** Phần khách của từng thiết bị, nước, trình duyệt. */
-const SHARES: Record<string, Record<string, number>> = {
+const SHARES = {
   device: { Desktop: 0.51, Mobile: 0.43, Tablet: 0.06 },
   country: {
     Australia: 0.12,
@@ -59,7 +59,7 @@ const SHARES: Record<string, Record<string, number>> = {
     "United States": 0.41,
   },
   browser: { Chrome: 0.58, Edge: 0.1, Firefox: 0.08, Safari: 0.24 },
-}
+} satisfies Record<string, Record<string, number>>
 
 export const CHANNEL_NAMES = Object.values(CHANNELS).map((c) => c.label)
 export const DEVICES = Object.keys(SHARES.device)
@@ -245,7 +245,7 @@ export function findTraffic({ page, dates, rules }: TrafficFilters): Traffic {
     let exact = 0
     let shown = 0
     return rows.map((values, i) => ({
-      date: labels[i],
+      date: labels[i]!,
       ...Object.fromEntries(
         channels.map((key) => {
           exact += values[key] * share
@@ -267,7 +267,7 @@ export function findTraffic({ page, dates, rules }: TrafficFilters): Traffic {
   )
   const labels = days.map((date) => day.format(date))
   const { from = FIRST_DAY, to = from } = dates
-  const chosen = DAYS.filter((_, i) => days[i] >= from && days[i] <= to)
+  const chosen = DAYS.filter((_, i) => days[i]! >= from && days[i]! <= to)
   const found = add(chosen.map(kept))
 
   /** Một số đo cộng qua các kênh, theo tỉ lệ khách của khoảng ngày và bộ lọc. */

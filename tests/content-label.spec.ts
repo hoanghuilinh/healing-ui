@@ -14,5 +14,5 @@ test("Content label: số đo Figma, Switch có tên, nút gỡ", async ({ page 
 
   await page.getByRole("button", { name: "Remove Dropbox" }).click()
   await expect(page.getByRole("button", { name: "Remove Dropbox" })).toHaveCount(0)
-  await expect(page.getByText("Google Drive")).toBeVisible()
+  await expect(page.getByText("Google Drive", { exact: true })).toBeVisible()
 })

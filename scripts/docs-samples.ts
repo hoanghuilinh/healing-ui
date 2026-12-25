@@ -99,6 +99,7 @@ const WRONG: { name: string; code: string; says: RegExp }[] = [
   { name: "hook ngoài component", code: `"use client"\n\n${REACT}const [on, setOn] = React.useState(false)`, says: /useState nằm ngoài component/ },
   { name: "thiếu use client", code: `${REACT}export function A() {\n  const [on] = React.useState(false)\n  return on\n}`, says: /thiếu "use client"/ },
   { name: "ghi chú HTML", code: "<!-- cả trang -->\n<html />", says: /TS\d+/ },
+  { name: "phần tử mảng có thể không có", code: 'const names = ["An"]\nconsole.log(names[0].length)', says: /TS2532/ },
 ]
 const wrong = WRONG.map((w): Sample => ({ page: "scripts/docs-samples.ts", name: w.name, line: 1, code: w.code }))
 const all = [...shown, ...examples, ...(only.length ? [] : [...demos, ...created]), ...wrong]
@@ -114,9 +115,13 @@ function split(sample: Sample) {
   return parts.filter((part) => part.lines.some((line) => line.trim()))
 }
 
-const config = ts.parseJsonConfigFileContent(ts.readConfigFile("tsconfig.json", ts.sys.readFile).config, ts.sys, ROOT)
+/** Cùng cấu hình chặt với mã trong registry; riêng biến chưa dùng tới thì cho qua, đoạn mẫu có thể chỉ khai báo để xem. */
+const REGISTRY = path.join(ROOT, "registry")
+const strict = ts.readConfigFile(path.join(REGISTRY, "tsconfig.json"), ts.sys.readFile).config
 const options: ts.CompilerOptions = {
-  ...config.options,
+  ...ts.parseJsonConfigFileContent(strict, { ...ts.sys, readDirectory: () => [] }, REGISTRY).options,
+  noUnusedLocals: false,
+  noUnusedParameters: false,
   incremental: false,
   paths: {
     "@/components/ui/*": ["./registry/healing/ui/*"],
@@ -154,8 +159,7 @@ host.getSourceFile = (f, target, ...rest) => {
   return file ? ts.createSourceFile(f, file.text, target, true, ts.ScriptKind.TSX) : getSourceFile(f, target, ...rest)
 }
 
-const globals = config.fileNames.filter((f) => f.endsWith(".d.ts") && !f.includes("/.next/"))
-const program = ts.createProgram([...globals, ...files.keys()], options, host)
+const program = ts.createProgram([...files.keys()], options, host)
 const checker = program.getTypeChecker()
 
 /** Biến chung của trình duyệt hay trùng với tên biến của mình: quên khai báo thì TypeScript không báo thiếu. */

@@ -20,7 +20,10 @@ export type FilterRule = {
   values: readonly string[]
 }
 
-export const OPERATORS: Record<FilterField["type"], readonly string[]> = {
+export const OPERATORS: Record<
+  FilterField["type"],
+  readonly [string, ...string[]]
+> = {
   text: ["contains", "excludes"],
   number: ["at least", "at most"],
   options: ["is any of", "is none of"],
@@ -54,7 +57,7 @@ export function matchesRules(
 ) {
   return rules.filter(isComplete).every(({ field, operator, values }) => {
     const cell = [row[field as string]].flat().map(String)
-    const value = values[0].trim()
+    const value = values[0]!.trim()
     const amount = Number(value.replace(/,/g, ""))
     const contains = (text: string) =>
       text.toLowerCase().includes(value.toLowerCase())

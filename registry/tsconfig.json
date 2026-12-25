@@ -1,0 +1,19 @@
+{
+  // Mã trong thư mục này được chép vào dự án của người dùng, nên phải biên dịch được cả ở dự án có cấu hình chặt hơn trang
+  // docs này: create-vite (biến thừa, erasableSyntaxOnly), create-t3-app (noUncheckedIndexedAccess), React Router (ES2022).
+  // Chạy trong `pnpm typecheck`; trình soạn thảo cũng dùng tệp này cho các tệp trong registry.
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["dom", "dom.iterable", "ES2022"],
+    "verbatimModuleSyntax": true,
+    "erasableSyntaxOnly": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true,
+    "noImplicitReturns": true,
+    "noImplicitOverride": true,
+    "noUncheckedIndexedAccess": true
+  },
+  "include": ["healing"]
+}

@@ -16,6 +16,7 @@ import {
 import { createServer } from "node:http"
 import { tmpdir } from "node:os"
 import { join, resolve, normalize } from "node:path"
+import ts from "typescript"
 import { differing, loadDesign, loadInstalled } from "./lib/class-css.ts"
 import { walk } from "./lib/check/common.ts"
 
@@ -490,6 +491,15 @@ async function sameLook(app: string) {
   if (!readFileSync(join(app, "app/layout.tsx"), "utf8").includes("--font-inter")) throw new Error("init không nạp font Inter ở app/layout.tsx")
 }
 
+/** Bật thêm các cờ chặt của registry/tsconfig.json: mã sau khi CLI sửa đường dẫn vẫn phải build được ở dự án như vậy. */
+function strictTypes(app: string) {
+  const file = join(app, "tsconfig.json")
+  const read = (path: string) => ts.readConfigFile(path, ts.sys.readFile).config
+  const own = read(file)
+  own.compilerOptions = { ...own.compilerOptions, ...read(join(ROOT, "registry/tsconfig.json")).compilerOptions }
+  writeFileSync(file, JSON.stringify(own, null, 2))
+}
+
 let ok = false
 try {
   await run("npx", [
@@ -513,6 +523,7 @@ try {
   // Trang Installation hứa: một lệnh, không hỏi câu nào (stdin đóng, hỏi là dừng).
   await run(shadcn, ["init", `${origin}/r/base.json`], app)
   await sameLook(app)
+  strictTypes(app)
   await run(shadcn, ["add", ...[...ui, ...blocks].map((i) => i.name).concat(packs).map((name) => `@healing/${name}`)], app)
   const missing = ui.filter((i) => !SAMPLES[i.name]).map((i) => i.name)
   const lines = ui.map((i) =>

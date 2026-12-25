@@ -113,22 +113,26 @@ export default function CountBadgePage() {
               note="ring tách badge khỏi icon bên dưới bằng viền màu nền, không đổi kích thước."
             >
               <div className="flex items-center gap-3xl">
-                {SIZES.map((s, i) => (
+                {(
+                  [
+                    ["sm", 3],
+                    ["md", 12],
+                    ["lg", 120],
+                  ] as const
+                ).map(([size, count]) => (
                   <span
-                    key={s}
+                    key={size}
                     className="relative inline-flex size-10 items-center justify-center rounded-md text-fg-secondary inset-ring inset-ring-(--color-border-primary) [&_svg]:size-5"
                   >
                     <BellIcon aria-hidden="true" />
                     <CountBadge
-                      size={s}
-                      count={[3, 12, 120][i]}
+                      size={size}
+                      count={count}
                       ring
                       aria-hidden="true"
                       className="absolute -top-xs -right-xs"
                     />
-                    <span className="sr-only">
-                      Thông báo, {[3, 12, 120][i]} chưa đọc
-                    </span>
+                    <span className="sr-only">Thông báo, {count} chưa đọc</span>
                   </span>
                 ))}
               </div>

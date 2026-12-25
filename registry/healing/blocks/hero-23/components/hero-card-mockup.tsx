@@ -387,7 +387,7 @@ function CardStage({
   layoutKey: string
   className?: string
 }) {
-  const cards = CARD_LAYOUTS[layoutKey]
+  const cards = CARD_LAYOUTS[layoutKey] ?? []
   const shadow = SHADOWS[layoutKey]
   const accent = ACCENTS[layoutKey]
   const lift = layoutKey === "10d" || layoutKey.startsWith("11")

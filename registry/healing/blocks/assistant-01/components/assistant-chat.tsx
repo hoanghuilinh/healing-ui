@@ -49,7 +49,8 @@ export function AssistantChat() {
   const [draft, setDraft] = React.useState(EMPTY_DRAFT)
   const inputRef = React.useRef<HTMLTextAreaElement>(null)
   const imageRef = React.useRef<HTMLInputElement>(null)
-  const started = turns.length > 0
+  const first = turns[0]
+  const started = first !== undefined
 
   /** Điền ô lời nhắc rồi đưa con trỏ về cuối câu. */
   function fill(next: Draft) {
@@ -65,7 +66,7 @@ export function AssistantChat() {
         <>
           <header className="flex h-14 shrink-0 items-center gap-xl border-b border-secondary px-2xl">
             <h1 className="min-w-0 flex-1 truncate text-sm font-semibold text-primary">
-              {turns[0].prompt}
+              {first.prompt}
             </h1>
             <Button
               size="xs"

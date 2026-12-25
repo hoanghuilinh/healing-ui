@@ -128,8 +128,7 @@ const COMPANY_3: Item[] = [
     ...ABOUT,
     description: "Learn about our team and what we’re working towards.",
   },
-  COMPANY[1],
-  COMPANY[2],
+  ...COMPANY.slice(1, 3),
 ]
 /** Company mô tả ngắn, featured icon (4-col-with-footer). */
 const COMPANY_SHORT: Item[] = [
@@ -140,7 +139,7 @@ const COMPANY_SHORT: Item[] = [
 ]
 /** Company slim (4-col-slim-with-footer): một hàng bốn mục featured icon. */
 const COMPANY_SLIM: Item[] = [
-  COMPANY_3[0],
+  ...COMPANY_3.slice(0, 1),
   {
     ...PRESS,
     description: "News and writings, press releases, and resources.",
