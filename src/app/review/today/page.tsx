@@ -58,6 +58,15 @@ export default function TodayReview() {
         <DatePicker aria-label="Due" />
         <DatePicker aria-label="Start" defaultValue={at(6)} />
         <DatePicker
+          aria-label="Holidays"
+          mode="range"
+          showPresetName
+          defaultValue={{
+            from: new Date(2025, 11, 29),
+            to: new Date(2026, 0, 4),
+          }}
+        />
+        <DatePicker
           aria-label="Period"
           mode="range"
           showPresetName
@@ -79,6 +88,9 @@ export default function TodayReview() {
           />
         </Part>
       ))}
+      <Part name="Events in October">
+        <EventCalendar events={EVENTS} defaultDate={at(1)} />
+      </Part>
       <Part name="Planner">
         <DayPlanner events={EVENTS} className="w-full max-w-112" />
       </Part>

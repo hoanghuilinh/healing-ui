@@ -6,6 +6,8 @@ import { PAGES } from "./pages"
 // để trống đúng cỡ, trang chạy thì hiện theo máy người xem. Trang thử /review/today dùng các component mà không truyền today, now.
 
 const REVIEW = "/review/today"
+/** Một tuần đã chọn sẵn, đúng tuần của ngày mà component dùng để vẽ khung (1/1/2026): không được đọc thành "This week". */
+const HOLIDAYS = "Dec 29, 2025 – Jan 4, 2026"
 /** 18 giờ 30 giờ quốc tế ngày 8/10: ở Việt Nam đã là 1 giờ 30 ngày 9. */
 const EVENING = "2026-10-08T18:30:00Z"
 
@@ -49,6 +51,7 @@ test.describe("HTML từ máy chủ", () => {
     await expect(buttons).toHaveText([
       "Select date",
       "Oct 6, 2026",
+      HOLIDAYS,
       "Oct 5, 2026 – Oct 11, 2026",
     ])
     for (const button of await buttons.all()) await expect(button).toBeEnabled()
@@ -59,18 +62,36 @@ test.describe("HTML từ máy chủ", () => {
       await page.setViewportSize({ width, height: 900 })
       await page.goto(REVIEW)
       const main = page.getByRole("main")
-      // Chữ đang thấy và tên đọc cho trình đọc màn hình: chỉ có các ngày nơi dùng đã truyền, đều trong tháng 10/2026.
-      const seen = `${await main.innerText()}\n${await main.ariaSnapshot()}`
+      // Chữ đang thấy và tên đọc cho trình đọc màn hình: chỉ có các ngày nơi dùng đã truyền, đều nằm trong lịch tháng 10/2026
+      // (28/9 tới 1/11).
+      const seen =
+        `${await main.innerText()}\n${await main.ariaSnapshot()}`.replaceAll(
+          HOLIDAYS,
+          ""
+        )
       expect(seen).toContain("Thursday, October 1, 2026")
       const dates = seen.match(
         /\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]* \d+(, \d{4})?|\b(January|December)\b|\b20\d\d\b/g
       )!
-      expect(dates.filter((d) => !/^Oct|^2026$/.test(d))).toEqual([])
+      expect(
+        dates.filter(
+          (d) => !/^Oct|^2026$|^Sep\w* (28|29|30)$|^Nov\w* 1$/.test(d)
+        )
+      ).toEqual([])
       await expect(page.locator("[aria-current=date]")).toHaveCount(0)
+      for (const name of ["Slots", "Planner", "Events by week"])
+        await expect(
+          part(page, name).locator("[aria-pressed=true]"),
+          name
+        ).toHaveCount(0)
       for (const name of ["Calendar", "Events by month", "Events by day"])
         expect(await part(page, name).innerText(), name).not.toMatch(
           /\b\d\d?\b(?! [AP]M)/
         )
+      // Tháng đã biết, tuần thì tuỳ hôm nay có nằm trong tháng đó không.
+      const october = await part(page, "Events in October").innerText()
+      expect(october).toContain("October 2026")
+      expect(october).not.toMatch(/Week \d/)
     })
 })
 
@@ -160,13 +181,16 @@ test("qua nửa đêm: dấu hôm nay sang ngày mới, tháng và ngày đang x
   await open(page, new Date(2026, 9, 31, 23, 58))
   const month = part(page, "Calendar").getByRole("combobox").first()
   const picked = part(page, "Planner").locator("[aria-pressed=true]")
+  const events = part(page, "Events by month").getByRole("heading").last()
   await expect(today(page, "Calendar")).toHaveText("31")
   await expect(picked).toContainText("31")
+  await expect(events).toHaveText("October 2026")
   await page.clock.runFor("03:00")
   await expect(today(page, "Planner")).toContainText("Sun")
   await expect(today(page, "Calendar")).toHaveCount(0)
   await expect(month).toHaveText("October")
   await expect(picked).toContainText("31")
+  await expect(events).toHaveText("October 2026")
 })
 
 test("quay lại thẻ trình duyệt để lâu: hôm nay đổi ngay", async ({ page }) => {
