@@ -510,14 +510,14 @@ export function BlogPostSidebar({
             aria-hidden="true"
             className="h-[253px] w-full bg-tertiary tablet:h-[653px]"
           />
-          <div className="flex items-start justify-between gap-4xl">
+          <div className="flex flex-wrap items-start justify-between gap-4xl">
             <div className="flex gap-7xl">
               <Meta label="Written by">{authorName}</Meta>
               <Meta label="Published on">
                 <time dateTime={dateTime}>{date}</time>
               </Meta>
             </div>
-            <ShareLinks className="hidden tablet:flex" />
+            <ShareLinks />
           </div>
         </div>
       </header>

@@ -190,7 +190,9 @@ function Field({
  */
 function focusFromLabel(event: React.MouseEvent<HTMLLabelElement>, isGroup: boolean) {
   const label = event.currentTarget
-  if (event.defaultPrevented || (event.target as Element).closest("a, button, input, select, textarea")) return
+  const target = event.target as Element
+  // Cú bấm trong khung nổi mở từ nhãn (Popover giải thích) cũng tới đây: không phải bấm nhãn.
+  if (event.defaultPrevented || !label.contains(target) || target.closest("a, button, input, select, textarea")) return
   const { control } = label
   if (control && !control.matches("button[aria-haspopup]")) return
   event.preventDefault()

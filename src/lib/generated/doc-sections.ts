@@ -8536,6 +8536,12 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Chỉ có thông tin"
   },
   {
+    "page": "Popover",
+    "href": "/docs/components/popover",
+    "id": "hover",
+    "title": "Rê chuột cũng mở"
+  },
+  {
     "page": "Progress",
     "href": "/docs/components/progress",
     "id": "installation",

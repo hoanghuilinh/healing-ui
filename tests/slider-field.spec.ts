@@ -56,3 +56,30 @@ test("slider field: Enter mở ô gõ, Enter lưu (làm tròn, giới hạn than
   await expect(slider).toHaveAttribute("aria-valuenow", "100")
   await expect(slider).toBeFocused()
 })
+
+test.describe("slider field trên màn cảm ứng", () => {
+  test.use({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } })
+
+  test("chạm vào số để gõ thì thanh trượt đứng yên, chạm lại vào ô đang gõ cũng vậy", async ({ page }) => {
+    await page.goto(PAGE)
+    await page.waitForLoadState("networkidle")
+    const field = page.locator("[data-slot=slider-field]").first()
+    const slider = field.locator("input[type=range]")
+    await expect(slider).toHaveAttribute("aria-valuenow", "60")
+    await field.locator("[data-slot=slider-field-value]").tap()
+    const input = field.getByRole("textbox", { name: "Độ mờ" })
+    await expect(input).toBeFocused()
+    await expect(input).toHaveValue("60")
+    await expect(slider).toHaveAttribute("aria-valuenow", "60")
+    // Đặt con trỏ bằng ngón tay giữa lúc gõ: số bên dưới không đổi, Esc trả về đúng số cũ.
+    await input.fill("72")
+    await input.tap({ position: { x: 6, y: 8 } })
+    await expect(input).toBeFocused()
+    await expect(input).toHaveValue("72")
+    await page.keyboard.press("Escape")
+    await expect(field.locator("[data-slot=slider-field-value]")).toHaveText("60%")
+    // Chạm vào chỗ khác của thanh thì vẫn nhảy tới đó như trước.
+    await field.locator("[data-slot=slider-field-label]").tap()
+    await expect(slider).not.toHaveAttribute("aria-valuenow", "60")
+  })
+})

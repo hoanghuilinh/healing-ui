@@ -4968,7 +4968,7 @@ export const BLOCKS: readonly Block[] = [
     name: "testimonial-14",
     title: "Testimonial glass cards",
     description:
-      "Dải ảnh cuộn ngang, khung tên kính mờ nổi hoặc sát mép, trích dẫn hiện khi rê chuột.",
+      "Dải ảnh cuộn ngang, khung tên kính mờ nổi hoặc sát mép, trích dẫn hiện khi rê chuột; màn cảm ứng thì hiện sẵn.",
     category: "marketing",
     figma: "1377:11884",
     files: [
@@ -5832,7 +5832,7 @@ export const BLOCKS: readonly Block[] = [
     name: "contact-20",
     title: "Contact 20",
     description:
-      "Bản đồ chấm thế giới có ghim văn phòng và tooltip, ba kênh liên hệ (Figma vector-map-03).",
+      "Bản đồ chấm thế giới, rê chuột hay chạm vào ghim thì mở địa chỉ văn phòng (màn hẹp viết thành danh sách); ba kênh liên hệ (Figma vector-map-03).",
     category: "marketing",
     figma:
       "https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1438-267698",
@@ -5978,7 +5978,7 @@ export const BLOCKS: readonly Block[] = [
     name: "contact-28",
     title: "Contact 28",
     description:
-      "Đầu trang Liên hệ (map-02): Header section căn giữa, bản đồ chấm có ghim văn phòng và ba kênh liên hệ.",
+      "Đầu trang Liên hệ (map-02): Header section căn giữa, bản đồ chấm có ghim văn phòng (màn hẹp là danh sách địa chỉ) và ba kênh liên hệ.",
     category: "marketing",
     figma: "1457:244927",
     files: [

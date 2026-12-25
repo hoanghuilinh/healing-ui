@@ -100,6 +100,26 @@ export const D = () => <i className="shadow-[inset_0_1px_0_var(--color-border-se
     expect: ['bảng API thiếu prop "_selftest" (_SelftestProps', "bảng API thiếu giá trị của _selftest: _mot, _hai"],
   },
   {
+    name: "hover-only: nội dung chỉ hiện khi rê chuột (có cách hiện trên màn cảm ứng, hoặc chỉ là hiệu ứng, thì không tính)",
+    file: "registry/healing/ui/_selftest.tsx",
+    content: `import { cn } from "@/registry/healing/lib/utils"
+export const A = () => <i className="opacity-0 group-hover/row:opacity-100 focus-visible:opacity-100" />
+export const B = ({ on }: { on?: boolean }) => <i className={cn("flex hidden", on && "group-focus-within:block group-hover:block")} />
+export const C = () => <i className="grid-rows-[0fr] pointer-coarse:p-md peer-hover:grid-rows-[1fr]" />
+export const D = () => <i className="hidden group-hover:block [@media(hover:none)]:block" />
+export const E = () => <i className="opacity-0 group-hover:opacity-100 pointer-coarse:opacity-100" />
+export const F = () => <i className={cn("opacity-0 group-hover:opacity-100", "group-data-tapped:opacity-100")} />
+export const G = () => <i className="opacity-70 hover:opacity-100" />
+export const H = () => <i className="before:opacity-0 hover:before:opacity-100" />
+`,
+    expect: [
+      "_selftest.tsx:2  [hover-only]  chỉ hiện khi rê chuột, điện thoại không thấy: group-hover/row:opacity-100",
+      "_selftest.tsx:3  [hover-only]  chỉ hiện khi rê chuột, điện thoại không thấy: group-hover:block",
+      "_selftest.tsx:4  [hover-only]  chỉ hiện khi rê chuột, điện thoại không thấy: peer-hover:grid-rows-[1fr]",
+    ],
+    reject: ["_selftest.tsx:5  [hover-only]", "_selftest.tsx:6  [hover-only]", "_selftest.tsx:7  [hover-only]", "_selftest.tsx:8  [hover-only]", "_selftest.tsx:9  [hover-only]"],
+  },
+  {
     name: "registry-files: file phát hành chưa có trong registry.json",
     file: "registry/healing/lib/_selftest.ts",
     content: "export {}\n",

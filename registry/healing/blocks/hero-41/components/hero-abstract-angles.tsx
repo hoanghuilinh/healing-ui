@@ -14,8 +14,9 @@ import { AngledEdge } from "@/registry/healing/blocks/hero-41/components/angled-
 // text-brand-secondary, hai nút, căn giữa (mobile căn trái), đệm trên 96 (mobile 64). Mép dưới là hình góc cạnh (Figma Background
 // pattern cao 64, không cắt): nền chéo cùng màu và 5 dải xiên utility-brand-100, 200, 400-alt tràn xuống phần dưới, nằm sau hình.
 // Phần dưới nền bg-primary, đệm dưới 96 (mobile 64):
-// - 01, 02: video 960 x 540 (VideoPlayer lg, mobile sm rộng đầy 16:9). Figma 01 vẽ trạng thái đang phát, 02 đang dừng; code là
-//   cùng một trình phát nên hai block chỉ khác trạng thái ban đầu của ảnh Figma.
+// - 01, 02: video 960 x 540 (VideoPlayer lg), mobile rộng đầy 16:9 bo 8. Figma 01 vẽ trạng thái đang phát, 02 đang dừng; code là
+//   cùng một trình phát nên hai block chỉ khác trạng thái ban đầu của ảnh Figma. Khác Figma mobile (Video player sm, không có thanh
+//   tua): một trình phát lg cho mọi cỡ, tự gọn lại theo khung, để điện thoại cũng tua được và trang chỉ tải video một lần.
 // - 03: màn hình phẳng 1024 x 682 (ScreenPlain), mobile 342 x 228.
 // - 04: laptop 1024 (LaptopMockup), cắt còn 416 sát đáy, mobile 342.
 // Tiêu đề desktop ngắt dòng sau "teams." như Figma (U+2028). Figma badge còn chữ mẫu "Label": code ghi "What’s new?".
@@ -41,26 +42,15 @@ function Media({ type }: { type: HeroAbstractAnglesType }) {
       </div>
     )
   }
-  const label = "Team engagement dashboard overview, video"
   return (
-    <>
-      <VideoPlayer
-        size="sm"
-        label={label}
-        src="/examples/sample-video.webm"
-        poster="/examples/sample-video-poster.jpg"
-        preload="metadata"
-        className="max-w-[none] desktop:hidden"
-      />
-      <VideoPlayer
-        size="lg"
-        label={label}
-        src="/examples/sample-video.webm"
-        poster="/examples/sample-video-poster.jpg"
-        preload="metadata"
-        className="mx-auto hidden max-w-[960px] desktop:block"
-      />
-    </>
+    <VideoPlayer
+      size="lg"
+      label="Team engagement dashboard overview, video"
+      src="/examples/sample-video.webm"
+      poster="/examples/sample-video-poster.jpg"
+      preload="metadata"
+      className="mx-auto max-w-[960px] max-tablet:rounded-md"
+    />
   )
 }
 

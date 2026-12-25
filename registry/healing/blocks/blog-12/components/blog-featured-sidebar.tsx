@@ -27,7 +27,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/registry/healing/ui/
 // Mobile bài nổi bật là thẻ simple-01 (ảnh bo 16, chủ đề brand, tiêu đề, tóm tắt, tác giả).
 // Dưới bài nổi bật cách 64 (mobile 48): thanh bên rộng 280 (mobile rộng đầy) gồm ô tìm Input lg, rồi "Blog categories"
 // (Text sm Semibold brand) cách Tabs dọc line lg 20; cột bài cách thanh bên 64: lưới 2 cột thẻ simple-02 cách 32, hàng cách 48
-// (tablet và mobile 1 cột, mobile 5 bài như Figma), phân trang cách 64 (mobile 48).
+// (tablet và mobile 1 cột, đủ bài như blog-02), phân trang cách 64 (mobile 48).
 // Thẻ simple-02: ảnh 3:2 không bo, viền 1 vẽ phía trong (mobile cao 240); Badge group brand tĩnh (chủ đề và thời gian đọc).
 // Phân trang page-minimal-center-aligned shape square: Previous, Next là Button secondary hai đầu; mobile nút icon.
 // Ảnh là ô nền (bg-overlay tối dưới chữ trắng, bg-tertiary ở thẻ), ảnh mẫu của Figma không đưa vào registry.
@@ -141,8 +141,6 @@ const FEATURED: BlogPost = {
 const ALL = "all"
 const CATEGORIES = ["Design", "Product", "Software Development", "Customer Success", "Leadership", "Management"]
 const PAGES = 10
-// Figma mobile: 5 bài mỗi trang (desktop 8 bài).
-const MOBILE_POSTS = 5
 
 function FeaturedArticle({ post }: { post: BlogPost }) {
   return (
@@ -344,8 +342,8 @@ export function BlogFeaturedSidebar({
                   <TabsContent key={category} value={category} className="flex-none">
                     {list.length === 0 ? <p className="py-5xl text-center text-md text-tertiary">No posts match your search.</p> : null}
                     <ul className="grid grid-cols-1 gap-y-7xl desktop:grid-cols-2 desktop:gap-x-5xl">
-                      {list.map((p, i) => (
-                        <li key={p.href} className={cn("flex", i >= MOBILE_POSTS && "hidden tablet:flex")}>
+                      {list.map((p) => (
+                        <li key={p.href} className="flex">
                           <BlogPostCard post={p} />
                         </li>
                       ))}

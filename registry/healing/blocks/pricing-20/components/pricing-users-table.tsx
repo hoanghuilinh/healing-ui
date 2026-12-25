@@ -1,28 +1,18 @@
 "use client"
 
 import * as React from "react"
-import {
-  BoltIcon,
-  CircleQuestionIcon,
-  Layers2Icon,
-  Layers3Icon,
-} from "@healing-icons/react"
+import { BoltIcon, Layers2Icon, Layers3Icon } from "@healing-icons/react"
 
 import { cn } from "@/registry/healing/lib/utils"
 import { Button } from "@/registry/healing/ui/button"
 import { FeaturedIcon } from "@/registry/healing/ui/featured-icon"
 import { Slider } from "@/registry/healing/ui/slider"
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "@/registry/healing/ui/tooltip"
 import { HeaderSection } from "@/registry/healing/blocks/header-03/components/header-section-header-03"
 import {
   Cell,
+  FeatureName,
   GROUPS,
   GroupTitle,
-  type Feature,
   type FeatureGroup,
 } from "@/registry/healing/blocks/pricing-03/components/pricing-comparison"
 
@@ -32,7 +22,8 @@ import {
 // (đệm 24 24 40, khe 32). Nhóm tính năng cách 40, nhóm đầu không tiêu đề; tiêu đề nhóm trải cả hàng.
 // Dòng cao 64 xen kẽ nền bg-secondary. Cột gói nổi bật (Business) có viền brand 2, bo 16, bao cả chân (đệm 32 24).
 // Dưới desktop: từng gói xếp dọc canh trái (giá Display lg, mobile 36/44), bảng tràn rộng dòng cao 56, nhóm cách 32, mỗi gói cách 64.
-// Khác Figma mobile: Figma bỏ Tabs ở Header section mobile; code giữ để đổi giá được trên điện thoại.
+// Khác Figma mobile: Figma bỏ Tabs ở Header section và nút help ở tên tính năng; code giữ cả hai để đổi giá, đọc giải thích được trên
+// điện thoại (chạm là mở).
 
 type Billing = "monthly" | "annual"
 
@@ -115,25 +106,6 @@ function GetStarted({ plan }: { plan: Plan }) {
   )
 }
 
-function Hint({ feature }: { feature: Feature }) {
-  return (
-    <Tooltip>
-      <TooltipTrigger
-        render={
-          <button
-            type="button"
-            aria-label={`About ${feature.label}`}
-            className="inline-flex size-4 shrink-0 cursor-help items-center justify-center rounded-full text-fg-quaternary outline-none hover:text-fg-quaternary-hover focus-visible:shadow-focus-ring"
-          />
-        }
-      >
-        <CircleQuestionIcon aria-hidden className="size-4" />
-      </TooltipTrigger>
-      <TooltipContent>{feature.hint}</TooltipContent>
-    </Tooltip>
-  )
-}
-
 function DesktopTable({
   plans,
   groups,
@@ -194,10 +166,7 @@ function DesktopTable({
                   scope="row"
                   className="h-16 px-4xl text-start text-sm font-medium text-primary"
                 >
-                  <span className="flex items-center gap-xs">
-                    {f.label}
-                    <Hint feature={f} />
-                  </span>
+                  <FeatureName feature={f} />
                 </th>
                 {plans.map((plan, pi) => (
                   <td key={plan.id} className="h-16 px-4xl text-center">
@@ -267,7 +236,7 @@ function MobilePlans({
                       scope="row"
                       className="h-14 ps-2xl text-start text-sm font-medium text-primary tablet:ps-3xl"
                     >
-                      {f.label}
+                      <FeatureName feature={f} />
                     </th>
                     <td className="h-14 pe-2xl text-end tablet:pe-3xl">
                       <Cell value={f.values[pi]} />

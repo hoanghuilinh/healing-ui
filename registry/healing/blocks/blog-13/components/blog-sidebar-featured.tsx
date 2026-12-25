@@ -26,7 +26,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/registry/healing/ui/
 // pill-gray lg 20; cột bài cách thanh bên 64: lưới 2 cột thẻ simple-02 cách 32, hàng cách 48. Bài đầu (desktop) chiếm cả hàng:
 // ảnh cao 334 (rộng phần còn lại) cách nội dung 32; nội dung rộng 280: Badge group brand, tiêu đề Display xs và tóm tắt
 // Text md (cách 8, cách Badge 16), tác giả Avatar lg 40 (cách 24). Phân trang rộng cả hai cột, cách 64.
-// Mobile (Figma Tabs breakpoint mobile là ô chọn): Select lg rộng đầy thay thanh bên, cách bài 48; 6 thẻ simple-02 thường.
+// Mobile (Figma Tabs breakpoint mobile là ô chọn): Select lg rộng đầy thay thanh bên, cách bài 48; mọi thẻ là simple-02 thường, đủ bài như blog-02.
 // Thẻ simple-02: ảnh 3:2 không bo, viền 1 vẽ phía trong (mobile cao 240); Badge group brand tĩnh (chủ đề và thời gian đọc).
 // Ảnh là ô nền bg-tertiary (ảnh mẫu của Figma không đưa vào registry).
 
@@ -138,8 +138,6 @@ const POSTS: BlogPost[] = [
 const ALL = "all"
 const CATEGORIES = ["Design", "Product", "Software Development", "Customer Success", "Leadership", "Management"]
 const PAGES = 10
-// Figma mobile: 6 bài mỗi trang (desktop 9 bài, bài đầu nổi bật).
-const MOBILE_POSTS = 6
 
 function PostAuthor({ post }: { post: BlogPost }) {
   return (
@@ -327,7 +325,7 @@ export function BlogSidebarFeatured({
                   {list.length === 0 ? <p className="py-5xl text-center text-md text-tertiary">No posts match your search.</p> : null}
                   <ul className="grid grid-cols-1 gap-y-7xl desktop:grid-cols-2 desktop:gap-x-5xl">
                     {list.map((p, i) => (
-                      <li key={p.href} className={cn("flex", i === 0 && "desktop:col-span-2", i >= MOBILE_POSTS && "hidden tablet:flex")}>
+                      <li key={p.href} className={cn("flex", i === 0 && "desktop:col-span-2")}>
                         {i === 0 ? (
                           <>
                             <div className="hidden w-full desktop:flex">

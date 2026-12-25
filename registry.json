@@ -2993,7 +2993,7 @@
       "name": "cta-03",
       "type": "registry:block",
       "title": "CTA left",
-      "description": "Call to action section with copy on the left and two buttons on the right.",
+      "description": "Section kêu gọi hành động: chữ trái, hai nút bên phải",
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -3016,7 +3016,7 @@
       "name": "cta-04",
       "type": "registry:block",
       "title": "CTA card centered",
-      "description": "Call to action card with centered copy and buttons.",
+      "description": "Section kêu gọi hành động trong thẻ, chữ và nút căn giữa",
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -3039,7 +3039,7 @@
       "name": "cta-05",
       "type": "registry:block",
       "title": "CTA with logos",
-      "description": "Call to action section with copy, customer logos and two buttons.",
+      "description": "Section kêu gọi hành động: chữ và dải logo khách hàng bên trái, hai nút bên phải",
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -3066,7 +3066,7 @@
       "name": "cta-06",
       "type": "registry:block",
       "title": "CTA logos split",
-      "description": "Two-column call to action with buttons and a grid of customer logos.",
+      "description": "Section kêu gọi hành động hai cột: chữ và nút bên trái, lưới logo khách hàng bên phải",
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -3093,7 +3093,7 @@
       "name": "cta-07",
       "type": "registry:block",
       "title": "CTA iPhone mockup",
-      "description": "CTA section with copy and two buttons beside a CSS iPhone mockup showing a sample dashboard.",
+      "description": "Kêu gọi hành động với hai nút cạnh khung iPhone dựng bằng CSS hiển thị dashboard mẫu.",
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -3125,7 +3125,7 @@
       "name": "cta-08",
       "type": "registry:block",
       "title": "CTA iPhone notifications",
-      "description": "CTA section with an iPhone mockup on a tinted panel and a stack of notifications.",
+      "description": "Kêu gọi hành động với khung iPhone trên mảng nền và chồng thông báo lấn ra trái.",
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -3162,7 +3162,7 @@
       "name": "cta-09",
       "type": "registry:block",
       "title": "CTA two iPhones",
-      "description": "CTA section with two overlapping iPhone mockups on a tinted panel.",
+      "description": "Kêu gọi hành động với hai khung iPhone chồng lệch trên mảng nền.",
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -3194,7 +3194,7 @@
       "name": "cta-10",
       "type": "registry:block",
       "title": "CTA iPhone card",
-      "description": "Brand CTA card with an iPhone mockup and notifications cropped at the card edge.",
+      "description": "Thẻ kêu gọi hành động nền thương hiệu với khung iPhone và thông báo bị cắt ở mép thẻ.",
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -3231,7 +3231,7 @@
       "name": "cta-11",
       "type": "registry:block",
       "title": "CTA screen mockup",
-      "description": "CTA section with a checklist and a screen mockup bleeding off the right edge.",
+      "description": "Kêu gọi hành động với danh sách lợi ích và khung màn hình tràn ra mép phải.",
       "dependencies": ["@healing-icons/react"],
       "registryDependencies": [
         "@healing/utils",
@@ -3263,7 +3263,7 @@
       "name": "cta-12",
       "type": "registry:block",
       "title": "CTA screen and iPhone",
-      "description": "CTA section with a flat 3:2 screen and an overlapping iPhone mockup.",
+      "description": "Kêu gọi hành động với màn hình phẳng 3:2 và khung iPhone đè lên.",
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -3303,7 +3303,7 @@
       "name": "cta-13",
       "type": "registry:block",
       "title": "CTA screen centered",
-      "description": "Centered CTA section with a large screen mockup cropped at the bottom edge.",
+      "description": "Kêu gọi hành động căn giữa, khung màn hình cỡ lớn bị cắt ở mép dưới section.",
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -3335,7 +3335,7 @@
       "name": "cta-14",
       "type": "registry:block",
       "title": "CTA screen card",
-      "description": "CTA card with a screen mockup cropped at the card edge.",
+      "description": "Thẻ kêu gọi hành động với khung màn hình bị cắt ở mép thẻ.",
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -3367,7 +3367,7 @@
       "name": "cta-15",
       "type": "registry:block",
       "title": "CTA abstract images",
-      "description": "CTA section with copy and two buttons beside a free-form collage of five images.",
+      "description": "Kêu gọi hành động cạnh cụm 5 ảnh đặt tự do.",
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -3390,7 +3390,7 @@
       "name": "cta-16",
       "type": "registry:block",
       "title": "CTA split image",
-      "description": "Split CTA section: copy with a checklist on one half, a full-height image on the other.",
+      "description": "Kêu gọi hành động chia đôi: chữ có danh sách lợi ích, nửa còn lại là ảnh cao trọn section.",
       "dependencies": ["@healing-icons/react"],
       "registryDependencies": [
         "@healing/utils",
@@ -3414,7 +3414,7 @@
       "name": "cta-17",
       "type": "registry:block",
       "title": "CTA split image columns",
-      "description": "Two-column CTA section with copy and buttons beside an image.",
+      "description": "Kêu gọi hành động hai cột: chữ và hai nút cạnh ảnh.",
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -3437,7 +3437,7 @@
       "name": "cta-18",
       "type": "registry:block",
       "title": "CTA split image centered",
-      "description": "Centered CTA on a gray band with a wide image overlapping its bottom edge.",
+      "description": "Kêu gọi hành động căn giữa trên nền xám, ảnh rộng đè lên mép dưới.",
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -3460,7 +3460,7 @@
       "name": "cta-19",
       "type": "registry:block",
       "title": "CTA split image card",
-      "description": "Brand CTA card with copy and buttons beside an image.",
+      "description": "Thẻ kêu gọi hành động nền thương hiệu với ảnh bên phải.",
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -3483,7 +3483,7 @@
       "name": "cta-20",
       "type": "registry:block",
       "title": "CTA split image quote",
-      "description": "Split CTA section with a checklist beside an image carrying a floating testimonial carousel.",
+      "description": "Kêu gọi hành động chia đôi, ảnh có thẻ trích dẫn nổi và nút chuyển.",
       "dependencies": ["@healing-icons/react"],
       "registryDependencies": [
         "@healing/utils",
@@ -3512,7 +3512,7 @@
       "name": "cta-21",
       "type": "registry:block",
       "title": "CTA split image quote columns",
-      "description": "Two-column CTA section beside an image with a testimonial carousel docked at the bottom.",
+      "description": "Kêu gọi hành động hai cột, ảnh có thẻ trích dẫn sát đáy và nút chuyển.",
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -3541,7 +3541,7 @@
       "name": "cta-22",
       "type": "registry:block",
       "title": "CTA split image quote reverse",
-      "description": "Like cta-20 with the image on the left.",
+      "description": "Như cta-20 nhưng ảnh nằm bên trái.",
       "dependencies": ["@healing-icons/react"],
       "registryDependencies": [
         "@healing/utils",
@@ -3570,7 +3570,7 @@
       "name": "cta-23",
       "type": "registry:block",
       "title": "CTA split image quote columns reverse",
-      "description": "Like cta-21 with the image in the left column.",
+      "description": "Như cta-21 nhưng ảnh nằm cột trái.",
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -6856,7 +6856,7 @@
       "name": "newsletter-03",
       "type": "registry:block",
       "title": "Newsletter left",
-      "description": "Left-aligned newsletter signup with the email form on the right.",
+      "description": "Chữ trái, ô đăng ký email bên phải; theme default và brand.",
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -6881,7 +6881,7 @@
       "name": "newsletter-04",
       "type": "registry:block",
       "title": "Newsletter card centered",
-      "description": "Centered card with heading, description and an email signup form.",
+      "description": "Thẻ căn giữa có tiêu đề, mô tả và ô đăng ký email.",
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -6906,7 +6906,7 @@
       "name": "newsletter-05",
       "type": "registry:block",
       "title": "Newsletter iPhone mockup",
-      "description": "Newsletter section with copy and email form beside a CSS iPhone mockup showing a sample dashboard.",
+      "description": "Section đăng ký bản tin: chữ và ô email bên trái, khung iPhone dựng bằng CSS (màn hình dashboard mẫu) bên phải",
       "dependencies": ["@healing-icons/react"],
       "registryDependencies": [
         "@healing/utils",
@@ -6940,7 +6940,7 @@
       "name": "newsletter-06",
       "type": "registry:block",
       "title": "Newsletter iPhone notifications",
-      "description": "Newsletter section with an email form beside an iPhone mockup panel and a stack of notifications.",
+      "description": "Section đăng ký bản tin: chữ và ô email bên trái, mảng nền có khung iPhone và chồng thông báo bên phải",
       "dependencies": ["@healing-icons/react"],
       "registryDependencies": [
         "@healing/utils",
@@ -6979,7 +6979,7 @@
       "name": "newsletter-07",
       "type": "registry:block",
       "title": "Newsletter two iPhones",
-      "description": "Newsletter section with an email form beside two overlapping iPhone mockups.",
+      "description": "Section đăng ký bản tin: chữ và ô email bên trái, hai khung iPhone chồng lệch trên mảng nền bên phải",
       "dependencies": ["@healing-icons/react"],
       "registryDependencies": [
         "@healing/utils",
@@ -7013,7 +7013,7 @@
       "name": "newsletter-08",
       "type": "registry:block",
       "title": "Newsletter iPhone card",
-      "description": "Newsletter card on a brand background with an email form, an iPhone mockup and notifications.",
+      "description": "Section đăng ký bản tin trong thẻ nền brand: chữ và ô email bên trái, khung iPhone và chồng thông báo bên phải",
       "dependencies": ["@healing-icons/react"],
       "registryDependencies": [
         "@healing/utils",
@@ -7052,7 +7052,7 @@
       "name": "newsletter-09",
       "type": "registry:block",
       "title": "Newsletter screen mockup",
-      "description": "Newsletter section with checklist and email form beside a screen mockup bleeding off the right edge.",
+      "description": "Section đăng ký bản tin: tiêu đề, 3 dòng có dấu kiểm và ô email bên trái, khung màn hình dashboard tràn ra phải",
       "dependencies": ["@healing-icons/react"],
       "registryDependencies": [
         "@healing/utils",
@@ -7086,7 +7086,7 @@
       "name": "newsletter-10",
       "type": "registry:block",
       "title": "Newsletter screen and iPhone",
-      "description": "Newsletter section with an email form beside a flat 3:2 screen and an overlapping iPhone mockup.",
+      "description": "Section đăng ký bản tin: chữ và ô email bên trái, màn hình phẳng 3:2 và khung iPhone đè lên bên phải",
       "dependencies": ["@healing-icons/react"],
       "registryDependencies": [
         "@healing/utils",
@@ -7128,7 +7128,7 @@
       "name": "newsletter-11",
       "type": "registry:block",
       "title": "Newsletter centered screen",
-      "description": "Centered newsletter section with a large screen mockup cropped at the bottom edge.",
+      "description": "Section đăng ký bản tin căn giữa, khung màn hình dashboard lớn bên dưới bị cắt ở mép section",
       "dependencies": ["@healing-icons/react"],
       "registryDependencies": [
         "@healing/utils",
@@ -7162,7 +7162,7 @@
       "name": "newsletter-12",
       "type": "registry:block",
       "title": "Newsletter screen card",
-      "description": "Newsletter card with an email form and a screen mockup cropped at the card edge.",
+      "description": "Section đăng ký bản tin trong thẻ nền xám: chữ và ô email bên trái, khung màn hình bị cắt ở mép thẻ bên phải",
       "dependencies": ["@healing-icons/react"],
       "registryDependencies": [
         "@healing/utils",
@@ -7331,7 +7331,7 @@
       "name": "metrics-02",
       "type": "registry:block",
       "title": "Metrics: centered",
-      "description": "Centered metrics section with a featured icon and three metrics separated by dividers, default and brand themes.",
+      "description": "Đầu căn giữa có featured icon, 3 số liệu cách vạch dọc; hai theme default và brand.",
       "dependencies": ["@healing-icons/react"],
       "registryDependencies": [
         "@healing/utils",
@@ -7355,7 +7355,7 @@
       "name": "metrics-03",
       "type": "registry:block",
       "title": "Metrics: minimal",
-      "description": "Minimal metrics strip with four centered metrics between top and bottom rules, default and brand themes.",
+      "description": "Chỉ dải 4 số liệu có vạch trên dưới; hai theme default và brand.",
       "registryDependencies": ["@healing/utils", "@healing/tokens"],
       "docs": "Docs: https://healing-ui.vercel.app/blocks/metrics#metrics-03",
       "files": [
@@ -7374,7 +7374,7 @@
       "name": "metrics-04",
       "type": "registry:block",
       "title": "Metrics: card",
-      "description": "Metrics section with three metrics inside a gray or brand card, default and brand themes.",
+      "description": "3 số liệu trong thẻ nền xám hoặc nền brand; hai theme default và brand.",
       "registryDependencies": ["@healing/utils", "@healing/tokens"],
       "docs": "Docs: https://healing-ui.vercel.app/blocks/metrics#metrics-04",
       "files": [
@@ -7393,7 +7393,7 @@
       "name": "metrics-05",
       "type": "registry:block",
       "title": "Metrics: with actions",
-      "description": "Metrics section with a heading, two actions and four metrics with descriptions.",
+      "description": "Tiêu đề và hai nút một hàng, 4 số liệu có mô tả bên dưới.",
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -7416,7 +7416,7 @@
       "name": "metrics-06",
       "type": "registry:block",
       "title": "Metrics: with icons",
-      "description": "Metrics section with a heading and actions beside a two by two grid of metrics with featured icons.",
+      "description": "Tiêu đề và hai nút bên trái, lưới 2 x 2 số liệu có featured icon bên phải.",
       "dependencies": ["@healing-icons/react"],
       "registryDependencies": [
         "@healing/utils",
@@ -7441,7 +7441,7 @@
       "name": "metrics-07",
       "type": "registry:block",
       "title": "Metrics split image",
-      "description": "Metrics section with a centered header and a 2x2 metric grid beside an image.",
+      "description": "Section số liệu: đầu căn giữa, lưới 2x2 số liệu cạnh ảnh.",
       "registryDependencies": ["@healing/utils", "@healing/tokens"],
       "docs": "Docs: https://healing-ui.vercel.app/blocks/metrics#metrics-07",
       "files": [
@@ -7460,7 +7460,7 @@
       "name": "metrics-08",
       "type": "registry:block",
       "title": "Metrics image left",
-      "description": "Metrics section with an image on the left and heading plus 2x2 metrics on the right.",
+      "description": "Section số liệu: ảnh bên trái, tiêu đề và lưới 2x2 số liệu bên phải.",
       "registryDependencies": ["@healing/utils", "@healing/tokens"],
       "docs": "Docs: https://healing-ui.vercel.app/blocks/metrics#metrics-08",
       "files": [
@@ -7479,7 +7479,7 @@
       "name": "metrics-09",
       "type": "registry:block",
       "title": "Metrics image cards",
-      "description": "Metrics section with three glass cards over an image.",
+      "description": "Section số liệu: ba thẻ kính chữ trắng đặt trên ảnh.",
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -7502,7 +7502,7 @@
       "name": "metrics-10",
       "type": "registry:block",
       "title": "Metrics brand image cards",
-      "description": "Brand metrics section with heading, actions and light glass cards over an image.",
+      "description": "Section số liệu nền brand: tiêu đề, hai nút, ba thẻ kính sáng đè lên ảnh.",
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -8195,13 +8195,13 @@
       "name": "contact-20",
       "type": "registry:block",
       "title": "Contact 20",
-      "description": "Section liên hệ theo Figma Contact section (vector-map-03): bản đồ chấm thế giới có ghim, tooltip, ba kênh liên hệ.",
+      "description": "Section liên hệ theo Figma Contact section (vector-map-03): bản đồ chấm thế giới có ghim mở địa chỉ văn phòng (màn hẹp viết thành danh sách), ba kênh liên hệ.",
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
         "@healing/badge",
         "@healing/link",
-        "@healing/tooltip"
+        "@healing/popover"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/blocks/contact#contact-20",
       "files": [
@@ -8236,7 +8236,7 @@
         "@healing/link",
         "@healing/tabs",
         "@healing/badge",
-        "@healing/tooltip"
+        "@healing/popover"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/blocks/contact#contact-21",
       "files": [
@@ -8299,7 +8299,7 @@
         "@healing/link",
         "@healing/tabs",
         "@healing/badge",
-        "@healing/tooltip"
+        "@healing/popover"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/blocks/contact#contact-22",
       "files": [
@@ -8362,7 +8362,7 @@
         "@healing/link",
         "@healing/tabs",
         "@healing/badge",
-        "@healing/tooltip"
+        "@healing/popover"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/blocks/contact#contact-23",
       "files": [
@@ -8425,7 +8425,7 @@
         "@healing/link",
         "@healing/tabs",
         "@healing/badge",
-        "@healing/tooltip"
+        "@healing/popover"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/blocks/contact#contact-24",
       "files": [
@@ -8488,7 +8488,7 @@
         "@healing/link",
         "@healing/tabs",
         "@healing/badge",
-        "@healing/tooltip"
+        "@healing/popover"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/blocks/contact#contact-25",
       "files": [
@@ -8551,7 +8551,7 @@
         "@healing/link",
         "@healing/tabs",
         "@healing/badge",
-        "@healing/tooltip"
+        "@healing/popover"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/blocks/contact#contact-26",
       "files": [
@@ -8614,7 +8614,7 @@
         "@healing/link",
         "@healing/tabs",
         "@healing/badge",
-        "@healing/tooltip"
+        "@healing/popover"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/blocks/contact#contact-27",
       "files": [
@@ -8661,7 +8661,7 @@
       "name": "contact-28",
       "type": "registry:block",
       "title": "Contact 28",
-      "description": "Đầu trang Liên hệ theo Figma Contact page header (map-02): Header section căn giữa, bản đồ chấm có ghim văn phòng và ba kênh liên hệ.",
+      "description": "Đầu trang Liên hệ theo Figma Contact page header (map-02): Header section căn giữa, bản đồ chấm có ghim văn phòng (màn hẹp là danh sách địa chỉ) và ba kênh liên hệ.",
       "dependencies": ["@healing-icons/react"],
       "registryDependencies": [
         "@healing/utils",
@@ -8677,7 +8677,7 @@
         "@healing/link",
         "@healing/tabs",
         "@healing/badge",
-        "@healing/tooltip"
+        "@healing/popover"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/blocks/contact#contact-28",
       "files": [
@@ -10653,7 +10653,7 @@
       "name": "testimonial-02",
       "type": "registry:block",
       "title": "Testimonial logo",
-      "description": "Centered testimonial with a company logo above the quote.",
+      "description": "Section trích dẫn căn giữa có logo công ty phía trên.",
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -10680,7 +10680,7 @@
       "name": "testimonial-03",
       "type": "registry:block",
       "title": "Testimonial logos",
-      "description": "Centered testimonial with a customer logo strip; one logo with arrows on mobile.",
+      "description": "Section trích dẫn căn giữa kèm dải logo khách hàng; mobile xem từng logo bằng nút mũi tên.",
       "dependencies": ["@healing-icons/react"],
       "registryDependencies": [
         "@healing/utils",
@@ -10708,7 +10708,7 @@
       "name": "testimonial-04",
       "type": "registry:block",
       "title": "Testimonial image",
-      "description": "Left-aligned testimonial with a square image and star rating.",
+      "description": "Section trích dẫn căn trái cạnh ảnh vuông, có đánh giá sao.",
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -10731,7 +10731,7 @@
       "name": "testimonial-05",
       "type": "registry:block",
       "title": "Testimonial card",
-      "description": "Centered testimonial inside a card with a subheading.",
+      "description": "Section trích dẫn căn giữa trong thẻ, có dòng phụ.",
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -10754,7 +10754,7 @@
       "name": "testimonial-06",
       "type": "registry:block",
       "title": "Testimonial card video",
-      "description": "Testimonial carousel card with a video thumbnail beside it.",
+      "description": "Thẻ trích dẫn chuyển slide bên trái, ảnh có nút phát video bên phải.",
       "dependencies": ["@healing-icons/react"],
       "registryDependencies": [
         "@healing/utils",
@@ -10780,7 +10780,7 @@
       "name": "testimonial-07",
       "type": "registry:block",
       "title": "Testimonial split image",
-      "description": "Testimonial carousel with arrows beside a full-bleed image with a floating name card.",
+      "description": "Trích dẫn chuyển slide bằng nút mũi tên, nửa phải là ảnh có thẻ tên nổi.",
       "dependencies": ["@healing-icons/react"],
       "registryDependencies": [
         "@healing/utils",
@@ -10804,7 +10804,7 @@
       "name": "testimonial-08",
       "type": "registry:block",
       "title": "Testimonial image panel",
-      "description": "Testimonial carousel with stars and an image with a name panel.",
+      "description": "Trích dẫn có sao chuyển slide, ảnh bên phải có dải tên ở đáy.",
       "dependencies": ["@healing-icons/react"],
       "registryDependencies": [
         "@healing/utils",
@@ -10828,7 +10828,7 @@
       "name": "testimonial-09",
       "type": "registry:block",
       "title": "Testimonial image right",
-      "description": "Testimonial carousel with stars and avatar beside an image.",
+      "description": "Trích dẫn có sao và avatar chuyển slide, ảnh bên phải.",
       "dependencies": ["@healing-icons/react"],
       "registryDependencies": [
         "@healing/utils",
@@ -10853,7 +10853,7 @@
       "name": "testimonial-10",
       "type": "registry:block",
       "title": "Testimonial abstract image",
-      "description": "Testimonial carousel beside an abstract collage of images.",
+      "description": "Trích dẫn chuyển slide cạnh cụm ảnh đặt tự do.",
       "dependencies": ["@healing-icons/react"],
       "registryDependencies": [
         "@healing/utils",
@@ -10878,7 +10878,7 @@
       "name": "testimonial-11",
       "type": "registry:block",
       "title": "Testimonial logo cards",
-      "description": "Grid of review cards with company logos and verified ticks.",
+      "description": "Lưới 4 thẻ đánh giá có logo công ty và tích xác minh.",
       "dependencies": ["@healing-icons/react"],
       "registryDependencies": [
         "@healing/utils",
@@ -10906,7 +10906,7 @@
       "name": "testimonial-12",
       "type": "registry:block",
       "title": "Testimonial wall",
-      "description": "Wall of love grid of review cards with stars and verified ticks.",
+      "description": "Lưới 6 thẻ đánh giá có sao và tích xác minh (wall of love).",
       "dependencies": ["@healing-icons/react"],
       "registryDependencies": [
         "@healing/utils",
@@ -10931,7 +10931,7 @@
       "name": "testimonial-13",
       "type": "registry:block",
       "title": "Testimonial masonry",
-      "description": "Staggered three-column review cards with logos and a fading bottom edge.",
+      "description": "Lưới so le 3 cột thẻ đánh giá có logo, đáy mờ dần.",
       "dependencies": ["@healing-icons/react"],
       "registryDependencies": [
         "@healing/utils",
@@ -10959,7 +10959,7 @@
       "name": "testimonial-14",
       "type": "registry:block",
       "title": "Testimonial glass cards",
-      "description": "Horizontal scrolling image cards with a frosted name panel (floating or full width) and a quote revealed on hover.",
+      "description": "Dải ảnh cuộn ngang, khung tên kính mờ nổi hoặc sát mép, trích dẫn hiện khi rê chuột; màn cảm ứng thì hiện sẵn.",
       "dependencies": ["@healing-icons/react"],
       "registryDependencies": [
         "@healing/utils",
@@ -10985,7 +10985,7 @@
       "name": "testimonial-15",
       "type": "registry:block",
       "title": "Testimonial glass grid",
-      "description": "Three-column grid of image cards with a frosted name panel; on small screens shows three cards and a Load more button.",
+      "description": "Lưới 3 cột thẻ ảnh có khung tên kính mờ; mobile hiện 3 thẻ và nút Load more.",
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -11009,7 +11009,7 @@
       "name": "testimonial-16",
       "type": "registry:block",
       "title": "Testimonial case studies",
-      "description": "Horizontal scrolling colored cards with a frosted quote panel, a Read case study link and a company logo.",
+      "description": "Dải thẻ màu cuộn ngang: khung kính có trích dẫn, link Read case study và logo công ty.",
       "dependencies": ["@healing-icons/react"],
       "registryDependencies": [
         "@healing/utils",
@@ -11064,7 +11064,7 @@
       "name": "team-02",
       "type": "registry:block",
       "title": "Team centered",
-      "description": "Centered four-column grid of team members with avatar, name and role.",
+      "description": "Lưới 4 cột thành viên căn giữa: avatar, tên, chức danh.",
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -11087,7 +11087,7 @@
       "name": "team-03",
       "type": "registry:block",
       "title": "Team grid",
-      "description": "Four-column grid of team members with avatar, bio and social links.",
+      "description": "Lưới 4 cột thành viên chữ trái: avatar, giới thiệu, mạng xã hội.",
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -11111,7 +11111,7 @@
       "name": "team-04",
       "type": "registry:block",
       "title": "Team cards",
-      "description": "Four-column grid of gray team member cards with header actions.",
+      "description": "Thẻ thành viên nền xám 4 cột, đầu trang có hai nút.",
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -11136,7 +11136,7 @@
       "name": "team-05",
       "type": "registry:block",
       "title": "Team image cards",
-      "description": "Four-column grid of team members with square photos and bios, centered header with actions.",
+      "description": "Lưới 4 cột thành viên có ảnh vuông và giới thiệu, đầu trang căn giữa có hai nút.",
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -11159,7 +11159,7 @@
       "name": "team-06",
       "type": "registry:block",
       "title": "Team image grid",
-      "description": "Four-column grid of team members with square photos and a left-aligned header with actions.",
+      "description": "Lưới 4 cột thành viên có ảnh vuông, đầu trang chữ trái có hai nút bên phải.",
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -11182,7 +11182,7 @@
       "name": "team-07",
       "type": "registry:block",
       "title": "Team image left",
-      "description": "Two-column grid of team members with the photo on the left, bio and social links on the right.",
+      "description": "Lưới 2 cột thành viên ảnh bên trái, giới thiệu và mạng xã hội bên phải.",
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -11205,7 +11205,7 @@
       "name": "team-08",
       "type": "registry:block",
       "title": "Team carousel",
-      "description": "Horizontally scrolling row of team members with square photos and arrow buttons.",
+      "description": "Dải thành viên cuộn ngang có ảnh vuông, nút mũi tên cuộn từng thẻ.",
       "dependencies": ["@healing-icons/react"],
       "registryDependencies": [
         "@healing/utils",
@@ -11230,7 +11230,7 @@
       "name": "team-09",
       "type": "registry:block",
       "title": "Team glass cards",
-      "description": "Three-column grid of photo cards with a floating frosted name panel and a centered header.",
+      "description": "Lưới 3 cột thẻ ảnh có khung tên kính mờ nổi, đầu trang căn giữa có hai nút.",
       "dependencies": ["@healing-icons/react"],
       "registryDependencies": [
         "@healing/utils",
@@ -11255,7 +11255,7 @@
       "name": "team-10",
       "type": "registry:block",
       "title": "Team glass grid",
-      "description": "Three-column grid of photo cards with a full-width frosted name panel and a left-aligned header.",
+      "description": "Lưới 3 cột thẻ ảnh có khung tên kính mờ sát mép, đầu trang chữ trái.",
       "dependencies": ["@healing-icons/react"],
       "registryDependencies": [
         "@healing/utils",
@@ -11280,7 +11280,7 @@
       "name": "team-11",
       "type": "registry:block",
       "title": "Team glass split",
-      "description": "Header column on the left with a two-column grid of four frosted photo cards.",
+      "description": "Đầu trang cột trái, lưới 2 cột 4 thẻ ảnh kính mờ bên phải.",
       "dependencies": ["@healing-icons/react"],
       "registryDependencies": [
         "@healing/utils",
@@ -11305,7 +11305,7 @@
       "name": "team-12",
       "type": "registry:block",
       "title": "Team glass carousel",
-      "description": "Horizontally scrolling frosted photo cards with arrow buttons.",
+      "description": "Dải thẻ ảnh kính mờ cuộn ngang, nút mũi tên cuộn từng thẻ.",
       "dependencies": ["@healing-icons/react"],
       "registryDependencies": [
         "@healing/utils",
@@ -11331,7 +11331,7 @@
       "name": "team-13",
       "type": "registry:block",
       "title": "Team collage",
-      "description": "Collage of large and small frosted photo cards with a centered header.",
+      "description": "Cụm thẻ ảnh kính mờ lớn nhỏ xen kẽ, đầu trang căn giữa có hai nút.",
       "dependencies": ["@healing-icons/react"],
       "registryDependencies": [
         "@healing/utils",
@@ -11356,7 +11356,7 @@
       "name": "team-14",
       "type": "registry:block",
       "title": "Team collage split",
-      "description": "Header on the left with a free-form collage of five photos on the right.",
+      "description": "Đầu trang bên trái, cụm 5 ảnh đặt tự do bên phải.",
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -13277,7 +13277,7 @@
       "name": "social-proof-02",
       "type": "registry:block",
       "title": "Social proof: cards",
-      "description": "Social proof section with a grid of company logo cards, default and brand themes.",
+      "description": "Lưới 8 thẻ logo công ty (style badge); hai theme default và brand.",
       "registryDependencies": ["@healing/utils", "@healing/tokens"],
       "docs": "Docs: https://healing-ui.vercel.app/blocks/social-proof#social-proof-02",
       "files": [
@@ -13300,7 +13300,7 @@
       "name": "social-proof-03",
       "type": "registry:block",
       "title": "Social proof: masked",
-      "description": "Social proof section with a single row of company logos fading at both edges, default and brand themes.",
+      "description": "Dải logo một hàng, hai mép mờ dần; hai theme default và brand.",
       "registryDependencies": ["@healing/utils", "@healing/tokens"],
       "docs": "Docs: https://healing-ui.vercel.app/blocks/social-proof#social-proof-03",
       "files": [
@@ -13323,7 +13323,7 @@
       "name": "social-proof-04",
       "type": "registry:block",
       "title": "Social proof: dual",
-      "description": "Social proof section with two rows of company logos, default and brand themes.",
+      "description": "Hai hàng logo công ty; hai theme default và brand.",
       "registryDependencies": ["@healing/utils", "@healing/tokens"],
       "docs": "Docs: https://healing-ui.vercel.app/blocks/social-proof#social-proof-04",
       "files": [
@@ -13346,7 +13346,7 @@
       "name": "social-proof-05",
       "type": "registry:block",
       "title": "Social proof: card",
-      "description": "Social proof section with company logos inside a card, default and brand themes.",
+      "description": "Dải logo công ty trong thẻ nền xám; hai theme default và brand.",
       "registryDependencies": ["@healing/utils", "@healing/tokens"],
       "docs": "Docs: https://healing-ui.vercel.app/blocks/social-proof#social-proof-05",
       "files": [
@@ -14559,8 +14559,7 @@
         "@healing/skeleton",
         "@healing/table",
         "@healing/toast",
-        "@healing/toolbar",
-        "@healing/tooltip"
+        "@healing/toolbar"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/blocks/data-table#data-table-01",
       "files": [
@@ -15694,7 +15693,6 @@
         "@healing/date-picker",
         "@healing/drawer",
         "@healing/empty-state",
-        "@healing/featured-icon",
         "@healing/input",
         "@healing/input-group",
         "@healing/kbd",
@@ -15830,7 +15828,6 @@
         "@healing/combobox",
         "@healing/drawer",
         "@healing/empty-state",
-        "@healing/featured-icon",
         "@healing/icon-button",
         "@healing/input",
         "@healing/input-group",
@@ -15899,7 +15896,6 @@
         "@healing/combobox",
         "@healing/drawer",
         "@healing/empty-state",
-        "@healing/featured-icon",
         "@healing/icon-button",
         "@healing/input",
         "@healing/input-group",
@@ -15969,7 +15965,6 @@
         "@healing/date-picker",
         "@healing/drawer",
         "@healing/empty-state",
-        "@healing/featured-icon",
         "@healing/field",
         "@healing/icon-button",
         "@healing/input",
@@ -16061,7 +16056,6 @@
         "@healing/date-picker",
         "@healing/drawer",
         "@healing/empty-state",
-        "@healing/featured-icon",
         "@healing/input",
         "@healing/input-group",
         "@healing/kbd",
@@ -16143,7 +16137,6 @@
         "@healing/combobox",
         "@healing/drawer",
         "@healing/empty-state",
-        "@healing/featured-icon",
         "@healing/input",
         "@healing/input-group",
         "@healing/kbd",
@@ -16218,7 +16211,6 @@
         "@healing/date-picker",
         "@healing/drawer",
         "@healing/empty-state",
-        "@healing/featured-icon",
         "@healing/input",
         "@healing/input-group",
         "@healing/link",
@@ -16965,7 +16957,7 @@
       "name": "pricing-03",
       "type": "registry:block",
       "title": "Pricing 03",
-      "description": "Đầu trang bảng giá theo Figma Pricing page header (large-table-01): Tabs track chuyển Monthly/Annual, bảng so sánh tính năng ba gói có tooltip giải thích.",
+      "description": "Đầu trang bảng giá theo Figma Pricing page header (large-table-01): Tabs track chuyển Monthly/Annual, bảng so sánh tính năng ba gói có Popover giải thích (rê chuột, bấm hoặc chạm).",
       "dependencies": ["@healing-icons/react"],
       "registryDependencies": [
         "@healing/utils",
@@ -16973,7 +16965,7 @@
         "@healing/badge",
         "@healing/button",
         "@healing/tabs",
-        "@healing/tooltip"
+        "@healing/popover"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/blocks/pricing#pricing-03",
       "files": [
@@ -17611,11 +17603,11 @@
         "@healing/badge",
         "@healing/featured-icon",
         "@healing/tabs",
-        "@healing/tooltip",
         "@healing/slider",
         "@healing/field",
         "@healing/input",
-        "@healing/input-group"
+        "@healing/input-group",
+        "@healing/popover"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/blocks/pricing#pricing-20",
       "files": [
@@ -18359,7 +18351,7 @@
       "name": "blog-post-04",
       "type": "registry:block",
       "title": "Blog post: simple",
-      "description": "Long-form policy page with a centered header, view tabs and rich text body.",
+      "description": "Trang văn bản dài (chính sách, điều khoản): đầu trang căn giữa có Tabs đổi toàn văn và tóm tắt, thân bài không ảnh.",
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -18382,7 +18374,7 @@
       "name": "blog-post-05",
       "type": "registry:block",
       "title": "Blog post: large image with newsletter",
-      "description": "Blog post page with a wide cover image, author row and a newsletter sidebar.",
+      "description": "Trang bài viết có ảnh bìa rộng, hàng tác giả và ngày, thân bài kèm cột thẻ đăng ký bản tin.",
       "dependencies": ["@healing-icons/react"],
       "registryDependencies": [
         "@healing/utils",
@@ -18413,7 +18405,7 @@
       "name": "blog-post-06",
       "type": "registry:block",
       "title": "Blog post: split image",
-      "description": "Blog post page with a split text and image header, rich text body and share links.",
+      "description": "Trang bài viết có đầu trang chia đôi chữ và ảnh, thân bài, chia sẻ cuối bài.",
       "dependencies": ["@healing-icons/react"],
       "registryDependencies": [
         "@healing/utils",
@@ -18440,7 +18432,7 @@
       "name": "blog-post-07",
       "type": "registry:block",
       "title": "Blog post: image left",
-      "description": "Story-style blog post page with an image on the left, location heading and author, rich text body and share links.",
+      "description": "Trang bài viết dạng du ký: ảnh bên trái, chữ có icon vị trí và tác giả bên phải, thân bài, chia sẻ.",
       "dependencies": ["@healing-icons/react"],
       "registryDependencies": [
         "@healing/utils",
@@ -18467,7 +18459,7 @@
       "name": "blog-post-08",
       "type": "registry:block",
       "title": "Blog post: split framed image",
-      "description": "Blog post page with text on the left and a framed portrait image on a gray panel, rich text body and share links.",
+      "description": "Trang bài viết: chữ trái, ảnh đứng trên nền xám bên phải, thân bài, chia sẻ cuối bài.",
       "dependencies": ["@healing-icons/react"],
       "registryDependencies": [
         "@healing/utils",
@@ -18494,7 +18486,7 @@
       "name": "blog-post-09",
       "type": "registry:block",
       "title": "Blog post: table of contents",
-      "description": "Blog post page with a split header and a sticky sidebar: table of contents, contributors, newsletter and share links.",
+      "description": "Trang bài viết có thanh bên dính: mục lục, người đóng góp, đăng ký bản tin, chia sẻ.",
       "dependencies": ["@healing-icons/react"],
       "registryDependencies": [
         "@healing/utils",
@@ -18525,7 +18517,7 @@
       "name": "blog-post-10",
       "type": "registry:block",
       "title": "Blog post: sticky image",
-      "description": "Blog post page with a sticky image on the left, heading and rich text body on the right, and tags.",
+      "description": "Trang bài viết (podcast, phỏng vấn): ảnh dính bên trái, chữ và thân bài bên phải, hàng tag cuối bài.",
       "dependencies": ["@healing-icons/react"],
       "registryDependencies": [
         "@healing/utils",
@@ -18551,7 +18543,7 @@
       "name": "blog-post-11",
       "type": "registry:block",
       "title": "Blog post: featured with arrow",
-      "description": "Blog post page with a large heading, portrait image with a hand-drawn arrow, sticky table of contents and tags.",
+      "description": "Trang bài viết chữ lớn, ảnh đứng có mũi tên vẽ tay, thanh bên mục lục dính, hàng tag cuối bài.",
       "dependencies": ["@healing-icons/react"],
       "registryDependencies": [
         "@healing/utils",
@@ -18580,7 +18572,7 @@
       "name": "blog-post-12",
       "type": "registry:block",
       "title": "Blog post: brand header",
-      "description": "Blog post page with a centered brand-colored header, overlapping cover image, rich text body, tags and share links.",
+      "description": "Trang bài viết có đầu trang nền brand căn giữa, ảnh bìa đè lên đáy, tag và chia sẻ cuối bài.",
       "dependencies": ["@healing-icons/react"],
       "registryDependencies": [
         "@healing/utils",
@@ -18608,7 +18600,7 @@
       "name": "faq-02",
       "type": "registry:block",
       "title": "FAQ: cards",
-      "description": "FAQ section with card items, leading icons and a highlighted open item.",
+      "description": "Section hỏi đáp dạng thẻ: icon bên trái, mục đang mở có nền; hai theme default và brand.",
       "dependencies": ["@base-ui/react", "@healing-icons/react"],
       "registryDependencies": ["@healing/utils", "@healing/tokens"],
       "docs": "Docs: https://healing-ui.vercel.app/blocks/faq#faq-02",
@@ -18628,7 +18620,7 @@
       "name": "faq-03",
       "type": "registry:block",
       "title": "FAQ: split",
-      "description": "Two-column FAQ section with heading on the left and accordion on the right.",
+      "description": "Section hỏi đáp hai cột: chữ bên trái, danh sách hỏi đáp bên phải; hai theme default và brand.",
       "dependencies": ["@base-ui/react", "@healing-icons/react"],
       "registryDependencies": ["@healing/utils", "@healing/tokens"],
       "docs": "Docs: https://healing-ui.vercel.app/blocks/faq#faq-03",
@@ -18648,7 +18640,7 @@
       "name": "faq-04",
       "type": "registry:block",
       "title": "FAQ: split cards",
-      "description": "FAQ section with the heading on the left and card-style accordion items on the right, default and brand themes.",
+      "description": "Section hỏi đáp hai cột: chữ bên trái, hỏi đáp dạng thẻ bên phải; hai theme default và brand.",
       "dependencies": ["@base-ui/react", "@healing-icons/react"],
       "registryDependencies": ["@healing/utils", "@healing/tokens"],
       "docs": "Docs: https://healing-ui.vercel.app/blocks/faq#faq-04",
@@ -18668,7 +18660,7 @@
       "name": "faq-05",
       "type": "registry:block",
       "title": "FAQ: grid",
-      "description": "FAQ section with a three-column grid of always-open answers and a horizontal contact card, default and brand themes.",
+      "description": "Lưới 3 cột hỏi đáp luôn mở, có link Learn more, thẻ liên hệ ngang; hai theme default và brand.",
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -18692,7 +18684,7 @@
       "name": "faq-06",
       "type": "registry:block",
       "title": "FAQ: icon grid centered",
-      "description": "Centered FAQ section with a three-column grid of featured-icon answers and a contact card with avatars, default and brand themes.",
+      "description": "Lưới 3 cột hỏi đáp căn giữa có featured icon, thẻ liên hệ có nhóm avatar; hai theme default và brand.",
       "dependencies": ["@healing-icons/react"],
       "registryDependencies": [
         "@healing/utils",
@@ -18718,7 +18710,7 @@
       "name": "faq-07",
       "type": "registry:block",
       "title": "FAQ: icon grid",
-      "description": "FAQ section with a left-aligned three-column grid of featured-icon answers and a horizontal contact card, default and brand themes.",
+      "description": "Lưới 3 cột hỏi đáp căn trái có featured icon, thẻ liên hệ ngang; hai theme default và brand.",
       "dependencies": ["@healing-icons/react"],
       "registryDependencies": [
         "@healing/utils",
@@ -18743,7 +18735,7 @@
       "name": "faq-08",
       "type": "registry:block",
       "title": "FAQ: icon list with image",
-      "description": "FAQ section with a featured-icon list beside an image, default and brand themes.",
+      "description": "Danh sách hỏi đáp có featured icon bên cạnh ảnh; hai theme default và brand.",
       "dependencies": ["@healing-icons/react"],
       "registryDependencies": [
         "@healing/utils",

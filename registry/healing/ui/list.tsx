@@ -98,7 +98,8 @@ function useSwipe(leadingCount: number, trailingCount: number) {
   const handlers = enabled
     ? {
         onPointerDown: (e: React.PointerEvent) => {
-          if (e.button !== 0) return
+          // Kéo trong menu mở từ dòng không phải là vuốt dòng.
+          if (e.button !== 0 || !e.currentTarget.contains(e.target as Node)) return
           start.current = { x: e.clientX, y: e.clientY, base: offset, active: false }
           moved.current = false
         },

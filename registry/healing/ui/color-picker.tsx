@@ -493,8 +493,8 @@ function ColorNumberInput({
         }
       }}
       className={cn(
-        // Đệm phải nhỏ để "100%" không bị cắt trong ô rộng 56.
-        "w-full min-w-0 bg-transparent pr-xs pl-lg text-sm text-primary outline-none",
+        // Đệm phải nhỏ để "100%" không bị cắt trong ô rộng 56; máy cảm ứng chữ 16 px nên bớt cả đệm trái.
+        "w-full min-w-0 bg-transparent pr-xs pl-lg text-sm text-primary outline-none pointer-coarse:pl-md",
         className
       )}
     />
@@ -534,8 +534,8 @@ function HexInput({
       }}
       className={cn(
         "w-full min-w-0 flex-1 bg-transparent pr-lg pl-md text-sm text-primary uppercase tabular-nums outline-none",
-        // Danh sách điểm màu của Gradient picker ở màn 320: bớt đệm để đủ chỗ cho sáu số.
-        "@max-[17rem]/stops:px-xs",
+        // Danh sách điểm màu của Gradient picker ở màn 320: bớt đệm để đủ chỗ cho sáu số (máy cảm ứng chữ to hơn).
+        "@max-[17rem]/stops:px-xs pointer-coarse:@max-[17rem]/stops:px-xxs",
         className
       )}
     />

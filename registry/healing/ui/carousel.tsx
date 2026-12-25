@@ -117,7 +117,7 @@ function Carousel({
   setApi,
   className,
   children,
-  onKeyDownCapture,
+  onKeyDown,
   onMouseEnter,
   onMouseLeave,
   onFocusCapture,
@@ -269,9 +269,11 @@ function Carousel({
   }, [api, setApi])
 
   const handleKeyDown = (event: React.KeyboardEvent<HTMLElement>) => {
-    onKeyDownCapture?.(event)
+    onKeyDown?.(event)
     const target = event.target as HTMLElement
-    if (event.defaultPrevented || target.closest("input, textarea, select, [contenteditable=true]")) return
+    // Tabs, Radio, Menu trong slide nhận phím trước: đã dùng phím mũi tên thì slide đứng yên. Khung nổi mở từ slide cũng gửi phím tới đây.
+    if (event.defaultPrevented || !event.currentTarget.contains(target)) return
+    if (target.closest("input, textarea, select, [contenteditable=true]")) return
     if (event.key === (vertical ? "ArrowUp" : "ArrowLeft")) {
       event.preventDefault()
       scrollPrevious()
@@ -289,7 +291,7 @@ function Carousel({
         data-orientation={orientation}
         aria-roledescription="carousel"
         aria-label={ariaLabel}
-        onKeyDownCapture={handleKeyDown}
+        onKeyDown={handleKeyDown}
         onMouseEnter={(e) => {
           onMouseEnter?.(e)
           setHovered(true)

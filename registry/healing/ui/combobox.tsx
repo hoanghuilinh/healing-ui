@@ -450,7 +450,8 @@ function ComboboxChipsInput({ className, onKeyDown, ...props }: Omit<ComboboxPri
       data-slot="input-group-control"
       className={cn(
         "h-6 w-full min-w-16 flex-1 bg-transparent text-primary outline-none placeholder:text-placeholder disabled:cursor-not-allowed",
-        size === "xs" || size === "sm" ? "h-5 text-sm" : "text-md",
+        // Máy cảm ứng: chữ gõ là 16/24 (typography.css), hàng thẻ chỉ cao 20 nên ô gõ lấn ra 2 px mỗi bên.
+        size === "xs" || size === "sm" ? "h-5 text-sm pointer-coarse:-my-xxs pointer-coarse:h-6" : "text-md",
         className
       )}
       onKeyDown={keepValueOnEscape(onKeyDown)}

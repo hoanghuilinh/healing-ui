@@ -139,7 +139,7 @@ export function TestimonialGlassCards({
                       : "px-2xl pt-2xl pb-3xl tablet:p-4xl"
                   )}
                 >
-                  <div className="grid grid-rows-[0fr] transition-[grid-template-rows] duration-200 ease-enter group-focus-within:grid-rows-[1fr] group-hover:grid-rows-[1fr] motion-reduce:transition-none">
+                  <div className="grid grid-rows-[0fr] transition-[grid-template-rows] duration-200 ease-enter group-focus-within:grid-rows-[1fr] group-hover:grid-rows-[1fr] motion-reduce:transition-none [@media(hover:none)]:grid-rows-[1fr]">
                     <blockquote className="overflow-hidden text-xl font-semibold">
                       <p className="pb-4xl">{t.quote}</p>
                     </blockquote>

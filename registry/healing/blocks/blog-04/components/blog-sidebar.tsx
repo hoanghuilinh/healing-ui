@@ -29,7 +29,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/registry/healing/ui/
 // Thẻ bài (Figma Blog post card simple-04): ảnh tỉ lệ 3:2 (mobile cao 240), dải kính tối cao 80 ở đáy ảnh (nền đen 60%, viền trên
 // trắng 30%, mờ nền 24, sau là gradient overlay-shade), đệm 20, chữ trắng Text sm: tác giả Semibold và ngày bên trái, chủ đề bên phải; dưới ảnh
 // cách 16: tiêu đề Text lg Semibold, tóm tắt Text md (cách 4), Link md "Read post" có mũi tên (cách 20).
-// Lưới 2 cột cách 32, hàng cách 48 (tablet 1 cột vì thanh bên chiếm chỗ; mobile 6 bài như Figma).
+// Lưới 2 cột cách 32, hàng cách 48 (tablet 1 cột vì thanh bên chiếm chỗ; mobile đủ bài như blog-02).
 // Ảnh là ô nền bg-overlay tối để chữ trắng đủ tương phản khi chưa có ảnh thật.
 // Phân trang page-minimal-center-aligned: Previous, Next là Button secondary hai đầu, số ở giữa; mobile nút icon.
 
@@ -130,8 +130,6 @@ const POSTS: BlogPost[] = [
 const ALL = "all"
 const CATEGORIES = ["Design", "Product", "Software Development", "Customer Success", "Leadership", "Management"]
 const PAGES = 10
-// Figma mobile: 6 bài mỗi trang (desktop 8).
-const MOBILE_POSTS = 6
 
 function BlogPostCard({ post }: { post: BlogPost }) {
   return (
@@ -277,8 +275,8 @@ export function BlogSidebar({
                 <TabsContent key={category} value={category} className="min-w-0 flex-1">
                   {list.length === 0 ? <p className="py-5xl text-center text-md text-tertiary">No posts in this category yet.</p> : null}
                   <ul className="grid grid-cols-1 gap-y-7xl desktop:grid-cols-2 desktop:gap-x-5xl">
-                    {list.map((p, i) => (
-                      <li key={p.href} className={cn("flex", i >= MOBILE_POSTS && "hidden tablet:flex")}>
+                    {list.map((p) => (
+                      <li key={p.href} className="flex">
                         <BlogPostCard post={p} />
                       </li>
                     ))}

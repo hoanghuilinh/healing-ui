@@ -1,0 +1,200 @@
+import { expect, test, type Page } from "@playwright/test"
+
+import { settled } from "./settled"
+
+// Màn cảm ứng không rê chuột được: thứ gì chỉ hiện khi rê chuột thì phải có cách khác để thấy (docs/ui-rules.md, mục "Rê chuột và chạm").
+const PHONE = {
+  hasTouch: true,
+  isMobile: true,
+  viewport: { width: 390, height: 844 },
+}
+const TABLET = { ...PHONE, viewport: { width: 1180, height: 820 } }
+
+async function open(page: Page, path: string) {
+  await page.goto(path)
+  await page.waitForLoadState("networkidle")
+}
+
+test.describe("điện thoại", () => {
+  test.use(PHONE)
+
+  test("message: chạm vào tin thì cụm thao tác hiện; chạm lại, chạm tin khác thì ẩn; đang ẩn thì không nhận cú chạm", async ({
+    page,
+  }) => {
+    await open(page, "/review/nested-events")
+    const lan = page.getByRole("article", { name: "Lan" })
+    const minh = page.getByRole("article", { name: "Minh" })
+    const panel = (message: typeof lan) =>
+      message.locator("[data-slot=message-actions-anchor]")
+    const catchesTaps = (message: typeof lan) =>
+      panel(message).evaluate((el) => {
+        el.scrollIntoView({ block: "center", behavior: "instant" })
+        const box = el.getBoundingClientRect()
+        const at = document.elementFromPoint(
+          box.x + box.width / 2,
+          box.y + box.height / 2
+        )
+        return el.contains(at)
+      })
+    const text = (message: typeof lan) =>
+      message.getByText("Is the checkout ready?")
+
+    await expect(panel(lan)).toHaveCSS("opacity", "0")
+    expect(await catchesTaps(lan)).toBe(false)
+    await text(lan).tap({ position: { x: 20, y: 18 } })
+    await expect(panel(lan)).toHaveCSS("opacity", "1")
+    expect(await catchesTaps(lan)).toBe(true)
+    // Ngón tay cần vùng chạm rộng hơn hình: nút 20, chạm được 32.
+    expect(
+      await lan.getByRole("button", { name: "More" }).evaluate((el) => {
+        const box = el.getBoundingClientRect()
+        const hit = (x: number, y: number) =>
+          el.contains(document.elementFromPoint(x, y))
+        const y = box.y + box.height / 2
+        return [
+          box.width,
+          hit(box.x - 5, y),
+          hit(box.right + 5, y),
+          hit(box.x + 10, box.y - 5),
+          hit(box.x + 10, box.bottom + 5),
+        ]
+      })
+    ).toEqual([20, true, true, true, true])
+
+    await text(minh).tap({ position: { x: 20, y: 18 } })
+    await expect(panel(minh)).toHaveCSS("opacity", "1")
+    await expect(panel(lan)).toHaveCSS("opacity", "0")
+    await text(minh).tap({ position: { x: 20, y: 18 } })
+    await expect(panel(minh)).toHaveCSS("opacity", "0")
+
+    // Chạm vào link trong tin thì chỉ link đó chạy.
+    await lan.getByRole("link", { name: "Design file" }).tap()
+    await expect(page).toHaveURL(/#design$/)
+    await expect(lan).not.toHaveAttribute("data-tapped")
+  })
+
+  test("message: menu mở từ cụm thao tác thì cụm ở lại tới khi menu đóng", async ({
+    page,
+  }) => {
+    await open(page, "/review/nested-events")
+    const lan = page.getByRole("article", { name: "Lan" })
+    const panel = lan.locator("[data-slot=message-actions-anchor]")
+    await lan
+      .getByText("Is the checkout ready?")
+      .tap({ position: { x: 20, y: 18 } })
+    await lan.getByRole("button", { name: "More" }).tap()
+    const edit = page.getByRole("menuitem", { name: "Edit" })
+    await expect(edit).toBeVisible()
+    await settled(page.getByRole("menu"))
+    await expect(panel).toHaveCSS("opacity", "1")
+    await edit.tap()
+    await expect(page.getByRole("menu")).toHaveCount(0)
+    // Chọn trong menu không phải là chạm vào tin.
+    await page.getByRole("heading", { name: "Nested events" }).tap()
+    await expect(panel).toHaveCSS("opacity", "0")
+  })
+
+  test("property field: ô chọn luôn có mũi tên", async ({ page }) => {
+    await open(page, "/docs/components/property-field")
+    const panel = page.getByRole("region", { name: "Thuộc tính task" })
+    await expect(
+      panel.getByRole("button", { name: "Priority Empty" }).locator("svg")
+    ).toBeVisible()
+  })
+
+  // Lời giải thích sau icon dấu hỏi: chạm thì mở, chạm ra ngoài thì đóng.
+  for (const [path, button, title, text] of [
+    ["tooltip", "Trợ giúp: Mã số thuế", "Mã số thuế", "10 hoặc 13 chữ số"],
+    ["input-group", "Mã giới thiệu là gì?", "Mã giới thiệu", "Mã 6 ký tự"],
+    ["date-input", "Which time zone?", "Time zone", "your own time zone"],
+    ["metric", "Trợ giúp: Tỷ lệ chuyển đổi", "Tỷ lệ chuyển đổi", "Số phiên"],
+  ]) {
+    test(`${path}: chạm vào icon trợ giúp thì mở lời giải thích`, async ({
+      page,
+    }) => {
+      await open(page, `/docs/components/${path}`)
+      const help = page.getByRole("button", { name: button })
+      await help.tap()
+      const popup = page.getByRole("dialog", { name: title })
+      await expect(popup).toContainText(text)
+      await settled(popup)
+      const box = (await popup.boundingBox())!
+      expect(box.x).toBeGreaterThanOrEqual(0)
+      expect(box.x + box.width).toBeLessThanOrEqual(390)
+      await page.getByRole("heading", { level: 1 }).tap()
+      await expect(popup).toHaveCount(0)
+    })
+  }
+})
+
+for (const [device, use] of [
+  ["điện thoại", PHONE],
+  ["máy tính bảng", TABLET],
+] as const) {
+  test.describe(device, () => {
+    test.use(use)
+
+    for (const [name, card] of [
+      ["testimonial-14", "[data-slot=testimonial-glass-cards] li"],
+      ["testimonial-15", "[data-slot=testimonial-glass-grid-card]"],
+    ]) {
+      test(`${name}: trích dẫn hiện sẵn, nằm gọn trong ảnh`, async ({
+        page,
+      }) => {
+        await open(page, `/view/${name}`)
+        const cards = page.locator(card)
+        const quotes = await cards.evaluateAll((els) =>
+          els
+            .filter((el) => el.checkVisibility())
+            .map((el) => {
+              const quote = el.querySelector("blockquote")!
+              const glass = el.querySelector("figure")!
+              return {
+                open: quote.clientHeight > 60,
+                whole: quote.scrollHeight - quote.clientHeight,
+                inside:
+                  glass.getBoundingClientRect().top >=
+                  el.getBoundingClientRect().top,
+              }
+            })
+        )
+        expect(quotes.length).toBeGreaterThan(2)
+        expect(quotes).toEqual(
+          quotes.map(() => ({ open: true, whole: 0, inside: true }))
+        )
+      })
+    }
+  })
+}
+
+// Thông tin giấu sau một nút nhỏ trong block. Bảng giá có hai bố cục: bảng ngang trên máy tính bảng, từng gói xếp dọc trên điện thoại.
+// Bản đồ văn phòng chỉ có từ 1024 px; điện thoại viết thẳng địa chỉ (tests/blocks.spec.ts).
+for (const [name, button, title, text, devices] of [
+  ["pricing-03", /^About Users$/, "Users", "People who can sign in", "cả hai"],
+  ["pricing-20", /^About Users$/, "Users", "People who can sign in", "cả hai"],
+  ["contact-20", /^Melbourne/, /^Melbourne/, "100 Smith", "máy tính bảng"],
+  ["data-table-01", /more:/, "More teams", "Finance", "máy tính bảng"],
+] as const) {
+  for (const [device, use] of [
+    ["điện thoại", PHONE],
+    ["máy tính bảng", TABLET],
+  ] as const) {
+    if (devices !== "cả hai" && devices !== device) continue
+    test.describe(device, () => {
+      test.use(use)
+
+      test(`${name}: chạm thì mở, chạm ra ngoài thì đóng`, async ({ page }) => {
+        await open(page, `/view/${name}`)
+        await page.getByRole("button", { name: button }).first().tap()
+        const popup = page.getByRole("dialog", { name: title })
+        await expect(popup).toContainText(text)
+        await settled(popup)
+        const box = (await popup.boundingBox())!
+        expect(box.x).toBeGreaterThanOrEqual(0)
+        expect(box.x + box.width).toBeLessThanOrEqual(use.viewport.width)
+        await page.getByRole("heading").first().tap()
+        await expect(popup).toHaveCount(0)
+      })
+    })
+  }
+}

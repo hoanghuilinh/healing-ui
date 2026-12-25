@@ -309,6 +309,39 @@ files["dimension.css"] =
     overflow-wrap: break-word;
   }
 }
+${touchText()}`
+}
+
+/**
+ * iPhone phóng to cả trang khi người dùng chạm vào ô có chữ dưới 16 px, rồi để nguyên như vậy nên trang tràn ngang. Cỡ xs và sm của
+ * các ô dùng chữ 14 px. Khai báo lại biến ngay trên ô thì text-xs, text-sm của component lẫn của nơi dùng đều thành cỡ md (16/24) mà
+ * không cần luật nào mạnh hơn; font-size và line-height lo cho ô lấy chữ của khung ngoài (1lh trong line-height là của khung ngoài).
+ * Dòng phải cao 24: trình duyệt xén chữ ở mép dòng, dòng 20 làm mất dấu của chữ hoa như Ẩ, Ỗ. Theo loại con trỏ chứ không theo bề
+ * rộng màn: iPhone xoay ngang rộng hơn 768 px vẫn phóng.
+ */
+function touchText() {
+  const size = "max(16px, var(--font-size-text-md))"
+  const leading = "var(--line-height-text-md)"
+  const typed = [
+    'input:where(:not([type="button"], [type="submit"], [type="reset"]))',
+    "textarea",
+    "select",
+    '[contenteditable]:not([contenteditable="false"])',
+  ]
+  return `
+/* Máy cảm ứng: chữ trong ô gõ được không nhỏ hơn 16 px, nếu không iPhone phóng to cả trang khi chạm vào ô. */
+@layer base {
+  @media (pointer: coarse) {
+    ${typed.join(",\n    ")} {
+      --font-size-text-xs: ${size};
+      --font-size-text-sm: ${size};
+      --line-height-text-xs: ${leading};
+      --line-height-text-sm: ${leading};
+      font-size: max(16px, 1em);
+      line-height: max(${leading}, 1lh);
+    }
+  }
+}
 `
 }
 

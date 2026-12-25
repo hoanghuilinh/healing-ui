@@ -15,6 +15,13 @@ import {
   InputGroupAddon,
   InputGroupButton,
 } from "@/registry/healing/ui/input-group"
+import {
+  Popover,
+  PopoverContent,
+  PopoverDescription,
+  PopoverTitle,
+  PopoverTrigger,
+} from "@/registry/healing/ui/popover"
 
 /** Ngày sinh trong Field: nhãn tự nối với ô; gõ sai thì ô tự có câu lỗi, ngày sau hôm nay là lỗi của form. */
 export function DateInputFieldDemo() {
@@ -65,12 +72,25 @@ export function DateInputTimeDemo() {
       <FieldLabel>Meeting starts</FieldLabel>
       <DateInput showTime showIcon value={start} onValueChange={setStart}>
         <InputGroupAddon align="inline-end">
-          <InputGroupButton
-            icon={<CircleQuestionIcon />}
-            accessibleLabel="Which time zone?"
-            tooltip="Times are shown in your own time zone."
-            className="[&_svg]:size-4"
-          />
+          <Popover>
+            <PopoverTrigger
+              openOnHover
+              render={
+                <InputGroupButton
+                  icon={<CircleQuestionIcon />}
+                  accessibleLabel="Which time zone?"
+                  tooltip={false}
+                  className="[&_svg]:size-4"
+                />
+              }
+            />
+            <PopoverContent side="top" className="w-70 gap-xxs">
+              <PopoverTitle>Time zone</PopoverTitle>
+              <PopoverDescription>
+                Times are shown in your own time zone.
+              </PopoverDescription>
+            </PopoverContent>
+          </Popover>
         </InputGroupAddon>
       </DateInput>
       <FieldDescription>

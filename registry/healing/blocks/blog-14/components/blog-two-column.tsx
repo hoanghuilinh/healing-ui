@@ -25,7 +25,7 @@ import {
 // kèm gợi ý, nút xl "Get started") rộng 448 cách chữ 48 (mobile 32, xếp dọc). Phần bài đệm trên dưới 96 (mobile 64), các
 // khối cách 64 (mobile 48). Bài đầu (desktop) chiếm cả hàng: ảnh cao 424 (rộng phần còn lại) cách nội dung 32; nội dung rộng
 // 360: Badge group brand, tiêu đề Display xs và tóm tắt Text md (cách 8, cách Badge 16), tác giả Avatar lg 40 (cách 24).
-// Rồi lưới 2 cột (cách bài đầu 64) thẻ simple-02 cách 32, hàng cách 48 (mobile 1 cột, 6 bài kể cả bài đầu là thẻ thường như Figma).
+// Rồi lưới 2 cột (cách bài đầu 64) thẻ simple-02 cách 32, hàng cách 48 (mobile 1 cột, đủ bài như blog-02, bài đầu là thẻ thường).
 // Thẻ simple-02: ảnh 3:2 không bo, viền 1 vẽ phía trong (mobile cao 240); Badge group brand tĩnh (chủ đề và thời gian đọc).
 // Phân trang page-default shape square: Previous, Next dạng link hai đầu, số ở giữa; mobile nút icon và "Page 1 of 10".
 // Ảnh là ô nền bg-tertiary (ảnh mẫu của Figma không đưa vào registry).
@@ -136,8 +136,6 @@ const POSTS: BlogPost[] = [
 ]
 
 const PAGES = 10
-// Figma mobile: 6 bài mỗi trang (desktop 9 bài, bài đầu nổi bật).
-const MOBILE_POSTS = 6
 
 function PostAuthor({ post }: { post: BlogPost }) {
   return (
@@ -297,7 +295,7 @@ export function BlogTwoColumn({
         <div className="mx-auto flex max-w-[1280px] flex-col gap-7xl px-2xl tablet:gap-8xl tablet:px-3xl">
           <ul className="grid grid-cols-1 gap-y-7xl tablet:grid-cols-2 tablet:gap-x-5xl">
             {posts.map((p, i) => (
-              <li key={p.href} className={cn("flex", i === 0 && "desktop:col-span-2 desktop:mb-2xl", i >= MOBILE_POSTS && "hidden tablet:flex")}>
+              <li key={p.href} className={cn("flex", i === 0 && "desktop:col-span-2 desktop:mb-2xl")}>
                 {i === 0 ? (
                   <>
                     <div className="hidden w-full desktop:flex">

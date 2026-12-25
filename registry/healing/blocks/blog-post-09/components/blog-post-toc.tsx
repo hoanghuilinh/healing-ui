@@ -640,6 +640,7 @@ export function BlogPostToc({
             {children}
             <div className="flex flex-col gap-5xl desktop:hidden">
               <Contributors people={contributors} />
+              <Newsletter />
               <ShareIcons />
             </div>
           </div>

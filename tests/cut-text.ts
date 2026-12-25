@@ -1,4 +1,4 @@
-import type { Locator, Page } from "@playwright/test"
+import { expect, type Locator, type Page } from "@playwright/test"
 
 /**
  * Chữ bị khung `overflow-hidden` cắt mất, trong phần tử khớp `root` (mặc định cả trang). Chữ có dấu ba chấm, chữ trang trí, chữ
@@ -117,4 +117,67 @@ export const cutControls = (root: Locator) =>
         (el) =>
           `${el.getAttribute("aria-label") || el.innerText || el.tagName} bị khung cắt`
       )
+  })
+
+/** Đổi trang đang mở sang máy cảm ứng: `(pointer: coarse)`, `(hover: none)`. */
+export async function touchScreen(page: Page) {
+  const cdp = await page.context().newCDPSession(page)
+  await cdp.send("Emulation.setTouchEmulationEnabled", { enabled: true })
+  // Trình duyệt bỏ qua lệnh trên thì mọi phép đo sau đó vẫn là của chuột.
+  expect(
+    await page.evaluate(
+      () => matchMedia("(pointer: coarse) and (hover: none)").matches
+    )
+  ).toBe(true)
+}
+
+/**
+ * Ô gõ được mà chữ dưới 16 px (Safari trên iPhone phóng to cả trang khi chạm vào), hoặc chữ dài hơn chỗ trống trong ô. Dùng sau
+ * `touchScreen`.
+ */
+export const typedText = (page: Page) =>
+  page.evaluate(() => {
+    const untyped =
+      "[type=checkbox], [type=radio], [type=range], [type=file], [type=color], [type=hidden], [type=button], [type=submit], [type=reset], [type=image]"
+    const pen = document.createElement("canvas").getContext("2d")!
+    const errors: string[] = []
+    for (const el of document.querySelectorAll<HTMLElement>(
+      "input, textarea, select, [contenteditable]:not([contenteditable=false])"
+    )) {
+      const box = el.getBoundingClientRect()
+      if (
+        el.matches(untyped) ||
+        el.tabIndex < 0 ||
+        box.width <= 2 ||
+        !el.checkVisibility()
+      )
+        continue
+      const style = getComputedStyle(el)
+      const px = (value: string) => parseFloat(value)
+      const name = `ô "${el.getAttribute("aria-label") || (el as HTMLInputElement).placeholder || el.id || el.tagName}"`
+      if (px(style.fontSize) < 16)
+        errors.push(`${name} có chữ ${style.fontSize}`)
+      // Ô nhiều dòng tự xuống dòng. Không đo bằng scrollWidth: ô có padding thì Chrome báo thiếu.
+      const text =
+        el instanceof HTMLSelectElement
+          ? (el.selectedOptions[0]?.text ?? "")
+          : el instanceof HTMLInputElement
+            ? el.value || el.placeholder
+            : ""
+      pen.font = `${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`
+      const width = pen.measureText(
+        style.textTransform === "uppercase" ? text.toUpperCase() : text
+      ).width
+      const room =
+        box.width -
+        px(style.paddingLeft) -
+        px(style.paddingRight) -
+        px(style.borderLeftWidth) -
+        px(style.borderRightWidth)
+      if (width > room + 0.5)
+        errors.push(
+          `${name}: chữ "${text.slice(0, 30)}" dài hơn ô ${Math.ceil(width - room)} px`
+        )
+    }
+    return errors
   })

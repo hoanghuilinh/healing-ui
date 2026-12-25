@@ -6,19 +6,22 @@ import { cn } from "@/registry/healing/lib/utils"
 import { Badge } from "@/registry/healing/ui/badge"
 import { Link } from "@/registry/healing/ui/link"
 import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "@/registry/healing/ui/tooltip"
+  Popover,
+  PopoverContent,
+  PopoverDescription,
+  PopoverTitle,
+  PopoverTrigger,
+} from "@/registry/healing/ui/popover"
 
 // Block contact-20 (Figma Contact section 1438:267698, type vector-map-03): phần đầu căn giữa có Badge, bản đồ chấm thế giới có
 // ghim văn phòng, ba kênh liên hệ chữ giữa.
 // Đệm trên dưới 96 (mobile 64), khung 1280 lề 20 (mobile 16). Badge lg outline-pill brand cách tiêu đề 16, tiêu đề Display md,
 // mô tả Text xl (mobile lg) cách 20 (mobile 16); các khối cách 64 (mobile 48).
-// Bản đồ (.Vector map) 1024x488 giữa khung, chỉ hiện từ desktop (Figma: tablet và mobile bỏ bản đồ). Lưới chấm 184 x 87, bước 5,578 x
+// Bản đồ (.Vector map) 1024x488 giữa khung, chỉ hiện từ desktop. Khác Figma: tablet và mobile của Figma bỏ bản đồ nên không còn địa chỉ
+// nào, dù mô tả mời khách ghé; code viết địa chỉ thành danh sách. Lưới chấm 184 x 87, bước 5,578 x
 // 5,572, chấm bán kính 1,86 màu border-primary; dữ liệu nén theo hàng (mỗi đoạn 4 ký tự base36: cột đầu, số chấm) từ SVG 1,47MB của Figma.
-// Ghim (.Map location marker) 40x40: ba vòng fg-brand-secondary (ngoài 48 mờ 10%, giữa 28 mờ 20%, tâm 8); là nút có nhãn, hiện tooltip
-// (variant stroke) tên văn phòng và địa chỉ khi rê chuột hoặc focus. Figma tooltip có cờ quốc gia: code bỏ.
+// Ghim (.Map location marker) 40x40: ba vòng fg-brand-secondary (ngoài 48 mờ 10%, giữa 28 mờ 20%, tâm 8); là nút có nhãn, mở Popover
+// tên văn phòng và địa chỉ khi rê chuột, bấm hoặc chạm (Figma vẽ Tooltip stroke có cờ quốc gia: Tooltip không mở được bằng chạm, code bỏ cờ).
 // Kênh (.Contact text text-only-center-aligned): tên Text lg Semibold, mô tả Text md cách 4, link md cách 20 (mobile 16); 3 cột
 // cách 32, mobile xếp dọc cách 40. Figma chỉ có theme default.
 
@@ -187,7 +190,10 @@ export function ContactWorldMap({
   )
 }
 
-/** Bản đồ chấm có ghim văn phòng (chỉ từ desktop) và ba kênh liên hệ chữ giữa (.Contact text text-only-center-aligned). */
+/**
+ * Bản đồ chấm có ghim văn phòng (từ desktop; hẹp hơn thì ghim đè lên nhau nên viết thẳng địa chỉ thành danh sách) và ba kênh liên hệ chữ
+ * giữa (.Contact text text-only-center-aligned).
+ */
 export function ContactWorldMapBody({
   offices = OFFICES,
   channels = CHANNELS,
@@ -204,8 +210,9 @@ export function ContactWorldMapBody({
       >
         <WorldDots />
         {offices.map((office) => (
-          <Tooltip key={office.city}>
-            <TooltipTrigger
+          <Popover key={office.city}>
+            <PopoverTrigger
+              openOnHover
               render={
                 <button
                   type="button"
@@ -227,13 +234,30 @@ export function ContactWorldMapBody({
                 aria-hidden
                 className="relative size-2 rounded-full bg-fg-brand-secondary"
               />
-            </TooltipTrigger>
-            <TooltipContent variant="stroke" description={office.address}>
-              {office.city}
-            </TooltipContent>
-          </Tooltip>
+            </PopoverTrigger>
+            <PopoverContent side="top" className="gap-xxs text-xs">
+              <PopoverTitle className="text-xs">{office.city}</PopoverTitle>
+              <PopoverDescription className="text-xs font-medium">
+                {office.address}
+              </PopoverDescription>
+            </PopoverContent>
+          </Popover>
         ))}
       </div>
+      <ul
+        aria-label="Office locations"
+        className="grid gap-3xl tablet:grid-cols-3 tablet:gap-5xl desktop:hidden"
+      >
+        {offices.map((office) => (
+          <li
+            key={office.city}
+            className="flex flex-col gap-xxs text-center text-md"
+          >
+            <span className="font-semibold text-primary">{office.city}</span>
+            <span className="text-balance text-tertiary">{office.address}</span>
+          </li>
+        ))}
+      </ul>
       <ul className="grid gap-6xl tablet:grid-cols-3 tablet:gap-5xl">
         {channels.map((channel) => (
           <li

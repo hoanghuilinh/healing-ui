@@ -23,7 +23,7 @@ import {
 // Block blog-05 (Figma Blog page header 1398:3259, type simple-02): thư viện bài viết có ô đăng ký ở đầu trang.
 // Đầu trang nền bg-secondary, chữ giữa, đệm trên 96 dưới 160 (mobile 64, 128); tiêu đề Display lg, mô tả Text xl (mobile lg)
 // rộng tối đa 768; ô đăng ký email (Input lg cao 48 kèm gợi ý, nút xl "Subscribe") rộng 448 cách chữ 48 (mobile 32, xếp dọc).
-// Lưới bài kéo lên đè nền xám 96 (mobile 64), 3 cột cách 32, hàng cách 48 (tablet 2, mobile 1 cột, mobile 6 bài như Figma).
+// Lưới bài kéo lên đè nền xám 96 (mobile 64), 3 cột cách 32, hàng cách 48 (tablet 2, mobile 1 cột, đủ bài như blog-02).
 // Thẻ bài (Figma Blog post card simple-02): ảnh tỉ lệ 3:2 không bo, viền 1 vẽ phía trong (mobile cao 240) cách nội dung 16;
 // Badge group pill-color brand md tĩnh (Badge chủ đề và thời gian đọc) cách tiêu đề 12; tiêu đề Text lg Semibold và mũi tên 20,
 // tóm tắt Text md (cách 4); tác giả (Avatar lg, tên và ngày Text sm) cách 20. Cả thẻ bấm được qua link ở tiêu đề.
@@ -135,8 +135,6 @@ const POSTS: BlogPost[] = [
 ]
 
 const PAGES = 10
-// Figma mobile: 6 bài mỗi trang (desktop 9).
-const MOBILE_POSTS = 6
 
 function BlogPostCard({ post }: { post: BlogPost }) {
   return (
@@ -249,8 +247,8 @@ export function BlogLibrary({
       <section aria-label="Posts" className="relative -mt-8xl pb-8xl tablet:-mt-10xl tablet:pb-10xl">
         <div className="mx-auto flex max-w-[1280px] flex-col gap-7xl px-2xl tablet:gap-8xl tablet:px-3xl">
           <ul className="grid grid-cols-1 gap-y-7xl tablet:grid-cols-2 tablet:gap-x-5xl desktop:grid-cols-3">
-            {posts.map((p, i) => (
-              <li key={p.href} className={cn("flex", i >= MOBILE_POSTS && "hidden tablet:flex")}>
+            {posts.map((p) => (
+              <li key={p.href} className="flex">
                 <BlogPostCard post={p} />
               </li>
             ))}
