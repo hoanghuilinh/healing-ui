@@ -262,6 +262,18 @@
       ]
     },
     {
+      "name": "tab-stops",
+      "type": "registry:lib",
+      "title": "Tab stops",
+      "description": "Tìm các phần tử phím Tab dừng được trong một khung, và phím mũi tên cho hàng nút role=\"toolbar\" có nội dung tuỳ ý. Field, Message, Assistant message dùng.",
+      "files": [
+        {
+          "path": "registry/healing/lib/tab-stops.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "visible-area",
       "type": "registry:lib",
       "title": "Visible area",
@@ -294,6 +306,19 @@
       "files": [
         {
           "path": "registry/healing/lib/field-scope.tsx",
+          "type": "registry:lib"
+        }
+      ],
+      "registryDependencies": ["@healing/tab-stops"]
+    },
+    {
+      "name": "field-sizing",
+      "type": "registry:lib",
+      "title": "Field sizing",
+      "description": "Textarea cao theo chữ ở trình duyệt chưa có field-sizing của CSS (Safari trước 26.2, Firefox trước 152). Textarea, Input group, Prompt input, Editable heading dùng.",
+      "files": [
+        {
+          "path": "registry/healing/lib/field-sizing.ts",
           "type": "registry:lib"
         }
       ]
@@ -2583,7 +2608,8 @@
         "@healing/button",
         "@healing/icon-button",
         "@healing/textarea",
-        "@healing/field-scope"
+        "@healing/field-scope",
+        "@healing/field-sizing"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/input-group",
       "files": [
@@ -2602,7 +2628,8 @@
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
-        "@healing/field-scope"
+        "@healing/field-scope",
+        "@healing/field-sizing"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/textarea",
       "files": [
@@ -6201,7 +6228,8 @@
         "@healing/tokens",
         "@healing/labels",
         "@healing/button",
-        "@healing/button-utility"
+        "@healing/button-utility",
+        "@healing/tab-stops"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/assistant-message",
       "files": [
@@ -6221,7 +6249,8 @@
         "@healing/utils",
         "@healing/tokens",
         "@healing/labels",
-        "@healing/icon-button"
+        "@healing/icon-button",
+        "@healing/field-sizing"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/prompt-input",
       "files": [
@@ -6432,7 +6461,8 @@
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
-        "@healing/labels"
+        "@healing/labels",
+        "@healing/field-sizing"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/editable-heading",
       "files": [
@@ -6470,7 +6500,8 @@
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
-        "@healing/labels"
+        "@healing/labels",
+        "@healing/tab-stops"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/message",
       "files": [

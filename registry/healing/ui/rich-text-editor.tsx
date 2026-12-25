@@ -501,7 +501,14 @@ function toUrl(input: string) {
       : /^[a-z][a-z0-9+.-]*:(?!\d)/i.test(text)
         ? null
         : `https://${text}`
-  return withProtocol && URL.canParse(withProtocol) ? withProtocol : null
+  if (!withProtocol) return null
+  try {
+    // Dựng thử để kiểm: Safari trước 17 chưa có hàm kiểm riêng.
+    new URL(withProtocol)
+    return withProtocol
+  } catch {
+    return null
+  }
 }
 
 function LinkButton() {

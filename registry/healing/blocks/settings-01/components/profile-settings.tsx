@@ -107,7 +107,6 @@ export function ProfileSettings() {
           <Textarea
             name="bio"
             size="md"
-            rows={5}
             defaultValue="Product designer based in Melbourne. I care about clear interfaces and calm workflows."
           />
         </Field>

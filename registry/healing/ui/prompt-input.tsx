@@ -4,6 +4,7 @@ import * as React from "react"
 import { ArrowUpIcon, MediaStopIcon as MediaStopOutlineIcon, MicrophoneIcon, PaperclipIcon } from "@healing-icons/react"
 import { MediaStopIcon } from "@healing-icons/react/fill"
 
+import { rowsStyle, useFieldSizing } from "@/registry/healing/lib/field-sizing"
 import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 import { IconButton, type IconButtonProps } from "@/registry/healing/ui/icon-button"
@@ -182,15 +183,19 @@ function PromptInput({
 
 type PromptInputTextareaProps = Omit<React.ComponentProps<"textarea">, "value" | "defaultValue">
 
-/** Vùng chữ tự giãn: Enter gửi, Shift+Enter xuống dòng. stacked tối thiểu 2 dòng, inline 1 dòng. */
-function PromptInputTextarea({ className, placeholder, onKeyDown, onChange, ...props }: PromptInputTextareaProps) {
+/** Vùng chữ tự giãn: Enter gửi, Shift+Enter xuống dòng. Tối thiểu 2 dòng (stacked), 1 dòng (inline); đổi bằng rows. */
+function PromptInputTextarea({ className, placeholder, onKeyDown, onChange, rows: rowsProp, style, ref, ...props }: PromptInputTextareaProps) {
   const labels = useLabels("prompt-input", LABELS)
+  const box = useFieldSizing(ref)
   const { layout, size, value, setValue, disabled, listening, statusText, formRef } = usePromptInput()
+  const rows = rowsProp ?? (layout === "stacked" ? 2 : 1)
   return (
     <textarea
+      ref={box}
       data-slot="prompt-input-textarea"
       aria-label={props["aria-labelledby"] ? undefined : (props["aria-label"] ?? labels.message)}
-      rows={layout === "stacked" ? 2 : 1}
+      rows={rows}
+      style={rowsStyle(rows, style)}
       placeholder={listening ? statusText : (placeholder ?? labels.placeholder)}
       value={listening ? "" : value}
       readOnly={listening}
@@ -209,10 +214,10 @@ function PromptInputTextarea({ className, placeholder, onKeyDown, onChange, ...p
         }
       }}
       className={cn(
-        "block max-h-60 w-full min-w-0 resize-none bg-transparent px-xs text-primary outline-none [field-sizing:content]",
+        "block max-h-60 w-full min-w-0 resize-none bg-transparent px-xs text-primary outline-none field-sizing-content",
         listening ? "placeholder:text-tertiary" : "placeholder:text-placeholder",
         size === "md" ? "text-md" : "text-lg",
-        layout === "stacked" ? (size === "md" ? "min-h-12" : "min-h-14") : "flex-1 py-sm",
+        layout === "stacked" ? "min-h-[calc(var(--rows)*1lh)]" : "min-h-[calc(var(--rows)*1lh+--spacing(3))] flex-1 py-sm",
         className
       )}
       {...props}

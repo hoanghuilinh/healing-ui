@@ -64,12 +64,7 @@ function EventFields({ onEdit }: { onEdit: () => void }) {
         </Field>
         <Field>
           <FieldLabel>Description</FieldLabel>
-          <Textarea
-            name="about"
-            size="md"
-            rows={4}
-            defaultValue={EVENT.about}
-          />
+          <Textarea name="about" size="md" defaultValue={EVENT.about} />
         </Field>
       </FormRow>
       <hr className="border-secondary" />

@@ -14,7 +14,7 @@
 
 | Figma | Code | Ghi chú |
 |---|---|---|
-| Editable heading | `EditableHeading` | textarea tự giãn (field-sizing: content), rows 1 |
+| Editable heading | `EditableHeading` | textarea tự giãn (field-sizing: content; trình duyệt cũ thì `lib/field-sizing` đo), rows 1 |
 | `size` h1 · h2 · h3 | `size` | |
 | `state` placeholder · filled | theo giá trị | |
 | `state` hover · focused | trạng thái trình duyệt | focused dùng :focus (không chỉ focus-visible): ô không viền lúc thường nên vòng focus luôn hiện |

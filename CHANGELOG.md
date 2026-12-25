@@ -14,6 +14,12 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
   - Truyền `date`, `defaultDate`, `defaultMonth` hoặc `today` thì số ngày và sự kiện có sẵn trong HTML từ máy chủ.
   - **Time slot picker**: giờ trống tải xong sau khi trang mở thì chuyển tới ngày đầu còn giờ (trước đây đứng ở hôm nay). `slots` trống thì trên máy tính cũng hiện "No times available".
   - **Gantt chart** chưa có việc nào thì trục bắt đầu từ tuần này.
+- **Message**, **Assistant message**: hàng nút của tin đi được bằng phím mũi tên, Home, End, và phím Tab chỉ dừng một lần cho cả hàng rồi sang tin kế. Trước đây hàng báo với trình đọc màn hình là "toolbar" nhưng không có các phím đó. Hàng nút tự ghép thì dùng [Toolbar](https://healing-ui.vercel.app/docs/components/toolbar), hoặc `role="group"`.
+- **Textarea**, **Input group**, **Prompt input**: `rows` nay có tác dụng, là số dòng tối thiểu của ô. Trước đây trình duyệt bỏ qua vì ô cao theo chữ.
+- **Trình duyệt cũ** (từ Safari 16.4, Chrome 120, Firefox 128, ghi ở trang [Installation](https://healing-ui.vercel.app/docs/installation#browsers)):
+  - Ô nhiều dòng cao theo chữ cả ở Safari trước 26.2 và Firefox trước 152. Ở đó **Editable heading** từng cắt mất tiêu đề từ dòng thứ hai. Phần dùng chung là mục registry `field-sizing`, tự cài cùng.
+  - iPhone chưa lên iOS 17.4: bấm nhãn của một nhóm (Radio group, Rating, Slider…) lại đưa focus vào nhóm; **Rich text editor** lại thêm được link.
+  - Safari trước 18.2 không còn hiện thanh cuộn thừa ở **Time picker** và các block `team-08`, `team-12`, `testimonial-14`, `testimonial-16`.
 - **Questionnaire**: `items` còn trống (câu hỏi đang tải) thì chưa hiện nút và số câu; trước đây cả trang báo lỗi.
 - **Sidebar**: thu gọn, mở rộng bằng Ctrl+B (⌘ B) thì focus đứng yên ở mục đang chọn. Trước đây focus rơi về đầu trang.
 - **Docs**:

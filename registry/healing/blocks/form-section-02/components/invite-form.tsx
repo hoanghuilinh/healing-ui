@@ -148,7 +148,6 @@ export function InviteForm() {
             <Textarea
               name="message"
               size="md"
-              rows={3}
               aria-labelledby={`${labelId}-message`}
               placeholder="Hi! Join us to review the new release."
             />

@@ -36,7 +36,7 @@
 | `type` file · audio | `type` + `MessageFile` (icon, fileName, fileSize), `MessageAudio` (duration, playing) | Khung nền bg-primary, đệm 12 ở cả tin nhận |
 | `type` video · image | `type` + `MessageVideo`, `MessageImage` (fileName, fileSize) | Không khung; ảnh 4:3 bo 6, video 16:9 bo 8. `MessageVideo` chứa `VideoPlayer size="sm"` như Figma, hoặc thẻ video có controls (25/12/2026) |
 | `type` link-minimal · link-preview | `type` + `MessageLinkCard` (title, description), `MessageLinkPreview`, `MessageLink` | Khung đệm 12 |
-| `actionsPanel` | `actions` (MessageActions) | Hiện khi rê chuột, focus-within, hoặc chạm vào tin (`data-tapped`, 26/12/2026): điện thoại không rê chuột được. Đang ẩn thì không nhận chạm. Màn cảm ứng: khe giữa các nút 12 (Figma 6), vùng bấm mỗi nút 32 |
+| `actionsPanel` | `actions` (MessageActions) | Hiện khi rê chuột, focus-within, hoặc chạm vào tin (`data-tapped`, 26/12/2026): điện thoại không rê chuột được. Đang ẩn thì không nhận chạm. Màn cảm ứng: khe giữa các nút 12 (Figma 6), vùng bấm mỗi nút 32. `role="toolbar"` có đủ phím: mũi tên, Home, End, một điểm dừng Tab (`toolbarKeys`, 26/12/2026) |
 | senderName, time | `name`, `time`, `dateTime` | |
 | showStatusIcon | `status` unread · read · failed | Icon có tên đọc |
 | showReactions | `reactions` | BubbleReactions |

@@ -5,6 +5,7 @@ import { ChevronLeftIcon, ChevronRightIcon, CircleWarningIcon } from "@healing-i
 import { Sparkle2Icon } from "@healing-icons/react/fill"
 
 import { useLabels } from "@/registry/healing/lib/labels"
+import { toolbarKeys } from "@/registry/healing/lib/tab-stops"
 import { cn } from "@/registry/healing/lib/utils"
 import { Button } from "@/registry/healing/ui/button"
 import { ButtonUtility, type ButtonUtilityProps } from "@/registry/healing/ui/button-utility"
@@ -139,14 +140,18 @@ function AssistantMessage({
   )
 }
 
-/** Hàng hành động: role toolbar, các nút cách 2. Figma slot actions. */
-function AssistantMessageActions({ className, ...props }: React.ComponentProps<"div">) {
+/** Hàng hành động: role toolbar (Tab vào một lần, ← → đi giữa các nút), các nút cách 2. Figma slot actions. */
+function AssistantMessageActions({ className, onKeyDown, ...props }: React.ComponentProps<"div">) {
   const labels = useLabels("assistant-message", LABELS)
   return (
     <div
       role="toolbar"
       aria-label={props["aria-labelledby"] ? undefined : (props["aria-label"] ?? labels.actions)}
       data-slot="assistant-message-actions"
+      onKeyDown={(event) => {
+        onKeyDown?.(event)
+        toolbarKeys(event)
+      }}
       // Toggle xs có icon 16, Button utility xs có icon 20: cùng một hàng thì cùng cỡ 20.
       className={cn("flex items-center gap-xxs [&_[data-slot=toggle]_svg]:size-5", className)}
       {...props}

@@ -3,6 +3,7 @@
 import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
 
+import { useFieldSizing } from "@/registry/healing/lib/field-sizing"
 import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 
@@ -57,9 +58,11 @@ function EditableHeading({
   onFocus,
   onKeyDown,
   onBlur,
+  ref,
   ...props
 }: EditableHeadingProps) {
   const labels = useLabels("editable-heading", LABELS)
+  const box = useFieldSizing(ref)
   const controlled = value !== undefined
   const [inner, setInner] = React.useState(defaultValue)
   const saved = controlled ? value : inner
@@ -88,6 +91,7 @@ function EditableHeading({
 
   const field = (
     <textarea
+      ref={box}
       data-slot="editable-heading"
       data-size={size ?? "h1"}
       rows={1}

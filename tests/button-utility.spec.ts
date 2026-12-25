@@ -17,10 +17,10 @@ test("button utility: cỡ, bo góc", async ({ page }) => {
   expect((await xsIcon.boundingBox())!.width).toBe(20)
 })
 
-test("button utility: toolbar, tooltip khi focus", async ({ page }) => {
+test("button utility: hàng nút, tooltip khi focus", async ({ page }) => {
   await page.goto(PAGE)
   await page.waitForLoadState("networkidle")
-  const bar = page.getByRole("toolbar", { name: "Định dạng" })
+  const bar = page.getByRole("group", { name: "Định dạng" })
   const bold = bar.getByRole("button", { name: "In đậm" })
   await bold.focus()
   await page.keyboard.press("Tab")

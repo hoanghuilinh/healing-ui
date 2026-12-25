@@ -553,3 +553,11 @@ Kinh nghiệm rút ra khi làm Healing UI (Figma sang code), để phiên sau kh
 - **Ẩn bằng mắt chưa đủ, còn tên đọc.** `aria-label` ghi "Thursday, January 1, 2026" trong lúc chưa biết hôm nay là một ngày giả đối với trình đọc màn hình. Đọc cây trợ năng (`ariaSnapshot`) của trang tắt JavaScript mới thấy.
 - **Bỏ một ngoại lệ trong test thì thấy thêm lỗi.** Test khung hình đầu từng chờ các chỗ trống được lấp rồi mới đo, nên không bao giờ thấy chúng.
 - **Dữ liệu tới sau là một trạng thái phải thử.** Time slot picker chỉ tính ngày mở đầu tiên một lần lúc chưa có giờ nào, nên đứng mãi ở hôm nay.
+
+## 26/12/2026: phím trong hàng nút, trình duyệt cũ
+
+- **Vai trò ARIA là lời hứa về phím.** `role="toolbar"` không kèm phím mũi tên thì trình đọc màn hình hướng dẫn sai người dùng. Axe không báo loại này; phải bấm thử.
+- **Trước khi gọi một hàm trình duyệt mới, tra nó có từ bản nào.** TypeScript nhận mọi hàm của trình duyệt mới nhất. `checkVisibility` làm nhãn của mọi nhóm hỏng trên iPhone chưa lên iOS 17.4 mà mọi test trên Chromium đều xanh.
+- **Đọc lại câu "trình duyệt chưa hỗ trợ thì giữ như cũ" rồi thử thật.** Câu đó đúng với Textarea, sai với Editable heading: ô cao một dòng và cắt phần tràn, nên mất chữ.
+- **Thuộc tính có trong bảng props phải được đo, không chỉ ghi.** `rows` của Textarea đứng trong bảng từ đầu mà không có tác dụng ở trình duyệt mới.
+- **Giả làm trình duyệt cũ rồi so với trình duyệt mới** thì không phải tự nghĩ ra con số đúng: hai bên lệch nhau là lỗi. Cách này bắt ngay bản đầu của `useFieldSizing` ghi đè chiều cao mà nơi dùng đặt.

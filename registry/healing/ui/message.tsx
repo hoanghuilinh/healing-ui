@@ -10,6 +10,7 @@ import {
 import { MediaPauseIcon, MediaPlayIcon } from "@healing-icons/react/fill"
 
 import { useLabels } from "@/registry/healing/lib/labels"
+import { toolbarKeys } from "@/registry/healing/lib/tab-stops"
 import { cn } from "@/registry/healing/lib/utils"
 
 // Figma: Message 1242:996 (type 9 × sent 2 × actionsPanel 2), .Message action panel, .Message action button, .Message status icon.
@@ -273,13 +274,24 @@ function MessageReply({
   )
 }
 
-/** Cụm thao tác của tin (Figma .Message action panel): luôn ở chế độ tối (Figma ghim mode Dark), nền bg-primary-alt, bo 8, đệm 6 và 8, khe 6, shadow-xl. Cần aria-label. */
-function MessageActions({ className, ...props }: React.ComponentProps<"div">) {
+/**
+ * Cụm thao tác của tin (Figma .Message action panel): luôn ở chế độ tối (Figma ghim mode Dark), nền bg-primary-alt, bo 8, đệm 6 và 8, khe 6, shadow-xl.
+ * Cần aria-label. Tab vào một lần, ← → đi giữa các nút: hội thoại dài không phải Tab qua từng nút của từng tin.
+ */
+function MessageActions({
+  className,
+  onKeyDown,
+  ...props
+}: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="message-actions"
       data-theme="dark"
       role="toolbar"
+      onKeyDown={(event) => {
+        onKeyDown?.(event)
+        toolbarKeys(event)
+      }}
       className={cn(
         "flex items-center gap-sm rounded-md bg-primary-alt px-md py-sm shadow-xl forced-edge pointer-coarse:gap-xl",
         className

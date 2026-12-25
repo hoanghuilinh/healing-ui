@@ -69,6 +69,7 @@ Figma là chuẩn cho tên component, property, giá trị (AI Guide spec 6 mụ
 - Đọc phần tử người dùng đưa vào (`render`, `icon`, `control`) thì qua `lib/element` (25/12/2026): `toElement`, `withDefaults`, `isLinkElement`. Phần tử tạo ở Server Component có lúc nằm trong vỏ "lazy", gọi thẳng `isValidElement`, `cloneElement` là sai tuỳ lần build (check:rules chặn). `React.Children.map`, `forEach`, `toArray` đã tự mở vỏ.
 - Nút mà chữ trên nút là giá trị (ngày, màu): tên đọc gồm cả nhãn và giá trị. Thẻ label hoặc `aria-label` trên nút thay mất chữ của nút.
 - Câu hướng dẫn theo loại màn hình: `pointer-fine:` ("Hover…") và cảm ứng ("Tap…").
+- `role="toolbar"` là lời hứa có phím mũi tên và một điểm dừng Tab cho cả hàng (26/12/2026). Hàng nút biết trước nội dung: dùng Toolbar. Khe nhận nội dung bất kỳ (thao tác của tin): `onKeyDown` gọi `toolbarKeys` của `lib/tab-stops` sau hàm của nơi dùng. Còn lại: `role="group"` (check:rules chặn).
 - Bài học từ Healing Icons viết cho Radix; với Base UI phải kiểm lại bằng axe, không chép nguyên cách sửa:
   - Tabs: mọi tab phải có panel tương ứng để `aria-controls` đúng (Radix cần `forceMount`; Base UI kiểm tra prop tương đương).
   - Nút bật tắt trong Popover dùng `aria-pressed`, không `role="radio"`.
@@ -161,3 +162,13 @@ Máy chủ không biết hôm nay của người xem: trang tĩnh có khi dựng
 - Ngày đang xem nhận hôm nay một lần rồi đứng yên: qua nửa đêm chỉ dấu hôm nay sang ngày mới, tháng đang xem không tự nhảy.
 - Nơi dùng truyền `today`, `now`, `date` thì có đủ lịch ngay từ máy chủ và component không xem đồng hồ nữa.
 - Component mới có hôm nay thì thêm một ca vào `/review/today`. `tests/today.spec.ts` kiểm không trang nào còn chỗ trống, hai múi giờ, nửa đêm, và phần đã hiện không nhích đi đâu khi trang chạy.
+
+## B12. Trình duyệt tối thiểu (26/12/2026, Claude tự duyệt theo A13)
+
+Safari và iOS 16.4, Chrome và Edge 120, Firefox 128. Safari và Firefox là mức của Tailwind v4 (Base UI cũng lấy Safari 16.4). Chrome lấy 120 vì `subgrid` (117), `float: inline-start` (118), `mask` không tiền tố (120); Chrome tự cập nhật nên không viết cách vòng cho bản cũ hơn.
+
+- Hàm của trình duyệt: chỉ dùng hàm có từ các bản trên. `check:rules` chặn những tên hay gặp (`checkVisibility`, `URL.canParse`, `scrollend`, Popover API…). Tên khác thì tra trước ở caniuse.com hoặc MDN.
+- CSS mới hơn dùng được khi thiếu nó nội dung và thao tác vẫn đủ (`text-balance`, `starting:`). Thiếu mà mất chữ hoặc vỡ bố cục thì phải có cách dự phòng:
+  - Ô cao theo chữ: `field-sizing-content` đi cùng `useFieldSizing(ref)` của `lib/field-sizing` (Safari 26.2, Firefox 152 mới có). `rows` đi qua `rowsStyle`, vì ô cao theo chữ thì trình duyệt bỏ qua thuộc tính này.
+  - Ẩn thanh cuộn: `[scrollbar-width:none] [&::-webkit-scrollbar]:hidden` (Safari 18.2 mới hiểu lớp đầu).
+- Thử bằng cách giả làm trình duyệt cũ rồi so với trình duyệt mới: `tests/field-sizing.spec.ts` tắt `field-sizing` ở cả CSS lẫn `CSS.supports`, chiều cao từng ô phải bằng nhau.

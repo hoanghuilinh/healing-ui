@@ -6,6 +6,7 @@ import { CircleWarningIcon } from "@healing-icons/react"
 import { cva } from "class-variance-authority"
 
 import { FieldSide, FieldZone, useFieldDisabled } from "@/registry/healing/lib/field-scope"
+import { rowsStyle, useFieldSizing } from "@/registry/healing/lib/field-sizing"
 import { InlineText, ONE_LINE } from "@/registry/healing/lib/inline-text"
 import { cn } from "@/registry/healing/lib/utils"
 import { Button, type ButtonProps, type ButtonSize } from "@/registry/healing/ui/button"
@@ -155,13 +156,15 @@ type InputGroupTextareaProps = Omit<TextareaProps, "size">
  * Ô nhiều dòng bên trong InputGroup (ví dụ có thanh nút dưới). Cùng chữ, padding, chiều cao như Textarea
  * (cao dần theo chữ); không viền, bóng, vòng focus vì khung InputGroup vẽ. Không kéo đổi cỡ.
  */
-function InputGroupTextarea({ className, disabled, onValueChange, ...props }: InputGroupTextareaProps) {
+function InputGroupTextarea({ className, disabled, onValueChange, rows, style, ref, ...props }: InputGroupTextareaProps) {
   const { size, disabled: groupDisabled } = React.useContext(InputGroupContext)
+  const box = useFieldSizing(ref)
   return (
     <FieldSide auto="entry">
       <InputPrimitive
         data-slot="input-group-control"
-        render={<textarea />}
+        render={<textarea ref={box} rows={rows} />}
+        style={rowsStyle(rows, style)}
         disabled={disabled ?? groupDisabled}
         onValueChange={onValueChange ? (v) => onValueChange(v) : undefined}
         className={cn(CONTROL_BASE, "w-full", textareaVariants({ size: TEXTAREA_SIZE[size], bare: true }), "resize-none", className)}

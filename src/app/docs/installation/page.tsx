@@ -258,6 +258,22 @@ export default function InstallationPage() {
         </p>
       </Section>
 
+      <Section id="browsers" title="Trình duyệt">
+        <p className="text-sm text-secondary">
+          Chạy từ Safari 16.4 (iPhone, iPad từ iOS 16.4), Chrome và Edge 120,
+          Firefox 128. Đây cũng là khoảng mà{" "}
+          <a href="https://tailwindcss.com/docs/compatibility" className={LINK}>
+            Tailwind CSS v4
+          </a>{" "}
+          hỗ trợ; trình duyệt cũ hơn không hiện đúng màu và bố cục.
+        </p>
+        <p className="text-sm text-secondary">
+          Component chỉ gọi những hàm đã có từ các bản đó. CSS mới hơn chỉ là
+          nét thêm vào, ví dụ tiêu đề tự cân các dòng: trình duyệt chưa có thì
+          bỏ qua.
+        </p>
+      </Section>
+
       <Section id="next" title="Tiếp theo">
         <ul className="flex list-disc flex-col gap-sm pl-3xl text-sm text-secondary">
           <li>

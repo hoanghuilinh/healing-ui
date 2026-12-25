@@ -73,6 +73,33 @@ const CASES: Case[] = [
     reject: ["_selftest.tsx:3  [Đọc giờ máy"],
   },
   {
+    name: "grep-rules: toolbar không có phím mũi tên",
+    file: "src/components/_selftest.tsx",
+    content: 'export const a = <div role="toolbar" />\nexport const b = (\n  <div\n    role="toolbar"\n  />\n)\n// role="toolbar"\n',
+    expect: ["_selftest.tsx:1  [role=\"toolbar\" không có phím", "_selftest.tsx:4  [role=\"toolbar\" không có phím"],
+    reject: ["_selftest.tsx:7  [role"],
+  },
+  {
+    name: "grep-rules: toolbar có toolbarKeys thì được",
+    file: "src/components/_selftest.tsx",
+    content: 'export const a = <div role="toolbar" onKeyDown={(e) => toolbarKeys(e)} />\nexport const hex = "#ff0000"\n',
+    expect: ["_selftest.tsx:2  [Mã màu hex trong tsx (dùng token)]"],
+    reject: ["_selftest.tsx:1  [role"],
+  },
+  {
+    name: "grep-rules: trình duyệt cũ (hàm quá mới, field-sizing không dự phòng, thanh cuộn ẩn thiếu cách của Safari)",
+    file: "registry/healing/ui/_selftest.tsx",
+    content:
+      'export const a = (el: Element) => el.checkVisibility()\nexport const b = URL.canParse("x")\nexport const c = "field-sizing-content"\nexport const d = "[scrollbar-width:none]"\nexport const e = "[scrollbar-width:none] [&::-webkit-scrollbar]:hidden"\n',
+    expect: [
+      "_selftest.tsx:1  [Hàm trình duyệt quá mới",
+      "_selftest.tsx:2  [Hàm trình duyệt quá mới",
+      "_selftest.tsx:3  [field-sizing không có cách dự phòng",
+      "_selftest.tsx:4  [Ẩn thanh cuộn mà Safari",
+    ],
+    reject: ["_selftest.tsx:5  [Ẩn thanh cuộn"],
+  },
+  {
     name: "grep-rules: ghi chú nội bộ trong mã phát hành (tên người trong nội dung mẫu không tính)",
     file: "registry/healing/ui/dot.tsx",
     prepend: '// Viền đậm hơn (FB-12, Linh duyệt).\nexport const _selftest = "Hoàng Linh duyệt đơn"\n',

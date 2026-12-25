@@ -20,7 +20,7 @@
 | `role` | `from` | tránh thuộc tính `role` của HTML; như AI Elements |
 | `status` | `status` | code thêm `streaming` (chữ đang chạy tới: `aria-busy`, chưa hiện hàng hành động); Figma chỉ có default, pending, error |
 | `message`, slot content | `children` | |
-| slot actions, `showActions` | `actions` (`AssistantMessageActions`) | |
+| slot actions, `showActions` | `actions` (`AssistantMessageActions`) | `role="toolbar"` có đủ phím: mũi tên, Home, End, một điểm dừng Tab (`toolbarKeys`, 26/12/2026) |
 | `showBranch`, .Message branch | `branch` (`AssistantMessageBranch`) | |
 | `sendingText`, `thinkingText`, `errorText` | cùng tên | |
 | Retry | `onRetry`, `retryLabel` | |

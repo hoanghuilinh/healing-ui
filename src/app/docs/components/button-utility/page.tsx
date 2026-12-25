@@ -78,7 +78,7 @@ export default function ButtonUtilityPage() {
           <li>Thẻ button, aria-label là accessibleLabel: nói hành động (Sao chép, Sửa ghi chú), không tả hình.</li>
           <li>Tooltip hiện khi rê chuột và khi focus bằng phím, Esc đóng.</li>
           <li>4xs (20) nhỏ hơn vùng bấm 24 px: chỉ dùng khi tâm cách phần tử bấm khác từ 24 px; trên mobile dùng từ 3xs và cách nhau 8 px.</li>
-          <li>Nhiều nút liền nhau: bọc role=&quot;toolbar&quot; có aria-label.</li>
+          <li>Nhiều nút liền nhau: bọc role=&quot;group&quot; có aria-label. Muốn cả hàng là một điểm Tab, đi bằng phím mũi tên thì dùng Toolbar.</li>
         </>
       }
       comparison={<ComparisonList current="button-utility" items={COMPARE} />}
@@ -102,8 +102,8 @@ export default function ButtonUtilityPage() {
             </div>
           </Section>
 
-          <Section level={3} id="toolbar" title="Thanh công cụ" note="tertiary trong role=toolbar; khe 2.">
-            <div role="toolbar" aria-label="Định dạng" className="inline-flex w-fit items-center gap-xxs rounded-lg p-xs inset-ring inset-ring-(--color-border-secondary)">
+          <Section level={3} id="toolbar" title="Thanh công cụ" note="tertiary trong một nhóm có tên; khe 2.">
+            <div role="group" aria-label="Định dạng" className="inline-flex w-fit items-center gap-xxs rounded-lg p-xs inset-ring inset-ring-(--color-border-secondary)">
               <ButtonUtility hierarchy="tertiary" icon={<TextBoldIcon />} accessibleLabel="In đậm" />
               <ButtonUtility hierarchy="tertiary" icon={<BulletListIcon />} accessibleLabel="Danh sách" />
               <ButtonUtility hierarchy="tertiary" icon={<CopyIcon />} accessibleLabel="Sao chép" />

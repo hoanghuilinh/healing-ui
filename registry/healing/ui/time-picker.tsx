@@ -193,7 +193,7 @@ function TimeColumn({
       onKeyDown={onKeyDown}
       data-slot="time-picker-column"
       className={cn(
-        "relative flex max-h-[min(14.625rem,var(--available-height))] w-16 [scrollbar-width:none] flex-col gap-xxs overflow-y-auto overscroll-contain p-xs outline-none",
+        "relative flex max-h-[min(14.625rem,var(--available-height))] w-16 [scrollbar-width:none] flex-col gap-xxs overflow-y-auto overscroll-contain p-xs outline-none [&::-webkit-scrollbar]:hidden",
         "focus-visible:inset-ring-2 focus-visible:inset-ring-(--color-border-brand)"
       )}
     >

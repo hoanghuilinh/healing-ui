@@ -11,7 +11,7 @@
 | 1 | Cấu trúc | `Textarea` chỉ là ô; nhãn, gợi ý, lỗi, bộ đếm đặt bằng Field (như shadcn, như Input). |
 | 2 | Nối với Field | Dựng trên Base UI Input (Field.Control) với thẻ textarea: trong Field tự nối nhãn, mô tả, lỗi. |
 | 3 | Size | `size` sm (mặc định) · md · lg; padding 12 px; chữ Text sm, md, md. Docs: mobile dùng md (chữ 16 px). |
-| 4 | Chiều cao | Chiều cao Figma (112, 128, 144) là min-height; cao dần theo chữ (`field-sizing-content`). Trình duyệt chưa hỗ trợ thì giữ chiều cao này, kéo tay được. `rows` vẫn dùng được. |
+| 4 | Chiều cao | Chiều cao Figma (112, 128, 144) là min-height; cao dần theo chữ (`field-sizing-content`; Safari trước 26.2, Firefox trước 152 thì `lib/field-sizing` đo bằng JavaScript). `rows` là số dòng tối thiểu: trình duyệt bỏ qua `rows` của ô cao theo chữ, nên `rowsStyle` đưa nó vào min-height. |
 | 5 | Tay kéo | Tay kéo của trình duyệt, chỉ kéo dọc (`resize-y`); ẩn khi disabled, read-only. Không vẽ icon riêng. Tắt bằng `className="resize-none"`. |
 | 6 | Nền, viền, bóng, bo góc | Như Input: bg-primary, inset-ring border-control, shadow-xs, radius-md; text-primary, placeholder text-placeholder. |
 | 7 | Hover, focus | Như Input: hover border-control-hover; focus 2 px border-brand + focus-ring-shadow-xs, hiện cả khi bấm chuột. |
