@@ -554,6 +554,66 @@ for (const width of [1440, 375])
     }
   })
 
+// Thiếu chỗ thì bỏ bớt nhãn: tháng, ngày không bị cắt còn "J…", hai nhãn không chen nhau.
+test("biểu đồ có trục: nhãn trục X đọc trọn và cách nhau ở mọi bề rộng", async ({
+  page,
+}) => {
+  test.setTimeout(90_000)
+  for (const slug of [
+    "line-chart",
+    "bar-chart",
+    "combo-chart",
+    "candlestick-chart",
+    "waterfall-chart",
+  ]) {
+    await open(page, slug, 390)
+    for (const width of [390, 600, 768, 1280]) {
+      await page.setViewportSize({ width, height: 900 })
+      await expect
+        .poll(
+          () =>
+            page
+              .locator(
+                "section[aria-labelledby=examples] [data-slot=chart-container]"
+              )
+              .evaluateAll((charts) =>
+                charts.map((el) => {
+                  const labels = [
+                    ...el.querySelectorAll(".recharts-xAxis-tick-labels text"),
+                  ]
+                    .map((t) => ({
+                      text: t.textContent ?? "",
+                      box: t.getBoundingClientRect(),
+                    }))
+                    .filter((t) => t.box.width > 0)
+                    .sort((a, b) => a.box.left - b.box.left)
+                  const svg = el.querySelector(".recharts-surface")
+                  return {
+                    // Đổi cỡ màn thì biểu đồ vẽ lại sau một nhịp: chờ hình rộng bằng khung rồi mới đo nhãn.
+                    drawn:
+                      Math.abs(
+                        (svg?.getBoundingClientRect().width ?? 0) -
+                          el.clientWidth
+                      ) < 2 && labels.length > 1,
+                    cut: labels.filter((t) => t.text.includes("…")).length,
+                    tight: labels.filter(
+                      (t, i) =>
+                        i > 0 && t.box.left - labels[i - 1].box.right < 8
+                    ).length,
+                  }
+                })
+              )
+              .then((all) => [
+                all.length > 0,
+                ...all.filter((c) => !c.drawn || c.cut || c.tight),
+              ]),
+          `${slug} ở ${width} px`
+        )
+        .toEqual([true])
+    }
+  }
+})
+
 test("biểu đồ có trục: chú thích ở điểm cuối lật sang trái đường kẻ, vẫn đọc được", async ({
   page,
 }) => {

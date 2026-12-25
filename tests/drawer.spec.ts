@@ -213,6 +213,8 @@ test("sheet danh sách: mở là focus mục đang chọn, chọn là đóng, đ
   await page.keyboard.press("Enter")
   const step = (name: string) => page.getByRole("dialog", { name })
   await settled(step("Cách hiển thị"))
+  // Tấm trượt mở là giữ focus ở chính nó; bấm Tab trước lúc đó thì focus đi trong trang.
+  await expect(step("Cách hiển thị")).toBeFocused()
   await page.keyboard.press("Tab")
   await expect(step("Cách hiển thị").getByRole("menuitem", { name: /^Sắp xếp/ })).toBeFocused()
   expect(Math.round((await step("Cách hiển thị").getByRole("menuitem").first().boundingBox())!.height)).toBe(44)

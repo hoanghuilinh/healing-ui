@@ -1,17 +1,29 @@
 import { expect, type Locator } from "@playwright/test"
 
 /**
- * Chờ khung nổi (popover, menu, hộp chọn) được đặt chỗ và đứng yên rồi mới bấm vào trong. Vài khung hình đầu, khung còn nằm ở
- * đầu trang với opacity 0: bấm ngay thì Playwright cuộn trang tới đó, khung dời đi giữa lúc nhấn và nhả nên cú bấm trượt.
+ * Chờ khung nổi (popover, menu, hộp chọn, tấm trượt) được đặt chỗ và đứng yên rồi mới bấm vào trong. Vài khung hình đầu, khung
+ * còn nằm ở đầu trang với opacity 0: bấm ngay thì Playwright cuộn trang tới đó, khung dời đi giữa lúc nhấn và nhả nên cú bấm
+ * trượt. Tấm trượt thì luôn rõ hình: lúc chuyển động chưa bắt đầu (data-starting-style) trông y như đã đứng yên, nên phải
+ * chờ hết trạng thái đó và hai lần đo liền nhau cùng một chỗ.
  */
 export async function settled(popup: Locator) {
+  let last = ""
   await expect
-    .poll(() =>
-      popup.evaluate(
-        (el) =>
-          el.checkVisibility({ opacityProperty: true }) &&
-          el.getAnimations().every((a) => a.playState !== "running")
-      )
+    .poll(
+      async () => {
+        const now = await popup.evaluate((el) => {
+          const still =
+            el.checkVisibility({ opacityProperty: true }) &&
+            !el.closest("[data-starting-style]") &&
+            el.getAnimations().every((a) => a.playState !== "running")
+          const { x, y, width, height } = el.getBoundingClientRect()
+          return still ? [x, y, width, height].join(" ") : ""
+        })
+        const same = now !== "" && now === last
+        last = now
+        return same
+      },
+      { intervals: [50, 50, 50, 100, 100, 250] }
     )
     .toBe(true)
 }

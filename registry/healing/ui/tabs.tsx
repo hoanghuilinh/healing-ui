@@ -211,12 +211,13 @@ function TabsList({
       data-type={type}
       data-size={size}
       className={cn(
+        "relative flex items-stretch",
         // Dọc: rộng theo tab dài nhất; khung hẹp thì nhường chỗ cho nội dung (TabsContent), chữ tab có dấu ba chấm.
-        "relative flex w-full items-stretch data-[orientation=horizontal]:shrink-0 data-[orientation=vertical]:w-fit data-[orientation=vertical]:max-w-full data-[orientation=vertical]:min-w-0 data-[orientation=vertical]:flex-col data-[orientation=vertical]:self-start",
+        // Class trần theo hướng, không dùng data-[orientation]: className của nơi dùng ("shrink", "w-60") mới thay được.
+        horizontal ? "w-full max-w-full shrink-0" : "w-fit max-w-full min-w-0 flex-col self-start",
         LIST[type][orientation],
         !scroll && rail(type, size),
         fullWidth && "*:data-[slot=tabs-trigger]:flex-1",
-        horizontal && "max-w-full",
         scrolls &&
           "overflow-x-auto overscroll-x-contain scroll-px-xs [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
         scroll && "min-w-0 flex-1",
@@ -539,11 +540,14 @@ function TabsSeparator({ className, ...props }: React.ComponentProps<"span">) {
 
 /** Nội dung của một tab (role tabpanel), value trùng TabsTrigger. */
 function TabsContent({ className, ...props }: Omit<TabsPrimitive.Panel.Props, "className"> & { className?: string }) {
+  const vertical = React.useContext(OrientationCtx) === "vertical"
   return (
     <TabsPrimitive.Panel
       data-slot="tabs-content"
       className={cn(
-        "min-w-0 flex-1 rounded-md outline-none data-[orientation=vertical]:min-w-1/3 focus-visible:shadow-focus-ring",
+        "flex-1 rounded-md outline-none focus-visible:shadow-focus-ring",
+        // Tab dọc có nhãn dài: nội dung vẫn giữ được một phần ba khung.
+        vertical ? "min-w-1/3" : "min-w-0",
         className
       )}
       {...props}

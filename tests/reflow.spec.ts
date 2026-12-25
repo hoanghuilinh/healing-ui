@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test"
 
-import { cutControls, cutText } from "./cut-text"
+import { brokenWords, cutControls, cutText } from "./cut-text"
 import { eachPopup, POPUP_PAGES } from "./open-popups"
 import { PAGES } from "./pages"
 
@@ -8,6 +8,7 @@ import { PAGES } from "./pages"
 // Phần tử tự cuộn trong khung của nó (bảng, khối code, hàng tab) thì được. 1024 là mốc hay vỡ nhất: bố cục desktop của
 // Figma vẽ ở 1440, bề rộng cột chép nguyên sang sẽ tràn. Mỗi trang mở một lần rồi đổi bề ngang.
 // Section có overflow-hidden thì trang không cuộn nhưng chữ bị cắt mất: kiểm thêm chữ nào lòi khỏi khung cắt.
+// Từ 375 px thì không từ nào bị bẻ đôi; ở 320 px bẻ địa chỉ email, tên tệp dài là đúng ý.
 const WIDTHS = [320, 375, 768, 1024, 1280]
 
 for (const path of PAGES) {
@@ -24,6 +25,7 @@ for (const path of PAGES) {
       const extra = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
       if (extra > 0) errors.push(`${width} px: tràn ${extra} px`)
       errors.push(...cut.map((c) => `${width} px: ${c}`))
+      if (width > 320) errors.push(...(await brokenWords(page)).map((w) => `${width} px: ${w}`))
     }
     expect(errors).toEqual([])
   })

@@ -502,3 +502,9 @@ Kinh nghiệm rút ra khi làm Healing UI (Figma sang code), để phiên sau kh
 - **Chỗ lệch không giải thích được thường là lỗi có từ trước.** Công tắc nhỏ đi vì React bọc phần tử của Server Component trong vỏ "lazy" khi gói dữ liệu quá 3.200 byte: thêm vài dòng chữ ở đầu trang là phần tử khác bị bọc.
 - **Lỗi tuỳ kích thước thì ép kích thước về mức xấu nhất rồi so.** Hạ ngưỡng 3.200 xuống 0 trong một bản build thử ở thư mục riêng (thay tệp bằng bản mới, không sửa tại chỗ vì `node_modules` của pnpm dùng chung tệp), rồi so DOM của 617 trang.
 - **Hai phần chữ chung một hàng: đừng giới hạn cứng "tối đa một nửa".** Bên kia ngắn thì phần này vẫn bị cắt. Dùng `SHARE_ROW` cho cả hai.
+- **So trước sau thì so đủ mọi bề rộng mà test đang quét.** Em so block ở 1360 và 390, bỏ 768: đúng bề rộng đó có một block tràn ngang, tới CI mới lộ.
+- **Class gốc có tiền tố (`data-[…]:`, `in-…:`) thì `className` của nơi dùng không thay được**: tailwind-merge không gộp, độ ưu tiên lại cao hơn. Chọn class trần bằng JavaScript theo giá trị đã biết. Đổi class trần thành class có tiền tố là đổi API.
+- **Một luật cho cả trang (`overflow-wrap`) biến lỗi 1 px không ai thấy thành từ bị bẻ đôi.** Thêm luật kiểu này thì tắt bật nó trên mọi trang rồi so số dòng của từng đoạn chữ.
+- **Xem từng ảnh so thay đổi, kể cả khi đoán trước là đúng ý.** "100 / %" nằm trong 40 ảnh "chỉ khác nét chữ", không test nào báo.
+- **"Không còn animation nào chạy" chưa phải là đã đứng yên.** Ngăn kéo có một nhịp trước khi bắt đầu trượt (`data-starting-style`): máy CI chậm đo đúng nhịp đó. `settled()` nay chờ hết nhịp này và đòi hai lần đo liền nhau giống nhau.
+- **Đếm chỗ phá thử từ dữ liệu, không cộng dồn các đợt.** Cộng dồn ra 164, đếm lại chỉ có 152 chỗ khác nhau.

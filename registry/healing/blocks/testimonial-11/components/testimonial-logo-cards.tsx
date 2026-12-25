@@ -112,10 +112,11 @@ export function TestimonialLogoCards({
         </div>
         <ul className="grid gap-3xl tablet:grid-cols-2 tablet:gap-4xl">
           {reviews.map((r) => (
-            <li key={r.name}>
+            // Logo cạnh tên khi chính thẻ đủ rộng: hai cột ở máy tính bảng thì mỗi thẻ hẹp như trên điện thoại.
+            <li key={r.name} className="@container">
               <figure
                 className={cn(
-                  "grid h-full grid-cols-[1fr_auto] content-start rounded-xl p-4xl forced-edge tablet:min-h-64 tablet:grid-rows-[1fr_auto] tablet:content-stretch tablet:gap-x-xl tablet:p-5xl",
+                  "grid h-full grid-cols-[1fr_auto] grid-rows-[auto_1fr_auto] rounded-xl p-4xl forced-edge @[440px]:min-h-64 @[440px]:grid-rows-[1fr_auto] @[440px]:gap-x-xl @[440px]:p-5xl",
                   brand
                     ? "bg-brand-section-subtle"
                     : "bg-primary-alt inset-ring inset-ring-(--color-border-secondary)"
@@ -123,13 +124,13 @@ export function TestimonialLogoCards({
               >
                 <blockquote
                   className={cn(
-                    "col-span-2 mt-xl text-lg font-medium tablet:col-span-2 tablet:row-start-1 tablet:mt-0 tablet:mb-5xl tablet:text-xl",
+                    "col-span-2 mt-xl text-lg font-medium @[440px]:row-start-1 @[440px]:mt-0 @[440px]:mb-5xl @[440px]:text-xl",
                     brand ? "text-primary-on-brand" : "text-primary"
                   )}
                 >
                   <p>{r.quote}</p>
                 </blockquote>
-                <figcaption className="col-span-2 mt-7xl flex min-w-0 items-center gap-xl tablet:col-span-1 tablet:row-start-2 tablet:mt-0">
+                <figcaption className="col-span-2 mt-7xl flex min-w-0 items-center gap-xl @[440px]:col-span-1 @[440px]:row-start-2 @[440px]:mt-0">
                   <Avatar size="xl" shape="rounded">
                     <AvatarFallback>{r.initials}</AvatarFallback>
                   </Avatar>
@@ -164,7 +165,7 @@ export function TestimonialLogoCards({
                   width={r.logo.width}
                   height={48}
                   className={cn(
-                    "col-span-2 row-start-1 h-8 w-auto tablet:col-span-1 tablet:col-start-2 tablet:row-start-2 tablet:self-center",
+                    "col-span-2 row-start-1 h-8 w-auto @[440px]:col-span-1 @[440px]:col-start-2 @[440px]:row-start-2 @[440px]:self-center",
                     brand ? "text-primary-on-brand" : "text-primary"
                   )}
                   dangerouslySetInnerHTML={{ __html: r.logo.markup }}

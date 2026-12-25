@@ -107,6 +107,7 @@ Mọi component có chữ phải chịu được một câu dài và một từ 
 - Nút nổi trên vùng chữ cuộn có nền cùng màu vùng đó.
 - `line-clamp`: không đặt chung phần tử với padding dưới; canh giữa thì chừa padding hai bên cho dấu ba chấm.
 - Chữ ngắn mang giá trị (giờ, số): hiện đủ hoặc ẩn hẳn, không cắt nửa chừng.
+- Ô quanh chữ ngắn dùng `min-w-…`, không dùng `w-…`: ô hẹp hơn chữ 1 px là "100%" bị bẻ thành "100 / %". Số đang đổi mà không được làm bố cục rung thì chừa chỗ bằng chính chữ dài nhất (`before:invisible before:block before:h-0 before:content-['100%']`), không đoán số px. `tests/reflow.spec.ts` tìm từ bị bẻ đôi ở mọi trang, từ 375 px.
 
 Hai bố cục (rộng, hẹp) của component lớn:
 

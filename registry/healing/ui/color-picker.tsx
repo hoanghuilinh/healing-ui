@@ -1087,10 +1087,10 @@ function ColorPicker({
             className="size-4"
           />
           {variant === "hue" ? hueBar : alphaBar}
-          {/* Rộng cố định: số đổi từ 9 sang 10 không làm thanh co lại giữa lúc kéo. */}
+          {/* Chừa sẵn chỗ của "100%" (chữ ẩn, đúng theo font đang dùng): số đổi không làm thanh co lại giữa lúc kéo. */}
           <span
             aria-hidden
-            className="w-9 shrink-0 text-right text-sm text-primary tabular-nums"
+            className="shrink-0 text-right text-sm text-primary tabular-nums before:invisible before:block before:h-0 before:content-['100%']"
           >
             {variant === "hue" ? `${Math.round(hsva.h)}°` : pct(hsva.a)}
           </span>
