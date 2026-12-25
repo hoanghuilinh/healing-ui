@@ -102,7 +102,7 @@ test("field trong form: thiếu ngày thì báo lỗi và focus về nút chọn
   const demo = page.locator(sec("in-form"))
   const submit = demo.getByRole("button", { name: "Đặt bàn" })
   const date = demo.getByRole("button", { name: "Ngày đến" })
-  const sent = demo.locator("pre")
+  const sent = demo.locator("pre[aria-live]")
   await submit.click()
   await expect(demo.getByText("Chọn ngày đến.", { exact: true })).toBeVisible()
   await expect(date).toBeFocused()

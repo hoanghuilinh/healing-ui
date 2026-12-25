@@ -7,7 +7,7 @@ test("trace: Enter, Space mở và đóng, focus ở lại", async ({ page }) =>
   await page.waitForLoadState("networkidle")
   const trigger = page.getByRole("button", { name: /Ran pnpm test cache/ })
   await expect(trigger).toHaveAttribute("aria-expanded", "true")
-  const output = page.getByText(/^Test Files 1 passed/)
+  const output = page.getByText(/^Test Files\s+1 passed/)
   await expect(output).toBeVisible()
   await trigger.focus()
   await page.keyboard.press("Enter")

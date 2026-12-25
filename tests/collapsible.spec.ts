@@ -19,7 +19,7 @@ test("collapsible: mở đóng, aria, disabled", async ({ page }) => {
 
   const files = page.getByRole("button", { name: "Tệp" })
   await expect(files).toHaveAttribute("aria-expanded", "true")
-  await expect(page.getByText("hop-dong.pdf")).toBeVisible()
+  await expect(page.getByText("hop-dong.pdf", { exact: true })).toBeVisible()
 
   const locked = page.getByRole("button", { name: "Tuỳ chọn nâng cao" })
   await locked.click({ force: true })
