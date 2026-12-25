@@ -551,7 +551,7 @@ function VideoPlayer({
 
   // Cùng làm tròn xuống giây: đã xem và còn lại cộng đúng bằng độ dài.
   const remaining = Math.max(0, Math.floor(length) - Math.floor(time))
-  const volumeIcon = muted || volume === 0 ? <VolumeXmarkIcon /> : volume < 0.5 ? <VolumeDownIcon /> : <VolumeUpIcon />
+  const VolumeIcon = muted || volume === 0 ? VolumeXmarkIcon : volume < 0.5 ? VolumeDownIcon : VolumeUpIcon
 
   const player = (
     <div
@@ -697,7 +697,7 @@ function VideoPlayer({
             {size === "lg" ? (
               <div data-slot="video-volume" className={cn("flex shrink-0 items-center rounded-sm pr-md @max-lg:pr-0", REACH)}>
                 <VideoActionButton label={muted ? labels.unmute : labels.mute} shortcut="M" onClick={toggleMute}>
-                  {React.cloneElement(volumeIcon, { "aria-hidden": true })}
+                  <VolumeIcon aria-hidden />
                 </VideoActionButton>
                 {can.volume ? (
                   <Slider
@@ -721,7 +721,7 @@ function VideoPlayer({
               </div>
             ) : (
               <VideoActionButton label={muted ? labels.unmute : labels.mute} shortcut="M" onClick={toggleMute}>
-                {React.cloneElement(volumeIcon, { "aria-hidden": true })}
+                <VolumeIcon aria-hidden />
               </VideoActionButton>
             )}
             {size === "sm" ? (

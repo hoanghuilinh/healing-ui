@@ -65,6 +65,7 @@ Figma là chuẩn cho tên component, property, giá trị (AI Guide spec 6 mụ
 - Tôn trọng `prefers-reduced-motion`. Trong JavaScript dùng `smoothScroll()`, `reducedMotion()`, `useReducedMotion()` của `lib/media-query`, không tự gọi `matchMedia` hay viết `behavior: "smooth"` (check:rules chặn).
 - Component nhập liệu nhiều phần dùng `lib/field-scope` (25/12/2026): `FieldOwner` cho component giữ giá trị (nút mở lịch, bảng màu), `FieldSide` cho ô gõ, `FieldPart` cho phần có tên riêng, `useFieldDisabled` để khoá theo Field và FieldSet. Component mới thêm một ô vào `src/app/review/field-controls/cases.tsx` và một dòng vào `tests/field-controls.spec.ts`: test tự kiểm tên, gợi ý, bấm nhãn, giá trị gửi, khoá, lỗi, bắt buộc.
 - `aria-label`, `aria-describedby` đặt lên component phải tới phần người dùng chạm vào, không nằm ở `div` bọc ngoài (TypeScript không báo).
+- Đọc phần tử người dùng đưa vào (`render`, `icon`, `control`) thì qua `lib/element` (25/12/2026): `toElement`, `withDefaults`, `isLinkElement`. Phần tử tạo ở Server Component có lúc nằm trong vỏ "lazy", gọi thẳng `isValidElement`, `cloneElement` là sai tuỳ lần build (check:rules chặn). `React.Children.map`, `forEach`, `toArray` đã tự mở vỏ.
 - Nút mà chữ trên nút là giá trị (ngày, màu): tên đọc gồm cả nhãn và giá trị. Thẻ label hoặc `aria-label` trên nút thay mất chữ của nút.
 - Câu hướng dẫn theo loại màn hình: `pointer-fine:` ("Hover…") và cảm ứng ("Tap…").
 - Bài học từ Healing Icons viết cho Radix; với Base UI phải kiểm lại bằng axe, không chép nguyên cách sửa:

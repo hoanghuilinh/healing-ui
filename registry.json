@@ -220,6 +220,18 @@
       ]
     },
     {
+      "name": "element",
+      "type": "registry:lib",
+      "title": "Element",
+      "description": "Đọc phần tử người dùng đưa vào component (icon, control, render) cả khi React bọc nó trong vỏ lazy: toElement, withDefaults, isLinkElement. Button, FAB, Sidebar, Combobox và Choice card dùng.",
+      "files": [
+        {
+          "path": "registry/healing/lib/element.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "color",
       "type": "registry:lib",
       "title": "Color",
@@ -1026,7 +1038,8 @@
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
-        "@healing/field"
+        "@healing/field",
+        "@healing/element"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/choice-card",
       "files": [
@@ -1092,7 +1105,8 @@
         "@healing/button-utility",
         "@healing/drawer",
         "@healing/tooltip",
-        "@healing/media-query"
+        "@healing/media-query",
+        "@healing/element"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/sidebar",
       "files": [
@@ -1468,7 +1482,8 @@
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
-        "@healing/collapsible"
+        "@healing/collapsible",
+        "@healing/inline-text"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/trace",
       "files": [
@@ -6146,7 +6161,8 @@
         "@healing/utils",
         "@healing/tokens",
         "@healing/inline-text",
-        "@healing/button"
+        "@healing/button",
+        "@healing/element"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/fab",
       "files": [
@@ -6539,7 +6555,8 @@
         "@healing/input-group",
         "@healing/kbd",
         "@healing/select",
-        "@healing/field-scope"
+        "@healing/field-scope",
+        "@healing/element"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/combobox",
       "files": [
@@ -6560,7 +6577,8 @@
         "@healing/tokens",
         "@healing/inline-text",
         "@healing/labels",
-        "@healing/spinner"
+        "@healing/spinner",
+        "@healing/element"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/button",
       "files": [

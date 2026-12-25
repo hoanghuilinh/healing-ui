@@ -3,6 +3,7 @@
 import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
 
+import { withDefaults } from "@/registry/healing/lib/element"
 import { ONE_LINE } from "@/registry/healing/lib/inline-text"
 import { cn } from "@/registry/healing/lib/utils"
 import { ButtonRoot, type ButtonRootProps } from "@/registry/healing/ui/button-root"
@@ -76,7 +77,7 @@ function Fab({ icon, size, kind, children, className, ...props }: FabProps) {
       className={cn(fabVariants({ size, kind, extended }), className)}
       {...props}
     >
-      {React.cloneElement(icon as React.ReactElement<{ "aria-hidden"?: boolean }>, { "aria-hidden": true })}
+      {withDefaults(icon, { "aria-hidden": true })}
       {extended && <span className={ONE_LINE}>{children}</span>}
     </ButtonRoot>
   )

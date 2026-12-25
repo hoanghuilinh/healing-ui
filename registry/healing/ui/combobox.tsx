@@ -4,6 +4,7 @@ import * as React from "react"
 import { Combobox as ComboboxPrimitive } from "@base-ui/react/combobox"
 import { CheckIcon, ChevronDownIcon, CircleWarningIcon, MagnifierIcon, XmarkIcon } from "@healing-icons/react"
 
+import { toElement } from "@/registry/healing/lib/element"
 import { FieldSide } from "@/registry/healing/lib/field-scope"
 import { InlineText, splitLeading } from "@/registry/healing/lib/inline-text"
 import { useLabels } from "@/registry/healing/lib/labels"
@@ -272,7 +273,7 @@ function ComboboxInput({
         />
         {shortcut != null ? (
           <span aria-hidden className="flex shrink-0">
-            {React.isValidElement(shortcut) ? shortcut : <Kbd>{shortcut}</Kbd>}
+            {toElement(shortcut) ?? <Kbd>{shortcut}</Kbd>}
           </span>
         ) : null}
       </div>
@@ -295,7 +296,7 @@ function ComboboxInput({
         <InputGroupAddon align="inline-end" className="gap-xs">
           {shortcut != null ? (
             <span aria-hidden className="flex group-has-[[data-slot=input-group-control]:focus]/input-group:hidden">
-              {React.isValidElement(shortcut) ? shortcut : <Kbd>{shortcut}</Kbd>}
+              {toElement(shortcut) ?? <Kbd>{shortcut}</Kbd>}
             </span>
           ) : null}
           {showClear ? (
@@ -363,7 +364,7 @@ function ComboboxChips({ className, icon, shortcut, disabled, children, ...props
       {shortcut != null ? (
         <InputGroupAddon align="inline-end" className="items-start self-stretch">
           <span aria-hidden className="flex h-(--first-row) items-center group-has-[[data-slot=combobox-chips]_input:focus]/input-group:hidden">
-            {React.isValidElement(shortcut) ? shortcut : <Kbd>{shortcut}</Kbd>}
+            {toElement(shortcut) ?? <Kbd>{shortcut}</Kbd>}
           </span>
         </InputGroupAddon>
       ) : null}

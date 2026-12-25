@@ -51,6 +51,14 @@ const CASES: Case[] = [
     expect: ["_selftest.tsx:2  [Thẻ main thứ hai (layout đã có main, dùng div)]"],
   },
   {
+    name: "grep-rules: hỏi thẳng phần tử người dùng đưa vào (child của React.Children không tính)",
+    file: "registry/healing/blocks/_selftest.tsx",
+    content:
+      "export const a = (icon) => React.cloneElement(icon, {})\nexport const b = (it) => isValidElement<{ a: Map<string, 1> }>(it)\nexport const c = (all) => React.Children.map(all, (child) => React.cloneElement(child, {}))\n",
+    expect: ["_selftest.tsx:1  [Hỏi thẳng phần tử", "_selftest.tsx:2  [Hỏi thẳng phần tử"],
+    reject: ["_selftest.tsx:3  [Hỏi thẳng phần tử"],
+  },
+  {
     name: "grep-rules: cuộn êm và giảm chuyển động tự viết",
     file: "registry/healing/blocks/_selftest.tsx",
     content:

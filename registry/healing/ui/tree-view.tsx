@@ -114,9 +114,9 @@ function useControlledList(value: string[] | undefined, defaultValue: string[], 
  */
 function readBranches(nodes: React.ReactNode): TreeBranch[] {
   const found: TreeBranch[] = []
-  React.Children.forEach(nodes, (node) => {
-    if (!React.isValidElement<Partial<TreeViewItemProps>>(node)) return
-    const { value, label, disabled, children } = node.props
+  React.Children.forEach(nodes, (child) => {
+    if (!React.isValidElement<Partial<TreeViewItemProps>>(child)) return
+    const { value, label, disabled, children } = child.props
     const inside = readBranches(children)
     if (typeof value === "string" && typeof label === "string") found.push({ value, disabled, children: inside })
     else found.push(...inside)

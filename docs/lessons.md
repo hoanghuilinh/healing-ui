@@ -495,3 +495,10 @@ Kinh nghiệm rút ra khi làm Healing UI (Figma sang code), để phiên sau kh
 - **Bốn block quên chế độ giảm chuyển động vì mỗi tệp tự hỏi trình duyệt.** Một hàm dùng chung, kèm luật kiểm để không ai tự viết lại.
 - **Quét nhiều trang thì dùng bản production**: server phát triển giữ mọi trang đã dựng trong bộ nhớ rồi bị tắt giữa chừng.
 - **Đường cắt (`clip-path`) trong ảnh vector xuất từ Figma có thể không cắt gì**: so từng điểm ảnh rồi bỏ.
+
+## 25/12/2026: so từng trang trước và sau
+
+- **So vị trí mọi phần tử của mọi trang trước và sau một đợt sửa lớn, và giải thích từng chỗ lệch.** Lần này lộ hai lỗi mà không test nào báo: tên miền trong Sources bị cắt dù còn chỗ, công tắc trong Choice card nhỏ đi một cỡ.
+- **Chỗ lệch không giải thích được thường là lỗi có từ trước.** Công tắc nhỏ đi vì React bọc phần tử của Server Component trong vỏ "lazy" khi gói dữ liệu quá 3.200 byte: thêm vài dòng chữ ở đầu trang là phần tử khác bị bọc.
+- **Lỗi tuỳ kích thước thì ép kích thước về mức xấu nhất rồi so.** Hạ ngưỡng 3.200 xuống 0 trong một bản build thử ở thư mục riêng (thay tệp bằng bản mới, không sửa tại chỗ vì `node_modules` của pnpm dùng chung tệp), rồi so DOM của 617 trang.
+- **Hai phần chữ chung một hàng: đừng giới hạn cứng "tối đa một nửa".** Bên kia ngắn thì phần này vẫn bị cắt. Dùng `SHARE_ROW` cho cả hai.

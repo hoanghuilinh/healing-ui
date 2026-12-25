@@ -5,6 +5,7 @@ import { mergeProps } from "@base-ui/react/merge-props"
 import { useRender } from "@base-ui/react/use-render"
 import { LayoutSidebarIcon } from "@healing-icons/react"
 
+import { isLinkElement, toElement } from "@/registry/healing/lib/element"
 import { InlineText, ONE_LINE } from "@/registry/healing/lib/inline-text"
 import { useLabels } from "@/registry/healing/lib/labels"
 import { useMediaQuery } from "@/registry/healing/lib/media-query"
@@ -406,7 +407,7 @@ const MENU_SURFACE: Record<SidebarSurface, string> = {
 function SidebarMenuButton({ className, isActive = false, size = "md", tooltip, render, children, ...props }: SidebarMenuButtonProps) {
   const { state, isMobile } = useSidebar()
   const surface = React.useContext(SurfaceContext)
-  const isLink = React.isValidElement(render) && (render.type === "a" || "href" in (render.props as object))
+  const isLink = isLinkElement(render)
   const element = useRender({
     defaultTagName: "button",
     render,
@@ -436,8 +437,8 @@ function SidebarMenuButton({ className, isActive = false, size = "md", tooltip, 
 function collectText(node: React.ReactNode): string {
   if (typeof node === "string" || typeof node === "number") return String(node)
   if (Array.isArray(node)) return node.map(collectText).join("").trim()
-  if (React.isValidElement(node)) return collectText((node.props as { children?: React.ReactNode }).children)
-  return ""
+  const element = toElement<{ children?: React.ReactNode }>(node)
+  return element ? collectText(element.props.children) : ""
 }
 
 const RAIL_BUTTON = cn(
@@ -477,7 +478,7 @@ function SidebarRailButton({
   children,
   ...props
 }: SidebarRailButtonProps) {
-  const isLink = React.isValidElement(render) && (render.type === "a" || "href" in (render.props as object))
+  const isLink = isLinkElement(render)
   return useRender({
     defaultTagName: "button",
     render,

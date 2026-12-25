@@ -2,6 +2,7 @@
 
 import * as React from "react"
 
+import { withDefaults } from "@/registry/healing/lib/element"
 import { cn } from "@/registry/healing/lib/utils"
 import { Field, FieldContent, FieldContext, FieldDescription, FieldItem, FieldLabel } from "@/registry/healing/ui/field"
 
@@ -75,9 +76,7 @@ function ChoiceCard({
         "group-hover/choice-card:[&>[data-checked]:not([data-disabled]):not([aria-invalid])]:bg-brand-control-hover"
       )}
     >
-      {React.isValidElement<{ size?: string }>(control) && control.props.size === undefined
-        ? React.cloneElement(control, { size: size === "md" ? "md" : "sm" })
-        : control}
+      {withDefaults(control, { size: size === "md" ? "md" : "sm" })}
     </span>
   )
   const label = (

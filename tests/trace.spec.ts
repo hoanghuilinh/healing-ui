@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test"
+import { expect, test, type Locator } from "@playwright/test"
 
 // Trace: mở ra bằng bàn phím, màu theo status, câu dài cắt nhưng phần phụ còn nguyên.
 
@@ -58,4 +58,35 @@ test("trace: câu dài cắt một dòng, không tràn khung", async ({ page }) 
   expect(
     await page.evaluate(() => document.documentElement.scrollWidth)
   ).toBeLessThanOrEqual(375)
+})
+
+test("trace: còn chỗ thì chữ phụ hiện đủ; tiêu đề dài thì chỉ tiêu đề bị cắt", async ({
+  page,
+}) => {
+  const cut = (box: Locator) =>
+    box.evaluateAll((all) =>
+      all
+        .filter((el) => el.scrollWidth > el.clientWidth)
+        .map((el) => el.textContent)
+    )
+  const about = page.locator("[data-slot=trace-description]")
+  await page.setViewportSize({ width: 1280, height: 800 })
+  await page.goto("/docs/components/sources")
+  await expect(about.first()).toContainText(".")
+  expect(await about.count()).toBeGreaterThan(2)
+  expect(await cut(about)).toEqual([])
+  expect(await cut(page.locator("[data-slot=trace-title]"))).toEqual([])
+
+  // Tiêu đề dài: chữ phụ ngắn đứng nguyên, tiêu đề nhường chỗ.
+  await page.goto("/docs/components/trace")
+  const line = page
+    .locator("[data-slot=trace-line]")
+    .filter({ has: about })
+    .first()
+  const title = line.locator("[data-slot=trace-title]")
+  await title.evaluate(
+    (el) => (el.textContent = "A very long title ".repeat(20))
+  )
+  expect(await cut(title)).toHaveLength(1)
+  expect(await cut(line.locator(about))).toEqual([])
 })
