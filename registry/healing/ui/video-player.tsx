@@ -30,10 +30,11 @@ type VideoPlayerSize = "sm" | "md" | "lg"
 /** Địa chỉ tệp WebVTT, hoặc hàm nhận giây (số nguyên) và trả về địa chỉ ảnh. Thêm #xywh=x,y,rộng,cao để lấy một ô của ảnh ghép. */
 type VideoThumbnails = string | ((seconds: number) => string | undefined)
 
-const WIDTH: Record<VideoPlayerSize, string> = {
-  sm: "max-w-[320px]",
-  md: "max-w-[560px]",
-  lg: "max-w-[720px]",
+/** Bề rộng tối đa và bo góc theo size (Figma). */
+const FRAME: Record<VideoPlayerSize, string> = {
+  sm: "max-w-[320px] rounded-md",
+  md: "max-w-[560px] rounded-md",
+  lg: "max-w-[720px] rounded-xl",
 }
 
 // Thanh điều khiển: lề theo size (Figma .Video actions bar), nền gradient overlay-scrim: chữ và nút nằm ở nửa dưới,
@@ -46,12 +47,25 @@ const BAR: Record<VideoPlayerSize, string> = {
   lg: "gap-xs px-5xl pt-7xl pb-4xl @max-lg:gap-xxs @max-lg:px-xl @max-lg:pt-6xl @max-lg:pb-xl forced-colors:pt-4xl forced-colors:@max-lg:pt-xl",
 }
 
-// Phụ đề do trình duyệt vẽ sát đáy hình: thanh đang hiện thì nâng lên trên hàng nút, thanh ẩn thì về chỗ cũ.
+// Phụ đề do trình duyệt vẽ dính mép dưới hình: chừa 3% chiều cao, thanh đang hiện thì nâng lên trên hàng nút.
 // Vẫn để trình duyệt vẽ (không tự vẽ lại) nên cỡ chữ, màu phụ đề người dùng đặt trong máy được giữ nguyên.
 const LIFT: Record<VideoPlayerSize, string> = {
   sm: "[--video-lift:40px] forced-colors:[--video-lift:44px]",
   md: "[--video-lift:56px] forced-colors:[--video-lift:68px]",
   lg: "[--video-lift:64px] forced-colors:[--video-lift:84px]",
+}
+
+/** Một hình chứa khoảng 18 dòng phụ đề (chuẩn WebVTT: mỗi dòng cao 5,33% hình). */
+const CUE_LINES = 18
+
+/** Phụ đề viết dọc, hoặc đặt ở nửa trên để né chữ có sẵn trong phim: thanh điều khiển không che, nâng lên lại đẩy nó ra khỏi hình. */
+const isClearOfBar = (cue: TextTrackCue) => {
+  const { line, snapToLines, vertical } = cue as VTTCue
+  if (vertical) return true
+  if (typeof line !== "number") return false
+  // Không theo dòng thì line là phần trăm chiều cao; theo dòng thì số âm đếm từ dưới lên.
+  if (!snapToLines) return line < 50
+  return (line < 0 ? line + CUE_LINES : line) < CUE_LINES / 2
 }
 
 /** Đang phát mà không ai động tới trong khoảng này (ms) thì thanh điều khiển tự ẩn. */
@@ -361,7 +375,7 @@ const captionTracks = (video: HTMLVideoElement) =>
   Array.from(video.textTracks ?? []).filter((track) => track.kind === "captions" || track.kind === "subtitles")
 
 /**
- * Trình phát video (Figma Video player): khung 16:9 bo 12, viền mảnh, nút phát giữa khi dừng, thanh điều khiển dưới
+ * Trình phát video (Figma Video player): khung 16:9 bo 8 (lg 12), viền mảnh, nút phát giữa khi dừng, thanh điều khiển dưới
  * (phát, âm lượng, thời gian, thanh tiến độ, thời gian còn lại, tốc độ, AirPlay khi trình duyệt hỗ trợ, toàn màn hình).
  */
 function VideoPlayer({
@@ -408,6 +422,8 @@ function VideoPlayer({
   const [screen, setScreen] = React.useState<HTMLElement | null>(null)
   const [captions, setCaptions] = React.useState(false)
   const [hasCaptions, setHasCaptions] = React.useState(false)
+  /** Phụ đề đang hiện không nằm ở đáy hình: để nguyên chỗ trình duyệt vẽ. */
+  const [cueClear, setCueClear] = React.useState(false)
   const [awake, setAwake] = React.useState(false)
   /** Những việc máy đang dùng làm được: nút của việc không làm được thì không hiện. */
   const [can, setCan] = React.useState({ airplay: false, fullscreen: true, volume: true })
@@ -430,11 +446,17 @@ function VideoPlayer({
     setPlaying(!v.paused && !v.ended)
     const readScreen = () => setScreen(document.fullscreenElement === rootRef.current ? rootRef.current : null)
     document.addEventListener("fullscreenchange", readScreen)
+    const readCues = () => {
+      const showing = captionTracks(v).filter((track) => track.mode === "showing")
+      setCueClear(showing.some((track) => Array.from(track.activeCues ?? []).some(isClearOfBar)))
+    }
     // Phụ đề có thể đến sau (phát theo luồng), hoặc bị bật tắt ở chỗ khác (trình phát của máy).
     const readCaptions = () => {
       const tracks = captionTracks(v)
       setHasCaptions(tracks.length > 0)
       setCaptions(tracks.some((track) => track.mode === "showing"))
+      for (const track of tracks) track.addEventListener("cuechange", readCues)
+      readCues()
     }
     readCaptions()
     const events = ["addtrack", "removetrack", "change"] as const
@@ -442,6 +464,7 @@ function VideoPlayer({
     return () => {
       document.removeEventListener("fullscreenchange", readScreen)
       for (const type of events) v.textTracks?.removeEventListener(type, readCaptions)
+      for (const track of captionTracks(v)) track.removeEventListener("cuechange", readCues)
       window.clearTimeout(idleTimer.current)
     }
   }, [])
@@ -553,14 +576,14 @@ function VideoPlayer({
         if (callRef.current) wake()
       }}
       className={cn(
-        "group/video relative aspect-video w-full overflow-hidden rounded-xl bg-(--color-black) text-fg-white outline-none",
+        "group/video relative aspect-video w-full overflow-hidden bg-(--color-black) text-fg-white outline-none",
         // Viền focus của khung ẩn cùng thanh điều khiển, để không viền sáng quanh hình suốt lúc xem.
         !idle && "focus-visible:shadow-focus-ring",
         // Viền mảnh vẽ đè (Figma stroke hairline alpha-black-10).
         "after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:border-(length:--border-width-hairline) after:border-(--color-alpha-black-10)",
         "[&:fullscreen]:max-w-[none] [&:fullscreen]:rounded-none",
         fullscreen && idle && "cursor-none",
-        WIDTH[size],
+        FRAME[size],
         className
       )}
     >
@@ -572,11 +595,14 @@ function VideoPlayer({
           "size-full object-cover [&::-webkit-media-text-track-container]:transition-transform [&::-webkit-media-text-track-container]:duration-200 motion-reduce:[&::-webkit-media-text-track-container]:transition-none [&::cue]:font-sans",
           // Toàn màn hình: thấy trọn hình, màn không phải 16:9 thì chừa dải đen.
           fullscreen && "object-contain",
-          showActionsBar && [
-            LIFT[size],
-            idle
-              ? "group-has-focus-visible/video:[&::-webkit-media-text-track-container]:-translate-y-(--video-lift)"
-              : "[&::-webkit-media-text-track-container]:-translate-y-(--video-lift)",
+          !cueClear && [
+            "[&::-webkit-media-text-track-container]:-translate-y-[3%]",
+            showActionsBar && [
+              LIFT[size],
+              idle
+                ? "group-has-focus-visible/video:[&::-webkit-media-text-track-container]:-translate-y-(--video-lift)"
+                : "[&::-webkit-media-text-track-container]:-translate-y-(--video-lift)",
+            ],
           ]
         )}
         onClick={(e) => {

@@ -3,7 +3,7 @@
 import * as React from "react"
 import { Radio } from "@base-ui/react/radio"
 import { RadioGroup } from "@base-ui/react/radio-group"
-import { ChevronDownIcon, EyeDropperIcon } from "@healing-icons/react"
+import { ChevronDownIcon, EyeDropperIcon, PlusIcon } from "@healing-icons/react"
 
 import {
   AREA_GRADIENT,
@@ -76,6 +76,57 @@ function ColorSwatchItem({
         className={size === "sm" ? "size-4" : undefined}
       />
     </Radio.Root>
+  )
+}
+
+/** Vùng bấm 24 (xl 28) quanh dấu cộng, và cỡ của dấu cộng, bằng ô màu cùng size (Figma Color swatch). */
+const ACTION: Record<ColorSwatchActionSize, [hit: string, circle: string]> = {
+  sm: ["size-6", "size-4"],
+  md: ["size-6", "size-5"],
+  lg: ["size-6", "size-6"],
+  xl: ["size-7", "size-7"],
+}
+
+type ColorSwatchActionSize = "sm" | "md" | "lg" | "xl"
+
+/**
+ * Nút thêm màu, đứng cuối hàng ô màu (Figma Color swatch type action). Đặt cạnh nhóm radio, không đặt bên trong: nó chạy
+ * một hành động, không phải một màu để chọn. Trong ColorPicker variant preview thì truyền vào swatchesAction.
+ */
+function ColorSwatchAction({
+  size = "md",
+  className,
+  ...props
+}: Omit<React.ComponentProps<"button">, "children"> & {
+  /** Bằng ô màu đứng cạnh: sm 16 · md 20 · lg 24 · xl 28. */
+  size?: ColorSwatchActionSize
+}) {
+  const labels = useLabels("color-picker", LABELS)
+  const [hit, circle] = ACTION[size]
+  return (
+    <button
+      type="button"
+      data-slot="color-swatch-action"
+      aria-label={labels.addSwatch}
+      className={cn(
+        "group/action flex shrink-0 items-center justify-center rounded-full outline-none disabled:cursor-not-allowed disabled:opacity-50",
+        hit,
+        className
+      )}
+      {...props}
+    >
+      <span
+        aria-hidden
+        className={cn(
+          "flex items-center justify-center rounded-full text-fg-quaternary",
+          "group-focus-visible/action:bg-primary group-focus-visible/action:shadow-focus-ring",
+          "group-enabled/action:group-hover/action:bg-primary-hover group-enabled/action:group-hover/action:text-fg-quaternary-hover",
+          circle
+        )}
+      >
+        <PlusIcon className="size-full" />
+      </span>
+    </button>
   )
 }
 
@@ -228,6 +279,8 @@ type ColorPickerLabels = {
   saved: string
   /** Chữ trước ô mã màu của variant swatches-sm. */
   custom: string
+  /** Tên nút dấu cộng (ColorSwatchAction). */
+  addSwatch: string
 }
 
 const LABELS: ColorPickerLabels = {
@@ -247,6 +300,7 @@ const LABELS: ColorPickerLabels = {
   eyedropper: "Pick color from screen",
   saved: "Saved",
   custom: "Custom",
+  addSwatch: "Add color",
 }
 
 type SavedSwatch = string | { color: string; name: string }
@@ -275,7 +329,7 @@ type ColorPickerProps = Omit<
   swatches?: SavedSwatch[]
   /** Tiêu đề của hàng màu đã lưu, thay chữ "Saved"; có nhiều bộ màu thì đặt một Select ở đây. */
   swatchesTitle?: React.ReactNode
-  /** Nút cạnh tiêu đề Saved, ví dụ Link "Add"; ở variant preview nằm cuối hàng ô màu. */
+  /** Nút cạnh tiêu đề Saved, ví dụ Link "Add"; ở variant preview nằm cuối hàng ô màu, thường là ColorSwatchAction. */
   swatchesAction?: React.ReactNode
   labels?: Partial<ColorPickerLabels>
   /** Bỏ khung (dùng trong popover có khung riêng). Mặc định false. */
@@ -1176,6 +1230,7 @@ export {
   ColorNumberInput,
   ColorPicker,
   ColorSwatch,
+  ColorSwatchAction,
   ColorSwatchItem,
   ColorSwatchRow,
   DRAG_AREA,
@@ -1188,5 +1243,6 @@ export type {
   ColorPickerLabels,
   ColorPickerProps,
   ColorPickerVariant,
+  ColorSwatchActionSize,
   SavedSwatch,
 }

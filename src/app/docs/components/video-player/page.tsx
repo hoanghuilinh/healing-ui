@@ -60,7 +60,7 @@ export default function VideoPlayerPage() {
       figmaNodeId="9264-576771"
       description={
         <p>
-          Trình phát video: khung 16:9 bo 12, nút phát giữa khung khi dừng, thanh điều khiển dưới (phát, âm lượng, thời gian, tiến
+          Trình phát video: khung 16:9, nút phát giữa khung khi dừng, thanh điều khiển dưới (phát, âm lượng, thời gian, tiến
           độ, tốc độ, phụ đề, toàn màn hình). Dùng thẻ video gốc, không thêm thư viện.
         </p>
       }
@@ -101,7 +101,7 @@ export default function VideoPlayerPage() {
           <li>Figma playing là trạng thái, không phải prop: code tự đổi theo video.</li>
           <li>Ảnh xem trước cần dữ liệu (thumbnails); khung hẹp hơn 320 thì chỉ hiện giờ vì ảnh sẽ che gần hết hình.</li>
           <li>Nút AirPlay chỉ hiện trên trình duyệt hỗ trợ (Safari); nút CC chỉ hiện khi video có phụ đề; máy không cho chỉnh âm lượng (iPhone, iPad) thì không có thanh âm lượng.</li>
-          <li>Figma không vẽ lúc thanh điều khiển ẩn, phụ đề trên hình và lúc chạm: code thêm.</li>
+          <li>Phụ đề do trình duyệt vẽ từ track (Figma đặt .Video caption lên hình): cách mép dưới 3%, thanh điều khiển hiện thì nằm trên hàng nút. Câu mà tệp phụ đề đặt ở nửa trên hoặc viết dọc thì giữ nguyên chỗ. Firefox không cho dời phụ đề bằng CSS nên lúc thanh hiện, phụ đề nằm dưới thanh.</li>
           <li>Các nút tua (fast-forward, skip), expand, collapse của .Video action button chưa đặt vào thanh: dùng VideoActionButton khi cần.</li>
         </>
       }

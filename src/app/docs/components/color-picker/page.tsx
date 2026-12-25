@@ -23,7 +23,7 @@ const PROPS = [
   ["alpha", "thanh độ trong và ô %; variant swatches-sm không có, giá trị luôn 6 số", "true"],
   ["swatches", "hàng màu đã lưu: mã hex hoặc { color, name }; là radio group. Trùng mã thì chỉ hiện một ô", ""],
   ["swatchesTitle", "thay chữ Saved; có nhiều bộ màu thì đặt một Select ở đây", "\"Saved\""],
-  ["swatchesAction", "nút cạnh tiêu đề Saved, ví dụ Link Add; ở variant preview nằm cuối hàng ô màu", ""],
+  ["swatchesAction", "nút cạnh tiêu đề Saved, ví dụ Link Add; ở variant preview nằm cuối hàng ô màu, thường là ColorSwatchAction", ""],
   ["bare", "bỏ khung (đặt trong popover có khung riêng)", "false"],
   ["formats", "định dạng trong ô chọn: hex · rgb · hsl; một định dạng thì không có ô chọn. Giá trị phát ra vẫn là mã hex", "[\"hex\", \"rgb\", \"hsl\"]"],
   ["defaultFormat", "định dạng hiện lúc đầu", "phần tử đầu của formats"],
@@ -76,6 +76,12 @@ const PROPS_ROW = [
   ["value, onValueChange", "ô đang chọn", ""],
   ["title, action", "tiêu đề và phần bên phải tiêu đề; không có tiêu đề thì truyền label để đặt tên nhóm", ""],
   ["size", "md (20) · sm (16)", "md"],
+] as const
+
+const PROPS_ACTION = [
+  ["size", "dấu cộng to bằng ô màu đứng cạnh: sm (16) · md (20) · lg (24) · xl (28); vùng bấm tối thiểu 24", "md"],
+  ["aria-label", "tên nút", "\"Add color\", theo LabelsProvider"],
+  ["…", "mọi prop của button: onClick, disabled", ""],
 ] as const
 
 const PROPS_LIB = [
@@ -215,6 +221,7 @@ export default function ColorPickerPage() {
         { name: "ImageFillPicker", rows: PROPS_IMAGE },
         { name: "FillView", rows: PROPS_VIEW },
         { name: "ColorSwatchRow", rows: PROPS_ROW },
+        { name: "ColorSwatchAction", rows: PROPS_ACTION },
         { name: "lib/fill", rows: PROPS_LIB },
       ]}
       shadcnMap={COLOR_PICKER_SHADCN_MAP}
@@ -225,9 +232,9 @@ export default function ColorPickerPage() {
       }
       figmaDiff={
         <>
-          <li>Set Figma có 12 type; trong code là ColorPicker (một màu, 8 kiểu), GradientPicker, ImageFillPicker, và FillPicker khi có hàng tab. brand-swatches, gray-swatches không phải kiểu riêng: ghép từ ColorSwatchRow, bên phải tiêu đề ghi tên màu đang chọn thay cho nguồn màu.</li>
-          <li>Gradient: thêm ô góc theo độ (Figma chỉ có tay nắm), quá bốn điểm màu thì danh sách cuộn. Kiểu Angular trong CSS là conic.</li>
-          <li>Ảnh: chưa có ảnh thì cách đặt, xoay và các mức bị khoá (Figma vẽ như bật); có ảnh thì nút Replace ở góc khung và Reset khi đã chỉnh (Figma chưa vẽ trạng thái này).</li>
+          <li>Set Figma có 13 type; trong code là ColorPicker (một màu, 8 kiểu), GradientPicker, ImageFillPicker, và FillPicker khi có hàng tab. brand-swatches, gray-swatches không phải kiểu riêng: ghép từ ColorSwatchRow, bên phải tiêu đề ghi tên màu đang chọn thay cho nguồn màu.</li>
+          <li>Gradient: quá bốn điểm màu thì danh sách cuộn. Kiểu Angular trong CSS là conic.</li>
+          <li>Ảnh: image-upload và image-selected là cùng một ImageFillPicker, trước và sau khi có ảnh. Nút Reset chỉ hiện khi đã chỉnh màu.</li>
           <li>Ô định dạng của .Color inputs là thẻ select gốc (không phải Select của Healing): chạy gọn trong popover của Color input, trên điện thoại mở bảng chọn của hệ điều hành.</li>
           <li>Color picker dropdown có hàng tab là FillPickerPopover, có nút X như Figma. ColorPickerPopover chỉ chọn một màu nên không có tab và nút X (đặt vào sẽ đè vùng màu): đóng bằng Esc, bấm ra ngoài hoặc bấm lại nút mở. Kiểu hex-input dùng Color input.</li>
           <li>Color picker modal: thêm nút Close chỉ hiện khi đi tới bằng bàn phím (Figma không có nút đóng).</li>

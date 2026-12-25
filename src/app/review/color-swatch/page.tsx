@@ -2,7 +2,7 @@
 
 import { RadioGroup } from "@base-ui/react/radio-group"
 
-import { ColorSwatch, ColorSwatchItem } from "@/registry/healing/ui/color-picker"
+import { ColorSwatch, ColorSwatchAction, type ColorSwatchActionSize, ColorSwatchItem } from "@/registry/healing/ui/color-picker"
 
 import spec from "../../../../scripts/review/color-swatch.json"
 
@@ -18,11 +18,13 @@ export default function ColorSwatchReview() {
         <div key={r.id} id={r.id} data-review-row className="inline-flex w-fit items-center gap-md bg-primary p-xl">
           {r.id === "size"
             ? r.variants.map((v) => <ColorSwatch key={v.size} color={COLOR} className={SIZE[v.size]} />)
-            : r.variants.map((v, i) => (
-                <RadioGroup key={i} aria-label="Màu" defaultValue={v.selected === "true" ? "a" : undefined} className="flex">
-                  <ColorSwatchItem value="a" color={COLOR} aria-label="Brand" className="-m-xxs" />
-                </RadioGroup>
-              ))}
+            : r.id === "action"
+              ? r.variants.map((v) => <ColorSwatchAction key={v.size} size={v.size as ColorSwatchActionSize} />)
+              : r.variants.map((v, i) => (
+                  <RadioGroup key={i} aria-label="Màu" defaultValue={v.selected === "true" ? "a" : undefined} className="flex">
+                    <ColorSwatchItem value="a" color={COLOR} aria-label="Brand" className="-m-xxs" />
+                  </RadioGroup>
+                ))}
         </div>
       ))}
     </main>

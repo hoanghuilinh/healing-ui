@@ -25,7 +25,7 @@ Trang so Figma và code (simple, advanced mở sẵn): https://claude.ai/artifac
 
 ## Mobile context menu (18/12/2026)
 
-Claude tự duyệt theo A13. Figma Mobile context menu 18266:338 (kiểu iOS, nhấn giữ) là `ContextMenu size="mobile"`: rộng 250, dòng 44, icon 20 đặt cuối dòng (className ml-auto, iconPosition trailing), không viền khung. Base UI ContextMenu đã mở bằng nhấn giữ trên màn cảm ứng.
+Claude tự duyệt theo A13. Figma Mobile context menu 18266:338 (kiểu iOS, nhấn giữ) là `ContextMenu size="mobile"`: rộng 250, dòng 44, icon 20 đặt cuối dòng (className ml-auto, iconPosition trailing). Base UI ContextMenu đã mở bằng nhấn giữ trên màn cảm ứng.
 
 - Thẻ xem trước (showPreview, slot preview) và material glass: làm ngày 24/12/2026, xem dưới.
 - Kiểm: test rộng 250, lề 16, dòng 44, icon 20 cách mép phải 16; ảnh chụp so bằng mắt với Figma: khớp.
@@ -41,5 +41,5 @@ Claude tự duyệt theo A13.
 | material glass (alpha-white-80, blur 24 trong Figma) | `material="glass"` | chữ đỏ đậm hơn một bậc: nền kính lấy màu của thứ nằm sau, kiểm 4,5:1 trên cả nền đen và nền trắng |
 
 - `ContextMenuTrigger` mặc định `tabIndex={-1}`: vùng bấm chuột phải không nhận focus thì sau khi menu mở, trình duyệt vẽ vòng focus bàn phím mỗi khi rê chuột qua dòng.
-- Bản mobile (cả Menu) có viền mảnh vẽ ngoài khung: Figma không viền vì luôn nằm trên nền tối, dùng trên trang tối thì mất mép.
+- Bản mobile (cả Menu) có viền mảnh vẽ ngoài khung: mở trên trang ở giao diện tối thì vẫn thấy mép. Figma thêm viền này ngày 25/12/2026.
 - Không vẽ Reaction picker phía trên như mẫu của trang Message: đó là phần của khung chat.

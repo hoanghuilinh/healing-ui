@@ -132,9 +132,9 @@ export default function CandlestickChartPage() {
       figmaDiff={
         <>
           <li>
-            showVolume là phần thêm: Figma chưa vẽ hàng khối lượng. Cột màu
-            trung tính vì khối lượng không có chiều; tăng hay giảm đã thấy ở cây
-            nến ngay phía trên.
+            Bật showVolume thì biểu đồ tự cao thêm 72 px (Figma: bật xong kéo
+            khung cao thêm 72). Cột màu trung tính vì khối lượng không có chiều;
+            tăng hay giảm đã thấy ở cây nến ngay phía trên.
           </li>
           <ChartStateNote />
         </>

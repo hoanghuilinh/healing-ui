@@ -60,6 +60,6 @@ Claude tự duyệt theo A13.
 
 - `image` thay icon và avatar. Figma có hai bố cục theo breakpoint; code đổi theo bề rộng của chính thẻ: từ 448 thì ảnh 160 cao hết thẻ ở bên trái (thẻ rộng tới 496, cao ít nhất 128), hẹp hơn thì chữ, ảnh cao 160 bo 6, hành động từ trên xuống. Nhờ vậy dùng được trong cột thông báo hẹp trên máy tính.
 - Trong Toaster (danh sách rộng 390) riêng thông báo có ảnh rộng 496, bám cùng mép với các toast khác.
-- Viền border-image trên ảnh có ở cả hai bố cục (Figma chỉ vẽ ở desktop): ảnh nền trắng trên thẻ trắng thì mất mép.
+- Viền border-image trên ảnh có ở cả hai bố cục: ảnh nền trắng trên thẻ trắng thì mất mép.
 - Chồng đang thu gọn: thẻ nằm sau cao bằng toast trên cùng, nội dung phủ bằng màu nền của thẻ. sonner chỉ ẩn nội dung của toast mặc định của nó; toast tự vẽ cao hơn thì lòi chữ ra dưới toast trên cùng.
 - Tab vào một toast thì chồng mở ra và ngừng đếm giờ, như khi rê chuột: sonner chỉ làm vậy với chuột và Alt+T. Trước đó nút của toast nằm sau bị che (WCAG 2.4.11) và toast tự ẩn ngay lúc đang focus (WCAG 2.2.1). Esc thu chồng lại, trả focus về chỗ cũ.

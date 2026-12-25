@@ -1,5 +1,7 @@
 import { expect, test } from "@playwright/test"
 
+import { background, textColor, token } from "./colors"
+
 // Hành vi Color picker và Color input: phím trên vùng màu, hue, độ trong; gõ HEX; màu đã lưu; mở picker từ ô màu; lỗi mã sai.
 
 test("color-picker: phím, HEX, màu đã lưu", async ({ page }) => {
@@ -190,6 +192,64 @@ test("color swatch Stable: hover quầng 4 alpha-black-10, chọn vòng fg-prima
   const item = page.locator("#default [data-slot=color-swatch-item]").first()
   await expect(item).toBeFocused()
   expect(await shadow("default", 0)).toContain("0px 0px 0px 4px")
+})
+
+test("nút thêm màu: dấu cộng bằng ô màu cùng size, vùng bấm từ 24, hover, focus theo Figma", async ({ page }) => {
+  await page.goto("/review/color-swatch")
+  await page.waitForLoadState("networkidle")
+  const buttons = page.locator("#action").getByRole("button", { name: "Add color", exact: true })
+  await expect(buttons).toHaveCount(4)
+  const sizes = await buttons.evaluateAll((els) =>
+    els.map((el) => {
+      const hit = el.getBoundingClientRect()
+      const plus = el.querySelector("svg")!.getBoundingClientRect()
+      return [hit.width, hit.height, plus.width, plus.height]
+    })
+  )
+  expect(sizes).toEqual([
+    [24, 24, 16, 16],
+    [24, 24, 20, 20],
+    [24, 24, 24, 24],
+    [28, 28, 28, 28],
+  ])
+  const circle = buttons.nth(1).locator("span")
+  expect(await textColor(circle)).toBe(await token(page, "--color-fg-quaternary"))
+  expect(await background(circle)).toBe("rgba(0, 0, 0, 0)")
+  await buttons.nth(1).hover()
+  expect(await textColor(circle)).toBe(await token(page, "--color-fg-quaternary-hover"))
+  expect(await background(circle)).toBe(await token(page, "--color-bg-primary-hover"))
+  await page.mouse.move(0, 0)
+  await buttons.nth(0).focus()
+  await page.keyboard.press("Tab")
+  await expect(buttons.nth(1)).toBeFocused()
+  // Vòng focus bám dấu cộng 20, không bám vùng bấm 24.
+  await expect(circle).toHaveCSS("box-shadow", /0px 0px 0px 4px/)
+})
+
+test("kiểu preview: dấu cộng đứng cuối hàng ô màu, ngoài nhóm radio, bấm thì lưu màu đang chọn", async ({ page }) => {
+  await page.goto("/docs/components/color-picker")
+  await page.waitForLoadState("networkidle")
+  const picker = page.getByRole("group", { name: "Màu chữ, kiểu preview", exact: true })
+  const radios = picker.getByRole("radio")
+  const add = picker.getByRole("button", { name: "Add color", exact: true })
+  await expect(radios).toHaveCount(12)
+  await expect(picker.getByRole("radiogroup").getByRole("button")).toHaveCount(0)
+  const at = async (el: typeof add) => {
+    const box = (await el.boundingBox())!
+    return [box.x + box.width / 2, box.y + box.height / 2]
+  }
+  // Ô thứ 13 của lưới bảy cột, cách nhau 28: thẳng cột với ô thứ 6, thẳng hàng với ô thứ 12.
+  const [[x], [lastX, y], [plusX, plusY]] = [await at(radios.nth(5)), await at(radios.nth(11)), await at(add)]
+  expect([plusX, plusY]).toEqual([x, y])
+  expect(plusX - lastX).toBe(28)
+  await picker.getByRole("textbox", { name: "Hex color" }).fill("12B76A")
+  await page.keyboard.press("Enter")
+  await expect(picker.getByRole("radio", { checked: true })).toHaveCount(0)
+  await add.click()
+  await expect(radios).toHaveCount(13)
+  await expect(radios.last()).toHaveAccessibleName("Màu 17 #12B76A")
+  await expect(radios.last()).toBeChecked()
+  await expect(add).toBeFocused()
 })
 
 test("color-picker: dropdown 5 kiểu nút mở, đo, mở, đổi màu, Esc trả focus", async ({ page }) => {

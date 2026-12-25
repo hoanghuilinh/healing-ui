@@ -421,3 +421,13 @@ Kinh nghiệm rút ra khi làm Healing UI (Figma sang code), để phiên sau kh
 - **So hai chiều.** Soát Figma lộ ra một lớp thừa trong code: gờ trắng trên nền trắng của Sidebar.
 - **Phần tử rỗng nằm trong hàng flex vẫn ăn một khe** (`Toaster` trong hàng nút): đặt ra ngoài hàng.
 - **Viết "code đang làm vậy" thì đo code trước.** Hai câu trong bảng góp ý Figma phải sửa lại vì ghi theo trí nhớ.
+- **Khoảng trống thừa thì sửa ở component**, đừng dời phần tử rỗng sang chỗ khác: dời ra khỏi hàng này thì nó lại ăn khe của khung kế tiếp (`Toaster`).
+- **Class không có trong theme làm phần tử trong suốt mà không báo lỗi** (`bg-white`): nhìn ảnh trên nhiều nền khác nhau.
+- **Vị trí ghi trong dữ liệu phải được giữ.** Nâng cả lớp phụ đề lên để tránh thanh điều khiển thì câu đặt ở mép trên bị đẩy khỏi hình.
+- **Phần trình duyệt tự vẽ (phụ đề) đo bằng cách so ảnh lúc có và lúc tắt**; không thấy khác gì thì test phải đỏ, không được coi là đạt.
+- **Đọc lại dòng "Chưa làm" trong bảng ánh xạ** khi đóng một đợt: `type=action` của Color swatch nằm đó từ 17/12 mà không ai quay lại.
+- **Figma: màu có độ trong đặt trong component thì ở instance hiện 100%** khi lớp màu gắn biến: dùng một lớp con riêng và đặt độ trong cho cả lớp.
+- **Figma: đặt lại icon về đúng icon mặc định của property làm mất màu đã đổi**; lớp con đầu tiên của SLOT có thể là nội dung mặc định đang ẩn. Tìm property theo tên, không lấy "property chữ đầu tiên".
+- **Figma: script leo lên cha để tìm "ô màu gần nhất" sẽ dừng ở khung chung và tô nhầm hàng.** Dùng id của từng hàng rồi nhìn ảnh.
+- **Figma: lệnh quá giờ có thể đã chạy xong**: đọc lại rồi mới chạy lần nữa.
+- **Quy tắc chữ áp dụng cả cho chữ mẫu trong Figma**, không chỉ mô tả và code.

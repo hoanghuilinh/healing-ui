@@ -126,6 +126,7 @@ const LABELS_VI = {
     eyedropper: "Lấy màu trên màn hình",
     saved: "Đã lưu",
     custom: "Màu khác",
+    addSwatch: "Thêm màu",
   },
   "color-picker-modal": { title: "Chọn màu", close: "Đóng" },
   "color-picker-popover": { color: "Màu" },

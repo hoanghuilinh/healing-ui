@@ -28,7 +28,7 @@ Recharts chỉ dùng ở area, line, bar, combo, donut, histogram, waterfall, bo
 | Waterfall chart 17070:3062 | `WaterfallChart` | Tự cộng dồn từ `value`; `total` là cột tổng; đường nối nét đứt border-primary |
 | Histogram 17070:3379 | `Histogram` | `data` là dãy số (tự chia khoảng tròn) hoặc khoảng đã chia; nhãn trục ở mép cột |
 | Box plot 17070:3706 | `BoxPlot` | Tự tính tứ phân vị; râu tới số xa nhất trong 1,5 IQR; dưới 5 mẫu hiện điểm thật |
-| Candlestick chart 17073:3229 | `CandlestickChart` | Tăng thân rỗng, giảm thân đặc; `upColor`, `downColor` đổi theo thị trường; `showVolume` thêm hàng khối lượng (Figma chưa vẽ) |
+| Candlestick chart 17073:3229 | `CandlestickChart` | Tăng thân rỗng, giảm thân đặc; `upColor`, `downColor` đổi theo thị trường; `showVolume` thêm hàng khối lượng (Figma cùng tên, mặc định tắt) |
 | Scatter chart 17064:3378 | `ScatterChart` | Điểm 8; có `size` là bubble 8 đến 36, diện tích theo giá trị |
 | Heatmap 17065:3162, matrix | `Heatmap` | Hàng × cột; `scale` sequential, diverging |
 | Heatmap 17065:3162, calendar | `CalendarHeatmap` | Dữ liệu theo ngày; tự chọn hàng đầu tuần, tên tháng ở tuần có ngày 1 |
@@ -88,7 +88,7 @@ Thang chart-seq đảo chiều ở chế độ tối (số lớn sáng hơn), n�
 - Tỉnh không có số liệu có màu riêng, vẫn trỏ được để biết tên, đứng cuối thứ tự phím và ghi "No data" trong bảng: số 0 và thiếu số là hai chuyện khác nhau.
 - Tô màu theo vùng cần tỉ lệ (trên 1.000 dân, phần trăm), không phải tổng: tổng chỉ vẽ lại dân số. Mẫu trong tài liệu dùng tỉ lệ; tổng thì dùng bong bóng.
 - Đường kính bong bóng làm tròn về px nguyên: đường kính lẻ bị trình duyệt làm tròn khác nhau theo hai chiều, bong bóng thành bầu dục.
-- Khối lượng của Candlestick (25/12/2026): bật bằng `showVolume`, vì Figma không vẽ. Hàng riêng cao 72 px dưới vùng giá, cùng trục X và tooltip, có thang đo riêng: giá và khối lượng khác đơn vị nên không vẽ chồng hai thang lên nhau. Vùng giá giữ nguyên chiều cao. Màu trung tính vì khối lượng không có chiều. Phiên thiếu số liệu ghi "No data", không ghi 0.
+- Khối lượng của Candlestick (25/12/2026): bật bằng `showVolume`, mặc định tắt vì không phải bảng giá nào cũng cần. Hàng riêng cao 72 px dưới vùng giá, cùng trục X và tooltip, có thang đo riêng: giá và khối lượng khác đơn vị nên không vẽ chồng hai thang lên nhau. Vùng giá giữ nguyên chiều cao. Màu trung tính vì khối lượng không có chiều. Phiên thiếu số liệu ghi "No data", không ghi 0.
 - Chiều cao mặc định nằm ở biến `--chart-height` (25/12/2026): nơi dùng đặt một class như `h-80` là thay được ở mọi bề rộng khung. Trước đây viết thành hai class, nên khung rộng vẫn cao 262.
 - Không làm: biểu đồ 3D, đồng hồ kim, biểu đồ bong bóng xếp khối. Đồng hồ một chỉ số là [Meter](meter.md), kế hoạch theo thời gian là Gantt chart.
 

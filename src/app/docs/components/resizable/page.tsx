@@ -205,7 +205,7 @@ export default function ResizablePage() {
       }
       figmaDiff={
         <>
-          <li>Figma chỉ có tay nắm (Resizable handle); nhóm, vùng và menu của tay nắm là phần code thêm.</li>
+          <li>Figma chỉ có tay nắm (Resizable handle) và một mẫu đặt nó giữa hai vùng, kèm menu; nhóm và vùng là phần của code.</li>
           <li>Figma orientation là hướng của đường; code direction là hướng xếp vùng (ngược nhau, theo shadcn).</li>
         </>
       }

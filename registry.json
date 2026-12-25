@@ -2207,7 +2207,7 @@
       "name": "color-picker",
       "type": "registry:ui",
       "title": "Color picker",
-      "description": "Bảng chọn màu tự dựng (không thêm thư viện): vùng màu là slider 2 chiều, thanh hue, độ trong, ô HEX, RGB, HSL và %, nút hút màu (EyeDropper), màu đã lưu là radio group; các kiểu gọn: palette, minimal, swatches, swatches-sm, preview, hue, alpha; ColorSwatch, ColorSwatchRow.",
+      "description": "Bảng chọn màu tự dựng (không thêm thư viện): vùng màu là slider 2 chiều, thanh hue, độ trong, ô HEX, RGB, HSL và %, nút hút màu (EyeDropper), màu đã lưu là radio group; các kiểu gọn: palette, minimal, swatches, swatches-sm, preview, hue, alpha; ColorSwatch, ColorSwatchRow, ColorSwatchAction (nút thêm màu).",
       "dependencies": ["@base-ui/react", "@healing-icons/react"],
       "registryDependencies": [
         "@healing/utils",

@@ -180,6 +180,7 @@ export const COMPONENT_LABELS: Readonly<Record<string, readonly LabelRow[]>> = {
     ["eyedropper","Pick color from screen","Lấy màu trên màn hình","画面から色を取得"],
     ["saved","Saved","Đã lưu","保存した色"],
     ["custom","Custom","Màu khác","その他の色"],
+    ["addSwatch","Add color","Thêm màu","色を追加"],
   ],
   "color-picker-modal": [
     ["title","Choose a color","Chọn màu","色を選択"],

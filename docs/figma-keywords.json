@@ -1,5 +1,5 @@
 {
-  "scannedAt": "2026-12-24T23:51:14.803Z",
+  "scannedAt": "2026-12-25T00:51:39.109Z",
   "note": "Dòng \"Từ khoá:\" của từng set Figma, lấy từ kết quả pnpm figma:scan (khoá keywords). pnpm mapping:build so với mục 16 của docs/mapping/component-mapping.md. pending: lệch đã biết, chờ đợt CS ghi kèm (cảnh báo, không dừng); xoá khỏi pending sau đợt CS và quét lại. skip: component không có set riêng để gắn từ khoá.",
   "pending": {},
   "skip": {

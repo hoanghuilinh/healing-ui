@@ -40,7 +40,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
   - `GradientPicker` (mới): chuyển màu thẳng, tròn, quay; kéo tay nắm để đổi hướng và tâm, bấm vào thanh để thêm điểm màu; mọi thao tác kéo đều có phím và ô gõ số tương đương.
   - `ImageFillPicker` (mới): chọn hoặc thả ảnh, cách đặt ảnh, xoay 90 độ, bảy mức chỉnh màu. Tệp gốc không bị sửa. Truyền `upload` để lưu ảnh lên máy chủ của bạn.
   - `FillPicker`, `FillPickerPopover` (mới): ba tab Solid, Gradient, Image cho cùng một giá trị; `FillView` vẽ nền theo giá trị đó, dùng được trong Server Component. Giá trị lưu được thành JSON; hàm `fillToCss` đổi ra CSS.
-  - `ColorPicker variant` thêm `swatches`, `swatches-sm`, `preview`, `hue`, `alpha`; thêm `ColorSwatchRow` cho hàng màu có sẵn.
+  - `ColorPicker variant` thêm `swatches`, `swatches-sm`, `preview`, `hue`, `alpha`; thêm `ColorSwatchRow` cho hàng màu có sẵn, `ColorSwatchAction` cho nút dấu cộng cuối hàng.
   - Màn điện thoại hẹp hoặc thấp: bảng thả xuống co lại và cuộn bên trong, không còn lệch ra ngoài màn.
   - Tab vào ô số rồi gõ thì số mới thay số cũ. Nền ô caro sau màu trong suốt giống nhau ở giao diện sáng và tối.
   - Mục registry `color` và `fill` tách riêng, tự cài cùng.
@@ -54,7 +54,9 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
   - Hình theo đúng con trỏ khi kéo, trước đây nhảy từng giây. Có thêm đoạn đã tải sẵn trên thanh.
   - Phím tắt chạy ở bất kỳ đâu trong trình phát, trước đây chỉ có tác dụng ở vài chỗ: Space hoặc K, M, F, thêm C (phụ đề), ← → (tua 5 giây).
   - Đang phát thì thanh điều khiển ẩn sau 3 giây không động tới. Trên điện thoại, chạm lần đầu chỉ gọi thanh hiện lại; trước đây có thể bấm trúng nút đang ẩn.
-  - Phụ đề không còn bị thanh điều khiển che. Toàn màn hình thấy trọn hình (trước đây bị cắt khi màn không phải 16:9), có tooltip, và mở được trên iPhone.
+  - Phụ đề không còn bị thanh điều khiển che, và cách mép dưới 3% khi thanh ẩn. Câu mà tệp phụ đề đặt ở nửa trên hình, hoặc viết dọc, thì giữ nguyên chỗ.
+  - Khung cỡ `sm`, `md` bo 8 theo Figma (trước đây 12); `lg` vẫn 12.
+  - Toàn màn hình thấy trọn hình (trước đây bị cắt khi màn không phải 16:9), có tooltip, và mở được trên iPhone.
 - **Resizable**: nhớ bố cục, đặt cỡ theo px, và đổi cỡ được mà không cần kéo. Không thêm thư viện.
   - `autoSaveId` nhớ cỡ và trạng thái đóng mở trong trình duyệt. Muốn đúng ngay từ lần hiện đầu tiên thì lưu cookie bằng `onLayoutCommitted`, đọc lại bằng `parseLayout` (mục registry `resizable-layout`, tự cài cùng) rồi đưa vào `defaultLayout`.
   - `defaultSize`, `minSize`, `maxSize`, `collapsedSize`, `step` nhận thêm "240px": thanh bên giữ nguyên bề rộng khi cửa sổ đổi cỡ. Số vẫn là phần trăm như trước.

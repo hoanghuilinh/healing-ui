@@ -123,6 +123,7 @@ const LABELS_JA = {
     eyedropper: "画面から色を取得",
     saved: "保存した色",
     custom: "その他の色",
+    addSwatch: "色を追加",
   },
   "color-picker-modal": { title: "色を選択", close: "閉じる" },
   "color-picker-popover": { color: "色" },

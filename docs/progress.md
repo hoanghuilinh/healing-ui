@@ -4,10 +4,11 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 
 ## Đang chạy
 
-- `claude/figma-parity` (#455): phần component còn thiếu so với Figma: nhóm ngày giờ, khung nổi và danh sách, công cụ (Color picker, Tree view, Video player, Resizable, Message scroller), bản đồ 34 tỉnh, thành, block forgot-password-02; Figma CS-343. Chờ CI rồi merge.
+- `claude/ra-soat-cuoi`: Figma CS-344 (vẽ nốt các phần code đã có) và rà soát chất lượng cuối: nhãn dài bị cắt, id trùng, hộp thoại và bàn phím ảo, tìm kiếm tới các trang nền tảng, phụ đề Video player.
 
 ## Chuỗi đã xong
 
+- 25/12/2026: #455 phần component còn thiếu so với Figma ở khoảng 30 component: nhóm ngày giờ, khung nổi và danh sách, công cụ (Color picker gradient và ảnh, Tree view kéo thả, Video player ảnh xem trước, Resizable lưu bố cục, Message scroller), bản đồ 34 tỉnh, thành, block forgot-password-02; Figma CS-343.
 - 24/12/2026: #454 5 block Data table; Table cell editor sửa ngay tại ô theo mẫu Grid của APG; Table, Toast, Bulk action bar, Progress, Meter sửa ở gốc; bộ gõ tiếng Việt, tiếng Nhật trên Safari; Figma CS-340 đến CS-342.
 - 24/12/2026: #453 chế độ tương phản cao của Windows cho mọi component, block; class `forced-*` trong tokens; test chụp hai chế độ rồi so; trang docs Accessibility.
 - 23/12/2026: #452 chữ, icon, nút đặt trên ảnh và video luôn đủ tương phản, không đổi theo giao diện sáng, tối (Figma CS-339 và code); nhóm token overlay đủ cho mọi việc; test đo điểm ảnh trên ảnh trắng; trang Color trong Figma viết lại theo biến thật.

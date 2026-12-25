@@ -206,7 +206,7 @@ export default function DrawerPage() {
             level={3}
             id="sheet-header"
             title="Kiểu phần đầu của sheet"
-            note="Figma Bottom sheet header type. centered: leading là nút Huỷ, actions là nút Xong, có hai nút này thì ẩn nút X (sheet sửa nhanh kiểu iOS). featured: icon và chữ căn giữa, cho kết quả hoặc xác nhận. large-title: tiêu đề lớn cho sheet cao, danh sách dài. media: ảnh cao 160 trên cùng, nút quay lại và nút X nằm trên ảnh."
+            note="Figma Bottom sheet header type. centered: leading là nút Huỷ, actions là nút Xong, có hai nút này thì ẩn nút X (sheet sửa nhanh kiểu iOS). featured: icon và chữ căn giữa, cho kết quả hoặc xác nhận. large-title: tiêu đề lớn cho sheet cao, danh sách dài. media: ảnh cao 160 phủ tới đỉnh sheet; tay nắm, nút quay lại và nút X nằm trên ảnh."
           >
             <DrawerSheetHeadersDemo />
           </Section>
