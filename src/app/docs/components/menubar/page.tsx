@@ -40,14 +40,21 @@ const CONTENT_PROPS = [
 ] as const
 
 const CODE = `import {
-  Menubar, MenubarContent, MenubarItem, MenubarMenu, MenubarShortcut, MenubarTrigger,
+  Menubar,
+  MenubarContent,
+  MenubarItem,
+  MenubarMenu,
+  MenubarShortcut,
+  MenubarTrigger,
 } from "@/components/ui/menubar"
 
 <Menubar>
   <MenubarMenu>
     <MenubarTrigger>Tệp</MenubarTrigger>
     <MenubarContent>
-      <MenubarItem>Tệp mới <MenubarShortcut>⌘N</MenubarShortcut></MenubarItem>
+      <MenubarItem>
+        Tệp mới <MenubarShortcut>⌘N</MenubarShortcut>
+      </MenubarItem>
     </MenubarContent>
   </MenubarMenu>
 </Menubar>`

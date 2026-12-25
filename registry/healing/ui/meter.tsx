@@ -333,7 +333,7 @@ function Meter({
       >
         {type === "zones" ? (
           zones.map((z, i) => {
-            const f0 = frac(i === 0 ? min : zones[i - 1].to)
+            const f0 = frac(i === 0 ? min : zones[i - 1]!.to)
             const f1 = frac(z.to)
             const a = i === 0 ? f0 : f0 + gapF / 2
             const b = i === zones.length - 1 ? f1 : f1 - gapF / 2
@@ -386,7 +386,7 @@ function Meter({
           : null}
         {showZoneLabels && type === "zones"
           ? zones.map((z, i) => {
-              const f0 = frac(i === 0 ? min : zones[i - 1].to)
+              const f0 = frac(i === 0 ? min : zones[i - 1]!.to)
               const mid = (f0 + frac(z.to)) / 2
               const [x, y] = point(mid, g.r + g.sw / 2 + 6)
               const anchor =

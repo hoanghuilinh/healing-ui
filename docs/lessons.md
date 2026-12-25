@@ -510,6 +510,21 @@ Kinh nghiệm rút ra khi làm Healing UI (Figma sang code), để phiên sau kh
 - **"networkidle" không có nghĩa là React đã gắn xong.** Phần nằm trong `Suspense` gắn sau cùng. Test so "trước và sau khi JavaScript chạy" đo lúc đó thì so HTML của máy chủ với chính nó, luôn xanh. Chờ tới khi mọi phần có `__reactFiber` rồi mới đo.
 - **Đếm chỗ phá thử từ dữ liệu, không cộng dồn các đợt.** Cộng dồn ra 164, đếm lại chỉ có 152 chỗ khác nhau.
 
+## 26/12/2026: tự cài như người mới
+
+- **Làm theo trang cài đặt của chính mình trên một dự án trống, rồi so ảnh với website.** Trang Installation cũ build được nhưng ra bo góc, font và nền của shadcn. Website có thêm vài dòng CSS mà người cài không có, nên không ai thấy. "Build được" không nói gì về giao diện.
+- **Website phải dùng đúng những gì người cài nhận được.** Thứ gì component cần thì nằm trong token hoặc trong registry; `globals.css` của website chỉ nạp chúng.
+- **Viết lệnh nào vào docs thì chạy lệnh đó trước.** `add …/base.json` trông hợp lý nhưng dừng ở "Unknown registry"; `init` thì chạy ở cả ba loại dự án. Trả lời các câu nó hỏi, rồi xem từng tệp nó ghi.
+- **Đọc mã của công cụ trước khi đoán.** Thứ tự ghi tệp, cách thêm font, cách gộp `@layer base` của shadcn CLI đều nằm trong repo của họ.
+- **Dự án khác bật TypeScript chặt hơn mình.** Mẫu Vite dừng build vì `import * as React` thừa trong 15 tệp; create-t3-app báo 249 lỗi chỉ số mảng; React Router chỉ có thư viện ES2022 nên thiếu `toSorted`, `findLastIndex`. Đọc tsconfig thật của từng mẫu dự án rồi đặt cấu hình chặt nhất cho riêng thư mục registry (`registry/tsconfig.json`).
+- **Lỗi chỉ số mảng của TypeScript là câu hỏi "nếu danh sách trống thì sao".** Trả lời từng chỗ, đừng thêm `!` hàng loạt: Questionnaire với `items={[]}` làm hỏng cả trang, và đó là lúc câu hỏi còn đang tải.
+- **Đoạn mã trong docs là mã, phải biên dịch.** 166 đoạn thiếu import hoặc gọi sai prop, đọc bằng mắt nhiều lần vẫn sót.
+- **Lấy mã ví dụ từ chính ví dụ đang chạy.** Bản chép tay cạnh ví dụ sẽ lệch dần; sinh lúc build và dừng khi không lấy được thì không lệch.
+- **Câu "shadcn không có" có hạn dùng.** Attachment, Bubble, Message, Code block đã có ở shadcn từ tháng 6 và 10. Mỗi lần đối chiếu thì so danh sách export của họ bằng script, không nhớ.
+- **Danh sách lỗi người khác vừa sửa là ý tưởng test rẻ.** Thử 13 lỗi shadcn sửa tháng 12 trên component của mình thì ra một lỗi thật ở Sidebar.
+- **Bảng cuộn ngang trên điện thoại giấu cột cuối mà không báo gì.** Bảng từ ba cột trở lên thì xếp dọc từng hàng ở màn hẹp.
+- **Script chạy trong terminal giả phải có cỡ cửa sổ.** Cỡ 0 × 0 làm CLI đứng im, trông như lỗi của nó.
+
 ## 26/12/2026: thử bằng ngón tay
 
 - **Test chỉ dùng chuột thì không thấy lỗi của điện thoại.** Chạy lại cả bộ test với `tap()` thay `click()` lộ ra con số của Slider field nhảy khi chạm, lời trích không mở được, nút của Message bắt nhầm cú chạm. Bộ chuyển đổi chỉ là một tệp thay `@playwright/test`.

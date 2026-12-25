@@ -26,14 +26,14 @@ test("chat: gửi câu hỏi, dừng câu trả lời", async ({ page }) => {
   await demo.getByRole("textbox").fill("Can I switch later?")
   await page.keyboard.press("Enter")
   await expect(demo.getByText("Can I switch later?")).toBeVisible()
-  await expect(demo.getByText(/You can switch/)).toBeVisible()
+  await expect(demo.getByText(/^You can switch/)).toBeVisible()
   await demo.getByRole("button", { name: /stop/i }).click()
   await expect(demo.getByRole("button", { name: /stop/i })).toHaveCount(0)
 })
 
 test("checkpoint: khôi phục rồi hoàn tác, nút giữ focus", async ({ page }) => {
   const demo = await open(page, "checkpoint")
-  const later = demo.getByText("Make the sidebar darker too.")
+  const later = demo.getByText("Make the sidebar darker too.", { exact: true })
   await demo.getByRole("button", { name: "Restore" }).click()
   await expect(later).toHaveCount(0)
   await expect(demo.getByRole("status")).toHaveText(
@@ -52,7 +52,9 @@ test("confirmation: thẻ có tên và mô tả, trả lời xong focus sang k�
   const card = demo.getByRole("group", { name: "Run rm -rf dist?" })
   await expect(card).toHaveAccessibleDescription(/deletes the build folder/)
   await card.getByRole("button", { name: "Deny" }).click()
-  await expect(demo.getByText("Denied rm -rf dist")).toBeVisible()
+  await expect(
+    demo.getByText("Denied rm -rf dist", { exact: true })
+  ).toBeVisible()
   await expect(demo.locator('[data-slot="trace"]')).toBeFocused()
 })
 
@@ -79,7 +81,7 @@ test("inline citation: liên kết có tên đủ nghĩa, focus thì xem trướ
   const link = demo.getByRole("link", { name: /Source 1: HTTP caching/ })
   await expect(link).toHaveAttribute("rel", "noreferrer")
   await link.focus()
-  await expect(page.getByText("Reusing a stored response")).toBeVisible()
+  await expect(page.getByText(/^Reusing a stored response/)).toBeVisible()
 })
 
 test("model selector: chọn xong thì đóng, nút đổi tên", async ({ page }) => {
@@ -125,6 +127,6 @@ test("test results: mỗi test đọc được trạng thái bằng chữ", asyn
   await expect(
     demo.getByRole("button", { name: /Failed: applies a coupon twice/ })
   ).toBeVisible()
-  await expect(demo.getByText("Passed: ")).toHaveCount(2)
-  await expect(demo.getByText("Skipped: ")).toHaveCount(1)
+  await expect(demo.getByText(/^Passed:/)).toHaveCount(2)
+  await expect(demo.getByText(/^Skipped:/)).toHaveCount(1)
 })

@@ -187,7 +187,7 @@ const LOCATIONS = [
 ]
 
 function dept(name: string) {
-  return DEPARTMENTS.find((d) => d.name === name) ?? DEPARTMENTS[0]
+  return DEPARTMENTS.find((d) => d.name === name) ?? DEPARTMENTS[0]!
 }
 
 function matchesLocation(job: Job, location: string) {

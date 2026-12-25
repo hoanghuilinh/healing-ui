@@ -59,7 +59,7 @@ function withKeyNames(node: React.ReactNode, names: Record<string, string>): Rea
   return React.Children.map(node, (child) => {
     if (typeof child !== "string") return child
     const parts = child.split(/([⌘⌥⇧⌃↵⏎⌫⌦⇥⎋↑↓←→])/u).filter(Boolean)
-    if (parts.length === 1 && !names[parts[0]]) return child
+    if (parts.length === 1 && !names[parts[0]!]) return child
     return parts.map((p, i) =>
       names[p] ? (
         <React.Fragment key={i}>

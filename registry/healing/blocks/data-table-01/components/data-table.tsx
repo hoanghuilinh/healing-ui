@@ -217,7 +217,8 @@ function useKeepFocus(rootRef: React.RefObject<HTMLDivElement | null>) {
     if (lost) {
       const rows = root.querySelector("tbody")?.rows ?? []
       const row = rows[Math.min(lost.row, rows.length - 1)]
-      const control = row && controlsOf(row.cells[lost.cell])[lost.control]
+      const cell = row?.cells[lost.cell]
+      const control = cell && controlsOf(cell)[lost.control]
       if (control) return control.focus()
     }
     const region = root.querySelector<HTMLElement>("[role=region]") ?? root

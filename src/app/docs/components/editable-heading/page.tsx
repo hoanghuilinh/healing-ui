@@ -20,9 +20,23 @@ const PROPS = [
   ["disabled, readOnly, name", "như textarea", ""],
 ] as const
 
-const CODE = `import { EditableHeading } from "@/components/ui/editable-heading"
+const CODE = `"use client"
 
-<EditableHeading level={1} aria-label="Tên task" value={title} onValueChange={setTitle} />`
+import * as React from "react"
+import { EditableHeading } from "@/components/ui/editable-heading"
+
+export function TaskTitle() {
+  const [title, setTitle] = React.useState("Sửa luồng thanh toán")
+
+  return (
+    <EditableHeading
+      level={1}
+      aria-label="Tên task"
+      value={title}
+      onValueChange={setTitle}
+    />
+  )
+}`
 
 const COMPOSITION = `EditableHeading (textarea tự giãn, một tiêu đề, tự xuống dòng)
 └── bọc h1 đến h6 khi đặt level`

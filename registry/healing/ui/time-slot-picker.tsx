@@ -132,7 +132,7 @@ function TimeSlotPickerRoot({
     }
     return map
   }, [slots])
-  const days = [...byDay.values()].map((l) => startOfDay(l[0].start))
+  const days = [...byDay.values()].map((l) => startOfDay(l[0]!.start))
   const findSlot = (key: string) =>
     slots.find((s) => slotKey(s.start) === key)?.start
 

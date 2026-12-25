@@ -36,22 +36,35 @@ const PROPS_ACTION = [
   ["(hành vi)", "bấm thì đóng; cần chờ xử lý thì dùng Button thường và tự đóng bằng open, onOpenChange", ""],
 ] as const
 
-const CODE = `import {
-  AlertDialog, AlertDialogTrigger, AlertDialogContent, AlertDialogHeader,
-  AlertDialogTitle, AlertDialogDescription, AlertDialogFooter,
-  AlertDialogCancel, AlertDialogAction,
+const CODE = `import { Button } from "@/components/ui/button"
+import {
+  AlertDialog,
+  AlertDialogTrigger,
+  AlertDialogContent,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogCancel,
+  AlertDialogAction,
 } from "@/components/ui/alert-dialog"
 
 <AlertDialog>
-  <AlertDialogTrigger render={<Button tone="danger" />}>Xoá dự án</AlertDialogTrigger>
+  <AlertDialogTrigger render={<Button tone="danger" />}>
+    Xoá dự án
+  </AlertDialogTrigger>
   <AlertDialogContent>
     <AlertDialogHeader type="error">
       <AlertDialogTitle>Xoá dự án "Marketing site"?</AlertDialogTitle>
-      <AlertDialogDescription>Mọi trang và tệp sẽ bị xoá, không khôi phục được.</AlertDialogDescription>
+      <AlertDialogDescription>
+        Mọi trang và tệp sẽ bị xoá, không khôi phục được.
+      </AlertDialogDescription>
     </AlertDialogHeader>
     <AlertDialogFooter>
       <AlertDialogCancel>Huỷ</AlertDialogCancel>
-      <AlertDialogAction tone="danger" onClick={remove}>Xoá</AlertDialogAction>
+      <AlertDialogAction tone="danger" onClick={() => console.log("Đã xoá")}>
+        Xoá
+      </AlertDialogAction>
     </AlertDialogFooter>
   </AlertDialogContent>
 </AlertDialog>`

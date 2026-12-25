@@ -63,7 +63,7 @@ function boxOf(value: unknown): Box | null {
   }
   const sorted = value
     .filter((item): item is number => typeof item === "number")
-    .toSorted((a, b) => a - b)
+    .sort((a, b) => a - b)
   if (!sorted.length) return null
   const q1 = quantile(sorted, 0.25)
   const q3 = quantile(sorted, 0.75)

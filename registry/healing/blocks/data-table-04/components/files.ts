@@ -26,10 +26,10 @@ const EXTENSIONS: Record<string, string> = {
 /** Loại tệp theo đuôi; đuôi lạ là "Other". */
 export function kindOf(name: string) {
   const format = getFileFormat(name)
-  const kind = Object.keys(EXTENSIONS).find((key) =>
-    EXTENSIONS[key].split(" ").includes(format)
+  const found = Object.entries(EXTENSIONS).find(([, formats]) =>
+    formats.split(" ").includes(format)
   )
-  return kind ?? "Other"
+  return found?.[0] ?? "Other"
 }
 
 export const KINDS = [...Object.keys(EXTENSIONS), "Other"]
@@ -98,7 +98,7 @@ export const FILES: readonly FileItem[] = SAMPLES.map(
     folder,
     size: Math.round(size * 1024) * 1024, // tròn KB
     kind: kindOf(name),
-    owner: OWNERS[(i * 5) % OWNERS.length],
+    owner: OWNERS[(i * 5) % OWNERS.length]!,
     updated: new Date(2026, 0, 6 - i * 4),
   })
 )

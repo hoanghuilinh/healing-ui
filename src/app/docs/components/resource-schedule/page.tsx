@@ -43,7 +43,9 @@ const CODE = `import { ResourceSchedule } from "@/components/ui/resource-schedul
 <ResourceSchedule
   date={new Date(2026, 9, 8)}
   resourceLabel="Team & rooms"
-  resources={[{ id: "ava", name: "Ava Wright", description: "Product designer" }]}
+  resources={[
+    { id: "ava", name: "Ava Wright", description: "Product designer" },
+  ]}
   events={[
     {
       id: "1",

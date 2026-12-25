@@ -37,6 +37,12 @@ const PROPS = [
 
 const CODE = `import { ScatterChart } from "@/components/ui/scatter-chart"
 
+const products = [
+  { name: "Mug", price: 12, sales: 240 },
+  { name: "T-shirt", price: 24, sales: 310 },
+  { name: "Backpack", price: 58, sales: 420 },
+]
+
 <ScatterChart
   label="Price and units sold. Dearer products sell more"
   data={products}

@@ -23,18 +23,25 @@ const PROPS = [
   ["aria-label", "tên của cả nhóm khi không có title", ""],
 ] as const
 
-const CODE = `import { ImageUpload } from "@/components/ui/image-upload"
+const CODE = `"use client"
 
-<ImageUpload
-  title="Ảnh đại diện"
-  description="PNG, JPG hoặc SVG, tối đa 2 MB."
-  src={src}
-  alt="Ảnh đại diện hiện tại"
-  uploading={uploading}
-  error={error}
-  onFileSelect={upload}
-  onRemove={() => setSrc(undefined)}
-/>`
+import * as React from "react"
+import { ImageUpload } from "@/components/ui/image-upload"
+
+export function ProfilePhoto() {
+  const [src, setSrc] = React.useState<string>()
+
+  return (
+    <ImageUpload
+      title="Ảnh đại diện"
+      description="PNG, JPG hoặc SVG, tối đa 2 MB."
+      src={src}
+      alt="Ảnh đại diện hiện tại"
+      onFileSelect={(file) => setSrc(URL.createObjectURL(file))}
+      onRemove={() => setSrc(undefined)}
+    />
+  )
+}`
 
 const COMPOSITION = `ImageUpload (alignment, status qua src, uploading, error)
 ├── Avatar 3xl (ảnh hoặc hình giữ chỗ)

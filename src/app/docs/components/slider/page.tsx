@@ -29,7 +29,10 @@ const PROPS = [
 const CODE = `import { Slider } from "@/components/ui/slider"
 
 <Slider defaultValue={50} aria-label="Âm lượng" />
-<Slider defaultValue={[25, 75]} thumbLabels={["Giá thấp nhất", "Giá cao nhất"]} />`
+<Slider
+  defaultValue={[25, 75]}
+  thumbLabels={["Giá thấp nhất", "Giá cao nhất"]}
+/>`
 
 const COMPOSITION = `Slider (Base UI Slider.Root)
 └── control (vùng bấm, kéo)
@@ -145,6 +148,7 @@ export default function SliderPage() {
         <>
           <li>shadcn nhận value luôn là mảng; Healing nhận số cho một núm và mảng cho khoảng (Base UI cũng nhận cả hai).</li>
           <li>Thêm size, tone, thumbStyle, valueLabel, ticks, thumbLabels theo Figma.</li>
+          <li>Tâm núm nằm đúng vị trí giá trị như Figma, nên ở hai đầu núm nhô ra ngoài rãnh nửa núm (8 hoặc 12 px); shadcn giữ núm trong rãnh. Khung chứa cắt phần tràn thì truyền {"thumbAlignment=\"edge\""}.</li>
         </>
       }
       shadcnMap={SLIDER_SHADCN_MAP}

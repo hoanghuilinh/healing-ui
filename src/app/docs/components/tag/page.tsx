@@ -26,12 +26,28 @@ const PROPS_GROUP = [
   ["aria-label", "tên nhóm, ví dụ \"Bộ lọc đã áp\"", ""],
 ] as const
 
-const CODE = `import { Tag, TagGroup } from "@/components/ui/tag"
+const CODE = `"use client"
 
-<TagGroup aria-label="Kỹ năng">
-  <Tag size="md" onRemove={() => remove("Figma")}>Figma</Tag>
-  <Tag size="md" count={12}>Thiết kế</Tag>
-</TagGroup>`
+import * as React from "react"
+import { Tag, TagGroup } from "@/components/ui/tag"
+
+export function Skills() {
+  const [skills, setSkills] = React.useState(["Figma", "Thiết kế", "React"])
+
+  return (
+    <TagGroup aria-label="Kỹ năng">
+      {skills.map((skill) => (
+        <Tag
+          key={skill}
+          size="md"
+          onRemove={() => setSkills((now) => now.filter((s) => s !== skill))}
+        >
+          {skill}
+        </Tag>
+      ))}
+    </TagGroup>
+  )
+}`
 
 const COMPOSITION = `TagGroup (ul role="list", layout)
 └── Tag (li)

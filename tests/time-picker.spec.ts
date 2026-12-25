@@ -126,7 +126,9 @@ test("time-picker: Esc bỏ chữ đang gõ; bấm nhãn chỉ đưa con trỏ v
     .getByRole("listbox", { name: "Hours" })
     .getByRole("option", { name: "07" })
     .click()
-  await expect(page.getByText("Phòng khám mở cửa từ 08:00.")).toBeVisible()
+  await expect(
+    page.getByText("Phòng khám mở cửa từ 08:00.", { exact: true })
+  ).toBeVisible()
   await expect(input).toHaveAttribute("aria-invalid", "true")
   await page.keyboard.press("Escape")
   await expect(menuOf(page)).toBeHidden()

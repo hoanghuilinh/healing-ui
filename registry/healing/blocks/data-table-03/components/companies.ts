@@ -49,9 +49,9 @@ const USAGE = [70, 60, 30, 80, 20, 10, 40]
 
 /** 34 công ty, mới nhất trước. Gói, mức dùng lặp theo các chu kỳ lệch nhau nên trang nào cũng có đủ loại. */
 export const COMPANIES: readonly Company[] = NAMES.map((name, i) => {
-  const plan = PLANS[(i + 1) % PLANS.length]
+  const plan = PLANS[(i + 1) % PLANS.length]!
   const seats = SEATS[plan]
-  const users = Math.round((seats * USAGE[i % USAGE.length]) / 100)
+  const users = Math.round((seats * USAGE[i % USAGE.length]!) / 100)
   return {
     id: `c${i + 1}`,
     name,
@@ -62,7 +62,7 @@ export const COMPANIES: readonly Company[] = NAMES.map((name, i) => {
     users,
     people: Array.from(
       { length: Math.min(users, 5) },
-      (_, n) => MEMBERS[(i * 5 + n) % MEMBERS.length].name
+      (_, n) => MEMBERS[(i * 5 + n) % MEMBERS.length]!.name
     ),
     seats,
     usage: Math.round((users / seats) * 100),

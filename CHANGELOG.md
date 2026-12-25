@@ -4,6 +4,18 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 26/12/2026
 
+- **Cài bằng một lệnh**: `npx shadcn@latest init https://healing-ui.vercel.app/r/base.json` cài token, font Inter, registry `@healing` và nối chúng vào `globals.css`. Dùng cho dự án Next.js mới, dự án đã có shadcn và Vite: xem trang [Installation](https://healing-ui.vercel.app/docs/installation).
+  - Đã cài theo hướng dẫn cũ thì chạy lại lệnh này. Hướng dẫn cũ để sót theme của shadcn, nên bo góc, font và nền trang khác với website.
+  - `@healing/tokens` nay tự đủ: nền trang, màu chữ, các biến thể `data-open:`, `data-checked:`… và `dark:` nằm trong token, không cần `shadcn/tailwind.css`.
+  - Mục registry mới: `base`, `font-inter`, `font-geist-mono` (font cho khối mã; create-next-app có sẵn).
+  - Mã cài về biên dịch được ở dự án bật TypeScript chặt như mẫu của Vite, create-t3-app, React Router (`noUnusedLocals`, `noUncheckedIndexedAccess`, thư viện ES2022). Trước đây các dự án này báo lỗi ở 15 đến khoảng 100 tệp.
+- **Questionnaire**: `items` còn trống (câu hỏi đang tải) thì chưa hiện nút và số câu; trước đây cả trang báo lỗi.
+- **Sidebar**: thu gọn, mở rộng bằng Ctrl+B (⌘ B) thì focus đứng yên ở mục đang chọn. Trước đây focus rơi về đầu trang.
+- **Docs**:
+  - Nút "Xem mã" ở mỗi ví dụ. Đoạn mã nào cũng đủ import, chép vào là chạy.
+  - Cho trợ lý AI: mọi trang có bản Markdown (thêm `.md` vào cuối đường dẫn), mục lục [llms.txt](https://healing-ui.vercel.app/llms.txt), cách nối registry qua MCP ở trang [AI assistants](https://healing-ui.vercel.app/docs/ai-assistants).
+  - Mục Khác shadcn đối chiếu lại với shadcn tháng 12/2026. Attachment, Bubble, Message, Code block, Toast, Drawer, File upload, Prompt input, Assistant message, Badge có bảng đổi tên từng phần.
+  - Bảng props và bảng so sánh đọc được hết cột trên điện thoại.
 - **Điện thoại, màn cảm ứng**: mọi component đã thử lại bằng chạm, sửa những chỗ chỉ dùng được bằng chuột. Cập nhật `@healing/tokens` rồi cập nhật component đang dùng. Phần bạn tự ghép thì xem trang [Accessibility](https://healing-ui.vercel.app/docs/accessibility#touch).
   - Chạm vào ô nhập không còn làm iPhone phóng to trang: chữ trong `input`, `textarea`, `select`, `contenteditable` là 16 px trên máy cảm ứng, kể cả thẻ bạn tự viết. Chiều cao component giữ nguyên; thẻ tự viết có chữ 14 px mà không đặt chiều cao thì cao thêm khoảng 4 đến 8 px. Muốn giữ cỡ nhỏ thì đặt thẳng số đo, ví dụ `text-[14px]`.
   - Nội dung chờ rê chuột nay hiện được trên điện thoại: chạm vào tin để thấy nút của **Message** (nút cũng dễ chạm hơn), mũi tên của **Property field**, lời trích ở `testimonial-14`, `testimonial-15`.

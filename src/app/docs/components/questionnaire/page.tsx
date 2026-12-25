@@ -69,13 +69,18 @@ const CODE = `import {
   QuestionnaireTitle,
 } from "@/components/ui/questionnaire"
 
-const items = [{ name: "goal", required: true }, { name: "platforms", multiple: true }]
+const items = [
+  { name: "goal", required: true },
+  { name: "platforms", multiple: true },
+]
 
-<Questionnaire items={items} onComplete={(answers) => send(answers)}>
+<Questionnaire items={items} onComplete={(answers) => console.log(answers)}>
   <QuestionnaireProgress />
   <QuestionnaireItem name="goal">
     <QuestionnaireTitle>What should the first version do?</QuestionnaireTitle>
-    <QuestionnaireDescription>Pick one. You can add more later.</QuestionnaireDescription>
+    <QuestionnaireDescription>
+      Pick one. You can add more later.
+    </QuestionnaireDescription>
     <QuestionnaireChoices>
       <QuestionnaireChoice value="book">Book appointments</QuestionnaireChoice>
       <QuestionnaireChoice value="sell">Sell products</QuestionnaireChoice>
@@ -83,7 +88,13 @@ const items = [{ name: "goal", required: true }, { name: "platforms", multiple: 
     <QuestionnaireInput label="Something else" />
     <QuestionnaireError />
   </QuestionnaireItem>
-  <QuestionnaireItem name="platforms">…</QuestionnaireItem>
+  <QuestionnaireItem name="platforms">
+    <QuestionnaireTitle>Where will people use it?</QuestionnaireTitle>
+    <QuestionnaireChoices>
+      <QuestionnaireChoice value="web">Web</QuestionnaireChoice>
+      <QuestionnaireChoice value="phone">Phone</QuestionnaireChoice>
+    </QuestionnaireChoices>
+  </QuestionnaireItem>
   <QuestionnaireActions>
     <QuestionnairePrevious />
     <QuestionnaireSkip />

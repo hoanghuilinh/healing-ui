@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 
-import { Section } from "@/components/DocSection"
+import { Section, StackedTable } from "@/components/DocSection"
+import { PageActions } from "@/components/PageActions"
 import { readCssTokens, resolveToken, type CssToken } from "@/lib/css-tokens"
 
 export const metadata: Metadata = { title: "Spacing" }
@@ -21,6 +22,25 @@ const px = (t: CssToken) => resolveToken(t.value, ALL)
 const ref = (t: CssToken) =>
   t.value.startsWith("var(") ? t.value.slice(4, -1) : ""
 
+// Màn hẹp: tên và giá trị một dòng, class dòng dưới, thanh mẫu dòng cuối.
+const COLUMNS = [
+  {
+    head: "Token",
+    className: "font-mono text-primary tablet:whitespace-nowrap",
+  },
+  {
+    head: "Class",
+    className:
+      "font-mono text-secondary max-tablet:col-span-full max-tablet:row-start-2 tablet:whitespace-nowrap",
+  },
+  {
+    head: "Giá trị",
+    className:
+      "font-mono whitespace-nowrap text-secondary max-tablet:text-right",
+  },
+  { head: "Mẫu", className: "tablet:w-1/3 max-tablet:col-span-full" },
+]
+
 function TokenTable({
   caption,
   tokens,
@@ -33,68 +53,37 @@ function TokenTable({
   bar: "width" | "square"
 }) {
   return (
-    <div tabIndex={0} className="relative overflow-x-auto">
-      <table className="w-full text-left text-sm">
-        <caption className="sr-only">{caption}</caption>
-        <thead className="text-tertiary">
-          <tr className="border-b border-secondary">
-            <th scope="col" className="py-sm pr-xl font-medium">
-              Token
-            </th>
-            <th scope="col" className="py-sm pr-xl font-medium">
-              Class
-            </th>
-            <th scope="col" className="py-sm pr-xl font-medium">
-              Giá trị
-            </th>
-            <th scope="col" className="w-1/3 py-sm font-medium">
-              <span className="sr-only">Mẫu</span>
-            </th>
-          </tr>
-        </thead>
-        <tbody>
-          {tokens.map((t) => (
-            <tr key={t.name} className="border-b border-secondary align-middle">
-              <td className="py-sm pr-xl font-mono whitespace-nowrap text-primary">
-                {t.name}
-              </td>
-              <td className="py-sm pr-xl font-mono whitespace-nowrap text-secondary">
-                {cls(t.name)}
-              </td>
-              <td className="py-sm pr-xl font-mono whitespace-nowrap text-secondary">
-                {px(t)}
-                {ref(t) ? (
-                  <span className="text-tertiary"> ({ref(t)})</span>
-                ) : null}
-              </td>
-              <td className="py-sm">
-                {/* Class sinh động không được Tailwind quét, nên mẫu dùng thẳng biến CSS. */}
-                <span
-                  aria-hidden
-                  className="relative block overflow-hidden"
-                  style={{
-                    height:
-                      bar === "width" ? "var(--spacing-xl)" : `var(${t.name})`,
-                  }}
-                >
-                  <span
-                    className="absolute top-0 left-0 rounded-xs bg-brand-solid"
-                    style={
-                      bar === "width"
-                        ? {
-                            width: `var(${t.name})`,
-                            height: "var(--spacing-xl)",
-                          }
-                        : { width: `var(${t.name})`, height: `var(${t.name})` }
-                    }
-                  />
-                </span>
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
+    <StackedTable
+      caption={caption}
+      columns={COLUMNS}
+      rowClassName="align-middle max-tablet:grid max-tablet:grid-cols-[minmax(0,1fr)_auto] max-tablet:gap-x-xl"
+      rows={tokens.map((t) => [
+        t.name,
+        t.name,
+        cls(t.name),
+        <>
+          {px(t)}
+          {ref(t) ? <span className="text-tertiary"> ({ref(t)})</span> : null}
+        </>,
+        // Class sinh động không được Tailwind quét, nên mẫu dùng thẳng biến CSS.
+        <span
+          key="bar"
+          aria-hidden
+          className="relative block overflow-hidden"
+          style={{
+            height: bar === "width" ? "var(--spacing-xl)" : `var(${t.name})`,
+          }}
+        >
+          <span
+            className="absolute top-0 left-0 rounded-xs bg-brand-solid"
+            style={{
+              width: `var(${t.name})`,
+              height: bar === "width" ? "var(--spacing-xl)" : `var(${t.name})`,
+            }}
+          />
+        </span>,
+      ])}
+    />
   )
 }
 
@@ -108,6 +97,7 @@ export default function SpacingPage() {
           Size). Component chỉ dùng tên ngữ nghĩa (p-md, gap-xl), không dùng số
           gốc. Trang đọc thẳng từ tokens.css lúc build.
         </p>
+        <PageActions />
       </header>
 
       <Section

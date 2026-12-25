@@ -25,8 +25,10 @@ const PROPS = [
 const CODE = `import { PaymentMethodIcon } from "@/components/ui/payment-method-icon"
 
 <PaymentMethodIcon size="md" />
+
+// Logo hãng: bản bạn được phép dùng, đứng một mình thì đặt tên bằng aria-label
 <PaymentMethodIcon size="md" aria-label="Bank transfer">
-  <BankLogo />
+  <img src="/logo/bank.svg" alt="" />
 </PaymentMethodIcon>`
 
 const COMPOSITION = `PaymentMethodIcon (thẻ trắng có viền)

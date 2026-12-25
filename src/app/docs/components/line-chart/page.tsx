@@ -27,6 +27,13 @@ const PROPS = [
 
 const CODE = `import { LineChart } from "@/components/ui/line-chart"
 
+const data = [
+  { month: "Aug", organic: 2600 },
+  { month: "Sep", organic: 2900 },
+  { month: "Oct", organic: 3200, low: 3000, high: 3400 },
+  { month: "Nov", organic: 3500, low: 3100, high: 3900 },
+]
+
 <LineChart
   label="Organic visits. Forecast above target from October"
   index="month"

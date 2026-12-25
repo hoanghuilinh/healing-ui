@@ -72,7 +72,9 @@ test("audio player: đọc sóng từ tệp, tệp sai báo lỗi, khung hẹp k
     buffer: Buffer.from("not audio"),
   })
   await expect(
-    page.getByText("This file can't be read. Choose an audio file.")
+    page.getByText("This file can't be read. Choose an audio file.", {
+      exact: true,
+    })
   ).toBeVisible()
   await input.setInputFiles("public/examples/sample-audio.mp3")
   const player = page.getByRole("group", { name: "sample-audio.mp3" })

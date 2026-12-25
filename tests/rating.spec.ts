@@ -34,9 +34,9 @@ test("rating field: nhãn, chữ diễn giải, lỗi mất khi chấm", async (
   const groups = page.getByRole("radiogroup", { name: "Product quality" })
   await expect(groups).toHaveCount(2)
   const invalid = groups.nth(1)
-  await expect(page.getByText("Pick at least 1 star to submit your review.")).toBeVisible()
+  await expect(page.getByText("Pick at least 1 star to submit your review.", { exact: true })).toBeVisible()
   await invalid.getByRole("radio", { name: "5 stars" }).click()
-  await expect(page.getByText("Pick at least 1 star to submit your review.")).toHaveCount(0)
+  await expect(page.getByText("Pick at least 1 star to submit your review.", { exact: true })).toHaveCount(0)
   await expect(page.locator("[data-slot=field]").nth(1).getByText("Excellent")).toBeVisible()
 })
 

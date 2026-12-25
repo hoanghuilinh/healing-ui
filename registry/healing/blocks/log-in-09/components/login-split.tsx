@@ -151,7 +151,7 @@ function QuoteOverImage({ image }: { image?: React.ReactNode }) {
       <p
         aria-live="polite"
         className="sr-only"
-      >{`Testimonial ${index + 1} of ${count}: ${TESTIMONIALS[index].name}`}</p>
+      >{`Testimonial ${index + 1} of ${count}: ${TESTIMONIALS[index]!.name}`}</p>
     </div>
   )
 }

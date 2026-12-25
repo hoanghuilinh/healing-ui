@@ -47,9 +47,10 @@ function useStoreTabs(count: number) {
       Home: 0,
       End: count - 1,
     }
-    if (!(event.key in keys)) return
+    const to = keys[event.key]
+    if (to === undefined) return
     event.preventDefault()
-    const next = (keys[event.key] + count) % count
+    const next = (to + count) % count
     setActive(next)
     refs.current[next]?.focus()
   }
@@ -73,7 +74,7 @@ export function ContactStoreTabs({
 }: ContactStoreTabsProps) {
   const id = React.useId()
   const { active, setActive, refs, onKeyDown } = useStoreTabs(stores.length)
-  const store = stores[active]
+  const store = stores[active]!
   return (
     <section
       className={cn("bg-primary py-8xl tablet:py-10xl", className)}

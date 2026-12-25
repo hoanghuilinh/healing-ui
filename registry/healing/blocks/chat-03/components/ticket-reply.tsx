@@ -62,7 +62,7 @@ export function TicketReply({
   const hintId = React.useId()
   const [text, setText] = React.useState("")
   const [files, setFiles] = React.useState<readonly PickedFile[]>([])
-  const [sender, setSender] = React.useState(SENDERS[0])
+  const [sender, setSender] = React.useState(SENDERS[0]!)
   React.useImperativeHandle(ref, () => inputRef.current!, [])
 
   const ready = text.trim() !== "" || files.length > 0

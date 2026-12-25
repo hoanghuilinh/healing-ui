@@ -38,7 +38,9 @@ import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
 <Field>
   <FieldLabel>Thành phố</FieldLabel>
   <NativeSelect name="city" defaultValue="">
-    <NativeSelectOption value="" disabled>Chọn thành phố</NativeSelectOption>
+    <NativeSelectOption value="" disabled>
+      Chọn thành phố
+    </NativeSelectOption>
     <NativeSelectOption value="hn">Hà Nội</NativeSelectOption>
     <NativeSelectOption value="hcm">TP. Hồ Chí Minh</NativeSelectOption>
   </NativeSelect>

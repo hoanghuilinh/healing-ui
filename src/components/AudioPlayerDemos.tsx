@@ -80,6 +80,7 @@ export function AudioPlayerFileDemo() {
           invalid={error}
           aria-describedby={error ? id : undefined}
           onFilesChange={async ([picked]) => {
+            if (!picked) return
             try {
               const peaks = await getAudioPeaks(picked)
               setFile({

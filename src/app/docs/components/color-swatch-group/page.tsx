@@ -24,12 +24,32 @@ const ITEM_PROPS = [
   ["disabled", "khoá ô, mờ 50%", "false"],
 ] as const
 
-const CODE = `import { ColorSwatchGroup, ColorSwatchGroupItem } from "@/components/ui/color-swatch-group"
+const CODE = `"use client"
 
-<ColorSwatchGroup label="Màu nhãn" value={color} onValueChange={setColor}>
-  <ColorSwatchGroupItem value="blue" name="Blue" color="var(--color-utility-blue-600)" />
-  <ColorSwatchGroupItem value="red" name="Red" color="var(--color-utility-red-600)" />
-</ColorSwatchGroup>`
+import * as React from "react"
+import {
+  ColorSwatchGroup,
+  ColorSwatchGroupItem,
+} from "@/components/ui/color-swatch-group"
+
+export function LabelColor() {
+  const [color, setColor] = React.useState("blue")
+
+  return (
+    <ColorSwatchGroup label="Màu nhãn" value={color} onValueChange={setColor}>
+      <ColorSwatchGroupItem
+        value="blue"
+        name="Blue"
+        color="var(--color-utility-blue-600)"
+      />
+      <ColorSwatchGroupItem
+        value="red"
+        name="Red"
+        color="var(--color-utility-red-600)"
+      />
+    </ColorSwatchGroup>
+  )
+}`
 
 const COMPOSITION = `ColorSwatchGroup (radiogroup: size, label, hint, invalid, value)
 ├── nhãn

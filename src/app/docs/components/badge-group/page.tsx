@@ -8,7 +8,7 @@ import {
   BADGE_GROUP_COLORS,
   BADGE_GROUP_POSITIONS,
   BADGE_GROUP_SIZES,
-  BADGE_GROUP_TYPES,
+  type BadgeGroupType,
 } from "@/registry/healing/ui/badge-group-variants"
 
 export const metadata: Metadata = { title: "Badge group" }
@@ -34,9 +34,41 @@ import { BadgeGroup } from "@/components/ui/badge-group"
 <BadgeGroup render={<Link href="/changelog" />} label="v2.4" badge="trailing">
   See what's new
 </BadgeGroup>
-<BadgeGroup type="badge-modern" color="success" label="Live" onClick={openDemo}>
+<BadgeGroup
+  type="badge-modern"
+  color="success"
+  label="Live"
+  onClick={() => console.log("Mở demo")}
+>
   Watch the demo
 </BadgeGroup>`
+
+/** Mọi màu của một kiểu, Badge ở đầu và ở cuối. */
+function EveryColor({ type }: { type: BadgeGroupType }) {
+  return (
+    <div className="flex flex-col gap-xl">
+      {BADGE_GROUP_POSITIONS.map((badge) => (
+        <div key={badge} className="flex flex-col gap-md">
+          <code className="font-mono text-sm text-tertiary">badge={badge}</code>
+          <div className="flex flex-wrap items-center gap-md">
+            {BADGE_GROUP_COLORS.map((color) => (
+              <BadgeGroup
+                key={color}
+                href={`#${type}`}
+                type={type}
+                badge={badge}
+                color={color}
+                label="New"
+              >
+                {color} message
+              </BadgeGroup>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  )
+}
 
 export default function BadgeGroupPage() {
   return (
@@ -67,43 +99,20 @@ export default function BadgeGroupPage() {
       comparison={<BadgeFamilyComparison current="badge-group" />}
       examples={
         <>
-            {BADGE_GROUP_TYPES.map((t) => (
-              <Section level={3}
-                key={t}
-                id={t}
-                title={t === "pill-color" ? "Pill color" : "Badge modern"}
-                note={
-                  t === "pill-color"
-                    ? "Nền, viền, chữ theo color. Rê chuột hoặc Tab để xem hover, focus."
-                    : "Khung trung tính trên nền nhiều màu; color chỉ tô chấm."
-                }
-              >
-                <div className="flex flex-col gap-xl">
-                  {BADGE_GROUP_POSITIONS.map((p) => (
-                    <div key={p} className="flex flex-col gap-md">
-                      <code className="font-mono text-sm text-tertiary">
-                        badge={p}
-                      </code>
-                      <div className="flex flex-wrap items-center gap-md">
-                        {BADGE_GROUP_COLORS.map((c) => (
-                          <BadgeGroup
-                            key={c}
-                            href={`#${t}`}
-                            type={t}
-                            badge={p}
-                            color={c}
-                            label="New"
-                          >
-                            {c} message
-                          </BadgeGroup>
-                        ))}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </Section>
-            ))}
-
+            <Section level={3}
+              id="pill-color"
+              title="Pill color"
+              note="Nền, viền, chữ theo color. Rê chuột hoặc Tab để xem hover, focus."
+            >
+              <EveryColor type="pill-color" />
+            </Section>
+            <Section level={3}
+              id="badge-modern"
+              title="Badge modern"
+              note="Khung trung tính trên nền nhiều màu; color chỉ tô chấm."
+            >
+              <EveryColor type="badge-modern" />
+            </Section>
             <Section level={3}
               id="size"
               title="Size và mũi tên"

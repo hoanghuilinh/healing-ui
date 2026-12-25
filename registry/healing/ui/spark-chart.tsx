@@ -53,7 +53,7 @@ function SparkChart({
   const max = domain?.[1] ?? Math.max(...data)
   const span = max - min || 1
   // Đường: chừa 3.5 trên, 3.5 dưới để nét 2 px không bị cắt; vùng tô xuống sát đáy.
-  const points = data.map((value, i) => [
+  const points = data.map((value, i): [x: number, y: number] => [
     1 + (n > 1 ? (i / (n - 1)) * (w - 2) : (w - 2) / 2),
     max === min ? h / 2 : 3.5 + (1 - (value - min) / span) * (h - 7),
   ])

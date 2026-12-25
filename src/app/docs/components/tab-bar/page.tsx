@@ -26,12 +26,19 @@ const PROPS_ITEM = [
   ["render, href…", "đổi thẻ (Link của Next); mọi thuộc tính của a", "a"],
 ] as const
 
-const CODE = `import { TabBar, TabBarItem } from "@/components/ui/tab-bar"
+const CODE = `import { ChatBubbleIcon, HouseIcon, MagnifierIcon } from "@healing-icons/react"
+import { TabBar, TabBarItem } from "@/components/ui/tab-bar"
 
 <TabBar aria-label="Điều hướng chính" platform="ios">
   <TabBarItem href="/" icon={<HouseIcon />} label="Trang chủ" selected />
   <TabBarItem href="/search" icon={<MagnifierIcon />} label="Tìm kiếm" />
-  <TabBarItem href="/inbox" icon={<ChatBubbleIcon />} label="Tin nhắn" badge={3} badgeLabel="3 tin chưa đọc" />
+  <TabBarItem
+    href="/inbox"
+    icon={<ChatBubbleIcon />}
+    label="Tin nhắn"
+    badge={3}
+    badgeLabel="3 tin chưa đọc"
+  />
 </TabBar>`
 
 const COMPOSITION = `TabBar (nav có tên)

@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 
 import { Section } from "@/components/DocSection"
+import { PageActions } from "@/components/PageActions"
 import { ThemeScope } from "@/components/ThemeScope"
 import effectTokens from "@/lib/generated/effect-tokens.json"
 import { cn } from "@/registry/healing/lib/utils"
@@ -167,6 +168,7 @@ export default function ShadowsPage() {
           lớp đã đảo cho CSS (Figma xếp từ dưới lên); blur bằng bán kính Figma
           chia 2, như Dev Mode.
         </p>
+        <PageActions />
       </header>
 
       <ThemeScope>

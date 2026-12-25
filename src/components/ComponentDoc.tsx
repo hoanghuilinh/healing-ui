@@ -1,9 +1,17 @@
 import Link from "next/link"
-import type { ReactNode } from "react"
+import {
+  Children,
+  cloneElement,
+  Fragment,
+  isValidElement,
+  type ComponentProps,
+  type ReactNode,
+} from "react"
 
-import { CodeBlock, PropsTable, Section } from "@/components/DocSection"
+import { CodeBlock, InstallFirst, PropsTable, Section } from "@/components/DocSection"
 import { LabelsTable } from "@/components/LabelsTable"
 import { PackageCommand } from "@/components/PackageCommand"
+import { PageActions } from "@/components/PageActions"
 import { ShadcnMap } from "@/components/ShadcnMap"
 import type { ShadcnMapRow } from "@/lib/shadcn-map"
 import { COMPONENTS } from "@/lib/generated/components"
@@ -40,12 +48,23 @@ export function DocList({ children }: { children: ReactNode }) {
   return <ul className={LIST}>{children}</ul>
 }
 
-export function ComponentDoc({
+/** Gắn vào mỗi ví dụ mã của chính nó (scripts/docs-build.ts rút từ trang docs). */
+function withCode(examples: ReactNode, codes: Record<string, string>): ReactNode {
+  return Children.map(examples, (child) => {
+    if (!isValidElement(child)) return child
+    if (child.type === Fragment)
+      return withCode((child.props as { children?: ReactNode }).children, codes)
+    if (child.type !== Section) return child
+    const section = child.props as ComponentProps<typeof Section>
+    return cloneElement(child, { code: codes[section.id] } as Partial<typeof section>)
+  })
+}
+
+export async function ComponentDoc({
   slug,
   status,
   description,
   figmaNodeId,
-  installNote,
   packages,
   parts,
   usage,
@@ -64,8 +83,6 @@ export function ComponentDoc({
   description: ReactNode
   /** Node của set trong Figma, dạng 16830-14762. Bỏ trống khi Figma không có set (bảng mapping ghi "không có"). */
   figmaNodeId?: string
-  /** Bước thêm sau lệnh cài (lệnh cài theo pnpm, npm, yarn, bun luôn hiện sẵn). */
-  installNote?: string
   /** Gói registry cần cài khi khác slug, ví dụ Map chart có một gói cho mỗi bản đồ. */
   packages?: readonly string[]
   /** Mẫu ghép (AI Elements) không có gói riêng: cài các component này rồi chép mã ở Usage. */
@@ -96,6 +113,7 @@ export function ComponentDoc({
     ...(figmaDiff ? (["figma-diff"] as const) : []),
   ]
   const labelGroups = (LABEL_GROUPS[slug] ?? [slug]).filter((group) => COMPONENT_LABELS[group])
+  const { default: codes } = (await import(`@/lib/generated/examples/${slug}.json`)) as { default: Record<string, string> }
   const figma = figmaNodeId && `https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=${figmaNodeId}`
 
   return (
@@ -128,6 +146,7 @@ export function ComponentDoc({
               "Figma không có hình riêng: dựng theo hành vi (APG, Base UI) và token."
             )}
           </p>
+          <PageActions />
         </header>
 
         <Section id="installation" title={TEMPLATE_SECTIONS.installation}>
@@ -139,7 +158,7 @@ export function ComponentDoc({
               {entry.name} là mẫu ghép từ các component trên: cài xong, chép mã ở mục Usage rồi sửa theo dữ liệu của bạn.
             </p>
           )}
-          {installNote && <CodeBlock code={installNote} />}
+          <InstallFirst />
         </Section>
 
         <Section id="usage" title={TEMPLATE_SECTIONS.usage}>
@@ -174,7 +193,7 @@ export function ComponentDoc({
           <h2 id="examples" className="scroll-mt-xl text-lg font-semibold">
             {TEMPLATE_SECTIONS.examples}
           </h2>
-          {examples}
+          {withCode(examples, codes)}
         </section>
 
         <Section id="api-reference" title={TEMPLATE_SECTIONS["api-reference"]}>

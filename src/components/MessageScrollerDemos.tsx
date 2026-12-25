@@ -275,6 +275,9 @@ const UNREAD = [
   note(16, "Noah Patel", "10:44", "Perfect. Could someone confirm it?"),
 ]
 
+/** Tin chưa đọc đầu tiên. */
+const FIRST_UNREAD = "n10"
+
 const NEXT = [
   "The table is ours, 12:30 on Friday.",
   "I will bring the birthday card for Sara.",
@@ -284,13 +287,13 @@ const NEXT = [
 /** Nút về cuối kèm số tin chưa đọc. Đã đọc tới đâu: tin xa nhất từng hiện trên màn. */
 function UnreadButton({ notes }: { notes: readonly Note[] }) {
   const { visibleMessageIds } = useMessageScrollerVisibility()
-  const [read, setRead] = React.useState(UNREAD[0].id)
-  const seen = notes.findLastIndex(({ id }) => visibleMessageIds.includes(id))
+  const [read, setRead] = React.useState(FIRST_UNREAD)
+  const ids = notes.map(({ id }) => id)
   const last = Math.max(
-    seen,
-    notes.findIndex(({ id }) => id === read)
+    ...[read, ...visibleMessageIds].map((id) => ids.indexOf(id))
   )
-  if (notes[last].id !== read) setRead(notes[last].id)
+  const furthest = ids[last]
+  if (furthest && furthest !== read) setRead(furthest)
   const unread = notes.length - 1 - last
   return (
     <MessageScrollerButton>
@@ -316,11 +319,16 @@ export function MessageScrollerUnreadDemo() {
   const receive = () =>
     setIncoming((list) => [
       ...list,
-      note(17 + list.length, "Mia Chen", "10:52", NEXT[list.length % 3]),
+      note(
+        17 + list.length,
+        "Mia Chen",
+        "10:52",
+        NEXT[list.length % NEXT.length]!
+      ),
     ])
 
   return (
-    <MessageScrollerProvider initialScroll={{ messageId: UNREAD[0].id }}>
+    <MessageScrollerProvider initialScroll={{ messageId: FIRST_UNREAD }}>
       <div className="flex w-full max-w-160 flex-col gap-xl">
         <div className="h-100 overflow-hidden rounded-xl bg-secondary inset-ring inset-ring-(--color-border-secondary)">
           <MessageScroller className="rounded-[inherit]">
@@ -343,7 +351,7 @@ export function MessageScrollerUnreadDemo() {
                 </MessageScrollerItem>
                 {notes.map(({ id, from, time, text }) => (
                   <React.Fragment key={id}>
-                    {id === UNREAD[0].id && (
+                    {id === FIRST_UNREAD && (
                       <MessageScrollerItem>
                         <Marker variant="separator">
                           <MarkerContent>New messages</MarkerContent>

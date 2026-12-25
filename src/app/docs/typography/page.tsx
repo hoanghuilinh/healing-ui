@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 
 import { Section } from "@/components/DocSection"
+import { PageActions } from "@/components/PageActions"
 import { TypeSample } from "@/components/TypeSample"
 
 export const metadata: Metadata = { title: "Typography" }
@@ -84,6 +85,7 @@ export default function TypographyPage() {
           nên cỡ display đổi theo màn hình: số px bên trái đọc từ trình duyệt.
           Font theo text style Figma: Inter cho chữ, Geist Mono cho mã.
         </p>
+        <PageActions />
       </header>
       <Group
         id="display"

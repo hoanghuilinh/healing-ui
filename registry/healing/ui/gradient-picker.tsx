@@ -144,10 +144,7 @@ function toState(gradient: Gradient, from = 0): State {
   const pair =
     known.length > 1
       ? known
-      : [
-          { ...known[0], position: 0 },
-          { ...known[0], position: 100 },
-        ]
+      : [0, 100].flatMap((position) => known.map((s) => ({ ...s, position })))
   return {
     type: gradient.type,
     angle: wrapAngle(gradient.angle ?? (gradient.type === "conic" ? 0 : 180)),
@@ -284,7 +281,7 @@ function GradientPicker({
     const sorted = sortStops(latest.current.stops)
     if (sorted.length <= 2) return
     const at = sorted.findIndex((s) => s.id === id)
-    const near = sorted[at + 1] ?? sorted[at - 1]
+    const near = (sorted[at + 1] ?? sorted[at - 1])!
     goTo.current =
       from === "handle"
         ? `[data-handle="${near.id}"]`
@@ -297,8 +294,9 @@ function GradientPicker({
   const rows = useStableOrder(stops)
   const numberOf = (id: number) =>
     sortStops(stops).findIndex((s) => s.id === id) + 1
-  const first = sortStops(stops)[0]
-  const last = sortStops(stops)[stops.length - 1]
+  // Luôn có ít nhất hai điểm (toState).
+  const first = sortStops(stops)[0]!
+  const last = sortStops(stops).at(-1)!
 
   const end = edgePoint(center, angle)
   const start = type === "linear" ? edgePoint(center, angle + 180) : center
@@ -458,12 +456,13 @@ function GradientPicker({
                 ArrowUp: [0, -step],
                 ArrowDown: [0, step],
               }
-              if (!(e.key in by)) return
+              const move = by[e.key]
+              if (!move) return
               e.preventDefault()
               change({
                 center: {
-                  x: clamp(center.x + by[e.key][0], 0, 100),
-                  y: clamp(center.y + by[e.key][1], 0, 100),
+                  x: clamp(center.x + move[0], 0, 100),
+                  y: clamp(center.y + move[1], 0, 100),
                 },
               })
             }}
@@ -494,9 +493,10 @@ function GradientPicker({
                 Home: 0,
                 End: 359,
               }
-              if (!(e.key in to)) return
+              const next = to[e.key]
+              if (next === undefined) return
               e.preventDefault()
-              change({ angle: wrapAngle(to[e.key]) })
+              change({ angle: wrapAngle(next) })
             }}
             color={last.color}
             className={HANDLE_FOCUS}
@@ -608,9 +608,10 @@ function GradientPicker({
                   Home: 0,
                   End: 100,
                 }
-                if (!(e.key in to)) return
+                const next = to[e.key]
+                if (next === undefined) return
                 e.preventDefault()
-                editStop(s.id, { position: clamp(to[e.key], 0, 100) })
+                editStop(s.id, { position: clamp(next, 0, 100) })
               }}
               color={s.color}
               className={cn(

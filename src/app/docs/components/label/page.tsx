@@ -29,10 +29,14 @@ const PROPS = [
 const CODE = `import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 
-<Label htmlFor="email" required>Email</Label>
+<Label htmlFor="email" required>
+  Email
+</Label>
 <Input id="email" type="email" required />
 
-<Label htmlFor="company" subtext="(Optional)">Company</Label>`
+<Label htmlFor="company" subtext="(Optional)">
+  Company
+</Label>`
 
 const COMPARE: readonly ComparisonItem[] = [
   ["label", "nhãn của một control (ô nhập, Checkbox, Radio, Switch)."],

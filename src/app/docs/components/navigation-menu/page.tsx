@@ -89,7 +89,8 @@ const LINK_PROPS = [
   ["closeOnClick", "đóng panel khi bấm", "false"],
 ] as const
 
-const CODE = `import {
+const CODE = `import { ChartBarIcon } from "@healing-icons/react"
+import {
   NavigationMenu,
   NavigationMenuContent,
   NavigationMenuItem,
@@ -101,12 +102,18 @@ const CODE = `import {
 <NavigationMenu aria-label="Chính">
   <NavigationMenuList>
     <NavigationMenuItem>
-      <NavigationMenuLink href="/" active>Trang chủ</NavigationMenuLink>
+      <NavigationMenuLink href="/" active>
+        Trang chủ
+      </NavigationMenuLink>
     </NavigationMenuItem>
     <NavigationMenuItem>
       <NavigationMenuTrigger>Sản phẩm</NavigationMenuTrigger>
       <NavigationMenuContent>
-        <NavigationMenuLink href="/analytics" icon={<ChartBarIcon />} description="Số liệu theo thời gian thực.">
+        <NavigationMenuLink
+          href="/analytics"
+          icon={<ChartBarIcon />}
+          description="Số liệu theo thời gian thực."
+        >
           Phân tích
         </NavigationMenuLink>
       </NavigationMenuContent>

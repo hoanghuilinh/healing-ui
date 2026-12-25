@@ -43,7 +43,12 @@ const BADGE_PROPS = [
   ["children", "icon từ @healing-icons/react khi không có status và image (ghim, yêu thích, thêm, bỏ)", "không có"],
 ] as const
 
-const CODE = `import { Avatar, AvatarBadge, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
+const CODE = `import {
+  Avatar,
+  AvatarBadge,
+  AvatarFallback,
+  AvatarImage,
+} from "@/components/ui/avatar"
 
 <Avatar size="lg">
   <AvatarImage src="/linh.jpg" alt="Ảnh của Linh" />

@@ -2,7 +2,7 @@
 
 import * as React from "react"
 
-import { SAMPLE, SAVED_COLORS as SAVED } from "@/lib/color-samples"
+import { SAMPLE, SAVED_COLORS } from "@/lib/color-samples"
 import { Button } from "@/registry/healing/ui/button"
 import { ColorInput } from "@/registry/healing/ui/color-input"
 import { ColorPicker } from "@/registry/healing/ui/color-picker"
@@ -20,7 +20,11 @@ export function ColorPickerDemo() {
   const [value, setValue] = React.useState(SAMPLE.brand)
   return (
     <div className="flex flex-col items-start gap-xl">
-      <ColorPicker value={value} onValueChange={setValue} swatches={SAVED} />
+      <ColorPicker
+        value={value}
+        onValueChange={setValue}
+        swatches={SAVED_COLORS}
+      />
       <p className="text-sm text-tertiary" data-testid="color-picker-value">
         Giá trị:{" "}
         <span className="font-medium text-primary tabular-nums">{value}</span>
@@ -40,7 +44,7 @@ export function ColorInputFieldDemo() {
         value={value}
         onValueChange={setValue}
         onValidityChange={(valid) => setBad(!valid)}
-        swatches={SAVED}
+        swatches={SAVED_COLORS}
         aria-labelledby="ci-brand-label"
         aria-describedby="ci-brand-hint"
         invalid={bad}
@@ -69,28 +73,28 @@ export function ColorPickerPopoverDemo() {
           label="Màu nền"
           value={value}
           onValueChange={setValue}
-          swatches={SAVED}
+          swatches={SAVED_COLORS}
         />
         <ColorPickerPopover
           trigger="swatch-md"
           label="Màu nền"
           value={value}
           onValueChange={setValue}
-          swatches={SAVED}
+          swatches={SAVED_COLORS}
         />
         <ColorPickerPopover
           trigger="button"
           label="Màu"
           value={value}
           onValueChange={setValue}
-          swatches={SAVED}
+          swatches={SAVED_COLORS}
         />
         <ColorPickerPopover
           trigger="link"
           label="Màu"
           value={value}
           onValueChange={setValue}
-          swatches={SAVED}
+          swatches={SAVED_COLORS}
         />
       </div>
       <ColorPickerPopover
@@ -98,7 +102,7 @@ export function ColorPickerPopoverDemo() {
         label="Màu chủ đề"
         value={value}
         onValueChange={setValue}
-        swatches={SAVED}
+        swatches={SAVED_COLORS}
       />
       <p className="text-sm text-tertiary" data-testid="color-popover-value">
         Giá trị:{" "}
@@ -117,7 +121,7 @@ export function ColorPickerPaletteDemo() {
         variant="palette"
         value={value}
         onValueChange={setValue}
-        swatches={SAVED}
+        swatches={SAVED_COLORS}
       />
       <p className="text-sm text-tertiary" data-testid="color-palette-value">
         Giá trị:{" "}
@@ -135,7 +139,7 @@ export function ColorPickerModalDemo() {
         trigger={<Button hierarchy="secondary">Choose color</Button>}
         value={value}
         onValueChange={setValue}
-        swatches={SAVED}
+        swatches={SAVED_COLORS}
       />
       <p className="text-sm text-tertiary" data-testid="color-modal-value">
         Giá trị:{" "}

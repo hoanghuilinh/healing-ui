@@ -221,7 +221,9 @@ test("tin chưa đọc: mở ở tin đầu tiên, nút về cuối đếm đún
   await expect(jump).toHaveAttribute("data-active", "false")
   await expect(view).toBeFocused()
   await receive.click()
-  const latest = example.getByText("I will bring the birthday card for Sara.")
+  const latest = example.getByText("I will bring the birthday card for Sara.", {
+    exact: true,
+  })
   await expect(latest).toBeInViewport({ ratio: 1 })
   await expect(jump).toHaveAttribute("data-active", "false")
   // Cuộn lên khi đã đọc hết: nút tròn không có số.
@@ -258,7 +260,7 @@ test("tải tin cũ hơn: hàng đang đọc đứng yên, hết tin cũ thì fo
   await expect(load).toHaveCount(0)
   await expect(view).toBeFocused()
   await view.press("Home")
-  await expect(example.getByText("Start of the conversation")).toBeInViewport({
-    ratio: 1,
-  })
+  await expect(
+    example.getByText("Start of the conversation", { exact: true })
+  ).toBeInViewport({ ratio: 1 })
 })

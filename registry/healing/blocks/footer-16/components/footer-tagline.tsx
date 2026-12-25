@@ -16,8 +16,8 @@ const l = (label: string) => ({
   href: `#${label.toLowerCase().replace(/\s+/g, "-")}`,
 })
 
-const ALL_COLUMNS: Record<string, FooterColumn> = {
-  product: {
+const COLUMNS: FooterColumn[] = [
+  {
     title: "Product",
     links: [
       "Overview",
@@ -28,13 +28,13 @@ const ALL_COLUMNS: Record<string, FooterColumn> = {
       "Releases",
     ].map(l),
   },
-  company: {
+  {
     title: "Company",
     links: ["About us", "Careers", "Press", "News", "Media kit", "Contact"].map(
       l
     ),
   },
-  resources: {
+  {
     title: "Resources",
     links: [
       "Blog",
@@ -45,24 +45,7 @@ const ALL_COLUMNS: Record<string, FooterColumn> = {
       "Support",
     ].map(l),
   },
-  social: {
-    title: "Social",
-    links: ["X", "LinkedIn", "Facebook", "GitHub", "Dribbble", "YouTube"].map(
-      l
-    ),
-  },
-  legal: {
-    title: "Legal",
-    links: [
-      "Terms",
-      "Privacy",
-      "Cookies",
-      "Licenses",
-      "Settings",
-      "Contact",
-    ].map(l),
-  },
-}
+]
 
 const linkClass = (brand: boolean) =>
   cn(
@@ -103,12 +86,6 @@ function LinksColumn({
     </div>
   )
 }
-
-const COLUMNS = [
-  ALL_COLUMNS.product,
-  ALL_COLUMNS.company,
-  ALL_COLUMNS.resources,
-]
 
 // Logo sản phẩm: thay khối này bằng logo thật (Figma .Footer logo, cao 28).
 function FooterLogo({ brand }: { brand: boolean }) {

@@ -5,24 +5,52 @@ import { useEffect, useRef, useState } from "react"
 
 import { IconButton } from "@/registry/healing/ui/icon-button"
 
-// Nút chép nội dung khối code. Bấm xong: icon thành dấu tích 2 giây và
-// vùng aria-live báo "Đã chép" cho trình đọc màn hình.
-export function CopyButton({ text, className }: { text: string; className?: string }) {
+/** Ghi vào bộ nhớ tạm, xong thì copied là true trong 2 giây. Trả về false khi trình duyệt không cho ghi. */
+export function useCopy() {
   const [copied, setCopied] = useState(false)
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined)
 
   useEffect(() => () => clearTimeout(timer.current), [])
 
-  async function copy() {
+  /** Chữ phải tải về thì đưa lời hứa: Safari chỉ cho ghi ngay trong lúc bấm, tải xong mới ghi là bị chặn. */
+  async function copy(text: string | Promise<Blob>) {
     try {
-      await navigator.clipboard.writeText(text)
+      if (typeof text === "string") await navigator.clipboard.writeText(text)
+      else
+        await navigator.clipboard.write([
+          new ClipboardItem({ "text/plain": text }),
+        ])
     } catch {
-      return
+      return false
     }
     setCopied(true)
     clearTimeout(timer.current)
     timer.current = setTimeout(() => setCopied(false), 2000)
+    return true
   }
+
+  return { copied, copy }
+}
+
+/** Báo "đã chép" cho trình đọc màn hình. */
+export function CopyStatus({ copied }: { copied: boolean }) {
+  return (
+    <span role="status" className="sr-only">
+      {copied ? "Đã chép vào bộ nhớ tạm" : ""}
+    </span>
+  )
+}
+
+// Nút chép nội dung khối code. Bấm xong: icon thành dấu tích 2 giây và
+// vùng aria-live báo "Đã chép" cho trình đọc màn hình.
+export function CopyButton({
+  text,
+  className,
+}: {
+  text: string
+  className?: string
+}) {
+  const { copied, copy } = useCopy()
 
   return (
     <>
@@ -32,12 +60,10 @@ export function CopyButton({ text, className }: { text: string; className?: stri
         className={className}
         icon={copied ? <CheckIcon size={16} /> : <CopyIcon size={16} />}
         accessibleLabel={copied ? "Đã chép" : "Chép code"}
-        onClick={copy}
+        onClick={() => copy(text)}
         data-copied={copied || undefined}
       />
-      <span role="status" className="sr-only">
-        {copied ? "Đã chép vào bộ nhớ tạm" : ""}
-      </span>
+      <CopyStatus copied={copied} />
     </>
   )
 }

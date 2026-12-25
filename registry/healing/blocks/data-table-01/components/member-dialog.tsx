@@ -1,6 +1,5 @@
 "use client"
 
-import * as React from "react"
 import { Form } from "@base-ui/react/form"
 
 import {

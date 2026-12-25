@@ -36,20 +36,43 @@ const PROPS_ITEM = [
 
 const PROPS_HELPERS = [["formatFileSize(bytes, locale?)", "đổi byte thành chữ gọn: 200 KB, 1.2 MB (vi-VN: 1,2 MB)", "en-US"]] as const
 
-const CODE = `import {
-  FileUploadDropzone, FileUploadItem, FileUploadList, formatFileSize,
+const CODE = `"use client"
+
+import * as React from "react"
+import {
+  FileUploadDropzone,
+  FileUploadItem,
+  FileUploadList,
+  formatFileSize,
 } from "@/components/ui/file-upload"
 
-<FileUploadDropzone multiple hint="PDF or PNG, up to 5 MB" onFilesChange={(files) => upload(files)} />
-<FileUploadList aria-label="Selected files">
-  <FileUploadItem
-    name="report.pdf"
-    size={formatFileSize(204800)}
-    status="uploading"
-    progress={40}
-    onRemove={() => cancel(id)}
-  />
-</FileUploadList>`
+export function Reports() {
+  const [files, setFiles] = React.useState<File[]>([])
+
+  return (
+    <div className="flex flex-col gap-xl">
+      <FileUploadDropzone
+        multiple
+        hint="PDF or PNG, up to 5 MB"
+        onFilesChange={setFiles}
+      />
+      <FileUploadList aria-label="Selected files">
+        {files.map((file) => (
+          <FileUploadItem
+            key={file.name}
+            name={file.name}
+            size={formatFileSize(file.size)}
+            status="uploading"
+            progress={40}
+            onRemove={() =>
+              setFiles((now) => now.filter((other) => other !== file))
+            }
+          />
+        ))}
+      </FileUploadList>
+    </div>
+  )
+}`
 
 const COMPOSITION = `FileUploadDropzone (nút mở hộp chọn tệp, nhận kéo thả; size, hint, invalid)
 FileUploadList (ul)
@@ -118,11 +141,13 @@ export default function FileUploadPage() {
 
           <Section level={3} id="file-type" title="Icon loại tệp" note="Figma iconType file-type: FileTypeIcon trong prop icon, nhãn và màu theo đuôi tệp.">
             <FileUploadList aria-label="Files by type" className="max-w-128">
-              {[
-                ["quarterly-report.pdf", "1.2 MB"],
-                ["budget-2026.xlsx", "340 KB"],
-                ["team-photo.jpg", "4.8 MB"],
-              ].map(([name, size]) => (
+              {(
+                [
+                  ["quarterly-report.pdf", "1.2 MB"],
+                  ["budget-2026.xlsx", "340 KB"],
+                  ["team-photo.jpg", "4.8 MB"],
+                ] as const
+              ).map(([name, size]) => (
                 <FileUploadItem
                   key={name}
                   name={name}
@@ -142,7 +167,7 @@ export default function FileUploadPage() {
       ]}
       shadcnDiff={
         <>
-          <li>shadcn không có File upload; gần nhất là Attachment của AI Elements. Healing dựng theo Figma, không thêm thư viện (react-dropzone).</li>
+          <li>shadcn không có File upload; gần nhất là Attachment với state uploading, error (không có vùng thả tệp). Healing dựng theo Figma, không thêm thư viện (react-dropzone).</li>
         </>
       }
       shadcnMap={FILE_UPLOAD_SHADCN_MAP}

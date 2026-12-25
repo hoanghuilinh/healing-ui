@@ -36,19 +36,37 @@ const PROPS_HELPERS = [
   ["getPasswordStrength(value, rules?)", "mức 0 đến 4 theo số điều kiện đạt; thay bằng thư viện đo riêng khi cần", ""],
 ] as const
 
-const CODE = `import {
-  PasswordInput, PasswordStrength, getPasswordRules, getPasswordStrength,
+const CODE = `"use client"
+
+import * as React from "react"
+import {
+  PasswordInput,
+  PasswordStrength,
+  getPasswordRules,
+  getPasswordStrength,
 } from "@/components/ui/password-input"
 
-const rules = getPasswordRules(value)
+export function NewPassword() {
+  const [value, setValue] = React.useState("")
+  const rules = getPasswordRules(value)
 
-<PasswordInput
-  autoComplete="new-password"
-  value={value}
-  onValueChange={setValue}
-  aria-describedby="pw-strength"
-/>
-<PasswordStrength id="pw-strength" strength={getPasswordStrength(value, rules)} rules={rules} />`
+  return (
+    <>
+      <PasswordInput
+        aria-label="Mật khẩu mới"
+        aria-describedby="pw-strength"
+        autoComplete="new-password"
+        value={value}
+        onValueChange={setValue}
+      />
+      <PasswordStrength
+        id="pw-strength"
+        strength={getPasswordStrength(value, rules)}
+        rules={rules}
+      />
+    </>
+  )
+}`
 
 const COMPOSITION = `PasswordInput (InputGroup + nút mắt aria-pressed)
 PasswordStrength (4 vạch, chữ mức độ, danh sách điều kiện)`

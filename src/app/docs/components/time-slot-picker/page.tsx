@@ -36,16 +36,21 @@ const ROOT = [
   ["weekStartsOn", "1 Thứ hai · 0 Chủ nhật, cho dải tuần mobile", "1"],
 ] as const
 
-const CODE = `import { TimeSlotPicker } from "@/components/ui/time-slot-picker"
+const CODE = `"use client"
 
-<TimeSlotPicker
-  slots={[
-    { start: new Date(2026, 9, 9, 9, 0) },
-    { start: new Date(2026, 9, 9, 9, 30), disabled: true },
-  ]}
-  value={value}
-  onValueChange={setValue}
-/>`
+import * as React from "react"
+import { TimeSlotPicker } from "@/components/ui/time-slot-picker"
+
+const slots = [
+  { start: new Date(2026, 9, 9, 9, 0) },
+  { start: new Date(2026, 9, 9, 9, 30), disabled: true },
+]
+
+export function BookCall() {
+  const [start, setStart] = React.useState<Date>()
+
+  return <TimeSlotPicker slots={slots} value={start} onValueChange={setStart} />
+}`
 
 const COMPOSITION = `TimeSlotPicker
 ├── desktop: TimeSlotGroup type=column cho mỗi ngày (tiêu đề cột: thứ, ngày)

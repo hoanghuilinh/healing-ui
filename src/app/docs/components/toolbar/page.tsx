@@ -48,11 +48,24 @@ const BULK = [
   ["Xoá", <TrashIcon key="i" />],
 ] as const
 
-const CODE = `import { Toolbar, ToolbarButton, ToolbarSeparator } from "@/components/ui/toolbar"
+const CODE = `import { LinkIcon, TextBoldIcon, TextItalicIcon } from "@healing-icons/react"
+import {
+  Toolbar,
+  ToolbarButton,
+  ToolbarSeparator,
+} from "@/components/ui/toolbar"
 
 <Toolbar aria-label="Định dạng">
-  <ToolbarButton icon={<TextBoldIcon />} accessibleLabel="In đậm" defaultPressed={false} />
-  <ToolbarButton icon={<TextItalicIcon />} accessibleLabel="In nghiêng" defaultPressed={false} />
+  <ToolbarButton
+    icon={<TextBoldIcon />}
+    accessibleLabel="In đậm"
+    defaultPressed={false}
+  />
+  <ToolbarButton
+    icon={<TextItalicIcon />}
+    accessibleLabel="In nghiêng"
+    defaultPressed={false}
+  />
   <ToolbarSeparator />
   <ToolbarButton icon={<LinkIcon />} accessibleLabel="Chèn liên kết" />
 </Toolbar>`

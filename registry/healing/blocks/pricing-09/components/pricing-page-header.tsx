@@ -48,7 +48,7 @@ const MONTHLY: Record<string, string> = {
 const iconPlans = (billing: Billing) =>
   ICON_PLANS.map((plan) => {
     if (billing === "annual") return plan
-    const [amount, unit] = plan.price.split("/")
+    const [amount = "", unit] = plan.price.split("/")
     return {
       ...plan,
       price: `${MONTHLY[amount] ?? amount}/${unit}`,

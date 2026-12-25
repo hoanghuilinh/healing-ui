@@ -183,7 +183,7 @@ export function TestimonialAbstractImage({
         </div>
       </div>
       <p aria-live="polite" className="sr-only">
-        {`Testimonial ${index + 1} of ${count}: ${testimonials[index].name}`}
+        {`Testimonial ${index + 1} of ${count}: ${testimonials[index]!.name}`}
       </p>
     </section>
   )

@@ -71,3 +71,10 @@ Nút xoá: hover nền `utility-{c}-200` (FB-24, CS-020; trước đó 100), ico
 4. **FB-9 tên nút xoá:** code tự sinh `Remove {chữ}`, có `removeLabel` để đổi (bản tiếng Việt). Figma: thêm dòng "Code: aria-label tự sinh Remove {label}" vào description `.Badge close X`, không thêm text property.
 5. **FB-24 (mới) hover nút xoá trên `soft`:** hover nền `utility-{c}-100` trùng nền badge soft (cũng 100), nên hover không thấy; trên `strong` (nền 300) hover lại sáng hơn nền. Đề xuất: hover nút xoá dùng bậc đậm hơn nền một bậc (outline 100, soft 200, strong 400), hoặc nền trong suốt đen 10%. **Đã chọn: `utility-{c}-200` cho mọi type** (CS-020). Lý do: set `.Badge close X` không có trục type Badge nên không đặt "đậm hơn nền một bậc" theo từng type được; đen trong suốt không thấy ở chế độ tối. 200 khác nền mọi type (50, 100, 300, bg-primary).
 6. **Dot:** dựng `Dot` dùng chung ngay trong đợt này (Badge cần), phát hành cùng họ Dot ở bước sau. **Khi code phát hiện:** Figma có hai component khác API (Dot công khai 17189:48207: size 6/8/10 px, `color`, `showRing`; `.Dot` base 1046:12310: khung 8/10/12, style solid/outline/highlighted). Để khỏi phát hành một API sẽ phải đổi, Badge tự vẽ chấm (khung 8, chấm 6, màu utility 500); họ Dot làm riêng sau.
+
+## So lại với shadcn (26/12/2026, Claude tự duyệt theo A13)
+
+Nguồn: `apps/v4/registry/bases/base/ui` của shadcn (không đổi từ 25/11/2026). Trang docs có thêm bảng ghép với shadcn.
+
+- shadcn gộp kiểu khung và màu vào `variant` (default, secondary, destructive, outline, ghost, link), một cỡ; Healing tách `type`, `color`, `size` theo Figma.
+- Không làm `render` (Badge thành link) và hai variant ghost, link: Badge của Healing không bấm được, việc đó của Tag, Chip, Link.

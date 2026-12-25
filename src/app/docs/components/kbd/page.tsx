@@ -29,7 +29,9 @@ const CODE = `import { Kbd, KbdGroup } from "@/components/ui/kbd"
   <Kbd>K</Kbd>
 </KbdGroup>
 
-{/* ⌘K trên máy Apple, Ctrl K ở máy khác */}
+{
+  /* ⌘K trên máy Apple, Ctrl K ở máy khác */
+}
 <Kbd mod>K</Kbd>`
 
 const COMPOSITION = `KbdGroup (size)

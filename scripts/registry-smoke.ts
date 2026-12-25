@@ -1,4 +1,5 @@
-// Cài thử mọi component của registry @healing vào một dự án Next trống, rồi build (CLAUDE.md A10, giai đoạn 4).
+// Cài thử mọi component của registry @healing vào một dự án Next trống, đúng các lệnh ở trang Installation, rồi build
+// (CLAUDE.md A10, giai đoạn 4). Class của component phải ra đúng CSS như trên website.
 // Chạy sau `pnpm build` (cần public/r/*.json). Dùng: node --experimental-strip-types scripts/registry-smoke.ts
 // Giữ thư mục thử để xem: SMOKE_KEEP=1. Mỗi component ui có một dòng render trong SAMPLES; component mới
 // chưa có mẫu vẫn được import (build bắt lỗi import, type), và script nhắc thêm mẫu.
@@ -15,6 +16,9 @@ import {
 import { createServer } from "node:http"
 import { tmpdir } from "node:os"
 import { join, resolve, normalize } from "node:path"
+import ts from "typescript"
+import { differing, loadDesign, loadInstalled } from "./lib/class-css.ts"
+import { walk } from "./lib/check/common.ts"
 
 const ROOT = resolve(import.meta.dirname, "..")
 const PUBLIC_R = join(ROOT, "public", "r")
@@ -441,10 +445,13 @@ if (!existsSync(join(PUBLIC_R, "button.json"))) {
   process.exit(1)
 }
 
-// Phục vụ public/r qua HTTP như registry thật.
+// Phục vụ public/r qua HTTP như registry thật; địa chỉ registry ghi trong gói base đổi về máy này.
+let origin = ""
 const server = createServer((req, res) => {
+  // Lệnh init gọi base.json?base=base: bỏ phần sau dấu hỏi, như máy chủ file tĩnh.
+  const { pathname } = new URL(req.url ?? "/", "http://localhost")
   const file = normalize(
-    join(PUBLIC_R, decodeURIComponent((req.url ?? "/").replace(/^\/r\//, "")))
+    join(PUBLIC_R, decodeURIComponent(pathname.replace(/^\/r\//, "")))
   )
   if (!file.startsWith(PUBLIC_R) || !existsSync(file)) {
     res.writeHead(404).end()
@@ -452,11 +459,11 @@ const server = createServer((req, res) => {
   }
   res
     .writeHead(200, { "content-type": "application/json" })
-    .end(readFileSync(file))
+    .end(readFileSync(file, "utf8").replaceAll("https://healing-ui.vercel.app/r/", `${origin}/r/`))
 })
 await new Promise<void>((ok) => server.listen(0, "127.0.0.1", ok))
 const address = server.address()
-const port = typeof address === "object" && address ? address.port : 0
+origin = `http://127.0.0.1:${typeof address === "object" && address ? address.port : 0}`
 
 const dir = mkdtempSync(join(tmpdir(), "healing-smoke-"))
 const app = join(dir, "app")
@@ -472,6 +479,26 @@ const run = (cmd: string, args: string[], cwd = dir) =>
       code === 0 ? ok() : fail(new Error(`${cmd} thoát mã ${code}`))
     )
   })
+
+/** Sau lệnh init: mọi class của component ra đúng CSS như trên website, và app/layout.tsx nạp font Inter. */
+async function sameLook(app: string) {
+  const files: string[] = []
+  walk(join(ROOT, "registry/healing"), files)
+  const names = new Set(files.filter((f) => /\.tsx?$/.test(f)).flatMap((f) => readFileSync(f, "utf8").split(/[\s"'`]+/)))
+  const css = readFileSync(join(app, "app/globals.css"), "utf8")
+  const wrong = differing([...names], await loadDesign(ROOT, css, join(app, "app")), await loadInstalled(ROOT))
+  if (wrong.length) throw new Error(`sau init, ${wrong.length} class ra CSS khác website: ${wrong.slice(0, 10).join(", ")}\n${css}`)
+  if (!readFileSync(join(app, "app/layout.tsx"), "utf8").includes("--font-inter")) throw new Error("init không nạp font Inter ở app/layout.tsx")
+}
+
+/** Bật thêm các cờ chặt của registry/tsconfig.json: mã sau khi CLI sửa đường dẫn vẫn phải build được ở dự án như vậy. */
+function strictTypes(app: string) {
+  const file = join(app, "tsconfig.json")
+  const read = (path: string) => ts.readConfigFile(path, ts.sys.readFile).config
+  const own = read(file)
+  own.compilerOptions = { ...own.compilerOptions, ...read(join(ROOT, "registry/tsconfig.json")).compilerOptions }
+  writeFileSync(file, JSON.stringify(own, null, 2))
+}
 
 let ok = false
 try {
@@ -491,45 +518,13 @@ try {
     "--skip-install",
     "--disable-git",
   ])
-  writeFileSync(
-    join(app, "components.json"),
-    JSON.stringify(
-      {
-        $schema: "https://ui.shadcn.com/schema.json",
-        style: "base-nova",
-        rsc: true,
-        tsx: true,
-        tailwind: {
-          config: "",
-          css: "app/globals.css",
-          baseColor: "neutral",
-          cssVariables: true,
-          prefix: "",
-        },
-        aliases: {
-          components: "@/components",
-          utils: "@/lib/utils",
-          ui: "@/components/ui",
-          lib: "@/lib",
-          hooks: "@/hooks",
-        },
-        registries: { "@healing": `http://127.0.0.1:${port}/r/{name}.json` },
-      },
-      null,
-      2
-    )
-  )
   await run("pnpm", ["install"], app)
-  await run(
-    join(ROOT, "node_modules", ".bin", "shadcn"),
-    ["add", ...[...ui, ...blocks].map((i) => i.name).concat(packs).map((name) => `@healing/${name}`), "-y", "-c", app],
-    app
-  )
-
-  writeFileSync(
-    join(app, "app", "globals.css"),
-    '@import "tailwindcss";\n@import "../styles/healing/tokens.css";\n'
-  )
+  const shadcn = join(ROOT, "node_modules", ".bin", "shadcn")
+  // Trang Installation hứa: một lệnh, không hỏi câu nào (stdin đóng, hỏi là dừng).
+  await run(shadcn, ["init", `${origin}/r/base.json`], app)
+  await sameLook(app)
+  strictTypes(app)
+  await run(shadcn, ["add", ...[...ui, ...blocks].map((i) => i.name).concat(packs).map((name) => `@healing/${name}`)], app)
   const missing = ui.filter((i) => !SAMPLES[i.name]).map((i) => i.name)
   const lines = ui.map((i) =>
     SAMPLES[i.name]

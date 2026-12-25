@@ -48,14 +48,6 @@ const PROPS = [
   ["type", '"button" · "submit" · "reset"', '"button"'],
 ] as const
 
-const INSTALL = `// Lệnh trên cài Button kèm token và cn. Lần đầu dùng Healing UI:
-// components.json: khai báo registry @healing
-"registries": { "@healing": "https://healing-ui.vercel.app/r/{name}.json" }
-
-/* app/globals.css: import token sau tailwindcss */
-@import "tailwindcss";
-@import "../styles/healing/tokens.css";`
-
 const CODE = `import { Button } from "@/components/ui/button"
 import { TrashIcon } from "@healing-icons/react"
 
@@ -86,7 +78,6 @@ export default function ButtonPage() {
          Kích thước mặc định trong code là <code className="font-mono">md</code> (Figma để 2xs vì kéo từ Assets ra).
         </p>
       }
-      installNote={INSTALL}
       usage={CODE}
       accessibility={
         <>

@@ -8,7 +8,11 @@ type Rule = {
   roots: string[]
   ext: RegExp
   pattern: RegExp
+  /** Tệp nói về chính cách viết sai (cột bên trái của bảng đổi cách viết). */
+  except?: string
 }
+
+const HABITS = "src/lib/shadcn-habits.ts"
 
 export const RULES: Rule[] = [
   {
@@ -29,6 +33,7 @@ export const RULES: Rule[] = [
     ext: /\.(tsx?|css|mdx?)$/,
     pattern:
       /(text|bg|border|ring|fill|stroke)-(red|green|blue|emerald|slate|gray|zinc|neutral|stone|amber|orange|yellow|lime|teal|cyan|sky|indigo|violet|purple|fuchsia|pink|rose)-[0-9]/,
+    except: HABITS,
   },
   {
     // Tên spacing token (--spacing-xs … --spacing-12xl) chiếm class max-w-xs, max-w-6xl… (40px chứ không phải 1152px).
@@ -36,6 +41,7 @@ export const RULES: Rule[] = [
     roots: ["registry/healing/ui", "src"],
     ext: /\.tsx?$/,
     pattern: /\b(max|min)-w-(xxs|xs|sm|md|lg|xl|[0-9]+xl)\b/,
+    except: HABITS,
   },
   {
     // Token spacing --spacing-none (= 0) chiếm class max-h-none, max-w-none…: sidebar cao 0 (13/12/2026).
@@ -56,6 +62,7 @@ export const RULES: Rule[] = [
     roots: ["registry/healing/ui", "src"],
     ext: /\.tsx?$/,
     pattern: /(?<![\w@-])(max-)?(sm|md|lg|xl|2xl):[a-z[*!_(-]/,
+    except: HABITS,
   },
   {
     // layout.tsx đã bọc mọi trang trong <main id="main">: trang có hai main thì trình đọc màn hình nhảy nhầm chỗ, id trỏ sai.
@@ -85,15 +92,17 @@ export const RULES: Rule[] = [
     roots: ["registry", "src", "package.json"],
     ext: /./,
     pattern: /lucide-react/,
+    except: HABITS,
   },
   {
     // Mã nguồn cài về dự án người dùng, trang docs ai cũng đọc được: mã góp ý, tên người duyệt, số luật chỉ người trong repo hiểu.
     // Lý do quyết định ghi ở docs/mapping/<tên>.md (23/12/2026: 194 dòng loại này từng đi theo component về dự án người dùng).
+    // "CLAUDE.md, AGENTS.md" là file hướng dẫn trong dự án của người đọc (trang AI assistants), không phải của repo này.
     name: "Ghi chú nội bộ (chuyển sang docs/mapping)",
     roots: ["registry/healing", "registry.json", "src/app/docs"],
     ext: /\.(tsx?|css|json)$/,
     pattern:
-      /\b(FB|CS)-\d|\bCLAUDE\.md|\bHANDOFF|FIGMA_FEEDBACK|\bClaude (tự duyệt|đề xuất|quyết)|(?<!Hoàng )\bLinh (duyệt|quyết|chọn|chốt)|[Cc]hờ Linh|check:rules|\(A\d+[a-z]?\)|luật A\d|[Bb]ảng mapping/,
+      /\b(FB|CS)-\d|\bCLAUDE\.md(?!, AGENTS\.md)|\bHANDOFF|FIGMA_FEEDBACK|\bClaude (tự duyệt|đề xuất|quyết)|(?<!Hoàng )\bLinh (duyệt|quyết|chọn|chốt)|[Cc]hờ Linh|check:rules|\(A\d+[a-z]?\)|luật A\d|[Bb]ảng mapping/,
   },
   {
     name: "Dấu gạch ngang dài",
@@ -119,7 +128,7 @@ export const check: Check = {
       const files: string[] = []
       for (const r of rule.roots) walk(join(root, r), files)
       for (const file of files) {
-        if (!rule.ext.test(file)) continue
+        if (!rule.ext.test(file) || relative(root, file) === rule.except) continue
         const lines = readFileSync(file, "utf8").split("\n")
         lines.forEach((line, i) => {
           if (rule.pattern.test(line)) {

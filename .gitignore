@@ -45,4 +45,12 @@ next-env.d.ts
 
 # registry (sinh bởi shadcn build trong pnpm build)
 /public/r/
+
+# docs đọc được bằng máy, mã của từng ví dụ (sinh bởi scripts/docs-build.ts trong pnpm build)
+/public/docs/
+/public/docs.md
+/public/blocks.md
+/public/llms.txt
+/src/lib/generated/examples/
+
 /review-out/

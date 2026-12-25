@@ -11,9 +11,11 @@ import { CodeBlock } from "@/components/DocSection"
 const MANAGERS = ["pnpm", "npm", "yarn", "bun"] as const
 type Manager = (typeof MANAGERS)[number]
 
-const RUNNER: Record<"dlx" | "add", Record<Manager, string>> = {
-  dlx: { pnpm: "pnpm dlx", npm: "npx", yarn: "yarn dlx", bun: "bunx --bun" },
-  add: { pnpm: "pnpm add", npm: "npm install", yarn: "yarn add", bun: "bun add" },
+const RUNNER: Record<Manager, string> = {
+  pnpm: "pnpm dlx",
+  npm: "npx",
+  yarn: "yarn dlx",
+  bun: "bunx --bun",
 }
 
 const KEY = "hui:pm"
@@ -33,17 +35,8 @@ function read(): Manager {
   return MANAGERS.includes(v as Manager) ? (v as Manager) : "pnpm"
 }
 
-/**
- * `command`: phần sau trình chạy, ví dụ "shadcn@latest add @healing/button".
- * `kind`: "dlx" chạy gói một lần (mặc định), "add" cài gói vào dự án.
- */
-export function PackageCommand({
-  command,
-  kind = "dlx",
-}: {
-  command: string
-  kind?: "dlx" | "add"
-}) {
+/** `command`: phần sau trình chạy, ví dụ "shadcn@latest add @healing/button". */
+export function PackageCommand({ command }: { command: string }) {
   const pm = useSyncExternalStore(subscribe, read, () => "pnpm" as Manager)
 
   function choose(v: unknown) {
@@ -53,11 +46,12 @@ export function PackageCommand({
   }
 
   return (
-    <Tabs.Root value={pm} onValueChange={choose} className="flex flex-col gap-xs">
-      <Tabs.List
-        aria-label="Trình quản lý gói"
-        className="flex gap-xs text-sm"
-      >
+    <Tabs.Root
+      value={pm}
+      onValueChange={choose}
+      className="flex flex-col gap-xs"
+    >
+      <Tabs.List aria-label="Trình quản lý gói" className="flex gap-xs text-sm">
         {MANAGERS.map((m) => (
           <Tabs.Tab
             key={m}
@@ -70,7 +64,7 @@ export function PackageCommand({
       </Tabs.List>
       {MANAGERS.map((m) => (
         <Tabs.Panel key={m} value={m}>
-          <CodeBlock code={`${RUNNER[kind][m]} ${command}`} />
+          <CodeBlock code={`${RUNNER[m]} ${command}`} />
         </Tabs.Panel>
       ))}
     </Tabs.Root>

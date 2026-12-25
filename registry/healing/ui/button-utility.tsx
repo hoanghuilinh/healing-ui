@@ -1,7 +1,5 @@
 "use client"
 
-import * as React from "react"
-
 import { cn } from "@/registry/healing/lib/utils"
 import { IconButton, type IconButtonProps } from "@/registry/healing/ui/icon-button"
 

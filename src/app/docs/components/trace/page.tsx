@@ -38,7 +38,9 @@ const OTHER = [
   ["TraceCollapsibleTrigger", "bọc TraceLine thành nút, tự thêm mũi tên", ""],
 ] as const
 
-const CODE = `import {
+const CODE = `import { MagnifierIcon, SquareTerminalIcon } from "@healing-icons/react"
+import { CodeBlock } from "@/components/ui/code-block"
+import {
   Trace,
   TraceCollapsible,
   TraceCollapsibleContent,
@@ -51,19 +53,23 @@ const CODE = `import {
 
 <Trace>
   <TraceLine>
-    <TraceIcon><MagnifierIcon /></TraceIcon>
+    <TraceIcon>
+      <MagnifierIcon />
+    </TraceIcon>
     <TraceTitle>Searched the code for cacheKey</TraceTitle>
     <TraceDescription>4 results</TraceDescription>
   </TraceLine>
   <TraceCollapsible defaultOpen>
     <TraceCollapsibleTrigger>
       <TraceLine>
-        <TraceIcon><SquareTerminalIcon /></TraceIcon>
+        <TraceIcon>
+          <SquareTerminalIcon />
+        </TraceIcon>
         <TraceTitle>Ran pnpm test cache</TraceTitle>
       </TraceLine>
     </TraceCollapsibleTrigger>
     <TraceCollapsibleContent>
-      <CodeBlock size="sm" wrap language="terminal" code={output} />
+      <CodeBlock size="sm" wrap language="terminal" code="12 passed (1.8s)" />
     </TraceCollapsibleContent>
   </TraceCollapsible>
 </Trace>`

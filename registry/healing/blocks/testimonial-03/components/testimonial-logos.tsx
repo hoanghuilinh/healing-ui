@@ -133,7 +133,7 @@ export function TestimonialLogos({
             <ArrowLeftIcon />
           </button>
           <div aria-live="polite" className="flex">
-            <Logo logo={logos[index]} className={cn("h-8", logoColor)} />
+            <Logo logo={logos[index]!} className={cn("h-8", logoColor)} />
           </div>
           <button
             type="button"

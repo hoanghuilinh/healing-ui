@@ -205,7 +205,7 @@ export function MembersTable() {
   function removeMembers(list: readonly Member[]) {
     remove(
       list.map(({ id }) => id),
-      `${list.length === 1 ? list[0].name : count(list.length)} removed`
+      `${list.length === 1 ? list[0]!.name : count(list.length)} removed`
     )
   }
 

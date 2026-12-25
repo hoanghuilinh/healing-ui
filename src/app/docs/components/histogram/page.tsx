@@ -27,6 +27,10 @@ const PROPS = [
 
 const CODE = `import { Histogram } from "@/components/ui/histogram"
 
+const durations = [
+  96, 118, 124, 131, 139, 142, 150, 157, 163, 171, 184, 198, 214, 236, 281, 340,
+]
+
 <Histogram
   label="Response time. Most requests take 120 to 220 ms"
   data={durations}

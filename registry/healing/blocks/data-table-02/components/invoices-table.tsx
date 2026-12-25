@@ -148,7 +148,7 @@ export function InvoicesTable() {
     rows,
     columns: COLUMNS,
     getId: (invoice) => String(invoice.id),
-    defaultSort: SORTS[0],
+    defaultSort: SORTS[0]!,
   })
   const { selected } = table
   const total = INVOICES.length - deletedIds.size
@@ -169,7 +169,7 @@ export function InvoicesTable() {
   function deleteInvoices(list: readonly Invoice[]) {
     remove(
       list.map(({ id }) => String(id)),
-      `${list.length === 1 ? `Invoice #${list[0].id}` : count(list.length)} deleted`
+      `${list.length === 1 ? `Invoice #${list[0]!.id}` : count(list.length)} deleted`
     )
   }
 

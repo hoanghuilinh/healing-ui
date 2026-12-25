@@ -36,8 +36,18 @@ const MARKER_PROPS = [
 const CODE = `import { Timeline, TimelineItem } from "@/components/ui/timeline"
 
 <Timeline>
-  <TimelineItem status="complete" title="Đã đặt hàng" time="09:12" dateTime="2026-12-17T09:12" />
-  <TimelineItem status="current" title="Đang giao" time="14:30" description="Shipper đang trên đường" />
+  <TimelineItem
+    status="complete"
+    title="Đã đặt hàng"
+    time="09:12"
+    dateTime="2026-12-17T09:12"
+  />
+  <TimelineItem
+    status="current"
+    title="Đang giao"
+    time="14:30"
+    description="Shipper đang trên đường"
+  />
   <TimelineItem status="incomplete" title="Đã nhận hàng" />
 </Timeline>`
 

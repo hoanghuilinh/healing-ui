@@ -35,7 +35,12 @@ const ITEM_PROPS = [
   ["disabled", "boolean: khoá riêng mục này", "false"],
 ] as const
 
-const CODE = `import { FieldDescription, FieldItem, FieldLabel, FieldLegend } from "@/components/ui/field"
+const CODE = `import {
+  FieldDescription,
+  FieldItem,
+  FieldLabel,
+  FieldLegend,
+} from "@/components/ui/field"
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 
 <RadioGroup defaultValue="week">

@@ -3,6 +3,7 @@ import type { Metadata } from "next"
 import Link from "next/link"
 
 import { ChartExample } from "@/components/ChartExample"
+import { InstallFirst } from "@/components/DocSection"
 import { AreaGradient } from "@/components/charts/area-gradient"
 import { AreaStacked } from "@/components/charts/area-stacked"
 import { LineMultiple } from "@/components/charts/line-multiple"
@@ -201,6 +202,7 @@ export default function ChartsPage() {
           </Link>
           .
         </p>
+        <InstallFirst />
       </header>
       {CHART_GUIDE.map((group) => (
         <section

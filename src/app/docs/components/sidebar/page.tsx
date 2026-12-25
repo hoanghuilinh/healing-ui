@@ -57,30 +57,50 @@ const TRIGGER_PROPS = [
   ["icon", "mặc định layout-sidebar", ""],
 ] as const
 
-const CODE = `import {
-  Sidebar, SidebarContent, SidebarHeader, SidebarInset, SidebarMenu,
-  SidebarMenuButton, SidebarMenuItem, SidebarProvider, SidebarTrigger,
+const CODE = `import { HouseIcon } from "@healing-icons/react"
+import {
+  Sidebar,
+  SidebarContent,
+  SidebarHeader,
+  SidebarInset,
+  SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem,
+  SidebarProvider,
+  SidebarTrigger,
 } from "@/components/ui/sidebar"
 
-<SidebarProvider>
-  <Sidebar>
-    <SidebarHeader><Logo /></SidebarHeader>
-    <SidebarContent>
-      <SidebarMenu>
-        <SidebarMenuItem>
-          <SidebarMenuButton render={<a href="/" />} isActive>
-            <HouseIcon />
-            <span>Tổng quan</span>
-          </SidebarMenuButton>
-        </SidebarMenuItem>
-      </SidebarMenu>
-    </SidebarContent>
-  </Sidebar>
-  <SidebarInset>
-    <header><SidebarTrigger /></header>
-    {children}
-  </SidebarInset>
-</SidebarProvider>`
+export function AppShell({ children }: { children: React.ReactNode }) {
+  return (
+    <SidebarProvider>
+      <Sidebar>
+        <SidebarHeader>
+          <img
+            src="/logo.svg"
+            alt="Healing UI"
+            className="h-6 w-auto self-start"
+          />
+        </SidebarHeader>
+        <SidebarContent>
+          <SidebarMenu>
+            <SidebarMenuItem>
+              <SidebarMenuButton render={<a href="/" />} isActive>
+                <HouseIcon />
+                <span>Tổng quan</span>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+          </SidebarMenu>
+        </SidebarContent>
+      </Sidebar>
+      <SidebarInset>
+        <header>
+          <SidebarTrigger />
+        </header>
+        {children}
+      </SidebarInset>
+    </SidebarProvider>
+  )
+}`
 
 const COMPOSITION = `SidebarProvider (defaultOpen, open)
 ├── Sidebar (variant, collapsible, surface)   ← thẻ nav; mobile là Drawer trái

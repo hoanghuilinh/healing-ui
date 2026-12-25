@@ -38,7 +38,11 @@ const PROPS_ADD = [
 ] as const
 
 const CODE = `import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
-import { AvatarGroup, AvatarGroupAdd, AvatarGroupCount } from "@/components/ui/avatar-group"
+import {
+  AvatarGroup,
+  AvatarGroupAdd,
+  AvatarGroupCount,
+} from "@/components/ui/avatar-group"
 
 <AvatarGroup size="md" aria-label="Thành viên dự án">
   <Avatar>
@@ -49,7 +53,7 @@ import { AvatarGroup, AvatarGroupAdd, AvatarGroupCount } from "@/components/ui/a
     <AvatarFallback>BT</AvatarFallback>
   </Avatar>
   <AvatarGroupCount label="và 5 người khác">+5</AvatarGroupCount>
-  <AvatarGroupAdd onClick={invite} />
+  <AvatarGroupAdd onClick={() => console.log("Mời thành viên")} />
 </AvatarGroup>`
 
 const COMPOSITION = `AvatarGroup (div role="group"; size, variant, stroke)

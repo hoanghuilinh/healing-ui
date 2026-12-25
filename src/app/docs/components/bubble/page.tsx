@@ -41,7 +41,13 @@ const PICKER_PROPS = [
   ["BubbleReactionPickerItem: selected", "mình đã thả: nền bg-brand-primary; aria-pressed", "false"],
 ] as const
 
-const CODE = `import { Bubble, BubbleGroup, BubbleReaction, BubbleReactions } from "@/components/ui/bubble"
+const CODE = `import { ThumbsUpIcon } from "@healing-icons/react"
+import {
+  Bubble,
+  BubbleGroup,
+  BubbleReaction,
+  BubbleReactions,
+} from "@/components/ui/bubble"
 
 <BubbleGroup>
   <Bubble>Chào Linh</Bubble>
@@ -51,7 +57,9 @@ const CODE = `import { Bubble, BubbleGroup, BubbleReaction, BubbleReactions } fr
   <Bubble
     reactions={
       <BubbleReactions>
-        <BubbleReaction accessibleLabel="Thích" count={2} selected><ThumbsUpIcon /></BubbleReaction>
+        <BubbleReaction accessibleLabel="Thích" count={2} selected>
+          <ThumbsUpIcon />
+        </BubbleReaction>
       </BubbleReactions>
     }
   >
@@ -192,7 +200,9 @@ export default function BubblePage() {
       shadcnMap={BUBBLE_SHADCN_MAP}
       shadcnDiff={
         <>
-          <li>shadcn không có Bubble. Tên theo Figma (đổi từ Message bubble) và các thư viện chat phổ biến.</li>
+          <li>shadcn Bubble là khung chữ có 7 variant; Healing chỉ có hai màu theo người gửi (sent) như Figma, nên tin của một người luôn cùng màu.</li>
+          <li>BubbleGroup lo cả tên, avatar, trạng thái đã xem và góc bo theo vị trí trong chuỗi; shadcn để tên và avatar cho Message.</li>
+          <li>Thêm nút cảm xúc có số đếm (BubbleReaction) và thanh chọn cảm xúc (BubbleReactionPicker).</li>
         </>
       }
       figmaDiff={

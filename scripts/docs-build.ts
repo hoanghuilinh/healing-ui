@@ -1,0 +1,119 @@
+// Sinh phần docs đọc được bằng máy, từ chính các trang docs (scripts/lib/docs). Chạy trong pnpm build, không commit:
+//   public/docs/**/*.md                       bản Markdown của từng trang: thêm .md vào cuối đường dẫn trang
+//   public/llms.txt, public/blocks.md         mục lục cho trợ lý AI; mọi block kèm lệnh cài
+//   src/lib/generated/examples/<slug>.json    mã của từng ví dụ, cho nút "Xem mã" (ComponentDoc)
+// --if-missing: chỉ chạy khi chưa có (pnpm dev sau khi vừa tải kho về). Sửa ví dụ thì chạy lại để thấy mã mới.
+import { existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs"
+import { dirname, join, resolve } from "node:path"
+
+import registry from "../registry.json" with { type: "json" }
+import { INIT_COMMAND } from "../src/lib/install.ts"
+import { docsExamples } from "./lib/docs/examples.ts"
+import { load } from "./lib/docs/load.ts"
+import { absolute, pageMarkdown, type PageMarkdown } from "./lib/docs/markdown.ts"
+
+const ROOT = resolve(import.meta.dirname, "..")
+const EXAMPLES = join(ROOT, "src/lib/generated/examples")
+const PUBLIC = join(ROOT, "public")
+
+if (process.argv.includes("--if-missing") && existsSync(EXAMPLES)) process.exit()
+
+const { SITE_NAME, SITE_URL, SITE_DESCRIPTION, DOCS_NAV, DOCS_PAGES } = load(
+  join(ROOT, "src/lib/site.ts")
+) as typeof import("../src/lib/site.ts")
+const { COMPONENTS } = load(
+  join(ROOT, "src/lib/generated/components.ts")
+) as typeof import("../src/lib/generated/components.ts")
+const { BLOCK_GROUPS, BLOCKS } = load(join(ROOT, "src/lib/blocks.ts")) as typeof import("../src/lib/blocks.ts")
+
+const write = (file: string, text: string) => {
+  mkdirSync(dirname(file), { recursive: true })
+  writeFileSync(file, text)
+}
+
+rmSync(EXAMPLES, { recursive: true, force: true })
+rmSync(join(PUBLIC, "docs"), { recursive: true, force: true })
+
+const codes = new Map<string, Map<string, string>>()
+for (const { slug, id, code } of await docsExamples()) {
+  const page = codes.get(slug) ?? new Map<string, string>()
+  codes.set(slug, page.set(id, code))
+}
+for (const [slug, page] of codes)
+  write(join(EXAMPLES, `${slug}.json`), `${JSON.stringify(Object.fromEntries(page), null, 2)}\n`)
+
+const pages = new Map<string, PageMarkdown>()
+for (const href of DOCS_PAGES) {
+  const page = await pageMarkdown(join(ROOT, "src/app", href, "page.tsx"), href)
+  for (const [id, code] of codes.get(href.replace("/docs/components/", "")) ?? [])
+    if (!page.markdown.includes(code)) throw new Error(`${href}: ví dụ "${id}" không có nút "Xem mã" (ComponentDoc không thấy Section đó)`)
+  pages.set(href, page)
+  write(join(PUBLIC, `${href}.md`), page.markdown)
+}
+
+/** Phần đầu của đoạn chữ, tới dấu ngắt đầu tiên nằm ngoài ngoặc. "3. Color" không phải hết câu. */
+function opening(text: string, marks: string) {
+  let depth = 0
+  for (let i = 0; i < text.length; i++) {
+    if (text[i] === "(") depth++
+    else if (text[i] === ")") depth--
+    else if (depth === 0 && marks.includes(text[i]) && text[i + 1] === " " && !/\d/.test(text[i - 1]))
+      return text.slice(0, i)
+  }
+  return text.replace(/\.$/, "")
+}
+
+/** Một câu nói trang này để làm gì, kèm tên khác để tìm cho ra. Mô tả trong registry có danh sách prop sau dấu hai chấm: bỏ, vì trang đã có. */
+const about = (href: string) => {
+  const slug = href.replace("/docs/components/", "")
+  const described = registry.items.find((item) => item.name === slug)?.description
+  const first = described ? opening(described, ".:;") : opening(pages.get(href)!.summary, ".")
+  const aliases = COMPONENTS.find((c) => c.slug === slug)?.aliases ?? []
+  return `${first}.${aliases.length ? ` Tên khác: ${aliases.join(", ")}.` : ""}`
+}
+const install = (name: string) => `npx shadcn@latest add @healing/${name}`
+
+write(
+  join(PUBLIC, "blocks.md"),
+  `${[
+    "# Blocks",
+    `Trang gốc: ${SITE_URL}/blocks`,
+    `${BLOCKS.length} block ghép sẵn từ component Healing UI. Cài một block là cài luôn các component nó dùng: \`${install("log-in-01")}\`.`,
+    ...BLOCK_GROUPS.flatMap((group) => [
+      `## [${group.title}](${SITE_URL}/blocks/${group.slug})`,
+      group.blocks.map((block) => `- \`@healing/${block.name}\`: ${block.description}`).join("\n"),
+    ]),
+  ].join("\n\n")}\n`
+)
+
+const section = (href: string, id: string) => {
+  const found = pages.get(href)?.sections.get(id)
+  if (!found) throw new Error(`${href}: không có mục "${id}" cho llms.txt`)
+  return found
+}
+write(
+  join(PUBLIC, "llms.txt"),
+  `${[
+    `# ${SITE_NAME}`,
+    `> ${SITE_DESCRIPTION}`,
+    `Component React (Base UI, Tailwind CSS v4), cài mã nguồn vào dự án qua shadcn CLI. Dự án chưa có Healing UI: \`npx ${INIT_COMMAND}\`, chi tiết ở ${absolute("/docs/installation")}. Rồi thêm từng component: \`${install("button")}\`.`,
+    "Mọi trang docs có bản Markdown: thêm `.md` vào cuối đường dẫn. Trang component có mã chép được của từng ví dụ và bảng props; đọc trang đó trước khi dùng component.",
+    // Trước danh sách link chỉ được có chữ và bảng, không có tiêu đề (llmstxt.org).
+    section("/docs/ai-assistants", "habits").replace(/^## (.*)\n/, "**$1**\n"),
+    ...DOCS_NAV.map((group) =>
+      [
+        `## ${group.title}`,
+        group.items
+          .filter((item) => item.href)
+          .map((item) => `- [${item.label}](${absolute(item.href!)}): ${about(item.href!)}`)
+          .join("\n"),
+      ].join("\n\n")
+    ),
+    "## Blocks",
+    `- [Blocks](${SITE_URL}/blocks.md): ${BLOCKS.length} khối giao diện ghép sẵn: ${BLOCK_GROUPS.map((group) => group.title).join(", ")}.`,
+    "## Registry",
+    `- [registry.json](${SITE_URL}/r/registry.json): danh sách mọi item, định dạng của shadcn.\n- Một item: \`${SITE_URL}/r/<tên>.json\`, ví dụ ${SITE_URL}/r/button.json.`,
+  ].join("\n\n")}\n`
+)
+
+console.log(`docs-build: ${pages.size} trang Markdown, mã của ${[...codes.values()].reduce((n, page) => n + page.size, 0)} ví dụ, ${BLOCKS.length} block`)

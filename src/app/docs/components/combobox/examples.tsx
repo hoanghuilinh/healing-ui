@@ -192,7 +192,7 @@ function PeopleField({
   description: string
   className?: string
 }) {
-  const [value, setValue] = React.useState<Person[]>([PEOPLE[0], PEOPLE[1]])
+  const [value, setValue] = React.useState(PEOPLE.slice(0, 2))
   return (
     <Field className={className}>
       <FieldLabel>{label}</FieldLabel>

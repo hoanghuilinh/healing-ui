@@ -169,7 +169,7 @@ function ResourceSchedule({
             )
         )
       : Array.from({ length: 7 }, (_, i) => addDays(weekStart, i))
-  const rangeStart = columns[0].getTime()
+  const rangeStart = columns[0]!.getTime()
   const rangeEnd =
     scale === "hours"
       ? new Date(

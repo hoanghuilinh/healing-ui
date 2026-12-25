@@ -43,3 +43,7 @@
 ## Sửa 23/12/2026
 
 - Vòng focus theo từng `variant` của Figma có trong code từ đầu nhưng không hiện: tên class ghép bằng `${…}` nên Tailwind không sinh CSS. Nay viết đủ tên; luật `classes` của check:rules chặn lỗi này.
+
+## So lại với shadcn (26/12/2026, Claude tự duyệt theo A13)
+
+Từ tháng 10/2026 shadcn không còn component PromptInput: mẫu Prompt Input của AI Elements ghép từ Input group, Attachment, Dropdown menu. Tên PromptInput, PromptInputToolbar, PromptInputSubmit là của AI SDK Elements (sắp ngừng). Healing giữ component có sẵn theo Figma; bảng trong trang docs đã đổi cột shadcn sang tên hiện tại.

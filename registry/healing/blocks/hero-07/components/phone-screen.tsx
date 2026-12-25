@@ -1,5 +1,3 @@
-import * as React from "react"
-
 import { cn } from "@/registry/healing/lib/utils"
 
 import { MockupDashboard } from "./mockup-dashboard"

@@ -47,7 +47,12 @@ const TRIGGER_PROPS = [
 
 const CONTENT_PROPS = [["children", "câu trả lời: chữ, Link, Button, danh sách", "không có"]] as const
 
-const CODE = `import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
+const CODE = `import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion"
 
 <Accordion type="card" size="md" defaultValue={["ship"]}>
   <AccordionItem value="ship">

@@ -70,14 +70,27 @@ const ERROR_PROPS = [
   ["aside", "ReactNode: phần canh phải cùng hàng, như FieldDescription; bộ đếm ký tự vẫn hiện (màu lỗi) khi dòng lỗi thay gợi ý", "không có"],
 ] as const
 
-const CODE = `import { Field, FieldDescription, FieldError, FieldLabel } from "@/components/ui/field"
+const CODE = `import {
+  Field,
+  FieldDescription,
+  FieldError,
+  FieldLabel,
+} from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 
-<Field invalid={!!error}>
+// Để trống hay gõ sai kiểu email thì báo lỗi khi rời ô, thay chỗ dòng gợi ý.
+<Field validationMode="onBlur">
   <FieldLabel required>Email</FieldLabel>
   <Input type="email" required />
   <FieldDescription>Dùng để đăng nhập.</FieldDescription>
-  <FieldError>{error}</FieldError>
+  <FieldError />
+</Field>
+
+// Lỗi từ máy chủ: tự truyền invalid và nội dung lỗi
+<Field invalid>
+  <FieldLabel required>Email</FieldLabel>
+  <Input type="email" required defaultValue="lan@company.com" />
+  <FieldError>Email này đã có tài khoản.</FieldError>
 </Field>`
 
 const COMPARE: readonly ComparisonItem[] = [

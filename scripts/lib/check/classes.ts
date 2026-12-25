@@ -1,15 +1,17 @@
 // Class viết ra phải sinh CSS. Tailwind bỏ qua trong im lặng tên nó không biết nên không ai thấy lỗi, chỉ thấy thiếu nét
 // (23/12/2026: ô Prompt input không có viền focus, nền trình phát video trong suốt, tay nắm chọn màu mất viền trắng).
-// Năm loại lỗi:
+// Sáu loại lỗi:
 //   1. Tên không có: bg-white (theme đã bỏ màu có sẵn của Tailwind), bg-primary_alt, text-2xl.
 //   2. Tên ghép chuỗi: `${FOCUS}:shadow-sm`. Tailwind đọc chữ trong tệp, không chạy code: viết đủ tên.
 //   3. Biến không khai báo: border-(--color-khong-co), var(--khong-co).
 //   4. outline-2 thiếu outline-solid cùng tiền tố: outline-none ở cùng phần tử giữ kiểu nét "none" nên không vẽ gì.
 //   5. Đường kẻ vẽ bằng bóng trong (shadow-[inset_0_-1px_0_…]) thiếu viền cho tương phản cao: Windows bỏ mọi bóng.
+//   6. Class của component ra CSS khác nhau ở website và ở dự án cài về: website đã nạp thêm gì đó (biến thể, theme)
+//      mà token không có, nên người cài nhận giao diện khác (26/12/2026: dark:, data-open: và bo góc).
 import { readFileSync } from "node:fs"
-import { createRequire } from "node:module"
 import { join, relative } from "node:path"
 import ts from "typescript"
+import { differing, loadDesign, loadInstalled } from "../class-css.ts"
 import { type Check, walk } from "./common.ts"
 
 const DIRS = ["registry/healing", "src"]
@@ -22,15 +24,6 @@ const HAIRLINE = /^(?!rtl:).*shadow-\[inset_-?[\d.]+(px)?_-?[\d.]+(px)?_0_var\(-
 /** Biến do Base UI đặt lúc chạy. */
 const BASE_UI_VAR =
   /^--(accordion-panel|collapsible-panel|popup|positioner)-(width|height)$|^--(anchor|available)-(width|height)$|^--transform-origin$|^--drawer-(swipe|keyboard)-[\w-]+$|^--(scroll-area|toast|tabs|active-tab|slider|nested)[\w-]*$/
-
-type DesignSystem = { candidatesToCss: (classes: string[]) => (string | null)[] }
-
-async function loadDesignSystem(root: string): Promise<DesignSystem> {
-  // @tailwindcss/node là gói đi kèm @tailwindcss/postcss, cũng là cách prettier-plugin-tailwindcss đọc theme.
-  const postcss = createRequire(createRequire(join(root, "package.json")).resolve("@tailwindcss/postcss"))
-  const tailwind = await import(postcss.resolve("@tailwindcss/node"))
-  return tailwind.__unstable__loadDesignSystem(readFileSync(join(root, THEME), "utf8"), { base: join(root, "src/app") })
-}
 
 /** Chữ này chỉ là giá trị (so sánh, khoá tra bảng, biến thể mặc định), không phải class. */
 function isValue(node: ts.Node): boolean {
@@ -68,12 +61,15 @@ function inClassName(node: ts.Node): boolean {
 export const check: Check = {
   name: "classes",
   async run(root, report) {
-    const design = await loadDesignSystem(root)
+    const design = await loadDesign(root, readFileSync(join(root, THEME), "utf8"), join(root, "src/app"))
     const cache = new Map<string, boolean>()
     const valid = (name: string) => {
       if (!cache.has(name)) cache.set(name, MARKER.test(name) || design.candidatesToCss([name])[0] !== null)
       return cache.get(name)!
     }
+
+    /** Class của component và nơi dùng đầu tiên. */
+    const used = new Map<string, string>()
 
     const files: string[] = []
     for (const dir of DIRS) walk(join(root, dir), files)
@@ -96,6 +92,7 @@ export const check: Check = {
         // Hằng số ngoài className: coi là class khi ít nhất nửa số chữ là class thật và có một class dạng a-b, a:b.
         if (!sure && (wrong.length > names.length / 2 || !names.some((n) => /[-:]/.test(n) && valid(n)))) return
         for (const n of wrong) report(`${at(node)}  [classes]  class không sinh CSS: ${n}`)
+        if (file.includes("registry/healing/")) for (const n of names) if (!used.has(n)) used.set(n, at(node))
         const line = names.find((n) => HAIRLINE.test(n))
         if (line && !names.some((n) => /forced-(colors:.*border|edge|highlight)/.test(n)))
           report(`${at(node)}  [classes]  thêm forced-colors:border-… cạnh ${line}, thiếu thì đường kẻ mất trong tương phản cao`)
@@ -131,5 +128,8 @@ export const check: Check = {
           if (!vars.has(m[1]) && !BASE_UI_VAR.test(m[1])) report(`${relative(root, file)}:${i + 1}  [classes]  biến không khai báo: ${m[1]}`)
       })
     }
+
+    for (const n of differing([...used.keys()], design, await loadInstalled(root)))
+      report(`${used.get(n)}  [classes]  ${n} ra CSS khác ở dự án cài về: ${THEME} có phần mà token không có, chuyển vào scripts/tokens-build.ts`)
   },
 }

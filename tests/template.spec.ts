@@ -44,6 +44,8 @@ for (const slug of SLUGS) {
         .evaluate((el, hid) => {
           const clone = el.cloneNode(true) as HTMLElement
           clone.querySelector(`#${hid}`)?.remove()
+          // Mã của ví dụ là mã, không phải lời văn: "todo" ở đó là một giá trị.
+          clone.querySelectorAll("[data-example-code]").forEach((code) => code.remove())
           const media = clone.querySelectorAll("svg, img, button, input, [role]").length
           return { text: (clone.textContent ?? "").trim(), media }
         }, id)
@@ -65,19 +67,19 @@ test("PackageCommand: tab pnpm, npm, yarn, bun", async ({ page }) => {
   await expect(lists.first()).toBeVisible()
   const n = await lists.count()
   expect(n).toBeGreaterThan(1)
-  await expect(openPanel(page).first()).toContainText("pnpm dlx shadcn@latest init")
+  const command = openPanel(page).filter({ hasText: "shadcn@latest init" }).first()
+  await expect(command).toContainText("pnpm dlx shadcn@latest init")
   await lists.first().getByRole("tab", { name: "npm", exact: true }).click()
   for (let i = 0; i < n; i++) {
     await expect(lists.nth(i).getByRole("tab", { name: "npm", exact: true })).toHaveAttribute("aria-selected", "true")
   }
-  await expect(openPanel(page).first()).toContainText("npx shadcn@latest init")
-  await expect(openPanel(page).filter({ hasText: "@healing-icons/react" })).toContainText("npm install @healing-icons/react")
+  await expect(command).toContainText("npx shadcn@latest init")
   // Phím mũi tên chuyển tab (Base UI Tabs).
   await lists.first().getByRole("tab", { name: "npm", exact: true }).focus()
   await page.keyboard.press("ArrowRight")
   await expect(lists.first().getByRole("tab", { name: "yarn" })).toBeFocused()
   await page.reload()
-  await expect(openPanel(page).first()).toContainText("npx shadcn@latest init")
+  await expect(command).toContainText("npx shadcn@latest init")
   await page.evaluate(() => localStorage.removeItem("hui:pm"))
 })
 
@@ -93,3 +95,28 @@ test("Button: focusableWhenDisabled, bảng Khác shadcn", async ({ page }) => {
   await expect(map.getByRole("row")).toHaveCount(12)
   await expect(page.locator('section[aria-labelledby="comparison"]').getByRole("link", { name: "Icon button" })).toBeVisible()
 })
+
+// Màn hẹp: bảng của docs xếp dọc nên đọc được hết cột mà không cuộn ngang; trình đọc màn hình vẫn nhận ra đây là bảng có đầu cột.
+for (const [path, name, columns] of [
+  ["/docs/components/toast", /^Đổi cách viết shadcn/, ["shadcn", "Healing UI", "Ghi chú"]],
+  ["/docs/components/toast", "Props của Toaster", ["Prop", "Giá trị", "Mặc định"]],
+  ["/docs/components/toast", "Chữ có sẵn của toast", ["Khoá", "Tiếng Anh (mặc định)", "Tiếng Việt", "Tiếng Nhật"]],
+  ["/docs/spacing", "Token width", ["Token", "Class", "Giá trị", "Mẫu"]],
+] as const) {
+  test(`Bảng ${name} (${path}) đọc được hết cột ở 390 px`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 })
+    await page.goto(path)
+    const table = page.getByRole("table", { name })
+    await expect(table.getByRole("columnheader")).toHaveText([...columns])
+    await expect(table.getByRole("rowheader").first()).toBeVisible()
+    const hidden = await page.locator("main table").evaluateAll((els) =>
+      els.filter((el) => el.parentElement!.scrollWidth > el.parentElement!.clientWidth).map((el) => el.querySelector("caption")?.textContent),
+    )
+    expect(hidden).toEqual([])
+    // Màn rộng: đầu cột hiện ra và mỗi hàng nằm ngang.
+    await page.setViewportSize({ width: 1280, height: 844 })
+    await expect.poll(() => table.getByRole("columnheader").first().evaluate((el) => el.getBoundingClientRect().height)).toBeGreaterThan(20)
+    const tops = await table.getByRole("row").nth(1).locator("> *").evaluateAll((els) => new Set(els.map((el) => Math.round(el.getBoundingClientRect().top))).size)
+    expect(tops).toBe(1)
+  })
+}

@@ -109,7 +109,7 @@ export function ProductsTable() {
     flushSync(() => change((all) => insertAt(all, index, added), what))
     // Bấm từ menu thì mục menu còn lấy lại focus một lần khi xử lý xong: mở ô sau lúc đó.
     queueMicrotask(() =>
-      gridRef.current?.tBodies[0].rows[index].querySelector("button")?.click()
+      gridRef.current?.tBodies[0]?.rows[index]?.querySelector("button")?.click()
     )
   }
 

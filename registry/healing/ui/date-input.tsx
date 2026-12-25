@@ -91,14 +91,20 @@ function parseDateText(s: string, locale = "en-US"): Date | null {
   const found = s.trim().split(/\D+/)
   if (found.length !== 3) return null
   const order: DatePart[] =
-    found[0].length === 4 ? ["year", "month", "day"] : datePattern(locale).order
+    found[0]!.length === 4
+      ? ["year", "month", "day"]
+      : datePattern(locale).order
   const part = Object.fromEntries(order.map((p, i) => [p, found[i]])) as Record<
     DatePart,
     string
   >
   if (part.year.length !== 4 || part.month.length > 2 || part.day.length > 2)
     return null
-  const [year, month, day] = [part.year, part.month, part.day].map(Number)
+  const [year, month, day] = [part.year, part.month, part.day].map(Number) as [
+    number,
+    number,
+    number,
+  ]
   const d = new Date(year, month - 1, day)
   return d.getFullYear() === year &&
     d.getMonth() === month - 1 &&
@@ -341,7 +347,7 @@ function DateInput(props: DateInputProps) {
     formatTime("09:30", timeFormat, labels, locale)
   )
   /** Câu lỗi của ô đầu và ô cuối. done: đã rời khung (hoặc Enter), nửa còn thiếu của một cặp phải có đủ thành lỗi. */
-  const problems = (a: Entry, b: Entry, done: boolean) => {
+  const problems = (a: Entry, b: Entry, done: boolean): [string, string] => {
     const pair = showTime || (range && required)
     const lone = pair && done && !a.wrong && !b.wrong
     const backwards = range && a.value && b.value && b.value < a.value
@@ -358,7 +364,7 @@ function DateInput(props: DateInputProps) {
   }
   const [done, setDone] = React.useState(false)
   const [firstProblem, lastProblem] = problems(first, last, done)
-  const report = ([a, b]: string[]) => {
+  const report = ([a, b]: [string, string]) => {
     firstRef.current?.setCustomValidity(a)
     ownerRef.current?.setCustomValidity(a || b)
     // Field.Root của Base UI (không có ô ẩn) chỉ xét ô cuối của khung, nên ô cuối mang cả lỗi của ô đầu.

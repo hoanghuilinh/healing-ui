@@ -58,18 +58,33 @@ const PART_PROPS = [
   ["MenuSub, MenuSubTrigger, MenuSubContent", "menu con: dòng mở có chevron phải, menu con mở bên phải", "không có"],
 ] as const
 
-const CODE = `import { Button } from "@/components/ui/button"
+const CODE = `import { CopyIcon, PencilIcon, TrashIcon } from "@healing-icons/react"
+import { Button } from "@/components/ui/button"
 import {
-  Menu, MenuContent, MenuItem, MenuSeparator, MenuShortcut, MenuTrigger,
+  Menu,
+  MenuContent,
+  MenuItem,
+  MenuSeparator,
+  MenuShortcut,
+  MenuTrigger,
 } from "@/components/ui/menu"
 
 <Menu>
   <MenuTrigger render={<Button hierarchy="secondary" />}>Tuỳ chọn</MenuTrigger>
   <MenuContent>
-    <MenuItem><PencilIcon />Đổi tên</MenuItem>
-    <MenuItem><CopyIcon />Nhân bản<MenuShortcut>⌘D</MenuShortcut></MenuItem>
+    <MenuItem>
+      <PencilIcon />
+      Đổi tên
+    </MenuItem>
+    <MenuItem>
+      <CopyIcon />
+      Nhân bản<MenuShortcut>⌘D</MenuShortcut>
+    </MenuItem>
     <MenuSeparator />
-    <MenuItem tone="danger"><TrashIcon />Xoá</MenuItem>
+    <MenuItem tone="danger">
+      <TrashIcon />
+      Xoá
+    </MenuItem>
   </MenuContent>
 </Menu>`
 

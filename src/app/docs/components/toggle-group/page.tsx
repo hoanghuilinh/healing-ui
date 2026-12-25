@@ -39,12 +39,29 @@ const ITEM_PROPS = [
   ["disabled", "boolean: khoá một nút", "false"],
 ] as const
 
-const CODE = `import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
+const CODE = `import {
+  TextAlignCenterIcon,
+  TextAlignLeftIcon,
+  TextAlignRightIcon,
+} from "@healing-icons/react"
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 
 <ToggleGroup aria-label="Căn lề" defaultValue={["left"]}>
-  <ToggleGroupItem value="left" icon={<TextAlignLeftIcon />} accessibleLabel="Căn trái" />
-  <ToggleGroupItem value="center" icon={<TextAlignCenterIcon />} accessibleLabel="Căn giữa" />
-  <ToggleGroupItem value="right" icon={<TextAlignRightIcon />} accessibleLabel="Căn phải" />
+  <ToggleGroupItem
+    value="left"
+    icon={<TextAlignLeftIcon />}
+    accessibleLabel="Căn trái"
+  />
+  <ToggleGroupItem
+    value="center"
+    icon={<TextAlignCenterIcon />}
+    accessibleLabel="Căn giữa"
+  />
+  <ToggleGroupItem
+    value="right"
+    icon={<TextAlignRightIcon />}
+    accessibleLabel="Căn phải"
+  />
 </ToggleGroup>`
 
 const COMPOSITION = `ToggleGroup (size, multiple, value)

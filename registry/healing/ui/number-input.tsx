@@ -1,6 +1,5 @@
 "use client"
 
-import * as React from "react"
 import { NumberField as NumberFieldPrimitive } from "@base-ui/react/number-field"
 import { ChevronDownIcon, ChevronUpIcon, MinusIcon, PlusIcon } from "@healing-icons/react"
 

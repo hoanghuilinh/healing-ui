@@ -25,15 +25,23 @@ const PROPS = [
   ["ref", "ô gõ, để form đưa focus về khi báo lỗi", ""],
 ] as const
 
-const CODE = `import { TimePicker } from "@/components/ui/time-picker"
+const CODE = `"use client"
 
-const [time, setTime] = React.useState<string | null>("09:30")
+import * as React from "react"
+import { Field, FieldError, FieldLabel } from "@/components/ui/field"
+import { TimePicker } from "@/components/ui/time-picker"
 
-<Field validationMode="onBlur">
-  <FieldLabel>Giờ hẹn</FieldLabel>
-  <TimePicker name="time" value={time} onValueChange={setTime} />
-  <FieldError />
-</Field>`
+export function AppointmentTime() {
+  const [time, setTime] = React.useState<string | null>("09:30")
+
+  return (
+    <Field validationMode="onBlur">
+      <FieldLabel>Giờ hẹn</FieldLabel>
+      <TimePicker name="time" value={time} onValueChange={setTime} />
+      <FieldError />
+    </Field>
+  )
+}`
 
 const COMPOSITION = `TimePicker (value "HH:mm", format, size)
 ├── InputGroup: icon · ô gõ "09:30 AM" · icon lỗi · mũi tên   ← ô là combobox mở menu

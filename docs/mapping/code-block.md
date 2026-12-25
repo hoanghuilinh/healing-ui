@@ -1,6 +1,6 @@
 # Code block: ánh xạ Figma, shadcn và code
 
-Đọc [Code block 1234:243](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1234-243) (`type` horizontal · vertical-with-tabs · vertical; showMaskContent, showActions, showHeaderCopyButton; tên cũ Code snippet), shadcn AI Elements Code Block ngày 17/12/2026. Claude tự duyệt theo A13.
+Đọc [Code block 1234:243](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1234-243) (`type` horizontal · vertical-with-tabs · vertical; showMaskContent, showActions, showHeaderCopyButton; tên cũ Code snippet), shadcn Code Block ngày 17/12/2026. Claude tự duyệt theo A13.
 
 ## Đo từ Figma
 
@@ -41,3 +41,10 @@ Tab của `CodeBlockTabs` nằm trong hàng cuộn nên vòng focus vẽ phía t
 ## Dòng dài chạy dưới nút (25/12/2026, Claude tự duyệt theo A13)
 
 - Nút chép và `actions` nổi ở góc phải có nền cùng màu thẻ, mép trái mờ dần: dòng đầu dài không còn đè lên nút. Cuối dòng đầu chừa chỗ bằng bề rộng các nút, cuộn hết sang phải vẫn đọc đủ.
+
+## So lại với shadcn (26/12/2026, Claude tự duyệt theo A13)
+
+Nguồn: `apps/v4/registry/bases/base/ui` của shadcn (không đổi từ 25/11/2026). shadcn đưa Code Block thành component riêng từ tháng 10/2026 (trước đó là một phần của AI Elements).
+
+- Giữ prop `code` thay cho ghép phần con: nút chép, số dòng, tô màu, Xem thêm có sẵn, nơi dùng chỉ truyền chữ.
+- Còn thiếu so với shadcn: đầu khung ghi tên tệp, dòng thêm và bớt (diff), dòng tô nổi, số dòng bắt đầu khác 1.

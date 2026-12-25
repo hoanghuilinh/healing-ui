@@ -72,13 +72,23 @@ const PROPS = [
   ["ref", "ô gõ ngày (range: ô đầu), để form đưa focus về khi báo lỗi", ""],
 ] as const
 
-const CODE = `import { DateInput } from "@/components/ui/date-input"
+const CODE = `"use client"
 
-<Field validationMode="onBlur">
-  <FieldLabel>Date of birth</FieldLabel>
-  <DateInput name="birthday" value={date} onValueChange={setDate} />
-  <FieldError />
-</Field>`
+import * as React from "react"
+import { DateInput } from "@/components/ui/date-input"
+import { Field, FieldError, FieldLabel } from "@/components/ui/field"
+
+export function Birthday() {
+  const [date, setDate] = React.useState<Date | undefined>()
+
+  return (
+    <Field validationMode="onBlur">
+      <FieldLabel>Date of birth</FieldLabel>
+      <DateInput name="birthday" value={date} onValueChange={setDate} />
+      <FieldError />
+    </Field>
+  )
+}`
 
 const COMPOSITION = `DateInput (mode, showTime, size)
 └── InputGroup

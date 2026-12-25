@@ -102,7 +102,7 @@ FIGMA_FEEDBACK.md
 ```bash
 pnpm dev               # docs site
 pnpm lint
-pnpm typecheck         # next typegen && tsc --noEmit
+pnpm typecheck         # cả repo, rồi mã trong registry với cấu hình chặt của registry/tsconfig.json (Vite, create-t3-app, React Router)
 pnpm build
 pnpm tokens:build      # tokens/*.json -> registry/healing/tokens/tokens.css
 pnpm tokens:import     # file xuất từ Figma (scripts/figma/README.md) -> tokens/*.json
@@ -115,7 +115,10 @@ pnpm figma:scan        # in đoạn quét Figma (description, Code syntax, link,
 pnpm figma:links       # kiểm link docs, block trong Figma (bản chụp docs/figma-doc-links.json), cả mục sau dấu #: link hỏng thì CI dừng, link cũ còn redirect thì cảnh báo
 pnpm mapping:build     # bảng mapping -> src/lib/generated/components.ts (sidebar, trang Components, search); CI dừng nếu lệch, nếu component có set Figma mà chưa có từ khoá (mục 16), từ khoá trùng tên, tên khác của component khác, hoặc lệch dòng "Từ khoá:" trong Figma (bản chụp docs/figma-keywords.json; lệch chờ đợt CS ghi ở pending thì chỉ cảnh báo)
 pnpm registry:build    # shadcn build -> public/r/*.json (pnpm build chạy sẵn); check:rules dừng nếu registry.json thiếu file
-pnpm registry:smoke    # sau build: cài mọi component @healing vào dự án Next trống rồi build (CI chạy)
+pnpm registry:validate # registry.json đúng định dạng của shadcn (CI chạy)
+pnpm registry:smoke    # sau build: tạo dự án Next trống, cài theo đúng trang Installation (init base.json, rồi mọi component), so CSS với token, build (CI chạy)
+pnpm docs:build        # trang docs -> bản Markdown, llms.txt, blocks.md và mã của từng ví dụ; pnpm dev và pnpm build tự chạy, không commit kết quả
+pnpm docs:samples      # biên dịch mọi đoạn code mẫu trong docs với component trong registry (CI chạy); --write định dạng lại
 pnpm review:figma|shots|build <tên> # trang duyệt Figma và code (scripts/review/README.md)
 pnpm check:rules:selftest # bài thử check:rules: cài tạm lỗi cho từng module trong scripts/lib/check/, phải báo đúng; bỏ lời gọi module nào thì chốt chặn phải báo (CI chạy)
 pnpm git:resolve-handoff <file> | git:resolve-union <file> # gộp xung đột tài liệu khi rebase chuỗi PR; tự dừng nếu số đầu mục giảm

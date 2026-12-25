@@ -34,8 +34,16 @@ const CODE = `import { ChoiceCard } from "@/components/ui/choice-card"
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 
 <RadioGroup size="md" defaultValue="pro" aria-label="Gói dịch vụ">
-  <ChoiceCard control={<RadioGroupItem value="basic" />} title="Cơ bản" description="Cho cá nhân." />
-  <ChoiceCard control={<RadioGroupItem value="pro" />} title="Chuyên nghiệp" description="Cho nhóm nhỏ." />
+  <ChoiceCard
+    control={<RadioGroupItem value="basic" />}
+    title="Cơ bản"
+    description="Cho cá nhân."
+  />
+  <ChoiceCard
+    control={<RadioGroupItem value="pro" />}
+    title="Chuyên nghiệp"
+    description="Cho nhóm nhỏ."
+  />
 </RadioGroup>`
 
 const COMPOSITION = `RadioGroup | CheckboxGroup | (div)

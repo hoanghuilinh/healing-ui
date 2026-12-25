@@ -23,7 +23,10 @@ const PROPS = [
 
 const CODE = `import { ScrollArea } from "@/components/ui/scroll-area"
 
-<ScrollArea className="h-72 w-48 rounded-md border border-secondary" aria-label="Các phiên bản">
+<ScrollArea
+  className="h-72 w-48 rounded-md border border-secondary"
+  aria-label="Các phiên bản"
+>
   <div className="p-xl">…</div>
 </ScrollArea>`
 

@@ -48,7 +48,7 @@ import { RichTextEditor } from "@/components/ui/rich-text-editor"
   <RichTextEditor
     name="description"
     placeholder="Write something…"
-    onValueChange={(html) => save(html)}
+    onValueChange={(html) => console.log(html)}
   />
   <FieldDescription>Supports headings, lists and links.</FieldDescription>
 </Field>`

@@ -24,12 +24,28 @@ const VALUE_PROPS = [
 ] as const
 const INPUT_PROPS = [["...props", "như thẻ input; placeholder mặc định Empty", ""]] as const
 
-const CODE = `import { PropertyField, PropertyFieldValue } from "@/components/ui/property-field"
+const CODE = `import { CircleCheckIcon } from "@healing-icons/react"
+import { Badge } from "@/components/ui/badge"
+import { Menu, MenuContent, MenuItem, MenuTrigger } from "@/components/ui/menu"
+import {
+  PropertyField,
+  PropertyFieldValue,
+} from "@/components/ui/property-field"
 
 <PropertyField label="Status" icon={<CircleCheckIcon />}>
   <Menu>
-    <MenuTrigger render={<PropertyFieldValue><Badge dot>In progress</Badge></PropertyFieldValue>} />
-    <MenuContent>…</MenuContent>
+    <MenuTrigger
+      render={
+        <PropertyFieldValue>
+          <Badge dot>In progress</Badge>
+        </PropertyFieldValue>
+      }
+    />
+    <MenuContent>
+      <MenuItem>To do</MenuItem>
+      <MenuItem>In progress</MenuItem>
+      <MenuItem>Done</MenuItem>
+    </MenuContent>
   </Menu>
 </PropertyField>`
 

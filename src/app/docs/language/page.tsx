@@ -5,6 +5,7 @@ import { CodeBlock, PropsTable, Section } from "@/components/DocSection"
 import { LabelsExplorer } from "@/components/LabelsExplorer"
 import { LanguageDemo } from "@/components/LanguageDemo"
 import { PackageCommand } from "@/components/PackageCommand"
+import { PageActions } from "@/components/PageActions"
 import { LabelsProvider } from "@/registry/healing/lib/labels"
 import { LABELS_VI } from "@/registry/healing/lib/labels-vi"
 import { FileUploadDropzone } from "@/registry/healing/ui/file-upload"
@@ -16,7 +17,11 @@ const LAYOUT = `// app/layout.tsx
 import { LabelsProvider } from "@/lib/labels"
 import { LABELS_VI } from "@/lib/labels-vi"
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode
+}) {
   return (
     <html lang="vi">
       <body>
@@ -28,24 +33,38 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   )
 }`
 
-const FEW = `// Khoá ngoài là tên component, khoá trong là tên chữ (bảng ở cuối trang).
+const FEW = `import { FileUploadDropzone } from "@/components/ui/file-upload"
+import { LabelsProvider } from "@/lib/labels"
+
+// Khoá ngoài là tên component, khoá trong là tên chữ (bảng ở cuối trang).
 <LabelsProvider labels={{ "file-upload": { action: "Chọn hợp đồng" } }}>
-  <ContractForm />
+  <FileUploadDropzone />
 </LabelsProvider>`
 
-const LOCALE = `// Chữ giữ tiếng Anh, số và ngày viết kiểu Việt Nam: 1.234.567,5 và 23/12/2026
-<LabelsProvider locale="vi-VN">{children}</LabelsProvider>`
+const LOCALE = `import { LabelsProvider } from "@/lib/labels"
+
+// Chữ giữ tiếng Anh, số và ngày viết kiểu Việt Nam: 1.234.567,5 và 23/12/2026
+export function VietnameseNumbers({ children }: { children: React.ReactNode }) {
+  return <LabelsProvider locale="vi-VN">{children}</LabelsProvider>
+}`
 
 const ROUTES = `// app/[lang]/layout.tsx
+import { LabelsProvider } from "@/lib/labels"
+import { LABELS_JA } from "@/lib/labels-ja"
+import { LABELS_VI } from "@/lib/labels-vi"
+
 const LANGUAGES = {
   en: { locale: "en-US", labels: undefined },
   vi: { locale: "vi-VN", labels: LABELS_VI },
   ja: { locale: "ja-JP", labels: LABELS_JA },
 }
 
-export default async function Layout({ params, children }: LayoutProps<"/[lang]">) {
+type Props = { params: Promise<{ lang: string }>; children: React.ReactNode }
+
+export default async function Layout({ params, children }: Props) {
   const { lang } = await params
-  const { locale, labels } = LANGUAGES[lang as keyof typeof LANGUAGES] ?? LANGUAGES.en
+  const { locale, labels } =
+    LANGUAGES[lang as keyof typeof LANGUAGES] ?? LANGUAGES.en
   return (
     <html lang={lang}>
       <body>
@@ -81,7 +100,13 @@ const LABELS = {
   items: (count: number) => (count === 1 ? "1 item" : \`\${count} items\`),
 }
 
-export function CartSummary({ count, total }: { count: number; total: number }) {
+export function CartSummary({
+  count,
+  total,
+}: {
+  count: number
+  total: number
+}) {
   const labels = useLabels("cart-summary", LABELS)
   const locale = useLocale()
   return (
@@ -96,7 +121,15 @@ export function CartSummary({ count, total }: { count: number; total: number }) 
 const SERVER_CHART = `import { BarList } from "@/components/ui/bar-list"
 import { CHART_LABELS_VI } from "@/components/ui/chart-labels"
 
-<BarList locale="vi-VN" labels={CHART_LABELS_VI} data={data} />`
+<BarList
+  label="Nguồn truy cập"
+  locale="vi-VN"
+  labels={CHART_LABELS_VI}
+  data={[
+    { name: "Tìm kiếm", value: 12400 },
+    { name: "Trực tiếp", value: 8100 },
+  ]}
+/>`
 
 const ORDER = [
   ["1. Prop của component", 'action="Chọn ảnh", label="…", labels={{ … }}: thắng mọi nơi khác, chỉ cho một chỗ dùng.'],
@@ -125,6 +158,7 @@ export default function LanguagePage() {
         <p className="text-md text-tertiary">
           Chữ có sẵn trong component (tên nút chỉ có icon, câu cho trình đọc màn hình, trạng thái trống, thông báo lỗi) mặc định là tiếng Anh. Đổi cả ứng dụng sang tiếng Việt, tiếng Nhật hoặc ngôn ngữ khác ở một nơi, kèm cách viết số, ngày, giờ.
         </p>
+        <PageActions />
       </header>
 
       <Section

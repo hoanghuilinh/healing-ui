@@ -172,10 +172,12 @@ function createGridFocus(table: HTMLTableElement) {
     const vertical = (step: 1 | -1, count: number) => {
       let found: HTMLElement | undefined
       let left = count
-      for (let at = line.rowIndex + step; all[at] && left > 0; at += step) {
+      for (let at = line.rowIndex + step; left > 0; at += step) {
+        const row = all[at]
         // Nhảy trang thì ở lại trong thân bảng, không lên hàng tiêu đề.
-        if (count > 1 && all[at].parentElement !== line.parentElement) break
-        const stops = stopsIn(cellAt(all[at], column))
+        if (!row || (count > 1 && row.parentElement !== line.parentElement))
+          break
+        const stops = stopsIn(cellAt(row, column))
         if (stops.length === 0) continue
         found = stops[Math.min(index, stops.length - 1)]
         left -= 1

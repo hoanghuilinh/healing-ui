@@ -84,11 +84,16 @@ const PROPS = [
   ],
 ] as const
 
-const CODE = `import { Calendar } from "@/components/ui/calendar"
+const CODE = `"use client"
 
-const [date, setDate] = React.useState<Date | undefined>()
+import * as React from "react"
+import { Calendar } from "@/components/ui/calendar"
 
-<Calendar selected={date} onSelect={setDate} />`
+export function DueDate() {
+  const [date, setDate] = React.useState<Date | undefined>()
+
+  return <Calendar selected={date} onSelect={setDate} />
+}`
 
 const COMPOSITION = `Calendar (mode, size, numberOfMonths)
 └── mỗi tháng

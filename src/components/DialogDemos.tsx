@@ -34,6 +34,7 @@ const STEPS = [
 export function DialogStepsDemo() {
   const [step, setStep] = React.useState(0)
   const last = step === STEPS.length - 1
+  const [title, question] = STEPS[step]!
   return (
     <Dialog onOpenChange={(open) => open && setStep(0)}>
       <DialogTrigger render={<Button hierarchy="secondary" size="sm" />}>Mời thành viên</DialogTrigger>
@@ -48,8 +49,8 @@ export function DialogStepsDemo() {
           onBack={step > 0 ? () => setStep(step - 1) : undefined}
           backLabel="Bước trước"
         >
-          <DialogTitle>{STEPS[step][0]}</DialogTitle>
-          <DialogDescription>{STEPS[step][1]}</DialogDescription>
+          <DialogTitle>{title}</DialogTitle>
+          <DialogDescription>{question}</DialogDescription>
         </DialogHeader>
         <DialogBody className="text-secondary">Nội dung bước {step + 1}.</DialogBody>
         <DialogFooter>
@@ -77,6 +78,7 @@ const PROJECT_STEPS = [
 export function DialogAsideDemo() {
   const [step, setStep] = React.useState(0)
   const last = step === PROJECT_STEPS.length - 1
+  const [title, about] = PROJECT_STEPS[step]!
   return (
     <div className="flex flex-wrap gap-lg">
       <Dialog onOpenChange={(open) => open && setStep(0)}>
@@ -91,16 +93,16 @@ export function DialogAsideDemo() {
                 Bước {step + 1} trên {PROJECT_STEPS.length}
               </p>
               <Steps layout="vertical" current={step} aria-label="Các bước tạo dự án" className="@max-lg:hidden">
-                {PROJECT_STEPS.map(([title, description]) => (
-                  <Step key={title} title={title} description={description} />
+                {PROJECT_STEPS.map(([name, description]) => (
+                  <Step key={name} title={name} description={description} />
                 ))}
               </Steps>
             </DialogAside>
           }
         >
           <DialogHeader>
-            <DialogTitle>{PROJECT_STEPS[step][0]}</DialogTitle>
-            <DialogDescription>{PROJECT_STEPS[step][1]}.</DialogDescription>
+            <DialogTitle>{title}</DialogTitle>
+            <DialogDescription>{about}.</DialogDescription>
           </DialogHeader>
           <DialogBody className="flex flex-col gap-2xl @lg:basis-48">
             {step === 0 ? (

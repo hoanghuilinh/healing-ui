@@ -89,12 +89,22 @@ const PROPS = [
   ["today", "ngày coi là hôm nay (demo, test)", "ngày máy"],
 ] as const
 
-const CODE = `import { DatePicker } from "@/components/ui/date-picker"
+const CODE = `"use client"
 
-const [date, setDate] = React.useState<Date | undefined>()
+import * as React from "react"
+import { DatePicker, type DateRange } from "@/components/ui/date-picker"
 
-<DatePicker value={date} onValueChange={setDate} />
-<DatePicker mode="range" value={range} onValueChange={setRange} />`
+export function Dates() {
+  const [date, setDate] = React.useState<Date | undefined>()
+  const [range, setRange] = React.useState<DateRange>()
+
+  return (
+    <>
+      <DatePicker value={date} onValueChange={setDate} />
+      <DatePicker mode="range" value={range} onValueChange={setRange} />
+    </>
+  )
+}`
 
 const COMPOSITION = `DatePicker (mode, size)
 ├── nút mở: Button secondary + icon lịch + ngày đã chọn

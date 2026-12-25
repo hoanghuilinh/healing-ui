@@ -42,7 +42,7 @@ export function AdvancedFilterBar({
   function add() {
     const next = addRule(rules)
     setRules(next)
-    setAddedId(next[next.length - 1].id)
+    setAddedId(next.at(-1)?.id)
   }
 
   /** Nút vừa bấm biến mất theo bộ lọc: đưa focus về số kết quả. */

@@ -25,7 +25,10 @@ const ITEM_PROPS = [
   ["disabled", "tắt riêng mục này", "false"],
 ] as const
 
-const CODE = `import { SegmentedControl, SegmentedControlItem } from "@/components/ui/segmented-control"
+const CODE = `import {
+  SegmentedControl,
+  SegmentedControlItem,
+} from "@/components/ui/segmented-control"
 
 <SegmentedControl size="md" defaultValue="week" aria-label="Kỳ báo cáo">
   <SegmentedControlItem value="day">Ngày</SegmentedControlItem>

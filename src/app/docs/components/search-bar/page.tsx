@@ -21,11 +21,16 @@ const PROPS = [
   ["className, inputClassName", "lớp cho khung ngoài, ô nhập", ""],
 ] as const
 
-const CODE = `import { SearchBar } from "@/components/ui/search-bar"
+const CODE = `"use client"
 
-const [query, setQuery] = React.useState("")
+import * as React from "react"
+import { SearchBar } from "@/components/ui/search-bar"
 
-<SearchBar value={query} onValueChange={setQuery} />`
+export function ProductSearch() {
+  const [query, setQuery] = React.useState("")
+
+  return <SearchBar value={query} onValueChange={setQuery} />
+}`
 
 const COMPOSITION = `SearchBar (role search: platform, active)
 ├── khung ô (bg-tertiary)

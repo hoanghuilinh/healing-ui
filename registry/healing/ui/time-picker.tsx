@@ -127,7 +127,7 @@ function TimeColumn({
 
   const move = (next: number) => {
     const n = options.length
-    onSelect(options[((next % n) + n) % n].value)
+    onSelect(options[((next % n) + n) % n]!.value)
   }
 
   // Gõ số (hoặc chữ đầu của AM, PM) để nhảy tới: 1 rồi 2 gõ liền nhau là 12.

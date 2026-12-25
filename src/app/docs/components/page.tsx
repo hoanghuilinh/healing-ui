@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 
 import Link from "next/link"
 
+import { PageActions } from "@/components/PageActions"
 import { COMPONENTS } from "@/lib/generated/components"
 import { DOCS_NAV } from "@/lib/site"
 
@@ -24,6 +25,7 @@ export default function ComponentsPage() {
           việc cần làm vào ô tìm ở đầu trang, ví dụ “chọn ngày” hay “biểu đồ
           phễu”.
         </p>
+        <PageActions />
       </header>
       {GROUPS.map((group) => {
         const id = group.title.toLowerCase().replaceAll(" ", "-")

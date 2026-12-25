@@ -43,9 +43,19 @@ const PROPS_DIALOG = [
   ["label", "tên hộp thoại", "\"Commands\""],
 ] as const
 
-const CODE = `import {
-  CommandMenu, CommandMenuCollection, CommandMenuDialog, CommandMenuEmpty,
-  CommandMenuGroup, CommandMenuInput, CommandMenuItem, CommandMenuList,
+const CODE = `"use client"
+
+import * as React from "react"
+import { Button } from "@/components/ui/button"
+import {
+  CommandMenu,
+  CommandMenuCollection,
+  CommandMenuDialog,
+  CommandMenuEmpty,
+  CommandMenuGroup,
+  CommandMenuInput,
+  CommandMenuItem,
+  CommandMenuList,
 } from "@/components/ui/command-menu"
 
 const groups = [
@@ -53,25 +63,44 @@ const groups = [
   { label: "Cài đặt", items: [{ value: "profile", label: "Hồ sơ" }] },
 ]
 
-<CommandMenuDialog open={open} onOpenChange={setOpen}>
-  <CommandMenu items={groups}>
-    <CommandMenuInput aria-label="Tìm lệnh" placeholder="Tìm lệnh" />
-    <CommandMenuEmpty>Không tìm thấy lệnh nào.</CommandMenuEmpty>
-    <CommandMenuList>
-      {(group) => (
-        <CommandMenuGroup key={group.label} items={group.items} heading={group.label}>
-          <CommandMenuCollection>
-            {(item) => (
-              <CommandMenuItem key={item.value} value={item} onClick={() => run(item)}>
-                {item.label}
-              </CommandMenuItem>
+export function Commands() {
+  const [open, setOpen] = React.useState(false)
+
+  return (
+    <>
+      <Button hierarchy="secondary" onClick={() => setOpen(true)}>
+        Tìm lệnh
+      </Button>
+      <CommandMenuDialog open={open} onOpenChange={setOpen}>
+        <CommandMenu items={groups}>
+          <CommandMenuInput aria-label="Tìm lệnh" placeholder="Tìm lệnh" />
+          <CommandMenuEmpty>Không tìm thấy lệnh nào.</CommandMenuEmpty>
+          <CommandMenuList>
+            {(group: (typeof groups)[number]) => (
+              <CommandMenuGroup
+                key={group.label}
+                items={group.items}
+                heading={group.label}
+              >
+                <CommandMenuCollection>
+                  {(item: (typeof group.items)[number]) => (
+                    <CommandMenuItem
+                      key={item.value}
+                      value={item}
+                      onClick={() => setOpen(false)}
+                    >
+                      {item.label}
+                    </CommandMenuItem>
+                  )}
+                </CommandMenuCollection>
+              </CommandMenuGroup>
             )}
-          </CommandMenuCollection>
-        </CommandMenuGroup>
-      )}
-    </CommandMenuList>
-  </CommandMenu>
-</CommandMenuDialog>`
+          </CommandMenuList>
+        </CommandMenu>
+      </CommandMenuDialog>
+    </>
+  )
+}`
 
 const COMPOSITION = `CommandMenuDialog (tuỳ chọn: lớp phủ, Esc đóng; open, trigger)
 └── CommandMenu (items, filter)

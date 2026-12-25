@@ -76,13 +76,23 @@ const VIEWPORT_ROWS = [
   ["data-keyboard-open, data-short", "bàn phím ảo đang mở; khoảng còn thấy thấp hơn 24rem, màn ngang thì 20rem. Dùng trong khung: in-data-keyboard-open:hidden", "không có"],
 ] as const
 
-const CODE = `import {
-  Dialog, DialogBody, DialogClose, DialogContent, DialogDescription,
-  DialogFooter, DialogHeader, DialogTitle, DialogTrigger,
+const CODE = `import { Button } from "@/components/ui/button"
+import {
+  Dialog,
+  DialogBody,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
 } from "@/components/ui/dialog"
 
 <Dialog>
-  <DialogTrigger render={<Button hierarchy="secondary" />}>Đổi tên</DialogTrigger>
+  <DialogTrigger render={<Button hierarchy="secondary" />}>
+    Đổi tên
+  </DialogTrigger>
   <DialogContent>
     <DialogHeader>
       <DialogTitle>Đổi tên dự án</DialogTitle>

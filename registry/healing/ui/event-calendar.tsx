@@ -594,8 +594,8 @@ function EventCalendarRoot({
   const timeGrid = () => {
     const columns = "var(--ec-label) repeat(var(--ec-days), minmax(0, 1fr))"
     // Cột cuối của mỗi bố cục không có viền phải.
-    const lastWide = gridDays.findLastIndex((g) => g.wide)
-    const lastNarrow = gridDays.findLastIndex((g) => g.narrow)
+    const lastWide = gridDays.map((g) => g.wide).lastIndexOf(true)
+    const lastNarrow = gridDays.map((g) => g.narrow).lastIndexOf(true)
     const columnEdge = (i: number) =>
       cn(
         "border-r border-secondary",

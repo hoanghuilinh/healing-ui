@@ -49,9 +49,9 @@ Sarah Page, Mathilde Lewis, Kelly Myers, Rayhan Zua`.split(/,\s+/)
 export const MEMBERS: readonly Member[] = NAMES.map((name, i) => ({
   id: `m${i + 1}`,
   name,
-  email: `${name.split(" ")[0].toLowerCase()}@example.com`,
+  email: `${name.split(" ")[0]!.toLowerCase()}@example.com`,
   status: i % 16 === 10 ? "Invited" : i % 17 === 5 ? "Suspended" : "Active",
-  role: ROLES[i % 7 === 0 ? 0 : i % 3 === 0 ? 2 : 1],
+  role: ROLES[i % 7 === 0 ? 0 : i % 3 === 0 ? 2 : 1]!,
   added: new Date(2026, 0, 5 - i * 9),
   teams: TEAMS.filter(
     (_, t) => i % 7 === 0 || (i + t) % 4 === 0 || (i + t * 2) % 5 === 1

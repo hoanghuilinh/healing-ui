@@ -70,35 +70,65 @@ const PROPS_TRIGGER = [
   ],
 ] as const
 
-const CODE = `import { TableBody, TableHead, TableHeader, TableRow } from "@/components/ui/table"
+const CODE = `"use client"
+
+import * as React from "react"
+import {
+  TableBody,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table"
 import { TableCellInput, TableGrid } from "@/components/ui/table-cell-editor"
 
-<TableGrid aria-label="Nhóm dự án">
-  <TableHeader>
-    <TableRow>
-      <TableHead>Tên</TableHead>
-      <TableHead className="text-right">Đơn giá</TableHead>
-    </TableRow>
-  </TableHeader>
-  <TableBody>
-    {people.map((person) => (
-      <TableRow key={person.id}>
-        <TableCellInput
-          rowHeader
-          value={person.name}
-          validate={(value) => (value ? undefined : "Nhập tên.")}
-          onValueChange={(name) => update(person.id, { name })}
-        />
-        <TableCellInput
-          className="text-right tabular-nums"
-          value={person.rate}
-          format={formatMoney}
-          onValueChange={(rate) => update(person.id, { rate })}
-        />
-      </TableRow>
-    ))}
-  </TableBody>
-</TableGrid>`
+type Person = { id: string; name: string; rate: string }
+
+const money = new Intl.NumberFormat("vi-VN", {
+  style: "currency",
+  currency: "VND",
+})
+
+export function Team() {
+  const [people, setPeople] = React.useState<Person[]>([
+    { id: "1", name: "Nguyễn Lan", rate: "450000" },
+    { id: "2", name: "Trần Minh", rate: "520000" },
+  ])
+  const update = (id: string, change: Partial<Person>) =>
+    setPeople((now) =>
+      now.map((person) =>
+        person.id === id ? { ...person, ...change } : person
+      )
+    )
+
+  return (
+    <TableGrid aria-label="Nhóm dự án">
+      <TableHeader>
+        <TableRow>
+          <TableHead>Tên</TableHead>
+          <TableHead className="text-right">Đơn giá</TableHead>
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        {people.map((person) => (
+          <TableRow key={person.id}>
+            <TableCellInput
+              rowHeader
+              value={person.name}
+              validate={(value) => (value ? undefined : "Nhập tên.")}
+              onValueChange={(name) => update(person.id, { name })}
+            />
+            <TableCellInput
+              className="text-right tabular-nums"
+              value={person.rate}
+              format={(rate) => money.format(Number(rate))}
+              onValueChange={(rate) => update(person.id, { rate })}
+            />
+          </TableRow>
+        ))}
+      </TableBody>
+    </TableGrid>
+  )
+}`
 
 const COMPOSITION = `TableGrid (Table với role="grid", đi bằng phím mũi tên)
 ├── TableHeader, TableBody, TableRow, TableHead (của Table)

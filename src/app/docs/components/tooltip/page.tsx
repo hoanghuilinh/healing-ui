@@ -39,15 +39,23 @@ const CONTENT_PROPS = [
   ["container", "nơi gắn tooltip vào trang; cần khi trigger nằm trong phần tử đang ở toàn màn hình", "body"],
 ] as const
 
-const CODE = `import { IconButton } from "@/components/ui/icon-button"
-import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
+const CODE = `import { TrashIcon } from "@healing-icons/react"
+import { Button } from "@/components/ui/button"
+import { IconButton } from "@/components/ui/icon-button"
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip"
 
 // Icon button tự có tooltip từ accessibleLabel
 <IconButton icon={<TrashIcon />} accessibleLabel="Xoá" />
 
 // Phần tử khác
 <Tooltip>
-  <TooltipTrigger render={<Button hierarchy="secondary" />}>Xuất bản</TooltipTrigger>
+  <TooltipTrigger render={<Button hierarchy="secondary" />}>
+    Xuất bản
+  </TooltipTrigger>
   <TooltipContent>Xuất bản phiên bản mới</TooltipContent>
 </Tooltip>`
 

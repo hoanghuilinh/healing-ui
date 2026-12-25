@@ -48,13 +48,32 @@ const PART_PROPS = [
   ["MessageLink", "đường dẫn Text md text-brand-secondary", ""],
 ] as const
 
-const CODE = `import { Message, MessageAction, MessageActions, MessageReply } from "@/components/ui/message"
+const CODE = `import { ArrowTurnLeftIcon } from "@healing-icons/react"
+import { Avatar, AvatarFallback } from "@/components/ui/avatar"
+import {
+  Message,
+  MessageAction,
+  MessageActions,
+  MessageReply,
+} from "@/components/ui/message"
 
 <div role="log" aria-label="Kênh thiết kế">
-  <Message name="Minh Tú" time="09:41" avatar={<Avatar size="md">…</Avatar>}>
+  <Message
+    name="Minh Tú"
+    time="09:41"
+    avatar={
+      <Avatar size="md">
+        <AvatarFallback>MT</AvatarFallback>
+      </Avatar>
+    }
+  >
     Màn hình thanh toán xong chưa?
   </Message>
-  <Message sent name="Bạn" time="09:42" status="read"
+  <Message
+    sent
+    name="Bạn"
+    time="09:42"
+    status="read"
     actions={
       <MessageActions aria-label="Thao tác với tin">
         <MessageAction icon={<ArrowTurnLeftIcon />} accessibleLabel="Trả lời" />
@@ -210,7 +229,9 @@ export default function MessagePage() {
       shadcnMap={MESSAGE_SHADCN_MAP}
       shadcnDiff={
         <>
-          <li>shadcn không có Message cho chat người với người (AI Elements Message là hội thoại với trợ lý, ở Healing là Assistant message).</li>
+          <li>shadcn Message là hàng sắp chỗ (avatar, đầu, chân) bọc quanh Bubble. Healing Message là tin dạng dòng có khung riêng theo Figma; tên, giờ, trạng thái gửi là prop.</li>
+          <li>Chat dạng bong bóng dùng BubbleGroup của Bubble; trò chuyện với trợ lý dùng Assistant message.</li>
+          <li>Thao tác (actions) hiện khi rê chuột, focus hoặc chạm vào tin để danh sách tin đỡ rối; shadcn đặt nút vào MessageFooter, luôn hiện.</li>
         </>
       }
       figmaDiff={

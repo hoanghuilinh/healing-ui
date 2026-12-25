@@ -96,7 +96,7 @@ function statsOf(data: HistogramProps["data"], bins: readonly HistogramBin[]) {
   const total = bins.reduce((sum, bin) => sum + bin.count, 0)
   const raw = data.filter((item) => typeof item === "number")
   if (raw.length) {
-    const sorted = raw.toSorted((a, b) => a - b)
+    const sorted = [...raw].sort((a, b) => a - b)
     const middle = (sorted.length - 1) / 2
     const lower = sorted[Math.floor(middle)] ?? 0
     const upper = sorted[Math.ceil(middle)] ?? 0

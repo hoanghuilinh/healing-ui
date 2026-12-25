@@ -1,18 +1,8 @@
 @import "tailwindcss";
 @import "tw-animate-css";
-@import "shadcn/tailwind.css";
 @import "../../registry/healing/tokens/tokens.css";
 
-/* Tối: class .dark (next-themes) hoặc data-theme="dark" trên một khung con. */
-@custom-variant dark (&:is(.dark *, [data-theme="dark"] *));
-
 @layer base {
-  * {
-    @apply border-border outline-ring/50;
-  }
-  body {
-    @apply bg-background font-body text-foreground;
-  }
   /*
    * Link chữ, hộp mã, bảng cuộn của trang tài liệu không có kiểu focus riêng: viền đặc 2 px như component, thay cho viền mờ
    * 50% ở trên. Chừa phần tử có data-slot và trang xem block (không có data-site): component thiếu kiểu focus phải lộ ra,

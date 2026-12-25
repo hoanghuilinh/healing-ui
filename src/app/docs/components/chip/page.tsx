@@ -57,7 +57,9 @@ const CODE = `import { Chip, ChipGroup } from "@/components/ui/chip"
 
 <ChipGroup multiple defaultValue={["open"]} aria-label="Lọc theo trạng thái">
   <Chip value="open">Đang mở</Chip>
-  <Chip value="done" count={12}>Đã xong</Chip>
+  <Chip value="done" count={12}>
+    Đã xong
+  </Chip>
 </ChipGroup>`
 
 const COMPOSITION = `ChipGroup (toggle group; layout, multiple, size, type)

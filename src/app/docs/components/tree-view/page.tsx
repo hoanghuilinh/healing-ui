@@ -3,7 +3,7 @@ import { FileIcon, FolderIcon } from "@healing-icons/react/fill"
 
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
-import { Section } from "@/components/DocSection"
+import { CodeBlock, Section } from "@/components/DocSection"
 import { HandbookTree } from "@/components/TreeViewDemos"
 import { TREE_VIEW_SHADCN_MAP } from "@/lib/shadcn-map"
 import { CountBadge } from "@/registry/healing/ui/count-badge"
@@ -40,8 +40,7 @@ const LIB = [
   ["tickTreeItem(items, selected, value)", "danh sách selected sau khi bấm ô chọn của một mục", ""],
 ] as const
 
-const CODE = `import { moveTreeItem } from "@/lib/tree"
-import { TreeView, TreeViewItem } from "@/components/ui/tree-view"
+const CODE = `import { TreeView, TreeViewItem } from "@/components/ui/tree-view"
 
 <TreeView aria-label="Tệp dự án" defaultExpanded={["src"]}>
   <TreeViewItem value="src" label="src">
@@ -49,9 +48,14 @@ import { TreeView, TreeViewItem } from "@/components/ui/tree-view"
     <TreeViewItem value="utils" label="utils.ts" />
   </TreeViewItem>
   <TreeViewItem value="readme" label="README.md" />
-</TreeView>
+</TreeView>`
 
-// Chuyển chỗ được: cây báo chỗ mới, bạn đổi dữ liệu.
+const REORDER = `"use client"
+
+import * as React from "react"
+import { moveTreeItem } from "@/lib/tree"
+import { TreeView, TreeViewItem } from "@/components/ui/tree-view"
+
 type Doc = { value: string; label: string; children?: readonly Doc[] }
 
 const item = (doc: Doc) => (
@@ -60,14 +64,26 @@ const item = (doc: Doc) => (
   </TreeViewItem>
 )
 
-const [docs, setDocs] = React.useState(DOCS)
+export function HandbookTree() {
+  const [docs, setDocs] = React.useState<readonly Doc[]>([
+    {
+      value: "start",
+      label: "Bắt đầu",
+      children: [{ value: "install", label: "Cài đặt" }],
+    },
+    { value: "faq", label: "Câu hỏi thường gặp" },
+  ])
 
-<TreeView
-  aria-label="Sổ tay"
-  onMove={(move) => setDocs((now) => moveTreeItem(now, move))}
->
-  {docs.map(item)}
-</TreeView>`
+  return (
+    <TreeView
+      aria-label="Sổ tay"
+      defaultExpanded={["start"]}
+      onMove={(move) => setDocs((now) => moveTreeItem(now, move))}
+    >
+      {docs.map(item)}
+    </TreeView>
+  )
+}`
 
 const COMPOSITION = `TreeView (ul role="tree")
 ├── TreeViewItem (li role="treeitem"; aria-level, aria-expanded, aria-selected hoặc aria-checked)
@@ -158,6 +174,7 @@ export default function TreeViewPage() {
 
           <Section level={3} id="reorder" title="Chuyển chỗ" note="Truyền onMove. Kéo tay kéo ở cuối hàng: vạch ngang là chỗ sẽ đặt, khung quanh một hàng là đặt vào trong; ở cuối một nhánh, kéo sang trái, phải để đổi cấp. Không kéo thì bấm tay kéo để mở menu, hoặc giữ Alt rồi bấm phím mũi tên. canMove ở đây không cho đặt gì vào trong một trang.">
             <HandbookTree />
+            <CodeBlock code={REORDER} />
           </Section>
         </>
       }

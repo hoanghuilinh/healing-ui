@@ -70,6 +70,25 @@ async function minuteColumn(page: Page) {
   const box = (await minute.boundingBox())!
   return { wheel, minute, x: box.x + box.width / 2, y: box.y + box.height / 2 }
 }
+/** Đang giữ chuột: kéo tiếp tới `to` trong 64 ms rồi buông. Mốc giờ tự đặt, nên đà lúc buông không tuỳ máy nhanh hay chậm. */
+async function flick(page: Page, x: number, from: number, to: number) {
+  // Cột tính đà theo 100 ms cuối: lần dời chuột trước đó phải nằm ngoài khoảng này.
+  await page.waitForTimeout(120)
+  const cdp = await page.context().newCDPSession(page)
+  const start = Date.now() / 1000
+  const send = (type: "mouseMoved" | "mouseReleased", step: number) =>
+    cdp.send("Input.dispatchMouseEvent", {
+      type,
+      x,
+      y: from + ((to - from) * step) / 4,
+      button: "left",
+      buttons: type === "mouseMoved" ? 1 : 0,
+      clickCount: 1,
+      timestamp: start + step * 0.016,
+    })
+  for (const step of [1, 2, 3, 4]) await send("mouseMoved", step)
+  await send("mouseReleased", 4)
+}
 /** Đứng yên: không còn lớp đang dời, và chữ ở hàng giữa đúng là giá trị. */
 async function still(column: Locator) {
   await expect(column.locator("[style*=transform]")).toHaveCount(0)
@@ -93,8 +112,7 @@ test("Wheel picker: cột đi theo tay từng px, hất tay thì trôi tiếp r�
   await expect.poll(up).toBe(6)
   await expect(minute).toHaveAttribute("aria-valuetext", "30")
 
-  await page.mouse.move(x, y - 80, { steps: 4 })
-  await page.mouse.up()
+  await flick(page, x, y - 10, y - 80)
   await expect.poll(async () => Number(await minute.getAttribute("aria-valuetext"))).toBeGreaterThan(36)
   await still(minute)
 })

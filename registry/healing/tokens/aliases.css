@@ -30,3 +30,9 @@
   --color-sidebar-ring: var(--color-focus-ring);
   --radius: var(--radius-lg);
 }
+
+/* globals.css của create-next-app và shadcn có sẵn --color-background: var(--background): cho hai biến đó trỏ về token Healing. */
+:root, [data-theme], [data-brand], [data-neutral] {
+  --background: var(--color-bg-primary);
+  --foreground: var(--color-text-primary);
+}

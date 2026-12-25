@@ -86,7 +86,7 @@ export function FillPickerDemo() {
 export function FillPickerPopoverDemo() {
   const [fill, setFill] = React.useState<Fill>({
     type: "gradient",
-    gradient: SAVED_GRADIENTS[0].gradient,
+    gradient: SAVED_GRADIENTS[0]!.gradient,
   })
   const shared = {
     value: fill,
@@ -174,7 +174,7 @@ const COMPACT: readonly [ColorPickerVariant, string, number][] = [
 
 /** Các kiểu nhỏ cho thanh công cụ và popover hẹp. */
 export function ColorPickerCompactDemo() {
-  const [value, setValue] = React.useState(BRAND_COLORS[6].color)
+  const [value, setValue] = React.useState(BRAND_COLORS[6]!.color)
   const [saved, setSaved] = React.useState(TEXT_COLORS)
   const shared = { value, onValueChange: setValue }
   const save = () =>

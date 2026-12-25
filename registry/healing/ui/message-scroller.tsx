@@ -168,7 +168,7 @@ function createScroller(settings: Settings) {
     let high = rows.length
     while (low < high) {
       const mid = (low + high) >> 1
-      if (topOfRow(rows[mid]) <= y) low = mid + 1
+      if (topOfRow(rows[mid]!) <= y) low = mid + 1
       else high = mid
     }
     return low - 1
@@ -176,8 +176,11 @@ function createScroller(settings: Settings) {
 
   /** Lượt gần nhất từ y trở lên. */
   function turnAt(y: number) {
-    for (let i = rowAt(y); i >= 0; i--)
-      if (isTurn(rows[i]) && rows[i].dataset.messageId) return rows[i]
+    for (let i = rowAt(y); i >= 0; i--) {
+      const row = rows[i]!
+      if (isTurn(row) && row.dataset.messageId) return row
+    }
+    return undefined
   }
 
   function visible() {
@@ -372,7 +375,7 @@ function createScroller(settings: Settings) {
     if (!view || !list) return
     const before = new Set(rows)
     rows = Array.from(list.children) as HTMLElement[]
-    const last = rows.findLastIndex((row) => before.has(row))
+    const last = rows.map((row) => before.has(row)).lastIndexOf(true)
     if (!opened || last < 0) {
       opened = false
       open()
@@ -384,7 +387,7 @@ function createScroller(settings: Settings) {
     const isNew = (row: HTMLElement) => !before.has(row)
     // Một lượt mới ở dưới chỗ đang đọc. Nhiều lượt cùng lúc là tải thêm một trang tin, không phải vừa gửi.
     const turns = rows.slice(from).filter((row) => isNew(row) && isTurn(row))
-    if (turns.length === 1) arrive(turns[0])
+    if (turns.length === 1) arrive(turns[0]!)
     else keep()
     if (rows.slice(0, from).some(isNew)) hush()
     settle()
@@ -654,7 +657,7 @@ function MessageScrollerViewport({
         "data-[opening=end]:flex data-[opening=end]:flex-col-reverse",
         // Mở ở một tin giữa chừng thì phải chờ trang chạy mới biết chỗ: ẩn tới lúc đó, chờ lâu quá 3 giây thì vẫn hiện.
         // transition-none: bỏ data-opening đi là hiện ngay, trình duyệt không chạy nốt 3 giây.
-        "transition-none data-[opening=row]:transition-[visibility] data-[opening=row]:delay-[3s] data-[opening=row]:duration-0 [@media(scripting:enabled)]:data-[opening=row]:starting:invisible",
+        "transition-none data-[opening=row]:transition-[visibility] data-[opening=row]:[transition-delay:3s] data-[opening=row]:duration-0 [@media(scripting:enabled)]:data-[opening=row]:starting:invisible",
         className
       )}
       onScroll={(e) => {

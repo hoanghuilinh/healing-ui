@@ -21,16 +21,22 @@ const PROPS = [
   ["ring", "true: viền tách 2 px màu nền (Figma: showRing)", "false"],
 ] as const
 
-const CODE = `import { CountBadge } from "@/components/ui/count-badge"
+const CODE = `import { BellIcon } from "@healing-icons/react"
+import { CountBadge } from "@/components/ui/count-badge"
 
 <CountBadge count={3} />
-<CountBadge count={128} />            // 99+
+<CountBadge count={128} /> // 99+
 <CountBadge count={12} color="gray" type="soft" size="md" />
 
 // Trên icon: badge trang trí, nghĩa nằm ở aria-label của nút
 <button aria-label="Thông báo, 3 chưa đọc" className="relative">
   <BellIcon aria-hidden="true" />
-  <CountBadge count={3} ring aria-hidden="true" className="absolute -top-1 -right-1" />
+  <CountBadge
+    count={3}
+    ring
+    aria-hidden="true"
+    className="absolute -top-1 -right-1"
+  />
 </button>`
 
 export default function CountBadgePage() {
@@ -107,22 +113,26 @@ export default function CountBadgePage() {
               note="ring tách badge khỏi icon bên dưới bằng viền màu nền, không đổi kích thước."
             >
               <div className="flex items-center gap-3xl">
-                {SIZES.map((s, i) => (
+                {(
+                  [
+                    ["sm", 3],
+                    ["md", 12],
+                    ["lg", 120],
+                  ] as const
+                ).map(([size, count]) => (
                   <span
-                    key={s}
+                    key={size}
                     className="relative inline-flex size-10 items-center justify-center rounded-md text-fg-secondary inset-ring inset-ring-(--color-border-primary) [&_svg]:size-5"
                   >
                     <BellIcon aria-hidden="true" />
                     <CountBadge
-                      size={s}
-                      count={[3, 12, 120][i]}
+                      size={size}
+                      count={count}
                       ring
                       aria-hidden="true"
                       className="absolute -top-xs -right-xs"
                     />
-                    <span className="sr-only">
-                      Thông báo, {[3, 12, 120][i]} chưa đọc
-                    </span>
+                    <span className="sr-only">Thông báo, {count} chưa đọc</span>
                   </span>
                 ))}
               </div>

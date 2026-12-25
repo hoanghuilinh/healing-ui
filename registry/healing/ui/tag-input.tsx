@@ -144,7 +144,7 @@ function TagInput({
   }
 
   function remove(index: number) {
-    const t = tags[index]
+    const t = tags[index]!
     commit(tags.filter((_, i) => i !== index))
     setMessage(announce.removed(t))
   }
@@ -165,10 +165,10 @@ function TagInput({
       e.preventDefault()
       remove(tags.length - 1)
     } else if (e.key === "ArrowLeft" && el.selectionStart === 0 && el.selectionEnd === 0 && variant === "inner") {
-      const buttons = removeButtons()
-      if (buttons.length) {
+      const button = removeButtons().at(-1)
+      if (button) {
         e.preventDefault()
-        buttons[buttons.length - 1].focus()
+        button.focus()
       }
     }
   }

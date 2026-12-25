@@ -50,7 +50,7 @@ test("tour: Done ở bước cuối gọi onFinish, Skip ẩn ở bước cuối
   await expect(tour.getByRole("button", { name: "Skip" })).toHaveCount(0)
   await tour.getByRole("button", { name: "Done" }).click()
   await expect(tour).toBeHidden()
-  await expect(page.getByText("Đã xem hết tour.")).toBeVisible()
+  await expect(page.getByText("Đã xem hết tour.", { exact: true })).toBeVisible()
 })
 
 test("tour: side left đặt khung bên trái đích", async ({ page }) => {

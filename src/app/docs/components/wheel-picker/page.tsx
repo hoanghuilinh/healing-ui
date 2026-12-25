@@ -21,13 +21,46 @@ const OTHER_PROPS = [
   ["WheelPickerLabel", "cột nhãn tĩnh (hours, minutes), chữ chỉ ở hàng chọn", ""],
 ] as const
 
-const CODE = `import { WheelPicker, WheelPickerColumn } from "@/components/ui/wheel-picker"
+const CODE = `"use client"
 
-<WheelPicker aria-label="Time">
-  <WheelPickerColumn aria-label="Hour" options={hours} value={hour} onValueChange={setHour} align="right" />
-  <WheelPickerColumn aria-label="Minute" options={minutes} value={minute} onValueChange={setMinute} align="center" />
-  <WheelPickerColumn aria-label="Period" options={["AM", "PM"]} value={period} onValueChange={setPeriod} />
-</WheelPicker>`
+import * as React from "react"
+import { WheelPicker, WheelPickerColumn } from "@/components/ui/wheel-picker"
+
+const hours = Array.from({ length: 12 }, (_, i) => String(i + 1))
+const minutes = Array.from({ length: 12 }, (_, i) =>
+  String(i * 5).padStart(2, "0")
+)
+
+export function AlarmTime() {
+  const [hour, setHour] = React.useState("9")
+  const [minute, setMinute] = React.useState("30")
+  const [period, setPeriod] = React.useState("AM")
+
+  return (
+    <WheelPicker aria-label="Time">
+      <WheelPickerColumn
+        aria-label="Hour"
+        options={hours}
+        value={hour}
+        onValueChange={setHour}
+        align="right"
+      />
+      <WheelPickerColumn
+        aria-label="Minute"
+        options={minutes}
+        value={minute}
+        onValueChange={setMinute}
+        align="center"
+      />
+      <WheelPickerColumn
+        aria-label="Period"
+        options={["AM", "PM"]}
+        value={period}
+        onValueChange={setPeriod}
+      />
+    </WheelPicker>
+  )
+}`
 
 const COMPOSITION = `WheelPicker (group, dải chọn bg-tertiary)
 ├── WheelPickerColumn (spinbutton: options, value, align)

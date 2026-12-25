@@ -23,12 +23,17 @@ const PROPS_ITEM = [
   ["action", "nút cuối hàng (ButtonUtility tertiary 4xs cho list sm, 3xs cho md: chép, mở liên kết)", ""],
 ] as const
 
-const CODE = `import { DescriptionList, DescriptionListItem } from "@/components/ui/description-list"
+const CODE = `import {
+  DescriptionList,
+  DescriptionListItem,
+} from "@/components/ui/description-list"
 
 <DescriptionList layout="justified">
   <DescriptionListItem label="Tạm tính">1.250.000 đ</DescriptionListItem>
   <DescriptionListItem label="Phí giao hàng">30.000 đ</DescriptionListItem>
-  <DescriptionListItem label="Tổng cộng" emphasis>1.280.000 đ</DescriptionListItem>
+  <DescriptionListItem label="Tổng cộng" emphasis>
+    1.280.000 đ
+  </DescriptionListItem>
 </DescriptionList>`
 
 const COMPOSITION = `DescriptionList (dl; layout, size, divider)

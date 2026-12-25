@@ -73,7 +73,7 @@ type QuestionnaireProps = Omit<
   React.ComponentProps<"form">,
   "onChange" | "defaultValue"
 > & {
-  /** Thứ tự và luật của các câu hỏi. Nội dung từng câu đặt trong QuestionnaireItem cùng name. */
+  /** Thứ tự và luật của các câu hỏi. Nội dung từng câu đặt trong QuestionnaireItem cùng name. Còn trống khi câu hỏi đang tải. */
   items: readonly QuestionnaireQuestion[]
   /** Câu đang hiện (có điều khiển), tính từ 0. */
   index?: number
@@ -106,7 +106,7 @@ function Questionnaire({
   const formRef = React.useRef<HTMLFormElement>(null)
   React.useImperativeHandle(ref, () => formRef.current!, [])
   const [indexState, setIndexState] = React.useState(defaultIndex)
-  const index = Math.min(indexProp ?? indexState, items.length - 1)
+  const index = Math.max(0, Math.min(indexProp ?? indexState, items.length - 1))
   const [answers, setAnswers] = React.useState<Record<string, Answer>>(() =>
     Object.fromEntries(
       Object.entries(defaultAnswers ?? {}).map(([name, choices]) => [
@@ -118,7 +118,8 @@ function Questionnaire({
   const [invalid, setInvalid] = React.useState(false)
   const question = items[index]
   const last = index === items.length - 1
-  const answered = toList(answers[question.name] ?? EMPTY).length > 0
+  const answered =
+    !!question && toList(answers[question.name] ?? EMPTY).length > 0
 
   // Đổi câu: focus vào câu hỏi mới để bàn phím và trình đọc màn hình đi theo. Lần đầu không giật focus.
   const shown = React.useRef(index)
@@ -140,6 +141,7 @@ function Questionnaire({
     setAnswers((current) => ({ ...current, [name]: answer }))
   }
   const skip = () => {
+    if (!question) return
     // Bỏ qua thì xoá câu trả lời đang có; ở câu cuối là gửi luôn.
     flushSync(() => setAnswer(question.name, EMPTY))
     if (last) formRef.current?.requestSubmit()
@@ -165,6 +167,8 @@ function Questionnaire({
         data-slot="questionnaire"
         className={cn("flex w-full min-w-0 flex-col gap-2xl", className)}
         onSubmit={(event) => {
+          // Câu hỏi còn đang tải: chưa có gì để gửi.
+          if (!question) return event.preventDefault()
           if (question.required && !answered) {
             event.preventDefault()
             setInvalid(true)
@@ -252,6 +256,7 @@ function QuestionnaireProgress({
 }: QuestionnaireProgressProps) {
   const labels = useLabels("questionnaire", LABELS)
   const { index, items } = useRequired(RootContext, "QuestionnaireProgress")
+  if (!items.length) return null
   return (
     <p
       data-slot="questionnaire-progress"
@@ -280,7 +285,7 @@ function QuestionnaireItem({
   const { items, index } = useRequired(RootContext, "QuestionnaireItem")
   const id = React.useId()
   const question = items[index]
-  if (question.name !== name) return null
+  if (question?.name !== name) return null
   return (
     <ItemContext.Provider
       value={{
@@ -538,7 +543,8 @@ function QuestionnairePrevious({ children, className, ...props }: ActionProps) {
 function QuestionnaireSkip({ children, className, ...props }: ActionProps) {
   const labels = useLabels("questionnaire", LABELS)
   const { items, index, skip } = useRequired(RootContext, "QuestionnaireSkip")
-  if (items[index].required) return null
+  const question = items[index]
+  if (!question || question.required) return null
   return (
     <Button
       size="sm"
@@ -557,7 +563,7 @@ function QuestionnaireSkip({ children, className, ...props }: ActionProps) {
 function QuestionnaireNext({ children, className, ...props }: ActionProps) {
   const labels = useLabels("questionnaire", LABELS)
   const { items, index } = useRequired(RootContext, "QuestionnaireNext")
-  if (index === items.length - 1) return null
+  if (index >= items.length - 1) return null
   return (
     <Button
       size="sm"

@@ -60,7 +60,7 @@ test("label: bấm nhãn thì Checkbox, Switch đứng cạnh đổi trạng th�
   await expect(notify).toBeChecked()
   // Mục khoá: bấm nhãn không đổi gì.
   const sync = option.getByRole("checkbox", { name: /Sync contacts/ })
-  await option.getByText("Sync contacts").click({ force: true })
+  await option.getByText("Sync contacts", { exact: true }).click({ force: true })
   await expect(sync).not.toBeChecked()
 })
 

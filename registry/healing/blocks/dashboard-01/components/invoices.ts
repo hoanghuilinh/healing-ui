@@ -33,13 +33,13 @@ const SAMPLES: [
 export const INVOICES: readonly Invoice[] = Array.from(
   { length: 100 },
   (_, i) => {
-    const [name, daysAgo, status, amount] = SAMPLES[i % 10]
+    const [name, daysAgo, status, amount] = SAMPLES[i % SAMPLES.length]!
     return {
       id: 3066 - i,
-      date: new Date(2026, 0, 6 - daysAgo - 5 * Math.floor(i / 10)),
+      date: new Date(2026, 0, 6 - daysAgo - 5 * Math.floor(i / SAMPLES.length)),
       status,
       name,
-      email: `${name.split(" ")[0].toLowerCase()}@example.com`,
+      email: `${name.split(" ")[0]!.toLowerCase()}@example.com`,
       amount,
     }
   }

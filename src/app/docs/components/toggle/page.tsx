@@ -32,7 +32,7 @@ const PROPS = [
   ["value", "chuỗi định danh khi nằm trong Toggle group", "không có"],
 ] as const
 
-const CODE = `import { TextBoldIcon } from "@healing-icons/react"
+const CODE = `import { PinIcon, TextBoldIcon } from "@healing-icons/react"
 import { Toggle } from "@/components/ui/toggle"
 
 <Toggle icon={<TextBoldIcon />} accessibleLabel="In đậm" />

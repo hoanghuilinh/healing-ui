@@ -19,7 +19,7 @@ const grid = (cell: number): React.CSSProperties => ({
 })
 
 /** Ô tô nền của grid-check: [cột tính từ giữa, hàng], chỉ giữ các ô còn thấy trong mặt nạ. */
-const CHECKS = [
+const CHECKS: [column: number, row: number][] = [
   [-5, 1],
   [4, 1],
   [-3, 2],

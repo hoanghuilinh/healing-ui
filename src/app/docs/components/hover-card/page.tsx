@@ -26,7 +26,11 @@ const CONTENT_PROPS = [
   ["sideOffset", "khoảng cách tới liên kết (px)", "8"],
 ] as const
 
-const CODE = `import { HoverCard, HoverCardContent, HoverCardTrigger } from "@/components/ui/hover-card"
+const CODE = `import {
+  HoverCard,
+  HoverCardContent,
+  HoverCardTrigger,
+} from "@/components/ui/hover-card"
 
 <HoverCard>
   <HoverCardTrigger href="/u/linh">@linh</HoverCardTrigger>

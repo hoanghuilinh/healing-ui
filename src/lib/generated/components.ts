@@ -64,8 +64,7 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "slug": "alert-dialog",
     "aliases": [
       "Confirm dialog",
-      "Status modal",
-      "Alert Dialog"
+      "Status modal"
     ],
     "keywords": [
       "xác nhận xoá",
@@ -111,8 +110,7 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "name": "Aspect ratio",
     "slug": "aspect-ratio",
     "aliases": [
-      "Image ratio",
-      "Aspect Ratio"
+      "Image ratio"
     ],
     "keywords": [
       "tỉ lệ khung hình",
@@ -362,9 +360,7 @@ export const COMPONENTS: readonly ComponentEntry[] = [
   {
     "name": "Button group",
     "slug": "button-group",
-    "aliases": [
-      "Button Group"
-    ],
+    "aliases": [],
     "keywords": [
       "nhóm nút",
       "nút liền nhau",
@@ -608,8 +604,7 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "name": "Code block",
     "slug": "code-block",
     "aliases": [
-      "Code snippet",
-      "Code Block"
+      "Code snippet"
     ],
     "keywords": [
       "đoạn mã",
@@ -746,8 +741,7 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "name": "Context menu",
     "slug": "context-menu",
     "aliases": [
-      "Right-click menu",
-      "Context Menu"
+      "Right-click menu"
     ],
     "keywords": [
       "chuột phải",
@@ -791,9 +785,7 @@ export const COMPONENTS: readonly ComponentEntry[] = [
   {
     "name": "Date picker",
     "slug": "date-picker",
-    "aliases": [
-      "Date Picker"
-    ],
+    "aliases": [],
     "keywords": [
       "chọn ngày",
       "ngày sinh",
@@ -919,8 +911,7 @@ export const COMPONENTS: readonly ComponentEntry[] = [
       "Sheet",
       "Side sheet",
       "Bottom sheet",
-      "Offcanvas",
-      "Sheet, Drawer"
+      "Offcanvas"
     ],
     "keywords": [
       "ngăn kéo",
@@ -1148,8 +1139,7 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "name": "Hover card",
     "slug": "hover-card",
     "aliases": [
-      "Preview card",
-      "Hover Card"
+      "Preview card"
     ],
     "keywords": [
       "xem trước khi rê chuột",
@@ -1257,8 +1247,7 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "name": "Input group",
     "slug": "input-group",
     "aliases": [
-      "Input addon",
-      "Input Group"
+      "Input addon"
     ],
     "keywords": [
       "ô có icon",
@@ -1408,8 +1397,7 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "slug": "menu",
     "aliases": [
       "Dropdown menu",
-      "Action menu",
-      "Dropdown Menu"
+      "Action menu"
     ],
     "keywords": [
       "menu thả xuống",
@@ -1451,9 +1439,7 @@ export const COMPONENTS: readonly ComponentEntry[] = [
   {
     "name": "Message scroller",
     "slug": "message-scroller",
-    "aliases": [
-      "Message Scroller"
-    ],
+    "aliases": [],
     "keywords": [],
     "category": "Data display",
     "group": "components",
@@ -1505,9 +1491,7 @@ export const COMPONENTS: readonly ComponentEntry[] = [
   {
     "name": "Native select",
     "slug": "native-select",
-    "aliases": [
-      "Native Select"
-    ],
+    "aliases": [],
     "keywords": [
       "select gốc",
       "menu hệ thống",
@@ -1522,8 +1506,7 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "slug": "navigation-menu",
     "aliases": [
       "Mega menu",
-      "Header navigation",
-      "Navigation Menu"
+      "Header navigation"
     ],
     "keywords": [
       "menu điều hướng",
@@ -1727,8 +1710,7 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "name": "Radio group",
     "slug": "radio-group",
     "aliases": [
-      "Radio",
-      "Radio Group"
+      "Radio"
     ],
     "keywords": [
       "chọn một",
@@ -1871,8 +1853,7 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "name": "Scroll area",
     "slug": "scroll-area",
     "aliases": [
-      "Scrollbar",
-      "Scroll Area"
+      "Scrollbar"
     ],
     "keywords": [
       "thanh cuộn",
@@ -2386,9 +2367,7 @@ export const COMPONENTS: readonly ComponentEntry[] = [
   {
     "name": "Toggle group",
     "slug": "toggle-group",
-    "aliases": [
-      "Toggle Group"
-    ],
+    "aliases": [],
     "keywords": [
       "căn lề",
       "căn trái giữa phải",

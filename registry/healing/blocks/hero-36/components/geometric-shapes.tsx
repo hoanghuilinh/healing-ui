@@ -1,5 +1,3 @@
-import * as React from "react"
-
 // Hình khối của Hero header section type geometric-shapes (Figma khung "Geometric shapes"), xuất SVG từ Figma rồi đổi màu
 // sang biến (01: utility-brand-300 đến 800; 03, 04: utility-brand-*-alt và bg-primary) để theo sáng và tối.
 // Mobile của 03 và 04 giống nhau trong Figma nên dùng chung SHAPES_03_MOBILE. Chỉ là hình minh hoạ: aria-hidden ở nơi dùng.

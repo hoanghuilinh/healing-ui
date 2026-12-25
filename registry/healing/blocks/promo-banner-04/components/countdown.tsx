@@ -8,8 +8,9 @@ import { cn } from "@/registry/healing/lib/utils"
 // thì thêm ô ngày. role="timer" không tự đọc từng giây; chỉ các mốc lớn và lúc hết giờ mới được đọc.
 // Trên máy chủ chưa biết giờ của người xem: ô số để trống, giữ nguyên bề rộng tới khi trang chạy.
 
+const DAY = 86_400
 const UNITS = [
-  { label: "days", name: "day", seconds: 86_400 },
+  { label: "days", name: "day", seconds: DAY },
   { label: "hrs", name: "hour", seconds: 3_600 },
   { label: "mins", name: "minute", seconds: 60 },
   { label: "secs", name: "second", seconds: 1 },
@@ -52,9 +53,7 @@ export function Countdown({
   const milestone = MILESTONES.find(
     ({ at }) => left !== null && left <= at && left > at - MILESTONE_SECONDS
   )
-  const units = UNITS.filter(
-    ({ name }) => name !== "day" || (left ?? 0) >= UNITS[0].seconds
-  )
+  const units = UNITS.filter(({ name }) => name !== "day" || (left ?? 0) >= DAY)
 
   return (
     <div data-slot="countdown">

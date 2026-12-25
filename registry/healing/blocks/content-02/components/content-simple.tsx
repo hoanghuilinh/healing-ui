@@ -25,7 +25,7 @@ const LEFT = [
 ]
 
 // Simple-02 dùng đoạn trái ngắn, đoạn phải dài; simple-03, 04 ngược lại (đúng chữ Figma từng type).
-const LEFT_SHORT = [...LEFT.slice(0, 2), LEFT[2].replace(TAIL, "")]
+const LEFT_SHORT = LEFT.map((text) => text.replace(TAIL, ""))
 
 const RIGHT = [
   "Sagittis et eu at elementum, quis in. Proin praesent volutpat egestas sociis sit lorem nunc nunc sit. Eget diam curabitur mi ac. Auctor rutrum lacus malesuada massa ornare et. Vulputate consectetur ac ultrices at diam dui eget fringilla tincidunt. Arcu sit dignissim massa erat cursus vulputate gravida id. Sed quis auctor vulputate hac elementum gravida cursus dis.",
@@ -35,7 +35,7 @@ const RIGHT = [
   "Ipsum sit mattis nulla quam nulla. Gravida id gravida ac enim mauris id. Non pellentesque congue eget consectetur turpis. Sapien, dictum molestie sem tempor. Diam elit, orci, tincidunt aenean tempus. Quis velit eget ut tortor tellus. Sed vel, congue felis elit erat nam nibh orci.",
 ]
 
-const RIGHT_SHORT = [...RIGHT.slice(0, 4), RIGHT[4].replace(TAIL, "")]
+const RIGHT_SHORT = RIGHT.map((text) => text.replace(TAIL, ""))
 
 const HEADER: Record<
   "simple-02" | "simple-03",

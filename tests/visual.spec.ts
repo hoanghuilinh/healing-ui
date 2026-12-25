@@ -112,8 +112,10 @@ async function open(
   // Tắt backdrop-filter khi chụp: trên máy CI, lớp blur vẽ ra 2-3 ảnh khác nhau ngay trong
   // một lần chạy (PR #34, 13/12/2026: 30 lần trên 6 máy; tắt blur thì 30/30 giống hệt).
   // Màu nền, viền, bóng, vòng focus vẫn được so; độ mờ chỉ kiểm bằng mắt ở trang duyệt.
+  // Nút "Xem mã" dưới mỗi ví dụ là phần của website, không phải của component: ẩn đi (kiểm ở tests/docs-machine.spec.ts).
   await page.addStyleTag({
-    content: "*,*::before,*::after{backdrop-filter:none!important}",
+    content:
+      "*,*::before,*::after{backdrop-filter:none!important}[data-example-code]{display:none}",
   })
 }
 
@@ -321,7 +323,7 @@ for (const path of [
     const found = await page.evaluate(() =>
       [
         ...document.querySelectorAll<HTMLElement>(
-          'section[aria-labelledby="on-media"] [data-slot]'
+          'section[aria-labelledby="on-media"] [data-slot]:not([data-example-code] *)'
         ),
       ]
         .filter((el) =>

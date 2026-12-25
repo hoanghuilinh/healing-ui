@@ -19,6 +19,7 @@ function find<T extends TreeData<T>>(
     const found = item.value === value ? item : find(item.children ?? [], value)
     if (found) return found
   }
+  return undefined
 }
 
 /**

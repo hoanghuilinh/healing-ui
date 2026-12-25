@@ -1,6 +1,11 @@
 // Khối dùng chung cho trang docs component: mục có tiêu đề, khối code, bảng props.
 
+import { ChevronRightIcon } from "@healing-icons/react"
+import Link from "next/link"
+
 import { CopyButton } from "@/components/CopyButton"
+import { cn } from "@/registry/healing/lib/utils"
+import { buttonVariants } from "@/registry/healing/ui/button-variants"
 
 export function Section({
   id,
@@ -8,6 +13,7 @@ export function Section({
   count,
   note,
   level = 2,
+  code,
   children,
 }: {
   id: string
@@ -17,6 +23,8 @@ export function Section({
   note?: React.ReactNode
   /** 3: mục con trong Examples của trang component (ComponentDoc). */
   level?: 2 | 3
+  /** Mã của ví dụ, sau nút "Xem mã". ComponentDoc tự gắn, trang docs không phải truyền. */
+  code?: string
   children: React.ReactNode
 }) {
   const H = level === 2 ? "h2" : "h3"
@@ -35,13 +43,41 @@ export function Section({
         >
           {title}
           {count !== undefined && (
-            <span className="text-sm font-normal text-tertiary"> ({count})</span>
+            <span className="text-sm font-normal text-tertiary">
+              {" "}
+              ({count})
+            </span>
           )}
         </H>
         {note ? <p className="text-sm text-tertiary">{note}</p> : null}
       </div>
       {children}
+      {code && <ExampleCode title={title} code={code} />}
     </section>
+  )
+}
+
+/** Đóng sẵn. Thẻ details mở được khi chưa có JavaScript, và trình duyệt tự mở khi tìm thấy chữ bên trong (Ctrl+F). */
+function ExampleCode({ title, code }: { title: string; code: string }) {
+  return (
+    <details data-example-code className="group/code">
+      {/* Lùi trái bằng đệm của nút, để mũi tên thẳng mép với ví dụ. */}
+      <summary
+        className={cn(
+          buttonVariants({ hierarchy: "tertiary", size: "xs" }),
+          "-ml-(--button-padding-x-xs) [&::-webkit-details-marker]:hidden"
+        )}
+      >
+        <ChevronRightIcon
+          aria-hidden="true"
+          className="transition-transform group-open/code:rotate-90 motion-reduce:transition-none"
+        />
+        Xem mã<span className="sr-only">: {title}</span>
+      </summary>
+      <div className="pt-md [&_pre]:max-h-[min(36rem,70svh)]">
+        <CodeBlock code={code} />
+      </div>
+    </details>
   )
 }
 
@@ -50,7 +86,7 @@ export function CodeBlock({ code }: { code: string }) {
     <div className="relative">
       <pre
         tabIndex={0}
-        className="overflow-x-auto rounded-lg bg-secondary p-xl pr-5xl font-mono text-sm text-secondary forced-edge"
+        className="overflow-auto rounded-lg bg-secondary p-xl pr-5xl font-mono text-sm text-secondary forced-edge"
       >
         <code>{code}</code>
       </pre>
@@ -61,6 +97,104 @@ export function CodeBlock({ code }: { code: string }) {
     </div>
   )
 }
+
+/** Câu nhắc cạnh lệnh add: người vào thẳng trang này từ ô tìm kiếm có thể chưa cài Healing UI vào dự án. */
+export function InstallFirst() {
+  return (
+    <p className="text-sm text-tertiary">
+      Dự án chưa có Healing UI? Làm theo trang{" "}
+      <Link
+        href="/docs/installation"
+        className="text-brand-secondary underline underline-offset-2"
+      >
+        Installation
+      </Link>{" "}
+      trước, chỉ một lệnh.
+    </p>
+  )
+}
+
+type Column = { head: string; className: string; lang?: string }
+
+/**
+ * Bảng nhiều cột của docs. Màn hẹp: mỗi hàng xếp dọc, vì cuộn ngang thì cột cuối (lý do khác, giá trị mặc định) nằm khuất mà không
+ * có dấu hiệu gì. Đổi display làm vài trình duyệt quên đây là bảng, nên ghi role rõ ràng.
+ */
+export function StackedTable({
+  caption,
+  columns,
+  rows,
+  rowClassName,
+}: {
+  caption: string
+  columns: readonly Column[]
+  /** Khoá của hàng, rồi nội dung từng cột; cột đầu là tên của hàng. */
+  rows: readonly (readonly [key: string, ...cells: React.ReactNode[]])[]
+  /** Cách xếp một hàng ở màn hẹp khi không muốn các ô chồng lên nhau. */
+  rowClassName?: string
+}) {
+  return (
+    <div tabIndex={0} className="relative overflow-x-auto">
+      <table role="table" className="w-full text-left text-sm max-tablet:block">
+        <caption className="sr-only">{caption}</caption>
+        <thead role="rowgroup" className="text-tertiary max-tablet:sr-only">
+          <tr role="row" className="border-b border-secondary">
+            {columns.map(({ head }) => (
+              <th
+                key={head}
+                role="columnheader"
+                scope="col"
+                className="py-sm pr-xl font-medium last:pr-0"
+              >
+                {head}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody role="rowgroup" className="max-tablet:block">
+          {rows.map(([key, ...cells]) => (
+            <tr
+              key={key}
+              role="row"
+              className={cn(
+                "border-b border-secondary align-top max-tablet:flex max-tablet:flex-col max-tablet:gap-xs max-tablet:py-md",
+                rowClassName
+              )}
+            >
+              {cells.map((cell, i) => {
+                const Cell = i === 0 ? "th" : "td"
+                return (
+                  <Cell
+                    key={columns[i].head}
+                    role={i === 0 ? "rowheader" : "cell"}
+                    scope={i === 0 ? "row" : undefined}
+                    lang={columns[i].lang}
+                    className={cn(
+                      "py-sm pr-xl font-normal last:pr-0 max-tablet:p-0 max-tablet:empty:hidden",
+                      columns[i].className
+                    )}
+                  >
+                    {cell}
+                  </Cell>
+                )
+              })}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )
+}
+
+const PROPS_COLUMNS = [
+  { head: "Prop", className: "font-mono text-primary" },
+  { head: "Giá trị", className: "text-secondary" },
+  {
+    head: "Mặc định",
+    className:
+      "font-mono text-secondary max-tablet:before:font-body max-tablet:before:text-tertiary max-tablet:before:content-['Mặc_định:_']",
+  },
+]
 
 export function PropsTable({
   caption,
@@ -75,33 +209,43 @@ export function PropsTable({
   /** Cột đầu là chữ thường, không phải tên trong code. */
   prose?: boolean
 }) {
+  if (!heads)
+    return (
+      <StackedTable
+        caption={caption}
+        columns={PROPS_COLUMNS}
+        rows={rows.map((row, i) => [`${i}-${row[0]}`, ...row])}
+      />
+    )
   return (
     <div tabIndex={0} className="relative overflow-x-auto">
       <table className="w-full text-left text-sm">
         <caption className="sr-only">{caption}</caption>
         <thead className="text-tertiary">
           <tr className="border-b border-secondary">
-            <th scope="col" className="py-sm pr-xl font-medium">
-              {heads?.[0] ?? "Prop"}
-            </th>
-            <th scope="col" className="py-sm pr-xl font-medium">
-              {heads?.[1] ?? "Giá trị"}
-            </th>
-            {!heads && (
-              <th scope="col" className="py-sm font-medium">
-                Mặc định
+            {heads.map((head) => (
+              <th key={head} scope="col" className="py-sm pr-xl font-medium">
+                {head}
               </th>
-            )}
+            ))}
           </tr>
         </thead>
         <tbody>
-          {rows.map(([name, values, def], i) => (
-            <tr key={`${i}-${name}`} className="border-b border-secondary align-top">
-              <td className={prose ? "py-sm pr-xl font-medium text-primary" : "py-sm pr-xl font-mono text-primary"}>{name}</td>
-              <td className={heads ? "py-sm pr-xl text-secondary" : "py-sm pr-xl text-secondary max-tablet:min-w-60"}>{values}</td>
-              {!heads && (
-                <td className="py-sm font-mono text-secondary max-tablet:min-w-32">{def}</td>
-              )}
+          {rows.map(([name, text], i) => (
+            <tr
+              key={`${i}-${name}`}
+              className="border-b border-secondary align-top"
+            >
+              <th
+                scope="row"
+                className={cn(
+                  "py-sm pr-xl text-primary",
+                  prose ? "font-medium" : "font-mono font-normal"
+                )}
+              >
+                {name}
+              </th>
+              <td className="py-sm pr-xl text-secondary">{text}</td>
             </tr>
           ))}
         </tbody>

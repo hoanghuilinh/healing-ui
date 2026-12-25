@@ -45,7 +45,12 @@ const INDICATOR_PROPS = [
 ] as const
 
 const CODE = `import {
-  Carousel, CarouselContent, CarouselIndicators, CarouselItem, CarouselNext, CarouselPrevious,
+  Carousel,
+  CarouselContent,
+  CarouselIndicators,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
 } from "@/components/ui/carousel"
 
 <Carousel aria-label="Ảnh sản phẩm">

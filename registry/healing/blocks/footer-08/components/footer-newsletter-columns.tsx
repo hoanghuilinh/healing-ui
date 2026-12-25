@@ -23,8 +23,8 @@ const l = (label: string) => ({
   href: `#${label.toLowerCase().replace(/\s+/g, "-")}`,
 })
 
-const ALL_COLUMNS: Record<string, FooterColumn> = {
-  product: {
+const COLUMNS: FooterColumn[] = [
+  {
     title: "Product",
     links: [
       "Overview",
@@ -35,13 +35,7 @@ const ALL_COLUMNS: Record<string, FooterColumn> = {
       "Releases",
     ].map(l),
   },
-  company: {
-    title: "Company",
-    links: ["About us", "Careers", "Press", "News", "Media kit", "Contact"].map(
-      l
-    ),
-  },
-  resources: {
+  {
     title: "Resources",
     links: [
       "Blog",
@@ -52,24 +46,7 @@ const ALL_COLUMNS: Record<string, FooterColumn> = {
       "Support",
     ].map(l),
   },
-  social: {
-    title: "Social",
-    links: ["X", "LinkedIn", "Facebook", "GitHub", "Dribbble", "YouTube"].map(
-      l
-    ),
-  },
-  legal: {
-    title: "Legal",
-    links: [
-      "Terms",
-      "Privacy",
-      "Cookies",
-      "Licenses",
-      "Settings",
-      "Contact",
-    ].map(l),
-  },
-}
+]
 
 const linkClass = (brand: boolean) =>
   cn(
@@ -111,7 +88,6 @@ function LinksColumn({
   )
 }
 
-const COLUMNS = [ALL_COLUMNS.product, ALL_COLUMNS.resources]
 const LEGAL = ["Terms", "Privacy", "Cookies"].map(l)
 const PEOPLE = ["AN", "BT", "CL", "DM", "EH"]
 

@@ -19,9 +19,13 @@ const ITEM_PROPS = [
   ["children", "nội dung điều kiện, tự xuống dòng", ""],
 ] as const
 
-const CODE = `import { RequirementItem, RequirementList } from "@/components/ui/requirement-list"
+const CODE = `import { PasswordInput } from "@/components/ui/password-input"
+import {
+  RequirementItem,
+  RequirementList,
+} from "@/components/ui/requirement-list"
 
-<PasswordInput aria-describedby="rules" />
+<PasswordInput aria-label="Mật khẩu mới" aria-describedby="rules" />
 <RequirementList id="rules" size="md">
   <RequirementItem status="met">Ít nhất 8 ký tự</RequirementItem>
   <RequirementItem status="pending">Có ít nhất một chữ số</RequirementItem>

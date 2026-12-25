@@ -4,6 +4,7 @@ import { BookmarkIcon } from "@healing-icons/react"
 import Link from "next/link"
 
 import { Section } from "@/components/DocSection"
+import { PageActions } from "@/components/PageActions"
 import { ThemeScope } from "@/components/ThemeScope"
 import colorTokens from "@/lib/generated/color-tokens.json"
 import contrast from "@/lib/generated/contrast.json"
@@ -252,6 +253,7 @@ export default function ColorsPage() {
           <code>pnpm tokens:contrast</code> (thấp nhất trên 10 brand × 5 neutral
           × sáng, tối).
         </p>
+        <PageActions />
       </header>
 
       <Section

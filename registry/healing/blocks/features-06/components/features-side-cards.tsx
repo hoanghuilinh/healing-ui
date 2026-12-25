@@ -5,8 +5,6 @@ import {
   ChartBarIcon,
   ChatBubbleIcon,
   InboxIcon,
-  PuzzlePieceIcon,
-  UsersIcon,
 } from "@healing-icons/react"
 
 import { cn } from "@/registry/healing/lib/utils"
@@ -24,7 +22,7 @@ type Feature = {
   href?: string
 }
 
-const ALL: Feature[] = [
+const CARDS: Feature[] = [
   {
     icon: <InboxIcon />,
     title: "Share team inboxes",
@@ -38,41 +36,13 @@ const ALL: Feature[] = [
       "An all-in-one customer service platform that helps you balance everything your customers need to be happy.",
   },
   {
-    icon: <ChartBarIcon />,
-    title: "Manage your team with reports",
-    description:
-      "Measure what matters with our easy-to-use reports. You can filter, export, and drilldown on the data in a couple clicks.",
-  },
-  {
     icon: <ChatBubbleIcon />,
     title: "Connect with customers",
-    description:
-      "Solve a problem or close a sale in real-time with chat. If no one is available, customers are seamlessly routed to email without confusion.",
-  },
-  {
-    icon: <PuzzlePieceIcon />,
-    title: "Connect the tools you already use",
-    description:
-      "Explore 100+ integrations that make your day-to-day workflow more efficient and familiar. Plus, our extensive developer tools.",
-  },
-  {
-    icon: <UsersIcon />,
-    title: "Our people make the difference",
-    description:
-      "We’re an extension of your customer service team, and all of our resources are free. Chat to our friendly team 24/7 when you need help.",
-  },
-]
-
-const CARDS = [
-  ALL[0],
-  ALL[1],
-  {
-    ...ALL[3],
     description:
       "Solve a problem or close a sale in real-time with chat. If no one is available, customers are seamlessly routed to email.",
   },
   {
-    ...ALL[2],
+    icon: <ChartBarIcon />,
     title: "Manage your team",
     description:
       "Measure what matters with our easy-to-use reports. You can filter, export, and drilldown on the data.",

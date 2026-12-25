@@ -37,7 +37,7 @@ const TAKEN: Record<number, number[]> = {
 const SLOTS: TimeSlotPickerSlot[] = DAYS.flatMap((day) =>
   TIMES.map(([h, m], i) => ({
     start: new Date(2026, 9, day, h, m),
-    disabled: TAKEN[day].includes(i),
+    disabled: TAKEN[day]?.includes(i),
   }))
 )
 const MORNING = SLOTS.filter((s) => s.start.getHours() < 12)

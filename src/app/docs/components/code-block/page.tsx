@@ -56,6 +56,11 @@ const PROPS_TABS = [
 
 const CODE = `import { CodeBlock } from "@/components/ui/code-block"
 
+const code = \`export const brand = {
+  label: "Healing UI",
+  radius: 12,
+}\`
+
 <CodeBlock code={code} language="tsx" />`
 
 const COMPOSITION = `CodeBlock (div; variant, collapsible)
@@ -127,9 +132,10 @@ export default function CodeBlockPage() {
       ]}
       shadcnDiff={
         <>
-          <li>shadcn có Code Block trong AI Elements, tô màu bằng shiki. Healing tô nhẹ cho họ JavaScript, không thêm thư viện.</li>
-          <li>Nút chép tự có (copyButton); shadcn thêm CodeBlockCopyButton làm children.</li>
-          <li>Thêm variant vertical, collapsible và CodeBlockTabs theo Figma.</li>
+          <li>shadcn ghép từ phần con và tô màu bằng Shiki (gọi useHighlightedCode hoặc highlightCode); Healing nhận prop code, tô nhẹ sẵn cho js, ts, tsx, json, không thêm thư viện.</li>
+          <li>Nút chép có sẵn (copyButton); shadcn đặt CodeBlockCopyButton vào CodeBlockActions.</li>
+          <li>Thêm variant vertical theo Figma; Xem thêm (collapsible) và CodeBlockTabs có sẵn, shadcn để người dùng tự ghép từ Button, Tabs.</li>
+          <li>Chưa có như shadcn: đầu khung ghi tên tệp, dòng thêm và bớt (diff), dòng tô nổi, số dòng bắt đầu khác 1.</li>
           <li>Nút chép và actions nằm nổi ở góc trên phải (Figma), mã chạy hết bề rộng.</li>
         </>
       }
